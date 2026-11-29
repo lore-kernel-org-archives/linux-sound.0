@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795953592;
-	b=caSAogYNCfW6S+nCnKKpKnhSpdEpudYb5mZp390TBrubrkdS91kyGTGcEMW+UwvOXF9u
-	 9T6U23sg9j5E9M/G3w9viOxmEb6r4lA5crh/rn3n0reLYBWsMvukIRcpkvls8kQPtB0my
-	 uzIik2SqiCjNbDDiNXgxHh/PDOTVDM7GutbwtGpr0GggQ5YV67Isw4Shgk47DP0V/fHsi
-	 NA/VZfRmv6I7wWaARjI3l4wt+7qZ8ym6FIT2opgU3lSgjqAlqodUdZupi4CBeNnX2h4Vq
-	 +rdYdND0COtE/+2fS4dFPJOgKgpFMDof29/RxWFYJ+Q/G8Kw/RfKN2gUgzT3XddXe2Q==
+	t=1795954691;
+	b=Xj5BdnClm+5xn/yLhRVLVnvwRtKGyZN5ylMUZn1QCdNcFDuKZrdo9I8elbXlf/K9X172
+	 xcOef87spcWrILiaS/J50m5zZUelm+T5LBpuFC3Z+CAhix36EjDTXNovzlT30nF+adJ9x
+	 n6XSreeif461RIXYj7NsC9pmY4zw2YcxBL6W7Gg0xQu0Z29SY0sXfH/88JJBBbwkWf9XQ
+	 PAttmz6bxpl1vrzU8yNiluJ0gk1VSC1bc0qHn7PDthC3rrf0AuOSeEKD2KhVZCixiSGRy
+	 BSmbbMrigNTdbXpjUa7PdoZf3zW4uGvCTgFOWq8Pgim3qWU90kVvaP7yLnh5zJB6hJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-	b=B46iqK8++oZQpHoEk8SmRluqCHJNXF4L9nUx8PUREVXZ+pXVKVy4h/Uy4FDXv3rcNo+9
-	 OC5UPpHkuQdFFmrIoILcz66CvXSHhZHpsZXIj4RP8DOfQWLeqQE4o/KUEzh9GZ5LH+pAn
-	 Gsr2Mpyn1YFxDtjFKGeP/0iW1zTDYzuyE3OCzspCWpYHEpgr0mYHxUb8Zi2JVzTS544ya
-	 nxgRbr3t9UgfeKyJxfOjSaVjDMF1Zic4JwF5HUCxJXo8qoV/ICllR8W/lAWs2yij85D68
-	 8y03vc0m+XEhouhP1LgBqlg3adDXHdsrSpK/TeHrf2l7E5bw2W6Vto+W+h4l0Iy+szA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954691;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	b=UVm5x7kApOiLnJdZVGP6QYMa5zp+1dF+/wbBXsaBDXteEVOz0uTWk+XefG+vJ2AP2fzd
+	 ODDA2EGBnVnO7B5a7KJCyuY65IOZGDtzgGmtbKEjnFeed6sN7KAJ+LthRNS7gwObhVsaH
+	 2+TqvZezx25ltVZnFqYbS9GItyPWs782dAnieeuoN78PtHCY5xkSsizz1TdWLHytFm0CY
+	 9PKpuegy26DkNS3CSGUatSxKuJtSLcXTYD3lYJGbsUMOQ0Z4CIXPN/OkKgB+2PMa+fyk3
+	 DjWqd3LH9o7AUAkhex57r79gK3baY4XQnGKHnL/G7dx6rjeFlsYFECY0eaUt5Yw/1rQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFoNRMMs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE58606A323;
+	Sun, 29 Nov 2026 12:18:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFoNRMMs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795954691;
+	b=JXQO7JstmD7AQf0E3u5lm6ULHdCbh2nHRLqVkFak9CQnMhvsnO+Et4gSoFbKglloknOZ
+	 wyOEypAemVsja3FLEc8KED9IWEtstvr+n0iB78GXdGcvx1RSNWQiit+x5ijGPWutNRj7R
+	 Plf1PJT8jMndzXMxgJy92Iepwf1P4t54gA4EUD5Oa0iq/huqoxi4zbgMEtm29VegHMngL
+	 PAKm+G13T50P+tb7hDy8SDPNVo2V/aiKyA+KSssp/vk6vD0v/ZHV+9rP5jvq6udpelpex
+	 Far5BYCcvtwcz2aUklQ/H27MHDX3FP1rZN3vDeBLqepaaR84HlXdmgqjL2O1/oNiKQg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795954691;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	b=Oc9s6Ad7W6kJ5rVGWYoxqMykkEX4M1sTfk83FKPLyP9kJY7Qfxh/Un3Jffz4FmaHn8Hv
+	 MFXpNyHSRS9ZtxnUnPlFzhycX2sj9LrKIQRWs+PHoGryW3HC507y5nLZOgeTbYlSk/ySF
+	 5Ntb26UjtkdtuQwr2XKWxCpkM1v4Z+PzCk2uuBHkzRRQxmjAVj0K1WEWHZgSVAD3vJoTn
+	 SE9SDLlHxmB09yHy4gomfk7jPoC0BgwHUIXHOod04ZyXwopCkHmKVQrzHIjCICWvIx2HZ
+	 DYiCcYBjfd6KX9JDZPagA8aTs0AKKBO+qMRmhy75dUCU/enihlyLxXauVpwTU9TNU5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486E2606A33A
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 11:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486E2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c10dc41270so9892100e87.2
-        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 03:59:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795953590; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m8daiNJ5/lg6t8OH8vF0kQXK6Zt9gAgXjSPm/IQU6/IXFg+5rOZtLm+KTZbMjk/pAk
-         dtHa1dqyNm7OPOPPDZgoDQ8kKrOADfHhcMlAB4+uQyVRB76r5BwAybdgFNd4mmjXUDbr
-         U+ee2LmJNDRCZ62Ja6KBaHsFIzuujQThXebPp+fusR2PGO6FfnjoMYl7Jp25V5b3ZnZL
-         9sRwyST17KCYDyKPznhWQ6+sNqwdyBOKVUwt+/ZZJrWtecgdLCsDO7PRcpNw95UybqCH
-         qfgsW7ojh2+0G3Y8wVWYolWVAMYRGzR0Sda6uJWSgeevXPMuSRjyJ0Rie3aMCp8yyiVD
-         8qVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        fh=PC4wtDaVTfPjwF0axiKq/4cNE9wEUDGIRIP7ARKm+jQ=;
-        b=NQtnbrZQGs3iNnEc7yDrSdrbmO3jSm+hDwKIPiKXwNg6uwFgJx7rN1eb4WuuFUMt7q
-         9WtIfYzLSAf2viFxLyEfw9WWScVdl/R6tS15nG0/3Kc5lzCYVJSBw+o2V6FVwV2qcYbl
-         DsPqLnO0My7MS7bvO0XJRQ3YY5/wEeEgaipgL1YB7JZW5k1IZ+uXpfFvHB+s6/QiHNua
-         GmCL/+72sIzTKmK4RoXM2wP97FHlR+NPdTuJwibHkCKWFebuZlTbJxQEVGxl76TZxbUZ
-         k6BQ8VOqhBEjUOwcqrbrxQZJ0zC3FvHx3gZVBoz7HmYyG/8LWViguUC4nKngigxx5soC
-         4UtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795953590; x=1796558390; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        b=i61B73EmDWizOJCAOhjV7lqx9LUQP/wADV6ozCaad2Sw0TJ+yJCRWnY9W/ywmn2m50
-         py04A1M186B3/nf1XZS0pFHaN1Sso5tT27RNaL1wMyLCd4J+rfykH+nd10x+BxfNbjGt
-         JpFE7Yi66nLF5jrM5NdtAoxSpGYEYXmP5zGqgbXGNGQAijUcIaWEzhfZmQLVmMAtoLz6
-         ByM67awiuWc84hFQo/xXW0+1iayK09dSilG1rX1IsfAm58bO9i1LQm/s7d8DCJjZ2bKS
-         xUycaMvOSfOeT7TdvaJILX/U7ASsTv+hFRV1qLH5o0jeNwy+XGaNAhMfbehzK+0rT1dG
-         pNfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795953590; x=1796558390;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        b=TWH3iFBnAu36DmM83wdJQjvcy5AnlvaUsQBVTah8QtQhyn8fYSiqVegSV9uk67vG7d
-         Q1POsZiB296fkNpP6SdBlbvyvCMhLiDDjJjJUNORccPtfuaMCazD3xUz00XO/3d5b9Cq
-         hAyUn+GvwZTvVENYwp1WRG4v9MeatZH5AErPwVyfTh7DeOEWh50T/r/PNwIuCBt3302p
-         u0yfu39uog5bM+33yRovcpQ5uZ0Isz1nnyccAkHvFjF1FRXVhsFNIxEUS22Cz923R/QD
-         VknjCFpilzKwV4fppdTLjl1fswA2gHLJCJ/Vs3O88wDkIAuLkRERjCI9v6Wgq95KTj6m
-         BxHA==
-X-Forwarded-Encrypted: i=1; AL+hErEQJyDKVNi5g10Rb9qQjhXL0AOmYhmsjaJmMoAva/tXGJ9PtaTgezU7O0bWvZkbAdYQ0m2rYY8MaKaFnA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NPBQlXs+JgvM8RJh6kLs/goZrZFhnxSDdePQcHTYf4/I23uwn
-	XNMoi+ak6xJIEAvcSlrLSc2wDB1fuvPQXN8KO7R4hQRXeuud2e3DmJkBfM64+FJDDQCr5hgPil+
-	H2AobmC1Fciiqz9e2UKd39T29+wajcNo=
-X-Gm-Gg: AZFdTZewQuIrx7j/A6Q/XFWiCDZ+XTZEfJ0zbOMj3kCGrRT2kwGG46EcEU7cge748v2
-	B7wbJ+MF3kYht4GATD2FRSOS0NlcR11mxw+8lRdtcRatFx3J746qsnvXC8yuCkbwBNsq9oXOWQd
-	fFBd+n0kJf2vihiORDg5k9TFRB2H9JhgvXGs+uBlB7z0Pf/4a6+QbC7pAFHc2x9GlaH7C3YFGEP
-	ylQmL5oDoxIWW/t4R/w+H+pthkLtkJZIyAKDSyakraUj25LvvvHsN5SGA6WVq2ZDtQQ5zL5vNfo
-	h0BmBOMl8tAxyZuhmjN5HlFHsuDUXvJmEEakvVh/g22YToUa41hX4TR0l6VrKFUMPg1DTZKMAyC
-	Ak0GAhx06ZVLlkd6N+6hcm2ipCqOepASLp0c=
-X-Received: by 2002:a05:6512:400c:b0:5c3:3a8b:9e8 with SMTP id
- 2adb3069b0e04-5c33a8b0b9dmr2673718e87.63.1795953590261; Sun, 29 Nov 2026
- 03:59:50 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 66AF21F00897;
+	Sun, 29 Nov 2026 12:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795954691;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nFoNRMMsn8AZEDS1E0LM12JMBMUJqKblQ9C7+PT36sy9F1nsoLqihrP/36iulURJL
+	 yyW0fLLUr09yRu4dsbSWDXhXe7Mc0anftnp0lZFXoMv1F23WtNrpATqis4ECTPa7av
+	 mA27v+6Ejzpg1GAuzmv96dn/F+KGfzclb08Kx7qJVPGRlQLumKDxINOlz6aFzxOTGD
+	 ko6wtxHI2eS/ZLrib1ZMN01IdaC7R2jfo6KCx1ICbVPbY1vw6Vewq5K1jgi2CytZO1
+	 iP2OiFNeIrlRxg4uj/8BHxnorNpko4EjvYVfjiExItATTQChZLDeEvlYe/ca9eBukb
+	 6ysQKKr698VJw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E2AF64E478;
+	Sun, 29 Nov 2026 12:18:07 +0000 (UTC)
+From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 12:18:05 +0000
+Subject: [PATCH v3 1/3] ASoC: codecs: nau8360: set val_bits to the widest
+ register size
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,43 +83,83 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-regmap-kunit-val-bits-v2-0-81db3b79cd3f@gmail.com>
- <20261125-regmap-kunit-val-bits-v2-2-81db3b79cd3f@gmail.com>
- <awbk6Ah554O_Nxg5@ashevche-desk.local> <awbncgC-qNTtr_ID@ashevche-desk.local>
-In-Reply-To: <awbncgC-qNTtr_ID@ashevche-desk.local>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
+References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
+In-Reply-To: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
+To: Mark Brown <broonie@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
+ Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795954687; l=1897;
+ i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=JtoiIZBSgQWLgUfHX+0oV8XepiuXh0sLdsFtw7Od4h8=;
+ b=ySqMfD4OOZZ/UOCdkKwKIjzx0t/gjLrqe6pP8l3W9Ka13P7GhYLGellz1nPEFdHUQd4pJLjPT
+ 7U9yyYpd/TaAKoP4gASMPqrb7TnanoxEXsE2gKP/0pfLld915vrjQUQ
+X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
+ pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
+X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
+ with auth_id=1160
+X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Reply-To: raffaele.tranfaglia@gmail.com
+Content-Transfer-Encoding: 7bit
+
 From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Date: Sun, 29 Nov 2026 11:59:38 +0000
-X-Gm-Features: Aa3M54pJNmGL7GNHYqoU5uZCBv49Zyhh3_DEdTI7G-WK454LKrd__T2-LMUzvRY
-Message-ID: <CAJsKa+5dvApyOapLg0BU2mBiyoOpNUcK1kSJift4ofiu0j+Mew@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] regmap: mask values to val_bits on write
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Mark Brown <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
-	Neo Chang <YLCHANG2@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 25 Nov 2026 at 13:49, Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
-> > no? In other words, do we have cases IRL when val_bits > 32?
->
-> But this question stays for this check
->
->             config->val_bits < BITS_PER_TYPE(map->format.val_mask)
+The regmap is configured with val_bits = 16, but the two DSP registers
+are 32 bits wide: nau8360_reg_write() sends four bytes for them, and the
+DSP messages written with snd_soc_component_write() use all 32 bits.
 
-No, I could not find any. Values are passed as unsigned int, the core
-formatters and regmap-mmio only support up to 32 bits, and regmap-sdw-mbq
-rejects anything wider. GENMASK(31, 0) is also fine, so the check is not
-needed and only val_bits == 0 has to be handled:
+This works because the driver provides its own reg_read() and
+reg_write() and regmap passes the value through unmodified. As regmap is
+going to mask values to val_bits, set it to 32, the size of the widest
+register. The size of each access is still selected in the driver's
+reg_read() and reg_write().
 
-if (config->val_bits)
-    map->format.val_mask = GENMASK(config->val_bits - 1, 0);
-else
-    map->format.val_mask = UINT_MAX;
+Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+---
+ sound/soc/codecs/nau8360.c | 3 ++-
+ sound/soc/codecs/nau8360.h | 3 +--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-I will change it in v3.
+diff --git a/sound/soc/codecs/nau8360.c b/sound/soc/codecs/nau8360.c
+index f0942739d7ab..d4cab3c8e29d 100644
+--- a/sound/soc/codecs/nau8360.c
++++ b/sound/soc/codecs/nau8360.c
+@@ -1918,7 +1918,8 @@ static int nau8360_reg_read(void *context, unsigned int reg, unsigned int *value
+ 
+ static const struct regmap_config nau8360_regmap_config = {
+ 	.reg_bits = NAU8360_REG_ADDR_LEN,
+-	.val_bits = NAU8360_REG_DATA_LEN,
++	/* Codec registers are 16 bits wide, DSP registers are 32 bits wide */
++	.val_bits = 32,
+ 
+ 	.max_register = NAU8360_REG_MAX,
+ 	.readable_reg = nau8360_readable_reg,
+diff --git a/sound/soc/codecs/nau8360.h b/sound/soc/codecs/nau8360.h
+index 71396747c0fa..3d9711804073 100644
+--- a/sound/soc/codecs/nau8360.h
++++ b/sound/soc/codecs/nau8360.h
+@@ -123,9 +123,8 @@
+ #define NAU8360_RF002_DSP_COMM			0xf002
+ #define NAU8360_REG_MAX				NAU8360_RF002_DSP_COMM
+ 
+-/* 16-bit control register address, and 16-bits control register data */
++/* 16-bit control register address */
+ #define NAU8360_REG_ADDR_LEN			16
+-#define NAU8360_REG_DATA_LEN			16
+ 
+ /* NAU8360_R03_CLK_CTRL0 (0x03) */
+ #define NAU8360_MCLK_DIV_SFT			10
 
-Best regards,
-Raffaele
+-- 
+2.56.0
+
+
