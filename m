@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795957260;
-	b=vZvrZ2F9w2bdbD1wh/GAAiydy1Csk9OhQpps4UQ3lHZ0yN69RuOjV+8icto71gtzGR9w
-	 IT8KJYPAoLYExCmBvfqBGpmXynZSjR+QKVpodWTRp6PJ5WIPuMyOv1LbTnJsjxP0NuV6K
-	 g9DvWN4xUMI6lLn7t604rBTU+3vx7HfWKiZZZ+G9Aa1kCJ0F8kDETXL8BAAApwDxQa63O
-	 Jic3MIJ/0lvSObEtLIuusFODzfSR5G+JJRmUzXN45UdmafbQUdmZVLzhm8rNeV9ABxBtA
-	 nF3V5hV3Gvk3hQ6jguSdMwrrt+JSwzwSq0EpjXvi1wTuRrnIuXXZ7n9nN2O+jkl2pSg==
+	t=1795957507;
+	b=QSGzjlqF/t35z7vfREWDuklWYZaKwjpjCs96/f+Wghc7t6P9R70wjoh4a6KpSwcmiT3Q
+	 +P/loib0jbvpdnMx2pjIzfhqvwOVDak3G4Gy5EYKUE1eEs/0UPbctxoz15enE3D60kzve
+	 B0mVpZxGYQDbN5kxHANeA0dK0EY0fKuYA67cgL3Buhk7Xg/xhqbGv6PEa8YXlGHpdksqU
+	 YRoIT+yZfO8UkUnna/wrcPKEZMZ/tUn0eFRwY5FRrgzT1RYlswdLFm2dw1ku1DXi/+inC
+	 V6S2yZug599ArJ5BNl9WBXMXYqnbJAb8MPwt+Q+g/Am7jXuzYj18TrlCNLwcn1EPmUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795957260;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q++KJbvJXh1EaUkP0EnVx/q/VkG8gmSI3z8aNmlsdY8=;
-	b=YAQDGEwl3ERqIYaSnrb9yQXmlo+WBzftbHm6zVL+K24NkqYT+kLSBaj9IV+2etBsCA18
-	 JMEs9EG4QLDtfgps9B3y8ThT1meUKbGr3OX0m990AUfc+ZUYNBQ6rvED4p9XTCByRBiu4
-	 1jtK11WhST6ljCF3YTmoWvwXFcwEwzFXWxpRZ2rCVHwk8fKhpQ1vwGNomW13Xl+S6tqB7
-	 D3ZvCLEYONES5F+pgUCfL776Enw17pyvoTFDyWH2XNB8MU17XMY/zweud6n5AyvwD7jyA
-	 pviqcl5eLE0Bw2cqTXF/8W5gRYTVKAzkjwnuHkykzlQD8heWZA3kSSFVfp+RfTHI4hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957507;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vO5sxMHXkpWZ+NDbT67OnigJJEsH8w+BUOoJam1HyrA=;
+	b=VgdG/QPKipkjZo294+DCVHm7Xb9Wio8NEs948y88geXlmsO5I91dS/R7/saOkQ76Bcpf
+	 ifbYR9tXBjV9IubZ7rG+z9Wr+22cgxhd5bH4xLWquoBGwRiL92LQOjd77aHbCVYfq7q9V
+	 ZBMlzsC3RAR34aJz8+NV6Xto1gqHKEgVbgCysvBl0ge80eEeoPUj83cxxqjHcA/S5qLzZ
+	 DB3SmAfW89gzF1G2l/j+uLc2nrZLwFdPHyKMJABqRv0d8MIkASzvHUoLfQgTy7rH9aYQd
+	 TrN9VCuGH9meL01Cn25mZtoU5OsKPA4byVnvsfJr+OhkbdGcJuR6dq1GeYXHdbMdYJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w1Gkl0PT;
-	arc=none smtp.remote-ip=91.218.175.128
-Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RivSASf2;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599FB606A323
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 13:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599FB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9D5606A31C
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 13:05:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9D5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w1Gkl0PT
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GOu81qpcwIBdEGbvrENBo17E6Z/Q8BBFX5uh+6hsQy0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795957252; v=1; x=1796562052;
- b=w1Gkl0PTDc0iYK0hjb/MAa39lH+ygOGtRz2cByz7E2KPixkrI/7X0fXskQnLtrgsilV9geCi
- M8JT6YrSBxDJpITeKZLsUfOXMZmZBSPdzry5LxGuhlEAXoKi50WFNxUKsQc4mp+yG0ePCtdqUNS
- B5yBlxRLIYZaP9U7890WoGS0=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f942e174dbcab86a;
-	Sun, 29 Nov 2026 13:00:52 +0000
-X-Mizu-Trace-ID: f942e174dbcab86a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9c26a64e-6176-4fc5-ae21-c3f3a519adba@linux.dev>
-Date: Sun, 29 Nov 2026 14:00:05 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RivSASf2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1795957504; x=1796216704;
+	bh=vO5sxMHXkpWZ+NDbT67OnigJJEsH8w+BUOoJam1HyrA=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RivSASf29fmPYa9Gqd/v8jrp/IEnjur4WxemrQDYRjrALGFRTHBg7cTqVPs8VodB1
+	 mqmz/c46Re8lJhCPDoTtFH/2qhwbEc5v1rUaE+D54cdkBNPPmddCAk+L4z0WQsYHt0
+	 8qQhbyK8RTk99ZH16xIMdYJiuB2l8BtrzKbr+VfuNdTuW+zPdAR0R3vn1WdZZzB6dO
+	 mxQRUzutm+mLwMWjDiPDkDJHuZv21zqKvSzMpfVETISTCa+oEwmd795+CBHITC4Tgx
+	 XlNnW5qxG39erhUaUt0ZsTHH4szOzaKIXexs1HVHMCrlyMRECL6CB+FThz+56PKeJ/
+	 z/ca75+ivMpwQ==
+Date: Sun, 29 Nov 2026 13:04:59 +0000
+To: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>
+From: =?utf-8?Q?Mustafa_=C4=B0nce?= <meince@protonmail.com>
+Cc: "tiwai@suse.com" <tiwai@suse.com>, "perex@perex.cz" <perex@perex.cz>
+Subject: ALC269VB headphone microphone on TRRS jack input not detected, SSID 152d:1515 (Casper Excalibur G870)
+Message-ID: <ZrxeTJH0k8cZ5NMQeW20xUUHQRZHCle7roDW-Op72d58zRL_WgxSL5pHMtI6lXwWDGnv8OFzqLJEgneIDUorTC0PFnYfnCGDUg-ecofVehg=@protonmail.com>
+Feedback-ID: 198781087:user:proton
+X-Pm-Message-ID: b5a662e549d0fa7eb2d825ba52028ddfc900ae8c
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,64 +61,41 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: bus: detect SDCA cascade on peripherals
- reporting class_id 0
-To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
- Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: linux-sound@vger.kernel.org, ckeepax@opensource.cirrus.com,
- linux-kernel@vger.kernel.org
-References: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
- <f2786136-80b1-47f8-97a0-66beb327f6ef@linux.dev>
- <614f25fb-ad21-4c2b-80e1-7c5f83b4ebbb@oss.qualcomm.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <614f25fb-ad21-4c2b-80e1-7c5f83b4ebbb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 11/29/26 09:57, Gopi Chandra Sekhar Reddy Kanala wrote:
-> 
-> 
-> On 29-11-2026 00:41, Pierre-Louis Bossart wrote:
->> On 11/28/26 09:03, Gopi Chandra Sekhar Reddy Kanala wrote:
->>> sdw_handle_slave_alerts() only reads DP0_INT, and so can only ever see
->>> SDCA_CASCADE, when the peripheral enumerates with a non-zero class_id.
->>> That is what the SDCA amendment requires, and it holds for most SDCA
->>> peripherals.
->>>
->>> A peripheral that enumerates with DevId_5 == 0 has its SDCA interrupts
->>> left invisible to the bus driver: SDCA_CASCADE is never read, so
->>> slave_notify is never set from it, and if the peripheral also masks
->>> SCP_INT1.IMPL_DEF there is no other path to it either. Neither
->>> handle_nested_irq() nor .interrupt_callback() is ever reached and the
->>> SDCA regmap-irq handlers for its Functions never run, so interrupt
->>> driven features such as jack detection silently do nothing. WCD9378 is
->>> one such peripheral.
->>>
->>> Fall back to sdca_data.num_functions when class_id is zero. It is
->>> already maintained for every SDCA peripheral: the ACPI path fills it in
->>> from the DisCo tables, and a peripheral with no DisCo enumeration seeds
->>> it from its own .probe, in both cases long before an SDCA interrupt can
->>> be unmasked. No new property or quirk is needed, and nothing changes
->>> for a peripheral that reports its class_id correctly.
->>
->> This would work to cover this very odd corner case.
->>
->> Just wondering if it could be improved to only deal with SDCA cascade
->> *if* there are actually interrupts reported. the num_functions > 0
->> criterion is rather broad, a device such as a simple amplifier could be
->> built in such a way that no interrupts are reported, ever. With the
->> suggested solution one would read a register for no good reason. It's
->> not that bad, but it's not great either.
-> 
-> I don't think the additional check broadens things much in practice.
-> Devices with a valid SDCA class_id already read DP0_INT on every alert
-> today, regardless of whether any SDCA interrupts are ultimately
-> reported. The added num_functions check only affects class_id == 0
-> devices, so the corner case you're describing would need to both
-> enumerate with class_id == 0 and have no SDCA interrupt sources.
-well, we could also change the behavior for 'normal' devices with a
-valid class_id...
-That way no need to special case this problematic device, and everyone
-benefits by only reading DP0 if there is actually an interrupt to handle.
+Hi,
+
+I have a Casper Excalibur G870 laptop=C2=A0(subsystem ID 0x152d1515, codec =
+ALC269VB).=C2=A0The headset microphone on the TRRS jack input works on Wind=
+ows but is not detected on Linux.
+
+Before any change, the BIOS reports pin 0x19 as=C2=A00x411111f0=C2=A0(speak=
+er, ext rear, NO_PRESENCE), and pins 0x18 and 0x1a also report as speakers.=
+ The driver only finds the internal mic on 0x12.
+
+I tested the existing ALC2XX_FIXUP_HEADSET_MIC fixup by adding one line for=
+ 0x152d/0x1515 in alc269.c. A 4-pole headset that works on my other devices=
+ was plugged in during all the tests. With that change:
+
+-   dmesg output shows "picked fixup for PCI SSID 152d:1515" and "Headset M=
+ic=3D0x19"
+-   Pin-ctls on 0x19 is IN VREF_80
+-   COEF 0x45 reads 0x0000 after boot, and writing 0x5000 by hand reads bac=
+k 0x0000
+-   Pin sense on 0x19 reads 0x00000000 with the headset inserted
+
+This doesn't fix the problem for now.=C2=A0Could you tell me whether this c=
+odec variant needs a different pin default or COEF setting for the TRRS jac=
+k, and whether the COEF 0x45 write is expected to persist on this board?
+
+dmesg (filtered to HDA, captured at boot with the headset inserted): https:=
+//gist.github.com/feusx/5be7a2bd25087ae0434b39dcb5bc0c17
+After quirk, tested on mainline 7.4.0-rc4 (commit 9437ee8b6cf6):=C2=A0https=
+://gist.github.com/feusx/d29a80189e2f070f6211c7884d55d5c2
+
+Before quirk, tested on lts kernel 6.18.65-1:=C2=A0https://gist.github.com/=
+feusx/3e154e2d41c9fb076db3e97001ccef33
+
+Thanks,
+Mustafa Ince
