@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795978705;
-	b=yAFLbltJ2iA/z5JSqpVxz1TXYasUvId8Ky1YJyaMPGiIY+12UIq9uM66S7aubSUr+f6J
-	 b2WzPbu7NUjBg4STbk2YVCi7RhGNaNaSFFxMzdLUGEYWWFHNnXrja2EWoAH+skMUSDV5D
-	 mFqeEYjedWXilZ2ObnlwTAGbOGkdVdfUcv29lazaScoiFv+Xm+yMdClbsyek85c4gna+s
-	 LRSVFRJOSsCj2yyytimUK0h7m5U6m56V8pYwA4VbfJx0LiPNDuKRoufwrD+qELnDmBhm5
-	 WSbJSC5U3vq3/GFshoypQA23CoKbcWbVYRJC2QI6KEQrsL1bOBbND9/aRu6gOLNXCTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978705;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	b=N26uxR566Nw1IXH+Qyyp3CrYO5DvX3tQ6vQfjhJ0eyO2rzyzoF4W7Klxa33BAa+F+7Bz
-	 ysmJdZOavf4Nbe2MCh0NMdD/mwwnyfDwv3zKSby6cpuE5sOLHwDCj/S2NHaI4qlyFl47d
-	 8snHOVOBk8wsVUnJIqrQNBIBv991Mq3m4OAY8AH6rtcJVowjLeeOXgLRJO5zUsELcEzM6
-	 IJfFFgsRcBrjUKP9h5JFSCF4x7aA/XIv1EBNiI4n/dH+nMSqFXMr0toJ8vVdbhG1SSESN
-	 jyHZH74/sscnDOv4Jw22kuuK6gTWZIgwAleb/oxA64NvoZR/02WQy0RBGMVxdDBCWLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqxv48G6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F3F606A31C;
-	Sun, 29 Nov 2026 18:58:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqxv48G6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795978705;
-	b=QxEsR222Qb7PhIoyT7EUYwJgbJQ4q3zlvyTfrmse54tObmmftnIYdWbUDchOZTzX2D+0
-	 0JMD4pINO2aaQv9Fge5QO+gvhNYaPqDBGnHAnYO3H32/XTwQDu2Vf57UIdFTRLNacWWst
-	 9yeBPiQR23ELAeHbx3mh2RmYtVoXiRLnSK05Aeaw3GIqn3L5/xYwAituc8YJ/HIjnnMyX
-	 MNeVcZ13T352GgrKyyke9NJQrN3+DwtNmO0Sn0HBS9Dp75MyzBgV/TX3MUZ0L/jjfNF/F
-	 k7FHTocPphUTYCPuX0PO0uOq6pfYh20n/8cO9vgTuOgaCqr9cruxlnrG+mLjG2LPgQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795978705;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	b=uB6fOgEuQ7nsfasYrdjle0mBqlhcqyVQjsPXMRBmLeZkBzR/jM8Scfj4Gy3lSnKf2pKE
-	 K0W9VZb+g3K4qCZafDxr8+0Mg6LfPY79TLt/xbRpieklTrp0OFXqFvjzDKd87GGiXiT0W
-	 po4Aa9tSM1rfOThi5C9R1tIchjxRqzfExf3mYyQGrXQZKT0valDLcAcozcF4WTmsGtUSV
-	 ZzEbtNA/KL3+RC32UaeSlEOBil7dQdReeVBaCCXZr67m2BTwnCOEDtNNpcGL9jjeibi15
-	 yAYwNvacggDah1FEiLBgk6FCFI2duqH87E92wlaweusiz7dTPnHlsT1P3uWrvKKwKsg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795980478;
+	b=03y/xFppUsHPqZiRXoQM6AzWNNsp/bmVNp8ZuZjhlx0Kyp4V4nXLHhkBuIdV0VmISQ3/
+	 3r5XOgW2g1PNw8UBf1QsFHvDO75Q3UiTH66U9JucwEcxt1D8n+tmpoJQ0p1z/LaWU4Jat
+	 meN6DYa49nwztRFbOwUt0ybBcNK9GTDtJbxq6MKw1DXEj/suFhndP7giLAIRqOTZEVEEt
+	 C0B+YLlxwtkadG9/Wss9Ne8oGuF/E8BK4DMRXEDHs/aVdbjEs1+RFQQUSAaPMvVRVZrB1
+	 51Hz7cZu9fVUXcX0SjgwM/G+cH8nlVdocpaoTI1r53V9ffYPlhCUFY45ARmNy963CVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XPjP8OMZKfNE5twsZ6beKdhu74YMTDeujr3Cedb74q4=;
+	b=B1nwaS8tBf1ZjbabGyo6+UX0VdrZjeYotFBZmVBSVw3K8vNWc7g68xg0nWZOVWS9ZS1+
+	 Xe2VxGC5+58HNA1Ln40rEs2P5SltaDmcUASBLS7CSDQGv1jqh2UhzvxXJJAAsEdura9d6
+	 9DwivkgOkqS5G46yr9DBzBK4vAbmGBeWqm4WYG8uxqKfDPJq683EBLnZiALKpHSHhzPkl
+	 4t0kkh/7qArvUb+XhYLZt3rCk9tLf5A+6CPmQbTBI0ZgPmfmoj51RAjd6LsDsUo1JQHYw
+	 oaBitLPkD5/F122+ShI/rntbNL3gDajE0kEujhNcfqsZYPpTFlpGDIQ9yy5zAg29vXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyfy02eJ;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 523E31F00896;
-	Sun, 29 Nov 2026 18:58:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978705;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Uqxv48G6ABMPStH1mEhYqS1MnARJpmNkXdyFvTs9o/OjHDBBMc8b4Myu5lcarTm+4
-	 zY2pifm+EhMudPgo9PlEqUX7k6A9hB445d5okkzUt//3x8X16YnAnD8/LTDkpJ0C1n
-	 JTv9837JJulUP2ImVFHf2dhz0EwSHMi1PYLsvIvOukhSlGA++q3fV/fdyXdcyEk7j0
-	 nBZYgCV8N2xQ5MIY7/fmQ72+4tcEfB5ycYqKzeKcqWpV+76NsDGGnjL631yt630i1X
-	 bre+ZCAKe3pJdEb+k7PO/n1gGiRftTgbSNJxedhhCipgIqekUeC4VrNZN1SE4cW/X2
-	 UmkgMt3HXWalQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8E8E4E55B;
-	Sun, 29 Nov 2026 18:58:21 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 18:58:22 +0000
-Subject: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
- enabling runtime PM
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CA1606A31C
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 19:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7CA1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyfy02eJ
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c1479a959aso7514784e87.2
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 11:27:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795980476; x=1796585276; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XPjP8OMZKfNE5twsZ6beKdhu74YMTDeujr3Cedb74q4=;
+        b=uyfy02eJVzdgXBWT0kF4qaPTTrQPF2gKcUJssAGGrRZ3nVept0k56a6ni5+GkvExs+
+         bGfIiA//atfu8gFR15dAGkARxKSzaRu99pl2WDDyVJxJnz7CRyk8uwRNvlt0v4zte3Kb
+         YHOz1d3sZVlKoJ1yUDUkLPMFCyB0xSMVzrcGyeLE566vL9mD5mVoEoB/0uOtrVav6FR9
+         2VSI9T29YFjTa/CueuJETby9xmUnoFkbEP/OsCxifrBvhPTEQRttlTvDd+8Dsf3DDtc4
+         62xihY2XPoGT+II/pgu+VMyDhKg9qCa/GrwzmGT5U7pf0rM9OIpuqlbq1BF3GwEdtmf9
+         6pxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980476; x=1796585276;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XPjP8OMZKfNE5twsZ6beKdhu74YMTDeujr3Cedb74q4=;
+        b=Dy+phSt3+VT8WYqO7eH3hqrbg+04pB3gIIRGA50YMJmpbdCCrC55mCDIl+QF08kOgh
+         gkcHX6GJLzr7+o7eq/GLPMKODxl0XkwozPcDqZW8d50MVlXSGupnPtwUq+u/+3Qi9yBQ
+         x9j9wswtlrxbaAFCKSTo6T6yCExN4ZjOAERWXYUOC5ythrRh0n8dw7HobKqm2l3RiHjn
+         KlAN/fTFKaQ+2BKVfckIka/6bsj0lt1juEaVWU1Aw90y6lTQJYyWLSgrDoVUJeBQKoX4
+         jExaeNCYyajCy7sAu2POiTLyTkmz9pcaGk1PRB2DwyHmuhlF+taDmClRD3dbgZje6VvY
+         ERYg==
+X-Forwarded-Encrypted: i=1; AL+hErFE82FwBqHonm066efq8+y6PArMXNsdBSHXwShGLxAEfH4iZ6/10Awj9c9tasrKqizmLnFOkib8MnohDA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z92KXlYvDVHoMIScyQ5C5F1J6But+uDUvK2QAMuA7lzhazjKCjn
+	qt5L3V3KWmZqQSY61u0wlSFKlco/0QwUrR8GT0+J2Jfp74bMKuA/wiOs
+X-Gm-Gg: AZFdTZdPm3NCpkFRvRjD9fDL/H37FVVf6tqd3g35b6uShj7Qv8gfWWaM5B4qyIDfhi6
+	qV8AmDp2QSgKwDRB/hURvOwIPsPJhsHVm/LlAkf37UNf3I/txviUh2EbPsyvbdPmFlLwEVRA1+0
+	SpLJ0GtX23Q9raiUEd6N+iWhoPw/2qxVDdGvhM8SYomrbeKCBj6X6yM4HEJqGhP5eO5BpWw1SNs
+	QeBda7rWUI5VyY3dFi/f8zT60VYcBkHDtn800k7sBNCJ0R8MlYq7T9av60ULVlObHU0MwNHEa38
+	EVmePfquClnTtI3CbH7WjaUttnKYhVHKhy4QsCLXH85plS2hGLd6BnE7NIVOBNC6AJVXe7PyuTw
+	0//+zFuI47xc7OeS9j5fwbAwWURzgzQ0pbhYh9g6Y+z18ZTLfYyX9xV0dPDbN3HdLvd4/C5IT+x
+	JC+d6KtyUpWyN6Z9udnCtxNZpNF3FI8XWaU6xkUme7Br1Q+fjZifGEigvCY4McJr6Nup2bgaxU9
+	ZKmZ4B4O/7UmdMsctbyKwDSRTCVJUuuCgeBTdlSHc0ErUdTgUomOeRwxCP4AFFbyzay4BBM72A6
+	ugK73QNwYkaIyT67Pcv1A9lcvgqsNlk=
+X-Received: by 2002:a05:6512:3503:b0:5c1:4a42:fb07 with SMTP id 2adb3069b0e04-5c1bc84b95fmr8924969e87.64.1795980475856;
+        Sun, 29 Nov 2026 11:27:55 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.27.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:27:55 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
+Subject: 
+ [PATCH] soundwire: qcom: handle interface clock failure on runtime resume
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598033513.2.3324784559138164822.pattern-ext-053.3@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,92 +98,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gZMFEd7FXFhNWoErUympSDe3
- WldvsX/B5h4FYNHcoCXj5q+tghKE+jnbpsEdYgGzrgk4hqVDcOwot9XdBXX+ehcQVRCLHYvo37
- /t6a9be/nIn34LeA8L2ORM+RvAAAA
-X-Change-ID: 20261129-i2s-tdm-rpm-78293f774116
-To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978701; l=2202;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=pO1tBUw28KxbLbE/15HBQJKKt9HNLjtrdoiyddvuUfI=;
- b=CzXF0VTikmQz0xSs3IYnieO+/7CFvVL6U7W2QDdVTNvncgdTJmXpIyWZp8f+oqojhDI6oOKUA
- xt5nJS7ECBEAoArVv4felrDB+9ACLaXb0S8ObLyYSFij69I2aWcAY5d
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+After runtime suspend releases the interface clock, PCM startup can
+request a runtime resume. On SDM845 with WCD9340, an RPMh active vote
+for the parent clock can time out during clk_prepare_enable().
+swrm_runtime_resume() ignores the error, enables the main IRQ and
+accesses controller registers. Runtime PM then marks the controller
+active, so callers can proceed with I/O without the interface clock.
 
-Probe enables hclk and the mclks but leaves the runtime PM status
-suspended. The probe error path then skips i2s_tdm_runtime_suspend()
-and leaks the mclk enables, and the first runtime resume enables all
-clocks a second time, so they never turn off.
+Return the clock error before enabling the main IRQ or accessing the
+controller. Keep masking the optional wake IRQ before the clock call
+to prevent an asserted level-triggered wake IRQ from retriggering on
+failure. Unbind can proceed after a failed resume, so disable runtime
+PM during remove and release the clock only if the controller is
+still active.
 
-Set the device active before pm_runtime_enable() and release the clocks
-on error only through i2s_tdm_runtime_suspend(), after
-pm_runtime_disable() has finished any suspend in flight.
+Verification covered source review,
+arm64 builds of qcom.o with CONFIG_PM enabled and disabled, and
+git diff --check and checkpatch.pl. Runtime and hardware reproduction
+were not performed.
 
-Fixes: 081068fd6414 ("ASoC: rockchip: add support for i2s-tdm controller")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+ drivers/soundwire/qcom.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Found by the Sashiko review of the earlier i2s-tdm series.
-
-Tested on 7.3 on an Orange Pi 5 (RK3588S): failslab on unbind/bind of
-both I2S controllers. Probe failures in the PCM and component
-registration run i2s_tdm_runtime_suspend() and every clock enable count
-returns to its unbound value. Without the patch each rebind leaks the
-probe's enables (mclk +2, hclk +1 on fddf0000).
----
- sound/soc/rockchip/rockchip_i2s_tdm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
-index 023d603d27e7..a1c1ad84945e 100644
---- a/sound/soc/rockchip/rockchip_i2s_tdm.c
-+++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
-@@ -1407,6 +1407,7 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 		goto err_disable_hclk;
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index a4cb62897192e..0274957d1e48a 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1787,7 +1787,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
+ 	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
+ 
+ 	sdw_bus_master_delete(&ctrl->bus);
+-	clk_disable_unprepare(ctrl->hclk);
++	pm_runtime_disable(ctrl->dev);
++	if (!pm_runtime_status_suspended(ctrl->dev))
++		clk_disable_unprepare(ctrl->hclk);
+ }
+ 
+ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+@@ -1800,7 +1802,10 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+ 			disable_irq_nosync(ctrl->wake_irq);
  	}
  
-+	pm_runtime_set_active(&pdev->dev);
- 	pm_runtime_enable(&pdev->dev);
+-	clk_prepare_enable(ctrl->hclk);
++	ret = clk_prepare_enable(ctrl->hclk);
++	if (ret)
++		return ret;
++
+ 	enable_irq(ctrl->irq);
  
- 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
-@@ -1437,9 +1438,10 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_suspend:
-+	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		i2s_tdm_runtime_suspend(&pdev->dev);
--	pm_runtime_disable(&pdev->dev);
-+	return ret;
- 
- err_disable_hclk:
- 	clk_disable_unprepare(i2s_tdm->hclk);
-
----
-base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
-change-id: 20261129-i2s-tdm-rpm-78293f774116
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+ 	if (ctrl->clock_stop_not_supported) {
+-- 
+2.34.1
