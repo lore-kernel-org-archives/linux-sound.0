@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=141.138.169.48
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795964244;
-	b=JoudD+UlKNXoY2gkBxap/PZENhlxz3Ax4s6L2dYQxas4IP7g6Sy4dAHK9eyj8t80llAE
-	 S7G+Xltng9OaApPA0EIhPYTZ2F4VFlh5Lk85EWwy3PpEu/PoClOmuteko5sP+7jH1IQgd
-	 rYleoBc58b3ty/+mywEcx88kncmgna4F9+226L1VgSVzBZIYzYxPWMkvCwVf6VchmQgFm
-	 BxO/z6hm9tebwIAzTDMzvvZrxykg1doC6QScMt3hkl3fSpwcHF9Ge9YUc6LeDGZuidcOa
-	 0eM4EdhhUGSJbrdcdeLlhSF0O0IAHxYlR6fX84y2Pvug4FtEPBJxMCNnlUG2gVspoug==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964244;
-	h=DMARC-Filter:DKIM-Signature:X-Halon-ID:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-Antivirus-Scanner;
-	bh=H9ud1p+sxXCFJf0q+flzG3SOKO2+9039mZOAH9mZMdI=;
-	b=cOe52icUd5Y3M8lk5Ss7+8qh4NOsu4LAxhFba04VVWVFvVo8jsWczEc32tftGdVBrVjT
-	 HadufHXzyJ9xC2AEe5YnSN/1BKjA3mMWwf88w2c+E7JPSwWM5iZM8OdHcw4iuV7bFC6tn
-	 C31DN2NqPsdccPgemQmOqCariYKJBBNL6xKaMQvJsS5bNtXA8dfY9BZrID1wkutqmWA4Y
-	 DOsBQ4FFsS3Jy/pFN33kL83V9HoiospCBR5zerD/D7d8oXiZaRKUc2NqfQDe2HzHmQn9S
-	 0H/VTygxZA33Zxp3wC86bn4y2itiOEd4Max90V5kZKkGO0mujXw7hnQiy7Ra8kj1ORg==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=halserug.nl;
-	spf=pass smtp.mailfrom=halserug.nl;
-	dkim=pass header.d=halserug.nl header.i=@halserug.nl header.a=rsa-sha256 header.s=whs1 header.b=QTrjZlhC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=141.138.169.48
-Received: from mailfilter06-out31.webhostingserver.nl (mailfilter06-out31.webhostingserver.nl [141.138.169.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795965216;
+	b=jArYUZDA51317P7lHObGJWcnxUvRXHyFWhzMFIcKxNt6PEf6yLb5eQpvsLKJ6wnWfkbD
+	 bCHQIgod54rRbRBWFFHeyFduvnjwdzWjiT0HmYDYTOII7xwv7+o0rVXC2B78kEHhcRJev
+	 b5X4qj1SwY6T6S55CW0TT+supaBzC+xBc2s4C7PfkvRNSUrFDW0VnYD5Is0WNGFyzIzDB
+	 8pt785zFi5aGa8sYV1XsxTHr4V3bJVIOx5L1EnrHhANgJCrudb50yX2R58yRTL9RT1MVz
+	 MP64UOOzRVfT+0npS4pSH/4/OyhRKiyawnfsvzuNHZq6DqL6hPbw07OKe2NM89C/SOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GNBnNzAJO9SRVoNUePHFEEn0xyw62U3EUlfM/cUcjHk=;
+	b=Fs19rtaOlTm0uXn6sFZpG9jIYm2hB3NjOibrn6yWWB22tf68OWw3ZRRMv1M70aBXRoCp
+	 bo4P7ns9E5odQj1mH5YEHZ5DsrDZXWdySr+N7VDIOEhd8yFEhBPdhYGtISRfQknFyIgpz
+	 jx76KPi186QGOxW+azJBXhfyKKJ0rkgavbaQdG5YTnnU/ZgWQd9mV5Q6Ao2+2Zy6S9jmv
+	 xWtM78HntdaBUBpD5r1kIGVeXYe0zsgpx4bISM1C4kdB02B0QpIsgtGim+9rC8NPa+W8F
+	 yrFMFRCakNZEKqnln6x8V50U32jHUqAxjFOZYZs0nvG7q0IZ9Q47+xexI0huTpvMhYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q20BMdpg;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A395606A31C
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 14:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A395606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=halserug.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=halserug.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2A5606A691
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 15:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2A5606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=halserug.nl header.i=@halserug.nl header.a=rsa-sha256 header.s=whs1 header.b=QTrjZlhC
-ARC-Seal: i=2; a=rsa-sha256; t=1795964234; cv=pass;
-	d=webhostingserver.nl; s=whsarc1;
-	b=QPwcmYXKp4qtSStLZvBEuHceFY6n1BgM6I0xsk2PR6lN2Ub8h7/zXInsTbfIuQTG29TUhMcXpZmci
-	 ilgHXUlzpPss3htjJajb+Kle2uLk7JCnKUrNgXvE6sUvfDLe7uDRZ1/xWHR5fZuzyDsgIp6v277lIL
-	 FskuWj5dXO/2fTJoAn4bx5LtN5D/ouHzKN+wH9sli7wSEheG2yh3uGYd7vvtjk6UdI0C1g2Ao6+OAq
-	 CjftLTYTtpawGf2qeWPgiP1IYowyg5Io4wJ3YQdoNVN9XeTve0oYoThSrea0BwEocMEzIYQ88VL0Cr
-	 ggwBGDCXgxSg5byg/YnMqn5Fbn/26vQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
-	d=webhostingserver.nl; s=whsarc1;
-	h=content-transfer-encoding:content-type:subject:from:cc:to:mime-version:date:
-	 message-id:dkim-signature:from;
-	bh=H9ud1p+sxXCFJf0q+flzG3SOKO2+9039mZOAH9mZMdI=;
-	b=R//nBvxBMH+GmEQyyzmB2ImMHQPwnNqqbLrlHLW7RrxH2opp2hpw+7qYFXHDdbuuDdOMTszMrsDSd
-	 wMuk0JXzQDwDvJVMm5C/yQKDZ+oeL/bZVQLKVSTvPg8vOGsBmoFoZrCovc+zrq2sRXkxYCawfKnJLD
-	 Sx40JHIaAOuHjaFpsCKu3v3aZT8C+4sOIxDFxXpQ9Niqs7Tf7DKOIkRpqD+Nt4+4yC8CazgKfVzKI+
-	 1h9WXlRRTV6/qRIEcU+Qb4rSLmZYfNKws/GEoZIITfzOyIyWe1VOIyMCXGYireyfBuS1dOy9UXmr9o
-	 TwDCLV3RyHDGk+TClAnqkeGDl2UV5bQ==
-ARC-Authentication-Results: i=2; mailfilter06.webhostingserver.nl;
-	spf=pass smtp.mailfrom=halserug.nl smtp.remote-ip=141.138.169.246;
-	dmarc=pass header.from=halserug.nl;
-	arc=pass header.oldest-pass=0;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q20BMdpg
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so82666175e9.0
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 07:13:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=halserug.nl; s=whs1;
-	h=content-transfer-encoding:content-type:subject:from:cc:to:mime-version:date:
-	 message-id:from;
-	bh=H9ud1p+sxXCFJf0q+flzG3SOKO2+9039mZOAH9mZMdI=;
-	b=QTrjZlhCB/jimgELdsSK7MGG6wt/cxc1QfcSIhFPMRhWeHLxunWCjWA4YFiczJXmuUuOIMVmdcqrr
-	 XsJSVVOAEv5yEejfzUptzrwyQxhTAh17+fhXQmhiFuHox8/E1ydHSlFX9aCKy1XlA8+XBZB4lgcf4G
-	 ONfjZVnDZKyu3GbyA2n6kImfi4A/ig3wZUQgNbsZEmEuLtDwiwUFIN56RgbsIeff29aC55cwg/Bk+2
-	 7cp5bw15Ptwb7Q6SA4iPmZmqSnxws2VwfP8QgAe2j/zlsdfeo3Av/81l4+YPMXS2YuNhh/d3iw79vs
-	 ieD32FVGJ7ld9P6DaipAtIq1ECvBnKA==
-X-Halon-ID: 2884e8a1-ec05-11f1-aaec-001a4a4cb958
-Received: from s242.webhostingserver.nl (s242.webhostingserver.nl [141.138.169.246])
-	by mailfilter06.webhostingserver.nl (Halon) with ESMTPSA
-	id 2884e8a1-ec05-11f1-aaec-001a4a4cb958;
-	Sun, 29 Nov 2026 15:57:12 +0100 (CET)
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=webhostingserver.nl; s=whsarc1; t=1795964232;
-	 b=ATLnuYMZs97bEFVXsgJjRA8GnIJ2MJ9BKFUzcbKwyXWydKbEigTrJyyfNF/7DQEYY9bFd2gfUN
-	  REzUqKGYQo5vsaDkYAmOOwxQ/ltFDnPoIwfN4uS3NbtrcMCJ/cGA8X6+f3Ehj1NdrJiPaLOXH5
-	  PbwHwPQLf/B3ecXxbQUeTp3mXZjsY0a7oFxSkreMOXfGOUM/r9m7llAcFnrPjDV5YuHr/i5/zj
-	  TA4uPIVvqhmV7CkQ8YECc69eUnkHtb5DDb4JREP2BdifN7LYzqAb+CnuKlsrW321e2r0qal3h8
-	  KElZWNfoa/D/EiOkYI/BHh/VBPravLRIQJkUa6Veotet9Q==;
-ARC-Authentication-Results: i=1; webhostingserver.nl; smtp.remote-ip=2001:4c3c:840f:e300:74ba:49a0:428f:bf11;
-	iprev=pass (host-aqo7femyx2yedspze.pd.heng-w1d1-a.v6.dfn.nl) smtp.remote-ip=2001:4c3c:840f:e300:74ba:49a0:428f:bf11;
-	auth=pass (PLAIN) smtp.auth=gelukkig@halserug.nl;
-	spf=softfail smtp.mailfrom=halserug.nl;
-	dmarc=skipped header.from=halserug.nl;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=webhostingserver.nl; s=whsarc1; t=1795964232;
-	bh=KVFChaGuFufUsInB9QEyzxRWrPr8kyOPurYg+3AT39w=;
-	h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:MIME-Version:Date:
-	  Message-ID;
-	b=si7LZoV4/f8llk72ZXDkuUnvUzm3WnOg/RkR9E0NTqW+mZv73PZIFBz2MXd/aaJLeDahtgvhEf
-	  9/k+qtpZDcSj9hJqfAAnBRg8tNZKpKfIpP8Bf0OzT0+i+g8Y7C5WeHrtYOQpjAg/wA57s4Foj5
-	  1zwkbXK0HG83YzotNcFNBiGjAfOJdQHfpLjeE0JOh+X+qUliQb+ox9F/Jo+XtRZUCEMHTNuo/q
-	  qHUTOAotZ/2Lm1VVWEGP+KyPjsnIVhAJyhy/WDIVDIXsrYpcI65WLOWSdEQAzbSQJMDrynNMDf
-	  plkxbhqfdQSG8TMyrebUZwq2EtBDFufsPVlb7j5FFpoR9Q==;
-Authentication-Results: webhostingserver.nl;
-	iprev=pass (host-aqo7femyx2yedspze.pd.heng-w1d1-a.v6.dfn.nl) smtp.remote-ip=2001:4c3c:840f:e300:74ba:49a0:428f:bf11;
-	auth=pass (PLAIN) smtp.auth=gelukkig@halserug.nl;
-	spf=softfail smtp.mailfrom=halserug.nl;
-	dmarc=skipped header.from=halserug.nl;
-	arc=none
-Received: from host-aqo7femyx2yedspze.pd.heng-w1d1-a.v6.dfn.nl ([2001:4c3c:840f:e300:74ba:49a0:428f:bf11] helo=smtp)
-	by s242.webhostingserver.nl with esmtpa (Exim 4.100.2)
-	(envelope-from <gelukkig@halserug.nl>)
-	id 1xXgL2-0000000Chva-135G;
-	Sun, 29 Nov 2026 15:57:12 +0100
-Message-ID: <e1c20999-1904-4964-a5c5-6055205aea10@halserug.nl>
-Date: Sun, 29 Nov 2026 15:49:34 +0100
+        d=gmail.com; s=20260707; t=1795965214; x=1796570014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GNBnNzAJO9SRVoNUePHFEEn0xyw62U3EUlfM/cUcjHk=;
+        b=Q20BMdpg63e1FcHQryDhsoxapcOpUCXIRRbwvPecaZ+8f+yrQztxpL5Y2p5/FRfuEf
+         kJ0iW5RrM14jmPBygg5qgoJTss+WwtJrHvX9bWqXXvZ9MSucf1CINElTxfJodkrAOAjj
+         5gaRS1mwn8DIOrPnLXvPpSYyYNesWLl1jVSNt2nGqG7OPZ7yInKuzq5iHSQLSpT/hCP0
+         eW2yKPIkdwNHeLuJrIck3NlU8/yC3RjAckYJhm4uo2WE6liesyP4h4TieO5VkFjkq4Js
+         5rsPmfTwZMuK7pkqEFINkU6r2f7BpD/nyQxMmVL2D4zBhA0Fw8Y89pHn171Mk1oDwEXr
+         0VpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795965214; x=1796570014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GNBnNzAJO9SRVoNUePHFEEn0xyw62U3EUlfM/cUcjHk=;
+        b=jH/CfVj6BbnoIVLCn9P3IBkoF1VwvcqkayEimdf6iCYsysVrw9ddYBf71SnVpZzsf8
+         ppVwjliWoub/le24pjO7QKMTR5s/IUbKtYxwapBd4Yt4yXcTHyYj9CaHOlcer6ThtuUd
+         kYM4Nfs8Ft6Uc/n0/XMDJgTQhnIwmBXpt7XtJ1Gyeq2mEsIaS8LkQjw7CXPsj4usnbdY
+         d0HfqypIedeyrasvlv6ERoZA59f6n4uKqdYgrN+SVJ04L33yd1xW2f5SXA7okgEh/Vmw
+         5D7SDL7bUhmN/8lIsWBk/oLiQpJHw0IPvIsvJYo60Nd6ttphmvfJHYAQS/SB5fC2H441
+         wfng==
+X-Forwarded-Encrypted: i=1; AL+hErEGp5RJxsW8K70nzMg3Xq8AAnaTCHWja8yv55ZnFb9oOO6/b0+ketX3aD5mGHASoUbWP8QLWf7Llz4H7g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CrQOOCYXjV7q7kuFYY1y3HiIV6l+Brd2rFBYEDhFGRIo/kPpE
+	aq5PDK56oFWEnY6mzWLlNwLZL5IHEzG7GgdBzgiM+4gBBkgcg1lBAE9a
+X-Gm-Gg: AZFdTZf02RY6wArDSr4HL6uQVDZVupgDP0R4zWUw+Ad5Otr5Nze4GLtKdQvyVBY7o04
+	4Ejj0DKUVJH0V5EVDdqcIhTRqmG05NjErHsTJpjDTar3G0BvTmd0EiOcuNuaJRrqY9kvfjIoYvq
+	ZktwcQki5j1Z5BlRpiTMkFCMk/xeta93OUGTUGCDBL4M8J5t6a/JENajiA508hSkLcEJtp/GNMa
+	TYOP8wsW5DbY4OA4b6/iAhjhV4NpCYJeQnrqCa2GTwYawB225gPHH8Af7e/j/6oTI6OlivylApw
+	LHw1l5KdXFGKrJYKOGVpoVugy5GXlf+lCg+73P2qtn+1KQ9gvSH/5fpOuOOF9slO0lm0e5n2bqC
+	03xlkSHUVoZgPvsZ1h4CADIJupA8g+xKYyAGPDfAUwA6+zJ4hHemrLweaInKfzV52h4LWAvhCGp
+	xEFVj5N5T6B0ebMp463OSu3jx7tLpbQwQusEzLuKmiZWrMtzU5z8ndc7CA/kl19Ok0QVIA7hH52
+	zKbUBCMSlBD1KaVwsSAspEqTiXdBmvp1oav1dewc5WH/TwMqEDhzTkaeIMDhSqlHNdvG8fEPJ2W
+	im19Y5rOpSs/u2dXXtmS26BeerM8mUBtymFZtRaVMkXBmPdYdRHBJWCQ
+X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr659826925e9.22.1795965214120;
+        Sun, 29 Nov 2026 07:13:34 -0800 (PST)
+Received: from localhost.localdomain ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm566831925e9.2.2026.11.29.07.13.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 07:13:33 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: vkoul@kernel.org,
+	srini@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] soundwire: qcom: Take the interrupt trigger type from DT
+Date: Sun, 29 Nov 2026 17:13:23 +0200
+Message-ID: <20261129151323.1879-1-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,52 +98,59 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-sound@vger.kernel.org
-Cc: broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- Vijendar.Mukunda@amd.com, Syed.SabaKareem@amd.com,
- Casper Brokerhof <radartoren@icloud.com>
-From: Felicia <gelukkig@halserug.nl>
-Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R 15.6 inch G10
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Antivirus-Scanner: Clean mail though you should still use an Antivirus
+Content-Transfer-Encoding: 8bit
 
- From ace786b2b47074b88a42fbaeb01c7c839e85b06c Mon Sep 17 00:00:00 2001
-From: Casper Brokerhof <radartoren@icloud.com>
-Date: Sun, 29 Nov 2026 14:44:36 +0100
-Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R 15.6 inch G10
+The driver requests its interrupt with IRQF_TRIGGER_RISING, while the DT
+nodes that give a type for it describe it as level high. The request
+switches the line to edge, and the mapping stays after the driver is
+unbound. The next probe then fails, as the type does not match the one
+from DT:
 
-Add DMI quirk for HP 255R 15.6 inch G10 (board 8D22) to enable
-the internal DMIC.
+  irq: type mismatch, failed to map hwirq-187 for interrupt-controller@16000000!
+  qcom-soundwire 6ad0000.soundwire: Failed to request soundwire irq
+  qcom-soundwire 6ad0000.soundwire: probe with driver qcom-soundwire failed with error -22
 
-Signed-off-by: Felicia Brokerhof <gelukkig@halserug.nl>
+Use the type from DT. Keep the rising edge for wcd9340, where the DT does
+not give a type.
+
+Fixes: 02efb49aa805 ("soundwire: qcom: add support for SoundWire controller")
+Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
-  sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
-  1 file changed, 7 insertions(+)
+Tested on a OnePlus Pad 3 (SM8750; the board DT is not upstream yet),
+v7.3-rc5 plus board patches, unbind and bind of 6ad0000.soundwire:
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index e7ca9d6..ee97bdd 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -66,6 +66,13 @@ static const struct dmi_system_id 
-yc_acp_quirk_table[] = {
-  			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 15-fc0xxx"),
-  		}
-  	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8D22"),
-+		}
-+	},
-  	{
-  		.driver_data = &acp6x_card,
-  		.matches = {
+  without the patch    2/2 fail to probe, no sound card until reboot
+  with the patch       3/3 bind, the sound card comes back
+
+With the patch the interrupt is level and the counts do not rise at idle
+or during playback.
+
+The kernel with the patch also had "soundwire: qcom: Disable runtime PM
+and avoid clock underflow in qcom_swrm_remove()" from Lee Jones' series
+and other patches for ADSP restart. Without Lee's patch the rebind ran
+into an oops in swrm_runtime_resume() (1/1). On next-20261127 I only
+built the patch. I could not test other SoCs.
+
+I used an AI assistant (Claude) to find the problem and write the patch.
+
+ drivers/soundwire/qcom.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index ad28a0fa345d..25c5f3b6d1ad 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1940,8 +1940,8 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ 
+ 	ret = devm_request_threaded_irq(dev, ctrl->irq, NULL,
+ 					qcom_swrm_irq_handler,
+-					IRQF_TRIGGER_RISING |
+-					IRQF_ONESHOT,
++					(irq_get_trigger_type(ctrl->irq) ?:
++					 IRQF_TRIGGER_RISING) | IRQF_ONESHOT,
+ 					"soundwire", ctrl);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to request soundwire irq\n");
 -- 
 2.43.0
-
-
 
