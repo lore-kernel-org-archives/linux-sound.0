@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983810;
-	b=tysFYSEF0QyILqPtgzJS00YB8Y+oGnzdrn6GyVcOHpAiRY6xfW33ZgGotmgKmGvujVWy
-	 AdH2SZtVWDytuW+pnWvsWsAstZBsqfcTxaDZ6kNUDt663ReAuxE+b9JYeSVpYvwrlbM6x
-	 VEnY3vQFIFWSxwbrxFeI2Yqxh1OTbNX7WdbG4TiTAKV2ezQt5kVfD47cqbfjn20fmzCIR
-	 NNf3AC1azQNKAEleIbex2BC0v7GGY2NCocWACO3jdx9sx9CD7gw1v1VngV76mX31dIhxO
-	 upeB8DBIfgp65UmOQi9UG4fxa4cgUw8PCn7Sl7zqG8u7h4gtQSk6kp/MgOyWyqq7cDg==
+	t=1795989542;
+	b=C/ghbw4Pv9v9lDPRfEYGk29xz1IsoAG4Qq89WZORxYRnJy9IgeYBCjLLgW7sfhl2AOlT
+	 n2/x3WGk8blPpKRxhhNxUVq7RHIsQ8Jct8DioIJ0MJDesBajGLXg50wHswcNwR8JPEkII
+	 piUpoEaXbrZ8KNv80FZp6da11VrmpVf9Ct24XDSFrbwmtUTbXoCshBSwZuFEq2uMtame7
+	 VRQAM9TRI3V2HkZij+Ut1852tNg1c0GFh9WB8fQrsIkZi9ujOFI8erW1wnMRqUVSwb0OC
+	 K4njjk81L3WsPUI3nNie3cpJiCj1XyE3kxGBrx0SXhTzOPdVyDq9TBX7gFX7e1NAM7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983810;
-	h=DMARC-Filter:X-Pm-Submission-Id:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UC1GmNjSynwcZ+uW0gLGFq80trKvWEjchDqTofxccoY=;
-	b=y11u2GL3mhDTYFH9z8mfzbIrw6ZADMD2YxPoVXLzqXxHfDQLUfcZuPEwzsh/pRuRuJAG
-	 HTARV5fIXG/HPQAtbL7quHniwaqea/jrjMp+1njgaXV9Y8Up/bzTkq/RieH8vHQi3N2p7
-	 ymY/bEq4zli8/BIKtw28AOZxEgsz45WMEBfuhBnWv6Gg1GEaP+HXFo9guunK7bwVw+NcB
-	 Kb1ucHgCitVSv/cXDq6L5YKhztQlYHD1nrTUuxZKv69OIB60FK+tDGUhOHiV4hFRi4MOV
-	 qpq2ESAEknlbFCrje+QjrQyq5D8gSSmuTIs2gNSar6sBb9RrGdM2bxoKQKQ3/+Ge8DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989542;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
+	b=2ogBwtY/N/umbvpKFzjnOoz5b2DHRMw8gkMPVOBZLdSCsLdUquOl68Oxre0yQR1PqQFF
+	 DD9gdctgPhLBih9AFmCsOoFw0zFJx5zgKxR44WIzm36wSL6hdkXH6shuIHVYD0SrfdzsV
+	 CwNip9EuqwTr0o+JE960ZBbJciO0SiIjW567FMb9rb3xThM7Epxenko21JTQU24Aw8ei3
+	 tTmAat87Bm0xJ20d+jxtS+7uzVHIyhFu93Fa4l5jIuRINqgwnFRogbyAq1nT6vk263LuL
+	 RWMf0u0lST2mzRy41JaekCh61xNKdeMFV7ukn726o8PUFOdLt9bB/4Bi5u1CNkbqSig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phorex.org;
-	spf=pass smtp.mailfrom=phorex.org;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A22606A32D;
-	Sun, 29 Nov 2026 20:23:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A22606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phorex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phorex.org
-X-Pm-Submission-Id: 4jcz9y6dg5z2Scd2
-From: Luke Macken <luke@phorex.org>
-To: srini@kernel.org,
-	vkoul@kernel.org,
-	yung-chuan.liao@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev,
-	okerixx@gmail.com,
-	gopi.kanala@oss.qualcomm.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Luke Macken <luke@phorex.org>
-Subject: [PATCH] soundwire: qcom: wait for the link to stop before gating the clock
-Date: Sun, 29 Nov 2026 13:22:58 -0700
-Message-ID: <20261129202258.2613829-1-luke@phorex.org>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E137E606A329
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 21:59:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E137E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f041f88577so52190565ad.1
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 13:59:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795989541; x=1796594341;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
+        b=MFilI6o4Xy5ONA+OOe7RqPeDqvLkhU+qamYsMR/8n7/m15TTp9p5usGv6CozujcNXW
+         LKI8f3nmdZv73RMTaDNRH7ynAqpNkBpJo1h7W3MTNoDOEooZd4sl3hqvPwUHtoUqVJzu
+         7NjaFUnMdmiCGBcIzOk+E01QD1U0fNUgq8gRMNEMLCQyQyMrkcqD6WMdEJHPcrM2BXoI
+         Eh25eNIzkOuDxh1EuzOgNFS+0M1pHumVvQlr2KSrF4xJMrNcxjf3V4G+qwKThf0rDFzk
+         VMxQLjl+L4a0P0qrL/Ee8IZF0qMvID3WSHGoDTsILMtKVoiqeeb6BxGXyiw4oH0POvdJ
+         W8Ww==
+X-Forwarded-Encrypted: i=1; AL+hErErltFBqIHm4xmwAvLe/4d5xyjobQCvx8ZwNCo7gTMjnXI6H24zrhlYnQ3DkUxoNutS7dqjXnFVRLPyPg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+wgP3SyISdJv8sGUB+Pr/A7UXDvUUh4lilWPsk3mpQ/M3Aylkw
+	GHa7gjiBpOXko48zupF/jqFFVUX8b6dSS17d7UrSKG7+ETeXKMhdCKz0Lw11PE7+
+X-Gm-Gg: AZFdTZc2Dz8u9G53RgH1GP67q71nRKq7zpMuledNJ+wYtcAhyAoKOlr8I9a9iwDphno
+	cmRt2HI1GJ4DXQrELKVO1ZRw3n2/3C51ab1gvk/WqjqmLMsP+dHmvdoxmV1RnKq7Kt/YlVU4b/l
+	IIf33T2NksiW5AZi9Hxz369hNrUNsX4QnCOTzxK1uaT8HR68plf/T//XTUQKsdTnF7+brRn+m6y
+	RhmMLiTg1kfcAcfyT3lxb+BG7q1N6Rw7Atx12reaFRFqV5IVuFlK+MTQUS7P44G4h8baYzmUf/O
+	S1UrfWUTnyOMFybEZGy8PTWhs62nMexZXi5BjR4vjVWNj8KkvA+Y691ltmZlfL2u4zeDgpKhEQx
+	VL+++KbHoeVLTYkrP85gRflGbcRNFgwEMmaTciNBxYFAFK/QagPYNAaiDiZeePcKmBQ5Icl2LjL
+	zGTxUwVkS2WbQv9D+fvCOyz/O3SKEizg2nMVAzh+rjfrrPgHPeY4bN8Wkx9ZC2MJVLDJnWUWRnH
+	0XxsHX+sNgykje6EQ7BbUVHS9XUtjDsuh1eO5VF69FsuGYHmhrlzjwqwDypmvtRGBX8N4ZhyyMv
+	LuZowDBThtZefmCZVPy26DkLfuSjzM2SHxOYxV8Te2O9CipdSoZdI1LNpi7HBXXWP06JYU9FRJ7
+	2SBwRDS6HICicCaEm0VdPCYYfPsNwkBVPEjuMQOZmTnwGJdyfXUpKdrB8hURz4H4qbRzvPd5v
+X-Received: by 2002:a17:90b:5287:b0:3ab:9c73:12e with SMTP id 98e67ed59e1d1-3b41c7c22c0mr31448618a91.6.1795989541286;
+        Sun, 29 Nov 2026 13:59:01 -0800 (PST)
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com. [74.125.82.176])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm51047428a91.13.2026.11.29.13.59.00
+        for <linux-sound@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 13:59:00 -0800 (PST)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so13854587eec.0
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 13:58:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGMEKv9EcmXKJzoapq8lQ5xm+tpl1ceu8f9tWdhX/8NDDbqPEoiJYtXtyPakbUnM7Uci4ytDkIPYZyabw==@vger.kernel.org
+X-Received: by 2002:a05:7301:391c:b0:384:df31:69fd with SMTP id
+ 5a478bee46e88-3856fb6a672mr35426187eec.14.1795989539346; Sun, 29 Nov 2026
+ 13:58:59 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -54,120 +81,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123-omap-mcbsp-tdm-slot-v2-0-3e3aae215952@telaak.dev>
+ <20261123-omap-mcbsp-tdm-slot-v2-2-3e3aae215952@telaak.dev> <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
+In-Reply-To: <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Sun, 29 Nov 2026 16:58:48 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
+X-Gm-Features: Aa3M54oviliFwPbzX0s9q7PkushjzBH1u-DJ63XdA-LUkFx6BIsdbKQtMtoDgRQ
+Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>
+Cc: Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On a Lenovo ThinkPad T14s Gen 7 (v3.1.0 controller, two WSA884x
-amplifiers), the speakers are intermittently silent when playback starts
-after the bus has been in clock stop. The kernel logs "SWR bus clsh
-detected" and "Parity error detected". This is with commit 6c067677192f
-("soundwire: qcom: disable the interrupt before gating the clock")
-applied.
+Hi Jarkko,
 
-swrm_runtime_suspend() gates hclk right after sdw_bus_clk_stop()
-returns, without checking that the frame generator has stopped. On this
-laptop, hclk is the clock output of the LPASS WSA macro. Disabling it
-clears the macro's SoundWire clock enable, so the bus clock can be taken
-away while the frame generator is still running. In a trace, the frame
-generator was still enabled when sdw_bus_clk_stop() returned in 13 of 40
-runtime suspends.
+On 11/29/26 3:04 PM, Jarkko Nikula wrote:
+>> + /* Rate and sysclk the slots were configured for */
+>> + unsigned int slot_rate;
+>> + unsigned int slot_sysclk;
+> Is there need for slot_sysclk tracking if omap_mcbsp_dai_set_dai_sysclk()
+> would reject changed frequency whenever mcbsp->configured? Now it checks
+> the mcbsp->active case.
 
-Qualcomm's downstream driver sleeps 100 us after ClockStopNow. On
-controller versions above v1.5.1, it then polls the link status until
-the frame generator is disabled or a retry limit is reached. Only then
-is the clock released [1]. Do the same; on timeout (about 50 ms) warn
-and gate the clock anyway. A single read was enough in all 40 traced
-runtime suspends, so the usual cost is the sleep and one register read.
+Good point. I added it because set_dai_sysclk() only refuses a change
+while McBSP is running, so the sysclk could still change between the two
+directions' hw_params(). Refusing it while configured covers that, so v3
+will return -EBUSY there and drop slot_sysclk.
 
-A 2.5 s tone was started every 15 s, each time after a confirmed runtime
-suspend of the controller. Without this change, 34 of 120 starts were
-silent. With it, none of 120 were silent and neither message was logged.
+>> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
+>> +{
+>> + if (mcbsp->sysclk_fclk && mcbsp->in_freq != clk_get_rate(mcbsp->fclk))
+>> + return 0;
+>> +
+>> + return mcbsp->in_freq;
+>> +}
+> What is the case when mcbsp->in_freq != clk_get_rate(mcbsp->fclk)? Does
+> it mean below omap_mcbsp_dai_set_dai_sysclk() is called with incorrect
+> FCLK frequency what SoC is not using? Maybe mcbsp->in_freq !=
+> clk_get_rate(mcbsp->fclk) can be validated already there and return
+> with -EINVAL?
 
-Link: https://git.codelinaro.org/clo/la/platform/vendor/opensource/audio-kernel/-/blob/5adf8aa04e8f4d987a398c8be3e3d3cfd2feb9f9/soc/swr-mstr-ctrl.c#L2886-2895 # [1]
-Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
-Assisted-by: LLM
-Signed-off-by: Luke Macken <luke@phorex.org>
----
-Based on soundwire/fixes. There is no Cc: stable because I have seen
-this fail only on this laptop, whose devicetree is new in v7.4.
+Yes, that's the case: simple-card's mclk-fs calls set_sysclk(cpu, 0,
+rate * mclk-fs) in hw_params, and clk_id 0 is
+OMAP_MCBSP_SYSCLK_CLKS_FCLK. McBSP has no MCLK output, so that value is
+wrong for it.
 
-Gen 7 tests and trace: v7.4-rc4 + 6c067677192f, soundwire/next, the
-Qualcomm and sound branches queued for 7.5, the pending patch [2] and
-series [3], and this laptop's out-of-tree patches (none touches
-drivers/soundwire or sound/). [2] changes the same function; the two
-patches do not conflict. In the same test, none of 240 starts were
-silent with only this patch's sleep, and none of 120 with only its poll.
+v3 will check it in set_dai_sysclk() and drop sysclk_fclk, along with
+omap_mcbsp_slot_sysclk(). I'll refuse it only when slots are set: as
+clock consumer McBSP ignores the sysclk, and a board using mclk-fs for
+its codec would otherwise start failing hw_params.
 
-Limitations:
-- A ThinkPad T14s Gen 6 (v2.0.0 controller) does not fail, and I do not
-  know why. It ran Fedora's 7.3.5 kernel, which does not have
-  6c067677192f. With that kernel unmodified, sdw_bus_clk_stop() also
-  returned with the frame generator still enabled in 8 of 99 traced
-  runtime suspends. Yet none of 120 starts, all after a clock stop, were
-  silent. With soundwire-qcom.ko rebuilt with this change, none of 120
-  were silent either; 39 of those were confirmed to follow a clock stop.
-- Not tested: controllers other than v2.0.0 and v3.1.0 (up to v1.5.1
-  only the sleep is added); the multi-master mode in soundwire/next,
-  where the dependent controller's runtime suspend returns before the
-  new code; the "link failed to disconnect" path, which never ran.
-
-[2] https://lore.kernel.org/r/20261128-sdw-qcom-irq-v1-1-d053ac530faa@oss.qualcomm.com
-[3] https://lore.kernel.org/r/20261125103825.936939-1-srinivas.kandagatla@oss.qualcomm.com
-
-An AI coding assistant (Claude Code) traced the driver, found the
-downstream handling, wrote the patch and this text, and ran the tests. I
-have reviewed all of it.
-
- drivers/soundwire/qcom.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index 147e55b7a6..588bd6acf4 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -915,6 +915,30 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
- 	return ret;
- }
- 
-+static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
-+{
-+	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-+	u32 comp_sts;
-+
-+	/*
-+	 * Downstream only checks the link status from v1.6 on, where HCLK
-+	 * and MCLK are decoupled.
-+	 */
-+	if (ctrl->version <= SWRM_VERSION_1_5_1)
-+		return;
-+
-+	do {
-+		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_FRAME_GEN_ENABLED],
-+			       &comp_sts);
-+		if (!(comp_sts & SWRM_FRM_GEN_ENABLED))
-+			return;
-+
-+		usleep_range(500, 510);
-+	} while (retry--);
-+
-+	dev_warn_ratelimited(ctrl->dev, "link failed to disconnect\n");
-+}
-+
- static bool swrm_wait_for_frame_gen_enabled(struct qcom_swrm_ctrl *ctrl)
- {
- 	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-@@ -1886,6 +1910,10 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
- 			dev_err(dev, "bus clock stop failed %d", ret);
- 			return ret;
- 		}
-+
-+		/* Let the link stop before its clock is gated */
-+		usleep_range(100, 105);
-+		swrm_wait_for_frame_gen_disabled(ctrl);
- 	}
- 
- 	disable_irq(ctrl->irq);
-
-base-commit: 6c067677192f054bbfa815caf04f536bb8dcdee2
--- 
-2.43.0
-
+Thanks for the review,
+Joseph
