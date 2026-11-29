@@ -1,93 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969289;
-	b=t+TmLF9NaDDBKLqext00H6mJlpxqk9yqHuQf0+KJYgZyFNHq4er/1kASuZP2yt6WaJkF
-	 wuVweaO8q4CiXaVycQGBVxyupH3o1IDQcCKs2/ZIRj1CVQ/p1T53TE7YQ21g79mmHEWee
-	 nMqU5zkPjfM3+DM36atcHipKuT3LWAGzIZKT5h/YqkR3VVibVZc6r8w19bSJIIBjejVoN
-	 /Slhrdhk8HeWuhHIuHGIMBy49WpOQN2/SAp7V4nh4Y/+ThPncARdd53Uf70QRBK7d6krB
-	 GcdR4T5kG0Tj/O6lXHWXLYuFTbVGDDY7yvhtIhndCYOpEIK2ui3xuOBP4fzTZ6tHCfA==
+	t=1795969710;
+	b=TTFfEr9TQ08iL93lrNDqXsH6r2UcgWCnSGb+ikzOXgqEOAkzdy3OusjJ/EIFsjtZMKGe
+	 oRm3T2BCOeCIy6KWNMVT43tLaQmUMEts9Ss1ndOekjTXObB+krldOICU2hHeuZF0WgYok
+	 /xFC7smcWCxjEzpFXNxzh127vUVmahTAMVGsAHtrh0Ttok7PqBkgd2wHH81thO+oD5lh3
+	 QjxxwXByFsqYt+VSamto/dK+czBCcot5oqjjRr9zf2L/PgAEAn5+vUyhGFH3NQ+N9Ku0l
+	 f8YIP+b8x7JWwtYtGzs3B5c9dz6MmYb2V5wXFOo6M5G+HpKlHu7hcqUtAvck5owXXTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969289;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-	b=PE38gfUEZu6mVPwdFsoo4fosJXVtn9NA09Jy6gAz67zjr72Ra9IJZlrVOWtgOAYO5lc2
-	 eg3bGpO+yt2twtKOgWIZaCZpX2rSkseg+Xd5qsmVrT97hAf+ze/MfXmRppsRgXpwsHS/w
-	 aG1cPhHp9MWiaCVtOd1RnEC6cAXRSsRsOIBdO3GnED+iwUdbv2dvBUKNsgBCARGX3DgkQ
-	 vcx38JEUqqIrPCvSGEueMVEpIyE7MWDW0IopE/7HmZNxng7LDYOHzEw8HL871H5AfGo+w
-	 mJfG51DHTinXr9pmZu9YErfGfHqX5FMLGABEEDmdkZsdSzyyIBNxhtYcHu1cW1gqAFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969710;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=mfKnK/yAj+2ekQUy2qkal6cji4+2/SOTFoPRil1e4zE=;
+	b=VkncBMKn/NLsxY6einokgc5MH5u1f7+s6xWG23mqFknGCzTxbKo3Vtjr6BJ5W1NhYcRc
+	 /cLmGZgv/NeP5BCaQ/d9+b/5qrvSrY6nm4dtlxMUstQkGyxC6em55NGVLbM6wc0PT3PNy
+	 Tnfof0ygzkNWG/xhFsZEROTG427JhOgpGwouhWoqHrjYbxMdLC2MDW6dlVIFh7erd9Lyz
+	 6AX6mkKt6G+9VMY07/ojMgN9bbbQsz409mqmPZAwEOsbRKjvlL2czX/7/xeuGoCvi3Lco
+	 8Fw2KCl0hjiu0+k1aLQq6izT7vJ+iIhTo3h22RjcCaPMB0kizYreYhs63c3S7ilRmnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXNloyvl;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=S8uuNWxc;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED64606A323
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 16:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED64606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D794606A31C
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 16:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D794606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXNloyvl
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1835232eec.0
-        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 08:21:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795969288; x=1796574088; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-        b=NXNloyvlSCH6lW80L/jVDh7rOXZLGV6kX3IfFzuSxc+/1yRhgZlh4AG1G81h8P3jL1
-         SENWhfsu2bhfk08kOrn/fnLylt/ryx7lhaXgyVVp4XAjvyvSpRxJ9Nm2H4ebBKPYKRGd
-         6m6dMrXHDuHfpf2qXXCCi4riOLlYI708oxU949p+6pR4BUkDYVo3ZqhwFqI9XBsOkuV9
-         Vezeg3XOa6Y6pJhtbQA5vFoUzM1BFStdA6WA8EmLH99mtg2i+CzW6nYunijFF6J28nEK
-         0oaIwbfCX3syJEwJ53E4KTjDV0MqFiU82DoJmXNegeK1b9sZbiau8ZFkZlmoBREuTFSP
-         kw8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795969288; x=1796574088;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-        b=dhWq5KYvAULZbG7NmvqJ0+WEHjgAmo8bKNliF+x+0xWdP2nEGLhP+qKvKqGoKn7ICQ
-         vZ9VhARhhtKQiM0gJVyYP/ToS7L/1JYBBE0bdeVHNRiW1vl41OVNpYp05LHvWOFzGsfY
-         5DdRjytaHAJGVYV78tQ0JyV5Qw6iu2AbdFOEI8DgO0TQ6oVzfQS03HmmigOxOwKVo0DC
-         QckyuUenRJYthsAGXBI9un4Yhz2ZzzPqMbs7aWU3BawCoaqHcWHyQ9swuPCNP/5bfDng
-         0O7RyW9FsuvwkJ/YjxRQv6jlkhTCyL/GZPkz7EHIS/+/Ssx/oMya6gHtmzf+rvQhW3o6
-         dZGQ==
-X-Gm-Message-State: APuU4Z/u8gET5W4z9HIKpSw4bunfppd9yDOB1w0NLH+cnWujEhsS7seg
-	k2GoMWNw23G7haMyy5rUMRSn+xllvtGjqh2KLFpZUhRmJNQo2HAdEWB/BkxDKrFb
-X-Gm-Gg: AZFdTZdOGl4PkkkQ0x9v8hWsMA951SSf0qhbBznfCEEz2qifqT0y2g5zBhXhfDsK0eZ
-	JOizUKGKBMkqhoyrAP3XiFaYh6c2T64p1k1TAlEyXvFp+GASoih90fM1/amdB1IGEWWriWTQVH5
-	h8Ea+5hc3nOEQuJPUcrYFUaYQB4KTaw15OdQFv2Fg4jnLeh5O/ltdQOAGl32aBSFHgfmA3aVh1I
-	+67eX1Hkj/hkQw5tHggnX0xODtecbapIpygE/tC2YYYpflYTzAqlYhw0V8PBW1xoPjGqHShpiZU
-	iqhOciIe9TEQO48u26r5/fSxzFUjW3TV7H0TqygKavpxo0yIo1uIbksmQbnOGFG0av7L9Lcry4q
-	gCiD7/h5xh/7XORE9U33s52uo8DjTPkDt2b0V56vB8rRMTEDz989ugMB10ndkOwsXVFpLxRv/bK
-	bRInEAahEm9b7xPnFYLGmoR5C+NjX9ViJFxMWVbfUK9hNPDz33aigsOZWXZ3IZTMZY4QR94z5iV
-	CdAGKX1wNQvhwPFwW8xFgIASgFqlZ7gVPWSD2lI1b3c0owmN9sq5SzOzFFSQ1dCQwDda2Qre4/9
-	YxoRqqrClHEb4Zf41NbvYd+3CSI=
-X-Received: by 2002:a05:7300:bf27:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-3856c9a7dd1mr33951920eec.3.1795969288457;
-        Sun, 29 Nov 2026 08:21:28 -0800 (PST)
-Received: from isthelight ([2a09:bac5:d469:137d::1f1:19d])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm58972711eec.9.2026.11.29.08.21.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:21:27 -0800 (PST)
-From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Kailang Yang <kailang@realtek.com>,
-	SungHwan Jung <onenowy@gmail.com>,
-	Breno Baptista <brenomb07@gmail.com>,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Subject: [PATCH] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
-Date: Sun, 29 Nov 2026 23:21:19 +0700
-Message-ID: <20261129162120.38166-1-nguyenthanhnhat397@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=S8uuNWxc
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56645605b;
+	Mon, 30 Nov 2026 00:28:24 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	kuninori.morimoto.gx@renesas.com
+Cc: linux-sound@vger.kernel.org
+Subject: [PATCH] ASoC: ak4642: Release the output clock provider on teardown
+Date: Mon, 30 Nov 2026 00:28:23 +0800
+Message-ID: <20261130-7242f82796-u03-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,113 +57,63 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22822e36e03a1kunmaf84e3504a2bff
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0JPVkxCTRkeGkNKQkgdGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=S8uuNWxcHuB1MS/I3Lse17PlrxQ+02GQWZzbsCJFa8vlx1Ns1M6w/mHs+1xmyjapH7KG3JjNs9UJkyI6svyegEw7iD51fjicQHdZZmGmN0sVNhKBMzxGf9mkCIydgKxtCI8eAOdd/SyTPFWlwOhq11K2f+9CJqFyjl1JVj1bOGk=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=mfKnK/yAj+2ekQUy2qkal6cji4+2/SOTFoPRil1e4zE=;
+	h=date:mime-version:subject:message-id:from;
 
-alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
-combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
-Because COEF 0x45 is not preserved across S3 suspend/resume, the
-headset microphone stops working after waking from sleep.
+The fixed-rate clock and its OF provider remain registered after
+probe failure or removal. Manage both registrations so that the
+provider is withdrawn before the clock is released.
 
-Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
-on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
-HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
-1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
-pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
-headphone audio distorted and the headset mic non-working until the
-headset is unplugged and replugged. Restoring COEF 0x45 first and then
-pulsing COEF 0x4a BIT(15) restores both cleanly.
+This issue was found by our static analysis tool under development.
 
-Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
-COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
-HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
-PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
-remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
-(which chains to ALC2XX_FIXUP_HEADSET_MIC).
-
-Verified on Acer Predator PHN16-71 with a custom build of this tree
-across cold boot, S3 suspend/resume, and unplug/replug.
-
-An AI coding assistant was used to analyze the codec driver behavior
-and interpret COEF register values.
-
-Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
-Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Fixes: 171a0138ab75 ("ASoC: ak4642: enable to use MCKO as fixed rate output pin on DT")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- sound/hda/codecs/realtek/alc269.c | 25 ++++++-------------------
- 1 file changed, 6 insertions(+), 19 deletions(-)
+ sound/soc/codecs/ak4642.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4ccbb10ee7e0..bb88ab43bce6 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -1477,17 +1477,6 @@ static void alc245_fixup_minisforum_jack_detect(struct hda_codec *codec,
- 		alc_update_coef_idx(codec, 0x4a, BIT(15), 0);
- }
- 
--static void alc245_fixup_acer_hp_jd_reset(struct hda_codec *codec,
--					  const struct hda_fixup *fix,
--					  int action)
--{
--	if (action == HDA_FIXUP_ACT_INIT) {
--		/* Pulse Reset HP JD */
--		alc_update_coef_idx(codec, 0x4a, BIT(15), BIT(15));
--		alc_update_coef_idx(codec, 0x4a, BIT(15), 0);
--	}
--}
--
- /* turn on/off mic-mute LED per capture hook via VREF change */
- static int vref_micmute_led_set(struct led_classdev *led_cdev,
- 				enum led_brightness brightness)
-@@ -3060,6 +3049,7 @@ static void alc285_fixup_invalidate_dacs(struct hda_codec *codec,
- static void alc_combo_jack_hp_jd_restart(struct hda_codec *codec)
+diff --git a/sound/soc/codecs/ak4642.c b/sound/soc/codecs/ak4642.c
+index b099fd7c9eb2..4d228e97e2e2 100644
+--- a/sound/soc/codecs/ak4642.c
++++ b/sound/soc/codecs/ak4642.c
+@@ -610,7 +610,7 @@ static const struct ak4642_drvdata ak4648_drvdata = {
+ static struct clk *ak4642_of_parse_mcko(struct device *dev)
  {
- 	switch (codec->core.vendor_id) {
-+	case 0x10ec0245:
- 	case 0x10ec0274:
- 	case 0x10ec0294:
- 	case 0x10ec0225:
-@@ -3990,6 +3980,10 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
- 		spec->parse_flags |= HDA_PINCFG_HEADSET_MIC;
- 		break;
-+	case HDA_FIXUP_ACT_INIT:
-+		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
-+		alc_combo_jack_hp_jd_restart(codec);
-+		break;
- 	}
- }
+ 	struct device_node *np = dev->of_node;
+-	struct clk *clk;
++	struct clk_hw *hw;
+ 	const char *clk_name = np->name;
+ 	const char *parent_clk_name;
+ 	u32 rate;
+@@ -622,11 +622,14 @@ static struct clk *ak4642_of_parse_mcko(struct device *dev)
  
-@@ -4644,7 +4638,6 @@ enum {
- 	ALC233_FIXUP_LENOVO_GPIO2_MIC_HOTKEY,
- 	ALC245_FIXUP_BASS_HP_DAC,
- 	ALC245_FIXUP_ACER_MICMUTE_LED,
--	ALC245_FIXUP_ACER_HP_JD_RESET,
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED,
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- 	ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO,
-@@ -7483,12 +7476,6 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC2XX_FIXUP_HEADSET_MIC,
- 	},
--	[ALC245_FIXUP_ACER_HP_JD_RESET] = {
--		.type = HDA_FIXUP_FUNC,
--		.v.func = alc245_fixup_acer_hp_jd_reset,
--		.chained = true,
--		.chain_id = ALC245_FIXUP_ACER_MICMUTE_LED,
--	},
- 	[ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_mute_led_coefbit,
-@@ -7679,7 +7666,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x166c, "Acer Predator PH16-71", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1679, "Acer Nitro 16 AN16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x169a, "Acer Swift SFG16", ALC256_FIXUP_ACER_SFG16_MICMUTE_LED),
--	SND_PCI_QUIRK(0x1025, 0x170f, "Acer Predator PHN16-71", ALC245_FIXUP_ACER_HP_JD_RESET),
-+	SND_PCI_QUIRK(0x1025, 0x170f, "Acer Predator PHN16-71", ALC245_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x171e, "Acer Nitro ANV15-51", ALC245_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x172c, "Acer Nitro ANV16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1731, "Acer Predator PHN16-72", ALC245_FIXUP_ACER_MICMUTE_LED),
+ 	of_property_read_string(np, "clock-output-names", &clk_name);
+ 
+-	clk = clk_register_fixed_rate(dev, clk_name, parent_clk_name, 0, rate);
+-	if (!IS_ERR(clk))
+-		of_clk_add_provider(np, of_clk_src_simple_get, clk);
++	hw = devm_clk_hw_register_fixed_rate(dev, clk_name, parent_clk_name, 0, rate);
++	if (IS_ERR(hw))
++		return ERR_CAST(hw);
+ 
+-	return clk;
++	if (devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw))
++		dev_warn(dev, "Failed to publish output clock\n");
++
++	return hw->clk;
+ }
+ #else
+ #define ak4642_of_parse_mcko(d) 0
 
-base-commit: 0910688e9191b9cd32cd49bb459a9d2d797c8f77
+base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
 -- 
-2.56.1
+2.43.0
 
