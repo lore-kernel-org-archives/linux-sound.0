@@ -1,107 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938156;
-	b=pk44gWip04AxekOc0ZE5thZZcwfXaOyjWP/0oxteILG+irQBrA98UrU8wHPPXgrzF8+W
-	 Y0IkTMoC1Dcfj1ielZ2U2zbmJt5IAf6/HoqxG7xx+G2hLGvKSMqSf6RL0rOG94FG9BhpY
-	 iDMoLIadkf9WjiiStJIgF9pUqQSOP3djYjfRYyqLpT9crJXv5cxFq9ZqOCE9lDjrh5Nhu
-	 Go9cc1P/CALy1f+XgfZ7lA7+1mqT5IQ+Jf7+jddH8WWcPhfRktncGHPDw1DmJ63dtd09o
-	 otNmPXbhptDzzor1iXG1NuFU0/WlBMVyliEg9Hi5J1ZyP2r4LkHIaR6tX1bF6+EKzmA==
+	t=1795939951;
+	b=pGOUXEWeKHho1RjlejnnA4XL6ghDNO3IM1iXmJ/QRlCMfO4K6NFnyuBG6DWIHQqdGgXR
+	 6bltX+CbY1VxijTjLvD8gBmcrn+9Vh7OCP45eP9Msd/XDItYAPXgHC5ok8iq3gOYAwXLd
+	 yFPtvnKyrTvCg2VgDzM63IyaL1UaOrZAadk4PoKdlFIupyV2t1V6hvsN1rLqK66LuJByZ
+	 GixT+0UyDDYJhU2B6awDFYYWzZ/7EVe/DCMmKSm7owciaoRNsGAWJQV1x9OPg4dv0ZxkQ
+	 7VFLpfitSVx/iWvShLI83jYTjV3SCNjzRioRHpgajeZQsxOCzHaKBcxwylRLdRvyGfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
-	b=IFwD1sCnQOJhOu9dn3pLIRLpQD0QUGEtoa7KP8e+MY7Jo0gJ4i5hF7PDsTLs5oNj0app
-	 vXJl8Z4nddcahI3gqLtBL50ibticm4szUVcEkm6O7SM3QbNDwkrfs4Sv1oePoKVzTNxad
-	 2faQ7F1jCYHmvbiTvU2HKGut/hNnSU0mJVJswYeKUNgTpTpXd8B5+xCSDnWK4J0xgc5W0
-	 Rcc/BdYRX0yoMZlNXMkX44bVEQgs/SikfGUAB9H+j9QTAlFMRWSm+fBTfGQSC1pCtaEm3
-	 ypFbC/aEORnSzxgg3/5JkYdEFSoXv1Kuz7F+gpof3pgUgGU4vmwcnBvfGp9aBdDaXdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939951;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:
+	 From:To:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=zZG0ts+gVTrnxYCWuOSx9tCdLpjwbb7JZMTV5RxdQyk=;
+	b=43f8pZDqjgsowksNxIye2GlIIZV/Cut5DeAuy2kWWWzg4v/+QlDRXVxZIekY1gPKldoP
+	 TF+ZjqkXingShSNm22hSsw6Z3g8JzS0hSNRWhh1W7WbR+KPK7kgdNsjjVQUwRXgBkAhpb
+	 pfd2Ml7mjEu8Uei8mB78iWGDJUJtgEearbLXPrxvpFvwzZIWblSNwE1BBkrQzhmdllOXJ
+	 bHb+3yXqi6zA8I7J9fBtBBW66Bll+Z/fqI6OXtGrmUXdmLtKKpkBnO7ArF7zgVCjwN12F
+	 vHcrAO62+5ehC58il1/QxwplEQiPURD/OMAMcCBxRqLuFtocrQK2UJdpuuIFjr2b+MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI0YNnio;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ilias.sh;
+	spf=pass smtp.mailfrom=ilias.sh;
+	dkim=pass header.d=ilias.sh header.i=@ilias.sh header.a=rsa-sha256 header.s=fm1 header.b="p/MPy0Yi";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="NS/+EfNe";
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5872D606A323
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 07:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5872D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C121606A31C
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 08:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C121606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ilias.sh
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilias.sh
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI0YNnio
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb77a462c6so73803025e9.1
-        for <linux-sound@vger.kernel.org>; Sat, 28 Nov 2026 23:42:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795938154; x=1796542954; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
-        b=YI0YNnioJQBrQw5IMZMrQYbMPy19SU8LGELePx06iNtCBMD10+v/9OOaFLOo9hhgYf
-         85qYzYGBe1zxI8ewgoT2C2fEgGMfWDY5WP8IoK3RixKSkGZHWe0nwYz9rFl0H9CJSkEQ
-         Z+CteZBNrz8Dq7WwK4nJxlfWnBbQOh3N8mEXv92hLoIOrfjJbVC3igJQgE2nsxT+UFcG
-         z2WQcRe9eThkeXVCR/KEfutQ9ZIQAua9EVu3HWWidmROsnwj9w+zjr7CUT5ojPKYyjDd
-         fCzOgRnNl/1G18KvNFokbZPVWbDLowo2nKXaJ2FQvVs++Tgikgh2Q0tW9cjAVA8cBtBN
-         YE3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795938154; x=1796542954;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
-        b=rBzwEXURw/d6AR2MDB6kuT1l2KeJQ+uYuPQHgAwnfnf5rU8cTl9iZTxH9eSsZqh3Gt
-         yWdHHHz7SkjAp+9vUoOXq6q2giV5+Y1A7Yf6smYj6LT0yburEnla2ZfQ2R4pPDPPbAC+
-         igNg43gMw+g17R65icsSb0QWZvRmZ8PE6r7ga2HBvNXDOmIlpUzN0SEeAs/hmf8Z4we7
-         sIpx7nygZWFZCBo0s3VQGefqInfF0XV3Q+S9XDijyC77QHDvmiuFhLZ0Wj4p9eym5iDB
-         0SN7MU+q7cQPGisePjThePs/Xb/x1nIgJTG5O9H8ICo1NaEhm9g65qpXnjSJccLD8w11
-         pG2A==
-X-Forwarded-Encrypted: i=1; AL+hErFarLmxf9LsN+9lxxx4+/RiWX/uhabF3B2iG6O4rn1ONoAZgzQFxkKskyjmAC6B9MWpLjKSyoXsCOhYGg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AaN5S/aWUmMz3SAu9d8AJURNmHZV2Vw/aAGaUPAlAtP2Mufu5
-	YhJPupgrYOZScXIi5ZvBhdEJn3jq0ivPOhqYcLRoMVI7+diwDXhpXopD
-X-Gm-Gg: AZFdTZfOu1maE8sEau/QtWE+HX1HCL7iyX2IGiqSawMFaDasaKP8zGElUzCLeIzqmXH
-	lnL4brf/3wGlJ0zr+wArxe/8YNI7brokd/HDLty366Z/1ZSZzIdxbLTxMbxQImsCxIFtFPPPFUa
-	NN2NyRT173BnIh+E3GNjyv9aPZaR4B6LI3Wgd05DPfDPiH/18Way+QTieaWY/JHi7EzCLqxWbUj
-	sTmEEo5+SUyhCRcTuItZRezBGOz+5sxtIs30zbVzUoV1efVEZyDs+JnVCcHqgPzY43PsegUS5aM
-	lQvbp07fkKO4FBWyan/nF4n99+20L1nJbHlG9zC0zsmvluCGCgV1OjW2ju1o9HnRCahjq3xTzJ/
-	5y6LyPQ6rldFLkhu7hElA/So+F+6l02dvEoqjbUb8DzMauoi65gjQjD+mqiJPEv5toGv0JCqgHK
-	ZrC443IEPntEZYkiOKKOIoCvuLbVfRyQNGLIGbNZtNxvReSVfDIv+wQZpHT9Ek7QRSCBBiRJ3ey
-	9/HGufDrMHZ/thQrG1hxxhxW9GLJLCHNruYPb/sBRZrtyHfcCKxuxPP+DZTSEJP/xkicQLCmy2K
-	vBFcqf/umLx4dih+8DU0Povd0dzJDSoRdkqQRY4FCdlQQNO+dZomG5SJg5Oqc5v/kjEPZmty
-X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr632400085e9.15.1795938153546;
-        Sat, 28 Nov 2026 23:42:33 -0800 (PST)
-Received: from [192.168.0.220] ([84.117.81.82])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067846esm603097255e9.4.2026.11.28.23.42.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 23:42:33 -0800 (PST)
-Message-ID: <3da13e9348af47870f86739ce97dcb13fc2334e4.camel@gmail.com>
-Subject: Re: [PATCH 0/8] ALSA: hda: Add AW88399 HDA side codec driver for
- Lenovo Legion
-From: "l4b.bogdan.barbu@gmail.com" <l4b.bogdan.barbu@gmail.com>
-To: Thomas <cyberfix@gmx.net>, Takashi Iwai <tiwai@suse.de>, Mark Brown
-	 <broonie@kernel.org>
-Cc: Marco Giunta <marco_giunta@outlook.it>, tiwai@suse.com, perex@perex.cz, 
-	lgirdwood@gmail.com, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, 	rafael@kernel.org, lenb@kernel.org,
- hansg@kernel.org, 	ilpo.jarvinen@linux.intel.com,
- linux-acpi@vger.kernel.org, 	platform-driver-x86@vger.kernel.org,
- wangweidong.a@awinic.com, 	nadim@symbolic.software, imitoy@imitoy.top,
- munzirtaha@gmail.com, 	yakov.till@gmail.com
-Date: Sun, 29 Nov 2026 09:42:31 +0200
-In-Reply-To: <204bfdd7-04c7-4fa7-8626-0fe5f5c0e757@gmx.net>
-References: 
-	<DS7PR19MB77247D9AD698CF0FF37DB58BFCC62@DS7PR19MB7724.namprd19.prod.outlook.com>
-	 <06572961-d2c6-4de5-9102-2b5fc6d5ef5d@sirena.org.uk>
-	 <87se548s81.wl-tiwai@suse.de>
-	 <204bfdd7-04c7-4fa7-8626-0fe5f5c0e757@gmx.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=ilias.sh header.i=@ilias.sh header.a=rsa-sha256 header.s=fm1 header.b=p/MPy0Yi;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NS/+EfNe
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.phl.internal (Postfix) with ESMTP id A4187EC0950
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 03:12:29 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Sun, 29 Nov 2026 03:12:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilias.sh; h=cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1795939949; x=1796026349; bh=zZG0ts+gVT
+	rnxYCWuOSx9tCdLpjwbb7JZMTV5RxdQyk=; b=p/MPy0Yiauevo/YGzeuSlcW/SS
+	du3xmuUKVHMniiVtFu51/v44NN+Ba9lq+IYV/GPpzpghcI1quv6kNmv58Oz1TggR
+	LDPBXWkZ9TwNUTie9xMYVE2uYZA4i6JhAXeg+NOzsMiTDU75f46d9O0kKBcAgBzE
+	Ct5OKNY51LBuHhVYX0U9AGRaryDfkQBs4XQab3clSBsQojZIrEQ+ZoP2u/zwQRSl
+	Tswe97NvmE0JFNfDdxFt+BFjpiF+yTJYze4nlDBzeDXqg7+UDIxmMusGrqab6t6w
+	Dltt3BXwgr6zLYGRJkSt5nv4pGD+5VKxyUCaN1hFiTLl1/Zl8JeC0FCPaOew==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795939949; x=1796026349; bh=zZG0ts+gVTrnxYCWuOSx9tCdLpjwbb7JZMT
+	V5RxdQyk=; b=NS/+EfNeOivEkNQxkL+G191eJhnf2Ebp34+hqZHFbKVkz2pHDG9
+	ZSNt8KLjICCzRqt0rb1eoYD0F3N83/Qdebd8t0RmIAkeBswBwiFka4hZThOF0sx1
+	F3E1axAszc+RVCsTqpPX/jCTlHzlBr9WK5X2vgimYYbE7XyRGeLdvPvq7AX0LFn6
+	2+s6PZzhwGEbewdPkntDOEdy0kQlUmHt30odZXqntvrVd0H8V1ww2s3GVL/MUIjY
+	uMyMQUf7q5A+WZF3ZH66gLOrCG0kGXF3FdhYGPwRta/g/nOBALnx3YNjnn5IajVn
+	dtUciwQOXyuiDzexlDfAzWf+jbTEdJ8E2SA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ilias.sh a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795939949; d=ilias.sh;
+	mf=PGlsaWFzQGlsaWFzLnNoPg==;
+	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:UzQtHOrWMv8jnAtDlX9tx0Xqo+czhV/QMaRLxBBiUhQrtL+
+	ahBSC/oCVcJRwMESxsB64lUFAfaP2sFPqncyx4lZGzBENNJ3C5593xmTKN85/nHz
+	7QGkbLlAFgaYtrkvjag6xMslY9da4YeBWWGIZBAafquejc00eXvXH/vw8fqbrAQ5
+	dw4UIskI/g1n4YIH8mEQcRFcLDkKcHEn2FMLMIsM7r0erIHbDgIWsnhnZG+vFHYP
+	cX/F5Q/1B5RYIrAyIGAVuDVu5jEIRpHCRssggkoPC2lrOSpl1k3i4zaX+xy7A/97
+	VlzgiURyZh9TG/z7WukiwERVt7L0m1NbraqfsxQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-language,content-transfer-encoding,content-type,date,
+	feedback-id,from,message-id,mime-version,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:CLDXK8RKqMrHFidGUHTo1unAajmWhuq0bHr/3ztiji0=:3sfnIHkGNc1bUG+bnOtAxqOvK1U3unzNZXXLhyVEoVg=;
+X-ME-Sender: <xms:bd4La9DUFbgOKTbhtV9JFAJ40IDuEUGdVGQDhUDXBSbbr8ZXbAMeUg>
+    <xme:bd4LayeR3jRki1jBskqlSF3sT889PyQ-XuemWiUqEsjMTXZulsq1fcSh2mI54uAn2
+    BPj1HSl_DHs99dGafssPSy_dqMnplnVjSsjbYAvf7OmVyNJFtZZvq2F>
+X-ME-Received: <xmr:bd4La-NCQ5d_BLTSrLLPsGiuucHQWlK9A3KEXUzCkHcv2f3Y1CPg4lkMj8eAtNnKn83rjPWVG0TD5hyNdv7Uq7TtGcylSteGU4EtUF6xggsMl05b>
+X-ME-Proxy-Cause: dmFkZTFlwvkYp7RymWTvP2guyPBSt/u0uwte++WLgNi8/FzmiQos6JsDi8W4jXjRBIiYLP
+    x2MTGEw4eflmkRQFDOua7aiX0PxF2eYTHDrykGrfqlDv7ZLRO4EaIST23rxICzWAlGnqtg
+    jkKHPTCEgPivDXHL3u8mcoZ9bhxHqnrrELGJLcH6CAbba+YZoPhv5R96fjp9KQYu5id71p
+    bAsYzrjsqwfZvkC4z+tdc7orce8ue3N1KSPOnYj5/HKqxo0WTwW/gTBORPg1C9FMz44Ne7
+    09/aUawskgG6mLlZo6JgYuryHm17MAFn5/SLX4bUCJkvFYilUGKH8LUA0Wp94KMPLXIuFb
+    8pQ9WALkPgIIlvztsE922AOqUQUlnzGeU0xkq3XURa6gTFjN15vSf2OoVMwFVpixKS2ULS
+    sEKb9HTPfzsruJ/nq8C/bkMnlfLWiemdNc7hKDzX30CATGtMunxl8tM1GWJiLV2XRZFN21
+    H28EPVEGZcOSKsMhlcChwCkrQgdEf+yU62TzDsB1iOAm2jUQY4SNQOnsJ6DDjVww6OZKZr
+    r2B/OYPM/l56JKtKSqcxJ4gRaA9Jog2A43MJsLw3Gk/j4w2Q+A/el82kyW0hCj0Q+FUwLZ
+    fJs+FsfHPcAesOFEIVwCs/3NyDKaPFj3ksW/vWfKZYaADpQbwkXIOtjU6vnQ
+X-ME-Proxy: <xmx:bd4La87tdMESzvTKWia60cyOTp9Gi6g3wmunHBA0hjfQ7tfoFxCpqA>
+    <xmx:bd4LayJKfev5a8iw-clycrB5N3vhBOncEuHpmsJnM7-xVAT2AyCpng>
+    <xmx:bd4La2cJ9mni7Vtb_JnlB3MwaTr9lKG8lQzEGnSYjCSdE_6jOMNVZg>
+    <xmx:bd4La1eUJzZG0AoLGQxC3cDgY_5ngurjxpD-Jazmdbbaf6W6b0dhCg>
+    <xmx:bd4La8BM2GvEBIUEGBJea9LExozsnD7MOXWzNjU2jiIq_BxglJ6yT31T>
+Feedback-ID: i58b64b59:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA for
+ <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 03:12:29 -0500 (EST)
+Message-ID: <59db356b-de4c-42c5-a44c-d750c8b1b373@ilias.sh>
+Date: Sun, 29 Nov 2026 09:12:27 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,121 +115,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+From: Ilias <ilias@ilias.sh>
+To: linux-sound@vger.kernel.org
+Subject: no audio output on Lenovo ThinkPad e14 gen 8 SN6140
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi all,
 
-I have the same laptop model and experienced the same issue. I would
-like to confirm that this fix works for me. It should be considered for
-upstream.
+This is my first post to this list, so please bear with me.. :)
 
-Cheers,
-Bogdan
+I have a new Lenovo ThinkPad E14 Gen 8 where neither the speakers nor 
+the headphone jack produce any sound. The card is detected and playback 
+looks completely normal (streams are
+active, level meters move), and the internal microphone works fine, but 
+nothing comes out of either output.
 
-=C3=8En data de Jo, 30-07-2026 la 20:08 +0200, Thomas a scris:
->=20
-> Hi,
->=20
-> I found an additional Lenovo system that requires the existing
-> > ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN|quirk.
->=20
-> *System:*
->=20
-> =C2=A0 * Product: Lenovo Legion 7 16AGP11
-> =C2=A0 * Machine Type: 83Q8
-> =C2=A0 * Codec: Realtek ALC287
-> =C2=A0 * Codec Subsystem ID: 17aa:3956
->=20
-> *Problem:*
->=20
-> The internal tweeters follow the master volume correctly, but the
-> bass
-> speakers (woofers) remain almost at full volume even at very low
-> volume
-> settings (e.g. 5%).
->=20
-> This matches the behavior that the
-> > ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN|fixup was introduced to
-> > correct
-> on other Lenovo systems.
->=20
-> Without the fixup:
->=20
-> =C2=A0 * Tweeters are volume-controlled correctly.
-> =C2=A0 * Woofers are already loud at very low volume settings.
->=20
-> With
->=20
-> > options snd-hda-intel model=3D,,alc287-yoga9-bass-spk-pin|
->=20
-> the problem disappears completely:
->=20
-> =C2=A0 * Tweeters and woofers track the volume control together.
-> =C2=A0 * Bass volume scales correctly across the complete volume range.
->=20
-> The system contains multiple HDA controllers, therefore the model
-> parameter must be applied to the third controller (|,,|).
->=20
-> It looks like adding the following quirk is sufficient:
->=20
-> > diff --git a/sound/hda/codecs/realtek/alc269.c=20
-> b/sound/hda/codecs/realtek/alc269.c @@ + HDA_CODEC_QUIRK(0x17aa,
-> 0x3956,=20
-> + "Lenovo Legion 7 16AGP11", +
-> ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),|
->=20
-> For reference:
->=20
-> > Codec: Realtek ALC287 Subsystem Id: 0x17aa3956 DMI Product: Legion
-> > 7=20
-> 16AGP11 Machine Type: 83Q8 Kernel: 7.1.3 Distribution: Debian sid|
->=20
-> I have verified that the existing fixup completely resolves the
-> speaker
-> volume issue on this machine.
->=20
-> Tested-by: Tom cyberfix@gmx.net
->=20
-> Thanks,
-> Tom
->=20
->=20
-> On 7/27/26 15:41, Takashi Iwai wrote:
-> > On Mon, 27 Jul 2026 13:57:06 +0200,
-> > Mark Brown wrote:
-> > > On Fri, Jul 17, 2026 at 03:25:02PM +0200, Marco Giunta wrote:
-> > > > Several Lenovo Legion laptops (Pro 7i 16IAX10H, Y9000P IAX10,
-> > > > Pro 7 16AFR10H, R9000P ADR10) use AWINIC AW88399 smart
-> > > > amplifiers
-> > > > to drive their bass woofers, connected via I2C as side codecs
-> > > > to a Realtek ALC287 HDA codec.
-> > > The following changes since commit
-> > > 1590cf0329716306e948a8fc29f1d3ee87d3989f:
-> > >=20
-> > > =C2=A0=C2=A0 Linux 7.2-rc4 (2026-07-19 13:54:41 -0700)
-> > >=20
-> > > are available in the Git repository at:
-> > >=20
-> > > =C2=A0=C2=A0
-> > > https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git
-> > > =C2=A0tags/asoc-aw88339-lib
-> > >=20
-> > > for you to fetch changes up to
-> > > 15c9fdb3c39d5073463ffa746cc64ad9682c875f:
-> > >=20
-> > > =C2=A0=C2=A0 ASoC: aw88399: add channel setter for HDA side codec (20=
-26-07-
-> > > 21 19:16:08 +0100)
-> > >=20
-> > > ----------------------------------------------------------------
-> > > ASoC: Add AW88399 HDA side codec driver for Lenovo Legion
-> > >=20
-> > > In order to support AW88399 HDA side codec used on the Lenovo
-> > > Legion we
-> > > need updates to it's ASoC driver.
-> > Pulled to for-next branch now.=C2=A0 Thanks.
-> >=20
-> >=20
-> > Takashi
->=20
->=20
->=20
+I found that three vendor register writes to node 0x1b fix both the
+speakers and the headphones.
+
+Some details about the machine;
+Model:      Lenovo ThinkPad E14 Gen 8 (21Y6), BIOS R3AET28W (1.02)
+Controller: Intel Core Ultra Processors (Series 3) HD Audio [8086:e428]
+Codec:      Conexant SN6140, Vendor Id 0x14f11f87
+Subsystem:  0x17aa513e
+Driver:     snd_hda_intel (legacy HDA, not SOF)
+Kernel:     7.3.4-300.fc45.x86_64 (Fedora 45 based)
+
+As far as i can tell the driver doesn't pick a fixup for this model;
+snd_hda_codec_conexant hdaudioC0D0: SN6140; picked fixup  for PCI SSID 
+17aa:0000
+
+If I run these while something is playing, the speakers start working
+straight away, and the headphone jack works too;
+
+hda-verb /dev/snd/hwC0D0 0x1b 0x300 0x042e
+hda-verb /dev/snd/hwC0D0 0x1b 0x300 0x130a
+hda-verb /dev/snd/hwC0D0 0x1b 0x300 0x12a0
+
+
+I'm now applying them through the patch loader, and audio works from
+boot and after suspend/resume;
+
+[codec]
+0x14f11f87 0x17aa513e 0
+
+[verb]
+0x1b 0x300 0x042e
+0x1b 0x300 0x130a
+0x1b 0x300 0x12a0
+
+Credit for these values goes to 'hristogochev', who says theyy come from 
+the codec init sequence in the Windows driver; 
+https://github.com/hristogochev/thinkpad-e14-gen8-sn6140-linux-audio-fix
+
+I don't know what the individual registers do, only that the writes fix 
+the problem on my machine.
+
+Before finding this I tried a few other things, in case it's 
+useful. None of them helped; snd_hda_intel.model=thinkpad (the fixup 
+was applied but it stayed silent), driving all codec GPIOs high, 
+setting EAPD and unmuting/rerouting the DACs (0x10/0x11) for pins 
+0x16/0x17 and disabling runtime power saving 
+(power_save=0, power_save_controller=N) so the codec never entered D3. 
+In every case the codec state looked correct, with the pins enabled for 
+output, EAPD set and the DACs unmuted and carrying the stream.
+
+
+I suspect the ThinkPad E16 Gen 4 needs the same fix. Lenovo's Windows 
+driver package (Senary Audio driver r35sa12w) maps SUBSYS_17AA513E to 
+"LCFC E14G8 E16G6 (Kunlun2.0), PTL" and other people have reported the 
+same problem with this subsystem ID;
+- 
+https://discourse.ubuntu.com/t/ubuntu-26-04-thinkpad-e14-gen-8-senary-sn6140-no-sound-from-internal-speakers-or-headphone-jack/89532
+- https://github.com/omacom/omarchy/issues/6386
+
+Would it be possible to add a fixup for 17aa:513e that sends these
+verbs? I'm happy to test patches on this machine.
+
+
+thank you and kind regards,
+
+Ilias
