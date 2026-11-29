@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795944037;
-	b=ybNUTjW/oEn2tsBbjZ/bqldv/NI+/K5Qt2k98wrjL/r+K/y0cF8U+4RhIK4kgXO0rX3Y
-	 /7WsSeE/tq9SlLnGL7HY+I4bUxW0BNP3pC0uZJR3zDFMxRhf71OyE6HMckZVtir/nZ9Sb
-	 se3SFYBdbBZQUXaz1uJhP4ZMFxfTK2kuEVamPPxAdhcY460qYY6Ce+8ijPLlrLgZd6CVQ
-	 zJJNCpU6GdLh5wi164j+WSXhWy/82mhgFBjaES10ZuEVZGFIyF22GMI+vBYAmc3iM5F4V
-	 s5a9R/MkM8cmOtTfsWeGJZyNDHkPgvYftIuELetotT5ykP5O9/EwRFMLo5B5MhJVTMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944037;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=T5Stk0e7KW7/hzNPNorq9rbiHwi4qpwiKXnlyY7Y/DE=;
-	b=rV4javG3DGDIHkkxQzCDeaiXhXz4VakWCLKgaFepbyz/c0zH90VlzFwHCLHHoJ0Io4Dj
-	 sFfJqdcG6vMO6uAkV+PwstkBiVvm2RX1tTCQHPBQjqr05kLX4jg0UjNl/v6tuqOrjnaex
-	 uWdbCYWfjeKYWdn7by+7FFfzSAlSqf2iM2l2uf0+T6sklohs6+2oFKpjmorWyL2NVc357
-	 uuVLYRPK1IXrdj7nk2TBBH13m+fICOsRR3OVKxGsgE7Lz4ICdsGxbxjusQgmCl5IbG79i
-	 aHpg3d2VdPWGJ23Bj2X9YD/0kZ4xTQcZVYQE9jkdCC2vHoA17/I2FpouMiJy1zRXmZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b="ST3e0/e+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795944891;
+	b=3HJTLrJ9blzNKejzfWuhF3vagQeflfC4QpGTcNW/+AStxuMDsmEk0q0Oqe9hgUUcmq3D
+	 NmmJMcUih6DoUFjVDwdYk5mObXs7iRtYqbxy4U0/Fjkb78To76CRaV8tM7EOAhlnnfz2m
+	 yf5zLPdS3K4eyMXqN9Kl3UcV3RLvBOmd99GG9kBmWnYYMPnNypTvNIDFpVMpGvKaPDp/I
+	 f5Yh2Lyxy2gAMd7I3Xo5rGUJxT1shPoinSkZJmKI2Ax2sNS8FHbxKDhA9wFQYJbc3T5sw
+	 AGU0NAdofZqwszmzEE+7nG0gELFp3WzFQqRIMXhpISlmQx5j/KnZ3WaE1Elt64dr5nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944891;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dsHxe6hyNkHYcqWuGiIlZ5C7stvwPRjvXpQYKNDUNmY=;
+	b=gnQ81e2PtEZjJG/1vdR4HpA3/cVcCt11j28Ped5rvwRT3ZUyxQRPPE9hd2iOj5lOrSow
+	 8caoYLnNjdpA+vAW5aaxUS8/GOp8aBDUhXn15uTdiOzFvFG6w5QTR8lMAVeemtJ3HLvkC
+	 8wsE715yE+EeNTNeggs0iKV3gmnqLVoABOSQX9n70RYTk/aBlh7Jdfs1Vp/g3EkzcMj7c
+	 2kt2bmxFPKnhUVy3AU2d6P6oS45Ob6DZ2RF4Imdt4RIuj7Kboa5OzmgkGOk4kat1YruIh
+	 stvWiSzvnxnbHKYz/XOpikiG1wJohnDqWJ73sUIK7HLqoWR1W69kDC4A8RL1SrBtDXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTeO26mB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B03C606A690
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 09:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B03C606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7AD606A325;
+	Sun, 29 Nov 2026 09:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=ST3e0/e+
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so8925772e87.0
-        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 01:20:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795944036; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NuyFsxA/0WAzb25h1dFioZluq8CebO0Reb17QLo1nEX61bxanifvEJ/KPxAaHwqyDH
-         kt5D2ZAuUvDbXGPOyrIWn3Ot9WrtwMeBvR2eLJLaBrF/bgvHhOeZ/RZEWpaQS8pdjHJR
-         /ytrA/TPRgB/mY3dgTTgYhGU/3cntBH1E9o9+cV8OpVak05D+G+v/Msi/Rgw2mjfMxmq
-         gTIWEtBYVURYY59k2BbEudvdPNdlTrAPquoUaLSvRqDsYMc2c1Ikcl9jknIGypOguoqc
-         RZla+n/QvT1s94A29XXawt7/1ry55J/AEcpMzwXH3YEymZHd+lWJf5Gl9vEGjxCnefqi
-         kGNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :dkim-signature;
-        bh=T5Stk0e7KW7/hzNPNorq9rbiHwi4qpwiKXnlyY7Y/DE=;
-        fh=kpr3ikDI9t/iP00V5GxYhsBExhJhFddqJGY75LSRDmw=;
-        b=GBZVQP6S8VPXdufVg6n560pZ3DWyYIqOPOvGHGBzcylA2yxgWPb7o3NoxsivckzAJw
-         C9SJVhzFZ3LX9EZzrWMacWBYwxiT75vPerTL838YdrnaOIaBpcVWyBVNKEmvZT3RY715
-         oim/Sj5/JDhjQMI2xSCYnhgpdHu9YBQ5uLX2eiIqhb1iqHhmN2hT0oebWwtPJvx0cutm
-         TveHbt87YR9a+oPdntrzXvmB2WF+NI7CyXs4pzp6fxeMOEvv/C3Dxjseb2KKkQn6mLSx
-         oDq/ANATZOZYWgefXwgQxqVyj5h2tI6Ly2A1wxaUE5JQDauu33W4DsXAr64j3/qUjaNj
-         vJYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1795944036; x=1796548836; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T5Stk0e7KW7/hzNPNorq9rbiHwi4qpwiKXnlyY7Y/DE=;
-        b=ST3e0/e+/IsqgLEGF+A+SSe6ftvtKN38NarHQVmb7aXbO8U89YKOw6lCw6oChOejy0
-         NmAwvicTlbElo8IFLGId10DMreJB1oalZNo0iLrN+TNQmc2Hr/jKtStMsG27P9KTGCFf
-         p7PXLiFADBU6oatR3sEFYSwJgleFZRv7/kseB1JuYWiYWrigHf97tCXFYfc20O2mMZvE
-         JZhfrUrGHg5gg1Rw32WKq2CTs0Vmxi5evEypmUDiPhpL/OYSN2xdEEO3tP+n5yXpCMvS
-         wfhUw1KPARLCXlqIZIgNIkc4XhYqv/aW//W0tgCGe86zEhjce9ra4/L64pRqLudOWmaE
-         IIfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944036; x=1796548836;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T5Stk0e7KW7/hzNPNorq9rbiHwi4qpwiKXnlyY7Y/DE=;
-        b=tsse9SOIfSfzGwbqk2bNqZoTDmsRnygA3/bxxJGKkLIp5/m6bYbTXBi9PmOUyHk/ot
-         hB9ipm+s4yYpSXSgNuivgoRQEzhvTpAZ74gcj1atuX4LtyX6lK3QNyE2oCNt1bzXdHvL
-         hYFbGPXTyzBSn5C+LpSJXn7c/uhSYAOb9ML8p4AV1VZcuCjcStXNSHi4H6Irpz5eA22e
-         FoiVS7kGLt4uUaTb7aVtzSCervH+NCFnsrkmwsll86npw2dovQKs7Ld5JGZogLIgPfIp
-         AgSeg5hXZQj+62KkKT2yjAZXPN9ZW8i67QXMPLde3z6d4bfECiZ6oPQWFDUUB7wibsiI
-         YP2Q==
-X-Gm-Message-State: APuU4Z+h74mvXNpL3pqz0g/DbtuDJu3CU9jzxzg5/AFXoQM6NBv9SmYb
-	FeSFnBvrWeIjisr7tlmcf+b4j1cwbZ9ldcrGal1agwGNkqHEIjhvT1O5KlsF8azklFpo8Fcy7uE
-	7lCcP+W/b4YlgBTa+XI6BrD9pIsfazBwmL7+X
-X-Gm-Gg: AZFdTZd6ezcM7lBwPRpLA75rk6amgQRK9kv4JgB5C2oD1vx06RF3NwfiKJ8mHwX/nbn
-	odoCw/9Q0/yg/8IxQP/hYaq9cGAaDeG/P+s5WbnN0nbF9x/rXISYVGG2Ufi3gcZTIGHgui0W6+1
-	oTz5xnn+bmS3X4UEYDcpGpwl3A2iMWzhmwmx4lY8HRN1KCwZ9zUkUuQTBZzkCDw5ejUskMXqZcE
-	Ie2w83YwllQ7NLRpiuE6MwBrIioruY6pgLUpy4N3CGjY5gqm/9XNjlHsAWCKyblB5XuwfLUmrTJ
-	p9ExitI310R6bJGMfVstlhgDPCThDsSV8f5juq/p8r4w1pOu2nS9Bgx0+kG2/mO5sf7Sqqf+zUZ
-	UriGJXN4s7L/gkxMK//ZJci9qVsZQCuo9vwpDkcEaUJfCkHc0tjDS3frRoF/P9EzpWCg8jaVoQ3
-	XUsOcqJU77s7p30RxPE0L/gXPtTg==
-X-Received: by 2002:a05:6512:2513:b0:5c0:307e:e114 with SMTP id
- 2adb3069b0e04-5c1bc8ea5c4mr7494135e87.25.1795944035520; Sun, 29 Nov 2026
- 01:20:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTeO26mB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915A41F00897;
+	Sun, 29 Nov 2026 09:34:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795944890;
+	bh=dsHxe6hyNkHYcqWuGiIlZ5C7stvwPRjvXpQYKNDUNmY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZTeO26mBSTpnwUuN8QMQIx9HLAz79ArO8pYunZ9CZOZCZJM8J+3cKiTvOSW/9ybCR
+	 tOiPFtflRbdmi03bD5R/Ef5qN69l1lXl5lIiBssC9s5hdrLC4rGTgixvF0dNjAIByW
+	 X+MHVm9KZX47JxnKnck0HZE6fXRicbdtCV+B3U4PvN5tdWhmxkDepXX4szDdEJ3tey
+	 97f8A7DSVU1cF+GtuRNldDDAPURh2hHfU1u/FGHRBt7KDB1xFrWMSqREfuZJs1vXmG
+	 NUraNK7AZawP7G4Zdb1xNovMnzAnbH2aOYqyhqtEJbqQWWJAiC34EiHQ0FVDzs0D0O
+	 IF3KS2zHglOGg==
+Message-ID: <58027549-260a-4767-a4ef-2d2cafd23957@kernel.org>
+Date: Sun, 29 Nov 2026 10:34:44 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,31 +51,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFt4o5NwqywePKrA=oj6xxxx=sa4bwywawh2AO5NdUv7tWNDpA@mail.gmail.com>
-In-Reply-To: <CAFt4o5NwqywePKrA=oj6xxxx=sa4bwywawh2AO5NdUv7tWNDpA@mail.gmail.com>
-From: Peter Ross <peter.r9191@googlemail.com>
-Date: Sun, 29 Nov 2026 10:20:24 +0100
-X-Gm-Features: Aa3M54o7LuyjKzLq_zYRu-9ugX9Tn95b0eJy8PKWOvxHRerFa3aZfhQ3R50klms
-Message-ID: <CAFt4o5M_hKu1rzqA2wbUB=9VWX7XqOx-d_Z76d9e413FJ53VJA@mail.gmail.com>
-Subject: Fwd: [PATCH] ALSA: hda/realtek: Add quirk for Razer Blade 18 (RZ09-0484)`
-To: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 7/7] arm64: defconfig: enable SDCA class driver and
+ WCD9378 codec
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ andersson@kernel.org, konrad.dybcio@oss.qualcomm.com, abel.vesa@linaro.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261127155520.358909-8-srinivas.kandagatla@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127155520.358909-8-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The internal speakers on the Razer Blade 18 (RZ09-0484, ALC298, subsystem ID
-1a58:3007) are silent because the speaker amplifiers are never initialised.
-Applying the existing ALC298_FIXUP_RAZER_BLADE16_2025 fixup fixes this. It was
-tested with `hda_model=1a58:300e` on kernel 7.3.3.
+On 27/11/2026 16:55, Srinivas Kandagatla wrote:
+> Enable CONFIG_SND_SOC_SDCA, CONFIG_SND_SOC_SDCA_CLASS and
+> CONFIG_SND_SOC_WCD9378_SDCA so Qualcomm Glymur-based laptops such as
+> the Qualcomm Glymur CRD, the Lenovo ThinkPad T14s Gen 7 and the ASUS
+> Zenbook A16 have working headset audio out of the box.
+> 
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> ---
 
-```diff
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@
-  SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
-ALC298_FIXUP_RAZER_BLADE16_2025),
-+ SND_PCI_QUIRK(0x1a58, 0x3007, "Razer Blade 18 (RZ09-0484)",
-ALC298_FIXUP_RAZER_BLADE16_2025),
-  SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
-ALC298_FIXUP_RAZER_BLADE16_2025),
-```
 
-`Signed-off-by: Peter Ross <peter.r9191@gmail.com>`
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
