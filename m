@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915911;
-	b=wLqsrYtFGJtrihpSk+n62VtFbcGDZDpxtPAzYXK6hbT64EZsYzsaEleoJqfOTlaDMSf1
-	 ZluPeqIM3j8m6uqmfNLGg0zl65cOAWAeod5YxqpWpzZ2ycTZyCS0XWswTkASolssQe7gQ
-	 jmj0E6GfVw5dA7IYKSHrdp/WyXHGcG0S03LXVtxXvM85XsM8Gm12NScjQyxZC2ZBvCPc7
-	 WzKJt9gIrUhIAD8SEEeC9tylFZbobC2Y+oKd5qfkD5zVNQYjxv42omu3DIroy2hun194u
-	 ddvrOC5VUL1nlgpsG+xXYdMt4M5NHbLRFgQYw3sNFMb4CovxDZXJ38FYyPMSDNr45Fw==
+	t=1795918230;
+	b=W7saM2LtRg9WBrrUkSEaECtUO1Zuxfub6qcpDji2//M4gUiuc7fWv4E8/5VdBje2PBH0
+	 cf/j5Z2kxd0R10Zqfr1KT53XrDuyGH9Vt/9pWmzm9u8tR3l7YjYGSNt/jhPHiAiVW3AMy
+	 McEXt93NBkRkeg+M0cWBC5Oit7diAbIHC68MYLi6hfGiNGuWk+LqiXGOw37K5bLGlVIOu
+	 Cgp0gN6cEmNeT6mAPewzTONiVkXOjQ9EFtRUUynoBN+AjM9iRL15v39T8pP3AsPM2b5zk
+	 HS0gWR6apaeFvaGjCjyapKOoWMaHlw+AsIIsNc+qGBU2VhTylebLkb/eT7a08QLPw0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915911;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LebouWhzI6BXFkDvpkHKJZZMoKFr5Zt36qzXA3wsoWQ=;
-	b=QJWB58ohiiyHi3bokJTVWj5/ziowXi7MEs3YWipMBPxo/+00x6fZnqVzyVMEER/ZdCMX
-	 CtYTDSn51rc1AwkOiAMNlYaPl1Ybv+X5KHP5N2818NUd2sldc9WoL2IhykHwz8EGIxzTD
-	 tirdMnNd860iV60gC82ShWkVBxBHBoiKwzsqIbjtoiZH1fyg+bgMONOsOfZic2rpuNcoj
-	 kNq0A0JocRQjS5TGGnTB8dPSrstAMFaK9wVu/I5RkONDrdbPrl8f7Ds0nWz1+k+MvmuTA
-	 ern3rNEemGsj7ngMWjgvFQwvT4Kyha5YKGo2t+s6uUg85i8Bb+pNz9ojq+NtwZCyffA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795918230;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Gg8sE0N1y75nckXKA1H8TwFxGEv/P7ejgSKFRYF9Tiw=;
+	b=iKD1hH4NlpY0etIuUairufH6LOttAwWuarjIlpdN7L38RqUlEeONDVv43DgJLJdgV55N
+	 TujosXp7dY7zMDBOQEA8Sp3yWYk2RnmhqrpTIF+LQWi8uz7atigUNtH27mLmE543jAeTq
+	 uD6lrImVIIiLnWvPXBQxKH1/ufOZV9t1qJtkHgez7C7935rID+TqQ2lmLdYBgQj6kY12Y
+	 IbELFv1DHAlNO3fZYQ0YKDpXkvW2ofqwhCxNjjCaNBEhBG7SY0Pgs8wpnTOvTE8nr5I2/
+	 xtJG4n9pqkRCyBJgun3iN1a/Sm1kYb3vsZtnrhlyON3h7mZNP5vpWbviVt3Eoo4Iw4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIZAMGX2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rizvi.nu;
+	spf=pass smtp.mailfrom=rizvi.nu;
+	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nuhwd0XH;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F9F606A31C
-	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 01:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D5E606A31C
+	for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 02:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D5E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIZAMGX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD241F000C1;
-	Sun, 29 Nov 2026 01:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795915911;
-	bh=LebouWhzI6BXFkDvpkHKJZZMoKFr5Zt36qzXA3wsoWQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oIZAMGX2NUSKUylvYpV/mh1FtT8806OCWcXOm750aXH2WIZYZ11n8iR293DN2dH8c
-	 Xezpj9WQa3VRjcZrB/husJDJAPwAlkEoezXOZoAN27kcyulhs16P0nw5YqQVPLAUJp
-	 xes71+lXiBgwu1DToO0zSdwL8vL2owjdhjoStRfkfDmxVZx7csNygm3mSWRWDKm5t6
-	 sm32pG+z+sWGHs5sHMcjgMiBQyacvjG0EjXChNcXEh+kkCu70fWEqan4hyJ0B3XUIc
-	 usv1hnRsxc7Qawf7jyzyI0xY4tNbN1cupvvsCbY+VfcOkg0alUDJyIhfgoSbM/e4+u
-	 IDtLBAnztx+sQ==
-Message-ID: <sashiko-outbox-239205@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: qcom: q6asm-dai: retry playback queuing on
- -EAGAIN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladimir Bely" <vlwwwwww@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261129011802.1025539-3-vlwwwwww@gmail.com>
-References: <20261129001951.991080-1-vlwwwwww@gmail.com>
- <20261129011802.1025539-3-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 01:31:50 +0000
+	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nuhwd0XH
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f2f2edb19so779194185a.0
+        for <linux-sound@vger.kernel.org>; Sat, 28 Nov 2026 18:10:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1795918229; x=1796523029; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gg8sE0N1y75nckXKA1H8TwFxGEv/P7ejgSKFRYF9Tiw=;
+        b=nuhwd0XHKUA1YKOFTnB5w2M067XkqMdhueh3lO0OqjK/puMIae0XwCrqn8SGiyNByc
+         oAQYMEDCZfZpW9+tFNPS4TSisYRl7NGlThDxaygYBRdtQFQU0sAPosap3M/2aMjVefI/
+         dZViI4y8V4VJcHDDcIAlFXMyJ2kBA3Y6P0d2xUA4V0f1p1IFAWRcepVWuCi2fIZTYBiW
+         BKO20laeFA9TvPAO29QO6D7cBwEy319xtxh/JP2IlXg4IHWsUbAhVx6vKoLaICzp/Gkb
+         fwSKMmg//ncxa1cE4yukvnA09oY3HX/WLfY/z3ZHEXh/uLw4f9qPqP58YCHpNZ2Y9mvK
+         hWxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795918229; x=1796523029;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gg8sE0N1y75nckXKA1H8TwFxGEv/P7ejgSKFRYF9Tiw=;
+        b=caCRce4BwCR3KvtiSgpMFzuyjSNr41cty9hzGZNzATzxM0f4oD0WCuhevrKV5cYilP
+         y4uWej9wczvdaJnUyEMOioGspcpn1oDHocajix9Fx74z1DtLfuwJ97RavPF8kRFMOiVE
+         Nj12r4PwXWL9lbi3q5ls6jh7Q63dmZ6XxovZ2brOUCh11BkV8Oilh597cp7VWg4x3xpJ
+         S239Pozk2UnusC7WuFQnTZhxIlpY52GiJCH+6D8JW+Fh3jW8NgwsQ8g98BOiLpib6sy2
+         7auIJ6onvmeesTWslfOVg314XlvgJQWPH/gGG881ov3RFC+ILXebC0ROZQpKPKiS7Pdj
+         EqdQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSN3H2fpp//rta1i7uSGkIAO0cZLE9Z1dWybHM+8QzpEFVGdKCkypSEzfbp7wK9ummgdmBdfuiESud1A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Dirfe+V2If9numc6FUTKX/Pa1HCqd9wxipz38qoPPvtLercKA
+	2XmSxVbmdXUc9nR9swT6P21+O+MWG3zM9pbOS1b9yV4ow00nKSN52H0fHs7PubR0MsyI2P+LSzP
+	synknF/Q=
+X-Gm-Gg: AZFdTZe2pwExzqXZLy6va3MUk6yxHL61kWCEOAygWxfyguCS/2SI3smdSf5ErKMhkRd
+	UoySC5I6fJ9cegGMUq37R6kk/3fftm1hV8zKNoz/GTd4djYQaamaMPkGUjTqLFNG9GdP7l0p7HH
+	esJoI4l/UCtfycHq6tuH/xqBGyTTEaANgolL0XbZSh0aZvTZ5b9KU0hw+NAWAZqstGeHhr616eB
+	C0vAtT8BUcGbEsqSg6I9X63evm5a3l3c42lLPWaeShscRJfqxPIW6c7EiPQJ+WrvOVbxkhMcsIp
+	oPWRs6ViMA5evjHHOxtjs86PHHFwQFFtx92SlLu6eYI+NcYDFDhAVLBunvL6DuBe6UzOMETCeUH
+	RJMQXpMh1MjmDrurT5ggp9Fro4xRrY7vo165aiOUTU1CtThuLlkfOTu7+yHHwLbPViVE9O+Uwso
+	XpsVXwgLUXiWx1QFhkRn+dSxmuLQJTjkjDx2a3uQukc1Nous/XkolbkysIGulZ5XrBsBWhXLfkn
+	NJeHsWaMKlTTQCUeWWK4Tq/Yf4jKHcTwNUqkahKEmFR19MLdHohMJaAbhRJ1UDbFBJcu7M0Lt1c
+	3KZhSVrLyCjZQiY3JcRxRj8Xs4BTq3X8t5TC2Xz6M8flGz4d+FW1rjMWb8kk6w==
+X-Received: by 2002:a05:620a:2728:b0:93e:fc4e:c490 with SMTP id af79cd13be357-949ba9c721emr5339416685a.15.1795918228646;
+        Sat, 28 Nov 2026 18:10:28 -0800 (PST)
+Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3c2abesm2187546485a.26.2026.11.28.18.10.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 18:10:28 -0800 (PST)
+From: Shan Rizvi <shan@rizvi.nu>
+To: Michael Coppola <m18coppola@gmail.com>, Baojun Xu <baojun.xu@ti.com>, Mark Brown <broonie@kernel.org>
+Cc: Matthew Schwartz <matthew.schwartz@linux.dev>, Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, Niranjan H Y <niranjanhy@ti.com>, Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
+In-Reply-To: <CANWVVqiK1i8aduXKxEihCUNhNgw=OsPEP1MNAzpRpKhvgqa7og@mail.gmail.com>
+References: <CANWVVqiK1i8aduXKxEihCUNhNgw=OsPEP1MNAzpRpKhvgqa7og@mail.gmail.com>
+Subject: Re: [BUG] ASoC: tas2783-sdw: 3-field vs 4-field firmware filename mismatch on HP OmniBook (8EA1-8EA8, etc.)
+Date: Sat, 28 Nov 2026 21:03:57 -0500
+Message-ID: <179591783778.39.11436211495652753233@rizvi.nu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,162 +98,40 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: qcom: q6asm-dai: full SMD FIFO in q6asm_dai_ack() breaks
-  trigger start
-- [Low] ASoC: qcom: q6asm-dai: redundant stream lock cycle in
-  event_handler()
-- [Low] ASoC: qcom: q6asm-dai: wrong commit subject in Fixes trailer
---
+Hi Michael, Baojun, Mark, Matthew, and all,
 
-commit 2a93925c1ef34ca2638692fd522578e41fe20e98
-Author: Vladimir Bely <vlwwwwww@gmail.com>
+Corroborating this on an HP OmniBook X Flip Laptop 16-cc0xxx (board
+HP 8EA2, BIOS Insyde F.07, AMD SoundWire link 0, TAS2783 UIDs 0x9 and
+0xC, Linux 7.2.15 / linux-firmware 20260916):
 
-> ASoC: qcom: q6asm-dai: retry playback queuing on -EAGAIN
->
-> q6asm_dai_ack() sends one ASM_DATA_CMD_WRITE_V2 APR packet per available
-> period in a tight loop.  On SoCs with a small SMD FIFO (such as MSM8916),
-> an initial playback write burst or a buffer with many periods can fill the
-> FIFO, making rpmsg_trysend() return -EAGAIN.  q6asm_dai_ack() currently
-> aborts and propagates -EAGAIN to ALSA, causing userspace writes to fail
-> and playback to stall.
->
-> Move playback period queuing into a helper q6asm_dai_queue_playback()
-> called with the PCM stream lock held.  Handle appl_ptr wrap around
-> runtime->boundary, guard against appl_ptr moving behind queue_ptr (e.g.
-> on SNDRV_PCM_IOCTL_RESET or appl_ptr rollback) by requiring
-> avail <=3D runtime->buffer_size, and stop cleanly on -EAGAIN without
-> returning an error.  Retry from event_handler() on
-> ASM_CLIENT_EVENT_DATA_WRITE_DONE under pcm_stream_lock_irqsave only when
-> snd_pcm_running(substream) is true, so queuing stays serialized with ack,
-> stop, XRUN, prepare, and close.
->
-> Fixes: e386c2cf3df2 ("ASoC: qdsp6: q6asm: Add q6asm dai driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+- Just like 8EA4, linux-firmware ships both
+  ti/audio/tas2783/8EA2-{0,1}-0-0x{9,C}.bin and the top-level symlinks
+  8EA2-{0,1}-0-0x{9,C}.bin, while 7.2.15 still requests
+  8EA2-0-0x{9,C}.bin.
+- On this 8EA2 unit,
+  /sys/firmware/efi/efivars/HPSpeakerID-c49593a4-d099-419b-a2c3-67e980e61d1e
+  holds 5 bytes: 06 00 00 00 31 (4-byte efivarfs attrs 0x00000006 +
+  1-byte ASCII '1' = FG speaker variant, distinct from '0' = Sable).
+  So falling back to spkid 0 would load the wrong speaker tuning on
+  units with HPSpeakerID='1'.
 
-[Severity: Low]
-The subject in the Fixes: tag belongs to commit 2a9e92d371db ("ASoC:
-qdsp6: q6asm: Add q6asm dai driver").  Should this be:
+Also flagging a related commit already applied in broonie/sound.git
+for-7.5: Matthew Schwartz's commit 9d28c97118d8 ("ASoC: tas2783-sdw:
+use the BIOS speaker ID in the firmware name", from [PATCH v3 3/4]
+<20261104225803.1574849-4-matthew.schwartz@linux.dev>), which adds
+4-field firmware lookup using ASUS's 4-byte u32 SPEAKER_ID EFI variable
+with fallback to the existing 3-field names.
 
-  Fixes: e386c2cf3df2 ("ASoC: qcom: q6asm-dai: schedule all available frame=
-s to avoid dsp under-runs")
+Extending that helper in for-7.5 to also check HP's HPSpeakerID
+(EFI_GUID(0xc49593a4, 0xd099, 0x419b, 0xa2, 0xc3, 0x67, 0xe9, 0x80,
+0xe6, 0x1d, 0x1e), 1-byte ASCII '0'..'9' decoded as data[0] - '0')
+would cover 8EA1, 8EA2, and 8EA4-8EA8 cleanly on top of 9d28c97118d8.
 
-> diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6as=
-m-dai.c
-> index 57cbce2bb0cb7..b2856e7a28e0d 100644
-> --- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-> +++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-> @@ -179,6 +179,40 @@ static const struct snd_compr_codec_caps q6asm_compr=
-_caps =3D {
->  	.descriptor[0].formats =3D 0,
->  };
-> =20
-> +/*
-> + * Queue the periods the application has written so far. Each period is =
-one
-> + * APR packet sent with rpmsg_trysend(), and a burst can fill the small =
-SMD
-> + * FIFO (-EAGAIN). That is not an error: stop and retry when the DSP han=
-ds a
-> + * buffer back (DATA_WRITE_DONE). Caller must hold the PCM stream lock.
-> + */
-> +static int q6asm_dai_queue_playback(struct q6asm_dai_rtd *prtd)
-> +{
-> +	struct snd_pcm_runtime *runtime =3D prtd->substream->runtime;
-> +	int ret;
-> +
-> +	while (prtd->state =3D=3D Q6ASM_STREAM_RUNNING) {
-> +		snd_pcm_sframes_t avail =3D runtime->control->appl_ptr - prtd->queue_p=
-tr;
-> +
-> +		if (avail < 0)
-> +			avail +=3D runtime->boundary;
-> +		if (avail < runtime->period_size || avail > runtime->buffer_size)
-> +			break;
-> +
-> +		ret =3D q6asm_write_async(prtd->audio_client, prtd->stream_id,
-> +					prtd->pcm_count, 0, 0, 0);
-> +		if (ret =3D=3D -EAGAIN)
-> +			break;
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		prtd->queue_ptr +=3D runtime->period_size;
-> +		if (prtd->queue_ptr >=3D runtime->boundary)
-> +			prtd->queue_ptr -=3D runtime->boundary;
-> +	}
-> +
-> +	return 0;
-> +}
+If Michael (or anyone) sends an incremental patch against for-7.5, I
+would be glad to test it on this HP 8EA2 laptop and provide a
+Tested-by.
 
-[Severity: High]
-Can filling the SMD FIFO in q6asm_dai_queue_playback() cause the
-subsequent SNDRV_PCM_TRIGGER_START to fail with -EAGAIN?
-
-q6asm_dai_prepare() sets prtd->state =3D Q6ASM_STREAM_RUNNING while
-runtime->state is still SNDRV_PCM_STATE_PREPARED.  When an initial write
-burst in __snd_pcm_lib_xfer() reaches runtime->start_threshold,
-pcm_lib_apply_appl_ptr() calls q6asm_dai_ack() ->
-q6asm_dai_queue_playback() before calling snd_pcm_start():
-
-sound/core/pcm_lib.c:__snd_pcm_lib_xfer() {
-    ...
-		err =3D pcm_lib_apply_appl_ptr(substream, appl_ptr);
-		if (err < 0)
-			goto _end_unlock;
-    ...
-		if (is_playback &&
-		    runtime->state =3D=3D SNDRV_PCM_STATE_PREPARED &&
-		    snd_pcm_playback_hw_avail(runtime) >=3D (snd_pcm_sframes_t)runtime->s=
-tart_threshold) {
-			err =3D snd_pcm_start(substream);
-			if (err < 0)
-				goto _end_unlock;
-		}
-    ...
-}
-
-If q6asm_dai_queue_playback() fills the SMD FIFO until q6asm_write_async()
-returns -EAGAIN and then returns 0, the immediately following
-snd_pcm_start() -> q6asm_dai_trigger(SNDRV_PCM_TRIGGER_START) ->
-q6asm_run_nowait() tries to send ASM_SESSION_CMD_RUN_V2 via
-rpmsg_trysend() on the same exhausted SMD FIFO and fails with -EAGAIN.
-snd_pcm_start() then runs snd_pcm_undo_start() and leaves runtime->state
-in SNDRV_PCM_STATE_PREPARED with prtd->queue_ptr and port->dsp_buf already
-advanced, while __snd_pcm_lib_xfer() returns the positive xfer count to
-userspace.  Because the DSP stream never starts (or whenever -EAGAIN is
-hit with no buffers in flight on the DSP), ASM_CLIENT_EVENT_DATA_WRITE_DONE
-never fires and playback stalls permanently.
-
-> @@ -192,6 +226,15 @@ static void event_handler(uint32_t opcode, uint32_t =
-token,
->  		break;
->  	case ASM_CLIENT_EVENT_DATA_WRITE_DONE:
->  		snd_pcm_period_elapsed(substream);
-> +		/* Push any periods left behind by a full SMD FIFO */
-> +		if (substream) {
-> +			scoped_guard(pcm_stream_lock_irqsave, substream) {
-> +				if (substream->runtime &&
-> +				    snd_pcm_running(substream) &&
-> +				    q6asm_dai_queue_playback(prtd) < 0)
-> +					pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
-> +			}
-> +		}
->  		break;
-
-[Severity: Low]
-snd_pcm_period_elapsed() already takes and releases
-pcm_stream_lock_irqsave(substream) around
-snd_pcm_period_elapsed_under_stream_lock().  Calling
-snd_pcm_period_elapsed_under_stream_lock(substream) and
-q6asm_dai_queue_playback(prtd) under a single
-scoped_guard(pcm_stream_lock_irqsave, substream) (as q6apm-dai does) would
-avoid taking the stream lock twice on every period and queue pending
-periods before releasing the lock to woken userspace writers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129011802.1025=
-539-1-vlwwwwww@gmail.com?part=3D2
+Thanks,
+Shan Rizvi
