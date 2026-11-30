@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074496;
-	b=KFc5l21Yg83cv7WmnTcWdBAlKegGoffm0XOaWFBBcAcbCpYTjMzEqDSdSd1cbqpZnGDJ
-	 ZN39i24aKwVt+9bdPkU89Szgg80khB7szvL6H9LKWoZcDGWSydM0/u129PGqlasfcx0Jc
-	 KOdBmR2Az9LOy+V6FWkJFeyRBX+hx9n/N1hagNJNU0c6FhsZEEm8RQs6ROZi/L+p+QCU3
-	 f3n3JT1kIK4XaakR2Cdd6XH5+lUKZV2cdhQYtlC3i7VCFSF8PhF0tM/LA0Ze+hhpyL84P
-	 /a4funMPN2XXbbJ9lvcc+Ik1uVJtn2QsuHK/s1dbGP0pyxaLikVyQr+ogu9Df/Iq4UA==
+	t=1796074500;
+	b=3UpWBmoomXVzLtmVBahS4WaZxmrgat/Ch006VVeekt+0n+fAPoxrTsUIQsgSCF8csZ5Q
+	 dX/vOcPcF859AZAS5JjqpffdOsLAKc70SYR5zJ3GWIJYoOaXrXm59NCuW0GpUbR0McN4f
+	 czuHXXLz5yWmWKSS+LGC5IZiWaUQV3d+fjBuMAtDXMEWhaQV7psFcFfY37m9P0DVmO5Yl
+	 gzlAmg4zFhZhfHFBHYwF/Mw8/hQIh1FccIRrbo77cWRa/GfWbL/0KpJSpS8NC7lAF2ElU
+	 529/qyNxNmgX0n1NINalHGKdKEmXDOorwrVCeznsH+th83idi4pUaZUgM8e0LNHlGYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074496;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=au/+6nmgC3nRHoT4uxKqjm+7ou4JY1Foq5VI21+hgoc=;
-	b=subeiqgug8w7frjhy+X4MPfDqUyrh4gR45xfI6xae6lrYOoA5nSVSkjLd8SF4lfGpuSh
-	 5tsdsyO582lwNFrtqSjcik/Q7y+t2gWK0/RgCjCGFu5hDoOzdUr32cq+d61f7X6jegtzn
-	 PGX5A8XcArQMPLinGjBxfxQfSS4PAM7dQS5rWwgBp3c0+MLHIZ17g0gThgvj1mzHb2vem
-	 4eQIQTWPFm1u/TascgCROJfM8A7DGgkayq2CK6n2TR+kZxGMWybLakaTp0rX9MWij1Wa5
-	 ghRSU7daINPDDHCQcYhv4MyQm8gVZMt7OljCpKb9ZuUb1y55LrxgdRZA2jGpl17wTqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074500;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
+	b=Vy04IRs37NHiLrUFNO+0zKYEYT6VuD1WkdO+LfTeKBk7zhdACUyiBCWNoXE5TMl46TDo
+	 hvMCv83f45bUkcxPr7rI6QzOIhHeE3dS7lmb8F5fGvVUAek9ZL2NPiBBjWYvOB9JslzLn
+	 lQuqiHI4x2NKoB6toQ6dpM3/P6a3jocqrcWs2fc8t+Zb8vYuZAL4GQuBgpn3ExJIivBxF
+	 ExpWkjkKPYvflLVGiT6vtOc0kt29syNwbBHllKsR0yHs3eIQK+lmbNb7sS1B5QKQhYrrw
+	 14h0aO/eWZGsotcd4kWgOA2bbNtwK2fSpFp+udoK4J7tY/sHZUcvY969Gk5gI6Cq7Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4hrqrT2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RFdx952F;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IrrwCIgL;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40689606A339;
-	Mon, 30 Nov 2026 21:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1EF606A332
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 21:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C1EF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4hrqrT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAB01F00A22;
-	Mon, 30 Nov 2026 21:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074495;
-	bh=au/+6nmgC3nRHoT4uxKqjm+7ou4JY1Foq5VI21+hgoc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k4hrqrT2eZxK2NoDIFecwxViUxtTBYTJitHD4TAiU7LDB9uexuWBicuQvzZzDzT+z
-	 /iIktRf+7ESegcODpzi1Py1C+2LPnKPhu5ZXhR6GB3jxM+eRdI72/L1tAjg1UBx+Vk
-	 Bs2VMAMEFSit1MS0BvgZbc20JvBJKSPvUmeUw7wHRc7T/qGBFZ68gQc81GrkgmQ/H1
-	 4NepA1wHsbKwwAjlYs5l5N+4tcUXKsMwDBSh6R+VldFS0kl5LhS+6ErJpj9JuaTtxx
-	 G+7V5YT25Fe1HXibJyb8X+sm2gicOEmdrU621lIR4NV5QTXdGQoxgE4fClc+2GPUBY
-	 2Vv2dOkXRMChA==
-Message-ID: <sashiko-outbox-242007@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/24] ASoC: qcom: audioreach: add speaker protection
- calibration trigger infrastructure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130212258.7376-14-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261130212258.7376-14-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:34:55 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RFdx952F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IrrwCIgL
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKRS6T1194906
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 21:34:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=; b=RFdx952Fd6+rB4VG
+	qBBouI1yAF2I8x1/3PJcIubCtTgNFfjuY4/xlcuuJmkhMRqGV6gnpl/XEB1sk3Aw
+	OYtYH66eYKwEANwFDJp7DjPXtJTcNkz3nCUNlBRjzMvc65UXJlH4ro8zBpeEQ6bB
+	FVMJJ0lByIeV/5oUWkcr4wW8wixm5JEK55HzDrFDUazlfgWCqhYzFuJYq9enT49a
+	nNJ8YZLBJ+FCEcL7NPRxdVy4YMjx4IlUlX2nJxuqFYREZKxtRosN1OqXSVT1SVqe
+	tb3AbaDwLs82cnzWe9d4Pa0J89euDUwOd/SGTE72BmE7gGbxcO/GYM8I8PYz9Bzx
+	0XvZ9Q==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cphs6c1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 21:34:59 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so8289274eec.0
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 13:34:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796074498; x=1796679298; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
+        b=IrrwCIgL9gFQlcbMs7VwF2tu5tWs9gwshrC4C7LhRjMkTCr4+Vr/8U/0y8Lv5vSj5i
+         pYfQ+CYcVwoBZq/En2V0Ed7MQ3+qut4pieOUdL3hkzqZgXLxp2XMtVHJZXMU2RO8HB0i
+         aVjJv4B59xP8ni93zE7mEvGMvbMvxnh1lBHpr7upi22DA3fJAPKL9JUIailTSP5iF3JG
+         EDAGVi5DEJZq4K9unzpMuTgnKT5kdyP9x8i8EBHCLLOFwHvISFb25JLibFhBzUbWrSNN
+         NWv6leFkeNFJj7NlNtbWELZN7VXMLKhX7xbUDl6ueXNgJchfZ1DlzYPmYAaqKATJACRd
+         stSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796074498; x=1796679298;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
+        b=QqkrbTfMbrdFIZuNkPq9UmegxOgGDHICKV8QPb0JXHGgrhZIW8nSKd7WhGpWmuPA9k
+         5/iQHKjedaqYn/iy3rXp6JfIXCml0APaLLppcXz2zYB08VVek8S12G+EGMfnwIG0RLTy
+         U9O5lALc91MMSPgkvETcizF+krrY3cQwrEfxNigzJDFx12wtfWH468RpJXNDbjmInwZS
+         M1SxNP+Nx7I1Y7m2NW2kKbBu3snk2T7njdqcecq/0AZkdpmc/UJcNJQ/L4cezSkrttK8
+         X+EmmghdpKxlvmHH1JqojnN5iv147IdmujP1aJNukep/hw8LyHFxX2ibh1mVvgbLrLgm
+         WnHw==
+X-Forwarded-Encrypted: i=1; AL+hErGb4bddO5hvsCBY0Zb1d6ofjc7CvphTWiGxn/xaY5C26JYa5mBhysyJjHQ3Clm57kZCBMmikCg1RAaEYQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IFX3fA4emP8V8JRaaAGzFAcJdKempah+Qnm+J9lrwexCaJj/y
+	fLSxouWZCyp04JD3YUQxU3T8hkWgHdQ9ttmsNe+AtqN1poWazUxa3difY4wo6JbJk/MxS87+npM
+	LtZWtoNfmAa2D5fzgbHU5layC4CaoiZB0fKGKqlABOjYMeVCctyutsyRx1kipFm6V/A==
+X-Gm-Gg: AZFdTZcIoxyVBGV1HguPjHbIhIusSLCLfuWZ8uxNyj3dzbJNu4cNOS9C7JAg4oZ/ENZ
+	PNY47CBjiYxEYbnwvWEbD2KroIbMQwIPfshbA4W6huiWp0vbbRUv+6A+6SqYNnkiOV5f3CCMobB
+	5lbetNvto/Tt7wfRqNGuqgdTRs1ezslPkenx57LH6NRigK5TUXkEBmmT22lrw3zVTptDw9u2GKq
+	R2qptRHNfkXTDWT2TPNJTyzVDel/X/A/jZC7pk51nozPP4Yitcn2eiUcldUB3lafqHSPcRUi7Rg
+	vBjin4Ke9rqTXLcGFJO9l5VQQKLTujB+m6FVIkcBziHIbTHn51W5KmmYYRjnE66pHC/aem3KvhN
+	gFpQgZJddZtu9XqTn6i++rAv/C8XPqX9irUFgmiMFqwhPWnD+Dzm+dshYuElQHX7I+rZQaAlEMg
+	gD3huWLZHUVg==
+X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr17952681eec.12.1796074497872;
+        Mon, 30 Nov 2026 13:34:57 -0800 (PST)
+X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr17952663eec.12.1796074497381;
+        Mon, 30 Nov 2026 13:34:57 -0800 (PST)
+Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:34:56 -0800 (PST)
+From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 03:04:01 +0530
+Subject: [PATCH v8 6/9] ASoC: dt-bindings: qcom: Add Hawi LPASS macro
+ codecs
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,199 +116,198 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-add_shikra_support-v8-6-5e56d0ad3810@oss.qualcomm.com>
+References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
+In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=4456;
+ i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
+ h=from:subject:message-id; bh=Yb1guXo0ANkaEl0ZdR4vtuSrFrOJA6BMksXgtuJBYOg=;
+ b=UdNfBzcj5cSAz9khilRj3fz4P9qh1e4M3EPHZbJg1KsOsM5QdHjYsjP8KiKKLwNu/rwEgBI00
+ 3bGp3t5B4nQDYRrmEfHynTHv22BzKa02/rAbfQC5Iz87zMJuGTRKNM9
+X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
+ pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
+X-Authority-Analysis: v=2.4 cv=Op/aWC/t c=1 sm=1 tr=0 ts=6b0dec03 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=QKLxUzbeBypczxc0BNYA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: ZoQSB9JB-O9O000MprVxvWVv5K2RvD0E
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX51L7DhFQOJpC
+ wDbrEmebAPWXZ2JkmJ0nkp4LmNUKRxYv+bjMQ4IqBnm3HFIWhMuxf5BWPtj7Gzgig3ixCn1qnHv
+ 5m9+dGx5cXEIjkbvgmbxHudA5axgx9E=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX+0LjLx8ZBdCc
+ hKe1+yz66DlTubYFJv+HBVCvgsYocPU4R3mX64xVT2xXpLCK2jsEDjHkT0GeGfoI3aTe+2cYpqA
+ PPl9JJ+iuSBpo05MLY64ux5TLj2HvC0AkY89+ulGUxuHF2e0a5f6OyzLj/xlHGKRM+nNCo+2GYM
+ HL3Zucrx/IDlRvklJmqtIQpFE3K8e154uhDVG8wFi56gb/aD+aKNqpec4JopoDyP6nqAGEoHgJo
+ aFx/gXbjDDP1tAyy+gU8aPKXm2caFpV5lflrswsJc5R/ATJQ/OS/G0azfGv3r48oj17iAh8Nwla
+ HFhDq79FEwJIkRirq1d1c7JhE2qIgsICP6j+mVAS5uidLY17CV5KNjqXdYTSzTBO6GLW4aL7Ips
+ AU2idoJ7hKtqfsSi0D1pre1F3xVjC2NYpd1IRmwz2aUokX3Ho9N0aYMHlGFosGMoBfx3CeQZ2a0
+ 7iWkF3YcsjsNhvHygYA==
+X-Proofpoint-ORIG-GUID: ZoQSB9JB-O9O000MprVxvWVv5K2RvD0E
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 suspectscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300086
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ASoC: qcom: audioreach: missing cancel_delayed_work_sync() on
-  module unload
-- [Medium] ASoC: qcom: audioreach: watchdog race in
-  audioreach_sp_finish_calibration()
-- [Medium] ASoC: qcom: audioreach: desynchronized calibration state on
-  timeout or error
-- [Medium] ASoC: qcom: audioreach: split sp_operation_mode read across
-  SP and VI modules
---
+From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-commit be3dacbf17b1806a48e11abe0048fb2d600d3603
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Document the RX, TX and VA macro codecs on the Qualcomm Hawi SoC as
+standalone compatibles rather than using the SM8550 fallback, as their
+clock inputs differ.
 
-ASoC: qcom: audioreach: add speaker protection calibration trigger infrastr=
-ucture
+On Hawi, all three macros use an "lpr" vote instead of SM8550's
+"macro" vote. "lpr" is the consumer-side vote name for the
+LPASS_HW_LPR_VOTE and is distinct from the LPASS_HW_MACRO_VOTE used
+by SM8550. The LPR vote is shared by all LPASS macros on Hawi and
+Maili. LPR is the vote to put the LPASS block into sleep-disable
+before accessing the LPAIF registers
 
-This commit adds internal speaker protection operation mode state, an
-edge-triggered calibration start helper with a 60-second watchdog, and
-automatic reset to Normal mode on calibration completion.
+The VA macro takes an additional "heartbeatpulse" clock sourced
+from the LPASS VA CSR rate generator.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index 2b5c083b8ae56..130298a287496 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-[ ... ]
-> @@ -1482,6 +1485,48 @@ static int audioreach_gain_set(struct q6apm_graph =
-*graph,
->  	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
->  }
-> =20
-> +u32 audioreach_get_sp_operation_mode(void)
-> +{
-> +	return READ_ONCE(sp_operation_mode);
-> +}
-> +
-> +/*
-> + * Calibration is edge-triggered rather than a user-visible mode.  Guard
-> + * against a trigger write while a run is still in flight, and bound the
-> + * armed state with a watchdog so a trigger without a matching playback
-> + * does not leave the system in Calibration forever.
-> + */
-> +#define SP_CAL_WATCHDOG_SECS	60
-> +
-> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
-> +static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_=
-fn);
-> +
-> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_CALIBRATION,
-> +		    PARAM_ID_SP_VI_OP_MODE_NORMAL) =3D=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_CALIBRATION)
-> +		pr_info("audioreach: SP calibration watchdog fired, back to Normal\n");
-> +}
-> +
-> +static void audioreach_sp_finish_calibration(void)
-> +{
-> +	WRITE_ONCE(sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL);
-> +	cancel_delayed_work(&sp_cal_watchdog);
-> +}
+Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+---
+ .../bindings/sound/qcom,lpass-rx-macro.yaml           | 19 +++++++++++++++++++
+ .../bindings/sound/qcom,lpass-tx-macro.yaml           | 19 +++++++++++++++++++
+ .../bindings/sound/qcom,lpass-va-macro.yaml           | 19 +++++++++++++++++++
+ 3 files changed, 57 insertions(+)
 
-[Severity: Medium]
-Can audioreach_sp_finish_calibration() cancel or abort a newly triggered
-calibration run?
+diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
+index 4dd3e4be8051..3cf1ddecc7e5 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
+@@ -13,6 +13,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - qcom,hawi-lpass-rx-macro
+           - qcom,sc7280-lpass-rx-macro
+           - qcom,shikra-lpass-rx-macro
+           - qcom,sm6115-lpass-rx-macro
+@@ -159,6 +160,24 @@ allOf:
+             - const: npl
+             - const: fsgen
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,hawi-lpass-rx-macro
++    then:
++      properties:
++        clocks:
++          minItems: 4
++          maxItems: 4
++        clock-names:
++          items:
++            - const: mclk
++            - const: lpr
++            - const: dcodec
++            - const: fsgen
++
+ unevaluatedProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+index 6f5648a973cd..5198d3bfe110 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+@@ -13,6 +13,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - qcom,hawi-lpass-tx-macro
+           - qcom,sc7280-lpass-tx-macro
+           - qcom,sm6115-lpass-tx-macro
+           - qcom,sm8250-lpass-tx-macro
+@@ -147,6 +148,24 @@ allOf:
+             - const: dcodec
+             - const: fsgen
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,hawi-lpass-tx-macro
++    then:
++      properties:
++        clocks:
++          minItems: 4
++          maxItems: 4
++        clock-names:
++          items:
++            - const: mclk
++            - const: lpr
++            - const: dcodec
++            - const: fsgen
++
+ unevaluatedProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
+index eeefe2171c57..c8392bf7c31f 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
+@@ -13,6 +13,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - qcom,hawi-lpass-va-macro
+           - qcom,sc7280-lpass-va-macro
+           - qcom,shikra-lpass-va-macro
+           - qcom,sm6115-lpass-va-macro
+@@ -188,6 +189,24 @@ allOf:
+             - const: mclk
+             - const: npl
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,hawi-lpass-va-macro
++    then:
++      properties:
++        clocks:
++          minItems: 4
++          maxItems: 4
++        clock-names:
++          items:
++            - const: mclk
++            - const: lpr
++            - const: dcodec
++            - const: heartbeatpulse
++
+ unevaluatedProperties: false
+ 
+ examples:
 
-Because sp_operation_mode is reset to PARAM_ID_SP_VI_OP_MODE_NORMAL
-before cancel_delayed_work(&sp_cal_watchdog), a concurrent
-audioreach_trigger_sp_calibration() can re-arm sp_operation_mode in the
-window between the two statements:
+-- 
+2.34.1
 
-CPU0                                CPU1
-audioreach_sp_finish_calibration()
-  WRITE_ONCE(sp_operation_mode,
-             ..._NORMAL)
-                                    audioreach_trigger_sp_calibration()
-                                      cmpxchg(&sp_operation_mode,
-                                              ..._NORMAL, ..._CALIBRATION)
-                                      schedule_delayed_work(&sp_cal_watchdo=
-g,
-                                                            ...)
-  cancel_delayed_work(&sp_cal_watchdog)
-                                      <-- cancels new run's watchdog
-
-If the new run is never followed by playback, sp_operation_mode stays in
-PARAM_ID_SP_VI_OP_MODE_CALIBRATION permanently and every future trigger
-returns -EBUSY.  Similarly, because cancel_delayed_work() is not
-synchronous, an already-dequeued audioreach_sp_cal_watchdog_fn() from
-the old run can execute its cmpxchg() after CPU1 re-triggers and flip
-the new run back to Normal immediately.
-
-> +
-> +int audioreach_trigger_sp_calibration(void)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL,
-> +		    PARAM_ID_SP_VI_OP_MODE_CALIBRATION) !=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_NORMAL)
-> +		return -EBUSY;
-> +
-> +	schedule_delayed_work(&sp_cal_watchdog,
-> +			      SP_CAL_WATCHDOG_SECS * HZ);
-> +	return 0;
-> +}
-
-[Severity: High]
-Can sp_cal_watchdog remain queued on system_percpu_wq after the
-snd-q6apm module is unloaded?
-
-CONFIG_SND_SOC_QDSP6_APM is tristate and builds audioreach.o into
-snd-q6apm.ko, but neither apm_remove() nor q6apm_audio_remove() calls
-cancel_delayed_work_sync(&sp_cal_watchdog).  Unloading the module while
-the 60-second watchdog is pending leaves the timer and work item active
-in freed module memory, causing a use-after-free when the timer fires.
-
-[ ... ]
-
-> @@ -1639,6 +1686,7 @@ static int audioreach_speaker_protection_vi(struct =
-q6apm_graph *graph,
->  					    const struct audioreach_module *module,
->  					    const struct audioreach_module_config *mcfg)
->  {
-> +	u32 mode =3D READ_ONCE(sp_operation_mode);
->  	u32 num_channels =3D mcfg->num_channels;
->  	struct apm_module_sp_vi_op_mode_cfg *op_cfg;
->  	struct apm_module_sp_vi_channel_map_cfg *cm_cfg;
-> @@ -1662,11 +1710,13 @@ static int audioreach_speaker_protection_vi(struc=
-t q6apm_graph *graph,
->  		return -EINVAL;
->  	}
-> =20
-> -	audioreach_arm_vi_calibration();
-> +	if (mode =3D=3D PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
-> +		audioreach_arm_vi_calibration();
-> =20
-> -	rc =3D audioreach_register_events(graph, module);
-> -	if (rc)
-> -		return rc;
-> +		rc =3D audioreach_register_events(graph, module);
-> +		if (rc)
-> +			return rc;
-> +	}
-
-[Severity: Medium]
-Can sp_operation_mode and sp_vi_r0.armed get out of sync when the
-watchdog fires or when VI module setup fails?
-
-If audioreach_sp_cal_watchdog_fn() fires while a calibration stream is
-already armed (for example, playback starts near the end of the
-60-second window and runs past it), the watchdog resets
-sp_operation_mode to Normal without clearing sp_vi_r0.armed.  A second
-audioreach_trigger_sp_calibration() call can then succeed while the
-first run is still active on the DSP, and when the first run reaches a
-terminal event, audioreach_vi_calibration_event() calls
-audioreach_sp_finish_calibration() and silently disarms the second
-trigger.
-
-In addition, if audioreach_register_events(),
-audioreach_alloc_apm_cmd_pkt(), or q6apm_send_cmd_sync() fails in
-audioreach_speaker_protection_vi(), the error path returns with
-sp_vi_r0.armed still set to true.
-
-[ ... ]
-
-> @@ -1781,8 +1831,7 @@ int audioreach_set_media_format(struct q6apm_graph =
-*graph,
->  		rc =3D audioreach_gapless_set_media_format(graph, module, cfg);
->  		break;
->  	case MODULE_ID_SPEAKER_PROTECTION:
-> -		rc =3D audioreach_speaker_protection(graph, module,
-> -						   PARAM_ID_SP_OP_MODE_CALIBRATION);
-> +		rc =3D audioreach_speaker_protection(graph, module);
->  		if (!rc)
->  			rc =3D audioreach_module_enable(graph, module, true);
-
-[Severity: Medium]
-Can MODULE_ID_SPEAKER_PROTECTION and MODULE_ID_SPEAKER_PROTECTION_VI be
-configured with different operation modes during the same graph setup?
-
-q6apm_graph_media_format_pcm() iterates over the modules in a graph and
-sleeps in q6apm_send_cmd_sync() for each one.  Because
-audioreach_speaker_protection() and audioreach_speaker_protection_vi()
-each do their own unlocked READ_ONCE(sp_operation_mode), a concurrent
-audioreach_trigger_sp_calibration() or watchdog timeout between the two
-calls configures one module in Normal mode and the other in Calibration
-mode.  That either causes the DSP to fail calibration with
-VI_CALIBRATION_STATE_INCORRECT_OP_MODE or leaves MODULE_ID_SPEAKER_PROTECTI=
-ON
-in Calibration mode while VI runs in Normal mode without arming
-sp_vi_r0.armed or registering calibration events.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
--1-srinivas.kandagatla@oss.qualcomm.com?part=3D13
