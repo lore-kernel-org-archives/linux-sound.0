@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028861;
-	b=EVoLl0Ljid1ch/75NsfMTCaMPUwp9VRB1cy85qlPXeu9Oxb3xo+WvK7KTH4pVdjLTY5m
-	 sN6k9tT4TWNwsYTbjs4tM3f0da1AS+6ELM0c3nv/4umKhkf1prRyH4kPG2BEE4xYLwiu7
-	 e9Qn4uo4GpJsqRj13S9fHzlEiXbCZYKKLRUhfJxzv8yMC181FMgDVrVsWohw0CeMT69LH
-	 4yPiPGwu08IEErIhs/hExvtQL8qsDxIWOa1XzXWIqPfLOxphEC37eV0C/Ogri/mVg222K
-	 SIT98cKADxM7KRtpLdyniIdoq3+P6ih9llfoph5vMyj2X7zVg0NkvPHSIPPOV9cqxjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028861;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796029148;
+	b=cRM0sui601wW/czXoRyqyRRBJxZpIBEVzUdairekMs/MC/2dpE274ekqKZQEewUcH06/
+	 goPTBEzo3/+nijhVbsnl/FBlVo7ETLCUxaVqiD38KVjwn1WbTC96kJrZpcEaxMgrnKwGg
+	 XAf1GX2bqs0cIUHibj5SRZYdkLZd+TWxEh2Qw6y9qKANad35B6TJI6dP3hiyDlk3TzZoa
+	 8JYwwbYTPokmjbXTl/2CQC21kIAK9oj6OEfF/aGn+wX9SNfP+bSkaUeK3Eb04E4YWkO9J
+	 dGAti36hdT7z9SOPp35tifImA0vpVBcEjFiJxYuiHunHF3FkYuyqxUr5xmENARXMfFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=daio6VLncmOOROsWLcw1j/D6nYYtkd123n9Lq6I6rBA=;
-	b=aIiaYzRhoKfJaiQV+oEMUkzKrS7k7zIG5MqtIDLylD+DoOgfMxWLR+qSWKEM3ymNOvSD
-	 LMOPp7wsIqClkzm/I4woK6qMRNohua+VdhM3gQvoVAGw1yzXtYPwRHAV7rttOHk4TMUdE
-	 eT/b5LeCLsQNtIvsCfJFa41fStBaxXYA6cT3yUHydGHRn3NuzxYr5hfEKSoBSfrNKBQL9
-	 bJ5AAlmUwMAp2cjQawl5sXnDpNE4ByZDceP9k0tGkRElSz4MMLkAyBg4h0K2wwttBZas2
-	 waeSDooKoOGEqD70hfH0LHhUrNM9uq3CFPkUwZC+rucYm0yG3qohr5niKTOiQd3NprA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mIyqclugtGN99S7D4wfXWA3Tyrnq0IZwVebqS8CiCnw=;
+	b=XTngWim1zjiosU9F0wUtARdQY2HrC776rQIIJTJVtXqPM3TtjZMGo9O1r7nNHYGpybEE
+	 QQRt9C1Gzl1qBGNC80/+AUWRkxndnEK7qeSf0A/DK3ChJkhXiI+t9JIW2Bj6TuMLXQHk+
+	 94/c5hFS9v426Cdv7MaGpLc7f4ZEU81XdCBky6ralkXNpp6xEsdOgtTOsgG7SzPmWHHW6
+	 WpVRM3XlgQS7KMvWpX9bdCKpzQmu7ot+Yy8nlEfn+cJfagfnFKTOyElEO4fK6Aa6DYQHV
+	 jJvwSy2m9q5LO93wB/sKaz30x6da9pWfIRSJxXhgE0HM5ZDFUMh1Kjngl6M0VhIaqRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqh1A96t;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKDRQEpj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C52D606A327
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C52D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A87606A31C
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A87606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqh1A96t
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f037bc348dso80061085ad.0
-        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 00:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKDRQEpj
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b88b74e54eso12315110a12.0
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 00:59:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796029146; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TDDHGekfc9E6xL7Bcgiyzg/fPkrQMAcxPDPl3Sa6mmtRo48Rn2ehSt9+VCFU6xWCfD
+         yL+ndV8KnqMBLvHm4/5DtdWUq51RQrxZ6hpVc36LWl/GPAuCgv9+MCaHD6jlriI5nPcL
+         vB0zf5Y2p9YLWBr3Zds7mlP4j5iyU80h3DLUdG9ASflboxIncn3Z4ta/Bf0eGChxB/T0
+         DRb2n1jLLbUQgPkS+Wl+3ezMHKqEeBHKzpGfu/j0rYkPbKHbRe8Ty6tbrGcLpi1hiJmY
+         jaKgLa+ZmqMv9v/rRvT1KTNbo9A3M3CEehGjuiA+fimvb9gLsmFBQVuP7VYspRTeTcnp
+         AzHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mIyqclugtGN99S7D4wfXWA3Tyrnq0IZwVebqS8CiCnw=;
+        fh=LaWmxfVHn/RWZE2pkJmnMEu4fnUNw+b68jPy75AtBUA=;
+        b=fMKaUe3PzG/8AJllhnk+CcS/1Y7mYfEdynkd53x0oOk/LUEnI2Cnxq3UAO5Kb23k4K
+         LUHTGDpUytN/4z+FC9O3bIxSVMQhxzq4b+1C2W3qMtnvpLbfmzIzLYrFo/RITVw6X71v
+         X0qh32HahIlz2lKyV45W1Mo+LaWvfiNHylrUeJ0ozPD0FHUR/cd07FP/2oEbXLHa7V47
+         g/v08idHddoVVau9d2aAxuWXf3Pyz23s5/JKnVTXZSPoPE6CoOhOcrXW2NORjKRt3VrP
+         TqI7ACgi/0Cb5DGJf+AFwu2rZJImZaGIHFnfH8W+uSEJao957ioMRP4V0XUagWLjhz7z
+         ANmA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028859; x=1796633659; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=daio6VLncmOOROsWLcw1j/D6nYYtkd123n9Lq6I6rBA=;
-        b=kqh1A96tSusEZuv3ut1Hw2i/6A52fnAt6Gf+rJmvzokUqQRDRFv41fHO5rDlGtIMWa
-         g1i5LbelepUx05POeIDWjoVZUHAZwEyI8lkM1NRN1UapZo4BKjObNCK40Z35LvlrZQ42
-         8XBZNrcdwZav7pP0y9OiUHPaWEd3bzQLGT4ll0fEU5ylj9nXYyw7ov55O9YO7hoI/EMl
-         CC2xuGk6iYgi1+3RaevBGdioidLT1M62CHm0iwMn217ELES8m7GN+c6kb0XJb6dZlzHz
-         BhwKJUkqwc6f7NGKqXN9pnbHnHG3Og+u7BfNbraoQkLTFE93wnkasbT7YN/Ym3y3+09/
-         jCMQ==
+        d=gmail.com; s=20260707; t=1796029146; x=1796633946; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mIyqclugtGN99S7D4wfXWA3Tyrnq0IZwVebqS8CiCnw=;
+        b=bKDRQEpjXUP1yR7xOZsBYAli4T9CfltWFmkyFIbWuue41euVHZpY3sdChSoqZD0/9z
+         qa95BER4FsPlNdW/QwfiSRc0TGCybksAbjXbr+eYA6n/e4v2YSXIPETn01qRXYziai+j
+         BTY8JzDD9gPR0f6sJsLTR/N0EuYQDpNQzgRgYoZq4VjcWqQ19VVr5S1tRGCk40h1a8/N
+         XjFXr5LZTmBaOE0JuJEXslp/t212lsf2mlsmJoko1U29bqIX2O0sEwO4vt2tqxXabttu
+         lF5RcQbo6cyWzTDO/bWQ/G951vW5cEE9sL+QEGGy0qK+NIiJLtrV+sy/yDe1qyOkIfNr
+         0cUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028859; x=1796633659;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=daio6VLncmOOROsWLcw1j/D6nYYtkd123n9Lq6I6rBA=;
-        b=DmQebW/nS5j+M2fFQCrNrhEZ0jtM4dHkCXh+ldud5bAviAs64+VHrgICZ0lWZ0wo4H
-         r7Oy9voioWI4b7BTo7meDM0RgEtuLh5mDWl+jbtS1TrF+x9ZlcmvmpYGeYXXz0PCQKV2
-         3idtRcm7Auhiyr2LTs4q4QpIw8rQ9BoxjQmz7oJBB41tYXlfx2u3rM0yVriz+4+ryTi3
-         zc56feNAYSSpy4Ykl4u8B5n5tCs9FVTv2y7Vn6EPRcVh6WsVEBqCpRFCUqKQHKp0v/0H
-         l0EXrmc3uZDk55On5JXURYP2LrWEP97szER3H57Yhkbfth3iH8DS0HK0/vN21qeNGZ6O
-         PbCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVzaQtsz6T4YGihe7Jf4s2yI/M8dU2E24cFS0F082KTnN3o9l5BsjXMUAGsesaFQy7T4puIBRVIsboaA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ea+d90O1PrJb4hlNSmG3d8Y+u+eCyPsh51AVuDsFgwvQdA0pi
-	LYdSWMzx4qVXrqnXvjahbg4eVZcPgXre1wNJGPiD8nzmiAiYRnfkF2Kw
-X-Gm-Gg: AZFdTZdvlJrpdAM7to2BrgsJyo9WFro5C3xZG1A0zMcz5yqkMRdYDWEY1tpzGFyPv34
-	EpvNiUDt3HJp1FIXk6re9xjEePnTHdV8QxyLYO3Pps2+T+oqLBwlEFlcEeaxqF5766+RDPpkz/F
-	b9Dm2eN5w8XHIUQK8Q6Y2/C0iK1jOiOvffOhNGR7xQYUUtYVG8pmeyA498EQIDaQuao6uUQCq49
-	mk8dmlkotcgKjNPLp00NC9iEv9snyF4c4EjhR5r2+vpV1AM5eWfHyMXYq1KwFmRdec4L8Zppfmq
-	xzxMzA1XkGshOcor4a/oHR8cKEDLnE72hYWoUbN1ur0Jz+pYIbhWqV7JzdA6I4qHBDFLWN56dZ6
-	LT/9FTTN3vPrmD2V8gDqa0mgc0Q2O/HU6Sh5+HRWCmG48fQBm8OxZvKM+3jyGPAZfNCOI5TkIZh
-	UVgNMEy4/TONTSVg/lki/jSmSENB6ARmPNJrMnMhF6tWnNguAeiPEhXP8BpQIojLoPsaIAeKJ/C
-	NwQ1+7KS0d1spwrxZkbUGAbzyPLEbWLCkUMuU4yP+R8A8Pp9ws5u1A9vRaceNBwMyIQ6J6GDMrQ
-	3myvAYVIMlwinvMeg/97zNqYld35pbZkXoysLrNT3W2Qq0ZN4lYiREx8prv0wrfgmi+FLSA0z0K
-	WbehTTWN154F4L1ziF/l8fiMZSL3pnGAhlFxSVdflgmo=
-X-Received: by 2002:a17:90b:3d4d:b0:3b0:9162:948e with SMTP id 98e67ed59e1d1-3b41c905a3dmr31577551a91.27.1796028859426;
-        Mon, 30 Nov 2026 00:54:19 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm51425418a91.4.2026.11.30.00.54.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:54:18 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: broonie@kernel.org,
-	tiwai@suse.com
-Cc: perex@perex.cz,
-	shuah@kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	HyeongJun An <sammiee5311@gmail.com>
-Subject: [PATCH] selftests/alsa: Check that dB scaled controls are named Volume
-Date: Mon, 30 Nov 2026 17:54:14 +0900
-Message-ID: <20261130085414.1348615-1-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796029146; x=1796633946;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mIyqclugtGN99S7D4wfXWA3Tyrnq0IZwVebqS8CiCnw=;
+        b=lGfUq6nijYhNUpIp+gNY5yNiGJ5XyyapYUFrYMQ+6loojEP7mDRgERWIYElRYwmIvP
+         Apl1QuYlHhKvArNptU6rB0knqknzZY2mFOIDFrETuDgWCyqnubh+DL/LzhFhNa5PlbT/
+         lKu+oium0SuRa/HyH9eOxj8GatIFwJGitoP8O5qcJIsktDbM1YP7oAX9Gp8u+ydG7Nd3
+         UP+TyKnHde5NDqr/BY6yrcT/6xl3pi7uhsxxjUGDKSvEiMwq+WZ4zNwwHA7JINmODY80
+         rQNqUl49lzzfjI0N5yUQu9csgs4i82thOfhZpuDEl36y/aqHmQ5Fs+h1hDqDzdbD+eeE
+         0ymg==
+X-Forwarded-Encrypted: i=1; AL+hErG72tRbFR8Zxj+TgvmM7JSVRU4eg77ClxDJov+ylLgIb+JusTJ4kfMY63FQBXMB/pqaOc7RNSRK226yVw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qDTsa4GHbRWszP5KO8Lm1zU59CvLa0VhI6XWZmPQ+zdGXD3VR
+	9KZIN+UMtMp4EyUXuP0gs+I9j8DBpkuGqSaaiG31MDpPpE36W9iuQ5F02+KORVWPEn2SNX49yNk
+	IlfJ0tDXywhDZE7zo2uS6ee2fIF+0y9Y=
+X-Gm-Gg: AZFdTZfCQZZbOmvnQytY/OgCLbjr9ibwQpUHn5MyLn4NYUX8vrlJinBGXLRWmETUyev
+	1qYQeA1U98A1wQgAWah5WOJcQC1Dju4V9fcrCSlz1gagKH5DSFfs00K8AnYvi5Yaa83/d42030J
+	L0Gcft/JoH0uRjA/qPSpG7kkZ9mVH19nGhdVz7Lhncvfcs62XM1+fI2SxVveeb+7qnfRXCgINOW
+	BMQ3fpDcpVstGEuocYuXyXu9seenBvmsDZ+06oC+Dl+RjR2fWnJ5fTQ/CDZ3sw4TsVtreVD1Bx4
+	Xcmq4JiCPc9DfRJs+PzwDJdlUkq19MlXc5bpmI1s3WRz/pYLu1yrpuVRQb+WKvzHmg8om50Ge4U
+	t7JlppoirPRk62AP5PjL54dLw7vvJBUc6hVOUfDlk0wW9OvY3VzdhMbHGwZk=
+X-Received: by 2002:a17:906:3e1b:b0:c50:93b6:52ed with SMTP id
+ a640c23a62f3a-c513aab27ccmr1836580066b.40.1796029146446; Mon, 30 Nov 2026
+ 00:59:06 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,81 +104,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261130080038.789541-1-lijun01@kylinos.cn> <1441643b-65f4-4665-af7b-51b89e297ef3@loongson.cn>
+In-Reply-To: <1441643b-65f4-4665-af7b-51b89e297ef3@loongson.cn>
+From: Binbin Zhou <zhoubb.aaron@gmail.com>
+Date: Mon, 30 Nov 2026 16:58:54 +0800
+X-Gm-Features: Aa3M54qPzJ7rfzdZeSSBd2_zjhtyjBPaOT55HK0U72LJnlwqeMtNUxwotRe52yU
+Message-ID: <CAMpQs4LpokLoEX8Q+2Cx_ev6JJPqHis3KEnQOCSS=Y9Xp9YWPA@mail.gmail.com>
+Subject: Re: [PATCH v2] ASoC: loongson: Check sysclk in hw_params
+To: Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Li Jun <lijun01@kylinos.cn>, lgirdwood@gmail.com, broonie@kernel.org, 
+	perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-control-names.rst gives Volume as the function of a control that sets
-a gain, and new drivers keep naming such controls "... Gain" or
-similar. mixer-test only checks the Switch suffix, so it does not
-report them.
+On Mon, Nov 30, 2026 at 4:39=E2=80=AFPM Binbin Zhou <zhoubinbin@loongson.cn=
+> wrote:
+>
+> Hi Jun:
+>
+> Thanks for your patch
+>
+> On 2026/11/30 16:00, Li Jun wrote:
+> > loongson_i2s_hw_params() uses i2s->sysclk as a divisor when computing
+> > the bclk and mclk ratios, so a zero sysclk would cause a division by
+> > zero.
+> > Return -EINVAL before the revision switch when sysclk is zero.
+> >
+> > Fixes: d84881e06836 ("ASoC: Add support for Loongson I2S controller")
+> > Signed-off-by: Li Jun <lijun01@kylinos.cn>
+> > ---
+> > changelogs:
+> > --add Fixes message.
+> > ---
+> >   sound/soc/loongson/loongson_i2s.c | 5 +++++
+> >   1 file changed, 5 insertions(+)
+> >
+> > diff --git a/sound/soc/loongson/loongson_i2s.c b/sound/soc/loongson/loo=
+ngson_i2s.c
+> > index 438bbae0888f..76741ec139fe 100644
+> > --- a/sound/soc/loongson/loongson_i2s.c
+> > +++ b/sound/soc/loongson/loongson_i2s.c
+> > @@ -73,6 +73,11 @@ static int loongson_i2s_hw_params(struct snd_pcm_sub=
+stream *substream,
+> >       u32 mask;
+> >       u32 val =3D 0;
+> >
+> > +     if (!sysclk) {
+> > +             dev_err(i2s->dev, "invalid sysclk\n");
+> > +             return -EINVAL;
+> > +     }
+> I think this check is unnecessary.
 
-Fail the name test for a writeable integer control that has a dB scale
-but does not end in " Volume". Read-only controls such as meters are
-left alone.
+Of course, this is based on my analysis of the code path.
+If you encounter a division-by-zero error in a specific environment,
+please let me know, and I=E2=80=99ll work with you to reproduce it and conf=
+irm
+the issue.
 
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
----
-I checked the control lists in recent mixer-test logs from the LAVA lab
-at lava.sirena.org.uk (8 boards) against the drivers, and found none
-that the new check would fail.
+> Based on the function call path:
+> loongson_card_hw_params() --> loongson_i2s_set_dai_sysclk()
+> it is clear that the check for `ls_card->mclk_fs` in
+> `loongson_card_hw_params()` is sufficient[1].
+>
+> [1]:
+> https://elixir.bootlin.com/linux/v7.3/source/sound/soc/loongson/loongson_=
+card.c#L139
+> > +
+> >       switch (i2s->rev_id) {
+> >       case 0:
+> >               bclk_ratio =3D DIV_ROUND_CLOSEST(clk_rate,
+>
+> --
+> Thanks.
+> Binbin
+>
 
-On a Dell Latitude 9420, "rt714 FU0C Boost" and "rt714 FU0E Boost" from
-rt715-sdca now fail it. The other SDCA codec drivers name these controls
-"... Boost Volume". Nothing else changes on that machine, and the channel
-map controls, which have a TLV but no dB scale, still pass. The DMIC
-Boost controls of the older rt715 driver would fail too, and
-alsa-ucm-conf uses those names.
-
-Tested there, and on HDA and snd-dummy with two user controls that have
-a dB scale: "Injected Gain" fails and "Injected Volume" passes.
-
-Prepared with Claude Code (Claude Opus 5.5).
-
- tools/testing/selftests/alsa/mixer-test.c | 25 +++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/tools/testing/selftests/alsa/mixer-test.c b/tools/testing/selftests/alsa/mixer-test.c
-index 966ef83354b9..eabbe8dfd1c9 100644
---- a/tools/testing/selftests/alsa/mixer-test.c
-+++ b/tools/testing/selftests/alsa/mixer-test.c
-@@ -490,6 +490,21 @@ static bool strend(const char *haystack, const char *needle)
- 	return strcmp(haystack + haystack_len - needle_len, needle) == 0;
- }
- 
-+static bool ctl_has_db_scale(struct ctl_data *ctl)
-+{
-+	unsigned int tlv[256];
-+	long min, max;
-+
-+	if (!snd_ctl_elem_info_is_tlv_readable(ctl->info))
-+		return false;
-+	if (snd_ctl_elem_tlv_read(ctl->card->handle, ctl->id, tlv, sizeof(tlv)) < 0)
-+		return false;
-+
-+	min = snd_ctl_elem_info_get_min(ctl->info);
-+	max = snd_ctl_elem_info_get_max(ctl->info);
-+	return snd_tlv_get_dB_range(tlv, min, max, &min, &max) == 0;
-+}
-+
- static void test_ctl_name(struct ctl_data *ctl)
- {
- 	bool name_ok = true;
-@@ -516,6 +531,16 @@ static void test_ctl_name(struct ctl_data *ctl)
- 		}
- 	}
- 
-+	/* Writeable integer controls with a dB scale should end in Volume */
-+	if (snd_ctl_elem_info_get_type(ctl->info) == SND_CTL_ELEM_TYPE_INTEGER &&
-+	    snd_ctl_elem_info_is_writable(ctl->info) && ctl_has_db_scale(ctl)) {
-+		if (!strend(ctl->name, " Volume")) {
-+			ksft_print_msg("%d.%d %s has a dB scale but is not a Volume\n",
-+				       ctl->card->card, ctl->elem, ctl->name);
-+			name_ok = false;
-+		}
-+	}
-+
- 	ksft_test_result(name_ok, "name.%s.%d\n",
- 			 ctl->card->card_name, ctl->elem);
- }
--- 
-2.43.0
-
+--=20
+Thanks.
+Binbin
