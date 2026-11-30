@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074904;
-	b=EZBMH/Naxg8O6bFQBqPvLMVtWijFmlZ4goBHyHN+mUDe+rdN8lQxt7BoJYrjW88jKsN+
-	 1MpCAMBSRlvUk8FFpTcKTRn4DDfyoG9KEk3aWXMwcI1iyCKVBZYHtezx1FvVDqPVwDQud
-	 Bf/AvKTVj6Q+qN0m4/J9R9cAqy5tJbB+DLLr6BiQJcj4NFjxjfxkrk2z7ATHLie9qQBil
-	 Y0vFNj3rwqFsi9tuOqf96V2leO95xJqSU5sHFW/1Q7Gnn4BBovbsXUWXWFx9nzRQhDLwB
-	 FtCi2+kKvBgGRbYkmZtKidY7hDGAJO/90Gb1U1ylgHb5rJt+yRuv+qEpILbWVDrOVHw==
+	t=1796074987;
+	b=Hi3n3BtK0SZkv/MT9ioyHSAEGJiQpiB0llOya3o4YDPv3K9LpHZZX5cS4eZxui7fqML+
+	 7tBoRQ/yvum/EeJrYKJwVqya+1M9voxfr5ZXQR8z8Z2RNNlgC+UvrYrBSGEtPixAyvwOp
+	 nCy33DiGgvy5oRrXRngKx71+SaZ1+0Ay69GVYZNaRMaUue+RQbjT/XBPRUeN7jzNkiJO6
+	 OnUGCYUSDixjF3zeDzXY/NzIueBvMXAyJy4ioJu4F8sYd5eVrBT5IE/5iSiYzBkaUMKIi
+	 IqelUN19A3M83Yx4uCaBYUCqCvAX5mUEOg8KLpUbtEV6dE7k5Bqzt2FDbOdpqJ6NiLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074987;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CYXkpz6qyamWa+ulMLcJjtde1lBR/jWur8jz7oajazo=;
-	b=DYXcAFXjuZMu6OOsk1EZyXUi9ceUxStwv6NWmc6nQRmyS/o7LkfolsqpmRHsyOahxscM
-	 5XfQ1U6N06fqNg9uoQ/28LV62m+NWDh58Gp1ncbPMt0I55Z9ut+bn8rleGEa4rMqr4P2F
-	 dhgy4RePFTBPQotfqc6XcRBYXveoTwyYcW2ZLNhKRg57b2fm7GYOpFU5mN1rzruu8ku7L
-	 by063sKrKESn/JHMjqi9pcEg70EGXOp7RN3KB/MmBLuYLz/SI2hevc2wrCm5uGdxupt+G
-	 Qu/if5X8Hu8+8wWueTeybaAuavvHSEKQiMYwZRPp+W6lxJMF3zQVDkNlnMIovrG8kYg==
+	bh=AhZVNpgxWml8is0Mm2Bk//CMbLPeVP9rfEUn0MQm8vI=;
+	b=dfBMdxwfp9WlkbCANY8sQWQ5e5kPppwBzv/h8YY7P8ppF8ywqab2xySBU9Zu8S6tu0YZ
+	 Z3kHOim9pF4uUNpnnsYv1n3GGKak7KVGFiSkv+bPd6ZyumiYByZ1qfPA2/uCnNKiGSlXS
+	 ICXYB7vqotfEJAanSJWtOkc6gQ41WhERh6/WnJCGiMduxNUlt5GfeZ1LBRDXD2sG85BWC
+	 SboZiFEYNlBk2gKrHEq2nPSPR780rvPf6diCp5pEY1O8s93tIC50azC0YhOz3D4eHYdfr
+	 j5WIsVuiy6NXdqzsyLTSRkuNtWTtgPynWmQGtqJtRq+xEr7jA9PZ3+iFM2XwbtiG0ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3YtKgGc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e18vpz2u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC362606A31A;
-	Mon, 30 Nov 2026 21:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BBC606A31A;
+	Mon, 30 Nov 2026 21:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3YtKgGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA871F00896;
-	Mon, 30 Nov 2026 21:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e18vpz2u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ED41F00898;
+	Mon, 30 Nov 2026 21:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074903;
-	bh=CYXkpz6qyamWa+ulMLcJjtde1lBR/jWur8jz7oajazo=;
+	s=k20260515; t=1796074986;
+	bh=AhZVNpgxWml8is0Mm2Bk//CMbLPeVP9rfEUn0MQm8vI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m3YtKgGc6z6nnrbB9nsw4QAHDN2iIR8DwTBeuv6+4wiYX6Yrwul7VgBM16LvUG1gh
-	 YepI/u+pdL+xz+ebpaar7rZzQwIjM3yC+aIeCvaAA7yPAsJRgHNh8RQQcPe5jbtDCN
-	 Z981OlZf50u8c3/z87i+4M/F5ltE9NpY2TCRIy1nHiAPP2NA7I6jgEe3BkkjsLq9p5
-	 VEv3kADrFBSin/t/XY0934LKBkv/2QWY7miVCP33M3Z/cFlRx694/Mqz/vSxtGHUd6
-	 jVxTL1CGveG0FjPXuBrhCjQ29wtFlZTrOiLeo4t1eCov6rvcPK+DJeRiB8HP2458ZS
-	 Nqc6aX06IaO+A==
-Message-ID: <sashiko-outbox-242031@kernel.org>
+	b=e18vpz2ukYTDpFlNAUHwQT4hr8sakl/A3jKO5IZLARQi7F8Fo8VWAkq0pSFCYgu95
+	 x9i4/2yx+Mtujqkuvx19Bb+SHeTkvJsBFp4ksxqRuRBW7jO0wfrUWhTVsrjHo1TMY0
+	 Uhn+k83erZL3f3RCPJrBHU/2YItVkOG/mwKjvmNBHglzO2h6NU5CUp4m5HPlhpSiPg
+	 PgAbijuk5hDbh7ou+axO8G6/NtzeajXlLYU85LKeC9l5gLPdyz1SVs1Igal69UyIxb
+	 oFj7xLHDCLZOw+Ft4Qj2+LQKaranwvKMoXkTOEfxxcPFeASpBVyxdXZNiVxsfCtbq9
+	 qBgz4qU+08RRg==
+Message-ID: <sashiko-outbox-242034@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 21/24] ASoC: qcom: x1e80100: register WSA speaker
- thermal zones for speaker protection
+Subject: Re: [PATCH v3 23/24] arm64: dts: qcom: mahua-t14s: add WSA speaker
+ protection VI feedback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130212258.7376-22-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261130212258.7376-24-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261130212258.7376-22-srinivas.kandagatla@oss.qualcomm.com>
+ <20261130212258.7376-24-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:41:42 +0000
+Date: Mon, 30 Nov 2026 21:43:05 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,46 +63,43 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ASoC: qcom: x1e80100: missing speaker map cleanup in
-  x1e80100_snd_init()
+- [Low] arm64: dts: qcom: mahua-t14s: wsa-dai-link codec sound-dai
+  exceeds maxItems 8
 --
 
-commit 221f37a103220ac379312f74ed2387dafb0f054f
+commit 3d6a43340a840399f3b68292ad81d695df18d252
 Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: qcom: x1e80100: register WSA speaker thermal zones for speaker protec=
-tion
+arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI feedback
 
-This commit looks up the thermal zones of the WSA884x VI DAIs on the
-WSA_CODEC_DMA_RX_0 link and registers them with
-audioreach_sp_register_speaker_map(), clearing the map on link exit.
+This commit adds the WSA8845 V/I sense DAIs, SoundWire VI ports, and WSA
+macro VI capture DAI to the WSA Playback link on Lenovo ThinkPad T14s
+Gen 7 for speaker protection.
 
-> diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-> index 3262fa39ceb94..9401d47024325 100644
-> --- a/sound/soc/qcom/x1e80100.c
-> +++ b/sound/soc/qcom/x1e80100.c
-[ ... ]
-> @@ -34,6 +79,8 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime=
- *rtd)
+> diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd=
+.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> index 2d6578edcc823..81799b38711ad 100644
+> --- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> +++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> @@ -254,8 +254,11 @@ cpu {
+>  			};
 > =20
->  	switch (cpu_dai->id) {
->  	case WSA_CODEC_DMA_RX_0:
-> +		x1e80100_register_sp_speakers(rtd);
-> +		fallthrough;
->  	case WSA_CODEC_DMA_RX_1:
->  		/*
->  		 * Set limit of -3 dB on Digital Volume and 0 dB on PA Volume
+>  			codec {
+> -				sound-dai =3D <&left_spkr>, <&right_spkr>,
+> -					    <&swr0 0>, <&lpass_wsamacro 0>;
+> +				sound-dai =3D <&left_spkr 0>, <&right_spkr 0>,
+> +					    <&swr0 0>, <&lpass_wsamacro 0>,
+> +					    <&left_spkr 1>, <&right_spkr 1>,
+> +					    <&swr0 12>, <&swr0 13>,
+> +					    <&lpass_wsamacro 2>;
+>  			};
 
-[Severity: Medium]
-Does this leave thermal_zone_device pointers registered in sp_speaker_map
-if qcom_snd_wcd_jack_setup() fails at the end of x1e80100_snd_init()?
-
-When snd_soc_link_init() returns an error, snd_soc_card_init_pcm_runtime()
-returns before setting rtd->initialized, so x1e80100_snd_exit() is not
-called during card teardown to clear the map. If a wsa884x codec later
-unbinds and unregisters its thermal zone, audioreach_get_sp_vi_t0() can
-dereference a freed thermal_zone_device pointer.
+[Severity: Low]
+Does expanding wsa-dai-link/codec/sound-dai to 9 entries fail dtbs_check?
+The sound node uses compatible =3D "qcom,glymur-sndcard", and
+Documentation/devicetree/bindings/sound/qcom,sm8250.yaml limits
+codec/sound-dai under ".*-dai-link$" to maxItems: 8.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
--1-srinivas.kandagatla@oss.qualcomm.com?part=3D21
+-1-srinivas.kandagatla@oss.qualcomm.com?part=3D23
