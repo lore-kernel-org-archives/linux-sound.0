@@ -1,95 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045295;
-	b=oMJbOduTafzuzcjMLDdTtG0M3AsOytHe1GDA/v1Pujff313ibv9TREu7fiuBUvQ5Stpq
-	 cQq60LzVsYCj8EkpqcnfAIeaRZBvFh+EtCw1KwbGapV/e4uL1n2aYscYlpdXoIpl910cw
-	 EcjTQZv3fd35fb0TSIZory1xAGKjAFozxHGys44N504lXoh5ZFoRpMxZ1bE1kahQMQGzu
-	 Qn4hMZAob3v89igGjk9mzNlB48y//ZktbKYM2Rc6YwAkUaoYgEckMQXELgmWCNfFOqWUs
-	 aXpW4NR/+jJuDVRKLp9CBdt4DDESrzyB9huk//OWP4OYgsdRR+AaZSH/Kq40ah5DJ7g==
+	t=1796045336;
+	b=iND0qMlwBNrhuToXSs0vI8Kkd8vzmuLe7jmAEcap42IGbjzWn3zbvLYS1i/cG61u19BX
+	 7EAgMewDmUpRoPxnedz09Vv4MIDff8dEeo1DxgcNf6jwCG3MVV4Ne7ComwdIccrzofdcX
+	 9FI/3I6+znkduQi2sIVE1Baien3zBDjjVE9CF15lLFxY2HOHsgTGJaSdFV3n21GTrD7gE
+	 qnJa7pgwBpRLGJndQ5ybED5BhAxA+rsKdgrh+6aRWgxUDRPQOFWfQ2wCVH83tB1nY8J0b
+	 RUdu8toi9CCH+XnJwVN9iM8U88zDW4IKXY+7ma8HcQFx9BXKTIhxFs2ri4iaIB47kDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
-	b=YZ6hPW3ZNapDd0R0SFaOjg0pQeWarPT+yLviWEcE8Afy+lLHr1OWQROmwMndkr818SUt
-	 WgCCMeEQ/UPAyRsXfXdLe/6bZGZSO1fGxu0adQOk/Un0aK5QWFwbj+HDGlVHmdXA0MtGk
-	 Pa3MCQT3H7auFLApP1f1SQ1XaKrUsOQwr0JpkaWhylwLGUuNeb1Wwlz+yvFDbEVDLqhiC
-	 tkG3gYvocndFbh8qQOXB/47jqzchynS5pYJL/SnO/naTvrhHq/kWPU89mFmRAxehDv2NN
-	 ihVJfb7gZG/u2ld9m38J86Xi5umzi4svfby5NAmMETx4TS+My3Z9FCf+EnEN7NMEQ9w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eCRImD1gjfvlI1mZgaspa4Zxr7EP7EAA4maMHkmPC9I=;
+	b=slzC+Qrb9Xtj7aTU/NnmrPxeiJckekCduPvsJEovf1nV4NeOIaWeCtCbHMiNXrIzeBBt
+	 Fg4CirK7C90Ux+3s94kbUwMO6sZfaGGZ0f7TclzBK/QDcxP4l2ysSGL92jbPd6vOImQrl
+	 hcSod+d8kvEYOrKySmbHMfIQhGInulFaeef4w58TMfWLY6HrJX4ealgA4vLFcS73VWkPj
+	 rItVM6Nsy1h1+gAj7cA7HOU+PNAwKmZ6hZUAoN9x57CY62gn6pZV5+Mj2jw9t7Bk6k/AO
+	 KFXCE/aIm6bvrLf9Pc2MtxmPEkGnUvdpe0yQOX8z9OihYKFEbiD5YX/haVy1BNdK2LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsnoLQSY;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEZEbh4A;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9055606A329
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 13:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9055606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB75606A325
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 13:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CB75606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsnoLQSY
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-170135e43c7so2492759c88.0
-        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 05:28:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEZEbh4A
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e47347279so6382001f8f.1
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 05:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796045294; x=1796650094; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
-        b=fsnoLQSYz+Nyac83ET+rQX+13G5JNPIKiE6W7O+NkPYZuwJ2XteY6GydBIa2HWandP
-         J7CIL/AhaQSKTf82QPQGYp0u1CGQ+xtPBtflCNyDQn/lmSxjVwJylWmemybj+FJHM5j5
-         oCpc7nnyamX5XVMi4eAWzA9lqcC+RDTFvVnE6jUBCbyO8BbrV8IhzgCqZsdzJMAcBVDA
-         1HL6858MC7GjGUXJsJnuzMYI7gM/CiFZgFjek9L7aL8QCFBQFnV2ws1BhU0Uc7it2qmE
-         A5P1sgcPSk9iRDVBiutIAi1H09yHOrcmCUMR/UFqhSud1nBru1m/oQ4X769gS/IxHr2Y
-         dgIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045294; x=1796650094;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796045334; x=1796650134; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
-        b=uvm1ALr2v/ZaG/D1VUBcDQz7N5gGbiJoDhoxNGyNgbgPL/T/trmwwuXCKPMjfM/1Ly
-         fRE3Ip+TxWcU38NCQ2SXtMj4dSSid8zitLo6fnuPe6C84RHNx/lYauMDlkrp7f/2qGz6
-         +pv0jNGSAaJOnWbjI+HNWDCzfKxY/gfYtjnsmc9cr1Vv/U5jy7uyr/t8Fu7zbLdX0AFk
-         ggdDo/BW3O3wWE/7RWZcOSRWiHUYlJsfWs/tSCyAjHaDSPK7cgUeqW7vSljDzN1fvj1h
-         W7+knROqPZpMTAzBPRZ9eK5OdbwFGehctvegkYMRbunBEhQOJ6FjeP3ATtVf3uc2iIEF
-         8gIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbus4Iifbf8ooMxVwA1Mg//nxVzvPzONekx3tYMPG9za07/Euw5HTuuDpmO4Ay/sowoKkV/BAYYwIVZA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UG7LdqWYUVvJ1wuGFyR7k8eaiVSOOE8ZIASlxSjQxgJ1QHFXp
-	mx6inmsDbAXo7GHvzTD1o618yVnP1Uqcr027Tot4pwfdJi8SfMDRwbKo
-X-Gm-Gg: AZFdTZeEdKMZqTeGgSxts+2rc1EaQvwM2CuNaPZuDq2hCnNUeoaY2n/+GohQOwBQgtC
-	fsgpLvXTUqEtJYyjFqvax9tvSobPkGpvWlYQ+PrexA52fzmqk48z8rUyXItpqs4eL3eBZUgpk5F
-	5kTyGKHbuYzV4yDxVV92WB6WKBRuauEUXRYG+vzV/a9xkOLJFxpaevfk/fQGlJevYIyiKzpvpYx
-	0j+DFpfgGeNSNl/3uuChbyGURKJxbZkcDP4lTaATH20Px87lqlCkx4+xPpFmUvU7vipfE+B6750
-	u1nTvI6IHcq5/If98cuwufLGNEQYpM9c8ieifr1D/Tw8ZIawz1+RIZfey0OV2y7d3yer0v3Xtlz
-	pESvnfmO3Fn7T6zmAmg8nsdB1LAaKP3Dq/QVNF0U+IA7COpyqa815v30m2S2B7wOud8UIPqgRTz
-	cupQ4nC/FZdMf6ZfbjeGUTyOU8HFgPTpfybPdcqC3pqS4nBm6qStuwnGCJFrle9uOj6b7S865yA
-	BnO7SruG4djw9IpuH5rA1Wl3tRIf7iXrW+f08pVslQDYrt+ObdTsl2DHAKBQS1WXonvDbv4/A+f
-	GKJ9OSHhyDluggA9zXIn7bDijLRsqc9R6ZlFVr+YTzLfhdux90sQ/ur8E7nTB4Hw+iIDOAt55hd
-	tKk80osyYVM2vok+kZphDKzGmXL+4CrmVyLBdW/KHse/K+xEF
-X-Received: by 2002:a05:7022:7f12:b0:1b5:4dff:8b67 with SMTP id a92af1059eb24-1b5568eeba1mr32181334c88.29.1796045293755;
-        Mon, 30 Nov 2026 05:28:13 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm87009468c88.13.2026.11.30.05.28.11
+        bh=eCRImD1gjfvlI1mZgaspa4Zxr7EP7EAA4maMHkmPC9I=;
+        b=dEZEbh4AI+KOcSwW7e0ghp4912UudkJIO3aJFtVZgvoML/IUklqWO1ycJXNmpIR9A5
+         HlicvjPaWfUce9JpG15HoVX0d3gSKIepVWccGswSrTMo3yqqiO33tJF/EUTMg8la3/bX
+         L6Fk4m8eKwq4vaTN+Sbq0yS2n1DPYvrnDK8X8FSEoaAmD4r2hSC3qF0+kUTsk5in4N1P
+         v1j0v69Mcz7JEKQf1xTLfPUxrlCnfXOOsURoQIKY1g2dkZ9qpujrdy/XDbJu9W/nuB/L
+         Xt+Lp9Ekb5amWot/o5S0xgY5OQlMXhcvrJ1GTEzamj4lU9WDLk7/SOaoY0OBa9zNdYSR
+         7cMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045334; x=1796650134;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eCRImD1gjfvlI1mZgaspa4Zxr7EP7EAA4maMHkmPC9I=;
+        b=1gwXxanIZQUv1DS78lPeI90sosCoQn/wsBhlFrQp8Xi1V+GE6414bCO9zwSNWzBwqh
+         LZdWyW0CjfNd/cTIOVNAOfY+IBlGHsI8U39rmZGHnsYuDI2CPZioXHDvwdpaLKU6e1aa
+         HgQzYIR1HAWDWzEXQV73dRJSivawqAZ4mDthbrL5hRpwsXiqnsI4N8AWhbJDN3X8f6My
+         4z7s4PvxFN8FHmZtThs8iGsvQiMXyO3eS1Spy1jATTTspgqj282oFoipAk/jtvt0YD5i
+         Vi6A3gjk5cMtKLD9J6vsMHTNqukuB/6WnGdSm0ua9QWxk2xyPtVLNvD0iM6PeobhQoE8
+         xLag==
+X-Forwarded-Encrypted: i=1; AL+hErEzivvswdUSClw/2r1iMqTMaljiM5xFfGeJyB8bI8Gd3gm8t+JKVV9vzCifka1qxwxsYRNWlrK5OP5THw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z98PkHuBDLSotMEkxHQ3xAEEWMgIbZrdTbScVD1lNfWtB9b5q3l
+	UWMnf843ZXANiD7r94XL0j7C+DlWeAyPgEm3Nyi7NW3++59UwfHdNBri
+X-Gm-Gg: AZFdTZckg8gcCedmDZlnrSQadIIaM9HNyMeu1DqFHmbq7msCel5RQTRwdEeZW55hCtg
+	C7tMCYYzBaTRR9x65IqbyY961fYx7k90yT2dLSFh5vuuWtVlgt8+lZw303MUg3X4Wdee0jqsv6L
+	Ia7NNFWOPRH/m8Jo6791JO7yaXewyQ0yjKCUPee63RyiJ3fRCQhU08o5ClxSeFxNHUR2ca/yJ/R
+	plzNHPXG9/SSrLjGnbBCPFllJ7+i8yH34AbrDYZvQELQE7Yb/XdpzFfrkzxIG7R3km8W7NKHuuM
+	PQ6aqvpRZpAzwf9oqgFjstrS+sBxtT8S2jXyOWVLm3G44p8/8C1DuYoGc1TfOHxy49ib2Mmlj27
+	5M4dw+K5muKNSFLWF/Q5B3a92KqZU4AVYK/gPs3c24t+4drhWXpd4Bu+JyDyiAgaPY0QO3TJhYf
+	w7GVDWxk1UGBD5o/uj/wDIRqLPkTeh1XCsnvhFhIuK9rWxPdkFblJGc19LlN7orU8Hty4OtNl/T
+	KyonP5A/l909cXHTlFPRcR/6elH/vu1C07jryWJgT0a5o8yQF2nFhpAMI5WKsb9WbjpsCTQjpp3
+	WEi5DHgN5OIvfMTYpcGU/ouCjrwPzbKQrrmmVaoUrNdTTvahAwPjYzUnj+89KAViCQBln6pnjCF
+	6ArVkjZqrkEePsX1AH+PnCLIU2M922sqOg4mc
+X-Received: by 2002:a05:6000:2c09:b0:4a6:4687:2cec with SMTP id ffacd0b85a97d-4abacfea516mr65317554f8f.5.1796045333674;
+        Mon, 30 Nov 2026 05:28:53 -0800 (PST)
+Received: from zkzkzk-uk ([2a02:c207:3013:3986::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f204sm80743750f8f.21.2026.11.30.05.28.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:28:13 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oder Chiou <oder_chiou@realtek.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
+        Mon, 30 Nov 2026 05:28:53 -0800 (PST)
+From: TriplEight <pisarevden@gmail.com>
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	mfd@lists.linux.dev,
+	linux-media@vger.kernel.org,
 	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: rt5645: stop timer and delayed works on probe error
-Date: Mon, 30 Nov 2026 21:28:08 +0800
-Message-Id: <20261130132808.2078478-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH 03/14] mfd: remove unused si476x driver
+Date: Mon, 30 Nov 2026 14:28:47 +0100
+Message-ID: <20261130132847.2982114-1-pisarevden@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20260909132153.1596191-4-arnd@kernel.org>
+References: <20260909132153.1596191-4-arnd@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,58 +112,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rt5645_i2c_probe() requests the threaded IRQ before calling
-devm_snd_soc_register_component().  If component registration fails,
-err_irq calls free_irq() without cancelling rt5645->jack_detect_work,
-which the IRQ handler may already have queued to run 250 ms later after
-devres frees rt5645.
+From: Denis Pisarev<pisarevden@gmail.com>
 
-Match rt5645_i2c_remove() in err_irq: shut down btn_check_timer and
-cancel jack_detect_work and rcclock_work after free_irq() so no timer or
-delayed work remains active when probe returns an error.
+On Wed, Sep 09, 2026 at 03:21:40PM +0200, Arnd Bergmann wrote:
+> The si476x driver was added in linux-3.9 without devicetree
+> support, and has always failed the probe function in the
+> absence of a si476x_platform_data definition.
 
-Fixes: cd6e82b814ca ("ASoC: rt5645: Add the workqueue of the jack detect function for the debouncing")
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Based on v7.4-rc5 (fe6ff8d5d675).
+I tried to disprove this and could not for mainline, but I found an
+out-of-tree user that I think should be on Cc before this goes in.
 
-Tested in QEMU x86_64 (KASAN + PROVE_LOCKING) using a virtual I2C adapter
-and a virtual IRQ controller (no physical rt5645 hardware).  Failing
-devm_snd_soc_register_component() via failslab while an IRQ fires queues
-jack_detect_work, which runs after devres frees rt5645: unpatched hits
-a KASAN slab-use-after-free in __run_timer_base on the first of 10/10
-fault-injected iterations (single-shot KASAN); with this patch, 10/10
-iterations complete and unload cleanly with 0 KASAN reports.
+Mainline: on mfd/for-mfd-next (5a9a62afea20) si476x_core_probe()
+still returns -EINVAL when dev_get_platdata() is NULL. There is no
+of_match_table or fwnode parsing. A DT node with compatible "si4761"
+would still bind through the i2c_device_id fallback, but probe then
+fails on the missing platform data. No board file, .dts or defconfig
+in the tree instantiates the device.
 
-Note that only jack_detect_work was dynamically reproduced on this probe
-failure path; btn_check_timer and rcclock_work are not armed while
-rt5645->component is NULL and are torn down here to stay symmetric with
-rt5645_i2c_remove() and prevent timer/work rearming across teardown.
+Out of tree: NXP's BSP kernel still ships it on the i.MX6 SABRE Auto
+board, in both lf-6.12.y and lf-6.18.y of github.com/nxp-imx/linux-imx:
 
-Build-tested on x86_64 and arm64 with W=1 (0 warnings).  Not tested on
-physical hardware.
+  - drivers/mfd/si476x-i2c.c is patched to log "Using default platform
+    data." and fill in defaults instead of returning -EINVAL, and to
+    set of_compatible = "si476x-codec" on the codec cell;
+  - imx6qdl-sabreauto.dtsi has si4763@63 (compatible = "si4761") with
+    a si476x-codec child, and a sound-fm node using
+    "fsl,imx-audio-si476x";
+  - imx_v7_defconfig has CONFIG_MFD_SI476X_CORE=y and
+    CONFIG_RADIO_SI476X=y.
 
-AI assistance: Claude (Anthropic) helped with the analysis, the QEMU test
-harness, and drafting the patch and changelog.  I reviewed the root cause,
-teardown order, test results, and the final patch.
+The fsl-asoc-card support that this patch removes was added for that
+board (77f1ff751037, "The si476x codec is used for FM radio function
+on i.MX6 auto board"). Shengjiu, does NXP still need FM radio on SABRE
+Auto, and would you upstream the DT support? If not, I see no
+technical reason to keep the driver in mainline, and NXP would carry
+it downstream.
 
- sound/soc/codecs/rt5645.c | 3 +++
- 1 file changed, 3 insertions(+)
+Two small things for the next revision:
 
-diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
-index e14b66d3118d..dbbd12e637e7 100644
---- a/sound/soc/codecs/rt5645.c
-+++ b/sound/soc/codecs/rt5645.c
-@@ -4282,6 +4282,9 @@ static int rt5645_i2c_probe(struct i2c_client *i2c)
- err_irq:
- 	if (rt5645->i2c->irq)
- 		free_irq(rt5645->i2c->irq, rt5645);
-+	timer_shutdown_sync(&rt5645->btn_check_timer);
-+	cancel_delayed_work_sync(&rt5645->jack_detect_work);
-+	cancel_delayed_work_sync(&rt5645->rcclock_work);
- err_enable:
- 	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies), rt5645->supplies);
- 	return ret;
--- 
-2.34.1
+  - Documentation/.renames.txt still has
+    "media/v4l-drivers/si476x admin-guide/media/si476x". With the .rst
+    gone, tools/docs/gen-redirects.py warns "target does not exist" on
+    every docs build. a3fb9a5bf660 (smc91c92 removal) deleted its line
+    in the same commit.
+  - fsl,imx-audio-si476x remains in
+    Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml (the
+    sashiko report). No in-tree .dts uses it, but the NXP BSP does.
+    Do you want to drop it in this patch or in a follow-up, depending
+    on the answer above?
 
+The patch no longer applies to for-mfd-next because of f06fa446a04c
+("mfd: si476x-i2c: Cancel RDS drainer work before freeing RDS FIFO")
+and mainline changes since v7.3-rc2. The only conflicts are
+modify/delete in radio-si476x.c, si476x-i2c.c, si476x-core.h and
+sound/soc/codecs/si476x.c, and deleting the files resolves them.
+
+The driver keeps getting fixes while this is pending, which will also
+cause cross-tree conflicts:
+
+  - broonie/sound for-7.5 has 7b2c273dbadf ("ASoC: codecs: si476x:
+    Handle hw_params return value"). git merge-tree of the rebased
+    removal with sound/for-7.5 (0dc77105b79d) gives one modify/delete
+    conflict in sound/soc/codecs/si476x.c; fsl-asoc-card.c merges
+    cleanly.
+  - Uwe's "mfd: Use named initializers for arrays of *_device_data" v5
+    and Jiale Yao's "mfd: si476x: queue polling work on freezable
+    workqueue" (no reply yet) both touch si476x-i2c.c.
+  - The docs/zh_CN media translation series (v4) adds "si476x" to its
+    driver todo list.
+
+Build testing (compile only, no hardware): ARM imx_v6_v7_defconfig
+plus MFD_SI476X_CORE=m, RADIO_SI476X=m, SND_SOC_FSL_ASOC_CARD=m,
+Debian arm-linux-gnueabihf-gcc 12.2, zImage + modules + dtbs:
+
+  before: for-mfd-next 5a9a62afea20, builds si476x-core.ko,
+          radio-si476x.ko, snd-soc-si476x.ko; 0 warnings
+  after:  same + this patch (rebased), 0 warnings, no Kconfig
+          unmet-dependency or modpost warnings
+
+W=1 on fsl-asoc-card.o is clean before and after (audio_map_rx keeps
+a user). I did not run dt_binding_check or htmldocs; the .renames.txt
+warning comes from reading the script, not from a docs build log.
+
+Thanks,
+Denis Pisarev
