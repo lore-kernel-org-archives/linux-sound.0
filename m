@@ -1,65 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052546;
-	b=Zl64U5M+8KrUuS/tf2sFwR7qVHZh3u0nSxCxxC1b02mFUHA25YapMRhaqtoQ3yv4NidL
-	 xfgPRIlKNAQKdfUYz2kwznqA6+MyyZKHn5IF/AJHiKGTcJkMFAYFMqwC6JZmBI1O2lLCG
-	 jyOePohvhvvpWLy+4uy1mFP+gVG1rLKSz7JAYHEylTD7PlaAwjlha6qdJ1aqrYq3qNmUp
-	 HuzjzDPIVYJhvT2jgGW76G71KX294vTbgF8kd3eJurBz/XUw3ZxhLphJgs/7YxzJ1P1wF
-	 p2PJrsRkxAsZJZ4xSNbZ5SRd0Cs5Cz5DgyGd9MvTNz0s0fS1zN2/LHrz67q3DlK4Clg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052546;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=VunNiHtSkLVL8AKFcMr8i2eEh5w765UMOMZHy5qAKx8=;
-	b=Edun1gtiP5NyE0B/SqFOKD1rVhZ3fKifzNEdEQQRIZeKIH/i0XSJeLbx9yFa0XQDmfgg
-	 nrN2ciwZcnwiLIPDqrPjilIta5AYiWpkTqBFO5Xaa2mCTG9JywX/rASef+5NgYpisdT46
-	 H2FXeCqMjDkwedkjR5rAUoZ5lglkS4IcFd6W8z5eSYqZgCGeRYq4VGRAfPQMcZURytJ7s
-	 NvjCz3EQAhC6cCFsIy2LrjUMwZ2oZaU9npj0rPUDA/qQnjA8dM6mWudKE7gh4jjzoOB1p
-	 +2QEmiYDyMOwawUSYGnj5fDKGI7BHTJp1SG7aXnKN+69uhNR/l6Ouzl+96mwD4yK5Hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRw9YHg4;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2D81606A329;
-	Mon, 30 Nov 2026 15:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D81606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052625;
+	b=Wo6QtAivwfeVZYvI2fEZiFb0bWKjUIvmYKQsRFardq7br6IdKUKg02MxtPah6iHuZzd5
+	 RP3N+/LJ+CfMaJ9/fhscRxK8H80G9VLN64xnZXtoLPWm1+VXljQi08qrMUFQAChOx6iUp
+	 YbiaEaa8J+r7LyqK4Wi4h27p47XCw4BPmHP8AklXhpk1ZiLbbYNJE9he8bHAF1eJZlIPu
+	 pAleOohHyD5prOXiKxNH1Q+Kjc+PL0Xi5mrdzLpZClDZZOuEbh6llRC/pzmRbDt7MqtEv
+	 6mstdRPvevEqSC+0MIt2Cg1rZyTqgf3g2PFsHJSG+KGKkKL1FhZ2kwR32jG79Yiw09Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052625;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Reason;
+	bh=Khnwpoz1Hh9j2tfQyXf6aEZXw/guIXeduv8SnYE3DoI=;
+	b=c5Jk7jxJ942672t7Et+b0csk+AVfaj/p59Z3Iq3t8VArlZT0yDRcyeU18SdwY+WuaXcK
+	 blbR3feFoHBztEJ6jGLiTM3k0+bsJNuDzr78caQCgZVp1dvImPRmA6RSunDpyYKCGKIyu
+	 nyajLnG8u9cQ+hZqJtGH68qLT4986UB9lhokOLivEUWmGPAtt21uMyUshki5irqDy1Z0G
+	 GyIlsxs8rm7g8Q6fSz8aOyvxjWsGN/FptJmtVTWluKlGbl9WGk68RdhKfaLq1Q6v+PHsi
+	 pgHFUtkQQdHMvc57LlL+fmTgJpJzm2FpDZIuODphnVfNBOK1oX4XYR2Rje+ct7Dz9gw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=oX+gQFv6;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=Vi10RCF+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E51B606A31C;
+	Mon, 30 Nov 2026 15:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E51B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mRw9YHg4
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=oX+gQFv6;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=Vi10RCF+
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUCYVI73929199;
+	Mon, 30 Nov 2026 09:29:46 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=Khnwpoz1Hh9j2tfQyX
+	f6aEZXw/guIXeduv8SnYE3DoI=; b=oX+gQFv6IRwgaVt2bavlyp3LEYZcrj+UFT
+	RJfKG2RbXHj73kuFV6Yl8r7Ee1liaReCVg0d6RbCFlGABAT1/3Rny2H1j6/PBC9p
+	0i3Fnkpu4/OnaOm3WW3/Vkt/fDekhSMaDMg1JK7nOMGEU3VCvYG5Ge3z3u2nGUsM
+	QDafznszdVhrpxtPghm1LaTSrkehEmsialLQNNCMw+zHg5yNIbI3am7WHK5LyNWK
+	BkCiVcc35VtvWTnFFmn3VO7XGn4G2ATEuzfc1hZOk6zd24VDmiQIrEZl94Li8g8J
+	Qf9O/gon7lCUIMObk3/CbdeCHOke5eSmo6NXfi2d26+x5Ri0iazg==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11021108.outbound.protection.outlook.com [40.93.194.108])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4j7v91add0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 09:28:32 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gSgmFdsHIpOxNjVaxJRDccAq7xDs4AMWi5l9dGc73KiCzL1zKlnrqTmrt3A+nYJbWtoCxGIemVcVNytXOXGkSHEXhEuWpME/7yCjCa1b0xnDJTOsVE38M+6N72u2AEy2YPx0VX5GIgzCFuTrbmag7dVN3qVJoDoDqXZu6qjvqdDQt8Rr9ngZ6hsqpkvcNLCuN9m09l8Mgm/6s54erM4RKX3V4L3763xZyESQCswa86pyern7IkQf14bUdQXL4dAPx1jvc2EXdepHNejyM2zKa9EDw5TNn2Uo62dLwEJdyvszj//djCEfHaDUUE56rd0gr5Krna0o+2x87V1iyZNgPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Khnwpoz1Hh9j2tfQyXf6aEZXw/guIXeduv8SnYE3DoI=;
+ b=T1XVvl6OojXB1pAtYC1VtG35C7EtIlEJNqxjnYCOgs1BRWucfKoHv3WmXuqBt2bN7Frau/gpVuxRvfkwl+C6wcmuoa61Eq7VO4vatypatBPGsF3WWaMVwfwoiC4E74pB6LGmzGgwKQg6Lq4Z6kg7J2D+RZGfk61TeMWIc7TeWKKgJdlUa4jh3sSFSbPCkFXFXo1fAs6irBSM4fN4iCV3RiQd13/Qqixx4Jq84fkJZmmUlZsVdVcpDsdU3kCyrdJ6qRZ47ToDSvLkN3Uvl0MWNTf0V8NCzZnv+5bb+hHoJAUQcOOUvM7zg9zDTrnhfuzLQCZcHBqhRS5ehqo2SsQEaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=VunNiHtSkLVL8AKFcMr8i2eEh5w765UMOM
-	ZHy5qAKx8=; b=mRw9YHg4NLvLxkQ60my16PWkplfmjDaTQ1srCyhnBu0FxxJLet
-	ZMQcxv6pymvf5G4pMzPRKMwuzUrFdeyzNnOaX5LSN++fKKHtLIAvINJZ2D+YHdWw
-	2WjOjeG/0oQokmMULbMQwG8RZ/R+wm4Dnagf/sHVgPa+NMFRWfM++37ys=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHSD0mlg1rbRQSAQ--.1304S4;
-	Mon, 30 Nov 2026 23:28:48 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wangweidong.a@awinic.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-Date: Mon, 30 Nov 2026 23:28:38 +0800
-Message-ID: <20261130152838.979263-3-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Khnwpoz1Hh9j2tfQyXf6aEZXw/guIXeduv8SnYE3DoI=;
+ b=Vi10RCF+0GSFH6eS7o83hBXxikooja6LeCW4eUruTYkbss1eJdMOquEAuuYb/pre7ydcs+D9JmDcpdvfusAcjZM7fJYlDlu1RH01knHjVZa4Im9R6YwYOJX0w+ErocNlsxWjT9mHT5Xu802ARx9a0rXcBjDlG6sDzsaEFTr15to=
+Received: from YT4P288CA0004.CANP288.PROD.OUTLOOK.COM (2603:10b6:b01:d4::9) by
+ LV2PR19MB5862.namprd19.prod.outlook.com (2603:10b6:408:174::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 15:21:36 +0000
+Received: from BL2PEPF000352D1.namprd02.prod.outlook.com
+ (2603:10b6:b01:d4:cafe::a8) by YT4P288CA0004.outlook.office365.com
+ (2603:10b6:b01:d4::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 15:21:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ BL2PEPF000352D1.mail.protection.outlook.com (10.167.249.139) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Mon, 30 Nov 2026 15:21:34 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 2CE04406540;
+	Mon, 30 Nov 2026 15:21:33 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 12791822554;
+	Mon, 30 Nov 2026 15:21:33 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:21:31 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Maciej Strozek <mstrozek@opensource.cirrus.com>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: SDCA: push port+cluster caps into DAI driver
+ properties
+Message-ID: <aw2Uew7C7hJe/ULL@opensource.cirrus.com>
+References: <20261130121702.321036-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,646 +135,71 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHSD0mlg1rbRQSAQ--.1304S4
-X-Coremail-Antispam: 1UD129KBjvAXoW3Cw4fKw4UCry7AF15Ary3twb_yoW8Zr1ruo
-	W2qr1Sqw18t3y8XrW8Wwn7GF9F9ay5Cw1xtrWay3yDJ3WDC3W5Wa1fKr1rJ3sIvF43tw17
-	JryfXr4fWFWfZFyxn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUOr7k0a2IF6w4kM7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
-	I2jVAFwI0_Jryl82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY
-	1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20x
-	vEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280
-	aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
-	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
-	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
-	kF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4U
-	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
-	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
-	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IU5qoGJUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREGB2sLZCEIpAAxsp
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130121702.321036-1-srinivas.kandagatla@oss.qualcomm.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352D1:EE_|LV2PR19MB5862:EE_
+X-MS-Office365-Filtering-Correlation-Id: b1934da0-4331-4e65-dc00-08df4ef59e79
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|61400799027|36860700016|23010399003|376014|82310400026|10067099003|56012099006|11063799006|261022105027099003|261026140227099003|261028144727099003|261009223027099003|18002099003|22082099003|16102099003;
+X-Microsoft-Antispam-Message-Info:
+	a2F1ZCh7YcRwnnJ+rGw7eds1STtHliQDrLvbgGryvCt2oPXMwYOAdz4iscf3djhGm+u2w8erpiU7+nVCfqZ/zn9xaLGRQpa+uXH0UqxgPUdPyziJbKj3FZVc+WDBTBPVat0uaTQ80mGTXUiKTqqTg8K11ZUIVZ8ialJer8cMuUdISdgZgw9ybmYJvfsLlLFpGFDiwCtgRXXTwBY0hi9eGdCphYO8vTt7WN2XeLdviq2/dqYHiEyKd5Ey9EULy48KosRv4sRMsftBHmmHlOfbK8q6QvOLn0YV47vWlVQhbacfoVv3qkPkIy0USQUbPM0YRUhHkYUYGza+56qbc23Vf0P05wqDvZ/ZVmF1poju78YsIwsLd3h2xBCjrb68Wx4KWNShp7RpXOFM8FSLP/TgTWZFzmePVcAsK2YErD557LBDqFGgzLJmMXZTz9I8F4VF91rCVM8nNC6JB5rqMx8lBpwKthcDh8Gk0jm+EfoLuy3YCGBMr8/O72R48jx4zkIuNxBkQu+Lex8Md55UUFe8EZkvbr1W3YNkqRIqXg6lxLBDRjxQeqljnuroEVdzO3n4CsDgMot7RDyD6KvjhYJ3TtxUwr6Tm5L8WGVfo2H/ELu9RoAcw9tP8AnSCh6ZQwRKI+y6lYscl/eUHW+BYTmj1fXr6Bek2wNPQ4lMNBjZ59aH6LEjWIL/TgQwNAj3MoK2KK/Yw3sV3v97kLYJFltEOA==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(61400799027)(36860700016)(23010399003)(376014)(82310400026)(10067099003)(56012099006)(11063799006)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(18002099003)(22082099003)(16102099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ftNCoCVKrPD0XA2YKfsZFvoqHKJOSvaHtGgUaPTkl10quVLf5Db5Hii3Gm+1V1SYx2/M3A5HnBxxrN8ASS0nB7UQe1Cg1dFBYvoJqVjXfyLNHjp10ZsV7ckxAA7Ix5M4PE+860iD7//iXENie65BYFoOf+jqRRMOluBptRKQDfnCerCgBTMaOxB8C5EIw5WQnzuO3chpCW2CjtmhvHdwLNFbKAqo346dWM55xLmvmJdD1UpJGnM0BFLmg8QlHb/UG4ftX896hwpwEzCvJG6lvN+i376bl8gql64LQ4hsdDyGPq26kVleVtDAEDG/JHbrE3HIgLio6CeKuyj9zeN2GtqolytoMhaSlD2jQrh+IIuofSMgFCzl5sR6sENC3ybfahOc8biJKjZNtqxLEsqDHO1Rc5OZ94ehewfcvviu7qycO4hNRfVJ1hNPRBh3uVgk
+X-Exchange-RoutingPolicyChecked:
+	G4xyKVQV9F9izm7Ci91ysTTXRQhYKHPki1zQDDcmBqRsAM5NJ68BvEzG9HGfF9I/5yJifwohboSxnnYAJ8osBKKqLVffVm2aA7Zk1JxDdp+FJAJKUSOsKNiVnh6X190yUXk+7TFBEca7H7bE3ifKRP1tYCPwGcJdzNZ/ULH6l+sO092eFX+uuMTXPW2e2aui8Mz27l1U7lEXASBh+zt6+CGPcvLjwG1WFAA6WuSBUttQ/Ez38BOwZlqcA2sTCDDa3cIUCKYjuyI8TJICSMvbg+e4AtgBt8Zjv1t1u9qzPf7rhtI05lAlpRZkP5q1/o1Hc8YO36BY+2dEV6oQo3cahA==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:21:34.0579
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b1934da0-4331-4e65-dc00-08df4ef59e79
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BL2PEPF000352D1.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR19MB5862
+X-Authority-Analysis: v=2.4 cv=SvsFe/O0 c=1 sm=1 tr=0 ts=6b0d9620 cx=c_pps
+ a=YgMYVnznz+BeudKn4NjRPA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=wmyJTH2-D6io7diTC-YA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: Y3ezDKkT-AVhbw7Hp0MB5u6OnEBhJjnL
+X-Proofpoint-ORIG-GUID: Y3ezDKkT-AVhbw7Hp0MB5u6OnEBhJjnL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MSBTYWx0ZWRfXyy89ceG+9haf
+ WxQXJJ3sFX2P1T654VYZqlIEqDlvYdvGzNKJatypSTb1o06GyhMehzN9FKbn1YeKINHGDMD1lg0
+ km5HtjIa0tXjCmoRBf15LqzWlWDfxeU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MSBTYWx0ZWRfXwyGi6ohCTFE8
+ +D4WEMPKg9Lo91JclZe/z6EvLJgY9fgvRJ1lrmL7/Qhq2XiX7M9I9rb7jBaUw0lg6IUpvnqP1Py
+ mP3sMLhHqWYL+DWHYZDhwwT3Xa2pt9rv1luy4bDOb8iwU/fIm1jn1ZpHcdZj+mSTOmYCJEIx+wW
+ InVA5J5DyUMSc0mq3TZo5XqCGEcMZ/3CqYm/7vhvvLvjr4+sB3kcsepSyXlkMfyrDSJIjk8OdBj
+ D8OPegIzR5ClLVEPztckyn7mXnijANmmx+uDqvcT6yGohWdR1inO2HIz/16XcKRGHkv0QFjH5mR
+ SDSkbvzWPI/X9vVL6Lk1g+TXS8FeT8db7bUHQaI6G3DCllre/7BOjxMglgfcfsrPqaNI+gYKRZq
+ pzYd55eNR1HtGZ8iE2wrc8+D2nauX9qaIXNU09FDqKtx1KNyF8ktcsF6UrEt1lT9LIpsOtSbxoX
+ 87hROIQK3l0whb2cckA==
+X-Proofpoint-Spam-Reason: safe
 
-The AW88461 is an I2S speaker amplifier of the AW88395 family, used as the
-speaker PA on Lenovo TB322FC tablets.  It reports PID 0x2308 and is tuned
-from an ACF firmware image, so the AW88395 device library is reused for
-parsing and profile selection instead of duplicating it.
+On Mon, Nov 30, 2026 at 12:17:02PM +0000, Srinivas Kandagatla wrote:
+> @@ -441,6 +428,11 @@ static int class_function_probe(struct auxiliary_device *auxdev,
+>  	if (ret)
+>  		goto err_pm;
+>  
+> +	ret = sdca_asoc_narrow_dai_caps(dev, core->sdw, drv->regmap,
+> +					drv->function, dais, num_dais);
+> +	if (ret)
+> +		goto err_pm;
+> +
 
-Unlike its siblings the part has no sample-level VCALB backup register,
-and it must be brought up as PWDN -> PLL lock -> AMPPD -> TXEN with a
-volume ramp in both directions.  That sequencing runs from a work item
-because the PCM trigger callback itself runs in atomic context.
+Hmm... I think there is a bit of a problem here, I might have
+missed in my initial look. We can't really assume that the
+port assigned is fixed and available at probe.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- sound/soc/codecs/Kconfig   |  13 +
- sound/soc/codecs/Makefile  |   2 +
- sound/soc/codecs/aw88461.c | 547 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 562 insertions(+)
- create mode 100644 sound/soc/codecs/aw88461.c
-
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
-
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index ba59dab..e4642e2 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -667,6 +667,19 @@ config SND_SOC_AW8738
- 	  SND_SOC_SIMPLE_AMPLIFIER, but additionally allows setting the
- 	  operation mode using the Awinic-specific one-wire pulse control.
- 
-+config SND_SOC_AW88461
-+	tristate "Awinic AW88461 I2S amplifier"
-+	depends on I2C
-+	select REGMAP_I2C
-+	select GPIOLIB
-+	select FW_LOADER
-+	select SND_SOC_AW88395_LIB
-+	help
-+	  Enable playback through the Awinic AW88461 amplifier, using the
-+	  speaker tuning image named in devicetree.
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called snd-soc-aw88461.
-+
- config SND_SOC_AW88395_LIB
- 	select CRC8
- 	tristate
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 3826f9e..3f08d20 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -56,6 +56,7 @@ snd-soc-aw88166-y := aw88166.o
- snd-soc-aw88261-y := aw88261.o
- snd-soc-aw88399-y := aw88399.o
- snd-soc-aw88399-lib-y := aw88399-lib.o
-+snd-soc-aw88461-y := aw88461.o
- snd-soc-bd28623-y := bd28623.o
- snd-soc-bt-sco-y := bt-sco.o
- snd-soc-chv3-codec-y := chv3-codec.o
-@@ -504,6 +505,7 @@ obj-$(CONFIG_SND_SOC_AW88166)	+=snd-soc-aw88166.o
- obj-$(CONFIG_SND_SOC_AW88261)	+=snd-soc-aw88261.o
- obj-$(CONFIG_SND_SOC_AW88399)	+= snd-soc-aw88399.o
- obj-$(CONFIG_SND_SOC_AW88399_LIB) += snd-soc-aw88399-lib.o
-+obj-$(CONFIG_SND_SOC_AW88461)	+= snd-soc-aw88461.o
- obj-$(CONFIG_SND_SOC_BD28623)	+= snd-soc-bd28623.o
- obj-$(CONFIG_SND_SOC_BT_SCO)	+= snd-soc-bt-sco.o
- obj-$(CONFIG_SND_SOC_CHV3_CODEC) += snd-soc-chv3-codec.o
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-new file mode 100644
-index 0000000..73f37c2
---- /dev/null
-+++ b/sound/soc/codecs/aw88461.c
-@@ -0,0 +1,547 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Awinic AW88461 I2S amplifier (PID 0x2308).
-+ * Register layout and power sequencing follow the AWINIC PID 2308 driver.
-+ */
-+#include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/firmware.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/unaligned.h>
-+#include <linux/workqueue.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
-+
-+#include "aw88395/aw88395_device.h"
-+
-+#define AW88461_ID		0x00
-+#define AW88461_SYSST		0x01
-+#define AW88461_SYSINTM		0x03
-+#define AW88461_SYSCTRL		0x04
-+#define AW88461_SYSCTRL2		0x05
-+#define AW88461_I2SCTRL1		0x06
-+#define AW88461_NGCTRL3		0x5e
-+#define AW88461_CHIP_ID		0x2308
-+#define AW88461_SOFT_RESET	0x55aa
-+#define AW88461_PWDN		BIT(0)
-+#define AW88461_AMPPD		BIT(1)
-+#define AW88461_HMUTE		BIT(8)
-+#define AW88461_TXEN		BIT(13)
-+#define AW88461_ULS_HMUTE	BIT(15)
-+#define AW88461_VOLUME		GENMASK(9, 0)
-+#define AW88461_NOISE_GATE	BIT(0)
-+#define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
-+#define AW88461_BOOST_READY	BIT(9)
-+#define AW88461_SWITCHING	BIT(8)
-+#define AW88461_FAULTS		(BIT(14) | BIT(11) | BIT(5) | BIT(3) | BIT(1))
-+
-+struct aw88461 {
-+	struct aw_device aw_dev;
-+	struct gpio_desc *reset;
-+	/* Serialize DAPM power transitions and mixer/DAI register access. */
-+	struct mutex lock;
-+	struct work_struct start_work;
-+	unsigned int volume;
-+	unsigned int profile_volume;
-+	unsigned int profile_txen;
-+	bool enabled;
-+	bool running;
-+	bool powered;
-+	bool faulted;
-+};
-+
-+static const struct regmap_config aw88461_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 16,
-+	.val_format_endian = REGMAP_ENDIAN_BIG,
-+	.max_register = 0x7f,
-+};
-+
-+static void aw88461_reset(void *data)
-+{
-+	struct aw88461 *amp = data;
-+
-+	gpiod_set_value_cansleep(amp->reset, 1);
-+}
-+
-+static int aw88461_fault(struct aw88461 *amp, int error)
-+{
-+	amp->powered = false;
-+	amp->faulted = true;
-+	aw88461_reset(amp);
-+	return error;
-+}
-+
-+static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
-+{
-+	return regmap_update_bits(amp->aw_dev.regmap, AW88461_SYSCTRL2,
-+				  AW88461_VOLUME, min(attenuation, 1023U));
-+}
-+
-+static int aw88461_fade(struct aw88461 *amp, int from, int to,
-+			unsigned int delay_us)
-+{
-+	int step = from < to ? 64 : -64;
-+	int ret;
-+
-+	while (from != to) {
-+		ret = aw88461_set_volume(amp, from);
-+		if (ret)
-+			return ret;
-+		usleep_range(delay_us, delay_us + 10);
-+		from = step > 0 ? min(from + step, to) : max(from + step, to);
-+	}
-+	return aw88461_set_volume(amp, to);
-+}
-+
-+static int aw88461_stop(struct aw88461 *amp)
-+{
-+	struct regmap *map = amp->aw_dev.regmap;
-+	int ret;
-+
-+	if (!amp->powered)
-+		return 0;
-+	amp->powered = false;
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL,
-+				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
-+	if (ret)
-+		return aw88461_fault(amp, ret);
-+	ret = aw88461_fade(amp, min(amp->profile_volume + 1023 - amp->volume, 1023U),
-+			   1023, 500);
-+	if (ret)
-+		return aw88461_fault(amp, ret);
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_HMUTE, AW88461_HMUTE);
-+	if (ret)
-+		return aw88461_fault(amp, ret);
-+	usleep_range(10000, 10500);
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0);
-+	if (ret)
-+		return aw88461_fault(amp, ret);
-+	usleep_range(1000, 1200);
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL,
-+				 AW88461_AMPPD | AW88461_PWDN,
-+				 AW88461_AMPPD | AW88461_PWDN);
-+	return ret ? aw88461_fault(amp, ret) : 0;
-+}
-+
-+static bool aw88461_active(struct aw88461 *amp)
-+{
-+	return READ_ONCE(amp->enabled) && READ_ONCE(amp->running);
-+}
-+
-+static int aw88461_start(struct aw88461 *amp)
-+{
-+	struct regmap *map = amp->aw_dev.regmap;
-+	unsigned int status = 0, noise_gate, ready;
-+	int ret;
-+
-+	if (amp->faulted)
-+		return -EIO;
-+	if (amp->powered || !aw88461_active(amp))
-+		return 0;
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_PWDN, 0);
-+	if (ret)
-+		goto stop;
-+	amp->powered = true;
-+	usleep_range(2000, 2200);
-+	ret = regmap_read_poll_timeout(map, AW88461_SYSST, status,
-+				       (status & AW88461_PLL_LOCK) == AW88461_PLL_LOCK ||
-+				       !aw88461_active(amp),
-+				       2000, 100000);
-+	if (ret) {
-+		dev_err(amp->aw_dev.dev, "PLL lock failed: %d, status %#x\n", ret, status);
-+		goto stop;
-+	}
-+	if (!aw88461_active(amp))
-+		return aw88461_stop(amp);
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_AMPPD, 0);
-+	if (ret)
-+		goto stop;
-+	usleep_range(1000, 1200);
-+	ret = regmap_read(map, AW88461_NGCTRL3, &noise_gate);
-+	if (ret)
-+		goto stop;
-+	ready = AW88461_PLL_LOCK | AW88461_BOOST_READY;
-+	if (!(noise_gate & AW88461_NOISE_GATE))
-+		ready |= AW88461_SWITCHING;
-+	ret = regmap_read_poll_timeout(map, AW88461_SYSST, status,
-+				       (status & ready) == ready || !aw88461_active(amp),
-+				       2000, 20000);
-+	if (ret) {
-+		dev_err(amp->aw_dev.dev, "amplifier ready failed: %d, status %#x\n", ret, status);
-+		goto stop;
-+	}
-+	if (!aw88461_active(amp))
-+		return aw88461_stop(amp);
-+	if (status & AW88461_FAULTS) {
-+		ret = -EIO;
-+		goto stop;
-+	}
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN,
-+				 amp->profile_txen);
-+	if (ret)
-+		goto stop;
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL,
-+				 AW88461_HMUTE | AW88461_ULS_HMUTE, 0);
-+	if (ret)
-+		goto stop;
-+	ret = aw88461_fade(amp, 1023,
-+			   min(amp->profile_volume + 1023 - amp->volume, 1023U), 100);
-+	if (ret)
-+		goto stop;
-+	return 0;
-+stop:
-+	return aw88461_fault(amp, ret);
-+}
-+
-+static int aw88461_load_profile(struct aw88461 *amp)
-+{
-+	struct aw_device *aw_dev = &amp->aw_dev;
-+	const struct firmware *fw;
-+	struct aw_container *cfg;
-+	struct aw_sec_data_desc *regs = NULL;
-+	const char *name;
-+	unsigned int i, address, value;
-+	int ret;
-+
-+	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
-+	if (ret)
-+		return ret;
-+	ret = request_firmware(&fw, name, aw_dev->dev);
-+	if (ret)
-+		return ret;
-+	if (fw->size < sizeof(struct aw_cfg_hdr)) {
-+		ret = -EINVAL;
-+		goto release;
-+	}
-+	if (fw->size > INT_MAX) {
-+		ret = -EFBIG;
-+		goto release;
-+	}
-+	cfg = devm_kzalloc(aw_dev->dev, struct_size(cfg, data, fw->size), GFP_KERNEL);
-+	if (!cfg) {
-+		ret = -ENOMEM;
-+		goto release;
-+	}
-+	cfg->len = fw->size;
-+	memcpy(cfg->data, fw->data, fw->size);
-+	ret = aw88395_dev_load_acf_check(aw_dev, cfg);
-+	if (ret)
-+		goto release;
-+	ret = aw88395_dev_cfg_load(aw_dev, cfg);
-+	if (ret)
-+		goto release;
-+	for (i = 0; i < aw_dev->prof_info.count; i++) {
-+		struct aw_prof_desc *profile = &aw_dev->prof_info.prof_desc[i];
-+
-+		if (profile->id == AW88395_PROFILE_MUSIC) {
-+			regs = &profile->sec_desc[AW88395_DATA_TYPE_REG];
-+			break;
-+		}
-+	}
-+	ret = -EINVAL;
-+	if (!regs || !regs->len || regs->len % 4)
-+		goto release;
-+	/* Validate the entire section before writing any of its registers. */
-+	for (i = 0; i < regs->len; i += 4) {
-+		address = get_unaligned_le16(regs->data + i);
-+		value = get_unaligned_le16(regs->data + i + 2);
-+		if (address == 0xff && !value)
-+			continue;
-+		if (!((address >= 3 && address <= 0x1f) ||
-+		      (address >= 0x30 && address <= 0x38) ||
-+		      (address >= 0x3a && address <= 0x3f) ||
-+		      (address >= 0x50 && address <= 0x6d)))
-+			goto release;
-+	}
-+	ret = regmap_write(aw_dev->regmap, AW88461_ID, AW88461_SOFT_RESET);
-+	if (ret)
-+		goto release;
-+	usleep_range(1000, 1200);
-+	for (i = 0; i < regs->len; i += 4) {
-+		address = get_unaligned_le16(regs->data + i);
-+		value = get_unaligned_le16(regs->data + i + 2);
-+		/* PID 2308 has no software VCALB register; ff is its sentinel. */
-+		if (address == 0xff)
-+			continue;
-+		if (address == AW88461_SYSINTM)
-+			value = 0xffff;
-+		if (address == AW88461_SYSCTRL) {
-+			amp->profile_txen = value & AW88461_TXEN;
-+			value |= AW88461_PWDN | AW88461_AMPPD |
-+				 AW88461_HMUTE | AW88461_ULS_HMUTE;
-+			value &= ~AW88461_TXEN;
-+		}
-+		if (address == AW88461_SYSCTRL2) {
-+			amp->profile_volume = value & AW88461_VOLUME;
-+			value |= AW88461_VOLUME;
-+		}
-+		ret = regmap_write(aw_dev->regmap, address, value);
-+		if (ret)
-+			goto release;
-+	}
-+release:
-+	release_firmware(fw);
-+	return ret;
-+}
-+
-+static int aw88461_hw_params(struct snd_pcm_substream *substream,
-+			     struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
-+{
-+	struct aw88461 *amp = snd_soc_component_get_drvdata(dai->component);
-+	unsigned int frame, width;
-+	int ret;
-+
-+	if (params_rate(params) != 48000 || params_channels(params) != 2)
-+		return -EINVAL;
-+	switch (params_width(params)) {
-+	case 16:
-+		width = 0;
-+		break;
-+	case 24:
-+		width = 2;
-+		break;
-+	case 32:
-+		width = 3;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	frame = params_physical_width(params) == 16 ? 0 : 2;
-+	guard(mutex)(&amp->lock);
-+	if (amp->faulted)
-+		return -EIO;
-+	ret = regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
-+				 GENMASK(9, 0), FIELD_PREP(GENMASK(7, 6), width) |
-+				 FIELD_PREP(GENMASK(5, 4), frame) | 8);
-+	return ret ? aw88461_fault(amp, ret) : 0;
-+}
-+
-+static int aw88461_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
-+{
-+	if ((fmt & SND_SOC_DAIFMT_FORMAT_MASK) != SND_SOC_DAIFMT_I2S ||
-+	    (fmt & SND_SOC_DAIFMT_INV_MASK) != SND_SOC_DAIFMT_NB_NF ||
-+	    (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_BC_FC)
-+		return -EINVAL;
-+	return 0;
-+}
-+
-+static int aw88461_trigger(struct snd_pcm_substream *substream, int cmd,
-+			   struct snd_soc_dai *dai)
-+{
-+	struct aw88461 *amp = snd_soc_component_get_drvdata(dai->component);
-+
-+	switch (cmd) {
-+	case SNDRV_PCM_TRIGGER_START:
-+	case SNDRV_PCM_TRIGGER_RESUME:
-+	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-+		WRITE_ONCE(amp->running, true);
-+		break;
-+	case SNDRV_PCM_TRIGGER_STOP:
-+	case SNDRV_PCM_TRIGGER_SUSPEND:
-+	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-+		WRITE_ONCE(amp->running, false);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	/* Trigger may be atomic; all I2C and power sequencing runs in work. */
-+	schedule_work(&amp->start_work);
-+	return 0;
-+}
-+
-+static const struct snd_soc_dai_ops aw88461_dai_ops = {
-+	.hw_params = aw88461_hw_params,
-+	.set_fmt = aw88461_set_fmt,
-+	.trigger = aw88461_trigger,
-+};
-+
-+static struct snd_soc_dai_driver aw88461_dai = {
-+	.name = "aw88461-aif",
-+	.playback = {
-+		.stream_name = "Playback",
-+		.channels_min = 2,
-+		.channels_max = 2,
-+		.rates = SNDRV_PCM_RATE_48000,
-+		.formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
-+			   SNDRV_PCM_FMTBIT_S32_LE,
-+	},
-+	.ops = &aw88461_dai_ops,
-+};
-+
-+static int aw88461_volume_get(struct snd_kcontrol *kcontrol,
-+			      struct snd_ctl_elem_value *value)
-+{
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct aw88461 *amp = snd_soc_component_get_drvdata(component);
-+
-+	guard(mutex)(&amp->lock);
-+	value->value.integer.value[0] = amp->volume;
-+	return 0;
-+}
-+
-+static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
-+			      struct snd_ctl_elem_value *value)
-+{
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct aw88461 *amp = snd_soc_component_get_drvdata(component);
-+	long volume = value->value.integer.value[0];
-+	int ret;
-+
-+	if (volume < 0 || volume > 1023)
-+		return -EINVAL;
-+	guard(mutex)(&amp->lock);
-+	if (amp->faulted)
-+		return -EIO;
-+	if (amp->volume == volume)
-+		return 0;
-+	if (amp->powered) {
-+		ret = aw88461_set_volume(amp, amp->profile_volume + 1023 - volume);
-+		if (ret)
-+			return aw88461_fault(amp, ret);
-+	}
-+	amp->volume = volume;
-+	return 1;
-+}
-+
-+static const struct snd_kcontrol_new aw88461_controls[] = {
-+	SOC_SINGLE_EXT("Playback Volume", SND_SOC_NOPM, 0, 1023, 0,
-+		       aw88461_volume_get, aw88461_volume_put),
-+};
-+
-+static int aw88461_event(struct snd_soc_dapm_widget *w,
-+			 struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+	struct aw88461 *amp = snd_soc_component_get_drvdata(component);
-+
-+	if (event == SND_SOC_DAPM_POST_PMU) {
-+		/* The I2S source may not start its clocks until PCM trigger. */
-+		WRITE_ONCE(amp->enabled, true);
-+		schedule_work(&amp->start_work);
-+		return 0;
-+	}
-+	WRITE_ONCE(amp->enabled, false);
-+	cancel_work_sync(&amp->start_work);
-+	guard(mutex)(&amp->lock);
-+	return aw88461_stop(amp);
-+}
-+
-+static void aw88461_start_work(struct work_struct *work)
-+{
-+	struct aw88461 *amp = container_of(work, struct aw88461, start_work);
-+	int ret;
-+
-+	guard(mutex)(&amp->lock);
-+	ret = aw88461_active(amp) ? aw88461_start(amp) : aw88461_stop(amp);
-+	if (ret)
-+		dev_err(amp->aw_dev.dev, "amplifier power transition failed: %d\n", ret);
-+}
-+
-+static void aw88461_cancel_work(void *data)
-+{
-+	struct aw88461 *amp = data;
-+
-+	WRITE_ONCE(amp->enabled, false);
-+	disable_work_sync(&amp->start_work);
-+}
-+
-+static const struct snd_soc_dapm_widget aw88461_widgets[] = {
-+	SND_SOC_DAPM_AIF_IN("AIFIN", "Playback", 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_PGA_E("Amplifier", SND_SOC_NOPM, 0, 0, NULL, 0,
-+			   aw88461_event, SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
-+	SND_SOC_DAPM_OUTPUT("OUT"),
-+};
-+
-+static const struct snd_soc_dapm_route aw88461_routes[] = {
-+	{ "Amplifier", NULL, "AIFIN" },
-+	{ "OUT", NULL, "Amplifier" },
-+};
-+
-+static const struct snd_soc_component_driver aw88461_component = {
-+	.controls = aw88461_controls,
-+	.num_controls = ARRAY_SIZE(aw88461_controls),
-+	.dapm_widgets = aw88461_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(aw88461_widgets),
-+	.dapm_routes = aw88461_routes,
-+	.num_dapm_routes = ARRAY_SIZE(aw88461_routes),
-+};
-+
-+static int aw88461_probe(struct i2c_client *client)
-+{
-+	struct aw88461 *amp;
-+	unsigned int id;
-+	int ret;
-+
-+	amp = devm_kzalloc(&client->dev, sizeof(*amp), GFP_KERNEL);
-+	if (!amp)
-+		return -ENOMEM;
-+	amp->aw_dev.dev = &client->dev;
-+	amp->aw_dev.i2c = client;
-+	amp->aw_dev.chip_id = AW88461_CHIP_ID;
-+	amp->aw_dev.prof_info.prof_type = AW88395_DEV_NONE_TYPE_ID;
-+	ret = device_property_read_u32(&client->dev, "awinic,audio-channel", &amp->aw_dev.channel);
-+	if (ret && device_property_present(&client->dev, "awinic,audio-channel"))
-+		return ret;
-+	mutex_init(&amp->lock);
-+	INIT_WORK(&amp->start_work, aw88461_start_work);
-+	i2c_set_clientdata(client, amp);
-+	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
-+	if (IS_ERR(amp->aw_dev.regmap))
-+		return PTR_ERR(amp->aw_dev.regmap);
-+	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(amp->reset))
-+		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
-+	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
-+	if (ret)
-+		return ret;
-+	usleep_range(1000, 1200);
-+	gpiod_set_value_cansleep(amp->reset, 0);
-+	usleep_range(2000, 2500);
-+	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
-+	if (ret)
-+		return ret;
-+	if (id != AW88461_CHIP_ID)
-+		return dev_err_probe(&client->dev, -ENODEV, "unexpected chip ID %#x\n", id);
-+	ret = aw88461_load_profile(amp);
-+	if (ret)
-+		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");
-+	ret = devm_add_action_or_reset(&client->dev, aw88461_cancel_work, amp);
-+	if (ret)
-+		return ret;
-+	return devm_snd_soc_register_component(&client->dev, &aw88461_component,
-+					       &aw88461_dai, 1);
-+}
-+
-+static void aw88461_shutdown(struct i2c_client *client)
-+{
-+	struct aw88461 *amp = i2c_get_clientdata(client);
-+
-+	aw88461_cancel_work(amp);
-+	guard(mutex)(&amp->lock);
-+	aw88461_reset(amp);
-+}
-+
-+static const struct of_device_id aw88461_of_match[] = {
-+	{ .compatible = "awinic,aw88461" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, aw88461_of_match);
-+
-+static struct i2c_driver aw88461_driver = {
-+	.driver = {
-+		.name = "aw88461",
-+		.of_match_table = aw88461_of_match,
-+	},
-+	.probe = aw88461_probe,
-+	.shutdown = aw88461_shutdown,
-+};
-+module_i2c_driver(aw88461_driver);
-+
-+MODULE_DESCRIPTION("Awinic AW88461 I2S amplifier driver");
-+MODULE_LICENSE("GPL");
-
+Thanks,
+Charles
