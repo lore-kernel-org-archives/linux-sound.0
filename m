@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048669;
-	b=zjHU8mN8y9jd/lMfWB6biz9wp/3yACBsRXWdKr0Y0JPrwn1jWzNA1Z096BawxMvW52Lh
-	 ZNGRKhztB6ujtU0gOPIOZ4S/PhQIea04QoFBCkfpwDSQTH0pDVgZfuGXzBzVkujBmxtlG
-	 twYsG9yMpPKCAboT32zV9y2sUM+2N1wi8OpWhzoUhGULShqJj5XL3QWisZWgZQin0XcPT
-	 Ih/HOXLkH4FsKtTpHyanIjp7K/yBPzFjjhxp2EMitxayUS3g3jJlDLvrzZV3LXBhOfwP6
-	 H+NwXNIA3WT5vb0aPYoC//P37LD7w6vYKbhYGQAiuC69g8DddZzyXIjoQ9WLRHQEHSA==
+	t=1796049053;
+	b=VCnH8IUl1rfaMlGepEcXLHpx27+nP0XxQ2EnCYURgiz4n6W6h7Kr3BLO/Zj/jMMr2MRQ
+	 ADrgLjehS3zQAGhPed/FlpZ8uoZvJZgVCvYdu7yXPxvcz0cDfs8VymIrpt7SCludslQh1
+	 dkDNEtnPxWBR0Ey3Jjm3O0KRIKa5Cti8h3rrulmbH5UJNoLVchPBnRlWwz7uC1t06Z4bW
+	 4YT/iOl7ZqDxLGlboo6zCNgz515abA6WORZSR7MnyIbcVjKqpEOwi+9yUMR6DZEPnTNvx
+	 W5Oyx2E2maLGX4gxOLGc9xawQiGRShjJCsoJSBXxgfi60KTX4SgaOlGGe4QWviKbMTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048669;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049053;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=8rFO2bhVpjfDhBznIo9zzFELdXr7i1wX9mpGhGnNUuc=;
-	b=N73+yXGY4t5akl4iV9Z5g22K1ImlFbqb+a78FOj2Q5bYKp072R5FSefhGeiHSS4DD7be
-	 UJiom35bSy5skZLRT42NB23G8xD4USvBdKt+Jn5wwjfdx/0fGVRUJdlQBVRDzy6WA9G/6
-	 aN4A6cwcmAecS+hDCo9AkggSkZOBxpC3W4DxI7OIwIpvDnkrIm/rslqrpHtfUFfnXCbAr
-	 rwG6JsoWqatIoUj2YO9R0QO3EbphommHREJNUx5TPzCR4pjv5GoxUGFMp9XeIQVMxstnj
-	 ux/y4Xl1XVaSukdMhzvZWjTO+rBVScWC5QrEJ0PpEHnemXb4d5iwVWgpQxDhAymWGsg==
+	bh=j4KtcFFF9lipBhCOlSShMmRDg7t0dRGupsFQO9BNS6Q=;
+	b=CkpHQ/CeRPautUnbPy0S5pqao51DntdFHvPpWU1yaJVsAA83UrAFPkXsKDI52BysnrAD
+	 by8RyR19+V2R/jWcil7IL7nn2JHtnJc8Avuy1kaGYq7zBpaPUDw5jbKmONRAEKxwc4BOP
+	 BRo/g5S684HCcnn4NlUY9aNhg/+OE58PCHZW2FE7gNJZ5WZirU9eep9KBdz26niGNDYsd
+	 SE2YQOrlxwOtFk1WzfrgmHSEA7Y8wVm/FrDfz8ZrUrwXjVa/vxcbKScRNSB2Q5qPK70Nc
+	 r0IprkoWFWtyuuWCdOGpINSEpLGUApm86LN34SrRwMLbmmw4zFDKe+nlF6ug3gXnNpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LO5Lwuz7;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg9Gb6X9;
+	arc=none smtp.remote-ip=91.218.175.151
+Received: from mta0.migadu.com (out-151.mta0.migadu.com [91.218.175.151])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57078606A334;
-	Mon, 30 Nov 2026 14:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57078606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81CC606A320
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 14:30:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A81CC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LO5Lwuz7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796048669; x=1827584669;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8rFO2bhVpjfDhBznIo9zzFELdXr7i1wX9mpGhGnNUuc=;
-  b=LO5Lwuz7gV2c8/xdKFXXl1WqTd4fc/l9uN8hiTIemqY87sS1l5Ol4xR+
-   JVnMoGsBsYFMDczZ3zIXDP67j+cbhv7g6vjQPll6bvxwFbi1hYedJ7nBn
-   c9iv+sE8eDWoFR22bP6jCJKnT+NnLr8b/uCO7yl/hH/Eu69jCFMfNLWGE
-   63NNxFYyl4JQbs08po+/TAsIFW/dBCsO44NVZlD5SHahulGyNnxR9B5VE
-   ozS+nZJvn4WQQxCSvACPekd0Um+znmFhLGKyMKRSerfidt8tBQFZHhVWV
-   GZjfWpKXNDj6SCYHk9WVvseOPKlSaWaO6mydWgF8oHd+vgQN/6mVzWa8d
-   A==;
-X-CSE-ConnectionGUID: KHIoNgXUQ1WmAKsOSPHPVQ==
-X-CSE-MsgGUID: Zlg5T2LGTVevy3ivhAxxbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769264"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4769264"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:24:28 -0800
-X-CSE-ConnectionGUID: KnmDJs8yTCODIWdJ2eOCdQ==
-X-CSE-MsgGUID: IMSmQjKMRoKaAel9Jb5e1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12943711"
-Received: from amilburn-desk.amilburn-desk (HELO kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:24:22 -0800
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: kai.vehmanen@linux.intel.com,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	amd-gfx@lists.freedesktop.org,
-	Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	=?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
-	Wim Taymans <wtaymans@redhat.com>,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>,
-	Jani Nikula <jani.nikula@intel.com>
-Subject: [PATCH v2 2/2] drm/i915/audio: Populate ELD Port_ID
-Date: Mon, 30 Nov 2026 16:23:52 +0200
-Message-ID: <20261130142352.635531-3-kai.vehmanen@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg9Gb6X9
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MShWi3c5L/mmbsoFJlWmk9xfj3h1/tY+FJngTDk1C94=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049050; v=1; x=1796653850;
+ b=Eg9Gb6X9VVCb0H+Rwx1e78DACGHFGvTTdCuTQoT8sfhNg5BNieGxEQf9/UbQvq9KQp0kXNut
+ l/T6rb4viYx8xq/NDled6MXcbaW/+5GWrxEm0pP2yjP3OJMSYYX97CE7ZFVWWklLR8+dVAZSJqH
+ BOtiYLvGigoDFnQdomUDRUf4=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 34d36efa2aae0cc1;
+	Mon, 30 Nov 2026 14:30:43 +0000
+X-Mizu-Trace-ID: 34d36efa2aae0cc1
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fdf0167e-4068-49c4-afbf-2130267ec61d@linux.dev>
+Date: Mon, 30 Nov 2026 11:18:42 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,45 +58,122 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: fail slave probe if IRQ cleanup cannot be
+ registered
+To: Jiawen Liu <1298662399@qq.com>, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>, Jizhou Tong <fqwqf@fqwqf.xyz>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-i915 never fills in the ELD Port_ID field, so it is always zero, and
-the ELDs of identical monitors connected to different outputs are
-byte-identical. Userspace then cannot tell which HDMI/DP PCM belongs to
-which DRM connector without toggling the connector audio property.
+On 11/29/26 13:48, Jiawen Liu wrote:
+> sdw_irq_create_mapping() publishes the new virtual IRQ in slave->irq
+> before registering its devres cleanup action. If action registration
+> fails, the reset helper disposes the mapping but the cached IRQ remains
+> nonzero, so the peripheral driver probe receives an invalid IRQ number.
+> 
+> Keep the mapping local until cleanup registration succeeds, clear the
+> cached IRQ when the mapping is disposed, and return registration failures
+> to the bus probe path before invoking the peripheral driver.
+> 
+> Fixes: a5fef9baa87f ("soundwire: bus: Move irq mapping cleanup into devres")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
 
-Use drm_eld_set_port_id() when computing the audio config, so the value
-reaches the audio driver through every path: the audio component
-get_eld() callback, the hardware ELD buffer, SDVO and LPE audio.
+The changes look ok to me, so here's a
 
-The value is fixed for the lifetime of the connector, so it does not
-cause extra audio re-enables when the ELD is compared across commits,
-and state readout stays consistent because it is copied from the
-programmed ELD.
+Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
 
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16693
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
-Acked-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
----
- drivers/gpu/drm/i915/display/intel_audio.c | 2 ++
- 1 file changed, 2 insertions(+)
+The only problem is that there was already a similar submission in "[RFC
+PATCH] soundwire: protect the slave IRQ mapping during alert dispatch",
+with additional locking suggested but no answer provided to my feedback.
+Adding the initial contributor and Charles in the To: list, not sure all
+the interrupt handling problems are solved.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319..3277e67748ee 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -881,6 +881,8 @@ bool intel_audio_compute_config(struct intel_encoder *encoder,
- 	crtc_state->eld[6] = drm_av_sync_delay(connector, adjusted_mode) / 2;
- 	mutex_unlock(&connector->eld_mutex);
- 
-+	drm_eld_set_port_id(crtc_state->eld, connector);
-+
- 	return true;
- }
- 
--- 
-2.43.0
+> ---
+>  drivers/soundwire/bus_type.c |  4 +++-
+>  drivers/soundwire/irq.c      | 22 ++++++++++++++++++----
+>  drivers/soundwire/irq.h      |  5 +++--
+>  3 files changed, 24 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/soundwire/bus_type.c b/drivers/soundwire/bus_type.c
+> index fea15107cd9b9..f832065745981 100644
+> --- a/drivers/soundwire/bus_type.c
+> +++ b/drivers/soundwire/bus_type.c
+> @@ -116,7 +116,9 @@ static int sdw_bus_probe(struct device *dev)
+>  		return ret;
+>  
+>  	/* Create IRQ mapping now so the driver can get it in probe() */
+> -	sdw_irq_create_mapping(slave);
+> +	ret = sdw_irq_create_mapping(slave);
+> +	if (ret)
+> +		return ret;
+>  
+>  	ret = drv->probe(slave, id);
+>  	if (ret)
+> diff --git a/drivers/soundwire/irq.c b/drivers/soundwire/irq.c
+> index f18be37efef8e..9618c10ddacca 100644
+> --- a/drivers/soundwire/irq.c
+> +++ b/drivers/soundwire/irq.c
+> @@ -51,13 +51,27 @@ static void sdw_irq_dispose_mapping(void *data)
+>  	struct sdw_slave *slave = data;
+>  
+>  	irq_dispose_mapping(slave->irq);
+> +	slave->irq = 0;
+>  }
+>  
+> -void sdw_irq_create_mapping(struct sdw_slave *slave)
+> +int sdw_irq_create_mapping(struct sdw_slave *slave)
+>  {
+> -	slave->irq = irq_create_mapping(slave->bus->domain, slave->index);
+> -	if (!slave->irq)
+> +	unsigned int irq;
+> +	int ret;
+> +
+> +	irq = irq_create_mapping(slave->bus->domain, slave->index);
+> +	if (!irq) {
+>  		dev_warn(&slave->dev, "Failed to map IRQ\n");
+> +		return 0;
+> +	}
+> +
+> +	ret = devm_add_action(&slave->dev, sdw_irq_dispose_mapping, slave);
+> +	if (ret) {
+> +		irq_dispose_mapping(irq);
+> +		return ret;
+> +	}
+> +
+> +	slave->irq = irq;
+>  
+> -	devm_add_action_or_reset(&slave->dev, sdw_irq_dispose_mapping, slave);
+> +	return 0;
+>  }
+> diff --git a/drivers/soundwire/irq.h b/drivers/soundwire/irq.h
+> index 86e2318409dab..224c5aad22817 100644
+> --- a/drivers/soundwire/irq.h
+> +++ b/drivers/soundwire/irq.h
+> @@ -15,7 +15,7 @@
+>  int sdw_irq_create(struct sdw_bus *bus,
+>  		   struct fwnode_handle *fwnode);
+>  void sdw_irq_delete(struct sdw_bus *bus);
+> -void sdw_irq_create_mapping(struct sdw_slave *slave);
+> +int sdw_irq_create_mapping(struct sdw_slave *slave);
+>  
+>  #else /* CONFIG_IRQ_DOMAIN */
+>  
+> @@ -29,8 +29,9 @@ static inline void sdw_irq_delete(struct sdw_bus *bus)
+>  {
+>  }
+>  
+> -static inline void sdw_irq_create_mapping(struct sdw_slave *slave)
+> +static inline int sdw_irq_create_mapping(struct sdw_slave *slave)
+>  {
+> +	return 0;
+>  }
+>  
+>  #endif /* CONFIG_IRQ_DOMAIN */
 
