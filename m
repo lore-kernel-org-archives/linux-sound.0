@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024709;
-	b=vjKnKz+GoYgsDPORuil0Tg2MVCkAB5WShSqa0SeRu1QHKAP5T7fwqHlinnYUBp9mcmtN
-	 pIwsE/hqe78Uz+eD40VihPoQJUh1xIFfTVJWn0fzPlJUpUJKemkkHtomnyVxE4kz1y8zp
-	 RObUGKjF2qYLhwDDl/pS+8i0BJpEU903nUUB2H8HwyiHeYk2/UK9mqEeQf5Nnzm4enC8i
-	 hEJ0VIYYep1TmQZw35lK5nuBw1Kt2A8Q61e4FuegC8R2uYUyvfTTIER4wgZo+kR77nsa2
-	 FweK+Evhscj7Lj3Oqpmh7XdUlr5m/JwPeDaVx0cDEMEcddvkB7mQPiXGrO+OmfUtjUg==
+	t=1796024712;
+	b=DuyHS+vwKD1ahbSBnee3BJBbuWzMAPco8/Pg6uYza9bWDFU8eOaThajG34ohp2BDfYZr
+	 gl2iu00NCH1ZPSOCw9HtviJZhNNHrT3x0he/6w8YKqBf4hJGuopgVZqFLxrJ0WVvpsMfj
+	 VSJRVNofKWDfgt2zpXeP8xD8Heq4rpmTcEwB5Fxsi873byf1LCCsNRLbXICSTPf4so3b2
+	 EyeLmM7AuyaGjk16eX0vgDqw+kNDOaRb1fsIassXg6ZDaeUzB+Sdn06chqzDXf/qzaD6o
+	 Iabwlu6h6N9pL47F76QqNUtpXL3Pt6RXP1q9a9q3tfoXf1Bd/myGc2WCFV/7PpPZkYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LooA4Wm/X3+WXekOUfzhALkYK06TWDsAvUekNKnO7is=;
-	b=pOsQKrhcL+wjXVKtDKS2b3rwU3p4w+4US3rGmIVOmnbSP0Y/yKsQmSAXTetrBwMGNUr1
-	 8Hs3JaXOHjtFePRxhXgxSgt9er1I8qIHhD7uP3fuDeyl3KMrVE8Ywfhab/ynZwGHvDOlu
-	 EbBobmCjlm6KCLgxMZJ9me9n9y7nwrv+wVuQufXc89FMS5zRKEa9dyD4iYGh3mTQEU8cf
-	 oqtPUf3f0Ur0yjhUwri9euNFJb271kgOkEutMlLCTb/CQYiikKDetqfVMkHrx30DRpBYT
-	 Toa5WpwHif5XvpReUZ5Pz0/Cmy5y3evqPn7A0gz12nmcodLMGk1Vaaf48DqVY47Y3Sg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/gzkOjEU7UMSAtqjRPjMMlHNfeA1gfJigcwCFFLXBuA=;
+	b=bTZngnD/IeYB1GJiBf6DyH4eo2M4w8Pn1rbSmRttDTbF1fCJFYlHVkoKU2xTitXSfPCe
+	 hhEfSydRS63RYH1vfqeqSdHbXx8zdX4gQnQMRYBHKNtr34P0Us4EfQGww0mPeXxx51Fts
+	 G7quEM7DIpNi8k4uqzf04Ph3tiodZ2XLT1nFuOnA9x4agUTaj1Wh9ce74R3bej/WJFbVo
+	 tL+4rgyUoTgGqaOpgEZn0i3i8+sKr49ILOMJGUfAoAbOnNiXhkN/j3O/JB7BjD8EWelgw
+	 pw4yD2D00YRnhOVDKqlJYWemxvBtpotfkbn4MmcvakJMuNp65cDjcBhMO5h4nH135KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZIU/ymMx";
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="U09e/ktf";
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1CA606A327
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1CA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E396606A31C
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E396606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIU/ymMx
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04f61282dso46740405ad.1
-        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 23:45:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U09e/ktf
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02f04a426so79188105ad.1
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 23:45:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796024709; x=1796629509; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LooA4Wm/X3+WXekOUfzhALkYK06TWDsAvUekNKnO7is=;
-        b=ZIU/ymMxARBnUnBagf6q1zZv2zGGHUhr+0xnyBSh9qUdqB5TjOL2NcF0KAeKw7lL1O
-         NtiG3u+MRft16xDjNnnyQlPC69xqnTQldKUBSijg69zacmqOwp5V4DGNkxNXHs2S0l33
-         8DN9oZXK4w7zd3WWbH8MxjCdzIbbYtsB1kOVOKqe5kK24xEtXsixSBrIQyEyWBlc2Eb3
-         jCQSVbSzfSedHtfVNsLtzoxwaln2S1HZ7Hx1MmhTgq24IL6cpNtfzptYsbFWELebsCPq
-         z098DYpipW8jYSW0iZChJyps2feEmdOXO8Dzrk73ZybcmrUH8PAFBj0urixa9TTHkI9f
-         13vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796024709; x=1796629509;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796024712; x=1796629512; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LooA4Wm/X3+WXekOUfzhALkYK06TWDsAvUekNKnO7is=;
-        b=ElFN+/r1bHIPvZAF0Kskm56er9cc6xhB0/bVRxXy572BgvT1garB6Z6PT2VBjRushS
-         ZYZDhCykDSEDltInohj4to90jSN50QVsj98cGusYI+Tz0U0Iw4NDIPoQXVbDIHw7vxK2
-         LZDo9cHYQHkQZxA6dJR8bZBIJiD4XBe+M/qXecOmz4pdizRtsIHKvvfPERM9StgSVOIx
-         ZSi1TOMZey2uHZSC2ZU+hPn9hvBIU4iXcn1jHuBBjCt8tFc2r+oIc4osC7XZMdfEMKBG
-         0s5CZdJ0mYUpWLQmIS10K6xXKOByQvXzX8TrySEB+zk2h/aErd59ZsqHmcIX7pt9PUvH
-         Dizg==
-X-Forwarded-Encrypted: i=1; AL+hErEU4rmrNfB+uT6ytYGs8WxFpaYF2tSkTfjMVYhmm82cTHjTwsZxHpAsHSLdpqK2Op8d5YURurMhkR47Hg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9nAnavZoIBLE3P8EVAKk9PQWD+GtumHaQpNM+nSg/If72M6NP
-	+fZCp89YYqAc0mBXNLCENdxVUnFIM9KMFI4L5X8RxoO6f98z5BUtH/h9
-X-Gm-Gg: AZFdTZexSq/4wnAFzZSnscouMxgj/lS7Mx8/MItUp1j+fOLpfEM77JH6mLJZXVuOcHf
-	5SJQoQg3wHmLdvMr1v99rqubVE05xOH9C5a72p65T42MfeLz9qVnZ/HDwZtKx5GXP1099VBhO0n
-	eLUN2jgJgjoKXlKxjWkmrDw6v3HAQaVPAvv8am6aEhTqYGJ3YAKkG+fiWP6NCME97GsyrYyzO9x
-	+m6DEGDwfS29oquizVhqFw7f0HRCi5LSASOsrRfFb0kkxja7tPTqyL3a75kIs1v48JGfGVpSwj6
-	UOTZaiVqRw1t5VjlRoV3QBV/PjjP7nSCKP2ZbsMfFJ1c0I90reHhl16InhjNP9u+eFlGTN+j9ar
-	zJDqRc3vNbyjfLju9JIi0Z88TE1fZ9h/1j3MUQsVXTqicKYo7H5BmZ1GfoRCZnbm2TNlDgtp/Pw
-	uS34QtNDpzaFIPowIa8TvSJUab7SoSHnSB7AM0Rn1FzdCq30MVD6kmLVjNfzAEPQQAwrN7Gu7fp
-	8GA7FmkCuGDvrEBL5C18c6xdoUxszvhhQjSnG5axxjpNZdcWqd2ZUy/VHa/CAjNyWj+Gt/1gODC
-	t7GfTwbXWdjVOYIL/ZKnxcIVQ/5Bed10BGdYSh53rJ6Q6zzj6C6oGJuv1MmrR0e6emnI60FxGuW
-	djQ==
-X-Received: by 2002:a17:902:e845:b0:2e9:5714:6087 with SMTP id d9443c01a7336-2f03ef58f10mr358509675ad.5.1796024708718;
-        Sun, 29 Nov 2026 23:45:08 -0800 (PST)
+        bh=/gzkOjEU7UMSAtqjRPjMMlHNfeA1gfJigcwCFFLXBuA=;
+        b=U09e/ktf8Atd7EnSdKM/RgKvTpJSmoXStiSfZT7NTSbPLDjxgAx+hn6fgj+c+FeAVA
+         c3ubPa+5SeqygGZM37s0G8/O7jBHm7FgOJ5NkgTW8fqXnkCbS0GpWlLoly1014MQim6g
+         8XZAG2DtAsUMY5S4GxsNtHf8HbkZxiBqwrP7ojgQr9JTVKv5fVr2xM9ueLJfDY2dTi7t
+         xWqrdGd4I3yNwA/gfyQlaBHSPqdNHvdvaXPxK+H6uWgJCDXQCQGXc8X6XG+sl50RaIFD
+         C6at/qJM8Ai9LVZrdK+YR5KbGpbWROgNN4FedLQi/L8Yf/Qg2T2k/V/v3ADhQAWGFIMs
+         ZrwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024712; x=1796629512;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/gzkOjEU7UMSAtqjRPjMMlHNfeA1gfJigcwCFFLXBuA=;
+        b=nMvroAfUGXMdgdcAC9i0gGNBuSiNiB6en53ydF/q1aN3wmnscT4gCzqma4sIUqwplk
+         eyAsrRsG0+TzXohqkR15NajcTgp8F10Y8irMhrrYEHlv0yNQk4sL/9/aLMJZvDCtfVB6
+         y8jNZMF41GsxK09vQoZ2vMMHvysfWi7qzEBMCEZBTXvcwDQ6ig88NdDOFHxM3fZ4L7VO
+         P/mTCG5k8R1upKq/ijXJlP36HueUFiqH/DOJRa1siiEyX4iSib4BvwnNvZ6qW/Wfi0Go
+         LEK9a1s3SsmiKoe9UK9qS+b/2yJSduBcwOHN8vJGvTZbno4eIwtHYtnUS+F+AKZrBLag
+         7g4g==
+X-Forwarded-Encrypted: i=1; AL+hErF7AdHbcxbQ+2CaC1tV3uW8Kz1SXGjIt0bQjI9FtVvLJNT3Plsd2x4WtLstmrfJm9TcxybiG0lHpoqw7Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z92uREg3FalJLOWWKLFB0h4B9LII6SFeQ28jy3uMGd3KDcrZQif
+	k0z7iWBtqpja2A3cvhbPernGQ8jeF89aH1tzT8U8etG/FI6LbHYfD0ty
+X-Gm-Gg: AZFdTZdDdraiFlEKvgtMQ4fHdBMPHLelLEFNaXHn5sE6lN6SZvoB3oimsO25n3vECEJ
+	IgdZlQ+cuoNVlcflJIVBZvCoJRH2QT8qbVSQjAzpX4ieYCAfbmaeNQNNpK5i0UNQhnU3r2mOCe7
+	34Q26R5qD+X0QOxW96EH1Xz81CCv9u/ilGSSU1WDXUuqsQMELgCc0gV2oCeM8p7ExLkUNiCcwIn
+	0Nnp8u605JSmmn3BrA1LmQ3P23lvvi1iEA8R6WyniCidbUjZY5RZD7+J9lZQtRI/kLodWuVOgC4
+	gzKzkS+7g6Dr8jnx4WdtlH8ALn0+P5S/cHsFh+iBybE0O20IpmPyNuPC2LU0oqDpKBblKk9In9D
+	pBHas0yCUUAo5F/8Y9B1LryeI0VyBzRF188GIErlXnhlZZj+YVf6rBA7L9/SToquQuBC7KNp5B6
+	ycRC9rCULKz2TH2mCD76/csIe+GgouAQRrPR+yziNuukeXzYSYuukOLtU6+Lx/T26/To/IWHjEy
+	Gm96XA+c7Jeo3b+feZFMRExNR7OqSTE+mLxG1ELDmzOzadLNntJZNi6im7GcZGJE8aQmf++PhG2
+	EVWFtuAblfGLaYJifv0M3P7Qbu5ag1prVKi3oqLirb0vWJ4yiI5qZk/2LoSMltcn2i6npN14w7K
+	XbQ==
+X-Received: by 2002:a17:902:ea08:b0:2f0:4667:7e36 with SMTP id d9443c01a7336-2f046677fc9mr338573755ad.23.1796024711693;
+        Sun, 29 Nov 2026 23:45:11 -0800 (PST)
 Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0457fd68dsm149152295ad.39.2026.11.29.23.45.05
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0457fd68dsm149152295ad.39.2026.11.29.23.45.09
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 23:45:08 -0800 (PST)
+        Sun, 29 Nov 2026 23:45:11 -0800 (PST)
 From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
@@ -87,10 +88,12 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH 0/4] ASoC: codecs: handle component match allocation failures
-Date: Mon, 30 Nov 2026 15:44:58 +0800
-Message-ID: <20261130074502.98224-1-zhiqizhangg@gmail.com>
+Subject: [PATCH 1/4] ASoC: codecs: pm4125: check component match allocation
+Date: Mon, 30 Nov 2026 15:44:59 +0800
+Message-ID: <20261130074502.98224-2-zhiqizhangg@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261130074502.98224-1-zhiqizhangg@gmail.com>
+References: <20261130074502.98224-1-zhiqizhangg@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -102,36 +105,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I found the same low-memory error handling bug in four Qualcomm codec
-drivers. component_match_add_release() can store ERR_PTR(-ENOMEM) in
-the match pointer. The current code keeps parsing DAI links and later
-passes the error pointer to component_master_add_with_match(), which can
-fail badly instead of returning cleanly.
+component_match_add_release() reports allocation failures by storing an
+ERR_PTR in the caller supplied match pointer. The PM4125 codec helper
+ignores that state and can later pass the error pointer to
+component_master_add_with_match(), which dereferences match->num.
 
-Each patch checks for the allocation failure immediately, drops the OF
-node reference acquired for the current link, clears the match pointer,
-and propagates the error.
+The failed add also does not take ownership of the phandle reference
+passed as compare data, so the current rx or tx node must be released by
+the caller.
 
-AI assistance disclosure: I found the bugs. Codex modified the code.
-I reviewed the changes.
+Check the match pointer after each add, drop the node reference that was
+not transferred to the match entry, and return the allocation error.
+
+Fixes: 8ad529484937 ("ASoC: codecs: add new pm4125 audio codec driver")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+AI assistance disclosure: I found the bug. Codex modified the code.
+I reviewed the change.
 
 Build-tested with ARCH=arm64 allmodconfig object builds.
 I did not test on hardware.
 
-Zhiqi Zhang (4):
-  ASoC: codecs: pm4125: check component match allocation
-  ASoC: codecs: wcd937x: check component match allocation
-  ASoC: codecs: wcd938x: check component match allocation
-  ASoC: codecs: wcd939x: check component match allocation
+ sound/soc/codecs/pm4125.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- sound/soc/codecs/pm4125.c  | 13 +++++++++++++
- sound/soc/codecs/wcd937x.c | 13 +++++++++++++
- sound/soc/codecs/wcd938x.c | 13 +++++++++++++
- sound/soc/codecs/wcd939x.c | 13 +++++++++++++
- 4 files changed, 52 insertions(+)
-
-
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+diff --git a/sound/soc/codecs/pm4125.c b/sound/soc/codecs/pm4125.c
+index 22fada77b2..f5b37ec038 100644
+--- a/sound/soc/codecs/pm4125.c
++++ b/sound/soc/codecs/pm4125.c
+@@ -1625,18 +1625,31 @@ static int pm4125_add_slave_components(struct pm4125_priv *pm4125, struct device
+ 				       struct component_match **matchptr)
+ {
+ 	struct device_node *np = dev->of_node;
++	int ret;
+ 
+ 	pm4125->rxnode = of_parse_phandle(np, "qcom,rx-device", 0);
+ 	if (!pm4125->rxnode)
+ 		return dev_err_probe(dev, -ENODEV, "Couldn't parse phandle to qcom,rx-device\n");
+ 	component_match_add_release(dev, matchptr, component_release_of, component_compare_of,
+ 				    pm4125->rxnode);
++	if (IS_ERR(*matchptr)) {
++		ret = PTR_ERR(*matchptr);
++		of_node_put(pm4125->rxnode);
++		pm4125->rxnode = NULL;
++		return ret;
++	}
+ 
+ 	pm4125->txnode = of_parse_phandle(np, "qcom,tx-device", 0);
+ 	if (!pm4125->txnode)
+ 		return dev_err_probe(dev, -ENODEV, "Couldn't parse phandle to qcom,tx-device\n");
+ 	component_match_add_release(dev, matchptr, component_release_of, component_compare_of,
+ 				    pm4125->txnode);
++	if (IS_ERR(*matchptr)) {
++		ret = PTR_ERR(*matchptr);
++		of_node_put(pm4125->txnode);
++		pm4125->txnode = NULL;
++		return ret;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.54.0 (Apple Git-157)
 
