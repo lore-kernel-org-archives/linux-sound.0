@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041254;
-	b=VCH8iWo041Tr1IAHGdEdd5clHrjj6AgiEdARoysHHKLivnV4Yi3d4sM5TTNhMFYQS63h
-	 rTdUzVthV/eavd8j1Qop3BQA18lmeIVlNJhANKRJc5VS9+AUtbMShUH6/338W3SLMJ9vk
-	 48L/P7z/OyPCIUjNZYKJXoFQcjKe4AJD0Zs16oaYiyuAzpeT3wmlFLgJQcybnnj35A3on
-	 zkv9uyAzAMYgQx7CA926MyILdtCp1iRUx5pqXNr1eFcz7ZT+WLvjPorczLTgi2EORUpVk
-	 2MwHIR8j8+1Fkq78QbAdP+Uka+14rWQWc5enuhcR08jtgDO01lYDzrP3q1YD4NHiM4g==
+	t=1796041800;
+	b=Sn0ePWvV6L9woKZnxwqstIjAI0OJFzvU7bdU4dgeCMhqnLWZa0itD8mx3CHFdT7G39a/
+	 JJt7eenRoJDq/52sOH2VTt9xd1owVIc5XDTHTsJJ3/aoYALxm7oahFANO2CSM9wzOrP72
+	 30QNvf88Cv0Vc14wqgthTyyqZOyMWvn7K0TjE6y2m/8AbDA0zDGHflSdDGwt67fS+SKuy
+	 1W4o6nZ5Shv+dQvTACObSXP6fWcXLZj+TnpeGn54dVzc7xaCqTT0hOpaN9UXFAtdiXe+4
+	 1e05p9p0mw/zrQG6z4LTOpXibgYTZuJXW5q2/yztM9XocdyRp6EGMgnGjPpLm/HaD0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041254;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IQ2++wF4X6lJT6JXFvg5RfBvOGU96VrPTTd3OM+JErs=;
-	b=deVfuXZfLu6cOphZbfU++m6cacQkV+fxiprvFbtkr5CMZz8LLsKqX3LNxCrt7iWkSbJd
-	 +Uyymyt3TGrwXsbV4eN3pSF3YYLUdFVT3+jN+8oIdwI5Mu+VSAMI16j4HmVhyxAnXKDRH
-	 Q7/E4+8fhE665z4epuwbhgfsMM9rMyitp51Z9fm+vn1foOQe1FgCotrVgzkQpp+57y2Bf
-	 OOSbYEZibLVBkyiWtdGrzgVr4aK5mqFVJsrZnh+3PW0QMo5muU+mqTd8uHB69+U7FPcMu
-	 vKXNboE/pxBb6khIsPDAftC/MrE11RrmJtmJ2ZHvwoOArhqIqo/GThl78kuCdq+ZJ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041800;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=sGwvt5xnkSr0Zw4xSvdT6wDCmKa5TgJa1vJXtBEIf9s=;
+	b=WnJU6gO2H+hRpx1dFGdPKCzsgPYEGMaQpyTEqDPAM7L0wRQ+JNcEbrpAv7jNgsz76oAf
+	 NZp1PdeFceI5rk/3mEp90YA1UN0/9HanKV7XHp+q1MHRp9LJJbuEjEPRhQsiNL/Sx2hzC
+	 6yOJF2Fl0AEAJJKOcSWCSuPmcH5h0kHg+JvBa/aIYLqVwtX5Taj5Vqut46VFlxwuR6SxP
+	 BCzI4RlofM2jGwQ7toFn+fIADjfSZ6obCj4Dui9AvGW/9j0stfF7pMvs06lT/8H7IeG3M
+	 Vy32RTCMlnqqA9/0uj5Ursvz6nUtAQq6/y6fF2+YrN3svc+F0U5TQU2ZsYwoPtE+geQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n49KYFBw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=df6O7IXf;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25C5606A32E;
-	Mon, 30 Nov 2026 12:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173C3606A327;
+	Mon, 30 Nov 2026 12:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173C3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n49KYFBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53191F00896;
-	Mon, 30 Nov 2026 12:20:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041253;
-	bh=IQ2++wF4X6lJT6JXFvg5RfBvOGU96VrPTTd3OM+JErs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n49KYFBwcYZ6yf0bMbVjAA6Wwt+/UW0Haxqu4e0ZYr4xsm/v2B71zJaZzVSQXcQ+3
-	 WmQWGBe3+eszMha66kyD/mtAmJllIobHB/gIOwqX00DmW7Y7A6BQhvRxA4z+jIrt+u
-	 v+WOapa/GZ2M2CK3Rnh8GcEPiFzZFL8Y3Qa6r+sQfadNNoLdsT9ioDU8hMriWv3Wpm
-	 jmjCjy40tAMQGzIm3JHUHvAvaR0z4I3frBxQ7gWLZIEYp0unmk55D62xphp4Wtb/8s
-	 EEYYePdlv/rmQtxhueZWp7FAuJk0xFjf/3gtPMyZayFXpsZeHvUPSgqr4B0SIUYVu6
-	 bWxhS8m1B2cMg==
-Message-ID: <sashiko-outbox-241043@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: virtio: report an xrun when a whole buffer passed
- unseen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
-Cc: virtualization@lists.linux.dev, linux-sound@vger.kernel.org, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261130115939.434308-1-ericcurtin17@gmail.com>
-References: <20261130115939.434308-1-ericcurtin17@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:20:53 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=df6O7IXf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sG
+	wvt5xnkSr0Zw4xSvdT6wDCmKa5TgJa1vJXtBEIf9s=; b=df6O7IXfFhERq6DFFu
+	1N4a8bzMA7gc1jcY1btwx8EX+ZDIjnYtiZ23nl37j8zKNa2f0chJqEElsfsMx27H
+	uEHHpf/Ht9ImfDzpr2C3Fr0VGtlL1AmEscNu2Bd2OOHOdljUr1Hvi0beW9Dn/XVK
+	HSlwhQhUclKzH6VZp16m7B1T0=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3l38ibA1rj2YdLg--.18842S2;
+	Mon, 30 Nov 2026 20:29:22 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	linux-sound@vger.kernel.org,
+	broonie@kernel.org,
+	arnd@arndb.de,
+	peter.ujfalusi@linux.intel.com,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] soundwire: intel: constrain the optional BPT dependency
+Date: Mon, 30 Nov 2026 20:29:19 +0800
+Message-ID: <20261130122919.71184-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,84 +64,51 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l38ibA1rj2YdLg--.18842S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFyfZFy5GryxJFy7Ww43trb_yoW8Ww4UpF
+	s2gFW8ur9rJF1jyr4DAa4I9FyrJ39IyrW29ry2gw1UZF4YvFy8X3yqqr1UKFyDAFs5Crya
+	gF95Ww4DZan8ZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUUnYrUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gJBCmsNbCLaOAAA3t
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] ALSA: virtio: ignored xfer_xrun state in
-  virtsnd_pcm_pb_pointer() [1]
---
+intel_ace2x.c calls the HDA SoundWire BPT helpers when the BPT
+provider is enabled. SOUNDWIRE_INTEL can be selected independently
+of the SOF platform drivers, so SOUNDWIRE_INTEL=y with
+SND_SOC_SOF_HDA_GENERIC=m can still leave SND_SOF_SOF_HDA_SDW_BPT=m.
+The IS_ENABLED() declarations then produce unresolved hda_sdw_bpt_*
+references from built-in code.
 
-commit 8e4d30ac2cceb1e139c32d93ba83afe971b299a1
-Author: Eric Curtin <ericcurtin17@gmail.com>
+The existing SOF selections handle their own selection paths but do
+not constrain an independently enabled SoundWire driver. Add the
+optional dependency on the BPT provider, as already done for HDA
+MLINK. Leave the BPT-disabled configuration using the existing
+stubs.
 
-ALSA: virtio: report an xrun when a whole buffer passed unseen
+The issue was found by our static-analysis tool and manually reviewed.
 
-This commit tracks bytes completed since the last pointer callback in
-hw_unseen and reports SNDRV_PCM_POS_XRUN when an entire buffer passes
-unseen.
+Fixes: 4c1ce9f37d8a ("soundwire: intel_ace2x: add BPT send_async/wait callbacks")
+Link: https://lore.kernel.org/all/20260611132310.137688-2-arnd@kernel.org/
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index 1091100a4c982..c7fdd837d38fd 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
-[ ... ]
-> @@ -430,6 +431,38 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_subs=
-tream *substream)
->  	return 0;
->  }
-> =20
-> +/*
-> + * The pointer callback can only report a position inside the buffer, an=
-d both
-> + * snd_pcm_indirect_{playback,capture}_pointer() and the PCM core derive=
- the
-> + * progress from it modulo the buffer size. A whole buffer completed sin=
-ce the
-> + * previous call (the elapsed-period work delayed by a buffer time or mo=
-re while
-> + * the device kept completing messages) therefore looks like no progress=
-: for
-> + * playback the bytes stay in pcm_indirect.hw_ready and the core's hw_pt=
-r stays a
-> + * buffer behind, so nothing more is ever transferred and the stream sta=
-lls with
-> + * a full buffer while still RUNNING. The device has then played (or cap=
-tured)
-> + * everything the application had provided for, which is an xrun: report=
- it.
-> + */
-> +static snd_pcm_uframes_t
-> +virtsnd_pcm_pointer(struct snd_pcm_substream *substream,
-> +		    snd_pcm_uframes_t (*pointer)(struct snd_pcm_substream *,
-> +						 struct snd_pcm_indirect *,
-> +						 unsigned int))
-> +{
-> +	struct virtio_pcm_substream *vss =3D snd_pcm_substream_chip(substream);
-> +	size_t hw_ptr, unseen;
-> +
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		hw_ptr =3D vss->hw_ptr;
-> +		unseen =3D vss->hw_unseen;
-> +		vss->hw_unseen =3D 0;
-> +	}
-> +
-> +	if (unseen >=3D vss->buffer_bytes)
-> +		return SNDRV_PCM_POS_XRUN;
+ drivers/soundwire/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-[Severity: High]
-This problem wasn't introduced by this patch, but should
-virtsnd_pcm_pointer() also check vss->xfer_xrun [1]?
+diff --git a/drivers/soundwire/Kconfig b/drivers/soundwire/Kconfig
+index 196a7da..99f23b4 100644
+--- a/drivers/soundwire/Kconfig
++++ b/drivers/soundwire/Kconfig
+@@ -41,6 +41,7 @@ config SOUNDWIRE_INTEL
+ 	depends on ACPI && SND_SOC
+ 	depends on SND_SOC_SOF_HDA_MLINK || !SND_SOC_SOF_HDA_MLINK
+ 	depends on SND_HDA_CORE || !SND_HDA_ALIGNED_MMIO
++	depends on SND_SOF_SOF_HDA_SDW_BPT || !SND_SOF_SOF_HDA_SDW_BPT
+ 	help
+ 	  SoundWire Intel Master driver.
+ 	  If you have an Intel platform which has a SoundWire Master then
 
-When VIRTIO_SND_PCM_F_EVT_XRUNS is negotiated and the device sends a
-VIRTIO_SND_EVT_PCM_XRUN event, virtsnd_pcm_event() sets vss->xfer_xrun =3D
-true under vss->lock.  Commit fe981e67568c ("ALSA: virtio: use ack
-callback") dropped the vss->xfer_xrun check from the pointer callback, so
-device-reported xruns are silently ignored instead of returning
-SNDRV_PCM_POS_XRUN.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-[1] https://sashiko.dev/#/bug/linux-4c772c61-641e-49f3-a633-9a55f84dca60
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130115939.4343=
-08-1-ericcurtin17@gmail.com?part=3D1
