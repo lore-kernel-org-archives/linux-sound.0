@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044451;
-	b=AbsFQ7PRZ7ANh1zYoFDN08qMyfSTQAlSxxGh6GJq0wd8Ppe9YTgn0NLvv3Sr9rQQST3Z
-	 lz3G32BoFg2UkJ3KmVwYsZ0oig2Xy/s09IjlWOU79+hK35QiUCq6ze7GYsf2mLlvPBV1T
-	 hsaR/G9BGjvX6zo2/LKRqWMNqKS2IQLnbd5+Dkdiie2v3FxVp+fYhte/b7PV027fGEMuw
-	 6lcpQfxVPgWMNojQzWPVyxKxm7XIQ/nbxPbiiyU71n2ecOiXe5xJtfWvDKt3PzoW1zseX
-	 ee9c8uyn14+mFFC6x0xinb0npw34xPaFBLbsuSB/cg/MV19SpctSxJ4i45ZFxhMnwKw==
+	t=1796045295;
+	b=oMJbOduTafzuzcjMLDdTtG0M3AsOytHe1GDA/v1Pujff313ibv9TREu7fiuBUvQ5Stpq
+	 cQq60LzVsYCj8EkpqcnfAIeaRZBvFh+EtCw1KwbGapV/e4uL1n2aYscYlpdXoIpl910cw
+	 EcjTQZv3fd35fb0TSIZory1xAGKjAFozxHGys44N504lXoh5ZFoRpMxZ1bE1kahQMQGzu
+	 Qn4hMZAob3v89igGjk9mzNlB48y//ZktbKYM2Rc6YwAkUaoYgEckMQXELgmWCNfFOqWUs
+	 aXpW4NR/+jJuDVRKLp9CBdt4DDESrzyB9huk//OWP4OYgsdRR+AaZSH/Kq40ah5DJ7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-	b=TiVmWUGD0j12DQ5LpHepg/g0R6LOhMI9FzMMpz8NaOGb5qPZ8wfvzNg/yAnH2nvmJhzu
-	 pQlAILmQ73aOX6+ZBaK0JGWXnfOJX5Oq006FxgwQjU0ew6k2YGfZyBIQSl9NXE46Oie+V
-	 cg0eMe3S8yW2TaOAYXk30pHqzbyZcCxouvYjbamRdhxITdo3tEUWyh451UrqlJJMiR5QJ
-	 wzh5Ag13lh+P6wPNhxQvyUDsNv9ZNXiBB1G1Bbiztq53ojkxHaNC9x+6vDaXOdLCZEgd/
-	 YBLj6BAUvxzpWgOIKw75+kHOO+G+au31v8J5uQGfvvNxplhFgxro0eCcQzwFccDrj6w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
+	b=YZ6hPW3ZNapDd0R0SFaOjg0pQeWarPT+yLviWEcE8Afy+lLHr1OWQROmwMndkr818SUt
+	 WgCCMeEQ/UPAyRsXfXdLe/6bZGZSO1fGxu0adQOk/Un0aK5QWFwbj+HDGlVHmdXA0MtGk
+	 Pa3MCQT3H7auFLApP1f1SQ1XaKrUsOQwr0JpkaWhylwLGUuNeb1Wwlz+yvFDbEVDLqhiC
+	 tkG3gYvocndFbh8qQOXB/47jqzchynS5pYJL/SnO/naTvrhHq/kWPU89mFmRAxehDv2NN
+	 ihVJfb7gZG/u2ld9m38J86Xi5umzi4svfby5NAmMETx4TS+My3Z9FCf+EnEN7NMEQ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxeDegaq;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsnoLQSY;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FDC606A327
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 13:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56FDC606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9055606A329
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 13:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9055606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxeDegaq
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso9540778eec.0
-        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 05:14:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsnoLQSY
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-170135e43c7so2492759c88.0
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 05:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044450; x=1796649250; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-        b=DxeDegaqDPFuSfHDC2hNVVjX3Phk7ZdVfPD9Gqw3/n14N4/eBPE8fVW6trlh0VN/jF
-         oOELHo+7CfsJN5t2dz2JEHxQ3xlbwbCn2/9SfvVh9OtmnBwIFvwh9upBJSl4UD8LNDx3
-         6GJaQqluYaUh/zihKNZy9TNHoOoiM7f3koGxKKqe4brTz1szaN4uDqkpHkLWLNJA7BKJ
-         kvXDXPIcwncKd0YtlxYx6ehPo+BRUlrlD42jbyA3cYZvZ+DUHxb27eGe0ZAEfS9DOyYY
-         xRurIl9kdOJRZaQNl06Y/5CDXsKP13K4UC0v9/iHDWem0MKLDlSkVqhx4AGrw1L5Vpqa
-         v1yQ==
+        d=gmail.com; s=20260707; t=1796045294; x=1796650094; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
+        b=fsnoLQSYz+Nyac83ET+rQX+13G5JNPIKiE6W7O+NkPYZuwJ2XteY6GydBIa2HWandP
+         J7CIL/AhaQSKTf82QPQGYp0u1CGQ+xtPBtflCNyDQn/lmSxjVwJylWmemybj+FJHM5j5
+         oCpc7nnyamX5XVMi4eAWzA9lqcC+RDTFvVnE6jUBCbyO8BbrV8IhzgCqZsdzJMAcBVDA
+         1HL6858MC7GjGUXJsJnuzMYI7gM/CiFZgFjek9L7aL8QCFBQFnV2ws1BhU0Uc7it2qmE
+         A5P1sgcPSk9iRDVBiutIAi1H09yHOrcmCUMR/UFqhSud1nBru1m/oQ4X769gS/IxHr2Y
+         dgIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044450; x=1796649250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c0qePBNLIjqYYxTtxYUK6Kb8NrFRibngjjLrtD9I2j8=;
-        b=o0ZqJthF5hbPpsJacJCMrCoIshu0GdmIj25HiFrAluY1tpTgrr9b/19oxn93fn6pxS
-         7SbOX1vlYPa7ZqSrNYn0VzomYMVS0AHhBAC0O/NWzEtQ2i/SXuZw/XeooqMgKGnwW4rO
-         wgCOq/a3M2laDNifRPEkKBRxX/8/KbpoFMGJdbOUhi/Iat2Er/HimCI/KaQ2aT7tXOQK
-         rXLgACpnFiHaGGnzDxVDzfP4IPfbkOjDtaKN+XWJsuOe0fALjmXfdbBULyTGCuMvt65L
-         PzoQdLq580Z2BJ+fGr17YCsMmB0DigQCJSXy66Jdea90v0SHBa+YdrxT8tgFayGRT7rR
-         SuNg==
-X-Forwarded-Encrypted: i=1; AL+hErGEOplsaqa0dhI5XiSSesifbsWyIXf0Ak4ceRJUesf3e/1DiJ68oY0rAAxzCKYUKQivl7Lp5tEz3vlK2Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ni1JbH2BNJkhnsLO4vE8Vh/N0CL4xMqhMDS08MIJve+H948XM
-	Sievn5nWR9H3cxk97StW2lZnLYOrjwaxWNiUFzXzCgg0J76w8UYNbcEvMS5Xpw==
-X-Gm-Gg: AZFdTZfDAOIhs9/dws7Dq0look36tL70RqtERp7TfR592nV7Fjf4SQkpRmnQbbbi3G0
-	7hOSX/LGiuMs67AxbfRngFDWXIXD6l6stQONjyQgzstbhkDJGvfYuM/BSGrgUxKH5bfaMiax5vM
-	6grHfczp2A1kg4K5ExeC7KhLagvprgSlmOcn4mhIa3Ic9oW/5xSx5ThUFB5U5eiafTllcAofH6H
-	w2h3C0eVoL8zjVqf9MCMN8mCdQMK1yco0gtUcojNFNzDZIgWtaoz96rlA1Es8TP1MS1Jqe7hYQ6
-	06xAsc/G91wl4fE8XDlC/kNZVWyb/f2+Ht+w8hgiD1soSK7iqozicjcicASzcqir9cf79xiHUBG
-	URlrKUc7pu00VnzZLOjPxEoJpxSCJll8/uxjo3l7VFWwkRZT7dFIJRe1BmE6wg115PF96NJLGse
-	T9bIvUA5iK9ZWXHWnEREZr8Wz9e+/PVvgFysRZNoR2KcSFRIklEwQ/j5dI0TKidD2C6tgFqUk9O
-	SIQN8ZSRmICFBY5iVuYAQ4NELyeNi0LCO9T77zfKxw+ezA/luVOhXxhIwHaAzOoW5SQDDDDOCFg
-	GOnYxLNudxLK1elWWKlwW+KuNNoBXuiCyx1jAYLwJTcRHrP5aQ==
-X-Received: by 2002:a05:693c:69dc:b0:386:aff0:6109 with SMTP id 5a478bee46e88-386aff061f8mr24543343eec.2.1796044450419;
-        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
-Received: from localhost.localdomain ([103.170.55.66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm60566268eec.17.2026.11.30.05.14.07
+        d=1e100.net; s=20260707; t=1796045294; x=1796650094;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fK0ytGQ7SP4Lui7ldzIPYdpMYayAiIzwIH/ogQU7EQ0=;
+        b=uvm1ALr2v/ZaG/D1VUBcDQz7N5gGbiJoDhoxNGyNgbgPL/T/trmwwuXCKPMjfM/1Ly
+         fRE3Ip+TxWcU38NCQ2SXtMj4dSSid8zitLo6fnuPe6C84RHNx/lYauMDlkrp7f/2qGz6
+         +pv0jNGSAaJOnWbjI+HNWDCzfKxY/gfYtjnsmc9cr1Vv/U5jy7uyr/t8Fu7zbLdX0AFk
+         ggdDo/BW3O3wWE/7RWZcOSRWiHUYlJsfWs/tSCyAjHaDSPK7cgUeqW7vSljDzN1fvj1h
+         W7+knROqPZpMTAzBPRZ9eK5OdbwFGehctvegkYMRbunBEhQOJ6FjeP3ATtVf3uc2iIEF
+         8gIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbus4Iifbf8ooMxVwA1Mg//nxVzvPzONekx3tYMPG9za07/Euw5HTuuDpmO4Ay/sowoKkV/BAYYwIVZA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UG7LdqWYUVvJ1wuGFyR7k8eaiVSOOE8ZIASlxSjQxgJ1QHFXp
+	mx6inmsDbAXo7GHvzTD1o618yVnP1Uqcr027Tot4pwfdJi8SfMDRwbKo
+X-Gm-Gg: AZFdTZeEdKMZqTeGgSxts+2rc1EaQvwM2CuNaPZuDq2hCnNUeoaY2n/+GohQOwBQgtC
+	fsgpLvXTUqEtJYyjFqvax9tvSobPkGpvWlYQ+PrexA52fzmqk48z8rUyXItpqs4eL3eBZUgpk5F
+	5kTyGKHbuYzV4yDxVV92WB6WKBRuauEUXRYG+vzV/a9xkOLJFxpaevfk/fQGlJevYIyiKzpvpYx
+	0j+DFpfgGeNSNl/3uuChbyGURKJxbZkcDP4lTaATH20Px87lqlCkx4+xPpFmUvU7vipfE+B6750
+	u1nTvI6IHcq5/If98cuwufLGNEQYpM9c8ieifr1D/Tw8ZIawz1+RIZfey0OV2y7d3yer0v3Xtlz
+	pESvnfmO3Fn7T6zmAmg8nsdB1LAaKP3Dq/QVNF0U+IA7COpyqa815v30m2S2B7wOud8UIPqgRTz
+	cupQ4nC/FZdMf6ZfbjeGUTyOU8HFgPTpfybPdcqC3pqS4nBm6qStuwnGCJFrle9uOj6b7S865yA
+	BnO7SruG4djw9IpuH5rA1Wl3tRIf7iXrW+f08pVslQDYrt+ObdTsl2DHAKBQS1WXonvDbv4/A+f
+	GKJ9OSHhyDluggA9zXIn7bDijLRsqc9R6ZlFVr+YTzLfhdux90sQ/ur8E7nTB4Hw+iIDOAt55hd
+	tKk80osyYVM2vok+kZphDKzGmXL+4CrmVyLBdW/KHse/K+xEF
+X-Received: by 2002:a05:7022:7f12:b0:1b5:4dff:8b67 with SMTP id a92af1059eb24-1b5568eeba1mr32181334c88.29.1796045293755;
+        Mon, 30 Nov 2026 05:28:13 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm87009468c88.13.2026.11.30.05.28.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:14:10 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	johannes@sipsolutions.net,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
+        Mon, 30 Nov 2026 05:28:13 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
 	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH v2] ALSA: aoa: Fix GPIO notification IRQ cleanup
-Date: Mon, 30 Nov 2026 13:13:10 +0000
-Message-ID: <20261130131310.3114-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
-References: <20261130130232.2813-1-sreekuttan2156239@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: rt5645: stop timer and delayed works on probe error
+Date: Mon, 30 Nov 2026 21:28:08 +0800
+Message-Id: <20261130132808.2078478-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,40 +101,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The feature GPIO implementation checks gpio_private when
-cleaning up the line-in and line-out notification IRQs.
+rt5645_i2c_probe() requests the threaded IRQ before calling
+devm_snd_soc_register_component().  If component registration fails,
+err_irq calls free_irq() without cancelling rt5645->jack_detect_work,
+which the IRQ handler may already have queued to run 250 ms later after
+devres frees rt5645.
 
-However, ftr_set_notify() registers these IRQs using request_irq()
-and tracks the registered callbacks through the notify field.
+Match rt5645_i2c_remove() in err_irq: shut down btn_check_timer and
+cancel jack_detect_work and rcclock_work after free_irq() so no timer or
+delayed work remains active when probe returns an error.
 
-Check notify consistently for all notification IRQs so that
-registered line-in and line-out IRQs are released during teardown.
-
-Fixes: f3d9478b2ce4 ("[ALSA] snd-aoa: add snd-aoa")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Fixes: cd6e82b814ca ("ASoC: rt5645: Add the workqueue of the jack detect function for the debouncing")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
-v2:
- - Add Fixes trailer.
+Based on v7.4-rc5 (fe6ff8d5d675).
 
- sound/aoa/core/gpio-feature.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested in QEMU x86_64 (KASAN + PROVE_LOCKING) using a virtual I2C adapter
+and a virtual IRQ controller (no physical rt5645 hardware).  Failing
+devm_snd_soc_register_component() via failslab while an IRQ fires queues
+jack_detect_work, which runs after devres frees rt5645: unpatched hits
+a KASAN slab-use-after-free in __run_timer_base on the first of 10/10
+fault-injected iterations (single-shot KASAN); with this patch, 10/10
+iterations complete and unload cleanly with 0 KASAN reports.
 
-diff --git a/sound/aoa/core/gpio-feature.c b/sound/aoa/core/gpio-feature.c
-index 19ed0e6907da..2549b660caa4 100644
---- a/sound/aoa/core/gpio-feature.c
-+++ b/sound/aoa/core/gpio-feature.c
-@@ -285,9 +285,9 @@ static void ftr_gpio_exit(struct gpio_runtime *rt)
- 	rt->implementation_private = 0;
- 	if (rt->headphone_notify.notify)
- 		free_irq(headphone_detect_irq, &rt->headphone_notify);
--	if (rt->line_in_notify.gpio_private)
-+	if (rt->line_in_notify.notify)
- 		free_irq(linein_detect_irq, &rt->line_in_notify);
--	if (rt->line_out_notify.gpio_private)
-+	if (rt->line_out_notify.notify)
- 		free_irq(lineout_detect_irq, &rt->line_out_notify);
- 	cancel_delayed_work_sync(&rt->headphone_notify.work);
- 	cancel_delayed_work_sync(&rt->line_in_notify.work);
+Note that only jack_detect_work was dynamically reproduced on this probe
+failure path; btn_check_timer and rcclock_work are not armed while
+rt5645->component is NULL and are torn down here to stay symmetric with
+rt5645_i2c_remove() and prevent timer/work rearming across teardown.
+
+Build-tested on x86_64 and arm64 with W=1 (0 warnings).  Not tested on
+physical hardware.
+
+AI assistance: Claude (Anthropic) helped with the analysis, the QEMU test
+harness, and drafting the patch and changelog.  I reviewed the root cause,
+teardown order, test results, and the final patch.
+
+ sound/soc/codecs/rt5645.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index e14b66d3118d..dbbd12e637e7 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -4282,6 +4282,9 @@ static int rt5645_i2c_probe(struct i2c_client *i2c)
+ err_irq:
+ 	if (rt5645->i2c->irq)
+ 		free_irq(rt5645->i2c->irq, rt5645);
++	timer_shutdown_sync(&rt5645->btn_check_timer);
++	cancel_delayed_work_sync(&rt5645->jack_detect_work);
++	cancel_delayed_work_sync(&rt5645->rcclock_work);
+ err_enable:
+ 	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies), rt5645->supplies);
+ 	return ret;
 -- 
-2.55.0
+2.34.1
 
