@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003951;
-	b=5pAmtUaeagheSHjCFrkqkFNhKvC7EeL3yMy/VeSs8s46qGBRHz7rbIWXy0QqR47s+0Bf
-	 FtCSol3+JuSWWKMq5RR3GWyuDSfcAjGvQl4xc6hePaKD88l1VcAlCpSpZt3+TpKYo/mLa
-	 CXR6MN6fUCHqdXwlfHK5gnOEOgvXil78wUxhEmkJbr8rinBAUsWpPNFsE85yeZajYEFvH
-	 b6ydQxiyABSujhHHVKp0vraggmbiy4yXaDTuVBKASPaFIHm7S+9BefuUZPRzljSpz5dRz
-	 h+BmdJOZt3QFhmu2Ln7E7/2LLl6a0tOkE8ryvUiBcgq5fw1+9mWlZSNTM/AfqgHJLzg==
+	t=1796004870;
+	b=ai1iEPoGrUpzWmTu+eFRN7r2kpW/SQDp5FrZc6eRqylxnLH5L7BIxOshjQy4q9GC7AVL
+	 F39SutfDdMaAsRHILqAez2Tu2jHdcAGdvhM88OOX19WhSlUoUiaYKyjGmL9Hc8jvXjMoG
+	 yOXlHOyW0yUokLJ/PVDutuePMvubvTMksIjRhjCHGKTqjOUH/H6V6UMDfDdoXVoBGYjet
+	 ubMLDEw6cUXIuQXjZOCuYSgF9QBq1A3hJSYH/7jQOleVEClbyXWBEc6vuwELrv1j7Kx/O
+	 aEpNiaW3qw46ILL6fSEZ6CUy474rxSeb0mdQU67/N4oAsWYwhqrMaiGSaiaoYwjnqZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003951;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=e/RhIH0XXt+7JieWRYFLUGlG53fLA16NSnpcSyWnoBU=;
-	b=ccdK8nQ0URE9Vos/Bnwr379JbNckw91vZfEi3PMXMQwR2gN5ptaNNj9q4xoM2rOR82rI
-	 9iISiNeRIVBqupesQTjvb+ixQhm/voM/JS3vpPRcLhFKpS4KBDtcUGnNQfueBhucrHkFH
-	 jL+3BdWAkdBpQflQQbePk4WTdKMxy1yZh3vVCfSd2jyuvhuYFUhTUH1aHIv35isEiqJPc
-	 CvW0lbYSfR2hUFXtwA2shi5YjCvDlcYA1kR9opNZACSdNBu+e14QVmgm6BKRuhV7LnSLU
-	 CFxgrg4YJhpDC9xkSWGQT0e2DPA/2+Ab6BDXQeWZ0X+AEavevStLNFaD/5/Hh/IlBow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004870;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zXb5ttpMz2PNGkcXkT8KCUu9XLFC8JEJtlvMUeksW+Y=;
+	b=l9a8mXaUoOgYLrToi4K+aG90awYrGC/Iths3b4Es2cPSA41MzrwKnJVX9y+wijC0KWvD
+	 ezmtDSKlbe2kWG7A3vzcWLswNRq+LlBHCmrdTGvpJXafU2BSb0o3hMToeQIVIxLGKXG+f
+	 WBPHZbL0Z96g8yYr/7YUVqI7U2j8OBHDxpE/asirvLC+pRbv/KEHnk1aFOA7LJg/V7OZ7
+	 YMcc3XuwpSwMScYhOq3C0iQOb5exUq8wnSbyTxM2qdppEJpPO/QeEDE724L1Axe44DWtM
+	 UiNCCPcIkE0WVYvZ2iKD4/nFF6RoT9OaPg39kvs21w0sC6skdSoblUh/DXoPWWPZDYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcDSe6jJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23021606A325
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 01:59:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcDSe6jJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6641F000C1;
-	Mon, 30 Nov 2026 01:59:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796003950;
-	bh=e/RhIH0XXt+7JieWRYFLUGlG53fLA16NSnpcSyWnoBU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QcDSe6jJZWmcioq2RJDBXS8DpkOJqheEyEJX5q02fqulQ2cGDCiDMcpinAqcsFFvY
-	 sQLi+g8CmNvTj1Igay3jSWcLQvI+qzn3d+v2EEwZzbhRrUqUASV6bcaLWc4nTqHXmJ
-	 bbQQSPPApQsa/sh7JXlmeWhMz3n0M6LY5UzCFWE5wjx3NK90SOnLIqo9m4XQ0l4wcH
-	 nk+j1Zb8/j4VvKdWfsvZOQwS0NPxpDGGwHf/ZnuRHR8kpKA8//A6uThSxr0pZ7REKv
-	 RShMUC/smqcJAEWec175E62iJFmAxdPf2SPEIfKXRT4oh7eThSEwnL+9fvl7XQ633y
-	 TTA6YekBIPX5w==
-Message-ID: <sashiko-outbox-240232@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: fsl_mqs: Disable runtime PM on probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chancel Liu" <chancel.liu@oss.nxp.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261130-for-next-v1-2-378732659693@nxp.com>
-References: <20261130-for-next-v1-0-378732659693@nxp.com>
- <20261130-for-next-v1-2-378732659693@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 01:59:10 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777E1606A327
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 02:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777E1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: c2c9fa12ec6311f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b7bde1a2-1a9f-4cba-86fc-5503a6b142b3,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:b60f3c1808b0141ef2bf941d3f9e8d06,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c2c9fa12ec6311f19a56ed5b684f684d-20261130
+X-User: lijun01@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <lijun01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1023218814; Mon, 30 Nov 2026 10:14:23 +0800
+From: Li Jun <lijun01@kylinos.cn>
+To: lijun01@kylinos.cn,
+	zhoubinbin@loongson.cn,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org
+Subject: [PATCH] ASoC: loongson: Check sysclk in hw_params
+Date: Mon, 30 Nov 2026 10:14:09 +0800
+Message-Id: <20261130021409.193149-1-lijun01@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,29 +70,35 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: fsl_mqs: missing Fixes trailer for fsl_mqs_probe() runtime
-  PM fix
---
+loongson_i2s_hw_params() uses i2s->sysclk as a divisor when computing
+the bclk and mclk ratios, so a zero sysclk would cause a division by
+zero.
+Return -EINVAL before the revision switch when sysclk is zero.
 
-commit 8ea5d6a6828d3d2d318a9c8e3ee12ff0ddd9cbcb
-Author: Chancel Liu <chancel.liu@nxp.com>
+Signed-off-by: Li Jun <lijun01@kylinos.cn>
+---
+ sound/soc/loongson/loongson_i2s.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> ASoC: fsl_mqs: Disable runtime PM on probe failure
->
-> Disable runtime PM if the ASoC component registration fails to keep the
-> probe error path balanced.
->
-> Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+diff --git a/sound/soc/loongson/loongson_i2s.c b/sound/soc/loongson/loongson_i2s.c
+index 438bbae0888f..76741ec139fe 100644
+--- a/sound/soc/loongson/loongson_i2s.c
++++ b/sound/soc/loongson/loongson_i2s.c
+@@ -73,6 +73,11 @@ static int loongson_i2s_hw_params(struct snd_pcm_substream *substream,
+ 	u32 mask;
+ 	u32 val = 0;
+ 
++	if (!sysclk) {
++		dev_err(i2s->dev, "invalid sysclk\n");
++		return -EINVAL;
++	}
++
+ 	switch (i2s->rev_id) {
+ 	case 0:
+ 		bclk_ratio = DIV_ROUND_CLOSEST(clk_rate,
+-- 
+2.25.1
 
-[Severity: Low]
-This fixes the missing pm_runtime_disable() cleanup on the probe error path
-present since the driver was added.  Should this include:
-
-  Fixes: 9e28f6532c61 ("ASoC: fsl_mqs: Add MQS component driver")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-for-next-v=
-1-0-378732659693@nxp.com?part=3D2
