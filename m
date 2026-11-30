@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075305;
-	b=KgTgphn9yn4CffjnaYL0c2CRN1XuvmtELpgnW32gDtL/Zx5CeIseFlU91oLfuN6z4mpC
-	 cU2zPKXrHr7xYYda/2VqNCI19GKqyPApAqh/B9ErnBDmsMOmQsOzw0z8XxcbIxm3abuy4
-	 q+B6aXOopOwhwb9aEqw9HEQOvqSxa3lj6RCsk9IBa7XLWTQll85Mgqf2ZNa4qIAVHLS0N
-	 WSchSeUNLXB7YzhC5+E/YRyweDxajM6dW6sWlcj2DGpH/j0jzyNPjqOMSENioeJYFrIjt
-	 674n7Dwob57yaVRzHml85Vvq8eAiO4kBpaR8sCfJ4EsPPCZQtWicnpINI/v4DRNtmGA==
+	t=1796075855;
+	b=lhllYnq19KRA/z03CCF5m6tvq9aqZcolnqQwBEcmYMebdIlFbaLGHC45n0/jnRp20i4p
+	 YiArxi3adIxSYxccd6AOvP3Pwe3irJcxHxcVyqFm8DK+lfgwKp4jo3uVd66eB6IRzo/Hu
+	 PQn+e+0VrXue7RodoWOPtsDvzPrN81Um16AYk6EJE6J/P575SN19VvfUGZ/ZCMwoFkowL
+	 qjSIvm6g7X1mG5aFmSJuipT3hTHPBVgm0h68Bv/4T0DTWBV3aXZzzB9MCPB7GaQrUVET5
+	 8DG64ke4AESDzaOMwyCwwrYUSLLj47c3xukrgUSPShzSvwfMbDtt8++kuS80Qyt1U5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075305;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=iUCpB5JmOy3d6GxjVwA/c9q94zrg6y1GnZGX2I0UX3s=;
-	b=SJTt3aPXqM9s2AwSPKASI4Og91fl9jkHk0NmvAPy0Gxk093308P392FzolPyrRp3+Wbt
-	 0jtdDpA4EZiVzQqzFTN6koNynOXVpQj4hQS1FYDW1FGthuzRR84LxJzud91l5viRy/Mbl
-	 uZpK2bjAtJrHIBSN9LmhKJpthmHQ72b6iwkCeKKi7VZx1Ssf2t1oSisuzEMz1IyOhthaZ
-	 VXcdyu40hDCb8zUcC4EW5Z1lJNqDRaZ4HVsEsoiWEsB1wfbJcRkhy0VNlAJN4d78hMxdQ
-	 HU88SVX/EFKYp8ge/7gF4xVPz5DNY2+6lIwyISyuWHTzK5b8annPv61yrJP+NKgN0Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075855;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4COVq+/qKQN8hLPExZOibN3yVjC290ef4FV3o9n9Wf0=;
+	b=csIQ/ruuFaQ7ZLsKpSgcX3jzQRLKDrOModYwFar+xi6lkn7xgUBRz+YKQGKwLcuZKK2G
+	 TTdWxV0LrjXkkQ/nR3EaTRv3Ny+FhrjL3v8d1F1fadcT26CL/K0P0473GrLpf+Q7jqWi6
+	 HBxHC0ITlw9tSe+DmqHXNE94Rs/w+jh82gfdXfhqmkXeD6HPvEfWC/uvlAjGc0vMc4fmj
+	 FXGY5SRgus7yPMHA1XyUgcMXgKmS9YXjl9EKvSa+R6cZ6EVKZ3zq0fZQNPXlgYEzOQiWh
+	 +07WJx50CLDbvKz+Hz+F6ni0+TlaZ+bIqvOnTrMHyzcpXSgER3+mfbfgVcBTGXyVbeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJI4nzGL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEviJbqG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52741606A320;
-	Mon, 30 Nov 2026 21:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778BB606A31A;
+	Mon, 30 Nov 2026 21:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJI4nzGL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041951F0089A;
-	Mon, 30 Nov 2026 21:48:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEviJbqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2681F000C1;
+	Mon, 30 Nov 2026 21:57:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075304;
-	bh=iUCpB5JmOy3d6GxjVwA/c9q94zrg6y1GnZGX2I0UX3s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jJI4nzGLyx2iKYKDn0mt+x9zImpE5toBVkduuXWDGG+1VfBFDff2vX+hPWUlv4ZPN
-	 kX7Zpb01ddq07Zbj8UCaQ44Bn2nJ3Oe179TpDGCatdqbEcOuUZnpPKq45WFOPg+VHV
-	 qZwezLmXlXWBoOaZorEhhliU6ew96+utmVOjZ97yi5d2RwN6fr2F/P+VBWpxsJD1Sk
-	 6v4gjjICg2lusBZ+phflezMMy9OYQiUtd2i0IjZP8TorzdH1Dnt56PVuRJFY5rZa5L
-	 GoQRmKAGKrMjSIAsO4uRNSCs2oFBejXP9dDKX8x5LWEL4ENK+D7Bxz783sKkeGLwbX
-	 j0K7iVO5aAY1g==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 346B11980047;
-	Mon, 30 Nov 2026 16:48:22 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 16:48:22 -0500
-X-ME-Sender: <xms:I-8Na7REpW6MJrKc3lDIH0TFKphjjm5ZNrQIUzfng9KXXMncTrfpdA>
-    <xme:I-8Na3nMluGHtKKQvV09VxPo8pWAtaoMl5PRsoCaLM4Nac9LUS41WjP08oSzhRnvn
-    Ml2NjDukNOsKl9ycjsWMsJb5vqxzm90vKgD7IRFjRdVY024rfFIdrE->
-X-ME-Proxy-Cause: dmFkZTEaqBb/5j+fiucv4EghdJinb+rt3ytnT74tYxCh0qqY0Ohsfq2pL0kbBUz1fDp1A2
-    zHsUzyYwWg8CTqiR8Bo25RGF3ALzHpPkT+RnuOipj4oEaPAP2h1ldvPxDUE4b6swDE3BXn
-    aZ6PNx4dqFNUsAuosF1uvkEn0Ru7ku791YpoqgkiUti9TFm1GrOXAYZ5FZrdoRWSsFIPKE
-    Pyj7UODDUL+/VNZFtOT8iLbszwj70p9j8MI/Xx93Um3NFpZj2QzM9tVNmPMVlyu1Zbp+96
-    ElPpi1y0K6LXoo9j3OE9tZp96h/ShQ9mnazSn/GT++IgJqS1uc8zI97TREJrndYpMCHeCM
-    wi2zbGMPOlNJJjfTZGwmjUMKIhtpHcaUlHD2qjNTnf6jRaWb3RFoX7t2LdWL+F9HwpEIl6
-    +sw5ZmYx5hD6fKA1B4ql2p039IpUKh/rZEYC/Oyxwun9yUliERJ58j8xsSlv705iwjqqVX
-    hM6K8LHrp/BEwNbLXgQ5+bvOffqKyRLvwNNKI+gEENfsXQFSgx9t7/hj6ojmLb3irVDL4X
-    aQq2jKxrwZ2nhjkn3E1wID2/iPSiqPv3CQciv/ijpHjnDOAHWV767hsh+fjRu49Ha07ojR
-    DNNHtjRPmxxGKaoQHdaRMjDiFxdr0zHSHlunk1QeI+zApKb7aZpIa7krTvDA
-X-ME-Proxy: <xmx:Ju8Na80JFSkgmdMX1zhV5tmmtTK4HBZbQUSmLjOE98HW8sgdnmUU6w>
-    <xmx:Ju8NawemJQU26JiW7eIJ4ielJgftEQJ8fLSsOy3G44xa3XpdWEJ-Vg>
-    <xmx:Ju8Na9Y4pfS5QrIkUXzt2nLFmjJrkMEQa90BPB4IVBPXuwqrD7BegQ>
-    <xmx:Ju8Na1X16dDLVknWjSOhOYkXkO_Np1wtIPueTMFL08YC308dKTpNtw>
-    <xmx:Ju8NawTZEOXN-pK9FF80BBDIs6nEjL0WmeB8FSkNN4lZ45kSkwg2fjIG>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CB25432A0099; Mon, 30 Nov 2026 16:48:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796075855;
+	bh=4COVq+/qKQN8hLPExZOibN3yVjC290ef4FV3o9n9Wf0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SEviJbqGWeMRJMl7him1YjdHFkpNEzTH+OqHS8EZ03PjJzm2UtQ6CL4maTV8/rkuE
+	 a+jfLw8YguTB83qgliegwnvDmAX4UD4RVyZkyw5MjD4OH2OLSPnSWeXbnFrz36Geuz
+	 wtvGTylOcywIWvxcmF8hHQCKtrHrcTqE9ZJ3xAEJxv/GAtscHX7bfh3VaRG2NfGPaQ
+	 JynkRaQrXk2p6WfePJ+JIB07Cd5KiiBj0aARjYDu4h3yVVoqVfTIImrCwXx3pfbbJS
+	 MTT7bW+JIZGlDrnQq5QBsNs+OW9UXpDV88b9VzYrjxYJ33lV49OSrui7+qnxwcvFV4
+	 el3hoBYYjmyMQ==
+Message-ID: <sashiko-outbox-242056@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 8/9] ASoC: qcom: lpass-tx-macro: Add support for Hawi
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-add_shikra_support-v8-8-5e56d0ad3810@oss.qualcomm.com>
+References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
+ <20261201-add_shikra_support-v8-8-5e56d0ad3810@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 21:57:34 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,116 +59,112 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: ALll4xLUewT-
-Date: Mon, 30 Nov 2026 22:47:34 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: TriplEight <pisarevden@gmail.com>
-Cc: "Lee Jones" <lee@kernel.org>, "Mark Brown" <broonie@kernel.org>,
- "Shengjiu Wang" <shengjiu.wang@gmail.com>,
- "Shengjiu Wang" <shengjiu.wang@nxp.com>,
- "Hans Verkuil" <hverkuil+cisco@kernel.org>,
- "Linus Walleij" <linusw@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, mfd@lists.linux.dev,
- linux-media@vger.kernel.org, linux-sound@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Message-Id: <5b779bb2-cfcc-4fad-a06a-576012bfd7e9@app.fastmail.com>
-In-Reply-To: <20261130132847.2982114-1-pisarevden@gmail.com>
-References: <20260909132153.1596191-4-arnd@kernel.org>
- <20261130132847.2982114-1-pisarevden@gmail.com>
-Subject: Re: [PATCH 03/14] mfd: remove unused si476x driver
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026, at 14:28, TriplEight wrote:
-> From: Denis Pisarev<pisarevden@gmail.com>
->
-> On Wed, Sep 09, 2026 at 03:21:40PM +0200, Arnd Bergmann wrote:
->> The si476x driver was added in linux-3.9 without devicetree
->> support, and has always failed the probe function in the
->> absence of a si476x_platform_data definition.
->
-> I tried to disprove this and could not for mainline, but I found an
-> out-of-tree user that I think should be on Cc before this goes in.
->
-> Mainline: on mfd/for-mfd-next (5a9a62afea20) si476x_core_probe()
-> still returns -EINVAL when dev_get_platdata() is NULL. There is no
-> of_match_table or fwnode parsing. A DT node with compatible "si4761"
-> would still bind through the i2c_device_id fallback, but probe then
-> fails on the missing platform data. No board file, .dts or defconfig
-> in the tree instantiates the device.
->
-> Out of tree: NXP's BSP kernel still ships it on the i.MX6 SABRE Auto
-> board, in both lf-6.12.y and lf-6.18.y of github.com/nxp-imx/linux-imx:
->
->   - drivers/mfd/si476x-i2c.c is patched to log "Using default platform
->     data." and fill in defaults instead of returning -EINVAL, and to
->     set of_compatible = "si476x-codec" on the codec cell;
->   - imx6qdl-sabreauto.dtsi has si4763@63 (compatible = "si4761") with
->     a si476x-codec child, and a sound-fm node using
->     "fsl,imx-audio-si476x";
->   - imx_v7_defconfig has CONFIG_MFD_SI476X_CORE=y and
->     CONFIG_RADIO_SI476X=y.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: lpass-tx-macro: missing DAPM routes for
+  RX_SWR_MIC in v15 map
+- [Low] ASoC: qcom: lpass-tx-macro: mixing __free() with goto in
+  tx_macro_probe()
+- [Low] ASoC: qcom: lpass-tx-macro: inaccurate REGCACHE_MAPLE and lpr
+  clk changelog
+--
 
-Thanks for taking a closer look at this!
+commit ce335ab4043c37e515899654610f6ccb3e6a7f9d
+Author: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-I suspect that the patches to use this driver have been forward-ported
-for many years without actually being tested.
+ASoC: qcom: lpass-tx-macro: Add support for Hawi
 
-The oldest branch I could find in the imx git tree that references
-this driver is imx_3.10.53_1.1.0_ga_caf and it has the exact same bug
-of requiring but failing to define the platform data.
+This commit adds support for the Hawi (Bolero v4.0 / LPASS v15) TX macro,
+including register defaults, regmap configuration, an optional lpr clock,
+and v15-specific DAPM widgets and routes.
 
-Obviously if someone is actually using this driver, we can fix it
-using whatever patches they have, but it does seem quite unlikely.
+> Use REGCACHE_MAPLE
+> for the TX macro regmap since the register defaults are sparse and the
+> v4.0 layout extends the register range.
 
-> The fsl-asoc-card support that this patch removes was added for that
-> board (77f1ff751037, "The si476x codec is used for FM radio function
-> on i.MX6 auto board"). Shengjiu, does NXP still need FM radio on SABRE
-> Auto, and would you upstream the DT support? If not, I see no
-> technical reason to keep the driver in mainline, and NXP would carry
-> it downstream.
->
-> Two small things for the next revision:
->
->   - Documentation/.renames.txt still has
->     "media/v4l-drivers/si476x admin-guide/media/si476x". With the .rst
->     gone, tools/docs/gen-redirects.py warns "target does not exist" on
->     every docs build. a3fb9a5bf660 (smc91c92 removal) deleted its line
->     in the same commit.
+[Severity: Low]
+This isn't a bug, but tx_regmap_config was already switched to
+REGCACHE_MAPLE in commit 8ed9306885eb ("ASoC: codecs: lpass-tx-macro:
+switch cache to REGCACHE_MAPLE") and is not changed here.  Meanwhile, the
+changelog does not mention adding support for the optional "lpr" clock.
 
-ok, fixed
+> diff --git a/sound/soc/codecs/lpass-tx-macro.c b/sound/soc/codecs/lpass-t=
+x-macro.c
+> index 45dd079683b05..9bb5b792e918e 100644
+> --- a/sound/soc/codecs/lpass-tx-macro.c
+> +++ b/sound/soc/codecs/lpass-tx-macro.c
+[ ... ]
+> @@ -2073,6 +2155,418 @@ static const struct snd_soc_dapm_route tx_audio_m=
+ap_v9_2[] =3D {
+>  	{"TX SMIC MUX7", "SWR_MIC11", "TX SWR_INPUT11"},
+>  };
+> =20
+> +static const char * const adc_mux_text_v9_3[] =3D {
+> +	"MSM_DMIC", "SWR_MIC", "ANC_FB_TUNE1", "RX_SWR_MIC"
+> +};
+[ ... ]
+> +static const struct snd_soc_dapm_route tx_audio_map_v15[] =3D {
+> +	/* DEC0 */
+> +	{"TX DEC0 MUX", "SWR_MIC", "TX SMIC MUX0"},
+> +	{"TX SMIC MUX0", NULL, "TX_SWR_CLK"},
+> +	{"TX SMIC MUX0", "SWR_MIC0", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC1", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC2", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC3", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC4", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC5", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC6", "TX WSA MUX0"},
+> +	{"TX SMIC MUX0", "SWR_MIC7", "TX WSA MUX0"},
+> +	{"TX WSA MUX0", "NO_WSA", "TX PORT SEL MUX0"},
+> +	{"TX WSA MUX0", "WSA1",   "TX PORT SEL MUX0"},
+> +	{"TX WSA MUX0", "WSA2",   "TX PORT SEL MUX0"},
+> +	{"TX WSA MUX0", "WSA3",   "TX PORT SEL MUX0"},
+> +	{"TX WSA MUX0", "WSA4",   "TX PORT SEL MUX0"},
+> +	{"TX PORT SEL MUX0", "PORT0", "TX SWR_INPUT"},
+> +	{"TX PORT SEL MUX0", "PORT1", "TX SWR_INPUT"},
+> +	{"TX PORT SEL MUX0", "PORT2", "TX SWR_INPUT"},
+> +	{"TX PORT SEL MUX0", "PORT3", "TX SWR_INPUT"},
+> +	{"TX PORT SEL MUX0", "PORT4", "TX SWR_INPUT"},
 
->   - fsl,imx-audio-si476x remains in
->     Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml (the
->     sashiko report). No in-tree .dts uses it, but the NXP BSP does.
->     Do you want to drop it in this patch or in a follow-up, depending
->     on the answer above?
+[Severity: Medium]
+Are DAPM routes for "RX_SWR_MIC" missing from tx_audio_map_v15[] for
+TX DEC0 MUX through TX DEC7 MUX?
 
-Not sure, I tend to leave those untouched normally but I suspect this
-also trips up scripts that check for removed users of bindings.
+adc_mux_text_v9_3[] adds "RX_SWR_MIC" to the v15 decimator muxes, but
+neither tx_audio_map[] nor tx_audio_map_v15[] connects an input route for
+that control value.  Selecting "RX_SWR_MIC" on any TX DECn MUX leaves the
+mux without a connected DAPM input path, so the widget never powers up and
+tx_macro_enable_dec() is never called.
 
-> The patch no longer applies to for-mfd-next because of f06fa446a04c
-> ("mfd: si476x-i2c: Cancel RDS drainer work before freeing RDS FIFO")
-> and mainline changes since v7.3-rc2. The only conflicts are
-> modify/delete in radio-si476x.c, si476x-i2c.c, si476x-core.h and
-> sound/soc/codecs/si476x.c, and deleting the files resolves them.
->
-> The driver keeps getting fixes while this is pending, which will also
-> cause cross-tree conflicts:
->
->   - broonie/sound for-7.5 has 7b2c273dbadf ("ASoC: codecs: si476x:
->     Handle hw_params return value"). git merge-tree of the rebased
->     removal with sound/for-7.5 (0dc77105b79d) gives one modify/delete
->     conflict in sound/soc/codecs/si476x.c; fsl-asoc-card.c merges
->     cleanly.
->   - Uwe's "mfd: Use named initializers for arrays of *_device_data" v5
->     and Jiale Yao's "mfd: si476x: queue polling work on freezable
->     workqueue" (no reply yet) both touch si476x-i2c.c.
->   - The docs/zh_CN media translation series (v4) adds "si476x" to its
->     driver todo list.
+[ ... ]
 
-Those are usually no problem.
+> @@ -2296,6 +2803,9 @@ static int tx_macro_probe(struct platform_device *p=
+dev)
+>  	struct device_node *np =3D dev->of_node;
+>  	struct tx_macro *tx;
+>  	void __iomem *base;
+> +	struct reg_default *reg_defaults __free(kfree) =3D NULL;
+> +	struct regmap_config *reg_config __free(kfree) =3D NULL;
+> +	size_t def_count;
+>  	int ret, reg;
+[ ... ]
+> -	tx->regmap =3D devm_regmap_init_mmio(dev, base, &tx_regmap_config);
+> +	reg_config =3D kmemdup(&tx_regmap_config, sizeof(*reg_config), GFP_KERN=
+EL);
+> +	if (!reg_config) {
+> +		ret =3D -ENOMEM;
+> +		goto err;
+> +	}
 
-      Arnd
+[Severity: Low]
+This isn't a bug, but tx_macro_probe() mixes __free(kfree) variables with
+goto-based error handling, and declares reg_config as NULL at the top of
+the function instead of defining and initializing it at its kmemdup() call
+site.  Per the cleanup.h conventions, it is preferred not to mix __free()
+with goto unwinding in the same function, or to declare __free() variables
+at their point of initialization when they have function scope.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-add_shikra=
+_support-v8-0-5e56d0ad3810@oss.qualcomm.com?part=3D8
