@@ -1,99 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024722;
-	b=juNkXTfNUq3TgUfSrJhR7xL9zwNEnJUguDW+y6W0V08xiAHyfDeZrui7vd9u03jsYQ9S
-	 MYAn/B8G29NQaeDrSdhw93T1n63kL7nLgZmrrF8n63CVarAZv9QWTlQ+nDXQ2//y6arDN
-	 2HhnPKzltWDDNm0cDIjqrjuNxAlhGhdxICqKkTKVKNU3HdviepLTgpEwDCRGFiEJoa8kf
-	 8vzoc7njQCX7vhRNugUk6oroEtrXJCvejSn+vOr2KC/J7sSb689njvanO2dE4yEW+f+oE
-	 rjL7hsdr+QiAjlU2zNYyuAUQL/1TuN8N8tEVyNJYb7kTdTDy5fPwAtol88WGc1VIffw==
+	t=1796024865;
+	b=s6r8w+kCsKWSmCMPQSkSsmuOUJCAfox5MST6w54WQoyib+QuYuoL/D3zEEr20SxNsaUq
+	 ZK3jeGyUaBp3g42WszA5h2wBd7Fa7jWUu7J/wgcNtJnpfAoTCtgKm41De3cdL9LZyGaD5
+	 w3jh9ZI3ZlERui6dGNuyM1A9vYVTnB0Ghr/3mIZbu1Hhht74+txxlBnQLWPFIwrwSQRZ1
+	 enjwriDEk8UkBXmPRmIKfIjGUXsI0nkX63FFuvebiLUmaNueraoWHmRnjkA8qbSXTdh25
+	 IUYAD5taxgVnKnArFDhcbm3mbdU883yoIg5NRMbG5WoQ5BjU634Kh2qtuHzDSSQ0Sjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024722;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=55KUkPgZEAgGOmzZphwtY3CYXIlbYQxBWsasW+Wv/K8=;
-	b=3r9w6Iz8RFb4oc02fkQXPNS9Lo8Ujiar3JW5A8e5A5xYgNcpis6Ma+CD45hqH4FihnI/
-	 nG1SxdKl/5YUy9xt8kskuPSf+3VfhWzVWBmjtR0mUxvPRhWSD7MR9rka8OfX+gckVOxNw
-	 gvdbsLb0x3Et/yueY0M3tJwrJOvC6uEqu1Hvuwx/ZAOIgdvQfBzf7UaB10zkNnSpyqVJG
-	 Fg8THkt6Fq20EwYVQajaMaap2A2tiitdfa/FMwuc+vmjYi/iM4YW+Q8bZz8+WAv1XhcMR
-	 wPyraKH1zm5kWpCfIfsuVZmsA37wyCKDl1Iy3Tz8Dgg593snl1Yl4HOTrsSiD9ezVzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024865;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=I2UC0f+cwNS717hmcMhlOkhCwQ8AEjO2tITjXzbuw1I=;
+	b=EJmRQ6g9+Tv//m8AUEjs32XaatwahpjDFVjxAiOyM2AyauxpHqeCWjT5K+Ch3rnJdsTn
+	 fzFU13bystfeFAzq6/BUTN8hHJJDbrcUevmsCffjxIgpDywI8Cu+X++Nlvc05ad2TzLax
+	 vKALAvdZUETsrwCvE4AMx6s4O0W1t18b/4bPyJ/1cxA+SfggmO2mci1JRrcILPnyl26vx
+	 nHRhsIeYnqw5TPoufUhUFxRtUCpu6R+dNv7yUZHJ4uXr7mtKBRmYr7y7A9wTHcGMClqv/
+	 1HB3RPbMLooUBIQsTXumcfjwhteCEj5tGYqteYiTwPcu3SsPyVxFOLeqUK/UgZjsT6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2lQ3C3y;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wW+JqkbQ;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC843606A32A
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC843606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64947606A320;
+	Mon, 30 Nov 2026 07:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64947606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2lQ3C3y
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so57382855ad.1
-        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 23:45:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796024721; x=1796629521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=55KUkPgZEAgGOmzZphwtY3CYXIlbYQxBWsasW+Wv/K8=;
-        b=n2lQ3C3yYlyNBOaR4Hs54YI3vt3OufyXLFV+k9LtE4ee4UkWyeTXS9+kcajbHBgep3
-         PrzdLPTg4wi8ER6SJUS/kz7iftts0ldOog0NSh//Tp4E2uT90dMAlv/wBGtN68CH4+SX
-         VXpLZ5DofoV0W4XAsB67ouM2jWPc8ai5AFi70kkaeoWeW38iypL8XMoUhuGPCMji60dR
-         JpBMBq7YADvUxo6lWZ2BSlUK3SKO5xP7qpbvNx4Px3bZIlkdRhhrgrRl87SQ8T4a6I52
-         tQl4VzavvGpSbwe1KHxlLQPG5boMdLpScUZqYgYRBq3cJaItPf1cnGRvUGPMufVkmHBb
-         D2lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796024721; x=1796629521;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=55KUkPgZEAgGOmzZphwtY3CYXIlbYQxBWsasW+Wv/K8=;
-        b=YrCh10ME3RT00V2x6cA3oIdGRaQnAGhX/lNVZkaAcJ9uy4nCnZmnbrEi/ZEXnUHgmK
-         s2TqvD2ap54yOWsuXjMfiTgSQQ0D+6M0jHRobSYi5cjtBKa7ptyp+N+EuIw1Of/jvxYr
-         +dyxBxLjgRvurDHoVxmJc0wRPc4Gs7d0ct2wIyxsRoIlXGIcU9WuWd750+sFno5Olt6H
-         qZnA47KmVTSR6hXSuFcMKPnvnXludVAZpqXjlCM/WPhYNZESMcm3f61Hc1BGq7RgBIPx
-         vMDk959TgOBUzwRyhvkTEx6qES2fE1OQqz28/oSnypwJnzXTkNHiXY5mtjtDma7LIwvM
-         Weog==
-X-Forwarded-Encrypted: i=1; AL+hErFtGR+zbVkEzsIeldfDFTwhhNi8kB2ReYmUo1Ve8SMWZL+oTjEx+jC00JMaP27FJ3f8iKELHWDN59qDCg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3Rw0hBLtvvcIXnKiWOg4WFu2wYQFGW4YgT86bjh9HxEgpHXXB
-	5TTtvwogs1G69jAqew0K97ufqxShn/lW+H2SpH6iAHEMCIdX9EtBFDDD
-X-Gm-Gg: AZFdTZcnM9LxeB6l+0FRJBoBHXe110WIF18lydPZoH/WlS0IxfEpub2l0upwf9uIh+Q
-	1E4pm8fTjzuVnkcWuc9O390wgO8FSzbGwVIHIPBfTR8Se9Wcr7MKogmiPAePHWjiUuyTLhqfj0K
-	zn7OPH98QQfyHN659FeZmmEZSni6L0iBNhL7Pty8ntWwHxDreRZqJmirneBynuutcjIrkmRCuBY
-	cPxBNGltxoYRfql6eXYc0TbRnlXP+EPgewjEgxZouoo2jUQGy0bhVD2TvISFf+Y/F4o6YfnkxQx
-	HoZzp1DIndUPB/vSd63MJiXXxDbjwaenVOfdMHm7KK33v5HWBBczeNmuVxfJZjk3w5sz/cO4yW3
-	e8iAEUj2jH9X8pInL97bGIDEGvMQnB5uXP+JSRJ9jVEuRJFUhlMrvTUVxYwAS5tLiFffWAHGYu+
-	igODoy94Pi4ZvbutBxuq6HDB0HyMX45vq04OQZK1MV3aZLmxF0maAo9iP5+b9Q/5F0jOphJWoHA
-	ev9r4e+C9MPcTASlyluv5sTCZ077Bj3nygIElC5OHVe3ZmhCUxpZOwg53F/ds3QfZk0GqtLWxZh
-	Z1bPdkcXNkpOZzm9P3WbsBJuC/QA2nAxMM5WTF6cB0BfJpcoxrs37qMdSNBpYL8aLhSlHi8Iamo
-	VY4mVbipPuOOil8S+JfIY7NQL
-X-Received: by 2002:a17:903:1d1:b0:2e9:9a19:c5b with SMTP id d9443c01a7336-2f0f482a070mr143545355ad.47.1796024721129;
-        Sun, 29 Nov 2026 23:45:21 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad0:1caa::2db:4c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0457fd68dsm149152295ad.39.2026.11.29.23.45.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 23:45:20 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH 4/4] ASoC: codecs: wcd939x: check component match allocation
-Date: Mon, 30 Nov 2026 15:45:02 +0800
-Message-ID: <20261130074502.98224-5-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130074502.98224-1-zhiqizhangg@gmail.com>
-References: <20261130074502.98224-1-zhiqizhangg@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wW+JqkbQ
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=I2UC0f+cwNS717hmcMhlOkhCwQ8AEjO2tITjXzbuw1I=;
+	b=wW+JqkbQJ8FVPdE8gLNgSZBKgVtd1Ib7RkgDm4Jv+AY+5yZySTVfQDMW5RjVUDxR3QbQQ3cPA
+	M1PeE2Ber0kf/CON2hbc71U5ga0jwW6UAxrAXWIIRAH4U0GucWPmiWLLXQSRPSuSfN9+gFnXwTa
+	/2qbHuTG6YYEPcgzIT8uGCk=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jdGM34RbFz1cySS;
+	Mon, 30 Nov 2026 15:47:11 +0800 (CST)
+Received: from whupemo500017.china.huawei.com (unknown [7.152.184.243])
+	by mail.maildlp.com (Postfix) with ESMTPS id CDF5F40578;
+	Mon, 30 Nov 2026 15:47:38 +0800 (CST)
+Received: from huawei.com (10.67.174.49) by whupemo500017.china.huawei.com
+ (7.152.184.243) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.46; Mon, 30 Nov
+ 2026 15:47:37 +0800
+From: Ye Weihua <yeweihua4@huawei.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Peter Ujfalusi
+	<peter.ujfalusi@linux.intel.com>, Bard Liao
+	<yung-chuan.liao@linux.intel.com>, Daniel Baluta <daniel.baluta@nxp.com>, Kai
+ Vehmanen <kai.vehmanen@linux.intel.com>, Pierre-Louis Bossart
+	<pierre-louis.bossart@linux.dev>, Vijendar Mukunda
+	<Vijendar.Mukunda@amd.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela
+	<perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+CC: <sound-open-firmware@alsa-project.org>, <linux-sound@vger.kernel.org>,
+	<stable@vger.kernel.org>, Ye Weihua <yeweihua4@huawei.com>
+Subject: [PATCH v3 0/3] ASoC: SOF: ipc4-control: fix bytes control restore and replay
+Date: Mon, 30 Nov 2026 07:17:50 +0000
+Message-ID: <20261130071753.1029557-1-yeweihua4@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,69 +75,68 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemo500017.china.huawei.com (7.152.184.243)
 
-component_match_add_release() reports allocation failures by storing an
-ERR_PTR in the caller supplied match pointer. The wcd939x helper ignores
-that state and can later pass the error pointer to
-component_master_add_with_match(), which dereferences match->num.
+sof_ipc4_bytes_ext_put() backed up the last known good bytes control data
+with the current payload size (scontrol->size), which can be smaller than
+the allocation and can grow beyond the backup after a later successful
+update. Restoring that backup therefore read past the end of the
+kmemdup() buffer. The backup also did not cover the ABI header and
+payload for controls loaded without initial data, and scontrol->size was
+not rolled back when copy_from_user() failed.
 
-The failed add also does not take ownership of the phandle reference
-passed as compare data, so the current rx or tx node must be released by
-the caller.
+Patch 1 backs up and restores the whole allocated control data
+(sizeof(*cdata) + scontrol->max_size), matching the IPC3 implementation,
+and recomputes scontrol->size from the restored ABI header and payload.
+It also updates scontrol->size only after the firmware accepted the
+update, so a successful restore replay cannot overwrite the restored
+length with the rejected one.
 
-Check the match pointer after each add, drop the node reference that was
-not transferred to the match entry, and return the allocation error.
+The backup is also leaked when a control is released while the backup is
+still present, so patch 2 frees it in both control release paths. The
+replay after a rejected update used the message built from the rejected
+data; patch 3 rebuilds that message from the restored data before
+replaying it, for both regular bytes controls and
+SOF_IPC4_BYTES_CONTROL_PARAM_ID controls, whose payload lives in a
+separate buffer that also has to be rebuilt. The replay path also
+revalidates the restored data, so it never sends a zero-length update and
+the message format matches the restored control.
 
-Fixes: 10f514bd172a ("ASoC: codecs: Add WCD939x Codec driver")
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
----
-AI assistance disclosure: I found the bug. Codex modified the code.
-I reviewed the change.
+Changes in v3:
+- Revalidate the restored data in the replay path: skip the replay when
+  the restored payload is empty and re-dispatch on the restored
+  data->type, so no zero-length update is sent and the message format
+  matches the restored control.
+- Drop the redundant SOF_IPC4_BYTES_CONTROL_PARAM_ID retry wrapper; the
+  retry now happens in the sof_ipc4_set_get_bytes_data() replay loop.
+- Rebase onto linux-next 20261119 (adcad7f4e633).
 
-Build-tested with ARCH=arm64 allmodconfig object builds.
-I did not test on hardware.
+Changes in v2:
+- Back up and restore the whole allocation instead of adding an
+  old_ipc_control_data_size field, so sof-audio.h is no longer touched
+  and the u32/size_t mismatch is gone.
+- Recompute scontrol->size from the restored ABI header and payload on
+  every restore, including the copy_from_user() failure path.
+- Move the replay fix into its own patch and rebuild the message from the
+  restored data, including the SOF_IPC4_BYTES_CONTROL_PARAM_ID path that
+  was previously left as a follow-up.
+- Free the backup in both sof_control_unload() and sof_widget_unload().
 
- sound/soc/codecs/wcd939x.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Link: https://lore.kernel.org/all/20261120070042.279508-1-yeweihua4@huawei.com/
+Link: https://lore.kernel.org/all/20261119121446.124833-1-yeweihua4@huawei.com/
 
-diff --git a/sound/soc/codecs/wcd939x.c b/sound/soc/codecs/wcd939x.c
-index 6461501993..27c5eb4074 100644
---- a/sound/soc/codecs/wcd939x.c
-+++ b/sound/soc/codecs/wcd939x.c
-@@ -3512,6 +3512,7 @@ static int wcd939x_add_slave_components(struct wcd939x_priv *wcd939x,
- 					struct component_match **matchptr)
- {
- 	struct device_node *np = dev->of_node;
-+	int ret;
- 
- 	wcd939x->rxnode = of_parse_phandle(np, "qcom,rx-device", 0);
- 	if (!wcd939x->rxnode) {
-@@ -3521,6 +3522,12 @@ static int wcd939x_add_slave_components(struct wcd939x_priv *wcd939x,
- 
- 	component_match_add_release(dev, matchptr, component_release_of,
- 				    component_compare_of, wcd939x->rxnode);
-+	if (IS_ERR(*matchptr)) {
-+		ret = PTR_ERR(*matchptr);
-+		of_node_put(wcd939x->rxnode);
-+		wcd939x->rxnode = NULL;
-+		return ret;
-+	}
- 
- 	wcd939x->txnode = of_parse_phandle(np, "qcom,tx-device", 0);
- 	if (!wcd939x->txnode) {
-@@ -3530,6 +3537,12 @@ static int wcd939x_add_slave_components(struct wcd939x_priv *wcd939x,
- 
- 	component_match_add_release(dev, matchptr, component_release_of,
- 				    component_compare_of, wcd939x->txnode);
-+	if (IS_ERR(*matchptr)) {
-+		ret = PTR_ERR(*matchptr);
-+		of_node_put(wcd939x->txnode);
-+		wcd939x->txnode = NULL;
-+		return ret;
-+	}
- 	return 0;
- }
- 
+Ye Weihua (3):
+  ASoC: SOF: ipc4-control: Fix out-of-bounds backup restore in bytes ext
+    put
+  ASoC: SOF: topology: Free bytes control backup on unload
+  ASoC: SOF: ipc4-control: Rebuild replay message after restoring data
+
+ sound/soc/sof/ipc4-control.c | 102 ++++++++++++++++++++++++++-----------
+ sound/soc/sof/topology.c     |   2 +
+ 2 files changed, 73 insertions(+), 31 deletions(-)
+
 -- 
-2.54.0 (Apple Git-157)
+2.34.1
 
