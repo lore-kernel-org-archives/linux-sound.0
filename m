@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126705;
-	b=N3ZV/9UXFDIwfdsa4GBwXAOm9z+Gg3SRahcAfIYuyJHWlzFiQ4k1RrA+sNMkpyWveHuL
-	 uKDW5e4r3T/eXjiNbpQhBotEpsd2KccpiLf4PuM5dDfSBEn9dq0a451NCNnhn7iNmbFj1
-	 8udij3XOuvAjqrHfnnkiwuOUllZ1ep5xhYB58zQCsgF3OEGFWjMWOBQSC2chyi3x+40QC
-	 m3UFsJgepiDnp5SGypeDfHt+4A+Ag9tTmzNJzmV4ycqU97myixX6IR3GZaMb5qNbAILQE
-	 JvE7qEdFsB8jCITsx+4pc67qwEpjPh4ZgroCPT6HBf7r5S+K1Ptlt9YrxEycPHFQI1A==
+	t=1796126710;
+	b=aRZEiTDGf9T+DjPNgLcsz7EfeLrMr8h1L7MlNR/Dm0Z6PyWoioc2m21imXcMKQ+Gh3y3
+	 YXXF+yNIuenswZipEFHB/Bxm1xqcIzbh+Pbdf1AY3XTn2er9w8OjxdGep0Mrz7xwfzfBq
+	 kEC+tW+UypKj4DJzc63KQw335gKq1MKTf93L+mfGoa8ncC1ZAVqSrVrQANvkHx3Fn/Xy4
+	 8f+VAVscwLDhppjxY/QyQO/y/Cdbxh8P45XvJtqVvs9SzZoMBURt8jbkNfiO4Qrkxa6pZ
+	 2DZ9gwUuDKoEuthJbbbLaiODswEOhnwmjR77MhUqYDY8k7CNYMqR6a3BN9U+HampjnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126710;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m88rlf2ASMgdYYaEIXUAF2EpAoCHeFONda+LCmL3Yro=;
-	b=f2SeItPRgHSRsG72VaKg53Czn0lVCTFYZ4MYN2lGnFyDlXibC8XNxC+qUZ0xwntXSmES
-	 swa82XqD2qdR94PLXcLF2dpmxn3iAs+gcDYxMyNzmKn1TCjojNgcFF3Blt0snhBZ40+Wt
-	 y+soy8Z+GOCHyOv+ssxqMGdyMeXY29jJwAi9QpquBn1c5+31cCkBoEZbgVtYEMKMdgHF9
-	 83GmeZSKypkrtB9ILv+9lcHk8s830YJBd8Pzq5OwTZNmvq6SPLxK3sw9wpNxO13VWhYju
-	 b6SVeR4/jrouu9R6360L0EpBuQS7v2vfUvvkLDKKAyeYZvIZhLHpmRO4fDAx3IPWYVw==
+	bh=YRPQb5LYVRalusMY7fnKGzEdo4YVrWtXH/TsHyGme4Y=;
+	b=olS2275MsiDl9H+C7i2MiHCvS09JRIRYqdZn84dehAK+R4m8dnSoaKyR3SwiJWBG8KAY
+	 0xU6kzRWSuNJn9g2JMBp3ZxPEZoNYSCxxLIzHvVT9BCZV7OPGoNDQK8/z5r0bCV7pV44x
+	 bAbwQQKXLfcMmLRC9+etqHzeE8dK/fPjy7Ab+H0+4wHtZk9pQ6HUTGNGtMTlNtFtgdASI
+	 MsDqvPlWWa1Btp/uMdOtmRdKGtcBn8IaK2RUzeHhUG4S2Xx6MPSZrcyugATXaDb3LgX9L
+	 3N00DQvgZwvikhbJ1C1r4na+ecxd4U0tQ8cY4QfCB6rjvp1dLeZVVvIuJwq9wfJVMwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxpVBPSH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKzZoaKv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791AC606A31A;
-	Tue,  1 Dec 2026 12:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC5E606A327
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 12:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxpVBPSH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5461F00893;
-	Tue,  1 Dec 2026 12:05:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKzZoaKv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D22E1F00893;
+	Tue,  1 Dec 2026 12:05:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126704;
-	bh=m88rlf2ASMgdYYaEIXUAF2EpAoCHeFONda+LCmL3Yro=;
+	s=k20260515; t=1796126710;
+	bh=YRPQb5LYVRalusMY7fnKGzEdo4YVrWtXH/TsHyGme4Y=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=VxpVBPSH3Gk4riYGv9PWESNuvHbl0+sEJ2XxRxuNHNHPBasbGsEmX9qMruzj0xn15
-	 rlcmaFZdZu5MV6WB0tdgVlo4LrVztpPMRkJwqIixNBnZkaodi9fkAN02/EN6wK3f7P
-	 egn9zG9HMTPy4l36223H1IZOoEEwoLvBcOEtKbFjV0t3ewswKVbgDa93TZvw8XnHW5
-	 GIlkapC8eKDscoWpMmVuMV97mJ57mghn+0Rg5MpOxtqDjH1OM8gc07DaOfw06EriyI
-	 K/VirLCegCgRuMVbBQMKncnVPcQh8ntHv4zweeagpMUodcwBZ8zr8BCFzeBpXNo1b8
-	 cto/DIdXThd/Q==
+	b=lKzZoaKvXYhkLU6VcnXDXOEO84v9Zo5DjajGb6vo4elofyhd/PGsWBvRnS6PoQZ8N
+	 bZxVxxZh4KkciHL84Npk6QLV/u2pxyPLWn2KM9zQv9PaOhj7Oxay3ysZzGCkfn5LAg
+	 Ro3CSRBKv9TRtHZdds4cvNPKyTsGjMvQQ/B7iZZLwag2AqkkZO+WZh1VKowM0CeprL
+	 0sau2oepcCHd43a0YvCjkbXW/T7i1Bysk81KaD7+nK2gJ5KwfUytpzqj4XtCd4SBlJ
+	 a/ODtsigVFJDSclumZQBbXnJjC2QKfJK15z+YjpcziJuRvBAd011t0HAhGaf1h+5Kv
+	 Qtq0MysNTzNkw==
 From: Mark Brown <broonie@kernel.org>
 To: Cezary Rojewski <cezary.rojewski@intel.com>, 
  Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
@@ -48,15 +48,15 @@ To: Cezary Rojewski <cezary.rojewski@intel.com>,
  Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
  Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, 
+ Michael Sit Wei Hong <michael.wei.hong.sit@intel.com>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261129-s2p-c01-v1-1-12c1ed41896f@mbzuai.ac.ae>
-References: <20261129-s2p-c01-v1-1-12c1ed41896f@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: Intel: atom: Fix double unlock in
- sst_register_dsp()
-Message-Id: <179605227837.253439.6063532996704480959.b4-ty@b4>
-Date: Mon, 30 Nov 2026 15:24:38 +0000
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261129-s2p-v01-v1-1-a9ca22014892@mbzuai.ac.ae>
+References: <20261129-s2p-v01-v1-1-a9ca22014892@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: Intel: KMB: Unregister the dmaengine PCM on
+ unbind
+Message-Id: <179605533760.253439.9528432655706917696.b4-ty@b4>
+Date: Mon, 30 Nov 2026 16:15:37 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,17 +69,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Xz+Vs8ajKkiHR/DinjdT/2kAGwifeAG91uQ0DbNYbVo=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGsOt+2iPVNYAXpZUtW4Ro87/I1U4gIlmjYIx3US5NQ6bkY3Q
- Ih1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmsOt+0ACgkQL+9zsLPQOIkGmwD/VJyq
- jP1Byk3GrXDhMV4tM0MhMT62BecjNc03NM6sUJEA/1syQWCyHcukHDMmHesbJ1RMoM/wpcijGTB
- LAP+HMr0N
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1134; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ca78q/W0v+V/5o9Q5h5Vh093WUuY8YwE6Jj/tCKHlZY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5tn9yqtL5dYBfxvnrgfLJIQtTGjnr/+3Q6Kju6vtXG
+ /v0xnStjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzk3yyG/8kc+uVRW5S0ej96
+ FMW6H9D4wbG+ovnW2YyL+/XOPpadOI3hf7mp7FSztuX5gU3L//2YufXi2psyYZvTDQWPtRknmtx
+ YwwcA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 29 Nov 2026 11:27:30 +0400, Arina Kharlamova wrote:
-> ASoC: Intel: atom: Fix double unlock in sst_register_dsp()
+On Sun, 29 Nov 2026 11:29:05 +0400, Arina Kharlamova wrote:
+> ASoC: Intel: KMB: Unregister the dmaengine PCM on unbind
 
 Applied to
 
@@ -87,8 +87,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: Intel: atom: Fix double unlock in sst_register_dsp()
-      https://git.kernel.org/broonie/sound/c/507609718a06
+[1/1] ASoC: Intel: KMB: Unregister the dmaengine PCM on unbind
+      https://git.kernel.org/broonie/sound/c/9711cbb13f92
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
