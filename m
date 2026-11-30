@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026726;
-	b=0UA7eGqyDM+YWJbIBlHEAZKpAhsF9mxRMnX9NHvQbCnbczdRAZmjintiYPnKPks1mpRJ
-	 qfMg36nREQLM9UTy035/bP45naOk3iPgYl/E2hSyIjzSzp5XKjfKdrJo8BXwAuv7UDTFd
-	 tqD3KlNF8J38m8STIJ0cF8KKjnnbS0Ot6tRVurNHxJSqriEOacjbfQqHuXpJTUhKSegib
-	 APg5j1EZQ/tkpzoZmt1w3v7g8Dky4gijEMwVYA8JsDLH8WKqblCmK6Q1NtQw3gFShsC/X
-	 spgSkIv1cKh/cLgcblK2fTflPxtpjSpBsEond9Omd4bfzMKxxvaC2FbwHqd/mUm3pbw==
+	t=1796027604;
+	b=mtT786hjjOpS7cKZkNCUEaLtGbgnBTe50sev6sBaMZJRBW3XQLd2AOccES06h6stHQwe
+	 +CUR/yYDXuxgy+jyBSNvkhCqAOdZe1e7ItO48lgKSoXgoyNKM1iwgM9mUBOImLQnBK3+8
+	 Bzb3tY8VhHQb3Lksg+YF5yTyljbO0ixguHdhgtf35tZfG6Z1RGHp1H+sds6GQmfGbJwJA
+	 M2XmWquKenQ/v12Jle3mwkEV8Ec4QUMzbIaMFoCIndxuR/Ux8RMJpxaLh42wtFFmKBrwR
+	 lBqFPSRh69Mb6yWvjkyXg6Kyy+eEJpy7zUJnr93nUPeVlEbQi3odWKhVPaMn/Px/hJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026726;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HxEFtoUKyqPlpvbEQh8jzoAdALRj0j2CFg621nrgoi0=;
-	b=3laBAKZ60ZtqD7cifwTO5xIRfib7omQRCk1Ja04uSUWkbrfG93+VpBku3rTJiMX9sX5Y
-	 jges0qSS/uNHI3DVhHzpCI+CoTGYfsNatzmx9mui9bcC5PP/tbrB5Niy9VEfga79xp/wN
-	 rV9sgaMu0Ro9tIXlYqCQroRt3nSCexfZUTgP0N3ksvsCUdXBgN9yyYlwhD4EsD8qA2K8w
-	 QsjR7ZetkKrwKE+jYCnDCaINvAyr+Pr011ofAP377hF6QV5uOKIOhxmO4R1SsW/Uhi7gK
-	 9lRwsm8/WbdesQBIAhhQjwyVnco4cn9+jK84vt5jQ2VkuyFtcNSKV5WjjfhJJFkoTiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027604;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=UQRmY+bqHYx5k8wj/XJgE6PbRRor6UQT8vTzHmPNNTY=;
+	b=LEf36PY0tGBaMllPb1sgbpvLdrokVsGgmGeMVa9BPzEslaGBTHwJGylslKIJrjwj8F1D
+	 deiMw046BRt4B5LUVWaFdoeG51diqmDQyhlAkURqmEwR36viKGFvknOZWndbWdgWncgwP
+	 IT71uij+SvZN0J+dICMvDEW84RD5FOqHcoPfJCWxf4l2G1zSA04d+FRunosu5Ma3Uhbo4
+	 zQm0ML30Z9hs+wRWzILs2Ow1XlXR4gBzst4zec3sc8CErw75coLVJ3VbsFZj7pG8sGxuQ
+	 jdR5lGcREzQRrMBOzZshjGHDUNAwQb9Jqieu5FxkzBMebcpqui/2cQvnErhqPzaFDTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8WN3Vrh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FqLAgdbn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="X/CNnpEg";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA3F606A31C
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:18:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720E4606A68D
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720E4606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8WN3Vrh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6981F000C1;
-	Mon, 30 Nov 2026 08:18:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026725;
-	bh=HxEFtoUKyqPlpvbEQh8jzoAdALRj0j2CFg621nrgoi0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a8WN3VrhuarsJoHv9ZRGWXoc3AQXc/R92fF+GQNSDflj4sP/a6L75Jf+/fgv4h3dz
-	 pLlcMHH8WuuCFBhiOq6J9BXLD+vb5NytRsASW1k3+8qtqAQfghp428UudeOtk4WoVz
-	 vKW2sv+cUt0aduKUhlabL93L4MLq2WP6tswYGmtQMSA70nipyjr9IYLbAqNbN6l2YS
-	 YwVGZqf3SjiEFNIBnky4iplY8OoIpIqqQA3yhnFgcRrDnUuJ1Z4k0aqlcEKMphZn3h
-	 fmA8AN+6mKjcUTCEOE1rSLtVc4HVkoCDedsJNMlz2opuEXyCje+WjsK/uEQhe3zVtQ
-	 ND7iVJmchIAIA==
-Message-ID: <sashiko-outbox-240682@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] ASoC: qcom: q6apm: Wait for SPF to be ready
- before registering
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261130075333.43354-2-shengchao.guo@oss.qualcomm.com>
-References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
- <20261130075333.43354-2-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 08:18:44 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FqLAgdbn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X/CNnpEg
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GhbW787200
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:33:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	UQRmY+bqHYx5k8wj/XJgE6PbRRor6UQT8vTzHmPNNTY=; b=FqLAgdbna0QOnsbk
+	ZJpw2L3K53AsMQCH9OttZvTF4kKL2fG+vKRQf6txqWbmfzdTnYaWlQYnpocdHj9L
+	/b1TQAujwQcEkysBm8TrkMeBEz1/cKXDDKJJvlP6GfgnfpgtNrvMhrvjPfU6NCxt
+	gDc9vwTKd5RArtM2RjsPHatfdmidMELVQ3gdC13A6I2HBTkok75obpNU5mxNkyzp
+	bHJKVi1q/PGKiaVWzHO7SAw3G93NwGUv+C47CMAiKd6MttJEX4+xKrMPUYiY928t
+	fQ29zzX78vR08zDpVia+KHo9tcUpo98IEpWHEIwEgC26od6RVaGpAySU3Uy0bNIM
+	sZqvoQ==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89d8bk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:33:15 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92137a5944fso13231866d6.3
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 00:33:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796027595; x=1796632395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UQRmY+bqHYx5k8wj/XJgE6PbRRor6UQT8vTzHmPNNTY=;
+        b=X/CNnpEghhbEOziBRebSTnuzI70YBz1Pp2t8bVhvQdtyKs1SHOFL47MTaqLrXzyTeO
+         Hkh1ogfeUiPI2JBKTrPLMW6TwLMeJk295n4BKekCqEaqrLckjMY1cSjeoAb0zxV4pylh
+         HnZ4W0kzzKENG8E7bQ/uvnpG8sqXn+qUo1v5YL4vU9r4vzm2fSD0yf6dH61m95H5voil
+         xmhoZQLuEfEAvxGr0Rah7EgBdwI5pGBfFqaGeh9FXWr3m+JG9ZLytIZS5zDotvP0qNZ4
+         2YOTyVDSuL/IYEHVZi6LOAD3k40C/GpsB1xILe/uaidyzWfPh+WpKTTPZV6nW2/4orUT
+         xOdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027595; x=1796632395;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UQRmY+bqHYx5k8wj/XJgE6PbRRor6UQT8vTzHmPNNTY=;
+        b=fC8NwDGa1z41IN8IchrMkdiV+ymJERkUYiwKI8l8saLXNCQQIN6q8Q7rxRiKvW+oSL
+         IThDdzqXYhrm+7UP5b9nm4fp1ArkUM6xXINyHc6vuoc6IPm8o4Efcw4aVq9BH0JAVHyG
+         Vc1yoI1/VgUK1Wv4fzXUjEAUYzT918LGw7kivAgHepadhwZvHrOxIlSrcwWOCyFu5eX/
+         GfSvyDcURGA2AWY4MDbBZyoNyz9IXS/ENCmztsQRpX/euYfhQMYWLoE8XQQsPK2iayrg
+         ofa/+/w/mI1k7vL8sbPx+1KwnpFtUQfdrW7NYDWucCeFHIkEaE1HGbEKHEMY/KOPxD4+
+         X2jg==
+X-Gm-Message-State: APuU4Z+edH/C0Bp8sN6fLQqwJ+4nJCR+l44ZJvX5N0puYSV29ah5EBDp
+	ssMG0veJ5U0xuPjlHluKPCw/plgdea/KrJ5fVEptGILHtyqJnyxLJ3uo9WWMcgtrY1xXV4U7o3i
+	nfzjECMkJaJlAl6mN0xZK1wt4wnrcFl3ZVpWjzQ0i9XZ+HBKo3/jBBSirei3MP+lP+Q==
+X-Gm-Gg: AZFdTZeOzgXbQK7yyGjRcAtp7TwwBclsRd2y8nHBsQP2lAezv4HmaRZgrJizmHWH9c6
+	VrhjNS4GD+haky9MUu/dyX/hbJG5OGi6AIw6dnYB9lvvuxdRxaz3LzRRgz0hf52PjsTwXGjmfPd
+	QSQydUJUoJ8GaI/jRQzGXcnr9/Qp9h/FTnO1Z9ifFCM7sM6HgaQgOzHZD7Xqg3z84hU5ayqseOo
+	xm2R/bfhPHBWpWx9hnCWo+V6+LGH5iqigLJcHA1dbZ5CLMAAoY7Dv5Dpvr7MtIyI2aR64aFIqPs
+	ywDKj+tg1031dMpaS/b4wTCT6l8sWg86fvH0HYkVZrZdYejBKb4TptNkTKr9K3Px+rrppSc9IMw
+	koEy1C4SeYGTFJS6SfCovtEgxozJWQVlzZuL1OvewUVc7sEe18LBJ9k3X+KuKzSfxZ+fDJOQ=
+X-Received: by 2002:a05:6214:459d:b0:921:342f:a951 with SMTP id 6a1803df08f44-921347740d7mr716116116d6.0.1796027594722;
+        Mon, 30 Nov 2026 00:33:14 -0800 (PST)
+X-Received: by 2002:a05:6214:459d:b0:921:342f:a951 with SMTP id 6a1803df08f44-921347740d7mr716115596d6.0.1796027594258;
+        Mon, 30 Nov 2026 00:33:14 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba854bed08sm12120015a12.30.2026.11.30.00.33.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:33:12 -0800 (PST)
+Message-ID: <d9f1e9e5-b486-4649-95ac-0da198668690@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 09:33:10 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,209 +112,62 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] soundwire: qcom: use the current PM macros
+To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
+        Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130-qcom-swr-system-sleep-v2-0-4f65a868813d@oss.qualcomm.com>
+ <20261130-qcom-swr-system-sleep-v2-1-4f65a868813d@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-qcom-swr-system-sleep-v2-1-4f65a868813d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: nrJEf2u3MPJXKylDLH7WtH9YtoigTgzR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX/JRff3vFE1o6
+ 0liJK1vw1gizbzXzZ+I2ury2VzQENKq+/18a0sADS5YQYV8D/1yhmlmo0TjYWIjB/j9E/OHGJOZ
+ NE1jKW/TEV43Puyjz7TbrnaNE7NkNs0=
+X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d34cb cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=FggZkaV7ZeVa9cP3ey0A:9 a=QEXdDO2ut3YA:10
+ a=1HOtulTD9v-eNWfpl4qZ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX8/wBOeUf23YY
+ 4rGlvLv8YZx1DWkYxBs6+cKbNwXbYKqG4MEfqF9kMh4C+Fn1VUR2bu/UlLPsg01//93CBz1fM4Q
+ ZczLkBIkJDndO/daS9r7iMSZ+Ib0xR4R21uOPAvjxbJRIboPxXy93mCJ8wlNKQNAezN9YSGSxtK
+ dIE2/wn4K2maCmtnvIH/wTj6/R8NC2YBhE3NgcEW0quXlL6+d7T3G/HyLWckg3Rc8kj12El3Z4y
+ WfpZXqp94t1d5ESFXtuSsN1Qwfytw3AB6hZVgjokveRN+WhUvhxhwmruHK9SuQZUHMjamJINDOh
+ Ll75Djca0LYYYkquuEetnsnoMLSHSEm+bOutL6bAkChNnYUtZoDHuHyQOyUKm0Tc9vAQ4ojf2ut
+ e1CJrhlBRz0J3OLXPPEcr8enxh0+RXqyV1dCMMApITcflNuPt4IFd7NovAn+FzrRlLo3wRMwsyp
+ fOim84EkFV1xDLD9Qpg==
+X-Proofpoint-GUID: nrJEf2u3MPJXKylDLH7WtH9YtoigTgzR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300033
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: qcom: q6apm: unsynchronized state polling in
-  q6apm_wait_spf_ready()
-- [Medium] ASoC: qcom: q6apm: g_apm published before
-  q6apm_wait_spf_ready() in apm_probe()
-- [Low] ASoC: qcom: q6apm: missing Fixes trailer for apm_probe()
-  readiness fix
---
+On 11/30/26 8:10 AM, Gopi Chandra Sekhar Reddy Kanala wrote:
+> Switch from SET_RUNTIME_PM_OPS() to RUNTIME_PM_OPS() and pm_ptr(). The
+> runtime PM callbacks are then always referenced, so they no longer need
+> __maybe_unused, and the compiler still drops them when CONFIG_PM is
+> disabled.
+> 
+> No functional change.
+> 
+> Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+> ---
 
-commit 783d7c63c014afaa7ef3abe8394a7317a124239c
-Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> ASoC: qcom: q6apm: Wait for SPF to be ready before registering
->
-> apm_probe() sends APM_CMD_GET_SPF_STATE once and ignores the result.
-> At cold boot this is harmless: module loading and PDR lookup delay the
-> probe by tens of milliseconds after the DSP is up, so SPF is listening
-> by the time the command is sent.
->
-> After an ADSP restart, everything is already loaded and PDR reports the
-> audio PD up at once. The GPR service is added about 0.5 ms after the
-> remoteproc reports the DSP up, and SPF drops a command sent that early
-> without replying:
->
->   remoteproc remoteproc0: remote processor adsp is now up
->   qcom,apr ...: Adding APR/GPR dev: gprsvc:service:2:1
->   qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
->
-> Once the q6apm component is registered, a sound card whose other
-> components are still bound can bind right away, inside apm_probe(), and
-> issue APM_CMD_SHARED_MEM_MAP_REGIONS before SPF can handle it. The map
-> times out and the card fails to come up:
->
->   qcom-apm gprsvc:service:2:1: CMD timeout for [100100c] opcode
->
-> Poll GET_SPF_STATE before registering the component. Simply retrying
-> q6apm_get_apm_state() is not enough: it goes through
-> audioreach_send_cmd_sync(), whose 5 second timeout makes every dropped
-> command stall the probe, and the card with it, for 5 seconds. Instead,
-> send the command directly and wait only 100 ms for the reply, for up to
-> 5 seconds in total, which is the worst case of the single command sent
-> before. A timed out try is retried at once, while a "not ready" reply
-> or a send failure backs off for 100 ms first. On Nord, SPF answers
-> within 100-200 ms of the restart. If it still does not answer, warn and
-> carry on as before rather than failing the probe.
->
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-
-[Severity: Low]
-This fixes apm_probe() registering the component before SPF is ready.
-Should it include a Fixes: tag?
-
-  Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 4cb597d737b16..e7ba6bc931421 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-[ ... ]
-> @@ -154,6 +156,47 @@ static int q6apm_get_apm_state(struct q6apm *apm)
->  	return apm->state;
->  }
-> =20
-> +/*
-> + * Right after the DSP boots, the SPF drops commands without replying. P=
-oll
-> + * GET_SPF_STATE with a short timeout per try instead of the 5 s one of
-> + * q6apm_send_cmd_sync(), so a dropped command does not stall the probe.
-> + */
-> +static bool q6apm_wait_spf_ready(struct q6apm *apm)
-> +{
-> +	unsigned long timeout =3D jiffies + msecs_to_jiffies(Q6APM_SPF_READY_MS=
-);
-> +	gpr_device_t *gdev =3D apm->gdev;
-> +
-> +	do {
-> +		struct gpr_pkt *pkt __free(kfree) =3D
-> +			audioreach_alloc_apm_cmd_pkt(0, APM_CMD_GET_SPF_STATE, 0);
-> +		long rc;
-> +
-> +		if (IS_ERR(pkt))
-> +			return false;
-> +
-> +		pkt->hdr.dest_domain =3D audioreach_gpr_dest_domain(gdev);
-> +
-> +		mutex_lock(&apm->lock);
-> +		apm->result.opcode =3D 0;
-> +		apm->state =3D 0;
-> +		rc =3D gpr_send_pkt(gdev, pkt);
-> +		if (rc >=3D 0)
-> +			rc =3D wait_event_timeout(apm->wait,
-> +					apm->result.opcode =3D=3D APM_CMD_RSP_GET_SPF_STATE,
-> +					msecs_to_jiffies(Q6APM_SPF_POLL_MS));
-> +		mutex_unlock(&apm->lock);
-> +
-> +		if (apm->state)
-> +			return true;
-
-[Severity: Medium]
-Can q6apm_wait_spf_ready() race with apm_callback() on apm->result.opcode
-and apm->state?
-
-apm_callback() does not take apm->lock and writes apm->result.opcode before
-apm->state without a memory barrier:
-
-sound/soc/qcom/qdsp6/q6apm.c:apm_callback() {
-    ...
-	case APM_CMD_RSP_GET_SPF_STATE:
-		apm->result.opcode =3D hdr->opcode;
-		apm->result.status =3D 0;
-		/* First word of result it state */
-		apm->state =3D result->opcode;
-		wake_up(&apm->wait);
-		break;
-    ...
-}
-
-When a 100 ms poll times out just as a late reply arrives on apr->rxwq,
-the next iteration can overwrite the reply or observe the stores out of
-order:
-
-CPU0 (apm_probe)                  CPU1 (apr_rxwq)
-q6apm_wait_spf_ready()
-  wait_event_timeout() -> 0
-  ...
-  /* next iteration */
-  mutex_lock(&apm->lock)
-  apm->result.opcode =3D 0;
-                                  apm_callback()
-                                    apm->result.opcode =3D
-                                      APM_CMD_RSP_GET_SPF_STATE;
-                                    apm->state =3D 1;
-  apm->state =3D 0;
-  gpr_send_pkt(gdev, pkt)
-  wait_event_timeout() -> > 0
-  mutex_unlock(&apm->lock)
-  if (apm->state)                 <-- sees 0, treats ready SPF as not ready
-
-Even within a single iteration, wait_event_timeout() can observe
-apm->result.opcode =3D=3D APM_CMD_RSP_GET_SPF_STATE in its condition check
-before apm->state =3D result->opcode is visible, causing if (apm->state) to
-read 0 and sleep for another 100 ms (or fail on the last iteration), while
-leaving the newly sent APM_CMD_GET_SPF_STATE command in flight.
-
-> +
-> +		/* A timeout has already waited, anything else backs off */
-> +		if (rc)
-> +			msleep(Q6APM_SPF_POLL_MS);
-> +	} while (time_before(jiffies, timeout));
-> +
-> +	return false;
-> +}
-> +
->  bool q6apm_is_adsp_ready(void)
->  {
->  	if (g_apm)
-> @@ -906,7 +949,12 @@ static int apm_probe(gpr_device_t *gdev)
->  	dev_set_drvdata(dev, apm);
->  	g_apm =3D apm;
-> =20
-> -	q6apm_get_apm_state(apm);
-> +	/*
-> +	 * Once the component is registered a card can bind and send commands
-> +	 * at once, so wait for the SPF first.
-> +	 */
-> +	if (!q6apm_wait_spf_ready(apm))
-> +		dev_warn(dev, "SPF not ready\n");
-
-[Severity: Medium]
-Does assigning g_apm before q6apm_wait_spf_ready() allow a concurrent
-q6apm_is_adsp_ready() call to stall q6apm_wait_spf_ready() for 5 seconds?
-
-prm_probe() calls q6apm_is_adsp_ready() -> q6apm_get_apm_state() ->
-audioreach_send_cmd_sync(), which takes apm->lock and waits 5 seconds for a
-reply.  Because g_apm is already set before q6apm_wait_spf_ready() runs, a
-concurrent prm_probe() can grab apm->lock as soon as the first 100 ms poll
-releases it:
-
-CPU0 (apm_probe)                  CPU1 (prm_probe)
-g_apm =3D apm;
-q6apm_wait_spf_ready()
-  mutex_lock(&apm->lock)
-  gpr_send_pkt() /* dropped */
-  wait_event_timeout(..., 100 ms)
-  mutex_unlock(&apm->lock)
-                                  q6apm_is_adsp_ready()
-                                    q6apm_get_apm_state(g_apm)
-                                      audioreach_send_cmd_sync()
-                                        mutex_lock(&apm->lock)
-                                        gpr_send_pkt() /* dropped */
-                                        wait_event_timeout(..., 5 * HZ)
-  /* next iteration */
-  mutex_lock(&apm->lock)          <-- blocked for 5 s, timeout expires
-
-When CPU1 finally releases apm->lock, time_before(jiffies, timeout) is
-false and q6apm_wait_spf_ready() fails with "SPF not ready".  In addition,
-both q6apm_get_apm_state() and q6apm_wait_spf_ready() read apm->state
-outside apm->lock while q6apm_wait_spf_ready() resets apm->state =3D 0 under
-apm->lock.  Setting g_apm after q6apm_wait_spf_ready() returns would keep
-q6apm_is_adsp_ready() returning false until polling finishes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130075333.4335=
-4-1-shengchao.guo@oss.qualcomm.com?part=3D1
+Konrad
