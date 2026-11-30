@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025364;
-	b=31NVowIojRXMV5WZyKuU306NHp3KmjlvwDNIsunKbkjJlI5CsPoxsCjN6uJS30gK+WE4
-	 /LtujuRM2ANUhaUeoAbsjkVH+K2SnHkFPdxs/Gu+HCjdTcqHx8y5RK5HzYoctBoD8Q2kV
-	 BJ0882wcTh+AKQMvAJ4lcXKOh0rQ0+z1g3O1Pl1xhn+bn//bVedwtNvL/cEq+T4QiUE2e
-	 FfUr0tM+p/aiWdbbI2HGGXLMB7hE1AwIzgHke213PK1TUTDZURjOOmOgPdmyui2Duhl1M
-	 X3UCkjFqLljUsDB9HHgRRlzQ+b4dDNcYmuR1045A90ufP6EtP9Jmyi3k/yK4qUeq5tg==
+	t=1796025659;
+	b=ni11S62RhTSUn5LjEPnjvqOMaq5bM06SxXE59ct7VSd71OlzdwhFfKmCYhLvwiC9nE3+
+	 zqeMt3eKf+o6dKwpKLq9SoRsGjZiQV/hJc6dB9B5lGY5hyF2lxgjE8hwDwB96FxP1TrhY
+	 N9UbKHgEO9Oa8gATbMCMf5ORICvxD4ge5WYhN/hYTyzVikQZcps1W/x+0m5ikXpC8a3sS
+	 EKmKxz9K5+qwl10rZe4BTB1vGPNhwz/bQhZrIkZDonZtpzgsn59+2B4YhsqGBspWxvMnI
+	 RnP9uG27CY3Swef3Zrz9sTYGPctCURiyvftoqI0AfH9Iuv070xqiilVvCrFzj40kMfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Js08TZ5pe4HlqH8kQtlAdhViHBBatQ3Oe8AH2vHcl0M=;
-	b=NJrwL7vNjKhaiBGY3KvMFbBKjoUPaKOFFZTRdNsXvoRwNr449tsfF1ipG11VmEQWQnTv
-	 8+OssRuYQjNyJRuJwbv6HqjvLsdg8vzkjaPL/Qw2/9NX/ldLgUuGvHmZN7Xnq05PyM0XY
-	 fGBX72HtyV6I+Fm7ecUuAyRqNw3QmFu2rpVKF7Jo6qhEm+7bgrU8JoQ/yv7wu0ylBW7dT
-	 XL64oKa24QcxH49NmFBC96kmxLBe+X/JXmoq7MDVR9OBeb0l2qt+EZ/dLdyu76rBjxI4K
-	 3uEioTA2Fwuc285mMukXf1WQ4QJQnpt4E3K0J3b94gT5jgKEaLAYb1giEuH27Skft4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025659;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zyHvk2cV1G/pdf1oWKk4776JzaWippTZJ1bbLTeJONU=;
+	b=m1ttU1H1j2Rt9FUPPLrE5cjlNcaGIBKcAxkddRMbL0WRrbX7MlPuKN9MvqXIQZuZLDuo
+	 N0tXd3xevmuSyLPweuu7IrKcO9Gp3XRwYUaLWFqXhsW/ifas+RQZbwWn+avVSeMmq3V7/
+	 WFiWlI61XwX9CpojySMoUwQih/czFGThdmwz31TstUYGKI0veVwZ1ZJAz58Uj0NLJ7laA
+	 nwRFq2zOlS70neAlpS6ixTXvC4DSuj0LjfES/wxS0jw9w+JqlbB6hj+uDZ6Ti45cWvKOl
+	 VZRAgtddfS2bWrVeh32zdRwVdsYFcy031D/MlBXlBNUMAf4lhFHClqUcxNBYiB/GKOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnpRaq8x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3EF606A31C
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:56:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnpRaq8x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 738021F0089A;
-	Mon, 30 Nov 2026 07:56:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025364;
-	bh=Js08TZ5pe4HlqH8kQtlAdhViHBBatQ3Oe8AH2vHcl0M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WnpRaq8xlv4upTqvEhns1n/O3oBHQ/fYgVZcwjGmhS66ORA4e/EwdjfEZP3l5bQyp
-	 WoGyZoq9/L6Ooy2lPAYExyaln29X0MENifd8U4L61VSlLnMZPYl6p+6dOtYgrp+KXc
-	 GCf/uHiEisoZRSlw1HuqgFFZQRMst/2vnVLCNK6jmG8KcnIzqIsIvp0bCg9lQEeii7
-	 HjNaeHdIF+BcP0SRXC4RRAif2vGzDtSKmnjzHeYKew6Bg2rPe5Pzo7hhKZUQy2YG+8
-	 rA1StBPUc3It+EEzovoHJPj18HD1Ao8lMbK9E/tR4gRIGNxDBgH0xRgmQBU1+eGwpq
-	 y6AgHesJ7aL6Q==
-Message-ID: <sashiko-outbox-240629@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT
- type
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hao Ge" <hao.ge@linux.dev>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261130074144.120573-1-hao.ge@linux.dev>
-References: <20261130074144.120573-1-hao.ge@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:56:03 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595FB606A31C
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595FB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2a1e107eec9411f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:36a9eb1c-de50-492b-ab7a-c79edff81469,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:2adefda65ae9e4eb36f76a32dc156f8b,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2a1e107eec9411f19a56ed5b684f684d-20261130
+X-User: lijun01@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <lijun01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 577319586; Mon, 30 Nov 2026 16:00:53 +0800
+From: Li Jun <lijun01@kylinos.cn>
+To: lijun01@kylinos.cn,
+	zhoubinbin@loongson.cn,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v2] ASoC: loongson: Check sysclk in hw_params
+Date: Mon, 30 Nov 2026 16:00:38 +0800
+Message-Id: <20261130080038.789541-1-lijun01@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,65 +70,39 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: pcm: Fixes trailer cites 4eeaaeaea1ce instead of
-  3179f6200188
---
+loongson_i2s_hw_params() uses i2s->sysclk as a divisor when computing
+the bclk and mclk ratios, so a zero sysclk would cause a division by
+zero.
+Return -EINVAL before the revision switch when sysclk is zero.
 
-commit 22b28b123f8965cc05b0606befd025969a4f6aef
-Author: Hao Ge <hao.ge@linux.dev>
+Fixes: d84881e06836 ("ASoC: Add support for Loongson I2S controller")
+Signed-off-by: Li Jun <lijun01@kylinos.cn>
+---
+changelogs:
+--add Fixes message.
+---
+ sound/soc/loongson/loongson_i2s.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> ALSA: pcm: derive the audio timestamp for the DEFAULT type
->
-> snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-> audio_tstamp_config.type_requested is not DEFAULT, while
-> update_audio_tstamp() derives the timestamp from the buffer position
-> only when audio_tstamp_report.actual_type is DEFAULT. The two
-> conditions do not line up for a stream that requests the DEFAULT
-> type. The callback is never called for such a stream, so actual_type
-> stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-> kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-> local audio_tstamp that was never written. This path never reaches a
-> driver, so it cannot be fixed driver-side.
->
->   BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
->    update_audio_tstamp+0x728/0x880 [snd_pcm]
->    snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
->    snd_pcm_delay+0x258/0x890 [snd_pcm]
->    snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
->    snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
->    __se_sys_ioctl+0x1be/0x340
->    do_syscall_64+0x138/0x4b0
->    entry_SYSCALL_64_after_hwframe+0x76/0x7e
->   Local variable audio_tstamp created at:
->    snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
->
-> The reports come from a PipeWire stream querying
-> SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-> period elapsed interrupt.
->
-> Also take the requested type into account in
-> update_audio_tstamp(), and derive the timestamp from the buffer
-> position when the caller asked for DEFAULT, which is what the type
-> means.
->
-> Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+diff --git a/sound/soc/loongson/loongson_i2s.c b/sound/soc/loongson/loongson_i2s.c
+index 438bbae0888f..76741ec139fe 100644
+--- a/sound/soc/loongson/loongson_i2s.c
++++ b/sound/soc/loongson/loongson_i2s.c
+@@ -73,6 +73,11 @@ static int loongson_i2s_hw_params(struct snd_pcm_substream *substream,
+ 	u32 mask;
+ 	u32 val = 0;
+ 
++	if (!sysclk) {
++		dev_err(i2s->dev, "invalid sysclk\n");
++		return -EINVAL;
++	}
++
+ 	switch (i2s->rev_id) {
+ 	case 0:
+ 		bclk_ratio = DIV_ROUND_CLOSEST(clk_rate,
+-- 
+2.25.1
 
-[Severity: Low]
-Should the Fixes tag reference 3179f6200188 ("ALSA: core: add
-.get_time_info") instead of 4eeaaeaea1ce ("ALSA: core: add hooks for
-audio timestamps")?
-
-Commit 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps") only
-added the legacy .wall_clock hook.  Commit 3179f6200188 ("ALSA: core: add
-.get_time_info") introduced update_audio_tstamp(), the type_requested !=3D
-SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT guard around ->get_time_info(), and
-the mismatched actual_type =3D=3D SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130074144.1205=
-73-1-hao.ge@linux.dev?part=3D1
