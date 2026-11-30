@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069892;
-	b=Idfa1OVRnypV1y3LThAuUTc94GT+2STu9PAV31fUJLHDcWihhjHqggJgvtORAKlWLYaC
-	 wp5OU27pOKYgTCKB+P+M7g0bKPMr5FHk8DiaTcQWLJt8WNOk5KJPEdST+RbexnBHQG4So
-	 T5/LuhdU4q35uK3dj08DmUmd0shGg/MTM0x04CbqHY29GEIkVlz09IehRSwvYJIZ4XZMq
-	 Zr3xDJRG9VxlujAZLfmwT5ZZr7SiIFTNlqO591580q5X+wsoYuKHwOhNdB+Jj0sQ/7l0X
-	 Pu7nb75QteWu6p2IMC9wb91kGT7ycHAUNimBf+cZYLA1aotQ8qtrcwPT62CEFj6O4YA==
+	t=1796069898;
+	b=2HoOjGZvfmH6h5auun2Bcaape9Q52AAGXma0pB6bDbCQvR2LceeYONyqXu9cBHGmn9Xq
+	 Ti6sCPTaZz+ctlFE6l8y3U0DBMFgJjWO0zsl7fmWXvZqwQ2TvL19jjBTGZ8Xwrq9uujmG
+	 GdP15WLqTTfmXE9xn1seq5l+C0pwCiQ4G9aDLODVSMf3rWd9m9O4MBJ29b0rv0Kkpqzft
+	 EsRUntcec2mBvy8ykHGRwy5QFr4YO3z/AtGEoh55XUPk5oieYacZjG5fSeCAdqpYqQWn2
+	 bRJVqjkyLhb0k+6z6yUx3+mzfdURzdK63YF41AY996abG2PLC6ZIceWftbBqGJH0NoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069898;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:From:
 	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QBpMrzhBaQKat50gEZrdX7ox5k0aqJbuDqAt8amNUEU=;
-	b=ENCA36CqedBaYKmZ2yYWtu67+GySZRmk5u/OeT2D4qqR637h7pOzoPVAs10n52NRweQ6
-	 v31T0umi+cwcnEWPISDkq0Nm9rVZ8MZYWlCRn+7n+gsXdfqp87I8pjBW3rJKSQfHCwQ9C
-	 l800tJSW/aF2qXAYB+zDPPn0R640LzYmbXulDVWVC+yVglFHI6IVqLJ9xraw4do9qoMPF
-	 ZrtZo151ku8ZY7HqXCZB8bGovnwyfSeZHrtfNUaE7+0tnL5GUH73lJa/NRwnRAgquxRzp
-	 V2hjGWwyTbrqm4EDWxmbeP7T1Fj63w/qh7IW0/UHt5SWSZcOAVwQQHltlxiQ1k0Kjyg==
+	bh=a9XlwGSMeZTL69umJKHa9gLeCmzRo2U4n+qY0iKK43I=;
+	b=Apz2rulNV+qR3azj/r2HpgDxUHaMCYecvhPZkGNPSlP531RMLcABGBodEF8LFgUQU98J
+	 ts2J9GrL2ZsXHoWCq1Qwz57waYOmj+94XuhngQIbiUTpRhHTDL3TUoIUIdCxa9x1Hmxto
+	 qxRm7SUL/FLhF2w77YQefJveXD/hOpoBCYo4jFLa7xCM8gyvWNZAPznYJyKtV5F8VFbjV
+	 c4jkQH3PXcREMwM8AtErjso9Tu0QLjI79YaKXPgPk1FNnYnVqvfjAsNJrY5QaV3GUMt7w
+	 +oGxNZqhR5aBLo3UTZ+axJHZb4y9jhdwuarKRQsBCepXN6LtfbvHluhBr/eJZ+scfVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riseup.net;
 	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=mfttrvgH;
-	arc=none smtp.remote-ip=198.252.153.129
-Received: from mx1.riseup.net (mx1.riseup.net [198.252.153.129])
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=Rg1lBO8z;
+	arc=none smtp.remote-ip=198.252.153.6
+Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6674B606A320
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 20:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6674B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31188606A320
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 20:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31188606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=mfttrvgH
+	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=Rg1lBO8z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1796069891; bh=QBpMrzhBaQKat50gEZrdX7ox5k0aqJbuDqAt8amNUEU=;
+	t=1796069897; bh=a9XlwGSMeZTL69umJKHa9gLeCmzRo2U4n+qY0iKK43I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mfttrvgHdY+KOvYkQTvpgedyASFtNP0Un7aQcTP+8+7BTSyOtpd13iUVx/Y4XN2nv
-	 6OjyMQvXeYkqqYu3rc53ywBuqMGSbIjnIns9IJbvBpqNBOk8GXstrQVSnOkhwC9JG7
-	 v+4mAeiueTl+tI4B4PQwK8MlKfytzKodhJnDhY5g=
+	b=Rg1lBO8zPtQqOE4Z1h/mBobyZ8gnq7fh+OUIKzHPs2Yc1tIO39hslRg4OzLgICL2N
+	 /ujhVVRKHqkQFormHmdegD1wMZuHCtkhEW/kkG3XRfYXIBfs2uyz29EB0Z7GjMYEDa
+	 7XC4PMRxKunsiW63fPnwu0h46YLlFSDjnVnQiseo=
 Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.riseup.net (Postfix) with ESMTPS id 4jdb1b3tzWzDqGK;
-	Mon, 30 Nov 2026 20:18:11 +0000 (UTC)
-X-Riseup-User-ID: 2747C6A13A456C6EA94D9C23247F5D8C0617CF3F2FFD966B1AA17F421D789C14
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jdb1j3cnYz9sjb;
+	Mon, 30 Nov 2026 20:18:17 +0000 (UTC)
+X-Riseup-User-ID: 3CEF49BC8B75A457911C3FD26ECF0C44B22FE7C50CC1EB48232AEA2C6EEC34A4
 Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jdb1Y2kLrz1y5v;
-	Mon, 30 Nov 2026 20:18:09 +0000 (UTC)
+	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jdb1g4DFsz1xrk;
+	Mon, 30 Nov 2026 20:18:15 +0000 (UTC)
 From: Rafael Diniz <rafael@riseup.net>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>
@@ -58,9 +58,9 @@ Cc: Rafael Diniz <rafael@riseup.net>,
 	Takashi Iwai <tiwai@suse.com>,
 	patches@opensource.cirrus.com,
 	linux-sound@vger.kernel.org
-Subject: [PATCH v4 1/2] ASoC: wm8731: activate the interface after the inputs, before the outputs
-Date: Mon, 30 Nov 2026 20:17:08 +0000
-Message-ID: <20261130201710.3737693-2-rafael@riseup.net>
+Subject: [PATCH v4 2/2] ASoC: wm8731: use one sample width for both directions
+Date: Mon, 30 Nov 2026 20:17:09 +0000
+Message-ID: <20261130201710.3737693-3-rafael@riseup.net>
 In-Reply-To: <20261130201710.3737693-1-rafael@riseup.net>
 References: <20261130201710.3737693-1-rafael@riseup.net>
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -74,228 +74,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The datasheet's power-up sequence powers everything but the outputs,
-sets the other registers, activates the digital audio interface and
-clears OUTPD last.  The driver has ACTIVE as a supply widget of its own,
-which DAPM powers ahead of the ADC and DAC, so every stream start powers
-a converter up under an active interface.
+Playback and capture share one interface format register (IFACE), whose
+IWL field sets the word length for both directions, as SRATE sets one
+sample rate for both.  symmetric_rate already makes a second stream use
+the rate of the running one, but a second stream at a different width
+rewrites IWL under the running stream, which then carries samples of the
+wrong length.
 
-With the codec as clock provider at 96 kHz from a 12 MHz crystal (USB
-mode), as on the AudioInjector stereo card for the Raspberry Pi, about
-one capture start in five then leaves the ADC delivering its DC offset
-and noise at their usual levels but no signal, until the interface is
-deactivated and activated again.  Both orders reproduce it on a running
-codec over I2C: the driver's start order (interface active, then the ADC
-powered up) went deaf in 1 of 8 trials, and powering the ADC down and up
-under an active interface in 2 of 8.  Activating the interface with the
-ADC already powered stayed healthy in 42 of 42.
+Set symmetric_sample_bits, so the second stream gets the width of the
+running one.  Its hw_params then writes back the values already there;
+rewriting SRATE and IFACE with their values under an active interface
+stayed healthy in 12 of 12 trials on the hardware below.
 
-Power the ADC and DAC from one supply with the interface inactive, and
-set ACTIVE at the last step before the outputs.  DAPM powers supplies
-first, then the microphone bias, the output mixer, the line input and
-the ADC, so OUTPD moves from the output mixer to an output driver widget
-of its own, which DAPM powers after all of them.  For capture the ADC's
-POST_PMU sets ACTIVE, after the microphone and line inputs; for playback
-the output driver's PRE_PMU sets it, before OUTPD is cleared, unless the
-converters are down (the line bypass alone).  When the outputs are
-already up for the line bypass, the DAC's POST_PMU sets it.  The supply
-clears ACTIVE in PRE_PMD, once everything else is down, before powering
-the converters down.  The events run on any power change, a mixer switch
-as well as a stream start, and a second stream finds the converters
-powered and the interface left as it is.  A subsequence orders the
-supply after the oscillator going up and before it going down.
-
-The register writes traced on that card follow the datasheet's order:
-oscillator, ADC and DAC, ACTIVE for capture, with MICPD cleared before
-ACTIVE when the microphone input is selected; oscillator, ADC and DAC,
-ACTIVE, then OUTPD for playback; OUTPD, ACTIVE, ADC and DAC, oscillator
-going down.  Starting playback under the line bypass, with the outputs
-already up, sets ACTIVE after the converters from the DAC's event, and
-the line bypass alone powers only the outputs.  The machine driver keeps
-the line input powered, so its place in the order doesn't show on this
-card.
-
-Tested on a Raspberry Pi 4 with that card, 6.18.60 (Raspberry Pi kernel,
-where the driver is the same as here): after each of 30 daemon restarts,
-each a fresh capture and playback start with nothing in user space
-cycling the interface, the capture decoded a test transmission from a
-second station; before this patch about one start in five came up deaf.
+Tested on a Raspberry Pi 4 with the AudioInjector stereo card, 6.18.60
+(Raspberry Pi kernel, where the driver is the same as here): with a
+32-bit capture stream running, a 16-bit playback stream is refused as a
+format not available, and the register trace shows no write to IFACE.
 Built with W=1 on mainline.
 
-The analysis, the I2C reproducers, the patch and this changelog were
-written with Claude Code (Claude Opus 5.5) from the reported fault, the
-kernel sources and the reviews of v2 and v3, and the tool ran the
-hardware tests on the submitter's test setup at the submitter's
-direction.
+This patch and its changelog were written with Claude Code (Claude Opus
+5.5) following the review of v2.
 
-Fixes: 8a27bd9a3318 ("ASoC: Manage WM8731 ACTIVE bit as a supply widget")
-Link: https://github.com/raspberrypi/linux/issues/7776
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Rafael Diniz <rafael@riseup.net>
 ---
- sound/soc/codecs/wm8731.c | 108 ++++++++++++++++++++++++++++++++++----
- sound/soc/codecs/wm8731.h |   8 +++
- 2 files changed, 106 insertions(+), 10 deletions(-)
+ sound/soc/codecs/wm8731.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/sound/soc/codecs/wm8731.c b/sound/soc/codecs/wm8731.c
-index f25b50919..97fa4fa29 100644
+index 97fa4fa29..b19f7b106 100644
 --- a/sound/soc/codecs/wm8731.c
 +++ b/sound/soc/codecs/wm8731.c
-@@ -167,18 +167,105 @@ SOC_DAPM_SINGLE("HiFi Playback Switch", WM8731_APANA, 4, 1, 0),
- static const struct snd_kcontrol_new wm8731_input_mux_controls =
- SOC_DAPM_ENUM("Input Select", wm8731_insel_enum);
+@@ -645,6 +645,7 @@ static struct snd_soc_dai_driver wm8731_dai = {
+ 		.formats = WM8731_FORMATS,},
+ 	.ops = &wm8731_dai_ops,
+ 	.symmetric_rate = 1,
++	.symmetric_sample_bits = 1,
+ };
  
-+/*
-+ * The datasheet's power-up sequence powers everything but the outputs, sets
-+ * the other registers, activates the digital audio interface and powers the
-+ * outputs last.  With the codec as clock provider at 96 kHz (12 MHz crystal,
-+ * USB mode), powering the ADC up under an active interface left it, about
-+ * one time in five, delivering its DC offset and noise but no signal, until
-+ * the interface was deactivated and activated again.
-+ *
-+ * So a supply powers the ADC and DAC with the interface inactive, and the
-+ * interface is activated at the last step before the outputs: after the ADC
-+ * for capture, which DAPM powers after the microphone and line inputs, and
-+ * before the output drivers (OUTPD) for playback.  When the outputs are
-+ * already up, for the line bypass, the DAC activates it.  The supply clears
-+ * ACTIVE once everything else is down, before powering the converters down.
-+ * A second stream finds the converters powered and the interface left as it
-+ * is.  The subsequence puts the supply after the oscillator going up and
-+ * before it going down.
-+ */
-+#define WM8731_PWR_CONVERTERS	(WM8731_PWR_ADCPD | WM8731_PWR_DACPD)
-+
-+static void wm8731_activate(struct snd_soc_component *component)
-+{
-+	snd_soc_component_update_bits(component, WM8731_ACTIVE,
-+				      WM8731_ACTIVE_ACTIVE,
-+				      WM8731_ACTIVE_ACTIVE);
-+}
-+
-+static int wm8731_converters_event(struct snd_soc_dapm_widget *w,
-+				   struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+
-+	switch (event) {
-+	case SND_SOC_DAPM_PRE_PMU:
-+		snd_soc_component_update_bits(component, WM8731_PWR,
-+					      WM8731_PWR_CONVERTERS, 0);
-+		break;
-+	case SND_SOC_DAPM_PRE_PMD:
-+		snd_soc_component_update_bits(component, WM8731_ACTIVE,
-+					      WM8731_ACTIVE_ACTIVE, 0);
-+		break;
-+	case SND_SOC_DAPM_POST_PMD:
-+		snd_soc_component_update_bits(component, WM8731_PWR,
-+					      WM8731_PWR_CONVERTERS,
-+					      WM8731_PWR_CONVERTERS);
-+		break;
-+	}
-+	return 0;
-+}
-+
-+static int wm8731_adc_event(struct snd_soc_dapm_widget *w,
-+			    struct snd_kcontrol *kcontrol, int event)
-+{
-+	wm8731_activate(snd_soc_dapm_to_component(w->dapm));
-+	return 0;
-+}
-+
-+static int wm8731_dac_event(struct snd_soc_dapm_widget *w,
-+			    struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+
-+	/* Otherwise the outputs' own event activates it */
-+	if (!(snd_soc_component_read(component, WM8731_PWR) & WM8731_PWR_OUTPD))
-+		wm8731_activate(component);
-+	return 0;
-+}
-+
-+static int wm8731_outputs_event(struct snd_soc_dapm_widget *w,
-+				struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+
-+	/* Not for the line bypass alone, with the converters down */
-+	if (!(snd_soc_component_read(component, WM8731_PWR) &
-+	      WM8731_PWR_CONVERTERS))
-+		wm8731_activate(component);
-+	return 0;
-+}
-+
- static const struct snd_soc_dapm_widget wm8731_dapm_widgets[] = {
--SND_SOC_DAPM_SUPPLY("ACTIVE",WM8731_ACTIVE, 0, 0, NULL, 0),
- SND_SOC_DAPM_SUPPLY("OSC", WM8731_PWR, 5, 1, NULL, 0),
--SND_SOC_DAPM_MIXER("Output Mixer", WM8731_PWR, 4, 1,
-+SND_SOC_DAPM_SUPPLY_S("Converters", 1, SND_SOC_NOPM, 0, 0,
-+		      wm8731_converters_event,
-+		      SND_SOC_DAPM_PRE_PMU |
-+		      SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
-+SND_SOC_DAPM_MIXER("Output Mixer", SND_SOC_NOPM, 0, 0,
- 	&wm8731_output_mixer_controls[0],
- 	ARRAY_SIZE(wm8731_output_mixer_controls)),
--SND_SOC_DAPM_DAC("DAC", "HiFi Playback", WM8731_PWR, 3, 1),
-+SND_SOC_DAPM_OUT_DRV_E("Outputs", WM8731_PWR, 4, 1, NULL, 0,
-+		       wm8731_outputs_event, SND_SOC_DAPM_PRE_PMU),
-+SND_SOC_DAPM_DAC_E("DAC", "HiFi Playback", SND_SOC_NOPM, 0, 0,
-+		   wm8731_dac_event, SND_SOC_DAPM_POST_PMU),
- SND_SOC_DAPM_OUTPUT("LOUT"),
- SND_SOC_DAPM_OUTPUT("LHPOUT"),
- SND_SOC_DAPM_OUTPUT("ROUT"),
- SND_SOC_DAPM_OUTPUT("RHPOUT"),
--SND_SOC_DAPM_ADC("ADC", "HiFi Capture", WM8731_PWR, 2, 1),
-+SND_SOC_DAPM_ADC_E("ADC", "HiFi Capture", SND_SOC_NOPM, 0, 0,
-+		   wm8731_adc_event, SND_SOC_DAPM_POST_PMU),
- SND_SOC_DAPM_MUX("Input Mux", SND_SOC_NOPM, 0, 0, &wm8731_input_mux_controls),
- SND_SOC_DAPM_PGA("Line Input", WM8731_PWR, 0, 1, NULL, 0),
- SND_SOC_DAPM_MICBIAS("Mic Bias", WM8731_PWR, 1, 1),
-@@ -199,8 +286,8 @@ static int wm8731_check_osc(struct snd_soc_dapm_widget *source,
- static const struct snd_soc_dapm_route wm8731_intercon[] = {
- 	{"DAC", NULL, "OSC", wm8731_check_osc},
- 	{"ADC", NULL, "OSC", wm8731_check_osc},
--	{"DAC", NULL, "ACTIVE"},
--	{"ADC", NULL, "ACTIVE"},
-+	{"DAC", NULL, "Converters"},
-+	{"ADC", NULL, "Converters"},
- 
- 	/* output mixer */
- 	{"Output Mixer", "Line Bypass Switch", "Line Input"},
-@@ -208,10 +295,11 @@ static const struct snd_soc_dapm_route wm8731_intercon[] = {
- 	{"Output Mixer", "Mic Sidetone Switch", "Mic Bias"},
- 
- 	/* outputs */
--	{"RHPOUT", NULL, "Output Mixer"},
--	{"ROUT", NULL, "Output Mixer"},
--	{"LHPOUT", NULL, "Output Mixer"},
--	{"LOUT", NULL, "Output Mixer"},
-+	{"Outputs", NULL, "Output Mixer"},
-+	{"RHPOUT", NULL, "Outputs"},
-+	{"ROUT", NULL, "Outputs"},
-+	{"LHPOUT", NULL, "Outputs"},
-+	{"LOUT", NULL, "Outputs"},
- 
- 	/* input mux */
- 	{"Input Mux", "Line In", "Line Input"},
-diff --git a/sound/soc/codecs/wm8731.h b/sound/soc/codecs/wm8731.h
-index 8d5a7a9ca..bc75dac04 100644
---- a/sound/soc/codecs/wm8731.h
-+++ b/sound/soc/codecs/wm8731.h
-@@ -33,6 +33,14 @@ struct snd_pcm_hw_constraint_list;
- #define WM8731_ACTIVE   0x09
- #define WM8731_RESET	0x0f
- 
-+/* WM8731_PWR */
-+#define WM8731_PWR_ADCPD	0x0004
-+#define WM8731_PWR_DACPD	0x0008
-+#define WM8731_PWR_OUTPD	0x0010
-+
-+/* WM8731_ACTIVE */
-+#define WM8731_ACTIVE_ACTIVE	0x0001
-+
- #define WM8731_CACHEREGNUM 	10
- 
- #define WM8731_SYSCLK_MCLK 0
+ static const struct snd_soc_component_driver soc_component_dev_wm8731 = {
 -- 
 2.47.3
 
