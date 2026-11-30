@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126747;
-	b=HavTUOiUzMj4XiHwok5u9zJPO/p8OWnndX1gekb/z9fyI3e+xryKjYyeXFkopW9iGWNe
-	 rZyy4UIaXCwnFoPDjp1wD01VB2turXgrIsa7r+UZHRT9/f5mUrEThOGOMkcm2RIwbN5o/
-	 jjc0n9x82RMRBDxwKUsWzQiUjjMIxOs8bwXZLbJIxyPr9FO0nTomEaS3W6oMKYS99xeRS
-	 drUc0hnNsbPmi1URdO2YsS6J8RhB7DBHaWX6P2prrcE4NRyXTpnsFTx7K4rEJBAgxCpJp
-	 YOnukxu1TY1z5iRiN9yjqphMshjQuCxXUSqc9Q8oE/ABSZwV1YjZ6StEXdjYme1Jd9w==
+	t=1796126755;
+	b=KxUJxb6vEAofwhhXz762z6zgn+NzhX8I5D78AiMBA6+Fg04tqYgATtYPsL4Gg2VjLcPy
+	 p6NAOWJOPC2bHg8T0XYWOPsSVeN6mWfJw44col4Wjuawdh3/iJICVV86B4UwVhUx5be1P
+	 bQWtXLSD9cgTAshg5zUDZsEfs7r/6/B5tKtNetyTleXccmSf1KogonvtdDdwiBDxSH0vE
+	 o2ZD8EdDbt3u7brVaf8zWXees/XtQe0ou8Jg3RD7/8XBYlck9mwG/EKJ0uOCiTNMjDwF/
+	 GZKVjNB9PwlQSo+dogD2WUn2ZsH3EjdN2zCqF/N57pfMwO9dPYA1/JbzddbCi1I2JCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126755;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=i5e2mVHEgC+HBuzewk1FtbkRor9ivbv8OXxB5wCTo1w=;
-	b=GM49N7mkGyQzoq5uv13sbnk/qd2vsZ9J2kOJf6wl+F8gxOvxFpptAE5Iq0oe02BSxPLD
-	 eRVtgzzJIaNrcYAhX51qTQZFVJ1AWyI55Vp52qHuFw1+SF9JVFcOgy2GnkzrDT+sRbyNG
-	 HwzmxH2w/e+T1zWeKGUkH6DJD2SKfU6zjV0qKzcIwYjzC/qVNPIrKFCKoKpPltwxmubMo
-	 PQfto2Uz8aAaEwOx48faCcmeaiaq9w2imiug6XdDwxz7UYKqgyIHZlkbt0krtqqOdP5p+
-	 K9P4E1U6qUZCcAR0JyBihXiLmyjFddpIq+RWY50VU+fhDWuhvTkCG9ynGQROb+HhfUQ==
+	bh=Kh1AzM9C/BftIDPMC0H7tkk10b0udwLnRDFALEcViHo=;
+	b=I1om17wG6oi+HGHtpc4ZiA+F7+6J7ZabOZ4k4SBz20TARor16ASfWzs7P3A5kg+94hcj
+	 36ytmCBCAEdutxCiApim+PRaF7wQfovuzuHOqiDjoWzyyBuqQryHQqqSMmm5Ph8ms72ed
+	 O6iOLuKtvGrVX/bHm1mFbqx/EbWR2lMtq6EmRrVKh0DmP4TOLB8NaPNwWyv05r1Adaicm
+	 sRlvqGRJyQQvED6L4Y02TFZ+eBI9s8OJySUrZ0fLPNGEPOJbdz7xL+MC70XfysTrDpdWU
+	 a/v6KzWmZGb4+dlssRqNyunq0+aH3eGB4HnaSModJJFvdnemiB5WZILbBjz+X/GbmRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nj9tnu8h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyPH3LS+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664C9606A32A;
-	Tue,  1 Dec 2026 12:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93578606A31A;
+	Tue,  1 Dec 2026 12:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nj9tnu8h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4C71F00893;
-	Tue,  1 Dec 2026 12:05:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyPH3LS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8D51F00898;
+	Tue,  1 Dec 2026 12:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126746;
-	bh=i5e2mVHEgC+HBuzewk1FtbkRor9ivbv8OXxB5wCTo1w=;
+	s=k20260515; t=1796126755;
+	bh=Kh1AzM9C/BftIDPMC0H7tkk10b0udwLnRDFALEcViHo=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Nj9tnu8ha8nCxFzGhCs51wAoiEiZmXK8maHjqGeKuJpGy/sy5J7dU+Wd4n1i6M7h2
-	 CVr1KD1Gl2jGisWfnl5k5y+Iu0hjGevfTwmKMNbRgvtDf2WToNBAGyhFKQnGalkK1p
-	 EWqkU6QqrUzIBIN5lnRJMggNdLs1CDJZfjyrJTbAaNrIbsncbRnWCDgRbRuyTKJ7Ac
-	 int2g/J+phmQX4PjDnroBmz7ajsElZdsTRNzF0KDqsn4uX6n5ceFloxmkNpMIsUh8m
-	 E28bQdX84yR9Q2tvQFUZ71pSVc/U2DBYM6OAvlnCb3r8RNFG8Ad50rNaabndA2ZwuI
-	 C+TcTmRYfBA5A==
+	b=FyPH3LS+Skt8aHM551QlTbQP+AfZcSgRoSrOCr71pX5wKtbhx3CvfCJgCOnFZynu3
+	 8rGCxeOeKGbsVmmnC9GuWRqbdPes6hs9h2+s7yMax4XpddG6ukIrzD2xuMnYr74PU0
+	 6unCqI/q1Y1RcDpJTzDPVN1pM8s8iLnKDxOSuyEryneh/lAAgIqpz+XlmWsVYsFjfR
+	 FYxYHW7G4QWohhD8Esong6tP5T3cyuO/YYDIa7T3qtHiJem8ufF7AosB7xox+G5gxy
+	 GL+RGw3MWP3A2zSalNz8NzjCdbk6LTn79moCWofEn70t+O6pSmzUzoRgTXaeFL0/fp
+	 9L6c52pXH6m2w==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Gianluca Boiano <morf3089@gmail.com>
-Cc: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, "Wang, Sen" <sen@ti.com>, 
- Markus Elfring <Markus.Elfring@web.de>, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120004414.1686884-1-morf3089@gmail.com>
-References: <20261120004414.1686884-1-morf3089@gmail.com>
-Subject: Re: [PATCH v4 0/2] ASoC: codecs: add Texas Instruments TAS2557
- smart amplifier driver
-Message-Id: <179606113376.253439.15552270669205486823.b4-ty@b4>
-Date: Mon, 30 Nov 2026 17:52:13 +0000
+To: Hyunuk Son <hyunuk.son@irondevice.com>
+Cc: lgirdwood@gmail.com, kiseok.jo@irondevice.com, robh@kernel.org, 
+ krzk+dt@kernel.org, krzysztof.kozlowski@oss.qualcomm.com, 
+ conor+dt@kernel.org, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261127090707.389362-1-hyunuk.son@irondevice.com>
+References: <20261127090707.389362-1-hyunuk.son@irondevice.com>
+Subject: Re: [PATCH v3 0/2] ASoC: Add support for Iron Device MA5311
+Message-Id: <179605970699.253439.11128307099760867351.b4-ty@b4>
+Date: Mon, 30 Nov 2026 17:28:26 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,22 +64,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1511; i=broonie@kernel.org;
- h=from:subject:message-id; bh=qvsL7XLPXRyyRMEAJOBt64VKBPVPM3JF+5I7Y2zOK28=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5doh12Nfm/XVUYr2/ILjIQvN6tZBJ4vnQEoVLzAf8A
- +tPTnLvKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwESeH2NkmH74Q19yo36C2kH7
- B/m7A3Svz2FcGMnIsLz+VTzPrr45hgz/dLZu8dU47FhzrKBCbnu542dvpqY3h1hvPvi5aqbHzzt
- veQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1432; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=E32R8nG24BJPpqiXBJf1FjDSDMmJd5yM/kce5Up2V80=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dsjfu3Tmy0P9t4tKDmuULmDhk77vlb9x+uYNzJ1Sp
+ drV7u9YOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRymcMv9nLmETMlt6P2n31
+ ZnCykwfjjp1TvO3S9z99HP3sBiPXjU+MDNvCGWqYVnw5dG3S9+DK9Yf39mmpu666cuy72pPXMUk
+ 3XbkA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 20 Nov 2026 01:43:22 +0100, Gianluca Boiano wrote:
-> ASoC: codecs: add Texas Instruments TAS2557 smart amplifier driver
+On Fri, 27 Nov 2026 18:07:05 +0900, Hyunuk Son wrote:
+> ASoC: Add support for Iron Device MA5311
 > 
-> The TAS2557 is a mono Class-D smart amplifier with an on-chip DSP for
-> speaker protection, controlled over I2C, with audio over I2S/TDM. The
-> DSP needs a firmware image tuned for the speaker; without it the chip
-> passes no audio.
+> This patch series adds ASoC support for the Iron Device MA5311
+> audio codec.
+> 
+> The MA5311 integrates digital speaker amplification,
+> analog-to-digital conversion, and audio DSP functionality.
 > 
 > [...]
 
@@ -92,10 +90,10 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: add Texas Instruments TAS2557
-      https://git.kernel.org/broonie/sound/c/1e611c5e2343
-[2/2] ASoC: codecs: add TAS2557 mono smart amplifier driver
-      https://git.kernel.org/broonie/sound/c/0d15b67a1652
+[1/2] ASoC: dt-bindings: Add Iron Device MA5311
+      https://git.kernel.org/broonie/sound/c/314917853456
+[2/2] ASoC: codecs: Add driver for Iron Device MA5311
+      https://git.kernel.org/broonie/sound/c/3fcfb6c8a602
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
