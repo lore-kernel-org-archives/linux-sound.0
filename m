@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055674;
-	b=OBKY3jstpH0fAvlrjVGUiP8UbdWCZi7pmE389hPXRKAZmewwSJGm719aW6HfblikG9Ue
-	 3z7MnHVrUl20SjdbtuWYQxJTQEX9IafqkDmihFK/gmxOf4H6UCfWzi+L5KCkccaKQpm/L
-	 35MMdkEyDsEcq0dmVcLoqfLcf7b3WeCXQxHRxeiVg62/S2iN8ICg+rF1SLkJAC0ONsBnQ
-	 5AmpjaQSsSXsmIHM7RGVyX0nFsUhj7dUvqW0QNHjwg1I5gS/S6vmvSvGyRLzdq0ZRrGsc
-	 XJ7ImZa2vxO3MFFaSOh6LbQGaQXEesnVK87XewNKW00qkfb5KKV0qb62nhJ4soDiXGA==
+	t=1796056640;
+	b=MjX7wNvR8rukdYS0B2pHCtGzVFO8+IH7CBMSjdbmgB4AnEryxO1l1ZCxDqdf7FSAhORs
+	 8vVXfPlmyHeEZ6YXIdIywfjt2iPLf7jXfTHYr/vENbvknDec68g/sOkSKrPp2KCIu71Vw
+	 xP/XhdDvI4tYNhc7BWLfZyctXC4y88bGU9Qay93l6aVgZLrF02HJ+bIxFkgnK50bYJ1YR
+	 bWQu8MHi+xn0oP7hIIcdxPUuHUHeFSIIPBPp3LSBgLRvi0kMh6A/HozH40nbxsHA4Jnwn
+	 4eHXTtDyx6yHtIxB4d+kPfBY1NW0WevSQ65rvE3EHgJrrakAhQlZMmuF5FG19qrq3kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055674;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4fisbcJ2kRnP/Yx2L/K/T3ClSQ7SUIzQOL9RH3kFK8k=;
-	b=J1Xw379aYL9gvt+y/yhszINvMgsVTD7xXAQNASDeFLlo8ttKpWNAy7baX3vAmDP+n4bE
-	 Gii+BjWagkqdvZgfaLkw9DTlhpf2pbZw/H3vu42g22XfpldUQtyKwknTCSy1MEc2LeJRb
-	 AU82Q9prehUHHj2JB3XZz0CIzCa3d8Wt3spYm/B1As2JrCA5vrPJFsCL6yAx2368fGiG4
-	 pFkAMWKQLv6lFnlrD2GcggVQt5A3E7IOqT20bUuTgVFNare207VimCcsR7XvDlFJXJJdb
-	 EMpLozEPHbeXNCCur2Oh+zv3sEm55R32FeDQDFzoYTTuuMX8koMSZq8umghC/xZ9CpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056640;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=U4hmkXO48RjIlE9dIPKjTnS/0p/kICf4zZinPDZK5JA=;
+	b=v3EOuqINeW27FHhqih/N9YYYYr6ZT/iJWmXaLpwo0vejCTER4B1igfQ7RXdXCYbSz+4O
+	 RsPMsir4v+xkvh+WJdjKn5SwhG2M7wYuYXMb5vQS0XAGFlJLhLJbPsQHWBRikQOLPdwTB
+	 tzm2e5fQyE8q5eWXE7341mIlpxhOS13mZNnkE9d8jR+sAfFSnT1WYHSTvElXnzwifxBqX
+	 cFBRJVRXF83BSJihEKeJy9EQMmOSVwtqBwI+XX3O0lC0FRm7QIwRTD0VIzHrCXNheOmQX
+	 Zq7eLYgYEdyRDAFnth1VeNZIn8+/vYeJiEmxEaI1zY+kd+l6Ge6/z9e28XLCu1mtJaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaekOltM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=TXMTkDLF;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B274606A320;
-	Mon, 30 Nov 2026 16:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3AD606A31C
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 16:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3AD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaekOltM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6EC1F000C1;
-	Mon, 30 Nov 2026 16:21:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055673;
-	bh=4fisbcJ2kRnP/Yx2L/K/T3ClSQ7SUIzQOL9RH3kFK8k=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QaekOltMn7qbqaj1m1OacUpLw8HgxViueiwzYA+U20LNXJh8BE0IOdkqTefVwWG9M
-	 Du/cklyRAwiHW9BFqCsR3Dp1ZUaQtC0XkAns0MR32MryvnqpAffrgq3cHoagJsygRr
-	 6eSsAPUuhkCkMr5PDF3m8Lssr2N5QqeZs0c1YS+hjgKbGzcqEhgZUlHA911ESvin2Q
-	 XJsxGnLrW++HfxWQsoROTdUFHuQ0DugXjIfDHBiUtuZyR4rMBf3xYb14IMc9MVadWv
-	 0S4+8dByqJg8kgJX35V4F7Rw8L48grNjScfeCfyXe2q+LmEjJO+R5q5xLn4cDzc5qx
-	 WrQQnNYHNk2bg==
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=TXMTkDLF
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdV6b1xJcz4J87;
+	Mon, 30 Nov 2026 17:37:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796056631;
+	bh=U4hmkXO48RjIlE9dIPKjTnS/0p/kICf4zZinPDZK5JA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TXMTkDLFVQFoChs3c/pqRj/ox0pGsyJsPLllmH2z/AtypgqJvDs+JXXCtWtw91dwE
+	 ukbG2skekLfd5WKi/ln4uWly/b1GfxpjdnS5/OoujEbx0dKrXNBggvnlcyq7/mSA20
+	 SPviq0Jml62q7nSubvgjvFdMSXAZ0zwXT4gsZuO9+YzccIe4GZMvpFO6Pdb+rg1EZT
+	 4xWDtyc971djcdXeoE2GeeL9MqS2mXivd4h5KYUJSflCD0GTQqxJR9h+oRi1a4K8uk
+	 BS/e360NIcH2q8ek724RcRd8bzD+wKONMvxYuc40ZdAzA+jXjtX+NJDZYNNibWvixj
+	 f0RBLzuH5O/Bg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdV6b1CWtz4HgC;
+	Mon, 30 Nov 2026 17:37:11 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdV6X4ZcRz8vJc;
+	Mon, 30 Nov 2026 17:37:08 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id A8AE65F957;
+	Mon, 30 Nov 2026 17:36:59 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <6b3731f3-688f-4572-8dff-be69d4e66b54@leemhuis.info>
+Date: Mon, 30 Nov 2026 17:36:59 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -49,50 +79,67 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware
+ download status check
+To: "Xu, Baojun" <baojun.xu@ti.com>, Mark Brown <broonie@kernel.org>
+Cc: "Ding, Shenghao" <shenghao-ding@ti.com>,
+ "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>,
+ "antoine@montane.tech" <antoine@montane.tech>,
+ "andrey.golovko@gmail.com" <andrey.golovko@gmail.com>,
+ Lee Mann <leepaulmann@gmail.com>,
+ "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
+ "matthew.schwartz@linux.dev" <matthew.schwartz@linux.dev>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+References: <4d940e83-a3cc-4b2c-8f1f-9a4ce67c1f89@leemhuis.info>
+ <20261113124358.11823-1-leepaulmann@gmail.com>
+ <52ec243f-5d13-4260-86cf-57800e1b887a@leemhuis.info>
+ <075d49a5-8595-4fc2-9180-b7e98a4dfefb@sirena.org.uk>
+ <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 0/2] ASoC: SOF: amd: acp7x: fix S4 resume with ASP
- carveout firmware loading
-From: Mark Brown <broonie@kernel.org>
-To: sravisar@amd.com
-Cc: broonie@kernel.org, alsa-devel@alsa-project.org, lgirdwood@gmail.com, 
- perex@perex.cz, tiwai@suse.com, yung-chuan.liao@linux.intel.com, 
- Basavaraj.Hiregoudar@amd.com, Sunil-kumar.Dommati@amd.com, 
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com, 
- Mario.Limonciello@amd.com, Richard.Gong@amd.com, Vijendar.Mukunda@amd.com, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- sound-open-firmware@alsa-project.org
-In-Reply-To: <20261130090246.3653208-1-sravisar@amd.com>
-References: <20261130090246.3653208-1-sravisar@amd.com>
-Date: Mon, 30 Nov 2026 16:21:07 +0000
-Message-Id: <179605566796.253439.12897690593012106755.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=849; i=broonie@kernel.org;
- h=from:subject:message-id; bh=fqq6V3ERgJT+QsRuej4NaeLIMVLp+a5xoadoeFB8TII=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5F5WcaY52Mfqrm8hbzBbDeLXtoMmTsOI0d0/O9c/47
- j2eyZ/cUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIk0/Gf4K6XSO+eut/Cjvf/n
- LeZ5eb070vG6+Zbp3wsmct49/aVfZzMjw9N8zyUHN/m6a14Qm+esMnGWfOdK9+myghvMjjEvYnB
- y4wEA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-PPP-Message-ID: 
+ <179605662021.2528522.12686751061637691615@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: A8AE65F957
+X-NC-CID: e1nMwUglL2/2SesWInvdmj9+bFZQ7P+sNX3H/VEvHma8qT+V518=
 
-> From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
-> 
-> On ACP7.B/7.F with signed firmware, the DSP firmware is loaded through
-> the ASP carveout in DDR. The carveout loses its contents across S4
-> (hibernate), but on resume the loader still SHA-DMAs the image from it,
-> so the DSP fails to boot.
-> 
-> Patch 1 enables ACPI target power states for ACP7.B/7.F so the driver
-> can tell S4 apart from S3. It does not change behaviour on its own.
-> 
-> Patch 2 clears the cached carveout firmware address on S4/S5 resume,
-> forcing a full request_firmware() + VALIDATE_IMAGE reload. S0ix/s2idle
-> resume keeps the fast path.
+On 11/23/26 16:42, Xu, Baojun wrote:>> From: Mark Brown <broonie@kernel.org>
+>> On Mon, Nov 23, 2026 at 12:24:40PM +0100, Thorsten Leemhuis wrote:
+>>> On 11/13/26 13:43, Lee Mann wrote:
+>>>> On 11/13/26 13:07, Thorsten Leemhuis wrote:
+>>
+>>>>> But if not: Lee, does a revert of the culprit fix this?
+>>>> Yes.
+>>
+>>> Hmmm. After more than two weeks still no reaction from Baojun Xu so far
+>>> afaics, neither here not in the ticket mentioned below. Lore also
+>>> doesn't find any other messages from Baojun Xu since early Nov.
+>>
+>>> Mark, do you know how to bring this to the attention of the right
+>>> developers? Or should we just revert the culprit for now?
+>>
+>> I've got no better way of contacting them than anyone else here; if
+>> someone wants to submit a revert explaining the issue...?
+>>
+> Please accept my apologies for the late response. Unfortunately, the patch
+> failed to function correctly on my 4-AMP platform, so I have reverted the
+> changes. I am currently looking into the matter and will provide an update
+> shortly..
+Xu, Baojun: did you submit some update or a revert? A revert really
+seems to be needed here, unless there is a simple fix that can be
+quickly reviewed.
 
-I'll apply this but I'm not convinced it does the right thing on
-hibernate, we don't notice that the DSP was powered down since the
-snapshot is taken before that.
+Or is this change your submitted earlier today supposed to fix this?
 
--- 
-Mark Brown <broonie@kernel.org>
+ASoC: tas2783-sdw: ensure PM runtime active to fix no sound issue
+https://lore.kernel.org/all/20261130000912.492-1-baojun.xu@ti.com/
+
+But it lacks a Fixes tag, so I doesn't look like it.
+
+Ciao, Thorsten
+
