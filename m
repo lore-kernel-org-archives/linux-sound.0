@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026591;
-	b=egm03plzaOKRA9j3QbM09x/R/Dq3Mt6uTWkB4/3hBqpvBdIrXoD1k6S4CG81Q2pCPDFN
-	 3fZ5uifrOygq/u8D18x31Kg7kGIdbkoWDwKvJNhyM6N+iYUFP9rQEQC8QtyCtB3EqpKlz
-	 FPsYhWZQkOelvFe+Gi+bNlMc175PVS+X3sZ31fezscmAfTqbpHdjygCN3gbrwAhSOmqsx
-	 bRL/dvj/UmIH6OuNsOoNLC0qXT7YdTYl/FWZKTLZm4dWQ+WJdN06Uo+wTM8nzyqkIWqy0
-	 lK2uCyEEAsi/ii0Ef2hjze/iV+DaWgCaikUjpU9jPzvlsP+ml9+KHYXJRvV8ZQOVJVA==
+	t=1796026726;
+	b=0UA7eGqyDM+YWJbIBlHEAZKpAhsF9mxRMnX9NHvQbCnbczdRAZmjintiYPnKPks1mpRJ
+	 qfMg36nREQLM9UTy035/bP45naOk3iPgYl/E2hSyIjzSzp5XKjfKdrJo8BXwAuv7UDTFd
+	 tqD3KlNF8J38m8STIJ0cF8KKjnnbS0Ot6tRVurNHxJSqriEOacjbfQqHuXpJTUhKSegib
+	 APg5j1EZQ/tkpzoZmt1w3v7g8Dky4gijEMwVYA8JsDLH8WKqblCmK6Q1NtQw3gFShsC/X
+	 spgSkIv1cKh/cLgcblK2fTflPxtpjSpBsEond9Omd4bfzMKxxvaC2FbwHqd/mUm3pbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026591;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Dj5bSDzvNin9qI2379TVVIkuohPiroFKrnXdXvjOY34=;
-	b=PRU4QqNmUCIUGNPkKNDaXsNfUa58izLNeTB9FNN5gjIkL/7MH5a/fpeExP2w+LoJLed7
-	 Du5WnHkmD5ZXJH1JywjlXcqdwNiWCkgYA6S5zm0sX/N0IhTliE+suNnTKhmCUEW3WqQks
-	 w/Uy4ilcyQb1VTdoWvGTnj0OOKUNbd8zVE3+bx3x0FDm6gnHRz/dh14tJu4KgBHaimNgL
-	 LRWpunYJe/ZKXozV/8kMdP9m0lzfj9vElfQpm2WyEbT71ZQ3aWplUwDC2eeHUOOvC0ahQ
-	 b9C7iOfaVgF0+pe7NVvAuzRxPtQOWIoCTEFfL1asSL1/2VhaM4bQNyb5IUNj1hSdBbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026726;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=HxEFtoUKyqPlpvbEQh8jzoAdALRj0j2CFg621nrgoi0=;
+	b=3laBAKZ60ZtqD7cifwTO5xIRfib7omQRCk1Ja04uSUWkbrfG93+VpBku3rTJiMX9sX5Y
+	 jges0qSS/uNHI3DVhHzpCI+CoTGYfsNatzmx9mui9bcC5PP/tbrB5Niy9VEfga79xp/wN
+	 rV9sgaMu0Ro9tIXlYqCQroRt3nSCexfZUTgP0N3ksvsCUdXBgN9yyYlwhD4EsD8qA2K8w
+	 QsjR7ZetkKrwKE+jYCnDCaINvAyr+Pr011ofAP377hF6QV5uOKIOhxmO4R1SsW/Uhi7gK
+	 9lRwsm8/WbdesQBIAhhQjwyVnco4cn9+jK84vt5jQ2VkuyFtcNSKV5WjjfhJJFkoTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gscsZT7x;
-	arc=none smtp.remote-ip=91.218.175.103
-Received: from mta0.migadu.com (out-103.mta0.migadu.com [91.218.175.103])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8WN3Vrh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A56D606A333
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A56D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA3F606A31C
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gscsZT7x
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nuLEaWj5TLoFqQxee+vHAcm4jA1aYA8JgvZU1+0EbyE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026589; v=1; x=1796631389;
- b=gscsZT7xAbnY6IZZmb7I8qf+TT4a1x9iH3ZR9qcJl0V8ocNfqIEBtEE1arOfqeeyZay2bnVY
- bfoTHfuPX/QvIlR3tdnBw/LDjMS68k11/1jIfxXd06SnLggvh6mGzKmkzPsXR57Da1aIuYkvFKd
- 74Z7vGLq9+tak+yGEvqKmz4o=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a584202fdbd4e8f1;
-	Mon, 30 Nov 2026 08:16:29 +0000
-X-Mizu-Trace-ID: a584202fdbd4e8f1
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <213256a2-fc43-454d-9f8d-aad65fbe4235@linux.dev>
-Date: Mon, 30 Nov 2026 16:16:21 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8WN3Vrh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6981F000C1;
+	Mon, 30 Nov 2026 08:18:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796026725;
+	bh=HxEFtoUKyqPlpvbEQh8jzoAdALRj0j2CFg621nrgoi0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a8WN3VrhuarsJoHv9ZRGWXoc3AQXc/R92fF+GQNSDflj4sP/a6L75Jf+/fgv4h3dz
+	 pLlcMHH8WuuCFBhiOq6J9BXLD+vb5NytRsASW1k3+8qtqAQfghp428UudeOtk4WoVz
+	 vKW2sv+cUt0aduKUhlabL93L4MLq2WP6tswYGmtQMSA70nipyjr9IYLbAqNbN6l2YS
+	 YwVGZqf3SjiEFNIBnky4iplY8OoIpIqqQA3yhnFgcRrDnUuJ1Z4k0aqlcEKMphZn3h
+	 fmA8AN+6mKjcUTCEOE1rSLtVc4HVkoCDedsJNMlz2opuEXyCje+WjsK/uEQhe3zVtQ
+	 ND7iVJmchIAIA==
+Message-ID: <sashiko-outbox-240682@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] ASoC: qcom: q6apm: Wait for SPF to be ready
+ before registering
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261130075333.43354-2-shengchao.guo@oss.qualcomm.com>
+References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
+ <20261130075333.43354-2-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 08:18:44 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,85 +60,209 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT
- type
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, sashiko-reviews@lists.linux.dev
-References: <20261130074144.120573-1-hao.ge@linux.dev>
- <sashiko-outbox-240629@kernel.org>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <sashiko-outbox-240629@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: q6apm: unsynchronized state polling in
+  q6apm_wait_spf_ready()
+- [Medium] ASoC: qcom: q6apm: g_apm published before
+  q6apm_wait_spf_ready() in apm_probe()
+- [Low] ASoC: qcom: q6apm: missing Fixes trailer for apm_probe()
+  readiness fix
+--
 
+commit 783d7c63c014afaa7ef3abe8394a7317a124239c
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-On 2026/11/30 15:56, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] ALSA: pcm: Fixes trailer cites 4eeaaeaea1ce instead of
->   3179f6200188
-> --
-> 
-> commit 22b28b123f8965cc05b0606befd025969a4f6aef
-> Author: Hao Ge <hao.ge@linux.dev>
-> 
->> ALSA: pcm: derive the audio timestamp for the DEFAULT type
->>
->> snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
->> audio_tstamp_config.type_requested is not DEFAULT, while
->> update_audio_tstamp() derives the timestamp from the buffer position
->> only when audio_tstamp_report.actual_type is DEFAULT. The two
->> conditions do not line up for a stream that requests the DEFAULT
->> type. The callback is never called for such a stream, so actual_type
->> stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
->> kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
->> local audio_tstamp that was never written. This path never reaches a
->> driver, so it cannot be fixed driver-side.
->>
->>   BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
->>    update_audio_tstamp+0x728/0x880 [snd_pcm]
->>    snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
->>    snd_pcm_delay+0x258/0x890 [snd_pcm]
->>    snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
->>    snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
->>    __se_sys_ioctl+0x1be/0x340
->>    do_syscall_64+0x138/0x4b0
->>    entry_SYSCALL_64_after_hwframe+0x76/0x7e
->>   Local variable audio_tstamp created at:
->>    snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
->>
->> The reports come from a PipeWire stream querying
->> SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
->> period elapsed interrupt.
->>
->> Also take the requested type into account in
->> update_audio_tstamp(), and derive the timestamp from the buffer
->> position when the caller asked for DEFAULT, which is what the type
->> means.
->>
->> Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> 
-> [Severity: Low]
-> Should the Fixes tag reference 3179f6200188 ("ALSA: core: add
-> .get_time_info") instead of 4eeaaeaea1ce ("ALSA: core: add hooks for
-> audio timestamps")?
-> 
-> Commit 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps") only
-> added the legacy .wall_clock hook.  Commit 3179f6200188 ("ALSA: core: add
-> .get_time_info") introduced update_audio_tstamp(), the type_requested !=
-> SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT guard around ->get_time_info(), and
-> the mismatched actual_type == SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT check.
-> 
+> ASoC: qcom: q6apm: Wait for SPF to be ready before registering
+>
+> apm_probe() sends APM_CMD_GET_SPF_STATE once and ignores the result.
+> At cold boot this is harmless: module loading and PDR lookup delay the
+> probe by tens of milliseconds after the DSP is up, so SPF is listening
+> by the time the command is sent.
+>
+> After an ADSP restart, everything is already loaded and PDR reports the
+> audio PD up at once. The GPR service is added about 0.5 ms after the
+> remoteproc reports the DSP up, and SPF drops a command sent that early
+> without replying:
+>
+>   remoteproc remoteproc0: remote processor adsp is now up
+>   qcom,apr ...: Adding APR/GPR dev: gprsvc:service:2:1
+>   qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+>
+> Once the q6apm component is registered, a sound card whose other
+> components are still bound can bind right away, inside apm_probe(), and
+> issue APM_CMD_SHARED_MEM_MAP_REGIONS before SPF can handle it. The map
+> times out and the card fails to come up:
+>
+>   qcom-apm gprsvc:service:2:1: CMD timeout for [100100c] opcode
+>
+> Poll GET_SPF_STATE before registering the component. Simply retrying
+> q6apm_get_apm_state() is not enough: it goes through
+> audioreach_send_cmd_sync(), whose 5 second timeout makes every dropped
+> command stall the probe, and the card with it, for 5 seconds. Instead,
+> send the command directly and wait only 100 ms for the reply, for up to
+> 5 seconds in total, which is the worst case of the single command sent
+> before. A timed out try is retried at once, while a "not ready" reply
+> or a send failure backs off for 100 ms first. On Nord, SPF answers
+> within 100-200 ms of the restart. If it still does not answer, warn and
+> carry on as before rather than failing the probe.
+>
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-Thanks. I'll wait for the review comments from Takashi and Jaroslav,
-and fold them together with the Fixes tag correction into v2.
+[Severity: Low]
+This fixes apm_probe() registering the component before SPF is ready.
+Should it include a Fixes: tag?
 
-Thanks
-Best Regards
-Hao
+  Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
+
+> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+> index 4cb597d737b16..e7ba6bc931421 100644
+> --- a/sound/soc/qcom/qdsp6/q6apm.c
+> +++ b/sound/soc/qcom/qdsp6/q6apm.c
+[ ... ]
+> @@ -154,6 +156,47 @@ static int q6apm_get_apm_state(struct q6apm *apm)
+>  	return apm->state;
+>  }
+> =20
+> +/*
+> + * Right after the DSP boots, the SPF drops commands without replying. P=
+oll
+> + * GET_SPF_STATE with a short timeout per try instead of the 5 s one of
+> + * q6apm_send_cmd_sync(), so a dropped command does not stall the probe.
+> + */
+> +static bool q6apm_wait_spf_ready(struct q6apm *apm)
+> +{
+> +	unsigned long timeout =3D jiffies + msecs_to_jiffies(Q6APM_SPF_READY_MS=
+);
+> +	gpr_device_t *gdev =3D apm->gdev;
+> +
+> +	do {
+> +		struct gpr_pkt *pkt __free(kfree) =3D
+> +			audioreach_alloc_apm_cmd_pkt(0, APM_CMD_GET_SPF_STATE, 0);
+> +		long rc;
+> +
+> +		if (IS_ERR(pkt))
+> +			return false;
+> +
+> +		pkt->hdr.dest_domain =3D audioreach_gpr_dest_domain(gdev);
+> +
+> +		mutex_lock(&apm->lock);
+> +		apm->result.opcode =3D 0;
+> +		apm->state =3D 0;
+> +		rc =3D gpr_send_pkt(gdev, pkt);
+> +		if (rc >=3D 0)
+> +			rc =3D wait_event_timeout(apm->wait,
+> +					apm->result.opcode =3D=3D APM_CMD_RSP_GET_SPF_STATE,
+> +					msecs_to_jiffies(Q6APM_SPF_POLL_MS));
+> +		mutex_unlock(&apm->lock);
+> +
+> +		if (apm->state)
+> +			return true;
+
+[Severity: Medium]
+Can q6apm_wait_spf_ready() race with apm_callback() on apm->result.opcode
+and apm->state?
+
+apm_callback() does not take apm->lock and writes apm->result.opcode before
+apm->state without a memory barrier:
+
+sound/soc/qcom/qdsp6/q6apm.c:apm_callback() {
+    ...
+	case APM_CMD_RSP_GET_SPF_STATE:
+		apm->result.opcode =3D hdr->opcode;
+		apm->result.status =3D 0;
+		/* First word of result it state */
+		apm->state =3D result->opcode;
+		wake_up(&apm->wait);
+		break;
+    ...
+}
+
+When a 100 ms poll times out just as a late reply arrives on apr->rxwq,
+the next iteration can overwrite the reply or observe the stores out of
+order:
+
+CPU0 (apm_probe)                  CPU1 (apr_rxwq)
+q6apm_wait_spf_ready()
+  wait_event_timeout() -> 0
+  ...
+  /* next iteration */
+  mutex_lock(&apm->lock)
+  apm->result.opcode =3D 0;
+                                  apm_callback()
+                                    apm->result.opcode =3D
+                                      APM_CMD_RSP_GET_SPF_STATE;
+                                    apm->state =3D 1;
+  apm->state =3D 0;
+  gpr_send_pkt(gdev, pkt)
+  wait_event_timeout() -> > 0
+  mutex_unlock(&apm->lock)
+  if (apm->state)                 <-- sees 0, treats ready SPF as not ready
+
+Even within a single iteration, wait_event_timeout() can observe
+apm->result.opcode =3D=3D APM_CMD_RSP_GET_SPF_STATE in its condition check
+before apm->state =3D result->opcode is visible, causing if (apm->state) to
+read 0 and sleep for another 100 ms (or fail on the last iteration), while
+leaving the newly sent APM_CMD_GET_SPF_STATE command in flight.
+
+> +
+> +		/* A timeout has already waited, anything else backs off */
+> +		if (rc)
+> +			msleep(Q6APM_SPF_POLL_MS);
+> +	} while (time_before(jiffies, timeout));
+> +
+> +	return false;
+> +}
+> +
+>  bool q6apm_is_adsp_ready(void)
+>  {
+>  	if (g_apm)
+> @@ -906,7 +949,12 @@ static int apm_probe(gpr_device_t *gdev)
+>  	dev_set_drvdata(dev, apm);
+>  	g_apm =3D apm;
+> =20
+> -	q6apm_get_apm_state(apm);
+> +	/*
+> +	 * Once the component is registered a card can bind and send commands
+> +	 * at once, so wait for the SPF first.
+> +	 */
+> +	if (!q6apm_wait_spf_ready(apm))
+> +		dev_warn(dev, "SPF not ready\n");
+
+[Severity: Medium]
+Does assigning g_apm before q6apm_wait_spf_ready() allow a concurrent
+q6apm_is_adsp_ready() call to stall q6apm_wait_spf_ready() for 5 seconds?
+
+prm_probe() calls q6apm_is_adsp_ready() -> q6apm_get_apm_state() ->
+audioreach_send_cmd_sync(), which takes apm->lock and waits 5 seconds for a
+reply.  Because g_apm is already set before q6apm_wait_spf_ready() runs, a
+concurrent prm_probe() can grab apm->lock as soon as the first 100 ms poll
+releases it:
+
+CPU0 (apm_probe)                  CPU1 (prm_probe)
+g_apm =3D apm;
+q6apm_wait_spf_ready()
+  mutex_lock(&apm->lock)
+  gpr_send_pkt() /* dropped */
+  wait_event_timeout(..., 100 ms)
+  mutex_unlock(&apm->lock)
+                                  q6apm_is_adsp_ready()
+                                    q6apm_get_apm_state(g_apm)
+                                      audioreach_send_cmd_sync()
+                                        mutex_lock(&apm->lock)
+                                        gpr_send_pkt() /* dropped */
+                                        wait_event_timeout(..., 5 * HZ)
+  /* next iteration */
+  mutex_lock(&apm->lock)          <-- blocked for 5 s, timeout expires
+
+When CPU1 finally releases apm->lock, time_before(jiffies, timeout) is
+false and q6apm_wait_spf_ready() fails with "SPF not ready".  In addition,
+both q6apm_get_apm_state() and q6apm_wait_spf_ready() read apm->state
+outside apm->lock while q6apm_wait_spf_ready() resets apm->state =3D 0 under
+apm->lock.  Setting g_apm after q6apm_wait_spf_ready() returns would keep
+q6apm_is_adsp_ready() returning false until polling finishes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130075333.4335=
+4-1-shengchao.guo@oss.qualcomm.com?part=3D1
