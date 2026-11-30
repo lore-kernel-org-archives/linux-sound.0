@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796057121;
-	b=nJXddeZgu2sTL/x+ec8F4MrM5Le425flCEnmJQzHVVCptGCXCsY8roFyrnqS6v9AxyDV
-	 tzQyDeLZ84HtYm1/vYHgCM7z90pFlyawUPSw/LZLbECRCVLzNl9NeDBO+jlYVGe5gD6Co
-	 VJSilqc9YtLNlX1wKixNKc7n+t/QsvIO+N4uA91jUqX00U4iF0S5lM4ydTsci4bcPR/Rj
-	 WewdcOq+FROj8F299nxxHv+6nNKi2cLlW5PXUkELdIpdgqGEDiAHwxelYBhM4JkQmIstr
-	 x33WKpIeVgFYnFk7wyI10/tWbHW0V0kuw6RkedLWoUSR1eIGPOA2WJMK0KmdVd+3syQ==
+	b=3i5wVTq9LWyB4LLPqLnDE3GI+3xWGYMUS+Bkqfkk7Zi48IbS5gBZMECtMKfAf8tmDD3M
+	 4c+D3uHLrEnAAvNDZtKPZp/FuqFYiywpyJxuNHg0BUafW9WiBMKbk4zBkBUTBObTJdY2b
+	 nHUJltZCOucY35qdTaKicOz+Lpf1zskSs0NVpkjkvA/AcG+ROgOaeUZYsDp3jxXd8tjmi
+	 yAkt4qnxDJQJwmQq+uJUQOvbwbDpGTd7pSFo+7Lq3VPSg36lmocQPQ4sgN8DxkpD+iPhT
+	 EGTqhhDBjgaYqvgdvSGmzw2hmlSAzkkuUCNqjwpyAtUpO71rGC7/fv3uprwjSMIlxdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796057121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NV3NMQTqOGv9mAxFoCotDbqXuCBpwzu1WzLgecZDMDg=;
-	b=SPjb4mCkWJB0ZbA2EAo2jNK/a1LV/9a8ilbAnxdvjnPy4e+rMkoaSZc5y5aRw9uNQvve
-	 MKrot2/vuVQTO7KiyZfs1juzGGRwhbCNha7mM8t+LueEK4NltZyRHylLMXwYB3zT/yCD7
-	 is9BfFtZx9oxsyYmcnYwSX+KBdhFRxaoHYtALvirh879lNa5hPICYBXtOZhIh/1D5qey0
-	 7Rf0g+uVdkibzaG30X892p64mCbEQ/h0eS+bjcJdl/bzgLqFbhB0cW/DnauDNTzcWnIkQ
-	 JhAfyQPZAn2iGCy2g8SN3JySJjD2jFIXoV7wLwNlkOVr7ErG30xHyPnNL4/aNlpCVwg==
+	bh=wEQWilFpoeNBm+emrDMIuoCux0u+9HvJnBAcf/JtOaM=;
+	b=umSxz7MPzBPdWdxcPTpFgH/eE+HOPg8O3TA4s2poQxkBu8YtvWnrOvJOsOVAZlc9wxyB
+	 RDA8gQTRBu7zS3lk8lbXDrdqIv0nXjqK1GZOVy4syaSM5UtF5vrYP5dr8IWrvxCWAq3ZL
+	 sXWOZ/cyPfFh4n15jy6voZIAImt4IZ9anv+PW5t8SRGksj0fh1pofgOQjiLSc+ql2q3SZ
+	 MJhE76vzQSLfwDJu8y/6PX+b/eSReuwkJu0eaXCB0t7iIKJWUFL+mdnvGikOzADajYhf8
+	 1QE+Q9oYGfIH5RlmtE9X/oxEpJ7267MMaDzp3TAnn8/eOFwqgt0WlBQjB9B5cvYtZpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZTYwK+R;
-	arc=none smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehx3aaDt;
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3526A606A680
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 16:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3526A606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255BF606A6BE
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 16:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255BF606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZTYwK+R
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-53dda625f63so6948596b6e.1
-        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:45:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehx3aaDt
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4cde21f3efcso2760962fac.3
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:45:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057120; x=1796661920; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796057119; x=1796661919; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NV3NMQTqOGv9mAxFoCotDbqXuCBpwzu1WzLgecZDMDg=;
-        b=JZTYwK+RPyuh/hTqtnr4GJ1HKYAwkhIb2DYgo3b+zqwhLRhK/CsGKkp9s7Si3HQ4Ob
-         RjsuKR9YwlP3OCgIsupIUXgDXuTb6kBziKXe9lk21Uc8I2CsSUOmokyW5FEoz/HQzgQK
-         La4IX1XUHbya43OWwaMrkscYpu37aGk0bI/q2/RfJ0P62BJBGgP47BiBjCtC44Z/lf46
-         OsN4Zxxci2/9ArK6iwwdhsPgOfBKbvZ29bmdOsysCUl1vqc52WoP2YTY6rGg6aC4Hkn4
-         CWRPDhAACAINnj9B9pOZWui3K5qvKFRAF9hJzEWlVmeBkoYw15NOQej5rRfyiXj2BiHz
-         Tf+A==
+        bh=wEQWilFpoeNBm+emrDMIuoCux0u+9HvJnBAcf/JtOaM=;
+        b=ehx3aaDtFZHqzDW7WSPKZdW6GEYTGjK8rqHjmfYAze0nYU49/638DP4gYeLthurHqx
+         jkkRH5VgJOUHHtp3odGIVz/jknVQ8FeKQG3cDaRCpQv9AmBQtP21mI0Iw1gNd08q43GI
+         f8TO2Ti7nONYwjd9JbNn2XVBC0epO0/vfoNx2qG1+MPxKdtIj98NQZUd2cRfCISrqNLE
+         o1V5NGH/jVtHstVQb0D7Au28gbVI6pgAfk4bAqqsgg6sLWR5DWy5MbfKVRpa8B7g5Gd9
+         L958+zclXzsq3oP0oqzYcWi32QZZ4YloyXMdk4Tk3JbPO6TKvG95UBNTdBxJnA/1gdDx
+         rE0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057120; x=1796661920;
+        d=1e100.net; s=20260707; t=1796057119; x=1796661919;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NV3NMQTqOGv9mAxFoCotDbqXuCBpwzu1WzLgecZDMDg=;
-        b=KG+aVr3GXe2wDhskg/SA5ygXouVzeclGn9OxweLwgTDJaqM7SQb266tw8j9ynpBOsi
-         01VraVeDa6Ktpg+0JCyRYQQ/joiLuKxAvNADK+JjGi90q+4/vA9CQ2KkIKN+WkdbHlF6
-         0SqrDYx0eSt1XA4XZ01QOGJqAy59ZYBf76LZRu2Mh7dRoqJF0Z2wX//C76zetXNoKG/r
-         qt+9xVPCGb5J0u4CvS30cljsTryuz4mJVu0cbY6MBpW+mt5Czg8f+hw7Weqnwi7HnG27
-         qo032lob7C5SFqdKhK8G4Eru5RwqqgyHWucNuQWTvwcGL8yUMME/YLnrI+YMZORLmLK7
-         sNpA==
-X-Forwarded-Encrypted: i=1; AL+hErEiCRrvnCx+Zr9mAIJ6rpLt9apWB0wY1SZR0pp8MtKAEjkhplc+7eCu7N4n3wkgT9lr6CLYDA31TcbZ1w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WBHp/CebWnPCQuN8UKPAOMcMJugBKNzWxE9bC0bk1vrMHmvct
-	hBnwdTsY5p4pDDlajuqdzY4NklUyuxM/67hJHefGBpZgF4Ihb2USpwF+2XHiM98L
-X-Gm-Gg: AZFdTZeSSkAnwLP1ytkJ8LBFey5Or6fi1rGjtRmVku5vX8/hduMOeqnYoQsJfjtnszY
-	ZJ1taRPh7BUhAX5ZS5DYCvALuM1hX7FPf3TD/gf8WPzB8x04iw2fYyr8ZGegMj9nPkmLWcsGi16
-	kJiPQVjIKmtx+uhk9unKwrwrPCxSQ6EyOT8HLDY7wCFjeF4lcRcEk4C8VvkChpnhwuTfrIaFY9a
-	4k6JLFlfcXvFaKgXvQJ4wFAGiwW5r9ZYarFBHd/Yp3Oi89Wo0VFfXiHkZPKpX+Tg8l5WYdIumMI
-	HyvnnI5dnmSE2q2PCYkt8WIwreRj/Tp+4k7WsvK6l/aVQpSEVl+Su4Kf+csH2NIBsug+UsSPszT
-	UiD8+K+t9f2z1ItDXUIR8t8Vg3TeF3DC+9/J8sAqyCTRPJcD78uB7Dvp1e7/F62S3GWi6cn20lN
-	s1FnQU7x9MqvGbfeasMdJcr8aBqU5ZgBbJEA5qXvQ3PsHP5WoP/LubuoMNVaAdxCRk2EkHDKHAJ
-	0ZlVa0ZVs3B0LTOUFCjMmHYMLPjwy9Z9HNg6dp2SK2IJZd2vUeJHhJGk1qtNUZB8gEnDuXTPHD5
-	KpJGWdxfZ0WJYkPaZEF1jcPi3Fu83e8eBHj2mDGcvVsutA==
-X-Received: by 2002:a05:6808:2391:b0:4d6:9153:2966 with SMTP id 5614622812f47-57a0a5191c1mr32953666b6e.55.1796057120004;
-        Mon, 30 Nov 2026 08:45:20 -0800 (PST)
+        bh=wEQWilFpoeNBm+emrDMIuoCux0u+9HvJnBAcf/JtOaM=;
+        b=K/MH4JDP4bMtmiivbq6qBKjhfo9orxL+Xalkr0QQaBPWgRdOD++GLaptmjMT6ufWdU
+         CENs4i0HvC4C36hkK//yFtSS+Okx6mpCi26GwkYI0/2BH+sNEuyJbul5MyDc01LytAPl
+         8NczRZf8fsZxu+8wAM6EIUC9Gxy2LRJD0B9JVA7Ya1ydYD+zhKV2Z4SOubzcs87u/YJ2
+         Vk/N6svcsAsgQNV5oxy5O/MhKBaSCh63BzgUqazrM5LSMuqQgKAdIw03tPhgpVM0bH3M
+         4dIgH3Yz1m3fe+ciX6STmBygnEHgITg2GpQ64u0LbjC8oOWBdH1IqhOPzMIRaE0fYx3E
+         KtyA==
+X-Forwarded-Encrypted: i=1; AL+hErFhPJuI4mbsJkU4qJc39ibwG/J979ARrZ4P+X2CFE0+cJVuzS0CVbnqTwDRXK9kAQNE5j6+552Nu9HxgA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EQZclytQl5G/Vv1wkhxxMklO4Z+OkCDpk4mNorHF8RHLawpYH
+	0zfmRmNPEbPRte26BttEQjJDrVfC7ZPs7T8i8OyNS9TCDVibH/bT0l/N
+X-Gm-Gg: AZFdTZcnWJHMqaeQvRBDbUAEgBfaMsk/TZqOi8cp3nOdn5TkU1WgXzIOlqRdyehhIip
+	pJB3ZFq4yoax58n3qfoN5yw3/NHSnKBh8OPnZ7MHw3aR+4QCTQX7qMaZM9DQDI+qysADd30iu1m
+	5Fbffgr9EGtZPFF2XcFsc/lmcsrYMPIoSDv+luHoJQhNM2nm90Z+9D3VE1TbYPLHfnExvwIrSOy
+	ljWKBOkllBw8gfodhwHPzkNHOgED2WAlTVr36MLAnmcXh1iDJM9u+i4gO5lkK7EHW+suvBn/D89
+	xp1ve/G4SiCUeV2dTVKDXMO974VnFjw3AjdfdXEboweJR+1noxEw+o1yvA+BXcgmAdvP2I3QYvh
+	rx4Si4blYi1G28WQ+kTaSSvjsky0qbfG6KjMLa2vC2tj92sLl59k6fpOGeaSwF57kyRvEyrizdo
+	6i79EH80JbJOtpIMSHArFXXgx7YEOq8u2dMKcJ2uXSjI/n347z/SXjEYeADwGwoWSrFe8P13Cg8
+	TXw1y1Y5I/0fsxATQCzFoYbTA9HGUc+PXl1RRW4q7Q9bQpEZwHtn6Ij0/57ZkPEn/W4TmOzw3hX
+	So0Gtq8soNKadDFXOAFUk1zUzmU4mcoAf43A6UhQPTqtCw==
+X-Received: by 2002:a05:6871:eb09:b0:4ad:5ca8:dbf7 with SMTP id 586e51a60fabf-4bc77f1d19emr30376455fac.0.1796057118956;
+        Mon, 30 Nov 2026 08:45:18 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.19
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:45:19 -0800 (PST)
+        Mon, 30 Nov 2026 08:45:18 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +86,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	linux-kernel@vger.kernel.org,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>
-Subject: [PATCH v2 15/21] ALSA: mixer_audient: Create matrix programmatically
-Date: Mon, 30 Nov 2026 10:44:22 -0600
-Message-ID: <20261130164428.2930348-16-mrwillporter@gmail.com>
+Subject: [PATCH v2 14/21] ALSA: mixer_audient: add control value caching
+Date: Mon, 30 Nov 2026 10:44:21 -0600
+Message-ID: <20261130164428.2930348-15-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130164428.2930348-1-mrwillporter@gmail.com>
 References: <20261130164428.2930348-1-mrwillporter@gmail.com>
@@ -105,140 +105,340 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Ruppert <arc@gmx.li>
 
-Most Audient devices seem to have a similar mixer matrix with many
-identical channels. The only difference between devices seems to be
-the matrix' dimension. Create it programmatically in a loop rather
-than from the controls table.
+In preparation of id14 support, add control value caching.
 
 Signed-off-by: Christian Ruppert <arc@gmx.li>
 Co-developed-by: Will Porter <mrwillporter@gmail.com>
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_audient.c | 77 +++++++++++++++++----------------------
- 1 file changed, 34 insertions(+), 43 deletions(-)
+ sound/usb/mixer_audient.c | 144 +++++++++++++++++++++++++++-----------
+ 1 file changed, 105 insertions(+), 39 deletions(-)
 
 diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-index 6c625b4734c47..56a9b9c04b369 100644
+index bdfcb7fcf531b..6c625b4734c47 100644
 --- a/sound/usb/mixer_audient.c
 +++ b/sound/usb/mixer_audient.c
-@@ -105,7 +105,7 @@ static const struct snd_audient_ctrl_type {
+@@ -40,6 +40,7 @@ static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
+ #define SND_AUDIENT_CTYPE_FLAGS_SIGNED		BIT(0)
+ #define SND_AUDIENT_CTYPE_FLAGS_INIT_HW		BIT(1)
+ #define SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN	BIT(2)
++#define SND_AUDIENT_CTYPE_FLAGS_CACHE		BIT(3)
  
- 
- struct snd_audient_ctrl {
--	char *name;
-+	const char *const name;
- 	enum snd_audient_type type;
- 	unsigned int channels;
- 	unsigned int hwchannels;
-@@ -134,48 +134,6 @@ static const struct snd_audient_ctrl snd_audient_evo4_controls[] = {
- 		.hwchannels = 1,
- 		.val_offs = 0,
+ static const struct snd_audient_ctrl_type {
+ 	snd_ctl_elem_type_t type;
+@@ -51,7 +52,7 @@ static const struct snd_audient_ctrl_type {
+ 	union {
+ 		long integer;
+ 	} max;		/* for booleans holds physical int value for true */
+-	u32 init;
++	u32 init;	/* hardware and cache are initialized to this value */
+ 	const unsigned int *tlv;
+ 	u8 unit;
+ 	u8 sel;
+@@ -91,7 +92,8 @@ static const struct snd_audient_ctrl_type {
  	},
--	{
--		.name = "Mic 1 Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 0,
--	},
--	{
--		.name = "Mic 2 Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 2,
--	},
--	{
--		.name = "Master Left Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 4,
--	},
--	{
--		.name = "Master Right Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 6,
--	},
--	{
--		.name = "Loopback Left Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 8,
--	},
--	{
--		.name = "Loopback Right Capture Volume",
--		.type = SND_AUDIENT_TYPE_MIXER,
--		.channels = 2,
--		.hwchannels = 2,
--		.val_offs = 10,
--	},
- 	{
- 		.name = "Mic 1 Phantom Capture Switch",
- 		.type = SND_AUDIENT_TYPE_PHANTOM,
-@@ -193,13 +151,27 @@ static const struct snd_audient_ctrl snd_audient_evo4_controls[] = {
- 	{ 0 }, /* sentinel */
- };
+ 	[SND_AUDIENT_TYPE_MIXER] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_INTEGER,
+-		.flags = SND_AUDIENT_CTYPE_FLAGS_SIGNED,
++		.flags = SND_AUDIENT_CTYPE_FLAGS_SIGNED
++			 | SND_AUDIENT_CTYPE_FLAGS_CACHE,
+ 		.len = 2,
+ 		.min.integer = -128 * 256,
+ 		.max.integer = 6 * 256,
+@@ -285,14 +287,33 @@ static inline int snd_audient_set_cur(struct usb_mixer_interface *mixer,
+ }
  
-+static const char *const snd_audient_evo4_matrix[] = {
-+	"Mic 1 Capture Volume",
-+	"Mic 2 Capture Volume",
-+	"Master Left Capture Volume",
-+	"Master Right Capture Volume",
-+	"Loopback Left Capture Volume",
-+	"Loopback Right Capture Volume",
-+	NULL
-+};
-+
- static const struct audient_devinfo {
- 	u32 usb_id;
- 	const struct snd_audient_ctrl *controls;
-+	const char *const *const matrix_names;
-+	const unsigned int matrix_channels;
- } audient_devinfo[] = {
- 	{
- 		.usb_id = USB_ID(USB_AUDIENT_VID, USB_EVO4_PID),
- 		.controls = snd_audient_evo4_controls,
-+		.matrix_names = snd_audient_evo4_matrix,
-+		.matrix_channels = 2,
- 	},
- 	{ 0 } /* sentinel */
- };
-@@ -645,6 +617,8 @@ int snd_audient_controls_create(struct usb_mixer_interface *mixer)
- 	const struct audient_devinfo *info;
- 	const struct snd_audient_ctrl *ctrl;
  
-+	int i;
-+
- 	for (info = audient_devinfo; info->controls; info++)
- 		if (info->usb_id == mixer->chip->usb_id)
- 			break;
-@@ -659,5 +633,22 @@ int snd_audient_controls_create(struct usb_mixer_interface *mixer)
- 			return ret;
- 	}
+-static int snd_audient_raw_get_one(struct usb_mixer_interface *const mixer,
++static int snd_audient_raw_get_one(struct usb_mixer_elem_info *const elem,
+ 			const struct snd_audient_ctrl_type *const ctype,
+-			const u8 cidx, u32 *const value)
++			const unsigned int cidx, u32 *const value)
+ {
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
+ 	int ret;
+ 	__le32 buf = 0;
+ 	s32 val;
  
-+	if (info->matrix_names) {
-+		for (i = 0; info->matrix_names[i]; i++) {
-+			const struct snd_audient_ctrl c = {
-+				.name = info->matrix_names[i],
-+				.type = SND_AUDIENT_TYPE_MIXER,
-+				.channels = info->matrix_channels,
-+				.hwchannels = info->matrix_channels,
-+				.val_offs = i * info->matrix_channels,
-+			};
++	if (cidx >= MAX_CHANNELS)
++		return -EINVAL;
 +
-+			const int ret = snd_audient_add_ctrl(mixer, &c);
++	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE) {
++		if (test_bit(cidx, elem->cached)) {
++			*value = elem->cache_val[cidx];
 +
-+			if (ret < 0)
-+				return ret;
++			return ctype->len;
++		} else if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
++			/*
++			 * GET_BROKEN controls are write-only: an invalid
++			 * cache entry does not trigger a GET.
++			 */
++			return -ENODATA;
 +		}
 +	}
 +
- 	return 0;
++
+ 	ret = snd_audient_get_cur(mixer, ctype, cidx, &buf);
+ 	if (ret < 0)
+ 		return ret;
+@@ -304,43 +325,55 @@ static int snd_audient_raw_get_one(struct usb_mixer_interface *const mixer,
+ 
+ 	*value = val;
+ 
++	set_bit(cidx, elem->cached);
++	elem->cache_val[cidx] = val;
++
+ 	return ret;
  }
+ 
+-static int snd_audient_raw_set_one(struct usb_mixer_interface *const mixer,
++static int snd_audient_raw_set_one(struct usb_mixer_elem_info *const elem,
+ 			const struct snd_audient_ctrl_type *const ctype,
+-			const u8 cidx, const u32 value)
++			const unsigned int cidx, const u32 value, bool force)
+ {
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
+ 	int ret;
+ 	u32 val;
+ 
+-	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
++	if (cidx >= MAX_CHANNELS)
++		return -EINVAL;
++
++	if (force) {
+ 		val = !value;		/* just make it different */
+ 	} else {
+-		ret = snd_audient_raw_get_one(mixer, ctype, cidx, &val);
+-		if (ret < 0)
++		ret = snd_audient_raw_get_one(elem, ctype, cidx, &val);
++		if (ret == -ENODATA)	/* GET_BROKEN and not cached yet */
++			val = !value;	/* just make it different */
++		else if (ret < 0)
+ 			return ret;
+ 	}
+ 
+-	if (val != value) {
++	force = force || (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN);
++
++	if (force || (val != value)) {
+ 		__le32 buf = cpu_to_le32(value);
+ 
+ 		ret = snd_audient_set_cur(mixer, ctype, cidx, &buf);
+ 		if (ret < 0)
+ 			return ret;
+ 
+-		return 1;
++		set_bit(cidx, elem->cached);
++		elem->cache_val[cidx] = value;
+ 	}
+ 
+-	return 0;
++	return val != value;
+ }
+ 
+ 
+ static int snd_ctl_audient_boolean_get(struct snd_kcontrol *kctl,
+ 				       struct snd_ctl_elem_value *ctl_val)
+ {
+-	struct usb_mixer_elem_list *const list = snd_kcontrol_chip(kctl);
+-	struct usb_mixer_interface *const mixer = list->mixer;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
+ 
+ 	const unsigned int nchan = snd_audient_kctl_channels(kctl);
+ 	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
+@@ -353,13 +386,17 @@ static int snd_ctl_audient_boolean_get(struct snd_kcontrol *kctl,
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < hwchan; i++) {
+ 		u32 buf;
+ 		int ret;
+ 
+-		ret = snd_audient_raw_get_one(mixer, ctype, base + i, &buf);
+-		if (ret < 0)
++		ret = snd_audient_raw_get_one(elem, ctype, base + i, &buf);
++		if (ret == -ENODATA)	/* unknown write-only value: off */
++			buf = ctype->min.integer;
++		else if (ret < 0)
+ 			return ret;
+ 
+ 		ctl_val->value.integer.value[i] = (buf == ctype->min.integer)
+@@ -375,8 +412,8 @@ static int snd_ctl_audient_boolean_get(struct snd_kcontrol *kctl,
+ static int snd_ctl_audient_boolean_set(struct snd_kcontrol *kctl,
+ 				       struct snd_ctl_elem_value *ctl_val)
+ {
+-	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kctl);
+-	struct usb_mixer_interface *mixer = list->mixer;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
+ 
+ 	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
+ 	const struct snd_audient_ctrl_type *const ctype
+@@ -389,13 +426,16 @@ static int snd_ctl_audient_boolean_set(struct snd_kcontrol *kctl,
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < hwchan; i++) {
+ 		u32 buf = ctl_val->value.integer.value[i] ? ctype->max.integer
+ 							  : ctype->min.integer;
+ 		int ret;
+ 
+-		ret = snd_audient_raw_set_one(mixer, ctype, base + i, buf);
++		ret = snd_audient_raw_set_one(elem, ctype, base + i, buf,
++					      false);
+ 		if (ret < 0)
+ 			return ret;
+ 
+@@ -409,8 +449,8 @@ static int snd_ctl_audient_boolean_set(struct snd_kcontrol *kctl,
+ static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
+ 				   struct snd_ctl_elem_value *ctl_val)
+ {
+-	struct usb_mixer_elem_list *const list = snd_kcontrol_chip(kctl);
+-	struct usb_mixer_interface *const mixer = list->mixer;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *const mixer = elem->head.mixer;
+ 
+ 	const unsigned int nchan = snd_audient_kctl_channels(kctl);
+ 	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
+@@ -423,13 +463,17 @@ static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < hwchan; i++) {
+ 		s32 val;
+ 		int ret;
+ 
+-		ret = snd_audient_raw_get_one(mixer, ctype, base + i, &val);
+-		if (ret < 0)
++		ret = snd_audient_raw_get_one(elem, ctype, base + i, &val);
++		if (ret == -ENODATA)	/* unknown write-only value: minimum */
++			val = ctype->min.integer;
++		else if (ret < 0)
+ 			return ret;
+ 
+ 		if (val < ctype->min.integer)
+@@ -450,8 +494,8 @@ static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
+ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
+ 				   struct snd_ctl_elem_value *ctl_val)
+ {
+-	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kctl);
+-	struct usb_mixer_interface *mixer = list->mixer;
++	struct usb_mixer_elem_info *const elem = snd_kcontrol_chip(kctl);
++	struct usb_mixer_interface *mixer = elem->head.mixer;
+ 
+ 	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
+ 	const struct snd_audient_ctrl_type *const ctype
+@@ -471,12 +515,15 @@ static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
++	/* serializes the transfers and the cache, also between gets */
++	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < hwchan; i++) {
+ 		s32 val = ctl_val->value.integer.value[i];
+ 		int ret;
+ 
+-		ret = snd_audient_raw_set_one(mixer, ctype, base + i, val);
++		ret = snd_audient_raw_set_one(elem, ctype, base + i, val,
++					      false);
+ 		if (ret < 0)
+ 			return ret;
+ 
+@@ -517,6 +564,8 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 	struct snd_kcontrol *kctl;
+ 	struct usb_mixer_elem_info *elem;
+ 
++	int ret;
++
+ 	knew.iface = SNDRV_CTL_ELEM_IFACE_MIXER;
+ 	knew.name = ctrl->name;
+ 	knew.info = snd_ctl_audient_info;
+@@ -524,7 +573,9 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 						   ctrl->hwchannels);
+ 	knew.tlv.p = ctype->tlv;
+ 	knew.access = SNDRV_CTL_ELEM_ACCESS_READWRITE
+-			| SNDRV_CTL_ELEM_ACCESS_VOLATILE
++			| ((ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE)
++			   ? 0
++			   : SNDRV_CTL_ELEM_ACCESS_VOLATILE)
+ 			| (ctype->tlv ? SNDRV_CTL_ELEM_ACCESS_TLV_READ : 0);
+ 
+ 	switch (ctype->type) {
+@@ -540,13 +591,30 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 		return -EINVAL;
+ 	}
+ 
++	elem = kzalloc_obj(*elem);
++	if (!elem)
++		return -ENOMEM;
++
++	elem->head.mixer = mixer;
++	elem->channels = ctrl->channels;
++	elem->head.id = ctype->unit;
++	elem->control = ctype->sel;
++	elem->get_cur_broken = (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE)
++			&& (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN);
++
++	/*
++	 * A failed probe transfer must not fail the card: warn and keep the
++	 * control.
++	 * We don't initialize the cache: This will be done implicitly when
++	 * the control is first successfully accessed.
++	 */
+ 	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_INIT_HW) {
+ 		int i;
+ 
+ 		for (i = 0; i < ctrl->hwchannels; i++) {
+-			int ret = snd_audient_raw_set_one(mixer, ctype,
+-							  ctrl->val_offs + i,
+-							  ctype->init);
++			ret = snd_audient_raw_set_one(elem, ctype,
++						      ctrl->val_offs + i,
++						      ctype->init, true);
+ 			if (ret < 0)
+ 				usb_audio_warn(mixer->chip,
+ 					       "%s: cannot set channel %d (%d)\n",
+@@ -554,22 +622,20 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 		}
+ 	}
+ 
+-	elem = kzalloc_obj(*elem);
+-	if (!elem)
+-		return -ENOMEM;
+-
+-	elem->head.mixer = mixer;
+-	elem->channels = ctrl->channels;
+-
+ 	kctl = snd_ctl_new1(&knew, elem);
+ 	if (!kctl) {
+-		kfree(elem);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto free_elem;
+ 	}
+ 
+ 	kctl->private_free = snd_usb_mixer_elem_free;
+ 
+ 	return snd_usb_mixer_add_control(&elem->head, kctl);
++
++free_elem:
++	kfree(elem);
++
++	return ret;
+ }
+ 
+ 
 -- 
 2.47.3
 
