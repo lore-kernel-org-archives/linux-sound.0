@@ -1,41 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027991;
-	b=M6Lg9lszPNUGSZTHxPJZM5FDzmbMw5NmXZ7M6twEOuxf23eK2Y0oBHhovSOxLy0AWK/K
-	 mVEd4RH7sByXT7Rqecyz582GeLYljPW95U+M6PW3b38ET2Bt8tjEIwGi7k+iP30d4J+vX
-	 m5aAiTDmloUKfImsooi4mN1XFNyvrAVEMRDvp7dw4mfzj7yfMGjV4sFT5lfuksaoGPeng
-	 04gam+fiTqFswQ6mGR5wvg1eSg28rk6HjHUeU6Wm0PSugso27geKMzgWvA7GVoA4iSfPE
-	 29iUlfllZDtBJ6DfuNjo+RxXACiO2fCK1Gi0Ao4AUNzRXGaSEYwjghfIXn54oBb2xhQ==
+	t=1796028241;
+	b=j+dmAhETPoUoMlTcLijHzAd45TFudXS2Aj/1vpivtwSSrmnsY+aOgNQNuOUlHaaFp0kD
+	 ZxEYa/LqPIGARw+ChSaIhvA3tTqD3iV/Txr1Op32rOcBIe/bk6B0NjGUIXWJRkPEXyGcV
+	 HqQ82/LvHNAGMDrvtn6UokHxTAUtFMj8p6Cm07pStd9UJSC52aO7lkrC8q/y0F1YDFp2I
+	 x8Ve47vLxhbv6WSz4s2z5/sv8NlMRQIM1eZC5Rds1RH914223aNCAb3bBtGGVDq+4Sy9a
+	 mIVTF5Ckcb5xwaodrHjl92PnUXa+ILN0hCnM1xyK7t7egoM+089OqO0Bd2GOjA14B+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027991;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=N3d5LK9x5JUNQ5T2aYN2b5pKcPbmU43WlpOaEdRKUgA=;
-	b=Gdv2c1gVf4sfpimXwG+zRPh/0d0ZrECERvePY4+KSmMKV7Rp5t82k+X9wdy6HUwi6Cve
-	 RTs3KNWzVLZBeJ95bl4XC7+gR1WjpeN/9yy9wkhHEGy9wxH/odFsDLd9H4fr+lcFk+8x9
-	 uCC26NAxDYxTcvx3+L6Rioqn2YcOTygy/IjE/+Pq+zJ/6Gkw7y0Y4zqviwiEW5N5M1+Ar
-	 pcCc0p3YxGM4jBj2pagEBwpjhuCrq/lwZ3URVBXTWrX2XAhuMG37dJdTib7xhdPAguP/+
-	 7U/OY7JL83WwPlMb5iNvKn3Q2q5WXYlWC9p+9xDkVwBYn7h6nxyYrXPPeXzLpc8rwxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028241;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FARC3ItaaBTrFgnSgCcNdQ8d9CEDAoyI0GS3PPjbLGo=;
+	b=VzzS09hImzPAiLkPu7acwRemdvzqN6eZCoPZsLoDf8KzIHWesmC/Yy/VnHDIYYMRbs1z
+	 YQOCmNnX2PYt2rdM6M65jm0GPbNSVDkKLC9UFchX0cxPwi4SQrivosBDOAYUZFifN/vvG
+	 vHr+oEi6WkTw2wHAPquhogh9WXyDWcP/b7V0rYeIXS9gjAyjsmAMZ3ukDXm6gT2nzyHwP
+	 PLV21Sx1RKadqaYl0W+oGiQKWEonDejIyeAZzqvEJOvwpvvtBCnET4OkXfUkrLtw0H28u
+	 SlBCNtUrD0DS2eO4UXnCtRiwi7rDtOoXi3IZerh1MJTSq3jvZb5xOGbt/+3kwnUv0Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21B55606A31C
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B55606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8DxFbVLNg1razgkAA--.8749S3;
-	Mon, 30 Nov 2026 16:39:39 +0800 (CST)
-Received: from [127.0.0.1] (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJDxBc1CNg1r6Tk4AA--.17494S2;
-	Mon, 30 Nov 2026 16:39:32 +0800 (CST)
-Message-ID: <1441643b-65f4-4665-af7b-51b89e297ef3@loongson.cn>
-Date: Mon, 30 Nov 2026 16:39:30 +0800
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YfBN9Orp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=brrfVzUs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB5A606A69E
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB5A606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YfBN9Orp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=brrfVzUs
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU7ahiT1461852
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:43:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=FARC3ItaaBTrFgnSgCcNdQ8d
+	9CEDAoyI0GS3PPjbLGo=; b=YfBN9OrpAGh0hglBQ8C4+xsTkYRN3sS3tQfl8+oX
+	MBPi81+aBlzQfp+fAwiwVVnj2ltMf9RHwwTZxVpucHwAOQSxBH3dFW8kC/PfV6eX
+	evBpQW2A/cJHSVTgopzDJk7RkVtMPxEhDgqgvvR8Ek/YsSlh7KSrK4ECZg/ws219
+	M3lvRxU2LAqzIg3bYUwnMsx6m3CMOciz0+j04qEU0LyQGdnZxbw7g81jjKiN3Oyj
+	BwoSDvaDCi3aD+fHUZExBCMjj62dQpBBt2VPjowMinQgmN3Gp6ajKgTufvEB8HBz
+	eAgg2sav7p6SvL8CjsEu/WsjvZk4xxa1BVv7k54b3CryPg==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfr8h6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 08:43:58 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386ad819860so3629845eec.0
+        for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 00:43:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796028238; x=1796633038; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FARC3ItaaBTrFgnSgCcNdQ8d9CEDAoyI0GS3PPjbLGo=;
+        b=brrfVzUstGNey4J7jQNRxx0IwR/XyurEJCloO+O/edAzotAHkGfxrKNc5WA2DGA7Sl
+         5Wc9JJQ0fKSgceF46mL5vKL45NHkppp02bhIeWNrCnzFbQMZsCHedanMNDbKGfuegVst
+         OdmpaMfALE5RvkB8CftR9NGyXWXx2/sDPj4ylxUiGuCtHy4ZQ+NR+KYWxFwZ2f9/viiD
+         lrdCVTXSaYE5QCJrAR60rbRZ33Wsy8QzbJXITuW6s81gH5iZV2bgdJN7XpRYhRP1l2mL
+         J+C6ZjAoiFUMv7z8NJGZ950LcoZRFawcIQlZ2Yv4tGZGF0ncImgVY142zJDG8pa87vHu
+         P3DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028238; x=1796633038;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FARC3ItaaBTrFgnSgCcNdQ8d9CEDAoyI0GS3PPjbLGo=;
+        b=g1YTt7b/VLRP5tWfX0MeIG7PBLK8GkvLfZpoPjzxdVIwsSH/BhZbiejAhhhcjNXcfo
+         gJtsbHT/vUttB17J6koPvxLo0y0+WAsk7Sc7rH2NzshOY6b2Yd8xEQQMFA9lm+N7OTAJ
+         F8L3cg5z123ctgB82FLwhiLT6KjCD6CKbixUK/AFa3FR7inpV1Di8A7faf17Tdvq+u9m
+         rUbMK1X+M0N8FWx7Scx2DRSX/zrN0tPI5ObqMLITMqRjoa1x7MLzXy8Zkx1b3WpcQV/u
+         /awIZ5QbOneK6Z7MG9rTW+sE7kNu8rFgOQV5DyJlLqT6TYua1hu7nRywlci9GraebJYI
+         2y1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGWqeJtOqsxKB7oNcPidWWh+xdFjcO7nCRL5gzMG29bO5a5l3DqxT/bx+yZ13tRFklF2qQ4WB8bWt5A9Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Zab4kMSjz+LfSaVjguWhoEE5YqlSUW/8qf63rcPZzZ9qsH7ze
+	1Cxh1DrzqxXHV3bDGQkemByuH5sqUSSc282M30CYD74kRogbxQQ0yayW0dOqgdB94LbpZUgicMZ
+	MbRtTNVXwGCiRZ51sDikthqBpVN8vwRMaWJMSBOv8H1J8EhdaOkstVIFdnmFUjsdA+A==
+X-Gm-Gg: AZFdTZc+zG7U7cMdEww4EiPHDkpO3jxX3lC4LY+G7yo/YMJa6Kh7VbtkOmkxbhswiV8
+	RZr/J0HItsaUf8XXogzsyAI4OECeKaYm5wTb8I0UPAH3FKq8P9dsLkcfU+j+HYBxpi6/IDcBobL
+	nsoMuwF30tkR0mpunHFoQH0Ra0vl9mejZVN8dG9Y7DeihPAUQAt7WlSdzwwlA029o8yTw1jqV/S
+	PSsaPXZqBI5pX55TM6jP0/PWoBdccN9FTlXD+7DLwdh+T3w5OwDnWa08Tbp0iyxc/GTxRU8q8Ge
+	UAFmPZxFMwapwyW/ryAqCi3KiBa81cp51pPiP3cohwXOLGeINd+qyQzz8c/6+hkZa6yoe2PokqP
+	nFcrb1FB5aftZKakxFD8XnEB4MVBXXJprrFdlD6Y98LIvziciClDIbNmO5AC25ld19kaCONqimF
+	syHCOLq8gGgd2C0q89
+X-Received: by 2002:a05:7300:2290:b0:379:24d9:cb98 with SMTP id 5a478bee46e88-3856925c033mr35980788eec.0.1796028237767;
+        Mon, 30 Nov 2026 00:43:57 -0800 (PST)
+X-Received: by 2002:a05:7300:2290:b0:379:24d9:cb98 with SMTP id 5a478bee46e88-3856925c033mr35980763eec.0.1796028237272;
+        Mon, 30 Nov 2026 00:43:57 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm122322024eec.11.2026.11.30.00.43.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:43:56 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:43:51 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        mohammad.rafi.shaik@oss.qualcomm.com,
+        bartosz.golaszewski@oss.qualcomm.com,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5] ASoC: qcom: audioreach: support multichannel PCM
+ formats
+Message-ID: <aw03Rzw8n36kNFtQ@QCOM-aGQu4IUr3Y>
+References: <20261118151847.2702711-1-zhangfei.gao@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -45,82 +128,57 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ASoC: loongson: Check sysclk in hw_params
-To: Li Jun <lijun01@kylinos.cn>, lgirdwood@gmail.com, broonie@kernel.org,
- perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org,
- Binbin Zhou <zhoubb.aaron@gmail.com>
-References: <20261130080038.789541-1-lijun01@kylinos.cn>
-From: Binbin Zhou <zhoubinbin@loongson.cn>
-In-Reply-To: <20261130080038.789541-1-lijun01@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJDxBc1CNg1r6Tk4AA--.17494S2
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEHCGsM2X0J1QAAsQ
-X-Coremail-Antispam: 1Uk129KBj93XoW7KF4rZFy5tr1fCF4kXF1xtFc_yoW8Gw47pw
-	nxC390gr45tFy3A3ZIqr4rJryrA345CFnrWa17t34UGr9Iv3ZY934xGF4UXrW7uFy5Ga4j
-	vry8GrW8GFyDGacCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9jb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	AVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
-	8JMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r1Y
-	6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7IU8uuWJUUUUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118151847.2702711-1-zhangfei.gao@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfXz2mwJ0Hzdv8h
+ upPMgiBtta8zLE16QeKVlHPL9Y+FJJbCXTHw+BzUcTbTYCYWSpWzvCYe6RNND+0fxVBPBqxpCIV
+ KJNchojDkNrEVBMD1PG7JNEeu7t0kT4=
+X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0d374e cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=Wirq7ww_2wIBFH4XvEAA:9 a=CjuIK1q_8ugA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: _a-6vI8WVbL12I4KavUZgOtyIUwZm6om
+X-Proofpoint-GUID: _a-6vI8WVbL12I4KavUZgOtyIUwZm6om
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfXzHha8MFqQfup
+ ZsAjVC8/9J28l9WMntszGqSoJpA4yeAsdBJ060ZLEXdFlEX3tRE7jWFi85AOC+DTstIYjTxRDls
+ pmFSEhQGIIDgpsV5O/ThZenCdlTM0mbo1rbL092hTk0Ux3ALRmoWZkhYrTxMVcetzFsuGsSgLto
+ 6zfEWYVjkgz48Ts7ZRvh5mwTTX8LbZXRtJiDWINfNIiJbvx1nw/06NGuuWHdkKoipsfVJDI3b9b
+ KhqTUTXXFgWt/PXOnVVVP4dlJazlazTgUEnvMWisx4BqqvgYHp/T+DyNaMENiD2dHswEb8+vFPp
+ oR6LoMNQ35BOP2AiSs5XlfzJ2eO97bUAZEj3R5xjWfLpK6+PTShVD597S0E38ojdyUyiBhFRcYO
+ PHxvTm8FMvlNLXOD2LzawPQRjHfO+HvtwYRSQHBMlYot5ai7NMyNp1ZYaayWcclV5SDSHsDLXE6
+ LIHQE9iMmz4FXuR+HkQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300034
 
-Hi Jun:
-
-Thanks for your patch
-
-On 2026/11/30 16:00, Li Jun wrote:
-> loongson_i2s_hw_params() uses i2s->sysclk as a divisor when computing
-> the bclk and mclk ratios, so a zero sysclk would cause a division by
-> zero.
-> Return -EINVAL before the revision switch when sysclk is zero.
+On Wed, Nov 18, 2026 at 11:18:47PM +0800, Zhangfei Gao wrote:
+> AudioReach currently rejects PCM streams with more than four channels in
+> the PCM and shared-memory media format paths.
 > 
-> Fixes: d84881e06836 ("ASoC: Add support for Loongson I2S controller")
-> Signed-off-by: Li Jun <lijun01@kylinos.cn>
-> ---
-> changelogs:
-> --add Fixes message.
-> ---
->   sound/soc/loongson/loongson_i2s.c | 5 +++++
->   1 file changed, 5 insertions(+)
+> This prevents TDM links that expose more channels, such as the 6-channel
+> playback path used on SA8797P Ride, from being configured.
 > 
-> diff --git a/sound/soc/loongson/loongson_i2s.c b/sound/soc/loongson/loongson_i2s.c
-> index 438bbae0888f..76741ec139fe 100644
-> --- a/sound/soc/loongson/loongson_i2s.c
-> +++ b/sound/soc/loongson/loongson_i2s.c
-> @@ -73,6 +73,11 @@ static int loongson_i2s_hw_params(struct snd_pcm_substream *substream,
->   	u32 mask;
->   	u32 val = 0;
->   
-> +	if (!sysclk) {
-> +		dev_err(i2s->dev, "invalid sysclk\n");
-> +		return -EINVAL;
-> +	}
-I think this check is unnecessary.
+> Reuse q6dsp_map_channels() to support multichannel PCM formats and use
+> the common PCM channel limit definition.
+> 
+> Reviewed-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+> Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+> ---
+> 
+> v5: Rebased onto sound.git/for-next at fcfcd6db32adbd and resolved the
+>     conflict with commit 347e02073b08 ("ASoC: qcom: q6apm-lpass-dais:
+>     Reset the codec DMA channel map in hw_params").
 
-Based on the function call path:
-loongson_card_hw_params() --> loongson_i2s_set_dai_sysclk()
-it is clear that the check for `ls_card->mclk_fs` in 
-`loongson_card_hw_params()` is sufficient[1].
+It doesn't apply to next-20261127. You might need another rebasing.
 
-[1]: 
-https://elixir.bootlin.com/linux/v7.3/source/sound/soc/loongson/loongson_card.c#L139
-> +
->   	switch (i2s->rev_id) {
->   	case 0:
->   		bclk_ratio = DIV_ROUND_CLOSEST(clk_rate,
-
--- 
-Thanks.
-Binbin
-
+Shawn
