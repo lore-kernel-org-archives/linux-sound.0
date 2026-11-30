@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074896;
-	b=cBM/hC936E1jugaFxO18FqieapAay8gEl5riCI4cVfZ4j9aN4yi6+s8yQmZCXirDFZ2m
-	 KRBniu6wgA8AuGWb7wOdPEZbTzPWlZyvRyBfFT3uSYQqLtmywscBmkgI5GHRrNgwNmg8j
-	 38dw/XDjlEqQkqCAQuAEHTn/WX/EZZ0TxQiEPp5JVjqd8LqZGydsyN3DUPkxYBCltsH4J
-	 9lmP69kOouGjZImsJVn5ZXmD2UAtUr1r5yGl4eG4w1islVtFcwmHkyo2gQlci5LKQ8p3C
-	 E0775T46klOguWqcLWyKGjZ33s0TGhWXbpDKGxaj6cPyDXxwgdQaVT6FlEt+eJk2eoQ==
+	t=1796074897;
+	b=J7vf9w8MeaBfj4IC+5G3CbzP6ghDuLM9m25l1d3TWFcFuyoG3h1RvgJjYQHbQ5WBevsI
+	 iSeZTlbAyzlKkeUoyfwphUOqUXDYEp+cfoteph9YzFOKq2LcCvul2fFFpmgD4rK+CljDz
+	 HRFGjD9PpZVCcL165kO9B14g9ZDozZc96/kgz83D7Ak7IsrSA12Fy1MQvM/DZYELEqQWR
+	 xsdtTv9rBXEcUpM8cgbWy99YAt055Gb2+FkHZg2wc/UB3c1HdqhOKI/YyeadPsQp3dLzy
+	 vgBREaTOdxI0cU5z0GEKXDrYt/eE2jNXYJqYRIqwXf3MKSAlcQ2wEMyG5clV3FEqbYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074897;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SAUsWKqM63IztsRkwLPPKosk8UE9uqKYvCCwXp4SH/E=;
-	b=HrJ5WaPR/TP7qnEOZj65CBso4ZiWW+zaOEI4t39BZnANpqCLjALE9PAv+Hu26tPAuF/s
-	 fdbMazWaYgQEV01CqXWwDGeRNFTvOFMrD/ttHFGsowUcZYTWuCtAF2NrWLbANngPoONzR
-	 muX2kG/G0T1O1OuXp1Aae9cCSE8QBi8i8P9F1Hcyj/7xwn99Mvf6nympaH6JHRbsBvqcm
-	 CbQIYgM2svI1lzCIhvGEObKhZV0TlOSYhAOLxqP+7wrWEyBeZ9D9J+KOUWYEkWoRMrTQ4
-	 Ey7pGFkKXFyvtWefjyGBpy+poY5NORdnRwc2o3ayqT/IMfyqTI+6yy3IBgogmJ0fj/A==
+	bh=kZQZcBXB7Lnc/QLfPc7NJNXDFYE1rN910XUFD2pH7n0=;
+	b=xXX8TlQDGrMPQ8t7lGzCMxdHhrWBSrEJqGwD6b7JULneCJQuO2JJVVdhuyqCIwS+aXGm
+	 fM5bjJ219VorTPtQihuqjNVoTua+fGyatqr82XGCTz6M8EF81MNI7a4zUNVEb5ryjsTAE
+	 D841WJJop5rO20WDJt3cpfwMnIXYFwFpM9GH+HK3NmNEQU8zTAUNiELBB/U4DFMhLb37F
+	 e5hCMQo5zLP0D3ZNUlGltux9b2mooAEo5gzWhlQSljeNewDeWpQAfkpD53Egeo5yaiWdJ
+	 N7T/78NgiDESbBLmntzge7nqpPBdn9NTKXYPzyNSqSHscQeZ6KXXE80jhO8BnMegaFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VN+Jo0nC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oag8FJb4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8016C606A31A;
-	Mon, 30 Nov 2026 21:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C588E606A31A;
+	Mon, 30 Nov 2026 21:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VN+Jo0nC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 805D81F000C1;
-	Mon, 30 Nov 2026 21:41:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oag8FJb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB0191F000C1;
+	Mon, 30 Nov 2026 21:41:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074895;
-	bh=SAUsWKqM63IztsRkwLPPKosk8UE9uqKYvCCwXp4SH/E=;
+	s=k20260515; t=1796074896;
+	bh=kZQZcBXB7Lnc/QLfPc7NJNXDFYE1rN910XUFD2pH7n0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VN+Jo0nCFtzTfk7RIJuVAmPjyry7dZKp/n+xxL0TDqJ25DNas6yLulX3h4nGnFCct
-	 HZMVT6FLvPe0W0fe4jH/KQiPLxHSrMDP2oYNWmyViMHMq5BlPU2qn8UTGUP6JpwI1Z
-	 K9tQDjb5qMZBNpjTduyMTiICz4Lw8TwQNhM6onkpSRkbV7oc6gilF/5lwonnUu6kHP
-	 bQHEQMagZFrMIQt0BsIe04YuFpHFWj6xRrmN0PWuD8xM1pjI6mlC+Ha42R4oQNmC/J
-	 df1bXePfaxsCdZPRAXp96nmZ1jK2Y8+GH6Wb4j2Iio227RUN8EwkqhP4WhKSf4M+qA
-	 0IbCQO/X3Uyng==
-Message-ID: <sashiko-outbox-242028@kernel.org>
+	b=Oag8FJb4vk+RVcuE+FhilzJF+1JNOxVWfyu+nZazkmlqBm5rL4a7MbbdG9WbHgKwx
+	 Li+keaRxhKl5pATRpCq341m2ROh7/PptFnceviq34ceN1EGEcRzIjYbT85UNMs9wqd
+	 eeJI4fjgEY3j5Zf/3CWm7puxKd9XBXv1wBcJ80/ki/j00NiZ79JGqHi3w1YI8ohw8A
+	 vFO756yFMln/5TNg5CaH6jD5a7HEMvZYNrpzJPv0J5Sy2viZaxJR5IADrhB1ou1sqO
+	 KthbkT7SCgTc7bGhMlipbChrYCf707xh2D1/SgRacrmWzvyrfF1NWh3z3Vc1uNEBAC
+	 ngwoeMIbmILkg==
+Message-ID: <sashiko-outbox-242030@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/24] ASoC: qcom: audioreach: send static cfg blobs
- to speaker protection modules
+Subject: Re: [PATCH v3 09/24] ASoC: qcom: audioreach: add control link
+ support to graphs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130212258.7376-16-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261130212258.7376-10-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261130212258.7376-16-srinivas.kandagatla@oss.qualcomm.com>
+ <20261130212258.7376-10-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:41:35 +0000
+Date: Mon, 30 Nov 2026 21:41:36 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,113 +61,217 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ASoC: qcom: audioreach: OOB read in
-  audioreach_speaker_protection_send_chunk()
-- [Medium] ASoC: qcom: audioreach: audioreach_sp_cfg_walk() fails on
-  last sub-word param
+- [High] ASoC: qcom: audioreach: control link stride and param_size
+  mismatch
+- [Medium] ASoC: qcom: audioreach: underflow and infinite loop in
+  audioreach_parse_cl_tokens()
+- [Medium] ASoC: qcom: audioreach: control link leak on widget load
+  failure
 --
 
-commit a2ac38e54e671bee64442aeeeeb762fae56eebb2
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit 79d56824195656faded237187b75357136cd2fac
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
+ASoC: qcom: audioreach: add control link support to graphs
 
-This commit parses static topology configuration blobs for the speaker
-protection modules into 8-byte-padded parameter chunks and sends them to
-the DSP via APM_CMD_SET_CFG commands before enabling the modules.
+This commit parses control link tokens from the topology into a
+per-subgraph list and appends deduplicated control link configurations to
+the APM_CMD_GRAPH_OPEN command packet.
 
 > diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
 ioreach.c
-> index 0701006278094..436d33ea568e3 100644
+> index aa1f4e2967647..afa8e0159570e 100644
 > --- a/sound/soc/qcom/qdsp6/audioreach.c
 > +++ b/sound/soc/qcom/qdsp6/audioreach.c
+> @@ -109,6 +109,26 @@ struct apm_mod_conn_list_params {
+> =20
+>  #define APM_MOD_CONN_PSIZE(p, n) ALIGN(struct_size(p, conn_obj, n), 8)
+> =20
+> +/* Control Links */
+> +struct apm_control_link_obj {
+> +	u32 peer1_mod_inst_id;
+> +	u32 peer1_mod_port_id;
+> +	u32 peer2_mod_inst_id;
+> +	u32 peer2_mod_port_id;
+> +	u32 num_props;
+> +	struct apm_prop_data intent_data;
+> +	u32 num_intents;
+> +	u32 intent_id_list[MAX_INTENTS];
+> +} __packed;
 
 [ ... ]
 
-> +static int audioreach_sp_cfg_walk(const u32 *word, u32 num_words, u32 ii=
-d,
-> +				  u32 first, u32 *next, u8 *dst, u32 max_bytes)
-> +{
-> +	u32 pos =3D first, bytes =3D 0;
+> @@ -442,6 +465,47 @@ static void audioreach_populate_graph(struct q6apm *=
+apm,
+> =20
+>  		apm_populate_sub_graph_config(sg_cfg, sg);
+> =20
+> +		list_for_each_entry(clink, &sg->control_link_list, node) {
+> +			bool dup =3D false;
+> +			int k;
 > +
-> +	while (pos < num_words) {
-> +		u32 param_size, payload_words, avail, rec_bytes;
+> +			/* Both subgraphs usually declare the link, send it once */
+> +			for (k =3D 0; k < nlink; k++) {
+> +				struct apm_control_link_obj *o =3D &cl_data->link_obj[k];
 > +
-> +		if (word[pos] !=3D iid || num_words - pos < 4)
-> +			return -EINVAL;
+> +				if ((o->peer1_mod_inst_id =3D=3D clink->peer1_mod_inst_id &&
+> +				     o->peer2_mod_inst_id =3D=3D clink->peer2_mod_inst_id) ||
+> +				    (o->peer1_mod_inst_id =3D=3D clink->peer2_mod_inst_id &&
+> +				     o->peer2_mod_inst_id =3D=3D clink->peer1_mod_inst_id)) {
+> +					dup =3D true;
+> +					break;
+> +				}
+> +			}
+> +			if (dup)
+> +				continue;
 > +
-> +		param_size =3D word[pos + 2];
-> +		avail =3D (num_words - pos - 4) * sizeof(u32);
-> +		if (param_size < sizeof(u32) && avail && word[pos + 4] =3D=3D iid) {
-> +			payload_words =3D 0;
-> +		} else {
-> +			if (param_size > avail)
-> +				return -EINVAL;
-> +			payload_words =3D DIV_ROUND_UP(param_size, sizeof(u32));
+> +			clink_obj =3D &cl_data->link_obj[nlink++];
+> +			clink_obj->peer1_mod_inst_id =3D clink->peer1_mod_inst_id;
+> +			clink_obj->peer1_mod_port_id =3D clink->peer1_mod_port_id;
+> +			clink_obj->peer2_mod_inst_id =3D clink->peer2_mod_inst_id;
+> +			clink_obj->peer2_mod_port_id =3D clink->peer2_mod_port_id;
+> +			clink_obj->intent_data.prop_id =3D APM_MODULE_PROP_ID_CTRL_LINK_INTEN=
+T_LIST;
+> +			clink_obj->num_props =3D 1;
+> +			clink_obj->num_intents =3D 0;
+> +
+> +			/* Pack the intents that are set into a dense list */
+> +			for (j =3D 0; j < MAX_INTENTS; j++) {
+> +				if (clink->intent[j])
+> +					clink_obj->intent_id_list[clink_obj->num_intents++] =3D
+> +						clink->intent[j];
+> +			}
+> +
+> +			/* The list length itself is part of the property payload */
+> +			clink_obj->intent_data.prop_size =3D
+> +				sizeof(clink_obj->num_intents) +
+> +				clink_obj->num_intents * sizeof(clink_obj->intent_id_list[0]);
 > +		}
 
-[Severity: Medium]
-Does audioreach_sp_cfg_walk() reject a blob whose last parameter is smaller
-than a word and has no payload word?
+[ ... ]
 
-When such a record is at the end of the blob (pos + 4 =3D=3D num_words), av=
-ail
-is 0, so the check enters the else branch and fails param_size > avail with
--EINVAL.  Checking (!avail || word[pos + 4] =3D=3D iid) would handle the
-trailing record as well.
+> +	/* The dedupe above may have packed fewer links */
+> +	cl_data->num_ctrl_link_cfg =3D nlink;
+>  }
+
+[Severity: High]
+Does indexing cl_data->link_obj[nlink++] at a fixed MAX_INTENTS stride
+misalign subsequent control link entries and leave
+cl_data->param_data.param_size mismatched?
+
+struct apm_control_link_obj embeds u32 intent_id_list[MAX_INTENTS], giving
+each link_obj[] element a constant 48-byte stride, whereas
+intent_data.prop_size is computed from the packed clink_obj->num_intents
+count.  When a link defines fewer than MAX_INTENTS intents and multiple
+links are present, the DSP advances past intent_data by prop_size bytes
+and reads the trailing zero-padded intent_id_list[] slots as the header of
+the next control link, causing GRAPH_OPEN to be rejected.
+
+In addition, audioreach_alloc_graph_pkt() sets param_data->param_size from
+the pre-deduplication num_control_links count and fixed MAX_INTENTS size,
+and audioreach_populate_graph() updates cl_data->num_ctrl_link_cfg =3D nlink
+without updating cl_data->param_data.param_size.
+
+> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
+ogy.c
+> index aa2ab2b058d0f..5dd7f2c51d5cf 100644
+> --- a/sound/soc/qcom/qdsp6/topology.c
+> +++ b/sound/soc/qcom/qdsp6/topology.c
 
 [ ... ]
 
-> +static int audioreach_speaker_protection_send_static_cfg(struct q6apm_gr=
-aph *graph,
-> +							 const struct audioreach_module *module,
-> +							 const char *tag)
+> @@ -348,6 +394,85 @@ audioreach_get_module_priv_data(const struct snd_soc=
+_tplg_private *private)
+>  	return NULL;
+>  }
+> =20
+> +static void audioreach_parse_control_link_tokens(struct q6apm *apm,
+> +						 struct audioreach_control_link *link,
+> +						 const struct snd_soc_tplg_vendor_array *cl_array)
 > +{
-> +	u32 size, num_words, pos =3D 0;
-> +	const u32 *word;
-> +	int total, rc =3D 0, chunk =3D 0;
+> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem =3D cl_array->valu=
+e;
+> +	int tkn_count =3D 0;
 > +
-> +	if (!module->data || !module->data->size)
-> +		return 0;
+> +	while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
+> +		switch (le32_to_cpu(cl_elem->token)) {
+
+[ ... ]
+
+> +static void audioreach_parse_cl_tokens(struct q6apm *apm, struct audiore=
+ach_sub_graph *sg,
+> +				       const struct snd_soc_tplg_private *private)
+> +{
+> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem;
+> +	const struct snd_soc_tplg_vendor_array *cl_array;
+> +	struct audioreach_control_link *link;
+> +	int link_id, tkn_count, sz;
+> +	bool found =3D false;
 > +
-> +	size =3D le32_to_cpu(module->data->size);
-> +	word =3D (const u32 *)module->data->data;
-> +	num_words =3D size / sizeof(u32);
+> +	for (sz =3D 0; sz < le32_to_cpu(private->size);) {
+> +		cl_array =3D (struct snd_soc_tplg_vendor_array *)((u8 *)private->array=
+ + sz);
+> +		cl_elem =3D cl_array->value;
+> +		sz =3D sz + le32_to_cpu(cl_array->size);
+> +		tkn_count =3D 0;
 > +
-> +	/* Not laid out as parameter records, so send it as the topology built =
-it */
-> +	if (size % sizeof(u32) || !num_words || word[0] !=3D module->instance_i=
-d)
-> +		return audioreach_speaker_protection_send_chunk(graph, tag, word, size=
-, 0);
+> +		/* Module config blobs are not token tuples, stop here */
+> +		if (le32_to_cpu(cl_array->type) =3D=3D SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
+> +			break;
+> +
+> +		while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
+> +			if (le32_to_cpu(cl_elem->token) =3D=3D AR_TKN_U32_CONTROL_LINK_IID) {
+> +				link_id =3D le32_to_cpu(cl_elem->value);
+> +				link =3D audioreach_tplg_alloc_control_link(apm, sg, link_id, &found=
+);
+> +				/* Skip on error or already parsed control link data */
+> +				if (!IS_ERR(link) && !found)
+> +					audioreach_parse_control_link_tokens(apm, link, cl_array);
+> +			}
+> +			tkn_count++;
+> +			cl_elem++;
+> +		}
+> +	}
+> +}
 
 [Severity: Medium]
-Can this read past the end of module->data->data when size is not a
-multiple of sizeof(u32)?
+Can audioreach_parse_cl_tokens() underflow when cl_array->num_elems is 0
+or spin forever when cl_array->size is 0?
 
-audioreach_get_module_priv_data() rounds the allocation down to full
-32-bit words while keeping pdata->size unrounded:
+le32_to_cpu(cl_array->num_elems) returns an unsigned 32-bit integer, so
+when num_elems is 0, subtracting 1 wraps to U32_MAX and both while loops
+read past the end of the topology buffer.  Also, unlike
+audioreach_get_module_priv_data(), the outer loop does not check for a
+zero cl_array->size before advancing sz, so a zero-sized vendor array will
+loop indefinitely.  Finally, if audioreach_tplg_alloc_control_link()
+returns an ERR_PTR, the error is silently dropped instead of being
+propagated to audioreach_widget_load_module_common().
 
-sound/soc/qcom/qdsp6/topology.c:audioreach_get_module_priv_data() {
-    ...
-			nwords =3D array_size / sizeof(__le32);
-    ...
-			pdata =3D kzalloc_flex(*pdata, data, nwords);
-			if (!pdata)
-				return ERR_PTR(-ENOMEM);
+> @@ -617,6 +742,8 @@ static int audioreach_widget_load_module_common(struc=
+t snd_soc_component *compon
+>  	if (IS_ERR(sg))
+>  		return PTR_ERR(sg);
+> =20
+> +	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
+> +
+>  	cont =3D audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
+>  	if (IS_ERR(cont))
+>  		return PTR_ERR(cont);
 
-			memcpy(pdata, ((u8 *)private->data + sz),
-			       struct_size(pdata, data, nwords));
-    ...
-}
+[Severity: Medium]
+If audioreach_parse_cont_tokens(), audioreach_parse_common_tokens() or
+audioreach_get_module_priv_data() fails after audioreach_parse_cl_tokens()
+has allocated a control link, does this leak the link and its entry in
+apm->control_links_idr?
 
-When size % sizeof(u32) is non-zero (including 1 <=3D size <=3D 3 where
-num_words is 0), passing size to audioreach_speaker_protection_send_chunk()
-causes memcpy() to read 1 to 3 bytes past the end of the module->data slab
-buffer and send them to the DSP.
+audioreach_widget_load_module_common() returns before setting
+dobj->private =3D mod, so audioreach_widget_unload() bails out at if (!mod)
+return 0; without freeing sg->control_link_list or removing link->id from
+apm->control_links_idr, which also blocks later topology reloads using the
+same control link ID.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
--1-srinivas.kandagatla@oss.qualcomm.com?part=3D15
+-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
