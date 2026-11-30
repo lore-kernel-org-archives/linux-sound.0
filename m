@@ -1,115 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796029386;
-	b=qDso87eoSOgl7IeSCOv3tpqe5w2O746ntiBSGyq5o9N+z2EWTd9AoCTUAHQ7lG1hQLxY
-	 FFwvNRFqzia6RRD44QciwoQIHCfy+crhqpdR0J6OgBR5pT3ymn5u1f0EuQE6O5/czSGgw
-	 IjP6ESVrI9e3duTzdBP4Gn3ug/QqHA8yNwKL5cfxFWn1SAjSExBY/RxKnMKbvbRgvamvF
-	 GURn2ChnXYw+OsmPpod1/JHJK5wvva1UtV/TMxZ60uJTvUF58reEHR/U/RSMdjAC/SnMj
-	 RYex6bX8cpxMtaBBsZk49uC5BBFm6Mj8ln0kzyvqUmJnCqn0fZweFc6stBZv9XdEmLQ==
+	t=1796030168;
+	b=XIBPjvVMo4tFe3juegGODw/SyQ07+75Xmf2JVimWIEL5XXh3PH8oXfTl9QxRLbhqvi65
+	 3HWAcecbonDAf6Lnr3PxT+CLIcBsnt43uU/lpN22WoVvnGX7/fw7dv9OD3frbpTPXyhwU
+	 vvMUTVvkpzhotb22JduUWe1zodAE3IG0GKLnCwXDScjdlhDSaVfREz8fCZUEKBE3UMC9a
+	 A+AXXUTF8eBUxAHhAKOpeqzb/aCgmQrHOQqdQqwh/wNbXIU66oyTbJjjwgABNdosGLDmV
+	 IFuDNUb67UNx92uHA/X9yiQ20tGb5PHvD2/ozw+NpGYuIVy4Wii4NEwx21WBr5IC9VA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029386;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030168;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KAGgfI/yeLOhGk6rrMcRns3jABKyjbaaNyHZnt0Ahhk=;
-	b=JiMyouVVlciS/G+7l1T8KD6ysxQEHPjd3BRft0xubw7BCae3csSBSuutEo+M/ch3+DF+
-	 KEAF9Qw5JAYcuJnareC5nH90uSrva+bzM30O48Yh4XwIzuyfqmbH+bEA+dc+g9F884vnQ
-	 J6v0H+pIu/OvK+mN7x5kO6zr9OhcX11/kKeSAtd560lNGFoQ3YF/Rvjj+0GIESM7nmCTc
-	 +SGS7MAvsJcXXzGOF5CP8mQdqFmN6yTePwYQGaO90Wz7URhe0Pff8p0QjGQuckkEotgi8
-	 Nk5gTBwImBaYiUBT4v3SR/yQZmFHbZhaYw5sOfNtWDdvMMxml7uTKtHxIZxyPB6bsUw==
+	bh=9yKCqohHxY6h5jhiEc2s/bdBRHi6j85SuENsBUPgG+Q=;
+	b=rTyiQNPZOGuUbV9u1H2e7gJfeJQiN1grfHS7zMngWWtCwI0wtL+ZZ3VBF+Q02icCDM2B
+	 5Gs7zG/XG3FCf0BqA4q3JPeW8jNHk4KbkcU97XOwfnXgMCAYv7313IruggMKa4fSFJyM/
+	 /Wq9/AGxnuPn0vqM59ojkdGcSyIAxz1c4F8nvFqWRrGjFdnAnBGynu2FsfIGoPXk9mU2B
+	 OAPpqlt9aep/C3YiGEzVeQaFeuRZ9GVVKiTpfbFkKVC4mbTo8RGg3UZGdCHbwkC+8o1R5
+	 p71WaATExK/wasNV2XQfEr4UU1LgU3sioWvBfgTAta4Fq+oxZFsjJArYxIr/ePNlRxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="o/WCApR0";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.9
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010009.outbound.protection.outlook.com [52.101.61.9])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G91SjS8o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.27
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012027.outbound.protection.outlook.com [52.101.53.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C1260A2602;
-	Mon, 30 Nov 2026 09:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C1260A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773B8606A31C;
+	Mon, 30 Nov 2026 09:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 773B8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=o/WCApR0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G91SjS8o
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z3WUmUEQ2hPO5q1u3SdWhu3wmgHCZ0REBKXTBQ30i6aal19SWc8q1HcfyIKoY1jBwSYsyLWVd0WKDPgRmy3OjnL35cY2CL97Tr6c+E78SOGINlCYSGjUkJ47/oc075YugkotzvgeY8DRToikEJQ+HrwezOpGwldZRbsNgFwEg/wdFHEY0r0HVf5i5AP1UFfCuhbU4JivE8RLEM87CFNihgoD8abtLIOiZ7e5irqyM5YPlZNIv2ESLGmoWD+u7RQmuvKvASO9v+fQJMw6oA01B3texFuiis5sGiOLMHeyKbWU2BCzFOOGLQ07gRSbcPZhgvbMVE9b1etxHDyeksLzaQ==
+ b=w5ZLNzafe+/5Xn8OOomfkLaGgXpam4b6/RB+1Il2JP7qLt+QURryFfsR3TAp/nUV4KB6rpbU85yQUF73ftRjCC1NSdwg8ybvAGrcZJI0KLQqlw42Xt291i+g56YPw5MNSoC++JMRzMZ4JUGkvmq2BoiyMjIzzj1sPvj9+AIJzgxf3kVZm+V5OOSRUBbTCe9q4Qg/8N7jKvKZuG3LP0DSHez5m/R4JAc930MCSSQsegqe74H1FYK86/uvdvQBU0OHtFD/+48sdgUnwiOiD9+KFs/n+jRD6gm1eBNTJujFsOPOrt0Boc90XdSvVu9GUK4ju8coHvg7qGqtAYvN8zvgtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KAGgfI/yeLOhGk6rrMcRns3jABKyjbaaNyHZnt0Ahhk=;
- b=o4Wj2RqbZnPhroD4qFT7VM+bx1zMK4sgoVEJJJYVWMbFDVIjSpGdmNh+i2n57r16aRvljkp8eEyMOzbLATmUKuI1KbJtjtOFOLw83olZIno7UHuYYuiLsQEJ8SBN146GUxWpVFrCY8WPjoUr3B5WA9+15O4PUMn2ojCjwrKDg1Kf8CWWh0xEYoPz+p2Rlhh406uzJq4UdOZveok1flml0WQJc5FWwaxxdsDT+ECmSSNruDNZrBeBBYy43VG2l5XnO/ZNqdAD8qNxiH4v4HsecM4SaiDmnF3863DyLSEfF3iAPVV6DZcYe1oaYzmFiOlOZq0zPa6l9y4hX5UAwKyLcA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ bh=9yKCqohHxY6h5jhiEc2s/bdBRHi6j85SuENsBUPgG+Q=;
+ b=j63Iwq54tEoWobFSwTLIcl9BXBNW5+IivfmTGxus5vnnt/S/32HAFMKdY4Gqkp4d1ja2fc0B79vimLB6fCIF9lKhsIeiI43RxCWcDynxNrr/FYUVABeN5bOLxSMO4rKjh/+bh3RjAHYV9H6Jc5oA8OCWYc9lk9aK5P/zDpXM8i4lPqfOXZJds8eLwgw9tlaHAUSgyzR7jBFKoY+AusRiEmk1wO3lCOaN0mu0N5ZS6fiw29jpFtO2mTfQjkLLNYDWDCFaMXQq3U2qTZGXi435Yi7bRcn19VAWPem8Ia4YIAv57gxcwmlYc4nMX2G3nM1dYh/1xu/vfIgAOZRrGQL/Gw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KAGgfI/yeLOhGk6rrMcRns3jABKyjbaaNyHZnt0Ahhk=;
- b=o/WCApR0/Mw58mnVMrY9qaz3AZk4OmyvuVK4j1Pqs+6dN9xLHgdjEtFMqUpG2D04jiKvHMn4r829SWJ5nYuyWUmQY2VVgC83Wpvo98Ko8JBeOFsoergAfHAsh4WkgkpTW9yztKRN2/cCdTI5Yq0OnqAQZuHpJIYjBM1NV6V6U5Y=
-Received: from BN3PR12CA0001.namprd12.prod.outlook.com (2603:10b6:408:2af::15)
- by DM4PR12MB7768.namprd12.prod.outlook.com (2603:10b6:8:102::21) with
+ bh=9yKCqohHxY6h5jhiEc2s/bdBRHi6j85SuENsBUPgG+Q=;
+ b=G91SjS8obtgoS14dBlFTJVcejE1YuJMVDl2eslNhydGbEBpl4jH6UM2ClX6M3ICdRPX6H7bUxJpzIiaZx6CTApIUYIwOlILSoehM5t5G8Vyjw2qNiLbCNHFJlA/Rdtj3A37XpaNXyNLnUpOUX4/L+6wSekg35UbIraKNDEQonAM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by CH3PR12MB9252.namprd12.prod.outlook.com (2603:10b6:610:1ba::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 09:03:01 +0000
-Received: from BN5PEPF00046988.namprd02.prod.outlook.com
- (2603:10b6:408:2af:cafe::24) by BN3PR12CA0001.outlook.office365.com
- (2603:10b6:408:2af::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 09:03:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN5PEPF00046988.mail.protection.outlook.com (10.167.245.37) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 09:03:01 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 03:03:00 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 03:03:00 -0600
-Received: from sof-build.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 03:02:56 -0600
-From: <sravisar@amd.com>
-To: <broonie@kernel.org>
-CC: <alsa-devel@alsa-project.org>, <lgirdwood@gmail.com>, <perex@perex.cz>,
-	<tiwai@suse.com>, <yung-chuan.liao@linux.intel.com>,
-	<Basavaraj.Hiregoudar@amd.com>, <Sunil-kumar.Dommati@amd.com>,
-	<venkataprasad.potturu@amd.com>, <Syed.SabaKareem@amd.com>,
-	<Mario.Limonciello@amd.com>, <Richard.Gong@amd.com>,
-	<Vijendar.Mukunda@amd.com>, <linux-sound@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <sound-open-firmware@alsa-project.org>, "Siva
- Subramanian Ravi Saravanan" <sravisar@amd.com>
-Subject: [PATCH v2 2/2] ASoC: SOF: amd: acp7x: reload firmware from disk on S4 resume
-Date: Mon, 30 Nov 2026 14:32:23 +0530
-Message-ID: <20261130090246.3653208-3-sravisar@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130090246.3653208-1-sravisar@amd.com>
+ 2026 09:16:04 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:16:04 +0000
+Message-ID: <6b7dd82a-54e9-41b9-884a-6df63c0a01cd@amd.com>
+Date: Mon, 30 Nov 2026 14:44:50 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] ASoC: SOF: amd: acp7x: fix S4 resume with ASP
+ carveout firmware loading
+To: sravisar@amd.com, broonie@kernel.org
+Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
+ tiwai@suse.com, yung-chuan.liao@linux.intel.com,
+ Basavaraj.Hiregoudar@amd.com, Sunil-kumar.Dommati@amd.com,
+ venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
+ Mario.Limonciello@amd.com, Richard.Gong@amd.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sound-open-firmware@alsa-project.org
 References: <20261130090246.3653208-1-sravisar@amd.com>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <20261130090246.3653208-1-sravisar@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0282.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21d::7) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -119,101 +102,106 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN5PEPF00046988:EE_|DM4PR12MB7768:EE_
-X-MS-Office365-Filtering-Correlation-Id: d21762c4-5660-4830-cd70-08df4ec0bca0
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|CH3PR12MB9252:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7ebde770-bf23-4fc1-5448-08df4ec28ef5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022115727099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|6133799003|13003099007;
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261022105027099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	e7iuaCZSaqIo9wbNP5IgiXFI+UWs2j/Z+6YkMrCmwQJOVDa9mlufdF/RQSMaX06KoqW7td3C/Iij1llscEY+NSE1Dr+Kz6Y9iqllZ9XE3kI6rYIr9q3jBbdotzdQb4gQ5lI7WBHhqpOwCm5GSiHBZxiedUYM6gK4C51q7LBalqOlVt0Cx+DAhsB6v4ZJslTrNOQIjJn8h+0O4ZyiB/VCAp9jg5SM/9oGcv/UPCv74oBbcXim/9wgYsSILQtsQbiT7o8a5VV7MwFZcNcORfqDirQpsnDV6YOLNFvmK+g6COUrCzBCALdNKrS00mQuZ/M+tIrxOI0CMJj7SclK1fZWxejgLKKdpB7CMnUc8zAY9vget0sBo0DAXdwejDyty/Ctt1Bae43kktojFxHQ9jepXsY9u5gSZM8itsSpePcoojpuImaWfvks1CXOhSvrtJOgsKgmqt7VDl80DzNwnyNn7oACkd3LSRjhNfaE+7hfS9g9GuHVKkMEIMNX82aBYCzlXH5z6vBcQCGhwscaRSmxRzrDliyYhjiG/XJX+jesPg6SeuISMwaHxwvrBS5kjS6JKg80xkQL5fq/ua1iBa01PmrrQ/PApHdQ7Byow3Gcxunib2GFGy91bBgHyx9ntJ0aXopSz0zDdmnJ3bZOHFRwsetNa/UxrfsLzsebPmWB9O8=
+	LCjCkGan0avCNdYFoIzdVZAMIp0Mads7yRhDr6gZ3qpl8l1Yhn1tshMJCGf3lbHEUT39JS+b2j3grrqeRoXzIlZRFDzYRGycbqawS9fV0EESIuG7MYMZn8CVMAY6VJVAnXtYp/acDptUzd+cMlKyrqJE3cea9bqA2jp9SWgpDc8Iw+cGAcyeMrM7bfXkOrQmWzpW04BBhlVej2bk1R9uSXJ3YA43MtQc5OCYLoUJlxlG+OB4opZO11w4I0BlzunDaCIGJpIgMnDgAy0hdmg9x+QY5cTZZkjrPM6Q+IARAbYDkf/oOVSLXGJWoW8O3d2KMlS/PzXseOpFb7Q+q+58I3te8n5PmBWZkZXa2h+SqXCEboqTUeGhj3GJ9maeMDouD7lzXOMvx3Y/hIrGaj5Q8HcA4sRRre9FtyPibIRT9wcxVDgJ6+3oVaNGzsZahrvlMU++xDCYnC7ABZCmyqPSo+s6aambTymhTxAur8N9k49nkEZ6/V6aIG+kT0pgY8IJ5kmP6lFjsVvH+TuSs6L1dFLGpwgvVqyUq7DQCXvH5j69LBoVFhyDV+mk+L9M5kB0d1JAgpubWFgKDVy2CHVdK1A5NPhx1YlgkyavA05axDLB1yhjyL7ff8RhSueeQzNZ
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	s7z2RAiP8GRghU7m4OushcccjHNEQZfpL9qFKn+0NtMYqKyLbp3Cz/MJuohJOC/WWgfpjKgspvKVyWp/sGEx3ZuPnOlxHCMsCYlgaSeRk+8aQLc2+YbOk661le9HdUe8UJUtChuxSDECNsWBi+XnyOcOGuWZVrjGPr/UENX+9L70/PbxSVWbCt2DSpLyiBfFQAkbET7cVDFUY1KIQCCxzHSD3F22VARaC57ch2tYSu9EtCwZOGsYiZBQDg0ExJUNAY3OlqzrerfYdd4xeIX36REVKjR+94kiJPDye7oJiiYK6+Q61mz8l3MPg/NmctpuNrOC7pcHrrKFxYclb/VH6G+XscqnmxT07ue98Qt/vSs49dJNvZpVCCM2x3E5R4EVfpuD/V1rw/DpiE/6bun9FVLHaKusQVQsvAsMWSo6zmDEYqPJGOzSU0KMjKZy6xzS
+	=?utf-8?B?V01PNlRQQ1NIR1ZoejFqanowMy9BbVFVVy8rTlBlQ3NRLzZNbmRYZk15T2E4?=
+ =?utf-8?B?WUxhc2MxOEZ5SVVWRXpXYVg0TW1SV2psVjFCWTNKaEF4MHg0clZUbHJyOXFh?=
+ =?utf-8?B?Q2w1em1xbDcreFQ5ckJiSDB5TVNrL1ppeGFFTnI3Y3J3Q0ladkh0SmxUTFp5?=
+ =?utf-8?B?THh3Y2xjUWhlZk5ZdHBFcEJ2UStmQlJMbG1IdXRETXVJMjlwRXRzQ1BVQm1k?=
+ =?utf-8?B?Z21RODlQcXhKaWpqNmI0b3gzc25IRnU4c2hoWEFmcmZrVjVPbjRqUDdQWXAz?=
+ =?utf-8?B?RWQzNmVSUU9YMUpJL1kvWGdQNTFNSlpiSmtqVFkrYnpxSzhyRE16R09JcFV6?=
+ =?utf-8?B?cERGZGwvL1N5TVZ5R0lqMVlTMCtONXRyV2FqZS91bjlMbTlsbXMzOUlNNGlr?=
+ =?utf-8?B?K3VhcDRuVVdtTDlPSnFHTk5BeFNHYnpuREY3NFRiWkhjZmU5SWFQalk4V25K?=
+ =?utf-8?B?REkySXBKTzQ5VzhIaWJEVmZLUXpSZTNOekhvci82M0Z2V3NheUdZaXoveUl4?=
+ =?utf-8?B?WW1aQnZXd1hMLzVUN0hiT29GaUtHZXJIZk16dVBhRStjY2YwNUU5WUVZSzd6?=
+ =?utf-8?B?MUttQW1JQnQ1Z0lZSmJBR3BJS0FFVk1NendNQ1UxTWo2aTE2ekp6cnlzS3Rh?=
+ =?utf-8?B?YnlTek5wR0lPemw5RDlXRm1rT2diS1JZeVYwZC9Ga2o3d2FUOUZpZGlOVXMz?=
+ =?utf-8?B?Rkprdndtd0dWRTk2UmNRbXYzMWduZmhzc2dhaDVFb28xakx3a0VTbWtvYXVU?=
+ =?utf-8?B?d1g1bXcrQzUwRXF2VzdBL3VyU282aUVRaExvUm9JYW9uME9pOEExQ0hlSFUz?=
+ =?utf-8?B?Ymh3bEVGWGxodjRUVUI3N09jSDI5Y0ZacitHUFBVQ1JZeGpXa1FNMVVERXVs?=
+ =?utf-8?B?TTV2bFkrR1BqeW1laGk1RTU5R24yZXJSWUs5SHVrVHJYdkozOGovMytncFA4?=
+ =?utf-8?B?YkFselo2UjFBcnZHMWtNNGJWRjJLOEtHTHd1V0I0UUZuUnF1MnQrakw0ODQ1?=
+ =?utf-8?B?K1FTdzFKTGN4eWFkbFMyaDVDb3c1cmdUK3R2QWt6RVBzQ1dIcDNsYjNJa09R?=
+ =?utf-8?B?TmJwRWJsUFd5ejJJOW55TlZ3MUtHcVVDQTBGS3BFYzEzK0tGZjN0ZHBlMWxu?=
+ =?utf-8?B?MEJJZUg0ZGt4SWNTcUxzSnJNQy9GTkx5REp4QndXRk5Ld1NNZC92N1U5ZEla?=
+ =?utf-8?B?V1FwV0FhT21vZWdMRUFZcnRTK2lEbENrNUcxczBJRFQ4cVc1VUF3aTVpakF3?=
+ =?utf-8?B?NXUrZ0k0cDRrZU1MT0ZvalFHdU5OZjlFblI4bDErQUx6S2FwcUxia3BDUFdT?=
+ =?utf-8?B?bElNbnRhbEdtZzlkQUorSlVpYzdaNHdyOVFGRUdkei9xd1NNaXUwZk1QaU5I?=
+ =?utf-8?B?VldPSzlhMWszU2k2U1hySFh1Mm5ucCtFMWN0VDNDOVBhRG5JeDc5WGFzZko1?=
+ =?utf-8?B?U1ZJaS9DY3dxbUQrcENkVGluNDNJeGdFbzdLSE81RzN5YjV4ajVpMU9pMEZJ?=
+ =?utf-8?B?ZHNxTm9LK25SWG1ES09FWk5CVUNlaUExSURmMWVnck9hd3BsM1Q5RThUUlpB?=
+ =?utf-8?B?d2phYjgxMmNoYUFuMlFLbEpnRG8ra29pbnZuYklFNk1XRmtYSUxPT3llektq?=
+ =?utf-8?B?TDZXbVo2eDRVekVjVVB4cVMvdG94Yk9WYWVhQjdITlBIQ2EvMnl6RUpKNzZh?=
+ =?utf-8?B?blV5REpDd1ZKQS9Pc2o3YnJ5a3F3RWNaMWx0R2pyTHBNdlFpZmM3dEFuRmFZ?=
+ =?utf-8?B?MzBvbVM3dHNvVkJneUtITFFVUCtLekpPa1VCanBrelozOUtNRlZhOEFqTFFv?=
+ =?utf-8?B?VTd0bzVuZmFjMStwT1U4eW5hQ0dnRVhHSmIreHB0UUxKclNoR1lsbnpmd29o?=
+ =?utf-8?B?WW82aGxzQ003aE9zcUpIWm5EQmk5UllSTWUvdXVPNHFSY3FsOVVXQVZVRkJV?=
+ =?utf-8?B?eEJZUDlZSWMxenBXZ0dPakhoMVpaVVg1eW5GVFJaOElLakM2WUpVcC9tenc5?=
+ =?utf-8?B?SHRPZGg2KzF5U3BBNFpwU0pBRFhOWldXajhDTFZvS3FUOUxDV3B5Wk9LUWdY?=
+ =?utf-8?B?ZmtyeHhVM3lmQ2ViR0UzTVJEcy95cmhuQVZQMWVid0JSUkZnK3YzdkJ3enNQ?=
+ =?utf-8?B?aG81RWlrRlZaVitkT1hNYlBzamllcUZoVzkycEVDNEhJbVQyeHBCaCtGZXdt?=
+ =?utf-8?B?bkI3eUliU08xdVIrL3dVaVpUS3NIRGpGZ0crcG9tdnF6MnpiVk85ekhUVW4r?=
+ =?utf-8?B?b2dzc01wV3F4V1JHT0FyRGNuQ2xGS29DTzB0UTRuK0VpWXpXMGRkZS95TFdh?=
+ =?utf-8?B?WEE0ZDlPUW9ZcW5kbUkyak9kdWZVSW1vbEhaS1p4cldpbTE4ZWptdz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:03:01.4859
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7ebde770-bf23-4fc1-5448-08df4ec28ef5
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:16:04.2742
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d21762c4-5660-4830-cd70-08df4ec0bca0
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN5PEPF00046988.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7768
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Vz+8J7R3HNm/OuebYuHEgQFq0kvDxhiNbll+k6JtWmtbpjOgBbvZz10ZGpDw7nFh7NhMKY4EutlfXZBloOm9+A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9252
 
-From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
 
-On S4 (hibernate) the ASP carveout in DDR loses power, so the raw
-firmware image previously deposited there by VALIDATE_IMAGE is gone.
-acp7x_load_firmware_carveout() skips VALIDATE_IMAGE whenever
-fw_code_carveout_addr is already set and SHA-DMAs directly from the
-carveout, which on S4 resume would read an empty carveout and fail to
-boot the DSP.
 
-Clear fw_code_carveout_addr at the start of amd_sof_acp7x_resume() when
-the system suspend target is deeper than S3, so the loader takes the full
-request_firmware() + VALIDATE_IMAGE path and re-deposits the image into
-the carveout. Doing this before the SoundWire clock-stop and
-acp_init()/acp_memory_init() early returns ensures it is never skipped.
-Resume is used rather than suspend because the platform suspend callback
-is not invoked when the DSP is already runtime suspended.
-
-snd_sof_prepare() leaves the target at S3 without querying ACPI when the
-firmware has crashed or failed to boot, so S4 cannot be detected in that
-case. Also clear fw_code_carveout_addr in amd_sof_acp7x_suspend() for
-those firmware states.
-
-S0ix/s2idle resume is unaffected and keeps the fast SHA-DMA path, as the
-carveout contents are preserved.
-
-Fixes: cec3598305a6 ("ASoC: SOF: amd: add ASP carveout firmware loading for ACP7.B/7.F")
-Signed-off-by: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
----
-Changes in v2:
-- Clear fw_code_carveout_addr at the start of resume, before the
-  early returns, and for S4/S5.
-- Also clear it on suspend if the firmware has crashed or failed to boot.
-- Link to v1: https://lore.kernel.org/all/20261125053843.1611378-1-sravisar@amd.com/
-
- sound/soc/sof/amd/acp.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/sound/soc/sof/amd/acp.c b/sound/soc/sof/amd/acp.c
-index 0d208df621e29..b93330dcf22e8 100644
---- a/sound/soc/sof/amd/acp.c
-+++ b/sound/soc/sof/amd/acp.c
-@@ -1585,6 +1585,12 @@ int amd_sof_acp7x_suspend(struct snd_sof_dev *sdev, u32 target_state)
- 
- 	acp_data = sdev->pdata->hw_pdata;
- 
-+	/* snd_sof_prepare() can't detect S4 if FW crashed; reload from disk */
-+	if (acp_data->asp_carveout_base &&
-+	    (sdev->fw_state == SOF_FW_CRASHED ||
-+	     sdev->fw_state == SOF_FW_BOOT_FAILED))
-+		acp_data->fw_code_carveout_addr = 0;
-+
- 	if (acp_data->is_sdw_dev && check_acp_sdw_enable_status(sdev)) {
- 		snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP7X_ZSC_DSP_CTRL, 1);
- 		return acp_dsp_reset(sdev);
-@@ -1655,6 +1661,11 @@ int amd_sof_acp7x_resume(struct snd_sof_dev *sdev)
- 
- 	acp_data = sdev->pdata->hw_pdata;
- 
-+	/* Carveout is unpowered in S4/S5; force a full firmware reload */
-+	if (acp_data->asp_carveout_base &&
-+	    sdev->system_suspend_target > SOF_SUSPEND_S3)
-+		acp_data->fw_code_carveout_addr = 0;
-+
- 	if (acp_data->sdw_en_stat) {
- 		snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP7X_ZSC_DSP_CTRL, 0);
- 		snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP7X_PME_EN, 1);
--- 
-2.43.0
+On 11/30/26 14:32, sravisar@amd.com wrote:
+> [Some people who received this message don't often get email from sravisar@amd.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+>
+> On ACP7.B/7.F with signed firmware, the DSP firmware is loaded through
+> the ASP carveout in DDR. The carveout loses its contents across S4
+> (hibernate), but on resume the loader still SHA-DMAs the image from it,
+> so the DSP fails to boot.
+>
+> Patch 1 enables ACPI target power states for ACP7.B/7.F so the driver
+> can tell S4 apart from S3. It does not change behaviour on its own.
+>
+> Patch 2 clears the cached carveout firmware address on S4/S5 resume,
+> forcing a full request_firmware() + VALIDATE_IMAGE reload. S0ix/s2idle
+> resume keeps the fast path.
+Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>
+> Changes in v2:
+> - Patch 2: clear fw_code_carveout_addr at the start of resume for
+>    S4/S5, before the SoundWire and acp_init()/acp_memory_init() early
+>    returns, and on suspend if the firmware has crashed or failed to boot.
+> - Link to v1: https://lore.kernel.org/all/20261125053843.1611378-1-sravisar@amd.com/
+>
+> Siva Subramanian Ravi Saravanan (2):
+>    ASoC: SOF: amd: acp7x: enable ACPI target power states
+>    ASoC: SOF: amd: acp7x: reload firmware from disk on S4 resume
+>
+>   sound/soc/sof/amd/acp.c       | 11 +++++++++++
+>   sound/soc/sof/amd/pci-acp7x.c |  2 ++
+>   2 files changed, 13 insertions(+)
+>
+>
+> base-commit: a6c7e545d8abac8ad0b48da4c8b4ca5ef8ea8eda
+> --
+> 2.43.0
 
