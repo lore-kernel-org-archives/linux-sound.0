@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075941;
-	b=xKv+bZ0mZkUixAybxfiAEmOVSrfXp/sbVsb5F4MIO9KPJ+xgP8/XehjEpFVNnOkmCTYq
-	 ZuidNayhT6ZZGSmXWDRvXSctiqR/E0BBsIkAPACNCyQ/HE5QkWa+NpXueEnxtLbuSFDAd
-	 /DFVzjgcjSLsAQj8HJNKzPHqmCgOW6ZHgDrt+CuoJsyQAdivCiZTJBy/YJIUVXtO6jV5s
-	 xHeuFsYM+3r04EARnGquud1kC9RtGVTZpkrxAnAmVDM0sTKJ9fuPf2ymoncAbjVysClyj
-	 yx8NxUa2HIJBJzm5Jdp0WYet6ny5pardtq7Jy9sMw/X+x5r7uxE/Si+uM2Y5JedmneQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075941;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=erYrclhAaCltkCGycOymQiSptUGnv6lgREUvwSDvCQM=;
-	b=QcKdPN3udJqcGDlD2hsbVfckRgDnbJZFd9jzytabYtYRBQItTykbxLikW6svlrKHzafV
-	 r0jiyjqTKNxUw49TrboaN56QsCsnbzZEkomyk9mxiFGGA2yUFlHomE+s/C/MHsu3qK0xp
-	 57o019qS9U3vANJqMXXukqNt2voJwgHbqKOxlM0PeNYYB13aVUJhsQPIOg8FdPAC/GJOJ
-	 eQSgks+ZKtrh/wNzUK2dMuPXfjTH1HjnjywqjajUZWbmCwd/SRgfXUbGuztwdq3a9B6zr
-	 HdeS/F6d6N2KnDOpVqbpd8V9gHGPLEB87R7J21EbZbcq3AcbjaF7zTbshj29ZWg3tjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcMcSlsF;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077774;
+	b=1rugTSY/dPRTQkuVDt/IX3O03O+Y1VCT/meet4kzRW3uZ8q8XgCXHRZ54L8Ji1ckix2/
+	 4IDvPWSkUZP7qT2Mpfgfuv6Jb/bajMW9a9mVOMAu5Tfe1zzWAsxNOyS/IJnS6nrDis5mq
+	 2hdRokXHeKTQt8bL/uXxe95hd+t7sWuhzgn+Tw98ZLPL7Cr/Zp9Rd331gGvzs1SzEzAAR
+	 vZmvxWGOhkuwVFIhGEmbI34naNC15OsmyKqYcZICYnV9XMlriJNHIUtMaWHPoH4HqPPl+
+	 EVAPb5vNEW3j+Ac26/LgDzv73fIndloU2MHebRhbu4IF44KHQDaNEawgnU2PWwREj2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077774;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4wVRR8PvroYISRnFB3J680d53wXshSfu/tOI/QS5RY0=;
+	b=0lbdPpbtwt63Pvxc9MicvW8gAnnsb8XlFGwfx3X6WxQxpLqmvR1a+OXYMQ/gPpaVwDdZ
+	 IqSZM5MIeliJxGxZPYpKSKbCD+fRfUiknSY/9Zwgii5XH1tMJQfJnTn03cIiR+byFdPWl
+	 oga8J5MvyssIu3p42adAWDKGNvVG0GEfZjLJZqwqX26T3xfMzYWJqyn+9L9wST50c6ze+
+	 /e0IEoiApI87C6Q2lmtvYOQ0tzrsbWbejYm6jfQjgYhCEye7pW09SPeATct3bzydZ1rek
+	 dV97Tj8jqmi/usk6mR9cK9HDvffSzJncQkBeHfcqwzwx9XnWdvu1OnqACnfksMdOU/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6AeDFlJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C144E606A31A;
-	Mon, 30 Nov 2026 21:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262EA606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 22:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcMcSlsF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E37141F0092C;
-	Mon, 30 Nov 2026 21:59:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6AeDFlJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796077773;
+	b=SaPWlTDuuCx2Na9roY+yDwOJtZTF9XSqgUjMU/7HNqapj5pvUwYPlEiOtpXyedchwdLi
+	 2gqIVney/bpsK1sEx1LD8WBnhaeCj03hcztC8cgbGGXgCguUR6APPUGlW1PMMGnBY424e
+	 XGgSjn9fcbYcaimkIsobC2BrVXIbZ9R6yUVypZFeZdw/ic2/31Gch/4vwzFIER3jte5tp
+	 Jy6LPGPg4WORrQrcNbMdRuc1GQOiaLuEf+KcDqr983T3roYl9+JGJAzML/xdEdZ6uftLD
+	 0Wspltbg/d8lNBzQtyNBx3Lztigz5v27cP/tgP/15E+oxbzMuLbvDawnmGRhCWiDvFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796077773;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4wVRR8PvroYISRnFB3J680d53wXshSfu/tOI/QS5RY0=;
+	b=CjNr+WD+zwNN/5m/besCw7s3fXxDEtWqbjPjEHYgPa6JiPUcNRVooQoqK3v6a8iMHCHw
+	 6ftDDywcwS2KiA7cfsop+O+JSSZyp458HHR+OC+0ai4B0CUHGPJaZkPEqVrNq5fR4yPxU
+	 fPyj0QN+RTSss+PjRbIoZ3Sjkj0pcazsvicbTJg8O2Ilt1sI4CgPJyfXL/OqjaQE4qO98
+	 JY32MrTR7i2HWEFsQQI2Enm5q04FBV5vxsLw9jfNKHEZc8QSdgNxxgp8BsoGD7nGGNlTy
+	 Xh8CQbV7oi7BF128a7eytWz3pTprUFQeHAtZ8nV0rzptJOLWv5IWkz5v2cwTEnphpaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B47311F00897;
+	Mon, 30 Nov 2026 22:29:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075941;
-	bh=erYrclhAaCltkCGycOymQiSptUGnv6lgREUvwSDvCQM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HcMcSlsFl+qAphTuTrZF6V4Igbu5wu6BJiZtaNKRDPBhr/nhHk3NIkf7mlg907s28
-	 hzUbcZukaGEEjNJpLdJAENodVfA0Ua37ta2q/hEI9hmV+MnR2gRmu/vJ8RKB+NUf3I
-	 AJXg04n11YcKRpeBk02s36uBgu96Ca7BS/cobzfG6CLE2kyAlWB1DGRg/BFTiizKrZ
-	 YxJ4C//UEE3QQuDXmTqzAveqy8mrJdyXuseF3VuFSZn7FTg+WtIBcNwoYyhgk2qCbK
-	 7kUhaij7i8lHQ3EoohuPcP27sBanxf+pDnlls6uePwwYq8b60JyAoNDf8SqDuhAI6Y
-	 JRks5Qgbv9+Lw==
-Message-ID: <sashiko-outbox-242058@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/24] ASoC: qcom: sdw: add per-direction stream
- runtimes for multi_direction links
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130212258.7376-5-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261130212258.7376-5-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:59:00 +0000
+	s=k20260515; t=1796077773;
+	bh=4wVRR8PvroYISRnFB3J680d53wXshSfu/tOI/QS5RY0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=n6AeDFlJQSddoreaRRINxEE+oyv+QynhhPG4h9NHdQqbui7Q5aShr/shlu/pql3hy
+	 FSq/9gmwX3ZpqzTmA6/OzPj88XTWAcXn6JGNswRX2HDbjdpwx4NFb1+5NQo8QiWFmU
+	 Jfis3/SdKmZdm16J0EHj2kba+yFDeaDXE4TMoLJ3jQWHGfwlKsLNGdWSYCKp4Y7Q/4
+	 PneEd1Wr2HOmRzwOsl1PfMC0qqHR5RRDlCOamB4UwWdTjsk76Fwdo2YeuUbvQZFpRp
+	 gVAjSizng+nt3sYM3aMGbwZCgRG9X0UBqAuuMvkGgOMSawFw7m4fWWa+BlaQQ2VAvu
+	 1k6GSD9pRzdyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 49CDA4EA0E;
+	Mon, 30 Nov 2026 22:29:28 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:29:26 +0400
+Subject: [PATCH v2] ASoC: wm8994: free only the mic detect IRQ that was
+ requested
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,318 +82,169 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-v07-v2-1-80d13362a61b@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNyw6CMBBFf4XM2hKmpDxc8R+GRR+DjIlAWmhUw
+ r8LuHR5knPPXSGQZwpwTVbwFDnwOOwgLwnYXg93Eux2BpnJAlHWIshJxKwUZaVQqc7IXDnY7cl
+ Tx6+zdGt/HBbzIDsf88PoOcyjf59XEQ/vvxpRoCCX1xaNqwpHzdN8Fs2ptqkmaLdt+wLhB+pYs
+ wAAAA==
+X-Change-ID: 20261129-s2p-v07-785155fb235d
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077767; l=4461;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=k5Nnfkcu1F4iHoTZJxpIeJeeJ0pVWVrwttx3/qLKUEI=;
+ b=He1GQssic9DEtFp3wTi4foAM+LitiohjMWfM4eyNk2vIt8DMGxI+NGS4fzjkqd60sZG2cHuNo
+ DnorBGcsCW3CfCucL3zmOJkRb2gQxBuoQq8tKuz7WEGrZ0MhErorne7
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: qcom: sdw: stream runtime and name leak in
-  qcom_snd_sdw_setup_dir()
-- [Medium] ASoC: qcom: sdw: prepare failure after hw_free sets
-  SDW_STREAM_RELEASED
-- [Low] ASoC: qcom: sdw: un-updated qcom_snd_sdw_get_stream() and
-  startup kernel-doc
---
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-commit a22b440aefca0499037c2fa2afd6614e48af6f03
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+wm8994_component_probe() requests either the platform mic detect
+interrupt or the internal MIC1_DET one. When the platform request
+fails, it only warns and keeps micdet_irq set, so the probe error path
+and remove() call free_irq() on an interrupt this driver never got.
+remove() on WM8994 also frees the internal MIC1_DET interrupt when the
+platform one is in use, and on WM8958 and WM1811 it never frees the
+internal one.
 
-ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
+When the platform request fails, clear micdet_irq and fall back to the
+internal interrupt. On the probe error path and in remove(), free the
+platform interrupt if micdet_irq is set and the internal one otherwise.
 
-This commit splits SoundWire stream startup, prepare, hw_free, and shutdown
-into per-direction helpers so that links with multi_direction_codecs
-allocate and manage a separate sdw_stream_runtime for each direction.
+Fixes: 9b7c525dfaa9 ("ASoC: Support WM8958 direct microphone detection IRQ")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by the spec2patch formal prover, with the help of an AI coding
+assistant (Claude); I reviewed the analysis and the fix.
+---
+Changes in v2:
+- Fall back to the internal MIC1_DET interrupt when the platform one
+  cannot be requested, and free the internal one in remove() and on
+  the probe error path only when it was requested (Mark).
+- Drop the Reviewed-by from Charles, the patch changed.
+- Link to v1: https://patch.msgid.link/20261129-s2p-v07-v1-1-ed39c1bd86de@mbzuai.ac.ae
+---
+ sound/soc/codecs/wm8994.c | 41 +++++++++++++++++++++++++++++------------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
-> index 6576b47a4c8c3..82f1c47a788cb 100644
-> --- a/sound/soc/qcom/sdw.c
-> +++ b/sound/soc/qcom/sdw.c
-> @@ -5,9 +5,55 @@
->  #include <dt-bindings/sound/qcom,lpass.h>
->  #include <dt-bindings/sound/qcom,q6afe.h>
->  #include <linux/module.h>
-> +#include <linux/slab.h>
->  #include <sound/soc.h>
->  #include "sdw.h"
-> =20
-> +static struct sdw_stream_runtime *
-> +qcom_snd_sdw_alloc_stream(const char *cpu_name, int dir)
-> +{
-> +	const char *suffix =3D (dir =3D=3D SNDRV_PCM_STREAM_PLAYBACK) ?
-> +			     "Playback" : "Capture";
-> +	struct sdw_stream_runtime *sr;
-> +	char *name;
-> +
-> +	name =3D kasprintf(GFP_KERNEL, "%s-%s", cpu_name, suffix);
-> +	if (!name)
-> +		return NULL;
-> +
-> +	sr =3D sdw_alloc_stream(name, SDW_STREAM_PCM);
-> +	if (!sr) {
-> +		kfree(name);
-> +		return NULL;
-> +	}
-> +	return sr;
-> +}
-> +
-> +static void qcom_snd_sdw_release_stream(struct sdw_stream_runtime *sr)
-> +{
-> +	if (!sr)
-> +		return;
-> +	kfree(sr->name);
-> +	sdw_release_stream(sr);
-> +}
-> +
-> +static struct sdw_stream_runtime *
-> +sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
-> +{
-> +	struct snd_soc_dai *codec_dai;
-> +	struct sdw_stream_runtime *sr;
-> +	int i;
-> +
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
-> +			continue;
-> +		sr =3D snd_soc_dai_get_stream(codec_dai, dir);
-> +		if (!IS_ERR(sr) && sr)
-> +			return sr;
-> +	}
-> +	return NULL;
-> +}
+diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
+index 59a5e7f9d4b8..6090b5458a1c 100644
+--- a/sound/soc/codecs/wm8994.c
++++ b/sound/soc/codecs/wm8994.c
+@@ -4280,23 +4280,31 @@ static int wm8994_component_probe(struct snd_soc_component *component)
+ 
+ 	switch (control->type) {
+ 	case WM8994:
+-		if (wm8994->micdet_irq)
++		if (wm8994->micdet_irq) {
+ 			ret = request_threaded_irq(wm8994->micdet_irq, NULL,
+ 						   wm8994_mic_irq,
+ 						   IRQF_TRIGGER_RISING |
+ 						   IRQF_ONESHOT,
+ 						   "Mic1 detect",
+ 						   wm8994);
+-		 else
++			if (ret != 0) {
++				dev_warn(component->dev,
++					 "Failed to request Mic1 detect IRQ: %d\n",
++					 ret);
++				wm8994->micdet_irq = 0;
++			}
++		}
++
++		if (!wm8994->micdet_irq) {
+ 			ret = wm8994_request_irq(wm8994->wm8994,
+ 					WM8994_IRQ_MIC1_DET,
+ 					wm8994_mic_irq, "Mic 1 detect",
+ 					wm8994);
+-
+-		if (ret != 0)
+-			dev_warn(component->dev,
+-				 "Failed to request Mic1 detect IRQ: %d\n",
+-				 ret);
++			if (ret != 0)
++				dev_warn(component->dev,
++					 "Failed to request Mic1 detect IRQ: %d\n",
++					 ret);
++		}
+ 
+ 
+ 		ret = wm8994_request_irq(wm8994->wm8994,
+@@ -4336,15 +4344,18 @@ static int wm8994_component_probe(struct snd_soc_component *component)
+ 						   IRQF_ONESHOT,
+ 						   "Mic detect",
+ 						   wm8994);
+-			if (ret != 0)
++			if (ret != 0) {
+ 				dev_warn(component->dev,
+ 					 "Failed to request Mic detect IRQ: %d\n",
+ 					 ret);
+-		} else {
++				wm8994->micdet_irq = 0;
++			}
++		}
++
++		if (!wm8994->micdet_irq)
+ 			wm8994_request_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
+ 					   wm8958_mic_irq, "Mic detect",
+ 					   wm8994);
+-		}
+ 	}
+ 
+ 	switch (control->type) {
+@@ -4587,6 +4598,8 @@ err_irq:
+ 	wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_SHRT, wm8994);
+ 	if (wm8994->micdet_irq)
+ 		free_irq(wm8994->micdet_irq, wm8994);
++	else
++		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET, wm8994);
+ 	for (i = 0; i < ARRAY_SIZE(wm8994->fll_locked); i++)
+ 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_FLL1_LOCK + i,
+ 				&wm8994->fll_locked[i]);
+@@ -4622,18 +4635,22 @@ static void wm8994_component_remove(struct snd_soc_component *component)
+ 	case WM8994:
+ 		if (wm8994->micdet_irq)
+ 			free_irq(wm8994->micdet_irq, wm8994);
++		else
++			wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
++					wm8994);
+ 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC2_DET,
+ 				wm8994);
+ 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_SHRT,
+ 				wm8994);
+-		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
+-				wm8994);
+ 		break;
+ 
+ 	case WM1811:
+ 	case WM8958:
+ 		if (wm8994->micdet_irq)
+ 			free_irq(wm8994->micdet_irq, wm8994);
++		else
++			wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
++					wm8994);
+ 		break;
+ 	}
+ 	release_firmware(wm8994->mbc);
 
-[ ... ]
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-v07-785155fb235d
 
-> @@ -49,43 +95,42 @@ static bool qcom_snd_is_sdw_dai(int id)
->  	return false;
->  }
-> =20
-> -/**
-> - * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
-io card
-> - * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
-tartup()
-> - *
-> - * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
-d set
-> - * Soundwire stream runtime to each codec DAI.
-> - *
-> - * The shutdown() callback should call sdw_release_stream() on the same
-> - * sdw_stream_runtime.
-> - *
-> - * Return: 0 or errno
-> +/*
-> + * Allocate a stream runtime for one direction and set it on the codec D=
-AIs
-> + * of that direction.
->   */
-> -int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
-> +static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int d=
-ir)
->  {
-> -	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> -	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
-> -	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
-> +	const char *cpu_name =3D snd_soc_rtd_to_cpu(rtd, 0)->name;
->  	struct sdw_stream_runtime *sruntime;
->  	struct snd_soc_dai *codec_dai;
-> +	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
->  	u32 rx_ch_cnt =3D 0, tx_ch_cnt =3D 0;
->  	int ret, i, j;
-> +	bool used =3D false;
-> =20
-> -	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> +		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
-> +			used =3D true;
-> +			break;
-> +		}
-> +	}
-> +	if (!used)
->  		return 0;
-> =20
-> -	sruntime =3D sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
-> +	sruntime =3D qcom_snd_sdw_alloc_stream(cpu_name, dir);
->  	if (!sruntime)
->  		return -ENOMEM;
-> =20
->  	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> -		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime,
-> -					     substream->stream);
-> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
-> +			continue;
-> +
-> +		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime, dir);
->  		if (ret < 0 && ret !=3D -ENOTSUPP) {
->  			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name=
-);
-> -			goto err_set_stream;
-> +			goto err;
->  		} else if (ret =3D=3D -ENOTSUPP) {
-> -			/* Ignore unsupported */
->  			continue;
->  		}
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-[Severity: High]
-Does qcom_snd_sdw_setup_dir() leak sruntime and sruntime->name when none
-of the stream-valid codec DAIs in dir implement .get_stream?
 
-qcom_snd_sdw_setup_dir() allocates sruntime whenever any codec DAI is
-stream-valid for dir, skips codec DAIs that are not stream-valid for dir,
-and ignores -ENOTSUPP from snd_soc_dai_set_stream().  At shutdown,
-qcom_snd_sdw_shutdown() relies on sdw_find_dir_stream(rtd, dir) to find
-and free sruntime, which only queries stream-valid codec DAIs via
-snd_soc_dai_get_stream().
-
-On Qualcomm platforms, only the qcom_swrm master DAI implements
-.get_stream; slave codecs only implement .set_stream, and LPASS macro
-codec DAIs return -ENOTSUPP.  On links where no codec DAI in dir supports
-SoundWire streams (such as TX_CODEC_DMA_TX_3 with lpass_vamacro on
-va-dai-link), or on WCD capture links where the swr master DAI is
-registered as playback-only (such as <&swr2 0> when qcom,dout-ports =3D <1>
-on sm8650 and sm8750) and is skipped by snd_soc_dai_stream_valid(),
-sdw_find_dir_stream() returns NULL and leaks sruntime and sruntime->name
-on every open/close cycle (while also leaving the stream unset on
-<&swr2 0>).
-
-> @@ -93,59 +138,106 @@ int qcom_snd_sdw_startup(struct snd_pcm_substream *=
-substream)
-
-[ ... ]
-
-> +/**
-> + * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
-io card
-> + * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
-tartup()
-> + *
-> + * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
-d set
-> + * Soundwire stream runtime to each codec DAI.
-> + *
-> + * The shutdown() callback should call sdw_release_stream() on the same
-> + * sdw_stream_runtime.
-> + *
-> + * Return: 0 or errno
-> + */
-
-[Severity: Low]
-This isn't a bug, but this patch replaces all in-tree callers of
-qcom_snd_sdw_get_stream() with sdw_find_dir_stream(), leaving the
-exported qcom_snd_sdw_get_stream() unused and still open-coding the
-codec DAI loop without checking snd_soc_dai_stream_valid() (which can
-return the wrong direction's stream on a multi_direction_codecs link
-because qcom_swrm_get_sdw_stream() ignores its direction argument).
-Also, the kernel-doc above still tells callers to use
-sdw_release_stream() in shutdown() instead of qcom_snd_sdw_shutdown(),
-which would leak sr->name and the opposite-direction stream.
-
-[ ... ]
-
-> @@ -153,15 +245,32 @@ int qcom_snd_sdw_prepare(struct snd_pcm_substream *=
-substream,
->  	 * accumulated resulting in Click/Pop Noise
->  	 * PA enable/mute are handled as part of codec DAPM and digital mute.
->  	 */
-> -
-> -	ret =3D sdw_enable_stream(sruntime);
-> -	if (ret) {
-> -		sdw_deprepare_stream(sruntime);
-> +	ret =3D qcom_snd_sdw_prepare_dir(rtd, substream->stream);
-> +	if (ret)
->  		return ret;
-> +
-> +	if (rtd->dai_link->multi_direction_codecs) {
-> +		struct sdw_stream_runtime *sr_opp =3D
-> +			sdw_find_dir_stream(rtd, substream->stream ^ 1);
-> +
-> +		/* Skip if no slave registered at hw_params (e.g. VI off) */
-> +		if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
-> +			ret =3D qcom_snd_sdw_prepare_dir(rtd,
-> +						       substream->stream ^ 1);
-> +			if (ret) {
-> +				struct sdw_stream_runtime *sr =3D
-> +					sdw_find_dir_stream(rtd, substream->stream);
-> +				if (sr) {
-> +					sdw_disable_stream(sr);
-> +					sdw_deprepare_stream(sr);
-> +				}
-> +				return ret;
-> +			}
-> +		}
->  	}
-> -	*stream_prepared  =3D true;
-> =20
-> -	return ret;
-> +	*stream_prepared =3D true;
-> +	return 0;
->  }
->  EXPORT_SYMBOL_GPL(qcom_snd_sdw_prepare);
-> =20
-> @@ -187,9 +296,13 @@ EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
-
-[ ... ]
-
-> @@ -197,18 +310,29 @@ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *=
-substream, bool *stream_prepa
->  {
->  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
->  	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
-> -	struct sdw_stream_runtime *sruntime;
-> +	struct sdw_stream_runtime *sr;
-> =20
->  	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
->  		return 0;
-> =20
-> -	sruntime =3D qcom_snd_sdw_get_stream(substream);
-> -	if (sruntime && *stream_prepared) {
-> -		sdw_disable_stream(sruntime);
-> -		sdw_deprepare_stream(sruntime);
-> -		*stream_prepared =3D false;
-> +	if (!*stream_prepared)
-> +		return 0;
-> +
-> +	sr =3D sdw_find_dir_stream(rtd, substream->stream);
-> +	if (sr) {
-> +		sdw_disable_stream(sr);
-> +		sdw_deprepare_stream(sr);
-> +	}
-> +
-> +	if (rtd->dai_link->multi_direction_codecs) {
-> +		sr =3D sdw_find_dir_stream(rtd, substream->stream ^ 1);
-> +		if (sr && sr->state !=3D SDW_STREAM_ALLOCATED) {
-> +			sdw_disable_stream(sr);
-> +			sdw_deprepare_stream(sr);
-> +		}
->  	}
-> =20
-> +	*stream_prepared =3D false;
->  	return 0;
->  }
->  EXPORT_SYMBOL_GPL(qcom_snd_sdw_hw_free);
-
-[Severity: Medium]
-Can qcom_snd_sdw_prepare() fail with -EINVAL on a second hw_params/prepare
-cycle when no slave registers on sr_opp?
-
-During hw_params on a multi_direction_codecs link, qcom_swrm_hw_params()
-adds the master runtime to sr_opp->master_list even when the opposite-
-direction slave (such as VI sense) is off and does not call
-sdw_stream_add_slave().  When hw_free later runs on that open substream,
-qcom_swrm_hw_free() calls sdw_stream_remove_master(), which sets
-sr_opp->state to SDW_STREAM_RELEASED:
-
-drivers/soundwire/stream.c:sdw_stream_remove_master() {
-    ...
-	if (list_empty(&stream->master_list))
-		stream->state =3D SDW_STREAM_RELEASED;
-    ...
-}
-
-If another hw_params and prepare cycle runs on the same open substream
-while VI sense is still off, sr_opp->state remains SDW_STREAM_RELEASED.
-Both qcom_snd_sdw_prepare() and qcom_snd_sdw_hw_free() only check
-state !=3D SDW_STREAM_ALLOCATED, so qcom_snd_sdw_prepare() calls
-sdw_prepare_stream(sr_opp) in SDW_STREAM_RELEASED state, which returns
--EINVAL and tears down the primary stream.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
--1-srinivas.kandagatla@oss.qualcomm.com?part=3D4
