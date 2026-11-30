@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024025;
-	b=tC36gU+Bcjj7/BWcQdCQRQq94qpqzLgZsycZEVOijL8+FnCUh/RgkDG0m+M5sKtMYcOb
-	 gwIfq7eoR9yTLqqwz2HfraudFvkVFwa3bBhcgao6jiKB3U0qe4S9h8tetBXhJQ/DTuoUb
-	 kTnBNti7uWDCgMW8EkxEUcKQpIoded6WxIIzISqknAY9yM6kcs+8RCAQVncSQJDyM/VLe
-	 tJdEczf/GhvGUbhgxr5b/N+HnzcvA+XEXqI7zJRtQA6DRWgXiB8f7fFHYhOFyZq2OZ6uA
-	 6UT7XtLiiqTZJksXCIPCnHhWwvzmmHuiHklxzkqTB6/Lrd4H7XikFg2VVF5eYykpk+g==
+	t=1796024517;
+	b=Dq56dI2iiGDuXuUxwZKPONy27Rt04O1RvLsLNZFZtsqWloKSeI/qWX+BK9sP60w7kTyG
+	 OGujpXGNZRpSFkOTGWPdfVxEfb1cgusU2du0E/YyyfynKaQ/mWJKJYG5YMz9IWcTK/PiM
+	 LgmcXTiIkbmY93LhvJpUppFa4kzRY+QBIo/rf5GNCLcuHYmLypTm4QFybXF/pvlJkGBWr
+	 QQsuDQQGiXn3E6NEEB8Dh+Rqzmq0x2vErrsGcrogh3ajvEvQT5VFtdoNf2OKNo1gla7Gx
+	 knhgM3cQBDb0R5bvHPYIutt/2mHaBK0r3lT7BuzbQX1SG+wAEp8orsOfxVfwm6ByQQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024025;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2TozihOl8f20ZQ8XTHe4Sa9wU9/+6jT9v61OMEoodl0=;
-	b=OScTN/0HDfxU6plzFXLRIY3MeqhT1c3tR/HdQukRyX8OQfKR93xIyMfg6vOCny6aF743
-	 zRYiCxAP88msjnAAZ/x/F4nl11n02H1lXh5KBtM85tz5eV3uQt3gsYUka+PazxQytrabp
-	 5HkkN7ZCQNUx2RxQ67UPQ+YHfOSmraimv2hu1afqOYrNk7VOSEQ/hWx6EpLSE93Xdavwq
-	 cfDUqWhNLQmtN3UJxGAHyg3qJoczQrFwNbySMbz8rwhnWS9CoI014lWSy/dm3FB5q4uzg
-	 WaUIC+zRwTxDTbLsaG85V9zzHseZvyGLqoe/Tn7gtOx3z3h4zOhZc7nAg1DALUM2u6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024517;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7UlboD2pYr+xyLC4QDI4/9VA4BQKAj2L/BcPINwQR0g=;
+	b=dJn3lgvZSSmoq/o6Sn49u7BYuCKUaHvZSKyuNQI8DPgpxQjidluVzBe5ZCOcae6Z9RNI
+	 JkOCZeEE3m9oYBXYx9QTqLNULIQC8VM/rZlBhmP/fa6VoYlSPS0c8n0wEKcWQUBGs31AS
+	 TNOwq8p7j5Q+o+pfUu9vc5d8ibusWcPS1n6vGws2aiwY0vk2ldljuTo1ZYUzRz1CmltRU
+	 aGvLvo/5jYVSJyxKSOh0Kd9p+8qMd1Gk31RM+qEMYEPY6SYTUbprI0FWL8HZzk50x/qjP
+	 LYAbiRZyefZDu3obfK3XNLOkhvGka0lTlgDqmxuz/37/8vEzQy6uF9Y5zi7woQFPpIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbnM+ccm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e;
+	arc=none smtp.remote-ip=91.218.175.194
+Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9E4606A320
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6BB606A327
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 07:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6BB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbnM+ccm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D921F00896;
-	Mon, 30 Nov 2026 07:33:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796024025;
-	bh=2TozihOl8f20ZQ8XTHe4Sa9wU9/+6jT9v61OMEoodl0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GbnM+ccmCIHu1mBjUb1sAUegk68oWYwPnKdIPdtXvz6Ex5ZgYGqk1/MTmCoOpw3wG
-	 9a1FDf89wo605gk/vKupaCZnwYqQCoiEI5UV5rxz8kzUMW0lhJopgAFqDOabAAh5wC
-	 wtWAs5iaUOJ87Eg080lR631ttpbvv4M5gjkfkmI9OITkW3tagQDCy/Mv8KpDpTeuZS
-	 z5XM8i++wfT7mOrp6Ky29VYEvkMgwE8iaJsdzAoveihy++jwG6cLsu3ldu0GfGfeyD
-	 hAToitxu9N7BW8jCAHw+xUExFCJyPK7RwK8RCxbDbyKqnYJs5DaCKjYtXHY13hx2Jp
-	 LSmLlxYxqTVlw==
-Message-ID: <sashiko-outbox-240601@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] soundwire: qcom: force runtime suspend across
- system sleep
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gopi Chandra Sekhar Reddy Kanala" <gopi.kanala@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261130-qcom-swr-system-sleep-v2-2-4f65a868813d@oss.qualcomm.com>
-References: <20261130-qcom-swr-system-sleep-v2-0-4f65a868813d@oss.qualcomm.com>
- <20261130-qcom-swr-system-sleep-v2-2-4f65a868813d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:33:44 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cRFgDkyPEjZIPT+p0Xtf/OD6PS0Fc561F1mVPTB5tSE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796024514; v=1; x=1796629314;
+ b=Mr6zFL5e6GyTRT+6UNNjnALWWvccgSBORkpSCVZ4j6O8gQSM899YP3OKRu2pj9DWDK/lLxz3
+ +TOdKVgxbqjlEqVrJn6CREVSAkRT9ae/WwJI7jrKC2xfkN1SCQReUxiQNJmr11yxbI7fx8zacOp
+ t+rf8VsAeZ8tyDaPUMHulrdo=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 12098f572db6d5cb;
+	Mon, 30 Nov 2026 07:41:54 +0000
+X-Mizu-Trace-ID: 12098f572db6d5cb
+X-Migadu-Flow: FLOW_OUT
+From: Hao Ge <hao.ge@linux.dev>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hao Ge <hao.ge@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT type
+Date: Mon, 30 Nov 2026 15:41:44 +0800
+Message-Id: <20261130074144.120573-1-hao.ge@linux.dev>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,104 +65,61 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] soundwire: qcom: swrm_suspend() leaves wake_irq active while
-  RPM is disabled
---
+snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
+audio_tstamp_config.type_requested is not DEFAULT, while
+update_audio_tstamp() derives the timestamp from the buffer position
+only when audio_tstamp_report.actual_type is DEFAULT. The two
+conditions do not line up for a stream that requests the DEFAULT
+type. The callback is never called for such a stream, so actual_type
+stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
+kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
+local audio_tstamp that was never written. This path never reaches a
+driver, so it cannot be fixed driver-side.
 
-commit 660479a3c82c5cbb7c7d353f0e3789a080e66108
-Author: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
+   update_audio_tstamp+0x728/0x880 [snd_pcm]
+   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
+   snd_pcm_delay+0x258/0x890 [snd_pcm]
+   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
+   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
+   __se_sys_ioctl+0x1be/0x340
+   do_syscall_64+0x138/0x4b0
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  Local variable audio_tstamp created at:
+   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
 
-soundwire: qcom: force runtime suspend across system sleep
+The reports come from a PipeWire stream querying
+SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
+period elapsed interrupt.
 
-This commit adds system sleep callbacks that force the Qualcomm SoundWire
-controller into runtime suspend across system sleep when clock stop is
-supported and no streams are set up, and restore it on resume.
+Also take the requested type into account in
+update_audio_tstamp(), and derive the timestamp from the buffer
+position when the caller asked for DEFAULT, which is what the type
+means.
 
-> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-> index 4cd9093c303d3..954acb4993280 100644
-> --- a/drivers/soundwire/qcom.c
-> +++ b/drivers/soundwire/qcom.c
-[ ... ]
-> @@ -1901,7 +1902,44 @@ static int swrm_runtime_suspend(struct device *dev)
->  	return 0;
->  }
-> =20
-> +static int swrm_suspend(struct device *dev)
-> +{
-> +	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	bool stream_set_up;
-> +	int ret;
-> +
-> +	if (pm_runtime_status_suspended(dev))
-> +		return 0;
-> +
-> +	scoped_guard(mutex, &ctrl->bus.bus_lock)
-> +		stream_set_up =3D !list_empty(&ctrl->bus.m_rt_list);
-> +
-> +	if (ctrl->clock_stop_not_supported || stream_set_up)
-> +		return 0;
-> +
-> +	ret =3D pm_runtime_force_suspend(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ctrl->sleep_forced =3D true;
-> +
-> +	return 0;
-> +}
-> +
-> +static int swrm_resume(struct device *dev)
-> +{
-> +	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +
-> +	if (!ctrl->sleep_forced)
-> +		return 0;
-> +
-> +	ctrl->sleep_forced =3D false;
-> +
-> +	return pm_runtime_force_resume(dev);
-> +}
+Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hao Ge <hao.ge@linux.dev>
+---
+ sound/core/pcm_lib.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Can an in-band peripheral wake after pm_runtime_force_suspend() leave
-ctrl->wake_irq permanently disabled and the controller suspended?
+diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
+index bb16738bb591..a243a91f9489 100644
+--- a/sound/core/pcm_lib.c
++++ b/sound/core/pcm_lib.c
+@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
+ 		return;
+ 
+ 	if (!(substream->ops->get_time_info) ||
++		(runtime->audio_tstamp_config.type_requested ==
++			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
+ 		(runtime->audio_tstamp_report.actual_type ==
+ 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
+ 
+-- 
+2.25.1
 
-pm_runtime_force_suspend() disables runtime PM on dev and runs
-swrm_runtime_suspend(), which enables ctrl->wake_irq.  If a peripheral
-asserts a wake before suspend_device_irqs(), or during system sleep so
-the level-high wake IRQ fires when resume_device_irqs() runs before
-swrm_resume(), qcom_swrm_wake_irq_handler() runs while runtime PM is
-disabled:
-
-drivers/soundwire/qcom.c:qcom_swrm_wake_irq_handler() {
-    ...
-	ret =3D pm_runtime_get_sync(ctrl->dev);
-	if (ret < 0 && ret !=3D -EACCES) {
-		...
-		return ret;
-	}
-
-	if (ctrl->wake_irq > 0) {
-		if (!irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-			disable_irq_nosync(ctrl->wake_irq);
-	}
-    ...
-}
-
-pm_runtime_get_sync() returns -EACCES because runtime PM is disabled, and
-qcom_swrm_wake_irq_handler() ignores -EACCES and disables ctrl->wake_irq
-without resuming the controller.
-
-When dev had no active children at swrm_suspend() (for example, during the
-3-second autosuspend window after child devices have suspended),
-pm_runtime_force_suspend() leaves dev->power.needs_force_resume false, so
-pm_runtime_force_resume() in swrm_resume() skips swrm_runtime_resume().
-The controller then remains runtime-suspended with the bus clock stopped,
- the peripheral alert unserviced, and ctrl->wake_irq disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-qcom-swr-s=
-ystem-sleep-v2-0-4f65a868813d@oss.qualcomm.com?part=3D2
