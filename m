@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049070;
-	b=frC+F4Oh8InmSPg36QM3JtnTXhyHbBO6CBs4sOnaqt+d9vcA0AQgDjLf3ZYXxOtxtJ0n
-	 qV3x4wQEf32QgOSSixsyw1hD9hn4yRhsDvNtSrrc6T6MbvQzWL/96DvnXASimYocd6a65
-	 bdj5SQF4TVqw32HbvAAtnxR5prxZHYHdde+/5luPoNYR4dxdaAdX+62iHCCUwTYdk3JLm
-	 ROb7PCcb9p4u3q2uH7dUlhYGqqSL8N0Ln8nZlcAZcxI9wKwVIORhPVDVfaNjnR8RaOL39
-	 nZtNLtcsmVctNtjyQiEzlfvH1Z/zh7if3LF5wE35XkRGpHHxGN7G18yJKwAwi9oI6lg==
+	t=1796049345;
+	b=T4JjXsZv50FbnJInYQssIuWJCGia+6e5EN4xQx/GDIh++jzIUCKO9ojOg48nLp4LoCxw
+	 Zgk6KYhdAkPkKQPamICaAfTPKrzwKWraSrizLD510MdhInI7Rh1FXCMNyID47DSX1UcQr
+	 vRAJ8/FamNOWXMoUTqy8APmCeSFajka611Mc8WRYNwoInQgrpkNLpsDvYo9xOKxqHzfqi
+	 R0NrBpTdBMC4UIzYbXRMxnQCIqyaR39opQy/KIQRlFXaC9RgRzFffFa8rNWbdUK7KYIHE
+	 ZesPto+6RpP0WE9V1kEQHzjC+Pj1Ygt7K9SG1uK6hb7fJ8rQNKLsNa+gI7fLEhyi29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049070;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=W7Yy/KsyZNEZVxdfmbLG/Ucpj0JcJaP+ZAYY2ojRJrU=;
-	b=zgZAPVH2w0IC/Z8pt2X6SnLt+y1To/DjDnSRzNgjjtFpOoX8Jrw9dll2rIAwQupO3LVZ
-	 QDOCVcSn400YVwBj8eEWoPXX4EaQ4Gxtlc5U2QHWj4MTl9ytBvSjauy3T71siR5oxeHim
-	 /qQccH3j5RmAVI7SEoDF8jRMd14YdbVXsl5Os5dNjpUSvEq+uwBD2FbG1QXobAVPANXe9
-	 wXLM8CXyuPQ0xgRkMVhRkkBtiIEqkoV1UXzJFwXUFA/+ZsDN60iakxNvMn5FGhO5HjlIP
-	 uAlj1RCgfRXVRYdAW9fQ1+NGzBDFJqdHeJTwVNkiOkPF3r0wU4uncfABpVlFMjojcFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049345;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=GESXwsCcF6Uu35ZVD6l59krRqlXbrPBMwLiHpct7Pvk=;
+	b=diirOfni+7lzpA0DSSKs87wS252hbxYW2Noz4VZi+zfFPMZYwNrJBUQQ/VXo+ugCqWuk
+	 /9fjTy0PwtrmAS0gU12zBpxFK4tAgnhrLJ+6UTld7i4q/TCxeWb7iJ8pD43FXdXc49q8q
+	 KUNwza51U6MLNwJ5tseg2f14EqUyQInBPAPfOmeuEMOOTgdMtJSI7Nc755W61zVhe0RXv
+	 Wqnf1YZgoyva5X0pnVAtMbn/jgR0K3c0TqU/y8dk6p+HGplp/HgW63WijUe/ui8jwF4sz
+	 Oj15yrZNsfxaeMDu1Y5CjhHcXv+Ixz1ML3SLiocgljzbxRkgFmZR2pFdlpA3oytAg4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQfcVfuK;
-	arc=none smtp.remote-ip=91.218.175.180
-Received: from mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bM6P74Cj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A131606A685
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 14:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A131606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAF8606A31C;
+	Mon, 30 Nov 2026 14:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQfcVfuK
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=W7Yy/KsyZNEZVxdfmbLG/Ucpj0JcJaP+ZAYY2ojRJrU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796049063; v=1; x=1796653863;
- b=JQfcVfuKo4WyydD6InWBGrXL3Wc56Vc59NJySQyq9uq+Zvous/p/eT0lEIHohne1VLqLBHH8
- fYy3LnyjGEM/tNcqwo/5ZNfpRMkr7roPuftHE/wjlFbV+KXbhvTbeEsMnuwNQxNYWck52088VUJ
- ZyQhO6Z609CwQ0CYSXaYQuJk=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 15e9e184dc1ee964;
-	Mon, 30 Nov 2026 14:31:03 +0000
-X-Mizu-Trace-ID: 15e9e184dc1ee964
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <34989e24-c0ec-4b67-9249-6d6fc24a8023@linux.dev>
-Date: Mon, 30 Nov 2026 15:29:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bM6P74Cj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF751F00896;
+	Mon, 30 Nov 2026 14:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796049345;
+	bh=GESXwsCcF6Uu35ZVD6l59krRqlXbrPBMwLiHpct7Pvk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bM6P74CjsWN+IfUIVdZz2mMe4TiU4bbwj7OoJg57A6Z36DallFoVohNCUo7vjVDx4
+	 JVR8j+KLwZeqDrLSX1S0TY0cw4Fh1qJQQWZR+/s9RhvMUBIbmuszPUbDhndHJ4BDtB
+	 S2w9Z1P1y0Ggi9JC0hq49uBa7pcUwuIzcFPkc2jbNkO0/OmX9ydaTn1WutKZHVaRP2
+	 35NRysA+wOAyPEBQdBsvu7/cHbSyEPaZ1plF40lbOszc+zkoPV/Aaicu7nemvCp3I7
+	 AnvK289KhrPj8PnQR8HxS3TY8pQsAtbyaUzamxhSloiLDDY6eHfMmubtvVc+tnyyyY
+	 Ow4RzGfsxEqCA==
+Date: Mon, 30 Nov 2026 14:35:41 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Maciej Strozek <mstrozek@opensource.cirrus.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: SDCA: push port+cluster caps into DAI driver
+ properties
+Message-ID: <17ab3fd0-288e-4cc6-8980-a41f33ffba97@sirena.org.uk>
+References: <20261130121702.321036-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,41 +63,41 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: bus: detect SDCA cascade on peripherals
- reporting class_id 0
-To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
- Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: linux-sound@vger.kernel.org, ckeepax@opensource.cirrus.com,
- linux-kernel@vger.kernel.org
-References: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
- <f2786136-80b1-47f8-97a0-66beb327f6ef@linux.dev>
- <614f25fb-ad21-4c2b-80e1-7c5f83b4ebbb@oss.qualcomm.com>
- <9c26a64e-6176-4fc5-ae21-c3f3a519adba@linux.dev>
- <b3df1500-176e-41ec-a986-1a7487855f52@oss.qualcomm.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <b3df1500-176e-41ec-a986-1a7487855f52@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="//+XkQk+qHnpfEED"
+Content-Disposition: inline
+In-Reply-To: <20261130121702.321036-1-srinivas.kandagatla@oss.qualcomm.com>
+X-Cookie: One planet is all you get.
 
 
-> The challenge is determining what we'd use as the condition. DP0_INT
-> feeds both the nested-IRQ path and sdca_cascade handling, and SDCA
-> peripherals don't all appear to consume interrupt information in the
-> same way. I'm not sure we have a reliable existing indicator that would
-> let us safely determine when a DP0_INT read can be skipped for all SDCA
-> devices. Did you have something specific in mind?
-What I had in mind is the presence of the 'interrupt-position' that tell
-which bit is allocated to which SDCA control interrupt.
+--//+XkQk+qHnpfEED
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-That said, now that I think of it, the Entity0 can provide
-function-level interrupts for inits, firmware or status changes. That
-could be used for an amplifier that never reports any alerts...
+On Mon, Nov 30, 2026 at 12:17:02PM +0000, Srinivas Kandagatla wrote:
+> sdca_asoc_set_constraints() installed channel and format masks via
+> snd_pcm_hw_constraint_*() from .startup(). dpcm_be_dai_startup()
+> aliases be_substream->runtime to fe_substream->runtime, so those
+> rules leak onto the FE's hw_refine() and the FE wrongly inherits
+> BE-only limits. On Qualcomm LPASS, the WCD9378 headset mic is
+> single-channel on DP2 but exposed as stereo by the FE, and arecord
+> -c 2 fails with "Slave PCM not usable".
 
-Let's go with your suggested change.
+This doesn't apply against current code, please check and resend.
 
-Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+--//+XkQk+qHnpfEED
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNibwACgkQJNaLcl1U
+h9DtOgf/Sa2gkhl7QkP+06ln149vlbidMuauTRH/JTNmhymRL2vAMRjzUdr6uQRV
+TC7gWaOKpoQdC0i/jFPtzcwGAKPiSKW7qsUZlYO0/ixoOfP2nL7yR3qizy5BSnQ8
+OtOTjTzJRhnLEmfcEZyXZYHE5JxLO8RsU2GFh77H8+Tfshaxulfc4SX/FkCE0KDZ
+4Wz1Cj/joWUhdV+64L13I3pcP/whR2V9E7xYSZnUiiQkP6nM48hFQiiadNx8Z1HR
+S7Z9WidCJJyfMFcdZWdZH0576T+3sPqI3wv8J9cjInWZ8LZU+2PE5PYR8BTYPyTQ
+s1wuX0u0KYDooP7aXphdF4zQNmi9rw==
+=KBez
+-----END PGP SIGNATURE-----
 
+--//+XkQk+qHnpfEED--
