@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998862;
-	b=g1mr3C7c14QcxnF6Ev08Irw2ZVYVWVybCemYqZKZ4+uTR9Eyps+rh0HU0DNqIPMBsZ2J
-	 SzCI83t3WmgN0586U2lYKOU9ry/uZ4Pz7xQq96KnA53gYyxlqyUD+1R4vsXWisH4Mj/Uh
-	 mcNL86a1SuqlxPwc/MXwRgklWW7PCuf0/fQ0V4Cf474W/1ZoLh8o/etkAx1u8HFcT01U2
-	 FNFjofA2ThT7QYovcpi2PdC06AaLt1j6UMyD5Ve2+27aEIyVZqkGRe1m/qEzPVxrNCeDp
-	 R07Er35/sGiG727ldvxsDaOMzo7cadRnQZQ7fVhwnyc17eguCNg7ycD6OKdJAxR+DiA==
+	t=1796001621;
+	b=i0kMzCaU9nS8jRcL914Id6nZx+rWNwidR8NLGZztW4bpCiasXPPC4vvq1uS79yc5iyqr
+	 Y43hzWL4kwCSb4leoJWHzJlU69NF/JRW6Lo5INFDuza0hpgn5NamWgq/C0/DWYrzUrJm8
+	 4ZTKrLIwhqh0yxOM3+psUF83SXkbf2FnJMK7knWbVs4hcYxw1I/UDlC9QMGk/WeVQ6tQJ
+	 ClWZC8BAhnaDppc3Tt56ZA0dcSdTDlZrvEzeUH+/hrXfeCfgQ5G0IAaWmG6AwvtLJL+wl
+	 MQ58xQkaCbjgTJeBTuvdm2J2/G4oSeiGXPIToiy0B3p8WHrtZf/UxKnvBvqe0xnOjbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998862;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=icmn7Iemv1bmxnmY1e6H2l7x9rU0htqDx8iMx4HdIGM=;
-	b=R+EwhTpDUScgWqgDtS6Su5Jde4vFc0MaqSQd3F6FspPxGgqvIjN+0Xkgw2z6ivfeMa4B
-	 LfYBzOH3pJu3/KKTr5lewGEBHCgwMgMne7IUATPpD3qFvTcsC3Hwhsz4zDd/29y+IGCex
-	 O1RgAOlvSaeUYwhjgHXY61yw52mSdf4gGNiHrGAdIl/Gqy5Jm9AQFzhRPvgD9eIs79q90
-	 jCiZ0JnmRkW8clwwylAmqUG1a/LW4Qed44m1OlyP1O23S8CDQPug2BvkKjO+9ScUV3KmL
-	 hs0nDX2OwmbCAuO64oWo1DBZGYRTaoKEAA5gtlySQBOHglP3PY84djYLGifsjhC6bWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+	b=NroXYoMSNwEK08Q7njVzZpF9GBukPL1Fuu0GHqMjGybHfhLkKGUNov42rY6FvwbnCpFA
+	 HR26+tQUZcY/zBcQcUiL7xGZSWJBUjqyj8zEHeZRiBUuZqFPzAFkttYS7FJQw4thYB21i
+	 +OxR0hwUw5iPvEM74hZRlJzPJ9Q6sgfJDqSmou4spm7+G1HlhVgfhnvtmvEhEzhrdk4W9
+	 vZe+DtYY+7lIv1XbYQo79Kj/e0sYI+DGD1OAw/n485lxH9dz7Ze7aTktTXIFWHW8JkBbm
+	 CuteClU69mCDcNJIyfmnIBiiSxgR3okX2sSx6h0ZL7sjWIWkau3GgzIXzj1ZRru5/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/v9nMLY";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwhdiAYs;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07F8606A31C
-	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 00:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BEB606A335
+	for <linux-sound@vger.kernel.org>; Mon, 30 Nov 2026 01:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BEB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/v9nMLY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A99D1F00896;
-	Mon, 30 Nov 2026 00:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998862;
-	bh=icmn7Iemv1bmxnmY1e6H2l7x9rU0htqDx8iMx4HdIGM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e/v9nMLY4wz0s49rh83fh4tI38s7pkQ+scbY3l7ZY3eoWRVZ+jbBd8/f4xvmkQX6Z
-	 ks09F2g/gjrWtgfRVf7LwsOZ1UTD2KHigBYTmeeuA1I6WQBwEh+XWEFV5LQJqUZnqw
-	 N4iUmNNRq2iE72nEkDRluhh2sbDyOTIX5XkhUNt9kUN6jj7HY0gxFz6f43r28S5qG4
-	 vclEeca618z5SCk+vYWbcRaoDKpyr6Tknd023+YVVO+/gbcpOciIoYQawH+CfZqyyo
-	 YM0Yk6/soBikqGFT4oVA6IjuuJQOoVHPgGV+4FfaWWPAk7xpdAtwh2EgfxFNrQrXH4
-	 IZbd7re5Rk0Bg==
-Message-ID: <sashiko-outbox-240169@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] ASoC: tas2783-sdw: ensure PM runtime active to fix
- no sound issue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Baojun Xu" <baojun.xu@ti.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261130000912.492-1-baojun.xu@ti.com>
-References: <20261130000912.492-1-baojun.xu@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 00:34:21 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwhdiAYs
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so93607575e9.2
+        for <linux-sound@vger.kernel.org>; Sun, 29 Nov 2026 17:20:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796001620; x=1796606420; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+        b=CwhdiAYs1eTIMat5X/FjL44/du7HxuxMrnNnX6kiaQ2SH0l3HqBBMR9fy8QFcKM/VX
+         wC2fGlK09HCnTGHrQbUTvaO2WGb33FWEJT/IgHO81rzGpIFkBQJQM2tqSJSxDNOLwK0j
+         Et8FI0gmvhC83WPkizTinO/5by+Bj1kb6cn4mD9WHX03qDsqa/ZwP92r+6UeQx1kCdca
+         451qJf2GAlQeIF1hUm1d33MgmR6OlHz3H59qtndRQyt9lqFaDM4cyGgjsjmhNvJriA5K
+         rQZgnJQBYKYiJmbLCTNx1hg/gL4JIjt5FvLjowIbjBqTb+Efr3SMTdSAGy319YbQlMyy
+         b3GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001620; x=1796606420;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+        b=Kk6ISg39TrxD9AAYlVpnPCodxGPjtrREDg0T6l5ync0m4QLyu0qLHR9970GemYecaW
+         uD2PrLmfzVZnD75Tjdmj8tSYzD4zq2tEGJJxYGzAf7fmh1ATGOAREUEOG/D9npm809Tb
+         Clgo66rnCddWEqRaPf6CaaVDx8/kuS4y1IdqCXBufqFjseXPx4QfBATsClKZz6Pw6MU+
+         OKxxnMVH4HGcGf4YWpDKNHVHKUPW8qlocyHiihXGNUulS371swdpLXDU7WscggJQYQQU
+         jTrvOah5Jh3eQguk5tFTcp63AbJuR8V7ir3WKMPgB6qrRjXsNG6rs15R+vn1RaYnILJa
+         jk1g==
+X-Forwarded-Encrypted: i=1; AL+hErEA++w9xrxuCHdV6IXIAH1PwOFxw4ljzD5gp531raUMkEHBcnYZ6z96d+WQfJboIjXzvkHEDQxkJAjfOQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TgFTuT+Nap3qCCjkuK4SfrVI/wjNC/hSGQAwbn+uwySFEXx6u
+	h9m1HSLd+NDqzG6RaQ2GaGajWekHaOYjzbG4/0W45Uj2buFVzu/iqZw+91VO2T8=
+X-Gm-Gg: AZFdTZeyfZexcfj1BvHgBDcQR1PzgjmwXeFM8MqiYEleEWUxgq8rRRp2JBrKLC/Mb7y
+	A7Wn05Xnqe1G2sifHAtzJLlFF9Xq4/DwJ9AHVUPWR5lJNGNgYauuNsYoEDJMSNY2ItSGYw8sJpi
+	H5yFXKnL18pVANFGz0mSSZVR57wLgq3UKitfBPUzwJNpZn3gtwlQkrZtWAv4ecTOH4wntFv9Vlb
+	Kyh1Q192g0A2I+5iOTpSIAs0XCulX8a4q9kyl7okULrTcq6CHlk7e24XROOv8yKP4as093C5c4b
+	JETSQ+wAI52bkHqJ8FtI2Nch9tcXHF5TqrPhGxNWBBMD+QGgX1iuYN7CfHYGjCbx7kWh7mKd2Lf
+	E51AyTsl6EUVZcfqexGztdwFfHETy6o75hqxYfaJpPpBPGPaQLR/wWvgvmN4ftGyHSlvEv4wzhR
+	YZ55bqZkcFjFjZcHuhMgLNaKHozk6fwH6KDrPKbaV/oxNP0Sjne+ZgvkrKURRkBtwcEri/jCfc0
+	Dk/wo87emLq9O53epgrrB/U9ZFpiLZZpvGK47uiGUQ93zSl2eet40k8nw4s0Ow9UpoAQJr5ReVD
+	m47DGNvK5BTGOPAuHedEKpHPhqDIH1FbwOOoqN8UtsmAc30e31VbDvBPy55ihJGYglSu11BVDNw
+	=
+X-Received: by 2002:a05:600c:5493:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bb8881c734mr690728235e9.7.1796001619675;
+        Sun, 29 Nov 2026 17:20:19 -0800 (PST)
+Received: from h7015t.. ([193.207.232.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm860513975e9.1.2026.11.29.17.20.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 17:20:19 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+Date: Mon, 30 Nov 2026 02:20:11 +0100
+Message-Id: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,73 +110,50 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: tas2783-sdw: removing pm_runtime_mark_last_busy() in
-  tas_init() bypasses autosuspend
-- [Medium] ASoC: tas2783-sdw: premature pm_runtime_set_active() in
-  tas_init() bypasses init wait
-- [Low] ASoC: tas2783-sdw: missing Fixes trailer for commit 4cc9bd8d7b32
---
+Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
+qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
+switches, DAI format, and 256*fs codec sysclk setup directly to
+qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
+compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
+carrier boards.
 
-commit bb8b101e025b2a336b69d877adfc8440c8b588c0
-Author: Baojun Xu <baojun.xu@ti.com>
+On non-Monza QCS8275 boards this causes multiple regressions:
+- Replaces sc8280xp_dapm_widgets with max98090_dapm_widgets and adds
+  max98090_controls, exposing six nonexistent MAX98090 pin switches on
+  Monaco EVK / Monaco AC EVK, colliding with max98357a's "Speaker" DAPM
+  widget, and dropping the "DP0 Jack".."DP7 Jack" widgets.
+- Forces codec_sysclk_set (256 * rate on MI2S, bitclock rate on TDM) and
+  codec_dai_fmt (I2S | NB_NF | BC_FC) onto every QCS8275 board's codecs,
+  breaking codecs clocked from a different MCLK rate or DAI format.
 
-> ASoC: tas2783-sdw: ensure PM runtime active to fix no sound issue
->
-> Fix an issue where sound output fails after multiple reboots.
-> The driver now explicitly ensures the device is in PM runtime active state
-> during initialization/resume to prevent the codec from remaining in a
-> low-power state..
->
-> Signed-off-by: Baojun Xu <baojun.xu@ti.com>
+Fix this by introducing a dedicated "arduino,monza-sndcard" compatible:
+- Patch 1 documents "arduino,monza-sndcard" with "qcom,qcs8275-sndcard" as
+  fallback in qcom,sm8250.yaml.
+- Patch 2 moves the MAX98090 configuration to monza_priv_data, restores
+  qcs8275_priv_data to clean generic QCS8275 defaults, and falls back to
+  monza_priv_data when matching "qcom,qcs8275-sndcard" on an
+  "arduino,monza" machine so existing DTBs continue working.
+- Patch 3 updates monaco-arduino-monza.dts to use "arduino,monza-sndcard"
+  with "qcom,qcs8275-sndcard" as fallback (merge-order-independent across
+  the ASoC and Qualcomm DT trees).
 
-[Severity: Low]
-This fixes a bug introduced with the driver.  Should the commit message
-include:
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-  Fixes: 4cc9bd8d7b32 ("ASoc: tas2783A: Add soundwire based codec driver")
+Gianfranco Mariotti (3):
+  ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
+  ASoC: qcom: sc8280xp: move Arduino Monza config out of
+    qcs8275_priv_data
+  arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard
+    compatible
 
-> diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sd=
-w.c
-> index 08b37e7b3a9e4..86c1fb153abd3 100644
-> --- a/sound/soc/codecs/tas2783-sdw.c
-> +++ b/sound/soc/codecs/tas2783-sdw.c
-> @@ -1105,7 +1105,7 @@ static s32 tas_init(struct tas2783_prv *tas_dev)
->  	pm_runtime_set_autosuspend_delay(tas_dev->dev, 3000);
->  	pm_runtime_use_autosuspend(tas_dev->dev);
->  	/* make sure the device does not suspend immediately */
-> -	pm_runtime_mark_last_busy(tas_dev->dev);
-> +	pm_runtime_set_active(tas_dev->dev);
->  	pm_runtime_enable(tas_dev->dev);
-> =20
->  	return ret;
+ .../bindings/sound/qcom,sm8250.yaml           |  3 ++
+ .../boot/dts/qcom/monaco-arduino-monza.dts    |  2 +-
+ sound/soc/qcom/sc8280xp.c                     | 34 +++++++++++++++----
+ 3 files changed, 32 insertions(+), 7 deletions(-)
 
-[Severity: Medium]
-Does removing pm_runtime_mark_last_busy(tas_dev->dev) instead of keeping it
-alongside pm_runtime_set_active(tas_dev->dev) cause the device to suspend
-immediately after probe?
+-- 
+2.34.1
 
-Neither pm_runtime_set_active() nor the _no_pm SoundWire register helpers
-update dev->power.last_busy, leaving it at 0.  When the driver core calls
-pm_request_idle() after probe returns (on any probe finishing at least 3
-seconds after boot), pm_runtime_autosuspend_expiration() sees an already
-expired timestamp and triggers tas2783_sdca_dev_suspend() immediately rather
-than waiting for the 3000 ms autosuspend delay.
-
-[Severity: Medium]
-Can setting tas_dev->dev to RPM_ACTIVE unconditionally in tas_init() cause
-pm_runtime_get_sync() to skip waiting for SoundWire initialization and
-firmware download?
-
-tas_sdw_probe() calls tas_init() while regmap is still cache-only and before
-tas_update_status() -> tas_io_init() has attached the peripheral and loaded
-firmware.  When the device is already marked RPM_ACTIVE, a PCM open calling
-pm_runtime_get_sync() returns immediately without running
-tas2783_sdca_dev_resume() -> sdw_slave_wait_for_init(), so a concurrent
-tas_sdw_hw_params() sees !tas_dev->fw_dl_success and fails with -EINVAL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130000912.492-=
-1-baojun.xu@ti.com?part=3D1
