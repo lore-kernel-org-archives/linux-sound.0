@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126768;
-	b=G6vqfqORoQ1bCcVfXr3qASu0PXvXqnXFS/rW1jXrje6/Drhnr+qeWQ+CZXV+BewthiBa
-	 LwE8uYEBdst1bF2Wq0Vqnb4wWJhjwwsOyRJ2RdxGJAFORcM1ruuHfaLoJ0JyxqDmKm4+6
-	 yGOiYO/DyZf3raqIb5eDx8P9YQ0axjKUqfIVWPnbvfXV1t3PBtHgT4xKx7WjP7h77bUcX
-	 n0Xm1Lsw7VYxeqZi80RthIOsW4UP+rwI5J/+dlNpkHSDn7HJkVgNVytTYaUN+Nrbhl7IP
-	 yglNFNVH/6lM8C56zote9m3bHj+xaRHuvor3WUE7neNNRoEgQGqwghPu4kLFkWyl9Mg==
+	t=1796126776;
+	b=t956YeCysvtcZBssADZ76ityUVmAr7gijxp1L8G5abxlnCp4j5oyvqbS4ktf+xB+Pk2D
+	 5cicifp9jDNMF4J6rApsoL428thhJ+VyvyX8NZ/uoOzopSZGjRN3JrgHiUCRm8GxHKVxh
+	 54xJOz4KdrJPnzPMlP6km0wtRJSFpWDJrt5vS22AM3iXrABDww+JgAfBIcnxQpMChHVER
+	 73bLLgpZzynuXcKF/BbY0bODZ5how9e8i1aEj7qdNsBz4bi15McMeJpEDWOB3+Oz8ONpr
+	 fSXCbAUrwmccqrLAs+MxhKDSV3GT9oPtsdx5YNPw8pq3e1ybvjzFHKkocxtM0zI2uYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126776;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KzsFNGCAAOjz4oCGW5LXJQU3563EQS15JgWxp+P3BII=;
-	b=Z5L8yg1wBIIfzg5B5M9ZR+7Bs8/DoxHlABKTXQNSWA5xwBOUk+1kp0/QPQJt47YDCguk
-	 SH26/d2VX53kaNs5UlxuKx5+PeI7Y8u6OPZuFv6gl72Zzgi2wiCNEL/xkrwLWVJV5evG7
-	 QRlCkXYTJYziFeVaJFf4FMosX8gzYd0qWLfYwehFhRVbD7bRjW3i/ndHHcy1/JswPihY6
-	 zEZ7gH4w7FBMudFQXC+3clTypo4NiEesJgyUFuGoIbR7Ck4ZRcjHAnCkWLAVpg28WwlBG
-	 efO/EUC344hTIU9A5XK2btlH8O6IbAD1Q4zJ47bBhsuR0wcwvWZIXh6U8yIWk9Hwc0w==
+	bh=dgdWWhPXvDSYhaZQn8IrMoa9dA2W/Ju4+tWGcINcbxE=;
+	b=HPMDZGpmRgRpldClqPDvCBh0FYfpldSFTpHusSKvvS5nIvOGbmgCk22GAUAsuWxVPY+o
+	 fr6m7Uo7e90Kv9+iW9pgoQ4okueLmxhiELu08ywev3gsx0sjhoHb7u1q2XdsmhtQfbypB
+	 YA9D4nyMN367uiEbvl6mGJH/mZq0o7hCQEMKt8By/Oa/MfqwtCFiGohXi38Li+GKG3VW3
+	 O9A6VXZgGSqZDmpBXUt3yi9qusHRZUmMngIFLfjSBZZNhRuEtYdXQTXl0hJ9Q7Dffynlf
+	 orp/63FxiTnqO7qj8ucexyBZGiT0EByXIv/0k+fRDvueYhgo58amHaGRRna9h+hy8Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfMYg6fX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFhjcwzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D6D606A320;
-	Tue,  1 Dec 2026 12:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34918606A32F;
+	Tue,  1 Dec 2026 12:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfMYg6fX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADD731F00930;
-	Tue,  1 Dec 2026 12:06:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFhjcwzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A020C1F00898;
+	Tue,  1 Dec 2026 12:06:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126768;
-	bh=KzsFNGCAAOjz4oCGW5LXJQU3563EQS15JgWxp+P3BII=;
+	s=k20260515; t=1796126775;
+	bh=dgdWWhPXvDSYhaZQn8IrMoa9dA2W/Ju4+tWGcINcbxE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OfMYg6fX1Xm30PsKp8iF4xy73qi0wNd2AcQa0KIW5xqKAsefQmLhVeE7KGdE94S9t
-	 0yJpuySlF75mrCc0RErHCRga9a3lxAP1GNevRHNcgM/Cdmwim792NZCBItvOdVrUJ0
-	 NHi5gv3uIE+g6rMyqQ0EXHGa7YF5NNlRGaULxmE7JpaorL91ijOVC/CB53rnmMi9yL
-	 FIA52hS2dOp1gHJk1SWQ9bfImEDYeHjTnzDR7YxmpkN/IGaeJWpsaDG1wVB6CWzZ52
-	 E/pi/d57+GgXIGrJE+BgcEyO/B1rROA+Clzb5sCxyCUTeDVpbzOCeldh6YTvNMWYcP
-	 GohZi08CWzSJA==
+	b=WFhjcwzrpt5XIxvOAFGlVrWOqvDH50GNFTQZ05EJEOKSGYqvTH/tmRZh71nJBjTe3
+	 hcz0bjB0LAX9FT2TReaKdW0funL6uqz1zugpiRFauNJRszbZ7bSP2VBaGIV5TfQlyX
+	 TO2ZsfNKZbcDCnm6hAamcEbbp7ty5aqdjHTVpO2yr7sOz/mCGPvmJAzDvryp1OEK2V
+	 JhSXBGIZ3LeE74Jk3zPVE/7qp7nWlqJnEwBYQ6qqKrCT5zSUptAJzUWeyheME0zz5V
+	 zIwl0wYlHVmHWb4rb3nd4AAL507ETjebGSq5MAoi3FetZBKinQ/HRfkr0gGKnEUxzf
+	 PXIgnYCMQOXzQ==
 From: Mark Brown <broonie@kernel.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
- Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- shengchao.guo@oss.qualcomm.com, mohammad.rafi.shaik@oss.qualcomm.com, 
- bartosz.golaszewski@oss.qualcomm.com, 
- Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com>
-References: <20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com>
-Subject: Re: [PATCH v6] ASoC: qcom: audioreach: support multichannel PCM
- formats
-Message-Id: <179606506248.253439.14113232661609744836.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:57:42 +0000
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ Elkin Cruz <elkin@google.com>
+In-Reply-To: <cover.1795106962.git.irogers@google.com>
+References: <cover.1795106962.git.irogers@google.com>
+Subject: Re: [PATCH 0/2] ASoC: qcom: Two fixes from Clang warning audit
+Message-Id: <179605871116.253439.1450608628382646897.b4-ty@b4>
+Date: Mon, 30 Nov 2026 17:11:51 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,17 +64,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1130; i=broonie@kernel.org;
- h=from:subject:message-id; bh=nx0DfBxQOffpOh7ap1TD2b0/4r6ST3uDqFEpM7pP//4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dqhNi3C9/eU5h3bEw9Qlx2sVuydVFZ6ubp/61Jk5Z
- KPs3aKzHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIiy7Df4e0qYobT7pndqz+
- NDtN8pHDxLc1MjHnD9pVVf/wm9rc8pXhf/X3TqOO03WPix+G1LzdoxU0sYONn4EtVcDlyyqVQ08
- esAIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1640; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=YrXRGB9ZJ75Y8/ta1To5TZyo2+4iczh5DQwq/mGmqPc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dhjrK5+dIvZ7p4BftrUx31OpiWr7TtiJM1tvbpdSV
+ Cos5mLoKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwET4JBn+ChaUzJ+/+N3pQCHB
+ +jMTk6dEij5pSo7addAlKkXps+Pb6Qz/41fffGAvW6G2/6v1/6JAhozV/Mf9D8lc23XkgIi/2Os
+ NTAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 18:02:28 +0800, Zhangfei Gao wrote:
-> ASoC: qcom: audioreach: support multichannel PCM formats
+On Thu, 19 Nov 2026 09:07:57 -0800, Ian Rogers wrote:
+> ASoC: qcom: Two fixes from Clang warning audit
+> 
+> Two fixes in Qualcomm ASoC drivers found while auditing Clang
+> warnings (-Wconditional-uninitialized and -Wassign-enum) on an
+> x86_64 allyesconfig build:
+> 
+> 1. Return early for non-HPH interpolators in rx_macro_hd2_control().
+> 2. Return IRQ_NONE instead of -EINVAL on an invalid DAI ID in
+>    lpass_dma_interrupt_handler().
+> 
+> [...]
 
 Applied to
 
@@ -88,8 +92,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: qcom: audioreach: support multichannel PCM formats
-      https://git.kernel.org/broonie/sound/c/c3409cbf70ac
+[1/2] ASoC: codecs: lpass-rx-macro: Return early for non-HPH interpolators in HD2 control
+      https://git.kernel.org/broonie/sound/c/b1ff4cf03d7e
+[2/2] ASoC: qcom: lpass-platform: Return IRQ_NONE on invalid DAI ID in DMA ISR
+      https://git.kernel.org/broonie/sound/c/25ea3210cb65
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
