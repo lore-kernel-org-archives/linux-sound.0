@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179234;
-	b=I1U+ks49HtPn82u/IXPg5wyEP298aW7mbvv+35OEoJ5QJq0wql6d1xf+zPmxgAqHErGs
-	 YlO9YaNq9+H/377xM3u+mZ2jnxo/hZMBFGR9At9myCIvaRyHmwh2PulZCsvJaGwmrJrRN
-	 F/xRQiYd5UooyMfNboBU2GeHfxloouQsCesZsQbpNINEWLfH4vXLH8nEvS/2X8/XR+EMW
-	 q8odVM+RwspMeEBUFyq6Jp88g1FXNQoPcYFHTm8sfGk+/XC//lZZjgE2VLIVUVGxWEAVH
-	 7SSD05K7f+ZT/G++yK1ABD4nJXQ+TmN6TjHu3YLO7l9BBgNQzbtSh6tVoJAdIpAG5aQ==
+	t=1796179414;
+	b=A4+Zbi4Y2YUjHAzIqsxbxkoI8lkOupRkuvQf7Ic0Texu/aLrR3xzTmnM64g9DZ9t05PO
+	 12UjkpU5A0y+Hru/dvSDLpa4vwm7aLKUSrp7ZoKwtMAkDFeBz7fEWFcuFlFXwhGmSxfgW
+	 iEntNrq0D6rQ74ngsmrDzzIL6foSszbH6Q5vCiPSjLKniQyT5cR/HVooFz72irlaMb90g
+	 CR7DLzPIxWOzsOz5yiFKXUMdUA73JxTp2c/QvJ3yqF03AI/7z6HoArflG8IVtZ3tLm4xG
+	 r1tvZoL1J9QzC3D1cXsk3QENNsPOquff/BN/qEp/yXmtnB360NAHW5Fs1LfT1eLaq2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179234;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3+joeV9tV4shxWFAWJR5YP7zT8Jy+XEi8XbhojU4EEU=;
-	b=vAgxf/bkqcBzry4vOHCKF2BZfvL6NzVXrL1ZDCY3NpglPT37WH9pWfEEgmz0sQyAea4E
-	 OtTO+t0uQL3PO85StZMigU5fhNPQLhqy7yi70EymbmVYWtEO3XYPGhQKV7z4ZZ66lkZxi
-	 /30abt5n5ZJRujr2lgbLB+/neya0EuUTmPcFVdP0zcs9y3qBgTmjF/N8S6FdOJ1zwy4F1
-	 vH4hkfP5e+Dr/E4Bnh9XMPOiODhov99emYOeaAjH+pjPtY+kvQsS2LfAbjgOdDvKGIVFi
-	 /+MxbCM4MO9kRxJ/FH0j+S3Vc2x0FiRLO3KfdaE95kxBUZceW9TJgFdNp/HwtNzBzig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179414;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=klZPeb2Bxuw5z7vf2WIw26+HLaKXpIqM27XsH/XG1Mg=;
+	b=VaKNipCnZBwI87CRGxINHutxYCHQlXWiy6+WaUddS78P2yg5ktUaVgfDvbcDiaEiwkDf
+	 6UOXCkAbiNJmNWh1gBTst36YK6rediqtHG8l4RNP88n+yZzuJ+Swx5goRBunPlr4tUfoB
+	 cxhOXR4hbLol6kkssX3ew+dw7OjuYjOkPMVN6dKKZ1Ckuj9ApzR1htOWid4VE9508E/j7
+	 TjB43rxbMmbauij6WjmSSnVijcZCelWKQclIhHxs96iUYq9nR4Y1wtakLRitanhq+tuuS
+	 Lq13KffAUxScFtgCylOHBhIZALjjtd1+sXbMpNLFrZiJofQWj2QOJM4FHVgCADrQQYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCz9DLmQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43FB606A337
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 02:40:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCz9DLmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B521F0089F;
-	Wed,  2 Dec 2026 02:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179234;
-	bh=3+joeV9tV4shxWFAWJR5YP7zT8Jy+XEi8XbhojU4EEU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RCz9DLmQvyaxF4euV6/QT0kMgkYEZbVluhJtgJXsoVDsiqsQCvuFKUnMfgvIdJqKz
-	 Ykut2MxF7gL/GJCjBbsiE38gwD5j29yOuYNGk3s+8IYx+9txB0gzmhkqVvQ7IXFCG5
-	 wDCjDS1HgiiySZxd4FuozSj6Ng2gGfG/zcyXfP6NR5POc6eAFX86KB5gh1CMaRLC83
-	 SelDdi0bELxNDhO7lXGGOPu65Dbz8z98ZqgAM8Z9ChR/E4fyUIc5MfNVKtUu83szWX
-	 6QP3RsBk2vIFknuGi8hoENzMhA1xFk2YloF0WJ6Tp4c6euGVig75ntS9TNmNXygGfX
-	 mEvZTgmzLzJSw==
-Message-ID: <sashiko-outbox-244705@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] ASoC: sdw_utils: add SN622x codec_info and DAPM
- hooks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianghua Wang" <qianghua.wang@senarytech.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202022209.77448-3-qianghua.wang@senarytech.com>
-References: <20261202022209.77448-1-qianghua.wang@senarytech.com>
- <20261202022209.77448-3-qianghua.wang@senarytech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:40:33 +0000
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C1C0606A322;
+	Wed,  2 Dec 2026 02:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C1C0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.50])
+	by app2 (Coremail) with UTF8SMTP id IQEQrMAmDRDRhQ9rCZ8SAA--.29906S2;
+	Wed, 02 Dec 2026 10:43:29 +0800 (CST)
+Received: from [222.20.126.109] (unknown [222.20.126.109])
+	by gateway (Coremail) with SMTP id _____wDHsDbLhQ9rC2yMAA--.21218S2;
+	Wed, 02 Dec 2026 10:43:23 +0800 (CST)
+From: Hanxiang Xu <xuhx@hust.edu.cn>
+To: Cezary Rojewski <cezary.rojewski@intel.com>, Liam Girdwood <liam.r.girdwood@linux.intel.com>, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: intel: atom: SST: sync the DSP threaded IRQ against
+  the PCM close path (uaf of sst_runtime_stream and snd_pcm_runtime)
+Date: Wed, 02 Dec 2026 02:16:39 +0800
+Message-ID: <20261202021639.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,127 +48,98 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IQEQrMAmDRDRhQ9rCZ8SAA--.29906S2
+Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxWryUJw1xJrW3ZFy5KFWrAFb_yoW5ArWxp3
+	ykWanYqr93WFWFg3yUta1fZFyUJanYkw4Ykr1rCw4UAayrXr4F9FyUJry8GFWkCrykZ34U
+	XFWUJ3yrAF1rurDanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUd0b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2jI8I6cxK6x804I0_JFv_Gryl8cAvFVAK0II2c7xJM28CjxkF64kEwV
+	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x02
+	67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2kKe7AKxVWUAVWUtwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
+	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI
+	0_Gr1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4U
+	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc7
+	CjxVAKzI0EY4vE52x082I5MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
+	Y7Cv6cx26r4fZr1UJr1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw
+	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
+	14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7
+	IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
+	87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0x
+	ZFpf9x07baHUgUUUUU=
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: sdw_utils: missing asoc_sdw_senary_amp_exit() on SN622x
-  codec_info_list
-- [Medium] ASoC: sdw_utils: broken fallback mic_name in
-  asoc_sdw_senary_dmic_rtd_init()
---
+The SST PCM close path frees the platform sst_runtime_stream
+(sst_media_close()) and the snd_pcm_runtime
+(snd_pcm_detach_substream()) without any barrier against the DSP
+threaded IRQ handler.  process_fw_async_msg() gates the slot callback
+only on STREAM_INIT, so a message processed while sst_free_stream()
+has already switched the slot to STREAM_UN_INIT - but not yet cleared
+period_elapsed/pcm_substream, which happens only after the
+FREE_STREAM firmware round trip returns - still fires
+sst_period_elapsed() on objects the close path frees right under it.
+The suspend paths already use synchronize_irq(ctx->irq_num) for the
+same purpose; the close path never does, and neither the component
+.sync_stop nor card->sync_irq exists for this hardware.
 
-commit 119d388e168f5de68368b6edbe3c2554b1c58aff
-Author: Qianghua Wang <qianghua.wang@senarytech.com>
+Gate the PERIOD_ELAPSED handler on STREAM_RUNNING, drain the threaded
+IRQ in sst_close_pcm_stream(), and clear
+substream->runtime->private_data before kfree(stream).
 
-ASoC: sdw_utils: add SN622x codec_info and DAPM hooks
+Also reproduced on 7.4.0-rc5: 68 slab-use-after-free reports in
+sst_period_elapsed()/sst_get_stream_status() with a KASAN kernel
+(negative control clean).
 
-This commit adds codec_info_list entries and speaker DAPM routes for Senary
-SN6220 and SN6224, and switches Senary DMIC routing to use a dynamic
-component name_prefix.
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+---
 
-> diff --git a/sound/soc/sdw_utils/soc_sdw_senary_dmic.c b/sound/soc/sdw_ut=
-ils/soc_sdw_senary_dmic.c
-> index 725f4658ec9c7..82e9a8b34ff92 100644
-> --- a/sound/soc/sdw_utils/soc_sdw_senary_dmic.c
-> +++ b/sound/soc/sdw_utils/soc_sdw_senary_dmic.c
-[ ... ]
-> @@ -24,21 +19,34 @@ int asoc_sdw_senary_dmic_rtd_init(struct snd_soc_pcm_=
-runtime *rtd, struct snd_so
->  	struct snd_soc_card *card =3D rtd->card;
->  	struct snd_soc_dapm_context *dapm =3D snd_soc_card_to_dapm(card);
->  	struct snd_soc_component *component;
-> +	struct snd_soc_dapm_route route;
-> +	char *codec_dmic;
->  	char *mic_name;
->  	int ret;
-> =20
->  	component =3D dai->component;
-> =20
->  	if (component->name_prefix) {
-> -		ret =3D snd_soc_dapm_add_routes(dapm, senary_dmic_map,
-> -					      ARRAY_SIZE(senary_dmic_map));
-> +		codec_dmic =3D devm_kasprintf(card->dev, GFP_KERNEL, "%s DMIC",
-> +					    component->name_prefix);
-> +		if (!codec_dmic)
-> +			return -ENOMEM;
-> +		route =3D (struct snd_soc_dapm_route){ codec_dmic, NULL, "Dmic" };
-> +		ret =3D snd_soc_dapm_add_routes(dapm, &route, 1);
->  		mic_name =3D devm_kstrdup(card->dev, component->name_prefix, GFP_KERNE=
-L);
->  	} else {
-> -		dev_warn(card->dev, "sn624x dmic: component %s has no name_prefix\n",
-> +		const char *name =3D component->name;
-> +
-> +		dev_warn(card->dev, "senary dmic: component %s has no name_prefix\n",
->  			 component->name);
->  		ret =3D snd_soc_dapm_add_routes(dapm, senary_dmic_map_bare,
->  					      ARRAY_SIZE(senary_dmic_map_bare));
-> -		mic_name =3D devm_kstrdup(card->dev, "sn624x", GFP_KERNEL);
-> +		if (name && name[0])
-> +			mic_name =3D devm_kstrdup(card->dev, name, GFP_KERNEL);
-> +		else if (dai->name)
-> +			mic_name =3D devm_kstrdup(card->dev, dai->name, GFP_KERNEL);
-> +		else
-> +			mic_name =3D NULL;
->  	}
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Does this fallback populate card->components with the SoundWire bus device
-name instead of the codec prefix?
+diff --git a/sound/soc/intel/atom/sst-mfld-platform-pcm.c b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
+index 8c0e4c1..b280132 100644
+--- a/sound/soc/intel/atom/sst-mfld-platform-pcm.c
++++ b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
+@@ -362,6 +362,7 @@
+ 	if (str_id)
+ 		stream->ops->close(sst->dev, str_id);
+ 	module_put(sst->dev->driver->owner);
++	substream->runtime->private_data = NULL;
+ 	kfree(stream);
+ }
+ 
+diff --git a/sound/soc/intel/atom/sst/sst_drv_interface.c b/sound/soc/intel/atom/sst/sst_drv_interface.c
+index 2646c46..612f59c 100644
+--- a/sound/soc/intel/atom/sst/sst_drv_interface.c
++++ b/sound/soc/intel/atom/sst/sst_drv_interface.c
+@@ -443,6 +443,7 @@
+ 	stream->status = STREAM_UN_INIT;
+ 	stream->period_elapsed = NULL;
+ 	ctx->stream_cnt--;
++	synchronize_irq(ctx->irq_num);
+ 
+ 	if (retval)
+ 		dev_err(ctx->dev, "free stream returned err %d\n", retval);
+diff --git a/sound/soc/intel/atom/sst/sst_ipc.c b/sound/soc/intel/atom/sst/sst_ipc.c
+index 6c19ab6..77dff41 100644
+--- a/sound/soc/intel/atom/sst/sst_ipc.c
++++ b/sound/soc/intel/atom/sst/sst_ipc.c
+@@ -268,8 +268,9 @@
+ 				"Period elapsed rcvd for pipe id 0x%x\n",
+ 				pipe_id);
+ 			stream = &sst_drv_ctx->streams[str_id];
+-			/* If stream is dropped, skip processing this message*/
+-			if (stream->status == STREAM_INIT)
++			/* Only a running stream owns valid slot callbacks; STREAM_INIT
++			 * (dropped) and STREAM_UN_INIT (closed) must not fire them */
++			if (stream->status != STREAM_RUNNING)
+ 				break;
+ 			if (stream->period_elapsed)
+ 				stream->period_elapsed(stream->pcm_substream);
+-- 
+2.43.0
 
-Because the SN622x and SN624x codec drivers leave
-snd_soc_component_driver.name NULL, snd_soc_component_initialize() sets
-component->name to the SoundWire device name (such as
-"sdw:0:3:0496:184c:01").  When component->name_prefix is NULL, "name &&
-name[0]" is always true, so card->components receives
-"mic:sdw:0:3:0496:184c:01-dmic" instead of "mic:sn622x-dmic" or
-"mic:sn624x-dmic", breaking UCM matching and making the dai->name branch
-unreachable (and dai->name is "sn622x-sdca-aif2" or "sn624x-sdca-aif3"
-rather than the codec prefix).
-
-> diff --git a/sound/soc/sdw_utils/soc_sdw_utils.c b/sound/soc/sdw_utils/so=
-c_sdw_utils.c
-> index b6acf7616d147..b782e36491a30 100644
-> --- a/sound/soc/sdw_utils/soc_sdw_utils.c
-> +++ b/sound/soc/sdw_utils/soc_sdw_utils.c
-[ ... ]
-> @@ -1690,16 +1690,179 @@ struct asoc_sdw_codec_info codec_info_list[] =3D=
- {
-[ ... ]
-> +	/* SN6220, part_id 0x184c */
-> +	{
-> +		.vendor_id =3D 0x0496,
-> +		.part_id =3D 0x184c,
-> +		.name_prefix =3D "sn622x",
-> +		.ignore_internal_dmic =3D true,
-> +		.dais =3D {
-> +			{
-> +				.direction =3D {true, false},
-> +				.dai_name =3D "sn622x-sdca-aif",
-> +				.component_name =3D "sn622x",
-> +				.dai_type =3D SOC_SDW_DAI_TYPE_AMP,
-> +				.dailink =3D {SOC_SDW_AMP_OUT_DAI_ID, SOC_SDW_UNUSED_DAI_ID},
-> +				.init =3D asoc_sdw_senary_amp_init,
-> +				.rtd_init =3D asoc_sdw_senary_sdca_spk_rtd_init,
-> +				.controls =3D generic_spk_controls,
-> +				.num_controls =3D ARRAY_SIZE(generic_spk_controls),
-> +				.widgets =3D generic_spk_widgets,
-> +				.num_widgets =3D ARRAY_SIZE(generic_spk_widgets),
-> +				.quirk =3D SOC_SDW_CODEC_SPKR,
-> +				.quirk_exclude =3D true,
-> +			},
-
-[Severity: Medium]
-Should all four SN6220 and SN6224 amplifier DAI entries also set .exit =3D
-asoc_sdw_senary_amp_exit, like the SN624x entries above?
-
-When two SN622x amplifier endpoints are present, asoc_sdw_senary_amp_init()
-takes device references via bus_find_device_by_name() and stores them in
-ctx->amp_dev1 and ctx->amp_dev2.  Without .exit wired up,
-asoc_sdw_mc_dailink_exit_loop() never calls asoc_sdw_senary_amp_exit() on
-card removal or probe failure, leaking those device references and any
-attached software nodes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202022209.7744=
-8-1-qianghua.wang@senarytech.com?part=3D2
