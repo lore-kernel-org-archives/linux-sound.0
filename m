@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093816;
-	b=d7XEcPXlkPdJPKYn4KwEjZzKULkytCORdreZrYmkMVCoIjcGf3dXy7CDS0/dvZwSBh18
-	 lFpvj95RnnUVfm8jldiWBtUmIZ1ZjKmeoaReXyA4NXuC7P2lFa3y6b+jKkD+e2ZjKuxQq
-	 tu96fuZSQlxEgehpDjfF+A2+DZtqXdfb0RfvCzPOHSJjiGCoeKWmlyd0j5XhpsvAbxz+N
-	 1HwjgQyoWEIx2UrL7fK3jSLHTmpP2M32gjuJp1HTXsaka02nmweCZQPY/oTof/Wfe+C/H
-	 uQU2E1Yv5fabfeHbZmQF8CVZ4Z1ul7r4AwK/VulkcqVAWe7MPLhTj/zs8qPUs5RCOxg==
+	t=1796094404;
+	b=lwWZfUXbn0DWIoxhboCyfkMJ4U4sp90UxHwXiFCbHUhwKnd980g9LnNW2PAPyUr5MqZZ
+	 5T83YgmXbVH3QgmeMmtiGZq6v/FY7X++ttAj+8lMS0JnUYwT3POXdajEdruZxqEbZdcM9
+	 Ht0nmxErP/YRoNKanhVT2MhnThoCWAdHu6q0HXKcNMn6UDxnYkCfo82PsKoXo5GFYafbr
+	 3wNPZULLE/qrWqQF6aNLPhnX1xZcllKO7EonKtXhlRpNJnq25sdhlhqAD3aiu6k1xI24C
+	 pcRBF4rzywocuuRzBzFTAuaukFT84eAOm34Hwnss/fIGlC03Ahzf/DgCZWqgMbtd1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093816;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=RFdVZDMvngg4wc6uMd0RTXPiJR1FZa7am6qmaXsal34=;
-	b=nSFuyc1AW9eNac2FGyT7bdX+gxCeNBAXhlqgC3DCbAmuMvbW/ptnfqzCC+yxchRCcEAe
-	 jDkMgIIvoFUhe6G0JwgtaOvJyhElMzS3Fc1lacwsxqQIBwJUr0lhdXyRoE71jHL3VFhJb
-	 ND40DLu1BCZKv7S17dGIq5Q3M0/nozalE18Pq5DjE5dwzkioUHvK9eCnAQ5OXEknhclhU
-	 QCiEXQveQbbrWwYNlJ581EpJ7ipI3LDl++M+INI9DMw5oUOTOgfmRXEi9VYsPVkwXgbx1
-	 dyK5H4e3hqnkgRM1UNTLrh5Kl1wbZ2686DxC2Z3AtW7xPhROwtrq+AdTjv8B9NZ2CxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094404;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=VimpiMkmuViVO2zjKuh8FdwZ7SXbkKMLhm0UFlREXhY=;
+	b=0JUkqrWgmvcnwA/9z+M5NqSXj1zbpKeihvYITSmeXXNrlqZ6hKZzDBS1aV+3bd6vl6vK
+	 QvqJdzGqOGTMi9QjsBlEstKD7xc64c3+sO6t/EcG3oUOPbyomrybM1LvjiqdkJrs4A8r7
+	 hhkw7R2Lv5PTU1MAzlbOpBMhaxBvfefykVGE1h5QF6+FuQCtFJDVjhOj6v76AgxvWULlc
+	 HllNaQgSvbIF+wtzNOrrQO3TuPXiSAL+CoBA+GBeyADRuu+qBClbwYkjzHofRJ8VT0iNz
+	 miJk+6r2ocIrz85AIWkmtZYTb8ahy1BOZVIpvYlK4aDpxiZPkPqP+x6w0aYX3bIXKsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=senarytech.com;
-	spf=pass smtp.mailfrom=senarytech.com;
-	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=GO1R2tFB;
-	arc=none smtp.remote-ip=156.224.83.207
-Received: from mail-m83207.xmail.ntesmail.com (mail-m83207.xmail.ntesmail.com [156.224.83.207])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drlCOTT2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365FE606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 02:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=senarytech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=senarytech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B69606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 03:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=GO1R2tFB
-Received: from Wangqianghua.localdomain (unknown [27.38.136.176])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 569a2f87e;
-	Tue, 1 Dec 2026 10:56:44 +0800 (GMT+08:00)
-From: Qianghua Wang <qianghua.wang@senarytech.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	bo liu <bo.liu@senarytech.com>,
-	Qianghua Wang <qianghua.wang@senarytech.com>
-Subject: [PATCH v2 3/3] ASoC: Intel: soc-acpi: add SN622x PTL/NVL SoundWire machines
-Date: Tue,  1 Dec 2026 10:56:36 +0800
-Message-ID: <20261201025636.60506-4-qianghua.wang@senarytech.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201025636.60506-1-qianghua.wang@senarytech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drlCOTT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88B21F00893;
+	Tue,  1 Dec 2026 03:06:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094404;
+	bh=VimpiMkmuViVO2zjKuh8FdwZ7SXbkKMLhm0UFlREXhY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=drlCOTT2Ixyv2ZcdccyjwtTPOJSahbX4WWz2SranSTslmWgewhhQ6ShDFhmcHpgI8
+	 OIKCZaiajGCF9d8e84YFYeXcw+8r3KybkvilPMlH1wh0oQxhUQRk2SvyZ9M1z275O4
+	 tSPmYv2qkb01grZlOVUgf/nG+aSP1BYGxZ2OmtdejpVTscqSYRHlIuaR9KVn9+Oh6I
+	 9baRlkuHjGPFcuuR+l7pPpfTX5YCQ7LQIAWxtD5ocY3cLXErrMXHQJGxfUbor3nFr8
+	 UdqqyVYt6n/8SsNuSbkRXFwiFWFZ4cCROVHuY71TDquUgyfhZu8m7SFJO+H7lvX/Pr
+	 e+GZMtMEp2T8w==
+Message-ID: <sashiko-outbox-242401@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] ASoC: Intel: soc-acpi: add SN622x PTL/NVL
+ SoundWire machines
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianghua Wang" <qianghua.wang@senarytech.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261201025636.60506-4-qianghua.wang@senarytech.com>
 References: <20261201025636.60506-1-qianghua.wang@senarytech.com>
+ <20261201025636.60506-4-qianghua.wang@senarytech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 03:06:43 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,270 +60,56 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22f887f5709d8kunmbf374670ce5386
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR1MVkwfQhkZT09JTk1MTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VKSE1VSkxNWVdZFhoPEhUdFFlBWU9LSFVKS0
-	hKT0hMVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=GO1R2tFB/krtJ+PcvwVRFsfZylJCQP4wH0KTfPPZj//mU7mKmo1VdXGJSZaIc+CKP6Q1K+I6lBOl3UgD+tg6aTcq4308mVkEzICP3lK2K38Lc2hK6DnUFlpbI6jNb/7JQjBq1rVfXBNCJygRf7pcOGJnN5NVSKjroJmPj/ZhHjo=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
-	bh=RFdVZDMvngg4wc6uMd0RTXPiJR1FZa7am6qmaXsal34=;
-	h=date:mime-version:subject:message-id:from;
 
-Add Panther Lake and Nova Lake ACPI tables for Senary SN622x (speaker + DMIC)
-using sof-*-dummy.tplg and function topologies, aligned with SN624x bring-up.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: Intel: SND_SOC_INTEL_SOUNDWIRE_SOF_MACH omits
+  SND_SOC_SN622X_SDCA_SDW
+--
 
-Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
----
- .../intel/common/soc-acpi-intel-nvl-match.c   |  79 ++++++++++++
- .../intel/common/soc-acpi-intel-ptl-match.c   | 120 ++++++++++++++++++
- 2 files changed, 199 insertions(+)
+commit 99f0bc9c69539964512c4e7f7d2e4ca6d4cc3a7a
+Author: Qianghua Wang <qianghua.wang@senarytech.com>
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-index 4a67f6b72..4f0b4aa5d 100644
---- a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-@@ -9,6 +9,7 @@
- #include <sound/soc-acpi.h>
- #include <sound/soc-acpi-intel-match.h>
- #include <sound/soc-acpi-intel-ssp-common.h>
-+#include "sof-function-topology-lib.h"
- #include "soc-acpi-intel-sdw-mockup-match.h"
- 
- static const struct snd_soc_acpi_codecs nvl_essx_83x6 = {
-@@ -66,6 +67,56 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_machines[] = {
- };
- EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_machines);
- 
-+/*
-+ * Senary SN622x on NVL: speaker + DMIC (headphone mux external).
-+ * Same SDW part_id rules as PTL/codec_info (0x184c/0x6220, 0x1850/0x6224).
-+ * Codec on SoundWire link 0, _ADR version nibble 0x3 (like SN624x on MTL).
-+ */
-+static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
-+
-+#define NVL_SN622X_SINGLE_ADR(_sym, _adr)				\
-+static const struct snd_soc_acpi_adr_device _sym[] = {			\
-+	{								\
-+		.adr = (_adr),						\
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),		\
-+		.endpoints = sn622x_endpoints,				\
-+		.name_prefix = "sn622x",				\
-+	},								\
-+}
-+
-+#define NVL_SN622X_LINK(_sym, _adr_arr)				\
-+static const struct snd_soc_acpi_link_adr _sym[] = {			\
-+	{								\
-+		.mask = BIT(0),						\
-+		.num_adr = ARRAY_SIZE(_adr_arr),			\
-+		.adr_d = _adr_arr,					\
-+	},								\
-+	{}								\
-+}
-+
-+NVL_SN622X_SINGLE_ADR(nvl_sn6220_184c_adr, 0x0000300496184c01ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6220_6220_adr, 0x0000300496622001ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6224_1850_adr, 0x0000300496185001ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6224_6224_adr, 0x0000300496622401ull);
-+
-+NVL_SN622X_LINK(nvl_link_sn6220_184c, nvl_sn6220_184c_adr);
-+NVL_SN622X_LINK(nvl_link_sn6220_6220, nvl_sn6220_6220_adr);
-+NVL_SN622X_LINK(nvl_link_sn6224_1850, nvl_sn6224_1850_adr);
-+NVL_SN622X_LINK(nvl_link_sn6224_6224, nvl_sn6224_6224_adr);
-+
- /* this table is used when there is no I2S codec present */
- struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
- 	/* mockup tests need to be first */
-@@ -87,6 +138,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
- 		.drv_name = "sof_sdw",
- 		.sof_tplg_filename = "sof-nvl-rt715-rt711-rt1308-mono.tplg",
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6220_184c,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6220_6220,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6224_1850,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6224_6224,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{},
- };
- EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_sdw_machines);
-diff --git a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-index 467709def..5276e46ac 100644
---- a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-@@ -503,6 +503,98 @@ SN624X_PTL_LINK(ptl_link_sn6244, sn6244_single_adr);
- SN624X_PTL_LINK(ptl_link_sn6245, sn6245_single_adr);
- SN624X_PTL_LINK(ptl_link_sn6247, sn6247_single_adr);
- 
-+/* Senary SN622x: speaker + DMIC. Headphone mux is external. */
-+static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
-+
-+/* SN6220, part_id 0x184c, link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_184c_adr[] = {
-+	{
-+		.adr = 0x0003300496184c01ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
-+
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_184c[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_184c_adr),
-+		.adr_d = sn622x_l3_184c_adr,
-+	},
-+	{}
-+};
-+
-+/* SN6220, part_id 0x6220 (SN624x-style), link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_6220_adr[] = {
-+	{
-+		.adr = 0x0003300496622001ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
-+
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_6220[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_6220_adr),
-+		.adr_d = sn622x_l3_6220_adr,
-+	},
-+	{}
-+};
-+
-+/* SN6224, part_id 0x1850, link 2 */
-+static const struct snd_soc_acpi_adr_device sn622x_l2_1850_adr[] = {
-+	{
-+		.adr = 0x0002300496185001ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
-+
-+static const struct snd_soc_acpi_link_adr link_sn622x_l2_1850[] = {
-+	{
-+		.mask = BIT(2),
-+		.num_adr = ARRAY_SIZE(sn622x_l2_1850_adr),
-+		.adr_d = sn622x_l2_1850_adr,
-+	},
-+	{}
-+};
-+
-+/* SN6224, part_id 0x6224, link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_6224_adr[] = {
-+	{
-+		.adr = 0x0003300496622401ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
-+
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_6224[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_6224_adr),
-+		.adr_d = sn622x_l3_6224_adr,
-+	},
-+	{}
-+};
-+
- struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
- /* Order Priority: mockup > most links > most bit link-mask > alphabetical */
- 	{
-@@ -597,6 +689,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-ptl-rt712-l3-rt1320-l3.tplg",
- 	},
- 
-+	{
-+		.link_mask = BIT(2),
-+		.links = link_sn622x_l2_1850,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_184c,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_6220,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_6224,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(3),
- 		.links = ptl_link_sn6242,
--- 
-2.43.0
+ASoC: Intel: soc-acpi: add SN622x PTL/NVL SoundWire machines
 
+This commit adds ACPI SoundWire match entries for Senary SN622x codecs on
+Panther Lake and Nova Lake platforms using the sof_sdw machine driver.
+
+> diff --git a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c b/sound/so=
+c/intel/common/soc-acpi-intel-nvl-match.c
+> index 4a67f6b72fa58..4f0b4aa5d90cf 100644
+> --- a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
+> +++ b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
+
+[ ... ]
+
+> @@ -87,6 +138,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_m=
+achines[] =3D {
+>  		.drv_name =3D "sof_sdw",
+>  		.sof_tplg_filename =3D "sof-nvl-rt715-rt711-rt1308-mono.tplg",
+>  	},
+> +	{
+> +		.link_mask =3D BIT(0),
+> +		.links =3D nvl_link_sn6220_184c,
+> +		.drv_name =3D "sof_sdw",
+> +		.sof_tplg_filename =3D "sof-nvl-dummy.tplg",
+> +		.get_function_tplg_files =3D sof_sdw_get_tplg_files,
+> +	},
+
+[Severity: Medium]
+Should SND_SOC_INTEL_SOUNDWIRE_SOF_MACH in sound/soc/intel/boards/Kconfig
+also select SND_SOC_SN622X_SDCA_SDW?
+
+These new PTL and NVL entries bind SN622x devices to the sof_sdw machine
+driver (controlled by SND_SOC_INTEL_SOUNDWIRE_SOF_MACH), which explicitly
+selects the codec drivers it supports, including SND_SOC_SN624X_SDCA_SDW
+added in 32f9c551a91a ("ASoC: Intel: soc-acpi: add SN624x entries for
+ARL/LNL/MTL/PTL").  Without selecting SND_SOC_SN622X_SDCA_SDW, enabling
+SND_SOC_INTEL_SOUNDWIRE_SOF_MACH will not build the snd-soc-sn622x-sdca
+codec driver unless SND_SOC_SN622X_SDCA_SDW or SND_SOC_ALL_CODECS is
+enabled separately, leaving sof_sdw unable to bind the codec on matched
+systems.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201025636.6050=
+6-1-qianghua.wang@senarytech.com?part=3D3
