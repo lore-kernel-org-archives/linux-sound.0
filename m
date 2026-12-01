@@ -1,106 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116417;
-	b=xuQ4pVScXbJWJrSoGOkgAsRsTl0Tjtu6uhtwSQsUjwhLUzvxiJuS6iowb1Z2Msq3BK4z
-	 1XmW2WoFkBxS4oMOwW2gwe+gL36gjmzMEg8x+jSCveVASsV5Cf2bK4UMYLKKbs0I/3pkR
-	 MQmV0kQ+S5S1xA44Ikt4JbQ3MaSKgDGm+HJO1isMXI+NR7v0xf00ra92jgrK3Y+6dJRb1
-	 yw11nNSetV1oWpZI/BQCR9HUxcYR5ZJ+RmAM2GCr7sdhsUwsc0Adwp8fHbWObN0N6SQrv
-	 8Ct+4pBhqgcd67BQUrLDceotQrlpTo+BChNAfiCF4j1GxQOwZ1ck3CA2tIO93Gr+47g==
+	t=1796118123;
+	b=fL9F6HubpF57fufo7cT4996jhc6gsFqnuKtNtFNf3lPRIrrOP8jJFOoeFwc8aMqpCy9b
+	 m7INYyUFVk5UHDozNGXJAawRtcXwznVoDURxBiZpsqvQWRPXM9rm7Uq2Rft5WG6xsiQf0
+	 wEzkzSXYDXjQsL+DElcKRiVxPT02CB/OsSV+StzP1iOfnaVYfSyQ+0CQ+kq8tV2iCqjOM
+	 0qleExifuuFRLYLbA2IjJJ2ejgoPREL3DOQGHeRzbz24CCk6mOgPrepRKuRnM0hkzz0/X
+	 s6Frz1BeW2RJhQho0FOEf+imAm6w2+7CrQmdlI0s5oMVbK9xTc5dQAP09wKBARKzSLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116417;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
-	b=ro8UCbltDv1NqKcG3Tqyd8f+hFmShUGGxnmhXYJrhfYIhHhsyVSg85QdRuvLbVlIjwlv
-	 a50oO3tCdAMHmleQYwrXMEnOTUv3iaN99fj9eh+mFLcSrtLzUzU6/52nyBkHyFLcfaHJ+
-	 Mg7uHgqiXxwWCm1THP2P8yg9QLLES5Q+gYc481F3qBsVpH8P+ZXxeAA306E9q528dPsHP
-	 oxFDL0HvpN24pL6xsYhVb6138MSMRPxSIOo1YDt23steYGScFh7iGCK1gPcCFV4TY9k8g
-	 xMDI8ihDq+ZE0wuALZeb+HIwxjSxpZmzJDNVbPyb2oaHsjuN1o/9kOLanpAOnmWgmIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118123;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+	b=NuPagZriCbTBwI1vyVNBqIhSQQxYnmQgPBdNHij/T7gdf0XUhYGZ5pX1Q4uwgxannded
+	 a8z9sPKdbCdDSkCBIgOtcLgzSd27wTQYIeGB/cB4uGrChB5lpo+CRWXFXOmJLAV0PcAdC
+	 q2rR236F7g1n9mNXOSpROH2nN/BODNCsbI/ajHOr43kriZDvpqTfMdE9TUwYByzLrlAxW
+	 1afxkJxqqsmlExNbWOyFg2aZz7hjiozzUALVOGLHnUZX4qMYJqGLon1nwgU8OHbrRdcBu
+	 A79ZWru13hGHdWIUXoGkwvm6Iazrj5dLBmjbT00Msf8YWVS/8yt7HI1oPS8d5ySfupg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kFyRtrpy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OjexF/m0";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70295606A327
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 09:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70295606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7605E606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 09:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7605E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 74BE0223B2;
-	Tue,  1 Dec 2026 09:13:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796116414; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
-	b=ij1l70PqozftJRd6+KDzl/CiTRddvzwq56TWTlWqYtVWJKZguvzgawFf+PCWyNWIUYVIdp
-	ZYw98yo3zqBXiE+41ApVJcgZRBdp0mk9QdlfWvsLT6qvucDMVAnTcN95114UuUTd0l2uex
-	1WA3TJWrd8+CH6oGmtwciiJYRkTiaN0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796116414;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
-	b=wQ6si1UjC1FrGxPIyX/chHbYASgNJ/aGk48fxj5Yv4yuY69//t/6zVlB5vUDzHnnG1UmxB
-	KLfH9457AzIn9HDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796116414; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
-	b=ij1l70PqozftJRd6+KDzl/CiTRddvzwq56TWTlWqYtVWJKZguvzgawFf+PCWyNWIUYVIdp
-	ZYw98yo3zqBXiE+41ApVJcgZRBdp0mk9QdlfWvsLT6qvucDMVAnTcN95114UuUTd0l2uex
-	1WA3TJWrd8+CH6oGmtwciiJYRkTiaN0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796116414;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
-	b=wQ6si1UjC1FrGxPIyX/chHbYASgNJ/aGk48fxj5Yv4yuY69//t/6zVlB5vUDzHnnG1UmxB
-	KLfH9457AzIn9HDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2FBC9133F6;
-	Tue,  1 Dec 2026 09:13:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id iklfAr6PDmv0fwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 09:13:34 +0000
-Date: Tue, 01 Dec 2026 10:13:33 +0100
-Message-ID: <87tskxz7lu.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: ferringb@gmail.com
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] ALSA: usb-audio: Mixer quirks for ASRock X870E Taichi
-In-Reply-To: <20261119-alc4082-taichi-v2-0-03ad1352f807@gmail.com>
-References: <20261119-alc4082-taichi-v2-0-03ad1352f807@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kFyRtrpy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OjexF/m0
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16mjKK469130
+	for <linux-sound@vger.kernel.org>; Tue, 1 Dec 2026 09:42:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=; b=kFyRtrpyFDpGSgn5
+	GEa4Cx8AFVLgZnmPY+rrR0TbKtJyOsWbpsC8MJtYOokiY6ZZY9thgPegIoy9f1Ew
+	qwXvdpS2UtHDy9VSvJIEfWMjKOmJscmyzyVmvabvEnZjr6SDJBw+b/+8L91b6yc+
+	pYk6lC8f7dGvn/ZgiL6PUgQ7g5pHPPvOvWpFUA54U2Xcv+7PI4m8O9wkSnnJaDzp
+	8pjAgjSnGuHjiR7+ExQGlQcvIjaWsKVh/lf2vSXvLONd60Hyf6ZfMJFkV2Xpri7F
+	py82tKeCvkJW+r9bCddae7uBXyFUt7MKcGjK3l74TINCO2ukBTEZYOeDuBEl9jJ3
+	ANRFTg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sa20qmh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 09:42:01 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d3ad11f50so16128171cf.0
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 01:42:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796118121; x=1796722921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+        b=OjexF/m0WEnRDQcIqGyalL8YGjUHiUpNrua+QJl3zifYUnT61Bfh1RJU23RYgjJgJE
+         6DU8EPPxDFf4qqB/EX/amHnV6RMe3kLbOwqxVjZFpl+9iy9td/6h3A+PKjWO9vpBh/9b
+         hdVltaO4EbUw9DmfWYGaVRNlKWQjnXRbEZzE6u6qczyv6pdHpwEfCMw55k+476Apb9m/
+         jNQFlwOA3kyfwarRDbCVxAG5hPp0T0U79Wmsbhvn/wiZAtFidxUUt01by1k34zXZI4gR
+         tnxG0Ci2S9Lh+K6edtZQGd6asjhCC6i8aFbv/mxtS0D38p8WvczfleBshzX7XukT0F1t
+         x7Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118121; x=1796722921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+        b=Ja+TIAus+wi10ywElEzGpCpEgjaPHcwyM8/cWbrzOjw7hDG2MbtLTl+w8S71HN+fdZ
+         sVt5yRzXI+XLRlsP+saa1Rj1YnfrxNL9B86TOk6K4AmXwiZJXB9Md67+2Gb5RnPkjCBc
+         uX0cSLz1wanhKZbTbEC7S9xtl0Bf0/ep1uBD80TjKR/RgDLMkrWscGCq2VwuIoZgy2cc
+         HKXw8kq38FCAg0mSx9O9EDpX6OaEwd1UZLHfRQsW5zwDui8rVVIDeDyga5eV3BBIToNP
+         4wFBy3qGaOnhrlVCp6kzCVWnwOXgYPxbqnA02VNoBEzcGVbViXTVu3quiEB2hI61g3Og
+         1SiQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1Ii2wM+1FFi3HFvXHZIRqKMvdwnicNfkcaggcVeKMqNDJ8StJ8+pVRRc5n6TBpffVU2pANFAIels2Fw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+modqU+LrZna4cf0E+NxJer4PnVE/fIcnZAVSiGJeGMjPzMWcb
+	5SnOwWJ+NlV8742vTEoIg622d2dtckgNzynmYlEwNJsgGj7LmlsN6sHq6cQjEIS/tbcU9917egn
+	/Sd9VBF5GEzyG5reRYioo+TrkILXkgwL94LcT9nmT4rtPVSHBw5JOzVA0evrmxp0Duw==
+X-Gm-Gg: AZFdTZcge/8F562WPXL7aPur+s+WPg/SdrRy7KJxAN1aH8vxaMOfzGRaKGzPz8/qRKb
+	njtyHhpOodejuGhZqx2Wyv5zE29rJhWpE42lhJuXh5Eo3UHjptqj9X/wVBuR7nzQDPRvSnLJA1D
+	wLchzWVbO4PvMo4FwKgdsk0MQprGTBrAvov7M8gwEJBEoPV/tz7rBEcYhlzTQPGU2uQdGRH5ON/
+	XtJ77MtcFhAvtDZggJXwhWEzNd8S88UI/tLpmu29Btf5/xQSajYHih/cKg4USPAVR2/fYA9Xg1T
+	Uz7x0RKOAcgqLW6sVt+Rkf1xvddyFjZxY/rL6S/88dFsBFS0twosZP73uv2X4+0pBS6rGqUev2T
+	KbUWvHoutEd1hJU9/40NMXxXVzyo0q2p6/NV88GFQd0bGNplBnjHpUqRqiGzNJXcIfPl0DQ==
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5272660185a.3.1796118120722;
+        Tue, 01 Dec 2026 01:42:00 -0800 (PST)
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5272656385a.3.1796118120137;
+        Tue, 01 Dec 2026 01:42:00 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef9244sm614297166b.28.2026.12.01.01.41.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 01:41:59 -0800 (PST)
+Message-ID: <3bb9e3fa-7813-4bd4-8abb-19f66cb93584@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 10:41:57 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -109,96 +114,78 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,msgid.link:url,imap1.dmz-prg2.suse.org:helo,perex.cz:email]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] soundwire: qcom: wait for the link to stop before
+ gating the clock
+To: Luke Macken <luke@phorex.org>, srini@kernel.org, vkoul@kernel.org,
+        yung-chuan.liao@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev, okerixx@gmail.com,
+        gopi.kanala@oss.qualcomm.com, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130195511.1713480-1-luke@phorex.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130195511.1713480-1-luke@phorex.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=A8/5rKWG c=1 sm=1 tr=0 ts=6b0e9669 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=_dRij9bGa7NbiKAu:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=8nCAa18PhslszeKlf1sA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-GUID: RrFoDj7NI3GiqDLNHnDl5uvaI_IE8lth
+X-Proofpoint-ORIG-GUID: RrFoDj7NI3GiqDLNHnDl5uvaI_IE8lth
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfXzToRPdd9RA7W
+ oWOeKCbep5K42z1f6NQZGOpAxtfx8u6KnXzacNXDyZwVINZgYepvCzQgvLwp/T3j9ndXByD4Wtg
+ ytWAtcGAePQ0xBwaD3qv1n5roSEIakU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX2t+/zWS2UR+8
+ v1eyQnVheh5XPC9dI73sTJQm8FydbYByO8SkF+nJ2cYmLrfk53P1whIrhKBeMLW6jtrUplxUG4y
+ eC/5uflt4EnogfvP/o6NRan5oIk1iUPqUMRGmsypEbHax4DxzfVhy4mWb/C+OnkwAn3jH/cYp9L
+ 4/kGUIfIKu2DhyEpflEJURAjYCb0Jqzcbt315BdzPNEuW6NnjR0QWZeEnCN6tNk/JYy/g+cTGP/
+ EH65VRZxITwMTjP7Ky7cLBwAA02/BLAF+Z1nxEAgXrs7+hcPfo5nVTbBGLyhx7BiU2MFDqcUTVB
+ wvI7P+sa8nsQtrQtuaWt/v8wkZhMEGp3pJwfA8inK5PVoifHgVZwfEXFbMbIOGHE8VD/OZveBI8
+ h/3Ck7L3sYhPY3zsCehu3rSlmaAKUZkVMnys+8E5fgLndF2r9Lqp8nSvbbBPMJJaZ9xMug+rhBJ
+ zyTEvS+XqBbzC7SgdDg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 spamscore=0
+ malwarescore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010038
 
-On Thu, 19 Nov 2026 17:08:17 +0100,
-Brian Harring via B4 Relay wrote:
+On 11/30/26 8:55 PM, Luke Macken wrote:
+> swrm_runtime_suspend() gates hclk after sdw_bus_clk_stop() returns
+> without checking that the frame generator has stopped. On the ThinkPad
+> T14s Gen 7 (v3.1.0 controller) hclk comes from the LPASS WSA macro, and
+> gating it turns off the macro's SoundWire clock. A trace shows that the
+> frame generator can still be enabled when sdw_bus_clk_stop() returns.
 > 
-> The ASRock X870E Taichi / Taichi Lite onboard audio (26ce:0a0b, Realtek
-> ALC4082) has its headphone volume control misassigned to the rear
-> output, resulting in the rear output being full volume and only
-> mutable, and the headphones falling back to software control.
-> 
-> Patch 1 uses the existing ALC4080 map to correct the assignment. This is
-> a fix: the headphones get their actual hardware control, and the rear
-> output falls back to software.
-> 
-> Patch 2 adds a hardware volume control for the rear output through the
-> ESS ES9219 DAC behind it.
-> 
-> Validation was against alsa-ucm-conf 1.2.16 and a 7.3.3 kernel. The
-> resultant changes to the PipeWire sinks are below:
-> 
-> 7.3.3:
->   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
->   Speaker     HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
->   Headphones  HARDWARE DECIBEL_VOLUME LATENCY
-> 
-> with remap:
->   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
->   Speaker     HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
->   Headphones  HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
-> 
-> with remap + ES9219:
->   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
->   Speaker     HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
->   Headphones  HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
-> 
-> ---
-> Changes in v2:
-> 
-> The sashiko issues reported in [1] should be fully addressed, enumerated
-> below.
-> - patch 1: sashiko: correct the comment stating the wrong feature unit.
-> - patch 2: sashiko: update the cache only upon success, and now do it per
->   channel.  Channels are now named left/right for clarity.
-> - patch 2: use FIELD_* functions for the cache.
-> - Link to v1: https://patch.msgid.link/20261108-alc4082-taichi-v1-0-942558088157@gmail.com
-> 
-> For the usage of FIELD_* functions, I realize that may seem like overkill-
-> I did this for clarity, and since in probing the driver a bit further,
-> there is some logic in there related to microphone boosts.  That probably
-> has relevance to bugs like [2], despite that being ALC4080 specific.
-> 
-> [1] https://lore.kernel.org/linux-sound/sashiko-outbox-203925@kernel.org/
-> [2] https://bugzilla.kernel.org/show_bug.cgi?id=218913
-> 
-> To: Jaroslav Kysela <perex@perex.cz>
-> To: Takashi Iwai <tiwai@suse.com>
-> Cc: linux-sound@vger.kernel.org
-> Signed-off-by: Brian Harring <ferringb@gmail.com>
-> 
-> ---
-> Brian Harring (2):
->       ALSA: usb-audio: Use ALC4080 mixer map for ASRock X870E Taichi
->       ALSA: usb-audio: Add ES9219 speaker volume for ASRock X870E Taichi
+> On this laptop the speakers sometimes stay silent when playback starts
+> after a runtime suspend. A failure may leave one or both of these in
+> the log:
 
-Applied both patches to for-next branch.  Thanks.
+[...]
 
+> +static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
+> +{
+> +	int retry = SWRM_LINK_STATUS_RETRY_CNT;
+> +	u32 comp_sts;
+> +
+> +	/*
+> +	 * Downstream only checks the link status from v1.6 on, where HCLK
+> +	 * and MCLK are decoupled.
+> +	 */
+> +	if (ctrl->version <= SWRM_VERSION_1_5_1)
+> +		return;
 
-Takashi
+note:
+
+if (!(ctrl->version >= VERSION_1_6)
+
+would be more robust if say v1.5.7 comes around
+
+Konrad
