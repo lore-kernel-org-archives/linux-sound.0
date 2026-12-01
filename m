@@ -1,52 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796129317;
-	b=QXv1BU02OIankx9J5YbAT27VAoWFj+5QSrpJWQVGowqrkUpge5TQDE4ZOu1EqwS3Bvaq
-	 2YF/de5l3RYRKm6mrL/o0WNDodZMq+gqDa/auTIvJ3b2yaXLiZQpTrjiJ5TOYDp1jyjxg
-	 sKVUyEewlys+m5BlO6K6N+2DrrFFkCUFS9BBVU4Wwv6r34YugWtY3gyoFl40BC0eAHZCN
-	 0JbanzzV4lpoJ1tOxTPKwHy6bTO/4o0JcwbYhfpSDe66X+N0yNTcbLki+mXT2OTJmU6jn
-	 4up7D5vWsT6rWqihUK2ImWoK8okV3mDRAFmDuLnPpyAv73nNBodrORz6kesMzj1mMEw==
+	b=CRL8iVDBkMHv7mJgfH+XBHaisJOc4kaXqi991wpq5B0ncXW9Tf8ig1Wh19Rg38v+2j72
+	 2HisLBcg8ANDhT0YjZgfEqC/PpnSPcaI5y7pSE4MCmA4wcE8Lb96bVUmiS+9t+iDJRCBx
+	 yHujN5+rJQVZ1Uemag2QEb+mz6y/LxMEd/0vuEcBHSb32ihsO7U6cl6Z8pBDd1UOAPEAP
+	 oliani1ifvCIJGcbwzP0nH3p/YC8ma5OVHyujqSUtfiZw0JA2PvUcPaEVWCvyFWQTMR21
+	 1Ok/rOAR+OzzL3J/+kbtFnPOTr05EUhTCKcHkuv1FkAm2kg+ppo7cKsSMVYno53pN0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796129317;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=ieLseqH2w1E+7MKJbqo+vz4U0BfoeovN50HO/g6h6vo=;
-	b=Etiyi7ipPEBfGlxNYPRWCtM7Ot+i6eEeztkWVE4IZtbcYMngGkORMVWO+rv5GLzKZy0x
-	 7Wvl24GqbEgRJeE7y91+0GUsIaunFt+wJ5G7OeGBHdvDAHMlVY78ckiWjMVJOIAcfpimr
-	 3/hKw/w40Tt7E+LFIuIp8EUXOVzMql5FpRHPXCpQ7ndU0KPHlupWUvJdz1BAqyiARobOQ
-	 YbAvLstVmxJlr+zkg4kWroaUAbAuoiNZwdcRCp7CipKdurxEruU9foQG+msD/Qh4ZzDvp
-	 m8yA+QK6ma2cr0iWcJwMrfBzSNBoBmrq0VT62B3Op/uyP49LkXfVZVCHtl0KQIzycMQ==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UPn/4mbL4iYL3naTNGMd2wGwwXbEF8O2JEiDeL3tgds=;
+	b=1pFV1W9M4bTGS27bg/uA/vzUrsV2qUHx5cLxZjCLR8d2RukAEFfhVRJWDsFJVekjFxOx
+	 H6At0Z62tTqMLgatBGsw+ZMMTNq2ciLHTBFpKPLkdBMCYC7IO1b4x/E5jWrtkw6Hm2xMW
+	 9gLEixM2U7MY2UUWbKgmDOW1LhDjvcnC0IBk14w2HzoF1TcgvIZFutkLCAHKpmaJbxPS/
+	 WvIhIfrDgRSR5KR6fSyTVIOarKSHf1NOpI64L7Y411TVlxUyWCk36IXmyLe/nGuJnf0JM
+	 k3TjcGCoKg7mwL5p9BiHfbTgbn0MsFvIXyXBqWO5Jbi7pH5t35Mu0eFm5HAEQNiH5Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29D9460A2611;
-	Tue,  1 Dec 2026 12:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D9460A2611
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
- (Coremail) ; Tue, 1 Dec 2026 20:48:32 +0800 (GMT+08:00)
-Date: Tue, 1 Dec 2026 20:48:32 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
-To: perex@perex.cz, tiwai@suse.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: ALSA: vx: vx_free_pipe() kfrees pipes with no lock common to the
-  threaded IRQ pipe walker (UAF)
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
- 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
-In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
-References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
- <2026102727-data-sequel-ce41@gregkh>
-X-CM-CTRLMSGS: =?B?PNWnzziH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YbMrTkGX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vis260K6;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9407460A261A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 12:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9407460A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YbMrTkGX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vis260K6
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQACN455633
+	for <linux-sound@vger.kernel.org>; Tue, 1 Dec 2026 12:48:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=UPn/4mbL4iY
+	L3naTNGMd2wGwwXbEF8O2JEiDeL3tgds=; b=YbMrTkGXZhHPRxbPy0ap3do9GUa
+	S4eeZlG1UqpYc9SIoTxG/qDeASvpoRKsy5RxtquSBdSqrDY7o50eZJBjHzWP1KJu
+	0kn/KcFToNrdCTOLa7IUS2KE2tU1s3fFBwfIDqPV9qKFjoGZEez1SiSBCeTpQEqJ
+	H2/DquC49xF0Hl3o8CbhmV9VM/mzjH0lOmAKFEryragTvz57c3PwWpKKKs0w4P0f
+	vb9MMuhzYiA2SiG9lI+K7LnB2HvlEVq9R8kM2v2aRuL2iPS57Wj0i3RGbR+iVuOa
+	DAW3jPuXgV3VZBqKoiCWFgAF2+XkPzj8FlmkT+AXi87IejLxcNKyzf8brSg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth1usp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 12:48:35 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f37c94ceeso1978149185a.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 04:48:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796129315; x=1796734115; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UPn/4mbL4iYL3naTNGMd2wGwwXbEF8O2JEiDeL3tgds=;
+        b=Vis260K6kSsSHwmDmMoDqqbzWzQERHqA9Q+vEMQMFeyQKs7RjwQqdFilhRZ0NU8amZ
+         Ng50e5LWPHRlKLn69lSbW3MWr68EoKDP5DzBQCYDdtIdI5MsCg/i8ufy97TNSRKvIMu7
+         Bjzpt0LqPWbqkyWohSIyZhrodriwYaEtxdyv4z6zj2BqFjjni73Tcg82VhTyTsrYn6do
+         NM4pfgaAw8EtLtQ0Ak9MDjWXknqKZ7TVemrdgu11t3LeHHeJTroocUCBWfKEyUtM0Lnw
+         o/5pBlXzG5NQJD/NmkHkPs8f2PVh/Ji1MAy5d1h2fFZ6dqSYL+vqqWWkZJ5kmOZ0lWf+
+         0vbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796129315; x=1796734115;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UPn/4mbL4iYL3naTNGMd2wGwwXbEF8O2JEiDeL3tgds=;
+        b=JI0Nn61D3O5QEbbtv1e/OJYs0qMfd2lp03ha5AcNk87GJsxfpl94w4BD/mcxzMmg2N
+         +Hal0YrRNYrdF/p+saXzYAUPPV1KUGGq2VU5ubvWlyDJni3Nogwe2FJcDMqUfA0ApIey
+         AuMur7xHniL2XSmOn/a71OBzopnaFOlOvMr5tcA+sS00en+wIa2EBB8QrZvyHdKTBKHO
+         IzcCp4AIXQMniEH18O1NICFkLBhNFimmgtYUBB5KOzCgAc9zfP5gaWRAnLGnq4Md30wq
+         eIdJsfwLp8i3AuNmkvntJuaSZoCkVgtcKAbsbCQvuceWdAAM/yLMfLLHmnw3zX9ZKfu4
+         tV4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGa+1UG9b7RU77ysoan0v/+mzkH9xbjlkINTlPKjBPUoOd5+uwPwrkLj9ckJ2wsIh+8/88CtmDY2MkJ4g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aKNi/0CV6MviDBx+iBonz0J0T4Jc4QqWGoOilSmBIrQMHPmqW
+	GlHUPVZjypWixf54n09RfxjpNOttg/T+P1pxHS/U/FK2uJUSW4TZHrwKA4DwkhzWr/RrvmiMo6u
+	r0vZjcawIfOAPUPT5VZTV3QL7Us0vvofFO68dKamlSb8SdklZOCPbfEA4IT3NpScZ0g==
+X-Gm-Gg: AZFdTZfagQVW4qPACVvazOfhdsjd1YfiUhXifjPIAhb/Pyd1xYCQo9tg1pGa2ibvYIQ
+	JzgJoebwvwSGQoP/L/T3BgRMV6WIFe3tR/Hh9Ki4pDvtwcPUfE9aiaj81XL2j08AH1192VNVx+B
+	5V7AtK1zmgcmumcmqzbfUbZL8H4QC9ahy6dgVs0vMM2TY8WOO4K+gVunVUUUn7oG+uRgPFe3pc4
+	v0J6I+thi09rnDHz8Pei+v4MiHVufkGiiUzxySJF5ArAYKhUsYpaoYMDaMcAjha8U4pmLFhtKZP
+	3E9GWwZU0hpKukpYToywl5d+lfev1XA2FsZWzbju1sypkVdVm2jiyZpsH6rLEIY+xfdW+gHRc6X
+	6Sa4JK7UXdzKgsUnIHGdtcAXJoxzab8hSDwU3VNb7MYfrthR5TYb9DIeD1KEa6KQ+
+X-Received: by 2002:a05:620a:838e:b0:949:2fca:4a82 with SMTP id af79cd13be357-949b3618329mr6397684185a.32.1796129314833;
+        Tue, 01 Dec 2026 04:48:34 -0800 (PST)
+X-Received: by 2002:a05:620a:838e:b0:949:2fca:4a82 with SMTP id af79cd13be357-949b3618329mr6397678285a.32.1796129314284;
+        Tue, 01 Dec 2026 04:48:34 -0800 (PST)
+Received: from debian ([5.133.47.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm1131892375e9.10.2026.12.01.04.48.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:48:33 -0800 (PST)
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v4 19/24] ASoC: qcom: audioreach: add speaker protection calibration state control
+Date: Tue,  1 Dec 2026 12:47:48 +0000
+Message-ID: <20261201124753.196748-20-srinivas.kandagatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -56,174 +132,287 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <32ce8814.4be1.1a231a64f86.Coremail.xuhx@hust.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:IAEQrMCm7c4gwg5r0QY1AA--.10802W
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQQIB2sOUnRTXwABsE
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: N_FJyqMPDDRNlr6HE1m9-lp_rQXrNJgJ
+X-Proofpoint-GUID: N_FJyqMPDDRNlr6HE1m9-lp_rQXrNJgJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX7bcQeF/h7P7B
+ 6iMzJKQnKpC43L5JTVblyXYEgqtLV2joPiGCU3EVRbX4wKfmnuFsTwOy+kbhTFBYoWy5zYicB+7
+ 4ezaYWudXR8e/XL46wMRaAuzCECADzw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX2ZUFKgYFl+h0
+ N114IO4VIhl++NinebENXv3RHm/3vFCDmCfU87fTHFKRZQ7+RjbqtAxkUGcNpZMOGhbhGeBrheY
+ 1gqnQ7QM03Yitks1ypt0rR1adJOW1po7O0AOuOSzH5sMI9ACLtSRQpinDzao3DC+KnNwi623bBh
+ YPgP3DLSkFuyqYoT04Nce/Ypn1O7SX1xDzJo+fmU1zHC1vkcuKKS2oJT2g6jD46vsJDhnaIg9Bm
+ nI4P4WFc1DM9g7gzsFGEUln8mTdKr1YEybZApO7/V1SlRVkzk0vZ9wrTSBSSpXSxkJSNqDUawH8
+ IytDPY7aoEYopwJi6hUuyuhGDDVq/x29nj7/7V/m9sNMldBl9bQ07Oyle6h3St8DKzhWqovYnEh
+ VAI2P3mtr3/mA01aQVtLRO1QvOuJJeGUmHLGGiBe/63ez3jsjTJKX6JfJUSht2sOHFB3dJaEPQd
+ gaUOdE3VnDAgpb30n9A==
+X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0ec224 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=w_sgUqFDBmVKUPfu87UA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010050
 
-VGhlIFZYIGRyaXZlciBmYW1pbHkgKHNvdW5kL2RyaXZlcnMvdng6IFZYUG9ja2V0IFBDTUNJQSBh
-bmQgdngyMjIgUENJLApzaGFyZWQgdnhfcGNtLmMpIG1hbmFnZXMgaXRzIGF1ZGlvIHBpcGVzIChz
-dHJ1Y3QgdnhfcGlwZSkgaW4KY2hpcC0+cGxheWJhY2tfcGlwZXNbXSAvIGNoaXAtPmNhcHR1cmVf
-cGlwZXNbXSBhcnJheXMgd2l0aCBubyBsb2NrCnNoYXJlZCBiZXR3ZWVuIHRoZSBvcGVuL2Nsb3Nl
-IHBhdGhzIGFuZCB0aGUgaW50ZXJydXB0IGRlbGl2ZXJ5IHBhdGg6CgogIC0gY2xvc2U6IHZ4X3Bj
-bV9wbGF5YmFja19jbG9zZSgpICh2eF9wY20uYzo1NTctNTc0KSAvCiAgICB2eF9wY21fY2FwdHVy
-ZV9jbG9zZSgpICh2eF9wY20uYzo5NDgtOTc1KSBjbGVhciB0aGVpciBhcnJheSBzbG90CiAgICAo
-TDU2OCAvIEw5NTcpIGFuZCBjYWxsIHZ4X2ZyZWVfcGlwZSgpLCB3aGljaCBzZW5kcyB0aGUgRlJF
-RV9QSVBFCiAgICBoYXJkd2FyZSBtZXNzYWdlIGFuZCB0aGVuIGtmcmVlcyB0aGUgcGlwZSAodnhf
-cGNtLmM6NDQzLTQ1NCwKICAgIGtmcmVlIGF0IEw0NTEpIC0tIGFsbCB1bmxvY2tlZC4KCiAgLSBp
-bnRlcnJ1cHQ6IHNuZF92eF90aHJlYWRlZF9pcnFfaGFuZGxlcigpICh2eF9jb3JlLmM6NDg5LTUy
-MywgYQogICAgcmVxdWVzdF90aHJlYWRlZF9pcnEgaGFuZGxlciAtLSBwcm9jZXNzIGNvbnRleHQs
-IHZ4cG9ja2V0LmM6MTk3IC8KICAgIHZ4MjIyLmM6MTMyKSAtPiB2eF9wY21fdXBkYXRlX2ludHIo
-KSAodnhfcGNtLmM6MTA4Mi0xMTM0KSByZWFkcwogICAgY2hpcC0+cGxheWJhY2tfcGlwZXNbcF0g
-LyBjaGlwLT5jYXB0dXJlX3BpcGVzW2ldIHVubG9ja2VkIChMMTEyMCAvCiAgICBMMTEzMCksIGRl
-cmVmZXJlbmNlcyBwaXBlLT5zdWJzdHJlYW0gKEwxMTIxL0wxMTMxKSwgYW5kIGRyaXZlcyB0aGUK
-ICAgIHBpcGVzOiB2eF9wY21fcGxheWJhY2tfdHJhbnNmZXIoKSAoTDY3Ni02OTEpIHJlLXJlYWRz
-CiAgICBwaXBlLT5wcmVwYXJlZCBvbiBldmVyeSBjaHVuayBvZiBpdHMgbXVsdGktY2h1bmsgRE1B
-IGxvb3AgYW5kCiAgICB2eF9wY21fcGxheWJhY2svY2FwdHVyZV91cGRhdGUoKSByZWFkIHBpcGUt
-PnJ1bm5pbmcgYW5kIHRoZQogICAgcnVudGltZS4gIFRoZSBjYXB0dXJlIGxvb3Agd2Fsa3MgRVZF
-UlkgY2FwdHVyZSBwaXBlIG9uIEVWRVJZCiAgICBpbnRlcnJ1cHQuCgpUaGUgb25seSBsb2NrIGlu
-IHRoZSBkcml2ZXIsIGNoaXAtPmxvY2ssIGd1YXJkcyBoYXJkd2FyZSBtZXNzYWdlCnRyYW5zYWN0
-aW9ucyAodnhfc2VuZF9tc2coKSwgdnhfY29yZS5jOjM0NS0zNDk7IHRoZSBETUEgY2h1bmsKdHJh
-bnNmZXIsIHZ4X3BjbS5jOjYzMykgLS0gaXQgZG9lcyBub3QgY292ZXIgdGhlIGFycmF5IHJlYWRz
-LCB0aGUKcGlwZSBkZXJlZmVyZW5jZXMsIHRoZSAtPnByZXBhcmVkLy0+cnVubmluZyBjaGVja3Ms
-IHRoZSB1bmxvY2tlZApwaXBlLT5yZWZlcmVuY2VzIHJlZmNvdW50ICh2eF9wY20uYzo5MjAvOTY2
-KSwgb3IgdGhlIGtmcmVlLiAgQmVjYXVzZQpwaXBlLT5wcmVwYXJlZCBpcyBzZXQgaW4gdnhfcGNt
-X3ByZXBhcmUoKSAoTDg0NCkgYW5kIE5FVkVSIGNsZWFyZWQKYW55d2hlcmUsIGEgc3RyZWFtIHRo
-YXQgd2FzIG1lcmVseSBvcGVuZWQgYW5kIHByZXBhcmVkIGtlZXBzIHRoZSBJUlEKdGhyZWFkIGlu
-c2lkZSB0aGUgbXVsdGktY2h1bmsgdHJhbnNmZXIgbG9vcCBldmVuIGFmdGVyIHRoZSBzdHJlYW0g
-aGFzCmJlZW4gc3RvcHBlZDogcGNtIGNsb3NlIGZpcnN0IHN0b3BzIHRoZSBzdHJlYW0gYW5kIHRo
-ZW4gdW5wdWJsaXNoZXMKYW5kIGtmcmVlcyB0aGUgcGlwZSwgYW5kIHRoZSBjbG9zZSBzaWRlJ3Mg
-dnhfc2VuZF9tc2coKSBzZXJpYWxpemVzCmFnYWluc3QgdGhlIElSUSB0aHJlYWQncyBjaHVuayB0
-cmFuc2FjdGlvbiBvbiBjaGlwLT5sb2NrIC0tIHNvIHRoZQprZnJlZSBsYW5kcyBleGFjdGx5IGF0
-IGEgY2h1bmsgYm91bmRhcnksIGFuZCB0aGUgSVJRIHRocmVhZCdzIG5leHQKbG9vcCBpdGVyYXRp
-b24gcmVhZHMgdGhlIGZyZWVkIHBpcGUgKFVBRiBhdCB2eF9wY20uYzo2ODMgYW5kIGluc2lkZQp2
-eF9wc2V1ZG9fZG1hX3dyaXRlKCkpLiAgVGhlIGNhcHR1cmUgc2lkZSBoYXMgdGhlIG5hcnJvd2Vy
-CmxvYWQtcG9pbnRlci12cy1mcmVlIHdpbmRvdyAodnhfcGNtX2NhcHR1cmVfdXBkYXRlKCkgZWFy
-bHktcmV0dXJucyBvbgpwaXBlLT5ydW5uaW5nLCBidXQgdGhhdCByZWFkIGl0c2VsZiBpcyBhZ2Fp
-bnN0IGZyZWVkIG1lbW9yeSBvbmNlIHRoZQpmcmVlIHdpbnMgdGhlIHJhY2UpLiAgTm8gcHJpdmls
-ZWdlcyBhcmUgbmVlZGVkIGZvciB0aGUgY2xvc2Ugc2lkZTsKVlhQb2NrZXQvdngyMjIgaGFyZHdh
-cmUgaXMgcmVxdWlyZWQgZm9yIGFueSBvZiB0aGlzIHRvIGJlIHJlYWNoYWJsZS4KClRoaXMgaXMg
-YSByZXBvcnQtZmlyc3Qgc3VibWlzc2lvbjogbm8gcmVwcm9kdWNlciBpcyBhdHRhY2hlZCwgYmVj
-YXVzZQp0aGUgaGFyZHdhcmUgY2Fubm90IGJlIGVtdWxhdGVkOyB0aGUgYW5hbHlzaXMgYmVsb3cg
-aXMgY29tcGxldGUgYW5kCnRoZSBwYXRjaCBhdCB0aGUgZW5kIGlzIHByb3ZpZGVkIGZvciBkaXJl
-Y3QgdGVzdGluZyBieSBhbnlvbmUgd2l0aCB0aGUKaGFyZHdhcmUuCgpUaGUgZGV0YWlsZWQgZGVz
-Y3JpcHRpb246CgoqIFRlc3QgZW52aXJvbm1lbnQgLyBhZmZlY3RlZCB2ZXJzaW9uIChzdGlsbCBw
-cmVzZW50IGFzIG9mIDcuNC1yYzUpCgogIFN0YXRpYyBhbmFseXNpcyBvbiB2YW5pbGxhIG1haW5s
-aW5lIDcuMzsgc291bmQvZHJpdmVycy92eC92eF9wY20uYwogIGFuZCB2eF9jb3JlLmMgYXJlIGJ5
-dGUtaWRlbnRpY2FsIGJldHdlZW4gdGhlIGF1ZGl0ZWQgdHJlZSBhbmQgdGhlCiAgdmFuaWxsYSA3
-LjMgdmVyaWZpY2F0aW9uIHRyZWUuICBOb3QgZHluYW1pY2FsbHkgdmVyaWZpZWQ6IFFFTVUgeDg2
-CiAgaGFzIG5vIFZYUG9ja2V0IChQQ01DSUEpIG9yIHZ4MjIyIChQQ0kpIGVtdWxhdGlvbiwgYW5k
-IG5vIG90aGVyCiAgaW4tdHJlZSB1c2VyIG9mIHRoZSB2eCBjb3JlIGV4aXN0cy4KCiogTWVjaGFu
-aXNtCgogIC0gZnJlZSBzaWRlIChwcm9jZXNzIGNvbnRleHQpOiBwY20gY2xvc2UgLT4KICAgIHNu
-ZF9wY21fcmVsZWFzZSgpIC0+IHNuZF9wY21fcmVsZWFzZV9zdWJzdHJlYW0oKSAtPgogICAgc25k
-X3BjbV9kcm9wKCkgKHN0b3BzIHRoZSBzdHJlYW07IG5vdGUgdngncyB0cmlnZ2VyKFNUT1ApIGNs
-ZWFycwogICAgcGlwZS0+cnVubmluZyBidXQgbm90aGluZyBjbGVhcnMgcGlwZS0+cHJlcGFyZWQp
-IC0+CiAgICBvcHMtPmNsb3NlOiB2eF9wY21fcGxheWJhY2tfY2xvc2UoKTogTDU2OAogICAgY2hp
-cC0+cGxheWJhY2tfcGlwZXNbcGlwZS0+bnVtYmVyXSA9IE5VTEwgKHVubG9ja2VkKSwgTDU2OQog
-ICAgdnhfZnJlZV9waXBlKCk6IEwzNDUgdnhfc2VuZF9tc2coKSA9IGd1YXJkKG11dGV4KSgmY2hp
-cC0+bG9jaykKICAgICsgaGFyZHdhcmUgdHJhbnNhY3Rpb24sIHRoZW4gTDQ1MSBrZnJlZShwaXBl
-KSAtLSBvdXRzaWRlIGFueSBsb2NrCiAgICB0aGF0IHRoZSBJUlEgc2lkZSByZXNwZWN0cy4gIHZ4
-X3BjbV9jYXB0dXJlX2Nsb3NlKCkgTDk1Ny9MOTczIGlzCiAgICB0aGUgY2FwdHVyZS1zaWRlIGVx
-dWl2YWxlbnQuCgogIC0gSVJRIHNpZGUgKHRocmVhZGVkIGhhbmRsZXIsIHByb2Nlc3MgY29udGV4
-dCBvbiBhbm90aGVyIENQVSk6CiAgICB2eF9wY21fdXBkYXRlX2ludHIoKTogTDExMjAvTDExMzAg
-bG9hZCBwaXBlIGZyb20gdGhlIGFycmF5CiAgICB1bmxvY2tlZDsgTDExMjEvTDExMzEgZGVyZWZl
-cmVuY2UgcGlwZS0+c3Vic3RyZWFtOwogICAgdnhfcGNtX3BsYXliYWNrX3RyYW5zZmVyKCkgcGFz
-c2VzIHRoZSBwaXBlLT5wcmVwYXJlZCBjaGVjayBhdAogICAgTDY4MyAocHJlcGFyZWQgaXMgbmV2
-ZXIgY2xlYXJlZCkgYW5kIHJ1bnMgdGhlIEw2ODUtNjkwIGNodW5rCiAgICBsb29wLCBlYWNoIGl0
-ZXJhdGlvbiB0YWtpbmcgY2hpcC0+bG9jayBmb3IgdGhlIERNQSB0cmFuc2FjdGlvbgogICAgKHZ4
-X3BjbS5jOjYzMykuICBUaGUgY2xvc2Ugc2lkZSdzIHZ4X3NlbmRfbXNnKCkgd2FpdHMgb24KICAg
-IGNoaXAtPmxvY2sgYXQgZXhhY3RseSBhIGNodW5rIGJvdW5kYXJ5LCBjb21wbGV0ZXMgRlJFRV9Q
-SVBFIGFuZAogICAga2ZyZWUocGlwZSksIGFuZCB0aGUgSVJRIHRocmVhZCdzIG5leHQgaXRlcmF0
-aW9uIGRlcmVmZXJlbmNlcyB0aGUKICAgIGZyZWVkIHBpcGUgKEw2ODMgLT4gdnhfcHNldWRvX2Rt
-YV93cml0ZShjaGlwLCBydW50aW1lLCBwaXBlLCAuLi4pCiAgICBpbnNpZGUgdGhlIHN0aWxsLWhl
-bGQgY2hpcC0+bG9jaykuCgogIC0gdGhlIHNhbWUgdW5sb2NrZWQgcGF0dGVybiBhbHNvIGxlYXZl
-cyB0aGUgc2hhcmVkIG1vbml0b3JpbmcKICAgIHBpcGUncyBwaXBlLT5yZWZlcmVuY2VzIHJlZmNv
-dW50IG5vbi1hdG9taWMgKEw5MjAgaW5jcmVtZW50LAogICAgTDk2NiBkZWNyZW1lbnQpLgoKICBX
-aGF0IGNoaXAtPmxvY2sgZG9lcyBOT1QgY292ZXIgaXMgZGVjaXNpdmUgaGVyZTogdGhlIGFycmF5
-IHB1Ymxpc2gvCiAgdW5wdWJsaXNoLCB0aGUgcGlwZSBmaWVsZCBkZXJlZmVyZW5jZXMsIGFuZCB0
-aGUga2ZyZWUgYXJlIGFsbAogIG91dHNpZGUgaXQgb24gYm90aCBzaWRlczsgVlhfU1RBVF9JU19T
-VEFMRSAoY2hlY2tlZCBhdCBoYW5kbGVyCiAgZW50cnkpIG9ubHkgZ2F0ZXMgZGV2aWNlIHJlbW92
-YWwsIG5vdCBjbG9zZS4KCiogVHJpZ2dlciBtb2RlbAoKICBWWFBvY2tldC92eDIyMiBwcmVzZW50
-IGFuZCBib3VuZDsgYSBwbGF5YmFjayBzdHJlYW0gb3BlbmVkIGFuZAogIHByZXBhcmVkIChEU1Ag
-aW50ZXJydXB0cyBrZWVwIHRoZSB0aHJlYWRlZCBoYW5kbGVyIGluc2lkZSB0aGUKICB0cmFuc2Zl
-ciBsb29wKTsgY2xvc2UoZmQpIChvciBkcm9wK2Nsb3NlKSB3aGlsZSB0aGUgaGFuZGxlciBpcwog
-IHByb2Nlc3NpbmcgLS0gdGhlIGNodW5rLWJvdW5kYXJ5IHNlcmlhbGl6YXRpb24gbWFrZXMgdGhl
-IGZyZWUgbGFuZAogIGJldHdlZW4gdHdvIElSUSBpdGVyYXRpb25zLiAgQ2FwdHVyZSBzaWRlOiBh
-bnkgaW50ZXJydXB0IGFycml2aW5nCiAgd2hpbGUgY2xvc2UgZnJlZXMgdGhlIHBpcGUuICBDb25z
-ZXF1ZW5jZTogdXNlLWFmdGVyLWZyZWUKICByZWFkL3dyaXRlIG9uIHN0cnVjdCB2eF9waXBlIGFu
-ZCwgdmlhIHRoZSBzdGFsZSBwaXBlLCBvbiB0aGUKICBydW50aW1lIGJ1ZmZlcnMgKHRoZSBwc2V1
-ZG8tRE1BIHBhdGggcmVhZHMvd3JpdGVzIHJ1bnRpbWUtPmRtYV9hcmVhCiAgdGhyb3VnaCB0aGUg
-ZnJlZWQgcGlwZSdzIGZpZWxkcykgLS0gbWVtb3J5IGNvcnJ1cHRpb24gYW5kIGNyYXNoLAogIHRy
-aWdnZXJhYmxlIGJ5IGFuIHVucHJpdmlsZWdlZCBsb2NhbCB1c2VyLgoKKiBQYXRjaAoKICB2eF9w
-Y21fcGxheWJhY2svY2FwdHVyZV9jbG9zZSgpIHVucHVibGlzaCBhbmQga2ZyZWUgcGlwZXMgd2hp
-bGUKICB2eF9wY21fdXBkYXRlX2ludHIoKSAodGhyZWFkZWQgSVJRKSB3YWxrcyB0aGUgcGlwZSBh
-cnJheXMgYW5kCiAgZGVyZWZlcmVuY2VzIHRoZSBwaXBlcyB3aXRoIG5vIGxvY2sgY29tbW9uIHRv
-IHRoZSB0d28gc2lkZXM7IHRoZQogIG11bHRpLWNodW5rIERNQSBsb29wIGtlZXBzIHVzaW5nIHBp
-cGUtPnByZXBhcmVkIChuZXZlciBjbGVhcmVkKSBldmVuCiAgZm9yIHN0b3BwZWQgc3RyZWFtcywg
-YW5kIHRoZSBjbG9zZSBzaWRlJ3Mgdnhfc2VuZF9tc2coKSBzZXJpYWxpemVzIG9uCiAgY2hpcC0+
-bG9jayBleGFjdGx5IGF0IGEgY2h1bmsgYm91bmRhcnksIHNvIHRoZSBrZnJlZSBsYW5kcyBiZXR3
-ZWVuCiAgdHdvIElSUSBpdGVyYXRpb25zIC0tIHVzZS1hZnRlci1mcmVlIG9uIHN0cnVjdCB2eF9w
-aXBlIGFuZCwgdGhyb3VnaAogIGl0LCBvbiB0aGUgcnVudGltZSBidWZmZXJzLgoKICBBZGQgcGNt
-X2xvY2sgdG8gc3RydWN0IHZ4X2NvcmU7IHRha2UgaXQgaW4gdGhlIHBpcGUgcHVibGlzaC91bnB1
-Ymxpc2gvCiAgZnJlZSBwYXRocywgYXJvdW5kIHRoZSBwaXBlIHdhbGtzIGluIHZ4X3BjbV91cGRh
-dGVfaW50cigpLCBhbmQgYXJvdW5kCiAgdGhlIHBpcGUtPnJlZmVyZW5jZXMgdXBkYXRlcy4gIENs
-ZWFyIHBpcGUtPnByZXBhcmVkIG9uIHRyaWdnZXIgU1RPUC4KICBPcmRlcmluZyBpcyB1bmlmb3Jt
-bHkgcGNtX2xvY2sgLT4gY2hpcC0+bG9jay4KCiAgLS0tCiAgIGluY2x1ZGUvc291bmQvdnhfY29y
-ZS5oICAgICB8ICAxICsKICAgc291bmQvZHJpdmVycy92eC92eF9jb3JlLmMgIHwgIDEgKwogICBz
-b3VuZC9kcml2ZXJzL3Z4L3Z4X3BjbS5jICAgfCA0NiArKysrKysrKysrKysrKysrKysrKysrKysr
-Ky0tLS0tLS0KICAgMyBmaWxlcyBjaGFuZ2VkLCAzOSBpbnNlcnRpb25zKCspLCA3IGRlbGV0aW9u
-cygtKQoKICBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9zb3VuZC92eF9jb3JlLmggYi9pbmNsdWRlL3Nv
-dW5kL3Z4X2NvcmUuaAogIC0tLSBhL2luY2x1ZGUvc291bmQvdnhfY29yZS5oCiAgKysrIGIvaW5j
-bHVkZS9zb3VuZC92eF9jb3JlLmgKICBAQCAtMTUwLDYgKzE1MCw3IEBAIHN0cnVjdCB2eF9jb3Jl
-IHsKICAgCWNvbnN0IHN0cnVjdCBzbmRfdnhfaGFyZHdhcmUgKmh3OwogICAJY29uc3Qgc3RydWN0
-IHNuZF92eF9vcHMgKm9wczsKICAgCiAgIAlzdHJ1Y3QgbXV0ZXggbG9jazsKICArCXN0cnVjdCBt
-dXRleCBwY21fbG9jazsJCS8qIHBpcGUgYXJyYXlzICsgcGlwZSBsaWZldGltZSB2cyB0aGUKICAr
-CQkJCQkgKiB0aHJlYWRlZCBJUlEgd2Fsa2VyICh2eF9wY20pICovCiAgIAogICAJdW5zaWduZWQg
-aW50IGNoaXBfc3RhdHVzOwogICAJdW5zaWduZWQgaW50IHBjbV9ydW5uaW5nOwogIGRpZmYgLS1n
-aXQgYS9zb3VuZC9kcml2ZXJzL3Z4L3Z4X2NvcmUuYyBiL3NvdW5kL2RyaXZlcnMvdngvdnhfY29y
-ZS5jCiAgLS0tIGEvc291bmQvZHJpdmVycy92eC92eF9jb3JlLmMKICArKysgYi9zb3VuZC9kcml2
-ZXJzL3Z4L3Z4X2NvcmUuYwogIEBAIC03ODksNiArNzg5LDcgQEAgaW50IHNuZF92eF9jcmVhdGUo
-c3RydWN0IHNuZF9jYXJkICpjYXJkLCBzdHJ1Y3Qgc25kX3Z4X2hhcmR3YXJlICpodywKICAgCX0K
-ICAgCXN0cmNweShjYXJkLT5kcml2ZXIsIGh3LT5uYW1lKTsKICAgCW11dGV4X2luaXQoJmNoaXAt
-PmxvY2spOwogICsJbXV0ZXhfaW5pdCgmY2hpcC0+cGNtX2xvY2spOwogICAJbXV0ZXhfaW5pdCgm
-Y2hpcC0+bWl4ZXJfbXV0ZXgpOwogICAJLi4uCiAgIGRpZmYgLS1naXQgYS9zb3VuZC9kcml2ZXJz
-L3Z4L3Z4X3BjbS5jIGIvc291bmQvZHJpdmVycy92eC92eF9wY20uYwogIC0tLSBhL3NvdW5kL2Ry
-aXZlcnMvdngvdnhfcGNtLmMKICArKysgYi9zb3VuZC9kcml2ZXJzL3Z4L3Z4X3BjbS5jCiAgQEAg
-LTUyOSw2ICs1MjksNyBAQCBzdGF0aWMgaW50IHZ4X3BjbV9wbGF5YmFja19vcGVuKHN0cnVjdCBz
-bmRfcGNtX3N1YnN0cmVhbSAqc3VicykKICAgCWlmIChzbmRfQlVHX09OKGF1ZGlvID49IGNoaXAt
-PmF1ZGlvX291dHMpKQogICAJCXJldHVybiAtRUlOVkFMOwogICAJCiAgKwlndWFyZChtdXRleCko
-JmNoaXAtPnBjbV9sb2NrKTsKICAgCS8qIHBsYXliYWNrIHBpcGUgbWF5IGhhdmUgYmVlbiBhbHJl
-YWR5IGFsbG9jYXRlZCBmb3IgbW9uaXRvcmluZyAqLwogICAJcGlwZSA9IGNoaXAtPnBsYXliYWNr
-X3BpcGVzW2F1ZGlvXTsKICAgCWlmICghIHBpcGUpIHsKICBAQCAtNTY2LDEyICs1NjcsMTYgQEAg
-c3RhdGljIGludCB2eF9wY21fcGxheWJhY2tfY2xvc2Uoc3RydWN0IHNuZF9wY21fc3Vic3RyZWFt
-ICpzdWJzKQogICAJaWYgKCEgc3Vicy0+cnVudGltZS0+cHJpdmF0ZV9kYXRhKQogICAJCXJldHVy
-biAtRUlOVkFMOwogICAKICAgCXBpcGUgPSBzdWJzLT5ydW50aW1lLT5wcml2YXRlX2RhdGE7CiAg
-KwlndWFyZChtdXRleCkoJmNoaXAtPnBjbV9sb2NrKTsKICAgCiAgIAlpZiAoLS1waXBlLT5yZWZl
-cmVuY2VzID09IDApIHsKICAgCQljaGlwLT5wbGF5YmFja19waXBlc1twaXBlLT5udW1iZXJdID0g
-TlVMTDsKICAgCQl2eF9mcmVlX3BpcGUoY2hpcCwgcGlwZSk7CiAgQEAgLTc0OSw2ICs3NTIsNyBA
-QCBzdGF0aWMgaW50IHZ4X3BjbV90cmlnZ2VyKHN0cnVjdCBzbmRfcGNtX3N1YnN0cmVhbSAqc3Vi
-cywgaW50IGNtZCkKICAgCQl2eF90b2dnbGVfcGlwZShjaGlwLCBwaXBlLCAwKTsKICAgCQl2eF9z
-dG9wX3BpcGUoY2hpcCwgcGlwZSk7CiAgIAkJdnhfc3RvcF9zdHJlYW0oY2hpcCwgcGlwZSk7CiAg
-KwkJcGlwZS0+cHJlcGFyZWQgPSAwOwogICAJCWNoaXAtPnBjbV9ydW5uaW5nLS07CiAgIAkJcGlw
-ZS0+cnVubmluZyA9IDA7CiAgIAkJYnJlYWs7CiAgQEAgLTkwNiw2ICs5MDksNyBAQCBzdGF0aWMg
-aW50IHZ4X3BjbV9jYXB0dXJlX29wZW4oc3RydWN0IHNuZF9wY21fc3Vic3RyZWFtICpzdWJzKQog
-ICAJaWYgKGNoaXAtPmNoaXBfc3RhdHVzICYgVlhfU1RBVF9JU19TVEFMRSkKICAgCQlyZXR1cm4g
-LUVCVVNZOwogICAKICArCWd1YXJkKG11dGV4KSgmY2hpcC0+cGNtX2xvY2spOwogICAJYXVkaW8g
-PSBzdWJzLT5wY20tPmRldmljZSAqIDI7CiAgIAlpZiAoc25kX0JVR19PTihhdWRpbyA+PSBjaGlw
-LT5hdWRpb19pbnMpKQogICAJCXJldHVybiAtRUlOVkFMOwogIEBAIC05NTUsNiArOTU5LDcgQEAg
-c3RhdGljIGludCB2eF9wY21fY2FwdHVyZV9jbG9zZShzdHJ1Y3Qgc25kX3BjbV9zdWJzdHJlYW0g
-KnN1YnMpCiAgIAlpZiAoISBzdWJzLT5ydW50aW1lLT5wcml2YXRlX2RhdGEpCiAgIAkJcmV0dXJu
-IC1FSU5WQUw7CiAgIAlwaXBlID0gc3Vicy0+cnVudGltZS0+cHJpdmF0ZV9kYXRhOwogICsJZ3Vh
-cmQobXV0ZXgpKCZjaGlwLT5wY21fbG9jayk7CiAgIAljaGlwLT5jYXB0dXJlX3BpcGVzW3BpcGUt
-Pm51bWJlcl0gPSBOVUxMOwogICBAQAogICB2b2lkIHZ4X3BjbV91cGRhdGVfaW50cihzdHJ1Y3Qg
-dnhfY29yZSAqY2hpcCwgdW5zaWduZWQgaW50IGV2ZW50cykKICAgewogICAJdW5zaWduZWQgaW50
-IGk7CiAgIAlzdHJ1Y3QgdnhfcGlwZSAqcGlwZTsKICAgCiAgKwlndWFyZChtdXRleCkoJmNoaXAt
-PnBjbV9sb2NrKTsKICAgI2RlZmluZSBFVkVOVF9NQVNLCShFTkRfT0ZfQlVGRkVSX0VWRU5UU19Q
-RU5ESU5HfEFTWU5DX0VWRU5UU19QRU5ESU5HKQogICBAQAogICAJCS8qIHJlYWQgdGhlIGxhc3Qg
-cGVuZGluZyA2IGJ5dGVzICovIC4uLiAoY2FwdHVyZSBjbG9zZSBhbHNvCiAgIAkJY292ZXJlZCBi
-eSB0aGUgZ3VhcmQgYWJvdmUpCiAgIC0tIAogICAyLjQzLjAKCiAgUGxlYXNlIGtlZXAgbWUgaW4g
-Q2M7IEkgYW0gbm90IHN1YnNjcmliZWQgdG8gdGhlIGxpc3RzLgoKUmVnYXJkcywKSGFueGlhbmcg
-WHUKeHVoeEBodXN0LmVkdS5jbgo=
+Add a read-only "Speaker Protection Calibration State" control with
+each speaker's last calibration state, so userspace can follow a run.
+
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 60 +++++++++++++++++++++++++++++
+ sound/soc/qcom/qdsp6/audioreach.h |  2 +
+ sound/soc/qcom/qdsp6/q6apm.c      | 15 +++++++-
+ sound/soc/qcom/qdsp6/topology.c   | 63 +++++++++++++++++++++++++++++++
+ 4 files changed, 139 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 3974191f9c53..cf30c18fa25f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -23,6 +23,7 @@ enum sp_vi_cali_state {
+ 	SP_VI_CALI_RUNNING,	/* Events arriving, none decisive yet */
+ 	SP_VI_CALI_FAILED,	/* Run finished, no usable R0 */
+ 	SP_VI_CALI_SUCCESS,	/* Run finished, @r0_cali_q24 valid */
++	SP_VI_CALI_ABORTED,	/* Graph stopped before the run finished */
+ };
+ 
+ struct sp_vi_r0_result {
+@@ -32,6 +33,8 @@ struct sp_vi_r0_result {
+ 	u32 num_ch;
+ 	s32 r0_cali_q24[MAX_SP_VI_SPEAKERS];
+ 	u32 seen_states[MAX_SP_VI_SPEAKERS];
++	/* Last calibration state per speaker (enum vi_calibration_state) */
++	u32 last_state[MAX_SP_VI_SPEAKERS];
+ };
+ 
+ static struct sp_vi_r0_result sp_vi_r0;
+@@ -1632,6 +1635,21 @@ int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
+ }
+ EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
+ 
++/* Latest calibration state per speaker, 0 before any event */
++int audioreach_get_sp_vi_cal_state(long *vals, unsigned int count)
++{
++	unsigned int i;
++
++	guard(mutex)(&sp_vi_r0_lock);
++
++	count = min(count, MAX_SP_VI_SPEAKERS);
++	for (i = 0; i < count; i++)
++		vals[i] = sp_vi_r0.last_state[i];
++
++	return count;
++}
++EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_cal_state);
++
+ int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
+ {
+ 	struct sp_vi_r0t0_cfg new = {};
+@@ -1718,6 +1736,8 @@ void audioreach_vi_calibration_event(struct device *dev,
+ 	for (i = 0; i < num_ch; i++) {
+ 		u32 state = cali->cali_param[i].state;
+ 
++		sp_vi_r0.last_state[i] = state;
++
+ 		if (sp_vi_cali_state_is_failure(state))
+ 			success = false;
+ 		else if (!sp_vi_cali_state_is_terminal(state))
+@@ -1780,6 +1800,46 @@ void audioreach_vi_calibration_event(struct device *dev,
+ 	audioreach_sp_finish_calibration();
+ }
+ 
++/* A run cut short never reports a final state, close it out */
++void audioreach_vi_calibration_abort(struct device *dev)
++{
++	unsigned int i;
++
++	guard(mutex)(&sp_vi_r0_lock);
++
++	if (!sp_vi_r0.armed)
++		return;
++
++	sp_vi_r0.armed = false;
++
++	/* The DSP never reported on this run: keep the previous result */
++	if (!memchr_inv(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states)))
++		return;
++
++	sp_vi_r0.state = SP_VI_CALI_ABORTED;
++
++	for (i = 0; i < MAX_SP_VI_SPEAKERS; i++) {
++		u32 state = sp_vi_r0.last_state[i];
++
++		/* Slot never reported: not part of this run */
++		if (!sp_vi_r0.seen_states[i])
++			continue;
++
++		if (sp_vi_cali_state_is_terminal(state))
++			continue;
++
++		dev_info(dev, "VI calibration channel %u: aborted while %s\n",
++			 i, sp_vi_cali_state_name(state));
++		sp_vi_r0.last_state[i] = VI_CALIBRATION_STATE_INACTIVE;
++	}
++
++	dev_info(dev, "VI calibration aborted: graph stopped before the DSP finished\n");
++
++	/* Edge-triggered: the mode auto-returns to Normal on abort too. */
++	audioreach_sp_finish_calibration();
++}
++EXPORT_SYMBOL_GPL(audioreach_vi_calibration_abort);
++
+ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+ 					 const struct audioreach_module *module)
+ {
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 2136075d0e87..27952835714d 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1140,10 +1140,12 @@ int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int
+ int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
+ 				       unsigned int num);
+ int audioreach_get_sp_vi_t0(long *vals, unsigned int count);
++int audioreach_get_sp_vi_cal_state(long *vals, unsigned int count);
+ int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component);
+ void audioreach_vi_calibration_event(struct device *dev,
+ 				     const struct event_id_vi_per_spkr_calibration *cali,
+ 				     u32 num_ch);
++void audioreach_vi_calibration_abort(struct device *dev);
+ int audioreach_compr_set_param(struct q6apm_graph *graph,
+ 			       const struct audioreach_module_config *mcfg);
+ int audioreach_setup_push_pull(struct q6apm_graph *graph, phys_addr_t bphys,
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index c410e2f6e6a3..35daf763287c 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -815,10 +815,19 @@ struct q6apm_graph *q6apm_graph_open(struct device *dev, q6apm_cb cb,
+ }
+ EXPORT_SYMBOL_GPL(q6apm_graph_open);
+ 
++static void q6apm_graph_abort_vi_calibration(struct q6apm_graph *graph)
++{
++	if (q6apm_find_module_by_mid(graph, MODULE_ID_SPEAKER_PROTECTION_VI))
++		audioreach_vi_calibration_abort(graph->dev);
++}
++
+ int q6apm_graph_close(struct q6apm_graph *graph)
+ {
+ 	struct audioreach_graph *ar_graph = graph->ar_graph;
+ 
++	/* Covers a graph closed without ever being started, e.g. on prepare failure */
++	q6apm_graph_abort_vi_calibration(graph);
++
+ 	graph->ar_graph = NULL;
+ 	kref_put(&ar_graph->refcount, q6apm_put_audioreach_graph);
+ 	gpr_free_port(graph->port);
+@@ -854,6 +863,7 @@ EXPORT_SYMBOL_GPL(q6apm_graph_start);
+ int q6apm_graph_stop(struct q6apm_graph *graph)
+ {
+ 	struct audioreach_graph *ar_graph = graph->ar_graph;
++	int ret;
+ 
+ 	if (ar_graph->start_count == 0)
+ 		return 0;
+@@ -861,7 +871,10 @@ int q6apm_graph_stop(struct q6apm_graph *graph)
+ 	if (--ar_graph->start_count > 0)
+ 		return 0;
+ 
+-	return audioreach_graph_mgmt_cmd(ar_graph, APM_CMD_GRAPH_STOP);
++	ret = audioreach_graph_mgmt_cmd(ar_graph, APM_CMD_GRAPH_STOP);
++	q6apm_graph_abort_vi_calibration(graph);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_graph_stop);
+ 
+diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
+index a8fdd73cdecd..16327961d6c1 100644
+--- a/sound/soc/qcom/qdsp6/topology.c
++++ b/sound/soc/qcom/qdsp6/topology.c
+@@ -1548,6 +1548,45 @@ static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
+ 	return 0;
+ }
+ 
++static int audioreach_get_sp_cal_state(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
++{
++	audioreach_get_sp_vi_cal_state(ucontrol->value.integer.value,
++				       MAX_SP_VI_SPEAKERS);
++
++	return 0;
++}
++
++static int audioreach_info_sp_calibrate(struct snd_kcontrol *kcontrol,
++					struct snd_ctl_elem_info *uinfo)
++{
++	uinfo->type = SNDRV_CTL_ELEM_TYPE_BOOLEAN;
++	uinfo->count = 1;
++	uinfo->value.integer.min = 0;
++	uinfo->value.integer.max = 1;
++
++	return 0;
++}
++
++static int audioreach_get_sp_calibrate(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
++{
++	/* Trigger reads back as 0 so alsactl restore of a stored value is
++	 * a no-op; writing 1 arms a single calibration run.
++	 */
++	ucontrol->value.integer.value[0] = 0;
++	return 0;
++}
++
++static int audioreach_put_sp_calibrate(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
++{
++	if (!ucontrol->value.integer.value[0])
++		return 0;
++
++	return audioreach_trigger_sp_calibration() ? : 1;
++}
++
+ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
+ 	{
+ 		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
+@@ -1557,6 +1596,30 @@ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
+ 		.info	= audioreach_info_sp_t0,
+ 		.get	= audioreach_get_sp_t0,
+ 	},
++	{
++		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name	= "Speaker Protection Calibration State",
++		.access	= SNDRV_CTL_ELEM_ACCESS_READ |
++			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
++		/* Last calibration state per speaker (enum vi_calibration_state) */
++		.info	= audioreach_info_sp_t0,
++		.get	= audioreach_get_sp_cal_state,
++	},
++	{
++		/*
++		 * Write-only edge trigger. Writing 1 arms a calibration run
++		 * for the next (or current) WSA playback graph; the mode
++		 * returns to Normal on its own once the DSP reports terminal
++		 * state, on graph abort, or on the watchdog timeout.
++		 */
++		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name	= "Speaker Protection Calibrate",
++		.access	= SNDRV_CTL_ELEM_ACCESS_READWRITE |
++			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
++		.info	= audioreach_info_sp_calibrate,
++		.get	= audioreach_get_sp_calibrate,
++		.put	= audioreach_put_sp_calibrate,
++	},
+ };
+ 
+ /* Kept apart from the topology SP controls, so FEs have them without it */
+-- 
+2.53.0
+
