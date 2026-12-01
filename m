@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153107;
-	b=r8OycE7y0XVQPpfyE58RQ5vitWGCMp/9jSH2MeJ5JulIMqJuBeqaWRI1G0dBKL/kFs1y
-	 7UyFiJZfRDrljKd1GO9/HaoU4ewd/ljTfr5IEFnXgUyVn8V7Ir9bRppWM33fM7qX8F3Kp
-	 f8gPPktSW5i8Mvlr/rbo/SYSYlEyDHlW6IoA2pkETFaDBaB/Ee7SRD+tUle8+6X3XRejc
-	 1z0DZWyNsEYvrSMsAZwRJ11RqJ9NWk4X3L7mtL3fOb8D82cjHetjReMFBItuhkMbfTTB0
-	 m8Pi5F8J4dqOWbekwAvLbrZmgYmaVls7BuedrD+mYUuO3uvgqnvEIk6PBeaZynOiYtQ==
+	t=1796153108;
+	b=AHJrKG/2ZzI8mioQU1uMxPGYbHOMxReowgtGBCJ0tJSzTHeGrBjXtPso3mYYrWq36FpB
+	 TaWc16WfJ62rwvsntAuGg4seJRGPL8G+11N+sGjZpnwyHttBy6j7PjwrNE7mLH/xAf80v
+	 PZs39FkB8AYmnCyJJx06/F9gUCXvMOt9y2w8eUCWhELHvc4ZiYT5ujFCk5v5vVT4fiu4R
+	 42Oz6UHv55/YfvJEkRDPCdYUCdum1tu+XhALKUy6LH5HSZqOaB5JMj6rblYToYMmBUGqA
+	 BDPZAKhAdY2F0SLE6G6FPQMG/pTL2aiPrPLIfd6jxbM/CCZEL8TkCoHzFxV7PM7P1dQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153108;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xdGU6H5RP7LdtNc9Bhv9wDhXiVBqXoTjKGlCNg6OqFg=;
-	b=R1+UJfaR4JaLNlE88OjgsBPhP08xezdVoImZ1BvbqR85fc0rpTz/3ZpGjp3HOc/bV3pc
-	 by3wU3/dmn8C3Y/N6WGTTF1Ghpzib9sGS2VQO+4LmnBsQv0n/VD9vCdqjPBFibKysfvLQ
-	 Xg8wD7NNq+qmrF+AU1uzeNpCb3YnKSCQnIIBWHlb5ImfJi3X/ATaOSCxB63cHah5dfFD+
-	 yVbNkWObIsHRLjeTMiC7pvGvss1tNe9wRNc+FNSIK0La8EPs+FQo1Gf1LU9bP9imLN+b4
-	 1hegkCbHF1edUhNkyQJ60PgB3GjPb+LZFGHALq53Tiq3j8ALRo+yU/AzlJEyKHvBs1Q==
+	bh=xXzdV2YU68Ump6H51o67jiUZrtbCi7+7+fEbIxH2ZJo=;
+	b=FkFmPgoRFNqZg8sjsCvG4C0RWoUvDjzQRbN8PxmP4nwI4nDh2pgZW0R1AvxssnQBmXe6
+	 L0dMU2b6XjghyXikPaaHCc5FYC/Ke//PMdYTIBuBKIYQ6Wyn5pxEpyAoirL+jpHI/silW
+	 FoWy7PTZIgdsYXRCBLSPYajK79xtqm/xIkyT6C1OrfKMpA2JscOU8BVrOs7e/mv8CNE5g
+	 hPLn2eBbBPVAbtBqRcFd2RxaJSFg3t//pIBPoiInj1rvqaz94pw7BatHRSxwP5mVf1hF1
+	 8nuQ3kH+st9iZuf6KlofHNEqW7E7HAl1FYsCOzF3H5x2su39f+mSfr0aivfwKAQG9ag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CL4euJX0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBAw109v;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC39606A322
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54F1606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CL4euJX0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBAw109v
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153107;
-	b=k1b5jXcyRi7vRw6CJ7dNpbSHSPPvZfMvvIbvATeTtBV4pBYnlLVK3jvOsb/rzktdLquI
-	 dxgy51N52vZI7a7L9KhMShfqwWNt1deErkuGJ0kM16kZMv87j6PuBwK3g4Fj0/CDDd7dD
-	 dYFX74M2q9/xR/QIZ8sl1n1CoNGGDrXRoxqzD2qNds37x5CcTz6CIkuCG9MX8RpqJDE6x
-	 KKwJlPkThtd3lJakPEdSfiGROTDL2bLEgzXn/8ZgxDS5M78HlcS4r50gHTZXFtaail6aD
-	 WsmYi+73ssGoND2ypgt/jgGsLyuOPBgziM69I/n46j7mkHjvd4bk7kaemN1tEUuBW+w==
+	t=1796153108;
+	b=iYLtI63HADJijoczKwRJasszVoUhxwlkeFilYzMQw/tLsGYrO/jT7HD+Zzg87E60NcMk
+	 VCX2zrLpCZnyA0nSSD24DKkMNy8+YPnciF3zYJf4ofFkISkRVt1HrFIQFHiezPnXkBKCX
+	 B78JB8xru4TRjLb1/BHgFwLpTpM9qbfZZTLHkHAoxM700EGYR3QWfxDxlhWhm7BqYYnoA
+	 5H1WBoaV195KUAoABqnXpumf/eJgWkKvEKP5wEJV2zPK3Jed6SrCl0x84GVlJxzhTmkFk
+	 wxJsEbpCUAQqjla4l0RewAFI7NDO5mmQbqFZqM3r2lcUuepsqlc72rtSV1sBDsbLSaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153107;
+	c=relaxed/relaxed; t=1796153108;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xdGU6H5RP7LdtNc9Bhv9wDhXiVBqXoTjKGlCNg6OqFg=;
-	b=Y2CdUOhCH5fgQ5mfiVGqNIn5h1q4kEujRLVTgfYd7FeDyOAAkYOmeb+ZqERcWhzadxKq
-	 hKUCSpitLNCKSdwTPgbP3f2jZ5xK4CLEhJgiXtBa1QrRgQOvYToScwE3wBtjjpEzACHZo
-	 IVOPAi/9X4Fd934s7rMIAVXJVOaCDUNybJgQhx3Rzn6ZPs0IsCPWM35pKxJqnBoISVa+b
-	 wntl9ENgDQnJPtTP8dm/89KfaaUkKLSExCM6kExOSoTcLoOqlbJYcZkPXgytXmDApni6U
-	 X9JLCh+601DhQb2VZTTQNq3JbWlXj1m5I0MLf1ZL45LFfIczoKvwrDnW/9a7pDliT3A==
+	bh=xXzdV2YU68Ump6H51o67jiUZrtbCi7+7+fEbIxH2ZJo=;
+	b=JamT3cNNjyTs3eciVqKvV2xy6SwmrhSbZEmofPmhi/VIHz2HhCCDxCpxEWKkD7igJ8FR
+	 cxd9dBWJ1vEjI60O9RGHIo6PEabOOmF+SeV6RGunBM+mw2Vi6gl0w4oBOeo+hyotM8b3c
+	 GbXKfcv57KbfZ0S0gExN160URbxrWiDhlky+Or+MvP3trbUUNQ2vCihq6PkPV03ZHoU7b
+	 5ER1cvMUlI5yI9dOItKSwAwDxe3g1eeI9hqBdQWr1VD+PEfNa6YiVVdmxa6GHyUylaklR
+	 dHSuDguxJ6X/thgDxUdVPcdqlU49fQAhJdO8i+AATioH7Tu9Zj4WoBFn+PIpsNnvp9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C37771F00898;
-	Tue,  1 Dec 2026 19:24:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C07B1F0089A;
+	Tue,  1 Dec 2026 19:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153107;
-	bh=xdGU6H5RP7LdtNc9Bhv9wDhXiVBqXoTjKGlCNg6OqFg=;
+	s=k20260515; t=1796153108;
+	bh=xXzdV2YU68Ump6H51o67jiUZrtbCi7+7+fEbIxH2ZJo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CL4euJX0MWRrZCtN2daced2HvRYj8puE11isrhiz9VY3ONNXT0bKMHh5uumI8u/Gq
-	 1ADvQeFxSQZvCCfuKVYUng8dN41nD4W4yu4JWfM0XAiiScyTjcmGmiZdOwiPpA79qT
-	 DPqkT9ofiyjk+7DscB/Vr42GoKfJHEXFlCBacw8yu23EdLpaYdOqL34R6KEgG2SiBw
-	 AIgM0ZayBNxUcEaRLGLxc44HYlGD2E927dDt4KjPc314Hk3I6+glQFnaIu0Op92PG7
-	 Kg+rkAHt/cEXxJaTiyv+XLrkhsaBhbJDkmJJONi/6DoeTNC0+B5GHn/wPHfDJNZsOm
-	 Kc0Vz2hOTTLMg==
+	b=NBAw109vRH2S1S5ohGksVlmCuVK1TMitJJ8Ch6BBMVgBIq2GJ7D2bSQ6K5oqEJG+p
+	 E+wJJQk4/49F7bt5J+LSR3MOp+I3aLkkfkfkI1Mq8vmhwwMYZ1LPNWg1Ffw+af2GNC
+	 zX0k/r4tiUmo3jkaYsDzULAEoGOUZYwRYi9IrY9pebWljWwf7rA8TXT5/ZSV7fpBNC
+	 6XPSfeB+gttnt/R9DxTtu8PifwKB0h+rovVK6/KAMYe153YzG517l8rqqTaL2sEpFN
+	 jQynHmw0KSxq9NLv7FkVmc41gtMPjmUypASfK22fJbf4EAKSG/nAlyXqeyzsq9fBg9
+	 uKj48LfgQEslA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 551DE4EFFA;
+	by lkml.kernel.org (Postfix) with ESMTP id A267C4F000;
 	Tue,  1 Dec 2026 19:24:57 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:24:50 +0400
-Subject: [PATCH 1/6] ASoC: codecs: aw88395_lib: Reset the profile info on
- each load
+Date: Tue, 01 Dec 2026 23:24:52 +0400
+Subject: [PATCH 3/6] ASoC: codecs: aw88081: Free firmware copy on component
+ remove
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-awinic-reprobe-v1-1-febeb9df7d6a@mbzuai.ac.ae>
+Message-Id: <20261201-awinic-reprobe-v1-3-febeb9df7d6a@mbzuai.ac.ae>
 References: <20261201-awinic-reprobe-v1-0-febeb9df7d6a@mbzuai.ac.ae>
 In-Reply-To: <20261201-awinic-reprobe-v1-0-febeb9df7d6a@mbzuai.ac.ae>
 To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
@@ -94,11 +94,11 @@ To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
 Cc: linux-sound@vger.kernel.org, Marco Giunta <marco_giunta@outlook.it>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153095; l=2110;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153095; l=2292;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=3lyS+6kec0QRVzyHm02d+/C2aR963bYfKEth8kFmvyA=;
- b=YEc/aJbTiXM6DUGHPwgVlkwO7IaAy+e5ljOuy0tTKRDz+V95WhAUSM8C2KscbemDYxySdN5jy
- N9hBqZTn+rIAJs5J2876RakgCh37ydeZaiqfCRN2v9q0TSt2eXwyC2B
+ bh=Xcp2sZGo0USs7QrCbcOwV9JKZNrUaWjqkRppGmgqExM=;
+ b=9bIdb8zy/VSDLTUbuvi0nsCEvMpkYrjCXGMZlEoHpbVnQX0RU4Y+IaIGNs50u9b7zoizkKBcd
+ JK8vnPbpMRLA0xUoiEus0M6Wdb5CcIpcba76452cMJTzpiBrYiQ8t6x
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -109,53 +109,66 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-aw87390, aw88081, aw88166, aw88261 and aw88399 call
-aw88395_dev_cfg_load() from their component probe, which runs again on
-every card bind. The parsers add the profiles they find to
-prof_info.count, but nothing sets the count back to 0 after the I2C
-probe. On the second load the count is twice the number of profiles
-and only the first half of the new prof_desc array is filled.
+aw88081_codec_probe() copies the firmware file into a buffer allocated
+with devm_kzalloc_flex() on the I2C device. The component probe runs
+on every card bind, but the buffer is freed only when the I2C device
+is unbound, so each card bind leaves another copy allocated.
 
-The profile control then lists the extra entries. With a v1 file their
-names are NULL, so reading the control info dereferences a NULL
-pointer. With a v0 file they have no register data, and after one of
-them is selected the amplifier fails to start. The prof_desc and
-prof_name_list arrays of the earlier load also stay allocated until
-the I2C device goes away.
+The copy has to stay while the component is bound, because the profile
+descriptors point into it. Allocate it with kzalloc_flex() and free it
+in aw88081_codec_remove(), after the start work is cancelled, and when
+the component probe fails.
 
-Free the arrays of an earlier load and reset the count at the start of
-aw88395_dev_cfg_load(). For a v0 file prof_name_list points to the
-static profile_name table, which is not freed.
-
-Fixes: 028a2ae25691 ("ASoC: codecs: Add aw88261 amplifier driver")
+Fixes: 88264e4f0b66 ("ASoC: codecs: Add aw88081 amplifier driver")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/aw88395/aw88395_lib.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ sound/soc/codecs/aw88081.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/aw88395/aw88395_lib.c b/sound/soc/codecs/aw88395/aw88395_lib.c
-index 7d0cbd3574f1..e25d75030bb1 100644
---- a/sound/soc/codecs/aw88395/aw88395_lib.c
-+++ b/sound/soc/codecs/aw88395/aw88395_lib.c
-@@ -988,9 +988,18 @@ static int aw_dev_load_cfg_by_hdr_v1(struct aw_device *aw_dev,
+diff --git a/sound/soc/codecs/aw88081.c b/sound/soc/codecs/aw88081.c
+index 3bb59ca701fa..365c93ce3095 100644
+--- a/sound/soc/codecs/aw88081.c
++++ b/sound/soc/codecs/aw88081.c
+@@ -11,6 +11,7 @@
+ #include <linux/firmware.h>
+ #include <linux/i2c.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ #include <sound/soc.h>
+ #include "aw88081.h"
+ #include "aw88395/aw88395_device.h"
+@@ -1146,8 +1147,7 @@ static int aw88081_request_firmware_file(struct aw88081 *aw88081)
+ 	dev_dbg(aw88081->aw_pa->dev, "loaded %s - size: %zu\n",
+ 			AW88081_ACF_FILE, cont ? cont->size : 0);
  
- int aw88395_dev_cfg_load(struct aw_device *aw_dev, struct aw_container *aw_cfg)
- {
-+	struct aw_prof_info *prof_info = &aw_dev->prof_info;
- 	struct aw_cfg_hdr *cfg_hdr;
- 	int ret;
+-	aw_cfg = devm_kzalloc_flex(aw88081->aw_pa->dev, *aw_cfg, data,
+-				   cont->size);
++	aw_cfg = kzalloc_flex(*aw_cfg, data, cont->size);
+ 	if (!aw_cfg)
+ 		return -ENOMEM;
  
-+	/* Drop the result of an earlier load, the parsers start from zero */
-+	devm_kfree(aw_dev->dev, prof_info->prof_desc);
-+	prof_info->prof_desc = NULL;
-+	if (prof_info->prof_name_list != profile_name)
-+		devm_kfree(aw_dev->dev, prof_info->prof_name_list);
-+	prof_info->prof_name_list = NULL;
-+	prof_info->count = 0;
-+
- 	cfg_hdr = (struct aw_cfg_hdr *)aw_cfg->data;
+@@ -1211,8 +1211,11 @@ static int aw88081_codec_probe(struct snd_soc_component *component)
+ 	INIT_DELAYED_WORK(&aw88081->start_work, aw88081_startup_work);
  
- 	switch (cfg_hdr->hdr_version) {
+ 	ret = aw88081_request_firmware_file(aw88081);
+-	if (ret)
++	if (ret) {
+ 		dev_err(aw88081->aw_pa->dev, "%s: request firmware failed\n", __func__);
++		kfree(aw88081->aw_cfg);
++		aw88081->aw_cfg = NULL;
++	}
+ 
+ 	return ret;
+ }
+@@ -1222,6 +1225,8 @@ static void aw88081_codec_remove(struct snd_soc_component *aw_codec)
+ 	struct aw88081 *aw88081 = snd_soc_component_get_drvdata(aw_codec);
+ 
+ 	cancel_delayed_work_sync(&aw88081->start_work);
++	kfree(aw88081->aw_cfg);
++	aw88081->aw_cfg = NULL;
+ }
+ 
+ static const struct snd_soc_component_driver soc_codec_dev_aw88081 = {
 
 -- 
 Git-157)
