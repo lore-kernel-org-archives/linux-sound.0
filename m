@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153817;
-	b=ZSs5XsgavMGz6h0sOzCNNj9596XFHUoUHYrVSfj1i+BTK2lqJpMGgAEyoXSntVTzHIiD
-	 POCy9fMVC2vTQHJ8ZCyZ5G7Q0T9nzfFcVN1B2iHDWIp2RcCZ4JFEgBYGOE+OuQlsrk6J0
-	 OT4zEUC4pdF7p8ugwebvdvQv+mdSncCj7kKdITrcqFUvJBlia79x+3fkwtMFcVQ1KN14S
-	 y65Hiwlli01ZHqU2gMatXocKgfBEwO9BRxZsou42jYM6EDPIfBrKxTSMTgeEPc3m9ha/A
-	 A5lQR9u+5+cLMmlayFeZtbv4Y/wBEXIOdxEwL0NYqSjMtUIHtukLA2qeKT+T0qYKJoA==
+	t=1796156511;
+	b=gaVpFMsaLUwhYofnZ6X/+FgEhJXMLafynjSNNqmhC/is+T2hbp2oxBF1l8WiUTGaazce
+	 cOClpPnQN1X3bJZE1Ns1bMUP6rw39hAKlk4RM1v54MhD57vDY+er9G7H6X7m6ARPfE2wC
+	 /pnr+SleFNDQ4KKUNqZEL/RtX9owf/BTQQo6F2/Nu9bdXuTOkoimtlPD8ebQFzBUiZqcj
+	 0GU4eIi4HBZ2kaniWbz9YZ146PDy2/5TdXvYnDx+DfRA/u/+ZYnUf2Zxz0bfqB1y8XOAR
+	 O3Wu5NtughSZ8d3uKKX6lgCmpYBIV+OtPLsQeXxikiDB8hLPxsQ2z/coY/s6yZDCdVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153817;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IbpTSyKYAtJsULdiW9RBo6tvseIwKayw8vXG1QqT0ns=;
-	b=nHiRBwjstDGVOCQ9Ig3NAhjbU1930Qrilk9aAN/iG4dtMW7sz6PRHlLMrjvfa7f1u5OQ
-	 GRJ61D8G3IWo6kXpqUfa+jrlZ4KniEZvdC5QY8Om3qHjTZ4sfKlIGACzo44LOcvpcMzfe
-	 5brW/FM7nSWpLJiYG3CQbe27j4w1mg1tWW5u0bAlQDpwZRoLrmCF2YoCUn2l8Y5EL656J
-	 TaByrQytjHW0nr5kIWZtjFXCNQlA5S1tU2K49h28BZ4N/LZif4E8JJFlJC6/+uMtlcLw8
-	 C8qWxi9B9RB9I4A/uKVLZIa6Aux1exoLA/21M+TmjizvnccJer5DlQcw/qTvFIceOxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156511;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:
+	 X-Hostingpalvelu-MailScanner-Information:
+	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
+	 X-Hostingpalvelu-MailScanner-SpamCheck:
+	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
+	 X-AntiAbuse;
+	bh=wlkFxh4faTYtIRQmhtOc0GTd3ueOgA58AKDsdB3kHbU=;
+	b=RRN2fto1eLHLI+MxjREtiTEkqso4UzfnmujQ8sJbnpbkxjI1o/Oruuuhok3dUV9xB1Aq
+	 fv7ORf6QbwRmm/e53dqP5mD6GUFqF1WMNqAVyy9UlsD4aOHI8RqadC086FgZ4irA940fy
+	 E889F4evt4m4Gu5J1lYrZZPPLSwN14mmPrBXUong6v4iTLtG+Hpup3p3lXz+c9hRo9RVV
+	 C7a7STNFSnOmiMTFJ7vl6w6ea4xF7e2JA5OPYPwYf5FtGngDuCcxKoAPZaq82JHhESVh7
+	 WGTEvMWmLe6Y4kWX5iu/amGG7YuhdJVajIj0wMJSMZeavP+r0KkbP+KXx1esydBmwUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0GGvb+c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bitmer.com;
+	spf=pass smtp.mailfrom=bitmer.com;
+	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=nlgk4tJK;
+	arc=none smtp.remote-ip=31.217.193.162
+Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3091606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164CC606A325
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 20:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164CC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0GGvb+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF561F00893;
-	Tue,  1 Dec 2026 19:36:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153816;
-	bh=IbpTSyKYAtJsULdiW9RBo6tvseIwKayw8vXG1QqT0ns=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y0GGvb+cro7InipNrtt/qh4hR8Kj4jvdhng3GMSZ2yPCjPB5cyDCITgpg9LmTpd0k
-	 nVIcUaV1LBO3ONoJ7J8hU43MZGQw0aIOz/5SJgIqTP/unYHTleEdOwTl582Yy+1AQc
-	 46t72IFcn32tBZAY5z2fgcKLUZtibTc+tEmmWKarcBCQZKe/dDQ7/anfPRSe+cZV1s
-	 wRy0p9nBSc/DW14+RxbN/YqBUraNCrz41Bxc1TXPKo6ATE8GvYne/yRXLCqHNZRRwW
-	 iNQ8BXJ0u/fTQQIT8xlK86gT9npGOHqUAppMn496nhW04Co4La2o37pNgu/SU+UrRK
-	 zw+JkJxsUsO0Q==
-Message-ID: <sashiko-outbox-244093@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: tas2552: Disable supplies on component remove
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261201-tas2552-rpm-v1-2-2bac34f9f68f@mbzuai.ac.ae>
-References: <20261201-tas2552-rpm-v1-0-2bac34f9f68f@mbzuai.ac.ae>
- <20261201-tas2552-rpm-v1-2-2bac34f9f68f@mbzuai.ac.ae>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:36:56 +0000
+	dkim=pass (2048-bit key) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=nlgk4tJK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=wlkFxh4faTYtIRQmhtOc0GTd3ueOgA58AKDsdB3kHbU=; b=nlgk4tJKjL0ac+DmIHLCiqDX49
+	eYslbwJJim+MJxOX1JelEWuJVZ2fyZ/Yc0GgSyxJWQaZjs/BpDFTu+V/pgwokjzft00VppZmJgnBh
+	04uF0HTnvrNzpUm3Sb21ypAnRDDPmy4a9/rLIVbRljM+ArSihW+lB5flKLJYw/G2gcHMzzCc3rXpM
+	lxvlhOBDWkHPRDOdMY2Ic8FxIkI1pRIQfDeq4pNmoS+P5LwxaZ5kHkldBBDeElSmoQ8Y+G3DttLbA
+	2G2foOn1WrFlTrw7mrDoXUnuT41M+AQpWRmE98cWSYvHTecaxv+JMjqp93+l8cpAsDn3Xq0YYaL9k
+	i+DU7P2A==;
+Received: from 91-153-158-177.elisa-laajakaista.fi ([91.153.158.177]:52106 helo=[192.168.0.14])
+	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.97.1)
+	(envelope-from <jarkko.nikula@bitmer.com>)
+	id 1xYUM2-0000000BI1a-3MyX;
+	Tue, 01 Dec 2026 21:21:34 +0100
+Message-ID: <9c60a3a2-c296-4ad1-9f50-e60a3740985a@bitmer.com>
+Date: Tue, 1 Dec 2026 22:21:29 +0200
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,54 +66,44 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: ti: omap-abe-twl6040: fix device node leak in probe
+To: Yuwei Chen <2522445001@qq.com>, Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Sen Wang <sen@ti.com>,
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org
+References: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+Content-Language: en-US
+From: Jarkko Nikula <jarkko.nikula@bitmer.com>
+In-Reply-To: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
+X-Hostingpalvelu-MailScanner-ID: 1xYUM2-0000000BI1a-3MyX
+X-Hostingpalvelu-MailScanner: Found to be clean
+X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.511,
+	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
+	KAM_DMARC_STATUS 0.01, TVD_RCVD_IP 0.00)
+X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
+X-Spam-Flag: NO
+X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: tas2552: supplies disabled before suspend in
-  tas2552_component_remove()
---
+Hi
 
-commit e52927e0e6aa3bc7040718bcc4161bf26af6fdee
-Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-ASoC: tas2552: Disable supplies on component remove
-
-This commit disables the tas2552 regulator supplies in
-tas2552_component_remove() to balance the regulator_bulk_enable() call in
-tas2552_component_probe().
-
-> diff --git a/sound/soc/codecs/tas2552.c b/sound/soc/codecs/tas2552.c
-> index 0f0c6f1afde78..88b40154530ec 100644
-> --- a/sound/soc/codecs/tas2552.c
-> +++ b/sound/soc/codecs/tas2552.c
-> @@ -644,6 +644,9 @@ static void tas2552_component_remove(struct snd_soc_c=
-omponent *component)
->  	pm_runtime_put(component->dev);
-> =20
->  	gpiod_set_value_cansleep(tas2552->enable_gpio, 0);
-> +
-> +	regulator_bulk_disable(ARRAY_SIZE(tas2552->supplies),
-> +			       tas2552->supplies);
->  };
-
-[Severity: Medium]
-Does disabling tas2552->supplies right after pm_runtime_put() cut power
-to the chip before runtime suspend runs?
-
-tas2552_probe() enables runtime PM autosuspend with a 1000 ms delay, so
-pm_runtime_put() returns while the device is still active.  When
-tas2552_runtime_suspend() runs later, it calls tas2552_sw_shutdown() over
-I2C before enabling regcache_cache_only(), writing to the unpowered chip.
-
-Once autosuspend completes and marks the regcache dirty, unbinding the
-codec calls __device_release_driver() -> pm_runtime_get_sync(), which
-runs tas2552_runtime_resume() and regcache_sync() over I2C with the
-supplies still disabled.  Conversely, if the card is rebound before the
-1000 ms autosuspend delay expires, the device stays RPM_ACTIVE across the
-regulator power cycle, so pm_runtime_resume_and_get() in
-tas2552_component_probe() skips tas2552_runtime_resume() and leaves the
-reset hardware registers out of sync with the regcache.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-tas2552-rp=
-m-v1-0-2bac34f9f68f@mbzuai.ac.ae?part=3D2
+On 12/1/26 4:23 PM, Yuwei Chen wrote:
+> omap_abe_probe() always takes a reference on "ti,mcpdm" and, when
+> the property exists, another on "ti,dmic". Each pointer is stored in
+> both the CPU and platform components of its link, which is still one
+> reference per property. A missing mclk frequency returns -EINVAL with
+> those references held, and the success path never puts them.
+>
+> Release each node with the device. An absent "ti,dmic" still means one
+> link and takes no reference.
+>
+> Fixes: 5ef75e710b49 ("ASoC: omap-abe-twl6040: Add device tree support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuwei Chen <2522445001@qq.com>
+> ---
+>   sound/soc/ti/omap-abe-twl6040.c | 15 +++++++++++++++
+>   1 file changed, 15 insertions(+)
+Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
