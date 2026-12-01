@@ -1,106 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149653;
-	b=RM6DU36/mVPERmkMmI/Gr985L/y1IRJsKLHYTDxC584wBATZKbghhmqeZ/VqTCI9Q4jV
-	 s4f+UMG/GoISHmxNeOlRPsM4pKIYMC5PLftjarCi5ee3+dC5NQ8eeQ6I6McxegoC978h1
-	 eBhyUwl0RXWZt1mQVWu8Mne9HxhhHpcz0PMABHWv14F1BvuWnsHhsM1MB1oC2kyMsbyGt
-	 QIyFL59pirgtolw3zcjw2rWXC+ktpHxImlpbMWHsTVVLe1MuTAdgA7smInoOTQ+GLknBw
-	 i06lrihjgSc/5sTElDZvhayWg+Lb1ueGWae+drjRSon9KwVrvXOGMLAwNdYowAL0EXw==
+	t=1796149957;
+	b=esDg8/k7WbA0a4dI8rpFqylUDxQhmOPyWT4jqpjX28wHZPO1l1es8viw7eSGde9Ty16r
+	 4aYhMwLD7O5JNfpPqm+fdNmBNsid4GiKqlnm/1Z3fSkMlYGeXSff15wguVB4LTnHFixth
+	 TVyiSVHmlke0a8YkAgS4wBrMAoyR/HpT8dzZgaejrasPQwwRVOtvtENns6/c7uQ5ZLNFY
+	 1c6CMmfOcmotPyGNDL4Iuq2TYq77+OM6B5PXW59/uURf3bnXKPgjG6uSwbf/T18LCBF2U
+	 AT2rZ0zEQKXvplVkc/xfSWSJxo6/qAJ/70sTOP4r5rU4+/Cze69vewP9AOu4LEy+deg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KqwWjhY2tfVIYXkDeSzK+8nZ8Kr7LDB0Se0TuCxm4Eg=;
-	b=Op2YoiG1m1h7mJ7UNMhTzUi+bLY7rIFpY4504ngrb8NqYLKMYCDVhfGaHsubjc6MUtc0
-	 WX4+d44wHVog8ABbXGTK2oV7F/iquLN+PVWLy93Z4WY3r9WeAA3T/R1/qF9oiRI11ZHQd
-	 fQu9mVoRHTFpUcD7ShIBK2HlVlYRm60k17QBPMju09K4f7uYmuDCo4FAIEwQV4Emmklv9
-	 amCTSLYnRHn9Cdx34u9lADMmg634L3KrPO+ZogvK+vOusoElDQpctIuOhx0IuwKaoRzG+
-	 QKlAPKRpaZaGeJJO4V6ufJOoB4XDiSkmIas9se0FKeRFoaKjXgAQDvjrZlzyRg5rLXQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+	b=UwoTlkjvq/QP+ZIjimADBfhVxPIAq1pDvnYQdkPAbv089Gg2SKNNKVyjygdVmRyI33+W
+	 Xg6UBnpwzHD4KJApZaLuDwcPiBhn2aOf3NwKpgx6pR+cPuAWDgHcITOK6mzPHFoYvHpHo
+	 ynxJER/lsKozgLWXbIDeTd7XbnL0O7ZSXozdIYO+I/OUCiMjgOiZi5foahhJXwa7RYC6p
+	 ISGjm6InlbDxWaRkW2sh8np2kExnQ0GY8kGN2Hwy22OXiVHuROOJQnIwMx2CoZBakGIKJ
+	 5w3XNvzBrPQPzCJKMAESPfPp2MP4yo+XikbRLEAX9wjOuIOqFFX9VKlfa/V6e8AoPmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzADgLU6;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8;
+	arc=none smtp.remote-ip=209.85.217.49
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59B7606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 18:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E59B7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6A0606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 18:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6A0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzADgLU6
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso10831081f8f.2
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 10:27:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7cc81984fceso5024384137.0
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 10:32:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796149651; x=1796754451; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KqwWjhY2tfVIYXkDeSzK+8nZ8Kr7LDB0Se0TuCxm4Eg=;
-        b=NzADgLU6kJTII+Ip18twKs9nZtLMRPBBoBaVAg12pcj6qVMNoZEw+EUJGdA+JHdJeB
-         6JOlY2lLI0OoRWuB2VlJkT+jbm8gqmb10LNPRKvLD0YeSjZSHrhunDQTRX6BjU1xg7Qy
-         GulJAITcnYUOwRCU+rcqXuRVi83BPFnIj/l5moY4GcwcxH9LT5qz80HbfMxjem30gmah
-         b32rAt7dqaH4ZbYCU59cJqazgiIrMlXVVkomLW+OCnw0i0kTDesxuf1H14xYf1G9Eio9
-         dn+pszZZyg3xr3isbIetYNdS8ToKhrvTxA/cfCUwSkyPlrFZzEBVoq6cH6yZRiM0wwwH
-         Qi6Q==
+        d=gmail.com; s=20260707; t=1796149956; x=1796754756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+        b=fqFFfPC8srDfkMa+ipXrz6Ovrgdlrc9+Jd02QEl2N7efIXdJBFHVD3cT8XdtFZnfV0
+         P2E8FqRikBbN3XxL/zIskIJsenf7qVA3IRg98tNBHsUJGHFA0oYYTh6JyxbgS2i0/Rvm
+         VBSPCXADlxtA+CZWzw0ng+VpNe4vnSAjMAzj7nxxWDI/td2UC390n5ziCVb7JU100Ikl
+         aE+lrYbEM59AAzVfIUp1/5sZ3iiXv8S5RpcxdA79n07CSdW5vXJlNRbRfNbKzYELYG8g
+         I4c4F3SBkFOKeWFQ489dZ9vVnUC7/+/U7bCB9dwRoshluigW52jmYzTF/+y5Bp63fG9w
+         pfZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149651; x=1796754451;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KqwWjhY2tfVIYXkDeSzK+8nZ8Kr7LDB0Se0TuCxm4Eg=;
-        b=MElA8KDt/1NwbZ8If40m2finjnUePaXVatPiTUuM53mrIk7u5itEdCxjStJh0PYQuh
-         zVgVd7MwsflZItRte8CywvXBJ7hxIaGd0dphOr/sDnVOXsim4k8pGM71t08Aq6pjl0Ss
-         YXtPECOVvwwV5CGVZda6ewz55AJLXiIn5LVT9Hk4hEacJ13gsKXD2pkd5QgJcESaKZ02
-         ra7DJqGvZN+gk2ye2ekIUpmP6O8UpYPSinydN4RjHSd3g/UQZOR/NtK9Oo5rq3lLyCn7
-         ZN/kV+8eDnOEHgdEa+L3J/9QGITaV6YpXboTm14Ra3NwdkG9Vej8ycZf9Y4loIxbedKs
-         9zWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEe6pTifFEyx3zkL398Y8aWM2yWMV4kB6lSShMlMztRnkNk+/X/PhDNdonBToG2/HZz0opnSnIoBQjbgQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dwhaJJ29jOp++Bn1OdeA3itJmEVZUrQ+V41nDPfq0bhLyhiKA
-	2IS5RKJ3na+p0E/+WtIDuVldk6yQ5U3FDMLzmgVMxpv306ruL4UFhTdF
-X-Gm-Gg: AZFdTZfiPGroHFZn1TCMbu11Y8/JffNHfCY9NyKf3IzwqUrtvdNMlgj+b2IsyTHe0Fm
-	gcRoOZmfWwbnI0JteuDZORcaRf/2ZU4lDbgQAtdDukmFWGDoRnV6gtYqor1geI2ydQk3Lcjix1q
-	N5MAF1VO3mSswO9rvJov4PZETn+om4UwMdJTNMnRPaFhXukiAPtN6BgfSltWK9DUmuQ8BP1aD30
-	8GTdAPIBJzv7+r3Y11duE5zLmY6qHkfKfVT3acdcWIH6c5aSKdalLTaNfJlwveQezS+2Yr6GjnC
-	yY+U9HAzuYvynv8BcWNiv+mDK2A9R+Scl0kBI5ox0De+SQbjDe+Yng8xfyy4hsnYvFnS+E1LMAV
-	wphITu1DrbmHGJ9rKy3GJRoEltCgk4YFj+dk9oYH1KUpr15h1NwDofPA3pehoyHwPY5FK942Q/n
-	z7gJhu+r7SNYatFKgONKmqQZY5Rc+OQYC+2tm+7UsjVfsggU79StlUhKxYGzjM0NpIN3NHX2L5J
-	S17mgEzKJ4u800PEJgll5HkW7AVOWkzYAJOyhRQ8Qkw3VywrHIqeUS79PHwlXwNXODkU75ytc8c
-	f/IcmRhQU91v5APYt1Wecd8hRTCpLUNs13d8axZ0eynmbrgiW3s6pcnOubM5UPl6prKc8baYdgy
-	AWFGPmUMjODCM0ZbY31pURwuWdrj0UPl2Pkslb91gqDLqqoKIyezEUAqrabyOhWgN3MGQZx2vNB
-	p97RvnuCU4ory3MVjaFKj7UI3IfsgS7yfo38LqImPBEpmIPVSOprKx0y/KIF6U+dA3JQOOKxsVR
-	AFJrlOPgXeXv0Ozdkw=
-X-Received: by 2002:a05:6000:26ca:b0:4a6:4687:2ce9 with SMTP id ffacd0b85a97d-4abad5ac73dmr73641502f8f.4.1796149651041;
-        Tue, 01 Dec 2026 10:27:31 -0800 (PST)
-Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm82893145f8f.14.2026.12.01.10.27.30
+        d=1e100.net; s=20260707; t=1796149956; x=1796754756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+        b=byaodcCNCbN4U+2XnEEGToEE4QOL7UpJh86XBGUm1oU2JNIUnNXZqn131wZ5blX6H9
+         SG4J+UlcopiPHSRKGXgCbfpruYug4LAbvxwHIyyWrzdOUYG7zldT2Iu8f21IVDapowRT
+         4jdyt81L8ZR4Yb1hVAQFsZ1W9zWBie6D4e5v+7kfTXRcfy/9V8JLugJbTKPs9hd67Dkd
+         xlYSCYz+x6MDOZcmMv1eA+liM9/7fEXJwQKRwFM/aF6X7aI5lkOA5NTxAYgzvGF5sjP8
+         dkgg0+4SNGriPCf8HpeGP6pAFUtrkQhLLFrZqcAB6OgggfrzPNH26cngVVPZsWrwwXHb
+         L8cQ==
+X-Gm-Message-State: APuU4Z/kteggKvoFxNrDPIh+WhG0me2qryVDEjz+o5sYTtY2FZ0SgUF7
+	eqQicU8Yiy3JWRcakeU6fEKynzgBhOz3UF7a2Gt0Fk3c4+3i1l1ApEN4
+X-Gm-Gg: AZFdTZeneNIOZjTZfNLKtP6qdUkEt1gKWExBYyHRxZcAqu2FUSs8maSQhXDf0BLcLYz
+	fqUDbojW1yJ8hYidKiR7NClzBT6exfTjdOz6s/MxOJTui9nt+5BTFQl164RJOmiIyzP8jT6ue4s
+	wZHuhM4mRkHkp3eiBOJjRFZQR1rwtNhkx/efLN/JnOG0aFQsb8mSJX9RNCN7OQD7pzYvCaDO8z5
+	7zPpQTvbQIGS9eY9pFEcFRY3XIpjYWQzP6LOkhJ4nLFncHg6zlndTde5+/pHKWFFWeO9drimsH3
+	Mqs8ahYp7VUV6UCV/uiAdbCloAh7Jb/phhxZq3Gcr6FwKUxgbZzJcD7eE3q79oAo94Rxxyjf+P8
+	5PbvUoZoWY4MhxnagEJB6oQNwTykW0dgOUgTnMdE2JcFB5OrtbDt9JaAbCnS38HFykUM9wInWrY
+	ReRbs4lbvaNL/zD1ZgyoTeW0VyJwN7ZpTK6ZELP9CswohJv+b/B/1X8l3LvpEjACIryLQfe9kex
+	rbeft9qG1F3qsET237QnMMAgfswzMHp9vHkz4x13LG5pBUL7URzFfFWZ1m2qPgQoQ5g4IsGgytA
+	/F8oo9rqYnswc2Y9y1SJAXQW9T7nVHu3l0j+Kw==
+X-Received: by 2002:a05:6102:374a:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7d7393a45bamr21522503137.7.1796149955627;
+        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7d76b74sm38968958137.1.2026.12.01.10.32.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:27:30 -0800 (PST)
-From: Lee Mann <leepaulmann@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>,
-	Niranjan H Y <niranjan.hy@ti.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	regressions@lists.linux.dev,
-	Antoine Monnet <antoine@montane.tech>,
-	Andrey Golovko <andrey.golovko@gmail.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-Date: Tue,  1 Dec 2026 18:27:12 +0000
-Message-ID: <20261201182712.11948-1-leepaulmann@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <3a7685b52ad14928828ff36f717b9440@ti.com>
-References: <3a7685b52ad14928828ff36f717b9440@ti.com>
+        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH] ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
+Date: Tue,  1 Dec 2026 15:32:31 -0300
+Message-ID: <20261201183231.34279-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,80 +96,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
-check") removed the per-amp channel mask from tas_sdw_hw_params(), on
-the basis that the channel is selected by the SDCA init table from
-ACPI DisCo.
+The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
+(0..24 dB) and resolution 1, triggering:
 
-That only holds when the SmartAmp function is parsed. On the ASUS
-ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
-declares the function type without a DisCo constant, so
-sdca_parse_function() fails, sa_func_data stays NULL and the init
-table is never written. Both amps keep ClusterIndex 0x01 from
-tas2783_init_seq and, with the full playback mask, the right speaker
-is silent.
+  Warning! Unlikely big volume step count (=6144), linear volume or
+  wrong cval->res?
+  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
 
-Restore the split for that case only: when sa_func_data is NULL, give
-each amp a single channel from its machine-assigned prefix, as before
-f42fbd560cd8. When the function data is present, keep the full mask
-and let the init table select the channel, so platforms that parse
-the table are unchanged.
+Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
+resolution step (16 steps of 1.5 dB across 0..24 dB).
 
-Tested on the PX13 on v7.3.5 with the v7.4-rc5 driver plus this patch,
-speaker-test -c2 -t wav:
-  stock ACPI (function not parsed, split path): left and right correct
-  SDCA function parsed (via the out-of-tree fallback from SOF PR #5904,
-  init table applied, full mask): left and right correct
-
-Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
-Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
-Link: https://github.com/thesofproject/linux/issues/6037
-Assisted-by: LLM
-Signed-off-by: Lee Mann <leepaulmann@gmail.com>
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
-Baojun, your boards parse the SmartAmp function, so the init table
-selects the channel and the split broke them. The PX13 ACPI does not
-("function type only supported as DisCo constant"), so without the
-split nothing selects the right channel. A plain revert would break
-your boards again; this keeps the split only for the unparsed case.
-I can send the PX13 ACPI tables if still useful.
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-AI note: written with Claude Code; I reviewed, built and tested it.
-
- sound/soc/codecs/tas2783-sdw.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 3f21700..45b45cb 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -995,6 +995,26 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
- 	snd_sdw_params_to_config(substream, params,
- 				 &stream_config, &port_config);
- 
-+	/*
-+	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
-+	 * init table that selects each amp's channel is never written and both
-+	 * amps keep the ClusterIndex from tas2783_init_seq.  snd_sdw_params_to_config()
-+	 * hands every codec the full mask for playback, so the pair would render
-+	 * the same channel.  In that case claim a single channel per amp, keyed
-+	 * off the machine-assigned prefix (soc_sdw_ti_amp.c names the amps
-+	 * tas2783-1..4).  When the function data is present, the init table
-+	 * selects the channel and the full mask must be kept.
-+	 */
-+	if (!tas_dev->sa_func_data &&
-+	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+	    params_channels(params) == 2 && component->name_prefix) {
-+		const char *idx_str = strrchr(component->name_prefix, '-');
-+		unsigned long idx;
-+
-+		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx)
-+			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
-+	}
-+
- 	/* port 1 for playback */
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 		port_config.num = 1;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 4ec1f2a0b359ad..03f32af1d697d6 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2827,6 +2827,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
++		   QUIRK_FLAG_MIC_RES_384),
+ 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
 -- 
-2.56.0
+2.56.1
 
