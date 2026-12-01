@@ -1,42 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796093816;
-	b=XA4gZL0HFXU8OYbB7GiSYgxvWIAUtGhRlkoqRvo/UwJNvI4YHBp3YQ7NaMFcsRQ14D+y
-	 sFJY5pr/wYarq8K1x8HdsfulH1YshA7tpDXBnM5hLOOkAz8gzFVnpSDUpQJut5ElwyUpo
-	 1j4Y8DPFbQVhaufWrqBRkbSWDISAOWYMJnqPfui1lT9XMn2tEpE4lV9a6ovnfLk31B45q
-	 JTnYlnyLGi/R3VAV01zrBZYMS3tc0zbsRXOy6zJ0wJxfu5D4iQf9Z19lxHxXKvStZoFSv
-	 Z3MX+6ApV1ujnshKPiDg3u27Oyb9+YUdXhoBpMflmPlRtrPYpOUHR6U6tIwZhW0v5jg==
+	b=d7XEcPXlkPdJPKYn4KwEjZzKULkytCORdreZrYmkMVCoIjcGf3dXy7CDS0/dvZwSBh18
+	 lFpvj95RnnUVfm8jldiWBtUmIZ1ZjKmeoaReXyA4NXuC7P2lFa3y6b+jKkD+e2ZjKuxQq
+	 tu96fuZSQlxEgehpDjfF+A2+DZtqXdfb0RfvCzPOHSJjiGCoeKWmlyd0j5XhpsvAbxz+N
+	 1HwjgQyoWEIx2UrL7fK3jSLHTmpP2M32gjuJp1HTXsaka02nmweCZQPY/oTof/Wfe+C/H
+	 uQU2E1Yv5fabfeHbZmQF8CVZ4Z1ul7r4AwK/VulkcqVAWe7MPLhTj/zs8qPUs5RCOxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796093816;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=KokLmijr1fFU+DxSzdZCr4I9nEebdJ68OSJofoNRa1M=;
-	b=xs5W/zb3FMKau2smTZ4nPVpXCmhHbHbXR8hOEeJsENoPe2E4yTMObxsih/PiD7lIbHg6
-	 wikkXKoaCBciXZ/yrDkS+3/qUBTtMBKAVIg2qdc1pJaqUjmgZex7LFzWKDGJ9jEB5JpKP
-	 4U511BeiFI6q+SNchKb/BzBNCCrcTdBNZrvWNHMCV2nzNnqjA1i5RVjylr6eYDln7goc4
-	 /4Qjyd9PkN0h+KZ7GfBt9CtFEdfHVl7RU4eTmEvQ9/FgPVdXoAEr5tGoBtT5xTh0qVfcM
-	 dlgLhmI1Ri3l5PzsvkIiIGzeI+Elu67A/cuPGcqJXIW/EnVTicAJDoeOIz8j2v1GZNQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=RFdVZDMvngg4wc6uMd0RTXPiJR1FZa7am6qmaXsal34=;
+	b=nSFuyc1AW9eNac2FGyT7bdX+gxCeNBAXhlqgC3DCbAmuMvbW/ptnfqzCC+yxchRCcEAe
+	 jDkMgIIvoFUhe6G0JwgtaOvJyhElMzS3Fc1lacwsxqQIBwJUr0lhdXyRoE71jHL3VFhJb
+	 ND40DLu1BCZKv7S17dGIq5Q3M0/nozalE18Pq5DjE5dwzkioUHvK9eCnAQ5OXEknhclhU
+	 QCiEXQveQbbrWwYNlJ581EpJ7ipI3LDl++M+INI9DMw5oUOTOgfmRXEi9VYsPVkwXgbx1
+	 dyK5H4e3hqnkgRM1UNTLrh5Kl1wbZ2686DxC2Z3AtW7xPhROwtrq+AdTjv8B9NZ2CxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=senarytech.com;
 	spf=pass smtp.mailfrom=senarytech.com;
-	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=PLTWDf4M;
-	arc=none smtp.remote-ip=47.251.158.234
-Received: from mail-m158234.netease.com (mail-m158234.netease.com [47.251.158.234])
+	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=GO1R2tFB;
+	arc=none smtp.remote-ip=156.224.83.207
+Received: from mail-m83207.xmail.ntesmail.com (mail-m83207.xmail.ntesmail.com [156.224.83.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75829606A325
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 02:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75829606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365FE606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 02:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365FE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=senarytech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=senarytech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=PLTWDf4M
+	dkim=pass (1024-bit key) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=GO1R2tFB
 Received: from Wangqianghua.localdomain (unknown [27.38.136.176])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 569a2f874;
-	Tue, 1 Dec 2026 10:56:42 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 569a2f87e;
+	Tue, 1 Dec 2026 10:56:44 +0800 (GMT+08:00)
 From: Qianghua Wang <qianghua.wang@senarytech.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-sound@vger.kernel.org,
@@ -50,9 +49,9 @@ Cc: linux-sound@vger.kernel.org,
 	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
 	bo liu <bo.liu@senarytech.com>,
 	Qianghua Wang <qianghua.wang@senarytech.com>
-Subject: [PATCH v2 2/3] ASoC: sdw_utils: add SN622x codec_info and DAPM hooks
-Date: Tue,  1 Dec 2026 10:56:35 +0800
-Message-ID: <20261201025636.60506-3-qianghua.wang@senarytech.com>
+Subject: [PATCH v2 3/3] ASoC: Intel: soc-acpi: add SN622x PTL/NVL SoundWire machines
+Date: Tue,  1 Dec 2026 10:56:36 +0800
+Message-ID: <20261201025636.60506-4-qianghua.wang@senarytech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201025636.60506-1-qianghua.wang@senarytech.com>
 References: <20261201025636.60506-1-qianghua.wang@senarytech.com>
@@ -65,369 +64,269 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22f88796509d8kunmbf374670ce5378
+X-HM-Tid: 0aa22f887f5709d8kunmbf374670ce5386
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkpCVkNMQkwdTR8aSU8eQ1YVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR1MVkwfQhkZT09JTk1MTVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VKSE1VSkxNWVdZFhoPEhUdFFlBWU9LSFVKS0
 	hKT0hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=PLTWDf4MAaIqg13Hk2ZqAF1KnlBxTXi5VHbHLB9RI79L3Rkye5VrcpKoi0wnLCq3QUiYLrdRR7/Qmv4DjqCTt8/fmZW8AWudd/E+jGJ7QdKWI5dy8Zq8JeR/tcTPOqco7iWDB4cGsYrcAOinw7FylvUCA2Bu8PtOjY5hVCk9fq8=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
-	bh=KokLmijr1fFU+DxSzdZCr4I9nEebdJ68OSJofoNRa1M=;
+	b=GO1R2tFB/krtJ+PcvwVRFsfZylJCQP4wH0KTfPPZj//mU7mKmo1VdXGJSZaIc+CKP6Q1K+I6lBOl3UgD+tg6aTcq4308mVkEzICP3lK2K38Lc2hK6DnUFlpbI6jNb/7JQjBq1rVfXBNCJygRf7pcOGJnN5NVSKjroJmPj/ZhHjo=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
+	bh=RFdVZDMvngg4wc6uMd0RTXPiJR1FZa7am6qmaXsal34=;
 	h=date:mime-version:subject:message-id:from;
 
-Register SN6220/SN6224 part_id entries (0x184c/0x6220 and 0x1850/0x6224) in
-codec_info_list, add sn622x speaker DAPM routes, and use dynamic name_prefix
-for Senary DMIC card routing (senary_dmic widgets/controls shared with SN624x).
+Add Panther Lake and Nova Lake ACPI tables for Senary SN622x (speaker + DMIC)
+using sof-*-dummy.tplg and function topologies, aligned with SN624x bring-up.
 
 Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
 ---
- sound/soc/sdw_utils/soc_sdw_senary_dmic.c |  19 +-
- sound/soc/sdw_utils/soc_sdw_senary_sdca.c |   9 +-
- sound/soc/sdw_utils/soc_sdw_utils.c       | 205 ++++++++++++++++++++--
- 3 files changed, 203 insertions(+), 30 deletions(-)
+ .../intel/common/soc-acpi-intel-nvl-match.c   |  79 ++++++++++++
+ .../intel/common/soc-acpi-intel-ptl-match.c   | 120 ++++++++++++++++++
+ 2 files changed, 199 insertions(+)
 
-diff --git a/sound/soc/sdw_utils/soc_sdw_senary_dmic.c b/sound/soc/sdw_utils/soc_sdw_senary_dmic.c
-index 725f4658e..ab351a5c1 100644
---- a/sound/soc/sdw_utils/soc_sdw_senary_dmic.c
-+++ b/sound/soc/sdw_utils/soc_sdw_senary_dmic.c
-@@ -10,11 +10,6 @@
- #include <sound/soc-dapm.h>
- #include <sound/soc_sdw_utils.h>
+diff --git a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
+index 4a67f6b72..4f0b4aa5d 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
+@@ -9,6 +9,7 @@
+ #include <sound/soc-acpi.h>
+ #include <sound/soc-acpi-intel-match.h>
+ #include <sound/soc-acpi-intel-ssp-common.h>
++#include "sof-function-topology-lib.h"
+ #include "soc-acpi-intel-sdw-mockup-match.h"
  
--/* Card pin "Dmic" → codec input (name_prefix + " DMIC") */
--static const struct snd_soc_dapm_route senary_dmic_map[] = {
--	{ "sn624x DMIC", NULL, "Dmic" },
--};
--
- static const struct snd_soc_dapm_route senary_dmic_map_bare[] = {
- 	{ "DMIC", NULL, "Dmic" },
+ static const struct snd_soc_acpi_codecs nvl_essx_83x6 = {
+@@ -66,6 +67,56 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_machines[] = {
  };
-@@ -24,17 +19,23 @@ int asoc_sdw_senary_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_so
- 	struct snd_soc_card *card = rtd->card;
- 	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(card);
- 	struct snd_soc_component *component;
-+	struct snd_soc_dapm_route route;
-+	char *codec_dmic;
- 	char *mic_name;
- 	int ret;
+ EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_machines);
  
- 	component = dai->component;
- 
- 	if (component->name_prefix) {
--		ret = snd_soc_dapm_add_routes(dapm, senary_dmic_map,
--					      ARRAY_SIZE(senary_dmic_map));
-+		codec_dmic = devm_kasprintf(card->dev, GFP_KERNEL, "%s DMIC",
-+					    component->name_prefix);
-+		if (!codec_dmic)
-+			return -ENOMEM;
-+		route = (struct snd_soc_dapm_route){ codec_dmic, NULL, "Dmic" };
-+		ret = snd_soc_dapm_add_routes(dapm, &route, 1);
- 		mic_name = devm_kstrdup(card->dev, component->name_prefix, GFP_KERNEL);
- 	} else {
--		dev_warn(card->dev, "sn624x dmic: component %s has no name_prefix\n",
-+		dev_warn(card->dev, "senary dmic: component %s has no name_prefix\n",
- 			 component->name);
- 		ret = snd_soc_dapm_add_routes(dapm, senary_dmic_map_bare,
- 					      ARRAY_SIZE(senary_dmic_map_bare));
-@@ -57,4 +58,4 @@ int asoc_sdw_senary_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_so
- 
- 	return 0;
- }
--EXPORT_SYMBOL_NS(asoc_sdw_senary_dmic_rtd_init, "SND_SOC_SDW_UTILS");
-+EXPORT_SYMBOL_NS(asoc_sdw_senary_dmic_rtd_init, "SND_SOC_SDW_UTILS");
-\ No newline at end of file
-diff --git a/sound/soc/sdw_utils/soc_sdw_senary_sdca.c b/sound/soc/sdw_utils/soc_sdw_senary_sdca.c
-index 0adde845a..9c51d8588 100644
---- a/sound/soc/sdw_utils/soc_sdw_senary_sdca.c
-+++ b/sound/soc/sdw_utils/soc_sdw_senary_sdca.c
-@@ -22,6 +22,10 @@ static const struct snd_soc_dapm_route sn624x_spk_map_bare[] = {
- 	{ "Speaker", NULL, "SPK" },
- };
- 
-+static const struct snd_soc_dapm_route sn622x_spk_map[] = {
-+	{ "Speaker", NULL, "sn622x SPK" },
++/*
++ * Senary SN622x on NVL: speaker + DMIC (headphone mux external).
++ * Same SDW part_id rules as PTL/codec_info (0x184c/0x6220, 0x1850/0x6224).
++ * Codec on SoundWire link 0, _ADR version nibble 0x3 (like SN624x on MTL).
++ */
++static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
 +};
 +
- /* Structure to map codec names to respective route arrays and sizes */
- struct codec_route_map {
- 	const char *codec_name;
-@@ -31,6 +35,7 @@ struct codec_route_map {
- 
- /* Codec route maps array */
- static const struct codec_route_map codec_routes[] = {
-+	{ "sn622x", sn622x_spk_map, ARRAY_SIZE(sn622x_spk_map) },
- 	{ "sn624x", sn624x_spk_map, ARRAY_SIZE(sn624x_spk_map) },
- };
- 
-@@ -60,10 +65,10 @@ int asoc_sdw_senary_sdca_spk_rtd_init(struct snd_soc_pcm_runtime *rtd, struct sn
- 
- 	/*
- 	 * No name_prefix means the codec widgets were created as "SPK",
--	 * not "sn624x SPK". DAI name is still sn624x-sdca-aif2.
-+	 * not "<prefix> SPK" (e.g. sn624x SPK / sn622x SPK).
- 	 */
- 	if (!dai->component->name_prefix) {
--		dev_warn(rtd->dev, "sn624x spk: component %s has no name_prefix\n",
-+		dev_warn(rtd->dev, "senary spk: component %s has no name_prefix\n",
- 			 dai->component->name);
- 		routes = sn624x_spk_map_bare;
- 		nroutes = ARRAY_SIZE(sn624x_spk_map_bare);
-diff --git a/sound/soc/sdw_utils/soc_sdw_utils.c b/sound/soc/sdw_utils/soc_sdw_utils.c
-index fefc4d7f5..f454fe4d9 100644
---- a/sound/soc/sdw_utils/soc_sdw_utils.c
-+++ b/sound/soc/sdw_utils/soc_sdw_utils.c
-@@ -17,12 +17,12 @@ static const struct snd_soc_dapm_widget generic_dmic_widgets[] = {
- 	SND_SOC_DAPM_MIC("DMIC", NULL),
- };
- 
--/* Senary SN624x UCM uses CaptureMixerElem "Dmic"; keep separate from generic DMIC. */
--static const struct snd_soc_dapm_widget sn624x_dmic_widgets[] = {
-+/* Senary SN622x/SN624x: UCM "Dmic" + Dmic Switch (not generic "DMIC"). */
-+static const struct snd_soc_dapm_widget senary_dmic_widgets[] = {
- 	SND_SOC_DAPM_MIC("Dmic", NULL),
- };
- 
--static const struct snd_kcontrol_new sn624x_dmic_controls[] = {
-+static const struct snd_kcontrol_new senary_dmic_controls[] = {
- 	SOC_DAPM_PIN_SWITCH("Dmic"),
- };
- 
-@@ -1537,10 +1537,10 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.dai_type = SOC_SDW_DAI_TYPE_MIC,
- 				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
- 				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
--				.widgets = sn624x_dmic_widgets,
--				.num_widgets = ARRAY_SIZE(sn624x_dmic_widgets),
--				.controls = sn624x_dmic_controls,
--				.num_controls = ARRAY_SIZE(sn624x_dmic_controls),
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
- 				.quirk = SOC_SDW_CODEC_MIC,
- 				.quirk_exclude = true,
- 			},
-@@ -1588,10 +1588,10 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.dai_type = SOC_SDW_DAI_TYPE_MIC,
- 				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
- 				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
--				.widgets = sn624x_dmic_widgets,
--				.num_widgets = ARRAY_SIZE(sn624x_dmic_widgets),
--				.controls = sn624x_dmic_controls,
--				.num_controls = ARRAY_SIZE(sn624x_dmic_controls),
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
- 				.quirk = SOC_SDW_CODEC_MIC,
- 				.quirk_exclude = true,
- 			},
-@@ -1639,10 +1639,10 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.dai_type = SOC_SDW_DAI_TYPE_MIC,
- 				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
- 				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
--				.widgets = sn624x_dmic_widgets,
--				.num_widgets = ARRAY_SIZE(sn624x_dmic_widgets),
--				.controls = sn624x_dmic_controls,
--				.num_controls = ARRAY_SIZE(sn624x_dmic_controls),
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
- 				.quirk = SOC_SDW_CODEC_MIC,
- 				.quirk_exclude = true,
- 			},
-@@ -1690,16 +1690,183 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.dai_type = SOC_SDW_DAI_TYPE_MIC,
- 				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
- 				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
--				.widgets = sn624x_dmic_widgets,
--				.num_widgets = ARRAY_SIZE(sn624x_dmic_widgets),
--				.controls = sn624x_dmic_controls,
--				.num_controls = ARRAY_SIZE(sn624x_dmic_controls),
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
- 				.quirk = SOC_SDW_CODEC_MIC,
- 				.quirk_exclude = true,
- 			},
- 		},
- 		.dai_num = 3,
++#define NVL_SN622X_SINGLE_ADR(_sym, _adr)				\
++static const struct snd_soc_acpi_adr_device _sym[] = {			\
++	{								\
++		.adr = (_adr),						\
++		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),		\
++		.endpoints = sn622x_endpoints,				\
++		.name_prefix = "sn622x",				\
++	},								\
++}
++
++#define NVL_SN622X_LINK(_sym, _adr_arr)				\
++static const struct snd_soc_acpi_link_adr _sym[] = {			\
++	{								\
++		.mask = BIT(0),						\
++		.num_adr = ARRAY_SIZE(_adr_arr),			\
++		.adr_d = _adr_arr,					\
++	},								\
++	{}								\
++}
++
++NVL_SN622X_SINGLE_ADR(nvl_sn6220_184c_adr, 0x0000300496184c01ull);
++NVL_SN622X_SINGLE_ADR(nvl_sn6220_6220_adr, 0x0000300496622001ull);
++NVL_SN622X_SINGLE_ADR(nvl_sn6224_1850_adr, 0x0000300496185001ull);
++NVL_SN622X_SINGLE_ADR(nvl_sn6224_6224_adr, 0x0000300496622401ull);
++
++NVL_SN622X_LINK(nvl_link_sn6220_184c, nvl_sn6220_184c_adr);
++NVL_SN622X_LINK(nvl_link_sn6220_6220, nvl_sn6220_6220_adr);
++NVL_SN622X_LINK(nvl_link_sn6224_1850, nvl_sn6224_1850_adr);
++NVL_SN622X_LINK(nvl_link_sn6224_6224, nvl_sn6224_6224_adr);
++
+ /* this table is used when there is no I2S codec present */
+ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
+ 	/* mockup tests need to be first */
+@@ -87,6 +138,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
+ 		.drv_name = "sof_sdw",
+ 		.sof_tplg_filename = "sof-nvl-rt715-rt711-rt1308-mono.tplg",
  	},
-+	/*
-+	 * Senary SN622x: speaker amp + DMIC only (no UAJ jack).
-+	 * SN6220 and SN6224 share topology; only SoundWire part_id differs.
-+	 *
-+	 * Silicone/ACPI may report either encoding (both observed in the field):
-+	 *   SN624x-style part digits: SN6220 -> 0x6220, SN6224 -> 0x6224
-+	 *     (same rule as SN6244 part_id 0x6244 in the table above).
-+	 *   Decimal-as-value: SN6220 -> 0x184c (6220), SN6224 -> 0x1850 (6224).
-+	 * One row per (vendor_id, part_id) pair — asoc_sdw_find_codec_info_part()
-+	 * matches exactly. Do not use 0x1864 (6244 decimal, SN624x).
-+	 */
-+	/* SN6220, part_id 0x184c */
 +	{
-+		.vendor_id = 0x0496,
-+		.part_id = 0x184c,
-+		.name_prefix = "sn622x",
-+		.ignore_internal_dmic = true,
-+		.dais = {
-+			{
-+				.direction = {true, false},
-+				.dai_name = "sn622x-sdca-aif",
-+				.component_name = "sn622x",
-+				.dai_type = SOC_SDW_DAI_TYPE_AMP,
-+				.dailink = {SOC_SDW_AMP_OUT_DAI_ID, SOC_SDW_UNUSED_DAI_ID},
-+				.init = asoc_sdw_senary_amp_init,
-+				.exit = asoc_sdw_senary_amp_exit,
-+				.rtd_init = asoc_sdw_senary_sdca_spk_rtd_init,
-+				.controls = generic_spk_controls,
-+				.num_controls = ARRAY_SIZE(generic_spk_controls),
-+				.widgets = generic_spk_widgets,
-+				.num_widgets = ARRAY_SIZE(generic_spk_widgets),
-+				.quirk = SOC_SDW_CODEC_SPKR,
-+				.quirk_exclude = true,
-+			},
-+			{
-+				.direction = {false, true},
-+				.dai_name = "sn622x-sdca-aif2",
-+				.dai_type = SOC_SDW_DAI_TYPE_MIC,
-+				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
-+				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
-+				.quirk = SOC_SDW_CODEC_MIC,
-+				.quirk_exclude = true,
-+			},
-+		},
-+		.dai_num = 2,
++		.link_mask = BIT(0),
++		.links = nvl_link_sn6220_184c,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-nvl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
 +	},
-+	/* SN6220, part_id 0x6220 */
 +	{
-+		.vendor_id = 0x0496,
-+		.part_id = 0x6220,
-+		.name_prefix = "sn622x",
-+		.ignore_internal_dmic = true,
-+		.dais = {
-+			{
-+				.direction = {true, false},
-+				.dai_name = "sn622x-sdca-aif",
-+				.component_name = "sn622x",
-+				.dai_type = SOC_SDW_DAI_TYPE_AMP,
-+				.dailink = {SOC_SDW_AMP_OUT_DAI_ID, SOC_SDW_UNUSED_DAI_ID},
-+				.init = asoc_sdw_senary_amp_init,
-+				.exit = asoc_sdw_senary_amp_exit,
-+				.rtd_init = asoc_sdw_senary_sdca_spk_rtd_init,
-+				.controls = generic_spk_controls,
-+				.num_controls = ARRAY_SIZE(generic_spk_controls),
-+				.widgets = generic_spk_widgets,
-+				.num_widgets = ARRAY_SIZE(generic_spk_widgets),
-+				.quirk = SOC_SDW_CODEC_SPKR,
-+				.quirk_exclude = true,
-+			},
-+			{
-+				.direction = {false, true},
-+				.dai_name = "sn622x-sdca-aif2",
-+				.dai_type = SOC_SDW_DAI_TYPE_MIC,
-+				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
-+				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
-+				.quirk = SOC_SDW_CODEC_MIC,
-+				.quirk_exclude = true,
-+			},
-+		},
-+		.dai_num = 2,
++		.link_mask = BIT(0),
++		.links = nvl_link_sn6220_6220,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-nvl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
 +	},
-+	/* SN6224, part_id 0x1850 */
 +	{
-+		.vendor_id = 0x0496,
-+		.part_id = 0x1850,
-+		.name_prefix = "sn622x",
-+		.ignore_internal_dmic = true,
-+		.dais = {
-+			{
-+				.direction = {true, false},
-+				.dai_name = "sn622x-sdca-aif",
-+				.component_name = "sn622x",
-+				.dai_type = SOC_SDW_DAI_TYPE_AMP,
-+				.dailink = {SOC_SDW_AMP_OUT_DAI_ID, SOC_SDW_UNUSED_DAI_ID},
-+				.init = asoc_sdw_senary_amp_init,
-+				.exit = asoc_sdw_senary_amp_exit,
-+				.rtd_init = asoc_sdw_senary_sdca_spk_rtd_init,
-+				.controls = generic_spk_controls,
-+				.num_controls = ARRAY_SIZE(generic_spk_controls),
-+				.widgets = generic_spk_widgets,
-+				.num_widgets = ARRAY_SIZE(generic_spk_widgets),
-+				.quirk = SOC_SDW_CODEC_SPKR,
-+				.quirk_exclude = true,
-+			},
-+			{
-+				.direction = {false, true},
-+				.dai_name = "sn622x-sdca-aif2",
-+				.dai_type = SOC_SDW_DAI_TYPE_MIC,
-+				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
-+				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
-+				.quirk = SOC_SDW_CODEC_MIC,
-+				.quirk_exclude = true,
-+			},
-+		},
-+		.dai_num = 2,
++		.link_mask = BIT(0),
++		.links = nvl_link_sn6224_1850,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-nvl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
 +	},
-+	/* SN6224, part_id 0x6224 */
 +	{
-+		.vendor_id = 0x0496,
-+		.part_id = 0x6224,
-+		.name_prefix = "sn622x",
-+		.ignore_internal_dmic = true,
-+		.dais = {
-+			{
-+				.direction = {true, false},
-+				.dai_name = "sn622x-sdca-aif",
-+				.component_name = "sn622x",
-+				.dai_type = SOC_SDW_DAI_TYPE_AMP,
-+				.dailink = {SOC_SDW_AMP_OUT_DAI_ID, SOC_SDW_UNUSED_DAI_ID},
-+				.init = asoc_sdw_senary_amp_init,
-+				.exit = asoc_sdw_senary_amp_exit,
-+				.rtd_init = asoc_sdw_senary_sdca_spk_rtd_init,
-+				.controls = generic_spk_controls,
-+				.num_controls = ARRAY_SIZE(generic_spk_controls),
-+				.widgets = generic_spk_widgets,
-+				.num_widgets = ARRAY_SIZE(generic_spk_widgets),
-+				.quirk = SOC_SDW_CODEC_SPKR,
-+				.quirk_exclude = true,
-+			},
-+			{
-+				.direction = {false, true},
-+				.dai_name = "sn622x-sdca-aif2",
-+				.dai_type = SOC_SDW_DAI_TYPE_MIC,
-+				.dailink = {SOC_SDW_UNUSED_DAI_ID, SOC_SDW_DMIC_DAI_ID},
-+				.rtd_init = asoc_sdw_senary_dmic_rtd_init,
-+				.widgets = senary_dmic_widgets,
-+				.num_widgets = ARRAY_SIZE(senary_dmic_widgets),
-+				.controls = senary_dmic_controls,
-+				.num_controls = ARRAY_SIZE(senary_dmic_controls),
-+				.quirk = SOC_SDW_CODEC_MIC,
-+				.quirk_exclude = true,
-+			},
-+		},
-+		.dai_num = 2,
++		.link_mask = BIT(0),
++		.links = nvl_link_sn6224_6224,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-nvl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
 +	},
+ 	{},
  };
- EXPORT_SYMBOL_NS(codec_info_list, "SND_SOC_SDW_UTILS");
+ EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_sdw_machines);
+diff --git a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
+index 467709def..5276e46ac 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
+@@ -503,6 +503,98 @@ SN624X_PTL_LINK(ptl_link_sn6244, sn6244_single_adr);
+ SN624X_PTL_LINK(ptl_link_sn6245, sn6245_single_adr);
+ SN624X_PTL_LINK(ptl_link_sn6247, sn6247_single_adr);
  
++/* Senary SN622x: speaker + DMIC. Headphone mux is external. */
++static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
++
++/* SN6220, part_id 0x184c, link 3 */
++static const struct snd_soc_acpi_adr_device sn622x_l3_184c_adr[] = {
++	{
++		.adr = 0x0003300496184c01ull,
++		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
++		.endpoints = sn622x_endpoints,
++		.name_prefix = "sn622x",
++	},
++};
++
++static const struct snd_soc_acpi_link_adr link_sn622x_l3_184c[] = {
++	{
++		.mask = BIT(3),
++		.num_adr = ARRAY_SIZE(sn622x_l3_184c_adr),
++		.adr_d = sn622x_l3_184c_adr,
++	},
++	{}
++};
++
++/* SN6220, part_id 0x6220 (SN624x-style), link 3 */
++static const struct snd_soc_acpi_adr_device sn622x_l3_6220_adr[] = {
++	{
++		.adr = 0x0003300496622001ull,
++		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
++		.endpoints = sn622x_endpoints,
++		.name_prefix = "sn622x",
++	},
++};
++
++static const struct snd_soc_acpi_link_adr link_sn622x_l3_6220[] = {
++	{
++		.mask = BIT(3),
++		.num_adr = ARRAY_SIZE(sn622x_l3_6220_adr),
++		.adr_d = sn622x_l3_6220_adr,
++	},
++	{}
++};
++
++/* SN6224, part_id 0x1850, link 2 */
++static const struct snd_soc_acpi_adr_device sn622x_l2_1850_adr[] = {
++	{
++		.adr = 0x0002300496185001ull,
++		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
++		.endpoints = sn622x_endpoints,
++		.name_prefix = "sn622x",
++	},
++};
++
++static const struct snd_soc_acpi_link_adr link_sn622x_l2_1850[] = {
++	{
++		.mask = BIT(2),
++		.num_adr = ARRAY_SIZE(sn622x_l2_1850_adr),
++		.adr_d = sn622x_l2_1850_adr,
++	},
++	{}
++};
++
++/* SN6224, part_id 0x6224, link 3 */
++static const struct snd_soc_acpi_adr_device sn622x_l3_6224_adr[] = {
++	{
++		.adr = 0x0003300496622401ull,
++		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
++		.endpoints = sn622x_endpoints,
++		.name_prefix = "sn622x",
++	},
++};
++
++static const struct snd_soc_acpi_link_adr link_sn622x_l3_6224[] = {
++	{
++		.mask = BIT(3),
++		.num_adr = ARRAY_SIZE(sn622x_l3_6224_adr),
++		.adr_d = sn622x_l3_6224_adr,
++	},
++	{}
++};
++
+ struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
+ /* Order Priority: mockup > most links > most bit link-mask > alphabetical */
+ 	{
+@@ -597,6 +689,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
+ 		.sof_tplg_filename = "sof-ptl-rt712-l3-rt1320-l3.tplg",
+ 	},
+ 
++	{
++		.link_mask = BIT(2),
++		.links = link_sn622x_l2_1850,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-ptl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
++	{
++		.link_mask = BIT(3),
++		.links = link_sn622x_l3_184c,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-ptl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
++	{
++		.link_mask = BIT(3),
++		.links = link_sn622x_l3_6220,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-ptl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
++	{
++		.link_mask = BIT(3),
++		.links = link_sn622x_l3_6224,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-ptl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
+ 	{
+ 		.link_mask = BIT(3),
+ 		.links = ptl_link_sn6242,
 -- 
 2.43.0
 
