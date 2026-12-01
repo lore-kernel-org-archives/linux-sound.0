@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796153064;
-	b=qOjkT+DRClQ9hXRFMhxJ5DhHQIQhiDGdMFjzpqazNg5mVj5/3rNqirWR99Kzluu3yleZ
-	 9S70UytfyhKkW4OF4JCcTnNzFleqhSoq69QoHZXwxL5/zU79OZpu6/pQDS+lwG10mx2oZ
-	 TTki94N5nfTMyuIXi+jgGICRjw/AbHZZmjGZg5rBWshQDdR+W3SPx/UQpb8o4c3gIv5m9
-	 /+XeShCY63fWKlJg29//1p8VHbolwZ+hPZ8GlWX4jWyOJw98dVRvoWgoHZ8+x3eKG35ar
-	 mHcasqcyqaPtzifc/mWbKwR0SNdjHpN0YjJfBk/cG1hPb4+gytJYZ14LX45WQ0dRYFg==
+	b=YLT/j+8luKDDt8qVtVcvFw6BiNfIYLiAMZmtdQFtiDSPv7JZleF1HNUUcgMfUKi0orBp
+	 bClze5pc/m+ZisIiAWjzwD4OcKGD0SkFV1Ks3HJcbFVSy1pV2aJTtCQ0Wkn/FhRCUyXfy
+	 9eGSGDqpRLEuz3NtGIvRRcOocZYD1maDXJvyb9CCHYjGuYGgdWzmKNjz9SO05Jmxhr31E
+	 /bnwR7Qy9brGutC4nyPJ+rTh6t0Tf3pyT1+QUGLj4U4cErewGqp//fbhjPhS+XWAz7n5t
+	 ChKCsa+NkDWGXijzRJIXG9Ui3+Ytyt9ZA/SCEwb1XPaaNMs2jND/CB1Banj/2kdotRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796153064;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kge1oqrGBeu9wfhyFeLNGwaIFEX1606flPMw+gFTefc=;
-	b=s7dS0tMayrSWqNBs+i/lKLHoBvO5DenVWbE2U3dT3OjY2jxGugxtfZhainOjy0tIeZXb
-	 M1KGxe+eHF7t4szHvOmhiO10eWlMXnUdgodTTNCzpuNHXAIYHgW+C8QYS35p1Cr5GFlRO
-	 ZbZGsA4BbwMG6NM1g0tdsQjcCzuo/VQs7tPtKZHc0cH6q4ZvzeGnMXY7DNvhASPXl+aIj
-	 jjg2i3XWhkUe7UDiU4h5gEWOA5aJJAjQFaF5YbP16O9jq6EHNLGMXfs35kdY3NOFIIXSa
-	 54tNjebOxAWi8lEBSU3kqMTqqVTks4te/2xOaz4roAPJvUDjZ/K60OTSB9tCPb0J/KQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=3QsAnATkn1Dt+vNCXvl5lnwkifT2Adz5OSdhzNsXNEk=;
+	b=TuWyJGLPkLtuKKi2KSnInfoQAEWXu5i+Yb97gAyaanmxXQ/SnrOQ7CCSPh6c1WL8KxhD
+	 kdyZPzw74UPezt4w/KaYFmciDQND2lQucbm3PSi+dl+Yy7h3jedbYNF4DamXrF2TsbYvs
+	 diT9NXIcbf4SHWwFYsHFDfmJL8ETaUw2fKFRaReoseihPK6achLHJM6Vs8Mn4y5BqA1SS
+	 /YBJuuE9OFyHJMpBuGMx8cnCUSE0SNhlmjYENUEND4IxltYmSUyGnld2tSpnmma3uGeuf
+	 cVGitPK9dq0Ux2WrMulrqbCfMPlV4M4GWU8WlyHlb2vRtgCre1rdJAqnvJ7I++Num6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnRUrk6s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfO0yLyM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1FE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AC5606A327
 	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnRUrk6s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfO0yLyM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153063;
-	b=NksSmz4AJ0bXEj8Ecz06r7rKeI5LANGWkyNQK57JqLCbpcgyPPSBsvJWF13/s3VjiBUR
-	 h9BeVO9UUQWK6Sge5dudhb+wjvHgZYRmeEJykmpqlK8Guj6MHVdtiO5pM7aUG9rxotBSt
-	 UNXV6hH75TNSqOa7v1hzdr2yBYVC7KjsxiCBBh6LJJ/mUALJB9haqv41LFNBb0Uh29j7D
-	 x7BPIX0yqUHQqLgw87lSxwv9yT0xICroPKo6jj15c7D5Z/Pg/9Q6JcUO0IpJukKKVSyYq
-	 PESuGN/F6fR5r2LrE6oPwp+V9a+S9QCqxunrvkRrmNf4M0gg7tsqIBQORBKmBiU1/sw==
+	t=1796153064;
+	b=EsFg9tAd2dl8OUhHWvjhoPqUdk1wEkHvQ9ic1t7uv4/btZvR42Jbk7r7Y972LehxMb0h
+	 uxy1IDs4qs7KJYP4kFKUn/YkrBalmGep5dnr/JDE7RSqyV+y5LIvhjB38iWNkJ9BAhfS8
+	 8PQdIJnZ2zagcL7kz5Rq+q9icU1EQEuy9k5XGJ1E2mqExTUjifIAYWIfIKzFva1ngBe9m
+	 HXFmm1Xxeh2WWTZM+QtITYcsfcId2glvtO337IC+vE+1mCPl/7F49tR0CO6IIccjW5W2c
+	 /3J+tCPbKa+4IpJsq9ZJ9L+MYks6XVNq7wUhFzYOeFRcbJIloBMSpvn10ssB0xD7V3Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153063;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kge1oqrGBeu9wfhyFeLNGwaIFEX1606flPMw+gFTefc=;
-	b=VivZKOf/QqL5vcViukOEUZpGwfAWluCJ2pcOeiYDnmMizfXKVKtAuwDU+omTUakSvwIn
-	 Xon9hAnPYcrgPxV+PDmJG1x/oJbd7ERRNkEfr6A+NFCeiBrEgV6+zhw6vVwDbQ9B7gtNW
-	 mj3yqg86GzYK34vyio8Wj9n77xZa+lQD2iu2jwBhvEU6AiTSdo9PjvlT2K0OYOjQtM/vT
-	 CvxWt/2RuP4UmtFfqcOh2YZ9VjV5YVHbFIbOA/XnhLp6RzYbvKbY1AvdUQZxeAVP5uxdy
-	 PD+9tFFvu5jplcdF4Ax+is8plMzOytZ7vgqjudkwHLeg4w2OgiCJeBoH42JLakz63PA==
+	c=relaxed/relaxed; t=1796153064;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=3QsAnATkn1Dt+vNCXvl5lnwkifT2Adz5OSdhzNsXNEk=;
+	b=lx6kJlNmEl92jKd/5URa9FBnMoXzY8TixJl0IarE8qJOAzX8G7whlJjqvtvSvI1r5d98
+	 /uiHZHNvLTrlHpQNf8CwRUiScqNsvSh0b/hwuLV+/LZv3uRqNPw8+kQzGs/+TlroJloEp
+	 x0YAZOjhmejd0OuwdpbC7ry6O4/u9QW7s0L2MWa9veefK2R4IhELeK+lASBAzfYs3EYyL
+	 n1DHAsmgsVl8jdYgewwp+ugPO1kALJ1H190CxjRKfsF831nvGAN/DWrl0b0JOOudhFMZh
+	 7g66OTesdrHi35xUELs9H0Us+DoosZKpeyyJh3c27VDzZkuzXS4Sk0Pd6X3rko1nhfQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 98F2B1F00927;
+	by smtp.kernel.org (Postfix) with ESMTPS id 594B81F0092A;
 	Tue,  1 Dec 2026 19:24:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153063;
-	bh=kge1oqrGBeu9wfhyFeLNGwaIFEX1606flPMw+gFTefc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gnRUrk6sATQ3EKuteyuGJsvx62AZ6jisR0KQFhX+0YmnBvXfqlHw0s8OSGzGO1e3/
-	 DzSQCeVVCJiMhwMQcHuHb7m0ZxN7MpyyVUMazeQTUQtYKupbTWVeboA6BStG2C+cK/
-	 MZvE/9U0MoMia0JxpndIHAf4ujEZNF/ocf810e6UFEdksCe8axBE/HxuwosyR+SWZl
-	 VErVEbhzpb3Rzdt0QlxA5K0WNjZAHGy1bYg2T1QGxjJcBbABXpSQ97gCdM3vivTO/Y
-	 /KeSgvrN1E7QFV9VyN67I9gnSydap7RlXxyi6OXLwnovEX7e7eCB/rsaU8pDYOLAVO
-	 U+c4jCagdE0eA==
+	s=k20260515; t=1796153064;
+	bh=3QsAnATkn1Dt+vNCXvl5lnwkifT2Adz5OSdhzNsXNEk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LfO0yLyMh0QPBogZiQXDo47o/5HVvIX/gYMP7C5NMzSd87idxLW+I5WKdEbMZIOXe
+	 RYkA6eXn1oybW14b+vmVzb4RKSB8ZUHx2q8Cp73jRjzfmrMVRXIMncmtW0O9YLW3+p
+	 u+Uaz8P86OG+OB6oot8xfu5rNCf1JacJoMMnXkkcQ89cuAb7jLl2qWwmKnqpKAAEYY
+	 R5gorWdiXIgxLbDD1fjYbzBLsk7Uf/C6Td91f8WKIrwQKEGDcQnnMCuHEk2aqqDdr/
+	 60zpdi37dTzw6jxcPmNskoLogOmS3kZhEQh6hWeWSqKbpZCz2zHjtv2ap4YouoPc0g
+	 mJGf+0Teuer9Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 288804EFE2;
-	Tue,  1 Dec 2026 19:24:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D69274EFBE;
+	Tue,  1 Dec 2026 19:24:11 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:24:07 +0400
-Subject: [PATCH 2/2] ASoC: tas2552: Disable supplies on component remove
+Subject: [PATCH 0/2] ASoC: tas2552: Fix runtime PM and supply refcounting
+Date: Tue, 01 Dec 2026 23:24:05 +0400
+Message-Id: <20261201-tas2552-rpm-v1-0-2bac34f9f68f@mbzuai.ac.ae>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-tas2552-rpm-v1-2-2bac34f9f68f@mbzuai.ac.ae>
-References: <20261201-tas2552-rpm-v1-0-2bac34f9f68f@mbzuai.ac.ae>
-In-Reply-To: <20261201-tas2552-rpm-v1-0-2bac34f9f68f@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqFMAxA0a1Ixhaa+AHdijhQGzWCHxrfQxD3b
+ tXhGdx7grIXViijEzz/RWVdAjCOoBubZWAjLhjIUo5k0eyNUpaR8dtsUoeFa61NCFMIxea5l+O
+ 9VfVn/bUTd/uzgOu6AbpC6fdvAAAA
+X-Change-ID: 20261201-tas2552-rpm-4d19db003214
 To: Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
@@ -94,52 +97,50 @@ To: Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>,
 Cc: linux-sound@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153050; l=1122;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153050; l=1313;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=YirT/h3jkOKd8eHBNGWFSukKyBMMrEa3+Uq2MTASzQI=;
- b=SFsQt2AflKH+M3GG6ftAj+Bkf9cdp/uO+FQRVhs3bHbwkkI4eMvuQMVmbDIw3STs0mFWV4ZNu
- pj6SEA0M9ZyD8bk4s/ZOChFX6yV5dezpRXS6RvijkP0URZMLZfooEf/
+ bh=WS9jjyTP2yYxo2rNPYoxVcuOCw2DdIeC4I3MxHN6d+Y=;
+ b=Wrc6de/gU9wV10IiIrKYpyvcfgGFdUa3ISRIC6gMA/3bQ9yqvFztJxCu8df43+9yOME9oqdW7
+ H7fSXn2NChoDcI0xP8/drVemXilOhvlFxb/QAbwaPYC76ihFsv2G1QC
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Two refcounting fixes for tas2552. Patch 1 removes an unmatched runtime
+PM put from the I2C probe, which warns about a usage count underflow on
+every boot, and disables runtime PM when the probe fails. Patch 2
+disables the supplies when the component is removed.
 
-tas2552_component_probe() enables the supplies, but
-tas2552_component_remove() never disables them. Each card unbind and
-rebind raises the regulator enable count by one, the supplies stay on
-after the card is gone, and unbinding the codec then hits the
-WARN_ON() in _regulator_put().
+I found this with spec2patch. I model-checked the probe and remove paths
+of the driver with CBMC against formal specifications of the kernel APIs
+it calls. The specifications are checked against the kernel source, and
+some of them are proved in Rocq against a transcription of the kernel
+code. I also checked lock usage separately. With the help of an AI
+coding assistant (Claude); I reviewed the analysis and the fix.
+Compile-tested only, not tested on hardware.
 
-Disable the supplies in tas2552_component_remove(), as the error path
-of tas2552_component_probe() already does.
+I noticed the problem fixed in patch 2 while reviewing patch 1.
 
-Fixes: 5df7f71d5cdf ("ASoC: tas2552: Support TI TAS2552 Amplifier")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+To: Shenghao Ding <shenghao-ding@ti.com>
+
+To: Kevin Lu <kevin-lu@ti.com>
+
 ---
- sound/soc/codecs/tas2552.c | 3 +++
- 1 file changed, 3 insertions(+)
+Arina Kharlamova (2):
+      ASoC: tas2552: Fix runtime PM usage count underflow in probe
+      ASoC: tas2552: Disable supplies on component remove
 
-diff --git a/sound/soc/codecs/tas2552.c b/sound/soc/codecs/tas2552.c
-index 0f0c6f1afde7..88b40154530e 100644
---- a/sound/soc/codecs/tas2552.c
-+++ b/sound/soc/codecs/tas2552.c
-@@ -644,6 +644,9 @@ static void tas2552_component_remove(struct snd_soc_component *component)
- 	pm_runtime_put(component->dev);
- 
- 	gpiod_set_value_cansleep(tas2552->enable_gpio, 0);
-+
-+	regulator_bulk_disable(ARRAY_SIZE(tas2552->supplies),
-+			       tas2552->supplies);
- };
- 
- #ifdef CONFIG_PM
+ sound/soc/codecs/tas2552.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+---
+base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
+change-id: 20261201-tas2552-rpm-4d19db003214
 
--- 
-Git-157)
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
 
