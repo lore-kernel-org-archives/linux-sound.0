@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796092635;
-	b=dUmfy+K8NGs4UOk30BDEiPlbOk8fggABsT84X8b1Pqkb7ev0BASEHDUEvb9C/+yoruJm
-	 ryx2om+3j2mriVCEfgPwCbNPaiQZmrrejGMdh5zxLhxApaj3UqEu9IW+xd0sXF8CEb1E9
-	 ygzHonCqtMGCwXaQ7YPtduT3ZsNkowDJVxJ91e4D9iIDGecXmfQQo8+KdqhPABr421+8N
-	 8he5k2TIvC1p/Jh3/IM4XaDMEKRgo0/+obQgk6X5cVeAc8JBcvphqmL5lNYm4dXLpwndc
-	 WWG1ezvj5PDYrMmc0IV6bdkMNfCnw0w612Srjv2h8iX9rN6xtemFpQhGcnW7bvxUzyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=bpEMctP7rdBHaIq0YcHmvFnQw//egPtQ43vSsghgOSKpF3+VQRqyd9fvuU6JaEHIydgP
+	 OK7x6VFbNg4GrFT3V+xvBs79hf2I3zieGOsj9jxF+b1a9RItf9SwLU4JWAYvClljK1T42
+	 V7dXfPjTknpSa1JKV1blWhxxA+b3gZeP9kxbBFYApwHfAUY6WlOWZV0SizVLhmmx0L4f8
+	 ckiUPQsC0W0LzWW793vcA+gSZxwi819NnSp/mBGWzDKU4O2I7y4rndiwNlOo7obAwBAeg
+	 8r7GjWcWbU/pidmd3jiyKN4+qJlMC5qXczMHS3fZnsxDdFuzMjvYfvKP1OE8P6cQCpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796092635;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Content-Type:Date:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tsMfwiusNUSOxnFOSme/CfPRZyHGYWnCOS5ZLEBtwKQ=;
-	b=0S89eUCwjIPkdYagVoHxGfKMyPbG/01YGTdBKkmEx5Co7elYlX6TEYPPhKibSlIVBnsU
-	 QD1ZA+k9adEFvnEtPM2qZEj/kEXf3Odt7Z+XTeTqUzaoga6BCVWage1AAOgRNhbNC+W6w
-	 hDcC+7+tYB2jgC0RUL4XDkpPwnKXZNQcVnoUOgwx98WX5gY9T3//rgfYPmHaIZzrW0Yut
-	 EQCC38OMwKXrQIcIBT91Ae/O4qYhqangk2op8vbqOqB8RN7XKtA1cQrc/mmWXNukjOwLW
-	 w37jX7tGuNV8yewRyh9vlF2SHU2SIqziG/le30MDtkm5uTy9AZKiSAamXGUMGvqqj4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ofBhRoMw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.52
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010052.outbound.protection.outlook.com [52.101.229.52])
+	h=DMARC-Filter:Received:From:To:Cc:References:In-Reply-To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:Thread-Index:Content-Language:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VWOzXAssjP1f3EG8SsubR9YO5d8QT8tfyc7s+XwVEMk=;
+	b=0ZCLD0SmoGtMvES4Pno4IIOqAv6dAvguKaa5rBUi41cGJ+82mFpC1LVt+4YCgG0ebvSU
+	 qDS5CbqTce5F33+qclBJUb8p0BqG3qhqj3SMsn1jgrqvXEGHKLlqVFdthshVHMnI4gZKK
+	 HUiFeCXLcZC/S9v7GO8bz/6yJoR+WkVn4IBZMcupcf3OsqZOpfyU7ReW+ZOA1hUMj4er1
+	 Wi3wvy7Sr7jHKlOFTEbZ49ZCEnwBmW0nLILeaOA2CNavjnjFmZTKhP2KNJ/3RvMm4ehp9
+	 ogsjNToAtHZaD47XgUgOJ9X81Yx8/Ykcls2qrCHvFE/uSz0IG32k/asEuSC0A+4EfGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=senarytech.com;
+	spf=pass smtp.mailfrom=senarytech.com;
+	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=fuZyQxqv;
+	arc=none smtp.remote-ip=103.209.128.137
+Received: from mail-m128137.netease.com (mail-m128137.netease.com [103.209.128.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C76606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 02:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C76606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EDE606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 02:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5EDE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=senarytech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=senarytech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ofBhRoMw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h3vI3e+tUnYUQV096yDWcvwQFu42dSaAFU00XwagO9wnMYcv8ij7h5QB8WdrfVJx/qES546gFUc0PNBwYI2Y18GO2V2Ms1botF56SlBTPAMpnoBTqb+b3+LkbUINT1TE9LVgrD79dXbL/14MsvbTtMaF+Z3Pml28VT+69vyvIMtQOSDG/6v6+tEkKuafPgAskp6bY8rWGGw+3yAgHBkAk796bFGJ8WeXmIsiW+nnto12tStxBZsUfRYLn/46Hig3pILKX3zb0+bGcrSbCGvBjc5lY7XTr5eexptzP+He03ZmlB2V0gPCXs/D7MKilkrsZAissdVTX/tSuiNCXhf/0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tsMfwiusNUSOxnFOSme/CfPRZyHGYWnCOS5ZLEBtwKQ=;
- b=YSetRDg9ezQuupvf4t1QoR6KwavWTT6CvIUhtsio6Id0bSNU+cAcZCUjF+bESHmGM3yKunAtqYo8A9JpfUM9jZP35k+b3O3h155ar065G2ko4cpaXqgxw4leKonmYmo5r0YKuZEwtav0b77boHv1b3oY1w1eNo2XVEG4/PBoYntUgvykjA3mDmr9KMi8gElhzuPsNlTIlPqK/HtXWDtJsFQMr3zYRlq2ma71VdnMFGVqXwzNbFDBX+OFO+JgSpT9oGX6qo1TMOf8OAGKNA5hKuEZRN78UqLVb1yFlnt1wL8W58hYuMm0t3nd7/bd0CqAvvn5dGQO/HMjCuGewJpn4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tsMfwiusNUSOxnFOSme/CfPRZyHGYWnCOS5ZLEBtwKQ=;
- b=ofBhRoMwchoaRqyPdUKM6v0yXyv9UZKI9r3KaNrZ9rCHUOl1o4775+NV22bE3oOGmWyTJ67OzsNXvGuM+FnyAVYm0dRKIDb4qBade5Xl1an8THl65oDDqEWbhbokjJNlI2oiNTYhO/DcZXdk5WWfwgbv7uxVPDOjytfMCTTwtDQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
- (2603:1096:604:4ba::14) by TY4PR01MB13904.jpnprd01.prod.outlook.com
- (2603:1096:405:1fb::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 02:37:10 +0000
-Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
- ([fe80::6a3b:d29c:c743:5180]) by OSOPR01MB749128.jpnprd01.prod.outlook.com
- ([fe80::6a3b:d29c:c743:5180%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 02:37:10 +0000
-Message-ID: <878q29pvzd.wl-kuninori.morimoto.gx@renesas.com>
-From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org,	Alvin =?ISO-8859-2?Q?=A9ipraga?=
- <alvin.sipraga@analog.com>
-Subject: Re: [PATCH v2 00/11] ASoC: rename DAI/Component list name
-In-Reply-To: <87qzg1pwbc.wl-kuninori.morimoto.gx@renesas.com>
-References: <87qzg1pwbc.wl-kuninori.morimoto.gx@renesas.com>
-User-Agent: Wanderlust/2.15.9 Emacs/30.2 Mule/6.0
-Content-Type: text/plain; charset=US-ASCII
-Date: Tue, 1 Dec 2026 02:37:10 +0000
-X-ClientProxiedBy: OSTP286CA0071.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:226::20) To OSOPR01MB749128.jpnprd01.prod.outlook.com
- (2603:1096:604:4ba::14)
+	dkim=pass (1024-bit key, unprotected) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=fuZyQxqv
+Received: from Wangqianghua (unknown [27.38.136.176])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56995a5c7;
+	Tue, 1 Dec 2026 10:37:01 +0800 (GMT+08:00)
+From: <qianghua.wang@senarytech.com>
+To: "'Pierre-Louis Bossart'" <pierre-louis.bossart@linux.dev>,
+	"'Mark Brown'" <broonie@kernel.org>
+Cc: <linux-sound@vger.kernel.org>,
+	<alsa-devel@alsa-project.org>,
+	"'Liam Girdwood'" <lgirdwood@gmail.com>,
+	"'Jaroslav Kysela'" <perex@perex.cz>,
+	"'Takashi Iwai'" <tiwai@suse.com>,
+	"'Cezary Rojewski'" <cezary.rojewski@intel.com>,
+	"'Peter Ujfalusi'" <peter.ujfalusi@linux.intel.com>,
+	"'Bard Liao'" <yung-chuan.liao@linux.intel.com>,
+	"'Kai Vehmanen'" <kai.vehmanen@linux.intel.com>,
+	"'bo liu'" <bo.liu@senarytech.com>
+References: <20261130081210.40316-1-qianghua.wang@senarytech.com> <20261130081210.40316-2-qianghua.wang@senarytech.com> <4cac57d6-fd19-4b7a-bc56-1f67bcd70cce@linux.dev>
+In-Reply-To: <4cac57d6-fd19-4b7a-bc56-1f67bcd70cce@linux.dev>
+Subject: reply: [PATCH 1/1] ASoC: codecs: add SN622x SDCA SoundWire codec support
+Date: Tue, 1 Dec 2026 10:37:03 +0800
+Message-ID: <00d501dd813c$da388160$8ea98420$@senarytech.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,73 +64,1067 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB749128:EE_|TY4PR01MB13904:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07c0369c-9463-45d3-ca1b-08df4f540001
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|52116014|376014|38350700014|56012099006|261028144727099003|261026140227099003|261022105027099003|10067099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	IX5CXJPoguB9LCeJozy7L1dwUHw0rRFtIfKmz+/6pOda8SRWdR9etsl8zfJT/6Asthg0Hrp23XH+7cWNDTtye/bbOHjihdV5RvZwi9mQSWYLnv45sWAIpjtgBM4VmmNe+LZxwBucvLNLiELodpBGfMUulYiVuzH2RloLRVCdGSoXRtcq+aV/shz/x93iQz3v0VEAZ7h+JvlGV924+32JhfoR2quFTc2B4LolK6L0m9zTzjZsQvv8hZy+wWE45QRFzMyefmKnfjTfrUQSnA4x4/TMFZBDe/v7bAoamZ2EkSBfQYoWcLXz5KUzVKylLGr5Ly+raOhxUU6r+O70GkHoh65bvc5NpkA2fj6gpunUSst8sOujE5vdJpw15YzfJdK+bFB1teT7EfJ0oH4IhY2RO5WyWLgHvTYfWlWttaLZE6X43Rej1g18+gAi3MWaATD9wypzn1L16Irn540bRJnJMPApIhAY37oBpNZ82nJoIUOYosIBHyQZ3eSRZ0fYw4zLCeH5dSa8rAf8LAC0blYy/HNBaU9cY3TaxZnsxZhLrk6ElaATroFg6tNT2m+kf4axYsow3FewQaVRIT93EQ9l5rsXeUHEszlUE9KUzxOxaqhpWr2bsY3V6rLlgCgOaEyl8FYABwyM3hmrJBvNUTVWHoS7yocmfquh3wfc7T+i3PPOxEL/YMxvG0h++CjJrfew4qdZW4OKhAzU07E5tz6I/fIZr6pZu8RKBACAKA1MgWM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(38350700014)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?cmMSpI/NXoezpAB9YXJe4ixrLUJi3QCmzoFfaizq8RwBDdpFA8EVg/lHcNGn?=
- =?us-ascii?Q?lFnKXsjsU7uuBz67g4bm6hQKN1DeLzxNGGtLA8lV1xHH6/kKkLmXzuoi+fZh?=
- =?us-ascii?Q?q94k0POhJJNbYNGsbVjiTZ1jLaW539KJguYcOWqcUWdEz/4/lhkmqr/jJdRQ?=
- =?us-ascii?Q?qmUZ50R3hrbdTTCyCmATFDYTwo8GcZVn354Lp9sWSJkZmvschiHdA4uBRV7e?=
- =?us-ascii?Q?y+3cvS2qdkZO1rDIVs6L3KumigpY4Y4CGCcwJP+xVHNlQV0Jrv5aOw748wGV?=
- =?us-ascii?Q?8DpDmDF7fo2DWWmc7ih7kefsjaAXB/E8ZQ7ECwee1Atlc4u5bY4HISp4HbPU?=
- =?us-ascii?Q?5XQq4JJ9e4jLBoWUNavWJWVYlJCMg6PbQugCSK5mCoWIkRJtMG1tojyxq6fa?=
- =?us-ascii?Q?LekVJe6lS6qGtyKbd+QX2oaa+mx/OSV8Ml+mSnQvGKAmKuug8tPTR1ZSZcqw?=
- =?us-ascii?Q?wszZ3EgaXhKN0sOdJ3/DHoCnj3yX6Gg1RSsJkvY3wk+6Ji02huMIBFniEMKy?=
- =?us-ascii?Q?BmGc2B4I1+W6GVQxQfpNoCz4wz58M6KqfNX0wpm5yXkDBOuZbGq2bIpEMz5F?=
- =?us-ascii?Q?T1YuIDQcIX2nTysEgYp7cAJNubVgHvBdq1GAHgDA75HcH6jFwtILHBMKVCw6?=
- =?us-ascii?Q?ZfyXMLtpSis66rm6/ac4rcmMC9ZXeeBbZn4SxWf3zWQNIi6MNYRwBXjQgv+s?=
- =?us-ascii?Q?TzDHbR188jXytMkMDMy0ZpNk3QwqbJs6RMHL7lsgVPUBUG4Oa0a0iWjK7aX6?=
- =?us-ascii?Q?z4bX4l1r17rngzQrVkB7+VdlFYSeYmkUWw7xjRWyPlbvTI0gsSKSR3x6/bdo?=
- =?us-ascii?Q?eM04xUArp0/xmprnDTRtTLYbkLYhue4MvA5F53GuouYORaLQA+dTxMuiyLMm?=
- =?us-ascii?Q?reHUdCqqll2qYGWy23fLfLKUzPYsdTzhVS+sSEso59lIbzcag0hew88FrYvS?=
- =?us-ascii?Q?pXcBKEeeeYM0fjN9ayQfxGwToyAwxU2TiN0L2D9pzxQxb2g0JV4kKRPBQvqK?=
- =?us-ascii?Q?0txsJ9Q0k/k8tDsudZiP11E/p/26zN24qjYGucyIZVQoErMWIXBeTrOCN8Ed?=
- =?us-ascii?Q?qjQYZjtNm7ycLa1TaEMWgb4dDWFEcLYOKTWwvXfUe4zlJObeF34ztqz82RkO?=
- =?us-ascii?Q?3cd/jTV5lwlBCYhUtEznXveRebZs3yyoZSjAqE9jYcwAdTm25S3sNbxfGWwz?=
- =?us-ascii?Q?pIwgHj8+IbYrx0VHM0mWNu2uE1o8JPLw7MGOKOSJYjL0KlJCXlwD4YlRwTDg?=
- =?us-ascii?Q?xQohEUvaX98Jbgy1HhJLLiNPMBUFetXV/bi53qSJ8/PruwOHFS9o8WBeHdiQ?=
- =?us-ascii?Q?s5xFc4cfiLcoEEMtJj3KhkXjtJjA45kfPS24uNMP7sEpepNyzWwVCWcKTjzP?=
- =?us-ascii?Q?w38GA2Yq77dkN73kDHD2z2n2omjNGfyMafGk0h6O2RdjFrf4vbcUu81zSF2l?=
- =?us-ascii?Q?pE2gOLBWK0EzhaPkhJGz8bFCnrepsNfN1vu6Q0CumUoHHbQHahdEzDmuHp5g?=
- =?us-ascii?Q?Qt8chzJPxkbeSUTFPgkTbcBFwd3ZRV39l68di+MkWcaIh99EWw77zAP/965j?=
- =?us-ascii?Q?Q/27vIktdiRNnlAkkf9+xvKfhuc0YpifPmvCRB5Fiqv7Nu9KzaZOr85yADzR?=
- =?us-ascii?Q?OQKayMAtR44SEugAaPG2I+ZaYUH9XVkCOHHDkbgi+N21I+zAdWkVUtdJD++o?=
- =?us-ascii?Q?oaxqSb6ZJ6WLCHBQMfXd4MgrVrC0jdgQp9h9cZBCUzYOFH3V5sqvZC/FS635?=
- =?us-ascii?Q?7bfWQ4yZR05kUSoD1RJLSQGiE4mJC829I1IG8GaAcTvNjIpbf8pL?=
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07c0369c-9463-45d3-ca1b-08df4f540001
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB749128.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 02:37:10.6612
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hnBCFdEd8js76BbyW4exIzSFjym3rm+ledmL/RzPCihHPk/9xSMZhWXjMTNlAawbVrYbYOKpcWhJwWRxczXJFItKdM0r8EqbQR+JATwDVnRIfnGruEhrqtwM0pPslOwS
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB13904
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: Ad2BPNjukAN0rxRHTFiTnQ2jQ4Uv9w==
+Content-Language: zh-cn
+X-HM-Tid: 0aa22f76741409d8kunm042b4306ce1453
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSBoeVkpLQklOTxhCGRhCGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VKSE1VSkxNWVdZFhoPEhUdFFlBWU9LSFVCQk
+	lOS1VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=fuZyQxqvUBrhO9zK7HMVCoOpskqeTUKOVAKCW0vNiTg8b4O5ACz2uTz4Ul0PBW2MHkoB85p7Nnxl2ef91NaRsaahv2tRjOowhFbC+cMjQ2gt78DW+fNHL8QKFTLuB3I3UbvuMMbFlfFsf9plxh8Vq+Adbn+MmnVaDXeCRMNkaDo=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
+	bh=VWOzXAssjP1f3EG8SsubR9YO5d8QT8tfyc7s+XwVEMk=;
+	h=date:mime-version:subject:message-id:from;
+
+Hi Bossart=EF=BC=9A
+	For > - Mixer control "Vendor Reg Address write 1" for tinymix (fixed =
+0x01 write).
+"Vendor Reg Address write 1" is a debug/bring-up mixer control: tinymix =
+passes a single 32-bit SDCA vendor register address, and the driver =
+writes 0x01 to that register over SoundWire (same path as the fuller =
+3-tuple "Vendor Reg Address" control, but avoids tinymix/cset quirks =
+when only a fixed 0x01 poke is needed on the EVK). It is not used for =
+normal playback/capture routing.
+
+Email: qianghua.wang@senarytech.com
+ =20
+-----Original-----
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>=20
+Sent: 21:29 11/30 2026
+To: Qianghua Wang <qianghua.wang@senarytech.com>; Mark Brown =
+<broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org; alsa-devel@alsa-project.org; Liam =
+Girdwood <lgirdwood@gmail.com>; Jaroslav Kysela <perex@perex.cz>; =
+Takashi Iwai <tiwai@suse.com>; Cezary Rojewski =
+<cezary.rojewski@intel.com>; Peter Ujfalusi =
+<peter.ujfalusi@linux.intel.com>; Bard Liao =
+<yung-chuan.liao@linux.intel.com>; Kai Vehmanen =
+<kai.vehmanen@linux.intel.com>; bo liu <bo.liu@senarytech.com>
+Subject: Re: [PATCH 1/1] ASoC: codecs: add SN622x SDCA SoundWire codec =
+support
 
 
-Hi Mark, again
+> Add the snd-soc-sn622x-sdca driver for Senary SN6220 and SN6224 SDCA=20
+> devices on SoundWire (speaker amplifier + DMIC; no headset jack;=20
+> HP/SPK mux is board-level).
+>=20
+> - codec_info and DAPM hooks in sdw_utils (part_id 0x184c/0x6220 and
+>   0x1850/0x6224; same dual-encoding model as field SN624x boards).
+> - Panther Lake and Nova Lake ACPI SoundWire machine tables using dummy
+>   topology plus function topologies (aligned with SN624x).
+> - Mixer control "Vendor Reg Address write 1" for tinymix (fixed 0x01 =
+write).
 
-> v1 -> v2
-> 	- add Reviewed-by from Alvin
-> 	- tidyup git-log "darty" -> "dirty" [11/11]
-> 	- based on latest asoc/for-7.5 branch
+what does this control do?
 
-rename "unbind_list" to "unbound_list"
+> Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
+> ---
+>  MAINTAINERS                                   |    1 +
+>  sound/soc/codecs/Kconfig                      |   12 +
+>  sound/soc/codecs/Makefile                     |    2 +
+>  sound/soc/codecs/sn622x-sdca-sdw.c            | 3034 =
++++++++++++++++++
+>  sound/soc/codecs/sn622x-sdca.h                |   83 +
+>  .../intel/common/soc-acpi-intel-nvl-match.c   |   79 +
+>  .../intel/common/soc-acpi-intel-ptl-match.c   |  120 +
+>  sound/soc/sdw_utils/soc_sdw_senary_sdca.c     |    9 +-
+>  sound/soc/sdw_utils/soc_sdw_utils.c           |  159 +
 
-Thank you for your help !!
+You should split the patches for codec and Intel integration, as done =
+for the DSN642x
 
-Best regards
----
-Kuninori Morimoto
+
+> +/* Paged SCP after attach; keep short to avoid stalling io_init / =
+diag */
+> +#define SN622X_PAGED_QUICK_MS			2000U
+> +/*
+> + * Probe-time optional SDCA peek: sdw_slave -> drv->probe runs before =
+
+> +sdw_bus_probe
+> + * sets slave->probed / tail update_status; holding here for tens of=20
+> +seconds only
+> + * delays card bring-up without helping MIPI attach (enumeration is =
+async). Keep short.
+> + */
+> +#define SN622X_PROBE_PAGED_MS			500U
+> +/*
+> + * Long poll for paged SCP when dev_num may lag (resume after =
+unattach).
+> + * hw_params uses SN622X_PAGED_QUICK_MS for diag; probe uses =
+SN622X_PROBE_PAGED_MS.
+> + */
+> +#define SN622X_INIT_WAIT_MS			30000U
+
+I believe I provided feedback in the past that these definitions are =
+questionable at best. The codec driver should not have to deal with such =
+concepts and hw_params should only happen if and when the codec is =
+attached.
+
+
+> +static void sn622x_log_power_mode_once(struct device *dev,
+> +				       struct sn622x_sdca_priv *sn622x) {
+> +	unsigned int pm;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap)
+> +		return;
+> +	if (atomic_xchg(&sn622x_power_mode_logged, 1) !=3D 0)
+> +		return;
+> +
+> +	ret =3D regmap_read_bypassed(sn622x->regmap, 0x00002124, &pm);
+
+please use a define for this register 0x2124
+
+> +	if (ret < 0)
+> +		dev_err(dev, "sn622x: power_mode read failed reg 0x2124 (%d)\n", =
+ret);
+> +	else
+> +		dev_info(dev,
+> +			 "sn622x: power_mode=3D0x%x (reg 0x2124; e.g. 0xf powered)\n",
+> +			 pm);
+> +}
+> +
+> +/*
+> + * Vendor/SDCA control windows (regmap 32-bit addr, 8-bit read per =
+access).
+> + * Decoding matches OEM sheet; masks may need tuning per silicon rev.
+> + */
+> +/*
+> + * SN6220 speaker path =E2=80=94 HP/SPK mux is external to this =
+driver.
+> + * sn6220.txt swaps PDE read/write vs DMIC/sn624x jack pattern.
+> + * SN6224 accepts D0/D3 only at 0x40400188 (speaker PDE write).
+> + */
+> +#define SN622X_REG_PWR_STATE		0x40400188u	/* actual: 0=3DD0 3=3DD3 */
+> +#define SN622X_REG_PWR_STATE_WRITE	0x40400188u	/* write D0/D3 here */
+> +#define SN622X_REG_PWR_STATE_REQ	0x40480180u	/* doc "write"; no-op on =
+SN6224 */
+
+???
+
+For SDCA the power management is done by writing REQUESTED_PS and =
+polling on ACTUAL_PS. No idea what the comments try to explain, nor why =
+it's different from SN642x?
+
+> +#define SN622X_REG_CH_ENABLE_A		0x00000120u
+> +#define SN622X_REG_CH_ENABLE_B		0x00000130u
+
+wait, are those port registers? If yes, they should only be handled by =
+the SoundWire core and only in a bank-switch operation. These registers =
+should *never* be touched by a codec driver.
+
+> +#define SN622X_REG_VOL_PRIM		0x40400811u
+> +#define SN622X_REG_VOL_SECOND		0x40402811u
+> +#define SN622X_REG_CHR_VOL_PRIM		0x40400812u
+> +#define SN622X_REG_CHR_VOL_SECOND	0x40402812u
+> +#define SN622X_REG_MUTE			0x40400809u
+> +#define SN622X_REG_RIGHT_MUTE		0x4040080au
+> +/* Windows Speakers play: PRIM=3D0x00, SECOND=3D0xfa (read PRIM then =
+SECOND). */
+> +#define SN622X_SPK_VOL_PRIM_DEFAULT	0x00u
+> +#define SN622X_SPK_VOL_SECOND_DEFAULT	0xfau
+> +/* Right (CHR) volume =E2=80=94 same defaults; idle often leaves =
+SECOND=3D0xb0=20
+> +=E2=86=92 R silent. */
+
+'often' doesn't sound good... What are you trying to say?
+
+
+> +/*
+> + * sn6220.txt: DMIC =E8=AF=BB 0x40880180 / =E5=86=99 0x40800188.
+> + * Actual power only reaches D0 after SoundWire port 3 is =
+transporting.
+
+erm, what? the whole point of hw_params/prepare is to make sure all =
+transitions happen *before* streaming.
+> +/*
+> + * SoftAmp must be ATTACHED before any paged vendor/SDCA write.=20
+> +Sticky
+> + * dev_num alone is not enough: after UNATTACH, writes return=20
+> +-ENODATA and
+> + * GNOME/PipeWire retry storms bus (BUSCLOCK_SCALE) until SoftAmp=20
+> +never
+> + * reattaches.
+> + */
+> +static bool sn622x_slave_attached(struct sdw_slave *slave) {
+> +	return slave && slave->status =3D=3D SDW_SLAVE_ATTACHED; }
+> +
+> +/*
+> + * Paged SCP needs non-zero dev_num. Never wait on=20
+> +initialization_complete from
+> + * update_status -> io_init -> uaj_apply (that completion is signaled =
+
+> +only after
+> + * update_status returns =E2=80=94 would deadlock). Use =
+wait_sd_init=3Dfalse there.
+> + * @timeout_ms: total poll budget; SN622X_INIT_WAIT_MS for resume;
+> + *   SN622X_PROBE_PAGED_MS or SN622X_PAGED_QUICK_MS for probe / diag.
+> + */
+> +static int sn622x_sdw_prepare_paged_access(struct device *dev, struct =
+sdw_slave *slave,
+> +					   bool wait_sd_init, unsigned int timeout_ms) {
+> +	unsigned long deadline =3D jiffies + msecs_to_jiffies(timeout_ms);
+> +
+> +	if (!slave)
+> +		return -EINVAL;
+> +
+> +	/* Fail fast when SoftAmp is off the bus =E2=80=94 do not wait 30s. =
+*/
+> +	if (slave->status =3D=3D SDW_SLAVE_UNATTACHED)
+> +		return -ENODEV;
+> +
+> +	if (slave->dev_num_sticky && !slave->dev_num) {
+> +		slave->dev_num =3D slave->dev_num_sticky;
+> +		SN622X_DBG(dev,
+> +			   "sync dev_num from dev_num_sticky=3D%u for paged SCP\n",
+> +			   slave->dev_num_sticky);
+> +	}
+> +
+> +	for (;;) {
+> +		struct sn622x_sdca_priv *sn622x =3D dev_get_drvdata(&slave->dev);
+> +
+> +		if (slave->status =3D=3D SDW_SLAVE_UNATTACHED)
+> +			return -ENODEV;
+> +
+> +		if (slave->dev_num) {
+> +			if (sn622x)
+> +				sn622x->last_dev_num =3D slave->dev_num;
+> +			return 0;
+> +		}
+> +
+> +		/*
+> +		 * Do not spin while bus is servicing ALERT/DevID: codec IRQ =
+handler
+> +		 * must not hammer SDCA/DP0 in that window (see =
+interrupt_callback).
+> +		 */
+> +		if (slave->status =3D=3D SDW_SLAVE_ALERT) {
+> +			if (sn622x && sn622x->last_dev_num) {
+> +				slave->dev_num =3D sn622x->last_dev_num;
+> +				SN622X_DBG(dev,
+> +					   "restore dev_num=3D%u after ALERT for paged SCP\n",
+> +					   sn622x->last_dev_num);
+> +				return 0;
+> +			}
+> +			return -EAGAIN;
+> +		}
+> +
+> +		if (slave->dev_num_sticky) {
+> +			slave->dev_num =3D slave->dev_num_sticky;
+> +			SN622X_DBG(dev,
+> +				   "sync dev_num from dev_num_sticky=3D%u for paged SCP\n",
+> +				   slave->dev_num_sticky);
+> +			return 0;
+> +		}
+> +		if (!time_before(jiffies, deadline))
+> +			break;
+> +		if (wait_sd_init)
+> +			wait_for_completion_timeout(&slave->initialization_complete,
+> +						    msecs_to_jiffies(25));
+> +		wait_for_completion_timeout(&slave->enumeration_complete,
+> +					    msecs_to_jiffies(25));
+> +		usleep_range(500, 1500);
+> +	}
+> +
+> +	dev_warn(dev,
+> +		 "sn622x: no SDW logical dev# after %u ms (dev_num=3D%u =
+dev_num_sticky=3D%u status=3D%s=3D%d): firmware/silicon DEVID must match =
+for sdw_program_device_num; paged SCP then needs non-zero dev_num (else =
+sdw_fill_msg returns -EINVAL \"Invalid device for paging\"). ACPI id: =
+mfg=3D0x%04x part=3D0x%04x class=3D0x%02x unique=3D0x%02x =
+sdw_version=3D0x%x =E2=80=94 check dmesg: DEVID read / Assign dev_num / =
+Slave Entry not found\n",
+> +		 timeout_ms, slave->dev_num, slave->dev_num_sticky,
+> +		 sn622x_slave_status_sym(slave->status), slave->status,
+> +		 slave->id.mfg_id, slave->id.part_id, slave->id.class_id,
+> +		 slave->id.unique_id, slave->id.sdw_version);
+> +	return -ENODEV;
+> +}
+
+everything above needs to go, it's the same feedback as for the initial =
+version of SN642x. The codec driver should not have to worry about =
+attachment, this is the responsibility of the SoundWire core.
+> +/*
+> + * Vendor PWR latch: write 0 to SN622X_REG_PWR_STATE_WRITE to request =
+D0.
+> + * Called from io_init on first ATTACH (codec power-up).
+> + */
+> +static int sn622x_pwr_request_d0(struct device *dev, struct=20
+> +sn622x_sdca_priv *sn622x) {
+> +	struct reg_sequence pw =3D REG_SEQ0(SN622X_REG_PWR_STATE_WRITE, 0);
+> +	unsigned int v;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return -ENODEV;
+> +
+> +	ret =3D sn622x_sdw_prepare_paged_access(dev, sn622x->slave, true,
+> +					      SN622X_INIT_WAIT_MS);
+> +	if (ret < 0) {
+> +		dev_warn(dev,
+> +			 "sn622x: io_init: PWR D0 write skipped (paging not ready, %d)\n",
+> +			 ret);
+> +		return ret;
+> +	}
+> +
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, &pw, 1);
+> +	if (ret < 0) {
+> +		dev_warn(dev,
+> +			 "sn622x: io_init: PWR write 0x%x=3D0 failed (%d)\n",
+> +			 SN622X_REG_PWR_STATE_WRITE, ret);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(1000, 1500);
+> +
+> +	ret =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_PWR_STATE, =
+&v);
+> +	if (ret < 0)
+> +		dev_dbg(dev,
+> +			"sn622x: io_init: PWR state read after D0 request failed (%d)\n",
+> +			ret);
+> +	else
+> +	dev_warn(dev,
+> +			   "sn622x: io_init: PWR D0 requested, power_state[0x%x]=3D0x%x =
+(%s)\n",
+> +			   SN622X_REG_PWR_STATE, v, sn622x_pwr_state_str(v));
+> +
+> +	return 0;
+> +}
+> +
+> +static int sn622x_speaker_pwr_request_d3(struct device *dev,
+> +					 struct sn622x_sdca_priv *sn622x) {
+> +	struct reg_sequence pw =3D REG_SEQ0(SN622X_REG_PWR_STATE_WRITE,
+> +					  SN622X_PWR_D3);
+> +	unsigned int v =3D 0xff;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return -ENODEV;
+> +
+> +	ret =3D sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +					      SN622X_PAGED_QUICK_MS);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (regmap_read_bypassed(sn622x->regmap, SN622X_REG_PWR_STATE,
+> +				 &v) =3D=3D 0 &&
+> +	    (v & 0xffu) =3D=3D SN622X_PWR_D3)
+> +		return 0;
+> +
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, &pw, 1);
+> +	if (ret < 0) {
+> +		dev_warn(dev, "sn622x: speaker: PWR D3 write failed (%d)\n", ret);
+> +		return ret;
+> +	}
+> +	usleep_range(2000, 3000);
+> +	regmap_read_bypassed(sn622x->regmap, SN622X_REG_PWR_STATE, &v);
+> +	dev_info(dev,
+> +		 "sn622x: speaker: PWR D3 for SoftMic, power_state[0x%x]=3D0x%x =
+(%s)\n",
+> +		 SN622X_REG_PWR_STATE, v, sn622x_pwr_state_str(v));
+> +	return (v & 0xffu) =3D=3D SN622X_PWR_D3 ? 0 : -EIO; }
+> +
+> +static int sn622x_speaker_pwr_request_d0(struct device *dev,
+> +					 struct sn622x_sdca_priv *sn622x) {
+> +	struct reg_sequence pw =3D REG_SEQ0(SN622X_REG_PWR_STATE_WRITE, 0);
+> +	unsigned int v;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return -ENODEV;
+> +
+> +	ret =3D sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +					      SN622X_PAGED_QUICK_MS);
+> +	if (ret < 0) {
+> +		dev_warn(dev,
+> +			 "sn622x: speaker: PWR D0 write skipped (paging not ready, %d)\n",
+> +			 ret);
+> +		return ret;
+> +	}
+> +
+> +	/*
+> +	 * Rewriting PDE while it is already D0 drops the slave mid-call.
+> +	 * 0x40480180 stays 0 across a D3 request, so it cannot be the =
+check:
+> +	 * SoftMic parks Speakers via 0x40400188=3D3 and this early-out then
+> +	 * refused to bring them back.
+> +	 */
+
+this entire power management seems hacky to me, no idea what you're =
+trying to do or explain.
+
+> +	if (regmap_read_bypassed(sn622x->regmap, SN622X_REG_PWR_STATE, &v) =
+=3D=3D 0 &&
+> +	    (v & 0xffu) =3D=3D SN622X_PWR_D0)
+> +		return 0;
+> +
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, &pw, 1);
+> +	if (ret < 0) {
+> +		dev_warn(dev,
+> +			 "sn622x: speaker: PWR write 0x%x=3D0 failed (%d)\n",
+> +			 SN622X_REG_PWR_STATE_WRITE, ret);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(1000, 1500);
+> +
+> +	ret =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_PWR_STATE, =
+&v);
+> +	if (ret < 0)
+> +		dev_dbg(dev,
+> +			"sn622x: speaker: PWR state read after D0 request failed (%d)\n",
+> +			ret);
+> +	else
+> +		dev_info(dev,
+> +			 "sn622x: speaker: PWR D0 requested, power_state[0x%x]=3D0x%x =
+(%s)\n",
+> +			 SN622X_REG_PWR_STATE, v, sn622x_pwr_state_str(v));
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * SoftAmp FUN STATUS 0x40480000: bit5=3Dneeds-init, =
+bit6=3Dbeen-reset.
+> + * While set, CHEN 0x120/0x130 does not stick. Only ACK 0x61 (same as =
+
+> +old
+> + * jack path clear). Do NOT batch charge-pump here =E2=80=94 that =
+raced=20
+> +attach and
+> + * knocked SoftAmp UNATTACHED (GNOME Test then hangs on -ETIMEDOUT).
+> + */
+
+sorry, this set of comments may be well-intentioned but they are too =
+difficult to follow. no idea how power management interferes with =
+attachment status, these should be orthogonal concepts. The attachment =
+should not dependent on power status.
+
+> +/* Returns 1 if FUN was ACKed just now. */ static int=20
+> +sn622x_speaker_fun_ack_if_needed(struct device *dev,
+> +					    struct sn622x_sdca_priv *sn622x) {
+> +	struct reg_sequence clear_status =3D
+> +		REG_SEQ0(SN622X_REG_SPEAKER_FUN_STATUS_CTL, 0x61);
+> +	unsigned int st =3D 0;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return 0;
+> +	if (sn622x->slave->status !=3D SDW_SLAVE_ATTACHED)
+> +		return 0;
+> +
+> +	ret =3D regmap_read_bypassed(sn622x->regmap,
+> +				   SN622X_REG_SPEAKER_FUN_STATUS_CTL, &st);
+> +	if (ret < 0)
+> +		return 0;
+> +	if (!(st & (SN622X_FUN_NEEDS_INIT | SN622X_FUN_HAS_BEEN_RESET)))
+> +		return 0;
+> +
+> +	dev_info(dev, "sn622x: SPEAKER FUN STATUS 0x%x =E2=80=94 ACK =
+0x61\n", st);
+
+way too verbose.
+
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, =
+&clear_status, 1);
+> +	if (ret < 0) {
+> +		dev_warn(dev, "sn622x: SPEAKER FUN ACK failed (%d)\n", ret);
+> +		return 0;
+> +	}
+> +	usleep_range(1000, 1500);
+> +	if (regmap_read_bypassed(sn622x->regmap,
+> +				 SN622X_REG_SPEAKER_FUN_STATUS_CTL, &st) =3D=3D 0)
+> +		dev_info(dev, "sn622x: SPEAKER FUN STATUS after clear=3D0x%x\n",
+> +			 st);
+> +	return 1;
+> +}
+> +
+> +static int sn622x_dmic_cap_pwr_request_d0(struct device *dev,
+> +					  struct sn622x_sdca_priv *sn622x);
+> +
+> +/* Park SoftMic Cap (SoftMic-only teardown / Speakers reclaim).=20
+> +Unused in duplex. */
+
+consider rewording as well.
+
+> +static void __maybe_unused sn622x_softmic_cap_park(struct device =
+*dev,
+> +				    struct sn622x_sdca_priv *sn622x) {
+> +	static const struct reg_sequence softmic_off[] =3D {
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_MUTE, SN622X_MUTE_ON),
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_CHR_MUTE, SN622X_MUTE_ON),
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_CH_ENABLE_B, 0),
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_PWR_STATE_WRITE, SN622X_PWR_D3),
+> +	};
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return;
+> +	if (!sn622x_slave_attached(sn622x->slave))
+> +		return;
+> +	if (sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +					    SN622X_PAGED_QUICK_MS) < 0)
+> +		return;
+> +	regmap_multi_reg_write_bypassed(sn622x->regmap, softmic_off,
+> +					ARRAY_SIZE(softmic_off));
+> +	sn622x->dmic_route_latched =3D false;
+> +	usleep_range(1000, 1500);
+> +	dev_info(dev, "sn622x: SoftMic Cap parked for Speakers\n"); }
+> +
+> +static void sn622x_speaker_playback_prepare(struct device *dev,
+> +					    struct sn622x_sdca_priv *sn622x) {
+> +	static const struct reg_sequence spk_ramp[] =3D {
+> +		REG_SEQ0(SN622X_REG_MUTE, SN622X_MUTE_ON),
+> +		REG_SEQ0(SN622X_REG_VOL_SECOND, SN622X_SPK_VOL_SECOND_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_VOL_PRIM, SN622X_SPK_VOL_PRIM_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_CHR_VOL_SECOND, =
+SN622X_SPK_CHR_VOL_SECOND_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_CHR_VOL_PRIM, SN622X_SPK_CHR_VOL_PRIM_DEFAULT),
+> +	};
+> +	static const struct reg_sequence spk_on[] =3D {
+> +		REG_SEQ0(SN622X_REG_MUTE, 0),
+> +		REG_SEQ0(SN622X_REG_RIGHT_MUTE, 0),
+> +		/* Match Windows L volume; CHR =3D R (was 0xb0 =E2=86=92 right =
+silent). */
+> +		REG_SEQ0(SN622X_REG_VOL_SECOND, SN622X_SPK_VOL_SECOND_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_VOL_PRIM, SN622X_SPK_VOL_PRIM_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_CHR_VOL_SECOND, =
+SN622X_SPK_CHR_VOL_SECOND_DEFAULT),
+> +		REG_SEQ0(SN622X_REG_CHR_VOL_PRIM, SN622X_SPK_CHR_VOL_PRIM_DEFAULT),
+> +		/* sn6220.txt: 0x120 =E6=88=96 =
+0x130=EF=BC=8C=E5=8F=AA=E5=86=99=E5=85=B6=E4=B8=AD=E4=B8=80=E4=B8=AA=EF=BC=
+=88Windows=EF=BC=9A0x130=EF=BC=89 */
+> +		REG_SEQ0(SN622X_REG_CH_ENABLE_B, 0x03),
+> +	};
+> +	unsigned int chen_a =3D 0xff, chen_b =3D 0xff;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return;
+> +
+> +	/* Serialize with SoftMic prepare so a call can open both paths. */
+> +	mutex_lock(&sn622x->path_lock);
+> +
+> +	if (sn622x->slave->status !=3D SDW_SLAVE_ATTACHED) {
+> +		dev_dbg(dev, "sn622x: speaker prepare: skip (not ATTACHED)\n");
+> +		goto out_unlock;
+> +	}
+> +
+> +	/*
+> +	 * Always allow Speakers prepare even if SoftMic is open. Blocking
+> +	 * Speakers here left playback dead when SoftMic stayed "active"
+> +	 * (Audacity kill / SoftAmp flap). SoftMic prepare only parks =
+Speakers
+> +	 * D3 when Speakers PCM is not open.
+> +	 */
+> +	if (sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +					    SN622X_PAGED_QUICK_MS) < 0) {
+> +		dev_dbg(dev, "sn622x: speaker prepare: paging not ready\n");
+> +		goto out_unlock;
+> +	}
+> +
+> +	/*
+> +	 * SoftMic-only =E2=86=92 Speakers: Cap was D0. Do not park SoftMic =
+while
+> +	 * SoftMic PCM is still open =E2=80=94 duplex keeps both ports at =
+48k/16-bit.
+> +	 * SoftMic-only teardown restores Speakers via SoftMic hw_free.
+> +	 */
+> +
+> +	/* FUN must be ACKed before CHEN latches (clock resume =E2=86=92 =
+0x63) */
+> +	sn622x_speaker_fun_ack_if_needed(dev, sn622x);
+> +
+> +	/* sn6220.txt: 1=3D48k. Keep Speakers at 48k for duplex bus budget. =
+*/
+> +	{
+> +		unsigned int rate =3D 0xff;
+> +		struct reg_sequence rate48 =3D
+> +			REG_SEQ0(SN622X_REG_RATE_SEL, 0x01);
+> +
+> +		if (regmap_read_bypassed(sn622x->regmap, SN622X_REG_RATE_SEL,
+> +					 &rate) =3D=3D 0 &&
+> +		    (rate & 0xffu) !=3D 0x01u) {
+> +			if (regmap_multi_reg_write_bypassed(sn622x->regmap,
+> +							    &rate48, 1) =3D=3D 0)
+> +				dev_info(dev,
+> +					 "sn622x: speaker prepare: rate 0x%x->0x1 (48k)\n",
+> +					 rate & 0xffu);
+> +		}
+> +	}
+> +
+> +	/*
+> +	 * Charge pump 0x2086. After reboot it often sits at 0x9a; Speakers
+> +	 * then show CHEN=3D0x3 / unmute / PDE D0 but stay silent. 0x0b is =
+the
+> +	 * value that restores analog output. Do NOT batch this in io_init =
+=E2=80=94
+> +	 * that UNATTACHed SoftAmp at attach. Writing 0x0b clears CHEN, so
+> +	 * unmute/CHEN below must run after.
+> +	 */
+
+too cryptic I am afraid...
+
+> +	{
+> +		unsigned int pump =3D 0xff;
+> +		struct reg_sequence pump_on =3D REG_SEQ0(0x00002086u, 0x0b);
+> +
+> +		if (regmap_read_bypassed(sn622x->regmap, 0x00002086u, &pump) =3D=3D =
+0 &&
+> +		    (pump & 0xffu) !=3D 0x0bu) {
+> +			if (regmap_multi_reg_write_bypassed(sn622x->regmap,
+> +							    &pump_on, 1) =3D=3D 0) {
+> +				dev_info(dev,
+> +					 "sn622x: speaker prepare: charge pump 0x2086 0x%x->0x0b\n",
+> +					 pump & 0xffu);
+> +				usleep_range(1000, 1500);
+> +			}
+> +		}
+> +	}
+> +
+> +	/* Always re-latch D0; PipeWire may keep PCM open across plays */
+> +	sn622x_speaker_pwr_request_d0(dev, sn622x);
+> +
+> +	/*
+> +	 * Videos pause leaves MUTE=3D1 via hw_free; resume must unmute =
+again.
+> +	 * If already unmuted (PAUSE without hw_free), skip the mute-ramp so
+> +	 * pause/continue does not click or race SoftAmp off the bus.
+> +	 */
+> +	{
+> +		unsigned int mute =3D 0xff;
+> +
+> +		if (regmap_read_bypassed(sn622x->regmap, SN622X_REG_MUTE,
+> +					 &mute) =3D=3D 0 &&
+> +		    (mute & 0xffu)) {
+> +			usleep_range(SN622X_ROUTE_BEFORE_ACTIVE_US_MIN,
+> +				     SN622X_ROUTE_BEFORE_ACTIVE_US_MAX);
+> +			ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap,
+> +							      spk_ramp,
+> +							      ARRAY_SIZE(spk_ramp));
+> +			if (ret < 0) {
+> +				dev_warn(dev,
+> +					 "sn622x: speaker prepare: ramp failed (%d)\n",
+> +					 ret);
+> +				goto out_unlock;
+> +			}
+> +			usleep_range(SN622X_ROUTE_AFTER_MUTE_US_MIN,
+> +				     SN622X_ROUTE_AFTER_MUTE_US_MAX);
+> +		}
+> +	}
+> +
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, spk_on,
+> +					      ARRAY_SIZE(spk_on));
+> +	if (ret < 0) {
+> +		dev_warn(dev, "sn622x: speaker prepare: unmute/CHEN failed (%d)\n",
+> +			 ret);
+> +		goto out_unlock;
+> +	}
+> +
+> +	regmap_read_bypassed(sn622x->regmap, SN622X_REG_CH_ENABLE_A, =
+&chen_a);
+> +	regmap_read_bypassed(sn622x->regmap, SN622X_REG_CH_ENABLE_B, =
+&chen_b);
+> +	dev_info(dev,
+> +		 "sn622x: speaker prepare: D0 + unmute + CHEN=3D0x%x/0x%x\n",
+> +		 chen_a & 0xffu, chen_b & 0xffu);
+
+I am afraid this is quite wrong. You would want to unmute *after* =
+transport starts so that the hardware can do a volume ramp, and then the =
+CH_ENABLE should be done by the SoundWire core.
+
+> +	if ((chen_b & 0x3u) !=3D 0x3u)
+> +		dev_warn(dev,
+> +			 "sn622x: speaker prepare: CHEN 0x130 did not latch 0x3 (silent=20
+> +risk)\n");
+> +
+> +	/*
+> +	 * Do not rewrite CHEN after the port is transporting =E2=80=94 that =
+write
+> +	 * UNATTACHed SoftAmp ~1=E2=80=932s into PipeWire/Audacity play.
+> +	 */
+
+Do not even write them and let the SoundWire core do this...
+
+> +
+> +out_unlock:
+> +	mutex_unlock(&sn622x->path_lock);
+> +}
+> +
+> +static int sn622x_dmic_cap_pwr_request_d0(struct device *dev,
+> +					  struct sn622x_sdca_priv *sn622x) {
+> +	struct reg_sequence pw =3D =
+REG_SEQ0(SN622X_REG_DMIC_CAP_PWR_STATE_WRITE, 0);
+> +	unsigned int v =3D 0xff;
+> +	int ret, attempt;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return -ENODEV;
+> +
+> +	ret =3D sn622x_sdw_prepare_paged_access(dev, sn622x->slave, true,
+> +					      SN622X_INIT_WAIT_MS);
+> +	if (ret < 0) {
+> +		dev_warn(dev,
+> +			 "sn622x: dmic Cap PWR D0 write skipped (paging not ready, %d)\n",
+> +			 ret);
+> +		return ret;
+> +	}
+> +
+> +	/* Same rule as speaker: do not rewrite PDE once capture is already =
+D0. */
+> +	if (regmap_read_bypassed(sn622x->regmap, =
+SN622X_REG_DMIC_CAP_PWR_STATE,
+> +				 &v) =3D=3D 0 &&
+> +	    (v & 0xffu) =3D=3D SN622X_PWR_D0)
+> +		return 0;
+> +
+> +	for (attempt =3D 0; attempt < 5; attempt++) {
+> +		ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, &pw, 1);
+> +		if (ret < 0) {
+> +			dev_warn(dev,
+> +				 "sn622x: dmic Cap PWR write D0 failed (%d)\n",
+> +				 ret);
+> +			return ret;
+> +		}
+> +
+> +		usleep_range(2000, 3000);
+> +
+> +		ret =3D regmap_read_bypassed(sn622x->regmap,
+> +					   SN622X_REG_DMIC_CAP_PWR_STATE, &v);
+> +		if (ret < 0) {
+> +			dev_dbg(dev,
+> +				"sn622x: dmic Cap PWR state read after D0 failed (%d)\n",
+> +				ret);
+> +			continue;
+> +		}
+> +		if ((v & 0xffu) =3D=3D SN622X_PWR_D0)
+> +			break;
+> +	}
+> +
+> +	dev_info(dev,
+> +		 "sn622x: dmic Cap PWR D0 requested, power_state[0x%x]=3D0x%x =
+(%s)%s\n",
+> +		 SN622X_REG_DMIC_CAP_PWR_STATE, v, sn622x_pwr_state_str(v),
+> +		 (v & 0xffu) =3D=3D SN622X_PWR_D0 ? "" : " (still not D0)");
+> +
+> +	return (v & 0xffu) =3D=3D SN622X_PWR_D0 ? 0 : -EIO;
+
+this function looks just as problematic as the speaker part.
+
+> +}
+> +
+> +static int sn622x_hw_params_port(struct snd_soc_dai *dai,
+> +				 struct snd_pcm_substream *substream) {
+> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
+> +		if (dai->id =3D=3D SN622X_DAI_SPEAKER)
+> +			return SN622X_PORT_SPEAKER_PLAYBACK;
+> +	} else {
+> +		if (dai->id =3D=3D SN622X_DAI_DMIC)
+> +			return SN622X_PORT_DMIC_CAPTURE;
+> +	}
+> +	return -EINVAL;
+> +}
+> +
+> +/*
+> + * Per SDW data port: mute then request D3 on the matching vendor PWR =
+latch.
+> + * Mirrors sn622x_*_pwr_request_d0() / hw_params unmute+D0, low 2 =
+bits 3 =3D D3.
+> + */
+> +static void sn622x_port_teardown_d3_mute(struct device *dev,
+> +					 struct sn622x_sdca_priv *sn622x,
+> +					 int port, bool route_switch)
+> +{
+> +	/*
+> +	 * Mute only. Speaker PDE (0x40400188) and SoftMic PDE (0x40800188)
+> +	 * stay independent so a call can play and record at once. Writing
+> +	 * speaker D3 while the mic port is open NACKs and drops the slave.
+> +	 */
+
+This begs the question of whether this device follows the SDCA concepts =
+at all? In theory functions are independent, and speaker/mic are =
+different functions...
+
+At any rate, it's not clear how one could manage power if the two parts =
+have dependencies. A mutual exclusion won't work, you will have to power =
+everything or nothing.
+
+> +	static const struct reg_sequence spk_teardown[] =3D {
+> +		REG_SEQ0(SN622X_REG_MUTE, SN622X_MUTE_ON),
+> +		REG_SEQ0(SN622X_REG_RIGHT_MUTE, SN622X_MUTE_ON),
+> +	};
+> +	/*
+> +	 * SoftMic: mute only. Writing PDE D3 on every Audacity stop races =
+the
+> +	 * next SoftMic prepare/restore and knocks SoftAmp UNATTACHED after =
+a
+> +	 * few record cycles ("jack/mic =
+=E5=A4=9A=E5=BD=95=E5=87=A0=E6=AC=A1=E5=B4=A9=E6=BA=83").
+> +	 */
+> +	static const struct reg_sequence dmic_cap_teardown[] =3D {
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_MUTE, SN622X_MUTE_ON),
+> +		REG_SEQ0(SN622X_REG_DMIC_CAP_CHR_MUTE, SN622X_MUTE_ON),
+> +	};
+> +	const struct reg_sequence *seq;
+> +	size_t seq_len;
+> +	int ret;
+> +
+> +	if (!sn622x || !sn622x->regmap || !sn622x->slave)
+> +		return;
+> +
+> +	mutex_lock(&sn622x->path_lock);
+> +
+> +	if (!sn622x_slave_attached(sn622x->slave)) {
+> +		dev_dbg(dev, "sn622x: hw_free: port %d D3/mute skipped (not =
+ATTACHED)\n",
+> +			port);
+> +		goto out_unlock;
+> +	}
+> +
+> +	ret =3D sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +					      SN622X_PAGED_QUICK_MS);
+> +	if (ret < 0) {
+> +		dev_dbg(dev, "sn622x: hw_free: port %d D3/mute skipped (paging =
+%d)\n",
+> +			port, ret);
+> +		goto out_unlock;
+> +	}
+> +
+> +	/* Active ports on SN6220: speaker playback + DMIC capture only */
+> +	switch (port) {
+> +	case SN622X_PORT_SPEAKER_PLAYBACK:
+> +		seq =3D spk_teardown;
+> +		seq_len =3D ARRAY_SIZE(spk_teardown);
+> +		break;
+> +	case SN622X_PORT_DMIC_CAPTURE:
+> +		seq =3D dmic_cap_teardown;
+> +		seq_len =3D ARRAY_SIZE(dmic_cap_teardown);
+> +		break;
+> +	default:
+> +		dev_warn(dev, "sn622x: hw_free: unknown port %d\n", port);
+> +		goto out_unlock;
+> +	}
+> +
+> +	ret =3D regmap_multi_reg_write_bypassed(sn622x->regmap, seq, =
+seq_len);
+> +	if (ret < 0) {
+> +		dev_warn(dev, "sn622x: port %d teardown failed (%d)%s\n", port, =
+ret,
+> +			 route_switch ? " (route)" : "");
+> +	} else if (port =3D=3D SN622X_PORT_DMIC_CAPTURE) {
+> +		dev_info(dev, "sn622x: port %d muted (SoftMic PDE left alone)%s\n",
+> +			 port, route_switch ? " (route switch)" : "");
+> +	} else {
+> +		dev_info(dev, "sn622x: port %d muted (speaker PDE left alone)%s\n",
+> +			 port, route_switch ? " (route switch)" : "");
+> +	}
+> +
+> +	usleep_range(1000, 1500);
+> +
+> +out_unlock:
+> +	mutex_unlock(&sn622x->path_lock);
+> +}
+> +
+> +static const char *sn622x_rate_sel_str(unsigned int v) {
+> +	switch (v & 0xffu) {
+> +	case 1:
+> +		return "48k";
+> +	case 2:
+> +		return "96k";
+> +	case 3:
+> +		return "192k";
+> +	default:
+> +		return "?";
+> +	}
+> +}
+> +
+> +static void sn622x_hw_params_speaker_playback(struct snd_soc_dai =
+*dai,
+> +					     struct snd_pcm_substream *substream,
+> +					     struct sn622x_sdca_priv *sn622x) {
+> +	struct device *dev =3D dai->dev;
+> +	unsigned int v, vlo, vhi;
+> +	int r, rlo, rhi;
+> +	bool paged_ok;
+> +
+> +	if (!sn622x_codec_diag || !sn622x->regmap)
+> +		return;
+> +
+> +	if (sn622x_mask_sdca_irqs)
+> +		sn622x_sdca_sdca_irq_mask_all(sn622x);
+
+??? what interrupts can you handle with the speaker path?
+> +
+> +	if (sn622x->slave)
+> +		dev_info(dev,
+> +			 "sn622x: diag: prelude hw_init=3D%d first_hw_init=3D%d =
+sdw_status=3D%s(%d) dev_num=3D%u dev_num_sticky=3D%u =
+card_instantiated=3D%d (paged poll %ums; next lines show =
+paging/reads)\n",
+> +			 sn622x->hw_init, sn622x->first_hw_init,
+> +			 sn622x_slave_status_sym(sn622x->slave->status),
+> +			 sn622x->slave->status,
+> +			 sn622x->slave->dev_num, sn622x->slave->dev_num_sticky,
+> +			 dai->component->card &&
+> +				 snd_soc_card_is_instantiated(dai->component->card),
+> +			 SN622X_PAGED_QUICK_MS);
+> +
+> +	paged_ok =3D sn622x->slave &&
+> +		   sn622x_sdw_prepare_paged_access(dev, sn622x->slave, false,
+> +						     SN622X_PAGED_QUICK_MS) =3D=3D 0;
+> +
+> +	if (paged_ok) {
+> +		/*
+> +		 * Do not request speaker D0 from diag. Rewriting PDE here on
+> +		 * every PipeWire open resets FUN to 0x63 and the port start
+> +		 * then drops SoftAmp. Speaker prepare owns the D0 transition.
+> +		 */
+> +
+> +		/*
+> +		 * This kernel has no regmap_write_bypassed(); use multi write (cf. =
+PWR diag).
+> +		 * Order: unmute, VOL_SECOND=3D0xfa, VOL_PRIM=3D0 (Windows =
+Speakers).
+> +		 */
+> +		 {
+> +			const struct reg_sequence mute_vol[] =3D {
+> +				REG_SEQ0(SN622X_REG_MUTE, 0),
+> +				REG_SEQ0(SN622X_REG_RIGHT_MUTE, 0),
+> +				REG_SEQ0(SN622X_REG_VOL_SECOND,
+> +					SN622X_SPK_VOL_SECOND_DEFAULT),
+> +				REG_SEQ0(SN622X_REG_VOL_PRIM,
+> +					SN622X_SPK_VOL_PRIM_DEFAULT),
+> +				REG_SEQ0(SN622X_REG_CHR_VOL_SECOND,
+> +					SN622X_SPK_CHR_VOL_SECOND_DEFAULT),
+> +				REG_SEQ0(SN622X_REG_CHR_VOL_PRIM,
+> +					SN622X_SPK_CHR_VOL_PRIM_DEFAULT),
+> +			};
+> +
+> +			r =3D regmap_multi_reg_write_bypassed(sn622x->regmap, mute_vol,
+> +							    ARRAY_SIZE(mute_vol));
+> +			if (r < 0)
+> +				dev_info(dev,
+> +					 "sn622x: diag: write MUTE/VOL_SECOND/VOL_PRIM err %d\n",
+> +					 r);
+> +			else
+> +				dev_info(dev,
+> +					 "sn622x: diag: write MUTE=3D0 VOL_SECOND=3D0xfa VOL_PRIM=3D0 =
+ok\n");
+> +		}
+> +
+> +		r =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_RATE_SEL, =
+&v);
+> +		if (r < 0)
+> +			dev_info(dev, "sn622x: diag: read RATE 0x%x err %d\n",
+> +					SN622X_REG_RATE_SEL, r);
+> +		else
+> +			dev_info(dev,
+> +					"sn622x: diag: sample_rate_sel[0x%x]=3D0x%x (%s; 1=3D48k 2=3D96k =
+3=3D192k)\n",
+> +					SN622X_REG_RATE_SEL, v & 0xffu,
+> +					sn622x_rate_sel_str(v));
+> +
+> +		rlo =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_VOL_PRIM,
+> +					   &vlo);
+> +		rhi =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_VOL_SECOND,
+> +					   &vhi);
+> +		if (rlo < 0 || rhi < 0)
+> +			dev_info(dev,
+> +				 "sn622x: diag: volume read err prim=3D%d second=3D%d\n",
+> +				 rlo, rhi);
+> +		else
+> +			dev_info(dev,
+> +				 "sn622x: diag: volume [0x%x]=3D0x%x [0x%x]=3D0x%x\n",
+> +				 SN622X_REG_VOL_PRIM, vlo & 0xffu,
+> +				 SN622X_REG_VOL_SECOND, vhi & 0xffu);
+> +		rlo =3D regmap_read_bypassed(sn622x->regmap, =
+SN622X_REG_CHR_VOL_PRIM,
+> +					   &vlo);
+> +		rhi =3D regmap_read_bypassed(sn622x->regmap, =
+SN622X_REG_CHR_VOL_SECOND,
+> +					   &vhi);
+> +		if (rlo < 0 || rhi < 0)
+> +			dev_info(dev,
+> +				 "sn622x: diag: volume read err prim=3D%d second=3D%d\n",
+> +				 rlo, rhi);
+> +		else
+> +			dev_info(dev,
+> +				 "sn622x: diag: volume [0x%x]=3D0x%x [0x%x]=3D0x%x\n",
+> +				 SN622X_REG_CHR_VOL_PRIM, vlo & 0xffu,
+> +				 SN622X_REG_CHR_VOL_SECOND, vhi & 0xffu);
+> +
+> +		r =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_MUTE, &v);
+> +		if (r < 0)
+> +			dev_info(dev, "sn622x: diag: read MUTE 0x%x err %d\n",
+> +				 SN622X_REG_MUTE, r);
+> +		else
+> +			dev_info(dev,
+> +				 "sn622x: diag: mute[0x%x]=3D0x%x (%s)\n",
+> +				 SN622X_REG_MUTE, v & 0xffu,
+> +				 (v & 0xffu) ? "muted" : "not muted");
+> +	}
+> +	r =3D -ENODEV;
+> +	v =3D 0;
+> +
+> +	/*
+> +	 * sdw_nread_no_pm() needs a programmed logical dev# for these =
+vendor/SCP
+> +	 * windows; same as paged SDCA above. Reading without dev_num hits
+> +	 * sdw_fill_msg() -EINVAL ("Invalid device for paging") and spams =
+dmesg
+> +	 * while PWR/RATE were already skipped =E2=80=94 not a topology tplg =
+defect.
+> +	 */
+> +	if (paged_ok) {
+> +		r =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_CH_ENABLE_A, =
+&v);
+> +		if (r < 0)
+> +			dev_info(dev, "sn622x: diag: read CHEN 0x%x err %d\n",
+> +				 SN622X_REG_CH_ENABLE_A, r);
+> +		else
+> +			dev_info(dev,
+> +				 "sn622x: diag: channelEnable[0x%x]=3D0x%x (bits0-1: 0x3 =3D =
+both)\n",
+> +				 SN622X_REG_CH_ENABLE_A, v & 0xffu);
+> +
+> +		r =3D regmap_read_bypassed(sn622x->regmap, SN622X_REG_CH_ENABLE_B, =
+&v);
+> +		if (r < 0)
+> +			dev_info(dev, "sn622x: diag: read CHEN 0x%x err %d\n",
+> +				 SN622X_REG_CH_ENABLE_B, r);
+> +		else
+> +			dev_info(dev,
+> +				 "sn622x: diag: channelEnable[0x%x]=3D0x%x (bits0-1: 0x3 =3D =
+both)\n",
+> +				 SN622X_REG_CH_ENABLE_B, v & 0xffu);
+> +	} else {
+> +		dev_info(dev,
+> +			 "sn622x: diag: read CHEN 0x%x/0x%x skipped (no SDW dev_num for =
+paging)\n",
+> +			 SN622X_REG_CH_ENABLE_A, SN622X_REG_CH_ENABLE_B);
+> +	}
+> +
+> +	if (!paged_ok)
+> +		dev_info(dev,
+> +			 "sn622x: diag: hint: paging not ready (dev_num) =E2=80=94 fix=20
+> +enumeration/ACPI before vendor/SDCA reads will succeed\n");
+> +
+> +	dev_info(dev,
+> +		 "sn622x: diag: dai=3D\"%s\" id=3D%d stream=3D%s (codec_diag=3D0 to =
+silence)\n",
+> +		 dai->name, dai->id, snd_pcm_stream_str(substream));
+
+sorry, this entire function looks completely empirical - the entire code =
+needs to be revisited.
+
+I'll stop the review here, there are too many problematic points in this =
+patch.
+
+
+
+
