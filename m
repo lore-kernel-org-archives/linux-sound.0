@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153155;
-	b=3ynWOaaTdA7yG4iygnR72gKfi37I7swlHcmBipAIM+pTTIyU05LeABgA3ZbuGOINBTFP
-	 d2kQNOgvPc0AMjr/w1uur+fHsFHO9QPJw7mqgBc0pYaT57Jjar8rKPupJSlAGol3JYFpe
-	 bOvP3uvQfRHYAywMX5BysXV2K14nTaesSoHgmE8oms8t81nT4vvAIMgYM3N7E6YRn5hXo
-	 qrujcXdlQ9FsT3U07ZBrdm0E3/Xg9jdZaVCXHolaZwuX5be70fuuKg9siYCP7uFxctonq
-	 a2B4sbUZ6yMBIGYcfrU9IQgVFWVvoxuQnIAC3doZIKXHlvWgH2FDeddh+vBtbR4EIMQ==
+	t=1796153158;
+	b=Q0fLjZvtdL5tNizdSbpy6dZFZDLYziw0i04klujf4FVl3BkF2pRiPRUgRUECRu09mHom
+	 tyGiMuGaTHTYci15KTBLR1COuxxTw57pAVH6TwBC/6M9A97W7DBdC3yoQKwwAc95ZH66N
+	 OgfAarCtFJXTHHEhrpBg5t/dJrTJSS5iUpkulpdc35rRQYPZ8RmvX4ywsHXMdWWIiJfYv
+	 VY1qTAhPP//iQZknpFV33txmI15IF69dNg7Z8esZEBNm6e5gI+D64N4bRSWLYcUWRAYLP
+	 cPmf0t5xOCdfBfTrk8+DcDMcFQ7/ZpRX+0WiRZ2bVsHdXz0PmG/vSvbEG+4qXG69rnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153155;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
-	b=xno/s6AgAS548YpG45omRCYkCBKvEAZlm8DANzx5Su+sAOQ2CoSVl6G06fi0V6QMWeLC
-	 k8JYwKosFYpx4EXhkI/7qfYxOGp9vC/2wRHn1Q1bGn9N+io8zoFOH+rLAJxX4kCjyz5u8
-	 JNPf5rR/lC+LKd3Y8KAs//90m4eQihKSKb8rOgOe3+xzxz0cFa+4BnK0WgUwPS4I6Duw2
-	 NmaM71fwHt/aI+8RkXPoRDl6sFAZrFPQKsmQLPGaQ/iw6/KGjwq4uwEFLkSrtMfjoAOtN
-	 wcNYalGZB6XO0PszKnPmFlamP0/08F+MxkCKT3AmFkt6w1GD70eyHcjIGVPPCp4ileg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153158;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
+	b=kz2tpE3T7HTsmLmFqVQ+SNzW2b4P40XPqmpTy2R/5sUXP7dCx1ozdTQLkl1BcxrMoilp
+	 ZQ9sajkVeJ/3WN+e3JMkahu6MqhRMr6cYolxr/ffWhWRIAWgrC23FYBgFrThnLfncbt8f
+	 KjAd4T98BvuSYPLpGC2sDuHVCr6NWob2cv6cNZ5K9CPTooeIWCHJiNa5etwMrVGED+vCh
+	 +1F+tqsw76SlnUmW5I6DtOsh9IIr9LJN5lRnqmFXbY8M2Q6CFOueP+yXzHPdtF6KDNjhW
+	 qWb/AXNONq7cTr0nnijnuKvjCklxzUOxW326OPERElm0K9Kf/JaIS1TzAzDLNGnV9xQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyJjuOJG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkBSZlZQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C76606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B6606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyJjuOJG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkBSZlZQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153155;
-	b=YKXBHR1EKGlGCv8NOgrmjR9Pa8+YOHLr+n7Am8mPR6hASRDStR7p5qsz1Rar4zzjX4Ss
-	 mdPqmxLUUtDu7BTuq3DUf/N8CCr7a2U3SJDCV7W6391GwH3R7v469oSUz+uUC/l2PEcGb
-	 NuhUJaksX69oD1xXOKrFsGp51HBcaeCICub0npcHRMZZY8ZFdWbCzoCnj8VJ7HwhRHWlA
-	 oipNUTq6MWuu/VGSXa+0EBggq8A88BR3RUPrpT4LxKQKPA8HqUvETU6IJQLHruHsJGDZn
-	 6/jA4RDV3B4i24pF2qzHzjVKDb7c/+nUbGIb1DmZ5ZHK6zQmaXbKeLzHallsqYVgWAw==
+	t=1796153158;
+	b=j2jIpSnsGlyZSGOe4LqADwO8De8y6dhkZsghj5GkmCkkABhTd/OKsrzpwH47jL8P2QQk
+	 VEbhRe5s93EE12QqUhYVE1zEU4VwDQQCH7wbp/tJj+M7nwJ8QPHxwM+Cku/ubsvuC6sIA
+	 DxVm5o4PIPHy6IlUglPlZStGSwy8ruifDGjpDmVSzs0B/lcQCqBCMAUsGIFGvyulA5WvW
+	 dHMf/BY89lWjs2pqo3uxOOlJcUnYWi4CmhtyDCwlK/Ze4Msr3DtLSq/oH7znTxNPjrC0Z
+	 bdK68IvgJJJfV2NsQiGe8sKYjCKiILqCZVXY4NwlQyDuKZj5HlgXJ9jgxV9EAgYozJg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153155;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
-	b=QULz+xgUDqWgh/eNcopxj6t21T7vhoeW56EoRI35axHtOEBuU81BQmROnlZrbzGtn1nI
-	 CmbHquwqVVpLFUXdX5VPLT40JMWavo8RWha0O3E7TV1KaD/+GZeNWGeosog3wYQx7fJ/Y
-	 5Ocz5yS67iqozjTe/3YWDP62/ALqibY/C+5EZUewlWc2mwrxac75ajgPLFXvKxDowIQ1+
-	 huMF7uTBQkktCJi23WyFkRq5uGfvmnsA8vvgn9fF5E+27wPxITqcTaMSobBLjvyys7chj
-	 7D88ROyNcTtGs/9jeJfSkFCWpY3yFY9RGIFxmVuYI271Hns1geXDwN1zRe229qrzwDQ==
+	c=relaxed/relaxed; t=1796153158;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
+	b=ef1M5iQfLl41GKATRQaF18O8J0pMYsW6WS93c60lsytXcMvEQCeGcZWUOdSnvFoh8TYy
+	 JGD3kDpk/FVzRjrAZ182rH+KXXiEH8GTNYXLjSv898HZhavBfJ0j7XCTffnsTBZeKGgqt
+	 9xIB+5rK/lQuA146hNu5QiF0335FgBHXGDlVnpqMD85jd2hZInTFZQQQMfRw4gI0cF+Ow
+	 ee7Lm/OxCAxDoshix0vokWIbYVGdO6NgRUhW10/WabBt7jsXTmPzPDljSdQpHaEdTyz1w
+	 /yjIBcud+L73JVCjd8aAvRKyjkWNKRNOyAiv1MJLTAiqlMWc186XlwbSLSJXmoo2jXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A86AD1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id D1ADA1F00897;
 	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153155;
-	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DyJjuOJGj38UKX2Qz3eEx2mxvXbsKRh7E5LiGYcuFxm/ycH8CMKmMqNvHzp8qrT7k
-	 bEB1KiMLx8hsZZwsPHmJn2+lLTW+Js137MDbTK1VbGWL+E2Xh9zA8jynqyTBy8QOEh
-	 cQrT+6d0CBYVA68Gwa6XsxQDtaUfWWW9zez2Mqhq8Lh4+LtbBv/GkwR7Bbddn1hzlS
-	 7OHuGxNDsKCkrfX+apfwWDLvuXtrlhVN8suPWLh3tRWU90zZNYdkdOaPmlo538Q3QN
-	 COQmy6m+CBneTWepFBlVnGj7toJm8L+9M8+GfYPQzUWHTBw9hYnYT5MlJLyRTEeLUR
-	 2qSAJmkJABXaw==
+	s=k20260515; t=1796153158;
+	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LkBSZlZQwQjDgQfpHrcj9IKN8CK3CzoXuKSBwb4tZgtgIX94ZKN9NYDKS0kRq0+VK
+	 lI8xLHHDHVfPBKScYjHJeeyLYBIgC7mHEg8jG3vKMzZ7oFTkF5kJEDhchMzeC6o8jL
+	 7QaVTFAKjKDZEaIAegCEksTLVfUTtblLcg4KGDIc6W+s/Y1CnvS0cZpoRjyq57/LBl
+	 8/xU7q0YUdFRi1soUUHa4oMeV8VkUDX3vAcHIiDOHJFPF442+D41+Md+6XAEmBcSgk
+	 W7d+nXVkrZ5++LOA1PmeH1aRJBxXWMdBbIbHMAtJDdAbmYyTsNdRYQZIays/iaCPjW
+	 TvQueCF4oYQ7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 386204EF59;
+	by lkml.kernel.org (Postfix) with ESMTP id 62D5A4F019;
 	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Subject: [PATCH 0/2] ASoC: fix devm use in pcm512x and wm8994
-Date: Tue, 01 Dec 2026 23:25:48 +0400
-Message-Id: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
+Date: Tue, 01 Dec 2026 23:25:49 +0400
+Subject: [PATCH 1/2] ASoC: pcm512x: Keep the no-PLL constraint in the
+ private data
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g2YKCK9irgYx6iRosPEFkG8u
- 6NdvsX/B5hEFYN3dkCUn5quSwK9MvCTW0ZB7ZOBc66Ic0LjgJ8Q0dnqsa8L4YI6XzqClIQog+7
- Prmn/tm83i9/uB5znBY60agRwAAAA
-X-Change-ID: 20261201-s2p-lpr-asoc-d83e231bc4a1
+Message-Id: <20261201-s2p-lpr-asoc-v1-1-bd21e3a7a9ae@mbzuai.ac.ae>
+References: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
 To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
  Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, 
  Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
@@ -100,46 +98,76 @@ To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>,
 Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=1204;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=2188;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=xw05a83034GZOaWnXQ4qebZcpsuY+dub4HnYDG2SZhQ=;
- b=DnkeI4xWZlJS+GejMr+lp1x5qkSV6hmS/YLJHaKQOVVfcqARY+oYv0Qiu0AzcU+2O/5HsyLQw
- XYzziwneehMDcUMaZqPCo6H+POKZkLuiI/P1SjZ7uYUTYmavQaPiBqz
+ bh=cmRGOd+eoqB/xv7pTsLndOPf2h8QI969yHrienUcmRg=;
+ b=ksInYgQz/bm4ZxQJA87s/EJEeXxZbFVGdknfLulJn6ZBUCaBHTWz6x4UsF0wm8hjxeEKog+Ex
+ SvnT7SxeM1HCHmNFAbpYf6In9paYUpk/Jn5wlx6LT3fIaSGnPh7M3+Y
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-pcm512x allocates with devm on every stream open. wm8994 gets its
-MCLK clocks with devm on the parent MFD device but keeps them in its
-own private data, which is freed first on unbind.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-I found this with spec2patch. I model-checked the probe and remove paths
-of the driver with CBMC against formal specifications of the kernel APIs
-it calls. The specifications are checked against the kernel source, and
-some of them are proved in Rocq against a transcription of the kernel
-code. I also checked lock usage separately. With the help of an AI
-coding assistant (Claude); I reviewed the analysis and the fix.
-Compile-tested only, not tested on hardware.
+pcm512x_dai_startup_master() allocates the ratnums constraint and its
+snd_ratnum with devm every time a stream is opened while the codec is
+the clock provider without the PLL. Nothing frees them, so each open
+adds two allocations that stay until the codec is unbound.
 
-To: Shenghao Ding <shenghao-ding@ti.com>
+Embed both in struct pcm512x_priv and fill them in on startup as
+before.
 
+Fixes: 8124930713f2 ("ASoC: pcm512x: Support mastering BCLK/LRCLK without using the PLL")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-Arina Kharlamova (2):
-      ASoC: pcm512x: Keep the no-PLL constraint in the private data
-      ASoC: wm8994: Put the MCLK clocks when the codec is unbound
-
  sound/soc/codecs/pcm512x.c | 13 +++++--------
- sound/soc/codecs/wm8994.c  | 15 +++++++++++++--
- 2 files changed, 18 insertions(+), 10 deletions(-)
----
-base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
-change-id: 20261201-s2p-lpr-asoc-d83e231bc4a1
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+diff --git a/sound/soc/codecs/pcm512x.c b/sound/soc/codecs/pcm512x.c
+index f6f07de133c4..dd5ba46634b1 100644
+--- a/sound/soc/codecs/pcm512x.c
++++ b/sound/soc/codecs/pcm512x.c
+@@ -51,6 +51,8 @@ struct pcm512x_priv {
+ 	struct mutex mutex;
+ 	unsigned int bclk_ratio;
+ 	int force_pll_on;
++	struct snd_ratnum rats_no_pll;
++	struct snd_pcm_hw_constraint_ratnums constraints_no_pll;
+ };
+ 
+ /*
+@@ -586,8 +588,9 @@ static int pcm512x_dai_startup_master(struct snd_pcm_substream *substream,
+ 	struct snd_soc_component *component = dai->component;
+ 	struct pcm512x_priv *pcm512x = snd_soc_component_get_drvdata(component);
+ 	struct device *dev = dai->dev;
+-	struct snd_pcm_hw_constraint_ratnums *constraints_no_pll;
+-	struct snd_ratnum *rats_no_pll;
++	struct snd_pcm_hw_constraint_ratnums *constraints_no_pll =
++		&pcm512x->constraints_no_pll;
++	struct snd_ratnum *rats_no_pll = &pcm512x->rats_no_pll;
+ 
+ 	if (IS_ERR(pcm512x->sclk)) {
+ 		dev_err(dev, "Need SCLK for master mode: %ld\n",
+@@ -603,13 +606,7 @@ static int pcm512x_dai_startup_master(struct snd_pcm_substream *substream,
+ 					   SNDRV_PCM_HW_PARAM_FRAME_BITS,
+ 					   SNDRV_PCM_HW_PARAM_CHANNELS, -1);
+ 
+-	constraints_no_pll = devm_kzalloc_obj(dev, *constraints_no_pll);
+-	if (!constraints_no_pll)
+-		return -ENOMEM;
+ 	constraints_no_pll->nrats = 1;
+-	rats_no_pll = devm_kzalloc_obj(dev, *rats_no_pll);
+-	if (!rats_no_pll)
+-		return -ENOMEM;
+ 	constraints_no_pll->rats = rats_no_pll;
+ 	rats_no_pll->num = clk_get_rate(pcm512x->sclk) / 64;
+ 	rats_no_pll->den_min = 1;
+
+-- 
+Git-157)
 
 
