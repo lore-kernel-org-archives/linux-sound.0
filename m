@@ -1,129 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796129317;
-	b=lYh7LTR15Lq5ixugtvy64RJe5BDm5L6w07cOVVkkH2QtY0DtN9UERtHAkzrY0ILz2zqo
-	 T6v9D5tXEJVOjTLV0Pb6tIa3l4l4g8yuOo+FNS0wyzz0BFuS6Ql3EukP0c3yJ1C7e76Qb
-	 uxu91RJWtavs0VGhLpXM7vzuxvn0LsHAwnKOPyNhW8KkUdl/7VRr+3ZQFoGguhrN3Nnp9
-	 5aME8ooaKs6r58ZG+JSAxHuL+NEZMz+mfxBqax7jk4auefLP4hYx+D/F/HXh/EShkANgg
-	 GdWcyAZeKQjo3kNi6v4d4444WY/5OCHKRTxVl1V6YdkWoQB+1IW09loXdx8njxQuCCQ==
+	b=QXv1BU02OIankx9J5YbAT27VAoWFj+5QSrpJWQVGowqrkUpge5TQDE4ZOu1EqwS3Bvaq
+	 2YF/de5l3RYRKm6mrL/o0WNDodZMq+gqDa/auTIvJ3b2yaXLiZQpTrjiJ5TOYDp1jyjxg
+	 sKVUyEewlys+m5BlO6K6N+2DrrFFkCUFS9BBVU4Wwv6r34YugWtY3gyoFl40BC0eAHZCN
+	 0JbanzzV4lpoJ1tOxTPKwHy6bTO/4o0JcwbYhfpSDe66X+N0yNTcbLki+mXT2OTJmU6jn
+	 4up7D5vWsT6rWqihUK2ImWoK8okV3mDRAFmDuLnPpyAv73nNBodrORz6kesMzj1mMEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796129317;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2/sjUyl3AjOqVtUlPY2RbAu/Wi14boF7Nv6tjUsPmAs=;
-	b=XqRHLPI1SV/rvGC+kWQDNb9ymBsGPxyvqmmIxIZm9J3E162gSTL9HCtiRR63ZSj6OdX8
-	 PbUphfb81Fb+SHqRrH+DLd0LJtxi/B+kaPAB3hCYlT9+d88yNGU5NUDcvtgFsk9+qGE3V
-	 WcNVef8FDOkPjEg/3pCypUSi/JkxSIu2cq8O4aGgOAY/oOFeQKJ982RrPWGEECNuLo29e
-	 fNZNpkGkeyTYU1EcyoSZWHfC66Y8ZbWGWcMCte5WJG7SjfhvMLkbH7zs5blKChdZ/kgMb
-	 JiNzBWDa6O885Geje2vIHHCbdQiygxoYJvawazq8uyub6PacylyXYFYBzFSjDMjE95w==
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=ieLseqH2w1E+7MKJbqo+vz4U0BfoeovN50HO/g6h6vo=;
+	b=Etiyi7ipPEBfGlxNYPRWCtM7Ot+i6eEeztkWVE4IZtbcYMngGkORMVWO+rv5GLzKZy0x
+	 7Wvl24GqbEgRJeE7y91+0GUsIaunFt+wJ5G7OeGBHdvDAHMlVY78ckiWjMVJOIAcfpimr
+	 3/hKw/w40Tt7E+LFIuIp8EUXOVzMql5FpRHPXCpQ7ndU0KPHlupWUvJdz1BAqyiARobOQ
+	 YbAvLstVmxJlr+zkg4kWroaUAbAuoiNZwdcRCp7CipKdurxEruU9foQG+msD/Qh4ZzDvp
+	 m8yA+QK6ma2cr0iWcJwMrfBzSNBoBmrq0VT62B3Op/uyP49LkXfVZVCHtl0KQIzycMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oNg+tD27;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dmy9jbkk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674A3606BBF8
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 12:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674A3606BBF8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oNg+tD27;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dmy9jbkk
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQ7F03856894
-	for <linux-sound@vger.kernel.org>; Tue, 1 Dec 2026 12:48:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=2/sjUyl3AjO
-	qVtUlPY2RbAu/Wi14boF7Nv6tjUsPmAs=; b=oNg+tD27bWc1oV5swErBYoiZPyf
-	GaxfLmQ8xXDUAEgBtFrpAho49sMD6VON/VyDK2BmlXmHYTC1sACQbiCLBOIVxHuk
-	CZGnnyAITKtRk6yZjQ4oNnmlhIe/uEci2ROdZH/XJEusNfHiQDnyka5y/6O6l5X7
-	1kJJyj2kmUWVQYPCnx4a6BGmqNFp56uI+na5caq/3vlXsmb8oU/tSHa6+cV/c20/
-	b162Y8PkyWCKvl1qommWY0iP61XSoPKgvKZ2WkhOMKcNcAoNMY7wl/UsPLu0kw+7
-	IP10iSxi9p1o5VcXy2+8Ym3s/MYYAzLq54RPhT8jxk9j+ecIGZi69dPvXjQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng14mn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 12:48:34 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93cb7f9bb86so2208534585a.2
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 04:48:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129313; x=1796734113; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2/sjUyl3AjOqVtUlPY2RbAu/Wi14boF7Nv6tjUsPmAs=;
-        b=dmy9jbkkKBQoKtPG9kMWSr9loi/bb4G1uyl1CZM35l1/j9H33YLweN7ysw3njBoVCV
-         L+FAuDAdzHnKWKRdIl5FTtia9B+3iUjBsBXED+LEk/OpLuVowJKYqwvW+8AN0PwGXHMZ
-         B8tZNikXw/EwfeL+3NhCIdzz4v9sigYXIgsokgg4YhNON2uqdJfKlQe8m0vyLYSWgnyD
-         envx83/75l7DrgABV9hrGVY3003seRj0dv0pm5jn3MvexqzUGC0eMxpxktLIufYZoj6l
-         bpdx8KZxICOWCNZjHiQykhmnM768jH8Xa3EMFw8lxHIPVkRsvMkWldFvMU3hL3GIrdp8
-         4lBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129313; x=1796734113;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2/sjUyl3AjOqVtUlPY2RbAu/Wi14boF7Nv6tjUsPmAs=;
-        b=Q1yJhqAas7GqmqlmrVWUBL+n1Ts4/EdOJ73nD1lTemKY4FOMdyE1x8TgZxzBJTPEcD
-         yu5SJgbHk7buY4BONX4K6XxOH4nRasulAqfegQXrbh2sfJsFbyPQH6BE+jZ7uF9/KNkv
-         gKCmc23ennyNEWmNCV2OeGbxRngr9LdzWfwEKnrLO3d1vQb3s1H+fI/VzljaGZ6wzLBL
-         2lNUVYuoHe2i5M/PN9b5h8K5vWva0OwTu140u7jvlg8erMQqxLNcM/4eQxHwyaB7vJp+
-         VAVXkOoCwy4nLMoio8wSMyXg2sNzowKg4qUBhSD4TGIJZf9mdH4lidC8tTDXbY0Ho1kz
-         E4Hw==
-X-Forwarded-Encrypted: i=1; AL+hErHTGA0mfMN/lgYHruwnd9UFPtTKK63j2g2ag7L0x54gauRFDEk/9MVtF1kNxe5GtG9gWJgbDGGbrMp9gg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZrxUR7IcPAz25S0i7R+AuOz62/yqfAR2u1qFeReDodi0194PZ
-	aOPH/tDLzUbBTesdDsWrEYh1tJ98a8nnWsFNVI9zurSSk35F03nvBFdUex1JBo+A8XQ09X4IiXu
-	JeITfGTQg5mTkDAMu8lZAsDBVQHA6s/YFeGC8VJirToyF1fLB8lIxii6wf0vHQPy49w==
-X-Gm-Gg: AZFdTZflhwtK5Cb/qq0pDX3rWSFUZGDgYqGispfHjdz4R99imfvLjBvQVFLu1uMDpX7
-	NEDfgAFw0cp+bRUosN+1hvo7pzsAZFvndIoeD1UdztONg1MvZ6jyLA/qtug4xtUEprwmgZVPoWT
-	jx6EytcGUXEsksjYhrpnVNqoMAZ1RPXYoEm44Kraj8HHT3Yi3cjMotkkO0bExhZfbXTKxd3gltk
-	Wx/6IJeS3WFdWZQ+qBb2RVXJpObeyyC0y3jZzbSIlwVFoxQhkzuRJ30gdourC5879CPCMHop6Sh
-	YJpjxyDyFHw3gTALCiYKIPAar78OYKKdb/MQYcVNAthZ6Xu4tTrXFhbTV9J6sO/p3mlYWyE2rTt
-	ctbcUgXrQ3MrbXYBLCNXAvl0l5HNn5E6g0db5xBmVVLNCmeUg8+nYRPV2EcEqE6TS
-X-Received: by 2002:a05:620a:6493:b0:940:e34a:aead with SMTP id af79cd13be357-949ba80fa2fmr6222582185a.5.1796129313422;
-        Tue, 01 Dec 2026 04:48:33 -0800 (PST)
-X-Received: by 2002:a05:620a:6493:b0:940:e34a:aead with SMTP id af79cd13be357-949ba80fa2fmr6222576885a.5.1796129312843;
-        Tue, 01 Dec 2026 04:48:32 -0800 (PST)
-Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm1131892375e9.10.2026.12.01.04.48.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:48:32 -0800 (PST)
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>
-Subject: [PATCH v4 18/24] ASoC: qcom: audioreach: add live speaker temperature (T0) readback
-Date: Tue,  1 Dec 2026 12:47:47 +0000
-Message-ID: <20261201124753.196748-19-srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29D9460A2611;
+	Tue,  1 Dec 2026 12:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D9460A2611
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
+ (Coremail) ; Tue, 1 Dec 2026 20:48:32 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 20:48:32 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: ALSA: vx: vx_free_pipe() kfrees pipes with no lock common to the
+  threaded IRQ pipe walker (UAF)
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+X-CM-CTRLMSGS: =?B?PNWnzziH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -133,268 +56,174 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: ylwuSwxb2MkKHriDW5ELfl0ZOOsLWxkM
-X-Proofpoint-GUID: ylwuSwxb2MkKHriDW5ELfl0ZOOsLWxkM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX4hKaENSf5NzC
- SQqmoszb4bpAUPrrQUQio7dgP3MzwMVDqtyuL8Y44p8kBW6eost8n4YzA1I7l/MhwVdlDQLUH4d
- 0+W3Coyk/ZOgP+NJLdakhazcvbMmf2e77lg1PrT19Yr+klG1oopx7jN+jQb5UuGKXrdRBvpXwuV
- kpQ3ouj5IKJA0O16hfrfR9AWeGzJBr0dhxZ3KxcVNLG9NDaWg+JOyN4m2rK1j/cOjF9f+G4JNqG
- 3Wt+PkfEzIrIpTIUQ6WpXdYMByzsj5A51TgwLCZWITwC3Ix+Hlggwr/m8R+aIQKKjjpVopU0/nK
- KegXAjPU5PEA403GtFwEXTedYsZ02bzyQRYKDezchOk/AN2QDnVkjQ6HzRBD0oBgqE0ATmiCZDW
- GJ7xs7KMHOIhi6Z1JNJ8auOAQmOHIYaSJuowY+iwxuahjj0EcFA17i+cKwsmFq2WvrEGmmuEo0D
- NmYx17c37qntRg0ttYg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX13s8/StS8o/Q
- P6Z23paDrWNMZjsXvyvtQqYUfaEppE+gJhoJGIEbcY9OlV0P3DYj7AWGr25nC5mp+Z4xAcXqg2k
- rDcDCGTQRFnNRmZ3Y62dJLKImgWo5Ic=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ec222 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=jt9GbcDmORiCJNAdx5sA:9
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010050
+Message-ID: <32ce8814.4be1.1a231a64f86.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IAEQrMCm7c4gwg5r0QY1AA--.10802W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQQIB2sOUnRTXwABsE
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-A calibration needs each speaker's die temperature when R0 is measured,
-so that the R0/T0 pair given back to the DSP is consistent.
-
-Let the machine driver register the speakers' thermal zones in VI
-channel order with audioreach_sp_register_speaker_map(), and expose
-their temperatures in Q6 format as a read-only "Speaker Protection T0"
-control. Record T0 with R0 when a calibration completes. A slot that
-cannot be read reports 0.
-
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202611231947.lq10qE2P-lkp@intel.com/
----
- sound/soc/qcom/qdsp6/audioreach.c | 66 ++++++++++++++++++++++++++++++-
- sound/soc/qcom/qdsp6/audioreach.h |  5 +++
- sound/soc/qcom/qdsp6/q6apm-dai.c  |  7 ++++
- sound/soc/qcom/qdsp6/topology.c   | 41 +++++++++++++++++++
- 4 files changed, 117 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 42e542f30591..3974191f9c53 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -2,9 +2,11 @@
- // Copyright (c) 2020, Linaro Limited
- 
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/soc/qcom/apr.h>
-+#include <linux/thermal.h>
- #include <linux/workqueue.h>
- #include <sound/soc.h>
- #include <sound/soc-dai.h>
-@@ -44,6 +46,13 @@ struct sp_vi_r0t0_cfg {
- static struct sp_vi_r0t0_cfg sp_vi_r0t0_cfg;
- static DEFINE_MUTEX(sp_vi_r0t0_cfg_lock);
- 
-+/* Speakers' thermal zones in VI channel order, set by the machine driver */
-+static struct {
-+	struct thermal_zone_device	*tz[MAX_SP_VI_SPEAKERS];
-+	unsigned int			 num;
-+} sp_speaker_map;
-+static DEFINE_MUTEX(sp_speaker_map_lock);
-+
- /* SubGraph Config */
- struct apm_sub_graph_data {
- 	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1579,6 +1588,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
- 	}
- }
- 
-+int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
-+				       unsigned int num)
-+{
-+	unsigned int i;
-+
-+	if (num > MAX_SP_VI_SPEAKERS)
-+		return -EINVAL;
-+
-+	guard(mutex)(&sp_speaker_map_lock);
-+
-+	for (i = 0; i < num; i++)
-+		sp_speaker_map.tz[i] = tzs[i];
-+	for (; i < MAX_SP_VI_SPEAKERS; i++)
-+		sp_speaker_map.tz[i] = NULL;
-+	sp_speaker_map.num = num;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(audioreach_sp_register_speaker_map);
-+
-+/* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be read */
-+int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
-+{
-+	unsigned int i, n;
-+
-+	guard(mutex)(&sp_speaker_map_lock);
-+
-+	n = min(count, sp_speaker_map.num);
-+	for (i = 0; i < n; i++) {
-+		int mdeg;
-+
-+		if (sp_speaker_map.tz[i] &&
-+		    !thermal_zone_get_temp(sp_speaker_map.tz[i], &mdeg))
-+			vals[i] = div_s64((s64)mdeg * 64, 1000);
-+		else
-+			vals[i] = 0;
-+	}
-+	for (; i < count; i++)
-+		vals[i] = 0;
-+
-+	return n;
-+}
-+EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
-+
- int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
- {
- 	struct sp_vi_r0t0_cfg new = {};
-@@ -1644,6 +1697,7 @@ void audioreach_vi_calibration_event(struct device *dev,
- 				     const struct event_id_vi_per_spkr_calibration *cali,
- 				     u32 num_ch)
- {
-+	long t0_live[MAX_SP_VI_SPEAKERS];
- 	bool decisive = true;
- 	bool success = true;
- 	unsigned int i;
-@@ -1704,12 +1758,20 @@ void audioreach_vi_calibration_event(struct device *dev,
- 			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
- 	}
- 
--	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
-+	/*
-+	 * Only a run where every speaker succeeded gives a usable R0/T0 set.
-+	 * The DSP reports only R0, so pair it with the speakers' last T0
-+	 * reading; a zone that cannot be read gives T0 = 0.
-+	 */
- 	if (success) {
-+		audioreach_get_sp_vi_t0(t0_live, num_ch);
-+
- 		guard(mutex)(&sp_vi_r0t0_cfg_lock);
- 		sp_vi_r0t0_cfg.num_ch = num_ch;
--		for (i = 0; i < num_ch; i++)
-+		for (i = 0; i < num_ch; i++) {
- 			sp_vi_r0t0_cfg.r0_cali_q24[i] = cali->cali_param[i].r0_cali_q24;
-+			sp_vi_r0t0_cfg.t0_cali_q6[i] = (s16)t0_live[i];
-+		}
- 	}
- 
- 	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 1a79d51e4ea0..2136075d0e87 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -9,6 +9,7 @@
- #include "q6dsp-common.h"
- struct q6apm;
- struct q6apm_graph;
-+struct thermal_zone_device;
- 
- /* Module IDs */
- #define MODULE_ID_WR_SHARED_MEM_EP	0x07001000
-@@ -1136,6 +1137,10 @@ u32 audioreach_get_sp_operation_mode(void);
- int audioreach_trigger_sp_calibration(void);
- void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count);
- int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count);
-+int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
-+				       unsigned int num);
-+int audioreach_get_sp_vi_t0(long *vals, unsigned int count);
-+int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component);
- void audioreach_vi_calibration_event(struct device *dev,
- 				     const struct event_id_vi_per_spkr_calibration *cali,
- 				     u32 num_ch);
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index f7ac0b455b2d..c9edcc8c72ad 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -20,6 +20,7 @@
- #include <sound/soc-dapm.h>
- #include <asm/div64.h>
- #include <asm/dma.h>
-+#include "audioreach.h"
- #include "q6apm.h"
- #include "q6dsp-common.h"
- 
-@@ -1328,8 +1329,14 @@ static const struct snd_compress_ops q6apm_dai_compress_ops = {
- 	.copy		= q6apm_compr_copy,
- };
- 
-+static int q6apm_dai_component_probe(struct snd_soc_component *component)
-+{
-+	return audioreach_add_sp_telemetry_controls(component);
-+}
-+
- static const struct snd_soc_component_driver q6apm_fe_dai_component = {
- 	.name		= DRV_NAME,
-+	.probe		= q6apm_dai_component_probe,
- 	.open		= q6apm_dai_open,
- 	.close		= q6apm_dai_close,
- 	.prepare	= q6apm_dai_prepare,
-diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index f9a3e9cf4119..a8fdd73cdecd 100644
---- a/sound/soc/qcom/qdsp6/topology.c
-+++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1527,6 +1527,47 @@ static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
- 	return 1;
- }
- 
-+/* Live T0 per speaker in Q6 (degC * 64), 0 if it cannot be read */
-+static int audioreach_info_sp_t0(struct snd_kcontrol *kcontrol,
-+				 struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = MAX_SP_VI_SPEAKERS;
-+	uinfo->value.integer.min = S32_MIN;
-+	uinfo->value.integer.max = S32_MAX;
-+
-+	return 0;
-+}
-+
-+static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_value *ucontrol)
-+{
-+	audioreach_get_sp_vi_t0(ucontrol->value.integer.value,
-+				MAX_SP_VI_SPEAKERS);
-+
-+	return 0;
-+}
-+
-+static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
-+	{
-+		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name	= "Speaker Protection T0",
-+		.access	= SNDRV_CTL_ELEM_ACCESS_READ |
-+			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info	= audioreach_info_sp_t0,
-+		.get	= audioreach_get_sp_t0,
-+	},
-+};
-+
-+/* Kept apart from the topology SP controls, so FEs have them without it */
-+int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component)
-+{
-+	return snd_soc_add_component_controls(component,
-+					      audioreach_sp_telemetry_controls,
-+					      ARRAY_SIZE(audioreach_sp_telemetry_controls));
-+}
-+EXPORT_SYMBOL_GPL(audioreach_add_sp_telemetry_controls);
-+
- static int audioreach_control_load_mix(struct snd_soc_component *scomp,
- 				       struct snd_ar_control *scontrol,
- 				       struct snd_kcontrol_new *kc,
--- 
-2.53.0
-
+VGhlIFZYIGRyaXZlciBmYW1pbHkgKHNvdW5kL2RyaXZlcnMvdng6IFZYUG9ja2V0IFBDTUNJQSBh
+bmQgdngyMjIgUENJLApzaGFyZWQgdnhfcGNtLmMpIG1hbmFnZXMgaXRzIGF1ZGlvIHBpcGVzIChz
+dHJ1Y3QgdnhfcGlwZSkgaW4KY2hpcC0+cGxheWJhY2tfcGlwZXNbXSAvIGNoaXAtPmNhcHR1cmVf
+cGlwZXNbXSBhcnJheXMgd2l0aCBubyBsb2NrCnNoYXJlZCBiZXR3ZWVuIHRoZSBvcGVuL2Nsb3Nl
+IHBhdGhzIGFuZCB0aGUgaW50ZXJydXB0IGRlbGl2ZXJ5IHBhdGg6CgogIC0gY2xvc2U6IHZ4X3Bj
+bV9wbGF5YmFja19jbG9zZSgpICh2eF9wY20uYzo1NTctNTc0KSAvCiAgICB2eF9wY21fY2FwdHVy
+ZV9jbG9zZSgpICh2eF9wY20uYzo5NDgtOTc1KSBjbGVhciB0aGVpciBhcnJheSBzbG90CiAgICAo
+TDU2OCAvIEw5NTcpIGFuZCBjYWxsIHZ4X2ZyZWVfcGlwZSgpLCB3aGljaCBzZW5kcyB0aGUgRlJF
+RV9QSVBFCiAgICBoYXJkd2FyZSBtZXNzYWdlIGFuZCB0aGVuIGtmcmVlcyB0aGUgcGlwZSAodnhf
+cGNtLmM6NDQzLTQ1NCwKICAgIGtmcmVlIGF0IEw0NTEpIC0tIGFsbCB1bmxvY2tlZC4KCiAgLSBp
+bnRlcnJ1cHQ6IHNuZF92eF90aHJlYWRlZF9pcnFfaGFuZGxlcigpICh2eF9jb3JlLmM6NDg5LTUy
+MywgYQogICAgcmVxdWVzdF90aHJlYWRlZF9pcnEgaGFuZGxlciAtLSBwcm9jZXNzIGNvbnRleHQs
+IHZ4cG9ja2V0LmM6MTk3IC8KICAgIHZ4MjIyLmM6MTMyKSAtPiB2eF9wY21fdXBkYXRlX2ludHIo
+KSAodnhfcGNtLmM6MTA4Mi0xMTM0KSByZWFkcwogICAgY2hpcC0+cGxheWJhY2tfcGlwZXNbcF0g
+LyBjaGlwLT5jYXB0dXJlX3BpcGVzW2ldIHVubG9ja2VkIChMMTEyMCAvCiAgICBMMTEzMCksIGRl
+cmVmZXJlbmNlcyBwaXBlLT5zdWJzdHJlYW0gKEwxMTIxL0wxMTMxKSwgYW5kIGRyaXZlcyB0aGUK
+ICAgIHBpcGVzOiB2eF9wY21fcGxheWJhY2tfdHJhbnNmZXIoKSAoTDY3Ni02OTEpIHJlLXJlYWRz
+CiAgICBwaXBlLT5wcmVwYXJlZCBvbiBldmVyeSBjaHVuayBvZiBpdHMgbXVsdGktY2h1bmsgRE1B
+IGxvb3AgYW5kCiAgICB2eF9wY21fcGxheWJhY2svY2FwdHVyZV91cGRhdGUoKSByZWFkIHBpcGUt
+PnJ1bm5pbmcgYW5kIHRoZQogICAgcnVudGltZS4gIFRoZSBjYXB0dXJlIGxvb3Agd2Fsa3MgRVZF
+UlkgY2FwdHVyZSBwaXBlIG9uIEVWRVJZCiAgICBpbnRlcnJ1cHQuCgpUaGUgb25seSBsb2NrIGlu
+IHRoZSBkcml2ZXIsIGNoaXAtPmxvY2ssIGd1YXJkcyBoYXJkd2FyZSBtZXNzYWdlCnRyYW5zYWN0
+aW9ucyAodnhfc2VuZF9tc2coKSwgdnhfY29yZS5jOjM0NS0zNDk7IHRoZSBETUEgY2h1bmsKdHJh
+bnNmZXIsIHZ4X3BjbS5jOjYzMykgLS0gaXQgZG9lcyBub3QgY292ZXIgdGhlIGFycmF5IHJlYWRz
+LCB0aGUKcGlwZSBkZXJlZmVyZW5jZXMsIHRoZSAtPnByZXBhcmVkLy0+cnVubmluZyBjaGVja3Ms
+IHRoZSB1bmxvY2tlZApwaXBlLT5yZWZlcmVuY2VzIHJlZmNvdW50ICh2eF9wY20uYzo5MjAvOTY2
+KSwgb3IgdGhlIGtmcmVlLiAgQmVjYXVzZQpwaXBlLT5wcmVwYXJlZCBpcyBzZXQgaW4gdnhfcGNt
+X3ByZXBhcmUoKSAoTDg0NCkgYW5kIE5FVkVSIGNsZWFyZWQKYW55d2hlcmUsIGEgc3RyZWFtIHRo
+YXQgd2FzIG1lcmVseSBvcGVuZWQgYW5kIHByZXBhcmVkIGtlZXBzIHRoZSBJUlEKdGhyZWFkIGlu
+c2lkZSB0aGUgbXVsdGktY2h1bmsgdHJhbnNmZXIgbG9vcCBldmVuIGFmdGVyIHRoZSBzdHJlYW0g
+aGFzCmJlZW4gc3RvcHBlZDogcGNtIGNsb3NlIGZpcnN0IHN0b3BzIHRoZSBzdHJlYW0gYW5kIHRo
+ZW4gdW5wdWJsaXNoZXMKYW5kIGtmcmVlcyB0aGUgcGlwZSwgYW5kIHRoZSBjbG9zZSBzaWRlJ3Mg
+dnhfc2VuZF9tc2coKSBzZXJpYWxpemVzCmFnYWluc3QgdGhlIElSUSB0aHJlYWQncyBjaHVuayB0
+cmFuc2FjdGlvbiBvbiBjaGlwLT5sb2NrIC0tIHNvIHRoZQprZnJlZSBsYW5kcyBleGFjdGx5IGF0
+IGEgY2h1bmsgYm91bmRhcnksIGFuZCB0aGUgSVJRIHRocmVhZCdzIG5leHQKbG9vcCBpdGVyYXRp
+b24gcmVhZHMgdGhlIGZyZWVkIHBpcGUgKFVBRiBhdCB2eF9wY20uYzo2ODMgYW5kIGluc2lkZQp2
+eF9wc2V1ZG9fZG1hX3dyaXRlKCkpLiAgVGhlIGNhcHR1cmUgc2lkZSBoYXMgdGhlIG5hcnJvd2Vy
+CmxvYWQtcG9pbnRlci12cy1mcmVlIHdpbmRvdyAodnhfcGNtX2NhcHR1cmVfdXBkYXRlKCkgZWFy
+bHktcmV0dXJucyBvbgpwaXBlLT5ydW5uaW5nLCBidXQgdGhhdCByZWFkIGl0c2VsZiBpcyBhZ2Fp
+bnN0IGZyZWVkIG1lbW9yeSBvbmNlIHRoZQpmcmVlIHdpbnMgdGhlIHJhY2UpLiAgTm8gcHJpdmls
+ZWdlcyBhcmUgbmVlZGVkIGZvciB0aGUgY2xvc2Ugc2lkZTsKVlhQb2NrZXQvdngyMjIgaGFyZHdh
+cmUgaXMgcmVxdWlyZWQgZm9yIGFueSBvZiB0aGlzIHRvIGJlIHJlYWNoYWJsZS4KClRoaXMgaXMg
+YSByZXBvcnQtZmlyc3Qgc3VibWlzc2lvbjogbm8gcmVwcm9kdWNlciBpcyBhdHRhY2hlZCwgYmVj
+YXVzZQp0aGUgaGFyZHdhcmUgY2Fubm90IGJlIGVtdWxhdGVkOyB0aGUgYW5hbHlzaXMgYmVsb3cg
+aXMgY29tcGxldGUgYW5kCnRoZSBwYXRjaCBhdCB0aGUgZW5kIGlzIHByb3ZpZGVkIGZvciBkaXJl
+Y3QgdGVzdGluZyBieSBhbnlvbmUgd2l0aCB0aGUKaGFyZHdhcmUuCgpUaGUgZGV0YWlsZWQgZGVz
+Y3JpcHRpb246CgoqIFRlc3QgZW52aXJvbm1lbnQgLyBhZmZlY3RlZCB2ZXJzaW9uIChzdGlsbCBw
+cmVzZW50IGFzIG9mIDcuNC1yYzUpCgogIFN0YXRpYyBhbmFseXNpcyBvbiB2YW5pbGxhIG1haW5s
+aW5lIDcuMzsgc291bmQvZHJpdmVycy92eC92eF9wY20uYwogIGFuZCB2eF9jb3JlLmMgYXJlIGJ5
+dGUtaWRlbnRpY2FsIGJldHdlZW4gdGhlIGF1ZGl0ZWQgdHJlZSBhbmQgdGhlCiAgdmFuaWxsYSA3
+LjMgdmVyaWZpY2F0aW9uIHRyZWUuICBOb3QgZHluYW1pY2FsbHkgdmVyaWZpZWQ6IFFFTVUgeDg2
+CiAgaGFzIG5vIFZYUG9ja2V0IChQQ01DSUEpIG9yIHZ4MjIyIChQQ0kpIGVtdWxhdGlvbiwgYW5k
+IG5vIG90aGVyCiAgaW4tdHJlZSB1c2VyIG9mIHRoZSB2eCBjb3JlIGV4aXN0cy4KCiogTWVjaGFu
+aXNtCgogIC0gZnJlZSBzaWRlIChwcm9jZXNzIGNvbnRleHQpOiBwY20gY2xvc2UgLT4KICAgIHNu
+ZF9wY21fcmVsZWFzZSgpIC0+IHNuZF9wY21fcmVsZWFzZV9zdWJzdHJlYW0oKSAtPgogICAgc25k
+X3BjbV9kcm9wKCkgKHN0b3BzIHRoZSBzdHJlYW07IG5vdGUgdngncyB0cmlnZ2VyKFNUT1ApIGNs
+ZWFycwogICAgcGlwZS0+cnVubmluZyBidXQgbm90aGluZyBjbGVhcnMgcGlwZS0+cHJlcGFyZWQp
+IC0+CiAgICBvcHMtPmNsb3NlOiB2eF9wY21fcGxheWJhY2tfY2xvc2UoKTogTDU2OAogICAgY2hp
+cC0+cGxheWJhY2tfcGlwZXNbcGlwZS0+bnVtYmVyXSA9IE5VTEwgKHVubG9ja2VkKSwgTDU2OQog
+ICAgdnhfZnJlZV9waXBlKCk6IEwzNDUgdnhfc2VuZF9tc2coKSA9IGd1YXJkKG11dGV4KSgmY2hp
+cC0+bG9jaykKICAgICsgaGFyZHdhcmUgdHJhbnNhY3Rpb24sIHRoZW4gTDQ1MSBrZnJlZShwaXBl
+KSAtLSBvdXRzaWRlIGFueSBsb2NrCiAgICB0aGF0IHRoZSBJUlEgc2lkZSByZXNwZWN0cy4gIHZ4
+X3BjbV9jYXB0dXJlX2Nsb3NlKCkgTDk1Ny9MOTczIGlzCiAgICB0aGUgY2FwdHVyZS1zaWRlIGVx
+dWl2YWxlbnQuCgogIC0gSVJRIHNpZGUgKHRocmVhZGVkIGhhbmRsZXIsIHByb2Nlc3MgY29udGV4
+dCBvbiBhbm90aGVyIENQVSk6CiAgICB2eF9wY21fdXBkYXRlX2ludHIoKTogTDExMjAvTDExMzAg
+bG9hZCBwaXBlIGZyb20gdGhlIGFycmF5CiAgICB1bmxvY2tlZDsgTDExMjEvTDExMzEgZGVyZWZl
+cmVuY2UgcGlwZS0+c3Vic3RyZWFtOwogICAgdnhfcGNtX3BsYXliYWNrX3RyYW5zZmVyKCkgcGFz
+c2VzIHRoZSBwaXBlLT5wcmVwYXJlZCBjaGVjayBhdAogICAgTDY4MyAocHJlcGFyZWQgaXMgbmV2
+ZXIgY2xlYXJlZCkgYW5kIHJ1bnMgdGhlIEw2ODUtNjkwIGNodW5rCiAgICBsb29wLCBlYWNoIGl0
+ZXJhdGlvbiB0YWtpbmcgY2hpcC0+bG9jayBmb3IgdGhlIERNQSB0cmFuc2FjdGlvbgogICAgKHZ4
+X3BjbS5jOjYzMykuICBUaGUgY2xvc2Ugc2lkZSdzIHZ4X3NlbmRfbXNnKCkgd2FpdHMgb24KICAg
+IGNoaXAtPmxvY2sgYXQgZXhhY3RseSBhIGNodW5rIGJvdW5kYXJ5LCBjb21wbGV0ZXMgRlJFRV9Q
+SVBFIGFuZAogICAga2ZyZWUocGlwZSksIGFuZCB0aGUgSVJRIHRocmVhZCdzIG5leHQgaXRlcmF0
+aW9uIGRlcmVmZXJlbmNlcyB0aGUKICAgIGZyZWVkIHBpcGUgKEw2ODMgLT4gdnhfcHNldWRvX2Rt
+YV93cml0ZShjaGlwLCBydW50aW1lLCBwaXBlLCAuLi4pCiAgICBpbnNpZGUgdGhlIHN0aWxsLWhl
+bGQgY2hpcC0+bG9jaykuCgogIC0gdGhlIHNhbWUgdW5sb2NrZWQgcGF0dGVybiBhbHNvIGxlYXZl
+cyB0aGUgc2hhcmVkIG1vbml0b3JpbmcKICAgIHBpcGUncyBwaXBlLT5yZWZlcmVuY2VzIHJlZmNv
+dW50IG5vbi1hdG9taWMgKEw5MjAgaW5jcmVtZW50LAogICAgTDk2NiBkZWNyZW1lbnQpLgoKICBX
+aGF0IGNoaXAtPmxvY2sgZG9lcyBOT1QgY292ZXIgaXMgZGVjaXNpdmUgaGVyZTogdGhlIGFycmF5
+IHB1Ymxpc2gvCiAgdW5wdWJsaXNoLCB0aGUgcGlwZSBmaWVsZCBkZXJlZmVyZW5jZXMsIGFuZCB0
+aGUga2ZyZWUgYXJlIGFsbAogIG91dHNpZGUgaXQgb24gYm90aCBzaWRlczsgVlhfU1RBVF9JU19T
+VEFMRSAoY2hlY2tlZCBhdCBoYW5kbGVyCiAgZW50cnkpIG9ubHkgZ2F0ZXMgZGV2aWNlIHJlbW92
+YWwsIG5vdCBjbG9zZS4KCiogVHJpZ2dlciBtb2RlbAoKICBWWFBvY2tldC92eDIyMiBwcmVzZW50
+IGFuZCBib3VuZDsgYSBwbGF5YmFjayBzdHJlYW0gb3BlbmVkIGFuZAogIHByZXBhcmVkIChEU1Ag
+aW50ZXJydXB0cyBrZWVwIHRoZSB0aHJlYWRlZCBoYW5kbGVyIGluc2lkZSB0aGUKICB0cmFuc2Zl
+ciBsb29wKTsgY2xvc2UoZmQpIChvciBkcm9wK2Nsb3NlKSB3aGlsZSB0aGUgaGFuZGxlciBpcwog
+IHByb2Nlc3NpbmcgLS0gdGhlIGNodW5rLWJvdW5kYXJ5IHNlcmlhbGl6YXRpb24gbWFrZXMgdGhl
+IGZyZWUgbGFuZAogIGJldHdlZW4gdHdvIElSUSBpdGVyYXRpb25zLiAgQ2FwdHVyZSBzaWRlOiBh
+bnkgaW50ZXJydXB0IGFycml2aW5nCiAgd2hpbGUgY2xvc2UgZnJlZXMgdGhlIHBpcGUuICBDb25z
+ZXF1ZW5jZTogdXNlLWFmdGVyLWZyZWUKICByZWFkL3dyaXRlIG9uIHN0cnVjdCB2eF9waXBlIGFu
+ZCwgdmlhIHRoZSBzdGFsZSBwaXBlLCBvbiB0aGUKICBydW50aW1lIGJ1ZmZlcnMgKHRoZSBwc2V1
+ZG8tRE1BIHBhdGggcmVhZHMvd3JpdGVzIHJ1bnRpbWUtPmRtYV9hcmVhCiAgdGhyb3VnaCB0aGUg
+ZnJlZWQgcGlwZSdzIGZpZWxkcykgLS0gbWVtb3J5IGNvcnJ1cHRpb24gYW5kIGNyYXNoLAogIHRy
+aWdnZXJhYmxlIGJ5IGFuIHVucHJpdmlsZWdlZCBsb2NhbCB1c2VyLgoKKiBQYXRjaAoKICB2eF9w
+Y21fcGxheWJhY2svY2FwdHVyZV9jbG9zZSgpIHVucHVibGlzaCBhbmQga2ZyZWUgcGlwZXMgd2hp
+bGUKICB2eF9wY21fdXBkYXRlX2ludHIoKSAodGhyZWFkZWQgSVJRKSB3YWxrcyB0aGUgcGlwZSBh
+cnJheXMgYW5kCiAgZGVyZWZlcmVuY2VzIHRoZSBwaXBlcyB3aXRoIG5vIGxvY2sgY29tbW9uIHRv
+IHRoZSB0d28gc2lkZXM7IHRoZQogIG11bHRpLWNodW5rIERNQSBsb29wIGtlZXBzIHVzaW5nIHBp
+cGUtPnByZXBhcmVkIChuZXZlciBjbGVhcmVkKSBldmVuCiAgZm9yIHN0b3BwZWQgc3RyZWFtcywg
+YW5kIHRoZSBjbG9zZSBzaWRlJ3Mgdnhfc2VuZF9tc2coKSBzZXJpYWxpemVzIG9uCiAgY2hpcC0+
+bG9jayBleGFjdGx5IGF0IGEgY2h1bmsgYm91bmRhcnksIHNvIHRoZSBrZnJlZSBsYW5kcyBiZXR3
+ZWVuCiAgdHdvIElSUSBpdGVyYXRpb25zIC0tIHVzZS1hZnRlci1mcmVlIG9uIHN0cnVjdCB2eF9w
+aXBlIGFuZCwgdGhyb3VnaAogIGl0LCBvbiB0aGUgcnVudGltZSBidWZmZXJzLgoKICBBZGQgcGNt
+X2xvY2sgdG8gc3RydWN0IHZ4X2NvcmU7IHRha2UgaXQgaW4gdGhlIHBpcGUgcHVibGlzaC91bnB1
+Ymxpc2gvCiAgZnJlZSBwYXRocywgYXJvdW5kIHRoZSBwaXBlIHdhbGtzIGluIHZ4X3BjbV91cGRh
+dGVfaW50cigpLCBhbmQgYXJvdW5kCiAgdGhlIHBpcGUtPnJlZmVyZW5jZXMgdXBkYXRlcy4gIENs
+ZWFyIHBpcGUtPnByZXBhcmVkIG9uIHRyaWdnZXIgU1RPUC4KICBPcmRlcmluZyBpcyB1bmlmb3Jt
+bHkgcGNtX2xvY2sgLT4gY2hpcC0+bG9jay4KCiAgLS0tCiAgIGluY2x1ZGUvc291bmQvdnhfY29y
+ZS5oICAgICB8ICAxICsKICAgc291bmQvZHJpdmVycy92eC92eF9jb3JlLmMgIHwgIDEgKwogICBz
+b3VuZC9kcml2ZXJzL3Z4L3Z4X3BjbS5jICAgfCA0NiArKysrKysrKysrKysrKysrKysrKysrKysr
+Ky0tLS0tLS0KICAgMyBmaWxlcyBjaGFuZ2VkLCAzOSBpbnNlcnRpb25zKCspLCA3IGRlbGV0aW9u
+cygtKQoKICBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9zb3VuZC92eF9jb3JlLmggYi9pbmNsdWRlL3Nv
+dW5kL3Z4X2NvcmUuaAogIC0tLSBhL2luY2x1ZGUvc291bmQvdnhfY29yZS5oCiAgKysrIGIvaW5j
+bHVkZS9zb3VuZC92eF9jb3JlLmgKICBAQCAtMTUwLDYgKzE1MCw3IEBAIHN0cnVjdCB2eF9jb3Jl
+IHsKICAgCWNvbnN0IHN0cnVjdCBzbmRfdnhfaGFyZHdhcmUgKmh3OwogICAJY29uc3Qgc3RydWN0
+IHNuZF92eF9vcHMgKm9wczsKICAgCiAgIAlzdHJ1Y3QgbXV0ZXggbG9jazsKICArCXN0cnVjdCBt
+dXRleCBwY21fbG9jazsJCS8qIHBpcGUgYXJyYXlzICsgcGlwZSBsaWZldGltZSB2cyB0aGUKICAr
+CQkJCQkgKiB0aHJlYWRlZCBJUlEgd2Fsa2VyICh2eF9wY20pICovCiAgIAogICAJdW5zaWduZWQg
+aW50IGNoaXBfc3RhdHVzOwogICAJdW5zaWduZWQgaW50IHBjbV9ydW5uaW5nOwogIGRpZmYgLS1n
+aXQgYS9zb3VuZC9kcml2ZXJzL3Z4L3Z4X2NvcmUuYyBiL3NvdW5kL2RyaXZlcnMvdngvdnhfY29y
+ZS5jCiAgLS0tIGEvc291bmQvZHJpdmVycy92eC92eF9jb3JlLmMKICArKysgYi9zb3VuZC9kcml2
+ZXJzL3Z4L3Z4X2NvcmUuYwogIEBAIC03ODksNiArNzg5LDcgQEAgaW50IHNuZF92eF9jcmVhdGUo
+c3RydWN0IHNuZF9jYXJkICpjYXJkLCBzdHJ1Y3Qgc25kX3Z4X2hhcmR3YXJlICpodywKICAgCX0K
+ICAgCXN0cmNweShjYXJkLT5kcml2ZXIsIGh3LT5uYW1lKTsKICAgCW11dGV4X2luaXQoJmNoaXAt
+PmxvY2spOwogICsJbXV0ZXhfaW5pdCgmY2hpcC0+cGNtX2xvY2spOwogICAJbXV0ZXhfaW5pdCgm
+Y2hpcC0+bWl4ZXJfbXV0ZXgpOwogICAJLi4uCiAgIGRpZmYgLS1naXQgYS9zb3VuZC9kcml2ZXJz
+L3Z4L3Z4X3BjbS5jIGIvc291bmQvZHJpdmVycy92eC92eF9wY20uYwogIC0tLSBhL3NvdW5kL2Ry
+aXZlcnMvdngvdnhfcGNtLmMKICArKysgYi9zb3VuZC9kcml2ZXJzL3Z4L3Z4X3BjbS5jCiAgQEAg
+LTUyOSw2ICs1MjksNyBAQCBzdGF0aWMgaW50IHZ4X3BjbV9wbGF5YmFja19vcGVuKHN0cnVjdCBz
+bmRfcGNtX3N1YnN0cmVhbSAqc3VicykKICAgCWlmIChzbmRfQlVHX09OKGF1ZGlvID49IGNoaXAt
+PmF1ZGlvX291dHMpKQogICAJCXJldHVybiAtRUlOVkFMOwogICAJCiAgKwlndWFyZChtdXRleCko
+JmNoaXAtPnBjbV9sb2NrKTsKICAgCS8qIHBsYXliYWNrIHBpcGUgbWF5IGhhdmUgYmVlbiBhbHJl
+YWR5IGFsbG9jYXRlZCBmb3IgbW9uaXRvcmluZyAqLwogICAJcGlwZSA9IGNoaXAtPnBsYXliYWNr
+X3BpcGVzW2F1ZGlvXTsKICAgCWlmICghIHBpcGUpIHsKICBAQCAtNTY2LDEyICs1NjcsMTYgQEAg
+c3RhdGljIGludCB2eF9wY21fcGxheWJhY2tfY2xvc2Uoc3RydWN0IHNuZF9wY21fc3Vic3RyZWFt
+ICpzdWJzKQogICAJaWYgKCEgc3Vicy0+cnVudGltZS0+cHJpdmF0ZV9kYXRhKQogICAJCXJldHVy
+biAtRUlOVkFMOwogICAKICAgCXBpcGUgPSBzdWJzLT5ydW50aW1lLT5wcml2YXRlX2RhdGE7CiAg
+KwlndWFyZChtdXRleCkoJmNoaXAtPnBjbV9sb2NrKTsKICAgCiAgIAlpZiAoLS1waXBlLT5yZWZl
+cmVuY2VzID09IDApIHsKICAgCQljaGlwLT5wbGF5YmFja19waXBlc1twaXBlLT5udW1iZXJdID0g
+TlVMTDsKICAgCQl2eF9mcmVlX3BpcGUoY2hpcCwgcGlwZSk7CiAgQEAgLTc0OSw2ICs3NTIsNyBA
+QCBzdGF0aWMgaW50IHZ4X3BjbV90cmlnZ2VyKHN0cnVjdCBzbmRfcGNtX3N1YnN0cmVhbSAqc3Vi
+cywgaW50IGNtZCkKICAgCQl2eF90b2dnbGVfcGlwZShjaGlwLCBwaXBlLCAwKTsKICAgCQl2eF9z
+dG9wX3BpcGUoY2hpcCwgcGlwZSk7CiAgIAkJdnhfc3RvcF9zdHJlYW0oY2hpcCwgcGlwZSk7CiAg
+KwkJcGlwZS0+cHJlcGFyZWQgPSAwOwogICAJCWNoaXAtPnBjbV9ydW5uaW5nLS07CiAgIAkJcGlw
+ZS0+cnVubmluZyA9IDA7CiAgIAkJYnJlYWs7CiAgQEAgLTkwNiw2ICs5MDksNyBAQCBzdGF0aWMg
+aW50IHZ4X3BjbV9jYXB0dXJlX29wZW4oc3RydWN0IHNuZF9wY21fc3Vic3RyZWFtICpzdWJzKQog
+ICAJaWYgKGNoaXAtPmNoaXBfc3RhdHVzICYgVlhfU1RBVF9JU19TVEFMRSkKICAgCQlyZXR1cm4g
+LUVCVVNZOwogICAKICArCWd1YXJkKG11dGV4KSgmY2hpcC0+cGNtX2xvY2spOwogICAJYXVkaW8g
+PSBzdWJzLT5wY20tPmRldmljZSAqIDI7CiAgIAlpZiAoc25kX0JVR19PTihhdWRpbyA+PSBjaGlw
+LT5hdWRpb19pbnMpKQogICAJCXJldHVybiAtRUlOVkFMOwogIEBAIC05NTUsNiArOTU5LDcgQEAg
+c3RhdGljIGludCB2eF9wY21fY2FwdHVyZV9jbG9zZShzdHJ1Y3Qgc25kX3BjbV9zdWJzdHJlYW0g
+KnN1YnMpCiAgIAlpZiAoISBzdWJzLT5ydW50aW1lLT5wcml2YXRlX2RhdGEpCiAgIAkJcmV0dXJu
+IC1FSU5WQUw7CiAgIAlwaXBlID0gc3Vicy0+cnVudGltZS0+cHJpdmF0ZV9kYXRhOwogICsJZ3Vh
+cmQobXV0ZXgpKCZjaGlwLT5wY21fbG9jayk7CiAgIAljaGlwLT5jYXB0dXJlX3BpcGVzW3BpcGUt
+Pm51bWJlcl0gPSBOVUxMOwogICBAQAogICB2b2lkIHZ4X3BjbV91cGRhdGVfaW50cihzdHJ1Y3Qg
+dnhfY29yZSAqY2hpcCwgdW5zaWduZWQgaW50IGV2ZW50cykKICAgewogICAJdW5zaWduZWQgaW50
+IGk7CiAgIAlzdHJ1Y3QgdnhfcGlwZSAqcGlwZTsKICAgCiAgKwlndWFyZChtdXRleCkoJmNoaXAt
+PnBjbV9sb2NrKTsKICAgI2RlZmluZSBFVkVOVF9NQVNLCShFTkRfT0ZfQlVGRkVSX0VWRU5UU19Q
+RU5ESU5HfEFTWU5DX0VWRU5UU19QRU5ESU5HKQogICBAQAogICAJCS8qIHJlYWQgdGhlIGxhc3Qg
+cGVuZGluZyA2IGJ5dGVzICovIC4uLiAoY2FwdHVyZSBjbG9zZSBhbHNvCiAgIAkJY292ZXJlZCBi
+eSB0aGUgZ3VhcmQgYWJvdmUpCiAgIC0tIAogICAyLjQzLjAKCiAgUGxlYXNlIGtlZXAgbWUgaW4g
+Q2M7IEkgYW0gbm90IHN1YnNjcmliZWQgdG8gdGhlIGxpc3RzLgoKUmVnYXJkcywKSGFueGlhbmcg
+WHUKeHVoeEBodXN0LmVkdS5jbgo=
