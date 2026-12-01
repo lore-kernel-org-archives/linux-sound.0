@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143057;
-	b=rfkKNx/vPHZX9b7C55KnDiZ9DAmXzk2AcPeDVKVfWVHW2ZLlJOMoMlRLzuwFjQSfvxDB
-	 G/xcEBhBe5e6Aa9UEEjhB19dyVFsE5e5ripklocbGKRaMhXdze/8gcpcREsx27bnCYrkX
-	 F+bzEu2E9x4U49m5hdbbCM+O+cwpGvNIoWaPZQt7jpb+sHe8QGNLFJBfIftIL+3u6vG+M
-	 GPgLtQgsvyuI04G6CAOblU3m8VUlHQ47lKFCC0lmkaUg0Lch2B2sDhesM5CxND5f6AylW
-	 8FbDm+hwtZHjFLvU0Sa639utizNU/g7Rrx2hndOvw34qIZzGvdQkfxEQwv0HWwgycgA==
+	t=1796144813;
+	b=pEpt72mFhn5399nbzQ50HO18p9bOmRWaZdLAuazLkrsI1yk/rG3/mspjp/shnQFzIdg7
+	 QkICJTKy3BUeC7hzm1sh5OeSz2w1OhVzAGG6I0Yq3i8zExa8Nr2csJw6fq5q/PuQcyK/W
+	 hH7jLkooL1qSV46SN3HZGDbO1neiX/Uhz+YOswTDXZRpxuyDwzwBnNU1aMxfht4Zoy0LE
+	 woNW+Z7n7I6AwsloTxJgmbztyvYgmsyImBc0hT/FJphtpAIx2YB3wINVALpD+z+VjJoJ6
+	 nxu6XkiWYLamhlzsqZrgNEIvNwPTV/wIUtaPC1zwQF7OT2fP1vWQ8OgNHS4PQhrSWYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Content-Type:Mime-Version:Subject:Message-Id:
-	 Date:Cc:To:X-Mailer;
-	bh=X9AFe8ewBJIeW5BcBNvNL3CIedtS9b/KSivoBCx1bM0=;
-	b=w/h3wASrMGth73gAMdLoF7l4uQYqIH4HN8biJs7rltP3Jf2ANN+YxlmDk1h34+cjLIjT
-	 52lVhMH2vO2uxCy7/QsjvL7GUMssMnkQsX7H9LMQxWLdGIjc7VlszqAVBpKzU8YfoOvWe
-	 W2Iu8DleiWvdOfjLuCNFpRyn4CaMRUZmvTOSajD/VEymZgRnfjOzXR+FnuKaJtF1anT2B
-	 NB4AeNdJU+9RZMMgF/7IWUhWbYcb76GeSrclWgb52TN2pTIb3ggW0Xn11rq+fvWICtVrC
-	 PNLR5unPIh9TlrHh8fnphQcmlj/jbjWk4r/Izrj6ygPvFcElJUYtIWsLlOCxA8f1V+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144813;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FQrkLdI4U+daVIsiv8+MNT+zxXwc4JtHUiWI9FXPwKM=;
+	b=rDxxm14LDk84H9gwwp+gehcmiPUTSEpxinN1v+KaXghsWjZcwEW0j6dxjubEGESqY+Uh
+	 +Ioc+3qGbqS3E93HOmV+X2aKJt/l8H/Em0qM73JHLgy9hspva9NvPJaPbyaBO1mYAcd0h
+	 yQe74tyLYxtZHZO92SUk+k/UNIEoBzZsKSTEMGImGt0ScWnp+sBHaLM/Gofc0xLnQaRRP
+	 mYpv1hhyWJN+AYxE9RiBejWjpLLsJWD5t7B8DkZj5T6lZeC6CtMdiYx7JoBvm3MDoG7ha
+	 X2v6fHnCrtIPMQMXL4VXA4MClGkqQMQcctpqhILRyuZu1XH2F9d56SfZDbMBb67snYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvCkXAsD;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqNTXSh9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB9606A322
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 16:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595CD606A329
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 17:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvCkXAsD
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38190551625so22457625eec.1
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 08:37:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143056; x=1796747856; darn=vger.kernel.org;
-        h=to:cc:date:message-id:subject:mime-version:content-type:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X9AFe8ewBJIeW5BcBNvNL3CIedtS9b/KSivoBCx1bM0=;
-        b=DvCkXAsDJ3Cn9DDUbUYbklYwE3Z1upnuEHzEqA/XbZ0qRC9sHCeIAWRTbv0CdcuBWn
-         1ajNZmHc3Ial2HZ7OZM9dUp4lrFWHgvULAGP0HXTDmZkhSOOvU5vSSp7qqBX8Ha3+UJU
-         nt6pv9i/t0AjH+aOthjYhvd1Bf2AZcXf72LMHxE1E9J6O/cr/7yWnlLb4ADOaGJ5pAiR
-         N1BB7EOEPiDPNXsqBx7SDoCg/LXXoWhhdaL4SbDuqVWyNFBD2GC77rcphbALJUEQFiSs
-         CfGJCl9ajeYAXYyRMH4sn00unv9sUogyHSkbaZ0VaKBxPFrUnhvhPOyN9BQXItt27tnq
-         AVYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143056; x=1796747856;
-        h=to:cc:date:message-id:subject:mime-version:content-type:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=X9AFe8ewBJIeW5BcBNvNL3CIedtS9b/KSivoBCx1bM0=;
-        b=FfLawjPS+4aYy/AdSJ7VQrvwdcKojnc9A7i8w5iLqxlTuVD3OanJHxMgRx/FTTCouU
-         K0yzHLdeR0ocI56+ZAERar11TnoyEjuE3ACKVIm9BDxKatdIg8oS83ofhrQIOE0gVNH/
-         w6dsjym8qHYgJzxP1DNax5P+JPAkthjj3/+PwYUNXpNB7War9KgDIOVz4dU9+94bUxyg
-         W1CGY/IXR8UHvhXVaSBGbNr6mXVKKCTPmGo5tghZQ+I6aUwq5w/eKCCv49aGh0pQR9yy
-         QVRwWpf8cRID9Smi0P13QHWh3blYpaDy4FT1rVgb53w79JdvL9vRy3cMC+4bml4nKK1X
-         VQuA==
-X-Gm-Message-State: APuU4Z/lXhN1gBVlIIC3WEX2MG8JmA++cIFUKe58dos0M1dspZRu7WaR
-	crUzSVmSacu6eSHu1NskWKcf24mOHzT32gRbEYVfvRxpRJBp6wPry/l6XFV3bD9q
-X-Gm-Gg: AZFdTZewF9JuCdtAfyACIU4eDZ3id4lxNb6i//cjWTbCmcb5Os+QW/+ketpk8o/wke4
-	k1pgKsWJeulrin6ioC+qT3CMa9kCvjEGDNG7sZ4PiZhtxCgz6aIniJPDcpnaLQ3yU4UsRpKjd8I
-	nQdvs7FraOHbgthZdXjAj0Xao5UhiuhcqiqwRNrDIT5Q3VxmkWMA442n+VOBYSq54UQF4P3yWbi
-	64v0XdNN2FANTabqywMRAHsDr2kreKOHlYapLsDoZJHAB+ChOp5kv43hsBclmE3wKmNHQb8Obdf
-	FOuLR2wfCYnM44l5gT1SFNkmVUMChuw3LOHWpZwkDi5dYjS5q44X57vao0zqsBHGdWRr/FKzVYE
-	i8h6isv/cAZTP78H1Rjo+6xaoGde8aKwFiTTJ6sQmBhneYxtnoCkoz151UR6BM4DzyOS6loCSTM
-	zEDBwP1a4hrluVQtt20f32dlzAxZN7kgiAJFXvSRJXdCmOYbdUqYSz+6t5qEexzKm4xC0MZ0r3G
-	O+kSo4mpZXBAqKzbn+RHUWoobZo5zHBFFsruWvtOaZ0WRnwMacQp7P3TmLePZXmQbxTZaz5pbvc
-	PwBWPigYQIbjQQA1K4MwoOwyH4ONA/5Yw4AvUgtT0Xb/ZYCVP50/Wf5Tzj/0u1OqesdAZ5PVWUC
-	WPangYFeW
-X-Received: by 2002:a05:693c:41d0:10b0:386:b950:6ed with SMTP id 5a478bee46e88-386b9500827mr26103592eec.38.1796143055702;
-        Tue, 01 Dec 2026 08:37:35 -0800 (PST)
-Received: from smtpclient.apple (211-20-119-214.hinet-ip.hinet.net. [211.20.119.214])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm45598897eec.4.2026.12.01.08.37.33
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:37:35 -0800 (PST)
-From: "=?utf-8?B?57+B6Iez5byY?=" <chihhung.weng@gmail.com>
-X-Google-Original-From: =?utf-8?B?57+B6Iez5byY?= <ChihHung.Weng@gmail.com>
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_89AF119A-EBDD-462F-9CF2-B457EA78DE9D"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqNTXSh9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CA91F0089A;
+	Tue,  1 Dec 2026 17:06:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796144812;
+	bh=FQrkLdI4U+daVIsiv8+MNT+zxXwc4JtHUiWI9FXPwKM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hqNTXSh9qZ7NFOCQILCLy/3eSHj1bs2t8Kb9gzL259ENH4v5FTc3xClk8xvILX5qT
+	 qrBRi1qTvJqQemxN+CiUJOmSHDPh8RaBhktndHBD60UFTabp/bT3iLFIRPJ6JO9VCx
+	 ioxHYfN3FuYEPcZ/Q3wm5sLaxUXGVNBJO0j5lPkcrJqtJOX9i4b2dEs19IHyjoay6c
+	 veKfjDdhI4j9RjoO+9wQmQJI6tqrkWdoOKRKzFy1ANj//Ao+sIuyR4Qt8kfg8IfBhQ
+	 bPn9ktA7Ox6zEoJwxi4o/2FZLbNAoTwZk+XhMQ09x1iUnrxbMSg+z/Pr2EkKO0iRVo
+	 hGslAMikHjhMQ==
+Message-ID: <sashiko-outbox-243787@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] soundwire: qcom: Balance runtime PM and hclk in
+ remove
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Birk Skyum" <birk.skyum@pm.me>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261201-qcom-soundwire-rebind-fixes-v1-2-6c31d05f15b3@pm.me>
+References: <20261201-qcom-soundwire-rebind-fixes-v1-0-6c31d05f15b3@pm.me>
+ <20261201-qcom-soundwire-rebind-fixes-v1-2-6c31d05f15b3@pm.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 17:06:51 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -89,208 +60,84 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3731.700.6.1.21\))
-Subject: [BUG] ALSA: hda/cirrus: Macmini7,1 has no S/PDIF capture PCM
-Message-Id: <EF7E76A9-2792-4A27-A87A-748E456CE36E@gmail.com>
-Date: Wed, 2 Dec 2026 00:37:19 +0800
-Cc: tiwai@suse.com,
- perex@perex.cz,
- david.rhodes@cirrus.com,
- rf@opensource.cirrus.com,
- patches@opensource.cirrus.com
-To: linux-sound@vger.kernel.org
-X-Mailer: Apple Mail (2.3731.700.6.1.21)
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] soundwire: qcom: race in qcom_swrm_remove() deleting bus before
+  disabling PM
+--
 
---Apple-Mail=_89AF119A-EBDD-462F-9CF2-B457EA78DE9D
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain;
-	charset=us-ascii
+commit 03b09ca4bdac9e2ec9ab217ea5ddf60211e3ae7c
+Author: Birk Skyum <birk.skyum@pm.me>
 
-Hi,
+soundwire: qcom: Balance runtime PM and hclk in remove
 
-On a Late 2014 Mac mini (Macmini7,1), the built-in optical input
-does not appear as an ALSA capture PCM with the default HDA pin
-configuration. A single pin override exposes the capture PCM. With
-the IEC958 Capture Switch enabled, I can record stereo LPCM from an
-external optical CD player, including after a cold boot.
+This commit disables runtime PM and autosuspend in qcom_swrm_remove() and
+disables ctrl->hclk only when the device is not already runtime-suspended.
 
-Test system:
- Ubuntu 24.04.2 LTS, x86_64
- Canonical mainline test build 7.4.0-070400rc5-generic
-   Version 7.4.0-070400rc5.202611292253, build commit 9284d5d4ee74
-   Kernel taint 0 before and after capture
- Also reproduced on 6.11.0-25-generic
- Ubuntu kernel source package linux-hwe-6.11 6.11.0-25.25~24.04.1
- Intel HDA controller 8086:9c20, PCI subsystem 8086:7270
- Cirrus CS4208 0x10134208, codec subsystem 0x106b6c00, rev 0x100300
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index 6dde94e42e895..d3fd7ccad0dab 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
+> @@ -1789,9 +1789,22 @@ static int qcom_swrm_probe(struct platform_device =
+*pdev)
+>  static void qcom_swrm_remove(struct platform_device *pdev)
+>  {
+>  	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(&pdev->dev);
+> +	struct device *dev =3D &pdev->dev;
+> =20
+>  	sdw_bus_master_delete(&ctrl->bus);
+> -	clk_disable_unprepare(ctrl->hclk);
+> +
+> +	/*
+> +	 * Balance pm_runtime_enable() in probe. Left enabled, the next probe
+> +	 * after an unbind (the audio DSP restarting unbinds the LPASS chain)
+> +	 * runtime-resumes the controller from sdw_bus_master_add() before its
+> +	 * bus is set up and oopses in sdw_bus_exit_clk_stop(). Runtime suspend
+> +	 * already released hclk, so release it here only if still active.
+> +	 */
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_dont_use_autosuspend(dev);
+> +	if (!pm_runtime_status_suspended(dev))
+> +		clk_disable_unprepare(ctrl->hclk);
+> +	pm_runtime_set_suspended(dev);
+>  }
 
-On both kernels, the default CS4208 Digital PCM is playback-only.
-Converter 0x0f is a stereo digital input and its only connection is
-pin 0x22. The pin is input-capable, but its initial
-default is 0x400000f0 (not connected), so the HDA parser skips it.
-The existing Mac mini fixup changes the pin configurations for
-0x18 and 0x21, but leaves 0x22 with this default.
+[Severity: High]
+Can swrm_runtime_suspend() run concurrently with sdw_bus_master_delete()
+because runtime PM is disabled only after deleting the bus?
 
-With the ALSA card idle, I applied the override as follows. The
-example uses hwC0D0 on 6.11; the same codec was hwC1D0 on 7.4-rc5.
+If the controller is active with active children (child_count > 0) and its
+last_busy timestamp is older than the autosuspend delay when unbind begins,
+__device_release_driver() leaves dev active with usage_count =3D=3D 0.  Cal=
+ling
+sdw_bus_master_delete() while runtime PM is still enabled then drops
+child_count to 0 and queues an async runtime suspend while the bus is being
+torn down:
 
- echo '0x22 0x00cbe160' > /sys/class/sound/hwC0D0/user_pin_configs
- echo 1 > /sys/class/sound/hwC0D0/reconfig
+CPU0                                    kworker (pm_wq)
+qcom_swrm_remove()
+  sdw_bus_master_delete(&ctrl->bus)
+    ...
+    sdw_master_device_del(&ctrl->bus)
+      device_unregister(bus->dev)
+        ...
+          pm_request_idle(dev)
+      /* frees bus->md (bus->dev) */
+                                        swrm_runtime_suspend(dev)
+                                          sdw_bus_prep_clk_stop(&ctrl->bus)
+                                          sdw_bus_clk_stop(&ctrl->bus)
+                                            ...
+                                              dev_err(bus->dev, ...)
+                                                <-- use-after-free
+    lockdep_unregister_key(&bus->msg_lock_key)
 
-The parser logs dig-in=0x22 and the CS4208 Digital PCM gains a
-capture stream. After enabling the IEC958 Capture Switch, I used
-direct hardware capture at 44.1 kHz, 16-bit stereo:
+swrm_runtime_suspend() accesses ctrl->bus (including msg_lock and the freed
+bus->dev) and re-enables ctrl->wake_irq during removal.  Calling
+pm_runtime_disable() and pm_runtime_dont_use_autosuspend() before
+sdw_bus_master_delete() would prevent runtime PM callbacks from running
+during bus teardown.
 
- amixer -c PCH cset name='IEC958 Capture Switch' on
- arecord -D hw:CARD=PCH,DEV=1 -r 44100 -f S16_LE -c 2 -d 5 out.wav
-
-On 7.4-rc5, the five-second capture completed with 220,500 frames
-and nonzero samples on both channels while the CD was playing.
-On the Ubuntu 6.11 kernel I listened and confirmed it matched the CD. The
-capture stream also transitioned from zero samples to audio when
-the optical source was powered back on, without reopening ALSA. An
-HDA early patch with the same pin override plus ALSA mixer-state
-restoration preserved capture across a cold boot. Pin, PCM and
-capture excerpts are in macmini71-spdif-in-evidence.txt.
-
-I checked the upstream v7.4-rc5 source. The fixup still does
-not configure 0x22, and MacPro6,1 shares that fixup. If a kernel
-quirk is appropriate, I suggest limiting the new pin setting to
-codec subsystem 0x106b6c00, while keeping the existing fixup for
-the other machine.
-
-The newer test used Canonical's mainline build. I have not tested a
-self-built upstream kernel or a patch that adds the override to the driver.
-
-Thanks
-
---Apple-Mail=_89AF119A-EBDD-462F-9CF2-B457EA78DE9D
-Content-Disposition: attachment;
-	filename=macmini71-spdif-in-evidence.txt
-Content-Type: text/plain;
-	x-unix-mode=0666;
-	name="macmini71-spdif-in-evidence.txt"
-Content-Transfer-Encoding: quoted-printable
-
-Macmini7,1 CS4208 S/PDIF capture
-Selected ALSA and kernel excerpts from a physical Late 2014 Mac mini
-
-Test system
------------
-Ubuntu 24.04.2 LTS, x86_64
-Linux version 6.11.0-25-generic
-Ubuntu linux-hwe-6.11 6.11.0-25.25~24.04.1
-GCC 13.3.0, GNU ld 2.42
-Intel HDA controller 8086:9c20, PCI subsystem 8086:7270
-Driver snd_hda_intel
-Codec Cirrus Logic CS4208, codec address 0
-Codec vendor/device 0x10134208, subsystem 0x106b6c00, rev 0x100300
-CONFIG_SND_HDA_INTEL=3Dm
-CONFIG_SND_HDA_RECONFIG=3Dy
-CONFIG_SND_HDA_PATCH_LOADER=3Dy
-
-Before intervention
--------------------
-Selected lines from init_pin_configs:
-0x18 0x00ab9050
-0x21 0x004be040
-0x22 0x400000f0
-
-driver_pin_configs:
-0x18 0x00ab9150
-0x21 0x004be140
-
-user_pin_configs was empty.
-
-Selected /proc/asound/card0/codec#0 nodes:
-Node 0x0f [Audio Input] wcaps 0x1b0791: Stereo Digital
-  Converter: stream=3D0, channel=3D0
-  SDI-Select: 0
-  Digital:
-  Digital category: 0x0
-  IEC Coding Type: 0x0
-  PCM:
-    rates [0x5f0]: 32000 44100 48000 88200 96000 192000
-    bits [0xe]: 16 20 24
-    formats [0x5]: PCM AC3
-  Unsolicited: tag=3D00, enabled=3D0
-  Power states:  D0 D3 EPSS
-  Power: setting=3DD3, actual=3DD3
-  Delay: 11 samples
-  Connection: 1
-     0x22
-Node 0x22 [Pin Complex] wcaps 0x400281: Stereo Digital
-  Pincap 0x00000024: IN Detect
-  Pin Default 0x400000f0: [N/A] Line Out at Ext N/A
-    Conn =3D Unknown, Color =3D Unknown
-    DefAssociation =3D 0xf, Sequence =3D 0x0
-  Pin-ctls: 0x00:
-  Unsolicited: tag=3D00, enabled=3D0
-
-/proc/asound/pcm, CS4208 entries:
-00-00: CS4208 Analog : CS4208 Analog : playback 1 : capture 1
-00-01: CS4208 Digital : CS4208 Digital : playback 1
-
-After adding one user pin and reconfiguring
--------------------------------------------
-user_pin_configs:
-0x22 0x00cbe160
-
-The raw Pin Default remained 0x400000f0. The effective override set
-the input pin's Pin-ctls to 0x20 (IN). Selected kernel log:
-snd_hda_codec_cirrus hdaudioC0D0:    dig-in=3D0x22
-
-/proc/asound/pcm, CS4208 entries:
-00-00: CS4208 Analog : CS4208 Analog : playback 1 : capture 1
-00-01: CS4208 Digital : CS4208 Digital : playback 1 : capture 1
-
-Physical optical capture
-------------------------
-IEC958 Capture Switch was initially off and reads failed with EIO.
-After enabling it, the direct hardware stream could be read. With an
-external CD player connected to the optical input, 44.1 kHz, S16_LE,
-stereo captured recognizable program audio. Powering off the source
-produced all-zero capture windows. In a continuous stream started
-while the source was off, nonzero samples returned when the source
-was powered back on. No ALSA capture reopen was needed.
-
-After cold boot with the same pin via the HDA early patch and the
-capture switch restored by ALSA, a 5-second direct capture of CD
-audio produced the following summary. Peak values are absolute
-signed 16-bit sample magnitudes.
-Recording raw data 'stdin' : Signed 16 bit Little Endian, Rate 44100 Hz, =
-Stereo
-channel_frames,nonzero,peak [(220500, 218159, 21539), (220500, 218172, =
-20635)]
-capture_exit=3D0
-
-7.4-rc5 cross-check
--------------------
-Canonical mainline test build 7.4.0-070400rc5-generic
-Package version 7.4.0-070400rc5.202611292253
-Build commit 9284d5d4ee74e8e9d372ae45739b7c0ac226ea91
-Booted via wired Ethernet without the proprietary wl module.
-Loaded snd_hda_intel with an empty modprobe config for the baseline.
-Kernel taint was 0 before HDA loaded and after the recording.
-
-CS4208 was card 1 on this boot. Selected baseline values:
-init_pin_configs: 0x22 0x400000f0
-driver_pin_configs: 0x18 0x00ab9150; 0x21 0x004be140
-user_pin_configs was empty.
-Pin-ctls: 0x00:
-01-01: CS4208 Digital : CS4208 Digital : playback 1
-
-After writing 0x22 0x00cbe160 to user_pin_configs and reconfiguring:
-Pin-ctls: 0x20: IN
-01-01: CS4208 Digital : CS4208 Digital : playback 1 : capture 1
-IEC958 Capture Switch: on
-
-Five-second direct capture at 44.1 kHz, S16_LE, stereo, while the
-external optical CD player was playing. WAV frame count, per-channel
-nonzero sample count and peak:
-left   220500  218167  25319
-right  220500  218179  25823
-capture_exit=3D0
-
---Apple-Mail=_89AF119A-EBDD-462F-9CF2-B457EA78DE9D--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-qcom-sound=
+wire-rebind-fixes-v1-0-6c31d05f15b3@pm.me?part=3D2
