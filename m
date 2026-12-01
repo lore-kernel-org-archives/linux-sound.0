@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153137;
-	b=nZhkqawXLmWK6uFV+7HCBmpXzZnpYPLu1uGIxYiPIJ+t6y9F0uNJaa/imju+akthvPN5
-	 lUy68De8NxyS7fIh8GXWaypIOfjwpl4TOshBjF8TxA/EGk8kyp5kkDWVaTeo+6JD4qeCI
-	 Q2UxlT/i+Uh2EwrTyTVNF/OcFM/glCiZmmNY83JKB50ar63fLssCovZNKXZB9RIrvuPX7
-	 ShF6F3mcY/GBFMJ6z+Bbmqm5i3xVYYi8BzR1yhn1UICffQuUe7aSo5Wrj++LQzAMTJcls
-	 Mf1/IrmwNafCCjSCE/7ZIc4ySgylMltkTPHhv0z1uHWTTtl7k3nYMIW/S0NY4Ynnmig==
+	t=1796153155;
+	b=3ynWOaaTdA7yG4iygnR72gKfi37I7swlHcmBipAIM+pTTIyU05LeABgA3ZbuGOINBTFP
+	 d2kQNOgvPc0AMjr/w1uur+fHsFHO9QPJw7mqgBc0pYaT57Jjar8rKPupJSlAGol3JYFpe
+	 bOvP3uvQfRHYAywMX5BysXV2K14nTaesSoHgmE8oms8t81nT4vvAIMgYM3N7E6YRn5hXo
+	 qrujcXdlQ9FsT3U07ZBrdm0E3/Xg9jdZaVCXHolaZwuX5be70fuuKg9siYCP7uFxctonq
+	 a2B4sbUZ6yMBIGYcfrU9IQgVFWVvoxuQnIAC3doZIKXHlvWgH2FDeddh+vBtbR4EIMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153137;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kp1MTjqxkpyN8jXz+4tI7zX/DxmrRJmT/6sHLD8S8rc=;
-	b=DWZj+/iK7v1AqxgmQ4Rb4wMf+YIs+V3UKHhnnLp3bhx9bKHu6rzHnsv8y99Au/gMt8h1
-	 S4wLuMZhBXkj3GRal+GETnqIyvdyio3BZ8hv76PhoY99Nl/pkivQfwlZOYTeuMhsBcpSX
-	 AtFD9viqTC7bYEVeJK1sNdK6DNKGm3Mf3VI1a08g8rNgMjhzmLh3LtpLvKFxoZT9oNbs9
-	 OkM2OGUJfmxPVx+7KplU6Wl2gx9//tz5TvbV+zqjkSjRadsuGrEuHxS2GxxjBqQeqFTEM
-	 9rOY5Fhr36Vkvm7McY/uOLR+A/9OC92JDADWzHy6iLMQbU7d70wkvF0EnBsmk1XnPIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153155;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
+	b=xno/s6AgAS548YpG45omRCYkCBKvEAZlm8DANzx5Su+sAOQ2CoSVl6G06fi0V6QMWeLC
+	 k8JYwKosFYpx4EXhkI/7qfYxOGp9vC/2wRHn1Q1bGn9N+io8zoFOH+rLAJxX4kCjyz5u8
+	 JNPf5rR/lC+LKd3Y8KAs//90m4eQihKSKb8rOgOe3+xzxz0cFa+4BnK0WgUwPS4I6Duw2
+	 NmaM71fwHt/aI+8RkXPoRDl6sFAZrFPQKsmQLPGaQ/iw6/KGjwq4uwEFLkSrtMfjoAOtN
+	 wcNYalGZB6XO0PszKnPmFlamP0/08F+MxkCKT3AmFkt6w1GD70eyHcjIGVPPCp4ileg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaKJzel2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyJjuOJG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5357606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C76606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaKJzel2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyJjuOJG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153137;
-	b=f/Y3iGW2MUu8lyACQYbkAnGJ4KAB72z5dF6c99o0LO59HMK0JEDiq5BvlsLcoMANomkQ
-	 spp9CnH1Mlm4OQsjn7BvKxsH312lHKRMfZ4BDvN7jBMdm0jbhpRD2NplLl/1Pxvk2i4u2
-	 lSibJAzjiCQpyNYn8ivB6TDHTS3hI2v1C6iJcC65q3dOzSZkq+JzRoQNYhxO+XllSshz7
-	 HE8A+oiILeALgBbCByzIEpqg9/yx0BY/4VndbgMoz9EHzLPBV6UqQobMWCIHFCmdGzrC8
-	 xWqr+27Cjxa2iEDLWEDvT2CcB5wUYnpDUfZcn7S55OWYmwvcJwm76BTe779VyTm+Xkg==
+	t=1796153155;
+	b=YKXBHR1EKGlGCv8NOgrmjR9Pa8+YOHLr+n7Am8mPR6hASRDStR7p5qsz1Rar4zzjX4Ss
+	 mdPqmxLUUtDu7BTuq3DUf/N8CCr7a2U3SJDCV7W6391GwH3R7v469oSUz+uUC/l2PEcGb
+	 NuhUJaksX69oD1xXOKrFsGp51HBcaeCICub0npcHRMZZY8ZFdWbCzoCnj8VJ7HwhRHWlA
+	 oipNUTq6MWuu/VGSXa+0EBggq8A88BR3RUPrpT4LxKQKPA8HqUvETU6IJQLHruHsJGDZn
+	 6/jA4RDV3B4i24pF2qzHzjVKDb7c/+nUbGIb1DmZ5ZHK6zQmaXbKeLzHallsqYVgWAw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153137;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kp1MTjqxkpyN8jXz+4tI7zX/DxmrRJmT/6sHLD8S8rc=;
-	b=HLhWmMxXMTBKRWz2u8Xxh2vdKyDEWCy+THyvacMCVZAEef4uMfjVAw0HWIB5MAU2BERE
-	 vbWbjS2BhMHWIDu20Ba0aUn5NT6PAYdtBJDmPeROe4wo7UMjXTSDcWmK5CbBlxdmNqhSW
-	 4xLeju79wz+yhVpjJkWDGygf3SBPeG0uHjVOp4yPJj1DmgMXRCoowapvgWKANYGHhr0Pr
-	 9TyV/EcW23aTCIlbcF2C5zLnmFJZpqoizQeBNcJajVLobueXHCgQE7446Cu1ngOhGLW2v
-	 7B9wWDFSShn4YgMR4Zec0TXmM2kGx2H2ctxoYiewvI+YlhSoI1b71oqce/+GQDshHCw==
+	c=relaxed/relaxed; t=1796153155;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
+	b=QULz+xgUDqWgh/eNcopxj6t21T7vhoeW56EoRI35axHtOEBuU81BQmROnlZrbzGtn1nI
+	 CmbHquwqVVpLFUXdX5VPLT40JMWavo8RWha0O3E7TV1KaD/+GZeNWGeosog3wYQx7fJ/Y
+	 5Ocz5yS67iqozjTe/3YWDP62/ALqibY/C+5EZUewlWc2mwrxac75ajgPLFXvKxDowIQ1+
+	 huMF7uTBQkktCJi23WyFkRq5uGfvmnsA8vvgn9fF5E+27wPxITqcTaMSobBLjvyys7chj
+	 7D88ROyNcTtGs/9jeJfSkFCWpY3yFY9RGIFxmVuYI271Hns1geXDwN1zRe229qrzwDQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB4B01F0089F;
-	Tue,  1 Dec 2026 19:25:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A86AD1F000C1;
+	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153137;
-	bh=kp1MTjqxkpyN8jXz+4tI7zX/DxmrRJmT/6sHLD8S8rc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gaKJzel28le9q54/ETz83m4usfoS0c1RV3WO5eGU36ahkXhtYy6XOD5mxBTCbZa02
-	 nbjDI5zUTycBX3+GnXmv76Abp79i/Jyy1f6VRYu59Nx25XBG5ylow89a2i05K2uHen
-	 Gj8ehARXfxxdC9boAMWBwPFNvQiuBv28HGNya9xliM9PNbGHNnzVeQYwPFOS3ncZVg
-	 WABqrLmaqi3IJqsFkq5nTwMkE6lblLMJFuClmAiKM/kHVvQzMt8fJfTNrD03WXDMKw
-	 4r4ihfuav1xaTG7A/RemOJCx3r+gBOmrdv0ERNSnk+SMGAftkHDVxfqByt+qdO/JVv
-	 ScLEjBhbyVB4g==
+	s=k20260515; t=1796153155;
+	bh=wM0kY1+LR3ubR/QEfc9z4ER16YGtOxq0xhmF8jGKg9g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DyJjuOJGj38UKX2Qz3eEx2mxvXbsKRh7E5LiGYcuFxm/ycH8CMKmMqNvHzp8qrT7k
+	 bEB1KiMLx8hsZZwsPHmJn2+lLTW+Js137MDbTK1VbGWL+E2Xh9zA8jynqyTBy8QOEh
+	 cQrT+6d0CBYVA68Gwa6XsxQDtaUfWWW9zez2Mqhq8Lh4+LtbBv/GkwR7Bbddn1hzlS
+	 7OHuGxNDsKCkrfX+apfwWDLvuXtrlhVN8suPWLh3tRWU90zZNYdkdOaPmlo538Q3QN
+	 COQmy6m+CBneTWepFBlVnGj7toJm8L+9M8+GfYPQzUWHTBw9hYnYT5MlJLyRTEeLUR
+	 2qSAJmkJABXaw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CA094F004;
-	Tue,  1 Dec 2026 19:25:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 386204EF59;
+	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:25:23 +0400
-Subject: [PATCH v3 2/2] ASoC: wm8994: free the Mic 2 short IRQ on component
- remove
+Subject: [PATCH 0/2] ASoC: fix devm use in pcm512x and wm8994
+Date: Tue, 01 Dec 2026 23:25:48 +0400
+Message-Id: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,59 +84,62 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-v07-v3-2-c6f80695b6dc@mbzuai.ac.ae>
-References: <20261201-s2p-v07-v3-0-c6f80695b6dc@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-v07-v3-0-c6f80695b6dc@mbzuai.ac.ae>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Charles Keepax <ckeepax@opensource.cirrus.com>, 
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g2YKCK9irgYx6iRosPEFkG8u
+ 6NdvsX/B5hEFYN3dkCUn5quSwK9MvCTW0ZB7ZOBc66Ic0LjgJ8Q0dnqsa8L4YI6XzqClIQog+7
+ Prmn/tm83i9/uB5znBY60agRwAAAA
+X-Change-ID: 20261201-s2p-lpr-asoc-d83e231bc4a1
+To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
+ Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Peter Rosin <peda@lysator.liu.se>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Shenghao Ding <shenghao-ding@ti.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153125; l=1190;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=1204;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=0WI+OEcOTVd8gZEBnjB4Vczain+1yip1LIbRqSUNWcQ=;
- b=9MJP5h2xc3fPLD4j+4RAN04JtFfAZ7BmjILkiNquA67EwQTp+BA21WJueG23GioHmw0JG8FSH
- 0ULIzGqicgcAzuA8tDM8TeDd022V1/IAhiL2DyRHX73bYO2PUVvhiBy
+ bh=xw05a83034GZOaWnXQ4qebZcpsuY+dub4HnYDG2SZhQ=;
+ b=DnkeI4xWZlJS+GejMr+lp1x5qkSV6hmS/YLJHaKQOVVfcqARY+oYv0Qiu0AzcU+2O/5HsyLQw
+ XYzziwneehMDcUMaZqPCo6H+POKZkLuiI/P1SjZ7uYUTYmavQaPiBqz
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+pcm512x allocates with devm on every stream open. wm8994 gets its
+MCLK clocks with devm on the parent MFD device but keeps them in its
+own private data, which is freed first on unbind.
 
-On WM8994, wm8994_component_probe() requests the MIC2_SHRT interrupt,
-but wm8994_component_remove() does not free it. The handler stays
-registered with the driver data as its cookie. A later probe of the
-component cannot request the interrupt again, and if the codec driver
-is unbound the handler can run with freed driver data.
+I found this with spec2patch. I model-checked the probe and remove paths
+of the driver with CBMC against formal specifications of the kernel APIs
+it calls. The specifications are checked against the kernel source, and
+some of them are proved in Rocq against a transcription of the kernel
+code. I also checked lock usage separately. With the help of an AI
+coding assistant (Claude); I reviewed the analysis and the fix.
+Compile-tested only, not tested on hardware.
 
-Free it in remove() like the other microphone interrupts.
+To: Shenghao Ding <shenghao-ding@ti.com>
 
-Fixes: 9b7c525dfaa9 ("ASoC: Support WM8958 direct microphone detection IRQ")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/wm8994.c | 2 ++
- 1 file changed, 2 insertions(+)
+Arina Kharlamova (2):
+      ASoC: pcm512x: Keep the no-PLL constraint in the private data
+      ASoC: wm8994: Put the MCLK clocks when the codec is unbound
 
-diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
-index 20b78dc56fca..6fc42ceeace3 100644
---- a/sound/soc/codecs/wm8994.c
-+++ b/sound/soc/codecs/wm8994.c
-@@ -4654,6 +4654,8 @@ static void wm8994_component_remove(struct snd_soc_component *component)
- 		else
- 			wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
- 					wm8994);
-+		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC2_SHRT,
-+				wm8994);
- 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC2_DET,
- 				wm8994);
- 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_SHRT,
+ sound/soc/codecs/pcm512x.c | 13 +++++--------
+ sound/soc/codecs/wm8994.c  | 15 +++++++++++++--
+ 2 files changed, 18 insertions(+), 10 deletions(-)
+---
+base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
+change-id: 20261201-s2p-lpr-asoc-d83e231bc4a1
 
--- 
-Git-157)
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
 
