@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153166;
-	b=llwouD8G7o5EBgRvyK4UfqZHc3t8dMBXFxb844lOQbgJ8svzi3RXzjxvjZaXQzsDuqs1
-	 Pq5ds6R4udqRPlkeoe7UduKXSPM7bjzRKGochT/IOvWZ3murEqt50p4uYzX1wtyLD5Ylc
-	 PTuU744yLhF+Qq9o99sDEmsr5yBxyhl7n4a8o1uGbm6HkaTQXiPQdkQo8NlzTABSrp8kV
-	 EWScF6OR+ks2FrR5pnxsMWg8vCz5fB3XdyoFgtdBs5KWiK0seUiiOo22AtyOOKfMrb9n0
-	 DQgSI6DsaaSfoFmbephY0hF3sTXu7fBRGZ10S0goxdqB1Tpu5jOhqv9j6Mrh+1et1ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153166;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
-	b=B4cNJapfQLE7C+T9LDvuj+0bJ/8ZxvpaR8Zim+6EslIActRvxosvVC+KShLgM0ICMmWR
-	 6llMVbTVaDGSGFXexSwcXwdqj6GgF5d7IDD5QAHc25kPOacxZhXmk75t27s3u4JTvXTO/
-	 jBjZsIfIwgmR89oWkhrkXFexTQeVjyB4uhMYNIj27Bhxx16AHMX1L3da2Cijgt6RPvw4O
-	 P41iITnxO5HiDz7aX4LdtRMITDiTG7dlYMKUEIZwqmna9lczYpjOsYePTPyVJuPwa/pbd
-	 YfSPRFuUVblXYDwo4R4hMa0cTod52qfRHAHRv9MIAvNRwk+xAVOGCBobI6YdQjTEVxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fFQi/D5W";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796153545;
+	b=BVEH8xBG4vY1ox9juHhMpmCOVVDhcHd5ff0RkPmonfSMqJXKpyPqYFQBS7BZZKVNuGnu
+	 piea2kKKgwnvvbRmcuQ+90Qm5EVQbKFHsu8UhVUVXexGP++h/aBQZMevHP1Sv9hrDQ+aG
+	 OPIEO22/usT59cuf2ekxokS3xVfmwBglIQ1lg2hmBWNwf5GacgIwCixAOjknKz9SthIrP
+	 fKUcuzATdiZvRwTS1ylXot1vrtFD8bXrDLUXkiTpHfkXp4Z4KDTnvLPqG1izokFoybiRH
+	 dtaIUVkAjYJdfxwMry7L1bHIQesLpZTB+ok3ZhimSYhGjekTrKQolXvWwPR92eFBAOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153545;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=k3fuk4/kRyC+Czoywb7ScoFxBIlmuevri1PYxm8JY34=;
+	b=YMv5etvk89P6s7UtY3Qo6vWjscec8zA11S3UvXlqJLV2Fqu8dkwMKQUCcxjkyyv403p8
+	 wK9U+x3yPTZcCvhKHR04Fd294T8KyJgOEe+mz6MGAFF0iaaGgrjyyu/xIe+Y6/T1moml0
+	 Vp1+IIYt2MvsvlOLtGzGhTewwzgakLXj5A+Dx/0wbI9k2DXLYHdWIcIilRVfYOxUZjZ6z
+	 upK9ays4R4Vlvzms1sT/VwoLqVgQcFmluAhjHGKzYURnalWPB/0URwX7hnYJCgFP75vxb
+	 t+a+fEpA6Aj4LF2HXiNN3DDypW/ksljv9WAxFvuvi2lhN9hZlDfsVh9s9iZRwuC+1vQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGTyjwcx;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6FF606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6CC606A31A;
+	Tue,  1 Dec 2026 19:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFQi/D5W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153166;
-	b=tHKtNZh4N5+47sXyGy5fMAxJo6sgaFkAaK3xfUKWP+CC1kQfwb7J8qlKoSFxommAxMYZ
-	 Ll/pkumvc9mN7gvdeytgkJy910vpiwW8B/pgSWo4v243FRjt8+OBQEO3jQTlh2rqA08Ij
-	 PmfT7hDbG7doxsTdWZ3+rZGM+we++n2tjFj75fK1fvTBKSRbP9GU47mhPPR121LiQG85H
-	 Vw6N0Ig3XMiWi/h9yfwF1CNz8WMWoHKk8QhgRIhsx24XlYvRjTnUtE26yFsYlND3pkA9K
-	 pIdv/kFXpT/L2J6Kh396WDeYM3gbslIFSFtzP5DzM1eh9H4QnglGH6dpFTMy2kepUDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153166;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
-	b=k/+lqzMZmrSFT0zD4/Z32YkEjsZm71JlxKWdUbW3NOBaUbSiFxbFgXWuNXA+3FCQwqh0
-	 rxykN6bdVPLbxRDvU6Hm+jZ1oGE6LgOMx4iqruitd5zTF45rmxbrCboiQ60tLTUhNTmZ1
-	 +UO0dWSXHMiS6h/vs/PWc7BiausdU3BuGX5I6a8INxThJlUuDSpvsdkxOlLDj8EBmSS0i
-	 VgC3ijw3tFz5RRjPEDtUj9M6+qs5yjWHMm9n3pa/VAEFSlJk1zuT5m1XI96Cyp7L5tKri
-	 SHGDbvSJQyoWp66jlxY8W8gEEmOPl9WA7PreGuk2NUf8s0y3Bk5JBVihAXMK6N7ipnA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 065731F00898;
-	Tue,  1 Dec 2026 19:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGTyjwcx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8D91F00897;
+	Tue,  1 Dec 2026 19:32:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153166;
-	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fFQi/D5WFzlkzuJx/TkiKmJQRy8nc8QLMVGrAsGWZeoM/tfCFIEgKgNOBoH+CmJr4
-	 MLZfLa83lWNjErmfuZ4jiNOGOMSOF3xOXF9RsLXDvZ/JeIHJ8/mT2YuTQBQeVsHN1A
-	 95dzQEkUf/CL7LIsl6TAJrn0RIe57kDAwDEE4zK8pT5gNLcxYQMu8wpLV7YieY3KG3
-	 CoIpqxQrfXggGbD575bgp3jJ9JwnDc514sgg5GWXH7S3Z1gmgmpW/bUJS22n1PA0fk
-	 +WpMXTNZnV0nwhBGEYRjaPHM8HaGnya6mXmdP+zJ1dXwZawEthEmSyf/Snc+QyUVy/
-	 8va8WEO4IPG0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8AF814F015;
-	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:25:50 +0400
-Subject: [PATCH 2/2] ASoC: wm8994: Put the MCLK clocks when the codec is
- unbound
+	s=k20260515; t=1796153545;
+	bh=k3fuk4/kRyC+Czoywb7ScoFxBIlmuevri1PYxm8JY34=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HGTyjwcxYAfwGx6UOeiI5P20Dhj7y3jknhrlO7ypLmnfAwfcpcDzEr6fNcpeNZ580
+	 eEslRzgfcLu1NvbOGeJ1PI5hBd/RqKaMQtCjtNxIXKGrYiErULngKQqts/oKeLyYhZ
+	 Du3PglcSZOdUNTf7me29qar5ZxKezzUcS3X3jjCNfVC9oX0j01CJFUvtLo+bwPKvlD
+	 /9BYCdtqIEIgLVpIuZURL8yuEqlgm+v5/68xrfgNbRCDMi7CfYuMdsLQqPN2Mziqi0
+	 nMh4Hbaa3gEWW5RMG+Gcm0A0H7Kd9+cxz7Bc0SjNv6ldRC6e2O3naX5Aw/Lx94vmUs
+	 /QeNmN+O6ueAw==
+Message-ID: <sashiko-outbox-244081@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
+References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
+ <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 19:32:24 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -82,93 +59,41 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-asoc-v1-2-bd21e3a7a9ae@mbzuai.ac.ae>
-References: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
-To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Peter Rosin <peda@lysator.liu.se>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Shenghao Ding <shenghao-ding@ti.com>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=1960;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=QpIs9ns+pD8X6wi520sKHeBeiiffXISgpeQxACG8a0U=;
- b=TUGqgjRCLroWkMKp15WfXcHxKd25WBnGNRRmq/9DBDD2mroB5xqmPaNd46jYAw8C/e5vQG2+p
- uHbKfy1vFJUD1NaeoezKwYY3ZdX4mSmNRnPMg1v9gIu/AJZcjMiwPgY
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: mxs-saif: missing Signed-off-by trailer above ---
+  separator
+--
 
-wm8994_probe() gets MCLK1 and MCLK2 with devm_clk_bulk_get_optional()
-on the parent MFD device, but the clk_bulk_data array is in the codec
-private data. When the codec is unbound the array is freed while the
-devres entry of the parent still points to it, and clk_bulk_put() then
-uses the freed array when the parent goes away. Each new codec probe
-also adds another entry to the parent.
+commit 5021fc1fda76b542f9e9ddbe9928d5a2500e70f7
+Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Get the clocks with clk_bulk_get_optional() and put them from a devm
-action of the codec device.
+> ASoC: mxs-saif: Use devm helpers to register mclk
+>
+> mxs_saif_mclk_init() registers the "mxs_saif_mclk" divider and an OF
+> clock provider for it, and nothing unregisters them. The divider uses
+> saif->base + SAIF_CTRL as its register and saif->base is mapped with
+> devm_platform_ioremap_resource(). When probe fails later, for example
+> with -EPROBE_DEFER from the DMA PCM registration, or the driver is
+> unbound, the clock stays registered and points into a mapping that is
+> gone.
+>
+> On the next probe clk_register_divider() returns -EEXIST, which
+> mxs_saif_mclk_init() treats as success, so the clock keeps the old
+> register address.
+>
+> Register the divider with devm_clk_hw_register_divider() and the
+> provider with devm_of_clk_add_hw_provider(). Both are then removed
+> before the register mapping when the driver is unbound or probe fails.
+>
+> Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
 
-Fixes: 419e2f508336 ("ASoC: wm8994: Add support for setting MCLK clock rate")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
- sound/soc/codecs/wm8994.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+[Severity: High]
+The Signed-off-by trailer was placed below the first "---" separator line
+in the patch, so git am strips it from the commit message.  It should be
+moved above the "---" separator right after the Fixes trailer.
 
-diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
-index fcaeff208eb7..8134be7277f6 100644
---- a/sound/soc/codecs/wm8994.c
-+++ b/sound/soc/codecs/wm8994.c
-@@ -4703,6 +4703,13 @@ static const struct snd_soc_component_driver soc_component_dev_wm8994 = {
- 	.endianness		= 1,
- };
- 
-+static void wm8994_put_mclk(void *data)
-+{
-+	struct wm8994_priv *wm8994 = data;
-+
-+	clk_bulk_put(ARRAY_SIZE(wm8994->mclk), wm8994->mclk);
-+}
-+
- static int wm8994_probe(struct platform_device *pdev)
- {
- 	struct wm8994_priv *wm8994;
-@@ -4720,13 +4727,17 @@ static int wm8994_probe(struct platform_device *pdev)
- 	wm8994->mclk[WM8994_MCLK1].id = "MCLK1";
- 	wm8994->mclk[WM8994_MCLK2].id = "MCLK2";
- 
--	ret = devm_clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
--					 wm8994->mclk);
-+	ret = clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
-+				    wm8994->mclk);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Failed to get clocks: %d\n", ret);
- 		return ret;
- 	}
- 
-+	ret = devm_add_action_or_reset(&pdev->dev, wm8994_put_mclk, wm8994);
-+	if (ret < 0)
-+		return ret;
-+
- 	pm_runtime_enable(&pdev->dev);
- 	pm_runtime_idle(&pdev->dev);
- 
-
--- 
-Git-157)
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-s2p-asoc-m=
+isc-v1-0-eda774714731@mbzuai.ac.ae?part=3D4
