@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159752;
-	b=eG/GHU8N/6VDYlyKK9yjDSymWYkMD/88YF2bfY7RWlS763IgTGKSVdgwqVIJAX5oWHpT
-	 MmzLCZAW3r1kVz6uqtHnGtP+hxG+QDnP2rc9TBpIT31R0qpCllZLO2cj6RFXHijl7Q4XL
-	 BtXdZM7Y8487JxWIJD5vnPri3VZCk0OynjwIg9XVWM32GKjgs6Q4WX4rT9O3o14MTC/zk
-	 iyqF4nn/pbq+vEApZW92D5PpglnIBSFCQm8cTplRlVsOkBiT95bO4gqM7FaD45JydleqF
-	 LY/a7YhDdj+nPeNNHkG9VeNfs47VRITz+UVX3e+uNK17X3tItMocvqc7BCi34gFHorQ==
+	t=1796160139;
+	b=Y6OVAdGh7ZOjYIsf3w6EFXAXAHn1uPXFfA/DZaN42nHpsxFUdCL3gukUBeExP2XFl30w
+	 eiHA7V9xRCTKwXex9JX9gy4sWxT9MFaxbKbWH7G/lnxc3qJeaiyQHbVab6qPUqOCj/3pB
+	 TP6cPuiHmWJf47K6D8tfzY+eVG0YiCWo1G3xZhpaYnZA5YTR+67KPYq5MtnxuiKaw5lB4
+	 V5aGCK43mG7mCK9QQTVyu0tdNgqvKrWUjfn50tNZTIwCe0kW7sE7SzCQG+aLdckXdd80d
+	 cZPVoEmdE1uJzYeduRDXZAdwjKdtCpxK1BsCFyO/VhyZPxGApLKdpMJRC81X0dT69pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159752;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
-	b=gpzS+cHuCEGqepCh69/eWQvFqm8Ix4mwG9Uc1JlQKgUZqvXQieaNWsnHe93KEyVmtWUb
-	 /v0lKH/wWQEgIKTy05qHRKioRCzwFTRMEVVqUyNDj6It500xaZdNBNEgnRE5ri+8THBYm
-	 +xOjjvQ3VwjuU6vapmD99x4vRcuOOxN96nAJiJD3aE3vYJVEmxT/+RZi1sBnxhki6Ym6h
-	 9xfN7mxcAnyHcMZ0ACzDRi2JLqly5JdVJAX5WeNjm7YlOM3lLT6tBxpqqU9FpbjHPB9rS
-	 PtN/x6ZWZSi8XlVLV0tDjt7u1kF2n8Zpy6jBbUGyEK5z5/zI+ph2is0BW9PXJWvHZnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160139;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:
+	 X-Hostingpalvelu-MailScanner-Information:
+	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
+	 X-Hostingpalvelu-MailScanner-SpamCheck:
+	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
+	 X-AntiAbuse;
+	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=;
+	b=qhwqU/CYYEN1w7punVgSdB4+PnaTREpXg64RVzG6e3JDzrpS3gdc53Z8IlhKjpZ4iq1D
+	 ixV8nw9m49nEMIlubvFn6d1VcilYXM9nadC5XQo+1lNdD+m5JhOXt3jDv2pU+kaz8228z
+	 AKE2G/zFV3K6eYZmOsl6CuIbRox8rsg8HNV8WZHl3YbXnAQ9lkbMZm8S8GaytPrec5q17
+	 tjE0rUJJYDhgCPvOHhmFfAVAxGJDYMn3P/kBLVHcT8zbikyNw7LoaDANyUnoD2qEJGX16
+	 gkqUYL8lno+q72O7M2ng6P7+PLMp2LUksdvpR4F84Iq/ztNoonrS7HD4xL86DDKLIpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dmarc=pass header.from=bitmer.com;
+	spf=pass smtp.mailfrom=bitmer.com;
+	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p;
+	arc=none smtp.remote-ip=31.217.193.162
+Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E3E606A320;
-	Tue,  1 Dec 2026 21:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E3E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45369606A33F
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 21:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45369606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1796159744;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
-	b=hLLYLdeGo2l9z9vp9E6Q0QMvLkpWaN6Sdeo4Ul11ERLUrVhD7/I3SS+MlGfkLAcuJwu6V2
-	fP4BftA4dJ6HEH6OZOOTHB/OY/dNZrVhFxEjjP+ogpZ+jp1zNve4Wy7t6BORHET5YTzt+S
-	ZAqqp+R3LGC7wNMLsVi9IWuypxtLdCY=
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stian Halseth <stian@itx.no>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: sparc: cs4231: Require an integer number of periods
-Date: Tue,  1 Dec 2026 22:15:14 +0100
-Message-ID: <20261201211514.1063429-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=; b=TDe1xI9pJhq0BbeeBCSWWNx7iV
+	7gCO2lJmo9JO3bf8aPeddh/DqGsx9mI4RJQw2y8QIVOWLPFh2w8b/Bglc5r2FTxiJ+F+p8RY7p40G
+	In9HE8aOmnAWXBtpBfXLaDxPR79pIseZSIuUtOWY2UxOa/4Fa9MbJCHITvaOv09pg06n1w/GQuo7r
+	JD8HNOTWDq/XnI1YDNWuqhl7jBvUGlswAWwEsm99LFV9Iizz2N+7X8CDuWVLJ79AH0oITRyqKg84N
+	CnGFNCja8aGn0NZeFcCxM/YNivZHd2VPeqB+6CfDbRlxigHv3KqryNn5m3BSQVrYM83/Jx8MOQJD0
+	zd8sR5kg==;
+Received: from 91-153-158-177.elisa-laajakaista.fi ([91.153.158.177]:39754 helo=[192.168.0.14])
+	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.97.1)
+	(envelope-from <jarkko.nikula@bitmer.com>)
+	id 1xYVIX-0000000DJ0s-0Nvo;
+	Tue, 01 Dec 2026 22:22:01 +0100
+Message-ID: <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
+Date: Tue, 1 Dec 2026 23:22:00 +0200
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,64 +67,139 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+To: Joseph Telaak <joseph@telaak.dev>, Sen Wang <sen@ti.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
+ <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
+Content-Language: en-US
+From: Jarkko Nikula <jarkko.nikula@bitmer.com>
+In-Reply-To: <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
+X-Hostingpalvelu-MailScanner-ID: 1xYVIX-0000000DJ0s-0Nvo
+X-Hostingpalvelu-MailScanner: Found to be clean
+X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.711,
+	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
+	KAM_DMARC_STATUS 0.01, KAM_MANYTO 0.20, TVD_RCVD_IP 0.00)
+X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
+X-Spam-Flag: NO
+X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-The DMA engine is fed one period at a time. snd_cs4231_advance_dma()
-wraps after runtime->periods periods. Nothing requires the buffer to
-be a whole number of periods. When it is not, the DMA ring ends before
-the buffer does. The frames in the tail are never played. On capture,
-the tail is never filled.
+Hi
 
-Any application that sets its own buffer and period sizes can hit
-this. Buffer and period times can also round to such sizes. A minimal
-case:
+On 12/1/26 2:01 AM, Joseph Telaak wrote:
+> As bit clock and frame provider, McBSP sizes the frame from the SRG
+> input, the set_clkdiv() divider and the rate. Only a machine driver can
+> call set_clkdiv(), so with simple-audio-card or audio-graph-card the
+> divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
+> OMAP3, a 2000-bit frame at 48 kHz.
+>
+> Implement set_tdm_slot() so these cards can ask for a frame of slots x
+> slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
+> hw_params() then picks the divider for the rate. McBSP sends a frame's
+> words back to back, so a sample must fill its slot and the channels fill
+> the active slots, which must be the low ones. Both directions share the
+> frame, so non-empty TX and RX masks need the same number of slots, and
+> I2S or left-justified need two slots. Slots McBSP can't do are refused
+> when they are set, and a slot count I2S can't use at open. As clock
+> consumer, the slots are checked but have no effect.
+>
+> startup() pins the channels and sample width to the slots. If the sysclk
+> was set outside a stream, as simple-audio-card does at init, it also
+> limits the rates to those the sysclk divides to within 0.1%, the IEC
+> 60958 level II clock tolerance. hw_params() checks the stream against
+> the slots and the sysclk, including one a card sets in hw_params(). With
+> the SRG on CLKS, the fclk mux on OMAP2 and later, the sysclk must be
+> that clock's rate: McBSP has no MCLK output, so simple-card's mclk-fs,
+> which passes rate x fs, is refused instead of giving a wrong bit clock.
+> This is checked in hw_params(), not in set_dai_sysclk():
+> simple-audio-card sets the sysclk before the format and the slots.
+>
+> Both directions share the sample rate generator: once a stream is
+> configured, until its hw_free(), the other direction must use the same
+> rate and the sysclk can't change, not even for that stream's next
+> hw_params(). Otherwise a stream on its own reprograms McBSP on each
+> hw_params(). The slots can't change while McBSP is configured. This
+> applies only when McBSP provides both clocks from the SRG, which is why
+> the core's symmetric_rate isn't used: as clock consumer, the directions
+> can run at different rates. Without slots nothing changes.
+>
+> Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
+> ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
+> left-only and a right-only 44.1 kHz tone each play on their own side (96
+> MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
+> refused, and plughw converts them. With simple-audio-card,mclk-fs set to
+> 256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
+>
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>   sound/soc/ti/omap-mcbsp-priv.h |  10 ++
+>   sound/soc/ti/omap-mcbsp.c      | 348 ++++++++++++++++++++++++++++++++++++++++-
+>   2 files changed, 354 insertions(+), 4 deletions(-)
+>
+> diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
+> index 324c5d7d431d..621bb4d17879 100644
+> --- a/sound/soc/ti/omap-mcbsp-priv.h
+> +++ b/sound/soc/ti/omap-mcbsp-priv.h
+> @@ -275,6 +275,16 @@ struct omap_mcbsp {
+>   	unsigned int latency[2];
+>   	int clk_div;
+>   	int wlen;
+> +	unsigned int slots;
+> +	unsigned int slot_width;
+> +	unsigned int tx_slots;
+> +	unsigned int rx_slots;
+> +	/* Rate the slots were configured for */
+> +	unsigned int slot_rate;
+> +	/* Directions configured with slots, BIT(stream) */
+> +	unsigned int slot_streams;
+> +	/* in_freq was set outside a stream */
+> +	bool sysclk_static;
+>   
+>   	struct pm_qos_request pm_qos_req;
+>   };
+> diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
+> index 6e0c7d7359f4..3e74a367dd76 100644
+> --- a/sound/soc/ti/omap-mcbsp.c
+> +++ b/sound/soc/ti/omap-mcbsp.c
+...
+> +/*
+> + * The sysclk the SRG divides, or 0 if it isn't usable. From CLKS, the fclk
+> + * mux on OMAP2+, it must be that clock's rate: McBSP has no MCLK output, and
+> + * simple-card's mclk-fs passes rate x fs. Other SRG inputs are taken as set.
+> + */
+> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
+> +{
+> +	struct omap_mcbsp_reg_cfg *regs = &mcbsp->cfg_regs;
+> +	unsigned long fclk = clk_get_rate(mcbsp->fclk);
+> +
+> +	if (!mcbsp_omap1() && !(regs->srgr2 & CLKSM) &&
+> +	    !(regs->pcr0 & SCLKME) && fclk && mcbsp->in_freq != fclk)
+> +		return 0;
+> +
+> +	return mcbsp->in_freq;
+> +}
+I think more cleaner would be to store clk_id in 
+omap_mcbsp_dai_set_dai_sysclk() as omap1 is already validated there and 
+no need to check these register bits here.
 
-  aplay -D hw:0 -t raw -f S16_BE -c 2 -r 48000 \
-        --buffer-size=8192 --period-size=2016 /dev/zero
-
-The DMA wraps after 8064 frames, but ALSA counts each wrap as a full
-pass of 8192 frames. On a Sun Ultra 5, hw_ptr in the substream's proc
-status advances 48781 frames/s, against 48020 with 2048-frame periods.
-With music the skipped frames are heard as distortion. This was found
-with Audacious, which picks such sizes by default on this card.
-
-Add the integer periods constraint, as other drivers that program DMA
-per period do.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://github.com/sparclinux/issues/issues/134
-Cc: stable@vger.kernel.org
-Signed-off-by: Stian Halseth <stian@itx.no>
----
- sound/sparc/cs4231.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/sound/sparc/cs4231.c b/sound/sparc/cs4231.c
-index 0489eac16..a2b414318 100644
---- a/sound/sparc/cs4231.c
-+++ b/sound/sparc/cs4231.c
-@@ -1094,6 +1094,10 @@ static int snd_cs4231_playback_open(struct snd_pcm_substream *substream)
- 
- 	runtime->hw = snd_cs4231_playback;
- 
-+	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
-+	if (err < 0)
-+		return err;
-+
- 	err = snd_cs4231_open(chip, CS4231_MODE_PLAY);
- 	if (err < 0)
- 		return err;
-@@ -1113,6 +1117,10 @@ static int snd_cs4231_capture_open(struct snd_pcm_substream *substream)
- 
- 	runtime->hw = snd_cs4231_capture;
- 
-+	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
-+	if (err < 0)
-+		return err;
-+
- 	err = snd_cs4231_open(chip, CS4231_MODE_RECORD);
- 	if (err < 0)
- 		return err;
--- 
-2.43.0
-
+> +
+> +/*
+> + * Slots only apply when McBSP provides the bit clock and the frame, and
+> + * drives both bit clock pins from the SRG
+> + */
+> +static bool omap_mcbsp_slots_on(struct omap_mcbsp *mcbsp)
+> +{
+> +	return mcbsp->slot_width &&
+> +	       (mcbsp->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) ==
+> +	       SND_SOC_DAIFMT_BP_FP &&
+> +	       (mcbsp->cfg_regs.pcr0 & (CLKXM | CLKRM)) == (CLKXM | CLKRM);
+> +}
+Is CLKXM | CLKRM test needed? Those should be set when the mcbsp->fmt 
+has SND_SOC_DAIFMT_BP_FP?
