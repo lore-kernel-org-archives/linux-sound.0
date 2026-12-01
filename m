@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130942;
-	b=YSunnQqS5rhzAQ49Xpltl3bHHhTB3lpWeM/xfGtv1B/IOMwRn1gLi+JBW0+BTk93285R
-	 30n1axIlQO0C5T+IPmBnmn5HEVS9UA1NEak1u8gelkToAsf3Dve6IbS3fEDoOxHQL9vIt
-	 UY/teIKXAhTaSieVHOuF7FeVH5nvOIg+TLpMfKD42zyZwoVChpngGMvBoHqFHVr4TKpuD
-	 xfGcozQESiWegbv8WimnLTzdoB7i8NCfao9lhpPSb6nCvYIJB94FGs+qK1zsiunRv3DEW
-	 qVwmdEeKFfGcxN1tCgTV5Nxh33SsOEAnrYI6gj931U+caQ9HjmSYjY6Dtu65OdjKIug==
+	t=1796130953;
+	b=jcVs583WrBxuxLc1ze0YRj8xnyvzcNaTmwvi88hLbAqQKMsMvAF7OIiHT7ijtRyYJOhz
+	 wf0K+yD9JxPE8v0N+B3Ou2bhcnlJRHfAtv9S3xUtCaAlbz2BI60gFPRtGvIkYjLcp0tKu
+	 vjlyUGkaQuzxHYPPvZqC8vpUMmr1c56k9rXflBhrfpgzCHslw3ezkwhY4rTMHvwE3yTQl
+	 N9gvuEAUyxyT2bpX3cxgXrIbcsAR4bDttFk6Aj2kAh3JleWVU66IEkaC2KCHzh4dnQW4e
+	 YbkiKsX16eY61v1OXDw1Wgyp68hwX4vbL+PsFIMFXQDwZhNH3/HN8FoIaixz7KCQgsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130953;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Type;
-	bh=QmX3Of03JRWttBxweNHKGlFaFqlvIdU1Yb587b+CW+8=;
-	b=kqHbzNwmntEObNyMD1lc/QyKqWENYkInIYDatg2NBcnlxD0fIU/wjmEUZ2/souh3HORr
-	 ZZpAlzqjvpIHZRya2B6PJgFQrYhXoIUUaqPrE26Elqvyhb80lcFV0yIHSvBgDXkdadoYJ
-	 9SLAv0yJ0CjqyQImvqxM4pfyD9hzM4M/39rGeLmiAFsQnTx8fsCij25uk+mADLiwvVHtl
-	 8QZ3oY/j/ress20JxpDVUhFi+Z3/aIEu+R4zWmNwKw3Nhurwm5ZlDPYWkcYU/eGcoGEZu
-	 6v8X/iLUh/mJE/gb2in+7ZR1r/U/0iMW385uq2+/I1NN6d0DOUvL2KEfXh7d6SU20Wg==
+	bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
+	b=NG8/g+YKXQFHqPvDln5bQx109wlE+2EL1IPKVmj7vilfJIAI4Hmw44E353Ma8uuP+Ook
+	 mQ9SkViM4IzrGajiWh6aGTWjgewYSR/ONlLveMsDEXQhL6X++4mZcYua550ae0VbDPshD
+	 MFyukQgC28XP2m166SjkCpe1+WQID5INIlbNXyrq+du5siWwPifsB2JHSJpo3GUfMYeOI
+	 SSO35WcdIodZAV9hp5RhVIonJctu5TVCQ1LjZ+RrUQTR1N57KoiJRhhdgnHcM61hC8LQG
+	 35wWZsRDdhae+18aawgy/215Vo/eFkhdQNu7dSl2shIcjhwq3UKGwc20lhWmD+CmhAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arduino.cc;
 	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=bXS1q0DL;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=ZKk8WS09;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF4B606A325
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF4B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177D6606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177D6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=bXS1q0DL
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso7540394f8f.2
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 05:15:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=ZKk8WS09
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so10864415e9.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 05:15:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130941; x=1796735741; darn=vger.kernel.org;
+        d=arduino.cc; s=google; t=1796130951; x=1796735751; darn=vger.kernel.org;
         h=content-type:mime-version:message-id:date:subject:cc:to:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QmX3Of03JRWttBxweNHKGlFaFqlvIdU1Yb587b+CW+8=;
-        b=bXS1q0DLmBk5m9DUhhD7C2dz55mg+HpqiuKu6SJYzKm87Ec7TzA/SA//UM3VzwOm6g
-         2mgN0hkkA0hZjTs3S9aFYpvwIhPMypcYibpJ7cG2sl/V9tk93dUmaTZVvtc+nda0K9kq
-         hZbdJ98NaP7IynArbJSmwr0bw2+Rffaq11guo=
+        bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
+        b=ZKk8WS09rgg30SdRAFJqjHrdRLKPRhXowvGjbUhLXuivr7tUDjuzCdL6hhSpI6tDfN
+         fLC9thMtuoMBv/NEDSpX3VPePQidTaiha9ZzB7eaEMJ87PY8LMd5G6b6btuZU1UCU/tB
+         kPCPVMVTfIL+FjJu0WPbCGt/Q/pLW+z7HnCA0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130941; x=1796735741;
+        d=1e100.net; s=20260707; t=1796130951; x=1796735751;
         h=content-type:mime-version:message-id:date:subject:cc:to:from
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=QmX3Of03JRWttBxweNHKGlFaFqlvIdU1Yb587b+CW+8=;
-        b=kALmudBxDZMVAP+oLBJNhB90ZeR6dyFepFUaiS02gItpjucmANN6C6VVLUXhBKRcWU
-         MZe+VydsDdu/1ybMPbqIme9A3J6GCgd6EKAs/t7Oeg6PAMwUHy9X8hs8TKe9nGf5ptSr
-         1kXTJHZUfwR4PLhpR5cMFzU2V/PYnoNtjCUouNkkry4/2GVLxKPAeklcgY5GL7xGEEKC
-         LpktW4lfop2oH4W/24sTYKm5vK7lPA6G9k8HCOezxoFvVcIDMT/mULYfJE0pHeFW3bHK
-         cs3JX1VLooJ4RNsoLYrQHHV+JLySTxnUyZ0fRAG6+/Bj+srgbkQW/ERs5pqJ87QAORpl
-         E3jg==
-X-Forwarded-Encrypted: i=1; AL+hErEj260rmn3osOiHTGDqNfzqtReWT3ivVfv+3e9zPGoARAKzob9Ago/UKWq0LmBWMO/plqApXk0RSgxH6w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EaV+0FcuqPzQywQNEikvWh7lcyes5vQSQFUE+RsDtftgYv8YC
-	qJ18AOhP6A7S1QQZpEl5Xn8NnZCU0DWEYOvdMxkdpv4kLnZbif8LOnFJSdHobFF9DXz8zQjM+PM
-	zJaOSyyzkhVbbq+PoVO5AT/oQDqjfbYXth/23G+uLzMudMmvdCFUOWsbt4qNqCeX2XZx5rrRY/Q
-	==
-X-Gm-Gg: AZFdTZcQqzJd5ik2eqlPgxKcQnnU2YFIrgPiiabmvVi+V2BBXsEUABo6DN4gFO0J7Hf
-	eqRG4WCFreLynOn8Wwyfg+UOc/g4pW1aEiyJodhArmZjUE2NK/gcpmOIEpChcLq9DDosn9a6NkO
-	U5ojmuLZJb1uxIrHlFX0yE/PwSI8xiFQDhienGyImWZ0KliBDpq6/huljDOerNwxi5fb/UF87AI
-	BQWvo5d1XD6s3jg0fKjFJQlA/wlUioBqV63Gtk9WBbqu5xZmAjpx+obZGLCnV987IJyNN9/4YTJ
-	gfDHyvG+3nR7KSkG/MVrChZEpUX27YFT/VW5qQkD9pphxAlpMPwDvRUuTTF+Nig+YcwvE0GvwJa
-	MqI9HBor8Z2hLTrPuD2diI/k5OZ2Cj5D2NZpa5wdpZquxqGO2njomV7N7JkbbWdBxy0uBlu9UTe
-	2znW1ywcVrjgFVk7kkGN1ANEeUVagmy0BTOyRj7+cTtZ+R2ALVUFziVVxGwagm2ctEziSdLz5Vr
-	7mjhDJvdPDA9//zUfPZHd5liMDA8MAfyoxQy2WwrmZYqUXddCGXShTeQCtp/gtD3VRigTVCmT3T
-	2MwfFcb7mjWXcnIc28BjEgZkcMBx/kvC98mBh55xePugud2Ibp6gHZgGV7mp0Q==
-X-Received: by 2002:a05:6000:25c2:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4abb51457e8mr91128409f8f.31.1796130940978;
-        Tue, 01 Dec 2026 05:15:40 -0800 (PST)
+        bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
+        b=RTScGLOvgIgtCBGEV2ClRDCNAHgOBoPDQhWuQFsLZhOWNbWAjwWILTfY/fSNf45jpj
+         blkxNX3OQ5zSX5bXPy5ZdZNytTxsIi3lte3VepGAAXaMbO8eL5KulSsjRcxecjk9f2Hj
+         mxczV+dCtDudhHVkZEto2mMAu0k8NSRyUXhjNB6mfL+fNfWrFPnDEeuxiFW6BV1I4t5b
+         Jr3kaicAzKDdNGCSWDEhJ7R1F9PzHxmqa1YArwoDv8TZEOQPL+A2B93ZcU/HPjmpO45u
+         xKprst278baOkv2cAJzOg7uNejPPTyThllLfN+85jrakMY56tmwIKfRd/bZtuduQ0Qzy
+         Mj9A==
+X-Forwarded-Encrypted: i=1; AL+hErG9QMsSvYjDNgP7cNKXBKaqtMRN1rpUcFqyVfwUYpYykP3W4GjtetA1fo8/JwuO7VpNHC7yNJdf39TJXg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2r8nf11ko6yq2YKsVpJz+EfXJPAe1G74WbamKac4v1zFMH57Y
+	il7jLzaA0YRFyIzI0h3bfktR+RAyHhddGNlsn5SxHOBBRplApyFrPMm8UFeNH7e3kPN42Y2RCAm
+	Po1A9j4IRfqmU1jwnQUkX+m85NzWLMwezCWBO0eNNF3tObkMGacVEZwOdSQ==
+X-Gm-Gg: AZFdTZfiWBv/5XkxD6QwZL55BhdgMmnlTQIS2+f646DrGDS1g8shWqvQKZ2Zp3C/9Iz
+	jDZOu1qJRRZMxzG9+nU5xZoVFy1KxD7Q0qvc9XoK8c1hg8yoDKpnOjRUaTIIrLovJwSLC1dbCN6
+	I1MKVtwM6ftz11/YXlPbpHUqUpEmumqjHV4yqlEh1YxH4vZ/y/5os0cHZGTbZbJlC/rxEaZs+2P
+	/bN0De/INAaXQM66ByEA71ClQ59W+sMoLogVKcQX0dW9wkzc3RbQ6R4tRlNfYCsDgq9qndP4Lv3
+	ViWsGli/rkGPZg1gZzCDClQPsRvNU+ql4q2xGMiEQYr39Q6n2fEQQi3cVK9Yxh+85ixVXvQi/Li
+	Pq+nn4vt8jAWb/SD3uYTajegC3VhEjP8oKqCf3Y1CE4fD5M/Os81nABeF+VsI59T0KtuWmXIM96
+	CmIeJtDtczIyXnURB5qYoKIMNhQO+JU1gc0QFsfhaSxdrzIDTh9huumNL58n+b2xfRbdHo8sYn3
+	pdB6t865EeDAcC7nSdygA2+ZDEMKmZc/w3kMPlevUZ5udLmQJxTo1bQKqOynlPjDO5zJvMgzSCx
+	Iz4jfGkr873LrSGgYVLZKKlbSlyGQK2BA9/zBE4ECcV7FdAUQV4Mm1NEL607Vw==
+X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr746646805e9.3.1796130951453;
+        Tue, 01 Dec 2026 05:15:51 -0800 (PST)
 Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm67851503f8f.22.2026.12.01.05.15.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm1133656765e9.10.2026.12.01.05.15.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:15:40 -0800 (PST)
+        Tue, 01 Dec 2026 05:15:51 -0800 (PST)
 From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
 To: Srinivas Kandagatla <srini@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Riccardo Mereu <r.mereu@arduino.cc>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Riccardo Mereu <r.mereu@arduino.cc>,
 	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] soc: qcom: apr: accept packets without payload
-Date: Tue,  1 Dec 2026 14:15:36 +0100
-Message-ID: <20261201131537.161860-1-r.mereu.kernel@arduino.cc>
+Subject: [PATCH] ASoC: qcom: q6afe: do not report the unvote response as unknown
+Date: Tue,  1 Dec 2026 14:15:47 +0100
+Message-ID: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -103,50 +101,39 @@ Content-Type: text/plain; charset="US-ASCII"
 
 From: Riccardo Mereu <r.mereu@arduino.cc>
 
-The check added to reject a header larger than the packet also rejects
-a packet that is exactly as large as its header. Such packets are
-valid: the DSP sends events and command responses that carry no
-payload, for example ASM_DATA_EVENT_RENDERED_EOS. They are now dropped
-with
+q6afe_unvote_lpass_core_hw() sends
+AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST and does not wait for the
+answer. The DSP acknowledges the request with a basic response, which
+the callback does not expect, so every unvote logs
 
-  qcom,apr ...apr_audio_svc.-1.-1: APR: Wrong packet size
+  qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
 
-and the service driver never sees them. On a QRB2210 board this
-happens each time a q6asm playback stream is stopped and prepared
-again, so the stream never learns that the DSP rendered the last
-buffer.
+This happens each time an LPASS codec macro is runtime suspended, that
+is after every use of the codec path.
 
-Only a header that does not fit in the packet makes the payload size
-negative, so reject that case alone, for APR and GPR.
+Accept the response and ignore it. A failed unvote is still reported
+through the status check above the switch.
 
-Fixes: e6f64f9b76d5 ("soc: qcom: apr: Reject packets with header size larger than packet size")
+Fixes: 55e07531d922 ("ASoC: q6dsp: q6afe: add lpass hw voting support")
 Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 ---
- drivers/soc/qcom/apr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/q6afe.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
-index 515729374762..55f9b6a4bb76 100644
---- a/drivers/soc/qcom/apr.c
-+++ b/drivers/soc/qcom/apr.c
-@@ -218,7 +218,7 @@ static int apr_do_rx_callback(struct packet_router *apr, struct apr_rx_buf *abuf
- 	}
- 
- 	if (hdr->pkt_size < APR_HDR_SIZE || hdr->pkt_size != len ||
--	    hdr->pkt_size <= hdr_size) {
-+	    hdr->pkt_size < hdr_size) {
- 		dev_err(apr->dev, "APR: Wrong packet size\n");
- 		return -EINVAL;
- 	}
-@@ -289,7 +289,7 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- 	}
- 
- 	if (hdr->pkt_size < GPR_PKT_HEADER_BYTE_SIZE || hdr->pkt_size != len ||
--	    hdr->pkt_size <= hdr_size * 4) {
-+	    hdr->pkt_size < hdr_size * 4) {
- 		dev_err(gpr->dev, "GPR: Wrong packet size\n");
- 		return -EINVAL;
- 	}
+diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
+index 4f7b706c77b5..4b2620cb9c4a 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.c
++++ b/sound/soc/qcom/qdsp6/q6afe.c
+@@ -1038,6 +1038,9 @@ static int q6afe_callback(struct apr_device *adev, const struct apr_resp_pkt *da
+ 				wake_up(&afe->wait);
+ 			}
+ 			break;
++		case AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST:
++			/* nobody waits for the unvote to be acknowledged */
++			break;
+ 		default:
+ 			dev_err(afe->dev, "Unknown cmd 0x%x\n",	res->opcode);
+ 			break;
 -- 
 2.56.1
 
