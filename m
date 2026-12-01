@@ -1,53 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123834;
-	b=NSvf0CWMeKyasH/vJ+RI1IjJrGEZFm5a6mh9zKDGDNXTl+VtBjrPXUvlfWNUB4bHYGcT
-	 7WHAVcMPqC91ooaTkXE7VmoLaVh1HPxr0Wl2gizR38WOh4fuXP1O7QikxUxiOGlMB1RE1
-	 wpfjvTTy4wzQorcJVA+14o2A5n//jU6m1pSKU7DezEmNS+6W1ExdP7OZjpyAMd7FiG2jC
-	 7yUacQrYhDbufL8SfZcf9JlebeCcHM/Wxezxbn9E247IJxxRLCE9PqTc+4hwCXjI2oDiW
-	 v2T/K1i1Sa41lj7Z1V5kh36a/fHvksRd0iYIl9YzkiZjXNPe6i/5yn19m+CtD34+U4A==
+	t=1796124315;
+	b=3SBRYyAjZYw0PAN2UnNqTYQn2aV067pwPwwSXo5K2NikTSiLx/gvLgFH25yJlKZiIPzp
+	 vbMTGtkV28B49wjRcPXk6GvYBdjbleCLeEEPLxErDq8doXj34OgxfkZ/Dplgx+MaI3ij+
+	 yDaMSbIcn6sT6tQ3qJSB87ZgR8b8QGOtUZqBEu8ow7rxAB3k24ifH+oil6VWuBDPoSSq5
+	 yh9N1JapCcsVi4RBlfUzB9nfjMnwwr17cbqaSfGNhZPc0NfMhkuqNgA0BleQhDnnUGk35
+	 6ABOH46l9rGWR3TPVKjafqF0MAHHqiQzQTWrNS1A1qFNVjPWaMv68XzNgzvvGmWlldA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123834;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MUj4wFtYloy7Gpl6OZWWXn4sz/rVFLJG0ilLs1J+frA=;
-	b=EWc906tLLkCc6cacedvle9ESQxNNhm5PXjpxjWy311NwFvipT9Ad3/+Q4avmYAQCUAZv
-	 IjO7+WqBj/KojV0Uj4CoT7ZdKC183ATdBSb7LBEKcJmh3TLBBl7LDStsmUnhWZjFDxXQB
-	 CXBIYZzjRMRsxaHwjIcaBIXOxmi+WJ4rN2L/T51fBphkLtmwf5wH9ICu+I5Zhiy4XKUDX
-	 nMX0AKIiwvonqcKA2EKD0124tXsZbzj3oDK0z4Xc4Wdp1tx4d+3tgjVH7VyQ2GhOWojh3
-	 rgcFLADD39PPyj+NDPPoovjkv+3kVX4Aos7aCwwzRJXBpmv8FScRxoaQOGsL8ydmhZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124315;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
+	b=IRilXmVHYP9NOlwVXeanvnjjmAA6nE41Qba6XIltSs8W7BS8OjkBV+OgiKPgeFIlXj4E
+	 9jNAyk1wrAq8QJsoYAqZWjsMsZ9q9RkzQ9vYl3fRp27vcus2MqzhTD8CegDfPJSYvvCnp
+	 kt6HUcmxoFj4TDXJKwN+pAIR4z5A1HkNdllGgaZXrRTi6JOp+UpdW+WhAVpWDCE0EEmvi
+	 pcdwMDXBNEcUWbY5V2Nw/9l95fgJwMVqgg96tyFUyyrpBezfKsFfLX4W3+wsRWtIzqzS3
+	 7O3KzSWPqTa/kVBJ+r8z24HFTEcw/DDLwrVo7kdtcTOzvdsAWcgxPnJU9QokQNMuNZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tka1B7mR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dywNtMgN;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C820606A320;
-	Tue,  1 Dec 2026 11:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14901606A33F
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 11:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14901606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tka1B7mR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569DB1F00893;
-	Tue,  1 Dec 2026 11:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123834;
-	bh=MUj4wFtYloy7Gpl6OZWWXn4sz/rVFLJG0ilLs1J+frA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Tka1B7mRbka0FyOK9/tg3YAdH2KR2AI0fxHFg4Ke1Lej+0ZZ9uBPXdgijdz7WCmAK
-	 VKk34voEY8mehstTwvXD4n5nGiK5wGDaZfG6ifSNiVebXcvnsa6Se6HIr1hozO3Jkw
-	 w0T4koQl/DJDhF05U2rV0bTiDIbSvnxiXZB5p81Lf/wyjN1bPK2kYoMVFNa274f30M
-	 48NwpCLAU5gPqO8Y+DAQG7LztrgwrN5lz4w9uDHf1KE1xZMubryd8M9UbEXaPsnKTe
-	 oeZxE1QRiq0ol7gbrHn/r6kOPfXrnNIwXCMYa+Z66KFS06phaUwvG3461SZoST7UPP
-	 rzxmoVrQTe90w==
-From: Mark Brown <broonie@kernel.org>
-To: Zhang Heng <zhangheng@kylinos.cn>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261110025236.206625-1-zhangheng@kylinos.cn>
-References: <20261110025236.206625-1-zhangheng@kylinos.cn>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
-Message-Id: <179606161001.253439.16969485634548190500.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:00:10 +0000
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dywNtMgN
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso10298171f8f.0
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 03:25:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=arduino.cc; s=google; t=1796124313; x=1796729113; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
+        b=dywNtMgNgSCZfxkm3+NXsYUQo8xZXwGSLY8+Dy3MAmV6A35xH5BvAalasp9QU05/XI
+         EyK1bs3k8QhLaLPklAEMH4+NZAkiuFNGAXsT9E5mKTJdzuYGEx1K3sxGw0bq1024cCnW
+         BRPEzjFrLguxEUOA83Hr4jmI3Yl+20vwN/RVE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124313; x=1796729113;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
+        b=kXNFMKza86FrHhhymu7ScWcvjU7Vc1HPpA9shJB6XqWdsnqjf87edpnDtXuFFj6jCX
+         fGmwLFFdByfSfFPbSHdhj8QootBWrbIAcumkSwaCdOzrMA+3Vqa9cN7c3BorK7obqs/g
+         xca1nvIUQD/ZytHlTuhwu50CxwTfjMFcCKjU/J6HY/9r4Sw2mnicG70BTZ6rv/K46ngc
+         IcuBs8xp5j+bOidWOlcyL5kUNAMMrUzQfJNS/xhmovu/CxYGNNB+ZqjJideLKsGExfgU
+         U1eYblVVmx416mUmjO1QJNuXw9FUcfYaI3mb7ri7/M7LVlcMKhxe397mi5/OEG2SiJPX
+         Ja/g==
+X-Forwarded-Encrypted: i=1; AL+hErHV/joqhCAIJh828O/0FAH61c3kaKosVakUJwdyJA0MdGWp4N3tKR2VX5oi6g+V0IdSPQCb/wOVSbnUWw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mvZUIK1IewtwgqoTJr0ryr1by1v/9NJ9GNSQ4Ojxi5lYpGhYI
+	SLMuc0Pc+mZQzi/fmTbjfQ+Wu3vl/wy5UgjYzUT5pp0z+H5ZTFa0lzrg2IahW4bpAdeXhgZ3pzC
+	dnUHMzgmDepLH850Xlnv5KQ4DYdzsrSmWRQD52JOp2AjW8rvKdwR95F+wYfwcdOaoiNrbogjPFA
+	==
+X-Gm-Gg: AZFdTZekDxfXvy1bZl+nXv3iF5Netk5VkL+RfpJC0eBFyw8460NiOqaesc+YkGIAQDu
+	1/rzNcyHaPfGY47Oq5FxYifv9+Dd7Mb39LFfn/+bz2fqJlTgk7tCPCleZG1C7IjHbhwl9x201te
+	GZ57PcG9VvM26/gM51P7N/GWZ6m2JP1A0TPsGBemedhhUfNsVsad8HyHU4rTR4schJqLAKuKsG6
+	KpmHtEe/SYocPxiGcQjsXNTprL2Fovwf7lXEFXgy4Xnfbehq7I/17a25WjyeVEHNdOgGYCBKmxN
+	lScdGfaHo8QyX7mAaJTfbbdKTsI4vaqpNPArVAfI8gYKXL0ZnLDsTzcvpYsU1yf1/M1fLpLIrYJ
+	q9UwZrzej4QA896viFri2Uka0XDG1tti37vjNsbNC05RIQk5kDufIFHA6QeHIcThpWt6Fol2/bL
+	C/+IN6EylOVV0APQnaOBTvIr6IcWHXcyPl63LOfc4kw0vYbk3tQ4H9FJNRc8Wwc8KmVsI+QMxRT
+	h/E8Tfxzq3A/zkCrN41dORXTMsqU4eQcncnU81LkVNczek8IynSZEyU2LkreuyoxgBlM/8nMP1w
+	YoXpCXqG4Bg9Mj6n+dAICba35zh0AfThUXgEfrdRxQ72ieKnFTbBw/8ULR1yFw==
+X-Received: by 2002:a5d:65c8:0:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4abb2ecfbabmr57316221f8f.27.1796124313311;
+        Tue, 01 Dec 2026 03:25:13 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989eesm69963890f8f.50.2026.12.01.03.25.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:25:13 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word length
+Date: Tue,  1 Dec 2026 12:25:10 +0100
+Message-ID: <20261201112510.150238-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201104714.142340-1-r.mereu.kernel@arduino.cc>
+References: <20261201104714.142340-1-r.mereu.kernel@arduino.cc>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,46 +99,32 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
- h=from:subject:message-id; bh=XUPmueufljpNCnHzLPtUAnf0Fi5vsz+r7vyV6lTN4is=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51mxf/p8pZq7FRq6eDxuvflW09XmwvjTmuvPq+9t1+
- rp4rx3Z2FHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJZN9m+KeygCFJNfGUpYhy
- utmj80Jc+bNjN31qk8j8wZK2YNGMf80Mf8Uzt4ZeDDkSdD52x+TFB3tbz7KdbL3zJJ1JLYtR/6Y
- rKwMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset="US-ASCII"
 
-On Tue, 10 Nov 2026 10:52:36 +0800, Zhang Heng wrote:
-> ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
+On Tue, Dec 01, 2026 at 11:47:14AM +0100, Riccardo Mereu wrote:
+> qcom_swrm_compute_params() fills a port's port_params only when the DT
+> gives that port a word length (qcom,ports-word-length != 0xff).
 
-Applied to
+Please drop this one. Srinivas already posted a more complete fix for
+the same problem:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+https://lore.kernel.org/all/20261125103825.936939-2-srinivas.kandagatla@oss.qualcomm.com/
 
-Thanks!
-
-[1/1] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
-      https://git.kernel.org/broonie/sound/c/874d50f9be87
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Sorry for the noise, I had missed it.
 
 Thanks,
-Mark
+Riccardo
 
+-- 
+
+
+
+
+
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
