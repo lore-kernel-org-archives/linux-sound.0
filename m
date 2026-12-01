@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129558;
-	b=abdu+Ue/i6o/Nek+2OZgGS0ctJhkL5R8Df+L72UP/fGd+POrFXogtX/LNFpzBmhIkE4N
-	 f6ll4os1zHShRkZM/62BF2NHctmOleuWkskKNM6kKjKMifMo1vPrJ3YwmSGr1xVM/ONkx
-	 IKKV7F6e3IaGtcdW7GKXxH1dQbarUOFkUiMlik6fa1I3xZJtF5IH2HsNhQDh8jXIlIqgs
-	 R01SHxGGMSqGTQAMU4BqY08crFgAPrJJwKUzPxubk5D8gwKVVnwJSCDLV28U9gE+6Dx+8
-	 0spCXqDmogmLN8PGxL08MLG/A1s8DNd89v3KLzKq3vBtAxZEye5f0nk4hJ7Q565NzSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129558;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-	b=ce0voxZbjdmAqESo3GO3E/yYKvaL7b+ahfBVmfr0xouUoRmkD4x66HTh2j05Xwq7LhaO
-	 xtUwUqdPaiNSRqEGBlm2Td1r4zhvFtMz4+L/e5mMkOhUv6MdyOSFejyGd5C3JCB9/YnUr
-	 Kufo0u0o3sIzHBgkQGDpkhi68yKXEh0IBJfuWZB15W/agiC2yVib57xnLcsll7GwQ3gv/
-	 jGP0SzBeeuTLaGlbDQIMV4tpiXe79bnqG2U8YnszBE/++shf34zz7TP1FLfYS6qUpvK+E
-	 UqyQP7XFA9nZrUig2d/dprmFZ1StjAJDRGy+BzS43YCxR3AVmbIJsQLJhzxLCvbEYkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mzlcraqP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2BuEgkQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796129860;
+	b=dOcOjEa3yXkjYqnkW6QeMglLjc7LTJO2Dh5Vm5AAo+CNgEWmZF4DUrdMYcFmVWJPnjaH
+	 0y/c2jEhMtxc47S4gonaAhrNR8kj9Uz6GuYrvlWVL1/dd5tj1K9o9ls+dijNteI0kswgC
+	 EoZ8lkziKEqMV66DOpsV9IYILbjmogPmBrP2tvYEjQkgKfYTO9TCgCreAC0FdWpennPQl
+	 Q0FDGtpTpscK3CcN9iNjdZ3Ua+8OjrGs3X/S7w0sMvD72frFgn2p428KD1y8LoxM0AkEq
+	 z80qKyRkJYMQDWHCTlah8FwzhVxepk8vSnri3Jz3hDm2tZPE8tB34vP8KQgGfl+zcJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129860;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=27t1ov5Lr6CI4J/V6lWbSqMubMU09d/3ZgTIkG0nPlY=;
+	b=wRlrL/gbO1XeT5ln95+h3tt3xcTrSb8JcSFMzFl7IIPfPgMaG/x5HbLawOp0eWd5tQ30
+	 F8cZKnp1zKDbfVUEqjkGh0txf+cROv+m799KzVXlN8aAI6PeK1Z+abY9POttUcSgrAryT
+	 bMnZ6CCfUZo+nEgydE1i+TxZHBqMQcMIxvuQEag+VmC7izMwam1kQfbnGQLyx/a4ohxG5
+	 zP4JrnLXbwMHuI2aHWhq5Sltv5cqO11/CdmnbVOqo3lYrhXW3f/8KRYeSIxBegKUgFFye
+	 ql9uEqbPkvY30nhWNLTw1hGGf8Pa9GC+ipfcZPHUcTDC3gTyiQ42qEkR6raLwUwNGrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CKmK3Z4N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
+Received: from sender5-pp-g120.zoho.com (sender5-pp-g120.zoho.com [165.173.182.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A24D606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 12:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A24D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391B9606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 12:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mzlcraqP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2BuEgkQ
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1ARWMG3032819
-	for <linux-sound@vger.kernel.org>; Tue, 1 Dec 2026 12:52:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=; b=mzlcraqPhhrH/Wzw
-	bhtkxVXUjnKvQLCt0TmLuB3huDdYhXftKy3KqnYc4N62K1rU5PmQthRsKqnZPuEl
-	Qp+2i4Y4W4dlK7TXaY+76rqN4y+celRxLLKMs4AEHvfz5ZT26MFukbnv1ge0r7CV
-	NAYg7yLaIppLU63eZsOSxgACGX0UbZOyXrhogx7SsSQcvFw9r+UchToNqTkGxOfO
-	wDogWBeXBEOkAN+jmXzRGiRUPKEJHoscrX8HZxKkg8f6USuetqJZXCjGcze/F6Ua
-	fFJsrSr2/qULYfuc1U/w134bYecTdCIxy6/moYfmi/SIFamZsFS/OsnBZKxFqVy1
-	zalbZg==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1h6xv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 12:52:37 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc781089b9so374501137.0
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 04:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129556; x=1796734356; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-        b=W2BuEgkQv0hALDxQZ2hz666710Y7F9InAmo2vOBkDpW1cXPVM7hBzoSo8vLZAfSZST
-         T9GPttN6IBLI6SNyqXVoCaqWsJnH8tVFaA7qz3m/7JmmvtUoyUWIrviF8O9TbU4X/e68
-         JBtMCW6gktVTJms3iypVESWAdCHThpN2Anb7ZfOu1K0yB/4+2BQ8TjGVAuyqcYFLC1xg
-         Bj+je/V8bVKBcpHwFi9d5aTsqJ2QVGQqEqnsl58hqDPhD6SC37g+qpZj47SxwV0j10F6
-         D72yEYkIoqI8TV8j5nupWFA5j13elyOA6tEhDdZ4iw/2Pbt9IY/Z174cpQQbNoBMhCOR
-         Agrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129556; x=1796734356;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-        b=uORxDE/dWnCTaSNBXtURwmitLg1hvSkEEsEOo/Im6e8sfTT/ermXu9d9bdobjTbYYI
-         wR3a0kib7StwZFExrwdm9xrmi1cZUYbqIAvJNJYRhnidwyUuqbYNabBI1Eka2VfRPVFM
-         kE616cWiPD3F55SQLDvfCujMqMv04/chEU0wIcp8DUQYRXuKFLFo2FIq+dqBEw48ZzQk
-         EyBokAhDIMrBwwWk/TIUm18vqsrvfjJX+8Q60Z3vD4koDJwAC+cRMPz5k70NSFfNCLxB
-         CcNiY1rhwdJ5RE3rlBYuYHjzphqCQoA8ncJ2dl7ctECqxhw8ZBRHgoIw5xiZ/vZi/U1t
-         E7+A==
-X-Forwarded-Encrypted: i=1; AL+hErGoESdZilDPiErbiaM1WMwSpDPq8Jx45DV7v+Om+3ckbksjW3u7omYZjEUBgkR3bXEvUhcFchz1X1M18w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WDce8yDKMFUWRw1AAseQp6M6uCeDZLQo075uNenNdSJy2i9IG
-	0QErTDjhCvgj4iTZmv2OtN3eCm54cuLim70EVzo6CP1ReJJEdd2LgWeJ9qxCfT3gTiBVdhTDQ1f
-	IVGgBi3QL2BZMHeuj2DsDgNh6JjXVc9+N6QIwjkw3RxQ62omf6AvxncqWSWwIoWNQlw==
-X-Gm-Gg: AZFdTZf2n/F15pIy5kHATjdgbrXuzp3gpdwRtqklpcN1DvbouXZcYjcgSdQ3wURfu2S
-	+73xvGf8GTp1zU8r087Tz6m9L18VMLkq7RuxQXucDZ3zFcODiOcgxpDfubiOCEVommT4IQxMh1U
-	arqMDVy9Q67yF9fcGj5uwg8ECz63WAw4qQrj93D58iudv8xCyILMy1jqvEwjITOohJOi5vGQz5E
-	SeI9ULXHcBkd5JdJ7Sfy32K9FGAb+vXxbzAQxeV+unnHPbB2OH2euxZl3dgYaw/wAALoqS3N8lY
-	Z5za4peduNfV/6FIkNIOb57OLIOjrl1MWJifx1KrwjGkByKJIV91NPnP39ViQ3EDanWiiIUKidx
-	NSeg3l/7CssnGBzw2Z1xaqdI1FXvVVEmPphScVCbnkfr/dIqVIupzDgDV/IWautTxE0MFuQ==
-X-Received: by 2002:a05:6122:553:b0:5e9:2e3c:2f5 with SMTP id 71dfb90a1353d-5ee8ae12633mr35109506e0c.2.1796129556542;
-        Tue, 01 Dec 2026 04:52:36 -0800 (PST)
-X-Received: by 2002:a05:6122:553:b0:5e9:2e3c:2f5 with SMTP id 71dfb90a1353d-5ee8ae12633mr35109486e0c.2.1796129556029;
-        Tue, 01 Dec 2026 04:52:36 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea31e4sm1264669766b.39.2026.12.01.04.52.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:52:35 -0800 (PST)
-Message-ID: <5a9f6516-fcfa-4dd0-a810-5bd0d31a20a5@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 13:52:33 +0100
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CKmK3Z4N
+ARC-Seal: i=1; a=rsa-sha256; t=1796129812; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ivj6+7vh7sE4SV6skUPG0Ftuq4Tz2DNhZVKuoVJNElmcNyY1GIIXdHdcIMyhoBl/LsaI0RH7d1m2j2yFfkNVtzBhDC7jyrLPFP7ki0sKHnLzBZOR+GxrYpgleGYL1QkSqTPB0wZYel41fTEt9jSn66lUXf9Pwje7mhFMb+pTAEU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796129812; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=27t1ov5Lr6CI4J/V6lWbSqMubMU09d/3ZgTIkG0nPlY=; 
+	b=CmSjDHhNAtPF4BWZYh2tpzrfoE8IdZZQS8lQ6Nylsly/4d6qzvj9G1LbbuGzfxG+HRmh9JX+e09Y/Op51CdkCpY0OKY9IMVJZ+wqSMNCbF5lEpwNI0BggrKEo7zoQzlBJVURV2zr5qo3ubih4CMWZPNFtnYl90QlL8rFQWdnZh8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=CKmK3Z4NlmvLHVZSkU4pc57WTZkUN83xqpE25UMIiLzaDc+oWTMhTRGx0FB0cINVvM0cMW1+zUoHALSXtbuqC5wkCCG7HfEu1EXWQ6f0Rre168ynMXArALigVnb3CJZQ73x4pEWOOWtfTBKPJOHR0mD6tEHR3y2Pbe+fgGrCl34=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=27t1ov5Lr6CI4J/V6lWbSqMubMU09d/3ZgTIkG0nPlY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796129809875919.1614621249507;
+	Tue, 1 Dec 2026 04:56:49 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Heiko Stuebner <heiko@sntech.de>, Pei Xiao <xiaopei01@kylinos.cn>,
+ Sugar Zhang <sugar.zhang@rock-chips.com>, arina.kharlamova@mbzuai.ac.ae
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+ bui duc phuc <phucduc.bui@gmail.com>
+Subject:
+ Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in
+ probe
+Date: Tue, 01 Dec 2026 13:56:44 +0100
+Message-ID: <wvxnbkdpSfydRP5z9FGUhg@collabora.com>
+In-Reply-To: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
+References: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -115,70 +72,148 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/7] arm64: dts: qcom: glymur-asus-zenbook-a16: add
- DisplayPort audio DAI links
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        andersson@kernel.org, abel.vesa@linaro.org, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261126183806.172485-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261126183806.172485-7-srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261126183806.172485-7-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: MAMK-n7_wiPobF1UgbEVsE7uQxcoGK8g
-X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0ec315 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=aKY4WPG4Hn56_u6L_AsA:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfXyuZ3ZpbNny/9
- qQLnPNtys8eb/Eiz08vxOFZZIvut8VvLYHng573CU3ideeeajvuWsOcIU1TP7+CUWcvZsWtgeaa
- JGFpkE4C17VecnobQMuB4asghNFw4wc=
-X-Proofpoint-GUID: MAMK-n7_wiPobF1UgbEVsE7uQxcoGK8g
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX2eODW58m6kwL
- 84bUp8jflo//poBAzCKYlQKMovbGU83k1n6s5wZv3526imQrDGzNcKBOu+ItSLUItrIq0QZjzan
- mEEs9WkzY76+sFAuPmDZ3Cn8ODrnPvAMPaXHhmhucDh9WOTltefseAWwdv9idmXXcGxGYJFShPa
- SXdCvOpauUWdEA662dUfZWD6RgStXbgA71dr4fDjYn0p4lYDquF4urbACozKHEVRX5vW7jCaVgj
- hgVijddsCkgRAmsCWlXtkP1ep66l83L1+C2OTLbwSLFNCGW4UmXrJP1gHYPTOfS5oZq+lt3EMJE
- iYft6jKzJQxZtlFLEWtdERGY/Q2TdtRxgG53vxRy4Aq+KaAHtTI5KBZTv9fr81w7VxP4YsefE9a
- dZQ35o790Dc4y02OWnqIlFoc0MnN2YwTHwMigkAryVxZVmMABad3E2wDCpBypoddRX86NqCBu23
- OTG/plFRkTIuRUYfurA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010051
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On 11/26/26 7:38 PM, Srinivas Kandagatla wrote:
-> Enable DisplayPort0/1/2 playback DAIs on the ASUS Zenbook A16.  All
-> three DP controllers are already enabled on this board.
++Cc Bui Duc Phuc
+
+On Monday, 30 November 2026 23:56:00 Central European Standard Time Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Probe powers the device up by calling rockchip_sai_runtime_resume()
+> directly, but runtime PM is not told about it and the status stays
+> suspended. The pm_runtime_put() at the end of probe then does nothing,
+> so the mclk and hclk enables taken by that call are never dropped: both
+> clocks stay on while the device is idle, and mclk stays on after unbind.
+> 
+> hclk is also got with devm_clk_get_enabled(), although probe drops its
+> own enable with clk_disable_unprepare() once the device is registered,
+> so devres disables it a second time at unbind. With CONFIG_PM the two
+> bugs cancel out for hclk; without it hclk is disabled once too often.
+> 
+> Get hclk with devm_clk_get() and enable it by hand, as before the
+> conversion, and disable it on the probe error paths. Resume the device
+> first, mark it active and only then enable runtime PM. Use
+> pm_runtime_put_sync() on the error path, so the device is suspended
+> before devres disables runtime PM.
+> 
+> The two fixes go together: either one alone leaves hclk unbalanced.
+> 
+> Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
+> Fixes: 03b778d19948 ("ASOC: rockchip: Use helper function devm_clk_get_enabled()")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > ---
->  .../qcom/glymur-asus-zenbook-a16-ux3607oa.dts | 48 +++++++++++++++++++
->  1 file changed, 48 insertions(+)
+> Two fixes for the clock handling in rockchip_sai_probe().
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> index ca035f10dc6c..70efda9ba2b2 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> @@ -343,6 +343,54 @@ platform {
->  				sound-dai = <&q6apm>;
->  			};
->  		};
+> 1. hclk is got with devm_clk_get_enabled(), but probe also drops the
+>    enable by hand once the device is registered, so devres disables the
+>    clock a second time at unbind. Get it with devm_clk_get() and enable
+>    it by hand, as before the conversion.
+> 
+> 2. Probe powers the device up by calling the runtime resume callback
+>    directly without marking it active, so the pm_runtime_put() at the
+>    end of probe does nothing and mclk and hclk are never released.
+>    Resume first, mark the device active, then enable runtime PM.
+> 
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  sound/soc/rockchip/rockchip_sai.c | 34 +++++++++++++++++++++++++---------
+>  1 file changed, 25 insertions(+), 9 deletions(-)
+> 
+> diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
+> index b625d69f76c8..866b68cc706c 100644
+> --- a/sound/soc/rockchip/rockchip_sai.c
+> +++ b/sound/soc/rockchip/rockchip_sai.c
+> @@ -1459,20 +1459,30 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(sai->mclk),
+>  				     "Failed to get mclk\n");
+>  
+> -	sai->hclk = devm_clk_get_enabled(&pdev->dev, "hclk");
+> +	sai->hclk = devm_clk_get(&pdev->dev, "hclk");
+>  	if (IS_ERR(sai->hclk))
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(sai->hclk),
+>  				     "Failed to get hclk\n");
+>  
+> +	/*
+> +	 * hclk is only needed until runtime PM takes over below, so it is
+> +	 * enabled by hand and not with devm_clk_get_enabled().
+> +	 */
+> +	ret = clk_prepare_enable(sai->hclk);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret, "Failed to enable hclk\n");
 > +
-> +		displayport-0-dai-link {
+>  	regmap_read(sai->regmap, SAI_VERSION, &sai->version);
+>  
+>  	ret = rockchip_sai_init_dai(sai, res, &dai);
+> -	if (ret)
+> -		return dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
+> +	if (ret) {
+> +		dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
+> +		goto err_disable_hclk;
+> +	}
+>  
+>  	ret = rockchip_sai_parse_paths(sai, node);
+>  	if (ret)
+> -		return ret;
+> +		goto err_disable_hclk;
+>  
+>  	/*
+>  	 * From here on, all register accesses need to be wrapped in
+> @@ -1480,11 +1490,15 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+>  	 *
+>  	 * NB: we don't rely on _resume_and_get in case of !CONFIG_PM
+>  	 */
+> -	devm_pm_runtime_enable(&pdev->dev);
+> -	pm_runtime_get_noresume(&pdev->dev);
+>  	ret = rockchip_sai_runtime_resume(&pdev->dev);
+> -	if (ret)
+> -		return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
+> +	if (ret) {
+> +		dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
+> +		goto err_disable_hclk;
+> +	}
+> +
+> +	pm_runtime_set_active(&pdev->dev);
+> +	pm_runtime_get_noresume(&pdev->dev);
+> +	devm_pm_runtime_enable(&pdev->dev);
+>  
+>  	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
+>  	if (ret)
+> @@ -1505,9 +1519,11 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+>  
+>  err_runtime_suspend:
+>  	if (IS_ENABLED(CONFIG_PM))
+> -		pm_runtime_put(&pdev->dev);
+> +		pm_runtime_put_sync(&pdev->dev);
+>  	else
+>  		rockchip_sai_runtime_suspend(&pdev->dev);
+> +err_disable_hclk:
+> +	clk_disable_unprepare(sai->hclk);
+>  
+>  	return ret;
+>  }
+> 
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261129-s2p-d08-dd5b1bd68fab
+> 
+> Best regards,
+> --  
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> 
+> 
+> 
 
-Please keep the entries sorted
+I'll leave reviewing this one in-depth up to bui duc phuc, who has been
+sent hardware (by me) that uses this driver and has done work wrt runtime
+PM handling in this driver already. Entirely possible that instead of this
+mess there's a much simpler solution here, like setting up and enabling
+RPM earlier so this manual accounting during probe doesn't need to be done
+at all.
 
-Konrad
+Regards,
+Nicolas Frattaroli
+
+
