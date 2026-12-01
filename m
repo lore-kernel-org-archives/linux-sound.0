@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.161.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796164137;
-	b=duZWaV3k21g1bAe2M/JU+mJ2SlndUEne5Hsai8kgrBYcrE07QlxIlq5qiYiypis5r8KP
-	 zLLwMwIhklQdmDOD5PiU+dtQjtx7BsM0rd7X7mEShnP+d9muc6gcmILG9wqmHFhpTwa+0
-	 Vs414FkcMRziAzM2H8ydkfneY4uLDHEuYGkgUfa3UHnFuGXPN4UfQ21N7s+j0pXhCjbyI
-	 61NuCoMhpMlA6oXhlo90LUyTT7aOoEl4t6qHa75yS2HVLuT2LFTA0H2ZXZ1bYi79uPp0i
-	 0Ly1Q5pvKms+Wp4w4jpr3cEuvsUdb82AYGu3GaLZqURejSm7g87pXWbUwluSn/lUqnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VB+5tDKngpFyM1eHKinP9Pvq6XyjBt9aNb6Y+9zXD14=;
-	b=xNST2VGl+aIueTZ1FApFExLi0NqaizP5CuqstExquhKAaM2ckM8wZeiW70ZAo+zSWmMX
-	 sqUmj3/mtjJM+8i+i2T4w1rkMDDBV9ul6Uzrmf+m2YJrvVNXOk2mM2FpxF+I4xTQUoXRA
-	 Z2pWGpXmH6g9rAOSDM3+MFKT+cH2KzZeuDIo4V7hmVEUKov8GJepH7dPpgpiMAzBdWWFF
-	 3C7DosQIMA6+75hQUYNcz20glpnxDbhNDS75dwxeW/ZNkAQw4Tp7xH5l9Qg89fUv+LFnN
-	 Wby+3pcE+ink5fjtTUYQKZm6QtwhZynYNSek9+BvYXBhGq40Bnr+BzbiP8QHId0cT9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796164439;
+	b=LS5WpHcErFY1d+Ux68ItCmV6lnU5UDpyrIDJzCY/Lqpimp35WBxCVEVk2Hx1fJur3tM+
+	 p2P67IazgDXmiOZ1+yfrTn+ce75yqHU3yTo/2+s+u1LlLYGp0Ve3bdULeH5VFD3oUDNwC
+	 cCevzcJAKpNVBKYV7kHd4t6iefkkKopC0vCPt0pSF9JbKpUwSokiQJvIQN4HrWu7ZwZJl
+	 PbnUOYvxBJBjgwI4UsSPPEod0pwhpG4SVRP0JelY9bZCOG4XxHE08/0XZwgj4HAeWpiou
+	 9vgoMsd84OTFNNhz8klC0qN3JPcCHFCeIsSd/F07s8d3mM/PxmOqjlrLQy1IzMr6pWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164439;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=FqmEN0VZlMMf4QrdGrgfGYnIomg6lfH9KR9BopXN9sE=;
+	b=WvZ3Jxh/vCqsG75g0Ka20rLxfeGT8/KxKjluMFwm8FaYbVl7NneC5apvbmj0P0IakpKH
+	 Turgz7kqMUo9iqRcVYdyfkRTNcfot6/kzGHx4XaPyWuJT1CtkIToCfTylZ+DNW1FeqG/k
+	 4r3rdn2EeN1tTIJsTDmx8YPvjf5ltEGY+elm+UzW/BiHvWRa4lIQEaHB2Kn/SzXjJ+9LO
+	 e+35yFHXvo250vUoX3AKuS+fvKCobQs/OEkx1KBdQ9IN2AKXZVoY436+cQpjUBZtpkPVi
+	 Huf5vcTQZYycIm6BOqjPS+sjI576/7bU9qNtCYoOatIAmYOKeg+PKQ43ZMhsn8xXEwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVHuiBmd;
-	arc=fail smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3918606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 22:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3918606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC3D606A322
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 22:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC3D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVHuiBmd
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71af0656bedso7575568eaf.0
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 14:28:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796164136; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E3HPYkNEe5SSKISDrdKpj4SyZzEHQM9fZ014nScwt9k3OEgPbrjG5D6Spv+sPMh4Gk
-         4BHgmL/0RLyYkib+DGVHPA6/IiGQWYbB9w9LFm8j7wBD/Wp+zFbpUVCj4oVAiMfQg1oc
-         BAL66C5DJAdiAQEjSbzad5c7liGptOUyCTjbzIXYbDm/mNm06lp1pMtGZdlosauhnGge
-         1cSJMS2F+cwB5vI6vgOK4w0jHx4JyoQwiRXTItwQvM2fWIXQRBNWqkeWx5D2PhbR5DdE
-         21dnM+NpArtvpk4XgQi78Dib3YSGnigCTGZwPnZrX8yfrwPi/U0J2YsqOxli309Kc1JG
-         ilqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VB+5tDKngpFyM1eHKinP9Pvq6XyjBt9aNb6Y+9zXD14=;
-        fh=u3eSffPVop0keviTIwSoW3H838z4431uSISalWPY4ME=;
-        b=KX1uItnnXQeYAL1Z6i7AWdi/tp9jlKrI+9sJJ91G/nsas5hmhkSkUqTnSMmIG3Ww3x
-         HuPcqQSWc9Wt0yvg+T2G1C3eFh8bixMm36Ux2Qz/cBlcszFCR6WKQnM+jYTfeoqWDSTp
-         eoV0YPLGuQdOAeyTds+K8aQVM7UU6IYFnkkHcPY7LNuue5CuLddvWykr1HjxshQc5tnJ
-         Wq2kVzc42WYD7AEnqnXSLVMkqgzaVXwWelB2ZtStNZEzMnE2TPufap11t51KXtWJ0Wq5
-         7OYaVdWm0YR7Fb5wrYeYslJJQNfZ4fQBkVGe7J7q/kl5CLYYHJALk0hyVjViv5kLIXCB
-         AqLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164136; x=1796768936; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VB+5tDKngpFyM1eHKinP9Pvq6XyjBt9aNb6Y+9zXD14=;
-        b=EVHuiBmd4x/Ne6DWE4FfCHuHtaQmak9e64hvDvC/Uz4kaTAfHd8KaVNO8TZBqxf/Us
-         TS1Gmv47lzwBjH2u4/SjAeHQk2HR6q1Oo2XDuj7r41g3jpnXVLw4Id4fcdFr3x/S5lgg
-         1LwDtaCZ/pyiJPjetrH9dS95CWcH73gSO2LhxzsLPX9sENAlbIvKrU1oG41CqdzHYm1s
-         6StoKWOdhbmNdnIooV+heWMYjiwXfQSJNbnuU7a+nphOBSFys/Zy0igaBMqA738J55PA
-         0gIDGwBDupRzSTkHdjcBLTuwEmFuuaOTAeJmTdOw8PauwINT7gOxvUpd1B3RzkiHj+np
-         IOkA==
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so6177029b3a.2
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 14:33:58 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164136; x=1796768936;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VB+5tDKngpFyM1eHKinP9Pvq6XyjBt9aNb6Y+9zXD14=;
-        b=jUV13IKCgPonwSv0C/lepS8AlYwAFpBE+WYIw4fgiOwNwmIe+qSOFJX4MvS5iahEVV
-         QEsFnqSlu7Oxq0I9zT6Ga49EGUUX25LUmxBu9cBtwC5G5gOMIrm6WHrAkeyelgocjfGy
-         fDIavyX9SI4BIgyXsW818CDQ+mqL+oQ/gqPu+vyQPq61753/maR0gwd7Qeunq29DvPBm
-         53CEeLsv6iDCgW8kxZVR2Wlw7iasOWzrkw3l592BexF+6rB0QUSPvxBZtnLYPgAgt3km
-         a4b5dltB3Sap9pxRL6uR7DRMmmlGcoHnx+O6Cen8YtEMkBMnOg6qEpMmKtazPTjHs5sU
-         NLFg==
-X-Forwarded-Encrypted: i=1; AL+hErEduumLYRic/B48GcAeVRjm7IvWiyLYioR1cpUYB5+Tlq8ehyxg60tpz2EBjQ8u//jLsWPytyMu6mjZAg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/n9uSBeyKh8D2I9apw8EYwexp9c66yWKJW56gFGDQf22mugA9D
-	7/sSrFqki1TODzbKxtBalUkj+MOKwLtBz3VoAsxDRM8FHzZFAak6xgkDZ0ewPqwywsR3KmDfjxw
-	fDqPQmP9D+v0WGubSjNWnVXw83/3ReSk=
-X-Gm-Gg: AZFdTZeh+v4mNVX3Wg5X2eXbfuYJ7VDrJJ8cTeuv+8xayiYRm+DPUdcw79/OBUP9Njp
-	Kp3DBZKlXdoUalm70PNNcL6CscZkqyPfCpHdSFvvCcZfQ6lsa7v54aBDOg1UlsdQK+Edd9Q0GgG
-	IJ1QJG3viVgiD8A8wkHMin0AUXuMLY2PLawk6/nze3QzZ7MzR0ODwAFy1n5UozykkJJlD2HEKuA
-	Zro6huhLJwFTRrbBsd9oKPzJHb+s0pcq7VZob/f8QBvCuWevokUdrNXn2Jj9MMwJ3+pInhv1SY2
-	s/YtL01qtw1Sq1AfdjQvu8XtAInCGN7o3VDwz1UuyNsRWeRH9+AFc0eE3JDVk0sALmRVOPOwePd
-	ZlRbm/hgUSfOTZWMQ1Qlek8icvJGXRs6PmOriKvRB45HOv/9EZNIxDZeh9MKvbFlw1OehznP1CY
-	H7UnROMPg0lpUyYG+nhSc/cp9zGHLA0/gJ9JCV5lEM8R9U
-X-Received: by 2002:a05:6820:2ad3:b0:71a:eb63:f390 with SMTP id
- 006d021491bc7-71b39504caamr26443326eaf.57.1796164135856; Tue, 01 Dec 2026
- 14:28:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796164438; x=1796769238;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FqmEN0VZlMMf4QrdGrgfGYnIomg6lfH9KR9BopXN9sE=;
+        b=zB7wuOIzjustBXKzI36Z2j6IBpdvKCqRRwIaSpw9eKTGi02xKTZFz8qLldgrB85RQm
+         tdGgk2N+RPefWy8Ji+nuuzG4sAxHiFwfHQT03mYJqX9WeKGWX6Z/khSP9B4x9/RqHT1T
+         sIyrSfeK1QRJIW7yPycoD87X6Wye3j+TxVHrzbGddjtDjCdbhIz/OKlU/Y/Xhoaq5hOK
+         uInGCnTyK2yALzuzHKV8GCHgLMpeGtau0BANYubUH50HV9rBVNXczwb4siTFMV71w2Ix
+         YrhPjLYu7HEzgAS6FG7eerK7936v9k0bfwBo+wbLTxhdDxEKqrONNB3VEOY7Aek0aGrk
+         KEXA==
+X-Forwarded-Encrypted: i=1; AL+hErEZSILUMujIs2ybXEDbddyiCF7B9UNYb7qMU4Nv7/2tvxWg/t/1lCi3SfHrZHeOWwsMgGf1ZHMi6XfnMw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pYKu+sSMFuCKcEWioe0WMEIc4njhZIC+UKmC3MxUu/AOHg59e
+	5GMkUzlZ0ngUbyEQ2JS9TcagkS2b/qAeKnywzKXRc4lpTmcF5O/NlQsdqgrFDG9h
+X-Gm-Gg: AZFdTZcSNgY2ntOqFelB9oqgGGrZOqCUwnT8c4lkg5bkkYK0a+op+ubS5wH7+yOmi+B
+	Xa1K/cXEdLnbLgpmtKe4GfJEnxXVQuoCHU3RhkEtBMyhcc+PGYEsD9OL21uZo4lbLTynIl0vC48
+	A3TyAnibNtrAlPtBvBldW0kgRcvzizULHFXZoRDCMjed4RhmMAZF8ujorbjEUxjDo3/4Nuz8P7l
+	nAJjOfhMiKgJROa4Sc9mrO5VvgRHGGuAXQOnOEDgWRStVqAbh1KV3jCWMpASZ/+tHPfxHDJoDr1
+	4BtwjxpOKQnB0lzSd0henR5ptKedkqbQKtD75vWwdQIse5HDi6PxwbMufREZr8EeV23txAOS7+o
+	pHRE2Uwse4nvUlMnjHvk25yDUwxVuj1aQLKw2ArRbGp9+4kle17XW9F1PmannTDSrhvlgPuK51K
+	5XHdFx03HF+vcYvnh4Tz3ZY8J9Iu+Q3zRbbHqefhSxN/JNRs6xYhRdoxIGEq685sL4vwwTWEyWI
+	YArohJx5+RW3BvGpN4HcI4pTieFYgC3TP+DhJ4ttLwDcqUoCSFYyhPlYkJvwYarpUUSxQibJIIZ
+	zDw8XMC6GreZnOM0/++9X1ypcLuXyYKSf44qLEZRdDxbfwhOQHl+RM0/7pKmssVwKfTYRlmmIG/
+	uDUdlT/oa4ceUW3yHtuT+GyMyceh3qhnM64ZJIuzIemA=
+X-Received: by 2002:a05:6a21:918f:b0:3e1:bb25:126b with SMTP id adf61e73a8af0-4014db580b0mr50232667637.36.1796164438053;
+        Tue, 01 Dec 2026 14:33:58 -0800 (PST)
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com. [74.125.82.169])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm20417241b3a.40.2026.12.01.14.33.57
+        for <linux-sound@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 14:33:57 -0800 (PST)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so18613290eec.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 14:33:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEV7vReAjp+Qk+WbuhXaR90Io4PVWLHtDUXid5XUe8l12JtNDw7Kxqen2rnKgVVv/U7QcRs37u7mAJyvA==@vger.kernel.org
+X-Received: by 2002:a05:7300:ce11:b0:385:4608:5679 with SMTP id
+ 5a478bee46e88-3857141ad51mr39594745eec.40.1796164436883; Tue, 01 Dec 2026
+ 14:33:56 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,38 +81,40 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261018205711.168291-1-mikhail.v.gavrilov@gmail.com> <877bjdai6n.wl-tiwai@suse.de>
-In-Reply-To: <877bjdai6n.wl-tiwai@suse.de>
-From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
-Date: Wed, 2 Dec 2026 03:28:44 +0500
-X-Gm-Features: Aa3M54ooDWPjn1wMvrnU0SiyeRvOwTo1dWfmQjfL3RPrGIYZzb3Y3_YRWvKFSUE
-Message-ID: <CABXGCsPhMF8PsP0T-p09Ao_eBvMAE9DM2-2ug+XTRF1kcrA-qw@mail.gmail.com>
-Subject: Re: [PATCH v10 0/8] the Topping M62's and E2x2 OTG's vendor controls,
- on the component framework
-To: Takashi Iwai <tiwai@suse.de>
-Cc: jikos@kernel.org, bentiss@kernel.org, tiwai@suse.com, perex@perex.cz, 
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
+ <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev> <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
+In-Reply-To: <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Tue, 1 Dec 2026 17:33:45 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ5X9eMj-BwVW52VQRkCY8-KgfVk+mKF03YHC2AHUdUEaw@mail.gmail.com>
+X-Gm-Features: Aa3M54o5M8Vg1TovGF5dR42R-VsSMgQ6IUFQQ6JYjxk5ffmqloACNR1sob8wMI4
+Message-ID: <CAPY4CJ5X9eMj-BwVW52VQRkCY8-KgfVk+mKF03YHC2AHUdUEaw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>
+Cc: Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Oct 19, 2026 at 7:17=E2=80=AFPM Takashi Iwai <tiwai@suse.de> wrote:
->
-> Mikhail, this can't work for upstreaming.  You expanded your series in
-> the very last day of the 7.3 quite significantly.  That makes all
-> patches mandatory to be reviewed again, and it means that it's not for
-> 7.4 but for 7.5 in the next year.
->
-> And for 7.5 stuff, now is the worst time for review, as the merge
-> window for 7.4 was opened today.  So either have patience for the
-> future, or try to fit with the kernel development cycle.
->
+Hi Jarkko,
 
-Hi Takashi,
+On 12/1/26, Jarkko Nikula wrote:
+> I think more cleaner would be to store clk_id in
+> omap_mcbsp_dai_set_dai_sysclk() as omap1 is already validated there and
+> no need to check these register bits here.
 
-A gentle ping on this series for 7.5. v10 still applies to your
-for-next without changes.
+OK, in v4 I will store clk_id and check the fclk rate only for
+OMAP_MCBSP_SYSCLK_CLKS_FCLK, which drops the OMAP1 test too.
 
---=20
+> Is CLKXM | CLKRM test needed? Those should be set when the mcbsp->fmt
+> has SND_SOC_DAIFMT_BP_FP?
+
+set_dai_fmt() sets them, but set_dai_sysclk() with
+OMAP_MCBSP_SYSCLK_CLKX_EXT or OMAP_MCBSP_SYSCLK_CLKR_EXT clears CLKXM or
+CLKRM again to take the reference clock in on that pin. That direction's
+bit clock is then the pin's clock rather than the divided SRG output, so
+the slots can't size its frame. With clk_id stored, v4 will check for
+those two IDs instead of the bits.
+
 Thanks,
-Mikhail
+Joseph
