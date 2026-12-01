@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153158;
-	b=Q0fLjZvtdL5tNizdSbpy6dZFZDLYziw0i04klujf4FVl3BkF2pRiPRUgRUECRu09mHom
-	 tyGiMuGaTHTYci15KTBLR1COuxxTw57pAVH6TwBC/6M9A97W7DBdC3yoQKwwAc95ZH66N
-	 OgfAarCtFJXTHHEhrpBg5t/dJrTJSS5iUpkulpdc35rRQYPZ8RmvX4ywsHXMdWWIiJfYv
-	 VY1qTAhPP//iQZknpFV33txmI15IF69dNg7Z8esZEBNm6e5gI+D64N4bRSWLYcUWRAYLP
-	 cPmf0t5xOCdfBfTrk8+DcDMcFQ7/ZpRX+0WiRZ2bVsHdXz0PmG/vSvbEG+4qXG69rnw==
+	t=1796153166;
+	b=llwouD8G7o5EBgRvyK4UfqZHc3t8dMBXFxb844lOQbgJ8svzi3RXzjxvjZaXQzsDuqs1
+	 Pq5ds6R4udqRPlkeoe7UduKXSPM7bjzRKGochT/IOvWZ3murEqt50p4uYzX1wtyLD5Ylc
+	 PTuU744yLhF+Qq9o99sDEmsr5yBxyhl7n4a8o1uGbm6HkaTQXiPQdkQo8NlzTABSrp8kV
+	 EWScF6OR+ks2FrR5pnxsMWg8vCz5fB3XdyoFgtdBs5KWiK0seUiiOo22AtyOOKfMrb9n0
+	 DQgSI6DsaaSfoFmbephY0hF3sTXu7fBRGZ10S0goxdqB1Tpu5jOhqv9j6Mrh+1et1ng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153166;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
-	b=kz2tpE3T7HTsmLmFqVQ+SNzW2b4P40XPqmpTy2R/5sUXP7dCx1ozdTQLkl1BcxrMoilp
-	 ZQ9sajkVeJ/3WN+e3JMkahu6MqhRMr6cYolxr/ffWhWRIAWgrC23FYBgFrThnLfncbt8f
-	 KjAd4T98BvuSYPLpGC2sDuHVCr6NWob2cv6cNZ5K9CPTooeIWCHJiNa5etwMrVGED+vCh
-	 +1F+tqsw76SlnUmW5I6DtOsh9IIr9LJN5lRnqmFXbY8M2Q6CFOueP+yXzHPdtF6KDNjhW
-	 qWb/AXNONq7cTr0nnijnuKvjCklxzUOxW326OPERElm0K9Kf/JaIS1TzAzDLNGnV9xQ==
+	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
+	b=B4cNJapfQLE7C+T9LDvuj+0bJ/8ZxvpaR8Zim+6EslIActRvxosvVC+KShLgM0ICMmWR
+	 6llMVbTVaDGSGFXexSwcXwdqj6GgF5d7IDD5QAHc25kPOacxZhXmk75t27s3u4JTvXTO/
+	 jBjZsIfIwgmR89oWkhrkXFexTQeVjyB4uhMYNIj27Bhxx16AHMX1L3da2Cijgt6RPvw4O
+	 P41iITnxO5HiDz7aX4LdtRMITDiTG7dlYMKUEIZwqmna9lczYpjOsYePTPyVJuPwa/pbd
+	 YfSPRFuUVblXYDwo4R4hMa0cTod52qfRHAHRv9MIAvNRwk+xAVOGCBobI6YdQjTEVxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkBSZlZQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fFQi/D5W";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B6606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6FF606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkBSZlZQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFQi/D5W
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153158;
-	b=j2jIpSnsGlyZSGOe4LqADwO8De8y6dhkZsghj5GkmCkkABhTd/OKsrzpwH47jL8P2QQk
-	 VEbhRe5s93EE12QqUhYVE1zEU4VwDQQCH7wbp/tJj+M7nwJ8QPHxwM+Cku/ubsvuC6sIA
-	 DxVm5o4PIPHy6IlUglPlZStGSwy8ruifDGjpDmVSzs0B/lcQCqBCMAUsGIFGvyulA5WvW
-	 dHMf/BY89lWjs2pqo3uxOOlJcUnYWi4CmhtyDCwlK/Ze4Msr3DtLSq/oH7znTxNPjrC0Z
-	 bdK68IvgJJJfV2NsQiGe8sKYjCKiILqCZVXY4NwlQyDuKZj5HlgXJ9jgxV9EAgYozJg==
+	t=1796153166;
+	b=tHKtNZh4N5+47sXyGy5fMAxJo6sgaFkAaK3xfUKWP+CC1kQfwb7J8qlKoSFxommAxMYZ
+	 Ll/pkumvc9mN7gvdeytgkJy910vpiwW8B/pgSWo4v243FRjt8+OBQEO3jQTlh2rqA08Ij
+	 PmfT7hDbG7doxsTdWZ3+rZGM+we++n2tjFj75fK1fvTBKSRbP9GU47mhPPR121LiQG85H
+	 Vw6N0Ig3XMiWi/h9yfwF1CNz8WMWoHKk8QhgRIhsx24XlYvRjTnUtE26yFsYlND3pkA9K
+	 pIdv/kFXpT/L2J6Kh396WDeYM3gbslIFSFtzP5DzM1eh9H4QnglGH6dpFTMy2kepUDQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153158;
+	c=relaxed/relaxed; t=1796153166;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
-	b=ef1M5iQfLl41GKATRQaF18O8J0pMYsW6WS93c60lsytXcMvEQCeGcZWUOdSnvFoh8TYy
-	 JGD3kDpk/FVzRjrAZ182rH+KXXiEH8GTNYXLjSv898HZhavBfJ0j7XCTffnsTBZeKGgqt
-	 9xIB+5rK/lQuA146hNu5QiF0335FgBHXGDlVnpqMD85jd2hZInTFZQQQMfRw4gI0cF+Ow
-	 ee7Lm/OxCAxDoshix0vokWIbYVGdO6NgRUhW10/WabBt7jsXTmPzPDljSdQpHaEdTyz1w
-	 /yjIBcud+L73JVCjd8aAvRKyjkWNKRNOyAiv1MJLTAiqlMWc186XlwbSLSJXmoo2jXQ==
+	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
+	b=k/+lqzMZmrSFT0zD4/Z32YkEjsZm71JlxKWdUbW3NOBaUbSiFxbFgXWuNXA+3FCQwqh0
+	 rxykN6bdVPLbxRDvU6Hm+jZ1oGE6LgOMx4iqruitd5zTF45rmxbrCboiQ60tLTUhNTmZ1
+	 +UO0dWSXHMiS6h/vs/PWc7BiausdU3BuGX5I6a8INxThJlUuDSpvsdkxOlLDj8EBmSS0i
+	 VgC3ijw3tFz5RRjPEDtUj9M6+qs5yjWHMm9n3pa/VAEFSlJk1zuT5m1XI96Cyp7L5tKri
+	 SHGDbvSJQyoWp66jlxY8W8gEEmOPl9WA7PreGuk2NUf8s0y3Bk5JBVihAXMK6N7ipnA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D1ADA1F00897;
-	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 065731F00898;
+	Tue,  1 Dec 2026 19:25:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153158;
-	bh=5CiKWgxOd48oJwizCyzrLYnYbaYIS/AAzoQhFeFB1Gc=;
+	s=k20260515; t=1796153166;
+	bh=aJCK2CNXyUh70Z6M6OzpF6BBG1IMta/O7rWgZjDN1ok=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LkBSZlZQwQjDgQfpHrcj9IKN8CK3CzoXuKSBwb4tZgtgIX94ZKN9NYDKS0kRq0+VK
-	 lI8xLHHDHVfPBKScYjHJeeyLYBIgC7mHEg8jG3vKMzZ7oFTkF5kJEDhchMzeC6o8jL
-	 7QaVTFAKjKDZEaIAegCEksTLVfUTtblLcg4KGDIc6W+s/Y1CnvS0cZpoRjyq57/LBl
-	 8/xU7q0YUdFRi1soUUHa4oMeV8VkUDX3vAcHIiDOHJFPF442+D41+Md+6XAEmBcSgk
-	 W7d+nXVkrZ5++LOA1PmeH1aRJBxXWMdBbIbHMAtJDdAbmYyTsNdRYQZIays/iaCPjW
-	 TvQueCF4oYQ7g==
+	b=fFQi/D5WFzlkzuJx/TkiKmJQRy8nc8QLMVGrAsGWZeoM/tfCFIEgKgNOBoH+CmJr4
+	 MLZfLa83lWNjErmfuZ4jiNOGOMSOF3xOXF9RsLXDvZ/JeIHJ8/mT2YuTQBQeVsHN1A
+	 95dzQEkUf/CL7LIsl6TAJrn0RIe57kDAwDEE4zK8pT5gNLcxYQMu8wpLV7YieY3KG3
+	 CoIpqxQrfXggGbD575bgp3jJ9JwnDc514sgg5GWXH7S3Z1gmgmpW/bUJS22n1PA0fk
+	 +WpMXTNZnV0nwhBGEYRjaPHM8HaGnya6mXmdP+zJ1dXwZawEthEmSyf/Snc+QyUVy/
+	 8va8WEO4IPG0A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62D5A4F019;
+	by lkml.kernel.org (Postfix) with ESMTP id 8AF814F015;
 	Tue,  1 Dec 2026 19:25:54 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:25:49 +0400
-Subject: [PATCH 1/2] ASoC: pcm512x: Keep the no-PLL constraint in the
- private data
+Date: Tue, 01 Dec 2026 23:25:50 +0400
+Subject: [PATCH 2/2] ASoC: wm8994: Put the MCLK clocks when the codec is
+ unbound
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-asoc-v1-1-bd21e3a7a9ae@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-lpr-asoc-v1-2-bd21e3a7a9ae@mbzuai.ac.ae>
 References: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
 To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
@@ -98,11 +98,11 @@ To: Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>,
 Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=2188;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153153; l=1960;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=cmRGOd+eoqB/xv7pTsLndOPf2h8QI969yHrienUcmRg=;
- b=ksInYgQz/bm4ZxQJA87s/EJEeXxZbFVGdknfLulJn6ZBUCaBHTWz6x4UsF0wm8hjxeEKog+Ex
- SvnT7SxeM1HCHmNFAbpYf6In9paYUpk/Jn5wlx6LT3fIaSGnPh7M3+Y
+ bh=QpIs9ns+pD8X6wi520sKHeBeiiffXISgpeQxACG8a0U=;
+ b=TUGqgjRCLroWkMKp15WfXcHxKd25WBnGNRRmq/9DBDD2mroB5xqmPaNd46jYAw8C/e5vQG2+p
+ uHbKfy1vFJUD1NaeoezKwYY3ZdX4mSmNRnPMg1v9gIu/AJZcjMiwPgY
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -113,59 +113,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-pcm512x_dai_startup_master() allocates the ratnums constraint and its
-snd_ratnum with devm every time a stream is opened while the codec is
-the clock provider without the PLL. Nothing frees them, so each open
-adds two allocations that stay until the codec is unbound.
+wm8994_probe() gets MCLK1 and MCLK2 with devm_clk_bulk_get_optional()
+on the parent MFD device, but the clk_bulk_data array is in the codec
+private data. When the codec is unbound the array is freed while the
+devres entry of the parent still points to it, and clk_bulk_put() then
+uses the freed array when the parent goes away. Each new codec probe
+also adds another entry to the parent.
 
-Embed both in struct pcm512x_priv and fill them in on startup as
-before.
+Get the clocks with clk_bulk_get_optional() and put them from a devm
+action of the codec device.
 
-Fixes: 8124930713f2 ("ASoC: pcm512x: Support mastering BCLK/LRCLK without using the PLL")
+Fixes: 419e2f508336 ("ASoC: wm8994: Add support for setting MCLK clock rate")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/pcm512x.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ sound/soc/codecs/wm8994.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/pcm512x.c b/sound/soc/codecs/pcm512x.c
-index f6f07de133c4..dd5ba46634b1 100644
---- a/sound/soc/codecs/pcm512x.c
-+++ b/sound/soc/codecs/pcm512x.c
-@@ -51,6 +51,8 @@ struct pcm512x_priv {
- 	struct mutex mutex;
- 	unsigned int bclk_ratio;
- 	int force_pll_on;
-+	struct snd_ratnum rats_no_pll;
-+	struct snd_pcm_hw_constraint_ratnums constraints_no_pll;
+diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
+index fcaeff208eb7..8134be7277f6 100644
+--- a/sound/soc/codecs/wm8994.c
++++ b/sound/soc/codecs/wm8994.c
+@@ -4703,6 +4703,13 @@ static const struct snd_soc_component_driver soc_component_dev_wm8994 = {
+ 	.endianness		= 1,
  };
  
- /*
-@@ -586,8 +588,9 @@ static int pcm512x_dai_startup_master(struct snd_pcm_substream *substream,
- 	struct snd_soc_component *component = dai->component;
- 	struct pcm512x_priv *pcm512x = snd_soc_component_get_drvdata(component);
- 	struct device *dev = dai->dev;
--	struct snd_pcm_hw_constraint_ratnums *constraints_no_pll;
--	struct snd_ratnum *rats_no_pll;
-+	struct snd_pcm_hw_constraint_ratnums *constraints_no_pll =
-+		&pcm512x->constraints_no_pll;
-+	struct snd_ratnum *rats_no_pll = &pcm512x->rats_no_pll;
++static void wm8994_put_mclk(void *data)
++{
++	struct wm8994_priv *wm8994 = data;
++
++	clk_bulk_put(ARRAY_SIZE(wm8994->mclk), wm8994->mclk);
++}
++
+ static int wm8994_probe(struct platform_device *pdev)
+ {
+ 	struct wm8994_priv *wm8994;
+@@ -4720,13 +4727,17 @@ static int wm8994_probe(struct platform_device *pdev)
+ 	wm8994->mclk[WM8994_MCLK1].id = "MCLK1";
+ 	wm8994->mclk[WM8994_MCLK2].id = "MCLK2";
  
- 	if (IS_ERR(pcm512x->sclk)) {
- 		dev_err(dev, "Need SCLK for master mode: %ld\n",
-@@ -603,13 +606,7 @@ static int pcm512x_dai_startup_master(struct snd_pcm_substream *substream,
- 					   SNDRV_PCM_HW_PARAM_FRAME_BITS,
- 					   SNDRV_PCM_HW_PARAM_CHANNELS, -1);
+-	ret = devm_clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
+-					 wm8994->mclk);
++	ret = clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
++				    wm8994->mclk);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Failed to get clocks: %d\n", ret);
+ 		return ret;
+ 	}
  
--	constraints_no_pll = devm_kzalloc_obj(dev, *constraints_no_pll);
--	if (!constraints_no_pll)
--		return -ENOMEM;
- 	constraints_no_pll->nrats = 1;
--	rats_no_pll = devm_kzalloc_obj(dev, *rats_no_pll);
--	if (!rats_no_pll)
--		return -ENOMEM;
- 	constraints_no_pll->rats = rats_no_pll;
- 	rats_no_pll->num = clk_get_rate(pcm512x->sclk) / 64;
- 	rats_no_pll->den_min = 1;
++	ret = devm_add_action_or_reset(&pdev->dev, wm8994_put_mclk, wm8994);
++	if (ret < 0)
++		return ret;
++
+ 	pm_runtime_enable(&pdev->dev);
+ 	pm_runtime_idle(&pdev->dev);
+ 
 
 -- 
 Git-157)
