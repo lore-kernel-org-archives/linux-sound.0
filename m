@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124963;
-	b=ak4pPSWJXYHPMvI3Ssohdh0xbqHuc8nmXs5TqTZ+4zah3mAtiYtfopjQ1XiGNvpt0t/D
-	 blFj7Tds71P6VFcNlSgL2PcEYFNN6LbMMN10n/bzA1BPkqTDQRDnQtEQCDKoHKj3o5YJ1
-	 314M7Emaa6YwGvJnZnJzweXryFEigdamMQNsxM3WQtvSdCJd+3qe6o3mI9i/QYdptfWuM
-	 F4nQQ/Os9MaeF53lm9kxpAvGIzEtBSiH4MVnwVTwfG2epzdKuIImCzImYgb08E9EvTPJo
-	 rJb8OceOYZK8m9aZ1M8D++2z6ZZOs2v69avSlyl4M9jUp9xdoCWCGOzelmwAcN5aJrQ==
+	t=1796125279;
+	b=0XnkcPes6k/jOabi1GhfOvnaZHTvR2O5Eo1KZwqkkWhFSNH2s42XinRjI+JLGrHqbLn9
+	 Jbhc0ZxtVIEvkowmSV3Nun5x4+/oEDH+OO0n4PcUD4SJKpxFplOCZaZ6QAfD1RbWjIvSJ
+	 tf+9QZrBYPBSC8Jc0K4hDpL+8k8cTCy5hEXBr12J5kDXtFT/6kekEegR3l2DO+ZmI50N2
+	 yfUw/OIH6iClPEP5CYFqi++IEsznW5pSquc36xuncCOGvDfeoNLIoDoC/MlHwB8kMJ+I4
+	 O4ebIYqG+VBeo6m8owqEBWQ1q2rI7CyvyDHpfStT9lROhkS507arDTu9mhadclwuuGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124963;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=T1S0LX+WAKSg2EbqLGYutdH19lNlxBHRiTkftkxSrVA=;
-	b=vQOHgbafNINJdvevpv6KKVKvhoezoUYo7tA5Ia2J2dVXZ0zvWm2cpvRzJLloJiDebMrA
-	 uUNhE/UeS2P02AZWCkpIp4cbQzgZigCZGxMcuxKMfNcjZucQhnNe6er75oAFwWxboJANK
-	 1vcN8QEmXI4EimU2LkfDTBoxGDiq88Ssw1L4AkhkJwUHa40L4ah8OILM1IYdQK8zmKDXc
-	 GIgMr+xY4LxeGHZT9msDBx09DCl64JOWiuo8yYcQWuH0aspGY256iDdMyiS9SW3uG/zuW
-	 0KcSub1qAPtKONXtg8zWcR2mpB9WnZx2dS8+ml2NX/YdqkqLM11N5mxpokVnM4+F9Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=SAnunKWeARi6yZMC3EOldGSb7uJTYF33Sj22aqoNMpk=;
+	b=dMf4BXXcXaaWtSugCjaakCATli84TI7uAJmpCyUkt6Qur4i2zpQGOp1flhK3e9Z1PLGT
+	 T2er4l15g5WBCMKQUzRUTofEVQFQw2u9oKfUuQ7/v5k0ylICCPNpFC1D629/ukSaTkrjg
+	 tqzrrNNsXj8HX5hW2/ARW7R8VF8iF5JN95Egkp7S/7ydZWzKHYuE9g3FoSbbj8s7Z5xdu
+	 IVl0RBvAQV9M+kal2GAfvb0yxCsmykzeJg0JFK8cWlZ4zHNXgBTWnDH+Zcl3HGWsyJAuv
+	 UtTR4DbLAE6g1d+jC/TeiB/wgQAhXNVJjHi1mdz/i/mnd4n4DrT8C3tSbZbrBGJFAqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0478606A31A;
-	Tue,  1 Dec 2026 11:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0478606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=T1S0LX+WAKSg2EbqLGYutdH19lNlxBHRiT
-	kftkxSrVA=; b=q/xpXs/a0epJjVqbiibSLa45OOHAjZupbyijRbMrk30akEllE3
-	3sf/SnCgaCxNbDXONkJ/VXCRx3Ug4B3W5p6e5o4Kt+Rf001xGzeW1T3CeTEa28oN
-	3m9BmWKff08k0K4TOlsndsSRWpZP+65w3nYQdGYSh0Az+Tf/Vsa0Zx8TE=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.74])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkA2VPoOsQ5rHmRvAg--.56301S2;
-	Tue, 01 Dec 2026 19:35:43 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Takashi Iwai <tiwai@suse.de>
-Cc: Jaroslav Kysela <perex@perex.cz>,
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKHpPw+a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90343606A31A;
+	Tue,  1 Dec 2026 11:41:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKHpPw+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0DBF1F000C1;
+	Tue,  1 Dec 2026 11:41:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796125279;
+	bh=SAnunKWeARi6yZMC3EOldGSb7uJTYF33Sj22aqoNMpk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mKHpPw+aQbbwM3JeR4zXJ1tFjNBXcU6Sa0dkKlxlvclPo1p41Z8lrRDgouqlZIvvp
+	 b5TUYBfP71ZFS2WvqNuIF60r6qXVgf0itHixDs6YlkXr++iNjAOQTXnkSy9bVs7NLb
+	 P/dzUS0QtevOpL53EJO/OjhNk+aA7aNTFYs2Hg5WB/BxFz4phGyPGKRmxRXecs+gdP
+	 XvaoHtbnH2XCZMmx0antM4JRMMtAElqm7kFjJ7yzGjtduv3boOSqtRvkEluANkYFmx
+	 H4LmI7UY9OnePVCuRk+w3CSufC4sIhpOTDWAeeVB5YB1t7g8VqS6jAX2zePE8Yb8VK
+	 BKoWTJmh8vAZQ==
+Date: Tue, 1 Dec 2026 11:41:14 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: phucduc.bui@gmail.com, Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2 0/2] ALSA: 6fire: avoid resubmitting an active URB
-Date: Tue,  1 Dec 2026 19:35:39 +0800
-Message-Id: <20261201113541.6237-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <87o6b5z4e0.wl-tiwai@suse.de>
-References: <87o6b5z4e0.wl-tiwai@suse.de>
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Subject: Re: [PATCH 1/3] ASoC: stm32: spdifrx: Use devm helpers and drop
+ remove callback
+Message-ID: <a62c6822-38c6-431a-8d3b-48cd563a6f6c@sirena.org.uk>
+References: <20261127092345.12383-1-phucduc.bui@gmail.com>
+ <20261127092345.12383-2-phucduc.bui@gmail.com>
+ <ea11a98e-8dd3-4fce-bd29-b5cc387f78a7@foss.st.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,58 +66,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkA2VPoOsQ5rHmRvAg--.56301S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Gr1rCFW3uF4UJw4rJFWrKrg_yoW8JF4UpF
-	Z5Wa45CF1kGFWavr43Kr48ZF9YkFs7CFWUWF4Sgay5Cr4UXr1Uta1jkay5trW8X34kWa4U
-	Cw4jvw1rGFs0kaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUgR6zDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUOD2sNkVrOwQACsl
-
-The 6fire driver submits URBs from callbacks that do not own them, and the
-USB core complains when the URB is still queued:
-
-  URB 000000003ec29e65 submitted while active
-  WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
-
-There are two independent paths.  The MIDI output resubmits rt->out_urb
-after the stream was stopped while the previous transfer was still in
-flight, and the PCM capture handler unconditionally resubmits the
-playback URB paired with the capture URB that has just completed.
-
-Both patches make the driver check whether the URB is still queued, as
-sound/usb/midi.c does with active_urbs, and leave the data to the
-completion handler instead of submitting an active URB.
-
-v1 -> v2:
-- Clear rt->out also when the resubmission fails in the MIDI completion
-  handler; otherwise a later trigger(1) returns early at the rt->out
-  check and the stream stays stalled.  Pointed out by the Sashiko
-  review.
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qNwv93ODbVqkMDQD"
+Content-Disposition: inline
+In-Reply-To: <ea11a98e-8dd3-4fce-bd29-b5cc387f78a7@foss.st.com>
+X-Cookie: Teutonic:
 
 
-YuanZhe Liu (2):
-  ALSA: 6fire: Don't resubmit an active MIDI URB
-  ALSA: 6fire: Don't resubmit an active PCM out URB
+--qNwv93ODbVqkMDQD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
- sound/usb/6fire/midi.c | 24 +++++++++++++++++++-----
- sound/usb/6fire/midi.h |  1 +
- sound/usb/6fire/pcm.c  | 16 +++++++++++++++-
- sound/usb/6fire/pcm.h  |  2 ++
- 4 files changed, 37 insertions(+), 6 deletions(-)
+On Tue, Dec 01, 2026 at 09:52:25AM +0100, Olivier MOYSAN wrote:
+> Hi,
+>=20
+> On 11/27/26 10:23, phucduc.bui@gmail.com wrote:
+> > From: bui duc phuc <phucduc.bui@gmail.com>
+> >=20
+> > Use devm helpers to manage the DMA channel, DMA buffer, runtime PM,
+> > PCM and component registration.
 
--- 
-2.34.1
+Please delete unneeded context from mails when replying.  Doing this
+makes it much easier to find your reply in the message, helping ensure
+it won't be missed by people scrolling through the irrelevant quoted
+material.
 
+--qNwv93ODbVqkMDQD
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsOslkACgkQJNaLcl1U
+h9B2/wf+J7qM5XZ4ywlQ9KdNKv5ti1uPacjIvSoYe0BO3+1j1f4nj1mJUjYibP55
+FFplC/sDypiTjBwbqymk8/hPwyXDskpk2dLxSmk6he6+fL1eCFd3dYHUp2TJ7gWr
+quuyrwydSQAt74stC5547CTmDCavTRl3yDgsMxvV0kGIRLbiS+6D9Ze8+FjD/cEJ
+82eUPp+k3m+7cKZliHUEXq4JiMsyXNEWc549w7kUp0sJmUx/yBtsmzrqwkfUC6oW
+3zDRJFi1CdVQWRLar+WOGCS2aiYvTOrCe61fAF3PXrJNl23dwtdBzSQbzxaL+BJC
+HYUr8bWcCZ/qSKHMEk6l7wHu7Q5aFg==
+=haKt
+-----END PGP SIGNATURE-----
+
+--qNwv93ODbVqkMDQD--
