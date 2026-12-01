@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153777;
-	b=Xp6UUIm6XlM08U1nFWa5lFJA5tBSK5ymnfrqogtVlgoBqNXio75ut1hcnnKtIT48Indd
-	 uM0CRIsurqQh6i2jZXmDpuvSsm4x1dPT90ziiRVwb/dsCS6y9wknzDt6DhkcN4cJIqJJ6
-	 qRQKv67lh9hf+IIjYsErv30KiZkLKUc7bcoaQ0HenRb35ABxTLqbTDhNntNZkAjTuOyiq
-	 pe4vbTg2sO/W15Xjt8KGEHGmioOuwi9xwdKjRzlb/lBB5KLCDXJIxEch0YcH4bvZr0cVH
-	 GCysCuSyGukQJQcUVHRCZtH8aHVKK0YU6puIxnzEB7wTYKiFy8W8dI58WWWTKzriSNg==
+	t=1796153817;
+	b=ZSs5XsgavMGz6h0sOzCNNj9596XFHUoUHYrVSfj1i+BTK2lqJpMGgAEyoXSntVTzHIiD
+	 POCy9fMVC2vTQHJ8ZCyZ5G7Q0T9nzfFcVN1B2iHDWIp2RcCZ4JFEgBYGOE+OuQlsrk6J0
+	 OT4zEUC4pdF7p8ugwebvdvQv+mdSncCj7kKdITrcqFUvJBlia79x+3fkwtMFcVQ1KN14S
+	 y65Hiwlli01ZHqU2gMatXocKgfBEwO9BRxZsou42jYM6EDPIfBrKxTSMTgeEPc3m9ha/A
+	 A5lQR9u+5+cLMmlayFeZtbv4Y/wBEXIOdxEwL0NYqSjMtUIHtukLA2qeKT+T0qYKJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153777;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0PZuCo+c3p0ZgYwPHFFaHwPAnz1x756XeDq9UgbgpSY=;
-	b=VVshM0iVPNZItsMwxxegMX8a0kjpkQcaCUa0rNPBGxVNH67l/IsjGwNftqwRjtCneUGK
-	 a7Ag62T8OYUF3OJlVhQQFxnTVfkllyOLdi5YQM7QrCbLe8wEnMfSlzSXAI6uD8Oqn8NYd
-	 mxG5rDo4+oqQ4fHCQBI/Sa7PQezRnCMoH3cr6FLYbDgLcdtE6177dYnV9xpcmpqkcqhnP
-	 NEAuEjtCFm9ZYoIVU2eBjEwPNR5+KUt9FMvkp8dy5qpggtbJlkxSZsVNn8eF6Nvjvvffi
-	 cMepsa2uTmNNRZzXaoXqZfB0CIkIIczgLOPv1QJosAmSXIT/1plttSt+x9rvSeXauZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153817;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=IbpTSyKYAtJsULdiW9RBo6tvseIwKayw8vXG1QqT0ns=;
+	b=nHiRBwjstDGVOCQ9Ig3NAhjbU1930Qrilk9aAN/iG4dtMW7sz6PRHlLMrjvfa7f1u5OQ
+	 GRJ61D8G3IWo6kXpqUfa+jrlZ4KniEZvdC5QY8Om3qHjTZ4sfKlIGACzo44LOcvpcMzfe
+	 5brW/FM7nSWpLJiYG3CQbe27j4w1mg1tWW5u0bAlQDpwZRoLrmCF2YoCUn2l8Y5EL656J
+	 TaByrQytjHW0nr5kIWZtjFXCNQlA5S1tU2K49h28BZ4N/LZif4E8JJFlJC6/+uMtlcLw8
+	 C8qWxi9B9RB9I4A/uKVLZIa6Aux1exoLA/21M+TmjizvnccJer5DlQcw/qTvFIceOxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onEQa90y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0GGvb+c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B70606A31A;
-	Tue,  1 Dec 2026 19:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3091606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onEQa90y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C805F1F000C1;
-	Tue,  1 Dec 2026 19:36:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0GGvb+c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF561F00893;
+	Tue,  1 Dec 2026 19:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153777;
-	bh=0PZuCo+c3p0ZgYwPHFFaHwPAnz1x756XeDq9UgbgpSY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=onEQa90y3O0DS1g0pw8d24vdQTwH1N0AjAvfLeAFpO83tZnKq0qxIs7YtYnZVx+Fb
-	 wSx1RiMqflD9kKM/idS1J+6MfAZAQfH9hej42daJIfH7NCbQsZMVg/7b/H/MNnn7sH
-	 g3cV224bb3TvGaRHtjRPsKfdD9qyOLuwXE5NE968+QsHBIhNCg+uc2GQ5dqDD7eNrX
-	 +oC32aSzva3XdRcZep80pzrKIX6N/gmlhEvqklwtDk9mhyQf9WWIn7uRvw+EL+AAUK
-	 giZIzvzCB47c7PoJ6cr+VZh6WPs6DwidIarYZR/B8+9mTB/MekD5gsgRe+YotfbbC+
-	 lV2bvyJkL1geg==
-Date: Tue, 1 Dec 2026 13:36:11 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
-Cc: linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	David Rhodes <david.rhodes@cirrus.com>,
-	patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
-Message-ID: <179615377048.3001099.2647666889789925465.robh@kernel.org>
-References: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
+	s=k20260515; t=1796153816;
+	bh=IbpTSyKYAtJsULdiW9RBo6tvseIwKayw8vXG1QqT0ns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y0GGvb+cro7InipNrtt/qh4hR8Kj4jvdhng3GMSZ2yPCjPB5cyDCITgpg9LmTpd0k
+	 nVIcUaV1LBO3ONoJ7J8hU43MZGQw0aIOz/5SJgIqTP/unYHTleEdOwTl582Yy+1AQc
+	 46t72IFcn32tBZAY5z2fgcKLUZtibTc+tEmmWKarcBCQZKe/dDQ7/anfPRSe+cZV1s
+	 wRy0p9nBSc/DW14+RxbN/YqBUraNCrz41Bxc1TXPKo6ATE8GvYne/yRXLCqHNZRRwW
+	 iNQ8BXJ0u/fTQQIT8xlK86gT9npGOHqUAppMn496nhW04Co4La2o37pNgu/SU+UrRK
+	 zw+JkJxsUsO0Q==
+Message-ID: <sashiko-outbox-244093@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ASoC: tas2552: Disable supplies on component remove
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261201-tas2552-rpm-v1-2-2bac34f9f68f@mbzuai.ac.ae>
+References: <20261201-tas2552-rpm-v1-0-2bac34f9f68f@mbzuai.ac.ae>
+ <20261201-tas2552-rpm-v1-2-2bac34f9f68f@mbzuai.ac.ae>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 19:36:56 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,26 +59,54 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: tas2552: supplies disabled before suspend in
+  tas2552_component_remove()
+--
 
-On Wed, 18 Nov 2026 10:31:23 -0600, Ricardo Rivera-Matos wrote:
-> Addresses two outstanding comments from the introduction of the BPE
-> properties:
-> 
-> - Moves allOf block to above additional/unevaluatedProps
-> - Drops unneeded '|' from property descriptions
-> 
-> Fixes: b6dda4b7698e ("ASoC: cs35l45: Adds support for brownout prevention engines")
-> 
-> Signed-off-by: Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
-> ---
->  .../devicetree/bindings/sound/cirrus,cs35l45.yaml  | 244 ++++++++++-----------
->  1 file changed, 122 insertions(+), 122 deletions(-)
-> 
+commit e52927e0e6aa3bc7040718bcc4161bf26af6fdee
+Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+ASoC: tas2552: Disable supplies on component remove
 
+This commit disables the tas2552 regulator supplies in
+tas2552_component_remove() to balance the regulator_bulk_enable() call in
+tas2552_component_probe().
+
+> diff --git a/sound/soc/codecs/tas2552.c b/sound/soc/codecs/tas2552.c
+> index 0f0c6f1afde78..88b40154530ec 100644
+> --- a/sound/soc/codecs/tas2552.c
+> +++ b/sound/soc/codecs/tas2552.c
+> @@ -644,6 +644,9 @@ static void tas2552_component_remove(struct snd_soc_c=
+omponent *component)
+>  	pm_runtime_put(component->dev);
+> =20
+>  	gpiod_set_value_cansleep(tas2552->enable_gpio, 0);
+> +
+> +	regulator_bulk_disable(ARRAY_SIZE(tas2552->supplies),
+> +			       tas2552->supplies);
+>  };
+
+[Severity: Medium]
+Does disabling tas2552->supplies right after pm_runtime_put() cut power
+to the chip before runtime suspend runs?
+
+tas2552_probe() enables runtime PM autosuspend with a 1000 ms delay, so
+pm_runtime_put() returns while the device is still active.  When
+tas2552_runtime_suspend() runs later, it calls tas2552_sw_shutdown() over
+I2C before enabling regcache_cache_only(), writing to the unpowered chip.
+
+Once autosuspend completes and marks the regcache dirty, unbinding the
+codec calls __device_release_driver() -> pm_runtime_get_sync(), which
+runs tas2552_runtime_resume() and regcache_sync() over I2C with the
+supplies still disabled.  Conversely, if the card is rebound before the
+1000 ms autosuspend delay expires, the device stays RPM_ACTIVE across the
+regulator power cycle, so pm_runtime_resume_and_get() in
+tas2552_component_probe() skips tas2552_runtime_resume() and leaves the
+reset hardware registers out of sync with the regcache.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-tas2552-rp=
+m-v1-0-2bac34f9f68f@mbzuai.ac.ae?part=3D2
