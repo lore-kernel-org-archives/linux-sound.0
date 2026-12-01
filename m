@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796152988;
-	b=io4fo4GIyBQVSOgvL7XBrMDFWXPdQseBZpkmygmh+/nKvqOcSpRXCfIbZgRwXJNTm7x8
-	 WNE9JNQsozYcEVl8zJ5QXkMpEHfS6vU9Bct6B4OKHIUe1TrSa3iBtSNGIbtYa7gt3Vyus
-	 EuifLi2VFhrvCPARF7z2YX1JzjrU7bpLIl/K9OzC1kp6CihV6yCj19vEV1dSyQ5cq0olb
-	 oGqCoBUqiD3YA0bpPqTY2bO6XKDzSHsdE8k6aKpsr0/AGMcaSpPtuVX8cES36RDwc06/+
-	 XH3LlGULRivTIogVUW5zDMuKDvAmOuzxi6HbZ7zCpmzrDVXaAnVgwEgYP0JChOX76dQ==
+	b=esSHFQ5WIkef7aUKAM4Qp+A+PFjVgXWIVXe325YKzhCD80s4jUlsa26OTIAAEVBW03Im
+	 4NWBq+E34E3MZLjx32LFc1x4d36ZDij/oRdTmQ+MeHizqx5gsTvik6oUVU9BmYARPGkCp
+	 IToYd99Me6B807A6Qq+w3reblTQCKAcWNkSZTLwf6QugoU8b21g8Z4I5Qiw6jO21+xodm
+	 Od+D6zYiD1bCLtaowbA2W2STjjbbL2cWoltL10QYA4JMyEctF2vMPU8CslFkFJOHSYCE0
+	 /Uq0BATZFfWpLHO212xdMG77Ig9A0dMWRm+UHtmE9RxdN2P2w54Q6EZVclIqjbG2www==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796152988;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J27d8KbTL2BRmVLODQEc3RnwGVXxch3wn7a3Uv4C13s=;
-	b=jYwD7sKvKmQPi0VvpVxfNLifs37ehCkzfDX75LoQ5Rf2ug03CmJ2lAEibv+WNRmdPnbc
-	 6dnYEJzEFuIVs2Dgkd8o5d7CfVLkcR5cAhG9CHkfcAWouZfb44xU0fTT3G0uKoFLdn7Yw
-	 XAxjLojZrQpW2+71P6ItFWUCR1XwtAoBvIcffgIMM4nVlHdMjuukcA4UiAo2bklpDM9VX
-	 0rHECjx9lf6DlV5OLR88DW1t1BICVZumXmwZ+eltAkHst2CzkBCwAlL8gubcDOKhngPsp
-	 1uML/A6Yd9q61X1/HAEagOL7I7xaRDENdcEwSLNnBKdDDAg/1cZ5eVDhxrjfKP44NFg==
+	bh=lsh1RDVj1dahTEQMy7P8fs4Fl+QqYcIruxVCeh3DwT8=;
+	b=13PA3OtDWydc1N507SEc9tJ1nVZj+b1598XAIbCxdU1o236Qd32RzPHPj8oYgI0LHp08
+	 sUEz7lyngH2O1Q+2MQHyHlSzLr3PChq3PkByAQBEo9euIdQnMliGsbRHMPy1S5VvrA+M7
+	 mz/4dWjH+e5IyQr7PPbP/Dekb1D2OQ5odx8nlsrDIipwWgBZDeyroxgx6rJpPFVtvrCum
+	 wXay6jKCCusF5vKp0CNAeiHjIXoTLgUXy6l0dl5ndNalM4HXlTyu8ByIbCOuhUkEAa/SA
+	 pMh/eWNxLCGrOTW4gqGFCwRs8ez8Dy8YAsd089aWcqofBQpHJkuTmn84R4u4V7csQ3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuUSyq0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=our6SVEz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011FD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE87606A32D
 	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuUSyq0j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=our6SVEz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796152987;
-	b=lFJYuebmYlzcfa2zHEw/rxRFQIiShOXkWTNuIK+l+k5AkwwPAyzDljq7a2gVLwk/mT8j
-	 aBtHpNpOBLI3cAn6O5fU5kSNlVRCsCc9T5b4fedpy67weqAX8kQS5rQG789gbKmbAjZUW
-	 9wI0WRvlmR4LdTqbQX0he8ni6w/RaGDyRX1hWcK9ZpQtTbLxSLizWCYWZtk7us4O56XnC
-	 ifRdTDqfN3dY55Tt4ibvrrHBSM2VTYYn+gmPCsnT1kpTNibx+FcANOZNQ2VD+FajwvX8H
-	 nLuuO4tjOUfeNM8ZJCpWGrlVwGGbIm9sITzAlPgh1sDgKZWNtyO/U4V1kLb0tm8iX+g==
+	b=M5UnRoucIgxs1XNdEhT0+FZkx/5yssPrJy/7GyVTsKuDV0/092J0dNic5XQu3Swl8b5Q
+	 fUcbrOv8BsNoxI3uDhv3CMWdFtES3cnSiPH8lhLEI1f8Ks/Cd7jUycE8ZruVv8RV0KDhG
+	 L1VCaeegjAL6vXB43dspGHwTN/MSCcXHo28PfQaeK+o/o1eDZDUlkGwa2Pe0vXmC+jnTf
+	 pjKks2Bltc47ktSxwubqnsul3+PKPjXXkMjePcg9HKcLvJmPXRFnmtXijb37tWzBLQthE
+	 3n3ynPS+KQ+T2JavVL64j6wYwAX3nJqins9B33k61IesQ6aCmc4dg8UPH+7WQDwFCWw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796152987;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J27d8KbTL2BRmVLODQEc3RnwGVXxch3wn7a3Uv4C13s=;
-	b=u5MADiEfXbiJRrxKj1o0d89JXi8UY/iaZIQ/PYao2WkkGLZp49BlqRgIMZSmgN3uYpak
-	 esQEZ5soEZuFwiFrRNVBIjT5QiMz93NQYP8RRDEZtQEJ5zhZwDbXtVmW8iOJTGqMEvCyi
-	 osM/wpyjyxU3IgEhJrwk1Zgr03UtZ/pe9mb0GxJTdRE6msut2ViiRsLyB9+uw6XVXMSrt
-	 h39nsZVxQi5c+79JMOuDRKrY6ERBcjIrB2KlsKJT+FkXMt2zao0GqcQ3U/qjaoOvd17bw
-	 vXeVp9e7oQzIcHL+0FWqHLQV0ZrFRTax5OkF4qWrU3k+FvbMorxAg3fjNFBZtK9w40g==
+	bh=lsh1RDVj1dahTEQMy7P8fs4Fl+QqYcIruxVCeh3DwT8=;
+	b=xKwKov0NKmWP6D+WuMvoQa/hZahwTM+oyQ1PhTiWnB9GdNtxklwSLSFUof1zy4nmYgaZ
+	 w0soXENU6w6lRPQr2u5fMEPRlpfJ8AudYhCOdzqlPjJnAJkqjZ/KBnPvQjCLshFFaJWkK
+	 6IXdPHhIDgejMMfoqMkd5A7J+w44sJ2KV5mrKN9bVE7fslVFEgsEMSlnRLXSGc9zOEckV
+	 E/PuN5L6ENijaQ+XFjG7L089otqSfVmBF4AS2WciHAXHEMyA/5pOXVby9U8NDe8JhCfni
+	 5n+Q/4iXKJDnqCeY5OmoxRfCiTJIPPsnDbC189fqYoZPpTUKn8LR/RHlWMEvk8d3dug==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A7BA01F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id CBFD71F00897;
 	Tue,  1 Dec 2026 19:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796152987;
-	bh=J27d8KbTL2BRmVLODQEc3RnwGVXxch3wn7a3Uv4C13s=;
+	bh=lsh1RDVj1dahTEQMy7P8fs4Fl+QqYcIruxVCeh3DwT8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BuUSyq0jeLrPIMgAzAgKXsI6TG6uqE+vFf1VV06g5OmAVWFf8XWaOswzvWuT0ih2r
-	 7EJScvHDKYII9ERu8jQJAnSXlk6zaZtaUopBhOgfZOhih62T+ar+VTnx/iWlUW+srr
-	 ExusGeW/bfggUgOwnjxcmrkO5I/gH6xbgxqqhwPe1YJE3LCknL3e0MyafXsLHuxEyA
-	 Lbb6JKXzjpKoz+ZR1Q2YgCyrXqZ65hCiwiODPLfqy6XbRjiWkHN2jX42etfKGZBCP5
-	 0ytt0xoRHLMzlHCBo5afy91MD1panCVj5ea/9CXGqVlV2bqNE6ImBP2JDqcSzZllb9
-	 +wgVl7AgA5Ang==
+	b=our6SVEz2u7iI6XdfvWaR/BJfE98VEDLBK8bEZdqISZhW6Kz9uwhMkuEkSvUiqweR
+	 QEympaRkLSQV2AVnkneim/7CMAD/cdVxXsB1kSckL0tHz1o9cBKQc72gDNt8rnCVUm
+	 pf+BFDUzGT8hobu6p6kBIXI2UVc4eSMSoYaCrmWc1q3k6Pjou17EsbW+ROzSl1qTqK
+	 PnCzI/hcBpRGLeOgKEPYAt1cmVWnKNFO8mqoqNrXlQnRgDlzYtdYWU1ug2k1RtR3E3
+	 KsCeeZCS3GoDCVRxf2F6pMytKA50MK7k/pwYbau6IBHhUbTzMoPPbQxWrVm64ySixV
+	 Tgj2ghqj+DS1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33BFE4EFD1;
+	by lkml.kernel.org (Postfix) with ESMTP id 583CF4EFD5;
 	Tue,  1 Dec 2026 19:22:55 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:22:52 +0400
-Subject: [PATCH 2/3] ASoC: codecs: es8375: Disable core supplies on unbind
+Date: Tue, 01 Dec 2026 23:22:53 +0400
+Subject: [PATCH 3/3] ASoC: codecs: ES8326: Keep mclk enabled while the
+ device is bound
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-es-v1-2-a628a12e89ad@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-es-v1-3-a628a12e89ad@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-es-v1-0-a628a12e89ad@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-es-v1-0-a628a12e89ad@mbzuai.ac.ae>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -93,11 +94,11 @@ To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
 Cc: linux-sound@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152973; l=1898;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152973; l=3262;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=7tWVoxCFyTLAzaafC73HUICIfYvS9ndetDbZJNLhfZU=;
- b=WrFV4zLbAjI+QqrFGrcr4UupGD7IH2ZMws6EZ0cuuqpouJpILeWhO9QZQjbprBvlvzmTPbwvu
- ur+kC3b7IO0DnVBj4Egd242xNf7w0mROxOZG+quR07trl3dVL+xTIml
+ bh=u0+KQDwXxlRo88AKUhHkhkcHZOJHWWaoA9IsTdGgzXw=;
+ b=dTytFJGO8rjMd6Ve0LcspIr5BntjIFAllOliIg8sfSdWVEySdWRkC7Ebj6lVvKVRoKBzlmjVC
+ 59pwmsUssgiCv03q4mGcJ5Y0TDHa7jQejGRgp2jdAIY61Yhs5ygpvEv
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -108,58 +109,86 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-es8375_read_device_properities() enables the vddd and vdda supplies and
-only es8375_i2c_shutdown() disables them. The driver has no remove
-callback, so the supplies are still enabled when the i2c device is
-unbound or when devm_snd_soc_register_component() fails in probe. The
-devres release of devm_regulator_bulk_get() then puts regulators that
-are still enabled and hits the WARN_ON() in _regulator_put().
+es8326_i2c_probe() enables mclk, es8326_set_bias_level() enables it
+again for SND_SOC_BIAS_ON and disables it for SND_SOC_BIAS_OFF, and
+es8326_remove() forces SND_SOC_BIAS_OFF.
 
-Add a devres action that disables the supplies. It is registered before
-the component, so it runs after the component is unregistered and
-before the regulators are put.
+The bias level can go from OFF to STANDBY and back without reaching
+ON: es8326_enable_micbias() forces the MICBIAS supplies for headset
+button detection and from es8326_init() on resume. Each such cycle
+disables the clock without a matching enable. The first one drops the
+reference taken in probe, the next one makes the clk core warn
+"already disabled" and "already unprepared". A second card bind and
+unbind does the same.
 
-The mclk enable is not touched. es8375_set_bias_level() drops it on the
-first transition to SND_SOC_BIAS_STANDBY after a card is bound, so a
-disable on unbind would not be balanced.
+Get the clock with devm_clk_get_optional_enabled() and remove the clock
+calls from es8326_set_bias_level(), along with the SND_SOC_BIAS_OFF
+call in es8326_remove() that only disabled the clock. In the common
+case the clock already stayed on from probe; it is now held for as
+long as the device is bound.
 
-Fixes: de2b3119f9f7 ("ASoC: codecs: add support for ES8375")
+Fixes: 5c439937775d ("ASoC: codecs: add support for ES8326")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/es8375.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ sound/soc/codecs/es8326.c | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/sound/soc/codecs/es8375.c b/sound/soc/codecs/es8375.c
-index 7bb6c8d3a778..14361e5fcab5 100644
---- a/sound/soc/codecs/es8375.c
-+++ b/sound/soc/codecs/es8375.c
-@@ -662,6 +662,13 @@ static struct snd_soc_component_driver es8375_codec_driver = {
- 	.suspend_bias_off = 1,
- };
- 
-+static void es8375_disable_supplies(void *data)
-+{
-+	struct es8375_priv *es8375 = data;
-+
-+	regulator_bulk_disable(ARRAY_SIZE(es8375_core_supplies), es8375->core_supply);
-+}
-+
- static int es8375_read_device_properities(struct device *dev, struct es8375_priv *es8375)
+diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
+index 23e6f2c888ff..bf821835a446 100644
+--- a/sound/soc/codecs/es8326.c
++++ b/sound/soc/codecs/es8326.c
+@@ -795,14 +795,9 @@ static int es8326_set_bias_level(struct snd_soc_component *codec,
+ 				 enum snd_soc_bias_level level)
  {
- 	int ret, i;
-@@ -698,6 +705,12 @@ static int es8375_read_device_properities(struct device *dev, struct es8375_priv
- 		return ret;
+ 	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(codec);
+-	int ret;
+ 
+ 	switch (level) {
+ 	case SND_SOC_BIAS_ON:
+-		ret = clk_prepare_enable(es8326->mclk);
+-		if (ret)
+-			return ret;
+-
+ 		regmap_update_bits(es8326->regmap, ES8326_RESET, 0x02, 0x02);
+ 		usleep_range(5000, 10000);
+ 		regmap_write(es8326->regmap, ES8326_INTOUT_IO, es8326->interrupt_clk);
+@@ -832,7 +827,6 @@ static int es8326_set_bias_level(struct snd_soc_component *codec,
+ 		regmap_update_bits(es8326->regmap, ES8326_CLK_MUX, 0x80, 0x80);
+ 		break;
+ 	case SND_SOC_BIAS_OFF:
+-		clk_disable_unprepare(es8326->mclk);
+ 		break;
  	}
  
-+	ret = devm_add_action_or_reset(dev, es8375_disable_supplies, es8375);
-+	if (ret) {
-+		clk_disable_unprepare(es8375->mclk);
-+		return ret;
-+	}
-+
- 	return 0;
- }
+@@ -1401,7 +1395,6 @@ static void es8326_remove(struct snd_soc_component *component)
+ 	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
  
+ 	es8326_disable_jack_detect(component);
+-	es8326_set_bias_level(component, SND_SOC_BIAS_OFF);
+ 	regmap_write(es8326->regmap, ES8326_CSM_I2C_STA, 0x01);
+ 	usleep_range(1000, 3000);
+ 	regmap_write(es8326->regmap, ES8326_CSM_I2C_STA, 0x00);
+@@ -1465,7 +1458,7 @@ static int es8326_i2c_probe(struct i2c_client *i2c)
+ 		es8326->irq = -ENXIO;
+ 	}
+ 
+-	es8326->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	es8326->mclk = devm_clk_get_optional_enabled(&i2c->dev, "mclk");
+ 	if (IS_ERR(es8326->mclk)) {
+ 		dev_err(&i2c->dev, "unable to get mclk\n");
+ 		return PTR_ERR(es8326->mclk);
+@@ -1473,11 +1466,6 @@ static int es8326_i2c_probe(struct i2c_client *i2c)
+ 	if (!es8326->mclk)
+ 		dev_warn(&i2c->dev, "assuming static mclk\n");
+ 
+-	ret = clk_prepare_enable(es8326->mclk);
+-	if (ret) {
+-		dev_err(&i2c->dev, "unable to enable mclk\n");
+-		return ret;
+-	}
+ 	return devm_snd_soc_register_component(&i2c->dev,
+ 					&soc_component_dev_es8326,
+ 					&es8326_dai, 1);
 
 -- 
 Git-157)
