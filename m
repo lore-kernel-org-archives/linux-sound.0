@@ -1,70 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119323;
-	b=mJGUqSNWFxrepNSSPb2ZSHq3LsF42vUkUzGzeXyFrIAnOEtpgA+GdJ6zfc6mluqGPp90
-	 S/fM8TGK7m0e//kVDokzngi9/axZLIoxe/TExg9LKV6mNGQI+D39huDR2ZO+ZoIj7JvgI
-	 2Jmd4NuiVd9MeIclk3lq8EPb1q/yx/fFaFqZjnBu3jWoHOnunoU405dOznOFJl9Gt4XLt
-	 Y0Vc76ErCI7Sn709fRMEGUo5fBTNrGiDKLAqiEATiWoHhRVy4jY3n4ZgaETGcPJsPiqc8
-	 50m9Fnk/iMuY8Tar4b8kmBYFmNfBTSuhXiuhEVhJrChheYc2SiWUkE29dBVbXDeKrbg==
+	t=1796119632;
+	b=j60yNHuoqmrh9f6j5T4ae8P6L7xXACuaJe4KZ0PaZ3uA9bhywTTagU1sfLdqKrK2366p
+	 1e2eBpM7FzsLWUuES1KE/9qzr7ofKdr8hY9Sy3PQGtt7JAZ7/TgZ4YctBZFF61Jda828b
+	 PtMbFnc+G76AjDZbFu/jz9BYeWj7Q6diHIgauprmeE3VSCOrgODpNUvF3D1DfTBWEX0nb
+	 wE/0ufGNCtIwEJ8NYAmQ6Rx829D7mdO3drbphXoPdA20zISgjvPvcbWGkEHhrM8YZkLvt
+	 2nMAVMff5rMVXBt/OXoyifpBzeEfM8BbnQ5vwmYsM7rp2DAh5Jp6vCV0791vdlMAPkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119323;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=Zsk7CX3Q7kmt3tb3ANw0L4lzqqRXoDk0Javzp1LWY/g=;
-	b=iKtarUSNgceYQURakAEJw8khSCKJ7aeophGuxVSX/OvqYUFm//EstGaO6aK3bQz0zrvH
-	 U9PWsA9wT0hwEh6/iqwlfmDz/dlAEn/qfkwV0CQhZ407wcxMmn/MfhWncDvouGCCTiRrm
-	 eEnxAuxl+3qjYIZ5+0tZ2m6HxNui73Qj4NVSPC6UJt6DFLFrYrmPFduMdDuNlGNx7c8e0
-	 WoIJhI5tiNJ/j5EYImUGWGIW9o5kIP9UBObIA+bWxsmcoM//7D2OV0Au/eEekZ2eJ9CWb
-	 Rqb2CLUh2VVjNbvsegbnvpgLAo7t74CZTvPo4eovVJ1BnJU/3A1lnGsr+tmkBpa0OdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119632;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ImGkOp1wyTfuxOmtbtzIFq8Y6Mpxo+y3dUoB5hiNpdg=;
+	b=l1SK7hvU4OIHnzJ45NBCKHf5DN6RAtEuZUqQVWsFgpbpJZ614NqNew5q6mA1f/p9Ch+Q
+	 vZTKGwyTzPLHe3funzV9UabVilYUdPN5n6+Zjt9Cvwh93h8gn8Ld5qBkcJSNeprpxbh0q
+	 aSVFSw5QznN30+SXIuDs+rW61iNIowwLOMway/NuzP35WWDSzg4uc1uY/I/96YbhSlvq2
+	 LAFAYSumzDezZKR/mebVEk2+FTzonEsMLI8lxn9fP4D9xlmFabmvqI3g5Z8iQLfdAZaLk
+	 Ba7oWKl/Xl2BUZxcTzuwNZQchnQCC991TGTrjcOnUOFgZWmjS78rCHuJQhuXTV9bj5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=KOjsbFCR;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Uyy1iUsh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CvyfGgLe;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38425606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 10:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38425606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F48A606A336
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 10:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F48A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=KOjsbFCR
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdxJ76ytlz8Dq8;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796119320;
-	bh=2+iw9nqoPVmmxpkBd7Fz7+UGJn8vEamxZEZgGN831lM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KOjsbFCRH94/fHs6DVfCJo2heX8YmpA1udXFymXzaPgY8SWqDzE5VVUYydi+qEhEy
-	 6ejDOAmMNXBl59JWv0J7CdjylBjyQKgZLlAiGdzl4iREcbsK6cxtTgJibaxBpKWYtW
-	 DvQX0lkc73eG3dzqq9SEwIiIQA4syCHJsGIHmExSFajUUBW9vvqTNUACFJn/2LTILV
-	 ptSvVjDrxc5WP8WVU/KCHIf340FSa/+BRuRhzMOYJ7X4mQ3al1AuFNzeNMJaSdPvwi
-	 5YI2Sf08s0pBFogmlbcH7zI6AatS8UuOHuSs6Z4V0HA3j9YdQsu6oSa+WdfbKwXfFb
-	 f+bmzFh0VGr1g==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdxJ76F1fz8Dy3;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdxJ70W6Tz8sgw;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id AA8845FB34;
-	Tue,  1 Dec 2026 11:01:51 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <c4761d74-da8b-4266-9d40-532486cee828@leemhuis.info>
-Date: Tue, 1 Dec 2026 11:01:48 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Uyy1iUsh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CvyfGgLe
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16nTUU1232504
+	for <linux-sound@vger.kernel.org>; Tue, 1 Dec 2026 10:07:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=ImGkOp1wyTfuxOmtbtzIFq8Y6Mpxo+y3dUo
+	B5hiNpdg=; b=Uyy1iUshJkQDd+AItXhZlK+cdpcU9ZlgWY2mu+1m9bUrkYgzHBe
+	qFkJ2Ch4cqMZWaJKobXa1n4wB6iHs7k1XGWxDA3ZaUDwYwLOVWY8hHYaHb3JckOM
+	E+5nkGRx7W3SdiUHhfsmxkBVYtxvd4njamNNIXiEV+vKHuxTYOkvyewYd5mDoqwp
+	/IpDlxWMcaf8z5u/Z77Jd0kktVRY7R8h/Y8P7aXmKGpPN5kkuachKRsKIyRAFtKe
+	Mr7SjqR/NWupzeDDgk9mFHLrDVGIIvEPD3SWeoH6grffb02dv0MrTqQQkUu7YNi2
+	7w3isB+3hXAeFbxisWVVweoi0kSRYchm+gQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgu86-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 10:07:11 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94961ed97d6so1903969185a.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 02:07:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796119629; x=1796724429; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ImGkOp1wyTfuxOmtbtzIFq8Y6Mpxo+y3dUoB5hiNpdg=;
+        b=CvyfGgLebY90JtmhYcg4jwlzXr1Q426UUXwBUAwc11KFJPMpn5LP6X0DVeTKywJlmq
+         FKj+OnZ7pz79FKcyq5Od5kIVL9eRJAwClk/dxUj8pV88Ga34D6OY+E36wxHswe3k6DhA
+         oZqY7H/iGI9r7lOtf0XsuquPY6qXK6nZFPIAwRrWIpy3+n3KvQ8knWoLQvicJ3AMPjMw
+         fJx/OAj2IKaJKga0fkUuSlEpBSdOfFr75ttq+uXfXNAYX2kjhr2Neubilao5enx+iSoL
+         rm6rSJyyJWhLVMpOSDO4hpmE/X1Gra+ANdVSG0Yd/Nvw0Blz6uWWr6NeZpfU86lcy117
+         Ev6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119629; x=1796724429;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ImGkOp1wyTfuxOmtbtzIFq8Y6Mpxo+y3dUoB5hiNpdg=;
+        b=tIOekplvhRSMgqRF/7hgnuLbCvhDAJ9aQHSC1wLPiB2ouVNquhKaMZdKZRztdHHKua
+         IoNmrTVnNzT3w/SuUO3+JjjJ+x1VWYxC4ZcZrAQkqOaotQextlqJxjBDVel06XZKwJrE
+         0nNETibpqvlt/x3jafafXSzPNf9up6npGYUKYmEI4MkTbU962EwVf1N3parNBMhnOlov
+         CUo4Jm3qRfB87ah7i3+6sgFAs1rvHsJE5vaJhBkCH+vYNubJraQ7dwrj25Zr/xQQ83q1
+         8+abTE76Oc0ZT9+2AHQdF5UnJrWPAm9v0fSodqpaPqvGMP+pYLbOB5Ajgvwo++Zq+JBu
+         KsCA==
+X-Forwarded-Encrypted: i=1; AL+hErEGNKYswzPdT6m50thKaiC3Ze3MWIHZ8HlrwmNIvObjK6SiCGyaZ/L+oidW8BEITkFjkioBgBDpS0GXIw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8E6PkpZQiQSSmu2vXJFX10pvpgSFHBFVp05I9sfBsXtmISBpR+
+	AXGJHbxLpoh9lg5eMo5AJFj0v5q0WVSVMR9KcVEN4fTL9X8dtAGqmL8BhvuUgNoHhCCx2ILEG61
+	oBQy4GObMG+euJP2dAdwLjhLp51QLTYUabi77xxbqzYAgvmC7dTmmYn92m73fbd9DXg==
+X-Gm-Gg: AZFdTZe2eapsTr+VT3PoFv/FINHcf6pOU3YK/uh1Dedy8FrmpRbxqpa2dMV1kYFUe89
+	x+e5Gw9BkuOXdLrgU42M+zOFtCIQxLLACorpjKQqRC3p87XGOnF/TsFU1Zs2siGt3fpQFh1W7Zt
+	h7hxBr1Dpf8Gzp6NeYfA9WeYmAvPeRB7qqj1FfmTOINx2mDQTPgk/dErn+v03QGy/62WsdzLPQ8
+	N8/iIsiqItuZ7CFjxT/EPLKWpAYw5033AyF/jIHr3bPMA4zk2E2UXAtX1bPAyxdDvbhFkU6gfkx
+	+l5XiZQXvw23Q1PJpS4MlhUnaVpHMnAHTK4o9PgbFBdCHAifx1Yy/GGo/gnd4K9dzvQ/02kUNbW
+	Kx5NvCrqvKn70tVLjBvxRxllLvPT/cm9hwWX2TutaxAUKRS3fAeA+FaF15ga3q2ze
+X-Received: by 2002:a05:620a:6401:b0:93f:2571:c317 with SMTP id af79cd13be357-949b36030b2mr6416843585a.28.1796119629156;
+        Tue, 01 Dec 2026 02:07:09 -0800 (PST)
+X-Received: by 2002:a05:620a:6401:b0:93f:2571:c317 with SMTP id af79cd13be357-949b36030b2mr6416840485a.28.1796119628728;
+        Tue, 01 Dec 2026 02:07:08 -0800 (PST)
+Received: from debian ([5.133.47.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849e598sm1014901705e9.8.2026.12.01.02.07.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 02:07:08 -0800 (PST)
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+To: broonie@kernel.org
+Cc: ckeepax@opensource.cirrus.com, mstrozek@opensource.cirrus.com,
+        yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+        lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+        linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v2] ASoC: SDCA: don't narrow DAI channels by port mask on DPCM BE links
+Date: Tue,  1 Dec 2026 10:06:33 +0000
+Message-ID: <20261201100633.26684-1-srinivas.kandagatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -74,99 +119,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware
- download status check
-To: "Xu, Baojun" <baojun.xu@ti.com>, Mark Brown <broonie@kernel.org>
-Cc: "Ding, Shenghao" <shenghao-ding@ti.com>,
- "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>,
- "antoine@montane.tech" <antoine@montane.tech>,
- "andrey.golovko@gmail.com" <andrey.golovko@gmail.com>,
- Lee Mann <leepaulmann@gmail.com>,
- "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
- "matthew.schwartz@linux.dev" <matthew.schwartz@linux.dev>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <4d940e83-a3cc-4b2c-8f1f-9a4ce67c1f89@leemhuis.info>
- <20261113124358.11823-1-leepaulmann@gmail.com>
- <52ec243f-5d13-4260-86cf-57800e1b887a@leemhuis.info>
- <075d49a5-8595-4fc2-9180-b7e98a4dfefb@sirena.org.uk>
- <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
- <6b3731f3-688f-4572-8dff-be69d4e66b54@leemhuis.info>
- <3a7685b52ad14928828ff36f717b9440@ti.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <3a7685b52ad14928828ff36f717b9440@ti.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179611931216.258142.2281547877974853072@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: AA8845FB34
-X-NC-CID: xxSChou3J5QZqSt0aGmIfCGtM/XMkNZjWaXGjLONHmBrhx3221Y=
+X-Proofpoint-GUID: xsT4nNRGG1uqD6GVYp7khu40Uy3JgwVR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfXxml0SKO5fEsh
+ HswRTd5wmbDCcs4oKfRJ6JwfaOmdsm3+u/1GyL2wRGDcKv5fd78aombfVq+t8z+SFR/udEFFAmp
+ iNisyAiTIShpqO9IWZQ7V/uXWDTKKpfgojtG/crSXRYANhnhh9M5W9EBtkta7OZJLa9KrXAeWzz
+ sEnJfMGR6GAle1gj6zkupWbFcT/0/LuUMfRS4HLXWgmIY+VwDtK19lpNrE/eW5d3hbMXc+1xjHL
+ Sy/Y/51DGvy8/Xsm0b2qpWqyJ+kwAQycAG8L2JYVhsmUONsbAm1kVTaYlGFpniZ6SforZuQ5Viu
+ K3ky1M9NFp/tkKyYSQZy506ctsoW0QYheubdqfkmRWO/aQLqZlhtI2UdjD8DYngqH79O2Kxr1zF
+ 4Ct9oyHDX7Z6LCkVoY5eXki78bmeIlttOB1Gw3CjSmfQuQIF+Wh2AqyjaYwEs2G+cPVEuXMiVLG
+ uYB1LgFdiEHrQk6OFgg==
+X-Proofpoint-ORIG-GUID: xsT4nNRGG1uqD6GVYp7khu40Uy3JgwVR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX6dfDqbJp3hww
+ OrV60SVNx3s5PwGsCGYnD4DdFpNBIy+MLwSaUAiDYZ8W+w5y7wzOTE9FEaCUVNPwCdSfqapDX9p
+ TM6AM0wNmzXDu0XeTnB7t6n6ZkFJC+g=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9c4f cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=JbQxR-g00cxq26BlPqcA:9 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010040
 
-On 12/1/26 10:51, Xu, Baojun wrote:>>
-________________________________________
->> From: Thorsten Leemhuis <regressions@leemhuis.info>
->> Sent: 01 December 2026 00:36
->> To: Xu, Baojun; Mark Brown
->> Cc: Ding, Shenghao; Holalu Yogendra, Niranjan; antoine@montane.tech; andrey.golovko@gmail.com; Lee Mann; pierre-louis.bossart@linux.dev; matthew.schwartz@linux.dev; linux-sound@vger.kernel.org; regressions@lists.linux.dev
->> Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware download status check
->>
->>
->> On 11/23/26 16:42, Xu, Baojun wrote:>> From: Mark Brown <broonie@kernel.org>
->>>> On Mon, Nov 23, 2026 at 12:24:40PM +0100, Thorsten Leemhuis wrote:
->>>>> On 11/13/26 13:43, Lee Mann wrote:
->>>>>> On 11/13/26 13:07, Thorsten Leemhuis wrote:
->>>>
->>>>>>> But if not: Lee, does a revert of the culprit fix this?
->>>>>> Yes.
->>>>
->>>>> Hmmm. After more than two weeks still no reaction from Baojun Xu so far
->>>>> afaics, neither here not in the ticket mentioned below. Lore also
->>>>> doesn't find any other messages from Baojun Xu since early Nov.
->>>>
->>>>> Mark, do you know how to bring this to the attention of the right
->>>>> developers? Or should we just revert the culprit for now?
->>>>
->>>> I've got no better way of contacting them than anyone else here; if
->>>> someone wants to submit a revert explaining the issue...?
->>>>
->>> Please accept my apologies for the late response. Unfortunately, the patch
->>> failed to function correctly on my 4-AMP platform, so I have reverted the
->>> changes. I am currently looking into the matter and will provide an update
->>> shortly..
->> Xu, Baojun: did you submit some update or a revert? A revert really
->> seems to be needed here, unless there is a simple fix that can be
->> quickly reviewed.
->>
->> Or is this change your submitted earlier today supposed to fix this?
->>
->> ASoC: tas2783-sdw: ensure PM runtime active to fix no sound issue
->> https://urldefense.com/v3/__https://lore.kernel.org/all/20261130000912.492-1-baojun.xu@ti.com/__;!!G3vK!Wc1gyNWwooNzB1Jl3l0mNxqRRfWY4lK-M5gTEwaf9LpUhV5Ww10wSpi8_vqNRRaLwJl_9Npw2M2ayJVAeEQPFGCj$
->>
->> But it lacks a Fixes tag, so I doesn't look like it.
-> 
-> This is another patch addressing the no-sound issue after several reboots.
+Commit 8bb24d87078f ("ASoC: SDCA: Add port constraints into
+sdca_asoc_set_constraints()") started intersecting the DAI channel
+mask with the SoundWire DP port min_ch/max_ch for both Input and
+Output Terminals, installed via snd_pcm_hw_constraint_list() from
+startup().
 
-FWIW, fixing regressions should normally be a priority over other kernel
-work afaik.
-> Regarding the revert patch, I don't have an HN7306 on hand, but I tested
-> it on my side across 2 4-AMP platforms (Cashmere-A (0x103C8EF5), Sundae
-> (0x103C8F6D)) and 2 2-AMP platforms (Koki-A (0x103C8EA2), B5605CAA (0x104335E1)).
-> All results show no sound from the right speaker after applying your workaround.
-> 
-> I suspect something may be off in the BIOS settings — could you help share
-> your ACPI BIOS dump?
+In DPCM dpcm_be_dai_startup() aliases be_substream->runtime to
+fe_substream->runtime, so the per-substream rule lands on the FE
+and narrows its hw_refine().
 
-I can't help, as I'm not affected; I'm just here to ensure regressions
-are fixed in the time they are supposed to be. And this one takes longer
-already than it should. So please just send a revert, and then work out
-the problem + a solution with the affected parties. Then resend an
-improved change (or reapply the culprit with a fix right afterwards).
+For Output Terminals the port sits below the DSP capture graph,
+which can present an FE PCM with a channel count different from
+the wire. WCD9378's headset mic is single-channel on DP2 but is
+exposed as a stereo FE capture by Qualcomm LPASS; port_ch_mask is
+0x1 and any arecord with channels_min > 1 fails with "Slave PCM
+not usable".
 
-FWIW, note that the GitHub ticket mentioned earlier in this thread
-somewhere IIRC pointed out a solution for the problem (if that one is
-correct is a different story). Just please just send the revert for now
-and look into that afterwards.
+Only intersect with port_ch_mask for Input Terminals and leave
+Output Terminals on the cluster mask, restoring the behaviour
+there to what it was before 8bb24d87078f.
 
-Ciao, Thorsten
+Fixes: 8bb24d87078f ("ASoC: SDCA: Add port constraints into sdca_asoc_set_constraints()")
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+---
+Changes since v1:
+	added fixme comment as requested by Charles.
+
+ sound/soc/sdca/sdca_asoc.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/sdca/sdca_asoc.c b/sound/soc/sdca/sdca_asoc.c
+index d58be660ced7..bf447d0f34a1 100644
+--- a/sound/soc/sdca/sdca_asoc.c
++++ b/sound/soc/sdca/sdca_asoc.c
+@@ -1625,7 +1625,17 @@ int sdca_asoc_set_constraints(struct device *dev, struct sdw_slave *sdw,
+ 
+ 	constraints->channels.count = ARRAY_SIZE(channel_list);
+ 	constraints->channels.list = channel_list;
+-	constraints->channels.mask = cluster_ch_mask & port_ch_mask;
++	/*
++	 * FIXME: OT paths may re-channelize downstream of the port (e.g. a
++	 * DSP between the port and the FE PCM), so only narrow with
++	 * port_ch_mask for Input Terminals. The proper fix is in DPCM,
++	 * which aliases be_substream->runtime to fe_substream->runtime and
++	 * lands this per-substream rule on the FE's hw_refine().
++	 */
++	if (entity->type == SDCA_ENTITY_TYPE_IT)
++		constraints->channels.mask = cluster_ch_mask & port_ch_mask;
++	else
++		constraints->channels.mask = cluster_ch_mask;
+ 
+ 	if (!constraints->channels.mask || !constraints->width) {
+ 		dev_err(dev, "%s: no valid constraint masks channel: %#x,%#x width: %#llx\n",
+-- 
+2.53.0
+
