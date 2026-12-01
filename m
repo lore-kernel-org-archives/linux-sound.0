@@ -1,114 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134656;
-	b=qnstRla3pXGJYijDRZstEcfVrmVFGskS5lgNZuXwuEtj1nXlf9FsOn8HVXm7HMYPAWBk
-	 FaQuNha6nCojc60KguwgwQJtEBTWCS6JmM8I3+7RxAuUt9q0uHlxLo2j8r0yVdIejobR+
-	 dN+5YFonPYPlaTX4tJli6erGshh/nVc/pfzWoI/lJZLt5vng2/snQr0pspgVqaVbguAaW
-	 TqT4XOtp5w/PZ7G+lxmvkjL0NY/qcWpR7NLh/GlD6VCpqYfPh0vUSGo3DYmRux+8cbpqX
-	 bbUEEJPtTHhe4hhKQxxjKQY1IXlRysCScC9ngyQS/kgnnuvKK10h6ZrBxnC+geUyj9w==
+	t=1796134995;
+	b=EtMg07V467wfknHkqsut3ncyEyJW+T+VskUx/4AmjOf4iTnMG8ByEBSR8Jj7hjcitp2k
+	 VZ/hTr6uI9RAlhmRKisBckPNr5GF+rnorkmqLoENb0ItQ6DfbjWn5MSISs4KA3YoiLRgb
+	 /oo3kt3oNLzT45DImDbu5f0mPvSzdEre7WvUF9bk80WRws8nx9xwbXfKtnfdVPwKnrPV/
+	 B+N0libUzafD1JHK9ySqaEhCU8FvPoCjo/g2GpvhzSI8lUO6XCvsVx0IQ4TXU11jZXUuU
+	 SBZi4Kf4Yh+Pnk2tgmsqBmeFw9zzoSi5OOsM7Ks4k7cqddZVLbZSqJffoADHaWv5+pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134656;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e8Kg895bApFiFQmA41XtAGlc5OiyJThd0k/CKp8C9X4=;
-	b=NNISC8Gh7RLwmK3tJ2CD3NzRiRvg8rig7Z3q1ITGGWAFotCO0k5B6d1U9bx/xa40WYM4
-	 HcXD0UgNVETt7iAuZf+o7ZEhuHiWflXNlEwMVkZ4wCszOGepIFCrZlm8i8iPy5jj9Mdno
-	 rzJ1Dqx46lXcV9iczeAi+ONIkcpRCk0xFVcLKmFm0cSv4lHwvEZy1tcfwkxB+F1Y0Lm29
-	 3SSioNEq5ONJlp8EoerFGET+Zkwu5XMEEWB5zJ25WXxUj8PyLB5C//AcD6gWEEWbAWMtb
-	 m+osBxkm6Wdy5yqR3YJLTwFmTSSZNT6HtUMMnlsIdg3oyuSktJwSlqbicYA/1N5++Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134995;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9f+a97VU+e0dWjet20Z6Odwc+OhpeRc+ESLLsnQm4dQ=;
+	b=h+Y+vVkGOvPZxHqipe8H0AqSnwDfxxscLxWMKkQI8550RkVBM0E3FzM6i3ZnwtW8t3Fb
+	 jpbVwBE2JE5xPEs44Q9rlDYvkeueSchF4tf9wEP+xUIVQQnL15S4rFf19KIUUl49+M89U
+	 R+M81Eq8AH4lFBiep3aLg5C743hFtEaxt8qUU4wXq1h52uKe4ewVDYW6O9DEzDy2RjciW
+	 QeNXrdwsX2MS+59Wmf2OdV3ctN2i+Q1rpGzm0DMhVEzSkszYODtTUGRN25xdi+ECDlXfJ
+	 ++sz6Mc7dfvDtjMR59ify4S48PIvGfKp9A6JomITZ5FTTbylJuE7GEoIOxbnKTNJsoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=matheusmbar.com;
-	spf=pass smtp.mailfrom=matheusmbar.com;
-	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b="C/vCyOPV";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HHBRidgc;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hVPU5JUa;
+	arc=none smtp.remote-ip=203.205.221.247
+Received: from out203-205-221-247.mail.qq.com (out203-205-221-247.mail.qq.com [203.205.221.247])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE08606A322
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 14:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE08606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matheusmbar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matheusmbar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B3D606A33B;
+	Tue,  1 Dec 2026 14:23:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B3D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=C/vCyOPV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HHBRidgc
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id 775C31D005A6
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 09:17:35 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 09:17:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:message-id:mime-version
-	:reply-to:subject:subject:to:to; s=fm3; t=1796134654; x=
-	1796221054; bh=e8Kg895bApFiFQmA41XtAGlc5OiyJThd0k/CKp8C9X4=; b=C
-	/vCyOPVOlJie2lat+5U1+wHbEGqtCaipw8aQzT310Vsxok03lrCgNB99+fY40K65
-	FI2IUmhEMq438fYneRX3k3ZJvl+pC+Wpk5P5f9QFO6uFS8NmTTNzSi+zpza9aMdo
-	clVtMKx4KlMuqxXB5N8lsIITq2+FPlspR2fwsAtoj+XDhDP7atjYMC5+aDp1Uma/
-	00qHeBf5HgAIDIwJg464SKRD1ZCTvd5TU4DPAH42rQJuSmZ0yZ2iE4wx3FRJrZ4f
-	Q9Cr15uVOybm3opWYX4QUmAxDNqOl0wZXVksHMMVQNnGPEU5tAEry66fcoOxiF48
-	j2M8OgkVS3lSzshhYpZZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796134654; x=1796221054; bh=e8Kg895bApFiFQmA41XtAGlc5Oiy
-	JThd0k/CKp8C9X4=; b=HHBRidgcRP7OyW70NeCEmRG/13i4wKH3AB0tZagw4G8T
-	81iHnt4mf47f6BZcw3r5+Ie4mz+RXp9RHW6C5ZBHzs/vbghxmrGUsDweZMD6puTu
-	qcD5DDCKXXUVMlTs7zCuyE+rdUtvp6yPenBcvSgC7Oup9E1gNTSbuHNzXHiK13b/
-	sUxLCjCu9BsTRMHcf3RVhqOKfBNtDrHn0X9wODXkSRIBJiIPi1Qbiev0kfF09Bpk
-	zPFFs/JDNcZhVyzGvzsglmwMRxqX3jg83wmH77hSSd1xC0P4cmYEp3oR+ghb+Haf
-	LQNRsRrCTPHo6yYWNmHlAmnNuJS+nIOjOFDBUJlnvA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796134654; d=matheusmbar.com;
-	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
-	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:CF9HA9eTtF0Cwf9th7zCuZ+wfTuKWZLLVAyuUp2+470uZ0E
-	YXJI3IC2UO2U25YKx/IxQmK5w4AXYi9hhCzM5TeB0Z6S6r5lTKpk12Yd6Wxd7Y68
-	njkbnEWIlcapYwQCvQwKcD/O5sWB7vucfYp/SCvz9uLBvNxLREyNVV/mTRd1Fg1x
-	QgrKFx9RchUwTOmDYOHo5LfHIm0sSgs7V3t7oECMNMeK3zGbHJ5FNSBYwleClYSS
-	Tdf6ux6FBGPlZq22gckoqXk8Xxb4yeCrE+1TdjtLWumDPFDQC8c74VLRJ9PEaAg+
-	2VqU5t23W2ogLJMqsDVvBmoIej/f3dSk30DEbcg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:TKk5aXwH7dKzWC13scQ3ybs+eY9LA+tDXyWYqvrjSg8=:V7S2DwmXNy2WXQucnvyS9CIjLv/lNTAJJ/NnQEapqJg=;
-X-ME-Sender: <xms:_dYOa6JKw88YTiZNBdnmpPIqmlWlqQ41UBXcTDW-Fa-pDWU2IaqhjA>
-    <xme:_dYOa-JQRBWjgBvMsQF--lVAFZRLA26XFqE6hyts8g6PqQTgDdeph0qInRa14pbuP
-    BVkZxNHPicOzwZO9EMGnsnuBlu2_BHLevPocQOU54bHEbZUh8EkyBDtFQ>
-X-ME-Received: <xmr:_dYOa87M3H2-Wyb2kiXMWWX5cSzPaKPAsxEXkSUmCYOoISVQpr6C6u2gj-_-Fj6RnFAsWXEuzmYT3q-PAUyGM0QwL3vFOFY->
-X-ME-Proxy-Cause: dmFkZTF2EFDSGHLgaOncFG/5aZSLCLcFO+218F9pSf+QxWqnj3RmIhXfyJSxjnAzfhcK1C
-    gzofQ2bi7E6k1zLTYWuszy15TtObJSBBkxA3wh/sKzwYq/ouSjSjzSSAy3c5WqoElRs4lh
-    SqeHHR/qO9tCxgDgLRFtNgTpnMkhfAoLM5nozgBBpKG5ilbLtl5X/gQxpAZ66RUWnqU9Lk
-    8ox6dNvuKdPmzSI0sopuzGIkVwxk5FPgjWthIE2i98lO02N97Jn8d6i+GqtJ9qBxgbTTtj
-    MZNfpg+M/uE35ZdPcmoIKho6A7h6HoaiBSxU00tJVSCy0sSL5GHpwjDTXI2QU4tV8pOYVO
-    s3j5kF+zqNBkpcAyLzKv/TD0rTIMDz3kA8qjFvu8LumamhS3Um/DNU+U3BS/6cA8+XvWOq
-    fBHGLy7G/9Rgbzx1BbVk4G+kpRTcMwAQN1C/6YIxusWvBDfj7FCmDTpekb67F+yh/+kHDs
-    Za3a3q+MJC8A54mw9Nk6oaAHdGx7oSlOIkcNgjbNIy37XbfDd9yXh+FDO3GycTnPZLQPmg
-    v3aR6MXwhu7W34HAZwGsqAgOktSjekMMqc+kDaLt9NUrHCDkEoelb8IBvOwFVrMKsK8eR4
-    RHJmvsCS02JYLBhOP373/XTu/6naOnVoII5dYnu9c/NnvRdTOfoXcjucB29g
-X-ME-Proxy: <xmx:_dYOawcooJskoOHddAmefvh2nlMm_dvHR01n1GiwsuwfkwUBVDjFTA>
-    <xmx:_dYOa_EpuaYZC8IB4uCQPYGTBaohIyFdsQkhZP1caFmlJ16tStwA-A>
-    <xmx:_dYOaxQXPg4QoG4QtcVgbvaGQJBbx7sXpNpkxWRCHebh1L82iyIWcw>
-    <xmx:_dYOa1b7G_mNOQQyh9Ifa-JE3BLP3qLnuYTbIevv5jvhsL2x90hFiA>
-    <xmx:_tYOa7YSVmyH2IMqiBsaUGzz6K4q6TTR8LtCVDds15siSUtxEpHREb1g>
-Feedback-ID: i91de4862:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 09:17:31 -0500 (EST)
-From: Matheus Barbosa <code@matheusmbar.com>
-Date: Tue, 01 Dec 2026 11:17:19 -0300
-Subject: [PATCH] ASoC: nau8822: reprogram PLL after it has been disabled
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hVPU5JUa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796134984; bh=9f+a97VU+e0dWjet20Z6Odwc+OhpeRc+ESLLsnQm4dQ=;
+	h=From:To:Cc:Subject:Date;
+	b=hVPU5JUa8Ls2ocby95T0ShKDM0AXnlRRsOx/csRPuYUYKwa4r/+ovASBYIdsWi2hP
+	 KG4cVgwTXcBYudl+XOq+6s0bkyyqlEZBgSImc5qO1p5Meba7y2cW8ChO9bC+GRZMpR
+	 dloFTzfDBDym7AXoah/TZc6Y+K4sks6o0jDe0df0=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 5C137697; Tue, 01 Dec 2026 22:23:01 +0800
+X-QQ-mid: xmsmtpt1796134981t4c5s9z8b
+Message-ID: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+X-QQ-XMAILINFO: NxKoLLhE22aT9qC6WtrsKcnGVRpEqz6DMFDjxpybQI9NA3VoXiZi7aoKXehzuW
+	 /Z/PpW0fXE0aI+G2YbuJni3aG/atT3zaJmBB0YfohS3A979YR8UnSaEyeJMO9MuIFuzbsE7Fpmwk
+	 w01xGOhmneoq8tPBpLn9pDteRVYALNqSlRVIt28X8Mc/oVIdUOxK8bbIK79/EaLJK+tWy5YGc9qx
+	 QQXqpyFJDtobBRLt6o7QJiBTev8AUk8lseXzVsv7NYBc0Mz7SCaHnUmBmuNaRW7unoylJyM5DMxG
+	 zVMXxoomoJMLqQImx8f+eUYYxwcsyO3x7SOtRKiJjg1+yINsyjWem8ru9ffgIPCRHRl05GrxowAD
+	 p3GVxJL3OWCBu8It0vuwHuZMXAc5NHS5KlKPeuQK4ZsLf8V6C5AWspuKC05AeQpNtde6AZfcfOZC
+	 8jmoEKmqb/99Zgu1N2IKa8A9B1vTkyVXiI0VkJZW8BiC22Gy22XQeQGSiQYqKSCB7sZPGzrZ1rdH
+	 RgcvFe2IY4SO5vkbTQLuG7eOsJBC9bB9mXmyyZVjK3z1fs6VVV54zEzNwdKgnwxAz507I6Ghmo3J
+	 vPj0NV7FAnyJtt8Z0wkGXx6ku09jmouglhAx5HjngiV3nuPO4XofZ2rmxpFf7y/S5xGCuqn3Zn80
+	 wm5CY3xTdrjQYqSPApCss3V/fIdZrD7YV6OxX/3iX0n7uc6O5BwW4QxSq1Q12QTz4xxvIpRRm+oo
+	 RNu6U3bCVWQmFPMT07aGoiGw+8A5RlTzckeFLBMd0f1d0Z/N430QOQjMLoZVXZ9lZeUaXvOCyTOR
+	 CvkIO7SuCKXBsQ3GhWux2Hv4bESAsAmOusNSC7Oe2adqPm68az+BbIva1Ob7r+0JNHHACiba1942
+	 taiEOYXTxtwZeYa/jWgXhZ16M2mqKvU7FXaQ8y28xRSL3+ERn6uNllSFbOtfR1nDuot8qmMOXWN4
+	 V9dq4XS6epQ6eL2HZe4ChrfLyKKi+/qIip/MEw1dFcqeysQPQevmYfaZ3KzM1/CnkXQlnYq9Y3w3
+	 /see1lbInvl37JSGlk
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-USESPAMBG: true
+From: Yuwei Chen <2522445001@qq.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jarkko Nikula <jarkko.nikula@bitmer.com>,
+	Sen Wang <sen@ti.com>,
+	linux-sound@vger.kernel.org,
+	linux-omap@vger.kernel.org
+Subject: [PATCH] ASoC: ti: omap-abe-twl6040: fix device node leak in probe
+Date: Tue,  1 Dec 2026 22:23:01 +0800
+X-OQ-MSGID: <20261201142301.944-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -118,71 +80,66 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQ5AMBBA4avIrE3S1k9wFbFoGUwiRatCxN01l
- t/ivQc8OSYPTfKAo5M9rzZCpgn0s7YTIQ/RoIQqpcwEWh2qSin0tAeyB+sFt0XfWBe5qXNhqBQ
- GYr05Gvn6z233vh8aXNPbaQAAAA==
-X-Change-ID: 20261130-nau8822-sequential-play-954b940be60b
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796134651; l=1775;
- i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=561Oef++MDdGkl+oMAVM3Muz0BLYAsvcXLmLr7r/2Zw=;
- b=qgp2nL1/dgkeLUv3QGO4p99KwQrlugGy2NkpEgMWsvY1vBPpH8FD0pttZ2xH06cEJRnHeMilT
- Mp+XV9W1aXvD4cnHTpDz+sixy9SixEH6UphK6JFcnnRoWmeHsRaKcL6
-X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
- pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
+Content-Transfer-Encoding: 8bit
 
-From: Matheus Barbosa <matheus.barbosa@toradex.com>
+omap_abe_probe() always takes a reference on "ti,mcpdm" and, when
+the property exists, another on "ti,dmic". Each pointer is stored in
+both the CPU and platform components of its link, which is still one
+reference per property. A missing mclk frequency returns -EINVAL with
+those references held, and the success path never puts them.
 
-A playback started within the DAPM power-down delay fails with
-"aplay: pcm_write:2191: write error: Input/output error" when the codec
-is clock provider and its clock comes from the PLL.
+Release each node with the device. An absent "ti,dmic" still means one
+link and takes no reference.
 
-Setting the sysclk to 0 on stream shutdown disables the PLL but keeps
-the cached PLL frequencies, so on the next stream nau8822_set_pll()
-returns early and never enables the PLL again. Within the delay, DAPM
-still considers the "PLL" supply widget powered and does not set PLL_EN
-either.
-
-A playback started after the delay (5 seconds by default) works because
-DAPM has powered down the "PLL" supply widget, and powering it up again
-for the next stream sets PLL_EN. The PLL registers still hold valid
-values, so the early return is harmless in that case.
-
-Clear the cached frequencies when disabling the PLL.
-
-Fixes: 3ae190edc5f6 ("ASoC: nau8822: Don't reconfigure PLL to the same values")
+Fixes: 5ef75e710b49 ("ASoC: omap-abe-twl6040: Add device tree support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
+Signed-off-by: Yuwei Chen <2522445001@qq.com>
 ---
- sound/soc/codecs/nau8822.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/ti/omap-abe-twl6040.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
-index 17b8ee0ab22c..9814d3b88724 100644
---- a/sound/soc/codecs/nau8822.c
-+++ b/sound/soc/codecs/nau8822.c
-@@ -727,6 +727,8 @@ static int nau8822_set_pll(struct snd_soc_dai *dai, int pll_id, int source,
- 		dev_dbg(component->dev, "PLL disabled\n");
- 		snd_soc_component_update_bits(component,
- 			NAU8822_REG_POWER_MANAGEMENT_1, NAU8822_PLL_EN_MASK, NAU8822_PLL_OFF);
-+		pll_param->freq_in = 0;
-+		pll_param->freq_out = 0;
- 		return 0;
+diff --git a/sound/soc/ti/omap-abe-twl6040.c b/sound/soc/ti/omap-abe-twl6040.c
+index 8004dd428b08..e5ec7ac69df6 100644
+--- a/sound/soc/ti/omap-abe-twl6040.c
++++ b/sound/soc/ti/omap-abe-twl6040.c
+@@ -208,6 +208,11 @@ static int omap_abe_dmic_init(struct snd_soc_pcm_runtime *rtd)
+ 				ARRAY_SIZE(dmic_audio_map));
+ }
+ 
++static void omap_abe_of_node_put(void *np)
++{
++	of_node_put(np);
++}
++
+ static int omap_abe_probe(struct platform_device *pdev)
+ {
+ 	struct device_node *node = pdev->dev.of_node;
+@@ -248,6 +253,11 @@ static int omap_abe_probe(struct platform_device *pdev)
+ 		return -EINVAL;
  	}
  
++	ret = devm_add_action_or_reset(&pdev->dev, omap_abe_of_node_put,
++				       dai_node);
++	if (ret)
++		return ret;
++
+ 	priv->dai_links[0].name = "DMIC";
+ 	priv->dai_links[0].stream_name = "TWL6040";
+ 	priv->dai_links[0].cpus = link0_cpus;
+@@ -263,6 +273,11 @@ static int omap_abe_probe(struct platform_device *pdev)
+ 
+ 	dai_node = of_parse_phandle(node, "ti,dmic", 0);
+ 	if (dai_node) {
++		ret = devm_add_action_or_reset(&pdev->dev, omap_abe_of_node_put,
++					       dai_node);
++		if (ret)
++			return ret;
++
+ 		num_links = 2;
+ 		priv->dai_links[1].name = "TWL6040";
+ 		priv->dai_links[1].stream_name = "DMIC Capture";
 
----
-base-commit: 8cb402ec2c746f32b17e1aab14e900e7e45cb025
-change-id: 20261130-nau8822-sequential-play-954b940be60b
-
-Best regards,
+base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46
 -- 
-Matheus Barbosa <matheus.barbosa@toradex.com>
+2.53.0.windows.2
 
