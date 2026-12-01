@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135681;
-	b=pJ01HbQodwkswae5bZ8EwXnZ6LTMTBtbUfvFRAQPCwj75fSNL8EwKo/BfWAKYNg/TdJF
-	 182dkq8Go0W/bTKDaACA0ZKLOsbkGL6GBkA0pLOedDN/ko0UNIivZsPc26rIn5oDGjOC6
-	 EFWhK6Md8StBPPNFhnanznoAc+QmxdTx14o6o/05pWRAVvLbWP7Ybi0YuD1LBrh1w5DBs
-	 KwKySG1zS14A97mdi5L1hoprjiEYP5pJGPZE8YJAryfFEpZJwTMviUm+9THDMR4XPJIeq
-	 igU8TPA4Rm7x+7dbfKT3i086N0KV5gSTcWn7vz4c0kbFxhwyL9cY/GTPLrHacIZCrSQ==
+	t=1796136523;
+	b=XPLKpElCHVgmQXYWd4ZI4+c8U/pmE3U2V+jV72L+ofm8dibSSH9TvOPMprjL9AOOJUWo
+	 3gQpHd9bjjplcNFhW5kBt8+3+Epq68g7IwEOhtfXMomE/qCBa+Ag1zB78Tmr2cttk/ydV
+	 COOIQueoLTtoZvo6eURnmqn9Nhb3xkNaD66uqcuBSLKWe3vKf92E2hyvAT57WOzdUiAjp
+	 CD7CRUIIuqM3kkyyhkCVa30jWXHEY3Lz0falLiAfKKMmG+iIlLV2PpK70QJomQU0QXGGZ
+	 gH4kl5aNxm5vjryOHOulWN2xymvtOMK2alg1wtm0WQLE5BoXFBhQPRrM+W1FeNb2JBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135681;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=yGPqS1hVn0Z9or7d1Mw527AO79p8J8EDG7aeOVguRpk=;
-	b=AJ14YnlU+BGxBMAw0NfJ3wohGlP6khREUGraz/Og8iyrMxWaVfjXcbJIHMhk4OM0WnM6
-	 Qb+1xpSCeJHzr2a0/xWwcoQRr2KPnts9rDcfQ/3smDOsiWcgMlQwjqLYiwTFskzOnanNd
-	 00LLdkhn0BwAI7iQegZ6/lOccPbHJswKoalAjOF8F5b0J3oR/E/fe4uPWZJBb4zyoparf
-	 1Nm0+Vsi0TzPJ9ruLi0BSSbZltdAtopcQzu825JPzLK5JzMTmAAdtygO/M/N/wp4lXNHx
-	 rnYA/Ezzn7aL/niGLDXPIMiUYAe/KYltmLSD/UJX0c9EY0Xj4+uCd396CZczbpCl2uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136523;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XkywORmNV+JDYKC3nAAkd8qb6g96Mejko3Xh2fLYuBg=;
+	b=alpjrR7rcTiZWJMSzWL3ubZvSzkBFikCgAhhz6Jc0JS+dxvmTPBFGZp4E7aHZpMgOaCl
+	 M/u6CX1QTezmqBfBtjQ1aZUrpVqTeSf6geORK/sWhXgGjwUrL6JSLlYdg7YTurdqYG7pd
+	 xNpfK6zWlJsRL5LKl5jWPVbqI/2OTh2lPYKrElO43O0FPQwlKBFtHB50O9Kw1Wu3W1Pc3
+	 sSQSM2Qo/PYj9RpchuwERpIKdGYwDyJDSBPjI4JlxHitMznd/og4hCE6eszX08g4Ka+0Y
+	 XJ84V8gBfiWMedXhIHbZq9k1vl7ctmWfJi4o5KEbfSqiyNWEgF/szwL8xnRxhbYfiHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvmrZOPN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqWeR6L0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FA0606A32E;
-	Tue,  1 Dec 2026 14:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2262606A686
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 14:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvmrZOPN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7211F000C1;
-	Tue,  1 Dec 2026 14:34:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqWeR6L0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B6E1F00919;
+	Tue,  1 Dec 2026 14:48:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135680;
-	bh=yGPqS1hVn0Z9or7d1Mw527AO79p8J8EDG7aeOVguRpk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fvmrZOPNSp6+FopfkzvY//t1rmxQdCrFSYs/J2vk0Mgmaf3TIPknKF0gcazT4WHwv
-	 sRTuhdX5HoAYAp3siqUlwHGweyg7Cvo/zQx+6FS/HXuYgSwH6fJJP3s0/1yYsM8LQM
-	 y7nJdAqHeZ60/sbnywGj0GYrpE2djy5ylEkU4iNgOHpSitQ5FlBkLtIFREO7QDOFlq
-	 ESkWuKICGBkEwG7ixugUXsw2C6FsiATR22Gdtckch5yEKpc5FB2AGigOnwIi5q+PNB
-	 psbAB3pDTbvqRSYdhp+himV7EEWlVqtrXyWh1e5xhZV0fhzZ9hvctm0Dm9ou7R7h+L
-	 NIuc6u0HeNlAw==
-Date: Tue, 1 Dec 2026 14:34:35 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: srini@kernel.org, lgirdwood@gmail.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets
-Message-ID: <a5939937-5e59-4541-bebd-a3e0bc568365@sirena.org.uk>
-References: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>
+	s=k20260515; t=1796136523;
+	bh=XkywORmNV+JDYKC3nAAkd8qb6g96Mejko3Xh2fLYuBg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TqWeR6L0y++RPyDw5uTtCmIpL74coNz6zqNrrVXHb2o4JlCJQ+CVjYHYkaGIBGrSx
+	 D0De5JQnOSfSJSsC265taqH3GF5suuzl84yXgmHMfHE3eWCaNP50oSovX1CHrfHl/y
+	 d1WSxJ5HzfxhzC8rZn3wWTCTAMBPkMbW8aTDcRLIj7nHacjzDsAnPq0kYloY5pOY9d
+	 efbAhidMLBOmRF/zuoXzcjZ+no01XVKZOndqJY8peef01KiVtRY3Nfnfys9iIik+Xi
+	 r+vC+/EdloI/MfEycS73+H9BzzYEgnSFc+pcTFnjROXeEjVY+KijvLU9XIn4m02qY+
+	 tYj5giKslsmYw==
+Message-ID: <sashiko-outbox-243525@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a
+ successful resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "HyeongJun An" <sammiee5311@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261201143357.2034973-1-sammiee5311@gmail.com>
+References: <20261201143357.2034973-1-sammiee5311@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 14:48:42 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,49 +59,50 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="UKP/M6pmaK5v8zlr"
-Content-Disposition: inline
-In-Reply-To: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Cookie: Teutonic:
 
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] ASoC: fsl_easrc: firmware memory leak in
+  fsl_easrc_get_firmware() [1]
+--
 
---UKP/M6pmaK5v8zlr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+commit 87f601aeb8732163a051c010051d750b2c2a81db
+Author: HyeongJun An <sammiee5311@gmail.com>
 
-On Tue, Dec 01, 2026 at 08:04:04PM +0800, Qianhui Xu wrote:
-> The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
-> reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
-> and qcom,apq8016-sbc-sndcard.yaml already documents the same property
-> with the same wording.  The qcom,sm8250 binding (which also covers
-> sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
-> that declare widgets fail dtbs_check with "'widgets' does not match any
-> of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
+ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
 
-You've not copied me on the rest of the series so I don't know what's
-going on with dependencies.  When sending a patch series it is important
-to ensure that all the various maintainers understand what the
-relationship between the patches as the expecation is that there will be
-interdependencies.  Either copy everyone on the whole series or at least
-copy them on the cover letter and explain what's going on.  If there are
-no strong interdependencies then it's generally simplest to just send
-the patches separately to avoid any possible confusion.
+This commit defers setting easrc_priv->firmware_loaded in
+fsl_easrc_runtime_resume() until after the firmware has been fetched and
+the coefficients have been configured.
 
---UKP/M6pmaK5v8zlr
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
+> index b7a429170794f..1765e46ba5a47 100644
+> --- a/sound/soc/fsl/fsl_easrc.c
+> +++ b/sound/soc/fsl/fsl_easrc.c
+> @@ -2386,7 +2386,6 @@ static int fsl_easrc_runtime_resume(struct device *=
+dev)
+>  	scoped_guard(spinlock_irqsave, &easrc->lock) {
+>  		if (easrc_priv->firmware_loaded)
+>  			return 0;
+> -		easrc_priv->firmware_loaded =3D 1;
+>  	}
+> =20
+>  	ret =3D fsl_easrc_get_firmware(easrc);
 
------BEGIN PGP SIGNATURE-----
+[Severity: High]
+This problem wasn't introduced by this patch, but does
+fsl_easrc_get_firmware() leak easrc_priv->fw [1]?
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO2voACgkQJNaLcl1U
-h9BKYQf9GpObPtMMZZX8Ewb9Q3M9ip4jqGd5nEu5b0tktTVcAfzx+G3pdXF+EGog
-jenJjYISE5pgcW8sxpRVKJ40uE60F1tTeJxKkgAn/1a3iXdFF0aWps+v6Kt3LEKU
-8vWnf/PP9nkzoWiQ/yprVc6GepI6FA8hNP+RFBE94lgu56JMC++mkXA2Smt/ErJE
-f3WhVHTSlXeVOzJNmbWFRC4M3HctnsGcTeJMDDT8YSjtN0EQD8FKu8oC9R0iSbUX
-obJYK/oOntlmKv3A3mHFA+q00qsp1us0d+mL5bD/D5TEI6ZMInIh5quw24M8KJ8y
-8p7So7ROwXLnZddyXK15NO1GZlMXww==
-=/wvw
------END PGP SIGNATURE-----
+fsl_easrc_get_firmware() calls request_firmware(&easrc_priv->fw, ...),
+and the driver never calls release_firmware().  Because
+fsl_easrc_runtime_suspend() clears easrc_priv->firmware_loaded, every
+subsequent runtime resume calls fsl_easrc_get_firmware() again and
+overwrites easrc_priv->fw, leaking the previous firmware allocation on
+each suspend/resume cycle as well as on driver removal.
 
---UKP/M6pmaK5v8zlr--
+[1] https://sashiko.dev/#/bug/linux-55cff098-2f82-47eb-bc04-f484dfe8d953
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201143357.2034=
+973-1-sammiee5311@gmail.com?part=3D1
