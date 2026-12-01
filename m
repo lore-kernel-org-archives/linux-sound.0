@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115388;
-	b=nC3BDFPb7/BcIgNu0NQLJYJloaHbMCoU9u82xGIhQlhlTM1aqsgQrM512VqGVVRlJBaQ
-	 w8AMw6TAH80/eMbsA7XZbzRD2xC2X1qwOJrLu/IraSKhWLPijqIn3GzvkWEAgu5k8bT5Q
-	 zRgfr+cPGfhotjBDBieKF7oVRhPA1461UeN5wGr/jjXZUlWGjHmn7CQ4d2qOrPK+R9wu4
-	 rXvpy25UnFvOdg4s/oJofh4xLrvyqi9gZFuafEW4KNsgB2Msl0w0Ooza983udL1rsEhCi
-	 012gjURxnkf/x/V70ZX5n+hHG7XWbWvBDBQQvMHaSYsKHSc+opKMfad3i0Lc1g7BTgg==
+	t=1796116417;
+	b=xuQ4pVScXbJWJrSoGOkgAsRsTl0Tjtu6uhtwSQsUjwhLUzvxiJuS6iowb1Z2Msq3BK4z
+	 1XmW2WoFkBxS4oMOwW2gwe+gL36gjmzMEg8x+jSCveVASsV5Cf2bK4UMYLKKbs0I/3pkR
+	 MQmV0kQ+S5S1xA44Ikt4JbQ3MaSKgDGm+HJO1isMXI+NR7v0xf00ra92jgrK3Y+6dJRb1
+	 yw11nNSetV1oWpZI/BQCR9HUxcYR5ZJ+RmAM2GCr7sdhsUwsc0Adwp8fHbWObN0N6SQrv
+	 8Ct+4pBhqgcd67BQUrLDceotQrlpTo+BChNAfiCF4j1GxQOwZ1ck3CA2tIO93Gr+47g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115388;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8KSsdZfWBb8B002dwoX4AEPgHr21FC9i3pdpR/oSTLg=;
-	b=xZUQBg1d9zo/YrZ+f5J/Gs20vaLHdaROdr+tXEZTiQy9wKWiK0R7naWWEIUp5ttGEwTX
-	 XC0Qvk2UgA+OrfwrV1ldOmmKAs2HL0fctvVuFLFH1ZeBue9TC3B1Z0VnxqldcZErnE00X
-	 JJ1bpHpJ0mXTKclAxnL3ao2mnEinoOeroOEjqw0Z+Wmf/MApgi15HWv4YrSv1NmYwI44E
-	 ttKMxue8FdjyfayJw6h1lsbLNPbaXYWqX/ZVFe97IntPdi/3f127G3BvdTMLKrza0fKSL
-	 WOYZWmWWONMfB2bSZfQ1kP+FSI7PlgjfrmNwGzcz/h9K6tSrdVu4Y81nKoDRvRp3NNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116417;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
+	b=ro8UCbltDv1NqKcG3Tqyd8f+hFmShUGGxnmhXYJrhfYIhHhsyVSg85QdRuvLbVlIjwlv
+	 a50oO3tCdAMHmleQYwrXMEnOTUv3iaN99fj9eh+mFLcSrtLzUzU6/52nyBkHyFLcfaHJ+
+	 Mg7uHgqiXxwWCm1THP2P8yg9QLLES5Q+gYc481F3qBsVpH8P+ZXxeAA306E9q528dPsHP
+	 oxFDL0HvpN24pL6xsYhVb6138MSMRPxSIOo1YDt23steYGScFh7iGCK1gPcCFV4TY9k8g
+	 xMDI8ihDq+ZE0wuALZeb+HIwxjSxpZmzJDNVbPyb2oaHsjuN1o/9kOLanpAOnmWgmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MR6J/bNw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744ED606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 08:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70295606A327
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 09:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70295606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR6J/bNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3801F000C1;
-	Tue,  1 Dec 2026 08:56:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115388;
-	bh=8KSsdZfWBb8B002dwoX4AEPgHr21FC9i3pdpR/oSTLg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MR6J/bNwvPbyvdBc8HQHkcwhCWeqQ4katrGzDaFQNSUvYZNhK9mAP4VJGjs802kul
-	 o16/mt6I7MgOKMjoYCjewqlBOuiWKN6hy8Ja9bXFoCyiRuKyQPVhBit631YWknpiPA
-	 e3j936EKAPbJ5KIIQcpoNsTytrSnaeRDX0XaKqnOUPJWEl0Y0yq1X5YSeLv6C1iSrd
-	 EzJJHxJzY09R8fG0XOjnOCcHcs++wpehz3QrOOfqNORbkrvVAEC09UO+PcAp5DMrtB
-	 gFwEj6/Ze7xjOPU4/zdpM0eZ2IaXuAfcZNnmRto+n6MXJ4YRUYEIaW4RJzNcILEH2R
-	 Z3DIB1hhgPBBw==
-Message-ID: <sashiko-outbox-242897@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] soundwire: bus: use pm_runtime_get_if_active() in
- sdw_handle_slave_alerts()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261201082651.3700713-1-Vijendar.Mukunda@amd.com>
-References: <20261201082651.3700713-1-Vijendar.Mukunda@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:56:27 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ij1l70Pq;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQ6si1Uj
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 74BE0223B2;
+	Tue,  1 Dec 2026 09:13:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796116414; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
+	b=ij1l70PqozftJRd6+KDzl/CiTRddvzwq56TWTlWqYtVWJKZguvzgawFf+PCWyNWIUYVIdp
+	ZYw98yo3zqBXiE+41ApVJcgZRBdp0mk9QdlfWvsLT6qvucDMVAnTcN95114UuUTd0l2uex
+	1WA3TJWrd8+CH6oGmtwciiJYRkTiaN0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796116414;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
+	b=wQ6si1UjC1FrGxPIyX/chHbYASgNJ/aGk48fxj5Yv4yuY69//t/6zVlB5vUDzHnnG1UmxB
+	KLfH9457AzIn9HDw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796116414; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
+	b=ij1l70PqozftJRd6+KDzl/CiTRddvzwq56TWTlWqYtVWJKZguvzgawFf+PCWyNWIUYVIdp
+	ZYw98yo3zqBXiE+41ApVJcgZRBdp0mk9QdlfWvsLT6qvucDMVAnTcN95114UuUTd0l2uex
+	1WA3TJWrd8+CH6oGmtwciiJYRkTiaN0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796116414;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O29NkTY/3jA3eA/6Z0NqB0I2e0OwU3C+q5lHQ16dPwk=;
+	b=wQ6si1UjC1FrGxPIyX/chHbYASgNJ/aGk48fxj5Yv4yuY69//t/6zVlB5vUDzHnnG1UmxB
+	KLfH9457AzIn9HDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2FBC9133F6;
+	Tue,  1 Dec 2026 09:13:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id iklfAr6PDmv0fwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 09:13:34 +0000
+Date: Tue, 01 Dec 2026 10:13:33 +0100
+Message-ID: <87tskxz7lu.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: ferringb@gmail.com
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] ALSA: usb-audio: Mixer quirks for ASRock X870E Taichi
+In-Reply-To: <20261119-alc4082-taichi-v2-0-03ad1352f807@gmail.com>
+References: <20261119-alc4082-taichi-v2-0-03ad1352f807@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,182 +109,96 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,msgid.link:url,imap1.dmz-prg2.suse.org:helo,perex.cz:email]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] soundwire: bus: sdw_handle_slave_alerts() drops alerts during
-  RPM_RESUMING
-- [High] soundwire: bus: early return in sdw_handle_slave_alerts() hangs
-  qcom IRQ
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] soundwire: race between sdw_irq_dispose_mapping() and
-  sdw_handle_slave_alerts() [1]
---
+On Thu, 19 Nov 2026 17:08:17 +0100,
+Brian Harring via B4 Relay wrote:
+> 
+> The ASRock X870E Taichi / Taichi Lite onboard audio (26ce:0a0b, Realtek
+> ALC4082) has its headphone volume control misassigned to the rear
+> output, resulting in the rear output being full volume and only
+> mutable, and the headphones falling back to software control.
+> 
+> Patch 1 uses the existing ALC4080 map to correct the assignment. This is
+> a fix: the headphones get their actual hardware control, and the rear
+> output falls back to software.
+> 
+> Patch 2 adds a hardware volume control for the rear output through the
+> ESS ES9219 DAC behind it.
+> 
+> Validation was against alsa-ucm-conf 1.2.16 and a 7.3.3 kernel. The
+> resultant changes to the PipeWire sinks are below:
+> 
+> 7.3.3:
+>   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
+>   Speaker     HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
+>   Headphones  HARDWARE DECIBEL_VOLUME LATENCY
+> 
+> with remap:
+>   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
+>   Speaker     HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
+>   Headphones  HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
+> 
+> with remap + ES9219:
+>   SPDIF       HARDWARE HW_MUTE_CTRL DECIBEL_VOLUME LATENCY
+>   Speaker     HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
+>   Headphones  HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY
+> 
+> ---
+> Changes in v2:
+> 
+> The sashiko issues reported in [1] should be fully addressed, enumerated
+> below.
+> - patch 1: sashiko: correct the comment stating the wrong feature unit.
+> - patch 2: sashiko: update the cache only upon success, and now do it per
+>   channel.  Channels are now named left/right for clarity.
+> - patch 2: use FIELD_* functions for the cache.
+> - Link to v1: https://patch.msgid.link/20261108-alc4082-taichi-v1-0-942558088157@gmail.com
+> 
+> For the usage of FIELD_* functions, I realize that may seem like overkill-
+> I did this for clarity, and since in probing the driver a bit further,
+> there is some logic in there related to microphone boosts.  That probably
+> has relevance to bugs like [2], despite that being ALC4080 specific.
+> 
+> [1] https://lore.kernel.org/linux-sound/sashiko-outbox-203925@kernel.org/
+> [2] https://bugzilla.kernel.org/show_bug.cgi?id=218913
+> 
+> To: Jaroslav Kysela <perex@perex.cz>
+> To: Takashi Iwai <tiwai@suse.com>
+> Cc: linux-sound@vger.kernel.org
+> Signed-off-by: Brian Harring <ferringb@gmail.com>
+> 
+> ---
+> Brian Harring (2):
+>       ALSA: usb-audio: Use ALC4080 mixer map for ASRock X870E Taichi
+>       ALSA: usb-audio: Add ES9219 speaker volume for ASRock X870E Taichi
 
-commit 5b44fb227649378eb41f6e363683a96229baf7ac
-Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Applied both patches to for-next branch.  Thanks.
 
-soundwire: bus: use pm_runtime_get_if_active() in sdw_handle_slave_alerts()
 
-This commit checks the runtime PM state of the manager device with
-pm_runtime_get_if_active() before resuming the slave in
-sdw_handle_slave_alerts(), deferring alert handling with
-pm_request_resume() when the manager is not active to avoid a deadlock
-with the manager's runtime_suspend callback.
-
-> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
-> index 15c66effbf4f4..5dc3598eb85f6 100644
-> --- a/drivers/soundwire/bus.c
-> +++ b/drivers/soundwire/bus.c
-> @@ -1667,15 +1667,60 @@ static int sdw_handle_slave_alerts(struct sdw_sla=
-ve *slave)
->  	u8 buf, buf2[2];
->  	bool parity_check;
->  	bool parity_quirk;
-> +	bool have_pm_ref =3D false;
-> +	bool have_mgr_ref =3D false;
-> +	struct device *mgr_dev =3D slave->bus->dev->parent;
-> =20
->  	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
-> =20
-> -	ret =3D pm_runtime_get_sync(&slave->dev);
-> +	ret =3D pm_runtime_get_if_active(mgr_dev);
-> +	if (ret =3D=3D 0) {
-> +		/*
-> +		 * Manager is not RPM_ACTIVE (RPM_SUSPENDED, RPM_SUSPENDING, or
-> +		 * RPM_RESUMING). Return early to avoid I/O on potentially
-> +		 * inaccessible hardware and to prevent a deadlock: if the manager
-> +		 * is in RPM_SUSPENDING, its runtime_suspend callback may be blocked
-> +		 * in cancel_work_sync() waiting for this work, while this work
-> +		 * would block in pm_runtime_resume_and_get() waiting for the
-> +		 * manager to complete its suspend.
-> +		 *
-> +		 * Request an async resume so the deferred alert is re-serviced:
-> +		 * - RPM_SUSPENDING: pm_request_resume() sets deferred_resume so
-> +		 *   the manager resumes immediately after its suspend completes;
-> +		 *   on resume the peripheral re-asserts the alert via the first
-> +		 *   PING frame and the interrupt fires again.
-> +		 * - RPM_RESUMING: pm_request_resume() is a no-op (device already
-> +		 *   resuming); after the manager reaches RPM_ACTIVE, the peripheral
-> +		 *   re-asserts the alert via the first PING frame.
-> +		 * - RPM_SUSPENDED: pm_request_resume() triggers an async resume;
-> +		 *   after resume the peripheral re-asserts via PING.
-> +		 *
-> +		 * When the SoundWire link fully powers off (e.g. D3 or equivalent),
-> +		 * the peripheral loses power and its alert state does not survive;
-> +		 * pm_request_resume() is unnecessary but harmless.
-> +		 */
-> +		pm_request_resume(mgr_dev);
-> +		dev_dbg(&slave->dev, "Alert deferred: manager not active\n");
-> +		return 0;
-> +	}
-
-[Severity: High]
-Can returning early when mgr_dev is in RPM_RESUMING drop the peripheral
-alert and leave future alerts wedged?
-
-mgr_dev remains in RPM_RESUMING until the manager's runtime_resume callback
-returns, but manager drivers restart the SoundWire bus clock and enable
-interrupts inside runtime_resume before returning.  For example,
-amd_resume_runtime() calls amd_sdw_clock_stop_exit(), which restarts the
-clock and PING frames before calling sdw_bus_exit_clk_stop(), and
-swrm_runtime_resume() even calls sdw_handle_slave_status() directly:
-
-drivers/soundwire/qcom.c:swrm_runtime_resume() {
-	...
-		qcom_swrm_get_device_status(ctrl);
-		sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-	...
-}
-
-When the first PING frame after clock restart arrives while mgr_dev is
-still in RPM_RESUMING, the manager IRQ/work handler clears its state-change
-interrupt status register and calls sdw_handle_slave_alerts().  With
-pm_runtime_get_if_active(mgr_dev) returning 0 and pm_request_resume()
-doing nothing in RPM_RESUMING, sdw_handle_slave_alerts() returns without
-clearing SDW_SCP_INT1 on the peripheral.  Because the peripheral stays in
-SDW_SLAVE_ALERT on subsequent PING frames with no new ATTACHED-to-ALERT
-transition, no further state-change interrupt fires once mgr_dev reaches
-RPM_ACTIVE.
-
-[Severity: High]
-Can returning 0 here without clearing the peripheral's alert registers
-cause qcom_swrm_irq_handler() to spin forever and deadlock
-swrm_runtime_suspend()?
-
-Unlike Cadence and AMD managers, qcom_swrm_irq_handler() runs as a threaded
-IRQ handler that loops until SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ clears:
-
-drivers/soundwire/qcom.c:qcom_swrm_irq_handler() {
-	...
-			case SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ:
-				devnum =3D qcom_swrm_get_alert_slave_dev_num(ctrl);
-				if (devnum < 0) {
-					dev_err_ratelimited(ctrl->dev,
-					    "no slave alert found.spurious interrupt\n");
-				} else {
-					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-				}
-
-				break;
-	...
-		ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
-				intr_sts);
-		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_STATUS],
-			       &intr_sts);
-		intr_sts_masked =3D intr_sts & ctrl->intr_mask;
-	} while (intr_sts_masked);
-
-CPU0                                  CPU1
-swrm_runtime_suspend()
-  /* mgr_dev is RPM_SUSPENDING */
-                                      qcom_swrm_irq_handler()
-                                        do {
-                                          sdw_handle_slave_status()
-                                            sdw_handle_slave_alerts()
-                                              pm_runtime_get_if_active() =
-=3D=3D 0
-                                              return 0;
-                                          /* SLAVE_PEND_IRQ still set */
-                                        } while (intr_sts_masked);
-                                          <-- spins forever
-  disable_irq(ctrl->irq)
-    <-- waits for IRQ thread
-
-Because sdw_handle_slave_alerts() returns without clearing SDW_SCP_INT1 on
-the peripheral, SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ remains asserted in
-SWRM_REG_INTERRUPT_STATUS, so qcom_swrm_irq_handler() never exits its loop
-and disable_irq() in swrm_runtime_suspend() hangs waiting for it.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but nothing serializes
-[1] sdw_irq_dispose_mapping() against sdw_handle_slave_alerts()
-calling handle_nested_irq(slave->irq):
-
-CPU0                                  CPU1
-device_release_driver_internal()
-  sdw_bus_remove()
-    slave->probed =3D false
-  device_unbind_cleanup()
-    ...
-      sdw_irq_dispose_mapping()
-        irq_dispose_mapping(slave->irq)
-          ...
-            delete_irq_desc()
-                                      sdw_handle_slave_alerts()
-                                        handle_nested_irq(slave->irq)
-                                          desc =3D irq_to_desc(irq)
-                                          raw_spin_lock_irq(&desc->lock)
-                                            <-- NULL pointer dereference
-
-1ccb7bb13c00 ("soundwire: Move handle_nested_irq outside of sdw_dev_lock")
-moved handle_nested_irq(slave->irq) ahead of slave->sdw_dev_lock and the
-slave->probed check, while sdw_irq_dispose_mapping() disposes of the IRQ
-descriptor without clearing slave->irq or synchronizing with alert work.
-
-[1] https://sashiko.dev/#/bug/linux-90121507-1cdf-435b-b5f4-ce9da544a790
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201082651.3700=
-713-1-Vijendar.Mukunda@amd.com?part=3D1
+Takashi
