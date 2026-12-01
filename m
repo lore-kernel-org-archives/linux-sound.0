@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131305;
-	b=pVKzuSZ9bIqYaKCSzIuierV3JufbVmlP13UPawU4ZzdkPmUBV94l3jbi542H7iJ/dcW3
-	 /nsbSUjIYoq52sopJovOSxYNBQdJX8VXSrdGSgVHgjuaqyMprJT4quKRaFKYueTBGDzUf
-	 NgMHFeX0hV3hAe2Q+q/ZEOuBJkk9uaAPZE/woeq1gOgQMKB3evXp3FzOUi0xLBFgj1qX6
-	 uwbz1EK9Tocj4Osh5NHvAWF9FrP+Tgxz+7hrg1gqiWg6SpR3DfLmlEhwECIItn39ypD38
-	 y38oXoX38983b9ACRX4c83LkRNzGQ9NmFm3/5zSjuB6jD7kRYDMi/lAue2B1MMvx9PQ==
+	t=1796131400;
+	b=HTMjLOHQBjPBE1m2OS2seylT0DgS7LCQTBHwntlZ/KKSwKptBL9lIIF++jAzWCORWq8C
+	 CsTGqHBEpQZ71XUVRAfHJX8spohCe7QjOjbyaQhkcrPDkxNJJJQ+tqjjH/w6T1oI/AaVA
+	 QA6gKyWnAYiBI1bxrSiet8s4WCP1kypnnOxgE25o8kvoZ/l2XIGPe1pjEiTqbA3let2c5
+	 osOg1wbK4Mxg1WcGlGPOy9yNVTAy1ANyshyPWinBrejhzBfFYC6zKx2rqpEUqdY2JZNZI
+	 ooHUJiTtTM3Ur834mSfY8yycoaPC1ChyYITTz9IAl+zl9cNwITlBbWmtiVrSolMDFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131400;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=groclHBDsRsPo2bGKlaLMxtcrI8dX1TdFy7Ys+gLD7Q=;
-	b=XG6mkI75mccqox9yOuPWdfNbsdP9AhQDsjx5CEQ6rGJAE791Uc4aOctbTMZFvTTFT6jp
-	 0ZbBdJjtBIPkznpYbsib45b4YezuXqNb1YCwtNgDn6bwDgkac8qCQrk2xOvyHtyJdXbMO
-	 0nT9IFcqCos4mE6hGGVqrHqn8nhKFApMPvrk+OYgwSt5VIQ+sr/lVDlsYoSqFdm9zMsB8
-	 QapoVXBn2/vF1Vd/lqwHxVelODXP6qhjl4QJjbDs/I1jO1iIpAb7Khu37s/ensGwar31s
-	 rsMgPaWFVsYj2/Ix2x8q41FPlNwUpIDOzNe9GZw8CkcdTR2vgc81Gepe5PKlZ3roFuA==
+	bh=JUtVzVFuUFcqMClVppeN85Xp1rOjaQxvcSzUMfVJnhc=;
+	b=Gcr8fqYWK9okpG52UfejRKJ20fBjOwy55XjJ6JlO8QbTjtNLzNPfk8rLjP07XGJwdHnG
+	 JUINWiCfa/mWY1Cn1zs6eHiTrV6mW5uGmDha3dMG7My33KVgiWsDAuKKbkQbj8/G1TLJM
+	 6DmrzTY8MkEsCC7QGp4pux7NB+bQJ10m8HLe478cc0MdVGj5dvt8Yheb+655aihbGyOVE
+	 j+jJRUZQr84jN5bmX12Ic07UfKPXeD5/HSEGByntjyDojF1n2bmdMkdIH+7LvNWUQ+/1V
+	 kqKXaoe86A+lNZOCemTFAEoDpMs6U7s+Jhe3i+NMa0CwTydmFgwZHKhwfahqdlQuikQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP9jp17i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8TFyOQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4ED9606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157D7606A335;
+	Tue,  1 Dec 2026 13:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QP9jp17i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8311F00937;
-	Tue,  1 Dec 2026 13:21:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8TFyOQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84EC51F00924;
+	Tue,  1 Dec 2026 13:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131303;
-	bh=groclHBDsRsPo2bGKlaLMxtcrI8dX1TdFy7Ys+gLD7Q=;
+	s=k20260515; t=1796131399;
+	bh=JUtVzVFuUFcqMClVppeN85Xp1rOjaQxvcSzUMfVJnhc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QP9jp17iMbJifdF0GxVp91BO41pOnmz9jd1hl/64PyI7I4WjMJrhjRlT+4K+lvm0U
-	 ak4q9IwepwKbHcoGTz1fLvgdN8jjq2Ux1Bq5eh9SHIMheZmZmcTs9d+vOTpIeffMC5
-	 PPMG3oRIMpJEGsZTYeMZXga5t34ZF5Q3hj80wT4JHVjJKjbGb2XUW0ITqBCZrgXz2i
-	 52BFJ2XoNbWalXBkG9GaTHBhzhspH0/luo/U8Zc39EcezpvI/TnzgMugzxZSaaTX3j
-	 fO2wUMciNgtMLaLuEUsac8DVKBXhiDsi3CJz5svbFJgZRTiYbit40giF15V+fcHa2Q
-	 RVyD24YAbrMSw==
-Message-ID: <sashiko-outbox-243382@kernel.org>
+	b=Hn8TFyOQZhvTd2n0pRS4frslAJFFMviGYx05obE9N0vtvSYzRcbiPFZjoKtKtQjDG
+	 pH7VomAMP+SU/Vs8W63gy85UL6Qv5Q4PhJoE+28KjfBql9c+K/mCFM4Dv7eW9bM6S6
+	 LGELyVny3w+Cb90UmHBRga5EmyFfe4rgzd0DpZrENJc0my5xqrh8Iej2pdUGlNN/hr
+	 UxzrXwF2avLHqbZEm2VZ8Ev6lwmSofq5lokFhU4oOf0PynF6qoniDKDZWDIfKGUs2C
+	 bEGN72TRfWnqg4xlSI9jAMOMivMCrSln+m+ChVYjdltVV8XeOCtMZW3qMfJjupFPCj
+	 S1Dsuf/Fp0EzA==
+Message-ID: <sashiko-outbox-243389@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: qcom: q6afe: do not report the unvote response as
- unknown
+Subject: Re: [PATCH v4 18/24] ASoC: qcom: audioreach: add live speaker
+ temperature (T0) readback
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
-References: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-19-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-19-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:21:43 +0000
+Date: Tue, 01 Dec 2026 13:23:19 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,63 +61,145 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [Critical] soc: qcom: apr: uninitialized pointer deref in
-  apr_do_rx_callback() [1]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: qcom: audioreach: T0 read in
+  audioreach_vi_calibration_event() with PA on
 --
 
-commit cd38bd3ad96610d53840f172cb39125a91b67488
-Author: Riccardo Mereu <r.mereu@arduino.cc>
+commit d28517cfefa07bca8124d773d197683be8b7f061
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: qcom: q6afe: do not report the unvote response as unknown
+ASoC: qcom: audioreach: add live speaker temperature (T0) readback
 
-This commit adds a case for AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST in
-q6afe_callback() so that asynchronous unvote acknowledgements from the DSP
-are ignored instead of logged as unknown commands.
+This commit allows machine drivers to register speaker thermal zones in VI
+channel order, exposes their live temperatures in Q6 format via a read-only
+"Speaker Protection T0" control, and pairs the read T0 with R0 when speaker
+calibration completes.
 
-> diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
-> index 4f7b706c77b5d..4b2620cb9c4a7 100644
-> --- a/sound/soc/qcom/qdsp6/q6afe.c
-> +++ b/sound/soc/qcom/qdsp6/q6afe.c
-> @@ -1038,6 +1038,9 @@ static int q6afe_callback(struct apr_device *adev, =
-const struct apr_resp_pkt *da
->  				wake_up(&afe->wait);
->  			}
->  			break;
-> +		case AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST:
-> +			/* nobody waits for the unvote to be acknowledged */
-> +			break;
->  		default:
->  			dev_err(afe->dev, "Unknown cmd 0x%x\n",	res->opcode);
->  			break;
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 42e542f305913..3974191f9c536 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can q6afe_callback()
-dereference an uninitialized data->payload pointer via res [1]?
+[ ... ]
 
-In apr_do_rx_callback(), hdr->pkt_size and hdr_size are unsigned 16-bit
-integers, so a malformed packet with hdr_size > hdr->pkt_size produces a
-negative resp.payload_size and leaves the stack pointer resp.payload
-uninitialized:
+> @@ -1579,6 +1588,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigne=
+d int count)
+>  	}
+>  }
+> =20
+> +int audioreach_sp_register_speaker_map(struct thermal_zone_device * cons=
+t *tzs,
+> +				       unsigned int num)
+> +{
+> +	unsigned int i;
+> +
+> +	if (num > MAX_SP_VI_SPEAKERS)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&sp_speaker_map_lock);
+> +
+> +	for (i =3D 0; i < num; i++)
+> +		sp_speaker_map.tz[i] =3D tzs[i];
+> +	for (; i < MAX_SP_VI_SPEAKERS; i++)
+> +		sp_speaker_map.tz[i] =3D NULL;
+> +	sp_speaker_map.num =3D num;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(audioreach_sp_register_speaker_map);
+> +
+> +/* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be rea=
+d */
+> +int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
+> +{
+> +	unsigned int i, n;
+> +
+> +	guard(mutex)(&sp_speaker_map_lock);
+> +
+> +	n =3D min(count, sp_speaker_map.num);
+> +	for (i =3D 0; i < n; i++) {
+> +		int mdeg;
+> +
+> +		if (sp_speaker_map.tz[i] &&
+> +		    !thermal_zone_get_temp(sp_speaker_map.tz[i], &mdeg))
+> +			vals[i] =3D div_s64((s64)mdeg * 64, 1000);
+> +		else
+> +			vals[i] =3D 0;
+> +	}
+> +	for (; i < count; i++)
+> +		vals[i] =3D 0;
+> +
+> +	return n;
+> +}
+> +EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
 
-drivers/soc/qcom/apr.c:apr_do_rx_callback() {
+[ ... ]
+
+> @@ -1704,12 +1758,20 @@ void audioreach_vi_calibration_event(struct devic=
+e *dev,
+>  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
+>  	}
+> =20
+> -	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
+> +	/*
+> +	 * Only a run where every speaker succeeded gives a usable R0/T0 set.
+> +	 * The DSP reports only R0, so pair it with the speakers' last T0
+> +	 * reading; a zone that cannot be read gives T0 =3D 0.
+> +	 */
+>  	if (success) {
+> +		audioreach_get_sp_vi_t0(t0_live, num_ch);
+> +
+>  		guard(mutex)(&sp_vi_r0t0_cfg_lock);
+>  		sp_vi_r0t0_cfg.num_ch =3D num_ch;
+> -		for (i =3D 0; i < num_ch; i++)
+> +		for (i =3D 0; i < num_ch; i++) {
+>  			sp_vi_r0t0_cfg.r0_cali_q24[i] =3D cali->cali_param[i].r0_cali_q24;
+> +			sp_vi_r0t0_cfg.t0_cali_q6[i] =3D (s16)t0_live[i];
+> +		}
+>  	}
+
+[Severity: Medium]
+Can reading T0 in audioreach_vi_calibration_event() store 0.000 degC into
+sp_vi_r0t0_cfg.t0_cali_q6[] on WSA884x speakers when calibration runs while
+the power amplifier is active?
+
+audioreach_vi_calibration_event() runs during active playback while the PA
+is on.  In wsa884x_get_temp(), hardware temperature registers cannot be read
+while pa_on is true:
+
+sound/soc/codecs/wsa884x.c:wsa884x_get_temp() {
     ...
-	resp.payload_size =3D hdr->pkt_size - hdr_size;
-	...
-	if (resp.payload_size > 0)
-		resp.payload =3D buf + hdr_size;
-
-	adrv->callback(adev, &resp);
+	if (wsa884x->pa_on) {
+		/*
+		 * Reading temperature is possible only when Power Amplifier is
+		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+		 */
+		if (!wsa884x->temperature)
+			return -EAGAIN;
+		*temp =3D wsa884x->temperature * 1000;
+		return 0;
+	}
     ...
 }
 
-Because q6afe_callback() only checks if (!data->payload_size), a negative
-payload_size passes that check and res =3D data->payload is dereferenced.
-
-[1] https://sashiko.dev/#/bug/linux-82d40745-1593-4c20-8432-d86099836525
+Because wsa884x_probe() enables its tripless thermal zone before SoundWire
+attachment (while wsa884x->hw_init is false), wsa884x->temperature starts at
+0 unless userspace manually reads the thermal zone while the codec is
+initialized and the PA is off, and nothing primes T0 in
+audioreach_arm_vi_calibration() during DAI prepare before DAPM powers on the
+PA.  When thermal_zone_get_temp() fails, audioreach_get_sp_vi_t0() falls ba=
+ck
+to 0, which is a valid Q6 temperature (0.000 degC, within
+SP_VI_T0_MIN_Q6..SP_VI_T0_MAX_Q6) that audioreach_speaker_protection_vi()
+will then send to the DSP as the calibration reference temperature in normal
+mode.  In addition, t0_live[i] is not checked against
+SP_VI_T0_MIN_Q6..SP_VI_T0_MAX_Q6 before storing, which would cause a later
+audioreach_set_sp_vi_r0t0() restore to fail with -ERANGE if an out-of-range
+value was read.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201131548.1619=
-08-1-r.mereu.kernel@arduino.cc?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D18
