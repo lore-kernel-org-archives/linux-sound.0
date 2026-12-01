@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796130753;
-	b=O/asTR+sKw8hZhSJg/x/x741HbnUN18hPj3XUFMkA7MksCBLNJzS2d2SFrOXcFjai2Xk
-	 CELDFSQBZVaAL54bYLK/LcFf9l7Uitk1p837zCc8U2HcsFCC4h6uYUWXuMQ4IB8az5sTw
-	 ii9HMzo2+kQ9JkwUxNaXqcJQlK+QL6+0xpR8JhJ5ceYnHxyCoZ6d6CT29AwbDqCGryd/b
-	 QzAUVZf8a0v/Hbw6ej9FCdzrrFjlg+8x7UXfFimPYg9WyVYwYL3LR9JXNLNQ+A0IHJiIn
-	 zGewwmnKpsHuqz6GxAkBy13YHmDoUKdX6MRr54Okj2sDIF/cxLd5gyC7w625BlvqgfA==
+	b=w7Sa+ZbcjgpmSAlP34RvEt9vc28qZ0HV9z9AdwqlC7FUWYLFpvcgpTS+y74SqIjQWoT9
+	 +6lw02rEYNv4TFOYzYMy0XgYe8hNyZIZbfZeiwyCuM6W3NN+RgppEjvi6NqVL2hYPh+Ol
+	 j/tD5gvJkjRQ25rzPbiibHWUo49TUWT1fq+8qDttsFqr6CPr/5V/8b4aOy38k5DR+iKVH
+	 hBD05c8+GunmtKetp4Q8IKYTFFMWZueSdSmnUwjMatlsqCr7c1ZklQdp8isysBrpfy0Au
+	 Nq786kVR4yJKVAJhL4Nd9ib6XRP9PBuWDDh59Kn2uyP2iswKBXSSahbtq6WMYD6lvrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796130753;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xgrIcX4IHDYOrR/RDTxvLGG55Qfzj39Vz/iJCEyp1Xg=;
-	b=2dDz22DWdxajcNnTL+IiWU3HguHWCrWrUBjERyoM2LES3qRKy+aBg3w9Ysidwnyl/OvW
-	 rvWFxWvuMvQCBDpCeO+rmHkTBNKe8pt0EZjcsxnsfk44q7TFoFwwjAObQ/UOwflxCb/OQ
-	 zUWMoODsU/fH/hJmkxevJ2h5JiJv+9azIPRR8r7G32MnC1ndWudTRAGBF8OaO6sCa81Bl
-	 CHPNOcrMIN53JqMLHmzErLpNYeAU9aAELggRBJYot/DAk4/qOKaXBD96UVUGjKwDZI3lY
-	 gxL020gfHbndVLGXnBgRlpuA0voetlbDUK7pLEzSnjdhgNtQAGgk1N7oNlJlaeNd8kQ==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type;
+	bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+	b=TUsBFam5+1w88+jr5nrvyjM9MBPeDSV+nNVgDCPu/3VC0lOYZbqk9ZhH6EBN3xfDFkBr
+	 3hcJub2W0ksaInt4wRAwWoaJc+ao5IISh0sMR5kMyksgDxedRZQOEpM2dkuEAOLAWggKX
+	 oXxskFfELKExNH4EG1ZPWTjLe77EqRuvB8Yty1PV33a4Xkex4RcdHXLDrBdcQjVD569XV
+	 k6u5/yex+ePTZAbDBTOWWCIQlOtK07dW2LnEWX9uOZVureiq8/4GK9667S36pKF65hj1h
+	 QERvJOoDKgBKrwc+bZlIgYTfVy4Uffy3RopptE2azO0uG7TnfbniSK15eHa5mFExRjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ecwWty;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688C5606A33E;
-	Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45AF7606A337
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45AF7606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ecwWty
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6971F00929;
-	Tue,  1 Dec 2026 13:12:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130752;
-	bh=xgrIcX4IHDYOrR/RDTxvLGG55Qfzj39Vz/iJCEyp1Xg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X5ecwWtycwmkC3wXwIGs1UAWW8RheNM3kIpsn4t58B/dET9hS2/N3rO9mSrV3jwqW
-	 YBPqeID6ElPW0jjmAZblicDUwPLg99bBoiQ7+WAE3Au9H6GjezxlXVtYNl4UtpYay6
-	 sSBU/oMPvSN8g0AvW1rr8/vryuIL5PLCxUzuaJiuIo13J4Cz5Hd1bTtd7zgMIqUnlF
-	 ZR+vzXas87z77pxMcCHA5OfThE2ITW2IBTRBUaGhmky650HkO8FR+S94qcbCd/H6Bf
-	 S26QF6bo+GE/Fkbtfv64idT6Hz7JRSVEDVgkEIdOlWy6lKaCsNxQJidJXqgzpCo4jR
-	 vH+mprOyaZjmw==
-Message-ID: <sashiko-outbox-243352@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/24] ASoC: qcom: audioreach: add speaker protection
- calibration trigger infrastructure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201124753.196748-14-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261201124753.196748-14-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:12:31 +0000
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so121224685e9.3
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 05:12:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=arduino.cc; s=google; t=1796130752; x=1796735552; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+        b=jEW1V2aJkmdd65Rt1H21gmjCrNmt1YBpg+RbDGKLiqwGuiJWFCfYr8BtkDimfEzt6I
+         F5IDCGzz9MzKoiznT7Hh+IMVLYuG2OcxtiANa2AXxsntbY8oKijWcyYX5ng40wk/LLs9
+         oHr2WYNK2tAXEZPcV4nKT72jctM7HrECOw/Pw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796130752; x=1796735552;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+        b=KEm7ESGS/yBtxGoJ/J8GR1wuJf4Kc9CSfGKwb8MuaD5NR+86O5IC3gh9B79i+28S9n
+         iXcEXBjbS9hg6orLdN2yeko8RQaXGMJs3h5Ei0xqMEBYaf9kmshnv4MVugYupr++ZolS
+         zEanIDDDGdMF6m9AGpzUDrTn3qbA6C3XXMWIMp9GD9c31+W1PDi0YWtDVeQyTmTe87Ti
+         mCs0YmwHdZO8Q/Y2WV45Y8G46HBXDspvnA8Jt05w1PjIiZ9Udx6Iq6U6wqQpRxK6NUP9
+         0/M+57oqSctwuUbC6kUJcmGM64DBuWq9tMyOQRJwfbMq8Bhn0D7UkrghvFYX3hu0xS+p
+         ZBPg==
+X-Gm-Message-State: APuU4Z8l5c9p4bPM5HrPz4Xok0MUjRgUeuS2SjUKA/wuoMM9ig0TLLka
+	PRzTMduRf1CbGJkPk3J9SglUdpNj7HYc40HGr6KKU0CPp4+eY9M14ifT23xKyE7Buz8oTkpx1nK
+	DDsak7RgJqjWu99NkAy4JcvBbMJPm0t9oihFyFDWMArTu4/WmgPLZkp9UAg==
+X-Gm-Gg: AZFdTZdGcoApijy+8QCC9qGv2rJj6QB6Vu0nrey39rcZduGT86PRatWWAm1ldhHL9c+
+	IdgYdvCJZM9AIYQBP9YiS7B8JlXtrvkV+wzLI7VlA85GOQu13ImwA8KmNJP/w2BeKD6b9JKniZY
+	EGbVM+3/pfCx7cs1jB/w/lGiHkJAxgilW/buo6hljCP69Ym6VK3bp9ut/pDO9tw6/GcDcvxIHuW
+	ezau2yv12TyFGStC69L+XAsqopx/Y8apyxc1Hnw0WpBt6DMNx654Mxpf9ZEdntHyABJeQG2CSax
+	r1OnlUo5JxJVz6elPr/iMUVs8bVIeHexQurZqum8WrxYTDqmuLAz3qQ1xMEGMg2JeGmiJU7JVzy
+	Dvt+7DCJWcsfUArZnY9zk41+ES4VW8zeQFK/ek44W7w23autImDYCJPs6lKd4BYHW0tPJRdFA9H
+	9/bs2Ik5lTW92n0Kg/0PqtjphNirRuxTPs1y7tOuus9r4WHb8qZod4ftQvR2RujoLeghkCFjxNy
+	O2FuMwTyKomxSuiWdWeLYVyZ7IlmnXxPGy4UVq85z1/cMdwJtwoJFHF0+heCb+m0lB9KSgtW9fs
+	2qUTeR/U5CB/7tzTR7o2MV3pxZHn8zpX20tsY4izYPsZksO+3dPVbo6jg8kUyg==
+X-Received: by 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr783584545e9.3.1796130751671;
+        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xin Ji <xji@analogixsemi.com>
+Cc: linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Riccardo Mereu <r.mereu@arduino.cc>
+Subject: [PATCH 4/6] dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
+Date: Tue,  1 Dec 2026 14:12:07 +0100
+Message-ID: <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,203 +111,62 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="US-ASCII"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ASoC: qcom: audioreach: missing cancel_delayed_work_sync() on
-  module unload
-- [Medium] ASoC: qcom: audioreach: watchdog race in
-  audioreach_sp_finish_calibration()
-- [Medium] ASoC: qcom: audioreach: desynchronized calibration state on
-  timeout or error
-- [Medium] ASoC: qcom: audioreach: split sp_operation_mode read across
-  SP and VI modules
---
+From: Riccardo Mereu <r.mereu@arduino.cc>
 
-commit 1f0f3a4d2d0ba4e2a629bbda935112fa18551e13
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+The ANX7625 driver registers an hdmi-codec device when
+analogix,audio-enable is set, so boards wire the bridge into a sound
+card as a DAI provider. The binding does not allow #sound-dai-cells,
+and with additionalProperties: false any DT doing this fails
+dtbs_check.
 
-ASoC: qcom: audioreach: add speaker protection calibration trigger infrastr=
-ucture
+Allow #sound-dai-cells with a value of 1. The cell selects the
+hdmi-codec DAI; 0 is the I2S input, the only one the driver exposes
+today. This matches other hdmi-codec bridges such as lontium,lt9611.
 
-This commit introduces an internal speaker protection operation mode state
-with an edge-triggered calibration helper and a 60-second watchdog timer to
-return the mode to Normal.
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+---
+ .../devicetree/bindings/display/bridge/analogix,anx7625.yaml  | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index c48ba63448dbd..dd0b70013a0ec 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+index 6ad466952c02..e9eff7b43806 100644
+--- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
++++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+@@ -21,6 +21,9 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#sound-dai-cells":
++    const: 1
++
+   interrupts:
+     description: used for interrupt pin B8.
+     maxItems: 1
+@@ -226,6 +229,7 @@ examples:
+             vdd10-supply = <&pp1000_mipibrdg>;
+             vdd18-supply = <&pp1800_mipibrdg>;
+             vdd33-supply = <&pp3300_mipibrdg>;
++            #sound-dai-cells = <1>;
+             analogix,audio-enable;
+             analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+             analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+-- 
+2.56.1
 
-[ ... ]
 
-> @@ -1456,6 +1459,48 @@ static int audioreach_gain_set(struct q6apm_graph =
-*graph,
->  	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
->  }
-> =20
-> +u32 audioreach_get_sp_operation_mode(void)
-> +{
-> +	return READ_ONCE(sp_operation_mode);
-> +}
-> +
-> +/*
-> + * Calibration is edge-triggered rather than a user-visible mode. Guard
-> + * against a trigger write while a run is still in flight, and bound the
-> + * armed state with a watchdog so a trigger without a matching playback
-> + * does not leave the system in Calibration forever.
-> + */
-> +#define SP_CAL_WATCHDOG_SECS	60
-> +
-> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
-> +static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_=
-fn);
-> +
-> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_CALIBRATION,
-> +		    PARAM_ID_SP_VI_OP_MODE_NORMAL) =3D=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_CALIBRATION)
-> +		pr_info("audioreach: SP calibration watchdog fired, back to Normal\n");
-> +}
-> +
-> +static void audioreach_sp_finish_calibration(void)
-> +{
-> +	WRITE_ONCE(sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL);
-> +	cancel_delayed_work(&sp_cal_watchdog);
-> +}
+-- 
 
-[Severity: Medium]
-Can a concurrent audioreach_trigger_sp_calibration() race with
-audioreach_sp_finish_calibration() and end up with no watchdog armed?
 
-CPU0                                  CPU1
-audioreach_sp_finish_calibration()
-  WRITE_ONCE(sp_operation_mode,
-             ..._NORMAL)
-                                      audioreach_trigger_sp_calibration()
-                                        cmpxchg(&sp_operation_mode,
-                                                ..._NORMAL, ..._CALIBRATION)
-                                        schedule_delayed_work(&sp_cal_watch=
-dog,
-                                                              ...)
-  cancel_delayed_work(&sp_cal_watchdog)
-    <-- cancels CPU1's watchdog
 
-Because sp_operation_mode is reset to PARAM_ID_SP_VI_OP_MODE_NORMAL before
-cancel_delayed_work(&sp_cal_watchdog), CPU1 can re-enter calibration mode
-while the previous delayed work is still pending or about to be cancelled.
-This leaves sp_operation_mode in PARAM_ID_SP_VI_OP_MODE_CALIBRATION without
-a running watchdog timer, so if no playback completes, all future triggers
-fail with -EBUSY.
 
-Similarly, because cancel_delayed_work() does not wait for an in-flight
-audioreach_sp_cal_watchdog_fn() callback to finish, a callback that already
-started for the finishing run can run cmpxchg() after CPU1 triggers a new
-run and immediately flip the new run back to Normal.
 
-> +
-> +int audioreach_trigger_sp_calibration(void)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL,
-> +		    PARAM_ID_SP_VI_OP_MODE_CALIBRATION) !=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_NORMAL)
-> +		return -EBUSY;
-> +
-> +	schedule_delayed_work(&sp_cal_watchdog,
-> +			      SP_CAL_WATCHDOG_SECS * HZ);
-> +	return 0;
-> +}
-
-[Severity: High]
-What stops sp_cal_watchdog from firing after the snd-q6apm module is
-unloaded?
-
-CONFIG_SND_SOC_QDSP6_APM is tristate and builds audioreach.o into
-snd-q6apm.ko, but neither apm_remove() nor a module exit path calls
-cancel_delayed_work_sync(&sp_cal_watchdog).  If calibration is triggered
-and snd-q6apm is unloaded during the 60-second window, the timer expires
-after the module text and data are freed and executes
-audioreach_sp_cal_watchdog_fn() in unmapped memory (use-after-free).
-
-> @@ -1562,14 +1607,16 @@ void audioreach_vi_calibration_event(struct devic=
-e *dev,
->  	}
-> =20
->  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "f=
-ailed");
-> +
-> +	/* Edge-triggered: the mode auto-returns to Normal on terminal state. */
-> +	audioreach_sp_finish_calibration();
->  }
-> =20
->  static int audioreach_speaker_protection(struct q6apm_graph *graph,
-> -					 const struct audioreach_module *module,
-> -					 uint32_t operation_mode)
-> +					 const struct audioreach_module *module)
->  {
->  	return audioreach_send_u32_param(graph, module, PARAM_ID_SP_OP_MODE,
-> -					 operation_mode);
-> +					 READ_ONCE(sp_operation_mode));
->  }
-
-[Severity: Medium]
-Can MODULE_ID_SPEAKER_PROTECTION and MODULE_ID_SPEAKER_PROTECTION_VI be
-configured with different operation modes in the same graph?
-
-q6apm_graph_media_format_pcm() configures each module in the graph in turn
-and sleeps in q6apm_send_cmd_sync() on every command.  Because
-audioreach_speaker_protection() and audioreach_speaker_protection_vi() read
-sp_operation_mode independently without serialization against
-audioreach_trigger_sp_calibration() or audioreach_sp_cal_watchdog_fn(), a
-trigger or watchdog timeout between the two calls configures one module in
-Normal mode and the other in Calibration mode.  If SP is in Normal mode
-while VI is in Calibration mode, calibration fails with
-VI_CALIBRATION_STATE_INCORRECT_OP_MODE; if SP is in Calibration mode while
-VI is in Normal mode, sp_vi_r0 is never armed and calibration events are
-not registered, leaving sp_operation_mode stuck in Calibration until the
-watchdog expires.
-
-[ ... ]
-
-> @@ -1636,11 +1684,13 @@ static int audioreach_speaker_protection_vi(struc=
-t q6apm_graph *graph,
->  		return -EINVAL;
->  	}
-> =20
-> -	audioreach_arm_vi_calibration();
-> +	if (mode =3D=3D PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
-> +		audioreach_arm_vi_calibration();
-> =20
-> -	rc =3D audioreach_register_events(graph, module);
-> -	if (rc)
-> -		return rc;
-> +		rc =3D audioreach_register_events(graph, module);
-> +		if (rc)
-> +			return rc;
-> +	}
-
-[Severity: Medium]
-Does sp_vi_r0.armed stay out of sync with sp_operation_mode if the watchdog
-fires or if VI setup fails?
-
-When audioreach_sp_cal_watchdog_fn() times out after 60 seconds, it resets
-sp_operation_mode to PARAM_ID_SP_VI_OP_MODE_NORMAL without taking
-sp_vi_r0_lock to clear sp_vi_r0.armed or update sp_vi_r0.state.  If a
-calibration playback started near the end of the 60-second window or takes
-longer than 60 seconds, the watchdog flips sp_operation_mode back to Normal
-while sp_vi_r0.armed remains true; a new audioreach_trigger_sp_calibration()
-call can then succeed and later be silently reset to Normal when a terminal
-event from the earlier run reaches audioreach_vi_calibration_event() and
-calls audioreach_sp_finish_calibration().
-
-In addition, if audioreach_register_events(),
-audioreach_alloc_apm_cmd_pkt(), or q6apm_send_cmd_sync() fails in
-audioreach_speaker_protection_vi() after audioreach_arm_vi_calibration(),
-the error path returns with sp_vi_r0.armed still set to true and
-sp_operation_mode left in PARAM_ID_SP_VI_OP_MODE_CALIBRATION.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
-48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D13
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
