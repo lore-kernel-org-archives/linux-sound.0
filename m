@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130953;
-	b=jcVs583WrBxuxLc1ze0YRj8xnyvzcNaTmwvi88hLbAqQKMsMvAF7OIiHT7ijtRyYJOhz
-	 wf0K+yD9JxPE8v0N+B3Ou2bhcnlJRHfAtv9S3xUtCaAlbz2BI60gFPRtGvIkYjLcp0tKu
-	 vjlyUGkaQuzxHYPPvZqC8vpUMmr1c56k9rXflBhrfpgzCHslw3ezkwhY4rTMHvwE3yTQl
-	 N9gvuEAUyxyT2bpX3cxgXrIbcsAR4bDttFk6Aj2kAh3JleWVU66IEkaC2KCHzh4dnQW4e
-	 YbkiKsX16eY61v1OXDw1Wgyp68hwX4vbL+PsFIMFXQDwZhNH3/HN8FoIaixz7KCQgsQ==
+	t=1796130988;
+	b=uXj1YmUXGT0RwGn2oMoeIsUuOP4C+wiQ8DQYct11HPrLCRsyZQ/rMv/+qT30R/x2efNG
+	 JMe2J2UgC5rqPYceZJgIjWYWQJCqQ+GqTbxy+GYx53w6C5O0R6qGNIcTw4j4aAe73plWg
+	 rVI/rIYgEVfjQ33pcltvswZAM4c3zbzUOAPfyLkgX5kcu5F6pJZ5wgNjLFuzu+cGVHgEH
+	 1sZltCYPGiPWGC3Gjwb8SARrjvo4PfN2RjWTQDrfpRm6VpJxH9X0UxU4VpbQt4BKViwV4
+	 fCZrYk7E1DX8gcMJm82ie6sPyWz0JyRwP8vHiz2cBE0VZMYUoGgE/tHR16s2CWwv/ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Type;
-	bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
-	b=NG8/g+YKXQFHqPvDln5bQx109wlE+2EL1IPKVmj7vilfJIAI4Hmw44E353Ma8uuP+Ook
-	 mQ9SkViM4IzrGajiWh6aGTWjgewYSR/ONlLveMsDEXQhL6X++4mZcYua550ae0VbDPshD
-	 MFyukQgC28XP2m166SjkCpe1+WQID5INIlbNXyrq+du5siWwPifsB2JHSJpo3GUfMYeOI
-	 SSO35WcdIodZAV9hp5RhVIonJctu5TVCQ1LjZ+RrUQTR1N57KoiJRhhdgnHcM61hC8LQG
-	 35wWZsRDdhae+18aawgy/215Vo/eFkhdQNu7dSl2shIcjhwq3UKGwc20lhWmD+CmhAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130988;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=q80nsf1k3g3mbxvNfGRp+kyZA9f+fzgmW7/9zZwBNtU=;
+	b=HpMOU8wBzG7yGBezVGSXWamLrRrdi67Lk5p3ZUB60ixgn3i4q2K1o/TzFUdNgs8mXVgV
+	 u54xAXzc7wloDe70PZzwORkN/5VRWFpxwkm7165Dlnrqsb21TPD92ZcrmBQXXCySeIVG/
+	 DtYMo9Xlm+MPLrBDXGoBC7knveyvhjMmpMh+G500T+8cOlbh6oewnOlndSfsKlstylM52
+	 ejDJaFwIR5zF6ZJmBPU/b2eFFAyTh89vy7KnNEF2CLjgnScKn+wljObBjeSmtGufiUbF0
+	 vXebI4dZXbUxGnzinKEKniBvOWsq6cvFttyZzCGFMcTF//yW/anPnWi4cC0uT4V/vVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=ZKk8WS09;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl1vLadz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177D6606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177D6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF36606A320;
+	Tue,  1 Dec 2026 13:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=ZKk8WS09
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so10864415e9.1
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 05:15:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130951; x=1796735751; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
-        b=ZKk8WS09rgg30SdRAFJqjHrdRLKPRhXowvGjbUhLXuivr7tUDjuzCdL6hhSpI6tDfN
-         fLC9thMtuoMBv/NEDSpX3VPePQidTaiha9ZzB7eaEMJ87PY8LMd5G6b6btuZU1UCU/tB
-         kPCPVMVTfIL+FjJu0WPbCGt/Q/pLW+z7HnCA0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130951; x=1796735751;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bx0Mqheqlib8uUZSEMU5QPSWY9fFgv3kVt0KC+pcEHo=;
-        b=RTScGLOvgIgtCBGEV2ClRDCNAHgOBoPDQhWuQFsLZhOWNbWAjwWILTfY/fSNf45jpj
-         blkxNX3OQ5zSX5bXPy5ZdZNytTxsIi3lte3VepGAAXaMbO8eL5KulSsjRcxecjk9f2Hj
-         mxczV+dCtDudhHVkZEto2mMAu0k8NSRyUXhjNB6mfL+fNfWrFPnDEeuxiFW6BV1I4t5b
-         Jr3kaicAzKDdNGCSWDEhJ7R1F9PzHxmqa1YArwoDv8TZEOQPL+A2B93ZcU/HPjmpO45u
-         xKprst278baOkv2cAJzOg7uNejPPTyThllLfN+85jrakMY56tmwIKfRd/bZtuduQ0Qzy
-         Mj9A==
-X-Forwarded-Encrypted: i=1; AL+hErG9QMsSvYjDNgP7cNKXBKaqtMRN1rpUcFqyVfwUYpYykP3W4GjtetA1fo8/JwuO7VpNHC7yNJdf39TJXg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2r8nf11ko6yq2YKsVpJz+EfXJPAe1G74WbamKac4v1zFMH57Y
-	il7jLzaA0YRFyIzI0h3bfktR+RAyHhddGNlsn5SxHOBBRplApyFrPMm8UFeNH7e3kPN42Y2RCAm
-	Po1A9j4IRfqmU1jwnQUkX+m85NzWLMwezCWBO0eNNF3tObkMGacVEZwOdSQ==
-X-Gm-Gg: AZFdTZfiWBv/5XkxD6QwZL55BhdgMmnlTQIS2+f646DrGDS1g8shWqvQKZ2Zp3C/9Iz
-	jDZOu1qJRRZMxzG9+nU5xZoVFy1KxD7Q0qvc9XoK8c1hg8yoDKpnOjRUaTIIrLovJwSLC1dbCN6
-	I1MKVtwM6ftz11/YXlPbpHUqUpEmumqjHV4yqlEh1YxH4vZ/y/5os0cHZGTbZbJlC/rxEaZs+2P
-	/bN0De/INAaXQM66ByEA71ClQ59W+sMoLogVKcQX0dW9wkzc3RbQ6R4tRlNfYCsDgq9qndP4Lv3
-	ViWsGli/rkGPZg1gZzCDClQPsRvNU+ql4q2xGMiEQYr39Q6n2fEQQi3cVK9Yxh+85ixVXvQi/Li
-	Pq+nn4vt8jAWb/SD3uYTajegC3VhEjP8oKqCf3Y1CE4fD5M/Os81nABeF+VsI59T0KtuWmXIM96
-	CmIeJtDtczIyXnURB5qYoKIMNhQO+JU1gc0QFsfhaSxdrzIDTh9huumNL58n+b2xfRbdHo8sYn3
-	pdB6t865EeDAcC7nSdygA2+ZDEMKmZc/w3kMPlevUZ5udLmQJxTo1bQKqOynlPjDO5zJvMgzSCx
-	Iz4jfGkr873LrSGgYVLZKKlbSlyGQK2BA9/zBE4ECcV7FdAUQV4Mm1NEL607Vw==
-X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr746646805e9.3.1796130951453;
-        Tue, 01 Dec 2026 05:15:51 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm1133656765e9.10.2026.12.01.05.15.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:15:51 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Riccardo Mereu <r.mereu@arduino.cc>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] ASoC: qcom: q6afe: do not report the unvote response as unknown
-Date: Tue,  1 Dec 2026 14:15:47 +0100
-Message-ID: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl1vLadz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82231F00893;
+	Tue,  1 Dec 2026 13:16:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130987;
+	bh=q80nsf1k3g3mbxvNfGRp+kyZA9f+fzgmW7/9zZwBNtU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bl1vLadz20Nf4pNxepgSThKQh2nFLXOsnYFVRh3uOBpztR6oVqafKNoeKiQGy0Mvw
+	 pTm4XqK3LbrXgB+Cg/7m/jeAUZVxCkY4JzBSSTwxNungDPyJhdl3soWbtTH4v3bkez
+	 7GF9jIdcriei7Gs/6o1+NUnEkN9AsGfJvw6yd2B+NhgUpq8uyEgrxvzA6JhRSFGM+T
+	 wcChqCatOzNNX4ct9u+0hX8GHZpjSQsPDRyG+yoiHHvj0t7mALeUBZO4UazdFt7Pof
+	 LkCZ9JlvB6kZqBnZPc1t40nz5mF6/1pjh3UMy2JSdfHQ7VVO3HP67zGnvFEioO0mE2
+	 Y7rMfhmcxSTyA==
+Message-ID: <sashiko-outbox-243369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 15/24] ASoC: qcom: audioreach: send static cfg blobs
+ to speaker protection modules
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-16-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-16-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 13:16:26 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -96,58 +60,137 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: qcom: audioreach: OOB read in
+  audioreach_speaker_protection_send_chunk()
+- [Medium] ASoC: qcom: audioreach: audioreach_sp_cfg_walk() rejects last
+  sub-word param
+--
 
-q6afe_unvote_lpass_core_hw() sends
-AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST and does not wait for the
-answer. The DSP acknowledges the request with a basic response, which
-the callback does not expect, so every unvote logs
+commit 7dba6d8b7f6739535dafe1bece50ca130cd713ea
+Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-  qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
 
-This happens each time an LPASS codec macro is runtime suspended, that
-is after every use of the codec path.
+This commit walks the topology configuration blob of speaker protection
+and VI modules and sends the parameters to the DSP in 8-byte aligned
+APM_CMD_SET_CFG chunks.
 
-Accept the response and ignore it. A failed unvote is still reported
-through the status check above the switch.
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 19e00563c7834..2c1ff8e65b67f 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+> @@ -1923,6 +1923,141 @@ static int audioreach_speaker_protection_vi(struc=
+t q6apm_graph *graph,
+>  	return rc;
+>  }
+> =20
+> +/* Keep each SET_CFG small; a larger single parameter is sent on its own=
+ */
+> +#define AR_SP_CFG_MAX_CHUNK_BYTES	512
+> +
+> +static int audioreach_speaker_protection_send_chunk(struct q6apm_graph *=
+graph,
+> +						    const char *tag,
+> +						    const void *data, int size,
+> +						    int chunk_idx)
+> +{
+> +	int rc;
+> +
+> +	struct gpr_pkt *pkt __free(kfree) =3D audioreach_alloc_apm_cmd_pkt(size=
+, APM_CMD_SET_CFG, 0);
+> +	if (IS_ERR(pkt))
+> +		return PTR_ERR(pkt);
+> +
+> +	memcpy((void *)pkt + GPR_HDR_SIZE + APM_CMD_HDR_SIZE, data, size);
 
-Fixes: 55e07531d922 ("ASoC: q6dsp: q6afe: add lpass hw voting support")
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
----
- sound/soc/qcom/qdsp6/q6afe.c | 3 +++
- 1 file changed, 3 insertions(+)
+[ ... ]
 
-diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
-index 4f7b706c77b5..4b2620cb9c4a 100644
---- a/sound/soc/qcom/qdsp6/q6afe.c
-+++ b/sound/soc/qcom/qdsp6/q6afe.c
-@@ -1038,6 +1038,9 @@ static int q6afe_callback(struct apr_device *adev, const struct apr_resp_pkt *da
- 				wake_up(&afe->wait);
- 			}
- 			break;
-+		case AFE_CMD_REMOTE_LPASS_CORE_HW_DEVOTE_REQUEST:
-+			/* nobody waits for the unvote to be acknowledged */
-+			break;
- 		default:
- 			dev_err(afe->dev, "Unknown cmd 0x%x\n",	res->opcode);
- 			break;
--- 
-2.56.1
+> +static int audioreach_sp_cfg_walk(const u32 *word, u32 num_words, u32 ii=
+d,
+> +				  u32 first, u32 *next, u8 *dst, u32 max_bytes)
+> +{
+> +	u32 pos =3D first, bytes =3D 0;
+> +
+> +	while (pos < num_words) {
+> +		u32 param_size, payload_words, avail, rec_bytes;
+> +
+> +		if (word[pos] !=3D iid || num_words - pos < 4)
+> +			return -EINVAL;
+> +
+> +		param_size =3D word[pos + 2];
+> +		avail =3D (num_words - pos - 4) * sizeof(u32);
+> +		if (param_size < sizeof(u32) && avail && word[pos + 4] =3D=3D iid) {
+> +			payload_words =3D 0;
+> +		} else {
+> +			if (param_size > avail)
+> +				return -EINVAL;
+> +			payload_words =3D DIV_ROUND_UP(param_size, sizeof(u32));
+> +		}
 
+[Severity: Medium]
+Does this reject a payload-less sub-word parameter when it is the last
+record in the blob?
 
--- 
+When a sub-word parameter without a payload word is the final record
+(num_words - pos =3D=3D 4), avail is 0.  Requiring avail !=3D 0 here sends
+execution into the else branch, where param_size > avail returns -EINVAL
+and fails module setup.  Checking (!avail || word[pos + 4] =3D=3D iid) would
+allow a trailing sub-word record without a payload word.
 
+[ ... ]
 
+> +static int audioreach_speaker_protection_send_static_cfg(struct q6apm_gr=
+aph *graph,
+> +							 const struct audioreach_module *module,
+> +							 const char *tag)
+> +{
+> +	u32 size, num_words, pos =3D 0;
+> +	const u32 *word;
+> +	int total, rc =3D 0, chunk =3D 0;
+> +
+> +	if (!module->data || !module->data->size)
+> +		return 0;
+> +
+> +	size =3D le32_to_cpu(module->data->size);
+> +	word =3D (const u32 *)module->data->data;
+> +	num_words =3D size / sizeof(u32);
+> +
+> +	/* Not laid out as parameter records, so send it as the topology built =
+it */
+> +	if (size % sizeof(u32) || !num_words || word[0] !=3D module->instance_i=
+d)
+> +		return audioreach_speaker_protection_send_chunk(graph, tag, word, size=
+, 0);
 
+[Severity: Medium]
+Can this fallback read past the end of module->data->data when
+size % sizeof(u32) is non-zero?
 
+In topology.c, audioreach_get_module_priv_data() allocates pdata->data[]
+for only nwords =3D array_size / sizeof(__le32) 32-bit words while leaving
+pdata->size set to the unrounded array_size:
 
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
+sound/soc/qcom/qdsp6/topology.c:audioreach_get_module_priv_data() {
+    ...
+			nwords =3D array_size / sizeof(__le32);
+    ...
+			pdata =3D kzalloc_flex(*pdata, data, nwords);
+			if (!pdata)
+				return ERR_PTR(-ENOMEM);
+
+			memcpy(pdata, ((u8 *)private->data + sz),
+			       struct_size(pdata, data, nwords));
+    ...
+}
+
+Passing the unrounded size to audioreach_speaker_protection_send_chunk()
+causes memcpy() to read 1 to 3 bytes past the end of the pdata slab
+allocation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D15
