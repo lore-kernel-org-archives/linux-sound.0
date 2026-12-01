@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126648;
-	b=35LeN44M9ta6lRO+PiHH9pxAdRQnNAKR+7vjdeuqNOgyPYQwp/I/Z6Y5TAjCos5d8uzO
-	 Egw/tntG3JPqZMiln8Ha8axvp0gVLxSpOevYNRxNQ7kSiDmdz9Tu6qVLiE4X8h/Fa/hxC
-	 RyVHgJ4HTjN80TP0+8EZdXQB+X5PS3QiVj7yx9dAiysCD0nl+Wh8qglyuod9lAr1Ppml1
-	 T+96DluGwYtcFph1Z0/suZz7VnLep7QZxeYN3suCTasv/pXSo6CdHFbRWY3WRlzwS9TJs
-	 4IH5OnRTkWP1X62hmwNbqbGLNzTV3VEHCkOtrsTeZBcN+PAdtKv0M6+KQAzVYUXoKlQ==
+	t=1796126651;
+	b=lOIAAem98fk0iEm+YHUHDDefrycTNxiphAZfB/pIep4w5iMBn3QqMp+gWfuhqj5hZVlb
+	 Vc6lNsNnwkCa/QMqggP5v6CWlE3h5NfxLHYWPJZT8v5m3N0qlUn1iWbYdkvDxcvuOlDd9
+	 hwd5ntDDZQ+msSg5ZzuA954by/nJOKp7yHYTx6khpgbHOZoubmppo8OKb7CbxsdIbCEE+
+	 jj/oJafrqO21LdSWDhox4R0R+LcCW2EYeI/VUdhonCHrE9uFD0sWX69SHxUsgJctW5DJx
+	 7ApJGIYOcB+DQ6KwiMahKSjnLXel/OcsyLns0ut1xEwzq96r3PpH5hpIFnHiOj9P34g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126648;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=IuANi8FLfEz8yzprr7AYyhdvMdxpeByQoyjxPtPujW8=;
-	b=D9fJQeNO9LdnyLAUUcciNLDpWBtAjF3t2p63pI4a+U/vrmf0SgqPxGEbfJRHokM2aK0F
-	 KiiwOw3Vz/6SRRJkea/uqj3jJN+X2A1FXEcq8td+IltdsnCwIiohCROo0CMDGKIEagkwS
-	 vLS+AbBR7in75EWzr1pnNO30tp07qsvbf1fVCWiPxUoWET7XnkfObm2a673aPC+lnRhfE
-	 YN1dqhXureKVMq4X6aOWw+9Z6SWnNR9sAkWy9r/eUEzZwh1BNzJyNdT2/uC0/boBrQxLV
-	 8LdRE2qhakhfSXTx7mWVo7lpmWs9r4SEoZvRdUizGSDIOlM7ef5usAE0Ym5QqNTdLLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126651;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rxqrUK+c8In5kxXxyORGL5SRq3cVNRJsiwAHUmN26vo=;
+	b=dfhSqR8FQNr0VTtAD1xOFrpxJAQJyxS8F82r125Hg2lXQ9tDqCGF7OjMI57lUWzKDs5w
+	 SNQBFRLrJRF2nP5hW2PAO3LdGy4wdbA6ALPmsZOrXNtNGnErTk4QXDtimj62SPOHc6UuX
+	 vAlDeFFJPud/Dr5ByURIxupbjPgnIUj3qZu7DNAB0lDGixaxQCPZ3iW6DMKzWu4XZUPxz
+	 g6vos9TQZP9V/+gwA7c24ORYPpUpWHNLRRzGxAiimR0grspyAYbeBN0soxFRezrnxar+d
+	 Jluz2W2jD8U6y4ARuAYBIuYJ99124KxTi2ZAkrWcvk/l2hW3G0gBJLJyh91xt0xXasw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR8u7YGM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73D606A334;
-	Tue,  1 Dec 2026 12:04:08 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DK3OL6HL;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 428C1606A680;
+	Tue,  1 Dec 2026 12:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428C1606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR8u7YGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F39B1F008A0;
-	Tue,  1 Dec 2026 12:04:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126648;
-	bh=IuANi8FLfEz8yzprr7AYyhdvMdxpeByQoyjxPtPujW8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lR8u7YGM6BJIf/9lS8Tqx54/mOX1Ag22xBIKWE2VatEbUcCZCMc+WLMfV1fBACTGf
-	 L08f4dXUBHH1gTQrpybYmrA6B7Zy/ehJ9Gbsmee5rBDGqWMZNqu7iZClUtjwXC9SAn
-	 NRd9qL/DlujvgOKu/CBkFq3Z0CUA2Bj5vKLe4ZFLyS4X7Bn8e0cUbezg1jD7MAhaFN
-	 6GeLAskSnOLTaoFT24eG5+9xgKpMCSi3son/n1x0AmD/Q3aRx4353MFslbWfKKthXv
-	 V9Et4VmfLbOGD74SmL8WldMciJs/PXXc7hszG2SY8kEX3AcVmfnQXEkwKRbOUaSZ3C
-	 DKhhh3VBlJr4A==
-Date: Tue, 1 Dec 2026 12:04:02 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Ravi Hothi <quic_rhothi@quicinc.com>, Jaroslav Kysela <perex@perex.cz>,
-	Liam Girdwood <lgirdwood@gmail.com>, Takashi Iwai <tiwai@suse.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@linaro.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/24] ASoC: qcom: AudioReach Active speaker
- protection for WSA88xx
-Message-ID: <7e0e812e-6e57-4fcd-afbf-a3938407a8f3@sirena.org.uk>
-References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DK3OL6HL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=rxqrUK+c8I
+	n5kxXxyORGL5SRq3cVNRJsiwAHUmN26vo=; b=DK3OL6HL6iDeouMB9gdWxaRwwE
+	b3o68nbFgyFNLLmev5JI+0R+BBH8h9Y+FzGm1MFmA9vf0QSZsJJtev2B2aRlAcX9
+	oqNFn/pELhMRRf1HhWkGjw5RqWnx32c9SLbJ1sA7RBvhLwjpNBeNdL0Grgd6sxdJ
+	/6JB27EZ8HTxdLprU=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3eD20tw5rSxcXAQ--.2752S2;
+	Tue, 01 Dec 2026 20:04:04 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: srini@kernel.org,
+	broonie@kernel.org,
+	lgirdwood@gmail.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets
+Date: Tue,  1 Dec 2026 20:04:04 +0800
+Message-ID: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,37 +64,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uFboa8meHBaBrWoj"
-Content-Disposition: inline
-In-Reply-To: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
-X-Cookie: Teutonic:
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgD3eD20tw5rSxcXAQ--.2752S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw1fuFWDWw1DJw4rKryDKFg_yoW8ArW8pF
+	ZxCrnrKFyDtr1fu392qry8C3yfZFn7Aa15tF98X34UKFn0q3WSvr1akw15WF15ArykGas8
+	WFW3WrZYqr13CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvKb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxh
+	VjvjDU0xZFpf9x07joT5dUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwA+sh
 
+The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
+reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
+and qcom,apq8016-sbc-sndcard.yaml already documents the same property
+with the same wording.  The qcom,sm8250 binding (which also covers
+sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
+that declare widgets fail dtbs_check with "'widgets' does not match any
+of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
 
---uFboa8meHBaBrWoj
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Document the property with the non-unique string array type, mirroring
+the qcom,apq8016-sbc-sndcard.yaml declaration.  No DT or driver change.
 
-On Mon, Nov 30, 2026 at 09:22:34PM +0000, Srinivas Kandagatla wrote:
-> This series adds DSP Active speaker protection (SP) for WSA88xx speakers on
-> Qualcomm AudioReach platforms. It was tested on the Lenovo ThinkPad T14s
-> Gen 6 (2x WSA8845), T14s Gen 7 (2x WSA8845) and the Glymur CRD (4x WSA8845).
+Found while auditing a qcom,sm8750-sndcard board.
 
-This doesn't apply against current code, please check and resend.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates recorded in the send report; the design decisions and
+any errors are the author's.
 
---uFboa8meHBaBrWoj
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+index 1536fcd96..1745a8844 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+@@ -73,6 +73,10 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/string
+     description: User visible long sound card name
+ 
++  widgets:
++    description: User specified audio sound widgets.
++    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
++
+ patternProperties:
+   ".*-dai-link$":
+     description:
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsOt7IACgkQJNaLcl1U
-h9Dy6gf/a4C7hn2xGdRBFjE3gOAhYKsRefKtp4UzHzD3j/P2b3Zwik6AKZAJInRk
-9E1ur0DjVv8JsINcZ59x7DOHGmygvxSGRqaijgfoQ5K+/ppZaBRx0cBQux3Xw+4O
-CQGBoMEKnA6W5ZRhvDvYKnmxbp6PqcOoRWYgeVN6PYjWOJZ1O/GR4szrMMhKUae2
-JXJeqzOAthFTPYrpFomD4V3+IcWWEpFSILbYsiT1T+EGkle0LsUBP2cua61RnKGX
-8bmYASXM6tESPPiDe0nqqQ3PsfVC0QYGDdZhyaHZGQGXWwQgWwXIfdpfBlE//MyN
-swrFCfN5FpiLHkWfqCr9tPoFJ05+YA==
-=QcVg
------END PGP SIGNATURE-----
-
---uFboa8meHBaBrWoj--
