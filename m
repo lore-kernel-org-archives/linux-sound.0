@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114118;
-	b=qFYmiqumqA/gzdFhidOJ7E5O1nzborIW3atuv3WIKRXIAmdjNAJUQoNQbiRfJqngKwNX
-	 +qMxILGxo9SbKLjuU0IiFP/Ubz5+JSlC4Px7KTf4KaJj7o270+xlwNc46V5k1LdvPaIo2
-	 nlt15sC/jRrBQYcIX6wgKAzsn1bG3KXvHelMiM+aHV0h1DMfSGTVTcPYcOk+o3PsmlYAr
-	 LyQ6huSht5EaHL6vyMySQc/D4K13vtZelyFPP87VRKBCsAm3VVx5ZW/ugTEsxMGrY8rEb
-	 VSAMmuOAgrkrsDCAF9kA7ZtQnaOF5nXA0dZCT4jBm+qMyXWEXligqLTQ6l5uW54jvPg==
+	t=1796114575;
+	b=so/UkzZfG3ENnltGrVxninzgxTLPYB4gE8yK5aIH2qskI7LTgkx14f3XtpkoXo/+F7Eh
+	 UjJg4A1hT2sFele5es5OIeGO5076/1hGytEfigk36BYVVhMEaCmYDC5K+PXfaO6HqkcCA
+	 KO2YsJZLWEz5c092r43eTWuCY77ah+RLFAYr+ZrjV0nGReYKi6sS4FRrJwBysqi1bzdbP
+	 VoO8BOazEL9x3gUuzEQSj10OifCGjyZSR5yL59ODxRDLzKqsq7dBFG3NV1fTFQzA/XSzP
+	 5g3mYfwbo9MKn9JIFsg2pO2wBNACf4/38IJlF0iOeS+euygDhtGKSb7aCyQ1ZM2SU6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114575;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-	b=ZVx3g3MgBOzkZ/xWifzydfYLhPQYEoV9gN12tW4opqa5k+zHN/ul6wPKjJMwWl7sUXE3
-	 yzNi/MEPhsEfKvrWVhsvVvO5Aj65sBZrgtjwLkB65+8pei4AqzDeaaAd65uB+UV4ew3Rc
-	 8TprXH62FxicfQ5RkXZYaKjj0Cnl+lpUT4COsYhOT7stESkK1D5LB1m4fezzVBFmkcp/T
-	 n23/RLKOpywX8wm78sIy1h6s8XaYebjlLCzyE8BIBTKRFPgmzijQZLXCAr43Bc5ZInMkZ
-	 llhvx0GOP2HLvkRmDQXRhia9SmUkmWOlFR7glkNuLNpmN7KXjSnL7d5FMd12jWbU45g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+	b=P6yNKuVivi3RJiaX7a4vP7qh8w1ivnrChPu34MSPkZYw8watu8h6eDX8+krUd2D6rpuk
+	 /YC85pSbB500YtCPcAGNVJlRYMKE39S+0hBGBPwAX026ydbh+fhaVYhyRNbtkBrg2WhrD
+	 ML8NuOp6Rg4yepKNMVXmFl1op1F1hSgVI6/PgWSOhvQfMK5qUazq5Z2FD7LQ0IWsssdBU
+	 n2nLoXg85Wd0S2FtEkdS/bpJDr8I5dL8FkNZQNN0NxvHTucCetP9x8/dTYLWZA7fX/Wl+
+	 EANX9YhErUR3RGyrMns/o6Uyx189aZJ/9j1VUOEOj424FQwCz2twY+OOhe69L1Duywg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlfoA5vh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=BlilGxHc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49119606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 08:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49119606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741DF606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 08:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741DF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlfoA5vh
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so484206a91.0
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 00:35:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796114117; cv=none;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=BlilGxHc
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso998846166b.2
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 00:42:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796114573; cv=none;
         d=google.com; s=arc-20260327;
-        b=MSXLLBIGbALe2nHzwqAqM7qCuRkCl/+ZlUXWLyMKdNSLBqmQGJtZebMuTmTPv7EJjZ
-         5EVwqMRR2sY69scUiyHa2jtq8+f3pcxnaiO+TtkVPMEaXyXudTUcK2VKHpkXCv1QvYmT
-         C8PMB5o4Lf9IZj8JY1GpNt7eSneLBa5aS/bnVFcyYHH6uVtuuXenu330mWyY7byUn7gz
-         SOvhocNVIAqwQyDDCnyY1IV8KrH+nhrhpadsJKLcWldLXVwePmmMeJ7SH21AEqWhljgn
-         n1ieXSX5VHxOgF2kRGjgKpiOS9ANjXpqGEY73DWt8fcQgHjCn0uJ84/BA5rHYkqnXaxU
-         932w==
+        b=Zr0g9mKCUvDFJh72MQ8ljtduijXYXhVdtwi/6HgD7lN60jihV1hyXx6w63Q+b2Aywp
+         55p61XWndlQVqm2EHzUWDJBrA4Cc77GRSDNjf58VStCwX5OwpWdC0BCtAwzjDS2GoV+a
+         M+61/fHUFkFWashLtF9DKBiXulu2i8jjErW4SeSI57izHZ4OORbnCRh4rGv73z/QdSkt
+         abIoK+LZ9clFArnGbpTiDogoM/m3mSNG/LAKK0kyRNBws4jb/QDz3Db4Zit11MAf9zhq
+         KpkmePf94uDJUAVvbnecXRU5GR9OPm40pFaM/kdmKbHIoTMvS+w7q+rQTHDuVjSwieu9
+         8+0g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        fh=SAPYxOhl4AL7oRG5ufomn53G/GiyoPaupEswa5wsvBY=;
-        b=R+BkSIhVZ/hubPZdfN/hGJgRxH1CiQdkhCTD/wAt8x1V0YYQ+XX7eZy+2Uwp8tCx2l
-         rSVaPMtlw/bb7Puv46QC4gqhmGyu1niUnWuA8DUfOc4DJ3O0AmoeCYShDRBn7uvQGyBC
-         geIUpMU43miinTTcmLSoAzuphs/ewgiAznXck74kswXfttcemHLVfUQhvSYtDQgeDR+1
-         M1myzFgctQPbB4KWNKLCHaYk5zFpDoJSYkxyBLMXBClpMxrAeT2cV5u7Xg6LXzsjy84t
-         Wyq1pJtf526Co+4xqOWUFxCtJ0wE8BNDIQEiL9yYfz6GWMqMbJDCv4S5tsbhKgf42zKC
-         6vBA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=BaD92qyV15JfUHaN5P66Qd2SF3DP1CqeEJDVFa6Kfa9ImFUhkEmGJMnZGTTZnN8xoY
+         yK6+1UnklxE0woWYW3cQr2CXHsLE2ux/wuoLjphBO+/7TJLiDpQXQ5oodrhHNygiFOF8
+         dMhW4dv0syd7lL+RsU0zaHk3AhuaToKkmZ/5w2zFzQe6XRnJErA65XiNWoqUrFMVjMCc
+         0E9Z7G9XW/jxVd+1t9IMWWTndSgc0N+ZtdDiDMtlVQcJ2mmvRpefISireTJKB19bT4MD
+         QgwG+jLtkkyn6tWLq6xuSDiguQlnqCDCDHi8xy1R0kisFc4QLgmrEHmGHBAdoPC+HhZp
+         6P9g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796114117; x=1796718917; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        b=GlfoA5vhXIeilPNJecFn/sZJrmHRmzpVmU7dB3Dp0kqH7D1MnbrWihfWsmIUUvFxYh
-         baMOr+2LxYpKXOCPUTXiVjUFEC5IzNQQYW6Nec4ijUwme7Q5vGnC8+rcYGwC6a97vCJd
-         NGuC5fm6aiCh8XcTA6kivh4VGvEhlfUIGhMc7GCUMSDBYWjKgaXXaEucfC1nz8tRxob2
-         nt2EvBIQqCEHfwGGvRBwKp/Vf/vSBtjPUhNyeWYQwt73Q8YBxNysFP10e0v5mGh91CBI
-         150wWawCsaaUT9bK1FdZsFfZXKE4J4lnOBiuOwO6dWxDuNATAR/6J5i4I2THjz9bLufx
-         9F9w==
+        d=flipper.net; s=google; t=1796114573; x=1796719373; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        b=BlilGxHc5s3Tnjw6zvdMQkLG0V0Z2Fww2dHaZE90/Gdxmm593tL6m8blJZ3h0veG/o
+         BTqX0mUBVBoTYc5mcY1gBE94yy2l6wJaKep8PdR9+J4MyNqVUC7GtVKdq8+1tIBW9qNH
+         7UX30hvV1lB02ENBALOpNKT5ku3m5zkRHEn4ZanAxvduU5l2xTXa5RiCdgMxTDkzxq3J
+         srwk2LDPAeSJwSYKftjHW3hQP1cpDjOzRICaWlc2S+WCpfa+vr9jRRUiqzqTeL0Sk5JK
+         04C+VeVhzPlPlzMbi/QCYkba6AX88hUAOZz9U+IYafSLBo6Az5Z5eUAeuTwAMuF74GuK
+         SntQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114117; x=1796718917;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        b=oxNzXU4LChPs/Aop0uhMHHtboh7dD6ZmCn6hAjQcVfk5U9YhsQGHC2EotnKeNb7QLn
-         BzhtNc7VQzuPVj7/Ogemcr37UV1jH3WNjHZynuHXI6b+1Dq87RWwEYYoQpwDkak8Xrmy
-         wl5C+wsX8Yc/SZFD2xaWgTHz469LPAr0ajaXGyxgN0TGuKEqM8BrD6eI5X2g1ukokkms
-         vSLimsqFvEJrv3OWz87GddrajySttxnhep6PQDKucFicccGnjYUjRceaDz58SIT/QH6w
-         fEHXaxCMaGG17LEQ2oxo9p2hsiPpbXkxB7T9cS8yWFt9BqvfELDa0OAp5S+pgWPkKDcJ
-         XOmw==
-X-Forwarded-Encrypted: i=1; AL+hErEzXFJIybidAzYQr1KB+8qTctq7UGqXKU6YQgCApkheZjwyOuXW+5alOAFIUxW1D9M/RB9qAwer1FvM3w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/CBLAIWqM/N/INEfMRQ/BTt/QVN0TT3srFkhFPaar/0kbLxVaA
-	7+KExCj7i95bvT2cOMhvfLN6wWIjB+HFuSQvwV7qxKucTuCMdh44iznF9KpX6BPtD9FMhtbAjtw
-	0E2YGqSSTuniNHbEdiP0x7uGaaf16nZU=
-X-Gm-Gg: AZFdTZfyWRPrnO6/bf4smpubRdR4s+z5pm58Tpn4fiwkgKQxm6byS+laZhf8QYKJtag
-	WBPbPrmkCHxhkXU5kIE3iLpH3jLH5s9bhmCK+Pqdm0M9ghpvPg7xq1VRNRtoQr+ZqiU0qrAy5sV
-	P+avb3F3jYCTbtikhumTLrhoJQ/1BKDv2XWr8uM7NxkNTFx097YajWjfqRtLNt/hxjIRdVHg6Jj
-	Gocnbw4vZNPPkG8A3H8NFVX7v6ygcLPab/FNvDhJrl7zqvwlsCk+4kr+mG2GNha5Q3jcqiZUOlP
-	khEgbrR+Hnt4REP6b0N/fPacnVFwfp+i3D7gPgZMNFVUKZt8yd7UaWKG4xwvGGBDWpEL5JBvwBy
-	vNT3TTeCrR2L/UODYyebswOdIjUYqwf3f5Da5xq3gOfJUCDhEsKkMrAzXGFU6jt7f0gy7Iu3DXH
-	B0CTGyCbvGWwBiDybTY6FQR5RNoEUUKtc6C/O5ZcCn/DlENEwn
-X-Received: by 2002:a17:90b:3d4d:b0:3b1:6689:a016 with SMTP id
- 98e67ed59e1d1-3b41c9082famr24755405a91.16.1796114117292; Tue, 01 Dec 2026
- 00:35:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796114573; x=1796719373;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        b=qkvuhxVa4uNW5JaedoXoRpaO7OQI5Fn/VSYxD7JzXv+IyWb0nCBV18pu78NihnDZit
+         gveoyN4jxLf7TiKcdh6aUwWhs7qwyf0VUp9m//mboV23b6F56p10jfUEHZFSrf5gK0iy
+         wHCnbuwDFQe4Af7anmN5hIFAVQ4DCLJMlSgc9ePZ9uIq43govlS+Kbta2Nfn6Zof/T7q
+         42kvylzzieQORWydB7mp0BsydAAcY51+f/PnXhf0vAA83MBN5Qf0lTwFDsClu45AsXB1
+         OQQ0h780v1QfguGVtbWKfk6b5iMKbV90ohNmyWJeHUGNKmZqukDymkFk496oS0zitE3d
+         v56A==
+X-Gm-Message-State: APuU4Z8fUw3G0SwocwY9x1d8x8okBmmWD25eDZCXVTvF8FrXBcg3UovU
+	/igvhulYTO+EryooMOBsB9GQL13s9Ia8leKuQLrhlDXvOxLpMZQlZXuRRRdF/+2G9el/QjcgARR
+	VQ2E3/qqDMdxUfsp5JcTOwZ28LuhF/dmNHr4fwPnEUjIXO5kS0HPCHkA=
+X-Gm-Gg: AZFdTZf/RN2Rk58zF6yUp8r0qFuyp9AtiBJSdDq2Ml059krNkFSDBmN6+6g/IbwYUjL
+	jdXBJJBIs9FCbwajTqGofHLwG6A+4Si3mJz9OwAH7ROmYBXYiiLmy/lDWi+lJaewa+NvdBWOy19
+	3AfoNT1gSvtOG+texRPw/SCCakwxzxebw2OtiCufybELeu2nt3b7kkL91RDe/u3pHUO0IVy6s9h
+	Bk1kbKGwqUuoLMw+X3xlOXKxAxXQSll1+7c3zX5PCXofIr/BNb50dEK8rOW+FEj++/qG1bzOOUH
+	8ApYLRDj2Z4CBytuR2qoaWSPmFvnXzWS+sGKqCUs6wnJXUpVES+5c/sbdQr79KvaG7lq4xbJfc3
+	5YXhw6/gr9STlXYroqjUxjgc5iMw7aUQzpptBNxApGEtCtq/Du6xW8YAhZB7ifdzLOSUvcJehiv
+	6e0t6/EnaMDIqpulY=
+X-Received: by 2002:a17:906:579a:b0:c4d:5820:325e with SMTP id
+ a640c23a62f3a-c513a5ecfc2mr2262173966b.13.1796114572833; Tue, 01 Dec 2026
+ 00:42:52 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,34 +104,132 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092345.12383-1-phucduc.bui@gmail.com> <20261127092345.12383-3-phucduc.bui@gmail.com>
- <e8344834-5cfd-453e-af28-5a2bc385e582@foss.st.com>
-In-Reply-To: <e8344834-5cfd-453e-af28-5a2bc385e582@foss.st.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Tue, 1 Dec 2026 15:35:06 +0700
-X-Gm-Features: Aa3M54rRw3lefNKK2qVqy3uyEWU0svllYQ1VLEPHM5F8UYLmckO3QDcfH0a1T9Q
-Message-ID: <CAABR9nH+LrxbRPCRoj5J47-g8maJUKHMiUueEJszjwbdyccfMg@mail.gmail.com>
-Subject: Re: [PATCH 2/3] ASoC: stm32: spdifrx: Fix refcount on sync failure
-To: Olivier MOYSAN <olivier.moysan@foss.st.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	linux-sound@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
+References: <20261201-nau8822-gain-boost-v1-1-963846584511@flipper.net> <sashiko-outbox-242842@kernel.org>
+In-Reply-To: <sashiko-outbox-242842@kernel.org>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 1 Dec 2026 12:42:44 +0400
+X-Gm-Features: Aa3M54p9ydCbrOVYeMGNn1RaFNr76i9HkvaQCy1dtjV2f0lZauEJQHbc49T1Mqw
+Message-ID: <CAKTNdwEjXZPxWCeGh7xwpxK0sRstdY6mauU71HDd90J67Bttdg@mail.gmail.com>
+Subject: Re: [PATCH] ASoC: codecs: nau8822: add support for speaker gain boost setting
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Olivier,
-
-Thanks for the review, you're right about the trigger path.
-
+On Tue, Dec 1, 2026 at 12:31=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> I realize that cleanup path needs to be at least re-ordered.
-> I will think about another patch to fix this.
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] ASoC: nau8822: unshifted value 0x7 in nau8822_i2c_probe() boost
+>   update
+> - [High] ASoC: nau8822: probe failure in nau8822_i2c_probe() on dummy
+>   VDDSPK supply
+> - [Medium] ASoC: nau8822: unbalanced regulator enable in
+>   nau8822_i2c_probe() error path
+> - [Low] ASoC: nau8822: duplicate linux/regulator/consumer.h include in
+>   nau8822.c
+> --
 >
+> commit 7be433b1cfde07c405213d2c8857611f51145778
+> Author: Alexey Charkov <alchark@flipper.net>
+>
+> ASoC: codecs: nau8822: add support for speaker gain boost setting
+>
+> This commit queries the VDDSPK regulator voltage during probe and enables
+> the speaker and AUX gain boost bits when the supply exceeds 3.6V.
+>
+> > diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
+> > index 17b8ee0ab22c3..1e90e00c99f22 100644
+> > --- a/sound/soc/codecs/nau8822.c
+> > +++ b/sound/soc/codecs/nau8822.c
+> > @@ -10,6 +10,7 @@
+> >  //
+> >  // Based on WM8974.c
+> >
+> > +#include "linux/regulator/consumer.h"
+> >  #include <linux/module.h>
+> >  #include <linux/moduleparam.h>
+> >  #include <linux/kernel.h>
+>
+> [Severity: Low]
+> <linux/regulator/consumer.h> is already included a few lines below, so th=
+is
+> duplicate include can be dropped.
 
-I'll drop this patch and leave the refcount/cleanup rework to you.
-The other two patches will be resent as v2.
+Indeed. It's my IDE playing games, will fix in v2.
 
-Best regards,
-Phuc
+> > @@ -1189,7 +1190,7 @@ static int nau8822_i2c_probe(struct i2c_client *i=
+2c)
+> >  {
+> >       struct device *dev =3D &i2c->dev;
+> >       struct nau8822 *nau8822 =3D dev_get_platdata(dev);
+> > -     int ret, i;
+> > +     int ret, i, vddspk;
+> >
+> >       if (!nau8822) {
+> >               nau8822 =3D devm_kzalloc_obj(dev, *nau8822);
+> > @@ -1210,6 +1211,11 @@ static int nau8822_i2c_probe(struct i2c_client *=
+i2c)
+> >       if (ret)
+> >               return dev_err_probe(dev, ret, "Failed to get regulators\=
+n");
+> >
+> > +     vddspk =3D regulator_get_voltage(nau8822->supplies[SUPPLY_VDDSPK]=
+.consumer);
+> > +     if (vddspk < 0 && vddspk !=3D -ENODEV)
+> > +             return dev_err_probe(dev, vddspk,
+> > +                                  "Failed to get VDDSPK voltage\n");
+>
+> [Severity: High]
+> Does this cause nau8822_i2c_probe() to fail with -EINVAL when vddspk-supp=
+ly
+> is omitted from the device tree?
+>
+> devm_regulator_bulk_get() substitutes the dummy regulator when an optiona=
+l
+> supply is absent, and regulator_get_voltage() returns -EINVAL (not -ENODE=
+V)
+> for regulators without voltage query operations or a fixed voltage.
+
+Valid, will fix in v2.
+
+> >       nau8822->regmap =3D devm_regmap_init_i2c(i2c, &nau8822_regmap_con=
+fig);
+> >       if (IS_ERR(nau8822->regmap)) {
+> >               ret =3D PTR_ERR(nau8822->regmap);
+> > @@ -1231,6 +1237,17 @@ static int nau8822_i2c_probe(struct i2c_client *=
+i2c)
+> >               goto err_reg;
+> >       }
+> >
+> > +     if (vddspk > 3600000) {
+> > +             ret =3D regmap_update_bits(nau8822->regmap,
+> > +                                      NAU8822_REG_OUTPUT_CONTROL,
+> > +                                      NAU8822_SPKBST |
+> > +                                      NAU8822_AUX2BST |
+> > +                                      NAU8822_AUX1BST, 0x7);
+>
+> [Severity: High]
+> Does passing 0x7 to regmap_update_bits() leave NAU8822_AUX2BST and
+> NAU8822_AUX1BST cleared?
+>
+> NAU8822_SPKBST, NAU8822_AUX2BST, and NAU8822_AUX1BST are defined at bits
+> 2..4 (mask 0x1c), and regmap_update_bits() does not shift val to the mask
+> position, so (0x7 & 0x1c) only sets bit 2 (NAU8822_SPKBST).  Passing the
+> combined bitmask as val (or using regmap_set_bits()) would set all three
+> bits.
+
+Valid, will fix in v2.
+
+> > +             if (ret !=3D 0)
+> > +                     return dev_err_probe(dev, ret,
+> > +                             "Failed to update gain boost control\n");
+> > +     }
+>
+> [Severity: Medium]
+> Does this error return leak the regulator enable reference counts from
+> regulator_bulk_enable() earlier in nau8822_i2c_probe()?  Jumping to err_r=
+eg
+> would disable the bulk supplies on failure.
+
+Valid, will fix in v2.
