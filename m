@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179438;
-	b=PjCCbiQzlhYhpp7ra0V4aDCwS0y/U+SCtLuWVTpriQRfnBnPMwhLpIQmPHB4OK+26gqW
-	 zyM8m3iEtFp54lMnaq5SqR6H90gPJKCt4q6tXGFTTkhPN2chHO4nuYejjZaqflxtx72ba
-	 wk5eXSgCCzk1Ye0z6qpS6ixykT2THTj4VBUWP/oxqy6F2ciBdcuq1gY843ilX8MmGV95h
-	 uzMxd9P3MjsQl2KmGobwEIDOU1BdO2+gCmbcqTzPPMZahB4DbDNZ3iKLPCvQCFhQ9yX/C
-	 blJkvEpb+Afh8X5p2PMgImtOnjCh4J8vw89BTHH8dcc3mn29vrjGLjd1VzzvxBHl+Sg==
+	t=1796179439;
+	b=GA9iv+nyLjr2mIqLmGh/FcsfH1oaoeqfKJicd2Qo53kH8xWttZDxos44BDrM3iZhpEP5
+	 kp+xO7ayJGSVpH0xIWaWEGjiI5QhJ55hu2eUu5CfUEyKKvvdzGPToORRWPC3Y1LfzhtcV
+	 ItMWl9GJHNrVrINDQmsLhi26I1U5snxkz0/o+F4W32PQHTgqeeG8XtMHM1hGzob2lryPt
+	 xk5j9NIUVlpd4+/7b4m/htEd4n/tNXc3u7JlbQ0d4iD4q852rVAXkxwmPlr+Rr6WCgsbE
+	 NLymFQ0tm2Q3XTp1NOCUy3xhZNkqEnJeFPg44k6mUsjYQlje0qlxg9bzPkqm3IDt/Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179439;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LBwQew5xwbCoYuSy20wQ1/axWKHA+6cCKYQLuxMnrzI=;
-	b=i5g1chrxJKwCXoyLO7Kbjc/X8PJ6juNhkWhMEhq4Tvsa4gG4I+Arx4V+vjyh2FHhdJog
-	 w4j994/mcXZdPmbI9cjvgk0eIsc8T6Wa+s2dK0hQntQa0tCMsAipsFdqStImWck3oheYh
-	 NAI72tuWPNpdVTzr08ebcEdj/FXGAz+TU7YSy0idYJyS71Ysnombz0Httcte8Z+2nw/D9
-	 3Ojviy+HwbSsaOb9ManoQHVlVVQbUEDVWsgHzaZELzLayQxtYiLKNM1BD/K907PVJAuDs
-	 +ZsdwVUnjzHYyWuse3N9aFDkemosrHlEogGpaQBK3uTc2wOM2FZrQcdnbsRIghhu9Nw==
+	bh=kDSHVaNGQCOC8B8OU6Go7ujObpAutEBgXUm+BWsyYPE=;
+	b=epf5pcxD0TnxwUjuO1w3S86DWzs/jPyOeAOsf6geWrWo5fXM15e8cTWZvgBEHU3NlZDM
+	 XdlyiTt6ln2fRqyFLd7ZQdztGSxB5Vmmq6vPRJNUOcDxJQkYbiZmeDF0OcPlphnxgb3em
+	 6G4qPVruyHjgKT2B629vCDTBhV8V7MPwPSFhR3SrJyz5Er7DGAa51hpkAartRCrPyzcfr
+	 xsC1LJQutTnhObzR0eIMK0UkCWg4tad8FC7lW4FWI52ln/ILP0H9itPaIj/Bw+Rn4y5Hx
+	 h8j/U1C6/ix+vyXFNuDsF5rIHqGiWeGoeMk86xevO7WjyO4yijb5dMBgZ/qTrJNNLsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0AA8606A329;
-	Wed,  2 Dec 2026 02:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AA8606A329
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A031606A31A;
+	Wed,  2 Dec 2026 02:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A031606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmr9DqhQ9rPT04AA--.21855S2;
-	Wed, 02 Dec 2026 10:43:54 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wDHsDbLhQ9rC2yMAA--.21218S6;
+	by app1 (Coremail) with UTF8SMTP id IAEQrMBGjc7jhQ9rIz04AA--.33937S2;
 	Wed, 02 Dec 2026 10:43:47 +0800 (CST)
+Received: from [222.20.126.109] (unknown [222.20.126.109])
+	by gateway (Coremail) with SMTP id _____wDHsDbLhQ9rC2yMAA--.21218S5;
+	Wed, 02 Dec 2026 10:43:43 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: emu8000: sync the PCM emulation timer before freeing
-  snd_emu8k_pcm (uaf from the in-flight softirq callback)
-Date: Wed, 02 Dec 2026 02:20:39 +0800
-Message-ID: <20261202022039.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: emu8000: pin the module while an emu8k PCM runtime
+  exists
+Date: Wed, 02 Dec 2026 02:19:39 +0800
+Message-ID: <20261202021939.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,11 +51,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmr9DqhQ9rPT04AA--.21855S2
+X-CM-TRANSID:IAEQrMBGjc7jhQ9rIz04AA--.33937S2
 Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWDJry5XryDGFWrXFWrZrb_yoW8CFWkpF
-	WrKF1ayrykZr48Jrn2qw4kCFy8Aw4xtFy2k34Iqa1ayF43XF4FqFyUCrsrWF4akrZ29F47
-	ta1rtrZxJrZ8CrJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr18GryDAr47JF4UAF1kKrg_yoW8Zw13pr
+	W5XryagrWkXr92q3Z7CF15ZF98Aw47tF4q9rsrCw1Skr13Cr109Fy0yr4I93W2kFyxCFs0
+	qFWUJ3s3GrZ8CFUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUHjb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2jI8I6cxK6x804I0_JFv_Gryl8cAvFVAK0II2c7xJM28CjxkF64kEwV
 	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x02
@@ -72,53 +72,56 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7KrWDJry5XryDGFWrXFWrZrb_yoW8CFWkpF
 	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUB038DUUUU
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-The emu8000 PCM emulation drives its period handling from a timer
-that re-arms itself every jiffie (emu8k_pcm_timer_func() ->
-mod_timer() inside the rec->timer_lock section).  Stopping the stream
-uses the non-synchronizing timer_delete() (stop_voice()), which
-cannot affect a callback instance that is already executing in
-softirq context, and emu8k_pcm_close() then kfree()s rec with no
-timer_delete_sync() and nothing stops a running instance from
-re-arming.  An in-flight emu8k_pcm_timer_func() therefore continues
-on freed memory: it dereferences rec->emu, locks the freed
-rec->timer_lock, writes rec->period_pos, re-arms the freed timer (a
-ghost timer firing every tick), and reads rec->substream for
-snd_pcm_period_elapsed().  stop_voice() runs under the stream
-spinlock, so the sync cannot be added there - but close() is process
-context.
+snd_emu8000_pcm_new() creates a PCM device on the host sound card
+from the snd_emu8000_synth seq driver, and snd_emu8000_remove() frees
+it again with snd_device_free(dev->card, hw->pcm) unconditionally.
+An fd on /dev/snd/pcmC*D1p only pins the host card module
+(try_module_get(pcm->card->module) in snd_pcm_open), so
+`rmmod snd_emu8000_synth` runs snd_emu8000_remove() while the fd is
+open: snd_pcm_dev_disconnect() stops the streams and unregisters the
+device, snd_pcm_free() kfrees every substream and the snd_pcm itself,
+and the fd's final close() then walks the freed pcm_file->substream,
+substream->pcm and pcm->open_mutex (and calls substream->ops->close,
+which points into the unloaded module).
 
-Gate the re-arm on rec->timer_running (under the rec->timer_lock that
-stop_voice() already clears) and wait for an in-flight callback with
-timer_delete_sync() before kfree(rec) in emu8k_pcm_close().
+Pin snd-emu8000-synth with try_module_get(THIS_MODULE) in
+emu8k_pcm_open() and drop it in emu8k_pcm_close(), so `rmmod` returns
+EBUSY instead of running snd_emu8000_remove() under an open fd.
+
+Also reproduced on 7.4.0-rc5: 12 reports (slab-use-after-free in
+snd_pcm_release, slab-out-of-bounds in snd_power_ref_and_wait) with a
+KASAN kernel; orderly teardown without an open fd is clean.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
 
- 1 file changed, 4 insertions(+), 0 deletions(-)
+ 1 file changed, 6 insertions(+), 0 deletions(-)
 
 diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
-index d2ca70a..ec26705 100644
+index d2ca70a..22203b0 100644
 --- a/sound/isa/sb/emu8000_pcm.c
 +++ b/sound/isa/sb/emu8000_pcm.c
-@@ -187,6 +187,8 @@
- 	bool period_elapsed = false;
+@@ -232,6 +232,11 @@
+ 	spin_lock_init(&rec->timer_lock);
+ 	timer_setup(&rec->timer, emu8k_pcm_timer_func, 0);
  
- 	scoped_guard(spinlock, &rec->timer_lock) {
-+		if (!rec->timer_running)
-+			return;
- 		/* update the current pointer */
- 		ptr = emu8k_get_curpos(rec, 0);
- 		if (ptr < rec->last_ptr)
-@@ -246,6 +248,8 @@
- static int emu8k_pcm_close(struct snd_pcm_substream *subs)
- {
- 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
++	if (!try_module_get(THIS_MODULE)) {
++		kfree(rec);
++		return -ENODEV;
++	}
 +
-+	timer_delete_sync(&rec->timer);
+ 	runtime->hw = emu8k_pcm_hw;
+ 	runtime->hw.buffer_bytes_max = emu->mem_size - LOOP_BLANK_SIZE * 3;
+ 	runtime->hw.period_bytes_max = runtime->hw.buffer_bytes_max / 2;
+@@ -248,6 +253,7 @@
+ 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
  	kfree(rec);
  	subs->runtime->private_data = NULL;
++	module_put(THIS_MODULE);
  	return 0;
+ }
+ 
 -- 
 2.43.0
 
