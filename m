@@ -1,91 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122038;
-	b=oDZicujlsYv3UoX2vRV1pLKxBvKckz0g+czclaTzNeE6k9hM+Yuyhfpv94/IaewoX5rc
-	 G4hfEJyplnWjSARPQq4/qquO5e/JnSu2MawSqc8venaD21pzDcHBqd1uwGZF7LO7A88MR
-	 l7z+6500cBx9YqOV2aD6Ao1bX5J+eZoqMjwJWr8Cjvyjty0hcpobAB0i72xG81rgrThJj
-	 gM3+LLpkkbVeidw2E99sWZ5Os8Hrnt2UD0S6Avile/JabHFR/cqJP2lwxoCJtUdfNNUWa
-	 oC0M9bujg9GHVyIWI2B1aq5xkHvBRtFhnfUWQswhcObWjYO8/jB0IRVrhbG4CSW0kgw==
+	t=1796122326;
+	b=cIHzFT3f9j6q508ILqFTJ//C7DdkQ3KIcDu0yeL+MGNihF2Oeg+V/KYFcQUeqvhcwnSg
+	 kzNXj8LsHS69CZ/6X7tsb6QM3Uk+ILwQh3//G5cU1+012aV7GNqCbKTKGYPyNOGrWbJmX
+	 jiaktzCxT89bTIN3DMOCIKUy+Vv1ifFhzXrVGaBht9UVy+m6OHTjJjpQtf63u1kH50Hv5
+	 tolOwQlnPHKppj9BmdrXo00wD7GQyGQKhp66o4OLl3BKZrxYGnIj/r5UaD0EETSRe12sW
+	 PLVn1mCo8dvgAjMh/JNSfSere7ngn+VChJ3qWjUYbGdRgQSB+RUDpOVP77jkz6ISWAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Type;
-	bh=/8XGqeYuGON4QfFcdprlfl8De80C8imGjCKx2mYhWIg=;
-	b=sryEE0izwnbF8bilOhjVJCdcH0KoX14vKO8xnelQRcHlIwF7hQUSEOqGc4rQbZRFLDjF
-	 JGNHJLw6XlNEfmyol4G6J4vpRnVw40jQkou+AepkxjmoksKxxi3ez53MKKqLJtaDMTdV6
-	 SpB0QSPf037GUF+anAbtFB7eF3aHuxw5j9QmePwYH7sFbqdIvZdv+8kicJVLAjiq7Gj2e
-	 X98kMs5j3Yu4bY7A0mJipVmt7pcJErHaS91Y2rGKlItWvze54w6K+2vAi5/3BaXVOkyLl
-	 mBzDTzemzvXfj4p0flXIA5rOCKBqQgGn1gtb3iglIMyrmHxwMXRQj20IVQVO7x0yFGQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+	b=lR+BFe5IuW6NMhDGJJnjyhANyrVOQ2jzjnIAhdzD1zJQ5XXS+ANP5mzoL+e+KRVu0VUN
+	 KatWoxnoM/h2t/G5MSR6XGugwyZsWHhEIfRjFAwt2C7CTEGZlwiwB7HMBKvKB5YSylxZv
+	 YRvd0cUMNPrXGVZZb0MFgdm/ArTmqAUtGZKypFYhiL8DG4GwVCxofPl5GvdEtM0UIwe46
+	 RfyF3kw6W+KnAXTb+f/44lOKCKnxsWGhAfK1uvsLnPG8wgRQhmf9IA/JBvv8LB7/t8O4T
+	 IFjUSY/XdVXXbhGnIdkJDdQPuimZjakFqqFHWykkG5rEvtK/8jYK9P45uHuf2PD2cng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arduino.cc;
 	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=GT8xVBaO;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b="AsUjQ/ig";
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C675606A320
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 10:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C675606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60971606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 10:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60971606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=GT8xVBaO
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so90207465e9.2
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 02:47:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=AsUjQ/ig
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492f0a1b685so8362087f8f.0
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 02:52:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796122037; x=1796726837; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/8XGqeYuGON4QfFcdprlfl8De80C8imGjCKx2mYhWIg=;
-        b=GT8xVBaOgUbx8CmbnVymhH7xiSKuuy7H1KDl9PHC4UT6y08GIf0Vikj7BViIbdaDQI
-         0l41yj4A++UrT6VW3GtJge2W3STgh0MwmlDhoyvID3PRan6Mer5n8FIcQfEmeWsoDvsM
-         2WtFBgUn6nIlQhxa0pMIxbKkOrk2FP1VVqDS0=
+        d=arduino.cc; s=google; t=1796122325; x=1796727125; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=AsUjQ/ig8Qsa2ZeANpd7zRw9riHRwui2af++Zx4ET73lkvQFPz+Lnh6pJpwQu0REM0
+         dMs5pP32Oj3mssUe+y4GlM7KZxxT5bTULBN6oEgMq1QrfURArHqSHMtYkMsFDHGy9xxz
+         823GCtDLmNydFlqky8wslGyRLJlmUUWt3nsxE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122037; x=1796726837;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/8XGqeYuGON4QfFcdprlfl8De80C8imGjCKx2mYhWIg=;
-        b=bIX2hk2bzihnVl+MSIIqtJ2PUcOJyRFc/MX63I5ikK4zrsgUJa8V4TE+BKCDQ+QVCc
-         QTEb5+J3Ga2zuHcaiHgh2IEvtngrYK8NmlsSpdeH/aW9wt6UUpcfB5g18LwaZt4tpt2y
-         KiL2cuzy64FbwlDZ8I4rSQu6F2e48hEUg1gXyHT+aZAHqu64OPfVLvK87IEmetkuweXW
-         PtNWxUWS0pqAxr85NuBnGKA/CG/EoGvNQzrMMWfGWuXjI9jAX3ybjUQ+wLlSYqvP6olb
-         6G2aNwY0wU8qKjptKr8wky9EbYNuwuT4waRUI1ABObMsAzcHYuol8DgC5kWKRDWo+7bu
-         cWVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMjqR+O2PvquPaYqvHZt+vIZcJ00Nl+xbjrUJyFkxTppHgUn4THa1AfrI5dT6A0lxfSWw+1NuzbFM1Ug==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HM0GM2s5noxV1cxTAPQR08lwMPWEoYoB8q/r9hSnZCa0dUXBr
-	G19gY3CZchYIQt4q+wEtNZw3BKXHimJoEDAeGXpjxb+v/fklyiJumPVE84XUBCdRog4fdsgzEv/
-	fTqu6TGlJaHmBYcIKIWFwSKV8Z8qIDk7lW6zPqjwFX9ciGGt5x9Y7R3I6nw==
-X-Gm-Gg: AZFdTZcew4MeCG62MNRBURQ/5EDAhvR4kLNIh11hwVcohNvypE1XDwm4vnFQY8Iw7jN
-	SVJ0M5BE0VEjxTKXyjRsrhNv7/nIs1on2XsQ3bSQl1IsCQWEIQIu5rwhMzyJEdDlhKfhD7Fd1l+
-	/AWQru4+KtEUQVPxcYR4S7EirfIlaMQN0fuVEJjodoY1D9xAFYnIMXOw/f+t3RCeUz6F1SraEy0
-	wg3qxsdbYw7nNFLSi2AV1cGLQhkgdQf4YfB5Gdv60fhNHcWiTlQ5DZyViXcDIVxkmPDaGQpK/nV
-	B7muxisrJ3Cz+ASOsgAlvTfFcQktYUmrCkr7CPYg7DZOKKhRPt9quFcntPO22bwzJ2MdciKDUIB
-	slu2ZUG4wq2aHK2ufiD8Gr9Q2pGVTLxDf1mxJuKbu6x1OZOI3LzofVK0qqkVE1sWMuRJa22i7/M
-	/Yt9FjaHPzZYuA4x+94MWN+jGtixH0N993f5Wc6jXcRKdQro5VHRxPm9nqTg5D3foO6Orh1VZSi
-	RkwCLN41U/2dY9k0DqHNLPe5oXFMLcmct1NO0CM0Hyu/fQvgDXCSjK6JcfHTjcS/XW5FHoNvTZd
-	DztVxvqiJdatwyH/2NL68rJ7cRFDnENp2UnMoCyYZf1AVILnCD6Z+0t+G4uiroU=
-X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr683042695e9.27.1796122036682;
-        Tue, 01 Dec 2026 02:47:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796122325; x=1796727125;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=vtfpIIEU9qKiHzGOz3EmSAeDwztmtHQ40cD107y6f4h8tU28GD3ZbtTsA7NRdGnL7L
+         zyUtf5hDONSOAmtGOeG6GHfXRQLXzIOpQVncNscJqFoLtRCdSeSOD9K9wl8uJ7/08Rzv
+         3l1CmSUX8jgZ7z46XmlECG+98b41vErNd1qlNTOz1GYbsxFh59agE73X8xb2Q5jHZLjC
+         7/jCGOEN143Td8A3AEZBgODFY8H8XByAcnVdog+tdxTQCKkt2IMbp3jBbWlvD/Pve1w0
+         QrdGZEV7cE3cyeCw9WgThqLfGDP0Y9VERvuJt5d3/D0p3PhZlU+4JVgnyXVydGk6DRtM
+         9HQQ==
+X-Forwarded-Encrypted: i=1; AL+hErERolhD6yYyI8xkIoy97fhgVs3DPfOd1CDNrizuo9uOeQBkrhW2VzaM/6wtFBXKGmIL5txYXdTN34o9LQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AFfGNPZrnMdJk97Opel7tEBLivGIjyU7bIdNetlSg6IiE0mhd
+	BpsP/ZaxMtamBvVdSb1X/YpxLFj5jK3CXH4Cr5XqtFm011cUusY+y1gf0lxn9prnHG68DC2pLm4
+	bqnr/vw+yn8auIurxUDZrdUt//31n5njZV1NcqTx0bfVGXV/Qe5eNH7rv4Q==
+X-Gm-Gg: AZFdTZf5w3hA5+E0/QCZnlLmjrW9BFNdJeoU/zAmqupQBZc6vPn1xhmJHaznWYHAvp9
+	I0IqUPozi4Dlh4W6I6047dvnggXLdXV7Vbbhu8F4YCJFR04XFgVa61Z3sHkBaKof4enqZ9zjFdc
+	x/AR7lW0r5JJbq8PFs6XCazS0RY5eweXLR82cPcfuX/JgmKUag3QPAVsrDSUYV85VdcnGfYsgxy
+	wCKv9G6p0qRfYnaSn/7irjHCU4JFrKBnBPrAVuvFBWoTOTJJ7k/btm98NbsbOqS4j3JL2rlJYpI
+	veAHT0e7s6ve/wAY6Nco1hq3V95Izu4uNXhO80Dz5e3Pszml5i5VuCrgJqjymR5KrRF62L+iXkh
+	0TLoF1bpLl0csJqRBpSBRPskNbLscphthDnWmLEEKsjdJHNGVy3BwhMcssyK3vEpgiI6yWK/VBS
+	hEWNKzU7AzghLAeZJRHQu2jhmZVpb7kHG9+VRN2rEWB9oGcDfOvnUyfdKH9SVgGZI+5jPRVn7ye
+	9OU1PG0qvxDPby76dZ/PQ5EYYizvq+1uIDZtF2WdfJZ2pGkk7Sw2giHH6Hu+1ds2/bG9SV73DAT
+	6DPPTyxTmCYGLReb1cPbBsfbkzcAWGEv4q0YWuEdHgps12n/e1C8qsvzdO9p8Q==
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr70817815f8f.29.1796122324872;
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
 Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm921943265e9.1.2026.12.01.02.47.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm80377311f8f.14.2026.12.01.02.52.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:47:16 -0800 (PST)
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
 From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+	Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
 	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word length
-Date: Tue,  1 Dec 2026 11:47:14 +0100
-Message-ID: <20261201104714.142340-1-r.mereu.kernel@arduino.cc>
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] ASoC: qcom: q6asm: fix 24-bit PCM level via media format V4/V5
+Date: Tue,  1 Dec 2026 11:52:02 +0100
+Message-ID: <20261201105202.143108-1-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -97,51 +106,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="US-ASCII"
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+Hi Srinivas,
 
-qcom_swrm_compute_params() fills a port's port_params only when the DT
-gives that port a word length (qcom,ports-word-length != 0xff). For the
-other ports port_params stays zeroed, yet qcom_swrm_port_params() still
-writes bps - 1 = 0xffffffff to SWRM_DPn_BLOCK_CTRL_1(offset, 0), which
-is not a data port register.
+On Thu, Nov 26, 2026 at 11:57:37AM +0000, Srinivas Kandagatla wrote:
+> Both the V4 and V5 multichannel PCM media formats carry the sample word size
 
-Since commit 55207a5b6959 ("soundwire: qcom: add multi-master support")
-the port lookup warns on port 0, so on QCM2290 (agatti.dtsi leaves some
-RX ports and all TX ports at 0xff) every boot now shows:
+I see Mark has already applied both patches, so just a test report for
+the record.
 
-  WARNING: drivers/soundwire/qcom.c:1174 at qcom_swrm_port_target+0x68/0x78 [soundwire_qcom]
-  ...
-   qcom_swrm_port_target+0x68/0x78 [soundwire_qcom] (P)
-   sdw_program_params+0x334/0x804 [soundwire_bus]
-   sdw_prepare_stream+0x128/0x304 [soundwire_bus]
+Tested on the Arduino UNO Q (QRB2210), on next-20261127 with our DP
+audio patches on top. ADSP firmware ADSP.VT.5.4.1.c4-00013-KAMORTA
+(Debian firmware-qcom-dsp 0~20261019).
 
-Skip the write when the port params were not filled in. Such ports keep
-the block control value they reset with, as they effectively did before.
+The ADSP reports ASM API version 2, so this board takes the V5 path for
+both playback and capture, on every frontend and format (bps/word size
+16/16, 24/24, 32/32), with no DSP errors. The 8-entry channel map in the
+V5 structs works fine on this firmware.
 
-Fixes: 128eaf937adb ("soundwire: qcom: add support to missing transport params")
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
----
- drivers/soundwire/qcom.c | 4 ++++
- 1 file changed, 4 insertions(+)
+DP playback (MultiMedia4 -> SEC_MI2S_RX -> ANX7625), checked on the I2S
+lines with a logic analyser (32-bit slots, BCLK 3.072 MHz, WS 48 kHz):
 
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index ad28a0fa345d..aacbd9e86fd0 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -1209,6 +1209,10 @@ static int qcom_swrm_port_params(struct sdw_bus *bus,
- 	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
- 	u32 offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL_1];
- 
-+	/* Not filled in by qcom_swrm_compute_params(): no word length in DT */
-+	if (!p_params->num)
-+		return 0;
-+
- 	return qcom_swrm_port_reg_write(ctrl, p_params->num,
- 					SWRM_DPn_BLOCK_CTRL_1(offset, p_params->num),
- 					p_params->bps - 1);
--- 
-2.56.1
+  format     left marker   right marker  bit walk
+  S16_LE     0x40010000    0x20020000    15 bits, slot 30..16
+  S24_3LE    0x40000100    0x20000200    23 bits, slot 30..8
+  S32_LE     0x40000001    0x20000002    31 bits, slot 30..0
+  S24_3LE,   0xbfffff00    0xdffffe00    sign in bit 31
+  negated
 
+All bit-exact, and S16/S24/S32 have the same loudness on a DP monitor
+(before, S24 played about 48 dB too quiet). Headphones (codec DMA) play
+S16_LE, S24_3LE and S32_LE without plug conversion, at the same level.
+
+Headset mic capture (MultiMedia3 <- TX_CODEC_DMA_TX_3): S16_LE and
+S24_3LE are now within 2 dB of each other with the same speech and sound
+clean; before, S24 capture crackled. The low 8 bits of S24_3LE are
+always zero here, but that is expected: the codec DMA backend runs at
+S16_LE, so the DSP only pads.
+
+PipeWire, without our S16 workaround, now opens DP and headphones at
+S32_LE and the headset at S24_3LE, and all sound right.
+
+Also fine: 20 open/close cycles in a row, 44.1 kHz S24_3LE resampled to
+the 48 kHz backend, and DP plus headphones running at the same time.
+
+Tested-by: Riccardo Mereu <r.mereu@arduino.cc>
+
+Two nits, if you touch this code again:
+
+> + * uses V4, which the QDSP6 firmware has supported since its introduction. (The
+> + * old V2 format, which lacks the word size, is no longer used for playback.)
+
+Capture moved to V4/V5 too (__q6asm_open_read() and
+q6asm_enc_cfg_blk_pcm_format_support()), so "no longer used" without
+"for playback" would be more accurate.
+
+After this patch ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2 and
+struct asm_multi_channel_pcm_enc_cfg_v2 have no users left in q6asm.c.
+
+Unrelated to this series, but found while testing: since commit
+55207a5b6959 ("soundwire: qcom: add multi-master support") every boot
+on this board hits the WARN_ON_ONCE() in qcom_swrm_port_target(), on the
+first prepare of the codec DMA path. qcom_swrm_compute_params() leaves
+port_params zeroed for ports whose qcom,ports-word-length is 0xff
+(agatti.dtsi has several), and qcom_swrm_port_params() then writes
+0xffffffff to DPn_BLOCK_CTRL_1(offset, 0). The write itself is old, the
+WARN only made it visible. I've sent a small fix that skips those
+ports: "soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word
+length".
+
+https://lore.kernel.org/r/20261201104714.142340-1-r.mereu.kernel@arduino.cc
+
+Thanks,
+Riccardo
 
 -- 
 
