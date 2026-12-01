@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153131;
-	b=mhtSO1Qk54R25jw6CgFYkVySrF1+rCjjAB9O67wIDvorCf89Teb0hlkucB6rMPUzAhCa
-	 k4bIFlya2jCy9Nuwxgu5Y5YWm94vbc5Tx+HnV3WYx2p6SH3DL254ZANWyQGQQOy7Orwr5
-	 A+K6aXu+2OPqFBoZmF6uwy4SEJvCh17E2QotcLbrIbtwxL4NOXyNV1eCcQAmRO2pJN2U2
-	 hfOOdJn17l49aBlBHciX0J4dwl9nJSafRxS8WMbsfPkNnoJo/N+HrOyMRxX1SxnBtMA6q
-	 JdyDCvrHvoDMhNygglP+P40VehvzjzdW1gcp0rkZO+6A9QDsfMpWRXbn8C8EryORRqw==
+	t=1796153134;
+	b=nz6A0PHL8jshV13AoOqkqezRTTdqrzsiWfx4Xn95PxzaQhjoV0+dYUgl8drx61c1zdrY
+	 6uA1NiXjt53Yv3ke0O+2A44MzCY4wg008nzGb/VgBUwizRm0+iQYYut1DIpMb2WZ2K7Vj
+	 LtmBDa2WZmvAS4rsg59vBNx+Vk6BcRqib4TFMcsQ3mkSuBTb66uP5dmmJL4Gu0MqoE4t1
+	 /8oVcKqfZDPaMowDxlNlpim2Jpkq7KUOYms1ff8EfUZP1zRGBVsXjbkgO8+WqglAbOk4p
+	 Ydlv5+J0gJ7EQmJflYeRfobNC2S0NtKD5lqV48ExpBjq2z9QDwCvu6PX9ecBeXuciUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153131;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=P8uhhMNw15+5w1hkvaN4pukJQ5Uy9e/gZb3ELJB5/1I=;
-	b=5Uuh0TTfbyEvHuhQ4Yt/C9A2akvve2y2bVeMZqf3sh1o0MOAEDe1h+TXuypYMhYL5x27
-	 0xS5SVBsPcinm6jhRcyESei4edyGXsc7z49le+Yat/K7ZacJbajpQhyvmutMyP3UDH84M
-	 BOBvBnI21TPATnBtVfp/xkssBC7rY5aSnFtdq6eOLdhR4sMa/dE9AEf62xBKdwNulg+Wr
-	 YuV6nrN9EY+0F168fCDvrJDIdRNARH9fDyEcbkvr9bcyy9MZ2Ui0Bh9/ligqdw1sJnQ82
-	 YS0p5wiqLtzGhnGVaqJ71kptnsW/pKx4Y4uLVF9F6XKf64TdVoZqO2wHX6vnUoQxLBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153134;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=d8qAMd55srjBBwvGxZBCDmUMk95V580LIVEK/LKLtDY=;
+	b=js5FKgSB/QmLBkcJfVYtVQLaAp691NrpnSdTR3gv/a4pfBAVenQnpuifzNupPIROXtZm
+	 2ManuDuS+WPu/8I3SxeS/Jj4QcFqPw9SPMqqMQUJWBZb/vBrg/WDw0pTuZ6xE9oRsUfTg
+	 8ZMaavFArhSMZvJwgWEcX1r8X3ndwF3UqXPusUTTAS4AbCM9YDBTJ9GiU1cTQFuKlf6vy
+	 b4H6+boUSgt9iK7Afy/vPYUmBogVOgMIzz99QjP+IJWwhD5kKXt0jKr+JXdu9ym85Ijyi
+	 UOt757BuCgDIoFgXcoYnP1ze9UYL1XecqDmaR//6rd8SXdTWXtNKunAtcqjOMCi7QMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IaCWKD/I";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCuCBILM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F47606A31A
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A156A606A31A
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 19:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaCWKD/I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCuCBILM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153130;
-	b=BRwdKc97OGkuZtfXEpya1I0f075DnsWNhstHUoz/V8EacwSDCwk8c1vnk/1Khwhp6pY0
-	 PBnJlhXUUtdin9J12enh4YfpKVkhcFf/c/8zZxkYXhyRGcGfz65M/JStfa/PBfrK7Ea2k
-	 tJS8hGDOlj7EwLdCudRLf+5qazTPgy688izLYf+vGbdfzh/PdOyivoG6e8bqmlp4L2L2J
-	 +6LET/1Y6M3P3MAfjFwDonM8/7QQWaa2j1pd9UkjPBRzdsiml8+1l2V40ShEabtL+kspc
-	 u2N47BcVxNt7IEFQnoSGkvorV/Zc+VlSHwIuiCHfntc/d9XFq3g90APq71zsEEkD8Qw==
+	t=1796153134;
+	b=r3R4NZMkPDBj3oDdw8XCLGB4pNszDe1ThPyN8YTN+I9R2o62pwOx+V1EGtpc9B9dOt0L
+	 iWG84wf0YA/OMlYJbA8g89whHVnxMDn1xOlcwM0+TB+7Es+Z4Q+4VAlALXE83wOq6N6Ij
+	 0m2pIlBhHFtgvAf5aVyU8HKmkWXsm35MdgR++YOTbuTLa0/Y0GaLyFsN8dg0N/c8uZw5h
+	 Hafqe83rPcLFmERyTAqNnChRb4PlCBJ5/QxujClFckOA0bVEVr/Ipc7xrtlxzFsiKTumq
+	 aJz931K9sqn+bPGyU4V+vrOElgQG6ohKLn36UU0eAKAZqg5ifQA1ybsMQ1850rSMX+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153130;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=P8uhhMNw15+5w1hkvaN4pukJQ5Uy9e/gZb3ELJB5/1I=;
-	b=IyNLLFc92lR+rl5yCdO4gf5PQy/lZWKRN/4KOmwUTf5qA/GTz525ecje+g3dIYsyaweK
-	 CWli7gjYWzC9nGpeXTdm+go1fjLQtrtkR+BW3eQaTNAfqpcsLm5wbaScaWrReCE73hv2m
-	 HP2a9DabSpXYdY01xbgBlC2r+3RBrJqrORm9x9q1Jgg2Uledwm+Q8MvPBZ+moiBaFSqL0
-	 RoVnMK0v4iNnvJ2UAU2mP+oJQOQlBMymwclGoPJLB+zrQ6lp7EQJybFNrtLL0YemMb77J
-	 MImh4K6n9R9MsrhZ3OyAo9f99nRIpjNi4H7kmKytk2ty0oWHFiNjwQmmpr7Sr/QPusg==
+	c=relaxed/relaxed; t=1796153134;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=d8qAMd55srjBBwvGxZBCDmUMk95V580LIVEK/LKLtDY=;
+	b=Jkgp7Yd+gef2a2WT56KdWQ6P5q+EbQxrjhAFQdBUlIM/o3NV55ybQJ26ID0fuKyPeNAt
+	 amnOwKwDLN6HXg+Zt8LWCqRGAtRY6aKccCwcAQIPyIQsIPuEP98SBZHi1DW/ApCU1imcf
+	 lZJswmByecVc5BB8SQOTAdmFok7Sly5AuaNL2VDnVEqFMUxZxKlGEZjwpL6kVXX8zxVRA
+	 +X6ix9z81RaiyANuV1f/E7gtkAdciVjpdPkwHLv2dsbwgMLS+J1iYVkS6eRNxahj6Vasc
+	 DLbjulefjUOL0uylbWWF5P0DwonoeqGrWfWaHpDNbREQUvFCmCsG4MZOeEjObjMM6+Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B4EED1F0089A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F2301F00897;
 	Tue,  1 Dec 2026 19:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153130;
-	bh=P8uhhMNw15+5w1hkvaN4pukJQ5Uy9e/gZb3ELJB5/1I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IaCWKD/IoYDVVAtUun6/JW9VG3m0JChLIP9bo2RLnVlzSFO5Zn1jOZF9sToA4dywd
-	 WPgzemagVXspoqfgFWPRlOFZ8o5Ws9SSGpKDQxpoyZdlLXW87B8ro/Uw32ZyGLLW0G
-	 8izl41SmrIEZjJwiM1VYE4D5vaaLzr8lHc2ZWw2dISZn9DorpGG9kf3tqJc7q6wICT
-	 tERFfhAW2r4kgsd/sF5O6boul26MdEf/8Yw3SoqjfFRSoDzRmR2+VG5I+G94/FvW40
-	 +ogy6TM3jeR0fQydkVrfP6H5yzTtkjxs8MNyLUT8ecoUaiy84IoCszMsVsgOup4VdV
-	 qrKnRZi4QCDeg==
+	s=k20260515; t=1796153134;
+	bh=d8qAMd55srjBBwvGxZBCDmUMk95V580LIVEK/LKLtDY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZCuCBILMSMPNU9g1HYmctunV8EQ0R8C73IQ+5nacZNHQYe/aiz4n1lrn9T3zgLdux
+	 zS9duGZLF5OQazS+bDzgcPNnAr6udcO84Tf56DJbiXGsatD5bVl/zssGngJ8JMEX3C
+	 QD8mXFXL9/yeuTkYYfBYUjvlJ6aulSpEpNFri0/KezbI1/Nv2kfGoPi4yyTB7dhXNg
+	 EX5f5Xw3Go889Fl8Va9HCZzZQ9/cT9d5LtVajq1CfZqBvV+hGIatrEJW1f5SjY9loN
+	 K+sXrdmfMIHl1WjU1pCbqqwMdS1kH0uCdKP+rMYG4KXVDDPNYb7/PsWQTkQ6hp9XsH
+	 a0jMe5/wSWLjA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 471964F008;
+	by lkml.kernel.org (Postfix) with ESMTP id 1F9334EFE2;
 	Tue,  1 Dec 2026 19:25:26 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:25:22 +0400
-Subject: [PATCH v3 1/2] ASoC: wm8994: free only the mic detect IRQ that was
- requested
+Subject: [PATCH v3 0/2] ASoC: wm8994: fix the mic detect IRQ handling
+Date: Tue, 01 Dec 2026 23:25:21 +0400
+Message-Id: <20261201-s2p-v07-v3-0-c6f80695b6dc@mbzuai.ac.ae>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,149 +84,72 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-v07-v3-1-c6f80695b6dc@mbzuai.ac.ae>
-References: <20261201-s2p-v07-v3-0-c6f80695b6dc@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-v07-v3-0-c6f80695b6dc@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNyw6CMBBFf4V0bUlnGl6u/A/joo9BaiISCo1K+
+ HdbXJDo8iT3nLswT6Mjz47ZwkYKzrtHH0EeMmY61V+JOxuZocASABvuceBBVLyqCyiKVqMsLIv
+ rYaTWPbfS+fJlP+sbmSnpadE5Pz3G13YVIO3+qwE4cLKyMaBtXVo63fV7Vi5XJlfEUjjgrqKAX
+ cWo1sKClCWqEvSPuq7rBwmKMoPuAAAA
+X-Change-ID: 20261129-s2p-v07-785155fb235d
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 Cc: Charles Keepax <ckeepax@opensource.cirrus.com>, 
  patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153125; l=3829;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153125; l=1935;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=3qV2Y7G23+CBLc++dFmxWMj/c2Aq8uODKyRj4QSmSzw=;
- b=On6DL6qMLEH41njMSs56a8AYf67GrUcMXDsRDKAOvIy+7rVTUt5UaXJM3roqhlFIqmCYyDfsr
- hIiZ5xDD4aFDSYhPwjTIvJcLXM+ZHSjg9+3IWWD9kXBD7mnuCr5t3Ox
+ bh=lcLMTOTNePD2xKsUpIMpoum6w3EDPhx3fyu734lGAS4=;
+ b=ytVbqlbT2Eounes2r5vrxnBauSyRI1XQUbmvNQvPvqeqDUUPmiuZCBmZqxkppS5YCpg1pKkZ5
+ BQlNQZt++DjAHAroF8FqLFqBA420QwAyR+4tvSZtuxu9t32SwCU5pT7
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Patch 1 frees only the mic detect interrupt that probe really requested,
+and falls back to the internal MIC1_DET interrupt when the platform one
+cannot be requested. Patch 2 frees the Mic 2 short interrupt on
+component remove, which has been left behind since 9b7c525dfaa9.
 
-wm8994_component_probe() requests either the platform mic detect
-interrupt or the internal MIC1_DET one. When the platform request
-fails, it only warns and keeps micdet_irq set, so the probe error path
-and remove() call free_irq() on an interrupt this driver never got.
-remove() on WM8994 also frees the internal MIC1_DET interrupt when the
-platform one is in use, and on WM8958 and WM1811 it never frees the
-internal one.
+I found the first issue with spec2patch. I model-checked the probe and
+remove paths of the driver with CBMC against formal specifications of
+the kernel APIs it calls. The specifications are checked against the
+kernel source, and some of them are proved in Rocq against a
+transcription of the kernel code. I noticed the second one while
+reworking the first. With the help of an AI coding assistant (Claude);
+I reviewed the analysis and the fixes. Compile-tested only, not tested
+on hardware.
 
-When the platform request fails, clear micdet_irq and fall back to the
-internal interrupt. On the probe error path and in remove(), free the
-platform interrupt if micdet_irq is set and the internal one otherwise.
-
-Fixes: 9b7c525dfaa9 ("ASoC: Support WM8958 direct microphone detection IRQ")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/wm8994.c | 41 +++++++++++++++++++++++++++++------------
- 1 file changed, 29 insertions(+), 12 deletions(-)
+Changes in v3:
+- Rebase on broonie/sound for-next; v2 did not apply after
+  905d79dffa3e ("ASoC: wm8994: drain delayed works on remove and
+  probe error").
+- Add patch 2, which frees the Mic 2 short IRQ on component remove.
+- Link to v2: https://patch.msgid.link/20261201-s2p-v07-v2-1-80d13362a61b@mbzuai.ac.ae
 
-diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
-index fcaeff208eb7..20b78dc56fca 100644
---- a/sound/soc/codecs/wm8994.c
-+++ b/sound/soc/codecs/wm8994.c
-@@ -4288,23 +4288,31 @@ static int wm8994_component_probe(struct snd_soc_component *component)
- 
- 	switch (control->type) {
- 	case WM8994:
--		if (wm8994->micdet_irq)
-+		if (wm8994->micdet_irq) {
- 			ret = request_threaded_irq(wm8994->micdet_irq, NULL,
- 						   wm8994_mic_irq,
- 						   IRQF_TRIGGER_RISING |
- 						   IRQF_ONESHOT,
- 						   "Mic1 detect",
- 						   wm8994);
--		 else
-+			if (ret != 0) {
-+				dev_warn(component->dev,
-+					 "Failed to request Mic1 detect IRQ: %d\n",
-+					 ret);
-+				wm8994->micdet_irq = 0;
-+			}
-+		}
-+
-+		if (!wm8994->micdet_irq) {
- 			ret = wm8994_request_irq(wm8994->wm8994,
- 					WM8994_IRQ_MIC1_DET,
- 					wm8994_mic_irq, "Mic 1 detect",
- 					wm8994);
--
--		if (ret != 0)
--			dev_warn(component->dev,
--				 "Failed to request Mic1 detect IRQ: %d\n",
--				 ret);
-+			if (ret != 0)
-+				dev_warn(component->dev,
-+					 "Failed to request Mic1 detect IRQ: %d\n",
-+					 ret);
-+		}
- 
- 
- 		ret = wm8994_request_irq(wm8994->wm8994,
-@@ -4344,15 +4352,18 @@ static int wm8994_component_probe(struct snd_soc_component *component)
- 						   IRQF_ONESHOT,
- 						   "Mic detect",
- 						   wm8994);
--			if (ret != 0)
-+			if (ret != 0) {
- 				dev_warn(component->dev,
- 					 "Failed to request Mic detect IRQ: %d\n",
- 					 ret);
--		} else {
-+				wm8994->micdet_irq = 0;
-+			}
-+		}
-+
-+		if (!wm8994->micdet_irq)
- 			wm8994_request_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
- 					   wm8958_mic_irq, "Mic detect",
- 					   wm8994);
--		}
- 	}
- 
- 	switch (control->type) {
-@@ -4595,6 +4606,8 @@ err_irq:
- 	wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_SHRT, wm8994);
- 	if (wm8994->micdet_irq)
- 		free_irq(wm8994->micdet_irq, wm8994);
-+	else
-+		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET, wm8994);
- 	for (i = 0; i < ARRAY_SIZE(wm8994->fll_locked); i++)
- 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_FLL1_LOCK + i,
- 				&wm8994->fll_locked[i]);
-@@ -4638,18 +4651,22 @@ static void wm8994_component_remove(struct snd_soc_component *component)
- 	case WM8994:
- 		if (wm8994->micdet_irq)
- 			free_irq(wm8994->micdet_irq, wm8994);
-+		else
-+			wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
-+					wm8994);
- 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC2_DET,
- 				wm8994);
- 		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_SHRT,
- 				wm8994);
--		wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
--				wm8994);
- 		break;
- 
- 	case WM1811:
- 	case WM8958:
- 		if (wm8994->micdet_irq)
- 			free_irq(wm8994->micdet_irq, wm8994);
-+		else
-+			wm8994_free_irq(wm8994->wm8994, WM8994_IRQ_MIC1_DET,
-+					wm8994);
- 		break;
- 	}
- 	if (control->type == WM8994 || control->type == WM1811)
+Changes in v2:
+- Fall back to the internal MIC1_DET interrupt when the platform one
+  cannot be requested, and free the internal one in remove() and on
+  the probe error path only when it was requested (Mark).
+- Drop the Reviewed-by from Charles, the patch changed.
+- Link to v1: https://patch.msgid.link/20261129-s2p-v07-v1-1-ed39c1bd86de@mbzuai.ac.ae
 
--- 
-Git-157)
+---
+Arina Kharlamova (2):
+      ASoC: wm8994: free only the mic detect IRQ that was requested
+      ASoC: wm8994: free the Mic 2 short IRQ on component remove
+
+ sound/soc/codecs/wm8994.c | 43 +++++++++++++++++++++++++++++++------------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
+---
+base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
+change-id: 20261129-s2p-v07-785155fb235d
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
 
