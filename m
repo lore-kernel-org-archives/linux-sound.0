@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160139;
-	b=Y6OVAdGh7ZOjYIsf3w6EFXAXAHn1uPXFfA/DZaN42nHpsxFUdCL3gukUBeExP2XFl30w
-	 eiHA7V9xRCTKwXex9JX9gy4sWxT9MFaxbKbWH7G/lnxc3qJeaiyQHbVab6qPUqOCj/3pB
-	 TP6cPuiHmWJf47K6D8tfzY+eVG0YiCWo1G3xZhpaYnZA5YTR+67KPYq5MtnxuiKaw5lB4
-	 V5aGCK43mG7mCK9QQTVyu0tdNgqvKrWUjfn50tNZTIwCe0kW7sE7SzCQG+aLdckXdd80d
-	 cZPVoEmdE1uJzYeduRDXZAdwjKdtCpxK1BsCFyO/VhyZPxGApLKdpMJRC81X0dT69pA==
+	t=1796160993;
+	b=kHOYl8ydYb4rzmUMRPgQSMiIKGMjqTIwq7lbKjTZ04fVl0Eb1YdLnpeTESr0U5+sdoV5
+	 4Bsx697DeU8CWPel2JQC6SrJAASsI9xYotM/EW2xLBqKrLqR74nxyNbbuoF9ssPOiaQPe
+	 4pognwL0AdDCEE0hJoC/ryJxZADo4k9X5Owt3iV1m84y7Cc4UJfZ+wltIXvVb2RZBFBPi
+	 bYlwWSdzPzpLG8HwUCxXiJ/lLK7xZxFEtn+0Ejcc+k5/FCPGT06qp6yDrXa9JeMWKbTGx
+	 2C7eReoeR3r/zxvLXfG1DiNPxdyADj401uv4ui5Xy0U4r/V8cxnCqlqHCQonlyGuNAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160139;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:
-	 X-Hostingpalvelu-MailScanner-Information:
-	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
-	 X-Hostingpalvelu-MailScanner-SpamCheck:
-	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
-	 X-AntiAbuse;
-	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=;
-	b=qhwqU/CYYEN1w7punVgSdB4+PnaTREpXg64RVzG6e3JDzrpS3gdc53Z8IlhKjpZ4iq1D
-	 ixV8nw9m49nEMIlubvFn6d1VcilYXM9nadC5XQo+1lNdD+m5JhOXt3jDv2pU+kaz8228z
-	 AKE2G/zFV3K6eYZmOsl6CuIbRox8rsg8HNV8WZHl3YbXnAQ9lkbMZm8S8GaytPrec5q17
-	 tjE0rUJJYDhgCPvOHhmFfAVAxGJDYMn3P/kBLVHcT8zbikyNw7LoaDANyUnoD2qEJGX16
-	 gkqUYL8lno+q72O7M2ng6P7+PLMp2LUksdvpR4F84Iq/ztNoonrS7HD4xL86DDKLIpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
+	b=xakw2EoDUtJhOuJXilFTebWhm0NK08NXliFeCIJSrHSsgWIc7LDweMWMBt4f5fe19mnH
+	 TvoKWbW+n+mS9QJ9ViPRhIn8z9cKRz8kT72G3mdLVNx6jzi4UAM3xa7wcHUq+AkTSbZxu
+	 4Tr7AxgVoMme084FN5kxCT77bvC01wsvQvDKj8idjZjwxeBmnHEaKhOaO3gca9xIc/6Kz
+	 JOXGjyizgjss7mXhhYUYd9KER3b2q4X0EF51lgQajb/N1FuWF0V0o2UiPiobNjIK3vz0/
+	 DTFNreyaOUGN4oFU3eKgv+au0YBYpQ8PIFgzFfWXr4PqH32+V86QpsNRb+sxepHqsgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bitmer.com;
-	spf=pass smtp.mailfrom=bitmer.com;
-	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p;
-	arc=none smtp.remote-ip=31.217.193.162
-Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mknqkPpO;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45369606A33F
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 21:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45369606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F20606A322
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 21:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F20606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=; b=TDe1xI9pJhq0BbeeBCSWWNx7iV
-	7gCO2lJmo9JO3bf8aPeddh/DqGsx9mI4RJQw2y8QIVOWLPFh2w8b/Bglc5r2FTxiJ+F+p8RY7p40G
-	In9HE8aOmnAWXBtpBfXLaDxPR79pIseZSIuUtOWY2UxOa/4Fa9MbJCHITvaOv09pg06n1w/GQuo7r
-	JD8HNOTWDq/XnI1YDNWuqhl7jBvUGlswAWwEsm99LFV9Iizz2N+7X8CDuWVLJ79AH0oITRyqKg84N
-	CnGFNCja8aGn0NZeFcCxM/YNivZHd2VPeqB+6CfDbRlxigHv3KqryNn5m3BSQVrYM83/Jx8MOQJD0
-	zd8sR5kg==;
-Received: from 91-153-158-177.elisa-laajakaista.fi ([91.153.158.177]:39754 helo=[192.168.0.14])
-	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.97.1)
-	(envelope-from <jarkko.nikula@bitmer.com>)
-	id 1xYVIX-0000000DJ0s-0Nvo;
-	Tue, 01 Dec 2026 22:22:01 +0100
-Message-ID: <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
-Date: Tue, 1 Dec 2026 23:22:00 +0200
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mknqkPpO
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e47347279so7544387f8f.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 13:36:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796160992; x=1796765792; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
+        b=mknqkPpOLKvzlUPTuB0I3e8rgd8jzuf692jrGMmL3h/if4IUn9YpE8EYgBHTptHMB4
+         S4bJ6PNEjiQSQRrNtivdSFTxM9zWUnVBeQX2xgm4i4gAgmoKQb2+6BKqZ3c/jytCbfVl
+         jyPuSl/aer5dZLJwbyRVNjW+meJaeQgM1fVme9BtK8p47xf4QL84BDLpHVuJlPM7VTCc
+         s9ErTmv+POdn0Z8iCe8RkBopdFxBw10IlesDv3foJ49WGRI0TCgMjQEOgmf3r4zCZ7hp
+         B0BnzUetLTxkntY8kRnS0rjqLanfwGUoEjgI9AVmkn3doRd3gq0VmZEK+fhEfrgMsGzn
+         hEHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160992; x=1796765792;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
+        b=dFPfyNDG993hTLCPUEgxKXALthJQIlY/MoTEvw0xranTcuBfizOAYjcsE6S44wWGXD
+         Er1GWsqHqqAs5i686cyJOgEL/DSDmqKg/69gneHk1/OEO19KZL6J47vZM7OIynBDVTjM
+         Rnpr+nyzR5r9YuIB0OntJECFLhf5cBpp5KrC/IMKcoCDXC+pM/9gIM/gl004n27z+S3F
+         VpFK6cyXkFBsMFBC/MmSOOV3o9Sh67SAEPc/8MeagTAbZdKGQwkr7aZDPl5PKrQArUfA
+         TJDo/0KCX4nJNvUKmJSt95ZfsBX91N9Dkfo+nL8PlUVmv0uT/V0tvfynCIDoazE0dDpH
+         46DQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwsXQue/xm8CyxxZ9m4FzI9Dy/DOPfFdxK3wvQfLogDJvBFQ8uRrpricRLn+PLRBMaqlOwUNM3+74euQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PPw44mEAv6LqQWu1SuVh1RF2pLnrwEaVifP7JBQelaisfZV4s
+	78Wk3g+dAInmz5NQIluD0pL8Li/05dvprnSJbKH907bDjIZo6J8XMAK1
+X-Gm-Gg: AZFdTZfhdAMq8a1G8BiiNngQajj+NcbYwCptVnY/SH50Al3vyyj0i2NToW6TP9Ho73r
+	wA1kWaS4/TrOfwc//+k2KVTHEYC7Y5N4BhELLV46daIMf0w2EH7S689ZvzevkZNat82hUcit7S/
+	nbnCBLud9c0e62OgqWWzMEQhlR0f9DUU8AtxU+UnqdI5xW0U5gmnJnaV8KBrmKNlD0g6/gxPQ7m
+	JxLAbSL+zE/6ZcBWFaJnbiqPeMu2blIMrLAzKi21uTQGql5xnhUTJ3RqU8fl6/EdCep/IxeYf7o
+	yJAeEEsTtrkJz700R5m8zUT0D8FP+VwLj6/Jqhf/HldWIzBVEgzx+B7Le9YZ9HX3x0Uyebzyo0y
+	KVLcjaXLXxUq7mc/0I9BzxywEShEV/gynK7VX4SVpx/4NGLrblJzcbu3ch5EHI+Ywvdr09YbyGO
+	4F6PF3aYbNu3fS0s1sAdRVryFKoZym/0aOzNhYCbMhDuD0mtHavvAg0s78B4a8UP/dOUeap9Mk4
+	erkRo6d02rWJ+VQ58ooN8do3biu+NDknhbLtRLDEwxj53BYckcy4RO23eKmg6Y+2DDItbzPV7Ir
+	KVb9t8PUA2C0fH6dHw17qG76ueEqjcL5mwZOZ1UWngJPnG2IKRF7r/HFmYb+QNXmqHOQnths92W
+	USXBsG7HKoTKF7ner8yU=
+X-Received: by 2002:a05:6000:2085:b0:49c:192f:cf20 with SMTP id ffacd0b85a97d-4abacfea524mr74549707f8f.6.1796160991751;
+        Tue, 01 Dec 2026 13:36:31 -0800 (PST)
+Received: from ?IPV6:2a02:2f00:10d:8e00:f464:a44a:1989:c4a1? ([2a02:2f00:10d:8e00:f464:a44a:1989:c4a1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d55sm72398481f8f.5.2026.12.01.13.36.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 13:36:31 -0800 (PST)
+Message-ID: <148781f6-ebff-42a8-9f3c-61e08fb0f609@gmail.com>
+Date: Tue, 1 Dec 2026 23:36:28 +0200
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,138 +94,37 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Joseph Telaak <joseph@telaak.dev>, Sen Wang <sen@ti.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
- <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
+Subject: Re: [PATCH 1/3] ASoC: wm8962: implement GPIO .get callback
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
+ cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261127170039.663-1-laurentiumihalcea111@gmail.com>
+ <20261127170039.663-2-laurentiumihalcea111@gmail.com>
+ <aw1bjp6Dx90N8Zk7@opensource.cirrus.com>
 Content-Language: en-US
-From: Jarkko Nikula <jarkko.nikula@bitmer.com>
-In-Reply-To: <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+In-Reply-To: <aw1bjp6Dx90N8Zk7@opensource.cirrus.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
-X-Hostingpalvelu-MailScanner-ID: 1xYVIX-0000000DJ0s-0Nvo
-X-Hostingpalvelu-MailScanner: Found to be clean
-X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.711,
-	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
-	KAM_DMARC_STATUS 0.01, KAM_MANYTO 0.20, TVD_RCVD_IP 0.00)
-X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
-X-Spam-Flag: NO
-X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-Hi
+Hey Charles,
 
-On 12/1/26 2:01 AM, Joseph Telaak wrote:
-> As bit clock and frame provider, McBSP sizes the frame from the SRG
-> input, the set_clkdiv() divider and the rate. Only a machine driver can
-> call set_clkdiv(), so with simple-audio-card or audio-graph-card the
-> divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
-> OMAP3, a 2000-bit frame at 48 kHz.
->
-> Implement set_tdm_slot() so these cards can ask for a frame of slots x
-> slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
-> hw_params() then picks the divider for the rate. McBSP sends a frame's
-> words back to back, so a sample must fill its slot and the channels fill
-> the active slots, which must be the low ones. Both directions share the
-> frame, so non-empty TX and RX masks need the same number of slots, and
-> I2S or left-justified need two slots. Slots McBSP can't do are refused
-> when they are set, and a slot count I2S can't use at open. As clock
-> consumer, the slots are checked but have no effect.
->
-> startup() pins the channels and sample width to the slots. If the sysclk
-> was set outside a stream, as simple-audio-card does at init, it also
-> limits the rates to those the sysclk divides to within 0.1%, the IEC
-> 60958 level II clock tolerance. hw_params() checks the stream against
-> the slots and the sysclk, including one a card sets in hw_params(). With
-> the SRG on CLKS, the fclk mux on OMAP2 and later, the sysclk must be
-> that clock's rate: McBSP has no MCLK output, so simple-card's mclk-fs,
-> which passes rate x fs, is refused instead of giving a wrong bit clock.
-> This is checked in hw_params(), not in set_dai_sysclk():
-> simple-audio-card sets the sysclk before the format and the slots.
->
-> Both directions share the sample rate generator: once a stream is
-> configured, until its hw_free(), the other direction must use the same
-> rate and the sysclk can't change, not even for that stream's next
-> hw_params(). Otherwise a stream on its own reprograms McBSP on each
-> hw_params(). The slots can't change while McBSP is configured. This
-> applies only when McBSP provides both clocks from the SRG, which is why
-> the core's symmetric_rate isn't used: as clock consumer, the directions
-> can run at different rates. Without slots nothing changes.
->
-> Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
-> ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
-> left-only and a right-only 44.1 kHz tone each play on their own side (96
-> MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
-> refused, and plughw converts them. With simple-audio-card,mclk-fs set to
-> 256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
->
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->   sound/soc/ti/omap-mcbsp-priv.h |  10 ++
->   sound/soc/ti/omap-mcbsp.c      | 348 ++++++++++++++++++++++++++++++++++++++++-
->   2 files changed, 354 insertions(+), 4 deletions(-)
->
-> diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
-> index 324c5d7d431d..621bb4d17879 100644
-> --- a/sound/soc/ti/omap-mcbsp-priv.h
-> +++ b/sound/soc/ti/omap-mcbsp-priv.h
-> @@ -275,6 +275,16 @@ struct omap_mcbsp {
->   	unsigned int latency[2];
->   	int clk_div;
->   	int wlen;
-> +	unsigned int slots;
-> +	unsigned int slot_width;
-> +	unsigned int tx_slots;
-> +	unsigned int rx_slots;
-> +	/* Rate the slots were configured for */
-> +	unsigned int slot_rate;
-> +	/* Directions configured with slots, BIT(stream) */
-> +	unsigned int slot_streams;
-> +	/* in_freq was set outside a stream */
-> +	bool sysclk_static;
->   
->   	struct pm_qos_request pm_qos_req;
->   };
-> diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
-> index 6e0c7d7359f4..3e74a367dd76 100644
-> --- a/sound/soc/ti/omap-mcbsp.c
-> +++ b/sound/soc/ti/omap-mcbsp.c
-...
-> +/*
-> + * The sysclk the SRG divides, or 0 if it isn't usable. From CLKS, the fclk
-> + * mux on OMAP2+, it must be that clock's rate: McBSP has no MCLK output, and
-> + * simple-card's mclk-fs passes rate x fs. Other SRG inputs are taken as set.
-> + */
-> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
-> +{
-> +	struct omap_mcbsp_reg_cfg *regs = &mcbsp->cfg_regs;
-> +	unsigned long fclk = clk_get_rate(mcbsp->fclk);
-> +
-> +	if (!mcbsp_omap1() && !(regs->srgr2 & CLKSM) &&
-> +	    !(regs->pcr0 & SCLKME) && fclk && mcbsp->in_freq != fclk)
-> +		return 0;
-> +
-> +	return mcbsp->in_freq;
-> +}
-I think more cleaner would be to store clk_id in 
-omap_mcbsp_dai_set_dai_sysclk() as omap1 is already validated there and 
-no need to check these register bits here.
+On 11/30/2026 1:18 PM, Charles Keepax wrote:
+> On Fri, Nov 27, 2026 at 07:00:37PM +0200, Laurentiu Mihalcea wrote:
+>> +	/*
+>> +	 * only GPIO5/GPIO6 can be used as inputs! Note the difference between the GPIO
+>> +	 * index and the register offset.
+>> +	 */
+>> +	if (offset != 4 && offset != 5) {
+>> +		dev_err(component->dev, "Only GPIO5/GPIO6 can be used as inputs!\n");
+>> +		return -EINVAL;
+>> +	}
+> I feel like it would be better to add a direction_input callback
+> and fail there for the other GPIOs. Better to not allow setting
+> the GPIO to an input than to error out whilst reading it.
 
-> +
-> +/*
-> + * Slots only apply when McBSP provides the bit clock and the frame, and
-> + * drives both bit clock pins from the SRG
-> + */
-> +static bool omap_mcbsp_slots_on(struct omap_mcbsp *mcbsp)
-> +{
-> +	return mcbsp->slot_width &&
-> +	       (mcbsp->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) ==
-> +	       SND_SOC_DAIFMT_BP_FP &&
-> +	       (mcbsp->cfg_regs.pcr0 & (CLKXM | CLKRM)) == (CLKXM | CLKRM);
-> +}
-Is CLKXM | CLKRM test needed? Those should be set when the mcbsp->fmt 
-has SND_SOC_DAIFMT_BP_FP?
+
+Yeah, I think this makes sense. To be addressed in V2. Thanks!
+
