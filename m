@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131756;
-	b=s4JtrwlsPXXGDF5t19lPcnviALav9ubZYVLjH+fSr+oZRrHmdLbh9oAh2vaKk8yLxL2U
-	 mgblK5IRIIzpPkiKVW/UoOcm0O6DAUhuAB/6BfyqLfyM4YXlWw6puyw37/IJUJT3jwfXF
-	 xyC40yQ5LYGnBrxLllefrtRmpD4SWgiaObYjOTjby1TbHmAeUTg/EgwYsYASUJv7x8cI4
-	 1rVZxWvQKLwqZ8K5xG13rrRxKfnBeKx18zTEIuETSSM3jQ42Bns97pfCti5qn6qmNBWdw
-	 y0GqOMJTSI9UJHK40yx6HcgjIS9Wqv4zSiTVgNKL4mu9V0pkbhSBLnq4HbYrrLwecww==
+	t=1796131804;
+	b=NKW8xbhufy+gjauqtoSjE4PYvw8NXAWNMhH6Zj4yiyN2uZ1VLRCU594xWuk/aqbTowVh
+	 Ummfp9yq+ZqeOOiC8cA1XxQDFUtMWfZIZCZWC63dnfXWPZDS/ivk3S6IgQF08GsNx2bfn
+	 gW4C20SS2w0tl3rKUWST8cFlWgMclRtryKc7yWUPgjyDk/qAFDeYKN24He6CAOkVll5lg
+	 eXukmplp5PNdPw5nZ5czfjRLB1UJLgl6jt9EUptXUxyFa9IW8eg+fYzvjQtXF3Fw2rwbY
+	 0DGAKE6w6GxehyseWA4Er4IiRRLjLvCeN/iAsEQzWmakdOjVZw+x13hysyPEkZnWqdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131804;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TCdFIdp6Gir4ROw56RqqoQoXoSt/5MiGShnmsNrT2Uo=;
-	b=En39atxcWrbhyzBX6vhmRmqZCLM3mrUq5/dW8viJZSJyF1ibh1uG518Z4VoHcFvtIIQQ
-	 ZRRyQ6dg890h/Z+FMGaOa2kcE7UNJCP53baEnYzGlWTYahFzBSXfF45TQLN9gdyRMwX7I
-	 IrzWwr+MFV70gL9htQbsVU/CnQ8KTHjyd9S6LUu/59s9xN/yz867cYwz9lk1YwzXYnXOa
-	 8q3MrESDtXi4LedG59t+lHRNkCepY66BUIgIHItOodTN8yo6Wr0NJH8DiGGtskeI6iZ/L
-	 +5wwZ7FpI3TkYANiPwM0uIPvW61CpB/6SEwyKMioTUf/CQtBXuPHuL7Y13nhHSYr9+g==
+	bh=5XUYd0b5uzEiQRsXR+LHCnoaKMm9C62ZOl6icqFmFwo=;
+	b=o0KpZWP297gw8raYagytg+o47hCeeeyUMabrtxWJBt+k0JOCPZKMmbKgRLP2KwNBuVcr
+	 EkYNWh1TDJoUhkx7+KkRJWHd1YKpXVSXia++VEidBuHzE/qm6k7uGGQqKvUO/ivDUHRZp
+	 CiqBBLNXVopU5WM8Hh8lZ5z5chkZjj9EaZnxfXUrTi0b0GxmGS+EKJKS1YN3q5M78+t/4
+	 xkDF8SkrwJB/UEkdbwexR2IA2pyLETMvxQO2zP3TB3Bxg5c3UBe1osYtYN8UjWBDZ7Bws
+	 +TUCiPnzL9apd1eddXOm+p/dfMbykmb5VXiVejyQkv1lVRFu/wlWYs/B9yyObl+0EGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihr0XCpm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnrz9NgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4DF606A329
-	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732A0606A327
+	for <linux-sound@vger.kernel.org>; Tue,  1 Dec 2026 13:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihr0XCpm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD9C1F000C1;
-	Tue,  1 Dec 2026 13:29:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnrz9NgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94881F00899;
+	Tue,  1 Dec 2026 13:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131756;
-	bh=TCdFIdp6Gir4ROw56RqqoQoXoSt/5MiGShnmsNrT2Uo=;
+	s=k20260515; t=1796131803;
+	bh=5XUYd0b5uzEiQRsXR+LHCnoaKMm9C62ZOl6icqFmFwo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ihr0XCpmgfgY4vvp37mNJ0X4T0QIiIfeaGeoqrtedl+tc+5l1J5bP/ar8Z6WtdDLd
-	 5HEWkF2fBE6LVgPPf1h4P97EL1nuzRnycNUJffJFEeTaiRgeVM+/knLIJs5ON4G1+X
-	 /V3LnJZu76vh2b7qh4izK+IgdJC+cu7G405RhiaDEZus7rBZH9aODHYJOx+Udrttfc
-	 qfj3kcL5WX8DpG/TiQIgb8W5fE6pWj88ABxjnVirB8qwk8vK2v0TJlFhS04eZ1d676
-	 xnBaMWt/NxAazC+90xZQ5wYOnrq6xkEU4gYHqLzTTNW/XpS3JqIDm+z+w9G3e4JgDk
-	 KiBKdepZH6idQ==
-Message-ID: <sashiko-outbox-243400@kernel.org>
+	b=dnrz9NgRmdRlk2SzKCmCL+2svy3UFyIFpqvfVaye8Fo9ldK2m30cOtH5P1UxgUJqz
+	 CPL2pE948iXP3X4HQrfW89XeTRp1kUn0amDcOLRKw3xrm7Bm77ib3S1a+tMbZcdrSA
+	 ufnCV0nxLzvmv6VdlvaEShmMBwlkmzoVr64td/1onkLV16T6RS6x/0IfjWCWMtyQeM
+	 LLzZmW0JBNK/1UOoYTMExgJmgQ/mNWQvtzJQowaogiGnnbs6Yqw1hmkfs9A3O0vn2N
+	 Prs9pSCaN5uLR9o5hotOR5DAmRzBPm5fkXe9aj5tUWi9AB4M2b+B13DyZKpUHhDhOS
+	 6YAP/ze/Z/ZbA==
+Message-ID: <sashiko-outbox-243401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: ALSA: hda/intel: serialize IRQ (de)registration  against card
- teardown (UAF)
+Subject: Re: ALSA: hda/hdmi: hold pcm_lock for the unlocked
+ hdmi_present_sense() callers (Data race)
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <659e49b7.500e.1a231bfe03b.Coremail.xuhx@hust.edu.cn>
+In-Reply-To: <4336415a.5017.1a231c1ccad.Coremail.xuhx@hust.edu.cn>
 References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
  <2026102727-data-sequel-ce41@gregkh>
- <659e49b7.500e.1a231bfe03b.Coremail.xuhx@hust.edu.cn>
+ <4336415a.5017.1a231c1ccad.Coremail.xuhx@hust.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:29:15 +0000
+Date: Tue, 01 Dec 2026 13:30:03 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,337 +64,257 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] ALSA: hda/intel: self-deadlock on chip->irq_mutex in
-  disable_msi_reset_irq()
-- [High] ALSA: hda/intel: missing Signed-off-by trailer in commit
-  message
-- [High] ALSA: hda/intel: unscoped guard(mutex) in azx_free() inverts
-  lock order
-- [Medium] ALSA: hda/intel: inaccurate locking and teardown claims in
+- [High] ALSA: hda/hdmi: deadlock acquiring pcm_lock in
+  snd_hda_hdmi_generic_resume()
+- [High] ALSA: hda/hdmi: missing Signed-off-by trailer in commit message
+- [Medium] ALSA: hda/hdmi: narrow pcm_lock scope in
+  snd_hda_hdmi_generic_build_controls()
+- [Low] ALSA: hda/hdmi: raw bug-report sections and duplicate text in
   commit message
 --
 
-commit 01684f20070bf15ff72cde8229db69092a0e8f9e
+commit 3fad97f4628b9f9df44103d1e3999fd12ad5e055
 Author: =E5=BE=90=E6=99=97=E7=BF=94 <xuhx@hust.edu.cn>
 
-> ALSA: hda/intel: serialize IRQ (de)registration against card teardown (UA=
-F)
+> ALSA: hda/hdmi: hold pcm_lock for the unlocked hdmi_present_sense() calle=
+rs (Data race)
 >=20
-> When an HDA codec verb times out, azx_rirb_get_response() walks a
-> fallback ladder and, with MSI enabled, calls disable_msi_reset_irq()
-> (sound/hda/controllers/intel.c:2088-2103): free_irq(bus->irq, chip),
-> pci_free_irq_vectors(), then azx_acquire_irq() ->
-> pci_alloc_irq_vectors() + request_irq(chip->pci->irq, azx_interrupt,
-> IRQF_SHARED, chip->card->irq_descr, chip) (intel.c:792-817).  This
-> compound sequence runs with no lock at all, from contexts that never
-> take the PCI device lock - the jackpoll delayed work
-> (sound/hda/common/codec.c:640-654) and the DRM audio component
-> notification path (sound/hda/codecs/hdmi/intelhdmi.c:157-174; the
-> callback only filters PM_EVENT_SUSPEND) - and per-codec regmaps only
-> serialize verbs within one codec, so on multi-codec systems two
-> contexts can enter disable_msi_reset_irq() on the same chip
-> simultaneously (each codec waits on its own regmap; the RIRB response
-> slots are per-address).  Meanwhile the teardown path
-> azx_remove() -> snd_card_free() -> ... -> azx_dev_free() -> azx_free()
-> executes free_irq(bus->irq, chip) (intel.c:1396-1397) equally
-> unlocked, reads bus->irq without resetting it to -1 afterwards, and
-> proceeds to release the chip memory (struct azx is embedded in the
-> card private area, freed by kfree(card)) while
-> snd_hdac_i915_exit() - which finally unregisters the DRM audio
-> component that feeds the notify path - only runs at the very end of
-> azx_free() (intel.c:1405-1406), i.e. after free_irq.
-
-[Severity: Medium]
-Are the concurrency and teardown descriptions in this commit message
-accurate?
-
-Every verb execution and RIRB response wait on a controller holds the
-bus-wide bus->core.cmd_mutex (in call_exec_verb(),
-snd_hdac_bus_exec_verb(), and probe_codec()) across the entire command,
-timeout wait, and azx_rirb_get_response() -> disable_msi_reset_irq()
-fallback ladder, so two codecs on the same bus cannot enter
-disable_msi_reset_irq() concurrently.
-
-In addition, struct azx is not embedded in the card private area freed by
-kfree(card): azx_probe() passes extra_size =3D 0 to snd_card_new(), and
-azx_create() allocates struct hda_intel with devm_kzalloc_obj(&pci->dev,
-*hda), which lives until devres release after pci_driver->remove returns.
-
-During snd_card_free(), snd_device_free_all() also frees all non-lowlevel
-devices (including SNDRV_DEV_CODEC) in its first pass before calling
-azx_dev_free() -> azx_free() for SNDRV_DEV_LOWLEVEL in the second pass.
-Freeing SNDRV_DEV_CODEC runs hda_codec_driver_remove(), which cancels
-codec->jackpoll_work and calls snd_hda_hdmi_generic_remove() (clearing the
-DRM audio component notifier and canceling per_pin->work) before
-azx_free() is entered.
-
-Finally, the commit message includes raw bug-report template sections
-(* Test environment / affected version, * Mechanism, * Trigger model,
-* Reproducer and results, * Fix (full patch below), * Patch) that
-duplicate the changelog description.
-
+> hdmi_present_sense() parses display ELD data into a single shared
+> scratch buffer, struct hdmi_spec::temp_eld (sound/hda/codecs/hdmi/
+> hdmi_local.h:143, one instance per codec), and update_eld() then
+> copies that buffer into the per-pin sink_eld and drives PCM-slot
+> attachment from it.  The parsing helpers (hdmi_present_sense_via_verbs()
+> and sync_eld_via_acomp()) only take the *per-pin* mutex around the
+> fill-and-consume window (hdmi.c:1269/1383) - the buffer itself is
+> per-spec, so two pins parsed concurrently on different CPUs overwrite
+> each other's data while each holds a *different* mutex.  The outer
+> spec->pcm_lock exists for exactly this serialization and IS taken by
+> the DRM hotplug notification path (snd_hda_hdmi_check_presence_and_report=
+(),
+> hdmi.c:592) and by the ELD repoll work (hdmi_repoll_eld(),
+> hdmi.c:1428) - but two callers do not take it:
 >=20
-> The interleavings:
+>   - snd_hda_hdmi_generic_build_controls() (hdmi.c:1960, reached from
+>     codec probe, i.e. from the HDA reconfig path) and
+>   - snd_hda_hdmi_generic_resume() (hdmi.c:2094, wired as
+>     patch_ops.resume and reached on every runtime/system resume).
 >=20
->   - double free_irq: azx_free() reads a stale bus->irq and frees the
->     same line the fallback path is also freeing (or the fallback
->     self-converges from two codecs at once);
->=20
->   - pci_free_irq_vectors() concurrent with pci_alloc_irq_vectors():
->     half-configured MSI/INTX domain, chip->pci->irq inconsistent
->     between the racing threads;
->=20
->   - request-after-free (worst case): the fallback's request_irq()
->     completes AFTER azx_free()'s free_irq and after kfree(card): the
->     handler azx_interrupt is then registered on a shared INTX line
->     with a dev_id pointing into freed memory - every interrupt from
->     any line sharer dereferences freed chip/bus/reg_lock state
->     (sound/hda/common/controller.c:1061-1110), and chip->card->irq_descr
->     (the request_irq name string, init.c:346-347) is read from freed
->     memory at registration time.
->=20
-> Each verb costs up to two 1000ms response timeouts before the
-> fallback is entered (snd_hdac_bus_get_response_rirb,
-> sound/hda/core/controller.c:322 "msecs_to_jiffies(1000)"; the response
-> path retries once in polling mode), so the in-flight window is about
-> two seconds wide - far wider than a concurrent unbind.  Note the verb
-> paths themselves have no shutdown gate (codec_exec_() and the bus
-> command path never check bus->shutdown), so a teardown cannot stop an
-> in-flight verb from entering the fallback.
->=20
-> Source-analysis based: verified environment boundary documented below.
-> The locking gap itself is plain from the code - free_irq /
-> pci_alloc_irq_vectors / request_irq are individually irq-subsystem
-> safe, but the compound "free -> free-vectors -> alloc-vectors ->
-> request" has no caller-level atomicity, and nothing serializes it
-> against object release.
+> Consequences when a hotplug notification or a repoll races the
+> unlocked probe/resume call (multi-pin HDMI/DP codecs are the norm on
+> Intel desktop parts): update_eld() on pin A reads pin B's ELD data
+> mid-overwrite (cross-pin ELD mismatch - the wrong monitor
+> capabilities/EDID are published through the ELD kcontrol and
+> snd_jack_report()), torn eld_size/eld_valid reads give the
+> sink_eld memcpy a mismatched length, and the unlocked
+> hdmi_attach_hda_pcm()/hdmi_pcm_setup_pin() inside update_eld() do an
+> unlocked hdmi_find_pcm_slot() bitmap scan plus bare writes of
+> per_pin->pcm_idx/per_pin->pcm/spec->pcm_bitmap (hdmi.c:1013-1035,
+> 1066-1107), which can double-bind the same PCM slot to two pins
+> against the pcm_lock-holding PCM open/close paths (hdmi.c:1656/1739).
 >=20
 > The detailed description:
 >=20
 > * Test environment / affected version (still present as of 7.4-rc5)
 >=20
->   Source-verified on Linux 7.3.0 and RE-CHECKED on Linux 7.4.0-rc5
->   (#1, 2026-12-01) - both vanilla mainline trees, unmodified sources,
->   KASAN enabled, QEMU/KVM x86_64 guest with -device intel-hda
->   + hda-duplex, snd_hda_intel builtin.  Re-check result: the fallback
->   ladder (azx_rirb_get_response), disable_msi_reset_irq(),
->   azx_acquire_irq() and the azx_free() IRQ section are all unchanged
->   in 7.4-rc5 (the rc5 diff to intel.c touches only probe-failure
->   handling, quirks and a devm allocation helper); 7.4-rc5 adds a new
->   snd_hdac_bus_reset_response_counter() call after response timeouts,
->   which unblocks later verbs to the same codec but does not touch the
->   IRQ (de)registration path.  The proposed patch applies cleanly to
->   7.4-rc5 (patch --dry-run passes).  The audited files
->   (sound/hda/controllers/intel.c, sound/hda/common/controller.c,
->   sound/hda/core/controller.c, sound/hda/common/codec.c) are
->   byte-identical between the tested tree and the report baseline;
->   line numbers below are from 7.3.
+>   Source-verified on Linux 7.3.0 and RE-CHECKED on Linux 7.4.0-rc5 -
+>   both vanilla mainline trees.  Re-check result: the 7.4-rc5 diff to
+>   sound/hda/codecs/hdmi/hdmi.c is 5 lines (a cvt_nids array bound fix
+>   and a typo) and does not touch spec->temp_eld, the unlocked call
+>   sites (now at hdmi.c:1961/2095) or the lock-domain mismatch - the
+>   race is unchanged in 7.4-rc5.  The proposed patch applies cleanly
+>   to 7.4-rc5 (patch --dry-run passes).  The audited files are
+>   byte-identical between the report baseline and the tested tree.
+>   This mail is source-analysis based (see the environment note at
+>   the end).
 >=20
 > * Mechanism
 >=20
->   - disable_msi_reset_irq() (intel.c:2088-2103) is only entered from
->     azx_rirb_get_response() when chip->msi is set; it then clears
->     chip->msi (L2097) and azx_acquire_irq() takes the INTX branch
->     (L797-802).  If pci_alloc_irq_vectors(PCI_IRQ_INTX) itself fails,
->     the function returns -EIO without any disconnect; only "INTX
->     allocation succeeded but request_irq() failed" (-EBUSY: line
->     exclusively claimed or IRQF_TRIGGER mismatch with an existing
->     action; -ENOMEM) reaches snd_card_disconnect(chip->card) at
->     L811 - which is the in-flight-disconnect trigger of the
->     companion card-lifecycle report.
+>   Lock domain vs data ownership mismatch:
 >=20
->   - The IRQ bookkeeping state (bus->irq, chip->msi,
->     card->sync_irq at intel.c L814-815/L2094-2095, init.c:540-541) is
->     plain unlocked integer state shared by the fallback context, the
->     PM resume path and the teardown.
+>     - temp_eld is per-spec (hdmi_local.h:143) but its fill-and-consume
+>       window is guarded only by per_pin->lock (hdmi.c:1269 for the
+>       verb path, 1383 for the audio-component path) - different pins
+>       hold different mutexes over the same buffer;
 >=20
->   - azx_free() (intel.c:1348-1409): chip->running =3D 0 (L1363) does
->     not stop the notify path (intel_pin_eld_notify() checks only the
->     codec power state, intelhdmi.c:169-170); free_irq runs at
->     L1396-1397 with no bus->irq =3D -1 bookkeeping and no
->     synchronization; snd_hdac_i915_exit() (acomp unregister) runs at
->     L1405-1406, after free_irq - so a hotplug notification arriving
->     during azx_free() can still send verbs, time out and enter the
->     fallback while the IRQ is already gone.
+>     - the pcm_lock-holding callers: snd_hda_hdmi_check_presence_and_repor=
+t()
+>       (hdmi.c:584-595, L592; entered from the DRM audio component
+>       pin_eld_notify callback and from unsolicited events) and
+>       hdmi_repoll_eld() (hdmi.c:1412-1430, L1428; 300ms retry work,
+>       scheduled from update_eld() at hdmi.c:1154-1157);
 >=20
->   - azx_dev_free() (intel.c:1422-1426) is the SNDRV_DEV_LOWLEVEL
->     dev_free: in snd_card_free()'s release phase it runs after the
->     codec devices were already freed by the same
->     snd_device_free_all() pass, so the fallback can also race kfree()
->     of the codec structures it is sending verbs to.
+>     - the unlocked callers: snd_hda_hdmi_generic_build_controls()
+>       (hdmi.c:1950-1961, L1960 - codec probe/reconfig) and
+>       snd_hda_hdmi_generic_resume() (hdmi.c:2083-2095, L2094 - wired
+>       as generichdmi_codec_ops.resume, hdmi.c:2328; runtime/system
+>       resume);
+>=20
+>     - the notify path cannot be excluded on the resume/probe side:
+>       intel_pin_eld_notify() only filters PM_EVENT_SUSPEND
+>       (intelhdmi.c:169-170), so a modeset/hotplug notification
+>       concurrent with a runtime resume or a reconfig reaches the
+>       same code.
+>=20
+>   Races:
+>=20
+>     1. cross-pin overwrite: thread A (notify, pcm_lock +
+>        per_pin1->lock) fills temp_eld for pin1 while thread B
+>        (resume, per_pin2->lock only) overwrites it for pin2; A's
+>        update_eld() then copies pin2's ELD into pin1's sink_eld
+>        (hdmi.c:1197-1213) and publishes it via the ELD control event
+>        (L1226-1230) and snd_jack_report() (L1232-1235);
+>=20
+>     2. torn fields: eld_size/eld_valid/eld_buffer are written
+>        non-atomically; a racing update_eld() can memcpy with a
+>        mismatched length (bounded by ELD_MAX_SIZE, so this is state
+>        corruption, not memory unsafety - the reason this is reported
+>        as a functional data race rather than a security issue);
+>=20
+>     3. PCM slot binding: hdmi_attach_hda_pcm() does an unlocked
+>        hdmi_find_pcm_slot() scan (hdmi.c:1001-1011) and bare
+>        set_bit/clear_bit on spec->pcm_bitmap plus bare writes of
+>        per_pin->pcm_idx/pcm (L1032-1034); two concurrent update_eld()
+>        calls can select the same slot for two pins, and the bare
+>        writes race the pcm_lock-holding open/close paths that base
+>        stream configuration on per_pin->pcm.
 >=20
 > * Trigger model
 >=20
->   1. a real verb timeout (PCIe surprise removal / bus fault /
->      firmware hang; hbus->no_response_fallback =3D=3D 0 is the default),
->      with chip->msi enabled (the norm on Intel controllers);
+>   HDMI/DP codec with at least two pins (standard on Intel desktop
+>   HDA), plus a display hotplug/modeset (DRM audio component notify)
+>   or an ELD repoll landing inside a probe (reconfig) or a
+>   runtime/system resume.  The repoll mechanism itself (300ms retries
+>   while the sink ELD is not ready, hdmi.c:1154-1157) widens the
+>   window.  Consequence: wrong ELD published to user space, wrong
+>   jack state, PCM misrouting (audio silent/routed to the wrong
+>   monitor); the pcm slot double-bind can wedge subsequent stream
+>   setup.
 >=20
->   2. plus either (a) a concurrent PCI unbind/hot-remove, or (b) a
->      second codec timing out at the same time (jackpoll_ms module
->      parameter arms the poll work; hotplug/modeset arms the DRM
->      notify path; GFHDMI/LOONGSON/ZHAOXIN controllers default to
->      polling mode and time out more readily, intel.c:1908-1935).
+> * Fix
 >=20
->   Under (a)/(b) the outcomes are the interleavings listed above:
->   double free_irq (irqaction UAF / "Trying to free already-free
->   IRQ"), torn vector-domain state, or azx_interrupt() registered with
->   a freed dev_id on a shared INTX line (interrupt storm / UAF on
->   every line trigger).  Requires root/admin-level operations or a
->   hardware fault to arm; consequence: kernel crash / DoS, with the
->   freed-handler registration as a corruption primitive.
->=20
-> * Reproducer and results on 7.3 (still present as of 7.4-rc5)
->=20
->   Dynamic verification attempted in the KASAN QEMU environment with
->   jackpoll_ms armed (500ms, then the 50ms parameter floor) and PCI
->   remove+rescan churn overlapping reconfig/PCM verb traffic: QEMU
->   performs orderly PCI removal - the ->remove callback completes
->   before any MMIO/CORB-RIRB resource disappears - so no verb ever
->   times out and disable_msi_reset_irq() is never entered (both runs
->   clean; one run wedged in the unrelated card-lifecycle hang of the
->   companion mail).  This mail is therefore source-analysis based: the
->   missing serialization is directly visible in the code quoted above,
->   and the environment boundary (orderly removal vs surprise removal)
->   is documented rather than papered over.  Logs retained.
->=20
-> * Fix (full patch below)
->=20
->   1. add chip->irq_mutex and hold it across the whole compound
->      sequence in disable_msi_reset_irq()/azx_acquire_irq() and around
->      azx_free()'s free_irq();
->=20
->   2. set hda->freed =3D 1 BEFORE the IRQ teardown in azx_free() (today
->      it is only set at the very end) and refuse new
->      azx_acquire_irq()/disable_msi_reset_irq() work when set -
->      closing the request-after-free face, since a fallback waiting on
->      the mutex bails out instead of registering a handler on freed
->      memory;
->=20
->   3. bookkeeping: azx_free() now sets bus->irq =3D -1 after
->      free_irq() (previously the stale line number survived and made
->      the double free possible).
+>   Take spec->pcm_lock around the two unlocked hdmi_present_sense()
+>   call sites (build_controls and generic_resume), matching the lock
+>   domain the notify/repoll callers already use.  Lock order is
+>   unchanged: pcm_lock is taken before per_pin->lock exactly as in
+>   snd_hda_hdmi_check_presence_and_report() and hdmi_repoll_eld().
+>   A per-pin scratch buffer would be the belt-and-braces alternative;
+>   the two-line lock fix is the minimal, order-safe change.
 >=20
 >   The patch is regenerated against 7.4-rc5 (patch --dry-run passes
 >   cleanly) and reviewed by inspection; it has not been runtime-
->   validated (see the environment boundary above).  Happy to test any
+>   validated (see the environment note).  Happy to test any
 >   counter-proposal.
 >=20
 > * Patch
 >=20
-> disable_msi_reset_irq() (verb-timeout fallback) tears down and re-arms
-> the controller IRQ with no locking, from jackpoll work / DRM audio
-> component contexts, and azx_free() frees the same IRQ without any
-> synchronization and without clearing bus->irq.  Interleavings range
-> from double free_irq() and torn PCI vector-domain state to
-> request_irq() completing after the chip memory was freed, leaving a
-> shared-line handler with a dev_id into freed memory.
+> hdmi_present_sense() parses the display ELD into the single shared
+> spec->temp_eld scratch buffer; the DRM notify and ELD repoll paths
+> hold spec->pcm_lock around it, but snd_hda_hdmi_generic_build_controls()
+> (probe/reconfig) and snd_hda_hdmi_generic_resume() call it with only
+> the per-pin lock.  Two pins parsed concurrently share one buffer
+> while holding different per-pin mutexes, so one pin's update_eld()
+> copies the other pin's ELD into its sink_eld (cross-pin mismatch,
+> torn size/valid reads) and the unlocked slot-attach path races the
+> pcm_lock-protected PCM open/close state.
 >=20
-> Serialize all IRQ (de)registration under chip->irq_mutex, set
-> hda->freed before the IRQ teardown and refuse fallback work once set,
-> and fix the bus->irq bookkeeping.
+> Take pcm_lock around the two call sites; the lock order
+> (pcm_lock -> per_pin->lock) is the one the existing callers already
+> use.
 
 [Severity: High]
 The commit message is missing a Signed-off-by: trailer.
 
-> diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-> index 1f754f04eea8d..804e1ecb036f8 100644
-> --- a/sound/hda/controllers/intel.c
-> +++ b/sound/hda/controllers/intel.c
-> @@ -792,8 +792,13 @@ static void azx_clear_irq_pending(struct azx *chip)
->  static int azx_acquire_irq(struct azx *chip, int do_disconnect)
->  {
->  	struct hdac_bus *bus =3D azx_bus(chip);
-> +	struct hda_intel *hda =3D container_of(chip, struct hda_intel, chip);
->  	int ret;
+[Severity: Low]
+This isn't a bug, but the commit message includes raw bug-report sections
+("* Test environment", "* Mechanism", "* Trigger model", "* Fix",
+"* Patch") that repeat the description three times along with
+conversational email notes.  Could this be trimmed to a single concise
+changelog?
+
+> diff --git a/sound/hda/codecs/hdmi/hdmi.c b/sound/hda/codecs/hdmi/hdmi.c
+> index 355fd3e731836..123672c80a338 100644
+> --- a/sound/hda/codecs/hdmi/hdmi.c
+> +++ b/sound/hda/codecs/hdmi/hdmi.c
+> @@ -1958,7 +1958,8 @@ int snd_hda_hdmi_generic_build_controls(struct hda_=
+codec *codec)
+>  		}
 > =20
-> +	guard(mutex)(&chip->irq_mutex);
-> +	if (hda->freed)
-> +		return -EIO;
-> +
->  	if (!chip->msi || pci_alloc_irq_vectors(chip->pci, 1, 1, PCI_IRQ_MSI) <=
- 0) {
->  		ret =3D pci_alloc_irq_vectors(chip->pci, 1, 1, PCI_IRQ_INTX);
->  		if (ret < 0)
-> @@ -1392,8 +1397,12 @@ static void azx_free(struct azx *chip)
->  		azx_stop_chip(chip);
+>  		pin_eld->eld_valid =3D false;
+> -		hdmi_present_sense(per_pin, 0);
+> +		scoped_guard(mutex, &spec->pcm_lock)
+> +			hdmi_present_sense(per_pin, 0);
 >  	}
 > =20
-> +	/* refuse in-flight verb-timeout fallbacks before the IRQ goes away */
-> +	hda->freed =3D 1;
-> +	guard(mutex)(&chip->irq_mutex);
->  	if (bus->irq >=3D 0)
-> -		free_irq(bus->irq, (void*)chip);
-> +		free_irq(bus->irq, (void *)chip);
-> +	bus->irq =3D -1;
+>  	/* add channel maps */
+
+[Severity: Medium]
+Should spec->pcm_lock also cover the rest of this loop body in
+snd_hda_hdmi_generic_build_controls()?
+
+Just above this hunk, the loop runs:
+
+sound/hda/codecs/hdmi/hdmi.c:snd_hda_hdmi_generic_build_controls() {
+    ...
+		if (spec->static_pcm_mapping) {
+			hdmi_attach_hda_pcm(spec, per_pin);
+			hdmi_pcm_setup_pin(spec, per_pin);
+		}
+
+		pin_eld->eld_valid =3D false;
+    ...
+}
+
+Because the audio component pin_eld_notify callback is already registered
+during codec->ops.probe(), snd_hda_hdmi_check_presence_and_report() can
+run concurrently with snd_hda_hdmi_generic_build_controls().  Leaving
+hdmi_attach_hda_pcm(), hdmi_pcm_setup_pin() and pin_eld->eld_valid =3D false
+outside spec->pcm_lock allows update_eld() on the notify path to race on
+spec->pcm_bitmap and per_pin->pcm, or to set pin_eld->eld_valid =3D true
+right after it is cleared here so that hdmi_present_sense() sees no ELD
+change and skips initial jack and control reporting (regressing
+ca76282b6faf ("ALSA: hda/hdmi: fix race in monitor detection during
+probe")).
+
+> @@ -2092,7 +2093,8 @@ int snd_hda_hdmi_generic_resume(struct hda_codec *c=
+odec)
 > =20
->  	azx_free_stream_pages(chip);
->  	azx_free_streams(chip);
-> @@ -1403,8 +1412,6 @@ static void azx_free(struct azx *chip)
-> =20
->  	if (chip->driver_caps & AZX_DCAPS_I915_COMPONENT)
->  		snd_hdac_i915_exit(bus);
-> -
-> -	hda->freed =3D 1;
+>  	for (pin_idx =3D 0; pin_idx < spec->num_pins; pin_idx++) {
+>  		struct hdmi_spec_per_pin *per_pin =3D get_pin(spec, pin_idx);
+> -		hdmi_present_sense(per_pin, 1);
+> +		scoped_guard(mutex, &spec->pcm_lock)
+> +			hdmi_present_sense(per_pin, 1);
+>  	}
+>  	return 0;
 >  }
 
 [Severity: High]
-Does using an unscoped guard(mutex)(&chip->irq_mutex) in azx_free() invert
-the lock ordering against DRM modeset and component locks?
+Does taking spec->pcm_lock in snd_hda_hdmi_generic_resume() deadlock when
+hdmi_present_sense() powers up a runtime-suspended codec?
 
-Because guard(mutex) holds chip->irq_mutex until the end of azx_free(),
-the lock remains held across display_power(chip, false) (which takes
-bus->lock) and snd_hdac_i915_exit(bus), which calls component_master_del()
-and intel_audio_component_unbind() to acquire component_mutex and
-drm_modeset_lock.  In the other direction, DRM modeset and component
-callbacks hold drm_modeset_lock or component_mutex while issuing HDA verbs
-that can time out and enter disable_msi_reset_irq():
+Both snd_hda_hdmi_check_presence_and_report() and hdmi_repoll_eld() take
+spec->pcm_lock before calling hdmi_present_sense().  When the codec is in
+runtime suspend, hdmi_present_sense() wakes it synchronously via
+CLASS(snd_hda_power_pm, pm)(codec) (either directly in
+hdmi_present_sense_via_verbs(), or in silent_stream_enable() /
+silent_stream_disable() called from sync_eld_via_acomp()), which runs the
+codec's runtime resume callback on the same thread:
 
-CPU0                              CPU1
-----                              ----
-lock(&chip->irq_mutex)
-                                  lock(&drm_modeset_lock)
-lock(&drm_modeset_lock)
-                                  lock(&chip->irq_mutex)
+snd_hda_hdmi_check_presence_and_report()
+  guard(mutex)(&spec->pcm_lock)
+  hdmi_present_sense()
+    hdmi_present_sense_via_verbs()
+      CLASS(snd_hda_power_pm, pm)(codec)
+        ...
+          pm_runtime_get_sync()
+            ...
+              snd_hda_hdmi_generic_resume()
+                scoped_guard(mutex, &spec->pcm_lock)  <-- self-deadlock
 
- *** DEADLOCK ***
-
-CPU0: azx_free() -> snd_hdac_i915_exit() -> snd_hdac_acomp_exit() ->
-      component_master_del() -> ... -> intel_audio_component_unbind()
-CPU1: intel_audio_codec_enable() -> intel_pin_eld_notify() -> ... ->
-      azx_rirb_get_response() -> disable_msi_reset_irq()
-
-hda->freed is also a bitfield in struct hda_intel that is written here
-before chip->irq_mutex is acquired.  Wrapping hda->freed =3D 1, free_irq(),
-and bus->irq =3D -1 in a scoped_guard(mutex, &chip->irq_mutex) block would
-release chip->irq_mutex before tearing down the rest of the controller.
-
-[ ... ]
-
-> @@ -2093,8 +2101,13 @@ static int azx_first_init(struct azx *chip)
->  static int disable_msi_reset_irq(struct azx *chip)
->  {
->  	struct hdac_bus *bus =3D azx_bus(chip);
-> +	struct hda_intel *hda =3D container_of(chip, struct hda_intel, chip);
->  	int err;
-> =20
-> +	guard(mutex)(&chip->irq_mutex);
-> +	if (hda->freed)
-> +		return -EIO;
-> +
->  	free_irq(bus->irq, chip);
->  	bus->irq =3D -1;
->  	chip->card->sync_irq =3D -1;
-
-[Severity: High]
-Does disable_msi_reset_irq() self-deadlock on chip->irq_mutex when it calls
-azx_acquire_irq(chip, 1)?
-
-disable_msi_reset_irq() acquires chip->irq_mutex via guard(mutex) for the
-whole function and then calls azx_acquire_irq(), which immediately tries to
-lock chip->irq_mutex again on the same thread.  Any verb timeout that
-enters disable_msi_reset_irq() will hang permanently while holding
-bus->core.cmd_mutex, wedging all subsequent HDA verbs and card teardown.
+As the comment in silent_stream_enable() notes, runtime power-up invokes
+snd_hda_hdmi_generic_resume() -> hdmi_present_sense(), so
+snd_hda_hdmi_generic_resume() cannot acquire a mutex that callers hold
+across snd_hda_power_up_pm().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/659e49b7.500e.1a231=
-bfe03b.Coremail.xuhx@hust.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/4336415a.5017.1a231=
+c1ccad.Coremail.xuhx@hust.edu.cn?part=3D1
