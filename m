@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126550;
-	b=1OzKUEY+qWokYW3dmKayaLnJbJh9hz6o9rcUFh6krQyriTwkBaf/Dc37vsROssMpnCmD
-	 RGmMQBBnG989G0QoRE6ERsB/QnEc9Rs4ckyZa8QHfWGOUwkVS0yVy4m4DMIASOTMYZWlS
-	 uq17LuUYmp9BEtdg/s6NPH5EXZNqqdIBkzVDv9JhCGHh8FfymM1vqOiZ0V44TQAmDjEnf
-	 PtXzzSV5V0mLIWoreQ9Y2FcIwC934FaJPcW4u9dBthg59LaNz1g86YyV7A5yC9iC0YFzU
-	 Z8FNm1OOn3b65DOnNz13YWxl9qbPfrn6N1Snx8bOWhpFVPxkvkC7+VQ1QQlkDTramlw==
+	t=1796126648;
+	b=35LeN44M9ta6lRO+PiHH9pxAdRQnNAKR+7vjdeuqNOgyPYQwp/I/Z6Y5TAjCos5d8uzO
+	 Egw/tntG3JPqZMiln8Ha8axvp0gVLxSpOevYNRxNQ7kSiDmdz9Tu6qVLiE4X8h/Fa/hxC
+	 RyVHgJ4HTjN80TP0+8EZdXQB+X5PS3QiVj7yx9dAiysCD0nl+Wh8qglyuod9lAr1Ppml1
+	 T+96DluGwYtcFph1Z0/suZz7VnLep7QZxeYN3suCTasv/pXSo6CdHFbRWY3WRlzwS9TJs
+	 4IH5OnRTkWP1X62hmwNbqbGLNzTV3VEHCkOtrsTeZBcN+PAdtKv0M6+KQAzVYUXoKlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126550;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
-	b=LIHTqqfj7PY9XFNIyPraNQ+X97rFshulGS9bddqv7aR2CVL3TUJmNJP/X9NzIIoWaWTW
-	 Rpzz0Vwjdo+puXT00d2kOvaYMolmEsSscG7rCZn1BcdmpEYINuzrGc0wDZgxy66spwTqk
-	 SsLqqoqsIuZ4L/tvJdbdsn5bl6rp4EAw8G4M2K7jvuk6tyuKzfdtqQvfqBFZWZ/sadCUz
-	 G3KLqI75X93hFrnCkIkBgHKHuTztHbZcb3O8brtb/ztslJuSPfFhwDEgVkUa81gkeb8Dd
-	 Phu6bstfQmcA//l9bXSyO/94jm697lqukfuOKocVJ+M7BIaM1PGi5dORMBWtoS7dUyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126648;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=IuANi8FLfEz8yzprr7AYyhdvMdxpeByQoyjxPtPujW8=;
+	b=D9fJQeNO9LdnyLAUUcciNLDpWBtAjF3t2p63pI4a+U/vrmf0SgqPxGEbfJRHokM2aK0F
+	 KiiwOw3Vz/6SRRJkea/uqj3jJN+X2A1FXEcq8td+IltdsnCwIiohCROo0CMDGKIEagkwS
+	 vLS+AbBR7in75EWzr1pnNO30tp07qsvbf1fVCWiPxUoWET7XnkfObm2a673aPC+lnRhfE
+	 YN1dqhXureKVMq4X6aOWw+9Z6SWnNR9sAkWy9r/eUEzZwh1BNzJyNdT2/uC0/boBrQxLV
+	 8LdRE2qhakhfSXTx7mWVo7lpmWs9r4SEoZvRdUizGSDIOlM7ef5usAE0Ym5QqNTdLLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR8u7YGM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733A3606A320;
-	Tue,  1 Dec 2026 12:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73D606A334;
+	Tue,  1 Dec 2026 12:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAEF1F000C1;
-	Tue,  1 Dec 2026 12:02:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lR8u7YGM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F39B1F008A0;
+	Tue,  1 Dec 2026 12:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126550;
-	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JZJxkutSNeMapdGS0U0sXnPl2s5zq+veSsfdmvhNrETmLClAjo+K8fHwMGttHzYHf
-	 fXRMxzpt4dGYGiGy/bMD9Ua6/PUdsrx1h7VxTnH24t2BMdBJG23D+Z+kntYBuXnFPa
-	 GxYjiPCVymH3q5RdvuNOp9tHS5V2zFX4mEApcos5ffOPTciDfTnzRuurdMc9wN5u6c
-	 /H66jndveG1ehUdnrSfQQ2SvTC6A1GQKgI546YKgbpYI+TP1l+Oz7VYh3mVAVb7vsk
-	 Tem72Fh5vP8OSBQnMWfS9+F+lXuS82RggPQeL42jJtOA8LEsd1fZ9xS1KqfLqP7tF0
-	 J42CJs3i5msqA==
+	s=k20260515; t=1796126648;
+	bh=IuANi8FLfEz8yzprr7AYyhdvMdxpeByQoyjxPtPujW8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lR8u7YGM6BJIf/9lS8Tqx54/mOX1Ag22xBIKWE2VatEbUcCZCMc+WLMfV1fBACTGf
+	 L08f4dXUBHH1gTQrpybYmrA6B7Zy/ehJ9Gbsmee5rBDGqWMZNqu7iZClUtjwXC9SAn
+	 NRd9qL/DlujvgOKu/CBkFq3Z0CUA2Bj5vKLe4ZFLyS4X7Bn8e0cUbezg1jD7MAhaFN
+	 6GeLAskSnOLTaoFT24eG5+9xgKpMCSi3son/n1x0AmD/Q3aRx4353MFslbWfKKthXv
+	 V9Et4VmfLbOGD74SmL8WldMciJs/PXXc7hszG2SY8kEX3AcVmfnQXEkwKRbOUaSZ3C
+	 DKhhh3VBlJr4A==
+Date: Tue, 1 Dec 2026 12:04:02 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
-References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
-Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino
- Monza config from qcom,qcs8275-sndcard
-Message-Id: <179606624050.253439.7288786545989325061.b4-ty@b4>
-Date: Mon, 30 Nov 2026 19:17:20 +0000
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Ravi Hothi <quic_rhothi@quicinc.com>, Jaroslav Kysela <perex@perex.cz>,
+	Liam Girdwood <lgirdwood@gmail.com>, Takashi Iwai <tiwai@suse.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@linaro.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 00/24] ASoC: qcom: AudioReach Active speaker
+ protection for WSA88xx
+Message-ID: <7e0e812e-6e57-4fcd-afbf-a3938407a8f3@sirena.org.uk>
+References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,57 +67,37 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1705; i=broonie@kernel.org;
- h=from:subject:message-id; bh=3vjEI/P0Koz4yMMhZJQjb6rOAjx2cFBq5V38p0eqqVU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5tgeWTAwS8tgyueDN4bopus+mPOV5/yB85Z130vuu7
- DzLVvIlrKOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATCZdnZLixkm1O0/3O3xNn
- /45XdA17JrmZIT58st7LT4XrH0r8Ccxg+KfYeVs7ovYFm1jel0/vijwv7VHS25DYuX8Pb//M0pn
- HTBkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="uFboa8meHBaBrWoj"
+Content-Disposition: inline
+In-Reply-To: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
+X-Cookie: Teutonic:
 
-On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
-> ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
-> 
-> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
-> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
-> switches, DAI format, and 256*fs codec sysclk setup directly to
-> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
-> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
-> carrier boards.
-> 
-> [...]
 
-Applied to
+--uFboa8meHBaBrWoj
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+On Mon, Nov 30, 2026 at 09:22:34PM +0000, Srinivas Kandagatla wrote:
+> This series adds DSP Active speaker protection (SP) for WSA88xx speakers on
+> Qualcomm AudioReach platforms. It was tested on the Lenovo ThinkPad T14s
+> Gen 6 (2x WSA8845), T14s Gen 7 (2x WSA8845) and the Glymur CRD (4x WSA8845).
 
-Thanks!
+This doesn't apply against current code, please check and resend.
 
-[1/3] ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
-      https://git.kernel.org/broonie/sound/c/bace70c91d6c
-[2/3] ASoC: qcom: sc8280xp: move Arduino Monza config out of qcs8275_priv_data
-      https://git.kernel.org/broonie/sound/c/9ad29504a610
+--uFboa8meHBaBrWoj
+Content-Type: application/pgp-signature; name="signature.asc"
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+-----BEGIN PGP SIGNATURE-----
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsOt7IACgkQJNaLcl1U
+h9Dy6gf/a4C7hn2xGdRBFjE3gOAhYKsRefKtp4UzHzD3j/P2b3Zwik6AKZAJInRk
+9E1ur0DjVv8JsINcZ59x7DOHGmygvxSGRqaijgfoQ5K+/ppZaBRx0cBQux3Xw+4O
+CQGBoMEKnA6W5ZRhvDvYKnmxbp6PqcOoRWYgeVN6PYjWOJZ1O/GR4szrMMhKUae2
+JXJeqzOAthFTPYrpFomD4V3+IcWWEpFSILbYsiT1T+EGkle0LsUBP2cua61RnKGX
+8bmYASXM6tESPPiDe0nqqQ3PsfVC0QYGDdZhyaHZGQGXWwQgWwXIfdpfBlE//MyN
+swrFCfN5FpiLHkWfqCr9tPoFJ05+YA==
+=QcVg
+-----END PGP SIGNATURE-----
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--uFboa8meHBaBrWoj--
