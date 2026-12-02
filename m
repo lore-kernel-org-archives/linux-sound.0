@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226600;
-	b=Dfo35Y2W0N1508Sx8fjDg3EJyvFm5jig6okqDcfEkAI+DrdW6e34YSa434t1VKh2yi67
-	 JtR5TVtPoJQ43tYoNkg9Y4CNC+MYXcAG1XfP20dxa5LXI4/qYPYw1T4XxMH5yNNOJGReU
-	 TckuZH6xEs9bjv2SZNNH3XzUWtze90eRwuvfrNSvcoDFpqozVnt7Px+7uQ3Zf74jdkne/
-	 5VYIP4k6GkyGeNM4zWVqjP2Ha7HlPyTut9coSVPyjiO0bpfSe/hu7XX84Z3MEnPywZVvg
-	 f86R9Qp/ymFhH5ciMRVQpJ0nuTEh9GxyqspKC9s7eHGEft7+5IH7nTAfB6SgxBeZ7nQ==
+	t=1796226838;
+	b=anMZ9+bc1e4ZHVX5yu5Vr0He/7h/dLyP70mUtOVDs1gJB4HQozAMUbnGyGxJFQfugGSK
+	 xw2BZ9Hf1bN3rgMcklTkfkAoqUDgFUolYenqGMYesK5f1ao5o8bwgVoVh1X/oc2L8cYj4
+	 gHFvAlV1xmmqNMwYo0o3I0VD1Lk+j9D9/MwCJcq5rPRuPYmaj9WIKbtMt/bXR5ROCfmz6
+	 7mMi7hV89cjGyI3CjiQDgdQXmcNACREIQu8/WOIEWQwbHpnLC23FFyyVKwl1sVxArveMl
+	 7xFJWD6bvzorP+/3lAIZiw3mnzIawihtBaxMNhO5AjX3l3/rrokpTilEO2yZg+XRFJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226600;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tREeB6A1mSmwAq7L8vTnYS+3bStIvy2wJfQBLupo/bE=;
-	b=mo97oo71Q1Bd/3P9C0JyUzDXFX1+2O/KMI+YARfgsE+oJlUbIooghv4Ll436bIS1FvRd
-	 sgvlAfjjXnyfI2iFl00aiAswHZ4ryyI3bfLj0f/xFBTsqAvBCPl7GVCBrCsUutto3nn2B
-	 +liAYaZyybu+lpVESNbMeVcs3FpGtEgBEvEklo2MXFhkt8Nrg32c0NZvIJrONoV8uWnMj
-	 a+fHbaKVUU4qBYwx0vGWxzYQCjM7bxK6tI75WZmB5da+kSL1mSc1wiIhHu/YEXMhIU2Xa
-	 wO5jiZqKxOJX2F/zjQAr1w65gfp18l+rWduureJKJJ6P7ZN3LF8GWKqcGY9kL+zD0bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226838;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ip+xMat2sl8ArattsXeH9mqTYAZaV0MyGK4qwbEKIlU=;
+	b=3wX8Dx47L6jYtdNt0n5MHj1dPo3Lxm1Bx2IbT87e1r3EhXzRpL/+KprQQnGktTvq9lO2
+	 R3+HunCnk2qnWrTeHgPoFox5Kh4Dn/RnYUIA8CZ9t+R6nlCwI7QcQi5AoFvan5DwImam6
+	 GzwR+d1jJltB2u0kqxj0nANFyuUmWgbPTKd/H3VWLA9Sn0xGrjl0cwxi7hz+MXXE6imug
+	 CwZjwazGxN5oyCyywJ8ImWBb3iOws5aB2XAFMOw4gczTEByuGGaEKztZBHax/QZ2AgELG
+	 tioRS0bhgRN85hlMW5UuaUxDNI/fyE5uCHMnNK/K1/eU7SEZsIAfzzgSW4BQDSYlsJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aRUUoFPY;
-	arc=none smtp.remote-ip=91.218.175.130
-Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B3E606A334
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 15:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B3E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aRUUoFPY
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=h6DdDPGbCjZOJTvVZi9NjTzC/4v04Rqnxtb5NLLrC3I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796226597; v=1; x=1796831397;
- b=aRUUoFPYd+gqwlICaSP1fu14NCKkZ6PEodbs9Q+gTDt7StJRgVdGDUCJ8zG+Rx+jYlqc+9PN
- ebcoj2Vsiv3YTqY5Dkxr70beKKwVhPj+FXGP/Bb9vRX2ABCNizGqcI7Xfjy9Va1TdzX3szdiAin
- X3qwzIrMl5HaS3NRK/T9Fb2w=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a4a4d155b07cf216;
-	Wed, 02 Dec 2026 15:49:57 +0000
-X-Mizu-Trace-ID: a4a4d155b07cf216
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7b068354-633e-4b51-8e19-210400998b5a@linux.dev>
-Date: Wed, 2 Dec 2026 16:45:58 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713D9606A327
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 15:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713D9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so5166042fac.1
+        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 07:53:58 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226837; x=1796831637;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ip+xMat2sl8ArattsXeH9mqTYAZaV0MyGK4qwbEKIlU=;
+        b=1G4yp58mGqqoDtE6ib6YoaHclXNtU7qDpzUJGpBPAQgR2tzFi/QNhNZIB8T3lK7/mZ
+         dODhSGBlzDbtCx1mN+8J5VSUiPOU/8fOn+570drx8CpayFZlfaXjStKW8p/7f0DKuaZJ
+         CkcdCaDOwIWny+oEamofgsqEgblwjYOa1WxEqilGMVhNSFnFJxQN8mJXr9DMchU+vnWA
+         FPyZGHe1Rhm0iJV6DF8yNQdUwehxZD/yMMcRoVUY3QHyzuz5eH7eoV/9unbfXHWDidty
+         N5scT7hXpVgoFk66+xcRzi60KRH92/aWXCxFoFFVHXL4ISYb66qSqLHNk1ZcQ7EOCGHM
+         dFBQ==
+X-Gm-Message-State: APuU4Z8qVLBxmVRBBVoZmdspcxMqmdQYWWClzKAbtL8H7bwXROi59X2H
+	a1ipSpt6kdcU3KuTnAhLli+I+9nF6axfgfNtJboZvo9UDp4zOvezpk+i9kn0umI=
+X-Gm-Gg: AZFdTZdLa5jqCAj/ouUTHO2ksmtdEUekayKnbQOccHPkZXNHGsvV3QRB9vgZeU0kBaR
+	3e6dze+Hp+ixlYAheY3x5LkwTxTXIzoiD+o7DnECPdVzVI2fZP3j7j3w+S6yHKjLRZZzMQV8US9
+	BSKj1ALOKeXElCC4icE+6VngpzUJHhjqG+yFF2v8iJlqiRj67+VKs4GY0mE4pG5ph/rNZP1oBBw
+	yvi04TGoEGzbf7a90gdrj1gf3mDv7KVC+/BTPjxEi4g1mbo2Efhi0NYl/M0muGBebTjbOwc77a9
+	IgIAdoDyH92ULbHJjTY1fVMm11SRSAotrAJ2SxHtdxHLT3/4hcMY0dMA6pdBtJtHJeEIFszDbh+
+	HD39faUzwWgAgTf3QctLcIqs1s5R4OprofaYh7JzkLLhIKfLj/2KaHIeg6EzeTbahXUtbKNLhYo
+	MuVpdFmX77Yhd/ejAYtqob2RTAtxoET15E+uwA7LOPshmqQSyA/KZhOL9QCizQxBRuOjLOPCYH/
+	XHbfe0TWIBR7KWJ1stp655+vBz13eGOFI0TqiESj6qhr6xTc3vOg8/phfsk2Ytqu+2laikbYsxw
+	havLivWZva2dVveL1DZgWC/yUnfGlikO2eEbbUwAqfv/2wWJ7KnAD4/tszdBQXCTTVgwsuQlf07
+	H2atanR2WQ8V1LU8lzvZOYHc=
+X-Received: by 2002:a05:6871:cc:b0:4a7:4324:1807 with SMTP id 586e51a60fabf-4bc819a3790mr39824844fac.12.1796226837442;
+        Wed, 02 Dec 2026 07:53:57 -0800 (PST)
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com. [209.85.160.48])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d57csm34754966fac.1.2026.12.02.07.53.56
+        for <linux-sound@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:53:57 -0800 (PST)
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a77761ff8aso7066708fac.2
+        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 07:53:56 -0800 (PST)
+X-Received: by 2002:a05:6870:b0d6:b0:4ad:8667:442f with SMTP id
+ 586e51a60fabf-4bc8289cfebmr37306178fac.25.1796226836614; Wed, 02 Dec 2026
+ 07:53:56 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,40 +80,150 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] ASoC: codecs: add SN622x SDCA SoundWire codec
- support
-To: Qianghua Wang <qianghua.wang@senarytech.com>,
- Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org, alsa-devel@alsa-project.org,
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Cezary Rojewski <cezary.rojewski@intel.com>,
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, bo liu <bo.liu@senarytech.com>
-References: <20261202022209.77448-1-qianghua.wang@senarytech.com>
- <20261202022209.77448-2-qianghua.wang@senarytech.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261202022209.77448-2-qianghua.wang@senarytech.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261201153214.25157-1-fourdollars@debian.org>
+ <20261201153214.25157-2-fourdollars@debian.org> <sashiko-outbox-243637@kernel.org>
+In-Reply-To: <sashiko-outbox-243637@kernel.org>
+From: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
+Date: Wed, 2 Dec 2026 23:53:44 +0800
+X-Gmail-Original-Message-ID: <CAAT15mPCm=b5g-yYOELTzfAq08n2xoZQWf=28BsCzisoynYMMA@mail.gmail.com>
+X-Gm-Features: Aa3M54p__Vggx3igGiVPYqciYFSTWNKNlmSWVOjN6x_tJwXofKdKCHoh7PTFTfs
+Message-ID: <CAAT15mPCm=b5g-yYOELTzfAq08n2xoZQWf=28BsCzisoynYMMA@mail.gmail.com>
+Subject: Re: [PATCH v1 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 2, 2026 at 12:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ALSA: hda/cs420x: lock inversion between gpio_mutex and
+>   runtime PM
+> --
+>
+> commit fa5307267e50e6ff89619572855f03b4f32adc6e
+> Author: Shih-Yuan Lee <fourdollars@debian.org>
+>
+> ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+>
+> This commit adds a CS4208 fixup for the 12-inch MacBook (MacBook8,1) to
+> configure its 4-channel TDM digital speaker link, pin defaults, vendor
+> coefficients, and GPIO0 speaker amplifier control.
+>
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D110561
+>
+> > diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus=
+/cs420x.c
+> > index 6cba01228c271..d389fd8961d60 100644
+> > --- a/sound/hda/codecs/cirrus/cs420x.c
+> > +++ b/sound/hda/codecs/cirrus/cs420x.c
+> [ ... ]
+> > @@ -118,12 +126,55 @@ static inline void cs_vendor_coef_set(struct hda_=
+codec *codec, unsigned int idx,
+> >   * HP/SPK/SPDIF
+> >   */
+> >
+> > +static hda_nid_t cs4208_mb81_hp_pin(struct hda_codec *codec)
+> > +{
+> > +     struct cs_spec *spec =3D codec->spec;
+> > +     const struct auto_pin_cfg *cfg =3D &spec->gen.autocfg;
+> > +
+> > +     if (cfg->hp_outs)
+> > +             return cfg->hp_pins[0];
+> > +     if (cfg->line_outs && cfg->line_out_type =3D=3D AUTO_PIN_HP_OUT)
+> > +             return cfg->line_out_pins[0];
+> > +     return 0;
+> > +}
+> > +
+> > +static bool cs4208_mb81_hp_present(struct hda_codec *codec)
+> > +{
+> > +     hda_nid_t hp_pin =3D cs4208_mb81_hp_pin(codec);
+> > +
+> > +     return hp_pin && snd_hda_jack_detect(codec, hp_pin);
+> > +}
+> > +
+> > +static void cs4208_mb81_update_gpio(struct hda_codec *codec, bool writ=
+e_mask)
+> > +{
+> > +     struct cs_spec *spec =3D codec->spec;
+> > +     struct cs4208_mb81_data *mb81 =3D spec->mb81;
+> > +     bool hp_present;
+> > +
+> > +     mutex_lock(&mb81->gpio_mutex);
+> > +     hp_present =3D cs4208_mb81_hp_present(codec);
+> > +     spec->gpio_data =3D hp_present ?
+> > +             spec->gpio_eapd_hp : spec->gpio_eapd_speaker;
+> > +     if (write_mask)
+> > +             snd_hda_codec_set_gpio(codec, spec->gpio_mask, spec->gpio=
+_dir,
+> > +                                    spec->gpio_data, 0);
+> > +     else
+> > +             snd_hda_codec_write(codec, 0x01, 0,
+> > +                                 AC_VERB_SET_GPIO_DATA, spec->gpio_dat=
+a);
+> > +     mutex_unlock(&mb81->gpio_mutex);
+> > +}
+>
+> [Severity: Medium]
+> Can cs4208_mb81_update_gpio() deadlock between mb81->gpio_mutex and codec
+> runtime PM?
+>
+> During runtime resume, hda_codec_runtime_resume() calls cs_init() ->
+> cs4208_mb81_update_gpio(codec, true), acquiring mb81->gpio_mutex inside
+> the runtime resume callback.  However, cs4208_mb81_update_gpio() also
+> issues HDA verbs while holding mb81->gpio_mutex, and each verb in
+> call_exec_verb() calls snd_hda_power_up_pm(codec) ->
+> pm_runtime_get_sync():
+>
+> cs_automute()
+>   cs4208_mb81_update_gpio(codec, false)
+>     mutex_lock(&mb81->gpio_mutex)
+>     snd_hda_codec_write()
+>       ...
+>         call_exec_verb()
+>           snd_hda_power_up_pm()
+>             pm_runtime_get_sync()
+>               hda_codec_runtime_resume()
+>                 ...
+>                   cs_init()
+>                     cs4208_mb81_update_gpio(codec, true)
+>                       mutex_lock(&mb81->gpio_mutex)  <-- deadlocks
+>
+> When cs_automute() runs without the caller pinning runtime PM (such as
+> from snd_hda_jack_unsol_event(), or from mixer control callbacks like
+> automute_mode_put() even after commit "ALSA: hda/cs420x: Support headset
+> mic type detection on MacBook8,1" wraps unsol_event in
+> snd_hda_power_up()), snd_hda_gen_update_outputs() releases any temporary
+> per-verb runtime PM reference before returning.  If the codec is runtime
+> suspended or concurrently resuming when cs4208_mb81_update_gpio() enters
+> snd_hda_codec_write(), pm_runtime_get_sync() will run or wait for
+> hda_codec_runtime_resume() and deadlock on mb81->gpio_mutex.
+>
+> Calling snd_hda_power_up_pm(codec) before mutex_lock(&mb81->gpio_mutex)
+> and snd_hda_power_down_pm(codec) after mutex_unlock(&mb81->gpio_mutex)
+> would keep the lock ordering consistent across all paths.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201153214.25=
+157-1-fourdollars@debian.org?part=3D1
 
+Good catch =E2=80=94 this is a real lock ordering inversion between
+mb81->gpio_mutex and codec runtime PM, both when patch 1/2 is applied
+standalone (via snd_hda_jack_unsol_event()) and with patch 2/2 applied
+(for mixer control paths invoking spec->gen.automute_hook without
+holding a runtime PM reference).
 
-On 12/2/26 3:22 AM, Qianghua Wang wrote:
-> Add the snd-soc-sn622x-sdca SoundWire codec driver for Senary SN6220 and
-> SN6224 SDCA devices (speaker SmartAmp + internal DMIC; no headset jack on
-> the codec; HP/SPK analog mux is board-level).
-> 
-> Share SDCA/SDW helpers in senary-sdca-sdw-common.c linked by the SN622x
-> module only (SN624x unchanged in this series). PDE and FU paths follow the
+I have reproduced both the self-deadlock and AB-BA deadlock sequences in
+our SPIN model and verified the fix locally on MacBook8,1: adding
+CLASS(snd_hda_power_pm, pm)(codec) before mutex_lock(&mb81->gpio_mutex)
+in cs4208_mb81_update_gpio() keeps all paths strictly ordered as
+runtime PM -> gpio_mutex (matching coef_mutex_lock() in
+sound/hda/codecs/realtek/realtek.h).
 
-well, if you introduce this common module, why not show how it's used 
-for SN624x first, then add the new driver for SN622x?
+I will include this fix in v2 (rebased onto tiwai/sound) once
+maintainers have had a chance to look at v1 and the design questions in
+the cover letter.
 
-> in-tree SN624x SDCA pattern (sdca_asoc, DAPM widgets). Bring-up only
-> registers stay as small OEM fallbacks when ACPI init tables are absent;
-> there are no debug mixer controls. Address review feedback on attach/PM/IRQ,
-> DMIC DisCo handling, and MBQ volume programming.
-
-
+Best regards,
+Shih-Yuan Lee
