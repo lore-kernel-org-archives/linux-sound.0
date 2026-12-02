@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181085;
-	b=YbdHGAo9RcIhEhV+I88AXZ5uLfRcbRIcLGPMQq0SLz7w2HJUJEyRtNVhvA/zgXADgnHe
-	 CliPVUeP0vme+Ty3UzDR9xK0MUkEhRgXf8nlTMQLnwhHoxLVWh6+RzHrJQEwFdsrcA9KC
-	 OTMlBzvRzp9yi13O4Mi1jJbIrqJsxo+o2Op+wDwb6HLGO4xGRRl6Cy7vk9AwSDoZFSwQ9
-	 KCjru/AKSk3seU6K2iE7+B65ImAWwLMklzfMRnL5ukw3ucfbWTKd2NtKPDgPqLDyz7UkB
-	 eiCPqymLxCGKz0opaDLoZFLGXcqSDKvbHSSXLzZoe1EmnDVV9IDOfrkD6ANHVoZ23GQ==
+	t=1796181106;
+	b=ksxjPCRFOy4Qazb6Tx8Y4solncLsI+u6ZLnoPaEEYoZFfV2v4Kl/oAe5dlaHux7qsn4C
+	 jA5heCIv5m6Fxvj+82Vxvi1bZXZ4u/YpqWJue49diyhvH4QL68M+ckNcF1k3g3iTkMWHi
+	 2OExPrgW1hP8Odfbqnim8NkefIYiPViSOpWh+mVsNG/lNWAAnqogFlwcrgIVfYp7tmHjm
+	 00ACEVVIvWXCUbxBXeCDm1NQwzhw0Hs7t3ELdfaU1dCNM4qd7jLla8fsacsztHRhntI42
+	 UvfzRAidvxfHRVIjzpZYDVVqdXiOHY2iSl70O78+bkj1HuoZ4vy/3NzZsV5LvTEEXqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181106;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KWPzk5uvDl+Bb0W1Zp1V0shlfBtFJnPS8g6Nsjo9QIM=;
-	b=HobADww6Zf3g9LklVg7B3HVDDcHBltkZJ1BnaXfyd1t1NO8IQbR2fs5V8nFIJ/cm0SFs
-	 R6YMf9yqoGYr1vKEN8gO7KIZPPfqfe6Bxdc3keKShGblBmJ80bbIhoyFyiu2uY2h9Pner
-	 OI2q5IRn8j1VPYU8kusiBaNcHkllS8MLDWhBYNs3vBr3Oo6YRnAx2CdSNyyz/6pYTWr+j
-	 lm/bAyPtj6EPp56YeDTpMqAz8f3/lArSHxJ4y/X6U2UHQnOh381oKNy8kXzz0UIG4kDAU
-	 /dwIxxDO6AZX3LHe9NuTAsErzpHNBsZeYxRI+tLljtfqWVHfelwAVRsFPm7dWiGkong==
+	bh=h7OUO4nOGBTbfXOcigue5MG9JiUaomKpUQAY3q7U0O8=;
+	b=cunpe7aUCRqt4D7cZLXj8qN2Jv3bJ/JL+gznmnzYAikGhY8Q24h/BU1/+5wMR3cCpLwh
+	 RQ6obiNSBpqvHNsVeh1/ggsK1HEFEZEgHx3WNiypB5dYOr+B5bkuVXeVSAApvLPQc+uG6
+	 +P279iIx9AyFY8yzNevL0B3L+Yp15NDxcvuQXkcwMrFKeZjJcX3u7H066E+8kNo0sI9lq
+	 g9qZoGDBh2O+SI46to2ZIBPGp2gA8ETjEpOhHiKM6xfK5KVTXqnDZh+fq/+JapkCUjGla
+	 9bnJzDpeasoQRp3d+KdzDzzrjk03L1JlD8zOfUvz1LcTowdjoS7UP5kSsszeMm+MkmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B05EB606A31A;
-	Wed,  2 Dec 2026 03:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05EB606A31A
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A31F606A31A;
+	Wed,  2 Dec 2026 03:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A31F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMCGaw5ZjA9rjq4SAA--.2789S2;
-	Wed, 02 Dec 2026 11:11:21 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMDWHtBujA9remY4AA--.20668S2;
+	Wed, 02 Dec 2026 11:11:42 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S6;
-	Wed, 02 Dec 2026 11:11:16 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S7;
+	Wed, 02 Dec 2026 11:11:40 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: pcm: do not free a pcm with opened substreams on single-device teardown
-Date: Tue, 02 Dec 2026 10:09:05 +0800
-Message-ID: <20261202100905.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: vx: serialize pipe lifecycle against the threaded IRQ pipe walker
+Date: Tue, 02 Dec 2026 10:10:06 +0800
+Message-ID: <20261202101006.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,11 +50,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMCGaw5ZjA9rjq4SAA--.2789S2
-Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7KF4rCF4ftr47Ary5Aw17Awb_yoW8GFWxpr
-	WrGayrKrZxKF1Igw47X3Z29r48JayxA3Wq9w1UZ34S9r4rWryFgr1UCFyFgF15CFW8Cr1j
-	vrZ7C3y3W39xAaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:IAEQrMDWHtBujA9remY4AA--.20668S2
+Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFy8Aw4kZr48ZFWDCF4rZrb_yoWrWFWxpF
+	WDu3yUZrWxA3WIyrnrtwn5ZF13Aw1xKFWrKa1jk3WYvwnxK34YvayUAF1YvFWSkrW8CFyS
+	vrZ3X34rG3s8AF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
@@ -70,40 +70,113 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7KF4rCF4ftr47Ary5Aw17Awb_yoW8GFWxpr
 	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-An independent teardown path (e.g. snd_emu8000_remove() freeing the
-pcm it created at probe time) calls snd_device_free(card, pcm), which
-runs snd_pcm_dev_disconnect() and then snd_pcm_free(): kfree(substream)
-for every substream and kfree(pcm) -- none of which waits for the open
-file descriptors on /dev/snd/pcmC*D*.  In-flight and later ioctl/read
-operations and the final snd_pcm_release() dereference the freed
-substream and pcm.
+vx_pcm_playback_close()/vx_pcm_capture_close() unpublish their pipes
+from chip->playback_pipes[]/chip->capture_pipes[] and kfree them, while
+vx_pcm_update_intr() -- running from the threaded IRQ handler -- walks
+the same arrays unlocked and dereferences the pipes
+(pipe->substream, pipe->prepared, pipe->running, and the DMA path via
+vx_pseudo_dma_write/read).  pipe->prepared is set in vx_pcm_prepare()
+and never cleared anywhere, so a merely prepared stream keeps the
+transfer loop running across the close: the close side serializes with
+the IRQ thread on chip->lock exactly at a chunk boundary, kfrees the
+pipe there, and the next loop iteration reads the freed pipe.
 
-Refuse the free while either stream has opened substreams:
-__snd_device_free() unlinks the snd_device wrapper but leaves the pcm
-object tree alive for the open descriptors.  A driver that properly
-drains its users before teardown is unaffected, since
-substream_opened is zero at that point.
+Add a pcm_lock to struct vx_core and take it where pipes are
+published, unpublished, freed, walked, and refcounted, with a uniform
+pcm_lock -> chip->lock ordering (chip->lock is taken inside the held
+pcm_lock by vx_send_msg() and the DMA transactions; nothing takes them
+in the reverse order).  Also clear pipe->prepared on trigger STOP so a
+stopped stream no longer enters the transfer loop.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- sound/core/pcm.c | 3 +++
- 1 file changed, 3 insertions(+), 0 deletions(-)
+ include/sound/vx_core.h    | 1 +
+ sound/drivers/vx/vx_core.c | 1 +
+ sound/drivers/vx/vx_pcm.c  | 11 ++++++++++-
+ 3 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/sound/core/pcm.c b/sound/core/pcm.c
-index 6c82744..d5617fe 100644
---- a/sound/core/pcm.c
-+++ b/sound/core/pcm.c
-@@ -861,6 +861,9 @@ static int snd_pcm_free(struct snd_pcm *pcm)
- {
- 	if (!pcm)
- 		return 0;
-+	if (pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream_opened ||
-+	    pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream_opened)
-+		return -EBUSY;
- 	if (!pcm->internal) {
- 		scoped_guard(mutex, &register_mutex)
- 			pcm_call_notify(pcm, n_unregister);
+diff --git a/include/sound/vx_core.h b/include/sound/vx_core.h
+index ca87fa6..f6abe53 100644
+--- a/include/sound/vx_core.h
++++ b/include/sound/vx_core.h
+@@ -151,6 +151,7 @@ struct vx_core {
+ 	const struct snd_vx_ops *ops;
+ 
+ 	struct mutex lock;
++	struct mutex pcm_lock;
+ 
+ 	unsigned int chip_status;
+ 	unsigned int pcm_running;
+diff --git a/sound/drivers/vx/vx_core.c b/sound/drivers/vx/vx_core.c
+index 52b9340..8f34267 100644
+--- a/sound/drivers/vx/vx_core.c
++++ b/sound/drivers/vx/vx_core.c
+@@ -789,6 +789,7 @@ struct vx_core *snd_vx_create(struct snd_card *card,
+ 	if (!chip)
+ 		return NULL;
+ 	mutex_init(&chip->lock);
++	mutex_init(&chip->pcm_lock);
+ 	chip->irq = -1;
+ 	chip->hw = hw;
+ 	chip->type = hw->type;
+diff --git a/sound/drivers/vx/vx_pcm.c b/sound/drivers/vx/vx_pcm.c
+index d9b9458..8d4fdf6 100644
+--- a/sound/drivers/vx/vx_pcm.c
++++ b/sound/drivers/vx/vx_pcm.c
+@@ -525,7 +525,8 @@ static int vx_pcm_playback_open(struct snd_pcm_substream *subs)
+ 	audio = subs->pcm->device * 2;
+ 	if (snd_BUG_ON(audio >= chip->audio_outs))
+ 		return -EINVAL;
+-	
++
++	guard(mutex)(&chip->pcm_lock);
+ 	/* playback pipe may have been already allocated for monitoring */
+ 	pipe = chip->playback_pipes[audio];
+ 	if (! pipe) {
+@@ -564,6 +565,7 @@ static int vx_pcm_playback_close(struct snd_pcm_substream *subs)
+ 
+ 	pipe = subs->runtime->private_data;
+ 
++	guard(mutex)(&chip->pcm_lock);
+ 	if (--pipe->references == 0) {
+ 		chip->playback_pipes[pipe->number] = NULL;
+ 		vx_free_pipe(chip, pipe);
+@@ -749,6 +751,7 @@ static int vx_pcm_trigger(struct snd_pcm_substream *subs, int cmd)
+ 		vx_stop_pipe(chip, pipe);
+ 		vx_stop_stream(chip, pipe);
+ 		chip->pcm_running--;
++		pipe->prepared = 0;
+ 		pipe->running = 0;
+ 		break;
+ 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+@@ -901,6 +904,8 @@ static int vx_pcm_capture_open(struct snd_pcm_substream *subs)
+ 	audio = subs->pcm->device * 2;
+ 	if (snd_BUG_ON(audio >= chip->audio_ins))
+ 		return -EINVAL;
++
++	guard(mutex)(&chip->pcm_lock);
+ 	err = vx_alloc_pipe(chip, 1, audio, 2, &pipe);
+ 	if (err < 0)
+ 		return err;
+@@ -954,6 +959,8 @@ static int vx_pcm_capture_close(struct snd_pcm_substream *subs)
+ 	if (! subs->runtime->private_data)
+ 		return -EINVAL;
+ 	pipe = subs->runtime->private_data;
++
++	guard(mutex)(&chip->pcm_lock);
+ 	chip->capture_pipes[pipe->number] = NULL;
+ 
+ 	pipe_out_monitoring = pipe->monitoring_pipe;
+@@ -1084,6 +1091,8 @@ void vx_pcm_update_intr(struct vx_core *chip, unsigned int events)
+ 	unsigned int i;
+ 	struct vx_pipe *pipe;
+ 
++	guard(mutex)(&chip->pcm_lock);
++
+ #define EVENT_MASK	(END_OF_BUFFER_EVENTS_PENDING|ASYNC_EVENTS_PENDING)
+ 
+ 	if (events & EVENT_MASK) {
 -- 
 2.43.0
 
