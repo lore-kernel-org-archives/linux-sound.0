@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.129.254.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177255;
-	b=yTJL5KLjYRaTwIUip5xYlW3z0oY6bSJXo17MCU9DF1lcnY4g+H/NVhVsX+v9AOb/GuPn
-	 OV0ECF8SPw3BKa5L7z7RkqA4HFM+01Ik4jZEKa9nn73PAuAFD8rDF3a3F4X33sAvLRwyU
-	 x0ksnxIR25jLL4HC1X1aY4PFjzirfmJuvrHhYjMq3J2La8F+6Hw+dzAZj/qyDdnaL6627
-	 hRFQNH6AskSaY8uTlMWLqu/B+EnDLSkGLP5WVNfBch6XYxr5t9LcX/qdwsYwf/cLYmpDN
-	 P7QBpfrCjfy8G2/QouqAcZ3kz+d7iReTSHtymGlIvHbImSnCHm1X7MZnVvHgJ+0EuBA==
+	t=1796177583;
+	b=OxSdK9sHwiAi/YZjVJYbeHAtFMlFbuW6h/KLDl4PrRkoC+6EY+TqOAlCgeaqN1BMphaP
+	 YUGcyx6+2b8kKVVlaQBILZ6lQItKVKByNk+8nxMzWbIoO2ruOFcFdCo2he3HgSwuIUb8+
+	 W9pV6eCK/iHT5AfHORttPCfEGcVbRdGwblmsC2ukTTpZv1lDiLniRZIEIWyYtMtXNSslE
+	 oHUyUbUXtCwaG2dp0g9cZ1p0gA/mYIZwa5c+abYlgRmvkrxsowb4uOZbwL9A486q//kFN
+	 VYLYEGUGOsICVRJsSInJq+8fS7E23C2Q9SCf1oMR5MjB2oB7fObNMh4f1KGyWNJwquA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177255;
-	h=DMARC-Filter:Received:From:To:Cc:References:In-Reply-To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:Thread-Index:Content-Language:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=BsKa/PhsVScPixURReq/eFB3dJ0j1HQvORSaGaAWkS8=;
-	b=IHS8dYsJtffJYDg4gmpgVSYMO6hfegJcJgDME1F/DyF1iFduIpsJnkBWMNw8SPU9byr4
-	 hF8l1XYaXn8BcHq8Al45RS+Nam+1NXAz9X2WkfhluR4xzjbS2LS9skV7lrafjGMeH1sHh
-	 xkwWQV1TwEk95LBnX+Fj8sDkKTugJN7pjLdObXjE/7iLM2hBtNOHuUOeXTN6OZc7sGsMi
-	 vQZaPXiRe6XlMxoeEBbp1BN6aL5onejaR/VNqrkoRJBWGMe9zV+IVXHBxqSgl+Q5CfMHX
-	 gWdYVszhStk44w9YEjobBSQm7G8aD9TMkYnTfmFMdTLI6zl0RYbm8ox23IZJKsboyQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177583;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=zQ2+Ftcyv2oKu4N3bacXc1oX1o5iN3o9oo2yU6LGATU=;
+	b=kXvmaGXrfQAF+iVVO/v2j5uoQLizqPblDGlFM1UegnEu5IjG2JeomiJFpXwg6PguNSJt
+	 79zl+GlSGNHz1SaF15Q4UIgPG5foa7K1rb53cUIfg3kif3N6+SV/QLZHoXtKRZx67e2c4
+	 PsFm5fQXOHavASiUn1TdX3Gd5aR9t0PMInQKbvMmOiYF9ZIwQ78rKDJ7bo76vSHqlsvWE
+	 81RVDD/n57pPctp/2eNWOZfuvjQ7/VFqI6TzZFu0iVQ9n33q19s0Cg7MRS53pp1yCi/g9
+	 o/nYAesy02sRbPgThLJJnPpjkCk69ai3UIbQ/5fmqerY7xdW9yKeiuR78WkZEoCiRSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=senarytech.com;
-	spf=pass smtp.mailfrom=senarytech.com;
-	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=X7JAUJCw;
-	arc=none smtp.remote-ip=103.129.254.118
-Received: from mail-m254118.xmail.netease.com (mail-m254118.xmail.netease.com [103.129.254.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PC9CdYcz;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB8B606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 02:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=senarytech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=senarytech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E22E606A31A;
+	Wed,  2 Dec 2026 02:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E22E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=X7JAUJCw
-Received: from Wangqianghua (unknown [27.38.136.176])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56bfef281;
-	Wed, 2 Dec 2026 10:07:23 +0800 (GMT+08:00)
-From: <qianghua.wang@senarytech.com>
-To: "'Pierre-Louis Bossart'" <pierre-louis.bossart@linux.dev>,
-	"'Mark Brown'" <broonie@kernel.org>
-Cc: <linux-sound@vger.kernel.org>,
-	<alsa-devel@alsa-project.org>,
-	"'Liam Girdwood'" <lgirdwood@gmail.com>,
-	"'Jaroslav Kysela'" <perex@perex.cz>,
-	"'Takashi Iwai'" <tiwai@suse.com>,
-	"'Cezary Rojewski'" <cezary.rojewski@intel.com>,
-	"'Peter Ujfalusi'" <peter.ujfalusi@linux.intel.com>,
-	"'Kai Vehmanen'" <kai.vehmanen@linux.intel.com>,
-	"'bo liu'" <bo.liu@senarytech.com>
-References: <20261201025636.60506-1-qianghua.wang@senarytech.com> <20261201025636.60506-2-qianghua.wang@senarytech.com> <59f99b1e-b1c5-4953-aab5-c6eb3e869f80@linux.dev>
-In-Reply-To: <59f99b1e-b1c5-4953-aab5-c6eb3e869f80@linux.dev>
-Subject: repl: [PATCH v2 1/3] ASoC: codecs: add SN622x SDCA SoundWire codec support
-Date: Wed, 2 Dec 2026 10:07:24 +0800
-Message-ID: <00e901dd8201$e03b6530$a0b22f90$@senarytech.com>
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PC9CdYcz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796177234;
+	bh=zQ2+Ftcyv2oKu4N3bacXc1oX1o5iN3o9oo2yU6LGATU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=PC9CdYcz8gB88tBZxUfClb+Ld1vWCqP6J74YtL+ok7giMlF9GNcVVm1xkvkwIXaV+
+	 w1YHlkS59ap44b0hTHJHQKCd1Y8va3ZHpZJIj1TUcjV0HxsDIqu9mcPcaxFg0UGBXW
+	 S2BPQuU/F8jwzj5EkfSYGH4x/FTGiamiG5WIrETE=
+X-QQ-mid: zesmtpgz4t1796177214t8c3cf0b3
+X-QQ-Originating-IP: FT8JryaN0O4R3qdCuug0/ZdR2yPuaTznfKf19eud+WE=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:06:52 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 17669173888027892106
+EX-QQ-RecipientCnt: 8
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: peda@lysator.liu.se,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: max9860: Disable DVDDIO on runtime resume failure
+Date: Wed,  2 Dec 2026 10:06:50 +0800
+Message-ID: <57193486FD5A0B10+20261202020650.2641016-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,74 +72,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: Ad2CAd8RU2/qNxHIQYq9n+ts68uhSA==
-Content-Language: zh-cn
-X-HM-Tid: 0aa23481abab09d8kunmf09be774dad760
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1PVhlJSE0dH0lPSUNMGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VKSE1VSkxNWVdZFhoPEhUdFFlBWU9LSFVCQk
-	lOS1VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=X7JAUJCwJLdozH2c5NDbC1CAp8xpNjLykhwRUlMA/Eb0QS37Zjeo6zZfVBDbgtEu1eg4PZpLIDKHSqyj13eLkWwm9S7J4mwvXLMCOQFHquRseHNJRa3bphkd0k7d9qFs5Ffmihgu0r3MCx5FfmNd7XBBl5m2nITKqTzP8hhDyGc=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
-	bh=BsKa/PhsVScPixURReq/eFB3dJ0j1HQvORSaGaAWkS8=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OatzRg8pHEjp4N+MVR+PklGIapRv2VLRcT/YNBzNXSCoJMMjFdqzZm7q
+	wiTpd4I7ZzQ4+8ZHL88xjGMHrqBDFU4tMBMI/LYLNOGPYCj58kxxrUPwD2a8GmNzKvepjr3
+	juxYrihzCgayaDFNt8dQVQQtK6/qncAyWi1aljmqTSVEdgYfz4JmhoPtjuwbPDolXrNCqBw
+	Z/6KD7aOgHJgF9zd/TBbIMOZsprcPPfB0T1Pa5sUZDpCDsi4hgg6fltwW3QAXiZ2v3IGHq9
+	U+OMvCfCGIH3hreMhMvGv/CYhOX0FBfyc0YBWoFED00LFwrXy0ciAsSeU/h0IbGhLbrWEHv
+	LqUawLwV37yS/TNgdfInMTXOZXXzYfRIk0z+tdODOXvPgoVA73GV4xG1shr2PNPzo4TwTsK
+	xmtyl75vLHvzLQQZ3qeCvVekbMhXjof50XReVAbyl+KiXCgB8B7b/ckvFEUc2ddkmxxM3yF
+	LaqZTJL2VVGptLCAZE4Q/VDvUxhUnDBuI4w+sd/LCCxbWrFwzCUFdmR2hg7VKSr01Eu9eX6
+	Vm3o4ovoWtAppONqfVSHDvQeNUKF3RtRhDsa66euQ620ECqQyZfud3cV8xeflUrSXZ2CR4U
+	3xfePRLTcoJCpn6g+LSEMmCW7YASOYJRukl78crV+lJut67ljo8dEzRa0QTAGVaPt3VAUso
+	S28cttRUuc0R3BS+KxTF7V/rynFad9agUvMv0p2XEQQuBwCTQFCdF/xWRkbMyZS17B89SuV
+	U9c6EObrP8qHNYInnVkUGCQrDyJIcMERoCQUh126RaonSp/Sxpc07tJY+/kSz+icdLmkovj
+	2x/XsZvvlX0vTT0ef/DZN10cIAgjcC/EZ7sSKDFGCwe1ct1GxxkZ82eLjKSU/JHIvb1r1Py
+	AI0owOUr2RGFKRw8wT4C19qkO0T6nPXoxbP2+YcJgedaHQmQ9aaN7Cm4T9WqSmgNqUNdez6
+	hqzPWDJl26pWdE2vevn/ZioOXBF8mk8U4EsQdgIXpzc8kGdodFmJkGfMVCDrTrHTXAlbABj
+	K8KP7NX+Fz3v5aPt53O9k8qBZ2Y6A=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-Hi Bossart:
-	Thanks =E2=80=94 agreed the SN622x driver repeated too much of the =
-SN624x SDCA scaffolding.
-SN6220/SN6224 and SN624x are different codecs (622x: speaker + DMIC =
-only, no jack; 624x: jack + speaker + DMIC). They stay as separate =
-drivers; we are not merging them.
-Next revision we will add a small senary-sdca-sdw-common helper layer =
-and refactor SN622x onto it. SN624x will stay unchanged in that series =
-so we do not need to re-test 624x; migrating 624x to the same helpers =
-can be a follow-up if you want.
+max9860_resume() enables DVDDIO before synchronizing the register cache
+and restoring the clock configuration. If either register operation
+fails, it returns without disabling the supply. This leaves the regulator
+enable count elevated even though the runtime resume has failed, and a
+subsequent suspend callback cannot be relied on to balance it.
 
-SN622x also picks up the review fixes (MBQ, re-attach io_init, =
-bus_recover, PM, etc.).
+Disable DVDDIO on both failure paths and preserve the original error.
+Restore cache-only mode before releasing the supply, including when a
+shared regulator remains enabled and no disable notification is sent.
 
-Thanks,
-Qianghua
+Fixes: 3b2af7f79968 ("ASoC: max9860: new driver")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+---
+ sound/soc/codecs/max9860.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
------Original-----
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>=20
-Sent: 1:27 12/2 2026
-To: Qianghua Wang <qianghua.wang@senarytech.com>; Mark Brown =
-<broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org; alsa-devel@alsa-project.org; Liam =
-Girdwood <lgirdwood@gmail.com>; Jaroslav Kysela <perex@perex.cz>; =
-Takashi Iwai <tiwai@suse.com>; Cezary Rojewski =
-<cezary.rojewski@intel.com>; Peter Ujfalusi =
-<peter.ujfalusi@linux.intel.com>; Kai Vehmanen =
-<kai.vehmanen@linux.intel.com>; bo liu <bo.liu@senarytech.com>
-Subject: Re: [PATCH v2 1/3] ASoC: codecs: add SN622x SDCA SoundWire =
-codec support
-
-
-
-On 12/1/26 3:56 AM, Qianghua Wang wrote:
-> Add the snd-soc-sn622x-sdca SoundWire codec driver for Senary SN6220=20
-> and
-> SN6224 SDCA devices (speaker SmartAmp + internal DMIC; no headset jack =
-
-> on the codec; HP/SPK analog mux is board-level).
->=20
-> PDE and FU paths follow the SN624x SDCA pattern (sdca_asoc, DAPM =
-widgets).
-> Bring-up only registers stay as small OEM fallbacks when ACPI init=20
-> tables are absent; there are no debug mixer controls.
->=20
-> Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
-
-a lot of the code is copy-pasted from sn624x-sdca-sdw.c, with only an =
-s/642/622/ change and the jack support removed.
-
-Can you extract common parts and limit the duplication? It'd make the =
-code easier to review...
-
+diff --git a/sound/soc/codecs/max9860.c b/sound/soc/codecs/max9860.c
+index a25f6891fe2f..8da4091c4ab5 100644
+--- a/sound/soc/codecs/max9860.c
++++ b/sound/soc/codecs/max9860.c
+@@ -594,17 +594,22 @@ static int max9860_resume(struct device *dev)
+ 	ret = regcache_sync(max9860->regmap);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to sync cache: %d\n", ret);
+-		return ret;
++		goto err_regulator;
+ 	}
+ 
+ 	ret = regmap_update_bits(max9860->regmap, MAX9860_SYSCLK,
+ 				 MAX9860_PSCLK, max9860->psclk);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to enable clock: %d\n", ret);
+-		return ret;
++		goto err_regulator;
+ 	}
+ 
+ 	return 0;
++
++err_regulator:
++	regcache_cache_only(max9860->regmap, true);
++	regulator_disable(max9860->dvddio);
++	return ret;
+ }
+ 
+ static const struct dev_pm_ops max9860_pm_ops = {
+-- 
+2.50.1
 
