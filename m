@@ -1,44 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181039;
-	b=bwaGLsmykxxbLiDlTo5aJ73q/rjGLa0WWCmIbF++af5qsgfm21em3bJLjLlqCUv+asY8
-	 Pdbn4YhK8u4jMXlt/t8AJ839wTU2Zay54pPJWMg3hK3DycL7B4VkuVmE8bzQS/+OofeBx
-	 iaFjABllhI+5735Yh8sm6hr6H5WL6Ns33b83ttMFH5OFcdH0kS7ncpEJX6uT9ei8D8Bg+
-	 KV8Lx9qEL/BPm1DBbYPIDEd4IUXeVtu1CgDuROp/7o/2Zh8py7TJK/Mc0xB+VxuohjPuW
-	 p9QoRSALX3gmS1x8o58YGqEH4gsl0Sl3jf+G3+Kz5TriZA5QKt/FfQZmFM663exSJSQ==
+	t=1796181043;
+	b=t0MFGmlVSEzDhDwckwnk/UoCBQPja4bssaz+yYg5FU2MCNBWBxu6UL0B9mUZ5Px+fyo6
+	 wV1RhezPWy6m3KZ1hmeIROGsjKdQJ0ZuZd6NNOz12xHK+o0302VR0r/5HfBPir3Bqz08f
+	 Y9eUREPg01cWXETADtcil3kn1ElU+vq41i00q+l26kwqN9kd2hCnk/9hpf12jAqtM8atc
+	 G3PGdPrn+7mfchxplIW7U2VlI9x22xOjhbyjqTmscte6dH8/abCSUSv3VLgxqWsgTrIRX
+	 enIacOC/jLyl91yNoJ0lUa7aQ7nVoIe2BnxwWHAG1T9RSuPCxIBXIt29mDgOF3GwoOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181039;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QkELUZNBzyE6pY7Mc4V9wUEt0tBd/gg8qSX5MHDtxc0=;
-	b=08LPYdaDmzx40qUE60j726ceFRGM5w6rWJMFzi/z9t5Phr7zchrMNixrtrAMbIjJyCbG
-	 R8Jx3uOBQH9RISLXE2QeaemN5KnFDgo9C00QvgR1+ywE+lS2AGsYbeEISBP2D4yFiTnIm
-	 g6dFjx3DH5731avtwRuH/6WP9ok8a6OSfmSexTSeQz/FQ7lg7CLvVJfLtWF6OnwO1h+UA
-	 lByc0zyY8fpHSunH+f2/KKAs0mcNBV6ORw2HvG7VF2/3XoZu5nTJpGIV+leDLnmyKr0Xt
-	 wze47HxHsxsTB1B0Vvnv+AHce/DFl6b1s+0qtWkKYZ/m3VLUphNYb3ETExpq+xnDyJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181043;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=FBOqt6gG39FJE6ZLtNwCik2C9oA9n8NRgHaGETCqEsI=;
+	b=ezJuOehXloEN/xXCgRey/tIzzMrd83I7S9eGc28FWvYbexqj0OCPw3k6wdmQXulK4M5w
+	 qFM4oi7u+COPcc9agMq2lPM+ck8uL+9PmiWqIxT3nlyXe5D7lu/i+4aGX87oAEFPFY+pd
+	 /IDgCExvDivZX664Chj9F+p9Lof+Y5ih6dNdflOZiHRhwlVJZ+Xmrl1B3S/9w2IumENQV
+	 EsOyEVglul4g8z77+C92XDdHtoDgjVs9MccIUbo61ex9OT2mikfuf4nQ4kv5rtjqZK56L
+	 NfhwcMDE5FTxQzQ5loI8+YKJCdcphj7tmw4tyNvG4CUPTINeSpcY2x7JEMUD9GUa9HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8C7606A322;
-	Wed,  2 Dec 2026 03:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8C7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMDmK80rjA9rJmQ4AA--.7629S2;
-	Wed, 02 Dec 2026 11:10:35 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S4;
-	Wed, 02 Dec 2026 11:10:30 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hwdep: do not free a still-open hwdep on single-device teardown
-Date: Tue, 02 Dec 2026 10:07:03 +0800
-Message-ID: <20261202100703.1-1-xuhx@hust.edu.cn>
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=on1QHgsw;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EEB606A331;
+	Wed,  2 Dec 2026 03:10:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EEB606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=on1QHgsw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796180989;
+	bh=FBOqt6gG39FJE6ZLtNwCik2C9oA9n8NRgHaGETCqEsI=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=on1QHgswysz8U9XOmdS1aqmx0vxxz/W02nPGeZXO/3MJ9v9SgPGDjKZrSe6CKpCFQ
+	 6ilQzCaZ08ZkSaxZu12WHjKWCzFK/9xhG/Zbk01EKumCWB+zS0YXDgxuisNdaoz4FV
+	 4nbXXTlCjYhH7/f9T/oBRxoOLisrkdVi6GWtNYAY=
+X-QQ-mid: zesmtpgz3t1796180975tab0d4698
+X-QQ-Originating-IP: s7QHBLmF9PcEafRfNbyxMHRPn8cGdMILASR+iMq6z/0=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 11:09:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 1442985650817078227
+EX-QQ-RecipientCnt: 7
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: ak4619: Turn off DAC de-emphasis when disabling it
+Date: Wed,  2 Dec 2026 11:09:32 +0800
+Message-ID: <BE10026BE8A8E412+20261202030932.2673173-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -48,81 +71,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMDmK80rjA9rJmQ4AA--.7629S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Xw4UKw4kGw4kXw43Jrb_yoW8AryDpF
-	s8GayYkFWUGr18C3W5XFs7XFyUKF4Iya4ruw45Ww1akr15Zr95KF1jkry293WUGrW8GF1U
-	urWUuayrJrW3AF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
-	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
-	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
-	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: ND42uzdxTIzrv3pU20Da5oFlo3Qh2xp5LeHafeRKHZxzW5EaOPIa2Ba2
+	CpvKlVEIirmKXdZ0VCSS60ClVH5vP9tWrsqcQDy7j6aLiZiC3NF7Lg8wLivaEIZU7pRBPyc
+	NuyO/6YqH5lsIX1BmnCV83yBcxIin1t8XJ7XdpV2hUar8abwPYX2YXQyMGCc+X/uLBAn12o
+	HI4P+dEm0dvpKg9mTIBUEKMYR3fFfCtQjaxuIHI1to92kp242AnFB40l6Hddw83Mrkjqyo1
+	so2oUXZhlFhMRjrml01dv3KDkqWZ3kE/MKh+rvJ+wziOGI8bYr7uYQIVsHAtSQclSMD0gn7
+	2bGNl+4bgYQl8EcIkwkAD7ETca6MhPGQ9KChds7RxxZzW1pnq8DGD2m1Q73Lo7X8JOYXgJL
+	ri4/KBbzHMndgQdlsC5ssyTxJC3j03Cdq4s4dvogDvnroqXCNwNhz4oAjtBCZKNZEI4deOX
+	zRTb4B1SfA/KFuhFFHO1zhmT15U7CgbOfVlXVNkXgY8dCsh9sApoXfTviunnidVnCQRuNhZ
+	phXohhmwUx+EXlHXWIZKdYVz8QuWFcI8d5jP5x8pQgQcZDMplfFKzvErH8E/0bdYU88pqYv
+	OocnSue34AVM3WmTIkDACW9L1Dddj7J1/HeTqK8VpR4c0WP8v0+IDrftNOh3fLLPV6sBqM7
+	CVokEtwBAwNxBfsMqecYj8WMet59cBI4w0LFd1M0n9vS64OeuRAPARS/DJduy3vZ0HlvoIO
+	iq85rc/GJ2RoxG7Lvz/OtbtUd7OQpnQD7bSfahQYlKEJtI6RjCGxK2I5VmKYk2eQNVvXmRz
+	XeT5DFVSdXDs5GKQ/g4b37PrCycnFDBj9cxQQeYZsTHG2SjVHxO6yoPViDvdhpRep4QwdXI
+	DQPS6FRimtKTAojnDjHWXRDGVRd0LCvkIvPM+C0BWMj2uKsJOBLqrD0L+2OLuvbzkXdQPaZ
+	a0gbvCHsROIZ3pqvkzCGl9y0YPj2izDRYxzf7gNWBonSN8ROd4U2Fk0XRImhzkuFVmXYX8a
+	An+/8SMqeAJmvTxR7DFlQ0EEHvAXnIdHQBW7BXwaQoXL3U6zJNFXDcCOGD3JE=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-An independent teardown path calls snd_device_free(card, hwdep),
-which runs snd_hwdep_free(): it kfrees the struct snd_hwdep without
-waiting for hwdep->used to drop.  Open descriptors keep
-file->private_data pointing at the freed object with the real hwdep
-f_ops, and their in-flight or later operations (ioctl/read/poll and
-the final close) are use-after-frees.  The card-wide path swaps
-file->f_op for stub operations, but a single-device teardown never
-runs it.
+Turning off Playback De-Emphasis Switch clears deemph_en before
+calling ak4619_set_deemph(). The helper then returns early, leaving
+the previously selected de-emphasis filters active on both DACs
+even though the control reports them as disabled.
 
-Refuse the free while hwdep->used is non-zero: __snd_device_free()
-still unlinks the snd_device wrapper, so the card never revisits the
-device, and the object stays valid for the open descriptors.
+Program the off setting on both DACs when the switch transitions
+to off. Apply the rate-dependent settings during playback setup
+only while the switch is enabled so that manual per-DAC filter
+settings are preserved with the switch off.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Fixes: ca73d314363d ("ASoC: Add ak4619 codec support")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
 ---
- sound/core/hwdep.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ sound/soc/codecs/ak4619.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
-index fb90348..0d22c30 100644
---- a/sound/core/hwdep.c
-+++ b/sound/core/hwdep.c
-@@ -337,14 +337,17 @@ static const struct file_operations snd_hwdep_f_ops = {
- 	.mmap		=	snd_hwdep_mmap,
- };
- 
--static void snd_hwdep_free(struct snd_hwdep *hwdep)
-+static int snd_hwdep_free(struct snd_hwdep *hwdep)
+diff --git a/sound/soc/codecs/ak4619.c b/sound/soc/codecs/ak4619.c
+index 890830d79aea..ab2e68acdc68 100644
+--- a/sound/soc/codecs/ak4619.c
++++ b/sound/soc/codecs/ak4619.c
+@@ -233,12 +233,10 @@ static SOC_ENUM_SINGLE_DECL(ak4619_dac_2_digi_fil, DAC_MF, DA2SL_SHIFT, ak4619_d
+ static void ak4619_set_deemph(struct snd_soc_component *component)
  {
- 	if (!hwdep)
+ 	struct ak4619_priv *ak4619 = snd_soc_component_get_drvdata(component);
++	unsigned int rate = ak4619->deemph_en ? ak4619->playback_rate : 0;
+ 	u8 dem = 0;
+ 
+-	if (!ak4619->deemph_en)
 -		return;
-+		return 0;
-+	if (hwdep->used)
-+		return -EBUSY;
- 	if (hwdep->private_free)
- 		hwdep->private_free(hwdep);
- 	put_device(hwdep->dev);
- 	kfree(hwdep);
-+	return 0;
+-
+-	switch (ak4619->playback_rate) {
++	switch (rate) {
+ 	case 32000:
+ 		dem |= DEM1_32000 | DEM2_32000;
+ 		break;
+@@ -261,7 +259,7 @@ static int ak4619_put_deemph(struct snd_kcontrol *kcontrol,
+ 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
+ 	struct ak4619_priv *ak4619 = snd_soc_component_get_drvdata(component);
+ 	int deemph_en = ucontrol->value.integer.value[0];
+-	int ret = 0;
++	bool changed;
+ 
+ 	switch (deemph_en) {
+ 	case 0:
+@@ -271,13 +269,13 @@ static int ak4619_put_deemph(struct snd_kcontrol *kcontrol,
+ 		return -EINVAL;
+ 	}
+ 
+-	if (ak4619->deemph_en != deemph_en)
+-		ret = 1; /* The value changed */
++	changed = ak4619->deemph_en != deemph_en;
+ 
+ 	ak4619->deemph_en = deemph_en;
+-	ak4619_set_deemph(component);
++	if (changed || deemph_en)
++		ak4619_set_deemph(component);
+ 
+-	return ret;
++	return changed;
  }
  
- /**
-@@ -412,8 +415,7 @@ EXPORT_SYMBOL(snd_hwdep_new);
+ static int ak4619_get_deemph(struct snd_kcontrol *kcontrol,
+@@ -619,7 +617,8 @@ static int ak4619_dai_hw_params(struct snd_pcm_substream *substream,
  
- static int snd_hwdep_dev_free(struct snd_device *device)
- {
--	snd_hwdep_free(device->device_data);
--	return 0;
-+	return snd_hwdep_free(device->device_data);
- }
+ 	if (is_play) {
+ 		ak4619->playback_rate = rate;
+-		ak4619_set_deemph(component);
++		if (ak4619->deemph_en)
++			ak4619_set_deemph(component);
+ 	}
  
- static int snd_hwdep_dev_register(struct snd_device *device)
+ 	return 0;
 -- 
-2.43.0
+2.50.1
 
