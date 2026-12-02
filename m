@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171588;
-	b=3yfQ8Y4+pV5WBZ+PE9hMN8zT0nakQDedvTANNOip4FqQJJfUkSwvkp3NWMv+CXNqdHfT
-	 i5FFi+Tu5daF8hcbG9JNJO2Ik8rDHvo4ZNqWOh1RijUPN4pKf2TfthNMc7SbvoHz4Q1cc
-	 PT+sixaa5bi2rZhhjTrM+A+NwhrB3hAaXDSsmHy5tU9SmSIUoKiVGYMWF4l+ZmWbhO5qo
-	 1z2VRxbrn+BZxseAiBMqzGbpB9sd6iZnhQloCULppWxh5wa+xRmJ2vCgSRoCqxpX30XI0
-	 iixo10DDAOlMyNasDvv5ItonHjjslW/beFL4Vur9YRhyou+PpBlhMX/s9dvetzSl0ug==
+	t=1796175367;
+	b=nSEaUXz2LuwwaFNwzGrV/HpcNA+pWuwlqb7C0R7xKtaVeF7WGMmsA0nYW3nFzz/Zfo2x
+	 FhLwrAFWAwiJPMSwN/2nwDFo3SwLgm26lui/JBccbyhUTe5atOlGdxk3uKDELAbE0p8NL
+	 FMNT87vJRRBW+QJxaJTazRgaeP6iy+PRlEp4oZC2JHDXdmVsrYFXQfCUErAIsmXlrr4IR
+	 pp9o9s4S0aAR8urrYkhpEAQbD6x68/3zWt0WYhWH5qqUlPpgNREfbMhIOy7yUqhRmMXe1
+	 43d992NqiLM2MHPt4zErg85uR4DWH+aBWowGBnQFn8z2V5qcieAGg439rDAV6LJqtRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171588;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bl3AyTG4SMK+B+WXuDr8FHk7LiCDND6hwA31tG2fYVE=;
-	b=LQJ/vp6TMmeqAYLEQXjFi4ydaXIlOy5vXyQdsSOp1GXy3F8GfHuOpvwbOl/YSf+hAXig
-	 nD/JkdGqHRPkICvCPT8t4Hs0Gqof/mrHpz9vbmosojpJtr50yRiBzkDtbnmmhJ9PA4nd7
-	 1eeG5uzxscgoyEy1QKHLtbvDjqjcqi3aOaRkKFbxXNJnm+eqB3zuUqWowm9GSjoaHLw0O
-	 a27oK/B4Zq6cPEQYS8i4dL0o6+fGc3jSbo4524HhvWoTXr+znI+bITv40A5qwPJ5oWiAT
-	 N+NJ+jrmDrttamEz6NewLjy/LTwqnQwCCmQhcBHu3DPp2tnr6qS44Cc186TQdSw6X2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175367;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZEEMshD+PyhI+qUSG7mQI/BoKcVNpeFmGa8DutnH1sc=;
+	b=XL0dcL4VCezmdNFjb6emfBCkUjPjPYADcTTzZgMLalcFWyNBY0DBu6qDTChl8fXAq3A/
+	 +v5bLgCnjDHPk1FxasLTc/hDqYK2LgxIIW+qljO06jTVbsfavdQk3HXiDSHtLeg0+jaTb
+	 GqGV5twU5fH7KQvIqKFyzwYKQsYGaHv9GXNXdtkxJZ4BK9Ag0mWHNzV0CWDgMnPVLbEsR
+	 zmXuxQYEVI07tI9cBx30qPwYGdS8pP2cgG8Pefm85Tyu4taqouWE/xNDrvFOFEp/gwgbg
+	 SyoYprqe1+FK4gSSTUL92WPRGVlR2NP5J+2VCscz7NYyrn8M8rKgaGn8P7639Qj7w7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JCoXyVBT;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA2F3606A320;
-	Wed,  2 Dec 2026 00:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2F3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=LReWK+UL;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FA0606A31A;
+	Wed,  2 Dec 2026 01:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FA0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JCoXyVBT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=bl3AyTG4SMK+B+WXuDr8F
-	Hk7LiCDND6hwA31tG2fYVE=; b=JCoXyVBTDttFNuINyO8B4d1w6BUic+ij3cY5w
-	VS3SHPHrY+uL6QD2Ca+JWQjNahNVkO3FgLSls3I411tWbBBB2joa7R/BzSHaBq4U
-	UUZF73NNkwRbxyPYp9JhOl0/ToYMKENiVHELvIopT2Ro2sR7Df3GfGgFuA2Sjo8N
-	uygeV4=
-Received: from [127.0.1.1] (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHOi89Zw9rYX0ZAQ--.1905S2;
-	Wed, 02 Dec 2026 08:33:01 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Mark Brown <broonie@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets
-Date: Wed, 02 Dec 2026 08:33:01 +0800
-Message-ID: <179617158100.1340974.3877267448879700615@mail.ustc.edu.cn>
-In-Reply-To: <a5939937-5e59-4541-bebd-a3e0bc568365@sirena.org.uk>
-References: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn> 
- <a5939937-5e59-4541-bebd-a3e0bc568365@sirena.org.uk>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=LReWK+UL
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796175362;
+	bh=ZEEMshD+PyhI+qUSG7mQI/BoKcVNpeFmGa8DutnH1sc=; l=1972;
+	h=Date:From:To:Subject:Message-ID:MIME-Version;
+	b=LReWK+ULRH0vuVl+4B/3WmM8faLmK/KdsCDCqoF6xBFm8gevoRGqj7tbwmR5rLwLn
+	 YAKxlZ3+stFviIS7vjI612aCk0aTLU4BHXc0rxZfCtuXdT4y86XG6zp8dnfQiekPAH
+	 3ysyfOYNbWk8E9rppYebrPybx12ev9hvrCiouw49B1PboejmQBevyZ2hVNHeonRLvC
+	 VfmPOW7PPpLyAt2LItdWlwIJ2kSVJhJY/noT6uv8qHKfGJlbadPHfyJnpSP3HGfEpc
+	 hKXNFuhqxVZHkXm79szqCJmS3fBIXI1vE4exd3qp4QWwBn6HTjXxeWkrn23BdTKwMP
+	 zTRHu4uQm/d4Q==
+Received: from 192.168.10.47
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325276:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 09:31:57 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex6.rt.l (192.168.10.47) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
+ 2026 09:31:57 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Wed, 2 Dec 2026 09:31:57 +0800
+Date: Wed, 2 Dec 2026 09:31:57 +0800
+From: ChiYuan Huang <cy_huang@richtek.com>
+To: <arina.kharlamova@mbzuai.ac.ae>
+CC: David Rhodes <david.rhodes@cirrus.com>, Richard Fitzgerald
+	<rf@opensource.cirrus.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown
+	<broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
+	<tiwai@suse.com>, Charles Keepax <ckeepax@opensource.cirrus.com>, Zhang Yi
+	<zhangyi@everest-semi.com>, Oder Chiou <oder_chiou@realtek.com>, Srinivas
+ Kandagatla <srini@kernel.org>, <linux-sound@vger.kernel.org>,
+	<patches@opensource.cirrus.com>, <linux-arm-msm@vger.kernel.org>
+Subject: Re: [PATCH 5/6] ASoC: codecs: rtq9128: Drop runtime PM reference on
+ probe errors
+Message-ID: <aw91DaoQkWaa3oLP@git-send.richtek.com>
+References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
+ <20261201-s2p-asoc-rpm-v1-5-477189293ad4@mbzuai.ac.ae>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,50 +79,66 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgDHOi89Zw9rYX0ZAQ--.1905S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7GF13GFWkAw1rur4UGr1DGFg_yoWkCFcEg3
-	ykWw1DCw1kXrW3KFsakF4SqryYq3y0v34xAas0qFnrA3sxZF4fXFZxKryfAwnrK3yxZF9r
-	KF95XanF9w129jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbVkYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
-	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7IU8VnmtUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAKsp
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201-s2p-asoc-rpm-v1-5-477189293ad4@mbzuai.ac.ae>
 
-Hello Mark,
+On Tue, Dec 01, 2026 at 11:07:04PM +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> 
+> rtq9128_component_probe() takes a runtime PM reference with
+> pm_runtime_resume_and_get() and then writes the init table and, for
+> RTQ9154, the AUTO ULQM register. If one of these
+> snd_soc_component_write() calls fails, the function returns without
+> calling pm_runtime_put(). The usage count stays raised and the device
+> cannot runtime suspend.
+> 
+> Leave through a common exit that drops the reference on these error
+> paths as well.
+> 
+> Fixes: 736064c64cf3 ("ASoC: codecs: Add Richtek rtq9128 audio amplifier support")
+> Fixes: 6be9ea62afed ("ASoC: codecs: rtq9128: Add compatible changes for rtq9154")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-You are right, and the confusion was mine.  I sent three unrelated
-binding patches (pci, leds, sound) as three separate mails, but left the
-"n/3" numbering on them and never sent a cover letter, so from your side
-there was a series with a missing head and no visible dependency
-information.  Sorry about that.
+Reviewed-by: ChiYuan Huang <cy_huang@richtek.com>
 
-The three have no interdependency: they touch separate subsystems, no
-patch touches the same file, and each one stands on its own.
-
-This patch is now sent again as a standalone [PATCH] with its own full
-recipient list:
-https://lore.kernel.org/all/20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn/
-
-The content is unchanged from the patch you replied to: the Qualcomm
-sound card common parser reads "widgets" at
-sound/soc/qcom/common.c:198 (snd_soc_of_parse_audio_simple_widgets()),
-qcom,apq8016-sbc-sndcard.yaml already documents the property, and
-qcom,sm8250.yaml does not.
-
-Disclosure: this reply was prepared with the help of an LLM coding
-assistant; the author re-checked the facts above against a pristine
-upstream tree and takes responsibility for the content.
-
-Best regards,
-Qianhui Xu
-
+ChiYuan
+> ---
+>  sound/soc/codecs/rtq9128.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/rtq9128.c b/sound/soc/codecs/rtq9128.c
+> index a6d4a81ff181..8635ccba39a5 100644
+> --- a/sound/soc/codecs/rtq9128.c
+> +++ b/sound/soc/codecs/rtq9128.c
+> @@ -484,7 +484,7 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
+>  	for (i = 0, curr = table; i < table_size; i++, curr++) {
+>  		ret = snd_soc_component_write(comp, curr->reg, curr->val);
+>  		if (ret < 0)
+> -			return ret;
+> +			goto out_put;
+>  	}
+>  
+>  
+> @@ -492,13 +492,14 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
+>  		/* Enable RTQ9154 Specific AUTO ULQM feature */
+>  		ret = snd_soc_component_write(comp, RTQ9154_REG_AUTOULQM, RTQ9154_AUTOULQM_VAL);
+>  		if (ret < 0)
+> -			return ret;
+> +			goto out_put;
+>  	}
+>  
+> +out_put:
+>  	pm_runtime_mark_last_busy(comp->dev);
+>  	pm_runtime_put(comp->dev);
+>  
+> -	return 0;
+> +	return ret;
+>  }
+>  
+>  static const struct snd_soc_component_driver rtq9128_comp_driver = {
+> 
+> -- 
+> Git-157)
+> 
+> 
