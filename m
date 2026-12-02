@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217047;
-	b=hdQsNM4TaTb77B/ZAIpwi9r+B+zPKfyYlvZbAF2SOjkL+nCRvXaBB7rOhbxNSINzmJ53
-	 VihnlMHdQigpNiJOSUI5XuxVsr87ti9HTTq51V+joRfEwQCFWc/cltZQ8fBrN16I5CJxw
-	 76YWwzg36XtRxebobVqEV+MiDOJATFNPLQq4vKDSKiom21x1hreLhS9AGtDshY+v00Koy
-	 WcdDfbxeDswnUQwLTA4nM63z4TZ+4iCa2rKLpM74hWrnt8HgUM56DvVmpnzxjtQkvL1kQ
-	 qCSsde1q0Qhfwq249JpuOc6AV80TyJZDTejumCc4eIcn0Y8a5ggJ7pcDjaa11LaFMnQ==
+	t=1796217069;
+	b=Xalb7AjGLjaD8CxNBojTERCucBsAOW+cHBtWygCh9U92+6Q7Kcx1dmtIhpLvv1KW/aIf
+	 xmDETXMo2b6C7+fVC8dp/S9sajH0HWXWNnCSfUnkTVcG0Yd+02OR/11+2udicPxtgQzCM
+	 kDyaKcQRhJHXpikjodzB0uqvJZ7mKTH7vAWt94B/RIKIPn65jr1U9wQNxlleKD5qil5LD
+	 NJ0NiG4x4FL8ZbRiRFzlfnuMW249m2uhETLziYCJJfAyZZfl+KHZ+aNIrs5x8biR5bliX
+	 GSwbtXQzQvrVxp2rFzh1HvjUUt+vJqZGwYwX66eI0pjRmavoZx1O7pj1WXUnYbQYoyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217069;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=NURehbO5X9p1Xt196bD3n55+sKFoOoC4tqiQZsPUYQs=;
-	b=evxXJ2hUybjle0WgB8UAIvVwMaQwsCbXbbJJROhcp/jBLifcfPI0KhtXySDUGrTbKKK7
-	 SRYn/tzDULbMpYLQJ3jbo+PgNNsMUqiPQRpMr6uuba8tzkZUz1juYObYsiEiPGLKK0k7r
-	 tVCO3HUGZJ8GUTjw0jSWSuLFk6ULkrxD9iOgI/ZBc91mBJW14i4aiX4GkKY0Dw4H0WxwB
-	 ypkUZb5hlvSl2V0Vqul0reFZDSSwzXigcbJU7j/ndFwlug07RA10RrQvIkIkZwkcaKq++
-	 94cyjlYP03kEKm0ybpfDwkLtDIdUmDiODfcA13fBxiY5ZZzxrRNVtNy8akNqT1rYd/A==
+	bh=/EfQroKVsLy/83ny2tFGCpH9KO9U7qqLqxcMsh54o1w=;
+	b=tmUzKz3bNBt+V+Cfs2P32aCt7dxsxUlCYBK119447xAfzKsX8DaWtf+FDs2qYIrSWGom
+	 nrWzocHLYIdUR4YF1CawF98PR/oAmNNggs7W/pzaYVUVEfD+05ypXv6cKXLuo8xgGM9L/
+	 MMgAIFbWM53neowo4Ro04OwNcEthvMNxrFPicmdvyHFnXTUPyz1cRvkKxAQ5eVYv4PkAd
+	 rk/lSTDNspA4qzw0r1/oQqDsmb2gQCptrIgoHio//pZcUsjU0fSJAI637pZfYjHlNpMnM
+	 /d7J+cvTXMeW0N2KaWicTzLUYtkaJiWDWz3S96K8qfGutwgoQK0Yt715PO32M7zS55g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW7Gm3B0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP9Po8Vl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11B3606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 13:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5583E606A331
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 13:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW7Gm3B0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E079B1F000C1;
-	Wed,  2 Dec 2026 13:10:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP9Po8Vl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C68B1F00893;
+	Wed,  2 Dec 2026 13:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217046;
-	bh=NURehbO5X9p1Xt196bD3n55+sKFoOoC4tqiQZsPUYQs=;
+	s=k20260515; t=1796217068;
+	bh=/EfQroKVsLy/83ny2tFGCpH9KO9U7qqLqxcMsh54o1w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RW7Gm3B0bxaGxZrSk3IAxT1Uc1QKMSwgA8mpAcGxHocxkf42dkrX0MobbUgdaqDkl
-	 Ra7CxpDsS+5ksPOM4zoy7uMBQIIGn/U5LMsanrHP/j2unR+EWK2iihNFYGgl3BeMzt
-	 2Nwz5IJE4WZSSSf4Tm6DqsWo8Wm5s2CQ1z2Jl1cIP2Xh/D4R3WU8WJ2fkjOKDJzooJ
-	 UPXDcc4G3x3gg3vUT341H9um7hjKFcnxbdISajNvUrIrp82+eaxDdnmHwg04kLuOCm
-	 d9sMiALJWn38TGFEW5X0ObLWLahmWbK1CdSS0NIuG9U0n9pJ5sGgZyzJIkXVY5275P
-	 xlyjkmoYLh15A==
-Message-ID: <1de22d69-ec28-453c-90f8-24f5f0f3d63e@kernel.org>
-Date: Wed, 2 Dec 2026 14:10:38 +0100
+	b=hP9Po8Vlw0NmKl6hV81+sS0x/pkrFNBhjzfVkGAmgc9VeZFs+M+UVFXEBVEinTCoP
+	 MDUKOecGImczD+A+8JR24RwtsYreBN4preOMGPcOG8tf/DmMoibV7caUo+tdWr/a3x
+	 +w1EH0DwoGw6puDeRjyP4SH+dryH4GrZepACCdVEikToj5Obr1vUeFgghadLSsaq0t
+	 x/MraPWCYan8MgpcqL8BXRltdKTZtdo7FPmAouXJ7WbjF8Z2bHJSzZL3qbFasvowO8
+	 A+DoxmMp3QJdH2jUIjvnBLaQ8Sl0fkjeuO2VuEajD/Gxskru/mfIBPXnePm7sSW6Me
+	 arSNx4o8RUxiQ==
+Message-ID: <3b2eee6b-ee12-4648-8451-54809e93ca07@kernel.org>
+Date: Wed, 2 Dec 2026 14:11:02 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -54,19 +54,17 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 2/2] ASoC: wm8994: Put the MCLK clocks when the codec is
  unbound
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: arina.kharlamova@mbzuai.ac.ae, Kevin Lu <kevin-lu@ti.com>,
+To: arina.kharlamova@mbzuai.ac.ae, Kevin Lu <kevin-lu@ti.com>,
  Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>,
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
  Peter Rosin <peda@lysator.liu.se>,
  Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Shenghao Ding <shenghao-ding@ti.com>, linux-sound@vger.kernel.org,
- patches@opensource.cirrus.com
+ Charles Keepax <ckeepax@opensource.cirrus.com>,
+ Shenghao Ding <shenghao-ding@ti.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com
 References: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
  <20261201-s2p-lpr-asoc-v1-2-bd21e3a7a9ae@mbzuai.ac.ae>
- <60ac068f-94d1-43fe-89ba-8c6868e66d7d@kernel.org>
- <axAHzIYdefdhQ+kY@opensource.cirrus.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -112,36 +110,29 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <axAHzIYdefdhQ+kY@opensource.cirrus.com>
+In-Reply-To: <20261201-s2p-lpr-asoc-v1-2-bd21e3a7a9ae@mbzuai.ac.ae>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 12:58, Charles Keepax wrote:
-> On Wed, Dec 02, 2026 at 12:24:29PM +0100, Krzysztof Kozlowski wrote:
->> On 01/12/2026 20:25, Arina Kharlamova via B4 Relay wrote:
->>>  static int wm8994_probe(struct platform_device *pdev)
->>>  {
->>>  	struct wm8994_priv *wm8994;
->>> @@ -4720,13 +4727,17 @@ static int wm8994_probe(struct platform_device *pdev)
->>>  	wm8994->mclk[WM8994_MCLK1].id = "MCLK1";
->>>  	wm8994->mclk[WM8994_MCLK2].id = "MCLK2";
->>>  
->>> -	ret = devm_clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
->>> -					 wm8994->mclk);
->>> +	ret = clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
->>> +				    wm8994->mclk);
->>
->>
->> I don't get why the clocks are get on the parent device, looks like some
->> copy-paste code, so I think this should be fixed instead by
->> devm_clk_bulk_get_optional() on this device, not on the parent.
+On 01/12/2026 20:25, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> I believe this is because its an MFD and uses a node for
-> the whole chip. Maybe could do something with copying the fwnode
-> to the child first the getting against yourself but not really
-> thought through if that would work.
+> wm8994_probe() gets MCLK1 and MCLK2 with devm_clk_bulk_get_optional()
+> on the parent MFD device, but the clk_bulk_data array is in the codec
+> private data. When the codec is unbound the array is freed while the
+> devres entry of the parent still points to it, and clk_bulk_put() then
+> uses the freed array when the parent goes away. Each new codec probe
+> also adds another entry to the parent.
+> 
+> Get the clocks with clk_bulk_get_optional() and put them from a devm
+> action of the codec device.
+> 
+> Fixes: 419e2f508336 ("ASoC: wm8994: Add support for setting MCLK clock rate")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+>  sound/soc/codecs/wm8994.c | 15 +++++++++++++--
 
-Indeed
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
