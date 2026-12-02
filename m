@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181930;
-	b=PgltkYZpxNv7ucA1ApvHDNV23ZcCeohJ4dDHo3pD3pzCrImMR8SfQEgdHXFvRjsqQAKK
-	 r7Y4w8jxITP+Uk4qLE1I+7wQvM/FXOSookjY1gbfDb4yhkZkmWNW1Qvf0bJeSOoe3G0tH
-	 wrHaqLPlhDubitPzFiI3WyxnOybCto8ZxCLXeTwX45K4KKil3oIYG66sh9VT+4ZcsFMe+
-	 RGXlS2EjRZLTnwBJrUGrvR5t5h3+acFvi0IUJZWqcMnrf1eLpnxThHTGrc4/XmphHarJN
-	 JMtaa3l8ZWMPp7PfJf08ZSFyfNs52OxDPBgc669j01krucUCLfzVNM9CYaJbF+PhyAQ==
+	t=1796181945;
+	b=NaJQMHL7pKN8/5YsEWNasvKpsUJQ9Qa/CUoiAyxqgMagVbc35Piou5RrSFz+gdi8B1t2
+	 cnX5Dgu/eZ1VJeyX+48DwoRRsIxVOpKLBR3/FqOq/dMUvUrlxeAwQ3Q1I8miF2iCQQHEO
+	 +X7kGuT/XpXuGfx6EgeqohzySenDl9b8vwlb7MvZArB/lgLA17R4N4TI4Saq2BI837fCY
+	 47ZshW6gqNLmWIn8xq7JeQnXt/AO7VjBdsJyuryvrJ1uD2dDa7x4gX9W/f7iV5/PIiL1q
+	 oikXUXV+p1RdaBtxIWtr1DboyXKVMqfIvsSCoQ4gy9rYXgjlf5YYZ+9eKWgX8hEoNTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181945;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S6GchvwYA5KjWMfcq/JfY9fjqPR76j7oktRZ+yXhOB4=;
-	b=3pH7cXsWtLpfa52hJAyswsoZl8ZkjnBVtKZI4u3kcBZ//Ghlz0UaIWJ7kMAqcY/cC2PL
-	 C9dAZjC49Z7fNz46urCpBVet3UCp/Dr1eesWovrAluD8jPnSOsB64zxuMIjgXLMTVeNIQ
-	 BosypT7XK819TBKJ0g1VZ+u8vIFi/D5+EPfZbtkfvrmXZdf4q7Fx5SLoo5FXE5kvBELaJ
-	 8lXB+dHVtylpDn6cLScpbpmIACDYxaAfxcwHiTFA73/cJy4T5opK5xqnPNvb88YRUGLD+
-	 lbzzcTGoFsF12bsGSDzNOevRpkxrUDLzAezCHIfqRmoJ3Zt0I7Xn6MszfUeTaccrKtg==
+	bh=Fhd2NcnbvjdLLnklxvzIQuv+UgOj+N4+U20g1Z5SmjE=;
+	b=mYNf/nGZFV2IG34/2gBbKvhAELmaHEfAK4s4/iGCBWhTLrizUpv/OrHoZYlPf4uqRTaV
+	 7r1PT/m6IGds9R0eeZISNHIBeYPNyd6OpDDw65ThlfEwB8Yt5JHN59ufQPAXZyoOwAc3r
+	 om+Wp73fRjo7ok1PLLqbH/w6EkQoQwYjyqJAsqX/pivbn2fuNbvxE+GSR25JaxD49fIhq
+	 uPFyFGEwrgMw3OvOdaZdDQeLfkqo5TfgZhFgM1QgQ3L/wKiyb4YSX9m8APn7h6H48UdgZ
+	 iRE06JdRIrtwMOqJ1UeazgwoRCnRMxFM/HXKEpX0ovOWiXnG0I4hYi71BpwNhOJbvBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWE4xWWy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcC4bI9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E34606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1F8606A31A
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWE4xWWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39141F00893;
-	Wed,  2 Dec 2026 03:25:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcC4bI9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE641F00893;
+	Wed,  2 Dec 2026 03:25:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181930;
-	bh=S6GchvwYA5KjWMfcq/JfY9fjqPR76j7oktRZ+yXhOB4=;
+	s=k20260515; t=1796181945;
+	bh=Fhd2NcnbvjdLLnklxvzIQuv+UgOj+N4+U20g1Z5SmjE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MWE4xWWya2YxxRmakN8Cz/KTYax1zoEuSX3B92n5Q8+bk1ULXFFwQ33j4rQu11m49
-	 U7o22TnyxiY1M5t0wulcWO4uN9KkjYQ5Al9NVlptpX30bAppxRxqzS6Q3kZQP5pSmS
-	 c2IphbzgjLbABS5DTXswQgZ/1GhkMxNg085u1eZNgsD4qRu4c9YVHk0memcymq9JDm
-	 rRRyDM2a4jDWIR4RJsKsitrdH/tarAvDFurYI4jxjG2JSxeje2P7zzF5xitR//zG7X
-	 qsHtzi+/JmzGWXi3X2i6v3Lu+PfLOnvomjgI6tZeT/zP2csNZI21huwbBG2tLoUpZZ
-	 gxi2hzCksUrZQ==
-Message-ID: <sashiko-outbox-244774@kernel.org>
+	b=AcC4bI9bzDNmOUoXb+nj3A61eGq1rWq6gLT3FQD0xEqfhu1pY0a7QYH/eFw8maN/Z
+	 FLBRr/T0lqYSIoqoJRq+JP3pmlW41wZDQAHMeH9iPA4XUhVQhp6lIrGrK2/rcl8MHv
+	 l+fdDamA7toHkKhQPoKpGFopqlJCLikIIVuu+j56quXZItJHZjEXurx3V8pL2N1Yee
+	 Fyml32bx9XZ2DZ13/pDE+dlDuy40gUSD/+EEbIOzACfdyQLfwWLGThaqFXXQ2oNu1C
+	 /NME5bBYVl9J5yt0gW2XWh/tX9iu6o9bMJAbMQngLB3K85pl+TjKNya1n7lSfEnUwJ
+	 lELHeM39n+lGQ==
+Message-ID: <sashiko-outbox-244776@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: vx: serialize pipe lifecycle against the threaded
- IRQ pipe walker
+Subject: Re: [PATCH] ALSA: sb: wait for the period timer before freeing the
+ pcm private data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hanxiang Xu" <xuhx@hust.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202101006.1-1-xuhx@hust.edu.cn>
-References: <20261202101006.1-1-xuhx@hust.edu.cn>
+In-Reply-To: <20261202101107.1-1-xuhx@hust.edu.cn>
+References: <20261202101107.1-1-xuhx@hust.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 03:25:29 +0000
+Date: Wed, 02 Dec 2026 03:25:45 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,110 +60,76 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ALSA: vx: pipe->prepared not cleared for prepared streams on
-  hw_free or close
-- [High] ALSA: vx: dangling pipe->substream in vx_pcm_playback_close()
-  with monitoring
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ALSA: sb: incomplete timer sync and re-arm race in
+  emu8k_pcm_timer_func()
 --
 
-commit 06ea28a410c475a5af72a771d6f540168a3d3d78
+commit 16e83ea6e63d3c55432a440185c92457f6a2eb84
 Author: Hanxiang Xu <xuhx@hust.edu.cn>
 
-ALSA: vx: serialize pipe lifecycle against the threaded IRQ pipe walker
+ALSA: sb: wait for the period timer before freeing the pcm private data
 
-This commit adds chip->pcm_lock to serialize pipe allocation, freeing, and
-threaded IRQ updates, and clears pipe->prepared on trigger STOP and SUSPEND.
+This commit adds a timer_shutdown_sync() call in emu8k_pcm_close() before
+freeing the struct snd_emu8k_pcm instance.
 
-> diff --git a/sound/drivers/vx/vx_pcm.c b/sound/drivers/vx/vx_pcm.c
-> index d9b94580704aa..8d4fdf6c153b7 100644
-> --- a/sound/drivers/vx/vx_pcm.c
-> +++ b/sound/drivers/vx/vx_pcm.c
-[ ... ]
-> @@ -564,6 +565,7 @@ static int vx_pcm_playback_close(struct snd_pcm_subst=
-ream *subs)
-> =20
->  	pipe =3D subs->runtime->private_data;
-> =20
-> +	guard(mutex)(&chip->pcm_lock);
->  	if (--pipe->references =3D=3D 0) {
->  		chip->playback_pipes[pipe->number] =3D NULL;
->  		vx_free_pipe(chip, pipe);
-
-[Severity: High]
-When a playback pipe is shared with capture hardware monitoring, does
-closing the playback substream leave a detached pipe->substream pointer
-published in chip->playback_pipes[]?
-
-When capture is open with monitoring enabled, pipe->references is 2 once
-playback opens and sets pipe->substream =3D subs.  If playback closes while
-capture stays open, --pipe->references is 1, so pipe remains in
-chip->playback_pipes[pipe->number] with pipe->substream still pointing at
-subs.  snd_pcm_release_substream() then calls snd_pcm_detach_substream(),
-which frees subs->runtime and sets subs->runtime =3D NULL, so a subsequent
-vx_pcm_update_intr() passing pipe && pipe->substream will dereference a
-NULL subs->runtime in vx_pcm_playback_transfer().
-
-Clearing pipe->substream =3D NULL and pipe->prepared =3D 0 under chip->pcm_=
-lock
-unconditionally in vx_pcm_playback_close() would avoid this.
-
-> @@ -749,6 +751,7 @@ static int vx_pcm_trigger(struct snd_pcm_substream *s=
-ubs, int cmd)
->  		vx_stop_pipe(chip, pipe);
->  		vx_stop_stream(chip, pipe);
->  		chip->pcm_running--;
-> +		pipe->prepared =3D 0;
->  		pipe->running =3D 0;
->  		break;
->  	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+> diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
+> index d2ca70aad1621..3aeef313665e8 100644
+> --- a/sound/isa/sb/emu8000_pcm.c
+> +++ b/sound/isa/sb/emu8000_pcm.c
+> @@ -246,6 +246,7 @@ static int emu8k_pcm_open(struct snd_pcm_substream *s=
+ubs)
+>  static int emu8k_pcm_close(struct snd_pcm_substream *subs)
+>  {
+>  	struct snd_emu8k_pcm *rec =3D subs->runtime->private_data;
+> +	timer_shutdown_sync(&rec->timer);
+>  	kfree(rec);
+>  	subs->runtime->private_data =3D NULL;
+>  	return 0;
 
 [Severity: High]
-Can vx_pcm_update_intr() still read from a freed or NULL runtime->dma_area
-when a stream in SNDRV_PCM_STATE_PREPARED is freed via hw_free or closed?
+Does synchronizing the timer only in emu8k_pcm_close() leave
+emu8k_pcm_timer_func() racing with stop_voice(), emu8k_pcm_hw_free() and
+driver removal?
 
-In the ALSA PCM core, snd_pcm_do_stop() only invokes
-ops->trigger(SNDRV_PCM_TRIGGER_STOP) when snd_pcm_running(substream) is
-true:
+emu8k_pcm_timer_func() unconditionally calls mod_timer() under
+rec->timer_lock without checking rec->timer_running:
 
-sound/core/pcm_native.c:snd_pcm_do_stop() {
-	if (substream->runtime->trigger_master =3D=3D substream &&
-	    snd_pcm_running(substream)) {
-		substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_STOP);
-		substream->runtime->stop_operating =3D true;
-	}
-	return 0; /* unconditionally stop all substreams */
-}
+CPU0                              CPU1
+<softirq>                         emu8k_pcm_trigger(STOP)
+emu8k_pcm_timer_func()              stop_voice()
+  spin_lock(&rec->timer_lock)         spin_lock_irqsave(&rec->timer_lock)
+  (waits for lock)                    timer_delete(&rec->timer)
+                                      rec->timer_running =3D 0
+                                      spin_unlock_irqrestore(...)
+  mod_timer(&rec->timer, ...)
+  spin_unlock(&rec->timer_lock)
+  snd_pcm_period_elapsed(...)     emu8k_pcm_hw_free()
+                                    stop_voice()
+                                      if (rec->timer_running) <-- false!
+                                    emu8k_close_dram(rec->emu)
+                                    snd_util_mem_free(..., rec->block)
 
-If a stream was stopped and re-prepared (or if SNDRV_PCM_TRIGGER_START
-failed after vx_pcm_playback_transfer() queued chunks), pipe->prepared is 1
-while the stream is in SNDRV_PCM_STATE_PREPARED.  On close (or
-SNDRV_PCM_IOCTL_HW_FREE), do_hw_free() frees the managed vmalloc
-runtime->dma_area buffer before vx_pcm_playback_close() takes
-chip->pcm_lock:
+Once rec->timer is re-armed with rec->timer_running set to 0, later
+stop_voice() calls skip timer_delete(&rec->timer).  The 1-jiffy timer
+keeps firing and polling EMU8000_CCCA_READ while the stream is stopped,
+and runs concurrently with emu8k_pcm_hw_free() (which runs before
+emu8k_pcm_close() even during snd_pcm_release_substream()) and
+emu8k_pcm_prepare().
 
-CPU0                                  CPU1 (IRQ thread)
-snd_pcm_release_substream()
-  snd_pcm_drop()
-    /* not running: trigger skipped */
-  do_hw_free()
-    snd_pcm_lib_free_pages()
-      /* vfrees runtime->dma_area */
-                                      vx_pcm_update_intr()
-                                        lock(&chip->pcm_lock)
-                                        vx_pcm_playback_transfer()
-                                          /* pipe->prepared =3D=3D 1 */
-                                          vx_pseudo_dma_write()
-                                            /* reads freed dma_area */
-  vx_pcm_playback_close()
-    lock(&chip->pcm_lock)
+In addition, if the driver is removed while userspace holds an open PCM
+file descriptor, snd_emu8000_remove() -> snd_device_free() runs
+snd_pcm_dev_disconnect() (which calls snd_pcm_stop() and
+snd_pcm_sync_stop(), not emu8k_pcm_close()) and then frees the substream
+in snd_pcm_free_stream(), so an in-flight or self-rearmed
+emu8k_pcm_timer_func() still hits a use-after-free on rec->substream.
 
-Providing an .hw_free callback that clears pipe->prepared under
-chip->pcm_lock (or gating transfers in vx_pcm_update_intr() on
-pipe->running) would prevent vx_pcm_playback_transfer() from touching
-runtime->dma_area once hw_free begins.
+Checking rec->timer_running before mod_timer() in emu8k_pcm_timer_func()
+and wiring up a .sync_stop callback in emu8k_pcm_ops that calls
+timer_delete_sync(&rec->timer) would cover non-closing stops, hw_free,
+and device disconnect as well.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202101006.1-1-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202101107.1-1-=
 xuhx@hust.edu.cn?part=3D1
