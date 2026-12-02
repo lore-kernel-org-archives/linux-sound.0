@@ -1,57 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180365;
-	b=o4JBJJcJfkaqx+IGVTMt/LVXAjNcf8dqsrlsCNVPALH/K3cehGvQa6FxPD6i6DsiKghl
-	 /Uah4/eBO6WwPTwUq48BgMuD9tPmsuUjZ5xrh9ExcVaWu5ZfvBIVDOivqeRb+u6FwptWV
-	 vyH6+yMNGdLAxk2jA8skNRGjfAObBiVUUKjhzete22Cxlv7fh0K5EJ/nXqxnruPO89fGe
-	 p2SzpDensrMO5qpW/yKJrXepoBLSajScWUY52k3qveD2aOZLQLXM2W5+pToVWzNi1JQJJ
-	 FJPCOy8ExSldtmx6WT3QiakT9HemecXJyWR3APZfg2eQksT7+dCQWToG/nw2i2pv5fQ==
+	t=1796180512;
+	b=pd0uQ5wqBSBrTVK0547KNLq91wB7ImAOfkFj9LfohpQWJd26QYzoC7L6F8PTP+aFcuC1
+	 PeJKjWEZM/2UsHjR95Sq2Umh/RFPsrqDwSlrsEJoOOPL/39HgEmcgnzmEE0rdfT7t2Pqd
+	 pivxK+YTkd4gvm9CyGGfMjwQxifU/PeE8hDbNwy/cJKskGLlmc2ysSQ995VN6yWTacpTc
+	 JP5Sc5MUBrjmWwWvyoHSkczSuwPNs7zhstHhRte3YXRBQ92t1FuKKLs6RGlGR3doy5tos
+	 CI+PyepA8djDx1uWhMin41g+F7x1Yo7u16st2PJuNNRPuhh08aMk6fLi5nAFut06MgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180365;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QMO0MBxFT6GM+VhqtgH0PBDjazyaa3hgyyIsV4ZpFSg=;
-	b=kbihW2ZZDtcJ4h173ad3BYgVv8TKDw+dKs2bTcpyXzTNDflZ9nssPKTI7r52I+xnwkUi
-	 5MWZdtGkUGg6Qpi8e9v4kIR9uG6uFf1QAQKLu5TUEb0bCaHXkz4+UXGItpag66lEfUFd9
-	 t7kZmE13GsZBuopW6cKNPRtHvu53HVA25svABtUDWdhYRfg+N3yIPANq/GEiznsOKdL1y
-	 fqEE7p3E1U6s1l4D4M0yFthdUBf/u+d289Oh8nD711HibcRdOB/NxBdRBhEr0L1wl6hKs
-	 w67qouizsFSgm83d857WIE+MKv/mGVt8rFCTsR62rbfgva3PX1VA+l/9xzUZbRWWntQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180512;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=NXWN5eArJaaZiqkRTLvj6CP8gPE1PgKdK3ZJFx7Jxdw=;
+	b=OQA8xOW4LUphqNTpE4meYLQ1VRNSieG4XyQSDGBZPw4SR5yr/RqlbtUq2VQiDJ8+KGgQ
+	 CtLFm87IomqO65pGi2CSWRQNLPRwBA1dLYu/H5A6kwCvsSCBIBTEVdv0X1S+HWpO2wcw+
+	 cg3GtGQF2c4Z2Paz7AyGNCM6XPSdFElXvaig8H0tPpIvFXTdVlUlta3WxmHqaFuUSfmVD
+	 +X8JxB8Zd8E+7k/ZbWcEKXvQI+A6PAyhZXl8ICsCoFxXWgwOAWYX+eE3Q4igHk3QLYkNs
+	 +MOAsA6RhIkfZSMeLuZHPrcLEd8h5ZBVXVioUQvn+bjzJEu5xRMhFBBDArK//nhaNLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU2IzeX1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D79606A322
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 02:59:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU2IzeX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D62841F000C1;
-	Wed,  2 Dec 2026 02:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796180364;
-	bh=QMO0MBxFT6GM+VhqtgH0PBDjazyaa3hgyyIsV4ZpFSg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gU2IzeX17AAqCXo3SaelfwnoLk+ZXL+y//3ExE5mLwvijOCBQz5UFN7G+SJXWnZo3
-	 zNJh7CKFNz10ji8BOT/UUbeM0NI3JjYrIqim9qQyjvaWZKruIu6sMk5ub9d0f7NdVY
-	 QFBcNUHXOpsKgyZxrK/R6unyB/wBvByNRvg9fC25rLUQcLsTsi7qh9c/qzI1jAOCXB
-	 vvyC2CX/P1HjRFRehp/5L6Ra4lVXb3KLSWCZP5B17KYsbluzhO+nyf5IIkFRKyEYvh
-	 PJadr730yM4+8Obn/3RLq1OCoQzaBeoAqxgaHxBAUFIIy8NpRSSuXDbRal0Aj/s/UT
-	 QBQJk+DqM0pAw==
-Message-ID: <sashiko-outbox-244738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: intel: atom: SST: clear the compress drain
- callbacks on close and gate them on the stream status (uaf of
- snd_compr_stream)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hanxiang Xu" <xuhx@hust.edu.cn>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202021739.1-1-xuhx@hust.edu.cn>
-References: <20261202021739.1-1-xuhx@hust.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:59:24 +0000
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A858F606A323;
+	Wed,  2 Dec 2026 03:01:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A858F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMDWGswcig9rSVM4AA--.7540S2;
+	Wed, 02 Dec 2026 11:01:48 +0800 (CST)
+Received: from [222.20.126.109] (unknown [222.20.126.109])
+	by gateway (Coremail) with SMTP id _____wAHnRUYig9rJIg4AA--.32907S2;
+	Wed, 02 Dec 2026 11:01:45 +0800 (CST)
+From: Hanxiang Xu <xuhx@hust.edu.cn>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/3] ALSA: core: serialize card disconnect against concurrent free
+Date: Wed, 02 Dec 2026 09:30:00 +0800
+Message-ID: <20261202093000.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,50 +47,136 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMDWGswcig9rSVM4AA--.7540S2
+Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxAw43KF18KryUXF1rAr1fWFg_yoW5Kw15pF
+	9Iq3y3GryxWrsakwn3uF1IgF1UA3s7u3WUW3yrW34UGr1YkrWYvrWDKryUuryrW393Gr45
+	Xry5X395KFy5JaUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
+	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
+	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
+	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
+	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
+	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
+	CI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI
+	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
+	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: intel: atom: missing Fixes trailer in commit message
---
+snd_card_disconnect() early-returns when card->shutdown is already
+set, and otherwise runs its whole teardown body with no serialization
+and no reference held on the card.  A concurrent snd_card_free() can
+therefore act on a half-disconnected card, and the release phase
+(snd_card_do_free() -> snd_device_free_all() -> kfree(card)) can fire
+while the disconnect loop is still walking card->devices, because the
+last card reference is dropped by a device_del() inside the disconnect
+itself.
 
-commit 8b22e969b6edb39c81e25e25be00f9bd0eddc9fb
-Author: Hanxiang Xu <xuhx@hust.edu.cn>
+Add card->disconnect_mutex and hold it for the whole
+snd_card_disconnect() body, so a concurrent caller waits for an
+in-flight disconnect to finish instead of acting on a half-state, and
+pin the card with get_device()/put_device() for the duration of the
+teardown.
 
-> ASoC: intel: atom: SST: clear the compress drain callbacks on close and g=
-ate them on the stream status (uaf of snd_compr_stream)
->
-> sst_cdev_open() registers four callbacks into the persistent DSP
-> stream slot, but sst_cdev_close() clears only the compr_cb pair and
-> leaves drain_notify/drain_cb_param armed, and never clears the slot's
-> pipe_id.  process_fw_async_msg() dispatches IPC_IA_DRAIN_STREAM_MRFLD
-> purely on "pipe_id matches, drain_notify !=3D NULL" with no status
-> check, so a drain completion that arrives after the close path has
-> run snd_compr_free() - which kfrees the runtime and the
-> snd_compr_file containing the cstream - is dispatched as
-> sst_drain_notify(cstream) -> snd_compr_drain_notify(), writing the
-> freed cstream->runtime->state and waking the freed runtime->sleep.
-> SST implements non-blocking drain, so "drain, then close while the
-> firmware is still draining" is a routine user sequence, and nothing
-> synchronizes the threaded IRQ on this path.
->
-> Clear all four callbacks plus pipe_id in sst_cdev_close() and drain
-> in-flight completions with synchronize_irq(ctx->irq_num) before
-> returning; gate the DRAIN branch on STREAM_RUNNING like the
-> PERIOD_ELAPSED branch already does.
->
-> Also reproduced on 7.4.0-rc5: 104 slab-use-after-free reports
-> (49 in sst_drain_notify itself) with a KASAN kernel; negative control
-> (callbacks never armed) clean.
->
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+---
+ include/sound/core.h |  1 +
+ sound/core/init.c | 47 +++++++++++++++++++++++++++++------------------
 
-[Severity: Low]
-Since this fixes the missing drain callback cleanup in sst_cdev_close() and
-is tagged for stable, should it include a Fixes: tag?
+diff --git a/include/sound/core.h b/include/sound/core.h
+index d658496..3d98cff 100644
+--- a/include/sound/core.h
++++ b/include/sound/core.h
+@@ -140,6 +140,7 @@
+ 								state */
+ 	spinlock_t files_lock;		/* lock the files for this card */
+ 	int shutdown;			/* this card is going down */
++	struct mutex disconnect_mutex;	/* serializes disconnect/free/register */
+ 	struct completion *release_completion;
+ 	struct device *dev;		/* device assigned to this card */
+ 	struct device card_dev;		/* cardX object for sysfs */
 
-  Fixes: 7adab122a57c ("ASoC: Intel: sst - add compressed ops handling")
+diff --git a/sound/core/init.c b/sound/core/init.c
+index d518cb8..df0c759 100644
+--- a/sound/core/init.c
++++ b/sound/core/init.c
+@@ -318,6 +318,7 @@
+ 	xa_init(&card->ctl_hash);
+ #endif
+ 	spin_lock_init(&card->files_lock);
++	mutex_init(&card->disconnect_mutex);
+ 	INIT_LIST_HEAD(&card->files_list);
+ 	mutex_init(&card->memory_mutex);
+ #ifdef CONFIG_PM
+@@ -493,24 +494,32 @@
+ 	if (!card)
+ 		return;
+ 
+-	scoped_guard(spinlock, &card->files_lock) {
+-		if (card->shutdown)
+-			return;
+-		card->shutdown = 1;
+-
+-		/* replace file->f_op with special dummy operations */
+-		list_for_each_entry(mfile, &card->files_list, list) {
+-			/* it's critical part, use endless loop */
+-			/* we have no room to fail */
+-			mfile->disconnected_f_op = mfile->file->f_op;
+-
+-			scoped_guard(spinlock, &shutdown_lock)
+-				list_add(&mfile->shutdown_list, &shutdown_files);
+-
+-			mfile->file->f_op = &snd_shutdown_f_ops;
+-			fops_get(mfile->file->f_op);
+-		}
+-	}
++	mutex_lock(&card->disconnect_mutex);
++	get_device(&card->card_dev);
++
++	spin_lock(&card->files_lock);
++	if (card->shutdown) {
++		spin_unlock(&card->files_lock);
++		put_device(&card->card_dev);
++		mutex_unlock(&card->disconnect_mutex);
++		return;
++	}
++	card->shutdown = 1;
++
++	/* replace file->f_op with special dummy operations */
++	list_for_each_entry(mfile, &card->files_list, list) {
++		/* it's critical part, use endless loop */
++		/* we have no room to fail */
++		mfile->disconnected_f_op = mfile->file->f_op;
++
++		spin_lock(&shutdown_lock);
++		list_add(&mfile->shutdown_list, &shutdown_files);
++		spin_unlock(&shutdown_lock);
++
++		mfile->file->f_op = &snd_shutdown_f_ops;
++		fops_get(mfile->file->f_op);
++	}
++	spin_unlock(&card->files_lock);
+ 
+ #ifdef CONFIG_PM
+ 	/* wake up sleepers here before other callbacks for avoiding potential
+@@ -553,6 +562,8 @@
+ 	/* order card->shutdown store against power_ref read */
+ 	smp_mb();
+ 	snd_power_sync_ref(card);
++	put_device(&card->card_dev);
++	mutex_unlock(&card->disconnect_mutex);
+ }
+ EXPORT_SYMBOL(snd_card_disconnect);
+ 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202021739.1-1-=
-xuhx@hust.edu.cn?part=3D1
+-- 
+2.43.0
+
