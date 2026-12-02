@@ -1,63 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224729;
-	b=yaLQL1ek6BI1/a9DaNrjQSXGN1X67ziao0zaWaEaxZ0WuiQ2SNxYFEJItk1wmUnyIjzu
-	 viTizRR46JF2e0+grsbQx6gyj1OJHHuIuHzRQG3fU0NWyueTJjT5g3W0iDl90zT7C/bHG
-	 9HkwV0yc0xkFFr4qFEgV6j0RZ+IG/s8Q9fIF8b6MW+7LJYY+lrnFUuP+n02JiBsJlt5w2
-	 Uk06KS4V9IBYsVbN/RD5aq/ss4Io7K4AgKocXocavLgDYot0TtzRLcJGYi4VojF+UY2ua
-	 fjw3aTrWtHs6mcIUKs+9X7sytanONFj9MlGly7ZkfXNBrfP51bxkOFuG1meJu2n8aVw==
+	t=1796225487;
+	b=v0mD0pnU2FS8ZxwDCrIUOxD+XIEc4XUr8BFN50YN2x6ydqBNuHwqs35JYn7mySU9Y1VB
+	 ZkNtmYVDkromLR7HJpnfHvYOvS/91dH4yGBipiKjoJRldFNwlBJgSYmXJb/k3+CyEj1dE
+	 Q6RL0E84QjFBT4jIIKKZ77W+XwHltyYiqe93Qme8c5bH9jEw+dP+hxLO2Eh5u/RryY6q1
+	 8PY9JHrj9ofeifh3ah8ihMpRQoqBHC+qYoxaRQP3csI8MuyIQaMkIrguEacDcuuz7q6k5
+	 Rd7kZiGuqv+HnodG2LLVvf07SeAsCZvJ+Oe5vQ6lEKmqc46658qfO18i1QXknJtU63g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224729;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6yOQSaKyb4uqSfxAus/30rc6+P0JBfSs8N/dTBxeGkY=;
-	b=z1gFS0BPVzM/7qmEeY54PDudx+eP21DknOWS9GEpjFMcKe/HTWAe6voTMnCaElXBUDg2
-	 LLofa74YyiG7YUwLo+ICDBGtLyUCPqxfLoP3U9Y7XXA+eCY//gdKvR0v5edohQYPyboGr
-	 DJEVardji4hkKFLbTr5iiGA3M4NNZSAwnrxBsRsuzf2P0wZgNk/WFByQCAOD30Nf/WqXe
-	 jfqi42I0BAS56F4dV5L4tJZh/e+LenDoYrOQHvjjOzq4fsqm7gjBnJZeDYiVGyQ33iMtx
-	 20Y0zk90vaC2+OjZO5uKxMuM8FSbMINcNO3udFY78pD6FczwYFvfyJlWuwxIQcl2DfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225487;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=4Qh1SNk5D/SkQgmzyJIVfbfjHla3hFYxhCj1X/tnOcI=;
+	b=GqvN67kkQtb1vW2QMO8MyItpVHZGl9UM4vXsX+PQ1qZb7HR5ehV8AIGWA1EWmijKT68u
+	 s2LAZhui+v7woOzghZegzDnTeu5dfwSqPSYJKHZoyzk/yf33CgCDG/p675Q8Q2u7w8BSB
+	 piAl2xb5sBOXclaMpIDPQOfBlEDLI/do3OQhu3EFEqi/m5/WHBDDgiZtbDz7SYgtVosd6
+	 VPJEllv/JXSCmsOj79LHUgO9MRlwi2JrBGIrB2XkdL5eBhqMmatBPnlPWhEcvzMBhw+bp
+	 zFQD7PZb86m7ZE4UvTg1lPyynxPFYv2RkIJ4s5bJV+08vJqFFDWctOwpV9epAxQb1xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S3AtVdFM;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 662A4606A327;
-	Wed,  2 Dec 2026 15:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662A4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=esGnP4+y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Ad24no6";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=esGnP4+y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Ad24no6";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A42606A332;
+	Wed,  2 Dec 2026 15:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8A42606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S3AtVdFM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=6yOQSaKyb4uqSfxAus/30rc6+P0JBfSs8N
-	/dTBxeGkY=; b=S3AtVdFMGOsRFriGQzxnY6vjlfnygdlTDm7BrAFd0LJcMKA3Ll
-	rzHBYgpLutAoUFSV7u/R2J/O2AnZbzNVQgIUzmQdIDNhtWKcwVRvw8x4RvV50W/1
-	fpJ7eQl5JD4KIOsCmYucjRTOy+mkmfNj76HYYYqGcyK8u7DGtOlxdRKmc=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXDjPPNhBr_qsdAQ--.3416S2;
-	Wed, 02 Dec 2026 23:18:40 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=esGnP4+y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Ad24no6;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=esGnP4+y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Ad24no6
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0BE82201C4;
+	Wed,  2 Dec 2026 15:31:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796225485; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4Qh1SNk5D/SkQgmzyJIVfbfjHla3hFYxhCj1X/tnOcI=;
+	b=esGnP4+yHO9R2ZTDkb0HlxCu13uHVV4hWSVH/yK4diFvwolGeRsgmMjF0OCN1vMLL45UHH
+	QU2vwQt18UKYP5oquarcnNuhsOLOSF6ABpIC+c4Y0zuIKTP6ksJmIHXhTPl4/l70hVtfsV
+	x9jGjRLXuh9Kmki8jYe6Tc/p+sD6AqY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796225485;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4Qh1SNk5D/SkQgmzyJIVfbfjHla3hFYxhCj1X/tnOcI=;
+	b=/Ad24no6DeFRXMWVzyKw5LIjr9tnWqWSsX4LFg7q8x44snGdnlFjH8kOr75U8ms10lUeLV
+	su3FFsn7K8UphSCQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796225485; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4Qh1SNk5D/SkQgmzyJIVfbfjHla3hFYxhCj1X/tnOcI=;
+	b=esGnP4+yHO9R2ZTDkb0HlxCu13uHVV4hWSVH/yK4diFvwolGeRsgmMjF0OCN1vMLL45UHH
+	QU2vwQt18UKYP5oquarcnNuhsOLOSF6ABpIC+c4Y0zuIKTP6ksJmIHXhTPl4/l70hVtfsV
+	x9jGjRLXuh9Kmki8jYe6Tc/p+sD6AqY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796225485;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4Qh1SNk5D/SkQgmzyJIVfbfjHla3hFYxhCj1X/tnOcI=;
+	b=/Ad24no6DeFRXMWVzyKw5LIjr9tnWqWSsX4LFg7q8x44snGdnlFjH8kOr75U8ms10lUeLV
+	su3FFsn7K8UphSCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AE44A1348F;
+	Wed,  2 Dec 2026 15:31:24 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id iN40Icw5EGsJJAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 15:31:24 +0000
+Date: Wed, 02 Dec 2026 16:31:24 +0100
+Message-ID: <87qzfzwvg3.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
 	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
-Date: Wed,  2 Dec 2026 23:18:39 +0800
-Message-ID: <20261202151839.699832-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <7b3b306d-ca17-46db-8871-94df0c6a7509@oss.qualcomm.com>
-References: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn> <7b3b306d-ca17-46db-8871-94df0c6a7509@oss.qualcomm.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] ALSA: pcm: Clear mmap tail padding to avoid info leak
+In-Reply-To: <20261202140117.1164633-4-ahmedabdelmoumen05@gmail.com>
+References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
+	<20261202140117.1164633-4-ahmedabdelmoumen05@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,45 +112,44 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCXDjPPNhBr_qsdAQ--.3416S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Jw43ArWkCr4fCrWfXw1xGrg_yoWkZwcEka
-	nrW3Z7J34qyFZxJrsxGr48tF93tay5uasY9ry8XF12grWDAFWDCFykt347AFy8G39Yyry8
-	Gw1FvrykCF47GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbVkYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVW8JVWxJw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7IU8WxR3UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKJcrgAPs9
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6]
+X-Spam-Score: -12.30
 
-Prepared with an LLM assistant; I verified every claim below.
-Srini: NAK accepted, I withdraw this patch.
+On Wed, 02 Dec 2026 15:01:17 +0100,
+Ahmed Abdelmoemen wrote:
+> 
+> snd_pcm_mmap_data() validates the request against
+> PAGE_ALIGN(runtime->dma_bytes), so when the logical buffer is smaller
+> than a page (e.g. 512 bytes via OSS SETFRAGMENT) userspace may map the
+> whole page. The tail padding is backed by the same page and may hold
+> data from prior use of the buffer. hw_params zeroes
+> PAGE_ALIGN(dma_bytes) for MMAP-capable streams, but a stream mapped
+> through the OSS path can be exposed without that memset having run.
 
-Auditing the DTs: "widgets" appears in exactly five in-tree DTs, all
-msm8916 boards under qcom,apq8016-sbc-sndcard (grep -rln 'widgets'
-arch/arm64/boot/dts/qcom/*.dts): alcatel-idol347:278, longcheer-l8910:271,
-wingtech-wt86518:57, wingtech-wt86528:98, wingtech-wt88047:225.  No DT
-using qcom,sm8250.yaml declares it, so you are right that the patch
-documents a property with no consumer under that binding.
+Hmm, how does it happen?
 
-The consumer is the board I hit this on: a sound node with
-  compatible = "qcom,sm8750-sndcard", "qcom,sm8450-sndcard";
-  widgets = "Speaker", "Left Speaker", "Speaker", "Right Speaker";
-That DT is not upstream, and qcom,sm8250.yaml:157 sets
-additionalProperties: false, so such a node fails dtbs_check while
-"widgets" is undocumented.  The binding change belongs in the board
-series that adds the consumer; I will carry it there.  If a real
-consumer under this binding lands later, is the acceptable form
-documenting "widgets" in qcom,sm8250.yaml with that consumer's series,
-or only in a board-specific binding?
 
+Takashi
