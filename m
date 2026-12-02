@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207099;
-	b=zABfQRkm6H2u9ftRQnzSNsGAwP9AK/QZPzOXDylXOMcWr9VhXKDyCaq7dx8g9KZNghvJ
-	 nv1mKRNESTuQYXHM3lqFbMOuMiqVo6X5klbxBd74t6pAKtDrl4Xi+WTS1pDxg81QJJRB0
-	 nU/X40efyjFNJZ0LdSa/eRoRkSQUwR2iOiIvQq3TF/JXDxnJWz/W2auj7YaU7CEIM99wO
-	 fr6sZgP3HDeSCVkybCtBs8umWLjXdkPZwCQUBGLbT8ZqxdokMA12HIHnQ0KEPsTuta4eX
-	 BmQNAEdVsD//beQTa2t06eeA2bvZETHXS9YBqggNYZzrS/VrMoMq868Dj2WC54TFZTA==
+	t=1796207298;
+	b=xxGWXm7eV+Erb7s/lXtzmc28GLflFzgLVQ05PMRz8JmbnOo/im4k3/DMW87Pb7fXKnmQ
+	 2lfsYkmAoj21XNx+hixOc9f3f/HUpRcHjTlk50pUjYoh7HT1pEm23junlahff9MjvaBw0
+	 27cT6GghG0TEnDqba6rnwNGr8fCNHtZhrTKRozggIx3afAtsLGVxQoaThMPL0O9k1syAZ
+	 f0elP5EIzSV4oZiTYIie30uOYBoQnhov+WklaBk1mIJKYF+0NBV3C+FTsg14o0j4q23nh
+	 KdhOMc0HSH2zUwU+kZpkqHhVwF6zu81q0xky2fHIAkfyIEIt79sa8WyXkm77qvf+7UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207099;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9UhrXKkKaAudJ9f2mT/Fdlev45Uybajepy+RF2SP61U=;
-	b=xeBaqJNwTTJiCxqGvjZaBoht1bnApwKPVf1OwyEdhExPFi+JuQ6Wt0JMhvcQdde7FO8/
-	 i7J51y7Twm9YpQVk/EaIHhJvjUjA8ypHhEcn09e8Amb3DTvQGRZp6X/hdogv9pd8JIXyY
-	 S4/1aZc65WrDjGEFLSx4aD6cygc3fnbyOBsdJXLWCULC8PwZfmbxh/MalnrP+hOowo85Q
-	 0C6rwaLydHsnoT4pAgFm60/HwZWqyjApEuu2tfrGWfLRFmis6dEgMYSNwLEdaAL3j3G4a
-	 d/2fetLcMAkW7SDkTUAZZMAmi++5u/zTyN8da1Fswr/wNOO+2VkdSG+VrUyPxIoR25A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207298;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=E/IUqI0lR/cBVAeOH8asIiwIsxPGSIKPjeH0SQZw0PY=;
+	b=aHrP6wiCBjL1tFYy9eY4zJtBjJzb3XZULShJoQI044lxAF1MT0q6eBTdMPLqJHMw2FGY
+	 Iq9wAW3j4wl62eVT7uqraMf3bklS7gMbZiWZzybMtswiv9wUqDmNmZUM6JMskmeyxxrRY
+	 hdk5LUmrzZCSB9+5xLX91K1P5g2W/hQtw4sDeCiTvde24ySWCg43x20Pn5TD/NvGJ0Vzt
+	 f4B/MoY1Ds4H4/j/CKZnSzlIy5bXCIJ4lG56KLkHnaN+JXNIYUpdgtrtGiq47aja4u1Wc
+	 SdjM1qT5lJkq/5PgmCU5PFXVFAvU/GB8eekxI4nD0ctEovxHN46e2+3U9GTqI8Qa4Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6vKNyI1;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWupRfn/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6360A606A322
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 10:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6360A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74379606A32F;
+	Wed,  2 Dec 2026 10:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6vKNyI1
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386cf1041cdso13684632eec.0
-        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 02:24:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796207098; x=1796811898; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9UhrXKkKaAudJ9f2mT/Fdlev45Uybajepy+RF2SP61U=;
-        b=k6vKNyI1AigF675kmpzc885IMG30r31VJ0jLO786dFr3gva5WV0/cR2GVWbqGT/Tt+
-         4Cl/SBCNZztwF2eequhlftIxZvzkmmUHPqDmuoS/nYRS4qSElIffhK2wJgBWVyDKgNPg
-         TQnkKinfUZFrhtORVQ4jBDiOItyvjiCkc6kEOqDDhCXJOOAB+hhGSt4Ye4U7lc2Kg1a2
-         UZ/9GltCvW5cV4JhIa6C0/A7sqdh2becOEfnE3b5X+0A9t1ytBIbOHHbT243Fpfu6mw8
-         Y2gsomFOYO0NQB4+X2K5knpFp3SCws+4Q0RF6++M05tLMAEAySe1DFQTNTpjwUW0zEjs
-         61zQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207098; x=1796811898;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9UhrXKkKaAudJ9f2mT/Fdlev45Uybajepy+RF2SP61U=;
-        b=SlfAGf+99hIDvO6RVsXDc4fwwbH01Wp9w8L1b0SN30fo1AyX97i9bEav30xCeGdJsl
-         L/Qq7Nm6Tz3C4zDtGfoojymOyzc1xeoN3J38rVy2zy3MgM72RbvXLhPcZdt4h3dxu5w5
-         4p5sYjYJLxNEaKvL2MXdjjcV7SJxHH15AwNLekY2R55eFud72fTh0xJsIafxFbB39lHN
-         ltQyuON9XHN2CG/Mrgv+YXXo8kZfGUdpC96S/+G5PRaasaxixdnptHTo8oQJn+Dgnszf
-         ihrRHv4gk8mhQoZ2CuezSrDwyoop+2EzE2SerMiUf0Fy5ajGY/HE1CMptXIPoATVo9mo
-         2mrw==
-X-Forwarded-Encrypted: i=1; AL+hErFUcrwAw3JKbgX55E2wVMSBYs0hyftn3vojwvHDUTgkvMSKiT3PXv7FrN+Q9+vO6r566KgAfL0wUcAm5w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RdFNhwITKT+krapPpfXBM0v+DgGid300TBA3utsOXEZfhSDC3
-	hKRLGqHyMa/We98phUUwPOhmyeWVgkS+h8XIgWAvuz4ZmpBqaH4s87bY
-X-Gm-Gg: AZFdTZesqLObDKXumTdvKv7UH7KVhBdij/Gisscn+r+SKtPeAkWY4kG7jb4sNtFzD4C
-	4I5qam5hISlZ2lSz+qfhywcmRJ5r9lOhoM6+vwgYK9fMekaZQkDadwunXqUdcq/68skC+eGwyjv
-	VYKmiZSa4D5IH/v1VuywXAb9pEyVCtn3ybukveZazi7OtehsG2TgDCc/AtHaJzbfvsdkiCpcUt5
-	QMzv2op/Pho35qA6YBXPG7HsCWxjdIPpLesWHLfOlgKdfbTEHRYN85fiudimtbVScyDKKHSPQv2
-	q1rH5jmu6JZv5fINDcHx9m44YWmcrqzSJiN7+Idvzkl/0+kNeQj9EwvHjhT4VOjcVCG4VN0JWzP
-	qTF15LAy7StvzDUAuH3kJg3ajhU/q9ZZkTrt6vj8SdA5OXN5kHtGykVResDj8OVbxp5wqh2ByhQ
-	EF0XuJYVoAKVNFrMa1PqcvVQ/gWAfsRo3DxqoNgR1BzDzW6TRD6wCpZHSLLPUT3gfc9sbjhQeuF
-	LEUnbJoTvFKkjGIKluIz5VAv5Dtac+uQz7WC9CNE5IiJcqpvHJ6AtbeDJqX5Kh+Fje+gLc3KQ0I
-	8h5Ceux6Sk2DqGQnChKWldgCXJ92AkumBFPzNT1ST3yGZg9TAC/C
-X-Received: by 2002:a05:7301:d183:b0:386:a728:6c11 with SMTP id 5a478bee46e88-386a72872d3mr33725825eec.17.1796207098396;
-        Wed, 02 Dec 2026 02:24:58 -0800 (PST)
-Received: from localhost.localdomain ([103.177.252.234])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm148606136eec.11.2026.12.02.02.24.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:24:58 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	cix-kernel-upstream@cixtech.com,
-	fugang.duan@cixtech.com,
-	gary.yang@cixtech.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda: cix-ipbloq: Fix runtime PM handling on probe failure
-Date: Wed,  2 Dec 2026 10:23:25 +0000
-Message-ID: <20261202102325.4818-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202094026.4432-1-sreekuttan2156239@gmail.com>
-References: <20261202094026.4432-1-sreekuttan2156239@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWupRfn/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE70F1F00A1A;
+	Wed,  2 Dec 2026 10:28:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207297;
+	bh=E/IUqI0lR/cBVAeOH8asIiwIsxPGSIKPjeH0SQZw0PY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WWupRfn/BD9vEznrkqFgB+2E3NTARgZxyH3wDYPeRBNFNul94eHlNmO1DJaHhYbTG
+	 ly1h7iUq3xQK1sY8H2Q48LyQKvWDnMlrtmpcL4e9YBBLzyiQne6DOnZ5AUW2B6BW66
+	 p6T/YO2GEA44bUV88BLQtq6fCoMd0At/q0CfwOCDTKx/SAYC0kOR90uFXxJGzTuUnx
+	 45PPguSavBadMU95god6RpO9N6idoCR7WYNpjekVkvWSXZfiW94cmDEKdJOOcMSIfO
+	 6Jahf6tYRB8Mkk3yrMs8V7GqQ5gCxcuwPscaXaInRQF5qEyIsK6GOj4pyQfiN1dwuM
+	 OIHI0jrmxNQlw==
+Date: Wed, 2 Dec 2026 10:28:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: srini@kernel.org, lgirdwood@gmail.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
+Message-ID: <e20ec8f8-e33a-44f2-beb2-e1198907da8a@sirena.org.uk>
+References: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,86 +59,42 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="CcWO4XxFTppMTfDJ"
+Content-Disposition: inline
+In-Reply-To: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Cookie: Everything you know is wrong!
 
-The driver enables runtime PM before calling
-pm_runtime_resume_and_get().
 
-If cix_ipbloq_hda_init() or cix_ipbloq_hda_probe_codec()
-fails, the runtime PM usage reference must be released.
+--CcWO4XxFTppMTfDJ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-However, calling pm_runtime_put_sync() before freeing the
-ALSA device can trigger runtime suspend and disable the
-controller clocks. The ALSA device cleanup may then access
-controller registers while the clocks are disabled.
+On Wed, Dec 02, 2026 at 08:31:54AM +0800, Qianhui Xu wrote:
+> The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
+> reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
+> and qcom,apq8016-sbc-sndcard.yaml already documents the same property
+> with the same wording.  The qcom,sm8250 binding (which also covers
 
-Disable runtime PM first and keep the controller clocks
-enabled while freeing the ALSA device and card. Then balance
-the runtime PM reference without triggering runtime suspend
-and disable the clocks explicitly.
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-Also disable runtime PM if pm_runtime_resume_and_get()
-fails.
+--CcWO4XxFTppMTfDJ
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: d91e9bd10125 ("ALSA: hda: add CIX IPBLOQ HDA controller support")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- sound/hda/controllers/cix-ipbloq.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
-index f73d6216bce3..10ae8729c312 100644
---- a/sound/hda/controllers/cix-ipbloq.c
-+++ b/sound/hda/controllers/cix-ipbloq.c
-@@ -237,6 +237,7 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
- 	struct cix_ipbloq_hda *hda;
- 	struct snd_card *card;
- 	struct azx *chip;
-+	bool pm_ref = false;
- 	int err;
- 
- 	hda = devm_kzalloc_obj(&pdev->dev, *hda);
-@@ -284,21 +285,37 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
- 	err = pm_runtime_resume_and_get(hda->dev);
- 	if (err < 0) {
- 		dev_err(hda->dev, "runtime resume and get failed, err = %d\n", err);
--		goto out_free_device;
-+		goto out_pm_disable;
- 	}
- 
-+	pm_ref = true;
-+
- 	err = cix_ipbloq_hda_init(hda, chip, pdev);
- 	if (err < 0)
--		goto out_free_device;
-+		goto out_pm_cleanup;
- 
- 	err = cix_ipbloq_hda_probe_codec(hda);
- 	if (err < 0)
--		goto out_free_device;
-+		goto out_pm_cleanup;
- 
- 	pm_runtime_put(hda->dev);
- 
- 	return 0;
- 
-+out_pm_cleanup:
-+	pm_runtime_disable(hda->dev);
-+	snd_device_free(card, chip);
-+	snd_card_free(card);
-+	if (pm_ref) {
-+		pm_runtime_put_noidle(hda->dev);
-+		clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
-+	}
-+	return err;
-+
-+out_pm_disable:
-+	pm_runtime_disable(hda->dev);
-+	goto out_free_device;
-+
- out_free_device:
- 	snd_device_free(card, chip);
- out_free_card:
--- 
-2.55.0
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsP8rwACgkQJNaLcl1U
+h9Ay1gf+JBGQg79eVzVrg7p16lzQwROhAFK511USSb3nysVtfYr1ne9zrjqXVJi4
+0PySBHqCAnZgMYeXadkK47BQwCKbZb/ZxwJOXQbzA1HOIB03nDmiapvRk+ObTZ5h
+N4egjDpOoZkHOyuZtvp8d0gmi0KBqt8mIBUtQKV1OB0qNmdftEijae/Wo05BjxtX
+47y+S8Ac2FAp+bTRXV7ZmWsI7WSmUkCoQLHeeNbmTBzWFci2tFwpMS9uxQIKxTBk
+68l7WL6g+kVhuaiCgVu4F9axH15bOBxgggAtfEkbZNgenOL94yDUGo+Vw8Nw4iTi
+ASiJcF/JeDz56PPDhGxmW19hnxdhEg==
+=QrmK
+-----END PGP SIGNATURE-----
 
+--CcWO4XxFTppMTfDJ--
