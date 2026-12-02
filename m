@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181725;
-	b=4eI8Xz//9HSqCxXdOkfWx2p4D5qvK62wM9atbQlyhgjxOdZigSQoXzWIGTjHNb4I1QC0
-	 k4DdmGZZLv1rZp07UlZ5rqQanzbUAD33cbF+S0kvhKHEZwZ6WwxE3xhiL3vPdwa/mnZ+P
-	 UjL/5+vdZpGSEW2Z4Ie7tBQMYOmbtp7MPZR8zd7f6C9s1juLqY5qqDyxypmeQv50WB8o9
-	 48ErzPf+kKffuD9m6ePNcadDOSDkrQITuPJD6B/7Fg3XJoUSKW9ksxq0WO5Evnx8c20Sq
-	 qWRRpRO0K9hj2P44LTzAjwGN/mMXYIUsbl8AlrmENl5cBlBR9sB/JpSq8TuYJ1qoLNA==
+	t=1796181740;
+	b=oeKe3kKi5YVYQPntGEx5OXgBW2m783/pfRycd/noxoPXhaJR2hUj7l17Bl0hx417ldET
+	 9JJmWjw95nJ2vLOmDh3Pf/NSHAdDHKwE8AAqBNq+Pd0nxhLsghnToZY/0ur5O4T+JVaaH
+	 N+UxtS6RDo+JVqx5H05RHeHlx8ZASYiwOzSFxQzx3AXUJhzoEpA9eQYWfVXTy5kQS0hDK
+	 dQoLQx6xhjvB98NFtGm33ToKm5I8qtaqaJyt0osv6rBW3HXMbBgm2rDu7f9JPe2MQGwnu
+	 x3NV2h9B3ckMCE6Xx9sLgUGiNfL2DBRG1DMzZ33A6Kk7vWp4o/Vx0314OQZe1EUAHkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181740;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vCH7uGJw8nc2VLtiFjyLDYoeecbwzZFJAgx/THUaHXs=;
-	b=TlKpV+MVXw3skJVEf+CpCArkIcSclrAND6hCbKmztA1Mn9kyCSZOjiaiVByYQVc6fTNo
-	 w3sOyt97dz1dEsVWTCGS+OcShDpzcJclzbL9SmbJ+0cHRETPzmivu43U4Y/9QJ/C+O6P0
-	 AFIAbJqKx+848tzjIPIYi76Sii6PlhK0/syusH+bNi1OaHB4i/1+PHqHvT4U8v0+ml0OR
-	 urUrWmVFIf0loZftu742INqsEmah0ab3ittky5M1C5jTi/JU8D3LZkXXHkr14KfLqQQ6x
-	 TmF6fOJpip4ULCmOSbuHiHjxxKTpQBRaWwn9vNw6KSBVFc3oPSK/VqYhsUcihVMeuMQ==
+	bh=hZtL17j8+EiV5s5pNQw/j58wcRKVYZQM0Cwim31elww=;
+	b=eYAPziwXvu+cEXwkQT3gP1jGS7bMtfH/ECQ30bJ40M+k/Ar0EsWBLVRSa7zb0DYuqbpZ
+	 5GnbkKHR+YM7Q6wKDNyWuNLa6phFkHeN1H+bcfPWxN3SMq4x6lRE/t/IMXM0QbI+/TM07
+	 5Z0jI5aie8HWVE2fwkhr608+pBAxcBC0AnrLpRuMhILPlzUqEJB0hZN6mgpmF2G9IG6xC
+	 eKQR3PtSrsIIaVXlVC/CmrouBUlWCD8wewGc0bHAU9o++7Z0fMaHzZLSLtk084FUcc6Zs
+	 V+VlWiTuFqGGcY/ampDdV/MRJXj38f5Fxy58Pb6c/BZGgGqzY2A0WYu/XDKhQHj0OUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkV1FDeR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQ54mEZA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55B2606A32D
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C9A606A32D
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkV1FDeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D0341F00896;
-	Wed,  2 Dec 2026 03:22:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQ54mEZA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69A91F000C1;
+	Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181725;
-	bh=vCH7uGJw8nc2VLtiFjyLDYoeecbwzZFJAgx/THUaHXs=;
+	s=k20260515; t=1796181739;
+	bh=hZtL17j8+EiV5s5pNQw/j58wcRKVYZQM0Cwim31elww=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QkV1FDeRA37TFgEY1YQdLa2aRkWpR/G9PS/f0SzfsC3W4eDdpFif75ar3pTsNUuNZ
-	 tztWfrHi7+UadxgrzVXIMtAFB/nwWVmFVzxQMdNUHq5GweM8Ku0bKLxsUbMUpxpSrv
-	 Vs+/5ssMMQPUlp5aM5jooCmIqKyMgggpJHmeHLcI4CocdS0P6Y4Gmo8HGoK58Q5bKC
-	 UKQDO0AjuQc6tmNGlU17h0NR+lb38wxOSNSWKz37b9GoIyhSKskNq1MOvJSKZVD8NU
-	 iAhNbwkneEC6VHQl7kR76xS9Yd3d6UkQYEmM69SjqwqfEMbhYsWkUfg8w/rz1WHicH
-	 GS2l6l7cnaBtQ==
-Message-ID: <sashiko-outbox-244759@kernel.org>
+	b=FQ54mEZAcq1jFsdvfCbQ3UZ+Ll1xKnaJ008PD1I6zvmldpmtLqhjz9AxrmLHdQvQP
+	 FplToMPRF9pMxlKVr/BhdX5RJ/hAyBCoEms2QwbDuDCiheirXe3EcAWSYWvXm23z0E
+	 C5DX9cm+nNbxMTKtII+Z11sWakBTF2LQ076FNrS997XM4u9zdOIsjLm2czJ/IhpyvG
+	 Svctjd4Me5r6xQUPUlTiEpKnCIzKeKn37d9jxigzA+hsUiSHy/B20vbz4GhNyNl7u+
+	 u4/UXAc8JCqQC/yJLSO0O2TT0sg1BNGFofe6jYbhyJyIzq/Y1aadeooxM4J2JKz0dL
+	 9qsIJsGAiJpNw==
+Message-ID: <sashiko-outbox-244760@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: emu8000: shut down the pcm timer before freeing
- snd_emu8k_pcm
+Subject: Re: [PATCH] ALSA: hwdep: do not free a still-open hwdep on
+ single-device teardown
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hanxiang Xu" <xuhx@hust.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202103300.4-1-xuhx@hust.edu.cn>
-References: <20261202103300.4-1-xuhx@hust.edu.cn>
+In-Reply-To: <20261202100703.1-1-xuhx@hust.edu.cn>
+References: <20261202100703.1-1-xuhx@hust.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 03:22:04 +0000
+Date: Wed, 02 Dec 2026 03:22:19 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,80 +60,114 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: emu8000: incomplete timer stop sync in
-  emu8k_pcm_timer_func() and close
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ALSA: hwdep: permanent memory and device leak in
+  snd_hwdep_free() on -EBUSY
+- [High] ALSA: hwdep: racy hwdep->used check in snd_hwdep_free() vs open
+  and release
+- [High] ALSA: hwdep: UAF of hwdep->private_data on open fds after
+  snd_device_free()
 --
 
-commit 82fbf8abf709cff25e215ab2626ead1e43756cea
+commit 18518a58d07618a159e9b439a7a6de2178ecf5de
 Author: Hanxiang Xu <xuhx@hust.edu.cn>
 
-ALSA: emu8000: shut down the pcm timer before freeing snd_emu8k_pcm
+ALSA: hwdep: do not free a still-open hwdep on single-device teardown
 
-This commit checks rec->timer_running before re-arming the PCM timer in
-emu8k_pcm_timer_func() and calls timer_shutdown_sync() in emu8k_pcm_close()
-before freeing struct snd_emu8k_pcm.
+This commit changes snd_hwdep_free() to return -EBUSY when hwdep->used is
+non-zero so that single-device teardown does not free a still-open struct
+snd_hwdep.
 
-> diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
-> index d2ca70aad1621..360e0d05a5fd6 100644
-> --- a/sound/isa/sb/emu8000_pcm.c
-> +++ b/sound/isa/sb/emu8000_pcm.c
-> @@ -197,7 +197,8 @@ static void emu8k_pcm_timer_func(struct timer_list *t)
->  		rec->last_ptr =3D ptr;
+> diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
+> index fb9034897c561..0d22c305e242f 100644
+> --- a/sound/core/hwdep.c
+> +++ b/sound/core/hwdep.c
+> @@ -337,14 +337,17 @@ static const struct file_operations snd_hwdep_f_ops=
+ =3D {
+>  	.mmap		=3D	snd_hwdep_mmap,
+>  };
 > =20
->  		/* reprogram timer */
-> -		mod_timer(&rec->timer, jiffies + 1);
-> +		if (rec->timer_running)
-> +			mod_timer(&rec->timer, jiffies + 1);
-> =20
->  		/* update period */
->  		if (rec->period_pos >=3D (int)rec->period_size) {
-> @@ -246,6 +247,8 @@ static int emu8k_pcm_open(struct snd_pcm_substream *s=
-ubs)
->  static int emu8k_pcm_close(struct snd_pcm_substream *subs)
+> -static void snd_hwdep_free(struct snd_hwdep *hwdep)
+> +static int snd_hwdep_free(struct snd_hwdep *hwdep)
 >  {
->  	struct snd_emu8k_pcm *rec =3D subs->runtime->private_data;
-> +
-> +	timer_shutdown_sync(&rec->timer);
->  	kfree(rec);
->  	subs->runtime->private_data =3D NULL;
->  	return 0;
+>  	if (!hwdep)
+> -		return;
+> +		return 0;
+> +	if (hwdep->used)
+> +		return -EBUSY;
+>  	if (hwdep->private_free)
+>  		hwdep->private_free(hwdep);
+>  	put_device(hwdep->dev);
+>  	kfree(hwdep);
+> +	return 0;
+>  }
 
-[Severity: Medium]
-Can an already-dequeued emu8k_pcm_timer_func() callback still race with
-stream teardown or re-preparation before emu8k_pcm_close() is reached?
+[Severity: High]
+Does returning -EBUSY here permanently leak struct snd_hwdep, hwdep->dev, a=
+nd
+any resources released by hwdep->private_free()?
+
+In __snd_device_free(), dev is unconditionally unlinked from card->devices =
+and
+freed even when dev->ops->dev_free() fails.  When the remaining file
+descriptors later close, snd_hwdep_release() only decrements hw->used and h=
+as
+no path to free the orphaned hwdep object, and later card teardown never
+revisits it either.
+
+[Severity: High]
+Can reading hwdep->used without synchronization race with snd_hwdep_release=
+()
+or snd_hwdep_open() and cause a use-after-free?
+
+In snd_hwdep_release(), hw->used is decremented to 0 before open_mutex is
+unlocked, open_wait is woken, and snd_card_file_remove() reads hw->card:
 
 CPU0                                  CPU1
-stop_voice()
-  spin_lock(&rec->timer_lock)
-  timer_delete(&rec->timer)
-  rec->timer_running =3D 0
-  spin_unlock(&rec->timer_lock)
-                                      emu8k_pcm_timer_func()
-emu8k_pcm_hw_free()                     spin_lock(&rec->timer_lock)
-  emu8k_close_dram(rec->emu)            ptr =3D emu8k_get_curpos(rec, 0)
-  snd_util_mem_free(...)                ...
-                                        snd_pcm_period_elapsed(...)
-                                          <-- runs on stopped/freed hw
+snd_hwdep_release()
+  mutex_lock(&hw->open_mutex)
+  hw->used--;  /* drops to 0 */
+                                      snd_device_free()
+                                        ...
+                                          snd_hwdep_free()
+                                            if (hwdep->used) /* 0 */
+                                            kfree(hwdep)
+  mutex_unlock(&hw->open_mutex)
+  wake_up(&hw->open_wait)
+  snd_card_file_remove(hw->card, ...) <-- use-after-free
 
-Because rec->timer_running is only checked around mod_timer(), a callback
-that was already dequeued when stop_voice() ran still reads hardware
-registers, updates rec->period_pos and rec->last_ptr, and calls
-snd_pcm_period_elapsed() after the stream has stopped.
+Similarly, an in-flight snd_hwdep_open() that has already looked up the min=
+or
+data still has hw->used =3D=3D 0 until after hw->ops.open() and
+snd_card_file_add() complete, so snd_hwdep_free() can free hwdep while open=
+ is
+still using it.
 
-In addition, synchronizing the timer only in emu8k_pcm_close() is too late
-for snd_pcm_release_substream(), which runs do_hw_free() ->
-emu8k_pcm_hw_free() before substream->ops->close(), as well as for
-SNDRV_PCM_IOCTL_HW_FREE and SNDRV_PCM_IOCTL_PREPARE on an open substream
-(where emu8k_pcm_prepare() resets rec->last_ptr, rec->period_pos,
-rec->buf_size, and rec->period_size without holding rec->timer_lock).
+[Severity: High]
+Does leaving struct snd_hwdep alive while snd_device_free() returns to its
+caller still leave hwdep->private_data vulnerable to use-after-free on open
+descriptors?
 
-Checking !rec->timer_running at the start of the rec->timer_lock scope in
-emu8k_pcm_timer_func() and wiring up a snd_pcm_ops.sync_stop callback that
-calls timer_delete_sync(&rec->timer) would ensure the timer is quiescent
-before hw_free and prepare as well as close.
+During single-device teardown, snd_emux_free() calls snd_emux_delete_hwdep()
+-> snd_device_free() and then immediately frees emu:
+
+sound/synth/emux/emux.c:snd_emux_free() {
+	...
+	snd_emux_delete_hwdep(emu);
+	snd_sf_free(emu->sflist);
+	kfree(emu->voices);
+	kfree_const(emu->name);
+	kfree(emu);
+	return 0;
+}
+
+Because file->f_op and hwdep->ops remain active when snd_hwdep_free() retur=
+ns
+-EBUSY, a subsequent ioctl on the open file descriptor invokes
+snd_emux_hwdep_ioctl() and dereferences the freed struct snd_emux through
+hw->private_data.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202103300.4-1-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100703.1-1-=
 xuhx@hust.edu.cn?part=3D1
