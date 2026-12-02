@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221009;
-	b=wuVzhQej1ir+fpr7YI++0SfL3gSKcaB6E4nKotIFSkkAzMhJPR7SmDhupTMEaP2hh6K/
-	 tJjJCwRpzaIS0Zje7FYLNVZvA7EUm/GaNaIrVRl3TLJUVhqaUmjA+ojRYSAFCYgla4Vfq
-	 8Pz/D0Q99AU+ab2XQBYzM2OY9AmxYPD6xld9XknvZBaYYscczasHQPIMB1h7k8BhscydR
-	 T0B4m8drSFt5FbqIOe6+So9AbswdHl1XG9zF3vRqvLcmPWwAO3nrNS6FDYOsWBcrqVAee
-	 7GVgRlrOrWQ10KtBwX5PbWX7lhS/1Mvx/hKwgeiqSu5+4Uv/PTqNXMHxHKd48pmdG0Q==
+	t=1796221237;
+	b=FtZ/R4i24B3+1t0DsRBcERUwAU9JNatOs7FSiO4XtpulNM3h/h7GSTTDNgsMWcHYWerf
+	 MksJfRR2R9SoQypW8Vj+y+uNZahO1pwPjD9YCFFP/SXUqC5KR+yg+RbzH79FjXNzhVfMU
+	 NUikc78Pelc2fGKzjbuIf7U3CwjYfHAutjMLXVCEaGRtuVECqK94V/mGHl2dyf1KbvgGM
+	 A+kmItR6OL2FVmwjeU15Fxpl+iNLh7ICk2O/MttrTHywv5GqevI8hDksgVgKn/1rzHEbd
+	 n2UKZOTpiTYBuntpDtIG2uoErCao1zjVbuC7iyKjDf7vvXMgimc1Twukt089ESLRyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221009;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jIhUaNoRw3A4wfi8jH05EQFbYx39BCLDBF7dDB3ALoU=;
-	b=bvd9BpIpKSVUBkxaq4gAhezUI18prrU3E5RQE5lJc6oOdqX2w4ozWgoxlv3Olvt7ZzrO
-	 IHajzfRsH4ceY7F1HL4Rf07LI2YHuYemGEFZjATBy0kHPVE1kIyQiA3wS8w1X+oDQ3ivH
-	 6gA7T3H3jUm5NVwoNvp3HxAJfFlgOWLoBo41aTvgUGq39+j6lRkLnRLajMVE5m2k5DoU4
-	 GB7rOrD2kStwN3DQiUcAGa1Ci1QFfg9+HsrMlO9bTqO2q6oaQD0X4ZYBrtuAK9Sl8mjwE
-	 rxrorbsLSYUCD0Tv4P3rOqJkfmeCbzYvGzrpJWASpNVzKz88fvZ4DuXQII9GOjF1+9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221237;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=3rMXlLcuIkDpvaY2ZmfTK9NI62O6IpbpaGYlNs+YDbl+j/XUGi4B5ngTcdy0/GrxMYby
+	 ZMlzFoKVgGTuYQdX+OkeN0JL/t4xGoiqEsDGShFIQ5qD7Y/vnybGVaJQzMNTC7E3Y281q
+	 iqVvN1RY0u65mpaq9sQuxH1XtCU/KUsN0OjxfTk1UE4upcqrx0e8iHX32cFkb28pivxUC
+	 12WbyktMMnCSdLZd75VtVUYJjd/HFWfJyG5bMRmK3ldCCF3ijokR4oyVeFILkbkPwqO2v
+	 vHskmrJd+zYW86KB0hzDGt9oPaO9Y9IYnWLhJ1iE3R7G5rTq/QKalrDQEWzAFioHRPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5lXBr8E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8C7606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 14:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9343F606A335;
+	Wed,  2 Dec 2026 14:20:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9343F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5lXBr8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9FB91F00A1D;
-	Wed,  2 Dec 2026 14:16:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221008;
-	bh=jIhUaNoRw3A4wfi8jH05EQFbYx39BCLDBF7dDB3ALoU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J5lXBr8EE9HdzKVvKuiw4x+r2dzDusRDWmOU2vg3voDUUaHxP/whE3nXHn/HeNzPS
-	 yH1+ZoEwc3JhU3VHtSPz3ja66woZrkAzagFoDDCKMnKGsIHhJ4QdHwmhfOv2FRzYG0
-	 XfddJxqiUy0rsd4yyOxDABlfN4bOcqBlD+Agt8e7xGuJEZxi5ZKjBTMvrMu0xsMCu4
-	 JdR+xZbyyU+CZmQTSIBBTHz5ylc9VxgvuHaNyhJZ1n+aOF1oYABmADEcm6R+mS+x1n
-	 z5q+MXOKdLj5gDHNoEa6cP8VPXpsH3vhpX1ENxvw2o6/yiQXfxgQVJmfDFIEa/T6bC
-	 tfvFNGd9RVZcg==
-Message-ID: <sashiko-outbox-245931@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] ALSA: pcm: Check mmap_count before freeing buffer
- in error path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Abdelmoemen" <ahmedabdelmoumen05@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202140117.1164633-3-ahmedabdelmoumen05@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id CCEAC2258B;
+	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
+	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
+	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796221234;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
+	W6NRkJnFO0bSt1BQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
+	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
+	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796221234;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
+	W6NRkJnFO0bSt1BQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 709AB13505;
+	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ytg7EDIpEGtbWAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 14:20:34 +0000
+Date: Wed, 02 Dec 2026 15:20:33 +0100
+Message-ID: <87se0fwyq6.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+In-Reply-To: <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
 References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
- <20261202140117.1164633-3-ahmedabdelmoumen05@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:16:48 +0000
+	<20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,61 +112,57 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: pcm: DMA buffer leak and incomplete mmap guard in
-  snd_pcm_hw_params()
---
+On Wed, 02 Dec 2026 15:01:15 +0100,
+Ahmed Abdelmoemen wrote:
+> 
+> hw_params_state_check() skips the mmap_count guard for OSS streams via
+> the is_oss_stream() condition. This lets hw_params run while userspace
+> holds a live VM_PFNMAP mapping obtained through /dev/dsp.
+> 
+> remap_pfn_range() mappings (VM_PFNMAP) carry no page reference counts,
+> so the kernel cannot revoke them when hw_params reconfigures or
+> reallocates the DMA buffer. The buffer can be cleared or freed while
+> userspace retains read/write access to it.
+> 
+> Removing the bypass restores the intended safety invariant: an OSS
+> caller holding a mapping gets -EBADFD on reconfiguration, the same as a
+> native PCM stream. Reconfiguring the buffer under an active mapping is
+> never safe regardless of stream type.
+> 
+> Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free calls")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 
-commit 5fc3b38b4810c777d9255a21426c3dfa8b6fc8a1
-Author: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+The same fix is already on sound.git tree for-next branch.
 
-ALSA: pcm: Check mmap_count before freeing buffer in error path
 
-This commit checks substream->mmap_count before calling
-snd_pcm_lib_free_pages() in the error path of snd_pcm_hw_params().
+thanks,
 
-> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-> index d77045aba17b6..f8d9d145bc352 100644
-> --- a/sound/core/pcm_native.c
-> +++ b/sound/core/pcm_native.c
-> @@ -900,7 +900,8 @@ static int snd_pcm_hw_params(struct snd_pcm_substream=
- *substream,
->  		snd_pcm_set_state(substream, SNDRV_PCM_STATE_OPEN);
->  		if (substream->ops->hw_free !=3D NULL)
->  			substream->ops->hw_free(substream);
-> -		if (substream->managed_buffer_alloc)
-> +		if (substream->managed_buffer_alloc &&
-> +		    !atomic_read(&substream->mmap_count))
->  			snd_pcm_lib_free_pages(substream);
->  	}
-
-[Severity: Medium]
-Does skipping snd_pcm_lib_free_pages() here leak runtime->dma_buffer_p and
-its backing DMA pages?
-
-The error path resets runtime->state to SNDRV_PCM_STATE_OPEN before
-checking mmap_count, and snd_pcm_release_substream() only calls
-do_hw_free() when the state is not SNDRV_PCM_STATE_OPEN:
-
-sound/core/pcm_native.c:snd_pcm_release_substream() {
-    ...
-	if (substream->runtime->state !=3D SNDRV_PCM_STATE_OPEN)
-		do_hw_free(substream);
-    ...
-}
-
-When the substream is later closed without another successful
-snd_pcm_hw_params() call, do_hw_free() is skipped and
-snd_pcm_detach_substream() frees runtime without releasing the dynamically
-allocated buffer.
-
-Also, if snd_pcm_hw_params() is ever entered with mmap_count > 0, guarding
-only the error path does not prevent snd_pcm_lib_malloc_pages() from
-freeing an existing smaller mapped buffer before reallocating, or prevent
-substream->ops->hw_free() from running in _error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202140117.1164=
-633-1-ahmedabdelmoumen05@gmail.com?part=3D2
+Takashi
