@@ -1,42 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180544;
-	b=vBKYF9EfcxsfyPAaH5nyG0h9nreilQeJXE/4SzAI5FC2ktg2MGZwP+KZnEWsfZbglNSg
-	 N9M8lo8I7XcBWUuB5Dd619iVr0nrCzKgUdizeLq8PsfN2xeu9EkG/fqD6CH6yv2qF4341
-	 DuLWxI5PtAMM0nE8H7VTL6i9Urw7b5OLhYM5CaJadghuhCKFAQH5sqVqDuPoDclbiACWe
-	 hJyZd8i0PcxCUm2WwJb9+8UGZ6gZ/ZCqTI4c8uD+bq2HRDJ2eP9K6oR3QzQLBZKIYfps4
-	 /Fd3SWmdJTaysgrotxEaM2FyRs6kxkqwXtW8kLhWiZM9ezRIc9zjToACKZXisGsbAeg==
+	t=1796180549;
+	b=S1Ic+heKcOpeWZoVJ6MTrVjFXSnZvxDagytDXRx92PqPTC8Jr7LJ2T9jZUmh+imXjHm7
+	 MP1Uh3ch89guI2PFz+nTxlV6xmRuYuksvvFrOo7yVLkhrOVQVoLigd26U/jN/1YmOAfW/
+	 mX2b4ZxRoYwGvFcVeBWV5iLQzJUTP3rbzCwwPcPykL/PDBqGmIw128bCAIHNGOemYtKxZ
+	 9o2jV7LGXLgu3uMX2MBYRUn2+9p0aGuseigMSjzMko88a2+eyDVRrvzfCtUARJYoIjShm
+	 6mc5CroHLHA1e5DyaBWZyBHJ0ROMaXuTassGhvIuR0XcG9Wh3BXs1QsT/UE5jcHkzhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180549;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
 	 References:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VQYKvrM25PlMt4ylzDhc7J21TkDATyl1X2XSOAc2hP8=;
-	b=EcxGMLBn2jHxNc2GBm4NfyjNlOb6OblVIT+Ic8dkZR8MbPHnkgeosv7Mm6Ws3zhEEanS
-	 sTkDyqVPYRWOl/j59W0Vm3FaLJT/orD4ajAQo8ZhJ5XYRZ5eg3luciefZrN5CxZUrRtWL
-	 bZXpAFpQYr56XLkMbYhwesq7KMP6vScMHfH8XB40+IITRS0fjKyOZW36WDQdm1j4EYw8u
-	 GMHOloRm073VV/Zh/WEN+NlK/G1/P5ujzgf8ccca5PgIHF/CH217o0kq2P0P0XO4CqUmV
-	 wXlVpTUUI3OS7goc9mQpI0k3RY460LrKBRYXpoW2X3seF2bVkZJIt73bLPGay3Llp7g==
+	bh=GWZXrC7cWbdJK8gKqcPC8jcsjfd/9xk/I0gi7YuxPqk=;
+	b=4LW1rcRN/Bp25UNVlCqfqjaVJgeZqeySbd1I+qBw61I9sABxmDgES0a9SK7qua4TWAeB
+	 lexMBpncfQalTdgaPDS0J8DXv7pQgyuskT2YNUcwLNkVfUrJt2P9TCXfCx7N69umpFWbH
+	 Mulb9cJOS5e8KXTAsrmwt77KksPOn94Y7Ifl0o/4PIRIUQiZ0/M7aKzgd5o5foLR1xPaQ
+	 35ywfAAKoj2HdkH9zhryARmjUZtRNhO/e50aRA5PWQVfqPAhGsgktsRuuPHFaK2PUN+ed
+	 Bk62mzGUQrngRNWJW2VLmxL40/xzrk/w35b3j3fDJQldessMWv3jB3qhGuKVHPC5pJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E25B606A31A;
-	Wed,  2 Dec 2026 03:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E25B606A31A
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ECFE606A323;
+	Wed,  2 Dec 2026 03:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECFE606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMCWfhE1ig9rRakSAA--.2735S2;
-	Wed, 02 Dec 2026 11:02:13 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id IQEQrMB2Ww4@ig9rYakSAA--.2735S2;
+	Wed, 02 Dec 2026 11:02:22 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAHnRUYig9rJIg4AA--.32907S6;
-	Wed, 02 Dec 2026 11:02:12 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wAHnRUYig9rJIg4AA--.32907S7;
+	Wed, 02 Dec 2026 11:02:16 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hda/intel: serialize controller IRQ setup/teardown
+Subject: [PATCH] ALSA: hda/hdmi: take pcm_lock in the unlocked present_sense callers
 Date: Wed, 02 Dec 2026 09:35:00 +0800
 Message-ID: <20261202093500.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -52,12 +52,12 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 In-Reply-To: <20261202093500.1-1-xuhx@hust.edu.cn>
 References: <20261202093500.1-1-xuhx@hust.edu.cn>
-X-CM-TRANSID:IQEQrMCWfhE1ig9rRakSAA--.2735S2
+X-CM-TRANSID:IQEQrMB2Ww4@ig9rYakSAA--.2735S2
 Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxurW5Cr1fJFWxurWxGr48Zwb_yoW5KF4rpF
-	4jqrWIkFZxJFsagFsrG3W8uFZ8Wa4rGan8GrWkCw18Gr12kr9Ygws0kFyDuFyxCr1SyF12
-	qrWjq3s5C3W5tFJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFykJF4UWF1kZw1xtr1DZFb_yoW8Cr48pF
+	n0gFZ3AanxJF1kZ393ua4Uu3s0ga4kCa15trs7Cw1rZF1jyr9YgwsFkw1FqF1jyr92yFsF
+	qrW5Gay5C3WUAFJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
 	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
@@ -69,101 +69,52 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxurW5Cr1fJFWxurWxGr48Zwb_yoW5KF4rpF
 	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
 	CI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI
 	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
+	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0Z0eJUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
-Message-ID: <20261202013500.8fkUaf9_RZVtrk1XfuugtvvWy0gkxBk7wvyw1XukvdQ@z>
+Message-ID: <20261202013500.hnkTM3G699jerH7gE3cy17_TpJuwnNh-yXOrvG8DfH8@z>
 
-disable_msi_reset_irq() tears down and re-arms the controller IRQ with
-no locking, from jackpoll work / DRM audio component notification
-contexts, and azx_free() frees the same IRQ without synchronization
-and without clearing bus->irq.  The interleavings range from double
-free_irq() and torn PCI vector-domain state to request_irq()
-completing after the chip memory was freed, leaving a shared-line
-handler with a dev_id pointing into freed memory.
+hdmi_present_sense() parses the display ELD into the single shared
+spec->temp_eld scratch buffer; the DRM notify and ELD repoll paths
+hold spec->pcm_lock around it, but snd_hda_hdmi_generic_build_controls()
+and snd_hda_hdmi_generic_resume() call it with only the per-pin lock.
+Two pins parsed concurrently share one buffer while holding different
+per-pin mutexes, so one pin's update_eld() copies the other pin's ELD
+into its sink_eld and the unlocked slot-attach path races the
+pcm_lock-protected PCM open/close state.
 
-Serialize all IRQ (de)registration under chip->irq_mutex, set
-hda->freed before the IRQ teardown and refuse fallback work once set,
-and fix the bus->irq bookkeeping.
+Take pcm_lock around the two call sites; the lock order
+(pcm_lock -> per_pin->lock) is the one the existing callers already
+use.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- /home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/common/hda_controller.h |  1 +
- /home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/controllers/intel.c | 18 +++++++++++++++---
+ /home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/codecs/hdmi/hdmi.c |  6 ++++--
 
-diff --git a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/common/hda_controller.h b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/common/hda_controller.h
-index 38227f8..ab56d14 100644
---- a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/common/hda_controller.h
-+++ b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/common/hda_controller.h
-@@ -119,6 +119,7 @@
+diff --git a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/codecs/hdmi/hdmi.c b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/codecs/hdmi/hdmi.c
+index 355fd3e..123672c 100644
+--- a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/codecs/hdmi/hdmi.c
++++ b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/codecs/hdmi/hdmi.c
+@@ -1958,7 +1958,8 @@
+ 		}
  
- 	/* locks */
- 	struct mutex open_mutex; /* Prevents concurrent open/close operations */
-+	struct mutex irq_mutex; /* serializes IRQ setup/teardown */
- 
- 	/* PCM */
- 	struct list_head pcm_list; /* azx_pcm list */
-
-diff --git a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/controllers/intel.c b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/controllers/intel.c
-index 5db800f..e5651d7 100644
---- a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/controllers/intel.c
-+++ b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/hda/controllers/intel.c
-@@ -792,7 +792,12 @@
- static int azx_acquire_irq(struct azx *chip, int do_disconnect)
- {
- 	struct hdac_bus *bus = azx_bus(chip);
-+	struct hda_intel *hda = container_of(chip, struct hda_intel, chip);
- 	int ret;
-+
-+	guard(mutex)(&chip->irq_mutex);
-+	if (hda->freed)
-+		return -EIO;
- 
- 	if (!chip->msi || pci_alloc_irq_vectors(chip->pci, 1, 1, PCI_IRQ_MSI) < 0) {
- 		ret = pci_alloc_irq_vectors(chip->pci, 1, 1, PCI_IRQ_INTX);
-@@ -1392,8 +1397,11 @@
- 		azx_stop_chip(chip);
+ 		pin_eld->eld_valid = false;
+-		hdmi_present_sense(per_pin, 0);
++		scoped_guard(mutex, &spec->pcm_lock)
++			hdmi_present_sense(per_pin, 0);
  	}
  
-+	hda->freed = 1;
-+	guard(mutex)(&chip->irq_mutex);
- 	if (bus->irq >= 0)
--		free_irq(bus->irq, (void*)chip);
-+		free_irq(bus->irq, (void *)chip);
-+	bus->irq = -1;
+ 	/* add channel maps */
+@@ -2092,7 +2093,8 @@
  
- 	azx_free_stream_pages(chip);
- 	azx_free_streams(chip);
-@@ -1403,8 +1411,6 @@
- 
- 	if (chip->driver_caps & AZX_DCAPS_I915_COMPONENT)
- 		snd_hdac_i915_exit(bus);
--
--	hda->freed = 1;
+ 	for (pin_idx = 0; pin_idx < spec->num_pins; pin_idx++) {
+ 		struct hdmi_spec_per_pin *per_pin = get_pin(spec, pin_idx);
+-		hdmi_present_sense(per_pin, 1);
++		scoped_guard(mutex, &spec->pcm_lock)
++			hdmi_present_sense(per_pin, 1);
+ 	}
+ 	return 0;
  }
- 
- static int azx_dev_disconnect(struct snd_device *device)
-@@ -1807,6 +1813,7 @@
- 
- 	chip = &hda->chip;
- 	mutex_init(&chip->open_mutex);
-+	mutex_init(&chip->irq_mutex);
- 	chip->card = card;
- 	chip->pci = pci;
- 	chip->ops = &pci_hda_ops;
-@@ -2093,7 +2100,12 @@
- static int disable_msi_reset_irq(struct azx *chip)
- {
- 	struct hdac_bus *bus = azx_bus(chip);
-+	struct hda_intel *hda = container_of(chip, struct hda_intel, chip);
- 	int err;
-+
-+	guard(mutex)(&chip->irq_mutex);
-+	if (hda->freed)
-+		return -EIO;
- 
- 	free_irq(bus->irq, chip);
- 	bus->irq = -1;
 
 -- 
 2.43.0
