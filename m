@@ -1,44 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181134;
-	b=hgN5Xd8vEeVMtgiSW6UO175D+Grn7TfZqQofeax5T4WovRnFwGLLX2K40NM6y9fdhfvl
-	 1ZuLCAjRtr0hFk+C2sasmEhhY0UAMIIexBlLVY7me/zmFbFjK5oEl2zCe+5KGG3gw+68Q
-	 v1e5YMSEmwi00X2tTMaBmNmA96gHgy7L+taJwi0rSWUwGxLn+6TRXDNMo6ym7gOT8wsPp
-	 ITFdFhvbYlVdBWo9b1j4cP7n5qOTtUs8RIrWTU7tH2COyaVNHJksvdT1Ndt4nfYGL0QUe
-	 8ywdWa8HsFn0ZcuNmtSOOVPMD7XwBZF83SIySVVZxWkoJoAT2EWV9UcsYbqu9ByZvTA==
+	t=1796181226;
+	b=OKxnD055drVp8TEnUjxYmUmUxV739mUw6UQP2HnZgCMv8HaNaiOv84alI+8GCDd3oiEC
+	 9xlFRov3d5L84exNTvDLOSlgHCphLxrhTrlilz6J76YZO7mCz2VTKyMuO70CkwvHtalHw
+	 S2nnEtd/ti93OaBI3tokmc8jdhAWsZRtfGIOh4PVhnJ8CF5ZINmM8U3qRqv0i0wLnA8Hv
+	 bm/4Zbr0vikfRdf/UrGNA/0pBsXm/LE8rTMLSGl4FqL0e40sU+LBTSc/r62Tf/KTYczJW
+	 xgh3t0+9d0/Nsysy3oN94IzRdq9TvC7to1zd6Qg/UK2pHFxycMsmWfoxfvGU3yvNqWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181134;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W6uaNwFmZZFsy5CMCCZtIUWzr4pV2c6gvleJIa0gpls=;
-	b=bF+HDC4qoZmT54SiyoppNR/XNKhyH4daMdSgnO3XHmbfaBOe2sZo6am5yj/F7CP/0Phn
-	 sY4Mzn91ZyAEqAAMzYn+VT6o1aP5DjKiTgf5TyIgYIZAUKg+rsCoPpaOy7ZQLyCiSIYNI
-	 B7eDEMGnqI9Slx+dbPaO4txWQEZhNgbNBIhsSUhwtd08TOtR35l9mKJwrmzbBw7pjqZEP
-	 EIOHDKZB11qwieFnW0v4rik/15erpTgEeB6ibbPplbmgWrWuZlsWnDpIF6b8o8eayDr0z
-	 I0UVMGWvK6HSNdyDG5Lfv2LTWLWD4rMhorcCecKjIGMn+ZkVvYUNcz0mQUEicAsVwUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181226;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=qz72PHQ9Pn8R4swFpIOPLg+aeh0qNsgPeuv/6vrWG8E=;
+	b=w7gxNGhR3mO4AJb9axQ1N686Fv7t4U+vYWZDibIqDqAqNiWIRNOhNo3P/KzN0nED956Y
+	 XvYoeVtDPZptv2GjiQLC5uOUjSVJnG08a59GMM1JGv212GhXe5NN5ECwIfxfkppkqNm/r
+	 M+bf/aAqgZGJ6vW/vxGZjpUREF4j40mDd+DGoz+5KxcPR1PRC9blHiW9u+TIeaoshUx7C
+	 hlgT89FF9blvUbNsuW+TsPghY/0EGzmWb/jtMOv35okCbBU9JbsFA78pRZcFT8zXm8q9D
+	 UK17KdwtANn23E2mHTrBOSHeEu5epLQW9Ih8nwQpCITi/EYwu0CeAumWziRfKk2/L+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 870C7606A31A;
-	Wed,  2 Dec 2026 03:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMB2Ww6JjA9rBK8SAA--.2760S2;
-	Wed, 02 Dec 2026 11:12:09 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S8;
-	Wed, 02 Dec 2026 11:12:02 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: sb: wait for the period timer before freeing the pcm private data
-Date: Tue, 02 Dec 2026 10:11:07 +0800
-Message-ID: <20261202101107.1-1-xuhx@hust.edu.cn>
+	dmarc=pass header.from=slensky.com;
+	spf=pass smtp.mailfrom=slensky.com;
+	dkim=pass header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=OsEtPigD;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5A6606A32A;
+	Wed,  2 Dec 2026 03:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5A6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=slensky.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=slensky.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=OsEtPigD
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jfNBb54XNzMm0B;
+	Wed, 02 Dec 2026 04:13:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=slensky.com; s=MBO0001;
+	t=1796181223;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qz72PHQ9Pn8R4swFpIOPLg+aeh0qNsgPeuv/6vrWG8E=;
+	b=OsEtPigDTZdn7oyGhydVGCpLhzuYfSDyvwJHZWNf8gaXpoQyJPoMNeF75BW5otNArMjUo0
+	aKgW6knpoVARAhzVyuL5xeq3RedMWF2FPsBOvNX9WqVh9QE7g/MwIV39Tx8ODhPrJIb6al
+	hsWPORMgkfgH04eQotO2Q/PjiYz8lUxn7B0Rb1eY0dim//ylO770eMr9ZcLIAP+gA5dJ4z
+	KO5R/E2vu2uiLI1zUbX/+pbMtQyjQPnZBxPAGOMPoQgth4ZoVQdA+uBI/g469eWe6gmysV
+	ydG2/tjaRYCbtX4Ez4xtckpVHz1SsS0uuUTxlzskV/XoEy8p7PhlmwiIziD61w==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of linux@slensky.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=linux@slensky.com
+From: Stephan Lensky <linux@slensky.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Kevin Cuperus <cuperus.kevin@hotmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	Stephan Lensky <linux@slensky.com>
+Subject: [PATCH 2/4] ACPI/platform: Add MAX98390 to serial-multi-instantiate
+Date: Tue,  1 Dec 2026 22:12:31 -0500
+Message-ID: <20261202031233.171555-3-linux@slensky.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202031233.171555-1-linux@slensky.com>
+References: <20261202031233.171555-1-linux@slensky.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -48,60 +83,84 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMB2Ww6JjA9rBK8SAA--.2760S2
-Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrW5XrWUJrW5CFW8KFWrGrg_yoW8GFW8pa
-	1rWF1fKryfZryxWFn7Jw1kuFy8Jw4fta4qkw17uw4ayr4rWr10vFyUJr43WF4ak3ykCFnx
-	ArW8Jr9rWrZ3CaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
-	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
-	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
-	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
+X-Rspamd-Queue-Id: 4jfNBb54XNzMm0B
 
-emu8k_pcm_close() kfrees struct snd_emu8k_pcm with no timer
-synchronization: stop_voice() uses plain timer_delete(), which does not
-wait for a callback instance that is already running, and the callback's
-snd_pcm_period_elapsed(rec->substream) runs outside rec->timer_lock.
-A close (or a driver removal freeing the substream) that lands while an
-instance is in flight reads rec->substream from freed memory; a freed
-callback that still re-arms puts a freed timer_list back into the
-wheel.
+From: Kevin Cuperus <cuperus.kevin@hotmail.com>
 
-Use timer_shutdown_sync() in emu8k_pcm_close(): it waits for an
-in-flight instance and marks the timer so a late mod_timer() from the
-callback is ignored.  In the common (already stopped) path it returns
-immediately.
+The Samsung Galaxy Book4 Pro 360 (NP960QGK) describes its four MAX98390
+speaker amplifiers with a single ACPI device, _HID "MAX98390"
+(\_SB.PC00.I2C2.MX98), which has one I2cSerialBusV2 resource per
+amplifier at addresses 0x38, 0x39, 0x3c and 0x3d. "MAX98390" is not a
+valid ACPI or PNP ID, but it ships in the laptop's firmware, so list it
+with the other non-conforming IDs.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Register the "MAX98390" hardware ID with the serial-multi-instantiate
+driver and add it to the ACPI scan ignore list so that the ACPI core
+creates a platform device for serial-multi-instantiate, which
+instantiates one I2C client named "max98390-hda" per amplifier, instead
+of a single I2C client for the first resource. The amplifiers have no
+interrupt lines, so the instances use IRQ_RESOURCE_NONE.
+
+The ASoC max98390 driver matches the "MX98390" ID used on Chromebooks
+and is not affected.
+
+Signed-off-by: Kevin Cuperus <cuperus.kevin@hotmail.com>
+[stephan: moved the ID to a non-conforming _HID section]
+Signed-off-by: Stephan Lensky <linux@slensky.com>
 ---
- sound/isa/sb/emu8000_pcm.c | 1 +
- 1 file changed, 1 insertion(+), 0 deletions(-)
+The scan.c hunk conflicts with commit 7a3eb8c45ff1 ("ACPI: Use named
+initializers for acpi_device_id arrays") in linux-pm's linux-next
+branch. The resolution is to add the entry as { .id = "MAX98390" }.
+---
+ drivers/acpi/scan.c                             |  2 ++
+ drivers/platform/x86/serial-multi-instantiate.c | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
-index d2ca70a..3aeef31 100644
---- a/sound/isa/sb/emu8000_pcm.c
-+++ b/sound/isa/sb/emu8000_pcm.c
-@@ -246,6 +246,7 @@ static int emu8k_pcm_open(struct snd_pcm_substream *subs)
- static int emu8k_pcm_close(struct snd_pcm_substream *subs)
- {
- 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
-+	timer_shutdown_sync(&rec->timer);
- 	kfree(rec);
- 	subs->runtime->private_data = NULL;
- 	return 0;
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index 9218264f8da1..88fc8de61690 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -1835,6 +1835,8 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
+ 		{"CLSA0100", },
+ 		{"CLSA0101", },
+ 		{"CLSA0102", },
++		/* Non-conforming _HID for MAX98390 already released by Samsung */
++		{"MAX98390", },
+ 	/*
+ 	 * Some ACPI devs contain SerialBus resources even though they are not
+ 	 * attached to a serial bus at all.
+diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/platform/x86/serial-multi-instantiate.c
+index ffec4f0a4992..f958136beb16 100644
+--- a/drivers/platform/x86/serial-multi-instantiate.c
++++ b/drivers/platform/x86/serial-multi-instantiate.c
+@@ -409,6 +409,17 @@ static const struct smi_node tas2781_hda = {
+ 	.bus_type = SMI_AUTO_DETECT,
+ };
+ 
++static const struct smi_node max98390_hda = {
++	.instances = {
++		{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
++		{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
++		{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
++		{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
++		{}
++	},
++	.bus_type = SMI_I2C,
++};
++
+ /*
+  * Note new device-ids must also be added to ignore_serial_bus_ids in
+  * drivers/acpi/scan.c: acpi_device_enumeration_by_parent().
+@@ -427,6 +438,8 @@ static const struct acpi_device_id smi_acpi_ids[] = {
+ 	{ "CLSA0100", (unsigned long)&cs35l41_hda },
+ 	{ "CLSA0101", (unsigned long)&cs35l41_hda },
+ 	{ "CLSA0102", (unsigned long)&cs35l41_hda },
++	/* Non-conforming _HID for MAX98390 already released by Samsung */
++	{ "MAX98390", (unsigned long)&max98390_hda },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(acpi, smi_acpi_ids);
 -- 
-2.43.0
+2.55.0
 
