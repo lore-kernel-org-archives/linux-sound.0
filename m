@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243270;
-	b=QtXlfb0CaENn+WlVB2BUJwSdVYMrNolZgu/l0um2A3XoKq8Q41+AU9oFZqWiPNU1H3Cd
-	 vIhz+YI/8GSyBY3Z4Fc9GhzUQ2EiRTjrrq6RyAo5EqTRYzSF/6+zRvfDAnFN0na+PdJAe
-	 4LC8/aktHKpkawJpYsMDnAdlC+nQTUBEWMRYpkQTfOD4vYuEJPfRIvjpXvOIctNzoKZN3
-	 y48XT8Be/FlWmEONQE6YqjzrKWqdQg5gW97VTLqo/msgwns9mLr+ZgXJLGnINi89QpwzJ
-	 0ePxjLzSmc2KIQZxu5G+qokRZAXopnzEW7S15lhuskLRJn4zZH6cBheyD+XNgwrpqEA==
+	t=1796249171;
+	b=Sm7AjaKB+FjLP1WFSnup2206Tq8P4v+HBzMXWJcuIl2YgL55t4HVrnMzO4n84bj95043
+	 rTgz+xfMSkAJ+g/R0MragdxaBO0rMDs1yKlD6skV9+CM3Vap7rJwHtIGrUf/XUrJyfvYj
+	 Z5/XS4In4t7XD4IXUI0Se9evYMMk6XzR/+SRzexvAf9ccfnip5mcVDb/5fw+zTFDj6A3C
+	 44Kh7S6VLvChY2A2kLpq2QTZvecSC7CTugZ/B1bjWIO5A5LEr3nGnYCnjsr676eX14nAz
+	 Ihx7lMTH5dyAw326R+C5VtvSKDEzWAgjADeupcBgeDH8mvyHqsTdu9l7P0ycj6i9wmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243270;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QQCPlt6Hye09XcnArYngfIrkGv1YSUwDAjQ2Z8QlkgU=;
-	b=KvLRwqiT+rfJeeLuE0uOA3avW6vo/M2XSPnm79/8E13/Z8KFDKygjhhWVgZoqGP/KUGM
-	 y8isyzPFspvzGNYGVS9J8GkYaPgvUVgW7pflvEp3pAiE7WlfEFwMVvBz416ZXhf0/ApL+
-	 1leuzW7G1fLuODBvBfOIupqE9geUx0G73owayglneJ7R9jXvsyDU7S+MkE7FNwSu75OUX
-	 i8UPV1dhbDbGAVR5u40E5Hs/OHTU6Mct69UaE/FCoKrleV5c9Y+D1b1fRoETO3RfqCObl
-	 4B+cZPeGdjubIsAG/sGWOlS+Dxx15yTXKOCJYlfqdPbnC2N31HEbT/jJs6Y3NEq6fwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249171;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C8rEmV9fYvFSrNKSgW3x/Virrrse6pTnHE1gwPYb0vg=;
+	b=tWpl1nWNLHbRIvtADXwNYEqQbI6e8M3wheaJWUkru1biBLahJnlHZI/7lYRbXmeSXDfk
+	 KbbUaMDkAlpXmfjVVZlTXQhZAzRxzor2fDEWN/MKqHZn7sQES9K6SHx3hv+VL0ZgnsEkh
+	 bNGTi4w5wo9BWSEprBoYQQU5IQMNXD2GB3yem5/JGu7l6YTpuJAWqmWhWwL+IDiRG/tJD
+	 aBg2UaGw0iCJoD9hWWzIn0geCgLrm5a5nBAFX1bUJLXitGaoqE+U/4bjdondjNz9OdXng
+	 1jl8H4SAXv/egl3J0fW32iB5RN39ncxuf+i5y4wN34OV3RYDWizjjfa8QiVnISFkC+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B83kOQVo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQOM4FyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508A8606A336;
-	Wed,  2 Dec 2026 20:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC451606A685;
+	Wed,  2 Dec 2026 22:06:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B83kOQVo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2851F000C1;
-	Wed,  2 Dec 2026 20:27:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQOM4FyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AE481F00924;
+	Wed,  2 Dec 2026 22:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796243270;
-	bh=QQCPlt6Hye09XcnArYngfIrkGv1YSUwDAjQ2Z8QlkgU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=B83kOQVoayyo4sldCrNpCO+bVZdi2aQXolCcbuv+Q4oZ1Ln53RAQDSn/GHyEwbvQX
-	 RmofvWRahpfIUKXQJ1qdT3o5ACKEi8ynmD1bRQyEhxfq++TawGHaY28xF/n2rUX95y
-	 EgpwN6fL9F+RWfOAEkcj054tCbrKTJdurtjFesRGA08ztTv42jGuCNM90KEJptI2s6
-	 2d3x4c4yCTeKYqUPeiD7H0x6VchxA1YHaA2pK4x3dzCwyQzirDgklEAD0ilPP3FTeJ
-	 RcbveYkSUoyATgJtmz6T04owtFvp4B41k2H9BRoiSjKHv9L9nmxo39a1brfRg/bnJz
-	 Ddm3wlQuX5YGA==
-Message-ID: <ee581a11-1c08-47b0-868a-d20e63db1909@kernel.org>
-Date: Wed, 2 Dec 2026 14:27:48 -0600
+	s=k20260515; t=1796249170;
+	bh=C8rEmV9fYvFSrNKSgW3x/Virrrse6pTnHE1gwPYb0vg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VQOM4FyAGR+JDjyoimWuf2eZQcwR3SQZt/Yhjr36QGM031mMTYwGB4ZaLazdurEai
+	 74LOK30Ew8j4kAd0nuMDVaHYoqhfhlmlaDV7I+dhU/Lk7fxh06yx+C/jKYySviwT2F
+	 8Pa5aJtuVLPu8rPSbt1nR9ZSqda4SvG0fMQETzU6lyLp0ZjseFH7eeVAAuPwvzMdWu
+	 gfq4jyBRW02JVZ6zrFWEoRcEXtLfySvGkGZ8WbQLkut12a6Qijm7Ma5tBogZyGIUz1
+	 njkhDssTyfCphq+YOBjR+TcC+cd6V4osaFBH1YYVzzKnhJY7GQPtlMK2rbSqKMCBxJ
+	 LpW+4i2G5r7lg==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Riccardo Mereu <r.mereu.kernel@arduino.cc>
+Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Riccardo Mereu <r.mereu@arduino.cc>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: apr: accept packets without payload
+Date: Wed,  2 Dec 2026 16:05:55 -0600
+Message-ID: <179624915613.215017.13280669654187670118.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131537.161860-1-r.mereu.kernel@arduino.cc>
+References: <20261201131537.161860-1-r.mereu.kernel@arduino.cc>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,62 +65,26 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
- wired
-Content-Language: en-US
-To: =?UTF-8?B?6Zmz44OB44Kn44Oz?= <a18165943161@gmail.com>
-Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <ce2dbd65-e3cd-4b22-a3b6-e0bee23341e4@kernel.org>
- <CA+gYdc02a2XCdQV7E2xTp1prRgEKQ5c5tmtwiLQbePdNk83GUA@mail.gmail.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <CA+gYdc02a2XCdQV7E2xTp1prRgEKQ5c5tmtwiLQbePdNk83GUA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On 12/2/26 14:23, 陳チェン wrote:
-> Hi Mario,
-> 
-> Thanks for the pointer.  I read f0430838 and checked it on this platform.
-> 
-> The fix is already in the kernel I tested (7.3.6-arch1-2 carries it via
-> stable: pci_pm_init() calls acpi_pci_set_power_state() and
-> pci_set_full_power_state() as in the patch).  With it present, the ACP
-> function 0000:06:00.5 still behaves the same:
-> 
-> - 06:00.5 and 06:00.6 both report NoSoftRst+, so D3hot->D0 does not
->    reset them;
-> - BAR0 stays at 0xfc580000 across pci_enable_device();
-> - acp6x_init() completes without the PGFSM timeout that a lost BAR
->    would cause.
-> 
-> So the BAR-loss path does not look like what we are hitting here.
-> 
-> While checking this I also found that an earlier observation of mine was
-> wrong: the claim that the ACP block reads 0xffffffff when unused came
-> from /dev/mem reads.  Those return 0xffffffff for these MMIO ranges
-> regardless of device state - a known-good HDA register reads the same -
-> so it should be dropped from the analysis.
-> 
-> The reason the function should not be initialized is not its power
-> state: nothing consumes it (no consumer in ACPI, _WOV is a template that
-> always returns 1 on this board, the machine list does not match).
-> Initializing it and then gating the shared audio clock in acp6x_deinit()
-> is when HDA reports CORB timeouts.
-> 
-> Note that this v1 thread was delivered split: the submission path
-> rewrote the cover's Message-ID, so the patches do not thread under it.
-> I reposted the series as v2:
-> 
->    https://lore.kernel.org/all/CA+gYdc1s0cfwMe2an5T9-LFHe99v+uGhQw=+ELYk95NvXA2+rQ@mail.gmail.com/
-> 
-> Please review v2 instead of this thread.
-> 
-> Thanks,
-> MuXian
 
-OK, thanks for confirming.
+On Tue, 01 Dec 2026 14:15:36 +0100, Riccardo Mereu wrote:
+> The check added to reject a header larger than the packet also rejects
+> a packet that is exactly as large as its header. Such packets are
+> valid: the DSP sends events and command responses that carry no
+> payload, for example ASM_DATA_EVENT_RENDERED_EOS. They are now dropped
+> with
+> 
+>   qcom,apr ...apr_audio_svc.-1.-1: APR: Wrong packet size
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] soc: qcom: apr: accept packets without payload
+      commit: 4fca1bf7c92486f36add6186bc5c9619d68e56aa
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
