@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196757;
-	b=LFfKmubspkP6mym015O38iiQn0fflPGT91prW6lLh7td2mT3vxZS8gKMuBqnbyLsoV8w
-	 O2w/OP++Q0EvwrT6XMWB541MR5iRPTUyqsmcdwnLjUKj2dG5VWns7GS9vqJ/oYfmSbeHp
-	 aSLkHTqax+FVQ2TeIwBfQpCilC+HbHfOkZnKLIRSgViSsUHs18Ypn3i0MQBeEaJphCsMP
-	 hy7yQtQYXokUBujFgaTLUyyyvf97NdiTXsA/6jIRawpEbJ0oaymqVEeubruyVRrGopxlV
-	 KoCPOd4Z3kwDwd2yN+Fr9UD9nRjijii5FP+ahFvkqyLwc0URzMjz0uHUCtCgkhaD4jg==
+	t=1796196762;
+	b=b/3zBmvRKnWs6jhCkwymkyc7NuxVZ97tn7AHKmPvfLsFxukdDNxV0tiJ6TRo5lH5+rkO
+	 TMXmSXCNlynDDI6ITKE2KNiCwDND2HwLi6ff1BUbs2xBorPKWvE8ugIvu7AfXg5jT9u8C
+	 WZvxQ0WJXlrhM5rBW0Grqybuiuqzaof5Mz6G8kLiZcTY0DJdSY8bC9+a/JIvVSX8zORZl
+	 ogt9LQ05EU0Dh2/lk9QXGqXmzsSx8KWOPyVtask4OzzmhmoXNFfjS0AFGTNUl45L67yj9
+	 keuRWTCsoKJ0loLVlBCBi26KUT1hqRiNE8WT9/ESPefDacoRFTh2lk6sO4/nxo/k2sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196762;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ngHZQyDj0J+7Z8FOuiBLDsLW+0cjmUAlOW9GAe5Bd4A=;
-	b=FkhEA9In04JSQ7iobMRrJ+2BjU+MgnNjH5uwKVQHaR5PP6A47tJc9trQyNzOat14xiOl
-	 ZM5is2f0uYZaik3oT0EMl/gvGMbM1ycOrd0wq7/tF+AKHo/rW7haNeDUJcsu7MXPP5HB/
-	 zHFFbH9yCS8O5kucqfj7A8EJQfq8HONrcxrwVG7L7yv1lIVI3pGlOqN5TIONlkosIdOSJ
-	 qu41MdnHh1csIAwZtDKfU3kgspt3Zbhf8yl7xrLL617VajN/iFfblMSMO6kdDC/DMyefl
-	 fBGZSVcXuigraZ76OqpiPtFvPiByL73RM/Bp0N6F1haVMYl7gTKZMEIKKGk6qtdX9EA==
+	bh=Ohewp4EVG9WnOMxiAhgmW66prTkVwDFEgeYH9AbjonM=;
+	b=Iu/VCPfzqNnWX0v8MtqZ8j0Z9UkjijUwgHWNkcDX2nKdHervmEdjaB/NXtbxyfzUtLrN
+	 SwQiGxoFzGPvwKIQAmVFCbFKtu3+W+CTO6ss2uvuxpX1/OH+1vqioyjUQE92r6/vfprix
+	 9jwSLlPMLU87xHpLe8LeP2Ej4xQLoXbReuUjQL1XAoEt7v/IHzqp4ARG8EASB3gD9vAgu
+	 pJ6f4xViWFZBRdnrNVQndo4oJYDN+rjzVZiHYqUZX5plA0HTX9CYvJrzRZOSAlonxD7X7
+	 qOrNeXeMW5xiBAUiZlKr9zBvmBFYBeHEseVlVlRIvgKTS5+lU9n+2T+X/WUdpC36VWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ctmPdDiN;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGcIO4US;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C19606A331
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 07:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C19606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF19606A327
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 07:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EF19606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ctmPdDiN
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so6361165b3a.2
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 23:32:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGcIO4US
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so5184563b3a.1
+        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 23:32:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196757; x=1796801557; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796196760; x=1796801560; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ngHZQyDj0J+7Z8FOuiBLDsLW+0cjmUAlOW9GAe5Bd4A=;
-        b=ctmPdDiNU4vwW5RaO2hFRhJO9N9he3TS4rC9JVxmtbulUQ4s5Ij/yf4QL37z3Ytw0M
-         mRMbmqU1j31agxpji+RLBblGTHLz/Wl5od+PGFcPr40ro852ahNSAuvt9zO6de32o47r
-         YAHVyYsq34nx+IiZoHCzgrSoLuiPl2R3LlkSxSK/S41ivNhs/0D63ttpbdnVYVKBcnrZ
-         VO7cI9rZ9adPZaCE6hFfwl2qq8obk9OuN+wIBduA3dbiricgl42d1I4l0uhWw2NsPIF8
-         JjdxImSzC8cYjUu0rJS6msLJ+0ruO7PmokcLwQKlXZ/oJeWXffCdR3w25D7A0rs1Ubj0
-         5Iyw==
+        bh=Ohewp4EVG9WnOMxiAhgmW66prTkVwDFEgeYH9AbjonM=;
+        b=lGcIO4USXxiSopFhUJqZb2WOuAQhIQHWv0D3BqXhgXVbCIWU9bEqXwwZT4Qg9tZrst
+         8oHTjp0AEob9qNEpbUHL9Wuyt+3gzrDAdFVj0JZ4QR8bUGp8uMTiD2vDfAJuvSUCCI2g
+         IpQTfrZOqg1COIIj4XkFN5C6Q18K+ic9GMwtY6Jm6MZRCIlLhBZQsH/pF2YYibmjgbQB
+         NhWsV9peGCS/S251fs2qOwnZJCioQVMoSfUsOsw5O4SdqzhaTtdmGiwZR5lwBjCGrn7Y
+         iMMBqHxBCTWgW/yhRbhe2lqHHIPpLgLwgnRTo4YwqEp0SvwVuNVQI0q42PnLv351IBsb
+         hEsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196757; x=1796801557;
+        d=1e100.net; s=20260707; t=1796196760; x=1796801560;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ngHZQyDj0J+7Z8FOuiBLDsLW+0cjmUAlOW9GAe5Bd4A=;
-        b=uNNlOUPxXLHgUSlJmi63bRA6xwKL7mxM46p/ombTQwqSuJ+mEj5nzg+LUhQapU4XrU
-         +b0Ucsfb0g954JRZH+QYaSVzBgDDbV5X3HUeSKFSPW45Qy8Zi10P2owf6xcztCNBdY/p
-         755uPFh7iD+I6r2Mhr8jRDPeUU5DLFg1+20HjMD+dgxgASAs48qs39TtvzJKLbgOV65z
-         ibgwb+Lg6syThstdxeWstyq++xooD1jnaUprMMmCh6e7wOaRPnfpiOMGnBCYve5yGtPm
-         yG7A5tMZbylO5OQYtT2ELhXl3sOfPL0MO97QLSGoi37TJEzHNQGNHW01wYx4kY5cBEOg
-         mGsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHONBKIPIfAsmIUTrT331sctHbo2aDbTAhLnvIyu6cCNdnH5LidtV2DBfKc9cuHyi1nmSEOviZ2D1gF1A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hpb+JnzfWSa8neRQ9S4zReRuBww4zyPU9oT0VbdccyPHpwNpi
-	Vca6Y1a9HPFQN1SAuyDe9TRcDY07w3HAHkG0ntuHb8UQEHOiiepmxS0x
-X-Gm-Gg: AZFdTZeqr36QyOvgFhm4bSeh97kuynGhY7yDLz36VqyXPY90ktA1DBiaOIyqjT41hRO
-	rLhRg2E7oYO3F6G/IKjuZ46vMWZ/ur5QlvtHNE/dI3ewkM67KjsY1zjX/Q9SADN6I2Y6bx6l5SB
-	F/FhM3nMYhjL0BBTzVqDPKg++PTzE1BHgP/yq7F0vjcProM9WWbvaUKU8H6w4M9weymxWOgSxfP
-	bbEgQN13MvXygmIK4P0nwE9kjKcJvYdBgLdkklBMttA9ECzsFs2vCoZ+F1fnu8LFkb86tqytmPg
-	5Yz/6QxxZYDs02cZPgD9DJgs9Bn8AGMZ95XpCLyrbJ63lfmda/4hsFQwDIQqqWeXUn9peoeH3vi
-	aL249qUAsnogPVkl9Htqrl46uhA2IG+51JiAYggF/xTegJAn2bIb8bU+n1Y6OSpcb+jMG9/YMth
-	nNzWYMUzGMO79ZvVEQ/uC82hJKQtyBHWBIzjfGykC5N1O+hxfotHxf2/bnQzxJhmKsqbGP06/be
-	Hv74wFqAcKW5n77StYlTKT8oP7aaIXzPZRVuHkV+s5u77uwBWzmHiOSqMcvQT69FgJ2BjfJ7uI7
-	tDhZSTyHgYaed058CUaNzUQ+Wq+u8TOFJfwhyUNltRauSNIEOuRUdajIgT6Z3PrpYMWhUkngOYD
-	D6gFgGB3XuGMG9hxE94YEhdJEkrVpvvf0Jb/E9jCt
-X-Received: by 2002:a05:6a00:6d58:20b0:886:9078:546 with SMTP id d2e1a72fcca58-8cf8cbc7aeamr21057492b3a.26.1796196756734;
-        Tue, 01 Dec 2026 23:32:36 -0800 (PST)
+        bh=Ohewp4EVG9WnOMxiAhgmW66prTkVwDFEgeYH9AbjonM=;
+        b=TeNE5zDtIW1bAEfHbJ5uc7VNcJC3d2eCK4f/953ocq/GMqwlZwHjCJe0PIu3swqJWW
+         tTvbcykOzt4JY8+k+a5xaFS4nVuhBxuLbIxyIvJsS36PqcL3XwxN/ipJuCw2fPRg80i4
+         EvNVrzsBkNB5Zh3t2Z5j9eFtAG8vvNaxT3iFFVbyJro+7+Q2rDNicjsFpmuvxjbyeudD
+         VPrCn0IhfYsc2i/voMMMiHUB9wuVpBg8OJb90nCCWnN1G/cHXHJwVQnFodxFgSv9PHPf
+         62H172MjdSW4tbAJyYsQKtvrHqYYc6pYZdA6YYIf9t8cB24bqlvUNXidG581d6NshV1c
+         rDTw==
+X-Forwarded-Encrypted: i=1; AL+hErE/RTcng/gLtaGARODR+izlx2Vzk7UKejF+7i0E0ZFai5E7F4xZ1SdUsRiJGd4Tw1Tt/5oCSZjn8ZR+YA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+okUf/2rSSH4D9Nwv4bpODLhLHtLo87uQMJFVIiNhJmDPO+DdS
+	JP0Dl0KkjQIHG9nHoGr5PK+nAZR2azlT5vQk7MDzSHkYMVoCzUnWGrFTWCLJKIIrFvE=
+X-Gm-Gg: AZFdTZcjWXzFzMEJypyTBKsUvKu7jG5XSg7LvZ9NLGgJcrHLuKJVgM9kGodkaXX6Bxz
+	LYkZElnKykdITeb7MKprXKIcGBylxhiIEPQETwWD8wF7wtscU3rV06V2VkUFLJ75ghH3hMI/LWs
+	nA71tZ80vGvpOMrsJzePc0a2gSrO6Y6dI72+NsriWT/hEk6Fft5itDo1WYexa7pjWYSR1KFO3fi
+	3vuNeJQ63h/We+rUArR79RTlpviJxlZ46m1RpM/OKyI/ASou8U2RdEejyAOtKBYOtsygfPtzkpv
+	weztbJnzqoFfeYYupk5CEEXgkJhs05dJJZeyjqQQO/xUK6jh9jGV48ZnxFUgpf9+0VgBvJjDQjC
+	ZQoyMUxdU1INoyBKwwfEilnjY72gFMhK89rG1By09xyc9c5J3QdvBMCOoO/bx8oIHh9w1+c81oG
+	zYTORhJS+uZLnQk4RNBylK5oUHP7unUApPC/ENguL63PdEoYkxzA0DnH9NTcmTCgSU5PwQuEwyh
+	T7tXjfgQkpDDQZ/BKrIh34UNlMi/nW2e3V3EYBj60FU2lkLa5F3TBT/7xK3R2nWE1uAfBWNf22k
+	Tjc/+0AVacbgs7I7Vcmdfh2pTe7zj+yWOMxH4Pe5pgI7v0coqwS6/Z4iYfQuXcZ3XNco+rsDPon
+	dbzHomD/rnNMr+3eutjnD0IYZFu8OlaaT26tM+cgG
+X-Received: by 2002:a05:6a00:198d:b0:8b6:400d:7cc8 with SMTP id d2e1a72fcca58-8c87c672510mr36828094b3a.30.1796196760513;
+        Tue, 01 Dec 2026 23:32:40 -0800 (PST)
 Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm21170107b3a.44.2026.12.01.23.32.34
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm21170107b3a.44.2026.12.01.23.32.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:32:36 -0800 (PST)
+        Tue, 01 Dec 2026 23:32:40 -0800 (PST)
 From: HyeongJun An <sammiee5311@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
 Cc: Jaroslav Kysela <perex@perex.cz>,
@@ -88,9 +88,9 @@ Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	HyeongJun An <sammiee5311@gmail.com>
-Subject: [PATCH 3/4] selftests/alsa: Test the sequencer UMP SysEx conversion
-Date: Wed,  2 Dec 2026 16:32:14 +0900
-Message-ID: <20261202073215.2588603-4-sammiee5311@gmail.com>
+Subject: [PATCH 4/4] selftests/alsa: Test the sequencer UMP system message conversion
+Date: Wed,  2 Dec 2026 16:32:15 +0900
+Message-ID: <20261202073215.2588603-5-sammiee5311@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202073215.2588603-1-sammiee5311@gmail.com>
 References: <20261202073215.2588603-1-sammiee5311@gmail.com>
@@ -105,109 +105,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check that a SysEx event from a legacy client reaches a UMP client as
-one packet with up to six data bytes, and as start, continue and end
-packets when it is longer. Also check that a SysEx split over two events
-continues in the second one. The six data bytes in the first packet come
-from commit 952b13c21523 ("ALSA: seq: ump: Optimize conversions from
-SysEx to UMP").
+Check that a song position, a song select and a system reset from a
+legacy client reach UMP MIDI 1.0 and MIDI 2.0 clients as UMP system
+packets, with the song position LSB first and both of its bytes.
+
+These were fixed by commit edb32776196a ("ALSA: seq: Fix incorrect UMP
+type for system messages"), commit 700fe6fd093d ("ALSA: seq: Fix yet
+another spot for system message conversion"),
+commit 310fa3ec2859 ("ALSA: seq: ump: Fix swapped song position pointer
+data"), commit 9d65ab6050d2 ("ALSA: seq: Fix missing MSB in MIDI2 SPP
+conversion") for the MIDI 2.0 client, and commit 55fac50ea46f ("ALSA:
+seq: ump: Fix missing System Reset message handling").
 
 Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 ---
- tools/testing/selftests/alsa/seq-ump-test.c | 67 +++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ tools/testing/selftests/alsa/seq-ump-test.c | 28 +++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/tools/testing/selftests/alsa/seq-ump-test.c b/tools/testing/selftests/alsa/seq-ump-test.c
-index f2051777a9dc5..a0855dd451c2a 100644
+index a0855dd451c2a..5745cfd522972 100644
 --- a/tools/testing/selftests/alsa/seq-ump-test.c
 +++ b/tools/testing/selftests/alsa/seq-ump-test.c
-@@ -145,6 +145,34 @@ static int send_note(struct seq_client *src, struct seq_client *dst,
- 	return 0;
+@@ -262,6 +262,8 @@ struct event {
+ 	{ SNDRV_SEQ_EVENT_CONTROL14, ch, param, value }
+ #define PGM(ch, value) \
+ 	{ SNDRV_SEQ_EVENT_PGMCHANGE, ch, 0, value }
++#define SYS(type, value) \
++	{ SNDRV_SEQ_EVENT_##type, 0, 0, value }
+ 
+ static int send_events(struct seq_client *src, struct seq_client *dst,
+ 		       const struct event *ev, int n)
+@@ -571,6 +573,14 @@ TEST_F(seq_ump, sysex_split)
+ 			  { 0x3032090a, 0 });
  }
  
-+/* send a SYSEX event, with the data after the event in the same write */
-+static int send_sysex(struct seq_client *src, struct seq_client *dst,
-+		      const unsigned char *data, int len)
++/* system messages are UMP system packets, with both song position bytes */
++TEST_F(seq_ump, system)
 +{
-+	struct {
-+		struct snd_seq_event ev;
-+		unsigned char data[32];
-+	} buf;
-+	int size = sizeof(buf.ev) + len;
-+
-+	if (len > (int)sizeof(buf.data))
-+		return -EINVAL;
-+	memset(&buf, 0, sizeof(buf));
-+	buf.ev.type = SNDRV_SEQ_EVENT_SYSEX;
-+	buf.ev.flags = SNDRV_SEQ_TIME_STAMP_TICK |
-+		       SNDRV_SEQ_EVENT_LENGTH_VARIABLE;
-+	buf.ev.queue = SNDRV_SEQ_QUEUE_DIRECT;
-+	buf.ev.source.client = src->id;
-+	buf.ev.source.port = src->port;
-+	buf.ev.dest.client = dst->id;
-+	buf.ev.dest.port = dst->port;
-+	buf.ev.data.ext.len = len;
-+	memcpy(buf.data, data, len);
-+	if (write(src->fd, &buf, size) != size)
-+		return -errno;
-+	return 0;
-+}
-+
- /* send a UMP packet from a UMP client */
- static int send_ump(struct seq_client *src, struct seq_client *dst,
- 		    unsigned int w0, unsigned int w1)
-@@ -286,6 +314,13 @@ static int send_events(struct seq_client *src, struct seq_client *dst,
- #define SEND_UMP(w0, w1) \
- 	ASSERT_EQ(0, send_ump(&self->src, &self->dst, w0, w1))
- 
-+#define SEND_SYSEX(...) do {						\
-+	const unsigned char data[] = { __VA_ARGS__ };			\
-+									\
-+	ASSERT_EQ(0, send_sysex(&self->src, &self->dst, data,		\
-+				sizeof(data)));				\
-+} while (0)
-+
- /* RPN 0/1 with Data Entry */
- TEST_F(seq_ump, rpn)
- {
-@@ -504,6 +539,38 @@ TEST_F(seq_ump, c14_program_bank)
- 	EXPECT_PACKETS({ 0x40c70001, 0x09000304 });
- }
- 
-+/* SysEx of up to six data bytes goes in one packet */
-+TEST_F(seq_ump, sysex_short)
-+{
-+	SEND_SYSEX(0xf0, 0x01, 0x02, 0x03, 0xf7);
-+	SEND_SYSEX(0xf0, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0xf7);
-+	EXPECT_MT_PACKETS(3, { 0x30030102, 0x03000000 },
-+			  { 0x30060102, 0x03040506 });
-+}
-+
-+/* longer SysEx goes in start, continue and end packets of six data bytes */
-+TEST_F(seq_ump, sysex_long)
-+{
-+	SEND_SYSEX(0xf0, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0xf7);
-+	SEND_SYSEX(0xf0, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
-+		   0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0xf7);
-+	EXPECT_MT_PACKETS(3, { 0x30160102, 0x03040506 },
-+			  { 0x30310700, 0 },
-+			  { 0x30160102, 0x03040506 },
-+			  { 0x30260708, 0x090a0b0c },
-+			  { 0x30310d00, 0 });
-+}
-+
-+/* SysEx sent in two events continues in the second one */
-+TEST_F(seq_ump, sysex_split)
-+{
-+	SEND_SYSEX(0xf0, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08);
-+	SEND_SYSEX(0x09, 0x0a, 0xf7);
-+	EXPECT_MT_PACKETS(3, { 0x30160102, 0x03040506 },
-+			  { 0x30220708, 0 },
-+			  { 0x3032090a, 0 });
++	SEND(SYS(SONGPOS, 0x1234), SYS(SONGSEL, 5), SYS(RESET, 0));
++	EXPECT_MT_PACKETS(1, { 0x10f23424, 0 }, { 0x10f30500, 0 },
++			  { 0x10ff0000, 0 });
 +}
 +
  /* a UMP MIDI 1.0 client gets the CCs as they are, RPN selection included */
  TEST(midi1_passthrough)
+ {
+@@ -729,6 +739,24 @@ TEST_F(seq_pair, ump_midi2_to_midi1_rpn)
+ 			  { 0x20b10609, 0 }, { 0x20b1260d, 0 });
+ }
+ 
++/* the same system messages to a UMP MIDI 1.0 client */
++TEST_F(seq_pair, midi1_system)
++{
++	int skip = 0;
++	int err;
++
++	err = open_pair(&self->dst, SNDRV_SEQ_CLIENT_UMP_MIDI_1_0,
++			&self->src, 0, &skip);
++	if (skip)
++		SKIP(return, "UMP sequencer client unavailable: %s",
++		     strerror(-err));
++	ASSERT_EQ(0, err);
++
++	SEND(SYS(SONGPOS, 0x1234), SYS(SONGSEL, 5), SYS(RESET, 0));
++	EXPECT_MT_PACKETS(1, { 0x10f23424, 0 }, { 0x10f30500, 0 },
++			  { 0x10ff0000, 0 });
++}
++
+ /* UMP MIDI 1.0 to MIDI 2.0: the bank select CCs go into the program change */
+ TEST_F(seq_pair, ump_midi1_to_midi2_program)
  {
 -- 
 2.43.0
