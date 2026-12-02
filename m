@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212736;
-	b=Er9pTf1crqKo+p5GeDyi7tRB1hRqC1M1L6EcaiW6UjySBcJYFKFyIcMCmDxjEK/lJjGH
-	 Q62y6C4yJ3rDLuCwEsiutU0aDXhqlQ//qSsjBINwmaCz/cNCTOuT1aFQcf8dGhrXZmMc/
-	 9K0MSOn8BzZbNBp6a78rXWkcZZk51RigCjrcU8omw2yVIUkXBznfu2HDYbtzFnI5jQB21
-	 XjNpT8Y86+7xkorAFlFkEV1rqaCUXLuDfOi8mkGtgxB9/kQgsep7Ww/cWEUdXkpkAC/yl
-	 7XNxh+wzrIshR++5kwlEOrjIOHsfG4PHnZlDAPn4SSv+FKT4q+wU6va9z6ao49lTWMg==
+	t=1796212799;
+	b=TiKBYuhKu8lQLJkCYeSzG5l9kJEX1E7i6bWe7Mf0Ur2b3UGKvRCPYehARLlwKdJKb0E/
+	 /opbblZTIpxLcCQFM5+Q6xXURjvJvkcfkxB75ZdI5EgrzQXBYJ7+AxJj/wz60F7eyDJoG
+	 yAm7UC/KPU+1+MtRwtHwEf1HIeWZe5GDYtiWWNhGiUAV5oLxxMsC4PsqPcdLYUkPpaD7U
+	 6rASyKab2PHLGUFq0sxsG/cQWvLfG/bfex0G5LZEJkEaNzhTFgk/Qgxm8fVHKqCNO0+sj
+	 2fG3B2FfqxF3y9kIBHL6SZpLYrKqaDyaCvuQsYRcjDp+esIKaIHEb0C8GdfzyrsYUtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212736;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qfuDHLmQhFDy3F5P52UOedrk2X0Y+dHzLrMiUjgbw8s=;
-	b=WJOzgqhjZHXihXTRJoTqXd/NCwUUpLEOPn0BSfm++MeMPvP+GfVpRsuSyOaM2IOiI5yC
-	 mMsmwCgCZe9phNr6kwSTK9mWVV0jAExzSZNcO9rmbBkjRV9Y6FVwro2Y39KPLsYtwmBL+
-	 DnFf2YEFYDkP9XxM/hi2EMN6mQYX7mp/GUAMc808JmYwLy+X4HT/hx8oHGTvZzyFyRwh9
-	 c6pEp4AbLvAPuiNRtTgBr+XwY28oukfXR7Lp91n2bs63QcwcWPg9ZGn0JDpridAV1IPVa
-	 tyGDGl16r7u+mFSJuj7d36HKJ78a9izrJOTNpumFNswloEKZjJeYJ0X12GC4pA52ZBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
+	b=aFI9fMx82RKCz1v1fSP55t7mOSmWcSw2e7YEOjMg6r+TtSIvAOil+V2AdjyzJxsh88aD
+	 /PvyiR9KquFYFg3EdKyqEApcl/1YJjMID/nezoUs981PCnzoPbCG4mGpOL5en4lUGuaG8
+	 lGjziEq0PxV1aqGHqwPYgbxp6VKSJ21PAbqfe9pi/FPLWeB1+hEhmL2YChkbeFspG3pI7
+	 FU3AZwN7cN6+0BLJieY6GB3TeQM6rur98vqCCHXQdHQ9SdapMBbkQ8kt5JGRoB2scl7Lm
+	 TRnaJo8hJ5ySbl2b5r5V/ErC172EgF74gwfoqAbqnS/vKo/5W+PhrzrQTtZidyFSFIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F2p7FQE3;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEKBoz34;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319D0606A31A;
-	Wed,  2 Dec 2026 11:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B015606A31A
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 11:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B015606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F2p7FQE3
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Br3cA1543674;
-	Wed, 2 Dec 2026 11:58:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qfuDHLmQhFDy3F5P52UOedrk2X0Y+dHzLrMiUjgbw8s=; b=F2p7FQE3KKQWZrXS
-	hmndas+CbEVjL5Z6hl8lDq9gV7Bx8oXcjMmd9F26vYKYscbCHP9bpExwb6GFHls6
-	QdDKJ0mh4F2j5a7F/TCGHsvqCZz+EFQU17g5sfczGv4ekVPJ7/Ivpkszmclhnbz5
-	3TcNSZbQ6kzS+HRFFPPoTNyarKkuUFhPFL5XyORDLl0ymfp7Xp0Oags9R4YGxlvj
-	KfDfe3MMNjoml5Zk0pI+4Ghr5VaFMzdpE97wjj0nzTwIwZGu9iEzUgt293aST8/9
-	sI8756G0WJluWxZTaaQofnO6PIBjZww6+hXuamJCMyDCsADrPOY3AtRqCNfNouHy
-	WmBfrw==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jajuq00p9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:58:46 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BsUG23600761;
-	Wed, 2 Dec 2026 11:54:30 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2BsTuq3600755
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:54:30 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
-	id 03BE266D; Wed,  2 Dec 2026 17:24:29 +0530 (+0530)
-From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mark Brown <broonie@kernel.org>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Liam Girdwood <lgirdwood@gmail.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ASoC: qcom: q6apm: Guard callbacks until probe data is ready
-Date: Wed,  2 Dec 2026 17:23:54 +0530
-Message-Id: <20261202115354.3297105-1-mohit.sharma@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <9cde423b-e71a-4038-9e89-d6ecd7da5399@oss.qualcomm.com>
-References: <20261022144130.2443667-1-mohit.sharma@oss.qualcomm.com> <20261022144130.2443667-2-mohit.sharma@oss.qualcomm.com> <9cde423b-e71a-4038-9e89-d6ecd7da5399@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEKBoz34
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so1807542eec.1
+        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 03:59:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796212798; x=1796817598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
+        b=IEKBoz34v0VP5tApuGgnYsXIz6l036Osc9C7W/9506V3ZUzgZUhD5gdViZNUPrVpKR
+         yTFJzO9UpteIkmJMjPv8sNRB/u2kfQxETPQhQ6AA0zJKKUEBwFtAse/ibli2sCyU+x/U
+         4sJSu9xDq/qdJmSs3eKzT5fxos65SoRjWz9Vb98P5VLKZShO61WbOxyeMDFbfxX5t10J
+         0sI9QDieGED/fvpthECjt7mqQr0l4ckASiG9/dzxeSlfehqnev36VPwuHQAAJG7wBdwV
+         t5hiusVZwZQVvTim4nlE0Nyrfs7W1Ell+SGNBPQP52zFH0hLKIYUAxWxHUCSUx9pAi/C
+         7Kwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796212798; x=1796817598;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
+        b=PnPfl5f9UQZ8cBuYIQdWaMkM3+oP2X8h76JmehdMiZEOS1M+FerJPgod69nHF+2i4t
+         jVzoZZg3ufvxJAGE25/90a62Sv2HPUeOfjD/fxJV+peeQjNVXfoELhi+Nnz2PLch48bn
+         sAyQZ3Z8NW68fumdZ7Lmf8U5EAoc3eo18/5IkDFNhsl9DdpBwRlWUr4M9du3b6hmvr3S
+         OfAjs59W9tCNPAJzbUglqcjHk7gpYkzKJ+mVAmdmqFuhY37tILYx3Qa799YawZfNr9Td
+         lKqnZb3RHmnvN3IPQlz/yqbDZiVryAiwjGS82W2Ai+DiKFGbSJZk8v1rjo2JerTmR9No
+         WP3A==
+X-Forwarded-Encrypted: i=1; AL+hErGBPXGqbY/L7PpF69VkGCmPWKy8UqnEk5YmNnt5k51/QIDl/6dDjJcvulglZiOA2Vrkj1XVg+ljB5wicQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8efGfj4zjEdIdrdGxd/jH/Dazi4tItDAU8pY4a1k64Ax4O+yKq
+	N2XXJzskRPMhboVRtex6Y6iab1FRz3WHNEuE4A50L4Xqh1Fuy4soeTUO
+X-Gm-Gg: AZFdTZfvW0glDVP9gIKFYyghNp8Acm3skcbVw6URXhSgLHY+hxtgWer5Yc62DKOds2A
+	BRTKWa6TpNGolyCJEymWyAMdVPFPS8I+v5zKM6bjllN68r+z8xgFLUItDTjfxvoT3L3GTRXIpIW
+	QmPcP1VUvpTf9knk/qCC6VTIVGOErBKMT1AbL/j1cJZk6NnmN7ZAps/KuFHvUuY7lC3qMxaX/rI
+	liy2y+jevynN9kQRXOd4pnyeemiwhEDz1t2vKpOJSaFeiaJ8Kz2QTNKlp/1+/v5L7Cpv9x1C9fi
+	Dvz2AmMOV6MrU080jknFuJcsNQWtElD/8Db0hNjMWwSpmzeQX0cFk5PvJnGx/9xXyQDdTzclYMC
+	T624eGWasRUrQB9RbY6OOHlKOWslBhROtFDYXtd2/1Vh08iydQaLC2zCfFyzEKjIxVtdJsD8Op1
+	b+Ja3vm0+8VujxA8S+1lrRlcdLHKl/aiY9KSfD4+kUWysgON6x8Jz03PPjZZL/a27IImUAIWTbG
+	pE4twb6AC2rpAgNIT55zujnl8j+lJ02CY9Jeb47HZ8NbQKbkoUmfMp1Bx8k3Y44awILLE9oxoGg
+	a2NkBRzTf7ZLOOhUUYvBTnwCSBMQVA4xISR6gJTtDVX0iFIL34p/IApSVSCXOmWWxzuCTbIPKA=
+	=
+X-Received: by 2002:a05:7301:f02:b0:384:ce59:5e21 with SMTP id 5a478bee46e88-3856f6503d8mr37149250eec.32.1796212798217;
+        Wed, 02 Dec 2026 03:59:58 -0800 (PST)
+Received: from localhost.localdomain ([103.177.252.234])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm149837317eec.11.2026.12.02.03.59.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:59:57 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	cix-kernel-upstream@cixtech.com,
+	fugang.duan@cixtech.com,
+	gary.yang@cixtech.com,
+	perex@perex.cz,
+	tiwai@suse.de,
+	sashiko-bot@kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v3] ALSA: hda: cix-ipbloq: Fix runtime PM handling on probe failure
+Date: Wed,  2 Dec 2026 11:58:52 +0000
+Message-ID: <20261202115852.2662-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202103518.4945-1-sreekuttan2156239@gmail.com>
+References: <20261202103518.4945-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -91,57 +105,18 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=B8QsQ+tM c=1 sm=1 tr=0 ts=6b1007f7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=U25_ieWMbigu5zmP0sMA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX8dptGGlQnfbi
- M+yGADbDrD8oMFX2WTPCQdxBAkY7cFjunBcc+rChj4dSkpzQumUrGscdSVA3JxjaHve0dTXIXvn
- S2FPi3wqPtfgr3fHQ4zDmjULBbMdn44=
-X-Proofpoint-ORIG-GUID: TqaBtw30PDKCYHtCn2Da3eQO3cVdY-Cx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfXwM5cZOECa7g5
- KZD8EQS1dR1nKwL/cQoLQuL/ChKqpY6IpDnah2sv7Kro0QlfS4+Pwwb+/4RLtV1qp+4RczaTcvQ
- LIZIhSPHHoHauR2On9VPfacSir1Oh1+gTIVmgUUyHhxo4fpaiy7HZkfm5Gftg5cvZmkWKwtmx7C
- i2UcuZc/so95VlB0OcxpLUbB12eH69RmKa9DxwNQ7WrRJDZ+gVde3BOGHwClNUkrLXFDCiLiwDW
- haoa4GQVA9JM26BeT2uJHUkYzKQHcBkNUnmqFe1tje0FjBMIISNXJROA6fsGS780Sr/VMuPybVe
- dkY7VEgWFvGJOrn2KHVdWshFGdfDswide9MzEYdK0icr0m59kITThP1CxT3BgDdp35updIYwQZi
- sDx6GhujOHyNkJjdKJipknM4hktl3hrjhz8n1iJ6WB0Z5IAFFqVK3IVS2pBkLgeEQDHgk0LFWn2
- sCavJTIKzMwK/nvke4g==
-X-Proofpoint-GUID: TqaBtw30PDKCYHtCn2Da3eQO3cVdY-Cx
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0 suspectscore=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020047
 
-Thanks for reviewing.
+Thanks, Sashiko, for the detailed reviews and feedback. 
+I also appreciate everyone following this patch discussion.
 
-There should not be a response belonging to the current driver instance
-while drvdata is NULL. apm_callback() processes responses to SPF-state,
-graph/configuration and shared-memory commands. apm_probe() publishes its
-fully initialized driver data before issuing GET_SPF_STATE and before
-populating command-issuing children.
+Honestly, I've decided to raise the white flag on this particular 
+patch for now. The runtime PM and device cleanup interactions 
+turned out to be more complicated than I expected, and I don't want 
+to risk introducing further issues.
 
-Similarly, prm_callback() only processes hardware-resource request/release
-responses, and q6prm publishes its driver data before exposing consumers
-that can issue those commands. The q6apm_is_adsp_ready() call from
-prm_probe() targets the APM service, not PRM.
+Sorry for the extra review traffic, and thanks again for your patience 
+and guidance. I've learned a lot from this review process!
 
-Therefore, a packet received during this interval cannot be a response to
-a command issued by the current driver instance. It would be stale or
-unsolicited, with no valid waiter or initialized client state to which it
-could be delivered. I agree that silently returning makes this reasoning
-unclear, and this should have been explained explicitly in the commit
-message.
-
-Thanks,
-Mohit
+Best regards,
+Sreeraj
