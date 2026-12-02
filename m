@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226597;
-	b=HD7y+NyNCjfH4a7WHseV3Z4VxEu4dVZQAhQQyYpHWxwBldnI8pyvlcknVoBC0pETbeeO
-	 waCl6mCOjTTwJFf3S82UzfU8CbpuGzy7OxpAEhuJPaPv5pBs8Py+U04d+vl7isAjaQvKw
-	 aWQYngNiVh6a+5Cin+qD0hmnMoDKjvayNqa6dhIb1W96t0vFuoUSWRixtM/reNr4/yJS2
-	 jMsqi4o7D+27BFejqtyGNxznBk40OH8Jo0JfDoINznCeKvWgiaipvZPauWx53SvcgJhuI
-	 CeEwWjaDwXpzpNqlbPEQEl/I3xnRouFwy4jQwwCy5slQt6+SJY9tg6pnlyITlssZu8Q==
+	t=1796226598;
+	b=B0BJF/hAMone96y5sIgiYt0dIqYPCC4n4DQ8u+ZQPGQ+BMd+6pypB+W2oMifj0PSQfvx
+	 NERn4lmfEfb4U41EViYogKUKr8yFFw3pjGIRHk4Ejnz/PbidsGLd+aQY9/v5IyDb72oI+
+	 YuPTyIFMZ/aELDL83vC7XWnYgW3OeZU+dmNU0/MuV4ICDZ9WdZJG7opSENT+x9K3PXfcS
+	 rEGU2D8piYK8AaBYK5E2ZIOkGf29T63e37R4BNjWtBoNOIGdozzrP0xzKJ3yZgSGccL0p
+	 Mj6NlkqGICW+XsKaa3feXbnsFy7+Iom7qL0EHpJZKoRnftewu731RYEDakhOSWG+k5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226598;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=QIzWLHcgQ9jpvHWdafL7kK7NreHpDp9qjtfeTOZxkLw=;
-	b=lxCwBAtervzsbIH2cyH2q3vnXiSYKNekom/1ViE7sbCuB77PiNxNdVNlaK73l1oNcQeM
-	 Xy4Mi6hRPuzp1FRqiDN4i1CI+8hCMAahcel+MTvQTfKWKYN0RaAmd9WRTGiaw1RMOG5f7
-	 xOWAgP9RSP5a7Ic+33hlbys/n77m5rOqPPINiKgc9yXL4r70ud7IdeMAHgqeZIJIOJ/x9
-	 gL3hKQDWEhWFkYj465SI2PaKOTai6d05KJT9q32ZRjeggiBEa3TDSvJ5RUo8BvzcJw5w6
-	 JbJavbLDoQ+T9Wi9AEwKyQXJVtLPQ1AS5bT+IpfRE5OuCILhW3zOwGPMD2nvc9t3KuQ==
+	bh=MMpPrkKzOAj0+U8HQGPGH8TFXl8Kn3H/I0ZCELlgegg=;
+	b=1wRtYmQYSB8Alhx1/PlMD6WyYnboh2cUDv8jImXKtrcV7SDsURo35KT8OMR8OOkZfPhu
+	 VXtdKocJourIDssj/Jty9N5WBpiAOxiS7WFK5pY5NIEo7Djrp7hcvvVgw1xCIDfu15B1V
+	 ygDW7jSKa3ucalSp9q8YtOD2qs3KS2PbZ7QiA5DvqF1/9sxg6IA0e1sHX5YNsa0BtXMUo
+	 wDwM25FAUFWhcq+GokWOrRz9/pF6CS/9Rs4ZD3RvtpERahVxPjtatIppkGJjOf5pmWHx4
+	 Uq8CRRYPwtSB7tYcC/vmPPRZRdryPiz+2YZYisrYSuYE40tCUqSoVNEN+7IFQ1ogeWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxQ4SVjo;
-	arc=none smtp.remote-ip=91.218.175.123
-Received: from mta0.migadu.com (out-123.mta0.migadu.com [91.218.175.123])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Agyy9cjN;
+	arc=none smtp.remote-ip=95.215.58.182
+Received: from mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DF6606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 15:49:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DF6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0343E606A32C
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 15:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0343E606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RxQ4SVjo
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Agyy9cjN
 X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dVDshDWd5duaSxDpZWsViIp1Vr4IG0P+dJnjgF6qMvY=;
+DKIM-Signature: a=rsa-sha256; bh=9cfcgdnS2M2Aj5w2hU4HZQEFja1JcKc4dj/H21HAh0E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796226594; v=1; x=1796831394;
- b=RxQ4SVjo4y3fGrvgXjTpeGIoA186BSYA+2DrhaX/9ZvVKq7Nm6CO2v3xWAOuogwsEN+uBNCy
- vw4hRIMpsX1fpzYjvQUqolEexmu6ym/kun1MTfQY80k8wCRpytHMX0gZtvD4ks7fqrzCEvmv1o6
- sXy5PtVwFjjIfJ5JnPBqgoyc=
+ t=1796226596; v=1; x=1796831396;
+ b=Agyy9cjNS4pIcjjp1Bji6KqFOeWnXFhiEcAUw1FYc5kK/1N2VwuY2T0+dZp6sIjYTXTM4ziT
+ s0U2rGm7O1zBTL8NNTPeQU/GRf5uzRZA+qgMGl6Rt/g9oQTmPLHZ4qyCfq2MNLCEdc+tdS5iIzq
+ itfKg5YdxfqvD5lLZNihKsT8=
 X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5929580b82d64f5;
-	Wed, 02 Dec 2026 15:49:54 +0000
-X-Mizu-Trace-ID: c5929580b82d64f5
+Received: by smtp.migadu.com with ESMTPS id a8385b3bed4cde6f;
+	Wed, 02 Dec 2026 15:49:55 +0000
+X-Mizu-Trace-ID: a8385b3bed4cde6f
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <89d18c0d-b19b-435c-aebd-e11c2793cb24@linux.dev>
-Date: Wed, 2 Dec 2026 16:28:56 +0100
+Message-ID: <c5fead8a-e3e2-439b-97c2-eac7e2a041f6@linux.dev>
+Date: Wed, 2 Dec 2026 16:40:26 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,228 +59,91 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: bus: use pm_runtime_get_if_active() in
- sdw_handle_slave_alerts()
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
-Cc: broonie@kernel.org, yung-chuan.liao@linux.intel.com,
- Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
- Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201082651.3700713-1-Vijendar.Mukunda@amd.com>
- <89ff4a51-4346-4013-b645-4bcc8643509c@linux.dev>
- <d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com>
+Subject: Re: [RFC PATCH 0/2] soundwire: multi-direction stream API
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+ <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
+ <1dbe1208-dd21-42be-a005-f2cf4744e12f@oss.qualcomm.com>
 Content-Language: en-US
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com>
+In-Reply-To: <1dbe1208-dd21-42be-a005-f2cf4744e12f@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
 
-On 12/2/26 7:43 AM, Mukunda,Vijendar wrote:
-> 
-> 
-> On 12/1/26 22:44, Pierre-Louis Bossart wrote:
+On 12/2/26 12:36 AM, Srinivas Kandagatla wrote:
+> On 12/1/26 4:44 PM, Pierre-Louis Bossart wrote:
 >>
 >>
->> On 12/1/26 9:26 AM, Vijendar Mukunda wrote:
->>> sdw_handle_slave_alerts() calls pm_runtime_get_sync(&slave->dev) which,
->>> when slave->dev is not in RPM_ACTIVE, calls rpm_resume() on the slave.
->>> rpm_resume() propagates synchronously up the parent chain: slave->dev ->
->>> bus->dev -> manager->dev. If manager->dev is in RPM_SUSPENDING at that
->>> point, rpm_resume() blocks on dev->power.wait_queue waiting for the
->>> suspend to complete.
+>> On 11/30/26 11:40 PM, Srinivas Kandagatla wrote:
+>>> During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
+>>> that we should add support to multi-direction in sdw_stream.
 >>>
->>> This creates a deadlock: the manager's runtime_suspend callback is 
->>> blocked
->>> in cancel_work_sync() waiting for the alert work to finish, while the 
->>> alert
->>> work is blocked in pm_runtime_get_sync() waiting for the manager's
->>> runtime_suspend to complete.
+>>> This patchset is to start that discussion on how these apis should look
+>>> like.
 >>
->> Can I ask why the manager doesn't disable the interrupts before 
->> initiating a runtime pm_suspend and presumably stopping the clock?
+>> Thanks for starting this!
 >>
->> It's a known design feature btw with the clock stop, once you start 
->> the transition you want to go all the way. If there is indeed a jack 
->> or something, the device can keep the data line high to resume.
+>>> Some SoundWire codec-codec links drive more than one direction on the
+>>> same BE and the two directions are coupled on the bus: they share a
+>>> bring-up sequence and want to fail or succeed together. The first
+>>> in-tree case is WSA playback plus V/I-sense feedback on the same BE
+>>> (DSP speaker protection and thermal/excursion feedback).
 >>
->> I am not sure if there's any merit is requesting a resume that could 
->> be done with the regular wake from clock stop?
+>> Humm, maybe before we start looking further, can you clarify if the
+>> feedback has the same format as the playback PCM? I vaguely recall that
+>> some amplifiers use custom formats, e.g. 10bits, for IV sense. The
+>> resolution doesn't need to be as precise as for PCM, does it?
 > 
-> The fix in bus.c is generic and applies to all SoundWire managers.
-> Even when a manager disables interrupts early in its suspend sequence,
-> there is still a timing window where:
+> For dai links with multi-direction flag there is a fixup callback where
+> we set the format constriants for VI in our speaker protection dai-link.
 > 
-> 1. The slave asserts ALERT; the IRQ fires and the alert work is queued.
-> 2. The manager transitions to RPM_SUSPENDING and runtime_suspend calls
->     cancel_work_sync() to drain the work.
-> 3. The in-flight alert work reaches pm_runtime_get_sync(&slave->dev),
->     which propagates rpm_resume() up to the manager — blocking on
->     dev->power.wait_queue because the manager is in RPM_SUSPENDING.
-> 
-> cancel_work_sync() and pm_runtime_get_sync() deadlock on each other.
-> In theory this can occur on any SoundWire manager that calls
-> cancel_work_sync() inside runtime_suspend.
-> 
-> As per our understanding, the fix returns early from
-> sdw_handle_slave_alerts() in that window to break the deadlock and
-> calls pm_request_resume() so the alert is re-serviced after the
-> manager reaches RPM_ACTIVE.
-> 
-> This was originally identified during the AMD SoundWire driver series
-> review and the bus.c fix was proposed as the resolution:
-> 
-> https://sashiko.dev/#/ 
-> message/9466c3c5-50f7-4566-9ff4-3d7d8aa4491f%40amd.com
-> 
-> The issue has not been observed in practice on AMD platforms.
-> Intel's cdns_update_slave_status_work() follows the same pattern,
-> so the exposure is not AMD-specific.
-> 
-> @Vinod, @Pierre-Louis: given that this has not been observed in
-> practice and the clock-stop wake mechanism handles most scenarios,
-> would you prefer to keep this fix or revert to the original
-> pm_runtime_get_sync() path?  We are happy to defer to your guidance.
-
-my understanding is:
-- if the manager is already suspended, then the interrupt handling was 
-disabled a long time ago.
-- if the manager resumes, there's no deadlock.
-
-So it'd really only be in the case of the manager starting to suspend 
-with a peripheral already suspended but able to generate interrupts.
-Those interrupts would most likely be related to jack insert/removal or 
-a catastrophic issue like reporting an amplifier catching on fire...
-
-I believe the solution suggested would cover this corner case, but it'd 
-need to be documented as a paranoia check based on code analysis, with 
-an additional dev_warn() or dev_err().
-
->> we've gone back and forth on the use of pm_runtime_resume_and_get(), 
->> it was great until we reverted most of my changes.
 >>
->> see e9537962519e ("soundwire: bus: Fix unbalanced pm_runtime_put() 
->> causing usage count underflow")
+>> I initially thought that we could combine all ports for all
+>> 'constituents', but if they transport different data formats we do have
+>> to stick with the rule 'one stream - one data format'.
+> Not necessarly because the format for codec-to-codec like in this case
+> is not necessarily same, VI module only supports fixed format.
 > 
-> Acknowledged.  The revert `e9537962519e` notes that the previous
-> use of pm_runtime_resume_and_get() caused a usage count underflow
-> because pm_runtime_put() was called unconditionally even when
-> pm_runtime_resume_and_get() returned -EACCES (which does not
-> increment the counter).
+>>
+>> The second question is whether the goal is to only deal with the
+>> direction problem, or if we want a way to 'link' or 'bind' data streams
+>> that need to be prepared together and later activated together. In that
+>> case you could simplify the API to 'sdw_multi_stream' and forget about
+>> the direction?
 > 
-> The current implementation addresses this explicitly: have_pm_ref is
-> set to true only when pm_runtime_resume_and_get() returns >= 0, and
-> pm_runtime_put_autosuspend() at io_err: is guarded by have_pm_ref.
-> The put is never called on an error path where no reference was
-> taken.  This is precisely the conditional-put pattern that the
-> revert commit described as the requirement for safe use of
-> pm_runtime_resume_and_get().
-
-ok, I must admit I didn't trace all the branches, if you've looked into 
-this I'll give you the benefit of doubt.
-
->>> Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing 
->>> alert event")
->>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->>> ---
->>>   drivers/soundwire/bus.c | 60 +++++++++++++++++++++++++++++++++++++----
->>>   1 file changed, 55 insertions(+), 5 deletions(-)
->>>
->>> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
->>> index 15c66effbf4f..5dc3598eb85f 100644
->>> --- a/drivers/soundwire/bus.c
->>> +++ b/drivers/soundwire/bus.c
->>> @@ -1667,15 +1667,60 @@ static int sdw_handle_slave_alerts(struct 
->>> sdw_slave *slave)
->>>       u8 buf, buf2[2];
->>>       bool parity_check;
->>>       bool parity_quirk;
->>> +    bool have_pm_ref = false;
->>> +    bool have_mgr_ref = false;
->>> +    struct device *mgr_dev = slave->bus->dev->parent;
->>>         sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
->>>   -    ret = pm_runtime_get_sync(&slave->dev);
->>> +    ret = pm_runtime_get_if_active(mgr_dev);
->>> +    if (ret == 0) {
->>> +        /*
->>> +         * Manager is not RPM_ACTIVE (RPM_SUSPENDED, RPM_SUSPENDING, or
->>> +         * RPM_RESUMING). Return early to avoid I/O on potentially
->>> +         * inaccessible hardware and to prevent a deadlock: if the 
->>> manager
->>> +         * is in RPM_SUSPENDING, its runtime_suspend callback may be 
->>> blocked
->>> +         * in cancel_work_sync() waiting for this work, while this work
->>> +         * would block in pm_runtime_resume_and_get() waiting for the
->>> +         * manager to complete its suspend.
-
-I would reword this paragraph to say that the suggested fix only 
-improved functionality for the RPM_SUSPENDING case, and is harmless in 
-all other cases.
-
->>> +         * Request an async resume so the deferred alert is re- 
->>> serviced:
->>> +         * - RPM_SUSPENDING: pm_request_resume() sets 
->>> deferred_resume so
->>> +         *   the manager resumes immediately after its suspend 
->>> completes;
->>> +         *   on resume the peripheral re-asserts the alert via the 
->>> first
->>> +         *   PING frame and the interrupt fires again.
->>> +         * - RPM_RESUMING: pm_request_resume() is a no-op (device 
->>> already
->>> +         *   resuming); after the manager reaches RPM_ACTIVE, the 
->>> peripheral
->>> +         *   re-asserts the alert via the first PING frame.
->>> +         * - RPM_SUSPENDED: pm_request_resume() triggers an async 
->>> resume;
->>> +         *   after resume the peripheral re-asserts via PING.
->>> +         *
->>> +         * When the SoundWire link fully powers off (e.g. D3 or 
->>> equivalent),
->>> +         * the peripheral loses power and its alert state does not 
->>> survive;
->>
->> that statement isn't quite right, in theory for runtime_pm you *do* 
->> want the ability to exit from clock stop. It's only in the system 
->> suspend that it's ok to lose an alert and request the peripheral state 
->> when the user restarts the device.
+> Its both. That is good idea.
 > 
-> Agreed, the comment is imprecise.  For runtime PM the peripheral
-> retains its state via the clock-stop wake mechanism and the alert is
-> re-asserted after the manager resumes; pm_request_resume() is
-> therefore actively useful, not merely harmless.  Losing alert state
-> without recovery is acceptable only in system suspend (S3/S4) where
-> the peripheral may be fully powered off.  We will update the comment
-> to make this distinction explicit.
 >>
->>> +         * pm_request_resume() is unnecessary but harmless.
->>> +         */
->>> +        pm_request_resume(mgr_dev);
+>> The feedback in your example does flow in the opposite direction, but
+>> for companion amps the data comes from the main amp. SDCA also has a
+>> concept of a DSP-generated 'enhancement' stream that would flow in
+>> parallel to the main playback stream.
 >>
->> what happens if you don't do this? My take is that the clock stop wake 
->> will be used.
->>
-> For wake-capable CLK_STOP_MODE peripherals, agreed — the wake
-> mechanism triggers a resume and the alert is re-serviced.
+> That should not matter I guess, in that case codec-codec without any
+> multi-direction flag should work.
 > 
-> The gap is non-wake-capable CLK_STOP_MODE peripherals.  Without
-> pm_request_resume(), the manager completes its suspend, the clock
-> stops, and nothing triggers a resume — the manager stays in
-> RPM_SUSPENDED and the alert goes unserviced indefinitely.
-> pm_request_resume() sets deferred_resume=true so the manager
-> resumes immediately after runtime_suspend returns, restarts the
-> clock, and the peripheral re-asserts the alert in the first PING.
-
-I am not sure we need to care about those 'non-wake-capable 
-CLK_STOP_MODE peripherals' since they would not work reliably anyway for 
-regular pm_runtime. Adding support for this narrow window where this 
-race condition happens doesn't fundamentally make those devices work well..
-
-> For POWER_OFF_MODE and CLK_STOP_BUS_RESET the bus reset on resume
-> clears the peripheral's SCP state, so the alert is lost regardless;
-> pm_request_resume() is harmless but not needed in that path.
-
-agreed.
-
-
+>> One important point is also that the concept of multiple streams is
+>> 'hidden' below the ASoC dailink level, where I don't think we can work-
+>> around the direction. This API would only be for low-level data that is
+>> not exposed to userspace, ever.
+> correct.
+> 
+> IOW the Linux drivers would provide
+>> configuration capability but no PCM devices/DMA support for those
+>> auxiliary streams.
+> true.
+There's yet another case that I just thought of, in the SDCA spec there 
+are mentions of amplifiers providing speaker protection information to 
+other amps, so that all amps adjust their volume. Amps could be on the 
+same link or use low-latency loopback capabilities on the manager for 
+the cross-link connections. Having this 'multi-stream' without any 
+mention of direction could cover this case, what really matters is the 
+prepare/activation done for all constituents.
