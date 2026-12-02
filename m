@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220877;
-	b=G0uqTk8CjsgqUYeoijtTD+GTVgvvf9znjEcXhilrGY0CJfhR8vdWrPQG0O/xigFeOiRo
-	 YjRQjB9Nvx0qrtRDJqPxRd1o+MxRRV+n4F6PrAZVY8y8VIxHgujfPV4in7q+6Hmzph5JL
-	 /xeIPc4HdRw+UK3KYkeIBBL6MCeKlgksZZDhLyVWHvCP6NsSxLlt4qyx4krIhVAXcTrGD
-	 HdIRFxF/R/VZSa0IHT9Oeb/9lkbBG6rFrDoYDvyK5C4Vm4bWuYKUgBt/PKgC0ruluCRLt
-	 LH99zgAxNin/04VLPTec8Xs44kLE/YvDm85eMbZJyN1KK0AV9T+3plD8zwn8MTQWlHA==
+	t=1796221003;
+	b=BVPgbQsmf/WR2brMVeo48czm+KYhbCP70hRAj+U2kSdnEXuxRdPSBQaX1nLFJnOmyUhf
+	 dtd85+TGN55/pAM58Tv1R6FC0omqcb85EjAH9gb9riL5jVkcjR5FHgPxfvLW3lrCtnYgI
+	 H17wydiq6wOjkwp+k7h26n1s0dmfXPFMcV221jJeqZlEQ8IJAQjiksEnKQQSTblgj7dDE
+	 SlbDRU3K16frZmwTj0hm/oRc1mit/rmngxJJhpf0pGvdvYbQLEEn2YdW/k23KiL7A1unJ
+	 +KsieG7je5dhjN/anK2uQnE7LsAPCp2RSx/dXxyJYSwi13qmXLuRUDiyk/YnA7efypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220877;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=vizoqWko+D7qhzu+nmn3tyEqhuLeZqT5CFZvzoGlqaU=;
-	b=OZNyQ9SbTd7I8pFOh+bx9HSXlo5/vQMrRWVgAeIGfudla/jIbp0Jo93Cgzy0734G8/t1
-	 qmXY3feTRhlqpiG0Dax/FxpfxVsUb0sl1zQrNRyVSd5vl0tCJLMSmX3iGDZv8dZ8oZ3P5
-	 OfpenDehwpaELDgHZbZ6F5ohRHsVP9yMxn8uctD58BxyZO9GFfwQBbyyJg/t/Lj/UD2gk
-	 99Q2x06tpsbGMuB4WA2R9M2MNFa25Natz+M8z3teC/zgmMjId8Jnr1+ZkmnfqYezVpy+4
-	 zYjdefsbKxX/y9YI4IPelHonRA0trvSkiLgJSzNmevYaLAZot7f5IMX4XTioKCir2wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221003;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=apCB7Q6imP4ml4Q/lRYn45X5bUOCtASpPst1hdaMAzo=;
+	b=nc0HPf+Q7NzzhB1zRJ4pvLlzcv0xXf89k7/HZ2zwOgzsvUK9ieMNAQvNQpnSrhQVQmYF
+	 +mHyv+IaoFnbkNmDtrpgSwdghtbHTnnQ/pc8Oi7mijw6XPzLPCOZ/7aLsh11Bmkud3JPq
+	 4o5gyivs6+u7n15OvbAsEbNXhd4idU+B6bjnrZHzLbh/laxnTkPDVyvilaKHnkLD9+mrw
+	 17UIh/kHoPh0JFkLihn7HhMKrJCwlmB+DOq8f+1wTPVUPWqreSnt2Q7XcexxBE/srPeGg
+	 R83lLxRfQwRHUkAhGxsMhXka2fTodj6Bn3WoClOJLuNffhcdLs9ffio4VAmnzTw6jSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReFYWoEC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KUQ9+JnV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jNTEAx6x;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KUQ9+JnV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jNTEAx6x;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1743C606A322;
-	Wed,  2 Dec 2026 14:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667D0606A338
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 14:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667D0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReFYWoEC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7AB01F00897;
-	Wed,  2 Dec 2026 14:14:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220876;
-	bh=vizoqWko+D7qhzu+nmn3tyEqhuLeZqT5CFZvzoGlqaU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ReFYWoECmuL+R0n91rBXcICAhvsl4qo9RU074p8JL2ol6Thw+9flWu56pboN+MFzA
-	 azHss6IwkrADHNqpaNCpv2H4yWnceGnyLYmTGQl8ScY1b0Lyo5t2Gr5Sw7xa6vr3bB
-	 fzARbdhET0GtZVL2G41jKimLVpOK5bDlti5IKwhVZagS7RI+wOPMGcwijmYFSBiVJI
-	 h0Axkxxjy/w0+A/3/EPDAowV9aZLT7WeEqjXfmeYLTZ00bUPqC9ZRrPnREkiWDPAkM
-	 6pqdm8U4ChmQMS+hUiQvXnskssm6chW5MY0oylRjpkP1Dgq0zz066Up9UIGHoJeTho
-	 eunDLWTT9o1Dg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, mfd@lists.linux.dev, 
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-In-Reply-To: <20261125111850.1380699-1-ckeepax@opensource.cirrus.com>
-References: <20261125111850.1380699-1-ckeepax@opensource.cirrus.com>
-Subject: Re: (subset) [PATCH] mfd: cs42l43: Add new register and bits
- needed for dual jack support
-Message-Id: <179622087387.65311.2229405959206919719.b4-ty@b4>
-Date: Wed, 02 Dec 2026 14:14:33 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KUQ9+JnV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jNTEAx6x;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KUQ9+JnV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jNTEAx6x
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7BAE82257F;
+	Wed,  2 Dec 2026 14:16:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796220994; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=apCB7Q6imP4ml4Q/lRYn45X5bUOCtASpPst1hdaMAzo=;
+	b=KUQ9+JnVK96P49+gtX4qJCajZuh7vM2QKtB1qzadkbKqFOeXviRZso0hIJUOMADt2jqa+a
+	w1WQUpdRM4jYeeYEpcMV3HyKodtXbRTjjwat9qmJOpWqsdNnXe5RO4KxympgmBvTpFySZ+
+	C0sfyS4OKSmaV5+EJje116msWuCUl14=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796220994;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=apCB7Q6imP4ml4Q/lRYn45X5bUOCtASpPst1hdaMAzo=;
+	b=jNTEAx6xbCyl9rRTp4NNAuZ3+vvF3p2ChLYS10KxoBHSbyybtpSNhQpSOQJ0WBE/4SudKl
+	NOLDZnA4y0AdaYAQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796220994; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=apCB7Q6imP4ml4Q/lRYn45X5bUOCtASpPst1hdaMAzo=;
+	b=KUQ9+JnVK96P49+gtX4qJCajZuh7vM2QKtB1qzadkbKqFOeXviRZso0hIJUOMADt2jqa+a
+	w1WQUpdRM4jYeeYEpcMV3HyKodtXbRTjjwat9qmJOpWqsdNnXe5RO4KxympgmBvTpFySZ+
+	C0sfyS4OKSmaV5+EJje116msWuCUl14=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796220994;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=apCB7Q6imP4ml4Q/lRYn45X5bUOCtASpPst1hdaMAzo=;
+	b=jNTEAx6xbCyl9rRTp4NNAuZ3+vvF3p2ChLYS10KxoBHSbyybtpSNhQpSOQJ0WBE/4SudKl
+	NOLDZnA4y0AdaYAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 439B11348F;
+	Wed,  2 Dec 2026 14:16:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id GUzuBkIoEGt8VAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 14:16:34 +0000
+From: Takashi Iwai <tiwai@suse.de>
+To: linux-sound@vger.kernel.org
+Subject: [PATCH] ALSA: usb-audio: Fix missing 64bit conversions for 64 channel enhancement
+Date: Wed,  2 Dec 2026 15:16:30 +0100
+Message-ID: <20261202141631.688337-1-tiwai@suse.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,20 +101,186 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.995];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Wed, 25 Nov 2026 11:18:50 +0000, Charles Keepax wrote:
-> To support desktop systems sometimes the jack detection is split across
-> two separate jacks. To support this internally in the device some new
-> control bits are required. Add support for those bits to the MFD driver.
+The previous fix to support up to 64 channels on mixer misses a few
+places and some remain still as 32bit int, which would lead to
+misbehavior like unexpected writable elements.
 
-Applied, thanks!
+Cover the missing conversion to 64bit.
 
-[1/1] mfd: cs42l43: Add new register and bits needed for dual jack support
-      https://git.kernel.org/lee/mfd/c/8ed14e2f8bcf
+While we're at it, change usb_mixer_elem_info.master_readonly to bool
+for clarity, too.
 
---
-Lee Jones [李琼斯]
+Fixes: 16ee07bfa935 ("ALSA: usb-audio: Extend max number of channels to 64")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+---
+ sound/usb/mixer.c | 30 +++++++++++++++---------------
+ sound/usb/mixer.h |  4 ++--
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 95209ec006b3..7371c8babe3a 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -588,9 +588,9 @@ int snd_usb_set_cur_mix_value(struct usb_mixer_elem_info *cval, int channel,
+ 			     int index, int value)
+ {
+ 	int err;
+-	unsigned int read_only = (channel == 0) ?
++	bool read_only = (channel == 0) ?
+ 		cval->master_readonly :
+-		cval->ch_readonly & BIT(channel - 1);
++		!!(cval->ch_readonly & BIT_U64(channel - 1));
+ 
+ 	if (read_only) {
+ 		usb_audio_dbg(cval->head.mixer->chip,
+@@ -1416,7 +1416,7 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+ 		int minchn = 0;
+ 		if (cval->cmask) {
+ 			for (i = 0; i < MAX_CHANNELS; i++)
+-				if (cval->cmask & BIT(i)) {
++				if (cval->cmask & BIT_U64(i)) {
+ 					minchn = i + 1;
+ 					break;
+ 				}
+@@ -1496,7 +1496,7 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+ 	} else {
+ 		idx = 0;
+ 		for (i = 0; i < MAX_CHANNELS; i++) {
+-			if (cval->cmask & BIT(i)) {
++			if (cval->cmask & BIT_U64(i)) {
+ 				init_cur_mix_raw(cval, i + 1, idx);
+ 				idx++;
+ 			}
+@@ -1576,7 +1576,7 @@ static int mixer_ctl_feature_get(struct snd_kcontrol *kcontrol,
+ 	if (cval->cmask) {
+ 		cnt = 0;
+ 		for (c = 0; c < MAX_CHANNELS; c++) {
+-			if (!(cval->cmask & BIT(c)))
++			if (!(cval->cmask & BIT_U64(c)))
+ 				continue;
+ 			err = snd_usb_get_cur_mix_value(cval, c + 1, cnt, &val);
+ 			if (err < 0)
+@@ -1611,7 +1611,7 @@ static int mixer_ctl_feature_put(struct snd_kcontrol *kcontrol,
+ 	if (cval->cmask) {
+ 		cnt = 0;
+ 		for (c = 0; c < MAX_CHANNELS; c++) {
+-			if (!(cval->cmask & BIT(c)))
++			if (!(cval->cmask & BIT_U64(c)))
+ 				continue;
+ 			err = snd_usb_get_cur_mix_value(cval, c + 1, cnt, &oval);
+ 			if (err < 0)
+@@ -1895,7 +1895,7 @@ static void __build_feature_ctl(struct usb_mixer_interface *mixer,
+ 				u64 ctl_mask, int control,
+ 				struct usb_audio_term *iterm,
+ 				struct usb_audio_term *oterm,
+-				int unitid, int nameid, int readonly_mask)
++				int unitid, int nameid, u64 readonly_mask)
+ {
+ 	const struct usb_feature_control_info *ctl_info;
+ 	unsigned int len = 0;
+@@ -1934,11 +1934,11 @@ static void __build_feature_ctl(struct usb_mixer_interface *mixer,
+ 
+ 	if (ctl_mask == 0) {
+ 		cval->channels = 1;	/* master channel */
+-		cval->master_readonly = readonly_mask;
++		cval->master_readonly = !!readonly_mask;
+ 	} else {
+ 		int i, c = 0;
+ 		for (i = 0; i < MAX_CHANNELS; i++)
+-			if (ctl_mask & BIT(i))
++			if (ctl_mask & BIT_U64(i))
+ 				c++;
+ 		cval->channels = c;
+ 		cval->ch_readonly = readonly_mask;
+@@ -2057,7 +2057,7 @@ static void __build_feature_ctl(struct usb_mixer_interface *mixer,
+ static void build_feature_ctl(struct mixer_build *state, void *raw_desc,
+ 			      u64 ctl_mask, int control,
+ 			      struct usb_audio_term *iterm, int unitid,
+-			      int readonly_mask)
++			      u64 readonly_mask)
+ {
+ 	struct uac_feature_unit_descriptor *desc = raw_desc;
+ 	int nameid = uac_feature_unit_iFeature(desc);
+@@ -2310,7 +2310,7 @@ static int parse_audio_feature_unit(struct mixer_build *state, int unitid,
+ 	} else { /* UAC_VERSION_2/3 */
+ 		for (i = 0; i < ARRAY_SIZE(audio_feature_info); i++) {
+ 			u64 ch_bits = 0;
+-			unsigned int ch_read_only = 0;
++			u64 ch_read_only = 0;
+ 			int control = audio_feature_info[i].control;
+ 
+ 			for (j = 0; j < channels; j++) {
+@@ -2319,9 +2319,9 @@ static int parse_audio_feature_unit(struct mixer_build *state, int unitid,
+ 				mask = snd_usb_combine_bytes(bmaControls +
+ 							     csize * (j+1), csize);
+ 				if (uac_v2v3_control_is_readable(mask, control)) {
+-					ch_bits |= BIT(j);
++					ch_bits |= BIT_U64(j);
+ 					if (!uac_v2v3_control_is_writeable(mask, control))
+-						ch_read_only |= BIT(j);
++						ch_read_only |= BIT_U64(j);
+ 				}
+ 			}
+ 
+@@ -2417,7 +2417,7 @@ static void build_mixer_unit_ctl(struct mixer_build *state,
+ 		__u8 *c = uac_mixer_unit_bmControls(desc, state->mixer->protocol);
+ 
+ 		if (check_matrix_bitmap(c, in_ch, i, num_outs)) {
+-			cval->cmask |= BIT(i);
++			cval->cmask |= BIT_U64(i);
+ 			cval->channels++;
+ 		}
+ 	}
+@@ -4013,7 +4013,7 @@ static int restore_mixer_value(struct usb_mixer_elem_list *list)
+ 	if (cval->cmask) {
+ 		idx = 0;
+ 		for (c = 0; c < MAX_CHANNELS; c++) {
+-			if (!(cval->cmask & BIT(c)))
++			if (!(cval->cmask & BIT_U64(c)))
+ 				continue;
+ 			if (test_bit(c + 1, cval->cached)) {
+ 				err = snd_usb_set_cur_mix_value(cval, c + 1, idx,
+diff --git a/sound/usb/mixer.h b/sound/usb/mixer.h
+index c40f832852be..559e3a48267b 100644
+--- a/sound/usb/mixer.h
++++ b/sound/usb/mixer.h
+@@ -86,8 +86,8 @@ struct usb_mixer_elem_info {
+ 	unsigned int control;	/* CS or ICN (high byte) */
+ 	u64 cmask; /* channel mask bitmap: 0 = master */
+ 	unsigned int idx_off; /* Control index offset */
+-	unsigned int ch_readonly;
+-	unsigned int master_readonly;
++	u64 ch_readonly;
++	bool master_readonly;
+ 	int channels;
+ 	int val_type;
+ 	int min, max, res;
+-- 
+2.53.0
 
