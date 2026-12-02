@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180663;
-	b=JeujxBjKZLrmMp985fdoJvPkCZuf84Rqc6YqgZ6qpnowjLdE0U2FcDdmn9f7Y4ktx6sk
-	 mezohgxo/F5LLs08dmmnhlhCf9aLrMdKprAWRhtip3/FOmGltXl1srcXS5c2C4mkG2UfI
-	 AZ6rWH8foIbAS1JX/Cu3wfdHlijVRbSOHcWb5cRUK3q0iy72k4IUdSR7WxQcJJFnk8GWQ
-	 6yc43tuFGJLHmF6JfYKWRx9JetM4SlSnnceBl6O8SDFxO+mTS4oHo7DdOTWl38YXXoJaB
-	 FKWtMFmrvfuhOIPUBW+dH4Kifm9sfpaJ6jcFu8bD1sxzwTS5mvp5CtSYiXry1MUATMg==
+	t=1796180805;
+	b=CnQERv2iFE+wDxNbrVQVf9DREqaUOz5/VGQ+05m6JRR4bIB1w8xL9yAM1xbn46MnXhw1
+	 C7cN/9ZC11K1isFMX2Q0vSfdmPNdMcRJJdXYym40wgi2DrIkkIhW+XB511xrRprqgj3NL
+	 LIf/CyWpvXD97KkxoqYVWmsWIRxs6MxjYone9qwnWMuiLm6JPRFnQsMNt07C4Rk3yYB21
+	 c1aYihgeu5K0RwA8ThEM7lRAHMm3rdyKFn/z/chRSLPOchWC0X0MxeH7QyEn01RxYinzu
+	 GiF5nqtzrMWswjqYwHQx0FEHA3zf2Jk8rBHDqvXWMNoepZUP623rKCd5Xr5fMXmSI6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180805;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6IuLs7gX3cpcPh82EyNYDKCRy7jELZvS4v2t+yLk4hk=;
-	b=WOF9mztDcnLO3FpxWdwuNlP5r7cUDOVIv8ZkAYSwEDwv5r74wL4+2bZCUpJkDM3BIb48
-	 eOhVnCGpqIKzEJlQsjuNsb4Fwu2RuFDwflBYBsKT/rXIftKqODDGk9reelFGlhVjbu1mM
-	 7CjeFtfjjspVQNNmgxd0wdcTVMy1uwWbuaxi6MkbfLnLzzyeT5YbIzJf7TvUYPwNJx8nD
-	 gnHpVRJGcheW2ntZPA9c8QxRDCSNQmNpg+b7u9zXzDQ80qNOBg6LbOVuWiYGZaI4WAId4
-	 7vSsX8zX0DTpt5QYzAgjjPnisQj6tDpAWgnWB++Cp978OErNizSkEkfmGrAT3LG1mjg==
+	bh=7nqy+juRlc9XCZ9TbGB5N1e6fz1RxWddW2G29ulf/9s=;
+	b=ImKZMyIPQEhsRlHwf7sX4FOTGE5mUI0jfuVidG//AdcGTHdSsmvfI2RsHvx99cV48TH5
+	 cZSFBmuKn0MJQzNPiX6dr79EHGdh63TGXBP/kxd6MqcA+FVib8dyG8SW3aUDX3SL45k4v
+	 blzqG3K8sdTF1NdX7lPPGA6cLuby64Zplarx8XMmjlF7V+jVeZoS7MS6lvaVvYf7ITwYz
+	 6rhatif9zDH3CuWmxQRdMiSHODImOlYBUWUyti9tKG7TJ8if8WNXxdXkRWSRD8b+m1Rcw
+	 Ho1TUrU1M8g9QCfelVL63VTzzXj3H+5JSLgJcucEMCIizcA2tM31Ut0C/GoR+4OqdKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
 	arc=none smtp.remote-ip=13.76.78.106
 Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F2A9606A323;
-	Wed,  2 Dec 2026 03:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2A9606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23AE1606A31A;
+	Wed,  2 Dec 2026 03:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23AE1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmq8y0ig9rolg4AA--.7499S2;
-	Wed, 02 Dec 2026 11:04:20 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMD2PM5Ciw9rkV04AA--.7604S2;
+	Wed, 02 Dec 2026 11:06:42 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wA32zyxig9rNos4AA--.32980S2;
-	Wed, 02 Dec 2026 11:04:17 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wA32zwhiw9rhI04AA--.32988S3;
+	Wed, 02 Dec 2026 11:06:41 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hwdep: keep struct snd_hwdep alive until the last open file is closed
-Date: Tue, 02 Dec 2026 10:30:00 +0800
-Message-ID: <20261202103000.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: rawmidi: keep struct snd_rawmidi alive until the last open file is closed
+Date: Tue, 02 Dec 2026 10:31:00 +0800
+Message-ID: <20261202103100.2-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,12 +50,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmq8y0ig9rolg4AA--.7499S2
+X-CM-TRANSID:IAEQrMD2PM5Ciw9rkV04AA--.7604S2
 Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr13JF4fAr17GFWktFyUAwb_yoW5Jw4xpF
-	s8Gay5KFWUGr18J3ZxJFZ7WF1ayF4xtayrur1fX3W2kFyrZryFyFW8ZryUuFW5Zry8ua1U
-	ur47ua48Kr47JFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9lb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoWxZry5Kw1fXr1xAr13ZF1xuFg_yoWrZr4Upa
+	yrJw15Kry5WrnaqrsxAF4UWryYkFWxt3WkZ342q3y2yF13uryFgrW8CF18u3WfAF95CF12
+	qasxGay8GrW8GFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Gb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
 	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4
@@ -65,93 +65,130 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxGr13JF4fAr17GFWktFyUAwb_yoW5Jw4xpF
 	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I
 	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
 	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUkylkDUUUU
+	AFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxV
+	W8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUY5Ma5UUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-When a sub-driver removes its hwdep device from a live card with
-snd_device_free(), snd_hwdep_dev_disconnect() does not wait for open
-files and snd_hwdep_free() immediately kfree()s struct snd_hwdep.
-Open files keep file->private_data pointing at the freed object, so
-an in-flight ioctl dereferences hw->ops and the delayed close() runs
-snd_hwdep_release() on the freed memory (hw->card->module,
-hw->open_mutex, hw->used).
+When a sub-driver removes its rawmidi device from a live card with
+snd_device_free(), snd_rawmidi_dev_disconnect() does not wait for open
+files and snd_rawmidi_free() immediately frees the substreams, the
+driver private data and struct snd_rawmidi itself.  Open files keep
+rawmidi_file->rmidi and ->output pointing at the freed objects, a
+close() runs snd_rawmidi_release() on the freed rmidi (open_mutex,
+rmidi->card), and a queued output work item can still reference the
+freed substream.
 
-Anchor the lifetime of struct snd_hwdep on its embedded device: the
-release callback now performs the kfree(), opening the device takes a
-reference and every close/error path drops it again.  snd_hwdep_free()
-only releases the registry reference.
+Anchor the lifetime of the rawmidi memory on its embedded device: the
+release callback now performs free_substreams()/private_free()/
+kfree(rmidi) once the last reference is dropped, opening the device
+(userspace and kernel variants) takes a reference and every
+close/error path drops it again.  snd_rawmidi_free() only releases
+the registry reference, so the un-drained work item can no longer
+touch freed memory.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- sound/core/hwdep.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ sound/core/rawmidi.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
-index fb9034897c561b2df01c655728afad550f010c85..bddd74ee1014e7117c51c7592d6960cc3b5729b0 100644
-@@ -84,8 +84,10 @@
+diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+index 630d9fc8e9da0a0e7d6a2eded6aed531b094b932..824c37a7773d92d387d39d66150d5bf1778c381a 100644
+@@ -469,11 +469,14 @@
+ 		return -EINVAL;
+ 	if (!try_module_get(rmidi->card->module))
  		return -ENXIO;
- 	if (hw == NULL)
- 		return -ENODEV;
-+	get_device(hw->dev);
++	get_device(rmidi->dev);
  
- 	if (!try_module_get(hw->card->module)) {
-+		put_device(hw->dev);
- 		snd_card_unref(hw->card);
- 		return -ENODEV;
- 	}
-@@ -137,8 +139,10 @@ static int snd_hwdep_open(struct inode *inode, struct file * file)
- 		}
- 	}
- 	mutex_unlock(&hw->open_mutex);
+ 	mutex_lock_nested(&rmidi->open_mutex, depth);
+ 	err = rawmidi_open_priv(rmidi, subdevice, mode, rfile);
 -	if (err < 0)
 +	if (err < 0) {
- 		module_put(hw->card->module);
-+		put_device(hw->dev);
+ 		module_put(rmidi->card->module);
++		put_device(rmidi->dev);
 +	}
- 	snd_card_unref(hw->card);
+ 	mutex_unlock(&rmidi->open_mutex);
  	return err;
  }
-@@ -159,6 +163,7 @@ static int snd_hwdep_release(struct inode *inode, struct file * file)
+@@ -508,8 +511,10 @@ static int snd_rawmidi_open(struct inode *inode, struct file *file)
  
- 	snd_card_file_remove(hw->card, file);
- 	module_put(mod);
-+	put_device(hw->dev);
+ 	if (rmidi == NULL)
+ 		return -ENODEV;
++	get_device(rmidi->dev);
+ 
+ 	if (!try_module_get(rmidi->card->module)) {
++		put_device(rmidi->dev);
+ 		snd_card_unref(rmidi->card);
+ 		return -ENXIO;
+ 	}
+@@ -577,6 +582,7 @@ static int snd_rawmidi_open(struct inode *inode, struct file *file)
+ 	mutex_unlock(&rmidi->open_mutex);
+ 	module_put(rmidi->card->module);
+ 	snd_card_unref(rmidi->card);
++	put_device(rmidi->dev);
  	return err;
  }
  
-@@ -337,6 +342,13 @@ static int snd_hwdep_mmap(struct file * file, struct vm_area_struc...
- 	.mmap		=	snd_hwdep_mmap,
- };
+@@ -650,6 +656,7 @@ static void rawmidi_release_priv(struct snd_rawmidi_file *rfile)
+ 	rawmidi_release_priv(rfile);
+ 	mutex_unlock(&rmidi->open_mutex);
+ 	module_put(rmidi->card->module);
++	put_device(rmidi->dev);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(snd_rawmidi_kernel_release_nested);
+@@ -668,6 +675,7 @@ static int snd_rawmidi_release(struct inode *inode, struct file *f...
+ 	module = rmidi->card->module;
+ 	snd_card_file_remove(rmidi->card, file);
+ 	module_put(module);
++	put_device(rmidi->dev);
+ 	return 0;
+ }
  
-+static void snd_hwdep_dev_release(struct device *dev)
+@@ -1900,6 +1908,7 @@ static __poll_t snd_rawmidi_poll(struct file *file, poll_table *wait)
+ 	err = snd_device_alloc(&rmidi->dev, card);
+ 	if (err < 0)
+ 		return err;
++	rmidi->dev->release = snd_rawmidi_dev_release;
+ 	if (rawmidi_is_ump(rmidi))
+ 		dev_set_name(rmidi->dev, "umpC%iD%i", card->number, device);
+ 	else
+@@ -1973,6 +1982,21 @@ static void snd_rawmidi_free_substreams(struct snd_rawmidi_str *st...
+ 	}
+ }
+ 
++/*
++ * The rawmidi memory is freed by the embedded device's release
++ * callback once the last reference (an open file) is dropped.
++ */
++static void snd_rawmidi_dev_release(struct device *dev)
 +{
-+	struct snd_hwdep *hwdep = container_of(dev, struct snd_hwdep, dev);
++	struct snd_rawmidi *rmidi = container_of(dev, struct snd_rawmidi, dev);
 +
-+	kfree(hwdep);
++	snd_rawmidi_free_substreams(&rmidi->streams[SNDRV_RAWMIDI_STREAM_INPUT]);
++	snd_rawmidi_free_substreams(&rmidi->streams[SNDRV_RAWMIDI_STREAM_OUTPUT]);
++	if (rmidi->private_free)
++		rmidi->private_free(rmidi);
++	kfree(rmidi);
 +}
 +
- static void snd_hwdep_free(struct snd_hwdep *hwdep)
+ /* called from ump.c, too */
+ int snd_rawmidi_free(struct snd_rawmidi *rmidi)
  {
- 	if (!hwdep)
-@@ -344,7 +356,6 @@ static void snd_hwdep_free(struct snd_hwdep *hwdep)
- 	if (hwdep->private_free)
- 		hwdep->private_free(hwdep);
- 	put_device(hwdep->dev);
--	kfree(hwdep);
+@@ -1984,12 +2008,7 @@ int snd_rawmidi_free(struct snd_rawmidi *rmidi)
+ 	if (rmidi->ops && rmidi->ops->dev_unregister)
+ 		rmidi->ops->dev_unregister(rmidi);
+ 
+-	snd_rawmidi_free_substreams(&rmidi->streams[SNDRV_RAWMIDI_STREAM_INPUT]);
+-	snd_rawmidi_free_substreams(&rmidi->streams[SNDRV_RAWMIDI_STREAM_OUTPUT]);
+-	if (rmidi->private_free)
+-		rmidi->private_free(rmidi);
+ 	put_device(rmidi->dev);
+-	kfree(rmidi);
+ 	return 0;
  }
- 
- /**
-@@ -392,6 +403,7 @@ static void snd_hwdep_free(struct snd_hwdep *hwdep)
- 		snd_hwdep_free(hwdep);
- 		return err;
- 	}
-+	hwdep->dev->release = snd_hwdep_dev_release;
- 
- 	dev_set_name(hwdep->dev, "hwC%iD%i", card->number, device);
- #ifdef CONFIG_SND_OSSEMUL
+ EXPORT_SYMBOL_GPL(snd_rawmidi_free);
 -- 
 2.43.0
 
