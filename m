@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216816;
-	b=BzYQ3+GRs+vfpAEV8Q7/jQG6Tc4lz7Jnss+qIgOOvkvpd7H0qXu2diSClhl6mdoWgvqG
-	 LNceXojZKH9BNmLHRxJHdT6Uyg/l+KCpbuWoUb3RPIhxGT2Vxsv4yZ7UscRlJ1EPJ8LDX
-	 Xvd6db4kUeaxOsno2Pe/pfi8JCkQQLGZ0Lh1LRHqUXgL6PaCYZm0uWm0PhpLdvWsdVCTl
-	 Kvsz8rkQe6rq7QoayGJXfC4EirihSiWPef+2aA1k1P5yZ7xsl7WTLKn9bcESHnKCSD1OU
-	 wZeKiaZ2eHTTq4tM1pHEfPoQVlDyGB5Ci1PurJIeUFT6/H2X2v3VFSoxDrrd8uvZ9uQ==
+	t=1796217047;
+	b=hdQsNM4TaTb77B/ZAIpwi9r+B+zPKfyYlvZbAF2SOjkL+nCRvXaBB7rOhbxNSINzmJ53
+	 VihnlMHdQigpNiJOSUI5XuxVsr87ti9HTTq51V+joRfEwQCFWc/cltZQ8fBrN16I5CJxw
+	 76YWwzg36XtRxebobVqEV+MiDOJATFNPLQq4vKDSKiom21x1hreLhS9AGtDshY+v00Koy
+	 WcdDfbxeDswnUQwLTA4nM63z4TZ+4iCa2rKLpM74hWrnt8HgUM56DvVmpnzxjtQkvL1kQ
+	 qCSsde1q0Qhfwq249JpuOc6AV80TyJZDTejumCc4eIcn0Y8a5ggJ7pcDjaa11LaFMnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216816;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jIpjCQ9ORBid089jZes2YvDjN82BsBJzP2GomiC1p7k=;
-	b=InhZq22v+T3MkVLwEaLmlDQsVPzR91cGX9KV2WqYNDO2aikdIswRkNhevwKnO/qZtrjw
-	 uesaSwejvW1dL01167RSOL3ujaSkuWzPKeKCYyA1dW81T4H4NuEnI4wN7duvNKYMztvMk
-	 c2F3MqfdigOqhNKZHI6H9ExIo8l8aolhnOBBRt34DLFoyNAiEr1Vnf5Z2u8j2plH257xu
-	 utobcli9yQcsekQ9dSsDx5TF8E3bfObVYQCia9NmkLtuyfJvQ52+nkxjg9Zx0WzV1ST0Q
-	 mwDGaY2oDpy9X5X6dleoVaubV55jheb3h+IUQQ62bcEAdzGds6dvTSWExOeN4Pb10hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217047;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NURehbO5X9p1Xt196bD3n55+sKFoOoC4tqiQZsPUYQs=;
+	b=evxXJ2hUybjle0WgB8UAIvVwMaQwsCbXbbJJROhcp/jBLifcfPI0KhtXySDUGrTbKKK7
+	 SRYn/tzDULbMpYLQJ3jbo+PgNNsMUqiPQRpMr6uuba8tzkZUz1juYObYsiEiPGLKK0k7r
+	 tVCO3HUGZJ8GUTjw0jSWSuLFk6ULkrxD9iOgI/ZBc91mBJW14i4aiX4GkKY0Dw4H0WxwB
+	 ypkUZb5hlvSl2V0Vqul0reFZDSSwzXigcbJU7j/ndFwlug07RA10RrQvIkIkZwkcaKq++
+	 94cyjlYP03kEKm0ybpfDwkLtDIdUmDiODfcA13fBxiY5ZZzxrRNVtNy8akNqT1rYd/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrozPtt;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW7Gm3B0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6EA606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 13:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11B3606A31A
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 13:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GkrozPtt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796216815; x=1827752815;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=jIpjCQ9ORBid089jZes2YvDjN82BsBJzP2GomiC1p7k=;
-  b=GkrozPtt7G0BrQda1hpd25Dg2bygjFBFyRUHF8n3RjJGmuAJfDW8GJ6q
-   iBYA90lwDZZo7oH8z+Morgibss8TGmypX3ru4ULZsPRGanOsgjVfyeFxR
-   GLFx516pGe9U//HmRmE3AMLN3mmaSjhYpeyDLgW6/aszdF+kVOxXAQCtN
-   4R7jvyjOyR00GlwtwhCzQ+ED0kuWq/LduAOXJoyDjRO3zKFWOyq+qR3n6
-   rhr2ujWofjoAZdrY2jjOJvLEUYyba3E8C4mRbcsq85icK09Exp/LZ0M7z
-   H6bZrckRqC0ILgSdcVqHW5gLINw6a5C5kJr/gZh1+5wpkVHFVv8P1JnNp
-   w==;
-X-CSE-ConnectionGUID: 65X1u/vVSZW/5exv//ktZw==
-X-CSE-MsgGUID: M32GDgPeR6u4ePzURYbmqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5143015"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5143015"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:06:54 -0800
-X-CSE-ConnectionGUID: qSZtHHrVTya/YqW4sDTJtQ==
-X-CSE-MsgGUID: DojV7JwQTKydsWNU83PA7A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13616535"
-Received: from hrotuna-mobl2.ger.corp.intel.com (HELO [10.245.245.113]) ([10.245.245.113])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:06:51 -0800
-Message-ID: <5b92b80f-3765-49d3-8c9f-fbca208c70b4@linux.intel.com>
-Date: Wed, 2 Dec 2026 15:07:35 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW7Gm3B0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E079B1F000C1;
+	Wed,  2 Dec 2026 13:10:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217046;
+	bh=NURehbO5X9p1Xt196bD3n55+sKFoOoC4tqiQZsPUYQs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RW7Gm3B0bxaGxZrSk3IAxT1Uc1QKMSwgA8mpAcGxHocxkf42dkrX0MobbUgdaqDkl
+	 Ra7CxpDsS+5ksPOM4zoy7uMBQIIGn/U5LMsanrHP/j2unR+EWK2iihNFYGgl3BeMzt
+	 2Nwz5IJE4WZSSSf4Tm6DqsWo8Wm5s2CQ1z2Jl1cIP2Xh/D4R3WU8WJ2fkjOKDJzooJ
+	 UPXDcc4G3x3gg3vUT341H9um7hjKFcnxbdISajNvUrIrp82+eaxDdnmHwg04kLuOCm
+	 d9sMiALJWn38TGFEW5X0ObLWLahmWbK1CdSS0NIuG9U0n9pJ5sGgZyzJIkXVY5275P
+	 xlyjkmoYLh15A==
+Message-ID: <1de22d69-ec28-453c-90f8-24f5f0f3d63e@kernel.org>
+Date: Wed, 2 Dec 2026 14:10:38 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -73,52 +52,96 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: SOF: Free pin bindings on widget setup failure
-To: Haoxiang Li <haoxiang_li2024@163.com>, lgirdwood@gmail.com,
- yung-chuan.liao@linux.intel.com, daniel.baluta@nxp.com,
- kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
- Vijendar.Mukunda@amd.com, broonie@kernel.org, perex@perex.cz,
- tiwai@suse.com, chao.song@linux.intel.com, rander.wang@intel.com
-Cc: linux-sound@vger.kernel.org, sound-open-firmware@alsa-project.org
-References: <20261202121553.104928-1-haoxiang_li2024@163.com>
+Subject: Re: [PATCH 2/2] ASoC: wm8994: Put the MCLK clocks when the codec is
+ unbound
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: arina.kharlamova@mbzuai.ac.ae, Kevin Lu <kevin-lu@ti.com>,
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Peter Rosin <peda@lysator.liu.se>,
+ Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Shenghao Ding <shenghao-ding@ti.com>, linux-sound@vger.kernel.org,
+ patches@opensource.cirrus.com
+References: <20261201-s2p-lpr-asoc-v1-0-bd21e3a7a9ae@mbzuai.ac.ae>
+ <20261201-s2p-lpr-asoc-v1-2-bd21e3a7a9ae@mbzuai.ac.ae>
+ <60ac068f-94d1-43fe-89ba-8c6868e66d7d@kernel.org>
+ <axAHzIYdefdhQ+kY@opensource.cirrus.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-In-Reply-To: <20261202121553.104928-1-haoxiang_li2024@163.com>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <axAHzIYdefdhQ+kY@opensource.cirrus.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-
-
-On 02/12/2026 14:15, Haoxiang Li wrote:
-> sof_widget_ready() can allocate input and output pin bindings before a
-> later parsing or widget setup failure. Its error paths free the widget
-> without freeing the bindings, causing memory leaks.
+On 02/12/2026 12:58, Charles Keepax wrote:
+> On Wed, Dec 02, 2026 at 12:24:29PM +0100, Krzysztof Kozlowski wrote:
+>> On 01/12/2026 20:25, Arina Kharlamova via B4 Relay wrote:
+>>>  static int wm8994_probe(struct platform_device *pdev)
+>>>  {
+>>>  	struct wm8994_priv *wm8994;
+>>> @@ -4720,13 +4727,17 @@ static int wm8994_probe(struct platform_device *pdev)
+>>>  	wm8994->mclk[WM8994_MCLK1].id = "MCLK1";
+>>>  	wm8994->mclk[WM8994_MCLK2].id = "MCLK2";
+>>>  
+>>> -	ret = devm_clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
+>>> -					 wm8994->mclk);
+>>> +	ret = clk_bulk_get_optional(pdev->dev.parent, ARRAY_SIZE(wm8994->mclk),
+>>> +				    wm8994->mclk);
+>>
+>>
+>> I don't get why the clocks are get on the parent device, looks like some
+>> copy-paste code, so I think this should be fixed instead by
+>> devm_clk_bulk_get_optional() on this device, not on the parent.
 > 
-> Release both pin binding arrays at the common error label.
-> 
-> Fixes: 3b3acedbd0f3 ("ASoC: SOF: Add support to parse pin binding array from topology")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+> I believe this is because its an MFD and uses a node for
+> the whole chip. Maybe could do something with copying the fwnode
+> to the child first the getting against yourself but not really
+> thought through if that would work.
 
-Acked-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Indeed
 
-> ---
->  sound/soc/sof/topology.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/sound/soc/sof/topology.c b/sound/soc/sof/topology.c
-> index 4dcacafb9cdb..942f339d4ea1 100644
-> --- a/sound/soc/sof/topology.c
-> +++ b/sound/soc/sof/topology.c
-> @@ -1631,6 +1631,8 @@ free:
->  	kfree(swidget->private);
->  	kfree(swidget->tuples);
->  widget_free:
-> +	sof_free_pin_binding(swidget, SOF_PIN_TYPE_INPUT);
-> +	sof_free_pin_binding(swidget, SOF_PIN_TYPE_OUTPUT);
->  	kfree(swidget);
->  	return ret;
->  }
-
--- 
-Péter
-
+Best regards,
+Krzysztof
