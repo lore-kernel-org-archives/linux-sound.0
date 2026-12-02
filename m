@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181462;
-	b=14fCBa25QFfM1qWisS04MPWgwtXUfjDKIw5ZWjSFOqbvi9PqqH16Bw0HWbe2N/hkgrBv
-	 XIvtVqrtKpbb6D5jFvagk0cVF6Fov0qWedm0CHq1MGL2/JJ9WOGviFL1Zq/p1tyezHm5+
-	 FTOcXeCMcJ87zfFfxU1YaHcYWwzxZ1EXM/W80lsc5DnW7joKKkBi3WWP8GWXsGb5/hJ+7
-	 732Hl6x/R+Zd/RyvHrtbyxyI+aK4vJygbF7ZHWQEbog6UJZHhddMHaYe+jimdZY1DjCD1
-	 R4Xp0iuFWaHJmIOyTC/Xfk5AjVGLTAvbhvm5Hkl9UtZuPHmyrOAuf2mEDVqO13eNGgA==
+	t=1796181501;
+	b=PeJq61mVCD+6FtBVAJGO4Db30qUey7Z9MLggrvBULfGpiJ6gNa8me+dQvsVuOn9qcIhI
+	 ghgrLsfjOf5TLJDK9aR650jzjvSGZReYxEJe4SvJBRHUwO5MNO3+GW92FpycNY8q0PREB
+	 vKj+hk5pvWmsQST8sjwskQecg/JQaK4dQL+SrGw/ozF2I+iO/se+OUNjblv9uB7kEP5+9
+	 OMo0p/SEAIFxTdUHzeAbe2Y1WxxNwMpFwCzOIicelQC2+8oXeknOBR+VftpSBRpd+AqK/
+	 HRi0e5TVugjj4kzLVxjCtgsD7d5fkk4yHSLj0bHSVymvNqTtju3YRDWjVDeBEvPajAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-	b=wsF8YUeRCkHr3qXYGlVS8zZhqDqPAspAG/GaVxn8pCG0ZayhHGom5FatJYi4ts8Gkq8l
-	 I2rOefuHLbKPFGXx2UzOV3apOP3rMF+KhkoWtj0bHlUvuFqAHjrCq+veQ67yIJ/WfNmyc
-	 uuhnsIqeZ6iogiFrEAMC8eujwRJNJwp+ia+PxWaUaWbUEl2BNRQNjFFMHw+WEar7ey99U
-	 0rLeoQXmwu+HescAFMk0ueDyufEGNM98651pdo/nHMXAyLQVheLQ3FvyIr00/aZjv8z2H
-	 ik1045xJxh39JKWdfYcv99llkYLmNrD0HNnJVVaAlLJCEvgyRrjN2pKsJ2QPQ/UEUHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181501;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=s90IGwiwYHpubteOY+aJXOenYmPkm8S5sYp71/pQrGg=;
+	b=5KXtP306G4elRnW5CUiJo5Xv19qEJOjkuyS4xt5tFQhBgie2Qxrde24BcodLMf7B/jdZ
+	 rRO23VEqLCQSF1OujDGUqmQBZyy8Eg84dVCCzsB/tPYVbSW2j9kS2TnGJ2BVccwEOHHgX
+	 vcetoupy6+UeOFOY+a29xtB7Xx4dXlo78jMxrtkHzQ1JVUEJyXjRZXEM/81bbJtTchc3s
+	 tX2NRTraW5KzBK0lmkhBX3qSVSgNyya2SgIqslYZXZwDDo/1FzMNn56al1e5hdXu8T9yc
+	 ZwGelrebHJh0b7CZRfpvywBHfF6XIFQP/z6CSb40VHoeLvTqewEVJqxGZ4K4TsaCMpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z/C8MUbQ";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qyk4iYEu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82839606A699
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82839606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57801606A322
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:18:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z/C8MUbQ
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so94055225e9.3
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 19:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181461; x=1796786261; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-        b=z/C8MUbQi70ZJx7v8TAjB9rDU9PnCVXkRkxKxGztCjYB3QObKEBKfFtH1vOcAz9v8t
-         0vlD1aosf4L7Zf20/Ds9NaSHgwzxYMzwhXKEhDa0z7WF6zvvOc6GSM1pghrozd4sEHue
-         F2Vmehxi7DB2SYOWdUtkbcCcRtUTmQGUT11L6gOsC9AUoPKivVF8NqIoRS/wP93Y+q5v
-         LN96lSP4KxhKrpBY4xRr+4GqIGMbk0PoyCXcUiN3SaLRRTh8K53WquPqEjbE8HX4Jswk
-         jAKc7imSzPxFXjFeaj80sXs+NfHuI+qplIVwcxEowHMXLe1kMBz0mNAHnP5f8RQE3d12
-         LUwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181461; x=1796786261;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-        b=cZ5aOrJ4Gs2YVMoBARB1fEMlL3XbY9WLHaYQ6KSQqKT5UxQ24KjlWR+RQN6oO4Es+v
-         O9YI7TZGiHD6LLZ29UVr7t0XtpE5HmPdOwp/0t85A+Ix/Ha395Xi+kKALgP52W0J73DJ
-         OIhsaeFLyAJitiY+2YB6zHF/SzB5AFo/d0DovTGbQ/HH2W/U4EAixqkbFFC5ypBz+Dh4
-         Ij13f5i6trSSMtadfGpJNTJ7f7+nf7o8Ug+7+Wb0fOyVwD17RNe5gmX1YNcG+2IkCeiG
-         6IwavlKTZXfS+tJUx5LPmVxNmW9HaTYZmf5S160P45w2OcBw9S68m18A+f762PFK7GRM
-         tn/A==
-X-Forwarded-Encrypted: i=1; AL+hErGKvUQT06y/p7AvjppU2bsgbdBLP9DdaI8L5WvK/mQK4cDNUGIMqSG+gh/ObJ5Fk6aqk/BoRtaAl+dXBg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wvYGM+UZLZqA353Yw0ydeMQ+Y6C2ykr5b9Ztyn161UX+Lj+ji
-	1MCmhRYHnr+flFg8LLn1ZTXxfEnGE9BR59U2kYK1rEcDhwGhQBUBz74z
-X-Gm-Gg: AZFdTZcsvWvOxBPD0xAm23+rm4UT4iTQDT/rbU9bat8JO9k2eJOZ0ANcRpKpry2uJSG
-	Y7E1X6Y39YL8Yinyyqckbhk94uw3mjijEbiXE2c26b09SmylVtj6D5Rs4G8WWV4+G4Y1h2h82of
-	gN8mfdbbl/oRbcbcyKpqzu1htE3Ac9/+Ic+ag1WRItEY45SMe0BHfhGL8zHaNC7zLIPcHDuIZz6
-	bHGyDr/kNSTrFAbFVMQw+8TjR6X6yoJNj7jWyzRU397mxv1dqgS5nfMVPdFSLSziFWzeXglLptm
-	tg0IT58O0jDiIB4X5Mb2Jx+8RXQWm1c612gvue7NJnpQWid2XF78fHC1fU+vOa/hU8rlZxMHQ5W
-	YREygTO4AH1ub077sbrhVmooiBc546jW2S/yTBlhZC5HUM3SHQHM4jJMtF0TmnykhITnvK0xw41
-	RdVsgGsQkRyJXG0tmirqs18l4qVQo2USVtgxYe90pU5/emFpp0JyopwJH1XRC9nnXc8kVsDvZfB
-	ZtCjLfQu1TNrQgoaHk864D7PHqEWuCrUqc//IkSBffmoV/1u8xIHTFLL07fwjGvq678RWkGchZ8
-	fCSs1/P0jSyzHKktBeGVBfXiGlgCe/S4QFzMHxnLOE0zA6Ko8EAhG7XLA3Y=
-X-Received: by 2002:a05:600c:8486:b0:4ac:aae6:6401 with SMTP id 5b1f17b1804b1-4bb8880606fmr779299325e9.12.1796181461105;
-        Tue, 01 Dec 2026 19:17:41 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1050648415e9.10.2026.12.01.19.17.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:40 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Cheng-Yi Chiang <cychiang@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Benson Leung <bleung@chromium.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	chrome-platform@lists.linux.dev,
-	linux-sound@vger.kernel.org
-Subject: [RFC PATCH v2 3/3] ASoC: codecs: Initialise PCM hardware tables at boot for page size
-Date: Wed,  2 Dec 2026 03:17:29 +0000
-Message-ID: <20261202031733.1704898-4-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031733.1704898-1-ericcurtin17@gmail.com>
-References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qyk4iYEu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF0A41F0089C;
+	Wed,  2 Dec 2026 03:18:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796181500;
+	bh=s90IGwiwYHpubteOY+aJXOenYmPkm8S5sYp71/pQrGg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qyk4iYEuCwM1rjVtqFZly3ZmL57xa7qCgoIIK1cnJT+6PxAVXB9Akn014LgMpkxB9
+	 ydaU1dIqAWTJCC2f5CU0axDqJUw9BOpA3V6dcdt/RB/UTkCSgN9V5JwFomKwq3YR3y
+	 YQqjIoViClsZ2hmFmtL8WkVfn8m/lgIrTAoCZ4BqkxSdZbytQnoXprMS1krf7VORi+
+	 0RDhfz2vPi6jsx5oKDsAUbI/YvEfUYEtBNYek1fr57L4IdrStmXMLukVnehYQFtqI/
+	 bwq1IvSm8q8oPsadUvLGJOxgvojOk0bZFW4IKfOnSnjlpp2t6iZ+Qqbt4bAWHMXVqF
+	 ZsWCfWvlxo8yA==
+Message-ID: <sashiko-outbox-244754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: aoa: i2sbus: serialize codec_list and pcm
+ check-and-free sequences
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hanxiang Xu" <xuhx@hust.edu.cn>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261202103500.6-1-xuhx@hust.edu.cn>
+References: <20261202103500.6-1-xuhx@hust.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 03:18:20 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,92 +59,75 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: aoa: i2sbus: undeclared i2sbus_pcm_mutex in
+  i2sbus_attach_codec()
+- [Low] ALSA: aoa: i2sbus: missing Fixes trailer on bug-fix commit
+--
 
-The snd_pcm_hardware tables in cros_ec_codec.c and rt5514-spi.c use
-PAGE_SIZE in their initialisers. That is not a constant expression with
-arm64 boot-time page size selection, so the tables cannot be static
-initialisers.
+commit 0568c140cfaf58b5209a2f736b6288cd639d9e34
+Author: Hanxiang Xu <xuhx@hust.edu.cn>
 
-Define them with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
-normal const initialiser for a fixed page size and otherwise fills the
-table in once the page size is known at boot. In cros_ec_codec.c the
-table was local to wov_pcm_open(), so it moves to file scope.
+> ALSA: aoa: i2sbus: serialize codec_list and pcm check-and-free sequences
+>
+> i2sbus_detach_codec() manipulates dev->codec_list without any lock
+> and ends in an unlocked check-then-free:
+> "if (list_empty(&dev->codec_list) && dev->pcm)
+> snd_device_free(dev->pcm->card, dev->pcm)".  The callers hold device
+> locks that do not serialize against each other: codec drivers detach
+> from i2c driver context (each holding its own i2c client lock) while
+> bus removal runs from soundbus/macio context, and a bus can host two
+> codecs (MAX_CODECS_PER_BUS).  Two concurrent codec detaches therefore
+> both pass the dev->pcm check before either clears it and both run
+> snd_device_free() on the same pcm, double-freeing it (the second call
+> also walks card->devices while the first is freeing the snd_device
+> wrapper).
+>
+> Serialize attach/detach with a mutex and claim dev->pcm before
+> calling snd_device_free() so a concurrent detach cannot re-enter the
+> free.
+>
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- sound/soc/codecs/cros_ec_codec.c | 30 +++++++++++++++---------------
- sound/soc/codecs/rt5514-spi.c    |  5 +++--
- 2 files changed, 18 insertions(+), 17 deletions(-)
+[Severity: Low]
+Should this bug fix include a Fixes: tag?
 
-diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
-index b6f7016a324a..f6e0395d47a1 100644
---- a/sound/soc/codecs/cros_ec_codec.c
-+++ b/sound/soc/codecs/cros_ec_codec.c
-@@ -874,24 +874,24 @@ static void wov_remove(struct snd_soc_component *component)
- 			&priv->ec_device->event_notifier, &priv->wov_notifier);
- }
- 
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware, hw_param, {
-+	.info = SNDRV_PCM_INFO_MMAP |
-+		SNDRV_PCM_INFO_INTERLEAVED |
-+		SNDRV_PCM_INFO_MMAP_VALID,
-+	.formats = SNDRV_PCM_FMTBIT_S16_LE,
-+	.rates = SNDRV_PCM_RATE_16000,
-+	.channels_min = 1,
-+	.channels_max = 1,
-+	.period_bytes_min = PAGE_SIZE,
-+	.period_bytes_max = 0x20000 / 8,
-+	.periods_min = 8,
-+	.periods_max = 8,
-+	.buffer_bytes_max = 0x20000,
-+});
-+
- static int wov_pcm_open(struct snd_soc_component *component,
- 			struct snd_pcm_substream *substream)
- {
--	static const struct snd_pcm_hardware hw_param = {
--		.info = SNDRV_PCM_INFO_MMAP |
--			SNDRV_PCM_INFO_INTERLEAVED |
--			SNDRV_PCM_INFO_MMAP_VALID,
--		.formats = SNDRV_PCM_FMTBIT_S16_LE,
--		.rates = SNDRV_PCM_RATE_16000,
--		.channels_min = 1,
--		.channels_max = 1,
--		.period_bytes_min = PAGE_SIZE,
--		.period_bytes_max = 0x20000 / 8,
--		.periods_min = 8,
--		.periods_max = 8,
--		.buffer_bytes_max = 0x20000,
--	};
--
- 	return snd_soc_set_runtime_hwparams(substream, &hw_param);
- }
- 
-diff --git a/sound/soc/codecs/rt5514-spi.c b/sound/soc/codecs/rt5514-spi.c
-index bcc2ff28b125..f619f3475397 100644
---- a/sound/soc/codecs/rt5514-spi.c
-+++ b/sound/soc/codecs/rt5514-spi.c
-@@ -46,7 +46,8 @@ struct rt5514_dsp {
- 	int irq;
- };
- 
--static const struct snd_pcm_hardware rt5514_spi_pcm_hardware = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
-+						rt5514_spi_pcm_hardware, {
- 	.info			= SNDRV_PCM_INFO_MMAP |
- 				  SNDRV_PCM_INFO_MMAP_VALID |
- 				  SNDRV_PCM_INFO_INTERLEAVED,
-@@ -58,7 +59,7 @@ static const struct snd_pcm_hardware rt5514_spi_pcm_hardware = {
- 	.channels_min		= 1,
- 	.channels_max		= 1,
- 	.buffer_bytes_max	= 0x20000,
--};
-+});
- 
- static struct snd_soc_dai_driver rt5514_spi_dai = {
- 	.name = "rt5514-dsp-cpu-dai",
+  Fixes: f3d9478b2ce4 ("[ALSA] snd-aoa: add snd-aoa")
+
+> diff --git a/sound/aoa/soundbus/i2sbus/pcm.c b/sound/aoa/soundbus/i2sbus/=
+pcm.c
+> index 63004ece94f93..3fbc34a247988 100644
+> --- a/sound/aoa/soundbus/i2sbus/pcm.c
+> +++ b/sound/aoa/soundbus/i2sbus/pcm.c
+> @@ -862,6 +862,8 @@ i2sbus_attach_codec(struct soundbus_dev *dev, struct =
+snd_card *card,
+>  	struct i2sbus_dev *i2sdev =3D soundbus_dev_to_i2sbus_dev(dev);
+>  	struct codec_info_item *cii;
+> =20
+> +	guard(mutex)(&i2sbus_pcm_mutex);
+> +
+>  	if (!dev->pcmname || dev->pcmid =3D=3D -1) {
+>  		printk(KERN_ERR "i2sbus: pcm name and id must be set!\n");
+>  		return -EINVAL;
+> @@ -1018,10 +1020,18 @@ i2sbus_attach_codec(struct soundbus_dev *dev, str=
+uct snd_card *card,
+>  	return err;
+>  }
+> =20
+> +/*
+> + * codec attach/detach (i2c driver context) and bus removal
+> + * (soundbus/macio context) hold different device locks; serialize the
+> + * codec_list and dev->pcm sequences between them.
+> + */
+> +static DEFINE_MUTEX(i2sbus_pcm_mutex);
+
+[Severity: High]
+Does this fail to build because i2sbus_pcm_mutex is defined below
+i2sbus_attach_codec(), where it is already used without a prior declaration?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202103500.6-1-=
+xuhx@hust.edu.cn?part=3D1
