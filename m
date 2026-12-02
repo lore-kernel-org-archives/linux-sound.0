@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180525;
-	b=YZ0P7bAukuP4TEWrHJApNmXkh/L80PPZQ7TgdITc59tyqzVz7Yrtu1YhxGY8UKQR3xKw
-	 DK0CdPtbDFgPdB1yfrv2oHgtxgcfHA9kDDz4sHpVkXx5KOBnPCQTqvZfek+VEp5CCnoNv
-	 gR14nPXuVRujlnBf2R8Gb3LZUHo07LYe7RcEK7no2ERMlH93x71R5bY3oXFKtMROoEC1W
-	 sUPv3aDSonT8wKpsrbLR7v4JaX6jReSv0kT8wE4lq2zSAkXBz7sZBlHKujLq/3AJHsxqS
-	 pFXS6w1lSZljyvhWbCAUs39xH12lG7Np5bzwPhW8nEuSyTQ+mNvIZB9SZDnM55cZlEQ==
+	t=1796180539;
+	b=KOpZzF6pb4t3TD4gGXDmI1lPTpS0GshATsDqD1JA520nVLX2NTyOtSP0o+mpVIJXkB5c
+	 3Kyunjm0l3DsQ8PJfl1QJJu48Dp0PEwLaOb/p+CLONI4xITJfJxLWEJxRCR6ui/Lx0U4K
+	 NsRxALqTo83mvZbwmTnnvaNOcN8FOTkm+3Aq/2x6vKN1i6pNBWWsDylXeXfMjkdEduXdM
+	 Geu25LTAN1+lXre5bH9Vvl/dNGNgwOCbgQE5//UqKjwJwP2GbTxJDptpCRXclYyt2FN12
+	 DMYiUvJzHPI7jgJTrFeI1aMip/FVk3vGu0Tca18rcJOnuz1TzSvC+Kc+B7SmQx8joxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180539;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
 	 References:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nrTaa9EBS/HOCWP0dXLC0CNR9xXN4Lj4nlyreFEBzFk=;
-	b=MpIYGF02jGjWtAZaDs4/+cJv65MAR17acBrxQ5ysHQDEjXiR4SRXO6gpvJQ1lT90HNzF
-	 kgfZvhdXb2SeJSNGSN2/h4AEJzfQGJkP954bVHdvSskhUsjGvp3V3nM1ZR9GQjo6SDUpP
-	 7G0LVr7trzyIO6cz+naVUdMDVkOaLi0ERwrV+WwX/mnLuoopzx72NdUong9FMVv8BmMcE
-	 4Yb4o8ueVaDhVX4hidW4Uy4ZPRScc3IzW7H6GFJ7sYcK3/9N9pR6PCHVu+ArBjWwzLRTE
-	 MK4hp7eG+XbO5i+puzrnhLz9MTQrefYSblQToT11GgXl0ApnjlKJxnh/GaeT7o7lq+g==
+	bh=QGRCOf/VG3BzvBXqBm4oki/UhNS2o+RsBwwAfIkQku0=;
+	b=AbF0ccukBsU5OWhtYXQlgYXrYqKj5vASLTk14xp74Pp1HkUB4pejslvuORx3iov2RVqL
+	 QOD2qbGEdLRpfHuc11jSgasPq4LLU0RXVbsaxH6qepfdT2gwc5jHkAEBZ+DCWoH7o4hVe
+	 fF1TEpOQ7IA2OyaofE4Wkhnmf7oXEiZSzxbpDoGCoNis/xmchbOzEZ+hdh3llTQwhFqdN
+	 e4KivMSchHq0zGJ1Fb2QAMNDBtu1UIwIlypy1575WLVK1YXrOsQ6XgLmMqhguymZrs/v1
+	 hGSOUQRMuWIIZOdpFO4Fm+pIvg7fD36nqEEhOBaheYQ5jXSRAGVsonuBDw/52X6IH8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7537606A323;
-	Wed,  2 Dec 2026 03:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7537606A323
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB4F4606A31A;
+	Wed,  2 Dec 2026 03:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMB2usspig9ri1M4AA--.7393S2;
-	Wed, 02 Dec 2026 11:02:01 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id IQEQrMDGrA8xig9rQKkSAA--.2797S2;
+	Wed, 02 Dec 2026 11:02:09 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAHnRUYig9rJIg4AA--.32907S4;
-	Wed, 02 Dec 2026 11:01:54 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wAHnRUYig9rJIg4AA--.32907S5;
+	Wed, 02 Dec 2026 11:02:04 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] ALSA: hda: quiesce the codec at codec-device disconnect
-Date: Wed, 02 Dec 2026 09:30:00 +0800
-Message-ID: <20261202093000.3-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: core: serialize snd_card_register() against card teardown
+Date: Wed, 02 Dec 2026 09:35:00 +0800
+Message-ID: <20261202093500.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,72 +50,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202093000.2-1-xuhx@hust.edu.cn>
-References: <20261202093000.2-1-xuhx@hust.edu.cn>
-X-CM-TRANSID:IAEQrMB2usspig9ri1M4AA--.7393S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7AF48CrykJrykZw45WF45Jrb_yoW8XFWfpF
-	yrWFyrJFy3WF4I9rn7Xa1Uu3WUCF98u3WrJ34jy3W2kr1DG34rt340y3429a13Cr9akF12
-	vrW2q34kGr4rAaUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+In-Reply-To: <20261202093000.3-1-xuhx@hust.edu.cn>
+References: <20261202093000.3-1-xuhx@hust.edu.cn>
+X-CM-TRANSID:IQEQrMDGrA8xig9rQKkSAA--.2797S2
+Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxArWkJw1fWr1xAF1kZF4Dtwb_yoWrWF48pF
+	n0q39akrW7Wrs3Zrs3XF12gF98W3WxCa1Yqw48Ca4UCr1rCryFvrWqkFyDuryFgr9xAFWj
+	qry5Xws0ka45t3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9lb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
-	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
-	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
-	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI
-	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0t73PUUUUU==
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4
+	CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0EF7xvrVAajcxG14v26r4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx
+	0Ec7CjxVAajcxG14v26r4UJVWxJr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
+	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUkylkDUUUU
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-The codec poll work is cancelled and the jack table is released only
-when the codec driver detaches, which in the card release phase
-happens after snd_device_free_all() already freed the JACK devices -
-so an in-flight poll work item or jack callback can touch memory that
-was freed earlier in the same pass.
+snd_card_register() can be re-entered on an online card (HDA reconfig
+path and hda_codec_driver_probe()) and walks card->devices, re-reads
+card->registered, re-inserts snd_cards[] and registers info entries
+with no serialization against a concurrent snd_card_disconnect()/
+snd_card_free().  The release fires as soon as the last card reference
+drops, so the release-phase list_del() + kfree() of the snd_devices
+races the register-side traversal.  This was observed as a
+wild-pointer read of a LIST_POISON-derived address in
+snd_device_register_all(), escalating to a general protection fault.
 
-Add a .dev_disconnect callback for the codec snd_device that cancels
-the poll work, waits out in-flight PCM users and detaches the codec
-driver.  The quiesce now happens in the disconnect phase, while every
-other device on the card is still alive.
+Pin the card and serialize snd_card_register() with a
+card->disconnect_mutex, bailing out when card->shutdown is set.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- sound/hda/common/codec.c | 11 +++++++++++
+ /home/xuhanxiang/project/race/verification/linux-7.4-rc5/include/sound/core.h |  1 +
+ /home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/core/init.c | 32 ++++++++++++++++++++++++++++----
 
-diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-index e367cc1..4c25c82 100644
---- a/sound/hda/common/codec.c
-+++ b/sound/hda/common/codec.c
-@@ -834,6 +834,16 @@
- 	return 0;
- }
+diff --git a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/include/sound/core.h b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/include/sound/core.h
+index d658496..3d98cff 100644
+--- a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/include/sound/core.h
++++ b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/include/sound/core.h
+@@ -140,6 +140,7 @@
+ 								state */
+ 	spinlock_t files_lock;		/* lock the files for this card */
+ 	int shutdown;			/* this card is going down */
++	struct mutex disconnect_mutex;	/* serializes disconnect/free/register */
+ 	struct completion *release_completion;
+ 	struct device *dev;		/* device assigned to this card */
+ 	struct device card_dev;		/* cardX object for sysfs */
+
+diff --git a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/core/init.c b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/core/init.c
+index d518cb8..6d99f14 100644
+--- a//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/core/init.c
++++ b//home/xuhanxiang/project/race/verification/linux-7.4-rc5/sound/core/init.c
+@@ -318,6 +318,7 @@
+ 	xa_init(&card->ctl_hash);
+ #endif
+ 	spin_lock_init(&card->files_lock);
++	mutex_init(&card->disconnect_mutex);
+ 	INIT_LIST_HEAD(&card->files_list);
+ 	mutex_init(&card->memory_mutex);
+ #ifdef CONFIG_PM
+@@ -881,10 +882,22 @@
+ 	if (snd_BUG_ON(!card))
+ 		return -EINVAL;
  
-+static int snd_hda_codec_dev_disconnect(struct snd_device *device)
-+{
-+	struct hda_codec *codec = device->device_data;
++	get_device(&card->card_dev);
++	mutex_lock(&card->disconnect_mutex);
 +
-+	cancel_delayed_work_sync(&codec->jackpoll_work);
-+	snd_refcount_sync(&codec->pcm_ref);
-+	device_release_driver(hda_codec_dev(codec));
-+	return 0;
-+}
++	if (card->shutdown) {
++		put_device(&card->card_dev);
++		mutex_unlock(&card->disconnect_mutex);
++		return -ENODEV;
++	}
 +
- /**
-  * snd_hda_codec_unregister - Unregister specified codec device
-  * @codec: codec device to unregister
-@@ -977,6 +987,7 @@
- 	int err;
- 	static const struct snd_device_ops dev_ops = {
- 		.dev_register = snd_hda_codec_dev_register,
-+		.dev_disconnect = snd_hda_codec_dev_disconnect,
- 		.dev_free = snd_hda_codec_dev_free,
- 	};
+ 	if (!card->registered) {
+ 		err = device_add(&card->card_dev);
+-		if (err < 0)
++		if (err < 0) {
++			put_device(&card->card_dev);
++			mutex_unlock(&card->disconnect_mutex);
+ 			return err;
++		}
+ 		card->registered = true;
+ 	} else {
+ 		if (card->managed)
+@@ -893,17 +906,26 @@
+ 
+ 	if (card->managed) {
+ 		err = devm_add_action(card->dev, trigger_card_free, card);
+-		if (err < 0)
++		if (err < 0) {
++			put_device(&card->card_dev);
++			mutex_unlock(&card->disconnect_mutex);
+ 			return err;
++		}
+ 	}
+ 
+ 	err = snd_device_register_all(card);
+-	if (err < 0)
++	if (err < 0) {
++		put_device(&card->card_dev);
++		mutex_unlock(&card->disconnect_mutex);
+ 		return err;
++	}
+ 	scoped_guard(mutex, &snd_card_mutex) {
+ 		if (snd_cards[card->number]) {
+ 			/* already registered */
+-			return snd_info_card_register(card); /* register pending info */
++			err = snd_info_card_register(card); /* register pending info */
++			put_device(&card->card_dev);
++			mutex_unlock(&card->disconnect_mutex);
++			return err < 0 ? err : 0;
+ 		}
+ 		if (*card->id) {
+ 			/* make a unique id name from the given string */
+@@ -922,6 +944,8 @@
+ 		snd_cards[card->number] = card;
+ 	}
+ 	err = snd_info_card_register(card);
++	put_device(&card->card_dev);
++	mutex_unlock(&card->disconnect_mutex);
+ 	if (err < 0)
+ 		return err;
  
 
 -- 
