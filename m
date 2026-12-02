@@ -1,45 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179439;
-	b=GA9iv+nyLjr2mIqLmGh/FcsfH1oaoeqfKJicd2Qo53kH8xWttZDxos44BDrM3iZhpEP5
-	 kp+xO7ayJGSVpH0xIWaWEGjiI5QhJ55hu2eUu5CfUEyKKvvdzGPToORRWPC3Y1LfzhtcV
-	 ItMWl9GJHNrVrINDQmsLhi26I1U5snxkz0/o+F4W32PQHTgqeeG8XtMHM1hGzob2lryPt
-	 xk5j9NIUVlpd4+/7b4m/htEd4n/tNXc3u7JlbQ0d4iD4q852rVAXkxwmPlr+Rr6WCgsbE
-	 NLymFQ0tm2Q3XTp1NOCUy3xhZNkqEnJeFPg44k6mUsjYQlje0qlxg9bzPkqm3IDt/Eg==
+	t=1796179687;
+	b=J7hZx4VdkcwnAaEaJVI/GvFUA+p2UXX5srEDXhQyIK2LE8MopdmmRR1jP/XGdLolWYZF
+	 j8t8TfjIGDkHVh8kFvB6pgnr3LffLF5/bnhenT/YLukBzY0Bka1LTFz2fYwxuO8rwg5kc
+	 zpkWOVhTMiLcoCa6N10ssrHTS4sDKhtXEnyH8Coj9pZG7+TRLaKMXEbHNrywvvTdiAC4t
+	 N29gcGvTnP7BzX+NmaQMriULVZWoumE6pkme96UWYjXl+kmXjwA8j2HVQS+045r4b1kqW
+	 xA2xyOHyfrZ4Nj/Bb0L/mauMSPh4+juFcCy0FH6WOj/Ujbzul8mayxxkBNm+V3rxPXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179439;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kDSHVaNGQCOC8B8OU6Go7ujObpAutEBgXUm+BWsyYPE=;
-	b=epf5pcxD0TnxwUjuO1w3S86DWzs/jPyOeAOsf6geWrWo5fXM15e8cTWZvgBEHU3NlZDM
-	 XdlyiTt6ln2fRqyFLd7ZQdztGSxB5Vmmq6vPRJNUOcDxJQkYbiZmeDF0OcPlphnxgb3em
-	 6G4qPVruyHjgKT2B629vCDTBhV8V7MPwPSFhR3SrJyz5Er7DGAa51hpkAartRCrPyzcfr
-	 xsC1LJQutTnhObzR0eIMK0UkCWg4tad8FC7lW4FWI52ln/ILP0H9itPaIj/Bw+Rn4y5Hx
-	 h8j/U1C6/ix+vyXFNuDsF5rIHqGiWeGoeMk86xevO7WjyO4yijb5dMBgZ/qTrJNNLsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179687;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
+	b=pt96lsZMFdIP0t5CtayKlHYnoSAgVdcBMxOGNsPfAzdqltRC6Gkzwyt3M96R4cOLHpYJ
+	 Kgx5d+aeSjJAniHAS7SR7vt/yRrsLWZ9a4CPWHmG7C5t30+tsXqvv7p/v7RCGpJwQbgGX
+	 gTtW1T6ZL8BCMZTf1wpmlO4XBjqzTqQr4uFMvMRJX8gpwcOorUdW7YE5Qj+qeYX3U2Q+J
+	 7PL3y9iKh2P856WsgJ0P7sDFeVGOSD021S+c2i8ywY69ilp+VPvEWO6DgB1PtRJo659ob
+	 bw4HXW45/IdqgJS2//lXrIpp2qNeEaaJB3+MDW38zlSdcos6KT7DMeyc8ETXm0HiWiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A031606A31A;
-	Wed,  2 Dec 2026 02:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A031606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBGjc7jhQ9rIz04AA--.33937S2;
-	Wed, 02 Dec 2026 10:43:47 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wDHsDbLhQ9rC2yMAA--.21218S5;
-	Wed, 02 Dec 2026 10:43:43 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: emu8000: pin the module while an emu8k PCM runtime
-  exists
-Date: Wed, 02 Dec 2026 02:19:39 +0800
-Message-ID: <20261202021939.1-1-xuhx@hust.edu.cn>
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D272606A339;
+	Wed,  2 Dec 2026 02:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D272606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796179612;
+	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=MGG4DQq7n9ckhGuKDJjpNPJ7xvti7L4M7hboBykr1Q/R3VksSB+CBntMioVq4g0UU
+	 2TANEpmWAFfEtXIjKlyBOCkNyT6I3nUgDs/0Ntc3T5AhgA9jJr9Joc6+RmhQ/wk6BO
+	 PK757s0Ii0OpDOEfk+WpGP9fDy7EpC5ck/9xVMMs=
+X-QQ-mid: zesmtpgz6t1796179595t958d8fd2
+X-QQ-Originating-IP: c0GXp+HVaj9/x2OONFKyeukqIAeJaXNW9aNS9KRh+xU=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:46:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 3746742859750206221
+EX-QQ-RecipientCnt: 11
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: shenghao-ding@ti.com,
+	kevin-lu@ti.com,
+	baojun.xu@ti.com,
+	sen@ti.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: pcm3168a: Require an exact SCKI ratio in provider mode
+Date: Wed,  2 Dec 2026 10:46:31 +0800
+Message-ID: <487FD383F47F371D+20261202024631.2659493-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -49,79 +75,69 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBGjc7jhQ9rIz04AA--.33937S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kr18GryDAr47JF4UAF1kKrg_yoW8Zw13pr
-	W5XryagrWkXr92q3Z7CF15ZF98Aw47tF4q9rsrCw1Skr13Cr109Fy0yr4I93W2kFyxCFs0
-	qFWUJ3s3GrZ8CFUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHjb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2jI8I6cxK6x804I0_JFv_Gryl8cAvFVAK0II2c7xJM28CjxkF64kEwV
-	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x02
-	67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
-	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI
-	0_Gr1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4U
-	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc7
-	CjxVAKzI0EY4vE52x082I5MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
-	Y7Cv6cx26r4fZr1UJr1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY
-	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUB038DUUUU
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MpvVxjO9l39xGKnfxRTMOwtYvfnxweykotVXgCnCAF1owte6C+MpjUe9
+	+K69ARDTSDnMwMkqZFVfMD3uUCAzNNxcJyg3ZYcMTpO9Zh6MqKckQYcBseQJOhaxgvyFPI5
+	k2Z7Pg2EmGK8NsKEYM0QSSQ0nUdwx9xMvWcl0aWhIQAsTI/uUQDG+Xml9WYHlbwrfokrcdC
+	cGpASzwtRqSKAGyeCV77SqnfebYj5P86gD0qvFXHkRNMu9TEeuBAeDJwldz6gszyHULnV5c
+	Sg3/AvxqIjfhZwaXF55RBYWweWXn+V/3EhgbglZzda9mQsZyAp70fImBaM0AfarH9Xm/TzW
+	DAE8dGjilgVP3xq0AyNq/1ZVo/ugI3aWGcks5Y44kQ3MQmIhjTQ45UW4lkE6xvPoJ0K85DU
+	c3har3uHe7yg3BaDgRSmgFnnvg8Nq9oOPslQAbnLjnlSPDOdGIDZ+NpPhsuq0VvgCWU46Ei
+	BOslzTEO4nhvEK0rafBBkylubz68++Sd4U2M5eksbmiqgZpPO+uitnf4MYX8zVEaI8PrIWg
+	wWIMjOcFIzI07cNxdBrNbztfZXJeb/Di/SRSJtvCxDm9IaM1AKci/fgqOTcdjRbmTkNkExV
+	SRaV16AUKbJGCUnooIZwkd9tU9r614057dY0TKCqK2HyjTOKVP887uOukHAlgUxqhDmfT22
+	kIQ8Dx9hD2vjzsFsclsynneJHQE5gtdzVUDnIOZpw7utHbDNfpgUCMwXQ0r02Apb4dVl/Hd
+	u0QZB6zkZ19znziYB+oNsLjsWb0ywY5CfC/sU1LZiVRAehRds5WG8EgWSMD3K7aHnGFaqyo
+	0vxUfZYnuOiUVwQr+UjEBVUCBk3IaDqUFPisafH7oKsQrCzeqkx+CnaklcqdEvfDussDzWM
+	1MU28jHeySRihS0la0DTH5ZRnqY2l355IAqqKJcuEzHD3MqdiuYGLU3XQdEo9WAOsZDWRs2
+	Er6onQ+i9x/YFGTjGtyeSt87Uaa+jpu7+3xNxylw8H3qUIwCc1/aDQF7HxY2bfcNTfWJVTo
+	vPAqrPK7a87QC9S7/7Yku/hllntuKxHB4yvwKJ7ROcswDn+2Pk
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-snd_emu8000_pcm_new() creates a PCM device on the host sound card
-from the snd_emu8000_synth seq driver, and snd_emu8000_remove() frees
-it again with snd_device_free(dev->card, hw->pcm) unconditionally.
-An fd on /dev/snd/pcmC*D1p only pins the host card module
-(try_module_get(pcm->card->module) in snd_pcm_open), so
-`rmmod snd_emu8000_synth` runs snd_emu8000_remove() while the fd is
-open: snd_pcm_dev_disconnect() stops the streams and unregisters the
-device, snd_pcm_free() kfrees every substream and the snd_pcm itself,
-and the fd's final close() then walks the freed pcm_file->substream,
-substream->pcm and pcm->open_mutex (and calls substream->ops->close,
-which points into the unloaded module).
+pcm3168a_hw_params() divides the configured system clock by the sample
+rate and uses the truncated quotient to select the hardware divider.
+For example, 12.3 MHz and 48 kHz give a quotient of 256, so the driver
+accepts the parameters and selects a divider that produces 48046.875 Hz.
 
-Pin snd-emu8000-synth with try_module_get(THIS_MODULE) in
-emu8k_pcm_open() and drop it in emu8k_pcm_close(), so `rmmod` returns
-EBUSY instead of running snd_emu8000_remove() under an open fd.
+Match the system clock against the sample rate multiplied by each
+supported divider so that fractional ratios are rejected before the
+interface register is programmed.
 
-Also reproduced on 7.4.0-rc5: 12 reports (slab-use-after-free in
-snd_pcm_release, slab-out-of-bounds in snd_power_ref_and_wait) with a
-KASAN kernel; orderly teardown without an open fd is clean.
-
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Fixes: a9b17a638af5 ("ASoC: pcm3168a: Add driver for pcm3168a codec")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
 ---
+ sound/soc/codecs/pcm3168a.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- 1 file changed, 6 insertions(+), 0 deletions(-)
-
-diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
-index d2ca70a..22203b0 100644
---- a/sound/isa/sb/emu8000_pcm.c
-+++ b/sound/isa/sb/emu8000_pcm.c
-@@ -232,6 +232,11 @@
- 	spin_lock_init(&rec->timer_lock);
- 	timer_setup(&rec->timer, emu8k_pcm_timer_func, 0);
+diff --git a/sound/soc/codecs/pcm3168a.c b/sound/soc/codecs/pcm3168a.c
+index 11fd948ecd27..8049daa3a876 100644
+--- a/sound/soc/codecs/pcm3168a.c
++++ b/sound/soc/codecs/pcm3168a.c
+@@ -441,7 +441,7 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
+ 	struct pcm3168a_io_params *io_params = &pcm3168a->io_params[dai->id];
+ 	bool provider_mode, tdm_mode;
+ 	unsigned int format;
+-	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, ratio, tdm_slots;
++	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, tdm_slots;
+ 	int i, num_scki_ratios, slot_width;
  
-+	if (!try_module_get(THIS_MODULE)) {
-+		kfree(rec);
-+		return -ENODEV;
-+	}
-+
- 	runtime->hw = emu8k_pcm_hw;
- 	runtime->hw.buffer_bytes_max = emu->mem_size - LOOP_BLANK_SIZE * 3;
- 	runtime->hw.period_bytes_max = runtime->hw.buffer_bytes_max / 2;
-@@ -248,6 +253,7 @@
- 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
- 	kfree(rec);
- 	subs->runtime->private_data = NULL;
-+	module_put(THIS_MODULE);
- 	return 0;
- }
+ 	if (dai->id == PCM3168A_DAI_DAC) {
+@@ -461,10 +461,10 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
+ 	provider_mode = io_params->provider_mode;
+ 
+ 	if (provider_mode) {
+-		ratio = pcm3168a->sysclk / params_rate(params);
++		unsigned int rate = params_rate(params);
+ 
+ 		for (i = 0; i < num_scki_ratios; i++) {
+-			if (pcm3168a_scki_ratios[i] == ratio)
++			if (pcm3168a->sysclk == pcm3168a_scki_ratios[i] * rate)
+ 				break;
+ 		}
  
 -- 
-2.43.0
+2.50.1
 
