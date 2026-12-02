@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218895;
-	b=NsVVAuoo425owZXEsYBPeQstgM4V1gYcdIbGcTVBjXsGEoN921HM4aoCeBrSDCBuRnoL
-	 CR+K3W1ZlwdLjesuh80DjPlI+Vce/SEDqVOY6AvTQFUR3OCbXPkBbTlBfMgBzNC9XkrPK
-	 LNA8N0E00q0RKD8ZVvV5Z7lOY3WoV3V2jNWPvEORtzX1odX3k6LziuJ7K5Rx46aR8SALq
-	 4Mu5A8b6xFB7gW3qP9QA2Fnuav1gE+Ew6U9uwUrw7Uj510hLqj5FwdqAXVpWGpzGyBR0B
-	 TyhXKY/5rwJRZM2/AaWJc15ybWJ6vUenyPSPnf8LBVGHzLIp8gClHtFeOYS8TdydYKw==
+	t=1796219073;
+	b=1EZN9M2vaaaNO3UiYj2r74n4BkEPDmue1Uz6hSVNiX/tZa3CnMSstWuSbaHpvQMz5DWw
+	 pNHBAT/zFbCk544qwy03wzSKERlf2HsJqx5mNgdD2yvS05FUya9ac3dhyoPjbC1tRGv//
+	 Z4yMm5f6iGD1E0UNfvs26a+NE9GuJDrCOpmLDOuws1xr5He5PyPPTQbLA/Vfp5mEgCXhK
+	 UhwUTXMaFe7EoQHi+VW9cDaC34vc9K1qUgccuA6LpFRcJQAKZH5iive6W5TUKmxl0Cxsz
+	 JFMR2tb78+CCqVvkiaPtd1U94aKHgaOAXNctFPgvGPlCi+NsCjoqJYnHqKfnVyBn20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wMJCTUEzBAuaSjkTouPqFGJTBK5NHNUql1/C+MrJPpM=;
-	b=p+zfliTzZvELHe0Z0784fLFz4HjMLJB5DOUJfGl7ikIEpfyPn3u1tLUKtYomR3EFLwCQ
-	 CDWT/Za8VpOah163ic7Ng0fatH07D30Vdd92EyD7CxztF/0aO5ZGBC/J/HtKb26A1lHsv
-	 vy4MtTxJ2+E46aY7+Qlzvuw9jQ3wPtrPLS4CkwvHKH/jlFGFvjR+3k9aFB+yxbzrsZ3Uv
-	 YQqzOP+TAlXBr6/Q4WXilGa8IbtARa7Kr6rz1TiEhA0QLxV4fSyvd6QOmHCtI1uJNqbeI
-	 LNBw4XDB9AGhPhfI37gA2fFgs8Bcyx773D/56R36xf2pnmbT5ZPNCz2IplJUz40FDMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219073;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	b=OWw1K5JFlKO9DvHXYxsVCtIpy22GsFniBGI861FbcjNjSuqe7pO4Hx+dHI49W48uFCdL
+	 HdnWTA7CMij/ptLV7Up2dNKj2MzIrS9kkM23EzGk4xWcIhVhyZRBsaDaa+HXZYXc/vaCs
+	 xQD3GR/kvSa4LPxFV/a2bu3R8CKOtiJh/DOSlIegylsw3l1VK/uoAhb21Spn06pbMQYf+
+	 y/sBeGJLGVcAMsvL4qAoeL1eKMDDqu7P4q4vO30+KR+BY7VlRClxUTmOg8MW0+5Degg5r
+	 Fmk3nVYVTupzNRMSi1vTPnU9mG1UI/fLYUFnkXBoXb6e8Qq7kZD3Npiqz7JDtCJazUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fOwjaHzg;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F13606A322
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 13:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F13606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65822606A31A;
+	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fOwjaHzg
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92182125ec0so73929436d6.2
-        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 05:41:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796218894; x=1796823694; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wMJCTUEzBAuaSjkTouPqFGJTBK5NHNUql1/C+MrJPpM=;
-        b=fOwjaHzgKGunkVPFWRZCG8aVUYmt8Y8p6AGjRLqMGEjmkfakvvZQK81d7QSM1Zs2Lt
-         W+Xxd4AMrjEQd6FDgxB213sX4OkNUnztf9XMdhWEr9qPEyk3gYhTx6yJOxhoY2V9xpYT
-         zQGwT7OonBNqjbhiWw5ys9wFtfeST82MRvRWICjrjmF3nnbcuLilvBha39Hct2JPrWh6
-         /ybVrkuH3bjSClMdmCi6VqHUfuWIAJ93647PfXo7TGfZuMfU7OdkiA+EyCewy+5v+ifM
-         ZW5T2wEe3IaMviP9Js/jTNImXClOjQ+lg1kkTtwlUjcvB3vi+cC4BEOY847C99O1sQiV
-         kifw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796218894; x=1796823694;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wMJCTUEzBAuaSjkTouPqFGJTBK5NHNUql1/C+MrJPpM=;
-        b=wSIUgFKlXnp1GRZJtRSs6Jj/kM9gLhoYUTyTeWAgsP0rmcI6peSAM+rE8cKeQo5G4I
-         6MWSII08pGTy9XrJzDou188EFHLEDy6USRAhrPsyQ90MDuijqtDcud6n/bTon07uuOGZ
-         lGuyyAayTjT7MxXOw/jAMCh8bUEGMQeAwJ/9kvBVJ/1UCFVr29fUiUytxXjWLvbkKbqu
-         RTpZzq2Fg1976gNqw06ylYV1vqBO7g0yrjkPtYYib2rI6ftXtC/67qJRiyk+Fhe+yEgD
-         R4GDLXDImGKfS2OiC7D7b0V6xXqObAJaRDXeUll90DgwK2++YLvkZfJeRyVy+KVfHZaM
-         mqSg==
-X-Forwarded-Encrypted: i=1; AL+hErE5vpXsvFu0HyzGEByuxD2FYw2baheIQSvvl2pZHCYlN6Tu4qFBDafAvY+LnERRN+5u3g9hhHYyzvAxRg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+h+gbqW2/nSabAQe63S4ydUHWK3x88WqfenoTS37jFslLzvemq
-	WAEJGq26rioDnSKb3BtXZMtjxX61dD4ZEVonRzmY6lgdyBlHqSU5p3OS
-X-Gm-Gg: AZFdTZeJrqZ8RbFx3r37EbINdQrKcoBhoKgxe36RyjkfYDAQ5Dw78iImTjrnqUz3FlH
-	XMrOtIyzH6T0opJtInhJRs+FOjHV4Io3oxgFzLGws4ev4OuZfC+qz8WcQI0YM8G7NLKIHO/Ma20
-	Ay5EXy4A0EXhTbE3yM+bBgk3Gu5VXfiw7siygTghVM/oHHxcS2OtBlmDqqabJpM7CVjmiN1bW6P
-	MLtzy/xh0t+Ah+tpc7f8hEuhkpWYXRXBkMtsI5az2u/yMYxRp4bkmReQ12dMpnFLDnqxXNxLlVf
-	Mrc9GCI8lBlQkpZKgo8suxot66niIAtYLVD/BMJ9QWp5NazEdaM13NwF+mbktlHa5Ub+HUcHLzq
-	wfQMnDL1cjwWJ/hNO9p0r8/OSp5/1mTnMc4RdvKUQrGSLRDeyvy5nVphklPj71/sHLzE0ErQKoW
-	gWHO5IPCBfxhZj4+xt3tPJGzgU/AGfWTtJGnDRvZ37an19sSj0OQfw5RWnT0yj4rspO404r3FAl
-	GHh5rHgWHVGccHXBfNAcLjoKtlNQDPcFYgXY6C+skkf43mq75XwQ6UfcHM261msb4a3G72o9B01
-	Syj/1DulmIkwWDz3dnacwlHmre9tWS5N3lVPSaDR6P6ovqQUZSwa
-X-Received: by 2002:a05:6214:4014:b0:91e:9cb2:d528 with SMTP id 6a1803df08f44-92134b88e30mr754508926d6.47.1796218894093;
-        Wed, 02 Dec 2026 05:41:34 -0800 (PST)
-Received: from localhost.localdomain ([103.177.252.234])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0827sm350824776d6.8.2026.12.02.05.41.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:41:33 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	cix-kernel-upstream@cixtech.com,
-	fugang.duan@cixtech.com,
-	gary.yang@cixtech.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda: cix-ipbloq: Fix shortname truncation warning
-Date: Wed,  2 Dec 2026 13:40:28 +0000
-Message-ID: <20261202134028.3369-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202132227.2781-1-sreekuttan2156239@gmail.com>
-References: <20261202132227.2781-1-sreekuttan2156239@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
+	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219072;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
+	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
+	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
+	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
+	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
+	 FAHOE/2BzomJw==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
+ Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+ Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
+ Michael Hennerich <michael.hennerich@analog.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
+ James Ogletree <jogletre@opensource.cirrus.com>, 
+ Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Samuel Kayode <samkay014@gmail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ David Rhodes <david.rhodes@cirrus.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
+ linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
+ Peter Tyser <ptyser@xes-inc.com>
+In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
+ *_device_data
+Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:44:15 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,38 +119,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-The shortname truncation check uses '>' instead of '>='.
+On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
+> there were two conflicting patch series with a similar goal:
+> 
+>  - v4 of my series:
+>    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
+> 
+>  - Pawel's "mfd: use designated initializers for acpi_device_id"
+>    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
+> 
+> [...]
 
-When the source string length exactly matches the destination
-buffer size, strscpy() truncates the string, but the warning
-is not printed.
+Applied, thanks!
 
-Use '>=' to correctly detect this truncation case.
+[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
+        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
+[02/17] mfd: bcm2835-pm: Drop unused header
+        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
+[03/17] mfd: kempld: Simplify device abstraction
+        https://git.kernel.org/lee/mfd/c/f7a3792734d9
+[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
+        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
+[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
+[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/df234b15e6f0
+[07/17] mfd: Drop unused assignment of i2c_device_id driver data
+        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
+[08/17] mfd: Drop unused assignment of platform_device_id driver data
+        https://git.kernel.org/lee/mfd/c/5dfd85940708
+[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
+        https://git.kernel.org/lee/mfd/c/62323dda44be
+[10/17] mfd: Use named initializers for arrays of i2c_device_id
+        https://git.kernel.org/lee/mfd/c/24341678f6b1
+[11/17] mfd: twl6030: Use named initializers for of_device_id
+        https://git.kernel.org/lee/mfd/c/a4888eb36e82
+[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/966e11d4a361
+[13/17] mfd: Use named initializers for platform_device_id array
+        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
+[14/17] mfd: Unify style of dmi_system_id arrays
+        https://git.kernel.org/lee/mfd/c/61973ca1c10a
+[15/17] mfd: Unify style of i2c_device_id arrays
+        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
+[16/17] mfd: Unify style of of_device_id arrays
+        https://git.kernel.org/lee/mfd/c/148373786240
+[17/17] mfd: Unify style of pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/ccb0560566e7
 
-Fixes: d91e9bd10125 ("ALSA: hda: add CIX IPBLOQ HDA controller support")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
-v2:
- - Add Fixes trailer.
-
- sound/hda/controllers/cix-ipbloq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
-index f73d6216bce3..2deaba95591f 100644
---- a/sound/hda/controllers/cix-ipbloq.c
-+++ b/sound/hda/controllers/cix-ipbloq.c
-@@ -163,7 +163,7 @@ static int cix_ipbloq_hda_init(struct cix_ipbloq_hda *hda,
- 	sname = of_get_property(pdev->dev.of_node, "model", NULL);
- 	if (!sname)
- 		sname = drv_name;
--	if (strlen(sname) > sizeof(card->shortname))
-+	if (strlen(sname) >= sizeof(card->shortname))
- 		dev_dbg(card->dev, "truncating shortname for card\n");
- 	strscpy(card->shortname, sname, sizeof(card->shortname));
- 
--- 
-2.55.0
+--
+Lee Jones [李琼斯]
 
