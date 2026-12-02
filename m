@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181012;
-	b=ex0eiEwqSmLLahQBFVV6mUe5QCCAKeL2t7vEdrT9qbQs1pYh8iq5b4sNamIWfDBayVSR
-	 0s+1/w1cCVnZGfvJsVOR7HPjxX7DhYfKioBgWQOqWPV9zTJOkSo9ZqoTPhj/7dyoweF4g
-	 k9CeV0eVUK+xfFd2OFDgbqHUClt0JvyGO84DaZLD4mrLuErwddYaB/aGFrFEfU8dUu0wU
-	 4fK65PKMQhwJzjoRBiRV/V2dGWjG8xlqIX/WFRQi9i1N+Gq8hS1ddh94KS20z2jux3EXz
-	 E2FR8EKXvlqzS8UvYiOEhDk5/0+5mJkfpgmpq3EYAzYuDMw7iy1ST4cktjdbAgPMghw==
+	t=1796181039;
+	b=bwaGLsmykxxbLiDlTo5aJ73q/rjGLa0WWCmIbF++af5qsgfm21em3bJLjLlqCUv+asY8
+	 Pdbn4YhK8u4jMXlt/t8AJ839wTU2Zay54pPJWMg3hK3DycL7B4VkuVmE8bzQS/+OofeBx
+	 iaFjABllhI+5735Yh8sm6hr6H5WL6Ns33b83ttMFH5OFcdH0kS7ncpEJX6uT9ei8D8Bg+
+	 KV8Lx9qEL/BPm1DBbYPIDEd4IUXeVtu1CgDuROp/7o/2Zh8py7TJK/Mc0xB+VxuohjPuW
+	 p9QoRSALX3gmS1x8o58YGqEH4gsl0Sl3jf+G3+Kz5TriZA5QKt/FfQZmFM663exSJSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181039;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QjhsAY9PRb3Upy7gwXdEsjdOvrIANp2/i1n8UnR8yCA=;
-	b=oAGa9qoghw04FbisRSX6jSPK30gFM2aGFrvBfucYDG1TpUzGjA5o+pG6NT5yonMWJpuA
-	 wOddXixwVSyNhNGwHvh9FO7f/3T2QR7M773j9MfIeh6CBWfujnGQ4DfQSqSvkYDw4mhbN
-	 J32LnJJOo0qhpLKTEZmuDbkoWJwjiahRc305nuKaHb/MOHu2VtQC+JBcEtpXq7LYW13bK
-	 +/YhWJUN9gDvkKk1H+vnbyTDh1G8VGoCfzmP3AWNeJyNnKZvL/RtEmvpwA9hNjcuglBI2
-	 Lt/sEBZHVpAXU4OBRhXvwy1Kfl8gtAof3eZASL1Lzc0RZMk+Snra5j4WKhEe7MC0oyA==
+	bh=QkELUZNBzyE6pY7Mc4V9wUEt0tBd/gg8qSX5MHDtxc0=;
+	b=08LPYdaDmzx40qUE60j726ceFRGM5w6rWJMFzi/z9t5Phr7zchrMNixrtrAMbIjJyCbG
+	 R8Jx3uOBQH9RISLXE2QeaemN5KnFDgo9C00QvgR1+ywE+lS2AGsYbeEISBP2D4yFiTnIm
+	 g6dFjx3DH5731avtwRuH/6WP9ok8a6OSfmSexTSeQz/FQ7lg7CLvVJfLtWF6OnwO1h+UA
+	 lByc0zyY8fpHSunH+f2/KKAs0mcNBV6ORw2HvG7VF2/3XoZu5nTJpGIV+leDLnmyKr0Xt
+	 wze47HxHsxsTB1B0Vvnv+AHce/DFl6b1s+0qtWkKYZ/m3VLUphNYb3ETExpq+xnDyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60460606A681;
-	Wed,  2 Dec 2026 03:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60460606A681
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8C7606A322;
+	Wed,  2 Dec 2026 03:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8C7606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMDmzA8SjA9r5K0SAA--.2729S2;
-	Wed, 02 Dec 2026 11:10:10 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMDmK80rjA9rJmQ4AA--.7629S2;
+	Wed, 02 Dec 2026 11:10:35 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S3;
-	Wed, 02 Dec 2026 11:10:07 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S4;
+	Wed, 02 Dec 2026 11:10:30 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: core: serialize card->devices operations with a re-entrant devices lock
-Date: Tue, 02 Dec 2026 10:06:02 +0800
-Message-ID: <20261202100602.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: hwdep: do not free a still-open hwdep on single-device teardown
+Date: Tue, 02 Dec 2026 10:07:03 +0800
+Message-ID: <20261202100703.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,11 +50,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMDmzA8SjA9r5K0SAA--.2729S2
-Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxKF4xtw1fAr1fuw1kuF1kuFg_yoW7tw4UpF
-	WDJa43KFW5Wr1xGw15Zw42gr43Cws2y3ZYqw48Xw1Ikr1xArWayrykAF98Aw1rJay3GF4U
-	XrW3tr40y3y3Jw7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:IAEQrMDmK80rjA9rJmQ4AA--.7629S2
+Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Xw4UKw4kGw4kXw43Jrb_yoW8AryDpF
+	s8GayYkFWUGr18C3W5XFs7XFyUKF4Iya4ruw45Ww1akr15Zr95KF1jkry293WUGrW8GF1U
+	urWUuayrJrW3AF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
@@ -70,193 +70,59 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxKF4xtw1fAr1fuw1kuF1kuFg_yoW7tw4UpF
 	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-The card->devices list is manipulated with no serialization:
-snd_device_free() does list_del() and kfree(dev) while
-snd_device_disconnect_all() walks the list dereferencing every entry,
-so an independently removable sub-driver racing a card disconnect makes
-the walker read freed memory or advance through LIST_POISON2 and Oops.
+An independent teardown path calls snd_device_free(card, hwdep),
+which runs snd_hwdep_free(): it kfrees the struct snd_hwdep without
+waiting for hwdep->used to drop.  Open descriptors keep
+file->private_data pointing at the freed object with the real hwdep
+f_ops, and their in-flight or later operations (ioctl/read/poll and
+the final close) are use-after-frees.  The card-wide path swaps
+file->f_op for stub operations, but a single-device teardown never
+runs it.
 
-Add a devices_mutex to struct snd_card and take it in
-snd_device_new()/snd_device_free()/snd_device_disconnect()/
-snd_device_register()/snd_device_register_all()/
-snd_device_disconnect_all()/snd_device_free_all().  The lock tracks its
-owner so the legitimate re-entrancy keeps working: disconnect callbacks
-run under the lock and may themselves call snd_device_free() for
-sibling devices (the sequencer sub-driver remove path).
+Refuse the free while hwdep->used is non-zero: __snd_device_free()
+still unlinks the snd_device wrapper, so the card never revisits the
+device, and the object stays valid for the open descriptors.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- include/sound/core.h | 3 +++
- sound/core/device.c  | 45 ++++++++++++++++++++++++++++++++++++++++++---
- sound/core/init.c    | 1 +
- 3 files changed, 46 insertions(+), 3 deletions(-)
+ sound/core/hwdep.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/sound/core.h b/include/sound/core.h
-index d658496..50ed297 100644
---- a/include/sound/core.h
-+++ b/include/sound/core.h
-@@ -117,6 +117,9 @@ struct snd_card {
- 	void (*private_free) (struct snd_card *card); /* callback for freeing of
- 								private data */
- 	struct list_head devices;	/* devices */
-+	struct mutex devices_mutex;	/* protects the devices list */
-+	struct task_struct *devices_owner;
-+	int devices_recursion;
+diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
+index fb90348..0d22c30 100644
+--- a/sound/core/hwdep.c
++++ b/sound/core/hwdep.c
+@@ -337,14 +337,17 @@ static const struct file_operations snd_hwdep_f_ops = {
+ 	.mmap		=	snd_hwdep_mmap,
+ };
  
- 	struct device *ctl_dev;		/* control device */
- 	unsigned int last_numid;	/* last used numeric ID */
-diff --git a/sound/core/device.c b/sound/core/device.c
-index 5f2aa47..421e804 100644
---- a/sound/core/device.c
-+++ b/sound/core/device.c
-@@ -10,6 +10,25 @@
- #include <linux/errno.h>
- #include <sound/core.h>
+-static void snd_hwdep_free(struct snd_hwdep *hwdep)
++static int snd_hwdep_free(struct snd_hwdep *hwdep)
+ {
+ 	if (!hwdep)
+-		return;
++		return 0;
++	if (hwdep->used)
++		return -EBUSY;
+ 	if (hwdep->private_free)
+ 		hwdep->private_free(hwdep);
+ 	put_device(hwdep->dev);
+ 	kfree(hwdep);
++	return 0;
+ }
  
-+static void snd_devices_lock(struct snd_card *card)
-+{
-+	if (card->devices_owner == current) {
-+		card->devices_recursion++;
-+		return;
-+	}
-+	mutex_lock(&card->devices_mutex);
-+	card->devices_owner = current;
-+	card->devices_recursion = 1;
-+}
-+
-+static void snd_devices_unlock(struct snd_card *card)
-+{
-+	if (--card->devices_recursion)
-+		return;
-+	card->devices_owner = NULL;
-+	mutex_unlock(&card->devices_mutex);
-+}
-+
  /**
-  * snd_device_new - create an ALSA device component
-  * @card: the card instance
-@@ -34,9 +53,12 @@ int snd_device_new(struct snd_card *card, enum snd_device_type type,
+@@ -412,8 +415,7 @@ EXPORT_SYMBOL(snd_hwdep_new);
  
- 	if (snd_BUG_ON(!card || !device_data || !ops))
- 		return -ENXIO;
-+	snd_devices_lock(card);
- 	dev = kzalloc_obj(*dev);
--	if (!dev)
-+	if (!dev) {
-+		snd_devices_unlock(card);
- 		return -ENOMEM;
-+	}
- 	INIT_LIST_HEAD(&dev->list);
- 	dev->card = card;
- 	dev->type = type;
-@@ -52,6 +74,7 @@ int snd_device_new(struct snd_card *card, enum snd_device_type type,
- 	}
- 
- 	list_add(&dev->list, p);
-+	snd_devices_unlock(card);
- 	return 0;
- }
- EXPORT_SYMBOL(snd_device_new);
-@@ -109,12 +132,14 @@ void snd_device_disconnect(struct snd_card *card, void *device_data)
- 
- 	if (snd_BUG_ON(!card || !device_data))
- 		return;
-+	snd_devices_lock(card);
- 	dev = look_for_dev(card, device_data);
- 	if (dev)
- 		__snd_device_disconnect(dev);
- 	else
- 		dev_dbg(card->dev, "device disconnect %p (from %pS), not found\n",
- 			device_data, __builtin_return_address(0));
-+	snd_devices_unlock(card);
- }
- EXPORT_SYMBOL_GPL(snd_device_disconnect);
- 
-@@ -133,12 +158,14 @@ void snd_device_free(struct snd_card *card, void *device_data)
- 	
- 	if (snd_BUG_ON(!card || !device_data))
- 		return;
-+	snd_devices_lock(card);
- 	dev = look_for_dev(card, device_data);
- 	if (dev)
- 		__snd_device_free(dev);
- 	else
- 		dev_dbg(card->dev, "device free %p (from %pS), not found\n",
- 			device_data, __builtin_return_address(0));
-+	snd_devices_unlock(card);
- }
- EXPORT_SYMBOL(snd_device_free);
- 
-@@ -174,9 +201,13 @@ int snd_device_register(struct snd_card *card, void *device_data)
- 
- 	if (snd_BUG_ON(!card || !device_data))
- 		return -ENXIO;
-+	snd_devices_lock(card);
- 	dev = look_for_dev(card, device_data);
--	if (dev)
-+	if (dev) {
-+		snd_devices_unlock(card);
- 		return __snd_device_register(dev);
-+	}
-+	snd_devices_unlock(card);
- 	snd_BUG();
- 	return -ENXIO;
- }
-@@ -193,11 +224,15 @@ int snd_device_register_all(struct snd_card *card)
- 	
- 	if (snd_BUG_ON(!card))
- 		return -ENXIO;
-+	snd_devices_lock(card);
- 	list_for_each_entry(dev, &card->devices, list) {
- 		err = __snd_device_register(dev);
--		if (err < 0)
-+		if (err < 0) {
-+			snd_devices_unlock(card);
- 			return err;
-+		}
- 	}
-+	snd_devices_unlock(card);
- 	return 0;
+ static int snd_hwdep_dev_free(struct snd_device *device)
+ {
+-	snd_hwdep_free(device->device_data);
+-	return 0;
++	return snd_hwdep_free(device->device_data);
  }
  
-@@ -211,8 +246,10 @@ void snd_device_disconnect_all(struct snd_card *card)
- 
- 	if (snd_BUG_ON(!card))
- 		return;
-+	snd_devices_lock(card);
- 	list_for_each_entry_reverse(dev, &card->devices, list)
- 		__snd_device_disconnect(dev);
-+	snd_devices_unlock(card);
- }
- 
- /*
-@@ -225,6 +262,7 @@ void snd_device_free_all(struct snd_card *card)
- 
- 	if (snd_BUG_ON(!card))
- 		return;
-+	snd_devices_lock(card);
- 	list_for_each_entry_safe_reverse(dev, next, &card->devices, list) {
- 		/* exception: free ctl and lowlevel stuff later */
- 		if (dev->type == SNDRV_DEV_CONTROL ||
-@@ -236,4 +274,5 @@ void snd_device_free_all(struct snd_card *card)
- 	/* free all */
- 	list_for_each_entry_safe_reverse(dev, next, &card->devices, list)
- 		__snd_device_free(dev);
-+	snd_devices_unlock(card);
- }
-diff --git a/sound/core/init.c b/sound/core/init.c
-index d518cb8..5f22ae0 100644
---- a/sound/core/init.c
-+++ b/sound/core/init.c
-@@ -320,6 +320,7 @@ static int snd_card_init(struct snd_card *card, struct device *parent,
- 	spin_lock_init(&card->files_lock);
- 	INIT_LIST_HEAD(&card->files_list);
- 	mutex_init(&card->memory_mutex);
-+	mutex_init(&card->devices_mutex);
- #ifdef CONFIG_PM
- 	init_waitqueue_head(&card->power_sleep);
- 	snd_refcount_init(&card->power_ref);
+ static int snd_hwdep_dev_register(struct snd_device *device)
 -- 
 2.43.0
 
