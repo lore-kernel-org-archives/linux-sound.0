@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181316;
-	b=NoWl1YAGUtgtGSDv8/hbqwPPOMX+s+/vlmRIHbwr1goPxGBaDSj7JEui7uHXKh6tAss7
-	 9a67aGhura3/y6fWflUzuuCrCkZu3Vnt2WQpqWeTTE1MQ4gvuRb5V2UV6r7nSBF6Oa239
-	 zysSCtA1js02ezRCgd06DiYlwzbMUoDrbynYMbSthM3Ap36CCnnAEHuLp/gtwTWv3q3TT
-	 +bddRYfpUJWx8oifE0udxDuzOZo7XNi1RW7Lvc6nphaGs3nEltxDgoZVT1CK6xV54Ur+F
-	 07nfYRbZRt8eSSP030NApDOrZMA2aBl5pjiMzgPjEgm2S5AIZmArsAeToyuzf9MsLMA==
+	t=1796181319;
+	b=KSz897AmIsQ4ve0M1PoBu1Z5kXJpN7crRrRkUzxKIpPgU03111T3U7N0Ub2rGbHgIu9b
+	 T5qPe9ZLo3EpVN3koKT3znh+sU3Wljd9cxlHh2QasP0cwDKoZcROaAUsssh8QdGJM0TIC
+	 b3brZcVBxlanjeO9VjVeBINk0og68JO1Iljx6ibOV4xsd4Y/p8t1Pwvhpevrmyb00Hihb
+	 hAN7eOlCfjVdO3QSXrjN5tsJuYfzrvR95C8vlyAOtVwWqwJCzg5+qCmOzCI+U9LNLKMfk
+	 8UELoZQMyPGVnopoOSC89CcFGLuL8xJb3o7TEzIcbLbu6YBtjeXqltjeHfrXsFUNJcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181319;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lH3YPnhWw5NK3ReTO1jbQFgJXLN3lcQLs6KGFOscH+0=;
-	b=Skh2uh24wk36l/Iv41EHbO9Cw7VQ5LT/UbiMgd7alSfBqenZjn3hAt4s8ZtUKwMKX677
-	 fWFdGce7Du4ourjInt8kL6KlH8wFLpVQeltL5GS6g4jUJDhpW35PJ8aMAqBQqdIuBJJTM
-	 2JxQSoo/kZxSnjSkTkg4KsRONtgps0Dd9WTg+Htc4wwVuDYPBv67Cqs4bJA+fbOcc14yb
-	 L1NmlV4hQrj83ur3PQ5r6WJLq9aEkaXfkl7j4SfqB77LF3VcSDF9aywuj7CwpIKL/JHC0
-	 EE4GhnrOaOqVGw9aCUKCaOJpS6aOBFYZOhBUDk3p7WcpO+wFPrKMkQ3Ba6SUtNTwbYg==
+	bh=eQekr1fBditgQ/G18Hz7/RWxJCEIZvljNvm9VSnbmyg=;
+	b=GV45PPmJJqLKnZfpjY4tK0EzDk9a7F5CyjMXZllWhQdYYuPi5DvspG7I4wpPjgr8kuZ4
+	 Y3uomuuUHPgYQBobEWIm5k74t45eUx8U+Ffcx7EF83X2s6+A6XNbw4ssyApBeq84fc+v6
+	 fZ/MW8/u01D+nOrkpUqhv1oUUOa6SJuTI7S1OQbCQq+LVcPlgbEF/IzKPzkK21qOXoiza
+	 ErzM1oJfLc2ljEbQl5HqGOZFibCqvnMjzL7M6kr8o5ug+lEXy5cJzqKJPh+uk/HQWBEi6
+	 vpwwE5xQzI+2z+9H12YjLSq1Za1krutR0wxo8VaQUN0cZYl8PFXMHs6p8duSqQASsZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E642C606A32D;
-	Wed,  2 Dec 2026 03:15:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E642C606A32D
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC873606A337;
+	Wed,  2 Dec 2026 03:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC873606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBGjM07jQ9rTWw4AA--.7676S2;
-	Wed, 02 Dec 2026 11:15:07 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMCm6stCjQ9rj2w4AA--.7686S2;
+	Wed, 02 Dec 2026 11:15:14 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wBX_BU3jQ9rGpg4AA--.26695S2;
-	Wed, 02 Dec 2026 11:15:04 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wBX_BU3jQ9rGpg4AA--.26695S3;
+	Wed, 02 Dec 2026 11:15:12 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: core: protect card->devices against concurrent disconnect and free
-Date: Tue, 2 Dec 2026 10:12:00 +0800
-Message-ID: <20261202101200.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: emux: drain open hwdep users before freeing the emux structures
+Date: Tue, 2 Dec 2026 10:12:31 +0800
+Message-ID: <20261202101231.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,11 +50,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBGjM07jQ9rTWw4AA--.7676S2
+X-CM-TRANSID:IAEQrMCm6stCjQ9rj2w4AA--.7686S2
 Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gw47JFykZF15ZFyxtw1kXwb_yoWxGFWDpF
-	yDJa43KrWUWr13Cw4fZF42gr43Cws7A3WFgw48J34IkryfAryYyryDAFy5C34rGa93GF4U
-	XrW3Xr40k3y3Jw7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFWUJw1xXw1ruw1rJFWUurg_yoWrJw43pF
+	yDGrW3Zr4xXr12vw4YyF4DXFyvyF40kFW3KwnxAa4qvF9xArWrW3WUtr1qyF47KF4kWFWr
+	Wry0gwn5GFZ3Cr7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
@@ -70,197 +70,106 @@ X-Coremail-Antispam: 1UD129KBjvJXoW3Gw47JFykZF15ZFyxtw1kXwb_yoWxGFWDpF
 	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-Currently the snd_device nodes on card->devices are created, walked,
-unlinked and freed with no lock at all.  That is only safe while every
-mutation happens inside the single-threaded snd_card_free() sequence;
-it breaks once a loadable sub-driver (e.g. snd_emu10k1_synth) is
-removed independently (rmmod or unbind) while the card is concurrently
-being disconnected by a hot-unplug: snd_emux_free() unlinks and frees
-its own snd_device nodes while snd_device_disconnect_all() is iterating
-the same list, resulting in use-after-free of struct snd_device and
-struct snd_hwdep (dynamically confirmed on v7.4-rc5).
+Opening a hwdep device of the emux wavetable pins only the base-card
+module; the emux hwdep registers no open/release hooks, so an open fd
+keeps file->private_data pointing at the struct snd_hwdep and in-flight
+ioctls keep running against the emux structures while the sub-driver
+removal (rmmod snd_emu10k1_synth, or unbind which bypasses module
+refcounts) kfrees the hwdep, the soundfont list and the struct snd_emux
+itself -- snd_hwdep_ioctl() holds no open_mutex and
+snd_hwdep_dev_disconnect() neither checks hwdep->used nor revokes f_op
+(dynamically confirmed on v7.4-rc5, 113 UAF reports).
 
-Serialize the list with card->devices_mutex.  snd_device_free() and
-snd_device_disconnect_all()/snd_device_free_all() unlink nodes under
-the lock and run the dev_disconnect/dev_free callbacks with the lock
-dropped, since those callbacks may nest snd_device_free() for sibling
-nodes (sub-driver remove cascade).
+Register hwdep open/release hooks that account for the fd with
+snd_emux_inc_count()/snd_emux_dec_count() -- which also pins the
+sub-driver module like the sequencer and OSS-sequencer paths -- and
+make snd_emux_free() wait until all hwdep users are gone before
+tearing anything down, mirroring the drain snd_card_disconnect()
+performs for whole-card removal.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
 
- include/sound/core.h |  1 +
- sound/core/device.c  | 74 +++++++++++++++++++++++++++++++++++++++-------------
- sound/core/init.c    |  1 +
- 3 files changed, 58 insertions(+), 18 deletions(-)
+ include/sound/emux_synth.h    |  2 ++
+ sound/synth/emux/emux.c       |  3 +++
+ sound/synth/emux/emux_hwdep.c | 22 ++++++++++++++++++++++
+ 3 files changed, 27 insertions(+)
 
-diff --git a/include/sound/core.h b/include/sound/core.h
-index d658496..d7eb12b 100644
---- a/include/sound/core.h
-+++ b/include/sound/core.h
-@@ -117,6 +117,7 @@ struct snd_card {
- 	void (*private_free) (struct snd_card *card); /* callback for freeing of
- 								private data */
- 	struct list_head devices;	/* devices */
-+	struct mutex devices_mutex;	/* protects the devices list */
+diff --git a/include/sound/emux_synth.h b/include/sound/emux_synth.h
+index 2c0a976..46fe2bb 100644
+--- a/include/sound/emux_synth.h
++++ b/include/sound/emux_synth.h
+@@ -99,6 +99,8 @@ struct snd_emux {
+ 	int use_time;	/* allocation counter */
+ 	spinlock_t voice_lock;	/* Lock for voice access */
+ 	struct mutex register_mutex;
++	atomic_t hwdep_users;
++	wait_queue_head_t free_wait;
+ 	int client;		/* For the sequencer client */
+ 	int ports[SNDRV_EMUX_MAX_PORTS];	/* The ports for this device */
+ 	struct snd_emux_port *portptrs[SNDRV_EMUX_MAX_PORTS];
+diff --git a/sound/synth/emux/emux.c b/sound/synth/emux/emux.c
+index 2a42d04..4352c57 100644
+--- a/sound/synth/emux/emux.c
++++ b/sound/synth/emux/emux.c
+@@ -32,6 +32,8 @@ int snd_emux_new(struct snd_emux **remu)
  
- 	struct device *ctl_dev;		/* control device */
- 	unsigned int last_numid;	/* last used numeric ID */
-diff --git a/sound/core/device.c b/sound/core/device.c
-index 5f2aa47..8aca998 100644
---- a/sound/core/device.c
-+++ b/sound/core/device.c
-@@ -45,6 +45,7 @@ int snd_device_new(struct snd_card *card, enum snd_device_type type,
- 	dev->ops = ops;
+ 	spin_lock_init(&emu->voice_lock);
+ 	mutex_init(&emu->register_mutex);
++	atomic_set(&emu->hwdep_users, 0);
++	init_waitqueue_head(&emu->free_wait);
  
- 	/* insert the entry in an incrementally sorted list */
-+	guard(mutex)(&card->devices_mutex);
- 	list_for_each_prev(p, &card->devices) {
- 		struct snd_device *pdev = list_entry(p, struct snd_device, list);
- 		if ((unsigned int)pdev->type <= (unsigned int)type)
-@@ -66,11 +67,9 @@ static void __snd_device_disconnect(struct snd_device *dev)
- 	}
+ 	emu->client = -1;
+ #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
+@@ -131,6 +133,7 @@ int snd_emux_free(struct snd_emux *emu)
+ 		return -EINVAL;
+ 
+ 	timer_shutdown_sync(&emu->tlist);
++	wait_event(emu->free_wait, !atomic_read(&emu->hwdep_users));
+ 
+ 	snd_emux_proc_free(emu);
+ 	snd_emux_delete_virmidi(emu);
+diff --git a/sound/synth/emux/emux_hwdep.c b/sound/synth/emux/emux_hwdep.c
+index 14b990c..3240cbd 100644
+--- a/sound/synth/emux/emux_hwdep.c
++++ b/sound/synth/emux/emux_hwdep.c
+@@ -73,6 +73,26 @@ snd_emux_hwdep_misc_mode(struct snd_emux *emu, void __user *arg)
  }
  
-+/* the node must already be unlinked from card->devices */
- static void __snd_device_free(struct snd_device *dev)
- {
--	/* unlink */
--	list_del(&dev->list);
--
- 	__snd_device_disconnect(dev);
- 	if (dev->ops->dev_free) {
- 		if (dev->ops->dev_free(dev))
-@@ -109,6 +108,7 @@ void snd_device_disconnect(struct snd_card *card, void *device_data)
  
- 	if (snd_BUG_ON(!card || !device_data))
- 		return;
-+	guard(mutex)(&card->devices_mutex);
- 	dev = look_for_dev(card, device_data);
- 	if (dev)
- 		__snd_device_disconnect(dev);
-@@ -133,12 +133,23 @@ void snd_device_free(struct snd_card *card, void *device_data)
- 	
- 	if (snd_BUG_ON(!card || !device_data))
- 		return;
-+	mutex_lock(&card->devices_mutex);
- 	dev = look_for_dev(card, device_data);
--	if (dev)
--		__snd_device_free(dev);
--	else
-+	if (!dev) {
-+		mutex_unlock(&card->devices_mutex);
- 		dev_dbg(card->dev, "device free %p (from %pS), not found\n",
- 			device_data, __builtin_return_address(0));
-+		return;
-+	}
-+	list_del(&dev->list);
-+	mutex_unlock(&card->devices_mutex);
++static int snd_emux_hwdep_open(struct snd_hwdep *hw, struct file *file)
++{
++	struct snd_emux *emu = hw->private_data;
 +
-+	__snd_device_disconnect(dev);
-+	if (dev->ops->dev_free) {
-+		if (dev->ops->dev_free(dev))
-+			dev_err(dev->card->dev, "device free failure\n");
-+	}
-+	kfree(dev);
- }
- EXPORT_SYMBOL(snd_device_free);
- 
-@@ -174,6 +185,7 @@ int snd_device_register(struct snd_card *card, void *device_data)
- 
- 	if (snd_BUG_ON(!card || !device_data))
- 		return -ENXIO;
-+	guard(mutex)(&card->devices_mutex);
- 	dev = look_for_dev(card, device_data);
- 	if (dev)
- 		return __snd_device_register(dev);
-@@ -193,6 +205,7 @@ int snd_device_register_all(struct snd_card *card)
- 	
- 	if (snd_BUG_ON(!card))
- 		return -ENXIO;
-+	guard(mutex)(&card->devices_mutex);
- 	list_for_each_entry(dev, &card->devices, list) {
- 		err = __snd_device_register(dev);
- 		if (err < 0)
-@@ -211,8 +224,23 @@ void snd_device_disconnect_all(struct snd_card *card)
- 
- 	if (snd_BUG_ON(!card))
- 		return;
--	list_for_each_entry_reverse(dev, &card->devices, list)
++	if (!snd_emux_inc_count(emu))
++		return -EFAULT;
++	atomic_inc(&emu->hwdep_users);
++	return 0;
++}
 +
-+	for (;;) {
-+		struct snd_device *iter;
++static int snd_emux_hwdep_release(struct snd_hwdep *hw, struct file *file)
++{
++	struct snd_emux *emu = hw->private_data;
 +
-+		dev = NULL;
-+		mutex_lock(&card->devices_mutex);
-+		list_for_each_entry_reverse(iter, &card->devices, list) {
-+			if (iter->state == SNDRV_DEV_REGISTERED) {
-+				dev = iter;
-+				break;
-+			}
-+		}
-+		mutex_unlock(&card->devices_mutex);
-+		if (!dev)
-+			return;
- 		__snd_device_disconnect(dev);
-+	}
- }
- 
++	atomic_dec(&emu->hwdep_users);
++	wake_up(&emu->free_wait);
++	snd_emux_dec_count(emu);
++	return 0;
++}
++
  /*
-@@ -221,19 +249,29 @@ void snd_device_disconnect_all(struct snd_card *card)
+  * ioctl
   */
- void snd_device_free_all(struct snd_card *card)
- {
--	struct snd_device *dev, *next;
-+	struct snd_device *dev, *iter;
-+	int pass;
- 
- 	if (snd_BUG_ON(!card))
- 		return;
--	list_for_each_entry_safe_reverse(dev, next, &card->devices, list) {
--		/* exception: free ctl and lowlevel stuff later */
--		if (dev->type == SNDRV_DEV_CONTROL ||
--		    dev->type == SNDRV_DEV_LOWLEVEL)
--			continue;
--		__snd_device_free(dev);
--	}
- 
--	/* free all */
--	list_for_each_entry_safe_reverse(dev, next, &card->devices, list)
--		__snd_device_free(dev);
-+	for (pass = 0; pass < 2; pass++) {
-+		for (;;) {
-+			dev = NULL;
-+			mutex_lock(&card->devices_mutex);
-+			list_for_each_entry_reverse(iter, &card->devices, list) {
-+				if (pass == 0 && (iter->type == SNDRV_DEV_CONTROL ||
-+						  iter->type == SNDRV_DEV_LOWLEVEL))
-+					continue;
-+				dev = iter;
-+				break;
-+			}
-+			if (dev)
-+				list_del(&dev->list);
-+			mutex_unlock(&card->devices_mutex);
-+			if (!dev)
-+				break;
-+			__snd_device_free(dev);
-+		}
-+	}
- }
-diff --git a/sound/core/init.c b/sound/core/init.c
-index d518cb8..04862e5 100644
---- a/sound/core/init.c
-+++ b/sound/core/init.c
-@@ -309,6 +309,7 @@ static int snd_card_init(struct snd_card *card, struct device *parent,
- 	WARN_ON(IS_MODULE(CONFIG_SND) && !module);
- 	card->module = module;
- 	INIT_LIST_HEAD(&card->devices);
-+	mutex_init(&card->devices_mutex);
- 	init_rwsem(&card->controls_rwsem);
- 	rwlock_init(&card->controls_rwlock);
- 	INIT_LIST_HEAD(&card->controls);
+@@ -127,6 +147,8 @@ snd_emux_init_hwdep(struct snd_emux *emu)
+ 	/* The ioctl parameter types are compatible between 32- and
+ 	 * 64-bit architectures, so use the same function. */
+ 	hw->ops.ioctl_compat = snd_emux_hwdep_ioctl;
++	hw->ops.open = snd_emux_hwdep_open;
++	hw->ops.release = snd_emux_hwdep_release;
+ 	hw->exclusive = 1;
+ 	hw->private_data = emu;
+ 	err = snd_card_register(emu->card);
 -- 
 2.43.0
 
