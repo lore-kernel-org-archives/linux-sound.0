@@ -1,108 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229685;
-	b=rs8lr76gnJ1CVpxxdw8hs0NPyxKSf4wAfVQ42LucM5VVXPVCl1z2JUCEsGYQO66XAe0z
-	 eW7nApddIJLpq0FGdJqpjKFYWq6TbT+bJHb5Fqtm/IASnTTAm0T3iE1ZKexcCXnrUBL/Q
-	 LFylkq28hH5qs+mN78Ei3w9sCHqSQBDwUiXW7DdFxqlyYpo/9101C2Ne9W/nNy3uLSZDz
-	 zK5M6sw7h+rT4ZYh2lIUAkMcPNVU0Gn1gOIarfeO9KlqMIs69CADE3I5NJ6Jo/r9PIyBb
-	 EqmmFEtotKZPb+cCRwyw4saueOPfVM4+7yneRbVTVbFs5N6VZ/wCRDwFj4x7d5MBwdA==
+	t=1796229750;
+	b=Jo1NWWpx3+dFgI6wh2ZgUTBMy4dK6QiyfFVVEIgPnSLww9qXBanUIGHRfqRV8QROxb4t
+	 f0bHbDmX2XjUh1Q3sPIvxLbRCUVD7pKozV6d9PjvwxzqPpHif4wtHopk0PrIB1EZfMb9f
+	 VnXa6s6WHzS4jKdWlGSHYpfHxmm+7ETXyUTvrpVasYVM7YzTHj87CY9xXlbyRl5Nh0hLo
+	 +LZ45Wit9q8u3yOwArXdabI6my970VGnDDzfeGy+LhM6jiXlDrLfo5qjW65v+kPrlkks4
+	 elPaQ7kGgHaw0Fh3qQNGdfDqfBDVy8F+tYWbc7SOIJ2OlggAoH39661QJ82yzAt8EaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229750;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=XxOvf7y9flLdULPOAuOQNc8J509y7t6z4S6snaB7xGzQ8CpfBxBQXxZwwfU/r/b845Fk
-	 Iy2RoJqaSUTqs8JximiGcS3aTks/6IBBz2ryP996CVin2jwtKlxXBA48llvsfRREffzFW
-	 68mRrY388mD69ZrEhb+eGBV3WXiOzlAyZHXsT0LRul7qT7Ev3A9wR8sORtgGzBwXsNy4f
-	 kCecQ+aYZEKIFDwdGpW1D+8EENAx6Z0zEZoxT6+8vqT/8H6uRzs2014Rbgchzep2R2jLD
-	 qKgE19ITS+NgHpSFvq1h5zTZtCLTWb4jsIIeCvGEUtT2f5GVn9CF3DYK1iYlNVs1l2A==
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=p5CnlUsjQccbdPtPFCb6iJyEGniXxUYawBhgUutI01rSPCgCRkK5q91qU93ZQucU5owm
+	 RqR9PoO4Cq/iCaoDLi+JPyBIFQI7C9hKt/cjbExImPTzoN+kn8IRQEssvlI79GKXqlh0E
+	 OV1EbYmw/O35KCaD0sYKAWvEJtdfcyrzEA7fWO9Ko6fM6ETzjBt/JtXiFbE43oFU06Eso
+	 GSp76QAmQJG/3LGGEYagbMg8pgzdb5IEBlm4vBaFO8ZYdzczY9k33IdqpFgNtlK5W6QCM
+	 //tbosm6q1ngJsJA0qHN79mwoO0WUs/WzcwAokZIGbCE14WuJPfMLsNB7rEJvsiJsww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0EF606A689;
-	Wed,  2 Dec 2026 16:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0EF606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C626606A322;
+	Wed,  2 Dec 2026 16:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C626606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 19EE63376C;
-	Wed,  2 Dec 2026 16:41:23 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6D6EC2045C;
+	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229683; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=2Z5SXAS+2aSO2e1Qq1kGQV8xVdi2lU8YEex5seV4AkJoDJSv76yzaMSOKPzJwihzxVGSpH
-	wZfvC0Q5P3R6WXfyt6KmqU99mqePLxBFkQM+PDWdX3DBjfFnIxS8TX7SZFXpYRMpjZVucq
-	vwkut+z7fQXWzhbfsCSFwrW8S09OveU=
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229683;
+	s=susede2_ed25519; t=1796229746;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=REhqYGXnzBa2swlWG1miVazrnthjVZ1unU2ZTJvQE+/qJPL9BfdeIc6l7W5ZQsjYZKgWmD
-	m6fBAdiDYOsbl/DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=1BnnpanJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229683; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=2Z5SXAS+2aSO2e1Qq1kGQV8xVdi2lU8YEex5seV4AkJoDJSv76yzaMSOKPzJwihzxVGSpH
-	wZfvC0Q5P3R6WXfyt6KmqU99mqePLxBFkQM+PDWdX3DBjfFnIxS8TX7SZFXpYRMpjZVucq
-	vwkut+z7fQXWzhbfsCSFwrW8S09OveU=
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229683;
+	s=susede2_ed25519; t=1796229746;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=REhqYGXnzBa2swlWG1miVazrnthjVZ1unU2ZTJvQE+/qJPL9BfdeIc6l7W5ZQsjYZKgWmD
-	m6fBAdiDYOsbl/DQ==
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B7E7F13505;
-	Wed,  2 Dec 2026 16:41:22 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
+	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OszRIjJKEGuhawAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:41:22 +0000
-Date: Wed, 02 Dec 2026 17:41:22 +0100
-Message-ID: <874icvws7h.wl-tiwai@suse.de>
+	id teo+KHBKEGuLbAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
+Date: Wed, 02 Dec 2026 17:42:24 +0100
+Message-ID: <8733sfws5r.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Stefan Binding <sbinding@opensource.cirrus.com>
-Cc: Mark Brown <broonie@kernel.org>,
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: Re: [PATCH v2 0/7] Fixes and improvements in CS35L41 HDA driver for System Suspend/Resume
-In-Reply-To: <20261125115124.9130-1-sbinding@opensource.cirrus.com>
-References: <20261125115124.9130-1-sbinding@opensource.cirrus.com>
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
+In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -114,68 +170,86 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
+X-Spamd-Result: default: False [-11.01 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
+	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MX_GOOD(-0.01)[];
+	TAGGED_RCPT(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	RCVD_TLS_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
+	TO_DN_SOME(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	TO_DN_SOME(0.00)[]
-X-Spam-Score: -12.30
-X-Spam-Level: 
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCPT_COUNT_GT_50(0.00)[60];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
 X-Spam-Flag: NO
+X-Spam-Score: -11.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 6D6EC2045C
 
-On Wed, 25 Nov 2026 12:50:42 +0100,
-Stefan Binding wrote:
+On Tue, 24 Nov 2026 10:43:40 +0100,
+Leon Romanovsky wrote:
 > 
-> A number of issues in system suspend and system resume have been reported
-> on the CS35L41 HDA driver. These patches fix some of the issues, as well
-> as improve the suspend/resume code in the driver.
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> The main issues resolved are:
-> - CS35L41 boot issues after system resume (on SPI systems using S4 hibernation)
-> - a deadlock during system suspend due to a race condition with the filesystem
+> If the first control-interface probe fails after claiming streaming or
+> MIDI interfaces, freeing the card leaves those claims behind. Module
+> unload can then race with registration of the claimed interfaces and
+> leave dangling driver pointers.
 > 
-> Also included is a patch to prevent issues with IRQs during suspend/resume.
+> Release auxiliary claims when discarding a newly created card. Preserve
+> them when a failed secondary probe leaves an existing card in use.
 > 
-> In addition, there are 3 patches which prepare the driver for these
-> improvements and fixes:
-> - ALSA: hda: cs35l41: Remove redundant lock_system_sleep() calls
-> - ALSA: hda: cs35l41: Unset irq if not used or configured
-> - ALSA: hda/cs35l41: Remove support for alternative firmware types
-> 
-> Changes since v1:
-> - Patch 2: Added Fixes tag requested by Sashiko
-> - Patch 4: Moved disable_irq call before suspend, and moved reset GPIO
->   toggle into resume_early, as requested by Sashiko
-> - Patch 7: ensure DSP is shutdown on bind failure, as requested by Sashiko
-> 
-> Stefan Binding (7):
->   ALSA: hda: cs35l41: Remove redundant lock_system_sleep() calls
->   ASoC: cs35l41: Prevent software reset when using SPI
->   ALSA: hda: cs35l41: Unset irq if not used or configured
->   ALSA: hda/cs35l41: Split System Suspend/Resume callbacks
->   ALSA: hda/cs35l41: Remove support for alternative firmware types
->   ALSA: hda/cs35l41: Store filenames of successfully loaded firmware and
->     tunings
->   ALSA: hda/cs35l41: rework how firmware requests are queued and flushed
->     to prevent races
+> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-Shall I apply this series for now?  There was a review from Sashiko,
-and we can fix it later, too (if any).
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
 
 
 thanks,
 
 Takashi
+
+
+> ---
+>  sound/usb/card.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/sound/usb/card.c b/sound/usb/card.c
+> index 59979b793fe91..56ebdd61f72e7 100644
+> --- a/sound/usb/card.c
+> +++ b/sound/usb/card.c
+> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
+>  		atomic_dec(&chip->active);
+>  		if (!chip->num_interfaces) {
+>  			usb_audio_disconnect_components(chip);
+> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
+> +				struct usb_interface *iface = dev->actconfig->interface[i];
+> +
+> +				if (iface->dev.driver == &usb_audio_driver.driver &&
+> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
+> +					usb_driver_release_interface(&usb_audio_driver, iface);
+> +			}
+>  			snd_card_free(chip->card);
+>  		}
+>  	}
+> 
+> -- 
+> 2.56.1
+> 
