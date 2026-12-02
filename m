@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.56.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209189;
-	b=PvZCxhwSPoItLObs3HIEO7voqmVDAvqBxpYsqJif5Ean+IEuDynfvq+RWKXYsQYan7YK
-	 np7HvgFiSrR6AwYdgRpCFdP2yE6K2VxmUHlvtcQyb0eE1/Y3B5uKb9j0WQ8wC3LPhoJ3F
-	 IBpSrfQl67RIFXxDOHZbj0SjEMrKkbuseNURkaPkvJZnxTst2QEhWDGeRTyDoxmfnaMUp
-	 97EVvC78ugtxU2Z7SJsirCIvZojFkYgFtMIgV71AaH3QhkaJ87c8idx1SSBK5krx/I2d0
-	 S7wDIMIiFf5k6HqjQXleMhjlYr37ARgrw6XfY+sFIr34K5UqupvKnrCScFUZakAU8uQ==
+	t=1796209583;
+	b=afIjsXT/1GLSpmsWWwXUhNIVoy982PsiX+JE07qeQw5kY8hwyeQdVOK5+pnY/cK/WaV6
+	 GmNWWSAo9Eirvtl9riSQnFsmz66eZveYKZSA5jmADINWT/KASBAPRl7H5WsZFsGsNC1tK
+	 xC42n5Xy/YoOAUTvu2Sd4U4tjxZXeRPj6dwkR2pHv0JqNvJ807FO5w++qY5SZuBtPLYgb
+	 Mm1R8tA2T1pfaD1aFctmwL/VsVyZhFUCN04qbrFYf7Pf5Kvork3Yp1kUebYl/ft2iA7hz
+	 /qdNLOCXc2B+JLiSB3UybswSie8si0uFX2D5DCSkylYqRjmxiizWN8vKrULLm09R1lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=J/s/g3qYhGrCAtzFRMgpxccR34BgSa46ND0xdpq1uik=;
-	b=NwFDQOznBKdc1d+kQLmCkBpJFvw8KgxCFHcknI6S9bSRZVE5ycz0T3w6r/l4HmvuWs0i
-	 jeHJycILFjlxDeHCwJGG9PZA0oyPJl+dawV26LsrlWFbvhYGFCYbduuUrs1Sf+7e6Lqu1
-	 irxzj5T/5G0K8ZUreH5XL82WsIZ4EEUHkusGGGfXCwMB/edC/OJVAaYwsREeaGqUMzQ3N
-	 7alD9U7xGdB29OF4G5qknFsA/iJJl3Z3OcQcJs2zqU9X6ao3aJh2qglZRO9bKNjyyPsZw
-	 VtddKKiZmWoaYM1xZGmF47owpg5aduwgQVbfFnP7Z4lk4pTlKsIh//ruY54fUS2LTRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209583;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=w1KrLuUYfuAdJu03uJVlsv4u9MHL+pA4CP5hFIjZsuE=;
+	b=f/Vx0Odk4Us0cQcrYWpFP1TIvQq0ulpIRwYfx+wVwvtZBvgrqAsEvRv9Q1/u4J/tfats
+	 cO/fJvNX3Nm8UIFpM9bsTg3IjUOAHcjncN9/4ot+83YIgs/+6c2thH/ELm2H92+OZDy36
+	 vJ4yfFnMQrwYR0am3mKGr4DMEsrpkRt1Cy33CU7jJrS3qD1e2JLenX2Y2vpb/O7xkGw00
+	 bg9ojBYH3dYl+xCaAG+hLeMCSHbUp+upuZiv5vv5TvymyZJ2rjHHjMC8M+I8GUpo7vQyF
+	 1U43u/wElvQcibPnsA48i9dFyPANc9U7Wdh5192VTTkaq3iwx2IhAW4ayasUjnZ8KXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7zFWb30;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideco.ru;
+	spf=pass smtp.mailfrom=ideco.ru;
+	dkim=pass header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=X16aACD6;
+	arc=none smtp.remote-ip=51.250.56.165
+Received: from smtp.ideco.ru (smtp.ideco.ru [51.250.56.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4B4606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 10:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1835606A31A;
+	Wed,  2 Dec 2026 11:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1835606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ideco.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideco.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7zFWb30
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3241F00893;
-	Wed,  2 Dec 2026 10:59:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209189;
-	bh=J/s/g3qYhGrCAtzFRMgpxccR34BgSa46ND0xdpq1uik=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M7zFWb30la7q+Q6NICYs/UdmS/yHKYX5mLJmGTEaBcPo//9/Us203QvA3LIAj1Ev1
-	 /bt/XL72G1zvHGiXSexHbejIcra0n50haaecqHVn84ytJ91JrCP7Vodn7/Q9MRVyld
-	 6Lx/YDqAACd+r0KySdGuw+Ab3/9TertUCPo+KlhfgJjMvj1gra6TSoqGIZKR8WCmur
-	 gGUgrz313AkDX9qp9qQA2OGB0jL7FQ1PmcVKq0NAtPXwOz6UBAzgc3K0oBAY4O6A1H
-	 JZq9UvAKYfXwAAYTDvFs8wR1dha/M6mNB91Yh7FGMXXX6Rxex2x4JSVNLm2vFv36tq
-	 9f/zyJ0i57jYQ==
-Message-ID: <sashiko-outbox-245543@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ALSA: hda: cix-ipbloq: Fix runtime PM handling on
- probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202103518.4945-1-sreekuttan2156239@gmail.com>
-References: <20261202094026.4432-1-sreekuttan2156239@gmail.com>
- <20261202103518.4945-1-sreekuttan2156239@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 10:59:48 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=X16aACD6
+Received: from [169.254.254.254] (localhost [127.0.0.1])
+	by smtp.ideco.ru (Postfix) with ESMTP id 9D54A2023775;
+	Wed, 02 Dec 2026 16:06:18 +0500 (+05)
+Received: from laptop-ak.in.ideco.ru (unknown [46.36.23.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.ideco.ru (Postfix) with ESMTPSA id 63FFC2021682;
+	Wed, 02 Dec 2026 16:01:35 +0500 (+05)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.ideco.ru 63FFC2021682
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ideco.ru; s=ics;
+	t=1796209296; bh=w1KrLuUYfuAdJu03uJVlsv4u9MHL+pA4CP5hFIjZsuE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X16aACD6EADTVG8maGynV7PfhMXnfwz22ac28fBvHBNpU5EUxyQsPYzjW8cF6MmTC
+	 z1y4eJGlEos05ne0uGd8zGNc9ZcD1MwerBzQB4GP5XGLnQ/FzbWC120nItrrevlxvg
+	 oAFjJFpxRQmtJRYKWgiDZbdEX5vK2hKMhx5kQPTvfLESPr7Guzqu1028x2lMfAKAg0
+	 /+XYvOFIo+HnWoK5Q50JRjYa8n+BKzHvWz6M9HYcCv8/NVdCEjGy78PcBDQvn1DHZ6
+	 8mFOM5C8WvbjT0OxW7LZzHm5ZtN5GjSX0/sxy+aEGT2uoOOLF+N8eo/o1jawsMFm/1
+	 3pfwhGQk160iQ==
+From: Andrey Karelin <a.karelin@ideco.ru>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: Re: [PATCH RESEND 0/2] ASoC: codecs: propagate sdw_write() errors from bus_config callbacks
+Date: Wed,  2 Dec 2026 16:00:40 +0500
+Message-ID: <20261202110047.145814-1-a.karelin@ideco.ru>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261118114521.203207-1-a.karelin@ideco.ru>
+References: <20261118114521.203207-1-a.karelin@ideco.ru>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,107 +78,23 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: hda: cix-ipbloq: premature snd_device_free() in
-  cix_ipbloq_hda_probe()
-- [Medium] ALSA: hda: cix-ipbloq: clock and runtime PM imbalance in
-  cix_ipbloq_hda_probe()
---
+Hi Srinivas,
 
-commit e24cdb391cdea38e58578070cee3d1e3249dcceb
-Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Gentle ping on this series. It was first posted on 16 Oct and resent
+unchanged on 18 Nov; there have been no comments so far.
 
-ALSA: hda: cix-ipbloq: Fix runtime PM handling on probe failure
+The change is small: wsa881x_bus_config() and wcd_bus_config() return
+the result of sdw_write() instead of always returning 0, as the other
+SoundWire codec drivers already do. Both patches still apply to
+broonie/sound for-7.5, including on top of "ASoC: codecs: wcd-common:
+bound interrupt status retries".
 
-This commit updates the error paths in cix_ipbloq_hda_probe() to disable
-runtime PM, release the runtime PM reference, and disable controller
-clocks after freeing the ALSA device and card.
+Could you take a look and let me know if you have any concerns, or ack
+the series if it looks fine to you?
 
-> diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/c=
-ix-ipbloq.c
-> index c07098fc13403..2b7979f42a9c9 100644
-> --- a/sound/hda/controllers/cix-ipbloq.c
-> +++ b/sound/hda/controllers/cix-ipbloq.c
-> @@ -237,6 +237,7 @@ static int cix_ipbloq_hda_probe(struct platform_devic=
-e *pdev)
->  	struct cix_ipbloq_hda *hda;
->  	struct snd_card *card;
->  	struct azx *chip;
-> +	bool pm_ref =3D false;
->  	int err;
-> =20
->  	hda =3D devm_kzalloc_obj(&pdev->dev, *hda);
-> @@ -284,21 +285,37 @@ static int cix_ipbloq_hda_probe(struct platform_dev=
-ice *pdev)
->  	err =3D pm_runtime_resume_and_get(hda->dev);
->  	if (err < 0) {
->  		dev_err(hda->dev, "runtime resume and get failed, err =3D %d\n", err);
-> -		goto out_free_device;
-> +		goto out_pm_disable;
->  	}
-> =20
-> +	pm_ref =3D true;
-> +
->  	err =3D cix_ipbloq_hda_init(hda, chip, pdev);
->  	if (err < 0)
-> -		goto out_free_device;
-> +		goto out_pm_cleanup;
-> =20
->  	err =3D cix_ipbloq_hda_probe_codec(hda);
->  	if (err < 0)
-> -		goto out_free_device;
-> +		goto out_pm_cleanup;
-> =20
->  	pm_runtime_put(hda->dev);
-> =20
->  	return 0;
-> =20
-> +out_pm_cleanup:
-> +	pm_runtime_disable(hda->dev);
-> +	snd_device_free(card, chip);
-> +	snd_card_free(card);
+Thanks,
+Andrey
 
-[Severity: Medium]
-Does calling snd_device_free(card, chip) before snd_card_free(card) tear
-down the low-level controller before its codec devices?
-
-If cix_ipbloq_hda_probe_codec() fails in azx_codec_configure() or
-snd_hda_card_register() after azx_probe_codecs() has created codec
-devices, snd_device_free(card, chip) runs cix_ipbloq_hda_dev_free() first.
-That frees the CORB/RIRB DMA buffer (bus->rb.area) and calls
-snd_hdac_bus_exit() while codecs are still on bus->codec_list, triggering
-WARN_ON(!list_empty(&bus->codec_list)) and causing a use-after-free on
-bus->corb.buf if a bound codec driver sends HDA verbs when snd_card_free()
-unregisters the codecs afterward.
-
-snd_card_free(card) already frees all devices on the card in order (codec
-and PCM devices first, SNDRV_DEV_LOWLEVEL last), so snd_device_free(card,
-chip) can be dropped before snd_card_free(card).
-
-> +	if (pm_ref) {
-> +		pm_runtime_put_noidle(hda->dev);
-> +		clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
-> +	}
-
-[Severity: Medium]
-Can clk_bulk_disable_unprepare() underflow the clock enable and prepare
-counts when CONFIG_PM is disabled?
-
-SND_HDA_CIX_IPBLOQ does not depend on CONFIG_PM, and the clocks are only
-prepared and enabled in cix_ipbloq_hda_runtime_resume().  Under
-!CONFIG_PM, pm_runtime_resume_and_get() returns 0 without running the
-callback, so calling clk_bulk_disable_unprepare() here triggers WARN() in
-clk_core_disable() and clk_core_unprepare().
-
-When CONFIG_PM is enabled, disabling runtime PM before dropping the
-reference and manually disabling the clocks also bypasses runtime suspend
-and any attached PM domain callback, and pm_ref is always true at
-out_pm_cleanup.  Calling pm_runtime_put_sync() and pm_runtime_disable()
-after snd_card_free(card) would let runtime PM suspend the device cleanly
-after ALSA teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202103518.4945=
--1-sreekuttan2156239@gmail.com?part=3D1
