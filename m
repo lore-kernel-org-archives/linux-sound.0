@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.132.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.128.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185395;
-	b=QORmDiuWWEfy5/kgZ/0k7BzWYkSsjT08rAQML/r1uPy9Eh71XqQmlLGhBXUZ4q8W+fJt
-	 8v/TijAeZZcnDDPfwXef49H5Q7i3MvNM7HtF3T3SOGzqariXgI26s/ysqkFVchJRQnrSN
-	 sktpC9BO8GN4QZ75+/Ya9cZJBplyz/OG7RUR4hFy8cMVRaBFvq/poAWClG5G96hDLNmlo
-	 9pqdynHnXNQDrV4Sk79h6Xt3ZpdZi6J9a4/4er43Q8TDV7x2t5RXU2u8JGhuwuTAiAdwT
-	 N1o7doY9PsIt5CmG+Vogoa8flYyvNp9xFICOY+DxGjrOxOd5cXygi0vtGG6A/Qv4lBA==
+	t=1796185416;
+	b=3m+nDtZEZE5ts8VzHUDPzWImxlBoeo9N42gMMJehS8T8bfNTcOaETSyt4GNN0gKjCA2B
+	 iU/7MRvsnyHUeICZ490ANgpB+J12QTo/lGj2xcrTI3cHLl58i1WuuyZ5I634weQ4RRh6p
+	 DLDPgWvD2KC0n1RPHVuo0JqzksuN49dghAzcKTCTXFddY+Ah/0fll3OTysR4+5hylZsiO
+	 epxFSF1bAqrPA3eeJ9qldriOvl1888tOorXWTsYzz9868Q6ti+BZjaB9EGVUMdlFMPfQG
+	 d9OvKRmz+qmpMFVBmVNoD6EEJ0xEhNgOftzbGf8clPJKJAJPstngHQ2Ih14/qZKOTKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185416;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OPnc3urw89dKRfCP/zniBMl68mpDYLjSemVXOeGAmKo=;
-	b=hqjg39xZw/ghpMKQolau4zBDDiPTOqdzSnn6WhupXz3QF6P4/8BDb66gWWZmcGCM3Kno
-	 nTgsr1uEhDYF+3lN56xYjjWD4+dBTsErBi1sD4U95uu43pSv1CSMycdKvunfJvQcl6FDq
-	 kHxuX92TL7t3mFxBfYOW33sCSxPvS7uN49tVaehzsm/6qKR5CHXx+BgSZQNDGvAsGjgnc
-	 gVcpskhwtQuPCzqJU4GzyjAK7cRTXrDffeNmymTF43kmnRf9/v9rvt63Rpukyf+xAn+df
-	 VKQ2G7OQwWlgL9ZHa4EqQU4nAZPK/Ni1ITfeozyjdrHzP1PyyDsLCxpY1m5iVsIhXRQ==
+	bh=lqCjEZQhyI7+AJ/9cjizSnJ7ld8sjizK6oZDutl5kow=;
+	b=0jfkSZHuynOoYYFChYMAWSxfO5638zXHRdIxWNEmA3hAyCbS3Qq6pJNCjMXO13MSQFIa
+	 dmfB1fX0LPcIVBR3Tijm3eGnMkLj455hsCQ5DDq9zQsLc11v24B5f8sUAg+HK5PYPQBcQ
+	 uoUYaLM/dt1h7tFsMnqCP8VwxfXASuQ3eCENZTp1mtAK/e8TB9sEGY+BEYMnH0n7pDISV
+	 5o7yc4og0pbrg7qqinpMfj5IM9JL0xSY5N5SqVDCN0vsmPGiKn53h89Ht5qtMeMZ7gKhN
+	 e9RVlEcL+hF/kX75pSxszsdj76Xee1olQtKnbyEFWjZlKr1oZVjzvVHjELJPmuSXp3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gMSP9UaA;
-	arc=none smtp.remote-ip=74.6.132.125
-Received: from sonic314-15.consmr.mail.bf2.yahoo.com (sonic314-15.consmr.mail.bf2.yahoo.com [74.6.132.125])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OYmCWNbq;
+	arc=none smtp.remote-ip=74.6.128.84
+Received: from sonic312-22.consmr.mail.bf2.yahoo.com (sonic312-22.consmr.mail.bf2.yahoo.com [74.6.128.84])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98090606A329
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 04:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98090606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E98606A339
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 04:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E98606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gMSP9UaA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796185393; bh=OPnc3urw89dKRfCP/zniBMl68mpDYLjSemVXOeGAmKo=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=gMSP9UaAecM4CcKQOioYstQll0T04pma+9Cq9qkOOvdr9PalfDczkQM4mf84rj1RJc5U82C0d1wMW62mI4oeFndhXOGsGKWeCk1rn+cX1ihbUCrL6KqtFUZo/gRD5nVxL/dN+YAen8gEmhLYa7fx+pEVHRx+7cGa7splhSSTFReSj/UwAfDNVLxEWO0euoZUuIYwcr7cYB90ztsJjsfpmT9ktYt4YD6x3hz3K+4dgyUFzHsJyJLK7HZDOlt0ciXqlTYkeU6awJCop1ntKkgVOdM2IHS0ZbFVUxJy0o7yTg3AUDpUrCfTDHjO9+Ols7Wvt2gUpyOgf7Nv3QYxd1N+5Q==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796185393; bh=V7MOA1mIr0U6JGfQ5Tx3p47dMG3Q0wgPKVA3gIiGwRc=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=PV3RG/g3sB1mWqk7AVtTcHuMsGKIN4o14JwimZIeI8lwTRd6vKfOzctzsZijCoqWNM+qLWUZcd6POosytMn9W8l886zJsES/WptXhYC2iuVIUnmzK+fV8EyDD6A4C+PkSLYlzAUSsy6EicmJ+6qg+aReDWXAmiTILoN638wvu7KAUO6mnUab6BJDwUk/tITi/a5qCV+JeYz2WGC7r+M8uVGjIRPwGoe7MyslQ5cuTuvV9txDQRh91rPEFSb19dcj9O8E1hclKtSaKkF7QBUPY3e+8kL8NyA5tEM3RdqT/G+zmmbWW5xXy6y6vkI4ICgDvDytV7aJNkzoJzNIHC/rJw==
-X-YMail-OSG: datl4.UVM1nnAdrPsI5KzvTD35Cf_BVGmYNllZM3gg3OUKRN8c2l0.ASShBkHFG
- f98JwhHOTH5eqnl9gAurte2nAwtHej0d.SU7xwDqvvisuc6ik7Xy.xt79r5wLnZryhu6gGBLb4ZO
- p44_xOuJ8.VC9Bvwybj2K_oQZ_0ZWXWJ2aSslJJ9JpftOZKSXkp3BMnREMOrS8almGfPwwgNrvpV
- 93eoPkqIZWqStrwtIPq8c2wpKMSjBR7F78LAvFwxBBUr3K14XR2qCDVViQxljkt5A0Zg0S806xz3
- nnc6U0aDnUyw9Oh75bxMYhjXuywjRyCH2xpALze1CU8Yb1ebk0rqNJ3jFmyT5T9fpAFjCt2ZQ0DI
- Ush9Vwu3UKluk0hUehxTkV6E6uOmCDsCtMm_2D8WKDXBq0.HreY3g5m1KBrYc7QY92aXui.ev3UI
- 7cn.5yJWUP_Y2w83rKzu5ng3u1uGs_j9CS0T8pF6qwLpMHdzZlddUogL82rV3xcnzz6g5HAuDGSc
- _RDOWNQazpauvhP9GIy0gVLzOiSRaHLES38LKrW9aMQxVX37mfgs1K7priCAd2gH3SuKcOcP7zcv
- wAHUNXyHGgmKCsEhGtagG4u4VwIv3CPgMDW4RzO3ZTrtfAQFuwQJODDlkR1mXdd1voZn76HcNNhK
- Pdva99XUFnMoNgo_vavO3v6KxDFalX_tWXoTom_qyELnVRnsfikBKZEt09A2_R63e1GdFkq0I_yd
- 4M_cc.5sP2Bl9qL.z7qsrKnUT2e_aw4LExxR.JsJFqSSD9LkKfTq6awLiMweVRFzj96.qdEhVAiI
- 52aR5ZnY_.GAS9UR02et57p8qHJL_jIeds4K80vhidZV0FENfm72ycXveeX2TDg5m4JhykagkZAz
- nzRPwIg4.hRkPauFqGuKxAG9hXAJltVejtnLu67WcseKqoPr97TLwnla57fRdJgKpa6dYq3RWDnD
- cmU9Zv6gmupMuSmwSTP8ygblKo3bXR8KUXPFuJTLSOdTGmsBXss36mt2WUt3URERqr.hZ7xCOW8o
- vNedNZSPtv7teG4p_lbbjsdBfghX_guKlpYHCVG9xnQhHkupLGjCyPdJk53REgrURRCf1FkgpcY2
- 3AzK0WOSh_oQT1Ann_8_7kNYKfeFjTtfvOtbfa2dDq9OSuvb7.S18ApxwhzgxALKVBzmHdX_xAcc
- WVPaf119aSwMKt9SnSzO8yhQ9dp7lsTOW5UXrkZdoCGeOgJg9mbcV71lXx0CE9BBcaJqeqyGhXKh
- aYICqTNqVFYKPOkxA8YNQwB4GUBpVapH28SFvG75_fZIPbOaYw10bta6oQj7msQKT_rByREd_pHV
- fGJ1ME2uFuWQnFacjDvCLuegDvqGASNJQRS2ZUjFLOGaDnjAoL_qlV2.oBcp_aoE.tdWZvT9V8DH
- aJlEU.Om5AHihGQrbGPrWfu4uQAicv7XZXdKQMJuqTWkXZm8Pe7Et6t4y9mfZyiEYhDXeKKwja78
- o6Kakdcute8M78aR7y923nwo5RJTHed1G45JCAnU.FcIo1XM9KdTi6GYNkekn.ZvDwhUDMQES7Zg
- 7aZ7Htr4LKDSafc5xaeUWuB4W0CDuGTtMYkNFah2hmAk4NNE8u3Az_ndstjbrlF1vZTUu3iVocjS
- nsN2OnXIh9TOHzKuq5joglK0v1feQw5l7AuxCXt.sf9sevUu7jPwVdWC5In3KGrs2ZoxlUw2XX7k
- FaZgzADV6rrkAjDLl8_ZEz8fId3.BsKBWKDWs0mGWn5E4dA0RmB1B5IltiRpqwCNxHF2YDm0JVLE
- 9E2xbBhzjmrcDdZj7lfssuYeO22DhJ..trCjZYxAf_ZU1OrYfsR7mP8Pw0FxnGKkaISEE74nKFOf
- sUupRGdO_uxWcggrL.rLIo85EjVPbK4Z1KHn.MQ5TFvs_jjsF5FEwdMvz6QF0BmhVl5HU13m5uLx
- 1.nCEWsrlTQybhRX3TJwx6VT9748tWegEirW6J4a3XNRkkKDt7jzYv.lY0sRUdT7IEHOgARAbOrt
- v2LRiZySrO7mdaY_H4dk7c8AkTXVXwS.OOaha0bwwtZuI99S_UpiAaH7ONA43KDZLMcmh86WtuzD
- QHt.UDTEW3tJh8AOBKItYuFuKS9VHkb3g7GbNg4UOsCvuevYpqKVLiZ2RA2vHgBlXCjB61AEWV8C
- md2yI9DZ6r8G7V00Pzh_TGDsfQ.1XqYUeeMPIG_3ZnQB.UmjV4LPwPS8Ru8Y3hoyOu_13hWih7kk
- JMAuTu35Jf9swX_oxMnFTmDyWC2NZKP5hFZSwOEF_C9qGHf3MKMOZu3SuQkSoSa6CKiOfxwwDLSj
- UMVtTrNR0jnA-
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OYmCWNbq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796185414; bh=lqCjEZQhyI7+AJ/9cjizSnJ7ld8sjizK6oZDutl5kow=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=OYmCWNbqnz761YSPYzthZDYn9lykMV84fGsfO6GpKBO0F/MUERfHaGn0Tb7BcC+TuLDF3//7FU0AnnyFd8LWLo1r5CCWfocDEppYBmRmZCE83Rg4aLexz5Bf3GFosGXvgIMyLtp4CTRWE0veVso0exHbLcZEGkLW0Pb/PYvJ7y4ARY+gL6mJp0qONithh2KidIfwGd8tBQ4j67pHDWPz+XQPX/0n0p/9CVyPZDQmiy2WxN6NbVPhxNQsj05IrV6kyYY1mlin5Gp+q7m0z7jNBjtYyRHC4Oxry7B6s9sBvIHEFDl8sU2Rshagu++BMJTKJcWbBfwODn69W3uhGMrZsw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796185414; bh=rHly5luA/bUTSKnWFN3NerEPdxsC3ZktUYViI6xccrI=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=mSPzqEC9fpwhnTBDtX26HkwbP5hwcOeeWO2MS4ykupCHQnmZTdV/l3yuHB9M5azGqH211jLhXdWQhTqoWNLIMhN/cllD3yDK/jXY5Xi3Ggt0Co8wYCuoYgLpUJujqCSZo8JjAxgZ38CT98RNZtt/Ev95SDUoQcGQwjfb4rx+8Ssi2KWf7zK5oKB0q3PYX4MVj1HWXhP0HBdeYHfmRJlTOWrqUarlay7WmAh7H6InGFOpIOFyIMy1LdSYSwS89Q/gP0bVnr8LC84jpNtVkxkLiWyvMzTQnVHhzukl4Y2YnSzWNqyeO/RnHNOxHOnhvNpH0IUZTXlo+cwhdttuYQZc7A==
+X-YMail-OSG: 7_fktJ4VM1nZkj6wxh7slWdla1E1g9q80ZZbHNFzytHRydgv0Co1CdFGxTiiDIM
+ IUW_Sruv0qbnTuDk5lajxDpgauq15vxXbUzNm2PlrJy5.uxNF7fXMwJWM7advUOXPkGhMos_nxT2
+ MUFRSnuEQwgs1k8imEqDSETFPreKAEi9JkHRWC3M3I04Dbu5riCBdR2qUIMe3CgKcpD4Rz2dZTUd
+ fUOg5wrQXHLwRAX_r8_SNHbMtbfg_4nk0rM_wVeG6icTHVW0evofc0BGZ6.2hRx15bGzuKGpenj0
+ 6D2uY1ChfgqdWav0cILtzkQjRj_VL5XZcP5qT0oCriIZFTcuXqqWmk0TZ9.FQepH5libDOOX3MFB
+ U1_CEkXCW4lG7CKQGvT8vouzi5yOMiUsVfHCZ9YH..wnJU0Vi807srPsHug1nHx0fQVuE.9ePG1_
+ kfFldcDbKPNi_ncYABycDCT.pZZ1eqpvJgCGmY8j2z1AEqm3yPdqyrXTgtn.xb750QD2XPMV7eys
+ gp8nqkkIeoGfs9DYUpcMLpWaIbgz2dFv.hYBaeTRht4WPW1rvsPKuKkpzV3w2ZRdAUDwS.3x4tvD
+ upEC_CoWt7YeIKIbxtrMNfQ0e84RR6JGG1vP_E8FrIXw_NjUE0Id2C6DL4ny3FFgOKdRePXx9gaE
+ JB8bW04rcMsJGr4yKsHKFLDetPlY7kygezyhLmN0yMUsH.b3sDV.uZPoqNoOBzfrEZsg4..jeYXN
+ _Hm.JDoZfy_.4nWiaxH79tde7z7Awx7XyC_fK6qQzrXx0WDpHjlf3vQBJcvDMl1XrzwiDEgfFTRR
+ 51AoLkh0cQ4L5G7NH1eTSCic43ehiLbtAm62FV80JrZss_gs_Ks2kzBL49Z4zj7De0asS2B.lY0W
+ pjOvWmIbvXy7qdh.vXVxVdwmDhfj4Oe9GW6d89lG_QcwxIgwJRdprI8t3KGq5ENTPu8apshjVkr8
+ C_GDihnW6OMojh0NLmB8K.wai8UH98OAnZs2E02_y0ORUaD1xk2ohLnwOQe03GP807WMg6C0x1mX
+ EZKk7lAsBmIoElxoBBujKk9ktVm2_RQTv.P.qh2dzWqRj.S9duQjHtFdSJRslNgaXQ2d701ycrxz
+ G3ibcgdmUzGeugJ9jr88ttMnRcGXx7_P2.26Wj2lz79maGGmEVVBeJPnxI3mKr0M0fXJKLLHDWcq
+ T3ppsHd4AKlgnhGJfINP4mIUfgGH5DT1AZVzWlEE0noocGlLq.I1_vhIpa6M4cP5r5RAwgpolKF4
+ CpcEpKtMtIk.kFEr399_KHJ0qYF7RmZIgViqLGZAgZMc_uZ8zeuJR9ie_3FVrXgYc_jaw4GfmJFH
+ YvI0S1afBjBibl5d2g19ioH.H2kQ92i62ZBkpCu..VJe5DFiIGm3DEW3WjgNxrx37Hih07hmMXRN
+ 0Lgk_ZR2uRcnBOyz5ftdIN0c2SuspbwoTsaYIIL4EGt4zYxFROku2vz9tVRKsbdXNx86po4h_9.I
+ 5UY7BTNVta7efIZuEUJbihcBgltFhqcnLLOHflw4e2U5_LMMgLiHddbY6fcoLHNyAmwqpIqMSmKb
+ XaM_3Ol6STQPPmJvhFa_l_Gmjp4kS4fUDJNa3vjcESgFR.f_b5kueKjlfVCrgDLZXILROqiQJ_Wg
+ hkN_D2w3HG8JRorJHD.jJINgZ9OwUQixUFsY4pTFo0ZBleF9eURxb2COjVRIx0WaM1jCTuw_haNo
+ fh8hJKtqGBbgziYLoWEGUi45WJqSokNokKZNllCTYtS.Xyzx4Jf_jGeEjBEgMyiCdmjdMM6rYcQa
+ bn47jlYaBH_WX5b404MiZewSw_eskTm7C3.4G4KoBtFOcZONvH16qRdfZ9MFWP_0g5i7zE0bOuP7
+ IdO5Vu.9ADoMRvmdtg5piXO4AZJOC7vJUrJZEIZhyp60t8J5VaAQFxESfTJ_XtGvMuXswxXZqy.M
+ rO5Vvc7ujgJTXgvmq8BnczZMKwKYsqWZfL_PP40H1Ei9JuqgNL2kEccSAR6ibZefP6AIZl1CfwCH
+ DcHHDatwHSfJQP005flMv7aI23LY6_ydxfuLuEI9Lju.HVOK5__Ahurr3hnfzpuv64H4X.52UxUc
+ Pyh5rQbtkBrWVV.rLZn74UMlAp.l_1w1dtFGshFfTWNiPoQ9mtYFe4M6nHkByUYHb5WgCDXCO6b6
+ NxyVp_OG6oVx59hO8kqsz72eJIKaUnOYcQvcRniaWQEXsVLvOeIBxcWnvlqR.wMylKdcrAqF_KAt
+ J_zSAKT.Oz4cwgQ.5zo2e6UqO5L_OWKSE8V5JiUxckq2JgmIjrX7MNSSL_g2MxPEaFwHdjpW1wsk
+ _JRHm9L5jg7bnT8E-
 X-Sonic-MF: <miles.ramage@yahoo.com>
-X-Sonic-ID: 860a9ffd-281d-4341-a129-ee479d8b17b2
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.bf2.yahoo.com with HTTP; Wed, 2 Dec 2026 04:23:13 +0000
+X-Sonic-ID: 63d61826-3237-4992-8205-dd9a0adfe1dd
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.bf2.yahoo.com with HTTP; Wed, 2 Dec 2026 04:23:34 +0000
 Received: by hermes--production-ne1-768f77cf86-d49lr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID b4832c03f7603fc3738aaf23d9537159;
-          Wed, 02 Dec 2026 04:23:09 +0000 (UTC)
+          Wed, 02 Dec 2026 04:23:30 +0000 (UTC)
 From: Miles Ramage <miles.ramage@yahoo.com>
 To: Nicholas Johnson <nicholas.johnson-opensource@outlook.com.au>,
 	Jaroslav Kysela <perex@perex.cz>,
@@ -81,12 +81,13 @@ Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jamie Steele <steele.jamie1991@gmail.com>,
 	Miles Ramage <miles.ramage@yahoo.com>
-Subject: [RFC PATCH 0/5] ALSA: quantum: fix high sample rates and duplex attach
-Date: Tue,  1 Dec 2026 22:22:26 -0600
-Message-ID: <20261202042231.42930-1-miles.ramage@yahoo.com>
+Subject: [RFC PATCH 1/5] ALSA: quantum: send the sample-rate wire value when setting the rate
+Date: Tue,  1 Dec 2026 22:22:27 -0600
+Message-ID: <20261202042231.42930-2-miles.ramage@yahoo.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <59ad0f62-dd4c-4d42-b50a-ab91bf469fb7@gmail.com>
+In-Reply-To: <20261202042231.42930-1-miles.ramage@yahoo.com>
 References: <59ad0f62-dd4c-4d42-b50a-ab91bf469fb7@gmail.com>
+ <20261202042231.42930-1-miles.ramage@yahoo.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,120 +99,186 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Nicholas, Jamie,
+quantum_set_sample_rate() sends the rate in Hz as a single 32-bit word
+and expects a sample-rate reply. The device expects the clock source
+and the sample-rate wire value (1 = 44.1 kHz ... 6 = 192 kHz), two
+little-endian 32-bit words, and answers with a status word.
 
-This series answers Jamie's question about rate switching on the
-Quantum 2626 [1]. It applies on top of RFC v1 [2], not mainline:
+A QEMU trace of the vendor Windows driver supports this: its set-rate
+request is 16 bytes long (an 8-byte payload), not 12, and is answered
+by a 12-byte status message about 210-250 ms later.
 
-  b4 am 20260820083646.11383-1-nicholas.johnson-opensource@outlook.com.au
+Send the two-word request, check the status, and read the rate back
+with TCI_CTRL_GET_SAMPLE_RATE before caching it. Mark the cached rate
+unknown while a change is in progress, so that a failed change is
+retried rather than skipped on the next hw_params.
 
-With it applied, the 2626 plays at all six rates, and capture and full
-duplex work at 48, 96 and 192 kHz. Without it, the device stays at
-48 kHz whatever rate is requested, which matches Jamie's report of
-~48,000 frames/s at 96 kHz and a 10 s playback taking about 20 s.
+Link: https://github.com/jamie-steele/presonus-quantum-linux/pull/54
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Miles Ramage <miles.ramage@yahoo.com>
+---
+ sound/pci/quantum/quantum.h     | 29 ++++++++++++
+ sound/pci/quantum/quantum_tci.c | 81 +++++++++++++++++++++++++++++++--
+ 2 files changed, 105 insertions(+), 5 deletions(-)
 
-The protocol details come from black-box observation: QEMU trace logs
-of a 2626 passed through (VFIO) to a Windows guest running the vendor
-driver, which record every BAR0 access [3]. No vendor code was
-disassembled or copied.
+diff --git a/sound/pci/quantum/quantum.h b/sound/pci/quantum/quantum.h
+index 822c1f4..2c995b6 100644
+--- a/sound/pci/quantum/quantum.h
++++ b/sound/pci/quantum/quantum.h
+@@ -105,6 +105,32 @@ enum quantum_clk_source {
+ 	CLK_SOURCE_EXTERNAL_ADAT2 = 4,
+ };
+ 
++/*
++ * TCI sample-rate wire values, used by TCI_CTRL_SET_SAMPLE_RATE requests and
++ * TCI_CTRL_RSP_SAMPLE_RATE replies. Zero means no valid rate.
++ */
++static inline u32 quantum_rate_to_wire(unsigned int rate)
++{
++	switch (rate) {
++	case 44100:  return 1;
++	case 48000:  return 2;
++	case 88200:  return 3;
++	case 96000:  return 4;
++	case 176400: return 5;
++	case 192000: return 6;
++	default:     return 0;
++	}
++}
++
++static inline unsigned int quantum_wire_to_rate(u32 wire)
++{
++	static const unsigned int rates[] = {
++		0, 44100, 48000, 88200, 96000, 176400, 192000,
++	};
++
++	return wire < ARRAY_SIZE(rates) ? rates[wire] : 0;
++}
++
+ struct tci_header {
+ 	__le16 length;
+ 	u8 channel;
+@@ -384,6 +410,9 @@ void quantum_midi_receive(struct quantum_chip *chip, const u8 *payload,
+ 			  size_t payload_len);
+ void quantum_midi_tx_work_handler(struct work_struct *work);
+ int quantum_set_sample_rate(struct quantum_chip *chip, unsigned int rate);
++int quantum_get_sample_rate(struct quantum_chip *chip,
++			    unsigned int *device_rate,
++			    unsigned int *clock_rate);
+ int quantum_set_clock_source(struct quantum_chip *chip, unsigned int source);
+ int quantum_get_clock_source(struct quantum_chip *chip, unsigned int *source);
+ int quantum_get_serial_number(struct quantum_chip *chip);
+diff --git a/sound/pci/quantum/quantum_tci.c b/sound/pci/quantum/quantum_tci.c
+index 59a697b..80dde86 100644
+--- a/sound/pci/quantum/quantum_tci.c
++++ b/sound/pci/quantum/quantum_tci.c
+@@ -398,30 +398,101 @@ int quantum_get_serial_number(struct quantum_chip *chip)
+ 	return 0;
+ }
+ 
+-/* Set the sample rate */
++/* Read the device and clock sample rates for the current clock source */
++
++int quantum_get_sample_rate(struct quantum_chip *chip,
++			    unsigned int *device_rate,
++			    unsigned int *clock_rate)
++{
++	__le32 req = cpu_to_le32(chip->clock_source + 1);
++	__le32 reply[2] = { 0 };
++	size_t len = sizeof(reply);
++	int ret;
++
++	if (chip->tci_fatal_error)
++		return -EIO;
++
++	ret = quantum_tci_send_wait(chip, TCI_CHAN_CTRL,
++				    TCI_CTRL_GET_SAMPLE_RATE,
++				    TCI_CTRL_RSP_SAMPLE_RATE,
++				    &req, sizeof(req), reply, &len, 1000);
++	if (ret < 0) {
++		dev_err(&chip->pci->dev, "Get sample rate failed: %d\n", ret);
++		return ret;
++	}
++	if (len != sizeof(reply))
++		return -EPROTO;
++
++	*device_rate = quantum_wire_to_rate(le32_to_cpu(reply[0]));
++	*clock_rate = quantum_wire_to_rate(le32_to_cpu(reply[1]));
++	if (!*device_rate)
++		return -EPROTO;
++
++	return 0;
++}
++
++/*
++ * Set the sample rate. The request carries the clock-source and sample-rate
++ * wire values and is answered with a status word, zero on success. The
++ * device takes roughly 250 ms to answer. Read the rate back afterwards
++ * rather than trusting the status alone.
++ */
+ 
+ int quantum_set_sample_rate(struct quantum_chip *chip, unsigned int rate)
+ {
+-	__le32 val = cpu_to_le32(rate);
++	struct {
++		__le32 clock_source;
++		__le32 rate;
++	} __packed req;
++	__le32 status = cpu_to_le32(U32_MAX);
++	size_t len = sizeof(status);
++	unsigned int device_rate, clock_rate;
++	u32 wire = quantum_rate_to_wire(rate);
+ 	int ret;
+ 
+ 	if (chip->tci_fatal_error)
+ 		return -EIO;
+ 
++	if (!wire)
++		return -EINVAL;
++
+ 	if (chip->sample_rate == rate)
+ 		return 0;
+ 
++	req.clock_source = cpu_to_le32(chip->clock_source + 1);
++	req.rate = cpu_to_le32(wire);
++
++	/* From here on the device rate is unknown until it is read back. */
++	chip->sample_rate = 0;
++
+ 	ret = quantum_tci_send_wait(chip, TCI_CHAN_CTRL,
+ 				    TCI_CTRL_SET_SAMPLE_RATE,
+-				    TCI_CTRL_RSP_SAMPLE_RATE,
+-				    &val, sizeof(val), NULL, NULL, 1000);
++				    TCI_RSP_STATUS,
++				    &req, sizeof(req), &status, &len, 1000);
+ 	if (ret < 0) {
+ 		dev_err(&chip->pci->dev, "Set sample rate failed: %d\n", ret);
+ 		return ret;
+ 	}
++	if (len != sizeof(status) || le32_to_cpu(status)) {
++		dev_err(&chip->pci->dev,
++			"Set sample rate to %u Hz rejected: status 0x%08x\n",
++			rate, le32_to_cpu(status));
++		return -EIO;
++	}
++
++	ret = quantum_get_sample_rate(chip, &device_rate, &clock_rate);
++	if (ret < 0)
++		return ret;
++	if (device_rate != rate) {
++		dev_err(&chip->pci->dev,
++			"Sample rate read back as %u Hz, expected %u Hz\n",
++			device_rate, rate);
++		return -EIO;
++	}
+ 
+ 	chip->sample_rate = rate;
+-	dev_dbg(&chip->pci->dev, "sample rate set to %u Hz\n", rate);
++	dev_dbg(&chip->pci->dev, "sample rate set to %u Hz (clock %u Hz)\n",
++		rate, clock_rate);
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
 
-What was wrong
-==============
-
-1. Set-rate request (patch 1). The 0x32 request carries the clock
-   source and a rate code (1 = 44.1 kHz ... 6 = 192 kHz), two u32s,
-   and is answered with a status word. The RFC sends the rate in Hz as
-   one u32. In the Windows trace the request is 16 bytes and the status
-   reply arrives 210-250 ms later. With the patch, Linux produces the
-   same message sequence: a 16-byte request, a 12-byte status reply
-   about 225 ms later, then the get-rate read-back.
-
-2. Cached rate (patch 2). The driver assumed 48 kHz at probe, but the
-   device keeps its rate across driver loads, so a request for 48 kHz
-   could be skipped. The clock-status event (0x32/0x33) also carries a
-   rate code, not Hz ("source=0 rate=4" after a switch to 96 kHz), and
-   was cached as the rate.
-
-3. Channel count (patch 3). Channel-count register 0x10200 reads 0x1a1a,
-   0x1212 and 0x0808 in the three speed bands: 26, 18 and 8 channels,
-   from ADAT S/MUX. Windows streams at those widths. pcm_open() only
-   accepted 26, so a device left at 96 kHz could not be opened at all.
-   The patch ties channels and rate together with hw rules and waits
-   for the register to match after a rate change.
-
-4. Buffer size (patch 4). The 64 KiB preallocation capped the buffer
-   at 630 frames with 26 channels and 910 with 18, too small for two
-   512-frame periods. hw_params failed at 96 kHz.
-
-5. Duplex attach (patch 5). A direction started while the other was
-   running waited until the sampled DMA position was exactly frame 0.
-   That position is sampled a few frames late, so it was rarely zero,
-   and ALSA timed out after 100 ms (arecord: "read error:
-   Input/output error"). The patch detects the wrap from the cycle
-   counter instead. This bug affects every rate.
-
-Testing
-=======
-
-Quantum 2626 (1c67:0104), Fedora 45, kernel 7.3.6, internal clock.
-
-- Playback at 44.1, 48, 88.2, 96, 176.4 and 192 kHz (speaker-test,
-  26/18/8 channels), including switching 48 -> 96 -> 192 kHz and back
-  down.
-- Capture and full duplex at 48, 96 and 192 kHz, plus capture started
-  while playback was already running.
-- Loopback with a balanced cable from line out 3 to line in 3, playing
-  a 1 kHz sine. At 96 kHz, through direct ALSA (512/1536 frames,
-  duplex) and through PipeWire: no missing or repeated samples, THD+N
-  -88 dB, harmonics below -104 dB. At 192 kHz through PipeWire: no
-  missing or repeated samples, harmonics below -104 dB.
-- PipeWire Pro Audio with a JACK-client amp simulator, at 96 and
-  192 kHz.
-
-All patches build cleanly with W=1 and pass checkpatch --strict.
-
-Known limitations and questions
-===============================
-
-1. PipeWire and rate-dependent channel counts. PipeWire's Pro Audio
-   nodes fix their channel count when they are created. Forcing the
-   graph to another speed band leaves the device in its old band, and
-   every other cycle reads no data. It works with a WirePlumber rule
-   per band (audio.rate, audio.channels and, for 8 channels, explicit
-   AUX positions) and recreating the nodes. Should the driver instead
-   expose a fixed 26-channel PCM and repack to the hardware frame,
-   with silence in the missing channels, or keep the rate-dependent
-   counts as hdspm does and leave this to userspace? We would
-   appreciate guidance before going further either way.
-
-2. Joining or leaving direction. hw_params() and hw_free() for one
-   direction stop the shared engine, rebuild both page tables and
-   restart it from frame 0 (about 0.4 ms). The running direction's
-   position can jump by up to one buffer. This is unchanged from v1.
-
-3. Not tested: external clock sources, capture and duplex in the
-   44.1 kHz family, S/PDIF and ADAT I/O, and suspend/resume.
-
-4. The mixer's rate control shows 192 kHz while the rate is unknown
-   (zero), which patch 2 makes possible. That comes from the mixer's
-   existing mapping and is not changed here.
-
-Thanks to Jamie for the original report and the test setup in [1].
-
-[1] https://github.com/jamie-steele/presonus-quantum-linux/issues/34
-[2] https://lore.kernel.org/all/20260820083646.11383-1-nicholas.johnson-opensource@outlook.com.au/
-[3] https://github.com/jamie-steele/presonus-quantum-linux/pull/54
-
-Miles Ramage (5):
-  ALSA: quantum: send the sample-rate wire value when setting the rate
-  ALSA: quantum: track the device sample rate correctly
-  ALSA: quantum: tie the channel count to the sample rate
-  ALSA: quantum: preallocate enough buffer for two full periods
-  ALSA: quantum: let a second direction attach to a running stream
-
- sound/pci/quantum/quantum.h      |  49 ++++++++++++++
- sound/pci/quantum/quantum_dma.c  |   3 +
- sound/pci/quantum/quantum_main.c |  37 ++++++++--
- sound/pci/quantum/quantum_pcm.c  | 103 ++++++++++++++++++++--------
- sound/pci/quantum/quantum_tci.c  | 113 +++++++++++++++++++++++++++++--
- 5 files changed, 268 insertions(+), 37 deletions(-)
