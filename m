@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181746;
-	b=kJucr56KaNaytry5IPClp3dXQ5exs05tAE28beTkwOfirLb2g7MYOO3788GLtg3BHB60
-	 lYmyGr4/ja9mJ2ykrgf/YVtOSs7Ls3Aq++5+yHJ5dSJTUJ9M9yaJ07hgfTkjF2FuwIril
-	 kvT1NmBQGmsKjV7e1YVkfSV56RzNLN43XpacN+2tPumdn+Wwq2ME7pucyt59q5JZ2GO8b
-	 C2Uj3wGu5XRWPiwlQLSPPFWVkW1cp/mNh+d1l5qTrWzVvh80NFCHFVYT8BkBZzf10uLNS
-	 sGbYyUI1f8yPxvv8Mab9lb7/+ON/WPbYvhm2p8qo5zd3AOwkAbXztrHUK+TGjHilakA==
+	t=1796181775;
+	b=3qmg79gJCA7AQnxSFWCgCQATLu3sZNWdsI1zXZFD06vwGX6voPR27hqmxJh2Jdoxi640
+	 y3tPBl8djr+inyqBWq6rM5UEenFHZrnp53ejp5Pb6JhXesf6+wxrbWCc3+8awWnJfpL9z
+	 h5i1KowM/U0/duYOoam5lesk0wg+q/4KcNxWuyFrBh3IYaxnNZzPgSFeKZ85+atcuQ6Lf
+	 WxC+cZcrSml/UJCCDU1fS/QyF3QI7z5JDf8Q+BoBIRb8x/bikIVWxJoQ/KkkfKCpPKDLL
+	 GJAfnXo04MdzYrfZamWCDBl/v+/Wh/cedCd870uKg58EGmd2h/BLzsjVY6+CRhu4unQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181775;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vTvUaqaBTj7ZEWTY9EL1/gSUrH4CcfqXLqsl+lCcXp4=;
-	b=ot2gupgCy04Y//7mPcvKwpP9aDiB6CjLMc8GWM7Pl7wzjaE8bRHfSzxSWNoQmR7wehdr
-	 H96wva1evekeSBP6jf79AIxm1d1/NVL12uvVkb8KAnS79LOTF7WT4qNca9qJPh+nW/p5r
-	 pKSkwHorV1lSHnij1QljZ4ZhenUsUGzu/h1eFUSUfVTFdDeVbniorc+ZhlS9phLUKbsTK
-	 ZH9FAACORpz8n/UkWZ/3SOM5tiOtDj4o/DBpVkVL8IQKPgzjJmRl/f+peASZx9ndzt8tk
-	 Sms1PYCu6CQvvCsXXnRu74vh++ed5c40X0NaCJ9DOdS30kfbW/eMJqTz3B9zOjU5sEQ==
+	bh=OLLEMdMue9baVhgb4COOBFHtGN3y1qSmQ7fHeDqitwQ=;
+	b=yPbMzdhIlDUg8AzhRE5gDMa4Jcasg/BfM+QGo4NeWby8innWe2GVhGfbQ0OKQt0f3ncN
+	 rpJJea++zZNOLoukfjIsJtvkfdVZaKu8SADX6eGfncTbgMhWB9lPqJsF28JWdlVoVl/Du
+	 1ygWXU6nGujmGwGUx3m3yYUG377Zto4GMRrC6/xctF1H3Q9fZfh5GVwdLZePlbNlUuQTw
+	 03xlWNIoloFmXhvktoRbiropMDYSLRlKVPIvTouIXF2j0bZhvj3B3wys0PNhgRwMxg2tr
+	 Q6/+5N8TWJ0PVxNOc1SYyF47w92+SCAt+oKiovDFqGsEZuCqT7A+nzQ8o81XTW49x4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njEahrdu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eICqy6Gt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D1360A2615
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1718E606A32D
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njEahrdu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58EAF1F00897;
-	Wed,  2 Dec 2026 03:22:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eICqy6Gt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58161F000C1;
+	Wed,  2 Dec 2026 03:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181745;
-	bh=vTvUaqaBTj7ZEWTY9EL1/gSUrH4CcfqXLqsl+lCcXp4=;
+	s=k20260515; t=1796181774;
+	bh=OLLEMdMue9baVhgb4COOBFHtGN3y1qSmQ7fHeDqitwQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=njEahrdu/5w7NOkA5fyFrokiFfGRycg6aXZsEku68UB5K+m+Wqh4oRTNEEFiDwmBs
-	 ORE2gk9YAZcYBrd4eBjcW4og0oIbPen4spAaDLOTD6Z+aqkIBkWcKl0knkH88NLmYM
-	 k/IEccvR4zwOhVT/8inF4i+ESpORolcWKTbbZvPnZWQqkWK/6MgQly+wbgfzenzmq2
-	 l2u6DoCHtyjtTtuzCa4RTlITWK9CX5QGdxbK5oOjnzBNte2PnRwuMHI+QH0+/17/wR
-	 jSrBJBSghCcRnPcKGpRMI9zZ0DyuyeVyTuSLOnA/irjUIArmo36b7LKqlffqiJJl0o
-	 8CJyrny1jCFhQ==
-Message-ID: <sashiko-outbox-244765@kernel.org>
+	b=eICqy6Gtn7w/FWwNKkciOG+9cfZ12EwqqFCVACIkuBRC1W9QO+GXa23V/HAOdhPUc
+	 PGGPa7yHitDVi2fJZqP4O/EzPayP/hJYUT3oE8DUlwGeSZIAh5KsWl8ZilOmtIu4D6
+	 c0GcY9JHyRNw1nli5neadBsmYKTFlz0RnLjCRcozjpBG3Di77r3iFLqZpOYoVdV6aW
+	 XGN1lSBCdKyzcjW0xZuFaTwd7bYu+paKPpLki/DvdPeK0pMoPjS/dHnX9Dfj8lCr6n
+	 rSYRDUxgG0OJYoO42AdZRCB4QJ9qwQ86F8RyKCetkpZNk8RiC9Facr46EaCjBUQBux
+	 lwh65Jf4nzeEg==
+Message-ID: <sashiko-outbox-244766@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: pcm: do not free a pcm with opened substreams on
- single-device teardown
+Subject: Re: [PATCH] ALSA: core: serialize card->devices operations with a
+ re-entrant devices lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hanxiang Xu" <xuhx@hust.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202100905.1-1-xuhx@hust.edu.cn>
-References: <20261202100905.1-1-xuhx@hust.edu.cn>
+In-Reply-To: <20261202100602.1-1-xuhx@hust.edu.cn>
+References: <20261202100602.1-1-xuhx@hust.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 03:22:24 +0000
+Date: Wed, 02 Dec 2026 03:22:54 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,117 +62,158 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ALSA: pcm: permanent leak of struct snd_pcm on -EBUSY in
-  snd_pcm_free()
-- [High] ALSA: pcm: driver state UAF on close after snd_pcm_free()
-  returns -EBUSY
-- [Medium] ALSA: pcm: race and UAF in open/release when substream_opened
-  is zero
+- [High] ALSA: core: ABBA deadlock from holding devices_mutex across
+  device callbacks
+- [High] ALSA: core: premature unlock in snd_device_register() before
+  callback
+- [Low] ALSA: core: data race on card->devices_owner in
+  snd_devices_lock()
 --
 
-commit 52308033688b8a82f3d8bd6af3118abe043c7f42
+commit ae64ab97b56ec936442cfeab8bb6f01ecdcb2e0a
 Author: Hanxiang Xu <xuhx@hust.edu.cn>
 
-ALSA: pcm: do not free a pcm with opened substreams on single-device teardo=
-wn
+ALSA: core: serialize card->devices operations with a re-entrant devices lo=
+ck
 
-This commit returns -EBUSY from snd_pcm_free() when either stream still
-has opened substreams so single-device teardown does not free an active
-struct snd_pcm.
+This commit adds a re-entrant card->devices_mutex to struct snd_card and
+takes it across snd_device_*() operations to serialize access to the
+card->devices list.
 
-> diff --git a/sound/core/pcm.c b/sound/core/pcm.c
-> index da285358eb655..4e012707d8806 100644
-> --- a/sound/core/pcm.c
-> +++ b/sound/core/pcm.c
-> @@ -861,6 +861,9 @@ static int snd_pcm_free(struct snd_pcm *pcm)
->  {
->  	if (!pcm)
->  		return 0;
-> +	if (pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream_opened ||
-> +	    pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream_opened)
-> +		return -EBUSY;
->  	if (!pcm->internal) {
->  		scoped_guard(mutex, &register_mutex)
->  			pcm_call_notify(pcm, n_unregister);
+> diff --git a/sound/core/device.c b/sound/core/device.c
+> index 5f2aa476d89b3..421e804b6d9f4 100644
+> --- a/sound/core/device.c
+> +++ b/sound/core/device.c
+> @@ -10,6 +10,25 @@
+>  #include <linux/errno.h>
+>  #include <sound/core.h>
+> =20
+> +static void snd_devices_lock(struct snd_card *card)
+> +{
+> +	if (card->devices_owner =3D=3D current) {
+> +		card->devices_recursion++;
+> +		return;
+> +	}
+> +	mutex_lock(&card->devices_mutex);
+> +	card->devices_owner =3D current;
+> +	card->devices_recursion =3D 1;
+> +}
+> +
+> +static void snd_devices_unlock(struct snd_card *card)
+> +{
+> +	if (--card->devices_recursion)
+> +		return;
+> +	card->devices_owner =3D NULL;
+> +	mutex_unlock(&card->devices_mutex);
+> +}
+
+[Severity: Low]
+Does the unlocked read of card->devices_owner in snd_devices_lock() race
+with the plain stores to card->devices_owner by the lock holder?  Using
+READ_ONCE() and WRITE_ONCE() on card->devices_owner would avoid a KCSAN
+data race when two tasks call snd_devices_lock() and snd_devices_unlock()
+concurrently.
+
+[ ... ]
+
+> @@ -174,9 +201,13 @@ int snd_device_register(struct snd_card *card, void =
+*device_data)
+> =20
+>  	if (snd_BUG_ON(!card || !device_data))
+>  		return -ENXIO;
+> +	snd_devices_lock(card);
+>  	dev =3D look_for_dev(card, device_data);
+> -	if (dev)
+> +	if (dev) {
+> +		snd_devices_unlock(card);
+>  		return __snd_device_register(dev);
+> +	}
+> +	snd_devices_unlock(card);
+>  	snd_BUG();
+>  	return -ENXIO;
+>  }
 
 [Severity: High]
-Does returning -EBUSY here permanently leak struct snd_pcm and all of its
-associated resources?
-
-__snd_device_free() unconditionally unlinks the struct snd_device from
-card->devices and frees it even when dev->ops->dev_free(dev) fails:
-
-sound/core/device.c:__snd_device_free() {
-	/* unlink */
-	list_del(&dev->list);
-
-	__snd_device_disconnect(dev);
-	if (dev->ops->dev_free) {
-		if (dev->ops->dev_free(dev))
-			dev_err(dev->card->dev, "device free failure\n");
-	}
-	kfree(dev);
-}
-
-Neither snd_pcm_release() nor snd_card_do_free() has any remaining path
-to call snd_pcm_free(pcm) after the open descriptors close, so the PCM
-streams, preallocated DMA buffers, per-substream timer devices, driver
-private_free cleanup, and the snd-pcm-oss module reference released by
-pcm_call_notify(pcm, n_unregister) -> snd_pcm_oss_unregister_minor() are
-never freed.
-
-[Severity: High]
-Can leaving the open substream alive while snd_device_free() returns
-immediately cause a use-after-free and NULL pointer dereference in the
-driver when the descriptor is later closed?
-
-In the motivating snd_emu8000_remove() path, the driver frees and zeroes
-its state right after snd_device_free() returns:
-
-sound/isa/sb/emu8000_synth.c:snd_emu8000_remove() {
-    ...
-	if (hw->pcm)
-		snd_device_free(dev->card, hw->pcm);
-	snd_emux_free(hw->emu);
-	snd_util_memhdr_free(hw->memhdr);
-	hw->emu =3D NULL;
-	hw->memhdr =3D NULL;
-    ...
-}
-
-When the surviving file descriptor is subsequently closed,
-snd_pcm_release_substream() calls do_hw_free() -> emu8k_pcm_hw_free() and
-substream->ops->close(), which dereference the already-freed and NULLed
-rec->emu->emu, rec->emu->memhdr, and rec->block.
-
-[Severity: Medium]
-Can an in-flight open or release still suffer a use-after-free on struct
-snd_pcm while substream_opened is 0?
-
-substream_opened is updated under pcm->open_mutex inside
-snd_pcm_attach_substream() and snd_pcm_detach_substream(), and
-snd_pcm_release() continues accessing pcm after substream_opened drops to
-0:
+Can dropping card->devices_mutex before __snd_device_register(dev) cause a
+use-after-free on dev?
 
 CPU0                              CPU1
-snd_pcm_release()
-  lock(&pcm->open_mutex)
-  snd_pcm_release_substream()
-    snd_pcm_detach_substream()
-      pstr->substream_opened--
-                                  snd_device_free(card, pcm)
-                                    ...
-                                      snd_pcm_free(pcm)
-                                        substream_opened =3D=3D 0
-                                        kfree(pcm)
-  unlock(&pcm->open_mutex)
-  wake_up(&pcm->open_wait)
-  module_put(pcm->card->module)  <-- use-after-free
+snd_device_register()
+  snd_devices_lock(card)
+  dev =3D look_for_dev(...)
+  snd_devices_unlock(card)
+                                  snd_device_free_all()
+                                    snd_devices_lock(card)
+                                    __snd_device_free(dev)
+                                      kfree(dev)
+                                    snd_devices_unlock(card)
+  __snd_device_register(dev)
+    if (dev->state =3D=3D ...)        <-- use-after-free
 
-The same window exists in snd_pcm_open() and snd_pcm_oss_open() after
-snd_lookup_minor_data_file() returns pcm and before
-snd_pcm_attach_substream() increments substream_opened.
+struct snd_device has no reference count, so once a top-level
+snd_device_register() (such as from snd_emu8000_pcm_new() during sequencer
+sub-driver probe) unlocks card->devices_mutex, a concurrent
+snd_device_free() or snd_device_free_all() can free dev before
+__snd_device_register() dereferences it.
+
+Running __snd_device_register(dev) unlocked also leaves dev->state
+unprotected against concurrent snd_device_disconnect_all() or
+snd_device_register_all(), and inverts lock ordering between
+card->devices_mutex and register_mutex in snd_pcm_dev_register() (which
+calls snd_pcm_timer_init() -> snd_timer_new() -> snd_device_new() under
+register_mutex, whereas snd_device_register_all() holds
+card->devices_mutex before taking register_mutex).
+
+[ ... ]
+
+> @@ -211,8 +246,10 @@ void snd_device_disconnect_all(struct snd_card *card)
+> =20
+>  	if (snd_BUG_ON(!card))
+>  		return;
+> +	snd_devices_lock(card);
+>  	list_for_each_entry_reverse(dev, &card->devices, list)
+>  		__snd_device_disconnect(dev);
+> +	snd_devices_unlock(card);
+>  }
+
+[Severity: High]
+Can holding card->devices_mutex across the device callbacks in
+snd_device_disconnect_all(), snd_device_register_all(), and
+snd_device_free_all() cause an ABBA deadlock against the driver-core
+device lock?
+
+CPU0                              CPU1
+----                              ----
+lock(&card->devices_mutex)
+                                  lock(&sdev->dev.mutex)
+lock(&sdev->dev.mutex)
+                                  lock(&card->devices_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: snd_card_disconnect() -> snd_device_disconnect_all() ->
+      __snd_device_disconnect() -> snd_seq_device_dev_disconnect() ->
+      device_del()
+CPU1: driver_detach() -> device_release_driver_internal() ->
+      snd_seq_bus_remove() -> snd_emu8000_remove() -> snd_device_free()
+
+When an independently removable sequencer sub-driver (such as
+emu8000_driver or snd_emu10k1_synth_driver) is unbound or unloaded on CPU1
+while card disconnect runs on CPU0, the driver core already holds
+sdev->dev.mutex before calling the sub-driver's remove callback, which
+then calls snd_device_free() and waits for card->devices_mutex.  Because
+card->devices_owner is CPU0 rather than CPU1, the recursion check does not
+trigger, and both tasks block on each other.
+
+The same lock inversion occurs with snd_seq_device_dev_free() calling
+cancel_work_sync(&autoload_work) under card->devices_mutex in
+snd_device_free_all() while autoload_drivers() probes sequencer drivers
+that acquire card->devices_mutex, and with snd_hda_codec_dev_free()
+calling device_del(&codec->core.dev) under card->devices_mutex while
+hda_codec_driver_probe() and hda_codec_driver_remove() take
+card->devices_mutex under codec->core.dev.mutex and
+codec->bus->core.codec_bind_lock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100905.1-1-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100602.1-1-=
 xuhx@hust.edu.cn?part=3D1
