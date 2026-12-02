@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195108;
-	b=wUdQT0yeeVfvGWKSAz/OranUd3KSb0XKG6eVL/xcPKeaG7Qlpv9b1CAPpAJ0Js+VAwt7
-	 9EYCLIlgBjNShs1IIaDUEkbqt+eDPIpsj0GoAE0p3IlWtBcVP6O8wxJa7SR5YBwXexzgB
-	 jzSwv4Q/1CePnLB+tZSc9rTaBhoYzbp9ciklzxBUPcfDeARw581/AgaNP6BhLleRysQVy
-	 6zqzcTxGuZSWijsGW4XnygalYYt6PG4TBJj8Ackfs72qh7Uo2+Ft6exRoDkEIN8Te7WVg
-	 MtlurHqj5sPAuNu8NtVSqBONkugh5Sp6ktgq+SNoPVN+XwXPr1ZPL7mEiC7owrAepTg==
+	t=1796195716;
+	b=wwUCYnbOvcYcob3SPby0ku3RWxFLbdQJo7P9FYbQvbijIGQzye1TZPNiY01YuIjmIvb3
+	 ACTriCfAEEaugRxr2W9T5N6WiXa4xQ99ZkKbTHw5XRyK+EiK3GhBio9nLQY2DxM0NhZjg
+	 zgnA2ASIblYgigsf11NyCcOTYNr091TXnvA4fyp93EQXwTKri9pKQTFP43t5F41tblb6F
+	 LPpQckpRJrk82lPSZVsfPrvfP3QXFDQZCZ1gS0vYZQzIosML40nCIoYdzfXyPD0KDVPtj
+	 qh+jFnh73p10ArR2bS7x0eoWeu6V0AxqG7/zq9WgnaJ8f3NLCtAnaF6BWBVuPsbxyXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QjbEG83tHd3y7SY3FnM56spm0rNDDceXEVoeSN7XZdE=;
-	b=vDQM9erdwxiiHyqzQYF+t8NKGQkVutOkBwBIY9XDZmcGNV1CqIHruOVgnvEwqYWAU7xo
-	 ec9duJUJimkQ9EednFi0WWVDNzqgJdww846x6sBUzltPg824VxEB33nCI+I2C7i+ri02E
-	 5coo41OeZ5EgAQf2xvSWIcGelpn94fX1GDZ/j6ZcpM8dEp8TWJaNfSj2WbG7mUEgAK23w
-	 YC1IF6iPHKZVbH+AHJfJuPQrcIgZkGpRRF1LvHZxvv4O8lDQgM+hT2bgLhjxlNn7EzNuE
-	 FWGCx71Iubx7hE6vAfSDVN8tdVym/jfuH9fzdzgtyMoSPyOmt6j6FKtGVT5q81suQVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195716;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=D0nX8i6IQb5Q0aNTXnatPdwTVB7jzrGsqtHSjldPMCQ=;
+	b=mVlhIvlj0w1I/P/qF+FPAfGHeOZs6jlExo9517NdfnAqJ+uFarrss9fUwbuZOGZWL2sL
+	 q539L9+g3m8nM8xtSEL17pKqqiPleKX1owOlUJgCu2mM6zYBhqOz+aYtxZJSrFTiGVhsV
+	 fXWqUWTqwa8dr5ph+SolXbvVQLRL7MRVR3QsB2Hx0weH5G5hxMLAmdJkz8932sUnutyNx
+	 wGbC1Dyf3gz9ae09aY7eDuMyLWouiWsV0eCcGKOyROORMfPZ2X0FKUKlmctqL6UYXD2p3
+	 JnxNyPzT/vmSMBSEjC3Xn9nsIet4psymqJ5xgqRALWGBEtNDEHh6q7NV+TEIY4Edxtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="a8HK/MIm";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7obVZjl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B630606A334
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 07:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B630606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C50606A323
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 07:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8HK/MIm
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a3c08d6928so19586052c88.0
-        for <linux-sound@vger.kernel.org>; Tue, 01 Dec 2026 23:05:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195107; x=1796799907; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QjbEG83tHd3y7SY3FnM56spm0rNDDceXEVoeSN7XZdE=;
-        b=a8HK/MImnssW5Zm1D4FfUUAzD2cVfAlbsQWRU+llh0x63T+J28s1hO0bCEfmH3/OuB
-         JEslyUgn/C/vnKLpZG40J2szUsoWtKoxckiPHKqpW6b8zaCDrlTCIM0HS2zcOP0nLpX6
-         qH/zeHewu9NcAfKsxbmJcFJQyXnBt2/w7Kdek/w1NlHs5i1eN+aNWPWD+4fvYRwKp9aw
-         hFoIxaWjp+9ceyjLDewsWL0W1rPvQL0hgCcIgKLyQPtUWiiZKjbS9YS3YczESIzeYv2a
-         V8rW8nl1HEZe2G1PvM9a7uU7pSpvrt5+90QvFV8K5vAlSOoLYEI6U13ofuaXYdMidyBU
-         CE3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195107; x=1796799907;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QjbEG83tHd3y7SY3FnM56spm0rNDDceXEVoeSN7XZdE=;
-        b=GVXtIInzfCLwo9aT0uHu0M04w0vDUH13pYCmxTVY+3MDDnoQ5lN9nckDUkLsqR4fij
-         hV9aaWYLz5M3IlXdDGwA1rGlI2+mEaeiG9KnIknQYr6vBICvFFBCP53OlzLKNQAcfxZO
-         MtwiNi/EuzJ5MNtqiD6xVkVa9mpEz/50ZPtDnyq4x80ErEvbd/Ex3ie8jgIK2w1MbNEI
-         EWXxSH/5i7v30qxZKrl/MixabWhCyqzATGnkhohm2F9zktpW4ItmwMAPFvmVfDmS8f8T
-         VXrlFEQWGUNmCbqYTQbz1qBNNeBVEE6U0YE1rdBB0E4nz5abSPqcZlDRxFhMgAOANOkM
-         YuOg==
-X-Forwarded-Encrypted: i=1; AL+hErEWkKJ/vSqANXqs72gtd6x67YIuxHxFfEsqOzRNllXalwLjt26vSk7NyBKeRQKroeo5BZave4sobABuRg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z93VCQ2fPiP4i7akYC2SywoxzMs5e3l4si7Q5mkelJXCXTJHETf
-	XWHIUCVp3hRto7uFdeAlhpew+ZNsdfdxCUadZW/Hmauk8lWqssRXw0kP
-X-Gm-Gg: AZFdTZejAKp0H4TBBOBdjrlxiSXz4N1azy0qQonajSDVqcX3Pr8cDXV2abb7/xHTDMW
-	M4eEeST6lHKPDpMX+YQQ8drIvQ916cJH7YoIhe5zBT28SY9KoCXg4Ikr5NwpZq7NIiomBvLeji5
-	CTFI1MRGWS6O0uthMZ0FJKWJjWBi4Pns5mfsuCtxtNvUlxHOit0QtoSevO8UROsTeyoKOZ1Yi/j
-	ym77Abnq48SRrxBXiaf4YA4hMaayqrINWcVuDL8afXPpXfe3BG+ZH4/T08V43QTrRMBB1ksRLns
-	XdVO545QEjJMvkRWY7ukQaETsDiv87R3EnnPvw557EFaLGDZT7RuiWolH9S9DgRWuVRBOjUSeaf
-	waavJ7Lp6iaxweeI5mQsgDTPFARUg9FGlu7B+Ovg6sy9eT3xoKtNz20GSe9nYw8XAiUwcQfO/6g
-	QJWtpP/3yy+fp5uKiSK1seFRBLLgjBVrEXXrSqERXPTxMN8Qz3WUCFhENoxvVnrtiZxyE8y+l8a
-	01lqhndP84lhlz/5i1nvxA4/ouOiMUIR4mAMNOetViqhpVMJeQZFLUqe1yxoAKicD+RZ0EshnRj
-	dPqltmpvaURfj6AxpNhExalu3fToL8Hi4bANUe7Psa3dQuA8NU9frQwDyVhoyGeZt+UJdAG0Obc
-	=
-X-Received: by 2002:a05:701b:450f:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b56f87ae7cmr30467839c88.16.1796195107161;
-        Tue, 01 Dec 2026 23:05:07 -0800 (PST)
-Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm89425931c88.1.2026.12.01.23.05.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:05:06 -0800 (PST)
-From: Maoyi Xie <maoyixie.tju@gmail.com>
-To: Clemens Ladisch <clemens@ladisch.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/4] ALSA: oxfw: bound the current format entries to the response length
-Date: Wed,  2 Dec 2026 15:04:52 +0800
-Message-Id: <20261202070452.732525-5-maoyixie.tju@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202070452.732525-1-maoyixie.tju@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7obVZjl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB11C1F00893;
+	Wed,  2 Dec 2026 07:15:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796195716;
+	bh=D0nX8i6IQb5Q0aNTXnatPdwTVB7jzrGsqtHSjldPMCQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l7obVZjlnc5qcOyMcKHxRC/4jzP5/osD/aDkkAuPK+9Yf129I7AsBuJh2FE3J77DJ
+	 hJ36sYHV8+a9kOVRAjYElA1bFGzptLEhDyc9uMxgre9kqWI9zCIAokWcDMXq6rPN7d
+	 ST36fSbLMdJFtWpiC4TunN4C9umguukf4EyYWf+eamskmUJ1Px2/SkUnCs862paj3j
+	 Sn4bGtbtc/cAiZOkvxraY/LXre9vFz9vyYmrCk/SCxa3lQ7iRRhro2rcuiBO4I3hy5
+	 sc5ys6qgsiE7lMPtUibGymO/mnO37GXzlW+5Y2jswmu7i6qtK9jkK5Kj6XGJ+5RgYA
+	 ilIcLin7s1Vww==
+Message-ID: <sashiko-outbox-245039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/4] ALSA: bebob: bound the stream format entries to
+ the response length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maoyi Xie" <maoyixie.tju@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261202070452.732525-3-maoyixie.tju@gmail.com>
 References: <20261202070452.732525-1-maoyixie.tju@gmail.com>
+ <20261202070452.732525-3-maoyixie.tju@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 07:15:15 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,43 +60,60 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-snd_oxfw_stream_get_current_formation() reads the current format from
-the unit into a new 512-byte buffer and parses it. A count of 254 or
-255 in format[4] can read past that buffer. This response is not
-cached, so the check at discovery does not cover it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: bebob: parse_stream_formation() reads buf[0..2] before
+  checking len
+--
 
-Return -EIO when the entries do not fit into the response.
+commit fdc1d8bd20b16e5b19616e6a041bb9876894ff4c
+Author: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness under AddressSanitizer. Not tested on hardware.
+ALSA: bebob: bound the stream format entries to the response length
 
-Fixes: 3c96101f1900 ("ALSA: oxfw: Add proc interface for debugging purpose")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
+This commit checks that the stream format entry count in buf[4] fits
+within the response length in parse_stream_formation().
 
-v3: New.
+> diff --git a/sound/firewire/bebob/bebob_stream.c b/sound/firewire/bebob/b=
+ebob_stream.c
+> index 5850357cb3dad..8eceafc70a447 100644
+> --- a/sound/firewire/bebob/bebob_stream.c
+> +++ b/sound/firewire/bebob/bebob_stream.c
+> @@ -730,6 +730,10 @@ parse_stream_formation(u8 *buf, unsigned int len,
+>  	if (i =3D=3D ARRAY_SIZE(bridgeco_freq_table))
+>  		return -ENOSYS;
+> =20
+> +	/* The entries should be within the response. */
+> +	if (len < 5 || len < 5 + buf[4] * 2)
+> +		return -EIO;
 
- sound/firewire/oxfw/oxfw-stream.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Medium]
+Should the length check come at the start of parse_stream_formation(),
+before buf[0], buf[1], and buf[2] are read?
 
-diff --git a/sound/firewire/oxfw/oxfw-stream.c b/sound/firewire/oxfw/oxfw-stream.c
-index 858f4b8a4656..40f0267cd1d6 100644
---- a/sound/firewire/oxfw/oxfw-stream.c
-+++ b/sound/firewire/oxfw/oxfw-stream.c
-@@ -501,7 +501,7 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
- 
- 		err = avc_stream_get_format_single(oxfw->unit, dir, 0, format, &len);
- 		if (err >= 0) {
--			if (len < 3)
-+			if (len < 5 || len < 5 + format[4] * 2)
- 				err = -EIO;
- 			else
- 				err = snd_oxfw_stream_parse_format(format, formation);
--- 
-2.34.1
+avc_bridgeco_get_plug_strm_fmt() accepts FCP responses of 12 bytes or
+more and shifts err - 11 bytes to the start of buf, so len can be 1..4.
+Because parse_stream_formation() checks buf[0..2] first:
 
+sound/firewire/bebob/bebob_stream.c:parse_stream_formation() {
+    ...
+	if ((buf[0] !=3D 0x90) || (buf[1] !=3D 0x40))
+		return -ENOSYS;
+
+	/* check sampling rate */
+	for (i =3D 0; i < ARRAY_SIZE(bridgeco_freq_table); i++) {
+		if (buf[2] =3D=3D bridgeco_freq_table[i])
+			break;
+	}
+    ...
+}
+
+when len is 1 or 2, reading buf[1] and buf[2] accesses bytes past the
+response length (stale FCP request header bytes in
+fill_stream_formations(), or out of bounds if a caller passes a buffer
+sized to len) and returns -ENOSYS instead of -EIO.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202070452.7325=
+25-1-maoyixie.tju@gmail.com?part=3D2
