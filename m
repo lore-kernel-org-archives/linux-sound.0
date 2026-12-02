@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221237;
-	b=FtZ/R4i24B3+1t0DsRBcERUwAU9JNatOs7FSiO4XtpulNM3h/h7GSTTDNgsMWcHYWerf
-	 MksJfRR2R9SoQypW8Vj+y+uNZahO1pwPjD9YCFFP/SXUqC5KR+yg+RbzH79FjXNzhVfMU
-	 NUikc78Pelc2fGKzjbuIf7U3CwjYfHAutjMLXVCEaGRtuVECqK94V/mGHl2dyf1KbvgGM
-	 A+kmItR6OL2FVmwjeU15Fxpl+iNLh7ICk2O/MttrTHywv5GqevI8hDksgVgKn/1rzHEbd
-	 n2UKZOTpiTYBuntpDtIG2uoErCao1zjVbuC7iyKjDf7vvXMgimc1Twukt089ESLRyEg==
+	t=1796221292;
+	b=HswGT2pkPqHFaabzLgMnQDiendgvz2bnJqHFyWudwH+LFLIwLfWXolSTNyFqNIWIw5do
+	 M0FMhXQD9A/gcmDZEpad5xIcn+Gxn2ObitiGM80Bmj15C6bisYLtMimxuAsPQ7Z4vJ+GM
+	 mOWw4BCYXyq/49GuHznjdFPtLtaOHbSXYMniTDWnu35IHpIPFo8elnWFtMa0/KYOt6PDn
+	 diQX9jitTAyYKH/cQFSNCGSowbnXizBzRnO3fnZYJZidmXbAKVsxtsZunT377jExckYWl
+	 PFfGcGJ+NiRUYuMLn5QP7Bph32Gqtp2NGK0YAEVUl+Ix6IVLYfm+Igp0M8SQMFTKaYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221237;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
-	b=3rMXlLcuIkDpvaY2ZmfTK9NI62O6IpbpaGYlNs+YDbl+j/XUGi4B5ngTcdy0/GrxMYby
-	 ZMlzFoKVgGTuYQdX+OkeN0JL/t4xGoiqEsDGShFIQ5qD7Y/vnybGVaJQzMNTC7E3Y281q
-	 iqVvN1RY0u65mpaq9sQuxH1XtCU/KUsN0OjxfTk1UE4upcqrx0e8iHX32cFkb28pivxUC
-	 12WbyktMMnCSdLZd75VtVUYJjd/HFWfJyG5bMRmK3ldCCF3ijokR4oyVeFILkbkPwqO2v
-	 vHskmrJd+zYW86KB0hzDGt9oPaO9Y9IYnWLhJ1iE3R7G5rTq/QKalrDQEWzAFioHRPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221292;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=tN81iRo8jMjMSoMRQlEep99zF82NfVVCXuK8viPAUrg=;
+	b=QTDVHC0SBlWp3wYBWIeM1OPpA3Ek5xLRUW8V3rwj4iOHOAMe+xC09YnbNs+5RFLIDAJz
+	 +X4o1LkitLGIxZrB/0c7k1/vbIKA0GIB5DlfKXXeqo6Rcwh2scVFCIgmALrwib9tJ+ey/
+	 MlshjKHl5pPsBVO9UdVoaEp8dLPzT2XfFPxVtfwjWrgUqTGolIWlLcrn8GKO/zTe70gDc
+	 2yvieIQMmsAVGAZh9AuIPv5B7T+FJFh4dx3oeLHVYqYOGfG/ZoE43DlmJ1LK0U9YgDFjx
+	 niOTYIttNqnOPnnbDpBLzNtKZm2INZ4IdjLKbvm88Om/HT2sx56T+VB5HUkMQg1TX6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POF9Y866;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9343F606A335;
-	Wed,  2 Dec 2026 14:20:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9343F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CBA606A31A
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 14:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id CCEAC2258B;
-	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
-	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
-	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
-	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796221234;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
-	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
-	W6NRkJnFO0bSt1BQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
-	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
-	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
-	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796221234;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
-	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
-	W6NRkJnFO0bSt1BQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 709AB13505;
-	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ytg7EDIpEGtbWAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 14:20:34 +0000
-Date: Wed, 02 Dec 2026 15:20:33 +0100
-Message-ID: <87se0fwyq6.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POF9Y866
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E75C1F00896;
+	Wed,  2 Dec 2026 14:21:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221292;
+	bh=tN81iRo8jMjMSoMRQlEep99zF82NfVVCXuK8viPAUrg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=POF9Y866mYrPlGtudiBZXyOAilZvmkK7tyfsijirZQcrsfUaC1MYN5hZeSuwtjdI9
+	 tASe/px9gak5aCF0IzqQmF6rpNKAAfjrzCs19xqCG5IrJGgx8Vx9l/jfZ05oQWALyx
+	 bwn2qYStZnNSrzo8KlI7DQkwpSESW6PGjHN5eF/gYRRFNl+xh2w5ha9HlJ16J+fr6N
+	 rCazKguY9Vc1SzIFhDTfajZd6J+kW/TZh1wLMyAi4ubnHI87GPZkBAEorXoHqrCjN0
+	 1MFkglzUV7/RkeA12+H6jcTQe+9p6Bmw1XEDiT5Dtz4sq5S9Dw3U5A44Gbt+oJIAB2
+	 35hk9kpLw+RIw==
+Message-ID: <sashiko-outbox-245949@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of
+ mmap_count check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Abdelmoemen" <ahmedabdelmoumen05@gmail.com>
+Cc: linux-sound@vger.kernel.org
 In-Reply-To: <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
 References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
-	<20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+ <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:21:31 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,57 +60,113 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
 
-On Wed, 02 Dec 2026 15:01:15 +0100,
-Ahmed Abdelmoemen wrote:
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: pcm: removing is_oss_stream() in hw_params_state_check()
+  wedges OSS mmap
+- [Low] ALSA: pcm: Fixes trailer in commit message cites refactoring
+  commit 92ee3c60ec9f
+--
+
+commit 421134d72db5ebc0315596afb99aa7522ec2fe0d
+Author: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+
+> ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+>
 > hw_params_state_check() skips the mmap_count guard for OSS streams via
 > the is_oss_stream() condition. This lets hw_params run while userspace
 > holds a live VM_PFNMAP mapping obtained through /dev/dsp.
-> 
+>
 > remap_pfn_range() mappings (VM_PFNMAP) carry no page reference counts,
 > so the kernel cannot revoke them when hw_params reconfigures or
 > reallocates the DMA buffer. The buffer can be cleared or freed while
 > userspace retains read/write access to it.
-> 
+>
 > Removing the bypass restores the intended safety invariant: an OSS
 > caller holding a mapping gets -EBADFD on reconfiguration, the same as a
 > native PCM stream. Reconfiguring the buffer under an active mapping is
 > never safe regardless of stream type.
-> 
-> Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free calls")
+>
+> Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and=
+ hw_free calls")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 
-The same fix is already on sound.git tree for-next branch.
+[Severity: Low]
+Does the Fixes: tag point to the commit that introduced this bypass?
+92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free
+calls") only wrapped the existing !substream->oss.oss check in
+is_oss_stream() and moved it inside the stream lock, whereas the check
+itself dates back to 1da177e4c3f4 ("Linux-2.6.12-rc2").
 
+> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> index 897975e43a9bd..d77045aba17b6 100644
+> --- a/sound/core/pcm_native.c
+> +++ b/sound/core/pcm_native.c
+> @@ -784,8 +784,7 @@ static int hw_params_state_check(struct snd_pcm_subst=
+ream *substream,
+>  	case SNDRV_PCM_STATE_OPEN:
+>  	case SNDRV_PCM_STATE_SETUP:
+>  	case SNDRV_PCM_STATE_PREPARED:
+> -		if (check_mmap && !is_oss_stream(substream) &&
+> -		    atomic_read(&substream->mmap_count))
+> +		if (check_mmap && atomic_read(&substream->mmap_count))
+>  			return -EBADFD;
+>  		return 0;
+>  	default:
 
-thanks,
+[Severity: High]
+Does removing !is_oss_stream(substream) here break OSS parameter
+reconfiguration after mmap() and wedge the OSS substream?
 
-Takashi
+The OSS emulation layer supports changing parameters while /dev/dsp is
+mapped: snd_pcm_oss_period_size() clamps oss_buffer_size to
+runtime->oss.mmap_bytes, and snd_pcm_oss_change_params_locked() forces
+direct mode and SNDRV_PCM_ACCESS_MMAP_INTERLEAVED when substream->mmap_count
+is non-zero before invoking SNDRV_PCM_IOCTL_HW_PARAMS:
+
+sound/core/oss/pcm_oss.c:snd_pcm_oss_change_params_locked() {
+    ...
+	if (atomic_read(&substream->mmap_count))
+		direct =3D 1;
+	else
+		direct =3D substream->oss.setup.direct;
+
+	_snd_pcm_hw_params_any(sparams);
+	_snd_pcm_hw_param_setinteger(sparams, SNDRV_PCM_HW_PARAM_PERIODS);
+	_snd_pcm_hw_param_min(sparams, SNDRV_PCM_HW_PARAM_PERIODS, 2, 0);
+	snd_mask_none(&mask);
+	if (atomic_read(&substream->mmap_count))
+		snd_mask_set(&mask, SNDRV_PCM_ACCESS_MMAP_INTERLEAVED);
+    ...
+	snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DROP, NULL);
+
+	err =3D snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_HW_PARAMS, sparams=
+);
+	if (err < 0) {
+		pcm_dbg(substream->pcm, "HW_PARAMS failed: %i\n", err);
+		goto failure;
+	}
+    ...
+failure:
+	if (err) {
+		runtime->oss.params =3D 1;
+		snd_pcm_oss_release_buffers(substream);
+	}
+    ...
+}
+
+Because the OSS parameter setters (such as snd_pcm_oss_set_rate() or
+snd_pcm_oss_set_fragment1()) update runtime->oss and set
+runtime->oss.params =3D 1 without checking mmap_count, rejecting
+SNDRV_PCM_IOCTL_HW_PARAMS with -EBADFD sends
+snd_pcm_oss_change_params_locked() to the failure path after dropping the
+stream.  That frees the OSS buffers and leaves runtime->oss.params set to 1
+while mmap_count > 0, so every subsequent OSS ioctl that calls
+snd_pcm_oss_make_ready() or snd_pcm_oss_get_active_substream() re-enters
+snd_pcm_oss_change_params_locked() and fails with -EBADFD.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202140117.1164=
+633-1-ahmedabdelmoumen05@gmail.com?part=3D1
