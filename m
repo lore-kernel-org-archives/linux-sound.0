@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181106;
-	b=ksxjPCRFOy4Qazb6Tx8Y4solncLsI+u6ZLnoPaEEYoZFfV2v4Kl/oAe5dlaHux7qsn4C
-	 jA5heCIv5m6Fxvj+82Vxvi1bZXZ4u/YpqWJue49diyhvH4QL68M+ckNcF1k3g3iTkMWHi
-	 2OExPrgW1hP8Odfbqnim8NkefIYiPViSOpWh+mVsNG/lNWAAnqogFlwcrgIVfYp7tmHjm
-	 00ACEVVIvWXCUbxBXeCDm1NQwzhw0Hs7t3ELdfaU1dCNM4qd7jLla8fsacsztHRhntI42
-	 UvfzRAidvxfHRVIjzpZYDVVqdXiOHY2iSl70O78+bkj1HuoZ4vy/3NzZsV5LvTEEXqw==
+	t=1796181134;
+	b=hgN5Xd8vEeVMtgiSW6UO175D+Grn7TfZqQofeax5T4WovRnFwGLLX2K40NM6y9fdhfvl
+	 1ZuLCAjRtr0hFk+C2sasmEhhY0UAMIIexBlLVY7me/zmFbFjK5oEl2zCe+5KGG3gw+68Q
+	 v1e5YMSEmwi00X2tTMaBmNmA96gHgy7L+taJwi0rSWUwGxLn+6TRXDNMo6ym7gOT8wsPp
+	 ITFdFhvbYlVdBWo9b1j4cP7n5qOTtUs8RIrWTU7tH2COyaVNHJksvdT1Ndt4nfYGL0QUe
+	 8ywdWa8HsFn0ZcuNmtSOOVPMD7XwBZF83SIySVVZxWkoJoAT2EWV9UcsYbqu9ByZvTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181134;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=h7OUO4nOGBTbfXOcigue5MG9JiUaomKpUQAY3q7U0O8=;
-	b=cunpe7aUCRqt4D7cZLXj8qN2Jv3bJ/JL+gznmnzYAikGhY8Q24h/BU1/+5wMR3cCpLwh
-	 RQ6obiNSBpqvHNsVeh1/ggsK1HEFEZEgHx3WNiypB5dYOr+B5bkuVXeVSAApvLPQc+uG6
-	 +P279iIx9AyFY8yzNevL0B3L+Yp15NDxcvuQXkcwMrFKeZjJcX3u7H066E+8kNo0sI9lq
-	 g9qZoGDBh2O+SI46to2ZIBPGp2gA8ETjEpOhHiKM6xfK5KVTXqnDZh+fq/+JapkCUjGla
-	 9bnJzDpeasoQRp3d+KdzDzzrjk03L1JlD8zOfUvz1LcTowdjoS7UP5kSsszeMm+MkmQ==
+	bh=W6uaNwFmZZFsy5CMCCZtIUWzr4pV2c6gvleJIa0gpls=;
+	b=bF+HDC4qoZmT54SiyoppNR/XNKhyH4daMdSgnO3XHmbfaBOe2sZo6am5yj/F7CP/0Phn
+	 sY4Mzn91ZyAEqAAMzYn+VT6o1aP5DjKiTgf5TyIgYIZAUKg+rsCoPpaOy7ZQLyCiSIYNI
+	 B7eDEMGnqI9Slx+dbPaO4txWQEZhNgbNBIhsSUhwtd08TOtR35l9mKJwrmzbBw7pjqZEP
+	 EIOHDKZB11qwieFnW0v4rik/15erpTgEeB6ibbPplbmgWrWuZlsWnDpIF6b8o8eayDr0z
+	 I0UVMGWvK6HSNdyDG5Lfv2LTWLWD4rMhorcCecKjIGMn+ZkVvYUNcz0mQUEicAsVwUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
 	arc=none smtp.remote-ip=46.101.248.176
 Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A31F606A31A;
-	Wed,  2 Dec 2026 03:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A31F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 870C7606A31A;
+	Wed,  2 Dec 2026 03:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMDWHtBujA9remY4AA--.20668S2;
-	Wed, 02 Dec 2026 11:11:42 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id IQEQrMB2Ww6JjA9rBK8SAA--.2760S2;
+	Wed, 02 Dec 2026 11:12:09 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S7;
-	Wed, 02 Dec 2026 11:11:40 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S8;
+	Wed, 02 Dec 2026 11:12:02 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: vx: serialize pipe lifecycle against the threaded IRQ pipe walker
-Date: Tue, 02 Dec 2026 10:10:06 +0800
-Message-ID: <20261202101006.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: sb: wait for the period timer before freeing the pcm private data
+Date: Tue, 02 Dec 2026 10:11:07 +0800
+Message-ID: <20261202101107.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,11 +50,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMDWHtBujA9remY4AA--.20668S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAFy8Aw4kZr48ZFWDCF4rZrb_yoWrWFWxpF
-	WDu3yUZrWxA3WIyrnrtwn5ZF13Aw1xKFWrKa1jk3WYvwnxK34YvayUAF1YvFWSkrW8CFyS
-	vrZ3X34rG3s8AF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:IQEQrMB2Ww6JjA9rBK8SAA--.2760S2
+Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxJrW5XrWUJrW5CFW8KFWrGrg_yoW8GFW8pa
+	1rWF1fKryfZryxWFn7Jw1kuFy8Jw4fta4qkw17uw4ayr4rWr10vFyUJr43WF4ak3ykCFnx
+	ArW8Jr9rWrZ3CaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
@@ -70,113 +70,38 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxAFy8Aw4kZr48ZFWDCF4rZrb_yoWrWFWxpF
 	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-vx_pcm_playback_close()/vx_pcm_capture_close() unpublish their pipes
-from chip->playback_pipes[]/chip->capture_pipes[] and kfree them, while
-vx_pcm_update_intr() -- running from the threaded IRQ handler -- walks
-the same arrays unlocked and dereferences the pipes
-(pipe->substream, pipe->prepared, pipe->running, and the DMA path via
-vx_pseudo_dma_write/read).  pipe->prepared is set in vx_pcm_prepare()
-and never cleared anywhere, so a merely prepared stream keeps the
-transfer loop running across the close: the close side serializes with
-the IRQ thread on chip->lock exactly at a chunk boundary, kfrees the
-pipe there, and the next loop iteration reads the freed pipe.
+emu8k_pcm_close() kfrees struct snd_emu8k_pcm with no timer
+synchronization: stop_voice() uses plain timer_delete(), which does not
+wait for a callback instance that is already running, and the callback's
+snd_pcm_period_elapsed(rec->substream) runs outside rec->timer_lock.
+A close (or a driver removal freeing the substream) that lands while an
+instance is in flight reads rec->substream from freed memory; a freed
+callback that still re-arms puts a freed timer_list back into the
+wheel.
 
-Add a pcm_lock to struct vx_core and take it where pipes are
-published, unpublished, freed, walked, and refcounted, with a uniform
-pcm_lock -> chip->lock ordering (chip->lock is taken inside the held
-pcm_lock by vx_send_msg() and the DMA transactions; nothing takes them
-in the reverse order).  Also clear pipe->prepared on trigger STOP so a
-stopped stream no longer enters the transfer loop.
+Use timer_shutdown_sync() in emu8k_pcm_close(): it waits for an
+in-flight instance and marks the timer so a late mod_timer() from the
+callback is ignored.  In the common (already stopped) path it returns
+immediately.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
- include/sound/vx_core.h    | 1 +
- sound/drivers/vx/vx_core.c | 1 +
- sound/drivers/vx/vx_pcm.c  | 11 ++++++++++-
- 3 files changed, 12 insertions(+), 1 deletion(-)
+ sound/isa/sb/emu8000_pcm.c | 1 +
+ 1 file changed, 1 insertion(+), 0 deletions(-)
 
-diff --git a/include/sound/vx_core.h b/include/sound/vx_core.h
-index ca87fa6..f6abe53 100644
---- a/include/sound/vx_core.h
-+++ b/include/sound/vx_core.h
-@@ -151,6 +151,7 @@ struct vx_core {
- 	const struct snd_vx_ops *ops;
- 
- 	struct mutex lock;
-+	struct mutex pcm_lock;
- 
- 	unsigned int chip_status;
- 	unsigned int pcm_running;
-diff --git a/sound/drivers/vx/vx_core.c b/sound/drivers/vx/vx_core.c
-index 52b9340..8f34267 100644
---- a/sound/drivers/vx/vx_core.c
-+++ b/sound/drivers/vx/vx_core.c
-@@ -789,6 +789,7 @@ struct vx_core *snd_vx_create(struct snd_card *card,
- 	if (!chip)
- 		return NULL;
- 	mutex_init(&chip->lock);
-+	mutex_init(&chip->pcm_lock);
- 	chip->irq = -1;
- 	chip->hw = hw;
- 	chip->type = hw->type;
-diff --git a/sound/drivers/vx/vx_pcm.c b/sound/drivers/vx/vx_pcm.c
-index d9b9458..8d4fdf6 100644
---- a/sound/drivers/vx/vx_pcm.c
-+++ b/sound/drivers/vx/vx_pcm.c
-@@ -525,7 +525,8 @@ static int vx_pcm_playback_open(struct snd_pcm_substream *subs)
- 	audio = subs->pcm->device * 2;
- 	if (snd_BUG_ON(audio >= chip->audio_outs))
- 		return -EINVAL;
--	
-+
-+	guard(mutex)(&chip->pcm_lock);
- 	/* playback pipe may have been already allocated for monitoring */
- 	pipe = chip->playback_pipes[audio];
- 	if (! pipe) {
-@@ -564,6 +565,7 @@ static int vx_pcm_playback_close(struct snd_pcm_substream *subs)
- 
- 	pipe = subs->runtime->private_data;
- 
-+	guard(mutex)(&chip->pcm_lock);
- 	if (--pipe->references == 0) {
- 		chip->playback_pipes[pipe->number] = NULL;
- 		vx_free_pipe(chip, pipe);
-@@ -749,6 +751,7 @@ static int vx_pcm_trigger(struct snd_pcm_substream *subs, int cmd)
- 		vx_stop_pipe(chip, pipe);
- 		vx_stop_stream(chip, pipe);
- 		chip->pcm_running--;
-+		pipe->prepared = 0;
- 		pipe->running = 0;
- 		break;
- 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-@@ -901,6 +904,8 @@ static int vx_pcm_capture_open(struct snd_pcm_substream *subs)
- 	audio = subs->pcm->device * 2;
- 	if (snd_BUG_ON(audio >= chip->audio_ins))
- 		return -EINVAL;
-+
-+	guard(mutex)(&chip->pcm_lock);
- 	err = vx_alloc_pipe(chip, 1, audio, 2, &pipe);
- 	if (err < 0)
- 		return err;
-@@ -954,6 +959,8 @@ static int vx_pcm_capture_close(struct snd_pcm_substream *subs)
- 	if (! subs->runtime->private_data)
- 		return -EINVAL;
- 	pipe = subs->runtime->private_data;
-+
-+	guard(mutex)(&chip->pcm_lock);
- 	chip->capture_pipes[pipe->number] = NULL;
- 
- 	pipe_out_monitoring = pipe->monitoring_pipe;
-@@ -1084,6 +1091,8 @@ void vx_pcm_update_intr(struct vx_core *chip, unsigned int events)
- 	unsigned int i;
- 	struct vx_pipe *pipe;
- 
-+	guard(mutex)(&chip->pcm_lock);
-+
- #define EVENT_MASK	(END_OF_BUFFER_EVENTS_PENDING|ASYNC_EVENTS_PENDING)
- 
- 	if (events & EVENT_MASK) {
+diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
+index d2ca70a..3aeef31 100644
+--- a/sound/isa/sb/emu8000_pcm.c
++++ b/sound/isa/sb/emu8000_pcm.c
+@@ -246,6 +246,7 @@ static int emu8k_pcm_open(struct snd_pcm_substream *subs)
+ static int emu8k_pcm_close(struct snd_pcm_substream *subs)
+ {
+ 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
++	timer_shutdown_sync(&rec->timer);
+ 	kfree(rec);
+ 	subs->runtime->private_data = NULL;
+ 	return 0;
 -- 
 2.43.0
 
