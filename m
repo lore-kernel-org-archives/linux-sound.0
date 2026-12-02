@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181319;
-	b=KSz897AmIsQ4ve0M1PoBu1Z5kXJpN7crRrRkUzxKIpPgU03111T3U7N0Ub2rGbHgIu9b
-	 T5qPe9ZLo3EpVN3koKT3znh+sU3Wljd9cxlHh2QasP0cwDKoZcROaAUsssh8QdGJM0TIC
-	 b3brZcVBxlanjeO9VjVeBINk0og68JO1Iljx6ibOV4xsd4Y/p8t1Pwvhpevrmyb00Hihb
-	 hAN7eOlCfjVdO3QSXrjN5tsJuYfzrvR95C8vlyAOtVwWqwJCzg5+qCmOzCI+U9LNLKMfk
-	 8UELoZQMyPGVnopoOSC89CcFGLuL8xJb3o7TEzIcbLbu6YBtjeXqltjeHfrXsFUNJcw==
+	t=1796181324;
+	b=XEYAlB8rJD3bQKonvEO4e7O5elfoLVj2plPTsT+bcOyF6JWtCYHaVmzlzxoJ49CWVY4F
+	 hXK5BSJdT8iDeM9+cGqkmYS+2cNDt3y+xov3lEwYM7ivst9WAC0PAaF0AkY9Mfk9n46tb
+	 V4p2R7MnwZL37gxoFGYzBFQux5pCUn5POLLs/eg00o+Q0kMQaQ1DDCsSMTrMfr0O6yts1
+	 SLl26c/TPa1hgL+S0hvBnfik/DzcfwWaR7PSu+7JwLKXqYjEus+b/zFmq9iPvwAW187ml
+	 Rtp9ElvpmIBsw+50h7h35H6hSfdJkaXkMDabdbS+5q0x3pkg8GfhmLPJEC9dBRwUdKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181324;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eQekr1fBditgQ/G18Hz7/RWxJCEIZvljNvm9VSnbmyg=;
-	b=GV45PPmJJqLKnZfpjY4tK0EzDk9a7F5CyjMXZllWhQdYYuPi5DvspG7I4wpPjgr8kuZ4
-	 Y3uomuuUHPgYQBobEWIm5k74t45eUx8U+Ffcx7EF83X2s6+A6XNbw4ssyApBeq84fc+v6
-	 fZ/MW8/u01D+nOrkpUqhv1oUUOa6SJuTI7S1OQbCQq+LVcPlgbEF/IzKPzkK21qOXoiza
-	 ErzM1oJfLc2ljEbQl5HqGOZFibCqvnMjzL7M6kr8o5ug+lEXy5cJzqKJPh+uk/HQWBEi6
-	 vpwwE5xQzI+2z+9H12YjLSq1Za1krutR0wxo8VaQUN0cZYl8PFXMHs6p8duSqQASsZg==
+	bh=SBY1uhN7EEYkLd3q+vsDDnRvyDj/ee0fCl2Fgolmh2I=;
+	b=f+5Xif8njxFV3L0877xgtBqSHmQOa2c9R9GPRbxDJ3hZBdzewmzm8Cq6BqPZtlp7K37Y
+	 ZcuAXZyOokSRfvDS0pnF4498RQO7y7qLm1z1CMFRsxpxBU7YYdkYpOWtU1fAzgMTgiHJw
+	 AKfvEgUUeUq4guMEAkgcYPvBKDLunXMAUuM3FAMN4r1f3gSM3rGEK+5rNILk8M42rxU6D
+	 DZMuipHFZ5K3wyzRJtsyjFVfpRI9O+rOe/fQlDJbp2Lo3Hw+Kl7QQHW/Bp+z8lGubZgvy
+	 s5DPsCk+EpTjvCOXP1QYcR/nuS6EzJztExjs7NyeD3LFnej9pGS4M8FEssBYkmRlvDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC873606A337;
-	Wed,  2 Dec 2026 03:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC873606A337
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E0F5606A31A;
+	Wed,  2 Dec 2026 03:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0F5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMCm6stCjQ9rj2w4AA--.7686S2;
-	Wed, 02 Dec 2026 11:15:14 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMAWXc5IjQ9rymw4AA--.7518S2;
+	Wed, 02 Dec 2026 11:15:20 +0800 (CST)
 Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wBX_BU3jQ9rGpg4AA--.26695S3;
-	Wed, 02 Dec 2026 11:15:12 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wBX_BU3jQ9rGpg4AA--.26695S4;
+	Wed, 02 Dec 2026 11:15:18 +0800 (CST)
 From: Hanxiang Xu <xuhx@hust.edu.cn>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: emux: drain open hwdep users before freeing the emux structures
-Date: Tue, 2 Dec 2026 10:12:31 +0800
-Message-ID: <20261202101231.1-1-xuhx@hust.edu.cn>
+Subject: [PATCH] ALSA: emux: expose the hwdep device only after ports are initialized
+Date: Tue, 2 Dec 2026 10:13:02 +0800
+Message-ID: <20261202101302.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -50,11 +50,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMCm6stCjQ9rj2w4AA--.7686S2
+X-CM-TRANSID:IAEQrMAWXc5IjQ9rymw4AA--.7518S2
 Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFWUJw1xXw1ruw1rJFWUurg_yoWrJw43pF
-	yDGrW3Zr4xXr12vw4YyF4DXFyvyF40kFW3KwnxAa4qvF9xArWrW3WUtr1qyF47KF4kWFWr
-	Wry0gwn5GFZ3Cr7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CFWUAw15JFW8uw1DXF4fXwb_yoW8AF1fpr
+	1UK3s8u397Jr43Aw4UAF1YgayxCFy8Gay2yw4kZ34jyr98Cr4rX348tr12yF45KrW8Cay8
+	WrW8Z3WkGFyfAF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
@@ -70,106 +70,56 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxJFWUJw1xXw1ruw1rJFWUurg_yoWrJw43pF
 	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
 X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-Opening a hwdep device of the emux wavetable pins only the base-card
-module; the emux hwdep registers no open/release hooks, so an open fd
-keeps file->private_data pointing at the struct snd_hwdep and in-flight
-ioctls keep running against the emux structures while the sub-driver
-removal (rmmod snd_emu10k1_synth, or unbind which bypasses module
-refcounts) kfrees the hwdep, the soundfont list and the struct snd_emux
-itself -- snd_hwdep_ioctl() holds no open_mutex and
-snd_hwdep_dev_disconnect() neither checks hwdep->used nor revokes f_op
-(dynamically confirmed on v7.4-rc5, 113 UAF reports).
+snd_emux_register() creates and registers the hwdep device
+(snd_emux_init_hwdep() -> snd_card_register()) before
+snd_emux_init_seq() fills emu->portptrs[], and ignores the init_seq()
+return value.  A SNDRV_EMUX_IOCTL_MISC_MODE ioctl arriving inside that
+window walks emu->portptrs[i]->ctrls[] with portptrs[i] == NULL and
+causes a near-NULL kernel write (dynamically confirmed on v7.4-rc5);
+a failed sequencer setup additionally leaves the already-registered
+hwdep behind for the probe error path to free with possibly-open fds.
 
-Register hwdep open/release hooks that account for the fd with
-snd_emux_inc_count()/snd_emux_dec_count() -- which also pins the
-sub-driver module like the sequencer and OSS-sequencer paths -- and
-make snd_emux_free() wait until all hwdep users are gone before
-tearing anything down, mirroring the drain snd_card_disconnect()
-performs for whole-card removal.
+Initialize the ports (and OSS/virmidi) first and create the hwdep
+device last, so the device only becomes visible to userspace after
+everything its ioctls touch is initialized, and propagate the
+snd_emux_init_seq() error.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
 ---
 
- include/sound/emux_synth.h    |  2 ++
- sound/synth/emux/emux.c       |  3 +++
- sound/synth/emux/emux_hwdep.c | 22 ++++++++++++++++++++++
- 3 files changed, 27 insertions(+)
+ sound/synth/emux/emux.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/include/sound/emux_synth.h b/include/sound/emux_synth.h
-index 2c0a976..46fe2bb 100644
---- a/include/sound/emux_synth.h
-+++ b/include/sound/emux_synth.h
-@@ -99,6 +99,8 @@ struct snd_emux {
- 	int use_time;	/* allocation counter */
- 	spinlock_t voice_lock;	/* Lock for voice access */
- 	struct mutex register_mutex;
-+	atomic_t hwdep_users;
-+	wait_queue_head_t free_wait;
- 	int client;		/* For the sequencer client */
- 	int ports[SNDRV_EMUX_MAX_PORTS];	/* The ports for this device */
- 	struct snd_emux_port *portptrs[SNDRV_EMUX_MAX_PORTS];
 diff --git a/sound/synth/emux/emux.c b/sound/synth/emux/emux.c
-index 2a42d04..4352c57 100644
+index 4352c57..518019e 100644
 --- a/sound/synth/emux/emux.c
 +++ b/sound/synth/emux/emux.c
-@@ -32,6 +32,8 @@ int snd_emux_new(struct snd_emux **remu)
+@@ -107,18 +107,19 @@ int snd_emux_register(struct snd_emux *emu, struct snd_card *card, int index, ch
+ 	if (emu->sflist == NULL)
+ 		return -ENOMEM;
  
- 	spin_lock_init(&emu->voice_lock);
- 	mutex_init(&emu->register_mutex);
-+	atomic_set(&emu->hwdep_users, 0);
-+	init_waitqueue_head(&emu->free_wait);
+-	err = snd_emux_init_hwdep(emu);
+-	if (err < 0)
+-		return err;
+-
+ 	snd_emux_init_voices(emu);
  
- 	emu->client = -1;
+-	snd_emux_init_seq(emu, card, index);
++	if (snd_emux_init_seq(emu, card, index) < 0)
++		return -ENODEV;
  #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
-@@ -131,6 +133,7 @@ int snd_emux_free(struct snd_emux *emu)
- 		return -EINVAL;
+ 	snd_emux_init_seq_oss(emu);
+ #endif
+ 	snd_emux_init_virmidi(emu, card);
  
- 	timer_shutdown_sync(&emu->tlist);
-+	wait_event(emu->free_wait, !atomic_read(&emu->hwdep_users));
- 
- 	snd_emux_proc_free(emu);
- 	snd_emux_delete_virmidi(emu);
-diff --git a/sound/synth/emux/emux_hwdep.c b/sound/synth/emux/emux_hwdep.c
-index 14b990c..3240cbd 100644
---- a/sound/synth/emux/emux_hwdep.c
-+++ b/sound/synth/emux/emux_hwdep.c
-@@ -73,6 +73,26 @@ snd_emux_hwdep_misc_mode(struct snd_emux *emu, void __user *arg)
++	err = snd_emux_init_hwdep(emu);
++	if (err < 0)
++		return err;
++
+ 	snd_emux_proc_init(emu, card, index);
+ 	return 0;
  }
- 
- 
-+static int snd_emux_hwdep_open(struct snd_hwdep *hw, struct file *file)
-+{
-+	struct snd_emux *emu = hw->private_data;
-+
-+	if (!snd_emux_inc_count(emu))
-+		return -EFAULT;
-+	atomic_inc(&emu->hwdep_users);
-+	return 0;
-+}
-+
-+static int snd_emux_hwdep_release(struct snd_hwdep *hw, struct file *file)
-+{
-+	struct snd_emux *emu = hw->private_data;
-+
-+	atomic_dec(&emu->hwdep_users);
-+	wake_up(&emu->free_wait);
-+	snd_emux_dec_count(emu);
-+	return 0;
-+}
-+
- /*
-  * ioctl
-  */
-@@ -127,6 +147,8 @@ snd_emux_init_hwdep(struct snd_emux *emu)
- 	/* The ioctl parameter types are compatible between 32- and
- 	 * 64-bit architectures, so use the same function. */
- 	hw->ops.ioctl_compat = snd_emux_hwdep_ioctl;
-+	hw->ops.open = snd_emux_hwdep_open;
-+	hw->ops.release = snd_emux_hwdep_release;
- 	hw->exclusive = 1;
- 	hw->private_data = emu;
- 	err = snd_card_register(emu->card);
 -- 
 2.43.0
 
