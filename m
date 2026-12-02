@@ -1,96 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796202420;
-	b=IfDcN+D1Cxl0sJRCVAUZ9p1gAPBZ/4Jf5mAwkSYkL/blW70IGdOUKnDyR07ZwqpZnEH2
-	 fb/WfZevI75NuRrFilH7krN7uQfWrNd8Qu5BDPJj9b27iO+4wdQDcc17Psb77vyY4Uybi
-	 tczz39OhZ1cPYhE0ZlkGUIgs5x/z2f9z3Ll8pxvGFj2WPkV634IwLAwp1nPFTV9MNknyR
-	 F+ue6TNYfPd0x31SJuoR1ydevUdchPEGoIMj37jRrZ3v3BFEpg5yAVZx+wC7o9qa3XuFH
-	 056Z+/rKx+cT9NA3iom+BsdCW0SHm4t96DRA5+V4XsFgbDSJJ1UKGXbN/trkq4+9Bhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202420;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yNqWEnvq1adF3bzfuVVmTsl2dTdzbG0UVv+3kAt4tYw=;
-	b=Z3qj7K4h0B/1caYb0IP67Zxq3GPtDDm2+snJ44zphYG+p1Ag86/FiZ8cOva60GHpkc0u
-	 KDOIINR+Ld7bLL8TH0UefQLL8HfJY+A840L3nyUn6Z2NxTBBkccDg/C3asL1zmfH2uBqW
-	 L/XYueE5FEDFQx8EiiYGJsl47JZp49c9W26WlMOV8HQnw2L3qg49ZbloIKMUfFi2SMtiA
-	 H47TNc/Ro08NjJfrwo8sIhnxjbgfTYzfmqs5dN3AFwFQyJL5BkrujS6uFMx1IZEdnF1im
-	 N52lHQ0NYTgdntClex+p9rud/GDC85xnd++iQiaFX2uST+PHNrtNVz0BHCaw0w8Uv4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=EvESbd9F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.15
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011015.outbound.protection.outlook.com [52.101.52.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796202509;
+	b=B9a+uNOjp8VPrD9OIs4N6Czt8IYQ6YcMXiW+0t5T6fBMntvWB5ISywPF1iAmnSsZUx8S
+	 gaWGxphRjEw+QavxAxXW4S8lttlncvnWHBPcWohmMA7Kv+IOGxe0jHM7shxiJy6LDFGVp
+	 KDrVmlCah2kfB5beBAyU00R4ujaQa3uGZlomtSZO8A56jEtyB85FpA9b6xzho0uVa75nf
+	 2qML1nl/geIFXZN0hrpYctAaqB8VpeyhmpgY800pC0aDuD6Ktr2DDUhgW+ZiQj3NqwTmt
+	 FjKBvbEKj6x/0Cx9CR7s9F4gJ8Jf/J0iiWAN19KT0IjKxxDXXNeaBh10fFmDe99gHdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202509;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=WihMZVDacPe/ooe+XexEz3k4F5JQ5Qpxi+Mc1aZ+RKM=;
+	b=jYXY0y7WBJrTKiwIf/+JdDZBq/Z6U5AjUvxtr33Xf4JXDtu2RdP316lkgsD+Xt8GdP7Y
+	 VoizV4BQxi98jwVatZdoxo1hYJywhWE4hCN0KyLsD8ACkckIJSfwOdKsSfjnp63e3Q3QS
+	 i0F54Mc9Bv1el/87HplDjrEZ2o0KVkVSdWv0bW8JtCYuUCtQg6gE3ZZaTltE488hO5nMc
+	 9uGtPuS/HeLg+KZC+vApfSNXFZRYspW9aoug49i0D++ORTQW2jhwtqv0HSPrvBWD2QrKV
+	 zYh/pXp7Xc+jGlJqrHJ+rn+KcYvJsiEyZFBv9IRcxsoCOo+BYVht+xKbljPjsc83esg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=meZ0I8VK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XxD1kZyF;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=meZ0I8VK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XxD1kZyF;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C43606A31A;
-	Wed,  2 Dec 2026 09:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C43606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D6C606A31A;
+	Wed,  2 Dec 2026 09:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D6C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=EvESbd9F
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E4JyOWw3KDmuCZMm15k3lXBCtkMPGsI09ciuCRvAV4yW51VWEFV52EmxL9adtcUUTFd4c8IKcOxiDhhtj66oOJBE+asEZ6MrVuhkvwWk/2w2AwLsAFv/qWB0XYf/gGeBnpOyT0oqxEtxFlEk11I5O1YkL59PgeWhXZma9kh+akhm9c2Bc3cIqxqc8BwMWChyqOxi3ihRcUitwzIb+lzP3U7F5mk9bd25d0jfU04p1Lm1XllG37vmse9TePa1py6DE+eoaHMzcayT+66xgus0IAK+GwwlXGhk1I1DHTdZRXFHL7bsZuC64BRU1/xWKZkeInduFtawUopn7gbnsxMzLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yNqWEnvq1adF3bzfuVVmTsl2dTdzbG0UVv+3kAt4tYw=;
- b=wWiYJRX7L8TscFh5L20r8cW9Z7Kvfe8A2mPBnXXkaXTFq/iCFI2N4NBtGKpk8QNAND3DtyqQXJOBvJpmVkbfG9WTwm2Z3faVtsXav23+e7k0jpsem/kXPXNvkBPrEmgZ4Ghz6zpo8mPjmoJuOW9hRQD1sd3yh3uLuVvCP2iyYVuf1a28x9fmlqhNbEKY1Xo1k1/1zJsZC+8GOzmKiYyuzrhPBXvLVBmHFkkgbeTcuQWVK8WsOrZJZl+ZcYKGFzBZ7HpBD2tX0FNYe77HJrhpaxwDZjxOsc/fk8t1Cr11in8Ow84N85WRe5vjANx4nfstY12TO/EGvDDVCG9XYSaniA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yNqWEnvq1adF3bzfuVVmTsl2dTdzbG0UVv+3kAt4tYw=;
- b=EvESbd9FfGgw9qoJoDtl5RRYGILsVP5PZvLWTmL7I1jGS1/jQyAQIK7aFGti+07fDYXIB8B1Dl+XWiyBjR5fPkMn5+UoFDfPCloIwOwSci2I/vM3m0qMkXeFMgPPyoL9G/enmEW96z1FdrFcrxvi5cpAu3yt5p5uuynLQ0FoNzI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by SA5PPFE3F7EF2AE.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:06:55 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 09:06:54 +0000
-Message-ID: <04eb6085-8934-4950-a1bf-632f2b5c6b3f@amd.com>
-Date: Wed, 2 Dec 2026 14:35:38 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/24] soundwire: amd: SoundWire manager driver bug
- fixes
-To: vkoul@kernel.org, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: yung-chuan.liao@linux.intel.com, Basavaraj.Hiregoudar@amd.com,
- Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
- Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- Poojitha.N@amd.com, lee@kernel.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0040.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1d6::6) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=meZ0I8VK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XxD1kZyF;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=meZ0I8VK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XxD1kZyF
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A295E22096;
+	Wed,  2 Dec 2026 09:08:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796202506; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WihMZVDacPe/ooe+XexEz3k4F5JQ5Qpxi+Mc1aZ+RKM=;
+	b=meZ0I8VKIZY2pbqOklnb4QwABRUgVuIJTPHr/NGt3AiGiI2tvANpkOqgL9ek0NZPgE6UXV
+	zuHWlhYaOWYPxjKG6D+seZwye3DJTppXvLG7sh61ukmEpqTWNvkNOUjHxDZGwOsXEwoCLg
+	xWYFsj+Knp0b8JJEF+g+hYmPzDh0/GY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796202506;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WihMZVDacPe/ooe+XexEz3k4F5JQ5Qpxi+Mc1aZ+RKM=;
+	b=XxD1kZyFifJBP5tfqWbrKUVcMABgElI6AHbJmF0mHCmVM8sh16jdqdyPJPhH3/b5pweKan
+	gWEgAi9bLOKbAuDA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=meZ0I8VK;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=XxD1kZyF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796202506; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WihMZVDacPe/ooe+XexEz3k4F5JQ5Qpxi+Mc1aZ+RKM=;
+	b=meZ0I8VKIZY2pbqOklnb4QwABRUgVuIJTPHr/NGt3AiGiI2tvANpkOqgL9ek0NZPgE6UXV
+	zuHWlhYaOWYPxjKG6D+seZwye3DJTppXvLG7sh61ukmEpqTWNvkNOUjHxDZGwOsXEwoCLg
+	xWYFsj+Knp0b8JJEF+g+hYmPzDh0/GY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796202506;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WihMZVDacPe/ooe+XexEz3k4F5JQ5Qpxi+Mc1aZ+RKM=;
+	b=XxD1kZyFifJBP5tfqWbrKUVcMABgElI6AHbJmF0mHCmVM8sh16jdqdyPJPhH3/b5pweKan
+	gWEgAi9bLOKbAuDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2E0913505;
+	Wed,  2 Dec 2026 09:08:25 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 8quLLQngD2vfFgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 09:08:25 +0000
+Date: Wed, 02 Dec 2026 10:08:25 +0100
+Message-ID: <87cxrkxd6e.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	Eric Curtin <eric.curtin@docker.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Olivier Moysan <olivier.moysan@foss.st.com>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Clemens Ladisch <clemens@ladisch.de>,
+	linux-sound@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [RFC PATCH v2 1/3] ALSA: Handle run-time PAGE_SIZE in PCM hardware tables and #if checks
+In-Reply-To: <20261202031733.1704898-2-ericcurtin17@gmail.com>
+References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+	<20261202031733.1704898-2-ericcurtin17@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,311 +127,389 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SA5PPFE3F7EF2AE:EE_
-X-MS-Office365-Filtering-Correlation-Id: d3e4bb9c-a650-4889-1043-08df50539bef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|6133799003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261009223027099003|261022113327099003|261021121427099003|261026140227099003|261022075727099003|261021123027099003|261026121527099003|261022105027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	poPVMF+FMuRrQ5gy5vCdH3LEC/Axr6fpBF0E4QyQeKCS429B86ZuX6J03hlNfk3qfTDAMWVnO/OqS2O7bux2ssuJ+SuJRph6tJFDI+6B1lurIjOj5+USsCw24HzzSpW0gyup0M51xYZNfJnq+9HuVTbAlOsQ4kN01EI8jydu2effuRl4vWYdhYE+GauhpnFh69KPFYk/5jjUKS2bDkOf0/j5t6A8iuLcqQCHPB7rCF+6F/R2p2xhsuu8wR+9cvqfW2TKUEZ9pWcgvKTN7UBgqH7Z4uk3/hu7d56kMOha4tExEiFjrwfearGHFEguAJvzR7z600jq2V0p2oQQRSfAL5fmD+CxYYCxDoFo0tsudcnpQGF95hDAcXgRt2zco5iIoM0if3IKEUrtS+ikqGd5obvl1x4mvs0TQIAr+LSZ9QiCpjpZSeUYGztZ5Lfp9yvGwGwaId2U/ncQOxsO5HP4zjMqbL5j4D2OXSMvnV1xBdPXJqfiKaygq1AFF+18mHVvX4b021AawkcyUVsqwCI7A6MKD3hCtSqqtTayUq+QncTZBP+b5cPd0KIPvzBL2GHAy0noeDgeavMUtcOJMjtP9WAKXv9CNRjqqoAUeRPRof/qeCWr9Fmi/IQWdoCpKhdJ
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(261022113327099003)(261021121427099003)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261022105027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?V0sxNWtGMXNUQTdTYllYZHplR1dnT2w1QmVlZzZ0UC9OejhqeGVXSWVDd2dz?=
- =?utf-8?B?N20wYldCaHN5ZXMvZnFMWkk3VmpBZXY4ZXVVQUg3SmRGV2R4RWNGWHU4TkEz?=
- =?utf-8?B?RUtXcnY4WDl0Kzd6Lzk5NWxQNVBzV3ErT24xeGNqMUs5MEVLbVRPTGdKMFZr?=
- =?utf-8?B?alVYUHVPNU55ZFozeVFzNGZZVXNpU0prT3AwaXFOM3BSWitpamxLa3ByeE02?=
- =?utf-8?B?ZXdkcWJ5eFV1QzluajZSVzdlZnhEY0Vrc1pTUldqeVBERlZOK0NYaXRTK2th?=
- =?utf-8?B?UE5VOGxhT1VqeGp6bkdUUStDb2JXU012QkVOUzNQL1gzL1djUVVLRkZpdEw5?=
- =?utf-8?B?QlZ0TnpWTG5KejgxTUZROEo4VFpyemcxSWdaMXFQMGluOGxleHNDVkxjRFdF?=
- =?utf-8?B?YnBpcmdmdktidlFhWlpFajlWbmNEenhyM2hENkpRbXdDRG1pSXlnRktKdENT?=
- =?utf-8?B?V20zLytvRU52UDlhMnZEcXcxcitlNytOVGtZT041aTlBWEd4OVpuYUwrbXFX?=
- =?utf-8?B?aXdLV1RvSTN3QTdydytQemtEZ21qY09DaVl0NEl4cExDOWlkOXRnWGpnQkdk?=
- =?utf-8?B?WnpNbEtYcW81UitSdzdCd0hiZlBBODhyUDBaekZIWGdMM3Q2bXZldlp0TVdU?=
- =?utf-8?B?cHVNYW0zQnBYSjNPWGE2SExQUVJnZGR0Wkd0Ri9NTzJUWER3OXh3anIyMmh3?=
- =?utf-8?B?SDZuUG1CMXhXVCtWVDRQa3IxdTlabFFKNXRtQ0xWN0VIMVNOaEZSWXErVUNT?=
- =?utf-8?B?cDY3OXN6YXJyUXJVZkRDTnhTMmRaNjBrNFhobDFOa2hVTEZMdXJJUG1RSFMv?=
- =?utf-8?B?RHBnak1SVmM5dTdjTTIxUW43cC9zQWtRNllBOTl2dTNSTkhGMGJLdjJsVVRB?=
- =?utf-8?B?Q29xeHlLa0piMWJIUVJDaFBBZ0dyT2VkNXJkNUZHZndmWkh2Yi84dGk5TTh3?=
- =?utf-8?B?cGgvd3RMV2l0SVRwMCtOMmlnUU1mbG1mZG5NN0svMythdXEvd2ZHcVVwcnVJ?=
- =?utf-8?B?K2pSSnZwWlF2VmVndjNTOWd4YkpGbTdENm4xM1FHLzRFWmQyaUV0djI4dFVh?=
- =?utf-8?B?ZEsrY2lpcWlIVUxmTmZQV2g2VHZoZjZjcm5KL05QUkhaZHVHL0JnYWtwYkQ5?=
- =?utf-8?B?MEJpclQ2VEVleEo5b1BEakF3K0F4ZURvTEpFcHVJV3NDbGR1Yi9nVVpVcEMw?=
- =?utf-8?B?eGZvUmZaM3QzZWVJRVVxUHBDUGpHdnF4VHdzRXVYcTZYVUZrQlVZSmNkdkdo?=
- =?utf-8?B?R1BqdjNMS1dsMm0wTHNxVHF0emVuSUtZTHVQaWIwaG5GbkVTZnpyY1BrZzBI?=
- =?utf-8?B?WWVzMDduMU0rVlAxb3U1cnYxTmFMQjZpSlA4Tlozb3poeWRSMzZTYVkrUjNW?=
- =?utf-8?B?ZGJubXp4b2JWTkVzSEd0Z2hTR1pqMHpkYmJnSHdWTmF0dlpqQ1dPM0dyS3Fw?=
- =?utf-8?B?NllmZ3BhSThxRXhuNldtZ3dBS0Y2eXFDOHpnUmI2SnBwY2JGVlNCVDdUK3Yw?=
- =?utf-8?B?eS9VazBXOExzeFdNajZodmZUVGJlV1pKM3hVT29XV216RjNoNHRReHdad0tn?=
- =?utf-8?B?SlFUdEJwelEzWU1EVFV5cWdDeDhkbVdhS2dsYzRhaklOb0c1ZlptVTlNcU5W?=
- =?utf-8?B?cnJpbjQ0R3F1OThKaGJGS0NiUFBycG9aTW03WVNDcUVsUGhpL29uRE1Ebk9v?=
- =?utf-8?B?RUZKemVlZ0h6MXU0SUpUVWNzUTBOQS9DSlJwWEpkWW9RYWdkWFFtTkc1QUZj?=
- =?utf-8?B?WlU2V2kvTVJ4NnJaL3IxZnc5eVB5aGFYeHl5ZkNjZmhMbWE3bnkzV3h2ZUVM?=
- =?utf-8?B?WjZEcFMzVmdlT01BcnVMSzUranQ0NXAzNWJ5ZkJaNDlCRDZnU2MvNS8xdmZl?=
- =?utf-8?B?N3RQcDJLdit2cjFObWJWTklsWjJOOHpxRU1oRlN0NE8xV0toblpycExuYzZE?=
- =?utf-8?B?Nyt2aFFnSmJrQkNGcEpYenBzUWVHY2dwWUlqajFZZHljMXZUTEtvMkp2bUtM?=
- =?utf-8?B?NVVQZURmVlNXSFd4Mllranl0VXZyTHJoSVdMWWRUTXFzWnVnc1F6U0dGd3Vw?=
- =?utf-8?B?K2VvUUZlUXBvaW80SmtlSDFnUUFzaDNUQ0lIVFJWb2hPU2F4b3FYYU9hRUVT?=
- =?utf-8?B?N0NwWFB6K1ZtZGtZc1puU3RvdGdMVS9CZk5wLy9uRnB6Vmk5S1U1RUI5QmxE?=
- =?utf-8?B?WGJBeEw0d3NJVlJqeDQ2OTh3bEw3dW5wdVNGYTZuZ21wcVFRQytiVVNaVjdu?=
- =?utf-8?B?dDVYRCtlcDJZbldpeDVocmJZUjc0V0NmTHlkRTUzcEhsV2ppSjljamJtRTJh?=
- =?utf-8?B?UkYra0dsVTR3c2k4Z3dFeWNSdW4wT0RMNWpGRzlyUFlKcnltYUU4UT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d3e4bb9c-a650-4889-1043-08df50539bef
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:06:54.1050
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TJSZ/4O698eUoCa43CdZpPVYwjLLWT/JwUFrmSA+yceMvWJvhqwU/+QIXcqPoqy8k6qhZRrxZl113/9LqQsIZA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFE3F7EF2AE
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-11.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[vger.kernel.org,docker.com,perex.cz,suse.com,gmail.com,kernel.org,realtek.com,linux.alibaba.com,foss.st.com,ladisch.de,st-md-mailman.stormreply.com,lists.infradead.org];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -11.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: A295E22096
+
+On Wed, 02 Dec 2026 04:17:27 +0100,
+Eric Curtin wrote:
+> 
+> From: Eric Curtin <eric.curtin@docker.com>
+> 
+> With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
+> constant, so it cannot be used in #if, in static const initialisers, or
+> to initialise module parameter defaults.
+> 
+> - seq_midi: define output_buffer_size and input_buffer_size with
+>   DEFINE_GLOBAL_PAGE_SIZE_VAR(), so the module parameters default to the
+>   run-time page size.
+
+I believe this should be rather replaced with a constant 4096 (better
+define some constant, of course).  Those buffer sizes have nothing to
+do with the actual page size.
+
+> - Define the static snd_pcm_hardware tables in riptide, bcm63xx,
+>   rt5677-spi, sprd, stm32 i2s, sai and spdifrx and adfsdm, and the
+>   snd_dmaengine_pcm_config in stm32_i2s, with
+>   DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST().
+
+I guess those could be replaced with PAGE_SIZE_MIN.  It can be more
+consistent.
 
 
+thanks,
 
-On 11/24/26 14:18, Vijendar Mukunda wrote:
-> This series collects bug fixes for the AMD SoundWire manager driver
-> (ACP6.3/7.0/7.1/7.2). The patches address correctness issues across
-> six areas. Patches 9, 12, 13, 15, 20, and 21 fix issues reported by
-> Lee Jones <lee@kernel.org>.
->
-> Wake interrupt handling (patches 1-8): fixes reported on OEM platforms
-> running ACP6.3/7.0/7.1/7.2. Consolidate pad register macros into
-> amd_init.h, add correct SCHMEN/OE programming for ACP 7.0/7.1/7.2,
-> introduce D0/D3 PM pad helpers, track full pad teardown across
-> suspend/resume, fix missing wake interrupt and group wake-arming calls
-> in runtime suspend, fix the IRQ thread dropping STATUS_0TO7 on
-> simultaneous wake and state-change events, remove the spurious
-> STATUS_8TO11 clear in amd_sdw_process_wake_event(), and fix a missing
-> wake interrupt for ACP6.3 in POWER_OFF suspend.
->
-> Command response handling (patches 9-11): fix silent widening of
-> -ETIMEDOUT to u64 (reported by Lee Jones), cache the last successful
-> PING result to avoid spurious disconnect warnings on transient timeouts,
-> and add lockdep_assert_held() to enforce the msg_lock contract.
->
-> Work-queue and driver lifecycle (patches 12-16): fix drain ordering in
-> the remove path and defer dev_set_drvdata() until after INIT_WORK() to
-> close a concurrent-remove window (both reported by Lee Jones), guard
-> pm_runtime_disable() against unpaired calls, guard IRQ work execution
-> with the interrupt_enabled flag using WRITE_ONCE/READ_ONCE, clear stale
-> ACP_SW_STATE_CHANGE_STATUS registers before re-enabling interrupt
-> delivery, and add explanatory comments in amd_disable_sdw_interrupts()
-> and amd_sdw_irq_thread() (reported by Lee Jones), and fix *sdw_ctx leak
-> when sdw_amd_startup() fails. Companion NULL-check patches are already
-> merged in Mark Brown's ASoC tree:
->    34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences with
->                   NULL check in IRQ handler")
->    41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences with
->                   NULL check in IRQ handler")
->
-> Power management (patches 17-20): propagate amd_init_sdw_manager()
-> errors on POWER_OFF resume, drop amd_deinit_sdw_manager() in POWER_OFF
-> suspend, replace the open-coded >= ACP70 comparison with an explicit
-> switch/case, and fix interrupt-gate and work-drain ordering in PM ops
-> (reported by Lee Jones).
->
-> Drvdata and register safety (patches 21-23): add a NULL drvdata guard
-> in sdw_amd_startup() (reported by Lee Jones), and fix shared-register
-> read-modify-write races in amd_sdw_set_device_state() and
-> amd_sdw_host_wake_enable() by holding acp_sdw_lock.
->
-> Generic bus fix (patch 24): fix deadlock in sdw_handle_slave_alerts()
-> when the parent manager is in RPM_SUSPENDING. The manager's
-> runtime_suspend callback blocks in cancel_work_sync() waiting for the
-> alert work to complete, while the alert work blocks waiting for the
-> manager to complete its suspend. The fix checks the manager PM state
-> directly via slave->bus->dev->parent using pm_runtime_get_if_active();
-> if the manager is not RPM_ACTIVE, return early to defer the alert,
-> avoiding dropped alerts when the slave is RPM_SUSPENDED but the manager
-> is still active. If the manager is active, use pm_runtime_resume_and_get()
-> for the slave for correct error-path PM reference accounting.
->
-> Changes since v8:
-> - Patch 24: correct Fixes tag to commit aa79293517b3 ("soundwire: bus:
->    fix io error when processing alert event"), which introduced
->    pm_runtime_get_sync() into sdw_handle_slave_alerts(); rework deadlock
->    condition to check manager PM state via
->    pm_runtime_get_if_active(slave->bus->dev->parent) instead of slave
->    state: if manager is not RPM_ACTIVE return early to defer the alert,
->    avoiding dropped alerts when slave is RPM_SUSPENDED but manager is
->    active; replace pm_runtime_get_sync() with pm_runtime_resume_and_get()
->    for correct error-path PM reference accounting; add have_mgr_ref
->    boolean and mgr_put: label to track and release the manager reference.
-> - Link to v8:
-> https://lore.kernel.org/linux-sound/20261123170520.1380924-1-Vijendar.Mukunda@amd.com
->
-> Changes since v7:
-> - Patch 15: expand beyond the interrupt_enabled guard to also clear
->    stale ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 registers in
->    amd_enable_sdw_interrupts() before re-enabling interrupt delivery,
->    add STATUS clears in the ACP6.3 POWER_OFF_MODE wake-re-enable block
->    in amd_suspend_runtime(), and add explanatory comments in
->    amd_disable_sdw_interrupts() and amd_sdw_irq_thread(). Rename to
->    "guard IRQ work with interrupt_enabled and clear STATUS".
-> - Add patch 24: fix deadlock in sdw_handle_slave_alerts() caused by
->    pm_runtime_get_sync() blocking when the parent manager is in
->    RPM_SUSPENDING; replace with pm_runtime_get_if_active() conditioned
->    on pm_runtime_status_suspended().
-> - Link to v7:
-> https://lore.kernel.org/linux-sound/20261118104353.331556-1-Vijendar.Mukunda@amd.com
->
-> Changes since v6:
-> - Patch 7: drop Fixes tag; the STATUS_8TO11 double-clear is an
->    irq-thread logic bug not attributable to a single introducing commit.
-> - Patch 16: change approach to publish *sdw_ctx = ctx before
->    sdw_amd_startup() and reset *sdw_ctx = NULL on startup failure before
->    calling sdw_amd_exit(); update commit description to match. With this
->    ordering *sdw_ctx is visible before amd_enable_sdw_interrupts() so the
->    IRQ handler window between interrupt enable and ctx publication is
->    closed.
-> - Link to v6:
-> https://lore.kernel.org/linux-sound/20261117070906.803139-1-Vijendar.Mukunda@amd.com
->
-> Changes since v5:
-> - Drop patch 10 (return response on IMM status cleanup timeout) and
->    patch 11 (clarify bad-state guard poll omission in IMM_RES_VALID
->    path): dropped after review feedback.
-> - Patch 2: rename disable_oe to needs_schmen_oe for clarity; update
->    Fixes tags to cite ACP 7.x introduction commits instead of the
->    ACP 6.3-only refactor commit:
->    commit 2c0ae8ef1e5e ("soundwire: amd: add support for ACP7.0 & ACP7.1 platforms")
->    commit 34b1cb4ec286 ("soundwire: amd: Add support for acp7.2 platform")
-> - Patch 4: use "POWER_OFF_MODE runtime suspend" instead of
->    "wake-armed runtime suspend" for precision.
-> - Patch 5: add commit description explaining why the early return
->    before wake-arming is correct when amd_deinit_sdw_manager() fails;
->    update Fixes tag to commit dcc48a73eae7 ("soundwire: amd: change the
->    soundwire wake enable/disable sequence").
-> - Patch 8: update Fixes tag to correct commit SHA.
-> - Patch 9: drop dev_err_ratelimited() calls for ping status timeout;
->    the error is already tracked via the cache introduced in patch 10.
-> - Patch 14: update Fixes tag to commit ed5e8741b8db ("soundwire: amd:
->    refactor amd soundwire manager device node creation"), which introduced
->    the partial-init startup sequence that makes the unconditional
->    pm_runtime_disable() incorrect.
-> - Patch 15: add WRITE_ONCE() for all stores to interrupt_enabled and
->    READ_ONCE() for the load in amd_sdw_irq_thread(); restore
->    interrupt_enabled in the ACP6.3-specific wake-re-enable block in
->    amd_suspend_runtime() POWER_OFF_MODE; guard IRQ work execution
->    instead of scheduling.
-> - Patch 16: simplify to single-problem description (ctx leak on
->    startup failure); remove the concurrent IRQ handler race rationale.
->    Two ASoC companion patches addressing the IRQ handler NULL dereference
->    window (adata->sdw dereferenced without NULL check between
->    amd_enable_sdw_interrupts() and *sdw_ctx assignment) have been posted
->    and merged in Mark Brown's ASoC tree:
->      34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences with
->                     NULL check in IRQ handler")
->      41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences with
->                     NULL check in IRQ handler")
-> - Patch 19: add WRITE_ONCE(interrupt_enabled, true) in the ACP6.3
->    wake-re-enable block in amd_suspend_runtime() POWER_OFF_MODE.
-> - Patch 20: expand description to explain the redundant
->    amd_sdw_wake_enable(false) calls and clarify CLK_STOP_MODE
->    interrupt handling through D3.
-> - Link to v5:
-> https://lore.kernel.org/linux-sound/20261107154659.3358223-1-Vijendar.Mukunda@amd.com/
->
-> Changes since v4:
-> - Add patches 1-8 (OEM-reported wake interrupt fixes for
->    ACP6.3/7.0/7.1/7.2): pad register macro consolidation, SCHMEN/OE
->    programming for ACP 7.0/7.1/7.2, D0/D3 PM helpers, pad teardown
->    tracking, missing wake interrupt in runtime suspend, STATUS_0TO7
->    race fix (promoted from patch 12/13 in v4), STATUS_8TO11 fix
->    reworked to a targeted removal of the clear in
->    amd_sdw_process_wake_event(), and ACP6.3 POWER_OFF wake fix.
-> - Add patch 11: clarify bad-state guard poll omission in
->    IMM_RES_VALID path.
-> - Add patch 15: defer dev_set_drvdata() until after INIT_WORK().
-> - Add patches 17-18: guard IRQ work with interrupt_enabled flag;
->    delay *sdw_ctx publication until after startup succeeds
->    (supersedes v4 patch 7 ctx-leak fix with a more robust approach).
-> - Add patches 23-25: NULL drvdata guard in sdw_amd_startup(), and
->    shared-register RMW races in amd_sdw_set_device_state() and
->    amd_sdw_host_wake_enable().
-> - Drop v4 patch 7 (fix ctx leak when sdw_amd_startup() fails):
->    superseded by patch 18.
-> - Link to v4:
->    https://lore.kernel.org/all/20261026044507.2310694-1-Vijendar.Mukunda@amd.com/
->
-> Changes since v3:
-> - Add patch 12/13 to fix IRQ thread dropping STATUS_0TO7 when a
->    wake event and a device-state change arrive simultaneously.
-> - Add patch 13/13 to fix STATUS_8TO11 double-clear race in the
->    wake handler introduced by the simultaneous-wake fix.
-> - Add lockdep_assert_held() to amd_sdw_read_ping_status() (patch 4/13)
->    to enforce the msg_lock contract machine-checkably.
-> - Add return response on IMM status cleanup timeout (patch 2/13).
-> - Update patch 11/13 (fix interrupt gate and work drain ordering in PM
->    ops) to also fix amd_sdw_wake_enable() ordering in both CLK_STOP_MODE
->    paths: move the call to after amd_enable_sdw_interrupts() so the
->    unconditional interrupt mask write does not clobber the wake bit.
->
-> Changes since v2:
-> - Update comment for ping_slave_stat variable description in patch 3/13.
-> - Split the remove path work drain and pm ops guard patch into separate
->    patches (patches 5/13 and 6/13) to improve clarity and maintainability.
->
-> Changes since v1:
-> - Rework patch 1 to fix the u64 return type properly via out-parameter.
-@Vinod, @Pierre-Louis,
+Takashi
 
-Could you please review patches 01-23 from this series?
-
-Patch 24 (soundwire: bus: use pm_runtime_get_if_active() in
-sdw_handle_slave_alerts()) has been posted as a standalone commit
-for upstream review and is being discussed separately here:
-
-https://lore.kernel.org/linux-sound/d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com
-
-Please exclude patch 24 from your review of this AMD series.
->
-> Vijendar Mukunda (24):
->    soundwire: amd: consolidate pad register macros into amd_init.h
->    soundwire: amd: program pad SCHMEN and OE control for ACP 7.0/7.1/7.2
->    soundwire: amd: add pad ctrl helpers for D0/D3 PM transitions
->    soundwire: amd: track full pad teardown across suspend/resume
->    soundwire: amd: fix missing wake interrupt and group wake-arming calls
->      in runtime suspend
->    soundwire: amd: fix IRQ thread dropping STATUS_0TO7 on simultaneous
->      wake
->    soundwire: amd: remove STATUS_8TO11 clear from
->      amd_sdw_process_wake_event()
->    soundwire: amd: fix missing wake interrupt for ACP6.3 in POWER_OFF
->      suspend
->    soundwire: amd: fix SDW command timeout return value handling
->    soundwire: amd: cache ping slave status to avoid spurious disconnect
->      on timeout
->    soundwire: amd: assert msg_lock is held in amd_sdw_read_ping_status()
->    soundwire: amd: fix work drain ordering in remove path
->    soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
->    soundwire: amd: pm_runtime guard in remove path
->    soundwire: amd: guard IRQ work with interrupt_enabled and clear STATUS
->    soundwire: amd: fix *sdw_ctx leak when sdw_amd_startup() fails
->    soundwire: amd: propagate amd_init_sdw_manager() error on resume
->    soundwire: amd: drop amd_deinit_sdw_manager() in POWER_OFF suspend
->    soundwire: amd: replace >= ACP70 with explicit switch/case in PM paths
->    soundwire: amd: fix interrupt gate and work drain ordering in PM ops
->    soundwire: amd: check for NULL manager drvdata in sdw_amd_startup()
->    soundwire: amd: fix shared-register RMW race in
->      amd_sdw_set_device_state()
->    soundwire: amd: fix shared-register RMW race in
->      amd_sdw_host_wake_enable()
->    soundwire: bus: use pm_runtime_get_if_active() in
->      sdw_handle_slave_alerts()
->
->   drivers/soundwire/amd_init.c      |  76 ++++--
->   drivers/soundwire/amd_init.h      |  18 ++
->   drivers/soundwire/amd_manager.c   | 372 ++++++++++++++++++++++++------
->   drivers/soundwire/amd_manager.h   |  10 -
->   drivers/soundwire/bus.c           |  52 ++++-
->   include/linux/soundwire/sdw_amd.h |  15 ++
->   6 files changed, 434 insertions(+), 109 deletions(-)
->
-
+> - echoaudio: test PAGE_SIZE_MIN in the page size #if.
+> - emu10k1 and trident: select the fixed-page-size fast paths only if
+>   PAGE_SIZE_MIN and PAGE_SIZE_MAX both match the hardware page size.
+> - ua101: use PAGE_SIZE_MIN in MAX_MEMORY_BUFFERS, since the smallest
+>   page needs the most buffers.
+> 
+> No functional change for compile-time page sizes.
+> 
+> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+> ---
+>  sound/core/seq/seq_midi.c            |  4 ++--
+>  sound/pci/echoaudio/echoaudio_dsp.c  |  2 +-
+>  sound/pci/emu10k1/memory.c           |  3 ++-
+>  sound/pci/riptide/riptide.c          | 10 ++++++----
+>  sound/pci/trident/trident_memory.c   |  4 ++--
+>  sound/soc/bcm/bcm63xx-pcm-whistler.c |  5 +++--
+>  sound/soc/codecs/rt5677-spi.c        |  5 +++--
+>  sound/soc/sprd/sprd-pcm-dma.c        |  5 +++--
+>  sound/soc/stm/stm32_adfsdm.c         |  5 +++--
+>  sound/soc/stm/stm32_i2s.c            | 10 ++++++----
+>  sound/soc/stm/stm32_sai_sub.c        | 10 ++++++----
+>  sound/soc/stm/stm32_spdifrx.c        |  5 +++--
+>  sound/usb/misc/ua101.c               |  2 +-
+>  13 files changed, 41 insertions(+), 29 deletions(-)
+> 
+> diff --git a/sound/core/seq/seq_midi.c b/sound/core/seq/seq_midi.c
+> index a16a5debf339..7e03e55392d6 100644
+> --- a/sound/core/seq/seq_midi.c
+> +++ b/sound/core/seq/seq_midi.c
+> @@ -29,10 +29,10 @@ Possible options for midisynth module:
+>  MODULE_AUTHOR("Frank van de Pol <fvdpol@coil.demon.nl>, Jaroslav Kysela <perex@perex.cz>");
+>  MODULE_DESCRIPTION("Advanced Linux Sound Architecture sequencer MIDI synth.");
+>  MODULE_LICENSE("GPL");
+> -static int output_buffer_size = PAGE_SIZE;
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR(int, output_buffer_size, PAGE_SIZE);
+>  module_param(output_buffer_size, int, 0644);
+>  MODULE_PARM_DESC(output_buffer_size, "Output buffer size in bytes.");
+> -static int input_buffer_size = PAGE_SIZE;
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR(int, input_buffer_size, PAGE_SIZE);
+>  module_param(input_buffer_size, int, 0644);
+>  MODULE_PARM_DESC(input_buffer_size, "Input buffer size in bytes.");
+>  
+> diff --git a/sound/pci/echoaudio/echoaudio_dsp.c b/sound/pci/echoaudio/echoaudio_dsp.c
+> index 4dd494508c9b..4ccf4e7de564 100644
+> --- a/sound/pci/echoaudio/echoaudio_dsp.c
+> +++ b/sound/pci/echoaudio/echoaudio_dsp.c
+> @@ -13,7 +13,7 @@
+>  
+>  ****************************************************************************/
+>  
+> -#if PAGE_SIZE < 4096
+> +#if PAGE_SIZE_MIN < 4096
+>  #error PAGE_SIZE is < 4k
+>  #endif
+>  
+> diff --git a/sound/pci/emu10k1/memory.c b/sound/pci/emu10k1/memory.c
+> index be889a4ccf9a..37b2053aad5f 100644
+> --- a/sound/pci/emu10k1/memory.c
+> +++ b/sound/pci/emu10k1/memory.c
+> @@ -32,7 +32,8 @@
+>  /* get offset address from aligned page */
+>  #define aligned_page_offset(page)	((page) << PAGE_SHIFT)
+>  
+> -#if PAGE_SIZE == EMUPAGESIZE && !IS_ENABLED(CONFIG_DYNAMIC_DEBUG)
+> +#if PAGE_SIZE_MIN == EMUPAGESIZE && PAGE_SIZE_MAX == EMUPAGESIZE && \
+> +    !IS_ENABLED(CONFIG_DYNAMIC_DEBUG)
+>  /* fill PTB entrie(s) corresponding to page with addr */
+>  #define set_ptb_entry(emu,page,addr)	__set_ptb_entry(emu,page,addr)
+>  /* fill PTB entrie(s) corresponding to page with silence pointer */
+> diff --git a/sound/pci/riptide/riptide.c b/sound/pci/riptide/riptide.c
+> index 0d9110558ce4..aa10b70d789c 100644
+> --- a/sound/pci/riptide/riptide.c
+> +++ b/sound/pci/riptide/riptide.c
+> @@ -1301,7 +1301,8 @@ static int riptide_reset(struct cmdif *cif, struct snd_riptide *chip)
+>  	return 0;
+>  }
+>  
+> -static const struct snd_pcm_hardware snd_riptide_playback = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					snd_riptide_playback, {
+>  	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
+>  		 SNDRV_PCM_INFO_BLOCK_TRANSFER |
+>  		 SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_MMAP_VALID),
+> @@ -1319,8 +1320,9 @@ static const struct snd_pcm_hardware snd_riptide_playback = {
+>  	.periods_min = 2,
+>  	.periods_max = 64,
+>  	.fifo_size = 0,
+> -};
+> -static const struct snd_pcm_hardware snd_riptide_capture = {
+> +});
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					snd_riptide_capture, {
+>  	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
+>  		 SNDRV_PCM_INFO_BLOCK_TRANSFER |
+>  		 SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_MMAP_VALID),
+> @@ -1338,7 +1340,7 @@ static const struct snd_pcm_hardware snd_riptide_capture = {
+>  	.periods_min = 2,
+>  	.periods_max = 64,
+>  	.fifo_size = 0,
+> -};
+> +});
+>  
+>  static snd_pcm_uframes_t snd_riptide_pointer(struct snd_pcm_substream
+>  					     *substream)
+> diff --git a/sound/pci/trident/trident_memory.c b/sound/pci/trident/trident_memory.c
+> index 4ed0e7d68322..9460e9471e74 100644
+> --- a/sound/pci/trident/trident_memory.c
+> +++ b/sound/pci/trident/trident_memory.c
+> @@ -24,7 +24,7 @@
+>  #define __tlb_to_addr(trident,page) \
+>  	(dma_addr_t)le32_to_cpu((trident->tlb.entries[page]) & ~(SNDRV_TRIDENT_PAGE_SIZE - 1))
+>  
+> -#if PAGE_SIZE == 4096
+> +#if PAGE_SIZE_MIN == 4096 && PAGE_SIZE_MAX == 4096
+>  /* page size == SNDRV_TRIDENT_PAGE_SIZE */
+>  #define ALIGN_PAGE_SIZE		PAGE_SIZE	/* minimum page size for allocation */
+>  #define MAX_ALIGN_PAGES		SNDRV_TRIDENT_MAX_PAGES	/* maximum aligned pages */
+> @@ -39,7 +39,7 @@
+>  /* get PCI physical address from aligned page */
+>  #define page_to_addr(trident,page)	__tlb_to_addr(trident, page)
+>  
+> -#elif PAGE_SIZE == 8192
+> +#elif PAGE_SIZE_MIN == 8192 && PAGE_SIZE_MAX == 8192
+>  /* page size == SNDRV_TRIDENT_PAGE_SIZE x 2*/
+>  #define ALIGN_PAGE_SIZE		PAGE_SIZE
+>  #define MAX_ALIGN_PAGES		(SNDRV_TRIDENT_MAX_PAGES / 2)
+> diff --git a/sound/soc/bcm/bcm63xx-pcm-whistler.c b/sound/soc/bcm/bcm63xx-pcm-whistler.c
+> index a40f6bed69c6..94dcf2bf0402 100644
+> --- a/sound/soc/bcm/bcm63xx-pcm-whistler.c
+> +++ b/sound/soc/bcm/bcm63xx-pcm-whistler.c
+> @@ -27,7 +27,8 @@ struct bcm63xx_runtime_data {
+>  	dma_addr_t dma_addr_next;
+>  };
+>  
+> -static const struct snd_pcm_hardware bcm63xx_pcm_hardware = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					bcm63xx_pcm_hardware, {
+>  	.info = SNDRV_PCM_INFO_MMAP |
+>  		SNDRV_PCM_INFO_MMAP_VALID |
+>  		SNDRV_PCM_INFO_INTERLEAVED |
+> @@ -39,7 +40,7 @@ static const struct snd_pcm_hardware bcm63xx_pcm_hardware = {
+>  	.periods_max = PAGE_SIZE/sizeof(struct i2s_dma_desc),
+>  	.buffer_bytes_max = 128 * 1024,
+>  	.fifo_size = 32,
+> -};
+> +});
+>  
+>  static int bcm63xx_pcm_hw_params(struct snd_soc_component *component,
+>  				 struct snd_pcm_substream *substream,
+> diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
+> index 0b2166082437..ebeab9ef6104 100644
+> --- a/sound/soc/codecs/rt5677-spi.c
+> +++ b/sound/soc/codecs/rt5677-spi.c
+> @@ -72,7 +72,8 @@ struct rt5677_dsp {
+>  	bool new_hotword;	/* a new hotword is fired */
+>  };
+>  
+> -static const struct snd_pcm_hardware rt5677_spi_pcm_hardware = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					rt5677_spi_pcm_hardware, {
+>  	.info			= SNDRV_PCM_INFO_MMAP |
+>  				  SNDRV_PCM_INFO_MMAP_VALID |
+>  				  SNDRV_PCM_INFO_INTERLEAVED,
+> @@ -84,7 +85,7 @@ static const struct snd_pcm_hardware rt5677_spi_pcm_hardware = {
+>  	.channels_min		= 1,
+>  	.channels_max		= 1,
+>  	.buffer_bytes_max	= RT5677_BUF_BYTES_TOTAL,
+> -};
+> +});
+>  
+>  static struct snd_soc_dai_driver rt5677_spi_dai = {
+>  	/* The DAI name "rt5677-dsp-cpu-dai" is not used. The actual DAI name
+> diff --git a/sound/soc/sprd/sprd-pcm-dma.c b/sound/soc/sprd/sprd-pcm-dma.c
+> index 9bc1fe956c89..e8164d312689 100644
+> --- a/sound/soc/sprd/sprd-pcm-dma.c
+> +++ b/sound/soc/sprd/sprd-pcm-dma.c
+> @@ -34,7 +34,8 @@ struct sprd_pcm_dma_private {
+>  	int dma_addr_offset;
+>  };
+>  
+> -static const struct snd_pcm_hardware sprd_pcm_hardware = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					sprd_pcm_hardware, {
+>  	.info = SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_MMAP_VALID |
+>  		SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_PAUSE |
+>  		SNDRV_PCM_INFO_RESUME | SNDRV_PCM_INFO_NO_PERIOD_WAKEUP,
+> @@ -44,7 +45,7 @@ static const struct snd_pcm_hardware sprd_pcm_hardware = {
+>  	.periods_min = 1,
+>  	.periods_max = PAGE_SIZE / SPRD_PCM_DMA_LINKLIST_SIZE,
+>  	.buffer_bytes_max = 64 * 1024,
+> -};
+> +});
+>  
+>  static int sprd_pcm_open(struct snd_soc_component *component,
+>  			 struct snd_pcm_substream *substream)
+> diff --git a/sound/soc/stm/stm32_adfsdm.c b/sound/soc/stm/stm32_adfsdm.c
+> index a9917475e969..442f226542b9 100644
+> --- a/sound/soc/stm/stm32_adfsdm.c
+> +++ b/sound/soc/stm/stm32_adfsdm.c
+> @@ -42,7 +42,8 @@ struct stm32_adfsdm_priv {
+>  	struct mutex lock; /* protect against race condition on iio state */
+>  };
+>  
+> -static const struct snd_pcm_hardware stm32_adfsdm_pcm_hw = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					 stm32_adfsdm_pcm_hw, {
+>  	.info = SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_BLOCK_TRANSFER |
+>  		SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_PAUSE,
+>  	.formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S32_LE,
+> @@ -55,7 +56,7 @@ static const struct snd_pcm_hardware stm32_adfsdm_pcm_hw = {
+>  
+>  	.period_bytes_max = DFSDM_MAX_PERIOD_SIZE,
+>  	.buffer_bytes_max = DFSDM_MAX_PERIODS * DFSDM_MAX_PERIOD_SIZE
+> -};
+> +});
+>  
+>  static void stm32_adfsdm_shutdown(struct snd_pcm_substream *substream,
+>  				  struct snd_soc_dai *dai)
+> diff --git a/sound/soc/stm/stm32_i2s.c b/sound/soc/stm/stm32_i2s.c
+> index 79465be82cb8..41fdb9fcd1b4 100644
+> --- a/sound/soc/stm/stm32_i2s.c
+> +++ b/sound/soc/stm/stm32_i2s.c
+> @@ -1111,20 +1111,22 @@ static const struct snd_soc_dai_ops stm32_i2s_pcm_dai_ops = {
+>  	.num_auto_selectable_formats	= 1,
+>  };
+>  
+> -static const struct snd_pcm_hardware stm32_i2s_pcm_hw = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					stm32_i2s_pcm_hw, {
+>  	.info = SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_MMAP,
+>  	.buffer_bytes_max = 8 * PAGE_SIZE,
+>  	.period_bytes_min = 1024,
+>  	.period_bytes_max = 4 * PAGE_SIZE,
+>  	.periods_min = 2,
+>  	.periods_max = 8,
+> -};
+> +});
+>  
+> -static const struct snd_dmaengine_pcm_config stm32_i2s_pcm_config = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_dmaengine_pcm_config,
+> +					stm32_i2s_pcm_config, {
+>  	.pcm_hardware	= &stm32_i2s_pcm_hw,
+>  	.prepare_slave_config = snd_dmaengine_pcm_prepare_slave_config,
+>  	.prealloc_buffer_size = PAGE_SIZE * 8,
+> -};
+> +});
+>  
+>  static const struct snd_soc_component_driver stm32_i2s_component = {
+>  	.name = "stm32-i2s",
+> diff --git a/sound/soc/stm/stm32_sai_sub.c b/sound/soc/stm/stm32_sai_sub.c
+> index 5d88507b4d0f..0f34f27041cb 100644
+> --- a/sound/soc/stm/stm32_sai_sub.c
+> +++ b/sound/soc/stm/stm32_sai_sub.c
+> @@ -1433,23 +1433,25 @@ static int stm32_sai_pcm_process_spdif(struct snd_pcm_substream *substream,
+>  }
+>  
+>  /* No support of mmap in S/PDIF mode */
+> -static const struct snd_pcm_hardware stm32_sai_pcm_hw_spdif = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					stm32_sai_pcm_hw_spdif, {
+>  	.info = SNDRV_PCM_INFO_INTERLEAVED,
+>  	.buffer_bytes_max = 8 * PAGE_SIZE,
+>  	.period_bytes_min = 1024,
+>  	.period_bytes_max = PAGE_SIZE,
+>  	.periods_min = 2,
+>  	.periods_max = 8,
+> -};
+> +});
+>  
+> -static const struct snd_pcm_hardware stm32_sai_pcm_hw = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					stm32_sai_pcm_hw, {
+>  	.info = SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_MMAP,
+>  	.buffer_bytes_max = 8 * PAGE_SIZE,
+>  	.period_bytes_min = 1024, /* 5ms at 48kHz */
+>  	.period_bytes_max = PAGE_SIZE,
+>  	.periods_min = 2,
+>  	.periods_max = 8,
+> -};
+> +});
+>  
+>  static struct snd_soc_dai_driver stm32_sai_playback_dai = {
+>  		.id = 1, /* avoid call to fmt_single_name() */
+> diff --git a/sound/soc/stm/stm32_spdifrx.c b/sound/soc/stm/stm32_spdifrx.c
+> index a743bf06fa54..8ee6bfb46d97 100644
+> --- a/sound/soc/stm/stm32_spdifrx.c
+> +++ b/sound/soc/stm/stm32_spdifrx.c
+> @@ -864,14 +864,15 @@ static struct snd_soc_dai_driver stm32_spdifrx_dai[] = {
+>  	}
+>  };
+>  
+> -static const struct snd_pcm_hardware stm32_spdifrx_pcm_hw = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +					stm32_spdifrx_pcm_hw, {
+>  	.info = SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_MMAP,
+>  	.buffer_bytes_max = 8 * PAGE_SIZE,
+>  	.period_bytes_min = 1024,
+>  	.period_bytes_max = 4 * PAGE_SIZE,
+>  	.periods_min = 2,
+>  	.periods_max = 8,
+> -};
+> +});
+>  
+>  static const struct snd_soc_component_driver stm32_spdifrx_component = {
+>  	.name = "stm32-spdifrx",
+> diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
+> index bd8e0ed0ba5d..56eb1881d0bb 100644
+> --- a/sound/usb/misc/ua101.c
+> +++ b/sound/usb/misc/ua101.c
+> @@ -37,7 +37,7 @@ MODULE_LICENSE("GPL v2");
+>  
+>  #define MAX_PACKET_SIZE		672 /* hardware specific */
+>  #define MAX_MEMORY_BUFFERS	DIV_ROUND_UP(MAX_QUEUE_LENGTH, \
+> -					     PAGE_SIZE / MAX_PACKET_SIZE)
+> +					     PAGE_SIZE_MIN / MAX_PACKET_SIZE)
+>  
+>  static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
+>  static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
