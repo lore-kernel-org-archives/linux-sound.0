@@ -1,101 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212799;
-	b=TiKBYuhKu8lQLJkCYeSzG5l9kJEX1E7i6bWe7Mf0Ur2b3UGKvRCPYehARLlwKdJKb0E/
-	 /opbblZTIpxLcCQFM5+Q6xXURjvJvkcfkxB75ZdI5EgrzQXBYJ7+AxJj/wz60F7eyDJoG
-	 yAm7UC/KPU+1+MtRwtHwEf1HIeWZe5GDYtiWWNhGiUAV5oLxxMsC4PsqPcdLYUkPpaD7U
-	 6rASyKab2PHLGUFq0sxsG/cQWvLfG/bfex0G5LZEJkEaNzhTFgk/Qgxm8fVHKqCNO0+sj
-	 2fG3B2FfqxF3y9kIBHL6SZpLYrKqaDyaCvuQsYRcjDp+esIKaIHEb0C8GdfzyrsYUtQ==
+	t=1796213301;
+	b=Q3OofxXq0rEKv+hWgfWO5X0rxfWPNiFu5I6zQhxcBT7o416noy/18Ym1BddSiMLzp5eA
+	 wl1Xk9afKxxxDW8RG0ZAG2k647SbAPrEqgOqmoT92N79TGm+FRj4H95boM4Zmq24XHU9E
+	 MPIFKIUnUGjAx7lMqoahXB3PagJPOaSjtst9c0HUiGkknpfuMkHoMZ4EySOXtK5A//4rz
+	 SOlvwu5DKIVuG4+CnKazvK2VhanDLssGHTjFKUAQjpKc+F1XGqAXf9KqtHzmZGqRxgh5f
+	 M5CocKiSkia/B/7mgkQaj/hvlKz5O24ZDYZAZ4ifoVVjDxj6rylbnyCi0uSvqKqRoWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
-	b=aFI9fMx82RKCz1v1fSP55t7mOSmWcSw2e7YEOjMg6r+TtSIvAOil+V2AdjyzJxsh88aD
-	 /PvyiR9KquFYFg3EdKyqEApcl/1YJjMID/nezoUs981PCnzoPbCG4mGpOL5en4lUGuaG8
-	 lGjziEq0PxV1aqGHqwPYgbxp6VKSJ21PAbqfe9pi/FPLWeB1+hEhmL2YChkbeFspG3pI7
-	 FU3AZwN7cN6+0BLJieY6GB3TeQM6rur98vqCCHXQdHQ9SdapMBbkQ8kt5JGRoB2scl7Lm
-	 TRnaJo8hJ5ySbl2b5r5V/ErC172EgF74gwfoqAbqnS/vKo/5W+PhrzrQTtZidyFSFIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213301;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=Ju8W0DcHZWeT3y7E/Es/cUsPnJICKrju/RW0Un4mIWG9tDkdC9iSyfC8cwgKrzyJeG2+
+	 UYRQx4xPF6x/rzz8lFcu1vjuaV+EsNw5mMVoFCvnZvDxuTGDKX6oVsJAA0YVRGeJWxiyd
+	 R/1zGwr4jgJPc5v6PSuDfGeW1f4BSUEXVDgzH58zfHBjBCYG9vzKNo12jI53jWZDLw78l
+	 GDjc5xAcGaf2JL+k3XlQ3r90rb2YcJRoNefD/BFILVdock1vBWY0OEmhLGwFxMc1GpYCU
+	 YnJGiVGR97yKB/18rm72u7fK3/e42Dk+YZVaOI6gIneS7bBl2lXpk8eTWH/Qy+zeCQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEKBoz34;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B015606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 11:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B015606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D86606A690
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 12:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D86606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEKBoz34
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so1807542eec.1
-        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 03:59:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796212798; x=1796817598; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
-        b=IEKBoz34v0VP5tApuGgnYsXIz6l036Osc9C7W/9506V3ZUzgZUhD5gdViZNUPrVpKR
-         yTFJzO9UpteIkmJMjPv8sNRB/u2kfQxETPQhQ6AA0zJKKUEBwFtAse/ibli2sCyU+x/U
-         4sJSu9xDq/qdJmSs3eKzT5fxos65SoRjWz9Vb98P5VLKZShO61WbOxyeMDFbfxX5t10J
-         0sI9QDieGED/fvpthECjt7mqQr0l4ckASiG9/dzxeSlfehqnev36VPwuHQAAJG7wBdwV
-         t5hiusVZwZQVvTim4nlE0Nyrfs7W1Ell+SGNBPQP52zFH0hLKIYUAxWxHUCSUx9pAi/C
-         7Kwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212798; x=1796817598;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6k5YBHJEWY9hmZKicd53qMwjrCSQnNXbbKzZgYg81ms=;
-        b=PnPfl5f9UQZ8cBuYIQdWaMkM3+oP2X8h76JmehdMiZEOS1M+FerJPgod69nHF+2i4t
-         jVzoZZg3ufvxJAGE25/90a62Sv2HPUeOfjD/fxJV+peeQjNVXfoELhi+Nnz2PLch48bn
-         sAyQZ3Z8NW68fumdZ7Lmf8U5EAoc3eo18/5IkDFNhsl9DdpBwRlWUr4M9du3b6hmvr3S
-         OfAjs59W9tCNPAJzbUglqcjHk7gpYkzKJ+mVAmdmqFuhY37tILYx3Qa799YawZfNr9Td
-         lKqnZb3RHmnvN3IPQlz/yqbDZiVryAiwjGS82W2Ai+DiKFGbSJZk8v1rjo2JerTmR9No
-         WP3A==
-X-Forwarded-Encrypted: i=1; AL+hErGBPXGqbY/L7PpF69VkGCmPWKy8UqnEk5YmNnt5k51/QIDl/6dDjJcvulglZiOA2Vrkj1XVg+ljB5wicQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8efGfj4zjEdIdrdGxd/jH/Dazi4tItDAU8pY4a1k64Ax4O+yKq
-	N2XXJzskRPMhboVRtex6Y6iab1FRz3WHNEuE4A50L4Xqh1Fuy4soeTUO
-X-Gm-Gg: AZFdTZfvW0glDVP9gIKFYyghNp8Acm3skcbVw6URXhSgLHY+hxtgWer5Yc62DKOds2A
-	BRTKWa6TpNGolyCJEymWyAMdVPFPS8I+v5zKM6bjllN68r+z8xgFLUItDTjfxvoT3L3GTRXIpIW
-	QmPcP1VUvpTf9knk/qCC6VTIVGOErBKMT1AbL/j1cJZk6NnmN7ZAps/KuFHvUuY7lC3qMxaX/rI
-	liy2y+jevynN9kQRXOd4pnyeemiwhEDz1t2vKpOJSaFeiaJ8Kz2QTNKlp/1+/v5L7Cpv9x1C9fi
-	Dvz2AmMOV6MrU080jknFuJcsNQWtElD/8Db0hNjMWwSpmzeQX0cFk5PvJnGx/9xXyQDdTzclYMC
-	T624eGWasRUrQB9RbY6OOHlKOWslBhROtFDYXtd2/1Vh08iydQaLC2zCfFyzEKjIxVtdJsD8Op1
-	b+Ja3vm0+8VujxA8S+1lrRlcdLHKl/aiY9KSfD4+kUWysgON6x8Jz03PPjZZL/a27IImUAIWTbG
-	pE4twb6AC2rpAgNIT55zujnl8j+lJ02CY9Jeb47HZ8NbQKbkoUmfMp1Bx8k3Y44awILLE9oxoGg
-	a2NkBRzTf7ZLOOhUUYvBTnwCSBMQVA4xISR6gJTtDVX0iFIL34p/IApSVSCXOmWWxzuCTbIPKA=
-	=
-X-Received: by 2002:a05:7301:f02:b0:384:ce59:5e21 with SMTP id 5a478bee46e88-3856f6503d8mr37149250eec.32.1796212798217;
-        Wed, 02 Dec 2026 03:59:58 -0800 (PST)
-Received: from localhost.localdomain ([103.177.252.234])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm149837317eec.11.2026.12.02.03.59.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:59:57 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	cix-kernel-upstream@cixtech.com,
-	fugang.duan@cixtech.com,
-	gary.yang@cixtech.com,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BF2B32227E;
+	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
+	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
+	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796213289;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
+	fUXFhymt5yy44ZAQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
+	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
+	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796213289;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
+	fUXFhymt5yy44ZAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E80D1348F;
+	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pC5HCSkKEGuSUAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:08:09 +0000
+Date: Wed, 02 Dec 2026 13:08:08 +0100
+Message-ID: <871p7zyjfb.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: mynameisjune111@gmail.com
+Cc: linux-sound@vger.kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	tiwai@suse.com,
 	perex@perex.cz,
-	tiwai@suse.de,
-	sashiko-bot@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH v3] ALSA: hda: cix-ipbloq: Fix runtime PM handling on probe failure
-Date: Wed,  2 Dec 2026 11:58:52 +0000
-Message-ID: <20261202115852.2662-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202103518.4945-1-sreekuttan2156239@gmail.com>
-References: <20261202103518.4945-1-sreekuttan2156239@gmail.com>
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
+In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
+	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,19 +120,78 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
 
-Thanks, Sashiko, for the detailed reviews and feedback. 
-I also appreciate everyone following this patch discussion.
+On Fri, 13 Nov 2026 10:21:28 +0100,
+Joonho Lee via B4 Relay wrote:
+> 
+> From: Joonho Lee <mynameisjune111@gmail.com>
+> 
+> A linked prepare can finish one member before another member's driver
+> prepare or reset fails. Drivers that admit transfers after their own
+> prepare callback can then accept an ACK while the group action is still
+> incomplete.
+> 
+> Add an optional prepare_complete callback. After all sleeping prepare
+> and reset actions have succeeded, take the group and member PCM locks,
+> publish every PREPARED state, and notify opted-in drivers before
+> releasing those locks. Keep the buffer locks and access gates held
+> throughout the operation. A concurrent DROP observes the group before or
+> after this commit point.
+> 
+> On a driver error, notify only the attempted prefix, including the
+> failing member. On any revoked prepare, opted-in members in the affected
+> prefix or group return to SETUP. Preserve DISCONNECTED members and keep
+> SUSPENDED members suspended, but set both saved suspended-state fields
+> to SETUP so a later prepare can recover. Leave unreached members
+> untouched after a driver error. Preflight failures have no completion
+> callback. A successful driver action canceled by a terminal state
+> returns -ESTRPIPE or -EBADFD, respectively. A driver error keeps its
+> original return value. DISCONNECTED takes precedence when a linked group
+> contains both terminal states.
+> 
+> Do not generate a stop-timer event while closing prepare admission.
+> Ordinary legacy drivers keep their existing successful preparation and
+> pointer rebasing. The new callback runs with the group and member locks
+> held and must neither sleep nor acquire another PCM stream lock.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-Honestly, I've decided to raise the white flag on this particular 
-patch for now. The runtime PM and device cleanup interactions 
-turned out to be more complicated than I expected, and I don't want 
-to risk introducing further issues.
+Hmm, this can't be applied any longer, and I doubt whether we really
+need such a complex mechanism.  
 
-Sorry for the extra review traffic, and thanks again for your patience 
-and guidance. I've learned a lot from this review process!
+If an application opens two streams and manipulate manually without
+linking, the same problem can be seen, no?
 
-Best regards,
-Sreeraj
+I'd really like to avoid adding more complexity there.
+
+
+thanks,
+
+Takashi
