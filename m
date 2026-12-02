@@ -1,117 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213357;
-	b=Xi4+Dd1UaU7usjXCiKL9TZin+G2mhjEV8WwnXwY9nHCvJwjhg9q2frR7FuqwUp8l8Rat
-	 fCdt3MObVDGB1X3ymxeRXV27Ltutx3kAVTPKIkTiXGXT6KTvZoPp4Zhljk+OdwihHO996
-	 fL9AGmWU79rXULsMc1uktoSmSopp58dT3DvLME2SPT9HExg9fxn6VAYv85h+igS4DlYZe
-	 /Zv4oDsZ5KBbETA2SVUiHWMAYi6L4rImm5tYuy6QTkOcSKwVujitbgZQQFdDLomK/+bcp
-	 WY9iHVp6W9j6R9nWU3IjpQf0cCU+RpcMoXovLl9Yd6baRe4cp7fRTIUHgClAFd+TtpA==
+	t=1796213568;
+	b=0iuIjB6kKDkcQN3l3gihkcmU2oSaP9Tlr/lG1Yx4VxkLWFlSOtqMzoBt3eZrMHFzzHkW
+	 qG5izbVZvxOrBPLcSaaIK6FZ/x4gff4nzi5TBGdXNbZ3nsfKImd+n3p0AOpNiZosSXQIn
+	 HYuPYt5I/+XMx7fOVZCVtuaeg579fvdioqK3/WvUusFruylMV9MTrpjdX61zWUoP7l6y7
+	 5fTAkPUwofMfz8Myd+VgBh3Hg1fizMRTjU9rBp1leVh6zCt/HWt+m6SiQP+3fg0ZM40Kz
+	 +kTCB8otJbQyXu/mw+sY/jZqtG05MQluQTDMgnwL53uV7SFMhTej9i22Iw2V2vNUHLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213357;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=LqhT5OxolWcOU6Ms+mUeLJp8teuMUm1cZZ/uUsiqAEXFmz+KLbzMOpOIMm1ds+vFjU7X
-	 EcHIxYorLN288cJmaf1SoRNb6SMVjyu7a0158TMvrx6AdcDMu8u5lFVdudzuSpqpaRTEa
-	 t6eFaMNccQVTQLpoKz1cwdChRiOnKwbPrg146E4tg8Ij2edhcEMJdUI0K/yWepyle2h7u
-	 /2w7kd0S8W5IUsRu5nsrxrazvgYd0VgE0HIluz2dnMO1i1XAWVu6MCB9kaYZd1nGaEuM6
-	 h+dK+dUOY5X17tdcUpWKb0v4h8m3DtoIAGxFgg8d2bhO0B+rtp+8QU46BxMAYRf0jjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213568;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eT+Gtxol5Ok6SRI2JDIJJPZo/tkZPmg029E7Mpgjmgg=;
+	b=FqOl48leM2NusZcYxVJVnpuTRaofuw04EKoomTF3AEG/M2OR9AZYjFOiiZC1FiHgRIYN
+	 1rGqH+ZUphz3NEFDsyU46m95m7a8hz5+ZsuuXdYCZRLOYte2diZPTE6NP3Wpfe7BPw3IP
+	 2rUhkbR8SZULK6BKxOlPOP3bGKe0lRov3W+z2FhYXFQTldvza28FEXRWfoiMa5dnGzkQp
+	 hIgV9n/xKIC2kXkUcXfvH/qCIOZZx3tJdxc1JhG77F3bQliSJFd757bjGy1BhSz2RIynm
+	 wdwhGDZSKTEspIt5jCnUhUFBKabsCHkwNqqtwKIAKDkhZ+VuoxndI7mj97jsT+AHGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F2A606A687
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 12:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F2A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 613A5606A685;
+	Wed,  2 Dec 2026 12:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 613A5606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 49F821F7A5;
-	Wed,  2 Dec 2026 12:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
-	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
-	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213347;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
-	uJc4gT/XbiX/ybCQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
-	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
-	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213347;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
-	uJc4gT/XbiX/ybCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CE6341348F;
-	Wed,  2 Dec 2026 12:09:06 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q99XK2IKEGt7UQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:09:06 +0000
-Date: Wed, 02 Dec 2026 13:09:06 +0100
-Message-ID: <87zeunx4t9.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: mynameisjune111@gmail.com
-Cc: linux-sound@vger.kernel.org,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v33 05/18] ALSA: pcm: serialize linked buffer actions
-In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zk6beZiN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D56402F;
+	Wed,  2 Dec 2026 04:12:43 -0800 (PST)
+Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8AA53F86F;
+	Wed,  2 Dec 2026 04:12:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796213566; bh=pJHWI0S8FmxMtPLvCvwcqefD2onIOGoLpM1jlKR2bYc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Zk6beZiN6RAVDGFnhxdHZl9oouR8gHaCBvhV9JDAy5dbRWUI3vf8w9ZQWBAn8g1xv
+	 nHoS9VymrLk8e/dBH8XERtkkKgRO/SClj0dIgeSKlKOmhXYvCioD3TgvfhOQ3Kplju
+	 B7ufC9IJa3h+6C2e+Pw3utxOiowC1qmfknEeoT2w=
+Message-ID: <6a4bf2fd-f9ee-4d41-b9ab-105871f1b732@arm.com>
+Date: Wed, 2 Dec 2026 12:12:38 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -120,62 +52,91 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
+To: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+ Srinivas Kandagatla <srini@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, 13 Nov 2026 10:21:29 +0100,
-Joonho Lee via B4 Relay wrote:
+On 2026-12-02 7:55 am, Mohit Sharma wrote:
+> Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
+> configuration its shared memory is assigned directly, but when Linux runs
+> at EL2 it owns the apps SMMU and the audio stream must be described and
+> mapped there. Using the normal translating domain causes context faults
+> because the firmware consumes SID-tagged physical addresses.
 > 
-> From: Joonho Lee <mynameisjune111@gmail.com>
-> 
-> Concurrent non-atomic actions on different members of a linked PCM group
-> currently lock their own buffer first, then the other members. That
-> acquisition order can differ between callers. Sibling buffer mutexes
-> also do not close their buffer-access admission counters.
-> 
-> Close buffer access for every member before taking any buffer mutex, and
-> acquire those mutexes in the stable linked-list order while group
-> membership is protected. Release every access gate on success and on
-> failure, including when a member already has an active buffer access.
-> The group action then uses the buffers already held by its caller.
-> 
-> The PCM stream and group locks are not held across sleeping driver
-> prepare callbacks. Single-stream non-atomic actions keep their existing
-> buffer-access locking path.
-> 
-> Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
-> Fixes: bc55cfd5718c ("ALSA: pcm: Fix potential AB/BA lock with buffer_mutex and mmap_lock")
-> Assisted-by: LLM
-> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+> Shikra also retains its reserved-memory carveout as the backing pool for
+> the audio DMA heap. The EL2 overlay adds an IOMMU description over the
+> base DTB, so the resulting DAI node contains both memory-region and
+> iommus. Allow both properties while continuing to require at least one.
 
-The linked stream actions have been changed recently.
-So please revisit.
+That sounds like you should have an iommu-addresses property for the 
+reserved-memory region, so it can be treated as a proper identity-mapped 
+reserved region in the IOMMU layer. And if a Linux driver is passing 
+physical addresses for any _other_ memory, instead of proper DMA 
+mappings, that would just be wrong.
 
+Thanks,
+Robin.
 
-thanks,
+> Select an identity domain for the Shikra q6apm DAI. Also allow
+> modem-domain q6apm DAIs carrying an IOMMU specifier to use the DMA/IOMMU
+> path, while retaining SCM assignment for modem-domain DAIs without an
+> IOMMU.
+> 
+> The series is ordered as follows:
+> 
+>    1. Add the Shikra-specific compatible and allow both memory properties.
+>    2. Select an identity domain for that compatible.
+>    3. Add the compatible to the Shikra q6apm DAI node.
+>    4. Select SCM or IOMMU operation from the presence of an IOMMU stream.
+> 
+> The Shikra EL2 overlay is expected to provide the q6apm DAI SMMU stream
+> description. That overlay change is maintained separately from this
+> series.
+> 
+> Validated on a Shikra EVK booted under KVM/EL2. The q6apm DAI probes
+> through the IOMMU path without the previous SCM/IOMMU mutual-exclusion
+> failure, and playback and capture use the per-stream identity domain.
+> 
+> Changes in v2:
+> - Updated the patch subjects to follow the conventions used by the
+>    respective subsystems.
+> - Replaced the q6apm-dai schema's oneOf requirement with anyOf. The
+>    Shikra EL2/KVM overlay adds iommus to a base node that already contains
+>    memory-region, so the final node legitimately contains both properties.
+>    The schema continues to require at least one of the two memory
+>    descriptions.
+> - Link to v1:
+>    https://lore.kernel.org/all/20261119164705.1594066-1-mohit.sharma@oss.qualcomm.com/
+> 
+> Mohit Sharma (4):
+>    ASoC: dt-bindings: qcom,q6apm-dai: Add Shikra support
+>    iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
+>    arm64: dts: qcom: shikra: Add q6apm DAI compatible
+>    ASoC: qcom: q6apm-dai: Allow the mDSP IOMMU path
+> 
+>   .../devicetree/bindings/sound/qcom,q6apm-dai.yaml        | 8 ++++++--
+>   arch/arm64/boot/dts/qcom/shikra.dtsi                     | 3 ++-
+>   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c               | 1 +
+>   sound/soc/qcom/qdsp6/q6apm-dai.c                         | 9 ++-------
+>   4 files changed, 11 insertions(+), 10 deletions(-)
+> 
 
-Takashi
