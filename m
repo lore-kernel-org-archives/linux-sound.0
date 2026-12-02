@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221292;
-	b=HswGT2pkPqHFaabzLgMnQDiendgvz2bnJqHFyWudwH+LFLIwLfWXolSTNyFqNIWIw5do
-	 M0FMhXQD9A/gcmDZEpad5xIcn+Gxn2ObitiGM80Bmj15C6bisYLtMimxuAsPQ7Z4vJ+GM
-	 mOWw4BCYXyq/49GuHznjdFPtLtaOHbSXYMniTDWnu35IHpIPFo8elnWFtMa0/KYOt6PDn
-	 diQX9jitTAyYKH/cQFSNCGSowbnXizBzRnO3fnZYJZidmXbAKVsxtsZunT377jExckYWl
-	 PFfGcGJ+NiRUYuMLn5QP7Bph32Gqtp2NGK0YAEVUl+Ix6IVLYfm+Igp0M8SQMFTKaYw==
+	t=1796221457;
+	b=mY0/n85rahMq5t4R2YaQ+MYRMBzkF86vXgbA8ExNyNXNYwU0sWgpNNlPVAKHpjztBSvk
+	 pocMnlSurGoXuXyxB/qHwt5ABYbQNigv8tV8TyjxIOil5QVFCg13yaxE5LhANhN0aPgDI
+	 cjfDJ5cxSVto6uzRXKKiF6YJGXVRofSD1D2r8rlZzg1/itpLfb2QrlN5gJ9bux5AhhoWX
+	 Z5A15comfRA71ZEUpb2nG/oDZZKAtUmowkl+gcXkBh8EYVcG5PxaWd5sXWe7GKi9Ulz8v
+	 v3olmEHJhcmPrD5QROM6oLHZmsnX6DS7dGA9SFE5HKmfSNYG9kz5t+2G2N0GGCKJn+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221292;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tN81iRo8jMjMSoMRQlEep99zF82NfVVCXuK8viPAUrg=;
-	b=QTDVHC0SBlWp3wYBWIeM1OPpA3Ek5xLRUW8V3rwj4iOHOAMe+xC09YnbNs+5RFLIDAJz
-	 +X4o1LkitLGIxZrB/0c7k1/vbIKA0GIB5DlfKXXeqo6Rcwh2scVFCIgmALrwib9tJ+ey/
-	 MlshjKHl5pPsBVO9UdVoaEp8dLPzT2XfFPxVtfwjWrgUqTGolIWlLcrn8GKO/zTe70gDc
-	 2yvieIQMmsAVGAZh9AuIPv5B7T+FJFh4dx3oeLHVYqYOGfG/ZoE43DlmJ1LK0U9YgDFjx
-	 niOTYIttNqnOPnnbDpBLzNtKZm2INZ4IdjLKbvm88Om/HT2sx56T+VB5HUkMQg1TX6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221457;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=ZsdXHtTkvi2PiWcbYSu/uE5qycOL5sMUPBJQb59rWdg=;
+	b=ydyS+zP+l934DIhhhMPxnjlqKXhsZPGfapTsENk4H8jP4Y1ZD8MCPI4m+nw5LjBjILKd
+	 0S6B9COF/Ixs/VvdigWxX1nTUKBaGJCUCy68pSEtt7VR8ugtsNXZXXg8HYWJBfnXWUO1u
+	 gARiZrHcbpYq6NRwEcUeUsRGOv5Gkd8aCN3nTT+ENYFnXS0KJn5p4noWcL2tgx1zpqLQa
+	 sefME3qKNtscAJlIbwpjidvxaMgr44aeEsdThL0ETyv8zQ8ZgqJXxJ9kJrqN5QM0E8ZlP
+	 LYdsuwh83ko6+cUSC2NvmQm12BqrX2MCpCGqkQOnkSwgqN5/EjuXnU3lhQz9hcO58AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POF9Y866;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR4mXl1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CBA606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 14:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C914606A31A;
+	Wed,  2 Dec 2026 14:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POF9Y866
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E75C1F00896;
-	Wed,  2 Dec 2026 14:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR4mXl1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22401F00896;
+	Wed,  2 Dec 2026 14:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221292;
-	bh=tN81iRo8jMjMSoMRQlEep99zF82NfVVCXuK8viPAUrg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=POF9Y866mYrPlGtudiBZXyOAilZvmkK7tyfsijirZQcrsfUaC1MYN5hZeSuwtjdI9
-	 tASe/px9gak5aCF0IzqQmF6rpNKAAfjrzCs19xqCG5IrJGgx8Vx9l/jfZ05oQWALyx
-	 bwn2qYStZnNSrzo8KlI7DQkwpSESW6PGjHN5eF/gYRRFNl+xh2w5ha9HlJ16J+fr6N
-	 rCazKguY9Vc1SzIFhDTfajZd6J+kW/TZh1wLMyAi4ubnHI87GPZkBAEorXoHqrCjN0
-	 1MFkglzUV7/RkeA12+H6jcTQe+9p6Bmw1XEDiT5Dtz4sq5S9Dw3U5A44Gbt+oJIAB2
-	 35hk9kpLw+RIw==
-Message-ID: <sashiko-outbox-245949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of
- mmap_count check
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Abdelmoemen" <ahmedabdelmoumen05@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
-References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
- <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:21:31 +0000
+	s=k20260515; t=1796221457;
+	bh=ZsdXHtTkvi2PiWcbYSu/uE5qycOL5sMUPBJQb59rWdg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TR4mXl1+nEH1lReAaDPqpAeV5nKA88ZbpI2fyE1KCM5++gwiW7uAWSZhqOrKYzXTe
+	 66AkAD2V4U7CVyuazbUBEre3Yg9CkmPuFP8DE8wQdE84MqXoMRQ/ka4zsNPagODdJ1
+	 zcvCSNpkNroRNgOE2Gy68SUbsIgGkqxW7i09QaWqJ+ctaB9CtC4XJlXfvSrtT1VjlJ
+	 pTeEmtNoF5l4ljCkatVFBRrFVT9xwK2YMwV6gPxB+Eoxq9tvUqLQ7BUoCbqK0Ejg1K
+	 +cbOqZhpthWzQ+4tKu9suIOHUbZu9kdZgQGaCh5zF/LwTpFPS7gL7BnkV6u0TTfXHK
+	 oVlF5uoqI5jwQ==
+Date: Wed, 2 Dec 2026 14:24:12 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Mann <leepaulmann@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org,
+	Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>,
+	Niranjan H Y <niranjan.hy@ti.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	regressions@lists.linux.dev, Antoine Monnet <antoine@montane.tech>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tas2783-sdw: restore the stereo split when no SDCA
+ function data
+Message-ID: <5df883f0-591e-4605-af12-3afc9a91719d@sirena.org.uk>
+References: <3a7685b52ad14928828ff36f717b9440@ti.com>
+ <20261201182712.11948-1-leepaulmann@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,113 +65,42 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="M939RoWdWIP6KM5p"
+Content-Disposition: inline
+In-Reply-To: <20261201182712.11948-1-leepaulmann@gmail.com>
+X-Cookie: Everything you know is wrong!
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ALSA: pcm: removing is_oss_stream() in hw_params_state_check()
-  wedges OSS mmap
-- [Low] ALSA: pcm: Fixes trailer in commit message cites refactoring
-  commit 92ee3c60ec9f
---
 
-commit 421134d72db5ebc0315596afb99aa7522ec2fe0d
-Author: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+--M939RoWdWIP6KM5p
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
->
-> hw_params_state_check() skips the mmap_count guard for OSS streams via
-> the is_oss_stream() condition. This lets hw_params run while userspace
-> holds a live VM_PFNMAP mapping obtained through /dev/dsp.
->
-> remap_pfn_range() mappings (VM_PFNMAP) carry no page reference counts,
-> so the kernel cannot revoke them when hw_params reconfigures or
-> reallocates the DMA buffer. The buffer can be cleared or freed while
-> userspace retains read/write access to it.
->
-> Removing the bypass restores the intended safety invariant: an OSS
-> caller holding a mapping gets -EBADFD on reconfiguration, the same as a
-> native PCM stream. Reconfiguring the buffer under an active mapping is
-> never safe regardless of stream type.
->
-> Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and=
- hw_free calls")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+On Tue, Dec 01, 2026 at 06:27:12PM +0000, Lee Mann wrote:
+> Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
+> check") removed the per-amp channel mask from tas_sdw_hw_params(), on
+> the basis that the channel is selected by the SDCA init table from
+> ACPI DisCo.
 
-[Severity: Low]
-Does the Fixes: tag point to the commit that introduced this bypass?
-92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free
-calls") only wrapped the existing !substream->oss.oss check in
-is_oss_stream() and moved it inside the stream lock, whereas the check
-itself dates back to 1da177e4c3f4 ("Linux-2.6.12-rc2").
+Please don't send new patches in reply to old patches or serieses, this
+makes it harder for both people and tools to understand what is going
+on - it can bury things in mailboxes and make it difficult to keep track
+of what current patches are, both for the new patches and the old ones.
 
-> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-> index 897975e43a9bd..d77045aba17b6 100644
-> --- a/sound/core/pcm_native.c
-> +++ b/sound/core/pcm_native.c
-> @@ -784,8 +784,7 @@ static int hw_params_state_check(struct snd_pcm_subst=
-ream *substream,
->  	case SNDRV_PCM_STATE_OPEN:
->  	case SNDRV_PCM_STATE_SETUP:
->  	case SNDRV_PCM_STATE_PREPARED:
-> -		if (check_mmap && !is_oss_stream(substream) &&
-> -		    atomic_read(&substream->mmap_count))
-> +		if (check_mmap && atomic_read(&substream->mmap_count))
->  			return -EBADFD;
->  		return 0;
->  	default:
+--M939RoWdWIP6KM5p
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[Severity: High]
-Does removing !is_oss_stream(substream) here break OSS parameter
-reconfiguration after mmap() and wedge the OSS substream?
+-----BEGIN PGP SIGNATURE-----
 
-The OSS emulation layer supports changing parameters while /dev/dsp is
-mapped: snd_pcm_oss_period_size() clamps oss_buffer_size to
-runtime->oss.mmap_bytes, and snd_pcm_oss_change_params_locked() forces
-direct mode and SNDRV_PCM_ACCESS_MMAP_INTERLEAVED when substream->mmap_count
-is non-zero before invoking SNDRV_PCM_IOCTL_HW_PARAMS:
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQKgsACgkQJNaLcl1U
+h9CXfwf+P7E6wWoQH9ffQZ6kRjCdaZx2Um6LJVKhbPwqwaI7mX0cbw0Yqk0bfA0X
+lGWRld++bik6rWxd3kDNExRoGWjlXTX7Tiu6omENdYCwz/Crj+3m3Wgn14O5ybfA
+wUc2A/rZgScazv7UZRxcqwIVBN4yHVvjNlTfqq0rsIumrMz41+rfvVjW5rO8/+tK
+FcrxJuKV2gMvsi3dTt9Azp/FrwelQGDHZWTWctIxnhfgmKp42Aojdf8UAIpD+Wp7
+EloO6f2Z5s42HoQKrtvCKLFas5x81fIBAynWbM9MGV6WEsNbB5blgdFUyvyBQ3PH
+HO/GeEJ5wXBliNwKjneSWv6B/YZYcA==
+=GlJd
+-----END PGP SIGNATURE-----
 
-sound/core/oss/pcm_oss.c:snd_pcm_oss_change_params_locked() {
-    ...
-	if (atomic_read(&substream->mmap_count))
-		direct =3D 1;
-	else
-		direct =3D substream->oss.setup.direct;
-
-	_snd_pcm_hw_params_any(sparams);
-	_snd_pcm_hw_param_setinteger(sparams, SNDRV_PCM_HW_PARAM_PERIODS);
-	_snd_pcm_hw_param_min(sparams, SNDRV_PCM_HW_PARAM_PERIODS, 2, 0);
-	snd_mask_none(&mask);
-	if (atomic_read(&substream->mmap_count))
-		snd_mask_set(&mask, SNDRV_PCM_ACCESS_MMAP_INTERLEAVED);
-    ...
-	snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DROP, NULL);
-
-	err =3D snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_HW_PARAMS, sparams=
-);
-	if (err < 0) {
-		pcm_dbg(substream->pcm, "HW_PARAMS failed: %i\n", err);
-		goto failure;
-	}
-    ...
-failure:
-	if (err) {
-		runtime->oss.params =3D 1;
-		snd_pcm_oss_release_buffers(substream);
-	}
-    ...
-}
-
-Because the OSS parameter setters (such as snd_pcm_oss_set_rate() or
-snd_pcm_oss_set_fragment1()) update runtime->oss and set
-runtime->oss.params =3D 1 without checking mmap_count, rejecting
-SNDRV_PCM_IOCTL_HW_PARAMS with -EBADFD sends
-snd_pcm_oss_change_params_locked() to the failure path after dropping the
-stream.  That frees the OSS buffers and leaves runtime->oss.params set to 1
-while mmap_count > 0, so every subsequent OSS ioctl that calls
-snd_pcm_oss_make_ready() or snd_pcm_oss_get_active_substream() re-enters
-snd_pcm_oss_change_params_locked() and fails with -EBADFD.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202140117.1164=
-633-1-ahmedabdelmoumen05@gmail.com?part=3D1
+--M939RoWdWIP6KM5p--
