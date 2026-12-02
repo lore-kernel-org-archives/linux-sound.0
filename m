@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181740;
-	b=oeKe3kKi5YVYQPntGEx5OXgBW2m783/pfRycd/noxoPXhaJR2hUj7l17Bl0hx417ldET
-	 9JJmWjw95nJ2vLOmDh3Pf/NSHAdDHKwE8AAqBNq+Pd0nxhLsghnToZY/0ur5O4T+JVaaH
-	 N+UxtS6RDo+JVqx5H05RHeHlx8ZASYiwOzSFxQzx3AXUJhzoEpA9eQYWfVXTy5kQS0hDK
-	 dQoLQx6xhjvB98NFtGm33ToKm5I8qtaqaJyt0osv6rBW3HXMbBgm2rDu7f9JPe2MQGwnu
-	 x3NV2h9B3ckMCE6Xx9sLgUGiNfL2DBRG1DMzZ33A6Kk7vWp4o/Vx0314OQZe1EUAHkg==
+	t=1796181746;
+	b=kJucr56KaNaytry5IPClp3dXQ5exs05tAE28beTkwOfirLb2g7MYOO3788GLtg3BHB60
+	 lYmyGr4/ja9mJ2ykrgf/YVtOSs7Ls3Aq++5+yHJ5dSJTUJ9M9yaJ07hgfTkjF2FuwIril
+	 kvT1NmBQGmsKjV7e1YVkfSV56RzNLN43XpacN+2tPumdn+Wwq2ME7pucyt59q5JZ2GO8b
+	 C2Uj3wGu5XRWPiwlQLSPPFWVkW1cp/mNh+d1l5qTrWzVvh80NFCHFVYT8BkBZzf10uLNS
+	 sGbYyUI1f8yPxvv8Mab9lb7/+ON/WPbYvhm2p8qo5zd3AOwkAbXztrHUK+TGjHilakA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181746;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hZtL17j8+EiV5s5pNQw/j58wcRKVYZQM0Cwim31elww=;
-	b=eYAPziwXvu+cEXwkQT3gP1jGS7bMtfH/ECQ30bJ40M+k/Ar0EsWBLVRSa7zb0DYuqbpZ
-	 5GnbkKHR+YM7Q6wKDNyWuNLa6phFkHeN1H+bcfPWxN3SMq4x6lRE/t/IMXM0QbI+/TM07
-	 5Z0jI5aie8HWVE2fwkhr608+pBAxcBC0AnrLpRuMhILPlzUqEJB0hZN6mgpmF2G9IG6xC
-	 eKQR3PtSrsIIaVXlVC/CmrouBUlWCD8wewGc0bHAU9o++7Z0fMaHzZLSLtk084FUcc6Zs
-	 V+VlWiTuFqGGcY/ampDdV/MRJXj38f5Fxy58Pb6c/BZGgGqzY2A0WYu/XDKhQHj0OUw==
+	bh=vTvUaqaBTj7ZEWTY9EL1/gSUrH4CcfqXLqsl+lCcXp4=;
+	b=ot2gupgCy04Y//7mPcvKwpP9aDiB6CjLMc8GWM7Pl7wzjaE8bRHfSzxSWNoQmR7wehdr
+	 H96wva1evekeSBP6jf79AIxm1d1/NVL12uvVkb8KAnS79LOTF7WT4qNca9qJPh+nW/p5r
+	 pKSkwHorV1lSHnij1QljZ4ZhenUsUGzu/h1eFUSUfVTFdDeVbniorc+ZhlS9phLUKbsTK
+	 ZH9FAACORpz8n/UkWZ/3SOM5tiOtDj4o/DBpVkVL8IQKPgzjJmRl/f+peASZx9ndzt8tk
+	 Sms1PYCu6CQvvCsXXnRu74vh++ed5c40X0NaCJ9DOdS30kfbW/eMJqTz3B9zOjU5sEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQ54mEZA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njEahrdu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C9A606A32D
-	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D1360A2615
+	for <linux-sound@vger.kernel.org>; Wed,  2 Dec 2026 03:22:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQ54mEZA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69A91F000C1;
-	Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njEahrdu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58EAF1F00897;
+	Wed,  2 Dec 2026 03:22:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181739;
-	bh=hZtL17j8+EiV5s5pNQw/j58wcRKVYZQM0Cwim31elww=;
+	s=k20260515; t=1796181745;
+	bh=vTvUaqaBTj7ZEWTY9EL1/gSUrH4CcfqXLqsl+lCcXp4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FQ54mEZAcq1jFsdvfCbQ3UZ+Ll1xKnaJ008PD1I6zvmldpmtLqhjz9AxrmLHdQvQP
-	 FplToMPRF9pMxlKVr/BhdX5RJ/hAyBCoEms2QwbDuDCiheirXe3EcAWSYWvXm23z0E
-	 C5DX9cm+nNbxMTKtII+Z11sWakBTF2LQ076FNrS997XM4u9zdOIsjLm2czJ/IhpyvG
-	 Svctjd4Me5r6xQUPUlTiEpKnCIzKeKn37d9jxigzA+hsUiSHy/B20vbz4GhNyNl7u+
-	 u4/UXAc8JCqQC/yJLSO0O2TT0sg1BNGFofe6jYbhyJyIzq/Y1aadeooxM4J2JKz0dL
-	 9qsIJsGAiJpNw==
-Message-ID: <sashiko-outbox-244760@kernel.org>
+	b=njEahrdu/5w7NOkA5fyFrokiFfGRycg6aXZsEku68UB5K+m+Wqh4oRTNEEFiDwmBs
+	 ORE2gk9YAZcYBrd4eBjcW4og0oIbPen4spAaDLOTD6Z+aqkIBkWcKl0knkH88NLmYM
+	 k/IEccvR4zwOhVT/8inF4i+ESpORolcWKTbbZvPnZWQqkWK/6MgQly+wbgfzenzmq2
+	 l2u6DoCHtyjtTtuzCa4RTlITWK9CX5QGdxbK5oOjnzBNte2PnRwuMHI+QH0+/17/wR
+	 jSrBJBSghCcRnPcKGpRMI9zZ0DyuyeVyTuSLOnA/irjUIArmo36b7LKqlffqiJJl0o
+	 8CJyrny1jCFhQ==
+Message-ID: <sashiko-outbox-244765@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hwdep: do not free a still-open hwdep on
+Subject: Re: [PATCH] ALSA: pcm: do not free a pcm with opened substreams on
  single-device teardown
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hanxiang Xu" <xuhx@hust.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261202100703.1-1-xuhx@hust.edu.cn>
-References: <20261202100703.1-1-xuhx@hust.edu.cn>
+In-Reply-To: <20261202100905.1-1-xuhx@hust.edu.cn>
+References: <20261202100905.1-1-xuhx@hust.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 03:22:19 +0000
+Date: Wed, 02 Dec 2026 03:22:24 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,112 +62,117 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ALSA: hwdep: permanent memory and device leak in
-  snd_hwdep_free() on -EBUSY
-- [High] ALSA: hwdep: racy hwdep->used check in snd_hwdep_free() vs open
-  and release
-- [High] ALSA: hwdep: UAF of hwdep->private_data on open fds after
-  snd_device_free()
+- [High] ALSA: pcm: permanent leak of struct snd_pcm on -EBUSY in
+  snd_pcm_free()
+- [High] ALSA: pcm: driver state UAF on close after snd_pcm_free()
+  returns -EBUSY
+- [Medium] ALSA: pcm: race and UAF in open/release when substream_opened
+  is zero
 --
 
-commit 18518a58d07618a159e9b439a7a6de2178ecf5de
+commit 52308033688b8a82f3d8bd6af3118abe043c7f42
 Author: Hanxiang Xu <xuhx@hust.edu.cn>
 
-ALSA: hwdep: do not free a still-open hwdep on single-device teardown
+ALSA: pcm: do not free a pcm with opened substreams on single-device teardo=
+wn
 
-This commit changes snd_hwdep_free() to return -EBUSY when hwdep->used is
-non-zero so that single-device teardown does not free a still-open struct
-snd_hwdep.
+This commit returns -EBUSY from snd_pcm_free() when either stream still
+has opened substreams so single-device teardown does not free an active
+struct snd_pcm.
 
-> diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
-> index fb9034897c561..0d22c305e242f 100644
-> --- a/sound/core/hwdep.c
-> +++ b/sound/core/hwdep.c
-> @@ -337,14 +337,17 @@ static const struct file_operations snd_hwdep_f_ops=
- =3D {
->  	.mmap		=3D	snd_hwdep_mmap,
->  };
-> =20
-> -static void snd_hwdep_free(struct snd_hwdep *hwdep)
-> +static int snd_hwdep_free(struct snd_hwdep *hwdep)
+> diff --git a/sound/core/pcm.c b/sound/core/pcm.c
+> index da285358eb655..4e012707d8806 100644
+> --- a/sound/core/pcm.c
+> +++ b/sound/core/pcm.c
+> @@ -861,6 +861,9 @@ static int snd_pcm_free(struct snd_pcm *pcm)
 >  {
->  	if (!hwdep)
-> -		return;
-> +		return 0;
-> +	if (hwdep->used)
+>  	if (!pcm)
+>  		return 0;
+> +	if (pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream_opened ||
+> +	    pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream_opened)
 > +		return -EBUSY;
->  	if (hwdep->private_free)
->  		hwdep->private_free(hwdep);
->  	put_device(hwdep->dev);
->  	kfree(hwdep);
-> +	return 0;
->  }
+>  	if (!pcm->internal) {
+>  		scoped_guard(mutex, &register_mutex)
+>  			pcm_call_notify(pcm, n_unregister);
 
 [Severity: High]
-Does returning -EBUSY here permanently leak struct snd_hwdep, hwdep->dev, a=
-nd
-any resources released by hwdep->private_free()?
+Does returning -EBUSY here permanently leak struct snd_pcm and all of its
+associated resources?
 
-In __snd_device_free(), dev is unconditionally unlinked from card->devices =
-and
-freed even when dev->ops->dev_free() fails.  When the remaining file
-descriptors later close, snd_hwdep_release() only decrements hw->used and h=
-as
-no path to free the orphaned hwdep object, and later card teardown never
-revisits it either.
+__snd_device_free() unconditionally unlinks the struct snd_device from
+card->devices and frees it even when dev->ops->dev_free(dev) fails:
 
-[Severity: High]
-Can reading hwdep->used without synchronization race with snd_hwdep_release=
-()
-or snd_hwdep_open() and cause a use-after-free?
+sound/core/device.c:__snd_device_free() {
+	/* unlink */
+	list_del(&dev->list);
 
-In snd_hwdep_release(), hw->used is decremented to 0 before open_mutex is
-unlocked, open_wait is woken, and snd_card_file_remove() reads hw->card:
-
-CPU0                                  CPU1
-snd_hwdep_release()
-  mutex_lock(&hw->open_mutex)
-  hw->used--;  /* drops to 0 */
-                                      snd_device_free()
-                                        ...
-                                          snd_hwdep_free()
-                                            if (hwdep->used) /* 0 */
-                                            kfree(hwdep)
-  mutex_unlock(&hw->open_mutex)
-  wake_up(&hw->open_wait)
-  snd_card_file_remove(hw->card, ...) <-- use-after-free
-
-Similarly, an in-flight snd_hwdep_open() that has already looked up the min=
-or
-data still has hw->used =3D=3D 0 until after hw->ops.open() and
-snd_card_file_add() complete, so snd_hwdep_free() can free hwdep while open=
- is
-still using it.
-
-[Severity: High]
-Does leaving struct snd_hwdep alive while snd_device_free() returns to its
-caller still leave hwdep->private_data vulnerable to use-after-free on open
-descriptors?
-
-During single-device teardown, snd_emux_free() calls snd_emux_delete_hwdep()
--> snd_device_free() and then immediately frees emu:
-
-sound/synth/emux/emux.c:snd_emux_free() {
-	...
-	snd_emux_delete_hwdep(emu);
-	snd_sf_free(emu->sflist);
-	kfree(emu->voices);
-	kfree_const(emu->name);
-	kfree(emu);
-	return 0;
+	__snd_device_disconnect(dev);
+	if (dev->ops->dev_free) {
+		if (dev->ops->dev_free(dev))
+			dev_err(dev->card->dev, "device free failure\n");
+	}
+	kfree(dev);
 }
 
-Because file->f_op and hwdep->ops remain active when snd_hwdep_free() retur=
-ns
--EBUSY, a subsequent ioctl on the open file descriptor invokes
-snd_emux_hwdep_ioctl() and dereferences the freed struct snd_emux through
-hw->private_data.
+Neither snd_pcm_release() nor snd_card_do_free() has any remaining path
+to call snd_pcm_free(pcm) after the open descriptors close, so the PCM
+streams, preallocated DMA buffers, per-substream timer devices, driver
+private_free cleanup, and the snd-pcm-oss module reference released by
+pcm_call_notify(pcm, n_unregister) -> snd_pcm_oss_unregister_minor() are
+never freed.
+
+[Severity: High]
+Can leaving the open substream alive while snd_device_free() returns
+immediately cause a use-after-free and NULL pointer dereference in the
+driver when the descriptor is later closed?
+
+In the motivating snd_emu8000_remove() path, the driver frees and zeroes
+its state right after snd_device_free() returns:
+
+sound/isa/sb/emu8000_synth.c:snd_emu8000_remove() {
+    ...
+	if (hw->pcm)
+		snd_device_free(dev->card, hw->pcm);
+	snd_emux_free(hw->emu);
+	snd_util_memhdr_free(hw->memhdr);
+	hw->emu =3D NULL;
+	hw->memhdr =3D NULL;
+    ...
+}
+
+When the surviving file descriptor is subsequently closed,
+snd_pcm_release_substream() calls do_hw_free() -> emu8k_pcm_hw_free() and
+substream->ops->close(), which dereference the already-freed and NULLed
+rec->emu->emu, rec->emu->memhdr, and rec->block.
+
+[Severity: Medium]
+Can an in-flight open or release still suffer a use-after-free on struct
+snd_pcm while substream_opened is 0?
+
+substream_opened is updated under pcm->open_mutex inside
+snd_pcm_attach_substream() and snd_pcm_detach_substream(), and
+snd_pcm_release() continues accessing pcm after substream_opened drops to
+0:
+
+CPU0                              CPU1
+snd_pcm_release()
+  lock(&pcm->open_mutex)
+  snd_pcm_release_substream()
+    snd_pcm_detach_substream()
+      pstr->substream_opened--
+                                  snd_device_free(card, pcm)
+                                    ...
+                                      snd_pcm_free(pcm)
+                                        substream_opened =3D=3D 0
+                                        kfree(pcm)
+  unlock(&pcm->open_mutex)
+  wake_up(&pcm->open_wait)
+  module_put(pcm->card->module)  <-- use-after-free
+
+The same window exists in snd_pcm_open() and snd_pcm_oss_open() after
+snd_lookup_minor_data_file() returns pcm and before
+snd_pcm_attach_substream() increments substream_opened.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100703.1-1-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100905.1-1-=
 xuhx@hust.edu.cn?part=3D1
