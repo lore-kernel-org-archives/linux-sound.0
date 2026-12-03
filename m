@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287918;
-	b=G2k9EMAY3K1FHiGx/4/7CAA4JIazHmpM/21gvDUdJcyol4vcZxVQ1VY9WcsIfD4xnbyj
-	 D/4HgxZ3/pXrACjZ0eJPF8dndy4kMH4FZzjjjk1/PmPgXucDlU9Ub/2Rp+Zv1tAssUzo5
-	 c0hXwE4cOlZRh8LQI/MNy3AOCTROZqKVGiOOPq0lllkbILjAdTbtZSbLSCZ5N6G9vFcB2
-	 q53g+SMZUEoqe+d/mx3a2HbXn09Vv64qXNeW6voLwHbhDb1iLQk7ok72a10i1x+D+Mrqv
-	 uRyXNZQP50i0pN1K2XIUckJl8e6yXRAcJb0uIpGOhF19Ep0+x2M1jqjeWQ/PP6tb5jw==
+	t=1796287996;
+	b=JQ8eZuyYil1+oQkiE1FqT6JL1JVvgqM7mLVhUKeLr8XMfLkYrVwrGoRnj1JREPkVtyeD
+	 9v7r2aMJXb1JgH+jm615ZhehUfXgooQlwhhYz9W2QTDT5Oh0RivvtCL0HIHHtK1I0Tf+v
+	 dOiBdrc2t4FG5vOApp5hFXgg1XYjBJscWL69URG72iBtJ8t00icCLA8c4gmoA6Mb4sbsH
+	 OO0kiD7kimIaLHwXXoIXjRGOlkA6AD6VwEcuNkmUYMjt0hVSXpT4qiZnV/endNkZ7iKfb
+	 bsaywuNJYSoCp4177xeeGgdozave5D+8Mm+erEX7OqgNH57hiGWdvBoxuCUd0K6q9HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-	b=qK26R7tTpeGteC9YEOBJd0r7DbAUZ3AYPhkcJ04jiKBfQUoKKgGwh93Xl8MoDwQfkCFY
-	 O7eHCugEpVh/lX3YkC8VYbx4WnArdcYIsiWUp+9N7kuvQxfjY8GAClAU+WlzyQgBad2yv
-	 /crEvI+oqnFve0FRsLdAsHDh7mBeWLUnxJBrbFMOoSe98GnYjWsEg4YSZLAKwoN9Pn7Ti
-	 RJqe3dVPLlI10dWHdc7B1pi6JOtGZ8dpIx6enr/C0KaKj8BSRi0s2f/7hKItFGGeGCQ6X
-	 ir8nTnG4HO2pbb7Ma221Qsj0PaJzCkzaFusCx8c5IWuF8QykXTMhIzfkWcYtK0CeaIA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
+	b=QAfyisgvP1uvtM2VOJGkusYfsiv1X5PbITI6frV0x9TbmJsFb4CkD2raT9YGCvGkas3Y
+	 RIm/LyuT3i0OJmQru+LqD2OvxbUO7c7XlBYDwm1FnNA2wtLqK/wVpiQB2ofUroaY4mZKi
+	 1T15PSQtruZ6C4lmhQNB2OP6KzXi+RnKbYqhH5yWLcajxwFbaNLhBy7DqRzu219GcYHpW
+	 HiOuWkTVT57iA2ZY8hELZh+lW1TYk7ZqlfUeed+ioqiLfIhjc0sv8E3xoTgPn9VvrPO1Y
+	 KJnmLrAeNmXipF4uMrkZ1N7lTydQgg5vu7WXEU1etrtsxfFyCPDu3jSFUQ/ghCI9gJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YqVw8xnR;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDj8Mmqy;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42BEE606A68A
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42BEE606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC646606A32D
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC646606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YqVw8xnR
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso12577013f8f.2
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 00:51:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDj8Mmqy
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5202589a12.1
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 00:53:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796287917; x=1796892717; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=YqVw8xnRpT5+a5tmR5tjr887u3/o7Xm+u13O7GPC870x5IjAOp6CyMcJu6NiseGk6j
-         hELubrIz6eJBB6UkRnq8XK16DToZc1zFpsXiIzmFam22OmhLXzIq9w4wzX9tpYAYFsbZ
-         Cny3WsWn9RH2pYVxN3VK9D+6u4/pjlB203rhk=
+        d=gmail.com; s=20260707; t=1796287995; x=1796892795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
+        b=oDj8MmqyEvo1BknNoASLjg70zNtlVXRSMrkOmGn1fwjWSE9dB8uU0nWi6SPrwMsDc6
+         PACjDoe27y5Y6YuMLU2TTC855rK1Lvp98aAsB6mMnHUxNNbdlWHxkW2GSQKLpD1wufqc
+         lYbD3nPV3pLzekmPegYWWWH6i98ww2OkKURiZqTPYDNZenHzKnWTGtXM6jRg00z/Hfm8
+         icjlh4Uvu5eImLG5NHd29G/A7/vjbszI5o2cPzw1oRQazQQrpEtRjLh7rr7bSgzxLvN5
+         DdjvNzBNs7+RgyTogoTl1ClwhiQxFUuZC9FTYWfmjlIhs6EST5b2fZvnSXP3bDR34AG9
+         dA/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287917; x=1796892717;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=cYTU0uWS//cFwWzJ835/ywTQ7fzMGUB5XOZoXWUMluvLHJYVuWHxSgBChhsehqpbMz
-         ZIYxonBcdLQeC9/bqgs4hhjYplRIHPJo/l5cE572DANM1ZoSxwcrYaFGXQos9MMBoZl/
-         5/hG7+QXIfIY7xGETYLX7iZSRBDlWtUYR9Wh/mCqb0ZZTiEn4wpCpkV3OFygKT63R8Hi
-         YVKjVJYucDeXCPtBLdsZ45LYGmhl37A8tXUm4YXPMIYx9AxtVoFOHeFpym7oV/H+2H1E
-         OpNIk3GDZjfJEUg5hqbmF74FscwR4hn+YSde4Ds7KMq70sNAEqkhAjXcGUvFucubfh3t
-         0q1A==
-X-Forwarded-Encrypted: i=1; AL+hErFQZzXb092KcjBcF0s+e37KxEgJC6Fq2xJCG2eh/CmsBv/e5XM4lp4032+0qQrU7qyjpawNrK/S9TR3fw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z91JeaFIynFOET+lDbIWMNWMYqiAAJHD6MKXBzdsBOUEJj8rxPe
-	j+L3gFrjD+42PjKgfoSJhK2xFGWZgVBDQqp+w10mXt2fdrVB9NwAwV8cz4WqVdScAHI=
-X-Gm-Gg: AZFdTZc7SaGl6hUP85uVcG9GS3K7g3h6IlIY4MM7OwmMWsVIyXo3pxv12Q1EQeHoU5S
-	QmVuKSp/ZxUf9TU5TvqevSsGCxHU7moVu8Vsp4SpbhPqou8M1HqdWyrbDFi6++1sC0g7w+9Jx1T
-	uaSY6okZdBfVkX2MsWUSRNL7FNCGUzru7vUESCBfFQSRxaBlT4GryZK/OjGVjCZBrlcTD2yRjUt
-	oHHcfF7IhIIIsS/EOapcwx9xs8nfJgrCM7rvSgnwYHQbhN0B+ezIS6xY8U5EtO/ss8dQcNRbVoP
-	WUR8DidDV1p1PgJs1E2NmUjgqrM2UiQQsCBRGzTmOSsC6rlHZw1el3Kceq154FWpMEaIYiAIePu
-	z/YF9BTTohHC4nTNknP96ei976ELccvgqteyTlX71udKdk0/V3TDKoDDcty+rnQRQQeba0mtwJP
-	shjSr0dcV3R88Cr52PZeRjR0aMFkwHhYP6kWJZVQMmJXrUR53F6fPslyWSp7UQfBTfzxDpJJX5V
-	IG6k8Mc0Z7xe3+bLxFluymny4J1VReybxyIIPSKzXqJRfUg8RuEjGGj95deEnCPhoucTgFqG0FT
-	L9mBycnMdUqyK3T+/nS1Y4aJisMHXvUT4DzqQnfB1KqwJrXi2qqQk/feHqVg3PDKoOwue836SwE
-	o3vOzAyyIvw==
-X-Received: by 2002:a05:6000:2c0e:b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4abad5ac62emr86099438f8f.5.1796287916779;
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-Received: from localhost (dynamic-2a00-1028-8382-0206-0000-0000-0000-0a68.ipv6.o2.cz. [2a00:1028:8382:206::a68])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceabeb4c7esm4614661f8f.18.2026.12.03.00.51.56
+        d=1e100.net; s=20260707; t=1796287995; x=1796892795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
+        b=RVwTH4uBUlbM38k4wdxTTvtgx4uI9GTd8QV08Hgky10GPEB3x/q2OVnbMAFslyFPOz
+         /j+hlMUc1cr8eTz5U5V/oOz3JyDxsCFzKDXnIxda0tIAkYPeN0jLjBWAI/HFCQxAlwyD
+         TE9cD+97F1ajJfsuCU8Z9kIj2NUo46nOYhoS3dHoBfMMyVxAjOrf47TfO8ZWhIAGch5I
+         IhMTUn05CptE2aSRKSj6+UWmiHjAvwEyQ40Y9EGn0M0+inQ/K5esI7ZGOfSw5C2SDQtM
+         M52vzuh89MfkpmZMvitaZeP03Fs9SwaCqVtvpsz/vLstvpnaaPq8lbc6Jw8UeMt+2QD8
+         ezmA==
+X-Forwarded-Encrypted: i=1; AL+hErGP2pVm0rBdwCO0Do9b/abyOxkUTLGYeQivbdn3GlajGHI3GfF/FO9nzhHmKBrkKSdfRYLAxso8MpsAEA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9H60pWgcv8vuRmv2xLR8NACd8iJSb4a+v0gbGMsWrM6XVKe9RB
+	sfUL1iX+zMqHH0bLqHfIWwDeLzv0VyOKUAPruaOZlO5qfIWYfW4rCikJ4tD9jg+ZbRwFyQ==
+X-Gm-Gg: AZFdTZfCBNHb3nSSQcaxkNJu0q+XaT7c7ZBlWsM+kIqDTInBEmZTVcBhm0c8yaGEIVA
+	9C24vPHsLKC2ytDs78t2rkoN3mtzejUjXt90aj15x5I16enRsD2kv8NOR6KzgWg8iRkCnth+XuZ
+	h6eQF6PgNuJC5Hi32krYHDNT7SlSgHK2isgTzupaWO1KZ0s6adg8MK3xOoZ20OOSGmK+YFHkcOC
+	lY/nzcL1+yE/xkUzwDj4rpGVKQabnZY8Z9dZhbT7e6zaEFpOWj2I+Jwn1PZwDbG32HIGIUcYDB1
+	udA+pGOIS0eldZ+VI4LwxLaARdgfDea337ujWFzW/98IA+3RaSBitMnIh0g4ZsaZ/HDVlebC0lQ
+	1x/WYbGc86m9pinVwIpO6/Xe79PCQKdZYtRvnKjNj6kGoWRuwykwSG42B6I5+cKm4nEApTLVC/b
+	kZTZMjaWPxzQFP/e+HpJxCVloIF0Y7nNdLLa9xvl6Rj0o7xSf91SrPJRu8nxpxcFQZ7BgIim/vx
+	j4mFmrpwR2CbhWEEa7HskhZJ01BN0s0nQQGVD7JX3AZoKGMyvOeOVZ0HTdQ7KwkiOhj00euSyNz
+	F3CFis3rGvJ4i8Qm7e5Bj3Tb9HbQBNUUjRJfwA4bWsXYuFVSnp0706jLXnjS115oIoaauGNbknu
+	6GvJh8liGmzSLqzZdh+ZbjdwbgLaANK7i5o6HontHegO34pwqwVXxF9REI8BKACinpTvgZeEc0A
+	Yla51T89UIFXBEkWOADrzuO6I=
+X-Received: by 2002:a17:90b:1802:b0:3ac:a139:1b13 with SMTP id 98e67ed59e1d1-3b41c93ccf9mr41122249a91.29.1796287995100;
+        Thu, 03 Dec 2026 00:53:15 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net (ec2-52-12-158-62.us-west-2.compute.amazonaws.com. [52.12.158.62])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784eab9sm3332959a91.7.2026.12.03.00.53.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-From: =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Date: Thu, 03 Dec 2026 09:51:32 +0100
-Subject: [PATCH v3 5/5] ASoC: pcm179x: Add support for pcm1975
+        Thu, 03 Dec 2026 00:53:14 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: rt5645: stop jack detection on component remove
+Date: Thu,  3 Dec 2026 16:53:09 +0800
+Message-Id: <20261203085309.2392653-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -89,202 +100,239 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-work-v3-5-e8a96f1c44e8@amarulasolutions.com>
-References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-To: Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
- Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
- patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
- =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-X-Mailer: b4 0.16.0
 
-The PCM1795 is register compatible with the PCM1792A, but it encodes two
-of the register 18 FMT[2:0] values differently: code 001 selects 32-bit
-standard data instead of 20-bit, and code 100 selects 32-bit I2S instead
-of 16-bit I2S. It has no 20-bit format at all. The PCM1796 shares the
-PCM1792A encoding.
+rt5645_i2c_probe() requests the codec interrupt and initializes
+btn_check_timer and jack_detect_work, whereas rt5645->component and the
+card-owned snd_soc_jack pointers only live while the ASoC component is
+bound.  If the sound card is unbound while the I2C codec stays bound,
+rt5645_remove() leaves rt5645->component, the jack pointers, the button
+timer, and jack_detect_work active, so a pending or IRQ-triggered
+rt5645_jack_detect_work() can dereference the freed card or jack state.
 
-The model is read with device_get_match_data(), so each bus driver
-carries the model in its own of_device_id table. The tables cannot be
-moved to the common file: MODULE_DEVICE_TABLE() aliases a table that has
-to be defined in the same translation unit.
+Several jack-detection paths also bypass or split jd_mutex:
+rt5645_probe() sets rt5645->component before eq_param allocation
+succeeds, rt5645_set_jack_detect() updates the jack pointers without
+taking jd_mutex or checking rt5645->component, rt5645_jack_detect_work()
+reads rt5645->component and the jack pointers outside jd_mutex (and holds
+jd_mutex across snd_soc_jack_report() when jd_mode == 0), and
+rt5645_sys_resume() calls rt5645_jack_detect_work() directly off-queue
+where cancel_delayed_work_sync() cannot wait for it.
 
-Signed-off-by: Roman Smrž <roman@amarulasolutions.com>
+Guard rt5645->component and the jack pointers under jd_mutex in probe,
+rt5645_set_jack_detect(), and rt5645_jack_detect_work(), while
+snapshotting the jack pointers and calling snd_soc_jack_report() outside
+jd_mutex across all jd_mode paths so jack notifiers cannot deadlock if
+they re-enter the setter.  In rt5645_sys_resume(), queue jack_detect_work
+under jd_mutex and flush_delayed_work() outside jd_mutex to preserve
+synchronous post-resume CBJ detection from commit aa98697c7dbd ("ASoC:
+rt5645: improve the depop sequences of CBJ detection") while allowing
+rt5645_remove() to drain it alongside btn_check_timer.
+
+Fixes: f3fa1bbd836a ("ASoC: rt5645: Add headset detect function")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
- sound/soc/codecs/pcm179x-i2c.c |  3 ++-
- sound/soc/codecs/pcm179x-spi.c |  6 ++++--
- sound/soc/codecs/pcm179x.c     | 48 +++++++++++++++++++++++++++++++++++++-----
- sound/soc/codecs/pcm179x.h     | 10 +++++++--
- 4 files changed, 57 insertions(+), 10 deletions(-)
+Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on broonie/sound.git
+for-linus and for-next, and does not conflict with my separate I2C
+probe-error patch ("ASoC: rt5645: stop timer and delayed works on probe
+error").
 
-diff --git a/sound/soc/codecs/pcm179x-i2c.c b/sound/soc/codecs/pcm179x-i2c.c
-index e81e20fadadf..751f4b74647a 100644
---- a/sound/soc/codecs/pcm179x-i2c.c
-+++ b/sound/soc/codecs/pcm179x-i2c.c
-@@ -32,7 +32,8 @@ static int pcm179x_i2c_probe(struct i2c_client *client)
- #ifdef CONFIG_OF
- static const struct of_device_id pcm179x_of_match[] = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796", },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
-diff --git a/sound/soc/codecs/pcm179x-spi.c b/sound/soc/codecs/pcm179x-spi.c
-index 4b873f2986c7..c1b8a995f2ab 100644
---- a/sound/soc/codecs/pcm179x-spi.c
-+++ b/sound/soc/codecs/pcm179x-spi.c
-@@ -31,14 +31,16 @@ static int pcm179x_spi_probe(struct spi_device *spi)
- 
- static const struct of_device_id pcm179x_of_match[] __maybe_unused = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796" },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
- 
- static const struct spi_device_id pcm179x_spi_ids[] = {
- 	{ "pcm1792a", 0 },
--	{ "pcm1796", 0 },
-+	{ "pcm1795", PCM1795 },
-+	{ "pcm1796", PCM1796 },
- 	{ "pcm179x", 0 },
- 	{ },
- };
-diff --git a/sound/soc/codecs/pcm179x.c b/sound/soc/codecs/pcm179x.c
-index 559ecaa32f59..8b21a141f665 100644
---- a/sound/soc/codecs/pcm179x.c
-+++ b/sound/soc/codecs/pcm179x.c
-@@ -19,6 +19,7 @@
- #include <sound/soc.h>
- #include <sound/tlv.h>
- #include <linux/of.h>
-+#include <linux/property.h>
- 
- #include "pcm179x.h"
- 
-@@ -63,6 +64,7 @@ struct pcm179x_private {
- 	struct regmap *regmap;
- 	unsigned int format;
- 	unsigned int rate;
-+	enum pcm179x_type codec_model;
- };
- 
- struct pcm179x_fmt_table {
-@@ -71,7 +73,17 @@ struct pcm179x_fmt_table {
- 	unsigned int value;	/* FMT[2:0] */
- };
- 
--static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
-+/*
-+ * Register 18 FMT[2:0] is not encoded the same way by every model: value 001
-+ * and value 100 are 20-bit and 16-bit I2S on the PCM1792A/PCM1796 but 32-bit
-+ * and 32-bit I2S on the PCM1795, and neither model has a 32-bit
-+ * left-justified mode.
-+ *
-+ * The PCM1792A/PCM1796 have no 32-bit format at all, so a 32-bit container
-+ * keeps the 24-bit value and is clocked out as 24-bit data, as this driver has
-+ * always done. Only the PCM1795 has real 32-bit formats.
-+ */
-+static const struct pcm179x_fmt_table pcm179x_fmt[] = {
- 	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 32, 2 },
-@@ -82,12 +94,36 @@ static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
- 	{ SND_SOC_DAIFMT_I2S,     32, 5 },
- };
- 
-+static const struct pcm179x_fmt_table pcm1795_fmt[] = {
-+	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 32, 1 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  24, 3 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  32, 3 },
-+	{ SND_SOC_DAIFMT_I2S,     24, 5 },
-+	{ SND_SOC_DAIFMT_I2S,     32, 4 },
-+};
-+
-+struct pcm179x_model {
-+	const struct pcm179x_fmt_table *fmt;
-+	unsigned int num_fmt;
-+};
-+
-+static const struct pcm179x_model pcm179x_models[] = {
-+	[PCM1792A] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+	[PCM1795] = { pcm1795_fmt, ARRAY_SIZE(pcm1795_fmt) },
-+	[PCM1796] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+};
-+
- static int pcm179x_fmt_value(struct pcm179x_private *priv, unsigned int fmt,
- 			     unsigned int width)
+I don't have physical rt5645/rt5650 hardware, so I tested this in QEMU
+(x86_64, KASAN + PROVE_LOCKING) with the in-tree snd-soc-rt5645.ko on a
+virtual I2C bus, virtual IRQ, and virtual ASoC card covering:
+- card unbind while I2C stays bound in both jd-mode = 0 and jd-mode = 1,
+  mid-work I2C stall under RT5650 button polling, and concurrent
+  rt5645_sys_resume() vs rt5645_remove() (all hit KASAN slab-UAF on the
+  unmodified driver and pass cleanly with this patch);
+- synchronous post-resume CBJ completion, setter vs remove races, jack
+  notifier synchronous re-entry into rt5645_set_jack_detect() (0 lockdep
+  warnings), Card 2 rebind on the same I2C codec, and both teardown orders.
+The lock-free snd_soc_jack_report() after snapshotting under jd_mutex relies
+on the standard ASoC contract that card-owned snd_soc_jack objects remain
+valid until component remove runs.  Also build-tested on x86_64 and arm64
+with W=1 (0 warnings).
+
+AI assistance: Claude and Gemini helped analyze the component/resume races,
+build the QEMU test module, and draft the patch and changelog.  I reviewed
+the locking, test logs, and final diff myself.
+
+ sound/soc/codecs/rt5645.c | 100 ++++++++++++++++++++++++++------------
+ 1 file changed, 69 insertions(+), 31 deletions(-)
+
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index e14b66d3118da..92a54e66f14c3 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3278,19 +3278,28 @@ int rt5645_set_jack_detect(struct snd_soc_component *component,
  {
--	for (unsigned int i = 0; i < ARRAY_SIZE(pcm1792a_fmt); i++)
--		if (pcm1792a_fmt[i].fmt == fmt && pcm1792a_fmt[i].width == width)
--			return pcm1792a_fmt[i].value;
-+	const struct pcm179x_model *model = &pcm179x_models[priv->codec_model];
-+	const struct pcm179x_fmt_table *fmt_tbl = model->fmt;
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
+-	rt5645->hp_jack = hp_jack;
+-	rt5645->mic_jack = mic_jack;
+-	rt5645->btn_jack = btn_jack;
+-	if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
+-		rt5645->en_button_func = true;
+-		regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
+-				RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
+-		regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
+-				RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
+-		regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
+-				RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return -ENODEV;
 +
-+	for (unsigned int i = 0; i < model->num_fmt; i++)
-+		if (fmt_tbl[i].fmt == fmt && fmt_tbl[i].width == width)
-+			return fmt_tbl[i].value;
++		rt5645->hp_jack = hp_jack;
++		rt5645->mic_jack = mic_jack;
++		rt5645->btn_jack = btn_jack;
++		if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
++			rt5645->en_button_func = true;
++			regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
++					   RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
++			regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
++					   RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
++			regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
++					   RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++		} else {
++			rt5645->en_button_func = false;
++		}
++
++		if (hp_jack || mic_jack || btn_jack)
++			rt5645_irq(0, rt5645);
+ 	}
+-	rt5645_irq(0, rt5645);
  
- 	return -EINVAL;
+ 	return 0;
  }
-@@ -191,7 +227,7 @@ static struct snd_soc_dai_driver pcm179x_dai = {
- 		.rates = SNDRV_PCM_RATE_CONTINUOUS,
- 		.rate_min = 10000,
- 		.rate_max = 200000,
--		.formats = PCM1792A_FORMATS, },
-+		.formats = PCM179X_FORMATS, },
- 	.ops = &pcm179x_dai_ops,
- };
+@@ -3320,12 +3329,13 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ {
+ 	struct rt5645_priv *rt5645 =
+ 		container_of(work, struct rt5645_priv, jack_detect_work.work);
++	struct snd_soc_jack *hp_jack, *mic_jack, *btn_jack = NULL;
+ 	int val, btn_type, gpio_state = 0, report = 0;
  
-@@ -226,6 +262,8 @@ int pcm179x_common_init(struct device *dev, struct regmap *regmap)
- 	if (!pcm179x)
+-	if (!rt5645->component)
+-		return;
+-
+ 	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return;
++
+ 		switch (rt5645->pdata.jd_mode) {
+ 		case 0: /* Not using rt5645 JD */
+ 			if (rt5645->gpiod_hp_det) {
+@@ -3336,11 +3346,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 					gpio_state);
+ 				report = rt5645_jack_detect(rt5645->component, gpio_state);
+ 			}
+-			snd_soc_jack_report(rt5645->hp_jack,
+-					    report, SND_JACK_HEADPHONE);
+-			snd_soc_jack_report(rt5645->mic_jack,
+-					    report, SND_JACK_MICROPHONE);
+-			return;
++			goto report_jack;
+ 		case 4:
+ 			val = snd_soc_component_read(rt5645->component, RT5645_A_JD_CTRL1) & 0x0020;
+ 			break;
+@@ -3407,14 +3413,20 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 						      RT5645_INT_IRQ_ST, 0x1, 0x0);
+ 			rt5645_jack_detect(rt5645->component, 0);
+ 		}
++
++		if (rt5645->en_button_func)
++			btn_jack = rt5645->btn_jack;
++report_jack:
++		hp_jack = rt5645->hp_jack;
++		mic_jack = rt5645->mic_jack;
+ 	}
+ 
+-	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
+-	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
+-	if (rt5645->en_button_func)
+-		snd_soc_jack_report(rt5645->btn_jack,
+-			report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+-				SND_JACK_BTN_2 | SND_JACK_BTN_3);
++	snd_soc_jack_report(hp_jack, report, SND_JACK_HEADPHONE);
++	snd_soc_jack_report(mic_jack, report, SND_JACK_MICROPHONE);
++	if (btn_jack)
++		snd_soc_jack_report(btn_jack,
++				    report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
++				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
+ }
+ 
+ static void rt5645_rcclock_work(struct work_struct *work)
+@@ -3450,8 +3462,6 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
+-	rt5645->component = component;
+-
+ 	switch (rt5645->codec_type) {
+ 	case CODEC_TYPE_RT5645:
+ 		snd_soc_dapm_new_controls(dapm,
+@@ -3493,6 +3503,9 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (!rt5645->eq_param)
  		return -ENOMEM;
  
-+	pcm179x->codec_model =
-+		(enum pcm179x_type)(uintptr_t)device_get_match_data(dev);
- 	pcm179x->regmap = regmap;
- 	dev_set_drvdata(dev, pcm179x);
- 
-diff --git a/sound/soc/codecs/pcm179x.h b/sound/soc/codecs/pcm179x.h
-index 0039ca8ee742..a2188425d163 100644
---- a/sound/soc/codecs/pcm179x.h
-+++ b/sound/soc/codecs/pcm179x.h
-@@ -8,8 +8,14 @@
- #ifndef __PCM179X_H__
- #define __PCM179X_H__
- 
--#define PCM1792A_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
--			  SNDRV_PCM_FMTBIT_S16_LE)
-+enum pcm179x_type {
-+	PCM1792A,
-+	PCM1795,
-+	PCM1796,
-+};
++	scoped_guard(mutex, &rt5645->jd_mutex)
++		rt5645->component = component;
 +
-+#define PCM179X_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
-+			 SNDRV_PCM_FMTBIT_S16_LE)
+ 	/* no machine driver to call rt5645_set_jack_detect(), so detect here */
+ 	if (!rt5645->pdata.jd_mode && rt5645->gpiod_hp_det)
+ 		rt5645_irq(0, rt5645);
+@@ -3504,6 +3517,23 @@ static void rt5645_remove(struct snd_soc_component *component)
+ {
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
  
- extern const struct regmap_config pcm179x_regmap_config;
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		rt5645->component = NULL;
++		rt5645->hp_jack = NULL;
++		rt5645->mic_jack = NULL;
++		rt5645->btn_jack = NULL;
++		rt5645->en_button_func = false;
++		rt5645->jack_type = 0;
++	}
++
++	/*
++	 * Clearing rt5645->component under jd_mutex prevents jack_detect_work
++	 * from rearming btn_check_timer. Use timer_delete_sync() rather than
++	 * timer_shutdown_sync() so a subsequent component rebind can reuse it.
++	 */
++	timer_delete_sync(&rt5645->btn_check_timer);
++	cancel_delayed_work_sync(&rt5645->jack_detect_work);
++
+ 	rt5645_reset(component);
  
-
+ 	kfree(rt5645->eq_param);
+@@ -4342,6 +4372,7 @@ static int rt5645_sys_suspend(struct device *dev)
+ static int rt5645_sys_resume(struct device *dev)
+ {
+ 	struct rt5645_priv *rt5645 = dev_get_drvdata(dev);
++	bool detect = false;
+ 	int ret;
+ 
+ 	regcache_cache_only(rt5645->regmap, false);
+@@ -4352,10 +4383,17 @@ static int rt5645_sys_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
+-	if (rt5645->hp_jack) {
+-		rt5645->jack_type = 0;
+-		rt5645_jack_detect_work(&rt5645->jack_detect_work.work);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (rt5645->component && rt5645->hp_jack) {
++			rt5645->jack_type = 0;
++			mod_delayed_work(system_power_efficient_wq,
++					 &rt5645->jack_detect_work, 0);
++			detect = true;
++		}
+ 	}
++	if (detect)
++		flush_delayed_work(&rt5645->jack_detect_work);
++
+ 	return 0;
+ }
+ 
 -- 
-2.56.1
+2.34.1
 
