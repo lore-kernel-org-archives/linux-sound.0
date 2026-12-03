@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302656;
-	b=GveYZjLuiglxGVN3QRzmGWqallGFLZ6f8UKRLiAgaoWSzhXDYxc85ExEuwegOpbQBfz/
-	 QaCxKos8AhZOzdvzBOdkzodhZWK8GAF/1cjegpP1x7o0KVqOKJG5hs6YYDMiHli56ESPH
-	 yb1zwgdf/AbopIwE1NInk1/a0eleSk1M9vLfIWENCD0WZajsK2UtwSRRQn+2tgwW3L1iz
-	 n3k4rtbZBRMpZt9P89wPkt1d3LMThxqlP0Ss75puHyKopfHZmiJgHTw4IKAAuvMgpse6M
-	 pMm8pgOHTNoFKGGzDpr3A86BILPTcsm/bf/3Rko2o7efvgjMr7MxeQR4rwwfvM/GvuA==
+	t=1796303031;
+	b=phH8qGCEULtg9oKkp9Szy9Hc/4cRDvpzBxDX+MKBREmattYOS03KxMPANWitZG9CLPcx
+	 6wSoCnn7wyWMPmv+5iAkmUZL6awD72hkQMYGuViJ2//zj1MtOwqg1YQb5y0qPy2Y81sL9
+	 t/RJMOMgNMHF3bCYoUoj+2JB4iRi5fulOVY3+NwtBLMB2cTKl5DqBQFmo9J5judaiA1qc
+	 FSEudSbAOMg649J3zwjP2iFGRpPWTlJesvQ8Ly4T8OYvlG5xKAs+mGzsQR8p6biUjPRuB
+	 I2vmoX2LjNPNJHFDxyJmnujUe9ke5NDIi37W+kQRS+WZovGgceP+RS6dQ2p22EtlX2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302656;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7AFdHrkCe9Qd2QzI9xwUsmkGrXep1mO/GoKa6bIzgaY=;
-	b=PvkEJ7WU0RkUU63q9CEjDCTqj6HRdTQ2ilcdffGziJA9+CWZtS7kgKu1f/FMC4WuR0Lx
-	 ogEWnsQRL+oeCwgakAc5SyuJrlIYh4xr30KXP6+UFf/eV9er7nve/PucyU0ZCs9OBgCA5
-	 QXimi2murPpYmO8rm3n+6SVD2Og6I37JluCcrQ6IR3mJiuFaiFtBx+253+sMJgZh8GsGf
-	 N73eTt0hEsFmup8oWcjXIn0RGb4ZLpIr3MsfHrSnV18mRDYG4hq041r1ehNnC4YxF1vb1
-	 z+CBAeWHWTVZ31Mo/W1IenXbFOoNoeBPyM7Nd51I2tVLvHJjos7Vhmb02kC99kqFiow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303031;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WcqzCpZd2GuKeKL7xZIGx9zWsasv57bk8j5MKvuAqPY=;
+	b=uSwSqLXi5KnBcuitlcM7Khltz+7tUqQaJPEuSzOP3mdlsVux7LiFniCC/ElRbWklEN4Z
+	 /qNPOZeCb54ArxJgalMzOcBzjxkR6O28/ii2ktkIMbx44DmFYqOw/AnZfBQigBt1GS0/w
+	 fgvdU8x4hh3Hibh1E+3aozYGn+TIleiVAsDF+DaR5BzpZBKlgEdRQZGg8MjbDaFs1k52Y
+	 qjMvIyjgpJS6YFgrel4578/VnTmv04KEWCqDc9lQqeqdlnTUQdNWc2KQSwqgZHpJ7z/M0
+	 Fiio+Yz1hqvy1dMpbFPL9hr92ipbIz+/9BJaXiYM5HWBsCN8VyXLU8R4n+5jkhhC7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lGwzWL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qLGZDSWR;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECF0606A322;
-	Thu,  3 Dec 2026 12:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FC3606A32C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 13:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2FC3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lGwzWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2AC1F000C1;
-	Thu,  3 Dec 2026 12:57:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302656;
-	bh=7AFdHrkCe9Qd2QzI9xwUsmkGrXep1mO/GoKa6bIzgaY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e+lGwzWL4CBYdDO3nrdv3IiuONfY8bMqE7Uc7EEtroHTlXN5bKRuD2Wupyv5TPrvG
-	 5JAmQTCIOLVWnXJk8/YXlqmqBVxw+cUQYyW4cCZSxjBGQxgHLdagmQ4XQrRLvUcgdq
-	 QydQiwjIJOa1ZDOkh8UFKdhG5+CLO/sHPjcS77pt9wbqnGUsHDwFikqtV7QU7gBZ9u
-	 wocxZrxe1fuw3aSevgXJQPE92tY051rzX/WDemhPiDUQ8rldK5SCqDj8Zbuw+UVAEi
-	 AXp7xCzIzMMLaY6GD8ZH2j2NoKbEi3I+Tqz9ZnZ5ziaCSuzjE++ZuQwrPPf1WwtE4G
-	 FOgWbXEVzO/HQ==
-Message-ID: <sashiko-outbox-247808@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/7] ASoC: dt-bindings: nau8810: Add MCLK clock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mehmet Fide" <mehmet.fide@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203124733.2101884-2-mehmet.fide@gmail.com>
-References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
- <20261203124733.2101884-2-mehmet.fide@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:57:35 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qLGZDSWR
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+rKhzKrcewnpk0ghqKd8a5aHZHYbs5WEqVTngKZgn0k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796303029; v=1; x=1796907829;
+ b=qLGZDSWRmbLwwsddn1z0SDnYrhpsoWVySHyN6NjGynk7zoAre7i1bcCXV8aAn1voU2QZPUNc
+ q/Nc8wEVlj8sPYkCy7z899z7jDSgB7Ev76tF3ddO2Z9tnMtVfjk7Kr/AUSWiDPPD0TGHdk+38I3
+ 4qnbCadezFRKWsy5ART3z8kE=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id af174f3fa9e94f76;
+	Thu, 03 Dec 2026 13:03:48 +0000
+X-Mizu-Trace-ID: af174f3fa9e94f76
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <38822201-42c1-4caa-8adb-fffbcd6fcb96@linux.dev>
+Date: Thu, 3 Dec 2026 13:35:28 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,51 +57,45 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: reply: [PATCH v3 1/3] ASoC: codecs: add SN622x SDCA SoundWire
+ codec support
+To: qianghua.wang@senarytech.com, 'Mark Brown' <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, alsa-devel@alsa-project.org,
+ 'Liam Girdwood' <lgirdwood@gmail.com>, 'Jaroslav Kysela' <perex@perex.cz>,
+ 'Takashi Iwai' <tiwai@suse.com>,
+ 'Cezary Rojewski' <cezary.rojewski@intel.com>,
+ 'Peter Ujfalusi' <peter.ujfalusi@linux.intel.com>,
+ 'Kai Vehmanen' <kai.vehmanen@linux.intel.com>,
+ 'bo liu' <bo.liu@senarytech.com>
+References: <20261202022209.77448-1-qianghua.wang@senarytech.com>
+ <20261202022209.77448-2-qianghua.wang@senarytech.com>
+ <7b068354-633e-4b51-8e19-210400998b5a@linux.dev>
+ <00f501dd82c7$75bc9960$6135cc20$@senarytech.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <00f501dd82c7$75bc9960$6135cc20$@senarytech.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: sound: nau8810 example lists #sound-dai-cells
-  before compatible
---
+On 12/3/26 02:41, qianghua.wang@senarytech.com wrote:
+> Hi Pierre,
+> Fair point on ordering — I’m not trying to land a one-sided extract that only SN622x uses without a plan for SN624x.
+> Why SN624x stays on the existing driver in this series
+> SN624x is already in-tree and validated on real platforms. This v3 series is driven by SN622x bring-up and review feedback (including reducing duplication with 624x). Pulling SN624x onto senary-sdca-sdw-common in the same series would mean a large mechanical refactor of a driver that is working today, with extra retest on jack/UAJ + speaker + DMIC paths we don’t want to destabilize while 622x is still new.
+> 
+> What I’m proposing instead
+> This series: add senary-sdca-sdw-common.c and wire it only into the SN622x module; leave sn624x-sdca-sdw.c unchanged.
+> Follow-up (separate patches): switch SN624x to the same helpers once SN622x is settled — same split you’d expect: common helpers first (or with 622x as reference), then a SN624x-only refactor with its own Tested-by / CI and no functional change intended.
+> If you’d rather block 622x until 624x is converted first, I can do that, but my read is that maintainers wanted to see decoupled products (622 ≠ 624) without forcing a big 624x churn in the initial upstream series. Happy to follow whatever ordering you and Mark prefer.
 
-commit bdcd7057136ec88d8022ec8581545b606b3ea3ac
-Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
+My preference as a reviewer is to focus on what's different between
+drivers or specific to a given hardware version, rather than scroll down
+pages after pages of identical stuff. It's boring and difficult to review.
+I don't view the extraction of common parts as a major risk for the
+existing SN624 but it's not zero-risk either - every refactoring can
+lead to mistakes.
 
-ASoC: dt-bindings: nau8810: Add MCLK clock
+Mark, what would you recommend?
 
-This commit moves the nuvoton,nau8810, nuvoton,nau8812, and nuvoton,nau8814
-compatibles out of trivial-codec.yaml into a dedicated nuvoton,nau8810.yaml
-binding and adds the master clock properties.
-
-> diff --git a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml=
- b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-> new file mode 100644
-> index 0000000000000..285dc08ab2891
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    i2c {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        codec@1a {
-> +            #sound-dai-cells =3D <0>;
-> +            compatible =3D "nuvoton,nau8810";
-> +            reg =3D <0x1a>;
-> +        };
-> +    };
-
-[Severity: Low]
-Should compatible and reg come before #sound-dai-cells in this example
-node?  Documentation/devicetree/bindings/dts-coding-style.rst specifies
-listing compatible and reg before standard properties like
-#sound-dai-cells, which also matches the order used in this schema's
-properties section.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203124733.2101=
-884-1-mehmet.fide@gmail.com?part=3D1
