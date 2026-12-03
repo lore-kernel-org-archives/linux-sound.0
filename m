@@ -1,105 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291199;
-	b=M19igehgSZMiiEUNvcBoZHClodXagRTIBNQexMGQAuTU62DJ2eQ6FkBhGwbuiziEo6n9
-	 jGfoZYT3a9twagsl92dYmZz92X6KW+iEYGXWwT5uDa3bMC1s8qHW22w62cDgVMOzmrDQW
-	 +QLsyL3QwyfTHjs5gf5o3Y6WzlmOeXo58kg1beey/gfm+L3usxULIcj4eyls6EMxjLH9x
-	 V/BKOuXiMtv+zZXku/XhrkFVSb5E8IaWiGau79LOnxcyxj0LpNTdeMo8NvKvtZwikSjhu
-	 YQ9rkXkBc2WfdewSQLYCAveE/RAO+sjfsxAiSzmAe9UXKeylcHPCHDeXreyRhE1lUug==
+	t=1796292023;
+	b=IG20Jf49rL88R8laAnJcUHMSAd8avJdJpEgPN81RZ/rGgIut5t7mB4qjMfnkrOK6VKdn
+	 iktz+bs/0+KkgBCKyrAotSbl+4uJbd5xM8OS8G7rgplpfzoSnDgrQ6N+uCld2Egk6NLKE
+	 dN1j38AxyNkHqvU3auKmjMrRKXhGhjIq5wjxZbrRydh4JeE9SHqGxGsoEsytCHucwqJA3
+	 NFkbdIHOnxFur4MWqFZpDG/Py4RTO/4y2/v63+qr+mNYgxjfdYsFF20LvwkOvA2kiW/A/
+	 G8igPo9NrrlmJDl2PjbQK9qLTC87pAy3+zdyt7LKgeGQdQTnpotExD0kB0shQ7UQxAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=C8zaI34PhKrse68oJYaobasmtJuvJufHb8XCB79UkwM=;
-	b=FD+IBBZ2w/FxrU6Nkrmf9cuaXIOFDJRyBxT/yji0R4NngTcw5hO26k2CgQl/oFVOj9tQ
-	 za+Px0PmfppkNmDlKxllkkTq879YJhdnGyaEPYhsPdP6h5crvwuJr1BwqQGhHi0MLxPeB
-	 AT6G0JoClEnwdTGy/Ak6gWiScJeUsZUS1svzB9OxqS7HdHockOVbOgaZu/GEALrt7WD6F
-	 a5IaVrTLfsQH6h3CRdCfHf0UmMg8++ezmJ5R0U+o0q9WHp7zxpwtR+TqZVzYxdAvr7qot
-	 xEqYaBl8Xv6WZjR6ywFnqg3jpweTO8AYfikGfO3ckcCXSbTAs0CGfip/OizpBtLpt/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292023;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=d8vJnVCDvO3k7p+16/ZwKXAoz8XqELbjGjxsuucUvlI=;
+	b=JCAuT+5r4gHAyWLyeSBqOSEcXEu9GlJsSxruoy263ah7moX6CV/JUDBK5N1Cneo3FquN
+	 d1tHk9O8XlabmwmC+7fvFy9ns/uQhusHN0OfBuNPZ/Fe6yGGJzUPNrqNFT9dY4cctFL6E
+	 QMA1sn8cytwNg8zF/zKkPlziLRBX7nCoGfoE7qLPjBXVHhv/lyzKaRFSfH6KsV9wScr1+
+	 x46BdKmSG0zUEGnEmBmyxWnpmmrGr8BlACyCW5hEv+BaDSEunKsfuMX/op9gJ7yIe8nAU
+	 4gsxJuMUt1owEnNUUWZhSE4MyUNbF3rVb/+Y7oDk1Hjn5iW5AGt0IBBflMe+g62eqHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hu8cWau9;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAWRIJUL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BD6606A337
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18BD6606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA22606A32D
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hu8cWau9
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b6b22be970so5400448b3a.1
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 01:46:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291198; x=1796895998; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C8zaI34PhKrse68oJYaobasmtJuvJufHb8XCB79UkwM=;
-        b=Hu8cWau99kEfdmyRYGC7byIox0nMGfdcdwHejeks9J2+afI5W2IY6/GaYJXiKeCqyk
-         XggYIawwHAv1gur62P6lyKDACWtqpfe/t6IgUMyKTuITjcHoOPfyN0FkfpbqAyh5ro11
-         MP1L6ntTr71r8QfHe0SFgeAT0ljNzWIdFIpLJlzMKn324quMTOl0/kxukREQ4aIRg9C9
-         2crofOMFx6krSI4sV4Om80dJpXVXik8YJzzra96hleQIW9cirOYJ0BQpFcmyH0HjdFvl
-         nZTGzi7M51v+wCd4z7yTjKSS2eviRt1B7HqQF6E35qEsiNhHqhstrtOVTRAQvhu40aD1
-         2+XA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291198; x=1796895998;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C8zaI34PhKrse68oJYaobasmtJuvJufHb8XCB79UkwM=;
-        b=XXOlusFbPxNbO66w3UEe42rV8qj2KhrCFnqa92Q9t4tbPjWfcNysYL4Rvt0UH15XOo
-         WJe23pYN7kU8pJdif3cl6wQMYg4MJcGqivGCN8q5D3aYsMttSbAJIvf8iZAKHHXmedMn
-         bLlKTKxSiuQ7O+GniDMH7DK4Bu4jZDqK29Y+C17pNr28uWj1Guc0O5ihHN2xfxNgW9DG
-         AgultjysZYJ2Lm1bescZ/CWfiOxbso0v508/ImIuWmdeJGTqa5pcXhmyq4AVhxRwtSUx
-         RNNCwDU8k92accepuGxIKvqqDI2Q5AmNt7bmKXkVbI4i+1Skl2WE/C6X/zL43n2IjoNW
-         MaDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKvcAdvUO5uwn0PUwPhgMlF3iwDoL5cYaM9xdTXxCAN6wv7WOwRaFHoWcxoX/vmhEivdznC+1DoFaxgg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dSPuyQ/Ygtm9NOCB42MGGzl5LcMvoIwbsmv20eGRC4G5m31ut
-	0VWjpxVwNItOHSl+yF3+sO91BNGSE46yaqaBeHFCLxVNDJVTtKQkXdsW
-X-Gm-Gg: AZFdTZfO50ezi5ydos9W3DrAJKyEgkq7ifiyHtJasOJz4WDn92L6BhjgsHOTsmGGaKI
-	OHQODHHzta20/9SU9aMJYdReNaBfS/cNo8Zu6nguZ7DU7ZKJPhYVC0hAYJW0lOWPqu3qzVkP/Xd
-	t0AnpFn6RWeDC3426ZKcZrDBfY36vWRBN3X5DZCROU0GIlJ7ilNS4JMFbT4zl4oszUOgZidVdVp
-	XroJFfmA7I6UJ6TalaCY5BkakAJaHnMxrwPQNmQ1dgp2eeE8QPR/jDUayVuvDJZqSGzPSWItep3
-	rr7u5O7RnO7idmG0ijQiTeHuJ9FteOEDRufBUOMNtMs8Oj2eL9aWWwwIKM55pi3i9yucfBBjS6P
-	pCSugLB9yIJKd0PmV9f2umiCsa7g299ni23P/OXRHVZcK2ExEMMQIuktoyYAuzl9gUIH+m7BRtk
-	/QSyuLr7kByr3SNh2CBnv12Z+VLCbbsMrWj+qRRq9D0ImFfMsgxgrIScXtuBSL3CTQrT1IMaCuL
-	ofVS7lcXRBT+i9FgJftB0AdDWFlPxoSSZwezJFMrJaoUw+AktLP1yxQxHyhxerH3Q3KmbUkZSpJ
-	oFoxVlSMV993ColQmcD5RrCPU2fEEKSgTgF94FN3yJewZC4qIAvylvJmWYaAw+pYkiKqasHyA+Y
-	M6E4BqlG6Wg0lfAdfIbw7b35nYTIFvmrsuadEyDPdl2uWbjb9a9URKoY75RPgxpxkCA==
-X-Received: by 2002:a05:6a21:898b:b0:3fa:cfec:2270 with SMTP id adf61e73a8af0-4014cb3ee4fmr39275339637.14.1796291198150;
-        Thu, 03 Dec 2026 01:46:38 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm14875158a12.20.2026.12.03.01.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:46:37 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Syed Saba Kareem <syed.sabakareem@amd.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	wangdicheng <wangdicheng@kylinos.cn>,
-	Chris Bainbridge <chris.bainbridge@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 5/5] ASoC: amd: yc: Use devm_pm_runtime_enable()
-Date: Thu,  3 Dec 2026 16:45:58 +0700
-Message-ID: <20261203094558.26423-6-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203094558.26423-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAWRIJUL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7581F000C1;
+	Thu,  3 Dec 2026 10:00:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292022;
+	bh=d8vJnVCDvO3k7p+16/ZwKXAoz8XqELbjGjxsuucUvlI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JAWRIJULOGRKNHIVnVUpasCAnhtPB08KdfmR2DVCOXUlNP+yGd1/DcikyiivH1HgJ
+	 B5YJuP+tbsZn+FJZzTkfL5nFel3PRRNpYbNEJhsKSRdYvL8V7H7QUsCIUcL2bgPq2g
+	 mjwXkNzlV6CX+R8xsYONzNaTEb4BdMokSL7s11Zl2c8CUxmvxM+L5uP7K9S6a0vJZD
+	 oBNA7RQeE9IYpGSNjCnHy7oB1x5zT+y8O5xsd+7cvhwuW/bH+r/m3sgeX7OiJpAi17
+	 FwCA4brTqCs5ikmD16fZV0wiScBMpEq/bjkx03S+5/wa2izJ5sGgqfeU9SyUbjbHsu
+	 VoB2MssbzfsoQ==
+Message-ID: <sashiko-outbox-247519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] ASoC: amd: ps: Use devm_pm_runtime_enable()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: phucduc.bui@gmail.com
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261203094558.26423-2-phucduc.bui@gmail.com>
 References: <20261203094558.26423-1-phucduc.bui@gmail.com>
+ <20261203094558.26423-2-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 10:00:22 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,48 +59,74 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: amd: ps: runtime PM suspended before component
+  unregistration
+--
 
-Use devm_pm_runtime_enable() in the ACP6x PDM DMA driver to
-automatically disable runtime PM when the device is removed.
+commit afe126b816589bbc879239646442299aee4ce385
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-This allows removing the remove callback.
+ASoC: amd: ps: Use devm_pm_runtime_enable()
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/amd/yc/acp6x-pdm-dma.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+This commit replaces pm_runtime_enable() and the remove callbacks in the AMD
+PS PDM and SoundWire DMA drivers with devm_pm_runtime_enable().
 
-diff --git a/sound/soc/amd/yc/acp6x-pdm-dma.c b/sound/soc/amd/yc/acp6x-pdm-dma.c
-index 3f8c73a1f182..5a6a4c8b8af2 100644
---- a/sound/soc/amd/yc/acp6x-pdm-dma.c
-+++ b/sound/soc/amd/yc/acp6x-pdm-dma.c
-@@ -393,13 +393,8 @@ static int acp6x_pdm_audio_probe(struct platform_device *pdev)
- 	pm_runtime_use_autosuspend(&pdev->dev);
- 	pm_runtime_mark_last_busy(&pdev->dev);
- 	pm_runtime_set_active(&pdev->dev);
--	pm_runtime_enable(&pdev->dev);
--	return 0;
--}
- 
--static void acp6x_pdm_audio_remove(struct platform_device *pdev)
--{
--	pm_runtime_disable(&pdev->dev);
-+	return devm_pm_runtime_enable(&pdev->dev);
- }
- 
- static int acp6x_pdm_resume(struct device *dev)
-@@ -448,7 +443,6 @@ static const struct dev_pm_ops acp6x_pdm_pm_ops = {
- 
- static struct platform_driver acp6x_pdm_dma_driver = {
- 	.probe = acp6x_pdm_audio_probe,
--	.remove = acp6x_pdm_audio_remove,
- 	.driver = {
- 		.name = "acp_yc_pdm_dma",
- 		.pm = pm_ptr(&acp6x_pdm_pm_ops),
--- 
-2.43.0
+> diff --git a/sound/soc/amd/ps/ps-pdm-dma.c b/sound/soc/amd/ps/ps-pdm-dma.c
+> index 359ca10b9ba49..7a894e8688ae1 100644
+> --- a/sound/soc/amd/ps/ps-pdm-dma.c
+> +++ b/sound/soc/amd/ps/ps-pdm-dma.c
+> @@ -400,13 +400,8 @@ static int acp63_pdm_audio_probe(struct platform_dev=
+ice *pdev)
+>  	pm_runtime_use_autosuspend(&pdev->dev);
+>  	pm_runtime_mark_last_busy(&pdev->dev);
+>  	pm_runtime_set_active(&pdev->dev);
+> -	pm_runtime_enable(&pdev->dev);
+> -	return 0;
+> -}
+> =20
+> -static void acp63_pdm_audio_remove(struct platform_device *pdev)
+> -{
+> -	pm_runtime_disable(&pdev->dev);
+> +	return devm_pm_runtime_enable(&pdev->dev);
+>  }
 
+[Severity: Medium]
+Can calling devm_pm_runtime_enable() after devm_snd_soc_register_component()
+suspend the device while its PCM streams can still be opened?
+
+Because devres runs in LIFO order, pm_runtime_disable_action() runs before
+devm_component_release() unregisters the component and disconnects the card.
+It calls pm_runtime_dont_use_autosuspend() while runtime PM is still enable=
+d,
+synchronously suspending the device and releasing the parent PCI device.
+
+CPU0                              CPU1
+__device_release_driver()
+  devres_release_all()
+    pm_runtime_disable_action()
+      rpm_suspend()
+      pm_runtime_disable()
+                                  __soc_pcm_open()
+                                    snd_soc_pcm_component_pm_runtime_get()
+                                      pm_runtime_get_sync() -> -EACCES
+                                    acp63_pdm_dma_open()
+                                      <-- MMIO while suspended
+    devm_component_release()
+      snd_card_disconnect_sync()
+
+snd_soc_pcm_component_pm_runtime_get() ignores -EACCES from
+pm_runtime_get_sync(), so a concurrent open reaches acp63_pdm_dma_open() and
+accesses ACP registers without resuming the device or its parent PCI device.
+acp63_sdw_platform_probe() in sound/soc/amd/ps/ps-sdw-dma.c has the same bu=
+g.
+
+Moving the runtime PM setup and devm_pm_runtime_enable() before
+devm_snd_soc_register_component() in both probe functions keeps runtime PM
+enabled until after the component is unregistered.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203094558.2642=
+3-1-phucduc.bui@gmail.com?part=3D1
