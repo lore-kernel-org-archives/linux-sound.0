@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297661;
-	b=zkN7mC0PgvuzVE1oMq8t6y+F51DBNqJNFaf0NbO6Tiv/CPCWzZl52o2w25frGYgjlXg1
-	 Lgm9p5It1E09zqeXpTZ1JDInsoGZ8/GbsHWToKasMezi9GtFIG9HcUnl3yRTskkqIUKrX
-	 e6bznQbJQ6OaBq+Kyn2AUGsdQrycRsjMToMwWvTJr/tvgs9dYXLWA99BU+/mtxJTNmX3f
-	 uTLFZNgjrGYHf+H/LERDsfNNFh942c4vVIbOoeDJenxAkC/T3Hru9/7MpLg6bukqlW+Dt
-	 GG4ss80S5TwcfADWF8+0I9SVbgECOnSnF1jqoNf7jVUSHvukn1NErXhiDwm03HV/cmQ==
+	t=1796297670;
+	b=gVZlus05/NMM8QKejH5xgExOEQYxMiVm5cA4+uMWZ5M4pKEfJiXRh9wyld7r61t5YlXX
+	 /u8xZu8dTb8/tclD696t65M/8jhQBGAKUOdKpK09NU57XI2Q7AC+N6FrMd8Hh3eDDXdzE
+	 fEX40qy1Ur560kAVINOSQyP2cgxpKm4oiXP6TMCnqc+fk0DbD1D+xsq1ZN3CcOKWswQK0
+	 dm57u4FNgCtz0SGxYT+rxL+7AO+W2C61N4V2g0A/DimdWCkDxqQBEFSL6t8yWEbL40ZmU
+	 I9Q1bHYjrUvMpgBZzkJb5XEEn9N3Eh33wFuB5yULYDUN1QDXqWLvuVlhb/H/3jJlSkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297661;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mo0BwHInH2B9WMNpUTADF6aee13A0qqDkFWy+Wtw8HE=;
-	b=2L25zw6d2s67tCapZCK1panGG+m7qr6iqIzr695KszhPNeXVYZjQiDNCguxxt829ymkF
-	 pqqfSJ9E76oVLs3R7P3iCicizSnUEeYqvhIC8+ZTBusY/MkK7oheT/HhPL36J8N9v0tYf
-	 l7wISu9+X9EdBWTd7RVBtUuD7wl8RlHQEuCmsmZzd1H/IcEqVdcHfIFXOnCsOboRaGZSi
-	 agzeSlE0bfB2rqY7r6ZErRSnciHhl3N1b41DfckP65xJ4CIEoXjJ9jGCpRLWAjahlaNrg
-	 jY4zTtt0Ia19Ipt4r4LZYeJTSJ6mWTDTkEZaR2PGDMLucTRH7YsvYX0KRUdrTc/9mjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297670;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=cGdvwcgvgPJsOrLobpUXZiKjf2u3PN4gt+QXw/ZRZEY=;
+	b=5J+9E+BmWlCsQvERYNaxgYx+7HQWfeOwMddm65XIIu7OG/5JV0X+j5fDT9AG1MSOp7fw
+	 VctqUZHLE51wAFODF6XtI2QyxU2LEGZbWpBzqGrjA4O9DQ/J4tUHysenUzCIhjSn6ktwN
+	 yPv9+S28xQb+Y2N4ckCoa5PkIClS3F/03Q0RC0O1rkLJPBzPi/T70szrZpRn8zCwsPYXy
+	 cv5PTA7C+TYAQXgvWh9tH0pVs+JN57nfgGzCc5TdAXp3Y+P+uPZIHOO1JWn950OG3Q9ls
+	 XMBJtPL75ofpaOpCSMHYMolsdFUkz6FnNXJ3J3ncV89/0cnFUtaCi6XPM6mfDFzC3DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYqpcbeb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Fcjcli6k;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDufOVLg;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NLtM1KKR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nTiQ3vAy;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28EE606A32C
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 11:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E5E606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 11:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5E5E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYqpcbeb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898B11F00898;
-	Thu,  3 Dec 2026 11:34:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297660;
-	bh=mo0BwHInH2B9WMNpUTADF6aee13A0qqDkFWy+Wtw8HE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lYqpcbebp7bhw3zsslmv8STVxehKwb7cMJ06iiLPCi/okKqk3PxnF3EKdu+BkaK0J
-	 JoQhVNdQsdlv3cyujLyCNB8fkkBQrRVMM6i3wgMZPkc4nCmLkynGCKx9jTvskkxRnL
-	 S8MZDVTmrsSDdLCQoIsy76z+h3qL+U2hdGZKVlpQgYev2ZIcsRg8xHVn9cBBE3Bm3G
-	 ySsC6wMBL2vKyHLscjzdn3UC08vOhiTHAWj8HM/s5/YleOWb12Smi/RFgYBGQvDTGR
-	 E2UvZNAYTBxQWAYTBhhei4JoKw75++9zJBl3tmXl5vEDql3MgSw2VL5XfYyA0q+5Ts
-	 eQc1Pa3V4HlLw==
-Message-ID: <sashiko-outbox-247677@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: tas2552: Enable the supplies in the I2C
- probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203-tas2552-rpm-v2-2-7292beb88b1f@mbzuai.ac.ae>
-References: <20261203-tas2552-rpm-v2-0-7292beb88b1f@mbzuai.ac.ae>
- <20261203-tas2552-rpm-v2-2-7292beb88b1f@mbzuai.ac.ae>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:34:19 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Fcjcli6k;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDufOVLg;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NLtM1KKR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nTiQ3vAy
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E1B2634F9D;
+	Thu,  3 Dec 2026 11:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796297668; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cGdvwcgvgPJsOrLobpUXZiKjf2u3PN4gt+QXw/ZRZEY=;
+	b=Fcjcli6km+dbSoqUlUw1scLp8AVoCdjWdKXRnwyrhG8gUfBptZyK4fyNU97PYvNJySESj8
+	09OeXgcyN1d444YjVboSI8dMdoZYjt9n6sk/fk6LrucaGotp2IZOseX+ldGvs7F48rhuUp
+	aboGWvjPvLiBcX6+O+Cp1StFu0Izc14=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796297668;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cGdvwcgvgPJsOrLobpUXZiKjf2u3PN4gt+QXw/ZRZEY=;
+	b=gDufOVLgae0fWg6jzk9TMHhFVuZc1m4w+m48nWfG7+Q3KEydX8R9wVsGaSitLS0b97oJ1z
+	oVJDvUTvZLCgb8Cw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796297667; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cGdvwcgvgPJsOrLobpUXZiKjf2u3PN4gt+QXw/ZRZEY=;
+	b=NLtM1KKR3yacZMwCd+9CPzOrP2E6bqDIjtLCsrff8UUQXvUO+mrwYldpfL1f4iCzy51+J7
+	cISpnWBxNcJE1qkjXKGOZZNFsR1qxhx/N2fpkTNLd1jyEtQYmu2zUUDjnoiCapVY6aQIFg
+	rKqMZyZzjgcVxhQCrSiulgHE4YkNHIw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796297667;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cGdvwcgvgPJsOrLobpUXZiKjf2u3PN4gt+QXw/ZRZEY=;
+	b=nTiQ3vAyWNWGZ6KOtAQd+lZyFcrGlLoP1ZKFPW2de/vkYWNpD3Ud6ieNL+6fL8DNY/3R2w
+	Mg2ceYbFS3bUHUCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A1A831348F;
+	Thu,  3 Dec 2026 11:34:27 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id OdDaHcNTEWvfZAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 03 Dec 2026 11:34:27 +0000
+From: Takashi Iwai <tiwai@suse.de>
+To: linux-sound@vger.kernel.org
+Cc: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Subject: [PATCH v3 0/3] ALSA: pcm: Workarounds for OSS mmap issues
+Date: Thu,  3 Dec 2026 12:34:19 +0100
+Message-ID: <20261203113424.1222171-1-tiwai@suse.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,69 +101,64 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: tas2552: supplies disabled while enable_gpio stays high
-  on unbind
---
+Yet another respin of a series of fixes for attemping to paper over
+the issues with OSS mmap.
 
-commit f841fc84b4ec0bd5de01b4f81bb48d3d5d5fe1d2
-Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+v3 addressed a couple of issues reported by Sashiko, and dropped one
+patch that turned out to be harmful.
 
-ASoC: tas2552: Enable the supplies in the I2C probe
 
-This commit moves regulator_bulk_enable() from tas2552_component_probe() to
-tas2552_probe() and registers a devm action to disable the supplies on driv=
-er
-unbind.
+Takashi
 
-> diff --git a/sound/soc/codecs/tas2552.c b/sound/soc/codecs/tas2552.c
-> index 0f0c6f1afde78..af270acfd74f5 100644
-> --- a/sound/soc/codecs/tas2552.c
-> +++ b/sound/soc/codecs/tas2552.c
+v1: https://lore.kernel.org/20261202155431.720872-1-tiwai@suse.de
+v2: https://lore.kernel.org/20261203084041.914026-1-tiwai@suse.de
 
-[ ... ]
+v2->v3: add the check of runtime->oss.params in snd_pcm_oss_prepare()
+	more strict checks of buffer changes in hw_params for OSS mmap
+	drop patch#4 (ALSA: pcm: Don't reallocate for the same sized buffers)
 
-> @@ -706,6 +695,14 @@ static const struct regmap_config tas2552_regmap_con=
-fig =3D {
->  	.cache_type =3D REGCACHE_RBTREE,
->  };
-> =20
-> +static void tas2552_disable_supplies(void *data)
-> +{
-> +	struct tas2552_data *tas2552 =3D data;
-> +
-> +	regulator_bulk_disable(ARRAY_SIZE(tas2552->supplies),
-> +			       tas2552->supplies);
-> +}
-> +
->  static int tas2552_probe(struct i2c_client *client)
->  {
->  	struct device *dev;
+===
 
-[Severity: Medium]
-Can this disable the supplies while enable_gpio is still high and the chip =
-is
-out of software shutdown?
+Takashi Iwai (3):
+  ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
+  ALSA: pcm: Reject hw_params with buffer size changes while mmapped
+  ALSA: pcm: Prohibit buffer (re-)allocation/free during mmap
 
-When the device is unbound while runtime suspended, __device_release_driver=
-()
-calls pm_runtime_get_sync(), running tas2552_runtime_resume() which drives
-enable_gpio high and exits software shutdown.  Its pm_runtime_put_sync() on=
-ly
-arms the 1000 ms autosuspend timer instead of suspending immediately.
+ sound/core/oss/pcm_oss.c |  4 ++++
+ sound/core/pcm_memory.c  |  5 +++++
+ sound/core/pcm_native.c  | 16 ++++++++++++++--
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
-tas2552_i2c_remove() then calls pm_runtime_disable(), which cancels the
-pending autosuspend timer without running tas2552_runtime_suspend().  Devres
-teardown runs tas2552_disable_supplies() next, cutting vbat, iovdd, and avdd
-while enable_gpio stays asserted.
 
-That violates the power-down sequence and risks back-powering through
-enable_gpio or causing audible pops on supply collapse.  Putting the chip
-into software shutdown and driving enable_gpio low before disabling the
-supplies would avoid this.
+base-commit: 9b7d2f4e334e15ed0b854bff18b7e6bcbe89f847
+-- 
+2.53.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-tas2552-rp=
-m-v2-0-7292beb88b1f@mbzuai.ac.ae?part=3D2
