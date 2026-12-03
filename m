@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280713;
-	b=DHFbmAboFIZ3pDmniq4RwyYQOdI8bB4kJrNK9O2oGFPaEVMRvB4M4dyrA2W+b+VnbT70
-	 mJtGLyDmTtnNUmBZMdIdLfdAkGx2fkMilqAudPGbWKt38suisqDS2jltteNJwMVAZ0wIF
-	 iVIoH5ImsRVl6jvXOkFDb0Y8UBoBxyAPU73ghCnLLbLSch8bHrKVNJuLHoiPQVNEUsl0f
-	 PdgBnQr2reoZR9B1xlSEEpSKkgE/sYarz4+mHGyGaoTTJMbu0aVlo1f/xn9dO2B8Em33G
-	 eXeiTgm9ZL8rnUMqgqvFQPnmzAxv0OgqoLNhcjetvaH3sy/U82p6g3NZtuZET2Op8FQ==
+	t=1796281534;
+	b=wOO/LVQmLaeydfmxSApu6vo2pbwyT6l07PLLBfD+/khi4EwTcVnlaDRnfVZTOVyo4nCg
+	 u8H7ahGJiwAJaYVDdurqFpm2Cn8HQ/DKojqUrd/m/Ve/6+4D3fUQAqzk00WToJJYziO6Y
+	 tkV8lYBXC4t2HnkvKV7jd0gJ3OSUOHjNwnP5C4gFRzRscXCCD5/9Ld3P529vbCps45Xgh
+	 zLDqxsPYqMpe7YXqhTNbcaZrTDURJgdzv32FDtXpu/4lifBK9rcwBdYJpogMTalfdA+Fx
+	 vK25wbsQg+cL6T1F7T8cUbMs8Fwj4xj6enU3CuEa3XN0B4Dt5d97OV2QcblB4JGLBPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280713;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uFCd6kSXVJVpmD5i1h5vnf9JwllIvzERfUimFaSmKq0=;
-	b=bMe+X0WgR4hFC0kX+POeM7PPx3NUtDwkAszpLZV6RGUuWwzT9ujvYg+h6caVGL34HPfU
-	 /odmI9ttSgY6sW4hYDXvdYOqdx6uQ0Hd+yXoTwDf6uHcfL3cuZQUgN/ZtVYCDJ0K16sRm
-	 MqxztyH38Zg2/N22Nu+mXB54ts38cKrikC6qJL2rpkQTH26TPlZkd+Mjb/Hfq4uozLrl2
-	 wPVNuq6Y83n1ChtJQVhCnoYeXFemxU41BEsXTcIgA+Ito9s1396fpki4Zs2L6KITQatxR
-	 Jy1VX7dSQBIlFW7fsWIz+REO1j80mMKVEbAgQQiUzh2yCiWQVXF4+ubCE7f8J19tNtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281534;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0hCACM8liDFAZXt7FjDrJAAWXySzDXuWK22nZ82ykBI=;
+	b=PPYiRk19fDbVtANvjcGymSonmTdfsyCxIcxe8D9l8o7BSg+xyIpE9UXfzMyGJq2ZJi6k
+	 DadP8s3jXHz2m7JHuFVawHf4TOYCWWPC9B2CP2QWuoL5WHFDXeiOglV8HuMJE02wQ644S
+	 gLZKpis/78IpegaEAxc4aUuufov6GzLmR3MpRBtsI4MAbwosupTbhoj8THedy8l+V+jv7
+	 mlqdWr8JQGPprHMfK3Qx6L+IihPgpKPY/JgQa80ncwvFsbzzp8XxyEvwPU9S9NkAi7qZP
+	 36QF+f6dPoXSRlbccgweT/2NY4i5GlvS+KHUrE/jVopc81bamrK/EfHheNnS32BIZBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyIBnGZT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l2NSfB3X;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1EE606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 06:51:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECCF606A32F
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 07:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ECCF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyIBnGZT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC3A1F00893;
-	Thu,  3 Dec 2026 06:51:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280712;
-	bh=uFCd6kSXVJVpmD5i1h5vnf9JwllIvzERfUimFaSmKq0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gyIBnGZTcrZqrMj38KwPsik0WNaGirmF8zEjZ+Y/UzE9114T4q3JkpjXPToS553g+
-	 dEZZJF8G9+2f5fq7lQmA1IWhDxcWVKwhxXpNfva1aGMasxU5N10NCws0rzQUpbPSxK
-	 1bDp5Dx66k1wkc9dGBTI2HE/USr2NUh1FlwqlApzbmrTEXcBeHjL4wlHLPVmGq+kmH
-	 X9Ltm7ftbMAIpOj+ft0sVDroIUu5KYAdblig8OJ6qRgmaxDHpSSY4W+a9ul70atqDJ
-	 o4iXl484651tI76WyeZYBgt1iCVGyOmKuGh4Eu9AKQJdy5OE+h++mOAjnfyhLu+sPJ
-	 cfQCiK7H5fvWg==
-Message-ID: <sashiko-outbox-247250@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: bcm2835-i2s: Check clock enable return value
-Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203063435.13517-3-phucduc.bui@gmail.com>
-References: <20261203063435.13517-1-phucduc.bui@gmail.com>
- <20261203063435.13517-3-phucduc.bui@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:51:52 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l2NSfB3X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796281534; x=1827817534;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=0hCACM8liDFAZXt7FjDrJAAWXySzDXuWK22nZ82ykBI=;
+  b=l2NSfB3XfO5EVQ+N+RBSbEEHmP+VMFjCYLkUaixzjHEOyLMfFNoyYmEE
+   pYo5ydFdToyza8xZZaKVY4tLnbn6HNj76RGWEk63Jjl4gILspvw3hOsUP
+   k433XHwg/wAf9cZsCjRMkOYMC2s734Tg2MHX4Q8jnCKKAhnRrH9cu4xC6
+   dUtw3/WThg9gGa5qgmB87nTE7Xa5t/AdPKKIKzq0iE+o/E4VN/pGBv9up
+   Cta40OB7csVu9G+lcjcHby0H7Z2mIf7LeAlJD6XgKEeP3b80oLQq4gg9/
+   oPp1gwKYvAaZpBxbCiwUzYXiguz1fbTejQheDz9KmfStOdOEn3u2Vjy4G
+   g==;
+X-CSE-ConnectionGUID: /Ls5vLljT2SBzGRSJAPmfQ==
+X-CSE-MsgGUID: uktpatmbT+SKpOY8ob8pmA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5306525"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5306525"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:05:34 -0800
+X-CSE-ConnectionGUID: MybOLW6+QkG+rBRY2OC5rg==
+X-CSE-MsgGUID: 7Qp+BmkURaq+ZFOzZNdDnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13554532"
+Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:05:32 -0800
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
+To: broonie@kernel.org,
+	tiwai@suse.de
+Cc: linux-sound@vger.kernel.org,
+	bard.liao@intel.com,
+	peter.ujfalusi@linux.intel.com
+Subject: [PATCH] ASoC: Intel: soc-acpi-intel-arl-match: add rt721 on link 0 config
+Date: Thu,  3 Dec 2026 15:05:19 +0800
+Message-ID: <20261203070519.3434782-1-yung-chuan.liao@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,76 +78,68 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: bcm2835-i2s: bcm2835_i2s_clear_fifos() drops clock
-  enable errors
-- [Low] ASoC: bcm2835-i2s: missing Fixes trailer for commit 517e7a1537ae
---
+Add a SoundWire machine entry for a single RT721 SDCA codec
+(part id 0x0721, version 0x3) on link 0. Use the dummy topology
+since the audio functions are provided by the function topologies.
 
-commit f71f2eb66ebb99e713f0cc2faab79f0556d20a07
-Author: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+---
+ .../intel/common/soc-acpi-intel-arl-match.c   | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-> ASoC: bcm2835-i2s: Check clock enable return value
->
-> bcm2835_i2s_start_clock() ignores the return value of
-> clk_prepare_enable() and marks the clock as prepared even on failure,
-> so bcm2835_i2s_stop_clock() later disables a clock that was never
-> enabled.
->
-> Return the error and only set clk_prepared on success. Propagate it
-> from .hw_params, and skip clearing the FIFOs in
-> bcm2835_i2s_clear_fifos(), which cannot be done without the clock.
->
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+index bddeb1225e5d..6c76edf7c939 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+@@ -291,6 +291,15 @@ static const struct snd_soc_acpi_adr_device rt722_0_agg_adr[] = {
+ 	}
+ };
+ 
++static const struct snd_soc_acpi_adr_device rt721_0_single_adr[] = {
++	{
++		.adr = 0x000030025D072101ull,
++		.num_endpoints = ARRAY_SIZE(jack_amp_g1_dmic_endpoints),
++		.endpoints = jack_amp_g1_dmic_endpoints,
++		.name_prefix = "rt721"
++	}
++};
++
+ static const struct snd_soc_acpi_adr_device rt712_0_agg_adr[] = {
+ 	{
+ 		.adr = 0x000030025D071201ull,
+@@ -542,6 +551,15 @@ static const struct snd_soc_acpi_link_adr arl_rt712_l0_rt1320_l3[] = {
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr arl_rt721_l0[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt721_0_single_adr),
++		.adr_d = rt721_0_single_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr arl_rt712_l0[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -733,6 +751,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
+ 		.sof_tplg_filename = "sof-arl-dummy.tplg",
+ 		.get_function_tplg_files = sof_sdw_get_tplg_files,
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = arl_rt721_l0,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-arl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
+ 	{
+ 		.link_mask = BIT(0),
+ 		.links = arl_cs42l43_l0,
+-- 
+2.43.0
 
-[Severity: Low]
-This fixes a clock-imbalance bug introduced by commit 517e7a1537ae
-("ASoC: bcm2835: move to use the clock framework").  Should this
-include:
-
-  Fixes: 517e7a1537ae ("ASoC: bcm2835: move to use the clock framework")
-
-> diff --git a/sound/soc/bcm/bcm2835-i2s.c b/sound/soc/bcm/bcm2835-i2s.c
-> index 68be1ded6f935..f367ca070e3a2 100644
-> --- a/sound/soc/bcm/bcm2835-i2s.c
-> +++ b/sound/soc/bcm/bcm2835-i2s.c
-
-[ ... ]
-
-> @@ -173,8 +181,11 @@ static void bcm2835_i2s_clear_fifos(struct bcm2835_i=
-2s_dev *dev,
-> =20
->  	/* Start clock if not running */
->  	clk_was_prepared =3D dev->clk_prepared;
-> -	if (!clk_was_prepared)
-> -		bcm2835_i2s_start_clock(dev);
-> +	if (!clk_was_prepared) {
-> +		ret =3D bcm2835_i2s_start_clock(dev);
-> +		if (ret)
-> +			return;
-> +	}
-
-[Severity: Medium]
-Does discarding ret here let bcm2835_i2s_prepare() return 0 when the
-clock fails to enable, leaving the stream prepared with stale FIFO data
-and no active clock?
-
-Even with symmetric_sample_bits set, dev->clk_prepared can be false in
-bcm2835_i2s_prepare().  ALSA symmetry checks physical width (32 bits for
-both S24_LE and S32_LE), whereas bcm2835_i2s_hw_params() derives
-bclk_rate from logical width via snd_soc_params_to_bclk().
-
-If an S24_LE stream stops or xruns with a non-empty FIFO, a full-duplex
-S32_LE stream in bcm2835_i2s_hw_params() stops the clock and can fail to
-restart it.  When the first stream then calls bcm2835_i2s_prepare(), the
-clock error is dropped and bcm2835_i2s_prepare() returns 0.
-
-Both callers (bcm2835_i2s_hw_params() and bcm2835_i2s_prepare()) already
-return int, so bcm2835_i2s_clear_fifos() could return int and propagate
-the error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203063435.1351=
-7-1-phucduc.bui@gmail.com?part=3D2
