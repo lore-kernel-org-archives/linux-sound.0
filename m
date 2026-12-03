@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299535;
-	b=UswMiThGklMPowtUgSEYbtUm1sUjrOJA3CWuIcr6HRkGaGaaulxBGI3lyW/kGZdEu47t
-	 D3VOZhP/4SBVUbXm8KPy7P88/BDziZsV3dHyhvdZ++RzZnf6jml+EygjH1MHX7V1o3uyY
-	 msycuLPjgpwmkxXMXGNNcDI6Pk7spL7d40AMlkd8dMjRSw2HeMLj5WuupGXTaq9+FFH/a
-	 rzKjuBQzGvNM+dzRm3yy40bxqcF2YJvpKKmk4rSvDiIm7/RsNSaoPS35Gek7Qe6MHMn7G
-	 87Z7cM9Nq48GKvRLICkR9rNxWc6xGTfH7BDO8+tcP5Owhj/OPzlmYsaymJ0BId1kmYw==
+	t=1796299547;
+	b=GaTPlUw9NUvcgzSOcFtGf6cyRp7KQzx2JH3BNAQemBgPwT7ILjdWmZpXIU/n8FFLLeb1
+	 0Cu12jTeF1NAOpxE1vTlrEiXIO8+Cde1rz9FeeaD7J5L5n7DCHTTFmeq55xhuAp80jScm
+	 0V2p+Btlf1E01WQBUO9qEM6ycXrRxZhW5PaUcU8waKWiqGo4HoRDtTiTkOGXtCmwL2HAB
+	 jSJ0c2NFR7XaROmKLSa6iGX4hLnl1WqHa1vQP5BJ8Hf99477G8VBGMm8jRe2KtmhDvsMp
+	 o2y/XP6bCCoq8jfHj/2G+mPHTsLyMGlX6x4jqx30cI4t08wMJlM+UL0Q48B5X8xgi2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
-	b=WGYx4oxzudX003OMC42/4VL5XxNrr4JbV021iqbVjM9x4PkTrLCDxGSj8eZK6afXiI5t
-	 bAHi1deAM/fCZfgV9HVdOibmk0TdLd+zc7vqAF0JxqVlfgYvUzvuBmkexqFKlPwSRE/GZ
-	 4SKmr4A2XsW1gbWrTGxhiFVacBPEI+IA8KAJvRgQwzv8l6T7C86RJczqabCQZYP7GuURY
-	 LiWP9cBDitLwqsREVu1hu+dni8M3litoniQIsxl/gQhe3pAok0dSJ+3WUm5ijJa1GXi9k
-	 rmgjErg3ZJO2hniGSBeD4nXc2W8Llz/3BbwTHXd9GCc0CWcDCpV9F1FeL+1A6VqAudg==
+	bh=ISeO2i+GuZYiGOHJvENoifJgXvyueZxJdEJtuPBLslM=;
+	b=AZafyQlDqNxh8oJXPnMfoBRVhPtx1g4iEe4l9/hraLjnBycvp2+6Q6w8swwCa1fRpbM/
+	 bdgDx/qwZzTYO63ovNvoCv1pPc1wKdeQAq86uCjEDCEncqBAGG4MTpYYlOV7EDA9Ey6QD
+	 O4J6oXOdUku9FCIlVnjM+7pHvBk8PESvhxTvDi+8XRKJlnWlkqe96gZFE1+kbAuoXgLt0
+	 Me9TMKyABOq2Q+6Cle33fnfVRsjizAFfNEZTZtgbFSUY6P5WYjnWJvmC4C//Q+MYoSEv1
+	 WQCmq7qdqlMOGJGaqMxAdB7UFnTea5cFcrZiL2X0Pt424PlYkkGvCMrVh0e1XUziItA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/SbQSO1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E6606BB9B;
-	Thu,  3 Dec 2026 12:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA42606CE2E;
+	Thu,  3 Dec 2026 12:05:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DB91F0089B;
-	Thu,  3 Dec 2026 12:05:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/SbQSO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1DF1F00893;
+	Thu,  3 Dec 2026 12:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299534;
-	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
+	s=k20260515; t=1796299547;
+	bh=ISeO2i+GuZYiGOHJvENoifJgXvyueZxJdEJtuPBLslM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IYNAM+S0bQNcFk76XHdYeamksJT66YPgJXFhSDzjUJ6zmwCBVk2QWvsK3lphzYrAE
-	 ccdFEdfJ7sEPCKShbZAaamFYUAQmtSybCRtsIzbBoCjUQbqNVnojcO1ZQpT2/tJsA1
-	 cEhTk6IdqP/XBA5MhOtR2mt/2+jhBb3UBWoG6h99wWP7BRI3qq/c05p0PCrj4q2hGY
-	 sPm/gDvy1magPWXhBGO4YRUVx7wJsZPDYFoRvvtN/4n5Q0762l8VZPLA+P252609jf
-	 va5AtopCbO+eeQHTVNrIPpISmcey0aP7Mbo0Yxy06E1zeAM3DsmLHU1jjQai0Sk/cQ
-	 a77CZnEBnaP2w==
+	b=h/SbQSO1wKUWSm+EdHN3W+iiluf/szv3t9vtQK5cIMIGZK0o9lnRrWOMj+Z4orjdH
+	 UlEUcnkcpfQyB6a+pXMEH6+XhcELE0/tJ+6UwTAltMtS81aw49zgRhPYVgOy8rIKig
+	 Qiu703v79Bs2WUXgdTbR4U5bhToIz7fUbUtpyFtOw/gnl1uK4xWowGfBCUVkO+8gKn
+	 pI7e+zGDZeaCabq2p2jGBJxZYizOhdLPmku186sQQKme2Enz30oIYwD5sf3Muh+Ru5
+	 iDvWuBsl1xno6MBAnPgfxurOu6TxHMQmIUe5ZiyWBSRqRpQm/G4MZOOzclA1+KFmQm
+	 ElWP2WVT+SXlg==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 30/33] driver core: Allow driver attachment with the device lock held
-Date: Thu,  3 Dec 2026 14:03:52 +0200
-Message-ID: <20261203-device-trust-core-v5-30-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 31/33] USB: Retain the result of configuration requests
+Date: Thu,  3 Dec 2026 14:03:53 +0200
+Message-ID: <20261203-device-trust-core-v5-31-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,101 +122,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-USB authorization needs to keep driver attachment and its configuration
-result under the same device lock. Dropping the lock to call
-device_attach() would let another request change that result before the
-authorizing caller can inspect it.
+The generic USB device driver can bind successfully even when setting its
+configuration fails. Authorization that attaches this driver therefore
+cannot use the attachment result to report configuration errors or decide
+whether setup can be retried.
 
-Provide synchronous attachment for callers that already hold the device
-lock. Keep asynchronous scheduling outside the lock in the existing path.
+Retain the last configuration result for callers holding the device lock.
+Keep driver binding successful so userspace can recover by selecting
+another configuration.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/base/dd.c      | 34 ++++++++++++++++++++++++++++++----
- include/linux/device.h |  1 +
- 2 files changed, 31 insertions(+), 4 deletions(-)
+ drivers/usb/core/message.c | 12 +++++++++++-
+ include/linux/usb.h        |  2 ++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 4c4723384dc6..2f45b53e5ba9 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -1222,12 +1222,11 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
- 	put_device(dev);
+diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
+index ca6976e266f0..32014605b6db 100644
+--- a/drivers/usb/core/message.c
++++ b/drivers/usb/core/message.c
+@@ -2042,6 +2042,8 @@ static bool usb_has_claimant(struct usb_device *dev,
+ 	return false;
  }
  
--static int __device_attach(struct device *dev, bool allow_async)
-+static int __device_attach_locked(struct device *dev, bool allow_async,
-+				  bool *async)
- {
- 	int ret = 0;
--	bool async = false;
- 
--	device_lock(dev);
- 	mutex_lock(&dev->p->driver_lock);
- 	if (dev->p->dead) {
- 		goto out_unlock;
-@@ -1265,7 +1264,7 @@ static int __device_attach(struct device *dev, bool allow_async)
- 			 */
- 			dev_dbg(dev, "scheduling asynchronous probe\n");
- 			get_device(dev);
--			async = true;
-+			*async = true;
- 		} else {
- 			pm_request_idle(dev);
- 		}
-@@ -1275,6 +1274,16 @@ static int __device_attach(struct device *dev, bool allow_async)
- 	}
- out_unlock:
- 	mutex_unlock(&dev->p->driver_lock);
++static int usb_set_configuration_internal(struct usb_device *dev, int configuration);
++
+ /*
+  * usb_set_configuration - Makes a particular device setting be current
+  * @dev: the device whose configuration is being updated
+@@ -2089,6 +2091,15 @@ static bool usb_has_claimant(struct usb_device *dev,
+  * drivers currently known to the kernel.
+  */
+ int usb_set_configuration(struct usb_device *dev, int configuration)
++{
++	int ret = usb_set_configuration_internal(dev, configuration);
++
++	dev->config_error = ret;
 +	return ret;
 +}
++EXPORT_SYMBOL_GPL(usb_set_configuration);
 +
-+static int __device_attach(struct device *dev, bool allow_async)
-+{
-+	bool async = false;
-+	int ret;
-+
-+	device_lock(dev);
-+	ret = __device_attach_locked(dev, allow_async, &async);
- 	device_unlock(dev);
- 	if (async && !async_schedule_dev_nocall(__device_attach_async_helper, dev)) {
- 		put_device(dev);
-@@ -1284,6 +1293,23 @@ static int __device_attach(struct device *dev, bool allow_async)
- 	return ret;
++static int usb_set_configuration_internal(struct usb_device *dev, int configuration)
+ {
+ 	int i, ret;
+ 	struct usb_host_config *cp = NULL;
+@@ -2347,7 +2358,6 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 	usb_autosuspend_device(dev);
+ 	return 0;
  }
+-EXPORT_SYMBOL_GPL(usb_set_configuration);
  
-+/**
-+ * device_attach_locked - try to attach a driver with the device locked
-+ * @dev: device to attach
-+ *
-+ * Synchronous device_attach() with the device lock held by the caller.
-+ * When called for a USB interface, the parent lock must also be held.
-+ * The device lock remains held on return.
-+ *
-+ * Return: 1 if bound, 0 if no driver bound, or a negative error.
-+ */
-+int device_attach_locked(struct device *dev)
-+{
-+	device_lock_assert(dev);
-+	return __device_attach_locked(dev, false, NULL);
-+}
-+EXPORT_SYMBOL_GPL(device_attach_locked);
-+
- /**
-  * device_attach - try to attach device to a driver.
-  * @dev: device.
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 5c86e7a19e47..3857545f67df 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -1337,6 +1337,7 @@ int __must_check device_driver_attach_unrestricted(
- int __must_check device_bind_driver(struct device *dev);
- void device_release_driver(struct device *dev);
- int  __must_check device_attach(struct device *dev);
-+int __must_check device_attach_locked(struct device *dev);
- int __must_check driver_attach(const struct device_driver *drv);
- void device_initial_probe(struct device *dev);
- int __must_check device_reprobe(struct device *dev);
+ static LIST_HEAD(set_config_list);
+ static DEFINE_SPINLOCK(set_config_lock);
+diff --git a/include/linux/usb.h b/include/linux/usb.h
+index a5e706f67f33..d372712eba34 100644
+--- a/include/linux/usb.h
++++ b/include/linux/usb.h
+@@ -599,6 +599,7 @@ struct usb3_lpm_parameters {
+  * @descriptor: USB device descriptor
+  * @bos: USB device BOS descriptor set
+  * @config: all of the device's configs
++ * @config_error: Result of the last configuration request.
+  * @actconfig: the active configuration
+  * @ep_in: array of IN endpoints
+  * @ep_out: array of OUT endpoints
+@@ -686,6 +687,7 @@ struct usb_device {
+ 	struct usb_host_config *config;
+ 
+ 	struct usb_host_config *actconfig;
++	int config_error;
+ 	struct usb_host_endpoint *ep_in[16];
+ 	struct usb_host_endpoint *ep_out[16];
+ 
 
 -- 
 2.56.1
