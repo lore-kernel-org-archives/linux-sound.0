@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292250;
-	b=m9YgKeCN7gej9F1mzLiWw094wNaCN70Z0b6oxrNxNR9In3SJRivhDm3pJB/ZIf87hnGw
-	 OAqNfhqF8wAkr7h6l1e+4tTCWZJ5B6KjMbvIIsZCrOnvYKY78+gCM0RcUI82oSfBYBZ+r
-	 ypL4ys/g3WkPo04089gnY+9Ec13WI0oz4ndRrefx2nPywMvqRheMoSPPjQDNd1inqkGH6
-	 czOoIP6X3pjOnBLw3JI0Z+xAX1DOQx8LBR6aqYpI/uIrM66YC4yTeYax6zuuSTjslNG5a
-	 oFxLEHy/Q4l72ChlmePdR3uxGM55jQAw+Xf7+Vj7lAJhOww0/KUtXNN3jEHWUIv0Q/g==
+	t=1796292292;
+	b=VYfURukZjPABVOCDU2WNf4o9y3Foxxzrh/tbwcm6EVlbtD5m0XSvNfzYOi3OEWTGmu9X
+	 6egLKxUMwvwbXVeLqWIGWe4R/LDMycs7Xmp1EUbcpBa0oEkDcsqh6p1REzbsYnlEfru9M
+	 3O/2DlFXStDCoVFYueN0Q4bFGGVP8veIuW/g3sSLLiuQXXFDclrNEifl4768o1kZPV+2d
+	 C1QB+T+/pwHLbiJZPjzkIEL4hyOj05XAhp7Ixbj9E4NlIlvZEJ3q2czGGGBGs0M9jugNh
+	 Y4g6MLGYNBl/97Bxt+ejgwHV7c/9mG/jXs93wy5Q+MJIfEQZaQr7VF7z76cxh7dqcXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292250;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=/ZUNiLIuxeaWvh/cplUkpShXdZrH6iFfCrs15UcqXW8=;
-	b=QcKXbDJMkap57VKLD7EJpxncEr3r8QKOraHZ6GrNqWKQPpht3aG7sqfHjwiis3FTv9p2
-	 OHOkRu9tJBS7UJ5yHYjARILSRt9CTvWeDg2rdDq1P2hwJcO3DVTTnFTex9Xtfcv9KeZYf
-	 YlAAFGDUKvG+8gUqYEDHtqonpPL6ntUxgf9DbAcXXiTlU52lTEqgHaUB5hmffQXlzxmv1
-	 LbudqU5ROT2Vb2ALSK6TyTkrkaBlvUTMa9bLMppcoyP3kgwwWTYqsve4BKWXyFGYPeNIA
-	 eDcBN2pTTl/oBdu3fS+h0TnisfCJmnL4IDy6JWeiuWwOqWn95yUFjRlugUP9ikMTJcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292292;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SNE/iBGrQn2y8ld++2pkzpyATicHh0jozTeOyC5kd6Y=;
+	b=yIi1p0tMq+yUh+D3RdExj/cGM3belEQz4VGW81o+5VmXEt72aD/NO0PK3/4W2fg+JRsX
+	 JQxciAeV09zj1xfCyNNtr6oBiyMnPpG6KgszEIYf7rbbqmdbda1HuIw74lUNzyrOZUyAS
+	 saZybQR5ayynQlzG9Jys5SxlEVit6gfQISJltg36R6ycCRO0Pk14kyBJ2+sqcmvkdi4SC
+	 +jBfIjBpvc0Ji8sojffAlCXhDDndimCPTyy2lEWuWjy75vEiEWvmXaq+Xho6uxlwrGHJa
+	 lCkI8oOvUvHgI6Nq/yRAT5ET/DzFYImMZGVS0NmgCR64wTGMV6stjBDUxCKPPhsv0oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTCeKBSD;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSpl3KH8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBD6606A32C;
-	Thu,  3 Dec 2026 10:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBD6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EF7606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTCeKBSD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796292251; x=1827828251;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/ZUNiLIuxeaWvh/cplUkpShXdZrH6iFfCrs15UcqXW8=;
-  b=MTCeKBSDx82TeCqZXHz1DolZDNsorpwMX8ybcZqkKCLfheqFmJTCxANK
-   q5IxecACH2+JGD5GoxvHh9/1jMo4LndSNW/oMzdCO4OVWNHnmtPetos9M
-   hWXqcuKWeKcMWbjKtByAvgFOMPNVRXiXnKzk+4ZFoY35wgwBU5nqb/zIX
-   J6ldARWTgKEo71XpIAVo20h8FwLHbQV9FxGut+IcfPBHws5ktBHvEJty8
-   Ly3qtczjuI+1SoZo9NjZxVipem1esfCAImmvXVaClB5h4l2TlAKFP8k43
-   inQscSzPO6z9WwW09Cyuhfafkdo9iqYAYBvx8BpYJkby10P1OAoj2FpiT
-   g==;
-X-CSE-ConnectionGUID: LBoJooTTSOCdtqQc44QXzA==
-X-CSE-MsgGUID: H0/VXokbSM2l18OlQYL0Lw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5350998"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5350998"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:04:10 -0800
-X-CSE-ConnectionGUID: 1vdid3DbSI29iTVRnlWPGQ==
-X-CSE-MsgGUID: NHQn9RaWS9WYQtq8ASzRTw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13701746"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:04:06 -0800
-Date: Thu, 3 Dec 2026 12:04:03 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: raffaele.tranfaglia@gmail.com
-Cc: Mark Brown <broonie@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
-Subject: Re: [PATCH v3 1/3] ASoC: codecs: nau8360: set val_bits to the widest
- register size
-Message-ID: <axE-k8qzXfr0lCP8@ashevche-desk.local>
-References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
- <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSpl3KH8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0898D1F000C1;
+	Thu,  3 Dec 2026 10:04:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292292;
+	bh=SNE/iBGrQn2y8ld++2pkzpyATicHh0jozTeOyC5kd6Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JSpl3KH83Y34MTaVrfrxM9BlcMhENPA33K05TVNTltkmoXihQ3AHcTVlz/SITmXXF
+	 ea6XAqRb8qjNEfg9rOHaxPdd8pD0Zasdtori8qbrNGTgFZSl0r4mRfBZ7OyKs06msD
+	 IbquLHRmYWWcQIAq3OmMI74R4/HafUoCZMeIezV5G0l9aRV6+zXAl5XBdgJmc0LUL5
+	 iLbHFODBGExFPdzpHfvntg9jy28Bc2j2w33o0sMn2aG+j+dFSXTLninh98Z4V0/WTk
+	 +kC2LPMgiI9ptwin8GCHie9gh8keVcjrgr80dvneZJu4+B7gPev9cU+OO+0I47PGnn
+	 SvmMOpzsLbRBw==
+Message-ID: <sashiko-outbox-247522@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/5] ASoC: amd: raven: Use devm_pm_runtime_enable()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: phucduc.bui@gmail.com
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261203094558.26423-3-phucduc.bui@gmail.com>
+References: <20261203094558.26423-1-phucduc.bui@gmail.com>
+ <20261203094558.26423-3-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 10:04:51 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -86,30 +59,58 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Nov 29, 2026 at 12:18:05PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
-> 
-> The regmap is configured with val_bits = 16, but the two DSP registers
-> are 32 bits wide: nau8360_reg_write() sends four bytes for them, and the
-> DSP messages written with snd_soc_component_write() use all 32 bits.
-> 
-> This works because the driver provides its own reg_read() and
-> reg_write() and regmap passes the value through unmodified. As regmap is
-> going to mask values to val_bits, set it to 32, the size of the widest
-> register. The size of each access is still selected in the driver's
-> reg_read() and reg_write().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: amd: raven: devm_pm_runtime_enable() clears IRQ enable
+  before re-probe
+--
 
-I was asking last round (and sorry if I don't remember the answer) if we can
-use val_bits == 0 in this case like other custom cases use?
+commit 18aa48bce84ad16fcc78636abe45419db4197293
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
--- 
-With Best Regards,
-Andy Shevchenko
+ASoC: amd: raven: Use devm_pm_runtime_enable()
 
+This commit replaces pm_runtime_enable() and acp3x_audio_remove() in the
+ACP3x PCM DMA driver with devm_pm_runtime_enable().
 
+> diff --git a/sound/soc/amd/raven/acp3x-pcm-dma.c b/sound/soc/amd/raven/ac=
+p3x-pcm-dma.c
+> index 700c0ca20e181..da8ae707a04d4 100644
+> --- a/sound/soc/amd/raven/acp3x-pcm-dma.c
+> +++ b/sound/soc/amd/raven/acp3x-pcm-dma.c
+> @@ -426,13 +426,8 @@ static int acp3x_audio_probe(struct platform_device =
+*pdev)
+>  	pm_runtime_use_autosuspend(&pdev->dev);
+>  	pm_runtime_mark_last_busy(&pdev->dev);
+>  	pm_runtime_set_active(&pdev->dev);
+> -	pm_runtime_enable(&pdev->dev);
+> -	return 0;
+> -}
+> =20
+> -static void acp3x_audio_remove(struct platform_device *pdev)
+> -{
+> -	pm_runtime_disable(&pdev->dev);
+> +	return devm_pm_runtime_enable(&pdev->dev);
+>  }
+
+[Severity: Medium]
+Can this leave mmACP_EXTERNAL_INTR_ENB cleared across driver re-probe?
+
+Unlike acp3x_audio_remove(), devm_pm_runtime_enable() tears down via
+pm_runtime_disable_action(), which calls pm_runtime_dont_use_autosuspend()
+before pm_runtime_disable().  With runtime PM still enabled, that runs
+acp3x_pcm_runtime_suspend() and clears mmACP_EXTERNAL_INTR_ENB to 0.
+
+Under CONFIG_DEBUG_TEST_DRIVER_REMOVE, really_probe() immediately re-probes
+the device while the parent PCI device stays active, so the parent does not
+re-enable interrupts.  acp3x_audio_probe() then calls
+pm_runtime_set_active() without restoring mmACP_EXTERNAL_INTR_ENB.
+
+Any PCM stream opened before an autosuspend-and-resume cycle (or at any
+time with power/control=3Don) sees the device active, skips
+acp3x_pcm_runtime_resume(), and stalls without i2s_irq_handler() firing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203094558.2642=
+3-1-phucduc.bui@gmail.com?part=3D2
