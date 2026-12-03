@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292023;
-	b=IG20Jf49rL88R8laAnJcUHMSAd8avJdJpEgPN81RZ/rGgIut5t7mB4qjMfnkrOK6VKdn
-	 iktz+bs/0+KkgBCKyrAotSbl+4uJbd5xM8OS8G7rgplpfzoSnDgrQ6N+uCld2Egk6NLKE
-	 dN1j38AxyNkHqvU3auKmjMrRKXhGhjIq5wjxZbrRydh4JeE9SHqGxGsoEsytCHucwqJA3
-	 NFkbdIHOnxFur4MWqFZpDG/Py4RTO/4y2/v63+qr+mNYgxjfdYsFF20LvwkOvA2kiW/A/
-	 G8igPo9NrrlmJDl2PjbQK9qLTC87pAy3+zdyt7LKgeGQdQTnpotExD0kB0shQ7UQxAQ==
+	t=1796292081;
+	b=iHkzAIP+4J+du0L9X0EMYAQITBMAP1Ols6sRBifWjE7yTOgBjMtitIL2R5eD2ocuT/9B
+	 ayXKLFzqybkQr5uVnTe5tskTJadO3Jkx2IU0wEaE2lGld8Qa3l3Qz1VsEILTocef1yjc5
+	 /q238cumaZ3F4ZxurDkxDJ/tC9VDK66OtlL8Ez+ff1U5XC9YGZuxuTCFGng9gkTcjjjo/
+	 l5itSaco0JIbGRXILBg/7Z8rFmbNpP+/gKGonc4Qe7k5AXS85lvW9l+AETlx9Z6rstZbf
+	 ke0gnvwIU+KXmUzQbHgbnLV3uBvcQqaUpb0uSm8+aB53cPPyeXoC2JA0SHYV7wuek5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292023;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=d8vJnVCDvO3k7p+16/ZwKXAoz8XqELbjGjxsuucUvlI=;
-	b=JCAuT+5r4gHAyWLyeSBqOSEcXEu9GlJsSxruoy263ah7moX6CV/JUDBK5N1Cneo3FquN
-	 d1tHk9O8XlabmwmC+7fvFy9ns/uQhusHN0OfBuNPZ/Fe6yGGJzUPNrqNFT9dY4cctFL6E
-	 QMA1sn8cytwNg8zF/zKkPlziLRBX7nCoGfoE7qLPjBXVHhv/lyzKaRFSfH6KsV9wScr1+
-	 x46BdKmSG0zUEGnEmBmyxWnpmmrGr8BlACyCW5hEv+BaDSEunKsfuMX/op9gJ7yIe8nAU
-	 4gsxJuMUt1owEnNUUWZhSE4MyUNbF3rVb/+Y7oDk1Hjn5iW5AGt0IBBflMe+g62eqHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292081;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XuJ8phoAQUJ6pn55NGj11uvXVjy7MbbSkHQuoRHkB/w=;
+	b=K3UqZ3zqyTvCMXcQrOpBWoF1Eb1ZzzU1gYPypkInDQF/Koisr62JePVEHqopKkhpBNfE
+	 ipv15Ux2IdBIdNC3+XkLDVs+aanlk2iP7hLtBI0zH/v45egvNwE5lHlcwuEcCvktxS8C5
+	 fi7/j9OjtZT7CIXkBGA9CJ6nHUlj0NjDdekZhsvfCNNGBqJxqf4zzdronCwt8vWv4Qe31
+	 iqNknJRtPUgjR0E05MI3s2Sxr8HQRRhOI3DzAJfb5HGynYOekwCLprTcwO8QlmjPucqx5
+	 5oy1rP6o3tnMy4F9mvv93ZMAUvZkx3M7fcWmo7VlVx6TM66LgeNPjSVv/ORNYr/EHPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAWRIJUL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XFu9bNu3;
+	arc=none smtp.remote-ip=95.215.58.38
+Received: from mta1.migadu.com (out-38.mta1.migadu.com [95.215.58.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA22606A32D
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D41606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D41606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAWRIJUL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7581F000C1;
-	Thu,  3 Dec 2026 10:00:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292022;
-	bh=d8vJnVCDvO3k7p+16/ZwKXAoz8XqELbjGjxsuucUvlI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JAWRIJULOGRKNHIVnVUpasCAnhtPB08KdfmR2DVCOXUlNP+yGd1/DcikyiivH1HgJ
-	 B5YJuP+tbsZn+FJZzTkfL5nFel3PRRNpYbNEJhsKSRdYvL8V7H7QUsCIUcL2bgPq2g
-	 mjwXkNzlV6CX+R8xsYONzNaTEb4BdMokSL7s11Zl2c8CUxmvxM+L5uP7K9S6a0vJZD
-	 oBNA7RQeE9IYpGSNjCnHy7oB1x5zT+y8O5xsd+7cvhwuW/bH+r/m3sgeX7OiJpAi17
-	 FwCA4brTqCs5ikmD16fZV0wiScBMpEq/bjkx03S+5/wa2izJ5sGgqfeU9SyUbjbHsu
-	 VoB2MssbzfsoQ==
-Message-ID: <sashiko-outbox-247519@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] ASoC: amd: ps: Use devm_pm_runtime_enable()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203094558.26423-2-phucduc.bui@gmail.com>
-References: <20261203094558.26423-1-phucduc.bui@gmail.com>
- <20261203094558.26423-2-phucduc.bui@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:00:22 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XFu9bNu3
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BipaerLrJ27CN7wZUb9XVrrZqINnjrrPM6Rp8HVZ+4U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796292078; v=1; x=1796896878;
+ b=XFu9bNu3tQD+FnDPZ4Eig41+it9J64vd/3grM3N4FtwgxDDoM/c+6GfjnJt6TA6zQqRuKKUp
+ mSslI/7rXwEvrN+QwAURJS6fvG6iaP4qB2p7TDz5F4AKSU3j+wLmaVYOxd3OJahdqzNHLlQaRMb
+ bWibNLST7KI+XsBmXB+fUSXg=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6b5a9dc5e5e06411;
+	Thu, 03 Dec 2026 10:01:18 +0000
+X-Mizu-Trace-ID: 6b5a9dc5e5e06411
+X-Migadu-Flow: FLOW_OUT
+From: Hao Ge <hao.ge@linux.dev>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	Hao Ge <hao.ge@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: pcm: derive the audio timestamp for the DEFAULT type
+Date: Thu,  3 Dec 2026 18:01:09 +0800
+Message-Id: <20261203100109.170640-1-hao.ge@linux.dev>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,74 +64,61 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: amd: ps: runtime PM suspended before component
-  unregistration
---
+snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
+audio_tstamp_config.type_requested is not DEFAULT, while
+update_audio_tstamp() derives the timestamp from the buffer position
+only when audio_tstamp_report.actual_type is DEFAULT. The two
+conditions do not line up for a stream that requests the DEFAULT
+type. The callback is never called for such a stream, so actual_type
+stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
+kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
+local audio_tstamp that was never written. This path never reaches a
+driver, so it cannot be fixed driver-side.
 
-commit afe126b816589bbc879239646442299aee4ce385
-Author: bui duc phuc <phucduc.bui@gmail.com>
+  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
+   update_audio_tstamp+0x728/0x880 [snd_pcm]
+   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
+   snd_pcm_delay+0x258/0x890 [snd_pcm]
+   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
+   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
+   __se_sys_ioctl+0x1be/0x340
+   do_syscall_64+0x138/0x4b0
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  Local variable audio_tstamp created at:
+   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
 
-ASoC: amd: ps: Use devm_pm_runtime_enable()
+The reports come from a PipeWire stream querying
+SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
+period elapsed interrupt.
 
-This commit replaces pm_runtime_enable() and the remove callbacks in the AMD
-PS PDM and SoundWire DMA drivers with devm_pm_runtime_enable().
+Also take the requested type into account in
+update_audio_tstamp(), and derive the timestamp from the buffer
+position when the caller asked for DEFAULT, which is what the type
+means.
 
-> diff --git a/sound/soc/amd/ps/ps-pdm-dma.c b/sound/soc/amd/ps/ps-pdm-dma.c
-> index 359ca10b9ba49..7a894e8688ae1 100644
-> --- a/sound/soc/amd/ps/ps-pdm-dma.c
-> +++ b/sound/soc/amd/ps/ps-pdm-dma.c
-> @@ -400,13 +400,8 @@ static int acp63_pdm_audio_probe(struct platform_dev=
-ice *pdev)
->  	pm_runtime_use_autosuspend(&pdev->dev);
->  	pm_runtime_mark_last_busy(&pdev->dev);
->  	pm_runtime_set_active(&pdev->dev);
-> -	pm_runtime_enable(&pdev->dev);
-> -	return 0;
-> -}
-> =20
-> -static void acp63_pdm_audio_remove(struct platform_device *pdev)
-> -{
-> -	pm_runtime_disable(&pdev->dev);
-> +	return devm_pm_runtime_enable(&pdev->dev);
->  }
+Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hao Ge <hao.ge@linux.dev>
+---
+ sound/core/pcm_lib.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Can calling devm_pm_runtime_enable() after devm_snd_soc_register_component()
-suspend the device while its PCM streams can still be opened?
+diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
+index bb16738bb591..a243a91f9489 100644
+--- a/sound/core/pcm_lib.c
++++ b/sound/core/pcm_lib.c
+@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
+ 		return;
+ 
+ 	if (!(substream->ops->get_time_info) ||
++		(runtime->audio_tstamp_config.type_requested ==
++			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
+ 		(runtime->audio_tstamp_report.actual_type ==
+ 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
+ 
+-- 
+2.25.1
 
-Because devres runs in LIFO order, pm_runtime_disable_action() runs before
-devm_component_release() unregisters the component and disconnects the card.
-It calls pm_runtime_dont_use_autosuspend() while runtime PM is still enable=
-d,
-synchronously suspending the device and releasing the parent PCI device.
-
-CPU0                              CPU1
-__device_release_driver()
-  devres_release_all()
-    pm_runtime_disable_action()
-      rpm_suspend()
-      pm_runtime_disable()
-                                  __soc_pcm_open()
-                                    snd_soc_pcm_component_pm_runtime_get()
-                                      pm_runtime_get_sync() -> -EACCES
-                                    acp63_pdm_dma_open()
-                                      <-- MMIO while suspended
-    devm_component_release()
-      snd_card_disconnect_sync()
-
-snd_soc_pcm_component_pm_runtime_get() ignores -EACCES from
-pm_runtime_get_sync(), so a concurrent open reaches acp63_pdm_dma_open() and
-accesses ACP registers without resuming the device or its parent PCI device.
-acp63_sdw_platform_probe() in sound/soc/amd/ps/ps-sdw-dma.c has the same bu=
-g.
-
-Moving the runtime PM setup and devm_pm_runtime_enable() before
-devm_snd_soc_register_component() in both probe functions keeps runtime PM
-enabled until after the component is unregistered.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203094558.2642=
-3-1-phucduc.bui@gmail.com?part=3D1
