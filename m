@@ -1,89 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294374;
-	b=FEsstWo07Tc/MDd7Bnx08hQJnvg4AFA+QUFASUD5vOe1yjrfW+Bnzvc1R8fgXrkIS6vz
-	 nbEnPzE9IUmM9NEUG/3pp+m6+vH7wLU2UQMIkPO8GnznC0LFtEj4esoLcbJOZqvn3Q4QJ
-	 UNzy7GBN7L5naTN2KuwnOxhf+DckHa3MKfnrnEdjSowNwNrPykR9KcjWAUn3Kv3EKfIC9
-	 /z7so8haLb0pYoh2ncRzeM2d/AuKdSRJsmSfgGx7zXGXuZIoMFuR9G8PXgzHDkY7/VOpF
-	 R050ObZXgNHq2J2AuigkzqxJFZPBDvUv4TV7w4CcXvfXCq6RWeTwjzRlfEl+z4HE/uQ==
+	t=1796294658;
+	b=J6lITf3KLOoHbaPKU4kEV5A6sck2n8bIVUkdqrQZWbYsq18bA3iKCwmkQlJX1AqvcyiP
+	 v++OT3V0G75jHxwsIbDOFIKsy7BFtFJVibhV8DqHv9YI2ts34ftFZgBpxff57PuE6pNkN
+	 tmxg+vLtHwCiCB5Bu6DIbiywLJrkMn6Xz0yWAnUwLhCeS7OaUTCUUStam5zSwTPqrSn83
+	 BgD9DUmVw1c091raPy8vmCGNRpqEZWESKy4WwoumL5wTl2S5FHN63oNSQgCy1fj8zki/S
+	 HcHS5eHAiAJofr1Rllfn75NY/uAQb55pSRYRoxcei0tDmrMJZckiMTkoXxiwJMs2C/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294374;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-	b=YIkPVsCm6eZIGefx4pYuBElX9/hCrsQ579GlkRWuCNSaMNcyXsqNV0hvo+sJnnZ3+mK5
-	 yK1TkpcBzjZz1Ue8gW1tmGu98uU2pMiiESCv/71oTH0FBpvALTc10ytLcbRH1bUik8s8W
-	 9JZuvR90UPLkF2LiBWWMjhBd7ADdxdF2noi8nv+22jJ4YhPnXgSuSdVst84e0MD90jqVh
-	 Go0hS+Z1otGBK+mtfv2InJ4uOWuF4xjGbxctrIZIli1yGhLHeteuDN7Fv73NhGEMrb/jR
-	 UvGJi7EPH7Hvt6IsTyX0Nau4ZfQ0n+NkYX1v2xTXVbw9Z+6nIWs6MVMWleO8rDH47xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294658;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=MsUsuWz4EfPueXZKT8bcsWZ/6bsIhRbsAmkNjWAPqVI=;
+	b=VH39wfiXdCERHvH630c2N3mEBcU1kjhAtC574NrWaSTHpvOq9s9KbOSAqiSiXWt0AFMw
+	 Vo537EZlYsM86aps0U+P18ekxUWhxVuta8Yo5Cksdhi3w7Q3Ccd4jp2UkP6Xby/sjP2jT
+	 jJfIOpQ0IozUG+ezxT3n9M4ZYSlVLBD+WH/My3t/omAe76c0DSpESarS+AGAdlPpqKG/K
+	 lhiisducCMr/EzWT9RFHcXLiFYGra9nQrqfnSOtrGHjF/ypaqMWcOPs0ynzZ6QTF+n+PV
+	 /JkU3muJqcPKN6mL6CHNEM4bGHMaQdp+DsMawNISMY1MUpeUACwjHd2yfGVYDW83EEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tm4oij6z;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KiRmj6Ye;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tm4oij6z;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KiRmj6Ye;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F77606A682
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F77606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EC9606A330
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EC9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so109996415e9.3
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 02:39:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294372; x=1796899172; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-        b=UPdCmt8qWTlXQxga3nL946HenpdpJCnMFhxOfDrG57FygItaEMHh+YWoJRp2n5c+NC
-         pEl3ZpPBpCoec3wBBkF3cVxrmD4YYX9WMeOm8TwAxRszJnN+S4cFgSLVKPh2dsjNasVm
-         zjL624ea6/LuoUB/Po12kZgmoFXpzZN4vDUP9KQa4gteC41hV6HY4si4bha7GsMT5M8s
-         5lu5F2/hW2jfAo8D9f5aRJMNYMDt+XNxcviVwDlJNpTg7+V3rW1QRlXJIGrapjVZn6Gp
-         EfhEGJ2BW9we1jTFvlN3CiQMIEJnuzLbVTGbEtpzJNxzys3ZFiQlycCg/z9grX0FHtyS
-         u9zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294372; x=1796899172;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-        b=fIwfLSgSmCdCYigbqqueUj6LnCWWFeIf99ZYSGPOwoFFq+VersyaJ+g0nBuBzjb/oT
-         CWFfCisopHmjH0UII/3vAZfSTJJcEYAz0mQEZwMcpQksi+EOqDjVXxvKHN2rIYjE87Kc
-         kbrnyhmzHpyabZzzmGnGRBkbmKRXaD9/plKE7zqWe9MY50bSSZWTj9UAnGVCDKEI7wO+
-         DwQA90PZP7rEQMgAa6qiS3lfiuyMON+UVZEWHSI4zIunEmNPtKp4NJtSXoqnu9ebctNj
-         1WFIYJCiF4vVo6eDLnl8qeasxMN9Brr1G7aPS3xBxrgegvpuCQBSYaEaL/kPlgZ4E4WX
-         QJcQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQDauL+8funtSLLXGYhIE/ARikWmmkJC2nQxK2FgL4WFkFlzXpU+oz0k64yDsKTsucSPaBmYLXy0qFpA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dvrrl0cYUDzhEv/n1h+lsOwcBUF4o9t2SIh4zQFRZrNzqk8Bm
-	Y0QCUe8uj2ig8URp02jS0Fi/6cKcThhC4CQm6isF8mGK+lYfENRdXcEL9aWF1q0TCLE=
-X-Gm-Gg: AZFdTZfnaxFjMRVSVhzfN8rsfyD81XIxwZmX5w70uOYGW1Kcakb8N7L3vzIbUltMSFy
-	A+9JazacpLwRJ1ut4NCKnepUKYBSPP8A/DybTjeq2NV3TsFtu/+Sn46giEXULlTL3Qoq+yz/Hhj
-	P5kgOw0+Y3+qGtDej6i6QhCJ5iSdwX/kcYe39W2zQLX/RpAixDNKowx4VwjVlsBDPrj0uqe/tLZ
-	8/7UPpGkkL5kx6x2xm/AepTFe42FRleMK5g+xXfaFh2p68JRC+Mbv9mg9VJGQhh2ZoNdze1EdB+
-	IXqUedsWKK9w0n2suKykN2ZUqXArrrD/s4+oHX/gs2cDJSql1+KI6BAr2DWmlwIENmCopn6Dzv8
-	1fdRASNyLNaR4XBamK40amIH5tv/sJSYMZPPFGzlUDR8IwU0JOOu4L4pX+OzTNr9VAV1ZDLIFbV
-	OGsXSUDN8NvPWB9tLS10R2g7XAYz3E5VI0EkfHUAP8WlltxCnJ8P+PmHWboOxAT19AKvMvbR1tz
-	45ZmYekhnF77Irx8GZrVf9esmmd47GdRGWCcN5SNMa4fqRw2hooLiyerT7/5Ny/+JeC1NDSWdYZ
-	PfKcXTbEPAdfkS7hF3WyrUlTIgaZuLhCQiWDOF96+zaHW+k5MTnqTPHYUW+y4U4CYcpXSu1ER6D
-	Gf6XcSE5x
-X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr892634395e9.7.1796294371548;
-        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm52104925e9.11.2026.12.03.02.39.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
-Message-ID: <87f9f71a-97f5-4d3d-8e90-c1ac8f579a74@linaro.org>
-Date: Thu, 3 Dec 2026 11:39:29 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tm4oij6z;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KiRmj6Ye;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tm4oij6z;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KiRmj6Ye
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 80AA433E74
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:44:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796294655; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MsUsuWz4EfPueXZKT8bcsWZ/6bsIhRbsAmkNjWAPqVI=;
+	b=tm4oij6zv7sMC/77r80hBd4RzifD9bY7XBH8WtcQe08qbYxzrf4bc8P9+Ngpg9QTBRNKmd
+	U+ubh9V8yHiq3qp7AwuyRzB6IsXOXhG/q8o0+AR5mYcEtpW+I5InmTA9dgDJaYv/Dil6Hh
+	zSDNVErLrWTAVlDZBMCgYNb+Esc2MV0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796294655;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MsUsuWz4EfPueXZKT8bcsWZ/6bsIhRbsAmkNjWAPqVI=;
+	b=KiRmj6YeSCVG94L5Y0bJxFj6xH7PbE4uLEoOZsB0mbtYXaYuH5QxF3OF7Fa+HhW2WCNEly
+	/VekZswiZ7JbbVAw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=tm4oij6z;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=KiRmj6Ye
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796294655; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MsUsuWz4EfPueXZKT8bcsWZ/6bsIhRbsAmkNjWAPqVI=;
+	b=tm4oij6zv7sMC/77r80hBd4RzifD9bY7XBH8WtcQe08qbYxzrf4bc8P9+Ngpg9QTBRNKmd
+	U+ubh9V8yHiq3qp7AwuyRzB6IsXOXhG/q8o0+AR5mYcEtpW+I5InmTA9dgDJaYv/Dil6Hh
+	zSDNVErLrWTAVlDZBMCgYNb+Esc2MV0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796294655;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MsUsuWz4EfPueXZKT8bcsWZ/6bsIhRbsAmkNjWAPqVI=;
+	b=KiRmj6YeSCVG94L5Y0bJxFj6xH7PbE4uLEoOZsB0mbtYXaYuH5QxF3OF7Fa+HhW2WCNEly
+	/VekZswiZ7JbbVAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4BED0134F6
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:44:15 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id /4NcCf9HEWvSMAAAD6G6ig
+	(envelope-from <tiwai@suse.de>)
+	for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 10:44:15 +0000
+Date: Thu, 03 Dec 2026 11:44:14 +0100
+Message-ID: <87mrqmve2p.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
+In-Reply-To: <sashiko-outbox-247430@kernel.org>
+References: <20261203084041.914026-1-tiwai@suse.de>
+	<20261203084041.914026-2-tiwai@suse.de>
+	<sashiko-outbox-247430@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,101 +111,117 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 12/20] drm/panel: td043mtea1: Attach DT backlight
-To: "H. Nikolaus Schaller" <hns@goldelico.com>,
- Linus Walleij <linus.walleij@linaro.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Russell King <linux@armlinux.org.uk>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Helge Deller <deller@gmx.de>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Peter Ujfalusi <peter.ujfalusi@gmail.com>,
- Jarkko Nikula <jarkko.nikula@bitmer.com>
-Cc: Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
- linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, linux-sound@vger.kernel.org,
- linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pwm@vger.kernel.org, linux-fbdev@vger.kernel.org,
- letux-kernel@openphoenux.org, kernel@pyra-handheld.com
-References: <cover.1795505160.git.hns@goldelico.com>
- <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-sound@vger.kernel.org];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 80AA433E74
 
-On 11/24/26 08:25, H. Nikolaus Schaller wrote:
-> Connect the TPO TD043MTEA1 DRM panel to its backlight described in
-> Device Tree by calling drm_panel_of_backlight() during probe. Without
-> this association, the panel does not control the DT backlight.
+On Thu, 03 Dec 2026 10:09:55 +0100,
+sashiko-bot@kernel.org wrote:
 > 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-> ---
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] ALSA: pcm: keeping SETUP state on mmapped hw_params() error
+>   breaks prepare()
+> --
 > 
-> Notes:
->      Changes against V1:
->      - Explain the DT backlight lookup performed by drm_panel_of_backlight().
->        Commit-message review assisted by ChatGPT; code unchanged.
+> commit 2f6fa4226b678a6d8b5f71debbc0c801c44f35a7
+> Author: Takashi Iwai <tiwai@suse.de>
 > 
->   drivers/gpu/drm/panel/panel-tpo-td043mtea1.c | 4 ++++
->   1 file changed, 4 insertions(+)
+> ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> index b18af526b54c5..cb2fa393591c8 100644
-> --- a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> +++ b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> @@ -450,6 +450,10 @@ static int td043mtea1_probe(struct spi_device *spi)
->   		return ret;
->   	}
->   
-> +	ret = drm_panel_of_backlight(&lcd->panel);
-> +	if (ret)
-> +		return ret;
-> +
->   	ret = sysfs_create_group(&spi->dev.kobj, &td043mtea1_attr_group);
->   	if (ret < 0) {
->   		dev_err(&spi->dev, "failed to create sysfs files\n");
+> This commit skips transitioning the stream to SNDRV_PCM_STATE_OPEN, calling
+> hw_free, and freeing pages on snd_pcm_hw_params() errors when
+> substream->mmap_count is non-zero.
+> 
+> Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
+> 
+> > diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> > index 897975e43a9bd..6d17be7f9beb8 100644
+> > --- a/sound/core/pcm_native.c
+> > +++ b/sound/core/pcm_native.c
+> > @@ -893,7 +893,7 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
+> >  
+> >  	err = 0;
+> >   _error:
+> > -	if (err) {
+> > +	if (err && !atomic_read(&substream->mmap_count)) {
+> >  		/* hardware might be unusable from this time,
+> >  		 * so we force application to retry to set
+> >  		 * the correct hardware parameter settings
+> 
+> [Severity: High]
+> Can skipping the transition to SNDRV_PCM_STATE_OPEN here allow
+> ops->prepare() to run on hardware state torn down by a failed
+> ops->hw_params()?
+> 
+> On a mapped OSS stream, snd_pcm_oss_make_ready() checks runtime->oss.params
+> and runtime->oss.prepare without holding runtime->oss.params_lock, then
+> acquires the lock and calls snd_pcm_oss_prepare() without rechecking
+> runtime->oss.params:
+> 
+> CPU0                              CPU1
+> snd_pcm_oss_post()
+>   snd_pcm_oss_make_ready()
+>     check oss.params (0)
+>     check oss.prepare (1)
+>                                   snd_pcm_oss_set_rate()
+>                                     snd_pcm_oss_change_params_locked()
+>                                       snd_pcm_hw_params()
+>                                         ops->hw_params() fails
+>                                         (state stays SETUP)
+>     lock(&oss.params_lock)
+>     snd_pcm_oss_prepare()
+>       ops->prepare()              <-- runs on torn-down hardware
+> 
+> Previously, snd_pcm_hw_params() moved the stream to SNDRV_PCM_STATE_OPEN on
+> error, so snd_pcm_pre_prepare() rejected the call with -EBADFD.  With the
+> stream left in SNDRV_PCM_STATE_SETUP, snd_pcm_pre_prepare() succeeds and
+> invokes ops->prepare() after the driver already released its resources.
+> 
+> For example, when snd_emu10k1_playback_hw_params() fails in
+> snd_emu10k1_pcm_channel_alloc() after freeing voices, the subsequent
+> snd_emu10k1_playback_prepare() dereferences NULL epcm->voices[0] in
+> snd_emu10k1_pcm_init_voice().
+> 
+> Should snd_pcm_oss_make_ready() check runtime->oss.params under
+> runtime->oss.params_lock and the PCM core still prevent ops->prepare() after
+> a failed ops->hw_params() when mmap_count is non-zero?
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+OK, this race can happen, and adding a check of runtime->oss.params
+would be the simplest workaround.
 
-Thanks,
-Neil
+And it'll fix the issue reported for the second patch, too.
+  https://lore.kernel.org/sashiko-outbox-247452@kernel.org
+
+
+Takashi
