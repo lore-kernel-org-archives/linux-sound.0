@@ -1,61 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292081;
-	b=iHkzAIP+4J+du0L9X0EMYAQITBMAP1Ols6sRBifWjE7yTOgBjMtitIL2R5eD2ocuT/9B
-	 ayXKLFzqybkQr5uVnTe5tskTJadO3Jkx2IU0wEaE2lGld8Qa3l3Qz1VsEILTocef1yjc5
-	 /q238cumaZ3F4ZxurDkxDJ/tC9VDK66OtlL8Ez+ff1U5XC9YGZuxuTCFGng9gkTcjjjo/
-	 l5itSaco0JIbGRXILBg/7Z8rFmbNpP+/gKGonc4Qe7k5AXS85lvW9l+AETlx9Z6rstZbf
-	 ke0gnvwIU+KXmUzQbHgbnLV3uBvcQqaUpb0uSm8+aB53cPPyeXoC2JA0SHYV7wuek5A==
+	t=1796292250;
+	b=m9YgKeCN7gej9F1mzLiWw094wNaCN70Z0b6oxrNxNR9In3SJRivhDm3pJB/ZIf87hnGw
+	 OAqNfhqF8wAkr7h6l1e+4tTCWZJ5B6KjMbvIIsZCrOnvYKY78+gCM0RcUI82oSfBYBZ+r
+	 ypL4ys/g3WkPo04089gnY+9Ec13WI0oz4ndRrefx2nPywMvqRheMoSPPjQDNd1inqkGH6
+	 czOoIP6X3pjOnBLw3JI0Z+xAX1DOQx8LBR6aqYpI/uIrM66YC4yTeYax6zuuSTjslNG5a
+	 oFxLEHy/Q4l72ChlmePdR3uxGM55jQAw+Xf7+Vj7lAJhOww0/KUtXNN3jEHWUIv0Q/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292081;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XuJ8phoAQUJ6pn55NGj11uvXVjy7MbbSkHQuoRHkB/w=;
-	b=K3UqZ3zqyTvCMXcQrOpBWoF1Eb1ZzzU1gYPypkInDQF/Koisr62JePVEHqopKkhpBNfE
-	 ipv15Ux2IdBIdNC3+XkLDVs+aanlk2iP7hLtBI0zH/v45egvNwE5lHlcwuEcCvktxS8C5
-	 fi7/j9OjtZT7CIXkBGA9CJ6nHUlj0NjDdekZhsvfCNNGBqJxqf4zzdronCwt8vWv4Qe31
-	 iqNknJRtPUgjR0E05MI3s2Sxr8HQRRhOI3DzAJfb5HGynYOekwCLprTcwO8QlmjPucqx5
-	 5oy1rP6o3tnMy4F9mvv93ZMAUvZkx3M7fcWmo7VlVx6TM66LgeNPjSVv/ORNYr/EHPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292250;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=/ZUNiLIuxeaWvh/cplUkpShXdZrH6iFfCrs15UcqXW8=;
+	b=QcKXbDJMkap57VKLD7EJpxncEr3r8QKOraHZ6GrNqWKQPpht3aG7sqfHjwiis3FTv9p2
+	 OHOkRu9tJBS7UJ5yHYjARILSRt9CTvWeDg2rdDq1P2hwJcO3DVTTnFTex9Xtfcv9KeZYf
+	 YlAAFGDUKvG+8gUqYEDHtqonpPL6ntUxgf9DbAcXXiTlU52lTEqgHaUB5hmffQXlzxmv1
+	 LbudqU5ROT2Vb2ALSK6TyTkrkaBlvUTMa9bLMppcoyP3kgwwWTYqsve4BKWXyFGYPeNIA
+	 eDcBN2pTTl/oBdu3fS+h0TnisfCJmnL4IDy6JWeiuWwOqWn95yUFjRlugUP9ikMTJcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XFu9bNu3;
-	arc=none smtp.remote-ip=95.215.58.38
-Received: from mta1.migadu.com (out-38.mta1.migadu.com [95.215.58.38])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTCeKBSD;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D41606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D41606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBD6606A32C;
+	Thu,  3 Dec 2026 10:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBD6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XFu9bNu3
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BipaerLrJ27CN7wZUb9XVrrZqINnjrrPM6Rp8HVZ+4U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796292078; v=1; x=1796896878;
- b=XFu9bNu3tQD+FnDPZ4Eig41+it9J64vd/3grM3N4FtwgxDDoM/c+6GfjnJt6TA6zQqRuKKUp
- mSslI/7rXwEvrN+QwAURJS6fvG6iaP4qB2p7TDz5F4AKSU3j+wLmaVYOxd3OJahdqzNHLlQaRMb
- bWibNLST7KI+XsBmXB+fUSXg=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6b5a9dc5e5e06411;
-	Thu, 03 Dec 2026 10:01:18 +0000
-X-Mizu-Trace-ID: 6b5a9dc5e5e06411
-X-Migadu-Flow: FLOW_OUT
-From: Hao Ge <hao.ge@linux.dev>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	Hao Ge <hao.ge@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-Date: Thu,  3 Dec 2026 18:01:09 +0800
-Message-Id: <20261203100109.170640-1-hao.ge@linux.dev>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTCeKBSD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796292251; x=1827828251;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ZUNiLIuxeaWvh/cplUkpShXdZrH6iFfCrs15UcqXW8=;
+  b=MTCeKBSDx82TeCqZXHz1DolZDNsorpwMX8ybcZqkKCLfheqFmJTCxANK
+   q5IxecACH2+JGD5GoxvHh9/1jMo4LndSNW/oMzdCO4OVWNHnmtPetos9M
+   hWXqcuKWeKcMWbjKtByAvgFOMPNVRXiXnKzk+4ZFoY35wgwBU5nqb/zIX
+   J6ldARWTgKEo71XpIAVo20h8FwLHbQV9FxGut+IcfPBHws5ktBHvEJty8
+   Ly3qtczjuI+1SoZo9NjZxVipem1esfCAImmvXVaClB5h4l2TlAKFP8k43
+   inQscSzPO6z9WwW09Cyuhfafkdo9iqYAYBvx8BpYJkby10P1OAoj2FpiT
+   g==;
+X-CSE-ConnectionGUID: LBoJooTTSOCdtqQc44QXzA==
+X-CSE-MsgGUID: H0/VXokbSM2l18OlQYL0Lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5350998"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5350998"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:04:10 -0800
+X-CSE-ConnectionGUID: 1vdid3DbSI29iTVRnlWPGQ==
+X-CSE-MsgGUID: NHQn9RaWS9WYQtq8ASzRTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13701746"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:04:06 -0800
+Date: Thu, 3 Dec 2026 12:04:03 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: raffaele.tranfaglia@gmail.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH v3 1/3] ASoC: codecs: nau8360: set val_bits to the widest
+ register size
+Message-ID: <axE-k8qzXfr0lCP8@ashevche-desk.local>
+References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
+ <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,60 +87,29 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-audio_tstamp_config.type_requested is not DEFAULT, while
-update_audio_tstamp() derives the timestamp from the buffer position
-only when audio_tstamp_report.actual_type is DEFAULT. The two
-conditions do not line up for a stream that requests the DEFAULT
-type. The callback is never called for such a stream, so actual_type
-stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-local audio_tstamp that was never written. This path never reaches a
-driver, so it cannot be fixed driver-side.
+On Sun, Nov 29, 2026 at 12:18:05PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
+> 
+> The regmap is configured with val_bits = 16, but the two DSP registers
+> are 32 bits wide: nau8360_reg_write() sends four bytes for them, and the
+> DSP messages written with snd_soc_component_write() use all 32 bits.
+> 
+> This works because the driver provides its own reg_read() and
+> reg_write() and regmap passes the value through unmodified. As regmap is
+> going to mask values to val_bits, set it to 32, the size of the widest
+> register. The size of each access is still selected in the driver's
+> reg_read() and reg_write().
 
-  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-   update_audio_tstamp+0x728/0x880 [snd_pcm]
-   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-   snd_pcm_delay+0x258/0x890 [snd_pcm]
-   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-   __se_sys_ioctl+0x1be/0x340
-   do_syscall_64+0x138/0x4b0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  Local variable audio_tstamp created at:
-   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
+I was asking last round (and sorry if I don't remember the answer) if we can
+use val_bits == 0 in this case like other custom cases use?
 
-The reports come from a PipeWire stream querying
-SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-period elapsed interrupt.
-
-Also take the requested type into account in
-update_audio_tstamp(), and derive the timestamp from the buffer
-position when the caller asked for DEFAULT, which is what the type
-means.
-
-Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
----
- sound/core/pcm_lib.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-index bb16738bb591..a243a91f9489 100644
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
- 		return;
- 
- 	if (!(substream->ops->get_time_info) ||
-+		(runtime->audio_tstamp_config.type_requested ==
-+			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
- 		(runtime->audio_tstamp_report.actual_type ==
- 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
- 
 -- 
-2.25.1
+With Best Regards,
+Andy Shevchenko
+
 
