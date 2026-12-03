@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312499;
-	b=nr7TFbVvZNct6RCOIPwixIAxk+A7LOxP3DeSoNJnVh//TTCe8Rozqz7Jc7mXqVJh4hJz
-	 5kZhGGqlmlH86TwykTLTjcT59k41kk11mZwvdZGd/Yab/ZKzZxw3aAJ+krrAfTmcF1fcF
-	 8FliYqhOLY0APjgXxG3ZWxPtkRJXCvvIP8794HSqj9wUXek/6wbLmEWSXh8pjdHr997lq
-	 qJu5qxEdTa+lEusjoW9ZXV2nbAX3oJurvcdDIQt4+ndBvNTkPbnSBRcNXYsiyyBqo6GNE
-	 azA1kV7W/AuWYCZjAsFgSplaejb8APNWSgz1+VH3TPJxsLkxgNDVcq/74C42+KBvkMQ==
+	t=1796314353;
+	b=COQ2UI6aU4sIySSq66cg0g2s9EooRw4ikOkF5wjT3R0YsEEiq2ISiCyETR721OB5pPhS
+	 SHgnjGQMZ1g0gN3eeMTeDYX9e4ygVDLS43rt69Pf9bgyCJPwK6N5/TAa2k8aOZQ8ACId4
+	 5CQ6gfCo8tW7EdWUwU5pExxYC7feqXYVOSdyB/M5edo8qNffe+CAgABTzUG4cOTyCyWoI
+	 UXwyaLUO1dAzN30fzUxdqCqYZKiG6X6+IYibxTipf4uXIHTP9EKq6Xy++4HTk85YG8DZr
+	 LU3Of6W/lmJpMG1ntbf/X32RoyRo7CQJYv26dBu2KWOgY/1WUBGuBF0GyIbngZsl+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312499;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JVQsJDWStmgHq93iNevBJc92rvTbeiHYyAgcFQStIlE=;
-	b=iPEBpEY2teqECn5PFiFFlYf59w/iaySkxUbW5Q5a5jW3x2WWwU3edsEDbz+HHvAnN5jV
-	 m+YL1WU4fYtt9LSIImm17HDqr3/umISpbK1c0kWmeeN5fVlskusEMLbLZaQEQRoHP8hAp
-	 SMe1p80vBZq1ReKXCUt2vMrJhTw9zrDKBe/dxS1yBSt6DQ+FVRx/sooM6XMhsvrn460MA
-	 58grYd8qSO9fZ3+SvwuhgoeaN7tHhTCj+E0akT+naofRTeWrW7l6GMuf3gv0weoD7xFZD
-	 FyNMPh/TbpOYrco708IpUEvEO113tsFkO3xsZsOfPykiniC204F7roIOtfbK8PWr4RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314353;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
+	b=OPMwS4DvKdLZNUWsBpr8pSRYYIerYZCLMiMDcYwagNZ2ntBS8CfY6oVES13x97bH2Xta
+	 GnzqHPQ9Wk6jXSZpbHhhO0dKmhUNOk1UKgHdolDk8l4VImFiyf0d2s+69JETBJTWu3uD2
+	 LGhgOt6iyoJtObAklMTALApFd2OMZb7BH3TqCc3ESNCPenHDw9GcJlersOXTnsQGTJnOi
+	 G0RpmsEAHOZgbDK8Y/ujdUTTgU87WKescYmbE7v2r1TjDJIHnE4NlQg63diTkD78zpafS
+	 cgu1IyvhGMJmkjRFoCmnH53B7kB1dsNhGL8/Y3K/qd4j/f8737+5rdWo2QyQAPcn6bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWj8Pk2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE26606A338
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 15:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D7A606A332;
+	Thu,  3 Dec 2026 16:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuWj8Pk2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F12F1F0089A;
-	Thu,  3 Dec 2026 15:41:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FE51F00893;
+	Thu,  3 Dec 2026 16:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312499;
-	bh=JVQsJDWStmgHq93iNevBJc92rvTbeiHYyAgcFQStIlE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fuWj8Pk21Brdp9C2hT6xJozw9x2lHkhwDV1jfPbCd7dzySmf7G9lzRMO4nixUesG5
-	 khmFfIsWWMEISz2F5++SWCgW50gj7CZqeI8PP0ow67otNuUmx/4MhyVICk18AOLFar
-	 CaUR1XBmCmMylxFnxw4p1bhRZyJVq+cl7az7LYtHwShKXu1xD2jWxiD3MJszwcst7X
-	 bxBi0g0Cvco0FEeRQeuVV+C1KPFNWx4wb1fTsU3TA+1I+B2jGCSVW5+EH0dgq3oBu6
-	 XsyE0KLRTmSYQqUqEu4/iltuT6AkLc6cweJg8+O5ulmL6VbUsT1NTCPXNo2rPvwdLw
-	 7vI7G0at9pz5g==
-Message-ID: <sashiko-outbox-248136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/8] ALSA: hda/cs35l41: Split System Suspend/Resume
- callbacks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Binding" <sbinding@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203141359.150688-5-sbinding@opensource.cirrus.com>
-References: <20261203141359.150688-1-sbinding@opensource.cirrus.com>
- <20261203141359.150688-5-sbinding@opensource.cirrus.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:41:38 +0000
+	s=k20260515; t=1796314353;
+	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QByEqE01mHr/H/dXN3so95rXcujybvyjmhUGaFUzP/+2ARm3iCUoB6I2q3kPQ/5OF
+	 hYWNHqPr4hKeGm3QjjmP6aYEy/qtQnA94ayvUEDsf6g1wK/wnI9faY28G8qnIKotxv
+	 iV2x9nA3/rrtrnwCQEDnI/Sr0YKTkp30b+qisGnoHKeEwBl9fal7JC1T+5Lte3DN9C
+	 XFvyf95LZinUfbnX1t+8MQreWn2DMBOUQbSPhcwWP6SLRPkTAiMnY+rzvyeJXTWDWC
+	 3cUSW01aLFq1m002elTLzneSC2+zRMNPSEY5b01n+1BiAbLyI3fnrjG/Qhjea2ukz4
+	 Mab2Ubt8v0gQg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
+References: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
+Subject: Re: [PATCH v2 0/4] ASoC: tlv320aic32x4: Complete analog routing,
+ Mixer Amp bypass, and volume controls
+Message-Id: <179630647840.72655.11596947811019619998.b4-ty@b4>
+Date: Thu, 03 Dec 2026 14:01:18 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,83 +61,63 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2029; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EnO3D+6IaXAuuzknzOT9e5OfbfjHGmO78S6UYSnqljw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFp7y9+PORo1GHykPpyvceUd+/eV6wVMmvypx06ajET
+ JPsSbMFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReb8YGf7scGLi+787aXf2
+ n7etTB0h0ULrnCMr/3v0MLAzT/4cvpuR4aPkt/0Wxy8/0l3nUbr/i8W+KYcLFvBURlxIl57a89v
+ JhQcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: hda/cs35l41: missing hibernate exit on aborted suspend
-  for I2C amps
---
+On Thu, 26 Nov 2026 19:10:34 +0100, Gianfranco Mariotti wrote:
+> ASoC: tlv320aic32x4: Complete analog routing, Mixer Amp bypass, and volume controls
+> 
+> The TLV320AIC32x4 driver currently exposes only a subset of the codec's
+> analog input/output routing switches and omits support for its Left and
+> Right Mixer Amplifiers (MAL/MAR) and analog bypass volume attenuators.
+> 
+> This series completes the analog DAPM topology and mixer controls per
+> the TI TLV320AIC3204/3254 (SLAA557 / SLAA408) and TLV320AIC3206/3256
+> (SLAA463 / SLAU306) Application Reference Guides:
+> 
+> [...]
 
-commit 675e655a22615ff2d728d6c5f5bc78c54e5f9d4f
-Author: Stefan Binding <sbinding@opensource.cirrus.com>
+Applied to
 
-ALSA: hda/cs35l41: Split System Suspend/Resume callbacks
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-This commit splits the CS35L41 HDA system sleep handling across
-suspend/resume, suspend_late/resume_early, and suspend_noirq/resume_noirq
-callbacks.  It moves reset GPIO assertion and deassertion into suspend_late
-and resume_early, and disables the shared IRQ across suspend and resume.
+Thanks!
 
-> diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codec=
-s/side-codecs/cs35l41_hda.c
-> index 2e2bf231d3fc4..b30f000dab71d 100644
-> --- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
-> +++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+[1/4] ASoC: tlv320aic32x4: Add missing DAC and driver output mixer routes
+      https://git.kernel.org/broonie/sound/c/6e32ddd4201f
+[2/4] ASoC: tlv320aic32x4: Add Left and Right Mixer Amplifier DAPM support
+      https://git.kernel.org/broonie/sound/c/8422bf6cbaa0
+[3/4] ASoC: tlv320aic32x4: Add IN1 and Mixer Amp analog bypass volume controls
+      https://git.kernel.org/broonie/sound/c/b04cbc99c7cd
+[4/4] ASoC: tlv320aic32x4: Add CM2_L and CM2_R negative MicPGA input routing
+      https://git.kernel.org/broonie/sound/c/a355ef72a14f
 
-[ ... ]
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> +static int cs35l41_system_resume_early(struct device *dev)
-> +{
-> +	struct cs35l41_hda *cs35l41 =3D dev_get_drvdata(dev);
-> +
-> +	if (cs35l41->hw_cfg.bst_type =3D=3D CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-> +		return 0; /* don't block the whole system resume */
-> +
->  	if (cs35l41->reset_gpio) {
-> +		dev_info(cs35l41->dev, "Deasserting Reset\n");
->  		gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
->  		usleep_range(2000, 2100);
->  		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
-> +		usleep_range(2000, 2100);
->  	}
-> =20
-> -	usleep_range(2000, 2100);
-> +	return 0;
-> +}
-> +
-> +static int cs35l41_system_resume(struct device *dev)
-> +{
-> +	struct cs35l41_hda *cs35l41 =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	dev_dbg(cs35l41->dev, "System Resume\n");
-> +
-> +	if (cs35l41->hw_cfg.bst_type =3D=3D CS35L41_EXT_BOOST_NO_VSPK_SWITCH)
-> +		return 0; /* don't block the whole system resume */
-> =20
->  	regcache_cache_only(cs35l41->regmap, false);
-> =20
->  	ret =3D cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-[Severity: Medium]
-Can an aborted system suspend leave an I2C amp in hibernation when
-cs35l41_reset_and_boot() runs here?
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-cs35l41_system_suspend() hibernates the amp via pm_runtime_force_suspend()
-and clears cs_dsp.running.  If suspend aborts before suspend_late() runs
-(e.g. another device fails dpm_suspend()), cs35l41_system_resume_early() is
-skipped and reset_gpio is never pulsed.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-cs35l41_system_resume() still runs and calls cs35l41_reset_and_boot()
-without exiting hibernation.  On I2C, writing CS35L41_SFT_RESET while
-hibernating can NAK or be ignored, failing resume with -ETIMEDOUT or
-leaving the amp stuck in hibernation with cs_dsp.running already cleared.
+Thanks,
+Mark
 
-Commit "ALSA: hda/cs35l41: Ensure SPI devices are always reset during
-system suspend" exits hibernation before resetting SPI devices, but leaves
-I2C devices unhandled.  Calling cs35l41_exit_hibernate() before
-cs35l41_reset_and_boot() when resume_early() did not run would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203141359.1506=
-88-1-sbinding@opensource.cirrus.com?part=3D4
