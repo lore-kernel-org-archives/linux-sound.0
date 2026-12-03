@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328697;
-	b=TqTxhrH/6ebHH6igenk0LurDFzAla7bk6Bxs/7ii8BSxYUhM1DcOgfGfNx82A6eyYr7V
-	 tfVEkpwAG4Fqtdnrj6pMCHQwgqQtydzE+qE4csfei90Wq61F3qvSEwdokpFkk3w0Rg8ZB
-	 25Aq59chkxl59HR5A4UMOs7+z+3CkLhvATy5dQQQTKIUVnz4kgpU5MttstZ6bDrlcdopB
-	 ZEa65haCjbkkxwxSr+7k5uUqpUUhcmFjrTypBQ3laXC1YYILEcAaZL9JgQuQm4AuwHjof
-	 smm92G4sBkJPihwpJ9NDyEv+GfkSL+OcNSAXYK7P3RfmAkrJM1J73nwZwb4YbPK3bNg==
+	t=1796328702;
+	b=eH+sltCOw9EKZf2KFNas9zmAPb+EhQPWAe3z72mXG9kW+CO33Dvi8IqMiPqQ23MxyQGQ
+	 CWUZK2sihojRUMeKPndLSiZwC92G9bGtFz1sfuCkEMGUVvho5HByRE79rU6o6ZHHiOhRy
+	 hZSAEJriFQvceofFic7WS/3LqaVaWFu/xZEsEPvf871Hr3zoMlO5cuKVjLTUrtdSwNjbg
+	 /uRaeNiNh2VoLN8yinmSNmohJtyogDnQxasXGiudI7EEhx6jimvHRLuPYnVBxyAp9rNF0
+	 crgXHKPVdUvPl5b/Y6+vThMoQINQSElj9pOW5jYNbWJyiXy9ibFQAK+xcoFG8G8T71g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328702;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=g3oTfU4ugaDu9u+GQszdDxi0ZJ3gCcHOVLll4+lsV94=;
-	b=hI2KXcW6mdXtR8oPUJH5bLYnW54dRPgKDnAzt6tJw58sZp0VdeHWkn1xx7i9GB66LxwA
-	 0wpLeDcLziZLdObTKIhvXVo/6U/Znj5YN7ghKkIM503af/FgsiLCxN0qx32swuFIr4+Dj
-	 uJ/iMhToB5APTGypAROqVlThtXRDB2T+ofwiuOAeNQA+7/wzMQ7wHN6WTx36gI+d71ssm
-	 Fr8C24hs4UA/0TR0mzn1BDxYyxhl35UZqIzev0P3F/Lvx5xgnituWD5wvKqO8li1w3wIZ
-	 pO6MeBBOBskG6rVo7s1wx7FFdZk1tSOGUk12zjH1iqSBzKtX0x1FBkKSoyyFb+NIlCg==
+	bh=BHo6hunemUiO2bNNJLMYI2dzFD/S6rk5bUMHbPRU0NQ=;
+	b=rK5adfYhC9p2T/K/aQzcjR0EJCrjv4Qp1LmMyStFQezCnaeij96xDPrmoN+tYIdCNs/d
+	 Zg8Mw4dVtswJCJk+shqtJBwXHp/00CvPVLXtE0FwHKV+VZwQNrrwezl8AcclBPKNm5jTx
+	 2lOZzhx8mkFxfPepv+UmR0iuLLMt+tyyPIttnE8orlJBtXrzFdY70pJf3CC1m9TKOWxwR
+	 VePrYH0Mh3C+JVrnxeSti+Fm+egPGPzHnYlTsaHGIkFg58J1eDA1X+RokMBYNok8qGnQq
+	 BkMBdE0HpEc/yUDHm91K0bZOAIubwYMAns4UtMVBOUaYAJzuKAK+DzV5uDJlAwZYkGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGqxHWr6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vuwApC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E43606A32F
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 20:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69641606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 20:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGqxHWr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D861F000CE;
-	Thu,  3 Dec 2026 20:11:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8vuwApC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA651F000CE;
+	Thu,  3 Dec 2026 20:11:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328697;
-	bh=g3oTfU4ugaDu9u+GQszdDxi0ZJ3gCcHOVLll4+lsV94=;
+	s=k20260515; t=1796328701;
+	bh=BHo6hunemUiO2bNNJLMYI2dzFD/S6rk5bUMHbPRU0NQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZGqxHWr6kQ3QvspXT5I7VSZfVifLzZDtSehHvPiRBljp6vZ51m9oPjmOlrPpcc+ih
-	 6zv12g9ZY3hCwRM0+6R6yeDk9NvLaQabttbKSXPDWvZyYKnhRUxC3k3s5rVpm1rYp2
-	 ytJcPxa17q3C3n0S6JVyvt6zWEv7vdLh1iGRz7dBrWDFMpFQ2OXdVEL/tl5IYN73s+
-	 dj/KXBYCW4N/mnCGIq259NTcEoabubQoRtaxiUR3+R9OhXZmtTlpXKqnS9s8dFoMR+
-	 ZEQTXoPBt5qe1U4+MZupjDg6syqMAcyWwdNKDJ9jPHuetKOkdqI7zJZY+ErB7rw6i1
-	 Qq/ZCaqjalbiw==
+	b=B8vuwApCZzHk6mdtJrT2lIPkXOBXHuAz+IUfGqbNsJvXqCmdtLSR+cu2xdSTtLGhO
+	 yDcgvbD7YWwQRYesq4cORcGypcoJBRjDEpMUmv5p5LzR4kCKz2XI6yoJ6f0oClVqi2
+	 XxAJ1bJDtsPGqtN3OVGrDzVCNrtDGZ/Z3Qz5ZTuawlbitY2yPasNTCvQpOMko9sKVc
+	 qTwxbrMNaVOcy8zVjq8ZQY203CD5S12Li8k31VwMws3AUYFf/BhFiH1AGgFI2k0LQ9
+	 oWCOv92uSCDMuIU7aqn7YbfFFzwPPfapULRcXu65ZmYxIJon32jNQAsFR0m4BO57ha
+	 rXLTfBumwhUnQ==
 From: Mark Brown <broonie@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ricard Wanderlof <ricardw@axis.com>, 
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ryan Lee <ryans.lee@analog.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261129-s2p-v05-v1-1-9a3802a163ee@mbzuai.ac.ae>
-References: <20261129-s2p-v05-v1-1-9a3802a163ee@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with
- devres
-Message-Id: <179631869467.72655.13478892438054154724.b4-ty@b4>
-Date: Thu, 03 Dec 2026 17:24:54 +0000
+In-Reply-To: <20261129-s2p-v06-v1-1-883ca2ec3c43@mbzuai.ac.ae>
+References: <20261129-s2p-v06-v1-1-883ca2ec3c43@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: max98363: disable runtime PM on remove
+Message-Id: <179631850983.72655.17888666670518142626.b4-ty@b4>
+Date: Thu, 03 Dec 2026 17:21:49 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=gwP0amYTKhrRKGsdbZ+6c33gTFH6po0B3dY+aCn7OgA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz3zW2vUldUNbo5t9zR+NR64Vna9/d2/e/O2i43WrG
- zvET7i6d5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiN84xMvx6I1KtcU9/99Ls
- HwJrXr3h+/9kjYLpDnmj94/cXr5gOe/KyLD+dGDH0kO3LtjNOTzvLPOszqkhBn7N+T7WQqxfr4U
- 5KHIBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1110; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=k6t3u/2ZsfgpgiiXZHrILm33TlAFBo5OdmB/QMOsYSQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz/wq4rmcMOXJ/ZBjRS/v2f63DWe5s1tCy1Xqf0fsH
+ /cjGYuud5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAih24z/PeVqI2Jd+LpeGsw
+ 71f/zb6DjyQtQzaaXI6POTJzh/wiv/cM/wtPGOhOuuam8lyp6pc9Q3R+dLLvSoWtl7PFXl4Wbvj
+ xjwEA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 29 Nov 2026 11:29:10 +0400, Arina Kharlamova wrote:
-> ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with devres
+On Sun, 29 Nov 2026 11:29:15 +0400, Arina Kharlamova wrote:
+> ASoC: max98363: disable runtime PM on remove
 
 Applied to
 
@@ -83,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with devres
-      https://git.kernel.org/broonie/sound/c/82956c311b59
+[1/1] ASoC: max98363: disable runtime PM on remove
+      https://git.kernel.org/broonie/sound/c/446d6c0ecb25
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
