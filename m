@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289033;
-	b=cipEyUaiJGm6h/SGTQ27ufxQ3FKbwF4xd7bS3gf1svEAGeEu41PoSMPBWtZH9svNp8u6
-	 Ab32F7IX9pB531mzq167r9KYoFs8TgpJzHLIbvDEPREsopITSi5YQW0ZIAktsA2p+uV+u
-	 CkDJ3UAy1kcczeAivod3K+tc89m3O131oSO3rRw7ZKcU2RBoMbh5zVu/59zlTQabmVuKF
-	 bli7SGX3GpkTVzeWl9p/mnaJcD0NaUvZIxx2sanUCiG2I6vxL6c/6CyNotpp4BpC0pBWS
-	 4XB+++f3CvYqo9cPw5A8MLSl7Env/tgUsOVvl3k3JvyfUyxsw0ZA4NTzJQ9v8zclZOA==
+	t=1796289787;
+	b=kppRT6XomxDWEAnVfgQr8cNGbEotlcjGTo92YhcGC408myovWP6O/F8/Lkq1GuAZ7gun
+	 szm+ND/eqKZhzLwRgU0GIUC2JM7Cm7XAUSD9wdDQGLlS19t1eQ8+cVQ/+wMlAfxGO475R
+	 O5fg380LjnmOSB9zULGsVYsEb2xXc8lmhmnRb+sZsoczu2RT7XHewgP5OYMVnybvSKh7Q
+	 AxlAukD40BkmaciyeDmnUNvt1nquvyfIRiwN+vSvrtCyxJ7IAe4pvT0HFVF6ehH87RvW2
+	 0Jj8Z3/FDZPdRYEv3z1xciIxt8Y9i9DYTZxwr6D/NtHGsf6TSNTAo4vQND0hOdwAbcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289787;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2x7xj91/Gs263Xm5laWY3MpLWl6IgwcPB5A1pIRK1WQ=;
-	b=Q8A9h8dKq8YBX7gecjddmf0Xt8m6LnbsYSb9UaH7riwCxVexPuUnjAQnizbGK4eV7N+M
-	 dKOjqc/h6hTODM8dec7D3BQSIVlvxJXD8tsraQ8kbZaiwlIB/VfeI9UFT32hCBxCBFC2L
-	 6UnBbTm4jf8JtUMVMv4yp0Fxo7jYnJMD/T/eG8eKksHNcZlA5KPJMDusqOeyosT2EAdua
-	 ljw+YLJ2aMTNAiMhqq9oiCajxKpVkWRKeSOF8shN5bE05dbRoRvpsXEIjRZHp6L855YZo
-	 h+BUkTlU4KXZolyrhff6azsP2j7UO84qTG/UKn0llnxavSZwXnO9pLcJjcVsTZ38iUw==
+	bh=VPiO0KQmEXwr28BfuEUZVij+KAC1Z8IYY1BAK+Za3Ro=;
+	b=DhtEHMctQZYf/nLAkRiTrl9BYY76ZtmbAy15TRpfqTsvOg/QKSjre7Zj9EvZEsIs8QIr
+	 qVM09ssFs3X8AhABZ64++EHNkZrV14FySJPcgeS2NOSVowxM5WDlldFM0KfnJH27NfuUl
+	 zP5mJEhiNw2Y4YO4rG5QbSj4W3uqNrjF7yPFMxBFSet7lQYksx3SDXe5aJQKbopZ1IPp0
+	 K9rkvy5u2wVVzxOU0wFYSxc0P24HJxgIycIobR81k0QjaL1I4HJ0stc082NIZ8nsj8xr7
+	 iP0VawekFLTvC+kmPRKchQfGnOVADnD7a0FdAs3mwThUdEP38eqB5S655iPqlNkJ8ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmBlOGk3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGKfgh6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7148606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:10:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D64606A32C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmBlOGk3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8D11F00893;
-	Thu,  3 Dec 2026 09:10:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGKfgh6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F18A1F00896;
+	Thu,  3 Dec 2026 09:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289033;
-	bh=2x7xj91/Gs263Xm5laWY3MpLWl6IgwcPB5A1pIRK1WQ=;
+	s=k20260515; t=1796289787;
+	bh=VPiO0KQmEXwr28BfuEUZVij+KAC1Z8IYY1BAK+Za3Ro=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BmBlOGk3Ra6NohQaMtL8LIJGHVXTigzUm8qQ5C4RaBRBpcb3lRI8xkN1GkuJCwDHT
-	 yIJOXNyvor25tV+fp2eq787tDqnMf8yDMWo4hIAnuFT2GXqqHqSIsRwBMJugay3+93
-	 oxnYirXYmbvL2ztK2QBA6S7Uj9p/VMWtEOqWziPS/CYGcqU/uuThJ4KboDFuCLNsC5
-	 X+fLM3OMKksdNKKCEFKBQSfUezbVxeNDa0drINvFrDmIr7Ytpy+eLyAxQJYpZMQ88T
-	 YD+Xni9uZJKZSmdEexF1dXnvvmogQDN/m/1kLb1D9+I4njFSjm8ZdQJX3DoMksjdo5
-	 WMUHhcaX8PE1w==
-Message-ID: <sashiko-outbox-247432@kernel.org>
+	b=hrGKfgh6e1S6xUvaWOmEr0HInq0Szuvro3btU9CWxbNqSs/VHRWm9WEWQwKtibGgZ
+	 yufkojNaKOjhMaQ7wji/GA51K4D/NNrFtLaTeRmFGgYTNAA9p6A/4rKf/tnfZx32hZ
+	 IIfeuX+Nas+6h0ZtgQiUQmP318wy61EqKDldnYA48734m+1cw7mmdb25AqTjIrql4A
+	 9epI6TZjgvg02gX8VQXtYP4ZOQJv459pgNmdljrb1mX7RfZY7dZtUv8lNYeuL87jgK
+	 C8zWZ/uWLQVByUqwX1/0SdsW5Hsl+2Lo6kVTE2C6epIaMSGqQoAeKSWJu72uDWBuYb
+	 UOKE461gmoz1w==
+Message-ID: <sashiko-outbox-247452@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] ALSA: pcm: Prohibit buffer (re-)allocation/free
- during mmap
+Subject: Re: [PATCH v2 2/4] ALSA: pcm: Reject hw_params with buffer size
+ changes while mmapped
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261203084041.914026-4-tiwai@suse.de>
+In-Reply-To: <20261203084041.914026-3-tiwai@suse.de>
 References: <20261203084041.914026-1-tiwai@suse.de>
- <20261203084041.914026-4-tiwai@suse.de>
+ <20261203084041.914026-3-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:10:31 +0000
+Date: Thu, 03 Dec 2026 09:23:07 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,125 +60,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: cs46xx: unchecked snd_pcm_lib_free_pages() leaks DMA
-  pages on mmap
-- [Medium] ALSA: pcm: mmap_count check breaks emu10k1 iommu_workaround
-  hw_params
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: __soc_pcm_hw_params() runs hw_free rollback while PCM
+  is mmapped
 --
 
-commit e8658b5ebd7a644a0d7a3fb31efe7b8d7e460650
+commit 2730ca1aecc2de34e1b87564c9fe83017af5300d
 Author: Takashi Iwai <tiwai@suse.de>
 
-ALSA: pcm: Prohibit buffer (re-)allocation/free during mmap
+ALSA: pcm: Reject hw_params with buffer size changes while mmapped
 
-This commit adds mmap_count checks to snd_pcm_lib_malloc_pages() and
-snd_pcm_lib_free_pages() so both return -EBADFD when the PCM buffer is
-currently mapped.
+This commit rejects snd_pcm_hw_params() calls with -EBADFD when a
+substream is mmapped and the requested buffer size differs from the
+current one, and skips managed buffer reallocation while mmapped.
 
 Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@g=
 mail.com
 
-> diff --git a/sound/core/pcm_memory.c b/sound/core/pcm_memory.c
-> index cfe9f10e7359d..7aaa45f3bac14 100644
-> --- a/sound/core/pcm_memory.c
-> +++ b/sound/core/pcm_memory.c
-> @@ -431,6 +431,9 @@ int snd_pcm_lib_malloc_pages(struct snd_pcm_substream=
- *substream, size_t size)
->  	runtime =3D substream->runtime;
->  	card =3D substream->pcm->card;
+> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> index 6d17be7f9beb8..7f0c47379c96e 100644
+> --- a/sound/core/pcm_native.c
+> +++ b/sound/core/pcm_native.c
+
+[ ... ]
+
+> @@ -826,9 +827,18 @@ static int snd_pcm_hw_params(struct snd_pcm_substrea=
+m *substream,
+>  	if (err < 0)
+>  		goto _error;
 > =20
-> +	if (atomic_read(&substream->mmap_count))
-> +		return -EBADFD;
-> +
->  	if (runtime->dma_buffer_p) {
->  		/* perphaps, we might free the large DMA memory region
->  		   to save some space here, but the actual solution
+> -	if (substream->managed_buffer_alloc) {
+> -		err =3D snd_pcm_lib_malloc_pages(substream,
+> -					       params_buffer_bytes(params));
+> +	/* OSS still allows hw_params change during mmap -- except for the case
+> +	 * where the buffer size actually changes (that can go wrong with mmap).
+> +	 */
+> +	buffer_bytes =3D params_buffer_bytes(params);
+> +	if (atomic_read(&substream->mmap_count)) {
+> +		if (buffer_bytes !=3D frames_to_bytes(runtime, runtime->buffer_size)) {
+> +			err =3D -EBADFD;
+> +			goto _error;
+> +		}
+> +		runtime->buffer_changed =3D 0;
+> +	} else if (substream->managed_buffer_alloc) {
+> +		err =3D snd_pcm_lib_malloc_pages(substream, buffer_bytes);
+>  		if (err < 0)
+>  			goto _error;
+>  		runtime->buffer_changed =3D err > 0;
 
 [Severity: Medium]
-Can this mmap_count check break same-size OSS hw_params updates on
-emu10k1 playback streams when emu->iommu_workaround is enabled?
+Can continuing to call substream->ops->hw_params() while mmapped leave
+ASoC driver state torn down while runtime->state stays in
+SNDRV_PCM_STATE_SETUP?
 
-When an emu10k1 device is behind a non-passthrough IOMMU,
-snd_emu10k1_playback_hw_params() adds EMUPAGESIZE before calling
-snd_pcm_lib_malloc_pages() and subtracts it from runtime->dma_bytes
-afterward:
+When substream->mmap_count is non-zero and buffer_bytes is unchanged,
+snd_pcm_hw_params() still invokes substream->ops->hw_params().  On ASoC,
+if __soc_pcm_hw_params() fails (for example on an OSS SNDCTL_DSP_SPEED
+change), it unconditionally calls soc_pcm_hw_clean(rtd, substream, 1)
+without checking substream->mmap_count.  Because the initial pre-mmap
+hw_params already marked the links, components, and DAIs, rollback
+executes their hw_free callbacks while the substream is still mmapped.
 
-sound/pci/emu10k1/emupcm.c:snd_emu10k1_playback_hw_params() {
-	...
-	alloc_size =3D params_buffer_bytes(hw_params);
-	if (emu->iommu_workaround)
-		alloc_size +=3D EMUPAGESIZE;
-	err =3D snd_pcm_lib_malloc_pages(substream, alloc_size);
-	if (err < 0)
-		return err;
-	if (emu->iommu_workaround && runtime->dma_bytes >=3D EMUPAGESIZE)
-		runtime->dma_bytes -=3D EMUPAGESIZE;
-	...
-}
+Combined with commit "ALSA: pcm: Avoid forcibly changing to OPEN state
+at hw_params errors", the _error path in snd_pcm_hw_params() leaves
+runtime->state in SNDRV_PCM_STATE_SETUP when mmap_count is non-zero.  A
+concurrent thread in snd_pcm_oss_make_ready() that passed the unlocked
+runtime->oss.params check can then prepare and start the stream after
+ASoC has already torn down its resources:
 
-On a subsequent same-size OSS hw_params call during mmap (such as
-changing rate or channels), alloc_size is runtime->dma_bytes +
-EMUPAGESIZE.  Even with commit "ALSA: pcm: Don't reallocate for the same
-sized buffers" checking runtime->dma_bytes =3D=3D size ahead of this check,
-execution still hits -EBADFD instead of reusing runtime->dma_buffer_p.
+CPU0                                CPU1
+                                    snd_pcm_oss_make_ready()
+                                      if (runtime->oss.params) /* false */
+SNDCTL_DSP_SPEED (mmapped)
+  snd_pcm_hw_params()
+    __soc_pcm_hw_params() -> err
+      soc_pcm_hw_clean(..., 1)
+        __avs_dai_fe_hw_free()
+          data->path =3D NULL
+    /* mmap_count > 0: state stays
+     * SNDRV_PCM_STATE_SETUP */
+                                      mutex_lock(&runtime->oss.params_lock)
+                                      snd_pcm_oss_prepare()
+                                        avs_dai_prepare() -> 0 (!data->path)
+                                      SNDRV_PCM_IOCTL_START
+                                        avs_path_pause(NULL)  <-- NULL deref
 
-Because snd_emu10k1_pcm_channel_alloc() has already reallocated
-epcm->voices and snd_pcm_hw_params() skips hw_free cleanup while
-mmap_count is non-zero, the stream is left with mismatched voice
-allocations and runtime->oss.params stuck set until munmap().
+On Intel AVS this results in a kernel NULL pointer dereference in
+avs_path_pause() at path->owner; on drivers such as Samsung IDMA,
+rollback directly clears runtime->dma_area and runtime->dma_bytes via
+snd_pcm_set_runtime_buffer(substream, NULL), causing a racing prepare
+to program DMA with a zero transfer size.
 
-> @@ -488,6 +491,8 @@ int snd_pcm_lib_free_pages(struct snd_pcm_substream *=
-substream)
->  	runtime =3D substream->runtime;
->  	if (runtime->dma_area =3D=3D NULL)
->  		return 0;
-> +	if (atomic_read(&substream->mmap_count))
-> +		return -EBADFD;
->  	if (runtime->dma_buffer_p !=3D &substream->dma_buffer) {
->  		struct snd_card *card =3D substream->pcm->card;
-> =20
-
-[Severity: Medium]
-Can returning -EBADFD here cause cs46xx to permanently leak dynamically
-allocated DMA buffers when an OSS client changes fragment counts while
-mmapped?
-
-snd_cs46xx_playback_hw_params() ignores the return value of
-snd_pcm_lib_free_pages() before overwriting runtime->dma_buffer_p with
-&cpcm->hw_buf, and clears the runtime buffer before calling
-snd_pcm_lib_malloc_pages() on the reverse path:
-
-sound/pci/cs46xx/cs46xx_lib.c:snd_cs46xx_playback_hw_params() {
-	...
-	if (params_periods(hw_params) =3D=3D CS46XX_FRAGS) {
-		if (runtime->dma_area !=3D cpcm->hw_buf.area)
-			snd_pcm_lib_free_pages(substream);
-		snd_pcm_set_runtime_buffer(substream, &cpcm->hw_buf);
-	...
-	} else {
-		if (runtime->dma_area =3D=3D cpcm->hw_buf.area)
-			snd_pcm_set_runtime_buffer(substream, NULL);
-		err =3D snd_pcm_lib_malloc_pages(substream, params_buffer_bytes(hw_params=
-));
-		if (err < 0)
-			return err;
-	...
-}
-
-When an OSS client keeps buffer_bytes unchanged and switches to
-CS46XX_FRAGS periods during mmap, snd_pcm_lib_free_pages() fails without
-freeing runtime->dma_buffer_p.  Overwriting it leaks the snd_dma_buffer,
-its DMA pages, and card->total_pcm_alloc_bytes accounting.
-
-On the reverse transition away from hw_buf, clearing the runtime buffer
-makes snd_pcm_lib_malloc_pages() return -EBADFD even with commit "ALSA:
-pcm: Don't reallocate for the same sized buffers", leaving the mmapped
-stream with NULL dma_area and zero dma_bytes.
-
-snd_cs46xx_capture_hw_params() has the same two issues.
+Should __soc_pcm_hw_params() skip soc_pcm_hw_clean() when
+substream->mmap_count is non-zero, or should driver hw_params callbacks
+be avoided while mmapped?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203084041.9140=
-26-1-tiwai@suse.de?part=3D3
+26-1-tiwai@suse.de?part=3D2
