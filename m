@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288741;
-	b=JW/or2P/O2YnG7HdXaMNCcW4j9oyK2p5R9mQ9HdNKZt0LUfCQCtT/XZHvQWGEPjohV1V
-	 UNMV1sem7YHQVd0WYJ2eibAMvuW5YLYy2gSd1EjiAFVnBFfuv+YOiDGcA0Sbyt2sJSnOe
-	 PDbMdVUB+D1dkqAux7NJkGQSF56ajtRKqOKdB1uKAFCd29OgNFU/jfrrKPP/a5zm1G7rd
-	 CbSXIWuulRXez8Hm8Bqu4lvibQ7WpY74GxQ5/5i53JsMmdNRC+mEnUOSBBnsVDDzk55WB
-	 FocscnHdpkun1MXzmS+9wYbOehxOFJhrgFMW/Ehdl0vsCa7VzoFqcmfj+tBQ6ME7nHw==
+	t=1796288970;
+	b=3rRK/4xVnL9WsnfiZf0mbFSrl0FLMWFq6T5WYNRHd1aaN87o+apd+U5n5IzcXWVhg4wV
+	 rPgghjT5l7wBGP2J4a5TzYAZ2Es03YCMfwbq9+MDjJtH16OGeKEr3N6dWp2J7TNAa2En0
+	 6g1qCCWaxz9W0288rxgrE97JRhnVqFfW0ImV/gtyOvZtyGLFYa+8ZfeTaKqYIqXsBNiRm
+	 yBaT+E342VHam3X87T3XKoEzhJIMEVvEj/0KLavLPgsn0Ir9mt3dOzVDfMT6PogzMbap3
+	 ORDZxmtbSJIbGnKs9SOUyXnXgjsN0OaAbART9FT5mNVlbi54bXaS/9Dg6grXrz/teCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288741;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Date:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=CYV5X+dXQfTJuS9zPzK/2k5MwWljf32ZlrcjuBqgRrw=;
-	b=nxmOBOF8HVVgaQdNAhGIJGhMUvYl1QVq/xDXIufeffEYIz9YcolMbqmVRqU5A2TVm6hw
-	 iDCImyipYno4Rly90bDskUh/kcxekK0lkSsEiPHA2anN6unqQm7gUfnrdUENJHUVHG28A
-	 Mozzrv86PsJ3VjjnIyDAg5Rmt5WCrCj2sY+MyQ9u41KNVoISVdTWjH7Brzqkq+2huDUy9
-	 U5d3uQS/VnvldA1fyIv5rhPo5LJV2rhlCnGD4lEKBerkPwKT618R3TcxWa4QkutV/m1v2
-	 spGgnpQmKVbx65b6i6U1h8ro5Q0lWwHJDAhZ1arKPARducKDWcvUts8+h+6Aw2ZneoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288970;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=UpoFkh7+xcC4JLmrh9fy3o8EOLzeHpZCpef8UG5YzEs=;
+	b=t6f2BurPKmVflsE4UdncG9ln5Pk7e6xczOIaYCEVkHCRy8YcXH/Vpj9sgmwdAdQlX+b4
+	 AkExtMHznvPLQZIJ3S93n5aX1QmqzSkm0z2+S2JFxfEKNQ0K3m6T8DhPrYBtLENB/ZDys
+	 XBnGZZJ3gmM4lfB9xXY62LlXqPz0nxARM0JWxVX1M7Upg7SqCirk8PrJjaqq8zEsqsVFK
+	 KNdHYqAoFa0moxpq8Gp0Pi8GC4T+YbXWfQ2TnoHgf90BUYfM2LkTqo6yGYmu55K7lo2bh
+	 vSfKEFQWr0K0qBbz5BOBvJq3PWwmOa2JlY9cYNOZopAfxYwLQ43VpUF5gbuxs2ryeFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HMkXCPUL;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RsXW/t5/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17CB606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A17CB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2E2606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HMkXCPUL
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jg7y35KYkz8vS8;
-	Thu, 03 Dec 2026 10:05:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796288731;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=CYV5X+dXQfTJuS9zPzK/2k5MwWljf32ZlrcjuBqgRrw=;
-	b=HMkXCPULvBNX1uHdISICwHyrwgEdmLFsj4/6jVJ40d2oQis2iNxOEoQnz38HhBnNmtE9a5
-	sENbAKVD3+R+yrn3YnOjbuE8N5BXgQ5C3Sn8ykdk410GDeRa1IAo7icgM/R00VnvmQYUrL
-	9l/zJxbqbPEOE3SKLiEuyHSkXnMg4ZXnYuG9+ErKgcNYloiLPpUcgyIf7LtaxB42EH/nxc
-	M4XlIjFirScd9AZEAL6ZFy3SIlHPfUhCuTGqpcSpZJagOYAAbtNHABLXyHfe8gHLeZYvQd
-	uiX5s7RoWg2xETDcDTFWv+uUQGf9IzOek4uBdEA9rtFNXkxK1/FSJpnPUXXPhA==
-Message-ID: <b066c56a422f3a5bd234d36c2776b84247f9c635.camel@mailbox.org>
-Subject: Recommendations for my first C-Patch
-From: Manuel Ebner <manuelebner@mailbox.org>
-To: linux-sound@vger.kernel.org, alsa-devel@alsa-project.org, 
-	linux-kernel-mentees@lists.linux.dev, "<linux-newbie@vger.kernel.org>"
-	 <kernelnewbies@kernelnewbies.org>
-Date: Thu, 03 Dec 2026 10:05:28 +0100
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsXW/t5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C791F000C1;
+	Thu,  3 Dec 2026 09:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288969;
+	bh=UpoFkh7+xcC4JLmrh9fy3o8EOLzeHpZCpef8UG5YzEs=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=RsXW/t5/IP5cjFwXxBnhzO9ae+g0x0N8xyA8n8pjMUSAJnwX2UYZrCPzhB0klnxIW
+	 vHyIAG/Vo449pCK98Ze3f7Ej4Xa2foyDJhv6WJ453YaA6zlmCRXdYIXFZwQRtCL2pP
+	 303tNjNgjVC9czXuqyd0MZ45WmNIpt7c54uv5hVx4Bi25GY0GtG/WQ0tmw5N/iFr6X
+	 OC3w4uj+ZDrAIPBKuUPfDDGV6X5gv9KEI5R7jOLQ4zYjxnSyULhPDYG4rVJZW6MYa/
+	 /1NwweWchAjurzCzqVtz6a+Aa5e5kSobLUdK0UHsMVGtqWKmrJqW0YlTJ1EG3r3WwU
+	 o1SWV5hZ48ZTg==
+Message-ID: <sashiko-outbox-247428@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] ALSA: pcm: Don't reallocate for the same sized
+ buffers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261203084041.914026-5-tiwai@suse.de>
+References: <20261203084041.914026-1-tiwai@suse.de>
+ <20261203084041.914026-5-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+Date: Thu, 03 Dec 2026 09:09:29 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,16 +59,93 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MBO-RS-ID: 689ae15e2c2d1273b82
-X-MBO-RS-META: 368zsoon1g5wmw1e37utsip4ajemc7q5
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: pcm: same-size shortcut misses emu10k1 iommu_workaround
+  on OSS mmap
+- [Low] ALSA: pcm: commit message omits mmap_count ordering rationale
+  for shortcut
+--
 
-I have gotten a couple patches applied. Mostly in Doc/ and in comments.
-I think it's time for me to step up to functional changes. I would prefer
-something in the sound subsystem. Any recommendations? Issues to fix or
-documentation to read.
+commit 8fdd2c067f9f35e5db5a5b50be431e9113e37a29
+Author: Takashi Iwai <tiwai@suse.de>
 
-Thanks
- Manuel
+> ALSA: pcm: Don't reallocate for the same sized buffers
+>
+> When snd_pcm_lib_malloc_pages() is called with the same buffer size as
+> the current one, we don't have to reallocate.  Go for a short cut.
+>
+> Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05=
+@gmail.com
+> Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Takashi Iwai <tiwai@suse.de>
+
+[Severity: Low]
+Could the commit message mention the interaction with substream->mmap_count?
+
+snd_pcm_lib_malloc_pages() already skips reallocation when
+runtime->dma_buffer_p->bytes >=3D size.  Placing this check first is needed=
+ to
+bypass the mmap_count check from commit "ALSA: pcm: Prohibit buffer
+(re-)allocation/free during mmap" and preserve that ordering in backports.
+
+> diff --git a/sound/core/pcm_memory.c b/sound/core/pcm_memory.c
+> index 7aaa45f3bac14..2c610dc83044d 100644
+> --- a/sound/core/pcm_memory.c
+> +++ b/sound/core/pcm_memory.c
+> @@ -431,6 +431,9 @@ int snd_pcm_lib_malloc_pages(struct snd_pcm_substream=
+ *substream, size_t size)
+>  	runtime =3D substream->runtime;
+>  	card =3D substream->pcm->card;
+> =20
+> +	if (runtime->dma_area && runtime->dma_bytes =3D=3D size)
+> +		return 0; /* no need to change */
+> +
+>  	if (atomic_read(&substream->mmap_count))
+>  		return -EBADFD;
+
+[Severity: High]
+Does the exact runtime->dma_bytes =3D=3D size check miss
+snd_emu10k1_playback_hw_params() when emu->iommu_workaround is enabled?
+
+When the device is behind a non-passthrough IOMMU, emu10k1 pads the
+allocation size by EMUPAGESIZE and trims runtime->dma_bytes afterwards:
+
+sound/pci/emu10k1/emupcm.c:snd_emu10k1_playback_hw_params() {
+    ...
+	err =3D snd_emu10k1_pcm_channel_alloc(epcm, type, count, channels);
+	if (err < 0)
+		return err;
+
+	alloc_size =3D params_buffer_bytes(hw_params);
+	if (emu->iommu_workaround)
+		alloc_size +=3D EMUPAGESIZE;
+	err =3D snd_pcm_lib_malloc_pages(substream, alloc_size);
+	if (err < 0)
+		return err;
+	if (emu->iommu_workaround && runtime->dma_bytes >=3D EMUPAGESIZE)
+		runtime->dma_bytes -=3D EMUPAGESIZE;
+    ...
+}
+
+On a repeat OSS mmapped hw_params call with the same buffer size (for
+example via SNDCTL_DSP_CHANNELS), runtime->dma_bytes is EMUPAGESIZE smaller
+than size.  The shortcut misses and falls through to -EBADFD.
+
+Because snd_emu10k1_pcm_channel_alloc() already replaced epcm->voices and
+snd_pcm_hw_params() skips hw_free and state rollback while mmapped,
+reducing channels from stereo to mono leaves runtime->channels stale at 2.
+
+A later snd_emu10k1_playback_prepare() then initializes evoice + 1, causing
+a NULL pointer dereference on (evoice + 1)->epcm or an out-of-bounds access
+past emu->voices[].
+
+Note that relaxing this check to runtime->dma_buffer_p->bytes >=3D size
+without also setting runtime->dma_bytes =3D size would still break emupcm.c,
+which unconditionally subtracts EMUPAGESIZE on any non-negative return.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203084041.9140=
+26-1-tiwai@suse.de?part=3D4
