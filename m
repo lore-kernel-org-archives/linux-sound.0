@@ -1,104 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305749;
-	b=DfmZkmyFcdqbFNUG/YOMKRUahxMrxeuBYrNuveFcXES98tsgwPPQ2kADU7QtiTAK//1M
-	 8ONscV3aERYtIinCP8ncxj0sl/riIjHlQQ1QfIUatmqktIetwHS2xgJ5k1tBdxgvOmt7D
-	 aCYtBJKfawJHiR9jcA8ZcWihv0ojTRcOI5BKENEWxC3Ox4WQC9mHP7qctW3HRIQPB3mSB
-	 w+K/dS8tCEIS25upOTYoQCcHWTYq/43E4ziSkXXxIaIHE2Ab3+agI+M0t0ImouteWe3BP
-	 HkqFg5ZoWXk2oMPEBKRU1FibSAu7Kq4qRx2ijT8R9ymmppxgzP4RhumbbQQOUmwzdWg==
+	t=1796305767;
+	b=XWX2p+LtXqdsxpUv1vLUP+GfyhWKDpYb/Ug9gxNIArV1LQ+sa2PneQhWlZwhK0Z0QWy7
+	 CllJ+LYtPPekEI/6hKGnwgAqQX/I4Q6djsZGLPkSjJ7dZX0N7PmDxxR3Y3Gj/z+xCz8Ra
+	 qInmKbPwWd5kP2Dbm79MvcxYsqJzTBzeL3yx3rtmuVQ/CmE3DoFN0KPeVtLHjyIdmGPIg
+	 S06hLQyIheSj23xhBCjqCrtDA+U/Qsa5IXa2w3ZTtX4dqEahetG+stVwRCFZ+l4DA0soh
+	 uhvuq4WcZi6HGh/hxrgfv9DI809snowpoiJ5kyTuzMECR2a0NtfkbhVhTbwG0QRwebA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305749;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-	b=Ryj5HZ5GTIu1RW/IIaZ5+rIZb68OH8/GkWKk64M8HggpPH6AABaoeqQb1J+N3tFUPv0H
-	 zNQiiZhF/rM66ER6wKbC0L2rZwy57yBerOjeb7K9aKHghiTP2Orgdt3FJiZaRF2pkfanG
-	 1PrNP6p2P8E/zh+LkIovxhzCaEyPBKW4GKb78A4gWiv8y/mI0krUZraOgU58dk/GZTFgC
-	 BkTN/xILlW3ljss9JPbyR/a4rebMWDoovSJZG0Fix87BGiRxcFWE7plwcFzOAOYVOCfDH
-	 2/e5l5S47S6is1XlC7Qt7aPlMleU8CR+lpHj2ntmObl5aN21B8Dii2wmL/Sey33Vy3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305767;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=gl6HJKjQe6gESqQ84NQBsgCBcSly1V3HLJk5zcn+LUQ=;
+	b=RLM2nyCE3Wty/tjg66QF8n1uXLhviff56v7o5O8vhUA3vb/oa2yAUmL84fL5BlOhsq/y
+	 BaIH8tFHBny2d5oSo8ZOwohtW+wD8g4h/rwCl0iPhID+FkeUWvRMv/DjNOQuXuOsd0bTQ
+	 JkqIoCIznsvxzx1TtJ+5z8TLglRjlW9G93W8FLL4C5nP2l5S1JCAJE2X6wzEHcU7gbrI2
+	 zOzrVajTXWECqnRffkDh7ehd5Q51px4IT6veGAOMI7YakehEEJqEmsAtz4atiZwT0M3eI
+	 Sx6J9GfnggKnJDLIb8AbGXeZ4G53TL0L8PN4/C3sOgnFj169x9xE34BhHlyJKL3NcGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Qb4xEHcd;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6ED606A681
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 13:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD6ED606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F263A606A338
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 13:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F263A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jm9O9U6V
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so8118274f8f.3
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 05:49:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305747; x=1796910547; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=jm9O9U6VTatsVAkJiI+WbB70lzPEv6/o6rksbpNnZR4zZpo8Zan1tWiKqjPzDBnUE2
-         FS2oHmKbabcey3mCEUbxYG1CqhJQEJ/BUNc4W0hoyCk/MFaUnBtQprZfw1ul4KO/Esa+
-         BeRVzLkU6Yo85pXtBGDa9arZl028fU/jOnAFtDPcTk20sU8rW+HbWs9OlOhXXrnK0WEf
-         P18Lh38V715BmCSXADNMOPJYMXGbCmmdW4UcOZpQVit0w5gstnSrM93ijm6VKNHXR5Uq
-         +N9etZh0oxo0GvZycdpWOPWih7/GJbj0Fqe9ICBsT3QqBjUC2rkrsGVhnghjeHzpZmAb
-         27tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305747; x=1796910547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=FCXt0LnJ81NNaXNldApm+1CP+x/KTQDMrOxMHn9Syh4qxpFwrrA7W+7btjv/rIU0bs
-         6tI4ugd43aEDRSPs6Hv4eFWH1iiZrJcv2T3iLzKgPIQVAJ36WgGQ+gekWh2uX2mbmc4D
-         c7Eqlgn7l3p+M3mPwVaYTwzemxoPQp878j7lTFE9hGv8FFEAJeVLfWb4xxOIZQpVUkzy
-         JBrj2W7+gX1EVY5I1vb3coGqOaqtK9I+Lwq4Qhujyjjase949/eoKIpmwuMtvsMIs4pN
-         di5CCjBl2eVKlrtQTHBRCM9TdEm8cwOJciSRsWHjgq6C9phM0E4zBfYQAn6RWsEs4jqO
-         FLaQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8ohQWVtvhqna0Vj5RlyVbZ0DYWhW7VRSoziAm0mvZDUoURy599Zz9IGq14zUe3vhE62gVDKhAD5inRA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dLlUgbUGIIdtUhY/hTZQz5SHrQFBSeCpavbiSSDG8cjmKgSad
-	VE+iYPcCEs05xAnY+irwDOraHLE0lgPc9ZV1MD9IycfcVsh07QVMgr+n
-X-Gm-Gg: AZFdTZdUl8y+5ZbmIL4dTuPoE44/UdU0QWpGB9j/R7Yc870Nc1fwTQ8dL47jS1LcqLK
-	ApULF/ptrw1xqaEB80H+8DRK7LwH8/Yv7CVFkt++fwJiQZfKSmWSL5dBFJQs8oLJXShsgXuVdW+
-	qqx6+ovsUq8TScWLvO5Rp+P1+I0yA0Kdl0ZIfRwdFfaioqV9RBethAMej9cWoop+ao3hmfAtYSl
-	maZAfeZ/Y/bh7xQqsvv9BainoEv11nGLhaoLIVfptAJcUnu4Vb/QoL7ESYfhXKnubIvg72fWg7H
-	fMbQLDvpAvuYhtzRD3SlQ958jHlTUW37MdE7itkFz5I1x+9xWq05M6INZTSikGKZAHo2pn3f6Sg
-	h314hVd2ptHpemfoKcD7wkP8jHKgnDp4BhU3vlGJEji2pDxUhWQQNXeBDU8Bbk6erZVaph5gFR9
-	dmbbBKnQncrpRp9nBPpENa3yMYUVkP74BKubWG6VXlTb/1WK8SyPR58tXFd2EGK7jMdRQhaX8QR
-	DdFOaVVBzUk/SPWBWRIsHd8D5Udd0lImgFw1Aj5pjVdNB3//JeLqSRqUSKsL3dh4Cjd73Rji3yw
-	h857eb43HKy9rZr+/DFDTTpGrtst8ySM3b3gSNmImOKwnBJahUz9gf40qdZdRJ2Bc3Bp3SujsEM
-	l4yofMsytJHARCZxyR0IA8VAx0qdQP6enXjd7wtccCzhIc4Os+rNEH9cSwPiaXRy7QU89yg1wgj
-	H/UqtZF7bKuCHeDE3a7PBvqio35sErkY0QdzL1wwN1ssvSADPz2UvX4/X+QOqPxzdEdI7mEDDq+
-	ZoAF+ksSgPqYSAn4bGhVcK7of4AuvQLRe+0d2WR
-X-Received: by 2002:a05:6000:2406:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4afe519ced4mr82547607f8f.49.1796305746906;
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm86640669f8f.8.2026.12.03.05.49.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-From: Lee Mann <leepaulmann@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>,
-	Niranjan H Y <niranjan.hy@ti.com>,
-	Waldemar Hamm <waldemarhamm@gmail.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	regressions@lists.linux.dev,
-	Antoine Monnet <antoine@montane.tech>,
-	Andrey Golovko <andrey.golovko@gmail.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-Date: Thu,  3 Dec 2026 13:48:57 +0000
-Message-ID: <20261203134857.11614-1-leepaulmann@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Qb4xEHcd
+DKIM2-Signature:  i=1; m=1; t=1796305765;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:nRH7mrvDjwVj9rW317Rq7rS4XAgu
+   xYc7NMlrCB8Rhu4+hJtMKgrNXmQnsoRWUZ+sLwPyA1QWpmhXy94plMU0wNpYgtVNyt9q5hF90Qc
+   dQv4svgYa+CPzbm/G5wlExfdjh5yeTIUycZoTyDenrsrluqHk8k/qKkPLNHd8v5TRnrcoe3yX7z
+   5WUXbWgZUhMDKK2Jdy7M6q4TpyeQ+nTZrtv7TZ8+1ucNlHHqoINzYZrvMq0daLoNIdJi5mo5Llz
+   Vrsbb0jdEIutTUVYjC0Bfd/kMzYswN9BRu1yYWPxQ7nhikCK0DfwmCG/+qA1ja7OpRFrYJ2wrmk
+   ExQibSw+4gMI9A==;
+Message-Instance:  m=1;
+ h=sha256:
+   T/wXisgqEhwyPLHGwwaln+nWe3KKLpBfaf0DELUdfGs=:
+   jqPJ11tv6QLSKF7RhTwcUdg35YrHYkET6mDfx8wsUpY=,
+  sha512:
+   i/WnN0FIMafgx9/Gru5AG13BpsQtuLeTDF6bWN433VKa7JtW0p92wJQmbW7uiv+gz+aWzq1AUDN28/+FdntZGA==:
+   QGsqQu2JNXgA280kalHbtYPl5GrD1zUhD8/M0o7/80oEA0RIdYJ5Yyd8QFW3sLWNk/YIqaEfXIm59dzMcyvf1w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796305732; x=1796910532; i=markus.elfring@web.de;
+	bh=gl6HJKjQe6gESqQ84NQBsgCBcSly1V3HLJk5zcn+LUQ=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Qb4xEHcdBDtnyU8J0CQV+4xSP24P/bqmdWJgfc3lonbImM+ixfjQqcpXiRO6TBDm
+	 P21q3xLmREvk1eQ05s6Q+6+E37XnnQVx5A0gBUW/UQSOFh/zdCh+ITT9IGsBt2fhN
+	 +gwHWWm/15u+YNecAUdjyIjUCrnrgK7moDO7VFlfKRu7bTdD2pDs3i0WtnGUDBQky
+	 JEkrWuhbBhUFKElTDeDrYA2YYDojy9HH2TmHX/v52WN4SEq76DF0+JASAxzJ+9pCT
+	 xkU0dhQ2d0tX+nhLBmHUNOWLHD9ppwNi3o3Phju3iH8mIk5XMkz/Et7fYBddAVSjc
+	 W88+Jb8XCWeBco8weQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MLifk-1xqe1s0vxI-00V9QW; Thu, 03
+ Dec 2026 14:48:52 +0100
+Message-ID: <7b41c702-eae1-493e-ba76-4ca6e3017b7b@web.de>
+Date: Thu, 3 Dec 2026 14:48:44 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,91 +79,151 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+ linux-sound@vger.kernel.org, linux-tegra@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ patches@opensource.cirrus.com, kernel@pengutronix.de, imx@lists.linux.dev,
+ Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+ Jaroslav Kysela <perex@perex.cz>, Jonathan Hunter <jonathanh@nvidia.com>,
+ =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Sameer Pujar <spujar@nvidia.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Shawn Guo <shawnguo@kernel.org>, Sugar Zhang <sugar.zhang@rock-chips.com>,
+ Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>
+Cc: vulab@iscas.ac.cn, LKML <linux-kernel@vger.kernel.org>
+References: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
+Subject: Re: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:l0Zr7ELq6Bxz49AtBoKx5wDZ/q4IPm3FoGRcDrjkF+LmQ1LFYaa
+ LNsXZyVkV5hTSCHOYO/Rmi3TNkBVkBY55bdBRxLm/oRnPCrFmJT2rNYnsNRPWsQsFKsvXfg
+ D3Kb1BHo9hcxA1aDOzHA3nXzwxfGmuRnIFgagUsanMBFcmbW7qALay/HoyGOe2FHS3gH8j3
+ ZlwNDUvOP7fn5SLnEaUvw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:b0V2TND8QrM=;hJ7zDO3TAkq8/0caTUO53DqCO2U
+ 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
+ bkwDFKyyyxgJT7uPpSOrY=
 
-Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
-check") removed the per-amp channel mask from tas_sdw_hw_params(), on
-the basis that the channel is selected by the SDCA init table from
-ACPI DisCo.
+=E2=80=A6
+> Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
+> ---
+> This also covers the error path fixed by Wentao Liang's patch; only one
+> of the two is needed:
+> https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
+>=20
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+>  sound/soc/mxs/mxs-saif.c | 21 ++++++++++-----------
+=E2=80=A6
 
-That only holds when the SmartAmp function is parsed. On the ASUS
-ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
-declares the function type without a DisCo constant, so
-sdca_parse_function() fails, sa_func_data stays NULL and the init
-table is never written. Both amps keep ClusterIndex 0x01 from
-tas2783_init_seq and, with the full playback mask, the right speaker
-is silent.
+Please reconsider the placement of tags once more.
 
-Restore the split for that case only: when sa_func_data is NULL and
-the link has one amp per channel, give each amp a single channel from
-its machine-assigned prefix, as before f42fbd560cd8, and set ch_count
-to match the mask. Links with more amps than channels, such as the
-four-amp tas2783_2_adr boards, keep the full mask: there the split
-pushes amps 3 and 4 past the two-channel payload. Platforms where the
-init table is applied are unchanged.
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n399
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
+cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n786
 
-Tested on the PX13 on v7.3.7 with the v7.4-rc5 driver plus this patch,
-speaker-test -c2 -t wav: left and right correct.
-
-Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
-Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
-Link: https://github.com/thesofproject/linux/issues/6037
-Assisted-by: LLM
-Signed-off-by: Lee Mann <leepaulmann@gmail.com>
----
-v2:
- - only split when the link has two amps (Mark: four-amp tas2783_2_adr;
-   Waldemar Hamm's report from a four-amp HP board shows amps 3/4
-   silent with the split and correct stereo with the full mask)
- - set stream_config.ch_count to 1 to match the mask (Mark). On AMD it
-   only sizes the port slot reservation (offsets come from the mask);
-   the generic allocator used by Intel doesn't read it.
-
-Baojun, could you check v2 on your two-amp boards? I expect them to
-log "Found Smart Amp function", in which case nothing changes there.
-
-v1: https://lore.kernel.org/all/?q=s%3A%22restore+the+stereo+split%22
-
-AI note: written with Claude Code; I reviewed, built and tested it.
-
- sound/soc/codecs/tas2783-sdw.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 3f21700..76280f6 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -995,6 +995,30 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
- 	snd_sdw_params_to_config(substream, params,
- 				 &stream_config, &port_config);
- 
-+	/*
-+	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
-+	 * init table that selects each amp's channel is never written and both
-+	 * amps keep the ClusterIndex from tas2783_init_seq, so with the full
-+	 * mask from snd_sdw_params_to_config() the pair renders one channel.
-+	 * With one amp per channel, give each amp its own channel, keyed off
-+	 * the machine-assigned prefix (tas2783-1 left, tas2783-2 right).
-+	 * Links with more amps than channels keep the full mask, as do
-+	 * platforms where the init table selects the channel.
-+	 */
-+	if (!tas_dev->sa_func_data &&
-+	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+	    params_channels(params) == 2 &&
-+	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
-+	    component->name_prefix) {
-+		const char *idx_str = strrchr(component->name_prefix, '-');
-+		unsigned long idx;
-+
-+		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx) {
-+			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
-+			stream_config.ch_count = 1;
-+		}
-+	}
-+
- 	/* port 1 for playback */
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 		port_config.num = 1;
--- 
-2.56.1
-
+Regards,
+Markus
