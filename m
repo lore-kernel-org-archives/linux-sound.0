@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286858;
-	b=2rFrFtlEL1jsGetckxiUrbeiqKRY5O6M0Qk+8qeG0BpuRyiM6POIK7wuszLyvGJV7lG2
-	 TsBUA75o3J3C1LreM0HSCwhhQ+xrnKBK2EJ7Ekr7FrwnHUAt4pv6uGqWFIw69NpA2SEZ0
-	 AAHJ9XryXtMSEnoDWSl86NHLAiUkGzXTegmCPcnRrhza5Kod3amlNMf2fdjWZ6Jfl7gnL
-	 NcvClappAXJsU/lF3Q3vi5HLKBXepNijDVYnqDyWfiNPAmBGWswWnz5kq0eHUj0zxgOas
-	 NbagXmy1dpv7VVQjzQcdwDBExAcXoBiZbFlkGOyTm8Zm7VtvabaBT1B9NFk589D2PVg==
+	t=1796287246;
+	b=A3SHzu/8md64kjhqEjOJV/wtu6lt0yNvafI1Q+Yxk/BX6nEt2mIbN4WBu9PS8dzZqw+T
+	 bqAd7FJnwfn4dOWyaQo2CEcgkb1vmGkvpRJqJh8apMIhimEjH09KlkTmIWDKqEKxA7kyE
+	 mqDrna6uJW47bqdIO09q24uTC9AzpbX08gfPqFvxL6+75tqq5K+eQR5Hpy/iorDNUOfFd
+	 LrGB7p2Q1Ysla1berkgNuW2y5KuZ53ZGcGQcs6JNsNP/L3MMZ0sPqufSDJTjZa1mvYYS1
+	 Dw1bZX3XvaGBdChzfW8qREjMzrGuJ0/MQXnXMywwN1TQjQ2IW3yXePqLpSv5m5y1Gjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286858;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S+2zPzi0GnkO4qIoQBVZ5Rlm2sJTAzoz52dwg3k/8RM=;
-	b=SruXdiMzy6bjqRx8PyIHkkSTgTZ0joikCoIIyTqx+ToKi2VzynLXWj+OK8g3oWcsj0LP
-	 9y1EIlKCTQidRvPW/REkm99WOog+dY+Ety/MjggV7BPlZWkIbMxeVczkkxS20iM8UwSlN
-	 EtRSxDTqy+I6+ApS23p9O3Rc08cWxlo1R/F8mp6Cn8JOduha2MEvw1q97946a95i+tAQq
-	 +h5WhyQryHArFeVzYtx2594RMIcGvZMMoKD6bG97dY8REnd7WcDODDLmuLrEKxgMmmTpZ
-	 H5o3PYWdYcvBrDWKqTvRbN5FoOm19lSQvWU2HpyNH+DhJO6Qszc+eYPNx5rXS9m4Mlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287246;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=klWmSW6maRibIUBgpeMYKfdOG95z1kY/dULCk3oUt8Q=;
+	b=s6E+8TyrJZ9dtj3sRTtHGgg2yO9+eR7Ij639NMqEpy4Nl6Py7zykmjweM3NIt3GN7y+3
+	 J/zmcQYeHNM2iK/ZZWmNDyxnPDEqhQ+/ahIC/xbY/PJePbfAo5kIV9athc2Ao0opOeuUn
+	 sn4WNZ3+0cAnQLB+y8/i647ED7SLZr5eOHRU25+9F4ohD9Q/SVXfvkv5JjqSeOfgttjOj
+	 QU507rcMu9iRTScESsJ6n0CpOlbn/7YGXCL4pPUovKuAJ1oC4lk7izji6PwEm5TVIYfQK
+	 ytuu8GLt464hYumL8rlegi93NdLPDxxr1MyjgfmSA/bV/GzUkHARPCG7ZJ9sAHO9gmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="decko5/9";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TtpLx7lK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Tr0lvcKT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TtpLx7lK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Tr0lvcKT;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D677A606A322;
-	Thu,  3 Dec 2026 08:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F722606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F722606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=decko5/9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B551F000C1;
-	Thu,  3 Dec 2026 08:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286858;
-	bh=S+2zPzi0GnkO4qIoQBVZ5Rlm2sJTAzoz52dwg3k/8RM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=decko5/9ijnspl8GbApMTo1FgxFXqzm+5bY2prlRxnlZxcE5N8Pa7/vp/Q9XhRauq
-	 zfEbzL7TypnnkcG/i0A8PRZs28d/ht6qlwb02eWz/c1HUoHKWiSCMTSj6e/rI/Kh7l
-	 vNrliQxlMOy0SPAZTrKr3X338kY993r57SgEXIEwRlqMYMByZIoW+CgMK/y3XCaWJ6
-	 xcXfGVs82GbSdUMniz0AnEH6E6CTM4u/RwcRtXDlGvJyn/T5JQv27LQNt9H46hp2ge
-	 s8t33h+9HvCOiS7XtRoho502LwFzqAPcWUWJXXoF2Yf7t2AydsqyOH3FAnDxZpW+cT
-	 1ZkoHfolgQGLA==
-Message-ID: <sashiko-outbox-247360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] usb: gadget: midi2: serialize the IN endpoint
- transmit path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaegyun Lee" <dreams200260@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <20261203080717.2643096-1-dreams200260@gmail.com>
-References: <20261203080717.2643096-1-dreams200260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 08:34:18 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TtpLx7lK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Tr0lvcKT;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TtpLx7lK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Tr0lvcKT
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 3B77A5C8B1;
+	Thu,  3 Dec 2026 08:40:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796287244; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=klWmSW6maRibIUBgpeMYKfdOG95z1kY/dULCk3oUt8Q=;
+	b=TtpLx7lKSWNM5wRDBZmpO9mCX5NQ5c9ZIp2vhXT3UyWw6UDZitGuWWpUECJgbiHhaB+n8r
+	wYgrBMgvrK7QoJ74qoAluFw86l5PHg4G3rxrl6hp5/VWIyxDlUkZFp4FHCAfrTPidfWTnV
+	cY4sCqn/NWcvzd/zsWuM8qkWmIlbuNM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796287244;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=klWmSW6maRibIUBgpeMYKfdOG95z1kY/dULCk3oUt8Q=;
+	b=Tr0lvcKTIeePv2TvECojivSkZlQPy0ZrILKRpxcfFpv/RxqjcCRZtNUyJrRFyZmsTj44Xw
+	MBaqAxfkUL7w1uBw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796287244; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=klWmSW6maRibIUBgpeMYKfdOG95z1kY/dULCk3oUt8Q=;
+	b=TtpLx7lKSWNM5wRDBZmpO9mCX5NQ5c9ZIp2vhXT3UyWw6UDZitGuWWpUECJgbiHhaB+n8r
+	wYgrBMgvrK7QoJ74qoAluFw86l5PHg4G3rxrl6hp5/VWIyxDlUkZFp4FHCAfrTPidfWTnV
+	cY4sCqn/NWcvzd/zsWuM8qkWmIlbuNM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796287244;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=klWmSW6maRibIUBgpeMYKfdOG95z1kY/dULCk3oUt8Q=;
+	b=Tr0lvcKTIeePv2TvECojivSkZlQPy0ZrILKRpxcfFpv/RxqjcCRZtNUyJrRFyZmsTj44Xw
+	MBaqAxfkUL7w1uBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6A092134F6;
+	Thu,  3 Dec 2026 08:40:43 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 2Q7qCwsrEWv0LgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 03 Dec 2026 08:40:43 +0000
+From: Takashi Iwai <tiwai@suse.de>
+To: linux-sound@vger.kernel.org
+Cc: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Subject: [PATCH v2 0/4] ALSA: pcm: Workarounds for OSS mmap issues
+Date: Thu,  3 Dec 2026 09:40:35 +0100
+Message-ID: <20261203084041.914026-1-tiwai@suse.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,184 +101,62 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] usb: gadget: midi2: f_midi2_unbind() cancels tx_work too early,
-  causing UAF
-- [High] usb: gadget: midi2: reply_ep_in() races with f_midi2_stop_eps()
-  without tx_lock
-- [High] usb: gadget: midi2: unbounded IRQ-off tx_lock loop in
-  f_midi2_tx_work()
---
+This is a revised series of fixes for attemping to paper over the
+issues with OSS mmap.  I put the link to Ahmed's patch set in Link tag
+for pointing to the actual issues, as well as his Reported-by tag.
 
-commit 666ce18825ae6a9ca3ce1c318e637235dc810a4c
-Author: Jaegyun Lee <dreams200260@gmail.com>
+v2 addressed a couple of issues reported by Sashiko, too.
 
-usb: gadget: midi2: serialize the IN endpoint transmit path
 
-This commit moves the USB MIDI 2.0 gadget IN transmit path into a
-per-endpoint work item and adds a per-endpoint tx_lock spinlock to
-serialize it with IN request allocation and teardown.
+Takashi
 
-> diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/f=
-unction/f_midi2.c
-> index 75036d4d60b35..8dfd68b03cd76 100644
-> --- a/drivers/usb/gadget/function/f_midi2.c
-> +++ b/drivers/usb/gadget/function/f_midi2.c
 
-[ ... ]
+v1->v2: tag updates
+	fix stale runtime->buffer_changed at hw_params
+	check runtime->dma_area for a shortcut in snd_pcm_lib_malloc_pages()
+===
 
-> @@ -1052,6 +1054,23 @@ static void process_midi1_transmit(struct f_midi2 =
-*midi2)
->  	}
->  }
-> =20
-> +static void f_midi2_tx_work(struct work_struct *work)
-> +{
-> +	struct f_midi2_usb_ep *usb_ep =3D
-> +		container_of(work, struct f_midi2_usb_ep, tx_work);
-> +	unsigned long flags;
-> +
-> +	if (!usb_ep->usb_ep)
-> +		return;
-> +
-> +	spin_lock_irqsave(&usb_ep->tx_lock, flags);
-> +	if (usb_ep->ep)
-> +		process_ump_transmit(usb_ep->ep);
-> +	else
-> +		process_midi1_transmit(usb_ep->card);
-> +	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
-> +}
+Takashi Iwai (4):
+  ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
+  ALSA: pcm: Reject hw_params with buffer size changes while mmapped
+  ALSA: pcm: Prohibit buffer (re-)allocation/free during mmap
+  ALSA: pcm: Don't reallocate for the same sized buffers
 
-[Severity: High]
-Can holding usb_ep->tx_lock with IRQs disabled across the unbounded
-transmit loops stall the CPU indefinitely?
+ sound/core/pcm_memory.c |  8 ++++++++
+ sound/core/pcm_native.c | 18 ++++++++++++++----
+ 2 files changed, 22 insertions(+), 4 deletions(-)
 
-In altset 0, process_midi1_transmit() loops reading 4 bytes at a time via
-snd_ump_transmit().  When userspace on another CPU writes UMP packets that
-do not convert to MIDI 1.0 bytes (such as Utility or Stream messages) or
-target an unmapped group, the loop discards them and continues without
-queueing a USB request.  Because userspace refills the ring buffer in bulk
-faster than 4-byte reads drain it, snd_ump_transmit() keeps returning data
-and f_midi2_tx_work() holds tx_lock with local IRQs disabled indefinitely,
-leading to RCU stalls or hard lockups while f_midi2_set_alt() ->
-f_midi2_stop_eps() busy-spins on tx_lock.
 
-Even during normal streaming, f_midi2_ep_in_complete() and
-f_midi2_midi1_ep_in_complete() replenish usb_ep->free_reqs via
-put_empty_request() without taking tx_lock, so completions on another CPU
-can keep both transmit loops spinning with IRQs off.  Bounding the work
-done per tx_lock hold and re-queueing tx_work when more data remains would
-avoid this.
+base-commit: 9b7d2f4e334e15ed0b854bff18b7e6bcbe89f847
+-- 
+2.53.0
 
-[ ... ]
-
-> @@ -1264,9 +1287,13 @@ static void f_midi2_queue_out_reqs(struct f_midi2_=
-usb_ep *usb_ep)
->  static void f_midi2_stop_eps(struct f_midi2_usb_ep *ep_in,
->  			     struct f_midi2_usb_ep *ep_out)
->  {
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&ep_in->tx_lock, flags);
->  	f_midi2_drop_reqs(ep_in);
-> -	f_midi2_drop_reqs(ep_out);
->  	f_midi2_free_ep_reqs(ep_in);
-> +	spin_unlock_irqrestore(&ep_in->tx_lock, flags);
-> +	f_midi2_drop_reqs(ep_out);
->  	f_midi2_free_ep_reqs(ep_out);
->  }
-
-[Severity: High]
-Can freeing ep_in requests here race with reply_ep_in() and
-reply_ump_stream_string() and cause a use-after-free on req?
-
-With process_ump enabled by default, f_midi2_ep_out_complete() ->
-process_ump() -> process_ump_stream_msg() sends replies on ep->ep_in
-through reply_ep_in() and reply_ump_stream_string() without taking
-ep_in->tx_lock.  Reordering f_midi2_free_ep_reqs(ep_in) ahead of
-f_midi2_drop_reqs(ep_out) leaves ep_out completing while ep_in requests are
-being freed:
-
-CPU0                           CPU1
-f_midi2_set_alt()              f_midi2_ep_out_complete()
-  f_midi2_stop_eps()             ... -> reply_ep_in()
-                                   req =3D get_empty_request(ep_in)
-    spin_lock_irqsave(tx_lock)
-    f_midi2_drop_reqs(ep_in)
-    f_midi2_free_ep_reqs(ep_in)
-    spin_unlock_irqrestore(...)
-                                   memcpy(req->buf, ...)  <-- use-after-free
-                                   queue_request_ep_in(req)
-
-Acquiring ep_in->tx_lock (and checking usb_ep->enabled) in reply_ep_in()
-and reply_ump_stream_string() would serialize these reply paths with ep_in
-request teardown.
-
-[ ... ]
-
-> @@ -2079,11 +2110,21 @@ static int f_midi2_bind(struct usb_configuration =
-*c, struct usb_function *f)
->  }
-> =20
->  /* gadget function unbind callback */
-> +static void f_midi2_cancel_tx_work(struct f_midi2 *midi2)
-> +{
-> +	int i;
-> +
-> +	cancel_work_sync(&midi2->midi1_ep_in.tx_work);
-> +	for (i =3D 0; i < midi2->num_eps; i++)
-> +		cancel_work_sync(&midi2->midi2_eps[i].ep_in.tx_work);
-> +}
-> +
->  static void f_midi2_unbind(struct usb_configuration *c, struct usb_funct=
-ion *f)
->  {
->  	struct f_midi2 *midi2 =3D func_to_midi2(f);
->  	int i;
-> =20
-> +	f_midi2_cancel_tx_work(midi2);
->  	f_midi2_free_card(midi2);
-> =20
->  	f_midi2_free_ep(&midi2->midi1_ep_in);
-
-[Severity: High]
-Can calling f_midi2_cancel_tx_work() before f_midi2_free_card() and
-f_midi2_free_ep() cause a use-after-free on ep->ump?
-
-At this point in f_midi2_unbind(), neither producer of tx_work has been
-stopped.  f_midi2_disable() does not disable endpoints or dequeue in-flight
-IN requests, so f_midi2_ep_in_complete() and f_midi2_midi1_ep_in_complete()
-can still re-queue tx_work until f_midi2_free_ep() runs, and
-f_midi2_ump_trigger() can queue it until f_midi2_free_card() disconnects
-the card:
-
-CPU0                           CPU1
-f_midi2_unbind()
-  f_midi2_cancel_tx_work()
-                               f_midi2_ep_in_complete()
-                                 queue_work(..., &ep->ep_in.tx_work)
-  f_midi2_free_card()
-    snd_card_free_when_closed()
-      put_device() // frees ep->ump
-                               f_midi2_tx_work()
-                                 process_ump_transmit()
-                                   snd_ump_transmit(ep->ump, ...)
-                                     <-- use-after-free
-  f_midi2_free_ep()
-
-When no userspace file descriptors are open, snd_card_free_when_closed()
-frees the card and ep->ump synchronously while usb_ep->usb_ep->enabled is
-still true and usb_ep->reqs is still populated, so the re-queued
-f_midi2_tx_work() passes a freed ep->ump to snd_ump_transmit().
-
-Because configfs unbind (purge_configs_funcs()) calls f_midi2_unbind()
-without calling f_midi2_free(), a re-queued tx_work can also outlive
-f_midi2_unbind() and race with a later f_midi2_bind().  Stopping and
-freeing the endpoints before disconnecting the card and cancelling tx_work
-afterward would prevent tx_work from being re-queued.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203080717.2643=
-096-1-dreams200260@gmail.com?part=3D1
