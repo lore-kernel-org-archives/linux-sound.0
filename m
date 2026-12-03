@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328675;
-	b=mK8MoHLpgbVYCPQM/SaJ4LaCXUc6Hdq/+pK9WnqjYVTyBDbGzmDR84nRnhHKsnLpK8Ba
-	 9y5/Ef3p0TiJQN+/h8s5+ruQEiRW3yl3GI/x/CmTJUESRTxeAVT1fmWJA+braBP9HrYEG
-	 /+11cTIT7aLZcoMA/hX9OmE/XK2v0h+iTFeM/KXXWZIdSkc+iqJNOUCHfpEjqdYqoEzcn
-	 Z/xe1WJWkFhPcvBHvi+lUNO+K0mlUEERaaGgvkZXB8soH6ff5DZJ7wZgbID+X+DDwtT3X
-	 +084XIo15Ri0QOXG9TDhyQe/UfNLt7bTQ7Lsp13eZtAA+LCIpIX4mlvK8ySW/vuGzkA==
+	t=1796328682;
+	b=sXcEQjXhUmAqEVBF/J7eAqRuJKQZcWA1G/JfyE27MlNZqg/Xn2s1FlpWSRGK6LUAG3uh
+	 6fp0eil7ZCT5EU7MLLUlebwyrbyWGSTSHmVc9ntRBFZt/W9a25bFOD8eLL4QB4duKQkDt
+	 0OpOhcDeyozH7DkkdHgUqc7PLQTi0isFo3IcpXucrt46Enj4DosXpjK+AFuKDrDLsUuBi
+	 Y7wpTFcwOu64UolS3eO/3AGarYlofDzBDIz1BlDyKMmJ/KrBVdO6TSJNx+p/agl+4cPgF
+	 tH437WWKAU9396qHHfWAH5JOLRcCoo/IUf4mBFkBEPPFTq4z36AVDfdqjVUcFi2IA8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328682;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
-	b=00lqrO33p1zB66EZAmGGo6XgAzrVnzjMSDPHRcU18EzQEK+WS0Kg4zipcRLT0WyBa1PX
-	 JsASvs4wJEc5meyZBc7VIMWp8xG/NmVBumpHixKeaU7kI3sVjdS8SQ0sivTLkUsK1JkCc
-	 hzJctvXw0ai4fWaL4dYphhzXRo+2aq+igqmsXIP7RnpeOhhM5cNNIc+6C8cysMNpXKao+
-	 hroyFS3nyPV4Ca6wGxYkLG8CFNFWb3FfI3Y7RK+Rs2iL+S+PN25KJBuCHNU/4IQ9EiOZX
-	 /Nh/Cua20aRFDDLYw7jh5dmuMKXU9ccCt04oNh8dL7lymUwid4sxu8F7i2413fh6m8w==
+	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
+	b=29kHXdmGeQ76B/aSX+yvJXMFS9Xa+fy0eK2+T0DbVgWqMAjjLK5afLm3sf6F27AhwWgW
+	 Yb/KO5GB9lqKNs3c12+u8svOJJ6EHME5QucgPZ7WYBW5DCn7KWzkh4uA5uRxcNeqA1/p9
+	 BFbAbayXevcr9YxZeZBWj6d8bvcCuKOEopyC2fIm187X9x6kIHo++YTVIh48flI/OTn5I
+	 En/to8lRpXf5Q3EWXS+5R70to1cKMllh10L3pCXu/NYhWWUWzd7Xsw+kx/zacQAIP8Qjl
+	 IVyPPDDbwDzVBjThs5ouBAr1NEbXf6JH5+nnk5fnaZ4ypOAZgHcstEhOsDdD3Wvp/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389C606A322;
-	Thu,  3 Dec 2026 20:11:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB75606A322;
+	Thu,  3 Dec 2026 20:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0D31F00936;
-	Thu,  3 Dec 2026 20:11:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDCD1F0092B;
+	Thu,  3 Dec 2026 20:11:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328674;
-	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
+	s=k20260515; t=1796328682;
+	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NNXtaBSTbKHc4P4fadA7OsCFFiPhyBtj8Buu2Qgz7PKy7ZjGreztQpU3LEHzpjX0+
-	 PXO6NdydYlFAqED2zc6d9w2RBBHcSXZfLiLsxEeFJdER2s04z/bfUR6OWLi7CQBe4s
-	 lsWZ4DqBFgrNdFYD2HGtfGGqukNfZNuaiD3rS9h1qbKUVX/xxOVVQBpwoqI9XoTykb
-	 QnpR9Wa50uyZA95qVfHfkJp4Y+/ZpO14UkweNffO2/8/YXyCpInmFR+sHhyhr8COKJ
-	 XzVV+MnPwmFTi03USJ2V6KozCFOMK8hTxhHsmfJiUKMt6Tc+z6skePHRkaLNMFHj3q
-	 8B6ka2blqwhmw==
+	b=Iyk9Ukrsz3rQjnVeGBEm3mKazaEPhpVpY50ahrKNijVvcGyyg3tCkbZxApHp6WyOe
+	 v4tejWqIx/RYDwh5RrrV4ewkIPIJXwYHZ0Bq4Fk7r0aW4MTuB+hkCqi6oWg+q6Liv7
+	 XKt5eOlVQtrbXiCHoKBF9YADMrPa/y6FDfSBMlSCkNmprGM7RYFJNpevh9v281QlXU
+	 S9rJLBTY4E2HeDTZTmYikWY54rKyofJmkyqkpnSOfCj8BQZTbReKkjJyhsWyVAH4Do
+	 Frx/R1WvYd5b0adT41iYmG5Qo/RvzAavoz60N3w2SvPHRUL/4I44rq+qf3jtHaZvGO
+	 kwggf++y/3e3A==
 From: Mark Brown <broonie@kernel.org>
-To: David Rhodes <david.rhodes@cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
-References: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
-Subject: Re: [PATCH] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
-Message-Id: <179631039909.72655.1943496483260559529.b4-ty@b4>
-Date: Thu, 03 Dec 2026 15:06:39 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Elkin Cruz <elkin@google.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
+In-Reply-To: <20261125222536.1447211-1-elkin@google.com>
+References: <20261125222536.1447211-1-elkin@google.com>
+Subject: Re: [PATCH] ASoC: zl38060: use bounce-buffered spi_write_then_read
+ in bus write
+Message-Id: <179631288224.72655.9829586750890031143.b4-ty@b4>
+Date: Thu, 03 Dec 2026 15:48:02 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
- h=from:subject:message-id; bh=VLlbRc9RqeA9cp+a+bFsAVzmVoqCTe4McHdfntlTWL4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz9yxrX593vn3ullCHlvUgh8t9Gl0EDXPatl88rQia
- 6hf4OG4jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkkigjw+wQzj0ZUc1Zodff
- zD2xc8V7plJ7uQns5o67Ra5q/dko/JLhf0X/CqYZbQ0GZtaz/2042utsdfeyaHSZj8RhO+VOv69
- xbAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=QmxxpJD6MVdpHyTlahYAGR4x5HMx5UGXMoZGEC1XwPY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFzzxhzFyx5HGte/mubmfZhVNj/qQfLtB2/Cyh63GM+
+ 8LRKQkyHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIuSzD/2L2/5tEdPbeePF4
+ j1v5CpaMhFUlOvYdVxu/1D27dZH3TzjD/yAJ/82vZVnbHb7qP37zyyI595adHmu88IUJOo9vZiR
+ VsAMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 18 Nov 2026 10:31:23 -0600, Ricardo Rivera-Matos wrote:
-> ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+On Wed, 25 Nov 2026 22:25:36 +0000, Elkin Cruz wrote:
+> ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
 
 Applied to
 
@@ -84,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
-      https://git.kernel.org/broonie/sound/c/4eff51876525
+[1/1] ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
+      https://git.kernel.org/broonie/sound/c/66bf63d2fbff
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
