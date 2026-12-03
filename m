@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290724;
-	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
-	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
-	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
-	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
-	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
+	t=1796291173;
+	b=D9ksm38j9u57ZsZx5c4XXZY8+svfjGjX99fn/Hkdjxft0ZJHUdxwPTh0dNAyoQnwbulr
+	 Esr8KFvxfAmeUoFtqdno4mBHBEZr41FXJVWs3+dy+8zKu+4CyM4SPDuxVnWfQpR9+13TH
+	 lu7vODht9SabjhtEkO9BrsbXzJQFfdDfPzXJmqfBbSSry4eP3J3/loKjU32XPK+79FeE3
+	 6VtoJK6261KTJ/cSrqKEViJ7RdHfVJ6ZYdbjPkBj1rUxYi4zSuDb8fcqcFqy2nq2vKoqj
+	 hFiU1TyPHQ49zTG/04IwCGWapvly0RgrU+cVdI7Gnm8hHDXjvn0b7jKIxLnHOpVHNBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
-	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
-	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
-	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
-	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F6AMuzbA9U+DFvpowY8CI4uh1ew18Z+9qYuXX0ycpZc=;
+	b=h0GOPnKnZmb+YsI31EUmVKzZD+C1S2Fa3GHsX3ay/3wc5O4n38tNviOaVRAZXH6MJxC6
+	 t4bp2GeJZZdYMXDVJsW3SKM8NKFjiAtdgSwdWWtKG5h13qwq5uqYtqWu5Cg6zBtHnHRV/
+	 8/iAcBbQY5TOINm+Dpr3fHXwwDEetysjQCTGE/hjBoWlHqnnVAtG2G/bb/TSVPoTiHxc1
+	 FwhaEzKyv28EXm/PSDIQIySRXlWrCgJtl+bCWyYtnBiUNFuEoH3294eZOg/sS/iEWLqXs
+	 fO3v970u/jxnKjUBa/E+A8HOQmhmksQvmRlR/CgJm1inGprWsBD/LiCz+uS0Mk49gqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6u7Y3Hc;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
-	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D456606A32C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D456606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
-	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290724;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
-	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
-	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
-	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
-	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
-	 eqbJ3yfTBGulQ==
-Date: Thu, 3 Dec 2026 11:38:39 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
- level
-Message-ID: <20261203093839.GO31440@unreal>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
- <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
- <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6u7Y3Hc
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso6310143a91.3
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 01:46:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796291172; x=1796895972; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F6AMuzbA9U+DFvpowY8CI4uh1ew18Z+9qYuXX0ycpZc=;
+        b=X6u7Y3HcBX4Rn6AdJeK2m6WkjK9U/Iush2xEFhMhriKBuQsI5Sx4I66SMgTmvokBCg
+         ADvl2WxXQGBbdgG5gwOkYClLUxre8Ggf6QGPB7XvXGRcye9chjP5UHCgBHpRZ20cq36r
+         WhjT5zakzQyNYXzKll92obB4xdykQsyINBENUKGn/ZUCI7CSHW59VfUX8nTxQ3dufX8c
+         gZzEb/ib5465lOLe5CG7Xz+gSAEJYxCc6y0hiSdkz6FJsj5n3PeUG6anjRDDv8BM8rxb
+         QrPlNwV8h6hkuMmwGlRS0jI53PyhPWsJNaaAG5G556Jxa7t+sGdtdG++qeseGSvzlOXU
+         Ot+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291172; x=1796895972;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F6AMuzbA9U+DFvpowY8CI4uh1ew18Z+9qYuXX0ycpZc=;
+        b=K7GdWBjEOWGvA3oihJfLfcLolO8DeEzEYcPN7Um2T/BKJIE1KPNYnWV/1RB/YaXue9
+         PHOK5wZ9rZPP1PTPr3Zb9cAUlxGpC1ILBh9y694uaZRjEl31Cn0Q2LanD9sv0sbyJSDq
+         SFlHBBqYhJQ9+K/PZVZuKtnWiUoni3ECF/QfIFfe7V+VR89gIXuzUKTaFWCoawR5sjIx
+         aBphLzjWuT3phPuua+4nFd8Wv3Yl8eerkiUfs4rmROj+IhVMjfzZBEKWOdWeKsIh1F6U
+         tEylyZPkHOP525OivJ2jFVdWfTM+G7SPMhFpQXSuPlsfi45xjB1CYtDV0qZv3Gvk+8VW
+         Ulng==
+X-Forwarded-Encrypted: i=1; AL+hErHyIQRf+UmnOGpsjZHQdEwngxN4SJoQn9aditM8Q4NgmOVc9gsWfUAf48vxUr/v20Hj6LFFAKf3nAcR0g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tn4OJbstBacbLiPj1B1vnkIus6l03h8Wjfw6tEgDMdLaRU3Qy
+	bQVKH8qYYuimPl9M4P5/tJxyIXUCXPFu4H/WgSvbZXgB8VXjPk9oLbrf
+X-Gm-Gg: AZFdTZcYvTUV5yFAKr/AUuyLknNpy19Nw0K18NjJZQFKEOiVaJ51EZvsZCfBdc2Kgdv
+	Z1k70j1CIRWEOYMAWALkgdSnRmdrkFmTI28iQ7ZY7ppLeqST5l/wJhiMuDdM/JK5Eclrsft0VYd
+	8k4VBLaekPqj9/qJeTXtEVjwO0wUfIX29ag4wvNGCdFo9N1KhXBQFjAUFqjaihH1NBFQ1xO4RqE
+	gaIV2SNWq5Rm3EitcsWlvqk6KBoyCEGEpShdqMogGXr0hDKwvsv244ONLPpPwGGijC0FPg9gMFB
+	B+6kRD/x7Ifztu9pyaZssVg1CBjORmdTHX+njItWQDC8nFT4XsJRtKxZ/5bg3GNA6KHhN9vfZgj
+	DrZFnpCUdDZWUJYXQLbi0m2EsUavia9j2rgbrOAt/hjkf5zsfhQMw60eqeaeDXooT8LDx5qQ0Q7
+	MePiqpxLAUIGuHdyV9LnCT+subn/DdNG7gWaErAb+H8hNmCfHVnKoi0K7A8+j4avO0e5IQGfEgb
+	lG1XasR1+YG9DCqeJosiuFXWCtw9KPiAkzT9qtmS5R312wULP3vu0cuOmy3ITpWX8qv0dlsJuXI
+	r64+DlGIwPVe+8zsPV9g7gQ1de4n+iXM1afkzXUbxp5fKi2T1OsuYToOcaPx9j++ShaBNTIq/N9
+	cvo8ifHZ2EYaTCrtUZqwnLmJ1SkkRDwxfM5DEPBPBu1KY
+X-Received: by 2002:a17:90b:1d4d:b0:3b4:ca86:8bc4 with SMTP id 98e67ed59e1d1-3b4ca868c1emr32952587a91.46.1796291172300;
+        Thu, 03 Dec 2026 01:46:12 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm14875158a12.20.2026.12.03.01.46.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:46:11 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Syed Saba Kareem <syed.sabakareem@amd.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	wangdicheng <wangdicheng@kylinos.cn>,
+	Chris Bainbridge <chris.bainbridge@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 0/5] ASoC: amd: Use devm_pm_runtime_enable()
+Date: Thu,  3 Dec 2026 16:45:53 +0700
+Message-ID: <20261203094558.26423-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,91 +106,36 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
-> On 24/11/26 20:43, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Attestation needs to hold devices before driver probing and DMA setup.
-> > Authorization on individual buses does not provide a common policy that
-> > drivers and infrastructure can use.
-> > 
-> > Introduce a shared admission policy and operating trust level. Keep the
-> > accepted level fixed for the device's lifetime because unbind or failed
-> > setup does not necessarily undo hardware configuration. Retain active trust
-> > through teardown so cleanup uses the same assumptions as setup. Preserve
-> > existing behavior when no trust boot options are supplied.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> 
-> 
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Thanks
+Hi all,
 
-<...>
+This series converts AMD DMA drivers to use devm_pm_runtime_enable()
+instead of pm_runtime_enable(), allowing the explicit remove callbacks
+to be removed.
 
-> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
-> > +/**
-> > + * enum device_trust_state - Device trust authorization and commitment
-> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
-> > + *	policy changes are enabled, any policy can be selected. Selecting
-> > + *	blocked enters %DEVICE_TRUST_WAITING.
-> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
-> > + *	authorization requires adversarial or unrestricted and enters
-> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
-> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
-> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
-> > + *	been committed.
-> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
-> > + *	driver setup. Both remain fixed through setup failure and unbind.
-> 
-> 
-> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
+Compile-tested only.
 
-I don't think so. This is internal state required by the trust_state logic
-and its corresponding KUnit tests.
+Best regards,
+Phuc
 
-<...>
+bui duc phuc (5):
+  ASoC: amd: ps: Use devm_pm_runtime_enable()
+  ASoC: amd: raven: Use devm_pm_runtime_enable()
+  ASoC: amd: renoir: Use devm_pm_runtime_enable()
+  ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+  ASoC: amd: yc: Use devm_pm_runtime_enable()
 
-> > +/**
-> > + * device_is_adversarial - Test whether a device is operated as an adversary
-> > + * @dev: device to inspect
-> > + *
-> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
-> > + */
-> > +bool device_is_adversarial(const struct device *dev)
-> > +{
-> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
-> > +}
-> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
-> 
-> Can be static inline.
+ sound/soc/amd/ps/ps-pdm-dma.c         | 8 +-------
+ sound/soc/amd/ps/ps-sdw-dma.c         | 8 +-------
+ sound/soc/amd/raven/acp3x-pcm-dma.c   | 8 +-------
+ sound/soc/amd/renoir/acp3x-pdm-dma.c  | 8 +-------
+ sound/soc/amd/vangogh/acp5x-pcm-dma.c | 8 +-------
+ sound/soc/amd/yc/acp6x-pdm-dma.c      | 8 +-------
+ 6 files changed, 6 insertions(+), 42 deletions(-)
 
-This function is used later in the patch "iommu: Use device trust for
-DMA restrictions".
+-- 
+2.43.0
 
-> 
-> > +
-> > +static const char * const device_trust_policy_names[] = {
-> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
-> 
-> This "default" is a bus-specific default? 
-
-Yes. default means “don’t override” - each device keeps whatever its bus decides.
-
-> I'd probably call it "bus":
-> 
-> device_trust.default=bus
-
-Sure, let's change.
-
-> 
-> 
-> Seeing device_trust.default=default makes my brain explode :) Thanks,
-
-Thanks
