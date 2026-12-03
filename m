@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287912;
-	b=dxUcpk+/ByKmY3i042N4ABYA46fxdscOQfX98f84370x6xAGWlQzIErvL2Tcp4NscFJU
-	 courJ/DFDN2QDMU1i40HYpesFuCkoXI2oYahMUR+zYPjCE++I1hLGah1jYYShYGNlGdW/
-	 uFWFGQ04JN0seEm+xlo2jR1eMXcjJXEPZCk8/1QqCwyuk7AJJVnIJu/l4TEeEWWr39Lum
-	 0yGTHyoDXNbeZhtLvRKv40ajjpmKodia23biS/R5S8DQ+HwyLHlrUJE3eN8mGDArLYLQo
-	 kTpKXmomJ0OMmtNQJ0OSltegHJ6L4LGnvlkygKQihjSfKnDlplnFdkzqxOuJdut4qJw==
+	t=1796287914;
+	b=fABysbiW7pDgFAL8sGplXiCuz92Wlxy4nxNK5bjrOVaSwbogusCL/mcavxKwU+xEQzq0
+	 1qT5J8t2NPTyWzG+k514MGYEcchpp3fIgtkvdtCz1dkWjW9cEs43YYEjv6nu3aIXeb9HG
+	 p6iTMsmX6juT9p8MtxFst7XPpjCUC7ufqCeyO6d3bbHanJWR2yvm9DW53FSMwwGS0f9ti
+	 iImdemN5XgTw9PO8i9ol7kOGfIPeUvNyQlVxid7RYS2jI4Gx2o8+OxgWcHoCqEGF+EHlE
+	 wDq4QyePyrmOWT0ZmFujGbRVi89BIbekncuJY8MdVjfr7wt4JAktX9nX2zSr99C42ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287914;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=eH9fEIIWFfSNtv3D41dIGLGngG/JNJPelZO5HeTwr10=;
-	b=30C4oWvT1mLnKFq8Bmo3TU0EBqAnmOlgShSOwvztYDAdV/sOnFGC68ST5LaOfaWKRPYX
-	 E0u5i6Tta06xpPfGYLMAgHlaIYJMAG0+hS0wiYvmrn5LUEs4DU6NQFdvXzD9h55LNQ3wN
-	 HAFakG75sp8my/FKjyGyDFXDJNufdZ56vzGmv3j/cl1b7Dfzyg7pdPKPnklkwWL+4Q5X+
-	 kC7k6PV7nV54QOtiAq3JNRnxNG0BrGGsk0uekV5AX2KCMJuvoh+rp8H5FCCYZgkvWkq7F
-	 8NTGIij6U1kftugvh97xlucqvB66qESMrW6QdveokhKMeCLmirekzd/tXh/G5YSnFmg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=+e3+rJZ1utwSZ20a/519xql+jvpbb3LlgRpBaywiook=;
+	b=zIHvuCKBSoYRnRHyCfIpbbtBkF/xwUYTlU+OiLNOo6CzKYVdcXn9tB0Hp/OOdOr7Fy2q
+	 lL7YxuNXAUEtBOEviz1lqKk4rxdrKHQXWj3iKELWENH8Ha6WMpvgLgPfIpXCDrZNhERx0
+	 MRP/6/AbkLQTodLbXlFraxwVwuQv7pQOvmRqixwl2xx+z3LrFa5uYTVY16TinfkA1e2dC
+	 GpgSryawokrFl2ZiuuJscMqMoM+H4nHYPT2GIcRWi3K3jqVhKZqoOYgWv/AbpxlVm2FDa
+	 5nd+gcYTrM7j77ZAFz2Hgy4uKpsk2CLQs8Fee84w9KrdcqUPuG+fSgBHQI0qGJXpl8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amarulasolutions.com;
 	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=QG+xSOpA;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VXvWR978;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421B1606A32F
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 421B1606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4387A606A338
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4387A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=QG+xSOpA
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so98664825e9.0
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 00:51:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VXvWR978
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491971ac844so12199784f8f.2
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 00:51:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796287910; x=1796892710; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eH9fEIIWFfSNtv3D41dIGLGngG/JNJPelZO5HeTwr10=;
-        b=QG+xSOpA96zTFL0T1oCJxkq3sqH29I6qbyykevuLNfI+gxpojtE+cMdMlG6tHTYHaZ
-         LwE6dB1wu5YvicSZ03eN7za4ZBe/nYqj3vpw4ncLK3+M69Crx9p1P741FjflvQaRGtTu
-         IJ6SHNd71gomiOt1hI23atCOOEi4TCleTKPBE=
+        d=amarulasolutions.com; s=google; t=1796287912; x=1796892712; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+e3+rJZ1utwSZ20a/519xql+jvpbb3LlgRpBaywiook=;
+        b=VXvWR97800mVvzrV9s6iHt10QbtmQO7/Rvt9eXrKUiVp0AglPx4nXRwnM4cM4GHz+x
+         ktykLIWzJRf7oq5+LX/2PRK/YFFp7nFa4DROBCQDx0EgulyGtJ/Ao2WEJuw4BG8aTDsD
+         TvU1odP2IUBdp9xkl2RZ5qmbSDDfQgV3ydslA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287910; x=1796892710;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eH9fEIIWFfSNtv3D41dIGLGngG/JNJPelZO5HeTwr10=;
-        b=WDLrIuIQ3llTI1XoXaFsb4lZ6LyBf8aGZ89YhY9YF1QwQR5cQIpC5+HY0ssxtlQEev
-         kniJqXqjNJR0obsOo3WJk5mxcj2G87E8oDyB1i28oKHDFizRApwiveG9SMl0hVJPhuK8
-         E+xcoqgGdjK1Dh0DNFbIjC+Rsf2ah0dw8fSwCUOnE1gMI0C6SMMxf0FW8ZWSlBtDZuHb
-         NDbwy0fDq6ANtfOYEWXkwX3z8P15V0b1gpYnxTL6NEAeDP0sbRberLcpLcd14s0iJMXj
-         qQWzrxeBgA55Ef+IEJjoHsTR8K/5W/emoE7UG7PjQZEO+Rbhi/i2D1Jv03lssvRUDOIC
-         uMyQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4jynvJeOnOmbuipnx4zxmbJbj1lvjGssgX0QTq/gLMu/Jxf2i81OkGT+0mxtV05L+oEIlvqDAcKblxQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z858LogaoVskI1EliLNwELBhfp63g0HmWa7hmbHPGp5gB7BKrn3
-	H9xAB0bE4iETlrZw8gXCTRAxb8Gjg2iSSuHvOE7U4OIcDp7ov8IX2DM5zA9/HFBA5QY=
-X-Gm-Gg: AZFdTZcWP9NZtsAwUZ8e2ja5nBq7S1IXLTRhUBidG+YqacPUjbcQ1b9R70b9a6ZPNb4
-	3/0/phzqhxMlTL9cwAZw9GumsetgF90e/lw1QanLVCDN+UwtQyVfZ0Q8LF4UL7njriFQXRoom/f
-	qzwpudT4ySeqfrjc4OSdCIElcZoH7ZZklIjTXsZYIM+GeZUtX0+e/61v9E8r9cxu1nW7fHl9FaS
-	SslYY7q2llqW9JVEQz/aqzWR3giqZiYHJv4Q0Ss58pmLJzEWijp7QlZ6m9Cr+2ZEsHBJQ/7Nu4i
-	wavPiDdfcTfdoLErwgI69wVs5Bp7q/QxzA7dvkmkf4EnQ1k3XessLjqIDyldF/E60oWDB6S7n1s
-	LqKpYVACzkURxc/j/cIYubK12wwa7e0fsxCrxyvEtidPuUuo3Gklsd3xdqdqi61sNeG5sdfQJ3l
-	LDAmIiLWwBPOXywq+PmCrOItkhs6nKFA6BBvbrnwZsXef9K+ukOaS6rpKMV1lOO82PJ+t6bHHm1
-	ussK5QzO+rMNQ6piqNy4+o/6ChD0/QroFKwMjGwcRs0CuOYrE3gGrlDLMBLQXhzv4w5f5MjcZab
-	t/ebk8azBXdBJDAYiE0wVskQBdGUqQA1u3IbGqBNXbv5HeLKxKkmHInHwDjh/xlFtuJC9kuJlVF
-	+/LC/UKvA1g==
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bbca9a47f9mr203333315e9.0.1796287910462;
-        Thu, 03 Dec 2026 00:51:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796287912; x=1796892712;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+e3+rJZ1utwSZ20a/519xql+jvpbb3LlgRpBaywiook=;
+        b=SXT+1VZ51A5k+jKo8f9z9zEiMeFk3BH3VLIYYy4mwcWKqEOowH02ODMRyGIW9aLmCo
+         V5S3p9SiL+5a9ZnqjsBK+4PeT2BSYXytgXTj92Fbyl1nad2iR+AISj8Ek7e2Ez6paNAC
+         qTA8GsJeMNNuQ+l7sQBIw6XD99CFSXecrTy/Lezx8V7xdUWQ4gT0cNX+odBVd13cLPR3
+         8jdMeC1npSXnzdGBaQ5Sd/fhi2atNvJiYJcmI2YlQn0Rw5VHoDpidKv32IeEuIiwrL1z
+         MTUYnRgB7YrV308gfFfjQnuq2Gpmjn+cqK4jnJEjm6qKRuBem1m8QPPJvRT9bx10sUHM
+         zCow==
+X-Forwarded-Encrypted: i=1; AL+hErH2Aic3brQE27GCpqjonsyIvq//jht1TFRrhhMtm8aOBQyzw9stn/DlFnR6JYHCqLGmVr03hzXkR5URXQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2y0nuS94TASPPzzD5FKcCDusFD+ENenZbuYs1DJvtDoZ4fprO
+	+UqnJWyNo7DTki1gMf+p59N9lf2GmK9uyfpcdD6fi69FEgI8V4CJ6pMMpKcyB0z+8hA=
+X-Gm-Gg: AZFdTZef2XKLf7RxZ9/hZdIOsTcaJQJoQvL09+TSSGCFJtOPy5yKhbBrAgv3MPZRcdF
+	7iYAyWGdTsrEThU5iWKXbAhl4NNr9TAHBihH9kMEN3Ft2GOIS8Ptl8QPrmE3HM3uaq/SfG7dVsM
+	VqkMAqqmC76tkrw9ZMjOizH2SALO3pfAjjqdaNDqcxDrFk/41rKPK2K4R6oDrlUCoR6iD08n/1n
+	iNycIgUegE1p7VRGTSWn5w9QRiV9yFY80yah4lgjhzj9Zx8YsHMVfEnVB/ZoizW1Z4R0+/U/dYT
+	H7unyDLDWkL8F2KnyhOZjQ4tjRPcag0XNEhhe4fCGcWF5nmUybt/Zz2SBA14Elsknx0+66lcCwS
+	XAwmPEO8Z92DwMjo0+5S041ZXa8WhyEBe2MTA9BqJGhK3wp6u3mMPyGLQLjv3+3PcFp/riq2aAJ
+	PN0bK9Z/CNnycd7LqX/rnZI0xJqynDpZVGXbp9ZOkEEz8+djFeZj/LAK9XTbAoBMAA0F8hyl4Ik
+	Crm9ZIoVOaCxAteP21hQRThwFtBHUIZLNa9YBNFBHrewXQWcxezu2zB2YKx9tyGZPUCyHzHl9wY
+	79nSs/76UPHATXYIhsmXbnFg79n6x61cNN+82AwkzIt9TggPV0Eed/e2ZWS47QSn2mxvzrGKNPs
+	5o1TCMx7N9A==
+X-Received: by 2002:a05:600c:5487:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bb88813157mr842168775e9.26.1796287911835;
+        Thu, 03 Dec 2026 00:51:51 -0800 (PST)
 Received: from localhost (dynamic-2a00-1028-8382-0206-0000-0000-0000-0a68.ipv6.o2.cz. [2a00:1028:8382:206::a68])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm62650705e9.2.2026.12.03.00.51.49
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm80450783f8f.7.2026.12.03.00.51.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:51:49 -0800 (PST)
+        Thu, 03 Dec 2026 00:51:51 -0800 (PST)
 From: =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Subject: [PATCH v3 0/5] ASoC: pcm179x: Add support for pcm1795 and pcm1796
-Date: Thu, 03 Dec 2026 09:51:27 +0100
-Message-Id: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+Date: Thu, 03 Dec 2026 09:51:28 +0100
+Subject: [PATCH v3 1/5] ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -91,11 +91,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwQ7CIBAFf6XhLGaB0lpP/ofxAAgWtcVAi5qm/
- y5UD8bE40tmZndCQXurA9oWE/I62mBdnwZbFUi1oj9pbI9pIwq0IgAU352/4Bq4oSAroJsSJfT
- mtbGPJbM/vHcY5VmrIbuZaG0YnH8udyLJ3E8yEgzYgOZMqpoxYnaiE368iuCu45C+CmvlOpTrk
- X75pPr4NPkNK0E2nHMj5R9/nucXVw5LCPUAAAA=
-X-Change-ID: 20261002-work-705f20b60284
+Message-Id: <20261203-work-v3-1-e8a96f1c44e8@amarulasolutions.com>
+References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
 To: Peter Rosin <peda@lysator.liu.se>, 
  =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
  Lars-Peter Clausen <lars@metafoo.de>, 
@@ -114,75 +112,33 @@ Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org,
  =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
 X-Mailer: b4 0.16.0
 
-This adds support for the PCM1795 and the PCM1796 to the pcm179x driver.
+From: Michael Trimarchi <michael@amarulasolutions.com>
 
-The PCM1795 is register compatible with the PCM1792A, but it encodes two
-of the register 18 FMT[2:0] values differently, so the format encoding is
-described with a per-codec table instead of the width switches. Only the
-PCM1795 has real 32-bit formats; on the PCM1792A and the PCM1796 a 32-bit
-container keeps the 24-bit code, as it always has. Left-justified, which
-the driver accepted but never programmed, is added on the way.
+The PCM1795 and PCM1796 are cost/power-reduced variants of PCM1792A.
+Both are register compatible with the PCM1792A, so they belong in the
+trivial codec schema.
 
-This series is based on a work done in 2016 by my collegue:
-https://lore.kernel.org/all/20160311232856.GC27257@panicking/
-
+Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Roman Smrž <roman@amarulasolutions.com>
 ---
-Changes in v3:
-- Fixed entries in pcm179x_spi_ids.
-- Use the same FORMATS list for all variants.
-- Removed no longer needed startup callback previously used to apply the constraint.
-- Removed no longer used format field from pcm179x_model struct.
-- Added missing left justified 32-bit format for pcm1795.
-- Link to v2: https://patch.msgid.link/20261016-work-v2-0-9340b9555fbb@amarulasolutions.com
+ Documentation/devicetree/bindings/sound/trivial-codec.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Changes in v2:
-- Added missing entry to spi_ids.
-- Added SND_SOC_POSSIBLE_DAIFMT_LEFT_J as supported format.
-- Updated description of devicetree bindings commit.
-- Link to v1: https://patch.msgid.link/20261002-work-v1-0-f0e53bc7331f@amarulasolutions.com
+diff --git a/Documentation/devicetree/bindings/sound/trivial-codec.yaml b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
+index 9a35dfb17349..a24a21c855e1 100644
+--- a/Documentation/devicetree/bindings/sound/trivial-codec.yaml
++++ b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
+@@ -36,6 +36,8 @@ properties:
+       - sdw3019f836300
+       - ti,pcm1789
+       - ti,pcm1792a
++      - ti,pcm1795
++      - ti,pcm1796
+       - ti,pcm5102a
+       - wlf,wm8510
+       - wlf,wm8523
 
-To: Peter Rosin <peda@lysator.liu.se>
-To: Martin Povišer <povik+lin@cutebit.org>
-To: Lars-Peter Clausen <lars@metafoo.de>
-To: Nuno Sá <nuno.sa@analog.com>
-To: Liam Girdwood <lgirdwood@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>
-To: Kevin Lu <kevin-lu@ti.com>
-To: Baojun Xu <baojun.xu@ti.com>
-To: Sen Wang <sen@ti.com>
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: asahi@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Cc: patches@opensource.cirrus.com
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Michael Trimarchi (1):
-      ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
-
-Roman Smrž (4):
-      ASoC: pcm179x: Refactor regmap value lookup
-      ASoC: pcm179x: Add left-justified formats for pcm1792a
-      ASoC: pcm179x: Add compatible string for pcm1796 and spi_ids entry
-      ASoC: pcm179x: Add support for pcm1975
-
- .../devicetree/bindings/sound/trivial-codec.yaml   |   2 +
- sound/soc/codecs/pcm179x-i2c.c                     |   2 +
- sound/soc/codecs/pcm179x-spi.c                     |   4 +
- sound/soc/codecs/pcm179x.c                         | 103 ++++++++++++++-------
- sound/soc/codecs/pcm179x.h                         |  10 +-
- 5 files changed, 88 insertions(+), 33 deletions(-)
----
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-change-id: 20261002-work-705f20b60284
-
-Best regards,
---  
-Roman Smrž <roman@amarulasolutions.com>
+-- 
+2.56.1
 
