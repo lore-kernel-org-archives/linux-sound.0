@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328664;
-	b=aSr1xgc82XtJ796cZcKAqlcA5xTTZorEZynTPl5jksra8YOt35BavTv1RinfBT3u9kck
-	 +DlBeFbhhBKZ7jEh8K1fuJTIUX4wthYwSsEJY85VoksipC4zqEJyqGyvruEODF3Bk6Xta
-	 WKLolc+AuZN8IaEd7xPnzFgnPmSQHPGTI5iwQwKYB+w26w4QrynHKqP9TloDgfJUWM4eU
-	 k66UcrXUL1MNldFTfuhu6IRKI85HzsEOY6JH/nnSsychYdKHDkgsppKlCkjLSabrjUN32
-	 yPEHGu+WxH3kWFrLCpSog4iwZ/0CBexIqAvktyWGPVa5arihB/kSEaTXyCHFWBUamVg==
+	t=1796328675;
+	b=mK8MoHLpgbVYCPQM/SaJ4LaCXUc6Hdq/+pK9WnqjYVTyBDbGzmDR84nRnhHKsnLpK8Ba
+	 9y5/Ef3p0TiJQN+/h8s5+ruQEiRW3yl3GI/x/CmTJUESRTxeAVT1fmWJA+braBP9HrYEG
+	 /+11cTIT7aLZcoMA/hX9OmE/XK2v0h+iTFeM/KXXWZIdSkc+iqJNOUCHfpEjqdYqoEzcn
+	 Z/xe1WJWkFhPcvBHvi+lUNO+K0mlUEERaaGgvkZXB8soH6ff5DZJ7wZgbID+X+DDwtT3X
+	 +084XIo15Ri0QOXG9TDhyQe/UfNLt7bTQ7Lsp13eZtAA+LCIpIX4mlvK8ySW/vuGzkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328675;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=A4ChMCECNmtUOCXpUcaaSHSmoVaF2JzaQmbLLtN2XXQ=;
-	b=Au5o/zcI1r9H9NmFz2mBj2BxLdTqYdc3+yP+h/Eiekx7VHkGBtJ+KmU1cIO7suHegjSs
-	 z1eB8HtPWZmS0VtmcBNVr1w0kviNbMzGTj2kjM5PQ/6WcyVVaXoryVXKM2Kj5lPodS3lA
-	 tClP5Pln/uGUfihiRGFf7kU/ss9QJFJbKGEKAdmYY4DNE2Si4TGhYtU6u6emosubls8YM
-	 9FF1IAQthcHdIBrx+yg2zpdCOb3257h9NdavNBiEtzvyjVptqIkOHYDtyS0tW21zDeC3e
-	 w7Rw9l194/fOYqEbk3MAbLLiwgw4Spy3yf+X/CesbJ+tr5PohB/xJWQQ5cnttt/ZBhg==
+	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
+	b=00lqrO33p1zB66EZAmGGo6XgAzrVnzjMSDPHRcU18EzQEK+WS0Kg4zipcRLT0WyBa1PX
+	 JsASvs4wJEc5meyZBc7VIMWp8xG/NmVBumpHixKeaU7kI3sVjdS8SQ0sivTLkUsK1JkCc
+	 hzJctvXw0ai4fWaL4dYphhzXRo+2aq+igqmsXIP7RnpeOhhM5cNNIc+6C8cysMNpXKao+
+	 hroyFS3nyPV4Ca6wGxYkLG8CFNFWb3FfI3Y7RK+Rs2iL+S+PN25KJBuCHNU/4IQ9EiOZX
+	 /Nh/Cua20aRFDDLYw7jh5dmuMKXU9ccCt04oNh8dL7lymUwid4sxu8F7i2413fh6m8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjKXysnr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C1F606A322;
-	Thu,  3 Dec 2026 20:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389C606A322;
+	Thu,  3 Dec 2026 20:11:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjKXysnr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3CF1F000CE;
-	Thu,  3 Dec 2026 20:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0D31F00936;
+	Thu,  3 Dec 2026 20:11:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328663;
-	bh=A4ChMCECNmtUOCXpUcaaSHSmoVaF2JzaQmbLLtN2XXQ=;
+	s=k20260515; t=1796328674;
+	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=TjKXysnry4Zf2LaoASz+9eo2ArIvolj3yAlvt8NVEgQTjicTO0EXm4yPkH7YeC8UR
-	 AfeiZnQFp0dRXR9rfuel4/YdYp5qbAFilK0oQWl7YvnCr4OKl1wMDsGsf6GtSWozEm
-	 qQcG2WJsBR85CYpFRP8lCwvyof5rWwnte4WbVNm3/4ZzEH8tMNpw5edwQPbYhrd7Xl
-	 U5gJcJAQ6qad1GfcBxyi26JBZaywJXuUtVihTaj6rlOh1HJsuNKvgiWml+zsxkDEc+
-	 OWF2Hq7iPNSFcRk7KaKKsnfgn09mV02bltgoptQ/GBeZsIQTrDcIlLFzJQD309GpGL
-	 PybwjalM/BEOA==
+	b=NNXtaBSTbKHc4P4fadA7OsCFFiPhyBtj8Buu2Qgz7PKy7ZjGreztQpU3LEHzpjX0+
+	 PXO6NdydYlFAqED2zc6d9w2RBBHcSXZfLiLsxEeFJdER2s04z/bfUR6OWLi7CQBe4s
+	 lsWZ4DqBFgrNdFYD2HGtfGGqukNfZNuaiD3rS9h1qbKUVX/xxOVVQBpwoqI9XoTykb
+	 QnpR9Wa50uyZA95qVfHfkJp4Y+/ZpO14UkweNffO2/8/YXyCpInmFR+sHhyhr8COKJ
+	 XzVV+MnPwmFTi03USJ2V6KozCFOMK8hTxhHsmfJiUKMt6Tc+z6skePHRkaLNMFHj3q
+	 8B6ka2blqwhmw==
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261124-b4-sound-qcom-x1e80100-allow-ucm-channel-map-v4-0-1197ac8eacd2@oss.qualcomm.com>
-References: <20261124-b4-sound-qcom-x1e80100-allow-ucm-channel-map-v4-0-1197ac8eacd2@oss.qualcomm.com>
-Subject: Re: [PATCH v4 0/4] ASoC: qcom: x1e80100: allow WSA channel map
- override
-Message-Id: <179631493709.72655.6812866275760122354.b4-ty@b4>
-Date: Thu, 03 Dec 2026 16:22:17 +0000
+To: David Rhodes <david.rhodes@cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
+References: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
+Subject: Re: [PATCH] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+Message-Id: <179631039909.72655.1943496483260559529.b4-ty@b4>
+Date: Thu, 03 Dec 2026 15:06:39 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,24 +66,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1764; i=broonie@kernel.org;
- h=from:subject:message-id; bh=zT2qpc17vo/fwqrL/8t/UCB+8Gl0/bWUAOOvfO7iltc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz1zoPXApQCY+KjOyfPHSa9s8GCROqHGcsJm1T+Xar
- thjM2dndJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiW94y/I//8v6b9VPJxtOn
- hQ+Y6PluniHcxPC490SdhfXHt2Fp50oZGQ4LfI29qC2UrcFwPP7D/1/+lubu3YcEMtUvn3raL9E
- 3lwcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=VLlbRc9RqeA9cp+a+bFsAVzmVoqCTe4McHdfntlTWL4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz9yxrX593vn3ullCHlvUgh8t9Gl0EDXPatl88rQia
+ 6hf4OG4jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkkigjw+wQzj0ZUc1Zodff
+ zD2xc8V7plJ7uQns5o67Ra5q/dko/JLhf0X/CqYZbQ0GZtaz/2042utsdfeyaHSZj8RhO+VOv69
+ xbAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 24 Nov 2026 12:57:21 +0200, Abel Vesa wrote:
-> ASoC: qcom: x1e80100: allow WSA channel map override
-> 
-> The x1e80100 machine driver currently derives the WSA RX slot map only
-> from the runtime channel count and programs that map unconditionally in
-> .prepare(). This means userspace cannot override the speaker channel map
-> from UCM.
-> 
-> [...]
+On Wed, 18 Nov 2026 10:31:23 -0600, Ricardo Rivera-Matos wrote:
+> ASoC: dt-bindings: cs35l45: Tidy up BPE changes
 
 Applied to
 
@@ -90,14 +84,8 @@ Applied to
 
 Thanks!
 
-[1/4] ALSA: pcm: Add snd_pcm_add_named_chmap_ctls() for custom control names
-      https://git.kernel.org/broonie/sound/c/0aeaa0e4ac7c
-[2/4] ALSA: pcm: Report writable chmap controls as variable
-      https://git.kernel.org/broonie/sound/c/55ecbd44d065
-[3/4] ASoC: qcom: common: Add SNDRV channel map to Q6 slot helper
-      https://git.kernel.org/broonie/sound/c/e5eb096713fc
-[4/4] ASoC: qcom: x1e80100: Allow userspace WSA RX chmap override
-      https://git.kernel.org/broonie/sound/c/bf868d9dc8a1
+[1/1] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+      https://git.kernel.org/broonie/sound/c/4eff51876525
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
