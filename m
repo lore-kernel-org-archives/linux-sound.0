@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287996;
-	b=JQ8eZuyYil1+oQkiE1FqT6JL1JVvgqM7mLVhUKeLr8XMfLkYrVwrGoRnj1JREPkVtyeD
-	 9v7r2aMJXb1JgH+jm615ZhehUfXgooQlwhhYz9W2QTDT5Oh0RivvtCL0HIHHtK1I0Tf+v
-	 dOiBdrc2t4FG5vOApp5hFXgg1XYjBJscWL69URG72iBtJ8t00icCLA8c4gmoA6Mb4sbsH
-	 OO0kiD7kimIaLHwXXoIXjRGOlkA6AD6VwEcuNkmUYMjt0hVSXpT4qiZnV/endNkZ7iKfb
-	 bsaywuNJYSoCp4177xeeGgdozave5D+8Mm+erEX7OqgNH57hiGWdvBoxuCUd0K6q9HQ==
+	t=1796288402;
+	b=ySbFZP1L/8P3Mz4CGMODS4PY88iwUfXgwMJT7I1XVnfi0pLLYjP4Am/UM8l1juHDhrYw
+	 REVox0CgUEEy3f7cUHX78T5cOqqALF5axSmBgfy9rDZxCQV39qIqOxN/JmxZg4PsJLbTk
+	 YF4xDUWf2/cXCDtHpFLXRzdIJFMX6pBuETkfhkci+LNjow/aMr9DAIWYzFbohlspKby/5
+	 F2EehfBw/UQFWwIQoKrpkEWvB2uV/O6fYIRnHBsBAHUM9eQzHiop3Opb/RntwFq5ctn0G
+	 hf19LeVDuh6Lwy5WvtcjHHA3FhtnCqXXG/h68CAb9e+YmF03xupSh7qnZSZPEVn3bVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
-	b=QAfyisgvP1uvtM2VOJGkusYfsiv1X5PbITI6frV0x9TbmJsFb4CkD2raT9YGCvGkas3Y
-	 RIm/LyuT3i0OJmQru+LqD2OvxbUO7c7XlBYDwm1FnNA2wtLqK/wVpiQB2ofUroaY4mZKi
-	 1T15PSQtruZ6C4lmhQNB2OP6KzXi+RnKbYqhH5yWLcajxwFbaNLhBy7DqRzu219GcYHpW
-	 HiOuWkTVT57iA2ZY8hELZh+lW1TYk7ZqlfUeed+ioqiLfIhjc0sv8E3xoTgPn9VvrPO1Y
-	 KJnmLrAeNmXipF4uMrkZ1N7lTydQgg5vu7WXEU1etrtsxfFyCPDu3jSFUQ/ghCI9gJw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vRd6wXEYw0TZ14RnkCICnMJfB4WzBYG4VRipuZPONdE=;
+	b=1tjS3qdWcf0n0uCCb4XRRRDowYPSS2OQbX+p3y52yQOjHLkxS/NvQHo2blPfWSrOOmSn
+	 kfhDX/bScc69Srgz+t3MlVDmnRnwYUSDt5UGegAEFFEcGZqc0IduM7bwHHp0tdV3A42dq
+	 QHP+eUaXHSsNtcxTJqYiUj1a1IvD8uVLZoCm9jkJNA9q7p8saTUExrNsmrYAcboI3KUbB
+	 PK/MGdGiKT//EMcAbm6bYjHQ7DLnKa6iOkOwLottSOXPnr7LiNJIJfGPNoTEpMfKtcrA6
+	 80imvIaH9BfOm+mi1lHwt5ZQwBNlsFMM2GSTaiHcETnD8BZRT7f1cSdfhKSSjwRqEGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDj8Mmqy;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NgUSHqUw;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC646606A32D
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 08:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC646606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12388606A32C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 09:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12388606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDj8Mmqy
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5202589a12.1
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 00:53:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NgUSHqUw
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso131074945e9.0
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 01:00:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796287995; x=1796892795; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
-        b=oDj8MmqyEvo1BknNoASLjg70zNtlVXRSMrkOmGn1fwjWSE9dB8uU0nWi6SPrwMsDc6
-         PACjDoe27y5Y6YuMLU2TTC855rK1Lvp98aAsB6mMnHUxNNbdlWHxkW2GSQKLpD1wufqc
-         lYbD3nPV3pLzekmPegYWWWH6i98ww2OkKURiZqTPYDNZenHzKnWTGtXM6jRg00z/Hfm8
-         icjlh4Uvu5eImLG5NHd29G/A7/vjbszI5o2cPzw1oRQazQQrpEtRjLh7rr7bSgzxLvN5
-         DdjvNzBNs7+RgyTogoTl1ClwhiQxFUuZC9FTYWfmjlIhs6EST5b2fZvnSXP3bDR34AG9
-         dA/A==
+        d=baylibre.com; s=google; t=1796288400; x=1796893200; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vRd6wXEYw0TZ14RnkCICnMJfB4WzBYG4VRipuZPONdE=;
+        b=NgUSHqUwjP6PJ+J1h5QT5YkAFfP3EO2zJjkCfruoyfVyof3kEdqQAROmyPfiLaEEJs
+         WX7x1R3hpQwKOiq8p6A5c/bB5hireXHMUhldDZV/peCrWx0iipSO4f2yrH+seN6eXGjK
+         hBWpP95CRinrJOdlsbZluJNFW0cM9jxCKtxdK0Ok8chGSGXPh6oq+5CuxlBXJNy8ritE
+         Qi26sArJa23xvSf9v/OBvFvOvofapXR36+BIvDH9TqoZipR69QWOl7bMOPEJh7EHiZ/W
+         4quRaCgmDxccbaQW1frJzkcI02XQoDfk34qXL0SV1hFRqdDXZB7/p0Sd2dPvlQe+W7d8
+         aeNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287995; x=1796892795;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pUN2aa2/tmpE3vHbjPUEXZ98M8ld9GslNTMdbT6R5h4=;
-        b=RVwTH4uBUlbM38k4wdxTTvtgx4uI9GTd8QV08Hgky10GPEB3x/q2OVnbMAFslyFPOz
-         /j+hlMUc1cr8eTz5U5V/oOz3JyDxsCFzKDXnIxda0tIAkYPeN0jLjBWAI/HFCQxAlwyD
-         TE9cD+97F1ajJfsuCU8Z9kIj2NUo46nOYhoS3dHoBfMMyVxAjOrf47TfO8ZWhIAGch5I
-         IhMTUn05CptE2aSRKSj6+UWmiHjAvwEyQ40Y9EGn0M0+inQ/K5esI7ZGOfSw5C2SDQtM
-         M52vzuh89MfkpmZMvitaZeP03Fs9SwaCqVtvpsz/vLstvpnaaPq8lbc6Jw8UeMt+2QD8
-         ezmA==
-X-Forwarded-Encrypted: i=1; AL+hErGP2pVm0rBdwCO0Do9b/abyOxkUTLGYeQivbdn3GlajGHI3GfF/FO9nzhHmKBrkKSdfRYLAxso8MpsAEA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9H60pWgcv8vuRmv2xLR8NACd8iJSb4a+v0gbGMsWrM6XVKe9RB
-	sfUL1iX+zMqHH0bLqHfIWwDeLzv0VyOKUAPruaOZlO5qfIWYfW4rCikJ4tD9jg+ZbRwFyQ==
-X-Gm-Gg: AZFdTZfCBNHb3nSSQcaxkNJu0q+XaT7c7ZBlWsM+kIqDTInBEmZTVcBhm0c8yaGEIVA
-	9C24vPHsLKC2ytDs78t2rkoN3mtzejUjXt90aj15x5I16enRsD2kv8NOR6KzgWg8iRkCnth+XuZ
-	h6eQF6PgNuJC5Hi32krYHDNT7SlSgHK2isgTzupaWO1KZ0s6adg8MK3xOoZ20OOSGmK+YFHkcOC
-	lY/nzcL1+yE/xkUzwDj4rpGVKQabnZY8Z9dZhbT7e6zaEFpOWj2I+Jwn1PZwDbG32HIGIUcYDB1
-	udA+pGOIS0eldZ+VI4LwxLaARdgfDea337ujWFzW/98IA+3RaSBitMnIh0g4ZsaZ/HDVlebC0lQ
-	1x/WYbGc86m9pinVwIpO6/Xe79PCQKdZYtRvnKjNj6kGoWRuwykwSG42B6I5+cKm4nEApTLVC/b
-	kZTZMjaWPxzQFP/e+HpJxCVloIF0Y7nNdLLa9xvl6Rj0o7xSf91SrPJRu8nxpxcFQZ7BgIim/vx
-	j4mFmrpwR2CbhWEEa7HskhZJ01BN0s0nQQGVD7JX3AZoKGMyvOeOVZ0HTdQ7KwkiOhj00euSyNz
-	F3CFis3rGvJ4i8Qm7e5Bj3Tb9HbQBNUUjRJfwA4bWsXYuFVSnp0706jLXnjS115oIoaauGNbknu
-	6GvJh8liGmzSLqzZdh+ZbjdwbgLaANK7i5o6HontHegO34pwqwVXxF9REI8BKACinpTvgZeEc0A
-	Yla51T89UIFXBEkWOADrzuO6I=
-X-Received: by 2002:a17:90b:1802:b0:3ac:a139:1b13 with SMTP id 98e67ed59e1d1-3b41c93ccf9mr41122249a91.29.1796287995100;
-        Thu, 03 Dec 2026 00:53:15 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net (ec2-52-12-158-62.us-west-2.compute.amazonaws.com. [52.12.158.62])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784eab9sm3332959a91.7.2026.12.03.00.53.12
+        d=1e100.net; s=20260707; t=1796288400; x=1796893200;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vRd6wXEYw0TZ14RnkCICnMJfB4WzBYG4VRipuZPONdE=;
+        b=rUtTAqhzGfYrvNrbkeyPJcmCedOiXJmFUopDCcwgfzLwXylvxhxiHJ7n1L0G6fiNGs
+         7VSXf3r7GCMfk8Xsb9ZULwn1C/5UnLcaByc58z/xRxVQ3AJwFjjYbdh7QaMClt9uS6/Z
+         HumNapZT9iLwG3BDiYeLanr85bOiGQ5EtIVmz3TUSgCDzivvUcyhLNJ/0X6PlJmjZgoP
+         fAEEfoEU5DSIP1pjsI+lgfcvhNNyM8K0mX3OJRJ6Y6rZrEcIhlLyb1atTxjfvD0dwftf
+         XTYGBtPJKCvHwatjnQUMVDyiRaVPkcMjFCbbeK71WOcT2EKAH2iYbQUi2fKO0jawJAIU
+         jxyA==
+X-Forwarded-Encrypted: i=1; AL+hErEMCCgXSLfXJHbiUtqeLuQMpjUg81QPxWeFl28WkbwJhvljWBtff8hZXJ7Qb9j5HdjisQ5osTb2BPzTPg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5zWjiuzSSQR/hrg3ZMtad4ts5Iwfz3utfAgPEdjS0WoOhO3FA
+	YmluBQXXpYxzwJGSUmpYL+hSi4KRvsRWWNn1KDWxItRlC4uXBLrk5ljIRoOxZ6Q248QxmjJ++mc
+	dzuuy
+X-Gm-Gg: AZFdTZet6VKOE70R9avNG2zB06u8rnochtLz6Oasm62lWocNiPAxB0rqWoCJ2RAjikD
+	EQGEChu7uUZhCYytmW5+dWnsA5i69MZ/mXp7YgW7Pgf+5ijy3peLhD9wUtnpmh8+iVUP6/EnhJT
+	qPGouTtgFGRRLJ58hU04b6stjNu5JbC4eZ9zDB47JkT73HHeQ5yNtrBgackVF282oZQHZTg1xtg
+	FKXf1czTi2E6KfdWvq56H4xBkQzv5kkHBoJLzkXDJuTuW7rWC7KszXgMINnTdkhYGXczFvoaRk1
+	KQjX/tvE/8oFxaNOSLrYAYFThEaqi/U77AqvSQWzSz71tTgIZeOqjGi+TT5oGKn+lEjCq1hnk40
+	mYefrfDw9lB4DUL96n91LyIykaWpqFrx9SfHaT0nEGfBO10+Gl0ShSwFhONJCvuOPEXS+k8wuk8
+	QCtQi7CrVJeTwZZkjNaUKYXvey4UajIDO6ElFhJpBdimxn6fLxq+khtMuWMdLQz75gHUayzt3AD
+	QAygxy+kcRXPLglyd1aOAG82aTWklurImo31erGtMomYCD2TKKm8bjZEK0Yay2V75VlnfOfIZS4
+	MKQYWXriVOH8WM7+o+Zk5+vVHjMLNMfI+o5dElHlbBcb0n5/Vbzbeios1KG3BKFWFlMxIoMALg7
+	9l6dBPm0fLISEbw==
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr970131025e9.9.1796288400499;
+        Thu, 03 Dec 2026 01:00:00 -0800 (PST)
+Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb906817ccsm759262605e9.5.2026.12.03.00.59.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:53:14 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oder Chiou <oder_chiou@realtek.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: rt5645: stop jack detection on component remove
-Date: Thu,  3 Dec 2026 16:53:09 +0800
-Message-Id: <20261203085309.2392653-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Thu, 03 Dec 2026 00:59:59 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:59:58 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Stephan Lensky <linux@slensky.com>
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, 
+	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	"Rafael J . Wysocki" <rafael@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Kevin Cuperus <cuperus.kevin@hotmail.com>, linux-sound@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH 3/4] ALSA: hda: Add MAX98390 side codec driver
+Message-ID: <axEu8-RkhrRPpBvR@monoceros>
+References: <20261202031233.171555-1-linux@slensky.com>
+ <20261202031233.171555-4-linux@slensky.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,239 +103,56 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ennfmtpzdf3x5rrz"
+Content-Disposition: inline
+In-Reply-To: <20261202031233.171555-4-linux@slensky.com>
 
-rt5645_i2c_probe() requests the codec interrupt and initializes
-btn_check_timer and jack_detect_work, whereas rt5645->component and the
-card-owned snd_soc_jack pointers only live while the ASoC component is
-bound.  If the sound card is unbound while the I2C codec stays bound,
-rt5645_remove() leaves rt5645->component, the jack pointers, the button
-timer, and jack_detect_work active, so a pending or IRQ-triggered
-rt5645_jack_detect_work() can dereference the freed card or jack state.
 
-Several jack-detection paths also bypass or split jd_mutex:
-rt5645_probe() sets rt5645->component before eq_param allocation
-succeeds, rt5645_set_jack_detect() updates the jack pointers without
-taking jd_mutex or checking rt5645->component, rt5645_jack_detect_work()
-reads rt5645->component and the jack pointers outside jd_mutex (and holds
-jd_mutex across snd_soc_jack_report() when jd_mode == 0), and
-rt5645_sys_resume() calls rt5645_jack_detect_work() directly off-queue
-where cancel_delayed_work_sync() cannot wait for it.
+--ennfmtpzdf3x5rrz
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 3/4] ALSA: hda: Add MAX98390 side codec driver
+MIME-Version: 1.0
 
-Guard rt5645->component and the jack pointers under jd_mutex in probe,
-rt5645_set_jack_detect(), and rt5645_jack_detect_work(), while
-snapshotting the jack pointers and calling snd_soc_jack_report() outside
-jd_mutex across all jd_mode paths so jack notifiers cannot deadlock if
-they re-enter the setter.  In rt5645_sys_resume(), queue jack_detect_work
-under jd_mutex and flush_delayed_work() outside jd_mutex to preserve
-synchronous post-resume CBJ detection from commit aa98697c7dbd ("ASoC:
-rt5645: improve the depop sequences of CBJ detection") while allowing
-rt5645_remove() to drain it alongside btn_check_timer.
+Hello,
 
-Fixes: f3fa1bbd836a ("ASoC: rt5645: Add headset detect function")
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on broonie/sound.git
-for-linus and for-next, and does not conflict with my separate I2C
-probe-error patch ("ASoC: rt5645: stop timer and delayed works on probe
-error").
+On Tue, Dec 01, 2026 at 10:12:32PM -0500, Stephan Lensky wrote:
+> diff --git a/sound/hda/codecs/side-codecs/max98390_hda_i2c.c b/sound/hda/codecs/side-codecs/max98390_hda_i2c.c
+> new file mode 100644
+> index 000000000000..c628d0c4ab9c
+> --- /dev/null
+> +++ b/sound/hda/codecs/side-codecs/max98390_hda_i2c.c
+> @@ -0,0 +1,80 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +//
+> +// MAX98390 HDA I2C driver
+> +//
+> +
+> +#include <linux/i2c.h>
+> +#include <linux/kstrtox.h>
+> +#include <linux/mod_devicetable.h>
 
-I don't have physical rt5645/rt5650 hardware, so I tested this in QEMU
-(x86_64, KASAN + PROVE_LOCKING) with the in-tree snd-soc-rt5645.ko on a
-virtual I2C bus, virtual IRQ, and virtual ASoC card covering:
-- card unbind while I2C stays bound in both jd-mode = 0 and jd-mode = 1,
-  mid-work I2C stall under RT5650 button polling, and concurrent
-  rt5645_sys_resume() vs rt5645_remove() (all hit KASAN slab-UAF on the
-  unmodified driver and pass cleanly with this patch);
-- synchronous post-resume CBJ completion, setter vs remove races, jack
-  notifier synchronous re-entry into rt5645_set_jack_detect() (0 lockdep
-  warnings), Card 2 rebind on the same I2C codec, and both teardown orders.
-The lock-free snd_soc_jack_report() after snapshotting under jd_mutex relies
-on the standard ASoC contract that card-owned snd_soc_jack objects remain
-valid until component remove runs.  Also build-tested on x86_64 and arm64
-with W=1 (0 warnings).
+Please don't include <linux/mod_devicetable.h> as I'm working on
+removing that header. <linux/i2c.h> already provides i2c_device_id and
+acpi_device_id so you can just drop it.
 
-AI assistance: Claude and Gemini helped analyze the component/resume races,
-build the QEMU test module, and draft the patch and changelog.  I reviewed
-the locking, test logs, and final diff myself.
+Best regards
+Uwe
 
- sound/soc/codecs/rt5645.c | 100 ++++++++++++++++++++++++++------------
- 1 file changed, 69 insertions(+), 31 deletions(-)
+--ennfmtpzdf3x5rrz
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
-index e14b66d3118da..92a54e66f14c3 100644
---- a/sound/soc/codecs/rt5645.c
-+++ b/sound/soc/codecs/rt5645.c
-@@ -3278,19 +3278,28 @@ int rt5645_set_jack_detect(struct snd_soc_component *component,
- {
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
--	rt5645->hp_jack = hp_jack;
--	rt5645->mic_jack = mic_jack;
--	rt5645->btn_jack = btn_jack;
--	if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
--		rt5645->en_button_func = true;
--		regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
--				RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
--		regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
--				RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
--		regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
--				RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (!rt5645->component)
-+			return -ENODEV;
-+
-+		rt5645->hp_jack = hp_jack;
-+		rt5645->mic_jack = mic_jack;
-+		rt5645->btn_jack = btn_jack;
-+		if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
-+			rt5645->en_button_func = true;
-+			regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
-+					   RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
-+			regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
-+					   RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
-+			regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
-+					   RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
-+		} else {
-+			rt5645->en_button_func = false;
-+		}
-+
-+		if (hp_jack || mic_jack || btn_jack)
-+			rt5645_irq(0, rt5645);
- 	}
--	rt5645_irq(0, rt5645);
- 
- 	return 0;
- }
-@@ -3320,12 +3329,13 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- {
- 	struct rt5645_priv *rt5645 =
- 		container_of(work, struct rt5645_priv, jack_detect_work.work);
-+	struct snd_soc_jack *hp_jack, *mic_jack, *btn_jack = NULL;
- 	int val, btn_type, gpio_state = 0, report = 0;
- 
--	if (!rt5645->component)
--		return;
--
- 	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (!rt5645->component)
-+			return;
-+
- 		switch (rt5645->pdata.jd_mode) {
- 		case 0: /* Not using rt5645 JD */
- 			if (rt5645->gpiod_hp_det) {
-@@ -3336,11 +3346,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- 					gpio_state);
- 				report = rt5645_jack_detect(rt5645->component, gpio_state);
- 			}
--			snd_soc_jack_report(rt5645->hp_jack,
--					    report, SND_JACK_HEADPHONE);
--			snd_soc_jack_report(rt5645->mic_jack,
--					    report, SND_JACK_MICROPHONE);
--			return;
-+			goto report_jack;
- 		case 4:
- 			val = snd_soc_component_read(rt5645->component, RT5645_A_JD_CTRL1) & 0x0020;
- 			break;
-@@ -3407,14 +3413,20 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- 						      RT5645_INT_IRQ_ST, 0x1, 0x0);
- 			rt5645_jack_detect(rt5645->component, 0);
- 		}
-+
-+		if (rt5645->en_button_func)
-+			btn_jack = rt5645->btn_jack;
-+report_jack:
-+		hp_jack = rt5645->hp_jack;
-+		mic_jack = rt5645->mic_jack;
- 	}
- 
--	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
--	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
--	if (rt5645->en_button_func)
--		snd_soc_jack_report(rt5645->btn_jack,
--			report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
--				SND_JACK_BTN_2 | SND_JACK_BTN_3);
-+	snd_soc_jack_report(hp_jack, report, SND_JACK_HEADPHONE);
-+	snd_soc_jack_report(mic_jack, report, SND_JACK_MICROPHONE);
-+	if (btn_jack)
-+		snd_soc_jack_report(btn_jack,
-+				    report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-+				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
- }
- 
- static void rt5645_rcclock_work(struct work_struct *work)
-@@ -3450,8 +3462,6 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
--	rt5645->component = component;
--
- 	switch (rt5645->codec_type) {
- 	case CODEC_TYPE_RT5645:
- 		snd_soc_dapm_new_controls(dapm,
-@@ -3493,6 +3503,9 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	if (!rt5645->eq_param)
- 		return -ENOMEM;
- 
-+	scoped_guard(mutex, &rt5645->jd_mutex)
-+		rt5645->component = component;
-+
- 	/* no machine driver to call rt5645_set_jack_detect(), so detect here */
- 	if (!rt5645->pdata.jd_mode && rt5645->gpiod_hp_det)
- 		rt5645_irq(0, rt5645);
-@@ -3504,6 +3517,23 @@ static void rt5645_remove(struct snd_soc_component *component)
- {
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		rt5645->component = NULL;
-+		rt5645->hp_jack = NULL;
-+		rt5645->mic_jack = NULL;
-+		rt5645->btn_jack = NULL;
-+		rt5645->en_button_func = false;
-+		rt5645->jack_type = 0;
-+	}
-+
-+	/*
-+	 * Clearing rt5645->component under jd_mutex prevents jack_detect_work
-+	 * from rearming btn_check_timer. Use timer_delete_sync() rather than
-+	 * timer_shutdown_sync() so a subsequent component rebind can reuse it.
-+	 */
-+	timer_delete_sync(&rt5645->btn_check_timer);
-+	cancel_delayed_work_sync(&rt5645->jack_detect_work);
-+
- 	rt5645_reset(component);
- 
- 	kfree(rt5645->eq_param);
-@@ -4342,6 +4372,7 @@ static int rt5645_sys_suspend(struct device *dev)
- static int rt5645_sys_resume(struct device *dev)
- {
- 	struct rt5645_priv *rt5645 = dev_get_drvdata(dev);
-+	bool detect = false;
- 	int ret;
- 
- 	regcache_cache_only(rt5645->regmap, false);
-@@ -4352,10 +4383,17 @@ static int rt5645_sys_resume(struct device *dev)
- 		return ret;
- 	}
- 
--	if (rt5645->hp_jack) {
--		rt5645->jack_type = 0;
--		rt5645_jack_detect_work(&rt5645->jack_detect_work.work);
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (rt5645->component && rt5645->hp_jack) {
-+			rt5645->jack_type = 0;
-+			mod_delayed_work(system_power_efficient_wq,
-+					 &rt5645->jack_detect_work, 0);
-+			detect = true;
-+		}
- 	}
-+	if (detect)
-+		flush_delayed_work(&rt5645->jack_detect_work);
-+
- 	return 0;
- }
- 
--- 
-2.34.1
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRL4kACgkQj4D7WH0S
+/k58+wf/UBSkD+X1UODc6+na7h/75DhFChYtxqm6gUvJ1B/d0LGM3e2VKOCMmDZ4
++syclQ8co1XdyEexWcp0NIcdt1RXCOpevhD2pF2nOoH1NAmP/ArrKbrrKlcM6j0N
+UFFo4bsUeb0BoC50s0oXFjqx0yDRIsdYlpwHQI7R9f6ULCnmihvC5MarJQ+Ofh2w
+JoTqjpK/Q9vSURlzgquroXB2eGmPW8VMGrlWB8Q406O0mpCwEuB0ucH+b6eCoTpk
+1Uuk7VqK5wRr61J7dzLjyB4rvVJ8iZP+iPD2yTixzOqlNnca3oiXOsyvTKlem6YZ
+5Cet2S7YxtfReplOJqH5h6gszcSMJQ==
+=5Egj
+-----END PGP SIGNATURE-----
+
+--ennfmtpzdf3x5rrz--
