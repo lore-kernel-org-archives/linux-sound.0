@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292539;
-	b=rKLNUvaXM/YbijvDEcD+lLLLZL4+DTGfFouWgdE0ROxE7xKSZWG+eGyOqgDDCDI4qQWu
-	 S+nCVpXYex3G2aIpGSw+lmQxzxlJ1YLKMrqWI/e/CHL0P+pB0bAfMviHVYhKFP+phrFk9
-	 v1aDk/wtclCkrvRlhdi8NbSwi7WQrucUToqxfVu/i1dLJWFQGPa4U+/XUF01NBrzsjQ07
-	 dFvQcnhbSVKa2qE/P0vRLtKKci5EEi+VDa0YiqFidc34v7W/yQWwHKhK78voWuQ5QBaUu
-	 JY02R+j4JIep2uzRzKoGprjmUVbqkJ89HHxuE+YCigNhDMNytHRZMhFgmo3taXkbo5w==
+	t=1796294374;
+	b=FEsstWo07Tc/MDd7Bnx08hQJnvg4AFA+QUFASUD5vOe1yjrfW+Bnzvc1R8fgXrkIS6vz
+	 nbEnPzE9IUmM9NEUG/3pp+m6+vH7wLU2UQMIkPO8GnznC0LFtEj4esoLcbJOZqvn3Q4QJ
+	 UNzy7GBN7L5naTN2KuwnOxhf+DckHa3MKfnrnEdjSowNwNrPykR9KcjWAUn3Kv3EKfIC9
+	 /z7so8haLb0pYoh2ncRzeM2d/AuKdSRJsmSfgGx7zXGXuZIoMFuR9G8PXgzHDkY7/VOpF
+	 R050ObZXgNHq2J2AuigkzqxJFZPBDvUv4TV7w4CcXvfXCq6RWeTwjzRlfEl+z4HE/uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292539;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=BxAoa82sxWd8UOOPLIkqjzjjLLugMiqGOr3WO6jfDiU=;
-	b=KCKbTLe2xyKmkDwMJ0fDHanuRCRUS4ddr+2ZyDBjB4/TqxnIGpKI7SGG//bJoWWDs+O5
-	 qAgjIrvT5/0HEerrZjTKkeFlvL5IpD8kRx0xBZNiVLdt/P0Vxqvc93oRezJS+RzIWOEih
-	 jYGmGBZ/GgO6Gki1EXWl577Uy1/eX1ZWCTYY6hsBw+ZpfOJ0cc0mLUKw5cjKJ7cVYfon1
-	 yYkBdnFxJTk6GEkH0+wKkEdb9iPhma7rvPunuJN85WkS3cpbsZWX0WsstlLaMyjiq1wPg
-	 1NXXazE4dUBWZSKSyLGYGQnSPUQJFWPQXstFRyYCexnXq6soaimew2unK+p1F1q5BFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+	b=YIkPVsCm6eZIGefx4pYuBElX9/hCrsQ579GlkRWuCNSaMNcyXsqNV0hvo+sJnnZ3+mK5
+	 yK1TkpcBzjZz1Ue8gW1tmGu98uU2pMiiESCv/71oTH0FBpvALTc10ytLcbRH1bUik8s8W
+	 9JZuvR90UPLkF2LiBWWMjhBd7ADdxdF2noi8nv+22jJ4YhPnXgSuSdVst84e0MD90jqVh
+	 Go0hS+Z1otGBK+mtfv2InJ4uOWuF4xjGbxctrIZIli1yGhLHeteuDN7Fv73NhGEMrb/jR
+	 UvGJi7EPH7Hvt6IsTyX0Nau4ZfQ0n+NkYX1v2xTXVbw9Z+6nIWs6MVMWleO8rDH47xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ESk71UwL;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F983606A32C;
-	Thu,  3 Dec 2026 10:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F983606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F77606A682
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 10:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F77606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ESk71UwL
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so109996415e9.3
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 02:39:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796292539; x=1827828539;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BxAoa82sxWd8UOOPLIkqjzjjLLugMiqGOr3WO6jfDiU=;
-  b=ESk71UwLzd9R0ZdW7sqX3vE7/WyAA61s6G+TJjLdT3Ap3tkjAm76Upeg
-   4cfTOgugslShb5h7yp3cmNDRFacK/0lIelDJsldx2EFQls2g2/3GrQy3u
-   otONTktLjrCoL/26TRtIhyD7XP7VeTMHMUYCp/Xo3RTITbXhdL7ZV3CMO
-   ula/jm8fVNKOJrmroozqVULUg2onC0J2s9/Wns96PnkQlNgd42CgTllu4
-   79leV6b2sYDLJC63MppQuSukga1cmIzBTI39xOHKmTXncQlvpxy1KVGtp
-   9eX5y7L+MU/JFKRZYQyA8tPMOoZx5YD+uHDr//9Ynb+/6EZkJ3z7xJgCb
-   w==;
-X-CSE-ConnectionGUID: reWA6c6lRzKp/ygLxSj63g==
-X-CSE-MsgGUID: 6TWNpIjQTtqUUl52auVppQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5167430"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5167430"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:08:49 -0800
-X-CSE-ConnectionGUID: sP9WarCYSWqaL89VaNYAsw==
-X-CSE-MsgGUID: FVL+0CnfQ6mAxQ0dGFe+aQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5254199"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:08:46 -0800
-Date: Thu, 3 Dec 2026 12:08:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: raffaele.tranfaglia@gmail.com
-Cc: Mark Brown <broonie@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
-Subject: Re: [PATCH v3 2/3] regmap: mask values to val_bits on write
-Message-ID: <axE_q4lxaX2PxV8U@ashevche-desk.local>
-References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
- <20261129-regmap-kunit-val-bits-v3-2-499917221d04@gmail.com>
+        d=linaro.org; s=google; t=1796294372; x=1796899172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=UPdCmt8qWTlXQxga3nL946HenpdpJCnMFhxOfDrG57FygItaEMHh+YWoJRp2n5c+NC
+         pEl3ZpPBpCoec3wBBkF3cVxrmD4YYX9WMeOm8TwAxRszJnN+S4cFgSLVKPh2dsjNasVm
+         zjL624ea6/LuoUB/Po12kZgmoFXpzZN4vDUP9KQa4gteC41hV6HY4si4bha7GsMT5M8s
+         5lu5F2/hW2jfAo8D9f5aRJMNYMDt+XNxcviVwDlJNpTg7+V3rW1QRlXJIGrapjVZn6Gp
+         EfhEGJ2BW9we1jTFvlN3CiQMIEJnuzLbVTGbEtpzJNxzys3ZFiQlycCg/z9grX0FHtyS
+         u9zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294372; x=1796899172;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=fIwfLSgSmCdCYigbqqueUj6LnCWWFeIf99ZYSGPOwoFFq+VersyaJ+g0nBuBzjb/oT
+         CWFfCisopHmjH0UII/3vAZfSTJJcEYAz0mQEZwMcpQksi+EOqDjVXxvKHN2rIYjE87Kc
+         kbrnyhmzHpyabZzzmGnGRBkbmKRXaD9/plKE7zqWe9MY50bSSZWTj9UAnGVCDKEI7wO+
+         DwQA90PZP7rEQMgAa6qiS3lfiuyMON+UVZEWHSI4zIunEmNPtKp4NJtSXoqnu9ebctNj
+         1WFIYJCiF4vVo6eDLnl8qeasxMN9Brr1G7aPS3xBxrgegvpuCQBSYaEaL/kPlgZ4E4WX
+         QJcQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQDauL+8funtSLLXGYhIE/ARikWmmkJC2nQxK2FgL4WFkFlzXpU+oz0k64yDsKTsucSPaBmYLXy0qFpA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dvrrl0cYUDzhEv/n1h+lsOwcBUF4o9t2SIh4zQFRZrNzqk8Bm
+	Y0QCUe8uj2ig8URp02jS0Fi/6cKcThhC4CQm6isF8mGK+lYfENRdXcEL9aWF1q0TCLE=
+X-Gm-Gg: AZFdTZfnaxFjMRVSVhzfN8rsfyD81XIxwZmX5w70uOYGW1Kcakb8N7L3vzIbUltMSFy
+	A+9JazacpLwRJ1ut4NCKnepUKYBSPP8A/DybTjeq2NV3TsFtu/+Sn46giEXULlTL3Qoq+yz/Hhj
+	P5kgOw0+Y3+qGtDej6i6QhCJ5iSdwX/kcYe39W2zQLX/RpAixDNKowx4VwjVlsBDPrj0uqe/tLZ
+	8/7UPpGkkL5kx6x2xm/AepTFe42FRleMK5g+xXfaFh2p68JRC+Mbv9mg9VJGQhh2ZoNdze1EdB+
+	IXqUedsWKK9w0n2suKykN2ZUqXArrrD/s4+oHX/gs2cDJSql1+KI6BAr2DWmlwIENmCopn6Dzv8
+	1fdRASNyLNaR4XBamK40amIH5tv/sJSYMZPPFGzlUDR8IwU0JOOu4L4pX+OzTNr9VAV1ZDLIFbV
+	OGsXSUDN8NvPWB9tLS10R2g7XAYz3E5VI0EkfHUAP8WlltxCnJ8P+PmHWboOxAT19AKvMvbR1tz
+	45ZmYekhnF77Irx8GZrVf9esmmd47GdRGWCcN5SNMa4fqRw2hooLiyerT7/5Ny/+JeC1NDSWdYZ
+	PfKcXTbEPAdfkS7hF3WyrUlTIgaZuLhCQiWDOF96+zaHW+k5MTnqTPHYUW+y4U4CYcpXSu1ER6D
+	Gf6XcSE5x
+X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr892634395e9.7.1796294371548;
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm52104925e9.11.2026.12.03.02.39.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Message-ID: <87f9f71a-97f5-4d3d-8e90-c1ac8f579a74@linaro.org>
+Date: Thu, 3 Dec 2026 11:39:29 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -86,73 +93,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129-regmap-kunit-val-bits-v3-2-499917221d04@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 12/20] drm/panel: td043mtea1: Attach DT backlight
+To: "H. Nikolaus Schaller" <hns@goldelico.com>,
+ Linus Walleij <linus.walleij@linaro.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Helge Deller <deller@gmx.de>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Peter Ujfalusi <peter.ujfalusi@gmail.com>,
+ Jarkko Nikula <jarkko.nikula@bitmer.com>
+Cc: Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+ linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, linux-sound@vger.kernel.org,
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pwm@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ letux-kernel@openphoenux.org, kernel@pyra-handheld.com
+References: <cover.1795505160.git.hns@goldelico.com>
+ <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 12:18:06PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
+On 11/24/26 08:25, H. Nikolaus Schaller wrote:
+> Connect the TPO TD043MTEA1 DRM panel to its backlight described in
+> Device Tree by calling drm_panel_of_backlight() during probe. Without
+> this association, the panel does not control the DT backlight.
 > 
-> regmap_write() takes an unsigned int, also for regmaps with val_bits
-> smaller than 32. What happens to the bits above val_bits depends on the
-> bus and on the cache type:
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+> ---
 > 
-> - buses with a raw write() go through the value formatters, which drop
->   the bits that do not fit in the formatted value;
-> - buses and users with only reg_write() get the value unmodified. Some
->   of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
-> - the cache may store a value that differs from the one written to the
->   device.
+> Notes:
+>      Changes against V1:
+>      - Explain the DT backlight lookup performed by drm_panel_of_backlight().
+>        Commit-message review assisted by ChatGPT; code unchanged.
 > 
-> For example the adux1020 driver writes ~u16, which is promoted to int,
-> to a 16-bit register. This works on I2C adapters and fails with -EINVAL
-> on SMBus-only ones.
+>   drivers/gpu/drm/panel/panel-tpo-td043mtea1.c | 4 ++++
+>   1 file changed, 4 insertions(+)
 > 
-> Mask the value to val_bits in _regmap_write(), before updating the
-> cache, so that all buses and cache types behave the same. Do the same
-> for the values cached by _regmap_multi_reg_write(), which does not use
-> _regmap_write() on devices supporting multi register writes.
-> 
-> val_bits is documented as mandatory, but some users providing their own
-> reg_read() and reg_write() leave it at 0, for example because their
-> registers have different sizes. Do not mask values for these.
+> diff --git a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> index b18af526b54c5..cb2fa393591c8 100644
+> --- a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> +++ b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> @@ -450,6 +450,10 @@ static int td043mtea1_probe(struct spi_device *spi)
+>   		return ret;
+>   	}
+>   
+> +	ret = drm_panel_of_backlight(&lcd->panel);
+> +	if (ret)
+> +		return ret;
+> +
+>   	ret = sysfs_create_group(&spi->dev.kobj, &td043mtea1_attr_group);
+>   	if (ret < 0) {
+>   		dev_err(&spi->dev, "failed to create sysfs files\n");
 
-...
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-> +	/* Make sure that the cache and the device see the same value */
-> +	val &= map->format.val_mask;
-
-...
-
-> + * If the regmap_config sets val_bits, any bits of @val above it are ignored.
-
-s/are/will be/ ?
-
-...
-
->  		for (i = 0; i < num_regs; i++) {
-> -			unsigned int val = regs[i].def;
-> +			unsigned int val = regs[i].def & map->format.val_mask;
->  			unsigned int reg = regs[i].reg;
-
-I believe I asked for a blank line here and split of the AND operator to make
-it look like the above.
-
-			unsigned int val = regs[i].def;
-			unsigned int reg = regs[i].reg;
-
-			val &= map->format.val_mask;
-
-			ret = regcache_write(map, reg, val);
-
-
-Blank line is style requirement to split definitions from the code.
-
->  			ret = regcache_write(map, reg, val);
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Neil
