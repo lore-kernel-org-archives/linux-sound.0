@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796302059;
-	b=gPNtGp19pv9nzxQ0t1WLASfcrPKsFYdzCH3rG6Jod4RXKmIwzUVs/doYIUPwUVqtMebS
-	 KoimapNCsBgFuFR00UzlkJtYbht2YjpMxm5cz06hMT8PEnJxcBXNWJmU1wOqSboawrzh+
-	 vgvzV/IClOOnkSnBqxRyGG/Mx72iE9ndBg0sgcjAT7L44H2DHcBmRSvlM38LIMA4/A7Ir
-	 qiREDvPtXiu4VfNSpROuyl08Ni8Jc2XzZRyYttU6MP5lA3qaWUM2dL9rDAaeOl5bNPf+2
-	 gF9AjYEYQ718i3dCcKrSBs6eFijw0UIFPr109vruuka1mZ9L8ZTYR2g9Kp2C3CUuVeQ==
+	b=blol/OvFKFEMsPqHNVK8N+l2Bf8HpptB/MuYNelv+BIS3dM0Q8x1UVrSoHrl8b99UfS6
+	 zo9bSR4nJMkiDzwJnbVP/VHNpOecwWM5i3D0/3L1ikKbGzQYZIVLmyjgotdK4rsYd6vAE
+	 gJZuAgK87ApZYeL/R/U7rNVqep8TZ0BtpTuSYcLa0Ow7X9b0gQ8m0mPiqyGZiN2ixW4W0
+	 sCMBETwN4JUT7z2wGTujmZq5j7cO5wbE8CaVNvqjJvt8JxuJePKdgfdt4AkAinqvnm43T
+	 CBG8REubKsFqN0JqDxkeLragki3AnP6B8vUeAOkLOqN9KL6/zcvQSAVAfff6KASGS8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796302059;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
-	b=mDlbU+Jl7vptnffe3RcfGAPjbouYryZXXdYln7jLdoYQC0mBQZh7b4O0rVHcz+J2cc80
-	 pEvz1zUG4kswUtPSEJ04NdQ92d/szOZxl9R5RMjl2ob4Y3HILiLqzKL8swLvitd6XLhdV
-	 W9DvhF6SHYkllW4rbENIAgHG1k/D77YxImQSahjUU1hNZSgoF+zp2wW3cZyruvPzdN2Pq
-	 XmE80LDLnkwvN8w8G/xBjjDbTIp80fomMrxZyMfqmWhWaKuE4C1IByv/Gm9EDz+l0hh6h
-	 /3/6XM2rs7GCX0hCuXXe5yBAEUStMbwDuFtfgcVxi6aK8lZ0+g6BviACS3mpx3Lp1Xw==
+	bh=d/2hEPk/xp8A3vECKGMfs9AVF7xsrOSK+yVEQ1SOKhM=;
+	b=SgD/fFE/ecHXbE70lQv7KOpUYGrmNlFX3guKn7RanNx2nWlp6qxYRZOzBo+n5uPueql6
+	 NKlqU6JIAGEwbyCvlGey+T3FbDfNYBBoxJHJBER41Vk3+YZs+g7bF606pDCa6Pf35A8Yt
+	 TLGc9HiBV2b0CfEP95DKmukpP9q+kscXqsRKF4zlMjr8ecIqHO0sJ+pr9jgZgL0orE9/J
+	 lFc0/z6g6Sk+McW9MeDKLseb4iFE6GOe6jeLzXtfenakeaI/h0ZJPzB8vebiDtxEe9R0/
+	 26eml0q/RLi8gSSn0sq69/0kjwUPY0TKSjjiP3Qf3FtX3jtx7OtWp+lD6XMeZdzk7yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbHilXLO;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X/mzklZO";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE2D606A33D
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 12:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE2D606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F74606A68C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 12:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F74606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbHilXLO
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491971ac844so12424880f8f.2
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 04:47:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/mzklZO
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so10822385e9.1
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 04:47:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302057; x=1796906857; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796302058; x=1796906858; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
-        b=QbHilXLONQLjiuIJtGMvUGoYM8JIfj8qRYd+RenAxJpgbHyq167aP8oGbFy6msZ/6d
-         NJOZK7rbuxYzptoDCYhDkD7eLYFH9yUFaUwMVzJxzBouRA3fADEM2hu5XpmXa6nDnRL4
-         4DtWmEWegKA7Ktsp8G/zv3kwdaKSWpwC/4YZJgfrckwEwxceQgq/ZLxBo5555aEJIjYC
-         lxD3xiC9Vs8r21J6dxyFen7s6A9Z4nYQqE8ovpkNPIIFuW8hlm2SHzEuGlVsnLHFTQMo
-         BxT4H9n+J4n80J4yCOmC63x294VGhnURipyZmVOiqcSOMP/+qb88aYxF9+22hFCRRZ/E
-         Pbvw==
+        bh=d/2hEPk/xp8A3vECKGMfs9AVF7xsrOSK+yVEQ1SOKhM=;
+        b=X/mzklZOhlgdup1/jA5WbzoLhxN65BiSNnIGNwiPL6tktmokKGlUgKRBvCIv2vPdZg
+         LNl+H1raD0YOafFQhWRiBvsDp+yYf6+jwLlX1zcaUPs5POUbyc3kd146v+wVJt61QGom
+         TfKAo8ntMbP7Bz5FlUhwgmgBmIspyyM1zskoLK5BIx2fTio6QYLgiZbO3K08HDi5NBFp
+         bh3Ko/L5c9h37o0mFYG+EzHVcpUVHo0oifSfkd67KJxLBB+KM0nsgCAvNtIgrUIwKPq9
+         EDZENkpsYvEH5WJRQARt8oG4zVpYgNh8RydismoZAHLQzKxGWxt3SJt4qAoi1pzERnEU
+         M85Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302057; x=1796906857;
+        d=1e100.net; s=20260707; t=1796302058; x=1796906858;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
-        b=RF6CqgX8idqC9Yi9idhUMoZphLMOT+ckEqVEleW45XUsJY5XzcviXiMGo4Ju+c5a4f
-         1iNktRR+vpFjODg1kUid21LGLm2q/xC1UjzPP3ZtYYYhoL/DN294xYZtIjkP0aJ9Z5k2
-         1Hdpg1Xyh0f0yOozeB7dBQxKgvfVaK7KKAB6iJQKrSjP5ip6HuPmm5MQVLGfSDq5JfXQ
-         6SqNvT1Endi14IYfUjIk3obbJ0VOMlbNiR6PyQ2PE5b9Q/53yf+Ykw9bcuS1GOF1zNRY
-         Uleb5f5sjNZ1SbwkNdH6tNI9ZC5U3/7JpxtGsDjYu1m4PqYsRjCUHJKOnBMY2dEB4dMK
-         TN6w==
-X-Forwarded-Encrypted: i=1; AL+hErEcE2HeWMnW0CXGpPi6F31nxruLg9m9AtrZJQDUi3fYQHOor2qHyh2bt2VtmZv1styk5/3rbtT1ZFsJcg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WUXkanSNJUTfNGaMkY0JjobQfH/OH/H9p2eyWhkARm/qD3i30
-	/bXBPxkNQpRSd/p/9xsotm2XXtWOEcpnamvOOz7lQU9BblPAz6wRMvrI
-X-Gm-Gg: AZFdTZd43aw1S/2vhCuUjDwVEyokyqpfvnJbpyMWvSTeakG7lxKAKG3rKZgEm3ymuBN
-	bUS38su90XW83X3YVTIc1d4adfOG7IwbCw8FW9gczonxMYc6v76WGVc87bXljUjls2Fhz78lJ/6
-	Tt5wPVDYVQ2xbn3rzexSZHY3bZ6sAZEiWs+IAA+NxcdWNhUgqbvLn6SPAkx9kIPGB2v2/rG2RSi
-	Fa6VGrFxH+l7OHMnjBTozO5+Lk/TubylYqgyr5KKUq7mKCc1rGiE5ku/xXkK0hL7aHVOG1uC2cc
-	MTIAy1+GAra2010BR4c0GuPwb2VE2SmKV4fnC+EbYg9bYhRNe6rTiYT3Ajq2hQYJx/o8EBCfyiR
-	eVrqVuHVQUWckgK6bKntzOWfvr74UbYTpBRPcn+t0kQug4CGacVu1R7cJzIMoawgilE/rzCOOyt
-	aZ3uzFNPkyl7hRCjJ9pKW1TPbp+v9roHAP19/JcmgdvnXIztTFo/bbFyj7mWa/clOM8BPD0X23U
-	4ozDrvcOGiXiI8qzQsmuhA5BLij3qPEGhimElslXH4Fsu/ooHA0KMBkaM6+4KJAAcsqlbOWgR0A
-	y1AbXpjyRoTK3sYr3RrX5y3Hp7qKxyeox2ek
-X-Received: by 2002:a5d:6f0b:0:b0:4cf:fa10:2d31 with SMTP id ffacd0b85a97d-4cffa103183mr2668720f8f.25.1796302056597;
-        Thu, 03 Dec 2026 04:47:36 -0800 (PST)
+        bh=d/2hEPk/xp8A3vECKGMfs9AVF7xsrOSK+yVEQ1SOKhM=;
+        b=RDnWLx7x2LdKeKfWB7jgSqhP1MiWDECBMH4xXM11vAzfr5H6pIfHo0QxPF5BIEHpgG
+         kiPQqPp4tfa7WM69YM3E7ZunwxHpUWVwRjrughaX1NJ+71k7aZRADKtt/OI8Yatj8Tq2
+         EJioUi/jmkSMzqASiwRlPpSb01uBxa579x1sWZUMCYLKpeyCP0bqHcuz2XZfifhAuyid
+         kcGzazf61y23viYHCZ4fia3qeibfqd+NnFW0984N0n6tq51wDpEs8qkTB6f1Jha0HOU5
+         nv6Szpy1Yhn9tnoqLTrO+1bz7ASFzbpVSJHRuE+FstbQBWucRJ18opce75Eiv4zEppio
+         G+nw==
+X-Forwarded-Encrypted: i=1; AL+hErFQf9h5PnnumVgskvGdcxqfdGzKq2jJqKG1ZPu3YPuxIW3t8FBspwK5k1t0zGX4B4EDq7qLrOxAawLbFw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8k0YwP6SEh+Q6AfzDpvccp7xVs7HicRvMO0srw9Ko5hUWgOKqV
+	QnfZC9jgKI/awj4hIIL5xcbXKYHIXuH9ozG/JoIhNNbXHjyIUqo7LIOR
+X-Gm-Gg: AZFdTZdzQni3O7ubCCgCEAkjKWspwWAM8LZKFg7+zsG6bRH2ctXg8hFcz2iO1Nlbr2g
+	ja/URO4L/A9gogGq1mVPFl5uM8hjOhdXlGiMTGk/r5pUHKf+bce5AA53mcLdsBfJmnJrEVJTznh
+	ops8yO/XaetiXliwX2Vl72B53MDh0HG61Q1cmKoWQvws3iesuKM8OtVxjNfZSJ89sQNOoU0Mgrs
+	jPYehBb16SvR1coVO3Sv/zdjeI0hVjcmVL5hMPzOjoivYOdZFGPkQtTHOr2b70M3rkieBM389b9
+	YXTpUfmpJjwhM1AST9Cm+Ajv4Rp3BoSVeLjD+QQi4YCMzeK7hIs/rBQPXM3s5NIuDztbYrKpLnT
+	E0K2VvmR+sW5J+AS5UJhkzBjznbysAjEuraYzrBe9gVnXh+zTDqJrosTCeVrpIDRXXKjbhJjC2p
+	ZH+fc6mehXaiBrC6xuF5e3eBzGqTHzXhQHXB6lyZi04oGn48m1Nf4SJuCXZ0FxX2oCeGbHD+hBj
+	e5OI97scSk3tDky73IJmNq5sOvIunPt3k7q8bPbs7DVg/rPU0mlP5mTRTPu9HqT79cs8rOAgTBI
+	Lapx1hOnpBl7R06jvGW4OzufH2Mjk4pNVUQ=
+X-Received: by 2002:a05:600c:4102:b0:4bb:b850:15ba with SMTP id 5b1f17b1804b1-4bbe19f2a26mr27520265e9.11.1796302057631;
+        Thu, 03 Dec 2026 04:47:37 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:47:36 -0800 (PST)
+        Thu, 03 Dec 2026 04:47:37 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>
@@ -97,9 +97,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH 1/7] ASoC: dt-bindings: nau8810: Add MCLK clock
-Date: Thu,  3 Dec 2026 13:47:27 +0100
-Message-ID: <20261203124733.2101884-2-mehmet.fide@gmail.com>
+Subject: [PATCH 2/7] ASoC: nau8810: move nau8810_set_sysclk()
+Date: Thu,  3 Dec 2026 13:47:28 +0100
+Message-ID: <20261203124733.2101884-3-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203124733.2101884-1-mehmet.fide@gmail.com>
 References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
@@ -116,87 +116,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Add the master clock input. trivial-codec.yaml has no clocks, so move
-the nau8810, nau8812 and nau8814 compatibles into a schema of their own.
+The next change calls nau8810_set_pll() from nau8810_set_sysclk(). Move
+nau8810_set_sysclk() below nau8810_set_pll() to avoid a forward
+declaration.
 
 Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 ---
- .../bindings/sound/nuvoton,nau8810.yaml       | 51 +++++++++++++++++++
- .../bindings/sound/trivial-codec.yaml         |  3 --
- 2 files changed, 51 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
+ sound/soc/codecs/nau8810.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-new file mode 100644
-index 000000000000..285dc08ab289
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-@@ -0,0 +1,51 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/nuvoton,nau8810.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
+index e18439c2b0e1..3ebef741f07a 100644
+--- a/sound/soc/codecs/nau8810.c
++++ b/sound/soc/codecs/nau8810.c
+@@ -512,20 +512,6 @@ static const struct snd_soc_dapm_route nau8810_dapm_routes[] = {
+ 	{"DAC", NULL, "Digital Loopback"},
+ };
+ 
+-static int nau8810_set_sysclk(struct snd_soc_dai *dai,
+-				 int clk_id, unsigned int freq, int dir)
+-{
+-	struct snd_soc_component *component = dai->component;
+-	struct nau8810 *nau8810 = snd_soc_component_get_drvdata(component);
+-
+-	nau8810->clk_id = clk_id;
+-	nau8810->sysclk = freq;
+-	dev_dbg(nau8810->dev, "master sysclk %dHz, source %s\n",
+-		freq, clk_id == NAU8810_SCLK_PLL ? "PLL" : "MCLK");
+-
+-	return 0;
+-}
+-
+ static int nau8810_calc_pll(unsigned int pll_in,
+ 	unsigned int fs, struct nau8810_pll *pll_param)
+ {
+@@ -605,6 +591,20 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_dai, int pll_id,
+ 	return 0;
+ }
+ 
++static int nau8810_set_sysclk(struct snd_soc_dai *dai,
++				 int clk_id, unsigned int freq, int dir)
++{
++	struct snd_soc_component *component = dai->component;
++	struct nau8810 *nau8810 = snd_soc_component_get_drvdata(component);
 +
-+title: NAU8810/NAU8812/NAU8814 audio CODEC
++	nau8810->clk_id = clk_id;
++	nau8810->sysclk = freq;
++	dev_dbg(nau8810->dev, "master sysclk %dHz, source %s\n",
++		freq, clk_id == NAU8810_SCLK_PLL ? "PLL" : "MCLK");
 +
-+maintainers:
-+  - David Lin <CTLIN0@nuvoton.com>
++	return 0;
++}
 +
-+allOf:
-+  - $ref: dai-common.yaml#
-+
-+properties:
-+  compatible:
-+    enum:
-+      - nuvoton,nau8810
-+      - nuvoton,nau8812
-+      - nuvoton,nau8814
-+
-+  reg:
-+    maxItems: 1
-+
-+  '#sound-dai-cells':
-+    const: 0
-+
-+  clocks:
-+    maxItems: 1
-+
-+  clock-names:
-+    const: mclk
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        codec@1a {
-+            #sound-dai-cells = <0>;
-+            compatible = "nuvoton,nau8810";
-+            reg = <0x1a>;
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/sound/trivial-codec.yaml b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
-index 9a35dfb17349..9fd2802bf391 100644
---- a/Documentation/devicetree/bindings/sound/trivial-codec.yaml
-+++ b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
-@@ -27,9 +27,6 @@ properties:
-       - dlg,da9055-codec
-       # Nuvoton Technology Corporation NAU85L40 Audio CODEC
-       - nuvoton,nau8540
--      - nuvoton,nau8810
--      - nuvoton,nau8812
--      - nuvoton,nau8814
-       # NXP TFA9879 class-D audio amplifier
-       - nxp,tfa9879
-       - nxp,uda1342
+ static int nau8810_set_dai_fmt(struct snd_soc_dai *codec_dai,
+ 		unsigned int fmt)
+ {
 -- 
 2.56.0
 
