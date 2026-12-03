@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321534;
-	b=rKfV4MxDZlAmvqtIasQGL4rhXSirZgAhSlnx4VRO5FWb6FaE0VtdAAPJ2vlnhfdHI/nB
-	 ibHcbcajRORJ1DV59b2EBbKutmnxoZ1vp6EyyJ8kHxRuOfoL4R2zCtCS3K08cMt3ZVMH9
-	 7pLjLzumvWdh29iYGZw+4QFyOG88L+EoxOyUP3JDEYX/hegvXCPISTV3II0bX9uJ5E6VD
-	 pJ4Ldr4sfyHaWwNBYf2QBQ6JSpxLg/CVJ4Q0xxS9eFQ3e3cDl0tRJN/kfQcslE/fIVdHt
-	 iDh/iX506c6CnXhdDDYZkVoAut1qA2Y8qa0l8iXmw3QCah4UAB3gNdpyi8CSS9gENQg==
+	t=1796322148;
+	b=SMyVf5BgcRgW9I0uVA3IssKvqRu+1cxmvmed5ImWt5EN40qYcjFX8/wlSx+BIzbWhfiA
+	 RaViGC2iYbRmOmGB6Y05v0MLTMcy7HbMLVkviuBJjFNfA/bMoJNw3ZdRqLxfiWzLzEY5w
+	 wNfJr+cN6L3/PQFpQWcMjI9Rb0f2EZLzKCOVCU7G484dWJY/cZVpqleS1ADLXL03hWC6u
+	 TNS624h5krhA0tIPCgss7HfUTgpMpo2RghXF2+qX8wN+27D6PaKFy65zL4owfkVf7/bBh
+	 OTGttCLP+HFq1v9p/WLmuifWv1Xn736qLAnzseiFGk8b98pza75ZTgLdT+c+GPyliqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322148;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=o+GmjONQ+W1iSKtdDTq49AkgyeSX8MQQfp8jocoXmFE=;
-	b=hlZ7FF31SyrnTbP2RLIKqZtmMvumrSsC8U+VQW21YNu4srpUH3XDg2P6toHk02UVDq0P
-	 bLsiVc487cTT+jx2m8rAhck6HAQBoUilT/x4dMy/e4QWCWtu19sPyCvyLci2Qb6QJ5aDB
-	 6XIEyto/P5GV1XGYJibCngajQmTkMV8ff+eMW5Dg9pIW6ZR+peRvOnuynvPSTIlJtUXF3
-	 YB72rTvmWXBpsgf4f8LaqIM8UkC9lCxoij7TPB6AFjaKwH6l6/CVXKPqVYeoqVziYAzoZ
-	 mKsq8S437aGHRXiOdWi0aR2/rLrnVpkD8dT99/BEP2AdhziJrC7n10GdT/PuoOVnrpA==
+	bh=f7H0DZRUyJq8s3EhIQ0KOpzyNNjRU4DfaFYs9ryjmEw=;
+	b=pti6hz8My81tAbbMxXQah6Ipw+wv/yzIl4mGWevgPku7hHoZfYFrjLPeAIYgpaDeathA
+	 ZcjBlU9qdSfIidNljlHSE2WBTpzRNO6wTCCNfZ6fFJb5OyNW3a+qWiZc/baCftgParxP9
+	 SJ1BPIKF2Rq7YG4S+c0nMUW1TkKHiogOnFFQPxxhZVy6pef37yXSu4d+00Avf0gH3Z4lJ
+	 Y6cusIRKAhJ4cvC8uWFOYJwWf8J6ecsoG8JWxgZ1CY75etFfEP2h4XI5pB0VC6Shgk711
+	 G/6ikqZD7eiiwHR+d9lwRlw92MZK63qOoM0cC9ULcJZheTGE5z5x6oJ9TZf0hi/UabQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VihyfjMs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KLWpr/TW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD543606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 18:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003C8606A32C
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 18:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VihyfjMs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2A21F0089A;
-	Thu,  3 Dec 2026 18:12:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLWpr/TW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C6A1F000C1;
+	Thu,  3 Dec 2026 18:22:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321534;
-	bh=o+GmjONQ+W1iSKtdDTq49AkgyeSX8MQQfp8jocoXmFE=;
+	s=k20260515; t=1796322147;
+	bh=f7H0DZRUyJq8s3EhIQ0KOpzyNNjRU4DfaFYs9ryjmEw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VihyfjMsYut9FXGUckgao7mZP4XvX0ef1iO28N8bZgcJL/NcCHfqqxkqu2K2rWcJt
-	 CS45ZBQimE6mmFOEM3vUpR92xl/gdWgtnOd4jnjSBOy9JAbb6o7+uv0fS87Xo6jUEE
-	 Qx8YijSl1wqnPtXmy83hnbu3R5rNWLc7k0IB53/iRDm9d73UIHRIzTBVlS1td+ggsl
-	 ZuSH5C5adIzaqcopzrJdTgFw2csB/lecAntXLqyNHK+TEtOlBshf6j9Ryk18cYW2sG
-	 bGH/k6TuN7Hcbp3+S89SRtxy9KVurWtX04j2EmaQzMDkwkBgzxxuJ0SQk3m6zik2+7
-	 25XJWowglrj+g==
-Message-ID: <sashiko-outbox-248353@kernel.org>
+	b=KLWpr/TWTDiYMUC6+TKFZKnLJ1WwqQiBZOhigagXOycS+xxFwcp/+FyHmM9mWrQql
+	 lL8PRwaaRirl/khSJlubRPdxqHDIphFgOfpniGviD/4tUSpF251rAvZCnrK37TXNa2
+	 Tp4tCUswB3w4gdFC9ZjQd8M/glqdebCIQh3qqooDJ9VZbbM96SILxhXQtv4HIi/Qum
+	 UmfxWSOK0P1tfAOjheic39+nIvhCFaNvmxWfyBEZ4McGGgLm4459ive7omeNV22iln
+	 B6uiY+fO6Ii96wKtRvVpTx1ASWS1nfM5AiMYcKnJiM34el4QTYYwLBHVFCEcx1zyoc
+	 V2Pgs5RiZFaeQ==
+Message-ID: <sashiko-outbox-248378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ALSA: hda: core: Fix command creation error
- handling
+Subject: Re: [PATCH 2/3] ALSA: hda: hdmi_chmap: Update HDMI channel map
+ codec read callers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+In-Reply-To: <20261203170741.3873-3-sreekuttan2156239@gmail.com>
 References: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
- <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+ <20261203170741.3873-3-sreekuttan2156239@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:12:13 +0000
+Date: Thu, 03 Dec 2026 18:22:27 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,139 +61,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ALSA: hda: unupdated codec_read() call in
-  snd_hdac_check_power_state()
-- [High] ALSA: hda: unupdated callers after snd_hdac_codec_read()
-  signature change
-- [Medium] ALSA: hda: uninitialized or stale state in
-  snd_hdac_sync_power_state()
-- [Low] ALSA: hda: false 0xffffffff rationale and redundant API redesign
+- [High] ALSA: hda: local variable current in hdmi_set_channel_count()
+  breaks build
+- [High] ALSA: hda: split snd_hdac_codec_read() migration breaks build
+  and bisect
 --
 
-commit fe0465b0edab0acacf0e239416a267a90e9cf600
+commit d54e70f2805e77d43db50fbde0556d0b48b00dcf
 Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-ALSA: hda: core: Fix command creation error handling
+ALSA: hda: hdmi_chmap: Update HDMI channel map codec read callers
 
-This commit changes snd_hdac_make_cmd(), codec_read(), and
-snd_hdac_codec_read() to return an integer error status and pass the
-encoded command or codec response via an output pointer.  It also updates
-snd_hdac_read(), codec_write(), and snd_hdac_sync_power_state() to check
-the returned error status.
+This commit updates the snd_hdac_codec_read() callers in hdmi_chmap.c to use
+the new status and output parameter interface, propagating read errors and
+skipping the channel count update when reading the current count fails.
 
-> Since 0xffffffff can also be a valid encoded HDA command, callers
-> cannot reliably distinguish an invalid command from a valid one.
-
-[Severity: Low]
-Is the 0xffffffff premise accurate?  Because snd_hdac_make_cmd() limits
-nid to 7 bits (nid & ~0x7f) shifted left by 20, bit 27 is always 0 and
-0xffffffff can never be encoded; snd_hdac_bus_exec_verb_unlocked() and
-codec_exec_verb() already reject cmd =3D=3D ~0.
-
-Checking snd_hdac_make_cmd() does not require changing the exported
-snd_hdac_codec_read() signature, as codec_read() could still return -1
-on error, and snd_hdac_read() already provides a status-returning read
-helper with an output pointer.
-
-Forwarding caller-supplied res directly to snd_hdac_exec_verb() without
-checking for NULL also drops the previous synchronous RIRB wait when a
-caller passes NULL and !bus->sync_write.
-
-> diff --git a/include/sound/hdaudio.h b/include/sound/hdaudio.h
-> index 682e10a0f6dba..749f70d518344 100644
-> --- a/include/sound/hdaudio.h
-> +++ b/include/sound/hdaudio.h
-> @@ -155,7 +155,7 @@ bool snd_hdac_is_supported_format(struct hdac_device =
-*codec, hda_nid_t nid,
->  				  unsigned int format);
-> =20
->  int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
-> -			int flags, unsigned int verb, unsigned int parm);
-> +			int flags, unsigned int verb, unsigned int parm, unsigned int *res);
-
-[Severity: High]
-Does changing the exported snd_hdac_codec_read() signature here break
-compilation for unupdated callers?
-
-snd_hda_codec_read() and snd_hda_codec_write_sync() in
-include/sound/hda_codec.h still pass 5 arguments and are never updated
-in this series, breaking all legacy HDA codec builds.
-
-When updating snd_hda_codec_write_sync(), it needs a non-NULL dummy res
-pointer so snd_hdac_bus_exec_verb_unlocked() does not execute
-asynchronously when !bus->sync_write.
-
-The callers in sound/hda/core/hdmi_chmap.c and
-sound/soc/codecs/hdac_hdmi.c also fail to compile on this commit,
-breaking bisectability until updated in commit "ALSA: hda: hdmi_chmap:
-Update HDMI channel map codec read callers" and commit "ASoC: codecs:
-hdac_hdmi: Update codec read API callers".
-
-> diff --git a/sound/hda/core/device.c b/sound/hda/core/device.c
-> index 6187ffaedbfa3..d43c949af77c2 100644
-> --- a/sound/hda/core/device.c
-> +++ b/sound/hda/core/device.c
-
-[ ... ]
-
-> @@ -1048,22 +1060,30 @@ bool snd_hdac_is_supported_format(struct hdac_dev=
-ice *codec, hda_nid_t nid,
+> diff --git a/sound/hda/core/hdmi_chmap.c b/sound/hda/core/hdmi_chmap.c
+> index c897fc443467c..e9e599154ef12 100644
+> --- a/sound/hda/core/hdmi_chmap.c
+> +++ b/sound/hda/core/hdmi_chmap.c
+> @@ -190,21 +190,41 @@ static int hdmi_pin_set_slot_channel(struct hdac_de=
+vice *codec,
+>  static int hdmi_pin_get_slot_channel(struct hdac_device *codec,
+>  			hda_nid_t pin_nid, int asp_slot)
+>  {
+> -	return (snd_hdac_codec_read(codec, pin_nid, 0,
+> +	unsigned int res;
+> +	int err;
+> +
+> +	err =3D snd_hdac_codec_read(codec, pin_nid, 0,
+>  				   AC_VERB_GET_HDMI_CHAN_SLOT,
+> -				   asp_slot) & 0xf0) >> 4;
+> +				   asp_slot, &res);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	return (res & 0xf0) >> 4;
 >  }
->  EXPORT_SYMBOL_GPL(snd_hdac_is_supported_format);
-> =20
-> -static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
-> -			int flags, unsigned int verb, unsigned int parm)
-> +static int codec_read(struct hdac_device *hdac, hda_nid_t nid,
-> +			int flags, unsigned int verb, unsigned int parm,
-> +			unsigned int *res)
 
 [Severity: High]
-Was the codec_read() call in snd_hdac_check_power_state() missed here?
+Does splitting the snd_hdac_codec_read() signature change across commits
+break builds and git bisect?
 
-snd_hdac_check_power_state() in this same file still invokes
-codec_read() with 5 arguments, breaking builds with CONFIG_SND_HDA_CORE
-enabled across the series.
+Commit "ALSA: hda: core: Fix command creation error handling" changed
+snd_hdac_codec_read() to six arguments, leaving callers in
+include/sound/hda_codec.h (snd_hda_codec_read() and
+snd_hda_codec_write_sync()) and sound/soc/codecs/hdac_hdmi.c broken.
 
-When updating it to pass &state, it also needs to check for a negative
-return and return true (preserving the prior behavior where -1 had
-AC_PWRST_ERROR set) instead of reading an uninitialized state.
+Commit "ASoC: codecs: hdac_hdmi: Update codec read API callers" updates
+hdac_hdmi.c later, but include/sound/hda_codec.h remains un-updated at the
+end of the series.  All callers need to be updated in the same commit as
+the signature change, or migrated via a transitional helper first.
 
 [ ... ]
 
-> @@ -1145,8 +1173,11 @@ unsigned int snd_hdac_sync_power_state(struct hdac=
-_device *codec,
->  	unsigned int state, actual_state, count;
-> =20
->  	for (count =3D 0; count < 500; count++) {
-> -		state =3D snd_hdac_codec_read(codec, nid, 0,
-> -				AC_VERB_GET_POWER_STATE, 0);
-> +		if (snd_hdac_codec_read(codec, nid, 0,
-> +				AC_VERB_GET_POWER_STATE, 0, &state)) {
-> +			msleep(20);
-> +			break;
-> +		}
->  		if (state & AC_PWRST_ERROR) {
->  			msleep(20);
->  			break;
+>  static void hdmi_set_channel_count(struct hdac_device *codec,
+>  				   hda_nid_t cvt_nid, int chs)
+>  {
+> -	if (chs !=3D hdmi_get_channel_count(codec, cvt_nid))
+> +	int current;
+> +
+> +	current =3D hdmi_get_channel_count(codec, cvt_nid);
+> +	if (current < 0)
+> +		return;
+> +
+> +	if (chs !=3D current)
+>  		snd_hdac_codec_write(codec, cvt_nid, 0,
+>  				    AC_VERB_SET_CVT_CHAN_COUNT, chs - 1);
+>  }
 
-[Severity: Medium]
-Can this return an uninitialized or stale state when
-snd_hdac_codec_read() fails?
+[Severity: High]
+Does naming this local variable current break the build?
 
-state is declared uninitialized, and error paths such as call_exec_verb()
-failing runtime PM return a negative error without writing *res.  A
-failure on the first iteration returns an uninitialized stack value,
-while a failure on a later iteration returns the previous non-error
-state.
-
-Callers like hda_set_power_state() and hdac_hdmi_set_power_state() check
-AC_PWRST_ERROR in the returned state to retry failed transitions, and
-hda_codec_runtime_suspend() tests state & AC_PWRST_CLK_STOP_OK.  Setting
-state =3D AC_PWRST_ERROR (or -1) before breaking preserves the previous
-error contract.
+current is a global macro expanding to get_current() via asm/current.h
+(included through sound/control.h and linux/wait.h), so this fails to
+compile whenever CONFIG_SND_HDA_CORE is enabled.  Renaming it to something
+like cur_chs would avoid the collision.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203170741.3873=
--1-sreekuttan2156239@gmail.com?part=3D1
+-1-sreekuttan2156239@gmail.com?part=3D2
