@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328690;
-	b=RU8RxBkm4krEYelsAF4hwNVOTUSuUFzcRc9PHHwcU92V+j+aFRze2170JNFc1RIir9/u
-	 fOk1WOSyzGhTUtWOYGlzSYlmiNENpy7DUATnYIE3bzNWK/t/RU7tPs3Kwcgw9I9NrvzEO
-	 GTkaoPsS9Xl44xJ37aXMAMhplEDYFJIWtFjO3Z/7RRdyvBd8n8wOFE5GtbsmgzcPhIel8
-	 pQ4rJH2zIrH71AK2Oky1ZR2kJ+1+iKj84PNFVhw0NsbeMnPAueQqEvAPcVYTTXDTXM69O
-	 2jRkSXAFImkzS5ngqvV+4rK0DPJPx8IGHtXo9Rg7wS5mmyQkHS5AGtPy1i1rBlTgebA==
+	t=1796328697;
+	b=TqTxhrH/6ebHH6igenk0LurDFzAla7bk6Bxs/7ii8BSxYUhM1DcOgfGfNx82A6eyYr7V
+	 tfVEkpwAG4Fqtdnrj6pMCHQwgqQtydzE+qE4csfei90Wq61F3qvSEwdokpFkk3w0Rg8ZB
+	 25Aq59chkxl59HR5A4UMOs7+z+3CkLhvATy5dQQQTKIUVnz4kgpU5MttstZ6bDrlcdopB
+	 ZEa65haCjbkkxwxSr+7k5uUqpUUhcmFjrTypBQ3laXC1YYILEcAaZL9JgQuQm4AuwHjof
+	 smm92G4sBkJPihwpJ9NDyEv+GfkSL+OcNSAXYK7P3RfmAkrJM1J73nwZwb4YbPK3bNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328697;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RP7x2ryUYUECDS7xwT5FG99imsk2IzVbfgiXJavg5Tg=;
-	b=OZjBybF2+pm+FHxzDYPU8O/Nu+wt5k26SGNFRKgOjsOTlMkdJSLmKeAtRhQC2UvesR0Y
-	 64Xs8sJB9wSxhhc8h9XZeo6vjWCnY82cIfuPRFgYv1UolUxjq1fKOuyJ4E629utvDCpf5
-	 W8KaO10RZmGAyW1W8eKBHtnXKOV0xUwWLl4G5leSflSpbERExm/KHdw9349UeffsHReDk
-	 Q2Kt5DIoHKULKyGaHpsduDxISSIIWCjVMZVtdG9DQyLaGaVX57z2yfhwCD+3KsQq2b5y5
-	 ycPU8xiZq/xyDfqwA4mehjInz3O+/YPKLS5kMyxiCcEN2CZZdnjzh9GmvtfCv2KcLLQ==
+	bh=g3oTfU4ugaDu9u+GQszdDxi0ZJ3gCcHOVLll4+lsV94=;
+	b=hI2KXcW6mdXtR8oPUJH5bLYnW54dRPgKDnAzt6tJw58sZp0VdeHWkn1xx7i9GB66LxwA
+	 0wpLeDcLziZLdObTKIhvXVo/6U/Znj5YN7ghKkIM503af/FgsiLCxN0qx32swuFIr4+Dj
+	 uJ/iMhToB5APTGypAROqVlThtXRDB2T+ofwiuOAeNQA+7/wzMQ7wHN6WTx36gI+d71ssm
+	 Fr8C24hs4UA/0TR0mzn1BDxYyxhl35UZqIzev0P3F/Lvx5xgnituWD5wvKqO8li1w3wIZ
+	 pO6MeBBOBskG6rVo7s1wx7FFdZk1tSOGUk12zjH1iqSBzKtX0x1FBkKSoyyFb+NIlCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaOGaMNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGqxHWr6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D127C606A32C;
-	Thu,  3 Dec 2026 20:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E43606A32F
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 20:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaOGaMNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1481F0092C;
-	Thu,  3 Dec 2026 20:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGqxHWr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D861F000CE;
+	Thu,  3 Dec 2026 20:11:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328690;
-	bh=RP7x2ryUYUECDS7xwT5FG99imsk2IzVbfgiXJavg5Tg=;
+	s=k20260515; t=1796328697;
+	bh=g3oTfU4ugaDu9u+GQszdDxi0ZJ3gCcHOVLll4+lsV94=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OaOGaMNJx9lPA28pqgw8QXlCOxdkaSP71suqn8Fzh4GsHtc+H8n7QrBdJfiokaf2Q
-	 hNr3M/ln9NlhQ6TwVi0pqi2wEiF/6M74dPzB69F9iMoZqo1ZOWGVyI/lFiz4aaSNpV
-	 fRvc40S3FfQDTXykCTSOQOhr/JREFCGkXbLytjNLwmBkYbwa4EDhGSMTwKFfdACNH/
-	 ayEXeGeWAwx7M+wQ/PakUI2ETlD/1TqNzZ20siwSoOkqlBi0R29eoar8uQSyz80SRO
-	 DwJWA79UjLxa8C0az4YTMgRDu/AC8kxkgjdILuY4CRmTbcjSLBDGEyGO6idsYJBWr1
-	 K7CJ8SEtQGkmw==
+	b=ZGqxHWr6kQ3QvspXT5I7VSZfVifLzZDtSehHvPiRBljp6vZ51m9oPjmOlrPpcc+ih
+	 6zv12g9ZY3hCwRM0+6R6yeDk9NvLaQabttbKSXPDWvZyYKnhRUxC3k3s5rVpm1rYp2
+	 ytJcPxa17q3C3n0S6JVyvt6zWEv7vdLh1iGRz7dBrWDFMpFQ2OXdVEL/tl5IYN73s+
+	 dj/KXBYCW4N/mnCGIq259NTcEoabubQoRtaxiUR3+R9OhXZmtTlpXKqnS9s8dFoMR+
+	 ZEQTXoPBt5qe1U4+MZupjDg6syqMAcyWwdNKDJ9jPHuetKOkdqI7zJZY+ErB7rw6i1
+	 Qq/ZCaqjalbiw==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Harry Bit <idleassetsd@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Daniel Drake <drake@endlessm.com>, 
- Katsuhiro Suzuki <katsuhiro@katsuster.net>, 
- Matteo Martelli <matteomartelli3@gmail.com>, 
- Binbin Zhou <zhoubinbin@loongson.cn>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261128034210.746029-1-idleassetsd@gmail.com>
-References: <20261128034210.746029-1-idleassetsd@gmail.com>
-Subject: Re: [PATCH] ASoC: es8316: fix MCLK_DIV clearing and 20dB mic boost
- routing
-Message-Id: <179631621246.72655.14397703520486825758.b4-ty@b4>
-Date: Thu, 03 Dec 2026 16:43:32 +0000
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ricard Wanderlof <ricardw@axis.com>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261129-s2p-v05-v1-1-9a3802a163ee@mbzuai.ac.ae>
+References: <20261129-s2p-v05-v1-1-9a3802a163ee@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with
+ devres
+Message-Id: <179631869467.72655.13478892438054154724.b4-ty@b4>
+Date: Thu, 03 Dec 2026 17:24:54 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +65,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1139; i=broonie@kernel.org;
- h=from:subject:message-id; bh=iOyOze6OjkLSAEBTkpjmeKtAMoOM7wGmsykeP2AUQPg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz7w58Case9+vRfuC15jGLih9UyD3fIqHOtMvO9Yc1
- /fJL5xudJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAi8jcY/qd6PH+wJUia/+Xm
- /bVadpZBOyu1fjHaqt49/OrfHqYQd1FGhluvGk2Pf5jzjOf/D7Xq/ry9U6bZnT9t+X4Sz5aDQpF
- 3/dkB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=gwP0amYTKhrRKGsdbZ+6c33gTFH6po0B3dY+aCn7OgA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz3zW2vUldUNbo5t9zR+NR64Vna9/d2/e/O2i43WrG
+ zvET7i6d5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiN84xMvx6I1KtcU9/99Ls
+ HwJrXr3h+/9kjYLpDnmj94/cXr5gOe/KyLD+dGDH0kO3LtjNOTzvLPOszqkhBn7N+T7WQqxfr4U
+ 5KHIBAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 28 Nov 2026 11:42:10 +0800, Harry Bit wrote:
-> ASoC: es8316: fix MCLK_DIV clearing and 20dB mic boost routing
+On Sun, 29 Nov 2026 11:29:10 +0400, Arina Kharlamova wrote:
+> ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with devres
 
 Applied to
 
@@ -84,8 +83,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: es8316: fix MCLK_DIV clearing and 20dB mic boost routing
-      https://git.kernel.org/broonie/sound/c/e09a197917f5
+[1/1] ASoC: codecs: tlv320adc3xxx: Add the GPIO chip with devres
+      https://git.kernel.org/broonie/sound/c/82956c311b59
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
