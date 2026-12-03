@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321441;
-	b=zLfe1nu+poQtwLujKT81krMCyKGT5ldFyQU+PjLLTk6h4XOwvJGSmIR0v3G4FmmnZQRG
-	 lrLvFh6+XaX8I5fp+pExdae7VeYArH0v1oDSSB4nZLkokad/tqs9SpFDkOFWZyFki30qi
-	 yNo9V0GW5JWSPx+N7BsypCLDUpKwXVvOztgBBUnxH4JZ1+NYNyOWAJHuUFEb0c/Gob8Vz
-	 idCEMSHvyWBhvTiy1wpPGlIFhwwzX9dsaWAM0CwNdDmMxpiedtERkeTALUCkX3Ty1Rhyn
-	 9/raVUtC1htJp2WZesvifzZhsgTOuIB3iEoojQhf9MRFYUQnN1aTsfEoJ4/o44KLKug==
+	t=1796321534;
+	b=rKfV4MxDZlAmvqtIasQGL4rhXSirZgAhSlnx4VRO5FWb6FaE0VtdAAPJ2vlnhfdHI/nB
+	 ibHcbcajRORJ1DV59b2EBbKutmnxoZ1vp6EyyJ8kHxRuOfoL4R2zCtCS3K08cMt3ZVMH9
+	 7pLjLzumvWdh29iYGZw+4QFyOG88L+EoxOyUP3JDEYX/hegvXCPISTV3II0bX9uJ5E6VD
+	 pJ4Ldr4sfyHaWwNBYf2QBQ6JSpxLg/CVJ4Q0xxS9eFQ3e3cDl0tRJN/kfQcslE/fIVdHt
+	 iDh/iX506c6CnXhdDDYZkVoAut1qA2Y8qa0l8iXmw3QCah4UAB3gNdpyi8CSS9gENQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-	b=bpUiPZO5OaXXjosYADTIIWfjDFo8eEYypJoDLzEevzO5WTVjEfqnq6YwpRFXFki76WHj
-	 0AspxDdDaTeZ/AavecBhpLcPEebeDult13k07YLY38my+UkvTsEzUqqXALGeYGzdpYaEc
-	 7C82MI9w3kvNs49QTFar7nLcetke8LypF6E/n6gNGKz6BiDjkNrZFU96akC23nNkkHxrY
-	 IvaCdqcxH+8Yxz4Y4yaxquv9SvJPAa/7uRLEra9NvVhQ0GNFXpA8wJwlWyhJFXqGF7bpE
-	 wdAUv+ugv/wr/RMfLB/8J2KDFsDiBZ+NkeAhn2WDCXVaPh3aWb19ohMYt8P73FjFPRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321534;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=o+GmjONQ+W1iSKtdDTq49AkgyeSX8MQQfp8jocoXmFE=;
+	b=hlZ7FF31SyrnTbP2RLIKqZtmMvumrSsC8U+VQW21YNu4srpUH3XDg2P6toHk02UVDq0P
+	 bLsiVc487cTT+jx2m8rAhck6HAQBoUilT/x4dMy/e4QWCWtu19sPyCvyLci2Qb6QJ5aDB
+	 6XIEyto/P5GV1XGYJibCngajQmTkMV8ff+eMW5Dg9pIW6ZR+peRvOnuynvPSTIlJtUXF3
+	 YB72rTvmWXBpsgf4f8LaqIM8UkC9lCxoij7TPB6AFjaKwH6l6/CVXKPqVYeoqVziYAzoZ
+	 mKsq8S437aGHRXiOdWi0aR2/rLrnVpkD8dT99/BEP2AdhziJrC7n10GdT/PuoOVnrpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF8kHO+6;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VihyfjMs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D5C606A322
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 18:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D5C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD543606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 18:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BF8kHO+6
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so68930c88.0
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 10:10:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321441; x=1796926241; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-        b=BF8kHO+6s18RAzilUMVMMNwb+ChJSE1lP3strcU81fwqUIr88DQzDKc5Y5aos7PLBM
-         MR5eKvFZ6SXZg/Mp9rWUS7nG79wnwH9bvu2xkR5mNiwThRRW2eFxmW2/RyDB0z53tqrN
-         oHSpcbqAdOQpA9fs1v8bzsHUseZYMsXQlltdXiFnjK5ZAB8xTyLwr9aPUnNBgoBNCx2S
-         SnBCF3ZVfLOlFUCGjc8nSDFGDmYBVXZ06qFiVfVwWVvyRzLJ+eIVaIL9mVlOVaEwc5n7
-         qFRU3Hh+m3Arx0jttDy6cuVwAqvsI6NpX1OXuZ39OnoOI35FU9BqOcpy9rJ70PvYUCbk
-         TtfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321441; x=1796926241;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qpDUTaaQKDzgM7/DjtF9xv7ZB5jwQ6/rr+/NXaITkoI=;
-        b=wQhBa4+kJaYJnaDoICbI/AHXG7PcE4W0jyo+3/Smb/iDp5/cPBnFO1Z7RymtmS7PCI
-         GsrS981D3UaFoSgmiYPKGuZUnnxWDThHQ5fWh8BNbO8tt1+Jvp9HASs0hVkTn50/hHUm
-         VtNUAwgtGyu/mb76mR6sBoT5vLtmVwDubD1U428cg/w8AIAx2HqGk4SL0mQ2ZTryJKQJ
-         MHpXA0zQt6nh/cgMpfuhu43xn32psKQjL6iDBYSEzEuEzRYPEY46sZ5hDZVlY8XDfg3n
-         dEltMcR01r3PSaVtZ1+hWA5liagyJfP2MNanNacwVPa1RRgVcVDc2kKxyCcviLKppqGY
-         wdmw==
-X-Forwarded-Encrypted: i=1; AL+hErHFmIayCvqjMfuwHAviGC9b7sx8mp67GzGNa0o33E7/JMAgkWq4CGXj2uN6Lvjt4Xe7Td4jbJhIVKF+pw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z84KGRH88x+CzaWDB+1zKbLXBK5gV++hfk0IQD7TLnSuie0KY1w
-	SD5U6umRGep2X25macg5IggJrGdB0Zf5f6BoaHDY227P5Jkg08haNdFu
-X-Gm-Gg: AZFdTZdukaeYfPnl5sIvbU45sAHgz3v+dOlygtUpJAMPM/R4q5fP/nBoMG5jmg9svaH
-	CzwZf6e/wvrZ0GaS3GBElE6+s8uVi1NBSnVBMJeRbRO+QRwq0AILqmRQB0UKV+RvfENu3JYRr/P
-	eDnytS86hTI/Jl71JuM7p8c0mxKQLBQIduifzy0zm1SScC52SxBnflaLwWQuSEj/yojggbKjDwc
-	v133eTfP6RPCZYeo26YL8m3FO4IkhfJK8+skLdUWcDK0axWKQCzJVARQYSgynRuXbcmUoNIJNZP
-	0H0HrroA+pegOXldTH4p596HM2d124od/rlanOxUIIF6OthcWj7g87X6P4ukm7sRh+CGseZd2Tg
-	aXlbF4LwZfTXTFyubtJvPFIou7Fq4nU1GTXU4x8e8z/9tOPBjVyUrkZ+NJLQ7/Yse0eOMzGmhyz
-	jZc2UIEijlwco0seuDRDM4b8cnRAOT4lnCGni4chllOua82FCCdgIiCdCph7HYM7bIN7/Nn2Tep
-	7N3HV98SbFXy93XtNS5w1lXBbOxbwGsWTQjWowJgTt+k/EMOkeLuh0X5WjlLzOxkMoG37zRlVL1
-	zGVuTriNzdK58LmxME6SX/u7GIOOlquFVyP1+gBD8igKWyFdIPyP
-X-Received: by 2002:a05:7022:b181:20b0:1b5:d170:5cb7 with SMTP id a92af1059eb24-1b5d1707ae8mr1554746c88.12.1796321440413;
-        Thu, 03 Dec 2026 10:10:40 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm163419708c88.14.2026.12.03.10.10.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:10:40 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: broonie@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH 0/3] ALSA: hda: Separate codec read status from response
-Date: Thu,  3 Dec 2026 18:10:12 +0000
-Message-ID: <20261203181012.5208-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87zeumtgjw.wl-tiwai@suse.de>
-References: <87zeumtgjw.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VihyfjMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2A21F0089A;
+	Thu,  3 Dec 2026 18:12:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796321534;
+	bh=o+GmjONQ+W1iSKtdDTq49AkgyeSX8MQQfp8jocoXmFE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VihyfjMsYut9FXGUckgao7mZP4XvX0ef1iO28N8bZgcJL/NcCHfqqxkqu2K2rWcJt
+	 CS45ZBQimE6mmFOEM3vUpR92xl/gdWgtnOd4jnjSBOy9JAbb6o7+uv0fS87Xo6jUEE
+	 Qx8YijSl1wqnPtXmy83hnbu3R5rNWLc7k0IB53/iRDm9d73UIHRIzTBVlS1td+ggsl
+	 ZuSH5C5adIzaqcopzrJdTgFw2csB/lecAntXLqyNHK+TEtOlBshf6j9Ryk18cYW2sG
+	 bGH/k6TuN7Hcbp3+S89SRtxy9KVurWtX04j2EmaQzMDkwkBgzxxuJ0SQk3m6zik2+7
+	 25XJWowglrj+g==
+Message-ID: <sashiko-outbox-248353@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] ALSA: hda: core: Fix command creation error
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+References: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
+ <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:12:13 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,17 +60,140 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Takashi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ALSA: hda: unupdated codec_read() call in
+  snd_hdac_check_power_state()
+- [High] ALSA: hda: unupdated callers after snd_hdac_codec_read()
+  signature change
+- [Medium] ALSA: hda: uninitialized or stale state in
+  snd_hdac_sync_power_state()
+- [Low] ALSA: hda: false 0xffffffff rationale and redundant API redesign
+--
 
-Thanks for the feedback.
+commit fe0465b0edab0acacf0e239416a267a90e9cf600
+Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-Would it be okay if I combine all three patches into a single patch so that the API change and all affected 
-caller updates are included together, ensuring that the commit builds independently?
+ALSA: hda: core: Fix command creation error handling
 
-Please let me know if you have any concerns with this approach.
+This commit changes snd_hdac_make_cmd(), codec_read(), and
+snd_hdac_codec_read() to return an integer error status and pass the
+encoded command or codec response via an output pointer.  It also updates
+snd_hdac_read(), codec_write(), and snd_hdac_sync_power_state() to check
+the returned error status.
 
-Thanks,
-Sreeraj
+> Since 0xffffffff can also be a valid encoded HDA command, callers
+> cannot reliably distinguish an invalid command from a valid one.
+
+[Severity: Low]
+Is the 0xffffffff premise accurate?  Because snd_hdac_make_cmd() limits
+nid to 7 bits (nid & ~0x7f) shifted left by 20, bit 27 is always 0 and
+0xffffffff can never be encoded; snd_hdac_bus_exec_verb_unlocked() and
+codec_exec_verb() already reject cmd =3D=3D ~0.
+
+Checking snd_hdac_make_cmd() does not require changing the exported
+snd_hdac_codec_read() signature, as codec_read() could still return -1
+on error, and snd_hdac_read() already provides a status-returning read
+helper with an output pointer.
+
+Forwarding caller-supplied res directly to snd_hdac_exec_verb() without
+checking for NULL also drops the previous synchronous RIRB wait when a
+caller passes NULL and !bus->sync_write.
+
+> diff --git a/include/sound/hdaudio.h b/include/sound/hdaudio.h
+> index 682e10a0f6dba..749f70d518344 100644
+> --- a/include/sound/hdaudio.h
+> +++ b/include/sound/hdaudio.h
+> @@ -155,7 +155,7 @@ bool snd_hdac_is_supported_format(struct hdac_device =
+*codec, hda_nid_t nid,
+>  				  unsigned int format);
+> =20
+>  int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
+> -			int flags, unsigned int verb, unsigned int parm);
+> +			int flags, unsigned int verb, unsigned int parm, unsigned int *res);
+
+[Severity: High]
+Does changing the exported snd_hdac_codec_read() signature here break
+compilation for unupdated callers?
+
+snd_hda_codec_read() and snd_hda_codec_write_sync() in
+include/sound/hda_codec.h still pass 5 arguments and are never updated
+in this series, breaking all legacy HDA codec builds.
+
+When updating snd_hda_codec_write_sync(), it needs a non-NULL dummy res
+pointer so snd_hdac_bus_exec_verb_unlocked() does not execute
+asynchronously when !bus->sync_write.
+
+The callers in sound/hda/core/hdmi_chmap.c and
+sound/soc/codecs/hdac_hdmi.c also fail to compile on this commit,
+breaking bisectability until updated in commit "ALSA: hda: hdmi_chmap:
+Update HDMI channel map codec read callers" and commit "ASoC: codecs:
+hdac_hdmi: Update codec read API callers".
+
+> diff --git a/sound/hda/core/device.c b/sound/hda/core/device.c
+> index 6187ffaedbfa3..d43c949af77c2 100644
+> --- a/sound/hda/core/device.c
+> +++ b/sound/hda/core/device.c
+
+[ ... ]
+
+> @@ -1048,22 +1060,30 @@ bool snd_hdac_is_supported_format(struct hdac_dev=
+ice *codec, hda_nid_t nid,
+>  }
+>  EXPORT_SYMBOL_GPL(snd_hdac_is_supported_format);
+> =20
+> -static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
+> -			int flags, unsigned int verb, unsigned int parm)
+> +static int codec_read(struct hdac_device *hdac, hda_nid_t nid,
+> +			int flags, unsigned int verb, unsigned int parm,
+> +			unsigned int *res)
+
+[Severity: High]
+Was the codec_read() call in snd_hdac_check_power_state() missed here?
+
+snd_hdac_check_power_state() in this same file still invokes
+codec_read() with 5 arguments, breaking builds with CONFIG_SND_HDA_CORE
+enabled across the series.
+
+When updating it to pass &state, it also needs to check for a negative
+return and return true (preserving the prior behavior where -1 had
+AC_PWRST_ERROR set) instead of reading an uninitialized state.
+
+[ ... ]
+
+> @@ -1145,8 +1173,11 @@ unsigned int snd_hdac_sync_power_state(struct hdac=
+_device *codec,
+>  	unsigned int state, actual_state, count;
+> =20
+>  	for (count =3D 0; count < 500; count++) {
+> -		state =3D snd_hdac_codec_read(codec, nid, 0,
+> -				AC_VERB_GET_POWER_STATE, 0);
+> +		if (snd_hdac_codec_read(codec, nid, 0,
+> +				AC_VERB_GET_POWER_STATE, 0, &state)) {
+> +			msleep(20);
+> +			break;
+> +		}
+>  		if (state & AC_PWRST_ERROR) {
+>  			msleep(20);
+>  			break;
+
+[Severity: Medium]
+Can this return an uninitialized or stale state when
+snd_hdac_codec_read() fails?
+
+state is declared uninitialized, and error paths such as call_exec_verb()
+failing runtime PM return a negative error without writing *res.  A
+failure on the first iteration returns an uninitialized stack value,
+while a failure on a later iteration returns the previous non-error
+state.
+
+Callers like hda_set_power_state() and hdac_hdmi_set_power_state() check
+AC_PWRST_ERROR in the returned state to retry failed transitions, and
+hda_codec_runtime_suspend() tests state & AC_PWRST_CLK_STOP_OK.  Setting
+state =3D AC_PWRST_ERROR (or -1) before breaking preserves the previous
+error contract.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203170741.3873=
+-1-sreekuttan2156239@gmail.com?part=3D1
