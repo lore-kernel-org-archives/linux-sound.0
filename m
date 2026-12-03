@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314353;
-	b=COQ2UI6aU4sIySSq66cg0g2s9EooRw4ikOkF5wjT3R0YsEEiq2ISiCyETR721OB5pPhS
-	 SHgnjGQMZ1g0gN3eeMTeDYX9e4ygVDLS43rt69Pf9bgyCJPwK6N5/TAa2k8aOZQ8ACId4
-	 5CQ6gfCo8tW7EdWUwU5pExxYC7feqXYVOSdyB/M5edo8qNffe+CAgABTzUG4cOTyCyWoI
-	 UXwyaLUO1dAzN30fzUxdqCqYZKiG6X6+IYibxTipf4uXIHTP9EKq6Xy++4HTk85YG8DZr
-	 LU3Of6W/lmJpMG1ntbf/X32RoyRo7CQJYv26dBu2KWOgY/1WUBGuBF0GyIbngZsl+Fg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314353;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
-	b=OPMwS4DvKdLZNUWsBpr8pSRYYIerYZCLMiMDcYwagNZ2ntBS8CfY6oVES13x97bH2Xta
-	 GnzqHPQ9Wk6jXSZpbHhhO0dKmhUNOk1UKgHdolDk8l4VImFiyf0d2s+69JETBJTWu3uD2
-	 LGhgOt6iyoJtObAklMTALApFd2OMZb7BH3TqCc3ESNCPenHDw9GcJlersOXTnsQGTJnOi
-	 G0RpmsEAHOZgbDK8Y/ujdUTTgU87WKescYmbE7v2r1TjDJIHnE4NlQg63diTkD78zpafS
-	 cgu1IyvhGMJmkjRFoCmnH53B7kB1dsNhGL8/Y3K/qd4j/f8737+5rdWo2QyQAPcn6bw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796314488;
+	b=zjG6gRv3yp4fwlPHF9DxbImlykWQJfIhbFLQJ9aiwubzSW7LP+3xNb2VFzhkWQdpdbIP
+	 2jELfCBEXeQV2j2YjUleZQGM35cG7e123TSM0N/jiThIGoLHDoGXCqRDmsAXhd3Qa6N5b
+	 5sHUU0troEH1N8fpnNTAgXDKo4NnpTfxuDxvMj53tP1a+YjFPdKfqMZkxgnQZl8fQZGMF
+	 50hMg7BLVe4IywTargwGkkgNqLJ1VmJ+ykhTYswx8hTCGTr/oam6oCa3T1jdFJxMpjiG+
+	 txxTDjxaPt2Vpy7CF6eWBeyllDSFk8AfIoo3AiFFC0eN+ydClP+3NI756rXYEIiqUAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Fod3VLzphLv3skdiY7r5cbhSqFa2EkFZeGWY98qnZfI=;
+	b=QyMK2hfuDZ/523HZvs5Tr4T2peVK3WkMa3/37u8ZrFX7aR8oNc/kdycOEfpFUaus1184
+	 5dKJ/G/E+dBVH+no0soJYDHIQyNrCU8+2k9RNE+Qzf36hoORcZ3sMGIfy2DrXPat2iGxa
+	 4E0GkRXRoyb6Qmguz3HtcD1PfD1XYHRH/k687DithWQQG45HOjc22TokEgqmwwpe4iNJq
+	 DZ4+ppLytxLi3Cy6bWfVBcgpLx4scTMRdH5mpdIb+VKvvnEJK7Rbjv4mYmGVoBJ+nahys
+	 1909kai0GHoWIgcu0Q04d8sEjf3vw+87Ujx4wlUbD0pM/lBygwBBoO/+wvJjGCXMvhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=badSRXuj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D7A606A332;
-	Thu,  3 Dec 2026 16:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D4F606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 16:14:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67D4F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QByEqE01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FE51F00893;
-	Thu,  3 Dec 2026 16:12:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314353;
-	bh=LxcOEmU4YSTZvZoLbdU/w6zP4xy8O897t9ClmuNrrLQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=QByEqE01mHr/H/dXN3so95rXcujybvyjmhUGaFUzP/+2ARm3iCUoB6I2q3kPQ/5OF
-	 hYWNHqPr4hKeGm3QjjmP6aYEy/qtQnA94ayvUEDsf6g1wK/wnI9faY28G8qnIKotxv
-	 iV2x9nA3/rrtrnwCQEDnI/Sr0YKTkp30b+qisGnoHKeEwBl9fal7JC1T+5Lte3DN9C
-	 XFvyf95LZinUfbnX1t+8MQreWn2DMBOUQbSPhcwWP6SLRPkTAiMnY+rzvyeJXTWDWC
-	 3cUSW01aLFq1m002elTLzneSC2+zRMNPSEY5b01n+1BiAbLyI3fnrjG/Qhjea2ukz4
-	 Mab2Ubt8v0gQg==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
-References: <20261126181038.99595-1-gianfranco.mariotti94@gmail.com>
-Subject: Re: [PATCH v2 0/4] ASoC: tlv320aic32x4: Complete analog routing,
- Mixer Amp bypass, and volume controls
-Message-Id: <179630647840.72655.11596947811019619998.b4-ty@b4>
-Date: Thu, 03 Dec 2026 14:01:18 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=badSRXuj
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso3258966b.2
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 08:14:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796314487; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K6PkJTwYWL1RHHFQGBYwnV2HiQvQ3N0lqNNL0v1lI1jpYEx5odkw48CgTsvkFOWxOl
+         foHYTXrnrAUNXHf7YSoVQRJg52oDdWBsyQePhe42BO4TTtNlrYbKky1V5YzOnlLbfUQx
+         wrm0aE9fyTCUfe3F4tJolUGKIRM+OaSEbmVOEbn/jLjACMliJt1iUiXRMa+J1Jsn7I15
+         1jojg392n/Ta902mtgSzDr9G1iOo1yatJdxzA1K753ovpORO+5ayHbjtMGfJxq///4cV
+         sU9fy3WBp0WgtA3L6+HiAj33lBuCWq4Ol1DFEXmVKZM3F+QTOSstBFfO+k6yXzgNj245
+         nFMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Fod3VLzphLv3skdiY7r5cbhSqFa2EkFZeGWY98qnZfI=;
+        fh=XjfHtpMM8rwnsXnB59tdp80Hp4CqxZG9cIzGUZPALd0=;
+        b=aXfv3bzvDigEmU9Wuv3HjecM++JdV7zi6LOB4oLkVYE9J6W1voN3ovmHy+pDCf0HUk
+         D9Nz1ve1vE4cnPKRcn0y55P+CuXNXsxBQSFJNwb9ZV4VkyKwffFg+8ZFlof3lXwl5xjK
+         RIinhkyFfh8Kktk00mLe3ZAKbwAZnimBoyQsWBKJbTdeAZBQRJnAltZVYD7AeqG02a2B
+         rvP4JZ9bpgvWOooURO8JkOTrEYK285vG3z09SNSdHL8mTY+AibCzeEmaifKWyKPwSAPm
+         XNKOZy+kAQuM6VTMv7+dfKIBXOkHwjy+IB/MeW/VQ3WEPkRGrXlI9DgpaE/qYIHLzJp2
+         hCAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796314487; x=1796919287; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fod3VLzphLv3skdiY7r5cbhSqFa2EkFZeGWY98qnZfI=;
+        b=badSRXujv9ix17wRX6CbVDGdujRx1Re6mIseJrPNRjqHlJWdgTe/hn1GHmKrknVEAf
+         kk/oCYRUpcI7JU7CJNG4EyE7kZEsSswKq2aXYVnvBOgTqzywAdi9LevzaWMJgEkld+lo
+         cdYwRQ4KO60R9W2ma8rHWliulpCEhM5WBkRx7pqPCmhkPhd61E3o8k+MkRLOUDxZuP8V
+         M2KG0T1GCVJH66iItkGrE1d3MDjDV1hXtLbKnaiQiNw/SKLvCpcE5EoMBqguwepTM2aY
+         296mHaqJ6rto4YVLp08Aj7VirNS0Fn2dj3IxKv+b+CTSDH10scEEJizVg8Ps15LxV8An
+         0+XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796314487; x=1796919287;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Fod3VLzphLv3skdiY7r5cbhSqFa2EkFZeGWY98qnZfI=;
+        b=FqT0J0Gk5O894u49ac3HzXy/+LrBxLrtAtLjp8aD8Ndd80ubh714goFAi5iwakcfDn
+         ibF20ZxTYa4T9LsTzJkNEk+eSdtgS+dLl5DtcB2CQxOpqNPuOHhF0MfRDvpxNdj7Ed3b
+         28jWRGz6D58iOcBHkwVUd4FdjMTlgfrlORdUlRGfJVDCqN3i5fabVVqqIF7cWTQ/X4iQ
+         aLNq3UAAJtNQSO+vwNJWGnA7nc1yvm8cjLTdEd2w2fMg7/xgfvpJq1M2K6Tvj7pQhygP
+         gexIi7v4tlZsTv7IgxBJqRZRftQM80tPdynKR3KdIMEbP6+Xg6TYwZH+kZVYWW2MpBwZ
+         KFAQ==
+X-Gm-Message-State: APuU4Z+54W+qyx/lBLJuVH3sLWgaSBPtO5aVuyKVwToNX7ezQOMc7ss9
+	LQ1mN0NvGNIW6HAv2cS4T0MfWF3prZOtq7islsIc2BJyP+ewS0uygoQKfhhOjgxCnLuZpHfiYH3
+	1ZXki/GSAyzl7eLl9u7dfhcb/ic4/+vTHLxo01cw=
+X-Gm-Gg: AZFdTZcsBAtBhSEBYrYoD+C6uZ+X7/tSQ+HbAwKIvF9aspsbq15tA3MQE68Kuxpm5mm
+	h8GzdTAZrKxgkrXZCMLeUqlTKwxtHXSmDXW8Jljq6IBgay5CVPNwrD6eoDArIyg8BbL+s6+qgzF
+	65Ie6j+lvQ2Ueg2KbXO/XIhr/S9O+d6YHFa4lwAJrf/bloeADnEWUto5rrw6dzHY8tgmdrGkTEa
+	auXs5taubYeF0lvy923KCI9q0HIBQJsp+IlBFxVVtsjcJAgXvvz/DoBnuSiAFIuz/u2mXC/SRkJ
+	4Tf+B4P6Ctvljnb539wBzN4HyULcI7EYoDgPfabkuIAY3vL0AUFowGIfz+udg0i+0H/cNpxSTqn
+	6Ygi3V17nB0AjpLV8/EZ1xVvjW+zPLNdZLE+gW8MXRaR7iH+QgzNi5ngG9YaUhgJq2uk5pQwIDE
+	Q0kF2I6NynErngwazUSeMGFUekp8z9tNWh/Id3p9HMZUHKWn8wck0dX1Ywg6M=
+X-Received: by 2002:a17:907:130f:b0:c4d:4e5f:b138 with SMTP id
+ a640c23a62f3a-c513a817ce5mr2521018766b.20.1796314486644; Thu, 03 Dec 2026
+ 08:14:46 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,62 +100,65 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2029; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EnO3D+6IaXAuuzknzOT9e5OfbfjHGmO78S6UYSnqljw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFp7y9+PORo1GHykPpyvceUd+/eV6wVMmvypx06ajET
- JPsSbMFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCReb8YGf7scGLi+787aXf2
- n7etTB0h0ULrnCMr/3v0MLAzT/4cvpuR4aPkt/0Wxy8/0l3nUbr/i8W+KYcLFvBURlxIl57a89v
- JhQcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+From: =?UTF-8?B?6buD6aCM6KiA?= <godshark1417@gmail.com>
+Date: Fri, 4 Dec 2026 00:14:34 +0800
+X-Gm-Features: Aa3M54oesWW0YbB_jcybpjv2ZjGOLFYl7OEe1oD_zUvVXxjCX_DnwsiyW7PRydI
+Message-ID: <CAG4g6bH2NUnsESzLGR8tXan5rqusbZAF-L9y-wQvsJU7vroFYA@mail.gmail.com>
+Subject: tas2781_hda: speakers silent after boot and after codec runtime
+ resume on Legion Pro 7 16IRX9H (17aa:38cd)
+To: linux-sound@vger.kernel.org
+Cc: shenghao-ding@ti.com, kevin-lu@ti.com, baojun.xu@ti.com, sen@ti.com, 
+	tiwai@suse.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 26 Nov 2026 19:10:34 +0100, Gianfranco Mariotti wrote:
-> ASoC: tlv320aic32x4: Complete analog routing, Mixer Amp bypass, and volume controls
-> 
-> The TLV320AIC32x4 driver currently exposes only a subset of the codec's
-> analog input/output routing switches and omits support for its Left and
-> Right Mixer Amplifiers (MAL/MAR) and analog bypass volume attenuators.
-> 
-> This series completes the analog DAPM topology and mixer controls per
-> the TI TLV320AIC3204/3254 (SLAA557 / SLAA408) and TLV320AIC3206/3256
-> (SLAA463 / SLAU306) Application Reference Guides:
-> 
-> [...]
+Hi,
 
-Applied to
+This looks like the same issue Damien Laine reported on 2026-07-12 for
+the Legion Pro 7 16ARX8H ("tas2781_hda: speakers stay silent after codec
+runtime resume ... recovery requires i2c driver re-probe"), now on a
+second Legion model (Intel variant), and here it also happens at cold boot.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Hardware:
+  Lenovo Legion Pro 7 16IRX9H (83DE), BIOS N2CN32WW
+  Codec: Realtek ALC287, codec SSID 17aa:38cd, PCI SSID 17aa:3842
+  Amps: 2x TAS2781 on i2c (ACPI TIAS2781:00, addr 0x3f + 0x38), fw
+TAS2XXX38CD.bin
+Software:
+  Ubuntu 22.04, kernel 6.8.0-149-generic (HWE), PulseAudio 15.99
 
-Thanks!
+Symptoms:
+  1. After cold boot: speakers silent. All mixer controls normal
+     (Speaker switch on, not muted), amp is bound
+     ("bound i2c-TIAS2781:00 (ops tas2781_hda_comp_ops)"), no errors.
+  2. After a system suspend/resume (lid close): speakers work.
+  3. With snd_hda_intel power_save=1 (Ubuntu default), speakers go silent
+     again shortly after audio stops, once the codec runtime-suspends.
 
-[1/4] ASoC: tlv320aic32x4: Add missing DAC and driver output mixer routes
-      https://git.kernel.org/broonie/sound/c/6e32ddd4201f
-[2/4] ASoC: tlv320aic32x4: Add Left and Right Mixer Amplifier DAPM support
-      https://git.kernel.org/broonie/sound/c/8422bf6cbaa0
-[3/4] ASoC: tlv320aic32x4: Add IN1 and Mixer Amp analog bypass volume controls
-      https://git.kernel.org/broonie/sound/c/b04cbc99c7cd
-[4/4] ASoC: tlv320aic32x4: Add CM2_L and CM2_R negative MicPGA input routing
-      https://git.kernel.org/broonie/sound/c/a355ef72a14f
+Findings:
+  - During silent playback both amps read PWR_CTL (book 0, page 0, reg 0x02)
+    = 0x00, i.e. active/unmuted, yet no output.
+  - Toggling "Speaker Force Firmware Load" does not help.
+  - Letting only the TAS2781 i2c device runtime-suspend/resume (codec kept
+    active) does NOT break audio.
+  - Letting the codec + controller runtime-suspend (power_save=1,
+    power/control=auto) and resume DOES break audio, reproducibly.
+  - Unbind/bind of the i2c device recovers audio immediately:
+      echo i2c-TIAS2781:00 > /sys/bus/i2c/drivers/tas2781-hda/unbind
+      echo i2c-TIAS2781:00 > /sys/bus/i2c/drivers/tas2781-hda/bind
+  - Speakers work in Windows on the same machine (hardware OK).
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Workaround in use (stable for us):
+  options snd_hda_intel power_save=0 power_save_controller=N
+  + a oneshot systemd unit that unbinds/binds tas2781-hda once after boot.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+This matches the hypothesis in that report: system resume re-initialises the
+amps, while the codec runtime-resume (and apparently the initial boot
+ordering) leaves them configured but not receiving audio.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Ubuntu bug with full logs:
+https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2185290
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Happy to test patches on 17aa:38cd and provide alsa-info / dmesg.
 
 Thanks,
-Mark
-
+Johnny
