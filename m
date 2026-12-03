@@ -1,112 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283757;
-	b=EpF/TCSRXNjFOOIFW8xmjXJgZsMa7H9LoAIoaza/nwfr6CuraL/jipG8cL3j7gfBPlA0
-	 7XhBdAVXd04hIQbTCqJehitzdtvaKX7pvoroCbxS3NMgsbC2iwvw548UZ4M2UpwW268Ix
-	 5M/JX36hwMulG2YIsVqNlr0zGXW64ZzCRZCNWHJ6cfsQSHeW+5bQp0jdbm0Uj5WCH/NPy
-	 GQ06zCVZN1ut4kk6pxVG3MUTcWw/4GNCKSKkhAfgEhjBecXBiEEZvBCgG5mWLq53HGgPt
-	 lTbcMnPfKpEHND13sU+rrqdAXDEniu5zu8tbqKBGykzyeIgHHh5hrlX6wyfBya/1X1Q==
+	t=1796284404;
+	b=eAVlRzvMHa3IsoDfTt1EuayuuzpTZrcwTJ/DjCuV6p7QMlr+OlMZ6usAVHuTkS289y5J
+	 cnGKecRZuOwrJpg/oV3OqYwxNvjh/nTfmYiS+HlAa81M15mfmnV/X6S4G4B0KBezy/kqe
+	 0y2j3XX+PYlGx3G8ydGmt7dhKqC4VejusFLk9jUwleOVWQGpp10dMcBrpvi8qGFek2VCO
+	 TyR+pf59WRGZcG66QMeF97DCdxh01IGLrKRz4xbLVDUroxjz/waZSUMhE0qqxVk+p+d20
+	 4VwSWKG03smIizoh9GMT1TFWvJlIK8fvVjT/ZCanKgQQqtEdt0xnhP+u8jt2O5qg9JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283757;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=E0+6JlbQOS+MDZQ83+lFNUuGiRWLS661A6nmCkuXl/E=;
-	b=FJqb1k70ROst6HhF66R7Up7aCRcfOyRUSS5BERxOs4+rMHmDPBVff9MdqfXQ4J8+BzRL
-	 7sI7DEvboE0zHBwUGSQ+Pdm1X378OMF/JZj2F05XQ5xjCx7TXUVp90eY7S+SdANXlR9t+
-	 XnLCpkwyS2hGKv8TwtaliBdggdWeKe5HEi4OTLTefOLspon5XEAdvfK+qGWHlcFOtvdEc
-	 kaWrpUUaIC4KAdBaOPWi+0pncSQaQsiSzHj+2YYTuZAJ/i3s952tSGEvKFjnu/r9ku7UQ
-	 JGOuDfcBXbfv3lff6xryH58fZLbSuUvqNC44okcyoLRDk7HjXKj5KjgFJN9Rog1Y5yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=COstC8SWjiv+UesOuPAvVd6DBw2lSDtiQi/rNQ8VdiY=;
+	b=N79lj6eofydXjIH+URwmMvgi1mbI8NLUYDhXd1w570wAcVAHAKpaxgoWKXcrfcGsHaH0
+	 ODewgf+WuxmuICr33eSOuUx+N5BCfSPMP0vKTBYl0UKlu8xkwiqVRUq5tq8Bx9aRhknAN
+	 NSI1/f6YfEQbUyc/cyiqEXvCzbvumoq29PQnCXbjg5A+StZX4i+EZN2M0pCLmYErkY7br
+	 vl5+xrkMKJShfs8tNMvbmxE/Br0/xgtEoEr3K11iB4LXAtSgXJNzl4eWCKEQTkA/bgDcU
+	 txkJlYtWg7ecJpA3ebZQS7RdN7I2yl2LI0ZalvsP1Eo4ahhRO9lf1Zbce0B7W8y2Pcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PZVp576q;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ani9YhkG;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzQ6t1rj;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BBB606A32D
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 07:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BBB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A50606A332
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 07:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A50606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PZVp576q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ani9YhkG
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36k4pw3120563
-	for <linux-sound@vger.kernel.org>; Thu, 3 Dec 2026 07:42:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	E0+6JlbQOS+MDZQ83+lFNUuGiRWLS661A6nmCkuXl/E=; b=PZVp576q5y4tRxni
-	jTAfmQSXnv7/jr53/8yjaXkmpytubK9Vv8o4rlG6YQVBQ4ge9qJTFzxl9fjAkBQc
-	rZaVkkRdPrHU4CaPxrf2csSOpGOJRqWoyZgncg2NdQdmMQyZsjELFb1Uttb1eWBZ
-	JGNF5Sl62WjGhvZXSl9PNttX3revxxupA88oN0y1t7d74w7fNE7oKMXv41ZwYC9p
-	Q0z6wa7+guo6MNC11kiNuii+hjYIgm756KCH72IVlknWe0d0FYXe+yY4PvLSEmK8
-	qMUl4k78ZFELVIpmYmIi5PU5INE0dRIP27PS5MNk8YvDiJGhLGeMzP6yQvKMon3E
-	y3CaFg==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahwjvpuy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 07:42:36 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a05a4396d2so11478930b3a.0
-        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 23:42:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzQ6t1rj
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-14394530ec6so10035978c88.1
+        for <linux-sound@vger.kernel.org>; Wed, 02 Dec 2026 23:53:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796283756; x=1796888556; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E0+6JlbQOS+MDZQ83+lFNUuGiRWLS661A6nmCkuXl/E=;
-        b=Ani9YhkGdHoEGsQRzNc3Am2PFvDOymhaufR9oXz4cU/7CoqmkXNucmx5dRIFrDFa83
-         EJU3ekahCCpUj4pg6Fz5EWx4XZKHM/PfJ6c6YekFWwgbK9LXyoEo7uqqiJn7fDS0OJPh
-         Kg8RnKm/p9GO8hBFKgSUh8T9ujAVFXQc/+T7z9a8Apr0hIRk83fxFpLpySQnmHIZz+1r
-         bKsFfyTxQEZO2L6cYNqgwms9wTdTw6hnJsd+MLwJ9AV5fPNSTz1Ilf4DAtew3tWcgT6R
-         n2lCdDDUx/dKs5tSGGzWK3xreIcK4dAno3H+Nzr6wNmV4oNkQEA9e1i2k1611ry5MtlC
-         5u/A==
+        d=gmail.com; s=20260707; t=1796284403; x=1796889203; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=COstC8SWjiv+UesOuPAvVd6DBw2lSDtiQi/rNQ8VdiY=;
+        b=yzQ6t1rjLAjBNOyDOr5UZwX8h2eLqqrQ3lCqQQvhbTxxDtTwiEzpzAF+GAKRCVkt9F
+         /BS04DGb1lXEvfG3KyDW31c39aHGOizZqxF10oWzw3wBzuSH0Ynfo8/1fWYftSvckApS
+         IEkd8sUI6QYKptIj/eK5um3L1vSEmkfUdR2CjiJQj8M3GT7LBh2LTQdTVjeh2YnmentW
+         ByMtGMGig8iefoa2eZLrENzD61Wf1Dm0lWKsryleknk6huPd17Vb76jyGDwOZzmNUt6c
+         j00SvvMKtJqyZwN7ifx9iRHe+rYwd3X2pDfq1i/v/06y1wu1A4G7eIY9oaOyUu97eAAJ
+         8l3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283756; x=1796888556;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E0+6JlbQOS+MDZQ83+lFNUuGiRWLS661A6nmCkuXl/E=;
-        b=wEbC9geSxYctPxEQn47qANiPct49V34lx96RSlR1ymC5HeHK+xPKVABwwt89ApRRGf
-         gel8HGXyyA3bk824vObIy9n0iovnQ2xbOT5RUIzSH4CAKF2mU7GwYJNLcPAANeu78y5c
-         /Ivy7iQmSKf7b+o0txN4bIB2+Rzdw+0SBK/mdZec2HxDDmDaWv1SkFGGvGTRwxpn5FN3
-         yh0Fu69FyYfqAVQBlqYtmWX0v2awVUdxlOT9k6WAYpAxkA4eGQK5SRLT/CzGJbi1abN+
-         EjhzOIdmZSQ71EjkWL7Tygcl4sTYThNv6T0EDYz/web76/xGskqf4Q4T3r7jKx/zqUT1
-         em9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHj/3tEYvMKv8tf/EDoRTZ3P+Ki7hOhCOkIg6wql988QJtw8G1YPon1wYxZVOHw6Di0Do/gdt8bNqs08w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JAO+9aqU8lBGarPKJTE/9a2i7Lky1A2/iCyzEDiviVW4llVHa
-	CZvMllZptThjJ4p2R0pR9UZVXt1+F1OfS9k/9+SgbFmFMVK+bWxAtsksXD1roGjcM+zzY3zuSEN
-	iiZDn601UfnMDimz658Nmi5G2F9vMPVzNU8o43qsRs6D96q7ak23seJRPJN0IRTBF+w==
-X-Gm-Gg: AZFdTZfUQ4Rg1LocqnpfTYVg3DY/+OwttBrGIWc6WFt2wz+8/YjA6zRHmAV8+c7II7c
-	pGFMuUOYUHHfg+6C+Bh7T44K3clkViFVEjKtDdF71ObkCpL1r1j79FhOX9APAqJpOri0JY03MC/
-	EQiVjS7E9uPlWOYCfuSzH3n8UOSXVf9Rw+28/jNriYaKs12I1zfNyHQ7GEyS1ZGHR8jdQadYGbD
-	458b/ivG/enWLmDBAoSgGf4WY/Oyqd08R9HPBJ2R31FjfEzY5LZL9TO2Do+VVPpOYH0GOmG5vgf
-	wFMxP3ybTWpKkNFstxNQYSA88lPH6Vj/lQAmv3iwKOfhAaQjlrz/0EMtpzX+yVZ3szNpQ+XIA4U
-	0+b9jTzr0gtMgoJu9h0le/A0UMTSsre9tVJZuizyh9BAlBYNA/25ZKiQhEgvDISKnhGR9Zct61t
-	1A
-X-Received: by 2002:a05:6a00:4109:b0:8b6:54c2:a760 with SMTP id d2e1a72fcca58-8c87bcbdd7amr42736545b3a.13.1796283755898;
-        Wed, 02 Dec 2026 23:42:35 -0800 (PST)
-X-Received: by 2002:a05:6a00:4109:b0:8b6:54c2:a760 with SMTP id d2e1a72fcca58-8c87bcbdd7amr42736529b3a.13.1796283755395;
-        Wed, 02 Dec 2026 23:42:35 -0800 (PST)
-Received: from hu-nandam-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm23357959b3a.27.2026.12.02.23.42.32
+        d=1e100.net; s=20260707; t=1796284403; x=1796889203;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=COstC8SWjiv+UesOuPAvVd6DBw2lSDtiQi/rNQ8VdiY=;
+        b=jE3Y+ydH2a0O2lT2fWEuv7L1PU+wEJF1uclPaGrOTsV+5JNXBf46EmVkHJQVVCXVr0
+         gckJN8wa6c+GnKcH7iPJ3/dV/2ogRXiBE+cx30FNKIxW4GUn8fQVun2AveXNFe628p+J
+         IfZQDIrqbd97zYSab2I8pzH4lFmaX/r2qof6gbelE8LLQpvsyUhtIwwK4FuWaMLIUIDm
+         LrHgLDDcLXQq4IUJ3FWcFfyzkjSCNBGnt1zGrdlGedvSfr49RHja8YHl2DYaXPMTqmrn
+         X5vpONZbxw1A9+efUJvAY52UWKk0Q8uSa09vEGESzMDjlB5/Ep21UY5+roK84eUihq7Y
+         WITA==
+X-Forwarded-Encrypted: i=1; AL+hErFIl6K1/JknwM2L8I13hFoNZ/uFBjlCplJFQk+Ur22jwsQGjKdzHZ2kQ5UucQBrLzS7IIaYTHDe4hX0SQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8y/K5o/NYSCL1sn/nMbZ1ASleW3oMc+fgK98LX5fVgyDuc5mzf
+	6jm/Z8dtCr8mOPneOQlzObJaXO6dEj1Shl3xCvR6R49GcuBwhRANHaS+
+X-Gm-Gg: AZFdTZcfOu0bhDyYWhBGNUqYWmiC5eiSQOPmf1+rUXzBn9MDe2tII6zqpkQVX07obaM
+	cw3fvA3FaJvqE4a3Aj3SK+m4/vNiNFa+Bco4MpYzHXzb9ySIqXUpqyxunrktLooSyDzP4pEmIVT
+	wyQbkCysGyKZX856P4ys5vosQpaDc8bt2VIVqml3n/ion3poEJOOCYVGzelAxwcwFLmHV7DU8gj
+	VXUxzeSt07QhiQrIsghyJutOR07lXnGApsHjZOk1ej9HwJ4u6B80qkax0VMwmhCcKTMrDdsCg3q
+	5xQtefa7Pcv9onfK57mbhSwzDiHw+Noisl7SeDLCkmkYT6Rsnsdn7/skhbjdyUNf/t4JMNRXJl+
+	t31wlhugy/HNlDyuFjdB9t7mMGKdlhsTgwdevLFFM2UZUcFspmvw8ikrKF+RKTTCseFzjyPTaB4
+	UDgbbbae3Xb31dem+pmSTRvaXlhmD66ZovHGfdCLBbEHalxh1iV8pHssEt1oQN+gd7ZP+WHYjEk
+	1lVL8CLLwiTbRHSWdz0ZlzNfenXZ9ibZclQr7nTqET4kbe14KE5UPefKCqxlh0xaxR5uM2FWUaq
+	Bh+bnDpFgYf3rSrP1aNoZyxJjyjyYuuDMMN/y5i2G4pLaRYnCGtsWZzKbX8dv+rzjW/GyJ9Hkyk
+	2/SNCVHHJk7GoS6+NaB/Xd/HQyHGM+5XZh62C6HV/k/2jLzKjT+MHq1jZ/A==
+X-Received: by 2002:a05:7022:f509:b0:1a4:4194:fc04 with SMTP id a92af1059eb24-1b5568e4322mr44814449c88.28.1796284402858;
+        Wed, 02 Dec 2026 23:53:22 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm124647762c88.5.2026.12.02.23.53.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:42:35 -0800 (PST)
-From: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 13:11:06 +0530
-Subject: [PATCH 4/4] soundwire: qcom: reconcile a retained peripheral after
- controller re-probe
+        Wed, 02 Dec 2026 23:53:22 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: midi2: serialize the IN endpoint transmit path
+Date: Thu,  3 Dec 2026 16:53:18 +0900
+Message-Id: <20261203075318.2517506-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -116,171 +99,390 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-ak-gt-soundwire-qcom-mmrole-rework-v1-4-046ce68c8b0e@oss.qualcomm.com>
-References: <20261203-ak-gt-soundwire-qcom-mmrole-rework-v1-0-046ce68c8b0e@oss.qualcomm.com>
-In-Reply-To: <20261203-ak-gt-soundwire-qcom-mmrole-rework-v1-0-046ce68c8b0e@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-X-Mailer: b4 0.15.0
-X-Proofpoint-ORIG-GUID: TR91LLy0S9u_9vYo0-RRX2Xaeh5HTg2R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzMCBTYWx0ZWRfX2oPxzalMR8X8
- Ue3ef1YnTHrwh9ya9fiG3H4vSqnU+JZNV1n9qdAvSBI7Gv1sdUtfZqVT2gGiuUhbM8sOv1VNw4A
- ZhDm8mTTKruaaHO3xIlnWvFsBs6nU+c=
-X-Proofpoint-GUID: TR91LLy0S9u_9vYo0-RRX2Xaeh5HTg2R
-X-Authority-Analysis: v=2.4 cv=JLuuIMKb c=1 sm=1 tr=0 ts=6b111d6c cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=Cij_wgMHZUE48VMmQUcA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzMCBTYWx0ZWRfXwekXMX6h8a38
- XzczZR/QqTRnJkm+IY0JNwxNG+il0I2MolSYkOz7azn5MZC6Qe+ISr1zLszgEKI9k09sqXsqzhz
- 2PkP9q3e6H5iaM41J565EOnX9Mqq+IPBSEpV0Egx0PPakchzgVzbxJk9aRyS5hLm5SyB+Q5POfn
- tfZ9K7xOdQJkbd5O5N+kXBVEC5osEdOemVoxBLEZACvHEX7WAEjcnmyYD51CyrfNGTx9mjOWeP4
- y5l2sROJcCm3cIiB+0gYO6sWPHg/ewOC5in8U9rDS2FVR0xXUPS7vklvlI2a5AeaifGaM/ZvkI+
- DOCpGlECZNb0g/4e5RSw0KM91WVvN8CjpjtAHWYnKAaLJjRF4FcDdpDGD2bBjoOXNNvfWjsHFqF
- 3gZ8lAS4nhswXe9lHLQo1uufBtqAM1j/OyiaRyMi0VTpDQUUBAHl75+NJrPpssGSb7otF244vkJ
- ryZKIOCLL3IEqEzuSsg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030030
+Content-Transfer-Encoding: 8bit
 
-Normal SoundWire enumeration binds a peripheral through an attach
-transition: the peripheral asserts an attach interrupt, and the
-controller assigns it a device number and binds it. A peripheral
-that keeps its previously assigned device number across a
-controller unbind/rebind, because it stayed attached throughout,
-never generates that transition, so it is left unbound even though
-it is physically present.
+process_midi1_transmit() and process_ump_transmit() run unlocked from
+both the ALSA output trigger and the IN request completion handler,
+and f_midi2_stop_eps() frees IN requests on SET_INTERFACE without
+serializing against them.
 
-During an ADSP restart, the controller can reprobe while the
-peripheral remains attached with its previous device number.
-Because there is no new attach transition, normal enumeration
-leaves it unbound.
+In MIDI 1.0 mode, two concurrent callers of process_midi1_transmit()
+race on port->pending in process_midi1_pending_buf(), underflowing
+port->pending into a huge memmove(). When SET_INTERFACE calls
+f_midi2_stop_eps() while an IN transmit is running, the request being
+filled is freed under the transmitter.
 
-After the bounded enumeration wait in probe(), check each attached
-device-number slot's SCP DevID for a uniquely matching unbound
-slave, and bind it through the same device-number/status path the
-attach interrupt uses. An already-bound peripheral is left
-unchanged.
+Reproduced on dummy_hcd in altset 0 by writing to the UMP device.
 
-Disable the status interrupt while reconciling the slot state,
-since this reads and can update the same slot-status state the
-threaded status interrupt handler writes.
+OOB write because of the underflow:
 
-This applies to the default and primary roles, the only roles that
-register a bus and reach this point in probe(); the dependent role
-returns earlier and never reaches it.
+[   48.568314][ T9607] ------------[ cut here ]------------
+[   48.568330][ T9607] memmove: detected field-spanning write (size 4294967294) of single field "port->buf" at drivers/usb/gadget/function/f_midi2.c:957 (size 32)
+[   48.568336][    C3] BUG: unable to handle page fault for address: ffffed102908202d
+[   48.568344][ T9607] WARNING: drivers/usb/gadget/function/f_midi2.c:957 at process_midi1_transmit+0x1394/0x1930, CPU#1: midi2_m1_race/9607
+[   48.568383][ T9607] Modules linked in:
+[   48.568395][ T9607] CPU: 1 UID: 0 PID: 9607 Comm: midi2_m1_race Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   48.568411][ T9607] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   48.568420][ T9607] RIP: 0010:process_midi1_transmit+0x13a3/0x1930
+[   48.568441][ T9607] Code: fc 07 0f 86 18 fe ff ff 31 ed e9 eb f2 ff ff e8 f3 10 e7 f9 48 8d 3d 5c c0 7c 0a b9 20 00 00 00 48 c7 c2 80 ea e4 8c 48 89 ee <67> 48 0f b9 3a e9 ed f8 ff ff e8 ce 10 e7 f9 48 8b 04 24 48 8d 78
+[   48.568464][ T9607] RSP: 0018:ffffc9001279f9c0 EFLAGS: 00010293
+[   48.568478][ T9607] RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000020
+[   48.568487][ T9607] RDX: ffffffff8ce4ea80 RSI: 00000000fffffffe RDI: ffffffff92592ac0
+[   48.568496][ T9607] RBP: 00000000fffffffe R08: ffffffff87dc635e R09: 00000000fffffffe
+[   48.568504][ T9607] R10: ffffffff924c579f R11: 0000000000000000 R12: ffff88804841016c
+[   48.568513][ T9607] R13: ffff888048410000 R14: dffffc0000000000 R15: ffff88804841016e
+[   48.568524][ T9607] FS:  00007fc67a40f640(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
+[   48.568536][ T9607] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   48.568545][ T9607] CR2: 00007fc67bc17000 CR3: 000000004b3ca000 CR4: 0000000000350ef0
+[   48.568553][ T9607] Call Trace:
+[   48.568558][ T9607]  <TASK>
+[   48.568568][ T9607]  ? __pfx_process_midi1_transmit+0x10/0x10
+[   48.568587][ T9607]  ? do_raw_spin_lock+0x12b/0x270
+[   48.568603][ T9607]  ? find_held_lock+0x2b/0x80
+[   48.568619][ T9607]  f_midi2_ump_trigger+0x102/0x120
+[   48.568638][ T9607]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   48.568657][ T9607]  snd_rawmidi_write+0x26f/0xc80
+[   48.568683][ T9607]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   48.568701][ T9607]  ? common_file_perm+0x278/0x4f0
+[   48.568725][ T9607]  ? bpf_lsm_file_permission+0x9/0x10
+[   48.568739][ T9607]  ? security_file_permission+0x75/0x230
+[   48.568754][ T9607]  ? rw_verify_area+0xcf/0x6e0
+[   48.568773][ T9607]  vfs_write+0x2b1/0x1140
+[   48.568785][ T9607]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   48.568800][ T9607]  ? __pfx_vfs_write+0x10/0x10
+[   48.568811][ T9607]  ? __fget_files+0x1f1/0x3b0
+[   48.568826][ T9607]  ? __fget_files+0x1fb/0x3b0
+[   48.568841][ T9607]  ksys_write+0x1ef/0x240
+[   48.568863][ T9607]  ? __pfx_ksys_write+0x10/0x10
+[   48.568881][ T9607]  do_syscall_64+0x132/0x7c0
+[   48.568908][ T9607]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   48.568923][ T9607] RIP: 0033:0x45694f
+[   48.568933][ T9607] Code: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 79 8f 03 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 31 44 89 c7 48 89 44 24 08 e8 bc 8f 03 00 48
+[   48.568945][ T9607] RSP: 002b:00007fc67a40f110 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[   48.568958][ T9607] RAX: ffffffffffffffda RBX: 00000000004fe400 RCX: 000000000045694f
+[   48.568966][ T9607] RDX: 0000000000001000 RSI: 00000000004fe400 RDI: 0000000000000003
+[   48.568975][ T9607] RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffde13a563f
+[   48.568983][ T9607] R10: 0000000000000008 R11: 0000000000000293 R12: 00007fc67a40f640
+[   48.568991][ T9607] R13: 0000000000000010 R14: 000000000041ee60 R15: 00007fc679c0f000
+[   48.569003][ T9607]  </TASK>
 
-Co-developed-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+UAF while the host toggles altset 0 and 1 rapidly:
+
+[   37.649231][ T9613] ==================================================================
+[   37.649247][ T9613] BUG: KASAN: slab-use-after-free in process_midi1_transmit+0x165f/0x1930
+[   37.649288][ T9613] Read of size 8 at addr ffff888048083218 by task midi2_m1_race/9613
+[   37.649304][ T9613] 
+[   37.649314][ T9613] CPU: 1 UID: 0 PID: 9613 Comm: midi2_m1_race Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   37.649339][ T9613] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   37.649360][ T9613] Call Trace:
+[   37.649367][ T9613]  <TASK>
+[   37.649374][ T9613]  dump_stack_lvl+0x116/0x1b0
+[   37.649398][ T9613]  print_report+0xf1/0x5c0
+[   37.649418][ T9613]  ? __virt_addr_valid+0x238/0x430
+[   37.649446][ T9613]  ? process_midi1_transmit+0x165f/0x1930
+[   37.649475][ T9613]  kasan_report+0xca/0x100
+[   37.649494][ T9613]  ? process_midi1_transmit+0x165f/0x1930
+[   37.649525][ T9613]  process_midi1_transmit+0x165f/0x1930
+[   37.649558][ T9613]  ? __pfx_process_midi1_transmit+0x10/0x10
+[   37.649587][ T9613]  ? do_raw_spin_lock+0x12b/0x270
+[   37.649610][ T9613]  ? find_held_lock+0x2b/0x80
+[   37.649635][ T9613]  f_midi2_ump_trigger+0x102/0x120
+[   37.649664][ T9613]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   37.649692][ T9613]  snd_rawmidi_write+0x26f/0xc80
+[   37.649716][ T9613]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   37.649737][ T9613]  ? common_file_perm+0x278/0x4f0
+[   37.649767][ T9613]  ? bpf_lsm_file_permission+0x9/0x10
+[   37.649786][ T9613]  ? security_file_permission+0x75/0x230
+[   37.649806][ T9613]  ? rw_verify_area+0xcf/0x6e0
+[   37.649836][ T9613]  vfs_write+0x2b1/0x1140
+[   37.649853][ T9613]  ? __pfx_snd_rawmidi_write+0x10/0x10
+[   37.649876][ T9613]  ? __pfx_vfs_write+0x10/0x10
+[   37.649894][ T9613]  ? __fget_files+0x1f1/0x3b0
+[   37.649917][ T9613]  ? __fget_files+0x1fb/0x3b0
+[   37.649940][ T9613]  ksys_write+0x1ef/0x240
+[   37.649958][ T9613]  ? __pfx_ksys_write+0x10/0x10
+[   37.649980][ T9613]  do_syscall_64+0x132/0x7c0
+[   37.650009][ T9613]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   37.650030][ T9613] RIP: 0033:0x45698f
+[   37.650045][ T9613] Code: 89 54 24 18 48 89 74 24 10 89 7c 24 08 e8 79 8f 03 00 48 8b 54 24 18 48 8b 74 24 10 41 89 c0 8b 7c 24 08 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 31 44 89 c7 48 89 44 24 08 e8 bc 8f 03 00 48
+[   37.650065][ T9613] RSP: 002b:00007f185b0500f0 EFLAGS: 00000293 ORIG_RAX: 0000000000000001
+[   37.650084][ T9613] RAX: ffffffffffffffda RBX: 00000000004fe400 RCX: 000000000045698f
+[   37.650098][ T9613] RDX: 0000000000001000 RSI: 00000000004fe400 RDI: 0000000000000003
+[   37.650110][ T9613] RBP: 00007f185b05012c R08: 0000000000000000 R09: 00007fff022429ef
+[   37.650123][ T9613] R10: 0000000000000008 R11: 0000000000000293 R12: 00007f185b050640
+[   37.650135][ T9613] R13: 0000000000000010 R14: 000000000041eea0 R15: 00007f185a850000
+[   37.650154][ T9613]  </TASK>
+[   37.650161][ T9613] 
+[   37.650164][ T9613] Allocated by task 9578:
+[   37.650173][ T9613]  kasan_save_stack+0x24/0x50
+[   37.650200][ T9613]  kasan_save_track+0x14/0x30
+[   37.650226][ T9613]  __kasan_kmalloc+0xaa/0xb0
+[   37.650251][ T9613]  __kmalloc_cache_noprof+0x2da/0x6e0
+[   37.650272][ T9613]  dummy_alloc_request+0xa9/0x1b0
+[   37.650289][ T9613]  usb_ep_alloc_request+0x6e/0x2e0
+[   37.650308][ T9613]  alloc_ep_req+0x28/0x1e0
+[   37.650333][ T9613]  f_midi2_alloc_ep_reqs+0x19b/0x2c0
+[   37.650361][ T9613]  f_midi2_start_eps+0x23a/0x610
+[   37.650382][ T9613]  f_midi2_set_alt+0x2fc/0x610
+[   37.650403][ T9613]  composite_setup+0xb1b/0x9130
+[   37.650419][ T9613]  configfs_composite_setup+0x10f/0x150
+[   37.650445][ T9613]  dummy_timer+0x12ce/0x35c0
+[   37.650463][ T9613]  __hrtimer_run_queues+0x17f/0xa00
+[   37.650491][ T9613]  hrtimer_run_softirq+0x1c9/0x360
+[   37.650517][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.650541][ T9613]  __irq_exit_rcu+0x184/0x240
+[   37.650563][ T9613]  irq_exit_rcu+0x9/0x30
+[   37.650584][ T9613]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   37.650611][ T9613]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   37.650630][ T9613] 
+[   37.650634][ T9613] Freed by task 0:
+[   37.650642][ T9613]  kasan_save_stack+0x24/0x50
+[   37.650667][ T9613]  kasan_save_track+0x14/0x30
+[   37.650693][ T9613]  kasan_save_free_info+0x3b/0x60
+[   37.650715][ T9613]  __kasan_slab_free+0x61/0x80
+[   37.650730][ T9613]  kfree+0x2ca/0x6e0
+[   37.650747][ T9613]  dummy_free_request+0x56/0x90
+[   37.650763][ T9613]  f_midi2_free_ep_reqs+0x151/0x270
+[   37.650782][ T9613]  f_midi2_set_alt+0x44d/0x610
+[   37.650803][ T9613]  composite_setup+0xb1b/0x9130
+[   37.650818][ T9613]  configfs_composite_setup+0x10f/0x150
+[   37.650840][ T9613]  dummy_timer+0x12ce/0x35c0
+[   37.650858][ T9613]  __hrtimer_run_queues+0x17f/0xa00
+[   37.650884][ T9613]  hrtimer_run_softirq+0x1c9/0x360
+[   37.650910][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.650932][ T9613]  __irq_exit_rcu+0x184/0x240
+[   37.650954][ T9613]  irq_exit_rcu+0x9/0x30
+[   37.650976][ T9613]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   37.651002][ T9613]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   37.651020][ T9613] 
+[   37.651024][ T9613] The buggy address belongs to the object at ffff888048083200
+[   37.651024][ T9613]  which belongs to the cache kmalloc-128 of size 128
+[   37.651039][ T9613] The buggy address is located 24 bytes inside of
+[   37.651039][ T9613]  freed 128-byte region [ffff888048083200, ffff888048083280)
+[   37.651058][ T9613] 
+[   37.651062][ T9613] The buggy address belongs to the physical page:
+[   37.651071][ T9613] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x48083
+[   37.651088][ T9613] flags: 0x4fff00000000000(node=1|zone=1|lastcpupid=0x7ff)
+[   37.651104][ T9613] page_type: f5(slab)
+[   37.651120][ T9613] raw: 04fff00000000000 ffff88801d042a00 dead000000000122 0000000000000000
+[   37.651137][ T9613] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+[   37.651148][ T9613] page dumped because: kasan: bad access detected
+[   37.651157][ T9613] page_owner tracks the page as allocated
+[   37.651163][ T9613] page last allocated via order 0, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 40, tgid 40 (kworker/1:1), ts 37471649956
+[   37.651195][ T9613]  post_alloc_hook+0xff/0x130
+[   37.651214][ T9613]  get_page_from_freelist+0xdf0/0x2a10
+[   37.651234][ T9613]  __alloc_frozen_pages_noprof+0x28b/0x2dd0
+[   37.651257][ T9613]  new_slab+0xb9/0x6b0
+[   37.651278][ T9613]  refill_objects+0x10e/0x3d0
+[   37.651299][ T9613]  __pcs_replace_empty_main+0x35a/0x680
+[   37.651319][ T9613]  __kmalloc_cache_noprof+0x592/0x6e0
+[   37.651339][ T9613]  dummy_urb_enqueue+0xa3/0x9a0
+[   37.651366][ T9613]  usb_hcd_submit_urb+0x266/0x1fe0
+[   37.651391][ T9613]  usb_submit_urb+0x8a6/0x18d0
+[   37.651417][ T9613]  do_submit_urbs_locked.part.0+0x197/0x370
+[   37.651440][ T9613]  submit_io_urbs.part.0+0xac/0x130
+[   37.651462][ T9613]  snd_usb_midi_v2_trigger+0x15f/0x1b0
+[   37.651484][ T9613]  snd_rawmidi_kernel_write1+0x62c/0x8f0
+[   37.651503][ T9613]  ump_req_msg+0x158/0x570
+[   37.651523][ T9613]  snd_ump_parse_endpoint+0x104/0xc90
+[   37.651546][ T9613] page last free pid 24 tgid 24 ts 37070428769 stack trace:
+[   37.651559][ T9613]  __free_frozen_pages+0x75e/0x1190
+[   37.651575][ T9613]  rcu_core+0x5f0/0x1260
+[   37.651597][ T9613]  handle_softirqs+0x20e/0x9e0
+[   37.651619][ T9613]  run_ksoftirqd+0x3a/0x60
+[   37.651640][ T9613]  smpboot_thread_fn+0x2bf/0xb40
+[   37.651658][ T9613]  kthread+0x390/0x4a0
+[   37.651677][ T9613]  ret_from_fork+0xb0c/0xdb0
+[   37.651702][ T9613]  ret_from_fork_asm+0x1a/0x30
+[   37.651725][ T9613] 
+[   37.651729][ T9613] Memory state around the buggy address:
+[   37.651737][ T9613]  ffff888048083100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651751][ T9613]  ffff888048083180: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   37.651764][ T9613] >ffff888048083200: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651774][ T9613]                             ^
+[   37.651783][ T9613]  ffff888048083280: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+[   37.651796][ T9613]  ffff888048083300: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+[   37.651806][ T9613] ==================================================================
+
+Run the transmit path from a work item and serialize it with IN
+request allocation and teardown using a per-endpoint lock.
+
+Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
+Fixes: 8b645922b223 ("usb: gadget: Add support for USB MIDI 2.0 function driver")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
- drivers/soundwire/qcom.c | 71 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+ drivers/usb/gadget/function/f_midi2.c | 58 +++++++++++++++++++++++---
+ 1 file changed, 53 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index b1656412ffab..95d3e4ecd2a9 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -772,6 +772,73 @@ static int qcom_swrm_enumerate(struct sdw_bus *bus)
- 	return 0;
+diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
+index d693de4..dfed71f 100644
+--- a/drivers/usb/gadget/function/f_midi2.c
++++ b/drivers/usb/gadget/function/f_midi2.c
+@@ -42,6 +42,8 @@ struct f_midi2_usb_ep {
+ 	unsigned long free_reqs;	/* bitmap for unused requests */
+ 	unsigned int num_reqs;		/* number of allocated requests */
+ 	struct f_midi2_req_ctx *reqs;	/* request context array */
++	spinlock_t tx_lock;
++	struct work_struct tx_work;
+ };
+ 
+ /* Resources for UMP Function Block (and USB Group Terminal Block) */
+@@ -759,7 +761,7 @@ static void f_midi2_ep_in_complete(struct usb_ep *usb_ep,
+ 		return;
+ 	}
+ 
+-	process_ump_transmit(ep);
++	queue_work(system_highpri_wq, &ep->ep_in.tx_work);
  }
  
-+/* Caller must disable the status IRQ while updating slot state. */
-+static void swrm_reconcile_slaves(struct qcom_swrm_ctrl *ctrl)
+ /*
+@@ -1027,6 +1029,23 @@ static void process_midi1_transmit(struct f_midi2 *midi2)
+ 	}
+ }
+ 
++static void f_midi2_tx_work(struct work_struct *work)
 +{
-+	struct sdw_bus *bus = &ctrl->bus;
-+	u32 slv_status_raw = 0;
-+	int i;
++	struct f_midi2_usb_ep *usb_ep =
++		container_of(work, struct f_midi2_usb_ep, tx_work);
++	unsigned long flags;
 +
-+	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &slv_status_raw);
++	if (!usb_ep->usb_ep)
++		return;
 +
-+	for (i = 1; i <= SDW_MAX_DEVICES; i++) {
-+		u32 slot_status = (slv_status_raw >> (i * SWRM_MCP_SLV_STATUS_SZ)) &
-+				  SWRM_MCP_SLV_STATUS_MASK;
-+		u8 buf[SDW_NUM_DEV_ID_REGISTERS] = {0};
-+		struct sdw_slave *slave, *match = NULL;
-+		struct sdw_slave_id id;
-+		int nmatch = 0, n, all_ok = 1;
-+		u32 recheck_raw = 0, recheck_slot;
-+		u64 addr;
-+
-+		if (slot_status != SDW_SLAVE_ATTACHED)
-+			continue;
-+
-+		mutex_lock(&bus->msg_lock);
-+		for (n = 0; n < SDW_NUM_DEV_ID_REGISTERS; n++) {
-+			if (qcom_swrm_cmd_fifo_rd_cmd(ctrl, i, SDW_SCP_DEVID_0 + n,
-+						      1, &buf[n]) != SDW_CMD_OK)
-+				all_ok = 0;
-+		}
-+		mutex_unlock(&bus->msg_lock);
-+		if (!all_ok)
-+			continue;
-+
-+		/* Match the DevID byte order used by the generic enumerator. */
-+		addr = buf[5] | (buf[4] << 8) | (buf[3] << 16) |
-+		       ((u64)buf[2] << 24) | ((u64)buf[1] << 32) |
-+		       ((u64)buf[0] << 40);
-+		sdw_extract_slave_id(bus, addr, &id);
-+
-+		/* Reconcile only a unique DevID match. */
-+		list_for_each_entry(slave, &bus->slaves, node) {
-+			if (sdw_compare_devid(slave, id) != 0)
-+				continue;
-+			nmatch++;
-+			if (!match)
-+				match = slave;
-+		}
-+		if (nmatch != 1)
-+			continue;
-+
-+		if (!(match->dev_num == 0 && match->status == SDW_SLAVE_UNATTACHED))
-+			continue;
-+
-+		/* Re-check the slot after the SCP reads. */
-+		ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &recheck_raw);
-+		recheck_slot = (recheck_raw >> (i * SWRM_MCP_SLV_STATUS_SZ)) &
-+			       SWRM_MCP_SLV_STATUS_MASK;
-+		if (recheck_slot != SDW_SLAVE_ATTACHED ||
-+		    match->dev_num != 0 ||
-+		    match->status != SDW_SLAVE_UNATTACHED)
-+			continue;
-+
-+		qcom_swrm_set_slave_dev_num(bus, match, i);
-+		qcom_swrm_get_device_status(ctrl);
-+		sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-+	}
++	spin_lock_irqsave(&usb_ep->tx_lock, flags);
++	if (usb_ep->ep)
++		process_ump_transmit(usb_ep->ep);
++	else
++		process_midi1_transmit(usb_ep->card);
++	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
 +}
 +
- static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
- {
- 	struct qcom_swrm_ctrl *ctrl = dev_id;
-@@ -2015,6 +2082,10 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ /* complete handler for MIDI1 EP-in requests */
+ static void f_midi2_midi1_ep_in_complete(struct usb_ep *usb_ep,
+ 					 struct usb_request *req)
+@@ -1043,7 +1062,7 @@ static void f_midi2_midi1_ep_in_complete(struct usb_ep *usb_ep,
+ 		return;
+ 	}
  
- 	wait_for_completion_timeout(&ctrl->enumeration,
- 				    msecs_to_jiffies(TIMEOUT_MS));
-+	/* Serialize reconciliation with the status handler. */
-+	disable_irq(ctrl->irq);
-+	swrm_reconcile_slaves(ctrl);
-+	enable_irq(ctrl->irq);
- 	ret = qcom_swrm_register_dais(ctrl);
- 	if (ret)
- 		goto err_master_add;
-
--- 
-2.34.1
-
+-	process_midi1_transmit(midi2);
++	queue_work(system_highpri_wq, &midi2->midi1_ep_in.tx_work);
+ }
+ 
+ /* complete handler for MIDI1 EP-out requests */
+@@ -1202,6 +1221,9 @@ static int f_midi2_init_ep(struct f_midi2 *midi2, struct f_midi2_ep *ep,
+ /* Free EP */
+ static void f_midi2_free_ep(struct f_midi2_usb_ep *usb_ep)
+ {
++	unsigned long flags;
++
++	spin_lock_irqsave(&usb_ep->tx_lock, flags);
+ 	f_midi2_drop_reqs(usb_ep);
+ 
+ 	f_midi2_free_ep_reqs(usb_ep);
+@@ -1210,6 +1232,7 @@ static void f_midi2_free_ep(struct f_midi2_usb_ep *usb_ep)
+ 	usb_ep->num_reqs = 0;
+ 	usb_ep->free_reqs = 0;
+ 	usb_ep->reqs = NULL;
++	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
+ }
+ 
+ /* Queue requests for EP-out at start */
+@@ -1239,9 +1262,13 @@ static void f_midi2_queue_out_reqs(struct f_midi2_usb_ep *usb_ep)
+ static void f_midi2_stop_eps(struct f_midi2_usb_ep *ep_in,
+ 			     struct f_midi2_usb_ep *ep_out)
+ {
++	unsigned long flags;
++
++	spin_lock_irqsave(&ep_in->tx_lock, flags);
+ 	f_midi2_drop_reqs(ep_in);
+-	f_midi2_drop_reqs(ep_out);
+ 	f_midi2_free_ep_reqs(ep_in);
++	spin_unlock_irqrestore(&ep_in->tx_lock, flags);
++	f_midi2_drop_reqs(ep_out);
+ 	f_midi2_free_ep_reqs(ep_out);
+ }
+ 
+@@ -1250,6 +1277,7 @@ static int f_midi2_start_eps(struct f_midi2_usb_ep *ep_in,
+ 			     struct f_midi2_usb_ep *ep_out,
+ 			     struct usb_function *fn)
+ {
++	unsigned long flags;
+ 	int err;
+ 
+ 	err = f_midi2_start_ep(ep_in, fn);
+@@ -1259,7 +1287,9 @@ static int f_midi2_start_eps(struct f_midi2_usb_ep *ep_in,
+ 	if (err)
+ 		return err;
+ 
++	spin_lock_irqsave(&ep_in->tx_lock, flags);
+ 	err = f_midi2_alloc_ep_reqs(ep_in);
++	spin_unlock_irqrestore(&ep_in->tx_lock, flags);
+ 	if (err)
+ 		return err;
+ 	err = f_midi2_alloc_ep_reqs(ep_out);
+@@ -1456,10 +1486,11 @@ static void f_midi2_ump_trigger(struct snd_ump_endpoint *ump, int dir, int up)
+ 	if (up && dir == SNDRV_RAWMIDI_STREAM_OUTPUT) {
+ 		switch (midi2->operation_mode) {
+ 		case MIDI_OP_MODE_MIDI1:
+-			process_midi1_transmit(midi2);
++			queue_work(system_highpri_wq,
++				   &midi2->midi1_ep_in.tx_work);
+ 			break;
+ 		case MIDI_OP_MODE_MIDI2:
+-			process_ump_transmit(ep);
++			queue_work(system_highpri_wq, &ep->ep_in.tx_work);
+ 			break;
+ 		}
+ 	}
+@@ -2054,11 +2085,21 @@ static int f_midi2_bind(struct usb_configuration *c, struct usb_function *f)
+ }
+ 
+ /* gadget function unbind callback */
++static void f_midi2_cancel_tx_work(struct f_midi2 *midi2)
++{
++	int i;
++
++	cancel_work_sync(&midi2->midi1_ep_in.tx_work);
++	for (i = 0; i < midi2->num_eps; i++)
++		cancel_work_sync(&midi2->midi2_eps[i].ep_in.tx_work);
++}
++
+ static void f_midi2_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
+ 	struct f_midi2 *midi2 = func_to_midi2(f);
+ 	int i;
+ 
++	f_midi2_cancel_tx_work(midi2);
+ 	f_midi2_free_card(midi2);
+ 
+ 	f_midi2_free_ep(&midi2->midi1_ep_in);
+@@ -2706,6 +2747,7 @@ static void do_f_midi2_free(struct f_midi2 *midi2, struct f_midi2_opts *opts)
+ 
+ static void f_midi2_free(struct usb_function *f)
+ {
++	f_midi2_cancel_tx_work(func_to_midi2(f));
+ 	do_f_midi2_free(func_to_midi2(f),
+ 			container_of(f->fi, struct f_midi2_opts, func_inst));
+ }
+@@ -2829,6 +2871,9 @@ static struct usb_function *f_midi2_alloc(struct usb_function_instance *fi)
+ 	mutex_unlock(&opts->lock);
+ 
+ 	spin_lock_init(&midi2->queue_lock);
++	spin_lock_init(&midi2->midi1_ep_in.tx_lock);
++	spin_lock_init(&midi2->midi1_ep_out.tx_lock);
++	INIT_WORK(&midi2->midi1_ep_in.tx_work, f_midi2_tx_work);
+ 
+ 	midi2->func.name = "midi2_func";
+ 	midi2->func.bind = f_midi2_bind;
+@@ -2844,6 +2889,9 @@ static struct usb_function *f_midi2_alloc(struct usb_function_instance *fi)
+ 
+ 	for (i = 0; i < num_eps; i++) {
+ 		ep = &midi2->midi2_eps[i];
++		spin_lock_init(&ep->ep_in.tx_lock);
++		spin_lock_init(&ep->ep_out.tx_lock);
++		INIT_WORK(&ep->ep_in.tx_work, f_midi2_tx_work);
+ 		ep->info = opts->eps[i]->info;
+ 		ep->card = midi2;
+ 		for (blk = 0; blk < SNDRV_UMP_MAX_BLOCKS &&
