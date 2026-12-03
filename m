@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308281;
-	b=PCc+Gf/iGzEd1G4V8HuLgKL8CN2YpqKszXR2yy5xULeLFTbQ69w/mV26GL+rWiL298l3
-	 aARH3TeHb9yogEG9WdH95GKMdjAfXQbD2jpM1jOXGHAFJx1Gun6FQqqr7hsOWdmAoqLMb
-	 4HwsV1OatZ0a+VXU9pnTZtHXvPLIqF/4Tx2aD5lpqXUkLt1FO4Mc6A6EW1NYYT4MnbnCW
-	 ai6wdP1EujwWzSP7CeQFJYeKGZbUGCcInyoOt/2c0vz0sTAwp7l8+D0QIj7LQahOn2zwg
-	 /Wc95/T2SOfwft3R2U9zEaENuU2W+hYDx7u4FwHm9gfnZ4NMWoyxPDPyF3TjhBfsjCA==
+	t=1796308888;
+	b=twC0LLMmgCexaMin9Re6RUJF7ruLqzTqS9nHUsIh6s+k6Bxr/OTn/Xi/bD68SgAVfNBN
+	 1eduB/Di6NIRBR7Omde6e2r8+Ogl/7xnAAhVOgKQpfxVggOLFHgWTcarbEhjV7VVHtD6Y
+	 r0N2PIHEIBWxlnfTE2E5ofvtKpfsIiD86OqgaDXPqEcFZelBYL3tgLxyxoNCQJyW2nkcH
+	 GKRwOSHCjz4vhL1msVu0LmbxdKO4bbztLnHb2Izzrz/QndAdMx+b6GJtwsMDLtEUsJBWK
+	 Ih11o+/H2DwHplb4D9zKdxk8NPgVQ5IOJUNCGBlARJaYWBA3MDVfiagQb+sg5DKhBtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308281;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DAHNEgLHGh+iLDCOY34/sBl3YKReDLNeam4rEG/Nn3Q=;
-	b=iqIXNS47dK3SKR7BGPkIVzmCK/n5VeMRSk4TTJzBbKodH8bi21kxw8M2cfZ1w7WnDSm9
-	 xR6+fDsLxxJKDf4fbu5GOaW10Rxrjf3Z0DrNr8kIlk3j5miLpPQluyj7dW2eyIoEls/GV
-	 p5sJnogTjooqrxzciAam+/oN9cuSgQ/6f/KMfpA9PxmwYMD37BukwPqUyqAHhjMW2Y+32
-	 /rwck7rRgSY3AJP+dNXKUdGtMdqbq9UI/Sg5rE/pXA9LaXHW1tEqMQjZmPqb4od9okyib
-	 PVQWrLJILqNo0DIwYfAzSribxk+SOA4inUYO1YE30tGtu7ZjfkJomQxfy+dcnXlCFBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308888;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=itfRMHoUOw/jz/FDyLalRdS/T8SqUfo1tEmeuO8+mMs=;
+	b=uwHUhW3R/O83VSC03PyowbpBYUxEXNIRWQqUNpQTvks/F37pFBNbFIWaz7PElDV3/aHA
+	 dyyZLhRejUNs6BfEaCxr8LYDSduKr/cMyZoGil1lWjbZSvf/YCGZ3FBcRQ+cTKiuCXj1z
+	 VJTOOzv9BImwXjzzoE4duLh/paqxvk7wWuOzPZJ1HTGD7bovrrxG5r5Xl9+DpT3lxWVGn
+	 1LW5Xf3dAE4A43ik3QJPHK1Q2XCyaP/D7ch/vOjO2Db/luuFRriwhUSnGmdKxMgPKSguz
+	 9MhouEHfK7CyHD5WUbrvUJfADQhB0lqma7ggW9UUlt2LhWcXjsD/AgJHBKO5p57N1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD89nr2D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x;
+	arc=none smtp.remote-ip=91.218.175.68
+Received: from mta0.migadu.com (out-68.mta0.migadu.com [91.218.175.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AFB606A32D;
-	Thu,  3 Dec 2026 14:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7C1606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 14:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7C1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD89nr2D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F4A1F00925;
-	Thu,  3 Dec 2026 14:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308280;
-	bh=DAHNEgLHGh+iLDCOY34/sBl3YKReDLNeam4rEG/Nn3Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FD89nr2D6tT9ycgH1doTKoTLgLcP7JmHvhYjMWbTpc8hwhGOk8Jfgzaz99enqsLTF
-	 0r41Dztjr5HCeZSM34M7jUi2FKUE2ZnOs2o+Ha0PozXCDkKWEKtyzXL/PjZZ3kHcRd
-	 B8BEhaKzKf9PvJ6TfQolZCLZ5HQ68pt4IjQInBXxR8jmJxBztZa0BovgOftw4cFIko
-	 yCsc/OqKkrSlbwXEaDa49q62npXfG8VgnI7o+0V/tZamX/duf1Ygtbv/eZgq30FcBV
-	 MdlRlk8bBMoP8UZhmkeYtqNZU8t5mIl58rwMcRkxcKCn1hyi+JZz6s1F3SiWitwmxE
-	 5nDODu3C3n0wA==
-Message-ID: <sashiko-outbox-247973@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] usb: gadget: midi2: serialize the IN endpoint
- transmit path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jaegyun Lee" <dreams200260@gmail.com>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <20261203135832.3396094-1-dreams200260@gmail.com>
-References: <20261203135832.3396094-1-dreams200260@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:31:20 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bT0e4GPlI85/AvtV4PexXVuQvAj/k6XrbnhUZOceLZU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796308886; v=1; x=1796913686;
+ b=DYyjqu1x/iFJn/GkKduTv4G4v2DhrC8nlrX5yfE6DF/iSA580pGFxq8ygM5tEqwwW6KDjR83
+ s1xuaRqU+bF4qykZ9SH8VjxVrew2SEDwVPrDB0+IdUpN3MqUE+xoPzq3DMmJmFqP0wuVEjmpian
+ raDibzIr8yeu1ECR+nJMsAJ8=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4e54e8b2dd3f838e;
+	Thu, 03 Dec 2026 14:41:26 +0000
+X-Mizu-Trace-ID: 4e54e8b2dd3f838e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e56bdf12-c37f-4876-b902-7810278393c1@linux.dev>
+Date: Thu, 3 Dec 2026 15:32:35 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,76 +57,75 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ sashiko-reviews@lists.linux.dev, Bard Liao
+ <yung-chuan.liao@linux.intel.com>, "Liao, Bard" <bard.liao@intel.com>,
+ Vinod Koul <vkoul@kernel.org>, srini@kernel.org
+Cc: linux-sound@vger.kernel.org,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>
+References: <20261203114833.3096517-1-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-247702@kernel.org>
+ <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+ <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] usb: gadget: midi2: unbounded IRQ-off tx_lock hold in
-  f_midi2_tx_run()
---
 
-commit 4c531e02ef82b71c676e76246bc9dc99b92503af
-Author: Jaegyun Lee <dreams200260@gmail.com>
+>>> Can returning 0 here drop peripheral alerts during runtime resume and
+>>> clock-stop suspend?
+>>>
+>>> pm_runtime_get_if_active(mgr_dev) returns 0 whenever mgr_dev is not
+>>> RPM_ACTIVE, which includes RPM_RESUMING.  In rpm_resume(), mgr_dev stays
+>>> in RPM_RESUMING until the manager's runtime_resume callback returns, and
+>>> calling pm_request_resume(mgr_dev) in that state is a no-op returning
+>>> -EINPROGRESS.
+>>>
+>>> All three in-tree managers (AMD, Intel/Cadence, and Qualcomm) restart
+>>> the
+>>> SoundWire clock and have interrupts enabled while mgr_dev is still in
+>>> RPM_RESUMING.  On AMD, amd_resume_runtime() exits clock stop via
+>>> amd_sdw_clock_stop_exit() while RPM_RESUMING; if a waking peripheral
+>>> reports ALERT, amd_sdw_irq_thread() schedules amd_sdw_work and clears
+>>> ACP_SW_STATE_CHANGE_STATUS_0TO7 and ACP_SW_STATE_CHANGE_STATUS_8TO11.
+>>>
+>>> Returning 0 without clearing SDW_SCP_INT1 drops the alert, and because
+>>> AMD performs no post-resume status re-poll, the peripheral remains
+>>> latched
+>>> in SDW_SLAVE_ALERT with future state-change alerts suppressed.  The same
+>>> loss occurs on clock-stop-mode-0 managers when mgr_dev is RPM_SUSPENDING
+>>> or RPM_SUSPENDED, as pm_request_resume() triggers a deferred resume
+>>> without a wake pulse or post-resume alert re-dispatch.
+>> I didn't realize that this seemingly harmless return 0 could get in the
+>> way of interrupt handling... Ugh.
+>>
+>> It's possible the same problem reported above occurs on Intel hardware.
+>> I vaguely remember that the Cadence IP will only throw an interrupt when
+>> the peripheral status changes from ATTACHED to ALERT. If we return
+>> without dealing with the interrupt registers, it's possible that the
+>> alert is not handled a second time.
+>>
+>> Bard, do you happen to remember the details of the interrupt handling? I
+>> no longer have access to the documentation.
+>> Adding Vinod as well since the bot seems to drop people in To: and CC:
+> ++
+> 
+> The concern is valid. The circular dependency only arises when the
+> manager is in RPM_SUSPENDING: runtime_suspend blocks in cancel_work_sync()
+> waiting for the alert work, while the alert work blocks in
+> pm_runtime_resume_and_get() waiting for the manager's suspend to complete.
+> 
+> For RPM_RESUMING no cancel_work_sync() is in flight, so there is no
+> deadlock risk. The early return for RPM_RESUMING is therefore unnecessary.
+> 
+> @Pierre-Louis :Would restricting the early return to RPM_SUSPENDING only be
+> the right fix in your opinion?
 
-usb: gadget: midi2: serialize the IN endpoint transmit path
-
-This commit adds a per-endpoint spinlock (tx_lock) and work item (tx_work)
-to serialize IN endpoint transmission with request allocation and teardown,
-and defers transmission from IN completion handlers to system_highpri_wq.
-
-> diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/f=
-unction/f_midi2.c
-> index 75036d4d60b35..8f34204a620c7 100644
-> --- a/drivers/usb/gadget/function/f_midi2.c
-> +++ b/drivers/usb/gadget/function/f_midi2.c
-
-[ ... ]
-
-> @@ -1052,6 +1054,26 @@ static void process_midi1_transmit(struct f_midi2 =
-*midi2)
->  	}
->  }
-> =20
-> +static void f_midi2_tx_run(struct f_midi2_usb_ep *usb_ep)
-> +{
-> +	unsigned long flags;
-> +
-> +	if (!usb_ep->usb_ep)
-> +		return;
-> +
-> +	spin_lock_irqsave(&usb_ep->tx_lock, flags);
-> +	if (usb_ep->ep)
-> +		process_ump_transmit(usb_ep->ep);
-> +	else
-> +		process_midi1_transmit(usb_ep->card);
-> +	spin_unlock_irqrestore(&usb_ep->tx_lock, flags);
-> +}
-
-[Severity: High]
-Can holding usb_ep->tx_lock with IRQs disabled across the entire transmit
-loop in f_midi2_tx_run() cause an indefinite IRQ-off stall?
-
-In altset 0, process_midi1_transmit() runs an unbounded loop draining four
-bytes per snd_ump_transmit() call and continues without queueing a request
-when a UMP packet does not convert to MIDI 1.0 (such as a Utility message).
-
-A concurrent writer in snd_rawmidi_kernel_write1() can refill the buffer
-faster than the loop drains it, keeping local IRQs off indefinitely and
-triggering an RCU stall or hard lockup while f_midi2_stop_eps() busy-spins
-on tx_lock.
-
-Even with valid streaming traffic, f_midi2_ep_in_complete() and
-f_midi2_midi1_ep_in_complete() call put_empty_request() without taking
-tx_lock, so cross-CPU completions can keep both transmit loops spinning
-with IRQs disabled for the duration of sustained streaming.
-
-Separately, f_midi2_stop_eps() holds ep_in->tx_lock across
-f_midi2_drop_reqs(ep_out) for the unrelated OUT endpoint, and
-f_midi2_start_eps() holds it across f_midi2_alloc_ep_reqs() while
-allocating up to 32 requests.
-
-Bounding the work done per tx_lock hold and re-queueing tx_work when more
-data remains would avoid holding IRQs off indefinitely.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203135832.3396=
-094-1-dreams200260@gmail.com?part=3D1
+possibly, but I can't think of a race-proof way to do this?
