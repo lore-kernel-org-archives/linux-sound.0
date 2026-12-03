@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305767;
-	b=XWX2p+LtXqdsxpUv1vLUP+GfyhWKDpYb/Ug9gxNIArV1LQ+sa2PneQhWlZwhK0Z0QWy7
-	 CllJ+LYtPPekEI/6hKGnwgAqQX/I4Q6djsZGLPkSjJ7dZX0N7PmDxxR3Y3Gj/z+xCz8Ra
-	 qInmKbPwWd5kP2Dbm79MvcxYsqJzTBzeL3yx3rtmuVQ/CmE3DoFN0KPeVtLHjyIdmGPIg
-	 S06hLQyIheSj23xhBCjqCrtDA+U/Qsa5IXa2w3ZTtX4dqEahetG+stVwRCFZ+l4DA0soh
-	 uhvuq4WcZi6HGh/hxrgfv9DI809snowpoiJ5kyTuzMECR2a0NtfkbhVhTbwG0QRwebA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305767;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=gl6HJKjQe6gESqQ84NQBsgCBcSly1V3HLJk5zcn+LUQ=;
-	b=RLM2nyCE3Wty/tjg66QF8n1uXLhviff56v7o5O8vhUA3vb/oa2yAUmL84fL5BlOhsq/y
-	 BaIH8tFHBny2d5oSo8ZOwohtW+wD8g4h/rwCl0iPhID+FkeUWvRMv/DjNOQuXuOsd0bTQ
-	 JkqIoCIznsvxzx1TtJ+5z8TLglRjlW9G93W8FLL4C5nP2l5S1JCAJE2X6wzEHcU7gbrI2
-	 zOzrVajTXWECqnRffkDh7ehd5Q51px4IT6veGAOMI7YakehEEJqEmsAtz4atiZwT0M3eI
-	 Sx6J9GfnggKnJDLIb8AbGXeZ4G53TL0L8PN4/C3sOgnFj169x9xE34BhHlyJKL3NcGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Qb4xEHcd;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796305927;
+	b=yyWcZtVIT2FEr2VRNPg3CA1Bxtnz74EQ4c3YcL8CcZCSo0HF8m2aVellp8FcPSyzBNc9
+	 tD2JEmKRObLe1JHzT5BrefojUGwYOLQo7TQxEdOsdWgYfEm6PREUGo3tttMza7FbQpw9o
+	 NGG/ySb7fRyeVo7JL3Kiz7W+PW4+1/jhVTSuAeUoPzS6RqZg7axaaOXSey11VtghCe719
+	 M3aMhMzBGh5Ive03oL6fibEWMHwInetT0jsDK/j2uNspTJ0LqHpNTzKL86m8+dHI8gH76
+	 0NxMwBINYTgr1Rq+dAj3bwXiJIVzS3VBRbkd5YL2U8fBCbWTCFJWi+N4n1TXiFjcx5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305927;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+	b=17yXE+7bkB9NIqibyyfOHEbx57ui7FXoZY+RvF0weVqjEleqHrib1guci9odNbdsPHix
+	 XzdrAnB5VrHonE6mbJ3RFU14dzaBf344Oc8OctPt6NBJLTU0rhizcVhwmAS5yw445RGKF
+	 IgkVsY8iHwrxt2ayVDzkpF4IEOInrMAhxO5s3lz5/ku6MwyTMd3H8EpMoDb9xQbQrxWe+
+	 s7Pt3wsbzYR6T6MVo1nkGCAMDNYWcIcxqX5u+CjsTXfuJqnKhF5QUSAitQDpDqRkaoK8a
+	 8Mvkv6YkUmFQUjppEgL0QAJ6Oa3ZtzqCYcaAdU4qfYz77/r5qhaJL0FsNKE7w8BCJ6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PHwWVjnk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.68
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013068.outbound.protection.outlook.com [40.107.201.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F263A606A338
-	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 13:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F263A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143F3606A322
+	for <linux-sound@vger.kernel.org>; Thu,  3 Dec 2026 13:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 143F3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Qb4xEHcd
-DKIM2-Signature:  i=1; m=1; t=1796305765;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:nRH7mrvDjwVj9rW317Rq7rS4XAgu
-   xYc7NMlrCB8Rhu4+hJtMKgrNXmQnsoRWUZ+sLwPyA1QWpmhXy94plMU0wNpYgtVNyt9q5hF90Qc
-   dQv4svgYa+CPzbm/G5wlExfdjh5yeTIUycZoTyDenrsrluqHk8k/qKkPLNHd8v5TRnrcoe3yX7z
-   5WUXbWgZUhMDKK2Jdy7M6q4TpyeQ+nTZrtv7TZ8+1ucNlHHqoINzYZrvMq0daLoNIdJi5mo5Llz
-   Vrsbb0jdEIutTUVYjC0Bfd/kMzYswN9BRu1yYWPxQ7nhikCK0DfwmCG/+qA1ja7OpRFrYJ2wrmk
-   ExQibSw+4gMI9A==;
-Message-Instance:  m=1;
- h=sha256:
-   T/wXisgqEhwyPLHGwwaln+nWe3KKLpBfaf0DELUdfGs=:
-   jqPJ11tv6QLSKF7RhTwcUdg35YrHYkET6mDfx8wsUpY=,
-  sha512:
-   i/WnN0FIMafgx9/Gru5AG13BpsQtuLeTDF6bWN433VKa7JtW0p92wJQmbW7uiv+gz+aWzq1AUDN28/+FdntZGA==:
-   QGsqQu2JNXgA280kalHbtYPl5GrD1zUhD8/M0o7/80oEA0RIdYJ5Yyd8QFW3sLWNk/YIqaEfXIm59dzMcyvf1w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796305732; x=1796910532; i=markus.elfring@web.de;
-	bh=gl6HJKjQe6gESqQ84NQBsgCBcSly1V3HLJk5zcn+LUQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Qb4xEHcdBDtnyU8J0CQV+4xSP24P/bqmdWJgfc3lonbImM+ixfjQqcpXiRO6TBDm
-	 P21q3xLmREvk1eQ05s6Q+6+E37XnnQVx5A0gBUW/UQSOFh/zdCh+ITT9IGsBt2fhN
-	 +gwHWWm/15u+YNecAUdjyIjUCrnrgK7moDO7VFlfKRu7bTdD2pDs3i0WtnGUDBQky
-	 JEkrWuhbBhUFKElTDeDrYA2YYDojy9HH2TmHX/v52WN4SEq76DF0+JASAxzJ+9pCT
-	 xkU0dhQ2d0tX+nhLBmHUNOWLHD9ppwNi3o3Phju3iH8mIk5XMkz/Et7fYBddAVSjc
-	 W88+Jb8XCWeBco8weQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MLifk-1xqe1s0vxI-00V9QW; Thu, 03
- Dec 2026 14:48:52 +0100
-Message-ID: <7b41c702-eae1-493e-ba76-4ca6e3017b7b@web.de>
-Date: Thu, 3 Dec 2026 14:48:44 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PHwWVjnk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KHHsu6sQJ3cEglEzlc/OSrc7RA7Im5ROGcMrooXTbzwNkQZbxnOhX4cAoq+LH28zafeW27UPYe6UjbkRgnae7y+7aBUcpvaGUduzkB+G/dBIYi1Y8Uvtccyk/2IInqADcjpZrJs49dGzEeX2XJ3GSnqcUI8WFr5j8ckTvUhMYyL8IzxX5vnW3UMo7MRJyZmhXO9EejgMLYWQqrcHZBYC58EGsexDc9fyu7kOrOOmDy9O4PHfepEMoY+cVdUWXa6t3jF+3jU2/4WbN3JGPVIpxWQWF5cDqCIjzv62BrCQ6QxD8SOewwAcxWEvmA8QHIQLR2Csl2LRcjebxDc9CNTDQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+ b=qFTmQTjmhlC7OzyYRSNEcDoFXQPDXhw/g74hKqw/6E+gjsSus0PAyqERK27qhignsdCkOUdoRqE6EMhVN1m4LS2IywUJigeZVWzegdbuzy5T1ACQKRFu5jI7nC6dlceyRwKm1x9U4QnXwHuGgQb4fpAIC2vo2TNh5FLOw2E4Sm3f66+lxLlivPj4R/H8TSxt1OF20YinPyMECEb7n/jauoX/2UBi7p4pmZ/z6ujJXbqy8azE0U6dxoG19g+TOquQZea+RVQnA7/Jwtcze4fj0hMlyk54wYXJVioIVGtbQwRejIXL4iCx2LtgcJ8aoqd+c/x5/SwnB5ileJ11x0smCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+ b=PHwWVjnkWxomjDmVkY6qlwxQ4fBkX9UmB1mvg3jVexa6zkPMNtf+TNtC0iYuPSV1ZsryucYlPA9Wf6sWwpefVbzp+GTggHTdarJpHFetTFODQropjRkFMLlfH+X2n6UHOW3irWYU2HuogS2mT8upstl4WQ6qYUTFmdXzEFrVH5k=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by PH7PR12MB7235.namprd12.prod.outlook.com (2603:10b6:510:206::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 13:52:02 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 13:52:01 +0000
+Message-ID: <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Date: Thu, 3 Dec 2026 19:20:46 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ sashiko-reviews@lists.linux.dev, Bard Liao
+ <yung-chuan.liao@linux.intel.com>, "Liao, Bard" <bard.liao@intel.com>,
+ Vinod Koul <vkoul@kernel.org>, srini@kernel.org
+Cc: linux-sound@vger.kernel.org,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>
+References: <20261203114833.3096517-1-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-247702@kernel.org>
+ <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0264.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21c::12) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -79,151 +103,215 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
- linux-sound@vger.kernel.org, linux-tegra@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- patches@opensource.cirrus.com, kernel@pengutronix.de, imx@lists.linux.dev,
- Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
- Jaroslav Kysela <perex@perex.cz>, Jonathan Hunter <jonathanh@nvidia.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Sameer Pujar <spujar@nvidia.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Shawn Guo <shawnguo@kernel.org>, Sugar Zhang <sugar.zhang@rock-chips.com>,
- Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>
-Cc: vulab@iscas.ac.cn, LKML <linux-kernel@vger.kernel.org>
-References: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-Subject: Re: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:l0Zr7ELq6Bxz49AtBoKx5wDZ/q4IPm3FoGRcDrjkF+LmQ1LFYaa
- LNsXZyVkV5hTSCHOYO/Rmi3TNkBVkBY55bdBRxLm/oRnPCrFmJT2rNYnsNRPWsQsFKsvXfg
- D3Kb1BHo9hcxA1aDOzHA3nXzwxfGmuRnIFgagUsanMBFcmbW7qALay/HoyGOe2FHS3gH8j3
- ZlwNDUvOP7fn5SLnEaUvw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:b0V2TND8QrM=;hJ7zDO3TAkq8/0caTUO53DqCO2U
- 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
- bkwDFKyyyxgJT7uPpSOrY=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|PH7PR12MB7235:EE_
+X-MS-Office365-Filtering-Correlation-Id: 67093282-1e2d-4234-a2a4-08df51449b3c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|5023799004|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022113327099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	iypScwHXMiUylIJc44hidmphEI6EgL+uNs1lp1NwiWdTyyi+HKtVgYeUUss+PE5/KJ1AQaZOPcQqoAr6t/774+2OwMX35jXglIVpHaWbFENnomIH0IF7Su7qMhHbskKfa/Dymui1SL3zoicqUvtdR9XN8raDMcRVYKtz6GUS/UgXJ/mYIMQeZlgMH8+52/LxgtQLMMLEAtcFtLCRaGaz1Bty31Z73+youIUPvuFJ17eUdBjwB71FVwPR26PkdcbeJcKCnr7Zd0HeodB1rCCI/imHyM/N3DZKl+vpoqO/8x5JurufIZ51jspzmQv7Cjtq7omC+tmlAeqSaxwe/VSHJqJIRub0F/7GS7AlQedfpFqSsQ3VYBQt+qKt8iEI6HqP8uJTYcAKsVwKC5ZfoCHskGJ0D3V7naAouPobGdq7OojqvYVjJk3WTCmKKVUo4J4hoY2SLLhSYE8bIObw1/ZzKTDVd1vUBHjZxf1Oo7kfVioEeA50Q5vRlcnvtetyWa3L8PPBV2767CDqzlOl4+gDyfFjvGIk3brUH+zHfh8mve3ScAmFn8FMartPYWpUqf11F0BotKKUlKklUIfpe02qp8p9apDcSSckcJ47ygumRKKX69SLV5PDiz4VrmeBH35tCRtqpkfoPzYRrA/+Ya9OMcVsg4W5bE/HYmgOBt8QIBE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022113327099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bXhkVzJJMEVmN25QaW84QU5zdEtPQW9ONDZPUlR6YWQvd01mSEZXMHEzbGNN?=
+ =?utf-8?B?VStmdHlxb25RTXdJdW1ETTdEZVRQdWRKZHBGVjBraENER0xsdDM3cFBkMklq?=
+ =?utf-8?B?c0Q5cStqUzR0MThCUnAzVWliUlFReW9DWWJXMTgrWlRIUDZZNjBrbDRIN21m?=
+ =?utf-8?B?NjRPL2dqNzNOczhJanVxU3IvK2dka3Zld25LaXV5T0ZRTURINWYxRTJ1OFdk?=
+ =?utf-8?B?ZjdkblZuYzcxMFZkbjU4ZEkzZytzbHVONFFhR2pUblhmK2ExY3VZQklna0xU?=
+ =?utf-8?B?NHdVVVdhYlhZVy9wWGpXOXIzcG1qTjJFNWFsRmp6UXJyMVROQThUNUswUGJu?=
+ =?utf-8?B?VkRKRVlaRlY0SjQveWgyV29DVlJnSXFRdEkwemRHRGdBUjJ6K2hnVmNxdXhw?=
+ =?utf-8?B?M25uL3d0SWIrVUNxMktDU2FWMmhObzg3bUJ4Y1FBNFhxcXJIY0dyZ3RKTFM4?=
+ =?utf-8?B?Ky8zWW8zNTVrZUlIVS9Fc0NFWEJXMCt3YkhFY1pEQnU4d1JpL216RVlSS25o?=
+ =?utf-8?B?MjBjSUVza1FCaTR2aEh2MktyTTZmNE8yeStMTWZOellKTk9NN3NFSjdKUmgz?=
+ =?utf-8?B?YWhpeFJzSjlybW5FNTh6cFhXMU04SElLZzM5SG5pVEQ4MjFDYmZGaUZReHRQ?=
+ =?utf-8?B?RTBUTGZkSDl0UktaTDNIRU5LZlcxRWVhUVVkdTlRUHhqOVZiUW5ONHNKa0Vq?=
+ =?utf-8?B?RHBqNndvTFhvekc2YUE2dEREdkVvY2xsL0p2T1lrTFBCcUlZMjViV28zNkQw?=
+ =?utf-8?B?djRIK3h4VnNpK3UvS09mQlNlVkwvVEYyRzJVak0zSWYxOEk5ZEl0cVliWHph?=
+ =?utf-8?B?cEwrZC9kZzVEbUtFZW9LSWExK01FT3BGaHZ1ZHFtQ2lCQVYyNTRaN3hrYmNZ?=
+ =?utf-8?B?cXI2SmtCcmV0aWNhWkZEYlFwTFhXZlRDZ3VMVDJGWUMybC91c05oaTFFaHRx?=
+ =?utf-8?B?aHc3K1VEaUgxMlRSc3NMZzN3SER6R2laQ3Y5bVJ6UHhvWXhwc0Z5bU5tWU5O?=
+ =?utf-8?B?clRZcnBwK0xtQ0ppWDRnSkZ1akJzMlI2c0xxaHVBSndDT0NHdEI5ZnZKVi9N?=
+ =?utf-8?B?OERIOGc3Yys0NnFtdlhNaGtKRld6YTF1dUtTZVE0eE51WmhPMjF0MGpqaGVi?=
+ =?utf-8?B?WVlkd1VjUHhOZzdMTmRmOWdJR1pxenAwblNsc0MwaExJaTlhUUhYMWVNeHhj?=
+ =?utf-8?B?M1pOMEVQWnYwemFFV0gzY24zdzR6czBvQWlNNVA3dmIxOHIwTkxzeE1yNm9D?=
+ =?utf-8?B?Qjl6bENBNFI2bkZ1L3dYbVA4SUhCQ2paNVh2LzExUmR1NFI5a1ZlU2FJTVor?=
+ =?utf-8?B?RkdNQUN6U0tnd0ZoS3d6WGlyak1XODkyeXAzN2k1VWR4YUF2RUJnNEJ6Z2NZ?=
+ =?utf-8?B?NFNnTVkyZnRHRHlzT1kzNjNwTzJiQjVUb3E2biswaHZLbWNNNHA3Q2dJWEJr?=
+ =?utf-8?B?TnFyWU9SMVEySzVqbU5OYlBIRU4xalBGRjNlQU5sQzM2U1N1azc4ZTZNQ3pB?=
+ =?utf-8?B?dXpkUlVLS01vS3Y0Um1vWFRJMVhsU2N0aWdvOWxidjBWMUhBNVFJYTZ5Y1ly?=
+ =?utf-8?B?K2F2dXBhQWhSRldmMFRPNmhYblVhMFhVZVdsTFBDTnhOSDdIK0hCaStiUHlT?=
+ =?utf-8?B?OTI4TUh1NjV4SlIyR0RWaDVvVVhoa2UrdmROSUdIalVpaGZlNElBQnhaWjhB?=
+ =?utf-8?B?S1BQQkxwODNBU1oxUE9kWVUwU2xGcWFyQ3ZaQnB0YmJwQjZSSnV1TmtVWHJw?=
+ =?utf-8?B?bVlWWFdQRmFKUGpVUG9rYzMrUG5kL2I1eHVIeHVmMUhUWE5DVyttNGp4eDRz?=
+ =?utf-8?B?QnNBRUdxV29sYTc2NjMzZzM5bGxPL24rTWdXYmZLTzRUamRtMFBKUnN0aEQz?=
+ =?utf-8?B?Vk1xK3RXVmFMem9CZHlRQmN1UXhQQlhLU1FKN3hEbVdTOUo0ZkVoU2NnZjll?=
+ =?utf-8?B?WUFTRmVXODh5Q2k3UWJNMDVidnQ5bjZSdVlvOWRubEhKb0RPU0dNNWZ2MHd5?=
+ =?utf-8?B?eDB6SHVMSjlZUjByUERVTnQ5dkRSbHlMS1M2dFhLQjJhQi81T25Qb0dMSnJG?=
+ =?utf-8?B?UHZXNWtsZXJYeTlnY2NsTEE5UUFDYzdWOUtiNDVLa0VqSXp3QUFHVFdubXFy?=
+ =?utf-8?B?MUprdDc2WkpzSFdZbE9PTXZ1a1VlWEdQN0kyU0YzUG9hWFlxRGJKYTdOSmxu?=
+ =?utf-8?B?dVFVaTFSOFNpT3lJSC9DRDlVdWpyZ3phZnhPOXcwMUlST05TYmZOTnZiczZa?=
+ =?utf-8?B?YjUzL3FpNzBBMmZWRnQ3OWp3azIyT3NGcWxRcjRHTFM2UFlpREczWWRpRGdS?=
+ =?utf-8?B?bStqMG1JSGRtS09QWTc0clpuNWhwSmszZVBlVGRjK0V6cm11TEZWZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 67093282-1e2d-4234-a2a4-08df51449b3c
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:52:01.7529
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EthXh1jsQegekRL0FK56SsyRx6PpQj+SNzymkGJ/qoOHYqwTlHZp6UnnCkRPqgLRyzYVgibj7NLDaOEqa3f6qA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7235
 
-=E2=80=A6
-> Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
-> ---
-> This also covers the error path fixed by Wentao Liang's patch; only one
-> of the two is needed:
-> https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
->=20
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
->  sound/soc/mxs/mxs-saif.c | 21 ++++++++++-----------
-=E2=80=A6
 
-Please reconsider the placement of tags once more.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n399
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4-rc5#n786
+On 12/3/26 18:32, Pierre-Louis Bossart wrote:
+> On 12/3/26 13:11, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [High] soundwire: bus: early return in sdw_handle_slave_alerts() drops
+>>    alerts
+>> - [High] soundwire: bus: early return in sdw_handle_slave_alerts() hangs
+>>    qcom IRQ
+>> --
+>>
+>> commit 1fc0f1d3eacfdbaa69b03883111cd2662e12323a
+>> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>>
+>> soundwire: bus: use pm_runtime_get_if_active() in sdw_handle_slave_alerts()
+>>
+>> This commit checks the manager device with pm_runtime_get_if_active()
+>> before calling pm_runtime_resume_and_get() on the slave in
+>> sdw_handle_slave_alerts(), requesting an async resume and returning 0
+>> early when the manager is not RPM_ACTIVE.
+>>
+>>> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+>>> index 15c66effbf4f4..82d4902be0c9e 100644
+>>> --- a/drivers/soundwire/bus.c
+>>> +++ b/drivers/soundwire/bus.c
+>>> @@ -1667,15 +1667,55 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+>>>   	u8 buf, buf2[2];
+>>>   	bool parity_check;
+>>>   	bool parity_quirk;
+>>> +	bool have_pm_ref = false;
+>>> +	bool have_mgr_ref = false;
+>>> +	struct device *mgr_dev = slave->bus->dev->parent;
+>>>   
+>>>   	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+>>>   
+>>> -	ret = pm_runtime_get_sync(&slave->dev);
+>>> +	ret = pm_runtime_get_if_active(mgr_dev);
+>>> +	if (ret == 0) {
+>>> +		/*
+>>> +		 * Paranoia check based on code analysis: this path is only
+>>> +		 * functionally significant when the manager is in RPM_SUSPENDING.
+>>> +		 * In that state, runtime_suspend() may be blocked in
+>>> +		 * cancel_work_sync() waiting for this work to finish, while this
+>>> +		 * work would block in pm_runtime_resume_and_get() waiting for the
+>>> +		 * manager to complete its suspend - a circular dependency that
+>>> +		 * neither side can break. Returning early breaks the deadlock.
+>>> +		 *
+>>> +		 * In RPM_RESUMING or RPM_SUSPENDED the early return is harmless.
+>>> +		 * This issue has not been observed in practice; it is identified
+>>> +		 * through code analysis.
+>>> +		 *
+>>> +		 * Request an async resume as a best-effort recovery: for
+>>> +		 * wake-capable CLK_STOP_MODE peripherals the clock-stop wake
+>>> +		 * mechanism re-asserts the alert after manager resumes; for other
+>>> +		 * peripherals pm_request_resume() ensures the manager does not
+>>> +		 * remain suspended after completing the ongoing suspend.
+>>> +		 */
+>>> +		pm_request_resume(mgr_dev);
+>>> +		dev_warn(&slave->dev, "Alert deferred: manager not RPM_ACTIVE\n");
+>>> +		return 0;
+>>> +	}
+>> [Severity: High]
+>> Can returning 0 here drop peripheral alerts during runtime resume and
+>> clock-stop suspend?
+>>
+>> pm_runtime_get_if_active(mgr_dev) returns 0 whenever mgr_dev is not
+>> RPM_ACTIVE, which includes RPM_RESUMING.  In rpm_resume(), mgr_dev stays
+>> in RPM_RESUMING until the manager's runtime_resume callback returns, and
+>> calling pm_request_resume(mgr_dev) in that state is a no-op returning
+>> -EINPROGRESS.
+>>
+>> All three in-tree managers (AMD, Intel/Cadence, and Qualcomm) restart the
+>> SoundWire clock and have interrupts enabled while mgr_dev is still in
+>> RPM_RESUMING.  On AMD, amd_resume_runtime() exits clock stop via
+>> amd_sdw_clock_stop_exit() while RPM_RESUMING; if a waking peripheral
+>> reports ALERT, amd_sdw_irq_thread() schedules amd_sdw_work and clears
+>> ACP_SW_STATE_CHANGE_STATUS_0TO7 and ACP_SW_STATE_CHANGE_STATUS_8TO11.
+>>
+>> Returning 0 without clearing SDW_SCP_INT1 drops the alert, and because
+>> AMD performs no post-resume status re-poll, the peripheral remains latched
+>> in SDW_SLAVE_ALERT with future state-change alerts suppressed.  The same
+>> loss occurs on clock-stop-mode-0 managers when mgr_dev is RPM_SUSPENDING
+>> or RPM_SUSPENDED, as pm_request_resume() triggers a deferred resume
+>> without a wake pulse or post-resume alert re-dispatch.
+> I didn't realize that this seemingly harmless return 0 could get in the
+> way of interrupt handling... Ugh.
+>
+> It's possible the same problem reported above occurs on Intel hardware.
+> I vaguely remember that the Cadence IP will only throw an interrupt when
+> the peripheral status changes from ATTACHED to ALERT. If we return
+> without dealing with the interrupt registers, it's possible that the
+> alert is not handled a second time.
+>
+> Bard, do you happen to remember the details of the interrupt handling? I
+> no longer have access to the documentation.
+> Adding Vinod as well since the bot seems to drop people in To: and CC:
+++
 
-Regards,
-Markus
+The concern is valid. The circular dependency only arises when the
+manager is in RPM_SUSPENDING: runtime_suspend blocks in cancel_work_sync()
+waiting for the alert work, while the alert work blocks in
+pm_runtime_resume_and_get() waiting for the manager's suspend to complete.
+
+For RPM_RESUMING no cancel_work_sync() is in flight, so there is no
+deadlock risk. The early return for RPM_RESUMING is therefore unnecessary.
+
+@Pierre-Louis :Would restricting the early return to RPM_SUSPENDING only be
+the right fix in your opinion?
+>
+>> [Severity: High]
+>> Does this early return deadlock swrm_runtime_suspend() and hang
+>> qcom_swrm_irq_handler() on Qualcomm managers?
+Adding Srinivas from Qualcomm to this thread for confirmation.
+
+Based on our code walkthrough of swrm_runtime_suspend(), when
+clock_stop_not_supported is set, we do not see a disable_irq(ctrl->irq)
+call. Instead the function calls clk_disable_unprepare(ctrl->hclk)
+followed by enable_irq(ctrl->wake_irq). Our understanding is that once
+clk_disable_unprepare() stops the hardware clock, register reads in
+qcom_swrm_irq_handler() return 0, intr_sts_masked becomes 0, and the
+do-while loop exits — so the hang and spin described above would not
+occur. This looks like a false positive. Srinivas, please correct us if
+our understanding of the Qualcomm code path is wrong.
+
+The unratelimited dev_warn() flooding concern raised above is valid
+regardless, and will be addressed in the next revision.
+>>
+>> kworker / PM                            qcom_swrm_irq_handler()
+>> swrm_runtime_suspend()                  [SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ]
+>>    /* ctrl->dev is RPM_SUSPENDING */     do {
+>>    /* clock_stop_not_supported: */         sdw_handle_slave_status()
+>>    /*   skips sdw_bus_clk_stop() */          sdw_handle_slave_alerts()
+>>    disable_irq(ctrl->irq)                      pm_runtime_get_if_active() == 0
+>>      <-- blocks forever                        dev_warn(...); return 0;
+>>                                            /* SDW_SCP_INT1 never cleared */
+>>                                            clear & re-read INTERRUPT_STATUS
+>>                                          } while (intr_sts_masked);
+>>                                            <-- spins forever
+>>
+>> swrm_runtime_suspend() never masks SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
+>> and skips sdw_bus_clk_stop() when ctrl->clock_stop_not_supported is set
+>> (for any peripheral with clk_stop_mode1).  With PING frames still running
+>> and SDW_SCP_INT1 left uncleared, SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
+>> stays asserted on every loop iteration, flooding unratelimited dev_warn()
+>> messages while disable_irq() blocks forever waiting for the IRQ thread.
+>>
+
