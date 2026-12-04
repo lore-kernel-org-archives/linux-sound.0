@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355662;
-	b=dpV3yMw6R25vTEkl8pDr3apverBwrLxPq5w7QacubsFlnonSkVWHpRVxh/Kt1NoE9gkd
-	 V9155R2DrbQShLMSWLgxkwsVgmzsoB3laurM4tnNd8quSR2KY5ilGPhMHBWYYC3MhNvGY
-	 I5BKNBiUBYPg+K/MLCQYpXbGmy0wxXFUvKfewPMUhC2IdJqE4IMi/9+Fu+ar6bsv6Nnwm
-	 Z8INxVP8AHq7+RZ+HgTs7ZvgwtgvitWiHThZW9BraMC9VgHThRBb4pbTNxZFRY55F49O6
-	 duTG40A0lvQBp2UBH3Wl6xD1Tny32ZvEyOHvpMz2f3DSa649fnzpr3/TiACobIRKlMA==
+	t=1796358093;
+	b=RF4QuwB5rvN4KsaFpnFYXaE+pqjgu/qEbXyO6USPJTB1SoprSEJJRcIlAhSkF1fJukOR
+	 1ey4MWPmEkHDe7v8Sp9S8/d1gKAi9C00pkzDi7M3RZxqT5Jim1WF45hKft6HNfVhiNBEp
+	 fKoeHzxGNjA4vXn97pqluEzJ9qvbwEAN0fiFaprZiV259hf7d5bmy3gwNEcTwuDBlkqab
+	 tpshinvM6NpEQA1a/C4tBmeH5MHcAyUQH4QWy/eBiYHwBnTnyh88o3B/SJwhfevTkwAq5
+	 C8EeBRAcPajfp683yYnDd56kPCwEmQM6/tUJvZm8CcQjpHbhymbpn9DHUgZyLvnDybQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355662;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KLBEbb5dpkFzw/ORqzMJ9MfIP1nwqR560Cs9b1hJs2c=;
-	b=soHR8pCi9EmJdXUy/o17W6lMv3VI5/3Q2UUKnZQPJbuN2Yn1OjdQTOcAhuquaRB6aSri
-	 i8zRKaaiqyAOESX99NTvTCrQmQU8jXdAUKEruyAnQfepBzZKuTHLbhf9Epwq/1d5BM9I+
-	 W/CfWGHDT4D80eTVshGef4Fgd62VfAKwDhGKRKfdFyFflmXSZYwl2lwJCgl5tY2Nsq6G2
-	 7EofnTh44FZZDaUFGag7jREt9AVf7zV19BfC5WtB8XF4H1k7k4Cz29QAEggqZ3KGDwHE7
-	 3MjYlXo9r9X5F2hFaCwo9Wr/8Bpy+va8OY1Hvrun8+sQLFxHBrE4Gq8g9G5jn+Sv8IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+	b=DUfZq581n495pTkzR95zTAXc1EM5dfBVYA37KNNUZ/obsAyJLfRxa39NyeVJyHQaz/M0
+	 zr4jlORYGTh9BxSYEgVXGnE3QT+vg3+Oocr7OZADbhRt+0hIY4ULZdYxT2k+V44evoO4/
+	 Ffarnzqc7ACg5LSeZiPpjqGZByZ0a1z2waphbfPvAU2XMJlxpQUFX1yWIGEH/QU1hvpjI
+	 glB0cbdqxDOoci0tA5/yAqGjE077QpLn3adngxabW/BLKKOTL4iohgzSdHlmhB7jZ8F96
+	 KOp3JJOy13uQUHx34Gu5sv3tZf/a87MGDFt8yfPo05DKSl/D9K1KeDj2VVZ+MnM8otg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5A7h7ep;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C641606A322
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 03:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4ADA606A336
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 04:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4ADA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5A7h7ep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FDFE1F000C2;
-	Fri,  4 Dec 2026 03:41:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355662;
-	bh=KLBEbb5dpkFzw/ORqzMJ9MfIP1nwqR560Cs9b1hJs2c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B5A7h7epQrHExkaZerwsdUBc8VZ71TnoGOu71RiHQFHyL8urYLJzvtUdw2S4DyvXy
-	 an6tMvZuMBNXDZ+FKZhQ7JuzoTI6KTkNgEIaq1zZceexIaRmadybKnkh2tR8qPNOS0
-	 1OjYEatnSXOycmRBwejRrwSHCnix5lqKBLnRcYsK3rDKK+lu+c2fCaGKR8nemUQz66
-	 aGhrdq0kpUqVOe9ZAIlW0e1fOYOvELwFxd33zaoX6doPeZyyYmPJv3Lfm1dv1b2IuI
-	 YGlaWOkGD20eUnlquulWzxIHexmy4uB6DtO5CHtxqjF3RZP+qzyBroxHXtjK5p/Q1A
-	 o9sTVYvlK6uaA==
-Message-ID: <sashiko-outbox-249065@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
-References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
- <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 03:41:01 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so262048b3a.3
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 20:21:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796358092; x=1796962892; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+        b=WR7z9l9cS0HhNFVGHfZ3EmF+Ma7RwLDWlpgrQOaKUKVFBDwdfTlXasPIfDK8L56cLP
+         mBqtdAXtG9SSbQ4Zqfrzt4Wa+3sdO86u4hB2jfTqEeoXittwUdWrrRpu3eJikNfZarYt
+         Qc941/+syVTKiml1Gp9bAXHw6kSeoTDIRdZgbcG5fev5lyiFyYbPeeDqwGMSU2eRqBaY
+         vaMfGlFVkuOKH4oRGK5/iP09hMN97yNt2k0Yset3VZCzDNEOpW0HEPMVHx53j4iOo2VA
+         qeNWBRX+waa2gwtIeTuHHhIe8mST5aQRdDM09DUnUKWf6S72lbJ+pNl2fY9UYg00Dv3D
+         qvNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796358092; x=1796962892;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+        b=rwuVIojiQAuWGZwn+7WzR+bGhBwYdV+yMQWR0jOz0jdFZkB6MdrTVI88nL14KUJPbD
+         aH+Y4E1AEYAREMR7CkoIeVaozodG01atPt9AOGUaIvByntzmAR7g25gsDkCPh1i8YWvE
+         L2NqJkfJY0qFghI2p0aUfNzX0fnPQmdUY+CZ88Ufrwa4aaIAxJlN2ImahsGuuNnzArl1
+         kT0wnFDUdhaZ6oTfp1jm9ZqjB4uI0utRxUVHjxM2NbgCTOrbNHO9EjLhXveF41WDvCed
+         Vb1e9om7VjIKqEIP952rxKNWYRg/lTq35N5aStcO6dwL9QULJRXuN+7krO3eGqx5LLxT
+         asjA==
+X-Forwarded-Encrypted: i=1; AL+hErG5v7jqb7fcP7fGIHP7rOrtgtjdxWL1oPC4sqyfTWGFYqoFBTjg+obDqZEJH3pGZ3/TzwVDURLOklt3NQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/Ypo9nTIKNX96l+xqVT9hec8PmkFiWYM9UhaLMwWOL9QKlehK
+	NRUxPGSjxiBNHdveAloYw76rVWbAGJ/cqEB0xgFnyNRDGry61h6KsNyW0uib0wqonnsZzQ==
+X-Gm-Gg: AZFdTZdLVeVycn7X+fu4BUZt6E0FkJwjEO1Ia7HU5VCy+DR74hH8T2bViVyPWogO/+E
+	SHeMd8TSZ9O216hfCuNowi4Y16AJVQ7OCzPFLZtGwbIwYSvg+438+2lGH1hvGHhCgA23GZJdh0Y
+	jdv7O9P21he7Tpt/dELVq8/Y8kXKmDv6G7WElSOIE1j2QFWOXE/DprmXWQBmXJ+2pzeIIl5m8qn
+	fO02Y+/ppMYuBlfqenOcD9eu4wKI99JSJalxYZUsWhLf719KE2oADLf2pi9jbprT+0oPGEUc7Vw
+	4JK/H+Gv+GiOf84sTzI1lG/g2WTvIVcKOjt92a6M0lJdsHF87ogL8bPmSP1Z9Q/NMsn1wgF0TR7
+	CS5f9INQMS6/ow8bl3VGY+bB8owb/Vf/xRf+si49Vou8fdquJ3T6UaQpy/wL3ch0WRbYTKOQ8Sm
+	erb9jOq9+q68bWpiOHaZpV/Pe7+JtBKPhIICvqsmLPtIlSSBGfGWf8t/ZKZBHcJ71X2j101dHqg
+	BCR1Tf2bjVzsN3soxgMgmvZsmUl1Tagw5M0up7Nrmh/Wo04j4ADvVhBY8N9WNO0bWI2WixjuNTI
+	AlMaG7rIAJinyFnd8c50CGKdhR89bu4eXRDYk8n8Eyi/wi+HO7zLM5GfTfFWTv1jPnZEVr09ztK
+	VxSmZEURDoR/Rx8RDC0emLsbj6+TSREDQ0Il+RUZC3qavav3y
+X-Received: by 2002:a17:90b:2710:b0:3b4:1982:473b with SMTP id 98e67ed59e1d1-3b5e0600de4mr562833a91.18.1796358092001;
+        Thu, 03 Dec 2026 20:21:32 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm628326b3a.15.2026.12.03.20.21.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 20:21:31 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: rt5645: stop jack detection on component remove
+Date: Fri,  4 Dec 2026 12:21:25 +0800
+Message-Id: <20261204042125.412564-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203085309.2392653-1-shunsheng1218@gmail.com>
+References: <20261203085309.2392653-1-shunsheng1218@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,214 +101,277 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: omap-mcbsp: data race in omap_mcbsp_slot_rate_refine()
-- [Medium] ASoC: omap-mcbsp: sysclk state corrupted on error in
-  set_dai_sysclk()
-- [Medium] ASoC: omap-mcbsp: stale sysclk_id and in_freq left in
-  omap_mcbsp_remove()
-- [Medium] ASoC: omap-mcbsp: set_tdm_slot() latches dynamic slots and
-  blocks post-hw_free
---
+rt5645_i2c_probe() requests the codec IRQ and initializes
+btn_check_timer and jack_detect_work, but rt5645->component and the
+card-owned snd_soc_jack pointers are only valid while the ASoC
+component is bound.  If the sound card is unbound while the I2C device
+stays bound, rt5645_remove() leaves rt5645->component, the jack
+pointers, btn_check_timer, and jack_detect_work active.  A pending or
+IRQ-triggered rt5645_jack_detect_work() can then dereference freed card
+or jack state.
 
-commit 730349fbef80ded0ca4e7f899480736b5797d744
-Author: Joseph Telaak <joseph@telaak.dev>
+A few paths also touch this state without consistent locking:
+- rt5645_probe() publishes rt5645->component before eq_param is
+  allocated.
+- rt5645_set_jack_detect() updates the jack pointers without holding
+  jd_mutex or checking rt5645->component.
+- rt5645_jack_detect_work() checks rt5645->component and reads the jack
+  pointers outside jd_mutex, while holding jd_mutex across
+  snd_soc_jack_report() in the jd_mode == 0 path.
+- rt5645_sys_resume() calls rt5645_jack_detect_work() directly instead
+  of queuing it, so cancel_delayed_work_sync() cannot wait for it.
 
-ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+Protect rt5645->component and the jack pointers with jd_mutex across
+probe, remove, rt5645_set_jack_detect(), and rt5645_jack_detect_work().
+In rt5645_jack_detect_work(), snapshot the jack pointers under jd_mutex
+and call snd_soc_jack_report() after dropping the lock in all jd_mode
+paths so a jack notifier re-entering rt5645_set_jack_detect() cannot
+deadlock.  Pair WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func
+between the jd_mutex writers and rt5645_set_bias_level(), which runs
+under card->dapm_mutex and cannot take jd_mutex without inverting the
+lock order.  In rt5645_sys_resume(), queue jack_detect_work under
+jd_mutex and flush it outside the lock to keep the synchronous
+post-resume CBJ detection from commit aa98697c7dbd ("ASoC: rt5645:
+improve the depop sequences of CBJ detection") while letting
+rt5645_remove() drain it along with btn_check_timer.
 
-This commit implements the set_tdm_slot() DAI op for omap-mcbsp so generic
-cards such as simple-audio-card can configure a frame of slots x slot_width
-bit clocks and let hw_params() compute the SRG divider per sample rate.
+Fixes: f3fa1bbd836a ("ASoC: rt5645: Add headset detect function")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+---
+Changes in v2:
+- Use WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func between the
+  jd_mutex writers (rt5645_set_jack_detect(), rt5645_remove()) and
+  rt5645_set_bias_level() under card->dapm_mutex to avoid a data race
+  without inverting the jd_mutex -> dapm_mutex lock order.
+- Keep calling rt5645_irq(0, rt5645) unconditionally in
+  rt5645_set_jack_detect() so clearing all jack pointers preserves the
+  existing behavior.
+- v1: https://lore.kernel.org/r/20261203085309.2392653-1-shunsheng1218@gmail.com/
 
-> diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
-> index 6e0c7d7359f49..0f3925622106b 100644
-> --- a/sound/soc/ti/omap-mcbsp.c
-> +++ b/sound/soc/ti/omap-mcbsp.c
-> @@ -759,12 +759,242 @@ static int omap_mcbsp_hwrule_min_buffersize(struct=
- snd_pcm_hw_params *params,
->  	return snd_interval_refine(buffer_size, &frames);
->  }
+Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on broonie/sound.git
+for-linus and for-next, and does not conflict with my separate I2C
+probe-error patch ("ASoC: rt5645: stop timer and delayed works on probe
+error").
 
-[ ... ]
+I don't have physical rt5645/rt5650 hardware, so I tested this in QEMU
+(x86_64, KASAN + PROVE_LOCKING) using the in-tree snd-soc-rt5645.ko
+with a virtual I2C bus, virtual IRQ, and virtual ASoC card:
+- card unbind with I2C still bound (jd_mode 0 and 1), mid-work I2C
+  stall during RT5650 button polling, and rt5645_sys_resume() racing
+  with rt5645_remove() all hit KASAN slab-UAF on the unmodified driver
+  and pass cleanly with this patch;
+- also checked post-resume synchronous CBJ completion, concurrent
+  rt5645_set_jack_detect() (both set and clear-all-NULL) vs
+  rt5645_remove(), jack notifier re-entry into rt5645_set_jack_detect(),
+  card rebind, both card/I2C teardown orders, and concurrent
+  rt5645_set_bias_level() vs rt5645_set_jack_detect() (0 KASAN or
+  lockdep warnings).
+Calling snd_soc_jack_report() on the snapshotted pointers after
+dropping jd_mutex relies on the ASoC card keeping snd_soc_jack alive
+until component remove finishes, which matches the in-tree rt5645
+machine drivers and soc_cleanup_card_resources().  Build-tested on
+x86_64 and arm64 with W=1 (0 warnings).
 
-> +static int omap_mcbsp_slot_rate_refine(struct snd_pcm_hw_params *params,
-> +				       struct omap_mcbsp *mcbsp, int stream)
-> +{
-> +	struct snd_interval *rate =3D hw_param_interval(params,
-> +						      SNDRV_PCM_HW_PARAM_RATE);
-> +	unsigned int list[ARRAY_SIZE(omap_mcbsp_slot_rates)];
-> +	unsigned int n;
-> +
-> +	/* Slots cleared since open: no rates to compute */
-> +	if (!omap_mcbsp_slots_on(mcbsp))
-> +		return 0;
-> +	/* Both directions share the sample rate generator */
-> +	if (omap_mcbsp_slot_other(mcbsp, stream))
-> +		return snd_interval_list(rate, 1, &mcbsp->slot_rate, 0);
-> +	/* A sysclk a card sets in hw_params() is checked there */
-> +	if (!mcbsp->sysclk_static || !omap_mcbsp_slot_sysclk(mcbsp))
-> +		return 0;
-> +
-> +	n =3D omap_mcbsp_slot_rate_list(mcbsp, list);
-> +	return snd_interval_list(rate, n, list, 0);
-> +}
+AI assistance: Claude and Gemini helped trace the component, resume,
+and bias-level races, extend the QEMU test module, and draft the v2
+changelog.  I reviewed the locking, test logs, and final diff myself.
+ sound/soc/codecs/rt5645.c | 103 ++++++++++++++++++++++++++------------
+ 1 file changed, 70 insertions(+), 33 deletions(-)
 
-[Severity: Medium]
-Can omap_mcbsp_slot_rate_refine() race with concurrent hw_params(),
-hw_free(), or set_tdm_slot() calls on the opposite direction?
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index e14b66d3118da..f0ee6fc0d78cb 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3103,7 +3103,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
+ 		if (snd_soc_dapm_get_bias_level(dapm) == SND_SOC_BIAS_OFF) {
+ 			snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1140);
+ 			msleep(40);
+-			if (rt5645->en_button_func)
++			if (READ_ONCE(rt5645->en_button_func))
+ 				queue_delayed_work(system_power_efficient_wq,
+ 					&rt5645->jack_detect_work,
+ 					msecs_to_jiffies(0));
+@@ -3112,7 +3112,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
+ 
+ 	case SND_SOC_BIAS_OFF:
+ 		snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1100);
+-		if (!rt5645->en_button_func)
++		if (!READ_ONCE(rt5645->en_button_func))
+ 			snd_soc_component_update_bits(component, RT5645_GEN_CTRL1,
+ 					RT5645_DIG_GATE_CTRL, 0);
+ 		snd_soc_component_update_bits(component, RT5645_PWR_ANLG1,
+@@ -3278,19 +3278,27 @@ int rt5645_set_jack_detect(struct snd_soc_component *component,
+ {
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
+-	rt5645->hp_jack = hp_jack;
+-	rt5645->mic_jack = mic_jack;
+-	rt5645->btn_jack = btn_jack;
+-	if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
+-		rt5645->en_button_func = true;
+-		regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
+-				RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
+-		regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
+-				RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
+-		regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
+-				RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return -ENODEV;
++
++		rt5645->hp_jack = hp_jack;
++		rt5645->mic_jack = mic_jack;
++		rt5645->btn_jack = btn_jack;
++		if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
++			WRITE_ONCE(rt5645->en_button_func, true);
++			regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
++					   RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
++			regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
++					   RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
++			regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
++					   RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++		} else {
++			WRITE_ONCE(rt5645->en_button_func, false);
++		}
++
++		rt5645_irq(0, rt5645);
+ 	}
+-	rt5645_irq(0, rt5645);
+ 
+ 	return 0;
+ }
+@@ -3320,12 +3328,13 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ {
+ 	struct rt5645_priv *rt5645 =
+ 		container_of(work, struct rt5645_priv, jack_detect_work.work);
++	struct snd_soc_jack *hp_jack, *mic_jack, *btn_jack = NULL;
+ 	int val, btn_type, gpio_state = 0, report = 0;
+ 
+-	if (!rt5645->component)
+-		return;
+-
+ 	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return;
++
+ 		switch (rt5645->pdata.jd_mode) {
+ 		case 0: /* Not using rt5645 JD */
+ 			if (rt5645->gpiod_hp_det) {
+@@ -3336,11 +3345,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 					gpio_state);
+ 				report = rt5645_jack_detect(rt5645->component, gpio_state);
+ 			}
+-			snd_soc_jack_report(rt5645->hp_jack,
+-					    report, SND_JACK_HEADPHONE);
+-			snd_soc_jack_report(rt5645->mic_jack,
+-					    report, SND_JACK_MICROPHONE);
+-			return;
++			goto report_jack;
+ 		case 4:
+ 			val = snd_soc_component_read(rt5645->component, RT5645_A_JD_CTRL1) & 0x0020;
+ 			break;
+@@ -3407,14 +3412,20 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 						      RT5645_INT_IRQ_ST, 0x1, 0x0);
+ 			rt5645_jack_detect(rt5645->component, 0);
+ 		}
++
++		if (rt5645->en_button_func)
++			btn_jack = rt5645->btn_jack;
++report_jack:
++		hp_jack = rt5645->hp_jack;
++		mic_jack = rt5645->mic_jack;
+ 	}
+ 
+-	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
+-	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
+-	if (rt5645->en_button_func)
+-		snd_soc_jack_report(rt5645->btn_jack,
+-			report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+-				SND_JACK_BTN_2 | SND_JACK_BTN_3);
++	snd_soc_jack_report(hp_jack, report, SND_JACK_HEADPHONE);
++	snd_soc_jack_report(mic_jack, report, SND_JACK_MICROPHONE);
++	if (btn_jack)
++		snd_soc_jack_report(btn_jack,
++				    report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
++				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
+ }
+ 
+ static void rt5645_rcclock_work(struct work_struct *work)
+@@ -3450,8 +3461,6 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
+-	rt5645->component = component;
+-
+ 	switch (rt5645->codec_type) {
+ 	case CODEC_TYPE_RT5645:
+ 		snd_soc_dapm_new_controls(dapm,
+@@ -3493,6 +3502,9 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (!rt5645->eq_param)
+ 		return -ENOMEM;
+ 
++	scoped_guard(mutex, &rt5645->jd_mutex)
++		rt5645->component = component;
++
+ 	/* no machine driver to call rt5645_set_jack_detect(), so detect here */
+ 	if (!rt5645->pdata.jd_mode && rt5645->gpiod_hp_det)
+ 		rt5645_irq(0, rt5645);
+@@ -3504,6 +3516,23 @@ static void rt5645_remove(struct snd_soc_component *component)
+ {
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		rt5645->component = NULL;
++		rt5645->hp_jack = NULL;
++		rt5645->mic_jack = NULL;
++		rt5645->btn_jack = NULL;
++		WRITE_ONCE(rt5645->en_button_func, false);
++		rt5645->jack_type = 0;
++	}
++
++	/*
++	 * Clearing rt5645->component under jd_mutex prevents jack_detect_work
++	 * from rearming btn_check_timer. Use timer_delete_sync() rather than
++	 * timer_shutdown_sync() so a subsequent component rebind can reuse it.
++	 */
++	timer_delete_sync(&rt5645->btn_check_timer);
++	cancel_delayed_work_sync(&rt5645->jack_detect_work);
++
+ 	rt5645_reset(component);
+ 
+ 	kfree(rt5645->eq_param);
+@@ -4342,6 +4371,7 @@ static int rt5645_sys_suspend(struct device *dev)
+ static int rt5645_sys_resume(struct device *dev)
+ {
+ 	struct rt5645_priv *rt5645 = dev_get_drvdata(dev);
++	bool detect = false;
+ 	int ret;
+ 
+ 	regcache_cache_only(rt5645->regmap, false);
+@@ -4352,10 +4382,17 @@ static int rt5645_sys_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
+-	if (rt5645->hp_jack) {
+-		rt5645->jack_type = 0;
+-		rt5645_jack_detect_work(&rt5645->jack_detect_work.work);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (rt5645->component && rt5645->hp_jack) {
++			rt5645->jack_type = 0;
++			mod_delayed_work(system_power_efficient_wq,
++					 &rt5645->jack_detect_work, 0);
++			detect = true;
++		}
+ 	}
++	if (detect)
++		flush_delayed_work(&rt5645->jack_detect_work);
++
+ 	return 0;
+ }
+ 
+-- 
+2.34.1
 
-snd_pcm_hw_refine_with_lock() only holds the target substream's
-runtime->buffer_mutex, while soc_pcm_hw_params() and soc_pcm_hw_free() hold
-rtd->card->pcm_mutex.  Neither path takes mcbsp->lock, so on SMP OMAP4/5
-systems the two directions access the shared slot and clock fields without
-synchronization:
-
-CPU0 (capture hw_refine)          CPU1 (playback hw_params)
-snd_pcm_hw_refine_with_lock()     soc_pcm_hw_params()
-  lock(&runtime->buffer_mutex)      lock(&card->pcm_mutex)
-  omap_mcbsp_slot_rate_refine()     omap_mcbsp_dai_hw_params()
-    if (omap_mcbsp_slot_other())
-    snd_interval_list(..., &mcbsp->slot_rate, 0)
-      min(..., list[0])               mcbsp->slot_rate =3D new_rate;
-      max(..., list[0])  <-- data race / mismatched min & max
-
-snd_interval_list() dereferences list[0] three times (snd_interval_test(),
-min(), and max()), so a concurrent single-stream rate change overwriting
-mcbsp->slot_rate can leave list_range.min > list_range.max and fail
-refinement with -EINVAL.  Without ordering between mcbsp->slot_rate and
-mcbsp->slot_streams, CPU0 can also see the new slot_streams bit with a stale
-or zero slot_rate.
-
-Similarly, concurrent set_tdm_slot() or set_dai_sysclk() updates can mutate
-slots, slot_width, or in_freq across omap_mcbsp_slot_rate_refine() and
-omap_mcbsp_slot_div(), which reads mcbsp->in_freq three times.  Protecting
-these fields with mcbsp->lock and snapshotting slot_rate into a local
-variable before calling snd_interval_list() would avoid the race.
-
-[ ... ]
-
-> @@ -1184,6 +1449,67 @@ static int omap_mcbsp_dai_set_clkdiv(struct snd_so=
-c_dai *cpu_dai,
->  	return 0;
->  }
-
-[ ... ]
-
-> +	/* The other direction may already run with the current slots */
-> +	if (mcbsp->configured) {
-> +		if (slots =3D=3D mcbsp->slots && slot_width =3D=3D mcbsp->slot_width &&
-> +		    tx =3D=3D mcbsp->tx_slots && rx =3D=3D mcbsp->rx_slots)
-> +			return 0;
-> +		return -EBUSY;
-> +	}
-> +
-> +	/* Back to the set_clkdiv() divider */
-> +	if (mcbsp->slot_width && !slot_width) {
-> +		mcbsp->cfg_regs.srgr1 &=3D ~CLKGDV(0xff);
-> +		mcbsp->cfg_regs.srgr1 |=3D
-> +			CLKGDV((mcbsp->clk_div ? mcbsp->clk_div : 1) - 1);
-> +	}
-> +
-> +	mcbsp->slots =3D slots;
-> +	mcbsp->slot_width =3D slot_width;
-> +	mcbsp->tx_slots =3D tx;
-> +	mcbsp->rx_slots =3D rx;
-
-[Severity: Medium]
-Will dynamic per-stream set_tdm_slot() callers get locked into the first
-stream's width and hit -EBUSY after hw_free()?
-
-audio-graph-card2 with dai-tdm-slot-width-map calls snd_soc_dai_set_tdm_slo=
-t()
-per stream from simple_util_hw_params() -> simple_set_tdm().  Unlike
-set_dai_sysclk(), which tracks sysclk_static, set_tdm_slot() does not
-distinguish init-time slots from dynamic ones and neither hw_free() nor
-shutdown() clears them, so on later opens omap_mcbsp_slot_constraints() pins
-CHANNELS and SAMPLE_BITS to the first stream's width and rejects other
-formats before simple_set_tdm() can run.
-
-In addition, omap_mcbsp_dai_hw_free() clears mcbsp->slot_streams while
-mcbsp->configured stays set until shutdown().  Reconfiguring an open stream
-via hw_free() -> hw_params() with a different slot width then fails with
--EBUSY here because this checks mcbsp->configured instead of
-mcbsp->active || mcbsp->slot_streams.
-
-> @@ -1192,13 +1518,19 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct s=
-nd_soc_dai *cpu_dai,
->  	struct omap_mcbsp_reg_cfg *regs =3D &mcbsp->cfg_regs;
->  	int err =3D 0;
-> =20
-> -	if (mcbsp->active) {
-> +	/* With slots, a configured stream holds the sysclk until hw_free() */
-> +	if (mcbsp->active || mcbsp->slot_streams) {
->  		if (freq =3D=3D mcbsp->in_freq)
->  			return 0;
->  		else
->  			return -EBUSY;
->  	}
-> =20
-> +	/* Set outside a stream, it holds for the next open */
-> +	if (!snd_soc_dai_active(cpu_dai))
-> +		mcbsp->sysclk_static =3D true;
-> +	else if (freq !=3D mcbsp->in_freq)
-> +		mcbsp->sysclk_static =3D false;
->  	mcbsp->in_freq =3D freq;
->  	regs->srgr2 &=3D ~CLKSM;
->  	regs->pcr0 &=3D ~SCLKME;
-> @@ -1243,6 +1575,8 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct snd=
-_soc_dai *cpu_dai,
->  	default:
->  		err =3D -ENODEV;
->  	}
-> +	if (!err)
-> +		mcbsp->sysclk_id =3D clk_id;
-> =20
->  	return err;
->  }
-
-[Severity: Medium]
-Does omap_mcbsp_dai_set_dai_sysclk() leave sysclk_static, in_freq, and
-cfg_regs out of sync with sysclk_id when setting the clock fails?
-
-mcbsp->sysclk_static, mcbsp->in_freq, and the CLKSM/SCLKME bits in cfg_regs
-are overwritten before switch (clk_id) runs, while only mcbsp->sysclk_id is
-gated on !err.  If omap2_mcbsp_set_clks_src() fails or clk_id is unsupporte=
-d,
-later TDM slot checks evaluate the old sysclk_id against the rejected
-frequency and sysclk_static flag.
-
-Also, the early return when mcbsp->active || mcbsp->slot_streams is set only
-checks freq =3D=3D mcbsp->in_freq, so requesting a different clk_id at the =
-same
-frequency silently returns 0 instead of -EBUSY.
-
-> @@ -1266,6 +1600,13 @@ static int omap_mcbsp_remove(struct snd_soc_dai *d=
-ai)
-> =20
->  	pm_runtime_disable(mcbsp->dev);
-> =20
-> +	/* The slots belong to the card that set them */
-> +	mcbsp->slots =3D 0;
-> +	mcbsp->slot_width =3D 0;
-> +	mcbsp->tx_slots =3D 0;
-> +	mcbsp->rx_slots =3D 0;
-> +	mcbsp->sysclk_static =3D false;
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Should omap_mcbsp_remove() also reset mcbsp->sysclk_id and mcbsp->in_freq?
-
-struct omap_mcbsp persists across card unbind and rebind.  If a prior card
-left OMAP_MCBSP_SYSCLK_CLKX_EXT or OMAP_MCBSP_SYSCLK_CLKR_EXT in sysclk_id,
-omap_mcbsp_slots_on() returns false for a newly bound card and silently
-disables TDM slot mode; a stale in_freq with OMAP_MCBSP_SYSCLK_CLKS_EXT
-likewise bypasses the missing-sysclk and fclk checks in
-omap_mcbsp_slot_params_check().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-omap-mcbsp=
--tdm-slot-v4-0-08985f4284f9@telaak.dev?part=3D2
