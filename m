@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387848;
-	b=Hyv16/n2RCxVBib6/MvsqVusNSk97WMvGiLSe1kQV6XV7gxmkgCbQwziVPv2hSSW6+J9
-	 NXurYSVUJvDrxGWhox33V0X9axau+TWpvYNOkILLMYAwADb/BknpIxRhLPD7YBqSvwgqG
-	 0I/NJwaDMahvs64+GWHQRrWiGG7ShHrq6XsXfD/GtgPuvOek9L3f40VrSjGP1/3d5BfXO
-	 eqcNjvecBdbp5JEu3Y8gzBU24j96PRN+u8ZcCf9Zh+FY7UEp4v6o6CAErvkGmzI7PoAeL
-	 SQVGnuoKqq5KjZNflgnbXlReJOtdD79yyZvftqeap3fphjO/WqnznBjGznrs/g9XBcQ==
+	t=1796387849;
+	b=vjubP1esfoBED1JIUnt3pM0CnsIHolKePUkyBDsO85D86VnVrJqTAB/30PJ7XBDd2Z7r
+	 Nrm/OdO6dfu55/KUlGV58MoW0DdFsTNaGKt5Hp0VUvPAOaBDvrHN9+L7R1bhz/HFmCxZX
+	 r9xxDUHltin6nDnIGq5xs05TnkZcJmLXHyxxhslzn81L629njDbXpZufEPPEV/9PXJjQL
+	 MipM5mEZQ4GFICCbChEpfpJCWNbBxS+zaSrfAcEQg42c0vM+1cz+6M9cH9vGXvEj5TcqR
+	 yHCCsutnGNnfFynNea1qXeUkxUjwde0nI+hRXc7eQp8LfJdJW2TDCz5an7jHM6lmcqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387848;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xouNb/HQPgdvK0eoXXTExH86WWv7smQkxdnDyqdsdlU=;
-	b=aETQHN58zvIhI5Ywhj8Y9B8wJcw6+GevNUsqQn0CyIsajyBPy2fNbVe5mIWbjbDQzN9U
-	 +OX3VKDarKM1wC09U3jdQBtzg9hBDtob3y9+m6TxMVOep8Zc9NWaTcMhsHylukEPlDMyq
-	 ov4VNU1G5hyUOZihnWIN9TxmoM7d9Urrrrb8pA08HBpXDNd8znZhvFX3xJyESwnK07FNx
-	 iVNeifzav6O97WbFfi9jsiI3hCgdaHE8C7zmtn0rSe3SGvoJlwZIqAJ19bmmbVavmvFSz
-	 nSxfJYh/UFxU3cfIhyhgg12C4JavD9JMVyhTIzB/kzLdP294fRIdIxoASgA2GTfgmlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387849;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Hq+cCKMR0NjgA2CG4Nj62IojXtNJCj/ycHRGNXQgoE4=;
+	b=JNKogxctXdQKMHEr7kH+EB7+C0iRxpSKL9/3+eYTIqqpXLC9kff/44ZjghszWd9t4W2l
+	 kDxJeZK7IIecMrX+vrNEv2tiVd95rdyAL+1nvh/0Km6vqgKTWXU0d40mTjMvR8noNNZjZ
+	 5jkbAYke7vsTJBYhQ00+rUNIVOLZy1wIMz4vt4Ob/O/b+G6tmZWJW3/dp/aiQApepn5vw
+	 MJyCanX9MvixBlzep9FBLdr00bkCwgXXKUaMpDKK5qpcMxeJkoJn/6cYnMlktYsyoOflM
+	 nzGRfh/yUd2qDf/mWIP8qb1ZtZCWKL+HPXlx5jJKLl2tMkunABeALcA8Pbz7gkK0k1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYv4csxe;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQolzEiF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4851606A334
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 12:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4851606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E490B606A333
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 12:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYv4csxe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387848; x=1827923848;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=xouNb/HQPgdvK0eoXXTExH86WWv7smQkxdnDyqdsdlU=;
-  b=OYv4csxe0w0+CgJ55qLRG1DbSs9hQBHo4WdZiL5/0T82pESLm2QIblfe
-   UM1Avy1iTGEZ+mTkV0VcP5qLyki/ob+x6wmxocBUEx0ZlkrbCbpiPAtoj
-   Dz7KNM5FJFqaZkXYXRsFRfpntnjY8iY/dZ6ziWvuwyVVzQKjSKG74Y7ib
-   mWSAe/mJmGFgmkFrGbVaxVULtTRVbK+xSv9FDYendQb+h2bei5bbJmZly
-   +EGGfDiWpM8zntZiCMg9kw3Xccj9Kw0Hbh/KZ4yNV/YvBDUGOZydpQVjY
-   UNrDT98tlj+RC8s+LK6ih4a3sG2dOVFjeBn7lPblFwDnT0fF8hEryGDI+
-   A==;
-X-CSE-ConnectionGUID: +exGYt3oRlKc40Lvs7jZ/A==
-X-CSE-MsgGUID: 6deb+2N9SfKSFfIY5ulvyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5251256"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5251256"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:51 -0800
-X-CSE-ConnectionGUID: jRHcQwsGRuCO1OLo2DZ9Iw==
-X-CSE-MsgGUID: 2Dg5VX93Skyv73/cCxe7Xg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15821945"
-Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:13:50 -0800
-From: Yogesh Gaur <yogesh.gaur@intel.com>
-To: Takashi Iwai <tiwai@suse.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQolzEiF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2CD1F00897;
+	Fri,  4 Dec 2026 12:37:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387848;
+	bh=Hq+cCKMR0NjgA2CG4Nj62IojXtNJCj/ycHRGNXQgoE4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eQolzEiFrGeU9WMRZXpH+FXHgSy7Lfcf05u+AZ/5THs1JzAbOtdBrJdNvGlsinw1W
+	 zEdXIVWLFu2r6dlj3vUYYBLrO90SmLgY3TKIEetQRIwFCK8J6InAcfuPEk/LRIVttK
+	 urwvbf0Q3WFyAt6dbF5h0ptmw/WgWMawEF4JcRjUc42deZkQbXi0BgXhRF4viB6Gya
+	 ddBeo+rOmXAAC3d4tk1cVIB8SVrWoHi48kYOjcQe0RQQFQFpwrF9d0n9S1xjDu7Uq1
+	 2zGp5JjL/f60bhpvIfGCwmD4IyJkYaQ22A4fPmW419fXeMlN9+cL+toM7+umjjr8Pa
+	 FfrKbJfGfgW3g==
+Date: Fri, 4 Dec 2026 12:37:24 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
 	linux-sound@vger.kernel.org
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>
-Subject: [PATCH 2/2] ALSA: hda/hdmi: intelhdmi: Request resume when skipping ELD notification
-Date: Fri,  4 Dec 2026 17:43:30 +0530
-Message-ID: <20261204121330.785676-2-yogesh.gaur@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204121330.785676-1-yogesh.gaur@intel.com>
-References: <20261204121330.785676-1-yogesh.gaur@intel.com>
+Subject: Re: [PATCH v3 11/11] ASoC: samsung: i2s: Allow untainted use of
+ driver_override
+Message-ID: <48a9390b-2733-4c60-a46b-5e9ea924ad83@sirena.org.uk>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+ <557514c4897e4c4f4dd58dbb8a4ce777175bef7e.1796376468.git.u.kleine-koenig@baylibre.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -81,45 +63,38 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="p2HBcS0Vgg3VHZtt"
+Content-Disposition: inline
+In-Reply-To: <557514c4897e4c4f4dd58dbb8a4ce777175bef7e.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Cookie: Even a hawk is an eagle among crows.
 
-When intel_pin_eld_notify() skips a notification during system suspend
-or hibernation, the jack state is not synced after resume unless silent
-stream is enabled, because relaxed_resume is set. A monitor plugged in
-while the system sleeps is then not reported.
 
-Set acomp_requested_resume, as commit c0933934d5d9 ("ALSA: hda: Force
-resume if acomp notified during system suspend") does for the generic
-path.
+--p2HBcS0Vgg3VHZtt
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Assisted-by: LLM
-Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
----
- sound/hda/codecs/hdmi/intelhdmi.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+On Fri, Dec 04, 2026 at 11:47:29AM +0100, Uwe Kleine-K=F6nig wrote:
+> The driver is expected to be bound to devices using a driver
+> override---see the respective use of device_set_driver_override()---and
+> so should be allowed to match via that mechanism.
 
-diff --git a/sound/hda/codecs/hdmi/intelhdmi.c b/sound/hda/codecs/hdmi/intelhdmi.c
-index 46dcc3e50fb3..e3c69675902e 100644
---- a/sound/hda/codecs/hdmi/intelhdmi.c
-+++ b/sound/hda/codecs/hdmi/intelhdmi.c
-@@ -163,12 +163,14 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
- 	pin_nid = intel_port2pin(codec, port);
- 	if (!pin_nid)
- 		return;
--	/* skip notification during system suspend (but not in runtime PM);
--	 * the state will be updated at resume
-+	/* skip notification during system suspend and hibernation (but not
-+	 * in runtime PM); states would be updated at resume request
- 	 */
- 	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND ||
--	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE)
-+	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE) {
-+		codec->acomp_requested_resume = 1;
- 		return;
-+	}
- 
- 	snd_hdac_i915_set_bclk(&codec->bus->core);
- 	snd_hda_hdmi_check_presence_and_report(codec, pin_nid, dev_id);
--- 
-2.53.0
+Acked-by: Mark Brown <broonie@kernel.org>
 
+--p2HBcS0Vgg3VHZtt
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsStAMACgkQJNaLcl1U
+h9A/UQf/WiIQ6Y9h2c737JLvRtuHnJYPDQgJURl6IRBCRudfnNa2xUtIe0GQiQUR
+d+9yJVWWl8VEcnHf1/tokqTChyhemLNpYmj2ljWIMansG5q2GY4t7HZCZ5XdvMzj
+iLXq6whyx9n3zcohbx/iLYQKlOoS0II+2nRSgz0cD6HVIvBWtOfbymeIW6VAVhhM
+JRjPNANghL0faoZcze+fr8Yt3GXR/Iqtp5GrgT9DO/X6RF/a9//TUTZbQB9O0We3
+1GilInVc8lSxkrVry0CaBe5zvPP4jkSbqvFFpH0AdYrniI5xjIlu2RcUNaTbCm+i
+pS/tjFbQp1xxZp8UsVcxwIYgAvKI/g==
+=2Qp1
+-----END PGP SIGNATURE-----
+
+--p2HBcS0Vgg3VHZtt--
