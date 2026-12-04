@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641866;
-	b=ZpVQKkUtjXavgU+5ZHpHWD9YnyUOc3CVcsBMXDbOpgUdsBva/c0QPHYojFHVNoVXQ43S
-	 xOBy6i5zxBEsLcTSPlHXsZ3ZqHK9OKi5ZPfcz2BAOJYYY3WUyw+rqA1qV5HVBuYDCFlyB
-	 l9IKd9UGV64Rt0DMltSd9vmPTTVig7GSj32MV7d8vM6c46nqJYCpG/BXolLq6Ual48Iv4
-	 2K/+0ZhYKVwod6xEjuOpk8Gs6UnV6b/72EFkXTi5klyFs4UXDpJqyzr9LzFsS5rbEVJVN
-	 cVt3/4+N0ZNM0KLphJHE1u+FUQf5rx8tJLimS/b/CnX+gcrhVtVbw5Yq1HvVFA/9/VQ==
+	t=1796641860;
+	b=l7+hGi7YhAmGCblj0YqWST/41mD++lAqgh0GqG5hDh4vPy6fmu4Y/UfKGwuwUAMngjhb
+	 6PV6241GUM+3PnsRWIZGHk9Xjb8oLb0kui3Wi761I39FL6855tFXqN84j9YEi4w5Gr+W8
+	 dWVeg7dgTCiIxV/BJc+tssW7HNgSnUYweyiS+U8/G+bj5Qfn4C0ESLeHo6yFI1UtFViRn
+	 NfSUT9AsiBEf1ZXEHdsP1LkKKQmbv9d+7IQYeevezkYY50EBXfz4nC/QKor02mC+9rk8m
+	 5wCOoxyk0LJvAiLa6CXzpVqBzjc48jgVXVd+1jMT+RIWU+HZMMR/cxazDxyTowOTudA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641860;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7u6CfG81SvUYfUbfKGNCSMBlQEFAW9VLz+7t1b6Ie24=;
-	b=qam9bFfqjZmeyaVK+CuAC1TsCid96b6pX6nA9V8fYapGm4SAkIlyyAq3szsdoAGHeD/t
-	 4BdrqBnk5r050L5HKQ7f5i0T837OgxMAB9yi5LbjD1Bba5Ng3vSPFGJYDZJd0+Zc6YJEG
-	 eE3vdSq5+42YHxF2OfXQRBD13OTAEKT7pe7PjBKx4vuDq7lyU6RTOigC+cWu+zzlsUs3t
-	 uQYAQzKVj2k4BgLWxtf5u4EkYbctE7RjfQ90ASBl+ThkKAc8PhTIhDoFaQtJoxklzCESv
-	 6M2EhV63ervlK+utnSzv3gcn73IDwHCgZ5TEyz0K5S0+S2XzP8N+CpkQ1qqkIrRb+1A==
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
+	b=leUZqmfjyDdW8ybtkqBnmsw2T3hxnQ49Vf2MULOYvwZLWPvRqv7IR10oPK4F94QrYRJn
+	 qWnTlia5DZSeULbFcWxuMQOdVa/wtWKbd7rtd1K5/wfoRnXAUaUlwWqH81E4Vcu11NCQB
+	 45RuxMS7/GB2aYp+1vY0387qnmdHwxLMJnSsnp3oZA1X3V7AH5yXWzhbatqKCBG5eiJY+
+	 ngMQnWtzBG8xguFvUaSGz+24Dzx1nA+nQ3G87H3xxQeyAmLatv8GZNcl8Q0U222KKacbj
+	 ZgTEJljxHmBtwEhepq9MdFEMIphZoYj15n1sxeddAPAqhd8bvLo/QiaHITcxvD/6ryA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHZIooL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF55606A322;
-	Mon,  7 Dec 2026 11:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D83606A31D;
+	Mon,  7 Dec 2026 11:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHZIooL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E88E1F00A10;
-	Mon,  7 Dec 2026 11:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE961F00A07;
+	Mon,  7 Dec 2026 11:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641866;
-	bh=7u6CfG81SvUYfUbfKGNCSMBlQEFAW9VLz+7t1b6Ie24=;
+	s=k20260515; t=1796641860;
+	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ftHZIooLG47//RYrUoIMkMJGhNLp7yH/CkG63Y7UIqtJjvtZW8Ziuo7tOX9NtbaR1
-	 ebCH+pufefBRNmBmRUJY53tGj0OCavGSc3gMbX8EUVQ4nRNR99QQEiabPgWXVqUwwo
-	 na9NKE15+Y6MixriLJigPDnLtpgr8UNmq+O1w5j48mkJHbnPtftiimUT0dJQZcCiKl
-	 j1LkmtepZg2COzgf/LMbJGoo/QYRcarEuJAC5qx46DEtkf+mqJRN5GxkTjvR36CdTc
-	 R0aQSxzYfGtZvsafpHNQQi4VJp7nCyv5gFCVb4H3XCNkbev2YV7ojTe/prLD8mhMza
-	 RVHTY/pw8BOzg==
+	b=TTWxT+cFQKdbxXJgiZ42iiKRSmobcteSUxhFhysUlPJNxFGLAmg2D4c7FHDVTFk9B
+	 rGfFae95Ft+WM1xMJQf4vKV7bIF347YTFlQiQHY/yomv9338E59iZkutEMpQxVG5kB
+	 /gRt0K8QYf1pQ/gzqOK9StkY0/urgg56oiBYvyhRRgpGjogFHY/JqR3h0Jw6WBSmcw
+	 DKJDfb1DSnfv5YmNd/gf5aI3PaB+GMbHfhYyQJWr5p6uTgdd4kblRBRGUnYUZ3YoEM
+	 a7YVLZtgveSO5GsIrB05v/Y64fKlV2PzfQVTilQ719OTJQbyI7js0T6RBLemZGLL5z
+	 EoTKSNr0jRD1Q==
 From: Mark Brown <broonie@kernel.org>
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Sheetal <sheetal@nvidia.com>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
- Kees Cook <kees+treewide@kernel.org>, u.kleine-koenig@baylibre.com, 
- Danilo Krummrich <dakr@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
- Piyush Patle <piyushpatle228@gmail.com>, Chen Ni <nichen@iscas.ac.cn>, 
- HyeongJun An <sammiee5311@gmail.com>, 
- Anupama Kunkulagunta <akunkulagunt@nvidia.com>, 
+To: Liam Girdwood <lgirdwood@gmail.com>, 
  Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bjorn Helgaas <bhelgaas@google.com>, linux-tegra@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
-References: <20261204112220.63695-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH 00/11] ASoC: tegra: Use devm_pm_runtime_enable()
-Message-Id: <179639734969.164407.3380878027266705516.b4-ty@b4>
-Date: Fri, 04 Dec 2026 15:15:49 +0000
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, Yuansheng Yang <0xbeac@gmail.com>
+Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261204064717.851431-1-0xbeac@gmail.com>
+References: <20261204064717.851431-1-0xbeac@gmail.com>
+Subject: Re: [PATCH v2] ASoC: SOF: Intel: hda-codec: fix double
+ put_device() on registration error
+Message-Id: <179639816948.164407.1540824099642874134.b4-ty@b4>
+Date: Fri, 04 Dec 2026 15:29:29 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,26 +69,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2567; i=broonie@kernel.org;
- h=from:subject:message-id; bh=JEYaI+/EVVuNhAfVkh1PjsToNmtMlCQ+f+JSdAYt8wE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFprgkCYam3dj5li1B4m6snY3puvDwCCOLI7Mj3/xpV
- TKZLvq3o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO5vp6R4eyE20E8s9I+OJz/
- eMzCfcG/6lc7a1/u7OAy5fzmKOd0T5KRYdntXn7+bbkS4nO//r+bIHtv3tQTed+8P976efzDEb5
- 4DyYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Q6xQEpwcLqZOGkJm9KNUWnnn6cRKdh5eKSKNjgoZSG0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFptgz7V/+OuYwxxy71QskDBNX6rIeTvHd5jmD8aTV3
+ ybudSfFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR3A8M/8MuxnrdvKCYL7D8
+ bMePvTcXde98F3s2PvLagx08C6Uv3bBk+GfXODGOrfQa89Kthw+XH42aK9K76NvrB47X2Y7yr+B
+ oKeIEAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 04 Dec 2026 18:22:09 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: tegra: Use devm_pm_runtime_enable()
-> 
-> From: bui duc phuc <phucduc.bui@gmail.com>
-> 
-> Hi all,
-> 
-> Use devm_pm_runtime_enable() in the Tegra drivers and drop
-> the corresponding remove callbacks.
-> 
-> [...]
+On Fri, 04 Dec 2026 14:47:17 +0800, Yuansheng Yang wrote:
+> ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
 
 Applied to
 
@@ -99,28 +87,8 @@ Applied to
 
 Thanks!
 
-[01/11] ASoC: tegra: asrc: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/b2335b2fee09
-[02/11] ASoC: tegra: tegra186_dspk: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/26d2e9268125
-[03/11] ASoC: tegra: tegra210_adx: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/b968f6aba653
-[04/11] ASoC: tegra: tegra210_ahub: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/b7316080f4e4
-[05/11] ASoC: tegra: tegra210_amx: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/014bf30f429f
-[06/11] ASoC: tegra: tegra210_dmic: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/8a70b8f27ce5
-[07/11] ASoC: tegra: tegra210_i2s: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/b4bf2744349f
-[08/11] ASoC: tegra: tegra210_mixer: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/f40692727df9
-[09/11] ASoC: tegra: tegra210_mvc: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/597b996b5625
-[10/11] ASoC: tegra: tegra210_ope: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/a250628d1f3e
-[11/11] ASoC: tegra: tegra210_sfc: Use devm_pm_runtime_enable()
-        https://git.kernel.org/broonie/sound/c/2136007e394f
+[1/1] ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
+      https://git.kernel.org/broonie/sound/c/8bac3ed52d62
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
