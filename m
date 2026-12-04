@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392235;
-	b=dV1PZneherlrtTVcr62CnUkt8jGd7WjcAvnAOHsk7sZbA2TRvwBmNoptHpL1MXsejvo8
-	 z1AiK4+VZb1BSBQN+wX5MIRvPJz1q9aktedOx5tPMHWq794j614dFhhoBvqa6F49YHwYm
-	 g5Y1Teu3rKoF8fK6F03MREzrdRT/VcBdDHVdiDqXHWir383Kw4axNP/eKmyEuFTsEmGJv
-	 NykeRzCvV1uknWSRwS4hOQw3Rwq/xzq81eaFb8xnOa1GfkK1wlOLdPP+v2Zpct7Qcozj5
-	 V9Mpw3+IUOhvXa8zo7ynW6XVU5cFQsnmetj9zA17bGefa8SJAI/L+uPXhR2uWdvN1qw==
+	t=1796392372;
+	b=iM3s5zB4EzQuHZ9FheYd4faZjis5FrXMsttoItAx7xoHT72WtEEaStFupppbN+pbd7jI
+	 L+V04ubq9vGzshAdttpDLcKnG6KqlKNxyh3vR3tL3TH7qNqA14mYvFFVKvpusZoRLyGg3
+	 +KUwrJbACh0iUKovMT1owNkq7q7IIUecHmlIGABdhFepdZig9lVH9tkH+V7+p78vxLjt6
+	 H5v6RUIutKv9FGszKHvhAE2Eb2F/zgXxxEX3sWwbvrNDUS9W/jQGPrH7RESXzy/+AwxBF
+	 ZokitkkaOyxLW/RCMO5OrjmfyOxV7lEZxbv7oiqF0Eee3Bbhr+Zayy3lWKlSFCZ7O2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392372;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qQX1CuPML0PZics9D7TodY3BqsSwkNAB2XzLUd9Es/w=;
-	b=S9Yn+ep7Xnx2KRIdUAm9oVFEg5gfv9MUiPjqwobgSME6Cie3a2hihYLFGnNPH4fWwK5u
-	 hq8vcFMmeK2TH2VPa6g2dADj8euuegk17rihNcTnf76vrdoxoLI6PXrkZKJ/8WemAg0PB
-	 VY+4C+FuQq8xdn3B7QmAlzv4AaLLrLr47+5qRwx9Yj0pf97gRQ8bdpQLvlCwHUb81AUH5
-	 Ut2Kxls/YFqBtbccL0fis1IrCvuDrrHO0GrNe+0sTB/a3Fp/6zBmECaeBqSDBwxNijjDt
-	 iKvqkqWKR6+wFPefVpJaPy0jFACX/TMrZq6QfMHGB7I5JRKG7fdLK0UUVdykDxNG28Q==
+	bh=yj+iohx3fEXRDbx2rADjH1n0o0zPahhLKcgO3S80gno=;
+	b=y3L9ilrt0PuR/QCAzVCNcrtsBzykgs2DsDUrmjLnuuMb/kO6ziM3+aD42DqxBZqa2hXQ
+	 6gD4+lfHINAhn8MLj7b1Dhx5PxRRKvSEou1VOFawTG4XQKwYjmU/aH93o6JPF/Z/75eqN
+	 7iHWqOgkDWElEU0BnEMiOA2AHhGUknAL/ll3+M+meOPovptpKartcwJkaYKZ1+BScZRnM
+	 lDzlK0HHpRLPTuk9rCBUsQgbxQBFy+i6Mk9dxlyE2zkxkYPt0+CtO5seq0VIXmptZArrI
+	 yTaOu6DvaMa6SQ51xAjJL29GOZvV3DyJbQLzTTO/wZH959uQxxoY43gthKhlGty7tXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfuiwUu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6yQoHV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2533606A688;
-	Fri,  4 Dec 2026 13:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EB4606A33D
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 13:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfuiwUu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAE61F00939;
-	Fri,  4 Dec 2026 13:50:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6yQoHV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD681F00937;
+	Fri,  4 Dec 2026 13:52:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392234;
-	bh=qQX1CuPML0PZics9D7TodY3BqsSwkNAB2XzLUd9Es/w=;
+	s=k20260515; t=1796392372;
+	bh=yj+iohx3fEXRDbx2rADjH1n0o0zPahhLKcgO3S80gno=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hEfuiwUu1crwXL1HU12PyQ+LNS4exkErUlfo/EBZ7xI2m8JfXkhXCV7iDQ171ILk6
-	 1CXNlb+H001UOPvj/j0i0xad6B7LO6CZJZA2ydeH0DrxPj5FrfJw0CySJi/3WUBJO8
-	 An4+4kuMXRJ6x8pJX6HXHQFDGLINH63ZuxOW+94d7tFo6sNl/t6Rqsw10jrjPYCKUO
-	 6l3IhOZ0Pqttnd6ZoZpjbPmnF190w9F/nau8BI/G3RHAFiUwEQNvDBj2xkbZBU+hdU
-	 QIWF1xsAI2Xt13/hsYdcvCa/FS9/8jlA0JKXYVZRq9XnJ+EZ26GK6UzkPAcRJ/9/6m
-	 Ul3sUH7XMv3XA==
-Message-ID: <sashiko-outbox-249902@kernel.org>
+	b=gQ6yQoHVOoJkrDNln1tSC9BS8yIXQLOO0icnUY5NnjvGACr1dXUXPcJQxbZiK0kKy
+	 99W3btoYWvw5r4mmOeF7HSH/i1RT6IFAFwWSJDnG8ieSwg+dwiZO3Y/oNxlRVM8xXA
+	 xteGEfysHwsuP3FTD2ycdKRmXwlzasClpZmgh3LnaXPym+gDOQxn36j6JQwMi39ShH
+	 BPetwFLE4ncj4scVk85bz/zkhRthDoc1rbUqhJo5bSpNVOYg2fcLFPWglsURaIo0bT
+	 YPqDrfE/VrLqki7Rfn3msmCfkSeogNYq6crnWxxOQsyF3K66qzBzCVPXOvCv4XBG+X
+	 b++FKxOe4bHdQ==
+Message-ID: <sashiko-outbox-249903@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 15/24] ASoC: qcom: audioreach: send static cfg blobs
- to speaker protection modules
+Subject: Re: [PATCH] ALSA: usb-audio: Skip packet header in Yamaha ZG02
+ capture stream
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-16-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-16-srinivas.kandagatla@oss.qualcomm.com>
+To: "Daisuke Yamane" <yamane07ynct@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261204133429.247377-1-yamane07ynct@gmail.com>
+References: <20261204133429.247377-1-yamane07ynct@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:50:34 +0000
+Date: Fri, 04 Dec 2026 13:52:51 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,204 +60,90 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: qcom: audioreach: sp_cal_watchdog never canceled on
-  module unload
-- [Medium] ASoC: qcom: audioreach: OOB read in
-  audioreach_speaker_protection_send_chunk()
-- [Medium] ASoC: qcom: audioreach: audioreach_sp_cfg_walk() rejects last
-  sub-word param
-- [Medium] ASoC: qcom: audioreach: race in
-  audioreach_sp_finish_calibration()
-- [Medium] ASoC: qcom: audioreach: audioreach_set_media_format() leaks
-  VI cal state
-- [Low] ASoC: qcom: audioreach: raw cast drops __le32 in static cfg blob
-  parser
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: usb-audio: OOB read in retire_capture_urb() with
+  pkt_offset_adj
 --
 
-commit 8b5c2a066041593c52f189b47c51b9e22ea4e028
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit 4f42e1ac4fec821d619625b40ff2e9b8d0f517f2
+Author: Daisuke Yamane <yamane07ynct@gmail.com>
 
-ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
+ALSA: usb-audio: Skip packet header in Yamaha ZG02 capture stream
 
-This commit parses and sends topology static configuration blobs to the
-speaker protection and VI sense modules in chunked APM_CMD_SET_CFG commands
-padded to 8-byte boundaries, falling back to sending non-record blobs whole.
+This commit adds snd_usb_set_pkt_offset_quirk() and calls it on every
+snd_usb_pcm_prepare() to set subs->pkt_offset_adj =3D 8 for Yamaha ZG02
+capture streams, skipping the 8-byte header at the start of each
+isochronous packet.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index 3555c97c2000d..fd803d6ceccd0 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-
-[ ... ]
-
-> +static int audioreach_sp_cfg_walk(const u32 *word, u32 num_words, u32 ii=
-d,
-> +				  u32 first, u32 *next, u8 *dst, u32 max_bytes)
+> diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+> index 0694c02558fea..ab149b22778fb 100644
+> --- a/sound/usb/quirks.c
+> +++ b/sound/usb/quirks.c
+> @@ -2138,6 +2138,23 @@ void snd_usb_set_format_quirk(struct snd_usb_subst=
+ream *subs,
+>  	}
+>  }
+> =20
+> +/*
+> + * Called on every prepare. snd_usb_set_format_quirk() runs only when the
+> + * data endpoint is newly prepared, which is not the case for a capture
+> + * endpoint that a running playback stream already prepared as its
+> + * implicit feedback source.
+> + */
+> +void snd_usb_set_pkt_offset_quirk(struct snd_usb_substream *subs)
 > +{
-> +	u32 pos =3D first, bytes =3D 0;
-> +
-> +	while (pos < num_words) {
-> +		u32 param_size, payload_words, avail, rec_bytes;
-> +
-> +		if (word[pos] !=3D iid || num_words - pos < 4)
-> +			return -EINVAL;
-> +
-> +		param_size =3D word[pos + 2];
-> +		avail =3D (num_words - pos - 4) * sizeof(u32);
-> +		if (param_size < sizeof(u32) && avail && word[pos + 4] =3D=3D iid) {
-> +			payload_words =3D 0;
-> +		} else {
-> +			if (param_size > avail)
-> +				return -EINVAL;
-> +			payload_words =3D DIV_ROUND_UP(param_size, sizeof(u32));
-> +		}
+> +	switch (subs->stream->chip->usb_id) {
+> +	case USB_ID(0x0499, 0x1516): /* Yamaha ZG02 */
+> +		/* capture packets: [u32 seq][u32 len] frames [u32 seq] */
+> +		if (subs->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE)
+> +			subs->pkt_offset_adj =3D 8;
+> +		break;
+> +	}
+> +}
 
 [Severity: Medium]
-Can a valid blob end with a sub-word parameter that omits its payload word?
+Can setting subs->pkt_offset_adj =3D 8 cause an out-of-bounds read past
+urb->transfer_buffer in retire_capture_urb()?
 
-When such a record is last in the blob (num_words - pos =3D=3D 4), avail is=
- 0,
-so the if condition evaluates to false and the else branch returns -EINVAL
-instead of setting payload_words to 0.  Checking (!avail || word[pos + 4] =
-=3D=3D
-iid) handles the final record while still guarding word[pos + 4].
+retire_capture_urb() advances cp by subs->pkt_offset_adj, but unlike
+subs->stream_offset_adj, it never checks that bytes >=3D subs->pkt_offset_a=
+dj
+or subtracts subs->pkt_offset_adj from bytes before computing frames and
+copying into runtime->dma_area:
 
-[ ... ]
-
-> +static int audioreach_speaker_protection_send_static_cfg(struct q6apm_gr=
-aph *graph,
-> +							 const struct audioreach_module *module,
-> +							 const char *tag)
-> +{
-> +	u32 size, num_words, pos =3D 0;
-> +	const u32 *word;
-> +	int total, rc =3D 0, chunk =3D 0;
-> +
-> +	if (!module->data || !module->data->size)
-> +		return 0;
-> +
-> +	size =3D le32_to_cpu(module->data->size);
-> +	word =3D (const u32 *)module->data->data;
-> +	num_words =3D size / sizeof(u32);
-
-[Severity: Low]
-Does this cast drop the __le32 annotation on module->data->data?
-
-struct audioreach_module_priv_data declares data[] as __le32, so casting it
-to const u32 * triggers sparse warnings and reads header words (word[0],
-word[pos], word[pos + 2], and word[pos + 4]) in host byte order without
-le32_to_cpu().  On big-endian builds, valid parameter-record blobs either
-fall back to unchunked sends or fail with -EINVAL.  Keeping word as
-const __le32 * and using le32_to_cpu() when inspecting header fields avoids
-both.
-
-> +	/* Not laid out as parameter records, so send it as the topology built =
-it */
-> +	if (size % sizeof(u32) || !num_words || word[0] !=3D module->instance_i=
-d)
-> +		return audioreach_speaker_protection_send_chunk(graph, tag, word, size=
-, 0);
-
-[Severity: Medium]
-Can this read past the end of module->data when size is not a multiple of 4?
-
-audioreach_get_module_priv_data() truncates array_size down to whole __le32
-words when allocating and copying pdata->data[], while leaving the unrounded
-byte count in pdata->size:
-
-sound/soc/qcom/qdsp6/topology.c:audioreach_get_module_priv_data() {
-    ...
-	nwords =3D array_size / sizeof(__le32);
-    ...
-	pdata =3D kzalloc_flex(*pdata, data, nwords);
-	if (!pdata)
-		return ERR_PTR(-ENOMEM);
-
-	memcpy(pdata, ((u8 *)private->data + sz),
-	       struct_size(pdata, data, nwords));
-    ...
+sound/usb/pcm.c:retire_capture_urb() {
+	...
+	cp =3D (unsigned char *)urb->transfer_buffer + urb->iso_frame_desc[i].offs=
+et + subs->pkt_offset_adj;
+	...
+	bytes =3D urb->iso_frame_desc[i].actual_length;
+	if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
+		...
+		continue;
+	}
+	...
+	frames =3D bytes / stride;
+	if (!subs->txfr_quirk)
+		bytes =3D frames * stride;
+	...
+	memcpy(runtime->dma_area + oldptr, cp, bytes);
 }
 
-Passing the unrounded size to audioreach_speaker_protection_send_chunk()
-causes memcpy() to read 1 to 3 bytes past the end of the slab object,
-triggering a KASAN slab-out-of-bounds report and sending adjacent heap bytes
-to the DSP.
+data_ep_set_params() allocates urb->transfer_buffer to maxsize * u->packets
+with no trailing padding, and prepare_inbound_urb() packs the packets
+back-to-back.
 
-[ ... ]
+On the last packet, a full-length transfer where (actual_length / stride) *
+stride + 8 > length (such as 144 bytes with stride 16) causes memcpy() to
+read up to 8 bytes past urb->transfer_buffer, which can fault or copy
+adjacent memory into runtime->dma_area.
 
-> @@ -1989,6 +2126,8 @@ int audioreach_set_media_format(struct q6apm_graph =
-*graph,
->  	case MODULE_ID_SPEAKER_PROTECTION_VI:
->  		rc =3D audioreach_speaker_protection_vi(graph, module, cfg,
->  						      READ_ONCE(sp_operation_mode));
-> +		if (!rc)
-> +			rc =3D audioreach_speaker_protection_vi_static_cfg(graph, module);
->  		if (!rc)
->  			rc =3D audioreach_module_enable(graph, module, true);
-
-[Severity: Medium]
-If audioreach_speaker_protection_vi_static_cfg() fails during calibration
-mode, does this leak the armed calibration state?
-
-audioreach_speaker_protection_vi() has already called
-audioreach_arm_vi_calibration() and registered DSP events before returning =
-0.
-Returning on a static cfg error leaves sp_operation_mode stuck in
-PARAM_ID_SP_VI_OP_MODE_CALIBRATION for up to 60 seconds (causing calibration
-retries to fail with -EBUSY and configuring subsequent normal streams into
-calibration mode) and leaves sp_vi_r0.armed set.
-
-Even with the later graph-close abort path in the series,
-audioreach_vi_calibration_abort() returns early when sp_vi_r0.seen_states is
-all zeros, which is always true when prepare fails before the module is
-enabled.  Unwinding calibration state on failure here (or sending the static
-cfg blob before arming calibration) would avoid the leak.
-
-As a minor side effect in normal mode, audioreach_speaker_protection_vi()
-also logs "SP active in Normal mode" before the static cfg blob is validated
-or the module is enabled.
-
-[Severity: High]
-In the surrounding speaker protection calibration state from commit "ASoC:
-qcom: audioreach: send cached R0/T0 to the VI module in normal mode", is
-sp_cal_watchdog ever canceled on module unload?
-
-audioreach_trigger_sp_calibration() schedules the 60-second delayed work
-sp_cal_watchdog without pinning snd-q6apm, while audioreach_sp_shutdown()
-and its call from apm_remove() were dropped (leaving only the declaration in
-audioreach.h).  Unloading snd-q6apm while the watchdog is pending or running
-causes a use-after-free when the timer fires into freed module text and
-data.  Restoring cancel_delayed_work_sync(&sp_cal_watchdog) on removal after
-unregistering controls prevents this.
-
-[Severity: Medium]
-Also in commit "ASoC: qcom: audioreach: send cached R0/T0 to the VI module
-in normal mode", can audioreach_sp_finish_calibration() race with a new
-calibration trigger or an in-flight watchdog callback?
-
-audioreach_sp_finish_calibration() clears sp_operation_mode before calling
-non-synchronous cancel_delayed_work(&sp_cal_watchdog):
-
-CPU0                              CPU1
-audioreach_sp_finish_calibration()
-  WRITE_ONCE(sp_operation_mode,
-             NORMAL)
-                                  audioreach_trigger_sp_calibration()
-                                    cmpxchg(..., NORMAL, CALIBRATION)
-                                    schedule_delayed_work(...)
-  cancel_delayed_work(...)        <-- cancels CPU1's watchdog
-
-This leaves the new run stuck in PARAM_ID_SP_VI_OP_MODE_CALIBRATION
-indefinitely if no playback completes.  Because cancel_delayed_work() does
-not wait for an executing callback, a stale audioreach_sp_cal_watchdog_fn()
-can also run its cmpxchg after a new calibration starts and abort it back to
-Normal mode.  Canceling the work synchronously before clearing
-sp_operation_mode closes both races, provided sp_vi_r0_lock is not held
-across cancel_delayed_work_sync() if the callback ever acquires it.
+Dropping packets with bytes <=3D subs->pkt_offset_adj and subtracting
+subs->pkt_offset_adj from bytes before computing frames in
+retire_capture_urb() would prevent the over-read while keeping ZG02 frame
+counts unchanged ((108 - 8) / 16 =3D 6, (124 - 8) / 16 =3D 7).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D15
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204133429.2473=
+77-1-yamane07ynct@gmail.com?part=3D1
