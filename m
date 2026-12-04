@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404259;
-	b=RjYS9LDySs3JgwZwytMoXvLXB/h2CPfyLNhaIDHiW52fPrQM81MS2goS/YRFCbszHBHJ
-	 nu72nfHU8ldBAbwbMjCHF9fNhIS/ODoQUrMtp4ZUfLhW1yfyuOi7MI+SvNYh0k12InRX4
-	 B9xnbPdbAG+8gdD01fhcpueJOSsoEKu74PTWy7KpQNePY9nJaj3DYF+DO8PdzRP6YTyKI
-	 it9Tdw4pJW74pxm9g6qd4btbNhJ0sErd3JTJlh39yjswEF19uFCuKIfuRo4Y2TjzLJmq7
-	 9Rgc61a+QLIH4sE6U1uMIJVCIZfQsbPrnvhUUytzc4KqwiFh8COaunIpnvjvEEZEIEA==
+	t=1796405251;
+	b=Um0339gkDEft+IkpkRpfrMEkQCrDkzgaw1gkYSO8ibUeY954fMJqwByQDH4rcOge/TNA
+	 W+UxGBwGPIIXLmuch8FmK5ahNrGYWnE12g9bOhbVmEsKzIFQj+EhD0qpcMM4zv1MJYst1
+	 hKTtrM+Y99XclV1Gq5rLSq4Rqy5bv116IeZ1p2oDjIlWKLGxtMucsgiv4v9bas/cgV1u9
+	 ZT3lNyCAagZAQvv7ruValxCzNxtx95PU0EirH30/Emu/T2YpVy7gajzVXZTUoCIGHjkNp
+	 dia+Fl3PWrvRGU8wn5IcYhrqAuteKgKCJdW8FW8dvjB+m4ScrA5tj/8pei5MmFk8X7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404259;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EiiJ3j6u6BGH8m43cvvplHecRHb5P0YcQVBFL9kL0mk=;
-	b=H8/QXZ9HaaDW04lQABf7qhoBlqotU/ZG9T/l3jLsvIx3/tgbqI9h0AtoRMXLRKLpVqFP
-	 K9hFWlkKF7g82RCCSuAV1qxYY226FQuas8Qy9mh2Ng1LUjn7RoKXSH4X7yLtWmYBYHzPW
-	 2COQXKxC1weROoTsQiXIHxTSY9TS6TLoq1Wn1PhzXC9/4zEzNJuHSQItudu73LgbPlaTi
-	 RnM1V693M3lpzsDHHKE+OFQ6qECzlII77riZAiHWawV2niLAZe70EcrYBRJoIT4v7IlL7
-	 2rJSsYn0B2GbDuhnb/7uGv2TAZHaq4RkJF9VqbYFzNNbJLLtF3lquOgVwjc5SjThQuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405251;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:Organization:MIME-Version:
+	 Content-Type;
+	bh=j3KZvnNr5drNEWNfyfUPR5AG8Rf8tXAry6pBPlp3bFM=;
+	b=Sg9XgVVLbBHxQoNRhPbnWV2s1o+4KAAZsL7+T7FKzcsPzh7ww748/lVty/KpRRvxK15R
+	 QM30HKGfCplHRKvJXLBDu0RWu+fsRuijuvHgMzdQ/3ceZoRgAkI8kUnKeaO4s7pzhwX0n
+	 kYnF1Dve1PyxKq1DHLBrbBRsTx8P4lHw12p6XxV7xo/uwr0AHLGdcBAxQhojy9+ZjsvXl
+	 a0Ujn3LA1zM++W+QbTlJr9AXCz9zNRkXfgTS7vU+fB5revJzn2tE0T4A7l5jefafXVaeW
+	 p78EIw25kRTmEgr5rVP2Cs8czDtFoRoy4umQs8V9/W/61ea4nQaQ2Bb8VHZ/Kmk59Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALQ4v5rz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftLLXtbv;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A2D606A333;
-	Fri,  4 Dec 2026 17:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CB5606A6A1
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 17:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CB5606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALQ4v5rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47F31F00AD6;
-	Fri,  4 Dec 2026 17:10:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404259;
-	bh=EiiJ3j6u6BGH8m43cvvplHecRHb5P0YcQVBFL9kL0mk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ALQ4v5rzeNlX3MGkDjSa6Ah0DtrL1QKD4jz5JYkzV3qUFu23ncd6cOgkhAE4JHw/W
-	 I9KI/8J3GDhHXgJqVPkf2q0/HmNoY1zYL+kP0vh76M+lLlx33Q0srrB37ck+OZKPPy
-	 0CPWyXEMrL13WLzKVoNUu6+D44HPT/YmIIsexHHqMT+w/RnCISnit7IwaXcjLqwQVZ
-	 7zDTFNFLGrRa9Murs4A+DEDbwYUvvzqBVOUldFHVQDUtIFrNhiVUL2Wo0GSKGK9HZW
-	 wlTtE0ah6bS4HaiS2OetM9W8xuiN0YG+rytzrLc3bzf4PkoQ9fbEW7u+DvTP+QK7zn
-	 uFV8zVrhinAXA==
-Message-ID: <sashiko-outbox-250270@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/19] ASoC: qcom: lpass: support mapping I2S ports
- to multiple LPAIFs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-topic-sm8650-el2-v3-13-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-13-8384ef0ac751@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:10:55 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ftLLXtbv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796405249; x=1827941249;
+  h=date:from:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=j3KZvnNr5drNEWNfyfUPR5AG8Rf8tXAry6pBPlp3bFM=;
+  b=ftLLXtbvsY+JdBzLHPZlPCV01pauKva1JM7atcZbsVMwnUKUEolN31om
+   zYN0U9IDSyse9KaxUo/RJfgOggIwZvcv/UDK7lM8t0L/pSVxTLOGM1Pmo
+   lyAb9zODG9TNffktvlZ95KvLx1ORHee6OEgD0y5uZNkanW9YrDUCD0+Re
+   ByFVR3UPq2eFKP4S6Z3MTLMvynxPy6apVN77liwULi1YVVFBs5rqM9P6S
+   ajZV83FswV6by4i5aj7WqsUH7wIJ+aDwW3OUbZXuhMfpHbq9DN5cqhbC2
+   0/jf8rEpJrsfYTPHEIjRTAwMfTZormNhEgn0vOruH7yejGLMT05vG1n9D
+   Q==;
+X-CSE-ConnectionGUID: HD97Jxv+TcGfI//2yqf6Aw==
+X-CSE-MsgGUID: r19JQGJeSHCVdaiORJjSnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5367829"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5367829"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:27:23 -0800
+X-CSE-ConnectionGUID: +I9sbI+GRguG42VgpTYN0w==
+X-CSE-MsgGUID: unNiv6OnT5StGOvgk9BaZg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13927427"
+Received: from ettammin-mobl2.ger.corp.intel.com ([10.245.244.248])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:27:22 -0800
+Date: Fri, 4 Dec 2026 19:27:09 +0200 (EET)
+From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+To: Yogesh Gaur <yogesh.gaur@intel.com>
+cc: Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+    Jaroslav Kysela <perex@perex.cz>, 
+    Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+    Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH 2/2] ALSA: hda/hdmi: intelhdmi: Request resume when
+ skipping ELD notification
+In-Reply-To: <20261204121330.785676-2-yogesh.gaur@intel.com>
+Message-ID: <219505ae-1ace-663f-5391-00bdda32c1dc@linux.intel.com>
+References: <20261204121330.785676-1-yogesh.gaur@intel.com> <20261204121330.785676-2-yogesh.gaur@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7 02160 Espoo
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,73 +82,42 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: qcom: lpass: unconditional RXTX/VA mapping conflicts with
-  MI2S LPAIFs
---
+Hey,
 
-commit 1fdcb9a0baa93e845c8500569ac8ec46f6dbb9c0
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+On Fri, 4 Dec 2026, Yogesh Gaur wrote:
 
-ASoC: qcom: lpass: support mapping I2S ports to multiple LPAIFs
+> When intel_pin_eld_notify() skips a notification during system suspend
+> or hibernation, the jack state is not synced after resume unless silent
+> stream is enabled, because relaxed_resume is set. A monitor plugged in
+> while the system sleeps is then not reported.
+[...]
+> --- a/sound/hda/codecs/hdmi/intelhdmi.c
+> +++ b/sound/hda/codecs/hdmi/intelhdmi.c
+> @@ -163,12 +163,14 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
+>  	pin_nid = intel_port2pin(codec, port);
+>  	if (!pin_nid)
+>  		return;
+> -	/* skip notification during system suspend (but not in runtime PM);
+> -	 * the state will be updated at resume
+> +	/* skip notification during system suspend and hibernation (but not
+> +	 * in runtime PM); states would be updated at resume request
+>  	 */
+>  	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND ||
+> -	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE)
+> +	    codec->core.dev.power.power_state.event == PM_EVENT_FREEZE) {
+> +		codec->acomp_requested_resume = 1;
+>  		return;
+> +	}
 
-This commit adds an optional mi2s_desc layout table to struct lpass_variant
-so MI2S ports can be mapped across multiple LPAIF instances, probing only
-the LPAIFs that have a port described in DT.
+thanks, looks good. This aligns behaviour with other hdmi codec variant
+(added in commit c0933934d5d9 ), so seems good:
 
-> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-> index b4620fc99e264..902ad65545108 100644
-> --- a/sound/soc/qcom/lpass-cpu.c
-> +++ b/sound/soc/qcom/lpass-cpu.c
+Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
 
-[ ... ]
+If you need to respin for any reason, you can additionally fix the code 
+comment style (Andy Shevchenko noted this).
 
-> @@ -1340,11 +1369,25 @@ int asoc_qcom_lpass_cpu_platform_probe(struct pla=
-tform_device *pdev)
->  		drvdata->va_cdc_dma_lpm_buf =3D res->start;
->  	}
-> =20
-> -	drvdata->num_lpaif =3D 1;
-> +	if (variant->mi2s_desc) {
-> +		if (variant->num_mi2s_desc > LPASS_MAX_LPAIF)
-> +			return -EINVAL;
-> +
-> +		drvdata->num_lpaif =3D variant->num_mi2s_desc;
-> =20
-> -	ret =3D lpass_cpu_init_lpaif(pdev, 0, "lpass-lpaif");
-> -	if (ret)
-> -		return ret;
-> +		for (i =3D 0; i < variant->num_mi2s_desc; i++) {
-> +			ret =3D lpass_cpu_init_lpaif(pdev, i,
-> +						   variant->mi2s_desc[i].reg_name);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +	} else {
-
-[Severity: High]
-Can lpass_cpu_init_lpaif() fail with -EBUSY when DT combines a Codec DMA
-port on one LPAIF with an MI2S port on another?
-
-In of_lpass_cpu_parse_dai_data(), any RXTX, VA, or WSA Codec DMA child node
-sets codec_dma_enable, while only WSA has its own enable flag (wsa_enable).
-Earlier in asoc_qcom_lpass_cpu_platform_probe(), codec_dma_enable claims
-both lpass-rxtx-lpaif and lpass-va-lpaif unconditionally.
-
-If a board uses Codec DMA on one LPAIF (such as RXTX or WSA) alongside an
-MI2S port on lpass-va-lpaif (or lpass-rxtx-lpaif), lpass_cpu_init_lpaif()
-requests the same MMIO region a second time and fails probe with -EBUSY.
-
-asoc_qcom_lpass_platform_register() hits the same -EBUSY conflict on IRQ
-registration, because the codec_dma_enable block unconditionally requests
-both lpass-irq-rxtxif and lpass-irq-vaif without IRQF_SHARED after
-lpass_platform_init_lpaif() has requested the MI2S LPAIF IRQ.
-
-Gating RXTX and VA LPAIF MMIO, regmap, IRQ, and dmactl initialization on
-per-interface enable flags like wsa_enable would avoid both conflicts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
-50-el2-v3-0-8384ef0ac751@linaro.org?part=3D13
+Br, Kai
