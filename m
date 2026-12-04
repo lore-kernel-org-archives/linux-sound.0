@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648150;
-	b=dkjOK9jA0A/lzQPNP1Gvvjm0ezL41Tf4wy0+Lh2d88lGwbOx9MWMc00mMIUfyVOtKCsS
-	 Zz5qvEQIr+vH7fYrlCqgWHBKMtaDaa+u2jZ/Y/qApfplyFt2c3mnsWy+Kt5aWrxKAYUot
-	 h84+iOtMeyWB/DjxDz5ZMSkPE/ylzscOEhVFHWdLVVTZSOeY7YP+6WxSrVlnBZ9AowLbs
-	 Mw80ubkgMy+scWD0TY+mk0j4BUHr4vhEiNwxa9BTZUQtjN9iF4kUdlEfYXnwud2jOIMkw
-	 6kn7l3RGyyVDHmm9h4bvTx44Rl/uUf9dTXoym8OfUWVGJzej4zDq6iaLYit1j4scbAA==
+	t=1796648154;
+	b=x3P+RZnA8QcQs+aUnR6E2xp7jT4zjTpxdSRqpfDWzBYY3IiEJTJFzNPGQnWNnoFVAWHX
+	 YBEdhN5l98Uye2Tl6tvka9J+V+maAFNc+oFCQ3yD6b4epqVI0eBOo0bMS0m0gVK2bSxuw
+	 hG4BqNi25P5AVhsWYYhf1CVEWWBgsGRogMeINuqdQZnJbuaWw6uA8qOElccLEZBYDrvKE
+	 rb7rPyJYdDRCVdIvwpqOi5nk/zCbgTxga9prw03z9ZkKcslN6O7A+p7alXMkOfoa1RwDq
+	 1ScNQcX4HgR0KEKdUqZTktGCu38IZxpJ06doDl0uUGSEPIJLGx+Lo7utxC8RzuadeQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648154;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
-	b=UQvV5lsOUS4vdShxm3JzLJ85Wsvd6JcPe6lTE7yf/goG0tzRZYTOMRl90d7aGQGYjk9W
-	 ZwRiIXR5+2JY4SEvSr1aYp8E2Ok+9AQHOYuXt8+fgu2wiAa5oKulMUR6UmswcuodjD0Ms
-	 yVG8keffhCDK/zhlg/PyJ4kIAu2nL3Vj2vQlGdVc+Z4JAvm0qiEgeqYwFutb82I7DL9ao
-	 eWcsIJD77RMAxh/VZoWqN5SSqRRPZlBtf/XMrfLYIVpGsxwFwxG6VwoZ32ZOvIJVIHAOt
-	 uXn0U6mF0gOHyWY79MXdSC95WImKSRitwQBCP8JxNyrzIpK4dRMaxOdDfdaqrz6DBJw==
+	bh=pFaG5mee4svf/Oo0XvjeP0BkcICgcn5kqHYBeeIJgcc=;
+	b=ETTFUO4J0StG5Hjq7ZDB/IpGRIf7n3Adqgx7UGO2v79cU/sNYkFxRy6TvRhJGZ1uaObp
+	 sqWRwDxjPR47PN7yrPsckm+/9mtNCL2SlIvqLpau7b44Ss/lBOiDcFcjTfAbkmjxKRmeo
+	 DIpeQk+Y5jf+WEM2G5dDm16zkjX4YpjLRrM/iI/jd8ZITQbUrBo8hFNFO3GBi5VDvqxkD
+	 eDXMP8wfrwqM8lueZt52/G59PXEEv9MV02Fc/VG7xg6pq1MHJjY2WszWVpcReqRib0XUT
+	 0A97XAC81zgoPkPyLDB5D0mNKBJ9nIKD1Z6gvG+E7izIrXXq5hTENWpfdsiX2vyNZEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBB8knNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F45606A332;
-	Mon,  7 Dec 2026 12:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E97E606A322;
+	Mon,  7 Dec 2026 12:55:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFC61F0093B;
-	Mon,  7 Dec 2026 12:55:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBB8knNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DF11F00A12;
+	Mon,  7 Dec 2026 12:55:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648150;
-	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
+	s=k20260515; t=1796648154;
+	bh=pFaG5mee4svf/Oo0XvjeP0BkcICgcn5kqHYBeeIJgcc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CLy2FeK4/AYhYOeWu7SckOhNTAYvcoAT4Eb6ATc8B9PU2cCDHSHPOZQCQ0DjqnmFs
-	 NUsCuM+ocQRegQoHjNmqSB4MaMIS0kIjxyII2R26dJDbeHIjCThNrfQ7OtV38W31ut
-	 8mfcmCFaOdu03anveMD+5tBs87pDHfU+83fD+DfdiCaSfxYHAHFucMExPRukc2cC5g
-	 pcX9YIiaGgh8L9zu2BDsqKS8wtJvJvPP4lUTSQeclpoqoqXUhlQkhS6HaoQFjF30JN
-	 yOJKo8tombkVYFm0BJk6WdS08oCNSmAJ4znemRcbzC/VbvGigs4e1tRRTNjbEdf3Cp
-	 LQFDbiru03EKg==
+	b=YBB8knNtEO5KK5qzsXpk7RBF1KZVLqcc4CYXF/GULHMhBnvNIZ1B4MRoElCf6+IIg
+	 xxTT4j3C78fs7x71RSUGmCt2CKoN5YDYw+zu/n124SjYNLtyAGZ+RYh+ENSoezokT2
+	 1I8cg7KRCE6TmhW79nNFsorkVXNxnaqpU+q4spulZKkj7JLjDbwUTRk67nqOu5B4Y3
+	 GtiHM4xzWD3HrqJy1p2gR9/xZs0/eUW/ZwDzdV5ktKn5E4QGIFVfNYo1whiaX9w+g4
+	 f5hCSu9+jnjS6UUb7jkkrV2u9B4qIyn3dmhvqHakuni/RS7MfI0O+RYQbeJfJTRLD0
+	 eirEiB7N/XsEA==
 From: Mark Brown <broonie@kernel.org>
-To: shengjiu.wang@gmail.com, HyeongJun An <sammiee5311@gmail.com>
-Cc: Xiubo.Lee@gmail.com, festevam@gmail.com, nicoleotsuka@gmail.com, 
- lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201143357.2034973-1-sammiee5311@gmail.com>
-References: <20261201143357.2034973-1-sammiee5311@gmail.com>
-Subject: Re: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a
- successful resume
-Message-Id: <179640766196.164407.4605590004601320199.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:07:41 +0000
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Riccardo Mereu <r.mereu.kernel@arduino.cc>
+Cc: Riccardo Mereu <r.mereu@arduino.cc>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
+References: <20261201131548.161908-1-r.mereu.kernel@arduino.cc>
+Subject: Re: [PATCH] ASoC: qcom: q6afe: do not report the unvote response
+ as unknown
+Message-Id: <179640573420.164407.217385024315043079.b4-ty@b4>
+Date: Fri, 04 Dec 2026 17:35:34 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,17 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
- h=from:subject:message-id; bh=OaUD2mg9yskVzVKh0eNSAkYgeSGA0O4Bl0HhLRMPK5E=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1lz6yLvXR3BGC8vLc6l7LLTlUpZrXBbKYtq08rH8t
- 2XBHLOfdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAihzoZ/sqs4Vyjs60mRe7T
- X94ZeptX/khvX6qntvW/4Yfjq7TU1q9n+O/0KT6wIPzEc6s5Hfv3HQlYo2Ns8XHSjusv5ly03W7
- jz8AEAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1146; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=lKsGmKnzFfu54JwfZaH5Cjko7QP62+S9GXISvZm31TQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1lw3e/3zsmj58S0bn9Yc/ZbRp6XKXhFaPducUU7G/
+ 1PrMpFPHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIfCDDP7NjNunf17H8aXvV
+ fqviSPuqR4YKx5+f806/qpFg+rPr7S+Gv0IzAzYaOE5Xz/RlXaMY7BnAdr7O59dEjclt/P68Cs9
+ +8QMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 23:33:57 +0900, HyeongJun An wrote:
-> ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
+On Tue, 01 Dec 2026 14:15:47 +0100, Riccardo Mereu wrote:
+> ASoC: qcom: q6afe: do not report the unvote response as unknown
 
 Applied to
 
@@ -82,8 +82,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
-      https://git.kernel.org/broonie/sound/c/4a1aba941003
+[1/1] ASoC: qcom: q6afe: do not report the unvote response as unknown
+      https://git.kernel.org/broonie/sound/c/978f8f9b05d9
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
