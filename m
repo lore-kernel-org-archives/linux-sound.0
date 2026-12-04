@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392893;
-	b=alVA7eeYEtcl5L5xY/kVKKirfkYvfJOKmWNTf+XUv5yKxWuA3TtIBi+pgJVT1s2MgNe4
-	 xT0GhaprCfph6e4MbBad1MoxgbIXLe0zl+3gX2jXyU6tG1lk/tNCANyAetVmhKDiRk++y
-	 UEqDE508A7r9dmR0OzpuIeXAUQVB8IV+9ThyY84Du2hmz5G3AVQ41P/lrU7H3FPTbP/hJ
-	 L41E1zdonFcKF109wjPr0Kw7b2bbBvzwc2j4XNkfHFfd2w3nj17+XkqeUtD0FulwekkpS
-	 +mex+N3+tFJiHHaYpfYVZimMwBUtIQZj049b1pbqhrHiDFbfnX/xKH+jQ+rNPuwKzoQ==
+	t=1796392990;
+	b=dRUK3Bg29XfL8YEpp2J1aOhhaYuKzejCdJQoVZDMOHeo7cj7l/3ylEd/jlKwrpAjYZwu
+	 gnYy6LlT3xnZW/9oSBBVNUT2uO/rqnzzn1/Isp1tTN5kR7yH0Iw0Gl3vcgBeepMZ5JvgW
+	 R++f5naceC14Qt4voqlb+QPIfaPhHb09llbVFmgjcK/H8qPZo0lBbus4Q5IC45jH+hO2h
+	 TLqPJiHkZ3TCsg55Wo6xK8w2TPO77EC/DOovcugUzGDGx0Dt5WnaIUwBj38aPMcVqSXcG
+	 T0AUnEGmJTDTta9f6iqRW6ZkflQ2Pq5PdsIhETA1MCVRri9iXmdXIT8ZMLP1ndWB5uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392893;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392990;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=j/fdwY370pkhvgM7+be7nICLBA48+uY61SOZdOIrwzo=;
-	b=Etkd29T9R8uxdZcelwPkB7jbzLKpDkSXVuv9vXRLbEeRcQVol31QJGlMsveLZRa2Kc1W
-	 LJrF8x2bD39g7mAtOvM9ZwV6n+bP4bsocAE0cyd7XlG+Ku/FTV0/tXZ/TOSu1WovNewGG
-	 HbsHakZwqWj8r9zWAD2amy5FFrQ4typotN/9GbGIdEXLX2VSgIQTQ1X5nPQyOEsO5ZKi8
-	 xjqYwPtZfJCX20rM0cekApHkU/YLtlV4XSVO32tj4Tel0378az66REsOGCMYrWRzYkUtL
-	 7MI+rjq0ptyzRX5pu2en5kjE5CdnjZD94yBJW6MY+hwM3p1qURujGZksIpJuULimHmg==
+	bh=1Moj9Zf8BRuYDwJzQEXCI3Yyg8H0JSpe4Jq5C1QqkIQ=;
+	b=w8ydsivHoC+WRgzKCrHZuYaxiSLrEbakdxLKCa4RRXdLeAvALjIcP+AcMFJrZFmMR5lE
+	 oDEPvj5N+1PTgwdzJXI0OUtnZr8/J/8nh5If/XZ3fcjFQ7AJE/4VMDq26Nq+48h+8IKw2
+	 zAHEkyyl8hkyJf1vwgg7EFq3iTWtkcgk2IPGANJJpvL9LVyj2KCdCrJxXs1t9EMu2+rVw
+	 40OfdUFX1OWnBsnrEkoG8QMET3MM615TN/CvYQIB+xRHQebp/CyIatYor0bIG525zLiW9
+	 Rdk6j8mWBmcnHqvQVXyJaqZF9EUR1QUmqJlkwiFttDn5Opp6Lf5Lbs47kBDgNP3NKOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6GHIZCb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ0euJN1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C065606A322;
-	Fri,  4 Dec 2026 14:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E980C606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 14:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6GHIZCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B401F0092C;
-	Fri,  4 Dec 2026 14:01:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ0euJN1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06341F000CE;
+	Fri,  4 Dec 2026 14:03:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392892;
-	bh=j/fdwY370pkhvgM7+be7nICLBA48+uY61SOZdOIrwzo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V6GHIZCbEOklc3+lIjZ6KzEakyP5YDK75UKVwS32UZk+Ea/wbi85tsHTCUcKwhouJ
-	 ciwJf+Z2szjs6psTcrhfllBhvHWNARy7I+aGYx+SXaA9j5cNpN+HG3culdOI6hW4PB
-	 wAotMEaqinPeV/S+iYoM5+VxB2URZNR8/+/3SdK8DB09c2ht4MmiWKwbH6+N2JB39G
-	 1otgYmniek9WYrkScwYPyiWy5FDu6/iLZouFk6t4nQHgD8Evg9k/Nsrx5FyCce33R5
-	 Wn3a4Fh3Uz+yQj/cGYBx/mEcAboAUDK4PN+7w0mD5iY08EVb35h4ZBiUaE3/w8Sr31
-	 6Cn344keBvlfA==
-Message-ID: <sashiko-outbox-249920@kernel.org>
+	s=k20260515; t=1796392989;
+	bh=1Moj9Zf8BRuYDwJzQEXCI3Yyg8H0JSpe4Jq5C1QqkIQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OQ0euJN1MHtUBQ1YcYnlu7+M1O+KXjHj5R+r1o1UZ7Mwrbq1saUKuuxcUaVFunda3
+	 lhV9jaYi7aAbSbwpsCqKQksk6rygIMmUCntlEIwHNAxE4/8QYJF2gT6D4lhR5KoaFc
+	 8gliKErUrenwaaru8r5GcYD70JojVn4j9K2bloxEDmr+YePX5XmCbsf9Xqhx6CW27T
+	 AMJ0XPK99FAFE0k1fHjL+8nLfPuJmxfnxH794iLWOTudA2rrJqmEDO0oaYqoUdr2x8
+	 PdExjrXxLADHN1hnQElD9uR/Vzy9aaFCwX7L8v9RVEtWeLafP8tW9bAM7tlxo+L9AM
+	 lLefhJXELIRYA==
+Message-ID: <sashiko-outbox-249923@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 16/24] ASoC: qcom: audioreach: add speaker protection
- mixer controls
+Subject: Re: [PATCH 2/2] ALSA: hda/hdmi: intelhdmi: Request resume when
+ skipping ELD notification
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
+To: "Yogesh Gaur" <yogesh.gaur@intel.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261204121330.785676-2-yogesh.gaur@intel.com>
+References: <20261204121330.785676-1-yogesh.gaur@intel.com>
+ <20261204121330.785676-2-yogesh.gaur@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:01:32 +0000
+Date: Fri, 04 Dec 2026 14:03:09 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,220 +60,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ASoC: qcom: audioreach: missing sp_cal_watchdog cancel in
-  apm_remove()
-- [Medium] ASoC: qcom: audioreach: watchdog race in
-  audioreach_sp_finish_calibration()
-- [Medium] ASoC: qcom: missing RO/volatile flags in
-  audioreach_control_load()
-- [Medium] ASoC: qcom: unchecked hdr->type cast in
-  audioreach_control_load()
-- [Medium] ASoC: qcom: unratelimited log flood via
-  audioreach_put_sp_r0t0()
-- [Medium] ASoC: qcom: sp_op_mode enum count mismatch in
-  audioreach_get_sp_op_mode()
+- [Medium] ALSA: hda/hdmi: bitfield data race in intel_pin_eld_notify()
+- [Medium] ALSA: hda/hdmi: TOCTOU race drops ELD notify in
+  intel_pin_eld_notify()
+- [Low] ALSA: hda/hdmi: commit message overstates silent stream resume
+  sync
 --
 
-commit a161a89d518c1d4827e5dbf7333beb85038a9af6
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit e7a308e01d9fac7611a59d7f65d7969384c790b7
+Author: Yogesh Gaur <yogesh.gaur@intel.com>
 
-ASoC: qcom: audioreach: add speaker protection mixer controls
+ALSA: hda/hdmi: intelhdmi: Request resume when skipping ELD notification
 
-This commit adds topology kcontrol IDs and handlers for the speaker
-protection operation mode and per-speaker R0/T0 calibration values in
-audioreach.
+This commit sets codec->acomp_requested_resume when intel_pin_eld_notify()
+skips a notification during system suspend or hibernation, so the codec is
+resumed to sync jack state after sleep.
 
-> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
-ogy.c
-> index 5dd7f2c51d5cf..f9a3e9cf4119e 100644
-> --- a/sound/soc/qcom/qdsp6/topology.c
-> +++ b/sound/soc/qcom/qdsp6/topology.c
-> @@ -1465,6 +1465,68 @@ static int audioreach_put_vol_ctrl_audio_mixer(str=
-uct snd_kcontrol *kcontrol,
->  	return 1;
->  }
-> =20
-> +static int audioreach_get_sp_op_mode(struct snd_kcontrol *kcontrol,
-> +				     struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	ucontrol->value.enumerated.item[0] =3D audioreach_get_sp_operation_mode=
-();
-> +
-> +	return 0;
-> +}
+> When intel_pin_eld_notify() skips a notification during system suspend
+> or hibernation, the jack state is not synced after resume unless silent
+> stream is enabled, because relaxed_resume is set. A monitor plugged in
+> while the system sleeps is then not reported.
 
-[Severity: Medium]
-Can snd_soc_info_enum_double() advertise a 2-channel enum while
-audioreach_get_sp_op_mode() only populates item[0]?
+[Severity: Low]
+Is "unless silent stream is enabled" accurate here?
 
-In soc_tplg_control_denum_create(), se->shift_l and se->shift_r come from
-tplg_chan_get_shift() for SNDRV_CHMAP_FL and SNDRV_CHMAP_FR.  When a topolo=
-gy
-defines only SNDRV_CHMAP_FL, se->shift_r is assigned (unsigned char)-EINVAL,
-so se->shift_l !=3D se->shift_r and snd_soc_info_enum_double() reports
-uinfo->count =3D 2.  Because item[1] is left untouched from the caller buff=
-er,
-reads echo stale caller data or fail with -EINVAL under CONFIG_SND_CTL_DEBUG
-in sanity_check_elem_value().
+In i915_hdmi_suspend(), codec->forced_resume is only set when a pin already
+has per_pin->silent_stream active at suspend.  Even with silent stream
+enabled, a monitor plugged during sleep when none was connected before still
+leaves forced_resume clear.
 
-Normalizing se->shift_r =3D se->shift_l in audioreach_control_load() (or us=
-ing
-a single-channel enum info callback) avoids the mismatch.
-
-[Severity: High]
-Does unloading snd-q6apm while sp_cal_watchdog is pending cause a
-use-after-free?
-
-audioreach_trigger_sp_calibration() schedules the module-static
-sp_cal_watchdog delayed work for 60 seconds, but commit "ASoC: qcom:
-audioreach: send cached R0/T0 to the VI module in normal mode" removed
-audioreach_sp_shutdown() and its call from apm_remove() in
-sound/soc/qcom/qdsp6/q6apm.c.  If snd-q6apm is unloaded within 60 seconds of
-triggering calibration, sp_cal_watchdog fires against freed module text and
-data.
-
-Calling cancel_delayed_work_sync(&sp_cal_watchdog) from apm_remove() avoids
-leaving the timer active across unbind and module unload.
+> diff --git a/sound/hda/codecs/hdmi/intelhdmi.c b/sound/hda/codecs/hdmi/in=
+telhdmi.c
+> index 46dcc3e50fb31..e3c69675902e9 100644
+> --- a/sound/hda/codecs/hdmi/intelhdmi.c
+> +++ b/sound/hda/codecs/hdmi/intelhdmi.c
+> @@ -163,12 +163,14 @@ static void intel_pin_eld_notify(void *audio_ptr, i=
+nt port, int pipe)
+>  	pin_nid =3D intel_port2pin(codec, port);
+>  	if (!pin_nid)
+>  		return;
+> -	/* skip notification during system suspend (but not in runtime PM);
+> -	 * the state will be updated at resume
+> +	/* skip notification during system suspend and hibernation (but not
+> +	 * in runtime PM); states would be updated at resume request
+>  	 */
+>  	if (codec->core.dev.power.power_state.event =3D=3D PM_EVENT_SUSPEND ||
+> -	    codec->core.dev.power.power_state.event =3D=3D PM_EVENT_FREEZE)
+> +	    codec->core.dev.power.power_state.event =3D=3D PM_EVENT_FREEZE) {
+> +		codec->acomp_requested_resume =3D 1;
+>  		return;
+> +	}
 
 [Severity: Medium]
-Can audioreach_sp_finish_calibration() cancel a newly started calibration's
-watchdog or race with a running watchdog callback?
+Can this unlocked write to codec->acomp_requested_resume race with sibling
+bitfields in struct hda_codec?
 
-In sound/soc/qcom/qdsp6/audioreach.c, audioreach_sp_finish_calibration()
-resets sp_operation_mode to Normal before calling non-synchronous
-cancel_delayed_work(&sp_cal_watchdog):
+acomp_requested_resume shares a 32-bit bitfield word with forced_resume and
+no_stream_clean_at_suspend, so writing it compiles to a non-atomic
+read-modify-write.  intel_audio_codec_enable() calls pin_eld_notify() after
+dropping display->audio.mutex and without any HDA lock.
 
-CPU0                                CPU1
-audioreach_sp_finish_calibration()
-  WRITE_ONCE(sp_operation_mode,
-             NORMAL)
-                                    audioreach_trigger_sp_calibration()
-                                      cmpxchg(NORMAL -> CALIBRATION)
-                                      schedule_delayed_work(
-                                        &sp_cal_watchdog, ...)
-  cancel_delayed_work(
-    &sp_cal_watchdog)  <-- cancels CPU1's watchdog
+Because the HDA codec is a PM consumer of the display device,
+i915_hdmi_suspend() runs before i915_drm_suspend() stops display HPD and
+modeset work, and updates forced_resume and no_stream_clean_at_suspend in
+the same word.  A concurrent write here can clobber those flags and break
+KAE silent-stream retention across suspend, or race with
+hda_codec_pm_complete() clearing acomp_requested_resume.
 
-That leaves CPU1's calibration running with no timeout guard.  In addition,
-because cancel_delayed_work() does not wait for an in-flight
-audioreach_sp_cal_watchdog_fn(), an older watchdog callback can run its
-cmpxchg(CALIBRATION -> NORMAL) and prematurely abort a newly triggered
-calibration.
-
-> +/*
-> + * "Speaker Protection Operation Mode" is read-only status. Enter
-> + * Calibration via the "Speaker Protection Calibrate" trigger instead,
-> + * so a stale alsactl state file cannot flip the DSP into Calibration
-> + * and nothing can leave the system stuck there.
-> + */
-> +static int audioreach_put_sp_op_mode(struct snd_kcontrol *kcontrol,
-> +				     struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	return -EACCES;
-> +}
+Using an atomic flag or a separate field outside the bitfield word (or
+synchronizing with a lock) would avoid clobbering adjacent bits.
 
 [Severity: Medium]
-Should audioreach_control_load() enforce read-only access on
-SND_SOC_AR_TPLG_SP_OP_MODE_CTL instead of returning -EACCES from put?
+Can an ELD notification arriving during system resume still be dropped by a
+TOCTOU race between intel_pin_eld_notify() and hda_codec_pm_complete()?
 
-When a topology omits hdr.access (0), snd_ctl_new1() defaults it to
-SNDRV_CTL_ELEM_ACCESS_READWRITE, so alsactl saves and tries to restore the
-control and fails with -EACCES (and ALSA read-only controls are expected to
-reject writes with -EPERM in snd_ctl_elem_write()).  Stripping
-SNDRV_CTL_ELEM_ACCESS_WRITE, setting SNDRV_CTL_ELEM_ACCESS_READ |
-SNDRV_CTL_ELEM_ACCESS_VOLATILE, and clearing kc->put =3D NULL in
-audioreach_control_load() gives standard read-only semantics.
+When the codec uses direct_complete, power_state stays PMSG_SUSPEND until
+hda_codec_pm_complete() runs.  During resume, i915 re-enables HPD, MST, and
+output polling in intel_display_driver_pm_resume() before dpm_complete()
+calls hda_codec_pm_complete():
 
-Because both sp_operation_mode and sp_vi_r0t0_cfg change asynchronously from
-DSP events and timers without snd_ctl_notify(), SND_SOC_AR_TPLG_SP_R0T0_CTL
-should also set SNDRV_CTL_ELEM_ACCESS_VOLATILE.
+CPU0                               CPU1
+hda_codec_pm_complete()            intel_pin_eld_notify()
+                                     power_state.event =3D=3D PM_EVENT_SUSP=
+END
+  power_state =3D PMSG_RESUME
+  if (... || acomp_requested_resume)
+    /* sees 0, skips resume */
+                                     acomp_requested_resume =3D 1
+                                     return  <-- notification dropped
 
-[ ... ]
-
-> +static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
-> +				  struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	struct snd_soc_component *scomp =3D snd_kcontrol_chip(kcontrol);
-> +	long cur[AR_SP_R0T0_CTL_COUNT];
-> +	int ret;
-> +
-> +	audioreach_get_sp_vi_r0t0(cur, AR_SP_R0T0_CTL_COUNT);
-> +	if (!memcmp(cur, ucontrol->value.integer.value, sizeof(cur)))
-> +		return 0;
-> +
-> +	ret =3D audioreach_set_sp_vi_r0t0(scomp->dev, ucontrol->value.integer.v=
-alue,
-> +					AR_SP_R0T0_CTL_COUNT);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 1;
-> +}
-
-[Severity: Medium]
-Can userspace flood the kernel log through audioreach_put_sp_r0t0()?
-
-audioreach_set_sp_vi_r0t0() emits unratelimited dev_err() messages on inval=
-id
-values and up to MAX_SP_VI_SPEAKERS unratelimited dev_info() lines on each
-valid change, so any user with access to /dev/snd/controlC* can flood dmesg
-at ioctl speed by repeating out-of-range writes or alternating two valid
-R0/T0 sets.  Using dev_err_ratelimited() and dev_dbg() in
-audioreach_set_sp_vi_r0t0() avoids unbounded kernel logging.
-
-[ ... ]
-
-> @@ -1524,6 +1587,14 @@ static int audioreach_control_load(struct snd_soc_=
-component *scomp, int index,
->  		sm =3D (struct soc_mixer_control *)kc->private_value;
->  		dobj =3D &sm->dobj;
->  		break;
-> +	case SND_SOC_AR_TPLG_SP_R0T0_CTL:
-> +		sm =3D (struct soc_mixer_control *)kc->private_value;
-> +		dobj =3D &sm->dobj;
-> +		break;
-> +	case SND_SOC_AR_TPLG_SP_OP_MODE_CTL:
-> +		se =3D (struct soc_enum *)kc->private_value;
-> +		dobj =3D &se->dobj;
-> +		break;
->  	default:
->  		dev_warn(scomp->dev, "control type not supported %d:%d:%d\n",
->  			 hdr->ops.get, hdr->ops.put, hdr->ops.info);
-> @@ -1550,6 +1621,10 @@ static const struct snd_soc_tplg_kcontrol_ops audi=
-oreach_io_ops[] =3D {
->  		audioreach_put_audio_mixer, snd_soc_info_volsw},
->  	{SND_SOC_AR_TPLG_VOL_CTL, audioreach_get_vol_ctrl_audio_mixer,
->  		audioreach_put_vol_ctrl_audio_mixer, snd_soc_info_volsw},
-> +	{SND_SOC_AR_TPLG_SP_OP_MODE_CTL, audioreach_get_sp_op_mode,
-> +		audioreach_put_sp_op_mode, snd_soc_info_enum_double},
-> +	{SND_SOC_AR_TPLG_SP_R0T0_CTL, audioreach_get_sp_r0t0,
-> +		audioreach_put_sp_r0t0, audioreach_info_sp_r0t0},
->  };
-
-[Severity: Medium]
-Can a mismatched hdr->type cause type confusion and an out-of-bounds write =
-in
-audioreach_control_load()?
-
-soc_tplg_kcontrol_elems_load() allocates kc->private_value according to
-control_hdr->type, whereas audioreach_control_load() casts kc->private_value
-to struct soc_mixer_control or struct soc_enum based only on hdr->ops.get.
-If a topology pairs SND_SOC_AR_TPLG_SP_R0T0_CTL or
-SND_SOC_AR_TPLG_SP_OP_MODE_CTL with SND_SOC_TPLG_TYPE_BYTES, writing
-dobj->private =3D scontrol writes 8 bytes past the end of the smaller struct
-soc_bytes_ext allocation and leaks scontrol on unload.
-
-In addition, pairing SND_SOC_AR_TPLG_SP_OP_MODE_CTL with
-SND_SOC_TPLG_TYPE_MIXER lets soc_tplg_kcontrol_bind_io() bind
-snd_soc_info_enum_double() onto a struct soc_mixer_control (dereferencing
-mixer fields as e->texts), while legitimate SND_SOC_TPLG_TYPE_ENUM controls
-cannot use vendor ops.info ID 258 because soc_tplg_control_denum_create()
-rejects non-standard enum info IDs first.  Checking le32_to_cpu(hdr->type)
-against SND_SOC_TPLG_TYPE_MIXER or SND_SOC_TPLG_TYPE_ENUM before casting
-prevents this.
+There is no shared lock or memory barrier ordering the power_state update
+against acomp_requested_resume (and store-load reordering allows the same
+outcome even without preemption).  The hotplug event is missed and jack
+state stays stale until a later wake.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D16
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204121330.7856=
+76-1-yogesh.gaur@intel.com?part=3D2
