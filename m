@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384900;
-	b=vIRFtiZamjrIV03ueFVxa5Z06GntHX45s71bRzQKr5csJXsW42uNrc0GSOn1axqsIB9a
-	 pmmfcP/xEXkErUOOyGRXqWlIU33wdUr0Z/CYV4mqCxIjSwntpJR1MtPVsXcE/jRTl+CSA
-	 h+F3EInNOt6U5jNxsc4Eag6Pbo6KuphJQSGzq1STwhSwmmEoCL/h90nRSWOmCgoCgyd6e
-	 V1iqJfnu8/TA2jC8SiWq41IFnbunCx3gTHQA5ugvv3UXNHAYe1sYvvAlaZfJcMAEuSiHu
-	 5xqJdmwaVUO+v6ZLA8QfnnzGwxc9I/NPzsqyk6hkiHDbykO6WaMB1/Oz5DvoLRYGO9A==
+	t=1796385141;
+	b=i9nmTAEDKPqFT2OqxCmuX7n9uu14BrHcGcvdcBo+x3T8klsY1I8cg74neEZEqv4P8IYO
+	 LEWeFZc4kNx+waOLz8veUgEpBNna5xRH627T0EZ54B8krsmQXiWtGBDP1YkfVfpTfKAgx
+	 RFsRRqL7rk6kI3Yii7EfljiP9d6KGeVDSAmqpoVDKxX5i//S+fQaBRbi1YK/ISm71MFvH
+	 zuLe+gUQJvkn6NynUB+USKb70kVkCQJBnzRH5O6Uy/Xq1E/z3xq45bXlkepvBpEMcOHC9
+	 N8X0n4KSpkehQ79y4YY1t1OHKf57CUbCnQuJqysAO+rvYHFvi0qCB9hh4un7Z1Iiqwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385141;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6qg7u0zn4cco1A5NUoMH4nhs5ORR6s7Sjwf1P7NAuBE=;
-	b=15t6Zx8wrq5RE6/GyNBd1gYRgpl90LRLM9XZTp1hvb9ySJTUGZdSZMdi820hYYWk9aXa
-	 OWNIe7jmlH4hbN/1ngwYZBbaBj7V6ZnIm63x75qN3h2Sk992KLthY7mVAEKy0+KU0SmHr
-	 lqC5zmM9SmK6mIikTJzc6XUHCJTT4x8IQ0W0r/WP2iAJr43xhKrgX0RyUCEEqivWM08Vw
-	 KEuf0DQ1py1JHtSKCNkDfoJwd2TQRibRkB2woxiYwkW0feFXNfiA1Wc4wKy/e7CnDQNMl
-	 QTWviIsy1Zex13JGlbWBsbA8xjaXfHsY/V35z6N7KoyUJ2nh8ZZpkk8jL8KEuBnyMQA==
+	bh=Y1sYfvwSNoy8R7VFgrke9GGg3OOq0wvXqMCNnYQ9XaA=;
+	b=LucE3VOQXQj7BNQMyi68Y83+tSkA2wcpB5SimERKkD4xaSYmi8Mm9UhAFWSmOB98D8N1
+	 nmYKVHUvT4baT2qnafSOaXFEBAkuiUzifomsI6tbxJL9+I9SFBdpzeeJTcxkF31PXSPpW
+	 NrZBRNdxQpfHEPkkPRXP49a/GovrIs72kRtdNMzpP3CvniNLppWGOHrpA+ROcUEjD38nJ
+	 m0+QDkVhVsN1qKjkDFtyIOdpsmx49mGhpe2BjGaL2yToe0CGnzxfu7Ngpo7zGBrBAWmga
+	 MiI5jA+FEYQWTR3yuCcn66jhD8s2tmfrfV7oaRz6TTG+GPg2+AHaB+9kxtNPMRJDlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tmbm/mxk";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pnu2c+0h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758DD606A334
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 11:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4279C606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 11:52:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tmbm/mxk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03791F00897;
-	Fri,  4 Dec 2026 11:48:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pnu2c+0h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89201F00936;
+	Fri,  4 Dec 2026 11:52:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384899;
-	bh=6qg7u0zn4cco1A5NUoMH4nhs5ORR6s7Sjwf1P7NAuBE=;
+	s=k20260515; t=1796385140;
+	bh=Y1sYfvwSNoy8R7VFgrke9GGg3OOq0wvXqMCNnYQ9XaA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tmbm/mxkYGIF4sfcd8RlQ/CNiMStWAnRRrqZ5mBOKq/Dvn0psUbLozQVZ9zp8T7tt
-	 5ZkvKh1mnA0sR+Jlx5WKdTwxdGJp395Vo6YkiXI/Ajf+hE63oMMff1WqStAYqrl4ZE
-	 fbwsTug1EUNxxs+lG6hnOY9xYVVigp1QlH+v8uE94scw4i3XIND4k6VHNfZCDwQoz3
-	 ChRr+5AJn/WiAgMt5142WnO+AwDptQX0Kifw9Wa4uV4BkYAQLOCJIbKnt+K/jJXCNv
-	 Pq5OpkR9w0vAgywJOgjql9Bp8trA7+WAyYLVfY8vw62Z0qUmYU6DWyAQ6c5BxNg+SP
-	 J+zIQLJPr2jhQ==
-Message-ID: <sashiko-outbox-249721@kernel.org>
+	b=Pnu2c+0hjxKZLAK1irSODPejup+PzZKRTVqlvBlTFvLocb2oIBNshWt6L86YbwW73
+	 pVfWz9CltySU5SI0BgfINpO28Va2ZXxnxS05tJT45AHk4tm3Hi9K6fvFqFz2ZAbHs2
+	 lMC9dCSTBDIS3h+NGyem12T5cSv51FPoFSZ0/ws02GKaD8j1iRXougLBOrXcCSbVkX
+	 lFlKLi4tGUnKGZ1AMyvNOIUktuE9fZw7lxbyNNHRhZABI2ndQKl8S3MFljThT0kn1t
+	 BrDJI0LJM7PCecAGPzMHuKor/6bKQN/NynZ2XtQdKj4Hl0iyvu36xRyMXQTHU2vRzE
+	 lxvh0jenHDIFg==
+Message-ID: <sashiko-outbox-249734@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] sound: Add a generic result header
+Subject: Re: [PATCH v2 7/9] ASoC: amd: vangogh: Use devm_pm_runtime_enable()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
+To: phucduc.bui@gmail.com
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
-References: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+In-Reply-To: <20261204111644.63432-8-phucduc.bui@gmail.com>
+References: <20261204111644.63432-1-phucduc.bui@gmail.com>
+ <20261204111644.63432-8-phucduc.bui@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:48:19 +0000
+Date: Fri, 04 Dec 2026 11:52:20 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,99 +62,114 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] sound: unidiomatic type-erased struct snd_result duplicates
-  kernel idioms
-- [Low] sound: add unused public header include/sound/snd_result.h with
-  no callers
+- [Medium] ASoC: amd: vangogh: substream UAF on unbind from
+  devm_request_irq() reorder
+- [Low] ASoC: amd: vangogh: commit message omits probe reordering and
+  register write
 --
 
-commit 1e31fdcfe3387f0bfdf6718e049b56a19745e76e
-Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+commit 48a79efdbd97c6a6e821890453d8f2abe6c27bae
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-sound: Add a generic result header
-
-This commit adds include/sound/snd_result.h defining struct snd_result,
-enum snd_result_type, and inline constructors for returning an error code,
-integer, unsigned integer, or pointer from sound APIs.
-
-> diff --git a/include/sound/snd_result.h b/include/sound/snd_result.h
-> new file mode 100644
-> index 0000000000000..61503675e7fba
-> --- /dev/null
-> +++ b/include/sound/snd_result.h
-> @@ -0,0 +1,61 @@
-
-[ ... ]
-
-> +#ifndef __SOUND_RESULT_H
-> +#define __SOUND_RESULT_H
+> ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+>
+> Use devm_pm_runtime_enable() in the ACP5x PCM DMA driver to
+> automatically disable runtime PM when the device is removed.
+>
+> This allows removing the remove callback.
+>
+> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 
 [Severity: Low]
-Should this header wait until there are in-tree callers using it?
+Should the commit message also describe the other changes in
+acp5x_audio_probe()?  The patch reorders runtime PM, IRQ, and component
+registration, adds a write to ACP_EXTERNAL_INTR_ENB, and drops the
+dev_err() calls on failure.
 
-Nothing in the tree includes sound/snd_result.h or uses struct snd_result
-or any of the snd_result_*() helpers.  Without concrete call sites, the
-header is not build-tested during normal builds and cannot be evaluated
-against actual sound APIs.  Introducing it alongside the first conversions
-would avoid adding unused infrastructure.
+Those changes are only listed below the --- separator, which is stripped
+when applied, leaving the reason for reordering probe and restoring
+ACP_EXTERNAL_INTR_ENB undocumented in git history.
 
-> +enum snd_result_type {
-> +	SND_RESULT_ERR,
-> +	SND_RESULT_INT,
-> +	SND_RESULT_UINT,
-> +	SND_RESULT_PTR,
-> +};
+> diff --git a/sound/soc/amd/vangogh/acp5x-pcm-dma.c b/sound/soc/amd/vangog=
+h/acp5x-pcm-dma.c
+> index 8b09e66610b52..c6a247efe8cfc 100644
+> --- a/sound/soc/amd/vangogh/acp5x-pcm-dma.c
+> +++ b/sound/soc/amd/vangogh/acp5x-pcm-dma.c
+> @@ -400,30 +400,25 @@ static int acp5x_audio_probe(struct platform_device=
+ *pdev)
+>  	adata->i2s_irq =3D status;
+> =20
+>  	dev_set_drvdata(&pdev->dev, adata);
+> -	status =3D devm_snd_soc_register_component(&pdev->dev,
+> -						 &acp5x_i2s_component,
+> -						 NULL, 0);
+> -	if (status) {
+> -		dev_err(&pdev->dev, "Fail to register acp i2s component\n");
+> -		return status;
+> -	}
+> -	status =3D devm_request_irq(&pdev->dev, adata->i2s_irq, i2s_irq_handler,
+> -				  irqflags, "ACP5x_I2S_IRQ", adata);
+> -	if (status) {
+> -		dev_err(&pdev->dev, "ACP5x I2S IRQ request failed\n");
+> -		return status;
+> -	}
 > +
-> +struct snd_result {
-> +	enum snd_result_type type;
-> +	union {
-> +		int err;
-> +		int i;
-> +		unsigned int u;
-> +		void *ptr;
-> +	};
-> +};
+>  	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+>  	pm_runtime_use_autosuspend(&pdev->dev);
+>  	pm_runtime_mark_last_busy(&pdev->dev);
+>  	pm_runtime_set_active(&pdev->dev);
+> -	pm_runtime_enable(&pdev->dev);
+> -	return 0;
+> -}
+> +	status =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (status)
+> +		return status;
+> =20
+> -static void acp5x_audio_remove(struct platform_device *pdev)
+> -{
+> -	pm_runtime_disable(&pdev->dev);
+> +	status =3D devm_request_irq(&pdev->dev, adata->i2s_irq, i2s_irq_handler,
+> +				  irqflags, "ACP5x_I2S_IRQ", adata);
+> +	if (status)
+> +		return status;
 > +
-> +static inline struct snd_result snd_result_err(int err)
-> +{
-> +	return (struct snd_result) {
-> +		.type =3D SND_RESULT_ERR,
-> +		.err =3D err,
-> +	};
-> +}
-
-[ ... ]
-
-> +static inline struct snd_result snd_result_ptr(void *value)
-> +{
-> +	return (struct snd_result) {
-> +		.type =3D SND_RESULT_PTR,
-> +		.ptr =3D value,
-> +	};
-> +}
+> +	acp_writel(1, adata->acp5x_base + ACP_EXTERNAL_INTR_ENB);
+> +
+> +	return devm_snd_soc_register_component(&pdev->dev,
+> +					       &acp5x_i2s_component,
+> +					       NULL, 0);
+>  }
 
 [Severity: Medium]
-Does ALSA need a custom type-erased struct snd_result when existing kernel
-patterns already handle these return types?
+Can moving devm_request_irq() ahead of devm_snd_soc_register_component()
+cause a use-after-free of PCM substreams on device removal?
 
-Functions returning a full-range unsigned int with negative errno codes
-conventionally return int with a typed output pointer, as
-_snd_hdac_read_parm() in include/sound/hdaudio.h does.  Pointer returns use
-ERR_PTR(), IS_ERR(), and PTR_ERR() from include/linux/err.h instead.
+Because devres unwinds in LIFO order, devm_component_release() now runs
+before devm_irq_release().  acp5x_i2s_component has no .sync_stop or
+.remove callback, and acp5x_dma_close() clears the stream pointers without
+locking or synchronize_irq(), so snd_card_free() frees the substreams
+while i2s_irq_handler() is still active:
 
-Using struct snd_result weakens compile-time type checking: all adopting
-functions share one return type, snd_result_ptr() drops the pointee type
-and const or address-space qualifiers, and callers read raw union members
-without error predicates, accessors, __must_check, or ownership rules.
+CPU0                                 CPU1
+devres_release_all()
+  devm_component_release()
+    snd_soc_component_unregister()
+      ...
+                                     i2s_irq_handler()
+                                       reads vg_i2s_data->play_stream
+        acp5x_dma_close()
+          adata->play_stream =3D NULL
+        snd_card_free()
+          kfree(substream)
+                                       snd_pcm_period_elapsed(play_stream)
+                                         <-- use-after-free
+  devm_irq_release()
+    free_irq()
 
-Assigning SND_RESULT_ERR to 0 makes any zero-initialized struct snd_result
-appear as an error with err =3D=3D 0, and snd_result_err() does not reject
-non-negative values, so returning res.err on an error path can silently
-return 0.
-
-Returning a 16-byte struct by value on 64-bit targets (or via a hidden
-stack pointer on 32-bit) also adds ABI overhead for simple integer results.
+Keeping devm_snd_soc_register_component() before devm_request_irq()
+ensures free_irq() synchronizes and stops i2s_irq_handler() before the
+component and its substreams are torn down.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204114122.4465=
--1-sreekuttan2156239@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204111644.6343=
+2-1-phucduc.bui@gmail.com?part=3D7
