@@ -1,68 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646847;
-	b=vbKlNi7Fgiueq8qkD6sNn/a9OP5v5g4qn4PONKZ2CbToQeeHgCeOC79/8F27mtfgb7HV
-	 z5n80cUiSeHJs85qa9ds2gayhoW0DEP9d6GrXIhMz1rMHXRBxkUQjrr2uvjqnH2/v5w3D
-	 YhMD437r2X5pzMLVnknezbi8d0zYlgC5jEsVv+SRewuXJCc82LRch6pbsLuj5ZCkc+3ep
-	 D6VeYENEDFo8/cK52QpHMrGultzuqZJCI0KUFE8PHmvjTAuEMQriDXTtdpDtGeej5eR1G
-	 1tJ6yrcd4wp3J1E4+RftB/bCoFuTt5ZBo/dERlSRjp84NY/m3YVDoOHDzPENjDNRohA==
+	t=1796646867;
+	b=4P1Y+EmbZLzakrfZXch/eaRWfxsRGuGM6ExcAVbofXzg6IoWcJuLl59JLjQWNyNzO66j
+	 l9ND19uUeea28/L/4TO1TJ4hDd5ae4Gax5eSAKkxp2sRT6IYI55A1Ng5nNjjCE0Vw41HT
+	 j3dCS294CKVaa5x2qKw6LYfTWBiD5DmA/cT0Cvpeo/CW7IMMVEefF0cUZl505/FzO3Zk4
+	 qpAq+eB+6yZn/yh9RRuP7DpBwG6fljiwTE7r1Zt1g65O/CEgkFcpTwJqYZAs5FQtyTcVE
+	 Dv3FwuYFqwA3PpfUNvPejBEBQPM0/bF5BUPLLYQNPQJIzt8Cv9iFjK0C+7ncYW0PdTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646867;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
-	b=qy6LrgCeoKIkOfje1rS+eeJocPkzMA/mNj+exMsnkTvai/COVqTuzsjOjC5+Z5Xldoky
-	 iK1ZwdN9LyXBxRGaAjKx8xY0Axv9+vlvrWK1PsqRgSNVnZow6RCFZ3iBz6V6jNuiqckop
-	 xwQWcPMBIDHSDA924JOpiVCDNJcOMlfy8lFsOu9XDLlBUMRPTKXeU292fWvpXa/bjh++t
-	 W0p5GGLnnxnSDXFKNaxI7qS/+8Al9MKxvRgWXTiToYxTep73snYRMptRAtXhvXQdEloK3
-	 F3VuUXokuvCZD9d9j1R1mWUFMCFSu1M8bWVWg9sQDIQGNFQvMk/FMe2a4h17yGTDyJg==
+	bh=we0k4SZZsqFCzX3R+Sl9kIfb75HZnO4oDOWyZQbYsKM=;
+	b=PVWlJAo8K3CBFefsMwZdEtliq+kM4qi7oDQrgtAXCiisQb0DwJc95w8Bz8Yw3Xw/9us7
+	 TGdYELCg0llVo2g0/3kBBVI0WfBskGuwy6pRfADA7C0dT5xA/QWVyl6XlQ4gpeA2rJVEi
+	 oeDde7YeTdDxHxOfnkxolaTs8Vm39FixB4x+3dK6dpzDDtd+wbfm/vj8ju4G6zUz2167h
+	 WgNNfXOQIy+/VmPSd7qJLXITe8TzSe6L0Z/0sYZBfiV0oJVnFW9u67mKIWaM0XAlmmNDi
+	 8FrWxiAk83I9qDn6Q6g2uriCZniC+tej051QKEg9ogiJJOe4smhWnGhWiZeGEND4X2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggzQbr/U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo0ifSO0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D071606A31D;
-	Mon,  7 Dec 2026 12:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABA0606A324
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggzQbr/U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E17D1F00A13;
-	Mon,  7 Dec 2026 12:34:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo0ifSO0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 550AF1F00A07;
+	Mon,  7 Dec 2026 12:34:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646847;
-	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
+	s=k20260515; t=1796646867;
+	bh=we0k4SZZsqFCzX3R+Sl9kIfb75HZnO4oDOWyZQbYsKM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ggzQbr/Uj+IGhwHWp4F1xYUtHSWO2E9ADXr8f7j+2y0BALVabM35vAh4eWylaUS88
-	 J2QCd1hCC1WCbM31fnXEJ+fCHN17ZHz28n/v0ePSMJ8eHai5WUnmnZa0oXfY33sfwS
-	 FQB7uNe/n+UufZHWfRLPr2B8s/Wia5zFBj9vr4o+C0J+CuU6V7Th3qOL3PZeBKKkxj
-	 pLKcV2MdhD7kNO7u3c+tu0PGAu5rjBefG7eJcbv5qwfGWADLvbTZFnZslLwTyr3hmN
-	 ru/urkqbclm5Cb1nVfReQOs8uF+xjqD7SJgPO/FaABdECjw324g+FdcRqOdMGi37OH
-	 5z8yP74m8Ghog==
+	b=lo0ifSO0EVmJtJi/gAOc+JFYtk4ouqTx1qXyyVqf4XF3oVdUmV/U+TOjPCBwKD3ph
+	 roKm5nwiwVtQjU2eITjnGyi1V+OBoB0DbMZFvyTy1vxtwMEa/MKgG/tvJbgs+jY9vc
+	 0zqvy3DxZDc56BrrPoN26QyNHb9RCKjOXI9lz8IM8SqdaBu24bdJanEUBMyZWfporL
+	 aP9LeEG8iAm64TmHsEgwzVgUl6qJcYGg16OXHKIqvfAJyHSVNPxk51hAZiC/tK1zSQ
+	 h0h0PeKi8ep4eNn5eaFZFN6/85wQTXDC1QZ3gFQnBWmbrfFuWvPWl3zsfS1nhdseMQ
+	 gAbdMb4ulvVJQ==
 From: Mark Brown <broonie@kernel.org>
-To: Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
- Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
- patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
- Michael Trimarchi <michael@amarulasolutions.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-Subject: Re: [PATCH v3 0/5] ASoC: pcm179x: Add support for pcm1795 and
- pcm1796
-Message-Id: <179640195376.164407.2770253175988689653.b4-ty@b4>
-Date: Fri, 04 Dec 2026 16:32:33 +0000
+To: tiwai@suse.de, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, bard.liao@intel.com, 
+ peter.ujfalusi@linux.intel.com, ckeepax@opensource.cirrus.com
+In-Reply-To: <20261204143720.3631183-1-yung-chuan.liao@linux.intel.com>
+References: <20261204143720.3631183-1-yung-chuan.liao@linux.intel.com>
+Subject: Re: [PATCH] ASoC: Intel: soc-acpi-intel-arl-match: use dummy
+ topology for cs42l43 + cs35l56
+Message-Id: <179640216257.164407.18156082845161173646.b4-ty@b4>
+Date: Fri, 04 Dec 2026 16:36:02 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -73,30 +60,19 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2129; i=broonie@kernel.org;
- h=from:subject:message-id; bh=C8QoXtY7lhep9D8rAzRxvSkdralfYveb1hdCW4SwjTE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFlu+c/iC/6HLxmadnda0uqfcuuFt5snnZchv2hf+C9
- 53ZdMvNp6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATkfnCyHC9qk907+IfYXOc
- /IMtAhzvmed3GoX1SXn3/2JZfj2P4TbD/4KLVwqn6rya/fDNvj3f7z29vCitfkPEkQnFrh9f2eU
- z7OcBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1173; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=UovyFoYYlFL8h26Fz2QKQIBjMnSlAN0iDiiFWXVvV1I=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFll+4f8Frhr/b6ZzNPR/9t77iNXedZfVzW5ljKvPCb
+ 1Zz6xUtOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRVH6Gf1b1fWmnnn9zrS4O
+ Zrn8TzH+V7bTykNRkSytp778OjV9YzTDX+lCCck9fF3OzpuPRb56Odu0fZ6XyuTeRn+3lrKkDNY
+ UDgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 03 Dec 2026 09:51:27 +0100, Roman Smrž wrote:
-> ASoC: pcm179x: Add support for pcm1795 and pcm1796
-> 
-> This adds support for the PCM1795 and the PCM1796 to the pcm179x driver.
-> 
-> The PCM1795 is register compatible with the PCM1792A, but it encodes two
-> of the register 18 FMT[2:0] values differently, so the format encoding is
-> described with a per-codec table instead of the width switches. Only the
-> PCM1795 has real 32-bit formats; on the PCM1792A and the PCM1796 a 32-bit
-> container keeps the 24-bit code, as it always has. Left-justified, which
-> the driver accepted but never programmed, is added on the way.
-> 
-> [...]
+On Fri, 04 Dec 2026 22:37:19 +0800, Bard Liao wrote:
+> ASoC: Intel: soc-acpi-intel-arl-match: use dummy topology for cs42l43 + cs35l56
 
 Applied to
 
@@ -104,16 +80,8 @@ Applied to
 
 Thanks!
 
-[1/5] ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
-      https://git.kernel.org/broonie/sound/c/342db5fbe596
-[2/5] ASoC: pcm179x: Refactor regmap value lookup
-      https://git.kernel.org/broonie/sound/c/c76bcbb68b08
-[3/5] ASoC: pcm179x: Add left-justified formats for pcm1792a
-      https://git.kernel.org/broonie/sound/c/4b326a883a48
-[4/5] ASoC: pcm179x: Add compatible string for pcm1796 and spi_ids entry
-      https://git.kernel.org/broonie/sound/c/74edcb114d93
-[5/5] ASoC: pcm179x: Add support for pcm1975
-      https://git.kernel.org/broonie/sound/c/d81921545ec7
+[1/1] ASoC: Intel: soc-acpi-intel-arl-match: use dummy topology for cs42l43 + cs35l56
+      https://git.kernel.org/broonie/sound/c/d98db26e5bba
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
