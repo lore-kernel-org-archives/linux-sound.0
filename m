@@ -1,95 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405634;
-	b=4wQEqWpdU0x+j72cQGrdqOVmVoCRRt3fDNFSLJECQIz+cw30ytcH9z61QEegHvHUA3vo
-	 Dl7rUn2+rl0ktazK5O8bkYwbNUpDZFGgp5KLSISOabtp0pjoizTyBsYxjbpi7yfySeWVe
-	 qwgkmZTyxdrOPY9LoZjVd/m6eExdpyCnHTXV/n7BQwcljM7QHpg2lR7fnW5KRGO8iRaBQ
-	 GGp8ToE4CsVFcovq4GQ4LOcxcQ6Qd4H+ERWfKh+So5ZE4HsHhm/lonYlL3TQeygk9eFrF
-	 rC1AQMrgo6AlVSf3iEEf2FHu7kBAgmXVjHBA72M/DVDHLJE7QxpFFnThC4lDYmJ4D6Q==
+	t=1796406030;
+	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
+	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
+	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
+	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
+	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
-	b=Zq4ndxrn9+NdNKzB9TyCh+tGJLv7k5gkrbDb0cnUsPAuFKL6H3mTVLYsFxAPG5HMvJtr
-	 avIUacciGImnZwG8i0v+Pq6oP89DUUNEviw+z3OA3N4RVHzplLnL1oNeOmJE47FL9PN/N
-	 cY53wEADjm4Q5Kk7/t7+fGDvzBvm6UI7I9CE0ztubtdtwDBK0Si3Z5nwlxm6FBbMHqeGO
-	 +PnydKVX/EcwZiFca8uvbZuVm5f9cOBP5M77hrtRuTLI5xBjW4+jBw3qOsplaq1aW0P57
-	 Wbm4kWYYXyfTL+Kch9NEQxxJYgkafvwwtxTlKSLHY+jgiZRpZb02nyMsbEe3+bSv5WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
+	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
+	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
+	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
+	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNqJH1LV;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACE3606A32C
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 17:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACE3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
+	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNqJH1LV
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so714998b3a.1
-        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 09:33:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796405633; x=1797010433; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
-        b=pNqJH1LVjktwfZW1HmYa0+wXiCzDP2IUZsugossTySQWsALxuPTzenu1qC0PxPHwX6
-         Zyt5Dh3Ruru2w2CkPUZ7QGGI55HKMQgDFzc53iA88nSOZIXE/UQpqHBuq0eHoALvKYOq
-         /JeJfFNzzRQP1Qr4p2ONYmr1T1amcE9fHxU8FrqoKxP9Xtdh9he2ULbPbp6QYlsnIX2A
-         iFdtScQ8ezyE5vlB9MWQ8v+AcD5sXZt9MnWZ8qKE94m+ZxmcIYNUIIE6OaFTtnLCJXyW
-         2jnuxFRGeSgT4YgaZ1IM4AfdKnKHopgVEywk/hNafwhhDaFJIl/iv5Bfeb2FrfCkT7+U
-         YVVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405633; x=1797010433;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
-        b=kt0LF23CIDquyNyfEKmuOHtzK57kGr5ZgarKqq6+Rn/0oKLwYGTFksu5dQRinvCqsY
-         uPqzoW1B7bD3m9pzUGKBN8yuUhJsaE7qF/Q6tE0kgjSd2UPUGCmxWBleJaoiNdiiHeQV
-         YaE7S/kU5B2y4lP6d7lM9slrViTc5TLzHkyW7GQRx04oPoNhQMVT//oBijtucIERtBLz
-         jaooJ+DABMqjl2cIuafihqC7s1xdKB57TJ1Wj/nWEpP97V3rWNlliaulmSP1zuKdrz6C
-         zBIspCD/lN5V6RoyPhfleFn4HToUQeQbSzH8S/VZuesAS5Mn1HXz4yUrl4Wj8+t0vZSj
-         G0qg==
-X-Forwarded-Encrypted: i=1; AL+hErHSgx60+smBn/ibUtPs75DLXYRCbtLaD+6LADWZnAFeVB9bTrlK9HLjJNgkdzsy2FTaqaI3OamMIPePHQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9k6gsMCDO/iBxjwnIhhl342TdjIDyl0dN9EiQyif7pbvbcm0gy
-	0M+YW7BjcVq1D4q8yXmmxXO9ls2381E1czR0wOnFwKqCu26TpIIfhqUv
-X-Gm-Gg: AZFdTZewIgT5gRxbDq0uMklPLcmkp/Dwr98Fzh4ari4Agmn03HKHQHYDqJ+JoQWplmP
-	EbBZsBsb15aAHgQC7Nm0UUus/bF5V4GsoMTMqJ8ETxJ14DNLBphH9jkBzEQn0O7gpal8kwbKIkb
-	YXh5Lzai1q1iBJ1AMbnjQDLPtV3rchdmhX6gA9pqqI3UmC5plegT7SU49mIhFWzkyI7BG29uwfz
-	gf1fcxITOQByBaaUd7+OB3YNkXjgfgh6qqvD68xO1U0CeSn1P9bctW6cewB/G6/kvpPSquuehBT
-	hqt+DBT+Wa/RPpL2tAPkXa3f3fJ/wvOXw5CijMI6pvNm+mxTozF+V78dRC8rOnlMz1tLdsBk88Z
-	jSRFhHI0w6jpiichClIHx5Lp6SlpnIHeI7FO0JG/fjs30K7fUcQdn3BJHFQvDXXG08a+N92Fbwb
-	BTXyZeIIz7fHAxfTj49niKB8KD+zURJigUxx0o732JN+moeUvbHzSGBMr0lPaCOh8T+qIGTsLtn
-	Qm/1xwGVb/+F4GJ0ojGtQETdn9FOb0KzF+/7SzNDqB8iocQyBmL58psgPE5Kk7kKRZbSMBeqohv
-	OKfu2WtRMYk/7L8WarSkuhGdkHTNuwb+hAkDfluxcGW5z6KiWcH3
-X-Received: by 2002:a05:6a00:94c8:b0:88d:3f61:20e9 with SMTP id d2e1a72fcca58-8de2e9c1504mr2112467b3a.48.1796405632825;
-        Fri, 04 Dec 2026 09:33:52 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de130a15e5sm2022049b3a.40.2026.12.04.09.33.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:33:52 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH] sound: Add a generic result header
-Date: Fri,  4 Dec 2026 17:33:11 +0000
-Message-ID: <20261204173311.2983-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87y0a5ro3p.wl-tiwai@suse.de>
-References: <87y0a5ro3p.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
+	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406030;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
+	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
+	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
+	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
+	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
+	 c12A3oehcgwOA==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,18 +48,148 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:40:13 +0100
+Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
+ default
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
+ Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
+ <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
+ <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
+ <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
+ <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
+ Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
+ <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Mathieu Poirier" <mathieu.poirier@linaro.org>,
+ <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
+ "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
+ <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
+ Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
+ <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
+ <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
+ Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
+ "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
+ <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
+ <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
+ Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
+ "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
+ "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
+ <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
+ Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
+ "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
+ =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
+ Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
+ "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, <qat-linux@intel.com>,
+ <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
+ "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
+ "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
+ "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
+ <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-Hi Takashi,
+On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
+> Danilo Krummrich wrote that he expects a stable branch won't be needed
+> and just taking the whole patch set via driver-core should be fine. I'd
+> give him the responsibility to judge if the patches without maintainer
+> feedback should be picked, too. If you're such a maintainer, an ack
+> would be helpful for sure. That would be:
 
-Yes, that's correct. The issue is specific to HD-audio.
+On this point, I think it makes sense to provide some general context.
 
-Sorry for the noise, and thank you for taking the time to review the patch.
+For a treewide series that is a consequence of a subsystem API change, and =
+given
+that the changes are sufficiently trivial or purely mechanical, it should
+usually be fine if not all of the patches have explicit ACKs (and as always=
+ this
+is also a case by case consideration).
 
-I understand all your points, and I agree with your reasoning. I'll drop this patch.
+In my opinion it is more important to make sure the underlying change (whic=
+h is
+often the more interesting one) has enough visibility to the other affected
+subsystems and drivers and that people have enough time to have the chance =
+to
+chime in.
 
-Thanks again for the feedback.
+IOW, the interesting part is not necessarily the one that touches another
+subsystem's files. This patch series is a great example of this: It is the =
+first
+patch of the series which touches driver-core code that is a change for eve=
+ry
+bus that uses the driver-core's driver_override feature, whereas the other =
+10
+patches are purely mechanical to preserve the existing behavior in some pla=
+ces.
 
-Best regards,
-Sreeraj
+That said, I do of course prefer to gather as many explicit ACKs as possibl=
+e and
+I usually send a few reminders before picking up treewide series (which the
+driver-core has regularly).
+
+(For this series, you already did this in your cover letters; thanks for do=
+ing
+this!)
+
+With regards to routing, my experience has been that (most) people consider=
+ it
+unnecessary noise to have to pick up trivial or mechanical changes that
+originate from another subsystem changing its API (contract).
+
+When I generalized the subsystem-specific driver_override implementations i=
+n the
+driver core, I offered to route the conversions through the corresponding
+subsystem trees, since some were not entirely trivial.
+
+I remember that Linus questioned whether splitting them across those trees =
+had
+any advantage, given that they were adaptations to a driver-core interface
+change, and indeed, nobody seemed interested in picking them up themselves.
+
+> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+>   Bjorn Helgaas <bhelgaas@google.com>
+>
+> - patch #7: vfio: Allow untainted use of driver_override
+>   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+>   given he is the author of the patch)
+>
+> - patch #8: uio: Allow untainted use of driver_override
+>   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+>
+> - patch #9: clk: imx: scu: Allow untainted use of driver_override
+>   Stephen Boyd <sboyd@kernel.org>
+>   Brian Masney <bmasney+clk@redhat.com>
+>   Jerome Brunet <jbrunet+clk@baylibre.com>
+>
+> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
+de
+>   Srinivas Kandagatla <srini@kernel.org>
+>
+> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+>   Liam Girdwood <lgirdwood@gmail.com>
+>   Mark Brown <broonie@kernel.org>
+>   Jaroslav Kysela <perex@perex.cz> (?)
+>   Takashi Iwai <tiwai@suse.com> (?)
+
+I'll pick this up soon and give it a few more days in driver-core-testing w=
+ith
+ACKs (and of course objections) still welcome.
+
+Thanks,
+Danilo
