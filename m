@@ -1,45 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409008;
-	b=HA56BGbLfYXWYhrftmY5DulLIDTY0CyrGMD7/NmcXb7oq14zkTUlhuvhsr1pvXXmgGJc
-	 SUtansndIPGvBwBL0hOc+YgIjQSwGxMMwD4ym7vP5nSNCi8rEw7FRbaZcHX7Su1MA5wHR
-	 NxhITCPzPgN2AuSGVF7A02JBd4Yz6iVnmzl/fDC5Qip9gz6seQwqJVrgfCAzFI4Xcl+dK
-	 3nF4zgf86zwcJ8CtSNt/UiZnobQuc51E1pVa7cgkUmJi+c8c5io6Jw++ugwZ/A1rcHT3W
-	 ksK4Zfr1I5Ev8UczYogc4gbW2Nmo4FVtZ678hosUyR72KbtY08WR30Z5aF+wA4y87AA==
+	t=1796413945;
+	b=mC9pZEj7yjTQEYLo1Zg5b4RTp/y3v0To4f1vLo+Hk2teVwCeu1wZDdlbMozWghYfgiBU
+	 Fx5nHF4S+b/paHwxkPuotMzAeXUyyUusm3yvBEtqhA/Kea+LnALHGaee7hvPKXeW/Kmhl
+	 mVCBJCUtnUV8fpSwi+gA+lxl5AEwCDJtFba/G2nED86naGqWVMOqSxmhdmN37CouN3p76
+	 39DedGoh1/JjDqNbQ0tdSPTCrXiNXNgydnEIMISItuNjCr+yPrc9WFK8R1F75aOSpcf42
+	 nU/XDxvjTdGFeQb4ZM7eNUus9qIdu0eJq0V+KYqElLY8TZadumPJ9/qvsb0oAs2EQxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409008;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zsA992iAT15s6y96AnsI+zyk0AHT0XQLx1U6fybdMm8=;
-	b=2tOObhi1xUptwgBOkCrkd4AZ2F5BWPcW9CLnEYRXEDaQ6png2PqtJ1l5YcmmsciBq0xL
-	 IQhdn4/14S+OYaOkm04BVToilhPgeh7TOc/n0tvWJXkERjNiKkOJ7QRjsp6tdsim28kiK
-	 zJraXA8iv2BxhXvD1EmhmaXDhOrKgVyZ3vTT7CWI8SfDg1RI/tSNxElsk1PD59+R8n9FK
-	 DzTISLvjD/zfX7OT+vsgBsqBzEPPALA29govzAMgZO3IXAXNM39ZGzWJzRbLZmI8Pk/Jw
-	 pWnrI6hwBJGvmo0qf00LEPEszLX84w/baAyJbJ2BagXaxyq8REZDkivMx75HXVtwv/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413945;
+	h=DMARC-Filter:X-Pm-Submission-Id:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sFb19Cv0feFv2pihIamvM5WaJ8Rw7J5UeiOtO0WtZ8U=;
+	b=hdi31S4KWBDZ02IVnV8knchGRUmXtpflzERXRKyYIWNKHJm1T0vQS6lSBSBy5jycaD4W
+	 LBbh72BI5Zyvj4HI3T1+VJ7ELPc5sH/pw2lsLl8zWMWIvOJ0rFFwmvF7vlBzOAtHQ1aVO
+	 rBAZgonQHNCHGKMErla2waNyawNPbqFoiXYAyLrf8U3EFszJu5wUUL3aqfCgVE0bPixhI
+	 Wvy+oGo4vtSNpS1pnzWNUtghgCdFdOXKDl1GmsNrEjvOKUwPYaxM/jhy5LIG33H2OMpL+
+	 T5C5X78FtzzHDSfIwiGP5TFr8QJ/JW/7zVWUO+/+ozaN5hWm5e5q1JOjBeu0PS5uHpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJR2A4Fu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phorex.org;
+	spf=pass smtp.mailfrom=phorex.org;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2F9606A322;
-	Fri,  4 Dec 2026 18:30:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJR2A4Fu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F35C1F0093B;
-	Fri,  4 Dec 2026 18:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409008;
-	bh=zsA992iAT15s6y96AnsI+zyk0AHT0XQLx1U6fybdMm8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=KJR2A4FuPkg857/tcg0gTp+75gJ4tPs9BneIjsdhxf/H+amXtJXx1pJfXg8yd4iT8
-	 kyXhxK+lo2ecLhv3bvUcVvf/+3D/Sxr9naGKWcchDKZo89xKQUs42uwdHjU2c4vk/X
-	 vU/DfwGYDffXWmcayrL8LDMnA5laSQ6MC3uxJu3m2jsTJW2uoQqwzj9fKn2x7BKr+U
-	 eNPrKnK44h8KeRFfKsuJpr9vTqVO2zt7HTsTPUQNTFrhtwFNijwSZs+aPnkt/abUXc
-	 UEYStMVfut3lf2CG4ZiYWYoNcxNkRGGsd363Y8R9plpmAKZvU2jjBSmfTznuxrOYLm
-	 L43mzPxUO4fpQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F91606A330
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 19:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F91606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phorex.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phorex.org
+X-Pm-Submission-Id: 4jh2Fr2mJBz1DDLV
+From: Luke Macken <luke@phorex.org>
+To: srini@kernel.org,
+	vkoul@kernel.org,
+	yung-chuan.liao@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev,
+	okerixx@gmail.com,
+	gopi.kanala@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Luke Macken <luke@phorex.org>
+Subject: [PATCH v3] soundwire: qcom: wait for the link to stop before gating the clock
+Date: Fri,  4 Dec 2026 12:52:10 -0700
+Message-ID: <20261204195210.3952887-1-luke@phorex.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -49,50 +55,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] ASoC: hdmi-codec: Hold the lock while the ELD
- is updated or read
-From: Mark Brown <broonie@kernel.org>
-To: Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130034800.824934-3-rongh7426@gmail.com>
-References: <20261130034800.824934-1-rongh7426@gmail.com>
- <20261130034800.824934-3-rongh7426@gmail.com>
-Date: Fri, 04 Dec 2026 18:30:04 +0000
-Message-Id: <179640900408.164407.1510327268483182681.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1105; i=broonie@kernel.org;
- h=from:subject:message-id; bh=4hM0XmMD2H8BfLAifa1SeLyD3C4KsfsyLIWBqmhkF+Q=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKF2dbGmB4yMOSe7vHtALPtSy1fIdZb29Zm63GpGv/68
- m1tlsbRjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwkz5vhf7IFb7p1wKYlGfxz
- JX596i+6odq389Zt/Q1lWzpefhBy4mFkuCy+Z6J1Z1HuhxLHHSwZERb3JJ9pRU1rUXr9f3JVzun
- J7AA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-> plugged_cb() rewrites hcp->eld and hcp->eld_parsed without taking
-> hcp->lock, while the ELD control, the ELD proc file and hw_params read
-> them without it too. Only startup() takes the lock. A reader that runs
-> during a hotplug can see a half-copied or half-cleared ELD.
+swrm_runtime_suspend() gates hclk after sdw_bus_clk_stop() returns
+without checking that the frame generator has stopped. On the ThinkPad
+T14s Gen 7 (v3.1.0 controller) hclk comes from the LPASS WSA macro, and
+gating it turns off the macro's SoundWire clock. A trace shows that the
+frame generator can still be enabled when sdw_bus_clk_stop() returns.
 
-> @@ -526,7 +527,8 @@ static int hdmi_codec_fill_codec_params(struct snd_soc_dai *dai,
->  
->  	if (pcm_audio) {
->  		/* Select a channel allocation that matches with ELD and pcm channels */
-> -		idx = hdmi_codec_get_ch_alloc_table_idx(hcp, channels);
-> +		scoped_guard(mutex, &hcp->lock)
-> +			idx = hdmi_codec_get_ch_alloc_table_idx(hcp, channels);
+On this laptop the speakers sometimes stay silent when playback starts
+after a runtime suspend. A failure may leave one or both of these in
+the log:
 
-There's also other readers, in hdmi_codec_startup() we pass a pointer to
-snd_pcm_hw_constraint_eld() which stores it and then causes it to get
-parsed during later params handling.  We should probably take a snapshot
-before handing over as constraints or something.  OTOH that's a
-preexisting issue and this closes a bunch of the races which you were
-actually able to trigger so probably we can fix that incrementally.
+  qcom-soundwire 6c80000.soundwire: qcom_swrm_irq_handler: SWR bus clsh detected
+  wsa884x-codec sdw:1:0:0217:0204:00:1: Parity error detected
 
+Qualcomm's downstream driver sleeps 100 us after ClockStopNow, then on
+newer controllers polls the link status until the frame generator has
+stopped [1]. Do the same. If the poll times out, warn and gate the clock
+anyway.
+
+Before this change playback was silent in 34 out of 120 tries, each
+after a runtime suspend. With it, playback was never silent and neither
+message appeared.
+
+Link: https://git.codelinaro.org/clo/la/platform/vendor/opensource/audio-kernel/-/blob/5adf8aa04e8f4d987a398c8be3e3d3cfd2feb9f9/soc/swr-mstr-ctrl.c#L2886-2895 # [1]
+Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
+Assisted-by: LLM
+Signed-off-by: Luke Macken <luke@phorex.org>
+---
+Changes in v3:
+- Skip the poll below v1.6.0 instead of up to v1.5.1 (Konrad)
+- Link to v2: https://lore.kernel.org/r/20261130195511.1713480-1-luke@phorex.org
+
+Changes in v2:
+- Shorter commit log and notes, no code change
+- Link to v1: https://lore.kernel.org/r/20261129202258.2613829-1-luke@phorex.org
+
+ drivers/soundwire/qcom.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index a4cb628971..50eda38e1d 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -31,6 +31,7 @@
+ #define SWRM_FRM_GEN_ENABLED					BIT(0)
+ #define SWRM_VERSION_1_3_0					0x01030000
+ #define SWRM_VERSION_1_5_1					0x01050001
++#define SWRM_VERSION_1_6_0					0x01060000
+ #define SWRM_VERSION_1_7_0					0x01070000
+ #define SWRM_VERSION_2_0_0					0x02000000
+ #define SWRM_VERSION_3_1_0					0x03010000
+@@ -915,6 +916,30 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
+ 	return ret;
+ }
+ 
++static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
++{
++	int retry = SWRM_LINK_STATUS_RETRY_CNT;
++	u32 comp_sts;
++
++	/*
++	 * Downstream only checks the link status from v1.6 on, where HCLK
++	 * and MCLK are decoupled.
++	 */
++	if (ctrl->version < SWRM_VERSION_1_6_0)
++		return;
++
++	do {
++		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_FRAME_GEN_ENABLED],
++			       &comp_sts);
++		if (!(comp_sts & SWRM_FRM_GEN_ENABLED))
++			return;
++
++		usleep_range(500, 510);
++	} while (retry--);
++
++	dev_warn_ratelimited(ctrl->dev, "link failed to disconnect\n");
++}
++
+ static bool swrm_wait_for_frame_gen_enabled(struct qcom_swrm_ctrl *ctrl)
+ {
+ 	int retry = SWRM_LINK_STATUS_RETRY_CNT;
+@@ -1886,6 +1911,10 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
+ 			dev_err(dev, "bus clock stop failed %d", ret);
+ 			return ret;
+ 		}
++
++		/* Let the link stop before its clock is gated */
++		usleep_range(100, 105);
++		swrm_wait_for_frame_gen_disabled(ctrl);
+ 	}
+ 
+ 	disable_irq(ctrl->irq);
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Mark Brown <broonie@kernel.org>
+2.43.0
+
