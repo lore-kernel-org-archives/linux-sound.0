@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417529;
-	b=dGVduD6CqS7MVORg/dHiTdGDmRjYznvQ/VSCD2j8xm8M1a0yCR9ruSAITmeZIR6e58Oh
-	 Fv6VJaCRjjn3lUpvhYelxLa992f6HCxn0FYMiHDrwr7QRk1g447+4dZaBI+lcqa24qbzS
-	 tVV9/Gor1m0JfDz7U1jzgzhgg2/+t+fIHx0kk0ToYQqQOLwS23PtfTWC9Qwd4fDewTYiq
-	 BpDLSO+4SpzQNQiDlGQW1BGDffyYSvJYXIVSeKYRu7ss1gxj7qiBKxIBI/gT4ODjmq9ci
-	 PWZhAlvlNASqK+UgxA4ylBCLYXT9fnlQHyYpUPSDwNuz6DabO4HzVuIuYu921Ioiddg==
+	t=1796417719;
+	b=BukRywM0ASqSXiOAS5pQoBHPr4265HUNYnMLuhC/mHQvGw7AgVC2dw+qs/OwrUcmIGLT
+	 IBvomyy9CZZigJlRNAPcUZ7wAA255GbAbiWlYFugANzbO2XbIY1t2sGst+jXW9UXdwvYS
+	 XMcj0NK5ZC2MfDAcsxG6C71Er9iG7mJpoOkfXUMPVopy3/BPZ+N7wRBbmgTZ9Xbr7dXFn
+	 x0IFyJCqb3FtUn7eswW1x6CHsZwvDEClNOKWt2830tu0npJApsL044eZAwVc3tLE4o/jl
+	 jp2ET3VET/GQZ4FrFlTueu64lwQx7+UxSUFSCghz4m6PiLqeY15CEzdO+9ur/STXqkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417529;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
-	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=jBRV9b0LyG5E004NwW05Qm8GnJ5OZtSexzAemfgl5Mo=;
-	b=dAbJViiagjM1ZB5qMmdW8jJnOIOtV+Rk34/sCRtIvlQwIBOF8vKXopeWJRqESPlxlqZm
-	 U8A2fWdgTlrsukVEGMda1mppJzbNv+q8Ef3p9gEeHwiuWzXGdaHXouJlmJ+ofmOY0AV6s
-	 uGdd5BDRGSlF2C0Uvs9oQm/c5GklKU3LeXCHFpSTbxj86IbUaxGAbu6XjMddoejPPdvGB
-	 cTKaKCRp1AVYCoqo3+eot/djCYxFySIHaIeRInW1bE58KNItxPvhn1nqVkDAjys6kovBs
-	 O81A4BZG0/qE/nmoOCi3y8gVQBwpL2FG1r+Rtd1F1MdpQ2IIj8FTXQ/QMdwoU3w/s5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417719;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=ur5ghvXkx6UzwfUQJ5hqjEGQr5t8o4AdnRjtGJ7Ablk=;
+	b=UF64WwKKyzTkxOgJylW/6N54DGFIw7eY4lWq1cbZuXwvtnHnNJAfYpqbO756n3hKZY5O
+	 3Z+tfIe35kdjushU8NjjKSGHDF/3+HoZRKCRh3H+fU8ornvLeEaQ6WWBOfSQ70OjEF2u0
+	 1sAjK+GksDVVqW81Laqo6xKTzdg5gXiHc0JKFWxKHof/nS0VLGHtv4YmlHCs8TF6DB8gi
+	 uErrVn4hXSShDjnQMU5gEr6rPkWMOokapcZTm3m23LSEU9vXudFiRIzHfI7DIYeUXhf0o
+	 BKo7V/lbKBshZLFscKT0b+8YYfQY8FJMcfwBQq/ywJaVXBau5+HMAja2MI+9l+y3qPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riseup.net;
 	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=GvBEChq5;
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=UrtrHXjV;
 	arc=none smtp.remote-ip=198.252.153.6
 Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A46606A330
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 20:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A46606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D242606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 20:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D242606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=GvBEChq5
+	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=UrtrHXjV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1796417523; bh=jBRV9b0LyG5E004NwW05Qm8GnJ5OZtSexzAemfgl5Mo=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
-	b=GvBEChq5XWNCwFi+luNgmABEEILjzWII7ozS1sEbsknBtp7LoP+1wQq302oRyOsa2
-	 MAFwhC2CtOFFKkDOAga2o/4Wm5XVhtLTDHJiWAyO15G9RLmFX69HQ3GAq4jjWoGiLW
-	 6dJGub2pJBUspaf4PH9DNwr1PyBRhUReoduNhsMQ=
-Received: from fews04-sea.riseup.net (fews04-sea-pn.riseup.net [10.0.1.154])
+	t=1796417718; bh=ur5ghvXkx6UzwfUQJ5hqjEGQr5t8o4AdnRjtGJ7Ablk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UrtrHXjVwsO3nmV3IYNmOW0/n98B847aqiwG/Bkd19RGNoxKl4TyAXn73ysgJ3p5x
+	 6TC9jYAvrZqnhykl6pLjN2kJjgi0zLHKqNvrBQ6a1PYv6JYjRTqAxhtGyzS0LBaIVz
+	 sTkeyUBxkvIWNSzUP3rGE1vyOHMabqIHubAUsByU=
+Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx0.riseup.net (Postfix) with ESMTPS id 4jh3Zq0f9Wz9sKh;
-	Fri,  4 Dec 2026 20:52:03 +0000 (UTC)
-X-Riseup-User-ID: 6C9E9C94ADB26FCD06B5DEBBA0D1EA3F06664A41DE0F11AAD2A96A835CEC0241
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jh3fZ433Nz9sKy;
+	Fri,  4 Dec 2026 20:55:18 +0000 (UTC)
+X-Riseup-User-ID: 0E4CDAFF9A39575FAB190BFBAAE72710F3D3D166D86BEB0CD2A749E69FD7842A
 Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews04-sea.riseup.net (Postfix) with ESMTPSA id 4jh3Zn2Bd6z5vW3;
-	Fri,  4 Dec 2026 20:52:01 +0000 (UTC)
-Message-ID: <4ec4f3d9-dab3-4106-a5e8-96f48c168159@riseup.net>
-Date: Fri, 4 Dec 2026 20:51:59 +0000
+	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jh3fK4hWCz1xt5;
+	Fri,  4 Dec 2026 20:55:05 +0000 (UTC)
+From: Rafael Diniz <rafael@riseup.net>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Rafael Diniz <rafael@riseup.net>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v5] ASoC: wm8731: activate the interface after the inputs, before the outputs
+Date: Fri,  4 Dec 2026 20:54:45 +0000
+Message-ID: <20261204205446.2564033-1-rafael@riseup.net>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,209 +69,242 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org
-References: <20261130201710.3737693-1-rafael@riseup.net>
- <20261130201710.3737693-2-rafael@riseup.net>
- <axFKm39wVzqjvIag@opensource.cirrus.com>
- <axFKm39wVzqjvIag@opensource.cirrus.com>
-Subject: Re: [PATCH v4 1/2] ASoC: wm8731: activate the interface after the
- inputs, before the outputs
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <axFKm39wVzqjvIag@opensource.cirrus.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------dUtK3zaJ1yXlPpoGl7wP8QXn"
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------dUtK3zaJ1yXlPpoGl7wP8QXn
-Content-Type: multipart/mixed; boundary="------------dNBHQGjJBeiWU4f0kCQT0tUv";
- protected-headers="v1"; hp="clear"
-Message-ID: <4ec4f3d9-dab3-4106-a5e8-96f48c168159@riseup.net>
-Date: Fri, 4 Dec 2026 20:51:59 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org
-References: <20261130201710.3737693-1-rafael@riseup.net>
- <20261130201710.3737693-2-rafael@riseup.net>
- <axFKm39wVzqjvIag@opensource.cirrus.com>
- <axFKm39wVzqjvIag@opensource.cirrus.com>
-Subject: Re: [PATCH v4 1/2] ASoC: wm8731: activate the interface after the
- inputs, before the outputs
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <axFKm39wVzqjvIag@opensource.cirrus.com>
+The datasheet's power-up sequence powers everything but the outputs,
+sets the other registers, activates the digital audio interface and
+clears OUTPD last.  The driver has ACTIVE as a supply widget of its own,
+which DAPM powers ahead of the ADC and DAC, so every stream start powers
+a converter up under an active interface.
 
---------------dNBHQGjJBeiWU4f0kCQT0tUv
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+With the codec as clock provider at 96 kHz from a 12 MHz crystal (USB
+mode), as on the AudioInjector stereo card for the Raspberry Pi, about
+one capture start in five then leaves the ADC delivering its DC offset
+and noise at their usual levels but no signal, until the interface is
+deactivated and activated again.  Both orders reproduce it on a running
+codec over I2C: the driver's start order (interface active, then the ADC
+powered up) went deaf in 1 of 8 trials, and powering the ADC down and up
+under an active interface in 2 of 8.  Activating the interface with the
+ADC already powered stayed healthy in 42 of 42.
 
-T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMTA6NTU6MjNBTSArMDAwMCwgQ2hhcmxlcyBLZWVw
-YXggd3JvdGU6DQo+IFRoaXMgbG9va3Mgc2xpZ2h0bHkgYmV0dGVyIEkgdGhpbmsgdGhpcyBn
-ZXRzIHRoZSBwb3dlciB1cCB0bzoNCj4NCj4gMSkgUG93ZXIgT1NDUEQNCj4gMikgUG93ZXIg
-QURDUEQvREFDUEQNCj4gMykgUG93ZXIgTUlDUEQNCj4gNCkgU2V0IEFDVElWRQ0KPiA1KSBQ
-b3dlciBMSU5FSU5QRA0KPiA2KSBQb3dlciBPVVRQRA0KPg0KPiBUaGF0IHN0aWxsIHNlZW1z
-IHRvIGhhdmUgdGhlIExJTkVJTlBEIGluIHRoZSB3cm9uZyBwbGFjZSB0byBtZQ0KDQpGb3Ig
-Y2FwdHVyZSBBQ1RJVkUgaXNuJ3Qgc2V0IGJ5IGEgc3VwcGx5IGFueSBtb3JlIGJ1dCBieSB0
-aGUgQURDJ3MNClBPU1RfUE1VLCBhbmQgREFQTSBwb3dlcnMgUEdBcyAoTGluZSBJbnB1dCkg
-YmVmb3JlIEFEQ3MsIHNvIHRoZSBsaW5lDQppbnB1dCBjb21lcyB1cCBiZWZvcmUgQUNUSVZF
-Lg0KDQpUbyBjaGVjayBpdCBvbiB0aGUgaGFyZHdhcmUgSSBsb2FkZWQgYSB0ZXN0IGJ1aWxk
-IG9mIHRoZSBBdWRpb0luamVjdG9yDQptYWNoaW5lIGRyaXZlciB3aXRoIGl0cyBsaW5lLWlu
-IHJvdXRlIHR1cm5lZCB0aGUgcmlnaHQgd2F5IHJvdW5kOiBpdA0KaGFzIHsiTGluZSBJbiBK
-YWNrcyIsIE5VTEwsICJMaW5lIElucHV0In0sIHdoaWNoIG1ha2VzIHRoZSBqYWNrIGEgc2lu
-aw0KZmVkIGJ5IHRoZSBsaW5lIGlucHV0IGFuZCBrZWVwcyBMaW5lIElucHV0IHBvd2VyZWQg
-YWxsIHRoZSB0aW1lLiAgVGhlDQp3cml0ZXMgdG8gUjYgYW5kIFI5LCBmcm9tIFI2ID0gZmY3
-ZjoNCg0KICAgbGluZS1pbiBjYXB0dXJlOiBSNiBmZjVmIChPU0MpLCBmZjUzIChBREMsIERB
-QyksIGZmNTIgKExJTkVJTiksIFI5IDENCiAgIG1pYyBjYXB0dXJlOiAgICAgUjYgZmY1Ziwg
-ZmY1MywgZmY1MSAoTUlDKSwgUjkgMQ0KICAgcGxheWJhY2s6ICAgICAgICBSNiBmZjVmLCBm
-ZjUzLCBSOSAxLCBSNiBmZjQzIChPVVRQRCkNCg0Kc28gT1NDLCBBREMvREFDLCBNSUMgb3Ig
-TElORUlOLCBBQ1RJVkUsIE9VVFBELiAgKFRoZSBzdHJlYW1zIGluIHRoYXQNCnJ1biBkaWRu
-J3QgY2FycnkgYXVkaW86IHJlbG9hZGluZyB0aGUgbWFjaGluZSBtb2R1bGUgbGVmdCB0aGUg
-STJTDQp3aXRob3V0IGEgY2xvY2sgdW50aWwgdGhlIGNvZGVjIG1vZHVsZSB3YXMgcmVsb2Fk
-ZWQgYXMgd2VsbC4gIFRoZQ0Kd3JpdGVzIGNvbWUgZnJvbSB0aGUgREFQTSBzZXF1ZW5jZSBh
-bmQgZG9uJ3QgZGVwZW5kIG9uIGl0LikNCg0KPiBhbmQgaXQgc2VlbXMgcXVpdGUgY29tcGxl
-eC4gV2h5IHRoZSBjb21wbGV4IGhhbmRsaW5nIG9uIHRoZQ0KPiBhY3RpdmUgYml0PyBJdCBz
-ZWVtcyB0byBiZSBhdHRlbXB0aW5nIHRvIGRlbGF5IGRpc2FibGluZyB0aGUNCj4gYWN0aXZl
-IGJpdCB1bnRpbCB0aGUgdmVyeSBlbmQgb2YgdGhlIHBvd2VyIGRvd24sIGJ1dCBJIHdhcw0K
-PiBleHBlY3RpbmcgdGhlIHBvd2VyIGRvd24gdG8ganVzdCBiYXNpY2FsbHkgYmUgdGhlIGlu
-dmVyc2Ugb2YgdGhlDQo+IHBvd2VyIHVwLiBJcyB0aGVyZSBhbiBhZGRpdGlvbmFsIHJlcXVp
-cmVtZW50IGluIHRoZSBkYXRhc2hlZXQgSQ0KPiBhbSBtaXNzaW5nPw0KDQpObywgdGhlIGRh
-dGFzaGVldCBvbmx5IGdpdmVzIHRoZSBwb3dlci11cCBzZXF1ZW5jZS4gIFRoZSByZWFzb24g
-aXMNCnRoYXQgQUNUSVZFIGlzIHNoYXJlZCBieSB0aGUgdHdvIGRpcmVjdGlvbnMuICBJZiB0
-aGUgQURDIGNsZWFyZWQgaXQNCndoZW4gY2FwdHVyZSBzdG9wcywgYSBwbGF5YmFjayBzdHJl
-YW0gc3RpbGwgcnVubmluZyB3b3VsZCBsb3NlIGl0cw0KaW50ZXJmYWNlLCBhbmQgdGhlIG5l
-eHQgc3RhcnQgd291bGQgc2V0IGl0IGFnYWluIHVuZGVyIHRoYXQgc3RyZWFtLg0KV2l0aCB0
-aGUgY29kZWMgcHJvdmlkaW5nIHRoZSBjbG9ja3MsIGN5Y2xpbmcgQUNUSVZFIHdpdGggYm90
-aCBzdHJlYW1zDQpydW5uaW5nIGxlZnQgdGhlIGNhcHR1cmUgY2hhbm5lbHMgc3dhcHBlZCBp
-biAzOCBvZiA1MiB0cmlhbHMgKGZyb20gdGhlDQp2MyB0aHJlYWQpLiAgU28gaXQgaXMgY2xl
-YXJlZCB3aGVuIHRoZSBjb252ZXJ0ZXIgc3VwcGx5LCB3aGljaCBib3RoDQpkaXJlY3Rpb25z
-IHVzZSwgZ29lcyBkb3duLCBhZnRlciBib3RoIHN0cmVhbXMgaGF2ZSBzdG9wcGVkLg0KDQpG
-b3IgYSBzaW5nbGUgc3RyZWFtIHRoZSBwb3dlciBkb3duIGRvZXMgY29tZSBvdXQgYXMgdGhl
-IGludmVyc2Ugb2YgdGhlDQpwb3dlciB1cC4gIFRoZSBzYW1lIHRyYWNlIGdvaW5nIGRvd246
-DQoNCiAgIGxpbmUtaW4gY2FwdHVyZTogUjYgZmY1MyAoTElORUlOKSwgUjkgMCwgUjYgZmY1
-ZiAoQURDLCBEQUMpLCBmZjdmIChPU0MpDQogICBwbGF5YmFjazogICAgICAgIFI2IGZmNTMg
-KE9VVFBEKSwgIFI5IDAsIFI2IGZmNWYgKEFEQywgREFDKSwgZmY3ZiAoT1NDKQ0KDQpUaGUg
-dGhyZWUgcGxhY2VzIHRoYXQgc2V0IGl0IGFyZSBjYXB0dXJlICh0aGUgQURDKSwgcGxheWJh
-Y2sgKHRoZQ0Kb3V0cHV0IGRyaXZlciwgYmVmb3JlIE9VVFBEKSwgYW5kIHBsYXliYWNrIHN0
-YXJ0aW5nIHdoaWxlIHRoZSBsaW5lDQpieXBhc3MgYWxyZWFkeSBob2xkcyB0aGUgb3V0cHV0
-cyB1cCAodGhlIERBQywgc2luY2UgdGhlIG91dHB1dA0KZHJpdmVyJ3MgZXZlbnQgZG9lc24n
-dCBydW4gdGhlbikuDQoNClBhdGNoIDIgaXMgYWxyZWFkeSBpbiBNYXJrJ3MgdHJlZSwgc28g
-SSdsbCBzZW5kIHY1IHdpdGggcGF0Y2ggMSBhbG9uZSwNCm9uIHRvcCBvZiBmb3ItNy41LCB3
-aXRoIHRoZSBsaW5lLWluIHRyYWNlIGluIHRoZSBjaGFuZ2Vsb2cgYW5kIG5vIGNvZGUNCmNo
-YW5nZSwgdW5sZXNzIHlvdSdkIGxpa2Ugc29tZXRoaW5nIGNoYW5nZWQgZmlyc3QuDQoNClRo
-YW5rcywNClJhZmFlbA0K
+Power the ADC and DAC from one supply with the interface inactive, and
+set ACTIVE at the last step before the outputs.  DAPM powers supplies
+first, then the microphone bias, the output mixer, the line input and
+the ADC, so OUTPD moves from the output mixer to an output driver widget
+of its own, which DAPM powers after all of them.  For capture the ADC's
+POST_PMU sets ACTIVE, after the microphone and line inputs; for playback
+the output driver's PRE_PMU sets it, before OUTPD is cleared, unless the
+converters are down (the line bypass alone).  When the outputs are
+already up for the line bypass, the DAC's POST_PMU sets it.  The supply
+clears ACTIVE in PRE_PMD, once everything else is down, before powering
+the converters down.  The events run on any power change, a mixer switch
+as well as a stream start, and a second stream finds the converters
+powered and the interface left as it is.  A subsequence orders the
+supply after the oscillator going up and before it going down.
 
---------------dNBHQGjJBeiWU4f0kCQT0tUv--
+The register writes traced on that card follow the datasheet's order:
+oscillator, ADC and DAC, ACTIVE for capture, with MICPD cleared before
+ACTIVE when the microphone input is selected; oscillator, ADC and DAC,
+ACTIVE, then OUTPD for playback; OUTPD, ACTIVE, ADC and DAC, oscillator
+going down.  Starting playback under the line bypass, with the outputs
+already up, sets ACTIVE after the converters from the DAC's event, and
+the line bypass alone powers only the outputs.  The card's machine
+driver keeps the line input powered; with its route corrected in a test
+build, capture from the line input traces as oscillator, ADC and DAC,
+LINEINPD, ACTIVE, and going down as LINEINPD, ACTIVE, ADC and DAC,
+oscillator.
 
---------------dUtK3zaJ1yXlPpoGl7wP8QXn
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Tested on a Raspberry Pi 4 with that card, 6.18.60 (Raspberry Pi kernel,
+where the driver is the same as here): after each of 30 daemon restarts,
+each a fresh capture and playback start with nothing in user space
+cycling the interface, the capture decoded a test transmission from a
+second station; before this patch about one start in five came up deaf.
+Built with W=1 on mainline.
 
------BEGIN PGP SIGNATURE-----
+The analysis, the I2C reproducers, the patch and this changelog were
+written with Claude Code (Claude Opus 5.5) from the reported fault, the
+kernel sources and the reviews of v2, v3 and v4, and the tool ran the
+hardware tests on the submitter's test setup at the submitter's
+direction.
 
-wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsTJ/AFAwAAAAAACgkQosoy7GG8Tlxk
-DBAApKr0QqXLn5L3zxW61eZxWtTsyEKauY1i+zKZQ9OMYjchcuM1l89bi17uNHNQphrQrMvENAiW
-33+IHrQ1l74Qs7m707n8PrIeU43dd140aTR67IzJIpfivsgnoxs/p+hrNH9Zy89INa2JjbPiUeDe
-IQFZBaw+beozqvwFJbaw6xWV5wklTgl/b18ObsKUHLa6vWk2LHak5QMt9H2NbKTT8kRaUpgB7psh
-tmlxtqWJg5hgZoCFYPfPZN629wZlqt2y/J79QteBJ1fNANSZ7ivNK5KOis8ItxDkcG5bxnsrZP03
-gNQDQf2ijrSZZ79gsqqQir7vu6Sa449wYdi5mlrF12lzgYKPD59SrcF2EzLpxIhyPyCSbmzhfZmO
-oW2s/bbHBsnigL3Hg/SX0NnjKg8zu8I/Vv2ZyqRIqqb+EwLuXSMhGc+CFK+hma2IXKHE5pE6QY5O
-VrNG3i9taShypB8mIrTvpjbumnjjUSjlSY5I87G3M9/AZE9Pv6Oz8hDJXgB3o1XC82PdSJNriJdD
-0d5Zg1XZR3+8f28ekiHQIw6hxEc8pQg89LHF/r9pibcKtZaaOPx3m5b1Szm9X9zABKriFAHQ8YdE
-XlOc9UDxUYFb7yEBxF9/028gQJpV4ByQMe/Xxc+xpE1nbEThtl+jkK+AJ+9f5v9pnL6fhzzAe/CI
-Ads=
-=PBwJ
------END PGP SIGNATURE-----
+Fixes: 8a27bd9a3318 ("ASoC: Manage WM8731 ACTIVE bit as a supply widget")
+Link: https://github.com/raspberrypi/linux/issues/7776
+Signed-off-by: Rafael Diniz <rafael@riseup.net>
+---
+Changes in v5:
+- v4 2/2 is in for-7.5 already (bc34e9913b7e), so this is v4 1/2 alone,
+  on top of it.
+- No code change.  The changelog adds the line input's place in the
+  order, traced with the card's line-in route corrected (Charles).
 
---------------dUtK3zaJ1yXlPpoGl7wP8QXn--
+v4: https://lore.kernel.org/linux-sound/20261130201710.3737693-1-rafael@riseup.net/
+
+ sound/soc/codecs/wm8731.c | 108 ++++++++++++++++++++++++++++++++++----
+ sound/soc/codecs/wm8731.h |   8 +++
+ 2 files changed, 106 insertions(+), 10 deletions(-)
+
+diff --git a/sound/soc/codecs/wm8731.c b/sound/soc/codecs/wm8731.c
+index f22f57b05..b19f7b106 100644
+--- a/sound/soc/codecs/wm8731.c
++++ b/sound/soc/codecs/wm8731.c
+@@ -167,18 +167,105 @@ SOC_DAPM_SINGLE("HiFi Playback Switch", WM8731_APANA, 4, 1, 0),
+ static const struct snd_kcontrol_new wm8731_input_mux_controls =
+ SOC_DAPM_ENUM("Input Select", wm8731_insel_enum);
+ 
++/*
++ * The datasheet's power-up sequence powers everything but the outputs, sets
++ * the other registers, activates the digital audio interface and powers the
++ * outputs last.  With the codec as clock provider at 96 kHz (12 MHz crystal,
++ * USB mode), powering the ADC up under an active interface left it, about
++ * one time in five, delivering its DC offset and noise but no signal, until
++ * the interface was deactivated and activated again.
++ *
++ * So a supply powers the ADC and DAC with the interface inactive, and the
++ * interface is activated at the last step before the outputs: after the ADC
++ * for capture, which DAPM powers after the microphone and line inputs, and
++ * before the output drivers (OUTPD) for playback.  When the outputs are
++ * already up, for the line bypass, the DAC activates it.  The supply clears
++ * ACTIVE once everything else is down, before powering the converters down.
++ * A second stream finds the converters powered and the interface left as it
++ * is.  The subsequence puts the supply after the oscillator going up and
++ * before it going down.
++ */
++#define WM8731_PWR_CONVERTERS	(WM8731_PWR_ADCPD | WM8731_PWR_DACPD)
++
++static void wm8731_activate(struct snd_soc_component *component)
++{
++	snd_soc_component_update_bits(component, WM8731_ACTIVE,
++				      WM8731_ACTIVE_ACTIVE,
++				      WM8731_ACTIVE_ACTIVE);
++}
++
++static int wm8731_converters_event(struct snd_soc_dapm_widget *w,
++				   struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++
++	switch (event) {
++	case SND_SOC_DAPM_PRE_PMU:
++		snd_soc_component_update_bits(component, WM8731_PWR,
++					      WM8731_PWR_CONVERTERS, 0);
++		break;
++	case SND_SOC_DAPM_PRE_PMD:
++		snd_soc_component_update_bits(component, WM8731_ACTIVE,
++					      WM8731_ACTIVE_ACTIVE, 0);
++		break;
++	case SND_SOC_DAPM_POST_PMD:
++		snd_soc_component_update_bits(component, WM8731_PWR,
++					      WM8731_PWR_CONVERTERS,
++					      WM8731_PWR_CONVERTERS);
++		break;
++	}
++	return 0;
++}
++
++static int wm8731_adc_event(struct snd_soc_dapm_widget *w,
++			    struct snd_kcontrol *kcontrol, int event)
++{
++	wm8731_activate(snd_soc_dapm_to_component(w->dapm));
++	return 0;
++}
++
++static int wm8731_dac_event(struct snd_soc_dapm_widget *w,
++			    struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++
++	/* Otherwise the outputs' own event activates it */
++	if (!(snd_soc_component_read(component, WM8731_PWR) & WM8731_PWR_OUTPD))
++		wm8731_activate(component);
++	return 0;
++}
++
++static int wm8731_outputs_event(struct snd_soc_dapm_widget *w,
++				struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++
++	/* Not for the line bypass alone, with the converters down */
++	if (!(snd_soc_component_read(component, WM8731_PWR) &
++	      WM8731_PWR_CONVERTERS))
++		wm8731_activate(component);
++	return 0;
++}
++
+ static const struct snd_soc_dapm_widget wm8731_dapm_widgets[] = {
+-SND_SOC_DAPM_SUPPLY("ACTIVE",WM8731_ACTIVE, 0, 0, NULL, 0),
+ SND_SOC_DAPM_SUPPLY("OSC", WM8731_PWR, 5, 1, NULL, 0),
+-SND_SOC_DAPM_MIXER("Output Mixer", WM8731_PWR, 4, 1,
++SND_SOC_DAPM_SUPPLY_S("Converters", 1, SND_SOC_NOPM, 0, 0,
++		      wm8731_converters_event,
++		      SND_SOC_DAPM_PRE_PMU |
++		      SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++SND_SOC_DAPM_MIXER("Output Mixer", SND_SOC_NOPM, 0, 0,
+ 	&wm8731_output_mixer_controls[0],
+ 	ARRAY_SIZE(wm8731_output_mixer_controls)),
+-SND_SOC_DAPM_DAC("DAC", "HiFi Playback", WM8731_PWR, 3, 1),
++SND_SOC_DAPM_OUT_DRV_E("Outputs", WM8731_PWR, 4, 1, NULL, 0,
++		       wm8731_outputs_event, SND_SOC_DAPM_PRE_PMU),
++SND_SOC_DAPM_DAC_E("DAC", "HiFi Playback", SND_SOC_NOPM, 0, 0,
++		   wm8731_dac_event, SND_SOC_DAPM_POST_PMU),
+ SND_SOC_DAPM_OUTPUT("LOUT"),
+ SND_SOC_DAPM_OUTPUT("LHPOUT"),
+ SND_SOC_DAPM_OUTPUT("ROUT"),
+ SND_SOC_DAPM_OUTPUT("RHPOUT"),
+-SND_SOC_DAPM_ADC("ADC", "HiFi Capture", WM8731_PWR, 2, 1),
++SND_SOC_DAPM_ADC_E("ADC", "HiFi Capture", SND_SOC_NOPM, 0, 0,
++		   wm8731_adc_event, SND_SOC_DAPM_POST_PMU),
+ SND_SOC_DAPM_MUX("Input Mux", SND_SOC_NOPM, 0, 0, &wm8731_input_mux_controls),
+ SND_SOC_DAPM_PGA("Line Input", WM8731_PWR, 0, 1, NULL, 0),
+ SND_SOC_DAPM_MICBIAS("Mic Bias", WM8731_PWR, 1, 1),
+@@ -199,8 +286,8 @@ static int wm8731_check_osc(struct snd_soc_dapm_widget *source,
+ static const struct snd_soc_dapm_route wm8731_intercon[] = {
+ 	{"DAC", NULL, "OSC", wm8731_check_osc},
+ 	{"ADC", NULL, "OSC", wm8731_check_osc},
+-	{"DAC", NULL, "ACTIVE"},
+-	{"ADC", NULL, "ACTIVE"},
++	{"DAC", NULL, "Converters"},
++	{"ADC", NULL, "Converters"},
+ 
+ 	/* output mixer */
+ 	{"Output Mixer", "Line Bypass Switch", "Line Input"},
+@@ -208,10 +295,11 @@ static const struct snd_soc_dapm_route wm8731_intercon[] = {
+ 	{"Output Mixer", "Mic Sidetone Switch", "Mic Bias"},
+ 
+ 	/* outputs */
+-	{"RHPOUT", NULL, "Output Mixer"},
+-	{"ROUT", NULL, "Output Mixer"},
+-	{"LHPOUT", NULL, "Output Mixer"},
+-	{"LOUT", NULL, "Output Mixer"},
++	{"Outputs", NULL, "Output Mixer"},
++	{"RHPOUT", NULL, "Outputs"},
++	{"ROUT", NULL, "Outputs"},
++	{"LHPOUT", NULL, "Outputs"},
++	{"LOUT", NULL, "Outputs"},
+ 
+ 	/* input mux */
+ 	{"Input Mux", "Line In", "Line Input"},
+diff --git a/sound/soc/codecs/wm8731.h b/sound/soc/codecs/wm8731.h
+index 8d5a7a9ca..bc75dac04 100644
+--- a/sound/soc/codecs/wm8731.h
++++ b/sound/soc/codecs/wm8731.h
+@@ -33,6 +33,14 @@ struct snd_pcm_hw_constraint_list;
+ #define WM8731_ACTIVE   0x09
+ #define WM8731_RESET	0x0f
+ 
++/* WM8731_PWR */
++#define WM8731_PWR_ADCPD	0x0004
++#define WM8731_PWR_DACPD	0x0008
++#define WM8731_PWR_OUTPD	0x0010
++
++/* WM8731_ACTIVE */
++#define WM8731_ACTIVE_ACTIVE	0x0001
++
+ #define WM8731_CACHEREGNUM 	10
+ 
+ #define WM8731_SYSCLK_MCLK 0
+
+base-commit: 441d6a9067353d1473fd2f22e0cc1bf9c40a5953
+-- 
+2.47.3
+
