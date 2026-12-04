@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405612;
-	b=cPKnvsS27t7KTBFzGG2dHgzZmfE6Y+A9Yf3LLqgBpVbnWUxaVvMHNUr+hpiY7ADmQin4
-	 l2hqBwIicWhAFsj2UQLZR7RSXmBJqgu2DNQE6aUstmw8/X7/rc36aUnfT3PNpdFsJU2rX
-	 JooJE8xzN9qBhoQ5xXxgFIz85APkKVrNZfXgpo8mS+vO0SWScKUCot3XRj0aBobOGtUUs
-	 +lX7ZPeh2vXSeriTOmoF+D/sK8AGYLhfzk5/kK4HXuqiiewJwtidmo3yNXrABzlSqTf4M
-	 wG/4Ujg8OJB8XZ1hj8QshityiSlNxf0DqL+YdeTUBsR1Pgc80GmYWJdwibkVr9HTBUQ==
+	t=1796405634;
+	b=4wQEqWpdU0x+j72cQGrdqOVmVoCRRt3fDNFSLJECQIz+cw30ytcH9z61QEegHvHUA3vo
+	 Dl7rUn2+rl0ktazK5O8bkYwbNUpDZFGgp5KLSISOabtp0pjoizTyBsYxjbpi7yfySeWVe
+	 qwgkmZTyxdrOPY9LoZjVd/m6eExdpyCnHTXV/n7BQwcljM7QHpg2lR7fnW5KRGO8iRaBQ
+	 GGp8ToE4CsVFcovq4GQ4LOcxcQ6Qd4H+ERWfKh+So5ZE4HsHhm/lonYlL3TQeygk9eFrF
+	 rC1AQMrgo6AlVSf3iEEf2FHu7kBAgmXVjHBA72M/DVDHLJE7QxpFFnThC4lDYmJ4D6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405612;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fkvvsAEqJNsYwuWit3OoldKk/PcNI9sgrTCZrgpI7I8=;
-	b=BjWy+N58JObdsItpJhL/P8A+yxEk/TpLCXgVGmkLMRKKRo7QLb3Yl5v5mIvoyanyN3Ya
-	 2IhFtoh+dRB97ROSQx0TvdLHj7N83o+gcS2at1WoKARI6Kb8vNK+jlcqgn9v/30bNdkZg
-	 vH6LYYmkdA/mTsULVVwgvx5/rElkGlEIyzzqp+odaUT/LkCrDPGSW9KRVNmSXEdl3reeI
-	 3vFwjkCkz4vUi25GddbjusvURTNRLy9ua/85cN2auvV1rgWuVA/akjjGEzBAKhwv4v2nj
-	 mt1XgPKVpBc7BpM3X9O1cWbRlYVLG4V31DFHlrQjo2z1sUHdoJgBQgbJVmKpMGu/tvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405634;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
+	b=Zq4ndxrn9+NdNKzB9TyCh+tGJLv7k5gkrbDb0cnUsPAuFKL6H3mTVLYsFxAPG5HMvJtr
+	 avIUacciGImnZwG8i0v+Pq6oP89DUUNEviw+z3OA3N4RVHzplLnL1oNeOmJE47FL9PN/N
+	 cY53wEADjm4Q5Kk7/t7+fGDvzBvm6UI7I9CE0ztubtdtwDBK0Si3Z5nwlxm6FBbMHqeGO
+	 +PnydKVX/EcwZiFca8uvbZuVm5f9cOBP5M77hrtRuTLI5xBjW4+jBw3qOsplaq1aW0P57
+	 Wbm4kWYYXyfTL+Kch9NEQxxJYgkafvwwtxTlKSLHY+jgiZRpZb02nyMsbEe3+bSv5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLsfyGRv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNqJH1LV;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25366606A322;
-	Fri,  4 Dec 2026 17:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACE3606A32C
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 17:33:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACE3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLsfyGRv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB49D1F00936;
-	Fri,  4 Dec 2026 17:33:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405612;
-	bh=fkvvsAEqJNsYwuWit3OoldKk/PcNI9sgrTCZrgpI7I8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gLsfyGRvWiOTfeFoJup2kpXiPc9gp/6Mas0YCYICoXJdKUZo8qxsZTLi0j0qz59Xe
-	 sGdTPnpzsfOUFnUIHz587m5uBG+fVL4M72ei3VO3xViUOE5GJNb0jX99wx53W71y8B
-	 bgMxMETVJtw0EwsDlYt3pmbhSPE+8paUqIRvXajUy2XVL0KeDS7z55bQDYSN5ddcbt
-	 oXNjbjRw5c73Na0dka4Cp9BQVZJmZJRQREigTRp6nIqsXatssy4WESGQwB4HpE9TYA
-	 /AsSqGIKlLNyhDg+6CUziO7306a1GZZUsYDh3NcuBlqQrm2jt3e724gUY1jTJCN2K+
-	 ilviaQGOuqj1Q==
-Message-ID: <sashiko-outbox-250324@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/19] ASoC: qcom: lpass: allocate LPM buffer memory
- to DAIs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-topic-sm8650-el2-v3-15-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-15-8384ef0ac751@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:33:31 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNqJH1LV
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so714998b3a.1
+        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 09:33:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796405633; x=1797010433; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
+        b=pNqJH1LVjktwfZW1HmYa0+wXiCzDP2IUZsugossTySQWsALxuPTzenu1qC0PxPHwX6
+         Zyt5Dh3Ruru2w2CkPUZ7QGGI55HKMQgDFzc53iA88nSOZIXE/UQpqHBuq0eHoALvKYOq
+         /JeJfFNzzRQP1Qr4p2ONYmr1T1amcE9fHxU8FrqoKxP9Xtdh9he2ULbPbp6QYlsnIX2A
+         iFdtScQ8ezyE5vlB9MWQ8v+AcD5sXZt9MnWZ8qKE94m+ZxmcIYNUIIE6OaFTtnLCJXyW
+         2jnuxFRGeSgT4YgaZ1IM4AfdKnKHopgVEywk/hNafwhhDaFJIl/iv5Bfeb2FrfCkT7+U
+         YVVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796405633; x=1797010433;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xwvLq9FdrblaTUZKbNeHbostU4SMfcBrHbtHMM1GzcI=;
+        b=kt0LF23CIDquyNyfEKmuOHtzK57kGr5ZgarKqq6+Rn/0oKLwYGTFksu5dQRinvCqsY
+         uPqzoW1B7bD3m9pzUGKBN8yuUhJsaE7qF/Q6tE0kgjSd2UPUGCmxWBleJaoiNdiiHeQV
+         YaE7S/kU5B2y4lP6d7lM9slrViTc5TLzHkyW7GQRx04oPoNhQMVT//oBijtucIERtBLz
+         jaooJ+DABMqjl2cIuafihqC7s1xdKB57TJ1Wj/nWEpP97V3rWNlliaulmSP1zuKdrz6C
+         zBIspCD/lN5V6RoyPhfleFn4HToUQeQbSzH8S/VZuesAS5Mn1HXz4yUrl4Wj8+t0vZSj
+         G0qg==
+X-Forwarded-Encrypted: i=1; AL+hErHSgx60+smBn/ibUtPs75DLXYRCbtLaD+6LADWZnAFeVB9bTrlK9HLjJNgkdzsy2FTaqaI3OamMIPePHQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9k6gsMCDO/iBxjwnIhhl342TdjIDyl0dN9EiQyif7pbvbcm0gy
+	0M+YW7BjcVq1D4q8yXmmxXO9ls2381E1czR0wOnFwKqCu26TpIIfhqUv
+X-Gm-Gg: AZFdTZewIgT5gRxbDq0uMklPLcmkp/Dwr98Fzh4ari4Agmn03HKHQHYDqJ+JoQWplmP
+	EbBZsBsb15aAHgQC7Nm0UUus/bF5V4GsoMTMqJ8ETxJ14DNLBphH9jkBzEQn0O7gpal8kwbKIkb
+	YXh5Lzai1q1iBJ1AMbnjQDLPtV3rchdmhX6gA9pqqI3UmC5plegT7SU49mIhFWzkyI7BG29uwfz
+	gf1fcxITOQByBaaUd7+OB3YNkXjgfgh6qqvD68xO1U0CeSn1P9bctW6cewB/G6/kvpPSquuehBT
+	hqt+DBT+Wa/RPpL2tAPkXa3f3fJ/wvOXw5CijMI6pvNm+mxTozF+V78dRC8rOnlMz1tLdsBk88Z
+	jSRFhHI0w6jpiichClIHx5Lp6SlpnIHeI7FO0JG/fjs30K7fUcQdn3BJHFQvDXXG08a+N92Fbwb
+	BTXyZeIIz7fHAxfTj49niKB8KD+zURJigUxx0o732JN+moeUvbHzSGBMr0lPaCOh8T+qIGTsLtn
+	Qm/1xwGVb/+F4GJ0ojGtQETdn9FOb0KzF+/7SzNDqB8iocQyBmL58psgPE5Kk7kKRZbSMBeqohv
+	OKfu2WtRMYk/7L8WarSkuhGdkHTNuwb+hAkDfluxcGW5z6KiWcH3
+X-Received: by 2002:a05:6a00:94c8:b0:88d:3f61:20e9 with SMTP id d2e1a72fcca58-8de2e9c1504mr2112467b3a.48.1796405632825;
+        Fri, 04 Dec 2026 09:33:52 -0800 (PST)
+Received: from localhost.localdomain ([103.149.158.169])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de130a15e5sm2022049b3a.40.2026.12.04.09.33.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:33:52 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz,
+	sreekuttan2156239@gmail.com
+Subject: Re: [PATCH] sound: Add a generic result header
+Date: Fri,  4 Dec 2026 17:33:11 +0000
+Message-ID: <20261204173311.2983-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <87y0a5ro3p.wl-tiwai@suse.de>
+References: <87y0a5ro3p.wl-tiwai@suse.de>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,240 +98,18 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: qcom: lpass: invalid free_pages_exact() on memremap() LPM
-  MI2S buffer
-- [High] ASoC: qcom: lpass: sub-page LPM mmap truncation on 16K/64K page
-  kernels
-- [High] ASoC: qcom: lpass: ungated VA/RXTX LPAIF claims collide with
-  MI2S
-- [Medium] ASoC: qcom: lpass: integer underflow in
-  lpass_platform_allocate_lpm()
-- [Medium] ASoC: qcom: lpass: unchecked memremap() in LPM MI2S buffer
-  preallocation
-- [Medium] ASoC: qcom: lpass: unallocated LPM MI2S/VA ports alias LPM
-  offset 0
---
+Hi Takashi,
 
-commit 71c551f2b5aa91ab705a2ec65862eb114db212ae
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Yes, that's correct. The issue is specific to HD-audio.
 
-ASoC: qcom: lpass: allocate LPM buffer memory to DAIs
+Sorry for the noise, and thank you for taking the time to review the patch.
 
-This commit dynamically allocates LPM buffer slices across Codec DMA and
-LPM-backed MI2S ports instead of using static offsets, and wires LPM MI2S
-streams to preallocate, copy, and mmap their DMA buffers in LPM memory.
+I understand all your points, and I agree with your reasoning. I'll drop this patch.
 
-> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-> index a83507c2cd557..8b005a87d4088 100644
-> --- a/sound/soc/qcom/lpass-cpu.c
-> +++ b/sound/soc/qcom/lpass-cpu.c
-> @@ -1169,6 +1169,8 @@ static void of_lpass_cpu_parse_dai_data(struct devi=
-ce *dev,
->  			data->codec_dma_enable =3D 1;
->  			if (is_wsa_cdc_dma_port(id))
->  				data->wsa_enable =3D 1;
-> +			else if (!is_rxtx_cdc_dma_port(id))
-> +				data->va_enable =3D 1;
->  		} else if (is_mi2s_port_id(id)) {
->  			unsigned int port_id =3D mi2s_port_id(id);
+Thanks again for the feedback.
 
-[Severity: High]
-Should va_enable also gate the VA LPAIF MMIO and IRQ setup, along with a
-matching rxtx_enable flag for the RXTX LPAIF?
-
-Under drvdata->codec_dma_enable, asoc_qcom_lpass_cpu_platform_probe() still
-unconditionally calls devm_platform_ioremap_resource_byname() for both
-"lpass-rxtx-lpaif" and "lpass-va-lpaif", and
-asoc_qcom_lpass_platform_register() unconditionally requests
-"lpass-irq-rxtxif" and "lpass-irq-vaif" without IRQF_SHARED.
-
-When a board enables Codec DMA on one LPAIF alongside an MI2S port on
-lpass-va-lpaif or lpass-rxtx-lpaif, lpass_cpu_init_lpaif() and
-lpass_platform_init_lpaif() request the same MMIO region and non-shared IRQ
-a second time, failing probe with -EBUSY.  Without rxtx_enable,
-lpass_platform_allocate_lpm() also unconditionally deducts 16 KiB of RXTX
-LPM even when only VA or WSA Codec DMA is enabled.
-
-[ ... ]
-
-> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
-orm.c
-> index 5f6fc6063f3a8..d8726e1c52e62 100644
-> --- a/sound/soc/qcom/lpass-platform.c
-> +++ b/sound/soc/qcom/lpass-platform.c
-
-[ ... ]
-
-> @@ -1038,9 +1070,10 @@ static int lpass_platform_pcmops_mmap(struct snd_s=
-oc_component *component,
->  {
->  	struct snd_soc_pcm_runtime *soc_runtime =3D snd_soc_substream_to_rtd(su=
-bstream);
->  	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(soc_runtime, 0);
-> +	struct lpass_data *drvdata =3D snd_soc_component_get_drvdata(component);
->  	unsigned int dai_id =3D cpu_dai->driver->id;
-> =20
-> -	if (is_cdc_dma_port(dai_id))
-> +	if (is_cdc_dma_port(dai_id) || is_lpm_mi2s_port(drvdata, dai_id))
->  		return lpass_platform_cdc_dma_mmap(substream, vma);
-> =20
->  	return snd_pcm_lib_default_mmap(substream, vma);
-
-[Severity: High]
-Does routing LPM MI2S streams to lpass_platform_cdc_dma_mmap() break mmap()
-and expose adjacent memory on 16 KiB or 64 KiB page kernels?
-
-lpass_platform_prealloc_lpm_mi2s_buffer() places 8 KiB playback and capture
-buffers back-to-back at 0x2000 spacing, and lpass_platform_allocate_lpm()
-places VA-LPM MI2S buffers after a 12 KiB VA Codec DMA buffer.
-
-Because lpass_platform_cdc_dma_mmap() shifts (runtime->dma_addr + offset)
-right by PAGE_SHIFT without checking PAGE_ALIGNED(runtime->dma_addr) or
-runtime->dma_bytes >=3D PAGE_SIZE, the sub-page offset is truncated on 16 K=
-iB
-or 64 KiB page ARM64 kernels: mmap() on capture maps the playback buffer
-instead, and snd_pcm_mmap_data() rounds dma_bytes up to PAGE_SIZE, letting
-unprivileged audio userspace map adjacent LPM streams or MMIO space outside
-the LPM resource.
-
-[ ... ]
-
-> @@ -1289,6 +1322,41 @@ static irqreturn_t lpass_platform_wsaif_irq(int ir=
-q, void *data)
->  	return IRQ_HANDLED;
->  }
-> =20
-> +static int lpass_platform_prealloc_lpm_mi2s_buffer(struct snd_soc_compon=
-ent *component,
-> +						    struct snd_pcm *pcm, int dai_id)
-> +{
-> +	struct lpass_data *drvdata =3D snd_soc_component_get_drvdata(component);
-> +	unsigned int port_id =3D mi2s_port_id(dai_id);
-> +	struct snd_pcm_substream *substream;
-> +	struct snd_dma_buffer *buf;
-> +	u32 addr;
-> +	int dir;
-> +
-> +	if (drvdata->mi2s_lpm[port_id] =3D=3D LPASS_VA_CDC_LPM)
-> +		addr =3D drvdata->va_cdc_dma_lpm_buf;
-> +	else
-> +		addr =3D drvdata->rxtx_cdc_dma_lpm_buf;
-> +	addr +=3D drvdata->mi2s_lpm_offset[port_id];
-> +
-> +	/* Playback and capture buffers are allocated one after the other */
-> +	for (dir =3D SNDRV_PCM_STREAM_PLAYBACK; dir <=3D SNDRV_PCM_STREAM_CAPTU=
-RE; dir++) {
-> +		substream =3D pcm->streams[dir].substream;
-> +		if (!substream)
-> +			continue;
-> +
-> +		buf =3D &substream->dma_buffer;
-> +		buf->dev.dev =3D pcm->card->dev;
-> +		buf->dev.type =3D SNDRV_DMA_TYPE_CONTINUOUS;
-> +		buf->private_data =3D NULL;
-> +		buf->bytes =3D lpass_platform_lpm_mi2s_hardware.buffer_bytes_max;
-> +		buf->addr =3D addr + dir * LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
-> +		buf->area =3D (unsigned char * __force)memremap(buf->addr, buf->bytes,
-> +							      MEMREMAP_WC);
-
-[Severity: High]
-Will PCM teardown pass this memremap() address to free_pages_exact()?
-
-lpass_component_driver has no .pcm_free callback to call memunmap() and
-clear buf->area.  On driver unbind or card registration rollback,
-snd_pcm_free() -> snd_pcm_lib_preallocate_free_for_all() -> do_free_pages()
-sees a non-NULL dmab->area with SNDRV_DMA_TYPE_CONTINUOUS, hits WARN_ON in
-decrease_allocated_size(), and calls snd_dma_continuous_free() ->
-free_pages_exact() on the ioremap_wc() pointer, corrupting the page
-allocator or crashing while leaking the mapping.
-
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can memremap() return NULL here and cause a NULL pointer dereference in
-lpass_platform_copy()?
-
-lpass_platform_prealloc_lpm_mi2s_buffer() ignores a NULL return from
-memremap() and returns 0 with substream->dma_buffer.area left NULL.
-Because lpass_component_driver sets .copy =3D lpass_platform_copy,
-pcm_sanity_check() allows a NULL runtime->dma_area through to
-lpass_platform_copy(), which dereferences it on PCM read/write.  If capture
-memremap() fails after playback succeeds, the playback mapping also needs
-memunmap() and clearing to NULL before returning -ENOMEM.
-
-[ ... ]
-
-> @@ -1460,6 +1531,66 @@ static const struct snd_soc_component_driver lpass=
-_component_driver =3D {
-> =20
->  };
-> =20
-> +static int lpass_platform_allocate_lpm(struct lpass_data *drvdata)
-> +{
-> +	u32 rxtx_cdc_dma_lpm_remain =3D drvdata->rxtx_cdc_dma_lpm_size;
-> +	u32 va_cdc_dma_lpm_remain =3D drvdata->va_cdc_dma_lpm_size;
-> +	u32 rxtx_cdc_dma_lpm_offset =3D 0;
-> +	u32 va_cdc_dma_lpm_offset =3D 0;
-> +	int port_id;
-> +
-> +	if (drvdata->codec_dma_enable) {
-> +		drvdata->rxtx_lpm_offset =3D rxtx_cdc_dma_lpm_offset;
-> +		rxtx_cdc_dma_lpm_offset +=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> +		rxtx_cdc_dma_lpm_remain -=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> +
-> +		if (drvdata->va_enable) {
-> +			drvdata->va_lpm_offset =3D va_cdc_dma_lpm_offset;
-> +			va_cdc_dma_lpm_offset +=3D LPASS_VA_CDC_DMA_LPM_BUFF_SIZE;
-> +			va_cdc_dma_lpm_remain -=3D LPASS_VA_CDC_DMA_LPM_BUFF_SIZE;
-> +		}
-> +
-> +		if (drvdata->wsa_enable) {
-> +			drvdata->wsa_lpm_offset =3D rxtx_cdc_dma_lpm_offset;
-> +			rxtx_cdc_dma_lpm_offset +=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> +			rxtx_cdc_dma_lpm_remain -=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> +		}
-> +	}
-
-[Severity: Medium]
-What happens if an LPM resource is smaller than the enabled codec DMA
-reservations?
-
-Because rxtx_cdc_dma_lpm_remain and va_cdc_dma_lpm_remain are unsigned u32
-counters and are decremented without checking remaining capacity first, an
-undersized DT resource underflows near U32_MAX instead of returning
--EINVAL.  That defeats the MI2S bounds checks below and hands out physical
-addresses past the end of the LPM SRAM resource.
-
-> +
-> +	if (!drvdata->mi2s_lpm_enable)
-> +		return 0;
-> +
-> +	for (port_id =3D 0; port_id < LPASS_MAX_MI2S_PORTS; port_id++) {
-> +		if (!test_bit(port_id, &drvdata->lpaif_port_enable))
-> +			continue;
-
-[Severity: Medium]
-Can an MI2S port without a DT child node end up aliasing LPM offset 0?
-
-lpass_cpu_init_lpaif() initializes an entire multi-port LPAIF whenever any
-one of its ports is set in lpaif_port_enable,
-asoc_qcom_lpass_cpu_platform_probe() populates mi2s_lpaif[port_id] and
-mi2s_lpm[port_id] for all MI2S DAIs, and lpass_cpu_daiops_probe() only
-checks lpaif->drvdata.
-
-Because lpass_platform_allocate_lpm() skips ports not in lpaif_port_enable,
-mi2s_lpm_offset[port_id] remains 0, so
-lpass_platform_prealloc_lpm_mi2s_buffer() maps that sibling port on top of
-the DAI allocated at offset 0.  The same aliasing happens if
-LPASS_CDC_DMA_VA_TX0 is linked with va_enable =3D=3D 0 alongside an
-LPASS_VA_CDC_LPM MI2S port.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
-50-el2-v3-0-8384ef0ac751@linaro.org?part=3D15
+Best regards,
+Sreeraj
