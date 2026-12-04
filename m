@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648146;
-	b=f9HfuAM8jAfoaUzg+98SGFEj6RCLtpHgF21wnJeCGZJleV5jdmedxw6VVkgxHvWsEqM8
-	 cjYE/HxL+gv8IEwk11EpRbxezF/2KQZNF0eETI+h242ZCmbk7Nz44E/Qqq2iFmM0q6qXm
-	 D27WsflnpRjIAEH5oH3Rp3PRhq51Si1xsEzG0j4RGMD8h4krTEmXXtBaH4W7GlNLauiF+
-	 SS8ZCal5XjlfPN6PluaBc0fNZKRljXSe7SbmJs9WYDIABeDGxOW/xvOeYPzstGk8aqrpw
-	 wIUeePYdNg5wz5HB2aK4Ue2EpEFXEWbYrWqSYxo56rtCfW+JxxqH8i2mScyv0ruXDKg==
+	t=1796648150;
+	b=dkjOK9jA0A/lzQPNP1Gvvjm0ezL41Tf4wy0+Lh2d88lGwbOx9MWMc00mMIUfyVOtKCsS
+	 Zz5qvEQIr+vH7fYrlCqgWHBKMtaDaa+u2jZ/Y/qApfplyFt2c3mnsWy+Kt5aWrxKAYUot
+	 h84+iOtMeyWB/DjxDz5ZMSkPE/ylzscOEhVFHWdLVVTZSOeY7YP+6WxSrVlnBZ9AowLbs
+	 Mw80ubkgMy+scWD0TY+mk0j4BUHr4vhEiNwxa9BTZUQtjN9iF4kUdlEfYXnwud2jOIMkw
+	 6kn7l3RGyyVDHmm9h4bvTx44Rl/uUf9dTXoym8OfUWVGJzej4zDq6iaLYit1j4scbAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648150;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cS7nE5khPgBWpOEMOvb4CKGWX5TIR5W21REj6hWcDio=;
-	b=ufTEABtnuRyUrN4rRUm3M00qxL5UwC5cfe/BjjuoK+myxJnmA7UPmuuoX5AS2s3b9Tnj
-	 TiCGEDSz+z9SY1D3mmdbyTWTouu1Bll1NcT4lf0OGUyNbhoiYq64UVZ+M3L3eEa6g4jON
-	 HY4+Dk4IV2HGxGM5QBGtFHny0IpKTLZO46pz7GEFt08D3j7slb1IIRcSliuQR6wk3Zq5i
-	 /Z87f/w7L68B6SbYYohX5CE+bZB9FZ2X2852jK+i+5UPQ2BcE+aYJaYVdFd3c5T7rG8E7
-	 P4F7PStI83gmKqj1DaClXfDCYr0chUppC5J2C60/T8JyeIpvUo8kzr6pdS3Qoj9Q/4w==
+	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
+	b=UQvV5lsOUS4vdShxm3JzLJ85Wsvd6JcPe6lTE7yf/goG0tzRZYTOMRl90d7aGQGYjk9W
+	 ZwRiIXR5+2JY4SEvSr1aYp8E2Ok+9AQHOYuXt8+fgu2wiAa5oKulMUR6UmswcuodjD0Ms
+	 yVG8keffhCDK/zhlg/PyJ4kIAu2nL3Vj2vQlGdVc+Z4JAvm0qiEgeqYwFutb82I7DL9ao
+	 eWcsIJD77RMAxh/VZoWqN5SSqRRPZlBtf/XMrfLYIVpGsxwFwxG6VwoZ32ZOvIJVIHAOt
+	 uXn0U6mF0gOHyWY79MXdSC95WImKSRitwQBCP8JxNyrzIpK4dRMaxOdDfdaqrz6DBJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSq3hDmn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB11606A31F
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F45606A332;
+	Mon,  7 Dec 2026 12:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSq3hDmn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C081F00936;
-	Mon,  7 Dec 2026 12:55:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFC61F0093B;
+	Mon,  7 Dec 2026 12:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648145;
-	bh=cS7nE5khPgBWpOEMOvb4CKGWX5TIR5W21REj6hWcDio=;
+	s=k20260515; t=1796648150;
+	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SSq3hDmn8xwA0kuIMP+kaLfaoCgn1UKER+o8FavRcDZyvu31wweQ9flqZJr038U1y
-	 xidpAigYYgnyaoh7bCs8mCVNR3/i092sAAExzISc3rxRPXZsMHoNxXlZlYix/OZza1
-	 7G0qmQfa7lXxEeiFhsIm3RtFY8ajSkvV9rmhkh+lsfhDa8M9/fRFCRpJlxhtIlO802
-	 yeWSwqQSqCF5PAOqwY3AKx/w6OdGV2r6ajzm/lNdF6lqIJnCNscd+fgZN63R7oOGEU
-	 GioIQa4irDtlK2hCLDmPpRILLJB6JnsiYmk0Cv+ZH50P40Tyctn17JNV2dDu93/n3F
-	 mjs4PZ0gf3mWg==
+	b=CLy2FeK4/AYhYOeWu7SckOhNTAYvcoAT4Eb6ATc8B9PU2cCDHSHPOZQCQ0DjqnmFs
+	 NUsCuM+ocQRegQoHjNmqSB4MaMIS0kIjxyII2R26dJDbeHIjCThNrfQ7OtV38W31ut
+	 8mfcmCFaOdu03anveMD+5tBs87pDHfU+83fD+DfdiCaSfxYHAHFucMExPRukc2cC5g
+	 pcX9YIiaGgh8L9zu2BDsqKS8wtJvJvPP4lUTSQeclpoqoqXUhlQkhS6HaoQFjF30JN
+	 yOJKo8tombkVYFm0BJk6WdS08oCNSmAJ4znemRcbzC/VbvGigs4e1tRRTNjbEdf3Cp
+	 LQFDbiru03EKg==
 From: Mark Brown <broonie@kernel.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Cosmin-Gabriel Samoila <cosmin.samoila@nxp.com>, 
+To: shengjiu.wang@gmail.com, HyeongJun An <sammiee5311@gmail.com>
+Cc: Xiubo.Lee@gmail.com, festevam@gmail.com, nicoleotsuka@gmail.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
  linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- shengjiu.wang@oss.nxp.com
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-In-Reply-To: <20261201021633.1869880-1-shengjiu.wang@oss.nxp.com>
-References: <20261201021633.1869880-1-shengjiu.wang@oss.nxp.com>
-Subject: Re: [PATCH] ASoC: fsl_easrc: reset prefilter exponent adjustments
-Message-Id: <179640852749.164407.10398535910643805186.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:22:07 +0000
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201143357.2034973-1-sammiee5311@gmail.com>
+References: <20261201143357.2034973-1-sammiee5311@gmail.com>
+Subject: Re: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a
+ successful resume
+Message-Id: <179640766196.164407.4605590004601320199.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:07:41 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1137; i=broonie@kernel.org;
- h=from:subject:message-id; bh=w+UuXysmq2SLpdGrREymhbW5nGtE9KglrjGaPyngk5o=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1pw7/bKpVFFGsTQ/kP+UzNKSM/xfKh/8X7vo4xKfz
- CVuL1UUOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRTFNGhpchVsVHWe7f3CKy
- 6fmPhK/TDh3Yx99Zo6rclRwY9nhRVhHDf3fZjxLn3FxfHi9aaC+09KjL9uID0T/utS11y/n7OSD
- ZnwsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=OaUD2mg9yskVzVKh0eNSAkYgeSGA0O4Bl0HhLRMPK5E=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1lz6yLvXR3BGC8vLc6l7LLTlUpZrXBbKYtq08rH8t
+ 2XBHLOfdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAihzoZ/sqs4Vyjs60mRe7T
+ X94ZeptX/khvX6qntvW/4Yfjq7TU1q9n+O/0KT6wIPzEc6s5Hfv3HQlYo2Ns8XHSjusv5ly03W7
+ jz8AEAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 10:16:32 +0800, shengjiu.wang@oss.nxp.com wrote:
-> ASoC: fsl_easrc: reset prefilter exponent adjustments
+On Tue, 01 Dec 2026 23:33:57 +0900, HyeongJun An wrote:
+> ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
 
 Applied to
 
@@ -84,8 +82,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: fsl_easrc: reset prefilter exponent adjustments
-      https://git.kernel.org/broonie/sound/c/419ba4ac1315
+[1/1] ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
+      https://git.kernel.org/broonie/sound/c/4a1aba941003
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
