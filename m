@@ -1,95 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375125;
-	b=23xnHkSgnAHbCjt4ngA+Uc1nNAsW8Lx+jq4YTxphc/jsFNicxaNOv2CymbHwJ4sC6sNF
-	 bpytvFtqYPG2SZ/F4RYbqMGB8Ukgw1OKWqOtE3XujXk0QZ81n8MeLjFs2ZOy/2698y9+p
-	 sOM9ln7B185awLQcLbcBRTYszREFE6FJlykmNZTYmbxrl7vLdbcgw8DCfeGSH1icHITMR
-	 kR0idYX6yYRcIYHxonfpUP7NVYM6UvktFBa5CtDenoBliwXlZ7+6gM1sOw7738PbOyMZo
-	 1jU7aoeXR8nu1d/G5taqLMR5EOSy7Umme9a8I+meSyA8X7D996vm2luIN4iweJGt/ZA==
+	t=1796376086;
+	b=5qB3l0qAp89qRkCYPI/9V3R9PhoNbnm9bNuAaCFp81yAlE+mZv8QTbiOV+DVQXuMMS3M
+	 fLCYZcWos1i6KlfSwxcVc3aunaaXDCbUdM/VpQcxIvG8nIFlXUtajphSy48bcKlpjolo0
+	 veKvTBklzyQb0HprADYNbqZU9mxDwDK1V88uGD8r1hac2qk9mpVaP+GhAs5CW5+5CaAgl
+	 h4Sd1eq1SnJhDRNGqGOhfm9Urusz1KYIVnf7Tr4Z3gCyL+2yMrzV0xrF3lkPTLqx222yN
+	 oS/+JZvwAJIOItg+dI0F27BxMCBaRWFFLa4MafyEmbuZHfB87sXJzYg3NaNqBK66vLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375125;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
-	b=EDkWXxYHRlrSk5HsYkSltTFoAraRImk0Em4LS7VQnzohyyoFyDaO3qulQs+22v0SRk/J
-	 k6AS+Lth3R85R0pCVqJtfVlrrLgihNxgtxlfh1jotHJrmrJaTt/CPgluoOW0zGbiCTUJg
-	 xh+nwdfY5Wwqk1GxmC1xpzlQOqnM6d8ZCh9x5GXvfHDI4iG01Rj1seWETwmXVF30Z3mhu
-	 hDJBv8ALkhMrXzsL5ha5DBGUUXRbce+izxOPz1inAQOOZQYDLy8mR/q7jBAUtx/wzq9r0
-	 Yi65TyodWMKkXiekt4XEIWmH33jR9JlwOakTMgzKJFzcs07dWFGu9vhOt4Nbkgp2GAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376086;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=IbF1aWg2FpWI2Ysr92GPoCgw49Adq6zDJDctwIIUgvM=;
+	b=iNOuhclgVDgYrWh4+F4ouHV8S8sckYuz7ojdQ4q9i/ZfOO49OGxLprYR/6unIXYywhO3
+	 2SjUPFYhiA0EpIAwYcn6OWgBNhEONIA9bT3MQALuhFQYLB1gkAzLiS9RihC3b2zJrba+z
+	 sAe+fRoxoVzNqHcN1tRhXCNnUebabcI3nx8uqs+AY8WWSExz4MwP1CrGT1Z9+myLr/bNa
+	 Je+pMe0S321DKDDR6Yo0MbSg/pXLzAnxKS6NslxTWoHQaYrMJ0F0HItxegvK57wZhaINn
+	 SPeQGSwJ1Bkbpw0Maz9+gqgweRn6+CKsVP5CXBCS5EdLW3fCCiOGDruKkmA8SfVruJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQ9j8BZ3;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="MazfVQ/z";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="sxEf/dYr";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="B/oL7nk2";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Muv9Vj0G;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E48606A682
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 09:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E48606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2271606A322;
+	Fri,  4 Dec 2026 09:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2271606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQ9j8BZ3
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1227998c88.1
-        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 01:05:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796375124; x=1796979924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
-        b=HQ9j8BZ3Bna8J9GvHvQSfIC0MAsGpiAXLkEjEQwmiEnOFNfw7L+lh30sp/IN3YJwAz
-         TL2uu7XnE4aCXUjvGzJ0bdeq8lSgGabSNce86UdHzKsw4+KmpLBkyrHiFEBUo6m4P28n
-         AicmcDv9vy5wMdpQKuCLrQjcGrkcIp8/hW0cpQsDKWZL4E09xwa7hsv3YosuduZYSdOL
-         D4HnV++2k0NY0Mb6h+z1LFpFfx+YoeJCpXG+n3OID1LIqzT4GqDGqrvhEntjZpOqY4DZ
-         hnlp1F+dLiyoGct/OwsXaY5kgOxWGpc9rIAd1tVEI0jRRhy1G7WT6sksgwox4+dtcBKy
-         xWPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375124; x=1796979924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
-        b=q7u2+1fBBMUKvNmSJKR9Bsjav9J3u/8/rgk9/X52yMvMyume4blKw1aJ/D22iRsbs3
-         wgH0pMEh3o33YyXNXPV5kitsGMTdkZRjaTz0TleRXSYc0W3gCQhu7m+aTt4NG4kvgKC/
-         gr7afL6Gu7+qKtQz6Ma624aSL8Lkcze8nvoazQdC/lUUcpdcae9b723aDT9ejUyGlnar
-         meRBHY5n5XwJfgROPm7mcsj/xjVaiQJkYJ/vjp2XZeNN5MT/gy+WPYK3nPzISWnoT6Ez
-         bqvqJ2e4cPZ4+Tzq/tNcvSzNkmiWd1wmZRhYpxB227LDGQtdJ2EYbP0Eidb7hI4StgIv
-         1+wA==
-X-Forwarded-Encrypted: i=1; AL+hErEfQbdLnsoFyoZAdyMiLUlNLAj+RJLqdyPTSxN53hV9VKs4+tkcVlJB8SMrKAmmZEQNZh9paXJVU1TY8w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/O4yZ3PgfbDxqOFOPPIWNxmGEo8/VdaTrlUH0HEowvlUjKuFzz
-	tz7TzyQ6SCp7LHqq1PvpGjTGEBiS7crb0ycM00EDqeoYr7Z+xwrr4HsH
-X-Gm-Gg: AZFdTZdzmNZnmKIfeQREIWhczr7KIP8j20iK4B3u+a+mwje2X1IhxtfMwpSqdCkDm1j
-	PxerU+1UdEqRrQcYvCIRweAiNWwb6FKNj4ulqGCgOsRQH15qb2VWmdEk/SL3wpRCQQWnNhoWqi2
-	BUtuFUuDxQK35Q4489D6RIgKL1K+j14prDKWHRr4NJeCnbqzA/cP/GYT+8qZFxvPhEmRTGVgmBm
-	yUjv9shydRlkoA03AUNipi8e7LyeCFJylKagAAJXU70wuvCQe38S70uPIgMRmIbZCw/kTVBPkRk
-	6Ri/6orSnjB45icxm4S+ytg9mrhAm6zHu8YLo7rh0k8xgGrBSGhZLa5NyuT0zD5ehzuMlyh0ZyH
-	S30I9rNYnS7dTRlEZgb0HwTuzBXequYFKx+7Y53nQG3iaIiJHvT6Ss09Cah2L57Rp2kmNftl1pz
-	FogjM7b34ljqWV4ChvVdspgZDSCduQfiJeb3tW+1I/cyDVhnx/Xa2RD3FFRmESmsN2d2/DodsVz
-	IA0lzJz3K4N76KX2hK7HjuHd+0pHzFf7GQEtVony6nuZZt/PObgslainc0Nrbi2X3BwONCTlupk
-	RZiVeLBymA+TlHBj+s/tRBTgdwa5H7ctL/X1Xa5+Nnize5sjFHR9
-X-Received: by 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr1453635eec.13.1796375123986;
-        Fri, 04 Dec 2026 01:05:23 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm8639193eec.7.2026.12.04.01.05.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:05:23 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda: Reset jack_detect on failure
-Date: Fri,  4 Dec 2026 09:03:00 +0000
-Message-ID: <20261204090300.3099-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
-References: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MazfVQ/z;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sxEf/dYr;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=B/oL7nk2;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Muv9Vj0G
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id F015338098;
+	Fri,  4 Dec 2026 09:21:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796376083; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IbF1aWg2FpWI2Ysr92GPoCgw49Adq6zDJDctwIIUgvM=;
+	b=MazfVQ/zNxUlFCnsuwfhqm29tGnl0JieLRzsX/P+++eTHgIznnFC/9i5mQPbGBj9Sm2lLX
+	vimlp8KZLCnMaoSp37j9aMeeBkITFbevZzwyyX0TCQ4XVdcUQ3jOR3AIuhUuQT5m423WWx
+	fq4xWNgetTwwTmsUNJ2gbr4Bzyunw+w=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796376083;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IbF1aWg2FpWI2Ysr92GPoCgw49Adq6zDJDctwIIUgvM=;
+	b=sxEf/dYrcqPnm1N16PnYNxA1H+SV+GwWNbYlCrRXosb+TVqHcPdxXTYSvI8KSpLur8aq26
+	oUQN4lk7gVjK3OBw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796376082; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IbF1aWg2FpWI2Ysr92GPoCgw49Adq6zDJDctwIIUgvM=;
+	b=B/oL7nk2CEPPnLIZZAbaCUpnOhtj88qc9f8UO/BHX76ThTxHrJ7wiBYqhZAY6DgPqs/c8c
+	/xRYlXF5atcDVXSISOB9vcdJWOswL8JiX0LiqsSILYEz7un1QkSJBc/xdlsWkRWGMGOefG
+	G+Tcn5XAqfD7m+WxjawP654UvBcDSf8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796376082;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IbF1aWg2FpWI2Ysr92GPoCgw49Adq6zDJDctwIIUgvM=;
+	b=Muv9Vj0G6v+UTRkbmxiQ9xBu4JSd7CghOVmAuKNw+Yasz6Z9C0Mkx3VHafrivaPhIbLnfv
+	qQzPCEE3prCqu7Cw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A24451352B;
+	Fri,  4 Dec 2026 09:21:22 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id uLxBHhKGEmv7DAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 09:21:22 +0000
+Date: Fri, 04 Dec 2026 10:21:22 +0100
+Message-ID: <87ik19tn8t.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Lee Volkov <voilthuman@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] ALSA: usb-audio: Reuse active sync endpoint format for implicit feedback
+In-Reply-To: <20261202181013.145045-3-voilthuman@gmail.com>
+References: <20261202181013.145045-1-voilthuman@gmail.com>
+	<20261202181013.145045-3-voilthuman@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,40 +112,79 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCPT_COUNT_FIVE(0.00)[6]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Reset jack_detect to 0 when enabling jack
-detection fails.
+On Wed, 02 Dec 2026 19:10:13 +0100,
+Lee Volkov wrote:
+> 
+> On devices where implicit feedback shares a capture endpoint with
+> multiple altsettings (such as Solid State Logic SSL 12, where 16/12ch
+> capture altsets support up to 96 kHz and 10ch Altset 3 supports up to
+> 192 kHz), opening capture on a non-first altsetting (e.g. Altset 3 at
+> 48 or 96 kHz) and then starting playback triggers a failure:
+> 
+> snd_usb_find_implicit_fb_sync_format() scans subs->fmt_list from the
+> first entry and picks Altset 1 because it also matches the rate and
+> channel-agnostic check, ignoring that the shared sync endpoint is
+> already open in Altset 3. snd_usb_endpoint_open() then rejects the
+> mismatch in endpoint_compatible() and fails playback with -EINVAL
+> ("Incompatible EP setup for 0x81").
+> 
+> Look up the live sync endpoint with snd_usb_get_endpoint() under
+> chip->mutex first; if it is already opened with a compatible
+> cur_audiofmt, reuse that active audioformat directly instead of
+> selecting a conflicting altsetting.
+> 
+> Fixes: 5d15f1eb4560 ("ALSA: usb-audio: Choose audioformat of a counter-part substream")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Volkov <voilthuman@gmail.com>
+> ---
+>  sound/usb/implicit.c | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
+> 
+> diff --git a/sound/usb/implicit.c b/sound/usb/implicit.c
+> index bd4d569a8..56fb87345 100644
+> --- a/sound/usb/implicit.c
+> +++ b/sound/usb/implicit.c
+> @@ -3,6 +3,7 @@
+>  // Special handling for implicit feedback mode
+>  //
+>  
+> +#include <linux/cleanup.h>
+>  #include <linux/init.h>
+>  #include <linux/usb.h>
+>  #include <linux/usb/audio.h>
 
-This allows a later call to try enabling
-jack detection again.
+This is superfluous.  guard() is already used in this code.
 
-Fixes: 01a61e12b460 ("ALSA: hda - Create jack-detection kcontrols")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
-v2:
- - Add Fixes Trailer.
+Also, Sashiko gave an interesting review result.  Could you check it?
 
- sound/hda/common/jack.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
-index 6b8aa1a6c008..9fda0bdd97e9 100644
---- a/sound/hda/common/jack.c
-+++ b/sound/hda/common/jack.c
-@@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_codec *codec, hda_nid_t nid,
- 	err = snd_hda_codec_write_cache(codec, nid, 0,
- 					 AC_VERB_SET_UNSOLICITED_ENABLE,
- 					 AC_USRSP_EN | jack->tag);
--	if (err < 0)
-+	if (err < 0) {
-+		jack->jack_detect = 0;
- 		return ERR_PTR(err);
-+	}
- 	return callback;
- }
- EXPORT_SYMBOL_GPL(snd_hda_jack_detect_enable_callback_mst);
--- 
-2.55.0
+thanks,
 
+Takashi
