@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415790;
-	b=AZyiEv01qn4wxITe8n3cu4fNxST1KdVjvVOMQfBrsrNijlMfjEnnQ3ogGdtcuQgixZur
-	 NHnBcSfogUuqhSx7xJ0Qj2dIR9cN+5VmC3TrEPKSXOwaNYCRzgGzlr7wsLzPJv374Fdua
-	 sWxYjwEkGBncUBv+0UMyY/7bSC/8UKrNgCkwgYW3iQHvxv5fKg/FjbJ1HndTSFQq3f7Zg
-	 AsSgpPUYiWUxe5as0ebF6DcP7wLz7u1iE4AARG9EpKQ+plGQckUktiljx4GHLsqY6qI54
-	 zE+FCMeeV24FVT3b7kf3+QXKoi5604+WuHcxrzP0DWdwuA727mWZIna59G8WujZza5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0Dra3BZnBdUYFl/818ahzFCni6kOZY0p7rrRYy6SyJA=;
-	b=Vx7IgB12x8xdz20PHBFCP7cCRZacFymhOL+JMHwD0TZuhUSWE1w/cJ2iRV0eNSNMoVYF
-	 nhZC826U3p7lE9cfSuW6qjx9vuY1DjalUtZHBdVdnT3qDPvp0vey8rW/Xb50sotBZFxGf
-	 mD+99lnI3zau8HJjxt0PBnaNsy2SZVkUlf7gGqhybw2U7EU4KTztHl6p59XiNdGN8ZvjI
-	 aOiPUWTWiLfkmeqZqHdt8CCIHWGLNuVhtlRyI5LRDpLNCL+IwIClZTI/VrrZoBMCx6mxw
-	 +Hp9+hlJ4MMhDsBNcifwFiDRm5+X9NwTFwIbxzkwvoU0XVQUTZyvbocZG4K5mB5ewcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkjXccdr;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796416284;
+	b=ixsoznP7cdQG98gXrqoxU7L140aUtkO/UTV31oQYQETl/AiQfTD6zr8IlB6ilz9FWJrx
+	 iSCVQWUh2srnymNn4vzFCEALj5dXCDLfMN2tNBGBEvDNeSnDogkRtbyAEdxwlYXEqx4ca
+	 OAbR6TNMQayM60/Rqt3xsM5iEIobXLZnuPu+sbNizWEqAM6Js39ac6m50RoDcmne8US0Z
+	 gAMjFASdDEZBUoaNZkmJpJa29K0eaFMl5D8dblbaIXy237CJ91/sALJuuP6isR4torjbY
+	 Sixpg0CwtM+IKtOKeZr4h2GVJS0V3gqAoKtv1Ph1bwSllraYwG/UYbIu+6+VDFm0RBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416284;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
+	b=pmZ8ypMt8e0w+r64agjbHnB+kP1JpcqAGGoj+4G+dEngvsYVHhpfXnAongqj+58nLhdh
+	 xJ0/T5N4VYvo79WgMb+3PQj3e102lIjFM5vPr8wG/ZVV2N8LGOemHHmxPIGJxTZ80Pvxz
+	 bK5n6hw256i+pLgJesMlUss4sojVC6Ix8rEIjAfHjDfxs2h+vNMFNI14IUwu7EIZmsFTL
+	 kT9AFVHH08uPmdOjs1p6ent2OZvRV+m87OSH0gEKKd2/r2gEUyqefmb7T8cIsKX4khKBC
+	 CrSJqh6mvuwxvr3lIpRo55HilvwNO3nDm35CHHPP5zgn20Fb6z5R1vwB4ZIBHk7lXEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfZ3k8wc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE05606A322
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 20:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19BC606A322;
+	Fri,  4 Dec 2026 20:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkjXccdr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201A51F00A06;
-	Fri,  4 Dec 2026 20:23:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfZ3k8wc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796416283;
+	b=so4lJ8LCx2Bkx+g+NQAioN6NNk1Q3tQ7lUAKwWOKDHD7xsf6mVqtdcSEVETWqZtTKmAH
+	 aSYGFUAPyzZhNUbMh2mHvbTNdct3lfRKF6+2dl8O8LX2wsd7iqeL3xwHwlf/HMwZnkWkQ
+	 geAw0Sn3aDmQxw44OFKsppnfAHsd8r+TGAVPDdIZyX+FDtdKfMJNm6LHYi6hT5hFH6wVz
+	 4RtUG8XgUwYPPeEQ2M7gtRj+vkadnQD0K28HeljD6gBjIiQSP5FGDBbtDIYshDa3t1+pD
+	 1uXfu+hhRWJDeExor3ksM65QeuldwmKCL6pSDNnPb7sDON2y70ZuJAZxSmoTcjZe+HA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796416283;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
+	b=elqcYe+TMITLZhrhVF7ATBOBWj685CuTe74J3McMKZVmXs9Ew2jAuJ2NQscNntGLfe1X
+	 CaoNhpwiljwHhYLLlkUOtJVlU8AHb5r5j/R8dr4KLZbxMWUAQANmZOwsHngsWXhO1nVXk
+	 Mk3Z0D6pXuY2m7NoAe4WmUce740H/AEPZxuw71pmPjlsHnUt9YOOLS8NC70VjERQ655HJ
+	 B3OCO0Q9PsN2Y9K6bfavzxHeLs9OfYEqPcRC7ZrtT1xZmpJ3Kay/WnC3WUaT/0wggcc3L
+	 fi2pn72Pjl3g2UmUvdbUiagnmQbHuLHRlzDVkDMPX/ZJk4Pb8T3G9s2CuvsDgO3gkzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 390771F00936;
+	Fri,  4 Dec 2026 20:31:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415790;
-	bh=0Dra3BZnBdUYFl/818ahzFCni6kOZY0p7rrRYy6SyJA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KkjXccdrIHmsMqF4WqyrrVJFNoT8YwRTAnJJ9rcAyuZ05tIr3Rl8TMAQqwI/Onpae
-	 6Ae/9/naA1qUmH2LgUO00LfvGiho6GodTqpp83UIp5lL4rFOh29uWErI4DRy2J6DvN
-	 Es8wIPzsbsQ61t/IOvYVCozodc4pMi7GdqNaqLvTYcJHDaTrtS2kFUEtztIB3P2mNg
-	 4GHNUJep0JQsnQMG/RklE4+Y53v3wYiDksfqxCPzXEgY34rfpZwnpergG9BrabXBHh
-	 QJXk0MFcR03tgUnlgsbpRwhSISo1yOPAySNu3O82vPr9S1mg96vo7OTyv3dGdGSjg9
-	 pX+4wvCJUuMPg==
-Message-ID: <sashiko-outbox-250617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: amd: acp: add DMIC capture switch with mic mute
- LED support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFoYWTEsXIgSGFtemEgw5Z6dMO8cms=?= <bahadirhamza2@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261204200115.10636-1-bahadirhamza2@gmail.com>
-References: <20261204200115.10636-1-bahadirhamza2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 20:23:07 +0000
+	s=k20260515; t=1796416283;
+	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LfZ3k8wcMPCLX4xO/kMBojX0Gdg/IutDOEgA891DQc6RZL3O5j4MflQJX5bPfDmbD
+	 xZNidmuwPrMraNK62YQ6cqBYxyQHREMi9G/3yA2CNMMD9NRIcR8nutzwQw2jja6hgm
+	 Q5AYvl6VTn8Q8KH8iettcYaRIGWWwgsHwBdn/hG4n+nyi6eZbOhofcWQOfotnoDdO0
+	 DBKlyUQlffgwZPE9i00EnnNotSkVFqUFJd4s1aFv2tefZOxxMYbSq4ZMtoxnSbhKwO
+	 VpIcY15y+69E9vGZOYWf4QqigB/ghVW0WOFgC3NUFSxgISH5Jx8urpQpJ1F7wsMaY6
+	 r8H/zxZ1xpF+Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 995BB50014;
+	Fri,  4 Dec 2026 20:31:22 +0000 (UTC)
+From: GitMcSwig via B4 Relay <devnull+GitMcSwig.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 20:31:06 +0000
+Subject: [PATCH] ALSA: hda/realtek: Fix woofers on Dell Inspiron 16 7640
+ 2-in-1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,247 +82,100 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtQk4SuEi38mWogNBQqkO6et
+ PwW71UolJkKTF2FTBcXTrFB9h343caNkEMzKKFGqYTGQMeBZtQC75RWygXlYJ2WyhvvDLTuzLT
+ y8z/n5X0/K5XWUWMAAAA=
+X-Change-ID: 20261204-dell-7640-woofers-13ab412c7cb7
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, GitMcSwig <GitMcSwig@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416282; l=3125;
+ i=GitMcSwig@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=eyhsehoyjpdGtDfJKHqR0/d+XRiAmFuLFrxHd5AmjD0=;
+ b=Klosd4ALsp9+GQQz0G9TQS2eJ/D0W9cx378JMa1UDM3UiJ54s4kOUM5DWuVuG1BTd6ftL1xM/
+ xjXkWjt6uAND3AhoJmXNaMxfdjxjeobkMvxF3fDNxp3fk48LH8M+shC
+X-Developer-Key: i=GitMcSwig@gmail.com; a=ed25519;
+ pk=jlzhjRcoT66PkdXooHn7jApHBhMrIYPnioybYJ7wup4=
+X-Endpoint-Received: by B4 Relay for GitMcSwig@gmail.com/20261204 with
+ auth_id=1745
+X-Original-From: GitMcSwig <GitMcSwig@gmail.com>
+Reply-To: GitMcSwig@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] ASoC: amd: acp: NULL deref in acp_pcm_probe() before
-  dev_set_drvdata()
-- [Medium] ASoC: amd: acp: mmap readers bypass DMIC soft mute while mute
-  LED is on
-- [Medium] ASoC: amd: acp: stale mute_pos leaks audio after prepare or
-  resume
-- [Medium] ASoC: amd: acp: modulo mute_pos misses full-buffer wraparound
-  in pointer
-- [Medium] ASoC: amd: acp: missing snd_ctl_led_request() and SND_CTL_LED
-  Kconfig select
-- [Medium] ASoC: amd: acp: unmuting in acp_dmic_switch_put() leaks
-  pending muted audio
-- [Medium] ASoC: amd: acp: unconditional MIC_LED flag breaks mic mute
-  LED state
---
+From: GitMcSwig <GitMcSwig@gmail.com>
 
-commit c6c200b5312901dd7e1038bc5492d1be0b4d966a
-Author: Bahad=C4=B1r Hamza =C3=96zt=C3=BCrk <bahadirhamza2@gmail.com>
+The Dell Inspiron 16 7640 2-in-1 (SSID 1028:0c96) drives its woofers
+from pin 0x17 through two TAS2781 amps. ALC295_FIXUP_DELL_TAS2781_I2C
+chains to ALC289_FIXUP_DUAL_SPK, which ties pin 0x17 to DAC 0x02, and
+the woofers stay silent.
 
-ASoC: amd: acp: add DMIC capture switch with mic mute LED support
+Keep the TAS2781 binding but chain to
+ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS, which puts pin 0x17 on DAC 0x03
+as on the earlier Inspiron 16 Plus 7620/7630. All four speakers then
+play. Also replace the "Dell Polaris 2in1" codename with the model name.
 
-This commit adds a "DMIC Capture Switch" mixer control with
-SNDRV_CTL_ELEM_ACCESS_MIC_LED to the ACP PCM component when a PDM
-controller is present, and implements muting in software by zeroing
-newly captured samples in the .pointer callback.
+Fixes: ec8f26092e52 ("ALSA: hda/realtek: Add ALC295 Dell TAS2781 I2C fixup")
+Cc: stable@vger.kernel.org
+Signed-off-by: GitMcSwig <GitMcSwig@gmail.com>
+---
+Tested on the 7640 2-in-1 with 7.3.4 and 7.3.6: all four speakers,
+volume, mute and headphone auto-mute work. 1028:0c94 ("Dell Polaris 3
+metal") uses the same fixup and may need this too, but I have no way to
+test it.
 
-> diff --git a/sound/soc/amd/acp/acp-platform.c b/sound/soc/amd/acp/acp-pla=
-tform.c
-> index f2c8853775ad3..2163e233e6cba 100644
-> --- a/sound/soc/amd/acp/acp-platform.c
-> +++ b/sound/soc/amd/acp/acp-platform.c
-> @@ -268,10 +268,33 @@ static int acp_dma_hw_params(struct snd_soc_compone=
-nt *component,
->  	/* Configure ACP DMA block with params */
->  	config_pte_for_stream(chip, stream);
->  	config_acp_dma(chip, stream, size);
-> +	stream->mute_pos =3D 0;
+With this routing the generic parser exposes the woofers as "Front"
+(volume) / "Speaker" (switch) and the main speakers as "Bass Speaker".
+Master drives both, so it works as is, but I can rework it with a
+dedicated fixup if you'd prefer clearer names.
+---
+ sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-[Severity: Medium]
-Can stream->mute_pos go stale across prepare or system resume and leak
-unmuted audio?
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a4b433387..f2d6fdd64 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4594,6 +4594,7 @@ enum {
+ 	ALC287_FIXUP_ASUS_ALLY_X_SPEAKER,
+ 	ALC287_FIXUP_ASUS_ALLY_X_I2C,
+ 	ALC295_FIXUP_DELL_TAS2781_I2C,
++	ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK,
+ 	ALC245_FIXUP_TAS2781_SPI_2,
+ 	ALC287_FIXUP_TXNW2781_I2C,
+ 	ALC287_FIXUP_TXNW2781_I2C_ASUS,
+@@ -6312,6 +6313,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC289_FIXUP_DUAL_SPK
+ 	},
++	[ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = tas2781_fixup_tias_i2c,
++		.chained = true,
++		.chain_id = ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS
++	},
+ 	[ALC294_FIXUP_ASUS_GU502_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -7769,7 +7776,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1028, 0x0c4d, "Dell", ALC287_FIXUP_CS35L41_I2C_4),
+ 	SND_PCI_QUIRK(0x1028, 0x0c90, "Alienware x16 R2", ALC289_FIXUP_DUAL_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0c94, "Dell Polaris 3 metal", ALC295_FIXUP_DELL_TAS2781_I2C),
+-	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Polaris 2in1", ALC295_FIXUP_DELL_TAS2781_I2C),
++	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Inspiron 16 7640 2-in-1", ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbd, "Dell Oasis 13 CS MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbe, "Dell Oasis 13 2-IN-1 MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1028, 0x0cbf, "Dell Oasis 13 Low Weight MTU-L", ALC289_FIXUP_DELL_CS35L41_SPI_2),
 
-stream->mute_pos is only reset here in acp_dma_hw_params(), not in
-acp_dmic_prepare(), acp_dmic_dai_trigger(), or restore_acp_pdm_params().
-After system suspend/resume (where acp_reset() zeroes the hardware byte
-counter) or STOP/XRUN recovery, DMA restarts at offset 0 while
-stream->mute_pos still holds its previous non-zero offset.  When
-acp_dma_pointer() next observes pos >=3D stream->mute_pos while muted,
-acp_dmic_soft_mute() only zeroes [start, pos) and skips [0, start),
-delivering live audio to userspace while the mute LED is on.
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261204-dell-7640-woofers-13ab412c7cb7
 
-Additionally, unlike acp_i2s_trigger(), acp_dmic_dai_trigger() never
-snapshots stream->bytescount on start, so reopening a stream without an
-ACP reset can begin at a non-zero ring offset that does not match
-mute_pos =3D 0.
+Best regards,
+-- 
+GitMcSwig <GitMcSwig@gmail.com>
 
-> =20
->  	return 0;
->  }
-> =20
-> +/*
-> + * The ACP PDM block has no mute control, so mute the DMIC in software:
-> + * every captured byte between the last handled position and the
-> + * current hardware position is cleared before user space can see it.
-> + * This is called from the .pointer callback, which runs before any
-> + * hw_ptr update, so it covers both period interrupts and mmap readers
-> + * that query the position in between.
-> + */
-> +static void acp_dmic_soft_mute(struct snd_pcm_substream *substream,
-> +			       struct acp_stream *stream, u32 pos, u32 buffersize)
-> +{
-> +	unsigned char *area =3D substream->runtime->dma_area;
-> +	u32 start =3D stream->mute_pos;
-> +
-> +	if (start <=3D pos) {
-> +		memset(area + start, 0, pos - start);
-> +	} else {
-> +		memset(area + start, 0, buffersize - start);
-> +		memset(area, 0, pos);
-> +	}
-> +}
 
-[Severity: Medium]
-Can mmap capture readers still read live microphone audio while muted?
-
-Both acp_pcm_hardware_capture and acp6x_pcm_hardware_capture advertise
-SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_MMAP_VALID, mapping
-substream->runtime->dma_area directly into userspace.  Because PDM DMA
-continues writing live samples into those pages and acp_dmic_soft_mute()
-only zeroes them retroactively in acp_dma_pointer(), an mmap reader
-inspecting the buffer ahead of hw_ptr can capture unmuted audio while the
-hardware mic mute LED stays lit.
-
-Scrubbing up to 64 KB with memset() here also runs in hardirq atomic
-context while holding both chip->acp_lock (from acp_irq_handler()) and
-the PCM substream spinlock.
-
-[ ... ]
-
-> @@ -291,6 +314,13 @@ static snd_pcm_uframes_t acp_dma_pointer(struct snd_=
-soc_component *component,
-> =20
->  	pos =3D do_div(bytescount, buffersize);
-> =20
-> +	if (stream->dai_id =3D=3D DMIC_INSTANCE &&
-> +	    substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE) {
-> +		if (READ_ONCE(chip->dmic_mute))
-> +			acp_dmic_soft_mute(substream, stream, pos, buffersize);
-> +		stream->mute_pos =3D pos;
-> +	}
-
-[Severity: Medium]
-Will a full-buffer wraparound between .pointer() calls bypass the soft
-mute?
-
-do_div(bytescount, buffersize) discards the unwrapped byte progression
-before calling acp_dmic_soft_mute().  With a 2-period buffer (as small as
-2048 bytes) under a delayed or coalesced interrupt, or under
-no_period_wakeup, DMA can advance by buffersize bytes so pos equals
-stream->mute_pos.  acp_dmic_soft_mute() then clears zero bytes while
-snd_pcm_update_hw_ptr0() detects the wrap via jiffies and advances hw_ptr
-by runtime->buffer_size, exposing the full unmuted buffer to userspace.
-
-Tracking the unwrapped 64-bit byte count before do_div() and clearing the
-whole ring buffer whenever the delta reaches buffersize (or moves
-backwards) would avoid this.
-
-[ ... ]
-
-> +static int acp_dmic_switch_put(struct snd_kcontrol *kcontrol,
-> +			       struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	struct snd_soc_component *component =3D snd_kcontrol_chip(kcontrol);
-> +	struct acp_chip_info *chip =3D dev_get_drvdata(component->dev->parent);
-> +	bool mute =3D !ucontrol->value.integer.value[0];
-> +
-> +	if (mute =3D=3D READ_ONCE(chip->dmic_mute))
-> +		return 0;
-> +
-> +	WRITE_ONCE(chip->dmic_mute, mute);
-> +	return 1;
-> +}
-
-[Severity: Medium]
-Does clearing chip->dmic_mute here leak audio that was captured while
-muted?
-
-While muted, PDM DMA keeps writing live samples ahead of
-stream->mute_pos.  Clearing chip->dmic_mute without first zeroing the
-pending [stream->mute_pos, current_hw_pos) range causes the next
-acp_dma_pointer() call to skip acp_dmic_soft_mute() and advance hw_ptr
-over up to a full period of audio recorded while the mute LED was on.
-
-> +
-> +static const struct snd_kcontrol_new acp_dmic_controls[] =3D {
-> +	{
-> +		.iface	=3D SNDRV_CTL_ELEM_IFACE_MIXER,
-> +		.name	=3D "DMIC Capture Switch",
-> +		.access	=3D SNDRV_CTL_ELEM_ACCESS_READWRITE |
-> +			  SNDRV_CTL_ELEM_ACCESS_MIC_LED,
-> +		.info	=3D snd_ctl_boolean_mono_info,
-> +		.get	=3D acp_dmic_switch_get,
-> +		.put	=3D acp_dmic_switch_put,
-> +	},
-> +};
-
-[Severity: Medium]
-Does setting SNDRV_CTL_ELEM_ACCESS_MIC_LED unconditionally on this
-control regress mic mute LED handling on other ACP platforms?
-
-Because chip->dmic_mute defaults to false (switch on), adding this
-control with SNDRV_CTL_ELEM_ACCESS_MIC_LED registers an always-on entry
-in the global snd_ctl_leds mic list in sound/core/control_led.c.  On ACP
-7.0/7.1/7.2 laptops, snd_amd_acp_acpi_find_config() defaults to
-FLAG_AMD_LEGACY_ONLY_DMIC and registers acp-pdm-mach as a second card
-alongside snd_hda_intel; since existing userspace does not toggle the new
-DMIC switch on acp-pdm-mach, snd_ctl_led_set_state() keeps the mic mute
-LED permanently off even when HDA capture is muted.
-
-On legacy I2S+DMIC cards such as acp3x-es83xx, none of the codec capture
-switches or headset mic pin switches carry SNDRV_CTL_ELEM_ACCESS_MIC_LED,
-so muting DMIC lights the mic mute LED even while the analog headset mic
-is live.
-
-> +
-> +static int acp_pcm_probe(struct snd_soc_component *component)
-> +{
-> +	struct acp_chip_info *chip =3D dev_get_drvdata(component->dev->parent);
-> +
-> +	if (!chip->is_pdm_dev)
-> +		return 0;
-
-[Severity: High]
-Can dev_get_drvdata(component->dev->parent) return NULL here and crash
-during probe?
-
-In acp_pci_probe(), both create_acp_platform_devs() and
-acp_machine_select() run before dev_set_drvdata(&pci->dev, chip):
-
-sound/soc/amd/acp/acp-pci.c:acp_pci_probe() {
-	...
-	acp_machine_select(chip);
-
-	INIT_LIST_HEAD(&chip->stream_list);
-	spin_lock_init(&chip->acp_lock);
-skip_pdev_creation:
-	dev_set_drvdata(&pci->dev, chip);
-	...
-}
-
-When the platform, DMIC codec, and machine drivers are built in or
-already loaded, acp_machine_select() synchronously calls
-devm_snd_soc_register_card() -> snd_soc_component_probe() ->
-acp_pcm_probe(), causing a NULL pointer dereference on chip->is_pdm_dev.
-Even if acp_pcm_probe() avoided parent drvdata, snd_card_register() ->
-snd_ctl_led_register() synchronously invokes acp_dmic_switch_get() for
-SNDRV_CTL_ELEM_ACCESS_MIC_LED controls, which also dereferences
-dev_get_drvdata(component->dev->parent).
-
-Setting dev_set_drvdata(&pci->dev, chip) in acp_pci_probe() before
-creating the child platform devices would avoid both crashes.
-
-> +
-> +	return snd_soc_add_component_controls(component, acp_dmic_controls,
-> +					      ARRAY_SIZE(acp_dmic_controls));
-> +}
-
-[Severity: Medium]
-Should acp_pcm_probe() call snd_ctl_led_request(), and should
-SND_SOC_AMD_ACP_PCM select SND_CTL_LED?
-
-Adding a control with SNDRV_CTL_ELEM_ACCESS_MIC_LED does not auto-load
-snd-ctl-led on its own, so when CONFIG_SND_CTL_LED=3Dm and no HDA or SOF
-driver requests the layer, the mic mute LED stays inactive.  In addition,
-SND_CTL_LED in sound/core/Kconfig has no prompt, so AMD ACP ASoC-only
-configurations without CONFIG_SND_HDA_GENERIC_LEDS cannot enable it at
-all unless SND_SOC_AMD_ACP_PCM selects it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204200115.1063=
-6-1-bahadirhamza2@gmail.com?part=3D1
