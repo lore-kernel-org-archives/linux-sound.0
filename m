@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648031;
-	b=lYIgEC3RgnqtBv3KrX4TNjnGkj9sauej+Qv7Jobcqs3RaXQ5+rdywMaQlg69lOYWCJWi
-	 eyJz/xEPoBOkAOUnNl76QCxiDZsGFyTSzOrqC20+sEI1yvmVDFfI7L7/fTlGiXJ7cJnbn
-	 qb5dQURMsNoXVoCc/UEwaebw6bheXCBNhStgNYbsDz65uSWcH2mot/CT1rduq5X2nFlUU
-	 jKhQPHND37CY3vqUVKTZvn61DijloqYVaoE/D5IGMPQvFfju276M2tFPoCJwGfuK/4a2M
-	 WqzRN7Do57cogfj2Xh4sDxZ0v3LmE6BP/JwF1/i00Y6T/k6q0AO2Y/e4amxikyMP3KQ==
+	t=1796648027;
+	b=RibHQXrtl2JzR5i8r9cb4yzAaG176jsR9NgBrQPu575PpNZCspTiXGfooMqNQnbwhzVW
+	 fXRt66U/VPKDse+MtEyRr6U6Fvn3Q0AZ+Ff41EGTv+qqeh8x3BzGgCcRMZl9ZC55vROO2
+	 kIWtIgOcN0H7tfbvrOFOY1wtK1YVvlaRruXOgpUAKDagatfLp9XsJCC6GMJTO7G6wK2T5
+	 /y5hQGSANe4Q14IM9+mNVm0KqkpOkgehOoHfF9SKnydxSmZZe/m+QalS1zWnYzzOqKUiR
+	 nbVnwuZdAv54ntJlycNE15lCAVwI0sdcQKFDJgjjHwc0D1ENxdB7gDX+YEHYz5btv7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648027;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=t++NFKtvKGEfbiPDA9lIHMKU0PJnNylsA9EWT5Zqht0=;
-	b=cL82tdMnpFuwsco98nSBVYD0pd7vKyOWSN6ku5VLKeLMlSUjmLxyR8coe6wuLa8S2BzQ
-	 Zde+lfMgrkoPBZswrRRA/EZdojXSJAunhsuY3sH9kQeEpcBkK6/NNeYIYBGMAKP0ASYfX
-	 dibBSCm/+3aTbWlhLY389H67xinIi0vw2v4kwHvj6/YfI/uYlXwSea5YvuHNBG62TI8Hb
-	 vGKXtndB5fHzcfUO9fJncla+o+FL5GLP2/EuL503sNaPt+WouKnqHiwKB7O7GGRCP5n0v
-	 5DZsSXdJAeFyLnpghd79reQHK1sCaSozVR2JhgkYAqRCCo+cBrIQlMf67ShAVfDB+4Q==
+	bh=uuL3wZJ4hHZdXMwqsz3L2Ejxs3nb77IvY603zphf/A4=;
+	b=ueuiFabwO71WS67L/tGGvhMxvyhawPwp57Sz2Z0YmdAlhKg2cZRLxMgogbwrK+bj3n3e
+	 3xK1j4GhPzmA3wLTkBdoCuWjEJp0E2k3XNVS7fZc013e4nWCZGPUjAZs5KtbAJh3iMiYI
+	 BtEbO3Xg/oBBGFSery9lkuRDu7uxGvrzfqiQOoKzMlWKtpZP1gLKtTz72phf1ULdam5NJ
+	 hQ7lUcY/ztpbTJulP1HghQpuu2e7h8sgb3b3s1FLkGr8qVhqOf74umMOMYvRy8iDwI68Q
+	 Krkj0E8LmV1QVG8CztZe819eUhdiNSH6rCGyLBRUf8t/C1lFSetFwGWjQgAy6MAercg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/afixW0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtjMHVeq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F6B606A33C;
-	Mon,  7 Dec 2026 12:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02173606A322;
+	Mon,  7 Dec 2026 12:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/afixW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E18E1F00A11;
-	Mon,  7 Dec 2026 12:53:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtjMHVeq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727801F0093B;
+	Mon,  7 Dec 2026 12:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648031;
-	bh=t++NFKtvKGEfbiPDA9lIHMKU0PJnNylsA9EWT5Zqht0=;
+	s=k20260515; t=1796648026;
+	bh=uuL3wZJ4hHZdXMwqsz3L2Ejxs3nb77IvY603zphf/A4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=b/afixW0iRBl7wL9eGeD3k1GL10uKcDIs5ivQxvC0V4YtpckCNYmmZFNERQrn32oV
-	 Fxa9aYhVX2JX3tRmaGdCd3YMk+PfT/hyPF/PIJM2Ee7kpygXIbqRClpE2pWclwvKTz
-	 P4k8a8zPW+5tXT/Z8iy8APUszblw7NuZ1IMtMnHJ3Iefp6sCzHTiBC4M6zljEynnzs
-	 tAtHAnjPhm1Hb1Fqrmsa7fAgnrMNlW2ekRC4D3uxZLg4oOhzmYH/qa7tDUnDDiZ7GA
-	 +s1n/GgeqRd2/t5qTOgeuRLowKEbRBDB7hVR4efy2c+C6KjAKAnTSRaHOvFN6CVCeE
-	 t/z9Eojnb0EIQ==
+	b=WtjMHVeqf1/NbrXc/AHdu7sb7Iqo3mR3uTUxSUw08mIWJvl62x/TmqatTpxRzxuo9
+	 PYU3i7Fbr2+Gkbwucfu5FT7Zncz/MJmmLQBG2+9Y10YuoeOaME7TPMrXSS1RSBeunB
+	 k8yNYIOy+uwAgqwmAGIObKatWD7lTjO1gzKjOICiPb8uB1RRz3PyAnVLeO77hLIbkR
+	 BnxOCMk1+/62J6AiK1avMW7t9BzpfxVMnwgEn4fVZO3RTftiNu98qE4cMDCyuvRhYb
+	 MCRwDDM/ctj8sphh8wn8vAGZoqvU2WiS6vgboprQD328WwY3+063VWo+fmj+kygu+I
+	 OC9oHvZuuoehw==
 From: Mark Brown <broonie@kernel.org>
-To: Cezary Rojewski <cezary.rojewski@intel.com>, 
- Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Hanxiang Xu <xuhx@hust.edu.cn>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+To: Haowen Tu <tuhaowen@uniontech.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261202021839.1-1-xuhx@hust.edu.cn>
-References: <20261202021839.1-1-xuhx@hust.edu.cn>
-Subject: Re: [PATCH] ASoC: intel: atom: SST: log the byte-stream message
- header before handing it to the dispatch queue (uaf read of struct
- ipc_post)
-Message-Id: <179640385527.164407.3972507432392057219.b4-ty@b4>
-Date: Fri, 04 Dec 2026 17:04:15 +0000
+In-Reply-To: <37A15F4FE6EC1867+20261202025042.2663538-1-tuhaowen@uniontech.com>
+References: <37A15F4FE6EC1867+20261202025042.2663538-1-tuhaowen@uniontech.com>
+Subject: Re: [PATCH] ASoC: ak4458: Handle errors when setting TDM slots
+Message-Id: <179640293367.164407.17870978825591421862.b4-ty@b4>
+Date: Fri, 04 Dec 2026 16:48:53 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +61,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1273; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Ol30pDpm1CZB6hbuXCI5ZSanxHvGtZJgeF4+1xKFgMk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1kSzHWDdk1Jw6ofmtD1PTpS69v5aeVS7OeBd9dbjr
- BsPbU1e3lHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJfNJk+Kd1+r7Frmnmr37L
- +T+umtss/ifryFpV12fLZJa/XrPtA6MCI8Mr+7tfE+tzPIL9+VKXn56YFtm/51DVxdVdQbcuGLv
- O5eMHAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1115; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=H87MrMU6XitB3qf/PswTR/7F0LQDVK0IPEfI4+hn+Zc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1oSr/NL5olLXOrXXfnGq+hbHcL7fetnm1h9u3S2uf
+ XcubaVmRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaytYCR4Yt83VrPC0nP7n/5
+ pPapX2j5vX49bp1VvfOWuSy2F1cunsHwV+LULs+5Ne5pKX7fJ19wOrLPS+mHhu/1vcEqwbs/35b
+ 4xwIA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 02 Dec 2026 02:18:39 +0800, Hanxiang Xu wrote:
-> ASoC: intel: atom: SST: log the byte-stream message header before handing it to the dispatch queue (uaf read of struct ipc_post)
+On Wed, 02 Dec 2026 10:50:42 +0800, Haowen Tu wrote:
+> ASoC: ak4458: Handle errors when setting TDM slots
 
 Applied to
 
@@ -84,8 +79,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: intel: atom: SST: log the byte-stream message header before handing it to the dispatch queue (uaf read of struct ipc_post)
-      https://git.kernel.org/broonie/sound/c/770d9763cff4
+[1/1] ASoC: ak4458: Handle errors when setting TDM slots
+      https://git.kernel.org/broonie/sound/c/68d4cf8c31e8
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
