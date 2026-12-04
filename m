@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796355420;
-	b=A4trq0zYH9FIAakw97VnLu7l7aztZtYzjBW+ejOkOtYmSoXq2RW3Vnbs5aLJU4cV/nMA
-	 JJqlQ+Vk9Rfu9vaEYU0lr39MnKp3znqusLsbVYJemJ53hfbicTSQ16B7MXoxuuOQ6TkeS
-	 kKCkKEjA4zGRE4VJ2F1AV+chG4/1BuahqQcDJB24NXlsTwWC8K67vF+PFXEv4xm6PSqnf
-	 mISCY7t7AqxXxY1dWBhyA+cQFDemfqPAqsQbuLLZKz07KSs6yZ59+7K0wha2XqOOTy+tA
-	 b1zW8UUFuumZGiFpEllr17iEVdG72Xkn1s18v5SnUz5d/MT/35nHMB8A2Aq00Ahly1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
-	b=OjoicOFtwI3MCIlG8r+iT5i6n4igUwi7zIcgaRapvhtIcm1yVEziukfLXiywRKBVenm/
-	 wp9alrwDi/DIIkwPgaCZIpKdO0d2YMxkmxq7GjKzCtVxrhM8YRMPCzrnglEwG/gORlSZz
-	 Pjr6zeEiY3GsFCVkNV0p4K7kAaUDzVKGNnVTBJbkwDtUY0ekUbZFezJDKZkCWyyrX3Sfz
-	 A45E44VwqXRC+l7cVBvdbB3DWSWTNlH4C5YVoP98FBiYoiqUklc0mxKM+xvLs6U5KLVE9
-	 g/tziof5aJNPFOza5TSdRJg0CioIrwlaOx2IX0s7VqFZpMgBzW1is5zsjqMSCCT97WQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqxmOs9F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796355662;
+	b=dpV3yMw6R25vTEkl8pDr3apverBwrLxPq5w7QacubsFlnonSkVWHpRVxh/Kt1NoE9gkd
+	 V9155R2DrbQShLMSWLgxkwsVgmzsoB3laurM4tnNd8quSR2KY5ilGPhMHBWYYC3MhNvGY
+	 I5BKNBiUBYPg+K/MLCQYpXbGmy0wxXFUvKfewPMUhC2IdJqE4IMi/9+Fu+ar6bsv6Nnwm
+	 Z8INxVP8AHq7+RZ+HgTs7ZvgwtgvitWiHThZW9BraMC9VgHThRBb4pbTNxZFRY55F49O6
+	 duTG40A0lvQBp2UBH3Wl6xD1Tny32ZvEyOHvpMz2f3DSa649fnzpr3/TiACobIRKlMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355662;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KLBEbb5dpkFzw/ORqzMJ9MfIP1nwqR560Cs9b1hJs2c=;
+	b=soHR8pCi9EmJdXUy/o17W6lMv3VI5/3Q2UUKnZQPJbuN2Yn1OjdQTOcAhuquaRB6aSri
+	 i8zRKaaiqyAOESX99NTvTCrQmQU8jXdAUKEruyAnQfepBzZKuTHLbhf9Epwq/1d5BM9I+
+	 W/CfWGHDT4D80eTVshGef4Fgd62VfAKwDhGKRKfdFyFflmXSZYwl2lwJCgl5tY2Nsq6G2
+	 7EofnTh44FZZDaUFGag7jREt9AVf7zV19BfC5WtB8XF4H1k7k4Cz29QAEggqZ3KGDwHE7
+	 3MjYlXo9r9X5F2hFaCwo9Wr/8Bpy+va8OY1Hvrun8+sQLFxHBrE4Gq8g9G5jn+Sv8IA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5A7h7ep;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD36606A32C
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 03:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD36606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C641606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 03:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqxmOs9F
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f045b921caso3735405ad.3
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 19:37:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796355420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MxcE6FGeB6P6IH+jf2cgUdqmqw3C8JMfFxh5bzm6Qu5z+AB4oCRf59f7iqM/FY1Vli
-         DrtlXlNHiTvSKVmA27InrztlhQknXCjyNf0e0vqYxbTZZR4YJJbqQHftgpfThZIC2FXF
-         BbnDsoVTNNgvYbnv4sR9Xgf2ZWfw2S7XXaPOx2e4I/ipHJr6fx5ukKFk5UcWRiERb4M/
-         eoD+Zr2lDPYwgGLlvyUwcyjxS4wpbkNY6hbfHScaX3Uz1uBeBzW2D9lmEM6ZJocKuIDu
-         R/meSJbLrF1hhefWAhVZU258x7W+w/3Lr36QecszHyw/vbfNBDPdea0aWBupFitVxdaF
-         228w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
-        fh=0mZFL4JC/i4y2GrwO1BLBIqH4s9PoNjjV7NHXebW1xE=;
-        b=NS6kBaBRxqgyGN/3DZczg+2CXwIrbSzk/U5FmmsMjTVPEAZolwV/zlSXoEE1EF0pR7
-         Dp8ijFVl1e2bYZQZQgtgZAhDaInev/a2RS081XF4svOT9QS7x8/AtCwEUp7LarEA+k7x
-         TSkeKYZCr/hAbpHKKtezzRrY3463VLjdrl8pIYLzZOI9BqCwOSGbBTIeyHaEHhxxV3Ng
-         AOWgO8ShMFL3gk9Hl87OHhryUrlqpp6+yO2W0JzggV6WZPxhVj4AwT/bpiIS8+P0YDLT
-         t7WuudtZOcJSgWe7KDIYhMTRnrWv4aDRkPz9Gu2eb3WPkx1PfG7FHwHfdehp+IJTXfWq
-         Irzw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796355420; x=1796960220; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
-        b=HqxmOs9FJ8cuq+phGMW45Ct56Mm4d9QZsctkYXMI726ZAF761KjyRHbQElkxRrbQjv
-         /yQ3THuhoRb0IxVMI+SgRb/QCi3ds2rrpD3y5ndPaL/HBGOOt/x651idDvVh6mVV0C/S
-         nPmIAK5WBo8/9M8wfj3qsXACrWjiEQadNutbyG9DUosx/rjMdrwuyVhveIRVULNY/KTL
-         /0xGwAIGC3A1TD5AFf47R5e53jTsgXvC/9B9wELyZ8tgSi0+3goTsDq3PMXc7sKKkUm3
-         PloM5PCkIRfSFH0AHvEzEP6ocI68yXufC9O4Y+7CYHlasERGVO4YFzTDxjCaIvf9qUi1
-         631A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796355420; x=1796960220;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
-        b=YmOqDY/+OGQ007QVQj2AH6ieNyhZ9UXR/Rh7Rs62HfRLhLIolLdIQ77+pb16nt1E1S
-         yH2bPft01t4wHtzefro273Cc6wM04G8dw7RMdXtcnossw5/MEAeElUCxUxj/C91bAi+N
-         WMnxuVijYwtREtUMH+wjmbYPek+Bc+XhaBU6vq+5ZwzEjSPCBmW1rBO44U9+sses39+L
-         +R874KlppT/BHWPW+AT6/oTP5VumbrBgyNwTMZfXwAa0ZpaejRphFWCi3PhXngOXwDtY
-         9CK0uRNEJH+ugcH3Bx43HPg85GiWUWePPZJob7QvZL80hEeRLgbN3Ayo4UfCgn3qI1Is
-         K2+w==
-X-Forwarded-Encrypted: i=1; AL+hErHkOVq2yiG5u6CrBptRcvp2tR98aPX6pJ5H/V/cSB66g9FncmL2oIlx6qN1XSXj/Q/G63FKvzaWB787ag==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9e6gpu7nDttMADOEA3I6L69uT8sZtnw+PHqIwjGJLrjfEbEdXW
-	K41pA28FIahJVdnbi5kn7w9JII4VwGMDAvubDjlLrtdYAVmNnoBDBHdtL7uPD8aSaVkRkI0GVkH
-	ebSaxsBsti+Ee4AGaN6Nc1vn4J4jpItk=
-X-Gm-Gg: AZFdTZclXdHx0daN+aFArdfx4OM1u4Ro6yVQn3F87wKTJpbJQLsfm/bmYMAnpxX7UPz
-	hNlyw/wvsO3G40sgbsDyj7CDpxm66JwtGMDvMekfS5RMKeDR94qfcVfnm58vRV4UsH9z3Kzmbo/
-	m8Xr1ZsyxpdqOajjPJZWCaQFFXWk04bqq3r226lUq8R+B0QSHPDrWp+B5LUWKMS8d5/Ng67c+LV
-	9KsYjIS/0sQVxq3sx0GM3jSCdVq/tKTjRpUpJ67cFIW1X3/NDMcBZoKUqWY5KO2b5F5WFOZHNaI
-	nh5f6EWp288amMizuo2Hzg0T+xWKHznbsbc+2CIwkAXOQ7GaeA93R82qaCiSXKYTXOW3lMyhnPk
-	KlSJE8hIzeqy4PS6TWGBF7PtvItR7v3Bs9agd0oZkIylIo9vYo79ZIs/p1GLM6SKLYf/f1HJSdc
-	/2sUUAiUiggebVrD02RA6PfOAXPA3i1vVQL1bZT7iAOkivcXfq
-X-Received: by 2002:a17:902:ea06:b0:2ef:dff3:47e7 with SMTP id
- d9443c01a7336-2f1ba18571bmr6708835ad.33.1796355419897; Thu, 03 Dec 2026
- 19:36:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5A7h7ep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FDFE1F000C2;
+	Fri,  4 Dec 2026 03:41:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796355662;
+	bh=KLBEbb5dpkFzw/ORqzMJ9MfIP1nwqR560Cs9b1hJs2c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B5A7h7epQrHExkaZerwsdUBc8VZ71TnoGOu71RiHQFHyL8urYLJzvtUdw2S4DyvXy
+	 an6tMvZuMBNXDZ+FKZhQ7JuzoTI6KTkNgEIaq1zZceexIaRmadybKnkh2tR8qPNOS0
+	 1OjYEatnSXOycmRBwejRrwSHCnix5lqKBLnRcYsK3rDKK+lu+c2fCaGKR8nemUQz66
+	 aGhrdq0kpUqVOe9ZAIlW0e1fOYOvELwFxd33zaoX6doPeZyyYmPJv3Lfm1dv1b2IuI
+	 YGlaWOkGD20eUnlquulWzxIHexmy4uB6DtO5CHtxqjF3RZP+qzyBroxHXtjK5p/Q1A
+	 o9sTVYvlK6uaA==
+Message-ID: <sashiko-outbox-249065@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
+References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+ <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:41:01 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,36 +59,214 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203094558.26423-1-phucduc.bui@gmail.com> <917be214-573d-4166-9f6a-ab52d932b59d@amd.com>
-In-Reply-To: <917be214-573d-4166-9f6a-ab52d932b59d@amd.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Fri, 4 Dec 2026 10:36:47 +0700
-X-Gm-Features: Aa3M54ooSKJE5DhsAvvcnWCe2JEajvXojKQJqhQFSnYfy2c4KJWg_LfnTGe5_ic
-Message-ID: <CAABR9nEtxzKfPEfD_ayUf5m8yMY67SEyH4fytz06UE4W1AZD2w@mail.gmail.com>
-Subject: Re: [PATCH 0/5] ASoC: amd: Use devm_pm_runtime_enable()
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-Cc: Mark Brown <broonie@kernel.org>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Syed Saba Kareem <syed.sabakareem@amd.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Kees Cook <kees+treewide@kernel.org>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
-	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-> > This series converts AMD DMA drivers to use devm_pm_runtime_enable()
-> > instead of pm_runtime_enable(), allowing the explicit remove callbacks
-> > to be removed.
-> >
-> > Compile-tested only.
-> Use devm_pm_runtime_enable() in AMD DMA drivers to
-> automatically disable runtime PM when the devices are removed.
->
-> This allows removing their remove callbacks.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: omap-mcbsp: data race in omap_mcbsp_slot_rate_refine()
+- [Medium] ASoC: omap-mcbsp: sysclk state corrupted on error in
+  set_dai_sysclk()
+- [Medium] ASoC: omap-mcbsp: stale sysclk_id and in_freq left in
+  omap_mcbsp_remove()
+- [Medium] ASoC: omap-mcbsp: set_tdm_slot() latches dynamic slots and
+  blocks post-hw_free
+--
 
-Thanks, I'll use this wording for the cover letter in v2.
+commit 730349fbef80ded0ca4e7f899480736b5797d744
+Author: Joseph Telaak <joseph@telaak.dev>
 
-v2 will also address the Sashiko review comments: runtime PM is now
-enabled before the IRQ and component are registered, and the raven and
-vangogh drivers restore ACP_EXTERNAL_INTR_ENB in probe.
+ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+
+This commit implements the set_tdm_slot() DAI op for omap-mcbsp so generic
+cards such as simple-audio-card can configure a frame of slots x slot_width
+bit clocks and let hw_params() compute the SRG divider per sample rate.
+
+> diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
+> index 6e0c7d7359f49..0f3925622106b 100644
+> --- a/sound/soc/ti/omap-mcbsp.c
+> +++ b/sound/soc/ti/omap-mcbsp.c
+> @@ -759,12 +759,242 @@ static int omap_mcbsp_hwrule_min_buffersize(struct=
+ snd_pcm_hw_params *params,
+>  	return snd_interval_refine(buffer_size, &frames);
+>  }
+
+[ ... ]
+
+> +static int omap_mcbsp_slot_rate_refine(struct snd_pcm_hw_params *params,
+> +				       struct omap_mcbsp *mcbsp, int stream)
+> +{
+> +	struct snd_interval *rate =3D hw_param_interval(params,
+> +						      SNDRV_PCM_HW_PARAM_RATE);
+> +	unsigned int list[ARRAY_SIZE(omap_mcbsp_slot_rates)];
+> +	unsigned int n;
+> +
+> +	/* Slots cleared since open: no rates to compute */
+> +	if (!omap_mcbsp_slots_on(mcbsp))
+> +		return 0;
+> +	/* Both directions share the sample rate generator */
+> +	if (omap_mcbsp_slot_other(mcbsp, stream))
+> +		return snd_interval_list(rate, 1, &mcbsp->slot_rate, 0);
+> +	/* A sysclk a card sets in hw_params() is checked there */
+> +	if (!mcbsp->sysclk_static || !omap_mcbsp_slot_sysclk(mcbsp))
+> +		return 0;
+> +
+> +	n =3D omap_mcbsp_slot_rate_list(mcbsp, list);
+> +	return snd_interval_list(rate, n, list, 0);
+> +}
+
+[Severity: Medium]
+Can omap_mcbsp_slot_rate_refine() race with concurrent hw_params(),
+hw_free(), or set_tdm_slot() calls on the opposite direction?
+
+snd_pcm_hw_refine_with_lock() only holds the target substream's
+runtime->buffer_mutex, while soc_pcm_hw_params() and soc_pcm_hw_free() hold
+rtd->card->pcm_mutex.  Neither path takes mcbsp->lock, so on SMP OMAP4/5
+systems the two directions access the shared slot and clock fields without
+synchronization:
+
+CPU0 (capture hw_refine)          CPU1 (playback hw_params)
+snd_pcm_hw_refine_with_lock()     soc_pcm_hw_params()
+  lock(&runtime->buffer_mutex)      lock(&card->pcm_mutex)
+  omap_mcbsp_slot_rate_refine()     omap_mcbsp_dai_hw_params()
+    if (omap_mcbsp_slot_other())
+    snd_interval_list(..., &mcbsp->slot_rate, 0)
+      min(..., list[0])               mcbsp->slot_rate =3D new_rate;
+      max(..., list[0])  <-- data race / mismatched min & max
+
+snd_interval_list() dereferences list[0] three times (snd_interval_test(),
+min(), and max()), so a concurrent single-stream rate change overwriting
+mcbsp->slot_rate can leave list_range.min > list_range.max and fail
+refinement with -EINVAL.  Without ordering between mcbsp->slot_rate and
+mcbsp->slot_streams, CPU0 can also see the new slot_streams bit with a stale
+or zero slot_rate.
+
+Similarly, concurrent set_tdm_slot() or set_dai_sysclk() updates can mutate
+slots, slot_width, or in_freq across omap_mcbsp_slot_rate_refine() and
+omap_mcbsp_slot_div(), which reads mcbsp->in_freq three times.  Protecting
+these fields with mcbsp->lock and snapshotting slot_rate into a local
+variable before calling snd_interval_list() would avoid the race.
+
+[ ... ]
+
+> @@ -1184,6 +1449,67 @@ static int omap_mcbsp_dai_set_clkdiv(struct snd_so=
+c_dai *cpu_dai,
+>  	return 0;
+>  }
+
+[ ... ]
+
+> +	/* The other direction may already run with the current slots */
+> +	if (mcbsp->configured) {
+> +		if (slots =3D=3D mcbsp->slots && slot_width =3D=3D mcbsp->slot_width &&
+> +		    tx =3D=3D mcbsp->tx_slots && rx =3D=3D mcbsp->rx_slots)
+> +			return 0;
+> +		return -EBUSY;
+> +	}
+> +
+> +	/* Back to the set_clkdiv() divider */
+> +	if (mcbsp->slot_width && !slot_width) {
+> +		mcbsp->cfg_regs.srgr1 &=3D ~CLKGDV(0xff);
+> +		mcbsp->cfg_regs.srgr1 |=3D
+> +			CLKGDV((mcbsp->clk_div ? mcbsp->clk_div : 1) - 1);
+> +	}
+> +
+> +	mcbsp->slots =3D slots;
+> +	mcbsp->slot_width =3D slot_width;
+> +	mcbsp->tx_slots =3D tx;
+> +	mcbsp->rx_slots =3D rx;
+
+[Severity: Medium]
+Will dynamic per-stream set_tdm_slot() callers get locked into the first
+stream's width and hit -EBUSY after hw_free()?
+
+audio-graph-card2 with dai-tdm-slot-width-map calls snd_soc_dai_set_tdm_slo=
+t()
+per stream from simple_util_hw_params() -> simple_set_tdm().  Unlike
+set_dai_sysclk(), which tracks sysclk_static, set_tdm_slot() does not
+distinguish init-time slots from dynamic ones and neither hw_free() nor
+shutdown() clears them, so on later opens omap_mcbsp_slot_constraints() pins
+CHANNELS and SAMPLE_BITS to the first stream's width and rejects other
+formats before simple_set_tdm() can run.
+
+In addition, omap_mcbsp_dai_hw_free() clears mcbsp->slot_streams while
+mcbsp->configured stays set until shutdown().  Reconfiguring an open stream
+via hw_free() -> hw_params() with a different slot width then fails with
+-EBUSY here because this checks mcbsp->configured instead of
+mcbsp->active || mcbsp->slot_streams.
+
+> @@ -1192,13 +1518,19 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct s=
+nd_soc_dai *cpu_dai,
+>  	struct omap_mcbsp_reg_cfg *regs =3D &mcbsp->cfg_regs;
+>  	int err =3D 0;
+> =20
+> -	if (mcbsp->active) {
+> +	/* With slots, a configured stream holds the sysclk until hw_free() */
+> +	if (mcbsp->active || mcbsp->slot_streams) {
+>  		if (freq =3D=3D mcbsp->in_freq)
+>  			return 0;
+>  		else
+>  			return -EBUSY;
+>  	}
+> =20
+> +	/* Set outside a stream, it holds for the next open */
+> +	if (!snd_soc_dai_active(cpu_dai))
+> +		mcbsp->sysclk_static =3D true;
+> +	else if (freq !=3D mcbsp->in_freq)
+> +		mcbsp->sysclk_static =3D false;
+>  	mcbsp->in_freq =3D freq;
+>  	regs->srgr2 &=3D ~CLKSM;
+>  	regs->pcr0 &=3D ~SCLKME;
+> @@ -1243,6 +1575,8 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct snd=
+_soc_dai *cpu_dai,
+>  	default:
+>  		err =3D -ENODEV;
+>  	}
+> +	if (!err)
+> +		mcbsp->sysclk_id =3D clk_id;
+> =20
+>  	return err;
+>  }
+
+[Severity: Medium]
+Does omap_mcbsp_dai_set_dai_sysclk() leave sysclk_static, in_freq, and
+cfg_regs out of sync with sysclk_id when setting the clock fails?
+
+mcbsp->sysclk_static, mcbsp->in_freq, and the CLKSM/SCLKME bits in cfg_regs
+are overwritten before switch (clk_id) runs, while only mcbsp->sysclk_id is
+gated on !err.  If omap2_mcbsp_set_clks_src() fails or clk_id is unsupporte=
+d,
+later TDM slot checks evaluate the old sysclk_id against the rejected
+frequency and sysclk_static flag.
+
+Also, the early return when mcbsp->active || mcbsp->slot_streams is set only
+checks freq =3D=3D mcbsp->in_freq, so requesting a different clk_id at the =
+same
+frequency silently returns 0 instead of -EBUSY.
+
+> @@ -1266,6 +1600,13 @@ static int omap_mcbsp_remove(struct snd_soc_dai *d=
+ai)
+> =20
+>  	pm_runtime_disable(mcbsp->dev);
+> =20
+> +	/* The slots belong to the card that set them */
+> +	mcbsp->slots =3D 0;
+> +	mcbsp->slot_width =3D 0;
+> +	mcbsp->tx_slots =3D 0;
+> +	mcbsp->rx_slots =3D 0;
+> +	mcbsp->sysclk_static =3D false;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Should omap_mcbsp_remove() also reset mcbsp->sysclk_id and mcbsp->in_freq?
+
+struct omap_mcbsp persists across card unbind and rebind.  If a prior card
+left OMAP_MCBSP_SYSCLK_CLKX_EXT or OMAP_MCBSP_SYSCLK_CLKR_EXT in sysclk_id,
+omap_mcbsp_slots_on() returns false for a newly bound card and silently
+disables TDM slot mode; a stale in_freq with OMAP_MCBSP_SYSCLK_CLKS_EXT
+likewise bypasses the missing-sysclk and fclk checks in
+omap_mcbsp_slot_params_check().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-omap-mcbsp=
+-tdm-slot-v4-0-08985f4284f9@telaak.dev?part=3D2
