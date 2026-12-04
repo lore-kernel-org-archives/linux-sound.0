@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648081;
-	b=bHNyVpNIyysFxvO+IjyS2NlWCLf9PgBar1VRCp8JNdHi3+k9ldWrMRKY4a0PIKnHM05L
-	 BuIsPTzKsBrpncYeb43y6ZExFftz7he7F2TQEllxvhtzOZC6GIQPpt/xxxsbytU5c5UCF
-	 oWFxqvFEFDtRMhgc+upmNQXvOTpaZWY0eZIjuRXqcKIDuyfHw9rvj3MCS/vd6eToTNhPI
-	 i4JLECoBjIAEvKDboMvtCJSwAiyuQcq35dTPUULLQx6FKDa4wXU+4gdc+72jIQEACZHvo
-	 g7poZ4rMXgBYhaa8BauSXOLORUot5fqnMgAdritc36EintJ2/ZxmI6WIZ91V/VDblqA==
+	t=1796648088;
+	b=qS+NngtBNDhDyPA9y4tsPYt0K8NM90kkp0D2ytCOhPQF0puB+EpOX2KwM7STsTmXjLsg
+	 /i2YTsimphHNcj5uglUFxED+dJsljNF/nFI2Ehn2yyLGJgDPvn2psCzrvLFTw4GCjIOBH
+	 MknjPb5mQcmuU0mF0UknhLt5jTvekiUYCKBCaSLVSHNov9K4+4YsmLRzni2HsiZaIZaQE
+	 RTM0iWAs/kdecJVl5Nk/BO7+XM8DlFjkD+vXs6W2XTyFCBbLReFeOXGnKkzkRcwxW4oDv
+	 ZJbGYowiCfXVK67HmmhSrNyDW2v+p6p2IADRgU8IuLsQsgLlxEJK07TjiF6G4k+R/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648088;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=74cRM1WKk06Vu/QkVwgt4WTz/D5CF56n4lvynRsYVyI=;
-	b=VA9O7x3u1InWuZ4OalDP4cIlEAsGA3lL6rIMjtTktJCR959gxH9Jjb8wuMaRFRYzHM2O
-	 tzRV9mRJA30fOPMDHe860uXzo62rGxlFeS6nuKGjoe5E+b46y3sAstBOOamHg6+IOEAVC
-	 /GM7SmWA0jjvGzh9ABHaa9CXcFrFT61eqoZ3C+rYPNGXFpVdS51FFEtacc3J4RyzjEQqP
-	 vb+TqCvRDUXJgPg/Nk7NbHmGI8mno9tjC4SVYNQV709sHTh1w2Cq0VA7z/dC2WfwwAQF4
-	 BTVDTn+XyqD0EzdMA7N3occjvZhMBhmsfaMKNceEgWtMacA8Blse25NaY/uyrzSw1hQ==
+	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
+	b=Up8OWqd6Iuv87uTEDN6wtEEjd0FhOvLpAGX/8V6LAgE8fOH71JdFpupCAaTh2wMYmH6q
+	 MG/humkeSZBEA1FvN9Jb0ii72Zpo6JFWScnS4tc0n0Tp+FmP1DTba6/mgNn95cf/4CUA4
+	 yGO0zFjZNi++od92d5080/Z5CoZ1efJ3jHbcGkX+pua55KiH3cE2Qa2tEOvhYtqcc1EdH
+	 OkPaJ4s2RZ/1c3Z1+QhELcqHGCG6WH9vvJ5KdEQlKFxWIltXz3lA5AUyl94e1xiG0BeUB
+	 mQaIYhpTllzdUKRGA8ogWQmUlbbhCU+eEOl1FdZIufQ6xtgVqyvVlraea5zsH7Cs0Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrQwemA+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Oy/tPrnc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29188606A321;
-	Mon,  7 Dec 2026 12:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD89606A31D;
+	Mon,  7 Dec 2026 12:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrQwemA+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E461F00A13;
-	Mon,  7 Dec 2026 12:54:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy/tPrnc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BB61F00A12;
+	Mon,  7 Dec 2026 12:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648081;
-	bh=74cRM1WKk06Vu/QkVwgt4WTz/D5CF56n4lvynRsYVyI=;
+	s=k20260515; t=1796648088;
+	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OrQwemA+DVyig0ylF4qJFQL7zFOuxVqYNUsqKcRH7lTYmsoOyVtEZvFLMEqGDM0uT
-	 JHzFiET0MRo9bpU/ul3PjdYodpBMHy+8VK9AYkewJlxHdupUSNKgozV8mJ4p3Lz3sT
-	 gz20A4Q0VcWWbwGIySCw2fbIbLji+/diUR1CMxDogMv3VtRmPzC1ZhSd0WaYIF5PRo
-	 gkOtDo8Cd/mFKqKCSZcOZpLNwG4KcxwieusZ2DtBhjXubontPM6vJNXydPIZbYzSS0
-	 e9jYCJzYncxsQpCEhbuFteE/mgprHd59/DASUOF+HK8x4QmviGK9sGSZ0RJAQ6f786
-	 2Ct2CbSJpcYvw==
+	b=Oy/tPrncVBWbG7Y3WKbr7bu0b4XD57xzZekJwjjh1q1FUJBSldrCoYi2vFOC4AV5U
+	 rNySCO8L6t6/OpkHc+a0GbqBDix3/5QfSLFLf/GnMEY0AZogG5d5Ubg/FXGKO5BJKs
+	 J85iU5rrbpiVjHULWA1I3PukrUOBKIxYOmsz9SWRQae+CWLQ9MiSfK6ROsxV3wtuah
+	 vdMAuaBxbZ/iIoJSr1WrewWLCYD2Soa6YCZBR72cgAvtVrl9vsna12GHoTdMozSJfE
+	 jf4kR4oJ+Gs1BLkDBAc2JWBx1Wbvm3Kvv12wYZIkgtylHMvSCGcFGDuz6Igxl6ambl
+	 IMVIjUO3/iXag==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- =?utf-8?q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
- Sasha Levin <sashal@kernel.org>, Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-tegra@vger.kernel.org
-In-Reply-To: <20261127164436.292585-1-clamor95@gmail.com>
-References: <20261127164436.292585-1-clamor95@gmail.com>
-Subject: Re: [PATCH v2 0/3] ASoC: tegra: Consolidate and update
- tegra_asoc_machine
-Message-Id: <179641024519.164407.11738555699465575788.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:50:45 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
+ Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ naveen.gaddipati@amd.com, git@amd.com
+In-Reply-To: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+References: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+Subject: Re: [PATCH v2 0/6] ASoC: xlnx: update audio formatter support
+Message-Id: <179640923340.164407.15561516038239678505.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:33:53 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,24 +67,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1805; i=broonie@kernel.org;
- h=from:subject:message-id; bh=s8AICW9kN/i1A4BJhMzIQHm9qg2AAdjPXh1PeURovEk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1vQ6cTo/C3oa5rlmzS/TwnQxp57lj6Vi+Qu8Txo2H
- 1upwOLSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIm8OM/I8OLSv1eKa0peWpis
- uDDD9/Er1q8/VZ49XCk9J/l944ziWHNGhh3ezE+XWk+9dONlnrqK6iWrY++kzDc9XTSvLSzW7FD
- RKT4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2027; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=oA2VrmgSrXcqJUhhwrZyIXJRT9PuXByMJIf9UXDw6Q0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1ky2+JfxLaWgaKvnYcvf3MLibyvEk1t4d089Lxtc+
+ 611xRHJjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykz5SR4airdd1q01lhXYof
+ 9119rxTBNfH9Dbl1ipenN37tCWdqXcnwP+UI//EnDawbLD6nxrrpRRtc8rE7t/na5zYRi2dKE+o
+ fcwEA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 27 Nov 2026 18:44:31 +0200, Svyatoslav Ryhel wrote:
-> ASoC: tegra: Consolidate and update tegra_asoc_machine
+On Mon, 30 Nov 2026 12:40:14 +0530, Dhanunjanrao Katta wrote:
+> ASoC: xlnx: update audio formatter support
 > 
-> Patch set consolidates remaining wm8903, wm8962 and wm8994 partial machine
-> implementations into tegra_asoc_machine which now is possible thanks to
-> conversion of codecs to use unified .set_jack callback.
+> This series updates the Xilinx audio formatter driver and bindings.
 > 
-> Second patch removes repetitive, boilerplate codec-specific initialization
-> functions with similar content.
+> It adds the AXI4-Stream clocks, enables the required clocks in the
+> driver, takes the DMA address width from the device tree, and adds
+> support for up to eight channels.
 > 
 > [...]
 
@@ -93,12 +93,18 @@ Applied to
 
 Thanks!
 
-[1/3] ASoC: tegra: Consolidate remaining separate codec machine drivers into tegra_asoc_machine
-      https://git.kernel.org/broonie/sound/c/0b0e565788c2
-[2/3] ASoC: tegra: Generalize forced DAPM pin enabling via tegra_asoc_data
-      https://git.kernel.org/broonie/sound/c/a13a8b2861f1
-[3/3] ASoC: tegra: Reorder the codec structures and sort the machine OF match table alphabetically
-      https://git.kernel.org/broonie/sound/c/19845ee62afe
+[1/6] ASoC: dt-bindings: xlnx,audio-formatter: move allOf to the bottom
+      https://git.kernel.org/broonie/sound/c/5cd76f2e304a
+[2/6] ASoC: dt-bindings: xlnx,audio-formatter: add the AXI4-Stream clocks
+      https://git.kernel.org/broonie/sound/c/6fd68981ecbc
+[3/6] ASoC: dt-bindings: xlnx,audio-formatter: add xlnx,addrwidth
+      https://git.kernel.org/broonie/sound/c/43ea69e5eb27
+[4/6] ASoC: xlnx: formatter: get the stream and audio clocks
+      https://git.kernel.org/broonie/sound/c/441913a93646
+[5/6] ASoC: xlnx: formatter: set the DMA mask from xlnx,addrwidth
+      https://git.kernel.org/broonie/sound/c/c08293505965
+[6/6] ASoC: xlnx: formatter: advertise up to eight channels
+      https://git.kernel.org/broonie/sound/c/6cfd4e521f07
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
