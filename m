@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376680;
-	b=4gQ94W7WBy92dhGoa4XvHm27LMV06htuRvZVHFa3UvcDN9bs8FAnVAs0u9/lkZqmHP+E
-	 XHp9PALlw2tNWG/LfxAE/wWqsKuwyWl66RFRTti04pnybPV9EeI9BeJzADbtz1csw8lyj
-	 uMyORA+m0PthPgWWDC/qxn6pVZilaFq4/Pd4yOv2xN7FCJ0U4+XxDZxh+LevO6FKdJBwP
-	 sFVOMtyXjXT4kaq6orT2bBNzk2lN2IbKltD9r9EE5A3f2SXtcC/k89xJzxulfRk72hi2W
-	 yODCMbNyPjp6cGcv/ElGzpOx/rt8Hk5qYt8xdgAFXMi64NG0WZAayKolExYf2MztasQ==
+	t=1796376713;
+	b=IfVJDwm4Fe72BYnG9jcJzPq6bw9UGWhYGZzz8uB7akVhFhYtXg7cCwO9bzpWAIe8azwK
+	 y+t7zql9ehMku30IBa4nqRUCedn77TuhMLpTqLZj43MbCytHDkNhaXNd0L6SCXVvTeROo
+	 wAS2BeEyRmq0YVzaBTcCe56bcjIohVOuBNzKR3vhKiBiH5vJMR+7HasPGAtYukLtnEno6
+	 /zU5sjQlxBZuAtg0fAM/MyAB+kRATzB2iluknPGnZjw1j3V8O8luov2IglFjPjWev5/yT
+	 9IxpqOibVOr8aJnBFp0+ZYLlitoSuP1g1/JZs3AaST4PjtRfYrrFb4bqeNawQ7r99gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376680;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5J5M2Kc0r08MQ5p1GLDWjmAVUWdK0gckrw4/qPBHB6g=;
-	b=sW0gKQREAz3iym1zo6gvF2guHOk5W14OmFI82mq/F50DmHBgB6njV75mrLKAWPI2A053
-	 FudOpFpfSmT5zmQ9qVciz80HLRYnQnUg3PdHlOxStByZRz/EgDKjXNV2kM+MoIALhVJtj
-	 O6gQHdQj5dFjKeTW8uLcB2wYC3anRhENrSNyN/EaVPkv3ATHlIAFbKKXplp9k4rkcnOML
-	 2s0CW1DRC8/B0f27me2g0qJHAEAnXzdEagXINqWLFvzZj5oNAfHMeG/wtbQ4V0o8IKje/
-	 R6g6lbdOtSpHP67NhET+B1UucuBMCH19+gK86JWwcB5vXEGPnIkPGH2apgOdIzxu4Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376713;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=flLi9s0IkA8+noOOXbTifdYP6hkyJXkynuBb8ZwHtYM=;
+	b=ZhS7jyGRE4U+v9RhXeoo+rlyjeNS8487o/UlgvKad+0XmhpcSUtR+jo6weVy9awiIQsg
+	 seze8MxHxrC5nsWfQHo8VeIBMf9iOZk5a7KtnLfMan73cB9vf4WS/I1eisx2jdD/ZuZzO
+	 enqcI89/U1DcOso6Jdfny+fjLEqAbmBkLPjoqaWIpi5zY38b0RHIiKGQ0WQxqos401gMu
+	 qVokb031Z0atzcFYPF8fWoUTx/PtE9YARf7UwjL2O9xE8vkGRMGR43TbxFLxsmVGz03li
+	 74aMP8kfVHxq44NhR5BhA5M1tVAj8wJrs8IIHCbPvsbOS5jrg4DO3qEYnTRwhvc5idw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNCzQzkJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="l/iE6EE3";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j4e7aYcL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iMlgjtzV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2R6LFTCA;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1899606A333
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 09:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66314606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 09:31:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66314606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNCzQzkJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B511F000C2;
-	Fri,  4 Dec 2026 09:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376680;
-	bh=5J5M2Kc0r08MQ5p1GLDWjmAVUWdK0gckrw4/qPBHB6g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NNCzQzkJroJKfksvQjc7U8M7cbX0HFJ06ZMN9nCStTZ/fhLTDcDESs4+qakdw2z3s
-	 4zA8ujZVkxlm4sDO4b5H72A19CIyLXDvZH79KlvthqYVUtOIkY1avmqAqF0vS4aOEi
-	 b58oKGbF0lqbtETCtaSSie1eyfnLYf1Zm4MHYR0b7PILcrn/dP34z+39yTCWY4bw1I
-	 5lYTbY+Sj3js0F4th3Ej9QhoijXOYYVXNtv60qQAFdVNYEEonjIOae0qWafCeKFctz
-	 vqelOn3uwwyu2bh4HdASNAbdbLIp7aBpxlyA/WW59eySd/vdypp6UcYamET8uZLiwo
-	 rjfIiiY7hM8fg==
-Message-ID: <sashiko-outbox-249510@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ALSA: hda: Reset jack_detect on failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261204090300.3099-1-sreekuttan2156239@gmail.com>
-References: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
- <20261204090300.3099-1-sreekuttan2156239@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:31:20 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=l/iE6EE3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j4e7aYcL;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iMlgjtzV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2R6LFTCA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5E78037467;
+	Fri,  4 Dec 2026 09:31:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796376710; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLi9s0IkA8+noOOXbTifdYP6hkyJXkynuBb8ZwHtYM=;
+	b=l/iE6EE3z/0KhCNCYLqtGfpg7ic2oXBmGQ6JLfS0E9ScpekEobm3PV0AzAxxRZJU8AtlB0
+	D7fjyfdrIrWsmTBPxQZ4U1Ja9mga/z2YXxhKvGPEhJufnLK1udEL7nn2IyO7YJpQ1rmUTa
+	A4+4B9v0tCxl40H/+Hwtk/XmfQniDT0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796376710;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLi9s0IkA8+noOOXbTifdYP6hkyJXkynuBb8ZwHtYM=;
+	b=j4e7aYcLvOH+LRMDYnsc5HzUxnoez5ShDPN3eD2xw7JJlGVUJgKbTWBeCUcz89r/f0FtfV
+	dB0xfHk+9sYQg4Dg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=iMlgjtzV;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=2R6LFTCA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796376709; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLi9s0IkA8+noOOXbTifdYP6hkyJXkynuBb8ZwHtYM=;
+	b=iMlgjtzVGt+auhoLSZ1v3qnjKMYIAr5gN9cg7SsReTaHJ2LiJhEdnEtcVOAdCSsszEMbw3
+	6T4+Ya3hKfWbVVZP1dZhUVj4ykYOVUFYrm9lVSb3wvosXkfZbbLRPSXzUh1pqhZu9DDGDH
+	X0bJBqPyccFgF4YpJJ/5EEQ7y9yHsd4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796376709;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLi9s0IkA8+noOOXbTifdYP6hkyJXkynuBb8ZwHtYM=;
+	b=2R6LFTCACWHDMppU/Ep9rItZBm5rYgldSO8hJPDbZOIdoXpKj9G1LKePDDhFxjOO61PwyD
+	Lx2uGUKQ7MBQriCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1A29A1352B;
+	Fri,  4 Dec 2026 09:31:49 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id VXPrN4SIEmt8GAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 09:31:49 +0000
+Date: Fri, 04 Dec 2026 10:31:48 +0100
+Message-ID: <87h5gttmrf.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Guillermo Guzman <chemoskabron@gmail.com>
+Cc: linux-sound@vger.kernel.org,
+	tiwai@suse.de
+Subject: Re: [REGRESSION] snd-usb-audio: Creative Sound Blaster X4 (041e:3278) probe hangs after hot-replug on 7.3.6; works on 6.18.65-1 LTS version
+In-Reply-To: <CAO1WSxYWkO0cjVddbt8mfk4pZH1wq3BKX_6iS3UFEmuWbvxyDQ@mail.gmail.com>
+References: <CAO1WSxYWkO0cjVddbt8mfk4pZH1wq3BKX_6iS3UFEmuWbvxyDQ@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,90 +110,100 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 5E78037467
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: hda: unlocked hda_jack_tbl bitfield race on jack_detect
-  reset
-- [Medium] ALSA: hda: race from setting jack_detect before verb write
-  completes
---
+On Wed, 02 Dec 2026 23:57:19 +0100,
+Guillermo Guzman wrote:
+> 
+> 
+> Hello,
+> 
+> After hot-replugging my Creative Sound Blaster X4, snd-usb-audio's
+> probe hangs for minutes, blocking other USB audio probes and
+> eventually hanging system shutdown. The same device works when connected
+> at boot, and hot-plug works normally on the 6.18.65-1 LTS version (linux-cachyos-lts).
+> It worked on an earlier kernel (exact version unknown) and also noticed the usb plug/unplug notification is gone (on LTS kernel, the notification appears as usual).
+> 
+> Device: Creative Sound Blaster X4, USB ID 041e:3278, bcdDevice 10.60
+> Enumerates as full-speed (12M) on the xHCI controller <1022:43d5 from lspci>
+> Bad kernel:  7.3.6-3-cachyos
+> Good kernel: 6.18.65-1 LTS version
+> 
+> Steps:
+> 1. Boot with the X4 connected: works.
+> 2. Unplug and replug the X4 (tried 3 different cables, 3 different ports
+>    incl. USB 2.0 and 3.0, and with the monitor's USB hub disconnected).
+> 3. The card never appears; System Settings freezes; reboot hangs.
+> ModemManager is not running.
+> 
+> dmesg after replug:
+> usb 1-1: parse_audio_format_rates_v2v3(): unable to retrieve number of sample rates (clock 35)
+> usb 1-1: 12:3: failed to get current value for ch 0 (-110)
+> usb 1-1: 12:3: cannot get min/max values for control 2 (id 12)
+> usb 1-1: Warning! Unlikely small volume range (=1), linear volume or custom curve?
+> usb 1-1: [12] FU [IEC958 In Playback Volume] ch = 2, val = 0/1/1
+> usb 1-1: 13:3: failed to get current value for ch 0 (-110)
+> 
+> Stuck tasks (D state), from /proc/<pid>/stack:
+>  kworker/14:2+usb_hub_wq:
+>   usb_start_wait_urb -> usb_control_msg -> snd_usb_ctl_msg
+>   -> snd_usb_mixer_set_ctl_value -> get_min_max_with_quirks
+>   -> __build_feature_ctl -> parse_audio_unit -> snd_usb_create_mixer
+>   -> usb_audio_probe -> usb_probe_interface -> ... -> hub_event
 
-commit e13216d6c208b5b57631ab503cd320a4c0cfba0f
-Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-ALSA: hda: Reset jack_detect on failure
+Hmm, here something going nut: I don't see how __build_feature_ctl()
+would jump to parse_audio_unit() ->  snd_usb_create_mixer() ->
+usb_audio_probe()...
 
-This commit resets jack->jack_detect to 0 in
-snd_hda_jack_detect_enable_callback_mst() when snd_hda_codec_write_cache()
-fails, allowing subsequent calls to retry enabling unsolicited responses.
+It's probably some wrong quirk chain, but currently no idea yet.
 
-> diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
-> index 6b8aa1a6c0084..9fda0bdd97e93 100644
-> --- a/sound/hda/common/jack.c
-> +++ b/sound/hda/common/jack.c
-> @@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_c=
-odec *codec, hda_nid_t nid,
->  	err =3D snd_hda_codec_write_cache(codec, nid, 0,
->  					 AC_VERB_SET_UNSOLICITED_ENABLE,
->  					 AC_USRSP_EN | jack->tag);
-> -	if (err < 0)
-> +	if (err < 0) {
-> +		jack->jack_detect =3D 0;
->  		return ERR_PTR(err);
-> +	}
+>  kworker/15:0+usb_hub_wq (hung-task warning after 122 s):
+>   __mutex_lock -> usb_audio_probe -> ... -> hub_event
+>   (appears to wait on a mutex held by the probe above)
+> 
+> lsusb -v -d 041e:3278 output is attached below (captured on the working
+> kernel).
+> 
+> Happy to test patches or bisect if useful.
 
-[Severity: Medium]
-Can resetting jack->jack_detect on failure introduce a data race with
-jack->jack_dirty updates?
+Yes, please go ahead with bisection.  We need to narrow down to get a
+rough idea at first.
 
-In struct hda_jack_tbl, jack_detect and jack_dirty are 1-bit fields in
-the same unsigned int with no lock protecting them.  Previously,
-jack->jack_detect was set once at probe and never cleared, so later
-calls returned early without writing the bitfield.
 
-With this change, a codec whose init callback ignores errors (such as
-snd_hda_hdmi_simple_init()) retries enabling jack detection on runtime
-resume, where unsolicited event work can still run because
-dev.power.power_state.event stays PM_EVENT_ON:
+thanks,
 
-CPU0 (runtime resume)             CPU1 (bus->unsol_work)
-hda_codec_runtime_resume()        snd_hdac_bus_process_unsol_events()
-  hda_call_codec_resume()           hda_codec_unsol_event()
-    snd_hda_hdmi_simple_init()        snd_hda_hdmi_simple_unsol_event()
-      ...                               snd_hda_jack_set_dirty_all()
-      jack->jack_detect =3D 1;              jack->jack_dirty =3D 1;
-                                          <-- bitfield data race
-      jack->jack_detect =3D 0;
-
-Concurrent non-atomic read-modify-write operations on the shared word
-can lose a jack_dirty =3D 1 update (dropping a hotplug event) or
-overwrite jack_detect.
-
-[Severity: Medium]
-Should jack->jack_detect only be set after snd_hda_codec_write_cache()
-succeeds, rather than setting it beforehand and rolling it back?
-
-During a bus reset, snd_hda_bus_reset_codecs() calls
-hda_call_codec_resume() whenever hda_codec_is_power_on() is true,
-including during RPM_RESUMING.  After a probe-time failure on a
-simplehdmi codec, this can race with runtime resume:
-
-CPU0 (runtime resume)             CPU1 (bus reset)
-snd_hda_hdmi_simple_init()        snd_hda_bus_reset_codecs()
-  ...                               hda_call_codec_resume()
-  jack->jack_detect =3D 1;              snd_hda_hdmi_simple_init()
-                                        ...
-                                        if (jack->jack_detect)
-                                          return callback;  <-- skipped
-  snd_hda_codec_write_cache() fails
-  jack->jack_detect =3D 0;
-
-CPU1 skips enabling unsolicited responses because it sees the transient
-jack_detect =3D=3D 1, and its regmap sync does not write
-AC_VERB_SET_UNSOLICITED_ENABLE because it is not cached yet.  Jack
-detection then stays disabled until a later resume retries.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204090300.3099=
--1-sreekuttan2156239@gmail.com?part=3D1
+Takashi
