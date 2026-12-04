@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384519;
-	b=AlsThNIX4mL//oN7V+IJ4aSNKXXJi1yFRWYS7A/iGVQvzWcX0vAeEcLUp3AFW2GuYnRo
-	 DpUXP6lKQOfuW5RRn2gPETPYeLZh+pARGKGqCILC09VCi29LjIEfjG9Ewx/zob91SsKGI
-	 MEVOX8QCRv+wW4krfzA4GSJoTq6SGPtZ7gGSfIKO8RC4fMar4d1PLeJazwARUqXcbnfPM
-	 3prhHD5dhp+OLm+Xb5BT8DctEOY4iwUbq8LomjLbqOjLi9VHTXumHcY/UIleA8RhtjCLR
-	 kHyhKGiTrL148rpmzSCP6EiriCAW/Igd7pR24f6LdBcXuZANqHLGTR4xN2Zxz5H+NKQ==
+	t=1796384716;
+	b=gT7HzLqnFvOIrprLAQfd1iiK4jpElByeMKTq/lKbZ/7oRZhZb+wmCU0unUjSfbpG91SJ
+	 vbQE8wbYV63vxS/otXjRf0i15eCM3WeAmVP2Blneg6lae7T1omiwWUpZlqYu7QHY0uEFV
+	 AbAWJQNwllOOBodeHxAI8/kCHN4898XQZE+nIup6JvUaWaHEXBhZxoS7oPBewFlvnKA6U
+	 c5fdPIcFgB3ZogZiY3K33oB8mFz1JO4FIefCTEThoqRsUHJj3ygibS3q4mSmzF2xi31CJ
+	 XO9bDqZArF1oWlKWmnlNOynx4jcxFe04Wp5Jd3W5VLGR+SiqAB49s437R+Z5t31Hq4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-	b=0aC1dQrIeGguwJzVLRrfhodwaszfWwFOBL8xEjlj40CRNRGS2gY63RPx1MDqxoPw3HVx
-	 Oj6r/GSWUEGY+mbKbWLC4KvC342V6w7oDVkP8ezTvQysnWof10Z19c0giHLM/Pg76nZbc
-	 6ngjuvT2rwU9LVt0mpsrhSC91bvdOhgzSLL7WW0HWnxpj75vbXrOKwTPEwGM7KzNLmbqk
-	 Ok8vz6pGMQA7VDL7HjnJSypxlQZeE4VMkalmCcGXxgAcIOGrWoaoKsF1FOUAvDLzKeAA7
-	 w+r/6ohuti2wbQZzZ8UzUgf8ZOL1F2E2biiHhAPTTreEtO6sCXNMR/c5rTInqoJEUUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384716;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/kyCGQuZGODU6mksnzs8CqCMga3trlY/Pjc4r2XXWBo=;
+	b=DFIh8Sa+rJ+/gmCA1WfPZAN1RxrUzvYtkctD5Gg3cjVXBKWn5UyWziAs4BNE5pM49+JV
+	 VfjvRkntggzGNLauztFyeTb6lYH99ylWOFh/ExCCGGlfD+qsaHJ6TbmQZ3igBCmlwW6uO
+	 zjYVoQ4kreH47uSau/g7qS+CbHsPHbU0j1gB9U7eQpwTVFinsiXrStgRPigxcG7x0/kDj
+	 TY6ErCqYW+kCK1XJ9/FRF/ewnccAswCVRrZNeow+n6xaMiO25mdxdTlnnBb8RXdFElW7d
+	 N4AUs9EEqE93ynEWVPXuAqDN5u01N89n6+5w7udd0LAjzI6OYZWI3JKuPxdnxhMUjnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DodBTyWD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534C0606A33C
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 11:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534C0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0292606A338
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 11:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386bd881d39so1506024eec.1
-        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 03:41:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796384518; x=1796989318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-        b=VNhFVOkJHbdIG8F7JqV0udSgUPQyLk8LiFWM4kZzPBelj7h3e/lHRdHPosgxNXPwQ5
-         Q7ZZ23r5g3+BQtvob7Xr62qvZxYjuACZJYZF5wge5RtwYYjkmB3Y9fbAsOXxSeN9I7o3
-         lBfU2msJMgnqYMA3LL5p+PzLcM/HqlhhgJA99lUXGfu6ovAwJ6ldpCS/vAb13p6gqNuo
-         XbAXA6AJ99C5vwhgkQIbk8FxbUESt6OwBDBMmnmnMi0FwKGHXlsDbBlCeO1f0reBzt5u
-         Ne5on7otcrI3hdLA1ih48ZlEqGYbrqckP18fzJuejqk5iRSMX7+slUArdUyE0KzIEeEV
-         Bv8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384518; x=1796989318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-        b=fThGIEdKPQ5Sd/r4+h5Z9sNA54Lqjmc622AAGx8CPLSR8XauyZwp82qblxBu50Cezb
-         f0QWopqa3d9vF9Fgr1C04G9SyFJw5eXsN6a4FUcTIjehjOBAYn+vCJBtCVMgSm5Pmnld
-         qFISOcXb2mUaey+HvKy7pBduU9yPOqHrv7w2uMP6+E6cAp9w288BMBSlMzRhDHWPvmme
-         aNnsOD4RBggqn8IsOfxFnTpwm9BBc+PsO6NSRTgiFvbGE9j9pgAwu19mMA4WWsugFPBa
-         HoCrf7qaGeovkQkICn+ZLPvrWryH9VJexvXCkFRgnTI/H0pioLVjr7d9S7ByIEVpooLk
-         NVHA==
-X-Forwarded-Encrypted: i=1; AL+hErEYYtO8AXfLUNqgf5b+0/7+iDpDHujxSQh7cOm4+lQw2NKIUyWbA8QAikOWpahxYDbEitby95XMCorpcA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AcOu7FTrRgqGT7W64VKnYUHBK4EXzum22UF3GQ0VXDQuIcsxV
-	fpdlJbIiF7W2lVQ2JhSnXDJcLthBBAOPRH+B8ilScJOuO2yYphIMO909
-X-Gm-Gg: AZFdTZfe7Z24wzbz67f4Bvff0531y4vAJx+oL/P6Ktgut4/ZBA6ZwMBXwv/VWREKFVa
-	yGBlvY9ncpDZm/yQEJlCxcbUm10pXxsBYGC+gStgux6WOnRZaXQzXPpJRAKVA4zvkVOBEJRE+bZ
-	W2GbI+5ESyktPeuiuFpwHPrBf92S3pdrIxrIddQNl0Erxjo1U3g/gl8AqUD8W0NS8R58bu10D1J
-	uBXbvBl5i4TFH3LI3PWbs2uL2Zbyk0hzklmlFcOKshc8WMh+YGfVx81PVtP9y8izriVXY1zZkTu
-	531HIYYzO91O5zq3sHWuL2WNgL2nVeGhlwnNaMvMLodlllF545+BkWHkXnarVznux3UVVv2DPU5
-	HElX341yU2QTt0GdDF5VpR0/kjEXtRhQqWFdR1MT47kZuvancUxJy2+0YUPFSPGkf2AKvjj6G3j
-	alyHPtPCehKTLN4iqe4YnLRa4ZddlMdudYOeWnrD15YbWv3nZ6Lch1tCi2rDzqAeBJFb7sjrK1O
-	hw9aij/M8lJTL0fxXTpb4KN+rZ7XbizG7YlGYaMDhPoYNZ7xuSlpL3k1IEAU9K/fhPrVWmt1MOy
-	zAb6kTEUZjTyJJaQQKUnb8Pn4kv5rGqo+c+Q/bS3Ofvfzp8seA28
-X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr1783881eec.41.1796384518147;
-        Fri, 04 Dec 2026 03:41:58 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm8143692eec.4.2026.12.04.03.41.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:41:57 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] sound: Add a generic result header
-Date: Fri,  4 Dec 2026 11:41:22 +0000
-Message-ID: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DodBTyWD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7061F000C2;
+	Fri,  4 Dec 2026 11:45:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796384716;
+	bh=/kyCGQuZGODU6mksnzs8CqCMga3trlY/Pjc4r2XXWBo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DodBTyWDAjODBlXNyvlU+PEcENt9UWZ3pKB2pIVtgBK//xxyMt5TqCN8lMfxOPEnJ
+	 iQvaBNWkE0uawT8lmAYi7tpk4EawU/2sStlfrmF7zgqeUbkefvdBu5rE9liCO/uJun
+	 wqfwJAzUCUytJ2UUxTnQQCAf95NkjEMD21OOhq087WY6ttgQ7D4wTL9eF3C++FdHU2
+	 tAANcphzE3faageazhy7r8qVGvpAGm8X8iev5myv+scKcF7z6AOxMqutfpffyosv8S
+	 ZT997iYTzP1z+DvFuoxJvgnDuxq2sSNswRDbkFvyXyPUfDjAQs/wtt+qk2hhCbPS53
+	 /Z6SbgJ2f1a+w==
+Message-ID: <sashiko-outbox-249715@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/9] ASoC: amd: renoir: Use devm_pm_runtime_enable()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: phucduc.bui@gmail.com
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261204111644.63432-6-phucduc.bui@gmail.com>
+References: <20261204111644.63432-1-phucduc.bui@gmail.com>
+ <20261204111644.63432-6-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 11:45:16 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,110 +59,86 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add include/sound/snd_result.h to provide a common result
-structure for sound APIs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: amd: renoir: substream UAF in pdm_irq_handler() on
+  removal
+--
 
-Some sound APIs return unsigned int values but also use
-negative error codes to report failures. Since the return
-type is unsigned int, negative error codes are converted
-to unsigned values. This makes it hard to tell whether
-the returned value is an error or a valid result.
+commit eccba3fd34658e843b5de01f724905ffd27bc16d
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-For example, returning -1 from an unsigned int function
-produces 0xffffffff, which could also be a valid value
-returned by the function. This makes it difficult to
-handle errors when the full range of unsigned values
-can be used.
+ASoC: amd: renoir: Use devm_pm_runtime_enable()
 
-The new result structure uses a type field to identify
-what kind of value is stored. It supports error codes,
-signed integers, unsigned integers and pointers. Helper
-functions are provided to create each type of result.
+This commit switches acp_pdm_audio_probe() to devm_pm_runtime_enable(),
+moves runtime PM and IRQ setup before registering the ASoC component,
+and removes the remove callback.
 
-This allows sound APIs to return errors and different
-kinds of values without using special values to indicate
-errors.
+> diff --git a/sound/soc/amd/renoir/acp3x-pdm-dma.c b/sound/soc/amd/renoir/=
+acp3x-pdm-dma.c
+> index bea1208f1702a..84ee9b9318581 100644
+> --- a/sound/soc/amd/renoir/acp3x-pdm-dma.c
+> +++ b/sound/soc/amd/renoir/acp3x-pdm-dma.c
+> @@ -422,6 +422,22 @@ static int acp_pdm_audio_probe(struct platform_devic=
+e *pdev)
+>  	adata->capture_stream =3D NULL;
+> =20
+>  	dev_set_drvdata(&pdev->dev, adata);
+> +
+> +	pm_runtime_set_autosuspend_delay(&pdev->dev, ACP_SUSPEND_DELAY_MS);
+> +	pm_runtime_use_autosuspend(&pdev->dev);
+> +	pm_runtime_mark_last_busy(&pdev->dev);
+> +	pm_runtime_set_active(&pdev->dev);
+> +	status =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (status)
+> +		return status;
+> +
+> +	status =3D devm_request_irq(&pdev->dev, adata->pdm_irq, pdm_irq_handler,
+> +				  irqflags, "ACP_PDM_IRQ", adata);
+> +	if (status) {
+> +		dev_err(&pdev->dev, "ACP PDM IRQ request failed\n");
+> +		return -ENODEV;
+> +	}
+> +
+>  	status =3D devm_snd_soc_register_component(&pdev->dev,
+>  						 &acp_pdm_component,
+>  						 &acp_pdm_dai_driver, 1);
 
-More result types and their corresponding helper
-functions can be added later as needed by other
-sound APIs.
+[Severity: Medium]
+Can moving devm_request_irq() before devm_snd_soc_register_component()
+cause a use-after-free of capture_stream in pdm_irq_handler() on device
+removal?
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- include/sound/snd_result.h | 61 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 include/sound/snd_result.h
+Because devres actions run in LIFO order, devm_component_release() now
+runs before devm_irq_release().  Unregistering the component tears down
+the ALSA card and frees the PCM substreams via snd_card_free() ->
+snd_pcm_free_stream() while pdm_irq_handler() is still active.
 
-diff --git a/include/sound/snd_result.h b/include/sound/snd_result.h
-new file mode 100644
-index 000000000000..61503675e7fb
---- /dev/null
-+++ b/include/sound/snd_result.h
-@@ -0,0 +1,61 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Generic result type and helpers for sound APIs
-+ * that need to return an error code or a value of
-+ * a different type.
-+ *
-+ */
-+
-+#ifndef __SOUND_RESULT_H
-+#define __SOUND_RESULT_H
-+
-+enum snd_result_type {
-+	SND_RESULT_ERR,
-+	SND_RESULT_INT,
-+	SND_RESULT_UINT,
-+	SND_RESULT_PTR,
-+};
-+
-+struct snd_result {
-+	enum snd_result_type type;
-+	union {
-+		int err;
-+		int i;
-+		unsigned int u;
-+		void *ptr;
-+	};
-+};
-+
-+static inline struct snd_result snd_result_err(int err)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_ERR,
-+		.err = err,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_int(int value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_INT,
-+		.i = value,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_uint(unsigned int value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_UINT,
-+		.u = value,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_ptr(void *value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_PTR,
-+		.ptr = value,
-+	};
-+}
-+
-+#endif
--- 
-2.55.0
+Neither snd_pcm_dev_disconnect() (acp_pdm_component has no .sync_stop
+callback and card->sync_irq is unset) nor acp_pdm_dma_close() calls
+synchronize_irq() to wait for an in-flight handler:
 
+CPU0 (unbind / PCI remove)           CPU1 (pdm_irq_handler)
+acp_pdm_dma_close()
+                                     reads capture_stream (non-NULL)
+  adata->capture_stream =3D NULL
+devm_component_release()
+  ...
+  snd_card_free()
+    snd_pcm_free_stream()
+      kfree(substream)
+                                     snd_pcm_period_elapsed(capture_stream)
+                                       lock(&substream->self_group.lock)
+                                       <-- use-after-free
+devm_irq_release()
+  free_irq()
+
+Locking the freed substream in interrupt context can corrupt memory or
+oops.  Keeping devm_request_irq() after devm_snd_soc_register_component()
+preserves the previous teardown order so free_irq() synchronizes against
+in-flight handlers before the component is unregistered.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204111644.6343=
+2-1-phucduc.bui@gmail.com?part=3D5
