@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417519;
-	b=LM+2EJb4aSq8PNZoMFhtjENotjQavKctLeAPhaoQzAENIqbfwpV9Pe58TjLO+WIDTQ62
-	 SzfpLX3HmdOfeIVUMqFwg4oxJ4aLiE/Z4kGnEg6dF98gd5RhiCUlJRN5nzYRAOd8+qP5d
-	 FHK10TAkYFACOuKtx2GP0lEciRGnqJ1upXNkLphbX3EFF8yVbYIcCfiyVhzqvOmT4EE7x
-	 ICVIhs79AAVrodSD0VlRD1GrYy3i1xnUwnx+wUzYMMKRcCr9hHA1YxSutCiwL0R7yrcJN
-	 QCp4m3iXJ/9mUFEqZ7hF3nF1VmbKwXDnASrAZcvX7zQJ5fEg8DHhJhuiNXs7w7jefUQ==
+	t=1796417529;
+	b=dGVduD6CqS7MVORg/dHiTdGDmRjYznvQ/VSCD2j8xm8M1a0yCR9ruSAITmeZIR6e58Oh
+	 Fv6VJaCRjjn3lUpvhYelxLa992f6HCxn0FYMiHDrwr7QRk1g447+4dZaBI+lcqa24qbzS
+	 tVV9/Gor1m0JfDz7U1jzgzhgg2/+t+fIHx0kk0ToYQqQOLwS23PtfTWC9Qwd4fDewTYiq
+	 BpDLSO+4SpzQNQiDlGQW1BGDffyYSvJYXIVSeKYRu7ss1gxj7qiBKxIBI/gT4ODjmq9ci
+	 PWZhAlvlNASqK+UgxA4ylBCLYXT9fnlQHyYpUPSDwNuz6DabO4HzVuIuYu921Ioiddg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417529;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
 	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=2i4fm1CiocWyvlsyzS51ur7USF+65s4LloXa4A7+uL4=;
-	b=AzAGu1ojBB8Jg6fZa9U2L0dXuA983qykmjP+V72VPpxrP6dL8PU4HKtah6FGLItekXwo
-	 W1nChlO7KFtvW5B+wWggzGsxussh176ND1/yw0FaAhLcqD8IlgH52qySufKpxYuAsUU5/
-	 8d4aeS2w4+cemUchM0ad39/F5zg4l5D4ZCBCCPlFghp+ft+x5fSQ+8Z34dFAWYeuxnhAL
-	 Aoe5HRHCI8Hs7IqY1MvVFen301aTtwoJpVBKL6PtyGHQSf/pM6zXlvQSqp40GWAXh8WyM
-	 tHo4XK5+95SxzijCBxMMwdR2Uvbz74L6l+dqasoAyxXD4ui/KcPuuATnf/4+oizKgYA==
+	bh=jBRV9b0LyG5E004NwW05Qm8GnJ5OZtSexzAemfgl5Mo=;
+	b=dAbJViiagjM1ZB5qMmdW8jJnOIOtV+Rk34/sCRtIvlQwIBOF8vKXopeWJRqESPlxlqZm
+	 U8A2fWdgTlrsukVEGMda1mppJzbNv+q8Ef3p9gEeHwiuWzXGdaHXouJlmJ+ofmOY0AV6s
+	 uGdd5BDRGSlF2C0Uvs9oQm/c5GklKU3LeXCHFpSTbxj86IbUaxGAbu6XjMddoejPPdvGB
+	 cTKaKCRp1AVYCoqo3+eot/djCYxFySIHaIeRInW1bE58KNItxPvhn1nqVkDAjys6kovBs
+	 O81A4BZG0/qE/nmoOCi3y8gVQBwpL2FG1r+Rtd1F1MdpQ2IIj8FTXQ/QMdwoU3w/s5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riseup.net;
 	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=p3Ql7Ot1;
-	arc=none smtp.remote-ip=198.252.153.129
-Received: from mx1.riseup.net (mx1.riseup.net [198.252.153.129])
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=GvBEChq5;
+	arc=none smtp.remote-ip=198.252.153.6
+Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F33D606A322
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 20:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F33D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A46606A330
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 20:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A46606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=p3Ql7Ot1
+	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=GvBEChq5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1796417512; bh=2i4fm1CiocWyvlsyzS51ur7USF+65s4LloXa4A7+uL4=;
+	t=1796417523; bh=jBRV9b0LyG5E004NwW05Qm8GnJ5OZtSexzAemfgl5Mo=;
 	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
-	b=p3Ql7Ot1sS5MNhmmNFAR1s8JQ4g+Gvg/YpvG5N8AGWIgrGpWw4Vmmy/pP8BIjoTXq
-	 Wo611COFzEVU5Be8wczNgMg/s37oIlgEAW3jSUWMVxywFVZIcwdhkBvSm8Mw1qFR2R
-	 M6+F0PYp/C7oXO3SBbEm80KCYVlRS6Zmp+HjwGA8=
+	b=GvBEChq5XWNCwFi+luNgmABEEILjzWII7ozS1sEbsknBtp7LoP+1wQq302oRyOsa2
+	 MAFwhC2CtOFFKkDOAga2o/4Wm5XVhtLTDHJiWAyO15G9RLmFX69HQ3GAq4jjWoGiLW
+	 6dJGub2pJBUspaf4PH9DNwr1PyBRhUReoduNhsMQ=
 Received: from fews04-sea.riseup.net (fews04-sea-pn.riseup.net [10.0.1.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.riseup.net (Postfix) with ESMTPS id 4jh3Zc40PCzDqMT;
-	Fri,  4 Dec 2026 20:51:52 +0000 (UTC)
-X-Riseup-User-ID: 83AFC0EAA0AB298940E02C4EC286D6ADFEB302BC29519A125B15739797B9D31D
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jh3Zq0f9Wz9sKh;
+	Fri,  4 Dec 2026 20:52:03 +0000 (UTC)
+X-Riseup-User-ID: 6C9E9C94ADB26FCD06B5DEBBA0D1EA3F06664A41DE0F11AAD2A96A835CEC0241
 Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews04-sea.riseup.net (Postfix) with ESMTPSA id 4jh3ZZ47dZz5vW3;
-	Fri,  4 Dec 2026 20:51:50 +0000 (UTC)
-Message-ID: <0d401d6f-291a-4e6c-bf8c-3f18430fe2db@riseup.net>
-Date: Fri, 4 Dec 2026 20:51:47 +0000
+	 by fews04-sea.riseup.net (Postfix) with ESMTPSA id 4jh3Zn2Bd6z5vW3;
+	Fri,  4 Dec 2026 20:52:01 +0000 (UTC)
+Message-ID: <4ec4f3d9-dab3-4106-a5e8-96f48c168159@riseup.net>
+Date: Fri, 4 Dec 2026 20:51:59 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,15 +60,15 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: broonie@kernel.org
-Cc: ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, patches@opensource.cirrus.com, linux-sound@vger.kernel.org
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+ patches@opensource.cirrus.com, linux-sound@vger.kernel.org
 References: <20261130201710.3737693-1-rafael@riseup.net>
- <20261130201710.3737693-3-rafael@riseup.net>
- <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
- <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
-Subject: Re: [PATCH v4 2/2] ASoC: wm8731: use one sample width for both
- directions
+ <20261130201710.3737693-2-rafael@riseup.net>
+ <axFKm39wVzqjvIag@opensource.cirrus.com>
+ <axFKm39wVzqjvIag@opensource.cirrus.com>
+Subject: Re: [PATCH v4 1/2] ASoC: wm8731: activate the interface after the
+ inputs, before the outputs
 Content-Language: en-US
 From: Rafael Diniz <rafael@riseup.net>
 Autocrypt: addr=rafael@riseup.net; keydata=
@@ -114,28 +114,28 @@ Autocrypt: addr=rafael@riseup.net; keydata=
  MAfZggHtg85n/y6W/fkiJfS08oRmKge58TkYuWUKAuu3LX0mqWZ4hZUOhUKGDefZFtE+u3lT
  WkHO3liKH/s76xAL204CoIUxdMVIShgu88skNeEHN03Nx+4GpdyLZpZoE9aM0dTd+Xgtb56U
  0qJOPhLLp9V74xZ2hvOaof5+L128v/1mJls7r7SXsZoVD9Y9cbRlbon0vFSF
-In-Reply-To: <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
+In-Reply-To: <axFKm39wVzqjvIag@opensource.cirrus.com>
 Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
- boundary="------------Ib0wjFpjsJORlzXzTBgl0kgz"
+ boundary="------------dUtK3zaJ1yXlPpoGl7wP8QXn"
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------Ib0wjFpjsJORlzXzTBgl0kgz
-Content-Type: multipart/mixed; boundary="------------Lmw60ywzxM0hK3uDcd1Zk08E";
+--------------dUtK3zaJ1yXlPpoGl7wP8QXn
+Content-Type: multipart/mixed; boundary="------------dNBHQGjJBeiWU4f0kCQT0tUv";
  protected-headers="v1"; hp="clear"
-Message-ID: <0d401d6f-291a-4e6c-bf8c-3f18430fe2db@riseup.net>
-Date: Fri, 4 Dec 2026 20:51:47 +0000
+Message-ID: <4ec4f3d9-dab3-4106-a5e8-96f48c168159@riseup.net>
+Date: Fri, 4 Dec 2026 20:51:59 +0000
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: broonie@kernel.org
-Cc: ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, patches@opensource.cirrus.com, linux-sound@vger.kernel.org
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+ patches@opensource.cirrus.com, linux-sound@vger.kernel.org
 References: <20261130201710.3737693-1-rafael@riseup.net>
- <20261130201710.3737693-3-rafael@riseup.net>
- <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
- <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
-Subject: Re: [PATCH v4 2/2] ASoC: wm8731: use one sample width for both
- directions
+ <20261130201710.3737693-2-rafael@riseup.net>
+ <axFKm39wVzqjvIag@opensource.cirrus.com>
+ <axFKm39wVzqjvIag@opensource.cirrus.com>
+Subject: Re: [PATCH v4 1/2] ASoC: wm8731: activate the interface after the
+ inputs, before the outputs
 Content-Language: en-US
 From: Rafael Diniz <rafael@riseup.net>
 Autocrypt: addr=rafael@riseup.net; keydata=
@@ -181,41 +181,88 @@ Autocrypt: addr=rafael@riseup.net; keydata=
  MAfZggHtg85n/y6W/fkiJfS08oRmKge58TkYuWUKAuu3LX0mqWZ4hZUOhUKGDefZFtE+u3lT
  WkHO3liKH/s76xAL204CoIUxdMVIShgu88skNeEHN03Nx+4GpdyLZpZoE9aM0dTd+Xgtb56U
  0qJOPhLLp9V74xZ2hvOaof5+L128v/1mJls7r7SXsZoVD9Y9cbRlbon0vFSF
-In-Reply-To: <a39cecc1-278c-4938-908e-8e66be98a926@sirena.org.uk>
+In-Reply-To: <axFKm39wVzqjvIag@opensource.cirrus.com>
 
---------------Lmw60ywzxM0hK3uDcd1Zk08E
+--------------dNBHQGjJBeiWU4f0kCQT0tUv
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: base64
 
-T24gVHVlLCBEZWMgMDEsIDIwMjYgYXQgMTI6MDA6MjJQTSArMDAwMCwgTWFyayBCcm93biB3
-cm90ZToNCj4gUGxlYXNlIGRvIG5vdCBzdWJtaXQgbmV3IHZlcnNpb25zIG9mIGFscmVhZHkg
-YXBwbGllZCBwYXRjaGVzLCBwbGVhc2UNCj4gc3VibWl0IGluY3JlbWVudGFsIHVwZGF0ZXMg
-dG8gdGhlIGV4aXN0aW5nIGNvZGUuDQoNClNvcnJ5LCBJIG1pc3NlZCB0aGF0IHYzIDIvMiBo
-YWQgYmVlbiBhcHBsaWVkIHdoZW4gSSBzZW50IHY0LiAgVGhlIG5leHQNCnZlcnNpb24gY2Fy
-cmllcyBvbmx5IHRoZSBpbnRlcmZhY2UgYWN0aXZhdGlvbiBwYXRjaCwgYWdhaW5zdCBmb3It
-Ny41Lg0KDQpUaGFua3MsDQpSYWZhZWwNCg==
+T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMTA6NTU6MjNBTSArMDAwMCwgQ2hhcmxlcyBLZWVw
+YXggd3JvdGU6DQo+IFRoaXMgbG9va3Mgc2xpZ2h0bHkgYmV0dGVyIEkgdGhpbmsgdGhpcyBn
+ZXRzIHRoZSBwb3dlciB1cCB0bzoNCj4NCj4gMSkgUG93ZXIgT1NDUEQNCj4gMikgUG93ZXIg
+QURDUEQvREFDUEQNCj4gMykgUG93ZXIgTUlDUEQNCj4gNCkgU2V0IEFDVElWRQ0KPiA1KSBQ
+b3dlciBMSU5FSU5QRA0KPiA2KSBQb3dlciBPVVRQRA0KPg0KPiBUaGF0IHN0aWxsIHNlZW1z
+IHRvIGhhdmUgdGhlIExJTkVJTlBEIGluIHRoZSB3cm9uZyBwbGFjZSB0byBtZQ0KDQpGb3Ig
+Y2FwdHVyZSBBQ1RJVkUgaXNuJ3Qgc2V0IGJ5IGEgc3VwcGx5IGFueSBtb3JlIGJ1dCBieSB0
+aGUgQURDJ3MNClBPU1RfUE1VLCBhbmQgREFQTSBwb3dlcnMgUEdBcyAoTGluZSBJbnB1dCkg
+YmVmb3JlIEFEQ3MsIHNvIHRoZSBsaW5lDQppbnB1dCBjb21lcyB1cCBiZWZvcmUgQUNUSVZF
+Lg0KDQpUbyBjaGVjayBpdCBvbiB0aGUgaGFyZHdhcmUgSSBsb2FkZWQgYSB0ZXN0IGJ1aWxk
+IG9mIHRoZSBBdWRpb0luamVjdG9yDQptYWNoaW5lIGRyaXZlciB3aXRoIGl0cyBsaW5lLWlu
+IHJvdXRlIHR1cm5lZCB0aGUgcmlnaHQgd2F5IHJvdW5kOiBpdA0KaGFzIHsiTGluZSBJbiBK
+YWNrcyIsIE5VTEwsICJMaW5lIElucHV0In0sIHdoaWNoIG1ha2VzIHRoZSBqYWNrIGEgc2lu
+aw0KZmVkIGJ5IHRoZSBsaW5lIGlucHV0IGFuZCBrZWVwcyBMaW5lIElucHV0IHBvd2VyZWQg
+YWxsIHRoZSB0aW1lLiAgVGhlDQp3cml0ZXMgdG8gUjYgYW5kIFI5LCBmcm9tIFI2ID0gZmY3
+ZjoNCg0KICAgbGluZS1pbiBjYXB0dXJlOiBSNiBmZjVmIChPU0MpLCBmZjUzIChBREMsIERB
+QyksIGZmNTIgKExJTkVJTiksIFI5IDENCiAgIG1pYyBjYXB0dXJlOiAgICAgUjYgZmY1Ziwg
+ZmY1MywgZmY1MSAoTUlDKSwgUjkgMQ0KICAgcGxheWJhY2s6ICAgICAgICBSNiBmZjVmLCBm
+ZjUzLCBSOSAxLCBSNiBmZjQzIChPVVRQRCkNCg0Kc28gT1NDLCBBREMvREFDLCBNSUMgb3Ig
+TElORUlOLCBBQ1RJVkUsIE9VVFBELiAgKFRoZSBzdHJlYW1zIGluIHRoYXQNCnJ1biBkaWRu
+J3QgY2FycnkgYXVkaW86IHJlbG9hZGluZyB0aGUgbWFjaGluZSBtb2R1bGUgbGVmdCB0aGUg
+STJTDQp3aXRob3V0IGEgY2xvY2sgdW50aWwgdGhlIGNvZGVjIG1vZHVsZSB3YXMgcmVsb2Fk
+ZWQgYXMgd2VsbC4gIFRoZQ0Kd3JpdGVzIGNvbWUgZnJvbSB0aGUgREFQTSBzZXF1ZW5jZSBh
+bmQgZG9uJ3QgZGVwZW5kIG9uIGl0LikNCg0KPiBhbmQgaXQgc2VlbXMgcXVpdGUgY29tcGxl
+eC4gV2h5IHRoZSBjb21wbGV4IGhhbmRsaW5nIG9uIHRoZQ0KPiBhY3RpdmUgYml0PyBJdCBz
+ZWVtcyB0byBiZSBhdHRlbXB0aW5nIHRvIGRlbGF5IGRpc2FibGluZyB0aGUNCj4gYWN0aXZl
+IGJpdCB1bnRpbCB0aGUgdmVyeSBlbmQgb2YgdGhlIHBvd2VyIGRvd24sIGJ1dCBJIHdhcw0K
+PiBleHBlY3RpbmcgdGhlIHBvd2VyIGRvd24gdG8ganVzdCBiYXNpY2FsbHkgYmUgdGhlIGlu
+dmVyc2Ugb2YgdGhlDQo+IHBvd2VyIHVwLiBJcyB0aGVyZSBhbiBhZGRpdGlvbmFsIHJlcXVp
+cmVtZW50IGluIHRoZSBkYXRhc2hlZXQgSQ0KPiBhbSBtaXNzaW5nPw0KDQpObywgdGhlIGRh
+dGFzaGVldCBvbmx5IGdpdmVzIHRoZSBwb3dlci11cCBzZXF1ZW5jZS4gIFRoZSByZWFzb24g
+aXMNCnRoYXQgQUNUSVZFIGlzIHNoYXJlZCBieSB0aGUgdHdvIGRpcmVjdGlvbnMuICBJZiB0
+aGUgQURDIGNsZWFyZWQgaXQNCndoZW4gY2FwdHVyZSBzdG9wcywgYSBwbGF5YmFjayBzdHJl
+YW0gc3RpbGwgcnVubmluZyB3b3VsZCBsb3NlIGl0cw0KaW50ZXJmYWNlLCBhbmQgdGhlIG5l
+eHQgc3RhcnQgd291bGQgc2V0IGl0IGFnYWluIHVuZGVyIHRoYXQgc3RyZWFtLg0KV2l0aCB0
+aGUgY29kZWMgcHJvdmlkaW5nIHRoZSBjbG9ja3MsIGN5Y2xpbmcgQUNUSVZFIHdpdGggYm90
+aCBzdHJlYW1zDQpydW5uaW5nIGxlZnQgdGhlIGNhcHR1cmUgY2hhbm5lbHMgc3dhcHBlZCBp
+biAzOCBvZiA1MiB0cmlhbHMgKGZyb20gdGhlDQp2MyB0aHJlYWQpLiAgU28gaXQgaXMgY2xl
+YXJlZCB3aGVuIHRoZSBjb252ZXJ0ZXIgc3VwcGx5LCB3aGljaCBib3RoDQpkaXJlY3Rpb25z
+IHVzZSwgZ29lcyBkb3duLCBhZnRlciBib3RoIHN0cmVhbXMgaGF2ZSBzdG9wcGVkLg0KDQpG
+b3IgYSBzaW5nbGUgc3RyZWFtIHRoZSBwb3dlciBkb3duIGRvZXMgY29tZSBvdXQgYXMgdGhl
+IGludmVyc2Ugb2YgdGhlDQpwb3dlciB1cC4gIFRoZSBzYW1lIHRyYWNlIGdvaW5nIGRvd246
+DQoNCiAgIGxpbmUtaW4gY2FwdHVyZTogUjYgZmY1MyAoTElORUlOKSwgUjkgMCwgUjYgZmY1
+ZiAoQURDLCBEQUMpLCBmZjdmIChPU0MpDQogICBwbGF5YmFjazogICAgICAgIFI2IGZmNTMg
+KE9VVFBEKSwgIFI5IDAsIFI2IGZmNWYgKEFEQywgREFDKSwgZmY3ZiAoT1NDKQ0KDQpUaGUg
+dGhyZWUgcGxhY2VzIHRoYXQgc2V0IGl0IGFyZSBjYXB0dXJlICh0aGUgQURDKSwgcGxheWJh
+Y2sgKHRoZQ0Kb3V0cHV0IGRyaXZlciwgYmVmb3JlIE9VVFBEKSwgYW5kIHBsYXliYWNrIHN0
+YXJ0aW5nIHdoaWxlIHRoZSBsaW5lDQpieXBhc3MgYWxyZWFkeSBob2xkcyB0aGUgb3V0cHV0
+cyB1cCAodGhlIERBQywgc2luY2UgdGhlIG91dHB1dA0KZHJpdmVyJ3MgZXZlbnQgZG9lc24n
+dCBydW4gdGhlbikuDQoNClBhdGNoIDIgaXMgYWxyZWFkeSBpbiBNYXJrJ3MgdHJlZSwgc28g
+SSdsbCBzZW5kIHY1IHdpdGggcGF0Y2ggMSBhbG9uZSwNCm9uIHRvcCBvZiBmb3ItNy41LCB3
+aXRoIHRoZSBsaW5lLWluIHRyYWNlIGluIHRoZSBjaGFuZ2Vsb2cgYW5kIG5vIGNvZGUNCmNo
+YW5nZSwgdW5sZXNzIHlvdSdkIGxpa2Ugc29tZXRoaW5nIGNoYW5nZWQgZmlyc3QuDQoNClRo
+YW5rcywNClJhZmFlbA0K
 
---------------Lmw60ywzxM0hK3uDcd1Zk08E--
+--------------dNBHQGjJBeiWU4f0kCQT0tUv--
 
---------------Ib0wjFpjsJORlzXzTBgl0kgz
+--------------dUtK3zaJ1yXlPpoGl7wP8QXn
 Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsTJ+QFAwAAAAAACgkQosoy7GG8Tlyh
-8w//c8tLha5sEQPqkf976iKn+o8UK8KHFitZUB0Ly9jdnJgHa8Ux7YEhmU8G7MDcKweYGSQl7TVP
-hmAxZKDn8HIMbr5cEV6S7FLO8Dd9pHXaRweazYGnBdQdfLIks3NChrz7gDH8MVd+nhjbiRr6g8YZ
-ck7/+OQknQ0qEQFOZgU8KMvFkvGF0zyZWZ1IQtcR7TXMAUereVBhvlypQILwo7a/fomsjkf6+Sc1
-47jnew5Hc/CliBihqep9Ippm+V16DnWRA3EbMq1lJNyoBSiQWGGtzkxVgi4gdggMme3mtlupRd+F
-wyMPBTyBY2q0JYrlo9wdSwXTG1v8FQvUixKq3OoIx4E4e0D8lFntCdbuoNxNloH6fcDYPiOEveFE
-P+HAJwxTr1L1BKeu2XHYSvvKkl8HBKNHIbltQX3JmkjoFanLXLgS4Oac30aW+QUJdpIgR8urGgVk
-guqx7RMglqvLjwzkDarGeISoH83csilPSmpNa4GuuK6QOGNtsOxNIUyxYOz5/j9/0hlyJM7jb5mj
-BLTpJWniDgpkgsAKCYgsqp2X+JR+sPoMWG9Ys5w49QwpnXVYYzLMBN2ELOipqUnnTHdT544xsiCF
-QjnMMjrH7bnPrhsvCBABadOrFO6b7f00XfX+JxS18sZHY29DTFOcvt6N/bKOJs5gwz2urS3JffEh
-oAQ=
-=OfEi
+wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsTJ/AFAwAAAAAACgkQosoy7GG8Tlxk
+DBAApKr0QqXLn5L3zxW61eZxWtTsyEKauY1i+zKZQ9OMYjchcuM1l89bi17uNHNQphrQrMvENAiW
+33+IHrQ1l74Qs7m707n8PrIeU43dd140aTR67IzJIpfivsgnoxs/p+hrNH9Zy89INa2JjbPiUeDe
+IQFZBaw+beozqvwFJbaw6xWV5wklTgl/b18ObsKUHLa6vWk2LHak5QMt9H2NbKTT8kRaUpgB7psh
+tmlxtqWJg5hgZoCFYPfPZN629wZlqt2y/J79QteBJ1fNANSZ7ivNK5KOis8ItxDkcG5bxnsrZP03
+gNQDQf2ijrSZZ79gsqqQir7vu6Sa449wYdi5mlrF12lzgYKPD59SrcF2EzLpxIhyPyCSbmzhfZmO
+oW2s/bbHBsnigL3Hg/SX0NnjKg8zu8I/Vv2ZyqRIqqb+EwLuXSMhGc+CFK+hma2IXKHE5pE6QY5O
+VrNG3i9taShypB8mIrTvpjbumnjjUSjlSY5I87G3M9/AZE9Pv6Oz8hDJXgB3o1XC82PdSJNriJdD
+0d5Zg1XZR3+8f28ekiHQIw6hxEc8pQg89LHF/r9pibcKtZaaOPx3m5b1Szm9X9zABKriFAHQ8YdE
+XlOc9UDxUYFb7yEBxF9/028gQJpV4ByQMe/Xxc+xpE1nbEThtl+jkK+AJ+9f5v9pnL6fhzzAe/CI
+Ads=
+=PBwJ
 -----END PGP SIGNATURE-----
 
---------------Ib0wjFpjsJORlzXzTBgl0kgz--
+--------------dUtK3zaJ1yXlPpoGl7wP8QXn--
