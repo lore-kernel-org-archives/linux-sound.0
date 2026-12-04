@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796406161;
+	b=atr9pzUBZVBKFi5p/4fe9OAtssTN8MjHk/CvDtOfSUIV6LQNS251e9Eb7cruManHhv8t
+	 m4u5YTVQePOhqGs3gp/fY+yO6sZiLktPWIQl068HBU0oNlP+zzqaBtO4JYIh6fNE1IpF/
+	 5+28atcylL4g6rSICdKgRp6Q0dnpDxsyg6DOH8KOJ+BIaWXBvjjkeuV7v4YZd0vartC9q
+	 L7ObtSVTHqLY8n+gK9GBy+zwD647lSQg81r5uysllipZIfCf95RW+In4iOuP637a+QnTp
+	 j6Bm479U1k7AvkIuFajwLxxN6K6ybRJWPQRxvX5KFioCx7j+TUsCZYG+2KBfZwl7j5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406161;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9qZs4sYy0Uxe13FebkKMcIsFGn3QGR2vdJS1kayKTxY=;
+	b=Txz/eCL4y62fydrgYGFGapwaFVcVp7weG8iBenKfBzsmDg1IKYjh0jsw9hbqV5YzOhdg
+	 QeoZsUtQFNOWan5RW9k0IeesYq44EKuIfZTJOLyqwHvhvmh5Xy8pwM4TgR9Fdxl5gqM1h
+	 5vMHfjtzupbhvuH8MhsLiSYfthoT4E4DA0J5/156euc/aAfei3BD5DZCaXMMS46E8FfwO
+	 o/Dgx62+fMAKZ187xS9eWnYRIPukeP9iW7/PF3Sp3EWVwT2ylAfI4ahMHJwE2NguSd934
+	 7doPym7scjKEvPjran3WppaUYgv4j/PQ4sMr7vMDD8OxKPYKePhcgn5d0f2pnwAdGvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFj73e5V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB4606A322;
+	Fri,  4 Dec 2026 17:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFj73e5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F2A1F00A06;
+	Fri,  4 Dec 2026 17:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	s=k20260515; t=1796406161;
+	bh=9qZs4sYy0Uxe13FebkKMcIsFGn3QGR2vdJS1kayKTxY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GFj73e5VRZBn8UEU3OsRdQD9jJQ3b7G8lLCFtZOVLBN8GcQnECLPuzVjBtEMn2bA8
+	 ShPa0IqV7R09FQ6m96Iog+X3+a6LFtzu1r9mzHQC1BnZ8lP01veol7ABZL6mSp/85z
+	 PkulGUq9cDto6ssbGwTXMAipdvvQmzaApxDetbHQaSkBgb7bW5BKAtj0+WxRknRAHt
+	 fTOF7hgjWylhQ+mUP35LWgyLmRA4FkiTYTDrgNUogXzdfKlCHqpRBrdFOMNCiJHqiC
+	 7kc5A2FKeVPcYqMsIemSNIvx8UhT6gHYmgURoZKXfVgecFdS8G755wwMg3E6OSP5Lo
+	 yt9uLrTkPlObw==
+Message-ID: <sashiko-outbox-250333@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 17/19] ASoC: qcom: add SM8650 LPASS CPU driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-topic-sm8650-el2-v3-17-8384ef0ac751@linaro.org>
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-17-8384ef0ac751@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 17:42:40 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -48,148 +59,234 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] ASoC: qcom: codec_dma_enable MMIO/IRQ claims collide with
+  SM8650 MI2S LPAIFs
+- [High] ASoC: qcom: LPM memremap() mappings leak and hit
+  free_pages_exact() on teardown
+- [Medium] ASoC: qcom: u32 underflow in lpass_platform_allocate_lpm()
+- [Medium] ASoC: qcom: unchecked memremap() in LPM prealloc causes NULL
+  dereference
+- [Medium] ASoC: qcom: sm8650 WRDMA channel range exceeds
+  LPASS_MAX_CDC_DMA_CHANNELS
+- [Medium] ASoC: qcom: lpass: missing CDC DMA regcache sync on
+  suspend/resume
+- [Low] ASoC: qcom: commit message omits Quaternary and Quinary MI2S
+  DAIs
+- [Low] ASoC: qcom: unsigned underflow in lpass_platform_allocate_lpm()
+--
 
-On this point, I think it makes sense to provide some general context.
+commit 7cec95248eea9dc0ea78ea2e92f97a7dcf6185dd
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+ASoC: qcom: add SM8650 LPASS CPU driver
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+This commit adds the SM8650 LPASS CPU driver variant with MI2S, DP, and
+codec DMA DAIs, their LPAIF instances, clocks, and LPM DMA buffer
+configurations.
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+> Add the SM8650 lpass-cpu variant with the Primary, Secondary, Tertiary,
+> Senary & Septenary MI2S, DP and codec DMA DAIs, their LPAIF instances,
+> clocks and LPM DMA buffers.
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
+[Severity: Low]
+This isn't a bug, but the commit message omits Quaternary and Quinary
+MI2S even though sm8650_lpass_cpu_dai_driver[] and
+sm8650_lpaif_mi2s_desc[] define all seven MI2S interfaces (Primary
+through Septenary).
 
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
+> diff --git a/sound/soc/qcom/lpass-sm8650.c b/sound/soc/qcom/lpass-sm8650.c
+> new file mode 100644
+> index 0000000000000..53c155e1b6396
+> --- /dev/null
+> +++ b/sound/soc/qcom/lpass-sm8650.c
+> @@ -0,0 +1,653 @@
 
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
+[ ... ]
 
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
+> +static int sm8650_lpass_dev_suspend(struct device *dev)
+> +{
+> +	struct lpass_data *drvdata =3D dev_get_drvdata(dev);
+> +
+> +	clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clks);
+> +	return 0;
+> +}
+> +
+> +static const struct dev_pm_ops sm8650_lpass_pm_ops =3D {
+> +	SYSTEM_SLEEP_PM_OPS(sm8650_lpass_dev_suspend, sm8650_lpass_dev_resume)
+> +};
 
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
+[Severity: Medium]
+Will CDC DMA streams lose their hardware DMA register state across system
+suspend and resume?
 
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
+lpass_platform_pcmops_suspend() and lpass_platform_pcmops_resume() in
+sound/soc/qcom/lpass-platform.c only cache-only and regcache_sync()
+hdmiif_map and lpaif[i].map, omitting rxtx_lpaif_map, va_lpaif_map, and
+the newly exposed wsa_lpaif_map from commit "ASoC: qcom: lpass: add
+support for optional WSA interface".
 
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
+Because the CDC DMA descriptors advertise SNDRV_PCM_INFO_RESUME, resume
+calls trigger(SNDRV_PCM_TRIGGER_RESUME) without prepare().  After LPASS
+power collapse, LPAIF_DMABASE_REG, LPAIF_DMABUFF_REG, and LPAIF_DMAPER_REG
+stay zeroed in hardware, breaking stream resume and pointer calculations.
 
-Thanks,
-Danilo
+[ ... ]
+
+> +	{
+> +		.reg_name =3D "lpass-rxtx-lpaif",
+> +		.irq_name =3D "lpass-irq-rxtxif",
+> +		.lpm_type =3D LPASS_RXTX_CDC_LPM,
+> +		.port_desc =3D (const struct mi2s_port_desc[]) {
+> +			{ .intf =3D 0, .id =3D MI2S_QUATERNARY, },
+> +		},
+> +		.port_desc_count =3D 1,
+> +	},
+> +	{
+> +		.reg_name =3D "lpass-va-lpaif",
+> +		.irq_name =3D "lpass-irq-vaif",
+> +		.lpm_type =3D LPASS_VA_CDC_LPM,
+> +		.port_desc =3D (const struct mi2s_port_desc[]) {
+> +			{ .intf =3D 0, .id =3D MI2S_QUINARY, },
+> +		},
+> +		.port_desc_count =3D 1,
+> +	},
+
+[Severity: High]
+Does enabling any Codec DMA DAI alongside MI2S_QUATERNARY or MI2S_QUINARY
+fail probe with -EBUSY?
+
+of_lpass_cpu_parse_dai_data() sets drvdata->codec_dma_enable for any
+Codec DMA node (RXTX, VA, or WSA).  asoc_qcom_lpass_cpu_platform_probe()
+then exclusively maps both lpass-rxtx-lpaif and lpass-va-lpaif via
+devm_platform_ioremap_resource_byname().
+
+lpass_cpu_init_lpaif() then tries to map the same region again for
+MI2S_QUATERNARY or MI2S_QUINARY and fails probe with -EBUSY, even on
+non-conflicting boards such as WSA Codec DMA with MI2S_QUATERNARY.
+
+asoc_qcom_lpass_platform_register() hits the same -EBUSY conflict by
+requesting lpass-irq-rxtxif and lpass-irq-vaif without IRQF_SHARED
+whenever codec_dma_enable is set.  lpass_platform_allocate_lpm() also
+unconditionally reserves 16 KiB for rxtx_lpm_offset when RXTX is unused.
+
+> +	{
+> +		.reg_name =3D "lpass-wsa-lpaif",
+> +		.irq_name =3D "lpass-irq-wsaif",
+> +		.lpm_type =3D LPASS_RXTX_CDC_LPM,
+> +		.port_desc =3D (const struct mi2s_port_desc[]) {
+> +			{ .intf =3D 0, .id =3D MI2S_SENARY, },
+> +		},
+> +		.port_desc_count =3D 1,
+> +	},
+
+[Severity: Medium]
+Can rxtx_cdc_dma_lpm_remain underflow in lpass_platform_allocate_lpm()
+when the DT LPM region is smaller than the Codec DMA reservation?
+
+In sound/soc/qcom/lpass-platform.c (added in commit "ASoC: qcom: lpass:
+allocate LPM buffer memory to DAIs"), lpass_platform_allocate_lpm()
+subtracts LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2 from the unsigned u32
+rxtx_cdc_dma_lpm_remain (twice when wsa_enable is set) without checking
+that enough space remains:
+
+sound/soc/qcom/lpass-platform.c:lpass_platform_allocate_lpm() {
+	...
+	if (drvdata->codec_dma_enable) {
+		drvdata->rxtx_lpm_offset =3D rxtx_cdc_dma_lpm_offset;
+		rxtx_cdc_dma_lpm_offset +=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
+		rxtx_cdc_dma_lpm_remain -=3D LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
+	...
+}
+
+If the region is undersized, rxtx_cdc_dma_lpm_remain wraps to a large
+positive value, defeating the subsequent LPASS_RXTX_CDC_LPM capacity
+check for SM8650 MI2S ports and causing memremap() and
+io_remap_pfn_range() to map physical addresses beyond the LPM window.
+
+[Severity: Low]
+Can va_cdc_dma_lpm_remain similarly underflow in
+lpass_platform_allocate_lpm() when drvdata->va_enable is set?
+
+The subtraction of LPASS_VA_CDC_DMA_LPM_BUFF_SIZE from the unsigned u32
+va_cdc_dma_lpm_remain is also unchecked, so an undersized VA LPM DT
+region wraps around and bypasses the LPASS_VA_CDC_LPM bounds check for
+MI2S_QUINARY, assigning out-of-bounds physical addresses to memremap().
+
+> +	{
+> +		.reg_name =3D "lpass-aud-lpaif",
+> +		.irq_name =3D "lpass-irq-audif",
+> +		.lpm_type =3D LPASS_RXTX_CDC_LPM,
+> +		.port_desc =3D (const struct mi2s_port_desc[]) {
+> +			{ .intf =3D 0, .id =3D MI2S_SEPTENARY, },
+> +			{ .intf =3D 1, .id =3D MI2S_TERTIARY, },
+> +		},
+> +		.port_desc_count =3D 2,
+> +	},
+
+[Severity: Medium]
+Can an unchecked memremap() failure for SM8650 LPM MI2S buffers cause a
+NULL pointer dereference in lpass_platform_copy()?
+
+lpass_platform_prealloc_lpm_mi2s_buffer() (and
+lpass_platform_prealloc_cdc_dma_buffer()) in
+sound/soc/qcom/lpass-platform.c store memremap(buf->addr, buf->bytes,
+MEMREMAP_WC) in buf->area without checking for NULL and return 0.
+
+Because lpass_component_driver supplies .copy =3D lpass_platform_copy,
+ALSA's pcm_sanity_check() skips its !runtime->dma_area check, so a
+subsequent PCM read or write passes NULL plus offset to
+copy_from_iter_toio() or copy_to_iter_fromio().
+
+[Severity: High]
+Do the LPM memremap() mappings leak and trigger free_pages_exact() on an
+I/O mapping during PCM teardown?
+
+lpass_platform_prealloc_lpm_mi2s_buffer() and
+lpass_platform_prealloc_cdc_dma_buffer() set buf->dev.type to
+SNDRV_DMA_TYPE_CONTINUOUS and assign an unmanaged memremap() pointer to
+buf->area, while lpass_component_driver provides no .pcm_free callback.
+
+On teardown or unbind, snd_pcm_free() -> do_free_pages() hits
+WARN_ON(card->total_pcm_alloc_bytes < bytes) and passes the memremap()
+address to free_pages_exact() instead of memunmap(), leaking the mapping
+and risking page-allocator corruption.
+
+[ ... ]
+
+> +	.rxtx_wrdma_channel_start	=3D 5,
+> +	.rxtx_wrdma_channels		=3D 4,
+> +	.va_wrdma_reg_base		=3D 0x1a000,
+> +	.va_wrdma_reg_stride		=3D 0x1000,
+> +	.va_wrdma_channel_start		=3D 5,
+> +	.va_wrdma_channels		=3D 3,
+> +	.va_irq_reg_base		=3D 0x9000,
+> +	.va_irq_reg_stride		=3D 0x1000,
+> +	.va_irq_ports			=3D 5,
+> +	.wsa_irq_reg_base		=3D 0x9000,
+> +	.wsa_irq_reg_stride		=3D 0x1000,
+> +	.wsa_irq_ports			=3D 5,
+> +	.wsa_wrdma_reg_base		=3D 0x1a000,
+> +	.wsa_wrdma_reg_stride		=3D 0x1000,
+> +	.wsa_wrdma_channel_start	=3D 5,
+> +	.wsa_wrdma_channels		=3D 4,
+
+[Severity: Medium]
+Can these WRDMA channel counts overflow drvdata->rxtx_substream[] and
+drvdata->wsa_substream[]?
+
+With channel_start =3D 5 and channels =3D 4, sm8650_lpass_alloc_dma_channel=
+()
+can allocate channel 8, exceeding LPASS_MAX_CDC_DMA_CHANNELS (8).  Four
+concurrently opened DAI links on LPASS_CDC_DMA_TX3 then write past
+rxtx_substream[7] into va_substream[0] (or wsa_substream[8] into clks).
+
+In addition, lpass_platform_rxtxif_irq() and lpass_platform_wsaif_irq()
+only iterate up to LPASS_MAX_CDC_DMA_CHANNELS, so interrupts for channel
+8 would never be serviced.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
+50-el2-v3-0-8384ef0ac751@linaro.org?part=3D17
