@@ -1,105 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373365;
-	b=LesPNoSzY2j39W+maJnlNqLpM+iJlo1wjJHG9ffxQGJjKUB1/wHJn1YmRF6mmw2aW94Q
-	 2wjNAyU92uxH8B+Plp780uLyNWk3SnSOKphjFXl2sO6sfCOFDmw+qWcvR14s7McsdxTz+
-	 Ddb+1VSY6cQS8vdHcCI7V8A/L1U2eD8ntr5cu+ukaXyb2GVtQWgppjQDpeBiNPXsTIoSR
-	 0QCVZMB+Vz3w4OzwMr9HJKRKDo8V6dQpbIXUTYH0UWhvliWq57pzXEh+QGdmGlgTfel9W
-	 9hXPHebhM2RH5gVZnVU7f6lyNjxT2I1+uBcyUR42vPtg1AcMG0Y1lMt+niEt7k0BFkA==
+	t=1796373477;
+	b=eRlQIfSkUXHZXf0K6hxW2jOsh9mkPLIZm0gt8jYQM/CJDLyaJFmDy0pK9MOOussNz23T
+	 /ItoOLkso0PpRJUUNs2rrvO6JtuvNwkJ0szvHFhyFPxofnTY6Oo6L78T2SaSPcitk2O82
+	 MbpaHx+D/MmXX+d5KUYa/hs+tqGvO05Q68MPPItE16dUorwpReML8F1hUEu2cWF1+ggAZ
+	 Nk5VA3AbdhX9VoOgl7D3xGbPjxE9N1Toswej0Mm64UAKCoRfGenSqO0O2dceK8WA1lKu1
+	 eHLubp+ItMom8RjiNhHanDMJNZHV2Lw+HiQFk7W69XGqnlkkyk9kk0XhQNLglW3oO3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373477;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=02w35ArVKlnQwyVqYNkdhIROIlG7X6TSCy3FtBNawIg=;
-	b=zkpACSTiZ76SeFfQ3L6rNFlxwgRWZBInugc8T3/koykPOXK7I5cHziBo5YHHq+p44b7g
-	 GzVLjqjOodz6Fp4qhxG1oajLGK+8k+5OKZ/iFENVqPfxKdE12W4HI97z2jDqxmoElHDDU
-	 rAwDd6/FDke+w1FjZq0MnaN/216yWp3Gc1lVlOobseKMr3DvNJmIHojWydCRTFaZDPMat
-	 PXSHz/R7vUobh/FCT9lxvbRjM7FXOs03Vk7evcFQQussro4D0crvyhgqJhI28U5MGlP3C
-	 Cg4sLPRuvUGJu0hJpvjR49e9bSVvtg3SMFkQI9g0jWUdjZys+3zgk7PsciYbhxoqayw==
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=pfIzw5X50Jp46gRarX0ICL2mSksLLcp1b5YIckaJ7oA=;
+	b=u1Z4rhT5fn33mZ9cQBgvyWZ0qH0z4L8gmW4aiBe5GoZQUdPxQDB6nI+yFQ9V4VaUXI7/
+	 UcIV/LU8KpVEJSsmRrDaLQ9LtjQO3ob92d4F8f97+4Qazo82fvu6WMqvwCV8B2Hf1uBSJ
+	 hmWzl/zEpNYtG0nQ4Qn5qpISSL3lUwOW+ZNefWZIyjZl7IqjqPOcQbXee+ce9caybjz3P
+	 agfTsf5K47eWZuQKIyNcVvkNdBrQtkqzPnNW0VXEayO4sLqst6lWc5pqTSw7XUrghjY8x
+	 xiur0CLViLZHIV9j8hVjsJeYYG3XG0igG5w10BvLg/GO5xtjZVHUHhr5NOg9kRhUWSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="us/WN+Yp";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2uHzD9j4;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=x6XoaO2e;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dR+3QXEd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZP7DElAL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VIk72ceq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZP7DElAL;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VIk72ceq;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9677C606A33F
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 08:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9677C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575BF606A691;
+	Fri,  4 Dec 2026 08:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575BF606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=us/WN+Yp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2uHzD9j4;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=x6XoaO2e;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dR+3QXEd
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZP7DElAL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VIk72ceq;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZP7DElAL;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VIk72ceq
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 73CC01F812;
-	Fri,  4 Dec 2026 08:36:01 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 66C401F812;
+	Fri,  4 Dec 2026 08:37:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796373362; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796373473; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=02w35ArVKlnQwyVqYNkdhIROIlG7X6TSCy3FtBNawIg=;
-	b=us/WN+YphDFlgRI8DWvRym7T2miSb6ePpmh8uCvkZGADVJI5o6eyBzvEle9bi5fqKJkeLz
-	5iWpOlVgO/ci+4yCkTAfW5UNJ11kysAzSx4ZxfJhv4/3j+ZsW93q2VMOAyGdWPU8F9iykW
-	8itKD9m7FRcuceYXELFTf3u5mfRBQns=
+	bh=pfIzw5X50Jp46gRarX0ICL2mSksLLcp1b5YIckaJ7oA=;
+	b=ZP7DElALWo6A4ufgWuclnqfMJG0lwZGuL2vCEgOP0FUnrJJzHdpQ42F6Rr36yTwnM50hbM
+	v6TsGa0oElHrx9D1NBHN55ajI/Bv6Cej1TmwQOGFzxEqb3XrVErddFzijecpTuDaqgDNHT
+	0ugtKMlixTh2ZfeZrhPgFS5vpDXR/GU=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796373362;
+	s=susede2_ed25519; t=1796373473;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=02w35ArVKlnQwyVqYNkdhIROIlG7X6TSCy3FtBNawIg=;
-	b=2uHzD9j4e5cAKO4ztWiPLrsMV9NhSjU52q8UyHm+9vWn/HkoJk+qBL1x8MbPQ7avQmb/4C
-	26C6cRqz8HCwxLCw==
+	bh=pfIzw5X50Jp46gRarX0ICL2mSksLLcp1b5YIckaJ7oA=;
+	b=VIk72ceqjQS0yfAT6aJMDK2n5G36tBwG69M4moZSzKUm2Z1vKPgxAT0WZ+3MPiUeZDn6/z
+	suDf/5JjEbmfLNDg==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=x6XoaO2e;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=dR+3QXEd
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796373361; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796373473; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=02w35ArVKlnQwyVqYNkdhIROIlG7X6TSCy3FtBNawIg=;
-	b=x6XoaO2empKgv+MfHhfbv55D+0GofpTA5vHxdmCvFff7cvCjkerzJ6OsXXCiUjnVuiAks4
-	rletcspbsRFFBMAO+fzkBCbaw84bffhbQJdmtCTRkQMrDy01TrMlJ9tk0HQ0yydSQ4EKW/
-	BojLQtmV1bixDpcZufy30m7X4pyQUzI=
+	bh=pfIzw5X50Jp46gRarX0ICL2mSksLLcp1b5YIckaJ7oA=;
+	b=ZP7DElALWo6A4ufgWuclnqfMJG0lwZGuL2vCEgOP0FUnrJJzHdpQ42F6Rr36yTwnM50hbM
+	v6TsGa0oElHrx9D1NBHN55ajI/Bv6Cej1TmwQOGFzxEqb3XrVErddFzijecpTuDaqgDNHT
+	0ugtKMlixTh2ZfeZrhPgFS5vpDXR/GU=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796373361;
+	s=susede2_ed25519; t=1796373473;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=02w35ArVKlnQwyVqYNkdhIROIlG7X6TSCy3FtBNawIg=;
-	b=dR+3QXEdNo+NSB41/Fe38SOq/EzPGL+XQfgVKUv+j6E8D8sIG4B6CE4/EFlrOsHSxEJ9Ms
-	/3yCrooagjMZ6oBA==
+	bh=pfIzw5X50Jp46gRarX0ICL2mSksLLcp1b5YIckaJ7oA=;
+	b=VIk72ceqjQS0yfAT6aJMDK2n5G36tBwG69M4moZSzKUm2Z1vKPgxAT0WZ+3MPiUeZDn6/z
+	suDf/5JjEbmfLNDg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3CC291342D;
-	Fri,  4 Dec 2026 08:36:01 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2A30F1342D;
+	Fri,  4 Dec 2026 08:37:53 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Sz0/BXF7EmsJXQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 08:36:01 +0000
-Date: Fri, 04 Dec 2026 09:36:00 +0100
-Message-ID: <87mrqltpcf.wl-tiwai@suse.de>
+	id wZqVAOF7EmsMXwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 08:37:53 +0000
+Date: Fri, 04 Dec 2026 09:37:52 +0100
+Message-ID: <87ld65tp9b.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: John Brady <john@ksj.org.uk>
-Cc: linux-sound@vger.kernel.org
-Subject: Re: [REGRESSION] ALSA: hda: crackle and "stream 7 dma error: 0x28" on Sunrise Point-LP (ThinkPa d X1 Yoga 3rd), 7.2 onwards
-In-Reply-To: <CAJ_x3QQwqeXiAd+px3e8RvKOuPH--FO+v-ZE7tuQP-3eGxQ=Bg@mail.gmail.com>
-References: <CAJ_x3QQwqeXiAd+px3e8RvKOuPH--FO+v-ZE7tuQP-3eGxQ=Bg@mail.gmail.com>
+To: Ezra Khuzadi <ezrakhuzadi@gmail.com>
+Cc: linux-sound@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: hda/realtek: Add quirk for HP Spectre x360 15-eb0xxx
+In-Reply-To: <CAAi7oK5ufiZdnojEoSXNL4JyMgz0LsbCbqxXFirrywzEqSoHoA@mail.gmail.com>
+References: <CAAi7oK5ufiZdnojEoSXNL4JyMgz0LsbCbqxXFirrywzEqSoHoA@mail.gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -111,97 +110,83 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 73CC01F812
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-13.51 / 50.00];
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[uci.edu:email,imap1.dmz-prg2.suse.org:helo];
 	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim]
-X-Spam-Score: -13.51
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_TLS_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
 
-On Wed, 02 Dec 2026 23:28:41 +0100,
-John Brady wrote:
+On Thu, 03 Dec 2026 07:03:06 +0100,
+Ezra Khuzadi wrote:
 > 
-> Hi,
+> Add subsystem ID 0x86e5 for HP Spectre x360 15-eb0xxx so that
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1 (GPIO amp-enable, mic-mute LED and
+> pinconfigs) is applied.
 > 
-> Since the 7.2 series, speaker output on my ThinkPad X1 Yoga 3rd gen
-> crackles. On most affected kernels the log also floods with:
+> Tested on HP Spectre x360 15-eb0043dx (Realtek ALC285, SSID 103c:86e5).
 > 
->   snd_hda_intel 0000:00:1f.3: stream 7 dma error: 0x28
->   snd_hdac_bus_handle_stream_irq: 434 callbacks suppressed
+> Changes in v2:
+> - Resubmit to linux-sound@vger.kernel.org (v1 was incorrectly sent
+>   to linux-kernel@vger.kernel.org)
 
-Those are just information, and you can ignore it.  They only show
-the existing issues that weren't informed beforehand, and don't lead
-to actual behavior change, so it's a red herring.
+Don't forget to put maintainers to Cc, too, not only sending to the
+ML.
 
-> Hardware
->   Machine:  LENOVO 20LES5P900, ThinkPad X1 Yoga 3rd
->   BIOS:     N25ET72W (1.58), 10/07/2025 (also seen on 1.57)
->   CPU:      Intel Core i7-8650U
->   Audio:    Intel Sunrise Point-LP HD Audio [8086:9d71] (rev 21),
->             subsystem [17aa:2259]
->   Codec:    Realtek ALC285, vendor 0x10ec0285, subsystem 0x17aa2265
->   Driver:   snd_hda_intel ("ALC285: picked fixup (pin match)")
-> 
-> Kernels tested
->   Bad:
->     7.3.6-arch1-2 (Arch "linux"), not tainted: crackle + dma errors
->     7.3.6 and 7.2.x (Omarchy distro builds): dma errors; crackle
->     7.2.3 (Arch "linux"): crackle, but no dma errors logged
->   Good (no crackle):
->     7.1.6 (CachyOS live USB, a distro build)
->     6.18.49 (Arch "linux-lts")
-> 
-> I have not tested 7.2.0 or any vanilla build, and I have not bisected.
-> 
-> Reproducing
->   Play any audio through the internal speakers. On 7.3.6, playing a few
->   seconds of digital silence with pw-play is enough to log the errors.
->   It also happens with aplay direct to ALSA, so it does not appear to be
->   specific to PipeWire.
-> 
-> Tried on 7.2, no improvement
->   - snd_hda_intel power_save=0
->   - disabling runtime PM
->   - snd_hda_intel position_fix=1
->   - snd_hda_intel snoop=0
->   - different sample formats and mixer levels
+> - Rebase onto current mainline (7.4.0-rc5, HEAD d06ce6f1eb5ee):
+>   the quirk table has moved from sound/pci/hda/patch_realtek.c to
+>   sound/hda/codecs/realtek/alc269.c
+> - Fix tabs/whitespace (single leading tab, as in the surrounding
+>   entries) and verify the patch applies cleanly before sending
 
-Is snd-hda-intel driver used on your system, not SOF?  Then I guess
-that the problem is likely not directly related with HD-audio driver
-code but something else.
-
-> I can provide alsa-info output and a full dmesg, test patches, or try a
-> bisect if that would help.
-
-The only option would be the git-bisection, I'm afraid.
+This submission looks still broken.  Please test to submit to yourself
+and verify that all works fine beforehand, then submit v3.
 
 
 thanks,
 
 Takashi
+
+
+> Signed-off-by: Ezra Khuzadi <ekhuzadi@uci.edu>
+> ---
+>  sound/hda/codecs/realtek/alc269.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/sound/hda/codecs/realtek/alc269.c
+> b/sound/hda/codecs/realtek/alc269.c
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -7808,6 +7808,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
+>  	SND_PCI_QUIRK(0x103c, 0x86c7, "HP Envy AiO 32", ALC274_FIXUP_HP_ENVY_GPIO),
+>  	SND_PCI_QUIRK(0x103c, 0x86c8, "HP Laptop 14s-dr1xxx",
+> ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+>  	SND_PCI_QUIRK(0x103c, 0x86e2, "HP Pavilion 15-cs3xxx",
+> ALC269_FIXUP_HP_MUTE_LED_MIC3),
+> +	SND_PCI_QUIRK(0x103c, 0x86e5, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+>  	SND_PCI_QUIRK(0x103c, 0x86e7, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+>  	SND_PCI_QUIRK(0x103c, 0x863e, "HP Spectre x360 15-df1xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_DF1),
+>  	SND_PCI_QUIRK(0x103c, 0x86e8, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
