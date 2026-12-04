@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648120;
-	b=OMWs2fp2MCS3ZWMocH5xpDBdD6udZLga0lN6jX9cA7c2lXYMvqDrhYGRl2uK9ORvRFhg
-	 vyo/0rzWUPNhHShleqivUUxPWPjlE6IB7fwyFGOuY8KqHpd5G1oXAXkze8/D8jFiIy6jh
-	 0pbsOkMXAonWwAwzbnwO1HiT2RnSI72hM/AN/cyOziH7ohRHmrIYAtMIVoDiCU65MoeNC
-	 XFwLXd6tJ916rNHbZ0gKNBgvPc+s7eHZQ8h2DQY9Uc1a2mNAsaBEY8ap7uiwjlPn57Oc8
-	 eWOsVsdXHKFa2OiiPTRUY/EJLUL+1nVQYOATpeaBuy7STJKvC3THexgJIpUyXCmEEUQ==
+	t=1796648127;
+	b=Zfdj4cRZ0IlbMtsVMFkn97qUDw/0r2poaQR2sS8OLPYoYfNXhIbg6OrNCrPRE65Ja58x
+	 REpguecOJ/93lIlyBIRVLUJI1cJHLskR0u8PcajQIwewsfn9YJ1F2sAbxwMPexFMqulb3
+	 14b9KUeUICHCWm/v5yRzdvxp4jkbZHc1yInmURJhvNWXjGT1XLB6oZ4x8SKjV6+zNIG8y
+	 kZnTYHkSmDldWH0ftzHmHX2jXRqpN9Uxz/AHESGwGHxmPBivVICEtmeTmCQUxjdA07XP0
+	 ikXyNOHnpQ+MrsUnomrP6rPxUhcJ0f0oQwwQZCVPKlsb+U+reGJqlQVfSteAUMeC9Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648127;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
-	b=GwBN4+kMp/IOVgH9E4/KiHDKvZxuoHBP2/KkzPboPY4ZaO4CczVMoNotOsEGghRoNhM9
-	 Rxj7Z3xqvtcVP7yDzfhdHzmaDbYo8h9pQjgiksGQeuViFbd0ZmXhRA69GR1OA5ezY4Zk7
-	 ZU7EpFjx/5awrlLBB4sv3a2SPwQfxm07cB6cMIWVvr1tN6Ijv5mmMQD0HcfL1lw+p06Rv
-	 l6QkomxnUz2Zy5lmVlLxY8eKumlgUNBktCvYdgM5yVhdqcU/L58bs11zgGKrGwvjjOw/J
-	 jCRcm8+DkxfXmJZ+qrEHeUsmheRDj1NLY2MyJQqEj7eYixEOO4+6DpTGe6/4mdYednQ==
+	bh=kXFx5AuVFXR/47Yst9RnQJ/w0rCrmqSUyQugPcl5x0M=;
+	b=pRt0i4qNISlbIHl0fr32rc3mqmU8VSe9rNATLpUPqWEBb3QCTuzi4fkN8gRc6xB/J6aQ
+	 4kPCBypWa0NL+Zg8FPReW87ZBFZetaveOjWQQaXraDUZbaFcxVa2PSWO87UscueH9pUTH
+	 g5NCrsVemOaeJuan6iH44KHViLktw3eSe9B1+rIoNb5dWXAP1bqaEzi/5ErgeYpUQryz/
+	 yGj+Cxq6zn2iFeu8fmoxYYVdYwKbKDhq0SjQDqV19rQ5FVKupy+Q5SBLrmGIXySHgGieT
+	 gRQZht7X8yG6dFWU8EbA3rYp/xfwR4ixCUQx9VOSBo+tR2KwCCv9CRUc2u6FBtVWy9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiPdWW0e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6B3606A31D;
-	Mon,  7 Dec 2026 12:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E26606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMsWxonx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854C01F00A18;
-	Mon,  7 Dec 2026 12:55:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiPdWW0e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AD41F00936;
+	Mon,  7 Dec 2026 12:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648120;
-	bh=L+K4GKqBWBJKLGn3UG4HVl0zHf7m+Uxb0kr4mGVoeD8=;
+	s=k20260515; t=1796648127;
+	bh=kXFx5AuVFXR/47Yst9RnQJ/w0rCrmqSUyQugPcl5x0M=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CMsWxonxXzzfGAGC5kWzg3WaJne/9B3qgFSTx1bOWEDhQPSvUaTz0aUuRVPWJnwYa
-	 9c0Wb//0sp4GcN+H8271WpqFk1AnVNhc2cqwe0DqLKj5ucbkuIs0VA2C8Irg8eS01B
-	 8HtYX86mIpKLanecx1xXFiGlIP4GJpmcf+6ptZmJZl2rKUIspPeonFHy1LbhauNguA
-	 uER8zyOrxyIGZcm8/kHTR1E/Wt0fVLBujJxV2PaCp17r2yJObNvlWHaGiGYRrTcw53
-	 Vtq2BeGoEiIoUH/SPq5zOS4ODRjl6fbxU0Q0C3z9sn07pc0BPvHrlkD7I8dJS3qSiS
-	 5i3XjSy4dojcw==
+	b=BiPdWW0er/tSk5ZynpgXVbR1i7mz6kBszs1KtHOgqoPmiK+uGZLprcWPRQz6otdsl
+	 FYmo3XrWtRi7tK8outC/ROmAGEr3FHsf74qlaPrcFvcYjCkdVHB5tk7Z/Xi8jxiPfZ
+	 m8lLIAp3F721h6Kd2HXLnFnYvpPGqh6rPVmHVwg/bPL3hhzrA4ajcYH1qsyNegS8wY
+	 A4npjw64q4jXi5l4jAFkQzCj4/jZCDjp/Yj1w0drdwILbj5fR6NpnH7AhmkqRxWZSl
+	 RQ+E780Hpr7pppabbhLZDIQObY0OK0CxRXSvQO/0C+cYV9zdSsxgxRU0eH2A0uIh1Q
+	 bjs2Cs3tDXmJg==
 From: Mark Brown <broonie@kernel.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, linux-sound@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-References: <20261129-s2p-d102-v1-1-3e8ad20db1b9@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the
- component is gone
-Message-Id: <179641214202.1226717.16115343500540073911.b4-ty@b4>
-Date: Fri, 04 Dec 2026 19:22:22 +0000
+To: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ kuninori.morimoto.gx@renesas.com, 
+ Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261130-7242f82796-u03-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u03-0@mail.sdu.edu.cn>
+Subject: Re: [PATCH] ASoC: ak4642: Release the output clock provider on
+ teardown
+Message-Id: <179641010314.164407.4459471257939287587.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:48:23 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
- h=from:subject:message-id; bh=8cRBLFwkrkFXu2xSEsLtYQ5QnnlICtx5M55upACDZHk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1myumNCymbHkHu9Tf6/o860zZawfvbWw+1bm+Db78
- pIYqQlTO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRXQqMDHMelHfZ82+b+fKT
- h/Wcm1PvT/P6zd0/PTaVcV7X/wWxS+8y/BXJ2SIpnbaHc0Ka4rz7Z1pdj+wS27hLJPgb07Ml2+M
- S3/ACAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ReCjYQ7C7cbtUqGT0G4ZgQcOpj7zPc5uoT3QJA+0J4E=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1uzZUpUr2fyx/ZLD236jRW6m3ey71sjnPhU+ZtkWf
+ NtR3GZpRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYyoYaR4cJMT/sV8d97uG+z
+ q3frr9s7dXb0pHC/7auX9m1vOaH0NZ7hD7crQyjPi+MrxMUvbp3Ps/hYt/lcg8kbws09++u5Noj
+ ycgEA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 29 Nov 2026 11:31:23 +0400, Arina Kharlamova wrote:
-> ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
+On Mon, 30 Nov 2026 00:28:23 +0800, Guangshuo Li wrote:
+> ASoC: ak4642: Release the output clock provider on teardown
 
 Applied to
 
@@ -87,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: imx-pcm-rpmsg: Destroy the workqueue after the component is gone
-      https://git.kernel.org/broonie/sound/c/369e4f2af640
+[1/1] ASoC: ak4642: Release the output clock provider on teardown
+      https://git.kernel.org/broonie/sound/c/aea588b18cd5
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
