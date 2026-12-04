@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370642;
-	b=Mg0XqutcsZRPGAV6397bGGGNbB7KTWWA1D/5TXSuxCNQ4scaVV9nwnxfL+ucig3MFe1+
-	 DJWM1lfdeKSi4ejhH2RxIIrtyb+Q4++eGH7hkeMOSNYcbICwZR4TxXm44miY0/EHQHI7a
-	 aI+BxUZUIs8G3MmaUSpNv7EG0gcNi2xHT/Hismgp/uYKRhRkCEpEZB3MFaavnoky2BljQ
-	 C6BS46zX0ajiq7X9i/1vEM9Z6NS3oqwOv9I/pRhrUhJpOm9end+uNhMkHgo9ke+rwVbDZ
-	 BZMofFEYnSzMthJuevQKMOVNsONx467OGzjcIqocpMzbnsRz4xrsEFHEwKezwmsJCtQ==
+	t=1796372015;
+	b=EXhhkdqOdPL0gliAPnml4eo7zuK8LK+ARHNKeua6xHF2qvHKZDiGu6jTvAs1AJ+O2hi+
+	 uHasebHiubceOPm9O3ajmBrSeaRPzyIDYV3wEalIi7byMLrvARu/1HCQ5OgkkP6HYs67d
+	 HxqLblz0opZ9hrJuNC4zLXfISgTIdG89aZMu5SYN2Wu+YpwtbVr66xQkdr3EU9tJM+VMc
+	 Qc2/YbR5Etk4h2/2jxk6X5aq40QdljR5w/PMpnI4yzK6W/alsboQ+TH0KclGkp/lO6IHC
+	 Uh8+XcOYYzs/nhWbOZtPA2AdxxKYqSSnPYDfXzDapPl4ptRdjKHjGEcUmTlXwsB9ugw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-	b=PinAPUDhES15a1iKqCadT93SlXYH3MYZ4eeZ8pYg0VrU2wpCYkoUN83x8SIsgmRfPXlD
-	 Y+DRAVfxYUZkuYJ6JfA8whlLjUkKRo+ZRhLzl4saxWEl9WWNMMsgCz8evGl9cYf2kKuj3
-	 /LsZSRKvtsokuqiB4uXX+OjTtOlC6JgMhwVWX7ED8h2ppKMAJLv+ptv6Jp+RPYACy2J/q
-	 vl6KpNpj1/HPdVkcOrJGvB71eEQQr/6LSPmBYPNSQ0g3hJZZL+Fs85Le/LxSIS5x/N0q+
-	 MYNJOQmlusvC//p3+gIaNY2NyJbOJBtbr7NRYlUjlB2X2rKIVsJRthPHyJhsJWse/yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372015;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oqNSsSKZeQoLlKKwilPltblKNbdPdpfMkecA1yIk6Vs=;
+	b=ekQ10DnJACurTQKZ6ZSx04CAqQrS6Y+eFb+0fgILrSO63/lcETdXjwlM2HqJRgbHMyP8
+	 gJ0M81gkJY/q+ltGtcmVLmcMBv04jq4eectMwfpI6qXyVfyx3ioBkRBK23ieK5QHNHzDs
+	 deKXg6SGp/nnuPojTYY3IRUxz3Oq1rOeomMe+gAbWcSBLLVm2Ya4IgPgWE5LVSUJ/r9Kv
+	 VlfykDhjbCOu72JsV8N4XUpeeaZH08QQm3bOhsGlyW/dU6lmxZQvr3c01nmBNzgPITvT5
+	 INTCR7NnAvUASXidxslKrZT6icWszMA3J9ZfIrPJE+kzZVxbQeq5MpJksxlhAa0/XTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyR0Qqaj;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isNPPwmL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFD5606A32C
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 07:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFD5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A8A606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 08:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyR0Qqaj
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf7625cso768547eec.0
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 23:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796370641; x=1796975441; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-        b=uyR0QqajeMDMFvIBXMAm6LTgFm2MXH30q6M2FTLDOIuMxPoRAtxVXSHKvtZ6A+RmFk
-         SvylJAQrqScmr/pFsREh//P4YzesswK431m9u3vgWY9h83MWGLS3tx2rjMUIn+xvML0U
-         8WsrjWDUbSIj1+DcZjlhqTxvBnpuWKBOnN4xGFWuqTY0GvY5oTq0kl/SQX37T0jx5ue6
-         /pJazIyzEXHVI4VIAJK0DTgHcDpeRAm0JFAaDGgSejG0RiZb6VSSXglaBZNGg0Lsed5z
-         IwMuop1uXrKjBLvj/32pAW29OAuZg5zx2TwBOMMYQtvNl6HwRZP/OotQi6YSE58GczJe
-         yN3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370641; x=1796975441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-        b=JQBVq4Fy1Yk//dItbNRXrH410/CqZsBvwdL6MLouNSh3G8G/x56BBkIHQwEzwEFaO9
-         3JcNXaROjvroLAe4uw8gSCH4zN5OpoekGnqAB9OB+QI71Gs886k8nRPEPxFzEZjzUTex
-         bV+mKBNa2NRoa6i5SQhtRjXmMAqIP9tqaQ6y3BWmeEaEfDgLJtfQF0fMhimSGWGleZ+C
-         HI79D0pz2nP0h5bPQWFb69z+VC7nlkATxQW5u0uMGyjkM1aA7CdjNP9zeYPb3QZHUxXz
-         74BY+j0OtBCV8TOrBqNTHD+RMy2x3QxkcHVkc5SeUex8DzG6C/XJGMJh5oxE/NFk8/Fe
-         3rrQ==
-X-Gm-Message-State: APuU4Z/Ui/rAZAtl2erLrR+ElzaJoCYcAKSjYNU2cv9opSncu6ZzAStO
-	sFnqPMROnkR/738rrXArlHkn4WY38aSGr5E2EO6Aag07SR8IytJmPDWm
-X-Gm-Gg: AZFdTZeAOvx5QQO0zgqcahl6L5yWet6AkIbBrajIKp5RPWvvZvpDjcckJ26jsihaKAg
-	f6eitSVaS6t8yI4WaqCY+IfQTA9g6ccr+owPjnnolRsjP4ttd6eiGJUivOhEkTCNwpNxHmr5bUR
-	sWg+No+k1CuPvH8cDXbqBJnzlhdDR7X0p5cvWSDZBHxoNEgS2EEGjqWkmZacum/3MTigbJzEfCU
-	pqap70Y8+1RMjmnhfqsOkrrP3vzTRjaqQomJ2X/S3JOBRtlMsWTvTkAKaqwbhlXkvw2OiGZxULJ
-	x/oq5hchPw74go2VweP3tFbE84Upol6cWBnFeOyML+6bsNn5Upp6QWmKX4YpCRJCz1GF/6WF8Na
-	iu7lhevwkaIO7X6qAwV5aoxXC+DfNrhAW95p+0JVWqlmxMJcYnLnUfk2ErrNXcyn2SB81r38HM/
-	XOZJptdfeqXFMK+YD/Ti7lNWy3KA3wGCbEnHkYmCABBuXsypVgZcInsiXq69oKlb9Wj5lbBW0LS
-	W2tHPo4buMZQBLJLmy3GJK3KI9ahPATgqz2VK8W9Tj1A3tsqC/Td+WzR03ltrJvOrazxybENi2n
-	+ZC6qTgBthV3NKYDldZDO3RDDITEJxh01lvoKWwstvlkcKUwghmi
-X-Received: by 2002:a05:693c:41d6:20b0:387:2d4d:596e with SMTP id 5a478bee46e88-387521e1bbamr1377925eec.38.1796370640834;
-        Thu, 03 Dec 2026 23:50:40 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm7402992eec.7.2026.12.03.23.50.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:50:40 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] ALSA: hda: Reset jack_detect on failure
-Date: Fri,  4 Dec 2026 07:49:22 +0000
-Message-ID: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isNPPwmL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C571F000C2;
+	Fri,  4 Dec 2026 08:13:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796372014;
+	bh=oqNSsSKZeQoLlKKwilPltblKNbdPdpfMkecA1yIk6Vs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=isNPPwmLvbMjnXwU7WzrY2G1pLrIrh8vWLc9gVE10QfVd96zkLGDtH6ITL7991kxd
+	 xllpI+gVCOeCTAkeBw+iu1sDClwDTPCDRPPEee+oqCIcpXpQg8Y16Bqzns7isZAC3Q
+	 qObD4imZ/DC3QReJBiWjR09zwNJQyC5Z2o1hcZWzzeNqcIQFTYqpPBg3X7ni0n/y4m
+	 87UiNF/At0CCMWWyw/PjJiGjWWn6FEZ6NHykJul4iCi6lI34bSjs7RW2T/QSsI2Ztx
+	 EwAp8UWmcNVNz1C0oJcMfh0aqdRHXYJTmasVv9IHEV7vf6Hmt4JnofbUkndxA2ULQC
+	 h+Z0UkaA3dE+w==
+Message-ID: <sashiko-outbox-249376@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: hda: Reset jack_detect on failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
+References: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:13:34 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -93,36 +58,80 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Reset jack_detect to 0 when enabling jack
-detection fails.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: hda: unlocked hda_jack_tbl bitfield race on jack_detect
+  reset
+- [Low] ALSA: hda: missing Fixes trailer for jack_detect error reset
+--
 
-This allows a later call to try enabling
-jack detection again.
+commit 0d601e39d22a878d7df0b6f309b26383e1690de7
+Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- sound/hda/common/jack.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> ALSA: hda: Reset jack_detect on failure
+>
+> Reset jack_detect to 0 when enabling jack
+> detection fails.
+>
+> This allows a later call to try enabling
+> jack detection again.
+>
+> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
-index 6b8aa1a6c008..9fda0bdd97e9 100644
---- a/sound/hda/common/jack.c
-+++ b/sound/hda/common/jack.c
-@@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_codec *codec, hda_nid_t nid,
- 	err = snd_hda_codec_write_cache(codec, nid, 0,
- 					 AC_VERB_SET_UNSOLICITED_ENABLE,
- 					 AC_USRSP_EN | jack->tag);
--	if (err < 0)
-+	if (err < 0) {
-+		jack->jack_detect = 0;
- 		return ERR_PTR(err);
-+	}
- 	return callback;
- }
- EXPORT_SYMBOL_GPL(snd_hda_jack_detect_enable_callback_mst);
--- 
-2.55.0
+[Severity: Low]
+This looks like a bug fix for leaving jack_detect set after a failed verb
+write.  Should this include:
 
+  Fixes: 01a61e12b460 ("ALSA: hda - Create jack-detection kcontrols")
+
+> diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
+> index 6b8aa1a6c0084..9fda0bdd97e93 100644
+> --- a/sound/hda/common/jack.c
+> +++ b/sound/hda/common/jack.c
+> @@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_c=
+odec *codec, hda_nid_t nid,
+>  	err =3D snd_hda_codec_write_cache(codec, nid, 0,
+>  					 AC_VERB_SET_UNSOLICITED_ENABLE,
+>  					 AC_USRSP_EN | jack->tag);
+> -	if (err < 0)
+> +	if (err < 0) {
+> +		jack->jack_detect =3D 0;
+>  		return ERR_PTR(err);
+> +	}
+>  	return callback;
+>  }
+>  EXPORT_SYMBOL_GPL(snd_hda_jack_detect_enable_callback_mst);
+
+[Severity: Medium]
+Can resetting jack->jack_detect here introduce a data race with concurrent
+jack->jack_dirty updates?
+
+In struct hda_jack_tbl, jack_detect and jack_dirty share the same unsigned
+int bitfield word with no lock protecting it.  Before this patch,
+jack->jack_detect was set once during probe before codec registration and
+never cleared.
+
+Resetting it on failure allows later runtime resumes on codecs that ignore
+the return value (such as simplehdmi or DP-MST generic HDMI) to re-enter
+snd_hda_jack_detect_enable_callback_mst() while bus->unsol_work is active,
+since hda_codec_unsol_event() only filters events during system sleep.
+
+CPU0 (runtime resume)           CPU1 (bus->unsol_work)
+hda_call_codec_resume()
+  snd_hda_hdmi_simple_init()
+    ...
+                                hda_codec_unsol_event()
+                                  snd_hda_hdmi_simple_unsol_event()
+                                    snd_hda_jack_set_dirty_all()
+    jack->jack_detect =3D 0;            jack->jack_dirty =3D 1;  <-- data r=
+ace
+
+An interleaved read-modify-write can lose a jack->jack_dirty update,
+causing jack_detect_update() to skip reading pin sense and drop a hotplug
+event, or clobber jack->jack_detect.  Separating jack_detect from the
+bitfield word or locking struct hda_jack_tbl flag updates would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204074922.2913=
+-1-sreekuttan2156239@gmail.com?part=3D1
