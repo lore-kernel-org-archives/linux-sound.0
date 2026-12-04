@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385676;
-	b=AFlsNTj9UAwERzK+rsLVKZDio061dBrec7tcyh93tH1fY55mGHSurL0Hb1xofVtakd1W
-	 MRAykIf8hJxlH8cbWp78N6oSuy+WMs7nrmOqNbnFjpdy8ulzpDv2r30d8hmRoaQHn/tBy
-	 AmGDYihxh/869zHd2MOUAlQod/QsZlslQNvVsbD63Dl0PP58Zj7FinlHKl2sLiUkF284F
-	 oIdvQO0Azs0LQcM7b2dBYxNOPo+Am0g67EadYvig5kWfIcHXPWRtW472U3XdQqDNuofce
-	 e4CRJ6NIfQ4c2roOTA4nwpiELRf/IayHLijdqt8InULTInASUOnqRAVgeZFBtyoHpnA==
+	t=1796386355;
+	b=R/yP4S2n9kkxbXYWoRSTaK7Q9GaSnHS0FdKMQQd9vfRuLwrmjXVtmTwtgAngX60vg8uL
+	 FnzVmTj/qgulPc1Go2+WHbeJl0/KhKP6xvSgpBu1NWAMlvAvTUKSDVux30DhCNQc60uCy
+	 or3voGhWh40wNo66waU5bnlUpzO0aFhA5/h06zI0Ye3uSi1R/nLlD2C20fQpL28Ll0JCE
+	 BWfIwknV2WXJp/bR2/aZMkjWJxJBIlzWLJGHqQjmXB3vfArauwDIMG1+je2Ogf18WzLPf
+	 TOCBpZeI2so4P22AYLA8RV8YX9n7Dqli1E0EunKVcB1rGcAnOS6JFb3dtDceIz4f2ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386355;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=i10HBfSC7AYpkn9bs+1X5IFXNZy+pzHzNX+ejYMff1M=;
-	b=FBJtd2IYWuSAoqzRT4fKS/4g++ptygzbpn9zv7UWfjrrnEasy1vgnW+paIQFe6PAM3VN
-	 Up71Wz/4iMkK0dLHUL9BfYpASqbvttfzGTzhc4fCYTkvWHF2ECi92d2qy+D1Z7r6oU6DZ
-	 EdEgBFd5p+oOitYKZ6DaAIGjt5hvKkFufdooI9hT5a/jzY+bxmNkOgqqFTpI/l4g80Kmg
-	 H+J6oL50xmzA0umebMycdeIwYd/VYqL81eFWwnFHGVf1HPSWJtNycMZcpmS4vmCOUozCm
-	 0N/zhvLx3QToMv8fMcJmDFb9VT1nkAb3cAJBW73Fg527mo4MOfOD79lWpJMc0/iYmBA==
+	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
+	b=DLctNt4Wngp49uyAPOmdPy/5UPY2sAIZLBKK6lw4VmsO23mLkpl0zB5HDYbDW2a0X9qU
+	 JgpdTOl9cXYGW3Oc/W81UMkRXJsQzJIj96Rmq7PgaKIkdY6GKDXRzCXIYDRiN6xsbWGAL
+	 PmsNVK0bpiHA8p20OoCpOb6PrNMRn6SRsDw3xW8GG5Bc4sc5hFBBBnuBu1vH19vpXf7Le
+	 MsRdNHCtJ70Y6KzVxaTn2hqLBImfzHA1rkPbaC24PRWyqKGmuA0NamBi0HDCEwWT8LQUd
+	 hPng0ohqER5mBPQ2JMyjA43ugXhXKgXOMMTSiWf8hzysppJYdJIrsqIUP/03LjFEGhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVMa84xb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B58606A32F;
-	Fri,  4 Dec 2026 12:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F0D606A32F;
+	Fri,  4 Dec 2026 12:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVMa84xb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569D1F0092C;
-	Fri,  4 Dec 2026 12:01:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B461F000C2;
+	Fri,  4 Dec 2026 12:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385676;
-	bh=i10HBfSC7AYpkn9bs+1X5IFXNZy+pzHzNX+ejYMff1M=;
+	s=k20260515; t=1796386355;
+	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RVMa84xbH0V9iBSJz9sIDadjphi/X5uYlYgCt00EUmCcp6cdXxBUWWGwY7Zc81oDi
-	 3VmrU0S1cD7qAjG3q1sxXuKCRLYFa3sLKvTHq/zRRoWIhzuRZFB4kFujM3sHyppKX+
-	 Wt6EB7mNaWR6IXNOL4oKkR7v2WbNC2UhGzzOx2GARWw/0u28t6naZFh8xhtLFlz3zO
-	 TRzPT+XTun3UmghsaTkR84FzWlJR9LsjZ+3mjnsQGQiO2RhyH5A2g0S8YbjYUnC3Ly
-	 PfB4RnckqEfV4VEvpsJ7ZJhLndkfsEAM3c9by4XMzTluvqBfbd2BWmIK2PAsU+OrS2
-	 4s/H8PcKGjUxQ==
-Message-ID: <sashiko-outbox-249742@kernel.org>
+	b=YLNtG0+DO+/+JIT+vUY8aqH4iu/im5ymCFiFgE61fJSfmLR+aONYXvRl/zLAmALX8
+	 cOp03mGMYnDfubkH7kQZzc6LXlkCrSa/akWRYJA7rYuxuvDYnPZwpQhIr4vHn46Eke
+	 vaEUme2Rm3HKTqFFH7dWutgwI79gtx0fbtmijnSC8DyKJmem2CjBBJffJDMAiMyhFJ
+	 rhFzEFAqfpPa7hGbuhMSn0v6K1dbbPQfYnMV/LBMFfv/eW7tJ+BSBaObV0AZP8++Le
+	 wk7YORkbx4U/R3BFbPHcPxaZnGz8ysz2+9bpdKwTdbSV6wgU7zKjofmC7P0KhzbNwl
+	 4lmKin99QWyIg==
+Message-ID: <sashiko-outbox-249765@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 02/24] ASoC: soc-pcm: add multi_direction_codecs link
- flag
+Subject: Re: [PATCH v5 04/24] ASoC: qcom: sdw: add per-direction stream
+ runtimes for multi_direction links
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-3-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-3-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:01:15 +0000
+Date: Fri, 04 Dec 2026 12:12:33 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,289 +61,278 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] ASoC: soc-dapm: dapm_codec_stream_event() affects unflipped
-  codec DAIs
-- [Medium] ASoC: soc-pcm: opposite-direction codec DAIs still receive
-  mute_stream()
-- [Medium] ASoC: soc-pcm: soc_pcm_dapm_update_dai_at_stream() always
-  writes stream
-- [Medium] ASoC: soc-pcm: duplicate dapm_power_widgets() pass and
-  unneeded export
-- [Medium] ASoC: soc-pcm: soc_pcm_hw_clean() ignores pmdown_time for
-  flipped codecs
-- [Medium] ASoC: soc-pcm: flipped codec DAIs contaminate symmetry
-  constraints
-- [Medium] ASoC: soc-pcm: substream->stream flip races with
-  dpcm_be_dai_trigger()
+- [High] ASoC: qcom: sdw: leak and skipped master DAI in
+  qcom_snd_sdw_setup_dir()
+- [High] ASoC: soc-dai: NULL ops dereference in
+  snd_soc_dai_get/set_stream()
+- [High] ASoC: qcom: missing qcom_snd_is_sdw_dai() guard in
+  qcom_snd_sdw_shutdown()
+- [Medium] ASoC: qcom: sdw: state check misses SDW_STREAM_RELEASED after
+  hw_free
+- [Low] ASoC: qcom: sdw: un-updated qcom_snd_sdw_get_stream() and
+  startup kernel-doc
+- [Low] ASoC: qcom: sdw: stale sdw_release_stream() doc in
+  qcom_snd_sdw_startup()
 --
 
-commit fcaf0cac3ec4ae2256dfd816dfc3e318cc74138a
+commit 4ced7dc60766c6a8522f7fc64244cb10f6e35c6f
 Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: soc-pcm: add multi_direction_codecs link flag
+ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
 
-This commit adds a multi_direction_codecs flag and an optional
-multi_direction_params_fixup callback to struct snd_soc_dai_link so
-opposite-direction codec DAIs on a link have .hw_params, .hw_free, and DAPM
-stream events run in their own direction.
+This commit splits the Qualcomm SoundWire startup, prepare, hw_free, and
+shutdown helpers into per-direction operations so that multi_direction_code=
+cs
+links allocate and manage separate sdw_stream_runtime instances for playback
+and capture.  It also adds a sdw_find_dir_stream() helper and suffixes
+allocated stream names with "-Playback" or "-Capture".
 
-> diff --git a/Documentation/sound/soc/multi-direction-codecs.rst b/Documen=
-tation/sound/soc/multi-direction-codecs.rst
-> new file mode 100644
-> index 0000000000000..8d3fa62bb1c6a
-> --- /dev/null
-> +++ b/Documentation/sound/soc/multi-direction-codecs.rst
-
-[ ... ]
-
-> +Only ``.hw_params`` and ``.hw_free`` are called on the opposite-direction
-> +codec DAIs. Their ``.startup``, ``.prepare``, ``.trigger``,
-> +``.shutdown`` and mute callbacks are not, so a codec DAI used this way
-> +must not depend on them.
-
-[Severity: Medium]
-Are mute callbacks actually skipped for opposite-direction codec DAIs?
-
-snd_soc_dai_digital_mute() does not check snd_soc_dai_stream_valid(), and
-snd_soc_runtime_action() increments stream[stream].active on every DAI on
-the link.  __soc_pcm_prepare(), soc_pcm_hw_clean(),
-snd_soc_pcm_dai_trigger(), and snd_soc_playback_digital_mute() iterate
-for_each_rtd_dais(), so an opposite-direction codec DAI that defines
-.mute_stream will still be called with the unflipped stream direction.
-
-Also, the machine-driver example below describes a DPCM backend link but
-omits .no_pcm =3D 1, which would instead register a userspace-exposed PCM.
+> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
+> index e19adb7c750b0..35b35f43d6fed 100644
+> --- a/sound/soc/qcom/sdw.c
+> +++ b/sound/soc/qcom/sdw.c
 
 [ ... ]
 
-> diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
-> index 3ef13d2b1f5e9..4bda3e5b930d0 100644
-> --- a/sound/soc/soc-dapm.c
-> +++ b/sound/soc/soc-dapm.c
-> @@ -4670,6 +4670,18 @@ static void dapm_stream_event(struct snd_soc_pcm_r=
-untime *rtd, int stream, int e
->  	dapm_power_widgets(rtd->card, event, NULL);
->  }
-> =20
-> +static void dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
-> +				    int stream, int event)
+> +static struct sdw_stream_runtime *
+> +sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
 > +{
 > +	struct snd_soc_dai *codec_dai;
+> +	struct sdw_stream_runtime *sr;
 > +	int i;
 > +
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai)
-> +		dapm_dai_stream_event(codec_dai, stream, event);
-> +
-> +	dapm_power_widgets(rtd->card, event, NULL);
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
+> +			continue;
+> +		sr =3D snd_soc_dai_get_stream(codec_dai, dir);
+> +		if (!IS_ERR(sr) && sr)
+> +			return sr;
+> +	}
+> +	return NULL;
 > +}
 
-[Severity: Medium]
-Can dapm_codec_stream_event() toggle widgets on bidirectional codec DAIs
-that were never direction-flipped?
+[Severity: High]
+Can calling snd_soc_dai_get_stream() here cause a NULL pointer dereference
+when a codec DAI leaves dai->driver->ops as NULL?
 
-__soc_pcm_hw_params() and soc_pcm_hw_clean() only flip a codec DAI when
-!snd_soc_dai_stream_valid(codec_dai, substream->stream), so a codec DAI
-supporting both directions stays unflipped.  Because
-dapm_codec_stream_event() iterates every codec DAI without that check and
-dapm_dai_stream_event() uses non-refcounted w->active and w->is_ep flags,
-__soc_pcm_prepare() will power up an unconfigured opposite-direction path
-and soc_pcm_hw_clean() will power down an active stream in that direction.
-
-Link instantiation also does not validate that a multi_direction_codecs
-link is unidirectional, so setting the flag on a bidirectional link lets
-one direction clobber the other's DAI and DAPM state.
+Unlike the other helpers in sound/soc/soc-dai.c, snd_soc_dai_get_stream()
+and snd_soc_dai_set_stream() dereference dai->driver->ops->get_stream and
+->set_stream without checking dai->driver->ops for NULL.  Because
+qcom_snd_sdw_shutdown() now calls sdw_find_dir_stream() without checking
+qcom_snd_is_sdw_dai(), closing speaker playback on QCS8550 boards using
+aw88166 (which has .ops =3D=3D NULL on PRIMARY_MI2S_RX in
+qcs8550-ayntec-common.dtsi) dereferences NULL dai->driver->ops and oopses.
 
 [ ... ]
 
-> @@ -4691,6 +4703,26 @@ void snd_soc_dapm_stream_event(struct snd_soc_pcm_=
-runtime *rtd, int stream,
->  	snd_soc_dapm_mutex_unlock(card);
+> @@ -50,43 +96,42 @@ static bool qcom_snd_is_sdw_dai(int id)
+>  	return false;
 >  }
 > =20
-> +/**
-> + * snd_soc_dapm_codec_stream_event - stream event limited to codec-side =
-DAIs
-> + * @rtd: PCM runtime data
-> + * @stream: stream direction
-> + * @event: stream event
-> + *
-> + * Variant of snd_soc_dapm_stream_event() that only targets codec-side D=
-AIs.
-> + * Used by multi_direction_codecs links to power up/down the flipped-
-> + * direction codec widgets without altering the CPU DAI's direction
-> + * tracking.
-> + */
-> +void snd_soc_dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
-> +				     int stream, int event)
-> +{
-> +	snd_soc_dapm_mutex_lock(rtd->card);
-> +	dapm_codec_stream_event(rtd, stream, event);
-> +	snd_soc_dapm_mutex_unlock(rtd->card);
-> +}
-> +EXPORT_SYMBOL_GPL(snd_soc_dapm_codec_stream_event);
-
-[Severity: Medium]
-Why is this a separate exported entry point instead of handling
-multi_direction_codecs inside dapm_stream_event()?
-
-Calling snd_soc_dapm_codec_stream_event() right after
-snd_soc_dapm_stream_event() or snd_soc_dapm_stream_stop() takes
-card->dapm_mutex twice and runs two full-card dapm_power_widgets() passes
-(including duplicate bias-domain syncs, component stream_event callbacks,
-and pop waits) on every prepare and hw_free, while also allowing other
-DAPM work to interleave between powering up the two directions.
-
-EXPORT_SYMBOL_GPL() is also unnecessary here since
-snd_soc_dapm_stream_event() is unexported and soc-dapm.o and soc-pcm.o are
-in the same snd-soc-core module.
-
-[ ... ]
-
-> diff --git a/sound/soc/soc-pcm.c b/sound/soc/soc-pcm.c
-> index dac353fec4bcf..c1b32c5f2f2dc 100644
-> --- a/sound/soc/soc-pcm.c
-> +++ b/sound/soc/soc-pcm.c
-
-[ ... ]
-
-> +/* hw_free counterpart to soc_pcm_dai_hw_params_at_stream(). */
-> +static void soc_pcm_dai_hw_free_at_stream(struct snd_soc_dai *dai,
-> +					  struct snd_pcm_substream *substream,
-> +					  int rollback, int stream)
-> +{
-> +	int saved_stream =3D substream->stream;
-> +
-> +	if (stream =3D=3D saved_stream) {
-> +		snd_soc_dai_hw_free(dai, substream, rollback);
-> +		return;
+> -/**
+> - * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
+io card
+> - * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
+tartup()
+> - *
+> - * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
+d set
+> - * Soundwire stream runtime to each codec DAI.
+> - *
+> - * The shutdown() callback should call sdw_release_stream() on the same
+> - * sdw_stream_runtime.
+> - *
+> - * Return: 0 or errno
+> +/*
+> + * Allocate a stream runtime for one direction and set it on the codec D=
+AIs
+> + * of that direction.
+>   */
+> -int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
+> +static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int d=
+ir)
+>  {
+> -	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
+> -	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
+> +	const char *cpu_name =3D snd_soc_rtd_to_cpu(rtd, 0)->name;
+>  	struct sdw_stream_runtime *sruntime;
+>  	struct snd_soc_dai *codec_dai;
+> +	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
+>  	u32 rx_ch_cnt =3D 0, tx_ch_cnt =3D 0;
+>  	int ret, i, j;
+> +	bool used =3D false;
+> =20
+> -	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
+> +			used =3D true;
+> +			break;
+> +		}
 > +	}
+> +	if (!used)
+>  		return 0;
+> =20
+> -	sruntime =3D sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
+> +	sruntime =3D qcom_snd_sdw_alloc_stream(cpu_name, dir);
+>  	if (!sruntime)
+>  		return -ENOMEM;
+> =20
+>  	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> -		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime,
+> -					     substream->stream);
+> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
+> +			continue;
 > +
-> +	substream->stream =3D stream;
-> +	snd_soc_dai_hw_free(dai, substream, rollback);
-> +	substream->stream =3D saved_stream;
-> +}
+> +		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime, dir);
+>  		if (ret < 0 && ret !=3D -ENOTSUPP) {
+>  			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name=
+);
+> -			goto err_set_stream;
+> +			goto err;
+>  		} else if (ret =3D=3D -ENOTSUPP) {
+> -			/* Ignore unsupported */
+>  			continue;
+>  		}
 
-[Severity: Medium]
-Can flipping be_substream->stream in soc_pcm_dai_hw_free_at_stream() race
-with dpcm_be_dai_trigger()?
+[Severity: High]
+Does filtering by snd_soc_dai_stream_valid() here skip direction-mismatched
+SoundWire master DAIs and leak sruntime and sruntime->name?
 
-When two playback FEs (FE1, FE2) share a multi_direction_codecs BE (BE1)
-and FE2 is also routed to a second BE (BE2), FE1 can be in
-SND_SOC_DPCM_STATE_PREPARE while FE2 transitions BE1 to
-SND_SOC_DPCM_STATE_STOP and then fails hw_params on BE2.  Unlike
-dpcm_be_dai_hw_free(), the unwind loop in dpcm_be_dai_hw_params() does not
-skip BEs with users > 1 and allows SND_SOC_DPCM_STATE_STOP, so it calls
-__soc_pcm_hw_free() under pcm_mutex without holding be_substream's stream
-lock:
+On SM8650 WCD Capture (wcd-capture-dai-link in sm8650-hdk.dts), swr2 has
+qcom,dout-ports =3D <1>, so qcom_swrm_register_dais() registers DAI 0
+(<&swr2 0>) as playback-only.  Previously <&swr2 0> still received and
+returned sruntime, whereas now both qcom_snd_sdw_setup_dir() and
+sdw_find_dir_stream() skip it, breaking master stream assignment and leaving
+sdw_find_dir_stream() to return NULL at shutdown because <&wcd939x 1> has no
+.get_stream.
 
-CPU0 (FE2 hw_params unwind)       CPU1 (FE1 trigger start)
-dpcm_be_dai_hw_params()
-  lock(&card->pcm_mutex)
-  __soc_pcm_hw_free(BE1, ...)
-    soc_pcm_dai_hw_free_at_stream()
-      be_substream->stream =3D CAPTURE
-      dai->ops->hw_free() (sleeps)
-                                  dpcm_be_dai_trigger(FE1, ...)
-                                    /* no pcm_mutex */
-                                    soc_pcm_trigger(be_substream, ...)
-                                      soc_dai_trigger()
-                                        reads be_substream->stream
-                                        <-- sees capture
-
-Observing capture makes soc_dai_trigger() silently skip the playback-only
-CPU and codec DAIs while still marking BE1 as started, and dispatches
-SNDRV_PCM_TRIGGER_START to the capture-only codec DAIs.
-
-> +/* DAPM counterpart, so the DAI's own direction widget gets updated */
-> +static void soc_pcm_dapm_update_dai_at_stream(struct snd_pcm_substream *=
-substream,
-> +					      struct snd_pcm_hw_params *params,
-> +					      struct snd_soc_dai *dai, int stream)
-> +{
-> +	int saved_stream =3D substream->stream;
-> +
-> +	substream->stream =3D stream;
-> +	snd_soc_dapm_update_dai(substream, params, dai);
-> +	substream->stream =3D saved_stream;
-> +}
-
-[Severity: Medium]
-Should soc_pcm_dapm_update_dai_at_stream() check stream =3D=3D saved_stream=
-, or
-pass stream directly to snd_soc_dapm_update_dai()?
-
-Unlike its sibling helpers above, this function unconditionally writes
-substream->stream twice for every codec DAI on every ASoC link, even when
-multi_direction_codecs is not set.  ALSA core paths such as snd_pcm_info()
-and snd_pcm_poll() read substream->stream without card->pcm_mutex, so this
-introduces a data race across all ASoC links.
-
-Since snd_soc_dapm_update_dai() is an unexported helper whose callee
-dapm_update_dai_unlocked() only copies substream->stream into a local dir
-variable, passing stream as a parameter would avoid mutating
-substream->stream altogether.
+Links that match qcom_snd_is_sdw_dai() but only have non-SoundWire codecs
+(such as va-dai-link on TX_CODEC_DMA_TX_3 with <&lpass_vamacro 0> in
+sm8550-mtp.dts) also allocate sruntime and its kasprintf()-allocated name
+here, skip every codec on -ENOTSUPP, and leak both allocations on every
+open/close cycle.
 
 [ ... ]
 
-> @@ -1053,6 +1113,10 @@ static int soc_pcm_hw_clean(struct snd_soc_pcm_run=
-time *rtd,
-> =20
->  	/* run the stream event */
->  	snd_soc_dapm_stream_stop(rtd, substream->stream);
-> +	/* Flip only codec-side widgets; see __soc_pcm_prepare(). */
-> +	if (rtd->dai_link->multi_direction_codecs)
-> +		snd_soc_dapm_codec_stream_event(rtd, substream->stream ^ 1,
-> +						SND_SOC_DAPM_STREAM_STOP);
+> +/**
+> + * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
+io card
+> + * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
+tartup()
+> + *
+> + * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
+d set
+> + * Soundwire stream runtime to each codec DAI.
+> + *
+> + * The shutdown() callback should call sdw_release_stream() on the same
+> + * sdw_stream_runtime.
+> + *
+> + * Return: 0 or errno
+> + */
 
-[Severity: Medium]
-Does this power down the opposite-direction codec widgets prematurely when
-pmdown_time is active?
+[Severity: Low]
+Should this kernel-doc be updated to say that shutdown() must call
+qcom_snd_sdw_shutdown() instead of sdw_release_stream()?
 
-For playback streams without ignore_pmdown_time, snd_soc_dapm_stream_stop()
-defers SND_SOC_DAPM_STREAM_STOP to rtd->delayed_work
-(snd_soc_close_delayed_work()), whereas this call stops the companion codec
-widgets synchronously in hw_free.  Moving the multi_direction_codecs
-handling into dapm_stream_event() would keep both directions aligned with
-pmdown_time.
+Now that qcom_snd_sdw_alloc_stream() allocates sr->name with kasprintf()
+and qcom_snd_sdw_startup() can allocate a second runtime on
+multi_direction_codecs links, calling sdw_release_stream() directly leaks
+sr->name and any opposite-direction stream runtime.
 
 [ ... ]
 
-> @@ -1148,13 +1245,15 @@ static int __soc_pcm_hw_params(struct snd_pcm_sub=
-stream *substream,
->  		if (ch_mask)
->  			soc_pcm_codec_params_fixup(&tmp_params, ch_mask);
-> =20
-> -		ret =3D snd_soc_dai_hw_params(codec_dai, substream,
-> -					    &tmp_params);
-> -		if(ret < 0)
-> +		ret =3D soc_pcm_dai_hw_params_at_stream(codec_dai, substream,
-> +						      &tmp_params,
-> +						      codec_stream);
-> +		if (ret < 0)
->  			goto out;
-> =20
->  		snd_soc_dai_symmetric_set_params(codec_dai, &tmp_params);
-> -		snd_soc_dapm_update_dai(substream, &tmp_params, codec_dai);
-> +		soc_pcm_dapm_update_dai_at_stream(substream, &tmp_params,
-> +						  codec_dai, codec_stream);
+> +	if (rtd->dai_link->multi_direction_codecs) {
+> +		struct sdw_stream_runtime *sr_opp =3D
+> +			sdw_find_dir_stream(rtd, substream->stream ^ 1);
+> +
+> +		/* Skip if no slave registered at hw_params (e.g. VI off) */
+> +		if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
+> +			ret =3D qcom_snd_sdw_prepare_dir(rtd,
+> +						       substream->stream ^ 1);
+> +			if (ret) {
+> +				struct sdw_stream_runtime *sr =3D
+> +					sdw_find_dir_stream(rtd, substream->stream);
+> +				if (sr) {
+> +					sdw_disable_stream(sr);
+> +					sdw_deprepare_stream(sr);
+> +				}
+> +				return ret;
+> +			}
+> +		}
 >  	}
 
 [Severity: Medium]
-Can calling snd_soc_dai_symmetric_set_params() on a direction-flipped codec
-DAI contaminate symmetry constraints for later playback streams?
+Does checking sr_opp->state !=3D SDW_STREAM_ALLOCATED fail on a second
+hw_params/prepare cycle after hw_free when no opposite-direction slave
+registers?
 
-Because __soc_pcm_open() marks every DAI on the link active and
-snd_soc_dai_symmetric_apply() checks snd_soc_dai_active(dai) without
-filtering by direction, storing rewritten opposite-direction params (such as
-8 kHz / S32_LE from multi_direction_params_fixup) into codec_dai causes a
-second stream opening the link to inherit those values as single-value
-constraints when symmetric_{rate,channels,sample_bits} is enabled, failing
-open with -EINVAL.  This also contradicts the note in
-Documentation/sound/soc/multi-direction-codecs.rst claiming symmetric-params
-tracking cannot cross-contaminate.
+During hw_free (or hw_params error rollback), qcom_swrm_hw_free() calls
+sdw_stream_remove_master(), which sets sr_opp->state to SDW_STREAM_RELEASED
+once master_list is empty rather than back to SDW_STREAM_ALLOCATED.  On the
+next hw_params without an opposite-direction slave (for example, V/I sense
+disabled), sdw_stream_add_master() leaves sr_opp->state as
+SDW_STREAM_RELEASED, so qcom_snd_sdw_prepare() calls
+sdw_prepare_stream(sr_opp), which fails with -EINVAL and tears down the
+primary stream.
+
+qcom_snd_sdw_hw_free() uses the same sr->state !=3D SDW_STREAM_ALLOCATED
+guard, so it can also invoke sdw_disable_stream() and sdw_deprepare_stream()
+on an unprepared opposite-direction stream in SDW_STREAM_RELEASED or
+SDW_STREAM_CONFIGURED state.
+
+[ ... ]
+
+> @@ -188,9 +299,16 @@ EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
+
+[Severity: Low]
+Should qcom_snd_sdw_get_stream() also delegate to sdw_find_dir_stream()
+instead of keeping its open-coded loop?
+
+qcom_swrm_get_sdw_stream() ignores its direction argument and returns
+ctrl->sruntime[dai->id], so without snd_soc_dai_stream_valid() filtering,
+qcom_snd_sdw_get_stream() can return the opposite direction's stream on
+multi_direction_codecs links.  The startup kernel-doc also still directs
+callers to sdw_release_stream() rather than qcom_snd_sdw_shutdown().
+
+>  void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
+>  {
+> -	struct sdw_stream_runtime *sruntime =3D qcom_snd_sdw_get_stream(substre=
+am);
+> +	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> +
+> +	qcom_snd_sdw_release_stream(sdw_find_dir_stream(rtd, substream->stream)=
+);
+> =20
+> -	sdw_release_stream(sruntime);
+> +	if (rtd->dai_link->multi_direction_codecs) {
+> +		struct sdw_stream_runtime *sr;
+> +
+> +		sr =3D sdw_find_dir_stream(rtd, substream->stream ^ 1);
+> +		qcom_snd_sdw_release_stream(sr);
+> +	}
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_snd_sdw_shutdown);
+
+[Severity: High]
+Is a qcom_snd_is_sdw_dai(cpu_dai->id) guard missing at the start of
+qcom_snd_sdw_shutdown()?
+
+Previously qcom_snd_sdw_get_stream() returned NULL early for non-SoundWire
+CPU DAIs.  Because machine drivers like sc8280xp.c attach
+qcom_snd_sdw_shutdown() to all BE links, removing that guard causes
+sdw_find_dir_stream() to run on non-SoundWire links such as PRIMARY_MI2S_RX
+with aw88166 (.ops =3D=3D NULL) on QCS8550 boards (qcs8550-ayntec-common.dt=
+si),
+triggering a NULL pointer dereference in snd_soc_dai_get_stream() while
+closing PCM playback.
+
+If any non-SoundWire codec DAI implements .get_stream, this would also pass
+that foreign pointer to qcom_snd_sdw_release_stream() and free memory that
+qcom_snd_sdw_startup() never allocated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D2
+644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D4
