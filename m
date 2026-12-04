@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648027;
-	b=RibHQXrtl2JzR5i8r9cb4yzAaG176jsR9NgBrQPu575PpNZCspTiXGfooMqNQnbwhzVW
-	 fXRt66U/VPKDse+MtEyRr6U6Fvn3Q0AZ+Ff41EGTv+qqeh8x3BzGgCcRMZl9ZC55vROO2
-	 kIWtIgOcN0H7tfbvrOFOY1wtK1YVvlaRruXOgpUAKDagatfLp9XsJCC6GMJTO7G6wK2T5
-	 /y5hQGSANe4Q14IM9+mNVm0KqkpOkgehOoHfF9SKnydxSmZZe/m+QalS1zWnYzzOqKUiR
-	 nbVnwuZdAv54ntJlycNE15lCAVwI0sdcQKFDJgjjHwc0D1ENxdB7gDX+YEHYz5btv7w==
+	t=1796648036;
+	b=kyuRPtPKRt4+M94tvCQGHTODVkHEWt8IhGJa8vhruD+alsEYixdGS7gTiU2UN0mEIlAr
+	 HLLQIRXq510d4zDNUqqyPqPaTRpQYJVpEv5r6fhkg/g/47gN1LuMa/jIXnalI2crh4hEa
+	 GRLw9bM3aC3RtTdUbC09YGxGriCNSS1Quimn2qXPZekd8nlW3Ib2czKA/SUhO1EiIbyk6
+	 0IiVlNQhMaiVHTPy3OYCkJTmGWZah52+ItH0V0SFZrQnwS7iYHlRMqco07ctUGzIIzNbK
+	 8xJrtdKCDWCOs3COc+dUgdRxritfiZukLuO6cQbqUQI4Je90ETSn8m1u7JkbdHE9hfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648036;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uuL3wZJ4hHZdXMwqsz3L2Ejxs3nb77IvY603zphf/A4=;
-	b=ueuiFabwO71WS67L/tGGvhMxvyhawPwp57Sz2Z0YmdAlhKg2cZRLxMgogbwrK+bj3n3e
-	 3xK1j4GhPzmA3wLTkBdoCuWjEJp0E2k3XNVS7fZc013e4nWCZGPUjAZs5KtbAJh3iMiYI
-	 BtEbO3Xg/oBBGFSery9lkuRDu7uxGvrzfqiQOoKzMlWKtpZP1gLKtTz72phf1ULdam5NJ
-	 hQ7lUcY/ztpbTJulP1HghQpuu2e7h8sgb3b3s1FLkGr8qVhqOf74umMOMYvRy8iDwI68Q
-	 Krkj0E8LmV1QVG8CztZe819eUhdiNSH6rCGyLBRUf8t/C1lFSetFwGWjQgAy6MAercg==
+	bh=NjfBiV6gZ5hKDFAvqIY0GntiGheU2Vi8RvZK49hVzaI=;
+	b=cjYxkIazCeTr/QeA/IlsKXPPBmj/NS4ilYJbmulfXd/VnujIXSCFxdtppHgCJOZ5YsJ6
+	 pvppMn8QFg8c6z2gnp6RaAJt6YSUUfQnUNJQSYYQl506fgM8CBM90QCdsSbbsXUCB16ns
+	 KzQOQrBm3F/i/RAx1HbmuuBeHTOjyUqMdrWdycCst0v8T/OVmz7Xj+5jMkTqChreFjGl2
+	 5Awbd/KXrWW53EJkn5emJ58tUcX7TDhgLCYYRofsPrpNIXexobuhts7fbAs8/VXl6qaXf
+	 TrQ1oh6Nrb53sMtj04LUgMZOz/RQIZspb2gUIKyH9ggCcU6jvVlBt2RpX6JrcTN/X1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtjMHVeq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2EYmz23;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02173606A322;
-	Mon,  7 Dec 2026 12:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234CA606A31D;
+	Mon,  7 Dec 2026 12:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtjMHVeq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727801F0093B;
-	Mon,  7 Dec 2026 12:53:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2EYmz23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A85A1F00A1A;
+	Mon,  7 Dec 2026 12:53:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648026;
-	bh=uuL3wZJ4hHZdXMwqsz3L2Ejxs3nb77IvY603zphf/A4=;
+	s=k20260515; t=1796648035;
+	bh=NjfBiV6gZ5hKDFAvqIY0GntiGheU2Vi8RvZK49hVzaI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WtjMHVeqf1/NbrXc/AHdu7sb7Iqo3mR3uTUxSUw08mIWJvl62x/TmqatTpxRzxuo9
-	 PYU3i7Fbr2+Gkbwucfu5FT7Zncz/MJmmLQBG2+9Y10YuoeOaME7TPMrXSS1RSBeunB
-	 k8yNYIOy+uwAgqwmAGIObKatWD7lTjO1gzKjOICiPb8uB1RRz3PyAnVLeO77hLIbkR
-	 BnxOCMk1+/62J6AiK1avMW7t9BzpfxVMnwgEn4fVZO3RTftiNu98qE4cMDCyuvRhYb
-	 MCRwDDM/ctj8sphh8wn8vAGZoqvU2WiS6vgboprQD328WwY3+063VWo+fmj+kygu+I
-	 OC9oHvZuuoehw==
+	b=N2EYmz23ig7BcZLH2RTRTSi0cPGx9v9fZXPQKcCVjDuMIenf5KGNHObi51wRVEMbC
+	 KMrQpP5q0dnu3ZAlmDhvFsJo5FKO4T/RIRuN8mrWPGI3brAHfygZNAnBBV6lcLNIwT
+	 rLK3Jti8wp+9UCH/939xf98RX9X0l7RsgtG/7oVdO1pHyO8EyBWkKxE48vW82T9dGX
+	 skLLlX8V+PHqPrYJ8OCZNdBszAwEDJhdD2tb1KtSOK9Mk2DkXbX9NpLcDCJf7f8V7J
+	 BTcfU89/qcOK/HbaCc/odBwlG6iuUTODVsuBREFaYe0PCQ3Jj6En/uoc+k8p+O6Z2S
+	 5roXGX2YQx++g==
 From: Mark Brown <broonie@kernel.org>
-To: Haowen Tu <tuhaowen@uniontech.com>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <37A15F4FE6EC1867+20261202025042.2663538-1-tuhaowen@uniontech.com>
-References: <37A15F4FE6EC1867+20261202025042.2663538-1-tuhaowen@uniontech.com>
-Subject: Re: [PATCH] ASoC: ak4458: Handle errors when setting TDM slots
-Message-Id: <179640293367.164407.17870978825591421862.b4-ty@b4>
-Date: Fri, 04 Dec 2026 16:48:53 +0000
+To: Olivier Louvignes <olivier@mgcrea.io>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, 
+ Paul Cercueil <paul@crapouillou.net>, 
+ "H. Nikolaus Schaller" <hns@goldelico.com>, linux-sound@vger.kernel.org, 
+ linux-mips@vger.kernel.org
+In-Reply-To: <20261204144528.84715-1-olivier@mgcrea.io>
+References: <20261204144528.84715-1-olivier@mgcrea.io>
+Subject: Re: [PATCH] ASoC: jz4740-i2s: Explain the X1600 capture divider
+ field
+Message-Id: <179640223569.164407.8970499792096514532.b4-ty@b4>
+Date: Fri, 04 Dec 2026 16:37:15 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,17 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1115; i=broonie@kernel.org;
- h=from:subject:message-id; bh=H87MrMU6XitB3qf/PswTR/7F0LQDVK0IPEfI4+hn+Zc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1oSr/NL5olLXOrXXfnGq+hbHcL7fetnm1h9u3S2uf
- XcubaVmRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaytYCR4Yt83VrPC0nP7n/5
- pPapX2j5vX49bp1VvfOWuSy2F1cunsHwV+LULs+5Ne5pKX7fJ19wOrLPS+mHhu/1vcEqwbs/35b
- 4xwIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1137; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=NqlR4r7syTS+IInujnuBbYlyVLNbMXdrGpRDccCL2nQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1iT0zru6oS9jxyam3em7Jz9c98LA5k5/q/S50N0Jl
+ 8TO2WYwdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiB/cz/LNJnGl0anGiMfv9
+ eL+lnjJNRseYyySrerR9Pns5rJLQT2Nk+Mxi2Cag+KPnwg4ridwrl8zVXSUsJriVvpOZLP17r2o
+ 1HwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 02 Dec 2026 10:50:42 +0800, Haowen Tu wrote:
-> ASoC: ak4458: Handle errors when setting TDM slots
+On Fri, 04 Dec 2026 15:45:28 +0100, Olivier Louvignes wrote:
+> ASoC: jz4740-i2s: Explain the X1600 capture divider field
 
 Applied to
 
@@ -79,8 +82,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: ak4458: Handle errors when setting TDM slots
-      https://git.kernel.org/broonie/sound/c/68d4cf8c31e8
+[1/1] ASoC: jz4740-i2s: Explain the X1600 capture divider field
+      https://git.kernel.org/broonie/sound/c/bb6bba659310
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
