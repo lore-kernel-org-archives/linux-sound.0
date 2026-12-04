@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421032;
-	b=izrYR9AveF6+PLoX2ru9o4IiGi7SA3M6vLsYsAnFBlW0Ag+e4aF6l2uZjYq3H86XVmVK
-	 alUFZTPvhg/60gIxGoqYQ5Kin/w3YosYyxC3Yj/P0NQEgxtuO/sgscmc2/rKFJSzTc2eW
-	 ROvOIDvhGyrT95uSDh7TWw7/iz7N263Qgh5Y+LyFS6J6VV8FPte1jNcQAsryGuZZ+fXT8
-	 5tNvPB1SXHAjdHin/Dzph5g5mqo6YrTcUgTaa6MBcXzgWLRXpz7bC0w/qlXtljSZaCNpD
-	 CNqoyOTS9iFclqJfy21KEdSEvN9ImCFht256l+XXAeCwqsLJbv5kKlopf2GoHwyy9eg==
+	t=1796422738;
+	b=MkCDUTIcDb6cwvPe1iJPDaXmZ6VdPIhk7IOHUK+RWqRzYtk+2brEO9RdxRl2CpoZhvDm
+	 oI5YsBCtTDqZ9o8O1o2arT/LfYXh2IMLmxWhSeHNM1prjYel6tYWUj1huD70F4DV2uyxY
+	 QMsuSF0CLIVZuaeZtu8trKoct4nEy6hCDK9eT24qEbvuQBjo5PgnMlAJrhu6GHGMZzfym
+	 nJRXy1ouRMGkNte9S4+8ORnav0K+HQWyUtjBw2/ciMDD247lhgl3OAJlTDzeYEwyp5rHg
+	 Ghh/U42jxbakwQdKDWvRFI1ZXj8QpQ7ttXB9MWSmCHQNM9D8qL+cjT5KcEzVPGR023A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kmr3164qPFsjIE1Ad0vSvrYDlyurEZPVdeWesJ8sLd8=;
-	b=EDYZ+WT6Qu8KnUV5L2H6aR1SRObO5o2e//t7IP7oA6wmUC2gEw/y5Qrw6O4KNfymHErR
-	 /BgzlHXgCCs6CfcsJtxDREMaDFzMl0PbjspfnvJvBex/qfuRn7TFOzWoEUA7iPMRW7TYe
-	 V7l3V0YmfbBEJZZAFx9jPKaizhFQCl8nNX250cz9YLf2fIsd7pDFSBVpzMH9gaaZdHiDw
-	 TMARNfbghTe5BqE+qulbUw3RxrzU+K3E20qh9rfd/DMISlVumHdR91ZAClpyTJEEzGsfs
-	 C6R+Bf5unzMMgvKHTNYFCbgwXGwef1w4BjU/N9siqZ+7UnmoAHqDlU2pL0tq1yaVmVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422738;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=24xttA7p0wiQHl6U5BwPTmqms38dKbGMy5bA/Ecivg4=;
+	b=mNIdcqBwZnrOKLtIiJpuz2dSCFbnwgUC7Ma+hKJkpWmlwr7l7xzwz6hblaosCYEpNceg
+	 ok2V8/9MTYN1wau2h3yVlMmtoRHKvZ656CovvhowtkAfQ9wsceFkmrSrwx+jivpF7KiA8
+	 XA1fSkpGjQ/Im9aZ8cL1G/VPIWcD4OhrD0rhgpVdQUQr5TMSFlhxCCbIU+5wFxGp7UoxW
+	 aStZwRY/1jbks602zWQziNnXF5Vw7JPp/51rbAQrbaHFm610ntIfGE1B+k4V0d8fJXLv+
+	 RdznFBjfkQDNx4C+ijPOPramH+vAHwmqRvUq1dUOuyo2rt1BdRVEAxNLmEKh5xof5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hNT/TXQl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KezwGnep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4FC606A333;
-	Fri,  4 Dec 2026 21:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD016606A322
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 22:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hNT/TXQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A26D1F00A07;
-	Fri,  4 Dec 2026 21:50:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796421032;
-	bh=kmr3164qPFsjIE1Ad0vSvrYDlyurEZPVdeWesJ8sLd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hNT/TXQl32sWWOkEcAdQU7PSroBnoRGH0JY8YdXYzNzMKFLSQhlvhuh830xLOybVX
-	 7Qfbk1BCvFYws2Soaztrl0uo21c5L9/5t5jFz1HsNv4iLlwHgMClL758Fbjerbsqfu
-	 vTPdjQyji82mVPwqEp9s0htyr8t15zk6oIgIx9GI=
-Date: Sat, 5 Dec 2026 06:18:30 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: GitMcSwig@gmail.com
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix woofers on Dell Inspiron 16 7640
- 2-in-1
-Message-ID: <2026120508-silliness-filtrate-8737@gregkh>
-References: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KezwGnep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A51C81F00936
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 22:18:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796422738;
+	bh=24xttA7p0wiQHl6U5BwPTmqms38dKbGMy5bA/Ecivg4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KezwGnepL3OyScoR1DNCfUCmt4Q2kIjr1K5roBv4yftuRCjy2DtGdTUyHzTLcjrFR
+	 QKszJNcyjn1Il4Xou0H4G/S+bCkEo/FMxuhx1yQVWxdPgznaqlmXb/GJWPwzI23KyD
+	 RG6OfFGepgGEmj+5EG54Ru4+caHKONyeni+EkCt/OZ+oKgj9YeU6QulapjENAaAi96
+	 gWyAZ1RM6LTtIl51bfI+pSTvYCiGAovR3+SaSwN3rTURQAORqcNlZNHqGW7mCBAgQT
+	 rL0UwaDfnH787OguIQPaqLayzM49vcVA2B8LBaSxzLRrgp+Ulrch8bdkQf//BvDCo9
+	 5ObwWFIhFou1g==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso1005246e87.0
+        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 14:18:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEDmXjVZMVJ9p+xauuz3nyOjFALp6VlVE85GyZ7OAv8ZW1aKk4KNU3X2PTqnpx5Gf6+67Oc+774JGbcLg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XWWGyiv++Ldeu2NWOPBG+kZhrYaEZ1aTnPRMMebJiPmd7Mh7I
+	L2yJRnpHwWW5J1hrw9IwVjW6PnVRhG7OPgvZQv+EJNWPpnaMdDlA9ei2Lo0VqTou0Dv/LwoCnRH
+	J1FfBxmzk18asuGXlpmmtOvqeVs4qReg=
+X-Received: by 2002:a05:6512:12c3:b0:5bf:d60a:5c60 with SMTP id
+ 2adb3069b0e04-5c3861aa496mr977613e87.55.1796422737538; Fri, 04 Dec 2026
+ 14:18:57 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -55,38 +59,35 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
+References: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
+In-Reply-To: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 4 Dec 2026 23:18:44 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=EYazNWus8aRL7uCBdt4Kumh9H1FA_rhX+jQG95zBr8g@mail.gmail.com>
+X-Gm-Features: Aa3M54psMdqfw0i6lMYK5-5DLtp_cISHHE-KfR4rVTrDOz-AVznbzaR0B7ro4aM
+Message-ID: <CAD++jL=EYazNWus8aRL7uCBdt4Kumh9H1FA_rhX+jQG95zBr8g@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: cs42l43: Add GPIO controlled mic/spk mute LEDs
+To: Maciej Strozek <mstrozek@opensource.cirrus.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, patches@opensource.cirrus.com, 
+	linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Charles Keepax <ckeepax@opensource.cirrus.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 08:31:06PM +0000, GitMcSwig via B4 Relay wrote:
-> From: GitMcSwig <GitMcSwig@gmail.com>
+On Fri, Nov 27, 2026 at 2:26=E2=80=AFPM Maciej Strozek
+<mstrozek@opensource.cirrus.com> wrote:
 
+> Add ability to use cs42l43's GPIOs to drive speaker and microphone mute
+> LEDs. The LEDs must be described using
+> 01fa-global-mute-led-(spk|mic)-mute-gpio ACPI property, which tells
+> which of the 3 available cs42l43's GPIOs to use for the respective
+> function.
+>
+> Signed-off-by: Maciej Strozek <mstrozek@opensource.cirrus.com>
+> Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-Hi,
+Patch applied!
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
-
-You are receiving this message because of the following common error(s)
-as indicated below:
-
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
-
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
+Yours,
+Linus Walleij
