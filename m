@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648132;
-	b=0CURKJJrnEAyQhtfLwiKOr68MKg2c2WaAm2TtzSW9XXFCX28TRJeK1YuNwivnYv7dgMa
-	 gywrhhgKABufN5WGSK+JQBQk4vOaljP4MZXGp/1okUDEfiq573yKXx8wvdNLJgoXMmkjY
-	 REDx8cgemE/jsg+WojoW0FZHnOqt2lJBQOxARz0/W+hZmaDeEfEtbHTTNNrpNrWjy4Kak
-	 Azzshryh3KzjRRyCWdJxmoY3+JYAf8/OmNu1Zz9F0rwvVDlS7XtWecof75SbKqE/tQsSZ
-	 HPATGNVzHAetZMYK+UBRJ2I3yIQRuchfkFM8fTNxmiivxRGmCyqp7fJlO6Lbik3Md+Q==
+	t=1796648136;
+	b=xvhWDCZFYoXb33UPqbegtT21llIM3UTJ1yF9BhzcnSYc19VZeNUI5pkPSQFte1QiVqjS
+	 4FNOotJv/FX0GL3RDiWRPtVfOl8EQqU4eWKh/BNiudfHoYM+u+sgOULPvbLw8vIeiru2U
+	 mAyD0GjpnnBzrqawVXMlYXSebTObTSUgPR8hfYr1+VaAX46t4fymKLH6/QxNA8MLlh7qq
+	 npgM3FiwgT4nG9MMVUE15hutQjRIdKKezIMtWESLVF/HgvqhuA4M0OHn57WhMXK83aT39
+	 7nukhdqnvMRW/1iXUfWAnt2UObyntGVkt+vZZoCjjC3UdynxuRhYBIO0q3Uc9/PpJRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648136;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
-	b=feMAaOZp67UC1ea9/+6vSXflrUxC4fRbZ+W7Mw4j4qxVlcrhqJkEJ1eLF04wfs648413
-	 w8nXY/WirDBUN6BPlAdox7Bav/wIour2X45AdTnx61VyFpov/28FyCF6V7nvBJZYSDxAR
-	 1XDbYjcMKShfJDL5q+NT/TfgML48yfnvd5/E6eMt+EtyC27i4gXbGtYJX+PQ5sTc0ZPjV
-	 Sh3pnFhf+RMAt3t/fgWSrPHtHKbD71JWn6TfX5l4G8R62bS3qknmQ2dVw+FjpKvQYmcmr
-	 7qG81IpjGD5P44e47f+he4wS+yMHTea1Ul+GmEBXELc+2QLwcfJv+GwRsuj7NT57UQA==
+	bh=aRbtAu+JPezrP05JjUNZ8CFyVDlneX8/Y7Snps2lfF0=;
+	b=0J+nXu9x7PfzWWCVy9dJreqQyP/U2M8Cqe10m9lLqwIxzFggh5qk2kH3ECZMfG2BL7OX
+	 oOHFLzlF8w9DcZhr/rSI6AlMO3q/z3WhZhY/2cv3G2pgGx1YT1Olf1Tw/ZYTcS6B8PdJA
+	 VvgoQjhI4ZHZxm5BdH4YKlfsNeXaqrTfVY8R1llkMQeHxfCMHVuaYNbvNIeo34QVWO9Xo
+	 1B6S4aBjN24PoqepgkiyUAvLt3ysUe6xtIFHY7CKMyziiOI8oqmhZGiaSNvIwk7HR7Fco
+	 dgkKb/1GA6OI9SiDB5XUO9xww+PqMJr2flGUpwipjBhwnL9UQzfsCtfS6g/qdHcAD9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Je98p0cH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E5F606A31D;
-	Mon,  7 Dec 2026 12:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A3F606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC451F00936;
-	Mon,  7 Dec 2026 12:55:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Je98p0cH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FAE1F00936;
+	Mon,  7 Dec 2026 12:55:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648132;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
+	s=k20260515; t=1796648136;
+	bh=aRbtAu+JPezrP05JjUNZ8CFyVDlneX8/Y7Snps2lfF0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CqeHjwgXHEuidTsB4ni8O+dd/BCqBe51A10YswqDB4lEWceNX9xUpFPBBTfFOSyUN
-	 6PZkW2SNFfbgBTt/aH7OJ7rTZayiFfP8zmFP+nFcbZ14TDhaWD83zQ20gVMf8mPFjN
-	 bJQLTyFWIJUQxnW35HE4pbN356FU+dLqGgx713oOGjp79ae9d/IcJeLYKDkKpULi0V
-	 cZtYjaFF/csqqNGYOQohDiaBajhHbBfmFMpuoeosQjkftdUx5PiowTDtTvR2IiU3El
-	 Is4nZf2EWLrpJ3+NjUWlsKBGudKWcbjx7ea9yjfTZIsQP+PXPPPayPQkT5RLDxcrem
-	 54wap2K9KWjgg==
+	b=Je98p0cH23L/uxrRmv8DT5syuUzx8WQvKVvzwpInGmeikQPfLdLWpoi1RwjJWiDHQ
+	 aQFcytdadT05GAGkJ8p7szQR9qIIT4fIpF05QnmkyNYOBqEjba4mBjjkc/HyY3KOpg
+	 oxBdm08mTCDdTyK2oIAdhbmzFDYlnJjoffrZCrDxomYdFOPm97F2v2Jkfx+eTLmkrT
+	 Ne9BdRTbmWwHPNOC6AnsO+BA/aWpys2GII1rAQBaGka+1c31Oa+9CK6idHrNnKpOwt
+	 4PlROv0Q5CGRSwrVNVwVboDwEGwlY+iXcFkwInaW0hCH46u693N6PHHYOdgfuU5uOr
+	 jKWJiTt4kqLcw==
 From: Mark Brown <broonie@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, wangweidong.a@awinic.com, perex@perex.cz, 
- tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker
- amplifier
-Message-Id: <179640777102.164407.13557782868356909997.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:09:31 +0000
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Cosmin-Gabriel Samoila <cosmin.samoila@nxp.com>, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261130102711.1855818-1-shengjiu.wang@oss.nxp.com>
+References: <20261130102711.1855818-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: fsl_easrc: select prefilter stage when restoring
+ coefficients
+Message-Id: <179640985353.164407.7304575056228496509.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:44:13 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,31 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1980; i=broonie@kernel.org;
- h=from:subject:message-id; bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hzo/ifnO3VZR5m919x0gc8fp76Uk5226PmB/+Yh5
- ype/OVY2FHCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJRL5g+KZkvpW7JPLYo5z0
- km9Cdc+XFpVs2WTiELt9w7rs/EctyowMG17/nTUv0cTxYubtjX6Fay2/epawPHgVZ5Fi5R1f6hr
- FCQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1165; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=sajFhBJQs2ySUkQshs8blRmc13wlZOO4b01DyfbfFNM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hyZuEPi+KNFR3/4C0t9T4//Yu3XOPdnju+eY8zZ0
+ 9y2zxQw6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEJjszMszarzK/ZqPr+SzR
+ ey72fMrXPq5LVYv74By8wMHZ6/1PyaMM/6yblv9ZFL92Y3FDlpgUe0tpxXzX8mv9eiq1WZJL9b4
+ 7MAIA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 14:03:08 +0800, Qianhui Xu wrote:
-> ASoC: aw88461: add the Awinic AW88461 speaker amplifier
-> 
-> This adds support for the Awinic AW88461, a speaker amplifier of the
-> AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
-> tablets, where two instances drive the left and right speaker.
-> 
-> The part reports PID 0x2308 and is tuned from an ACF firmware image, so
-> the existing AW88395 device library is reused for parsing and profile
-> selection.  It differs from the other family members in two ways: it has
-> no sample-level VCALB backup register, so the startup ramp is done by the
-> driver itself, and it is always wired to a reset GPIO and always needs a
-> firmware image, which is why the new compatible makes both properties
-> mandatory in the binding.
-> 
-> [...]
+On Mon, 30 Nov 2026 18:27:11 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: fsl_easrc: select prefilter stage when restoring coefficients
 
 Applied to
 
@@ -96,10 +85,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
-      https://git.kernel.org/broonie/sound/c/2f1e8c7f7cd3
-[2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-      https://git.kernel.org/broonie/sound/c/e316e097ee60
+[1/1] ASoC: fsl_easrc: select prefilter stage when restoring coefficients
+      https://git.kernel.org/broonie/sound/c/4be7e6b1c5da
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
