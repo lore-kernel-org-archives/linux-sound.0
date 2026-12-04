@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796361317;
-	b=kpT2GnXVlbpQf4H5I0l6lm8Z7430lXJFRSgjEp7BuMq48i/9gRDSyNPRHHId+Dy0+lWG
-	 /bd956x9FV5BbBB4SY+1U9J7OdWRvJCn3/NEHfyB5E6gQi5Q+naeebRVI5ye+RKUshLXR
-	 qBQelIBim0bZ1EEFc6esNf2u2av7N8atnwSB/NsN1kOrjbsa9E6DB4RFcSRQZuVyYGwvU
-	 D2boUpytYhdwGLKx1eMrdbNgL3DUCY2y64D627fN6E42WpKuqnt4JYdpFKaeA1n/LePTC
-	 39NWIFaEz5gXEjJXPpqru9H+u6ZYrcjvPJkeEkYN3V2XVBgMktC9pMsYx33ee3Z5mAg==
+	t=1796364136;
+	b=XUB0Wfg00nYx0wp0tsyciYtNUG5EV+OkilAxsfvWH7yj3wTjBME0AKWLLjrxA1gelYTL
+	 bLOIFHDAXTdLxXRYINX9UBB3ACyJPeW+ifXxy99pMX8CmTAOnV60KJwgKZMFF5brJewyd
+	 srkBvHnpJiyFInrq7W87ebdhcPwFB95r0oiPoGj33tFhjsoxdOnvVVp/UKyLZwZr6uZcQ
+	 Ln/qulOMmKsIxSrxn2ETEG/0ZcEtU5V/JNQkMq4ywzE8LNwbWv4Z0Uh/j47Wc4/rzymBW
+	 Jl7Y6wdOE2Ls3SxJJeVgjxMNS0ZjTXqxLAnuDawi8ALYpHj7AVH9vOQiJTdo4pGw/8A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361317;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gLNZPfbBzcmqjq6zCYiqidhuqeQIIu2GFwgkTFapF70=;
-	b=iHc6R4ab3ImEgzPNYLTbfZvAdqmd4b8QMOfU9fNROp66+U/Kl4yX7zg4M9dAECbxj2rP
-	 bTDc8XnPYY+8e+qJrgV2WISoDPnv7oRVa5VjuHOgA6fZcLROe1+qHsATiyVUw2PLyPc+T
-	 TSCWNNhuwRMTHTYWP7q6v1W8ufi6hrPW+yfvpKypdEnt6nTMglqPn30PxG9Gdl0q8pxNi
-	 rG00BSfN35+o74hfvdrvMdaBbfUlMko/y7BS/fw4vq1E86tBIzHtaqaoEl6TKZMKm9jSK
-	 Yvdtkf+AF8g3nia5tBYxSVS0bv6aDn9uNWFxZ0qsKOWJa4IiVnHkLIzffzq3nCWYViA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364136;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=SvBoH67dLE1HdGr/4Bmgnje/TyBImUH9Fuhojn/jxH8=;
+	b=nPHowu1m3WVYuH2Wc/e91tntrKgx1X2UdzrSVr84+u4gEmgi/5+K7IpX2Tl2BnANujul
+	 HZs6WmCRsK27KcybSXjX/8P60S4w5ztcCHw5JaZi80Xj29VwBqit40N1wyc+jWObXwVYe
+	 RnfWd59tQGT4Cm0upNURs7+FpqqnNEqEWiGwuGlsEPO+bjbEgmH+l0wF9N8GENJCe/KKJ
+	 ydlbzYozOlbeXcNDgiZEjieRHpNmjZKZCdXFfS6ei+EX8H3MJ+7HBfENTK9U/JDPzPm0H
+	 UbS85FfCs6HMbkDZOyqsgeL0YksDzk6KHAMEQ/ySfOj/fohugfx5BkGnI0TodA1Zmyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ieE7eIYh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.30
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011030.outbound.protection.outlook.com [40.93.194.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u0zpqUNn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEB606A322;
-	Fri,  4 Dec 2026 05:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BEB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EFB606A32C
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 06:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26EFB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ieE7eIYh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z0/ybQXnmdiMP9mDcwwLw9CpfvDiMjGFM/3qHX66WaBxdvzF8DoxRJkPkD6RNDP4q5cL8qCOguMT/CELKd2BXJrAqwF2lOZiCDkUbX/iaOgRgSdao/Vs67vOpoC3mEmoXAs9X3Biz8uhnbi3xChwtt9y5rE25iB0Orj2k2nlTkQ0eUYY165WfA89gtl3aBLt038aBq/n77HMVsSl+dhoGfRzyRT9yxp9fqdzewfb+hiGVcoFy3QyVUDR3mJ5/DiBDwghLDQM2gRXMSGZaGArWlU5w/VsxMtN9iNpR0m7xnOcxUCu3V96Cl+PCWE1jpKRDlbeFGsv5e/54/X/raV9fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gLNZPfbBzcmqjq6zCYiqidhuqeQIIu2GFwgkTFapF70=;
- b=g6WL0LIGtfwuzbORkeCWAgjgudOOGCRCV9/iS4T80FmYB6MOswni3swReM2aArdtx2R2M0j9ZmoBQ8nedH+YbWwBRko3mqf+mlKnAdtLDj+x/S+b0QYddj1bA3d2Lw0/qwNHiqcjELmiuqjOb8rdrUFZ7pIJGjUmGU1cOkgqA+Q+tv22XJFp9KkPMn2gvPgA9LPkjCxBIP/NdDknAdAYU9njv0sKeZMo3A1w8hYBvCV/9Lr/e5D2WGNglSZl9KWIyMB6m5TsWXSsyoLKZog5KJ0n/93moOoTO8JMNyzuv393UfdjvsdJNXSg6De26X3tMDR1EBMbOC7cDJ7QSBEiFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gLNZPfbBzcmqjq6zCYiqidhuqeQIIu2GFwgkTFapF70=;
- b=ieE7eIYhgp1WOpkIKL6MiSmleyTE4iUrgFfsrMIKjSGGeqVjxKgldXkje9qn+BVkkuvkjB30UTM2qCkXF8RBv4qE96/DZmmIKktoLgUIrfvPjKi7x3KIfZMOQrvONHyRb9YZGXX6Ni5uxM6ltZRKOIiDQ8qV9150ap8SpJAF8Yo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by MN2PR12MB4237.namprd12.prod.outlook.com (2603:10b6:208:1d6::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 05:15:14 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 05:15:13 +0000
-Message-ID: <db2ec08d-f9af-41d5-a361-208432c201c9@amd.com>
-Date: Fri, 4 Dec 2026 10:43:56 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] ASoC: amd: yc: stop the shared IRQ before tearing
- down platform devices
-To: MuXian Chen <a18165943161@gmail.com>,
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mario Limonciello <superm1@kernel.org>
-References: <CA+gYdc15PVpj_DvmnN+mEutMj=k4QXUwRZbOpk4=ioh-tdPi0A@mail.gmail.com>
- <CA+gYdc3DYp8VYtro_XTCP+C8ps_+r=Gguo5bWahj_Rpi1cmM6Q@mail.gmail.com>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <CA+gYdc3DYp8VYtro_XTCP+C8ps_+r=Gguo5bWahj_Rpi1cmM6Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0175.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1af::6) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u0zpqUNn
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b5f67966adso5055517b3.3
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 22:02:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796364135; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D5sj6t2Dh5tEULrKrBW3407cIwRwCzbhh1IQqgvxSmxbb9qyAmXsezoU0fmm/qaQe5
+         KGnYdL4TQ7pyR3IABlAGiJL9rgWLuNGNpVqMtsJyIA1uo6uT4//jhH+yvy8XnCAnRALD
+         xNonIN6UjK6BBTHGq19P+OtuoCSwKmLf+O0GESOyrs18vjGOU5iu2cYZ9sPdW6yEUZyu
+         I+SJlKspcos7wBq4fHuTBg4QA4N7IyF0vEEQ62zjWOYscwp/TCWeXnLmmmwmiiQT+Z0P
+         pU2lWO5pbTdhfvu11vizDXyfZcRMu6oAnJpIpeGakdOZQ4egfTDp5Wz7ZEgbEAJG7WMZ
+         4i4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=SvBoH67dLE1HdGr/4Bmgnje/TyBImUH9Fuhojn/jxH8=;
+        fh=F9yxh7akCzdkImB/PIFpFwfTpoaHLf8G4X6tB+7l+go=;
+        b=cFHV4/07oDfs4dn90yuqU3/Ozh1KUH1cQHLQR/D0UF37XINZtuKfGTPM/G4kxwwczt
+         SB+KHuRkv5C/4+WoSFFJaNmM0g2h1V5dK9X0eAx1kFuGsypbzWmOwIxsJyiaJ4jJ2ETo
+         IpzAjvk0NuGNlInHg5GkYb9piZ1O6gbeNDhX7yUggbmiJMwDGFMpWllyy1xXnw9DMfwc
+         yAk5lV0bhav1WKbmQLAU6btOlIesQHNSr4Wp5Ih9wRATYKMdFEIp7BqVKK4pl+e7Ibk8
+         DufaQofdncRdC65Gio9R3CEIyHRNExynqtTNFLd0HTmR5sluuWK2HkB0gjmvLyAdbshd
+         BAzQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364135; x=1796968935; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SvBoH67dLE1HdGr/4Bmgnje/TyBImUH9Fuhojn/jxH8=;
+        b=u0zpqUNnb5rSeE3KNribAuF4YpXC+7a1l+cJzNhbOwMGtaot9OAs9WabvFFZGWpw6O
+         vxIL0WEGtSih5c1s4//bDvTlOP0fDY0gEOOwg4mkKrxb0xIoLXBg4UsOLf94IL3onGux
+         0VzDqYHT5yC7jDBqO7s8TVFo4e46Dcl2wv3qbqblxlx329W1RCNxGbzGiueliXulFaJY
+         1ZGLUCGFdB/cbAZ/RTf/v9y7d7cBisvMWHXygms5t42rFFzAUpQssh9pdIOU7ok3VNDK
+         yGFTJ3PjcBtGWIzuv8UzeSQp/WrcbUs74qkua6S/oiNzXBQQrizhkGlrUyeftK7S0f4H
+         T5mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364135; x=1796968935;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SvBoH67dLE1HdGr/4Bmgnje/TyBImUH9Fuhojn/jxH8=;
+        b=CQGtVeMdLo7MO86iWiG2TuWMiITm6REpVI2ohslIczG0ECWaFRHgLEc8efdpSO/qeM
+         mzCbdzDPjeyO3g0z33o2UzeJFGB+pS1fplalQc2qliq6ZK6WCMtKrXR8nJ5i7sn5nxnp
+         8fsuohnd1Dr3TzRiBGnlr6TVdGKu5O9GDCLlels13cuQj8ck8YMXNEV7pE60F/pf3Ve3
+         siv7E2OmTr3ayJSkOB9Ci8fFjtzc97RLRqHLrv8vL+DYID+2fQh61Hn6lyCZB8bBk36y
+         9J/IzK6A1roiGrj1TyT+TSYBmvQLC4PE46jHbklKLSLGNmr/73W/JI/FzwLyxhgbdxz5
+         Szvg==
+X-Gm-Message-State: AB4q+uFOA1hjpRBRp4rg7WmgwmnzTPAQ5N+ZiKg/iL7hXZRYIB+t/Oom
+	lYIkw/hDQzWXz1wt2pEpswnfhnK4jMpGCCTVx4pfgCCMTOJZxUFN4gpkfCJsitwVXPI+gmz0apV
+	q2rd2SdSsLmObazOlyVwSW/u2C6XtlBI=
+X-Gm-Gg: AZFdTZcXdtGevG7iUouryDhQx1Jd/s2+oK0S0NmcLMmVvDhZQtTJpSytmuqmhvGQ6p4
+	w4Pw/nE6dw4f44KccL4kCzgdDbwpAhNqMTn0mfGddajaCbJ84OhpjM/3WGbr0CUhQd7JtEEeCHf
+	cjVEUkSCfofkI5EUYY76lwSJ6u6GnjrFjbODAZgWTREdGMB5+dL699m7N6tQu+ttomP7ckKsvCx
+	0MvaT/C6kJvt6XoV/ZMVQEggAzt71neD5/S8sELjYpzeZYRKztqGjjM5ppzpEs8k478DMHhg24U
+	2Z/x5UlZRTDeHdHLAoCk6gh6QSPVhv/VApkxqCV0rthdjXADZ9V+z2/7uKcMmZ4/cyQUsMw2mBW
+	hSSgcEqPTJP7vpLN6SrWfbZCKdDHwRZjPHQ==
+X-Received: by 2002:a05:690c:6b0a:b0:8b1:46a1:2893 with SMTP id
+ 00721157ae682-8b659dabfb4mr7159347b3.6.1796364135086; Thu, 03 Dec 2026
+ 22:02:15 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 3 Dec 2026 22:02:14 -0800
+From: MuXian Chen <a18165943161@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,164 +102,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|MN2PR12MB4237:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9e26935a-00d9-4815-a8de-08df51c59309
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|260925021311599003|260925022911599003|10067099003|56012099006|261028144727099003|260925021911599003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	pkTjRbd6R3TgrqpoXMoVNzGrxjDYV0I0XGlONcHx/fHW6qBEjcnj1DBRq3H3gUSDo/ju8fGDkvDz6iT2iG8sjeQf7h6+87MAvVkDF6pGaW8KvC2ejb1j76VtbNls3powIAfcxZhG6Ce0drA6I93/98NdqSdLxYKYKfNiwn0jbWTo/LMdC+MkhJ/b7suJbbsXOZP1jDZlO7+OmKuPbHKmJxVk8HDQ5RHwmzs54VfEJvv6ZDi2jDrdat0tmvR9SR/8R3W6AvZYjLJ/1tXBJjYMKt0fntJx0lH0RvxyQAGQ16e2vfhYprQzDAdotYQwques8604R5ospD0TxzsivTVWtBey78ZC/LREtAR0QO0YY7SbQxu87dEHufXmI2eJ08Cp34AnwRIW7Ia7QXfVi88TqiIu4H2uPkHDJmfB1oxxfwoLjQ7j6Pp2TilxS1RBlhg3Erp+0tCnPeTPnLnmSslN8dj2AvV9GgjmPFZ25nZYQ7coNVnQ5dximrgaRnZcAFCfWPa+QB1G+4cKVmb267CZV7dfudEY98HOeD+vOHUBTdxEfV9SBEFl2iCUKm/EVHrxaeF53bYdB/mMRNLzqr158/h8ijZadZ/hGiDJVOtOs40CfcTGCkiVUg9J9O41QxQZFsfZe7c27Td87cPaIYSaBsbvZSTihtGHoJ1wfaMYlTU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(10067099003)(56012099006)(261028144727099003)(260925021911599003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eTMvOVkwWDhxUmNPUzFpNE9ZT0NvOVhaMW5mTzUxSTFuRWhlZ0hlZHA0ZlNp?=
- =?utf-8?B?SVIvaHU3bTNFbS9OdzJ5ckxQWldEQzkwK0d0WXV3c1YzL2tVVVZ0ZE03dWNl?=
- =?utf-8?B?ZU1SdEdmQlFIZ1RMSnZDbXVBMGtReEEyTmxoTVoxOE1tNUdJV0xRZUtOTktQ?=
- =?utf-8?B?djZpYkFFSUlkaGVTYlF1SzFTb0RrekxBR0NJcUxmcTVQYjZXeURFNVZsNkh1?=
- =?utf-8?B?aGIyNHZhR2Vnbm1ULzBvaWRXMkZHcU5JbkgzeCswYU5GV2NBWEwrME5tTzli?=
- =?utf-8?B?d0V5K2ROdEdCN1Zsb0VNSkx1QUM2ZVA4M0VTMHRZNE9VTVNNVG1UVmRwaVA3?=
- =?utf-8?B?ZEF3UWt2MFRzL3dwYUl5Sm50Qm5lbHovSmJXbW1zR2JJU1BRNStmL0JCRDRr?=
- =?utf-8?B?Vk5CZy81M092MlNFVnNRYnA3b0dsblB2YU5FL2tCVGh3OEpHVTV3UHVrd0F3?=
- =?utf-8?B?d3V4MURZQ3gxTUdIKzVXa0FxRGZlQTNXVXEzNm0vQTkrb1RxN1JRTHErZXp5?=
- =?utf-8?B?UmZpcVh0alZlUUpiS21QWEVFc25iMWRRMTQ4WXRPdGR6N09WYXh3Tzd4SldO?=
- =?utf-8?B?QmtXSExjZEZLazVjYzlVbzQybW9sNDNzVlhWbjhUL0pwbUZXR1V5cHdPYXVI?=
- =?utf-8?B?cHVoYTcrRGJvWkdPbDhvS3Mvd05xS1U2WmljNlFMTGVsU2tCOUxsRE44bWVi?=
- =?utf-8?B?OGhlUkxJM05Ebjh3Znd1K1BsWWdrZHBlSVFSQzI3d1NxZ1gxSHhabGpSV0hm?=
- =?utf-8?B?UzJ3QWM5azVwSnExSkFsdjJtOG80N3AyNlV0N2RDUlFGN05Sa3B6T0p3cFBF?=
- =?utf-8?B?MXRBUU51ZnplN0phditSMyswZVluSXJvRjA0bHBvRTE0ajR0c2NRdUNLdThQ?=
- =?utf-8?B?a1JiZ1U4T055YkJiM3ArMEZ4TDJuYkQ1bUcwZ0JYNjRjR0U0aFlTWk5kSysv?=
- =?utf-8?B?N0tkdUhXOUx0ODdNaWNZckFaSldRMzJLUG42b0NvNWIvRXcrU0NLajlHOVM5?=
- =?utf-8?B?VUlsK3E5MzhqKzRKWHhEVFJnbmxmMGtnK0hhMURhY01lMjBQK09sSGFzYW9T?=
- =?utf-8?B?dnBvUnFjSWpkRVFPUnJSSncrQm1YR2ZMMGdJSWpuaU4xSUI3ai94aVpXTTBp?=
- =?utf-8?B?VjF3ajFqWkIxZVBDc2NXb2JhTjc2VkduRFJpMnNNVFhPSHFHTWY2RUFvbVUz?=
- =?utf-8?B?ZFd0ckJhc0lyQUxpNVFYYmFIN2R3N2p0dzZLWVB6amphOVo0T1BsUDRuaDhV?=
- =?utf-8?B?aUdPRENaZXAxZkI5WWFqZCtzR051S3RPTlhpOTVVS2Q1UDBZTHR0emQvSFdm?=
- =?utf-8?B?Yzd2cEtYOWNKeHBOcjY2b1NUNGs1SDJEbkI1QXExVlFkUVlyanVER1JPOHM2?=
- =?utf-8?B?bWM5QU8xMGhSWDQ2ckkwZU82VmN6QmF4MUs3SVl6eTNHQlREK2JpeEZsekh2?=
- =?utf-8?B?ekJFeERSeUNLWEJoQnFlblJJOCtoQTU3bkdLOStrUFc1M0JSaG8zQ2doSXps?=
- =?utf-8?B?Rzl4RGk5VzFIUEhqWWJLU201Yld1QnhZRVhNZWg3Wk5POXFrZHQ5dW0vSTc5?=
- =?utf-8?B?MjNxckpBV2hUdkpiS29ueVE0Mk1VemNsMEk2eDlOZEJVVkozdlBnY3lqU1Jm?=
- =?utf-8?B?bVZIbkIrZ3EwKzRrd2ZxUXU1R0F3RnRWeHdMNW5HalZtbVNpR2R0L05Dd2hx?=
- =?utf-8?B?cnFYYVZCTnZmZXpYekp1QU4yMWFlNUl2Q0JSOFdwK09aektvc2NUYm1icmxp?=
- =?utf-8?B?eTFtOUZSZmtUdHBLTHRDalJXdlpVZXRManJ6cTlRc3p5MUVIenluR2U0cFBD?=
- =?utf-8?B?TzVUZjRwV1UyTGtUUFFzMVJkbEZ4TllnL00rZ29JSDF1NVp4TjREZHFITGZn?=
- =?utf-8?B?MGtrTjVKOW8yN2FKdWVBNXNIaDRpaGg0dmhyZ3hNWWtjQjYwcXh6bHRtRDRw?=
- =?utf-8?B?M1h3SmhscHBQN0FNU1p5TEMvZjNnM3pNV09BZlQ5VlM3YWhMU2dYU3NJTEgz?=
- =?utf-8?B?ZU9pREMzVnoxMVNMWkFKTGkxRGhpQldwUVNidzNyRjVVaHI4ZG5RMm10b0Vk?=
- =?utf-8?B?QmMrTjNjYjFZaENtTkhyMDB2b052eW4wWUZsaUNoaXRMWmdMclJseXRobUZY?=
- =?utf-8?B?SnlGY3lsL2ZBYk9ZTGt5cW15Vnc1OHRjcnBkNjBBUVJQa3E4YmVTNXNGbjk2?=
- =?utf-8?B?OFk5WGRkYnN5VFo2S09pbStsSGE0dXF6cVBmQktFMnlHYzdGN3RxdmFYdXJh?=
- =?utf-8?B?eVVCUDNpeU5kNzI1Q0ZzQzlzcjJVbFJSdVRvQXVrR0dzTldmcjkxUzN6Uk5E?=
- =?utf-8?B?REFQYk4wR0dReFZNWWRCSGZkMHR3aU04eDBHZjc2Q3EyR2Z5NnJQUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e26935a-00d9-4815-a8de-08df51c59309
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 05:15:13.0771
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ut9wD/vJjaS4hOoA5bnT8m5Bu60wgbshM5lblHDAk/jY4/a9n2uyCK4ho+rYrtq/YzUCNQ8EBMWKh3Ckt30vvg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4237
+Date: Thu, 3 Dec 2026 22:02:14 -0800
+X-Gm-Features: Aa3M54p45Gnqz2DiA20X97LRpY2V-Ehz3fUrCqqw3nk-tCB5kLOnA4RpkOa1Tvo
+Message-ID: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
+Subject: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is wired
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Mario Limonciello <superm1@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+
+The ACP6x function is present on every Yellow Carp platform, including
+boards where nothing is wired behind it: no DMIC array, no I2S codec and
+no SoundWire peripheral.  Firmware does not say so.  The ACPI node
+carries no consumer description, and the _WOV method on some boards is a
+template that unconditionally returns 1, so the driver cannot tell
+"present" from "used".
+
+Binding the function on such a board has no upside and a real cost: the
+probe path runs acp6x_init() and the runtime suspend path then gates the
+audio clock (ACP_CLKMUX_SEL = 0) in acp6x_deinit().  The block shares
+that clock domain with the HDA controller on the same PCI segment, and
+HDA can end up with
+
+  snd_hda_intel 0000:06:00.6: CORB reset timeout#2, CORBRP = 65535
+
+sometimes without recovering.  This is the regression analysed in
+https://gitlab.freedesktop.org/drm/amd/-/work_items/5529, which contains
+the amd-s2idle reports for df4148a5a3cf with and without the commit on
+this exact platform.
+
+This series makes the existing board list -- already maintained for the
+machine driver -- the signal for "a consumer is wired", and declines the
+device when neither the list nor the AcpDmicConnected property says so.
+Nothing is enabled, mapped or initialized and no register in the shared
+clock domain is written; the PCI core suspends the function after the
+failed probe.  Boards in the list behave exactly as before.
+
+Patch 1 is an independent use-after-free fix in the teardown path and
+can be applied on its own.
+
+Patches 2 and 3 are refactoring only.  Patch 4 makes the probe decline
+unlisted boards.  Patch 5 adds a read-only module parameter for boards
+the list gets wrong; it can be dropped if it is not wanted.
+
+Tested on a MECHREVO JIAOLONG (rev 0x62), which has no DMIC consumer:
+two s2idle cycles, no CORB errors, onboard HDA and playback unaffected.
+
+Changes in v5:
+ - patch 1: the defensive !yc_pdm_data path now clears the write-1-to-clear
+   status bit and returns IRQ_HANDLED, so the level-triggered line cannot
+   re-fire in a loop; the IRQ is left to devres instead of being released
+   with devm_free_irq(), as pointed out by Vijendar Mukunda
+ - rebased onto the ASoC for-next tree (7595ea9)
 
 
+MuXian Chen (5):
+  ASoC: amd: yc: stop the shared IRQ before tearing down platform
+    devices
+  ASoC: amd: yc: share the ACP6x DMIC board list
+  ASoC: amd: yc: ask the firmware once about the ACP DMIC path
+  ASoC: amd: yc: refuse the ACP function when no DMIC is wired
+  ASoC: amd: yc: allow forcing the ACP DMIC decision
 
-On 12/4/26 00:00, MuXian Chen wrote:
-> [You don't often get email from a18165943161@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> The IRQ handler dereferences adata->pdev[0], which is freed by
-> platform_device_unregister().  The IRQ is released only afterwards via
-> devres, so a spurious interrupt in that window dereferences freed
-> memory:
->
->    BUG: kernel NULL pointer dereference, address: 0x10
->    RIP: acp6x_irq_handler
->
-> Disable the interrupts and release the IRQ before unregistering the
-> platform devices, and return IRQ_NONE if the drvdata has already been
-> cleared.
->
-> Signed-off-by: MuXian Chen <a18165943161@gmail.com>
-> ---
->   sound/soc/amd/yc/pci-acp6x.c | 9 +++++++++
->   1 file changed, 9 insertions(+)
->
-> diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
-> index baf2baeb9952..a961e38c25ef 100644
-> --- a/sound/soc/amd/yc/pci-acp6x.c
-> +++ b/sound/soc/amd/yc/pci-acp6x.c
-> @@ -133,6 +133,8 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
->          val = acp6x_readl(adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
->          if (val & BIT(PDM_DMA_STAT)) {
->                  yc_pdm_data = dev_get_drvdata(&adata->pdev[0]->dev);
-> +               if (!yc_pdm_data)
-> +                       return IRQ_NONE;
-ACP uses line-based level-triggered interrupts. ACP_EXTERNAL_INTR_STAT
-is a write-1-to-clear register; until that write happens the interrupt
-line stays asserted. Returning IRQ_NONE here leaves PDM_DMA_STAT latched
-in hardware, the level remains high, and the GIC re-presents the
-interrupt immediately. The handler fires again, sees !yc_pdm_data again,
-returns IRQ_NONE again -- this spins until the kernel detects "nobody
-cared" and hard-disables the IRQ.
+ sound/soc/amd/yc/Makefile       |    2 +-
+ sound/soc/amd/yc/acp6x-mach.c   | 1028 +------------------------------
+ sound/soc/amd/yc/acp6x-quirks.c |  897 +++++++++++++++++++++++++++
+ sound/soc/amd/yc/acp6x.h        |    1 +
+ sound/soc/amd/yc/pci-acp6x.c    |   36 ++
+ 5 files changed, 945 insertions(+), 1019 deletions(-)
+ create mode 100644 sound/soc/amd/yc/acp6x-quirks.c
 
-The fix must clear the status bit before returning, and return
-IRQ_HANDLED since the interrupt did originate from this device:
-
-         if (!yc_pdm_data) {
-                 acp6x_writel(BIT(PDM_DMA_STAT),
-                              adata->acp6x_base +
-                              ACP_EXTERNAL_INTR_STAT);
-                 return IRQ_HANDLED;
-         }
-
->                  acp6x_writel(BIT(PDM_DMA_STAT), adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
->                  if (yc_pdm_data->capture_stream)
->                          snd_pcm_period_elapsed(yc_pdm_data->capture_stream);
-> @@ -355,6 +357,13 @@ static void snd_acp6x_remove(struct pci_dev *pci)
->          int ret, index;
->
->          adata = pci_get_drvdata(pci);
-> +
-> +       /* Stop the shared IRQ before the platform devices it dereferences
-> +        * are unregistered.
-> +        */
-> +       acp6x_disable_interrupts(adata->acp6x_base);
-> +       devm_free_irq(&pci->dev, pci->irq, adata);
-> +
-
-With the remove reordering in place the !yc_pdm_data path in the IRQ
-handler is dead code for the teardown race. The sequence is now:
-
-   1. acp6x_disable_interrupts() -- masks HW interrupt generation
-   2. devm_free_irq() -- releases the IRQ; synchronize_irq() inside
-      ensures any in-flight handler has returned before this call
-      returns
-   3. platform_device_unregister() -- tears down pdev and clears drvdata
-
-After step 2 no handler can run. drvdata is only cleared in step 3.
-So the handler can never observe !yc_pdm_data due to this race.
-
-If the guard is kept as a defensive check for other scenarios (e.g. a
-pdev whose probe failed and left drvdata NULL), it still must clear
-ACP_EXTERNAL_INTR_STAT before returning, as described in the previous
-comment, otherwise a level-triggered IRQ storm results.
-
-devm_free_irq() is not needed here. The IRQ was registered with
-devm_request_irq() in snd_acp6x_probe(), so devres already holds the
-release action. Calling devm_free_irq() removes that action from the
-devres list prematurely and breaks the devres ownership model -- the
-IRQ lifecycle should be managed entirely by devres.
-
-acp6x_disable_interrupts() is sufficient to prevent the ACP block from
-generating new interrupts before platform_device_unregister() is called.
-devres will release the IRQ automatically during the normal unwind.
->          if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
->                  for (index = 0; index < ACP6x_DEVS; index++)
->                          platform_device_unregister(adata->pdev[index]);
-> --
-> 2.56.1
-
+-- 
+2.56.1
