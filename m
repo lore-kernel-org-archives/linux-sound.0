@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401211;
-	b=ZL5t8vU30R+DLHPbgkMoFxbdP2e1Qm4rrRNWsRrm8ri4G9jIoNYHFKelKXe0Yajt03ck
-	 rFWzxCReyJCLJdPZSVtlZxKREA8ZSB9ppQ5n7aeH7A8ELPpXBraC6fyQlnC3/kgn/fOcZ
-	 ZPz6ZEOYw1w09w3cFb2fzaQawasAOspOMJ2V8wIIBDIEvDwDk3DwD3rBPAiAPnG90P/ZT
-	 ojeNN6GWpbQAZlCakooWFVtB/ykUaSzN+IKP+ojjj4TEZ1XSh8CDcFY9fRyxbLGdhIbMU
-	 mnLQSJeBS4uGIcWDzhJGL34W3rEqG8P8PBOUvtzJ377xeFo0EDM2VDApySCE8OIe/PA==
+	t=1796402750;
+	b=CJnjMzB3vs5ClekrMirkL8xH1zoYXyocI6O+yDVM3m4baFzb3LuHjkC0rzk+nIJQnVXO
+	 13VzzT3Y37Zw1p1d6qr+Unz1Q3Y3C68MbQfXCE4qIVuPYhRUhnho/DvmPO/udUgrTsfr5
+	 6zcSHLZJLvtEk/inonC2KI2vMWHexgNmhwJJqhHHM0Y0Bby5cB/0u3Mh88mQKZMI3gFZf
+	 wm0nse99lOCIbjYcdXTslAAPGXrvfwUn7I+HRbsS9savgtqAk8N/npyd+Nw7G3ItxqW6g
+	 qleP79i994WCEkWnT09WOd5h3qGy5kMGyUXx69ullo/ux9BoHmKl4gZOy24TzDrxzmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401211;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
-	b=SdNGuTV5X7u2w3kAcs5OmqqlPKHjRnBUrzI0f1tIFGsIEHGmwzpqsCMiqIfDCtB2bApv
-	 uB4Fs8E4aaGqqwQgODPacIooGUiAPKQ+yENdjCH0w9+Gi/j7OxJNjXjGiI8nq24AAl9JC
-	 FOOXDKYGF2q+DmiSi1s2y99QBvSjFLinM2fyNXM9dzrkQh4O2VVFvL/NAlFLJJiolohuC
-	 8lpqij8GTGQazS36xZbWN8weCfmFfPUrod+M8+fNZvOrRz+rmXwNc6WBXdfNiFGXK3SyF
-	 j1R3X6ut62708FVBBf/udrRrAGPAMqYeSzR0Hx2uxjrKf65QSikhSPs4mMT3BWTKLKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402750;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=4UOcJehuORTPscHa+mkkRbQ/WyBU0hYOSgujpTN2XgARX9ky4Hm1PLBqHKZadSDJUA8t
+	 M1sJbT1TFUBfUY9/ETPlURN38ZBRFh9YBL4UCVfwDtWbaNkTBQnBajOPzhDQ4oIdIO3mF
+	 0b+jn3Uq6aJFLeoFZTjrCrYAqJNRzDcNufF2eI7VkKNbuy1AZjmAKYeSiSuzabB8rT+Vm
+	 vWsTx9/LBBOPa7DQRE3tOnHxuUavwERxi7rEYiNad2BkwDqbiAE+NXqUaxc7YzWgA0ulo
+	 tq2Z8qrNS44hWwoYPpqWGjcLPfvOTKlE3uOFdiIhe0vn/TA0iHaYEm8nL+lwWeSQ+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED78606A322;
-	Fri,  4 Dec 2026 16:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D646606A322;
+	Fri,  4 Dec 2026 16:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D646606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C561F000C2;
-	Fri,  4 Dec 2026 16:20:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401210;
-	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xxkp8t107CM0PBq8AwXSdft1344+Hm9eYnvt9Sp1zcD0kSATSa+wZ3XIQvDcoX7P2
-	 9AsYtcZZdbbGhO7QZ56OPF8D/oB4wonj61YMLVaMmBs2Kq0kDGjuwKFVs3vy1vqMnu
-	 bRD8kEs6lufxZeLFelK6ngvQqrdfML79EFxL7z8yXgnzzt3HgfgTcYkS/25Lm3DKqA
-	 x90oeHcCYlGB4C2f4DPmsTJ3NSD86g1ixU87o/klAL7cYqce0BktcSdIH1JIDliAJN
-	 rwm3lAlxY04fMDcga2/KltqYcnRrmI+yx1ok4SN/u9GZIuA5T6vG7SXyLEk+zHc3jB
-	 ueIIEtqumnnUA==
-Message-ID: <sashiko-outbox-250176@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/19] ASoC: dt-bindings: qcom,lpass-*-macro:
- document less clock when ADSP is not used
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:20:10 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B01BD5D35C;
+	Fri,  4 Dec 2026 16:45:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796402747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=irwivej5mkC7+GOmBeGichTXOY8lW6ElLl6Ytb76TlZxBdYBRWwxn0wNGMxCKR+XzwJGjJ
+	2iq1RMu6b2rD6eSJ8R7x1uBPL+X/WZFKikOC4T853kypM6cFb7s1gmhRVNRNsiOkoLS+i/
+	8VK19keuB2X/WyNm1s5A1ZHcByzDQgU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796402747;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=sJlNzH8MMNsPN3wkOlCSo7zY7Z1B5/UxkO5yKoTHDnEgu7Af3X9KXl8nnKjSEtxmSpnM/T
+	YtaeFd5HEKgYS+AA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796402747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=irwivej5mkC7+GOmBeGichTXOY8lW6ElLl6Ytb76TlZxBdYBRWwxn0wNGMxCKR+XzwJGjJ
+	2iq1RMu6b2rD6eSJ8R7x1uBPL+X/WZFKikOC4T853kypM6cFb7s1gmhRVNRNsiOkoLS+i/
+	8VK19keuB2X/WyNm1s5A1ZHcByzDQgU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796402747;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=sJlNzH8MMNsPN3wkOlCSo7zY7Z1B5/UxkO5yKoTHDnEgu7Af3X9KXl8nnKjSEtxmSpnM/T
+	YtaeFd5HEKgYS+AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 67C941342D;
+	Fri,  4 Dec 2026 16:45:47 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id fRNjEDvuEmttUgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 16:45:47 +0000
+Date: Fri, 04 Dec 2026 17:45:46 +0100
+Message-ID: <87y0a5ro3p.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Cc: perex@perex.cz,
+	tiwai@suse.de,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH] sound: Add a generic result header
+In-Reply-To: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+References: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,55 +110,76 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: sound: qcom,lpass-tx-macro relaxes clocks minItems
-  for sc7280
---
+On Fri, 04 Dec 2026 12:41:22 +0100,
+Sreeraj S Kurup wrote:
+> 
+> Add include/sound/snd_result.h to provide a common result
+> structure for sound APIs.
+> 
+> Some sound APIs return unsigned int values but also use
+> negative error codes to report failures. Since the return
+> type is unsigned int, negative error codes are converted
+> to unsigned values. This makes it hard to tell whether
+> the returned value is an error or a valid result.
+> 
+> For example, returning -1 from an unsigned int function
+> produces 0xffffffff, which could also be a valid value
+> returned by the function. This makes it difficult to
+> handle errors when the full range of unsigned values
+> can be used.
 
-commit 2e72798caf68b7d7f2a4800094a973b24d43f1bb
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+I guess this is specific to HD-audio verbs, no?
+Do we have multiple such cases?
 
-ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not=
- used
+> The new result structure uses a type field to identify
+> what kind of value is stored. It supports error codes,
+> signed integers, unsigned integers and pointers. Helper
+> functions are provided to create each type of result.
+> 
+> This allows sound APIs to return errors and different
+> kinds of values without using special values to indicate
+> errors.
+> 
+> More result types and their corresponding helper
+> functions can be added later as needed by other
+> sound APIs.
 
-This commit updates the Qualcomm LPASS RX, TX, VA, and WSA macro DT
-bindings to allow fewer clocks when ADSP is bypassed, and adds optional
-power-domains to the WSA macro binding.
+I'd like to avoid this kind of things.  First off, having a union of a
+pointer and integers can be dangerous, as they can be different sizes.
+And, for a pointer, we have already solid macros to deal with the
+special pointer values indicating errors.
 
-> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.=
-yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> index 6f5648a973cd7..093343f96f67d 100644
-> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> @@ -42,11 +42,11 @@ properties:
->      const: 0
-> =20
->    clocks:
-> -    minItems: 3
-> +    minItems: 2
->      maxItems: 5
-> =20
->    clock-names:
-> -    minItems: 3
-> +    minItems: 2
->      maxItems: 5
-> =20
->    clock-output-names:
+Then the rest is signed/unsigned integer, and we need no special
+macro.
 
-[Severity: Low]
-Does lowering the top-level clocks minItems to 2 unintentionally relax the
-clocks constraint for qcom,sc7280-lpass-tx-macro?
 
-Unlike the other compatible branches in allOf, qcom,sc7280-lpass-tx-macro
-omits its own clocks sub-schema and inherits the top-level minItems.
-Because SC7280 requires mclk, npl, and fsgen in tx_macro_probe(), a
-2-clock node would now pass the clocks check and fail at probe.
+thanks,
 
-Adding clocks with minItems: 3 and maxItems: 5 to the
-qcom,sc7280-lpass-tx-macro branch would preserve the existing constraint.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
-50-el2-v3-0-8384ef0ac751@linaro.org?part=3D5
+Takashi
