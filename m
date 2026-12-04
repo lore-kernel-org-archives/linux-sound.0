@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648103;
-	b=gsm5o0FkV5B5BiIQefLjJZECHunOTjYrasCZS76UhssEXNiU4U6ovsH9MLMyJGKHmUd6
-	 DSTO5rA9piuaK+N60++Ql1TkVOXiQhI4yok3ed3f7hkHTZFIkGTUYvPatPtbAQq+aXWDS
-	 iMkH0O6c41sol4dKwsCyO3i4f9FdrTOC9/dMj9mR029t7dUeNfSUi/iSoeURbN9AYObhu
-	 mx5ocicRaVs11Vul+c8iviEVcW0OUxm/KTz8WmjtfdjktDMuyUODH9G4Uq3SHZ8TgANAY
-	 dhsk86gKaK5z7eK68MSt78TPbPkTCXzAhPT87F2WedYsJ8ivys2hVGreduWdRDf7SlA==
+	t=1796648115;
+	b=jWvHyIsgQKpzMuFojo5E43XKGmlNiLp0ULCj0XjpvLo+83qb2LuQV1JfGuEX6bsaoQ4h
+	 RTBSZ3O8rBQi/rV2OjdrVyKPtCyoqdlNoklYjqHzIe5p5AB/6RLun/RU9w/uJMOLx4+qI
+	 EXwxkk6MqHwk7U2I3yyfZe0zJLJatHWoTrAsEhNA31uglTBFor5p8V9gKhUNWS57Di01N
+	 UnNpbtpu87Lq92HD23kPkf5hWmyzQ69s3m0dEKhiOI20hpcjMZ15+ImSvRc5Uhxn+Wzb8
+	 PPFyeWiCBMV0yBcYUAukNSwxe1UgTEknlIu/jE6wEKrt+hWPxeimlkXH5CfruNIB0Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648115;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6zFqtWUImgpFiigB95qvZyvgVoZ+uvXY+0vsiXenrS0=;
-	b=tuwrVfxYioX5g8OYuR4ziXW3Kx3gKyHhH+IVfSZp96TYw6+s7XoRrYwEJ+sM2y5CG3E2
-	 K5QHB4SnFzrZVj3pkmcOfklNErBqUnqADYEJwlwJxGt3CobVdWfOMQrrgvhEKxt6gja7C
-	 cNCE7jIOswUaD0NTIEBKqYzjCzrXdsbgjTlbr4f4l2K1sbF1pXSol18AsJ1gbLZWTPo2K
-	 wr4nO7vh/dBKBGhIHGJuxsAel9dqsvEfFK/RulcRAVa24nPhp/CrxbUH5CQfREup65Rzf
-	 oCllvw3lMuFRfX4TzFB2XqPC3o4mhxaeGXaHxh8aVZ26RZtaShRdmZZD+PcGF5Pi2NA==
+	bh=w22Nnhzt4RYcI8Az6HXH5WwxAy4+Nyt9XJZOrQYYL5s=;
+	b=rRH+kCQGiuJMbn9W37MVXVZCbuyJxFWNKlYsiLZLqkCjez4qqrJvhdnw2y//2VnosmBc
+	 CLb2w0I6bThxUBGv8xyn8avsa7Ej7cd+tExvyX1XqseJ4nUGqlAVkSmtKWiSGtzQocUPh
+	 s7ljy0DyzNQCk49FMdoZvCyAiLvBHWuBp+eOQQcMuqgRAwOvEl49B6w/4ksHWnijmeoSd
+	 XDFIw+uv3r+fgblAuG+xcMEa4NwHMmKTM9arDzEeLn5AADVVTljE5bo63EKbs+JDSyoQE
+	 1lM+3S3IBQkgLUIU26KFiw5GyAeFuW6WHzqFnRwJ2rWGwB8GncUF74AuqMg19zdXPrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmEqddaQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZJGosWK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C31606A31D;
-	Mon,  7 Dec 2026 12:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7AF606A326;
+	Mon,  7 Dec 2026 12:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmEqddaQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989B1F00A1A;
-	Mon,  7 Dec 2026 12:55:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZJGosWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39B751F00A14;
+	Mon,  7 Dec 2026 12:55:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648102;
-	bh=6zFqtWUImgpFiigB95qvZyvgVoZ+uvXY+0vsiXenrS0=;
+	s=k20260515; t=1796648115;
+	bh=w22Nnhzt4RYcI8Az6HXH5WwxAy4+Nyt9XJZOrQYYL5s=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jmEqddaQcRdHQC+d2+hY7xEPRkBa5Ay6nR8d2tnAWCwnN9qvvtH3pCaBK7w25LVgQ
-	 GaTZsOYja550MTNf/yyt23wJt2GPMS3luNu/03tLXauq6bvz2vWSZdX7n6wCc6LzfC
-	 wqbT0kPk1YnMwdOe4sk2wG5sKAuiP5Z3oDDOEZ9Lw9o5nPTGyznHxMKrrY18zweT3H
-	 Qmc9JSHragJqpX58HJ3QyT7EVPZH/+LygKp9JK48/6q7oIWsVntIqDZNPV5R2LOiHB
-	 ymvBN3hdXH2jgcT1vljjV4Rr++uQUu+zmI8JzRKi2rQB8RxIYuMPhuO8GDP2ysC3BC
-	 mVrNYP/ExOuwQ==
+	b=OZJGosWKXKmEtvoNC4UFYfW6Y/cjgOyDDxmeUSEnLf3UWDiqT6hC06NeiGvoCWfMy
+	 mZXhLv5VoB4xIyrNTJbAOw/T6mv5HVsNNwcsqg6fNw5nTecmvlFpb0/96pHGvRFVtz
+	 88icLpukq/K1PpDhgjQan6WKiXO1Fv+MvMJVGoelMcppfpH6rPIsV6ugQmX1yzC07s
+	 Su6ehOt00JO1jQgWEeCHt73mu4v7IHIFI59V5SzK8Jkb52tn7U6yOVeViNrCB14A+I
+	 1QmBfHQ4b2mWqpKcGQYbGoyLKb2QEWc+AFDeY1UFKWMgyhUwZiBjy3eIJuFSa0esRK
+	 EOE0vwiXtVp4g==
 From: Mark Brown <broonie@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, linux-sound@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261201094343.26675-1-phucduc.bui@gmail.com>
-References: <20261201094343.26675-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH v2 0/2] ASoC: stm32: spdifrx: Fix resource handling and
- startup
-Message-Id: <179640683479.164407.13426494504969365464.b4-ty@b4>
-Date: Fri, 04 Dec 2026 17:53:54 +0000
+To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
+References: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
+Subject: Re: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
+ enabling runtime PM
+Message-Id: <179641005737.164407.4973463250856589939.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:47:37 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,28 +65,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1529; i=broonie@kernel.org;
- h=from:subject:message-id; bh=i6FLM87OfUoFuKDHVzJWDknpq/yYJH+3rvAT8UxHRbs=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1iwK1J+ryioesYZf2/lDfvOH4u9bOoV43n29N6mZ4
- 0VOhsfMjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEbTnDXymLuZ0/Xd/1LmQ4
- 2FX85J1n+b2377/auFv3fXYM+9rfZMXI8NhBwmKbTcs7hcPnRB/ZSsVqyCx8u5cxP2rewU5r1n2
- cHAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1166; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=QLYK/dh9CVdYaTupLoPTu8N+rtPncbibcHinTpBnE9s=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1qyPX26Z9vCOzb8FJR/5ucWfxbG/vebatukbk4qjs
+ af9T0b2jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyE3ZCRYdLpz/9WTGPPlKks
+ 5Fe41VOQmHT2eOqM6xUlCb0l4WuunGX4X6GrNb/Hw8PKfXn28SenXzP/XH//RebvVSeeHvJ6OS1
+ 3LxMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 16:43:41 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: stm32: spdifrx: Fix resource handling and startup
-> 
-> From: bui duc phuc <phucduc.bui@gmail.com>
-> 
-> Hi all,
-> 
-> This series improves resource management and error handling in the
-> STM32 SPDIFRX driver.
-> It also ensures the clock is enabled before setting the substream
-> pointer.
-> 
-> [...]
+On Sun, 29 Nov 2026 18:58:22 +0000, Arun Iyengar wrote:
+> ASoC: rockchip: i2s-tdm: Mark the device active before enabling runtime PM
 
 Applied to
 
@@ -96,10 +83,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: stm32: spdifrx: Use devm helpers and drop remove callback
-      https://git.kernel.org/broonie/sound/c/ca50658417d5
-[2/2] ASoC: stm32: spdifrx: Enable clock before setting substream
-      https://git.kernel.org/broonie/sound/c/70659284d20e
+[1/1] ASoC: rockchip: i2s-tdm: Mark the device active before enabling runtime PM
+      https://git.kernel.org/broonie/sound/c/b8b4b5b0bf11
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
