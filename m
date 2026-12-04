@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400814;
-	b=eYkv/4ejNokwfOYthpw1nz2BAUF8Eido/ZJsXmxDjmubHC2d25G+FtGMuBIMcjGArORR
-	 Ep4UC7Y/5z5AS9PY0JU8v2OGXIjCXwOtlBktyY/hP+mtwSiGAYG84+wA8lgBHIohyFDkm
-	 +ugCCcx9bo5sLKH1ZSHq1arY4wH2lpbWcwn7RAk7twCLi2cNyA9GrJdNkIugPUx1S1lnF
-	 MPczXu7eSdP1Gv456xkk97r0Ziu1rxcjnK1aHQaArLZ5YPiabEzPmt+8+DbUI1ppDM7Xl
-	 QyWio3l7xJz1IWLkeWJ/3IHcVDShBr2Tdql5xy3WlqC3RdGNueE+chm/Qyiv9aA4b5Q==
+	t=1796401211;
+	b=ZL5t8vU30R+DLHPbgkMoFxbdP2e1Qm4rrRNWsRrm8ri4G9jIoNYHFKelKXe0Yajt03ck
+	 rFWzxCReyJCLJdPZSVtlZxKREA8ZSB9ppQ5n7aeH7A8ELPpXBraC6fyQlnC3/kgn/fOcZ
+	 ZPz6ZEOYw1w09w3cFb2fzaQawasAOspOMJ2V8wIIBDIEvDwDk3DwD3rBPAiAPnG90P/ZT
+	 ojeNN6GWpbQAZlCakooWFVtB/ykUaSzN+IKP+ojjj4TEZ1XSh8CDcFY9fRyxbLGdhIbMU
+	 mnLQSJeBS4uGIcWDzhJGL34W3rEqG8P8PBOUvtzJ377xeFo0EDM2VDApySCE8OIe/PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CJQbzePNDCWbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=;
-	b=pJjaobrkgOljUTLkjeJEcyVQXCtN+lW85WV5J2DxdSMTfSasbwpa2cNKWFqbORHch6cL
-	 AkqLz0H8E3ldHSlmdjHYVZV4jJce3n2Gr37QbUYuxE4ug4fA36qBc6xU7tpbQ50Z/YqbL
-	 p5JHHkCFBOrYe5dZW4Mg/Oz/xDF/Gc57uj9lIRfUQn2RGdTNcFbkOaflWfC9XNgvhZmlH
-	 1Wcknv/Wdj/U3k+yNpmJKPL65feZn0P9ZM78/ULsclXcqcJY/o4lV5X9pbpaus1lHni96
-	 8DzhrfXqwSxLHfZ8HNuhavnvizK8Or6iL0DyBAyh9eoLHyKSec6rNrz2BHQTWtNOAMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
+	b=SdNGuTV5X7u2w3kAcs5OmqqlPKHjRnBUrzI0f1tIFGsIEHGmwzpqsCMiqIfDCtB2bApv
+	 uB4Fs8E4aaGqqwQgODPacIooGUiAPKQ+yENdjCH0w9+Gi/j7OxJNjXjGiI8nq24AAl9JC
+	 FOOXDKYGF2q+DmiSi1s2y99QBvSjFLinM2fyNXM9dzrkQh4O2VVFvL/NAlFLJJiolohuC
+	 8lpqij8GTGQazS36xZbWN8weCfmFfPUrod+M8+fNZvOrRz+rmXwNc6WBXdfNiFGXK3SyF
+	 j1R3X6ut62708FVBBf/udrRrAGPAMqYeSzR0Hx2uxjrKf65QSikhSPs4mMT3BWTKLKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08A9D606A32F;
-	Fri,  4 Dec 2026 16:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A9D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=CJQbzePNDC
-	WbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=; b=KgSUNTPSl/cT01xsW5RNujNKXf
-	6Hi4YX/yPkO1mA6204OzNiDEAycppaymWqaR6y0L0aow3cs4dlSVbgC4Zuzvlf4d
-	P5Hv/VpnBp3DV8R7fhxHUJEFU3jr98WBNFprlkfl3pVUJgLlnjwVT2khif/uNDmD
-	JzubgL3OIlCZilh+0=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmLwKn5hJrcTeNAg--.43756S2;
-	Sat, 05 Dec 2026 00:13:27 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Takashi Iwai <tiwai@suse.de>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: line6: Fix endless MIDI transmit loop on closed substream
-Date: Sat,  5 Dec 2026 00:13:27 +0800
-Message-Id: <20261204161327.16858-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED78606A322;
+	Fri,  4 Dec 2026 16:20:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C561F000C2;
+	Fri,  4 Dec 2026 16:20:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401210;
+	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xxkp8t107CM0PBq8AwXSdft1344+Hm9eYnvt9Sp1zcD0kSATSa+wZ3XIQvDcoX7P2
+	 9AsYtcZZdbbGhO7QZ56OPF8D/oB4wonj61YMLVaMmBs2Kq0kDGjuwKFVs3vy1vqMnu
+	 bRD8kEs6lufxZeLFelK6ngvQqrdfML79EFxL7z8yXgnzzt3HgfgTcYkS/25Lm3DKqA
+	 x90oeHcCYlGB4C2f4DPmsTJ3NSD86g1ixU87o/klAL7cYqce0BktcSdIH1JIDliAJN
+	 rwm3lAlxY04fMDcga2/KltqYcnRrmI+yx1ok4SN/u9GZIuA5T6vG7SXyLEk+zHc3jB
+	 ueIIEtqumnnUA==
+Message-ID: <sashiko-outbox-250176@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 05/19] ASoC: dt-bindings: qcom,lpass-*-macro:
+ document less clock when ADSP is not used
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 16:20:10 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,81 +60,55 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAmLwKn5hJrcTeNAg--.43756S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7AFWxKFyDKF4UZF4xKr4UArb_yoW8tF1xpF
-	WrKry5KFyDtrn8uayDtanagr17Za18t3srKryUJwn0vF15X3ZakF40q3WY9rWakFW09r9F
-	vayqyr9xGayjkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUssjjUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0JAwAAs+
 
-line6_midi_transmit() moves data from the rawmidi output buffer into the
-driver's MIDI buffer in a loop:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: sound: qcom,lpass-tx-macro relaxes clocks minItems
+  for sc7280
+--
 
-	for (;;) {
-		...
-		done = snd_rawmidi_transmit_peek(substream, chunk, req);
-		if (done == 0)
-			break;
-		line6_midibuf_write(mb, chunk, done);
-		snd_rawmidi_transmit_ack(substream, done);
-	}
+commit 2e72798caf68b7d7f2a4800094a973b24d43f1bb
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-snd_rawmidi_transmit_peek() returns -EBADFD when the substream has been
-closed or its runtime released, but the loop exits only on a zero return.
-line6_midibuf_write() turns the negative length into a no-op and
-snd_rawmidi_transmit_ack() fails without advancing the buffer pointers,
-so the loop spins forever.
+ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not=
+ used
 
-That state is reachable when userspace closes the rawmidi output while a
-MIDI URB is still in flight.  snd_rawmidi_drain_output() skips the
-driver's drain callback when the wait is interrupted by a signal, and
-line6_midi_output_close() does not stop pending URBs.  When such an URB
-completes, midi_sent() calls line6_midi_transmit() for the already closed
-substream, and the CPU stays in the URB completion softirq without ever
-reporting a quiescent state.
+This commit updates the Qualcomm LPASS RX, TX, VA, and WSA macro DT
+bindings to allow fewer clocks when ADSP is bypassed, and adds optional
+power-domains to the WSA macro binding.
 
-Break out of the loop on any non-positive return, treating a negative
-error as "no data left", as was already done for the receive path in
-commit d683469b3c93 ("ALSA: line6: Fix endless MIDI read loop").
+> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.=
+yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> index 6f5648a973cd7..093343f96f67d 100644
+> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> @@ -42,11 +42,11 @@ properties:
+>      const: 0
+> =20
+>    clocks:
+> -    minItems: 3
+> +    minItems: 2
+>      maxItems: 5
+> =20
+>    clock-names:
+> -    minItems: 3
+> +    minItems: 2
+>      maxItems: 5
+> =20
+>    clock-output-names:
 
-Fixes: 463a20fd3481 ("ALSA: rawmidi: Check stream state at exported functions")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- sound/usb/line6/midi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Low]
+Does lowering the top-level clocks minItems to 2 unintentionally relax the
+clocks constraint for qcom,sc7280-lpass-tx-macro?
 
-diff --git a/sound/usb/line6/midi.c b/sound/usb/line6/midi.c
-index af01b649393c..9a0234834eaa 100644
---- a/sound/usb/line6/midi.c
-+++ b/sound/usb/line6/midi.c
-@@ -48,7 +48,7 @@ static void line6_midi_transmit(struct snd_rawmidi_substream *substream)
- 			   LINE6_FALLBACK_MAXPACKETSIZE);
- 		done = snd_rawmidi_transmit_peek(substream, chunk, req);
- 
--		if (done == 0)
-+		if (done <= 0)
- 			break;
- 
- 		line6_midibuf_write(mb, chunk, done);
--- 
-2.34.1
+Unlike the other compatible branches in allOf, qcom,sc7280-lpass-tx-macro
+omits its own clocks sub-schema and inherits the top-level minItems.
+Because SC7280 requires mclk, npl, and fsgen in tx_macro_probe(), a
+2-clock node would now pass the clocks check and fail at probe.
 
+Adding clocks with minItems: 3 and maxItems: 5 to the
+qcom,sc7280-lpass-tx-macro branch would preserve the existing constraint.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
+50-el2-v3-0-8384ef0ac751@linaro.org?part=3D5
