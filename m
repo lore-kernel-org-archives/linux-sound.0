@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399609;
-	b=zGUYzS0wPURWk0YWBD54pGxH7mgqCimDk3oZ8FNISJsI8K3WFvJLNVmcdgmqSISGxs+x
-	 83iDYLIkh6mtT3pSO0EcZ0XPvQQYBDMuf1r9tfIY3xLDfxbxOUd9kizPEOekSz8BWqxgf
-	 dm63Y8OxWNRyGCThrueZcNMvh3MErK5/30Km+WlZiBvJ46R53nfKd05/1nQCmrl/JpLtH
-	 bb0fCF0bs6a33S67AJ5H15bVkeJph7Bl/EmnX3dk6HHrSuS5VK5ejro8yyDHmBTZXKVrA
-	 xI+Wk7FAqoK+0Xg/Q+r9lItRH+T5BBvRHnU/QWlg65ccmS6aFvkRbDN/Gb01h53LJyw==
+	t=1796399610;
+	b=AXKrU38IJMz86CjMkppkUy2m+1gJuRROROXXDl49xbuV526E7J0DSpgl62DAgwt0w9r6
+	 sR3eglDIQlf6M3HVKNbcBuPZwaFetLOXDK8ori+kjNhmgPy1gUKptWvE1OsW/456lmj9z
+	 llNP0Zg9HiOe/tHdkHLu091runBod9yKfilO/4BCnyeXEQXEllkIhwp+nczw1rVOo6mop
+	 vTabxukcSkFQemnm8UJ87cgd4td7U5EovnL3Px9YFtm/EE27sNaiD1m5mxoXPxpwgSaS5
+	 KzpXyn209m2YKMHylJSkVH5vYOwnAY7oMxZUBUkVNpAUKr+sf5Rtw5J/WLNYxuq+WGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Jntyle5OgRJ+hT8ZRNEXVS+S8cAzXixIAJUohDxAM3s=;
-	b=eU8hQ4anMH9HRoO07kjJ3dNdJDXuhx54QG1xYnHBGnw3yUwbkLohn0thSaSuqaUU/KCd
-	 qQMl79ojSOL/H2uqkusMQlXZ6LZ4zmWm1NyAIGBXQh08K0SjTSwNLGc3W+2pIU8s83mhY
-	 iVu2ld1WZXiEUgd1MCyoclP4ZUqnKnXT6iRsfqeb2orlAr4yzerhB/I/fIyFQbKSlHfSt
-	 JtwV6z1fgOjcMc4n9TripJ+s+8gS3gozXVXjzc1qE5kgAEuMYJ5fcq6OZqgGa5PU/Ydfl
-	 o9mZ4TH/dqWb2FJ2kQn/7wiBt7b8zznyteATsNx/ryJnsamLPRjJF9yOM2N+5NhYZiQ==
+	bh=3q1hrYeE0wOw8FAjfGdNFbJ1/Byv1CABMy4Cn46oU3Y=;
+	b=W/REw/MJYbEFM8JTWWIb34QTfALOWnnXOT1zJm5P/0hazB9bsyyb3mzAaqOfgfrODmkF
+	 S3hnU0tm2EumKjHa7FrzbROxbkNyO1PL4YeGg/wR8DH3j14JaHeHDCb3xKhqZrnEw2OFv
+	 eH2jt5Nc00q/RdpAQY1p40hhVayP3hjvGmbMAQtGSo5WgD9gj9F300LJEaxULCb6WobHz
+	 mDhTKKK6y6WtvbUMcbPD6DiiFpfHAPOdKIje2iip5lCs+REih2Uasr9ZAaROVM5k1ZZWt
+	 AchlM/vw6Z9nSHtuRmh1KnF2C20wqG1FR077nuVj4SH+NkED75DiUqFVFn+Nck5bvVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ePn7fCPz;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GmP8+HXX;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA2A60A2601
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 15:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA2A60A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C5760A2619
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 15:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C5760A2619
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ePn7fCPz
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so674428f8f.3
-        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 07:53:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GmP8+HXX
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso917882f8f.3
+        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 07:53:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399607; x=1797004407; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796399608; x=1797004408; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jntyle5OgRJ+hT8ZRNEXVS+S8cAzXixIAJUohDxAM3s=;
-        b=ePn7fCPzX4V/myYaWg2IuIPX4XAU7VURXjIosfD2/cKJWbTD9kehzzr/WOVE/qEkml
-         lQe0wys7xZC7Nenthg1/PBlnYASJ7XG3MTV4+KYIFDkSBSNEV2aWrd7H8sGtuQcFMdQq
-         EPFS0R5nK3exX44GuqBagNZ2jNilHXdVd01JfKZEWw3QeaTNgEV51e+wehi52dD3WIOk
-         D4oRz8bDtyPk+gRbvgzgOhfEw8PuVmwhP72Hn6WUU0sPB/FDwol3TJRqxq3YZm0Wgzr7
-         TCG5RrbNM7SncN93MfRFb2xj4wZK9sgLQzFngIPpMyN94e1ulHEokwCNLCJIz8XdVqL1
-         +SuA==
+        bh=3q1hrYeE0wOw8FAjfGdNFbJ1/Byv1CABMy4Cn46oU3Y=;
+        b=GmP8+HXXZ7AbK4JaE5rKaOjqC3eDoFk1+1r8KbtxjOJDGmaADt3LnJRD4k9jKMUo8l
+         bUjro2KEzyCZekgU7nz/B3GnzT4qr7X8yLPojhC+8afPa3+aWVXK/MnQDqXmsUekbnGo
+         8U6ejGk7wrgkQVktuUSEyB5fLvnhZACzzzff+jjQ3394SkO3EjzXshhqhACveqLkGoWI
+         JKGIYviku0FssLF7REhKKHa2VsjM4UkFYgWQGf8egVvxwveP9Aw1G27c2Yrh8yqw121x
+         OlwcVtVIvMLYQjDDTwltzeXJH8c29Fiy/jPGjmJktAm+j5GisL5JFf8kyepIK9qXmVlZ
+         XdUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399607; x=1797004407;
+        d=1e100.net; s=20260707; t=1796399608; x=1797004408;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jntyle5OgRJ+hT8ZRNEXVS+S8cAzXixIAJUohDxAM3s=;
-        b=1hPN8whsvSCavg0pEqxol2SNk5k1ceg7KDNSyBrZDInL7tl1zdw0djg5hfy1FrxQHa
-         QfEDEnY+kHXZFuJ1UbE5XLtTLx1zeVOQnOHUyAvZR46eBEYwk5JfIbQuJGPFfuRPAUGi
-         T9GOGzsFIKU13SOtcpsu4uB6RO3tjXYeZTNUCUbnB5CZsq+5ej+JBdyeZtAkpzIgWspB
-         AAmm/v6Cw8KHniDgGoc+9v+U0jdNBlhDc4Rr+efb0LNZFKm+jYUw7Vs6WR0wJ+hWm19V
-         n0mVWaCImC0tE+B0CifGi1LeurhMvj8wMOOdmHXo3da7y5JkVYcxr54bKDcRTgeUciX5
-         WFlw==
-X-Gm-Message-State: AB4q+uEwv0f1HJHmfiIRjjQEEjL+5JmIes/EI5HMdf8tbaBPVbYkxE9k
-	FW/0b0BlG3a6mS7fIfzVu5woeYQZlWiVR9YAPVs2ibMMZTjdqiBLS6kMDG8B1Dvnv6Y=
-X-Gm-Gg: AZFdTZe/MyYt3dCYAH2+h5Ds+jd9UjIUejwfxicDShjBS11zxC4+jPolznsLeSHKjcG
-	G6WF7z3lDbITeaiO+3DDK0ZFqaLiztkvRFLTSPZU+ztHFIOs2p9W3gCRRDjgVRE4lRtOzSRMkg0
-	uHnql+42sV2L+uLGo3FjwlIqSajjlYQ5q0hnl1EwjNwczsvpmAxWs8SYouNoNGTDJ827U49nmCi
-	M6BzMt89niaYpI3QOB1tZ/gox8mHc5jedwVDYSL7pkBgxqEPiRLQHFM6SyO9itCl6y1jCoTkk+5
-	CUerkMkBiPUPTZlOAzZd8b+UTNDzGKZnk/YMhaoWCe3cqH4uD4hhVYc8MDiH8ZRPTdKmOSZQmOP
-	lUj5F4GzRUn31k8jZM17h4Kvdc5PtPwRCCEyOiLo1oDjs8wDoHPj9RRugSZNMlDYxprngo3vy8t
-	cCMo3nB5N6YFu3b6t/Xb5AUq6BAse4phlDHhyFH+yIoU3+v0BTtjkLgA3dc4KxPirAwZvBup+dG
-	H1kkvcRZRFzFm/hCBUjkQgiwZb4au2MYnWfvYKFO+d3Fh86Ghn7aGNQFQxGvs0RtekMJ4dUsJ1K
-	ddBmXWoYQr/N+V4IssjAs80meFXbPsKZNKIQ4E+UymbWRJDBmg==
-X-Received: by 2002:a05:6000:2608:b0:4aa:f018:e063 with SMTP id ffacd0b85a97d-4d1e909a750mr4125514f8f.24.1796399607142;
+        bh=3q1hrYeE0wOw8FAjfGdNFbJ1/Byv1CABMy4Cn46oU3Y=;
+        b=hiu0x/Be9Np9eMUGmCNE5W/jQ8u1o+bKAZCtoo0x2U7h5D6dhpsXV9A7jpiiWXFuzq
+         hPL2r/spllzuv2Q3x8SNVU2ISsFWSqkwFC6KHVwTvhvoI8K3PhhWMei4nlHiHCGjaM9d
+         PAQWqNw8AhGAYzmZq3JA2gJaYuGQr6Tan+D6gKr+pmzhxfVmQjJJYlANWxretkjAcYWU
+         pBeYe6u0LKIpt7d+dxJHRWxLv6WpOZiE0JyWKGakh34KmyTKkJfWglxGj+2TwAXWmfe+
+         hsR+jCJ9V0VyLU1/Xw+uhxFeRbMwiqR0gHniYRhmf+SbJlJZ0ASjHlMizxyhNnZ7Yomj
+         q12A==
+X-Gm-Message-State: AB4q+uGXQVr4oin+yIsYznVbCkqeenrp1TRKsYWCBR06mM6kOYN6SYXR
+	bvNqHR538TTlYKTgBrXyVrvjz0K0cJVZtHT09Odsmm1F+fCIB63ysqK43mA/yy7f4Vo=
+X-Gm-Gg: AZFdTZf3qGHNCsW/ANNk3Fn1Pb28BjGTf+Bn74zcT/cClAzpdqZliyStZXyhyDxpAqi
+	giq8AabldxMO5t22To23uQ0EMQDl615Ce6OX1ClHgOSYKN1pNvkM+wWCTIGvO0Mby18G3YmEo4w
+	Zy4LMKGjrf8aBLEGe5i/gF08R69XvzzQYaONkVeUMnLiGdYljQyu6hd5l3snGvwKEOp0AbxeN7I
+	4YeIh31bm56r8MIPuDHO5MqfZW31Y1fs7ShY4s5NR6OrUwM0HdkrJIattYWLH3LQRA+S8TJzyuP
+	CYe3Y+ZM57xnPUVdDR+thuf4qldspqh35XzWqVvCPSyLB8GrjRTjxu+FPQXqky/yYfPBF93lvzg
+	BNgKQyBslm2zzXNMUUfZhXoXzlRfwGzzVLSdsuSMeboZ2b3o247cdX1FDFhzWBO9Mb14ip1G+oM
+	augs5iUDc/yMj1sDlcDlxhY0K0xIRIl5wB5zaSvgtCF3vDIQnX1J7TJzpFKA6EbjQKPFMcW0Vmj
+	zjSPHUdHsfXPVvMstBiy80Num/mVQVs4dpFYXiya2pzl4zR+ZBvJC4HxkihrUAAUTzsVSz8HwZT
+	zK4o5fzFFFO1269bE6Vl/PzPDrgsYmXnXIyn9pvdIyYoUPQVwA==
+X-Received: by 2002:a05:6000:4208:b0:48d:df08:307c with SMTP id ffacd0b85a97d-4d1eb7d712cmr4350055f8f.44.1796399607977;
         Fri, 04 Dec 2026 07:53:27 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:26 -0800 (PST)
+        Fri, 04 Dec 2026 07:53:27 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:13 +0100
-Subject: [PATCH v3 05/19] ASoC: dt-bindings: qcom,lpass-*-macro: document
- less clock when ADSP is not used
+Date: Fri, 04 Dec 2026 16:53:14 +0100
+Subject: [PATCH v3 06/19] ASoC: dt-bindings: qcom,lpass-cpu: document the
+ SM8650 LPASS
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
+Message-Id: <20261204-topic-sm8650-el2-v3-6-8384ef0ac751@linaro.org>
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -109,193 +109,153 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5435;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3708;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=8mrtUqFKUzfZOV1fU+rwzVsNqmnbPbH2N59Ci1ppssQ=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHrrWbD+xqWrXYnE2cI5/23P81x9FNLJTI5Q1/y
- FsLgaXKJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh6wAKCRB33NvayMhJ0fxoD/
- 9oTxx7FGOuI525vr7Pu3EqokIUbT3AkOygX4MUK46+sgFy33cnZqu3kv0a3LGUoqdG3meWHbT3G6Nj
- FPxdGbTOmXV5tto5M1Uc6mouJzEqNKjZh1qGZ3w+0VJ20Gzi8T/RVwduWRbj+HMTGGqcEUwslWOmBJ
- ln/Ljbs+2dxojvsxu9r4CwEa3c3w4y5ZpEHHr4kAZKXO3qpt1AkMeBo4kLVmoq6l9I0x4Bv7YY1Z84
- 1BmEGsOhKMeekdS+TrhiQr6Shzi/Zfe1kmnC5nq3mMoYLNWrUgttSGQ0hcu0j32BhcGhXwkNN+qIbz
- YsBt+9p1r/mVAL6Oizrq/K8udGKfNDHLalhfPNzmVFs+TLq12vJW9fHh7xuvB/vBdxFfEZMzaoN7p3
- bvgVOXuLC8C+vSaM65b5NHspv+uo5RuWqXSlMVfN6d5Hw7TdY/driWIxO/kWcl4K4doWHIXTAwcVP2
- pOE+PagVaUpmm/L5h3+QUaY+5CCSX5tjJB+sTFEpxexdxY4/i0h0eA8sZCcnjaVMIddarU0aFdZ/AE
- YfeRxyJ6nysYiHQHfeVl2/MEyNrT+ax+EYv5PLxcJrZuLuPjblO9hY+MkPpabiVYiy7Uq/LOQlyo/+
- gRIYT717TO4Q1Ykn4W5dglkN+gJ5SYKuJ1dU1VQvch+0S/Im/1H7tDbcZ+UA==
+ bh=bULZy5kNz8tOJ5AClQBv9Ib8hoAuvrQ3kPpn1OA6mWk=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHsEbDo57KpPoUnyRGsv2nJJEiJbw86dDTPyisE
+ oI7hgT2JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7AAKCRB33NvayMhJ0VdOD/
+ 9COtBM3I4hbW761mfvgQplKHdXlUcKlS+PZ+gb27+DfXQW8XCPmjN+VnnSR50w5yTdtYkyD9IBJSRZ
+ YVIPhK1oSRJpNxRElYmhUhpZ4hwTFjs0xCTOnO36k8WK+KcuC5QRAHui1QfUHCEqZqyn3/7r3Nstao
+ dRP4/3e8Ssgkoz9X0gWqjV+gpHZdUY995zZjaef2czCGQYMclHHQdN/3EN0TofJj/fon63nJ8copdh
+ I35bwAOsqg7QvLTJdRFINdunl/eHpjin64MV7mwrnFPZ9wfHs4yvkkEuICID9ImE7jWk6OXk8qM93k
+ wfdrvKbZ7L1OUjj0F8cBfHJhBmimuG9P4EHfzbmt7MPrO8mOTLNNt05plcgHOoFWwPH/G3AIFqke7X
+ 7iMiRWP/KKTdO/M0ZSTPuIbflC/xa8nUPI8XV+eZp0uNwb7VpMrxXf6YmG906d+YhGOAL0d+1OC51g
+ 9hO1zNgEVTbZ2lWxMpKeNuuHwWyrm+/tS1/5sejqOhEOdSyFGdqmtc3cSmrsrH+82Es0SorEt4eQO1
+ xF54fay1pCaLU463Ag1dvxUUVvUAFqgY87IoTylRkk7LFolQfqILjs8/yog1/mxh6/VkpQr4lS2ke6
+ pPYr405C1lcmIpVRWCgTRrBd9xm2jhlcSRJa8xCWstjjDi/GoEpc2fQ5evDw==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-On platforms where the ADSP is not used and the RX/TX/VA/WSA macros
-are entirely handled by the OS, the macros blocks requires a different
-set of clocks and power-domains to replace the clocks exposed by the
-ADSP firmware interface.
+The SM8650 LPASS can be driven by Linux through lpass-cpu, with extra LPAIF
+instances, LPMs and clocks compared to the other SoCs.
+
+Document the SM8650 LPASS CPU registers, clocks and interrupts.
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- .../bindings/sound/qcom,lpass-rx-macro.yaml        | 17 ++++++++-----
- .../bindings/sound/qcom,lpass-tx-macro.yaml        | 20 +++++++++------
- .../bindings/sound/qcom,lpass-va-macro.yaml        | 13 ++++++----
- .../bindings/sound/qcom,lpass-wsa-macro.yaml       | 29 ++++++++++++++++------
- 4 files changed, 52 insertions(+), 27 deletions(-)
+ .../devicetree/bindings/sound/qcom,lpass-cpu.yaml  | 74 ++++++++++++++++++++--
+ 1 file changed, 68 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-index 5e1940fc3e9f..fc00ce1e739f 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-@@ -134,14 +134,19 @@ allOf:
-     then:
-       properties:
-         clocks:
--          minItems: 4
-+          minItems: 3
-           maxItems: 4
-         clock-names:
--          items:
--            - const: mclk
--            - const: macro
--            - const: dcodec
--            - const: fsgen
-+          oneOf:
-+            - items:   # for ADSP based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: dcodec
-+                - const: fsgen
-+            - items:   # for ADSP bypass based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: fsgen
+diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
+index 3a559bd07a79..f431173a0e88 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
+@@ -23,32 +23,33 @@ properties:
+       - qcom,apq8016-lpass-cpu
+       - qcom,sc7180-lpass-cpu
+       - qcom,sc7280-lpass-cpu
++      - qcom,sm8650-lpass-cpu
  
- unevaluatedProperties: false
+   reg:
+     minItems: 1
+-    maxItems: 6
++    maxItems: 8
+     description: LPAIF core registers
  
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-index 6f5648a973cd..093343f96f67 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-@@ -42,11 +42,11 @@ properties:
-     const: 0
+   reg-names:
+     minItems: 1
+-    maxItems: 6
++    maxItems: 8
  
    clocks:
--    minItems: 3
-+    minItems: 2
-     maxItems: 5
+     minItems: 3
+-    maxItems: 10
++    maxItems: 16
  
    clock-names:
--    minItems: 3
-+    minItems: 2
-     maxItems: 5
+     minItems: 1
+-    maxItems: 10
++    maxItems: 16
  
-   clock-output-names:
-@@ -138,14 +138,18 @@ allOf:
-     then:
-       properties:
-         clocks:
--          minItems: 4
-+          minItems: 2
-           maxItems: 4
-         clock-names:
--          items:
--            - const: mclk
--            - const: macro
--            - const: dcodec
--            - const: fsgen
-+          oneOf:
-+            - items:   # for ADSP based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: dcodec
-+                - const: fsgen
-+            - items:   # for ADSP bypass based platforms
-+                - const: mclk
-+                - const: fsgen
+   interrupts:
+     minItems: 1
+-    maxItems: 4
++    maxItems: 6
+     description: LPAIF DMA buffer interrupt
  
- unevaluatedProperties: false
+   interrupt-names:
+     minItems: 1
+-    maxItems: 4
++    maxItems: 6
  
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-index a5466e61b0b1..3f8d0b4cbde2 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-@@ -163,13 +163,16 @@ allOf:
-     then:
-       properties:
-         clocks:
--          minItems: 3
-+          minItems: 1
-           maxItems: 3
-         clock-names:
--          items:
--            - const: mclk
--            - const: macro
--            - const: dcodec
-+          oneOf:
-+            - items:   # for ADSP based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: dcodec
-+            - items:   # for ADSP bypass based platforms
-+                - const: mclk
+   qcom,adsp:
+     $ref: /schemas/types.yaml#/definitions/phandle
+@@ -59,6 +60,8 @@ properties:
+     maxItems: 3
+     description: Phandle to apps_smmu node with sid mask
  
- unevaluatedProperties: false
- 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-wsa-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-wsa-macro.yaml
-index 9fedd80532e2..432839f05c58 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-wsa-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-wsa-macro.yaml
-@@ -38,16 +38,24 @@ properties:
-     const: 0
- 
-   clocks:
--    minItems: 4
-+    minItems: 3
-     maxItems: 6
- 
-   clock-names:
--    minItems: 4
-+    minItems: 3
-     maxItems: 6
- 
-   clock-output-names:
++  dma-coherent: true
++
+   power-domains:
      maxItems: 1
  
-+  power-domains:
-+    maxItems: 2
-+
-+  power-domain-names:
-+    items:
-+      - const: macro
-+      - const: dcodec
-+
-   qcom,dmic-sample-rate:
-     description: dmic sample rate
-     $ref: /schemas/types.yaml#/definitions/uint32
-@@ -93,14 +101,19 @@ allOf:
-     then:
-       properties:
-         clocks:
--          minItems: 4
-+          minItems: 3
-           maxItems: 4
-         clock-names:
--          items:
--            - const: mclk
--            - const: macro
--            - const: dcodec
--            - const: fsgen
-+          oneOf:
-+            - items:   # for ADSP based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: dcodec
-+                - const: fsgen
-+            - items:   # for ADSP bypass based platforms
-+                - const: mclk
-+                - const: macro
-+                - const: fsgen
+@@ -241,6 +244,65 @@ allOf:
+         - iommus
+         - power-domains
  
- unevaluatedProperties: false
- 
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8650-lpass-cpu
++
++    then:
++      properties:
++        clocks:
++          minItems: 16
++          maxItems: 16
++        clock-names:
++          items:
++            - const: aon_cc_audio_hm_h
++            - const: core_cc_sysnoc_mport_core
++            - const: core_cc_ext_mclk0
++            - const: core_cc_ext_if0_ibit
++            - const: core_cc_ext_if1_ibit
++            - const: aon_cc_ext_if1_ibit
++            - const: audio_cc_ext_if1_ibit
++            - const: audio_cc_ext_if2_ibit
++            - const: audio_cc_ext_if4_ibit
++            - const: audio_cc_ext_if5_ibit
++            - const: audio_cc_codec_mem
++            - const: audio_cc_codec_mem0
++            - const: audio_cc_codec_mem1
++            - const: audio_cc_codec_mem2
++            - const: audio_cc_codec_mem3
++            - const: aon_cc_va_mem0
++        reg:
++          minItems: 8
++          maxItems: 8
++        reg-names:
++          items:
++            - const: lpass-hdmiif
++            - const: lpass-lpaif
++            - const: lpass-rxtx-cdc-dma-lpm
++            - const: lpass-rxtx-lpaif
++            - const: lpass-va-lpaif
++            - const: lpass-va-cdc-dma-lpm
++            - const: lpass-wsa-lpaif
++            - const: lpass-aud-lpaif
++        interrupts:
++          minItems: 6
++          maxItems: 6
++        interrupt-names:
++          items:
++            - const: lpass-irq-lpaif
++            - const: lpass-irq-hdmi
++            - const: lpass-irq-vaif
++            - const: lpass-irq-rxtxif
++            - const: lpass-irq-wsaif
++            - const: lpass-irq-audif
++        power-domain-names: false
++
++      required:
++        - iommus
++        - power-domains
++
+ examples:
+   - |
+     #include <dt-bindings/sound/sc7180-lpass.h>
 
 -- 
 2.34.1
