@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796347701;
-	b=f0NWGYfl0iOH7iC2D+rd3wzuzOKJy0l2wwfPsz3kdXoiTGwmAWzq94l+phAjQupgBpaq
-	 15AWtwWv5z1D0TysWj63Z6kRaf0uSDwYzroZuS4/3NOJsvDks5WpeZvPNcTqj2+rfPyVG
-	 l5yNjYk2zfLPZFxtpNJJWhXc7PjwQc+NRkf+5g3ejRkPvwX82yMDSWML7rTbvANg8om9i
-	 FUx6zneeaZQoRif61yvUZ0YxRM4/U1w1e6VS3l6UWZGkZ2F7nwY+nKerZBuz56pML9U0l
-	 q2JC86Y50RV7p3luIQ8qF7nJNj31d40oOQBJYs+z/p+hi+J3HILVwh7dLqWmvQtDTIg==
+	t=1796347808;
+	b=RzKF7Z2qzqFRYmTDaKfW/i+RoV/w17Z/KBMVAFvTIA5jOrDs+oE+vhI21bF5o4fz8UWv
+	 iZKOhkGiTSGcgKlc4ua9C+fKmZ+1fOTi3RFGwvD4vWvJgvI5XPkk9b3IjwqMAkfA7Bpma
+	 mELqdP0Jf2H6PNXKIb7LItC1gm4W9EaI4haeLhfgTU+qjegRx3jJPEaLRPvPxA5br6iT5
+	 c9HE13lcKdwIqOd32kBIeJo79KV9d0CbFk3UnwSKnty/S2Ah34ofGNHIxO/c6QkWll+6y
+	 yo41PdI6iCN75u47inF6RODMMpXwx/P6gr//foN+loHThW8UYiT9i6IHBqxgnEk1Iew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347808;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=av+rc/2nOJ4LYw68L3dEe83DQQ5ZcGi1xPzbr4/pXGE=;
-	b=Bx3BXBIpWFfNmqizyEmoZPoqH1O+PMCE8zAsiS5J3xTzfO9zCztHxbgBRglAPTuG7ype
-	 eyniKqODgLqDWLm2fo1TGBnntrIBWYeQ1cWP82m0+HG1ZhJ+RXLhmA6eRZCDT7kf93nON
-	 9i8gmDcAT2LuzWsLNRBLjM5eYIxhUC9n+dXtBDRoNLPPzWs7IfDsmNGlNSfbU1C34aFkd
-	 /dvju5mkLY1/50OP7d1mmbxESKIArodvSzmiYrGEEOWeJQwiv188HeEC5aV+MC+OWrDQe
-	 lV7OSbG6IQg2i31Gs6DQHSAmevaUgeN/WMJUDdqBJ1LowyFSFVoAOxstwVj35eIUBQA==
+	bh=T52O6XRtiwnu2xCXhgtQksuTPOyyxmxh1Df9WC/wn94=;
+	b=qbLRwfEdwpLrZLnB0nQasnO5ENVt0DxyHmT3+pwGefbizY/b5ts/MJ6zBubtMkBal4Kq
+	 qIE4eRyhF3//f4Qfa5YWn+CfbuCS4rTCR0rJoCQxpx1SUl6Ccwk03duGODpvA7H+QjSvX
+	 f7v8aAi4nRoXMGF0NFGRS9c1YONALhlQd+DCuQte/Gh6UW1MUhYe06BIyHQCQTQ3E9L6z
+	 arvvDVnKa0uCDEtERnJDGq/3Gc8PjkdImbJDz52+aSPPm3ooFi7QBUI6bx8cT/8UiWmaY
+	 5SJKdJLzO6AH/bfZqvzK/BoNsrW15b3BC8g52MCthoq5rstYMfP0km+gElyxGRgutYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VySZyHT3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhqhgWlL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A5F606A322;
-	Fri,  4 Dec 2026 01:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BF1606A322;
+	Fri,  4 Dec 2026 01:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VySZyHT3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhqhgWlL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796347700;
-	b=bmkEr3Wc/Po4l/6CajgjfeM38+zOp+8If1R/ZeyQsPQ38cpyHqywwMk6Y1+V6awv01F9
-	 bkXUM6GWcbn66GGk2ZHgKvYHoW3qN+Q9/00aQkZLcPsIpTscrNu1WIgLT4d45Q/DHyoLK
-	 ASLFtBp/2MW0jWTANyZVEBIyr7KrusdRxvTN1eYgIrHV9ZXFhOhobn4JNtEvGWxw6JyC0
-	 jjVzgwF7J5J6/ov+MQCg9ZubPsdPwKBh3EAafYJ53MZksuvyZC+g0IKzbspCIBwmzXZAc
-	 Ksw9Zbzv9jADN0KX91pkTtCZETcqx4p0ulE3GvHsA5guxjnN6HmHQkAMwOQ3QQ8DQhg==
+	t=1796347807;
+	b=VrZkDczhVdZt4EYvRXkp27mdlYXelgos2R0bbvajNn5V3hmqCSQlgB4c3/Xi0a5EgJOz
+	 yEeRzTen+bGWnh1kP5dj1luV//kXaqZAPGGr9ebXYWPAD1cHhqsC495g+yqgKcaXVU2ri
+	 XjFpnSFqTV3DYNOZLcAUeYpWT4hrzqPCYEOOdlUpIlBI1HDue6zppFjIgQW+BlUQObfia
+	 eUz75SpfLHKTYWlmV8mtlcNyMOqmemm/aMADQPiR5+ixeqCSP2/pm3ibS6PlRXr432mei
+	 ghoEddIvP+sq/kAfGD2uCWqot8MObcgAscvLiTDpQa4hd/RkJW1Uu5QyAe2OQfUaZ4Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796347700;
+	c=relaxed/relaxed; t=1796347807;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=av+rc/2nOJ4LYw68L3dEe83DQQ5ZcGi1xPzbr4/pXGE=;
-	b=3W/S8G4cRmExHkHsU6LWKJKLneoJSveLukwZ4JIA0IGlr8IIfzmOnh0zcD2LXYmpp2KJ
-	 9Xfle4IM7QmX5DKZohRWjjoyE7wRUWkwS/bz9bLIjN5uO4pAd7RqbIA8g2jNDsnJv907K
-	 3qFvUJ+s5WP5gHk3012bzwD0DT0Vr3EdsuMwZh87Bj/aG/RrDi/N+5WdbBul3Jk2WqKVp
-	 1/YonBaAr5cNTFECaX32PjiKubKhP7/8eBnc0Z1iJSgkbzWsakpxJrbWkvPeVu+RzqUcK
-	 UcrxAAojRKFbBXeAMSiOLSevdShkafTz1sApyVC/KjnK8ZYcqCbQ5WAibz6HycApqdg==
+	bh=T52O6XRtiwnu2xCXhgtQksuTPOyyxmxh1Df9WC/wn94=;
+	b=EFB9Np+g7sUbRFSZPxOOKbh2IZV+zu4P2yWLqmS4Rc9rAUHvYbN7ibD+KeiSMftiq+wu
+	 WXuirbzTndvpLAFTfMYrvUtB4qTGoOrYEdMbMMJIz+9j8I4F4XwRBkUx98NRaDyRFvRkJ
+	 LO8XxrM7Zpvef4z+nUQ+R/AQjlIYj3G4eGgINAPDRoAsCz8NVQEptcoQb7dYDPYSrHu8i
+	 iSrqIhAROPPyEHl29k0eHcbzNfbc7UARJrJQedhOkjUw8JrmyO/SfCmiiB4V3WSkvb9zM
+	 RnGFz+31UmpLBCdFfwFt1WZY5Ab5+h2BlByWfKKd0KD8JW0K9pW9tHWthWkQUCPjhIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 035051F000CE;
-	Fri,  4 Dec 2026 01:28:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 510AA1F000CE;
+	Fri,  4 Dec 2026 01:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796347700;
-	bh=av+rc/2nOJ4LYw68L3dEe83DQQ5ZcGi1xPzbr4/pXGE=;
+	s=k20260515; t=1796347807;
+	bh=T52O6XRtiwnu2xCXhgtQksuTPOyyxmxh1Df9WC/wn94=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VySZyHT3ry/ktMp/urVSmr4aNO1XsqZiLsIISLdK43D7B1XCINfffGepGnM7ghfeT
-	 KzBzFeMEsYEXhi01Tg+xc9PFat6ODFAzaPEU6UV5FVyPnvKUW0yID2kHj0KLI6QjHq
-	 2zyBdtntYRMpxHI9/H+tiBik0q1LC3aw0LYAj24LsCLID71aqDrQPItSTFU0ik7n7T
-	 EiYCSYY2Rx8eBdkhF32RdioEESTqb94nkWMXOWeenMQNZRO/H0Ouk45+1KrrIuPAAz
-	 JZnQIZzwYstiL+wSdG0fdXgrUoCLVtotbtk4rAFKWoLx83JAYpZyO9tFqeJB0gvkYC
-	 ieLk9oofFQxUw==
+	b=IhqhgWlLx31ZxRA0GdGUU+Sp2pu+BDbG7HgjogpP1qd/dmhn4HGbSaub7xFDwEMka
+	 I2XstnIZi2favp38aM+cHTdE8yxVLk5nNraGrMRelnKX25JKoHwS94ZLO+t5gjFV5X
+	 ItyxGlwTrforC9NrJTMHY9StoqHs2R0yAILvQie7Z4bZ+FKx00tgbFRt2/ow1ruKOw
+	 ephbIigs9W07aBy/BB727uGqA9Xxaxod3qEVqL2Ara5QZD19vOiqhAFx0NTBgMPXoN
+	 cKbEqA/Bz1DaU6FNVHjnmBk26g3v2pspw5QB5UCs+oJID5gaIrVH10fq23GF612Zo6
+	 QSRMQ2PiE5Aow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 84A8341D9A;
-	Fri,  4 Dec 2026 01:28:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D10D5421E7;
+	Fri,  4 Dec 2026 01:30:06 +0000 (UTC)
 From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 22:28:19 -0300
-Subject: [PATCH] slimbus: qcom-ngd-ctrl: Restore the interrupt and RX queue
- setup on resume
+Date: Thu, 03 Dec 2026 22:30:06 -0300
+Subject: [PATCH] dt-bindings: mfd: cirrus,madera: Reference the SPI
+ peripheral properties
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,20 +84,23 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-slim-ngd-resume-irq-v1-1-05a85b6da1fd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqEQAxF0a1Ixh2wShFxK40DPymNaLWdqAji3
- i11eHi8e4CSMCkU0QFCGyv/fID5RND0le8IuQ0GG9vM2DhBHXlC37UopOsUZvljYh25LK2rNDc
- QnrOQ4/2pfsvXutYDNcudgvO8AN8UM6p3AAAA
-X-Change-ID: 20261203-slim-ngd-resume-irq-32fef64ba481
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
- Fabricio Akio <fabricioakio@gmail.com>
+Message-Id: <20261203-madera-spi-props-v1-1-5a1d8e3d5289@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB3QiE3wKuIijdN2CtUwo1II3
+ t2oy7f4P4GSMCl0RQKhjZXnKaMuCwgfP70JecwGU5lHbaoGf34k8aiRMcocFV3rrAvWWUsBcha
+ FXvy/lv1wW9fnl8JyfmDfD+Zc/Hh0AAAA
+X-Change-ID: 20261203-madera-spi-props-85878c7877ec
+To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, patches@opensource.cirrus.com
+Cc: linux-sound@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347699; l=2114;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796347806; l=1642;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=7QX0Rblzm01AUo3o2MFaYAwX9qiOzV9i671LxWWpiDI=;
- b=rvT5f3jHwtnvwpKalZXZalk/HX5HDALhCiF4duxwXP35chzwc/TFIBLgfbYsaqSgYMxTYNVbG
- m+bJKsbh+gOCbkWmaoqM7F2pE6P3JKA1CnuKwdhpJu8YfFjpmbvtV0v
+ bh=Vi6hozFIgQMaEYzuCJSLCdexxuXJCp2ZH56rznsIS9g=;
+ b=3VjrW2NGOZ1cArZaffP0JdX+MNFmPl2y1BPOQb0Jex6hUIAN+o3U13PBc1qJ7uBUApJJxlo50
+ XwOPMHFXUsvAl0iZI7gA7knFi/wUnt7aPQX1+dn3ozXsMmpEIXI+avN
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
@@ -108,53 +111,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Fabricio Akio <fabricioakio@gmail.com>
 
-When the NGD resumes with its logical address retained, the driver only
-sets the DMA and the message queues up again. On SDM630 the NGD's
-interrupt enable and RX message queue configuration registers read zero
-at that point, so no reply is received: after the first runtime suspend,
-a message waiting for one times out.
+The Madera codecs sit on SPI or I2C. On an SPI bus the node carries
+spi-max-frequency, which the schema rejects:
 
-Program both registers again when the interrupt enable register reads
-zero, as is done when the logical address is lost.
+  codec@0 (cirrus,cs47l35): Unevaluated properties are not allowed
+  ('spi-max-frequency' was unexpected)
 
+Reference spi-peripheral-props.yaml, as wlf,arizona.yaml does for the
+Arizona codecs.
+
+Fixes: 2cb80529811b ("mfd: madera: Move binding over to dtschema")
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-Tested on a Motorola Moto X4 (SDM630), whose board file is not in
-mainline yet, on sdm660-mainline's kernel: with the patch switched off a
-logical address query after the controller's first runtime suspend times
-out waiting for its reply, five times of five, with it each is answered.
-
-The vendor's driver does the same when the NGD kept its logical address
-and its interrupt enable register reads zero:
-https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm-ngd.c#L1351-L1385
+No board in mainline has a Madera codec on SPI. Found with the board
+file of a Motorola Moto X4, not in mainline yet; the vendor's node for
+it, on SPI with spi-max-frequency:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/sdm660-moto-audio.dtsi#L235-L256
 ---
- drivers/slimbus/qcom-ngd-ctrl.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ Documentation/devicetree/bindings/mfd/cirrus,madera.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index a29e57303046..284a9e3cc2fb 100644
---- a/drivers/slimbus/qcom-ngd-ctrl.c
-+++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -1292,6 +1292,15 @@ static int qcom_slim_ngd_power_up(struct qcom_slim_ngd_ctrl *ctrl)
- 			dev_info(ctrl->dev, "Subsys restart: ADSP active framer\n");
- 			return 0;
- 		}
-+
-+		/* The NGD can keep its logical address and lose these */
-+		if (!readl_relaxed(ngd->base + NGD_INT_EN)) {
-+			writel_relaxed(DEF_NGD_INT_MASK, ngd->base + NGD_INT_EN);
-+			rx_msgq = readl_relaxed(ngd->base + NGD_RX_MSGQ_CFG);
-+			writel_relaxed(rx_msgq | SLIM_RX_MSGQ_TIMEOUT_VAL,
-+				       ngd->base + NGD_RX_MSGQ_CFG);
-+		}
-+
- 		qcom_slim_ngd_setup(ctrl);
- 		return 0;
- 	}
+diff --git a/Documentation/devicetree/bindings/mfd/cirrus,madera.yaml b/Documentation/devicetree/bindings/mfd/cirrus,madera.yaml
+index 68c75a517c92..d7103c1357d0 100644
+--- a/Documentation/devicetree/bindings/mfd/cirrus,madera.yaml
++++ b/Documentation/devicetree/bindings/mfd/cirrus,madera.yaml
+@@ -23,6 +23,7 @@ allOf:
+   - $ref: /schemas/pinctrl/cirrus,madera.yaml#
+   - $ref: /schemas/regulator/wlf,arizona.yaml#
+   - $ref: /schemas/sound/cirrus,madera.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+   - if:
+       properties:
+         compatible:
 
 ---
 base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-change-id: 20261203-slim-ngd-resume-irq-32fef64ba481
+change-id: 20261203-madera-spi-props-85878c7877ec
 
 Best regards,
 --  
