@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364155;
-	b=fiauFAn72Y0goSZN7NddDTbZJ/1TR70ESPc6RTmGYodNyphT5TPyUB23DcJmGQzhLIoL
-	 HMZKgC0O+/Fk0ywDG8ZSfzcTMvHfYxxFj61wlTDAjGr9vxaTnFcJzefUGkggNb3FRBlxb
-	 cRL5lqeV8nzb4dMj5ICTIo/GZyHQm0SaYqg6lEDdOQvgRFANCA/RNrxlE1dOdPFWpXz0u
-	 JehZSh8oQdtbnZ8L0ZnVLDOd/XM9zVlJeiAXEs98u3nb+mqg4eN/65MxOs7XLuBaixOkf
-	 yLeQz/d9S7cjNHTUZbja0E1K3FHV4NtjbN5Wn7qj6U/sO/E2Kc0CqdKQJIMqLpFqaqA==
+	t=1796364158;
+	b=su/ktQPReSnur8M4uT8JTppbx2ZotEYPEAqyVQAro1t8TgR+W43dWi0IyPT6Xduef2OJ
+	 SnQgqaDSdIIWs3TRFYJ1FM3kjp/w2RW0WHL4djLcBgBHHTCCxnQWZyjHRNWYt2riotymo
+	 WvAJyiqNU2scDX2sqxpmfrejYfYwJqGNGk5lXQTBX7sk/y2gSBzZmUVj+9+Zq88wtQvQU
+	 YxoiRGQhWHt3RxDsKhAScdshb609XD8REaaOihXuc4YeKgsNsaxgma6BJ3nRNUiczR3gD
+	 VQ+PAtb74w8MsxHBA7DxIwHa3v9p8sq3MqbtiX8V4xp4WQaxC1DPAsutHsafLzjossw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
 	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=0KVSTGEHPblM4lLSvmEAEfABXpNvGXHUec/wE9lcs9s=;
-	b=CUh3wYZ/6b4ij/GRAEdGOhUsylJ9cTMcIvYYAmtZ1ggafaLBl16RHeCp+i0CchU3vBpH
-	 eQ3bbFALiR+ZRWmySjOJ83xYt0wLBYn5KQUCkZ9RI4R+7ArE3LLOJENhma9Q8AEEpbazR
-	 X3UGMtJFF3R5FJXjf7zFqqAYafMuA9XFzNeOSU0r9Ivgga4lcrhslQKmvaR7L8ksbcXvi
-	 YUQReHfe76pi9uZj4jWFtg7mabmqTFEgXfFeTJyU/6dFiHCzUydC90ZuCOckdT/fk4Ue0
-	 7Z6UHD7DqDlFc7dxyPZ8jDgFcrzeiby+ZK4JTlU8Vij7QXekApm1GWhpgQiahbAf/Ww==
+	bh=1rD1pQOwww4EO11HcP9+MrUjO4a4UGutj2zkVBuqCkM=;
+	b=pWGy4FX/u0VIeLCVbFHCY0ocqHjiMuOYBJNqcEQfAcwwfrQ4E4dnPbdAuRfANT4Tjeuw
+	 B2g9NcY3W2LxKA1VOcr82N70qbdj4jq7RF4H8chIVe37asXy+FRkzg66Ydemx6ZAFbYnf
+	 7QXqlSt9npyk3MHHqp1aKaboK9k7S6xgtN73evOhyTCt+bLkqYjGqzW+RoEj6Ozszm0SH
+	 dDGAG9m255x3FbDCq7vci2MRtBbpw6zmyane5+bgG9E7qpk1QsRk3Zs+OZoQpef9+pqJa
+	 TskxmBgvaUPdyi7kETS6QsqwNmQFEos0EoHJ0ILORkwa7OeWldr18mY+3ek0PHcS6XQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNh8+bPy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oSQt0/Vk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054A9606A337
-	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 06:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 054A9606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAD1606A332
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 06:02:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAD1606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNh8+bPy
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso605561d50.2
-        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 22:02:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796364154; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oSQt0/Vk
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4f4095a7aso5112947b3.0
+        for <linux-sound@vger.kernel.org>; Thu, 03 Dec 2026 22:02:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796364157; cv=none;
         d=google.com; s=arc-20260327;
-        b=Zo3grKsgugh8p0GRz2TZGH7j/bbh9fgT3TlLM6Cip3gGoQ2SvPLx3TTsv85xQEeFkk
-         NrHrTDbLpW7dEDD50o618DIh5xOm5bcI+SPbTJ94X44YL37+UXCD3WK5oreqsHzynW/M
-         A4Vu1WPaeFh63T0lGO6Q/4jPz3aTyifFm3Y4IbDZbQdFfblrf7R02bU6ZSwLVZuIF5bo
-         1X+TuRFjU2l5NxS95sg0qaj13TBdJX+T8ogWelxGkVGJp/JIzkg0K0ErlwDKTvOzoGUM
-         rtsBuJ33BtJcprk238y2wpD0xnGIVeFUugiTaeyEQnxeXOWLAkvDIyOzc+bqjdi+33Pk
-         nvwQ==
+        b=LWxehvNTpPY/mHYrrEcx/kch7kUtGGa8NlhGBriHiH7mLMK7DcsEHo+5TAPrTETkEv
+         56UwHiUJHDfZK5la2PMFAwOjNpw1zKEAfFUTbFMHkjQvjtTKSjhyuBXA0Sun5csPyujE
+         +62dE3VLmEyBgYDy7n4P3cf8gqoIYMj+ZXTuKGvFSCc6zjWEBVbvEWJWfi2qzotgE2ZE
+         NP4DPAWPeAYJl4HBZ5Y85rV2joGIdlkYjjJXlNyjlgWSmE2BkUqN+oec36QYqFd07iCc
+         LiXh7Gt3dKNmfk54+LX4J+CMQgNb36mkB0P5P5PoaFPIkdpMxQU2u5Zfwc6s3kxoiDzx
+         PZfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
          :from:dkim-signature;
-        bh=0KVSTGEHPblM4lLSvmEAEfABXpNvGXHUec/wE9lcs9s=;
+        bh=1rD1pQOwww4EO11HcP9+MrUjO4a4UGutj2zkVBuqCkM=;
         fh=F9yxh7akCzdkImB/PIFpFwfTpoaHLf8G4X6tB+7l+go=;
-        b=oCpaUWNa0OanlkVZtSH13bzD0+aq/hwvqY4REdvDV4DehwqOYAXgNBh/BHl/3j67MB
-         idbdJD3Zy9OdTB9zz8+Lj/VxCZ0PwtFJ3oZtiyx9W0LukdpPzAqHxvRnrfbl0bMiMgZ3
-         Ao7Dw3nmYp5Vzx70K+uFnj+UEp/dmGOfSA/rI6zfP+KwO8nIdAkzQxmDIEBznjFfWAko
-         dabmnPjhgz+vZneOgHHYynFy+ILWXSvFdbQgpUuDT67OjvdIm2se4pTZ7WBU/zHVuCMd
-         YuwEFOkv8RSYvrPigJPVFVC+usNqkMaWEV9oOW7FplDOQwNwDZ0h8JmTZHzdQ23DKsxF
-         +p/A==;
+        b=Z16Gbt2Tl+sFDTIwpnHcHdHITbhG6sGNqm1Y6zUBiEASOXknlIWhR9Y9mAgjB8nkOW
+         PXNpNAlmEfwnvOGtBt5cLpyVVm+qi8nrsnJZMnvYVoD/UonTCzPOtvqnBUnjC1iOQEUx
+         kLHjVGF7B0+/a+K1WqCE13bNTkwLNj+4Fu7TG6bfh9V3ZfC2eg+OIH3gby2qGgWqIvY+
+         NsmCrnjBcob5KDtPIucOOtlT/WvqsiUfN/Ms4gqI6bYFeGQgt8+Jcvq2Mzwtcx7oMBmz
+         QxobagNe44uPy8IFNuqZ2LHJwBXf7eE7bYZjGK7mXnnnvKOTFyUAXOmYIJj7NVDEKXer
+         hJLA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364154; x=1796968954; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796364157; x=1796968957; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0KVSTGEHPblM4lLSvmEAEfABXpNvGXHUec/wE9lcs9s=;
-        b=BNh8+bPyTPLAblcveTXAkJzB/A2sV++LmJzOqBqM7rKTzfTBo91J3Yh8scQRbaEuq4
-         3MNqrDpjf4YX2ClyBoO/rlVFxwzfEcV+loSgX7GsEuuk1ibRYjNnxyGOMiYwUFuTJQg3
-         oKUcGg30Mbk6I6J01/rkNKhopQmQZl/reJy+/4BeyxQaBsVQ2opnfzZ/jDEp9oZETR8F
-         jXSILIKfSVk0/9cNAJCo/sZUSmx8cSEf5WSfmn1d9Bhs3oyxokkAmbamPmtlBPCld5Po
-         Q25q+HaHgNWG9xJn49XvsgPTNaG3MQRRobAjOUkQWYF+xlGqE64RHXh6mzkH5lod5R5L
-         yUaA==
+        bh=1rD1pQOwww4EO11HcP9+MrUjO4a4UGutj2zkVBuqCkM=;
+        b=oSQt0/Vk/U5mX4n0adgX2hXOGqwQ9xKd497ToBbZ9/14s/rTbBpTd+unC14fCnYtTF
+         Lr+KCDuavAUqOvVX/rAZCnJrzxJo331nNTa5TYvOCJ8c3MTKgQ/7wE7J67ipNRJxdpqf
+         CLQhC9+/GvqBDrMjz8yswiz9f8Zxd5BAiCR/A5nRi3HVvdqvNl2wexyO0mfrCuSfUV7x
+         OVUdQNEqYd+8rKqxtBmyvuSpzl4qO/gY1+fDM64wPQLWLZeCtXo2OIVVXyCo4GXTTH/W
+         nasiPQ84MWx/sWnP5CjEzEFlZYT0X0ZMk/WqMFHIXfIM9HIxwsElUzeN9E60FAHrZ/B9
+         3U/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364154; x=1796968954;
+        d=1e100.net; s=20260707; t=1796364157; x=1796968957;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0KVSTGEHPblM4lLSvmEAEfABXpNvGXHUec/wE9lcs9s=;
-        b=veTkHVnA+bkaFz/LuLGTcLrp1z59JjQI8h0e2q+SnT1/rEVsRqCLY7rREs0MkK3dTB
-         j4CXJRFv78DwsTFvMjcLVIIn2Lf+3TLnwlfpac806NnD+BHbmoS91eJadSKwakabhmTE
-         Ksq6udTjKQoz2DXrPXaf3OencruoakguAoFuXbTtsP2bOXzbM8FL6d9+lzGEJw0uim6A
-         BJ/bAQs/EYwcFvYtc5ugqC7rzN4KocbT2klyV0wmIU5qcPoAKwMDzVZqdvPxKY3PKG+J
-         B3fGs20v39XG54cLkqcU9HQqcVpD+NaEmaZX0HV2s069eYo/T1itAmFNNi1oyE+co3eI
-         D3+w==
-X-Gm-Message-State: AB4q+uF9r8mqSJovfZYsz3xAseScc88bPr/oEfscfoO6wZt7Uh304wRU
-	kL6weK27QfP0GmxnPRsP/tTOUaz//Z27HPOkxMmnaA+pkVqTkSREpj7w/49p/hNFpKoXs8D0hJS
-	GlPnLDGWUrkTLEJu2SER4ctqPQ0fFr1s=
-X-Gm-Gg: AZFdTZc56DbSuD1TatZbDXkPnm/ZAFD4dm7UDhmdaU0ylfzD37g/DHP/pMrbz1D9eHu
-	J8LjR2DLToUOkUihzD5nLKSVeDfZFWL2n+Ca00ax4q50JdrUO4NWl3BfOxiiv29zZCTeaKBjnYb
-	6wd9w4uVyBkkXWVW0rCebJ7thWqA4vtVqutq9dmlkxRte+gYg377AsIhrNgRDMO7QartAn2gmCY
-	Zf0WZq5+Mft1wEfan8dwZhuWsRZKxX29mTB+syRBwJakKt79JucE5QBbThwpm7rbW5fuMxPH7co
-	ojnz4WsgN1KtM3DnxIdama+SN6jVAD8s3n+YvjxVk02d0wQyW5k9gJluPkQB9Go+z89qH4lAedk
-	TIAJR+jWkbKdXKOB+hUBp98radWg6NkcWzw==
-X-Received: by 2002:a05:690e:1442:b0:67d:af50:e541 with SMTP id
- 956f58d0204a3-67f6ec5e37amr437018d50.29.1796364154004; Thu, 03 Dec 2026
- 22:02:34 -0800 (PST)
+        bh=1rD1pQOwww4EO11HcP9+MrUjO4a4UGutj2zkVBuqCkM=;
+        b=nD7KpbGswD6Rpj915U9vLLJhzpA594LjEznUGahb5j5I0heJlKG3XRELsRhMfNZc/t
+         2GMJKqEQLopfgnBBkb8dBQGrI+yA6BUMlmAWb9yIHH4mOyBZHNlHCbgxjbsk85zAtV6A
+         MOQ4i2v4wC2UdfchNLnXz2yZuMcuTGt216+FcTJB4rDKJrMHHHdiaabl+PBREd466Nip
+         KzwR9UaqM7CrGemV/LQR6dz4nGqDk0/X9OwluPa3z6rX6BKDAGUeTvXOVqpj6pylP/9u
+         XLOmY/gSTXNjc9E1T4LatlawBa182fu7FnsbLJwTT5tpfkI6hud5QL9JbH2+cJbHGDXV
+         z2OA==
+X-Gm-Message-State: AB4q+uHyJq0dv8JyUl6nUkwI/vnAJjKC/MXlIdjVuJH3L51/QOKM5PiR
+	GiwZCu3RIZtlSiNarP3NKLG1xAtwK6Hlvx9iOO0RURGMMAEcnCm1uhFqHNZ5CsfRV9UMPhbMWJu
+	atX8ws6aweOtFP0YaTmGAJpzP4ntu3Do=
+X-Gm-Gg: AZFdTZfIDltagX7JPO2wZ5Lhw0hqHNA2TLRrYxAEL+iYSWSJWTB9PxT97RmOkUYauCU
+	YZK4l/Md7x0FsV37SuTIqz9KgI/jNEnWn/RlvTk6VAYUscpfjQnWOYgXvk00WqZqrEE5q1hhTfO
+	yAActTLLxY5gwzlcZBPLZn3N6VhJIaFW7N6gL4BY19hBCC6ub5iUJbkEJzsqO4Qb9J7a+FlIwK0
+	eIQpWUXlPZGnDFi5fqFD2ZBkBcBmiSYsTZcV/JUm+P0DlYdeVJYkeVV4bfxeiCt5Wtf17bxfhh0
+	qVlo61MO41E91Iuf/RxQqTEacDsPtVuw7mJi3DOAzsi4w+XkT/E+l5gDx/+yYsWuOleZBUsP8tN
+	Fw/SxD3BBKAifHtXqZJWZ5NXhPm2o8BTnbw==
+X-Received: by 2002:a05:690c:6605:b0:8b4:b5e4:e7a4 with SMTP id
+ 00721157ae682-8b660d46536mr7795767b3.21.1796364157141; Thu, 03 Dec 2026
+ 22:02:37 -0800 (PST)
 Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 4 Dec 2026 00:02:32 -0600
+ HTTPREST; Thu, 3 Dec 2026 22:02:36 -0800
 From: MuXian Chen <a18165943161@gmail.com>
 In-Reply-To: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
 References: <CA+gYdc27pKrwvs5CnkTq=+uHBbqNhhDGZJArH_FOiXQfFJK5XA@mail.gmail.com>
@@ -107,10 +107,10 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 4 Dec 2026 00:02:32 -0600
-X-Gm-Features: Aa3M54pPLoR0L7Jv1zLb-OzIvbyLK5P6tjUJ0cwC9evI4zSq3wqqRi9cjPDgvkc
-Message-ID: <CA+gYdc3V8SBjfcieBN699V=EqfB+5jOW-3L3jsj0VBEs=+Gzgg@mail.gmail.com>
-Subject: [PATCH v5 4/5] ASoC: amd: yc: refuse the ACP function when no DMIC is wired
+Date: Thu, 3 Dec 2026 22:02:36 -0800
+X-Gm-Features: Aa3M54pNLsD36Q2NTk6EY_P9bGxqruNbarNkjp4Ws8X5ORkMoounABJSKi5Zur0
+Message-ID: <CA+gYdc3Ecd_KMyrBk2i_2NMhvpSi4Vh+e4W9h43SCcTA+E5qHw@mail.gmail.com>
+Subject: [PATCH v5 5/5] ASoC: amd: yc: allow forcing the ACP DMIC decision
 To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
 	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
 	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
@@ -118,60 +118,57 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Mario Limonciello <superm1@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-An ACP6x function is present on every Yellow Carp platform, including
-boards where nothing is wired behind it: no DMIC array, no I2S codec
-and no SoundWire peripheral.  Firmware does not say so.  The ACPI node
-carries no consumer description, and the _WOV method on some boards is
-a template that unconditionally returns 1, so the driver cannot tell
-"present" from "used".
+Board detection can be wrong in both directions: a board may wire the
+DMIC without being listed, and a listed board may have it disabled in
+firmware.  Follow the snd-intel-dspcfg.dsp_driver convention and add a
+read-only module parameter so the decision can be overridden from the
+kernel command line or modprobe.d:
 
-Binding the function on such a board has no upside and a real cost: the
-probe path runs acp6x_init() and the runtime suspend path then gates the
-audio clock (ACP_CLKMUX_SEL = 0) in acp6x_deinit().  The ACP block
-shares that clock domain with the HDA controller on the same PCI
-segment, and HDA can end up with
+  snd_pci_acp6x.dmic=0  auto (default)
+  snd_pci_acp6x.dmic=1  force the DMIC path on
+  snd_pci_acp6x.dmic=2  force it off
 
-  snd_hda_intel 0000:06:00.6: CORB reset timeout#2, CORBRP = 65535
-
-sometimes without recovering.  This is the regression analysed in the
-work item below.
-
-Refuse the device instead, so that nothing is enabled, mapped or
-initialized and no register in the shared clock domain is written.  The
-PCI core suspends the function after the failed probe, which leaves it
-in the state firmware configured.  Boards in the list keep binding and
-registering the DMIC card as before.
-
-Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5529
-Tested on a MECHREVO JIAOLONG (rev 0x62): two s2idle cycles, no CORB
-errors, onboard HDA and playback unaffected.
+The override is applied inside snd_acp6x_platform_has_dmic(), so the
+flag handed to the machine driver already reflects it.  Forcing it on
+initializes a block that shares its clock domain with HDA; that is the
+caller's choice and may break HDA on boards that do not wire it.
 
 Signed-off-by: MuXian Chen <a18165943161@gmail.com>
 ---
- sound/soc/amd/yc/pci-acp6x.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ sound/soc/amd/yc/acp6x-quirks.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
-index 943ab3e304fb..01c2b2a3ca04 100644
---- a/sound/soc/amd/yc/pci-acp6x.c
-+++ b/sound/soc/amd/yc/pci-acp6x.c
-@@ -181,6 +181,17 @@ static int snd_acp6x_probe(struct pci_dev *pci,
- 	}
- 	has_dmic = snd_acp6x_platform_has_dmic(pci);
+diff --git a/sound/soc/amd/yc/acp6x-quirks.c b/sound/soc/amd/yc/acp6x-quirks.c
+index 4fabb38b0427..7d181cf1149a 100644
+--- a/sound/soc/amd/yc/acp6x-quirks.c
++++ b/sound/soc/amd/yc/acp6x-quirks.c
+@@ -18,6 +18,17 @@
 
-+	if (!has_dmic) {
-+		/*
-+		 * Nothing consumes the ACP on this board: no DMIC array, no
-+		 * I2S codec, no SoundWire peripheral.  Binding the function
-+		 * would only invite acp6x_init() and the shared clock gating
-+		 * in acp6x_deinit(), so decline the device instead.
-+		 */
-+		dev_info(&pci->dev, "no ACP consumer, not binding\n");
-+		return -ENODEV;
-+	}
+ #include "acp6x.h"
+
++enum acp6x_dmic_mode {
++	ACP6X_DMIC_AUTO = 0,
++	ACP6X_DMIC_ON,
++	ACP6X_DMIC_OFF,
++	ACP6X_DMIC_LAST = ACP6X_DMIC_OFF,
++};
 +
- 	if (pci_enable_device(pci)) {
- 		dev_err(&pci->dev, "pci_enable_device failed\n");
- 		return -ENODEV;
++static int dmic;
++module_param(dmic, int, 0444);
++MODULE_PARM_DESC(dmic, "Force the ACP DMIC path (0=auto, 1=on, 2=off)");
++
+ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 	{
+ 		.matches = {
+@@ -869,6 +880,9 @@ bool snd_acp6x_platform_has_dmic(struct pci_dev *pci)
+ 	const union acpi_object *obj;
+ 	acpi_integer wov;
+
++	if (dmic > ACP6X_DMIC_AUTO && dmic <= ACP6X_DMIC_LAST)
++		return dmic == ACP6X_DMIC_ON;
++
+ 	if (!ACPI_HANDLE(&pci->dev) ||
+ 	    acpi_evaluate_integer(ACPI_HANDLE(&pci->dev), "_WOV", NULL, &wov) ||
+ 	    !wov)
 -- 
 2.56.1
