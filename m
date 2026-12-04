@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389459;
-	b=uLIDoLffNVkD2L8KKgUbgLmf2kn4NXFCZniX5k6Sj1SfONFr9raES0b0ttGFf4ILwUsy
-	 dXWqwSvHV7b498rpBxHxkgAVK3wvNMHhERPXJME4RGMR/+GMQ/pau7N1baf6JBXftgUnS
-	 bA0ITOiNDGDxXzjHMCiSpGU886UbHNO5KFLFwHnqIDpWroy+HD2iiCqq5CjB6Q3HVYHF3
-	 /ifrCUYxHH/7sOaBPUTMqBLes/KelLboszUUApwyRYXiSeAJCFJKBlp5e6KbKivECgbHt
-	 lsccadqj5suOVqDCm4qwEaO12GiG4wVVF1T1gijDHLuUD+qoJuoGGpzNpQVKpQmiMsw==
+	t=1796389573;
+	b=Jt6/MF4PQjgk245lUss6jOtBPbuYpX0nTGMcDfAv1MChBVNxB3AWdwvJpuPTVBySHh5B
+	 H17Zpt3Ktupify7f4p99e/rfrVI+TqvgpjZ2tcVX3KFPtt1Xt10I+LK0kpX0cXO7kYKhc
+	 o4QpQCnZUnVG8k3QFF/tqzZAlW3u7B1bVw8RSVLR2uYurl9FHzvjUULRDpy7/hXfTWZR6
+	 vLbvp4P00e2N406jVYT+1cVtvjo3KnELySwDENhgSi3y3ltLPhWuSSvXeTQT8SEnVnmZn
+	 cCJZYpEglGI6RSc90LKtkcBV7d/h8PARtsReNLFB6M8nBQvnqIMSMA4CXGtfo5Av43A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389459;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 User-Agent:MIME-Version:Content-Type:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=tMx/aPGOpbHXcwyhfA1XbY4mu6YtkjJzs60sGI8sbdc=;
-	b=HwgRT2Y6N4rjc4YIBXmkQ/NrFczpH9Wm5S2hWXALWwwbtVA4yCXZ1AtiRJ0WXngvsyGF
-	 QI5FFKHrKu0bTYXMrTix+tCnUrpWePP0w3riV88JcfQHaBE7qNTqCqPhGqSYDuKZIBbhl
-	 MQ6Quj/6831svOqIldXl8nlmO/U1QrjiFB4lNtxRiERESvTDXRS6Qt2S73tKyDlVG8pOg
-	 w8LwA9JFoncEXKFiioOcWOjawwnRzgBaY4AlxHE4vyTMlopCjygPsW2zczX1qGFS4oi5n
-	 nzj9l8+iRIrM6oTmogRQtzBFUJHLf3evbbc0+CY0NsG9y9Tx8ugvYFjemf7D84vNuxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer;
+	bh=fJLX3ijs2S1jPB/yjngtdVw4pqiys35EIZ0JgkrdLxY=;
+	b=M2wF2xBVT5diGbY5yTia4e8TV6GtkqrTYGPGayN/DIV8h2MnbnBw7o/eNCflnCkZFRo2
+	 HNNYwf2kuPA5uPwu9/o3ClCOzUlNZL/mRHu/JDwDzZkP9se7K9ooftYmbZkCDDwjp6U4S
+	 VbBSvE4fJtVisczfKt50VA9uUNrAee3e5d56lv83g0Jt3Guq9wtK4eq6UDYh3YPIsnwcQ
+	 2pEL16mSZ/tHwpS8nvqwz4AYC25gJr4eMkNSsRnt5SMQgsROo111/+M2WzsbsvowumlXM
+	 H3yQlI8Zf4sFZq0/hj2nGbvbd9VnNmetb2nqyi8aq+CgGVHMQB4ZFzWxckJ49KTSAhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D5sNAP6f;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TXofCWeb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=u9KTWRic;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwN4XfIg;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ksj.org.uk;
+	spf=none smtp.mailfrom=ksj.org.uk;
+	dkim=pass header.d=ksj-org-uk.20260707.gappssmtp.com header.i=@ksj-org-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=riR3yPeU;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C45606A32D;
-	Fri,  4 Dec 2026 13:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C45606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC7F606A32C
+	for <linux-sound@vger.kernel.org>; Fri,  4 Dec 2026 13:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC7F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ksj.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ksj.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D5sNAP6f;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TXofCWeb;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=u9KTWRic;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwN4XfIg
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E80A0381B6;
-	Fri,  4 Dec 2026 13:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796389457; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type;
-	bh=tMx/aPGOpbHXcwyhfA1XbY4mu6YtkjJzs60sGI8sbdc=;
-	b=D5sNAP6fOGd6wxDXtImm6+zXUiAIX7Dp26sOeNmiPUXg2ldwM/OWLHM9S0EDyqmpVCkGG1
-	cHQhnZ2k/+Z1VoRTksmiFJDWr1IbOB8z4n8zL1dU7qB8f9yIX2lMgEE+voS+POcWZsrzTd
-	uUyrp5tCCbebeK3eNYnLqCqQoNWcBCg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796389457;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type;
-	bh=tMx/aPGOpbHXcwyhfA1XbY4mu6YtkjJzs60sGI8sbdc=;
-	b=TXofCWebFMqeMPHoeFMSHAtuRftjQaNc3dvP28EN0MBcbCjHpnnpzoFxAhOgZSe77BcCWP
-	FxTel8q75xjXX5Bw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=u9KTWRic;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=iwN4XfIg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796389454; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type;
-	bh=tMx/aPGOpbHXcwyhfA1XbY4mu6YtkjJzs60sGI8sbdc=;
-	b=u9KTWRic+jobqFHgTiybGSiqOgDXtwXRKR26LXwiGcVo3n9OZwFYMDc+sjznQa9MdMF/AE
-	+iIYb8qMMWEMx5Gb6sMsFIWnp5Al8cEuUy1/mqal9K2CwFx1YOehFHwS91YN7ntvYFRB1u
-	znRSlXMBV4EosK7LRWic6xFzofaZagQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796389454;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type;
-	bh=tMx/aPGOpbHXcwyhfA1XbY4mu6YtkjJzs60sGI8sbdc=;
-	b=iwN4XfIglHS/ONmXnKJJ9MZ9Q5LdOU5H9LYiTG4NlTh9/FQvTA6VLPWobWWA1XQyZLJ9fz
-	C+/YFoVcbOo32BCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7A0241342D;
-	Fri,  4 Dec 2026 13:04:14 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Hbl/E066EmsacAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 13:04:14 +0000
-Date: Fri, 04 Dec 2026 14:04:14 +0100
-Message-ID: <877bhptcxd.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Linux Sound Mailing List <linux-sound@vger.kernel.org>, Linux Kernel
- Mailing List <linux-kernel@vger.kernel.org>
-Subject: [GIT PULL] sound fixes for 7.4-rc6
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=ksj-org-uk.20260707.gappssmtp.com header.i=@ksj-org-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=riR3yPeU
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so5612765e9.0
+        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 05:06:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ksj-org-uk.20260707.gappssmtp.com; s=20260707; t=1796389571; x=1796994371; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fJLX3ijs2S1jPB/yjngtdVw4pqiys35EIZ0JgkrdLxY=;
+        b=riR3yPeUqYtqXlnpwNRQXLfWREblX7dKID1rqHiQ0dGVgVd7G/DR9beJi7rfx+jDXa
+         grDEoDH+F8FKstgnn7BttYbVxhlLRC8wjDHPCxfBPdD0jCAkGP4XJWzTlnWvRvfhWLn4
+         eJnKH1IDhkPtlsUMIyPfmT+xeeeVV9KzzfdyXlzFs56VulwSevNklG/AV7WKiVyG2LDG
+         inDKKJTxDngAx2nuMuYrXr34vTZ8EoMYF3cp6elOoLaGitbll0+blYfEjL8Jz6bAWWFU
+         bBWKGA46Q9GkHDPkkCR0P+oduzpJJ7xfyI9bCFzF/XBXY1sWn5ASwMpdDXxQm0hrKiX0
+         78Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796389571; x=1796994371;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fJLX3ijs2S1jPB/yjngtdVw4pqiys35EIZ0JgkrdLxY=;
+        b=DuvKiGqq58klRdGaOXsI69oUT2vttzlw8fl8A9OAbr1HXpQ83I2QEHnLYVXEnRmPVh
+         mEeHo9QVau4YafajDrkDYwACYzPdO1JYy+KzRtLTptHr0u1FLYetKzKrQWfJYITHGBw8
+         hqSP823pM65SYSh7HA7nj9ybG1oyOndoS/WiWD5052ydK+TLZSVABnzb/EKQeRn3STEp
+         n8qc0tvT49Dxu4d2SlSYwcMlEp/+lpuzLDOdawJ9jIg37CbK9UfxLKbyjEebLfZQNdiL
+         rin1gMZFE+yV1aokhnlNd2J8V2mFkCNqlXzbDVx/5veFTXYdeWvBCiPac6BZuysAVPnb
+         NsCg==
+X-Gm-Message-State: APuU4Z8Q04nBhsv7Z/ygb1949IAZpUOo0J5dAJymm7n34Fp/sv2avUEp
+	zOeY4AXGl40kFagJHjVz9kFaGGV5N19LQOsG/yEEqpkekAU4lLfQBs60C3mamREcvg==
+X-Gm-Gg: AZFdTZcTEycZewrozoS7qMm+ke+bpjpA1s5K11ZjKJOK9b/DNyffIGKe1GTiglGNdw6
+	I/fZbajBlCvRKixuDCRyh07R5KvYId2ox4x7RmQ5c3/l/GiJlMF4BxE7/CWPFSS9svSlnHfFOn4
+	zWE7nWZ6cZWaUcSpromUTj2Ja6T+LjmWlfuSUr2tUhlUMSE0w5mm5GAbbpJ94WarasFkK91M7Ze
+	yFItZaUB/y3nUStwG1Hodp1O0c1aXdB+dKNhncFoPjmr4wtJnwFWnxEro8ykKGWgpLGLI9Da4rl
+	3DkUFXMZCLd9QPiQm1kU2g7RWbtm6UigRft1kaIXvc7N6WnTvt5aNLFJUHrQEnULYwDYORpJ6Ap
+	b28FMmRW79VQeJPlHZKavMnRQ5+R5S+4SShZjp+1f4TCngYc9mvqRAtzEME61dcJKbPKbFy/7Zn
+	1C+9wrBR5y4lDeCcscFIC6lrt0a479vRrL0B1ijjviRAHMVqRUkixnv7y6mOAPekh1FCULVYHHH
+	K6PAw4mLNOq90tkLnxkBLKsEXNNqcfqWqGqorlptsOZDujnirv5QboIpcl7hIVqUvxypDSk9/2N
+	JDWS5Pbc0KWHBdV96SXfiXeE1pQOtE9vo6U=
+X-Received: by 2002:a05:600c:c4a8:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bbeb897287mr41295595e9.10.1796389570770;
+        Fri, 04 Dec 2026 05:06:10 -0800 (PST)
+Received: from smtpclient.apple ([88.97.110.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm156464135e9.10.2026.12.04.05.06.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:06:10 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: John Brady <john@ksj.org.uk>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,166 +89,94 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: E80A0381B6
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,gmail.com,vger.kernel.org];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.51
+Mime-Version: 1.0 (1.0)
+Subject: Re: [REGRESSION] ALSA: hda: crackle and "stream 7 dma error: 0x28" on Sunrise Point-LP (ThinkPa d X1 Yoga 3rd), 7.2 onwards
+Date: Fri, 4 Dec 2026 13:05:59 +0000
+Message-Id: <75B0133C-D933-4114-AAFF-A2FC3E8CAC14@ksj.org.uk>
+References: <87mrqltpcf.wl-tiwai@suse.de>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <87mrqltpcf.wl-tiwai@suse.de>
+To: Takashi Iwai <tiwai@suse.de>
+X-Mailer: iPad Mail (24B156)
 
-Linus,
+Hi Takashi,
 
-please pull sound fixes for v7.4-rc6 from:
+I found the trigger, and it is not a kernel regression as I reported.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git tags/sound-7.4-rc6
+The crackle happens when the intel_pstate energy_performance_preference is
+"performance" and stops immediately with "balance_performance". It also
+reproduces on a 7.1.6 kernel (CachyOS), which I had wrongly listed as
+good; CachyOS was set to balanced_performance by default so I hadn't
+spotted it during initial testing. The same issue also appears on 6.18.49 wh=
+en set to Performance.
 
-The topmost commit is 4ce2a02a314739cafb6c44433324c13f92060a7d
+Sorry for the noise.
 
-----------------------------------------------------------------
+#regzbot invalid: triggered by a CPU power preference, not a regression
 
-sound fixes for 7.4-rc6
+Thanks,
+John
 
-A batch of small fixes across the sound subsystem.
-There are a few ALSA core fixes wrt OSS emulation, which have been
-added quickly as PoC was presented.  Other than that, mostly
-device-specific small fixes and quirks as usual.
-
-Here are the highlights:
-
-* ALSA core:
-- Various fixes for PCM buffer management and mmap via OSS API
-- Prohibit PCM stream linking with OSS substreams
-- Fix audio timestamp calculation for the DEFAULT timestamp type
-
-* HD-audio:
-- Various quirks for Lenovo, MacBook, HP, Acer, and Pavilion
-  devices
-
-* USB-audio:
-- Fix missing 64-bit conversions for 64-channel mixer controls
-- Fix probe regression on UA-1000
-- Fix router source numbering on Scarlett 8i6 1st Gen
-- Further fix for us144mkii driver about URB handling
-- Avoid leaking uninitialized heap memory in FCP ioctl
-- Quirks and fixes for NexiGo HelloCam Lite and WebCamera
-
-* ASoC:
-- Move Arduino Monza configuration out of generic QCS8275 sound card
-- Fix PLL reprogramming on stream restart in NAU8822 codec
-- AMD ACP6x DMIC quirks for Acer Nitro and MSI Crosshair laptops
-
-* Misc:
-- Synchronize system timer shutdown in ctxfi driver
-
-----------------------------------------------------------------
-
-Alexander Selishchev (1):
-      ALSA: hda/realtek: Add mute LED quirk for HP Pavilion 14-dv0xxx
-
-Arina Kharlamova (1):
-      ALSA: us144mkii: Do not submit a MIDI URB when there is no data
-
-Carl Egbert (1):
-      ALSA: hda/realtek: Fix mute LED regression on ThinkPad T440/T450 family
-
-Felipe Pesce (1):
-      ALSA: hda/cirrus: Control SPDIF out pin on MacBookPro 11,1
-
-Gianfranco Mariotti (2):
-      ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
-      ASoC: qcom: sc8280xp: move Arduino Monza config out of qcs8275_priv_data
-
-Hanxiang Xu (1):
-      ALSA: ctxfi: wait for a running system-timer callback in the free path
-
-Hao Ge (1):
-      ALSA: pcm: derive the audio timestamp for the DEFAULT type
-
-Juan Raul Rodriguez Gil (1):
-      ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
-
-Masanori Suto (1):
-      ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
-
-Matheus Barbosa (1):
-      ASoC: nau8822: reprogram PLL after it has been disabled
-
-Munique Feitoza (1):
-      ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
-
-Nguyen Thanh Nhat (1):
-      ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
-
-Philip van der Matten (1):
-      ALSA: hda/realtek: Add mute LED quirk for HP OmniBook 5 16-ag1xxx
-
-Takashi Iwai (5):
-      ALSA: usb-audio: Fix missing 64bit conversions for 64 channel enhancement
-      ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
-      ALSA: pcm: Reject hw_params with buffer size changes while mmapped
-      ALSA: pcm: Prohibit buffer (re-)allocation/free during mmap
-      ALSA: pcm: Prohibit linking from/to OSS substream
-
-Vincent Larkin (1):
-      ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite webcam
-
-Walter Weber (1):
-      ALSA: usb-audio: Fix Scarlett 8i6 Gen 1 router source numbering
-
-Zhang Heng (2):
-      ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th
-      ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
-
-Ziheng Wei (1):
-      ALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()
-
----
- .../devicetree/bindings/sound/qcom,sm8250.yaml     |  3 ++
- sound/core/oss/pcm_oss.c                           |  4 +++
- sound/core/pcm_lib.c                               |  2 ++
- sound/core/pcm_memory.c                            |  5 ++++
- sound/core/pcm_native.c                            | 18 ++++++++++--
- sound/hda/codecs/cirrus/cs420x.c                   |  1 +
- sound/hda/codecs/realtek/alc269.c                  | 33 ++++++++-------------
- sound/pci/ctxfi/cttimer.c                          |  8 ++++-
- sound/soc/amd/yc/acp6x-mach.c                      | 14 +++++++++
- sound/soc/codecs/nau8822.c                         |  2 ++
- sound/soc/qcom/sc8280xp.c                          | 34 ++++++++++++++++++----
- sound/usb/fcp.c                                    |  7 +++--
- sound/usb/misc/ua101.c                             | 30 +++++++++++++++----
- sound/usb/mixer.c                                  | 32 ++++++++++----------
- sound/usb/mixer.h                                  |  4 +--
- sound/usb/mixer_scarlett.c                         | 16 ++++++----
- sound/usb/quirks.c                                 |  4 +++
- sound/usb/usx2y/us144mkii_midi.c                   |  2 +-
- 18 files changed, 157 insertions(+), 62 deletions(-)
-
+> On 4 Dec 2026, at 08:36, Takashi Iwai <tiwai@suse.de> wrote:
+>=20
+> =EF=BB=BFOn Wed, 02 Dec 2026 23:28:41 +0100,
+> John Brady wrote:
+>>=20
+>> Hi,
+>>=20
+>> Since the 7.2 series, speaker output on my ThinkPad X1 Yoga 3rd gen
+>> crackles. On most affected kernels the log also floods with:
+>>=20
+>>  snd_hda_intel 0000:00:1f.3: stream 7 dma error: 0x28
+>>  snd_hdac_bus_handle_stream_irq: 434 callbacks suppressed
+>=20
+> Those are just information, and you can ignore it.  They only show
+> the existing issues that weren't informed beforehand, and don't lead
+> to actual behavior change, so it's a red herring.
+>=20
+>> Hardware
+>>  Machine:  LENOVO 20LES5P900, ThinkPad X1 Yoga 3rd
+>>  BIOS:     N25ET72W (1.58), 10/07/2025 (also seen on 1.57)
+>>  CPU:      Intel Core i7-8650U
+>>  Audio:    Intel Sunrise Point-LP HD Audio [8086:9d71] (rev 21),
+>>            subsystem [17aa:2259]
+>>  Codec:    Realtek ALC285, vendor 0x10ec0285, subsystem 0x17aa2265
+>>  Driver:   snd_hda_intel ("ALC285: picked fixup (pin match)")
+>>=20
+>> Kernels tested
+>>  Bad:
+>>    7.3.6-arch1-2 (Arch "linux"), not tainted: crackle + dma errors
+>>    7.3.6 and 7.2.x (Omarchy distro builds): dma errors; crackle
+>>    7.2.3 (Arch "linux"): crackle, but no dma errors logged
+>>  Good (no crackle):
+>>    7.1.6 (CachyOS live USB, a distro build)
+>>    6.18.49 (Arch "linux-lts")
+>>=20
+>> I have not tested 7.2.0 or any vanilla build, and I have not bisected.
+>>=20
+>> Reproducing
+>>  Play any audio through the internal speakers. On 7.3.6, playing a few
+>>  seconds of digital silence with pw-play is enough to log the errors.
+>>  It also happens with aplay direct to ALSA, so it does not appear to be
+>>  specific to PipeWire.
+>>=20
+>> Tried on 7.2, no improvement
+>>  - snd_hda_intel power_save=3D0
+>>  - disabling runtime PM
+>>  - snd_hda_intel position_fix=3D1
+>>  - snd_hda_intel snoop=3D0
+>>  - different sample formats and mixer levels
+>=20
+> Is snd-hda-intel driver used on your system, not SOF?  Then I guess
+> that the problem is likely not directly related with HD-audio driver
+> code but something else.
+>=20
+>> I can provide alsa-info output and a full dmesg, test patches, or try a
+>> bisect if that would help.
+>=20
+> The only option would be the git-bisection, I'm afraid.
+>=20
+>=20
+> thanks,
+>=20
+> Takashi
