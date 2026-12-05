@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466947;
-	b=M2oPzquCa70OxlVNZ7PHdhGhh/aGVD1HARsUzAKSz5nLgkpxDiw40eW5QCo08+eKhGLC
-	 Wue5aXMv+06p5frylUyqh0fX156KARHsc+lC3l6g1hZivbfGmb3FUdlCxAWMadPJlb7a5
-	 hM+tOAbH+hAxamrz6HDJtkyNVrMnkCfxv/btNX0uuCgjzxoXyltanvt4EHwYGAmd8bPQQ
-	 leTM5B2b3jaJZWlfVKhgqA4vwzTELwn1lGI52MPuPke8xY49iTEj7pA6xZ81ltmKi48/3
-	 GwSmgzOPGFcoFfUki2TtT02QV9mZN+H1KxjlW8YDYasILHQn9VKgqY1jUzLzTiBca9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466947;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796471075;
+	b=AeNc2v5fnTXxs/Kr5VXfICfG/xR27yJausyFj++Vi6gl+rPMzNWRhGPDIC1L4Uc7J6Iz
+	 N7WhfPcRHtVaJC2ntm/WQ4XR9VLAZhGavcAnlh5Z+lzh4PBgOEnGZdnjdytqFsiJTC/3d
+	 Ag2cuW/1kKBRaxaNgwZd4b5Q+kTLvJCxaOL8CbXjgPUEf8K0/Kocd+FNPMoB2v7rzBILr
+	 TbDm1VbnkWcKtJoF0tKy481Zf/JClCTe290xNI1w6KyI5lziISRGUIk2LdjmIKHYIjEFY
+	 uBzFyCL6DkqvNA7eUwip9FBI0c44jx0wN5OE7Fz9ORQ9q9m3rKKW7dZLsC2gnHY9shw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-	b=hJ0xqsc2UEBdUOSvga8TE3xqI9QSJaxXTEv3LFsTT1gQQVJVQK41Nr6zrk9t3AiVNMbC
-	 aJuG4UmmruVqUDPqR2VAnZCE8espLRRK3SKjWyx1ms3RTvins9L9IUvGYNtjZHVNW4tWT
-	 J6M9s2dXvweyhTJjfBFXSVFoOU5QR8Xu497ltKTcbUHxKpgkXi6WrFEKljU0GEj/Zsf6u
-	 j3szgJ1iszyRS+pvluBD+rxgphrNbUK/U9bNgUi2u4x8ttdlAXhzgkIsB3gFV8q2PFprr
-	 0dFjb30uaFf6BY02qWY4n5jZn8K4j0fQc3tbgQejKezoES1leLXKbM9hNbmaJ+e1t0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PONLXbGBcKg+AM9ESEhp4KuLjutfATJor9ETdbf8xeI=;
+	b=K42uqjIhF9wZEErfx+/Uwpkv5ULTNv5VkHLvY8LM+vxHNr16gEm0jqnQewWLe7b53Hny
+	 J8m9CP3yzN5wyZroGHy7hfGfqaxRL31ZDf1syKEXpjg1gpsLDW8JbOP6exQSA8u9lL/jD
+	 8sH5sGEw3mWyd2+LKPNEzidcPglOnkzn2aZp+xwGJa+JFFJD0pPTeeLZBkstmKBSJl+eJ
+	 SbapHOtlv006Wl08w8Vnu4ExaK6ZQZR7Xo1M+4vbWT8hXo+MYy9pfkZkVk+7SoB2jNpy3
+	 /43o+5B51hAp+AaCVB60GOI7LajVn2Mn9yrrYkUTrIF5pByGp3Gfd4VsbGAYStvWF/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6huQ5Wt;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8D5606A32F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 10:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C8D5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094F0606A322
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 11:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094F0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avTAEQFf
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso735003b3a.2
-        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 02:35:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466947; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fjuk4yoIuTdgkqjUOUL0/us21DlIjGSLmcGtR421E8HQ3SvHtXxrbHGN2kbv5WkaWh
-         /oAshOAp4lGZS7bWRq0Ynrki0mXxdutXxaxr9JrNOMh9po4ePW1H0+yfXBOXVjL3GSN3
-         1tpYP9HGGp8wm/B/GazOcThBIVbgdpBFKHb0apMfN/qnUj8RtBHQ6vG/UOtSEbBmSKRL
-         96IMRKo35xDl2Sb4KTMfSmu6S5v0cofITq6Glb2b/IJ2YnMx3j6L7amHW1mu0XjCyiGe
-         Yo7V2rKucXALpG0aOwfcNNxIhybKoRt0S/xJf3wPt0Waa7tl/X9CTErR1RcXCxKfHi2Y
-         cvOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        fh=EB/WoSBlH+7dScy8O38YnimlwsVmcMOEgyE4jam8DdQ=;
-        b=lZ93J6oBRXiGMS0L+aqvKP0DS7xFD4fRBizzQlKQcQMj67NFbolPVfX1JL3BPPF2qU
-         NhF24bV8BkGNLrAoZBxRUUxHAsA6nMYdEjvzq9S/XQHcXvKCTBYS150wg6rzm8AIHNWu
-         1WmmCf5ZNOf51ACoNpnSGt3G8J4YSWGt1IEiHYvPUAf50w8E69rLvzY1fdN7eE3ASTXy
-         9b2+k2lez/0ef3jrBMMLUKj1GhUISbVUyzOqJIgIzTlNk/c5Qm847gjZl7y92dcGtf/w
-         fytKHIF//HBA5JCW/JlJsz4csbg86W2ZseNxwoOCFT5w3LtcCkJzzWmfI+ywDkpOE+QR
-         MzMw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6huQ5Wt
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so3236150eec.1
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 03:44:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466947; x=1797071747; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        b=avTAEQFfCsWCPlTOUHauapTxuVQBRlcmxCUcfJLol9cOvheJhpo5h67k157afjgmNe
-         gFQKwYQ2+pqYUs/qmBTBV6qPdu7CqcDzRkp7OP43LQjI7WFElOKMM0zdsLjS9/5kRDg6
-         wPAjAVR6XTSGOLzoTHTHSRxQnU8YnwKyhxW85l2F93KNNoZK0RwYiR4sOo3Zc2BDruGz
-         Hio5sJAFOM+Jstufb2eYT/BTlmEy3MFvA9lNW5HlbdfjdCokqNnod7Tr3hAmhs1UIcD0
-         Ipmr+looz0IE8Rtb+/Y1ds4WZcGsE1bKkNrOSBzWg/Q5p7JEk8quF6jjDlhlZDZV+L7h
-         qGSQ==
+        d=gmail.com; s=20260707; t=1796471074; x=1797075874; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PONLXbGBcKg+AM9ESEhp4KuLjutfATJor9ETdbf8xeI=;
+        b=l6huQ5WtBrdn2ym6tu8tmvoReNSC6RPJjhFYVkhWu2RxCgxusQUeGsA05DkBk6edpK
+         aHwclO1k5DixYMC5UahmCEGAabFx4vl15CmjAwnfW+fvXKHGCvVQ73+74Pvn6i4A3TNb
+         bHLFUyHtp0NDlE/Og3ERaK/K+Q+I0Zl1JZSGqLKuZP9FglFntipBbcsQFBJqS7KHKNNX
+         iQ4KGN5LiPWrPDWcp4C8MgobEkP1dUOVhiQE3nG/z2JnrGqmuOGcuwssv0UUpngSLlB1
+         zKaRGCkl6uPMs7llB7dILT4DUvKutg+2L3tvvVbbGpNcNHIXUMTOUl1IsAYzh27EPbO7
+         9nCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466947; x=1797071747;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ruxRqtgdRXJhEuNaXAYGFQ9f7yYVzjHz1hc2WW3kyi8=;
-        b=HBN5ouPqBKP8jH9HN4LkklpY0OVgH79FWOAXWw3J01bujr8QLqV9PO3XXaXANyq97r
-         r0IdnrnFnTY0d33jVFkNiTBnZOI8zmEu/JQAkDSx7xmIcy/wld0imtSjEFX/pCS3E5/Q
-         MP4MorqlR2tlwn9KJRPB+AEdX5VqQa0tAbCTEpt1/Mo63VLWzA24gB14B3m79ZYoll3B
-         DfnsuILBldjgQZXphq+lzTybBsSYKfkJRKaayH2INpevmueUo8iiZFAvsU1heSFVjCaz
-         tEZgp9N18TBhefxxov+M4FuhMrcV0JiCKNZk0bfBN9i7LX3tZGETyu3OgaVyRt04esqL
-         ZWTQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGA8jRd68TFF83ZqszNCBoHBN5567nE91Jd1nY628tq4QO0HO947vEyVzjftQHDgialX/taq3fF+48hg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UONbfdQxe406hgG5CteZX54kr1lk3vF6fjKZAT5agDxLsw88r
-	PDNjPnSO7ihYLehyiQL5/M2ISa9d6zbFD9wpwT8q39su4vI3XqUPmMRd8Mn3niXDTpURhbOxAyp
-	vwqEZ1MyvvyFcY/wPlOiOkdZXGcNyn9mZVIPB
-X-Gm-Gg: AZFdTZfW/Xio/190t5IhMVZWDewalgkyfVpKH5fd6LjqH859Z0iUziAlWXJ/peTyCLv
-	nlAeKhvpmB0oKk28897wyng9/PpYvLNOZbkyO9YotpSDBZzTFy+kaD1t8Fniazj2I4bIQ+c3Bxb
-	cy7IUdMQz/KXvHb0TYb4hJgv0EFYMRJQlxPQ7LgXX3tqOhTIwaYLH6tzZi2rn2gOJJphXUbeQMf
-	JcEK0/5aHY41VI8C6UzJ9aWKD4ckjTIM+k29iNpKEIQ8+ctr5vv5RoUbxi2a1GBR54u85V7Kdfh
-	/hZUePQIL5Kim7MxFxPYhsjsEc7FpoW5l9td+lvddJhE9NeZBHqZnLRl/UL52qALmY4dIPASOTr
-	fjxv47bCyMDvBw6Azk2yzBaR1gnF6QBvDN3WWy/5emG/S5aBNllxPnAO6OecsLOJ6Wku6yjhAQ4
-	JCpUTy2tjicvtR5Vk2HFrDSd+Vmzi9auYKX1+deJP4mWzs07g9pzrdCye6jJtFogu0pslMMEG0K
-	Q==
-X-Received: by 2002:a05:6a00:3005:b0:8a0:f375:d1c0 with SMTP id
- d2e1a72fcca58-8de2dd04a4bmr3400395b3a.33.1796466946822; Sat, 05 Dec 2026
- 02:35:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796471074; x=1797075874;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PONLXbGBcKg+AM9ESEhp4KuLjutfATJor9ETdbf8xeI=;
+        b=2G9k45K9ZHutu8GEdoeQpQxEMqh+qWguec10DRSv/Td0hMVY81fQS4j7GG4Tp5BtFc
+         qD73l3XD2LEXZ5Q/eCSf4MrgFPjRN64Xi8UpVCZidZd5m2d8ZDOFmt9xJjPwLMwHjvAX
+         qyo3QC6eF8QxF35gjzoUTv3EFdOx095B2QvBjF3qPEc+lb3mGjuSNevT7rKjCbtfPgV6
+         tyG0Jz6LkIn0nqtl2N0caXgiBmZsfaiG65RJHNt5bWsCc9cRKGz/ivDmsaxMWKbvBDoR
+         lzemEroYwVr2yqoQszHuNgLwyHj7KPA8o6T1UL0s9xjgdIW7TB/WpUSNgzelnjRMBsv3
+         hTEA==
+X-Gm-Message-State: AB4q+uF6iSrPClin51OSgOcQ0lQIpMRLrRKhmN9TdsRMJR/5HrsytL+8
+	VX7p67fbh4UaiexcF8A924vBgaBmsuXZnOPpO+8LDjJHjbtqyechPlFQ
+X-Gm-Gg: AZFdTZf1qXPtoArLnttcYgOq1iiJG3O2rOH7kqzcHqdUco1Yk1HSrvSOth2buD36p1w
+	/m6hJnDn+zDIgTkZ+a9ERNDnQpDJ0YK2tJ7vxNn5sr1XrTKi/PUq8qAhr2KUypyzPIR9GcWa1YZ
+	Sqk3PpGQl5WWK6DJdAobSgkDZoza843VjeKLCCW3MKHgZl8bayd863PMy4QTDAGyQDKvLkWEE/w
+	nrRJxXl3oFpqMPfBOxf0ib+wAgWaMGC0oBu/0N/bd4tmPfkWzUgjhNzfOoOM45/UMKzY1RnEX1+
+	ise3y3mQXWX1cyks/HQygiWQphj0e/ATvQEVsV5LrEcOB6d1jpVnWU7uZXalQj3YOlNQaBXcDAc
+	d6/QAhiEpR3MxRUn+/O7hiVywsffbDcklwf9udPWIVsTcNi1oGuFOxXTxvJ3nddmPpRWmqhqCau
+	Ufe/aL5nKCIk5FewxpxZm8/hHA/CvN1kE15snjlwpJax8wKWvc7W1NSrGS1iuMkMfxg+eVZai7E
+	oIgLa+oqdEvI2yqQ8CcsXhKz5wnGPqtb3OBDR8VT1HaSpubB+DvPq5N3Lex35FglMbZb6uIoIF6
+	iy3xaQRdA1K69+cQkIPWAKZDpEpW6rkW5fHq7P2BFLKMSl/7Rt5i8Ld/z7r6sM6EDnvMTJvT
+X-Received: by 2002:a05:7300:c019:10b0:381:1eb7:938e with SMTP id 5a478bee46e88-38751fc9377mr5380630eec.4.1796471073857;
+        Sat, 05 Dec 2026 03:44:33 -0800 (PST)
+Received: from localhost.localdomain ([103.178.204.68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm18954321eec.23.2026.12.05.03.44.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:44:33 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: tiwai@suse.de,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] ALSA: hda: Fix PCI connectivity check for parent buses
+Date: Sat,  5 Dec 2026 11:43:49 +0000
+Message-ID: <20261205114349.4074-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,29 +94,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111644.63432-1-phucduc.bui@gmail.com> <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
-In-Reply-To: <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Sat, 5 Dec 2026 17:35:35 +0700
-X-Gm-Features: Aa3M54pB5Mx0FnTP-I46Vz8HJTZXcwiUICyYop7sIFGi33jfBOP2jhTqyFB_GdM
-Message-ID: <CAABR9nFR-HK=CvxKHGtY-3gUnJWf6WDcy9RkjrSj79jVhW=gJw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/9] ASoC: amd: Use devm_pm_runtime_enable()
-To: Syed Saba Kareem <syed.sabakareem@amd.com>
-Cc: Mark Brown <broonie@kernel.org>, Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
-	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Syed,
+The connectivity_check() function checks whether the i915 GPU and
+HD-audio controller are connected through the same PCI bus.
 
-> Please address the comments from Sashiko and post a new revision.
-> We'll revision the updated patch from the AMD side.
+When checking their parent buses, both parent pointers can be NULL
+if the devices are on different PCI root buses.
 
-Thanks, I'll go through the Sashiko comments carefully and send a new
-revision.
+The current code compares these pointers before checking for NULL.
+Since two NULL pointers are equal, the function incorrectly reports
+that the devices are connected.
 
-Best regards,
-Phuc
+Move the NULL check before the parent bus comparison to prevent
+this false positive.
+
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ sound/hda/core/i915.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/sound/hda/core/i915.c b/sound/hda/core/i915.c
+index 6c068b135b7d..1eed61ce65df 100644
+--- a/sound/hda/core/i915.c
++++ b/sound/hda/core/i915.c
+@@ -85,12 +85,12 @@ static bool connectivity_check(struct pci_dev *i915, struct pci_dev *hdac)
+ 	bus_b = bus_b->parent;
+ 
+ 	/* connected via parent bus (may be NULL!) */
+-	if (bus_a == bus_b)
+-		return true;
+-
+ 	if (!bus_a || !bus_b)
+ 		return false;
+ 
++	if (bus_a == bus_b)
++		return true;
++
+ 	/*
+ 	 * on i915 discrete GPUs with embedded HDA audio, the two
+ 	 * devices are connected via 2nd level PCI bridge
+-- 
+2.55.0
+
