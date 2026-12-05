@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796490846;
-	b=dUD/2Q+YiSDVjzzNjPR3bRYgOjCTYfwNtMaFico6kBEOd8PjsAolU/6jf67aInpCa/ro
-	 qgQuBausYTwV61Tp6L4+PFn89rUN97tkCT7JsK+PCveD0Dl0BrUea03wC3EqZcNb7sgFV
-	 vlYCIGu9xEbjyQSWxJl2N89NeBeBpwCUaBW3MY4j4OjGqO866ZzBUbDxH5FvPXV8/YI5w
-	 VMBNt1TAckYj2ACk7GU0D5VQ4noV5U+B6ciicn3sGAWgxfi1oJrJjdjSSpz+jS5eDUSmt
-	 ryNG/ZST1jguD6VDG11o3AHu7sOvT0IPcWrk9aebB1tpVDkBC9nicfGRvpSBL7WyQGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490846;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FWpts5itAYRMZzejZjMs/igkitCxNCeMAYMv+nYSIIo=;
-	b=C1N72XkAVfmk1o6UrhRdc8Oa2EhLVVAZ0Ik90IZNaK8cQH657qPvGMMr+z7nsYdRgB3b
-	 2NhHQr2axtrqxti/xwDjc4HFKTqEVGrMs2UikNrfUw8cUR/lPFIXSpT/fmXHCxGeG3JHS
-	 lvSptZwlrrMGI4YFi3qmH9WNvOjJJsGyv2g2apGuNu6vtJJEYbPwJlClh220iJkggsbAE
-	 AJVPxCsSElalc265nzM2ukvIapZ2Ad6e256F2w8Xx5/VTZQx9Qmfj09cCe//ubQLYXBHc
-	 2heyIBlJvIQqxQ+G/FpGc0UrT7/HAywxcoGjmJZVRkQNtItcYXTGIRYNPKHqTM9QB/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6Wxg5ae;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65700606A31F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 17:14:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6Wxg5ae
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796490846;
-	b=mWxWkzL7H8ChCvrEDHUqYLoANeX6IXyhsbwfW4r3kqc5CIzUR1asHp/S8BQFYt6uddS0
-	 ex0dOTZsjzkd2ynPqrJkU+mb/oqaUfjjzZ9YyyZtqypDqdREajDjHt5ns5p2ID4jLyjFk
-	 tHIkpn/l8677U8AjLedrKXWEdEc8wHPeErcjBT9Zge/Xm+LHC5IMZJGMpl1oM93NIOUfA
-	 KsWkyCzj0t5AkivGeuI4sHY6MWzQHghO6nOVBNsZWKxDYEZNZdsBpWN0Mx1RaOKVGf71R
-	 uwuMmGCb//5G+YBmJdB8+YI9e4/FllotGCI3n70du+ZeCZkqkTJKUcVIYjSdz9vtZYA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796490846;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FWpts5itAYRMZzejZjMs/igkitCxNCeMAYMv+nYSIIo=;
-	b=OW2q2NVOptIoYSBw5wSaylLUH/LnmtgPG0yhizfvB2ASRRuQ4a6/MiD7PvhHaXelAk2s
-	 3zHzlWeCYlcEhODtGiNUsGAR+vyRvcJKbNs8xe9PCpvdrB+nj5JW95K2qj2nipAEImtrj
-	 szNmoQQXNUR8+taeYvRXHoohyo5zhB36pDBV/vkJLsX30sa2TWZvjkc4h8/JjggtqAVJs
-	 zOmlRDRK9vtST9A5OsWfoHfcGFh1lBJ+gKlSZsQHQsPsP4nG/KFZE9PdWirphxL/H0bSY
-	 8v3yTOZAOKyE75o2+LF//Zt03ZJ8Y0yZ+DvZMpXCxItpf9DH0+3IkMLAK8O92/ppiKA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0FB0D1F00A12;
-	Sat,  5 Dec 2026 17:14:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796490846;
-	bh=FWpts5itAYRMZzejZjMs/igkitCxNCeMAYMv+nYSIIo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P6Wxg5aeojDPl0UVNt8gD3IUZDONU0gZ1rjg8RsgAJvkfr1M3nPviwjej3wFfsAr6
-	 os4NuXqIUkHr8h9bO+yEIaJWiBujw0UWtHjsymnn7q3RxtpYnYQepSRIWogTDWJf3B
-	 lGLiAYfpWk38LcPGo1F2SslccvUO0y0U+ZcP/ISaWuEOQSm0gJB5rucTWzYvCby/eU
-	 UF7lEalKIWbRvBHe1YElI9Hcbxofx+kTHvg52y5hX/hob9bBeHvOMBHb+BMz0IUVFh
-	 WPZQwzwr7a/HaSa67OAf+36dv1rOfVzCrmOUQ64NNQMB3oAy7Lpkix+VSma6U3/Wne
-	 X9yBoM0UAiq1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 94727503E5;
-	Sat,  5 Dec 2026 17:14:04 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:14:05 +0800
-Subject: [PATCH v4 3/3] ALSA: oxfw: bound the stream format entries to the
- response length
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796491195;
+	b=STqgf6Mk6zRCxtnYo2lc7omEjyHtmvixNoqm7IncyHWcinigfsdNcwmKnGrD2dzXEZzZ
+	 PLUSBMBAeg4MHY+ROIm82nqVokKkfCsyDucz92zT7eoo76BC56/Nu3KXAH2Z9RJ3njOuH
+	 9XcKF9kiwr0ZfKl9Dvi9g1pbvAQwyVkfeQvkLg3Lgbk7NiMbBmP/NS853ch83+Wvoj6ji
+	 eM3h8mc+2paRZREfFoNOGbf7qHuxEfP4jbGYKrmEs9GruG0wPBNhZRir5jC6W/Uhu/PHo
+	 IPUxt6m69A1CNGPmC60C8Dmx2t7UNOmdlV9FBbrRL2VZhc1ActCItaoSFUsHfrqdi2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491195;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=r/hfmHtJgQ2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=;
+	b=kIEkuMOVk2YjuyzkotZCju1AsqW9yJOBZDOGUQ0gg4IOdE/HUCSE8S9roF1vmfIsU06i
+	 9UQtBZNk4WUtfdF2+Zi1RF9NyENMTZJiNWBWQUVCIhyKz+XbNDaA267U92vt+cbeWtMUP
+	 JlRO9QNTQH2fHECb76t6mmoCYCLWmWuwB4om/3FZQCMtbUM8gGxfoMGJoxhNSZUE5nQBE
+	 v0cN/1abzSsO33WK4rNEdpat09UWVh2+m6wA4lnZAfERhKElf/8MUIZMpoGssDUCb9Vtd
+	 tM6sM7ceeX4L11jnx5iaAcRqVQmlIg6cp97BqMyWLMFmr8FjNkh5kHMUrPx7KMIaxew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00223606A31F;
+	Sat,  5 Dec 2026 17:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00223606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=r/hfmHtJgQ
+	2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=; b=MScNJlPOw0+qJ3ndVqXu8R3E05
+	lZBnvBvn7kmu5chP0kHum+l4+QQYPQgO1Nw2Lsa4HSEcwuekIvY+JTBLQSfhLVNV
+	Bo08hCw6DleuSJUi2Nw7BViRqElRb2B0mFD1WOdcviU17KWdFqd/W8i7CT8DAQz6
+	1DiiNGvlwbr1/0u+8=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2u_6yRxRruoqUAg--.6715S2;
+	Sun, 06 Dec 2026 01:19:47 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Daniel Mack <zonque@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] ALSA: caiaq: Serialize audio stream start and stop
+Date: Sun,  6 Dec 2026 01:19:46 +0800
+Message-Id: <20261205171946.8410-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,163 +58,134 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-firewire-avc-bounds-v4-3-d90e91e0088e@gmail.com>
-References: <20261206-firewire-avc-bounds-v4-0-d90e91e0088e@gmail.com>
-In-Reply-To: <20261206-firewire-avc-bounds-v4-0-d90e91e0088e@gmail.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
- Clemens Ladisch <clemens@ladisch.de>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Maoyi Xie <maoyixie.tju@gmail.com>, linux-sound@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796490842; l=4913;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=SNCRGVF9gq/hUwwnlk0kEFgmLBlVGZBEPLIM90cTVS0=;
- b=ujygPlVA+Q3kB9M4vwd1CzLFopXQQWoN009Ig2v3HXDN8Ir/X1fu26MFmtcMqA26tZdf0HgI3
- uauc9iQrpcABEA0xN616pRk261V+70ZQZnBCgEogp/9QgKQWWauksuL
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkC2u_6yRxRruoqUAg--.6715S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr4kWF4xCw17Jw1kJr48Xrb_yoWrAF13pF
+	Z5Wayftry7JFn2v3yUGw1Ygr1jqwn2gayDJ342ga4rurn8GF9a9F1jkryjkr4fCrW8urZ0
+	yrZYq34rXr43uF7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00KVwAAse
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+The caiaq PCM driver shares a single "streaming" flag and one set of
+isochronous URBs among all substreams, but stream_start() and
+stream_stop() are not serialized.  The PCM core allows prepare() to run
+concurrently for the playback and capture substreams, and close() may
+run concurrently as well.
 
-snd_oxfw_stream_parse_format() takes the number of two-byte entries of
-a stream format from format[4] and never sees the length of the
-response. A count of 254 or 255 can read past the 512-byte response
-buffer. An accepted format is copied into a buffer of the response
-length and parsed again later. A count that needs more than that length
-reads past the copy.
+stream_stop() clears cdev->streaming before it kills the URBs.  A
+concurrent prepare() then sees streaming == 0 and starts submitting the
+same URBs while they are still active or being killed.  This triggers
+"URB ... submitted while active" in usb_submit_urb() and returns
+-EBUSY, or -EPERM when the URB is being killed.
 
-Split the parser in two. check_and_parse_format() keeps the format
-checks and returns -EIO when the entries do not fit into the response.
-It parses each response from the unit, at discovery and in
-snd_oxfw_stream_get_current_formation(). snd_oxfw_stream_parse_format()
-only parses the cached formats, which passed these checks.
+In addition, when stream_start() fails part-way, it only clears the
+flag and leaves the already submitted URBs active.  The following
+stream_stop() becomes a no-op, and the next prepare() resubmits the
+still-active URBs, hitting the same warning.
 
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness under AddressSanitizer. Not tested on hardware.
+Serialize the stream state machine with a mutex and stop the stream
+when a submit fails, following the same pattern as the usb6fire
+driver.
 
-Fixes: 5cd1d3f47a63 ("ALSA: oxfw: Change the way to make PCM rules/constraints")
-Fixes: 3c96101f1900 ("ALSA: oxfw: Add proc interface for debugging purpose")
-Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Fixes: 523f1dce3743 ("[ALSA] Add Native Instrument usb audio device support")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-I used an LLM to help write the harness and this patch.
+Changes in v2:
+  - Rebase onto sound for-next; keep the caiaq MIDI lock and EP1
+    mutex added since v7.3.5.
 
-v4: Split the parser. This patch replaces patches 3 and 4 of v3.
-snd_oxfw_stream_get_current_formation() still checks each new response
-it reads from the unit, now with the length check too.
----
- sound/firewire/oxfw/oxfw-stream.c | 47 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 42 insertions(+), 5 deletions(-)
+ sound/usb/caiaq/audio.c  | 8 +++++++-
+ sound/usb/caiaq/device.c | 1 +
+ sound/usb/caiaq/device.h | 1 +
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/sound/firewire/oxfw/oxfw-stream.c b/sound/firewire/oxfw/oxfw-stream.c
-index 5e36d7153a7b..cc61ad1ee307 100644
---- a/sound/firewire/oxfw/oxfw-stream.c
-+++ b/sound/firewire/oxfw/oxfw-stream.c
-@@ -484,6 +484,9 @@ void snd_oxfw_stream_update_duplex(struct snd_oxfw *oxfw)
- 	}
+diff --git a/sound/usb/caiaq/audio.c b/sound/usb/caiaq/audio.c
+index c7d47f0833da..0af763c8b570 100644
+--- a/sound/usb/caiaq/audio.c
++++ b/sound/usb/caiaq/audio.c
+@@ -81,6 +81,8 @@ all_substreams_zero(struct snd_pcm_substream **subs)
+ 	return 1;
  }
  
-+static int check_and_parse_format(const u8 *format, unsigned int len,
-+				  struct snd_oxfw_stream_formation *formation);
++static void stream_stop(struct snd_usb_caiaqdev *cdev);
 +
- int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
- 				enum avc_general_plug_dir dir,
- 				struct snd_oxfw_stream_formation *formation)
-@@ -504,7 +507,7 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
- 			if (len < 3)
- 				err = -EIO;
- 			else
--				err = snd_oxfw_stream_parse_format(format, formation);
-+				err = check_and_parse_format(format, len, formation);
- 		}
- 
- 		kfree(format);
-@@ -548,8 +551,8 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
-  * in AV/C Stream Format Information Specification 1.1 (Apr 2005, 1394TA)
-  * Also 'Clause 12 AM824 sequence adaption layers' in IEC 61883-6:2005
-  */
--int snd_oxfw_stream_parse_format(const u8 *format,
--				 struct snd_oxfw_stream_formation *formation)
-+static int check_and_parse_format(const u8 *format, unsigned int len,
-+				  struct snd_oxfw_stream_formation *formation)
+ static int stream_start(struct snd_usb_caiaqdev *cdev)
  {
- 	unsigned int i, e, channels, type;
+ 	int i, ret;
+@@ -104,7 +106,7 @@ static int stream_start(struct snd_usb_caiaqdev *cdev)
+ 		if (ret) {
+ 			dev_err(dev, "unable to trigger read #%d! (ret %d)\n",
+ 				i, ret);
+-			cdev->streaming = 0;
++			stream_stop(cdev);
+ 			return -EPIPE;
+ 		}
+ 	}
+@@ -151,6 +153,7 @@ static int snd_usb_caiaq_substream_close(struct snd_pcm_substream *substream)
+ 	struct device *dev = caiaqdev_to_dev(cdev);
  
-@@ -563,6 +566,10 @@ int snd_oxfw_stream_parse_format(const u8 *format,
- 	if ((format[0] != 0x90) || (format[1] != 0x40))
- 		return -ENXIO;
+ 	dev_dbg(dev, "%s(%p)\n", __func__, substream);
++	guard(mutex)(&cdev->stream_mutex);
+ 	if (all_substreams_zero(cdev->sub_playback) &&
+ 	    all_substreams_zero(cdev->sub_capture)) {
+ 		/* when the last client has stopped streaming,
+@@ -215,6 +218,8 @@ static int snd_usb_caiaq_pcm_prepare(struct snd_pcm_substream *substream)
+ 		cdev->audio_in_buf_pos[index] = in_pos;
+ 	}
  
-+	/* The entries should be within the response. */
-+	if (len < 5 || len < 5 + format[4] * 2)
-+		return -EIO;
++	guard(mutex)(&cdev->stream_mutex);
 +
- 	/* check the sampling rate */
- 	for (i = 0; i < ARRAY_SIZE(avc_stream_rate_table); i++) {
- 		if (format[2] == avc_stream_rate_table[i])
-@@ -624,6 +631,36 @@ int snd_oxfw_stream_parse_format(const u8 *format,
- 	return 0;
+ 	if (cdev->streaming)
+ 		return 0;
+ 
+@@ -858,6 +863,7 @@ void snd_usb_caiaq_audio_disconnect(struct snd_usb_caiaqdev *cdev)
+ 	struct device *dev = caiaqdev_to_dev(cdev);
+ 
+ 	dev_dbg(dev, "%s(%p)\n", __func__, cdev);
++	guard(mutex)(&cdev->stream_mutex);
+ 	stream_stop(cdev);
  }
  
-+/* The cached formats were checked by check_and_parse_format(). */
-+int snd_oxfw_stream_parse_format(const u8 *format,
-+				 struct snd_oxfw_stream_formation *formation)
-+{
-+	unsigned int i, e, channels, type;
-+
-+	memset(formation, 0, sizeof(struct snd_oxfw_stream_formation));
-+
-+	for (i = 0; i < ARRAY_SIZE(avc_stream_rate_table); i++) {
-+		if (format[2] == avc_stream_rate_table[i])
-+			break;
-+	}
-+	if (i == ARRAY_SIZE(avc_stream_rate_table))
-+		return -ENXIO;
-+
-+	formation->rate = oxfw_rate_table[i];
-+
-+	for (e = 0; e < format[4]; e++) {
-+		channels = format[5 + e * 2];
-+		type = format[6 + e * 2];
-+
-+		if (type == 0x00 || type == 0x06)
-+			formation->pcm += channels;
-+		else if (type == 0x0d)
-+			formation->midi = channels;
-+	}
-+
-+	return 0;
-+}
-+
- static int
- assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
- 		      unsigned int pid, u8 *buf, unsigned int *len,
-@@ -664,7 +701,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
+diff --git a/sound/usb/caiaq/device.c b/sound/usb/caiaq/device.c
+index d28465e916df..804df963b839 100644
+--- a/sound/usb/caiaq/device.c
++++ b/sound/usb/caiaq/device.c
+@@ -457,6 +457,7 @@ static int create_card(struct usb_device *usb_dev,
+ 	spin_lock_init(&cdev->spinlock);
+ 	spin_lock_init(&cdev->midi_lock);
+ 	mutex_init(&cdev->ep1_out_mutex);
++	mutex_init(&cdev->stream_mutex);
  
- 	/* parse and set stream format */
- 	eid = 0;
--	err = snd_oxfw_stream_parse_format(buf, &formation);
-+	err = check_and_parse_format(buf, *len, &formation);
- 	if (err < 0)
- 		goto end;
- 
-@@ -746,7 +783,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
- 		}
- 
- 		/* parse and set stream format */
--		err = snd_oxfw_stream_parse_format(buf, &dummy);
-+		err = check_and_parse_format(buf, len, &dummy);
- 		if (err < 0)
- 			break;
- 
-
+ 	*cardp = card;
+ 	return 0;
+diff --git a/sound/usb/caiaq/device.h b/sound/usb/caiaq/device.h
+index 16f65e7867d1..9acdf7637166 100644
+--- a/sound/usb/caiaq/device.h
++++ b/sound/usb/caiaq/device.h
+@@ -79,6 +79,7 @@ struct snd_usb_caiaqdev {
+ 	struct caiaq_device_spec spec;
+ 	spinlock_t spinlock;	/* for PCM audio */
+ 	spinlock_t midi_lock;	/* midi_x_stream, midi_out_active */
++	struct mutex stream_mutex;	/* protects the audio stream state */
+ 	wait_queue_head_t ep1_wait_queue;
+ 	wait_queue_head_t prepare_wait_queue;
+ 	int spec_received, audio_parm_answer;
 -- 
 2.34.1
-
 
