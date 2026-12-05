@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796486373;
-	b=kGESYWumGx2r8INU8nleYMKnvuoNo2qlWnrnxtcvoQ6cWoAoHv9dd47RTYm6RFMeCARr
-	 vOB652f35EeEOwxJf4tsRuufejp2utIjobEXIst3hoDeS5pPBCGNu/gIplo+gYT3rPNL/
-	 2UKoscd+iKsIuUecdB/7Pe1WWNrk9lzdPuU0z/nUnd0kMxCb7xbuHX32R50k75YFQLmYd
-	 +q24ABq7IDfSfF0zbJC20x3UwSnww1cXiNqfERjjysS9P5xXa9bJ4KX7CDa74L6nK19K3
-	 UpDuETcsvUSxK6gCbEMCLPrc3j1vq5oXR3+cKDWPS1g1OARoQ60P+WHSbNy38BwjEjQ==
+	t=1796486377;
+	b=wE4ZmUtMceP50jSyorF3PvMkcGzVnQKOZB1Y+tkd38U79a1BxvIy+D2SlSQhn4M4NF2H
+	 HmdijkY4QQHK7OeEl+Rn2tRQggFrD4HNGmgdKIrZfQhI1q217k4Ptta1DK6+1wZtJFdL0
+	 j9Rvm/UXZ/yTYTmzr7vDsZG1DqM+ju8CPzttxPP/MJXHm5yArAccexktIYlhpx5FpRM7h
+	 1I2FdDGFRiPqzoyRMFigbGYTNQSLC7IsdO1x/dnkzWa9+G4eGOR0FhZOgdM1MJfcJR38G
+	 34iggdo8Rf7dBVjA6pQj8p9bycvIQKqE+faQx2gOJ6RLBl+kLzbEp3SpUlhCP0aj05w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796486373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796486377;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
-	b=br0vgCco+8/xkBhYidlKMyX3wI1Xds4kDSWr3l16i7tli24TOaSwIF+/g48QGmQA1HRB
-	 +keQOX3w4orEXrBKdssZpzjQOZRmnzh0HCC5ncLGHXeQRDNNKPuQIJCjrWqiVD5tAzgVL
-	 jS0HVEyI4vM6zvu+mQWJ4X8mG2rD8/tiMqDx6UnRW/WJ8Sv9hWE544LBqo/VoPprCqlZc
-	 7U6dWQKz00Zk/EQn0+iO/Fh6NwhXcl4jOAhp23inDdhbimVahL1BCv9xqHa/w1ChXKsuj
-	 C8yOPZG2vNmOD6Ht5zfpIpF14ae++c9z4yxp3JXEuRhYeyBK3wa4TLICZc+PoDSR8Qw==
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=qu1la2UjmDtASwzm0WB/dfwyDY7ECcHo30z2DFPfr8s=;
+	b=Khc1jxWNKzpCaa/aZk9gJ7vUW6mJN/DmN2/Zp+XxhbgX9PCmzOqD2p68cfwVbJIb2tr5
+	 sWxnGWarXqeVxeB6mr4R1qpsUg+XDUYZ9Qyf7rDBTI8MfDOf+pZEJE3S+gBqs+cYU0OV7
+	 vpPMaFAmqtf1ZsIsWcTehdoXdCKUh9lzNfvs4RD7RZCeY+Jsl7UxRF7Rboofz7kGO7Zz9
+	 negsgo3qChHc72BV7ZW2hKd5BQYP6SvFZ8plt/rpzQWrZsj3PIWJLIjERe9pVmFts1Zjy
+	 giP8TDUsuUdGL/sgCLePc8NksvsFolVE9NJpuXXHN1crM469vILJrKMfaJzp9xDQeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mt0IOnXa;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D6UFDrqy;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JRKwgIr6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FI9moYVc;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3F8606A32F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:59:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3F8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE36606A32F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE36606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mt0IOnXa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D6UFDrqy
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5D6AJd1524345
-	for <linux-sound@vger.kernel.org>; Sat, 5 Dec 2026 15:59:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JRKwgIr6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FI9moYVc
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5D66WW4082690
+	for <linux-sound@vger.kernel.org>; Sat, 5 Dec 2026 15:59:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=Lv/FXK/DPjhHSdbOxkjpLA
-	h0Rj1rHfMq+JJkYagL/GI=; b=mt0IOnXasyOBNApUNJLPvR2kD8DQda+FLbb20j
-	KUOrPWFEPMyLBTExdS4K5cHoPn4UZIwqTYilWb3hPVeN12StT98aXNQcbVxLvEJq
-	qKvLDe6ebq/+7BHwvbolrSJ3zC16Xn6Gv8qx+K4ViR2C83TjpciziOSP5UWpWaSi
-	1DiLcMEP1OzRGgUiMbZbwXtxxHMER+7Uw0R2HQD/I/04UDmdiTjZTSW78nWfa8tz
-	sFnVJf97AOE+C4SmkmIQQ3/j6sxosINeUN6WE7ftKk5R9YmaIgANSkBn+EYR3SuJ
-	XgYWfCH/+rMziyzXsqA5AYLcXHIPLCw6h3f1xavxePVlw22g==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjthb1u-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qu1la2UjmDtASwzm0WB/dfwyDY7ECcHo30z2DFPfr8s=; b=JRKwgIr6alwN4SYU
+	NtHVD7f0sscysAwHzvsR3qSIlvfnvSHwf1YTDgpcn9PSSMVPSrSDCZvgIu9+8Fjo
+	IWmcUivytK4qVNUnnAXFopZyTKC8wiELXx86o1n5g7YfIH3m8U27ii8ZeyE00QAV
+	/T/+TxKCX31ugcydEuNF1qfPzpP6nxYHfWW1H+FsAKL7nt6kPsvSugDV9U5Kl/42
+	8SX8Xh9jj3gIVJg1rtYpFw/2dYlJBuCwz+js1earS3lNbF+A+RX8n+DAyEl0/vwY
+	1nXoLym6THo4hw4kXuBlNw4VNZAy85oSGgdJbv70/yqrWtL4DXV/foTSs+akcX2y
+	kgjdeg==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvsams-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 15:59:31 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so4363991eec.1
-        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 07:59:31 -0800 (PST)
+	for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 15:59:36 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869accaac2so1947326eec.1
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 07:59:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796486371; x=1797091171; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
-        b=D6UFDrqybWEd/Gv3txnQPESjwufhKbPsbLf3b7DT+q64eAa49moEoYdxHQSq0YfhIl
-         qCWc4Mgd6IMejNq87uyyZK/Q4SFc8DF6x96BeIBVSugY5TWwj7MqjK01Inv2nTU3S3rN
-         2JLJYa4MSdFLnJ79z/R6ujp0NTOsWGuYaWGAU2w3dCX9e2/DY67C4Lj7ZyeTIw8hp2Uo
-         72R6c+Wn9WM3RqD7Uoz6jlAjqH+bPJ/niJks7zRneIMqpuyFbbT/wUp+F4tYOWeTm4jp
-         3bVzMuhel7BbXSXiIhUrz4aGgY86PFRJk/X3bCw8Lwc4MacVKw/ZZz8g9LKC6xzM8kwf
-         8fgQ==
+        d=oss.qualcomm.com; s=google; t=1796486375; x=1797091175; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qu1la2UjmDtASwzm0WB/dfwyDY7ECcHo30z2DFPfr8s=;
+        b=FI9moYVcRcvaBIm23T9O3W2zPEp2YtbniZ5IjrMNju8nff7LZm/38f2OLxsnvqzpO1
+         e13j3Lm8SBXuiEyo2Rd277DoVL39tEqInBWsb1LzMyKakEjBc9ZBfdsXU3xKA2CV+Gqi
+         7WSX0KbneyfUROXy9EzYn2Gn7kPJIOZVK1ZZPlT7xN4f0xmh3QtD8hTOYoeohC/xMi5h
+         blX/9O6S7U7O5667Lif+zrZMbWMvuRY3CsUN5+ykRi1q58xVglICZp55qJDcG+0VmRQb
+         qjN7+OSuWq3SjA6oPaUT31hic+WBXAsrOyEe8qYCrg1jK7r/y3ENXIufRAvAlvu2SRT9
+         uD/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796486371; x=1797091171;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
-        b=dMLfKTIDFi6KbrQlw4WdERK8DXSBvlub6wNa/xtsjBZhvtWbsSPAOmmZqYNkhpwQfO
-         sd6s3tLqmy+ChpikxX2DZyPuiTEHX3B5ejjfnQOcVoOc40RKNmiSzx3RHFckj/Hx5dFo
-         DEJDN3PqmRPeO77H0FLvmCzJ6LybX9dhsGuOozpeJ4Y1joSkfA1nPO4eoBX2bWEp6P3X
-         TLaViqXGITeR3RsbfDG6TtMquxb+BOQ4k4hErcp/SJNR/pcj1gn41wGIVyi19nRTGHmt
-         NIg9WMgAQ7ujoohtCg++MY+b8xTlR72Ch5aMCk9EoK0MkmgaKW+gIa3ZyX3EprXLvhKN
-         wgaw==
-X-Gm-Message-State: AB4q+uFG4f3UCBa56/2X7T6LytIRibep78y3kET9ZU2817sZ9tpOujsK
-	TpPEbeGb63DVKTdDUJZhxZzg3AjDuuL0nKLiDXh/jkpNveoJ3FarSUaEIMnJkI54r+nxDXIxU0q
-	F0d8977Wq/7a1naQ7VRkvWg6nzpSC9bdh5PRYPNl06bVG3rD/kssxWlrE9jWYutPk+g==
-X-Gm-Gg: AZFdTZeK8IcgMz6qngFiw8tSkzSZFyE64G4nAOiT6DkhkKV0kxHiOPPTtMFZns6qIJq
-	p7RQiqi6NvcTwBMp2RDycJ/SUV5z6HoMuj642NueFqFPRlu8Mv8RFFApMkwkNddT9MlWRJQRp8o
-	KeRhClb01F+oSEJKO3o01VoMG1JbalNum4XUfJXQlKtIvU5smiUWXXV4z0tgmeTzmJZkRMjxiAz
-	6f2l7llc4e91hTBL0y/saGGGlhd9KkCZD4nGC4PXb5IvW3ORYjcaeVgNTcuHH8cbYsnahkUg015
-	JH51j8CYn4qhIgBv0ASG69v6Ot255SYuLmRsa4WpfJhKyanhUFxEl74MXopYLVwILkfqFNbQFR3
-	MAK5J0rxH8eX2/U8q/imbpn3X0EIJSJUTgVabMRzVhb41uDpM77JUC8q58UX/jZ86ewN8WaQWV8
-	xGSbY=
-X-Received: by 2002:a05:7300:cd9a:b0:386:b526:24d1 with SMTP id 5a478bee46e88-38752139bf8mr6711614eec.9.1796486370432;
-        Sat, 05 Dec 2026 07:59:30 -0800 (PST)
-X-Received: by 2002:a05:7300:cd9a:b0:386:b526:24d1 with SMTP id 5a478bee46e88-38752139bf8mr6711575eec.9.1796486369875;
-        Sat, 05 Dec 2026 07:59:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796486375; x=1797091175;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qu1la2UjmDtASwzm0WB/dfwyDY7ECcHo30z2DFPfr8s=;
+        b=hkDo8ltJClhVbGb/1MfAdYM8Lk3usC9EXVx4M7BB8kVxB+RIwV2pgn8ZD8mbs3CFMk
+         k2whzFuBUOA7y9dRwP55s7XVO9SQG1fvNkaGFsKOZ4wn5Wh7K82S+V9zBs0L48kSTIZB
+         YH/ERkDYVcfbMglwS5SxOXl+n8F2k4GHV64YabEBlILpdEXuJZGo+JVLJj+BRcNRoC7N
+         ezjtCA63KNMsM0+B/KBl0VC1AXj4b2ievJLJx6KqH0Cr3y3On9t1EEAq+Z5d3GH8xtyM
+         GWjHRYvV5BeN+Vy20ngpJzRxUFa/vzvTGdlEyclNxd9hOP+vhLQSe5f7Lf8Xq+mzKW4o
+         i3SQ==
+X-Gm-Message-State: AB4q+uFkeiDzbCOzuZUtEenCGdqMNlQJmSTFFPcHyvL/3I+l+DOd0+yV
+	3IgMrZXJDRB4dTmf2vgyJYu42pH0nXa5GK2L+Iv8x/UK6CWYhHwaTTXAtOqsKBnOpKZuNKMSSQ0
+	30PIwbs6ZmMPyeg3u0xIQDU7bwzwTMkSgXrDhH5XuE4nLZU5vkPGICsKp4hLRPWWQDw==
+X-Gm-Gg: AZFdTZe48+OCw2Ns1hK9CyARdL+79cEXOxvyX5ZlUYJLvkFq2uXcuiA33qcYkTJeC65
+	7MufiP9TRmae8D4CBB9LYxX6FLiO+HYMkWIdPQZ5rPbGtOylm/kau97qD9Pb+usG6eenLxRuixJ
+	h5tufvoGpioN/0XFjIhMDvpTbPQSkSZzWb07+6ysItdVQ/x9Qt81B+5PzN/CAhfqVVbenVO28Ly
+	uzsTkUvAHC70TsH8C2nJQa9rONb+xG97KT9bNTLg7w8lz5g1aUFA10WIb05fUkg0NSSe6BS+sK7
+	AgDStWypYXZRBf2Vmx1Pmw1YYzfSnwDJfCa4G59ikyWfS2RNQQy039aGM4UEwLZXNTysoABjHH9
+	wWoTgpMff6laZP/6R3xyy80jXVXqU0H54muVevymhJAPh23Uai66XkvP12g/n+Et8QlBBQIYlyE
+	XFs2o=
+X-Received: by 2002:a05:7300:c00d:20b0:385:7045:1736 with SMTP id 5a478bee46e88-38742da913cmr8648013eec.19.1796486375096;
+        Sat, 05 Dec 2026 07:59:35 -0800 (PST)
+X-Received: by 2002:a05:7300:c00d:20b0:385:7045:1736 with SMTP id 5a478bee46e88-38742da913cmr8647989eec.19.1796486374554;
+        Sat, 05 Dec 2026 07:59:34 -0800 (PST)
 Received: from hu-gkanala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm22107520eec.25.2026.12.05.07.59.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm22107520eec.25.2026.12.05.07.59.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:59:29 -0800 (PST)
+        Sat, 05 Dec 2026 07:59:34 -0800 (PST)
 From: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
-Subject: [PATCH 0/2] ASoC: SDCA: support hardware jack detection on WCD9378
-Date: Sat, 05 Dec 2026 21:29:06 +0530
-Message-Id: <20261205-b4-sdca-wcd9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com>
+Date: Sat, 05 Dec 2026 21:29:07 +0530
+Subject: [PATCH 1/2] ASoC: SDCA: add jack ops hooks
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -115,10 +116,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMo0FGsC/yXMQQ6CQAxA0auQrm1CRxDxKsTFTKdAMUEzBTUh3
- N1Rl2/x/wYmScXgUmyQ5Kmm9zmDDgXw6OdBUGM2uNKdyJU1hgotsscXx/bYnHHyfEPXSqgbTxV
- RDzl9JOn1/dt2179tDZPw8n3Bvn8AqxPRpngAAAA=
-X-Change-ID: 20261205-b4-sdca-wcd9378-jack-29eb57a1411f
+Message-Id: <20261205-b4-sdca-wcd9378-jack-v1-1-60ec9bff39ea@oss.qualcomm.com>
+References: <20261205-b4-sdca-wcd9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com>
+In-Reply-To: <20261205-b4-sdca-wcd9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com>
 To: Charles Keepax <ckeepax@opensource.cirrus.com>,
         Maciej Strozek <mstrozek@opensource.cirrus.com>,
         Bard Liao <yung-chuan.liao@linux.intel.com>,
@@ -130,86 +130,240 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
         linux-arm-msm@vger.kernel.org,
         Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX4yqoLorpRtZx
- 7tbxInn07WGv6xlaw9qkk28d+BXOT4fCHiFxGvMkC3pc0H4dCD/RFOdtuQoC7srGrl5YQyCI5Jr
- bBPU9+T3DO5ebVL1udqqWBkyji18HdHPw2viNR2gb228fuvSsCTUdMUviOxMSdhqjeCFjo86P6E
- Le0npMMXRhinbAdHfaqxHxgHqbJokP7q92Se6/xABZhq/eUtQsEhbKS60gMgMLcUfa1ntiRdS7C
- q+9vjzPo9pj/m6NoqBRFOn9uLJd9HKV+6G6NKqaQoZwV4uuwASuthRKvEQmidf0pilgbBcaEIfM
- RWiLINvSoIVHg0gN3nC/slNsoKgKq3eyb9/DbRsfv64RnYkgw6fBEOJ5z/VLgPDkJkiH9PTTHxS
- nu2LdLimyWizVDsjK5csORJX9imgmN9iiZBICkRuo0wqffw3+l/qxf69evcJW0SB6PIRa+eEuOf
- iWPr2uvHFDhMZPJqXxw==
-X-Proofpoint-GUID: Q34J7nsuhKgCvqlTsjj9ebmzj-OfLPVT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX6V/YosXB/XBc
- 6DLgd4ERLTq8MREhbVHahgbK7rgKXmcCuPU15XOnUCMNQ584BLbImBdnFcBGK0wM83eCzMqtGX+
- nTqvyjNovPNBIRplkT/V5WH2IUAEQVY=
-X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b1434e3 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: 25BT-6lW_3blbx9nPOzG7h9Boo4p-kEn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX7buInRH+UvPs
+ bT2B65++nM2fdTXRf4blW5pciHqxAmAnghniGHAY+i0Ix3K5SFo2rAdrZxLh4Bm0QglchvohX6L
+ BV8CG6tCZCc6+4p7CFi9YSBqyGg6i3cNyt+clOhdlgyMYInx57SaHA/2j3lqpj8l8TMHEZmwcnl
+ 0bXi7PjOT3JvGiP1e+URm7906kE/L1qvhU8TSPAwRORceBTHTMllROTAVT9YZ+WqvkV3whSvdbl
+ i44EtKl/50o+XullYimcGsX3OD0f4Vye3lii0gfRS+JrsFSWHkQLoOUNCOWEmdiYHyGG8lX1GYY
+ WvaY/ZMxfKw0QdMCoYZFJvFNRJ8lUF50ANVhkNWdFovNbiNoWZkkc/lfC8bQ+/6qyJ+ynwTA/dY
+ CICs0tJvM8aA7rP4Ah2TjlxeTjPvvigcuJ92rrfL5HQF5FUYyL6KKr7Ygx+ZBZbxB5oIZcx9hLw
+ 3uw+/3QFhJnwUXWqgFw==
+X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b1434e8 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=nC9mk57h02qFJVQS--oA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: Q34J7nsuhKgCvqlTsjj9ebmzj-OfLPVT
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=SpvCp4hkCmD7gCoL4I8A:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: 25BT-6lW_3blbx9nPOzG7h9Boo4p-kEn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX74lP+w+euXXF
+ PFVdt/ROGZ8jmIL4UTOMUKK6wInOBNr4s0+h4XBs3byrXgNaZo087EewaJsHyvQXRIW3Y2rpbJR
+ NKpICdR1rM1qxWCZQW5kIkFHxuN5yYA=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-05_04,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050063
+ impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612050063
 
-The SDCA class driver arms a Function's jack detection from its static
-init_table, which suits parts whose detection hardware is safe to leave
-enabled as soon as the device is configured. The WCD9378 is not one of
-them: enabling its mechanical detector before the machine driver has
-registered the jack raises a detection interrupt that cannot be
-reported while the sound card probe is still deferred, and the detector
-must be re-armed for the opposite transition direction after every
-event.
+Extend sdca_class_ops with two optional hooks so codecs can defer
+enabling their jack-detection hardware to a safe point instead of
+driving it from the static init_table:
 
-Patch 1 adds two optional sdca_class_ops hooks for this. set_jack runs
-from the class function driver's .set_jack just before the jack is
-registered; post_jack_irq_process runs on every jack interrupt, after
-the status has been read and before it is applied. Both default to
-NULL, so nothing changes for parts that do not need them. The patch
-also adds a back-pointer from sdca_interrupt_info to the device-level
-sdca_class_drv: sdca_jack_process() runs at Function level and had no
-typed route to the device's ops, and reading drvdata back as an
-sdca_class_drv only works while that member happens to sit first in the
-codec's private struct.
+ - set_jack: invoked from the class function driver's ASoC .set_jack,
+   just before the jack is registered with sdca_jack_set_jack(). Some
+   devices must not have detection enabled before the machine driver
+   has finished registering the jack, as a detection interrupt raised
+   while the card probe is still deferred cannot be reported. Enabling
+   at this point also means the initial state read by
+   sdca_jack_set_jack() already reflects the hardware, so an accessory
+   present at boot is seen without waiting for a transition.
+ - post_jack_irq_process: invoked from sdca_jack_process() on every
+   jack interrupt, after the status has been read but before it is
+   applied, for devices whose detection hardware has to be
+   reconfigured after each transition.
 
-Patch 2 implements both hooks in the WCD9378 driver to enable GE 35
-DETECTED_MODE detection, and clears the part's SDCA_CASCADE bit from
-its SoundWire interrupt callback. That bit is specified as the
-read-only OR of the SDCA interrupt status bits, so the bus driver never
-writes it, but on this part it latches: left asserted it holds
-SCP_INT1.PORT_0 set and the peripheral never leaves ALERT.
+Wire both into class_function_set_jack() and sdca_jack_process()
+respectively. Failures are reported with dev_warn() and are
+non-fatal, since a failed hardware enable should not prevent the jack
+from being registered.
 
-Tested on a Glymur CRD: headset insert and removal are reported during
-playback, and an accessory present at boot is reported without waiting
-for a transition.
+sdca_jack_process() runs at Function level and has no typed route to
+the device-level sdca_class_drv. drvdata on the SoundWire device
+belongs to the codec driver, which embeds sdca_class_drv in its own
+larger private struct, so reading drvdata back as an sdca_class_drv
+only works while that member happens to sit first. Add a core
+back-pointer to sdca_interrupt_info, and an info back-pointer on each
+sdca_interrupt, so Function-level handlers can reach the owning
+device's ops without touching drvdata at all.
+
+core is optional: it is assigned by the device-level driver after
+allocation, and callers of devm_sdca_irq_allocate() that are not
+sdca_class_drv users simply leave it unset, so sdca_jack_process()
+tolerates a NULL core.
 
 Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 ---
-Gopi Chandra Sekhar Reddy Kanala (2):
-      ASoC: SDCA: add jack ops hooks
-      ASoC: codecs: wcd9378-sdca: enable MBHC jack-detect (GE 35) interrupt
+ include/sound/sdca_class.h           | 13 +++++++++++++
+ include/sound/sdca_interrupts.h      |  8 ++++++++
+ sound/soc/sdca/sdca_class.c          |  2 ++
+ sound/soc/sdca/sdca_class_function.c |  8 ++++++++
+ sound/soc/sdca/sdca_interrupts.c     |  4 +++-
+ sound/soc/sdca/sdca_jack.c           | 10 ++++++++++
+ 6 files changed, 44 insertions(+), 1 deletion(-)
 
- include/sound/sdca_class.h           |  13 +++
- include/sound/sdca_interrupts.h      |   8 ++
- sound/soc/codecs/wcd9378-sdca.c      | 155 ++++++++++++++++++++++++++++++-----
- sound/soc/codecs/wcd9378-sdca.h      |   2 +
- sound/soc/codecs/wcd9378-sdw.c       |   3 +-
- sound/soc/sdca/sdca_class.c          |   2 +
- sound/soc/sdca/sdca_class_function.c |   8 ++
- sound/soc/sdca/sdca_interrupts.c     |   4 +-
- sound/soc/sdca/sdca_jack.c           |  10 +++
- 9 files changed, 181 insertions(+), 24 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261205-b4-sdca-wcd9378-jack-29eb57a1411f
+diff --git a/include/sound/sdca_class.h b/include/sound/sdca_class.h
+index 794a756472cd..073f122633e2 100644
+--- a/include/sound/sdca_class.h
++++ b/include/sound/sdca_class.h
+@@ -26,10 +26,23 @@ struct sdca_function_data;
+  *           DT/non-DisCo platforms.  Called once per SDCA function with
+  *           @dev pointing at that function's device.  Pure data source;
+  *           performs no bus I/O.  Return 0 on success or a negative errno.
++ * @set_jack: called from the class function driver's ASoC .set_jack, just
++ *           before the jack is registered with sdca_jack_set_jack().  Use
++ *           to enable detection hardware that must not be active any
++ *           earlier.  Enabling here means the initial state reported by
++ *           sdca_jack_set_jack() already reflects the hardware.  May be
++ *           NULL.
++ * @post_jack_irq_process: called from sdca_jack_process() on every jack
++ *           interrupt, after the status has been read but before it is
++ *           applied.  Use to reconfigure detection hardware that needs
++ *           updating after each transition.  May be NULL.
+  */
+ struct sdca_class_ops {
+ 	int (*populate_function)(struct device *dev,
+ 				 struct sdca_function_data *function);
++	int (*set_jack)(struct sdw_slave *slave, struct regmap *dev_regmap);
++	int (*post_jack_irq_process)(struct sdw_slave *slave,
++				     struct regmap *dev_regmap);
+ };
+ 
+ struct sdca_class_drv {
+diff --git a/include/sound/sdca_interrupts.h b/include/sound/sdca_interrupts.h
+index 3b30146e21db..fa53ccf27b79 100644
+--- a/include/sound/sdca_interrupts.h
++++ b/include/sound/sdca_interrupts.h
+@@ -16,6 +16,7 @@
+ 
+ struct device;
+ struct snd_soc_component;
++struct sdca_class_drv;
+ struct sdca_function_data;
+ 
+ #define SDCA_MAX_INTERRUPTS 31 /* the last bit is reserved for future extensions */
+@@ -23,6 +24,7 @@ struct sdca_function_data;
+ /**
+  * struct sdca_interrupt - contains information about a single SDCA interrupt
+  * @name: The name of the interrupt.
++ * @info: Pointer to the interrupt information that owns this interrupt.
+  * @dev: Pointer to the Function device.
+  * @device_regmap: Pointer to the IRQ regmap.
+  * @function_regmap: Pointer to the SDCA Function regmap.
+@@ -40,6 +42,7 @@ struct sdca_function_data;
+ struct sdca_interrupt {
+ 	const char *name;
+ 
++	struct sdca_interrupt_info *info;
+ 	struct device *dev;
+ 	struct regmap *device_regmap;
+ 	struct regmap *function_regmap;
+@@ -60,6 +63,9 @@ struct sdca_interrupt {
+  * struct sdca_interrupt_info - contains top-level SDCA interrupt information
+  * @irq_chip: regmap irq chip structure.
+  * @irq_data: regmap irq chip data structure.
++ * @core: Optional pointer to the device-level SDCA class driver owning
++ * this interrupt information, letting Function-level handlers reach the
++ * device's ops.  Left NULL by drivers that do not use sdca_class_drv.
+  * @irqs: Array of data for each individual IRQ.
+  * @irq_lock: Protects access to the list of sdca_interrupt structures.
+  */
+@@ -67,6 +73,8 @@ struct sdca_interrupt_info {
+ 	struct regmap_irq_chip irq_chip;
+ 	struct regmap_irq_chip_data *irq_data;
+ 
++	struct sdca_class_drv *core;
++
+ 	struct sdca_interrupt irqs[SDCA_MAX_INTERRUPTS];
+ 
+ 	struct mutex irq_lock; /* Protect irqs list across functions */
+diff --git a/sound/soc/sdca/sdca_class.c b/sound/soc/sdca/sdca_class.c
+index 7676c9624349..c0fb41af9425 100644
+--- a/sound/soc/sdca/sdca_class.c
++++ b/sound/soc/sdca/sdca_class.c
+@@ -119,6 +119,8 @@ static void class_boot_work(struct work_struct *work)
+ 	if (IS_ERR(drv->irq_info))
+ 		goto err;
+ 
++	drv->irq_info->core = drv;
++
+ 	ret = sdca_dev_register_functions(drv->sdw);
+ 	if (ret)
+ 		goto err;
+diff --git a/sound/soc/sdca/sdca_class_function.c b/sound/soc/sdca/sdca_class_function.c
+index 1f0b5954a948..7f0533671263 100644
+--- a/sound/soc/sdca/sdca_class_function.c
++++ b/sound/soc/sdca/sdca_class_function.c
+@@ -214,6 +214,14 @@ static int class_function_set_jack(struct snd_soc_component *component,
+ {
+ 	struct class_function_drv *drv = snd_soc_component_get_drvdata(component);
+ 	struct sdca_class_drv *core = drv->core;
++	int ret;
++
++	if (core->ops && core->ops->set_jack) {
++		ret = core->ops->set_jack(core->sdw, core->dev_regmap);
++		if (ret)
++			dev_warn(component->dev,
++				 "failed to enable hardware jack detection: %d\n", ret);
++	}
+ 
+ 	return sdca_jack_set_jack(core->irq_info, jack);
+ }
+diff --git a/sound/soc/sdca/sdca_interrupts.c b/sound/soc/sdca/sdca_interrupts.c
+index 2c3f16093969..d871c7d6b8a0 100644
+--- a/sound/soc/sdca/sdca_interrupts.c
++++ b/sound/soc/sdca/sdca_interrupts.c
+@@ -648,8 +648,10 @@ struct sdca_interrupt_info *devm_sdca_irq_allocate(struct device *sdev,
+ 
+ 	info->irq_chip = sdca_irq_chip;
+ 
+-	for (i = 0; i < ARRAY_SIZE(info->irqs); i++)
++	for (i = 0; i < ARRAY_SIZE(info->irqs); i++) {
++		info->irqs[i].info = info;
+ 		info->irqs[i].device_regmap = regmap;
++	}
+ 
+ 	ret = devm_mutex_init(sdev, &info->irq_lock);
+ 	if (ret)
+diff --git a/sound/soc/sdca/sdca_jack.c b/sound/soc/sdca/sdca_jack.c
+index 73f8067906a9..8c9ca3b51d27 100644
+--- a/sound/soc/sdca/sdca_jack.c
++++ b/sound/soc/sdca/sdca_jack.c
+@@ -19,6 +19,7 @@
+ #include <sound/control.h>
+ #include <sound/jack.h>
+ #include <sound/sdca.h>
++#include <sound/sdca_class.h>
+ #include <sound/sdca_function.h>
+ #include <sound/sdca_interrupts.h>
+ #include <sound/sdca_jack.h>
+@@ -36,6 +37,7 @@ int sdca_jack_process(struct sdca_interrupt *interrupt)
+ {
+ 	struct device *dev = interrupt->dev;
+ 	struct snd_soc_component *component = interrupt->component;
++	struct sdca_class_drv *core = interrupt->info->core;
+ 	struct snd_soc_card *card = component->card;
+ 	struct rw_semaphore *rwsem = &card->snd_card->controls_rwsem;
+ 	struct jack_state *state = interrupt->priv;
+@@ -82,6 +84,14 @@ int sdca_jack_process(struct sdca_interrupt *interrupt)
+ 
+ 	dev_dbg(dev, "%s: %#x\n", interrupt->name, val);
+ 
++	/* core is unset on devices that are not sdca_class_drv users */
++	if (core && core->ops && core->ops->post_jack_irq_process) {
++		ret = core->ops->post_jack_irq_process(core->sdw,
++						       core->dev_regmap);
++		if (ret)
++			dev_warn(dev, "jack post-process failed: %d\n", ret);
++	}
++
+ 	ucontrol = kzalloc_obj(*ucontrol);
+ 	if (!ucontrol)
+ 		return -ENOMEM;
 
-Best regards,
---  
-Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+-- 
+2.34.1
 
