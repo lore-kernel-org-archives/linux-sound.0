@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510133;
-	b=Oh1qM1XKiJCUjOOburyu3krWnWvk9dPQrJcRNxGTNXv4YR/k1FcKsRrQbN5CmDyk9iGJ
-	 HsBO051HSESKxbyKPxKOyL6dZWR278bAyhFgTnQ8uW5o4DrGIO34SctT4ozJYGanm6Lmh
-	 tcNokktjgwLypkJcDZyzqPQxCWr25WRoqGJ6XjlcjRujJfMlWrP0tHH9UEMVVg1Ly1+xo
-	 WxXGouEoHDWJy+EPREymbfuZtHqavvjw3al7CzP1ya30xF8lyAi8EuimH3PCAKtt5oGt8
-	 7RBj+ik01oGfFkNyY0Ktr6hoA4mzcA9WRDFlvsJwKp3XFWFzWDJ9MBWGKtHzFjiDHQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510133;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=3boPXgqibggYALPjwCPSGjBpHZVApahvakavN4HZgIg=;
-	b=KXjmACpfkzXny8QdSyHu6VvCy75VAAfVfgo0ZzFis0nBLFyJSQ6W5WvbaeDZ3QsWjhrV
-	 16sPCUkZOYuxamtiTfrePsk6mMqGk0jfHEt9IkY0YDM9x9daK0rSldzoAYW+/cOR4hERX
-	 BpJY1YRuIJKrJOYQs6/QoO2HqoeG7r5ijny6ZRSBWZmKP7bOWinbTrHNBTUgYdG5OcsR1
-	 /xx5FozT/lqbdW7I30NTUJa3QhnHqLBNlhbUFAIakOK7GDCKwhgygPBXZhPphH7m6LlOr
-	 hUQNTJwwg+lxmN89PiK+c0eqt1Vc4mqwo/nooY2RkEayk5MF133PXK7l8aSPFbuaBHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.li;
-	spf=pass smtp.mailfrom=gmx.li;
-	dkim=pass header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=TenEnk4I;
-	arc=none smtp.remote-ip=212.227.15.18
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796511116;
+	b=RxFkE+DUrf1oQyKXPCUhE9qIQekj3RqFxvfPtaW6RocsiTkSe1l7D4jRyWL5kOkw/25c
+	 oygG3umWpY4AJ5YIrVr9IcEpUG0v6HF9TA/Jdg3+JUItoodhKw8pHu3m4hu6fxouU2ev3
+	 kP7pbic5bi90J7rfG9TGsv9AAIZHY+2lrtFchgvbdmSNbSFTFI4Emtpvn0ZZJbmitUK4e
+	 t/9C2H5fGzWASp/3SmAEiD8uwyhm1N/F8zr5pvz0FdA3Xt9/QwCmzJZFK+pPSaaTQ1jyh
+	 C2nsAW07ZavqIKyhX/vVTMjv8KNQH3CQgqFIGFvGhffdgMIwfRnWhpkXdxJ8ZYfWBUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
+	b=GwHuN18v7IhtPXScn+zr8QmgzPxAsyhmDMMYdKsbks73AiDso5EJAwSmzGF5wXpuoR3T
+	 AxpwP4AIJplxejVEtPeyr9n8U/Fo6plHs+uqSWbRp4DD3veK4uKRGZx3rHcbAXLJE2reE
+	 3ya68o5hMxwdtCaxaxnm2x0EhUHZ8HDmpx1U+dDvv7+PuuCOMkv5J+acsJ0EF4yp6zr3V
+	 xg7CTJELurJuECdcKhMPAWmJiXXW/wUnDRxjLVC5rVJ7cD0Yc6TMcWEnlu6TDzIhfl5hH
+	 BiYJjI6Uxj837byI2nsqEypvwa9A66yWkHlykNhH+1IRS3zZprJA2J0RaBAOz5FVctA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owFPScKm;
+	arc=fail smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E18E606A32F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 22:35:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E18E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B452F606A322
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 22:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B452F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=TenEnk4I
-DKIM2-Signature:  i=1; m=1; t=1796510130;
- mf=PGFyY0BnbXgubGk+;
- rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.li;
- s=s31663417:rsa-sha256:CyUtBB1WRfEbxl6/rVqFaRE3dOcU
-   ByZtVXoJWR9gbFUi0NKjzDZVHEGopYNWWMWZQp5yvpYId7xFCZ4azJqeclVDopcooGOppw1Erwu
-   HUJs974df94uWnnf1qgzKhNWQR9cci0Dncm7tPcMkBpiHz5YTnve9xtFAKN5OgyE8Dc7x3Kcxq/
-   HGbOMxxYEOps6x0uxjmzVYGFWmlhN5v5U56EpBGt+XzWou2FDw2vjyJwCok1VqPteM8Z4sRYI6f
-   1zWh2fNdI23qjtElwk/Kek4yBEhhYRP5f3hVfSlvtPGkZ0LENF8DgLDTs/+YGJy4WHzHWzsp3z7
-   w9ep7Y9aKbhbsw==;
-Message-Instance:  m=1;
- h=sha256:
-   mz4kk0HuPJegSJ04TRkkr2CQr+k9Nvn82hwmQeVx/fY=:
-   VwGL/0egcxk0cUZT2xgGBen5Hbumcp/ZHnZGYS7a4YE=,
-  sha512:
-   UkdkRdnamAX7PDbNEwCLTBbIVDbiRWnoiPM5213A8iv48+GjbcARRxrQDKIhtFiEIccHp0vNk2E/iNSceVymnw==:
-   s31A7Ty8U6kVzEzsD+ozovyPwr8OKPb81dYTjAWoVNFN4+tYysCYypgE5FK+hmBTekI0w0JzkvITlBm7CfXU8w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.li;
-	s=s31663417; t=1796510122; x=1797114922; i=arc@gmx.li;
-	bh=3boPXgqibggYALPjwCPSGjBpHZVApahvakavN4HZgIg=;
-	h=X-UI-Sender-Class:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:In-Reply-To:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=TenEnk4ISa0UmxHpPIYmM9miaQmF+ZxstJT1ssTx8f/56tZ8DkEnGCbBodmuLwO0
-	 ezfeJmC4ZCKRWHpkbPKsjdtvT56gbKsR6QUsjtKwZM/WnvLegsSsL5F5nlbDWWgHG
-	 5VCyFMxKFC4k2J5mciJldQXb5/Hu0kSMNPb3iOtFg2VdJe16ICzk1KLjiaSf83CDk
-	 Qz8jRAlVTSjpiKA2mgVhC2uY2JVvNoArOAxyJSoQl3iMCsF5AgUnq40a0ld7ucjC0
-	 pOCDOFK0KrKD94Cf3d4DOEwADAMW2VqfVPLqcXIzrpTRlojPxDm19ic+9xYR0cZnI
-	 xTeVwrMAPfPhhad4pA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MXGrE-1xxipI1JHS-00Md7e; Sat, 05
- Dec 2026 23:35:22 +0100
-Date: Sat, 5 Dec 2026 23:35:21 +0100
-From: Christian Ruppert <arc@gmx.li>
-To: Will Porter <mrwillporter@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>, Nikita Tarasov <nik@tarasov.top>
-Subject: Re: [PATCH v2 00/21] ALSA: usb-audio: Audient driver and iD14 MkI
- support
-Message-ID: <axSRpI1w8OgULqD7@khmer.arcnet>
-References: <20261130164428.2930348-1-mrwillporter@gmail.com>
- <20261130180828.2995520-1-mrwillporter@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owFPScKm
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c50aaad19fbso261833366b.0
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 14:51:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796511114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sCTt+Obdg/PzOIZ8YWtJVg9s3XaOVthNd4PxDEuEy24lsE6ryQkHJFyLYYuP1jSqZl
+         KeyM+mX/9YlxT8Labr9qja8WHF4FVQH7zoT+vOP3Ao3WcmdPlIjRbQs/9F7vNcw0vjab
+         mn40SmKiCsVFKCNwb4qrLl8NDWiaKmwZV13XszA4XrmBVmgTn42eHc05UR+5QSJZU0i5
+         GLb2PYZb/q0uMSpOpmvZDqon2BtRSRt/2pJKOak/afikydvTO8QCsjbmNR1i4KOn4EPF
+         MlYIIRkM8FoFwdU28L5XQpwE0kGXS2ncdz5Trk1CbDoCXJfEAJ3jRDS1zNtxZ5iZM3WM
+         +0VQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
+        fh=NeJqU8mWVNuBW56CL2bdOVXFX3zd0MTJDq08jWzFgxE=;
+        b=Np5ZyYcHEaOvMHtjWN5J64Nv1RJxc8HV+hKJsjVmwm3lg5H6EeCyVnCqlToF7BXgfU
+         ACk8eajMhLnVliRxxP7tbJVfvZRKeAATFUhV3m3fOcyKtcZzOzWCaANNqUuwSAsPU/Zd
+         gUvQvPdZJu0tqMQkGwa5/oe0DgkSPsHGVwaOw7wAdxbkcPbzVbBAut9GYVHGb04SLKqx
+         RzUmVCSsV0/vGh/skU2GGsuSUK0zjk4fU3nqqKGXrgzsQUnJzlufwzc7QMOwsXw4IlAS
+         ysmClnHxj2ScgX8LRgwnZGNtp0KoEC2Wqu85f5yI2BhU0/Mu47KzU9TG51qZ9lwjEtZK
+         n4Mg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796511114; x=1797115914; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
+        b=owFPScKmLHNMBLahxviDP+7NcDhk9UMoljT9+WamitMKICub/A7MF0G6EXyE2F+cQy
+         FRomgMaMuUUlvxvEKUz/l1+BU5YbhzhEcCB13Z5pDquWWLsrlcKr1WBoXkPlI5Zjs24R
+         As9JNxGhz5MNuFlqhTtQqTGAZMJW1Aave7YtZT9lzQeVS1AsnntmC7o81fjYPJS/Lrry
+         XYS785+RK4KZMXmDGNi0/UYBm78lyVcpuqo0vkogIHgWQK4btfcsD71sFua6Gz76sCtN
+         scRR2jWIdT8JewTYiqW9DUqXcMEHQZQOfpeGSZRTbVI5+vOxOwrTdmy3v6A7bPJqPGep
+         ditA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796511114; x=1797115914;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
+        b=PlLJ0T8Yq7LDF51eZCtDO8zs/SpbMnBMwkT6pI3llNUuO3kbzWBeLYZUV001WqJxJv
+         xmumi+6mrLktl/VrShLLpu3zYNmFAttQcA8vzr5v9OQUPK635dxORraPUu9D/RcZnJAL
+         EPnCd9A6PybgiIxtqObRD6mwo5h0bPtNCHwJF7N9N3FtYKkW4ySvFbnRtAarr7PagE2/
+         3x0KohcWqKJNdgZxUrhfGBPYHm2Joiqn241x7Hb9j+ZlLG0PPMMeYCDsTAaoxMv74XzF
+         6dQRRLWFxXCvQkCK1UQPhQltfc0szivL/fvK98p+68VNbsC4B9ipNqN8CSJimAy7akhP
+         cnjw==
+X-Forwarded-Encrypted: i=1; AL+hErFf9pn/qcJUm+rkGQveVFkKNK5Oj937LQam34IuCXBxhJFy2q/z8/gH4NyLCRsutXxhzQAQ3A04f3EoNQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eYcme/UXz916y9f079Peh0/8893qNAmJo0AFzvn2/w/Y5xhNj
+	xoMZI13Ic5K/Nd8J9B0NUr4TXxzN3Omg4A379y968JoqF4JhVO3TU3HVMwXTJ/l4gfHjPm30WRt
+	9vB/RSp/oL9c6BEB5YxpXrsMNNoVkEQo=
+X-Gm-Gg: AZFdTZeXsqsfftEqe+B64nueNJ2vm6jqxbekoFyRUbj9z/iKVEDdF/3Bk/kajmD6bUi
+	Eeeb3NXGsAopbyYvSoRxMwYILpeBakOdYxogScGf79VGoY65Qo6gnFxidZL+pt9czKafS+UbYVt
+	6qTli4SM+bSieX0s1/2+AoXM3AWqzS9XBCSIYjVROzbXET4YCAt2UV5u8bPDbn/2LGEyVD0iQAc
+	omsIiXLd6ysbd8laq9fRnmuXq3PQzA3A+HEJCU3Hb86+9uxNSmyk9EIuAlbY3S6kwTLy33vWti5
+	SyMrQbA+q6T4qZl/fAttF49rtz1gKVWzmuKwVlpMOOGiFgu0AcH8jTUIDsyx3Zb9OGAhFT6rU93
+	KZFQVlASn3Mfqf0mr1dzqd9KkCXaqupnhuFfQ
+X-Received: by 2002:a17:907:3e1a:b0:c52:4aa5:4fc6 with SMTP id
+ a640c23a62f3a-c5261ecacb5mr372721066b.7.1796511113772; Sat, 05 Dec 2026
+ 14:51:53 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -88,205 +104,147 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="WgruGLZs9sJ5MFle"
-Content-Disposition: inline
-In-Reply-To: <20261130180828.2995520-1-mrwillporter@gmail.com>
-X-Provags-ID: V03:K1:dKmrVS5k/6/F/q20EFOSif7vN/jlrji27T5bTqCucnIZdhed5mU
- P6zn4uAHWiwZaVreggn6151il8QTHHem3TwRgeoCTlkbZWj3RDhOVZIgxvM0D8aaJjHci69
- 4NNdunzxXOnOZdCrv4XsnEMsXdSZZGi1EE3RZr/IKtT7kRTghwyL3zBQM5xBxP4UWp/c17Y
- SnfHgtyT/BVMwZcvxh+Gw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:WG5MyJMo9Qk=;5h9NASvB/y7zIPiCb2QiP1CdAyy
- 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
-
---WgruGLZs9sJ5MFle
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261204133429.247377-1-yamane07ynct@gmail.com>
+ <sashiko-outbox-249903@kernel.org> <CAHZ3=rqmYyCu7uT3dxiE2jKZHUrebL6h6Qni=Lchzn-Rp50cOg@mail.gmail.com>
+ <871p7xt4ed.wl-tiwai@suse.de>
+In-Reply-To: <871p7xt4ed.wl-tiwai@suse.de>
+From: Daisuke Yamane <yamane07ynct@gmail.com>
+Date: Sun, 6 Dec 2026 07:51:17 +0900
+X-Gm-Features: Aa3M54p1EsXZbX6hl6_Be5nPQ6tI3Ft3p4sytsXMl07MikKlhx8hYgLJ2vLD-Rc
+Message-ID: <CAHZ3=rrvk+5vsU8S_gaNGF=Ox-wWNBhi-RybLv-0VTJQtBUucQ@mail.gmail.com>
+Subject: Re: [PATCH] ALSA: usb-audio: Skip packet header in Yamaha ZG02
+ capture stream
+To: Takashi Iwai <tiwai@suse.de>
+Cc: sashiko-reviews@lists.linux.dev, linux-sound@vger.kernel.org, 
+	Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Will,
+2026=E5=B9=B412=E6=9C=885=E6=97=A5(=E5=9C=9F) 21:42 Takashi Iwai <tiwai@sus=
+e.de>:
+>
+> On Fri, 04 Dec 2026 15:04:31 +0100,
+> Daisuke Yamane wrote:
+> >
+> > 2026=E5=B9=B412=E6=9C=884=E6=97=A5(=E9=87=91) 22:52 <sashiko-bot@kernel=
+.org>:
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] ALSA: usb-audio: OOB read in retire_capture_urb() with
+> > >   pkt_offset_adj
+> > > --
+> > >
+> > > commit 4f42e1ac4fec821d619625b40ff2e9b8d0f517f2
+> > > Author: Daisuke Yamane <yamane07ynct@gmail.com>
+> > >
+> > > ALSA: usb-audio: Skip packet header in Yamaha ZG02 capture stream
+> > >
+> > > This commit adds snd_usb_set_pkt_offset_quirk() and calls it on every
+> > > snd_usb_pcm_prepare() to set subs->pkt_offset_adj =3D 8 for Yamaha ZG=
+02
+> > > capture streams, skipping the 8-byte header at the start of each
+> > > isochronous packet.
+> > >
+> > > > diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+> > > > index 0694c02558fea..ab149b22778fb 100644
+> > > > --- a/sound/usb/quirks.c
+> > > > +++ b/sound/usb/quirks.c
+> > > > @@ -2138,6 +2138,23 @@ void snd_usb_set_format_quirk(struct snd_usb=
+_substream *subs,
+> > > >       }
+> > > >  }
+> > > >
+> > > > +/*
+> > > > + * Called on every prepare. snd_usb_set_format_quirk() runs only w=
+hen the
+> > > > + * data endpoint is newly prepared, which is not the case for a ca=
+pture
+> > > > + * endpoint that a running playback stream already prepared as its
+> > > > + * implicit feedback source.
+> > > > + */
+> > > > +void snd_usb_set_pkt_offset_quirk(struct snd_usb_substream *subs)
+> > > > +{
+> > > > +     switch (subs->stream->chip->usb_id) {
+> > > > +     case USB_ID(0x0499, 0x1516): /* Yamaha ZG02 */
+> > > > +             /* capture packets: [u32 seq][u32 len] frames [u32 se=
+q] */
+> > > > +             if (subs->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE)
+> > > > +                     subs->pkt_offset_adj =3D 8;
+> > > > +             break;
+> > > > +     }
+> > > > +}
+> > >
+> > > [Severity: Medium]
+> > > Can setting subs->pkt_offset_adj =3D 8 cause an out-of-bounds read pa=
+st
+> > > urb->transfer_buffer in retire_capture_urb()?
+> > >
+> > > retire_capture_urb() advances cp by subs->pkt_offset_adj, but unlike
+> > > subs->stream_offset_adj, it never checks that bytes >=3D subs->pkt_of=
+fset_adj
+> > > or subtracts subs->pkt_offset_adj from bytes before computing frames =
+and
+> > > copying into runtime->dma_area:
+> > >
+> > > sound/usb/pcm.c:retire_capture_urb() {
+> > >         ...
+> > >         cp =3D (unsigned char *)urb->transfer_buffer + urb->iso_frame=
+_desc[i].offset + subs->pkt_offset_adj;
+> > >         ...
+> > >         bytes =3D urb->iso_frame_desc[i].actual_length;
+> > >         if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
+> > >                 ...
+> > >                 continue;
+> > >         }
+> > >         ...
+> > >         frames =3D bytes / stride;
+> > >         if (!subs->txfr_quirk)
+> > >                 bytes =3D frames * stride;
+> > >         ...
+> > >         memcpy(runtime->dma_area + oldptr, cp, bytes);
+> > > }
+> > >
+> > > data_ep_set_params() allocates urb->transfer_buffer to maxsize * u->p=
+ackets
+> > > with no trailing padding, and prepare_inbound_urb() packs the packets
+> > > back-to-back.
+> > >
+> > > On the last packet, a full-length transfer where (actual_length / str=
+ide) *
+> > > stride + 8 > length (such as 144 bytes with stride 16) causes memcpy(=
+) to
+> > > read up to 8 bytes past urb->transfer_buffer, which can fault or copy
+> > > adjacent memory into runtime->dma_area.
+> >
+> > This cannot happen with the ZG02 itself. Its capture endpoint (EP 0x81)
+> > has wMaxPacketSize 124, which is below the 144 bytes that
+> > data_ep_set_params() computes from freqmax, so each packet slot is 124
+> > bytes. The largest copy is then 124 / 16 * 16 =3D 112 bytes starting at
+> > offset 8, ending at byte 120 of the slot, and longer packets are
+> > dropped by the actual_length > length check.
+>
+> In the case of a USB device, a malformed device descriptor can be
+> passed easily.  That is, you cannot assume such a safety just
+> depending on the device ID in general, unfortunately.
+>
 
-I checked this set and it looks good to me. No comments, cosmetical and
-functional improvements can be fixed in the follow-up as described in your
-cover letter.
+Understood, thanks. Looking at it again, the overread is not specific
+to the ZG02: retire_capture_urb() advances cp by pkt_offset_adj but
+still takes the frame count from the full actual_length, so the
+existing E-mu quirk (pkt_offset_adj =3D 4 at 176.4/192 kHz) has the same
+problem with a malformed packet.
 
-Tested it successfully on 7.3.7 and 7.4-rc5. Ok to fix the three
-sashiko-bot issues and resubmit as p3. I'll re-check everything as soon as
-I manage (I might be away for a few days here and there in the coming
-weeks).
+So I plan to send v2 as a two-patch series: first a fix in
+retire_capture_urb() that subtracts pkt_offset_adj from the byte count
+(as is done for stream_offset_adj), then the ZG02 patch on top of it.
+Please let me know if you would rather have it handled differently,
+e.g. folded into a single patch.
+
+>
+> thanks,
+>
+> Takashi
 
 Thanks,
-  Christian
-
-On Mon, Nov 30, 2026 at 12:08:28PM -0600, Will Porter wrote:
-> Hi Christian,
->=20
-> sashiko-bot flagged three things in patches 2, 4 and 20. I'd like to
-> fold these changes into a v3. Any concerns, or would you rather handle
-> them another way?
->=20
-> 1. Patch 20 ("Unify snd_audient_*_set/get functions for different
->    types"): in snd_ctl_audient_set(), the switch that converts the
->    control value has no default, so val can reach
->    snd_audient_raw_set_one() unset. All current control types are
->    covered, so this path is unreachable. With gcc 15, W=3D2 warns
->    (-Wmaybe-uninitialized). I'd add
->=20
-> 	default:
-> 		return -EINVAL;
->=20
->    and say so in the existing [will: ...] line. Patch 21 then adds its
->    FU 12 case above the default.
->=20
-> 2. Patch 2 ("Fix endianness of boolean inversion"): the commit message
->    names snd_ctl_evo_boolean_get(), but the change is in
->    snd_ctl_evo_boolean_set(). I'd correct the name.
->=20
-> 3. Patches 2 and 4: add
->=20
-> 	Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
->=20
->    That commit is in mainline since v7.4-rc1, so I'd add the tags.
->    OK with you?
->=20
-> Takashi: patches 1, 2 and 4 fix Christian's mixer_evo driver, which
-> is in mainline since v7.4-rc1. Would you prefer to take those
-> separately for 7.4? If so, I'll base v3 on them and keep patch 3 in
-> the series. I plan to send v3 in a few days, with these changes and
-> any other review comments.
->=20
-> Thanks,
-> Will
-
---=20
-  Christian Ruppert                                             <arc@gmx.li>
-
-This message is digitally signed with GnuPG.
-GPG/PGP Key fingerprint =3D 4492 2196 75F0 EAA0 981E  B661 1476 F17A 975F 5=
-87B
-
---WgruGLZs9sJ5MFle
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAEBCAA5FiEERJIhlnXw6qCYHrZhFHbxepdfWHsFAmsUkaQbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEBR28XqXX1h7euwQALBWzZNEcDx1BxIgPUNT
-fHMHU8vRjITGsBDW5DtZ3vqaGp6drALBlJ8K5welmVtGhCI7rlo05i+cMPobizpc
-PkYt1PN0k8AYiEQFg6NL9TqJ+2t7xqltivUVoGXWOQUqGbNRRMNgyVJ5ZoLWW/mn
-zyu5qB39cBRwFvP/mKiQI59Y4BhT6WOcPf6oRHacJidbmLqtt1gJiAzSbsktEAtG
-IYarnSpVTxrh8ywQ4k20lw5ViEPd+lgJ09kyRQZ1xgHyJGGKY3TQojFFI3NifXil
-2KgQeJRW4DGFwXFwXPb0kssOZyAAM4mBIKHVZt/M+ESeXvnyHRV8nOc9yUU/CfTP
-aXyNFbIFn4VEy0ulyhalcFYTJNCmoaC3KgOd8XCM0KFHVDlrsaMPqHlPEgkm8YgJ
-ZS+Gk7p8Va16AkOs4rdsa+ceV/yQpHiGlCVDFPZY0dKsJxr3izIWPVgAtbty2jKH
-M/fmFhwERWNXqRYCBx5inmvTbVGFy5HCTm2j2DG0Yf668yGKDd9sSLxRocpmGWXJ
-hrTFNR/Geccrz+lYaxAJiXjCf3rxRzxII9qKgYfh/qKZwVljxu+RFfXKRnUZWgxa
-e6klkyr8Jq3hQApoZ7r8popqNuOB3XSdRIeR836LVdJBXZ4No5GE0n1camg51ijM
-CHyNqVG4DA5w635Ck7EvKJY3
-=EAKm
------END PGP SIGNATURE-----
-
---WgruGLZs9sJ5MFle--
+Daisuke
