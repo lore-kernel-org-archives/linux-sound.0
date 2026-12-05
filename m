@@ -1,88 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452778;
-	b=jHp4KZTCws7thzdON2EHMt0q9N7AgkCn0ICDD6gI5mMYRVTFo4MTVY5XPIoRsr2032zx
-	 OfbBKMhQTnmtoaIngnqkYcUmrZwCpN4scKpX8DlbHdWGmzm4ixGApNVb4sa46impOTOCE
-	 Zo0cJsZE2MxJz0gGa3c6Jfo4n2CTJb6Alw+r0+hbeeS26qc9tFIyGYavl0veQ9C0+BBaf
-	 MPV1tfyM78TdPvecu6RNsGPsHqmMOI1PdPIHNaFw4bTFsfwCvTq9ih4Lt/luSqzjBui3V
-	 vGLaSiivJiDWmUvFowcUROvStdV6VnVZNAGOm36sc+eNIlpo5mdhq4cX8GuX9qP20FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452778;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-	b=sOCg5iT9EIvNVUZn/wLjHwJ7MMw5jtc/a9m/dTIreKni5PMlmDt/MLtwY53qJBC8yLaa
-	 MRfrAJnf0s7vpBgrVEJdtISyX4vUGtcyUDmE2ayAqco1RebuV3ftEXboDWpRxulUFVF2y
-	 9B9TyTTSihO80fkH5yRAYMTBntMHeZ4x85PMh+aV39Oe3ftA+va0AdifRXvuGEpC/Dgrr
-	 S4YaCPKjiWSMMBelEgTW2ruro6FsXxot1CUe62M9EsVrgdPNTAfIYWoSbUfmmwXnR9AqG
-	 ojQXHbCBEW25HY8Cq2oxJtdvhKRCpXGxpPATWzjD2RQqMD71D8PGC2SKE1COaPCDu2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lrLM8ybO;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796453253;
+	b=I4NcrNhbsk8OpygevsMGnA9AwZBXZLpP4JrAGOjpTBBQnD0LT+PayIsxjulNrVG8dtJA
+	 xLTVrDw1ryV3pWAlyNYVXZMiyLF0ZPzELPs3aWdS5OeA1CHfwxz0aho47UyN1AQzXpcdQ
+	 u379zJ+F57ZmEDPTRfPPR2AN9/IFQcsvd7CDGpi8y1VHBPSOAOwDYmT9z+dzv9YOuWEbR
+	 VNos5peCqjJznuPVD4XQYtVM8lZvOXABz0iK+Inlv/caxg7kWhHaAnhwei/zeQ2Q2L5eF
+	 mIfaOBovTL9O+8SW5Z4XVxSzCpeA0QvEzON3HUhyP0tcfyQmHPkfURUvrDY2CEDe27w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453253;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DBXM+CSZJ6gJK0lA3QBX0iyxniiYFGRpsTS4CMEhZpI=;
+	b=vJ7YYsclAhUmRrFwoSDBN7a4NmGq6RsSAXZMifzap/vaKTt0ktVPVVFZ6VCbMpnWGMIP
+	 5ysZOQ+QuOkXgw2z7E0uwQr9tEYHc5dJpIt9xUjbZVNc1Ee642PobA7kLizzDjRzzl7IW
+	 +fSBlCGn65OdsOvL/WDxbLSz2t7bauZzdDr1aIUw3OdGYCiTRnNXgJb2bVhuNdUv13tfY
+	 3Mw0y91oK2P9Z95E2PiLjmz5m568mSjJgHSMTyohY6wEZNRDhAznVr3m6zC26TYjezzso
+	 RhrYggmpIUNUuepOslaxNgUuPGpf9PDEZFdETZGYQG2ri94C7ZhEmYl+hhU4/HVF32A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=mIzeLOT0;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=KHbgB9+x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1790F606A33D
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 06:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1790F606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C821F606A680
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 06:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C821F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lrLM8ybO
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf36e63so2354212eec.0
-        for <linux-sound@vger.kernel.org>; Fri, 04 Dec 2026 22:39:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=mIzeLOT0;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=KHbgB9+x
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B55FYM92628375;
+	Sat, 5 Dec 2026 00:47:01 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=DBXM+CSZJ6gJK
+	0lA3QBX0iyxniiYFGRpsTS4CMEhZpI=; b=mIzeLOT0AZRjsW+hBbqGE6J57SbJL
+	oqI60EnzkHhsUVM8TjXGzCGpbcDgqD2QFsNvhtfW10/Cdn7I7tUu2eOL3LShRz/O
+	f4DX4qs4sjqbruhR4c+EeGS8KYQpI41S4vF2V1jgzfWB60y2LljEeaDHMvZOIfyE
+	607lNBUDH3FM4dD9ZlcBHT7CdJNehsGMn/bEI0gQ7OGk0dAKaLZxMFAb5Biz8ZTN
+	gG82JSmTD1qL0TeEnJACDGSIzF4HFEyn8B6tyKhC1lPeXUoMIfN3QQtYsB48J4nO
+	7hW89+6afs1nNtvcIxrqs9CiU7gkcS3TVkszUrP4lGIYtUvPmU3JQXJIw==
+Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11012017.outbound.protection.outlook.com [40.107.209.17])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jcbm1895w-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 05 Dec 2026 00:47:01 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ES3Uk59ST+5gazPjwkW6f6+LbHypetyNSj4Y8kLg4UCnMJCZIRwOLu+EHWZ4pUlZMYsHyVklTkL8UpDn03mPOJ5/R8fyfQ3uv/oqMRRJkODqim1Zktbiupk4xoXpnduvf/LBiUfVP2lxVZwxMjXzq9oobD4/IYsoKwXtSQE5pRupdjWA0ZtnvpFo3ChMJv4QIjsyHsDEKkLT229QpYiTrbma/4mukcaZvzucPmmXAwmtSuQf7j1+R4sfjI2HgMmgTDOpfFGeOcRP1rhLCxZsVmbKHzGhao2f65Lx9tfY7M16boeg7bt37/kztDuRy1mekRnfLvQlH4Lhz25XfT57Sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DBXM+CSZJ6gJK0lA3QBX0iyxniiYFGRpsTS4CMEhZpI=;
+ b=gUiVd/nFVHAkl6Y5QqwI33QmEn6SMiqs40ylC3AkmSjhqjSdTXWAT2KuyvAG+n2oog+iO5gitXcxOn2ZFiyFW5b1jNwjwle7khUNXBI0VBkL0wx+TJ2L/4T4fEYm4VkYftMWvxGY9WS3zct4cimdnrBFoYmeB33aQNERy04iNLmQNvvxPFOtAocS+zToE68vdDUSpk794s5drjeS0yVQPFspaowcdbMj8pGJaiYuzjVQUfVAID10tKceGSfmG8ZbalZUm3sarC1Lz0yPVIe95SuvW41nnfamZzZhMRekapZqPUv4DjlqM2+SdU20Ob1/EkM0cI+cEAuub9iPHxP4ug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452776; x=1797057576; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-        b=lrLM8ybOsjv0oQSHx0pfC3N7DlhTH7T4rvEORKO+1d3o+3KD+g990czoeSQSrgV6UZ
-         yOS76EcoeT/RfZeCpD7AdUQP3rKY57ZHp9kflNyd6f/OLmMUMRO4czPgjkiBv0L11wSo
-         elLAewYDBnlG3plyXRjtp2JlAtxc/ZJIEDSeJAjgzZLkdGCS1Wa2MpZEibweKPlIusq7
-         sV+R9l99JzyWi3B1dPZMKgG9wzetLWPIBSfxJnghZPvsGk5d92XqNCE0UCOqziPa4hgT
-         hDsHqAbs5EZyOhuQwSoMGfqwdd4K5BHYoKV70fKGUCRYotDxd84Di1VlwSC+zizVsxbE
-         qyxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452776; x=1797057576;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DSC2/Yyjvt9z0UeR+a91rwEBi0PdEvA/NGwaZ3A6d5U=;
-        b=AMcdhFk4iJJVnGJjADXdU1L7L4iQG894q+lghlKlevFaIxSWhZ1h8ynF/YXuBRL1e4
-         Wr3irhsmApRIzSpkER8i6Es4vlkDWsmCruoiUfXQaN9zMefzMUhj/Hj/5ExHjyTdcBmG
-         YhtMO8IpHT/uFdangC1wURkOkVEDAveMUSzKqGrQuEIvm1di1lC7QgYxxgVmewuwQ/57
-         /ByCS/tOGeLX0S5GYWWCdnR32qpZf/UtAe/4kJ+Ck68qxhXNdPg5WINgCsb3GwoLpObQ
-         VY0TxUoh/athUd1+dUmGulL+ZHlrVPjEzcFcbBIAQJbzrFS4PpgOpq1EZCnanZtDKrT8
-         /HVg==
-X-Forwarded-Encrypted: i=1; AL+hErHujRHpH8r634AcNZMNvJfiSKteLNai6SoQMrpCdLIaZJxOBAekBmwZtV+pPvY9DTq8CpaDEJ7FGh3Obw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkyfI7K3vm8zrX9ue2XUN8K5UoDpM1XfvScpj19SdV2SRf1mex
-	zc31U7QJSzQHoI7akeY0KoDFCYfN0JKWxz+OX1kbZK3d+NhYNYTJVu+q
-X-Gm-Gg: AZFdTZfuPUgKEuhrhDubX+SW8YD+JoHGiCJYI91to06S9PUMGGZUV7ZTpWcgtr8XwTT
-	ZbROxtz55rGZ6CWFQesQOPemON97jyx0jCzVYNti/1/JJrCtVTbk6OMqYJkObfe8yBlQVsC+q0D
-	hjSYskQtgJJH9JsktCUDAVsW4OPi4smpcTmuFzLncukSSA5jdBBOIR4+sKkJSu8F0SdG6VyIW/F
-	1Rnv6e+GdzWRWAM5Aizz2gFuh304vSmE63uPw1ELJBfwoZruYhBUFMZLRX6Z6TiY1j+V7ofI3V5
-	eF5Lk2WBFSg6bDNjun/n3hBxv5yj8mzOrcSO7Tm0nsdKGDa8hYTZYMAclMLPh7SHvVIqB/tDiCe
-	M7M2NO+/t3m9lMUzvp6US6WaCqqkRA2kuKCLzLy2etsBKcujuIKtmiIPl6FNDATzXTCcj25RnEA
-	bH/rRCY9/zQpspAepT8NeiKTkn3por397wquNixRWcqBBpV8gOzwXUctkUQ7H80i22OYbZsJ+D2
-	tWCAWjY5GeEXqE30MdXYTs6HB4QJYyBEZgbvsjr6nzGebBfYSHoVAWicX8uCQXrUVUUMZXEUkAx
-	zFMvdPUIo3btCK8SdHUy//en1kuvYgRii62Qkb7qwMmiql+Tdp2B0mn/FE4ZJr1K7l2VJX1+0az
-	Cll3D1Z3Qzr3z3jTQZw==
-X-Received: by 2002:a05:693c:4150:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-38752199c53mr4625160eec.34.1796452776219;
-        Fri, 04 Dec 2026 22:39:36 -0800 (PST)
-Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm14754370eec.24.2026.12.04.22.39.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:39:35 -0800 (PST)
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Fri, 04 Dec 2026 22:38:40 -0800
-Subject: [PATCH 12/12] pinctrl: ep93xx: Pass parent fwnode via pinctrl_desc
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DBXM+CSZJ6gJK0lA3QBX0iyxniiYFGRpsTS4CMEhZpI=;
+ b=KHbgB9+x/l1+53EJsGEcsMOmgGRDoi9gaJYzWcMq/C6h8mUpYez0T4yklrSgkkYx8p9WvsLR1dhjfiPTuEYimAqvxLv4GI0SfBw9twG+2oWhRM6AnDUOmePZkfn95+/56QHFmBTUP4uYScSrFrKo6SAlXclUepFvzVLizDktd4o=
+Received: from MW4P222CA0010.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::15)
+ by PH3PPF079E800A3.namprd10.prod.outlook.com (2603:10b6:518:1::786) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 06:46:57 +0000
+Received: from MWH0EPF000C6195.namprd02.prod.outlook.com
+ (2603:10b6:303:114:cafe::59) by MW4P222CA0010.outlook.office365.com
+ (2603:10b6:303:114::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
+ Dec 2026 06:46:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ MWH0EPF000C6195.mail.protection.outlook.com (10.167.249.105) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 06:46:56 +0000
+Received: from DFLE209.ent.ti.com (10.64.6.67) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 5 Dec
+ 2026 00:46:15 -0600
+Received: from DFLE209.ent.ti.com (10.64.6.67) by DFLE209.ent.ti.com
+ (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 5 Dec
+ 2026 00:46:15 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE209.ent.ti.com
+ (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Sat, 5 Dec 2026 00:46:15 -0600
+Received: from LT5CG31242FY.dhcp.ti.com ([10.250.212.33])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B56k9wU3027556;
+	Sat, 5 Dec 2026 00:46:10 -0600
+From: Shenghao Ding <shenghao-ding@ti.com>
+To: <broonie@kernel.org>
+CC: <tiwai@suse.de>, <13916275206@139.com>, <perex@perex.cz>,
+        <lgirdwood@gmail.com>, <linux-sound@vger.kernel.org>,
+        <baojun.xu@ti.com>, <k-lu@ti.com>,
+        Shenghao Ding <shenghao-ding@ti.com>
+Subject: [PATCH v1] ASoC: tas2781: Add TDM detection status to calibration status dump
+Date: Sat, 5 Dec 2026 14:46:04 +0800
+Message-ID: <20261205064605.511-1-shenghao-ding@ti.com>
+X-Mailer: git-send-email 2.33.0.windows.2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,58 +140,104 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-pinctrl-fwnode-fix-v1-12-8589cbd35fb2@gmail.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-To: Support Opensource <support.opensource@diasemi.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Laxman Dewangan <ldewangan@nvidia.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
- Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Christophe Leroy <chleroy@kernel.org>, 
- David Rhodes <david.rhodes@cirrus.com>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Nikita Shubin <nikita.shubin@maquefel.me>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, 
- Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
- linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C6195:EE_|PH3PPF079E800A3:EE_
+X-MS-Office365-Filtering-Correlation-Id: 36a49acd-42f8-4ed4-26cb-08df529b8e20
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|1800799024|36860700016|23010399003|261009223027099003|18002099003|56012099006|261021123027099003|261022105027099003|10067099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	OA7Wac54k7XZzY2L33gYJKATOnyu6IBIROsHIB4A4WhT9sduPGZRcrQA84+W4U3m76OEZKfj8TvRnahlnbM+hphqsDKTrgdjuGOZNAR2dPG/xFYiEeenfeCFoqg/hMb6zjh67gio/1bKNhqXZDHPx8U1MJ25lGDAbYc/EuPOOL+nySMqDaiWmQ/lEI1YkSBdo6cUhwY7og4SY2Qf/QlAKfXipgZrAbUVIN/pRAoLktAxwgtAEfEtdzL5u21BGvwzD8qOdAjPwWSbUo8xqBQb1XEPgSZ1XGcJP0A3mryEdfxz2lL/eFdb6hZF3/F9optcYVOPkHL1GBWXZ0MvZnO6Cb1ImhjobCBLmkQ9SZYtYPtZQzHfG2hJ1IZv0gnxBm1EFcMNSjbone1+ZYK7+w5d6DnygzXPnjRKaqJmnhypmSYDn74r/CsGYSD8yfHbHxL2OTcDRefverTx//E6EFXq04+l+oEZzZpd+hInQ9mmqlq800P6NZFtfvgWAWjA3hD8a5v4vovNmMV4SMmRHtaCERuCRSmUiqd1zMu4JRjJsKUMxZQY1rEkqXsRXqY5z3MI7xaKPNiyrBjm8HhV0aN1c0EDT0C+hXvnZehq4okURet2EFPkI/Q9oXacN5VkWC5qIXiR1K0EYaf53zkq9ErtI9ajfQweypRYGxMyLoyLbD68n7zeze29lqACLTdUqhqufbpvxaICq1iJu1R1wVMKfQ==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(1800799024)(36860700016)(23010399003)(261009223027099003)(18002099003)(56012099006)(261021123027099003)(261022105027099003)(10067099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	xt+rR+EAY4h57bF1xW+7QRv43fLov1k2h/R+UbJBiPB6RVskGtziSoZhgTS1Y5IMafBXq+xvqeZqXY/eRGoabvCzw0uAO26tJYu//ZZWSdK/z5slLdzTqCMe/Y7s4qJc4M5VPYQ1aoJhDjxzDGrBQK1ZzBxZTpUizWzmRHy8O4x5+G/7SBF1/s3u6inMJqwbHThMOhWSAquwhPsSXcFkl6cz0kubWla8sOaed9w7QjOlQaV9jtfcoxINefKwUQNhlVraQcARkFPN0NagTaiN4fUBCu2d7NDxG3HXF118h9wrQcbkBZH9lhf7Ybj5rTEynXZpIvOr5qHIOBCdf0RWCNH/q74eflUC2rEkhwWzrROpwMqmMOCv6dLM4O2yUWOAr61/3s/kro7wO4Wom5eO86QUcgV0xkd94g2EFePn7POr8wpbakV8rpR+DofSvtIy
+X-Exchange-RoutingPolicyChecked:
+	Kz2DPJ3J35hQnQYyJODuNm62SMxmzjtZg2XWgM/B4Kt4K/b1hAdzgO2m4vCnka5eOjESBuTCZOOAKxtlJRsT5TA8N/khGD7rVfilK92jxmvB/5JaowpLcvt1xZcISANWpYMZMWkJkJJXNRD8fIRMQffsOn6821iGs54DJJpcQjQXmBLsbCjBXf6zd7K3RwTPzAsVvTsTefseBgGiwwnU5m7+Z3i0N21GdthR4xxN1Twer37EzK9rr9SemRsPHDJ1wiK5T7FPJRxHTs42Mdv+fst/kd78NQ0IW/+rkz/I+uj7flrvPwlquUjfJf81bbzarKPTqKRDpg8y1ocYMw3wHw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 06:46:56.6426
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 36a49acd-42f8-4ed4-26cb-08df529b8e20
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000C6195.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF079E800A3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAyNiBTYWx0ZWRfXwGfXO2bT0WVD
+ 6lc/IJ160pJs6t49HRaHsnBE87wQo2ZOsCvjVv6tXUH96HubziSXyNggY/cyCzxVplCbQojs1uI
+ RLp8RPr9PaiF6nc6tiCXO3Fex/mP77c=
+X-Authority-Analysis: v=2.4 cv=UNhIjyfy c=1 sm=1 tr=0 ts=6b13b365 cx=c_pps
+ a=5RlqQmsqPSmFSsyCuDtDZA==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
+ a=sozttTNsAAAA:8 a=uDTUj0VbpUSYzRI8WXMA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAyNiBTYWx0ZWRfXykc07ATYNfHJ
+ pAm50geF1MZFcdaWn98vNFV3mqSHpPaQ/41f4nZbjNjoxlIBPirm0ovxgqpghVc+tUi6RfnDRWR
+ lnHiRnd5p9ZJk5URuO0hpYjDx0yo6XENKzpB/tjjbu0mm/jqWTGI4sUa9u+IGg4S8hc3lXGur1s
+ JvEprXAfu8OTqAEtNo/wbSSjOF9ooNchhrIFRdulTnHg3OP1Hr8EFosXFqOwYbwlSbgG8yAMb1N
+ GtNzNaiP4nBr9s+qOOvoxEsCjnT+MkwUbjUgvhlA2tBUZ0mzkj+7lsfKXENDlRXHcRxKQNFE0iq
+ Mwz8Jx7+WJAIlMos09NzLrCMYISDzSvp8xAxEwNv5B+CrPvc9O0CqmphfsMl11yPY01RnmlRX9k
+ p8ndq8JZaN9m6Su7Z/fcCkT9PAqaDmfHPgmprwx9+RyfsnucH3M/1py6PCySvlY46Rk6IkISr+s
+ sWgSrrX7ZhPMt2RqiTA==
+X-Proofpoint-ORIG-GUID: qBz2mfb5SEQ8PWrhz09TmdteFaUdn4Y9
+X-Proofpoint-GUID: qBz2mfb5SEQ8PWrhz09TmdteFaUdn4Y9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 spamscore=0
+ suspectscore=0 phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050026
 
-ep93xx_pmx_probe() calls device_set_node() to copy the parent device's
-firmware node onto the auxiliary device so
-get_pinctrl_dev_from_fwnode() can match it.
+Add TAS2573_TDM_DET_REG to the FCT status register array so the system
+TDM clock state is reported during calibration, helping customers
+diagnose calibration issues. Use TASDEV_REG_ENTRY_B1() for this
+single-byte register and update the package layout comment accordingly.
 
-Drop device_set_node() and supply the parent device's firmware node
-directly via pinctrl_desc.fwnode instead of mutating the registered
-auxiliary device during probe.
-
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Shenghao Ding <shenghao-ding@ti.com>
 ---
- drivers/pinctrl/pinctrl-ep93xx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/sound/tas2573-reg.h    | 1 +
+ sound/soc/codecs/tas2781-i2c.c | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-ep93xx.c b/drivers/pinctrl/pinctrl-ep93xx.c
-index b357aa2c138e..d21ae47bc857 100644
---- a/drivers/pinctrl/pinctrl-ep93xx.c
-+++ b/drivers/pinctrl/pinctrl-ep93xx.c
-@@ -1401,8 +1401,8 @@ static int ep93xx_pmx_probe(struct auxiliary_device *adev,
- 		return dev_err_probe(dev, -EINVAL, "unknown pin control model: %u\n", pmx->model);
- 	}
+diff --git a/include/sound/tas2573-reg.h b/include/sound/tas2573-reg.h
+index eea2263afe73..2dc8cef329ca 100644
+--- a/include/sound/tas2573-reg.h
++++ b/include/sound/tas2573-reg.h
+@@ -70,6 +70,7 @@ struct tasdev_reg_table {
  
--	/* using parent of_node to match in get_pinctrl_dev_from_of_node() */
--	device_set_node(dev, dev_fwnode(adev->dev.parent));
-+	/* Use parent fwnode to match in get_pinctrl_dev_from_fwnode() */
-+	ep93xx_pmx_desc.fwnode = dev_fwnode(dev->parent);
- 	pmx->pctl = devm_pinctrl_register(dev, &ep93xx_pmx_desc, pmx);
- 	if (IS_ERR(pmx->pctl))
- 		return dev_err_probe(dev, PTR_ERR(pmx->pctl), "could not register pinmux driver\n");
-
+ /* Register Array for the speaker calibration */
+ static const __maybe_unused struct tasdev_reg_entry fct_status_regs[] = {
++	TASDEV_REG_ENTRY_B1(TAS2573_TDM_DET_REG),
+ 	TASDEV_REG_ENTRY_B1(TAS2573_FCT_INT_LATCH),
+ 	TASDEV_REG_ENTRY(TAS2573_FCT_STATUS_CTRL),
+ 	TASDEV_REG_ENTRY(TAS2573_FCT_STATUS_BINNING),
+diff --git a/sound/soc/codecs/tas2781-i2c.c b/sound/soc/codecs/tas2781-i2c.c
+index f59be9d7ac31..256a8068962c 100644
+--- a/sound/soc/codecs/tas2781-i2c.c
++++ b/sound/soc/codecs/tas2781-i2c.c
+@@ -1637,11 +1637,11 @@ static int create_tas2573_cali_status_ktrl(struct tasdevice_priv
+ 	 * package structure for tas2573 fct status:
+ 	 *	Pkg len (1 byte)
+ 	 *	Reg id (1 byte, constant 'r')
+-	 *	book, page, register for fct status (total 36 bytes)
++	 *	book, page, register for fct status (total 39 bytes)
+ 	 *	Data Start Flag (1 byte, constant 'D')
+ 	 *	for (i = 0; i < Device-Sum; i++) {
+ 	 *		Device #i index_info (1 byte)
+-	 *		Sine gain for Device #i (48 bytes)
++	 *		Calibration data for Device #i (52 bytes)
+ 	 *	}
+ 	 */
+ 	ext_cali_start->max = calib_status_map.nentries * 3 + 3 +
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
 
