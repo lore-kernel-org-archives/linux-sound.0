@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483033;
-	b=vQf/0WHrL/g+O1ulittgRzAbuye6t5TWtMHM9AKe6N3SS54oYrGI9462x8bLLr/lbsNu
-	 k77axZ0WJHAg1vOMqUkH0DYAEinRuu4o74nDJKF33iZdWlzmXyvWpUCJgOE56MhT5PEfw
-	 ++SRMbcUpxYt6tNgnMirNQgwD63/lZKG0Qo3Sc8KKszr4YYpAdmD4x8CLD+DKQLEKFHdx
-	 g622fbw91te9Es0D7UZOWrm/QOXFm7Y52Ml4U7bbNmNPn/wpZwkr1Wz528jsf/G5tumv2
-	 DhuzvrG1Tt50xZ1pbfa47qXkiCt86Ponc0DzKiDVxvJ1UafC2Ntu66L0DoWWsPA/ZEA==
+	t=1796483962;
+	b=mwuZAw/LCJzBgfRLgj13/7n7MQ+hiH/XtqvO3SrNByv1g3ENNt2QaCEeerCeFX7o2DJH
+	 UKON1s71kZIgGfYoFwTGNfRhHZpt1ra9LWxJOadnSIvt1oL4q47L4XcFCkhGpwnhy+62G
+	 ZBmaYvXTWoNzezeylYKqA92FuPtyL1V8/dK88fN1C2j8gJ/CRAT1MHyypYAiAxM8xGwEu
+	 doIWv0F1p91cSaNdstZlBzeWL4w7s6iS34LprujR4ZUr+PLPcykRoZsIZphz1uGZvMOHz
+	 zbKn1D9Wp3GBUfEp635uMfznTfnPuceuTAkzXjMrQcjmhiBPyGR4iKwCzUoFSLF19EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483033;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=R9cF1IU6z34NOC49iVNi6pZNDf3o2MifeHGU5jq1a6s=;
-	b=fzdRTLyfSFTfmzt8B0YoGgzQxFmzMcSbTIe/mZwFvTMP33mfHDayrzPxRPXGqevjRa3D
-	 OzzknzcME8y4YNVOAGu9DkDY1Dpj1GRavIyLHgDFVbkrYlzj7ZkGhbRMjGaUZrj6utwqT
-	 G3q6M/VUxjlhcBzIhBPb8OQl7/JcK+5A08DmPIaEwk92a15ktxfbhb4qg4oRCpjSBPouH
-	 qy6VecUEL9w54OaHnZ2DQYBVwwIMqE9tSn/Ekfbv8yds2vJENTxZAX0hCOsXePibwTEwY
-	 0z5VjpDJpIMKHvIn8WEpl9UE9wc52GcB0gA/btGd+gcngMNoWk/PqsqUdvQ26GPB4qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483962;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
+	b=TfIp8dgvrRnpKqP63EmNPXlQbSWrKA8w92gikL1n87N436Jl8C79q53skBOQvfJG7a05
+	 MyrERr8sFX78XZdi3HJ83Wqiu2cyRDRPtCf5ta0yK5yzVSdtWX3gEap5EeOWhmt1VKGqY
+	 09sIqnhoc/4tVFw6JDQiXyq/p/HHfWut560UhPW74GgavJa9rzWZXZMBnrCLvyGItJ8mz
+	 GR/qeztAR4muJd/B3PFM7yX5AVOkQ04IWV/0r6jLeZyIANsjaZrgnDGnXystQwNm3OWIc
+	 C54BuIUYvW93zcBEfwYx3rDMlqNso7lJeoiji+wbSqu465RsNTVsBDQFBn3i5Ksl1vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE0UnlwF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA9F606A322
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A02606A32F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A02606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE0UnlwF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC63D1F0092B;
-	Sat,  5 Dec 2026 15:03:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483032;
-	bh=R9cF1IU6z34NOC49iVNi6pZNDf3o2MifeHGU5jq1a6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VE0UnlwF2iWxm+6uFH0kzsimUBeIMc5cM2oiTtjlM1oX8Zfo/xtjxdnIhT3sX9bkt
-	 0NdyMfK/4qIO2ZaX4CXBiPr2+CDzSVmmcdyXzowsIDGNAQJ3Cv238BYrBZQOduHKPV
-	 Olhx7lGqI0bdKWgadX/RXqmZPU30OaOuIEzyg1dUauzfFfeg+5jugj8dpF0XQ6AKuY
-	 fnurz3tkdOp5xjyH05R5L1i1pD1C8JRh/jyLFbyyZ4sCyhf4w6D3B83WiVZhFCsw1m
-	 004mXn9/QjbxUlWK9/58nZT3jNOYOU268rYBTwODy5wdpQVUYV229X9/BA2xIx7Lin
-	 zr4xgfFJCNFCg==
-Message-ID: <sashiko-outbox-251673@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: firewire-lib: clear protocol pointer in
- amdtp_stream_destroy()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuansheng Yang" <0xbeac@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261205145351.1712358-1-0xbeac@gmail.com>
-References: <20261205145351.1712358-1-0xbeac@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 15:03:52 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a2761c69fbso4473580c88.0
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 07:19:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796483961; x=1797088761; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
+        b=VSo2hjzFnx0yi9eZcPwBQu8Mc8h1OBjaXNrx0MMndTnrb+S5qZPoa/YXFX596tdpj3
+         MBEAeWbbcwn29rEe3M0NV2sVwWH3pFWEji3vmZ1Enl1YYgP1U0oiFdYv3Ks93kcZt1gZ
+         ux8wG04W0z8zvO5gGOWMZhKScCAfGDHW8dYB86+DUHj0CyUjLEIH44I+MDYGC4oZ+AS4
+         iFw/fa9bMvAAICaH2cOw7vJ3S19/45cFKzxyc0q4LBu3/xHsVXibm3mxqV23QCs9k7m1
+         X7ywqT9qQb53rXhzHDBc1qGytWXVO3mDWVWgYiVLLqd+2jyQdIqADNJLlVBanqNKgSVl
+         5GBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796483961; x=1797088761;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
+        b=AwDdIfPpA9Jng6Tu7ljov326gRXU8k07P1uEJYhPNP2Y2aT2sQuskjWrCZ5khUbB0n
+         Kxxhu/ATXJttfl2Wb1iJJua4C6vSOLIABfHgWdkxw2jVS8geou4WLqpYxxdT/WXplI+/
+         9ME4uMjn4Ci5JUaMXc0hhmAuCk1mN12M4+UAk/eR1pqdFv1ylh0OmqQBMo7rQjeqvX1p
+         1RbnFgjkpfnPyPRdy4VIMdxlMT6C0ldBziS04k7D4ytgdDg69pLy0VTqP+JLCa+YqNFu
+         PV+sr9fVHg959BjxBY0z56F6u8pxAssX9qjsC3shuhvgf8q3MlAcZ5xIJ6tJIGjrCGql
+         qd8Q==
+X-Forwarded-Encrypted: i=1; AL+hErETRBfU+3t29vKuAQHzPCKkrQ+F7uF8z+i1j1QIR3bXCL/N1NM2NjVXZIISAmgYAsBRNKZtjBCziKlxzw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+z2amtbXIpRVL8x4jwOuefRk2K+8a23k20wYs6q3qH4oF3jbmr
+	YIm+C4VoB3xBuvCP2l2noGSqNieX8uQtpI8Q/iWEDumPGZz1ZPRTndrS
+X-Gm-Gg: AZFdTZcP2P7xmu2Z1GdR9eWHJXZGBfTvkczkzm1AswpvxSDXd3KPCcKbTOw6Pyi+M0R
+	TQGNBBMu1PYfFAv99QMYv3MzT4RRyBko6uDGhsrPrzLtGC2sZu7HwAKb+vKMEqmZbciHHr0wfoW
+	o4uRu/whSjl7Ht4nUeDeOZRAWLfSNClwg6ZdzrIENPLnGKGTWk5r3Z1+oZldlan2WWE9egUSwYR
+	7bahuGfZYy1gvpfBORIPDktnjKCggSR+X3r2dlBsHQrJKRVwBkFUrROYGiI00OTJdIJWYWPM880
+	sjcORADJw7B0Zz7Dan+TboWGSf4maNepWr5Ipr7qPnvHGMvLw9tOzzbnL8qKbO5inoQWecLekQS
+	723jlvJZ7hswKF4fs0VESssnjLAzjTQE594JcLJDnGn/VR5g1YMSw6GXg4Rlax5auRWwkNIIMWG
+	vfOvyuIMfok4M/tijJmEZeDF2uKKewSRjYOyUPyXeVyxitWcN0UER/i5btDn1Jo6ZIuvtmdblBd
+	BkIIuLegniZHc2/fzJHzSw6PRb7euXhYrAmd0hW1fWuz/n4YNygEYyfeHZuRAZM4mRgvsYGtaYl
+	NXsLwl2Pj2iOyXPF1DVZeNW1jmRFjZcVtw1Fi3c63iJY/Ea+ikHq1rj9/QwWhGdUcXhs2aDU
+X-Received: by 2002:a05:701b:2704:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5d70e916fmr5321680c88.24.1796483961067;
+        Sat, 05 Dec 2026 07:19:21 -0800 (PST)
+Received: from localhost.localdomain ([103.178.204.68])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm16292461c88.12.2026.12.05.07.19.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 07:19:20 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda: intel: Validate master count before creating link mask
+Date: Sat,  5 Dec 2026 15:18:40 +0000
+Message-ID: <20261205151840.2821-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
+References: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,68 +98,77 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: firewire-lib: Fixes trailer cites wrong commit for
-  double-free
---
+The driver uses GENMASK(count - 1, 0) to create the link
+mask from the mipi-sdw-master-count ACPI property.
 
-commit 6e9bc1c90758880ff0ccb44d4ebbd1e733d08950
-Author: Yuansheng Yang <0xbeac@gmail.com>
+However, the link mask is created before validating the
+master count. If firmware reports a count of zero, the
+unsigned subtraction count - 1 underflows. If the count
+exceeds SDW_INTEL_MAX_LINKS, an invalid link mask may
+be generated.
 
-> ALSA: firewire-lib: clear protocol pointer in amdtp_stream_destroy()
->
-> amdtp_stream_destroy() guards against destroying an uninitialized or
-> already-destroyed stream by checking if s->protocol is NULL, then frees
-> s->protocol via kfree() without resetting s->protocol to NULL.
->
-> All ALSA FireWire drivers using snd_*_stream_init_duplex() (bebob, dice,
-> digi00x, fireface, fireworks, motu, oxfw, and tascam) register
-> card->private_free (which invokes snd_*_stream_destroy_duplex() ->
-> amdtp_stream_destroy()) before calling snd_*_stream_init_duplex(). When
-> snd_*_stream_init_duplex() fails after initializing at least one stream
-> (for example, when snd_efw_command_set_tx_mode() fails after tx_stream
-> and rx_stream have been initialized in snd_efw_stream_init_duplex(), or
-> on any mid-duplex stream or domain initialization error),
-> snd_*_stream_init_duplex() calls amdtp_stream_destroy() internally and
-> leaves s->protocol dangling. The driver's probe error path then calls
-> snd_card_free(), invoking amdtp_stream_destroy() a second time on the
-> already-freed pointer:
->
->   BUG: KASAN: double-free in amdtp_stream_destroy
->   Call Trace:
->    kfree
->    amdtp_stream_destroy
->    snd_efw_stream_destroy_duplex
->    release_card_device
->    snd_card_free
->
-> Clear s->protocol to NULL after kfree(s->protocol) in
-> amdtp_stream_destroy() so a second call returns early at the NULL check,
-> avoiding both the double kfree() and destroying s->mutex twice.
->
-> Fixes: 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when r=
-eleasing uninitialized stream data")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Move link mask creation after the existing count checks
+to ensure the count is valid before calling GENMASK().
 
-[Severity: Low]
-Should the Fixes tag cite df075feefbd3 ("ALSA: firewire-lib: complete
-AM824 data block processing layer") instead?
+Fixes: 71dce222d586 ("ALSA/hda: intel-sdw-acpi: add support for sdw-manager-list property read")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+v2:
+ - Move GENMASK() after the existing master count validation.
+ - Avoid duplicate count checks and preserve existing error
+   handling.
+ - Add Fixes trailer.
 
-Commit 44c376b9596c ("ALSA: firewire-lib: suppress kernel warnings when
-releasing uninitialized stream data") only added the early NULL check on
-s->protocol in amdtp_stream_destroy().
+ sound/hda/core/intel-sdw-acpi.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-The s->protocol allocation and kfree(s->protocol) without clearing the
-pointer were introduced earlier by that commit, when drivers such as
-fireworks already registered card->private_free before duplex stream
-init.  Pointing Fixes there keeps stable-backport tracking accurate:
+diff --git a/sound/hda/core/intel-sdw-acpi.c b/sound/hda/core/intel-sdw-acpi.c
+index d3511135f7d3..c38e956d4643 100644
+--- a/sound/hda/core/intel-sdw-acpi.c
++++ b/sound/hda/core/intel-sdw-acpi.c
+@@ -62,6 +62,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
+ 	u32 count;
+ 	u32 tmp;
+ 	int ret;
++	bool use_master_count = false;
+ 
+ 	if (!adev)
+ 		return -EINVAL;
+@@ -90,7 +91,8 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
+ 				ret);
+ 			return ret;
+ 		}
+-		list = GENMASK(count - 1, 0);
++		use_master_count = true;
++
+ 	} else {
+ 		list = tmp;
+ 		count = hweight32(list);
+@@ -98,7 +100,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
+ 
+ 	/* Check count is within bounds */
+ 	if (count > SDW_INTEL_MAX_LINKS) {
+-		dev_err(&adev->dev, "Link count %d exceeds max %d\n",
++		dev_err(&adev->dev, "Link count %u exceeds max %d\n",
+ 			count, SDW_INTEL_MAX_LINKS);
+ 		return -EINVAL;
+ 	}
+@@ -107,7 +109,11 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
+ 		dev_warn(&adev->dev, "No SoundWire links detected\n");
+ 		return -EINVAL;
+ 	}
+-	dev_dbg(&adev->dev, "ACPI reports %d SDW Link devices\n", count);
++
++	if (use_master_count)
++		list = GENMASK(count - 1, 0);
++
++	dev_dbg(&adev->dev, "ACPI reports %u SDW Link devices\n", count);
+ 
+ 	info->count = count;
+ 	info->link_mask = 0;
+-- 
+2.55.0
 
-  Fixes: df075feefbd3 ("ALSA: firewire-lib: complete AM824 data block proce=
-ssing layer")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205145351.1712=
-358-1-0xbeac@gmail.com?part=3D1
