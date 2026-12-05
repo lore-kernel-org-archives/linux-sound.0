@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491195;
-	b=STqgf6Mk6zRCxtnYo2lc7omEjyHtmvixNoqm7IncyHWcinigfsdNcwmKnGrD2dzXEZzZ
-	 PLUSBMBAeg4MHY+ROIm82nqVokKkfCsyDucz92zT7eoo76BC56/Nu3KXAH2Z9RJ3njOuH
-	 9XcKF9kiwr0ZfKl9Dvi9g1pbvAQwyVkfeQvkLg3Lgbk7NiMbBmP/NS853ch83+Wvoj6ji
-	 eM3h8mc+2paRZREfFoNOGbf7qHuxEfP4jbGYKrmEs9GruG0wPBNhZRir5jC6W/Uhu/PHo
-	 IPUxt6m69A1CNGPmC60C8Dmx2t7UNOmdlV9FBbrRL2VZhc1ActCItaoSFUsHfrqdi2g==
+	t=1796491425;
+	b=28AFwCk0JhxKF+yAR/dfVPNoirO4bIIGb3MfmSsYBOSkWD2wkUUMzJ88jpJqCMtJZOXP
+	 kcQPq3b7VdzqpJmXGOEsIY+i7SFxi3ZybNHV1PCoRdH5W3ecoVizUgZQJi2GfQiI9H5cS
+	 ijQC+iZMWF21hQJp1t8+RNy5mUgXeNhyKYhtNhWN0d5QxJ6Lt9uPR8X56/R/PUFQ9xQGT
+	 qMGARVGRDCafazeZdsApschuJzRPpDSE2luspSNZDZwmjQPv0S4xOJW6EFZkposxbWYn+
+	 rA4utAIAZ0dW3VjrO1KJJSMcQLq/C/o+PZj6yQfQV6ar8nDQVenDcsZ8pAEny9KOIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491195;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=r/hfmHtJgQ2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=;
-	b=kIEkuMOVk2YjuyzkotZCju1AsqW9yJOBZDOGUQ0gg4IOdE/HUCSE8S9roF1vmfIsU06i
-	 9UQtBZNk4WUtfdF2+Zi1RF9NyENMTZJiNWBWQUVCIhyKz+XbNDaA267U92vt+cbeWtMUP
-	 JlRO9QNTQH2fHECb76t6mmoCYCLWmWuwB4om/3FZQCMtbUM8gGxfoMGJoxhNSZUE5nQBE
-	 v0cN/1abzSsO33WK4rNEdpat09UWVh2+m6wA4lnZAfERhKElf/8MUIZMpoGssDUCb9Vtd
-	 tM6sM7ceeX4L11jnx5iaAcRqVQmlIg6cp97BqMyWLMFmr8FjNkh5kHMUrPx7KMIaxew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491425;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5I2Nqf3uLa40S6P1C0EzgBAplc8rSK5enOaZxVOhFOI=;
+	b=5XaRRS6VHJdIHOg/Q8BBg/r+K6AzLMG7cQwm8MdvikMelMUsxylo//UM1IwUR+kQQq3W
+	 JpmQ1uzgstggsEPFpKiZBJXDwyKk4iSdZVzaxCO5wLwAmdO6bXpIKn4qxfkMr0X/v9ky9
+	 n3SEcRksUzkNtLoLGo6dWcBuQEiF6dkqMW7zrJsVJb8ih29tfaNUCBejjms6DEWWoIfRC
+	 nNY7irvBOxY2q5UEjmfg4sl0q0wZZImKw4rw++ULq4B4DO16aBTvPAJWPUb4tUJo6mLBy
+	 OSMuo/b4aI9J2pQWFVfHYEKg8vqXtJ7EaStxtGiWs2rQLjxotGL6vJEn1c5eiwTxdaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00223606A31F;
-	Sat,  5 Dec 2026 17:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00223606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=r/hfmHtJgQ
-	2zllEp8dp/vwwHr/NQG9/8JeiEgH8ECfs=; b=MScNJlPOw0+qJ3ndVqXu8R3E05
-	lZBnvBvn7kmu5chP0kHum+l4+QQYPQgO1Nw2Lsa4HSEcwuekIvY+JTBLQSfhLVNV
-	Bo08hCw6DleuSJUi2Nw7BViRqElRb2B0mFD1WOdcviU17KWdFqd/W8i7CT8DAQz6
-	1DiiNGvlwbr1/0u+8=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2u_6yRxRruoqUAg--.6715S2;
-	Sun, 06 Dec 2026 01:19:47 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Daniel Mack <zonque@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] ALSA: caiaq: Serialize audio stream start and stop
-Date: Sun,  6 Dec 2026 01:19:46 +0800
-Message-Id: <20261205171946.8410-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhGnxQp+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183F3606A322
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 17:23:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhGnxQp+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65741F00936;
+	Sat,  5 Dec 2026 17:23:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491424;
+	bh=5I2Nqf3uLa40S6P1C0EzgBAplc8rSK5enOaZxVOhFOI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lhGnxQp+gc72du5uAC3jjMJ28n1NcUABxmvZRD6kd+rnisRAlA7zUeDY44Khnvu85
+	 iyGG+BEgN5XCH64mRUoSKWrT75gMBhm4GDPBF+S4Jl2rne1uChyM3lMotJkl3vvHJM
+	 8b4sjrQdM3X3eUSH+E74mVGbvfFU0YIX2vhmO5kPC2tLDbGUj0fp+P6RezDgREDUtj
+	 Ly5b2ThSrgbElnved8N/hmSqjwtv92n3W1XtM+OqEdhPdxGoKMyZ+vroc9VIZM+8PV
+	 TXKwzl6X8clqN9Tx10cm9yU4RvR+1jFtdkgdj7HMPCEqZGuJZi9EdKRfxPoTJacruN
+	 5/FdbrfcfVJBg==
+Message-ID: <sashiko-outbox-251764@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/3] ALSA: bebob: bound the stream format entries to
+ the response length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maoyi Xie" <maoyixie.tju@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261206-firewire-avc-bounds-v4-2-d90e91e0088e@gmail.com>
+References: <20261206-firewire-avc-bounds-v4-0-d90e91e0088e@gmail.com>
+ <20261206-firewire-avc-bounds-v4-2-d90e91e0088e@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 17:23:44 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,135 +60,50 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkC2u_6yRxRruoqUAg--.6715S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr4kWF4xCw17Jw1kJr48Xrb_yoWrAF13pF
-	Z5Wayftry7JFn2v3yUGw1Ygr1jqwn2gayDJ342ga4rurn8GF9a9F1jkryjkr4fCrW8urZ0
-	yrZYq34rXr43uF7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00KVwAAse
 
-The caiaq PCM driver shares a single "streaming" flag and one set of
-isochronous URBs among all substreams, but stream_start() and
-stream_stop() are not serialized.  The PCM core allows prepare() to run
-concurrently for the playback and capture substreams, and close() may
-run concurrently as well.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: bebob: parse_stream_formation() reads buf[0..2] before
+  checking len
+--
 
-stream_stop() clears cdev->streaming before it kills the URBs.  A
-concurrent prepare() then sees streaming == 0 and starts submitting the
-same URBs while they are still active or being killed.  This triggers
-"URB ... submitted while active" in usb_submit_urb() and returns
--EBUSY, or -EPERM when the URB is being killed.
+commit d3d080432ed80d2e85b65474995acaba610e99c9
+Author: Maoyi Xie <maoyixie.tju@gmail.com>
 
-In addition, when stream_start() fails part-way, it only clears the
-flag and leaves the already submitted URBs active.  The following
-stream_stop() becomes a no-op, and the next prepare() resubmits the
-still-active URBs, hitting the same warning.
+ALSA: bebob: bound the stream format entries to the response length
 
-Serialize the stream state machine with a mutex and stop the stream
-when a submit fails, following the same pattern as the usb6fire
-driver.
+This commit adds a length check in parse_stream_formation() so that the
+stream format entries counted by buf[4] are validated against len before
+the parsing loop runs.
 
-Fixes: 523f1dce3743 ("[ALSA] Add Native Instrument usb audio device support")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-Changes in v2:
-  - Rebase onto sound for-next; keep the caiaq MIDI lock and EP1
-    mutex added since v7.3.5.
+> diff --git a/sound/firewire/bebob/bebob_stream.c b/sound/firewire/bebob/b=
+ebob_stream.c
+> index 5850357cb3dad..8eceafc70a447 100644
+> --- a/sound/firewire/bebob/bebob_stream.c
+> +++ b/sound/firewire/bebob/bebob_stream.c
+> @@ -730,6 +730,10 @@ parse_stream_formation(u8 *buf, unsigned int len,
+>  	if (i =3D=3D ARRAY_SIZE(bridgeco_freq_table))
+>  		return -ENOSYS;
+> =20
+> +	/* The entries should be within the response. */
+> +	if (len < 5 || len < 5 + buf[4] * 2)
+> +		return -EIO;
 
- sound/usb/caiaq/audio.c  | 8 +++++++-
- sound/usb/caiaq/device.c | 1 +
- sound/usb/caiaq/device.h | 1 +
- 3 files changed, 9 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Does parse_stream_formation() still read buf[0..2] before checking len?
 
-diff --git a/sound/usb/caiaq/audio.c b/sound/usb/caiaq/audio.c
-index c7d47f0833da..0af763c8b570 100644
---- a/sound/usb/caiaq/audio.c
-+++ b/sound/usb/caiaq/audio.c
-@@ -81,6 +81,8 @@ all_substreams_zero(struct snd_pcm_substream **subs)
- 	return 1;
- }
- 
-+static void stream_stop(struct snd_usb_caiaqdev *cdev);
-+
- static int stream_start(struct snd_usb_caiaqdev *cdev)
- {
- 	int i, ret;
-@@ -104,7 +106,7 @@ static int stream_start(struct snd_usb_caiaqdev *cdev)
- 		if (ret) {
- 			dev_err(dev, "unable to trigger read #%d! (ret %d)\n",
- 				i, ret);
--			cdev->streaming = 0;
-+			stream_stop(cdev);
- 			return -EPIPE;
- 		}
- 	}
-@@ -151,6 +153,7 @@ static int snd_usb_caiaq_substream_close(struct snd_pcm_substream *substream)
- 	struct device *dev = caiaqdev_to_dev(cdev);
- 
- 	dev_dbg(dev, "%s(%p)\n", __func__, substream);
-+	guard(mutex)(&cdev->stream_mutex);
- 	if (all_substreams_zero(cdev->sub_playback) &&
- 	    all_substreams_zero(cdev->sub_capture)) {
- 		/* when the last client has stopped streaming,
-@@ -215,6 +218,8 @@ static int snd_usb_caiaq_pcm_prepare(struct snd_pcm_substream *substream)
- 		cdev->audio_in_buf_pos[index] = in_pos;
- 	}
- 
-+	guard(mutex)(&cdev->stream_mutex);
-+
- 	if (cdev->streaming)
- 		return 0;
- 
-@@ -858,6 +863,7 @@ void snd_usb_caiaq_audio_disconnect(struct snd_usb_caiaqdev *cdev)
- 	struct device *dev = caiaqdev_to_dev(cdev);
- 
- 	dev_dbg(dev, "%s(%p)\n", __func__, cdev);
-+	guard(mutex)(&cdev->stream_mutex);
- 	stream_stop(cdev);
- }
- 
-diff --git a/sound/usb/caiaq/device.c b/sound/usb/caiaq/device.c
-index d28465e916df..804df963b839 100644
---- a/sound/usb/caiaq/device.c
-+++ b/sound/usb/caiaq/device.c
-@@ -457,6 +457,7 @@ static int create_card(struct usb_device *usb_dev,
- 	spin_lock_init(&cdev->spinlock);
- 	spin_lock_init(&cdev->midi_lock);
- 	mutex_init(&cdev->ep1_out_mutex);
-+	mutex_init(&cdev->stream_mutex);
- 
- 	*cardp = card;
- 	return 0;
-diff --git a/sound/usb/caiaq/device.h b/sound/usb/caiaq/device.h
-index 16f65e7867d1..9acdf7637166 100644
---- a/sound/usb/caiaq/device.h
-+++ b/sound/usb/caiaq/device.h
-@@ -79,6 +79,7 @@ struct snd_usb_caiaqdev {
- 	struct caiaq_device_spec spec;
- 	spinlock_t spinlock;	/* for PCM audio */
- 	spinlock_t midi_lock;	/* midi_x_stream, midi_out_active */
-+	struct mutex stream_mutex;	/* protects the audio stream state */
- 	wait_queue_head_t ep1_wait_queue;
- 	wait_queue_head_t prepare_wait_queue;
- 	int spec_received, audio_parm_answer;
--- 
-2.34.1
+avc_bridgeco_get_plug_strm_fmt() accepts FCP responses down to 12 bytes,
+shifts the payload with memmove(buf, buf + 11, err - 11), and sets
+*len =3D err - 11.
 
+For a 12- or 13-byte response (len of 1 or 2), parse_stream_formation()
+reads stale AV/C header bytes in buf[1] or buf[2] past len and returns
+-ENOSYS instead of -EIO, making the new len < 5 check unreachable for
+len <=3D 2.
+
+Checking len < 5 before inspecting buf[0..2] would avoid reading past
+len and return -EIO consistently for truncated responses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-firewire-a=
+vc-bounds-v4-0-d90e91e0088e@gmail.com?part=3D2
