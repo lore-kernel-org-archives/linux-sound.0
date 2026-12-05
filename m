@@ -1,100 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466520;
-	b=MCIbi4Tx21jHI6bFL3C2EDUjnETAXFQmBiHp92ceNlD4Qm9oVQtuj8m/KyKkaesaFidw
-	 y9Uc7bNlPe+WYvwUfTcB9eqIPrg1HfLZUjhUXl5ItVpTKMLDMjKlIfvyKlmlFteixTrDZ
-	 7UyfScy9dCsGHmwVNq9/gYQdDyGtcXq9nTjfsT34hG9LopzPE8XvNzaP+YUhKAZJFsLFX
-	 jP1QB6iA/2yE1BYHwTFj57QpDsTgnIfCh1OGnul01Wfpg9n9oYXnyup651Q9wcWxKCaWO
-	 qef6x9saMCHlcc7cbO79qi2quBGjyab4V1n3QZwDhFY/4Xgbs/Dl/GM2JoDTXVVgH/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466520;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
-	b=qQqPWNIFWVWi8AnlJcX50lerLjjskLX1f22rjuTjKni9B2L2LFCJfzTRjVDf7zT59B0b
-	 QrC4P+Z4Q2C7Zb8xU7WsM2pAQBV10oQIg70ZgVPIjHRX7JcsFDpadg7y793NDRwChNK9o
-	 N6AbgDgB7cEK+3KYpA4mS1mMtSuVkjMZq5d9e314LVGoFCmk6g189IOATDLevPL98meeW
-	 SaC/C3YgLZiJX+KQ9wb2AfaXggJEhePA7LIRZpcBOO2ilin76MCLCWLIMtJiFBuGR16PQ
-	 1g5ri3nAPLqwyVyEGOtZrn7BrQRuf03Kk72f3lhIbIXo08EkjzDHm0hGKwRg8rpBZ1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KvLK1OO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796466802;
+	b=dgFP7+JjKQheOQ+eSUapeHm2vIOYf7MtUJXpJryE9b+7xWajc+nl5HEE4NM0bTtKA3UM
+	 TO+hK5sZarSYLVgCabhF7rOjdOHhtB7tHeMlOu62Gy7LVGqq5aA7rQOf2ohYHMmw6U8WU
+	 hcnf7Jzp7HWbyUAGakAO1d2EQXsYIljmxWOBlA71q6B4OuCIcpb4DoVOvtnNJK6lDQKMT
+	 dAljZN+s95S4iVcH/2BikMbmvmE1kLQ1M4yPdKCHxnAChuwJBoJMPfUg6DmxxeBQGgzMo
+	 GeG6KQ6ghor1Ki/f74gmF4EatMJnbWGpMg3vSbXFayEgJa/L83GlJY5PYmUvGAb7OnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vMjqOq17LNXQ3SrZhgwm9xn2K+N4cVBR2fiM5Or/II4=;
+	b=VFVPfYjk33ihAmfGogqSWPdIoK/jtzxB/3tuNZysjENACa03aaMxTrjxampP4svP8sLY
+	 BpudNBzcfaMIewHbA2j2fV5Zn1rJLpScWRZHVtHTxpbF0RxaXgzNWg3ZNI50e0LSP2mb1
+	 clupXoA86UmRDEIjR/06dRP+qluNLjOMu+cyIv9w74c32SqrHzBpuHuohdm7anvrdUpGg
+	 pnVLZoBC5dIQaaADdMv3eEifjM8Ba3FtkWRLwnxJRxew09eu23LkgVcAot0AJ8fpMiUmi
+	 Xip0+NeU5Xk+HhAsen/nrqLRDnB8yUQjAF5/ToNxAgtBXg1tRSJ0BkjIieDJAj4RTLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ZS1mdotg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aHVZ9To8;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4A2606A33D
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 10:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB4A2606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C68606A32F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 10:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C68606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KvLK1OO
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8d1aec63541so820126b3a.3
-        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 02:28:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466519; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aAMGj58wXIRt+Z7ZtrP6pArqO+GriJGFeYQAjp/FNqQIn27KUizsL0biS0ORenJOKX
-         t05NCyi6gkvoNvjLVovv12cBLfZJyvywnsAquN1Gwr43TTM89Xir+mfZrCyYLDJ7b22W
-         4GSJrHx+iiaKeg5CHE+yC1HDiYHSZRy/bj3IC8a7Kyv+XXz5mhEbquiaK5C+Etvp2I01
-         2OeJvhii3LnljxeKDPFQKJNFEMNmeHcZzl8UKcIY33mzIYq0RsLSXlnGVKySFS5VMeGo
-         366QLJj9cMavO/A3nRvMkg7EEu/Tgte4xccOpKAhkG+VGDxb2urh+Xz7jt/I09ti4cRB
-         faxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
-        fh=9yS/KzW/xsDQD+Ms2GHgiOveF9jH7nqEtT6vx4bvOSA=;
-        b=ZcOfqYvay3EhK1ZYW1bWbkQDWwggLMGq8TtERbFoQCOQvrik9EDJnAyQql/+fwsskJ
-         iQ1C63luslbCAsSNb0sACsc3VWz9Kje5mRTto/1KM4QkEMjoVycOtggPbkHz02ZdX44E
-         JEd7IgLowxk6lLKQdSlXZ11aThBrXHnCnuM80zm4VhxnexuPMH5IWVJIXAAkYguW60FM
-         W3PkMgst8olUP+NkcNEPzbbSnZWOgKgBxNsohWk/VaepOqlyqJqVvkKk0F5+0peGcoIm
-         QooH9VR/LQLJVL3gZdAQY2JwEjSsXEYr22ZecYjEk6VLcDxrP2i0KN5RHF1R4kyQ1+yI
-         0F8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466519; x=1797071319; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
-        b=0KvLK1OOzI2vXQC9K4gFGXhl/aA+T2SGf+fL1cFJLWQJqXxAdyfk0FTZA0L8CrcbT5
-         rxTVDAIiI4lIUB4KzLL1uidFCifcB8zf+zVYKYTH713gH2R8UGSORRKSxypMewcyAVXn
-         oyqHYrUYzruIf34RBgnPUwpft5Eam706epWW5FUg1s1Ke9RjS2hKQbwv5a1L10fScuwp
-         lH4m9wPzastOhkZzS6aMf9gGvbIT9emaCBFU9y5hXrJfnAjIL6TM0bR1Zd2SnwaL6l0/
-         hJpb34D+ougqUI/HAxpsiwNCeNazlHWGRrD6f+goeqZNnOu6kYzTzd+vAVKeJIESBBkn
-         rPOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466519; x=1797071319;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CCjqqtQdZDq/1AwQ9Ukl/6kM1Zt202ILlCgkjEiq77w=;
-        b=BUc8EVdj73Go+uyrD1aV5NROfMh+qSJnja3V/ju4GPOL8VQmU/xcXTlt/L2YFQ6pki
-         OyIDWGhQsi3MEvTjWBCAwaGFd6GaAu2/Bzv+aUH6uQ1dFNbj8Z5iJzmomrwdDRfbFD8c
-         pq+vHlnA+HRydyj1lOPFyJDA5rUel9rJ8xt5TvYrkB1HXRclirZ8UzR6CqqdcFgxzKIa
-         tGk3CV02/F0Lo0vCd9QxR5bEoAI4JZZxjxGnzU7/GSYqGdYHvfCT6it1icIffRyZdqO4
-         Yx9Tq8A3Y7WBJLah6nvp43Yb1l7PLVfwe2DWFblJNt6EPlexpOY26qq5txI8uXfDeWcg
-         SfFw==
-X-Forwarded-Encrypted: i=1; AL+hErFlpcaiOM+kbbAscW3bk1jiR7ergZfrv0PBDTNOFFEL3ctBSpohcCFiqD+AaP8JK0Qy6bXGyrcD3FBj7Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+L3DTstDWdzbevpMSrXwIjO86qVwgeMjV+DbIBc3kdd9UdibV4
-	s0SIGybxHU3j9JOT16JP5cSn3h5lIZ3sPTOXbNw/xMZn3c/2fT0WgaddWBOfK7XqTBk1PFFj5bG
-	U7FvyqRdbkRLFivov7lPeuI21J4h/z2c=
-X-Gm-Gg: AZFdTZeOlXCIl7lhBcjwYEfsQnkOQVTdqxdVmLm4RwMU5LDWpebezaYX/9VWqqCZY5s
-	GOP7VC8wY8jMFIv4ZUoAtmY6VUxPqvh4simm4zOyPWvtJfjmYk0i2HR7cQOoYPlEuJ75kd+l9o4
-	90DdCAUbnfSzzz2oVj6iClW4M46AkFTabeSE1JK+m1/oHrLP8ysDeRtPrgjDs/GZJ5RKA65CyGi
-	D24CPHPudZD1DmzHWrnfaUshy/wDlMyKB7RrarF40qlJ535Lm5OgIcnlSoKyfy/mJtvYwtoty5v
-	hZv3c2dqZYoeoYSlbD9dRa7LsjG/frfWzBbgm6LnyB0SXini3OkKBUizZGozkpaX9uOpXudhy96
-	CrgCd9SImScDA7J04EQyDCOXgCenAk3c1es0MgMK1mm+Lvq2hQHeO7zhlsW+MT995WaSEAN+PDn
-	/q93+aBrd6zu7wOSDmKZtU03mdMWeYst2ce4loAWeUB3NxKyWWoeU=
-X-Received: by 2002:aa7:888e:0:b0:87c:e6aa:30ec with SMTP id
- d2e1a72fcca58-8de2e2e72a7mr4303901b3a.49.1796466519072; Sat, 05 Dec 2026
- 02:28:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ZS1mdotg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aHVZ9To8
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id ECD5D1D00117
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 05:33:19 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sat, 05 Dec 2026 05:33:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796466799; x=
+	1796553199; bh=vMjqOq17LNXQ3SrZhgwm9xn2K+N4cVBR2fiM5Or/II4=; b=Z
+	S1mdotgX6Tp58XXAqIP3/P9YOwEFlcxKSTEhtENyCe/QLHWPKFbLyJpvmwJHXTfE
+	WFBCh3h2phRCZlbT8nY6A7ODxKafJYUCDUU/HVo9dp2qVSNzK5yxqGmfx5yWoMhr
+	/d0nsnaJEPkq1LKxR0KZkw1xOqVac4hhQVD06a+hQrPwZf5lIp6sPankzMOldHj2
+	3mmW95gNFxv9EAmuy9TVKYW4eYeYmutYE8IrN68TCJKGSBQUJkSOWOC5yjGHNHDg
+	Mjh6BbEcdrD2G05jbwNRdHR2/J6COu/fiCiobXcJtepX8NBLLe7x93DF4/QH6+eH
+	s7p4GDBxiJZy60oU+Ok+g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796466799; x=1796553199; bh=vMjqOq17LNXQ3SrZhgwm9xn2K+N4cVBR2fi
+	M5Or/II4=; b=aHVZ9To8Irb3aJllwfxMpqYqA8wL3koYfb+PK9wJ9eBXsbZR9XO
+	7wqfQ9RCdxHmDEzSlVV1dUhyYyUNsKVrSmEW4ChGt4N9dH2AwRNt0U67s7QZp1pV
+	aGEj+sYxlTyP7+xyQGP+bSY4QslVe0YQ1JhL9lhuZu40qEbkvBURg+ayxcIQyS59
+	jw9uJjjq53X0ul6XZ2W66oOVcY1SkozWUS2JlkN/b7WIgWp3q8Cl2etE52/yJ5ei
+	ymsiK+NhHT26+xRJumsBl1BFaLXUepI14r6sGDGfODaNgcew044BcdjihMAKPavY
+	2356G3klrVMHh8zh1hjEi1igXxHNMDVlPdA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796466799; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:p8sMtlsiMpmYc4fZAGJfmsUT8whnclrCxCFz0fd/chKLGKW
+	h7a3FF1oEmzkUF7mcQ/abbsW0W/A3skUaxuVVgSNc9ZuMCrtnO90rvMVh5EvsPI2
+	SxfgrruNUJ8SOyFQRmwk4swZ0BDMVWe/kMux2QTQZoP2vWiDKwxIO5mVu0hlIX7F
+	PMdm/z56lrG9Y2+u+TG0p6KPnRH/XyNxU4il4fKnemaKo8+Ao0bvxKzOT/wBxa3i
+	/89Hc3f+5jeSXie93y0QDGpa3VJRKIRawSKHG9NTjEyIH0vYpWcbASuKTXMvYHIM
+	+OXxmed3wFlvTaAKXcw/1ZnMYFjozHsQB/U45pw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:cVQOCXDKyx6gQtGGcigt4WbxcRyDWMnDcQXE4dnVSAo=:igs56NEnbOOQ7N1RwqKP3Du3/fFOdumJPfLDhcUNXvw=;
+X-ME-Sender: <xms:bugTa1a5998xWJ3DNcE8nfAC5ssUyKi0VXsDWwYUAswAx-fLWtt_zw>
+    <xme:bugTa1udMkDBuaYOZzCV2WX0498Q0PYMDS3pYdIVGAvzTxhPDzuxUXiOTWEnGgTxt
+    Ds00vk5IzZOveJFJEMyV0CnhPlEzj3D3cvvI6Y_6pFtH_9ZjzYLCDob>
+X-ME-Received: <xmr:bugTa_OQRi9eYrrAn8C5GlvCMI487KZGPaAym0i0urASR7rd9NRhyRCO11OYU3l1Ka24fnBqlCW7d27MwafJylAEamAwGw>
+X-ME-Proxy-Cause: dmFkZTGwz8iiyP1EUPXHUIikxOzHfyGKb3O2lozv7pTL+bi/jNYj086y+iMKyV7AokpDsT
+    HghMj642bXNx1Ibf3aF7UIJPPovVVB0MgPAvj4qgID7LRK9gpP2aTP/sF6ljpsK+0fvOTg
+    hnuTCcqlgdYJ/5sdXswMdgS0U678x4gGB1k3usDzEBKuS6Z6m0M3uSJnVxxV/hrXaQWP3k
+    JRRK1VB77aaD1xpRlAYV11KHs4ois5Sk6lyYSsFBn0D9jhP/y/o17+s9BuKiV1ZrvVt/NQ
+    GqcHJHQL3mRfPH4Rgb9J0N7Fxl9JbidArPm1Lzbc29GZnQHiaJfxCpjW9ot6ulcf8kS0Xg
+    KiG2MuVPy6flX3MHJIljiVbQmr1V7yJ2r3C1mlK2BfSpjoDr5xQ2uMgGMucbwdWPcCAFPA
+    owcS5Zx+CSNo2W7JPYViR/ZdZWpXTpv2PMAABm1Tu0ud6PGToOs/cXUi5w5EEyN7AEagUg
+    vL0UZ/BFXemA2r0rJfJb5oHnLnwMQCGK4NeUFol1h2KK9/lfywVcL1GJ4f8aZR+pEIUr8P
+    8RSh8Xk3VFNEeF1Z1xbo32G+PdMoBtbpWwRBZHPo8l4xI85Y7T+B7uYPdkQgXfduOL5ZgR
+    tXgalyyT6SJZHAslTwxnXTcvjp2so2qonDOIn5BZaH21H/n0YtKBU2NJulQQ
+X-ME-Proxy: <xmx:bugTa04oenBv49wqGvpuvZSRNGVODpDWxa3TmT9uupDWjRhdvKNrVg>
+    <xmx:bugTa9SzKX58zmcRgn7VrRPdhlju-HqOB1oMzTxAu_xyU2n3KFi2-w>
+    <xmx:bugTa5ANkM2Ul2Z7So2jSzG20gpaeHgqRjweFZMznfJcP7-MUCP-4w>
+    <xmx:bugTa1ECiT6ZUoPYo6NgStN0FYx9wZr5UDRkJT4QGjwopawiK4FRkA>
+    <xmx:b-gTa3w2MotczJwPxSBS-lmJVBSBZp54ZRsdGau08JC0LaFnbknaKK0v>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 05:33:17 -0500 (EST)
+Date: Sat, 5 Dec 2026 19:33:15 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: Clemens Ladisch <clemens@ladisch.de>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] ALSA: bebob/oxfw: bound AV/C response walks to
+ the response length
+Message-ID: <20261205103315.GB64746@sakamocchi.jp>
+References: <20261202070452.732525-1-maoyixie.tju@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,67 +124,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111644.63432-1-phucduc.bui@gmail.com> <20261204111644.63432-4-phucduc.bui@gmail.com>
- <475a1771-c5ca-4e20-8344-a60df3ff39e3@amd.com>
-In-Reply-To: <475a1771-c5ca-4e20-8344-a60df3ff39e3@amd.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Sat, 5 Dec 2026 17:28:27 +0700
-X-Gm-Features: Aa3M54rCrJq7eqsZjNP_iUIIC-urCidFCfogwF41pSbgEd0-4E1t1xNUcuFQlkw
-Message-ID: <CAABR9nF6Aft=faoog0nh8mFagpj7EvFf7=XaOhmUY3BcGKq3iw@mail.gmail.com>
-Subject: Re: [PATCH v2 3/9] ASoC: amd: raven: Use devm_pm_runtime_enable()
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-Cc: Mark Brown <broonie@kernel.org>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Syed Saba Kareem <syed.sabakareem@amd.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Kees Cook <kees+treewide@kernel.org>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
-	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202070452.732525-1-maoyixie.tju@gmail.com>
 
-Hi Mukunda,
+Hi,
 
-Thank you for your review.
+On Wed, Dec 02, 2026 at 03:04:48PM +0800, Maoyi Xie wrote:
+> The BeBoB and OXFW drivers walk three AV/C responses by counts that the
+> device puts into the response. None of the walks is checked against the
+> length of the response. A count that is too large reads past the
+> response buffer, or later past a stored copy of the format.
+> 
+> Each patch rejects such a response with -EIO. A complete response is
+> handled as before. The formats in the Griffin FireWave dump at [1] pass
+> the new check. I found no such dump of a BeBoB device.
+> 
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Each case was reproduced in a userspace harness under AddressSanitizer.
+> Not tested on hardware. Compile-tested with W=1 on next-20261116.
+> 
+> I used an LLM to help write the harnesses and these patches.
+> 
+> Changes in v3:
+> - Patch 3 checks the entries at discovery, as Takashi Sakamoto
+>   suggested. It no longer checks the cached formats or stores their
+>   lengths.
+> - Patch 4 is new and checks the response that
+>   snd_oxfw_stream_get_current_formation() reads.
+> - Patches 1 and 2 are unchanged.
+> 
+> Changes in v2:
+> - Patch 3 checks the length in snd_oxfw_stream_parse_format() instead of
+>   a new function, as Takashi Sakamoto suggested. The stored formats keep
+>   their length for the later calls.
+> - Patches 1 and 2 are unchanged.
+> 
+> v2: https://lore.kernel.org/all/20261130104949.2216908-1-maoyixie.tju@gmail.com/
+> v1: https://lore.kernel.org/all/20261125121238.1602172-1-maoyixie.tju@gmail.com/
+> 
+> [1] https://lore.kernel.org/all/543FD6AA.5080004@sakamocchi.jp/
+> 
+> Maoyi Xie (4):
+>   ALSA: bebob: bound the channel position walk to the response length
+>   ALSA: bebob: bound the stream format entries to the response length
+>   ALSA: oxfw: bound the stream format entries to the response length
+>   ALSA: oxfw: bound the current format entries to the response length
+> 
+>  sound/firewire/bebob/bebob.h         |  2 +-
+>  sound/firewire/bebob/bebob_command.c |  5 +++--
+>  sound/firewire/bebob/bebob_stream.c  | 15 +++++++++++++--
+>  sound/firewire/oxfw/oxfw-stream.c    | 16 +++++++++++++++-
+>  4 files changed, 32 insertions(+), 6 deletions(-)
 
-> > Changes in v2:
-> >   - Enable runtime PM before registering IRQs and components.
-> >   - Restore mmACP_EXTERNAL_INTR_ENB in probe functions.
-> The kernel patch convention is "Changes since v2:" not "Changes in v2:".
-> See Documentation/process/submitting-patches.rst.
+For ALSA oxfw driver, the length and format checks are required in the
+call graph from snd_oxfw_stream_discover(), while they are not in the
+other call graph, since as I notice.
 
-I will fix the changelog format in v3.
+I suggest to have two variations of the stream format parser; the one
+implements what you want and format check to make the format cache,
+another simply parses the format cache to fill snd_oxfw_stream_formation
+structure.
 
-> > +
-> > +     rv_writel(1, adata->acp3x_base + mmACP_EXTERNAL_INTR_ENB);
-> The parent PCI driver's acp_init() already writes this register and
-> re-enabling it in probe is redundant. Drop this change.
+> -- 
+> 2.34.1
+> 
 
-Thanks for pointing this out.
 
-As far as I can see, acp3x_init() only runs on parent probe/resume, not
-when just the DMA child is re-bound while the parent stays active. With
-devm, unbind can clear ACP_EXTERNAL_INTR_ENB via the runtime suspend
-callback, so the interrupt could stay disabled after re-bind.
+Regards
 
-I don't have the hardware to verify this, though. If you still think
-it's not needed, I'll drop it in v3.
-
-> > +     status = devm_snd_soc_register_component(&pdev->dev,
-> > +                                              &acp3x_i2s_component,
-> > +                                              NULL, 0);
-> > +     if (status) {
-> > +             dev_err(&pdev->dev, "Fail to register acp i2s component\n");
-> > +             return -ENODEV;
-> This is a pre-existing bug but since this patch touches both error
-> paths, please fix it here: return status instead of -ENODEV.
-> Returning a hardcoded -ENODEV throws away the real error from
-> devm_request_irq() / devm_snd_soc_register_component() and makes
-> failures harder to diagnose.
-
-I have addressed this pre-existing issue in a separate patch immediately
-following this one in the series:
-
-[PATCH v2 4/9] ASoC: amd: raven: Preserve probe error codes
-
-Best regards,
-Phuc
+Takashi Sakamoto
