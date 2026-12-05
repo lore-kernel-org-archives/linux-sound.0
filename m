@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796502840;
-	b=eWZ4q5qUH2X5GAf692PyIzq1yeqm7QKiqhuEXtOLh/C93jJHvVzbzqOkR6HODdeFQXKr
-	 x3eEKhvrOqXKsgNnpJUOOcER/2WdWoOkWaeAqMXeHxgG3LhY6Ae202VvbYhxTA5XmCkAN
-	 /yiS7/hDMcSaTszur/yJN9tytoU+PfAzrq7pn6iUbDGguz0BI+vHvo6HSlwFMZy6vbUaN
-	 A81KMjodo6roB0hH2EUhK+zXhUtlDELpGRxRX3DlyQVCxGRjfdjs3HIuxsdM3XmRrWNl2
-	 5t9P85pNbVxVyIX1D0uYq9fuI+Q2On6uajU/3VS26rGE76sf6vNx28KBUBNv1t2j4IQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502840;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796506731;
+	b=T3PNzUqDveUgilEBWrhK/qdKEQpSVPue5rtTdaqP4p8trEtZqSOMDTz84oJQOrjzPon3
+	 uFKJzTsgDQWm96xYYPmNJZgxg00fFOPmtrbCB9Ma1BycNK3UyGsB/3y1wSEYA3cq0k1Z9
+	 r0mO/EhvGFumaewNfkc9QtMeyqDEEXB0RL1cs2UTi54KmCN5MUf9zgQ8A+BFB4VFeh9xD
+	 Qjy3ZfSHwFxmJ6TqocWdz1EYyiB+IOzFpeMgq1Iqc3E5DLOmRodDszQNpcserGiVCMwqC
+	 D/ngWVBjOHKxYkBATEONoyaNzumI3vqfgrJC4dz+wuvktI2zlWDsT9ZN7GoaPFGZxBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796506731;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=P3sZrECUb4nru4pwTe/UVcf5j3HlToVeZQJycEdNu5A=;
-	b=q0RIGNHK5thcv4WNUMYQ+trFI5W330nVJVTBQIjW+jM+lZmDiA7v+IHLJ12zFoAYnoh+
-	 S58oVdO6Sfcgg3t2VaAyfe6Zdy8NX42pkEdrnaz0PfR5BkamNfqhV2BytKLrbrCYcPKio
-	 Jc0dJ6rqTmOLDxTDtxOaOYGgHGqIVIJnWy9oNDdXWp2iA0s68ZsJ4tW5iu78RYwlVCO8C
-	 LBwxqk5DwKhWOwe0yNe1rOkfQ/OcIYi9rRKTfiYt9F8md/SeiuvnQPz0z96uXFbzce8oJ
-	 hdUXeFHuSdIl+1cG2GaO6Kvcren+yShdYjSQ2LFbCFxFsYPNtsUIjn2hFqV1kJaaySQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=f1jurlmuALhtAwxo0Hf4IubVrhCtgy3/n3fHyTfFSSo=;
+	b=HD7XRnjTq8gXoSw+5R1TBK6UlXWZUc4kja2XYvj0VF1fopgfIDjMMQpI+eDeEWNuRdOn
+	 /MJwUOJ9I/oXcmNeCz5140iV0H8bKZKnyv0RLqj/h0FXoiNjOGfeIEB9+3h+WOb8WP5v0
+	 u6OO5aLNUAyE6fL0vZPATldSN3Zxresn8TbIWqUip4zFeXnveBETZY8bpqSIdh0n8oroA
+	 m1WSG8zQ+t+g81CR9eSfFzTOcSDJ/NiaTA8Alasfl1rHeCVN+yxlStolq5RWHn8CwfAWO
+	 M+b2PzKM7SgE/0zy8YQW0ol3UuqUIChGqXGZtUH7D8gK+z3Rp08m33X7uTY9ifxDUZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vueDjb5S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QDf6s2YK;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97251606A31F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 20:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97251606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D4C606A31F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 21:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D4C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vueDjb5S
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c54f99933e8so72542866b.0
-        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 12:33:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796502838; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kAv9oJ2EIajB2/6f3+IKoRe0M5y4T7DZIizuFr+HTmLANYxTZl6d34riKz5gzu4exC
-         CPw7FBbD1MwtPX0LrGao2RNhb52fKPSNVaIACs5qWL+Olj0JW3aLFIvVD2zYg2UxNDqz
-         jdL1ZmaLCE3iIxhTox8JpG1FP6p6+XbK5QpLAkgld1JJtXD2QJV9Yam11sXmExu+ufso
-         hmBxQLrp9w7b0Zb9/SeqHNnZvJvbYG3Qv6tu2nK6y1jJHyB2bq8mf1mcR541OLYlA4gX
-         f1b+BEcmicZnsAsTmPZWtLu59Vsz1r6uzsEDVzANgRYSB14HpxsapBXWNK8h7pOjpE+8
-         9aGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=P3sZrECUb4nru4pwTe/UVcf5j3HlToVeZQJycEdNu5A=;
-        fh=xwnusQCJWvSOUqVkPeKkJWanwJYPSfsvCwDh8tngk/s=;
-        b=pKCdGZcSekv2nQ4PcQIRTKjEzabQLYEy3xjxG7IeZbpDs8SAC1/90xolo8vDiWLyQ7
-         iOvv32J6GWEjW6rstvkxPSxC1WHvZQ7AnI1PzyVwg9Tg89qpZeD9537lSXD0k1xoqbwx
-         Rrp1epqUf+XAweZZcgT+2InhS8WMt0Xo6KOFaZ5yyfc6wT+aDpMkJFNDonvdWgafMaZw
-         KJ82QW39rd3VRbgjootYOCjd3O/dP72M97QGYNPHtdWt0mJg9y4G+Q2yWRsFGHkbQraY
-         8vIJVtZ7yKdSNER8Z0meIqJFGD2oZ/kSw9cqF3yMqOsCxg7JzIkcK6nrfTNpiarZG314
-         ANAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QDf6s2YK
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1429047b3a.3
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 13:38:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796502838; x=1797107638; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P3sZrECUb4nru4pwTe/UVcf5j3HlToVeZQJycEdNu5A=;
-        b=vueDjb5SY550ajqA7Cdwiw/TnFOE/iLd/3TVQVGw23y549W5LqT7i8q503MLIZb9fp
-         7WVnFo0ADzwVxQt91a4dR5s9NmRfgH4L9E4UJ0A5W0wayY0pTWBuJEqhiJHVMTcsH+3h
-         P+atpQRTTlLimICa4afsBTE0+Piq8sSXAqlD9fNpG6LGT2bUgypY1GrErMzPkoHPLziw
-         xR+kyoT3nln+LFxo6iiDoTB5cKQaNI0kG0HTnCKlfVRA+/KF1ZLvyei5pYCZCneHKZZf
-         wvThqXV4iNCA8hxAEDw7lc7dYe/NivrD17Fu+DCzNkwSe3B3wnU5b5XmZ92npfO7c0Zv
-         KkeA==
+        d=gmail.com; s=20260707; t=1796506730; x=1797111530; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f1jurlmuALhtAwxo0Hf4IubVrhCtgy3/n3fHyTfFSSo=;
+        b=QDf6s2YKsSP/RlCNX/Pjv0JRh/7RIuGGl9JMBpeFMzTyZGTLwipeOhG+2OUHVdJytE
+         3kJFIkp5upopwnTjyhPdFmQ3EFdJ2iA7Xeugul3mGab2qaBvxJ6yhb3kFdqDaxsR3KLB
+         XnwyiRH+DoiiEcuO5c5zqqzev/i2gC6cpAKs1ZoZ50wDNjJ+ou8BexalxUW+Jyp8afTb
+         4Zfi4X3rCVA4JUH+i0dUoZExUqkGzv31W53+2diFzFJ6noHYOq9uzna5zXn6TLd3DWmS
+         l0ErDYB25vUO6gXzcujSp1HIlaRfNRGt8QaaP+I8BKJ1z8IJ8sxH8tAdldN24LV14OeH
+         /WpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796502838; x=1797107638;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=P3sZrECUb4nru4pwTe/UVcf5j3HlToVeZQJycEdNu5A=;
-        b=fma13G8CUDfdhRtn6HpR6rsEiFlsFWIaTI08U6UQ6bomC97AkmGhy4dODeXuIJY2Kt
-         VnK4rY2cFe6W25u1eBahaD4BzH51t8HJ+XBzdFD7tPpad218jqjYNkmECgrxuj3Z0Z5G
-         9pHJaF8PJad5wsm6ne0IGWaZdwXc03opaBI3CVsPu5omfHhN8nwZtMv0IzSiKJ/c4Drk
-         r6SJT0moLAFXeDwqftLM2jSOIfQjfo+qOd59zcWd0HcJTVQqQ2h7tO4+EVLmyqshjkbm
-         RLFrIS8ZC7NBb44pa0rweEEiOs5kZhse8wr0qlW1goeXPbkdRRm+0xdSMwBTaHep0kGs
-         3yRA==
-X-Forwarded-Encrypted: i=1; AL+hErH0gHGrmT7TlgF5+TuuJrjUE2jf6rB4quFuqVqgwYfKB+BUSipfXYKJGDIYBBeHSzgU8cuCJt/8aFbyhg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFinVSfJeKOzDErKgN19tj1P8nCk0j9EeMUrHVFO0fMZ9WOXx0J
-	NSMSPdN5sdiynlyd9mA5dJKrgCJOsGsLig0yI5k2nSmS/Isj8b2rAZqJDtYmtQbO+IXUl+QRtRT
-	Z1sQzr8s6nCkpr85dBB+CaL2S/ClZYsE5om9K
-X-Gm-Gg: AZFdTZchVZSXlMMbixl/YXMuxF0GQqidA9uGluoVXTO1nbyZQUBePKwnc+EW+mceZCr
-	yceH9KzmJ8UvEfJxR92LZQ6nNtIhEsHWKBO+nU63KhLGiL+qyLVUuV9Y4EIimPWeJYI/mJV99sg
-	Qk20dMC3SyOvLtiGGDG0+psFhF/PfmOqd1XZjWAXQfptDU6eA+1bKj2I47WD0ArwJ2w8jGR+61x
-	PvqyPQO6jf1SZFFf5nMAms6b4oiwKlNqSFD0b6aCAjC2oeexxomQth81FpTbOTIYI6rj6uIc9Hx
-	hy+7A014CXoZbADPzfUh8eWw8QQN6h66OaxEyquTYT+yT82P2WgEBHtyoAbTUYMSfw8Zpm0HXc9
-	9hZEwuYlfQJHR9miIok+qSn3q2RyGUMtRJP+/6n5ja7eTzVWopWf8C0PMLeJXxZWFfS8C4Q==
-X-Received: by 2002:a05:6402:1ed0:b0:6b5:5ee4:c9d8 with SMTP id
- 4fb4d7f45d1cf-6bcc16453f7mr3554194a12.32.1796502837720; Sat, 05 Dec 2026
- 12:33:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796506730; x=1797111530;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f1jurlmuALhtAwxo0Hf4IubVrhCtgy3/n3fHyTfFSSo=;
+        b=WVCWTZFVoTL5kZsMlesgvc59ssAbg1OXqeEXQB3Uph/OcUyMPtYj8HdvQmLMmfNlW3
+         21poOKoPewFB4hfRfmdZhNy3rmgs73adn/S3Mpz4eCEmUXEf68H0v9z+gyBzS/kUT2Tr
+         yN3lQ2IzNtjspXnSU1dudeXXK9oUg8cPQtLkHw0KWhSo4NrR9Co5IINRAvIKJfFS5WmP
+         iG5uosN8KSgeoHdEEgyLq3FLE6iuw2X0z9OpbOTtJdwFfCpCdzq0RcKPEbeLvr/NrF1A
+         fBeIOT2Am6tosORWRJ9s/KYuPLB7UdVMbairdlFHaRibqhVkFWRv86Wxnh8m8QBqOMn/
+         4YSw==
+X-Gm-Message-State: AB4q+uFANtrv7Jv+RuEbWqoWgM13k7CkHvz8NxyAiRm8p7DWuTKbJJ2i
+	u4mXM1QIxXmyaEbHJYb/TsEJafMDvWQGWOatW+7bJUxH0OoB4YSzdFTE
+X-Gm-Gg: AZFdTZe4mvpSvWVJ4gIwlo6/yqXLsirZkUyqXiEkdCuzyFOZk4/msZS4veLBdDOgmGM
+	dbI7hHXt0QZ1Jb0wUpWv6nHb+JJuxq/6lxVvNaZNxi/lukpvnzJGZPFlQkvACht+Nh23rthVErE
+	pgQ7xnbqCqFlxwHyHqRDTFHYm/RBo3Sjan7gwwnq9DesQqkJ7O2VO2IkEKvu39EDR/ck94smt4B
+	PTEsKQjjTxcY57MZQn7OHj25P6sfUPTDyV11wV79KWrvklhlyGlOyJxFZTP6Zgt7lve9itS92JF
+	khkbi0dbpNPhNsu+OZdN3TNaS3jnpqMjEUBYsFPuCWisMhZEy+7mn/2XQ/JoukHwsTXmI9Lzlq4
+	JyvAQUiaDZp5ERt9oVp8mLDqEYiejXtLjqRuN4eHlJhIbgw3jfDlLaqJ1ldGOmhafwuZsVhWJkI
+	npy/uEGd1xsS5JXzM0SPtFKfCjuBVaqnZvB+Rl7dw6nWt1yCsRohgWPvAbhmyDPCenJ+A6XzO4V
+	6I+bUlCa9Y8Sikx9app7SM70wG9ZBQpxTG3kKnNUjKQoFKsjeJWJZuMgj6MKCOTP8CpfAAQETv8
+	PFQVa0C7zJ1aSV96kaQMzB0vsRFWHqUFlAO4FbHCJEYMkQ2hbJf/60Z54BotWTDE4IHWJrCDQFa
+	w5Obzu7o=
+X-Received: by 2002:a17:90b:5292:b0:3b5:35eb:5e86 with SMTP id 98e67ed59e1d1-3b5e06a4d05mr5712566a91.59.1796506730250;
+        Sat, 05 Dec 2026 13:38:50 -0800 (PST)
+Received: from moneychan ([182.234.157.91])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616502ab2sm2757375a91.0.2026.12.05.13.38.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 13:38:49 -0800 (PST)
+From: Hsinyi Chien <suzu1dev@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	Hsinyi Chien <suzu1dev@gmail.com>
+Subject: [PATCH v2 0/2] ALSA: hda/realtek: Fix headphone jack pop on ASUS GU605C
+Date: Sun,  6 Dec 2026 05:38:38 +0800
+Message-ID: <20261205213840.62481-1-suzu1dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,61 +94,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jhon Albert Martinez Aguilar <martinezaguilarjhonalbert@gmail.com>
-Date: Sat, 5 Dec 2026 16:33:46 -0400
-X-Gm-Features: Aa3M54oNIb0zj73B36MHocVg8MU2m-4eJj7j3fJxniPAQUydNvkV4RCrvi3Rc14
-Message-ID: <CAFgNGjHbZPY2iJ4a-i5=V7Qk6A-M04W9Av9yCnMXp2DL6=4mWg@mail.gmail.com>
-Subject: [BUG] AMD ACP internal DMIC not registered on HP 255 G10 (board 8B2F)
-To: alsa-devel@alsa-project.org, linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+v1 put the GU605CX on the power-save deny-list:
 
-The internal digital microphone does not work on an HP 255 G10
-(Ryzen 5 7520U). No capture card is created for the DMIC.
+  [RFC PATCH] ALSA: hda/intel: Disable power saving on ASUS GU605CX
 
-Hardware:
-- Vendor: Hewlett-Packard, board name: 8B2F
-- PCI SSID: 103c:8b2f
-- Audio Coprocessor: 03:00.5 (rev 6f), driver snd_pci_acp6x
-- Codec for the headphone jack: Realtek ALC236
-- Kernel: 7.3.7-2-cachyos-eac (Arch-based, CachyOS)
+Takashi pointed out that the deny-list is a last resort and that a
+codec quirk is usually the better fix. That is the case here. The
+pop comes from the headphone pin control write in alc225_shutup(),
+not from D3.
 
-What I see:
-- snd_pci_acp6x, snd_acp6x_pdm_dma and snd_soc_dmic are loaded.
-- The platform devices acp_yc_mach.0, acp_yc_pdm_dma.0 and dmic-codec.0
-  exist under /sys/bus/platform/devices.
-- acp_yc_mach.0 has no "driver" symlink, so no driver binds to it.
-- arecord -l only lists the HDA card (ALC236 Analog), no DMIC.
-- No related errors in dmesg.
-- The BIOS has "Microphone: Enabled".
-- The microphone also did not work on other Linux distributions.
+Changes since v1:
+  - Drop the deny-list entry and its DMI match.
+  - Patch 1 makes alc225_shutup() honor no_shutup_pins, as the other
+    shutup functions do.
+  - Patch 2 sets the flag for SSID 1043:1034.
+  - Use my real name in From and Signed-off-by.
 
-My guess is that this board is missing from yc_acp_quirk_table in
-sound/soc/amd/yc/acp6x-mach.c. I can test a patch if needed.
+Patch 1 also changes other machines that already set no_shutup_pins.
+Its changelog has the details. If that is not acceptable, I can keep
+the change local to this model.
 
-Output of the commands:
-03:00.5 Multimedia controller [0480]: Advanced Micro Devices, Inc.
-[AMD] Audio Coprocessor [1022:15e2] (rev 6f)
-        Subsystem: Hewlett-Packard Company Device [103c:8b2f]
-        Kernel driver in use: snd_pci_acp6x
-        Kernel modules: snd_pci_acp3x, snd_rn_pci_acp3x,
-snd_pci_acp5x, snd_pci_acp6x, snd_acp_pci, snd_pci_ps, snd_pci_acp7x,
-snd_sof_amd_renoir, snd_sof_amd_rembrandt, snd_sof_amd_vangogh,
-snd_sof_amd_acp63, snd_sof_amd_acp70, snd_sof_amd_acp7x
-Hewlett-Packard
-HP 255 15.6 inch G10 Notebook PC
-Hewlett-Packard
-8B2F
-drwxr-xr-x    - root  5 dic 16:19 =EE=97=BF power
-lrwxrwxrwx    - root  5 dic 16:19 =EE=97=BF subsystem -> ../../../../../bus=
-/platform
-.rw-r--r-- 4,1k root  5 dic 16:19 =F3=B0=A1=AF driver_override
-.r--r--r-- 4,1k root  5 dic 16:19 =F3=B0=A1=AF modalias
-.rw-r--r-- 4,1k root  5 dic 16:19 =F3=B0=A1=AF uevent
+Tests on the GU605CX. Unless noted, iLoud Micro Monitor powered
+speakers are on the 3.5 mm jack. Each run plays a 1 s tone with
+power_save=10, waits for the codec to runtime-suspend, and records
+whether I heard a pop:
 
-Full dmesg attached.
+  7.2.15 distro kernel, default            pop     2/2
+  7.2.15, hint "shutup = no"               no pop  2/2
+  7.2.15, power_save_controller=N          pop     2/2
+  7.3.4 Arch kernel, stock alc269 module   pop     2/2
+  7.3.4, alc269 module with both patches   no pop  2/2
+  same, with headphones on the jack        no pop  2/2
 
-Thanks,
-JHON ALBERT
+The hda trace events were recorded for every run. The stock module
+writes SET_PIN_WIDGET_CONTROL 0 to pin 0x21 twice at suspend. The
+patched module still sends the coef 0x4a toggle, the HP amp mute,
+EAPD off and D3, and no pin control write.
+
+Replaying the alc225_shutup() verbs through hwdep on 7.2.15, with the
+codec kept in D0:
+
+  full sequence                            pop     2/2
+  without the pin control write on 0x21    no pop  2/2
+  without the coef 0x4a toggle             pop     2/2
+  without the HP amp mute                  pop     1/2
+
+Shutdown and reboot pop with the stock module. One shutdown with the
+patched module did not pop. The shutdown checks were not traced.
+
+Limits of the testing:
+  - The patched module was built from the v7.3.4-arch1 source plus
+    the same change as these two patches. On this base the series is
+    only compile tested.
+  - Headphones were only tested with the patched module. I do not
+    know whether they pop without the patches.
+  - Not tested: internal speakers, switching between the internal
+    speakers and the jack, system suspend and resume, and every
+    other machine that patch 1 affects.
+
+Tool use: v1 was prepared with OpenAI Codex. For v2 an LLM coding
+assistant (Anthropic Claude) wrote the two test scripts, read the
+traces, and drafted the patches, the changelogs and this letter,
+starting from my request to try a codec-side fix. I ran every
+listening test myself and reviewed the result.
+
+Hsinyi Chien (2):
+  ALSA: hda/realtek: Honor no_shutup_pins in alc225_shutup()
+  ALSA: hda/realtek: Fix headphone jack pop on ASUS GU605C
+
+ sound/hda/codecs/realtek/alc269.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: 4ce2a02a314739cafb6c44433324c13f92060a7d
+-- 
+2.56.1
+
