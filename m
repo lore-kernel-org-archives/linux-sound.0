@@ -1,95 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483962;
-	b=mwuZAw/LCJzBgfRLgj13/7n7MQ+hiH/XtqvO3SrNByv1g3ENNt2QaCEeerCeFX7o2DJH
-	 UKON1s71kZIgGfYoFwTGNfRhHZpt1ra9LWxJOadnSIvt1oL4q47L4XcFCkhGpwnhy+62G
-	 ZBmaYvXTWoNzezeylYKqA92FuPtyL1V8/dK88fN1C2j8gJ/CRAT1MHyypYAiAxM8xGwEu
-	 doIWv0F1p91cSaNdstZlBzeWL4w7s6iS34LprujR4ZUr+PLPcykRoZsIZphz1uGZvMOHz
-	 zbKn1D9Wp3GBUfEp635uMfznTfnPuceuTAkzXjMrQcjmhiBPyGR4iKwCzUoFSLF19EA==
+	t=1796486373;
+	b=kGESYWumGx2r8INU8nleYMKnvuoNo2qlWnrnxtcvoQ6cWoAoHv9dd47RTYm6RFMeCARr
+	 vOB652f35EeEOwxJf4tsRuufejp2utIjobEXIst3hoDeS5pPBCGNu/gIplo+gYT3rPNL/
+	 2UKoscd+iKsIuUecdB/7Pe1WWNrk9lzdPuU0z/nUnd0kMxCb7xbuHX32R50k75YFQLmYd
+	 +q24ABq7IDfSfF0zbJC20x3UwSnww1cXiNqfERjjysS9P5xXa9bJ4KX7CDa74L6nK19K3
+	 UpDuETcsvUSxK6gCbEMCLPrc3j1vq5oXR3+cKDWPS1g1OARoQ60P+WHSbNy38BwjEjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483962;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-	b=TfIp8dgvrRnpKqP63EmNPXlQbSWrKA8w92gikL1n87N436Jl8C79q53skBOQvfJG7a05
-	 MyrERr8sFX78XZdi3HJ83Wqiu2cyRDRPtCf5ta0yK5yzVSdtWX3gEap5EeOWhmt1VKGqY
-	 09sIqnhoc/4tVFw6JDQiXyq/p/HHfWut560UhPW74GgavJa9rzWZXZMBnrCLvyGItJ8mz
-	 GR/qeztAR4muJd/B3PFM7yX5AVOkQ04IWV/0r6jLeZyIANsjaZrgnDGnXystQwNm3OWIc
-	 C54BuIUYvW93zcBEfwYx3rDMlqNso7lJeoiji+wbSqu465RsNTVsBDQFBn3i5Ksl1vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796486373;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
+	b=br0vgCco+8/xkBhYidlKMyX3wI1Xds4kDSWr3l16i7tli24TOaSwIF+/g48QGmQA1HRB
+	 +keQOX3w4orEXrBKdssZpzjQOZRmnzh0HCC5ncLGHXeQRDNNKPuQIJCjrWqiVD5tAzgVL
+	 jS0HVEyI4vM6zvu+mQWJ4X8mG2rD8/tiMqDx6UnRW/WJ8Sv9hWE544LBqo/VoPprCqlZc
+	 7U6dWQKz00Zk/EQn0+iO/Fh6NwhXcl4jOAhp23inDdhbimVahL1BCv9xqHa/w1ChXKsuj
+	 C8yOPZG2vNmOD6Ht5zfpIpF14ae++c9z4yxp3JXEuRhYeyBK3wa4TLICZc+PoDSR8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mt0IOnXa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D6UFDrqy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A02606A32F
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A02606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3F8606A32F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 15:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3F8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSo2hjzF
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a2761c69fbso4473580c88.0
-        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 07:19:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mt0IOnXa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D6UFDrqy
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5D6AJd1524345
+	for <linux-sound@vger.kernel.org>; Sat, 5 Dec 2026 15:59:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Lv/FXK/DPjhHSdbOxkjpLA
+	h0Rj1rHfMq+JJkYagL/GI=; b=mt0IOnXasyOBNApUNJLPvR2kD8DQda+FLbb20j
+	KUOrPWFEPMyLBTExdS4K5cHoPn4UZIwqTYilWb3hPVeN12StT98aXNQcbVxLvEJq
+	qKvLDe6ebq/+7BHwvbolrSJ3zC16Xn6Gv8qx+K4ViR2C83TjpciziOSP5UWpWaSi
+	1DiLcMEP1OzRGgUiMbZbwXtxxHMER+7Uw0R2HQD/I/04UDmdiTjZTSW78nWfa8tz
+	sFnVJf97AOE+C4SmkmIQQ3/j6sxosINeUN6WE7ftKk5R9YmaIgANSkBn+EYR3SuJ
+	XgYWfCH/+rMziyzXsqA5AYLcXHIPLCw6h3f1xavxePVlw22g==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjthb1u-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 15:59:31 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so4363991eec.1
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 07:59:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796483961; x=1797088761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-        b=VSo2hjzFnx0yi9eZcPwBQu8Mc8h1OBjaXNrx0MMndTnrb+S5qZPoa/YXFX596tdpj3
-         MBEAeWbbcwn29rEe3M0NV2sVwWH3pFWEji3vmZ1Enl1YYgP1U0oiFdYv3Ks93kcZt1gZ
-         ux8wG04W0z8zvO5gGOWMZhKScCAfGDHW8dYB86+DUHj0CyUjLEIH44I+MDYGC4oZ+AS4
-         iFw/fa9bMvAAICaH2cOw7vJ3S19/45cFKzxyc0q4LBu3/xHsVXibm3mxqV23QCs9k7m1
-         X7ywqT9qQb53rXhzHDBc1qGytWXVO3mDWVWgYiVLLqd+2jyQdIqADNJLlVBanqNKgSVl
-         5GBw==
+        d=oss.qualcomm.com; s=google; t=1796486371; x=1797091171; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
+        b=D6UFDrqybWEd/Gv3txnQPESjwufhKbPsbLf3b7DT+q64eAa49moEoYdxHQSq0YfhIl
+         qCWc4Mgd6IMejNq87uyyZK/Q4SFc8DF6x96BeIBVSugY5TWwj7MqjK01Inv2nTU3S3rN
+         2JLJYa4MSdFLnJ79z/R6ujp0NTOsWGuYaWGAU2w3dCX9e2/DY67C4Lj7ZyeTIw8hp2Uo
+         72R6c+Wn9WM3RqD7Uoz6jlAjqH+bPJ/niJks7zRneIMqpuyFbbT/wUp+F4tYOWeTm4jp
+         3bVzMuhel7BbXSXiIhUrz4aGgY86PFRJk/X3bCw8Lwc4MacVKw/ZZz8g9LKC6xzM8kwf
+         8fgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483961; x=1797088761;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3dgbfZ1kKoR3vSYm8uxIzFMd99ZD8GYgMESz47R4moI=;
-        b=AwDdIfPpA9Jng6Tu7ljov326gRXU8k07P1uEJYhPNP2Y2aT2sQuskjWrCZ5khUbB0n
-         Kxxhu/ATXJttfl2Wb1iJJua4C6vSOLIABfHgWdkxw2jVS8geou4WLqpYxxdT/WXplI+/
-         9ME4uMjn4Ci5JUaMXc0hhmAuCk1mN12M4+UAk/eR1pqdFv1ylh0OmqQBMo7rQjeqvX1p
-         1RbnFgjkpfnPyPRdy4VIMdxlMT6C0ldBziS04k7D4ytgdDg69pLy0VTqP+JLCa+YqNFu
-         PV+sr9fVHg959BjxBY0z56F6u8pxAssX9qjsC3shuhvgf8q3MlAcZ5xIJ6tJIGjrCGql
-         qd8Q==
-X-Forwarded-Encrypted: i=1; AL+hErETRBfU+3t29vKuAQHzPCKkrQ+F7uF8z+i1j1QIR3bXCL/N1NM2NjVXZIISAmgYAsBRNKZtjBCziKlxzw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+z2amtbXIpRVL8x4jwOuefRk2K+8a23k20wYs6q3qH4oF3jbmr
-	YIm+C4VoB3xBuvCP2l2noGSqNieX8uQtpI8Q/iWEDumPGZz1ZPRTndrS
-X-Gm-Gg: AZFdTZcP2P7xmu2Z1GdR9eWHJXZGBfTvkczkzm1AswpvxSDXd3KPCcKbTOw6Pyi+M0R
-	TQGNBBMu1PYfFAv99QMYv3MzT4RRyBko6uDGhsrPrzLtGC2sZu7HwAKb+vKMEqmZbciHHr0wfoW
-	o4uRu/whSjl7Ht4nUeDeOZRAWLfSNClwg6ZdzrIENPLnGKGTWk5r3Z1+oZldlan2WWE9egUSwYR
-	7bahuGfZYy1gvpfBORIPDktnjKCggSR+X3r2dlBsHQrJKRVwBkFUrROYGiI00OTJdIJWYWPM880
-	sjcORADJw7B0Zz7Dan+TboWGSf4maNepWr5Ipr7qPnvHGMvLw9tOzzbnL8qKbO5inoQWecLekQS
-	723jlvJZ7hswKF4fs0VESssnjLAzjTQE594JcLJDnGn/VR5g1YMSw6GXg4Rlax5auRWwkNIIMWG
-	vfOvyuIMfok4M/tijJmEZeDF2uKKewSRjYOyUPyXeVyxitWcN0UER/i5btDn1Jo6ZIuvtmdblBd
-	BkIIuLegniZHc2/fzJHzSw6PRb7euXhYrAmd0hW1fWuz/n4YNygEYyfeHZuRAZM4mRgvsYGtaYl
-	NXsLwl2Pj2iOyXPF1DVZeNW1jmRFjZcVtw1Fi3c63iJY/Ea+ikHq1rj9/QwWhGdUcXhs2aDU
-X-Received: by 2002:a05:701b:2704:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5d70e916fmr5321680c88.24.1796483961067;
-        Sat, 05 Dec 2026 07:19:21 -0800 (PST)
-Received: from localhost.localdomain ([103.178.204.68])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm16292461c88.12.2026.12.05.07.19.18
+        d=1e100.net; s=20260707; t=1796486371; x=1797091171;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Lv/FXK/DPjhHSdbOxkjpLAh0Rj1rHfMq+JJkYagL/GI=;
+        b=dMLfKTIDFi6KbrQlw4WdERK8DXSBvlub6wNa/xtsjBZhvtWbsSPAOmmZqYNkhpwQfO
+         sd6s3tLqmy+ChpikxX2DZyPuiTEHX3B5ejjfnQOcVoOc40RKNmiSzx3RHFckj/Hx5dFo
+         DEJDN3PqmRPeO77H0FLvmCzJ6LybX9dhsGuOozpeJ4Y1joSkfA1nPO4eoBX2bWEp6P3X
+         TLaViqXGITeR3RsbfDG6TtMquxb+BOQ4k4hErcp/SJNR/pcj1gn41wGIVyi19nRTGHmt
+         NIg9WMgAQ7ujoohtCg++MY+b8xTlR72Ch5aMCk9EoK0MkmgaKW+gIa3ZyX3EprXLvhKN
+         wgaw==
+X-Gm-Message-State: AB4q+uFG4f3UCBa56/2X7T6LytIRibep78y3kET9ZU2817sZ9tpOujsK
+	TpPEbeGb63DVKTdDUJZhxZzg3AjDuuL0nKLiDXh/jkpNveoJ3FarSUaEIMnJkI54r+nxDXIxU0q
+	F0d8977Wq/7a1naQ7VRkvWg6nzpSC9bdh5PRYPNl06bVG3rD/kssxWlrE9jWYutPk+g==
+X-Gm-Gg: AZFdTZeK8IcgMz6qngFiw8tSkzSZFyE64G4nAOiT6DkhkKV0kxHiOPPTtMFZns6qIJq
+	p7RQiqi6NvcTwBMp2RDycJ/SUV5z6HoMuj642NueFqFPRlu8Mv8RFFApMkwkNddT9MlWRJQRp8o
+	KeRhClb01F+oSEJKO3o01VoMG1JbalNum4XUfJXQlKtIvU5smiUWXXV4z0tgmeTzmJZkRMjxiAz
+	6f2l7llc4e91hTBL0y/saGGGlhd9KkCZD4nGC4PXb5IvW3ORYjcaeVgNTcuHH8cbYsnahkUg015
+	JH51j8CYn4qhIgBv0ASG69v6Ot255SYuLmRsa4WpfJhKyanhUFxEl74MXopYLVwILkfqFNbQFR3
+	MAK5J0rxH8eX2/U8q/imbpn3X0EIJSJUTgVabMRzVhb41uDpM77JUC8q58UX/jZ86ewN8WaQWV8
+	xGSbY=
+X-Received: by 2002:a05:7300:cd9a:b0:386:b526:24d1 with SMTP id 5a478bee46e88-38752139bf8mr6711614eec.9.1796486370432;
+        Sat, 05 Dec 2026 07:59:30 -0800 (PST)
+X-Received: by 2002:a05:7300:cd9a:b0:386:b526:24d1 with SMTP id 5a478bee46e88-38752139bf8mr6711575eec.9.1796486369875;
+        Sat, 05 Dec 2026 07:59:29 -0800 (PST)
+Received: from hu-gkanala-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm22107520eec.25.2026.12.05.07.59.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:19:20 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: sreekuttan2156239@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda: intel: Validate master count before creating link mask
-Date: Sat,  5 Dec 2026 15:18:40 +0000
-Message-ID: <20261205151840.2821-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
-References: <20261205143113.2888-1-sreekuttan2156239@gmail.com>
+        Sat, 05 Dec 2026 07:59:29 -0800 (PST)
+From: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+Subject: [PATCH 0/2] ASoC: SDCA: support hardware jack detection on WCD9378
+Date: Sat, 05 Dec 2026 21:29:06 +0530
+Message-Id: <20261205-b4-sdca-wcd9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,76 +113,103 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMo0FGsC/yXMQQ6CQAxA0auQrm1CRxDxKsTFTKdAMUEzBTUh3
+ N1Rl2/x/wYmScXgUmyQ5Kmm9zmDDgXw6OdBUGM2uNKdyJU1hgotsscXx/bYnHHyfEPXSqgbTxV
+ RDzl9JOn1/dt2179tDZPw8n3Bvn8AqxPRpngAAAA=
+X-Change-ID: 20261205-b4-sdca-wcd9378-jack-29eb57a1411f
+To: Charles Keepax <ckeepax@opensource.cirrus.com>,
+        Maciej Strozek <mstrozek@opensource.cirrus.com>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
+        linux-arm-msm@vger.kernel.org,
+        Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX4yqoLorpRtZx
+ 7tbxInn07WGv6xlaw9qkk28d+BXOT4fCHiFxGvMkC3pc0H4dCD/RFOdtuQoC7srGrl5YQyCI5Jr
+ bBPU9+T3DO5ebVL1udqqWBkyji18HdHPw2viNR2gb228fuvSsCTUdMUviOxMSdhqjeCFjo86P6E
+ Le0npMMXRhinbAdHfaqxHxgHqbJokP7q92Se6/xABZhq/eUtQsEhbKS60gMgMLcUfa1ntiRdS7C
+ q+9vjzPo9pj/m6NoqBRFOn9uLJd9HKV+6G6NKqaQoZwV4uuwASuthRKvEQmidf0pilgbBcaEIfM
+ RWiLINvSoIVHg0gN3nC/slNsoKgKq3eyb9/DbRsfv64RnYkgw6fBEOJ5z/VLgPDkJkiH9PTTHxS
+ nu2LdLimyWizVDsjK5csORJX9imgmN9iiZBICkRuo0wqffw3+l/qxf69evcJW0SB6PIRa+eEuOf
+ iWPr2uvHFDhMZPJqXxw==
+X-Proofpoint-GUID: Q34J7nsuhKgCvqlTsjj9ebmzj-OfLPVT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA2MyBTYWx0ZWRfX6V/YosXB/XBc
+ 6DLgd4ERLTq8MREhbVHahgbK7rgKXmcCuPU15XOnUCMNQ584BLbImBdnFcBGK0wM83eCzMqtGX+
+ nTqvyjNovPNBIRplkT/V5WH2IUAEQVY=
+X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b1434e3 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=nC9mk57h02qFJVQS--oA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: Q34J7nsuhKgCvqlTsjj9ebmzj-OfLPVT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050063
 
-The driver uses GENMASK(count - 1, 0) to create the link
-mask from the mipi-sdw-master-count ACPI property.
+The SDCA class driver arms a Function's jack detection from its static
+init_table, which suits parts whose detection hardware is safe to leave
+enabled as soon as the device is configured. The WCD9378 is not one of
+them: enabling its mechanical detector before the machine driver has
+registered the jack raises a detection interrupt that cannot be
+reported while the sound card probe is still deferred, and the detector
+must be re-armed for the opposite transition direction after every
+event.
 
-However, the link mask is created before validating the
-master count. If firmware reports a count of zero, the
-unsigned subtraction count - 1 underflows. If the count
-exceeds SDW_INTEL_MAX_LINKS, an invalid link mask may
-be generated.
+Patch 1 adds two optional sdca_class_ops hooks for this. set_jack runs
+from the class function driver's .set_jack just before the jack is
+registered; post_jack_irq_process runs on every jack interrupt, after
+the status has been read and before it is applied. Both default to
+NULL, so nothing changes for parts that do not need them. The patch
+also adds a back-pointer from sdca_interrupt_info to the device-level
+sdca_class_drv: sdca_jack_process() runs at Function level and had no
+typed route to the device's ops, and reading drvdata back as an
+sdca_class_drv only works while that member happens to sit first in the
+codec's private struct.
 
-Move link mask creation after the existing count checks
-to ensure the count is valid before calling GENMASK().
+Patch 2 implements both hooks in the WCD9378 driver to enable GE 35
+DETECTED_MODE detection, and clears the part's SDCA_CASCADE bit from
+its SoundWire interrupt callback. That bit is specified as the
+read-only OR of the SDCA interrupt status bits, so the bus driver never
+writes it, but on this part it latches: left asserted it holds
+SCP_INT1.PORT_0 set and the peripheral never leaves ALERT.
 
-Fixes: 71dce222d586 ("ALSA/hda: intel-sdw-acpi: add support for sdw-manager-list property read")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Tested on a Glymur CRD: headset insert and removal are reported during
+playback, and an accessory present at boot is reported without waiting
+for a transition.
+
+Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 ---
-v2:
- - Move GENMASK() after the existing master count validation.
- - Avoid duplicate count checks and preserve existing error
-   handling.
- - Add Fixes trailer.
+Gopi Chandra Sekhar Reddy Kanala (2):
+      ASoC: SDCA: add jack ops hooks
+      ASoC: codecs: wcd9378-sdca: enable MBHC jack-detect (GE 35) interrupt
 
- sound/hda/core/intel-sdw-acpi.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ include/sound/sdca_class.h           |  13 +++
+ include/sound/sdca_interrupts.h      |   8 ++
+ sound/soc/codecs/wcd9378-sdca.c      | 155 ++++++++++++++++++++++++++++++-----
+ sound/soc/codecs/wcd9378-sdca.h      |   2 +
+ sound/soc/codecs/wcd9378-sdw.c       |   3 +-
+ sound/soc/sdca/sdca_class.c          |   2 +
+ sound/soc/sdca/sdca_class_function.c |   8 ++
+ sound/soc/sdca/sdca_interrupts.c     |   4 +-
+ sound/soc/sdca/sdca_jack.c           |  10 +++
+ 9 files changed, 181 insertions(+), 24 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261205-b4-sdca-wcd9378-jack-29eb57a1411f
 
-diff --git a/sound/hda/core/intel-sdw-acpi.c b/sound/hda/core/intel-sdw-acpi.c
-index d3511135f7d3..c38e956d4643 100644
---- a/sound/hda/core/intel-sdw-acpi.c
-+++ b/sound/hda/core/intel-sdw-acpi.c
-@@ -62,6 +62,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 	u32 count;
- 	u32 tmp;
- 	int ret;
-+	bool use_master_count = false;
- 
- 	if (!adev)
- 		return -EINVAL;
-@@ -90,7 +91,8 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 				ret);
- 			return ret;
- 		}
--		list = GENMASK(count - 1, 0);
-+		use_master_count = true;
-+
- 	} else {
- 		list = tmp;
- 		count = hweight32(list);
-@@ -98,7 +100,7 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 
- 	/* Check count is within bounds */
- 	if (count > SDW_INTEL_MAX_LINKS) {
--		dev_err(&adev->dev, "Link count %d exceeds max %d\n",
-+		dev_err(&adev->dev, "Link count %u exceeds max %d\n",
- 			count, SDW_INTEL_MAX_LINKS);
- 		return -EINVAL;
- 	}
-@@ -107,7 +109,11 @@ sdw_intel_scan_controller(struct sdw_intel_acpi_info *info)
- 		dev_warn(&adev->dev, "No SoundWire links detected\n");
- 		return -EINVAL;
- 	}
--	dev_dbg(&adev->dev, "ACPI reports %d SDW Link devices\n", count);
-+
-+	if (use_master_count)
-+		list = GENMASK(count - 1, 0);
-+
-+	dev_dbg(&adev->dev, "ACPI reports %u SDW Link devices\n", count);
- 
- 	info->count = count;
- 	info->link_mask = 0;
--- 
-2.55.0
+Best regards,
+--  
+Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 
