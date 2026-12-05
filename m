@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.86.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487015;
-	b=mj4Qpc+qCu9007AegGojqU4KbONNiaeDaBNp3V6dK7TQiIDvSR1XjXuMHHMelLBtamsa
-	 fxz+lLhhFGJbCDXpgaH7BWtYPxJrluf5AvhnxIl7F0+I/IgYd4yFkN82/5WFumkYOGwjS
-	 xAcRYTDNKDqpo+cC1AStbVN0RSKFPG55x9nd+CAdJQg7O0gfdFMR+P8iciFTSy/nIvTZL
-	 g6wpbWZfpBbvvPZFzsLimsXmF92GW+r219954TXd6yk2/u3W4gy5oywt9/qRokV1xBYvi
-	 K626bslsgm7QvwzzkP9O3cHPcFByq3pxZ3FzaIY1hmG0NWqVnSALFPEKdV3cI9iXjEw==
+	t=1796487516;
+	b=EhvHBfS9OvXZY06DZdA4IV5r1BiTIqpDe1SBg0mhq61Qeg8rAx9IeMgKiScPKkuOJ5fk
+	 qpscBrD6hIzBXriV1owL3GieGJzF/c27jEK9YtPja9TJdAQRB+E8MmIab3dVi4UJLOdCT
+	 srPje+n3nUF+/nCqYohFeJuyBgagpthrYC5vHwrVE6Jl0ISLJ1J/XH6BJ34wWb0r1Y0Q1
+	 czVatNl3ItnQbEzSu54scSW5PmbCPrVVb+JjlwZJjprYmYhAmuhb4J3eBj9v3qBw1HQb2
+	 3XvK1MWxUbaPUVgQKSXKMwP3/1JT08rUaJF3aGNh4wwTnSZiqngMANpTXPcEuKu9iTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487015;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Mailer:X-Last-TLS-Session-Version:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NXD8Zs40dI4ZS6z9ETtvoZmawYSYrROnAuRgXsnh7ms=;
-	b=EIA3FgATgrqBw50D5M4m+CceUtm2DkNvHOH2/7B8FPA6aVkvWpRtS5w5gJTnD6Lklm+b
-	 IkF67kni5ZEnk+NKTRIo0Tj5OopDcKnD6DBCFnvjwlxFsvpl3aKBBTXGKLUQjvLaTBirm
-	 gdlUm6eAO3W54nmcR4U5PgkGIzSYWvTS330LLumCPEe49eGCg9Xb+VYNN6RUYq014z2Pg
-	 Nc3NuowcoZPCNbLiskGzmCmOWf4qNcDX+v6pBvmLAeU9w6cph69R91dgSLMWDQpqmLxsx
-	 C/sR2lzdJTXodtbReafi66CrU9dcIU31xJjDEzqD/DzLsi+tTZHU41yCudyoNRMdixw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796487516;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=io9xnzHyfnP1igFe5wqgihpEtdle6v2e3Sprg/ldoVw=;
+	b=uTZ9TKwXKQyeP0jRfWM3bZxk1tox9uLUJR6QI7ouehqGpmVv4+8D4KFTK4WtafEpkcYV
+	 kc/KD0VyDpIHho5Y43Yx640JgmhkDFo+hR8zkdAvZrIwNiE/OiPijdyUsih3YDNIwfhBd
+	 rR9eibwiqMR9YYNNfxon99HjhXwDRkRx9GXj5sN7I7J6jLmhyHlYpGDZCWfWqjQOeuf3s
+	 f3iZPMli/yzTa1g3Xge/9wOQiwGVFjR31HnjNA6vGHPX8aht3BpnYaOjR/d1H0ylUsx8D
+	 mPqVhDBDLnZyROgN8HpbBoUysnqmoGzk1pJsCWOKmPvh9w/VJ72IzNV//KvHgjmQmrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=salihefee.com.tr;
-	spf=pass smtp.mailfrom=em1089209.salihefee.com.tr;
-	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=K8q2cQuP;
-	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=PYF2dPhf;
-	arc=none smtp.remote-ip=158.120.86.15
-Received: from e3i527.smtp2go.com (e3i527.smtp2go.com [158.120.86.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0s1WJMx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90CB606A686
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 16:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90CB606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=salihefee.com.tr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1089209.salihefee.com.tr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB26606A31F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 16:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=K8q2cQuP;
-	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=PYF2dPhf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
- i=@salihefee.com.tr; q=dns/txt; s=s1089209; t=1796487007; h=from :
- subject : to : message-id : date : list-unsubscribe :
- list-unsubscribe-post;
- bh=NXD8Zs40dI4ZS6z9ETtvoZmawYSYrROnAuRgXsnh7ms=;
- b=K8q2cQuPgECUNvHM6QxvPM/RSKQEB5wGEzIPmdg1H9GQj9dQNJt0+yq0+ojPRhHDNMrKW
- pRxFVjN6NTxbLZFNNDe+3X7jPq0RiVwQfEdsaagnlhfN8KBKy4E5+VmXMm0tSCwImXkOaHn
- wpkUFF9hDr3zy1FOh1F5j6DBLokkk9LF9F19ucefH8jfvQj84WY3uOGXq3GPvjynKh0GpCE
- qphA6h3bbQ46GD3vm9EM84nKlkZMxxEAhMwTidVGQwkXL4AzJKVfUEVOdVXCRnqhrQlukb9
- rjaiB67xnjGElw6qt1I5tSydDM8JqLcXqmiVLvX5sK3iinpFlcYd3Ha92v/Q==
-Received: from [10.4.248.177] (helo=mail.salihefee.com.tr)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <mail@salihefee.com.tr>)
-	id 1xZsKp-AIkwcC8nmcT-bXYe;
-	Sat, 05 Dec 2026 16:10:04 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07D3711E8E2;
-	Sat, 05 Dec 2026 17:10:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
-	s=dkim; t=1796487002;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=NXD8Zs40dI4ZS6z9ETtvoZmawYSYrROnAuRgXsnh7ms=;
-	b=PYF2dPhfOFPMDdqH6qiLLMNSeeGVGl6FIcfXKhks65IEwQCWZoGftMXFmB+IKcCJ1hZrrq
-	5LijuYpcDtzzIBodgX3tjkDntMDpyiTG1SSg1OWnp4Rkt8eHAZVUyYvTe5+fE8jCm+pWIf
-	93V+Fw/ywEQegywHrFWISqPBdd2Md7Cf404zhP+A0+zzoQhD54bfbwi3b4mOsg7ZLmoSud
-	wAIdc+D5dwh3UAeIGlQkYJbwZhIUIFcMxeTr3ASPrMbeiSr/u8Xp4KaAOU7mWsFhRC//Hp
-	mU5Oo2i75y1YueIYOHu9y8Y84LbJXPJeeXAQ4nkhE3Ko45WSZ6gTYOyK3HQVgw==
-X-Mailer: git-send-email 2.56.1
-X-Last-TLS-Session-Version: TLSv1.3
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1089209m:1089209aGlEsXh:1089209sLIEKLrKAU
-X-smtpcorp-track: w-d-b0QAIhs1.LQ5UkOe123KU.Jf1s_gW6F5W
-From: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>
-To: tiwai@suse.com
-Cc: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: Fix headset microphone on ASUS UM5606WA
-Date: Sat,  5 Dec 2026 19:09:34 +0300
-Message-ID: <20261205160945.89431-1-mail@salihefee.com.tr>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0s1WJMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB2F1F00936;
+	Sat,  5 Dec 2026 16:18:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796487516;
+	bh=io9xnzHyfnP1igFe5wqgihpEtdle6v2e3Sprg/ldoVw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c0s1WJMxE0qPjpeNBPYBISOW1JfV5VKqg6G6Q5BvYO2XD4bWFbyfnLeIYh58lgtuz
+	 fv7KdiWIW+Jf+9BsqWjn9RnmqiYXlui1Ktcb2M86ojUQi8VcTQrG77cMwawSyw3n2M
+	 KR4aHRoM9l05Xl4XeBhBUULkbb4hsERNxhtQJg78u1xi8RAFmROeg9b21bVZQNcM0k
+	 HElLNn3kYwXdkX4P4AQjcu907FdVo6U5S4QeSywHj6oayjRJl5DeL1//J6lOynBOHj
+	 RK57nFdZXbuTa2XJpt7pYdnVgjCo0kbPYCLh5SQM4WjQKqA6CYxv3dRMAuBGYA4D+R
+	 GOQcoEyLpxu6g==
+Message-ID: <sashiko-outbox-251740@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ASoC: SDCA: add jack ops hooks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gopi Chandra Sekhar Reddy Kanala" <gopi.kanala@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261205-b4-sdca-wcd9378-jack-v1-1-60ec9bff39ea@oss.qualcomm.com>
+References: <20261205-b4-sdca-wcd9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com>
+ <20261205-b4-sdca-wcd9378-jack-v1-1-60ec9bff39ea@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 16:18:35 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,101 +59,199 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-The ASUS Zenbook S 16 UM5606WA (1043:1df3) uses an ALC294 codec, but
-its existing fixup only handles speaker routing. The headset microphone
-does not work with the default configuration. Retasking the microphone
-pin alone exposes an input but produces only static.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] ASoC: SDCA: set_jack() hardware enable is not restored after
+  system resume
+- [Medium] ASoC: SDCA: class_function_set_jack() enables jack HW even
+  when jack is NULL
+- [Medium] ASoC: SDCA: race between set_jack() and
+  post_jack_irq_process() hooks
+- [Low] ASoC: SDCA: core jack layer couples to sdca_class_drv and omits
+  lock docs
+- [Low] ASoC: SDCA: inaccurate set_jack() doc claim on initial hardware
+  state read
+--
 
-Add a board-specific fixup that combines the existing headset microphone
-initialization with full headset-mode handling. Chain the existing bass
-speaker fixup to preserve speaker routing, and restrict the new fixup to
-the UM5606WA subsystem ID.
+commit 44baabaeaf479d2ea44b8b468dfe123bdbd091ca
+Author: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 
-Tested on an ASUS UM5606WA with Linux 7.4-rc5: headset recording and
-automatic switching between headset and internal microphones work.
+ASoC: SDCA: add jack ops hooks
 
-Fixes: a7df7f909cec ("ALSA: hda: improve bass speaker support for ASUS Zenbook UM5606WA")
-Signed-off-by: Salih Efe Ergür <mail@salihefee.com.tr>
----
-Built and boot-tested against Takashi Iwai's sound tree at
-f5417a46bc07f961e5cf4be6d10c464ef4282b1f (Linux 7.4-rc5).
-Headset microphone recording and automatic internal/headset microphone
-switching were tested using KDE. All four CS35L56 amplifiers report
-successful calibration, with no calibration-write errors found.
+This commit adds optional set_jack and post_jack_irq_process callbacks to
+struct sdca_class_ops and wires a back-pointer from sdca_interrupt_info to
+sdca_class_drv so sdca_jack_process() can invoke the post-IRQ hook.
 
-Headphone playback was also verified on this upstream build.
-Suspend/resume (s2idle) checks passed with the headset left connected,
-left disconnected, unplugged during sleep and plugged in during sleep.
-Microphone capture, playback and automatic input/output switching worked
-after waking without restarting audio services. Kernel logs confirm
-three completed suspend/resume cycles, with no matching HDA codec or
-CS35L56 amplifier errors found.
+> diff --git a/include/sound/sdca_class.h b/include/sound/sdca_class.h
+> index 794a756472cd6..073f122633e24 100644
+> --- a/include/sound/sdca_class.h
+> +++ b/include/sound/sdca_class.h
+> @@ -26,10 +26,23 @@ struct sdca_function_data;
+>   *           DT/non-DisCo platforms.  Called once per SDCA function with
+>   *           @dev pointing at that function's device.  Pure data source;
+>   *           performs no bus I/O.  Return 0 on success or a negative err=
+no.
+> + * @set_jack: called from the class function driver's ASoC .set_jack, ju=
+st
+> + *           before the jack is registered with sdca_jack_set_jack().  U=
+se
+> + *           to enable detection hardware that must not be active any
+> + *           earlier.  Enabling here means the initial state reported by
+> + *           sdca_jack_set_jack() already reflects the hardware.  May be
+> + *           NULL.
 
-AI assistance: OpenAI Codex assisted with source review, the fixup
-wrapper, rebasing, build/test tooling and preparation of this message.
-The work was guided by the headset failure observed on this UM5606WA
-and comparison with existing Realtek fixups. Hardware tests were
-performed by the submitter.
+[Severity: Low]
+Is this comment (and the commit message) accurate about the initial state
+reported by sdca_jack_set_jack()?
 
- sound/hda/codecs/realtek/alc269.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+sdca_jack_set_jack() calls sdca_jack_report(), which reads the cached
+SDCA_CTL_GE_SELECTED_MODE register rather than volatile
+SDCA_CTL_GE_DETECTED_MODE.  During snd_soc_card_bind(), machine drivers call
+snd_soc_component_set_jack() from dai_link->init or card->late_probe before
+snd_soc_component_fixup_controls() invokes sdca_irq_populate() to request
+detected_mode_handler().  Because sdca_jack_process() has not run yet,
+sdca_jack_set_jack() only reports the cached default value rather than live
+hardware state.
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index f874eb782295..d40578053070 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -3987,6 +3987,15 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 	}
- }
- 
-+/* Enable headset mode while preserving UM5606WA speaker routing. */
-+static void alc294_fixup_um5606wa_headset_mode(struct hda_codec *codec,
-+					       const struct hda_fixup *fix,
-+					       int action)
-+{
-+	alc2xx_fixup_headset_mic(codec, fix, action);
-+	alc_fixup_headset_mode_no_hp_mic(codec, fix, action);
-+}
-+
- static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
- 					  const struct hda_fixup *fix, int action)
- {
-@@ -4622,6 +4631,7 @@ enum {
- 	ALC233_FIXUP_MEDION_MTL_SPK,
- 	ALC233_FIXUP_STARLABS_STARFIGHTER,
- 	ALC294_FIXUP_BASS_SPEAKER_15,
-+	ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC,
- 	ALC283_FIXUP_DELL_HP_RESUME,
- 	ALC294_FIXUP_ASUS_CS35L41_SPI_2,
- 	ALC274_FIXUP_HP_AIO_BIND_DACS,
-@@ -7393,6 +7403,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC269_FIXUP_LIMIT_INT_MIC_BOOST,
- 	},
-+	[ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc294_fixup_um5606wa_headset_mode,
-+		.chained = true,
-+		.chain_id = ALC294_FIXUP_BASS_SPEAKER_15,
-+	},
- 	[ALC294_FIXUP_BASS_SPEAKER_15] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc294_fixup_bass_speaker_15,
-@@ -8369,7 +8385,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1d42, "ASUS Zephyrus G14 2022", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1d4e, "ASUS TM420", ALC256_FIXUP_ASUS_HPE),
- 	SND_PCI_QUIRK(0x1043, 0x1da2, "ASUS UP6502ZA/ZD", ALC245_FIXUP_CS35L41_SPI_2),
--	SND_PCI_QUIRK(0x1043, 0x1df3, "ASUS UM5606WA", ALC294_FIXUP_BASS_SPEAKER_15),
-+	SND_PCI_QUIRK(0x1043, 0x1df3, "ASUS UM5606WA", ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1264, "ASUS UM5606KA", ALC294_FIXUP_BASS_SPEAKER_15),
- 	SND_PCI_QUIRK(0x1043, 0x1e02, "ASUS UX3402ZA", ALC245_FIXUP_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x1e03, "ASUS ExpertBook B3402FVA", ALC256_FIXUP_ASUS_HPE),
+[ ... ]
 
-base-commit: f5417a46bc07f961e5cf4be6d10c464ef4282b1f
--- 
-2.56.1
+> diff --git a/include/sound/sdca_interrupts.h b/include/sound/sdca_interru=
+pts.h
+> index 3b30146e21db5..fa53ccf27b798 100644
+> --- a/include/sound/sdca_interrupts.h
+> +++ b/include/sound/sdca_interrupts.h
+> @@ -60,6 +63,9 @@ struct sdca_interrupt {
+>   * struct sdca_interrupt_info - contains top-level SDCA interrupt inform=
+ation
+>   * @irq_chip: regmap irq chip structure.
+>   * @irq_data: regmap irq chip data structure.
+> + * @core: Optional pointer to the device-level SDCA class driver owning
+> + * this interrupt information, letting Function-level handlers reach the
+> + * device's ops.  Left NULL by drivers that do not use sdca_class_drv.
+>   * @irqs: Array of data for each individual IRQ.
+>   * @irq_lock: Protects access to the list of sdca_interrupt structures.
+>   */
+> @@ -67,6 +73,8 @@ struct sdca_interrupt_info {
+>  	struct regmap_irq_chip irq_chip;
+>  	struct regmap_irq_chip_data *irq_data;
+> =20
+> +	struct sdca_class_drv *core;
+> +
+>  	struct sdca_interrupt irqs[SDCA_MAX_INTERRUPTS];
 
+[Severity: Low]
+Should struct sdca_interrupt_info carry a direct pointer to
+struct sdca_class_drv?  This couples the reusable core snd-soc-sdca library
+(sdca_interrupts.h and sdca_jack.c) to the upper-layer class driver instead
+of using a generic jack or interrupt callback or wrapping the IRQ handler
+via sdca_irq_request().
+
+Separately, sdca_jack_process() calls post_jack_irq_process() while holding
+card->snd_card->controls_rwsem for writing, and runs it before updating
+SELECTED_MODE via snd_soc_dapm_put_enum_double() and calling
+sdca_jack_report().  The struct sdca_class_ops kernel-doc does not mention
+the held controls_rwsem lock or the sleepable and runtime PM expectations
+for these callbacks.
+
+[ ... ]
+
+> diff --git a/sound/soc/sdca/sdca_class_function.c b/sound/soc/sdca/sdca_c=
+lass_function.c
+> index 1f0b5954a948c..7f05336712639 100644
+> --- a/sound/soc/sdca/sdca_class_function.c
+> +++ b/sound/soc/sdca/sdca_class_function.c
+> @@ -214,6 +214,14 @@ static int class_function_set_jack(struct snd_soc_co=
+mponent *component,
+>  {
+>  	struct class_function_drv *drv =3D snd_soc_component_get_drvdata(compon=
+ent);
+>  	struct sdca_class_drv *core =3D drv->core;
+> +	int ret;
+> +
+> +	if (core->ops && core->ops->set_jack) {
+> +		ret =3D core->ops->set_jack(core->sdw, core->dev_regmap);
+> +		if (ret)
+> +			dev_warn(component->dev,
+> +				 "failed to enable hardware jack detection: %d\n", ret);
+> +	}
+> =20
+>  	return sdca_jack_set_jack(core->irq_info, jack);
+>  }
+
+[Severity: Medium]
+Should core->ops->set_jack() be called when jack is NULL?
+
+ASoC machine drivers call snd_soc_component_set_jack(component, NULL, NULL)
+to detach the jack on card teardown or probe-deferral rollback, for example
+in qcom_snd_headset_jack_cleanup().  Because set_jack() takes neither jack
+nor an enable flag and is called unconditionally here, teardown re-enables
+hardware jack detection with no attached jack and gives codec drivers no way
+to disable it.  Passing jack (or an enable boolean) to the callback would
+let drivers distinguish attach from detach.
+
+[Severity: High]
+How is hardware jack detection restored after system suspend and resume?
+
+Machine drivers invoke snd_soc_component_set_jack() once during
+dai_link->init, not on system resume.  During system resume,
+class_function_runtime_resume() resets the function and replays init_table
+(which no longer enables jack detection), while class_dev_regmap_volatile()
+marks every register in core->dev_regmap except SDW_SCP_SDCA_INTMASK1..4 as
+volatile so regcache_sync(drv->dev_regmap) does not restore vendor
+jack-detection registers written by core->ops->set_jack().  Without
+tracking whether a jack is attached and re-invoking set_jack() on resume
+after class_function_init_device(), hardware jack detection stays disabled
+after the first system suspend/resume cycle.
+
+[ ... ]
+
+> diff --git a/sound/soc/sdca/sdca_jack.c b/sound/soc/sdca/sdca_jack.c
+> index 73f8067906a90..8c9ca3b51d272 100644
+> --- a/sound/soc/sdca/sdca_jack.c
+> +++ b/sound/soc/sdca/sdca_jack.c
+> @@ -82,6 +84,14 @@ int sdca_jack_process(struct sdca_interrupt *interrupt)
+> =20
+>  	dev_dbg(dev, "%s: %#x\n", interrupt->name, val);
+> =20
+> +	/* core is unset on devices that are not sdca_class_drv users */
+> +	if (core && core->ops && core->ops->post_jack_irq_process) {
+> +		ret =3D core->ops->post_jack_irq_process(core->sdw,
+> +						       core->dev_regmap);
+> +		if (ret)
+> +			dev_warn(dev, "jack post-process failed: %d\n", ret);
+> +	}
+> +
+>  	ucontrol =3D kzalloc_obj(*ucontrol);
+>  	if (!ucontrol)
+>  		return -ENOMEM;
+
+[Severity: Medium]
+Can core->ops->post_jack_irq_process() race with core->ops->set_jack()?
+
+During card teardown, snd_soc_card_cleanup_resources() runs
+snd_soc_link_exit() before snd_soc_card_link_components_remove() frees the
+jack IRQ via sdca_irq_cleanup():
+
+CPU0                                CPU1 (threaded IRQ)
+snd_soc_card_cleanup_resources()
+  snd_soc_link_exit()
+    class_function_set_jack()
+      ops->set_jack(...)
+                                    detected_mode_handler()
+                                      sdca_jack_process()
+                                        guard(rwsem_write)(rwsem)
+                                        ops->post_jack_irq_process(...)
+                                          <-- concurrent regmap writes
+  snd_soc_card_link_components_remove()
+    sdca_irq_cleanup()
+
+class_function_set_jack() holds neither controls_rwsem nor irq_lock, so
+multi-register sequences and read-modify-write updates in set_jack() and
+post_jack_irq_process() can interleave on core->dev_regmap and corrupt the
+hardware jack-detection state.  Serializing both hooks under a common lock
+(or disabling the jack IRQ around set_jack()) would prevent the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-sdca-wc=
+d9378-jack-v1-0-60ec9bff39ea@oss.qualcomm.com?part=3D1
