@@ -1,84 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.86.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496151;
-	b=TDl8MQc0PejN6zewdqMSHJx4Fc5nj2KExK0U/UL5y6dYhyAd5DOGq8NiiFkCSHyEQqYS
-	 z8O/jMugvVEjJZC9DijJxh6JutVCrfQG6OQLubBrVs4DMQMQv9ZGwjnvwZl12gwuXEUUu
-	 LOZ0BEnWRDiT+8ZDty12k4T930sgca8if41pSNDAFHxilCpb0dr87NvwUQrE8XcSFouP8
-	 +FhPJNfP7oSBEO3ZICDxTL+mN3zZdibE2hYPRlVOdeWNTEcUBVGnoLAyBB7v88qOT9/Wv
-	 0Gw0coRklnXmkfG5PMaFFoOAO7j5Wc72gvqMhzHGNwAuZQY2nm0q67uaPGoT7XCeyWQ==
+	t=1796499211;
+	b=lzGfSb0aZ6hazJyK0Rjxnvt0eVomb5o0kJzJp2P6R0XVl4QhRb6VH7Q80bYERtlKxJEh
+	 VUjqAGowymvx4GnQFFgo603B9ZdmNbENkgsWvph4khyhPUHWkpKx7bF+EJiaw8zFMYOWh
+	 WzEaOXj+SpD4Q6AN+ACbUThjWbYUKlJunBN79G2cREW7PVU3mwzS52IXt2GCWKBm3oIfj
+	 PoDX2IE1JrI4qOm2ITtPm/HwT6v4nrhrPT509biO1Tc9o2H2YmVlRtyRGncp8/YoaShJH
+	 uTWPAxN5DkNWnmuTEGKZxkoRlZRFqm369A0cE4AFpzTQVKmUuexst9CjCBZea1XX0aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496151;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Mailer:X-Last-TLS-Session-Version:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Rcq16M/ljHZ56xLk73qpLoWnjNVgYh8Qy247WdCTvxk=;
-	b=J12fKv/yfQb6keG05r4o+8yIxbOFCU0k9So3ku80GKywGXvNZZWE2ybmDB1o6HK00s5P
-	 CO/sMf36N0UfSYf2cfNMfWyK2cjQAvhR//kHDugIfnguCQNUoDo/d9RrKIfphEq/Vh/QJ
-	 4LXu7j6hAutMG8XREb9wm4AZrQKQOxoHop2OJwkKce7wCW/gIYia99ld7zQKmoLA3SmOR
-	 RjI3eeYkO95zZW4BgY/fCf+8l6t/oz6Ey5YbsOOWM5Vct0LPpitCc88S1TkAKMiMhTFuV
-	 sx4ESeTgdDy1Ljx59hEdr559ZYsDxZkGELWUj5zdgZPBxK0kLaCCYQKKwVc/74nVWYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RLjlr2gj8O6O1Gw95uC6I1JKPhXNFql2Z4igcLCQT3A=;
+	b=Q1hfXJ+QZOR6ofIhgcoBPNNd4QoyY+S9jG+HENZXDK0loddSnD113PbRYJku5s1zczdB
+	 TWqe0QsHYA7y0sWrzrG1w52uWOC0MCzszl7J2GqH5X3sOIL1X+gukBw2GizFtbOtR3SbB
+	 qQRhq+HJKCOXLSjljVOVB/QTkGq9J9z5PiFI6OZQqELL8j4d0azVftKGXgRuQyU/Ahom8
+	 Ns14QTRbY9GC6oH9Bu1ZyU3MuKD/uc/9iFHZtBCf4hzaAmvG27UW91vgyT4YGQRrxL0IU
+	 IXD5WrvDN8tZl8/SYmUeXNj6aC/PlPHA3BnQWhMuSZCjS4Fdbwq7B229hU+Hx9LxnRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=salihefee.com.tr;
-	spf=pass smtp.mailfrom=em1089209.salihefee.com.tr;
-	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=G1iYLgyd;
-	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=DqIpaq+c;
-	arc=none smtp.remote-ip=158.120.86.15
-Received: from e3i527.smtp2go.com (e3i527.smtp2go.com [158.120.86.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSeOLr9q;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38915606A335
-	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 18:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38915606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=salihefee.com.tr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1089209.salihefee.com.tr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F63606A31F
+	for <linux-sound@vger.kernel.org>; Sat,  5 Dec 2026 19:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F63606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=G1iYLgyd;
-	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=DqIpaq+c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
- i=@salihefee.com.tr; q=dns/txt; s=s1089209; t=1796496147; h=from :
- subject : to : message-id : date : list-unsubscribe :
- list-unsubscribe-post;
- bh=Rcq16M/ljHZ56xLk73qpLoWnjNVgYh8Qy247WdCTvxk=;
- b=G1iYLgydn/r/Nj+l5Y8c7kVdIoj8Ymv5Kv1dNlB1W0eGaIvw7reBbVzcUvXfbaX1gsPlX
- lKwoKmJ4dVzOeLwbp2ZSS3f5wgdljKKkCIIqsuPGN2wTNCnztAnTgLqaSfBSLL40ymi8KN8
- 325nnMba65xM9ae5v5HuWWCzf4Itj2VMJsIA2hIpah9gv4zmmb5txsyYAsuzS3tZwCctJfR
- 0aQ4dOmeZcDl1WCQafPL3YGlLCLM6C2pyVcgv/WtiXK6eIOR2U8G7Rqd04HQ1761Np3OKYp
- k9BvBeb4ByAeLaosdX1heNb5/U2euwteVGMCbBWTiD6tmxjuM6HNGukv1vag==
-Received: from [10.4.248.177] (helo=mail.salihefee.com.tr)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <mail@salihefee.com.tr>)
-	id 1xZuiH-FnQW0hPltqO-ngDA;
-	Sat, 05 Dec 2026 18:42:26 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8B0EC11E8E2;
-	Sat, 05 Dec 2026 19:42:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
-	s=dkim; t=1796496144;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Rcq16M/ljHZ56xLk73qpLoWnjNVgYh8Qy247WdCTvxk=;
-	b=DqIpaq+ccSNsY1GVnMKria1kr/zzzQEsHl3FlAbNnGX+G6F1IJ5bh4Ni4WrL9Gt17LPMzF
-	wcujw7UzttfuPVo1z4tccU958zuerG0udhxyCC7e4tMlvQZvyKZAu6BOucE7fsu7uVS3vL
-	uEYkYpwOYCz7oK6IZ4ZFAfN84gv33MEZFnqOWycOCJAEmSP265L2vcV1/7Y7tiCxLmgSxi
-	loItlrZpn9u9oei/qtapZOxHKm4Ob1BszosYRZVFnHCcStEb7Zj9OY4dx4RaUKB0NL7V51
-	v7Rxf+fG5B0DAFi1uPdXY3s0h3MdFo6XIBE4BDPN/MSmof40McxdAFS/wZRU+Q==
-X-Mailer: git-send-email 2.56.1
-X-Last-TLS-Session-Version: TLSv1.3
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1089209m:1089209aGlEsXh:1089209sVKfkmlxZs
-X-smtpcorp-track: z7sJ5w9I7Sew.GCz50JMVsu85.rI9yjgVKCAe
-From: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>
-To: tiwai@suse.com
-Cc: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: hda/realtek: Fix headset microphone on ASUS UM5606WA
-Date: Sat,  5 Dec 2026 21:41:02 +0300
-Message-ID: <20261205184201.7530-1-mail@salihefee.com.tr>
-In-Reply-To: <20261205160945.89431-1-mail@salihefee.com.tr>
-References: <20261205160945.89431-1-mail@salihefee.com.tr>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSeOLr9q
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso17797911fa.1
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 11:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796499209; x=1797104009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RLjlr2gj8O6O1Gw95uC6I1JKPhXNFql2Z4igcLCQT3A=;
+        b=DSeOLr9qzdXKnGSOrBRGRArpHXtSdK1tt+CJKfMV2paDm6QGfknX0v95ynY8m4duYG
+         GeKv8xyYMjOshaqrhgaX5kkIg96dmov225kHqCIrVV88S01o57ZK8qeSgwMn+2Zj5aL3
+         HQiRXpE4fZ8KhABoCRDXtros88Y4/biqbKxKGIS0BVWU6vGSAt47oRnLf0uf8dd/OxjG
+         TealKwOJBGuDAr+PQLX03/ZaMk3GbCnwpmMTM+p77/Kcgu5Vhw3iHT9Vf1xaEiiK1zuz
+         ufbV5e7i9rQVxUNGDx56cfOXyoN9xiWnr1kTx0qUvESrnuj9QrTd+aarg9NZXXVVg7Yg
+         utIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796499209; x=1797104009;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RLjlr2gj8O6O1Gw95uC6I1JKPhXNFql2Z4igcLCQT3A=;
+        b=ghoQXIArgLYCF2zuPFpHYER2hkINoENaCQhC04RNGtGVakUHBI8jegVjsU00HeNuYr
+         ouKS3JatjYQQWaAbHBjmfHco5b06O8lr6Qy/RadK6Ig/jq16OqLESKQi7FFaLZXRNrUY
+         xPixuY8P0+Ixxv9eGaQfS3TE36AnA/h5nAMpO+x4op6eYyS3wbUFQNHt1Ujwl2qf6lWZ
+         uWG6h2lTip5E3D8Hb2D+WJccd0p/bH9AvP9eU/5EMvpndjrJLzOyeYKTEa9ohU5JJm8V
+         I/vMMfzdmZEq96PQWXEo223FPRrUDwvojjM8oyzEVT6WudAHIZJLVrVqTCvIJ36XA/q1
+         IG3Q==
+X-Gm-Message-State: AB4q+uGmiJ8cBAGN/wQ/n9O7nygSpSoxrE/OSuqTjFl6rs0tPES8W30e
+	tznWNIuo6RgakgbdkDeqBSRn/MW0FMxnC/PFYQfGtgfKqMU6enPH7dynexlZSnax
+X-Gm-Gg: AZFdTZdB8zQjuwDo4acuOyRKVchbpLWQbvgKxnzeoX8PrGKZmJa24YMfmNekoJ1AkEX
+	8ZDb9HSMOyUyORjOPyrjWB0sjbHy/gKKk5MCBGE1UpIfRvI3zat3BNaME7JsmJQ8i7Ch6jAqOHK
+	Z43D0FTDBG5tWOasZv8EO6lyFcXyFq0xX2k8sKV40KO2BKb18VR+BZO7QQrW9+HCee/bsY0HN1z
+	sSMbzhaAcUOZFl2CUa6TOXyK4zNs1pilH48bVcEZeuLjJk1YAqnT87+EVcJ0obKurS38e3BTmS7
+	xkO85IqlUfyg+3nPgxktFUs7bpc6BZMxVKXaeUG4TMJBLxSiQtq+8vB59gF91x0C1O6KGb/CVOP
+	IYIUCeD0+xFJ1lMiV6ZvtKVuP1sin7JGwRNoRYaZWC78iT5w0f53+eH55vDJ/BKaQSxOFRbZrJ4
+	X7xLOsjgo6Ahwuasp2afuYLpW2z/WcUJBqJhwtmRPWfD7kIWt1fDpGs3DbtxwJleljmglcj6rA2
+	BvGUxYM5wpWRreHlAR/E0qCL2ZZzuGz+oE+xf/rGmXnJtONfA7h65YloTrublr6pGgwFCQ50uAN
+	fPKAcqj/gdjrzlv9T7KSCQDJ0dnWkx8+R33X5dG3ldG1uRo7Wa0SyaLA2y7cfeNVFKY15NSSzn4
+	5yDIa0OdVo4Q=
+X-Received: by 2002:a05:651c:1b04:b0:3a6:660d:a83b with SMTP id 38308e7fff4ca-3b0040bceb3mr16784221fa.3.1796499208618;
+        Sat, 05 Dec 2026 11:33:28 -0800 (PST)
+Received: from v-nix (static.209.21.27.37.clients.your-server.de. [37.27.21.209])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0035cd9cfsm19865031fa.0.2026.12.05.11.33.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 11:33:27 -0800 (PST)
+From: Lee Volkov <voilthuman@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lee Volkov <voilthuman@gmail.com>
+Subject: [PATCH v2 0/2] ALSA: usb-audio: Fix Solid State Logic SSL 12 192 kHz duplex
+Date: Sat,  5 Dec 2026 22:29:26 +0300
+Message-ID: <20261205192928.27775-1-voilthuman@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -88,131 +95,47 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ASUS Zenbook S 16 UM5606WA (1043:1df3) uses an ALC294 codec, but
-its existing fixup only handles speaker routing. The headset microphone
-does not work with the default configuration. Retasking the microphone
-pin alone exposes an input but produces only static.
+This two-patch series fixes 176.4/192 kHz full-duplex operation with
+implicit feedback on the Solid State Logic SSL 12 (USB ID 31e9:0005):
 
-Configure pin 0x19 as a headset microphone and enable the existing full
-headset-mode handling. Chain the existing bass speaker fixup to preserve
-speaker routing, and restrict the new fixup to the UM5606WA subsystem ID.
+1. Filter out sample rates above 96 kHz for capture Altsets 1 (16 ch)
+   and 2 (12 ch), whose 1024-byte wMaxPacketSize cannot fit 176.4/192 kHz
+   microframes, leaving Altset 3 (10 ch, 1000 B) and playback (Altset 1,
+   8 ch, 800 B) able to operate up to 192 kHz.
+2. Reuse an already opened compatible cur_audiofmt on the shared sync
+   endpoint in snd_usb_find_implicit_fb_sync_format() so starting
+   playback while 10ch Altset 3 capture is open at 48/96/192 kHz keeps
+   implicit feedback enabled instead of failing with -EINVAL.
 
-Apply only the pin configuration before probing. Reusing
-alc2xx_fixup_headset_mic() would also rewrite COEF 0x45 and restart jack
-detection during initialization. Avoid those extra operations, which
-can conflict with the cached state used by the full headset-mode helper
-on runtime resume.
+Tested on SSL 12 (31e9:0005) on Linux 7.2.10 with direct ALSA duplex
+(both stream open orders at 192 kHz (10ch) and 48/96 kHz (16ch), and
+capture-first duplex at 48/96 kHz (10ch)) and PipeWire/WirePlumber
+rate transitions (192000 <-> 48000 <-> 96000 Hz) with implicit feedback
+active and no xHCI/USB errors.
 
-Signed-off-by: Salih Efe Ergür <mail@salihefee.com.tr>
----
 Changes in v2:
-- Apply the pin 0x19 configuration only during PRE_PROBE instead of
-  calling alc2xx_fixup_headset_mic(). Retain the full headset-mode helper
-  and existing bass-speaker chain. This avoids the additional INIT-time
-  COEF 0x45 write and jack-detection restart identified by Sashiko.
-- Drop the Fixes tag: the cited bass-speaker commit did not establish
-  a headset-microphone regression.
+- Patch 2: drop superfluous #include <linux/cleanup.h> (Takashi Iwai).
+- Patch 2: pass subs->sync_endpoint (ref_ep) to
+  snd_usb_find_implicit_fb_sync_format() and check
+  (ep != ref_ep || ep->opened > 1) before reusing ep->cur_audiofmt so
+  a repeated hw_params() call without hw_free() cannot pin a stale
+  sync format (Sashiko AI review / Takashi Iwai).
+- Patch 1: unchanged.
 
-v1: https://lore.kernel.org/linux-sound/20261205160945.89431-1-mail@salihefee.com.tr/
-Review: https://lore.kernel.org/linux-sound/sashiko-outbox-251743@kernel.org/
+Lee Volkov (2):
+  ALSA: usb-audio: Filter invalid capture rates on Solid State Logic SSL
+    12
+  ALSA: usb-audio: Reuse active sync endpoint format for implicit
+    feedback
 
-Built and boot-tested on the ASUS UM5606WA against Takashi Iwai's sound
-tree at f5417a46bc07f961e5cf4be6d10c464ef4282b1f (Linux 7.4-rc5).
-The v2 kernel records headset speech. With power-saving disabled,
-a 20-second baseline recording was continuous and had no sustained
-constant-value sample intervals. The submitter also repeated headphone
-playback, automatic microphone switching and system suspend/resume
-(s2idle) checks on this upstream v2 build and reports that they passed.
+ sound/usb/format.c   | 30 ++++++++++++++++++++++++++++++
+ sound/usb/implicit.c | 25 ++++++++++++++++++++++++-
+ sound/usb/implicit.h |  6 +++++-
+ sound/usb/pcm.c      |  1 +
+ 4 files changed, 60 insertions(+), 2 deletions(-)
 
-Runtime-PM testing used power_save=2, verified actual codec suspend and
-then started capture without replugging or changing input ports. Speech
-recovered without replugging, but recording had a startup disturbance:
-full-scale constant samples lasting about two seconds. This is not a
-clean audio pass. The same test on the original upstream v1/mode2 build
-also showed a startup disturbance, including about one second of
-full-scale constant samples, in two recordings. The persistent failure
-until replug predicted by the review was not observed. These results do
-not establish the cause of the startup disturbance or equal severity
-between revisions.
-
-As a separate control, the internal microphone was tested on an
-unmodified build of the same upstream 7.4-rc5 base and configuration
-(apart from the local version suffix), with CHU II DSP USB playback.
-Both runtime-resume recordings had about 0.19 seconds of full-scale
-samples at the start and no later sustained constant-value intervals.
-Baseline recordings had no sustained constant-value intervals. This
-shorter internal-microphone transient does not explain the longer
-headset interruption.
-
-AI assistance: OpenAI Codex assisted with source review, the fixup
-wrapper, rebasing, build/test tooling and preparation of this message.
-Hardware tests and listening assessments were performed by the submitter.
-
- sound/hda/codecs/realtek/alc269.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index f874eb782295..1efc67e09a2c 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -3987,6 +3987,22 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 	}
- }
- 
-+/* Enable headset mode while preserving UM5606WA speaker routing. */
-+static void alc294_fixup_um5606wa_headset_mode(struct hda_codec *codec,
-+					       const struct hda_fixup *fix,
-+					       int action)
-+{
-+	static const struct hda_pintbl pincfgs[] = {
-+		{ 0x19, 0x03a1103c },
-+		{ }
-+	};
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE)
-+		snd_hda_apply_pincfgs(codec, pincfgs);
-+
-+	alc_fixup_headset_mode_no_hp_mic(codec, fix, action);
-+}
-+
- static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
- 					  const struct hda_fixup *fix, int action)
- {
-@@ -4622,6 +4638,7 @@ enum {
- 	ALC233_FIXUP_MEDION_MTL_SPK,
- 	ALC233_FIXUP_STARLABS_STARFIGHTER,
- 	ALC294_FIXUP_BASS_SPEAKER_15,
-+	ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC,
- 	ALC283_FIXUP_DELL_HP_RESUME,
- 	ALC294_FIXUP_ASUS_CS35L41_SPI_2,
- 	ALC274_FIXUP_HP_AIO_BIND_DACS,
-@@ -7393,6 +7410,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC269_FIXUP_LIMIT_INT_MIC_BOOST,
- 	},
-+	[ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc294_fixup_um5606wa_headset_mode,
-+		.chained = true,
-+		.chain_id = ALC294_FIXUP_BASS_SPEAKER_15,
-+	},
- 	[ALC294_FIXUP_BASS_SPEAKER_15] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc294_fixup_bass_speaker_15,
-@@ -8369,7 +8392,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1d42, "ASUS Zephyrus G14 2022", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1d4e, "ASUS TM420", ALC256_FIXUP_ASUS_HPE),
- 	SND_PCI_QUIRK(0x1043, 0x1da2, "ASUS UP6502ZA/ZD", ALC245_FIXUP_CS35L41_SPI_2),
--	SND_PCI_QUIRK(0x1043, 0x1df3, "ASUS UM5606WA", ALC294_FIXUP_BASS_SPEAKER_15),
-+	SND_PCI_QUIRK(0x1043, 0x1df3, "ASUS UM5606WA", ALC294_FIXUP_ASUS_UM5606WA_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1264, "ASUS UM5606KA", ALC294_FIXUP_BASS_SPEAKER_15),
- 	SND_PCI_QUIRK(0x1043, 0x1e02, "ASUS UX3402ZA", ALC245_FIXUP_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x1e03, "ASUS ExpertBook B3402FVA", ALC256_FIXUP_ASUS_HPE),
-
-base-commit: f5417a46bc07f961e5cf4be6d10c464ef4282b1f
 -- 
-2.56.1
+2.55.0
 
