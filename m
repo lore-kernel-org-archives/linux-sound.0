@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580288;
-	b=TB4tEfDAJB926nM9pBg3MfLgla609O0Rs0CDv+n9DlL3MTqT444f3y6XYm5rmia0H0dZ
-	 1OdjK+Skg3WSCY8gbXqoLiGfmMcWJ7oB4zl1egTpjciT+3iUo597TvDL07u0bDppiX3N4
-	 v8szCpPJrlv+7onDKOeBarXkPUv+G+UEyAQUDjQJCYnQIIuBuckQ+Diw1Ahj1NG1F9K/T
-	 a0dQdxoXlal2JbiTBnJb5+n2qhpC0+/sZVYSaw37KbJH7ltACbhpfZURfWoS8Adr0lcFr
-	 xGLcDpKBv8zUcGsYrwkR4ReTiVC5QlYLotkCrtNxcNnvG1bDw7M5vXzm6KPSEJ/Dt7w==
+	t=1796582120;
+	b=GsONUV6zYEJs7gCBXQ+/wmgheU9lfLS19wFEybTA+ufRKu4/BZK7ihfj6FFyYlLg9jyX
+	 rXyZky1V9rPXjYEIo9bG4m2QoAvWdhT0E4eTnSJjHN0443vz0BimgEDVMn8sSAf+8LVzx
+	 gNj8dMwey5azkjlXQJjR+AzdiuX3z+Hp1vrqhQ0d0fcCuraxo6Eph39Bz2kE/yJVk8N8i
+	 D6dpnZN3gM035UVVNbv/Jh896a5dT6eZsgAp6UX1yjE4aeA7Kw/yP2nfZIOIfCN8cI1Am
+	 4VlCgqfCWgGclWuN7nCN4hn907kYTU3yNdjq54BFPSkROHl9cdePlXTyuX1QQOs4fkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580288;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pCBkPN7AwSTHYi/OZW+aROHgk7Xp5NyUz2/FGfNRVW0=;
-	b=dDCbiCP7cA/3O5nqN+YEAp8D3Gn88KFWMnRtLCIs4jPVkU1kasmnv5Jf7SlYhDRGQfD8
-	 5ckgpCu0I0SzhYZja0A/I14YSegGNzq6C3Zh6fpMjWgyMbnwZYE/aey0leOpXLnVJI7ai
-	 DGkys3jSbYIj+UzqtPrsvqWosw/Zza/irpWxoBJsR6yrYEJchwij+hkshgKQYC5SbATSV
-	 z1B3VWN7l+8dkyWEmr11Cgk3oIedT3BFGWoB/l3/qz14CSCL3rNienGgvbAHRygRf0YzX
-	 Hhp56DbOaE82rsO+Sj/GbY/WWQy6MCPoTTX2psz9NBxgYkLNi8TqAdEZyC63yvxAnDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582120;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:
+	 X-Hostingpalvelu-MailScanner-Information:
+	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
+	 X-Hostingpalvelu-MailScanner-SpamCheck:
+	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
+	 X-AntiAbuse;
+	bh=FsIbl97nRBGObXqyaUDKl/jyDphzAPlfqHZXJXJL7uw=;
+	b=fI48kvNFmApv+hdzvqztTavqIOuSpoYtwsEG9ADqx6BlPnAsWYy2f/Wha/vTLAj0C1CQ
+	 ++rbsoDhMS9D4rHQSX1lExEWd6QFAuz6eQgCOj5eh299siY5UVZ3K6FaauekStk+JxLTo
+	 aM2fn2JfqtmZ5Wywnk5S4HioB+YHkEtMFzf5zD1vvtiFKDNnW1b/KyhoGhP76MHlH/EgY
+	 gUqxJboaLbRgI4swoEa3JKlb0CU9lu1/5K4w8m1W32D+NXEv2k21WmpUNLHkMMck8Qf1R
+	 9jmFsMsb+pXT06UHn+X89xpmP4KivPE3PvcfvZg0yFeaJtI0qgMg1PpF8i/u4JhRqJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs4FZ8Cc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bitmer.com;
+	spf=pass smtp.mailfrom=bitmer.com;
+	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b="oKp/7VU+";
+	arc=none smtp.remote-ip=31.217.193.162
+Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DC2606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 18:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF2606A31F
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 18:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEF2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs4FZ8Cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 152791F0092B;
-	Sun,  6 Dec 2026 18:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796580288;
-	bh=pCBkPN7AwSTHYi/OZW+aROHgk7Xp5NyUz2/FGfNRVW0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Fs4FZ8Ccals6ppgnC3vke1VLaA5ixURsX9gETMlghHOX8Z/7U3PXRUFok+gxr/SvB
-	 Ot03DBaUUbAC0J1Xye7exBfPxAS7K/P3r9c6I8SsOJBu3xfGjJrIvlLItMYBJFTFox
-	 LoVnqSEqCIBeFTgyJTmwssiG7rWNAcDMX/JvE3WIaykHZfcOlzMcMD7j2MghTkq1/x
-	 rXHEBUfpnkd8TO3UPSibH67nwau+qk2gq89xHoge8cBiH6iAGED+VLOogx/639bPhz
-	 Og8swoTHd55ftCNCO8zvF9XiPxpD/aZ83FnQU15uQ3Cxn0tXFzComZnLnABhjhfOnw
-	 SwS8516MJKd4g==
-Message-ID: <sashiko-outbox-252689@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/7] ALSA: pcm: oss: Fix locking in
- snd_pcm_oss_sync() around writing out
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261206173412.2111488-8-tiwai@suse.de>
-References: <20261206173412.2111488-1-tiwai@suse.de>
- <20261206173412.2111488-8-tiwai@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:04:47 +0000
+	dkim=pass (2048-bit key) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=oKp/7VU+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=FsIbl97nRBGObXqyaUDKl/jyDphzAPlfqHZXJXJL7uw=; b=oKp/7VU+JrUt7+wUCqat/yP+xZ
+	fxHCS2jTFN7HPpTIr38G5Bga8tHPEyf8li0XDbkV1jZlNp9M7rjKiJLV3W2IYhjIbS8jo1AkNMaqT
+	p1jPQs0SOASEQrSS9OFZlNlc6ftS1OQ+3zglK/LU9BogsI6nFQp2X3HM7eua0XEiFMro86SwDCk/w
+	kWcoocQc4FsvzR2JnxCEG9xtDeKK2R1/4WI3oW9XmOIa0AzFef3MVVRKSs3a6Kj6LocJ2PbvZ8Au6
+	LURsvRr3XqJTGumeFAg7ktkO7sspPr+ftc+npXLXCmOpLKvpTkMH/lxkwdUaqmV7LAe7qxxViTNid
+	Piiv7Yew==;
+Received: from 91-152-151-165.elisa-laajakaista.fi ([91.152.151.165]:37066 helo=[192.168.0.12])
+	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.97.1)
+	(envelope-from <jarkko.nikula@bitmer.com>)
+	id 1xaH4m-0000000Gqfx-19hx;
+	Sun, 06 Dec 2026 19:35:08 +0100
+Message-ID: <4b2233c6-d1bc-49bf-b107-01e2c742808f@bitmer.com>
+Date: Sun, 6 Dec 2026 20:35:04 +0200
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,123 +66,80 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+To: Joseph Telaak <joseph@telaak.dev>, Sen Wang <sen@ti.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+ <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
+Content-Language: en-US
+From: Jarkko Nikula <jarkko.nikula@bitmer.com>
+In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
+X-Hostingpalvelu-MailScanner-ID: 1xaH4m-0000000Gqfx-19hx
+X-Hostingpalvelu-MailScanner: Found to be clean
+X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.711,
+	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
+	KAM_DMARC_STATUS 0.01, KAM_MANYTO 0.20, TVD_RCVD_IP 0.00)
+X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
+X-Spam-Flag: NO
+X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ALSA: pcm: oss: unlocked writes in snd_pcm_oss_sync() bypass
-  buffer gate
-- [High] ALSA: pcm: oss: snd_pcm_oss_sync() returns early and skips
-  capture sync
---
+Hi
 
-commit 17dccf437094461296869904c825f14fc6aab6f7
-Author: Takashi Iwai <tiwai@suse.de>
-
-ALSA: pcm: oss: Fix locking in snd_pcm_oss_sync() around writing out
-
-This commit moves the snd_pcm_lib_write() and snd_pcm_lib_writev() calls
-in snd_pcm_oss_sync() outside runtime->oss.params_lock to avoid potential
-deadlocks while writing out pending data.
-
-Link: https://lore.kernel.org/sashiko-outbox-252459@kernel.org
-
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 0ee4c433872dd..0571c932b9051 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
-
-[ ... ]
-
-> @@ -1682,17 +1682,20 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_fi=
-le *pcm_oss_file)
->  		 * Fill the remain portion of ALSA period with zeros.
->  		 */
->  		size =3D runtime->control->appl_ptr % runtime->period_size;
-> -		if (size > 0) {
-> +		if (size > 0)
->  			size =3D runtime->period_size - size;
-> +unlock:
-> +		mutex_unlock(&runtime->oss.params_lock);
-> +		if (err < 0)
-> +			goto error;
-> +
-> +		if (size > 0) {
->  			if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_INTERLEAVED)
->  				snd_pcm_lib_write(substream, NULL, size);
->  			else if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
->  				snd_pcm_lib_writev(substream, NULL, size);
->  		}
-
-[Severity: High]
-Can calling snd_pcm_lib_write() and snd_pcm_lib_writev() outside
-runtime->oss.params_lock race with snd_pcm_prepare()?
-
-Unlike snd_pcm_kernel_write() and snd_pcm_kernel_writev(),
-snd_pcm_lib_write() and snd_pcm_lib_writev() call __snd_pcm_lib_xfer()
-directly without acquiring runtime->buffer_accessing.  Holding
-runtime->oss.rw_ref blocks lock_params() and mmap, but not reset/prepare:
-
-CPU0                                CPU1
-snd_pcm_oss_sync()
-  mutex_unlock(&...params_lock)
-  snd_pcm_lib_write(..., NULL, ...)
-    __snd_pcm_lib_xfer()
-      /* buffer_accessing =3D=3D 0 */
-      snd_pcm_stream_unlock_irq()
-      fill_silence()                snd_pcm_oss_reset()
-                                      /* drops stream, prepare =3D 1 */
-                                    snd_pcm_oss_post()
-                                      ... -> snd_pcm_prepare()
-                                        snd_pcm_buffer_access_lock()
-                                          /* 0 -> -1, succeeds */
-                                        snd_pcm_do_prepare()  <-- races
-      snd_pcm_stream_lock_irq()
-      /* applies stale appl_ptr */  <-- overwrites reset appl_ptr
-
-Driver ops->prepare() and snd_pcm_post_prepare() can run concurrently
-with fill_silence() and DMA buffer sync, and __snd_pcm_lib_xfer() can
-then overwrite the freshly reset runtime->control->appl_ptr with the
-stale pre-prepare value.
-
-Switching these calls to snd_pcm_kernel_write() and
-snd_pcm_kernel_writev() would acquire SND_PCM_BUFFER_ACQUIRE() while
-preserving the NULL-buffer silence-filling behavior.
-
-> -unlock:
-> -		mutex_unlock(&runtime->oss.params_lock);
-> -		if (err < 0)
-> -			goto error;
-> +
->  		/*
->  		 * finish sync: drain the buffer
->  		 */
-
-[Severity: High]
-Does the unconditional return at the error: label in snd_pcm_oss_sync()
-skip syncing the capture substream on full-duplex handles?
-
-In commit "ALSA: pcm: oss: Fix races at preparing substreams", the end of
-the playback block was changed to unconditionally return err:
-
-sound/core/oss/pcm_oss.c:snd_pcm_oss_sync() {
-	...
-error:
-		atomic_dec(&runtime->oss.rw_ref);
-		return err;
-	}
-
-	substream =3D pcm_oss_file->streams[SNDRV_PCM_STREAM_CAPTURE];
-	if (substream !=3D NULL) {
-	...
-}
-
-When playback sync succeeds with err =3D=3D 0 on an O_RDWR handle,
-snd_pcm_oss_sync() returns immediately and never drops the capture stream
-or resets its runtime->oss.buffer_used and runtime->oss.prepare.
-
-Guarding the return with "if (err < 0) return err;" restores fallthrough
-to the capture block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206173412.2111=
-488-1-tiwai@suse.de?part=3D7
+On 04/12/2026 5:13 am, Joseph Telaak wrote:
+> As bit clock and frame provider, McBSP sizes the frame from the SRG
+> input, the set_clkdiv() divider and the rate. Only a machine driver can
+> call set_clkdiv(), so with simple-audio-card or audio-graph-card the
+> divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
+> OMAP3, a 2000-bit frame at 48 kHz.
+>
+> Implement set_tdm_slot() so these cards can ask for a frame of slots x
+> slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
+> hw_params() then picks the divider for the rate. McBSP sends a frame's
+> words back to back, so a sample must fill its slot and the channels fill
+> the active slots, which must be the low ones. Both directions share the
+> frame, so non-empty TX and RX masks need the same number of slots, and
+> I2S or left-justified need two slots. Slots McBSP can't do are refused
+> when they are set, and a slot count I2S can't use at open. As clock
+> consumer, the slots are checked but have no effect.
+>
+> startup() pins the channels and sample width to the slots. If the sysclk
+> was set outside a stream, as simple-audio-card does at init, it also
+> limits the rates to those the sysclk divides to within 0.1%, the IEC
+> 60958 level II clock tolerance. hw_params() checks the stream against
+> the slots and the sysclk, including one a card sets in hw_params(). With
+> the SRG on the internal fclk, the sysclk must be that clock's rate:
+> McBSP has no MCLK output, so simple-card's mclk-fs, which passes rate x
+> fs, is refused instead of giving a wrong bit clock. This is checked in
+> hw_params(), not in set_dai_sysclk(): simple-audio-card sets the sysclk
+> before the format and the slots.
+>
+> Both directions share the sample rate generator: once a stream is
+> configured, until its hw_free(), the other direction must use the same
+> rate and the sysclk can't change, not even for that stream's next
+> hw_params(). Otherwise a stream on its own reprograms McBSP on each
+> hw_params(). The slots can't change while McBSP is configured. This
+> applies only when McBSP provides both clocks from the SRG, which is why
+> the core's symmetric_rate isn't used: as clock consumer, the directions
+> can run at different rates. Without slots nothing changes.
+>
+> Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
+> ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
+> left-only and a right-only 44.1 kHz tone each play on their own side (96
+> MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
+> refused, and plughw converts them. With simple-audio-card,mclk-fs set to
+> 256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
+>
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  sound/soc/ti/omap-mcbsp-priv.h |  12 ++
+>  sound/soc/ti/omap-mcbsp.c      | 351 ++++++++++++++++++++++++++++++++++++++++-
+>  2 files changed, 359 insertions(+), 4 deletions(-)
+Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
