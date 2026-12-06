@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573826;
-	b=r6O3JIzCvGsKz0OxVdk9+H0ZU/VP3Lvwl2WX/kJvJKwupSLbrT9IXjsIgxyPlQ3skR75
-	 wuyzFXtH8Ze7xSdhMcGpA3XkeR9pboHaaVXiIJXSBHmsqvO8XNsx6dZfWcpGwvu9aaXBr
-	 e6VyYZKwRF2UodM+mmw2OIbiXAY7kxwJPT/7Z+dJmPc/5Pp5IlRY8wsVsnDapKaKUrDqo
-	 uJa0KLFEmR26FVE5RfITCdZ6QNeNVK3mIRGaf36AUM66lPpy9l3mPw0X9KnJrwAJaHkmU
-	 F5O2jaWYmuMeWXTf/axA+URRJbwa5lqBvRIeunTDaL9W3rkQSyJEM1e+NahZmmYKBqw==
+	t=1796574541;
+	b=imMzhVzks1Ka5p6EUrvugLHy0yzzGIsk+au+qHmmcYQFIAEL5VUYDcNc9jpzhdDTudcX
+	 DQLos605DHNhq3jNnGKbw0gyBfszdni8fNXt5/MQc0bDiw/tdUa9byA9X2pm4t3afL4ve
+	 ek7eiuCH0zE7gJJFVJARL8Hpyc0O6sK8+yqcAwtdUQSliko6/Rr6RWA02k3l/iwT6jMBa
+	 PLn8c0yIF7LMUwFwVcAhz71kxUpyRdv5fuxRPa1kGH373Po53j/NbETcnLSBIrZk+Hem7
+	 LNwo/6FOKWQM3/zLdrDHStHFM+eaX0CE7bV7ky2b/8MvCsgbuBKAm0x257mOchQgihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eKJh86RWX5+1ooiCm8RCFxI6RT9/C2NnpQa1F5tjWFk=;
-	b=v6vTw+BbhaC+xJ7PWIKufki0+M3QUFPXXIBa2PzZZjx9KSxoG1MJFMXwH5B708f7vpbF
-	 CUkagv6oI+ZkPJLH5Y2a7D6+TBFKNhTNm27tT6ErugAMGsW2+9XzNbjijiJ6y2qoXuoPW
-	 sWJjiBj1S3c7ErfEb3la0eepZUn9tiQ/jWmeng8yRkiMQCsTygD0m/eMPww3PL82opDem
-	 /dJ40uDD9kW/Yxw/X29gAl4e491E81gtBIJCUulHI1LgpDPSpUulyhEn/SBHjGuN0p11q
-	 xYfNxQq0cT/5qE98BcaUeXQCaLTuIYSbSD2Ik2b+x2CCterdruT4GCRV7ygemuhnW/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574541;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jpjsx+Jo+S62V7sVEidWencwWPyrGk6UHWcfu93sAug=;
+	b=PSYHs/Drq0+rhqFYhOOVkkvtHBQmkGj1zz7QaMajPaeEuQXc32B4bvApVl9s4JVZthSi
+	 UcIE8ekqHU3ocFdefehkVYzsF8rkrjwD5UHO+AemPlR91Q0d8zjhHzM1faPkH0K4twxFr
+	 Z3nvNo6HkfAf1fRgGGFO1BEu5Nf+skCfTAEeV/gWq8RgIQ1c9J46Yd6RFSXz9fi+ffYr8
+	 ZcEiAYiHkHGoz5XFwe1ABgy1HjfVJkyn3+aA+ZsdJ8G4G14luiiUaH+ZCxc+7leE84qgk
+	 IllHFjBAgAYyTqgUePjLYGJ/D0Smc62qRAvg6tJGQBGg8cHMSpcdDxPa8G+84LoU+xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDchtDKT;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E8A606A321
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 16:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E8A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDchtDKT
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b546061d58so5827139c88.1
-        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 08:17:05 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A7C3606A31F;
+	Sun,  6 Dec 2026 16:28:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A7C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796573825; x=1797178625; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eKJh86RWX5+1ooiCm8RCFxI6RT9/C2NnpQa1F5tjWFk=;
-        b=fDchtDKTcBCXAWF3fvqyjlRyAgK1pRN34N/K/XcDd8cbMlJK+1+AAXqcXxqpB+VRo5
-         Rh5DX59sPurWg3Y+5NCQSkMGUclBEXRxYPSqy98L4qI/2PX7/x4+ScQwS0BmtZotCXtF
-         xsPKmiNybmqmJemKH5/dyGpgGWBADKCASvbdJIfltoUQZPtIAFH8hsJHk/07jksW5991
-         Q3G1zRrQZiJHXW20u+AcyxMBiuzq4L9A5E2OGhw2Z2PVH5MgYKA2SLfUxoWK6JGtUA0F
-         T+CvJ6GOup3BUxKwQPPFynG2qWdh09iz3HJWGueLgt96bE5NedQeluwGJhqYvXw3RWZv
-         PJmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796573825; x=1797178625;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eKJh86RWX5+1ooiCm8RCFxI6RT9/C2NnpQa1F5tjWFk=;
-        b=WmDT83gBLZ2gj5uJIntCrREk25x6ZDav6BbBTH5gRFurCXFzLPMgV21u0ak77awfmm
-         jkXReRSXKZSr46jeIuH5o+W97DJfZBitox7CCMCF62KhllxfCpSvAkmBg7KtzwOGgwAb
-         kV0PHD7Ga4nSQDe5OZaBkLtHbC87PeZHxuHtAdTTJqsdogZQVOow0pgwU1xhUQEsqT5H
-         z2Xv8B7MJu+Vr8NGjXZEElQhcInGhFMK9xdXlFdjsPl9cytg2t9A3veLSJXI6s8I93s4
-         dXBD3b/Kz/tiB8hBUrOAcRmrefSw9HY2WJ4lrBK8cVtZSTfMg4BaD+2eT0QS+4kFVq+S
-         HRMA==
-X-Forwarded-Encrypted: i=1; AL+hErFSFdBJBRV6ESWdgOGaIMQSL19b0Fv1oeFZjnEBJ6GCywBaqTNJobhMVZdXXTnvEyXekZ4gzNBirEQV9A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jVaabempooJZLkNva6cWpmQMbBfpO6zewOpQBskjhidFQ7HtC
-	EHzpbULX8jKzpVC7cK9TB4Ctte8e2Fi/B6WqAMb3mkdmnkGae/6nPT47
-X-Gm-Gg: AZFdTZdCLZIgN3dH6fRMrDSotd5cJQylteEs6M78Ou8eQ1VecZdQCMzLzeftYkyTl+1
-	AiSDTWd67xNqwU6JnQR+25yi6YSmgzi4lof5Pjq1MJlxH8v+08qbVWXq45VD8KU5ha67fe7Pxq4
-	cInrL3B7rQEcKj/1WTEXTDGXBRAVTBsmJiG6LVCUKQlXMlKG+JXOiK3BFW3T1y0p6qvr+SbJmuU
-	K5QEiW77ho25OBbavCegSrtdVCzSabOj4kjpMY24kktpetf5oEr2oAGJ+G4wxsKPCTWyTbHzpME
-	YLmS+SDShbX87ydg51EZg0rjaeKTwwInuJlN8dpkPaSqbifT0BHlF0++Pnenxdgn9JQt4zOKS5S
-	1lawiUJQcE/RJ2Kz0+DkKSYuCk75Ng9wyUDcUKN1bYGyrgrKg1aESfZmhzig0zVz+R6R+GcTpdl
-	AV/WieHvUsslbqAuiacbUQhyNFg8eJQ+tU1c81iak3Ye7WvvZX6ojq7vl+GTNdKrn68Iqd2uRnq
-	9MHE9JKNGVOye9T6iNYUyVy8LEpRD3bj6QIgFU+mz8eU24KxglvZy/NC8Q09xrw3yy2lxM9/fVN
-	eiIfNY14pUs0m841mI4JKyyTdkXVd2V4
-X-Received: by 2002:a05:701a:c9db:20b0:1b5:c305:2f6d with SMTP id a92af1059eb24-1b5d70cc875mr7897253c88.7.1796573824429;
-        Sun, 06 Dec 2026 08:17:04 -0800 (PST)
-Received: from fedora ([103.169.241.122])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm24261603c88.11.2026.12.06.08.16.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:17:04 -0800 (PST)
-From: Bharat Dev Burman <bharat.singh7924@gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=jpjsx+Jo+S
+	62V7sVEidWencwWPyrGk6UHWcfu93sAug=; b=lcn2DPVrUmEGrwgYIzJG6Bpel5
+	FfaOfdeCUSsjBvUDwUGpk2LUVdxKgX8bWrlFTimZ7AtQFuadHi4/JUv3KnqfZE5V
+	9rLQufTGjbxa+i10oUFJAW0SM1pV3kgJloPgw043oHMQbYv0jPqhLLBBvzey2RJ0
+	/oFAQ9ioFHnO2EFP0=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lIjRVrCm0AAA--.1220S2;
+	Mon, 07 Dec 2026 00:28:56 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 To: Takashi Iwai <tiwai@suse.de>,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Damien Dagorn <damien.dagorn29@gmail.com>,
-	Kailang Yang <kailang@realtek.com>,
-	Eric Naim <dnaim@cachyos.org>,
-	Matej Sochan <matej.sochan@gmail.com>,
-	Denis Yakovlev <mfthesun@vivaldi.net>,
-	Bharat Dev Burman <bharat.singh7924@gmail.com>
-Cc: stable@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>,
-	linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: Fix mute LED quirk for HP Victus 16-e0xxx (103c:88eb)
-Date: Sun,  6 Dec 2026 21:46:01 +0530
-Message-ID: <20261206161613.84727-1-bharat.singh7924@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] ALSA: usx2y: Fix use-after-free of playback URBs at close
+Date: Mon,  7 Dec 2026 00:28:56 +0800
+Message-Id: <20261206162856.3060-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,43 +59,139 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGj8lIjRVrCm0AAA--.1220S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3GF15ZryDXw17tr13AryxZrb_yoW7XrW7pr
+	W8W3y5KryDJF92vrnrXa1Yvr1Fyrs5tF1jkrySva1F9r45Jw1SkF10k3W0grs8A3ykZFy2
+	vF4qq34xGFn8ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUv4CGUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8JuwABsf
 
-Commit 72919c57a055 ("ALSA: hda/realtek: add HP Victus 16-e0xxx mute LED
-quirk") introduced ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT (masking only bit 3
-of COEF 0x0b) for HP Victus 16-e0xxx (103c:88eb). However, on this
-hardware, leaving bit 2 untouched yields 0x777c instead of the required
-0x7778 when the speaker mute LED is enabled, causing improper LED drive
-behavior.
+The completion handlers of both directions use the URBs of the other
+stream: when a capture URB completes, usx2y_usbframe_complete() passes
+the URB stored in playbacksubs->completed_urb to
+usx2y_urb_play_prepare(), and when a playback URB completes, it passes
+capsubs->completed_urb the same way. snd_usx2y_pcm_hw_free() only
+releases the capture URBs when the capture substream is not prepared,
+and it releases the playback URBs first, so a completion that is still
+running can write the ISO descriptors of a URB that was already freed:
 
-Testing via hda-verb confirms that 103c:88eb requires COEF 0x0b to be
-set to 0x7778 (LED on) and 0x7774 (LED off), which corresponds to
-ALC245_FIXUP_HP_MUTE_LED_COEFBIT (mask = (1 << 3) | (1 << 2)).
+  BUG: KASAN: slab-use-after-free in usx2y_urb_play_prepare
+  Write of size 4 at addr ffff8880108620c0
+  Call Trace:
+   usx2y_urb_play_prepare sound/usb/usx2y/usbusx2yaudio.c:129
+   usx2y_usbframe_complete sound/usb/usx2y/usbusx2yaudio.c:235
+   i_usx2y_urb_complete sound/usb/usx2y/usbusx2yaudio.c:332
+   __usb_hcd_giveback_urb
+   usb_giveback_urb_bh
 
-Switch 103c:88eb to ALC245_FIXUP_HP_MUTE_LED_COEFBIT while keeping
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT intact for other models that rely on
-it.
+usb_kill_urb() only waits for the completion of the URB it is called
+on, so killing one direction does not wait for a completion of the
+other direction that uses its URBs. Split the release: set both
+substreams to STATE_STOPPED, which stops the completion handlers from
+submitting more URBs, then kill the URBs of both streams and only then
+free them. usb_stream_stop() and caiaq do the same for their paired
+URBs.
 
-Fixes: 72919c57a055 ("ALSA: hda/realtek: add HP Victus 16-e0xxx mute LED quirk")
+The capture stream cannot continue once the playback URBs it feeds are
+gone, so stop it with snd_pcm_stop_xrun(), as the 6fire driver does for
+its paired streams, instead of leaving it waiting for data that will
+never come. Start the capture stream again in snd_usx2y_pcm_prepare()
+when it has no URBs, even if its state still says prepared, so that a
+trigger that runs concurrently with the teardown cannot leave playback
+startup waiting for a capture stream that no longer exists.
+
+A KASAN slab-use-after-free write was observed when an OSS PCM stream
+was closed while a capture transfer was completing. The change is
+compile-tested only, as no US-122 hardware was available.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
- sound/hda/codecs/realtek/alc269.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+v2: stop the URBs of both streams before freeing either; the previous
+version released the capture URBs first, which left the mirror case of
+the same use-after-free open for a playback completion that was still
+using them. The capture stream is stopped with an xrun instead of
+stalling, and prepare starts it again when its URBs are gone.
+v1: https://lore.kernel.org/all/20261205164316.3665-1-25031212351@stu.xidian.edu.cn/
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index f874eb782295..823a99ff209a 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7954,7 +7954,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
--	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
-+	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx (MB 88EB)",
-+		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
- 		      ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88ee, "HP Victus 16-e0xxx (MB 88EE)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ sound/usb/usx2y/usbusx2yaudio.c | 31 ++++++++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 7 deletions(-)
+
+diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
+index ef24c3ec690f..6230c64a841c 100644
+--- a/sound/usb/usx2y/usbusx2yaudio.c
++++ b/sound/usb/usx2y/usbusx2yaudio.c
+@@ -401,6 +401,17 @@ static void usx2y_urb_release(struct urb **urb, int free_tb)
+ 	}
+ }
+ 
++/*
++ * stop a substream's urbs, without freeing them
++ */
++static void usx2y_urbs_kill(struct snd_usx2y_substream *subs)
++{
++	int i;
++
++	for (i = 0; i < NRURBS; i++)
++		usb_kill_urb(subs->urb[i]);
++}
++
+ /*
+  * release a substreams urbs
+  */
+@@ -824,14 +835,20 @@ static int snd_usx2y_pcm_hw_free(struct snd_pcm_substream *substream)
+ 
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+ 		cap_subs = subs->usx2y->subs[SNDRV_PCM_STREAM_CAPTURE];
++		/*
++		 * Both completion handlers use the other stream's URBs, so
++		 * stop both and wait for the completions still running before
++		 * releasing either; the capture stream cannot go on without
++		 * the playback URBs it feeds, so let it report the xrun.
++		 */
++		if (cap_subs->pcm_substream)
++			snd_pcm_stop_xrun(cap_subs->pcm_substream);
+ 		atomic_set(&subs->state, STATE_STOPPED);
++		atomic_set(&cap_subs->state, STATE_STOPPED);
++		usx2y_urbs_kill(cap_subs);
++		usx2y_urbs_kill(subs);
+ 		usx2y_urbs_release(subs);
+-		if (!cap_subs->pcm_substream ||
+-		    !cap_subs->pcm_substream->runtime ||
+-		    cap_subs->pcm_substream->runtime->state < SNDRV_PCM_STATE_PREPARED) {
+-			atomic_set(&cap_subs->state, STATE_STOPPED);
+-			usx2y_urbs_release(cap_subs);
+-		}
++		usx2y_urbs_release(cap_subs);
+ 	} else {
+ 		playback_subs = subs->usx2y->subs[SNDRV_PCM_STREAM_PLAYBACK];
+ 		if (atomic_read(&playback_subs->state) < STATE_PREPARED) {
+@@ -861,7 +878,7 @@ static int snd_usx2y_pcm_prepare(struct snd_pcm_substream *substream)
+ 	usx2y_subs_prepare(subs);
+ 	// Start hardware streams
+ 	// SyncStream first....
+-	if (atomic_read(&capsubs->state) < STATE_PREPARED) {
++	if (atomic_read(&capsubs->state) < STATE_PREPARED || !capsubs->urb[0]) {
+ 		if (usx2y->format != runtime->format) {
+ 			err = usx2y_format_set(usx2y, runtime->format);
+ 			if (err < 0)
 -- 
-2.56.1
+2.34.1
 
