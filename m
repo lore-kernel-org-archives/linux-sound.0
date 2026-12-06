@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576418;
-	b=H0Akqj5KnJRDYA3PoxFCfAj+tad+2AwbMFw4YWFfHhvY1C96xro11Hw+KUBH0Sa5FDxo
-	 JpHj86JDvbFZD90Rv4WCoxsq/55I1z97oI56kAQ83U1/ZGXaFumNdd0snB1PKPL/wUXwL
-	 H4n9vw+8T+L0dBoMMl5Zyy2p//5A3TyyCAtBqEeZBWKHyol3/ltdLRDoBUgXclpD+3LoE
-	 CVfAnH0HxVE+gOiuodyZky4Hj6HoCFUv3DqhNSNmE2M3ovJmEEyVAyyoOdTxWJFtBQiSb
-	 M3DuIZbGVCVYf71A30Q+lcWCYrJJ6anLvtAE10yH+jNXOjewdIuGUABdkZO3tNv8TLQ==
+	t=1796576428;
+	b=RBZpDFMbnHedHQici6jZATx/EZh3+DQom3ewddaDno01mG1iW98gzQNkiQeCyW1mBa+I
+	 N57tknBRczpU4GLWcPmjb8wqm9qMdmJNJxYLjTG2Y+K3hiEJYvOYpz26vwnqocxgMiMwd
+	 ZrcwCsxM9jPiGR4+gucQth+dfBMwobJyl40je98mkbUD4VwFJN/YEmPBFt2r//mMgd6zz
+	 9SOy72Fs38HzRd06ZE6LyHrqHd1YJx2SXZYyT57O9iDGy7FxWB9vBS8eC8Al7kBmiUIbY
+	 AlKnpXRIXjUMMROo448+sZ5hq5G2EO3PUaNnmUv6njynaMDuLip9RInbXHbuyFLUiUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576428;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=723SMJfO0r7aklC2iJ0XbrJQe2oOndl4ozAHlvVusnI=;
-	b=XT0D1RKISoSNkcu0Vgc07lKvrNPmMdLWkhQSklb3/8AArEWc9CTuSAcFIuJUN0AIvYkh
-	 ntgm7cmHXc7w95ZzbRKJcgyDdpGUqpvuQ7pyQjTH03CrCRb2qv9IuLt9X6OQarEiJAIex
-	 ylBH+MUu/Ko+z9f+OB7/HKcO+mJWnzMPo2XGzFrXofdvShRPzOs6aFOI9gyfTJHD1O5Cr
-	 gE0xrbcaIk0xilUHXPAQ7s4tmNYU65GQ3RvNGOGNJwH2RyYeDHt3EvR40LOJMjGsWcv2A
-	 U/9FzVpm0IfkmqdEvYKstdseOgFSTgXT0l4fFcqHt4RrbzFlrtB6oAXCV+/t6TY0Q3Q==
+	bh=j3UWdIKFJTU9e5V3ymsuIT6foS18AcgH+C4sP6ut9Q8=;
+	b=g2Ocwlv0wRzdooCmU/xKVV46BAKyB9V/33B6lDEmeisG0nh2YbQTiRwd4c6CxXGVRIL9
+	 ynkET6ubuXqJIgSmj70zAZG6u1zGTuC/8cCA+e8a0PMzlnn//N8BCNUfqWlqMs7fKl048
+	 97a9qlVoAlm7mwxPlcnijtMN1L22M3p0sEN55I1gWFY7hYIot+ZU9iI+2aUGcXtoaKPku
+	 BPhapCjT4CSA+ywyQOxXHXfDbL7B71Cox+k225gsLLIRoi2dVAr5ZXi+4Wd1Ubr/LXEz1
+	 Z2vGrJG7CkNNCG4XxXpKaFHmIRoIyTJweFGEL+ZS8Iy02IxZUw8ZHx51nxXohKhAWpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JqCA/O+G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFRjDFQF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41811606A322
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 17:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBDB606A31F
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 17:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqCA/O+G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47FF1F0092B;
-	Sun,  6 Dec 2026 17:00:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFRjDFQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367CE1F0092B;
+	Sun,  6 Dec 2026 17:00:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796576417;
-	bh=723SMJfO0r7aklC2iJ0XbrJQe2oOndl4ozAHlvVusnI=;
+	s=k20260515; t=1796576428;
+	bh=j3UWdIKFJTU9e5V3ymsuIT6foS18AcgH+C4sP6ut9Q8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JqCA/O+GQ+LmmXZfEEX9HR20uM+fsng1aGKFw/WeyXpOb35a+qFouauuwmpAVlLhS
-	 GMtR+PIJ9FyASvs6iwBTxEtbCFNTGJpNX3zRjWDuwIgDUBJaVwHB6dWNPeLr25PxxX
-	 pTf0wqyYdiUpMhzXPOG12xxTWqqdNggEqbecc/VwJYD7b7V5pKSB7bidlJfKdd3sMB
-	 jX1ReKQAB1FVv3plcxPBa8XsxcxyaExUj/Ax8vBbjhGjKQH4GXXaxvhkKgmQCJwN8Y
-	 qxWKCmfQcNpGkXwyRRTSVqM5qUL0+3A5dKFjVKkNkDGfLPU3XFjtvC6/jynjxhnFYd
-	 eRETbGqDwUERA==
-Message-ID: <sashiko-outbox-252594@kernel.org>
+	b=RFRjDFQFA9PEwCz25uztDJoU3ZNhzKiN6+cnwQoXAWEuxetdPy3hK2Vvuefq8mvby
+	 N3Dpd9kLtg5g/obGgdPXn3wp3drWLjXn7E9KwV30UtThh8RgM+NqJZnnitlT5NY8ef
+	 2dZqeDP1FpYq2glaumxMWywvmmhu9H7JdsBM9agkuagAcmEhz+OmRliBa365N2GRvh
+	 u0m0oF3YUq3QMuSkH+GJkBpiat7asN5wq/ZVv4nmpmNVi8tv10f576sBK0T+9Zq84l
+	 PRsu2fYk0A40TwV9VdKlrYF66Bh70rd3PiGRbEAWCkyJxXpycnVpWbCQrFFf90WOkS
+	 KzVnBrLYwDIPQ==
+Message-ID: <sashiko-outbox-252595@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ALSA: usx2y: Fix use-after-free of playback URBs at
- close
+Subject: Re: [PATCH v3 03/21] ALSA: mixer_evo: Add tlv for mixer channels
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "YuanZhe Liu" <25031212351@stu.xidian.edu.cn>
+To: "Will Porter" <mrwillporter@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261206162856.3060-1-25031212351@stu.xidian.edu.cn>
-References: <20261206162856.3060-1-25031212351@stu.xidian.edu.cn>
+In-Reply-To: <20261206164605.3509988-4-mrwillporter@gmail.com>
+References: <20261206164605.3509988-1-mrwillporter@gmail.com>
+ <20261206164605.3509988-4-mrwillporter@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:00:17 +0000
+Date: Sun, 06 Dec 2026 17:00:27 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,198 +60,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ALSA: usx2y: playback hw_free() unconditionally aborts active
-  capture
-- [High] ALSA: usx2y: snd_pcm_stop_xrun() in hw_free() races with
-  pcm_close() detach
-- [High] ALSA: usx2y: snd_usx2y_pcm_hw_free() races with
-  snd_usx2y_pcm_trigger()
-- [Medium] ALSA: usx2y: usx2y_urbs_kill() allows playback completion to
-  resubmit cap URB
-- [Medium] ALSA: usx2y: URB resubmission and trigger race in
-  snd_usx2y_pcm_hw_free()
+- [Low] ALSA: mixer_evo: commit message omits access-flag fix and Fixes
+  trailer
+- [Low] ALSA: mixer_evo: missing Fixes trailer for access-flag and TLV
+  bug
 --
 
-commit 5132d025aa256ac54fd2c9c98b26b010a7581999
-Author: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+commit 296e724fab2771a03be7ee771c21385a88e157e4
+Author: Christian Ruppert <arc@gmx.li>
 
-ALSA: usx2y: Fix use-after-free of playback URBs at close
+> ALSA: mixer_evo: Add tlv for mixer channels
+>
+> mixer_evo didn't declare tlv for the recording mixer matrix which seems to
+> confuse some userland programs. Add tlv definitions to fix this.
+>
+> We still do not add tlv for the crossfader (generally labelled "mixer")
+> because there doesn't seem to be a way to declare this so that userland
+> programs just keep it as linear as it is and should be.
+>
+> Signed-off-by: Christian Ruppert <arc@gmx.li>
+> Signed-off-by: Will Porter <mrwillporter@gmail.com>
 
-This patch changes playback teardown in snd_usx2y_pcm_hw_free() to stop
-capture with snd_pcm_stop_xrun(), set both substreams to STATE_STOPPED,
-kill all URBs on both streams before freeing either, and restart capture
-in snd_usx2y_pcm_prepare() when its URBs are gone.
+[Severity: Low]
+This fixes both the missing mixer TLV declarations and the broken
+uinfo->access assignment introduced in commit 025877a3833d ("Add Audient
+EVO4 mixer quirks").  Should this include:
 
-> diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yau=
-dio.c
-> index ef24c3ec690f5..6230c64a841cc 100644
-> --- a/sound/usb/usx2y/usbusx2yaudio.c
-> +++ b/sound/usb/usx2y/usbusx2yaudio.c
-> @@ -401,6 +401,17 @@ static void usx2y_urb_release(struct urb **urb, int =
-free_tb)
->  	}
->  }
-> =20
-> +/*
-> + * stop a substream's urbs, without freeing them
-> + */
-> +static void usx2y_urbs_kill(struct snd_usx2y_substream *subs)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < NRURBS; i++)
-> +		usb_kill_urb(subs->urb[i]);
-> +}
+  Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
 
-[Severity: Medium]
-Can usb_kill_urb() let a running playback completion resubmit an idle
-capture URB?
-
-usb_kill_urb() decrements urb->reject back to 0 before returning.  If a
-capture URB has already completed (use_count =3D=3D 0, stored in
-capsubs->completed_urb) while a playback completion is past the
-capsubs->state check in usx2y_usbframe_complete(), usx2y_urbs_kill() on
-cap_subs returns immediately and clears reject:
-
-CPU0                              CPU1
-snd_usx2y_pcm_hw_free()           usx2y_usbframe_complete() (playback)
-                                    read capsubs->state (>=3D PREPARED)
-  cap_subs->state =3D STATE_STOPPED
-  usx2y_urbs_kill(cap_subs)
-    usb_kill_urb(cap_urb)
-    /* use_count =3D=3D 0; reject -> 0 */
-  usx2y_urbs_kill(subs)
-    /* waits for CPU1 */
-                                    usx2y_urb_submit(capsubs, cap_urb, ...)
-                                      usb_submit_urb(cap_urb) <-- succeeds
-  usx2y_urbs_release(subs)        /* cap_urb is still in flight */
-
-The capture URB is then live on the bus while usx2y_urbs_release(subs)
-frees the playback URBs.  Using usb_poison_urb() here instead keeps
-urb->reject non-zero so cross-stream resubmission fails with -EPERM.
+> diff --git a/sound/usb/mixer_evo.c b/sound/usb/mixer_evo.c
+> index dc1bec71779ca..29b41c9ce1c4f 100644
+> --- a/sound/usb/mixer_evo.c
+> +++ b/sound/usb/mixer_evo.c
 
 [ ... ]
 
-> @@ -824,14 +835,20 @@ static int snd_usx2y_pcm_hw_free(struct snd_pcm_sub=
-stream *substream)
+> @@ -415,8 +422,6 @@ static int snd_ctl_evo_info(struct snd_kcontrol *kctl,
+>  	const struct snd_evo_ctrl_type *const ctype =3D snd_evo_kctl_type(kctl);
 > =20
->  	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
->  		cap_subs =3D subs->usx2y->subs[SNDRV_PCM_STREAM_CAPTURE];
-> +		/*
-> +		 * Both completion handlers use the other stream's URBs, so
-> +		 * stop both and wait for the completions still running before
-> +		 * releasing either; the capture stream cannot go on without
-> +		 * the playback URBs it feeds, so let it report the xrun.
-> +		 */
-> +		if (cap_subs->pcm_substream)
-> +			snd_pcm_stop_xrun(cap_subs->pcm_substream);
+>  	uinfo->type =3D ctype->type;
+> -	uinfo->access =3D SNDRV_CTL_ELEM_ACCESS_READWRITE
+> -			| SNDRV_CTL_ELEM_ACCESS_VOLATILE;
+>  	uinfo->count =3D snd_evo_kctl_channels(kctl);
+>  	uinfo->value.integer.min =3D ctype->min.integer;
+>  	uinfo->value.integer.max =3D ctype->max.integer;
+> @@ -438,6 +443,10 @@ static int snd_evo_add_ctrl(struct usb_mixer_interfa=
+ce *mixer,
+>  	knew.info =3D snd_ctl_evo_info;
+>  	knew.private_value =3D snd_evo_kctl_priv(ctrl->type, ctrl->val_offs,
+>  					       ctrl->hwchannels);
+> +	knew.tlv.p =3D ctype->tlv;
+> +	knew.access =3D SNDRV_CTL_ELEM_ACCESS_READWRITE
+> +			| SNDRV_CTL_ELEM_ACCESS_VOLATILE
+> +			| (ctype->tlv ? SNDRV_CTL_ELEM_ACCESS_TLV_READ : 0);
+> =20
+>  	switch (ctype->type) {
+>  	case SNDRV_CTL_ELEM_TYPE_INTEGER:
 
-[Severity: High]
-Is cap_subs->pcm_substream synchronized against snd_usx2y_pcm_close()
-here?
+[Severity: Low]
+Should the commit message mention moving SNDRV_CTL_ELEM_ACCESS_READWRITE
+and SNDRV_CTL_ELEM_ACCESS_VOLATILE from snd_ctl_evo_info() to knew.access?
 
-snd_usx2y_pcm_hw_free() holds usx2y->pcm_mutex, not pcm->open_mutex,
-whereas snd_usx2y_pcm_close() clears subs->pcm_substream without holding
-usx2y->pcm_mutex and snd_pcm_detach_substream() then clears
-substream->runtime and frees runtime without holding pcm_stream_lock:
+Previously, setting uinfo->access in snd_ctl_evo_info() triggered
+snd_BUG_ON(info->access) in __snd_ctl_elem_info() under CONFIG_SND_DEBUG
+and was overwritten by vd->access, silently dropping the volatile flag.
 
-CPU0                              CPU1
-snd_usx2y_pcm_hw_free()           snd_pcm_release_substream()
-  lock(&usx2y->pcm_mutex)           lock(&pcm->open_mutex)
-  if (cap_subs->pcm_substream)
-                                    snd_usx2y_pcm_close()
-                                      cap_subs->pcm_substream =3D NULL
-                                    snd_pcm_detach_substream()
-                                      substream->runtime =3D NULL
-                                      kfree(runtime)
-  snd_pcm_stop_xrun(substream)
-    snd_pcm_running(substream)    <-- use-after-free / NULL deref
-
-Reading cap_subs->pcm_substream twice can also pass NULL to
-snd_pcm_stop_xrun(), causing a NULL pointer dereference in
-pcm_stream_lock_irqsave().
-
->  		atomic_set(&subs->state, STATE_STOPPED);
-> +		atomic_set(&cap_subs->state, STATE_STOPPED);
-
-[Severity: High]
-Can snd_usx2y_pcm_trigger() race with this state teardown and leave
-capture stuck in SNDRV_PCM_STATE_RUNNING?
-
-snd_pcm_stop_xrun() is a no-op when capture is in SNDRV_PCM_STATE_PREPARED
-and drops the stream lock before cap_subs->state is set to STATE_STOPPED.
-snd_usx2y_pcm_trigger() runs without usx2y->pcm_mutex and does a
-non-atomic read-then-set on subs->state:
-
-CPU0                              CPU1
-snd_usx2y_pcm_hw_free()           snd_usx2y_pcm_trigger(START)
-  snd_pcm_stop_xrun(cap_subs)
-    /* PREPARED: no-op */
-                                    read cap_subs->state (=3D=3D PREPARED)
-  cap_subs->state =3D STATE_STOPPED
-                                    cap_subs->state =3D STATE_PRERUNNING
-                                    runtime->state =3D RUNNING
-  usx2y_urbs_kill/release(cap_subs) <-- capture stalled in RUNNING
-
-Capture then waits indefinitely for data with no XRUN reported, and
-overwriting STATE_STOPPED back to STATE_PRERUNNING (or STATE_PREPARED on
-STOP) also re-enables i_usx2y_urb_complete() during teardown.  A
-concurrent start on playback can similarly overwrite subs->state, and
-snd_usx2y_pcm_prepare() does not check !subs->urb[0] for playback.
-Updating the state under capture's pcm_stream_lock before stopping it, or
-serializing trigger() against teardown, would close this window.
-
-> +		usx2y_urbs_kill(cap_subs);
-> +		usx2y_urbs_kill(subs);
->  		usx2y_urbs_release(subs);
-
-[Severity: Medium]
-Could a resubmitted capture URB hitting an error during
-usx2y_urbs_release(subs) trigger a use-after-free in usx2y_clients_stop()?
-
-If a concurrent snd_usx2y_pcm_trigger(START) resurrects cap_subs->state
-while a playback completion resubmits an idle capture URB as above, an
-error completion on that capture URB enters usx2y_clients_stop(), which
-reads playbacksubs->urb[u]->status and ->start_frame under dev_dbg()
-concurrently with usx2y_urb_release() calling usb_free_urb(*urb) before
-clearing *urb =3D NULL.
-
-In addition, usx2y_clients_stop() sets subs->state to STATE_STOPPED in its
-first loop before checking >=3D STATE_PRERUNNING in its second loop, so
-snd_pcm_stop_xrun() is never reached when the resubmitted capture URB is
-killed during usx2y_urbs_release(cap_subs), leaving capture stalled in
-SNDRV_PCM_STATE_RUNNING.
-
-> -		if (!cap_subs->pcm_substream ||
-> -		    !cap_subs->pcm_substream->runtime ||
-> -		    cap_subs->pcm_substream->runtime->state < SNDRV_PCM_STATE_PREPARED=
-) {
-> -			atomic_set(&cap_subs->state, STATE_STOPPED);
-> -			usx2y_urbs_release(cap_subs);
-> -		}
-> +		usx2y_urbs_release(cap_subs);
-
-[Severity: High]
-Does unconditionally stopping and freeing cap_subs here regress
-full-duplex audio?
-
-In usx2y, capture is the SyncStream master and runs standalone without
-playback URBs: i_usx2y_urb_complete() continues processing capture
-whenever playbacksubs->state < STATE_PREPARED and
-playbacksubs->completed_urb is NULL.  Removing the runtime->state guard
-means closing a playback stream, or even failing snd_usx2y_pcm_hw_params()
-with an incompatible rate or format (whose error path in ALSA core's
-snd_pcm_hw_params() calls ops->hw_free()), aborts an active capture stream
-with an XRUN even when playback never started URBs.
-
-When capture is in SNDRV_PCM_STATE_PREPARED, snd_pcm_stop_xrun() does
-nothing while cap_subs->state becomes STATE_STOPPED and its URBs are
-freed, so a subsequent SNDRV_PCM_TRIGGER_START fails with -EPIPE.  On
-US-428, the second capture substream usx2y->subs[3] is never passed to
-snd_pcm_stop_xrun() and hits the same -EPIPE on start.
+Moving the flags to knew.access fixes that bug and activates
+SNDRV_CTL_ELEM_ACCESS_VOLATILE on all EVO4 controls, exposing it to
+userspace and bypassing snd_ctl_put_verify() under CONFIG_SND_CTL_DEBUG.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206162856.3060=
--1-25031212351@stu.xidian.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206164605.3509=
+988-1-mrwillporter@gmail.com?part=3D3
