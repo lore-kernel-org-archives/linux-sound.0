@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521366;
-	b=tHelGM/IeuawlbbtZvI3KPEam03uOgYmNdFSBRD2Rh3jALMqCfJAtEe+Mug6YjwTbP8E
-	 NiTHMz7/AG0AXw3uenzli308j3rRDa9bl+VIPzj+0EYH1zbpCiRmvA0uNdwJWs783GJSI
-	 xyq9pV9bpALxBjNHHUNmpD+ZCOJO1vbDxIIoZ+HtkcruzS3RImqtTX7ptYWpTiO/Sba68
-	 0P5FMi3Fzvt6wh5NYHDogQ2oJyZiNZ0kAC+Xnxz753VJWwkcNqngGGo1XEVterIujNUXM
-	 KclBWM/oiULVbOw0RVtVmSkbDn43n4Y2gGaqzV3n8gLE7vb21pTvXo1yIJw1zyHzCeA==
+	t=1796525324;
+	b=Pjnf3xBWPLTL+qoZ2uqIJXDGcjBhY00JDSmllj6KUJObDr4f9TXX5ifZYbnlj02624QK
+	 yGwwQ/dwifCABjw5WhuS9sDKTLWDCJcRqYUKHYKpFJZ0mrGsX8iGlwdiaQtMu34G5Ao3B
+	 +y50sbsFUD40s9p+t/cMIyXtQ11ZYajAYeDz+iKE4QU3agKh4fyX/y0mr2thl8kOKD7Nh
+	 J9GCouaPn7YO+eXwJstM1sa1ZQc7RpGSrvxb06WcvwNj/9pRfF1r43h+XySmwn0GeiLZM
+	 ez2oxdGNoQztDpho+fsfUQPXjZl0fwfSDvr6Z/es6V00eoCs/1YN2pkQQBqgf2nsgPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521366;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=dzGJYvgRN0TiV2Unm11itGYZe5VXL3FTv7R76l7qDNg=;
-	b=FYnBZ5wXH2YndR8YjWm3eu4JA07kUDTuzfwYZfcKSF4d25b7XcLWywM+z9dllrE7iSRv
-	 fEqCLz85yMiHQjbv8AvsqIzMBOmqnrNeKWYmlpqOMNuHKS1BjNhTUrpWKrqsnOcaQsJGE
-	 zPTZGznC8R3thDAcILrB35SnIko9BFI10G7pStUCgumKLTCf+LNFV2uS27W6840w8/pLV
-	 ZStZMGaexQcte6eLIFRVPyu8d9VOjFmhUgOaL+OI7zSDhAKlh9VNQ5AqJgmr2jBOV5rLy
-	 VOfhXpQUSRw/ngy077PjvCTLZO1gD4GXw1LeioL8Xs1bfEcXxYyqien6A6Eivuo0dTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525324;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f2bQIS3QukFugw5jyRb81MoYHGwOtAbxqilKTx6ZK9s=;
+	b=IoZrWCn0oenfQEHCINiLPatmQPh3iRxkX+v+nGiShYQaSo07sPARfOZRefJEtgc4bxvf
+	 5gO5C8COAkeV/u22EuHYjvg0pEgo8KSHd0uAqeIWe3t6THT8ZcSwgYzD1NfmoqvsIi3Pm
+	 CbHnouyfIZ5DsqTvFOWKX8gYbYhZ68f5F6ulduer6TLBF3dLcMjdnfC6svtt95uXAnueL
+	 GDJHLogxzuCE7nxD4Tm5SxgsonD0R2sEwyuL5XdvOANexX0YnMGf2rfHVhyvmBBfJSWTH
+	 LBioCO6wmFruUBqUpUMr7DuqcvSxUHZHhpTnaGRIiYMnzkmDNxlGcfMS2myN7I2g5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=emXZCDso;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O8gAxMVi;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48059606A68A;
-	Sun,  6 Dec 2026 01:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48059606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8C5606A322
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 02:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=emXZCDso
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb37d48;
-	Sun, 6 Dec 2026 09:42:35 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: lgirdwood@gmail.com
-Cc: broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	ckeepax@opensource.cirrus.com,
-	patches@opensource.cirrus.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O8gAxMVi
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so1038796a12.1
+        for <linux-sound@vger.kernel.org>; Sat, 05 Dec 2026 18:48:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796525323; x=1797130123; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f2bQIS3QukFugw5jyRb81MoYHGwOtAbxqilKTx6ZK9s=;
+        b=O8gAxMViVEWply6xdrzkN0VCzWevxMyAZNZXo4R1g+sme/g0wIYZtV/uUn+D/uVgmr
+         dElCyzEvJoCSepJjwWagqDu9tHouWga/mNIPw3/8Dz4RsXw31LXEbAtccj+/LjJk06QR
+         guleQHH6MSLJNfjCorbp4gu/+btnws7FsCk31KykngRToj9PH6liDQRYn+EqsuyvHn4e
+         wY73m8MtZJrSSq8i2h8Q7y1GdK15RRiWzGSvfoGx/CWbPzLZRQlZZ8+QOoGWSUPhTfjq
+         moZdzGuFh62s0dgM2ZcvKgl0H6yWuNj84aFy/oeTmNduR5End4xr+HvM64rQqChPUUsc
+         gDYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796525323; x=1797130123;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f2bQIS3QukFugw5jyRb81MoYHGwOtAbxqilKTx6ZK9s=;
+        b=25uZOSdGpGo2yKeI5lqvLVMx5JnXRNq8aZX6U0oe9QpFpOxgoXmuLogiixq0HTxyp1
+         DWeUk4qN3xM4KrlxUZGW/BLBmEzwJXM2aBRPUthLDv0BsLgzulLNw6Ufo0QlaMfpRYbW
+         PXBKVBLglSNNpcvBGtqhIxK37dVPa1ZYYu3AIkq+twYGbeXo6kIC5j96hj/7nDuRqGco
+         i/IjSehaqeHP/PD4xRI431fz9mqaPqMLadFXvlzQy0Mjvh6+TWnLJNtnfEjJUcLngrtu
+         1y/mDwiGrOVaU5iGje2zUHuW7BuI4hM0i3MPEz8wxvc38gLXYNSuJpD4EYKWEbhj7+Jb
+         VrGg==
+X-Forwarded-Encrypted: i=1; AL+hErHKoYWuEpvBB8J99+mKRv7NIV9bbn1cB6kNY+4YnJjRISS6JVkYvvwP5J3i/1euJ0I41x2Y5K8HQAvxCA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WRC7pbQetQbOn3UwLrkOqcGtLAxNrt2qjwpXzIYefLdgsZiu9
+	fMAovz8gYxOPyMa/hohBwGtwbLtXwdjt5iVZXzbMD4n2o6tyiuhk40ji
+X-Gm-Gg: AZFdTZcSg++SpsgYQ+vq/aw0z/8m7bqoKEF12CAN6n1Ggp2TJDlYyuVcdkrwsrKKx52
+	DDJ/QT+fpUjmhgv9gTrRMAYVARUlUi3nMQS2t/0XySKSGD/bl689Di3eW/ddUld09gBBJCvLn48
+	hrNll+iraOpQIrvaCdDeP5NqjCeBfOWaL5sLwV/M/tOYcNGNG0uVr9mkKqGPdzoRzJftzq4ylbc
+	6CucIvoFSp0EXIIQd/niSyZzLwG/uUDJy3cf1g4I2p6qpZoTYqXcv9ajJMygLtOVP1xnjvSaQh2
+	E2laKjY86G+Br1u7D5qg2fwm2G4EADW+orT8Acqo4MciQHKaVkCcXsVrH4PucsrC6ybV8BSvFUl
+	5WUqznnjk1SHDNmT3tCWQespoOVTMWcx4S5Vbf5Wo8owjf3VbjqUFSAf7SsA9fg3tNTPGBLd8ME
+	6cxxYqM15ZqGh/ZQUpBKWbLox9POTczx05WFAp/2+XOcP22ws761cW5zHzpaRpwYDFS7ZUr5qi5
+	5s+8mMu69HUEm4eCrxWBGK3MOUuum91qnXGo1EvFSWXW7j31Lp8SNGwfio2A7Toinohf2jJzamr
+	QVlSGHoP8TXiVwomz+pkQNmnK2XOksccrKvDMiPj4szCjtbCNR/qaFFbh6mfBAjZsjHH1OnweID
+	mOw==
+X-Received: by 2002:a05:6a21:687:b0:3f8:87a0:9267 with SMTP id adf61e73a8af0-41562323f9amr6720550637.62.1796525322825;
+        Sat, 05 Dec 2026 18:48:42 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm37523a12.29.2026.12.05.18.48.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:48:41 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	rafael@kernel.org,
+	Mark Brown <broonie@kernel.org>,
+	Srinivas Kandagatla <srini@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	dri-devel@lists.freedesktop.org,
+	driver-core@lists.linux.dev,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: wm_adsp: Fix potential host buffer region leak
-Date: Sun,  6 Dec 2026 09:42:34 +0800
-Message-Id: <20261206014234.3413193-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-arm-msm@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH v3 0/2] component: fix match add failure handling
+Date: Sun,  6 Dec 2026 10:48:31 +0800
+Message-ID: <20261206024833.37825-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,48 +107,38 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2490468e203a2kunmd244303398ab6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGBhCVkJJHxlMT0IfT01LT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=emXZCDsofcW/NLqXvifQxIHNUD20n/qQZaWZYv/N0YGL4sqy0KquvORJh5QeyaUKv3eRMpzAsCTNaSYuYCYoAbpcCUFLrqFeCpzFD+cFu+t1yjigQa2/EBCfQPyXtuO7k2m713/dRXYjAuwsV6mpBMhrAWpssb25vXfTuCZE0ow=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=dzGJYvgRN0TiV2Unm11itGYZe5VXL3FTv7R76l7qDNg=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Hi,
 
-wm_adsp_buffer_parse_coeff() populates the region array before checking
-the buffer version. The unsupported-version path frees only the outer
-buffer, which has not yet been added to the cleanup list.
+v2 fixed component_match_add_release() allocation failures in individual
+ASoC codec helpers. Review pointed out that the underlying problem is in
+the component helper: component_match_add_release() has a void interface,
+so callers that pass owned data through wrappers such as
+drm_of_component_match_add() cannot reliably drop it on failure. The same
+error state can later be passed to component_master_add_with_match(),
+which dereferences match->num.
 
-Free the regions on that path. Population failures retain their existing
-local cleanup.
+This v3 moves the match-data cleanup and ERR_PTR handling into the
+component core. The wcd938x us/euro mux cleanup that was previously
+bundled with the match allocation fix is kept as a separate patch with
+its own Fixes tag.
 
-This issue was found by our static analysis tool under development.
+Changes since v2:
+- Replace the per-codec match allocation checks with one component core
+  fix.
+- Split the wcd938x mux cleanup into a separate patch.
+- Route wcd938x_populate_dt_data() failures through mux deselect as well.
 
-Fixes: 0f1d41a85bda ("ASoC: wm_adsp: Make compressed buffers optional")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- sound/soc/codecs/wm_adsp.c | 1 +
- 1 file changed, 1 insertion(+)
+v2: https://lore.kernel.org/r/20261204125837.81419-1-zhiqizhangg@gmail.com
 
-diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index b8f3035..b149e4d 100644
---- a/sound/soc/codecs/wm_adsp.c
-+++ b/sound/soc/codecs/wm_adsp.c
-@@ -1618,6 +1618,7 @@ static int wm_adsp_buffer_parse_coeff(struct cs_dsp_coeff_ctl *cs_ctl)
- 		adsp_err(dsp,
- 			 "Host buffer coeff ver %u > supported version %u\n",
- 			 version, HOST_BUF_COEFF_SUPPORTED_COMPAT_VER);
-+		kfree(buf->regions);
- 		ret = -EINVAL;
- 		goto err;
- 	}
+Zhiqi Zhang (2):
+  component: release match data on add failure
+  ASoC: codecs: wcd938x: deselect mux on probe failures
 
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+ drivers/base/component.c   | 17 ++++++++++++++++-
+ sound/soc/codecs/wcd938x.c | 24 +++++++++++++++++-------
+ 2 files changed, 33 insertions(+), 8 deletions(-)
+
 -- 
-2.53.0
+2.54.0 (Apple Git-157)
 
