@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.86.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796564988;
-	b=VHEli8V6z70tNz97cEHe+1H01azdWgTSlTIgWtKboaYdIZ4XGtW0/rMDJ13Bd5qZhRaU
-	 OzPZTATeCysDLDVQ1Bbiw71p5gBky32QkCIEOAJOB99wv1toKEejrpExONtPTdMqbuHAz
-	 H0apgmMajooS/FP+I0Gh+yrNs8VzcR13++IfLBuqF4QuM2LWXNOr0lAZ4XCxctjpkFaSG
-	 Dbz+Kjle03XovRzAQ1b1MrZm/uJrg6WJ05XhZ0WBSA/uwdf+CDmzb+h39nT1A6/6WWjRc
-	 8vhhlmtRPOm7qPi6Fn+wuQVOILPySWKn54Q//rtk2CvvYfWwl5DPK82O34VfLx8kgqQ==
+	t=1796569031;
+	b=PWBLQBxh5NagbuoEQcK4WJdzFKK8yaDxjy26lO/1C/KLOkPBoiACcDZopOUXRDH7GYTv
+	 /GDNsBd2ncTKqCIRk+7B0VxN4bUPNoh3Edu+tTRJXymkgsL1lU7i/D+VsXHdJaixkwBEn
+	 Wk7DAkLmRonkC8VtM5INoL+hHKS8EUXbE/ehW/yh0adGCmreBHemGEBepaQ8M8lNOngpO
+	 aOMQJGYsSldZpk65BydZmYaXwMyTNhrvGQI6k03rihXKGluDVZ36ErN4Xny377bxb2xXu
+	 t2aMlJc/gzue3aRGXzr2Bo08oYHWQhv8zamZvr8GBp4oV41zmI5JdHDAQk2ZR88YsGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564988;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DiAPhSBaaD0t9qbXAUntrHjCjpov/Fk8bbxmd88N/x8=;
-	b=0J/0m/K8z+PYk34iXqmvZFCFXKolYgyWDRjHwrH3eQG6l8Qc4th7VAT/EtUmuuCjjRmx
-	 lH52/qTSE9CH7rISfaRbIohhOVUjrp90CVWutG2yLCRWaZFOBWY5C8FYxnOKjPR/LJHzd
-	 sjymzbYKEsOXHYb539M2vSwRO20EJQL4YGBwkP0YehzlHQGy4GtTE2mMFKJyuIstZ1o/D
-	 Y11sVf21vW/XzQz7Tcb00zRyJOmeixK9DG53ozJSVybQ+n6NIryFgukWLrT+UEtld6Qoo
-	 qGNuHCHTuSUeoGHdE3ViJ2EsAc1ox+gqRRDE6lKM3Ge07ALoYI6VYi+Jk8Jetptzm2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569031;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Mailer:X-Last-TLS-Session-Version:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nSq5+MUTYs6cBSuUEXOzOTUfUXRX7crroDxdMP9B6P4=;
+	b=ZcWAY1qUzubLLUNAw796y1PWHuOI8u6tpWyVLBGj8XVtt2AGmsi4b+st3GgeC8HTtO2P
+	 aSIxjoO1yqThsLidCuZMZ509EkrJrV3fMKTowKPeoX8iFydY2cPsCuw8e/ddULRI7U/tl
+	 GUsDMS09l67i56Y9QW8Oqxl+Iimpv5v3M1EhU03KH/cnAX6knNQ7UxxxsWOA21rxFl+OG
+	 sA5/gy0maU2iOR0Gs+L8kAqAbTkwwGF5xeDPvrcX8Q2PKrAAxl59X4bSwxienmwsh9ATW
+	 YKKa0qUC7h6Jk1BBvIHbpCiyCzFL6fLKNi65koYl5CZ8UlcSr7zvSO9eGrpKiJpMHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV8fyaot;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=salihefee.com.tr;
+	spf=pass smtp.mailfrom=em1089209.salihefee.com.tr;
+	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=MsFUUG9R;
+	dkim=pass header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=VPOBbCH2;
+	arc=none smtp.remote-ip=158.120.86.15
+Received: from e3i527.smtp2go.com (e3i527.smtp2go.com [158.120.86.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D207B606A33F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 13:49:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D256606A321
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 14:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D256606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=salihefee.com.tr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1089209.salihefee.com.tr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV8fyaot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A23A1F0092B;
-	Sun,  6 Dec 2026 13:49:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796564988;
-	bh=DiAPhSBaaD0t9qbXAUntrHjCjpov/Fk8bbxmd88N/x8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=FV8fyaoteKNweLdFcrRsOK/o0SVnC5MWjDm34xX1CDvRqz/Hm6Q/hlMP1BSnhQtDR
-	 6Htx/qzMzZBaInhqaFODhOs7qJjddD7HAf3GNTPngrSIoUEsNclO+MUGaS5wzF4eoV
-	 3vzA0kEtyalYxyV5lDfdIts86E96yWkLnfehnqEckxsJGD6kWPO2g3ivH3j0QwPw7t
-	 0345jcgeH93IznRcp3kJEtQ7aenk0MGIdQLXVlaX2b5wyDpzlQL2+Sda/lP6XBHxX/
-	 TabzktX8hWF09+TPa12EK/XW+tb+hPjTLiAaEFmNARg7p/x91P7WXaYo0YaIER49NL
-	 bsi8OI+jOb7SQ==
-Message-ID: <sashiko-outbox-252459@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] ALSA: pcm: oss: Temporarily unlock during
- readv/writev calls
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261206132511.2045464-6-tiwai@suse.de>
-References: <20261206132511.2045464-1-tiwai@suse.de>
- <20261206132511.2045464-6-tiwai@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:49:47 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=s1089209 header.b=MsFUUG9R;
+	dkim=pass (2048-bit key, unprotected) header.d=salihefee.com.tr header.i=@salihefee.com.tr header.a=rsa-sha256 header.s=dkim header.b=VPOBbCH2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
+ i=@salihefee.com.tr; q=dns/txt; s=s1089209; t=1796569027; h=from :
+ subject : to : message-id : date : list-unsubscribe :
+ list-unsubscribe-post;
+ bh=nSq5+MUTYs6cBSuUEXOzOTUfUXRX7crroDxdMP9B6P4=;
+ b=MsFUUG9RHTj13tdQqGiA3I4oPsiESxwHZPFah1gLt5GTSIRbFaHE4P6NgQWqimayiSRCQ
+ LeTvfoi7FuKwS5VbeDy+fqcWE1b7YU7KCtXmpUa+epIb21Hu33Oht6c/rGS8SegEe35Np3m
+ 0DvdfXsrT6GFGpTomIUckdgx0cuV9/7HqM3nHCtoP57IgdgvSmSg3Tg8gJ8IblkpEbM7nuA
+ 7FJH71q/3yXaN/hn93GdOOgan+fHpCtygX8bhmg0gN4Lv8/0SacfIz3ZFiIXuDuq9NBcBzn
+ vx07A1xDAkjAuVLRDJyPRsjg9fdzlRNuAqlbuQh4AqOI7TfeezSWcuIBM0bw==
+Received: from [10.4.248.177] (helo=mail.salihefee.com.tr)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.1)
+	(envelope-from <mail@salihefee.com.tr>)
+	id 1xaDfl-4o5NDgrfVE8-qk85;
+	Sun, 06 Dec 2026 14:57:05 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9CDA511E8E2;
+	Sun, 06 Dec 2026 15:57:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salihefee.com.tr;
+	s=dkim; t=1796569024;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=nSq5+MUTYs6cBSuUEXOzOTUfUXRX7crroDxdMP9B6P4=;
+	b=VPOBbCH2ifNOVgSNZJCKNJMZp8ADunrjFjXDjZPk55qyApMQtWb3a6UtjPkt/QxHuOT15c
+	PCWg19Qgmjj5aknp2NK/d8oNjNfx/SbtdOwzMLwckfIiO9O+hNKfq7HLrqLWhHuf6z/tQH
+	YQGYRpgPjRlcmiPtro4ZtwpiMMfeLV2YrnFpqVMOjysbymXSQVEkHx8wt0PhhwmpTqrB47
+	m0dIBlV8tDpT9Xa0+3nsd/qB2t8D/n9eRhm1ZD+Nn2oVMNBBdRoHKHvtRgYuOVYo7Pz0s3
+	FFBxZ14Ceh8lb8kRUCfU+39LJyPg8nnLGQOz7dOwCXoOTc9Nmq4PxWwPYmlB5g==
+X-Mailer: git-send-email 2.56.1
+X-Last-TLS-Session-Version: TLSv1.3
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1089209m:1089209aGlEsXh:1089209sXwS77O0k3
+X-smtpcorp-track: tUyqjQuTsXkS.V6us9X3-3kma.BvQfLQDDzZF
+From: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>
+To: tiwai@suse.com
+Cc: =?UTF-8?q?Salih=20Efe=20Erg=C3=BCr?= <mail@salihefee.com.tr>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: Limit microphone gain on ASUS UM5606WA
+Date: Sun,  6 Dec 2026 17:56:51 +0300
+Message-ID: <20261206145651.21005-1-mail@salihefee.com.tr>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,180 +84,109 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] ALSA: pcm: oss: UAF in snd_pcm_oss_mmap() during unlocked
-  transfers
-- [High] ALSA: pcm: oss: size_t underflow and OOB in
-  snd_pcm_oss_write1()
-- [Medium] ALSA: pcm: oss: plugin buffer race during unlocked
-  writev3()/readv3()
-- [Medium] ALSA: pcm: oss: deadlock in snd_pcm_oss_sync() holding
-  params_lock
---
+The ASUS Zenbook S 16 UM5606WA (1043:1df3) exposes internal microphone
+boost settings up to +30 dB alongside ADC Capture gain up to +30 dB.
+Using both at their maximum produces excessive gain and distorted speech.
 
-commit 643a5a6f3ff9aed433bba210524398142881f904
-Author: Takashi Iwai <tiwai@suse.de>
+Limit the internal microphone boost to 0/+10 dB, preserving the native
+10 dB step size, and cap ADC Capture gain at +24 dB. Apply the same
+Capture limit to all three ADCs to keep the shared capture control
+consistent. Preserve the remaining amplifier capabilities and the
+existing headset and speaker fixups.
 
-ALSA: pcm: oss: Temporarily unlock during readv/writev calls
+Multiple combinations of Capture volume and microphone boost were tested
+on the target laptop. Capture +24 dB with internal microphone boost
++10 dB provided the best compromise between speech audibility and
+clipping in those tests. Higher settings caused more clipping, while
+lower settings made normal speech too quiet.
 
-This commit temporarily unlocks runtime->oss.params_lock around
-snd_pcm_kernel_writev() in snd_pcm_oss_writev3() and around
-snd_pcm_kernel_readv() in snd_pcm_oss_readv3(), matching the temporary
-unlock in snd_pcm_oss_write3() and snd_pcm_oss_read3().
+Capture gain is shared with the headset input. Headset recording remains
+clear and sufficiently loud with Capture +24 dB and Headset Mic Boost
++30 dB. Automatic switching between the internal and headset microphones
+was also tested and works correctly.
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index ee5252fee0920..efcd1ee2b06a7 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
+Signed-off-by: Salih Efe Ergür <mail@salihefee.com.tr>
+---
+This is a separate gain-limit change on top of the UM5606WA headset fix
+accepted into for-next:
+https://lore.kernel.org/linux-sound/20261205184201.7530-1-mail@salihefee.com.tr/
 
-[ ... ]
+Built and boot-tested on an ASUS UM5606WA with the combined gain limits
+on Linux 7.4-rc5. The kernel reports a Capture maximum of +24 dB and
+internal-microphone boost settings of 0/+10 dB. Internal-mic recording
+was tested with the local ALSA profile override temporarily removed,
+confirming that the limits are supplied by the kernel.
 
-> @@ -1293,7 +1294,9 @@ snd_pcm_sframes_t snd_pcm_oss_writev3(struct snd_pc=
-m_substream *substream, void
->  			if (ret < 0)
->  				break;
->  		}
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		ret =3D snd_pcm_kernel_writev(substream, bufs, frames);
-> +		mutex_lock(&runtime->oss.params_lock);
->  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
->  			break;
+The submitter compared multiple Capture/Boost combinations, including
+Capture +30, +24, +22.5 and +21 dB, and selected +24 dB Capture with
++10 dB internal boost as the best compromise between normal-speech
+audibility and clipping. This does not eliminate clipping for every
+speaking level: the final 20-second internal-mic take still reached full
+scale, with approximately 0.0092% of samples meeting the analyzer's
+near-full-scale threshold (absolute normalized value >= 0.999).
 
-[Severity: Critical]
-Can unlocking runtime->oss.params_lock here (and in snd_pcm_oss_readv3())
-allow a concurrent snd_pcm_oss_mmap() to free the OSS plugins and
-runtime->oss.buffer while bufs and *bufs are still live?
+Two ten-second headset recordings compared Capture +30 and +24 dB,
+keeping Headset Mic Boost at +30 dB. The +24 dB recording had no clipped
+samples and a peak of -1.41 dBFS; the submitter confirmed it was clear
+and loud enough. Automatic internal/headset microphone switching was
+also tested on the combined kernel and works correctly.
 
-Unlike lock_params(), snd_pcm_oss_mmap() never checks runtime->oss.rw_ref.
-Since commit "ALSA: pcm: oss: Change runtime->access properly on mmapping",
-snd_pcm_oss_mmap() unconditionally sets runtime->oss.params =3D 1 and calls
-snd_pcm_oss_change_params_locked(substream, true), which frees
-runtime->oss.buffer and all struct snd_pcm_plugin objects (including
-plugin->extra_data and plugin->buf) via snd_pcm_oss_release_buffers() on
-error or during reconfiguration:
+These are recordings from separate spoken takes, not calibrated acoustic
+tests. The selected gain limits reflect testing on this laptop.
 
-CPU0                                  CPU1
-snd_pcm_oss_write1()
-  atomic_inc(&runtime->oss.rw_ref)
-  mutex_lock(&params_lock)
-  ... -> io_playback_transfer()
-    bufs =3D plugin->extra_data
-    snd_pcm_oss_writev3(..., bufs)
-      mutex_unlock(&params_lock)
-                                      snd_pcm_oss_mmap()
-                                        mutex_trylock(&params_lock)
-                                        snd_pcm_oss_change_params_locked()
-                                          snd_pcm_oss_release_buffers()
-                                            /* frees plugins & buffer */
-      snd_pcm_kernel_writev(..., bufs)
-        noninterleaved_copy()         <-- use-after-free on bufs / *bufs
+One point I would appreciate guidance on is the shared Capture cap. I am
+not an audio engineer, and these limits are based on testing my laptop
+and headset rather than calibrated measurements or multiple units.
+Although +24 dB Capture worked well with my headset, reducing the shared
+maximum by 6 dB could leave less gain available for quieter microphones
+or less sensitive headsets. Would you consider this Capture cap
+appropriate as a model-specific kernel quirk, or would you prefer only
+the internal-mic Boost limit, leaving Capture adjustment to userspace?
 
-This already affects snd_pcm_oss_write3() and snd_pcm_oss_read3() on
-interleaved mmap-capable devices, and this patch extends the same race to
-snd_pcm_oss_writev3() and snd_pcm_oss_readv3() on drivers such as
-fsl_qmc_audio that advertise SNDRV_PCM_INFO_MMAP_VALID and
-SNDRV_PCM_INFO_INTERLEAVED while constraining access to non-interleaved.
-On capture, snd_pcm_plug_read_transfer() also invokes freed
-plugin->client_channels and plugin->transfer function pointers, and
-snd_pcm_oss_read2() copies freed runtime->oss.buffer to userspace.
+AI assistance: OpenAI Codex assisted with source review, implementation,
+build/test tooling, recording analysis and preparation of this message.
+Hardware tests and listening assessments were performed by the submitter.
 
-Checking atomic_read(&runtime->oss.rw_ref) under runtime->oss.params_lock
-in snd_pcm_oss_mmap() and returning -EBUSY when streaming I/O is active
-would prevent this.
+ sound/hda/codecs/realtek/alc269.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-[Severity: High]
-Can dropping runtime->oss.params_lock in snd_pcm_oss_writev3() leave
-runtime->oss.period_ptr greater than runtime->oss.buffer_used and cause a
-size_t underflow in snd_pcm_oss_write1()?
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1efc67e09a2c..ed6c8fa92b29 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4001,6 +4001,28 @@ static void alc294_fixup_um5606wa_headset_mode(struct hda_codec *codec,
+ 		snd_hda_apply_pincfgs(codec, pincfgs);
+ 
+ 	alc_fixup_headset_mode_no_hp_mic(codec, fix, action);
++
++	if (action == HDA_FIXUP_ACT_PROBE) {
++		hda_nid_t nid;
++
++		/* Keep the native 10 dB step, but exclude the noisy higher boosts. */
++		for (nid = 0x12; nid <= 0x13; nid++) {
++			unsigned int caps = query_amp_caps(codec, nid, HDA_INPUT);
++
++			caps &= ~AC_AMPCAP_NUM_STEPS;
++			caps |= 1 << AC_AMPCAP_NUM_STEPS_SHIFT;
++			snd_hda_override_amp_caps(codec, nid, HDA_INPUT, caps);
++		}
++
++		/* ADCs have 0.75 dB steps and 0 dB at step 23: step 55 is +24 dB. */
++		for (nid = 0x07; nid <= 0x09; nid++) {
++			unsigned int caps = query_amp_caps(codec, nid, HDA_INPUT);
++
++			caps &= ~AC_AMPCAP_NUM_STEPS;
++			caps |= 55 << AC_AMPCAP_NUM_STEPS_SHIFT;
++			snd_hda_override_amp_caps(codec, nid, HDA_INPUT, caps);
++		}
++	}
+ }
+ 
+ static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
+-- 
+2.56.1
 
-When snd_pcm_oss_writev3() releases params_lock during a partial transfer,
-another thread can acquire params_lock and reset buffer_used and
-period_ptr to 0 (via SNDCTL_DSP_RESET followed by SNDCTL_DSP_POST, or a
-concurrent write() completing the period):
-
-CPU0                                  CPU1
-snd_pcm_oss_write1()
-  snd_pcm_oss_write2(...)
-    snd_pcm_oss_writev3()
-      mutex_unlock(&params_lock)
-      snd_pcm_kernel_writev()
-                                      snd_pcm_oss_reset()
-                                        mutex_lock(&params_lock)
-                                        buffer_used =3D 0; period_ptr =3D 0;
-                                        mutex_unlock(&params_lock)
-                                      snd_pcm_oss_post() /* prepare =3D 0 */
-      mutex_lock(&params_lock)
-  /* returns partial tmp > 0 */
-  period_ptr =3D (0 + tmp) % period_bytes
-  /* period_ptr > buffer_used (0) */
-
-next write() with partialfrag:
-  buffer_used - period_ptr            <-- size_t underflow -> OOB copy
-
-With substream->oss.setup.partialfrag enabled, the next small write()
-passes the underflowed runtime->oss.buffer_used - runtime->oss.period_ptr
-into snd_pcm_oss_write2() -> copy_transfer() -> snd_pcm_area_copy(),
-reading out-of-bounds past runtime->oss.buffer and overflowing
-plugin->buf.
-
-[Severity: Medium]
-Can concurrent read(), write(), or SNDCTL_DSP_SYNC callers on the same OSS
-file descriptor race on plugin->extra_data and plugin->buf once
-runtime->oss.params_lock is dropped here and in snd_pcm_oss_readv3()?
-
-io_playback_transfer() and io_capture_transfer() pass the single
-per-substream plugin->extra_data array as bufs, with entries pointing into
-plugin->buf or runtime->oss.buffer.  Because VFS does not serialize
-character device read/write calls and params_lock was the only lock
-protecting the plugin pipeline, a second thread can overwrite
-plugin->extra_data[] and plugin->buf while the first thread is inside
-noninterleaved_copy().
-
-Besides corrupting the shared plugin buffers, noninterleaved_copy() reads
-*bufs twice without READ_ONCE(), so a concurrent thread clearing a
-disabled channel slot can pass a NULL-based pointer to do_transfer().
-
-[ ... ]
-
-> @@ -1327,7 +1331,9 @@ snd_pcm_sframes_t snd_pcm_oss_readv3(struct snd_pcm=
-_substream *substream, void *
->  			if (ret < 0)
->  				break;
->  		}
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		ret =3D snd_pcm_kernel_readv(substream, bufs, frames);
-> +		mutex_lock(&runtime->oss.params_lock);
->  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
->  			break;
->  	}
-
-[Severity: Medium]
-Does snd_pcm_oss_sync() also need to release runtime->oss.params_lock
-before calling snd_pcm_lib_write() and snd_pcm_lib_writev()?
-
-sound/core/oss/pcm_oss.c:snd_pcm_oss_sync() {
-	...
-		if (size > 0) {
-			size =3D runtime->period_size - size;
-			if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_INTERLEAVED)
-				snd_pcm_lib_write(substream, NULL, size);
-			else if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
-				snd_pcm_lib_writev(substream, NULL, size);
-		}
-unlock:
-		mutex_unlock(&runtime->oss.params_lock);
-}
-
-After commit "ALSA: pcm: oss: Fix races at preparing substreams" moved
-SNDRV_PCM_IOCTL_START and SNDRV_PCM_IOCTL_DROP under params_lock in
-snd_pcm_oss_reset(), snd_pcm_oss_post(), and snd_pcm_oss_set_trigger(),
-a full playback buffer in SNDRV_PCM_STATE_PREPARED (for example with
-trigger disabled via SNDCTL_DSP_SETTRIGGER) will sleep in wait_for_avail()
-while holding params_lock.  This blocks concurrent start, trigger, or
-reset ioctls until wait_for_avail() times out or is interrupted.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206132511.2045=
-464-1-tiwai@suse.de?part=3D5
