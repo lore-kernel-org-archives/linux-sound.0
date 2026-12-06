@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796553057;
-	b=RBsZIQub12LLslrS5/8bTeVQYxDlc8gRui98sJqys0pN4JCVsn8JZVneJLGFokP+VzQH
-	 MFbURuBIfR/tdtH7ySFRpnDt74BAgcTS4L5CKE8C4mkYtaLkAj+ufpJUzA/KhHihICDZb
-	 C/SE+t8aeasfUmaEp0L6RZEI+c/SZHAPBRYLGPI2DpHHrIR9VfRLncA8T1Qq6MwvvO9j/
-	 efjRz8HShElZHlJAX+8HTs6p8oVe3HLIb8y8WpOhu1pHMzTAlOaf9fsJ8AstyXEh6ObKd
-	 t1AoVnioWajH/0XvFOkd+VwuqPaTkvUNyyZGIjygxjnk4fmexdZ/XlO1rlwVCBih5SA==
+	b=rgedIapo94S4h7lD6w1eceBn9dEIiKM53MyFLHsyrWjgNbEb4u0/e8hY2buhNlWuoVIL
+	 l50f4qkFqNKW/t0t6X+tLKZ9LSt/zpch9ijuDd6t+yV05ipC+3pLUi3ASGmuBAreNTFtY
+	 ge+OMynLVzjJIRbz9/Xzr5CkUHJ+p0XoCwCbkOToZq9gwZT+y97bNmUO9ZnPKPYUbBWxl
+	 pofmOT4TnzjYEv+6SHwrG/cPgo/SyuzJ/m8fQhcHI2PXvP35IeO89fqClMEVYwoTBuYcm
+	 rBd65PzuLLJSc/atDcOkj2uofLcpVzIGDie+DyVEUjp1uSpm2oGrExeUxg5jxVMn40w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796553057;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9RV3ukNYYhrMSob6Esval/L+SH9ZfK9wVxCGs+SZ5bo=;
-	b=2pCnK0G/wBzeIKdWfyxJNYcHtN2IsJHDlr78Gr6np/k2SDoYTLDHCCS/qpExv9gTBzVz
-	 eiClmvDgTmCbqMXxZGlvdzmyG4XmJbOyobruiqIFUmOCPmNFbsYOFUoJKD2MWt+r7rl6Y
-	 pGnTkYIdUbMU3MMJeSe0w00NtIqS2j2LJMnmVt905coxGMEFXaGvCuLxnt0TRga9aXmQA
-	 mqfSCJVVnjSXDK+DeconJ6vPkD80S6FYDiQLDufA0aTH9Hsj2cKnmHGNYcwDnKiXJClD/
-	 FjgxnmZ5r1iOWTOcU9IkQ/+1uVqyDS+cCXJgUurpubWYSuimJAWkxvJo5y4NbiD4yEA==
+	bh=Us++M3Oz70LfBbqL0rmce9a8Co0cvSs5lvbMrhn546Q=;
+	b=N2NfvSRbE+6urS37a7ANdTGYpkRhriZYMEUhKoa4bUGtkQVP23m+mqrzWPtYL3BHUaxn
+	 pg5LSgIKJM/eZRR2FDTcISFCSugekd2BU2SNEvfld0a/QFyrnSHzYJ7ucoYFLYoMnYyBg
+	 nt34V4pCv1290vTK+jJKwBnW8MiYFSzMQh7Xj2/UF5gF9mHzqfngiVlCkwVFyuwLXXlZ1
+	 1amvMb5QMUTVPUahxj5uJq3EE6/HKVlbux65Zvri9tYDgDgmr/drIuqjFpKOGcm6eg5ZS
+	 g1WuLfnQaly9HBtv5j/TXlM1KekY1mDUr+UU12xgwkIktfSio2b6OpiSHpB8DeMTFbg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJAz1x7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ3BpH+x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A79D606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1AF606A32F
 	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 10:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJAz1x7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ3BpH+x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796553057;
-	b=XufI2SOh1L0PwFdpXX9EHhLYoMetgxMP5Paf+jrFd82BVQp15m88hEGMzeirT8+A6ess
-	 oU3yaGpGqKJLz0AWNOQb8ZnUjPSC8fI3G9hxsQVe9RQEFxq4xzvP9CjnLjqClq3qv5hKF
-	 V493g457IRClveHtXiKR05gTIbkg92tzVYYhqfbH5JMWOpDEbTS5E050YdEFoLo4YzoWT
-	 Zj/KjskuUTdKMk+t0mIMznsjxgavQo/Yh8B0unIyQ92tSv8879MsPVGjk+kSkkIIAcqSG
-	 +wo8Q/4L6JeAYQJNwYIgEQXygMe8ScGRp6FCdi+v5znsf9YsHDJKCzXBZV1fqpy0Ivw==
+	b=NWUE21dknKDCfLdEM4v0M6udnOssNaNm1thdN00CBYU59Srz34Un+Xpvm5eRxneLo/Ob
+	 lweMV+VVru7PrNFNioqWs0Ldm4CxaHzqJQtac1lTXiXka2lfItQkJslIdT1Dkg3d3mPwR
+	 e6aZmPykPwbQr5b9tOt9v8C4R08A3lHx3W5sZ90BER9jNlm/ms6EiG/Ef0cCjQSlMF4ca
+	 bryCTP6zAun/FP5sFEVYfwVLVfrJCSEXtEd4JCvWGiY4h9zMSENyJ3Di6+heI/riDakQ/
+	 nkynRrLuad9RjfOhU+z8rbG46ztIV/rCiF1E2OicGjjZvrG7aMWD9T3w5z6XN0YlIuA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796553057;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9RV3ukNYYhrMSob6Esval/L+SH9ZfK9wVxCGs+SZ5bo=;
-	b=jwSE9nciBDTLlb3TxkhsWZed+6gE85nwyKlnyy3L1rPb8uOWdPPD1xuq73wOG1nolwUg
-	 JPKwgWigybRGY8eQfuj+KnqKBaSHZ7l+Ei04+SUCMOqvHasnaJzqeE9hMekFvnAjUFSXL
-	 NfQ2GXYgwqUbmYx43szRCf4+/uvacUqzV8OMir/3kYM855oNFiRWMQgDYREg1qgfqmn0G
-	 hpwD1fTVTaMf0b4NN2MLkrtnrzW2iSkNud/0NLuj+BEDEGOyz+P/f68k1lPYBVYnFKt+v
-	 Iw3ho6nH7zhC6WOtn9OqKX8QnVbG0H/y75VJ9kcUVCqlVFpVo82O/VDsh1TEQOdRDLw==
+	bh=Us++M3Oz70LfBbqL0rmce9a8Co0cvSs5lvbMrhn546Q=;
+	b=zHBRWW8G9a0Mh1xq+z9IZX2U20daq139u5GxuuniksBD4c36utKA2RLolEpLgetKMfEM
+	 Obs/22bm7x08uzqwU22G0OP8zpMM3x7Op0FP5zZfLD2popRJSOXRg7SgxC5FGFkOAtjYe
+	 yT57fBAA80IDRCEssUHdKQVsBH6qpdjUkqdd3hKsFdhIFzCXL981SKm18x28LscBki6Gk
+	 z1DEm+yZ6agFwWcQi4XaJXIBq2cS/oV9+jQFvb9Bt87DKd8lYRrHfbhYX9NveCWb9Mt7q
+	 n5Ml3plRMuXdKEaI+CUmHv8A/ORhGbM39/nXGHQNT0wqZBdyK0HX4NBsR7WvKZa/55w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4288B1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 65CDD1F00A10;
 	Sun,  6 Dec 2026 10:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796553057;
-	bh=9RV3ukNYYhrMSob6Esval/L+SH9ZfK9wVxCGs+SZ5bo=;
+	bh=Us++M3Oz70LfBbqL0rmce9a8Co0cvSs5lvbMrhn546Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TmJAz1x7o6NHOd1rGJhwHZWhJpCbVNckf+x4dZTpnrXnXjFKxgR0Yj/1iLLdWRkLa
-	 IhF7a4OCLb1HM0p1j52qmkmm6XV0YI49YJfPlv1GdOsVWeImcIwQo+tFbeAvWsH4O0
-	 HZ6DPBesm/UGCQSPmOqQQZxE1BzCrmLa7RbyTOfBFXyp118uceOmVZt8qSvfE5ewrK
-	 SoE8ryKaXBC0kZNb4Eh2sTAdXOGJ4TtyeYhHX5EM3VsBdwS6iDLxrqM3Dh96g5VRUf
-	 7cO12LEW9ONsfSZUIR+4a2fYOVO/jiKLae61mpeL7+//4JnHqM6Dbx6wUhlTNQf0nj
-	 X/J33WSc1UCZA==
+	b=iZ3BpH+xsaEomiUhiv0XEEWc7CQGL4F8eK+iLARZ008lHIYb+LvAETyxZclPFvnJl
+	 0heyFSSQg7UzZl/sE9b/JYja8TcMFVE9yDhBC5tqqqzv1JO1BnIqvKCW+o8V90b/7J
+	 y2I2t4ITjkKHaHGe5YU6AVcB7tDcuDtcs3C9OIFfnJ0IDBzUiWAMf0zf/oYahPYQP/
+	 mjwGhojY3UDk64rFS1hczYJZgOSVimpnaoGTYPbd5atcMmdR2ZYGnLxIZIpF2Yajqy
+	 FbQgEA9+3ObBmIJ3TZHcYGo1JHBlqwgLl8HwW5/vNJUSffV6FFtJDelHBX1AgmxL/R
+	 COS8YXALSqbjA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C37B450705;
+	by lkml.kernel.org (Postfix) with ESMTP id E6BA750709;
 	Sun,  6 Dec 2026 10:30:55 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 18:30:56 +0800
-Subject: [PATCH v5 2/3] ALSA: bebob: bound the stream format entries to the
+Date: Sun, 06 Dec 2026 18:30:57 +0800
+Subject: [PATCH v5 3/3] ALSA: oxfw: bound the stream format entries to the
  response length
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-firewire-avc-bounds-v5-2-90b1f7e5ac3d@gmail.com>
+Message-Id: <20261206-firewire-avc-bounds-v5-3-90b1f7e5ac3d@gmail.com>
 References: <20261206-firewire-avc-bounds-v5-0-90b1f7e5ac3d@gmail.com>
 In-Reply-To: <20261206-firewire-avc-bounds-v5-0-90b1f7e5ac3d@gmail.com>
 To: Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
@@ -92,11 +92,11 @@ To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 Cc: Maoyi Xie <maoyixie.tju@gmail.com>, Takashi Iwai <tiwai@suse.com>, 
  Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796553054; l=1823;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796553054; l=3138;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=mLAuIV4tJ+j9UyyNU4b6zZNN8lvx5MNw2S7jRaVlPr0=;
- b=YqHKeEAoQhw2CkIZ8gNSDt/IuqWMgNbWE/AyGb9SXj4Mh4QLdv5Hs8MHvTFZrak+nQgTRzw5d
- 0PDHXWj/KqlAXjHn+Tznq/AMwCNHIkbyiSOLRh+GKv1aJz9PAPQNlYA
+ bh=G43bratzKxD8Fle7wcgu3G71WQXx0L2cFomrK9mit4w=;
+ b=mYqLU4MqIQArxSi6tYVdfnavUW9aLHdWZm4R/ncCD7JdKmXUajkQ9l/Y4nsZ9MWJ94k4qPhdC
+ E7kFb+miGtFBbYl3rVeue7XzRp4ku/8JGynNJCd1wY0rSCVpWe4z7li
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
@@ -107,53 +107,85 @@ Content-Transfer-Encoding: 7bit
 
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-parse_stream_formation() takes the number of two-byte entries of a
-stream format from buf[4]. It ignores its len argument. A count of 62
-or more can read past the 128-byte buffer. A smaller count can still
-read bytes that are not part of the response.
+snd_oxfw_stream_parse_format() takes the number of two-byte entries of
+a stream format from format[4] and never sees the length of the
+response. A count of 254 or 255 can read past the 512-byte response
+buffer. An accepted format is copied into a buffer of the response
+length and parsed again later. A count that needs more than that length
+reads past the copy.
 
-Return -EIO when the response ends before the entry count or when the
-entries do not fit into it.
+Add check_and_parse_format(). For an AM824 compound format it returns
+-EIO when the entries do not fit into the response. Otherwise it calls
+snd_oxfw_stream_parse_format(). Use it for each response from the unit,
+at discovery and in snd_oxfw_stream_get_current_formation(). The cached
+formats passed this check.
 
 Found with a CodeQL-based static analysis tool. Reproduced in a
 userspace harness under AddressSanitizer. Not tested on hardware.
 
-Fixes: eb7b3a056cd8 ("ALSA: bebob: Add commands and connections/streams management")
+Fixes: 5cd1d3f47a63 ("ALSA: oxfw: Change the way to make PCM rules/constraints")
+Fixes: 3c96101f1900 ("ALSA: oxfw: Add proc interface for debugging purpose")
+Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Cc: stable@vger.kernel.org
 Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 I used an LLM to help write the harness and this patch.
 
-v5: Check the length before reading the header, as Sashiko suggested.
+v5: Keep one parser and check the length in a wrapper, as Sashiko
+suggested.
 ---
- sound/firewire/bebob/bebob_stream.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ sound/firewire/oxfw/oxfw-stream.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/sound/firewire/bebob/bebob_stream.c b/sound/firewire/bebob/bebob_stream.c
-index 5850357cb3da..0cf6304028c7 100644
---- a/sound/firewire/bebob/bebob_stream.c
-+++ b/sound/firewire/bebob/bebob_stream.c
-@@ -714,6 +714,10 @@ parse_stream_formation(u8 *buf, unsigned int len,
- {
- 	unsigned int i, e, channels, format;
+diff --git a/sound/firewire/oxfw/oxfw-stream.c b/sound/firewire/oxfw/oxfw-stream.c
+index 5e36d7153a7b..ab17e4f81610 100644
+--- a/sound/firewire/oxfw/oxfw-stream.c
++++ b/sound/firewire/oxfw/oxfw-stream.c
+@@ -484,6 +484,18 @@ void snd_oxfw_stream_update_duplex(struct snd_oxfw *oxfw)
+ 	}
+ }
  
-+	/* The response should hold the header and the entry count. */
-+	if (len < 5)
++/* Check the format in a response from the unit before it is parsed. */
++static int check_and_parse_format(const u8 *format, unsigned int len,
++				  struct snd_oxfw_stream_formation *formation)
++{
++	/* The entries of AM824 compound should be within the response. */
++	if (format[0] == 0x90 && format[1] == 0x40 &&
++	    (len < 5 || len < 5 + format[4] * 2))
 +		return -EIO;
 +
- 	/*
- 	 * this module can support a hierarchy combination that:
- 	 *  Root:	Audio and Music (0x90)
-@@ -730,6 +734,10 @@ parse_stream_formation(u8 *buf, unsigned int len,
- 	if (i == ARRAY_SIZE(bridgeco_freq_table))
- 		return -ENOSYS;
- 
-+	/* The entries should be within the response. */
-+	if (len < 5 + buf[4] * 2)
-+		return -EIO;
++	return snd_oxfw_stream_parse_format(format, formation);
++}
 +
- 	/* Avoid double count by different entries for the same rate. */
- 	memset(&formation[i], 0, sizeof(struct snd_bebob_stream_formation));
+ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
+ 				enum avc_general_plug_dir dir,
+ 				struct snd_oxfw_stream_formation *formation)
+@@ -504,7 +516,7 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
+ 			if (len < 3)
+ 				err = -EIO;
+ 			else
+-				err = snd_oxfw_stream_parse_format(format, formation);
++				err = check_and_parse_format(format, len, formation);
+ 		}
+ 
+ 		kfree(format);
+@@ -664,7 +676,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
+ 
+ 	/* parse and set stream format */
+ 	eid = 0;
+-	err = snd_oxfw_stream_parse_format(buf, &formation);
++	err = check_and_parse_format(buf, *len, &formation);
+ 	if (err < 0)
+ 		goto end;
+ 
+@@ -746,7 +758,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
+ 		}
+ 
+ 		/* parse and set stream format */
+-		err = snd_oxfw_stream_parse_format(buf, &dummy);
++		err = check_and_parse_format(buf, len, &dummy);
+ 		if (err < 0)
+ 			break;
  
 
 -- 
