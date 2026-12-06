@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577035;
-	b=ItCeZpDwYoGB3Nxf7imbmi+zDTMAE090r7LXIk8HSz3Dzqrhlp1Q4h/ciYpKHstijTej
-	 zo0J2cKd0gQKvHx2YGkJgIdrVm6/2aMW1rfvAtDT7sJEi0bOmQe0PuAuseZ03mNSXXEpF
-	 BbC+Vq8qHjUgoZedE/eNz4hOMawfRnP5BYPbcB+Fqbv+zFlP8RdL2yv1UIdqIdxwW9/vh
-	 OMO7ikFik1MLkDs6kQNz8UpC7Mc/CumALZYjFd1JpKTBrq+2ZirXf92wlpX1x4hC4OyBX
-	 zgShX1WgbwyEVFQMcUel5vXOnx7HISm0oFgF/GaEfBnxBz3G2CGbB9cxw2/nS/oOYKA==
+	t=1796577421;
+	b=4CwcPetRpjpM8uU/rtbfVBwFYtqVreHCjmYX8aRDien4J15rGIKroHxY4wKi5XVyOE6O
+	 LPQpgNszhDvLw7Jx3Z3EdiG8PPNdVTpT3h2Vx3V0INJi5ZwxJi+PzJ4L1FGl9GCbcaYXw
+	 uEM3ws/ouA5jnrGdKQ3xLiRvWWZWsywNwESVN/qSHOKS5DwuJE+xbvlbgEqCto/Kir454
+	 wHxRvZl5Ntysz4Qi1F+7/vZgRdh3Iiqx9SiKzQRFqHP7UKy+w8DaAoh7lIf1PX9F3TwZv
+	 qkqAAZBO0O17h01O/opICvbJ96ikmkJkTZyvzyU1NUOY/ruz4bJD4LxCRpsEo5iLfsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577421;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YOuCZai4N/+iIHMOK50NqecixlkL7LsouFp93mX722o=;
-	b=A/83OaypHCcgH7R2XpErJy0RQaIqdY063Xs4JMOAAwg5vLAGU2dR7gSVTcmIllOLvmt8
-	 H9kjtDY6dKqcY3Adn0FgTu9phFVzEEbH02j8RFm9I1BXUnkVShgldGzeRmD/NdpiiRoeQ
-	 dQCBLgrjRbQypjNDymDDf2yqx3PiqDbJ5Qnjeoj99OY/cJW24IfqruujQK6ofGidK2vF/
-	 VkVGQ1eSk9RcRQdd8Mbvp8YvVjfuyCjUEM66rJNSfC/gKJa/qJWo6yE4oqSGMF7LYX+j2
-	 3Sx8D6eQxMm+pQDvgsmWMIs2lyxZ5HCVT6C1k/CzC53TJkw7s90brqDviGw3XvyPiMQ==
+	bh=mwQx5+GKzOrq2r55+gAWCX+oSeCYn140cRbNnRvPfqo=;
+	b=5ePaJkoVp0Ibe5tDkwNdgnGuMH6MalmCvcJgMtEizOVWrKLQr2hVYJ5lEOTbcWQnNo+X
+	 siyIkcZvXSUgtaaJEG0BTj2mnSsXBzXM3UZtIbNW0q4ZzZliwWDjtMxzVIJmMywJ6vDys
+	 M6grcgCAx2pN/5rv0Zda0+mVhCiQ6/TuynCUaYqZd7Bqt20SwYNeiEyFHkat2UHjXeyA1
+	 cvmNe1xX/fAG2LpsOjCK3AGtAugzjEIvpj9qioCieoseVDQfjMhiHVSS03Kv2ZnNyWqz0
+	 aIMla37rL+nrlTmPBD9bpfsMOBpEd9lsHvQ8mAob014tkARB2kaDPHLn/UFjNEbDVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrST8Xox;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4GqdtKR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E73606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 17:10:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31095606A31F
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 17:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrST8Xox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66E01F0092B;
-	Sun,  6 Dec 2026 17:10:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4GqdtKR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD97A1F0092B;
+	Sun,  6 Dec 2026 17:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796577034;
-	bh=YOuCZai4N/+iIHMOK50NqecixlkL7LsouFp93mX722o=;
+	s=k20260515; t=1796577420;
+	bh=mwQx5+GKzOrq2r55+gAWCX+oSeCYn140cRbNnRvPfqo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GrST8Xoxt2rTRo75U12y4xhtYWuJTxNXzA4biN4PA/ewvvNmhBDGKoJfcF2GGUeIv
-	 Y7ZGrrIQmO1oht/Ws9ws409BOYZ4AHWP+/hDNMDvEGUaqfNOtAocWKSkPY1iONhz7O
-	 xcc4HVxkbLolFMhgCICtthAP7tpNn1G2YUAXHMZaeWj/r+qOhDNJXUzFWMxdHBjE3V
-	 4Css7Dwky3s6FQ2fqGYbK9Px9pdklPopHFqNvQPXVLchJKpvjm6Ej8LC4f+3VDGy6A
-	 /ObhLjqZCUOGO74/XqdwotVI0fJDivr0lGob2B9fzTvrktgXp56Kg2W1a5BOZAvvFV
-	 /C8iKKf3hiHpQ==
-Message-ID: <sashiko-outbox-252608@kernel.org>
+	b=n4GqdtKR0i/BSrQ4taOwiZIccTnXN21Tt8yDrQWLLCDc+OA0jmVp4EGLwb2/GE3fa
+	 ADV88UGxR5clbElhZErgGZZpaRBvqS631StS0Tth8MM1HU2+gJiy0Xcq3OjTC6MRVe
+	 eSDMGHJRSmslAExbcyRdObvUlTyCnm23GvDcPMAQttehvGoSPTZ/xHFtMWOn56Ec2j
+	 i70mvq/cSdsel1jMPAeGGCmhdJFiD5Hs+F/ajBNXgiNp2mpvXpvFaEMmQjzGMhLY96
+	 OYnsEx67C4AhZWVhDCpKoRiDxWA2vUiVHX+K0QbG8duY+EOchWUgKe3LUdTm9foU0i
+	 Ai9EaWV+z/Qag==
+Message-ID: <sashiko-outbox-252619@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/21] ALSA: mixer_audient: Allow arbitrary boolean
- control values
+Subject: Re: [PATCH v3 12/21] ALSA: mixer_audient: Add control
+ initialization at probe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Will Porter" <mrwillporter@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261206164605.3509988-11-mrwillporter@gmail.com>
+In-Reply-To: <20261206164605.3509988-13-mrwillporter@gmail.com>
 References: <20261206164605.3509988-1-mrwillporter@gmail.com>
- <20261206164605.3509988-11-mrwillporter@gmail.com>
+ <20261206164605.3509988-13-mrwillporter@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:10:34 +0000
+Date: Sun, 06 Dec 2026 17:17:00 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,63 +63,63 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ALSA: mixer_audient: snd_ctl_audient_boolean_get() flips
-  non-hw mute channels
+- [Medium] ALSA: mixer_audient: missing resume hook for INIT_HW controls
 --
 
-commit e396510c6184077858601c87db9cb5dfc59db87e
+commit b5dcbd87ca2374ca459e14562c80ade5d5801f39
 Author: Christian Ruppert <arc@gmx.li>
 
-ALSA: mixer_audient: Allow arbitrary boolean control values
+ALSA: mixer_audient: Add control initialization at probe
 
-This commit replaces the boolean invert flag in struct snd_audient_ctrl_type
-with min.integer and max.integer holding the physical false and true values,
-and updates the boolean get, set, and info callbacks accordingly.
+This commit adds a SND_AUDIENT_CTYPE_FLAGS_INIT_HW flag and an init
+field to struct snd_audient_ctrl_type so that snd_audient_add_ctrl()
+writes initial hardware values for flagged controls during probe.
 
 > diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-> index 57d856d252716..4b20db9a82e24 100644
+> index 433bb5479d8ef..70ec3274a5e4c 100644
 > --- a/sound/usb/mixer_audient.c
 > +++ b/sound/usb/mixer_audient.c
 
 [ ... ]
 
-> @@ -359,16 +355,12 @@ static int snd_ctl_audient_boolean_get(struct snd_k=
-control *kctl,
->  		if (ret < 0)
->  			return ret;
-> =20
-> -		ctl_val->value.integer.value[i] =3D buf ? 1 : 0;
-> -
-> -		if (ctype->invert)
-> -			ctl_val->value.integer.value[i] ^=3D 0x1;
-> +		ctl_val->value.integer.value[i] =3D (buf =3D=3D ctype->min.integer)
-> +						  ? false : true;
+> @@ -533,6 +535,20 @@ static int snd_audient_add_ctrl(struct usb_mixer_int=
+erface *mixer,
+>  		return -EINVAL;
 >  	}
 > =20
->  	for (; i < nchan; i++)
-> -		ctl_val->value.integer.value[i] =3D ctype->invert
-> -							? ctype->max.integer
-> -							: ctype->min.integer;
-> +		ctl_val->value.integer.value[i] =3D 0;
-> =20
->  	return 0;
->  }
+> +	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_INIT_HW) {
+> +		int i;
+> +
+> +		for (i =3D 0; i < ctrl->hwchannels; i++) {
+> +			int ret =3D snd_audient_raw_set_one(mixer, ctype,
+> +							  ctrl->val_offs + i,
+> +							  ctype->init);
+> +			if (ret < 0)
+> +				usb_audio_warn(mixer->chip,
+> +					       "%s: cannot set channel %d (%d)\n",
+> +					       ctrl->name, i, ret);
+> +		}
+> +	}
+> +
+>  	elem =3D kzalloc_obj(*elem);
+>  	if (!elem)
+>  		return -ENOMEM;
 
 [Severity: Medium]
-Does this flip the non-hardware channels of Mic Playback Switch from unmuted
-to muted?
+Should controls with SND_AUDIENT_CTYPE_FLAGS_INIT_HW also be restored on
+resume?
 
-In snd_audient_evo4_controls[], Mic Playback Switch uses SND_AUDIENT_TYPE_M=
-UTE
-with channels =3D 4 and hwchannels =3D 2.  Before this change, invert was t=
-rue so
-channels 2 and 3 returned 1 (unmuted); hardcoding 0 makes them stay muted
-since snd_ctl_audient_boolean_set() only writes up to hwchan.
+When USB bus power is lost or the port resets during suspend/resume,
+usb_audio_driver.reset_resume invokes usb_audio_resume() ->
+snd_usb_mixer_resume() instead of re-probing.
 
-Mapping a default physical value of 0 through the same check
-((0 =3D=3D ctype->min.integer) ? false : true) would preserve the previous
-behavior.
+Because elem->head.resume, mixer->private_resume, and
+snd_usb_mixer_resume_quirk() are unset for Audient controls, flagged
+controls revert to their power-on defaults and stay uninitialized.
+
+Setting elem->head.resume (or mixer->private_resume) would re-initialize
+or restore them across reset-resume.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206164605.3509=
-988-1-mrwillporter@gmail.com?part=3D10
+988-1-mrwillporter@gmail.com?part=3D12
