@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582120;
-	b=GsONUV6zYEJs7gCBXQ+/wmgheU9lfLS19wFEybTA+ufRKu4/BZK7ihfj6FFyYlLg9jyX
-	 rXyZky1V9rPXjYEIo9bG4m2QoAvWdhT0E4eTnSJjHN0443vz0BimgEDVMn8sSAf+8LVzx
-	 gNj8dMwey5azkjlXQJjR+AzdiuX3z+Hp1vrqhQ0d0fcCuraxo6Eph39Bz2kE/yJVk8N8i
-	 D6dpnZN3gM035UVVNbv/Jh896a5dT6eZsgAp6UX1yjE4aeA7Kw/yP2nfZIOIfCN8cI1Am
-	 4VlCgqfCWgGclWuN7nCN4hn907kYTU3yNdjq54BFPSkROHl9cdePlXTyuX1QQOs4fkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582120;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:
-	 X-Hostingpalvelu-MailScanner-Information:
-	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
-	 X-Hostingpalvelu-MailScanner-SpamCheck:
-	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
-	 X-AntiAbuse;
-	bh=FsIbl97nRBGObXqyaUDKl/jyDphzAPlfqHZXJXJL7uw=;
-	b=fI48kvNFmApv+hdzvqztTavqIOuSpoYtwsEG9ADqx6BlPnAsWYy2f/Wha/vTLAj0C1CQ
-	 ++rbsoDhMS9D4rHQSX1lExEWd6QFAuz6eQgCOj5eh299siY5UVZ3K6FaauekStk+JxLTo
-	 aM2fn2JfqtmZ5Wywnk5S4HioB+YHkEtMFzf5zD1vvtiFKDNnW1b/KyhoGhP76MHlH/EgY
-	 gUqxJboaLbRgI4swoEa3JKlb0CU9lu1/5K4w8m1W32D+NXEv2k21WmpUNLHkMMck8Qf1R
-	 9jmFsMsb+pXT06UHn+X89xpmP4KivPE3PvcfvZg0yFeaJtI0qgMg1PpF8i/u4JhRqJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bitmer.com;
-	spf=pass smtp.mailfrom=bitmer.com;
-	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b="oKp/7VU+";
-	arc=none smtp.remote-ip=31.217.193.162
-Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796583172;
+	b=dSPkeNLWyo3vjjDzSWCGkyNKXrzMztE7v36Ntq5rKalnXd/TVezzV3xz6FNmUCMP8Ipn
+	 ptFWFgfXwTQjHtycuwPjI5JNxmJ/64AKFytQh2jA0MaNpZPAfEZyBv9wtZUofO68PLABM
+	 sZcF7WuxsK6oqxNFcJntrG5BKHrWUq/LcB8gzbKV777Nn4B8GsnY+8cHGdi0GZ18R/rIZ
+	 wfaL//NIRcElmkh7gCnL/HGDIHNenrN8B/E05wmcf2w16wjh7q67kZMuFQpuO4zSHZFIa
+	 115JsCBAdB8wWvEz4WGkSPli/zSHnXturYKMHZkUEgtSqiJ33OARk6myu53croQYcXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583172;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
+	b=MQCOJvya1r6X5expA1qSO1IK9KNg+t+1cffKuZC+rRvfhiD7/Erbb6SO3hhjMB40AqX/
+	 JkCWBvzeiw/hQ/1zphBQBcS0duBAF+t3eodFbNem1U7BWHMuupr61103q5YDQyGgza+vA
+	 pZBL+Yn6cOkvq6gk4m+kHrTXtJX6Sa21RHQeceUJYi2XC9Zv+R3d7s43KQSFfAMUKIUP6
+	 JDnm1ky3CTxda5HlACh5Kq0I/I4VqOQEZyYHwEKTE9Q7Z+tySJzOcGrVexmJdlXTIRyCw
+	 AwGliuwGP6akSsb36j5deJpHLtGCm7T3MDCJGHgi2UBZdEOWweVWOIDtS5sWvCWosFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f02syzmJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FB0606A31F;
+	Sun,  6 Dec 2026 18:52:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f02syzmJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796583172;
+	b=pUjDZ5B+EBxnY0nhw8y19FgAj2CzSmjfk51ZE24lolYXujFk5ob32SkEaaXQ3yb8Luy5
+	 TPdSuHxIFckBvpOKapNF3To899YhBN2U7/o7NQ7eOjTZ8rWq2R8o/LUWjb2gljiYxr8et
+	 0F203eI11+5KCUxBAB7Wc+v+DjRQETOAIdfjrdycNWxb/mJExY8rnGvcfaRzgzsWx7IvD
+	 ZVEKQezyLT3UNQWFRZR3V80OZ4XhZ8Jzn8JjO4Of8+l4EdLyb2CFRENqm//0h2/849K+0
+	 a61QN0E5CRQJhvG9GyPQREeScYfOdJTQiL7LxL5B5Yudbj0MI8E/xeZInp1Lnq2FaWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796583172;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
+	b=RCK1JsGuWA3AtKyI833YxCJRTH4ZorIC684XhDX7uged7g1B7tb4XIpeXLfibrteiwo7
+	 JOwBQ+hhmKxvwa6VC8oCE2CeUTCEAvRKSbmaUWb1GuYdoV+zS4cpO7jB6P7Ix8fAyF4pF
+	 TLHM3izL6Wp5Fka8R/UfRr+K7FFaDOmAcET7+7F44xdSwDdwmRm9+HRRSdZ+ntEPbyb/t
+	 QKthOlANaP8cCix8rcaKSxX/OpFHl3WUAVGQd4Pmjz13Y6xtd6Ewq2Vwr9RXEwJbn96WO
+	 uTYbrwwJtFXyu7oFsoAqHN9DwnW5oAzMfcvxvUw0KGx6cdBP4Ss6391xJlioESkIyJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF2606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 18:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEF2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=oKp/7VU+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=FsIbl97nRBGObXqyaUDKl/jyDphzAPlfqHZXJXJL7uw=; b=oKp/7VU+JrUt7+wUCqat/yP+xZ
-	fxHCS2jTFN7HPpTIr38G5Bga8tHPEyf8li0XDbkV1jZlNp9M7rjKiJLV3W2IYhjIbS8jo1AkNMaqT
-	p1jPQs0SOASEQrSS9OFZlNlc6ftS1OQ+3zglK/LU9BogsI6nFQp2X3HM7eua0XEiFMro86SwDCk/w
-	kWcoocQc4FsvzR2JnxCEG9xtDeKK2R1/4WI3oW9XmOIa0AzFef3MVVRKSs3a6Kj6LocJ2PbvZ8Au6
-	LURsvRr3XqJTGumeFAg7ktkO7sspPr+ftc+npXLXCmOpLKvpTkMH/lxkwdUaqmV7LAe7qxxViTNid
-	Piiv7Yew==;
-Received: from 91-152-151-165.elisa-laajakaista.fi ([91.152.151.165]:37066 helo=[192.168.0.12])
-	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.97.1)
-	(envelope-from <jarkko.nikula@bitmer.com>)
-	id 1xaH4m-0000000Gqfx-19hx;
-	Sun, 06 Dec 2026 19:35:08 +0100
-Message-ID: <4b2233c6-d1bc-49bf-b107-01e2c742808f@bitmer.com>
-Date: Sun, 6 Dec 2026 20:35:04 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id D62491F0092B;
+	Sun,  6 Dec 2026 18:52:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796583172;
+	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f02syzmJh1M2mD28yyDcqNLoshtApJKo2igSIXlWJbJd7iZ5jU0dhki8xWQGbZ5UK
+	 7std98BzyGEX8igrsL+joimZryHufaa596XEwZeem8zK83toxh9RYWEE27ZsezBPpM
+	 uTIregPCpFXoAP5Q9ohNKFaf7SbMuk7klcsr09RdZWh+Wxl9P77ryFwGY5fGVG7eBk
+	 ofjdzPVqTp8Iy2JdHSVwBBujGVdF7jlze0Y9aDdJI2AyDvPSUhGBsJIoaYfTyCAeNG
+	 rW4yl8ET16pnRggZkbt0wbIL6225nZF0a7Cn1lCWlrOg3wML1Q4PMxCHygxv6rZ1/I
+	 S3IB8oSnoxn/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 667D55083E;
+	Sun,  6 Dec 2026 18:52:51 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 19:52:50 +0100
+Subject: [PATCH] ASoC: qcom: audioreach: Fix payload_size in
+ audioreach_shmem_set_media_format()
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,79 +83,84 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Joseph Telaak <joseph@telaak.dev>, Sen Wang <sen@ti.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAGvFWsC/yXMwQ6CMAwA0F8hPduELWaiv2I81K2wEmFkFaMS/
+ t0Jx3d5CyhnYYVLtUDml6ikscAcKvCRxo5RQjHY2jpja4c0B0mZyUfUOPCAE30eiQKqfBk5mOb
+ YGHc6UwvlmDK38t7+6223zvee/fOfwrr+AKWRcwGBAAAA
+X-Change-ID: 20261206-audioreach-shmem-payload-size-ed18481679af
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
- <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
-Content-Language: en-US
-From: Jarkko Nikula <jarkko.nikula@bitmer.com>
-In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
-Content-Type: text/plain; charset=UTF-8
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796583171; l=2095;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=/8Wg//pqlEOHh47au4BhEwHoxxSnMWZCmcbdRdyvqPg=;
+ b=pUXbLNxOB7cP9aX+cTIf3+Je0E5RX7/m1gXOWad88h4v4EuKxxukLpR04GZ+wt8/yYN0JUTbw
+ xTljFBVhai4Cwggt0FVWDxdgMTJmaA82pUXX/Bsoo6/BkNlrTrxi2wj
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
-X-Hostingpalvelu-MailScanner-ID: 1xaH4m-0000000Gqfx-19hx
-X-Hostingpalvelu-MailScanner: Found to be clean
-X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.711,
-	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
-	KAM_DMARC_STATUS 0.01, KAM_MANYTO 0.20, TVD_RCVD_IP 0.00)
-X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
-X-Spam-Flag: NO
-X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-Hi
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-On 04/12/2026 5:13 am, Joseph Telaak wrote:
-> As bit clock and frame provider, McBSP sizes the frame from the SRG
-> input, the set_clkdiv() divider and the rate. Only a machine driver can
-> call set_clkdiv(), so with simple-audio-card or audio-graph-card the
-> divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
-> OMAP3, a 2000-bit frame at 48 kHz.
->
-> Implement set_tdm_slot() so these cards can ask for a frame of slots x
-> slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
-> hw_params() then picks the divider for the rate. McBSP sends a frame's
-> words back to back, so a sample must fill its slot and the channels fill
-> the active slots, which must be the low ones. Both directions share the
-> frame, so non-empty TX and RX masks need the same number of slots, and
-> I2S or left-justified need two slots. Slots McBSP can't do are refused
-> when they are set, and a slot count I2S can't use at open. As clock
-> consumer, the slots are checked but have no effect.
->
-> startup() pins the channels and sample width to the slots. If the sysclk
-> was set outside a stream, as simple-audio-card does at init, it also
-> limits the rates to those the sysclk divides to within 0.1%, the IEC
-> 60958 level II clock tolerance. hw_params() checks the stream against
-> the slots and the sysclk, including one a card sets in hw_params(). With
-> the SRG on the internal fclk, the sysclk must be that clock's rate:
-> McBSP has no MCLK output, so simple-card's mclk-fs, which passes rate x
-> fs, is refused instead of giving a wrong bit clock. This is checked in
-> hw_params(), not in set_dai_sysclk(): simple-audio-card sets the sysclk
-> before the format and the slots.
->
-> Both directions share the sample rate generator: once a stream is
-> configured, until its hw_free(), the other direction must use the same
-> rate and the sysclk can't change, not even for that stream's next
-> hw_params(). Otherwise a stream on its own reprograms McBSP on each
-> hw_params(). The slots can't change while McBSP is configured. This
-> applies only when McBSP provides both clocks from the SRG, which is why
-> the core's symmetric_rate isn't used: as clock consumer, the directions
-> can run at different rates. Without slots nothing changes.
->
-> Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
-> ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
-> left-only and a right-only 44.1 kHz tone each play on their own side (96
-> MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
-> refused, and plughw converts them. With simple-audio-card,mclk-fs set to
-> 256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
->
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->  sound/soc/ti/omap-mcbsp-priv.h |  12 ++
->  sound/soc/ti/omap-mcbsp.c      | 351 ++++++++++++++++++++++++++++++++++++++++-
->  2 files changed, 359 insertions(+), 4 deletions(-)
-Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
+In audioreach_shmem_set_media_format(), payload_size includes
+APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
+APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
+subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
+payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
+alignment padding in the inner media format length so it exceeds
+param_data->param_size.
+
+Compute header->payload_size with struct_size(cfg, channel_mapping,
+num_channels) so it matches the exact PCM media format payload size.
+
+Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+---
+Verified on Qualcomm SM8750 (OnePlus Pad 3) against C.28 ADSP AudioReach
+PCM playback.
+
+Tooling note: patch formatting, upstream linux-next verification, and
+changelog drafting were assisted by Antigravity (Gemini 4 Neon).
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 5b5289bf6..d439e2ba3 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1278,12 +1278,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
+ 
+ 	header = p;
+ 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
+-		header->data_format = DATA_FORMAT_FIXED_POINT;
+-		header->fmt_id =  MEDIA_FMT_ID_PCM;
+-		header->payload_size = payload_size - sizeof(*header);
+-
+ 		p = p + sizeof(*header);
+ 		cfg = p;
++
++		header->data_format = DATA_FORMAT_FIXED_POINT;
++		header->fmt_id = MEDIA_FMT_ID_PCM;
++		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
+ 		cfg->sample_rate = mcfg->sample_rate;
+ 		cfg->bit_width = mcfg->bit_width;
+ 		cfg->alignment = PCM_LSB_ALIGNED;
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-audioreach-shmem-payload-size-ed18481679af
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
+
