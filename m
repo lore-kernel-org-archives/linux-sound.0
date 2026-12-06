@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580118;
-	b=uj/mBEAQvDhBf5qH8xKuO8Bij+70hPImGlis/d1x15Ciogu6mvcEqPiBBDRexEExseSA
-	 3eneIP5WCrhGA86m5eDOxwyz/e3kuoEq5UPd1iaemXhIKePEGhVV8z1gv5WRLrXBUZN5f
-	 CHff0mN1cAxYkv0SrzbfOnOvKP9GG2U+kYd9rcMvAaFJptURj4xXPoH4K3q4x7QXatH+n
-	 vhOx4X7kydK8lh3Q4SnZx5h38dOdHwD2VsIavgA/KCxp7XSQUNELuwSSs/foqKxv352z2
-	 dq3aMZDovJgTstnHKIcA6+WxoLvq2ERdRESh3Hvvf/cvJaxaGoTiHI/aid6WQNf4F2Q==
+	t=1796580288;
+	b=TB4tEfDAJB926nM9pBg3MfLgla609O0Rs0CDv+n9DlL3MTqT444f3y6XYm5rmia0H0dZ
+	 1OdjK+Skg3WSCY8gbXqoLiGfmMcWJ7oB4zl1egTpjciT+3iUo597TvDL07u0bDppiX3N4
+	 v8szCpPJrlv+7onDKOeBarXkPUv+G+UEyAQUDjQJCYnQIIuBuckQ+Diw1Ahj1NG1F9K/T
+	 a0dQdxoXlal2JbiTBnJb5+n2qhpC0+/sZVYSaw37KbJH7ltACbhpfZURfWoS8Adr0lcFr
+	 xGLcDpKBv8zUcGsYrwkR4ReTiVC5QlYLotkCrtNxcNnvG1bDw7M5vXzm6KPSEJ/Dt7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:To:Cc:Message-ID:In-Reply-To:References:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Qnw07nkPlSH6qRl4LNf4uc/Ze6wFDwszbSOoZilJVsI=;
-	b=Qaklr0vGWun6zQeafajYm7AXm1Oww56ehjgurMOZD8qkNgxfjG+f/eWY5BEYfbWqK/Oi
-	 eDWQvqHpjths6nCbLq6D+QFcYyd8Wq+ZvsTp60DHDQH1Z55TvfCmDI5o9nrUfTrGlFiqM
-	 PKO2n4O4CH/5fUyTgOP3pd3S9miuFgSCMALoO7u3r5pRNrt48eC1oLdUi1/3B9P9d7UoB
-	 E41xt5owJezYPuv+LVcqHZgDpTa/LooNY5y9mobv/T8MC/5KYvhJp/DRoTOEcBd9PSKJG
-	 8WnL6mqkI2cpSNI59gCD1me+KcRl9AcoUNyMy3XHKKDrHR3ntW0IllD4OREVp/TRN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580288;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=pCBkPN7AwSTHYi/OZW+aROHgk7Xp5NyUz2/FGfNRVW0=;
+	b=dDCbiCP7cA/3O5nqN+YEAp8D3Gn88KFWMnRtLCIs4jPVkU1kasmnv5Jf7SlYhDRGQfD8
+	 5ckgpCu0I0SzhYZja0A/I14YSegGNzq6C3Zh6fpMjWgyMbnwZYE/aey0leOpXLnVJI7ai
+	 DGkys3jSbYIj+UzqtPrsvqWosw/Zza/irpWxoBJsR6yrYEJchwij+hkshgKQYC5SbATSV
+	 z1B3VWN7l+8dkyWEmr11Cgk3oIedT3BFGWoB/l3/qz14CSCL3rNienGgvbAHRygRf0YzX
+	 Hhp56DbOaE82rsO+Sj/GbY/WWQy6MCPoTTX2psz9NBxgYkLNi8TqAdEZyC63yvxAnDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qf6rk8RN;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs4FZ8Cc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EE5606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 18:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27EE5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DC2606A31F
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 18:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qf6rk8RN
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1304755b3so848151a12.2
-        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 10:01:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796580117; x=1797184917; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:cc:to:subject:date:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Qnw07nkPlSH6qRl4LNf4uc/Ze6wFDwszbSOoZilJVsI=;
-        b=qf6rk8RNvo23sNzBPZnFhhDtwa7a/0xdGilFpPz/AfgkNEm1/vM5qId5E0TDikoe2B
-         Squj8YHVTwQYtsQqJ9/ky/j1wJVHk/YQxFP+e0z9Zhr6i1ZXH9NC0NEY9c8/fmqBTy+V
-         jhD3R6tdegOB7neiqcS/tLVaNjHyoNNklG9bnPt6bDFVVznT1w+ykxgdKxLjEF8DI58E
-         9ZsIo9oPcyxq6gA3S3fBYLibGl3ViF9He6VhYGa19Ek5m0Fb5g4aH1s6pfNKIZ5ISzJ+
-         i/aW08BxPRYJsgVSbbTZRi1wVI3HLN1wqcw6wKI8sNibqVAoNMfcr/pzE+IRLTWPowz2
-         Iqjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796580117; x=1797184917;
-        h=references:in-reply-to:message-id:cc:to:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qnw07nkPlSH6qRl4LNf4uc/Ze6wFDwszbSOoZilJVsI=;
-        b=olux8Fkum9bbC1iYH+ruKq0KHQngwsd7+/M2rxFoQIqtAd1bOU9ojkJ5U+gCWNQlxT
-         Jb3wFA8FTVF88C/eAA1l1i7aWju4nkHE9AB3+pM5h5RRFIWwXCAnTEWhmLquLwYj3Usr
-         1gAl2b7WryBQQCjPTuS4kyp1jIGrMN4PHgpRioheOsV0q+49ZtShGEQC92MzeITrZXTO
-         22Pwn6DRekKFSJfpv43gInjJRlvz6S+jE3Gyv3ANApD2v/pCW9WIuNqZ1/4N2j6elwve
-         OLmJfY2WxF+AyoyPxUX26TaKy8gGmzCGs/Az5GveG95XJc6IWsOVpwcahYc59O8cxmyd
-         JJcQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVPmrKuVoE+Fs4qb3bVysmlr3dR0/4gXghxewV6y8aHF3g92Oh7WwdwVFRo+tqR14hF90f4Z+Ek/ROQQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8sb/VbhBjs96XAK1wniTN68KLrEeD2UFG4WmT/QiB59B7ulvT
-	WyvN1dhLLePOGI6eACso1/Hi2pzRnK98LOZ4gGiqHgDNK0krjMmczKdD
-X-Gm-Gg: AZFdTZfvKzawKJ6amktoxRyMr+G+gWZtkYipsZUpNx80TgghcQl78ZRnDTZ2aRT/QDK
-	WlKUVFckUuAIuW2nzfv7sohn49bablPf0H19kT77Dz9mR/QVlDonnUjOgHBTe7nD1cYvzKkj12n
-	NZnDjkJBKL7JwSftBdOviAlgTXrkNKsCptpP74GkN461uZLubbBHvM7m5zxpxfjJfm16WvHf1cr
-	cIvLbODlRc8IWE1TaB04oVFZXWwAtMG63o8Ef4TEvX/ZRJ427lCtHJ+POYyiz11xuer75jv/xwz
-	d7N6xAtaa35HY7KTWuhPS2Yuy0jOrbPD03bJc5A2Lp1pO5aLJwzkK1TxoxsdonxwIdukUl3GYjw
-	5Wt8lPdbUKBxtkjlno3oDO8KxbilxT3wkgJaTXRMFykz+UEw//ZM/bnFAQLD9E3Ca9zvWG1iRYd
-	atTUKeTR1wGQc7aHHQNoktBRyzhdWezmQxxS5NoUCQhGVNkgLfWd+D6gB5XX1uXr7ofekHSlnoG
-	uenGcdmnYG3dc313IWh1lSE8Tl+xyn027FDtqjbwAaic4ADDcENPM9MctZGfaxYAC0Sr/xW9I1N
-	NePgFZ1mcPWktrtm4cgCl/wscIDfxZV4itNqDqgiiMpkSDgXy7CBcQ==
-X-Received: by 2002:a05:6a20:a108:b0:3eb:39fd:bacc with SMTP id adf61e73a8af0-4156262168emr8582582637.50.1796580117489;
-        Sun, 06 Dec 2026 10:01:57 -0800 (PST)
-Received: from 0003.eml (n058152058253.netvigator.com. [58.152.58.253])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e25adsm3986278a12.25.2026.12.06.10.01.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:01:55 -0800 (PST)
-From: "Binye Qi (weearc)" <qby19981121@gmail.com>
-Date: Mon, 07 Dec 2026 02:00:45 +0800
-Subject: [PATCH 3/3] ASoC: es9356: Fix jack detection on MECHREVO WUJIE
-To: Mark Brown <broonie@kernel.org>, Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
-Message-ID: <179658004571.33712.5436983664220341835.mechrevo-wujie-audio-v1-3@gmail.com>
-In-Reply-To: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
-References: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2297; i=qby19981121@gmail.com;
- h=from:subject:message-id; bh=LpX9KW4ayGrvGEf+I2s9LreI3txdVfr0gj7ML9wuhD4=;
- b=owEBiQJ2/ZANAwAIAYHYt9gnm0ZDAcsmYgBrFaLfxOuLgYvwUskKfbIUVotGFZWcyyyvE6l3h
- e12oChdDKyJAk8EAAEIADkWIQQXHgiXcGtpP/nT/t6B2LfYJ5tGQwUCaxWi3xsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQgdi32CebRkMZnA//UDBPfs1Pr3Oj9c6cu9TgFayQyk4a+6N
- nfgLqiCz2JSXedF3n6qyPBNRZEbf316NPRFmtV4OEnMJnNwafhZDfvg6wwMmCELDWaTKdavYjCg
- X8m/teLd7KC/xHoEor7OQRuRllDgMgalvccOdHBBTN2g6rk25mrT3P/Zv2i9pfGZs9ppRJGaW2/
- yC1gPBRJMATC5+ZCyBytDb22Tfe3IZesDmSRhGLW+3p2YO9JWIdM7GjJP3MRcLjfseXS0Yttyxv
- idaVe521Ox0OXtfv65OCZVOX5kSHBGhO1pm/4cwG5qIc6gb4tPHiFZqkOsUb84QA7I03LD+k4YS
- xa+o3hePskVUtTdWqmDJ0SIoqWolTL7IatZknb9ZhFAsjl1qplgQX+bWrN8NtfYrFg18hdVwXZF
- ky0WUFwE8QM4zisL5ej3JDSf1fXbQ8ygP2rgRUiU1ZwVn2vBIXxxyp4OG1TJOwRB4GhvxgL9Slx
- X/ENvt8sgSBr6RTsCs7fMwSLN+E0/NITL7baesnjyx9Q9Cbb+QgjO1P6WjZtQIcQky4uxpLlM52
- Jqal+svL/92wmpmE7xvf3stkbApa+Qu9q2l+HW1bkfJnlxFwcSOjuKSbtmxlb7Au3LI0rERWss5
- RJSKoUislt2XIZulyhqC1kII80U9YhUFYIRqGYedNwHKRlokWZk0=
-X-Developer-Key: i=qby19981121@gmail.com; a=openpgp;
- fpr=171E0897706B693FF9D3FEDE81D8B7D8279B4643
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs4FZ8Cc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 152791F0092B;
+	Sun,  6 Dec 2026 18:04:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796580288;
+	bh=pCBkPN7AwSTHYi/OZW+aROHgk7Xp5NyUz2/FGfNRVW0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Fs4FZ8Ccals6ppgnC3vke1VLaA5ixURsX9gETMlghHOX8Z/7U3PXRUFok+gxr/SvB
+	 Ot03DBaUUbAC0J1Xye7exBfPxAS7K/P3r9c6I8SsOJBu3xfGjJrIvlLItMYBJFTFox
+	 LoVnqSEqCIBeFTgyJTmwssiG7rWNAcDMX/JvE3WIaykHZfcOlzMcMD7j2MghTkq1/x
+	 rXHEBUfpnkd8TO3UPSibH67nwau+qk2gq89xHoge8cBiH6iAGED+VLOogx/639bPhz
+	 Og8swoTHd55ftCNCO8zvF9XiPxpD/aZ83FnQU15uQ3Cxn0tXFzComZnLnABhjhfOnw
+	 SwS8516MJKd4g==
+Message-ID: <sashiko-outbox-252689@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 7/7] ALSA: pcm: oss: Fix locking in
+ snd_pcm_oss_sync() around writing out
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261206173412.2111488-8-tiwai@suse.de>
+References: <20261206173412.2111488-1-tiwai@suse.de>
+ <20261206173412.2111488-8-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 18:04:47 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,61 +60,122 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Headphone insertion and removal are not correctly reported
-on the MECHREVO WUJIE U4GPLNAV board.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: pcm: oss: unlocked writes in snd_pcm_oss_sync() bypass
+  buffer gate
+- [High] ALSA: pcm: oss: snd_pcm_oss_sync() returns early and skips
+  capture sync
+--
 
-Setting bit 4 of ES9356_HP_TYPE during codec initialization
-restores correct headphone jack detection on this board.
+commit 17dccf437094461296869904c825f14fc6aab6f7
+Author: Takashi Iwai <tiwai@suse.de>
 
-Apply this setting only when the system vendor and board
-name match the affected hardware. Preserve the existing
-register value on other systems.
+ALSA: pcm: oss: Fix locking in snd_pcm_oss_sync() around writing out
 
-I investigated the incorrect jack detection behavior
-through repeated headphone insertion and removal tests,
-register inspection, and comparison of experimental
-results. These tests were used to evaluate candidate
-changes and verify the detection polarity.
+This commit moves the snd_pcm_lib_write() and snd_pcm_lib_writev() calls
+in snd_pcm_oss_sync() outside runtime->oss.params_lock to avoid potential
+deadlocks while writing out pending data.
 
-Headphone playback and automatic switching between the
-internal speakers and headphones were verified on the
-affected machine.
+Link: https://lore.kernel.org/sashiko-outbox-252459@kernel.org
 
-ChatGPT (GPT-6.2) was used to assist with register analysis,
-interpretation of the experimental results, and generation
-of the board-specific code change and commit message.
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 0ee4c433872dd..0571c932b9051 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
 
-Signed-off-by: Binye Qi (weearc) <qby19981121@gmail.com>
----
- sound/soc/codecs/es9356.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/sound/soc/codecs/es9356.c b/sound/soc/codecs/es9356.c
-index cc69336df..0b01444fb 100644
---- a/sound/soc/codecs/es9356.c
-+++ b/sound/soc/codecs/es9356.c
-@@ -8,6 +8,7 @@
- 
- #include <linux/cleanup.h>
- #include <linux/device.h>
-+#include <linux/dmi.h>
- #include <linux/module.h>
- #include <linux/soundwire/sdw.h>
- #include <linux/soundwire/sdw_type.h>
-@@ -841,7 +842,12 @@ static int es9356_register_init(struct es9356_sdw_priv *es9356)
- 	regmap_write(es9356->regmap, ES9356_ADC_AMIC_CTL, 0x05);
- 	regmap_write(es9356->regmap, ES9356_STATE, 0x0e);
- 	regmap_write(es9356->regmap, ES9356_CSM_RESET, 0x00);
--	regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08);
-+	/* The MECHREVO WUJIE 14SAG uses inverted jack detection. */
-+	if (dmi_match(DMI_SYS_VENDOR, "MECHREVO") &&
-+	    dmi_match(DMI_BOARD_NAME, "WUJIE Series-U4GPLNAV"))
-+		regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08 | BIT(4));
-+	else
-+		regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08);
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE, 0x31);
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE_WINSIZE, 0x3D);
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE_RESULT1, 0x80);
--- 
-2.56.1
+> @@ -1682,17 +1682,20 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_fi=
+le *pcm_oss_file)
+>  		 * Fill the remain portion of ALSA period with zeros.
+>  		 */
+>  		size =3D runtime->control->appl_ptr % runtime->period_size;
+> -		if (size > 0) {
+> +		if (size > 0)
+>  			size =3D runtime->period_size - size;
+> +unlock:
+> +		mutex_unlock(&runtime->oss.params_lock);
+> +		if (err < 0)
+> +			goto error;
+> +
+> +		if (size > 0) {
+>  			if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_INTERLEAVED)
+>  				snd_pcm_lib_write(substream, NULL, size);
+>  			else if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
+>  				snd_pcm_lib_writev(substream, NULL, size);
+>  		}
 
+[Severity: High]
+Can calling snd_pcm_lib_write() and snd_pcm_lib_writev() outside
+runtime->oss.params_lock race with snd_pcm_prepare()?
+
+Unlike snd_pcm_kernel_write() and snd_pcm_kernel_writev(),
+snd_pcm_lib_write() and snd_pcm_lib_writev() call __snd_pcm_lib_xfer()
+directly without acquiring runtime->buffer_accessing.  Holding
+runtime->oss.rw_ref blocks lock_params() and mmap, but not reset/prepare:
+
+CPU0                                CPU1
+snd_pcm_oss_sync()
+  mutex_unlock(&...params_lock)
+  snd_pcm_lib_write(..., NULL, ...)
+    __snd_pcm_lib_xfer()
+      /* buffer_accessing =3D=3D 0 */
+      snd_pcm_stream_unlock_irq()
+      fill_silence()                snd_pcm_oss_reset()
+                                      /* drops stream, prepare =3D 1 */
+                                    snd_pcm_oss_post()
+                                      ... -> snd_pcm_prepare()
+                                        snd_pcm_buffer_access_lock()
+                                          /* 0 -> -1, succeeds */
+                                        snd_pcm_do_prepare()  <-- races
+      snd_pcm_stream_lock_irq()
+      /* applies stale appl_ptr */  <-- overwrites reset appl_ptr
+
+Driver ops->prepare() and snd_pcm_post_prepare() can run concurrently
+with fill_silence() and DMA buffer sync, and __snd_pcm_lib_xfer() can
+then overwrite the freshly reset runtime->control->appl_ptr with the
+stale pre-prepare value.
+
+Switching these calls to snd_pcm_kernel_write() and
+snd_pcm_kernel_writev() would acquire SND_PCM_BUFFER_ACQUIRE() while
+preserving the NULL-buffer silence-filling behavior.
+
+> -unlock:
+> -		mutex_unlock(&runtime->oss.params_lock);
+> -		if (err < 0)
+> -			goto error;
+> +
+>  		/*
+>  		 * finish sync: drain the buffer
+>  		 */
+
+[Severity: High]
+Does the unconditional return at the error: label in snd_pcm_oss_sync()
+skip syncing the capture substream on full-duplex handles?
+
+In commit "ALSA: pcm: oss: Fix races at preparing substreams", the end of
+the playback block was changed to unconditionally return err:
+
+sound/core/oss/pcm_oss.c:snd_pcm_oss_sync() {
+	...
+error:
+		atomic_dec(&runtime->oss.rw_ref);
+		return err;
+	}
+
+	substream =3D pcm_oss_file->streams[SNDRV_PCM_STREAM_CAPTURE];
+	if (substream !=3D NULL) {
+	...
+}
+
+When playback sync succeeds with err =3D=3D 0 on an O_RDWR handle,
+snd_pcm_oss_sync() returns immediately and never drops the capture stream
+or resets its runtime->oss.buffer_used and runtime->oss.prepare.
+
+Guarding the return with "if (err < 0) return err;" restores fallthrough
+to the capture block.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206173412.2111=
+488-1-tiwai@suse.de?part=3D7
