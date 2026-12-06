@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559820;
-	b=E+SjOx1AHAyw5CqTFemKvFiGckKPACwAOqEWD/O3apYaEAJOvgjo8wmzaeQbqZy5Vxkk
-	 zrKBwio5AtxyyQW3zmt1s1lV813UM/ETMzSywLL5kHZQbF+bpluY+vJ0cbqvNnXSRRY1V
-	 j/W4442uGC2e0NU5kOowSjm+t9DDYgQE5BeduvUtIGqQ+ClZUrr03RaXWrd2N6Pr8qHdh
-	 k/fEoDUDldYZ1/zkM/afW88TJHmor5MF7Tq6dLstRtaXemOqFjAoXhwDmI3jcNnxIw74l
-	 fzlZ2eR526eZNKrFKUZS3Nfrk9tNZCG7qCQaa9EiU/72nWvaEucpTDIKhT9M4bfebAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559820;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mtZIpsoqvt9BrT9dksn0r4vKzEHrRyxhGfWs6UZa/Fo=;
-	b=4UjLL01qvsKIVULQoBJlQbxBAuAniKfxTCNq9vMS/+H7tuSeI7p4WqawwSNe+AIVJBD1
-	 /wQMgkmA8lqPG7nvP/qlUHMliVxFvSnJ8nA7YSc18m+lp7x7mYt6s7rHt+vXq49Jq4/Pm
-	 M7H+oMpUmbRJCfDgqm2DYCIggxGwXxWitILsz38Q/QsjZk4sCi6NqAYtoDInb+TCn1hIv
-	 0f2io3Z4d1ptpec6XKtY1KF6Pzb4YUqjrQcNQT+TFf118/2A/u5agpUwmIBXhT7GZOrv6
-	 BUux4yMPVtuvy8B0oSICSL0/WZkCRH+XmR5laLzk89u41zwr2F8vABqwIOuAg4Z+sRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhpi3MTI;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796560091;
+	b=GDDLMuqcqg8xlxEOKuHuYre+1A0L4pCTIfORJiOJJBjcsPrN/QbjLOXPP3+FDn0rFLaF
+	 anuI2o7bmFboxg5Rh4BgZPmupKrb1CT1752yiS4VAi0rU+XQXOoliZmrOFA1PE2kHYmvx
+	 JzE0vpQfJieCw0uLJdwa2pMyipfvpCzgx5pSBdvOwHrd1k7ecJXyzi17/FgWSSjXQAHK+
+	 SpAYy/Pxgz6WzKb4VevjZ0+vRAOt2k9/bQvXw9RcvJCegNtzpSKsuk3IrOKjJgySelmKW
+	 Lgh+6O5oe0lKs9OKmhM0pzK4nhztLB/R5RvLeyJzLgY84lXRjlprO62gA7EBA5BALBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560091;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	b=vLeQPmxmTEfK93ZtIUXqYHfiZU35BozJxXrEbN3Egmwp0iPdIcEW1g2oMPkZ7o9c3ZeL
+	 MR7Ku2QtdmqkL3GAk17MDBLVT1VkHFqIqYi04Kgu0rEe3Mop0e7R0e4IqPxkUhU8i9r2x
+	 zps6vFNjy2YU6bGZEq6Q9wdZc4Lox5J9zZBP/TpQ1K/gFs3TABCfCQdir6i7eQy1eJdQ7
+	 6RWi+P0wkCE02ymwSvRBVNNXhMCoJ2nAoS5r4Hv0fixowpwEXrAZKdZrFQZXYBK4JmVar
+	 rBWxN8pzabFph+Xuj027pWnmy9gdjDRWK6JftYkXe16845B/11U0+Fh1fxNWXUuspUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAYRBYBg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FD3606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 12:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C63606A31F;
+	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhpi3MTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024C21F0093B;
-	Sun,  6 Dec 2026 12:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAYRBYBg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796560091;
+	b=IQh+AnXR9DIuxii1X/IlvovhS68RYoSDC3AtaPEFV9f4RWpYJrNKk3Vyjar3ebw6EqYy
+	 3SMN0PYyJvNmpHUGPtk9dXcduq4TnnAP1LQY5ulcWg6klRmtyHXX4/src/8qvaQKBD+qH
+	 /Zk1GTEWYL9zCw3OryIVZPd1img1mRLsRk45Sec981K2KLkfQhBkS3xwbNIgo1CtOJV/7
+	 iYsfY1Tl4eR1WG6NjE3v6JzsNlmnv6Q1eiZ05DNRIZAdwU63JcJsnXJUJthyqQYA8cZVk
+	 Yi33lt0HGw4rPHYzQRzwTttC9lqp3Ukrbaztxr0Yu8xfrS7QXtFma5O2fHc8CQQcJew==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796560091;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	b=eXNMf6GXDfWZY2T4+UhvdJnkwvwB5qZQ/l02ip8T4BYTD/Yu8Com2itddUrGXWJdgIp5
+	 Ph9rYU8VVjXOmUHjslo6C4/khlMWFhqix7zWnaypQFD8UADo8Ao381xitZkhMqJl5mXwx
+	 Y8rWczCttFwAdE+TqQ3Z1nbv0ThRFBzaoPQ84J9XxLNLdJHXBQQhxpS+aZzuART6HPRmg
+	 86rv4+1nRs8bh/QRT5WojOuKGL1eF6CW2nxB7ZqE3v8HhlDRi635Z9S2E+H0UJfZB7Pci
+	 cElsbqyzyP5q1k44b/6eeRM6e1aXzOnn1jFh3OT8jvPqzl8321bDawgzs7CKEPbU0eA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 065471F00A07;
+	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559820;
-	bh=mtZIpsoqvt9BrT9dksn0r4vKzEHrRyxhGfWs6UZa/Fo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Jhpi3MTIPycyZM9j6jn7Sd1TeMmM2ICJtbFLBxCduBfu7optAVMKnIC9ClzCAkAwt
-	 5fZCzkmT/Ld0u4FnumoACGXMlYqtZ3toHW7t7sqMd5dM/Q1pMlhOinLkbLNe/K2HO/
-	 yMnTW69SUvg+1PghVRxu2ydC8McrMcvTeHplx9V8XfMnGCxRUfugLSWH4lQQjh/Jo4
-	 VFiUX7AOHA2yPg2SEXUcqu0UhnTb+PWaJ8j6gFdYNPLnd111enpQU3uYxucdEQQ30D
-	 8u9oJx/r4h2XojzPdWTjTz1vUPeM+gnY+/mhOKQfFzsKovxyBstePx8NbPD9PQK7O0
-	 nIDFGkj8ZGoKw==
-Message-ID: <sashiko-outbox-252411@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ALSA: hda/realtek: Fix woofer bass on Dell Inspiron
- 16 7640 2-in-1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Phil McSwiggan" <GitMcSwig@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261206-dell-7640-woofers-v3-1-dc3629986aba@gmail.com>
-References: <20261206-dell-7640-woofers-v3-1-dc3629986aba@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 12:23:39 +0000
+	s=k20260515; t=1796560091;
+	bh=A+43Ngp34qQ6Pwnw6V0uikrG+/eUrfHRHkaCmN3yD74=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HAYRBYBgIoFMURYF2dMeJ4E0M8vdlC3Pi0XtfhKvtsvd0JjPTTqo++FEhWgHtdkFR
+	 0vF4TauTpet4rGdm7HF671BYfP6aPZdcjLeGSIk7+wU34Lasf6pqQU+hxFAFTWGIlc
+	 JlALD3VgigBLyg6RUvE7r1WBjiaRAGXJT4AKjnYGMVg6vUWFRtxLQ3DmyAfmyJEiqV
+	 WGsBjoQtZvr0uLiCCxACvnv0e9ZZdz3uknriCC7EhF5LumivaGwqU1h/na3/++8YK6
+	 mT5dwh2ZuquTskg6FhH+vOGLSIZpYloxNvj78yYw3/m5Xws571h3nW4S0SPdzpL5GF
+	 qULF1NJJYeRWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8B68C50765;
+	Sun,  6 Dec 2026 12:28:10 +0000 (UTC)
+From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 12:28:07 +0000
+Subject: [PATCH v4 1/3] ASoC: codecs: nau8360: set val_bits to the widest
+ register size
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,83 +82,84 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-regmap-kunit-val-bits-v4-1-b8b9bac69d9a@gmail.com>
+References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+To: Mark Brown <broonie@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
+ Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=1897;
+ i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=JtoiIZBSgQWLgUfHX+0oV8XepiuXh0sLdsFtw7Od4h8=;
+ b=kC0x9DL0R5ah8rcrpTTaSdETGnh6YPmZnmhLMy2+/Hr5VUl06NvdmYcXWLmSKP0MJX+P7TdAP
+ eYaRbUkY6wqA/1LhJtgdEq1sLQbNVrJpV3HJxGS+uiy6QScImM1oFzt
+X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
+ pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
+X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
+ with auth_id=1160
+X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Reply-To: raffaele.tranfaglia@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: hda/realtek: unrenamed shared-DAC Front volume in Dell
-  7640 fixup
---
+From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-commit 7bfe6345fa59f0e634b2c7c0f608c06eccd40c24
-Author: Phil McSwiggan <GitMcSwig@gmail.com>
+The regmap is configured with val_bits = 16, but the two DSP registers
+are 32 bits wide: nau8360_reg_write() sends four bytes for them, and the
+DSP messages written with snd_soc_component_write() use all 32 bits.
 
-ALSA: hda/realtek: Fix woofer bass on Dell Inspiron 16 7640 2-in-1
+This works because the driver provides its own reg_read() and
+reg_write() and regmap passes the value through unmodified. As regmap is
+going to mask values to val_bits, set it to 32, the size of the widest
+register. The size of each access is still selected in the driver's
+reg_read() and reg_write().
 
-This commit adds a new fixup for the Dell Inspiron 16 7640 2-in-1 that
-assigns the main speakers (0x14) and headphones (0x21) to DAC 0x02 and
-the TAS2781 woofers (0x17) to DAC 0x03.
+Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+---
+ sound/soc/codecs/nau8360.c | 3 ++-
+ sound/soc/codecs/nau8360.h | 3 +--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index a4b4333878896..ad5a0305f0336 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -3952,6 +3952,35 @@ static void alc295_fixup_dell_inspiron_top_speaker=
-s(struct hda_codec *codec,
->  	}
->  }
-> =20
-> +/*
-> + * Main speakers on NID 0x14 share DAC 0x02 with the headphone. The woof=
-ers
-> + * behind the TAS2781 amps on NID 0x17 go on DAC 0x03, as sharing DAC 0x=
-02
-> + * with NID 0x14 loses bass.
-> + */
-> +static void alc295_fixup_dell_tas2781_bass_spk(struct hda_codec *codec,
-> +					       const struct hda_fixup *fix, int action)
-> +{
-> +	static const struct hda_pintbl pincfgs[] =3D {
-> +		{ 0x14, 0x90170150 }, /* speaker */
-> +		{ 0x17, 0x90170151 }, /* bass speaker */
-> +		{ }
-> +	};
-> +	static const hda_nid_t conn[] =3D { 0x02, 0x03 };
-> +	static const hda_nid_t preferred_pairs[] =3D {
-> +		0x14, 0x02,
-> +		0x17, 0x03,
-> +		0x21, 0x02,
-> +		0
-> +	};
-> +	struct alc_spec *spec =3D codec->spec;
-> +
-> +	if (action =3D=3D HDA_FIXUP_ACT_PRE_PROBE) {
-> +		snd_hda_apply_pincfgs(codec, pincfgs);
-> +		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
-> +		spec->gen.preferred_dacs =3D preferred_pairs;
-> +	}
-> +}
+diff --git a/sound/soc/codecs/nau8360.c b/sound/soc/codecs/nau8360.c
+index f0942739d7ab..d4cab3c8e29d 100644
+--- a/sound/soc/codecs/nau8360.c
++++ b/sound/soc/codecs/nau8360.c
+@@ -1918,7 +1918,8 @@ static int nau8360_reg_read(void *context, unsigned int reg, unsigned int *value
+ 
+ static const struct regmap_config nau8360_regmap_config = {
+ 	.reg_bits = NAU8360_REG_ADDR_LEN,
+-	.val_bits = NAU8360_REG_DATA_LEN,
++	/* Codec registers are 16 bits wide, DSP registers are 32 bits wide */
++	.val_bits = 32,
+ 
+ 	.max_register = NAU8360_REG_MAX,
+ 	.readable_reg = nau8360_readable_reg,
+diff --git a/sound/soc/codecs/nau8360.h b/sound/soc/codecs/nau8360.h
+index 71396747c0fa..3d9711804073 100644
+--- a/sound/soc/codecs/nau8360.h
++++ b/sound/soc/codecs/nau8360.h
+@@ -123,9 +123,8 @@
+ #define NAU8360_RF002_DSP_COMM			0xf002
+ #define NAU8360_REG_MAX				NAU8360_RF002_DSP_COMM
+ 
+-/* 16-bit control register address, and 16-bits control register data */
++/* 16-bit control register address */
+ #define NAU8360_REG_ADDR_LEN			16
+-#define NAU8360_REG_DATA_LEN			16
+ 
+ /* NAU8360_R03_CLK_CTRL0 (0x03) */
+ #define NAU8360_MCLK_DIV_SFT			10
 
-[Severity: Medium]
-Does sharing DAC 0x02 between the main speakers (0x14) and headphones
-(0x21) without renaming the generated volume controls break headphone
-playback on non-UCM setups?
+-- 
+2.56.0
 
-Because hp_paths[0] shares DAC 0x02 with out_paths[0] and gets no volume
-control of its own, get_line_out_pfx() in sound/hda/codecs/generic.c
-falls back from "Speaker" to "Front".  The resulting volume controls are
-"Front Playback Volume" and "Bass Speaker Playback Volume", not
-"Speaker" and "Bass Speaker" as stated in the commit message.
 
-PulseAudio and non-UCM PipeWire ACP treat "Front Playback Volume" as a
-speaker/line-out control and mute or zero it when switching to
-headphones, silencing headphone output.
-
-Handling HDA_FIXUP_ACT_BUILD with rename_ctl() to rename "Front Playback
-Volume" to "DAC1 Playback Volume" and "Bass Speaker Playback Volume" to
-"DAC2 Playback Volume", as alc285_fixup_thinkpad_x1_gen7() does, keeps
-non-UCM mixers on Master Playback Volume instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-dell-7640-=
-woofers-v3-1-dc3629986aba@gmail.com?part=3D1
