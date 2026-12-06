@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796589416;
-	b=zgR+kGhAy2mtxh+tsVfVGf90wm3BlQdDoww2Je5kAh+c2/A9HioAPmfMpBYqMheIR0TT
-	 ls0R8lGCsIETg30xxV+QAazar4FGwjINMAVdFkUP5OIuabqGhvwuKeb/vGvf/MeIAJDGn
-	 9f5SE65/S5VXmrKHR7mrtDQ2gAmqDmVlWUgju2W1kZUzHHsYs6Bq0YKiorOyUR9utMcXM
-	 4ZRFrRqkSljre1EJPGU+0DwwwPhly+6OgdFmv+Kf68rk2uif1A1LLdEerXe939vuhoyMU
-	 Z5VfGgkCDUTqtfWsA8I2Ed4uproGPxTsbrxhTSgD+rDnUZLfbMSOLiIoQCN4KP/2IsA==
+	t=1796589828;
+	b=Lj7k1vwIFmGKFHqaRoDSW0q7Xk+SB5w3RYU+hHavIGa55n+mA6rv2TMtWx4CObirgzma
+	 xBOI6evaUO4KU6Hmci7wHzD8/Hcgdq/UL8qOBqczmip5G+tceQncVC+V/ufCjrV1ae7z4
+	 ycD5S4esEwBzZYaWago5ZHpkEfjOBRD3pwBmPwmXfz3fegZeyfuDOZFfFmhdFi1FRhO7x
+	 dE1kkmeGZvyC1jDGtGJL4cyZIXYc6oXBhL8XSGUcvyoH0hO8bKOJAkfSTvgfMXF/Nd6+j
+	 jQWeVxxWvhcznNXyyDSQEiZrr/UlUBK8XDo6fM0AMGMSBsOwalmYUYie30w2MjC1MYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796589416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796589828;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=669TwngAt0jtYebeBCe0JBagddsQJe+7+m8vPKxHc7Q=;
-	b=yrnM229PgDFPxXMjQ/zIo0R95pNpZM2GLptVofKhBKVhtn42W0538ze6eZ0TUIJXtBtm
-	 5fQnWdsKGwGVljgpKWfJ5Qo+pRoIIWTmVGlfFaxJfwUqjoRpgEy4c2pkC95iywHHvxn1a
-	 DmDF1GD5fxqyGaXaMD+leM6ZbHA5vS6QCX8431UUTl4sNLxP9saSyE0EopK2aC6G2jRBX
-	 EI7f7W7K5uXmQ4XwF49HKl8G9oSlOkVy9/C685OC+BMfp/o1LM27I38KKD0yk8kwYFAQv
-	 N5fkhLMtQgZIaQpyHxENumNH1IDmMms4QTt2urg+kSeeB4UNK3yJLjv71MhfiWo0Syg==
+	bh=AFCBzIZJKN/kFMQXQ3gHnc6brRVk5igW0hO88FxzUJ0=;
+	b=ddjVsKGLQ1Je4yLOEscaIw5FffpcACU3w4lMfAHbdpEcVQguUZaGhwgF49Chz1Hzus+I
+	 mymdr75V2Hhf8YLYTcu1+YZopYOEcyoTz4HlNcXH+EpbzVC/PgDedOo9/HwSWapGBiHRP
+	 08ZjWsxEbTJ862xwY3KM0ogeLKTKCn3eOe6VM2pDZrCjxN7hwanFb9qM07WVTrduIFV6q
+	 5ZXWfgdoTVgewZaVu56H77lTWjDnDoDj2W0x9e9gnfQxOv+gbmlfMV1sWFP3gesYBeBgo
+	 2In5zP8cRGW+m9jjK1CucPmwt9mtMysephDncGT+xwIaKLsbQwnOti/kR/i8AkSR4Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUxsHe2H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YANXvCdq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29C9606A31F;
-	Sun,  6 Dec 2026 20:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2915606A31F;
+	Sun,  6 Dec 2026 20:43:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUxsHe2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386AD1F0092B;
-	Sun,  6 Dec 2026 20:36:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YANXvCdq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9C01F0092B;
+	Sun,  6 Dec 2026 20:43:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796589416;
-	bh=669TwngAt0jtYebeBCe0JBagddsQJe+7+m8vPKxHc7Q=;
+	s=k20260515; t=1796589828;
+	bh=AFCBzIZJKN/kFMQXQ3gHnc6brRVk5igW0hO88FxzUJ0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hUxsHe2HPdW0eVHpaQ+A4PPnMg9W1oyUq22VI1aDDUPXlncqOq4K4Z5wjmyd2Ohxr
-	 YnKy5yLdytgDUrJ1zbRDS1LpDjAg6DDgm9Lp9O4CY6O7fHcanPsucsR3/0UvVij/0v
-	 LvUr0BcDs/Hk71R+r+udg/7P+dLMGSVgmrdyhRDWJ9N5iR/tSBB+mDPAj51SIpkV/9
-	 c2I6sUM9Jtuj6qdVZL9vEbrE6LjI4Y/lT4+2aASuYwE28h9Ik0K6N6Nl224S23zgas
-	 XGzABwCMTAwCpT3NW/sWuxtpdzq17RzoHetV638fIIYJgQJaL3Bg0qS166VXN17Y1u
-	 U8Xa9wDSOhtog==
-Message-ID: <sashiko-outbox-252841@kernel.org>
+	b=YANXvCdqLMvcRwhZG9EW5ys+tbACpeAbTPZyLLSrtr2l21IBbL6X7l+OYmNn2yt6I
+	 q+6p7nv/jHuTVbSYHLdai0UuxQUcGr1FpTGTQO9cN92d4UWCeuw22I2hoiiRt3duhE
+	 tinYxF1F82RHCCfhjAVi9dBeAmp/Ia5EwbhgdSsiex6t7lK8UqJrWiTChWvFvqLaxa
+	 D+0fMZD/dVpi0JzD+t2h7fc/RxrjIEEVEaTBQHHesdHhhbK8GY4/PpnoRBjBI5RjuT
+	 YpTKf9S5uX8ViRjfT2xgcY3sf0O6N2zAR7jVgMEfYHQLlPmdvUXNe5zgKFW/2D01ae
+	 FAqqOkaxeJKDw==
+Message-ID: <sashiko-outbox-252847@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/7] ASoC: dt-bindings: cirrus,madera: Add the codec's
- SLIMbus device
+Subject: Re: [PATCH 6/7] ASoC: qcom: sm8250: Set the SLIMbus channel map of
+ a CS47L35
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabricio Akio" <fabricioakio@gmail.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-madera-slimbus-v1-3-0ac48aaacaff@gmail.com>
+In-Reply-To: <20261206-madera-slimbus-v1-6-0ac48aaacaff@gmail.com>
 References: <20261206-madera-slimbus-v1-0-0ac48aaacaff@gmail.com>
- <20261206-madera-slimbus-v1-3-0ac48aaacaff@gmail.com>
+ <20261206-madera-slimbus-v1-6-0ac48aaacaff@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 20:36:55 +0000
+Date: Sun, 06 Dec 2026 20:43:47 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,46 +63,65 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: dt-bindings: cirrus,madera: cirrus,slimbus-device allowed
-  on cs47l15
+- [Medium] ASoC: qcom: sm8250: sm8250_madera_set_channel_map()
+  propagates -ENOTSUPP
 --
 
-commit 311d4432e2f47a4ab0bd527381a634a909eb46fe
+commit 17347830f0716a0d56c542a7baf961f8239bdfac
 Author: Fabricio Akio <fabricioakio@gmail.com>
 
-ASoC: dt-bindings: cirrus,madera: Add the codec's SLIMbus device
+ASoC: qcom: sm8250: Set the SLIMbus channel map of a CS47L35
 
-This commit adds the cirrus,slimbus-device phandle property to the
-shared Madera sound binding for boards that connect a Madera codec's
-SLIMbus audio interface.
+This commit configures the SLIMbus TX and RX channel maps for CS47L35
+SLIMbus codec DAIs during sm8250_snd_init().
 
-> diff --git a/Documentation/devicetree/bindings/sound/cirrus,madera.yaml b=
-/Documentation/devicetree/bindings/sound/cirrus,madera.yaml
-> index 014d4eaa8793d..23aa8c3fd4ca2 100644
-> --- a/Documentation/devicetree/bindings/sound/cirrus,madera.yaml
-> +++ b/Documentation/devicetree/bindings/sound/cirrus,madera.yaml
-> @@ -31,6 +31,12 @@ properties:
->        The first cell indicating the audio interface.
->      const: 1
+> diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
+> index 4941166914f03..d01834766ab01 100644
+> --- a/sound/soc/qcom/sm8250.c
+> +++ b/sound/soc/qcom/sm8250.c
+
+[ ... ]
+
+> @@ -30,10 +31,54 @@ struct sm8250_snd_data {
+>  	bool jack_setup;
+>  };
 > =20
-> +  cirrus,slimbus-device:
-> +    description:
-> +      The codec's generic device on SLIMbus, device index 0, on a board
-> +      that connects the codec's SLIMbus audio interface.
-> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +/* The SLIMbus channels of the CS47L35's two SLIMbus DAIs */
+> +static const unsigned int sm8250_madera_slim1_rx[] =3D { 144, 145 };
+> +static const unsigned int sm8250_madera_slim1_tx[] =3D { 128, 129, 130, =
+131 };
+> +static const unsigned int sm8250_madera_slim2_rx[] =3D { 146, 147 };
+> +static const unsigned int sm8250_madera_slim2_tx[] =3D { 132, 133 };
+> +
+> +static int sm8250_madera_set_channel_map(struct snd_soc_dai *codec_dai)
+> +{
+> +	if (!strcmp(codec_dai->name, "cs47l35-slim2"))
+> +		return snd_soc_dai_set_channel_map(codec_dai,
+> +					ARRAY_SIZE(sm8250_madera_slim2_tx),
+> +					sm8250_madera_slim2_tx,
+> +					ARRAY_SIZE(sm8250_madera_slim2_rx),
+> +					sm8250_madera_slim2_rx);
+> +
+> +	return snd_soc_dai_set_channel_map(codec_dai,
+> +					   ARRAY_SIZE(sm8250_madera_slim1_tx),
+> +					   sm8250_madera_slim1_tx,
+> +					   ARRAY_SIZE(sm8250_madera_slim1_rx),
+> +					   sm8250_madera_slim1_rx);
+> +}
 
-[Severity: Low]
-Should cirrus,slimbus-device be disallowed for cirrus,cs47l15?
+[Severity: Medium]
+Should sm8250_madera_set_channel_map() treat -ENOTSUPP as non-fatal?
 
-Documentation/devicetree/bindings/mfd/cirrus,madera.yaml includes this
-schema for all Madera compatibles, so dtbs_check will accept
-cirrus,slimbus-device on cirrus,cs47l15 nodes despite cs47l15 having no
-SLIMbus interface.
+When CONFIG_SLIMBUS is disabled, madera_slim_dai_ops maps to
+madera_simple_dai_ops, which has no set_channel_map callback.  Because
+cs47l35_probe() still registers the SLIMbus DAIs,
+snd_soc_dai_set_channel_map() returns -ENOTSUPP.
 
-Setting cirrus,slimbus-device: false in the existing cirrus,cs47l15
-conditional in Documentation/devicetree/bindings/mfd/cirrus,madera.yaml
-would prevent that.
+Propagating -ENOTSUPP out of sm8250_snd_init() causes
+snd_soc_card_init_pcm_runtime() to fail, aborting registration of the
+entire sound card and breaking unrelated DAI links.  Ignoring -ENOTSUPP
+here, as sm8250_snd_hw_params() does, would allow the card to register.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-madera-sli=
-mbus-v1-0-0ac48aaacaff@gmail.com?part=3D3
+mbus-v1-0-0ac48aaacaff@gmail.com?part=3D6
