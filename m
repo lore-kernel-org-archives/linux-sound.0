@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552911;
-	b=HwO+npcsDvYG4mA4Xx+C+cau9bra6V7Otc39BTX2ZnjNEANhx4pphU8N6zzBP3LgoX2s
-	 y17lCLC+4MDU6wXDOqIxtA2RBKwiqEQ/x2NqU96wW+vgHj1KV/yf91zWOKV/Q8wLmWYP7
-	 gRFGQICP+07GxDHkTKn57LwlQ+MzCo9MuLr1v5VZiamFRXat4B5fhn0PvPPGQcUPhNUUu
-	 RpL5a4zs9EHESr0Y2tj9jVzWJG/QasKQHzM9pDH+tvf2NJCCpdBzpL5cUN7Bq18Ph0ota
-	 ue6/RKcevYsdhxmWpZZKhwobV68zlcKmSypT9zYUc7717X/Gb4Qu4UJO2XBIWFbGOgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552911;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SUVEg9wl7wJ9qpL4xOtcP58PyzYCAJkZXmLxSpM2aJw=;
-	b=T1PEy1fFEGDHQYIyHbYWQKEwDs7Vuf0OEgUm71XjG5EjbNLgf7BF4jjUYhG9ajmgupfl
-	 v+Fh43KE4pQop3hjKAePRc9MJfNA4J4bKpz0ZKpHMEsnKtNiqP+LyNAC5xbALfNnFdhCE
-	 gzylFHWElF8Oo7T49vrN+tpkpqw9phV2YsQUX32xjnteTDO8oejoBcob4ca2eggyQzPjq
-	 OHgh/2DQyhkRuW7sFPQg0jIzYDfM0xn63AvOFusLLMZJhTvmtmNfCcFh7xLN88SHMLimB
-	 H7i7MSlchfhSoT8eHa84ffkewVAOPdQOOElPXzGgg3v+HWwcAYlpuog6umdQX8Ib3AA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cce+niU5;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796553057;
+	b=OiICQ/aMiEzx06SUyjN5/au5OP3UwJrt4v+8CTRWF96IJmrbgybVi/GFCdnwXyns8K3v
+	 ZtdcjKKkIxpacFv1Jlx/UUQftwujK1jiTs8sh2R6vNK47ivY5VG5kK3QMPrbjaf5beJ4K
+	 XOAkFHsH6YZ/5Pki9WhQfwXkP4/W70q0D9uSmTQmcTSoLph2NIRNjJ9FwQR4jKppHXAyC
+	 24DWbywkXOmuJCQuDQPSTbbM0xPtxBAu6GfKg9X2mi6ezZ5qY+uczxwEg77+oB9KO3xIe
+	 4caWq/yr5X7xVvGVmhK2jQCcerrzLhdZcigGpEoDwUUP0BTkp04mP1VWlA6VvjDIYhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796553057;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ZSUd/2riy3vL0R/hwCqkm25fBLuWUXsmuQvjvtpcj40=;
+	b=4mSS2VlpDUO2KuwjGrbrxOhfnWRxQ9XHdBfGTINYUBorGTQFqEMKP7tul4prmgOyPEWJ
+	 Fs431+xZDGML+eYR3+vSwvvSeiuL3CDSuq1NIPqXm/Pbjy/YQYA8ZOHB3HTl85hjh32gF
+	 u3IGBRtdDdGFTC3i5EXfReBqCTNCiKd/xevum3+j/bz6nZvxgNDGIpML0LGrJ6wbP9LnC
+	 ZFkviCPHKkuHgrE9U+ub4YDvbeFMaNwL4j86/wEs9AQxOdG2KRat+Lag3sg9cPbVBFwJ8
+	 l/lg1+y+qPCpS4E0f8w16Cz9gkxQ5mOR29Hqt421bDXAOFRHlWMAwvkHa4E0kqCGfmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=livV8cCM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07405606A31F
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 10:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EA9606A31F
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 10:30:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cce+niU5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925C81F0092B;
-	Sun,  6 Dec 2026 10:28:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=livV8cCM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796553056;
+	b=Mezc257VzwZKf5UyrzSmLWnBPpsrEBxp0PO430aqSFcnbHcCVucnAeRka4GY0hqkdg4T
+	 PbSuEFkW5pLqLN+20fbZcCrVCu9y2p1Zusm+OeprVSddznreTXtymj3oES+PClpY4qo5G
+	 Ikl1MrjC7FpcsrH7Xgm3qXb5DQZwwZ5+szz8ZRW1LYl+v4V35e/61CdeQTxbbUbg+/Axi
+	 I1HWXND/xY+2Z7yubwtCT65sAGqpXwm5dVTANtU3sKQ26WoDRFAHfE+ETUPul3HV6MWE4
+	 CRbH/vbrLR5uTMyzrwuUoFJNFXj7TWR3mbNkZfqcBYhVX3f61DOttBR+7mXGPaojeOw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796553056;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ZSUd/2riy3vL0R/hwCqkm25fBLuWUXsmuQvjvtpcj40=;
+	b=GDCKvF6CBky7kh71GA4rt5fdIhNBZ62eJgdZveJ8R7dI8uHCu/jujhe1gp+viH7R5y9i
+	 erMqXb67jC/OP58j6d9+AwAqfmomWOdj7zzFiBDkBO2hk24nbOMYWnp+rc7RgLPAfcTKp
+	 7G+TjuH3UJqDUCYhDGyzsAa2SLhRtu4hgeTIFKwrqjGg5y/VwRAr0d6E4cgvOEw5og0AG
+	 9D82lCu6wqnSIJP/SFYToh/JwcUYQnCXC/+8VHxrTwQw/O0piLj0BDHjzZvbNnlVBQ0+Q
+	 qbfMMngEpqTCxlxOl2xiTSfFis0AuCkmJidMnqvAgvWOBYHcRBGIybFw8CsL1D81Kyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 24C8B1F0093B;
+	Sun,  6 Dec 2026 10:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552910;
-	bh=SUVEg9wl7wJ9qpL4xOtcP58PyzYCAJkZXmLxSpM2aJw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cce+niU5dRKx06GZwW5r8pHINMUrIwqm+xrfuK9HdHi/RmDdJwq29DOdFpoJA063R
-	 t6plcRPVSa3BMJulrGEfiWtDsvBvTcYYIzNiu05FHvxcD42qG6ncJxnDxMy0yed22P
-	 Nzx3REWqKaP4fq7GbvVqrbuYz960dgQUNJ3GCXO1F7tnndBWdcUM8LrioObwxOLq99
-	 jzj0wQ/o/8UmYROFcj7K6UGEKg3wcAVKzsP1MNc4TzecxxRTbI7LUs9H0IAlEyQWVP
-	 MeZIwWjDEBHRoFZpo7LffknMbwAVkG5CO+9T4+fni5vbLWf6IiWdYLnWYlyuPVBSiE
-	 YCUzXndThAuaQ==
-Message-ID: <sashiko-outbox-252360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda: Use readl() to read PPCTL register
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sreeraj S Kurup" <sreekuttan2156239@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261206101500.2818-1-sreekuttan2156239@gmail.com>
-References: <20261206101500.2818-1-sreekuttan2156239@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:28:30 +0000
+	s=k20260515; t=1796553056;
+	bh=ZSUd/2riy3vL0R/hwCqkm25fBLuWUXsmuQvjvtpcj40=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=livV8cCMmfe8TDUuh7MM9LIMIDSS3YM0XGxdB0cylOETBP83stspPRg5X28BpLm3p
+	 U+z5TstxNEvpk2ldP361nRnanL73L9FFtBjWo1rWOalNsTIPMbjLJh8yMnCaNi65jM
+	 bj2a9S0jVlvQvdSkUtdHeE6coC/mswGmzM34X3jLtpYvQbYp+l/WN/LAw8FVHLnVJQ
+	 bOmNHAYvgM+FMzlr/23Tke85tJrxleNDp6PPRwZbuhRKXXAVKYd8IyUsvIv3rWs7py
+	 3Wf2RNsoHtCOsaP2Km6UpoYOf4kOAyOJVTasHKUq7TE+rMs2nZg4ljnEZ6CJFNdanZ
+	 XuWmO6HCvyS0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7AE2650701;
+	Sun,  6 Dec 2026 10:30:55 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Subject: [PATCH v5 0/3] ALSA: bebob/oxfw: bound AV/C response walks to the
+ response length
+Date: Sun, 06 Dec 2026 18:30:54 +0800
+Message-Id: <20261206-firewire-avc-bounds-v5-0-90b1f7e5ac3d@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,39 +83,76 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF45FWsC/32OQQ7CIBBFr9KwdgylWFtX3sN0QWFoMQoGWqxpe
+ neh7l3M4k3+f/krCegNBnIpVuIxmmCcTXA6FESOwg4IRiUmjLK6ZLQGbTy+04GIEno3WxWgUvz
+ MKiF0yQVJzZdHbZbdeut+HOb+jnLKqpzoRUDovbByzK+QPaCdB4vLlAOjCZPzn31X5Fn0f0LkQ
+ EG1FNsSKW0avA5PYR5H6Z6k27btCwoK8njpAAAA
+X-Change-ID: 20261206-firewire-avc-bounds-3d4723aaf14a
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
+ Clemens Ladisch <clemens@ladisch.de>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, Takashi Iwai <tiwai@suse.com>, 
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796553054; l=2048;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=yKLTfhy9YkSDK3xc8hxTOdr3JKDQy6hnSekEFTWeaHk=;
+ b=pKyEdnZMc9kK0a+u4I9O8PDlJp0PtvKRXweZ4nJqGMeBfZVnW3t1knzk/EvWYi2EqRCcpERpl
+ TXeolFfsWwVDvxfP8vHDarQNajDazehCC9DPVS61F65xn2UtfQzoEFD
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: hda: missing Fixes trailer for readw() bug on PPCTL
---
+The BeBoB and OXFW drivers walk three AV/C responses by counts that the
+device puts into the response. None of the walks is checked against the
+length of the response. A count that is too large reads past the
+response buffer, or later past a stored copy of the format.
 
-commit 225ec8a417f7d9ede7fb1fd8058bdf1554e6db06
-Author: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Each patch rejects such a response with -EIO. A complete response is
+handled as before. The formats in the Griffin FireWave dump at [1] pass
+the new check. I found no such dump of a BeBoB device.
 
-> ALSA: hda: Use readl() to read PPCTL register
->
-> The PPCTL register is a 32-bit register, but
-> snd_hdac_ext_stream_decouple_locked() currently uses readw()
-> to read it.
->
-> This reads only the lower 16 bits of the register. As a
-> result, PROCEN bits above bit 15 cannot be detected, causing
-> the function to incorrectly determine the stream decoupling
-> state on hardware that implements these bits.
->
-> Use readl() instead of readw() to read the full 32-bit
-> PPCTL register. This allows the function to correctly check
-> all implemented PROCEN bits across supported hardware
-> generations.
->
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Found with a CodeQL-based static analysis tool that we are developing.
+Each case was reproduced in a userspace harness under AddressSanitizer.
+Not tested on hardware. Compile-tested with W=1 on next-20261116.
 
-[Severity: Low]
-This fixes the readw() access on AZX_REG_PP_PPCTL introduced in
-snd_hdac_ext_stream_decouple_locked().  Should this include:
+I used an LLM to help write the harnesses and these patches.
 
-  Fixes: 09a8bf812c66 ("ALSA: hda: check stream decoupled register state")
+Changes in v5, both from the Sashiko review:
+- Patch 2 checks the length before it reads the header.
+- Patch 3 keeps one parser and checks the length in a wrapper.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206101500.2818=
--1-sreekuttan2156239@gmail.com?part=3D1
+Patch 1 is unchanged.
+
+v4: https://lore.kernel.org/all/20261206-firewire-avc-bounds-v4-0-d90e91e0088e@gmail.com/
+v3: https://lore.kernel.org/all/20261202070452.732525-1-maoyixie.tju@gmail.com/
+v2: https://lore.kernel.org/all/20261130104949.2216908-1-maoyixie.tju@gmail.com/
+v1: https://lore.kernel.org/all/20261125121238.1602172-1-maoyixie.tju@gmail.com/
+
+[1] https://lore.kernel.org/all/543FD6AA.5080004@sakamocchi.jp/
+
+---
+Maoyi Xie (3):
+      ALSA: bebob: bound the channel position walk to the response length
+      ALSA: bebob: bound the stream format entries to the response length
+      ALSA: oxfw: bound the stream format entries to the response length
+
+ sound/firewire/bebob/bebob.h         |  2 +-
+ sound/firewire/bebob/bebob_command.c |  5 +++--
+ sound/firewire/bebob/bebob_stream.c  | 19 +++++++++++++++++--
+ sound/firewire/oxfw/oxfw-stream.c    | 18 +++++++++++++++---
+ 4 files changed, 36 insertions(+), 8 deletions(-)
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261206-firewire-avc-bounds-3d4723aaf14a
+
+Best regards,
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
+
