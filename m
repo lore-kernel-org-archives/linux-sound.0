@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590265;
-	b=I24ESz7gGQ+wEE+9pezUQZ0FM9aykjCwxVvGmJ30FeP1c/UmejZXsSf6TTM1v4U6xHcx
-	 +X+nyyRJu99jdfTsnFz82GGv2fi2sWBFwMl3Qt/OxDZWlVy/dLlIL2Qk0HkR1La3X817w
-	 jx41Rq8ncAR0tT4W1DnATL4/z7OlD0R1dfoK8/yUY5oYwPu22hLNNeUL51a/sYjxikydm
-	 0PfKfbBICEnFovgjQmjlnZNDiBzaMlOhF9dii4kEm5flsem3oYbxPlrPCuvPELnVLv/oX
-	 vg73gqLA93vjZR5jgR+FAdIraNVuC8UH0FYRRI8mb/Ko0nzwoOE8Oy3CfWkf5biTg8A==
+	t=1796590739;
+	b=cE8DTkDBQZ9HWIYmBew5oy2ZERdUXJEfaBCGOqXqgRlPlko6rgnwmLSE7vUyT4BSZp36
+	 6rHCGgUxCvJxh8sOPf8u2p9L6UrsvW/wOYHLAkeMwNDiPpkvQuUXRQsNaLhMEnpCt8PV4
+	 MyNbVQlTENk2Y2s6FMkBVEj5Zr2G/VRT8j51rWkLWCQjmvFCxlKsMG3j5ISXrTb4Jgu4e
+	 ITAaWX9QMiZm3WoQ2gJbIc3ssSOgqosrA8xcrFWIkfBJbwDeJHynFhd79NPw8mYCs7/XE
+	 VUZuvnWbMRc+caVk6g7v7D/4ltv/1g4OGO9Uo+53ol5HfHi1Kgj0zwvo295WEPYgn/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590739;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kj5mwgTywe0ocgZh9KLBH5GG/ymk+ZMX++yPHSmXxTo=;
-	b=tF18wvx7r9RmyH1wd+AbhuzYtqHQRgofedyeYASnY0Dz+jsakfe7Q8t4hnV9I3ZDRxr+
-	 SsdDV/l0MjUtGsKlzLx2ixoctfzbGNu+gvlNKxnZPO89vEK+X9g8y2SScb0WnbGDxon3S
-	 sYZ4qTtam+m6/azZyEuN/AbC6Ke87FMvxZDn7bvN/XeXkhFk/R8qr92uft5hclLCpw/5E
-	 3sE9LAjtKFtN3lPvvLHbuma/rBHAH3jMOwDHkBD15Rb3oHxF1gMrNOlk6zR5k6iRipB7p
-	 1xkY4I/zAyh6VYHdiO+ACchH6TPEGgY69P0Ue3Ia5GDGa4CiC0u20nGs2YNl8dAlAtw==
+	bh=sCAODaBmhiEQEjlq+RvlzbCSkpAY3kfi4Mjm4IeRDn8=;
+	b=LqwvAcQqeoXq/L2IcnQGMhBxq5zLaEIJqtdwgFVJdyklgvHyLETIk1Tqma0Bc7pthi+A
+	 XJc+ONXvQ8zSO6DEIGwi8NGrjn6WKwdgSrT8BDgr7EV46HHDJP3aTXIP2kQsAptTBsi58
+	 vwOkOWLWpAjPVsMi0mkpB0M4HsYLHaPxhfu25Q3tKTno8jVBZclK7ctXAqdLK0zwZkat9
+	 /KCjnvg1dAMJHDxkwJEDbaKiK0O2Honq88XijefLlX41Gjlxo9TFSIiKdwaPOajRoOEZC
+	 bGoGGrLYfU9BKyRV1owxR6dWcUczIKB6k1uRC+2cGk3AuWXGgo5fneTvIrgLxZp8/3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlIKRXXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CuYyf+/B";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517DE606A31F;
-	Sun,  6 Dec 2026 20:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A31606A31F;
+	Sun,  6 Dec 2026 20:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlIKRXXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1E6D1F0093B;
-	Sun,  6 Dec 2026 20:51:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuYyf+/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF0B1F0092B;
+	Sun,  6 Dec 2026 20:58:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796590265;
-	bh=kj5mwgTywe0ocgZh9KLBH5GG/ymk+ZMX++yPHSmXxTo=;
+	s=k20260515; t=1796590739;
+	bh=sCAODaBmhiEQEjlq+RvlzbCSkpAY3kfi4Mjm4IeRDn8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WlIKRXXWtWaQwLX65p5K7MXnbBt+Yctk8i1NwIx2cRY17LzNAfzplCzkaeyYxUsOX
-	 QswYM2ppHfeHsFXdsUy57i/nwEEgQmtAuWT5E1vvm9matL85OwdUk6iRNza8m6VowT
-	 gTifPlNB34qQTYX5vNzV33xBvr5FZnczun+P+n+6w916SxVCotUg9LfTzTUOBp1JVj
-	 REk+ddwPoejKT4A9mHINeDFQXC8xE3e4BflTCQataqSTnvd6tSBQg2MdSXurZ4y/9t
-	 icsZR+NwvZGPy77vAyVMx030kt2kY85q/o981cDlKFRkEeIH+X3ZZY4ege2xMKa22Y
-	 ZISieaXajZZEg==
-Message-ID: <sashiko-outbox-252850@kernel.org>
+	b=CuYyf+/BuqgQHkCOPj3ZFa+scO7W3NcAPcHGvU49DbF7zgo9MFnC0DEJr0ejZIwiG
+	 V+eiW1aE99GAEUIvaiRQGspzFpwZ2r1ltLc5hfgOZaPT3TV2fphAZ638dFD2nCIP2Z
+	 SPmaAHyurb6AtG81SSTL95E9oyxIiwS7O3Q/kYZgoazPZyTHLqPrj8l93/fZSsGKVv
+	 FyOpBOHsPLpuz5AZptFDgwULFYBgOWJ5Xk6jPkQO0Si1hzXpDNpFuQTzxRde5r3fqX
+	 NN0YS2CDT1vcqmJIiaMow0cwBK9c84gG2ppzhTRmSZjFkom6aPu45SP9WTd9zqFJVp
+	 ggXzFtlJJFo3g==
+Message-ID: <sashiko-outbox-252857@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] ASoC: codecs: madera: Add SLIMbus streams for the
- CS47L35
+Subject: Re: [PATCH 7/7] ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabricio Akio" <fabricioakio@gmail.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-madera-slimbus-v1-4-0ac48aaacaff@gmail.com>
+In-Reply-To: <20261206-madera-slimbus-v1-7-0ac48aaacaff@gmail.com>
 References: <20261206-madera-slimbus-v1-0-0ac48aaacaff@gmail.com>
- <20261206-madera-slimbus-v1-4-0ac48aaacaff@gmail.com>
+ <20261206-madera-slimbus-v1-7-0ac48aaacaff@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 20:51:04 +0000
+Date: Sun, 06 Dec 2026 20:58:58 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,119 +60,136 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ASoC: madera: use-after-free of slim_controller on unbind in
-  madera-slimbus
-- [Medium] ASoC: madera: madera_slim_hw_free() frees active stream
-  without stopping it
+- [High] ASoC: qcom: sm8250: always-on CS47L35 FLL1 blocks runtime PM
+  suspend
+- [Medium] ASoC: qcom: sm8250: DAPM FLL1 SLIMCLK switch out of order
+  with Q6AFE port
+- [Low] ASoC: qcom: sm8250: direct codec register write and hardcoded
+  SLIMbus gear
 --
 
-commit c2d8360e1db0f7ec62aa8ef2ea6f3ac3e0bce788
+commit eedda840fa3c8b22675ab06bc5abe3a9f56426e2
 Author: Fabricio Akio <fabricioakio@gmail.com>
 
-ASoC: codecs: madera: Add SLIMbus streams for the CS47L35
+ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
 
-This commit adds a snd-soc-madera-slimbus module that allocates and
-manages SLIMbus streams for the CS47L35 SLIMbus DAIs, looking up the
-SLIMbus device via the cirrus,slimbus-device phandle and configuring
-channels through set_channel_map.
+This commit configures FLL1 and SYSCLK for a CS47L35 codec on SLIMbus,
+switching FLL1 between MCLK2 and SLIMCLK via a DAPM supply widget routed
+to the DSP's SLIMbus AIF widgets.
 
-> diff --git a/sound/soc/codecs/madera-slimbus.c b/sound/soc/codecs/madera-=
-slimbus.c
-> new file mode 100644
-> index 0000000000000..ad89bf720b129
-> --- /dev/null
-> +++ b/sound/soc/codecs/madera-slimbus.c
-> @@ -0,0 +1,247 @@
+> diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
+> index d01834766ab01..93d5676b92991 100644
+> --- a/sound/soc/qcom/sm8250.c
+> +++ b/sound/soc/qcom/sm8250.c
 
 [ ... ]
 
-> +/* The caller drops the reference with put_device() */
-> +static struct slim_device *madera_slim_get_device(struct madera_priv *pr=
-iv)
+> @@ -31,6 +39,40 @@ struct sm8250_snd_data {
+>  	bool jack_setup;
+>  };
+> =20
+> +/*
+> + * The codec's FLL runs from the 32 kHz clock on MCLK2, and from the SLI=
+Mbus
+> + * clock while the DSP's SLIMbus port of one of the codec's links is pow=
+ered.
+> + */
+> +static int sm8250_madera_mclk_event(struct snd_soc_dapm_widget *w,
+> +				    struct snd_kcontrol *kcontrol, int event)
 > +{
-> +	struct device_node *np;
-> +	struct device *dev;
+> +	struct snd_soc_card *card =3D snd_soc_dapm_to_card(w->dapm);
+> +	struct sm8250_snd_data *data =3D snd_soc_card_get_drvdata(card);
 > +
-> +	np =3D of_parse_phandle(priv->madera->dev->of_node,
-> +			      "cirrus,slimbus-device", 0);
-> +	if (!np)
-> +		return ERR_PTR(-ENODEV);
-> +
-> +	dev =3D bus_find_device_by_of_node(&slimbus_bus, np);
-> +	of_node_put(np);
-> +	if (!dev)
-> +		return ERR_PTR(-ENODEV);
-> +
-> +	return to_slim_device(dev);
-> +}
-
-[Severity: High]
-Can unbinding the SLIMbus controller cause a use-after-free of
-sdev->ctrl?
-
-madera_slim_get_device() takes only a struct device reference on
-&sdev->dev, with no slim_driver binding or device_link to tie the codec
-lifetime to the SLIMbus device or controller.  madera_slim_hw_params()
-then holds stream->dev and stream->runtime until madera_slim_hw_free().
-
-If the controller driver (such as qcom_slim_ngd_ctrl) unbinds while a
-stream is configured, slim_unregister_controller() unregisters sdev
-without clearing sdev->ctrl and devres frees the embedded
-slim_controller:
-
-CPU0                              CPU1
-madera_slim_hw_params()
-  madera_slim_get_device()
-  slim_stream_allocate()
-                                  qcom_slim_ngd_ctrl_remove()
-                                    slim_unregister_controller()
-                                      device_unregister(&sdev->dev)
-                                    devres_release_all()  /* frees ctrl */
-madera_slim_trigger()
-  slim_stream_enable()
-    ctrl->enable_stream()  <-- use-after-free
-
-The same missing lifetime link also leaves an open stream pinned to a
-stale unregistered slim_device after Qualcomm ADSP SSR/PDR tears down QMI
-and DMA state in qcom_slim_ngd_down().
-
-[ ... ]
-
-> +static int madera_slim_hw_free(struct snd_pcm_substream *substream,
-> +			       struct snd_soc_dai *dai)
-> +{
-> +	struct madera_slim_stream *stream =3D madera_slim_get_stream(substream,=
- dai);
-> +
-> +	if (stream->runtime) {
-> +		slim_stream_free(stream->runtime);
-> +		stream->runtime =3D NULL;
+> +	switch (event) {
+> +	case SND_SOC_DAPM_PRE_PMU:
+> +		return snd_soc_component_set_pll(data->madera,
+> +						 MADERA_FLL1_REFCLK,
+> +						 MADERA_FLL_SRC_SLIMCLK,
+> +						 MADERA_SLIMCLK_RATE,
+> +						 MADERA_SYSCLK_RATE);
+> +	case SND_SOC_DAPM_POST_PMD:
+> +		return snd_soc_component_set_pll(data->madera,
+> +						 MADERA_FLL1_REFCLK,
+> +						 MADERA_FLL_SRC_MCLK2,
+> +						 MADERA_MCLK2_RATE,
+> +						 MADERA_SYSCLK_RATE);
+> +	default:
+> +		return 0;
 > +	}
-> +
-> +	if (stream->dev) {
-> +		put_device(&stream->dev->dev);
-> +		stream->dev =3D NULL;
-> +	}
-> +
-> +	return 0;
 > +}
 
 [Severity: Medium]
-Does madera_slim_hw_free() leak stream->runtime->ports and leave SLIMbus
-channels active if it runs while stream->enabled is true?
+Can switching FLL1 in DAPM PRE_PMU and POST_PMD run out of order with
+q6afe_port_start() and q6afe_port_stop()?
 
-In DPCM error unwind paths such as dpcm_run_update_startup(), if
-dpcm_be_dai_trigger() starts this BE and then fails on a later BE,
-dpcm_be_dai_stop() calls __soc_pcm_hw_free() directly without triggering
-STOP first.
+When an active FE stream is dynamically routed to a SLIMbus BE (e.g. via
+msm_routing_put_audio_mixer() -> snd_soc_dapm_mixer_update_power()),
+dapm_power_widgets() runs PRE_PMU before snd_soc_dpcm_runtime_update()
+starts the BE AFE port.
 
-Because slim_stream_free() frees only stream->name and stream, this leaks
-stream->ports, leaves SLIMbus ports connected, and leaves stream->enabled
-set to true.  Disabling and unpreparing the stream when stream->enabled
-is true before calling slim_stream_free() would clean it up properly.
+If SLIMCLK is paused after qcom_slim_ngd_runtime_suspend(),
+madera_enable_fll() disables MCLK2, clears MADERA_FLL1_FREERUN, and
+stalls ~290 ms until madera_wait_for_fll() times out, leaving FLL1 and
+SYSCLK unlocked.
+
+In the other direction, soc_compr_free_fe() and PCM re-prepare in
+q6afe_dai_prepare() call q6afe_port_stop() while the SLIMbus AIF widget
+and CS47L35 MCLK supply are still powered, stopping SLIMCLK while FLL1
+is still clocked from it.
+
+[ ... ]
+
+> +static int sm8250_madera_start_clocks(struct snd_soc_card *card,
+> +				      struct snd_soc_component *component)
+> +{
+> +	struct sm8250_snd_data *data =3D snd_soc_card_get_drvdata(card);
+> +	struct snd_soc_dapm_context *dapm =3D snd_soc_card_to_dapm(card);
+> +	int ret;
+> +
+> +	ret =3D snd_soc_component_write(component, MADERA_SLIMBUS_FRAMER_REF_GE=
+AR,
+> +				      MADERA_SLIMCLK_GEAR);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Low]
+Should this machine driver write the codec-private
+MADERA_SLIMBUS_FRAMER_REF_GEAR register directly?
+
+Calling snd_soc_component_write() from a machine driver bypasses ASoC
+component encapsulation, and hardcoding MADERA_SLIMCLK_GEAR,
+MADERA_SLIMCLK_RATE, and MADERA_MCLK2_RATE globally in sm8250.c breaks
+other boards sharing this driver.
+
+Programming the framer reference gear belongs in the Madera codec or
+SLIMbus driver.
+
+> +
+> +	ret =3D snd_soc_component_set_pll(component, MADERA_FLL1_REFCLK,
+> +					MADERA_FLL_SRC_MCLK2,
+> +					MADERA_MCLK2_RATE, MADERA_SYSCLK_RATE);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does enabling FLL1 unconditionally here prevent the CS47L35 from ever
+runtime suspending?
+
+madera_enable_fll() takes pm_runtime_get_sync(madera->dev) when starting
+a disabled FLL, and the matching pm_runtime_put_autosuspend() only runs
+in madera_disable_fll() when fout is 0.
+
+Since POST_PMD switches FLL1 back to MCLK2 at 98.304 MHz and FLL1 is
+only stopped on card teardown in sm8250_madera_stop_clocks(), the
+runtime PM usage count stays non-zero for the lifetime of the card.
+
+Because madera_pm_ops relies solely on runtime PM, this keeps DCVDD and
+FLL1 continuously powered during audio idle and across system suspend.
+Enabling and disabling FLL1 dynamically with DAPM or bias-level state
+would let the codec suspend when idle.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-madera-sli=
-mbus-v1-0-0ac48aaacaff@gmail.com?part=3D4
+mbus-v1-0-0ac48aaacaff@gmail.com?part=3D7
