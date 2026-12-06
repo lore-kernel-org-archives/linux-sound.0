@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796583172;
-	b=dSPkeNLWyo3vjjDzSWCGkyNKXrzMztE7v36Ntq5rKalnXd/TVezzV3xz6FNmUCMP8Ipn
-	 ptFWFgfXwTQjHtycuwPjI5JNxmJ/64AKFytQh2jA0MaNpZPAfEZyBv9wtZUofO68PLABM
-	 sZcF7WuxsK6oqxNFcJntrG5BKHrWUq/LcB8gzbKV777Nn4B8GsnY+8cHGdi0GZ18R/rIZ
-	 wfaL//NIRcElmkh7gCnL/HGDIHNenrN8B/E05wmcf2w16wjh7q67kZMuFQpuO4zSHZFIa
-	 115JsCBAdB8wWvEz4WGkSPli/zSHnXturYKMHZkUEgtSqiJ33OARk6myu53croQYcXw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583172;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
-	b=MQCOJvya1r6X5expA1qSO1IK9KNg+t+1cffKuZC+rRvfhiD7/Erbb6SO3hhjMB40AqX/
-	 JkCWBvzeiw/hQ/1zphBQBcS0duBAF+t3eodFbNem1U7BWHMuupr61103q5YDQyGgza+vA
-	 pZBL+Yn6cOkvq6gk4m+kHrTXtJX6Sa21RHQeceUJYi2XC9Zv+R3d7s43KQSFfAMUKIUP6
-	 JDnm1ky3CTxda5HlACh5Kq0I/I4VqOQEZyYHwEKTE9Q7Z+tySJzOcGrVexmJdlXTIRyCw
-	 AwGliuwGP6akSsb36j5deJpHLtGCm7T3MDCJGHgi2UBZdEOWweVWOIDtS5sWvCWosFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f02syzmJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FB0606A31F;
-	Sun,  6 Dec 2026 18:52:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f02syzmJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796583172;
-	b=pUjDZ5B+EBxnY0nhw8y19FgAj2CzSmjfk51ZE24lolYXujFk5ob32SkEaaXQ3yb8Luy5
-	 TPdSuHxIFckBvpOKapNF3To899YhBN2U7/o7NQ7eOjTZ8rWq2R8o/LUWjb2gljiYxr8et
-	 0F203eI11+5KCUxBAB7Wc+v+DjRQETOAIdfjrdycNWxb/mJExY8rnGvcfaRzgzsWx7IvD
-	 ZVEKQezyLT3UNQWFRZR3V80OZ4XhZ8Jzn8JjO4Of8+l4EdLyb2CFRENqm//0h2/849K+0
-	 a61QN0E5CRQJhvG9GyPQREeScYfOdJTQiL7LxL5B5Yudbj0MI8E/xeZInp1Lnq2FaWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796583172;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
-	b=RCK1JsGuWA3AtKyI833YxCJRTH4ZorIC684XhDX7uged7g1B7tb4XIpeXLfibrteiwo7
-	 JOwBQ+hhmKxvwa6VC8oCE2CeUTCEAvRKSbmaUWb1GuYdoV+zS4cpO7jB6P7Ix8fAyF4pF
-	 TLHM3izL6Wp5Fka8R/UfRr+K7FFaDOmAcET7+7F44xdSwDdwmRm9+HRRSdZ+ntEPbyb/t
-	 QKthOlANaP8cCix8rcaKSxX/OpFHl3WUAVGQd4Pmjz13Y6xtd6Ewq2Vwr9RXEwJbn96WO
-	 uTYbrwwJtFXyu7oFsoAqHN9DwnW5oAzMfcvxvUw0KGx6cdBP4Ss6391xJlioESkIyJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796584388;
+	b=I+5KayAC003cGq9wouIUtKuunxWPfZD+b3YmMdNYdDWsTW/FOiq/gGAEsq4tcib/FWaG
+	 4Dks9zJwqoLkFPWEYa8KWtQ5VYfty/mv7kqUyUlgWsLCyYW1YVZ9QjAvdO2wQUa8aVKL+
+	 x3uk8NnknP8ZvtQtA3txa8bfFgVeKyg+mmnOAkxM1nQh+DszHrV9/4mq5xvY4eNHl51cE
+	 OIyhHd2piO6j7AhGLxjSmtcZChic8VzP9Qbmg3zQftno8unfwnG7KbDjc7wWggDVGc96o
+	 X3rrEhSKlohq5XBH+uVIHtYn76W03YWOD3A8bf0CxqNqwEIqrMevDj0Q9df/nDmrIYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796584388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
+	b=N/LBdqmfdKluALcwFyssxfhY4MhWeMk8MrvSxN7ef33zyaUO4nhkvT1OTCQ9oN9CM5nB
+	 qaXe2xDVpMhYoEIK16O7QVlcdQXrY4BOnLW71sJT7hjQoWIDI7z3Y20frYwwsTtIocIXI
+	 k5h1nqluD4PEO/5KdBl/XE9fEHDX5ZVPz1vQBXkUI9P38Mfb/o35MXOyTlvQJKlzB8AEb
+	 aVZ4d9hcZIDtYBVYmrPfLDAiLmpjBVXeO8hf+gDw7FauTJWfsMZJgoWf7bnzayuJCEe/A
+	 zaqXZ39+H+YUO7bHiSG6QXWzMitR5QVNhXZzgnRa5t4c/+NcpgkuaqqDuz/i8pyJioA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrcYQfZa;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D62491F0092B;
-	Sun,  6 Dec 2026 18:52:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796583172;
-	bh=LtTSxqt38HhHWmooEB6ob8XUyxt1L6dF+EWIELDc4NQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f02syzmJh1M2mD28yyDcqNLoshtApJKo2igSIXlWJbJd7iZ5jU0dhki8xWQGbZ5UK
-	 7std98BzyGEX8igrsL+joimZryHufaa596XEwZeem8zK83toxh9RYWEE27ZsezBPpM
-	 uTIregPCpFXoAP5Q9ohNKFaf7SbMuk7klcsr09RdZWh+Wxl9P77ryFwGY5fGVG7eBk
-	 ofjdzPVqTp8Iy2JdHSVwBBujGVdF7jlze0Y9aDdJI2AyDvPSUhGBsJIoaYfTyCAeNG
-	 rW4yl8ET16pnRggZkbt0wbIL6225nZF0a7Cn1lCWlrOg3wML1Q4PMxCHygxv6rZ1/I
-	 S3IB8oSnoxn/w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 667D55083E;
-	Sun,  6 Dec 2026 18:52:51 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 19:52:50 +0100
-Subject: [PATCH] ASoC: qcom: audioreach: Fix payload_size in
- audioreach_shmem_set_media_format()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F78606A321
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 19:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F78606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrcYQfZa
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-85ac281604dso1526381a34.0
+        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 11:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796584387; x=1797189187; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
+        b=NrcYQfZalIzi2+zWz3dFkd6/KNzSCq5nVkgbXmdWLV2Xt8RjsfaA9RhWciVTzTekjY
+         06rfAfQhjPb7Os8t9hzJSs7wHV1SjVRpyIMYARri1sWapiP9tCDjVbR0GXzubUmEggab
+         U4mzICuLx2DGtIiWuL+6vDZaVpQCKNPTFDtNpk5nRh/wnSxUrViPc3fzDw41wJ0e+Ftt
+         8iEhb+15gRGS1Chz5HK7N6P1R0mrhA7a9xSOy3laSgSQC0Y39WcRuQWA47vli93oiUZO
+         TIvDE7TMIsLi8kzONhkrEQ0BPdhufSZSu6wMwS4cz89cJTXpZXwirLuYfPIb6eS10yiT
+         0n2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796584387; x=1797189187;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FOK9R4vUE5dHS/oxpuZ8Z0XKzWF+5330TiM7E8ETy04=;
+        b=2cUJasaojcBmhQwef0lB6H6VXwDRAL/JAqI3qXtQ6iTm7nNQpjZDZ8HA2c5z8qNFn8
+         H9is3ZIrqKusiJyLKOz86YstbRlOLy79Qb3I8qEc4bU3Vk5Q/ufVap1EiA6JUeW3zJvM
+         WkxPdpYrUAWQ686TzYPOB0Bn/nqMJ+YfODC7o6oz7xHtILRaR6/NgHakFL7YaxCEtLob
+         bVWh4KvYadz0YOrNxAfJIna11rExXJC/nrEY4O4+EVl7LEq1yL2+7iO5VMrDoWuB/HMc
+         hcdr6pvD4bXX2yZJLU2olJ38SQD9QIT2PsKi/bzVYuhyVglZjG7xBVKdWPSWV2zVgD72
+         LI6A==
+X-Forwarded-Encrypted: i=1; AL+hErE7Tm3p7f4or4hUp2SEVmwtBy22DjiITqRtEiNqNoKo0vNi82TrVDkQsd6WpUKGXqMlCohKUcOiapMgHA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Dw1mb69qzcZzipDZFnUe7NHFRyE+fhI6KYOjGr7tydzrPV+9g
+	muoXn8s5u0XHDYMkb/rJy8blVP9mBNUNDX9+yr1mWA6MpFVqiICjPTop
+X-Gm-Gg: AZFdTZe/McDD9hBWVdHbdGxU7k0x5D/p87TuhBdtnYtYytPdS9vlivf4UcNoWcqg32u
+	Bf+OueOIVbn6BRS8Eo6D1j3jCxzsX5+LZoKMTXczGe05uQs31ahby/HxBoHjRRW/RZqF5r7MlpC
+	OMUygoQNexLKLXXwaR0dashkDuByHmzxaHmRmGacoMDA52wRthUPii8ZQvkzWQgLsk808plQK4p
+	gQS1XXK+M+xgcvlQ6xSR0/hYbLOsfOf1XLZ0wWxn/A/oPZ3RHJoGe+qjqIh7s2XZpk6xyVBubNc
+	WG40DGjhz0dT9nYkoSyLVLYhBjWMIWrNu/BsUvOMFvEtvPAmIPipyJ7TDbEw/mPuDzFt8clitfU
+	N+ONW2XLLUTF2SjVcDnHhkZ1QbJrvjTMoYEh1Ydfzr32esWckict3D3lFYYGtoNjJFa8pZMWOJO
+	htl/yhBNGm2Pm8lEFIcoX3aOCkUDLz+EDEL5TUO4P/+CAElNWkd2d819LGwP+g77sGh/0ffleMf
+	sXb/s/jghK7rfIFVMGkVjWdmAFcLcXqCiP0vlb1u9yNEP4GtpHlSNZB2SntwHj5LP92Lf36yeor
+	TxwY5hmLRJLzid/HreNKeOrsvUYzD01oluXg7+h4QtWUHw==
+X-Received: by 2002:a05:6830:640c:b0:824:e29:e00e with SMTP id 46e09a7af769-863f89bfa34mr8545591a34.20.1796584387180;
+        Sun, 06 Dec 2026 11:13:07 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312cdbsm8638151a34.15.2026.12.06.11.13.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 11:13:05 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Christian Ruppert <arc@gmx.li>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>
+Subject: Re: [PATCH v3 00/21] ALSA: usb-audio: Audient driver and iD14 MkI support
+Date: Sun,  6 Dec 2026 13:12:48 -0600
+Message-ID: <20261206191248.3615867-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206164605.3509988-1-mrwillporter@gmail.com>
+References: <20261206164605.3509988-1-mrwillporter@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,84 +101,94 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAGvFWsC/yXMwQ6CMAwA0F8hPduELWaiv2I81K2wEmFkFaMS/
- t0Jx3d5CyhnYYVLtUDml6ikscAcKvCRxo5RQjHY2jpja4c0B0mZyUfUOPCAE30eiQKqfBk5mOb
- YGHc6UwvlmDK38t7+6223zvee/fOfwrr+AKWRcwGBAAAA
-X-Change-ID: 20261206-audioreach-shmem-payload-size-ed18481679af
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796583171; l=2095;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=/8Wg//pqlEOHh47au4BhEwHoxxSnMWZCmcbdRdyvqPg=;
- b=pUXbLNxOB7cP9aX+cTIf3+Je0E5RX7/m1gXOWad88h4v4EuKxxukLpR04GZ+wt8/yYN0JUTbw
- xTljFBVhai4Cwggt0FVWDxdgMTJmaA82pUXX/Bsoo6/BkNlrTrxi2wj
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Hi Christian,
 
-In audioreach_shmem_set_media_format(), payload_size includes
-APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
-APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
-subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
-payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
-alignment padding in the inner media format length so it exceeds
-param_data->param_size.
+sashiko-bot reviewed 11 of the v3 patches. About half of its points
+are about commit messages and Fixes tags; five share one missing
+resume callback. Below is what I'd change for a v4, and some
+questions for you.
 
-Compute header->payload_size with struct_size(cfg, channel_mapping,
-num_channels) so it matches the exact PCM media format payload size.
+My patches:
 
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
----
-Verified on Qualcomm SM8750 (OnePlus Pad 3) against C.28 ADSP AudioReach
-PCM playback.
+1. Patch 16: the comment on res says "0 = 1", but with 0 the control
+   shows the raw device value, and with 1 it counts from 0. I'd change
+   the comment to "0 = raw value".
 
-Tooling note: patch formatting, upstream linux-next verification, and
-changelog drafting were assisted by Antigravity (Gemini 4 Neon).
----
- sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+2. Patch 19: the commit message says that the driver reads each
+   crosspoint at probe, and names a force-set flag. Both are left over
+   from before the cache rework. I'd correct them.
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 5b5289bf6..d439e2ba3 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1278,12 +1278,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 
- 	header = p;
- 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
--		header->data_format = DATA_FORMAT_FIXED_POINT;
--		header->fmt_id =  MEDIA_FMT_ID_PCM;
--		header->payload_size = payload_size - sizeof(*header);
--
- 		p = p + sizeof(*header);
- 		cfg = p;
-+
-+		header->data_format = DATA_FORMAT_FIXED_POINT;
-+		header->fmt_id = MEDIA_FMT_ID_PCM;
-+		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
+3. Resume (patches 12, 14, 15, 19 and 21): the driver sets no resume
+   callback. After a reset-resume that keeps the card, the write-only
+   controls are not written again, and a put of the cached value on a
+   mixer crosspoint sends nothing. Patch 21 also drops the restore
+   that the generic FU 12 control did on resume.
 
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-audioreach-shmem-payload-size-ed18481679af
+   On my iD14 MkI this does not show: on bus power a suspend
+   re-enumerates it, and on mains power it keeps its state across a
+   reset-resume. But a host can also reset-resume a device that lost
+   power. I'd add a patch 22, a resume callback for cached controls:
+   - readable channels (the mixer): clear the cache, so that the next
+     get reads the device and the next put compares against it;
+   - FU 12 on the iD14 MkI: send the cached value again, as the
+     generic control did, so its behaviour on resume stays as before;
+   - other write-only channels: unchanged; their puts always transfer,
+     so a restore from user space repairs them.
+   It takes a lock of its own, shared with our get and put, because a
+   generic put holds mixer->lock while it resumes the device. A
+   transfer error does not fail the resume.
 
-Best regards,
---  
-Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+   Apart from FU 12, this follows the vendor: in USB captures of a
+   resume, its Windows driver writes no mixer or control state, and
+   its application writes that state when it starts. On the EVO4 only
+   the mixer is cached, so there the callback only clears the cache and
+   sends nothing.
 
+   The cost: after a reset-resume in which the device lost power, the
+   mixer shows the device's power-on values, and the other write-only
+   controls show the last values sent but are not written again. Only
+   user space can write the user's values back, and the usual udev
+   rules run alsactl restore only when a card is added. An
+   alternative for the mixer is to read each cached channel on resume
+   and write it only where the device differs from the cache. Would you
+   prefer that, or the simpler version?
 
+   I tested it on the iD14 MkI across a system suspend on mains power
+   (card kept): the driver sent the four FU 12 channels again without
+   an error, and the mixer reads went to the device. An earlier version
+   that sent every write-only channel also passed on bus power, on a
+   port where the host does a reset-resume (USB reset, card kept). The
+   device kept its state across that reset, so I could not test a
+   resume after a real power loss, and I could not test a runtime
+   resume.
+
+Your patches:
+
+4. Patch 10: the boolean get now returns 0 for the channels that the
+   device does not have. On the EVO4 this changes Mic Playback Switch
+   channels 2 and 3 from on (unmuted) to off (muted). Is that what you
+   want? If not, I'd read those channels as a device value of 0,
+   which gives the old result.
+
+5. Patch 14: the bot sees a race between the get, which sets a cache
+   bit, and the UAC2 status interrupt, which clears it without
+   mixer->lock. The iD14 MkI control interface has no interrupt
+   endpoint. Does the EVO4 send status interrupts? If not, I'd leave
+   it as it is.
+
+6. Fixes tags: it suggests one on patch 3 (the access flags move out
+   of the info callback, which also fixes a snd_BUG_ON) and on patch 8
+   (the length check). I'd add
+
+	Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
+
+   to both. Patch 8 comes after the rename, so a backport would need
+   adapting. It also asks for more detail in the messages of patches
+   3, 4, 5 and 14. Would you like to change any of those?
+
+I'll wait a few days for other comments before I send v4.
+
+Thanks,
+Will
