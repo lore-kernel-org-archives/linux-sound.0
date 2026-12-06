@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575593;
-	b=xsJZcpJ/BTxXLAdeVL5pXYtD3jSu2e3QkBIGcY/mNmnu4wbeKNnWXCkofotsisd5sf3I
-	 LIbT5EXxa00yIj98SktebMVJVuZa1/Z5GayFEo+pgrf90vt4GB2he2dx3sB3Rw9cnx4FI
-	 PaTjB4ls/yO4EVPJdGbsJZzAAsEg/17opBwQ8+udx7AvG4zP46zNElGLAEVjTV+DCK7D+
-	 wv/BH6tHjjr5qRSt/iCmm3fQjNs1395Cs2DGBzWd9YEdsHeKHDXvilfle1/XHXr3+AdOu
-	 F6A2A7bgT85DuQB7fr0I+tW5dBC+fuSyjdm8u3iyMmRk5zdhjkLuLfM1tHxtQpr17lA==
+	t=1796575596;
+	b=j3ygJITaH4eqSUg1H+st4YdVo/fcKhGi8YlkVXL6zTnRF29z2gLdG0X2oBLQExlhzMsF
+	 0OpeZe0OaUCatGWWZlDwhQsR8Sw+w8UWr1sbvKwBKT36XAyX11X6vmX4pJmE/fMXfGyZj
+	 GPDlfTi4yP1tUDqko/ITzG5qXlGWfaYmxQnn7iTpG68kpksOPlCqvS6wKIZ7+d+FNIItX
+	 XuAB46CpVau/Z681gye6AiT/0Vst0IL1TgPObKajOBHENXubpC+N6OHb/Q6BQyCAUHt5P
+	 f3RpofFyfpo64LF+f3g2cuaxA7DvYXlS98cbxGtG4Unv0XfbHkPJQIe1G6c/ksfWlvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RBUiFPe2S5CsCWjfedPOIldLPGS3GlQlLoU256rfOw0=;
-	b=FA7St62lOj1dzpQo36sqdSgUm4rba/yXNiTq0mFKZf5yFZRGoD+B0Yw2aWW3mvz5jcl6
-	 7HzfjM87W780vTSRH4OHa2d7Px4KfYzfQr+Qw6xjo2TAlAj22B49ZmhOQMYjBHNKsPSFu
-	 7xELIyCe6C06HddDa5cnW2NfK0ftQU+K2vOfiLtVTVKdx2YP1fStYDEkaG3hOkxFy7NGp
-	 lcGHDFYT+j1Y7TPby+VZSkKApSSmkLYKDbEXsPKsROvoiTXvmpzcBkcc2N5XfuFhFlZlf
-	 zrdxwArebHErYi3Qd6IBIqEHrKOH70E8oDYzPpqjBd4lxdjEZqqOBiODPBHkKOmw7/g==
+	bh=pu7PmRMeJJK+nWbnulEEf3r7alCTLN2DzvW2QHNgUw8=;
+	b=aK87p6J6SwexFYOgXkAYnTLD4dt3EdhaSRUscxSWoBJt1hV7rGJ4sImVnRJGp5GZOMGo
+	 SHuLmU7Pxg6wQq36hUZMKkrILAllMn1hHzJ9pxcRfIfElcK+J0odDEp9eSLaA5LFMe2Zu
+	 P2fX0DHwjgg1P1CczEqVBPfAZPHY+hUpzxpXdE6/j/wgakgyzz10q9ehN1YAwAdm1lCjX
+	 FOS2pupqhmrOFXstOtJ9i0hpHqVHVC4+UJEy6Fr/2sLjnLcjPXwdBjk1fv692ywW31HYZ
+	 IBlStYwKwtdeWusbBb1vf7Mjlhocff+Ynep/Yr4DFrZ5H+LHOfKq9L9uALQXn0ANwag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K5v07Vyi;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jau9ryR1;
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE07606A332
-	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 16:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE07606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0DA606A326
+	for <linux-sound@vger.kernel.org>; Sun,  6 Dec 2026 16:46:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0DA606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K5v07Vyi
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-84a248254f4so1604704a34.0
-        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 08:46:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jau9ryR1
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-85a5455bd3cso1415671a34.3
+        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 08:46:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575592; x=1797180392; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796575595; x=1797180395; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RBUiFPe2S5CsCWjfedPOIldLPGS3GlQlLoU256rfOw0=;
-        b=K5v07Vyib4qFLQpw74wu1GFFgCmuo3jIf9V6urFS77n1u29xTxB4YoVnkII4N83Fx5
-         0W+RR26JyYR2L73rBrK/67HrlhQQnYeD56tZ2CZ7S6Tq6jiHk5/ljcNf6Xw7ErjD8yFC
-         fhVRjwTgwjfbeorvvbFTKemM7t/iEQaeoWAl607i4f9KanzRzS51KegB0Qbu0symFKK1
-         yfyCDvygRDzcX4/KtFLPECKj0r6w0P7SsrI3Ob6KEcVpnogXisx99OVZakGFzFl8fEe0
-         GkqmTJFJVouABtZh+cxoPkIa0Sdx72sk6aQ3+xbNwk4b9RRyaJ9AJwCUYifcXhhfS7L8
-         biWw==
+        bh=pu7PmRMeJJK+nWbnulEEf3r7alCTLN2DzvW2QHNgUw8=;
+        b=jau9ryR1wC82GOWyo02BUTeYrM3ttHn00eo1vOSDS3hdd33ADPOPSYPCjztngLLq5q
+         gBGIVlUyUy1g9ZAhMJwo3Ux0HDln7RcFscEMuro9OkQ/8Au5UMnlDX2SM/clr3Q4MWPf
+         V9SaVQ+jrUNkw8AaiQyUsJgWPnL8+9Il+zOdSx/ESPwbC920jhTucq/a+Fw8KvVR2i+2
+         HYv76Ln7KT0OCNftf/CPHDkwWRfDs+sXkSqN/i+rSIz5d9+FCwqpz8Xd4Y0bYZI7WDm+
+         mcRKW8newpyn8wV3i30HGJwkWriLwRWIDnPB658cycZScFZnzHHGAUm6icR40ez27EQY
+         SS8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575592; x=1797180392;
+        d=1e100.net; s=20260707; t=1796575595; x=1797180395;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RBUiFPe2S5CsCWjfedPOIldLPGS3GlQlLoU256rfOw0=;
-        b=kCr/Inrmmm5NrfkuUw5eP4bDF3KCARYdEDkwDZMfplp8VZQ1Bn88Hux3DbdaR4Z6/5
-         cuzxt3LMxEPjUVbNUW76Q1ZCJNDf+BRtoUMZdmHmrSbEkESmb/OhzrQEcwCIaoRyTIAG
-         7yy3YC6/bWKGnZGRon9kyDKlLPXlfXAbERucIwSU6XAfooGTdr8qhHLmU7n3c7UMjMNs
-         G5SmpHIXNp8BAkqBnZu/CeoJNCt5cqqAE4u9SyjDzdAyV9k2o7NHNRWT+e2a6frNWTXO
-         Lbkg4lMefWLf+hH7ak9iSndhWlDOVR/eZJ7rPlg46UmmOG5Ptgm2GQ2gyjI6QdMsxOCF
-         fvDA==
-X-Forwarded-Encrypted: i=1; AL+hErG8xA8OJTXG1LBZ7NR1M8pT3GPO2+Us3a8ww58KFGAdVES2aFAwtqrkLaKuJmSoiWvmA6m3kMxQBfKxGA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uz+f5ZBBaQ5nKbvOKqkJ84mGh+sQKQDRC+Lkrjp8o05wj1iIO
-	ejSNaKPK95iR5mJbfEuOiv9kc04jVjq7NExsLeDYqyPtNKJo4YwFAvH0
-X-Gm-Gg: AZFdTZcBOZskyxBMMXzmUa0Q9q3rnQhkvNzIJExF6dZ2ztEFCdkZ+4I0WEmm0pscdJy
-	aDEPJLk7RAvHvze+Yij+dpFavU8WXYgyMdope6A/pRbvgyRtfqzAPBqR6hQw9bj94uQZjbyArNI
-	c3pTQN/hWCuTJsIW4iXMka/G7tY6+1teI0dUwKDAeUfWNTWXV9bBh6Ag4LqiMr/yLHhcODKAkYL
-	xmu4zzialpRuHYZughx7PFpTOfV54gINGYBgw26CEm2MKX/RPmbtG6nvP9zsDP7YuYTmsuo8q9+
-	3ylSCC37Sxn7MZmlI711zy5vpqH2+TwywlK/2yaNWb72+0AA2boCqcN9VCnMHgEINTixUc2587a
-	1tGpWmSnwHvnS9ThL87eO5EolBVYNjumwC36HdVB9H4ggqkIj+ajO3//Wyg8V3m8OrAa6yTq+MJ
-	NS++8bxEur4J9kCmvN+esW8ajrgDE9AIx91n0GH6Wh/xTBCubgqCXhmmxmLfya/8z1z0xeL6rlo
-	HZT/WaYmaC/C/y4Nx6hTscrmYttPEjlMljAUGOmbkyn9UkrI+sqK6JAPDwuFDkshAzajwPJDggo
-	J7lN9cfjZd2stKO174uAag8dAJdebz6xLmuRmp6+RVc8Zg==
-X-Received: by 2002:a05:6830:43a8:b0:862:ba3a:f064 with SMTP id 46e09a7af769-863f8850175mr7289234a34.0.1796575591867;
-        Sun, 06 Dec 2026 08:46:31 -0800 (PST)
+        bh=pu7PmRMeJJK+nWbnulEEf3r7alCTLN2DzvW2QHNgUw8=;
+        b=f+rmQ9/kxLDrLTvF2WQH/qvv6bi2WyCIro+zhqoZYdGhXcdvoTslsXeAOqJl2e2Mh6
+         9iMl7ZhxFio7jZdmxro2hgi48x2JdjYxl0hmQ87p2k5UIXyDzvWbrryzkli+kBXMdSbl
+         gnpB7AR6M7hYZJ0zpYRnC90VuytWxKWu27TXzbABU7huzLk3pUszsgFWbiDYqtNDObq4
+         iEUZPiQ6WIWh+GSEJWK452BSQ+s0cRV89I7AN9Ekm/Sf4CiYIJ74nDmKo0HiNoKBlvdt
+         pTFjXbhBNgQAbGpv9+qbP4QlXHk3U0xixojFyC71ilZexuGEl52pj9ORS5HBIipfPztK
+         x8Hw==
+X-Forwarded-Encrypted: i=1; AL+hErG1AsxEQ/QGBqMhXCu9axEY5YmX5g2gVQavC+nZV/aYX806IFxFGagwMy1JFNs+fyORaeYq6Sb/kjpEQA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rOAWksuvZtG7EZJXTHjVKCJw1XizAUJrauTzhkmcK+qEqJf1Z
+	l0zK/pBAvA5FVQg2+RA1cI9dP4CwIhluMbcDbhUPZ6zm3FwpHOXmtxDg
+X-Gm-Gg: AZFdTZcaV6jOwEUp9Dl7DKidgkOY4lPTttZAuzeKe+JEik3mwiMTzwJ0hMvKUgOEJ5R
+	VDzOYXgGLlE6agb3dtr1u4Mlx3gI+OHoguiaBLwmtS1LdiBgP8pJ4OFKOX88wvFLUFisD8IyVhI
+	ECkuM5FJybh1GaEASxX+Zjduy5LSUQEKLtIbQvNAw0zgdM66q/frtk48NPWilVfngEgoLFXIUg4
+	XXGVroUpKk648/5eWvUMmFnH8MaDNVOp7vEooPxjVxTUTafZ24jPECXRfpte28O15zRjM2PLhmw
+	qSzlaL3sU30MM9AeFfgEOKFaAsXFCCf01IqykmiG5zrg5HehXaXvFpBAlxEotOJXuzGMrJpYQJ0
+	IW3wKR+hyQ919GzEXypQM/LVHAkEXfJq8MZYy9oWf7uECHW47jHUOQZLpKcPeUqnQwmXoxzZBWf
+	+Ocf0MGsY3/yosgtF/ctehQ0KvO+TsOlJ33642KeXDIxV3/dymaE3cIa2mWpKjA3XvqQmz6c4uH
+	gGMPnBn1qnkZgC+ZGEfhexFMteYryBGsQcICiz0DRl6MNT6tkzvMMz2hceDMbfVQRdhTRz4H8Lc
+	JFp7i70RBjD3s1EKMbgoCMEnQEjwG+ecgThuX0uza7QRZw==
+X-Received: by 2002:a05:6830:640c:b0:824:e29:e00e with SMTP id 46e09a7af769-863f89bfa34mr8311624a34.20.1796575595082;
+        Sun, 06 Dec 2026 08:46:35 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm7949782a34.11.2026.12.06.08.46.29
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm7949782a34.11.2026.12.06.08.46.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:46:30 -0800 (PST)
+        Sun, 06 Dec 2026 08:46:33 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +86,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	linux-kernel@vger.kernel.org,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>
-Subject: [PATCH v3 04/21] ALSA: mixer_evo: Add missing snd_usb_lock calls
-Date: Sun,  6 Dec 2026 10:45:48 -0600
-Message-ID: <20261206164605.3509988-5-mrwillporter@gmail.com>
+Subject: [PATCH v3 05/21] ALSA: rename mixer_evo to mixer_audient
+Date: Sun,  6 Dec 2026 10:45:49 -0600
+Message-ID: <20261206164605.3509988-6-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206164605.3509988-1-mrwillporter@gmail.com>
 References: <20261206164605.3509988-1-mrwillporter@gmail.com>
@@ -105,64 +105,697 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Ruppert <arc@gmx.li>
 
-Bugfix: Add missing snd_usb_lock_shutdown calls to mixer_evo.c.
+Rename mixer_evo files and functions to *_audient in preparation of a more
+generic driver for audient devices.
 
-Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
 Signed-off-by: Christian Ruppert <arc@gmx.li>
-[will: add Fixes]
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_evo.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ MAINTAINERS                                |   7 +-
+ sound/usb/Makefile                         |   2 +-
+ sound/usb/{mixer_evo.c => mixer_audient.c} | 249 +++++++++++----------
+ sound/usb/mixer_audient.h                  |  12 +
+ sound/usb/mixer_evo.h                      |  12 -
+ sound/usb/mixer_quirks.c                   |   4 +-
+ 6 files changed, 148 insertions(+), 138 deletions(-)
+ rename sound/usb/{mixer_evo.c => mixer_audient.c} (54%)
+ create mode 100644 sound/usb/mixer_audient.h
+ delete mode 100644 sound/usb/mixer_evo.h
 
-diff --git a/sound/usb/mixer_evo.c b/sound/usb/mixer_evo.c
-index 29b41c9ce1c4f..c1e0332232f2d 100644
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2ce1f5b71db72..283eb2ea6e042 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4448,12 +4448,13 @@ F:	drivers/net/ieee802154/at86rf230.h
+ F:	drivers/net/ieee802154/atusb.c
+ F:	drivers/net/ieee802154/atusb.h
+ 
+-AUDIENT EVO MIXER DRIVER
++AUDIENT MIXER DRIVER
+ M:	Christian Ruppert <arc@gmx.li>
++M:	Will Porter <mrwillporter@gmail.com>
+ L:	linux-sound@vger.kernel.org
+ S:	Maintained
+-F:	sound/usb/mixer_evo.c
+-F:	sound/usb/mixer_evo.h
++F:	sound/usb/mixer_audient.c
++F:	sound/usb/mixer_audient.h
+ 
+ AUDIT SUBSYSTEM
+ M:	Paul Moore <paul@paul-moore.com>
+diff --git a/sound/usb/Makefile b/sound/usb/Makefile
+index 2e842dcc73de1..44f4e4c820fb3 100644
+--- a/sound/usb/Makefile
++++ b/sound/usb/Makefile
+@@ -11,7 +11,7 @@ snd-usb-audio-y := 	card.o \
+ 			helper.o \
+ 			implicit.o \
+ 			mixer.o \
+-			mixer_evo.o \
++			mixer_audient.o \
+ 			mixer_quirks.o \
+ 			mixer_scarlett.o \
+ 			mixer_scarlett2.o \
+diff --git a/sound/usb/mixer_evo.c b/sound/usb/mixer_audient.c
+similarity index 54%
+rename from sound/usb/mixer_evo.c
+rename to sound/usb/mixer_audient.c
+index c1e0332232f2d..e2700b08cf803 100644
 --- a/sound/usb/mixer_evo.c
-+++ b/sound/usb/mixer_evo.c
-@@ -282,6 +282,10 @@ static int snd_ctl_evo_boolean_get(struct snd_kcontrol *kctl,
++++ b/sound/usb/mixer_audient.c
+@@ -1,9 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * Audient EVO driver for ALSA
++ * Audient driver for ALSA
+  * Copyright (C) 2026 Christian Ruppert <arc@gmx.li>
+  *
+- * Based on the work of Ivan Hazucha for audient-evo-py.
++ * EVO4 support is based on the work of Ivan Hazucha for audient-evo-py.
+  * https://github.com/vanzaho/audient-evo-py/
+  */
+ 
+@@ -20,22 +20,22 @@
+ #include "mixer.h"
+ #include "mixer_quirks.h"
+ #include "helper.h"
+-#include "mixer_evo.h"
++#include "mixer_audient.h"
+ 
+ 
+-enum snd_evo_type {
+-	SND_EVO_TYPE_MONITOR = 0,
+-	SND_EVO_TYPE_PHANTOM,
+-	SND_EVO_TYPE_MUTE,
+-	SND_EVO_TYPE_MUTE_OUT,
+-	SND_EVO_TYPE_MIXER,
+-	SND_EVO_TYPE_NCTYPES
++enum snd_audient_type {
++	SND_AUDIENT_TYPE_MONITOR = 0,
++	SND_AUDIENT_TYPE_PHANTOM,
++	SND_AUDIENT_TYPE_MUTE,
++	SND_AUDIENT_TYPE_MUTE_OUT,
++	SND_AUDIENT_TYPE_MIXER,
++	SND_AUDIENT_TYPE_NCTYPES
+ };
+ 
+ /* Mixer matrix: -128dB (mute) to +6dB */
+-static const DECLARE_TLV_DB_MINMAX_MUTE(snd_evo_tlv_mixer, -12800, 600);
++static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
+ 
+-static const struct snd_evo_ctrl_type {
++static const struct snd_audient_ctrl_type {
+ 	snd_ctl_elem_type_t type;
+ 	bool invert;
+ 	union {
+@@ -47,8 +47,8 @@ static const struct snd_evo_ctrl_type {
+ 	const unsigned int *tlv;
+ 	u16 wValue;
+ 	u16 wIndex;
+-} snd_evo_ctypes[SND_EVO_TYPE_NCTYPES] = {
+-	[SND_EVO_TYPE_MONITOR] = {
++} snd_audient_ctypes[SND_AUDIENT_TYPE_NCTYPES] = {
++	[SND_AUDIENT_TYPE_MONITOR] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_INTEGER,
+ 		.min.integer = 0,
+ 		.max.integer = 127,
+@@ -56,7 +56,7 @@ static const struct snd_evo_ctrl_type {
+ 		.wIndex = 0x3800,
+ 		/* no TLV here because we can't describe the cross-fader */
+ 	},
+-	[SND_EVO_TYPE_PHANTOM] = {
++	[SND_AUDIENT_TYPE_PHANTOM] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
+ 		.invert = false,
+ 		.min.integer = 0,
+@@ -64,7 +64,7 @@ static const struct snd_evo_ctrl_type {
+ 		.wValue = 0x0000,
+ 		.wIndex = 0x3A00,
+ 	},
+-	[SND_EVO_TYPE_MUTE] = {
++	[SND_AUDIENT_TYPE_MUTE] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
+ 		.invert = true,
+ 		.min.integer = 0,
+@@ -72,7 +72,7 @@ static const struct snd_evo_ctrl_type {
+ 		.wValue = 0x0200,
+ 		.wIndex = 0x3A00,
+ 	},
+-	[SND_EVO_TYPE_MUTE_OUT] = {
++	[SND_AUDIENT_TYPE_MUTE_OUT] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
+ 		.invert = true,
+ 		.min.integer = 0,
+@@ -80,135 +80,135 @@ static const struct snd_evo_ctrl_type {
+ 		.wValue = 0x0100,
+ 		.wIndex = 0x3B00,
+ 	},
+-	[SND_EVO_TYPE_MIXER] = {
++	[SND_AUDIENT_TYPE_MIXER] = {
+ 		.type = SNDRV_CTL_ELEM_TYPE_INTEGER,
+ 		.min.integer = -128 * 256,
+ 		.max.integer = 6 * 256,
+ 		.wValue = 0x0100,
+ 		.wIndex = 0x3C00,
+-		.tlv = snd_evo_tlv_mixer,
++		.tlv = snd_audient_tlv_mixer,
+ 	},
+ };
+ 
+-#define SND_EVO_FLAGS_DIRECTION (1L<<0)
+-#define SND_EVO_FLAGS_CAPTURE (1L<<0)
+-#define SND_EVO_FLAGS_PLAYBACK (0L<<0)
++#define SND_AUDIENT_FLAGS_DIRECTION (1L<<0)
++#define SND_AUDIENT_FLAGS_CAPTURE (1L<<0)
++#define SND_AUDIENT_FLAGS_PLAYBACK (0L<<0)
+ 
+-struct snd_evo_ctrl {
++struct snd_audient_ctrl {
+ 	char *basename;
+-	enum snd_evo_type type;
++	enum snd_audient_type type;
+ 	unsigned int channels;
+ 	unsigned int hwchannels;
+ 	unsigned int val_offs;
+ 	unsigned long flags;
+ };
+ 
+-static const struct snd_evo_ctrl evo4_controls[] = {
++static const struct snd_audient_ctrl snd_audient_evo4_controls[] = {
+ 	{
+ 		.basename = "Master",
+-		.type = SND_EVO_TYPE_MUTE_OUT,
++		.type = SND_AUDIENT_TYPE_MUTE_OUT,
+ 		.channels = 1,
+ 		.hwchannels = 1,
+ 		.val_offs = 0,
+-		.flags = SND_EVO_FLAGS_PLAYBACK,
++		.flags = SND_AUDIENT_FLAGS_PLAYBACK,
+ 	},
+ 	{
+ 		.basename = "Mic",
+-		.type = SND_EVO_TYPE_MUTE,
++		.type = SND_AUDIENT_TYPE_MUTE,
+ 		.channels = 4,
+ 		.hwchannels = 2,
+ 		.val_offs = 0,
+-		.flags = SND_EVO_FLAGS_PLAYBACK,
++		.flags = SND_AUDIENT_FLAGS_PLAYBACK,
+ 	},
+ 	{
+ 		.basename = "Monitor",
+-		.type = SND_EVO_TYPE_MONITOR,
++		.type = SND_AUDIENT_TYPE_MONITOR,
+ 		.channels = 1,
+ 		.hwchannels = 1,
+ 		.val_offs = 0,
+-		.flags = SND_EVO_FLAGS_PLAYBACK,
++		.flags = SND_AUDIENT_FLAGS_PLAYBACK,
+ 	},
+ 	{
+ 		.basename = "Mic 1",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 0,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Mic 2",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 2,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Master Left",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 4,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Master Right",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 6,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Loopback Left",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 8,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Loopback Right",
+-		.type = SND_EVO_TYPE_MIXER,
++		.type = SND_AUDIENT_TYPE_MIXER,
+ 		.channels = 2,
+ 		.hwchannels = 2,
+ 		.val_offs = 10,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Mic 1 Phantom",
+-		.type = SND_EVO_TYPE_PHANTOM,
++		.type = SND_AUDIENT_TYPE_PHANTOM,
+ 		.channels = 1,
+ 		.hwchannels = 1,
+ 		.val_offs = 0,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{
+ 		.basename = "Mic 2 Phantom",
+-		.type = SND_EVO_TYPE_PHANTOM,
++		.type = SND_AUDIENT_TYPE_PHANTOM,
+ 		.channels = 1,
+ 		.hwchannels = 1,
+ 		.val_offs = 1,
+-		.flags = SND_EVO_FLAGS_CAPTURE,
++		.flags = SND_AUDIENT_FLAGS_CAPTURE,
+ 	},
+ 	{ 0 }, /* sentinel */
+ };
+ 
+-static const struct evo_devinfo {
++static const struct audient_devinfo {
+ 	u32 usb_id;
+-	const struct snd_evo_ctrl *controls;
+-} evo_devinfo[] = {
++	const struct snd_audient_ctrl *controls;
++} audient_devinfo[] = {
+ 	{
+ 		.usb_id = USB_ID(USB_AUDIENT_VID, USB_EVO4_PID),
+-		.controls = evo4_controls,
++		.controls = snd_audient_evo4_controls,
+ 	},
+ 	{ 0 } /* sentinel */
+ };
+ 
+ 
+-static inline unsigned long snd_evo_kctl_priv(enum snd_evo_type type,
+-					      u8 valoffs, u8 hwchannels)
++static inline unsigned long snd_audient_kctl_priv(enum snd_audient_type type,
++						  u8 valoffs, u8 hwchannels)
+ {
+ 	unsigned long type_l = type & 0xFF;
+ 	unsigned long valoffs_l = valoffs & 0xFF;
+@@ -218,22 +218,24 @@ static inline unsigned long snd_evo_kctl_priv(enum snd_evo_type type,
+ }
+ 
+ static __always_inline
+-const struct snd_evo_ctrl_type *snd_evo_kctl_type(struct snd_kcontrol *kctl)
++const struct snd_audient_ctrl_type *snd_audient_kctl_type(struct snd_kcontrol
++							  *kctl)
+ {
+-	return &snd_evo_ctypes[kctl->private_value & 0xFF];
++	return &snd_audient_ctypes[kctl->private_value & 0xFF];
+ }
+ 
+-static __always_inline u16 snd_evo_kctl_valoffs(struct snd_kcontrol *kctl)
++static __always_inline u16 snd_audient_kctl_valoffs(struct snd_kcontrol *kctl)
+ {
+ 	return (kctl->private_value >> 8) & 0xFF;
+ }
+ 
+-static __always_inline u16 snd_evo_kctl_hwchannels(struct snd_kcontrol *kctl)
++static __always_inline
++u16 snd_audient_kctl_hwchannels(struct snd_kcontrol *kctl)
+ {
+ 	return (kctl->private_value >> 16) & 0xFF;
+ }
+ 
+-static inline u16 snd_evo_kctl_channels(struct snd_kcontrol *kctl)
++static inline u16 snd_audient_kctl_channels(struct snd_kcontrol *kctl)
+ {
+ 	struct usb_mixer_elem_info *info = kctl->private_data;
+ 
+@@ -241,43 +243,45 @@ static inline u16 snd_evo_kctl_channels(struct snd_kcontrol *kctl)
+ }
+ 
+ 
+-#define EVO_REQ_CUR (0x01)
+-#define EVO_REQTYPE_SET (USB_DIR_OUT | USB_TYPE_CLASS | USB_RECIP_INTERFACE)
+-#define EVO_REQTYPE_GET (USB_DIR_IN  | USB_TYPE_CLASS | USB_RECIP_INTERFACE)
++#define AUDIENT_REQTYPE_SET (USB_DIR_OUT | USB_TYPE_CLASS \
++					 | USB_RECIP_INTERFACE)
++#define AUDIENT_REQTYPE_GET (USB_DIR_IN  | USB_TYPE_CLASS \
++					 | USB_RECIP_INTERFACE)
+ 
+-static inline int snd_evo_get_cur(struct usb_mixer_interface *mixer,
+-				  u16 value, u16 index,
+-				  void *buf, size_t len)
++static inline int snd_audient_get_cur(struct usb_mixer_interface *mixer,
++				      u16 value, u16 index,
++				      void *buf, size_t len)
+ {
+ 	struct usb_device *const dev = mixer->chip->dev;
+ 
+ 	return snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
+-			       EVO_REQ_CUR, EVO_REQTYPE_GET,
++			       UAC2_CS_CUR, AUDIENT_REQTYPE_GET,
+ 			       value, index, buf, len);
+ }
+ 
+-static inline int snd_evo_set_cur(struct usb_mixer_interface *mixer,
+-				  u16 value, u16 index,
+-				  void *buf, size_t len)
++static inline int snd_audient_set_cur(struct usb_mixer_interface *mixer,
++				      u16 value, u16 index,
++				      void *buf, size_t len)
+ {
+ 	struct usb_device *const dev = mixer->chip->dev;
+ 
+ 	return snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
+-			       EVO_REQ_CUR, EVO_REQTYPE_SET,
++			       UAC2_CS_CUR, AUDIENT_REQTYPE_SET,
+ 			       value, index, buf, len);
+ }
+ 
+ 
+-static int snd_ctl_evo_boolean_get(struct snd_kcontrol *kctl,
+-				   struct snd_ctl_elem_value *ctl_val)
++static int snd_ctl_audient_boolean_get(struct snd_kcontrol *kctl,
++				       struct snd_ctl_elem_value *ctl_val)
+ {
+ 	struct usb_mixer_elem_list *const list = snd_kcontrol_chip(kctl);
+ 	struct usb_mixer_interface *const mixer = list->mixer;
+ 
+-	const unsigned int nchan = snd_evo_kctl_channels(kctl);
+-	const unsigned int hwchan = snd_evo_kctl_hwchannels(kctl);
+-	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
+-	const u16 value = ctype->wValue + snd_evo_kctl_valoffs(kctl);
++	const unsigned int nchan = snd_audient_kctl_channels(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const u16 value = ctype->wValue + snd_audient_kctl_valoffs(kctl);
+ 	const u16 index = ctype->wIndex;
  
  	int i;
- 
-+	CLASS(snd_usb_lock, pm)(mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
- 	for (i = 0; i < hwchan; i++) {
+@@ -290,8 +294,8 @@ static int snd_ctl_evo_boolean_get(struct snd_kcontrol *kctl,
  		u32 buf;
  		int ret;
-@@ -319,6 +323,10 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 
+-		ret = snd_evo_get_cur(mixer, value + i, index,
+-				      &buf, sizeof(buf));
++		ret = snd_audient_get_cur(mixer, value + i, index,
++					  &buf, sizeof(buf));
+ 		if (ret < 0)
+ 			return ret;
+ 
+@@ -309,15 +313,16 @@ static int snd_ctl_evo_boolean_get(struct snd_kcontrol *kctl,
+ 	return 0;
+ }
+ 
+-static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+-				   struct snd_ctl_elem_value *ctl_val)
++static int snd_ctl_audient_boolean_set(struct snd_kcontrol *kctl,
++				       struct snd_ctl_elem_value *ctl_val)
+ {
+ 	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kctl);
+ 	struct usb_mixer_interface *mixer = list->mixer;
+ 
+-	const unsigned int hwchan = snd_evo_kctl_hwchannels(kctl);
+-	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
+-	const u16 value = ctype->wValue + snd_evo_kctl_valoffs(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const u16 value = ctype->wValue + snd_audient_kctl_valoffs(kctl);
+ 	const u16 index = ctype->wIndex;
+ 
  	int changed = 0;
+@@ -335,7 +340,7 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 		if (ctype->invert)
+ 			buf ^= cpu_to_le32(0x1);
+ 
+-		ret = snd_evo_get_cur(mixer, value + i, index,
++		ret = snd_audient_get_cur(mixer, value + i, index,
+ 				      &rbuf, sizeof(rbuf));
+ 		if (ret < 0)
+ 			return ret;
+@@ -343,8 +348,8 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 		if (rbuf != buf) {
+ 			changed = 1;
+ 
+-			ret = snd_evo_set_cur(mixer, value + i, index,
+-					      &buf, sizeof(buf));
++			ret = snd_audient_set_cur(mixer, value + i, index,
++						  &buf, sizeof(buf));
+ 			if (ret < 0)
+ 				return ret;
+ 		}
+@@ -353,16 +358,17 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 	return changed;
+ }
+ 
+-static int snd_ctl_evo_integer_get(struct snd_kcontrol *kctl,
++static int snd_ctl_audient_integer_get(struct snd_kcontrol *kctl,
+ 				   struct snd_ctl_elem_value *ctl_val)
+ {
+ 	struct usb_mixer_elem_list *const list = snd_kcontrol_chip(kctl);
+ 	struct usb_mixer_interface *const mixer = list->mixer;
+ 
+-	const unsigned int nchan = snd_evo_kctl_channels(kctl);
+-	const unsigned int hwchan = snd_evo_kctl_hwchannels(kctl);
+-	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
+-	const u16 value = ctype->wValue + snd_evo_kctl_valoffs(kctl);
++	const unsigned int nchan = snd_audient_kctl_channels(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const u16 value = ctype->wValue + snd_audient_kctl_valoffs(kctl);
+ 	const u16 index = ctype->wIndex;
+ 
  	int i;
- 
-+	CLASS(snd_usb_lock, pm)(mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
- 	for (i = 0; i < hwchan; i++) {
- 		u32 rbuf;
- 		u32 buf = cpu_to_le32(ctl_val->value.integer.value[i] ? 1 : 0);
-@@ -359,6 +367,10 @@ static int snd_ctl_evo_integer_get(struct snd_kcontrol *kctl,
- 
- 	int i;
- 
-+	CLASS(snd_usb_lock, pm)(mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
- 	for (i = 0; i < hwchan; i++) {
- 		u16 buf;
+@@ -376,8 +382,8 @@ static int snd_ctl_evo_integer_get(struct snd_kcontrol *kctl,
  		s16 val;
-@@ -393,6 +405,10 @@ static int snd_ctl_evo_integer_set(struct snd_kcontrol *kctl,
- 	int changed = 0;
- 	int i;
+ 		int ret;
  
-+	CLASS(snd_usb_lock, pm)(mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
- 	for (i = 0; i < hwchan; i++) {
- 		s16 rbuf;
+-		ret = snd_evo_get_cur(mixer, value + i, index,
+-				      &buf, sizeof(buf));
++		ret = snd_audient_get_cur(mixer, value + i, index,
++					  &buf, sizeof(buf));
+ 		if (ret < 0)
+ 			return ret;
+ 
+@@ -391,15 +397,16 @@ static int snd_ctl_evo_integer_get(struct snd_kcontrol *kctl,
+ 	return 0;
+ }
+ 
+-static int snd_ctl_evo_integer_set(struct snd_kcontrol *kctl,
++static int snd_ctl_audient_integer_set(struct snd_kcontrol *kctl,
+ 				   struct snd_ctl_elem_value *ctl_val)
+ {
+ 	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kctl);
+ 	struct usb_mixer_interface *mixer = list->mixer;
+ 
+-	const unsigned int hwchan = snd_evo_kctl_hwchannels(kctl);
+-	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
+-	const u16 value = ctype->wValue + snd_evo_kctl_valoffs(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const u16 value = ctype->wValue + snd_audient_kctl_valoffs(kctl);
+ 	const u16 index = ctype->wIndex;
+ 
+ 	int changed = 0;
+@@ -414,16 +421,16 @@ static int snd_ctl_evo_integer_set(struct snd_kcontrol *kctl,
  		s16 buf = cpu_to_le16(ctl_val->value.integer.value[i]);
+ 		int ret;
+ 
+-		ret = snd_evo_get_cur(mixer, value + i, index,
+-				      &rbuf, sizeof(rbuf));
++		ret = snd_audient_get_cur(mixer, value + i, index,
++					  &rbuf, sizeof(rbuf));
+ 		if (ret < 0)
+ 			return ret;
+ 
+ 		if (rbuf != buf) {
+ 			changed = 1;
+ 
+-			ret = snd_evo_set_cur(mixer, value + i, index,
+-					      &buf, sizeof(buf));
++			ret = snd_audient_set_cur(mixer, value + i, index,
++						  &buf, sizeof(buf));
+ 			if (ret < 0)
+ 				return ret;
+ 		}
+@@ -432,23 +439,25 @@ static int snd_ctl_evo_integer_set(struct snd_kcontrol *kctl,
+ 	return changed;
+ }
+ 
+-static int snd_ctl_evo_info(struct snd_kcontrol *kctl,
++static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
+ 			    struct snd_ctl_elem_info *uinfo)
+ {
+-	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
+ 
+ 	uinfo->type = ctype->type;
+-	uinfo->count = snd_evo_kctl_channels(kctl);
++	uinfo->count = snd_audient_kctl_channels(kctl);
+ 	uinfo->value.integer.min = ctype->min.integer;
+ 	uinfo->value.integer.max = ctype->max.integer;
+ 	return 0;
+ }
+ 
+ 
+-static int snd_evo_add_ctrl(struct usb_mixer_interface *mixer,
+-			    const struct snd_evo_ctrl *ctrl)
++static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
++			    const struct snd_audient_ctrl *ctrl)
+ {
+-	const struct snd_evo_ctrl_type *ctype = &snd_evo_ctypes[ctrl->type];
++	const struct snd_audient_ctrl_type *ctype
++					= &snd_audient_ctypes[ctrl->type];
+ 	char name[SNDRV_CTL_ELEM_ID_NAME_MAXLEN];
+ 	struct snd_kcontrol_new knew = { 0 };
+ 	struct snd_kcontrol *kctl;
+@@ -456,9 +465,9 @@ static int snd_evo_add_ctrl(struct usb_mixer_interface *mixer,
+ 
+ 	knew.iface = SNDRV_CTL_ELEM_IFACE_MIXER;
+ 	knew.name = name;
+-	knew.info = snd_ctl_evo_info;
+-	knew.private_value = snd_evo_kctl_priv(ctrl->type, ctrl->val_offs,
+-					       ctrl->hwchannels);
++	knew.info = snd_ctl_audient_info;
++	knew.private_value = snd_audient_kctl_priv(ctrl->type, ctrl->val_offs,
++						   ctrl->hwchannels);
+ 	knew.tlv.p = ctype->tlv;
+ 	knew.access = SNDRV_CTL_ELEM_ACCESS_READWRITE
+ 			| SNDRV_CTL_ELEM_ACCESS_VOLATILE
+@@ -466,20 +475,20 @@ static int snd_evo_add_ctrl(struct usb_mixer_interface *mixer,
+ 
+ 	switch (ctype->type) {
+ 	case SNDRV_CTL_ELEM_TYPE_INTEGER:
+-		knew.get = snd_ctl_evo_integer_get;
+-		knew.put = snd_ctl_evo_integer_set;
++		knew.get = snd_ctl_audient_integer_get;
++		knew.put = snd_ctl_audient_integer_set;
+ 		break;
+ 	case SNDRV_CTL_ELEM_TYPE_BOOLEAN:
+-		knew.get = snd_ctl_evo_boolean_get;
+-		knew.put = snd_ctl_evo_boolean_set;
++		knew.get = snd_ctl_audient_boolean_get;
++		knew.put = snd_ctl_audient_boolean_set;
+ 		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+ 
+ 	snprintf(name, sizeof(name), "%s %s %s", ctrl->basename,
+-		 ((ctrl->flags & SND_EVO_FLAGS_DIRECTION)
+-			== SND_EVO_FLAGS_CAPTURE) ? "Capture" : "Playback",
++		 ((ctrl->flags & SND_AUDIENT_FLAGS_DIRECTION)
++			== SND_AUDIENT_FLAGS_CAPTURE) ? "Capture" : "Playback",
+ 		 (ctype->type == SNDRV_CTL_ELEM_TYPE_BOOLEAN)
+ 			? "Switch" : "Volume");
+ 
+@@ -503,12 +512,12 @@ static int snd_evo_add_ctrl(struct usb_mixer_interface *mixer,
+ 
+ 
+ /* called from mixer_quirks.c */
+-int snd_evo_controls_create(struct usb_mixer_interface *mixer)
++int snd_audient_controls_create(struct usb_mixer_interface *mixer)
+ {
+-	const struct evo_devinfo *info;
+-	const struct snd_evo_ctrl *ctrl;
++	const struct audient_devinfo *info;
++	const struct snd_audient_ctrl *ctrl;
+ 
+-	for (info = evo_devinfo; info->controls; info++)
++	for (info = audient_devinfo; info->controls; info++)
+ 		if (info->usb_id == mixer->chip->usb_id)
+ 			break;
+ 
+@@ -516,7 +525,7 @@ int snd_evo_controls_create(struct usb_mixer_interface *mixer)
+ 		return -ENODEV;
+ 
+ 	for (ctrl = info->controls; ctrl->basename; ctrl++) {
+-		const int ret = snd_evo_add_ctrl(mixer, ctrl);
++		const int ret = snd_audient_add_ctrl(mixer, ctrl);
+ 
+ 		if (ret < 0)
+ 			return ret;
+diff --git a/sound/usb/mixer_audient.h b/sound/usb/mixer_audient.h
+new file mode 100644
+index 0000000000000..db4f31e02b5e1
+--- /dev/null
++++ b/sound/usb/mixer_audient.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __USB_MIXER_AUDIENT_H
++#define __USB_MIXER_AUDIENT_H
++
++#include "mixer.h"
++
++#define USB_AUDIENT_VID (0x2708)
++#define USB_EVO4_PID (0x0006)
++
++int snd_audient_controls_create(struct usb_mixer_interface *mixer);
++
++#endif /* __USB_MIXER_AUDIENT_H */
+diff --git a/sound/usb/mixer_evo.h b/sound/usb/mixer_evo.h
+deleted file mode 100644
+index 7fe7e197185cf..0000000000000
+--- a/sound/usb/mixer_evo.h
++++ /dev/null
+@@ -1,12 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef __USB_MIXER_EVO_H
+-#define __USB_MIXER_EVO_H
+-
+-#include "mixer.h"
+-
+-#define USB_AUDIENT_VID (0x2708)
+-#define USB_EVO4_PID (0x0006)
+-
+-int snd_evo_controls_create(struct usb_mixer_interface *mixer);
+-
+-#endif /* __USB_MIXER_EVO_H */
+diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+index 60ac92a1ca4f9..23e688351d51c 100644
+--- a/sound/usb/mixer_quirks.c
++++ b/sound/usb/mixer_quirks.c
+@@ -39,7 +39,7 @@
+ #include "mixer_scarlett2.h"
+ #include "mixer_us16x08.h"
+ #include "mixer_s1810c.h"
+-#include "mixer_evo.h"
++#include "mixer_audient.h"
+ #include "helper.h"
+ #include "fcp.h"
+ 
+@@ -4954,7 +4954,7 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
+ 		break;
+ 
+ 	case USB_ID(USB_AUDIENT_VID, USB_EVO4_PID): /* Audient EVO 4 */
+-		err = snd_evo_controls_create(mixer);
++		err = snd_audient_controls_create(mixer);
+ 		break;
+ 
+ 	case USB_ID(0x041e, 0x323b): /* Creative Sound Blaster E1 */
 -- 
 2.47.3
 
