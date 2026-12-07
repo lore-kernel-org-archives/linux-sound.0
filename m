@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673518;
-	b=sBcmH0y/OPUS81BorcThiI82rpvQ4m4BJTcTceMn8XwAMcNOuq2/2WDskY3FsIjXIc8o
-	 jSJn6rmgcDQ5NoRI6U+UqkZ6zURnSGyQtwsXGUBr2VZF2EdeXntw3GVG4a0j13GnLFrtV
-	 ckPIE2N+YSy0CdDP5vB0lkuxxlUtqiVMTyPbURVS833zmhvXZPLWJsT2ZLXh/Ir+aXHI+
-	 ZtnpnfnitpjlzmZdSsjtlxlFOzudM9aRp4wJHdX75CuATwcd3vw8cpop8USUQdSQbAAa9
-	 3ay1CyKhKaM+YgZWEpGGmkbDAHX7fD4PHf8uFUWOGw/wkxvBozM90CsvBZjbYan2f7g==
+	t=1796674446;
+	b=fTGrBT7NM1QO5tB1RLLM7Y/rVLJFv4zd4KSpC7t9jGTOO+TlDIsib/tCJWoj0vB07RCg
+	 y834l+hbZ1emYkrXP3vFkTZZBWGkRjEc1TSsdmybP6UoGsvu5DTL/CDet4nX4GBgAxBEf
+	 ecNnXma/OzyF7kEKwO4kqsN1BxxOh8H67sWQ87uzr6Niq67hxXEC2oi1A780SMeEwE5ch
+	 0n+keHpiSO7vG3uajGb8lyPVa44C1jCHLDWvDVqEGOKu0HkH4eB7uc3Gpa5PoOcCU2VG1
+	 BNzhkxZfFuT0KgiLdC86Q41k6G0OZO3DYYLKZSyXMh1Ozin2vz4gXdYxGt5j78NM9uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673518;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=R2pYxoN+zL9+bTuU3k+GUIh+MBOFDgMmbYML9Xqzl28=;
-	b=vwcjhVjHWdZASrTdPa18lEDNIX+IwoUPp+R+oeqe25+q8R7/xsXkTpYv6mKWuLLS9caK
-	 2tNkqYFKapkV6YLzeOGfa8r5VEA0SwA2OihZckP3549ta/daaoS+24piZCnjsJ2HTmyxQ
-	 7RZMPTP+TusLz0PU4rRwkZ/QiAKsa7NYymCSAXRmlpm1TFjseVedZhlo0/JS5HJPUVNHv
-	 VZY9RPDXPgil1XuPLN5s/RJMM8eCLN2+DEzlx6NJfdz2v7ZxeSrWn2mGQOucA5O5Gg9b1
-	 D3lN61Q8FhVpyxCHOER8tx2Ng4M7N/SUv+U39yfLMx6qXN5nyKjyULtWO5wOgH8t6CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674446;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=sQloJ0a3EnMIZMu/6N4wd1FO3bEBU03j/Y9uvYC4EgA=;
+	b=JSiGrJT18qv2cFFqtuLfQUkmOfgnefpj99rSI3UF9EErn2QK3ZZig6iIxsaFFIVaYBdg
+	 7ceLFvCWRSUYjeIfoprUUztDjTNQrGjUT5ZWATc6kVY2FTiR3LSxfP5rLrTvwLPOW3TE5
+	 XQCL9+Ta9hXfIUHS9QJBrvaB+vN/ofNkEReXj5mpEkGxdTVN7UK2o3IvbqR2Gk+di/bFc
+	 aI8cWBhmUKZMS5vWzu3+pmqmYwu7CSDsnx5LipSYFc7BHs5Wq84saahxHm91B66qrbriY
+	 VgVBF2Be8VrvFMUbY/vaGGVRpkTLmvAaXRBoM9AwYsc14yTcMbtA06LVe13GII3CXtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLCg3xlJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNm0MeT9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD5606A31C
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 19:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AE8606A31C
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLCg3xlJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC401F00936;
-	Mon,  7 Dec 2026 19:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNm0MeT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00A751F0093B
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:14:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673518;
-	bh=R2pYxoN+zL9+bTuU3k+GUIh+MBOFDgMmbYML9Xqzl28=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=hLCg3xlJ1EKPWsb3QsPh4qcxgQ3UuIz+0qLkMPnAdeE+TPfdYkUN88PNIIrLHsh9l
-	 vF9csnFUFscSHzSVUxYmeS0ZvvYQjPLwsukslAi/IIHPDk4KZ07fQy9LW9S4FLzjUo
-	 Z2yeCFR1JvJFjl50NztqFFKaBgUaEup8XLRmZ7aQ+V3Zp4c4ANbTXIv3AgySjjWFW7
-	 kO9hWTSbbDZqvfREKPd5Nat9mWb6nba6iBfxHTPIzQ6WJ+lS65j1LeGg3mLIci6lD2
-	 mpDkQATW6Yr28l3ZVyjoVJ8ZBdC6gdlwwcyZfobsEO7byOmKKg8YKAv8KWmrUtdIvS
-	 AmGMUYp7URGfw==
-Message-ID: <sashiko-outbox-254956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/12] ALSA: pcm: oss: Temporarily unlock during
- readv/writev calls
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207152546.2367344-11-tiwai@suse.de>
-References: <20261207152546.2367344-1-tiwai@suse.de>
- <20261207152546.2367344-11-tiwai@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:58:37 +0000
+	s=k20260515; t=1796674446;
+	bh=sQloJ0a3EnMIZMu/6N4wd1FO3bEBU03j/Y9uvYC4EgA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=bNm0MeT9ZypYs2+AHbjNt9vtIx7U85IQHdSjKxLg4yfMiV3hse3TCQK7lcku4mD1O
+	 xAwW/dfIHmll5nhlX7rY6qAu/0q4Sv7+ZcUhIicVB0G/raeKddjpV72A5cjVKURYDE
+	 mB17CUUv2/K5BAoNKUFYaUoRHtkBvzGJ5jKKDFKvORQJzGkgFGnVfqoUdc7BBwpZS7
+	 qj9c/i7qIAXU8eYyGCjio+xxemlTazn8XYwuiFD9UoYN86K0Z8EbklG7EpRxOrSZ+f
+	 qMLHIfDQSzSUhiuQ50917YGng+ZiNNr1E+AAHcntSEUQtEjzAwCHlJxDSI8qJIK4gC
+	 Z/wvkPQTOyt3w==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 13F08198003A;
+	Mon,  7 Dec 2026 15:14:04 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 15:14:04 -0500
+X-ME-Sender: <xms:ixMXa7231nUWdENI_2zikv-Z0V_DFnkzVi2Qtp4j1Yjjz0KwgPJCrg>
+    <xme:ixMXa07dSjlG1IX7FIU5JEUWgdThuEVrjz187MEVLDMKYGDU-nmQLoqjO84ZtrwyK
+    ga7h1SxfJzufS6AJLKqF2Q9vNJ7mrqac-7AGkDddBHcaV68Ao8WN69c>
+X-ME-Proxy-Cause: dmFkZTFXS9+3qD/UZXyl/mDhepmAiSA7HLsnKbzAIgouHiouxnpK+uE2ZTfHyMZQWBaiqA
+    U5p4fIo9XpcQbz0Gro3FK3GwATWvow5BOhI6Poqt3nOZpRm3LyvpUeEZB70Cwjc2/K37oa
+    2ntFjG6kJPSMtw9II9DcD3IdYdzyK7Ee4kXSFtflZSZmR8xtWxZll2xTgxvmd03roLb4v3
+    t7aE8u9edkC5kEkpKtMvbxZymtMC2ZuPevqcnS4GHS1RCu5+7DPny1EvTfcTl6A/DoXraG
+    5VwdTLEgRWrChkpzy+4jxgBk2C7zOtGn9MS4tWpc8Au6G8ecD0UnNKfpV2vqHcuEbJEdT+
+    h+/h6WU48c1imScqooRsbO1ragYQWzEiUsO4lkA3rnFtCJJoYr04tGl36qUbqs80z3IaN0
+    bT2JTsDW8BAEgxDS4yWWcNMjNrZWp98X7QPAMxuaWfTJrtyVwktc1GNtcbBGqOS+anJ9kn
+    4owqmXTHh2c3FZe70jVHhPbh6NcLPpUGz0b7mLMmMhNVdNXYHriCRMSBLVs2OpcNss2vue
+    E6fmKevw2GTBuUL4vhvRdybzrrK0eH4GiHExgCBbdV38gwihKlbFcdJgqhM5EFZLm/ynUn
+    lXsD0JRLQQCt4b+Fz1/H4FBQ4ltNG9SiiGt0i+Zy3gBIfhoqiM9XfadsU0rw
+X-ME-Proxy: <xmx:jBMXa2yOBogZMn63Y_9KEyetbKpeo86QDwCg8RFOub3hSQfi4yrxGg>
+    <xmx:jBMXa6AvGqvBqC-vuVnZzKFLfjJwO5RfJ27b6D2btqAX-5IMEyvqDQ>
+    <xmx:jBMXa7aC0XLL-dyHjdb_OG6heuuAiRB6FTTr5XNZwSWCpDrAsELo3A>
+    <xmx:jBMXa6is_XysWTMRCTp8M5oV3K2wS8td6qXCgwTxdi0YUluvgdqjQw>
+    <xmx:jBMXa1591GnHRBbLoS5idOKbIhrhdXwTpmVukUxaKe_iGvfzlyPgOSDd>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id F12742F8005A; Mon,  7 Dec 2026 15:14:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,133 +76,76 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: As3XXBsMaui7
+Date: Mon, 07 Dec 2026 21:13:42 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Takashi Iwai" <tiwai@suse.de>
+Cc: "Jaroslav Kysela" <perex@perex.cz>, linux-sound@vger.kernel.org
+Message-Id: <1145d89e-7378-4640-a002-42241e19d796@app.fastmail.com>
+In-Reply-To: <875wx5qf4s.wl-tiwai@suse.de>
+References: <99dc8fc1-8912-4d6e-9e74-0b9276055da9@app.fastmail.com>
+ <875wx5qf4s.wl-tiwai@suse.de>
+Subject: Re: ALSA: pcm: should post_reset call .ack?
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ALSA: pcm: oss: period_ptr/buffer_used race across unlocked
-  writev3()
-- [High] ALSA: pcm: oss: snd_pcm_oss_writev3() unlock races with
-  snd_pcm_oss_sync()
-- [Medium] ALSA: pcm: oss: concurrent sync races on plugin buffers in
-  writev3()
---
+Hi Takashi,
 
-commit 484db71ac205acb3b10720ddca684cd343ffb0c7
-Author: Takashi Iwai <tiwai@suse.de>
+On Mon, Dec 7, 2026, at 16:33, Takashi Iwai wrote:
+> On Mon, 07 Dec 2026 15:14:43 +0100,
+> Imre Kaloz wrote:
+>> 
+>> Hi Takashi and Jaroslav,
+>> 
+>> While working on an indirect-PCM driver (the RAD1 v3 patch,
+>> https://lore.kernel.org/r/20261207120642.13104-1-kaloz@kernel.org)
+>> I noticed that snd_pcm_post_reset() sets appl_ptr = hw_ptr directly,
+>> whereas every other writer of appl_ptr goes through
+>> pcm_lib_apply_appl_ptr() and so calls ops->ack.
+>> 
+>> For a driver that keeps its own copy of appl_ptr this leaves a hole.
+>> The driver resyncs from its RESET ioctl, the core drops the stream
+>> lock, and then post_reset moves appl_ptr. A SYNC_PTR or a period
+>> interrupt in between runs .ack against the old appl_ptr, so frames the
+>> reset was meant to drop can play once, or frames written afterwards are
+>> skipped. SNDRV_PCM_INFO_SYNC_APPLPTR drivers get there easily,
+>> since alsa-lib then uses SYNC_PTR for every update.
+>> 
+>> The change I have in mind is one call: invoke ops->ack at the end of
+>> snd_pcm_post_reset(), under the stream lock it already takes. I looked
+>> through the in-tree .ack users and found none that mind being called
+>> with appl_ptr == hw_ptr. The indirect helpers do return -EPIPE for a
+>> backwards appl_ptr, so the return value would have to be ignored there.
+>> snd_pcm_post_prepare() has the same shape.
+>> 
+>> I also saw Joonho Lee's virtio series adding an ops->reset hook that
+>> runs under the stream lock, which closes the same window from the
+>> driver side. If that is the direction you prefer, I will drop this.
+>> Otherwise I can send the patch.
+>
+> Through a quick glance, calling ack should work.
+>
+> OTOH, I wonder whether you can handle the special case in ops->ioctl()
+> with SNDRV_PCM_IOCTL1_RESET, instead?  Then the driver can follow the
+> reset procedure.
 
-ALSA: pcm: oss: Temporarily unlock during readv/writev calls
+Thanks for taking a look.
 
-This commit temporarily releases runtime->oss.params_lock around the
-snd_pcm_kernel_writev() and snd_pcm_kernel_readv() calls in
-snd_pcm_oss_writev3() and snd_pcm_oss_readv3().
+That's roughly what RAD1 v3 does at the moment: snd_rad1_pcm_ioctl()
+calls snd_pcm_lib_ioctl() and then resyncs its indirect state to
+hw_ptr on SNDRV_PCM_IOCTL1_RESET. If I read the core right, there is
+still a small window, though. The ioctl runs from do_reset, and the
+stream lock is dropped before post_reset moves appl_ptr. A .pointer
+call in between, from RAD1's poll timer or a period interrupt in other
+drivers, goes through snd_pcm_indirect_playback_pointer(), which calls
+.ack against the old appl_ptr, so frames the reset meant to drop could
+be queued again.
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 71f9473caea71..74babd3bb71e2 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
+Calling .ack from snd_pcm_post_reset() would close that for every
+driver with an .ack. If that sounds OK to you, I'm happy to send it as
+a patch, but please tell me if I'm missing something.
 
-[ ... ]
 
-> @@ -1292,7 +1293,9 @@ snd_pcm_sframes_t snd_pcm_oss_writev3(struct snd_pc=
-m_substream *substream, void
->  			if (ret < 0)
->  				break;
->  		}
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		ret =3D snd_pcm_kernel_writev(substream, bufs, frames);
-> +		mutex_lock(&runtime->oss.params_lock);
->  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
->  			break;
-
-[Severity: Medium]
-Can dropping runtime->oss.params_lock here let a concurrent
-ioctl(SNDCTL_DSP_SYNC) overwrite the shared plugin buffers and
-plugin->extra_data while snd_pcm_kernel_writev() reads them?
-
-CPU0                                CPU1
-write() -> snd_pcm_oss_write1()
-  take_exclusive_buffer_access()
-  mutex_lock(&oss.params_lock)
-  io_playback_transfer()
-    fills plugin->extra_data (bufs)
-    snd_pcm_oss_writev3()
-      mutex_unlock(&oss.params_lock)
-      snd_pcm_kernel_writev()
-        noninterleaved_copy()       ioctl(SNDCTL_DSP_SYNC)
-          reads *bufs                 snd_pcm_oss_sync()
-                                        mutex_lock(&oss.params_lock)
-                                        snd_pcm_oss_sync1()
-                                          io_playback_transfer()
-                                            overwrites bufs[] & plugin->buf
-          transfers *bufs + off             <-- data race
-
-snd_pcm_oss_sync() does not call take_exclusive_buffer_access(), so it can
-re-enter snd_pcm_oss_write2() -> io_playback_transfer() as soon as
-params_lock is released.  noninterleaved_copy() reads *bufs twice per
-channel without READ_ONCE() and transfers from *bufs + off with both
-params_lock and the stream lock unlocked, corrupting audio data and plugin
-state.
-
-Serializing snd_pcm_oss_sync() with take_exclusive_buffer_access() and
-release_exclusive_buffer_access() would prevent this race.
-
-[Severity: High]
-Can unlocking runtime->oss.params_lock here desynchronize
-runtime->oss.period_ptr and runtime->oss.buffer_used when
-snd_pcm_oss_sync() runs during a partial write?
-
-CPU0                                CPU1
-snd_pcm_oss_write1()
-  buffer_used =3D period_bytes
-  snd_pcm_oss_write2()
-    snd_pcm_oss_writev3()
-      mutex_unlock(&oss.params_lock)
-      snd_pcm_kernel_writev()
-        partial xfer, sleeps        ioctl(SNDCTL_DSP_SYNC)
-                                      snd_pcm_oss_sync()
-                                        mutex_lock(&oss.params_lock)
-                                        snd_pcm_oss_sync1()
-                                          oss.buffer_used =3D 0
-                                        mutex_unlock(&oss.params_lock)
-                                        SNDRV_PCM_IOCTL_DRAIN
-      returns partial tmp > 0
-      mutex_lock(&oss.params_lock)
-  oss.period_ptr +=3D tmp             <-- period_ptr > buffer_used
-
-If SNDRV_PCM_IOCTL_DRAIN is still running or is interrupted by a signal,
-runtime->oss.prepare stays 0 while period_ptr > buffer_used.  On the next
-write, default mode silently skips the first period_ptr bytes of the
-period.
-
-When partial-frag is enabled via procfs and buffer_used < period_ptr,
-runtime->oss.buffer_used - runtime->oss.period_ptr underflows size_t in
-snd_pcm_oss_write1().  Neither snd_pcm_plug_client_channels_buf() nor
-snd_pcm_plugin_client_channels() clamps the resulting frame count to
-plugin->buf_frames, so copy_transfer() -> snd_pcm_area_copy() reads past
-runtime->oss.buffer and writes out of bounds past plugin->buf.
-
-[Severity: High]
-Can concurrent ioctls also clear runtime->oss.buffer_used across this
-unlock window via snd_pcm_oss_reset() or snd_pcm_oss_sync(), even with the
-later buffer access locking patches in this series?
-
-At this commit, a concurrent SNDCTL_DSP_RESET followed by an ioctl that
-calls snd_pcm_oss_make_ready_locked() (such as SNDCTL_DSP_POST) can clear
-runtime->oss.buffer_used and leave runtime->oss.prepare at 0 before
-snd_pcm_oss_write1() updates runtime->oss.period_ptr.  Commit "ALSA: pcm:
-oss: Take buffer access lock before temporary unlocks" closes that
-reset/prepare path because SNDRV_PCM_IOCTL_PREPARE returns -EBUSY while
-runtime->buffer_accessing is positive.
-
-However, even after commit "ALSA: pcm: oss: Fix locking in
-snd_pcm_oss_sync() around writing out", snd_pcm_oss_sync() only takes the
-shared snd_pcm_buffer_access_get() counter rather than
-take_exclusive_buffer_access().  It can therefore still zero
-runtime->oss.buffer_used in snd_pcm_oss_sync1() while snd_pcm_oss_writev3()
-is unlocked, leaving period_ptr > buffer_used and triggering the same
-size_t underflow into snd_pcm_plug_write_transfer() -> copy_transfer() when
-partialfrag is enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
-344-1-tiwai@suse.de?part=3D10
+Thanks,
+Imre
