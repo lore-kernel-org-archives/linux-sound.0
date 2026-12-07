@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663065;
-	b=lmPNkHEn8OYKRFMvvvkyAgdAJ4KNweayaIyTNRQ9T0GmjF11Lz+FDZCNHHf5LY4TPRGA
-	 zHKYJ1rLRvzHdTr3R3+vvPxMj3+BlPpcHY9WxPgLwzvon7xKvE4yyGyHukO19glbBeFJq
-	 ftd36lebH6jpbX/9FXJYxjSmjUQJXvg8lPLUX+XHhJ/VAPdOd0jG7BHTnORXHHsSaXXp3
-	 msegrbQ5Rkxt2GpIzH6cOIHCly2/NEGaSFX5ibwiUlVcXMQ+jU62XRD8qyKp6m20QhE+A
-	 N+0SOWktwM7a0dmdCkuM0nS53n0pkVUONqz0P4wXjiy9X4fT+2QUTQNaXsSSd7wZYDA==
+	t=1796663362;
+	b=XFZGwArVz57WNx4JSZxdl05RdLyvy02ZX6y8rT7hIStfttIWl6IX225fS9k7Bs8KwGcM
+	 JROnPxuHo3mXX++fwL7N9gBns7mQ9HPpxss0O0yBudSZk5hh0t9c6gRLTjW3R5RahKZxQ
+	 co9zCz1p8oUABab1m/oI9q8GllCsK+0P7aZJCgAcppI3ybJ1/Ww6T2zHP0PHdhELCjTFQ
+	 zM4WlG8u+yFc9uJeBTbDfdM6JqzTo6HFw4xu1M4EP5tWdyFmnXqVlA7wBqH1hWUilJB9/
+	 KhxQX6xR9RNDA74uZ6MNbfF9T/qeGMCx9N+obVhMnIVEGEPDKFfE7zh98cYO0Dg9jjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663065;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EcdoHgCkA0hEDDlOQk9eTbLkw5E4RGkGbM1ykPkYO+o=;
-	b=tKXySGcGkBEjIrDtK5gVv9XSUFmBUn0+xSLg1QY8aGVn2N8Uaaz2xOZ4q6eeImMJJEPc
-	 rGuKafJ1c109UV2YrSgySFUwrwy26fQo8JdBVFpZS4li3MZ/2pCPR3fAIG4rdEiSVhXo4
-	 3yrdD7hyODuXa3EjBPtUoVQBAUqoioTpHc6/PU05zgrrh54OmH0OIMNSqffyESiYWFfDk
-	 Ljg7c5zNwEbyh6hpRoNMMhaG1/olmX0VqnoyIXEKmVnFYO4U07NFC8dsOhLYgWdxe6VtW
-	 o/dPEBq3x7OrFsMOXlkQozP3wHaow5GGGmGQG3oisI2SXS3zA7jHUhvIhsgbmW7qnjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663362;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
+	b=BlmQwDqcb6iV4mdEU9IsezhRmM3lWjkjcv/k8rVkXGEZ0nqEGcDqEC12Obh8ccUafnI0
+	 J0i/DywFHcbNQ46Zgy8zOJMvEQGGu6tR9Zy+G5ilWBnFUeTs9MaJOyFwyKd+jDg8ggL6F
+	 DAFY15EwVpXI0X3j3iNcXwMRgr1q7WPvVL8P3viD82/40SBFISwGk8Q6RmpZG+e/uAhK6
+	 VSYM4kalzgNQ3SqWwMx63jpw/qwl3U9lN8emBgBe5vAZvteLJGJCGwgm9fDA7fRqk7iZf
+	 w6tyGz8IWOtRobjckFEjjHMBqglEoJ71Qm+J87tTE/80HGgXGYTeVuP1TnFblQW1UsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMt+Nn9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/im5HYK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32A7606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 17:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92F3606A31D;
+	Mon,  7 Dec 2026 17:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMt+Nn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CF11F00936;
-	Mon,  7 Dec 2026 17:04:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/im5HYK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CA21F0093B;
+	Mon,  7 Dec 2026 17:09:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663065;
-	bh=EcdoHgCkA0hEDDlOQk9eTbLkw5E4RGkGbM1ykPkYO+o=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=fDMt+Nn9rKBUwRluQ6gKORhl3EvqCGY9iw6mZhM7GqpHsUdhqTLfO5HBogE8XshVC
-	 CKuaD+M73zsmIY+7mZCtWTlBfMO/58u7yzHER/cBCcbm37JYo8fekh71KcDgUjohz2
-	 evUcIJyLxn+eulbBRvhJb5uIi/biWYPTaKqgt7NsQSkf3KAQuVL6+5WjRO5K/T/ubj
-	 7zSKN3TJgNLgDaHYppgbF21quzI/BhyAeQMhBgcZYcvBSW0UGPPn+IDsKmWOc1HCih
-	 0BRoPvskc1HynSck58IzZ8RMNnaqpBk1+2Rw4yRBpQF8RBRKNmzYtXZbkkw7jr2KUn
-	 DywS9Dya7OyCQ==
-Message-ID: <sashiko-outbox-254538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/12] ALSA: pcm: oss: Serialize concurrent
- reads/writes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207152546.2367344-3-tiwai@suse.de>
-References: <20261207152546.2367344-1-tiwai@suse.de>
- <20261207152546.2367344-3-tiwai@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:04:25 +0000
+	s=k20260515; t=1796663361;
+	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=G/im5HYKvCbH5Zr6zCAKh0upC0CmHrl/C6SSNJt9wEQ4gXpZF2iMewE2dcK/Oj9Sa
+	 I+VaVt8l2ZHDhZF+NXKZanwC/bs1D9BDAF3aaTCLiy9Ebq5M2Eh376ddbOT6BEg+PA
+	 vohjfBDrcO9ja1YQxc82s4fJ2nu6BIQTEcG9nHI1GQiQcv/RuiDTJiezC/IdQ/KKvI
+	 Utf147ITmw1ELYpEIOANp5+7DXyvZC4qLsCryD3hU9E6MELQRvQjB3+yGOBGVXXtH+
+	 iXLseNX+aQc+kIrD08zyt3Vr3ar189o6nlt66OVRRXhqGthAvI64Naj+z1jvmKa9yl
+	 zqBtEYTR9xEwQ==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ Lee Mann <leepaulmann@gmail.com>
+Cc: Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>, 
+ Niranjan H Y <niranjan.hy@ti.com>, Waldemar Hamm <waldemarhamm@gmail.com>, 
+ Thorsten Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev, 
+ Antoine Monnet <antoine@montane.tech>, 
+ Andrey Golovko <andrey.golovko@gmail.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261203221826.32755-1-leepaulmann@gmail.com>
+References: <20261203221826.32755-1-leepaulmann@gmail.com>
+Subject: Re: [PATCH v3] ASoC: tas2783-sdw: restore the stereo split when no
+ SDCA function data
+Message-Id: <179665822814.222727.7558352039745699204.b4-ty@b4>
+Date: Mon, 07 Dec 2026 15:43:48 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,110 +64,47 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EXwW3M3reLgJipHJiPwkXMEkjIZoqD/h2Qjzp1/XfFE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFXtiWbYjfLrotmfPlfB61zOCr209ZHooI7bG7bJtfe
+ tBYecabjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEJ4jhf9h5QQ29tMtSOhv7
+ l/ZGud56fSuM78mnhVaeXW5OKzdwGTMydOjzeGi7rju1pHXmhDIfh4x5K2u7lzUt2vUl8hfvGq8
+ cZgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ALSA: pcm: oss: non-exclusive waitqueue wakes all waiters
-  with IRQs off
-- [Low] ALSA: pcm: oss: open-coded spinlock/waitqueue lock instead of
-  struct mutex
-- [Low] ALSA: pcm: oss: missing Fixes trailer for plugin buffer
-  concurrency fix
---
+On Thu, 03 Dec 2026 22:18:26 +0000, Lee Mann wrote:
+> ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
 
-commit b2a9403a5b54d929077b13da4adb70b13a097278
-Author: Takashi Iwai <tiwai@suse.de>
+Applied to
 
-> ALSA: pcm: oss: Serialize concurrent reads/writes
->
-> Since PCM OSS layer handles the internal plugin buffers, hence
-> basically the concurrent I/Os must be serialized.  Implement a simple
-> queue for both read and write for serialization.
->
-> Signed-off-by: Takashi Iwai <tiwai@suse.de>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-[Severity: Low]
-This fixes the concurrent plugin buffer race introduced when
-snd_pcm_oss_write3() and snd_pcm_oss_read3() began dropping params_lock
-around __snd_pcm_lib_xfer().  Should this include:
+Thanks!
 
-  Fixes: 146f66975baf ("ALSA: pcm: oss: Unlock mutex temporarily for sleepi=
-ng at read/write")
+[1/1] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
+      https://git.kernel.org/broonie/sound/c/5310547c148b
 
-> diff --git a/include/sound/pcm_oss.h b/include/sound/pcm_oss.h
-> index 43f7653000314..db5113a02002c 100644
-> --- a/include/sound/pcm_oss.h
-> +++ b/include/sound/pcm_oss.h
-> @@ -43,6 +43,9 @@ struct snd_pcm_oss_runtime {
->  	size_t buffer_used;			/* used length from period buffer */
->  	struct mutex params_lock;
->  	atomic_t rw_ref;		/* concurrent read/write accesses */
-> +	bool buffer_busy;
-> +	wait_queue_head_t buffer_wait;
-> +	spinlock_t buffer_lock;
->  #ifdef CONFIG_SND_PCM_OSS_PLUGINS
->  	struct snd_pcm_plugin *plugin_first;
->  	struct snd_pcm_plugin *plugin_last;
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-[Severity: Low]
-Could this use a single struct mutex instead of open-coding mutual
-exclusion with buffer_busy, buffer_wait, and buffer_lock?
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Both snd_pcm_oss_write1() and snd_pcm_oss_read1() run in process context
-and release ownership before returning.  Using mutex_trylock() for
-O_NONBLOCK and mutex_lock_interruptible() otherwise would give the same
-semantics with lockdep tracking and PREEMPT_RT priority inheritance.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-The current helpers also disable local IRQs with guard(spinlock_irq) even
-though this lock is never touched from interrupt context, and
-release_exclusive_buffer_access() calls wake_up() unconditionally, which
-takes the waitqueue spinlock with IRQs disabled on every uncontended I/O.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 21c6a7dbccc6e..26999140b1a5d 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
-> @@ -1403,6 +1403,29 @@ static ssize_t snd_pcm_oss_write2(struct snd_pcm_s=
-ubstream *substream, const cha
->  	return bytes;
->  }
-> =20
-> +/* wait for and take the exclusive access for the read/write */
-> +static int take_exclusive_buffer_access(struct snd_pcm_oss_runtime *rt,
-> +					bool nonblock)
-> +{
-> +	guard(spinlock_irq)(&rt->buffer_lock);
-> +	if (rt->buffer_busy && nonblock)
-> +		return -EAGAIN;
-> +	if (wait_event_interruptible_lock_irq(rt->buffer_wait,
-> +					      !rt->buffer_busy,
-> +					      rt->buffer_lock))
-> +		return -ERESTARTSYS;
-> +
-> +	rt->buffer_busy =3D true;
-> +	return 0;
-> +}
-> +
-> +static void release_exclusive_buffer_access(struct snd_pcm_oss_runtime *=
-rt)
-> +{
-> +	guard(spinlock_irq)(&rt->buffer_lock);
-> +	rt->buffer_busy =3D false;
-> +	wake_up(&rt->buffer_wait);
-> +}
+Thanks,
+Mark
 
-[Severity: Medium]
-Can release_exclusive_buffer_access() wake every contending thread with
-local IRQs disabled?
-
-wait_event_interruptible_lock_irq() queues waiters without
-WQ_FLAG_EXCLUSIVE, so __wake_up_common() does not stop after one waiter.
-With N concurrent readers or writers on the same substream, each
-completion wakes all N waiters with IRQs off and causes a thundering herd.
-
-Replacing this waitqueue with a struct mutex avoids both the thundering
-herd and the IRQ-disabled wakeups.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
-344-1-tiwai@suse.de?part=3D2
