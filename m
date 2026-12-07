@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667545;
-	b=d6Lhe7UmcZ29AQhl3+/cPNLaFIb9Y0y2aa530ZqsfgdDrWydzOJcbsUsonn9O5HVcaF5
-	 jEGbiQ8JIktf4/wiRbWjZnuKkvihv3dwXo/pxR6PC5xouzVrqSS2Y/CiUAY0A7UdvrqU5
-	 Cd+Lkm4Q7mUgm88KPPx1N/TpAbJ1LWdve0nuCe5PsISo5EqdEdhDwJpLL2peJLawLe1Hx
-	 UEstDaOw62jjuAE+HoMwFRac2JKz5WqNQhbcpF7p3oXdLYWAtL8INisRw3YG64yWfagHb
-	 87HU0p+Ad0RuWonPUHd/QupDEI8JfyXzS7R/e0DYPCc161Qb5eMIbofQaf0YnyzaaYQ==
+	t=1796667541;
+	b=fTldp/XtxCGIASHCa50C1neCIoJ5KuI5y83NMgrO3IcI8yxKE1KIF0QmZKlJxnI9Fmcf
+	 27gVl87q1WNCy26J7vZE1luyOgpS8C/n/xXS3NzYnT6ZUit9qslMjVxqSjetChBcm+SeF
+	 O9E9HPJ7bKYrz4oHDIY1A/CVod0M1eINmX+OYz8R6166zvQCnehvyC8PscwdCmp5hCFqr
+	 7y0UPHu1MK4Nappiyhv24X3KhFNactpCzPUgyn56qztTvvrv3EIMjEVx9L24s/c/H/KVF
+	 b8b9kgFcX7vLFhO13src3lSoA7aU5N2hA703No4o+DK+kbJ2ol35L+78rHUAl2BKBew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667541;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HFeUNXqY9e0qZFws3EmaSFUPXepeRaG6go8xhDYaLXA=;
-	b=WO6EnnOmfHQTA1FW/4NJyUGaFeDFwEe2cYpgcE4CwmvRo2nmVpAz1p9CtOmfO0AVbSJ0
-	 OkrWlfm3PMVSdzyWSvTFZQlJ0hozG/f6Ft/H3wKpxV+wok5elpLfw+qmD5sNyPiMeEC5H
-	 +ow6cgCcYCenjsrlrildqPSXtM49/Wv/BpRj1y0CunqqYi8KPgi9hqkC3auCUn3Ulam11
-	 U/sFGzWq8lUgfPk+JpZTgPBrFF9A39LDpJ8yp1XIz/lyx3iWBNMzyBjcuY22vvJKjS17H
-	 J3N+CN/McyWQc3kT4scwA3Ozi/joVqTqR3bEcIikSSMYrA0EH42tTJYiwdnE+3r1Vrw==
+	bh=xP8gedGsQP1FrtoppJ2vn0LY2maOukjlbz5qZWkb4dQ=;
+	b=q1aY1B/A0XazSbKGRssZW3+FLMdsl2UlLSKfySu0cy5KQmcjpHbLyJ8K1Ba8rMBxHlGT
+	 /YyQCL2m8YhrBel4hNxSwcGvBLlZM+hfKe8MQPvisOcwvyIlOzw/KbmPn5hwf67Ns3+tb
+	 601dab5jNUjbmOidgrZFhb7wcvjQHYUGDHJoJfaRF/ndChopbMC7xax4GPZmLrFaxNqzS
+	 bTzslX6UxHpJJ3LSV6xsYVCRUj7Zfv00nT2KX+fxEaO+etXB09BV7nhqmuiBJHaPHBYR0
+	 7aV5SlOe5k5ZGU65o0Ts3eQGrLNyPbC/TWorS7XehiuIFCOmJAgJSZ93TLOXWHdI7Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS0Q2W2M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS3hR98x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0076606A68D;
-	Mon,  7 Dec 2026 18:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4AF606A695;
+	Mon,  7 Dec 2026 18:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS0Q2W2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4881F00A06;
-	Mon,  7 Dec 2026 18:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS3hR98x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD2A1F0093B;
+	Mon,  7 Dec 2026 18:18:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667545;
-	bh=HFeUNXqY9e0qZFws3EmaSFUPXepeRaG6go8xhDYaLXA=;
+	s=k20260515; t=1796667541;
+	bh=xP8gedGsQP1FrtoppJ2vn0LY2maOukjlbz5qZWkb4dQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iS0Q2W2MBqlQli1QBd543G5nytjQPwxAvpUJ+4L/XsH1tGZQ17zDDdFmxrv6TkrEs
-	 ST1POxZtwqoXNFSYpLPiV/LYoqo+dnBT8kIToBdudqOyOY3dw5B2/1uw9e+JYkTyXw
-	 wYpS7ll1OIhOZqA7oMQEBt3r80Op/+FKDmFKDE4mgFE6RhrUbMkJeEisy6E+i6Orzh
-	 1MKe3I7RVmx1x2hspYV4yuQR4VoEB+oZXXUjYtBnInmTYNQweLYqYOPBiFnYE5iYuE
-	 b6yiWoYv4oIdo+sa5I3EpMGNF5QWoKbTscRv+lHlpZTPwE9jAD4F3a6xSk+LNBo2qo
-	 8yPDirgLEH8nw==
+	b=lS3hR98xytvCM8hMDmIJNisAVL+r2FcmPmH1OPGCz34K9Vpq6iPSd4VpN0ga3fvnA
+	 ZzvL3pgfbQlXHggyJhHNqks5lqlM4qF4jVoBosJiaBNPJsMvJfOnDe/xg1mtF8KAp0
+	 r4BtQ8tq6v0ecb93sOPNyBZQl8Mbftv7DPhLDiS5388DBnMLBRXxBGzQW5PlM7rvJw
+	 Vw7ze46hdfLgnHDGE54DfNAj54lk+AkyjuC/QtLjfoC6bb9A+mXTH/SlB1h4/O6K8G
+	 A3zH1TEf9tYe3e43hw57JRthAJelX/tEwjNTuHMJgme/qK0y9OrfVhx0l3Fllphfex
+	 wijqf/2OXn1/w==
 From: Mark Brown <broonie@kernel.org>
-To: Yuwei Chen <2522445001@qq.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Padmavathi Venna <padma.v@samsung.com>, 
- linux-sound@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
-References: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
-Subject: Re: [PATCH] ASoC: samsung: smdk_wm8994: fix device node leak in
- probe
-Message-Id: <179665191772.222727.11878503740160860831.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:58:37 +0000
+To: Oder Chiou <oder_chiou@realtek.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Yaohan Li <shunsheng1218@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130132808.2078478-1-shunsheng1218@gmail.com>
+References: <20261130132808.2078478-1-shunsheng1218@gmail.com>
+Subject: Re: [PATCH] ASoC: rt5645: stop timer and delayed works on probe
+ error
+Message-Id: <179665268307.222727.6335081073759983095.b4-ty@b4>
+Date: Mon, 07 Dec 2026 14:11:23 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1130; i=broonie@kernel.org;
- h=from:subject:message-id; bh=DwBm54NNhkdAhtHvLHB8GIXrGtppPDU/bA+8DLdRPvk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfkxza9Tu6bviJ71A7mrfwZqpa3Z8NO/NF8iSlN03J
- c5Zo+xhRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZircXw37G/X3p3L8Pf7dML
- X9xJWXavPF3RmHv/Gp12S6me/eHvvzAy/O9dt95/h9hh0Y+sG2p81ka6mbqEicV1BaVf9lx5Xyu
- OHQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1129; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=UGtclbn/lQnVON80jGY1iWRW/rufhgWlHh4G9Dz/Nao=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfkzi2tNS35D+f4VXJVNw/VKpK1aPmyoPXXeeknlc8
+ fvzVQcsOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARriCG/4UJW36Elpxd3Hpd
+ qFhVR5f3jPjq2YVPfI1l7D3cXh+PcmFkOL7zcO1R4Z6HN45eCX4bpt3C1HuFfcr0+lLely9Vymu
+ UeAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 01:12:09 +0800, Yuwei Chen wrote:
-> ASoC: samsung: smdk_wm8994: fix device node leak in probe
+On Mon, 30 Nov 2026 21:28:08 +0800, Yaohan Li wrote:
+> ASoC: rt5645: stop timer and delayed works on probe error
 
 Applied to
 
@@ -82,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: samsung: smdk_wm8994: fix device node leak in probe
-      https://git.kernel.org/broonie/sound/c/a4c1d1dab182
+[1/1] ASoC: rt5645: stop timer and delayed works on probe error
+      https://git.kernel.org/broonie/sound/c/6bb48248051b
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
