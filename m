@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641860;
-	b=l7+hGi7YhAmGCblj0YqWST/41mD++lAqgh0GqG5hDh4vPy6fmu4Y/UfKGwuwUAMngjhb
-	 6PV6241GUM+3PnsRWIZGHk9Xjb8oLb0kui3Wi761I39FL6855tFXqN84j9YEi4w5Gr+W8
-	 dWVeg7dgTCiIxV/BJc+tssW7HNgSnUYweyiS+U8/G+bj5Qfn4C0ESLeHo6yFI1UtFViRn
-	 NfSUT9AsiBEf1ZXEHdsP1LkKKQmbv9d+7IQYeevezkYY50EBXfz4nC/QKor02mC+9rk8m
-	 5wCOoxyk0LJvAiLa6CXzpVqBzjc48jgVXVd+1jMT+RIWU+HZMMR/cxazDxyTowOTudA==
+	t=1796642377;
+	b=C6SGATT0tu+dt62l4FbkNrDtf/xsCQYbl9863+0T0FdMlZq1fVVl34Gp+43q8uq5rsQ7
+	 QLxniYTIU9B76J3XvnpDlmfgEcoHBxgxk0ea67258g4a5UcYtLhdDy6gNHFlysu6CiQQv
+	 0y3MS81rIrUXoWYmbTg0w2cUOu7r+PXoEVubJ0dBCrMyo4Nf/URd2vZmwLvM3TPrMUOS4
+	 hCp9DhNajpeib//qeA4H+rrCAYWd1tvym9hbfAMwSVuks5FMCfojW6QEvw1QwVZ9Uee4H
+	 l3iXbvZnn2MdMt88qbPosKzxVHnNXQFahXVC/L/hzCrjGyJ5pWab6fBnFwRunIoRFbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641860;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
-	b=leUZqmfjyDdW8ybtkqBnmsw2T3hxnQ49Vf2MULOYvwZLWPvRqv7IR10oPK4F94QrYRJn
-	 qWnTlia5DZSeULbFcWxuMQOdVa/wtWKbd7rtd1K5/wfoRnXAUaUlwWqH81E4Vcu11NCQB
-	 45RuxMS7/GB2aYp+1vY0387qnmdHwxLMJnSsnp3oZA1X3V7AH5yXWzhbatqKCBG5eiJY+
-	 ngMQnWtzBG8xguFvUaSGz+24Dzx1nA+nQ3G87H3xxQeyAmLatv8GZNcl8Q0U222KKacbj
-	 ZgTEJljxHmBtwEhepq9MdFEMIphZoYj15n1sxeddAPAqhd8bvLo/QiaHITcxvD/6ryA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642377;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
+	b=Qu9MSZtIvsrUZcb6d5l63jAMg67RW1ZAtZveO89WI1spijVS6xEAH4+hdcn9QP9g81aP
+	 PxYoy9N49jETe09ID0B5ng9DXBEnPC1eVmw9ZYvt7w+I04p/mT3KO3n08AdphnwyPR7SS
+	 FXnE2JVyT2VcarejpApa8tMzL3eLZ4motmQE1yslyWhTWKGcLeM0kgpLo3aZr97BZUut1
+	 6j9W0rNf6k4KTAgGXeN1MBcsKOzCNhZtSahLNY4PdWxKgm63aagGZM0oIG0TTKswe4lHC
+	 JL9P9mufFeeXAujTz6oyhfS3ikB6sgfdswFWUefcbAnmmHC25FEWYMtNq8wXHFdXLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D83606A31D;
-	Mon,  7 Dec 2026 11:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2795606A321;
+	Mon,  7 Dec 2026 11:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2795606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTWxT+cF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE961F00A07;
-	Mon,  7 Dec 2026 11:10:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641860;
-	bh=OEboVo+i08Sx6G8S4BENQr9vWZZqTmv1AJ4paeFiVCY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=TTWxT+cFQKdbxXJgiZ42iiKRSmobcteSUxhFhysUlPJNxFGLAmg2D4c7FHDVTFk9B
-	 rGfFae95Ft+WM1xMJQf4vKV7bIF347YTFlQiQHY/yomv9338E59iZkutEMpQxVG5kB
-	 /gRt0K8QYf1pQ/gzqOK9StkY0/urgg56oiBYvyhRRgpGjogFHY/JqR3h0Jw6WBSmcw
-	 DKJDfb1DSnfv5YmNd/gf5aI3PaB+GMbHfhYyQJWr5p6uTgdd4kblRBRGUnYUZ3YoEM
-	 a7YVLZtgveSO5GsIrB05v/Y64fKlV2PzfQVTilQ719OTJQbyI7js0T6RBLemZGLL5z
-	 EoTKSNr0jRD1Q==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, Yuansheng Yang <0xbeac@gmail.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261204064717.851431-1-0xbeac@gmail.com>
-References: <20261204064717.851431-1-0xbeac@gmail.com>
-Subject: Re: [PATCH v2] ASoC: SOF: Intel: hda-codec: fix double
- put_device() on registration error
-Message-Id: <179639816948.164407.1540824099642874134.b4-ty@b4>
-Date: Fri, 04 Dec 2026 15:29:29 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796642376; x=1828178376;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
+  b=f8ssQbRhzrOARKwwcsB8IvBD7EFmwBgCbZ39tu89gtqHwc0GmlCsTh+I
+   PgqyVI3H449F5voiqO13WtF043mgeUkQMNOgAarHTvVviNKsTXmMjRl7z
+   oc6Ffmb72xdClYR3l1rbL+pxNX+m+M006GQIBqSA5CU8uTCzVeP/mx7PH
+   Txm8SrpYJ3+7ntGfoLqA09rnNlj3GqAo2cG82ri1Ytv+Usk2ABUZOoqOI
+   wSa2N8lcPWma/nHoa5R4GI0novMFAKWb4bB8rIepTgVWuJYbdGVW2XNVE
+   i5oV1QRMI4OuT8hBKB4qrqZatJbL+ogGHesqS/IrtQeqUWMPmr2fOV/3H
+   w==;
+X-CSE-ConnectionGUID: W7DTiWsiTLyxGTybTJctIg==
+X-CSE-MsgGUID: wiPK83mUQ/KrgqqWnLfmuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559888"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5559888"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:35 -0800
+X-CSE-ConnectionGUID: dKKsOaKiTO6XcchVWTxyxw==
+X-CSE-MsgGUID: 2FHl+95tSJCAWHYnLqihyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14938089"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:32 -0800
+Date: Mon, 7 Dec 2026 13:19:29 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: raffaele.tranfaglia@gmail.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH v4 2/3] regmap: mask values to val_bits on write
+Message-ID: <axaWQUQqMdule_Pf@ashevche-desk.local>
+References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+ <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,46 +86,42 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Q6xQEpwcLqZOGkJm9KNUWnnn6cRKdh5eKSKNjgoZSG0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFptgz7V/+OuYwxxy71QskDBNX6rIeTvHd5jmD8aTV3
- ybudSfFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR3A8M/8MuxnrdvKCYL7D8
- bMePvTcXde98F3s2PvLagx08C6Uv3bBk+GfXODGOrfQa89Kthw+XH42aK9K76NvrB47X2Y7yr+B
- oKeIEAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 04 Dec 2026 14:47:17 +0800, Yuansheng Yang wrote:
-> ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
+On Sun, Dec 06, 2026 at 12:28:08PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
+> 
+> regmap_write() takes an unsigned int, also for regmaps with val_bits
+> smaller than 32. What happens to the bits above val_bits depends on the
+> bus and on the cache type:
+> 
+> - buses with a raw write() go through the value formatters, which drop
+>   the bits that do not fit in the formatted value;
+> - buses and users with only reg_write() get the value unmodified. Some
+>   of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
+> - the cache may store a value that differs from the one written to the
+>   device.
+> 
+> For example the adux1020 driver writes ~u16, which is promoted to int,
+> to a 16-bit register. This works on I2C adapters and fails with -EINVAL
+> on SMBus-only ones.
+> 
+> Mask the value to val_bits in _regmap_write(), before updating the
+> cache, so that all buses and cache types behave the same. Do the same
+> for the values cached by _regmap_multi_reg_write(), which does not use
+> _regmap_write() on devices supporting multi register writes.
+> 
+> val_bits is documented as mandatory, but some users providing their own
+> reg_read() and reg_write() leave it at 0, for example because their
+> registers have different sizes. Do not mask values for these.
 
-Applied to
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks!
-
-[1/1] ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
-      https://git.kernel.org/broonie/sound/c/8bac3ed52d62
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 
