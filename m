@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643734;
-	b=JfghgF/Z+ugNaoUADYDLO10XKH/rZNixjdYEH4yFVvi2YLqBgST9GY5bgNPkJByTj/0l
-	 xsSiReEkaIhgPRhjE0ZQSH7SAcRlXN+Ses2qbo12PW9gnsOTcBcfPJYrIz8MT9Gw+M6R3
-	 /bCAq5JPFBDHToQfnKNs0OuJjKIHozG6oApOt2ZMOW20yK5tk/MMLglOP+AIglcCa8DWk
-	 jhYa13mMlj/nEwppy3XYGl6EZD/XC4bvSsyPtVd+HPDZC100afkVM3RNT7ulpoHk+uxFb
-	 n6b7jWfpTdsBGOGuYDu9WAi4Nh1q22Y7AOzmKfz1N0quuEF5XPT1QOyRUsMJoKCYIoQ==
+	t=1796643739;
+	b=jFpMyGodud1K1GShxgZ00bQB8pp1nF7IpgvajxeV0rFqAhvRj/1BvvgobveWAjPBl1D7
+	 h9lJsl5oqEkMuiBRNmA68SVPbjotpBUYjFOaZumZ4e1vHl/S4vVz+BPKHyW7QtSQM4eii
+	 gYvCxWNLmvgZhhwtz0TEV14y5QsOV+j1SG82m3IYoDHYoxRCz9Vh6X5ptys/50IlbOPhE
+	 4LAMhpNHHztqKyU2zf75XeHUZzdfmWgPNaJsw0Rq8W/cOsr4e7z/hq+pky8BUy3v1VuYq
+	 LnZ587RebDLzdDgd6ENiDVL9r1RyrQPv2o1f0TKZ0Hd22Em3tBEsZMo5P2DV16JeA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BiqkYg5Foj2v66zIKtE7tWIdfMgQUTQuoXStEze0q48=;
-	b=hvKwsqdx/0NPGB0pfhLQ12a2vYi3XRPuwWOW/gw7GOQIGm4XvCIPRxlxnBAEHENShjVi
-	 IYDIQpfSpZzaI/O9RGWZ/M0kvC4tDEC+omManV+YZcax2NVDyFerB8OxIrpxcgltN+Aku
-	 EU/jpbxa3KyDi431kGx0EF17xYq0EPaEuziUazGs2mgPsxypmnCGLID2O+5OIYzIQm8KH
-	 KeRcIRf2IWUoXThJ34AzLaumQTRJtEZ77y9s0sH9y4nA9zPKQ/zhx4ZKOiZI0wmp3Nd9f
-	 5yQTNHnU7I0E8ot3FtvSGQwDP5aybU9mZdpWtfbQDiONNug67B3bgCSrJX15eytap2g==
+	bh=rda8deqWZcOl0HxPSeZO/YHZ/soztbALbYf/JV4OrYw=;
+	b=cr0Pmf+FfTbA5/od8lnQxLD3yM2yUlM6RddXku8AnazDsl7gJ/DVB75tgKtiIp6ZHR3G
+	 coUTLT4I/1wB5NV2asa8hgTPhIkg917nm6CUCPaqFVT4cfCmqKFzjUFSXZjQAKXpOxvF/
+	 9koVXjGBzujrL2ZebU47AHR07GRp//y/aqL77UbSFyT2w5I0p/avFfSBlsLCWh0Gw2xYj
+	 QZMEJe3CJSKTLjKvVV+jP7lsKYZwAvIWDubaZA2XzkrWjVV+7ySfKoM0qmMkrGgMN8DZK
+	 PFnwuhQ/YJB9Ed8Y6WxA9wHrNIi0XHjCdDgwMck+ncNlsMv41xSZvo5rJu32kcbcEMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pa0fIH0K;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnqmMD0z;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D655606A330
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 11:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D655606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180E2606A31F
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 11:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 180E2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pa0fIH0K
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f03920c477so28084665ad.2
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 03:42:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnqmMD0z
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f07a960666so32023005ad.1
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 03:42:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643734; x=1797248534; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796643738; x=1797248538; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BiqkYg5Foj2v66zIKtE7tWIdfMgQUTQuoXStEze0q48=;
-        b=pa0fIH0K4OlfNehDc0H/p54W1ix+79PY+8XvfOt5qtM2GHr1BF+NjzH5odlVg/wGMk
-         FbbOMeaxhATtzRP50RmT8ZUeIdwmFKe7mCqiZJfXKZktjwUlHvoRqlJuHpFhWT0pXOqy
-         d//8maRpS1fjiUlugSzN/bwBdRC5h+CmW0s10h7FAgbjmWOa/CHTuFA40ZcfiUGzjMBr
-         xa2iXS/4m7cTBLZhV6gqRCnJNhjg84RjM0MVIypWCOlKt5mLxdFwVRYsqv/nhYCkYa3y
-         ofryE2VkU0YcjrwIA4c16RkXn6AGCP5SK/R9Ee4iUw5dhFDeCm4Fg82Fx8F559dstKVW
-         rejA==
+        bh=rda8deqWZcOl0HxPSeZO/YHZ/soztbALbYf/JV4OrYw=;
+        b=UnqmMD0zJu/bg7b6FEreaE+Wh4rNxgcEVPpobfkZhBDq8nGgdUW7Nrpm3RFjPhZoAG
+         uGq02jrTljYb5mR6Cg8V2n39MyqbGkkwuB6kfw10sNfVuIgZOpC7zW0JuqK7xWFhtXFD
+         lIIol5NsXUOz8iR+n7VxfFy73a/w372cUEI6yHhideq8quZd4kvA9aff8VoM3GYCedyN
+         RTngL7s3FsVrqZn+MliNVZWBqn+my+/LHzckZxqeMX8J07Kw4ckNNfzG3ieMKD+s8RQO
+         N0AwiIwtsivbbp5wHaYttpkswj5+fW+z8nNUoVmchSXtvVyWJuodtcXXse8DadDZ5+Va
+         hs4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643734; x=1797248534;
+        d=1e100.net; s=20260707; t=1796643738; x=1797248538;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BiqkYg5Foj2v66zIKtE7tWIdfMgQUTQuoXStEze0q48=;
-        b=PEOZiqBZbXw3G/UeM7E3OjNwiErTN0FM6n6q8nYkGhFio6xyEJxew+H6O/GRrGUl+W
-         hUOOWUTZmOlgE3vjDobVVS28M0UHbzYD81ERF2Fbj2EB68zmuIknup74c3u4yYyEORHq
-         3MZWyLY+yMiL+qs6PCBq/zciy9DkczoZRAIKzQvwmsGPfKd3Gqm6UsEJ0hGXRK2S6b6l
-         X50SxzsHmVuuEQLRAgBkahvDz4kq9W3YvvQ7vH+0T/ZNOuSPxgu6nR5Kat/R2mWLMNzu
-         9m/t2g0dyKufAuh/xDa63kAV5oojISuvSyVvew94mfWhUlg7xQXs/9idQoOGNaIwQ3+E
-         BSCg==
-X-Forwarded-Encrypted: i=1; AL+hErGi9K6IfYwvCJzHA8QGdbeVSGXbKm3+uMxsjDYmSNkQV7TcqLOD/u6WvkBjmL9DCpLwa/VnkItcXDtIVQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0YnBCV9ZH8uzO8LLFJGY/QBecvQ4mv0T7Qz24VIh+Bzp2Lwtl
-	3wNHTp4SL2DzFCbbYEJ3ksq04JXSTovj1+EH9vmHiWMfB+pWdW3zTq+q
-X-Gm-Gg: AZFdTZcnpDR2H0tO2N9Jkev5zom9IREHniJ/XclbmgcxrmUNDrEML3Jk6HsJrM9h4Dc
-	oCACTbxB+SWYky+5onrSOOlJ+ShLLDTVCyWZPT5zg/ZlhLI3g7jM6GnsyIx2WfPWjYU0UuyLYCX
-	5vpDFNYgN7dw7T5Eo2yJkS8SVVVmpiDAAHy/HEGh1RPJvJJNF8FNXMaNizmQiMdY3mJRwuWNFbx
-	rtc9mlnRgN+PaUKEZgTDHchGhpz+gprNitnEtRZF2c21WZUvy8QpQO9CU8I7bqAImXYuavfFrc9
-	OAT3QCY3npFQ8GRDWfSw/qFAlJ/BKtZQYDCtP28e5yy1SCZeXZ1pEZNwZcTUl4pREOn4ywBqwR5
-	FsmYQ7KhSs0eB0G8nO2/LsgXGWL0ohEuuLYzTxaiG4kTF90Uy6n02Xgjjj5BY5e6zJ2ms5PNI2O
-	0IDH6mJDCY2CxIcX4zX9b6RXWXM/q0RpZucnnAUPh/PcR+zPauDGplDdPqC1XO/ySEZ7iNAJtSq
-	ri6ztY9dUldhkiELsE/Z2JZPFjEuDiqc8BJFWVcwbho/L9Ux125+FmAD6WLmBnuEpkJG9PS5vhR
-	rUCTA1Kb+aLlWfdjAKFH7rh1PHmGDefYmsh8E+1Gk3fIuQBPhpJ1fwbgPdRUtJAf9dmrQOQsRr5
-	Uc27JOZIQbTWlE2Wr2IMjzuSpzDwn6qC1TQN91GOW3Zux
-X-Received: by 2002:a17:903:3c70:b0:2f0:4df4:8985 with SMTP id d9443c01a7336-2f1ba1d99e4mr101953695ad.42.1796643733682;
-        Mon, 07 Dec 2026 03:42:13 -0800 (PST)
+        bh=rda8deqWZcOl0HxPSeZO/YHZ/soztbALbYf/JV4OrYw=;
+        b=wh16T5Yt/tK/sBauJFrnNgUTpcyZ1fimvkTCgNOCsvN7j2gE5Q9L1w2mtlOjtiLQ1Q
+         c3EJKgBbeX1/dRvruMvWkXq3MNXDF2YNK6j/5jhsMbql5N0sVHKjI1ZFflzIksJc3bBN
+         25DRNiWDxJsuxk0XF5sJt7Scf56F6oqmv2NqVtN5VTMam2SG0uXj8inT0I0BPlu4ULnh
+         ek0EqYfb8eTx6VclVlxg3xrW1bb1xFiC1HQ7pPhESJ9dZ8YlNn25Y9N6h4IwdUGYiHIC
+         Bulifk4HWOn4YLTWma24uazru0xrtsCow74yA4bGAFkbXYpnVyfrqFwaBpgh8whUDxl6
+         j4xQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqUWX2IOMXzrhz08DUSLuMebOtXbHTacCt+KmOZlRBg73urtxtsOlK1MHENcVPGjdsgbUe7XlyzrZPaQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSxpZcy2MJM8hIZrCtyYnmtPb0uYqOuxk96ePf5fmlicFP7d3I
+	qlLLnTB+X53/q7OoLQdjWditksF+GTlh1qCzT4+1kWxSUA1ryZH/b8W+
+X-Gm-Gg: AZFdTZdNBJld76xBLjJA+l1kVOMnvyeuqQIOKoK/lcg2C6irbAqK+Pyy7GUpKRLi4AK
+	ywBy8uiCgA4kpKC8UWOAvuyKsBYOgAnBWlrngCXV9FIeDPBFetXq2B2/QtWXaQZRi4UfsohGLdQ
+	YaepTiNX6AWiH5P08MyAEixxtt4dWT7fE7gvL6qmtTIe/k1zJdOG0rScZ8++G6n+ZyJmCVYKGKq
+	TRSjNpBE5n5+nrGWkfAyUP5EBA2xUsFK/XhPLXjSZ3+gK+T2r1sVEigT4CbSNw6dkpGxuUyicPr
+	iitU44wSFl+by5UW/r2OuRGIVhT1EHSLnlrFakgIAEyBM4MspgzckZki//dnD1FlHU13vHQjlaH
+	acvlicFqIq8XJb4HyhJosr/B9bQVq6EZwkmJYlDR/pS+1YzxfBw56Rm6l7CATI8THGCohWdLqkY
+	Z/NmRAVQSy6MYos7zWZezAPC7E0cebhmp7Ck4yzGOTg31YRDQ/5lmxSe8LEPf4nJxwMVxeaUbtV
+	SUjljf6yDO3s71NtS9omHiZrTpSRfcPDPV6/O49Qlg+PSNaQibljaV/rD4GU19FoA5c+vEzzko/
+	Ispxq41VDNMYY7rPDOdKxrNvMiP1JRuH0gx3STx6aOXYBNdyU4ov5bhdmI44J2o4laksLKKWAJ2
+	wozE+6ts+AieGIBCF6OrHHQ+9INESwB6baegM13DZngTa
+X-Received: by 2002:a17:902:e551:b0:2f1:4efb:5636 with SMTP id d9443c01a7336-2f1ba25a8damr106716505ad.61.1796643738350;
+        Mon, 07 Dec 2026 03:42:18 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm48491605ad.1.2026.12.07.03.42.10
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm48491605ad.1.2026.12.07.03.42.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:42:13 -0800 (PST)
+        Mon, 07 Dec 2026 03:42:18 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Shengjiu Wang <shengjiu.wang@nxp.com>,
@@ -94,9 +94,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 2/6] ASoC: fsl_micfil: Fix clock leak on probe error path
-Date: Mon,  7 Dec 2026 18:41:39 +0700
-Message-ID: <20261207114143.491580-3-phucduc.bui@gmail.com>
+Subject: [PATCH 3/6] ASoC: fsl_micfil: Fix clock leak on remove with CONFIG_PM=n
+Date: Mon,  7 Dec 2026 18:41:40 +0700
+Message-ID: <20261207114143.491580-4-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207114143.491580-1-phucduc.bui@gmail.com>
 References: <20261207114143.491580-1-phucduc.bui@gmail.com>
@@ -114,42 +114,31 @@ Content-Transfer-Encoding: 8bit
 From: bui duc phuc <phucduc.bui@gmail.com>
 
 With CONFIG_PM=n, the clocks enabled by the manual call to
-fsl_micfil_runtime_resume() must be disabled by calling
-fsl_micfil_runtime_suspend() manually if probe fails.
+fsl_micfil_runtime_resume() in probe are never disabled, because
+fsl_micfil_remove() only calls pm_runtime_disable().
 
-However, if registering the PCM or the component fails, the error
-path jumps to the wrong label (err_pm_disable) and skip this step.
+Call fsl_micfil_runtime_suspend() on remove if the device is not
+already suspended.
 
-Jump to err_pm_get_sync instead.
-
-Fixes: 17955aba7877 ("ASoC: fsl_micfil: Fix error handler with pm_runtime_enable")
+Fixes: 367365051b06 ("ASoC: fsl_micfil: Add fsl_micfil_use_verid function")
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- sound/soc/fsl/fsl_micfil.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/fsl/fsl_micfil.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/sound/soc/fsl/fsl_micfil.c b/sound/soc/fsl/fsl_micfil.c
-index 00711900b2c1..976cac4ba383 100644
+index 976cac4ba383..e5eec68d0d91 100644
 --- a/sound/soc/fsl/fsl_micfil.c
 +++ b/sound/soc/fsl/fsl_micfil.c
-@@ -1665,7 +1665,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
- 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
- 	if (ret) {
- 		dev_err(&pdev->dev, "failed to pcm register\n");
--		goto err_pm_disable;
-+		goto err_pm_get_sync;
- 	}
+@@ -1692,6 +1692,8 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ static void fsl_micfil_remove(struct platform_device *pdev)
+ {
+ 	pm_runtime_disable(&pdev->dev);
++	if (!pm_runtime_status_suspended(&pdev->dev))
++		fsl_micfil_runtime_suspend(&pdev->dev);
+ }
  
- 	fsl_micfil_dai.capture.formats = micfil->soc->formats;
-@@ -1675,7 +1675,7 @@ static int fsl_micfil_probe(struct platform_device *pdev)
- 	if (ret) {
- 		dev_err(&pdev->dev, "failed to register component %s\n",
- 			fsl_micfil_component.name);
--		goto err_pm_disable;
-+		goto err_pm_get_sync;
- 	}
- 
- 	return ret;
+ static int fsl_micfil_runtime_suspend(struct device *dev)
 -- 
 2.43.0
 
