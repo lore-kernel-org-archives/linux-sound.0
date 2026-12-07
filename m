@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669723;
-	b=lexUNyWGC7t5Ju1NZTat90b5k2A7vwtWySMoMf/ddJp99gqsahGD/0UuAC5CjjE+B+7H
-	 gWN55ESTg2EJt5xf0blm1k8cfdzDTx9jDgswPhpT9ol1UgwMm76DEI+ZgwRtbaPyqyr2y
-	 nxq/UClqZ1l6oRB4hlD35kyqBG2jzgJ675QOWmI4NaIYQ61aZJ4tnANuytN9R6ZB7B605
-	 0I2HCBA9tGiVDVtcKlppDswQrHRt9DAsqw+53wd6yCStsZmcRF1uRcYZqEIev/62nhar8
-	 SBABq6nCEEi6ZrMeIHvzpKDIlFXNNEnM+5oi0rD1enUv+mlZYmL8DpJy+3FXDVDXeLw==
+	t=1796670525;
+	b=ej0TFZMt0QK0gLCxVgy1KBDlgFVToETSKhHlvquF5uThKjO4GTTmjykf0jZjOW1RD50E
+	 3fJWKq8L2DQee5Hha0zIkHsAtEOSQcRUemacbGV8ZSrWeLXcuas8C51OPlPtEVa6KpXNt
+	 K8BojUsMToB6d+k+4T223Mu5RoX8lI0VFDRkHhFLGTq0Z/nxcbG7uL69ss45arv+QiIj6
+	 R5RZxNSkNgrQUxf7W4aIiNydlBwlRkp458wzx0hGQqQvon9EQEvNMIeMgoQ+hsQR3avFo
+	 8Tw52WtATwWc9Apk2E7usVVwD3Lb5fH+meEYzQfchRej8ghaa9LT1ttf9WlnhOXIRSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670525;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OT/cCNfmC2FPd50xhYkFAwwXVNvfDgTCXUVSNcAgA5I=;
-	b=5kkdVMDwrcYbAXRpUVHsHH1HgSC/avQiRPyPo5364eSyuE2dJjWuLrHoNljYDteXxrrZ
-	 YKcsuNHqlpSJkmIq8frnBwHiNRLVVdjfEazGiMHWMAxiJsw+vBrvjk5QtWv/vbRKuiAqY
-	 epIqn+VuwqR2du42W5WHo7+UWtsb+7z+bVMhJXymrLPJgF8M6KEeEdbzOVE0+YyhtUxi8
-	 5BTnz+K6IoTgCWj8hThC85XgAfkjF32L4RJvPxyF77CXzGWqBKsG6o7Txp6+yxSyi+12l
-	 Tivm+3zLDVLUuIRyEAaGGjkO6N0wXHPNhhnqD9wvPAS/UDmftnWkrMyGwTYX/CKFP5Q==
+	bh=/gCz2xL0NHDonN09DJb2JdvuxZzGHOZeZIB+UpcbEeU=;
+	b=CmhOpHXVyYfD7Af8ES1YUjk+Vu/xzczLBwrQE5/2WRneWvEvzZYDGxtOlB8Zj1gPIKLM
+	 eWnIgkFUKZggqiZwe+4jbmuKJCjqEG3N3araoY1W0UeyKvbyYKF3G0jQcFp56pn6G/TQS
+	 w6zBVG2PnkDGzzQszVSU7mwxphpDn8V4+tDbIG8WhMRtWjz8YzBUe8YV/UWKtrOQU3L+U
+	 1odbLBollP6TZAWRDAvXP/3131B/HD+a99dO+XZHG1/Qwn6/tx4h3Ov/8gD4Gxnb2/ror
+	 riKUpjK+QyXkaVpj1BLyNxlwcucNUF1MFyPiLGXQqxSoEityN+xe9MfpOkk41KXOjnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkRnOqTp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP4JPrFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B7E606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 18:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AD9606A33A
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 19:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkRnOqTp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFF21F0093B;
-	Mon,  7 Dec 2026 18:55:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP4JPrFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7A31F00A06;
+	Mon,  7 Dec 2026 19:08:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669723;
-	bh=OT/cCNfmC2FPd50xhYkFAwwXVNvfDgTCXUVSNcAgA5I=;
+	s=k20260515; t=1796670525;
+	bh=/gCz2xL0NHDonN09DJb2JdvuxZzGHOZeZIB+UpcbEeU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AkRnOqTpRYDYLqTDe9GenS3kZ+8SLVpcDT6mNPKrFNKb86iuN+N+5SUEhzcA6sBbI
-	 gKwxoX3qLGbo6B0b2AcTXrNY1SA5UTPnkAn21+HGVioXJyeaw5hUZo4s/v2O5qvK+w
-	 w4pJXPeNqpsJmO2pcDOjxjcEmsBEImn+XTJXpoHmQRIaAUyCc6qG70SvbQTorcc8wN
-	 aZM9AfCIIYGTN8+XsjRIO3ONH6sI9QMsI6Dvns4+iFyxvJiGz8fsrJolHKEYWxk1Mj
-	 YHJMbRf1fjwjNUqKMkDvx+hTmMS4/l9jSFneTAdUb1gGRajIbzgKH4xgP/YJZ3AUJu
-	 7P1wmB6Jb91dQ==
-Message-ID: <sashiko-outbox-254798@kernel.org>
+	b=PP4JPrFG/inuDc46EW+VJX2WV/k6pCyEr4RwYwBmK/8eeLik2cewuBCWMTKKCrYyA
+	 pojuGldDFibjDaH9D7Y2ond+vJcVi+JFrbNGow38tV7tjPdfDdX05dY6P36Znza/hB
+	 +9X5b8khtqpokMnO6fxYafWHBghSazneo3sZ1Sct4HfOmiBuF9n+ZkmzK3dYVzXWEf
+	 km9dm5SSY9OFUZ22AOZbHnBlTVxa8kAxIRcqoEYv4Wx9QX2ob1HiaVYpsWree/N4ST
+	 CnXqxjvP6WwwSouCqF4IlOrc7cWhs52tqdDdpaklp/o/6tgF3kHQgAHdWIHTtrKAHo
+	 xegviueanLEIA==
+Message-ID: <sashiko-outbox-254829@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] ALSA: hda: Use snd_device_free_sync()
+Subject: Re: [PATCH v3 08/12] ALSA: pcm: oss: Unlock temporarily around
+ schedule() in snd_pcm_oss_sync1()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207163534.2395807-5-tiwai@suse.de>
-References: <20261207163534.2395807-1-tiwai@suse.de>
- <20261207163534.2395807-5-tiwai@suse.de>
+In-Reply-To: <20261207152546.2367344-9-tiwai@suse.de>
+References: <20261207152546.2367344-1-tiwai@suse.de>
+ <20261207152546.2367344-9-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:55:23 +0000
+Date: Mon, 07 Dec 2026 19:08:45 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,50 +62,70 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ALSA: hda: redundant snd_device_free_sync() in
-  codec_release_pcms()
+- [High] ALSA: pcm: oss: missing exclusive buffer lock in
+  snd_pcm_oss_sync()
 --
 
-commit 81e9033a995d0ed470975db129bb27e5fcb279f4
+commit aa53de176de67dca7023ff35f2ea7e39251b6875
 Author: Takashi Iwai <tiwai@suse.de>
 
-ALSA: hda: Use snd_device_free_sync()
+ALSA: pcm: oss: Unlock temporarily around schedule() in snd_pcm_oss_sync1()
 
-This commit replaces snd_device_free() with snd_device_free_sync() when
-releasing codec PCM devices in codec_release_pcms().
+This commit unlocks runtime->oss.params_lock around schedule_timeout() in
+snd_pcm_oss_sync1() so other tasks are not blocked while sync waits.
 
-> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-> index 0470f4e085f7b..3e2f58f062ca7 100644
-> --- a/sound/hda/common/codec.c
-> +++ b/sound/hda/common/codec.c
-> @@ -744,7 +744,7 @@ static void codec_release_pcms(struct hda_codec *code=
-c)
->  	list_for_each_entry_safe(pcm, n, &codec->pcm_list_head, list) {
->  		list_del(&pcm->list);
->  		if (pcm->pcm)
-> -			snd_device_free(pcm->codec->card, pcm->pcm);
-> +			snd_device_free_sync(pcm->codec->card, pcm->pcm);
->  		clear_bit(pcm->device, pcm->codec->bus->pcm_dev_bits);
->  		kfree(pcm->name);
->  		kfree(pcm);
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 2a70c90119f89..707d4ccb94bda 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
+> @@ -1689,7 +1689,9 @@ static int snd_pcm_oss_sync1(struct snd_pcm_substre=
+am *substream, size_t size)
+>  			set_current_state(TASK_RUNNING);
+>  			break;
+>  		}
+> +		mutex_unlock(&runtime->oss.params_lock);
+>  		res =3D schedule_timeout(10 * HZ);
+> +		mutex_lock(&runtime->oss.params_lock);
+>  		if (signal_pending(current)) {
+>  			result =3D -ERESTARTSYS;
+>  			break;
 
-[Severity: Low]
-Is snd_device_free_sync() redundant here after commit a52a60c0cea4
-("ALSA: hda: Wait for the files of the codec PCMs before freeing them")?
+[Severity: High]
+Can dropping runtime->oss.params_lock here let a concurrent write() race
+on runtime->oss.buffer and the OSS plugin buffers?
 
-codec_release_pcms() is only called from snd_hda_codec_cleanup_for_unbind().
-hda_codec_driver_remove() and the hda_codec_driver_probe() error path alrea=
-dy
-disconnect and sync PCM files via hda_codec_sync_pcm_files(), and ASoC codec
-removal runs after snd_card_disconnect_sync() in soc_cleanup_card_resources=
-().
+Unlike snd_pcm_oss_write1() and snd_pcm_oss_read1(), snd_pcm_oss_sync()
+never calls take_exclusive_buffer_access().  On an O_NONBLOCK playback
+stream with a full ring buffer, SNDCTL_DSP_SYNC reaches schedule_timeout()
+with runtime->oss.buffer_busy still false:
 
-Syncing here also runs after driver->ops->remove() has already torn down
-codec driver state, so it cannot replace hda_codec_sync_pcm_files().  If th=
-is
-is still wanted as defensive hardening, could the commit message be updated
-so it does not state that codec unbind lacks synchronization?
+CPU0 (SNDCTL_DSP_SYNC)             CPU1 (write)
+snd_pcm_oss_sync()
+  mutex_lock(&oss.params_lock)
+  pad runtime->oss.buffer
+  snd_pcm_oss_sync1()
+    snd_pcm_oss_write2() -> -EAGAIN
+    mutex_unlock(&oss.params_lock)
+    schedule_timeout()
+                                   snd_pcm_oss_write1()
+                                     take_exclusive_buffer_access()
+                                     mutex_lock(&oss.params_lock)
+                                     write runtime->oss.buffer
+                                     update buffer_used, period_ptr
+                                     mutex_unlock(&oss.params_lock)
+    mutex_lock(&oss.params_lock)
+    snd_pcm_oss_write2()           <-- writes modified buffer
+    oss.buffer_used =3D 0            <-- leaves period_ptr > 0
+
+This corrupts buffered audio data, and if CPU1 drops params_lock in
+snd_pcm_oss_write3(), both threads can race on the shared plugin buffers.
+Clearing buffer_used while leaving period_ptr non-zero also underflows
+buffer_used - period_ptr in snd_pcm_oss_write1() when partialfrag is set.
+
+Acquiring exclusive buffer access in snd_pcm_oss_sync() with
+take_exclusive_buffer_access() and release_exclusive_buffer_access() would
+serialize runtime->oss.buffer and plugin state across the unlock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163534.2395=
-807-1-tiwai@suse.de?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
+344-1-tiwai@suse.de?part=3D8
