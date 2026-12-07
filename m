@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654821;
-	b=dguBbopwi11CEyy7lplZwPu9mIElFeqovbp4A2gLKiq1NWmeeTIfNcBlUOXjBgauonKz
-	 cR8/wjFhX4LAbyAAjfzIDUrx3gwCYRZ/d8YJvVHgOeTyOfNKeR52hwQRvGzkz/PFSmsgX
-	 FzKnTSI699XVsCpTwve+dWvTlalEGkHjokw97PVAsI3ZlWjUT+bl28VGViv3RCGGw7/fa
-	 PvPLkwNSDAYSyboxOxJUJQAcYAaw2ZUg+u5sFjeUDA7xJRFx3yUovVFAjEFD+YctyyCT3
-	 6iWpZllbqBntReE+G1/OtpAx/MqMm/C2eavccHdfpptZzHGzjN6nejgycS3p2QbHQZw==
+	t=1796654878;
+	b=xbDxUdXzZPbeFg9UdchCHGcBE6TVLzi1X20aZAxYDzJ0E6stPLpfCfmfmHPyNqyZtgKp
+	 30rJmKF00aML51DQTLKk/cruEdtZM83qCDks2LcwV7Gxc9jUVCiUp8JSa4pb2v9v1IKk9
+	 9FCulLB+wh3bn37K9+95Ot9e+TeCso64OhhvbnfGkYAcuvxt1XBC3+fttW/+/c0iajbcM
+	 UHIf2d9SCTK2hTNC8YK0Ki0O1uzqgZKkuf50lRT+hB5XOxPa4qbMTHS+rCYQ+UWVMTW2N
+	 k7fiaulwYkR8y3Gx75rORUQaWo32HpVX+Rg0c4yCDVBw/41cUpFP1WJFDtCOLGR5bgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654821;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J5oKn9BYJhfPxwvTW0PiVcxs9gJcFvQUOvxDJZAcVJ4=;
-	b=Apa9uNXGH7BqytEuoU93A2WAE/5T72xNU0Rmi1xbUNO51IkcU37/caA/yd3wj/Hv41dy
-	 EpfqmfOmWbwCU/UJacpns+okmeci3IXu4+1UO5KFPRezdF8SZOBaki1DVqDwANyZZ1Qpw
-	 xOZ2h0pldU5nbO1xZ1M9B3hhDEz4NCUSyMlZn2HoGxjGXpp6M+ZjbVBXD2y6X1A2fhLEb
-	 9TkQwrpw8YuDL8BNR9PJueJBQlZVPqDSXboZaYViVH6cZi+5BgfNVEdMWVzdYcxmz7zzB
-	 RNz9Yuhs15euWBjDNckDeejwAIyKSagprg44tFCgp0m1sLsWt9uPx17z4DxvXfdI2Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654878;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GdD/G/KoqC2oL5Pcqxs+IYaBu9rTN+gLUYuz0Xyknvg=;
+	b=J2ehB/c1+jVWcbS1kgQAQe/yGkNjOHjZeBwg+eZYk6omhMeOyMuPwLz3Wz24aXc3DWO0
+	 +ef6r3GwvdsqJWsVOV8dDk5nV77/3MJQFocquC8wpuoPWkS1tHo4SJQnXhRUQlUEOhvOF
+	 JeiMYyYfWeiDomMuJM79N8dIzSpuow1bOsQrWcDNy9VsL7AQoihZY4vP4+64nl03Y10kU
+	 D/tm4s1CM7FjssXbtKiT9EyK8UUJnMjJLkReDglAgBXdbEugEM2fOI7fAwRAhnaC3/zyv
+	 jZMFlwHcJ8ynhDOd9VMiqPcz5Yn66bEAEItQ69QaBpk/n0fUk4WRulIBDVkxs11nJlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yT13rE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZQIj2xG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F68B606A32D;
-	Mon,  7 Dec 2026 14:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA274606A31D;
+	Mon,  7 Dec 2026 14:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yT13rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074AE1F00A14;
-	Mon,  7 Dec 2026 14:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZQIj2xG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD181F00A11;
+	Mon,  7 Dec 2026 14:47:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654820;
-	bh=J5oKn9BYJhfPxwvTW0PiVcxs9gJcFvQUOvxDJZAcVJ4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i6yT13rElxug0AROHUjqGAueoyUPtcgQMtCJ7MXAAkfSqmF9Ry7ybmGMZgwANMaek
-	 MGHwVvF46VWfm/jLr43nZwP6toPNxRe3w5l7m4TuaUJLo0Nl5Dzb46/uRyKuA9H9AR
-	 awRBm6Dq2AtyWmnKGFQhCNQJsgBLi3AZuWPd4Nx3+LEk5F2v+U5Qythy6aq063613p
-	 QKuZy40aAhLEW/BQQqVwtKb5ZUwIa1ZJ5QfsphBN+NG6HiftIyW1br+S3e30arEL9O
-	 BTConHgD/V/33d7WZemyHCp+arf8Ue+OaCJgdenMLvpyXSsfPwo7JUvKhEs8nbUdEI
-	 lNYP81xY5j7Nw==
-Date: Mon, 7 Dec 2026 08:46:58 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>, devicetree@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v1 2/2] ASoC: dt-bindings: qcom,sm8250: Add lemans-draco
- sound card
-Message-ID: <179665481774.4041990.4422773451747495522.robh@kernel.org>
-References: <20261123072522.2358819-1-karthik.s@oss.qualcomm.com>
- <20261123072522.2358819-3-karthik.s@oss.qualcomm.com>
+	s=k20260515; t=1796654877;
+	bh=GdD/G/KoqC2oL5Pcqxs+IYaBu9rTN+gLUYuz0Xyknvg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=VZQIj2xG2VBSb0odcE8o0GaXElMRGHL3z7YsrGcUO5x6KuRktFmcxVaSCPonlIqXx
+	 yVKubfAJbDufDMftwF4VXz4Fv/EhIZkm/SMPApyVxIlG7jBCKCPgItL8CX6zbv5rwf
+	 KbE9g7RWvUFBp+LSkqcCmkfYlpdlEJGx2HErMf7klvrKmDjAgH9pN5xDG/lzHhW5hC
+	 7IUVJ+MOouT/t14eBHFIoga0n1TDHSP++oBKCATUg4c6iKwUR5km74qW9HEQPN3i7/
+	 HvYNy5bqkmc6/YlWXlhk/BVw+lkrXyYRoW9MpR75hWtXyHFrlDJ1LjW3/sNHaxnlkV
+	 ao2OcK2qFBynw==
+From: Mark Brown <broonie@kernel.org>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, 
+ Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org
+In-Reply-To: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+References: <tencent_1757DD1E485ECDDE2BF777AD450553E8AB0A@qq.com>
+Subject: Re: [PATCH] ASoC: ti: omap-abe-twl6040: fix device node leak in
+ probe
+Message-Id: <179665118947.222727.5454792605573061424.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:46:29 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,20 +60,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123072522.2358819-3-karthik.s@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1130; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=k+SCbm2JgMryzwXJ7hhMj9kUa46F1OqQKNGTMUKLL78=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFjksFXNErKrlpb/J+3hXDt7G7J12WuROY0tK678r98
+ 8dunfNj6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEfA4yMsyPqav8/dGfXW3u
+ H03d1PPmvdUJ28Xubp362/hjz4p+hUJGhj2Bri23a08dtVu1/siORke50D9rv51QNA9nuJvouzN
+ nKTsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Tue, 01 Dec 2026 22:23:01 +0800, Yuwei Chen wrote:
+> ASoC: ti: omap-abe-twl6040: fix device node leak in probe
 
-On Mon, 23 Nov 2026 12:55:22 +0530, Karthik S wrote:
-> Add the qcom,qcs9100-draco-sndcard compatible string to
-> the list of supported sound card bindings.
-> 
-> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+Applied to
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: ti: omap-abe-twl6040: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/402674aa42b0
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
