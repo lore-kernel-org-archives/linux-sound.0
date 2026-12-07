@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631241;
-	b=ENitHkwrqXooBFfgpsZT42y4o38CpcgU1w7ICRiptqW8DputGVSYsN6XP9s8Eej/eykB
-	 cNkJBeGIowh+gsTzx3GekIRxQngfbifKFh41j5Mm7vrR1CH3pgC7K1tNr3rdzyFGAN16H
-	 VK4ymjWVts4e5vCuBh6yypEukQJbpsTmfoaSMkd9htYqqI5pl7Qk//TrBPZsGeDuXcDt8
-	 Ls2YcSIQ19yqi7sgHJ1l4/+VvZ/eHmTZLUquN3eiGsMli+x+GUrSyUZTf+uwyox2/Nxoi
-	 QPToP0Nm7mAkUqDJ7COqHDyvY4OaAYy16j6ye8bccZnLzk+Nx2FKN5X0yMzN+fLOPPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631241;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FzXPgqncDAuugzMFVXP/jTWgqsF6FUkyh3763kJKv5c=;
-	b=3oDorIFz+bJvhP0vUCnuPuSWChwidmz2BzzyzB3ONL3p793soCxUrlB/wPfksuj0jXwT
-	 QpFgBzrFJJVz5LIf62uIqEFywqZnA1OO8quiZG4uiCuy3qIzcaldKpiHeKce5w8e9OS0c
-	 s2OYTGdNEUBbti727nsnmE34LoZl5adXO1PkXRc4wlDhPUyrQ1yF/T1IvUG5iATX4aTLj
-	 WzG7wCbYlRl7DsYqO/GbwgmQdXfa5+yUHjWsbSwTHjDSo6v5pvxzdrDm+b6xl4+df+o/d
-	 Hl6XfZg1c/Kbq5Aqt3R51VqDmZ3arHzJRo49a+YisMtyvBjrP8p+WzG92qe021LqJLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP8e28SI;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796632044;
+	b=Mlln+TE8SSOUMje0RBIJ+tZJ4771zs2yXC/95m9BGqPS6Dj3EHdKY75LHKWQolXPwBi6
+	 X1Fs5kdVuIxuDxFbqqvIa99hSbr3Xq/TP9597NK2SX9zVJRnc99wrwS9TPqjYdTR9GYQr
+	 GKhq+eXGOoVb5T5Hlg14hqA3LIc/lKpmR+2kOMWdPV770CegFUiRG7EDh2xEzhfkqVCVw
+	 j4q3mV5le1f6s+sCqsfQiP1Mqd1s+AfzTeqmjOS3uVkCbxIDGLgsmRAeNTwKmSzwqJcTJ
+	 nEVe+kwp/nANeFLcwIbAqJozIJzSi7geId+mbn1NgYCa4aqo4DWSfrxJQLpvWAmsFSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632044;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=fJfa218HVzefizajxZoZjGy9uqUbB0nIKUkS1ZBOkrI=;
+	b=Qm5AXeYrfOMXNuyzAOHXgp2zlTtaXmxR2a94apcmCaGGrE9xNKEiKkAgbuHyKv9gwH1M
+	 MFmDGUBNBJ/UWFKXHKs4icste0GjXSAtUUVsFX3yM1m98nZIfLzX5i3B6bYIjCmI/MB15
+	 PWoq8XdoMoIfHJP0DYDg7rxJVbP8RxHIOuER91p77UAbcR7DjJQumVIqoREMLndwht43X
+	 fKbUqxANETmHT8NMJwmjAMStGT1rqD3Cz8afWQE1Y7N78a0QqKwN7DWhZHoycRTkwdNsW
+	 xTTxKTC3yD7OK7h14qlfYPx2qPjoDeNltAAOOfLSZYadMv0bAOCkKNmSyoo+hXaJuCg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsKwejIE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1821606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6EE606A31F;
+	Mon,  7 Dec 2026 08:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP8e28SI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A661F00936;
-	Mon,  7 Dec 2026 08:14:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsKwejIE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796632043;
+	b=hoYtJ49VvQ9tGtkBTMeMl+cLQ7t5xsVBlUkycriOYCNGnSDbqTdu1yXdnLkjTlp2Pq4n
+	 IX1Jo7c/5+3TH/XgeRqlZf7bEXhqsX7SUABWEotI5K/rVXlmpCwgInhv4z2u1TnDPMJE2
+	 biV4EqdVV8OOzhXSjPH4hLUk3y0l0J1wHMUHh9yyNRrkcyZNJWnq3ryF1yYBBkmxGFDZp
+	 +FgbMBxPHK7JuuRIs5BhMLMWVxwUkPrx0ZFWI+o//abGCEyGe7OuG/Z2Q5ZoozmQacsE4
+	 /tOeqxuOaDNCx6YDgXt0umyowxtf1Z3bCmkI1ZhCqptQPxqHFzGemo68q0BxkScSmag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796632043;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fJfa218HVzefizajxZoZjGy9uqUbB0nIKUkS1ZBOkrI=;
+	b=HRXLvwQ56Bmcc3ToFHWbD7W3uZwl6IBUIzY2M75nyuiD2UtNfYYczFCuQvqMK9PkFLQ7
+	 y/Qjm/FDJhMkubixt2IeDfl9O5g2B5b4+cLVi6mML+9z2upGgeN6qpRCmnrz1yJGYbswX
+	 bYZdrqCRpAghq853CIaoHBTbhsZm1BRszmDXYQvsREh/24MQFubgEsgi5JQneAYcuBmNe
+	 ByR3FuVzor/ruwa/pFZXOcCkYCAB8ugghpJVHNDrGqTW+syDEzcPViXa9imORRFmPCrlX
+	 p9ymnoxT0wyA1LcNASaANvjSLJ9ZeyCOEmnvNY2lcdILhSh2a87t+zvTb7gLYcC+cBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 23E201F00A10;
+	Mon,  7 Dec 2026 08:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631241;
-	bh=FzXPgqncDAuugzMFVXP/jTWgqsF6FUkyh3763kJKv5c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nP8e28SIkNdSA13L5g2/2JnP1MrjW+C5O8oSux9Ti54v0EnWhFTgx9jJI4LPO8Qy5
-	 nsU9LgQUpQ3uwyzqaIxuW22jAZdUaJyoX2v31N2YbA5LFHIDoM5qwVJjszNsf8hR81
-	 H7rAp9uUajzvgn9Dk9Wel0MFkkjk6/2bL1qhWdwjyNmlqwesC5Xezvx5QHo1a2iv1V
-	 a7reBAbRo+jUFoe1khN9LPB7gHdl2KoLMHmyGhQqxtFZlp37U1/+wY9SgXyR6qY1lB
-	 9wmPLFqfQSO9ALbB7tolgWEpolZvv54kLpBXgcnH3MzrEqBdxnLe3NpjkJfRHe7pPY
-	 jOQNokaa0IY0w==
-Message-ID: <sashiko-outbox-253547@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: serial-u16550: shut down buffer_timer on teardown
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261207075443.378-1-luob87709@gmail.com>
-References: <20261207075443.378-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:14:00 +0000
+	s=k20260515; t=1796632043;
+	bh=fJfa218HVzefizajxZoZjGy9uqUbB0nIKUkS1ZBOkrI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KsKwejIERhT90jAz3GCxvrsnayQdlQ6CQy0eyYKAq76CS0R6xvdvDFUT/0Wzivxlb
+	 vPo+7b+N8dOcplNy8d9kmjo+VA60ew2mnr/iCYyck+MI3LDAqNOuZQY+XfzHzlsdMm
+	 YBU0fQ+ZWExbSRBHgUH887SEYjORhPtg3Gi6U7L7NFOXPt3qVPOItwy6XG8xTr2jXH
+	 t4Re9ZHJHWX337z4NqUZGDuJDC0EV9XEDWKRiGtZMSJ71QocZdmsqQ7AqdRXF54pC0
+	 zW9zEig3xWaLzTQW93SIkWn0WEW3ZSbO+cdraDWrGXJFdbQ8I1GXvuAIFrPc98pMln
+	 A0xr36i8aaYpQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A342050BC6;
+	Mon,  7 Dec 2026 08:27:22 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Subject: [PATCH 0/2] arm64: dts: qcom: sc8180x: add SLIMbus and ADSP APR
+ audio support
+Date: Mon, 07 Dec 2026 09:27:19 +0100
+Message-Id: <20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,96 +83,59 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6DIBBA4auYWXcSIP5gr9K4EBjtdKENI8aEe
+ HdpXX6L9zIIRSaBZ5Uh0s7C61KgHxX497jMhByKwSjTaqM6FG+1VQeOKfCKYRNsQ+f6yTZNr2s
+ o3TfSxMf/+RpuS3If8ttvBOd5AaHmLhp1AAAA
+X-Change-ID: 20261207-sc8180x-audio-dts-6d7b9f855914
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-sound@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796632041; l=1060;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=qzikAF5Yt6HE8ADD9cTpu7dhERozBmJj3gvlerAXvcE=;
+ b=afLXUjRuxs0PbpaSUssUJrRtXpg5ZT6cp5diUbLBOR0QBFd5d+/QQ6tknjEdF+z0QfAlAc9Dk
+ zCbujFUXXWqDXWffNIbx7pWNTr3qxvNZhYLrZZei3cvcs00SvAsAtns
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: serial-u16550: buffer_timer guard bypass allows rmidi
-  UAF on unbind
---
+Add the missing SoC-level audio nodes to sc8180x.dtsi:
 
-commit cdac74d1d61fcd99b870838969db0ec2331853d4
-Author: Bin Luo <luob87709@gmail.com>
+1. The LPASS SLIMbus NGD v2.1.0 controller (0x171c0000) and its
+   remotely controlled BAM DMA controller (0x17184000), disabled by
+   default for board-level opt-in.
+2. The APR v2 audio service hierarchy (q6core, q6afe, q6asm, and q6adm)
+   under the ADSP GLINK edge, including the SC8180X Q6ASM SMMU stream ID
+   (0x1b21) and audio_pd protection domain.
 
-ALSA: serial-u16550: shut down buffer_timer on teardown
+Verified on a Microsoft Surface Pro X SQ2 (SC8180X) with WCD9341 over
+SLIMbus and stereo WSA8815 amplifiers over SoundWire.
 
-This commit adds a SERIAL_MODE_NOT_OPENED check in
-snd_uart16550_buffer_timer() and registers a devm action in
-snd_uart16550_create() to call timer_shutdown_sync() on uart->buffer_timer
-during teardown.
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+Robert Ijtsma (2):
+      arm64: dts: qcom: sc8180x: add SLIMbus controller and BAM DMA nodes
+      arm64: dts: qcom: sc8180x: add ADSP APR audio services
 
-> diff --git a/sound/drivers/serial-u16550.c b/sound/drivers/serial-u16550.c
-> index 8f8bcbcdc8796..fc0fb711847b7 100644
-> --- a/sound/drivers/serial-u16550.c
-> +++ b/sound/drivers/serial-u16550.c
-> @@ -298,6 +298,8 @@ static void snd_uart16550_buffer_timer(struct timer_l=
-ist *t)
->  	uart =3D timer_container_of(uart, t, buffer_timer);
->  	guard(spinlock_irqsave)(&uart->open_lock);
->  	snd_uart16550_del_timer(uart);
-> +	if (uart->filemode =3D=3D SERIAL_MODE_NOT_OPENED)
-> +		return;
->  	snd_uart16550_io_loop(uart);
->  }
-[ ... ]
-> @@ -780,6 +789,10 @@ static int snd_uart16550_create(struct snd_card *car=
-d,
->  	memset(uart->prev_status, 0x80, sizeof(unsigned char) * SNDRV_SERIAL_MA=
-X_OUTS);
->  	timer_setup(&uart->buffer_timer, snd_uart16550_buffer_timer, 0);
->  	uart->timer_running =3D 0;
-> +	err =3D devm_add_action_or_reset(card->dev,
-> +				       snd_uart16550_timer_shutdown, uart);
-> +	if (err < 0)
-> +		return err;
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 87 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-sc8180x-audio-dts-6d7b9f855914
 
-[Severity: Medium]
-Can snd_uart16550_buffer_timer() still dereference a freed uart->rmidi
-during unbind?
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
 
-Because devm_add_action_or_reset() is called before snd_card_register(),
-devres teardown runs trigger_card_free() first, which frees uart->rmidi
-via snd_card_free() before snd_uart16550_timer_shutdown() runs.  Keeping
-buffer_timer idle in that window relies on uart->filemode returning to
-SERIAL_MODE_NOT_OPENED (0) once all substreams close.
 
-However, snd_rawmidi_output_trigger() checks substream->disconnected
-without locking against snd_rawmidi_dev_disconnect(), so a concurrent
-write can set SERIAL_MODE_OUTPUT_TRIGGERED and arm buffer_timer after
-disconnect has already called trigger(s, 0):
-
-CPU0 (write/close)                    CPU1 (unbind)
-snd_rawmidi_output_trigger(s, 1)
-  checks !s->disconnected
-                                      snd_rawmidi_dev_disconnect()
-                                        s->disconnected =3D true
-                                        ops->trigger(s, 0)
-  snd_uart16550_output_trigger(s, 1)
-    filemode |=3D OUTPUT_TRIGGERED
-    arms uart->buffer_timer
-close_substream()
-  skips trigger(s, 0) (disconnected)
-  snd_uart16550_output_close()
-    filemode &=3D ~OUTPUT_OPEN
-    /* filemode !=3D 0, skips do_close */
-snd_card_do_free() -> kfree(rmidi)
-                                      <softirq>
-                                      snd_uart16550_buffer_timer()
-                                        filemode !=3D NOT_OPENED
-                                        snd_uart16550_io_loop()
-                                          uart->rmidi->name
-                                            <-- use-after-free
-                                      snd_uart16550_timer_shutdown()
-
-When the timer fires in that window, the SERIAL_MODE_NOT_OPENED check is
-bypassed and snd_uart16550_io_loop() dereferences the freed
-uart->rmidi->name if UART_LSR_OE is set.  The same race leaves
-SERIAL_MODE_INPUT_TRIGGERED set in snd_uart16550_input_close().
-
-Clearing the corresponding triggered bit in snd_uart16550_output_close()
-and snd_uart16550_input_close() (and checking for the open bits in
-snd_uart16550_buffer_timer() or shutting down the timer before rmidi is
-freed) would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207075443.378-=
-1-luob87709@gmail.com?part=3D1
