@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645043;
-	b=yPedSiUiZfHwjKjmr6FkkU3WY8YEnb8UQ2Zlpbl+hisTJUp5nkBN19r/Gtc1eDGP74Tv
-	 lPFaX76OwdqCbVlrQl3cqpCWr28H4d4SmUm8WFfH+dvSImj7C0EgXqu+mczdjCaPtOVdq
-	 JBar3j8y4uoeKT2wnPveHKu6mz0OACUfZaThoqujD72bZx6E5HbVQat5uZThhxjx9iFbe
-	 C2grJvqPpTgvl+r1j0mOplQO/whDeujHV0ND4D4KkqF2sfpKVQHeb2s5UO3/Oyq0fG1hT
-	 wQynJ0EO/X2WYXUUUUgxJpkSWnmT5UczES2Sw84S9/E1DX4NS3p1Shqxs4efCw/ZGJw==
+	t=1796645205;
+	b=i8OieyUf5NRzw3pULHdNeQaG7hA27rE+NTMAA+hyZX2vH0KSzk4bv0FMbb6kTphURLd9
+	 qVl0tDPKa4ADnMOxPBoMND6HFZepD4k6g7jPwpjfSrmA+u6Hxv/pUVNhbp8Hfi2tZDaGy
+	 8o5RI9FBqBLwK8GJ5bVfsbGAg8F3SWgDi/iYwfjl7AWW846fYxs+Fpoo2c3rG9jyvAptL
+	 B1QYtbMfgyk3eItmIfTwjF52uzrCAaEapeLCjZp0+Z11HL/StanYWcHcaPnOhRXWVmhXR
+	 8z3DPq4FNeqoGpRYwG10QRq7mwmbZM2HcN2szxidqIhY7Ph87OnHj33NP4/SE1E55Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645205;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YimRvlzs9jibsH+DCM1loInPQzVCC9+c3R2cMGYeFIU=;
-	b=Itf9S9GzJaoXzsa5mX0ZMMrwX/2xK+S0yHmqY/FUjC6fSWcojwMGtyeFzW65N4a1AN8f
-	 LoAXb5ADh/j3KhvhEP3Y/UQLUYATrwtKlAmOhccA0trEjtmlaM4XONvJuVJOVL0wyPYkb
-	 rBnHbkKu5GuGfznZoxnRBDQva0lF1qS0quBPwvuzX5NK0n6sl5M5EmmmGGj6N4j7jVK8u
-	 6vHe6IAiSSo0PaMdIZChhSpWA1LZ3LvYQCRuq7DGEVwB+Elfzq4sYYOj8iSR1wuhdnJpP
-	 j1sl5G4HYXNKqrKr4jC3hwhgFlqaj1Gk92X1DMcg7eyjPWF5yuWb74xyi7vs5DFD9Vw==
+	bh=EovxxesmqRCpo08xPoNjFe9Z3CGYGZjYeAMIHvDce64=;
+	b=eDj5ynS5G3uduDpqPHPHUAocEWHmWpBaL2NeHIti4E/AO32AyT9xNNtPRC4Ol5EQ99Do
+	 TnnFREfCvzYV0Wuh4MXQL6njOX7x44SCkvfRH8GLrUx5KZDisOAOuAglR6UkkkudYPyvg
+	 Kde918FnxcubwVjKyAJdERBkcWua4WMvsnd5NsFpID5qVZkEezAr3gYNdxxFh0obsv7/q
+	 beJILMHsJQfomWlhioJJTOK4TDt2ro9hEcI7xtFSBasIlI5lJvUtE/19lcWMg/MCVPA4y
+	 VIldLiZIrSpRRWyBx3z6/5Yt1z6grGmG+7eaJa00E8Xio2GGpqiqVfd336kkLQboYNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/BtuAwI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgzQbuZF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E4B606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A27606A31F
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/BtuAwI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32611F00936;
-	Mon,  7 Dec 2026 12:04:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgzQbuZF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D671F0093B;
+	Mon,  7 Dec 2026 12:06:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645042;
-	bh=YimRvlzs9jibsH+DCM1loInPQzVCC9+c3R2cMGYeFIU=;
+	s=k20260515; t=1796645205;
+	bh=EovxxesmqRCpo08xPoNjFe9Z3CGYGZjYeAMIHvDce64=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q/BtuAwI/wV3WHsupOt6ElwJxTDvUz8beGt9gmm38UPiD1knNWoRwxPWbUa/Edqhs
-	 GavpygggLoQWYJsMARvJoGmNsEEycThQ4TcdA8OZZdKxTXwdw002CZ1e0LQ5K0h9Xl
-	 OgEOrJBv4rhrcrB2OhN0LvFFeMH63y49yf91AqtV6H9IJApK/HxMITFxM4XAgWFObs
-	 SC8sBVHa7E0GKJ3svb3TQQ3eUbKJ8aBDz4hLujeInO35Djvj81fvMOl60N0cSl9wYV
-	 vnb28awc3sojCGLx3gbL2l4XN8lWv+kOboYRUv8miyFKT0Q5Crxz7ykDbLOcNPzSHd
-	 qbdqGuTKLoPkw==
-Message-ID: <sashiko-outbox-253971@kernel.org>
+	b=EgzQbuZFI2VrXit0eKePNwigWNqFabyBjHpu/1DVdoa34/zjhoPBLBYTomekXArD6
+	 u5Q5MTe9zV7RRTq3h6rkiV8IO3fVMRqHm41mGoPnm1gkazOxbskkn+JT4n1mvrif+L
+	 vl6BZ8scXFltEox9hygfdtSdx90q+7fqZvNVcXdAGsz5t+6EoSw89pegx5m1YJbY8t
+	 syaO1i838jGF8GXhgriZvgLopvDTZaWZu67wI1xKtwo7e9l5LWW3XR7NxIeDSPh8+L
+	 Km1C64P500u6dXHopIogebfnr1k040k3cYNwTloA7qpbyBGFxWNy/iMmmsnPYRSwk7
+	 m11KM3kTObXvw==
+Message-ID: <sashiko-outbox-253980@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] ASoC: fsl_micfil: Fix regmap stuck in cache-only
- mode without runtime PM
+Subject: Re: [PATCH 2/5] ASoC: codecs: wm8962: Use devm_pm_runtime_enable()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: phucduc.bui@gmail.com
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261207114143.491580-2-phucduc.bui@gmail.com>
-References: <20261207114143.491580-1-phucduc.bui@gmail.com>
- <20261207114143.491580-2-phucduc.bui@gmail.com>
+In-Reply-To: <20261207113926.491450-3-phucduc.bui@gmail.com>
+References: <20261207113926.491450-1-phucduc.bui@gmail.com>
+ <20261207113926.491450-3-phucduc.bui@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:04:02 +0000
+Date: Mon, 07 Dec 2026 12:06:44 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,49 +60,124 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: fsl_micfil: Fixes tag cites b5cf28f7a890 instead of
-  367365051b06
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: wm8962: disable supplies before runtime PM on probe
+  error
+- [Medium] ASoC: wm8962: devm_pm_runtime_enable() cancels async suspend
+  on unbind
 --
 
-commit ede9839889c6881de0be004b5f967b17156fb9e9
+commit 44d5b2f565b28f568b74a8ec787b9fa33f3547fd
 Author: bui duc phuc <phucduc.bui@gmail.com>
 
-> ASoC: fsl_micfil: Fix regmap stuck in cache-only mode without runtime PM
->
-> The probe function explicitly enables regmap cache-only mode after
-> pm_runtime_put_sync(), but cache-only mode is only disabled again in
-> fsl_micfil_runtime_resume().
->
-> With CONFIG_PM=3Dn, fsl_micfil_runtime_resume() is called only once,
-> manually in probe, and never again afterwards. The regmap therefore
-> stays in cache-only mode and all register writes never reach the
-> hardware.
->
-> The explicit call is redundant when runtime PM is enabled, as
-> fsl_micfil_runtime_suspend() already enables cache-only mode. Remove
-> it so that the regmap stays writable with CONFIG_PM=3Dn.
->
-> Fixes: b5cf28f7a890 ("ASoC: fsl_micfil: Don't use devm_regmap_init_mmio_c=
-lk")
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+ASoC: codecs: wm8962: Use devm_pm_runtime_enable()
 
-[Severity: Low]
-Should the Fixes tag cite 367365051b06 ("ASoC: fsl_micfil: Add
-fsl_micfil_use_verid function") instead of b5cf28f7a890 ("ASoC: fsl_micfil:
-Don't use devm_regmap_init_mmio_clk")?
+This commit replaces pm_runtime_enable() in wm8962_i2c_probe() with
+devm_pm_runtime_enable(), drops the err_pm_runtime error label, and removes
+wm8962_i2c_remove().
 
-Commit 367365051b06 ("ASoC: fsl_micfil: Add fsl_micfil_use_verid function")
-added the manual fsl_micfil_runtime_resume() call and the runtime PM
-get/put cycle in fsl_micfil_probe() that made regcache_cache_only() both
-redundant under CONFIG_PM=3Dy and broken under CONFIG_PM=3Dn.
+> diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
+> index 1832685aca40d..684ddb8b6e2e3 100644
+> --- a/sound/soc/codecs/wm8962.c
+> +++ b/sound/soc/codecs/wm8962.c
+> @@ -3892,13 +3892,15 @@ static int wm8962_i2c_probe(struct i2c_client *i2=
+c)
+>  		}
+>  	}
+> =20
+> -	pm_runtime_enable(&i2c->dev);
+> +	ret =3D devm_pm_runtime_enable(&i2c->dev);
+> +	if (ret)
+> +		goto err_enable;
+>  	pm_request_idle(&i2c->dev);
+> =20
+>  	ret =3D devm_snd_soc_register_component(&i2c->dev,
+>  				     &soc_component_dev_wm8962, &wm8962_dai, 1);
+>  	if (ret < 0)
+> -		goto err_pm_runtime;
+> +		goto err_enable;
 
-Before that commit, busclk stayed disabled after pm_runtime_enable(), so
-regcache_cache_only(micfil->regmap, true) was still needed to prevent
-unclocked register writes in fsl_micfil_dai_probe().  Backporting this
-deletion onto older stable trees would break them under CONFIG_PM=3Dy.
+[ ... ]
+
+> @@ -3912,19 +3914,12 @@ static int wm8962_i2c_probe(struct i2c_client *i2=
+c)
+> =20
+>  	return 0;
+> =20
+> -err_pm_runtime:
+> -	pm_runtime_disable(&i2c->dev);
+>  err_enable:
+>  	regulator_bulk_disable(ARRAY_SIZE(wm8962->supplies), wm8962->supplies);
+>  err:
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Can this leave MCLK and all eight supplies enabled when
+devm_snd_soc_register_component() fails?
+
+Previously, err_pm_runtime disabled runtime PM before err_enable called
+regulator_bulk_disable().  Jumping straight to err_enable now powers down
+the supplies while runtime PM and wm8962_irq() are still active, so an
+interrupt (such as an active-low IRQ line dropping as supplies power down)
+can resume the codec before devres tears down runtime PM:
+
+CPU0                                CPU1
+wm8962_i2c_probe()
+  devm_snd_soc_register_component() -> error
+  regulator_bulk_disable()
+                                    wm8962_irq()
+                                      pm_runtime_resume_and_get()
+                                        wm8962_runtime_resume()
+                                          clk_prepare_enable(mclk)
+                                          regulator_bulk_enable()
+  return err
+  devres_release_group()
+    pm_runtime_disable_action()
+      pm_runtime_disable()          <-- device stays RPM_ACTIVE
+                                      pm_runtime_put()  <-- sees disabled
+    devm_irq_release()
+    devm_regulator_bulk_release()   <-- WARN_ON(regulator->enable_count)
+
+Because devm_pm_runtime_enable() is registered after
+devm_request_threaded_irq(), LIFO devres cleanup runs
+pm_runtime_disable_action() before free_irq().  Even if wm8962_irq()
+already called pm_runtime_put(), pm_runtime_disable() cancels the queued
+RPM_REQ_AUTOSUSPEND work without calling wm8962_runtime_suspend().
+
+As a result, _regulator_put() hits WARN_ON(regulator->enable_count) on all
+eight supplies, and both the regulator enable counts and MCLK
+prepare/enable counts leak.
+
+> -static void wm8962_i2c_remove(struct i2c_client *client)
+> -{
+> -	pm_runtime_disable(&client->dev);
+> -}
+
+[Severity: Medium]
+Does removing wm8962_i2c_remove() allow devres teardown to cancel a pending
+runtime suspend on unbind?
+
+Previously, wm8962_i2c_remove() disabled runtime PM right after
+__device_release_driver() called pm_runtime_put_sync() and before
+devm_component_release() ran.  With devm_pm_runtime_enable(), runtime PM
+and wm8962_irq() remain active throughout devm_component_release().
+
+If an idle device is resumed during devm_component_release() (for example
+by wm8962_irq()) and put asynchronously via pm_runtime_put() (from
+wm8962_irq() or wm8962_remove() -> wm8962_mic_detect()), rpm_idle() queues
+RPM_REQ_AUTOSUSPEND on pm_wq because wm8962_pm.runtime_idle is NULL.
+
+Immediately afterward, devres runs pm_runtime_disable_action().  While
+RPM_REQ_AUTOSUSPEND is pending, pm_runtime_dont_use_autosuspend() ->
+rpm_idle() returns -EAGAIN instead of suspending, and pm_runtime_disable()
+cancels dev->power.work without calling wm8962_runtime_suspend().
+
+The codec is left RPM_ACTIVE, so devm_regulator_bulk_release() triggers
+WARN_ON(regulator->enable_count) in _regulator_put() for all eight supplies
+and leaks the regulator and MCLK enable counts.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114143.4915=
-80-1-phucduc.bui@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207113926.4914=
+50-1-phucduc.bui@gmail.com?part=3D2
