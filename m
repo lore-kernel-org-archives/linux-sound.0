@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654157;
-	b=rxTikdm+JtTLctFcYmmJfA0AyzlJygKrgV4FwfPBNmEfDamvlsKPVsnnAEOmYyLfgSPq
-	 YxhaoFKOYf0HGcA5vFwj0ozeJo4nEpUNt71quqStm8Tk2jBrTQU49QFotoD7Y/scujL2e
-	 svRmcogZz0Atow1BS1GgygEG6bO3xzKNIE4LqHMah7X4r96gpjKE9uvbiFcdH9KB1X3St
-	 jP84yBo1J4oPu7/rqCqV4tm7Qi5uVfcwfq3+q0WmwP4y30SIweo3zoNO1eLKXo/l/5UFj
-	 FWLfXcKoRb0W4gK47VHdjgyiFgaa4nAB59eWNa6VxLy8180Z1JnIQaCtVGdDlj6V/lw==
+	t=1796654540;
+	b=ex50K3ly1LGxPrJUVBYViuBVH+lnXJwjo/kB7TBX0yNIqY84ZF/jz3KhM3wwnIvSgxTJ
+	 /U4LeRDiF2JEnfaiwMc+lQigu+fhOVps9MtvifaubNWZsuFMd1irQ7d0vKuU8IgaNcuKw
+	 /CZuXSDrN5N0X8TvnzBiJ7ehJDasF5SvGsJ7RA9p4X04LQh1soq3NAIJPUkCc9rI0FduP
+	 QVWR5Wo5cJ09YGs9PUDm39Z043K3aNNDWIjuAbRwdbUghgiUV2bJEQ/H6hZl/GyybSaBc
+	 FwTt3jqHbRzLFlh6G0N87weslu7iz08Ono17E7K+eVZiXtVr43ozQRMFKzffcK9Z5gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n7LESbsVhapBaqMSIBX43FIFjVpoTwk/605HeKakLro=;
-	b=FfLJRCHFtOzmlIrYbwcONolxzetrXhkx5BllCvNbwPqtBtYY60jhobGUf3CyNapcNwRt
-	 mnlsFGRkIDkyQlt5I9G2QaSD9C9uvPer2RVneYylmKnO5qhPNTIfOcOLqSHVDgiB0O+Ss
-	 W/3JTBz0A08rMr+ONsnIZGbVPu8p9ybM/4FGXTReGzt42BnaeophseoQlJzRTai/VL61s
-	 4WzojDg16WKDwCtG+kcAgx9In9exCFvv51N35xGy3dPLCMg6KRmIGxU46dXW1Ycy3GJeE
-	 dyzPGb8xosxgvJCOq1vhc2Nj5gcrP9Yhe2XJOYQ5II44rSR1l9o8mhyRuBWlMhTuylQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654540;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d03+FgWmgAm/YrT1ffogjUTMrroRA7NWO9Ray2ofYbI=;
+	b=redLUUFb8CYqDNzg8ohEku1fUYWiOhBcbaWVWffMbtofXxNA8J27kXh/J+z1nsix26Tl
+	 B5zaY/dYb8R5R+kZyAoRpXZ7WToAV2MUx5EFc3nOsIUnLEp5c9CTtLogCoJdqb/f75lfJ
+	 ypQULgFbo71JusP1vQieemMyrU5j/CUnJATWT+QFKymZ/W2qmTcvdJjmcemOnwmjjamrj
+	 6O3EBDWEuSdWdRNOoES8dj5ltg77sQUR4FzfJJJwPFvqGz1zNx8GsdZTomrZnEZ1A6buU
+	 0b2qxxH8PpDFg3T/gJnvcDLF0n9ZubkwkdkhhbweyE5MNDyDJNXSADWqEtUqSxLFgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u34gB6q4;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kkGWz/AU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF02606A322
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 14:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF02606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D442606A321;
+	Mon,  7 Dec 2026 14:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u34gB6q4
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so2139787b3a.0
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 06:35:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796654156; x=1797258956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n7LESbsVhapBaqMSIBX43FIFjVpoTwk/605HeKakLro=;
-        b=u34gB6q47OkiXcpBWYnUm+PpsPlenIfEKbO0vgXnPxXAi1v+9sp7M1wJ0ySGDmy32b
-         LBbAwPaz7W7ilXWUXxIfRLPneZXFyG1mcPI10ZxVLgaM9ntlLMAuVW03IXhtTT3jDdvq
-         Tn7VBF3MlXnWKBnOoWVU5qazmHD2ES+jvMNQ25HWNdldl6154PhD8NTY/kpjCE0CgfE5
-         fwq7BXXVwfNv1yW3S2EzoWL/2o1AWTlN3OJYVPt7F6b80P5MzaA20ULxoVwYKSw79c0r
-         yOA8LQSdHaaNqh6u/5W1KbwmlIzO17XRNEtnO2i5/lxaq7NqRBpE8OPk/z3IYYyhtGQd
-         cV1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654156; x=1797258956;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n7LESbsVhapBaqMSIBX43FIFjVpoTwk/605HeKakLro=;
-        b=Eq86QQwOxIBnd4QUSoGO0l+S2oJEtycWsPbT3tcRifztvumdDUIejiL1d296YtSBX7
-         lTTdjG3+ZWhnYm4X/FK3naXalAwFmngPoPar2gxsLR3dUnUQXM7qEOD87tLp401v3pxp
-         gDnM2s/INTqJ7X4Vt8vyLFQar3MlSHQN3qrjCOJnKodIFr05vxlLH0SYWzUvmdi6xAQN
-         pdd21vccVbk9rJ5gzrRESPZpJenwwPeYCQFrvHinw4R/vai5cGKqinJfbbx4jO8PVayM
-         Y22OyeNTuwPSGviSp28R+vXGsz2ERgvAehf2esKa94i2IpSODjSozGUw01JCT4jBxTuz
-         4u2g==
-X-Gm-Message-State: APuU4Z9SYEI78xapZDAEwhDJbm5LBiz8/YW0RFEt9R1u005nSZwCeD/Q
-	Meg/PZP8ggXU8w8CxKbHeBvqiRSyeCWBr4GbxiU83kQeI6JIYtdohxk3
-X-Gm-Gg: AZFdTZf4v7u5EdNESg1X0gpRIvRJLbAC3BVEolidwe8E1zbwh1U8yBdh0VPeP78qSSk
-	2JaDArN2MbMEhz7fFRAhsHxk6wu2XuOb1ZQkJ5qpwtEwsC97+xQ5HwL/4qohejeySD4bXlsrfj6
-	vwcDrirRrVEIWj/GK0LawHgLkEmw+5xlRPiX7hzZ83xb3/HwmCmJyY6xdGQCEYC/UuvPN24zti+
-	wgHPk24HMBUYjbtksPPbL321pfvfKpXipuYJQCI5oGsytEB2lDRF2NudV/HalQyBq1S7nLRwDCm
-	kaC/ll2Qz9sF7ZGIgAejIGYknNgTJtIzGsWyp1P0D6PQEhW9go4XCmWew+kIn3ErFT6xO3hr2OQ
-	LmBMOpsm/HkQJgjzhRLaVl7SYxFZuJ5u7mwF2CxeeCiYxlsa1ikorLhjVxBMV0V6EHh6C0oZRKq
-	qnKasFaNDRF0OiFXlmeGhoXH+NLFMaAGNaXKECjPnyjSkjxOgjIqGU0yac98u8avkgBXHEvPr6h
-	Em8p+Bew1WtQKukpclVRMba6yLdbFubIChWHbN8KY/ST65hqwdfeK+gpcu6wyee8FA1dvZwW88/
-	//QnhoVRy00M4aGN+ELVFnxNSNMBJvJlNo6anbIydrgPvjIuwql1XqRX038aZUwboWqYdjjSlli
-	QCfJDw1o=
-X-Received: by 2002:a05:6a00:f0b:b0:8b1:e8dc:c88e with SMTP id d2e1a72fcca58-8de2a69a7e5mr10183102b3a.4.1796654155677;
-        Mon, 07 Dec 2026 06:35:55 -0800 (PST)
-Received: from moneychan ([182.234.157.91])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef66sm6049242b3a.10.2026.12.07.06.35.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:35:55 -0800 (PST)
-From: Hsinyi Chien <suzu1dev@gmail.com>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	Hsinyi Chien <suzu1dev@gmail.com>
-Subject: [PATCH v3 2/2] ALSA: hda/realtek: Fix headphone jack pop on ASUS GU605C
-Date: Mon,  7 Dec 2026 22:35:39 +0800
-Message-ID: <20261207143539.19750-3-suzu1dev@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207143539.19750-1-suzu1dev@gmail.com>
-References: <20261207143539.19750-1-suzu1dev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkGWz/AU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1981F00A15;
+	Mon,  7 Dec 2026 14:42:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654539;
+	bh=d03+FgWmgAm/YrT1ffogjUTMrroRA7NWO9Ray2ofYbI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kkGWz/AUMibWVNkKR8xUBHaVFY9iPu/Osd5vlSc8NUIhPwJlQa2tEZiE8qj80usjA
+	 kwlGsVlGpuJp4uV3YjVnjbnxJVziXCvQ46jCzuvwZqyhs3kwnSPWdOF1E1GrrbFQ6s
+	 GLr3pEwqADNP1BO8hlHzEh5Ezr93ydrLbP01lwxlqVfhbMX1VpWwReD0uq/G7TqVvh
+	 DuxR83dUWfSaCfoNPsW8PX4uRDVznmEtumfMUbyA+kAzC6fhcCdhM0ejxje/S/ru5X
+	 0qppvY3flrBQFoAgHsuvXFi9w4OpIvgmj1/qmVb7rSd8hE4BCzeqE8WcJ7C8BIU2ZO
+	 SbpoEiYYGpQbA==
+Message-ID: <41f98fca-a732-40f6-8018-5c3eaedd114a@kernel.org>
+Date: Mon, 7 Dec 2026 15:42:16 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,81 +51,275 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] ASoC: arizona: Disable jack detection when the
+ component is removed
+To: shyckless@gmail.com, lgirdwood@gmail.com, broonie@kernel.org
+Cc: ckeepax@opensource.cirrus.com, perex@perex.cz,
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, tiwai@suse.com
+References: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
+ <20261207-arizona-jack-remove-v2-2-1b6e02205b07@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261207-arizona-jack-remove-v2-2-1b6e02205b07@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On the ASUS ROG Zephyrus G16 GU605CX (ALC285, SSID 1043:1034),
-powered speakers on the 3.5 mm jack pop loudly when the codec
-runtime-suspends after playback stops. The same pop occurs at
-shutdown.
+Hi,
 
-The pop comes from the pin control write in alc225_shutup():
+On 7-Dec-26 14:54, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> The wm5102, wm5110, wm8997 and wm8998 codecs start jack detection when
+> the machine driver calls snd_soc_component_set_jack().
+> arizona_jack_enable_jack_detect() then requests the jack, MICDET and
+> HPDET interrupts of the arizona MFD with the codec's struct arizona_priv
+> as the cookie, and keeps the snd_soc_jack pointer in info->jack. Only
+> set_jack(NULL) frees these interrupts and cancels the detection works.
+> 
+> Nothing calls set_jack(NULL) on teardown. The component_remove
+> callbacks don't, and neither does bytcr_wm5102, the only machine driver
+> that sets a jack on these codecs. The interrupts belong to the MFD, so
+> they stay registered after the card or the codec goes away:
+> 
+> - When the card is unbound, the snd_soc_jack in the machine driver's
+>   private data is freed, but jack detection stays active and can still
+>   report events to it.
+> - When the codec is unbound, its private data, which contains struct
+>   arizona_priv, is freed while the interrupts still use it as cookie.
+> 
+> A later headphone plug or unplug can then run the handlers, or the
+> works they queue, on freed memory.
+> 
+> Before commit 37dbabf14ff6 ("ASoC: arizona: Make the wm5102, wm5110,
+> wm8997 and wm8998 drivers use the new jack library"), jack detection
+> was done by the extcon-arizona driver, which freed these interrupts and
+> cancelled the works in its own remove callback.
+> 
+> Disable jack detection in the component_remove callbacks. The component
+> is removed both when the card and when the codec is unbound, and
+> disabling does nothing if no jack is set. When the card is bound again,
+> the machine driver sets the jack again.
+> 
+> The codecs register their component with devm, so on codec unbind
+> their platform remove callback runs before the component is removed,
+> and puts the micd-pol GPIO that the jack handlers still use. Register
+> the component explicitly instead, and unregister it first in the
+> platform remove callback. Card and codec unbind then both stop jack
+> detection through component_remove, serialized by the ASoC core, before
+> the codec releases anything else.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 37dbabf14ff6 ("ASoC: arizona: Make the wm5102, wm5110, wm8997 and wm8998 drivers use the new jack library")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
-  - With the "shutup = no" hint, the codec still enters D3 and the
-    controller still runtime-suspends, and there is no pop.
-  - With power_save_controller=N and the default shutup, the pop
-    remains.
-  - Replaying the alc225_shutup() verbs through hwdep with the codec
-    kept in D0 pops, unless SET_PIN_WIDGET_CONTROL 0 on the
-    headphone pin 0x21 is left out.
+Since it is sound/soc/intel/boards/bytcr_wm5102.c which calls
 
-Set no_shutup_pins for this SSID with a new fixup that chains to the
-existing one. The existing fixup is shared with the GU605M, H7606W
-and GA605W entries. Those models were not tested, so it stays
-unchanged.
+        snd_soc_component_set_jack(component, &priv->jack, NULL);
 
-With both patches in a 7.3.4 build of snd-hda-codec-alc269, the
-speakers no longer pop on runtime suspend (0 of 2 runs, against 2 of
-2 without the patches), and the hda trace shows no pin control write
-at suspend. Headphones on the same jack did not pop either (0 of 2
-runs, patched module only). One shutdown with the patched module did
-not pop.
+from byt_wm5102_init() it should also call:
 
-The GU605CW has the same SSID and was not tested.
+        snd_soc_component_set_jack(component, NULL, NULL);
 
-An LLM coding assistant (Anthropic Claude) wrote the test scripts
-that narrowed this down, read the hda traces, and drafted this patch
-and changelog. All listening tests were done by me on the hardware.
+from an exit callback matching the init callback.
 
-Link: https://github.com/omacom/omarchy/pull/10498
-Signed-off-by: Hsinyi Chien <suzu1dev@gmail.com>
----
- sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+The reason why it does not is because I'm pretty sure that the
+soc core code used to call snd_soc_component_set_jack(component, NULL, NULL);
+on component remove / teardown itself in the past so various machine
+drivers did not bother with explicitly calling this.
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index eb8209fb0..41310eae4 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4537,6 +4537,7 @@ enum {
- 	ALC285_FIXUP_ASUS_GA403U_I2C_SPEAKER2_TO_DAC1,
- 	ALC285_FIXUP_ASUS_GU605_SPI_2_HEADSET_MIC,
- 	ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1,
-+	ALC285_FIXUP_ASUS_GU605C_NO_SHUTUP,
- 	ALC287_FIXUP_LENOVO_THKPAD_WH_ALC1318,
- 	ALC256_FIXUP_CHROME_BOOK,
- 	ALC245_FIXUP_CLEVO_NOISY_MIC,
-@@ -7265,6 +7266,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 			{ }
- 		},
- 	},
-+	[ALC285_FIXUP_ASUS_GU605C_NO_SHUTUP] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc_fixup_no_shutup,
-+		.chained = true,
-+		.chain_id = ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1,
-+	},
- 	[ALC285_FIXUP_ASUS_GA403U_I2C_SPEAKER2_TO_DAC1] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc285_fixup_speaker2_to_dac1,
-@@ -8180,7 +8187,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED),
- 	SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
--	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
-+	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605C_NO_SHUTUP),
- 	SND_PCI_QUIRK(0x103c, 0x900c, "HP ZBook Ultra G1a 14", ALC285_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
--- 
-2.56.1
+If you look at all the machine drivers calling set_jack() in:
+
+sound/soc/intel/boards/*.c
+
+then you will see this pattern over and over.
+
+I see in the newer drivers in sound/soc/intel/avs/boards/*.c
+
+that they all define exit callbacks calling:
+
+	snd_soc_component_set_jack(component, NULL, NULL);
+
+So it seems that the correct fix would be to add such exit callbacks
+to all sound/soc/intel/boards/*.c drivers missing this.
+
+Calling arizona_jack_set_jack(component, NULL, NULL); from the codec
+drivers is NOT the correct thing todo here. Instead the drivers calling
+snd_soc_component_set_jack(component, foo, NULL); in the first place
+should be the one doing the cleanup.
+
+NACK since this is not the correct fix.
+
+Regards,
+
+Hans
+
+
+
+
+
+> ---
+> Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
+> with these codecs.
+> ---
+>  sound/soc/codecs/wm5102.c | 12 ++++++++----
+>  sound/soc/codecs/wm5110.c | 12 ++++++++----
+>  sound/soc/codecs/wm8997.c | 12 ++++++++----
+>  sound/soc/codecs/wm8998.c | 12 ++++++++----
+>  4 files changed, 32 insertions(+), 16 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/wm5102.c b/sound/soc/codecs/wm5102.c
+> index b52f1d30c3c0..38156a511f38 100644
+> --- a/sound/soc/codecs/wm5102.c
+> +++ b/sound/soc/codecs/wm5102.c
+> @@ -1982,6 +1982,8 @@ static void wm5102_component_remove(struct snd_soc_component *component)
+>  {
+>  	struct wm5102_priv *priv = snd_soc_component_get_drvdata(component);
+>  
+> +	arizona_jack_set_jack(component, NULL, NULL);
+> +
+>  	wm_adsp2_component_remove(&priv->core.adsp[0], component);
+>  
+>  	priv->core.arizona->dapm = NULL;
+> @@ -2117,10 +2119,10 @@ static int wm5102_probe(struct platform_device *pdev)
+>  	if (ret < 0)
+>  		goto err_dsp_irq;
+>  
+> -	ret = devm_snd_soc_register_component(&pdev->dev,
+> -					      &soc_component_dev_wm5102,
+> -					      wm5102_dai,
+> -					      ARRAY_SIZE(wm5102_dai));
+> +	ret = snd_soc_register_component(&pdev->dev,
+> +					 &soc_component_dev_wm5102,
+> +					 wm5102_dai,
+> +					 ARRAY_SIZE(wm5102_dai));
+>  	if (ret < 0) {
+>  		dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
+>  		goto err_spk_irqs;
+> @@ -2145,6 +2147,8 @@ static void wm5102_remove(struct platform_device *pdev)
+>  	struct wm5102_priv *wm5102 = platform_get_drvdata(pdev);
+>  	struct arizona *arizona = wm5102->core.arizona;
+>  
+> +	snd_soc_unregister_component(&pdev->dev);
+> +
+>  	pm_runtime_disable(&pdev->dev);
+>  
+>  	wm_adsp2_remove(&wm5102->core.adsp[0]);
+> diff --git a/sound/soc/codecs/wm5110.c b/sound/soc/codecs/wm5110.c
+> index 34a6ef555530..55f887eb33e5 100644
+> --- a/sound/soc/codecs/wm5110.c
+> +++ b/sound/soc/codecs/wm5110.c
+> @@ -2340,6 +2340,8 @@ static void wm5110_component_remove(struct snd_soc_component *component)
+>  	struct wm5110_priv *priv = snd_soc_component_get_drvdata(component);
+>  	int i;
+>  
+> +	arizona_jack_set_jack(component, NULL, NULL);
+> +
+>  	for (i = 0; i < WM5110_NUM_ADSP; ++i)
+>  		wm_adsp2_component_remove(&priv->core.adsp[i], component);
+>  
+> @@ -2480,10 +2482,10 @@ static int wm5110_probe(struct platform_device *pdev)
+>  	if (ret < 0)
+>  		goto err_dsp_irq;
+>  
+> -	ret = devm_snd_soc_register_component(&pdev->dev,
+> -					      &soc_component_dev_wm5110,
+> -					      wm5110_dai,
+> -					      ARRAY_SIZE(wm5110_dai));
+> +	ret = snd_soc_register_component(&pdev->dev,
+> +					 &soc_component_dev_wm5110,
+> +					 wm5110_dai,
+> +					 ARRAY_SIZE(wm5110_dai));
+>  	if (ret < 0) {
+>  		dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
+>  		goto err_spk_irqs;
+> @@ -2509,6 +2511,8 @@ static void wm5110_remove(struct platform_device *pdev)
+>  	struct arizona *arizona = wm5110->core.arizona;
+>  	int i;
+>  
+> +	snd_soc_unregister_component(&pdev->dev);
+> +
+>  	pm_runtime_disable(&pdev->dev);
+>  
+>  	for (i = 0; i < WM5110_NUM_ADSP; i++)
+> diff --git a/sound/soc/codecs/wm8997.c b/sound/soc/codecs/wm8997.c
+> index f4608c1f16bb..f497011c86cd 100644
+> --- a/sound/soc/codecs/wm8997.c
+> +++ b/sound/soc/codecs/wm8997.c
+> @@ -1077,6 +1077,8 @@ static void wm8997_component_remove(struct snd_soc_component *component)
+>  {
+>  	struct wm8997_priv *priv = snd_soc_component_get_drvdata(component);
+>  
+> +	arizona_jack_set_jack(component, NULL, NULL);
+> +
+>  	priv->core.arizona->dapm = NULL;
+>  }
+>  
+> @@ -1166,10 +1168,10 @@ static int wm8997_probe(struct platform_device *pdev)
+>  	if (ret < 0)
+>  		goto err_jack_codec_dev;
+>  
+> -	ret = devm_snd_soc_register_component(&pdev->dev,
+> -					      &soc_component_dev_wm8997,
+> -					      wm8997_dai,
+> -					      ARRAY_SIZE(wm8997_dai));
+> +	ret = snd_soc_register_component(&pdev->dev,
+> +					 &soc_component_dev_wm8997,
+> +					 wm8997_dai,
+> +					 ARRAY_SIZE(wm8997_dai));
+>  	if (ret < 0) {
+>  		dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
+>  		goto err_spk_irqs;
+> @@ -1191,6 +1193,8 @@ static void wm8997_remove(struct platform_device *pdev)
+>  	struct wm8997_priv *wm8997 = platform_get_drvdata(pdev);
+>  	struct arizona *arizona = wm8997->core.arizona;
+>  
+> +	snd_soc_unregister_component(&pdev->dev);
+> +
+>  	pm_runtime_disable(&pdev->dev);
+>  
+>  	arizona_free_spk_irqs(arizona);
+> diff --git a/sound/soc/codecs/wm8998.c b/sound/soc/codecs/wm8998.c
+> index 9eb82d46346c..758f50ae145c 100644
+> --- a/sound/soc/codecs/wm8998.c
+> +++ b/sound/soc/codecs/wm8998.c
+> @@ -1301,6 +1301,8 @@ static void wm8998_component_remove(struct snd_soc_component *component)
+>  {
+>  	struct wm8998_priv *priv = snd_soc_component_get_drvdata(component);
+>  
+> +	arizona_jack_set_jack(component, NULL, NULL);
+> +
+>  	priv->core.arizona->dapm = NULL;
+>  }
+>  
+> @@ -1382,10 +1384,10 @@ static int wm8998_probe(struct platform_device *pdev)
+>  	if (ret < 0)
+>  		goto err_pm_disable;
+>  
+> -	ret = devm_snd_soc_register_component(&pdev->dev,
+> -					      &soc_component_dev_wm8998,
+> -					      wm8998_dai,
+> -					      ARRAY_SIZE(wm8998_dai));
+> +	ret = snd_soc_register_component(&pdev->dev,
+> +					 &soc_component_dev_wm8998,
+> +					 wm8998_dai,
+> +					 ARRAY_SIZE(wm8998_dai));
+>  	if (ret < 0) {
+>  		dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
+>  		goto err_spk_irqs;
+> @@ -1407,6 +1409,8 @@ static void wm8998_remove(struct platform_device *pdev)
+>  	struct wm8998_priv *wm8998 = platform_get_drvdata(pdev);
+>  	struct arizona *arizona = wm8998->core.arizona;
+>  
+> +	snd_soc_unregister_component(&pdev->dev);
+> +
+>  	pm_runtime_disable(&pdev->dev);
+>  
+>  	arizona_free_spk_irqs(arizona);
+> 
 
