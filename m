@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670566;
-	b=qDSlaiTA5QAYiX5EWPHecVH38/UejedbPQYBjsWgYOON4NiFpL//HwwzGPw1j3GeTlqP
-	 9jj298P/oKJ6zwt4Dn0HAfATh3IbT/bkXDMX+WHa+j9lEvurrf24H3XKbDvAG5HZl4g5o
-	 DJbu1hOoAGuFz9QfhiF/tWPWc/7IgHvJlVw5r/v31DD5geOmJAIrRkR+QOfeEJM2LFmbU
-	 V245t/1r/m3K8jnX+9TebQUL+zx2RfKcLCBM8z1rzR8sJg/r3KCbL1gmlWuZAlzMWdStW
-	 smDf00PlFyMScsIZkdgUogwUIO5uGY5UHNCl3q5OL1eiCNljuJtLBjaxyY50HnSU7Ag==
+	t=1796671080;
+	b=X/Y1twBrjqDYNRaSF0aA7HYS2CfiNijxqw/+gKpKRR5IE+ilIJaUKW3aggIsV6k7vlft
+	 Ch41sAlhgNiH/uni+yEF/TsVAirO5rL5XsXQwAE71uwav3CmoRzCd+4ZJppEkxSx/YkYT
+	 3XhWB45AzusVeHh/6PZx7EAYIj7bpRp8EckhjszvLXbzP8dXLZyUIavsffpaFJXXloC2O
+	 oEQoRB8UhehdvLpArmJ3LHHy3Qy7tjmGnonkxVTFancxZQY6IJQOnfYywa/77Mdg8ZpKD
+	 8wzfPkj602IjDE+vGvrLKzqH+162WUW4zcX3l+fz/duKchDAuanSch2EPPgDgyvrEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670566;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671080;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=I52RoVNIl+4Wc2qNNEnAa6QV9f64f1e9S3NmEvrxQ+g=;
-	b=im7Uh3kMhp1QI0h0/NY+v98hm7ITVfooQmOz5TRZz0orE6ele1CKsOz+YvS0h5U3kMS3
-	 HOp1bofh1bpST0iO9ZxCAHFMuPHu1cbWDxh2VS8s0wFPPw90ufO8lYmDsLvrG+ZHTbz55
-	 LbKu5+xKqd+SrXQMWZ5IQPxhtQZN2ATbWYabfC3MQsDRauRPcp+5/ZnjuP7cpS9RZvKPe
-	 XnXfkd86khOh99Wysk8vwWCZbFN7SAUzfNK7gFR96rLb7H5WTvzk4/QfnNjcchhlIYiFO
-	 StT4xmS+0qlh0ioYe3mloLTGQhw4IUwisWcWF87H/rCeC5SXnYyqwtNimFmK5oHmQlA==
+	bh=rjJrNZOtgvOwhlHcIsmXOJz2E5gsT1NapKWe7OZvMSg=;
+	b=cB7vk7Wsn0mRESwsJXjC5Wlm8RlCR7fsusJSEf0Q9+9dAymHPjJngViBBiyVfh7kKjIt
+	 CilEyGiZrYOmMVyWERCV6XbnYHi80RTx04RL9z8GOO2OjmdO6xi3VPxXNy/4oEoaYYfgQ
+	 qp0y0pRFMmVJf+dnESR7J4DRUW5yeD7gDJATaiOtTFGmkhjH09VZTzrPyFdA9Chpll//K
+	 Fi8qLtlpDem2tft5we4xUiHjS159K/Wn2a0HVUzU8U1JJvF1hWnEoNK7mP4zK8ZF5aQun
+	 ssE4F4BebMMlw+eJ5ZA15EDJp9vSYxOJoaOsSnxf1XAAFyj2tKzj25hyu/Rtanm04nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sq80/fyB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bnxoxh2x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B14606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 19:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5F5606A31D;
+	Mon,  7 Dec 2026 19:17:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq80/fyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24DB11F00936;
-	Mon,  7 Dec 2026 19:09:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bnxoxh2x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894691F00936;
+	Mon,  7 Dec 2026 19:17:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670566;
-	bh=I52RoVNIl+4Wc2qNNEnAa6QV9f64f1e9S3NmEvrxQ+g=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Sq80/fyBWWX0ufxg+a+xV8TBLnvdSqcdWjqx8TxseFkoCyAw2oRa82HZYd4W9oTS1
-	 3AIzbdXUuTLyl4B6IJK6ZT0Ck++k6D5ND/AIIkGDSjb6B9aw657CycTaPuMpy9LFe5
-	 G8tTfSl5En32vA9wO5x9U2K70VLILNKbfrJqGxQh0KjZLSs8ybhf8lrrWQ30i5miPT
-	 XmPJir4BfcNVcGhQe+0prutnN5oBphmRauFASXMAy5dMhwchV24WNAlwhYDymcJo5o
-	 Rw7HmQcAzyd+S5xdsVhj5htq/349dKPhODtiXt4qAxt0ErFCheGSYPXJwE3Rt3KepR
-	 IMXPEzGHQoHHA==
-Message-ID: <sashiko-outbox-254833@kernel.org>
+	s=k20260515; t=1796671079;
+	bh=rjJrNZOtgvOwhlHcIsmXOJz2E5gsT1NapKWe7OZvMSg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bnxoxh2x/UGB+9SkuQStqLxo91x+PvW2Z2Mfs+8itOa6iAfGhph+acMo4QjuENoRz
+	 FWlukahbztRgdEGrFEV9GZF8Y0e6Bv41vsCQdOgShBgh6+Q45KV3kbGWLotiWry5nj
+	 JNEQkOYhqDy8CpfL7zlYiybHO+l0rYKrU3Qnn7/ozkOknf7nXlO6mP+sR9uDD+5Qoj
+	 MZ4OGotiIr/YGhY5vk5IM2FZ9ltHz0zHNmfE3cU29ew1FwZnLzRC63gP6efJFBEufY
+	 PPQL0rKqeF5uyMR3292nYg3CirvkDlQ8VKmZN6HuYeeccxefdE1tKfJWbInRmLsfZP
+	 60esqAJAzbavg==
+Message-ID: <sashiko-outbox-254859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] ALSA: gus: Use snd_device_free_sync()
+Subject: Re: [PATCH v9 3/9] ASoC: qcom: lpass-rx-macro: Add shikra
+ compatible
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207163534.2395807-6-tiwai@suse.de>
-References: <20261207163534.2395807-1-tiwai@suse.de>
- <20261207163534.2395807-6-tiwai@suse.de>
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-add_shikra_support-v9-3-0de030b0b6d0@oss.qualcomm.com>
+References: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
+ <20261207-add_shikra_support-v9-3-0de030b0b6d0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:09:25 +0000
+Date: Mon, 07 Dec 2026 19:17:59 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,55 +63,75 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ALSA: gus: snd_device_free_sync() is a no-op for GUS timers
+- [Medium] ASoC: qcom: rx_macro_mclk_enable() never clears cached
+  FS_CNT_BYPASS bit
 --
 
-commit dce21be7c4e91d309ad2d4a1990b8b98ec578fa4
-Author: Takashi Iwai <tiwai@suse.de>
+commit ec88814b66ca4ff757c12b2fe201e33c5f8c394c
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-ALSA: gus: Use snd_device_free_sync()
+ASoC: qcom: lpass-rx-macro: Add shikra compatible
 
-This commit replaces snd_device_free() with snd_device_free_sync() when
-freeing the GUS GF1 timer1 and timer2 instances in snd_gf1_timers_done().
+This commit adds Shikra RX macro compatible support using the LPASS
+codec v4.0 flow and sets the FS counter bypass bit during MCLK enable.
 
-> diff --git a/sound/isa/gus/gus_timer.c b/sound/isa/gus/gus_timer.c
-> index 14dcde138bc74..7b32259671314 100644
-> --- a/sound/isa/gus/gus_timer.c
-> +++ b/sound/isa/gus/gus_timer.c
-> @@ -170,11 +170,11 @@ void snd_gf1_timers_done(struct snd_gus_card * gus)
->  {
->  	snd_gf1_set_default_handlers(gus, SNDRV_GF1_HANDLER_TIMER1 | SNDRV_GF1_=
-HANDLER_TIMER2);
->  	if (gus->gf1.timer1) {
-> -		snd_device_free(gus->card, gus->gf1.timer1);
-> +		snd_device_free_sync(gus->card, gus->gf1.timer1);
->  		gus->gf1.timer1 =3D NULL;
->  	}
->  	if (gus->gf1.timer2) {
-> -		snd_device_free(gus->card, gus->gf1.timer2);
-> +		snd_device_free_sync(gus->card, gus->gf1.timer2);
->  		gus->gf1.timer2 =3D NULL;
->  	}
->  }
+> diff --git a/sound/soc/codecs/lpass-macro-common.h b/sound/soc/codecs/lpa=
+ss-macro-common.h
+> index 573b2145e1c49..77933eb8c4d59 100644
+> --- a/sound/soc/codecs/lpass-macro-common.h
+> +++ b/sound/soc/codecs/lpass-macro-common.h
+> @@ -10,6 +10,8 @@
+>  #define LPASS_MACRO_FLAG_HAS_NPL_CLOCK		BIT(0)
+>  /* The soundwire block should be internally reset at probe */
+>  #define LPASS_MACRO_FLAG_RESET_SWR		BIT(1)
+> +/* FS counter control bit[7] must be toggled*/
+> +#define LPASS_MACRO_FLAG_BYPASS_FS_CONTROL	BIT(2)
+
+[ ... ]
+
+> diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-r=
+x-macro.c
+> index 9f3186743417a..cdfa87eac1b5e 100644
+> --- a/sound/soc/codecs/lpass-rx-macro.c
+> +++ b/sound/soc/codecs/lpass-rx-macro.c
+
+[ ... ]
+
+> @@ -2092,6 +2095,11 @@ static int rx_macro_mclk_enable(struct rx_macro *r=
+x, bool mclk_enable)
+>  					   CDC_RX_CLK_MCLK2_ENABLE);
+>  			regmap_update_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
+>  					   CDC_RX_FS_MCLK_CNT_CLR_MASK, 0x00);
+> +
+> +			if (rx->fs_cnt_bypass)
+> +				regmap_set_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
+> +						CDC_RX_FS_CNT_BYPASS);
+> +
+>  			regmap_update_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
+>  					   CDC_RX_FS_MCLK_CNT_EN_MASK,
+>  					   CDC_RX_FS_MCLK_CNT_ENABLE);
 
 [Severity: Medium]
-Does snd_device_free_sync() actually wait for any pending GUS timer users
-here?
+Should CDC_RX_FS_CNT_BYPASS be cleared on MCLK disable or force-written
+on each MCLK enable?
 
-The only synchronization snd_device_free_sync() adds over snd_device_free()
-is snd_card_file_sync(), which waits for matching mfile->data entries in
-card->files_list.
+The comment on LPASS_MACRO_FLAG_BYPASS_FS_CONTROL states that bit 7 must
+be toggled, yet rx_macro_mclk_enable() never clears CDC_RX_FS_CNT_BYPASS
+when disabling MCLK.
 
-ALSA timers share a single global timer minor device with card =3D NULL and
-never add entries to card->files_list (open clients are tracked via
-timer->open_list_head and timer->kref instead), so snd_card_file_sync()
-returns immediately without waiting for timer users.
+CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL is cached under REGCACHE_MAPLE and is
+not marked volatile in rx_is_volatile_register(), so bit 7 stays latched
+as 1 in the regcache after the first enable.
 
-Additionally, snd_gf1_timers_done() is only reached via snd_gus_dev_free()
-(SNDRV_DEV_LOWLEVEL) in the second pass of snd_device_free_all(), after
-card->files_list is already empty and pass 1 has already disconnected and
-freed SNDRV_DEV_TIMER devices.
+Because regmap_set_bits() elides the bus write when the cached bit is
+already set, subsequent MCLK enable cycles skip writing
+CDC_RX_FS_CNT_BYPASS to hardware, which could break playback on Shikra if
+hardware expects a toggle or self-clears the bit.
+
+Either clear CDC_RX_FS_CNT_BYPASS on MCLK disable (or use
+regmap_write_bits() / mark the register volatile if self-clearing), or
+update the header comment if bit 7 is a static bypass enable.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163534.2395=
-807-1-tiwai@suse.de?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-add_shikra=
+_support-v9-0-0de030b0b6d0@oss.qualcomm.com?part=3D3
