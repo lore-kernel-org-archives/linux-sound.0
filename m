@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635639;
-	b=m9CxYOF7/sPXH0bhJBZBjtF9jpbNduuLDWgNHJk0B243uxAvV/en/ulC1G+uzrZEZycw
-	 vyArxT3rUH1COM/VETopbJ8tzVUB01pjwQvAauEcSCS+Qd/6Y+b1m5rSbPbBfaEpwFYkt
-	 iEOKm+AHbgq/3r+LHrh27MxFHiG+VtHorrYZEAh/W3LEQjidPZRO/J2bFKETo5tmU18PC
-	 nxB46OldI5zsaKrvWJcnPtdK/d/fFiSHe6MvIMF/ZulqvYS9/3qhEi8w69wOGvR6k5etx
-	 vUL0DTeyy3pXbJpbjOLgRsyodSS7vH1pmT+cZzSkcdJg1FbFp2WrB2bBRs96Y2sSKBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635639;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kAAkAj5gQnTIXzU6hteimGeWC3ppYs8uTFx9csckGAw=;
-	b=HIDK93LsECxAG9x3OcPv83m2FE3HFNwS8on6ppdaWEJMvTKQn8QfibTTuM/zdGonMDCz
-	 AAMfm1lIBb/fON83Xv4F+DhlI6d0muzsap6hqdLggn1xHOdRGozO+oJExNiyhmOlGkHYo
-	 TTtknVXwKjMDqB0xPoHLdK27WUgsN8bg2kgGiBkEqmJDW5U69Vqs3+tCEv414SgGVfARy
-	 G2BXS6TlSm4FfzyzPg333uoBiyUQMzMUJyUGx6IXvmcQQlgM7C/orSfirVNSf9JnZVrQq
-	 1q0BfONtaVVylOzvf0mD3t1yuqecCs43DARdqCFaTXoX7VcmbTrxCZPTav8ozM1AIYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogb11FTW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916A3606A680
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 09:27:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogb11FTW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796635639;
-	b=E0xkFa+Re9f7e02YeK2aLZi0dClDpv3tbszWUD09N9kEcHwPPIExoGb6KN/9OOb2b7+p
-	 VsKqGvpXNLlENlK7abXnmtqgHR+oM8+d6xb1/2in8jwblAnKiJPPLKH4OFKZFGcUqcEsJ
-	 gUjw+fj2sNSKE1YPFOt/5e79aSX5zZOx0OcuHlhlk1LPEuy/ztQ6Ai5dEvIpMTLmebW5c
-	 sK5F5f9vTFwV7ELrjj+VM9PtLUDZ1UB+V6UOUPr37fqnJ7B1Lqo//Ciqp9BaS6ID1It+c
-	 GvIYBHir8HrDuTkFPS1P/BuHd4nLdYilEDmjrIqb1ipvxdNBRD6P/gVP5L5zsZJRoWg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796635639;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kAAkAj5gQnTIXzU6hteimGeWC3ppYs8uTFx9csckGAw=;
-	b=3IeevMo5OacZEvCVDwzDlnZQYSfn1QsfsyTHhut42SEs3pjUsGnVIX6KJPdY1IBMeC+X
-	 GHTyhe2r+eYov7v9vb5y1sDgDHddtb3OvKGeQirqGtpAIlr5zHAa5FZjek9b8KEoxVB9k
-	 3bI4ivUz1L0pxUSuCS7d6sFiDqSXdDMjmqLR5PrdMTrEFbPfHjiIeBFhcbKuBLTrw+1fp
-	 Tt1VdE725YY6eQr1avDAyVgR3M83y/VQKMKfM7oN06/fQbP3TxswKb4ggaKXa4PjjH0Qz
-	 OKhhR7TuUy9Sg1K43vGZukIl1Gk8TBq4JgVqBEUPvbYpuj9daAXK4IlBnGyt8burxKg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635657;
+	b=X60qQ62KqD7QN22BSY+GTdKSyZE+CbJfLLV8izxp5zzene1s01Ug3FuV85PTRZ/d+yF6
+	 0ESm924gkf9ICTCAZlQcFFsLRHe354LgNz6/gjjhV46O89+e6SkWwzATixtXiWV8D7WGF
+	 quTPXiUd8k2Ea1E6xScekhz2mjSAvdepBJ04377lhqRRu+TyXgUzfObS1pO69pM9AXH/M
+	 DqY5tiuHbu5xfqc8uECkwE6lxrRiMh0WoaDub+i9yasdClPL489YFzGpY6gMgD+2da6qA
+	 Xki4v8PqrRRPabC5qXciAj48hsOy3qM6JqLchf/VBVleZ4RcEzENXLS7elDU3YLNwLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635657;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=4WScXrY95YAxb43wc7LWmDw9GCaHn42uNYCARyu3aYw=;
+	b=SHFECiVsCopQwKUm6Z6TyQW5oE2vVYfuUT23AKtmTvMw2hUmty6cSq0T+z3HK/I2urZc
+	 zj6SmZYFR9UoObFwoiug1f67o8Li5XdWeokm1xc996eoFnSePSFSUDHLyn99fq5Hp1REC
+	 ZSHJyuklMqcwKcdhkuhD3pu95XxHmqx+ng82R3JP/NpjxtWNk8w1GxrayOJUvGhRS1Oyu
+	 7OBYiNM6EUqj2VgoSytQDHzLoMWB4sHBLUPuxTFpamK6lSIqq1I+3oTP34v18u4z469hk
+	 BPjFDkLP5zWBJtzUXXTDJaBmzxV6ppkaIkUHBFoOJ0CFJ09cPdqLbTZOeY0fmQ5Zhhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cmPllqOC;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j1J3GGA8;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kCcUTQXl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=82WhZNc8;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D51E41F00A13;
-	Mon,  7 Dec 2026 09:27:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635639;
-	bh=kAAkAj5gQnTIXzU6hteimGeWC3ppYs8uTFx9csckGAw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ogb11FTWQdVKP4vlZw0cqlFYmDWprSvO9pHHuucvt/Ch9XaBQa3WFnzD1qXoWsAHL
-	 hEUwbTHKSlA82qp9uKZiAyjonp/uhDtXWeJlj/8UTtnrUHyxqrXFxVkrBEMA4tHPYE
-	 AK5iKnMG1g52ujTuolJR0mYyY+t0ks18/kjPQMfhcFJBQJNw7k57OBxiYJey2bkK7j
-	 9Eb7vwXkwWs9M5C0mQrZ0XeKG1c9I9HVxkPVnZadJHaz0kaRDuWtJi9baohkV+uf8A
-	 JhRogil8yfl19WzQbUVz9Aa9UgnehGOKptg64P24kQibT+amfmpat03iWWFPmJaAbi
-	 c2ndENnkriXUw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5F3EE50C11;
-	Mon,  7 Dec 2026 09:27:17 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 17:27:16 +0800
-Subject: [PATCH v6 1/3] ALSA: bebob: bound the channel position walk to the
- response length
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BC0606A322
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 09:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28BC0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cmPllqOC;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j1J3GGA8;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kCcUTQXl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=82WhZNc8
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id F07E43F196;
+	Mon,  7 Dec 2026 09:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635227; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4WScXrY95YAxb43wc7LWmDw9GCaHn42uNYCARyu3aYw=;
+	b=cmPllqOCfB9aKYk+6UYDCLgouyj1VlmuEmpPRqat3jopfG5HC+iA4MMxpxkVONZtb3eXz2
+	+9WK2HG9tbiTDc/B1rntwx3LcVCmqiUUEuwgx+n3ihgM3dlrxEuqY/6ZmD3SmVR/GA1UtF
+	FBHWFouNxLugPBmT9SHuqSj52979HBQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635227;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4WScXrY95YAxb43wc7LWmDw9GCaHn42uNYCARyu3aYw=;
+	b=j1J3GGA8q0zseUVMvDZF6nsNWSDHq+aCiVMF8kDt1ocs3kcVBkEf8ELcOmcoczZI2VK2Dp
+	GvoSCoSDDqhW5vAA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kCcUTQXl;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=82WhZNc8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635226; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4WScXrY95YAxb43wc7LWmDw9GCaHn42uNYCARyu3aYw=;
+	b=kCcUTQXlltBQoChA/IeQMXQRmaEDge0wynaKQwE+AoeemMvfgN18+igJLLJE6NOTSv3W5I
+	SXWquxJh64hYCGBFem1maVcj9MmSGjXsVje57le72/VpdT9ni5RKrkJ12qe0jKMLgOlcz0
+	TbzJ5dA1Uw6WOQejrRAJCZBzR00ckg0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635226;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4WScXrY95YAxb43wc7LWmDw9GCaHn42uNYCARyu3aYw=;
+	b=82WhZNc85FwnJtmYyacbuxEQtybdjr3cYW9gu8P9HTkOxeG+53MANtmAehML43ETYlM32W
+	HDL/q9Fs7c29BqBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B023F1352B;
+	Mon,  7 Dec 2026 09:20:26 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id +Nv4IFp6FmubKAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 09:20:26 +0000
+Date: Mon, 07 Dec 2026 10:20:26 +0100
+Message-ID: <87o6axqwf9.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Salih Efe =?ISO-8859-1?Q?Erg=FCr?= <mail@salihefee.com.tr>
+Cc: tiwai@suse.com,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda/realtek: Limit microphone gain on ASUS UM5606WA
+In-Reply-To: <20261206145651.21005-1-mail@salihefee.com.tr>
+References: <20261206145651.21005-1-mail@salihefee.com.tr>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -82,135 +116,68 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-firewire-avc-bounds-v6-1-7a37a140790e@gmail.com>
-References: <20261207-firewire-avc-bounds-v6-0-7a37a140790e@gmail.com>
-In-Reply-To: <20261207-firewire-avc-bounds-v6-0-7a37a140790e@gmail.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
- Clemens Ladisch <clemens@ladisch.de>
-Cc: Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- Maoyi Xie <maoyixie.tju@gmail.com>, Jaroslav Kysela <perex@perex.cz>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635636; l=3918;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=afr55BeEjxSInjmDdBADQJE0xVrTGc3XXdYMJB9a3lY=;
- b=zlMpLG2KA0A4N4nUKUAb6ULw4b2u1OxBq1ITkLZ2uDgOGntHuv+Vg546nquYZjw3xVjun83ni
- ZhnIJU1uonJD9CfTfV+GJWrXYoi1nHRfCy8J8j3WbmbE6c72iN4ok7o
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: F07E43F196
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+On Sun, 06 Dec 2026 15:56:51 +0100,
+Salih Efe Ergür wrote:
+> 
+> The ASUS Zenbook S 16 UM5606WA (1043:1df3) exposes internal microphone
+> boost settings up to +30 dB alongside ADC Capture gain up to +30 dB.
+> Using both at their maximum produces excessive gain and distorted speech.
+> 
+> Limit the internal microphone boost to 0/+10 dB, preserving the native
+> 10 dB step size, and cap ADC Capture gain at +24 dB. Apply the same
+> Capture limit to all three ADCs to keep the shared capture control
+> consistent. Preserve the remaining amplifier capabilities and the
+> existing headset and speaker fixups.
+> 
+> Multiple combinations of Capture volume and microphone boost were tested
+> on the target laptop. Capture +24 dB with internal microphone boost
+> +10 dB provided the best compromise between speech audibility and
+> clipping in those tests. Higher settings caused more clipping, while
+> lower settings made normal speech too quiet.
+> 
+> Capture gain is shared with the headset input. Headset recording remains
+> clear and sufficiently loud with Capture +24 dB and Headset Mic Boost
+> +30 dB. Automatic switching between the internal and headset microphones
+> was also tested and works correctly.
+> 
+> Signed-off-by: Salih Efe Ergür <mail@salihefee.com.tr>
 
-map_data_channels() walks the channel position response by the section
-and channel counts in that response. Nothing checks the counts against
-the length of the response. A section of 128 channels can read past the
-256-byte buffer.
-
-Take the length of the data from avc_bridgeco_get_plug_ch_pos(). Return
--EIO for a section that does not fit.
-
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness under AddressSanitizer. Not tested on hardware.
-
-Fixes: eb7b3a056cd8 ("ALSA: bebob: Add commands and connections/streams management")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
-
-v6: No change.
----
- sound/firewire/bebob/bebob.h         |  2 +-
- sound/firewire/bebob/bebob_command.c |  5 +++--
- sound/firewire/bebob/bebob_stream.c  | 11 +++++++++--
- 3 files changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/sound/firewire/bebob/bebob.h b/sound/firewire/bebob/bebob.h
-index 41e019b9e24e..7891a5802f1a 100644
---- a/sound/firewire/bebob/bebob.h
-+++ b/sound/firewire/bebob/bebob.h
-@@ -194,7 +194,7 @@ avc_bridgeco_fill_msu_addr(u8 buf[AVC_BRIDGECO_ADDR_BYTES],
- }
- int avc_bridgeco_get_plug_ch_pos(struct fw_unit *unit,
- 				 u8 addr[AVC_BRIDGECO_ADDR_BYTES],
--				 u8 *buf, unsigned int len);
-+				 u8 *buf, unsigned int *len);
- int avc_bridgeco_get_plug_type(struct fw_unit *unit,
- 			       u8 addr[AVC_BRIDGECO_ADDR_BYTES],
- 			       enum avc_bridgeco_plug_type *type);
-diff --git a/sound/firewire/bebob/bebob_command.c b/sound/firewire/bebob/bebob_command.c
-index 022df09c68ff..2e5a43e24615 100644
---- a/sound/firewire/bebob/bebob_command.c
-+++ b/sound/firewire/bebob/bebob_command.c
-@@ -181,14 +181,14 @@ end:
- 
- int avc_bridgeco_get_plug_ch_pos(struct fw_unit *unit,
- 				 u8 addr[AVC_BRIDGECO_ADDR_BYTES],
--				 u8 *buf, unsigned int len)
-+				 u8 *buf, unsigned int *len)
- {
- 	int err;
- 
- 	/* Info type is 'channel position'. */
- 	avc_bridgeco_fill_plug_info_extension_command(buf, addr, 0x03);
- 
--	err = fcp_avc_transaction(unit, buf, 12, buf, 256,
-+	err = fcp_avc_transaction(unit, buf, 12, buf, *len,
- 				  BIT(1) | BIT(2) | BIT(3) | BIT(4) |
- 				  BIT(5) | BIT(6) | BIT(7) | BIT(9));
- 	if (err < 0)
-@@ -206,6 +206,7 @@ int avc_bridgeco_get_plug_ch_pos(struct fw_unit *unit,
- 
- 	/* Pick up specific data. */
- 	memmove(buf, buf + 10, err - 10);
-+	*len = err - 10;
- 	err = 0;
- end:
- 	return err;
-diff --git a/sound/firewire/bebob/bebob_stream.c b/sound/firewire/bebob/bebob_stream.c
-index 449cb17717f0..5850357cb3da 100644
---- a/sound/firewire/bebob/bebob_stream.c
-+++ b/sound/firewire/bebob/bebob_stream.c
-@@ -255,7 +255,7 @@ static int map_data_channels(struct snd_bebob *bebob, struct amdtp_stream *s)
- {
- 	unsigned int sec, sections, ch, channels;
- 	unsigned int pcm, midi, location;
--	unsigned int stm_pos, sec_loc, pos;
-+	unsigned int stm_pos, sec_loc, pos, len;
- 	u8 *buf, addr[AVC_BRIDGECO_ADDR_BYTES], type;
- 	enum avc_bridgeco_plug_dir dir;
- 	int err;
-@@ -274,7 +274,8 @@ static int map_data_channels(struct snd_bebob *bebob, struct amdtp_stream *s)
- 		dir = AVC_BRIDGECO_PLUG_DIR_IN;
- 
- 	avc_bridgeco_fill_unit_addr(addr, dir, AVC_BRIDGECO_PLUG_UNIT_ISOC, 0);
--	err = avc_bridgeco_get_plug_ch_pos(bebob->unit, addr, buf, 256);
-+	len = 256;
-+	err = avc_bridgeco_get_plug_ch_pos(bebob->unit, addr, buf, &len);
- 	if (err < 0) {
- 		dev_err(&bebob->unit->device,
- 			"fail to get channel position for isoc %s plug 0: %d\n",
-@@ -311,6 +312,12 @@ static int map_data_channels(struct snd_bebob *bebob, struct amdtp_stream *s)
- 			goto end;
- 		}
- 
-+		/* this section should be within the response */
-+		if (pos >= len || pos + 1 + buf[pos] * 2 > len) {
-+			err = -EIO;
-+			goto end;
-+		}
-+
- 		/* the number of channels in this section */
- 		channels = buf[pos++];
- 
-
--- 
-2.34.1
+Applied to for-next branch now.  Thanks.
 
 
+Takashi
