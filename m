@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646350;
-	b=h1OUAdovKyF2P5ahIkKinwSlE6sHyC7FIP1rRx5Dq7VrQXd2pwilKq1PEeedOj1tzPcj
-	 RwGXHwTD+wbrHwqxzTjV9dHFHurkd2jIWI/0P91cze1qCkZEoHaKGwZ/SlGBuxh9Hi0Tw
-	 pSVE6r2+5ow1psOLOmcQFtaD+Ez/XDJ+xNIxvtUgCvZcOvO2q0HsjN6YUeNZfdOWM26p8
-	 03f88ZKkk+sh7Y0KVGG5WIcZFqJxhBWLwZvbvLh4eDTTJ57oO8WeWRJinCQ8U31lBZPiQ
-	 /9RFUvZhBualZ7//O76hR9zZnQLW0/1Nnb084f9gTcnKg6niNsgHLxyew/WAMiz6S/w==
+	t=1796646628;
+	b=vfstOGK4h+5iw995YGxb0nLEI5josc9/+5DqCsoGCKsvAS9rylvNQ6T1htPkG/iZPBAL
+	 i9iV1QXdncXQD0QNOgG0Ld4IGf73xXY2iKtfvRrmoX/2xy22u9ico/CmxqrSHkWh0aopo
+	 AxrlLza1Mw8jH5+DS0fHGroCiqFvlS5q8f79LnkQAc5uB5J1b0N+26r3rBgYrGMw2thth
+	 6RzDcQgZPEwNlYr0G3IDI0lYayGiHJRNINSXq4p6mhmeutmtEWfEDUGdSQB1gaD1Q/n+S
+	 KSqCJ5c601NAI7MwnNxG/LLyrL9WpbBK4q2CB03P3ThfFGZtGys+gMh9kgt/N7RMdtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646350;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=s1O3LjUtRnk9VJTX4JIDQ6CzP8jZz6761XKoBi2cr1E=;
-	b=hAlDhtqRoujYanonNzf9u4KiNaUoZVSQebZC8Y+0ejt52ebFS8E72UlCRyq1NkCj9g+C
-	 d0xWlxn0qy1H3dIifKNiEHczr2U1mCnbKVVZygvkwswQnRxsiGfBU7sCmkkKdKa+5KtW1
-	 kciwa43VSJkfgRKLdMZKNk9yjkObjdMCp6SQirjLUj6YEqC03wabVhWIQcP7miQoxxxs0
-	 H5Pot+55jOivUooHQGIvzfTUuFzQ4yXQbkyFE8reqmjchjmcpMv9N0s5vTeZ0mqe8lzCQ
-	 z+xrxxXKoylILZLk9YYNPZ5NDkjGbS4hqEpUezvF6AlrErfSkoHmN3hXVqtp8SygRUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646628;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=xJROqQ9c7y8Phbhg1yz+mLQ7YmvyPJ/h4XDOBGtbM1E=;
+	b=PhQsO/BoeWd0DngVj9UDWu97GmLXCXHuJ0yHlxwOpi0r8YFdMpMEESJZZ7nTBU6t2HAM
+	 F0Ue2b4BqefRzyTHhMjnsvctG/da3YJDRUrMITztBAujvui4fiWJ/0SbCKrbxWGdF5NxD
+	 rJjRqUJ9sSdyvzGxpgJo+CgFGbRvuR14yZZ3Hecq7EI94DYgzSl9w3i3uBlgbd1QcxHZr
+	 sC8W6si0kJJGaWEik9Emp5VmIpshv+3iHsyfHGCXryJ5wTFhlqXcyBDcxZktdUkpvKEMM
+	 q3Irg5yy1FPxngaY5B4TyA1hiF0NgnhXoM2RQOMJCmA1qtABlBhrG8EM1pnhR2B+hMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcyeHzLE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j39xRcLt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CABF606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DA2606A321;
+	Mon,  7 Dec 2026 12:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcyeHzLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69ED81F0093B;
-	Mon,  7 Dec 2026 12:25:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j39xRcLt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418951F0093B;
+	Mon,  7 Dec 2026 12:30:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646350;
-	bh=s1O3LjUtRnk9VJTX4JIDQ6CzP8jZz6761XKoBi2cr1E=;
-	h=Date:From:To:Cc:Subject;
-	b=FcyeHzLE+BcNp0C8AGKAjJl/xcnOfOeu8yz2uSNtDqRjhV0WrIWTsheS0FUA+62l8
-	 QhvE9umPPDjNLToJHQGx23jA8eqkHU/RBjubz8LZXH7z7U49EIxkrB3t4md6AZa8kU
-	 yTkCkupTE8XrJmWG3cf7RtLVOXzgEp3XeMOAbJk07XOWuYXTvuds5VS80thvXKMycE
-	 nlLCsi5V0fkoujWPnuQlJKTD2W+p17BnP8sG3aYIrx8HaOW3rcc/66PWlRFSiWiuQS
-	 PyFRgc3rEsKxzoEtbA0nQHYvXW1hueAmNYWYCAE1KFi/FH4NC0+LSQwuVYqz3rLN0m
-	 MY0Bzf/gZF/FQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id A1A97198003A;
-	Mon,  7 Dec 2026 07:25:47 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 07:25:47 -0500
-X-ME-Sender: <xms:yqUWa6xGpaU9Ztz_95QM8pHb5ccd5lwoz9-oU0wQbg4Xj3k6Jfe_4Q>
-    <xme:yqUWaxFz_C6GjPijFbDGQBVd4jLwRoAxN8YP3I1bCd_nuBkR7ctACshroV7dJXoLD
-    xnCOAc1QjKQ22mp-fZXfRwCOF5RJOCmgkLP91ECGT682zftUMqNv5rK>
-X-ME-Proxy-Cause: dmFkZTGCxxLmO+DzHRVPCwL1bZQHyciQ628Hl/l04CUWDWCPAdFXFgb7K2tCrZj/+2NG/K
-    03PNf2lIW8gtjbQWa8NonrSFHxCwlUjKLLnSuCBTLfeIwaRSOgKtCMLTb+KRrXChxxdtEl
-    GApbtUJJRbKDXSgPrG37F+feMWyFIWY1uY2P/EJp1AJAMHh3RGVI/zUoOnVMhVgJmYqgP5
-    bfg0xzir58gqbuUxXgsbywrN5LPfYW4ken4y8TOkZcdsZDAGkXONrfhdSMI8KBYThfV0R8
-    WdK9d77ForlSk9TpRhYummMuAjQsu3NJMW1MxPRYuRGpXoOiHntybK7iGa/1BSs7pAlaFg
-    RtTYQErPqeC+jEr0xSr4O/MVGC1dKeE8hsRIBmgKlbGv5VYarXbNHeZhWLFyDuhbb3Va9W
-    yiDlOyxNfD7xiSanmMHlBBv5UEWvPe5ZO3syMuxcPmgUVAKumWgA/jNtRHDp4Y1lZP4Fbv
-    ap2SLhUlGV5DNyCkuypvdFIDItSr3WB/4L7L6kzU6DoidMQUaERywMwN6UmAM5D6A3dzfs
-    0vj6orUHdhzX7dOrfHILMbgNdeZj+wZKEmlymvCRk+sGuDxCSCMHnTv8M4yxtLsaHeU2xm
-    A+WyKWhdlcOxkQc51OWMu8RzOZqpxUbcSBBSHqIoUjQjftERtt+XkeUkLReA
-X-ME-Proxy: <xmx:y6UWa2niXhJNJJlftPYKiahewb88oJjnFHDm88T13rH_pbmQZekidw>
-    <xmx:y6UWaxj-DdAJW3VKrScsYJbdSduPeE8gFAzGnkNo4aTOeK5mtXBA8w>
-    <xmx:y6UWa-caIn88YmvBOI9xES_ZYclVT1SuDaPhQs7-7aUK8zpRrMVSFg>
-    <xmx:y6UWaxhuksjr2syiOK3IWsI0jWw0p-MRMdASR5hmDlhT5bX_hdaEyA>
-    <xmx:y6UWa2w_2KnhsNuJJ60WNXNEVeeZGMRjpLapigorNzS18TabbSruIjjb>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EA9962F8005C; Mon,  7 Dec 2026 07:25:45 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796646627;
+	bh=xJROqQ9c7y8Phbhg1yz+mLQ7YmvyPJ/h4XDOBGtbM1E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j39xRcLtykchEby38KrmFlpfeYkBbx3Rec2qieXkg1fegpR2DSQ3FXuVINQlFt7cL
+	 ZD/Pfce8iynWrJtFctqGh7bP0NUEsIOl48Ra8ocJ5FgDVngGHG7YSOYSkr25Ccsq1B
+	 CdNNmoj1g/uUV/5uky+xNpwkEqWcTUo4IvWKH10+rJAP2YSlnFbdyJBE+goSOkyzQ1
+	 H/uNoVEziyjW6oYdv40pGdtCdby8BnbyzxDE8dpBZ+BH9NXR6dI1ZEwnoOLjXPEOoA
+	 DT3omqyJ6iU1OFxA8zIPjN4OEaisqH0Wp8bEonq33YOi7YxZU/86+r8oC2FgYuKZ4c
+	 j4WvDCowEzygQ==
+Date: Mon, 7 Dec 2026 12:30:23 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Revert "ASoC: cpcap: use the platform OF node setter"
+Message-ID: <00293d5d-3cfd-47c2-a091-1f9fb21807ac@sirena.org.uk>
+References: <20261204-cpcap-revert-7c77abb58d64-yigejiang86@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -77,38 +59,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 13:25:21 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Takashi Iwai" <tiwai@suse.com>, "Jaroslav Kysela" <perex@perex.cz>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
-Cc: linux-sound@vger.kernel.org, linux-mips@vger.kernel.org
-Message-Id: <31cb951a-bc28-41f7-ae8f-87413a26eeaf@app.fastmail.com>
-Subject: ice1724: identifying the SGI Tezro's on-board VT1724 (no EEPROM)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Hi Takashi, Jaroslav and Thomas,
-
-The SGI Tezro tower has an on-board VT1724 with one AC'97 codec and no
-EEPROM, so it reports the chip's own subsystem ID, 1412:1724, and
-ice1724 sets it up as a Chaintech AV-710. With a "tezro" model and a
-matching EEPROM image it works, so the question is how to select it.
-
-I could match it ahead of the AV-710 under #ifdef CONFIG_SGI_IP27, but
-that puts a platform #ifdef in a PCI driver and turns any AV-710 in an
-IP27 or IP35 slot into a Tezro. I could also take "no EEPROM" to mean
-Tezro, but I don't know whether every AV-710 has one.
-
-I'd rather do it on the platform side: the IP35 code knows a Tezro
-tower before PCI is scanned, and the chip is always at the same place,
-so a header fixup could give just that device an SGI subsystem ID
-(vendor 0x10a9). ice1724 would then need to use
-pci->subsystem_vendor/subsystem_device instead of re-reading config
-space, and the Tezro becomes an ordinary table entry.
-
-Would that work for you? Thomas, would such a fixup be fine in the
-IP27 code once the IP35 support is in?
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jEagsOB9Zj1wM8CJ"
+Content-Disposition: inline
+In-Reply-To: <20261204-cpcap-revert-7c77abb58d64-yigejiang86@gmail.com>
+X-Cookie: Mother Earth is not flat!
 
 
-Thanks,
-Imre
+--jEagsOB9Zj1wM8CJ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Mon, Dec 07, 2026 at 04:46:24PM +0800, Yige Jiang wrote:
+> This reverts commit df67373b0eec5a614b4139974e53f6b61181b47d.
+
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
+
+Please include human readable descriptions of things like commits and
+issues being discussed in e-mail in your mails, this makes them much
+easier for humans to read especially when they have no internet access.
+I do frequently catch up on my mail on flights or while otherwise
+travelling so this is even more pressing for me than just being about
+making things a bit easier to read.
+
+--jEagsOB9Zj1wM8CJ
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWpt4ACgkQJNaLcl1U
+h9Bgrwf/WgnX4HnrhYzX/6xSwGCU+qYm93f0lnmIl/ysd0oSA+XB9IdQDQwdV9Wm
+EkDmzNjfT+kp79IaZiyXbhBmBrDbAm2fCyASFIxhjdeLfNFPV29zLGTy7xGhjobg
+Fe/wT+kI0QanMeuLThHYhJ6HD56T1TLFq76ntniVqDOSM+KXZfozpPj2XmzyswjC
+8TE76UBUturkRN6zO9Am/CqV1Z6Y87JZ7Rx2m+ADzMHtXznEnltu1HlKoQy6gy3q
+fpbNahiz4NdDagUdxMtO0NWr/Gv8fVA9qd7WpA49cqthPcNOJkDVUNsz6W9Jx7tX
+/uHWt7npfqrqTqencIH2oDTRXznLog==
+=UneB
+-----END PGP SIGNATURE-----
+
+--jEagsOB9Zj1wM8CJ--
