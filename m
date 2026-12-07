@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633679;
-	b=JUbbHArUdnTGtfowh8Wsgn9o8r3A0qHid59Tky11oj6Rlmq/HGx2+vOW/371YI/XQcFb
-	 7fUKwrnH1T8145rboAFVHyjLWI4AqBiAUGqJtMnW4iDwH5wjFIFclAUb+TUDdOXNWFsDK
-	 /hKaMkBjbIGwMynL3u6k+o51zXuAt/YP1JkmTI2xd3tQkxQeVGut1PxKurSZsf9MRYstS
-	 Dv4h64qr7e+fNDGoIFrmWx5BYzr9HrgoMGshKi6BlZbDFl6PHXzOPJZC2+JzO72zZeMtA
-	 lx0avxGMK0j0rIoUMqcXPzDYhW7L6McTjMK9Yxk9LxYaqylYk8Os9LJRRbM+gC9yB6g==
+	t=1796633715;
+	b=IHK+yNJdLrWAVcp99aCWsdOWYydylSxc5UNO9Xjy2Egeb/F437pf7Yixv8JxoM/p3Fdw
+	 Z1dJiyC1PNvGg5aR9A7lHkDIp/5jFlZ64PkLAywLlRWFaZ75JsuA3ibH6GCyfN54tC9ux
+	 C3EzSVGzLpSpHlGGMMxrns+YthOVAc/F27eHZ1Nu5rg400cBsrLhfsySI5q72exC6IGGe
+	 gzp1fCCKi609FTTyNUTqwfFvWcyR/Cjia+NPEs5XhMtld2UGQiSvSamYiqv7y8qGWadDH
+	 v3SOyrqjtmfnnft9bH0HLHM0CVEtZ6MWwVbZxM+6GyyaxRwiDDkgy0palsjyY6Dwszw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633715;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
 	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
-	b=eneY1p2zzrBXNftK0ZHJKT1imoXYza4U1CX7vj6lzsQkn/89jE0VcFIE48RnePcensld
-	 8Tq1oJNw8KzAIBC1mI8YNOjrszAenzTxXBjSeCtXx5hJMywz24IxOqWhy1hQgEtLKyY2n
-	 o33FTxEMA5pszSIwVejC8f2NB9g8jgUIHW7ZpghWH8DDBP0JcRz3hfNONYB1H74Lnf8GA
-	 pPlfWr+HAkCbOapYaM/b7YKGAQFHJmevSdwOLs93ViflS9tz45DkQZodMbLzJ8x1Sexq0
-	 yE96q6SfHJs2Vatx5UqlZ2bJ41dd9DNNeVi1448sKR5OzogwMdLIgivH03YMgKydzqA==
+	bh=ZwxigZyRln6aN+iwQPWROCqCZlelU3rFAJMTBbFF/OY=;
+	b=b2XlLP0aWI3cSbpJUTyXYbt6DPfUy8EFTxZv1tcIYzHbaAotC/le9XwkK1YRECxKxtJZ
+	 Ogjxd0bGJ4RuRgTaGnqJRqYN06g6UnMo7fG7WEkZMDlSvmdvRVDFpVEIFhx9EekPCpe6N
+	 U2XWJ2yqZ1J8Tcr+u5CZUGN7sdwViWqzx2r01FkMrz/xmSFtlayEc3HAN/rcI4RiGSyIm
+	 6Bti6jF/hg67sVEXagTecl91lNTXRAHjqUfeXSptjvLO7fg60uV3YYF4K97S59y7gQhFa
+	 R3o8YkTNXvQF16pS6O8HVnbjBL9kWnSCXoCBlGEMRuu8dTXdABIYN+Ai666z1ouUQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZamWTVyM;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ta1DFDHK;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB4F606A6AF
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB4F606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DF4606A324
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19DF4606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZamWTVyM
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so23488895e9.3
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 00:54:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ta1DFDHK
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491846221ffso2692071f8f.3
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 00:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796633677; x=1797238477; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796633712; x=1797238512; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
-        b=ZamWTVyMgju2Wuvp5Om3atuLIO5eYYDoxXqhh2XIdfWR4uZp+BJcCQjj3qxqVkwcd5
-         qA+Acs9dMgLqfZ+9QSK/nqssB9uWOzIGuoU7jwOgthh5J2ZH7Wgip70ZViqbJ6M++t5r
-         mdcJMSYdHKOYQEM+aviVEWzMcLTPF7fLGkv5HT+i6Ukxvk0k+qndqkN0J0yqGEOtcZhv
-         dgw0n/o5+aSJky7HWendehhbBIF1g9wIHES6C8Vz5p1JOKw+z4MdrqqzgYKBLMY3WMte
-         mLLJW6aqu0dAYYXCBTEFkDewkOzIjWCZqQUBMLdB1jN0XcETL0QqG//90wWkOgqkTF+r
-         EMDQ==
+        bh=ZwxigZyRln6aN+iwQPWROCqCZlelU3rFAJMTBbFF/OY=;
+        b=ta1DFDHKtHoYz+BzPwLhd2rm6AKz0DpbGZCzw9EepIvknvK5XTFv1jVdRfBh4m1Cma
+         U2s2JIEQChnrQeykQKSTIn7wLW5XhQrZiPOvEtekCOXiusIFTQzYfAqfyqaXKBWZZQAA
+         XCwf2i0iA2w8LB5A7q2izXhoUTZZ9bpUbpXRMO+Am9eLeZIjAMj4jWevs1Ex/RH3JLfw
+         xnwmqjDZvUmf85wHhWysH8rbPwmzujBehIyGPct+77HudOO6yRLW+xQT8V7f0seWKmk7
+         aIiso5K5PLq+nHN6Rqw5+nvn3G+UVBzfbluhF0U8DKiYW23Za2C3gi1ZuxekA9T+FcPU
+         Y/Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633677; x=1797238477;
+        d=1e100.net; s=20260707; t=1796633712; x=1797238512;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
-        b=tvy2CeB2nvrORkslOEFtUXKdRGn4ejIfUMvYPO/XbgypkexVHeIjvKD3lEpAV9IZ/S
-         3mwBSGx8bvDukerTgsm9gnFfV1XFWBH1wRfDYVhG8ssshATPfMQMxTE8TnDxQTJiU2qe
-         sxIIje1pN274Pts4rneXzkxn3ErF+3Ch0LtadXRQ7zgptfR/jZiYNZb6Bg0QewEP4Oqj
-         LHUcGCwFK4lnS2Y4+EgqcOKfZsiMVzNpUVgs0mqZYG7fesAMI0FpBzQK2UNAikrL/23y
-         wESvvnI7OFcEYXCQr/x8ojgzQvsAjrPCmSTxk0BQXWTeb43LvkJfyqfZPZQfoY5pgm14
-         QzZg==
-X-Gm-Message-State: APuU4Z+XrcK8lSvFATKqkttBY4OOoz/GSZGcuvssHBtFVQpo77msV/bV
-	hfzO3H/5q4SEvysDWCSYUJu/s1B8JehfHIa7LQpugCDB4aUYUc5HSVKR2pSa3tEkT+I=
-X-Gm-Gg: AZFdTZduQk9RfqSD3aN5itVOC/Cn+fxGH0SVF9ej/ytgtOxVCaAQ8sh95QDHYbWhanw
-	MjSRcfI8Xc3tREqQF3aSBbLvjEPnAgpcG9pcgnSVHQuNzci0iIIDhtzpj8dc4F64zwd84LsUO+c
-	aauSr9e9AKUDFornWL7jYj2szyWun/r5sL7oeemLmJP7N0xePmHckI2plbTWHH4YrGPiCQ6iI7Z
-	aqX/pruE017URkQzm9qDh9MFqZqGBBVVHaj4vfTEJoSNZDD/I/+tsnEWkZgYWxbw6sWiNcs5hf9
-	jhlTZSlfN0KHxus48o/BYXYQBVQ+EW1gd04jLVL+Es3DnsZrG7PfzaPDrNzTlg8ZZYXf2gIy59h
-	YDjeZQ+8n48VX2mp6tbB4ZmPvGiqT3yX5L+hjU+mpYCpsCu7zGDQRLIMnk84l/MnXduOQ9Sv3T3
-	2OCCUctyxH6ls8Cp820hr8d2gWFOOgraUffW8nTK8/ES1WRgXBUDNGDqNSFVRnm4O9EAe+BJ6i7
-	Xtn8t8KOona1JtG3LDKrak+gqNLdF/3hPTdWZHULkS5gZcE2Ejde1ERjUMXAEu7ehnvCJF4BKEg
-	wPl1kMVnD54UfKzMFOTMjtWpGt7rCxPrkd97etXcszNby92V2brhHzlwj/ilI+KQgH6f6Bz+/wH
-	5XglO
-X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr174283865e9.25.1796633677041;
-        Mon, 07 Dec 2026 00:54:37 -0800 (PST)
+        bh=ZwxigZyRln6aN+iwQPWROCqCZlelU3rFAJMTBbFF/OY=;
+        b=kXlaPx8BHzxHhebyxGiQB6chRPxxQlq6pjxO1JgI0Ibysm4YlSo08pH2QXbwnt+s7a
+         k4I4XiDSBMVDwJACkmoyAWCH4aFD2+cRnq0NgYUtHKRUIWIxMuA5vEYhgFuLkRfecL1J
+         nPRdVYsdtBQZmwfE1EBD6RjSdL/BOcKajDRnE8luTrnS2c2FthhS94FdcU9MOZ5Rjx4V
+         J6Qm2EpPE3PgitSw/Q1igkCyN7rsizPLpuc9xnrqELlIu487ARE4X8cfm/FFCjxYRRhy
+         pzAWZNjA2TGtS0DA75OZ9Iu7l1KY/ZyC36eUvHl7TlxN+besDbPBMP901tYFiqjTLP1k
+         m29w==
+X-Gm-Message-State: AB4q+uE/lbO6iJZIAs2Yi6+ROaaBNyIGU9I6nyUqBK9U6Q6AxWoqupLQ
+	Nfa3CA3uuHIPmqFxx7cBeeadvHjW409QOe0DHIXEByh5UIZHKKt4xtIWslYjL1xTZH4=
+X-Gm-Gg: AZFdTZfwD4MdcqDMzIp57kDAHk3xnOy7j5rhmi0rf+MI3DVROuPN7h+IzdZQ7fydjDF
+	PtHwX6pM5Ufnoj2MOds1ZC9reRqSYZJA6yB6Zn4M3Ovr4h4c64GSrYumHxJGl+IP+65NDCa5c8f
+	evcCyyW9qq9z++h1H3LHS08B6DTVxO3QCTet4aANhKIsN8qrCRKedrehcKzJc/2LIcaZryvuaOa
+	uoen38upPwuZumqc7sT4AXWZio/yVgYxnWQ6RjvvIe1wWrTT/pvtk5tEWjnqJ5qER84v3wehmuD
+	d8ee+zsd78Pcih5CQWln/EbMWYaS/A+sy5UogcMkx3qoXCol85N81UyPmTKrA1BxIfGWz1SxUeM
+	xC2nyMDp88oJR9k7ddEmvuhpefugR8f3TMVrTnBlM0T/i90L30aUPh9QlIyiz0TQ6MaV+9gw6ZA
+	4FiRwdva4TSoK8H6XiSl56pc7u6Xluw/NflVC51llawcpGga6NG0l6Wh5MACpnXkf70T3Rfb5YB
+	Es/xfHv1ie24Ju8tbDOJKl2cgTAI8OT2mJ8vw41v+5bwnK7iLhHiWedCxYzHjpXQPr4tF+J4woL
+	lPYOWyk/7YqDc3h4Z2Ou+BQQVHOjr3XfE00Vt4Gd204X385YtzmxzTiXDzQNSwAiVThfwKWhfpf
+	es7+NZga2qaG9F6X2EzurPFQn9LM=
+X-Received: by 2002:a05:6000:288e:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4d1e263e8f0mr20456860f8f.4.1796633712285;
+        Mon, 07 Dec 2026 00:55:12 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:d450:3fe:c800:52b4? ([2a01:e0a:106d:1080:d450:3fe:c800:52b4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17db8d5sm84025705e9.4.2026.12.07.00.54.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm22630267f8f.43.2026.12.07.00.55.11
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:54:36 -0800 (PST)
-Message-ID: <818676f6-eef9-4ba0-a6dc-56fa1b23a835@linaro.org>
-Date: Mon, 7 Dec 2026 09:54:36 +0100
+        Mon, 07 Dec 2026 00:55:11 -0800 (PST)
+Message-ID: <3424ccbb-6d8f-47b0-b1a8-1919dbcf0c37@linaro.org>
+Date: Mon, 7 Dec 2026 09:55:11 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,14 +95,14 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 18/19] ASoC: qcom: sdw: allow LPASS_CDC_DMA_WSA_RX0 as
- soundwire dai
+Subject: Re: [PATCH v3 19/19] ASoC: qcom: sc8280xp: allow using the sc8280xp
+ card with lpass-cpu
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-18-8384ef0ac751@linaro.org>
- <sashiko-outbox-250349@kernel.org>
+ <20261204-topic-sm8650-el2-v3-19-8384ef0ac751@linaro.org>
+ <sashiko-outbox-250356@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -129,116 +129,178 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <sashiko-outbox-250349@kernel.org>
+In-Reply-To: <sashiko-outbox-250356@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 18:52, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On 12/4/26 18:54, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] ASoC: qcom: sdw: qcom_snd_is_dsp_bypass_link() misclassifies
->    QAIF links
-> - [High] ASoC: qcom: sleep in atomic trigger context on
->    LPASS_CDC_DMA_WSA_RX0
+> - [High] ASoC: qcom: sc8280xp: unreachable DSP bypass branch in
+>    sc8280xp_add_be_ops()
+> - [High] ASoC: qcom: common: qcom_snd_wcd_jack_setup() breaks Shikra
+>    QAIF WCD jack
+> - [Medium] ASoC: qcom: sc8280xp: missing WCD jack cleanup on DSP Bypass
+>    link exit
 > --
 > 
-> commit 901b97812de99037ffb2d847d92ed32893b5f329
+> commit dace9fcff95da852db0ba7dfceee710b6ccfd008
 > Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> ASoC: qcom: sdw: allow LPASS_CDC_DMA_WSA_RX0 as soundwire dai
+> ASoC: qcom: sc8280xp: allow using the sc8280xp card with lpass-cpu
 > 
-> This commit adds qcom_snd_is_dsp_bypass_link() to identify DSP bypass
-> links and restricts LPASS CPU DAI ID matching in qcom_snd_is_sdw_dai() to
-> those links, while also adding LPASS_CDC_DMA_WSA_RX0 as a SoundWire DAI.
+> This commit adds LPASS CPU DAI init and ops callbacks to the sc8280xp
+> machine driver for non-DPCM DSP bypass links, and extends
+> qcom_snd_wcd_jack_setup() to attach the WCD headset jack on LPASS TX
+> codec DMA DAIs.
 > 
->> diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
->> index 37b185a4968f3..1af9c32505e61 100644
->> --- a/sound/soc/qcom/common.h
->> +++ b/sound/soc/qcom/common.h
->> @@ -32,5 +32,14 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
->>   int qcom_snd_dp_jack_setup(struct snd_soc_pcm_runtime *rtd,
->>   			   struct snd_soc_jack *dp_jack, int id);
+>> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+>> index 77845d43c2194..4b7cda8070b30 100644
+>> --- a/sound/soc/qcom/common.c
+>> +++ b/sound/soc/qcom/common.c
+> 
+> [ ... ]
+> 
+>> @@ -420,26 +421,36 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
+>>   	if (rval)
+>>   		return rval;
 >>   
->> +/*
->> + * DSP Bypass links (lpass-cpu) are neither DPCM frontends nor backends,
->> + * their cpu dai ids overlap with the DSP dai ids.
->> + */
->> +static inline bool qcom_snd_is_dsp_bypass_link(struct snd_soc_pcm_runtime *rtd)
->> +{
->> +	return !rtd->dai_link->no_pcm && !rtd->dai_link->dynamic;
->> +}
-> 
-> [Severity: High]
-> Can qcom_snd_is_dsp_bypass_link() misclassify non-DSP QAIF links as
-> lpass-cpu links?
-> 
-> qcom_snd_parse_of() leaves both no_pcm and dynamic as 0 for any plain
-> CPU-to-codec DT link without a platform node, which includes QAIF links
-> such as shikra_qaif_cpu_dai_driver in sound/soc/qcom/qaif-shikra.c.
-> Unlike lpass-cpu, QAIF registers its SoundWire DAIs using
-> qcom,q6dsp-lpass-ports.h IDs (RX_CODEC_DMA_RX_0, RX_CODEC_DMA_RX_1,
-> VA_CODEC_DMA_TX_1), and sc8280xp_add_be_ops() attaches sc8280xp_be_ops to
-> those links.
-> 
-> Because qcom_snd_is_dsp_bypass_link() returns true for QAIF links,
-> qcom_snd_is_sdw_dai() returns false in its default branch without reaching
-> the second switch.  qcom_snd_sdw_startup() then returns early without
-> allocating or setting sruntime, causing a NULL pointer dereference during
-> hw_params in qcom_swrm_hw_params() -> qcom_swrm_stream_alloc_ports() (and
-> in slave codec hw_params via sdw_stream_add_slave() ->
-> sdw_master_rt_find()).
-> 
-> Identifying the lpass-cpu component/driver directly rather than inferring
-> the DAI ID namespace from !no_pcm && !dynamic would avoid breaking QAIF
-> links.
-
-Yes this is an issue when I rebased, I need to fix this.
-
-> 
->> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
->> index e19adb7c750b0..b071d2a797885 100644
->> --- a/sound/soc/qcom/sdw.c
->> +++ b/sound/soc/qcom/sdw.c
->> @@ -6,10 +6,25 @@
->>   #include <dt-bindings/sound/qcom,q6afe.h>
->>   #include <linux/module.h>
->>   #include <sound/soc.h>
->> +#include "common.h"
->>   #include "sdw.h"
->>   
->> -static bool qcom_snd_is_sdw_dai(int id)
->> +static bool qcom_snd_is_sdw_dai(struct snd_soc_pcm_runtime *rtd)
->>   {
->> +	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
->> +
->> +	/* DSP Bypass usecase, cpu dai ids overlap with DSP dai ids */
+>> -	switch (cpu_dai->id) {
+>> -	case LPI_MI2S_RX_0:
+>> -	case TX_CODEC_DMA_TX_0:
+>> -	case TX_CODEC_DMA_TX_1:
+>> -	case TX_CODEC_DMA_TX_2:
+>> -	case TX_CODEC_DMA_TX_3:
+>> -	case VA_CODEC_DMA_TX_1:
+>> -		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+>> -			rval = snd_soc_component_set_jack(codec_dai->component,
+>> -							  jack, NULL);
+>> -			if (rval != 0 && rval != -ENOTSUPP) {
+>> -				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+>> -				return rval;
+>> -			}
 >> +	if (qcom_snd_is_dsp_bypass_link(rtd)) {
->> +		switch (id) {
->> +		case LPASS_CDC_DMA_TX3:
->> +		case LPASS_CDC_DMA_RX0:
->> +		case LPASS_CDC_DMA_WSA_RX0:
->> +			return true;
+>> +		switch (cpu_dai->id) {
+>> +		case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3:
+>> +			break;
 >> +		default:
->> +			return false;
+>> +			return 0;
 >> +		}
+>> +	} else {
+>> +		switch (cpu_dai->id) {
+>> +		case LPI_MI2S_RX_0:
+>> +		case TX_CODEC_DMA_TX_0:
+>> +		case TX_CODEC_DMA_TX_1:
+>> +		case TX_CODEC_DMA_TX_2:
+>> +		case TX_CODEC_DMA_TX_3:
+>> +		case VA_CODEC_DMA_TX_1:
+>> +			break;
+>> +		default:
+>> +			return 0;
+>>   		}
 >> +	}
+>>   
+>> -		break;
+>> -	default:
+>> -		break;
+>> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+>> +		rval = snd_soc_component_set_jack(codec_dai->component,
+>> +						  jack, NULL);
+>> +		if (rval != 0 && rval != -ENOTSUPP) {
+>> +			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+>> +			return rval;
+>> +		}
+>>   	}
+>> +
+>>   	return 0;
+>>   }
 > 
 > [Severity: High]
-> Does enabling LPASS_CDC_DMA_WSA_RX0 on DSP bypass links trigger sleeping
-> in atomic context during PCM trigger?
+> Does splitting on qcom_snd_is_dsp_bypass_link() regress WCD headset jack
+> setup on Shikra QAIF cards?
 > 
-> qcom_snd_parse_of() only sets link->nonatomic = 1 for DPCM links, so DSP
-> bypass links remain atomic and ALSA holds spin_lock_irq across
-> soc_pcm_trigger().  lpass_platform_wsaif_irq() can also reach
-> soc_pcm_trigger(STOP) in hardirq context on DMA XRUN or error interrupts
-> via snd_pcm_stop_xrun() and snd_pcm_stop().
+> qcom_snd_is_dsp_bypass_link() returns true whenever neither no_pcm nor
+> dynamic is set.  Shikra cards (qcom,shikra-cqm-sndcard and
+> qcom,shikra-cqs-sndcard) also use plain CPU-to-codec links with no
+> platform node, so both flags are zero, yet qaif-shikra.c uses Q6DSP DAI
+> IDs including VA_CODEC_DMA_TX_1 from commit 6d2524f0d360 ("ASoC: qcom:
+> sc8280xp: add backend handling for Shikra sound cards").  With this
+> change, VA_CODEC_DMA_TX_1 takes the bypass branch, misses
+> LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3, and returns without calling
+> snd_soc_component_set_jack(), leaving the headset jack detached.
+
+Yes I missed the Shrika changeset and I need to fix it.
+
 > 
-> soc_pcm_trigger() -> snd_soc_pcm_dai_trigger() calls
-> snd_soc_dai_digital_mute() for codecs with .mute_unmute_on_trigger = true,
-> which both wsa884x and wsa883x set.  Their mute_stream callbacks perform
-> SoundWire regmap writes (regmap_update_bits() -> sdw_transfer()), which
-> acquire sleeping mutexes (map->mutex and bus->msg_lock) and wait for bus
-> transfers while atomic or in hardirq context.
+>> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+>> index f655b3ae1d5bf..89f14d4350059 100644
+>> --- a/sound/soc/qcom/sc8280xp.c
+>> +++ b/sound/soc/qcom/sc8280xp.c
+> 
+> [ ... ]
+> 
+>> @@ -570,6 +654,10 @@ static void sc8280xp_add_be_ops(struct snd_soc_card *card)
+>>   			link->exit = sc8280xp_snd_exit;
+>>   			link->be_hw_params_fixup = sc8280xp_be_hw_params_fixup;
+>>   			link->ops = &sc8280xp_be_ops;
+>> +		} else if (!link->dynamic) {
+>> +			/* DSP Bypass link, neither a DPCM frontend nor a backend */
+>> +			link->init = sc8280xp_lpass_snd_init;
+>> +			link->ops = &sc8280xp_lpass_ops;
+>>   		}
+>>   	}
+>>   }
+> 
+> [Severity: High]
+> Is this new else if (!link->dynamic) branch unreachable dead code?
+> 
+> The preceding condition in sc8280xp_add_be_ops() already matches every
+> link where !link->dynamic is true:
+> 
+> sound/soc/qcom/sc8280xp.c:sc8280xp_add_be_ops() {
+> 	...
+> 		if (link->no_pcm == 1 || !link->dynamic) {
+> 			link->init = sc8280xp_snd_init;
+> 			link->exit = sc8280xp_snd_exit;
+> 			link->be_hw_params_fixup = sc8280xp_be_hw_params_fixup;
+> 			link->ops = &sc8280xp_be_ops;
+> 		} else if (!link->dynamic) {
+> 	...
+> }
+> 
+> Because sc8280xp_lpass_snd_init() and sc8280xp_lpass_ops are never
+> attached, lpass-cpu links keep using sc8280xp_snd_init() and
+> sc8280xp_be_ops.  Due to overlapping DAI IDs, LPASS_CDC_DMA_TX0..TX3
+> collide with PRIMARY_MI2S_RX ... QUATERNARY_MI2S_TX in
+> sc8280xp_snd_hw_params() and fail hw_params with -ENOTSUPP when
+> mi2s_mclk_enable or mi2s_bclk_enable is set (lpass-cdc-dma DAIs have no
+> set_sysclk), while LPASS_CDC_DMA_WSA_RX0..1 skip the speaker volume
+> limits and LPASS_DP_RX skips DP jack setup.
+> 
+> Simply dropping || !link->dynamic from the first if would regress Shikra
+> QAIF cards from commit 6d2524f0d360 ("ASoC: qcom: sc8280xp: add backend
+> handling for Shikra sound cards"), which also have !no_pcm && !dynamic
+> links using Q6DSP DAI IDs, so lpass-cpu links need to be distinguished
+> from qaif-cpu links explicitly.
+> 
+> [Severity: Medium]
+> Can omitting link->exit for DSP bypass links cause a use-after-free on
+> data->jack.jack after card unbind and rebind?
+> 
+> sc8280xp_snd_data is devm-allocated on the card platform device, so
+> data->jack and data->jack_setup survive snd_soc_card_unbind() and
+> snd_soc_card_rebind() (for example on component unregister/re-register or
+> bind rollback).  During unbind, snd_card_free() frees data->jack.jack
+> through snd_jack_dev_free(), while data->jack_setup stays true because no
+> link->exit callback resets it (and sc8280xp_snd_exit() only clears it for
+> SC8280XP_JACK_SETUP_CODEC).
+> 
+> When the card rebinds, sc8280xp_lpass_snd_init() ->
+> qcom_snd_wcd_jack_setup() -> qcom_snd_headset_jack_init() skips
+> recreating data->jack.jack because data->jack_setup is still true, and
+> re-attaches the dangling &data->jack to the WCD codec.  The next headset
+> jack event in snd_soc_jack_report() -> snd_jack_report() then
+> dereferences the freed struct snd_jack.
 > 
 
-This is a pre-existing issue that need to be fixed in a separate patchset.
+Yes I missed the Shrika changeset and I need to fix it.
