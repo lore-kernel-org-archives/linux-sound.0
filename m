@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654802;
-	b=mZsAYGvmA48XDvk6WN7Den3MHiiHw2n542x++1KnPXpNkuj8kY5BzPlR71ToI2kT997m
-	 Ra2it276XQrR3xWP7Jg7XJ5n1qPxBz9DFUru/RcX6Dr+pMZ1rlDQhLmP26E4yfdfsjunq
-	 p6tj4hOuqoU9N23p5cQMspIyvgi/iSu++MnbGrKz3bVZ72LjLnso63zf0J6r3eDF3qqWS
-	 GsmN/SEKF+Qi0/gfiNQrz3o0JKRvGcVmH39ytMUUBCJz908l9rdd08IDW/Six3i2Ldb89
-	 hpjFopDqLyJzlB34cnXsOiyb3Ja1SikLtIYuqe4b4uXNNaYgScEbjinmC835cA38kAg==
+	t=1796654821;
+	b=dguBbopwi11CEyy7lplZwPu9mIElFeqovbp4A2gLKiq1NWmeeTIfNcBlUOXjBgauonKz
+	 cR8/wjFhX4LAbyAAjfzIDUrx3gwCYRZ/d8YJvVHgOeTyOfNKeR52hwQRvGzkz/PFSmsgX
+	 FzKnTSI699XVsCpTwve+dWvTlalEGkHjokw97PVAsI3ZlWjUT+bl28VGViv3RCGGw7/fa
+	 PvPLkwNSDAYSyboxOxJUJQAcYAaw2ZUg+u5sFjeUDA7xJRFx3yUovVFAjEFD+YctyyCT3
+	 6iWpZllbqBntReE+G1/OtpAx/MqMm/C2eavccHdfpptZzHGzjN6nejgycS3p2QbHQZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654821;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b4sCen9k0SW+vIc5XrbQ6Msx/ZAq6i2N0LGUnOGHI/c=;
-	b=a71rAPT++VcA1hJbfUH1bGXWSfaNVSCjWY8A+tuDdctBtEpsw9ReO4c9U6itnQ9AKy5q
-	 F19gaoW34mtSj98w+UUelCwea904KncWiKgtDJGriORSduae+7tezZ0etihCO3DkbEEbo
-	 IanPTcT39saDz10Sd3vS9X/iHY2SNzJYvIWQ5Ntn9MGq/XgPdBCsLmzEPT5Pif5cS9Hcn
-	 axrS85w6WejXZWpxiwTku1W2H9rL72MkDmld49T7DI12Z+Rcz9K652amH6WhYvj8XUQgc
-	 huVsW+fsXiIn9NI3ESHIm9PBRZI2HDJUH+vnD4UlMFMImSQEeSUTOpbU5TWu4PZZsrg==
+	bh=J5oKn9BYJhfPxwvTW0PiVcxs9gJcFvQUOvxDJZAcVJ4=;
+	b=Apa9uNXGH7BqytEuoU93A2WAE/5T72xNU0Rmi1xbUNO51IkcU37/caA/yd3wj/Hv41dy
+	 EpfqmfOmWbwCU/UJacpns+okmeci3IXu4+1UO5KFPRezdF8SZOBaki1DVqDwANyZZ1Qpw
+	 xOZ2h0pldU5nbO1xZ1M9B3hhDEz4NCUSyMlZn2HoGxjGXpp6M+ZjbVBXD2y6X1A2fhLEb
+	 9TkQwrpw8YuDL8BNR9PJueJBQlZVPqDSXboZaYViVH6cZi+5BgfNVEdMWVzdYcxmz7zzB
+	 RNz9Yuhs15euWBjDNckDeejwAIyKSagprg44tFCgp0m1sLsWt9uPx17z4DxvXfdI2Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8xNSesd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yT13rE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F62606A31F;
-	Mon,  7 Dec 2026 14:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F68B606A32D;
+	Mon,  7 Dec 2026 14:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8xNSesd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2867C1F00A11;
-	Mon,  7 Dec 2026 14:46:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6yT13rE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074AE1F00A14;
+	Mon,  7 Dec 2026 14:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654801;
-	bh=b4sCen9k0SW+vIc5XrbQ6Msx/ZAq6i2N0LGUnOGHI/c=;
+	s=k20260515; t=1796654820;
+	bh=J5oKn9BYJhfPxwvTW0PiVcxs9gJcFvQUOvxDJZAcVJ4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z8xNSesdm9hLPuN/oOV89+4DNKon2ovJOGwlkX8/8s3opPX+zsBUZ9n2A8NQvpnen
-	 UVzD0hVXFO0n1Cjo+JWfaOJwrvZMQuxpWiSeptAjpRYdcd9y1WjroL/tyDaQ5enUfb
-	 hc4fp7cvOWUOR3KYsdAN0r7vjI4qu0Qe12FuVgObYEpoH0vl/MI4DsMpor4nnKGgK7
-	 +1HgNBi5v1zJVnTF6diypznlUvr+68g5bIzgh5ntLm6E4rsJUIlWxgOncIgzV9zlbP
-	 5q/iflHaSPDVsW4JqKF6hoAOWVDNV5++mgzUj9Wo7ETaWGlycW96GqnDPBqpyTaxnq
-	 qhMhaxqfvx+Bg==
-Date: Mon, 7 Dec 2026 08:46:39 -0600
+	b=i6yT13rElxug0AROHUjqGAueoyUPtcgQMtCJ7MXAAkfSqmF9Ry7ybmGMZgwANMaek
+	 MGHwVvF46VWfm/jLr43nZwP6toPNxRe3w5l7m4TuaUJLo0Nl5Dzb46/uRyKuA9H9AR
+	 awRBm6Dq2AtyWmnKGFQhCNQJsgBLi3AZuWPd4Nx3+LEk5F2v+U5Qythy6aq063613p
+	 QKuZy40aAhLEW/BQQqVwtKb5ZUwIa1ZJ5QfsphBN+NG6HiftIyW1br+S3e30arEL9O
+	 BTConHgD/V/33d7WZemyHCp+arf8Ue+OaCJgdenMLvpyXSsfPwo7JUvKhEs8nbUdEI
+	 lNYP81xY5j7Nw==
+Date: Mon, 7 Dec 2026 08:46:58 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, Takashi Iwai <tiwai@suse.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+Cc: Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>, devicetree@vger.kernel.org,
+	Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-	linux-arm-msm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v1 2/2] ASoC: dt-bindings: qcom,sm8250: add Monaco Draco
+	Srinivas Kandagatla <srini@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v1 2/2] ASoC: dt-bindings: qcom,sm8250: Add lemans-draco
  sound card
-Message-ID: <179665479860.4041346.624840702312431046.robh@kernel.org>
-References: <20261123073459.2361169-1-karthik.s@oss.qualcomm.com>
- <20261123073459.2361169-3-karthik.s@oss.qualcomm.com>
+Message-ID: <179665481774.4041990.4422773451747495522.robh@kernel.org>
+References: <20261123072522.2358819-1-karthik.s@oss.qualcomm.com>
+ <20261123072522.2358819-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,11 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123073459.2361169-3-karthik.s@oss.qualcomm.com>
+In-Reply-To: <20261123072522.2358819-3-karthik.s@oss.qualcomm.com>
 
 
-On Mon, 23 Nov 2026 13:04:59 +0530, Karthik S wrote:
-> Add the qcom,qcs8300-draco-sndcard compatible string to
+On Mon, 23 Nov 2026 12:55:22 +0530, Karthik S wrote:
+> Add the qcom,qcs9100-draco-sndcard compatible string to
 > the list of supported sound card bindings.
 > 
 > Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
