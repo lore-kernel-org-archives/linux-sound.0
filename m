@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650308;
-	b=u3R4iRU2JHU0SlWi5fn7tRtkS8PiiPoyk/7TSyFBwp1dnKi4NsjAVGjyJqO8O2SNH5pq
-	 XbXmV5G05PvlGoTrkjE9y3Vi3Mbq5tIrcPoMuC3hhXZH4RNY/7750MNJhOc88Dk/5VtuA
-	 TkPfKTJpHEBa/28bG2YDDPlWZ3XiTUJ7VzLm0/3D6xxyLVHbSm1QJX/0g7ZNKTvCuetDi
-	 TT3slIM/gKNOeNmBv1AC0RUItjGW9xnOxN5/4j8yV1HThYflx5Qen6PG3wdQckYCai/BX
-	 0JlocY/g3Y6Psa/8j3D3xcGd2NG9wTQ5UewnOZDeBKUvGSWTOdx8vjZQYa17EpekTxA==
+	t=1796651033;
+	b=5EQ2RySH7xZWdxYNxoltA6ssqG3wQUHcbzwbIwvrP1B2E04gRO7UoFXAcfn7XnJVk6wS
+	 oWWNv90D0HA2ixJEHqXhZNJt2bvC5jsQ/FRaJYXd0vaEpc6pxeYiXTx0qYI4SqI53NDZ9
+	 dhnDkmtCTXK6UOb78tAGO2h2JxwjBivmS7hXtq7XhEiqTuLisMndkY9sf23TWr4cDGx/7
+	 j9GnI/4HBQ3/Ex8tkJQq2yRMauPxASp0UMpwUbhIK5LRz403lAbcuHizT7SQ9Fj6eEnAf
+	 HzZHJ48Eb28FmRFOwJ5xOg0Pa1CaTt/iNzWWLvWg0QEUANREHp8o0Ukote9Z9M1NYIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650308;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=x2ZBWSCikbFpkvIqGSEJ4UA5IMFk1JPxkT+SCb3beXU=;
-	b=AdMZLR/wC0WvL+AtQyKXxmjd+lc1zpk+qH+ZUqQ6oh/8AJ4YBTcOcib9lXmeOMwWUNaZ
-	 C07t/UKzNtW/xxHyw1YS7WdeSk51WenO44r4ZGgNsJuy4yeK1O9pWn/yBeuD3qiS6m7fI
-	 ON3JCL7oEd0vjsa0peniAkWwnhP76MajECIUO0SeDRPWWgUqd4asRB17EuKd1/ePQ8tZd
-	 JCdbq9xY3mXXzbmJf+T6iwiHqv9v+dklgR1Oj0kTrFou616g8oiYMxcMC0qSApWNSAd6C
-	 ip7KUqlYkTXibKnu9xA7lWBsPfc5DVrCRn42gs/Y/wczR7hZRfvsufrqTeuFX0geCrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651033;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=l2hAPtMURGYxAFtOZBkO0fzWhtYJVjDarBkRHChlKpA=;
+	b=SrmpjxWxbW19dezrpD2PIv2MRathHNI/1a/aXh3polGDdV1T08hq4fnRM7bWUt6zzVL2
+	 vMzzL/Q8Cw2K+etYQ5XwOpfee/JrgK6djdn1Wd19Kypdo4mY5QjSdFi0bWqRgk0+sdjCH
+	 BbvxtxDGA5c+tQFBHAQ6HxC80nnExJEZDzK9QDdHCNbzJKxXHgUZ4nCWzVh0Af8rfCWjE
+	 Bdtme1+Exb/GKsN/KszemC9d4HR30N02FlAGQSatmPMR6LkOXgV++PCVTJXtNuNlML7Me
+	 Yz8HlVTLcW5cc/ec6S4OtHFH2GbHADNBqs9s3DTB/7fNnUmuRN7yIvi+mvc145lEe+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A43s3k73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6dof605;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C676606A31D;
-	Mon,  7 Dec 2026 13:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906D7606A33D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 13:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A43s3k73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCE71F00936;
-	Mon,  7 Dec 2026 13:31:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6dof605
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484D31F00A11;
+	Mon,  7 Dec 2026 13:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650307;
-	bh=x2ZBWSCikbFpkvIqGSEJ4UA5IMFk1JPxkT+SCb3beXU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A43s3k737autPQ26lNbQWpvM8wGFvrMF3pulsf9FMMiJbIPNGfUuEY0aB5D2S/rpM
-	 HMwolxfqOb4ZyeWauXDFLKH/xVJV7Qn0zPCYmFec1jkLVGUPwIdwh3sj9YwaAELPjw
-	 8M/yNJ1npg5ODG3GlN9bIS0uocZryWax9632S9VSdDSrlppMvrAeah4FxiXzmWyTGb
-	 vjDiZJ4n1bvP9+wxZxdKPFFMrcaCiuW+JFAJQKf6qu8lVvjDZgwD2ELdiP6gPraw4r
-	 2HUycHfNvUaPbXFxwpkFRMTm5rCncABSfVMdBjue2Idchf24b3S+IOz+CoGQrrHvSA
-	 8sSxPeRWbrdNw==
-Date: Mon, 7 Dec 2026 13:31:43 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: tiwai@suse.com, kees+treewide@kernel.org, ajay.nandam@oss.qualcomm.com,
-	srini@kernel.org, lgirdwood@gmail.com, perex@perex.cz,
-	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] ASoC: qdsp6: q6apm-dai: Close graph and free prtd on
- compr open error
-Message-ID: <e4fafd65-ecef-43e4-a2cb-0b8b1a3e3185@sirena.org.uk>
-References: <20261207070849.4113663-1-fuwh1120@163.com>
+	s=k20260515; t=1796651033;
+	bh=l2hAPtMURGYxAFtOZBkO0fzWhtYJVjDarBkRHChlKpA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=G6dof605mInliHZjpnkeqngnm7fZKk6+BkM+o4cEof0qkGrDctLexRtC2RmkCPhdr
+	 cIZggz6vjcaLhhmTm3A4ZPVgK6/k9tqypKUzbgWLtKgVeJTt55VTCEKdP42EpOq8kH
+	 zoGl1vPKCNDxGF33gsMbCu/nPPIMmIaR3zpUE/2L8VbKHtE1MP4QrSU//HXaVt2C/X
+	 tCPk7vS0awkvdyw6tjel3Z/ozdW8cpOuFCQk7HGoatQ2Es3vIQlgAOce8D13CgeJpb
+	 /6qSEhO8NMA7MSjfWR6YQGmrIkmUtabBO4uxwAw4GAj11vLIc2qNOoGVejoudSCGVO
+	 K+10VqC95ErvA==
+Message-ID: <sashiko-outbox-254164@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/6] ASoC: fsl_micfil: Check regmap_read() return value
+ in IRQ handlers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: phucduc.bui@gmail.com
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261207114143.491580-7-phucduc.bui@gmail.com>
+References: <20261207114143.491580-1-phucduc.bui@gmail.com>
+ <20261207114143.491580-7-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:43:52 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,38 +60,123 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NSUtad9h3RJk59gE"
-Content-Disposition: inline
-In-Reply-To: <20261207070849.4113663-1-fuwh1120@163.com>
-X-Cookie: Mother Earth is not flat!
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: fsl_micfil: unchecked regmap_read() in hwvad_err_isr()
+- [Medium] ASoC: fsl_micfil: unchecked reads in micfil_isr() and
+  micfil_err_isr()
+- [Low] ASoC: fsl_micfil: missing Fixes trailers in bug-fix commit
+--
 
---NSUtad9h3RJk59gE
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+commit 88ed7f997409e30762cac33aa40c1e9f940435ac
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-On Mon, Dec 07, 2026 at 03:08:49PM +0800, Wanhui Fu wrote:
-> In q6apm_dai_compr_open(), if snd_dma_alloc_pages() or
-> q6apm_dai_scm_assign() fails, the opened graph and prtd are leaked
-> because ASoC does not invoke the free callback for a failed open.
+> ASoC: fsl_micfil: Check regmap_read() return value in IRQ handlers
+>
+> The IRQs are shared, so the MICFIL interrupt handlers may run
+> while the device is runtime suspended. The regmap is then in
+> cache-only mode, so regmap_read() may fail and the status
+> register values are used uninitialized.
+>
+> Check the return value of regmap_read() and return IRQ_NONE
+> on failure.
+>
+> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 
-This doesn't apply against current code, please check and resend.
+[Severity: Low]
+This looks like a bug fix for the shared IRQ handlers.  Should this
+include:
 
---NSUtad9h3RJk59gE
-Content-Type: application/pgp-signature; name="signature.asc"
+  Fixes: 47a70e6fc9a8 ("ASoC: Add MICFIL SoC Digital Audio Interface driver=
+.")
+  Fixes: 29dbfeecab85 ("ASoC: fsl_micfil: Add Hardware Voice Activity Detec=
+tor support")
 
------BEGIN PGP SIGNATURE-----
+> diff --git a/sound/soc/fsl/fsl_micfil.c b/sound/soc/fsl/fsl_micfil.c
+> index 972ddf3a81a64..d1e7906df882a 100644
+> --- a/sound/soc/fsl/fsl_micfil.c
+> +++ b/sound/soc/fsl/fsl_micfil.c
+> @@ -1365,7 +1365,8 @@ static irqreturn_t micfil_isr(int irq, void *devid)
+>  	bool dma_enabled;
+>  	int i;
+> =20
+> -	regmap_read(micfil->regmap, REG_MICFIL_STAT, &stat_reg);
+> +	if (regmap_read(micfil->regmap, REG_MICFIL_STAT, &stat_reg))
+> +		return IRQ_NONE;
+>  	regmap_read(micfil->regmap, REG_MICFIL_CTRL1, &ctrl1_reg);
+>  	regmap_read(micfil->regmap, REG_MICFIL_FIFO_STAT, &fifo_stat_reg);
+> =20
+> @@ -1409,7 +1410,8 @@ static irqreturn_t micfil_err_isr(int irq, void *de=
+vid)
+>  	u32 out_stat_reg;
+>  	u32 stat_reg;
+> =20
+> -	regmap_read(micfil->regmap, REG_MICFIL_STAT, &stat_reg);
+> +	if (regmap_read(micfil->regmap, REG_MICFIL_STAT, &stat_reg))
+> +		return IRQ_NONE;
+> =20
+>  	if (stat_reg & MICFIL_STAT_BSY_FIL)
+>  		dev_dbg(&pdev->dev, "isr: Decimation Filter is running\n");
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWtT4ACgkQJNaLcl1U
-h9ARYQf7BNpJMrBddqtxiIOVK2gSIZZF8s51w7y5EX4D1DxcVcMO/2ZyjQnJQHBY
-NfBVxQ6RWWm/kn0WBa/ra/PK4oxpH/xVQ/fr2jyLLnoJQumwGp/M4SM38JTdetUw
-306me3FZ6dXe1d/o4/MXHH29ljsVF07Ws8aMlN1FBpAHugdUsJm499yl2lZnpTX4
-VOOtwbr/USiA8CT2HRSz9MU5YRSGyzwLivuxU73EqTpH/RnFohnWG+ofht72kFo8
-EbtQbrEHAOXtXYH6asd8lf1Dfw45/XhEQBK8iM/biygCyjDN1a2oDTTiAHr+qpeH
-NtGhVew0bWoFVHvS2SjXAhqsNWvGpA==
-=U2/4
------END PGP SIGNATURE-----
+[Severity: Medium]
+Can the remaining volatile regmap_read() calls in micfil_isr() and
+micfil_err_isr() still leave fifo_stat_reg and out_stat_reg
+uninitialized?
 
---NSUtad9h3RJk59gE--
+Each regmap_read() only holds the regmap lock for a single register
+access, and fsl_micfil_runtime_suspend() enables cache-only mode without
+synchronizing with running IRQ handlers:
+
+CPU0                              CPU1
+micfil_err_isr()
+  regmap_read(..., STAT, ...)
+                                  fsl_micfil_runtime_suspend()
+                                    regcache_cache_only(..., true)
+  regmap_read(..., FIFO_STAT, ...)
+    <-- returns -EBUSY, fifo_stat_reg uninitialized
+  regmap_write_bits(..., fifo_stat_reg, fifo_stat_reg)
+
+REG_MICFIL_FIFO_STAT and REG_MICFIL_OUT_STAT are volatile, so a
+concurrent runtime suspend makes those reads fail with -EBUSY without
+writing the output variables.
+
+micfil_isr() then branches on uninitialized fifo_stat_reg, and
+micfil_err_isr() passes uninitialized fifo_stat_reg and out_stat_reg
+into regmap_write_bits() on write-1-to-clear status registers.
+
+> @@ -1461,7 +1463,8 @@ static irqreturn_t hwvad_isr(int irq, void *devid)
+>  	u32 vad0_reg;
+>  	int ret;
+> =20
+> -	regmap_read(micfil->regmap, REG_MICFIL_VAD0_STAT, &vad0_reg);
+> +	if (regmap_read(micfil->regmap, REG_MICFIL_VAD0_STAT, &vad0_reg))
+> +		return IRQ_NONE;
+> =20
+>  	/*
+>  	 * The only difference between MICFIL_VAD0_STAT_EF and
+
+[Severity: Medium]
+Should hwvad_err_isr() also check the return value of regmap_read()?
+
+fsl_micfil_probe() registers hwvad_err_isr() with IRQF_SHARED alongside
+the three handlers updated here, and REG_MICFIL_VAD0_STAT is volatile:
+
+sound/soc/fsl/fsl_micfil.c:hwvad_err_isr() {
+    ...
+	regmap_read(micfil->regmap, REG_MICFIL_VAD0_STAT, &vad0_reg);
+
+	if (vad0_reg & MICFIL_VAD0_STAT_INSATF)
+		dev_dbg(dev, "voice activity input overflow/underflow detected\n");
+
+	return IRQ_HANDLED;
+}
+
+When a shared interrupt fires while MICFIL is runtime suspended in
+cache-only mode, regmap_read() returns -EBUSY without initializing
+vad0_reg, so hwvad_err_isr() reads uninitialized stack memory and
+erroneously returns IRQ_HANDLED instead of IRQ_NONE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114143.4915=
+80-1-phucduc.bui@gmail.com?part=3D6
