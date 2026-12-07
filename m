@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656004;
-	b=P+2N6RAe3MQjrOgc8kuJ7VfRselnEEhwkELyHwHabZdGbujMHfO29HxZmKJD3o1VPSCm
-	 4LKAXymQxjFlcEngYRA8/zhywWmnvKI9dL/9B3u8Aom7bE7ja1ehsp+zCeLwNZAZb35GM
-	 +eRIYS6v3ddI7KnxJdFNUo/FECB+wC4YkQWG7irs5NTdlwcKue5IyovM6kZV1chBsPncQ
-	 t5bNcGCTGl8sCpPP3Glihz7xgsurQN1k84Hg2fTLQNMfKcn0lCXWdDaOoWU6qz+EaKZAT
-	 +x8bhBmYsgLSn415wnB0lMRl8y4kNVJfLRCwBmgk0gAuGhUHm35klhennkcaH+yz84g==
+	t=1796656043;
+	b=m+hAo704JZntIS4D4evL+TuHy7CxDUWqg7Ey6buaEUGrHZJXoW6W6S6hAUfNpqS/ur6Q
+	 cfLrvWOIzjLHDvlPk3oF68D0bC3yd02xBblEMube97ny3wkTtnJpfhpY6hODO1eijHsRV
+	 ph71aXRLn506ZnXf3p3J9byggP43ebeS97JY9dmscq9GOQZXNUSWw4D2Is2qxwKSWN5NL
+	 W6aK1KpCxmmf+qL/PrcSJzewj/43KOg1l2PpDzKGdHht98yXPF1bj4l/cgSLOuihGGMDn
+	 jD2Yh39We7X+f9wyTzZCH+hLe5iRJYQwZ1N0NKom9p9H6+ucNgf0ZgAXGU71vW1Jc6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656004;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=f1jSPnacz9Om9Cp3K5gibqCQa+0qSzzBBtNUb6Z/9sg=;
-	b=PbuEtEYCm+Iwc1t3SLCaJty8k5Le6e7nOzTVlMc7POL7Yn25WzlNey/qjatT3aA/aP6F
-	 u9D7HRVIKXEDxYfcWUJP/O9eyu+S/g7Y6zcPp6rhmKBxBY55HCkHOMhv7wSa06Rn2LAuD
-	 rlPImMEEpM0S44SSuHzOLr6SzZI5NfY20rxm+vP347EbjRfT+/6ipaJ6NZEDbTYbDlWo+
-	 A3cbsetW8rWBEf6dmCF3em+2/5wuJ8JtevtcMXuh3OCOjydhZRNetSxNTW+QjZExLBmDW
-	 zEpHzh7RsBg4JF/BQOxhzMITG91kruIYkJPiEDJvsurzB+hny8ZyTm+Ax8li6YZ+snw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=8ogObKNRKNVArU2OnmScSi5ZJ08pAK9sYVXh0E08dj4=;
+	b=yAxRnbui7hxp/lnNdNWqP3/Hik4VO+yZ085nt0ZQahmJqH8kLHfSmbQSccCHE8DWG8FB
+	 LK4Z7rxBonVBxdoBRZQNCK6WArnWYtML4RezlG7qsEinDa2jb/W5wu3lLWWkhb9wCz8PR
+	 Xlj+rYQYeyzxI+FDWISJQE04U8AnW6l2kq596/zH/4QFwtWiMUVt812qAms6IWfYdwDU+
+	 aSfd9xzXYUVFsy+h/C4aZg8dWUmyoXwZu51v+67R5JLnbQj9ZkpM0U5xQ7Ldt1hPHYEFY
+	 cB6FbNi8seao2bN4pjxKkE9423ARUuiEJ4Y8kmJAaILXIzoGlxzkh8E3rWRXQaZeORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUENF51x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYSCRiI7;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288DA606A690
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 15:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B627B60A2601
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 15:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B627B60A2601
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUENF51x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3B71F00A12;
-	Mon,  7 Dec 2026 15:06:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656003;
-	bh=f1jSPnacz9Om9Cp3K5gibqCQa+0qSzzBBtNUb6Z/9sg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fUENF51xFLWXEVXMWLiFjbOSNlXvxC8IWkpOXVyuc/S93qeIGT5dX7LjZEd0xoiuG
-	 +lbuuS99AV4TMrz8qpi/+8s8+AvzhFFSxTItTxC/YDYNuliZl1KPwAe5HclFoa1Q0r
-	 OFjbPEVq2JoxpZFjTHZoHr/8iCxdFlL722XXcrY3IR775vBAwjBPy3kvPBHu6dRKjk
-	 9BaAYvGKjg2eZOd8mUpdy1kY5du5Z5l0zq47hpT4jGQgmSDa2ntx0nyrx3yvMLRKGJ
-	 i12JXFkgYcAxc8HpMTLjeXTHRQQYH0K4R2cumMp/5mpvg4fFnIzK54cZcLZHDxVVsZ
-	 Tmn8clqSj3kyQ==
-Message-ID: <sashiko-outbox-254317@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: arizona: Disable jack detection when the
- component is removed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Suyuan Wang" <shyckless@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261207-arizona-jack-remove-v2-2-1b6e02205b07@gmail.com>
-References: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
- <20261207-arizona-jack-remove-v2-2-1b6e02205b07@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:06:43 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYSCRiI7
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so1592080a91.1
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 07:07:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796656041; x=1797260841; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8ogObKNRKNVArU2OnmScSi5ZJ08pAK9sYVXh0E08dj4=;
+        b=dYSCRiI7qI/RcB068+qvz5x4X4mpiLO6k2Ex89UHw1qUgxm4IHtnTn8hIGcmTpF+g0
+         aMJVz6erKmA27ty1ZyNMBm3F+9DMB2fh4Mq/NSkGwp8qEfosDmeN81eIMvquZeG5e/r7
+         yTE73fD4jJERF8tw1yMi8fxz//E6gKgqgUth4MZDt07oW1PEblRik7ihBtjZr4Huqod1
+         v7NpI527I9ejp+wuANsT2selX1bkACS76qcQO0G3QkdKHNI30cr2Q0O57LMAYs2V2iDa
+         4XTZIx+llHE67ECFYqJfGytds4XuM0Ma/CUD7go3rsl8vB/OyPXUIBsjK0ko7SI+yXay
+         b9/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796656041; x=1797260841;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8ogObKNRKNVArU2OnmScSi5ZJ08pAK9sYVXh0E08dj4=;
+        b=x9X8BsEdh2y2rO9lp2216TH0lzSnSgYjs50PpCXawg3gsRiIIZObSlJpfNjqVfTI7b
+         MH0B8PkJl+j89aCQcWUtdcS02+Zkahtz5+zmIViKdtI7GIBzE7vbSq4KmNFzA8CLoH+0
+         ATySiqqpdivK2sUNRrlSb0ctMIDETpNFHSWtoQfGJM7SkOVPAfSJJgLgOPllAQxufDFO
+         rEmXlI4z9ABBIxmXwcOpxAOqzJNEhyd6P1Zcyv0geTi20adBw2sczx9ajVgrZrMAhkc/
+         l1FPhPJdxMmj4YHcPmsTayiw1A1r3izvUchnyp6Gsx9oDptzMISyDCXKT9IdKt/MDvDh
+         vhxA==
+X-Forwarded-Encrypted: i=1; AL+hErFnp92EZbd0LqOUCYZoNyAdvA8r5bmupa35c6f7TrE4zIOJwP0+sj7eNa3goC+xK6SsZxfoybc1spz/kA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmOUZzozc8PAuz61bowK/fAtB2sc1az2411XoqjmacLZQ60Scx
+	pwP41hJHpQoqiy1ECGHVWNZYFiRK2iZBooBygqKaQwHzfRkmQQEPWYo=
+X-Gm-Gg: AZFdTZdCzOL/IyY/a8+6jfHXa4XNldgX26pI6B9vGTqg2IpMQFXNi6QYJwJ0ng4Elak
+	PIrg+UvjbUDCaRnWbK2a0DIluaDXfaXSJyWNWNLr0dRS9SB47kCSkhfVPy7so7I6xOKWHvYTA5s
+	WiEYImERS3/wQNGV7A68UaA0jddH1A/78DOq0R35yQxmzMufxYsDI7517wCR0W9VF/EB9RzpaHF
+	Ww4H8+Beqe2893JBfbCsBIW5Cogs4Tv902jrL/WeXiscfoNzN1eRk6Rnr4tEkeHC0M3bETUudu7
+	t1c6w/p/n8iO8sanqI/CnQeGI4BRDbjlGuv3FMVyo18cFJL4COWAHWamPHChfR12QhjGbOS4yzV
+	+xdZ8eU2U7arlG276iqdMEARTSiwZMIbDfZ+tqdG2ath9uaZE5A9ALwfXDf4XHKgmQo8Ii3NBws
+	8JpFcNZ6yoSG+L3b+jcBGcOHDQescMU+Fk6R2pgNMShR93YmZFQ51u31uPcFMkMF8dYVlUOuOqe
+	HlUS8SwwmvxAP9pLsC1Rj/DmUsD3b9BJ5sg5GtflDVBzGY2S6LBWahSUBB3NSNRKN8b9uQesxwP
+	rHUWWwrg+KpFdP3vrjXeqGj4fP6U7dMfGXcXc7xSIN/9w+8h5w==
+X-Received: by 2002:a17:90b:2d0b:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3b5e0624366mr9207405a91.18.1796656040787;
+        Mon, 07 Dec 2026 07:07:20 -0800 (PST)
+Received: from smtpclient.apple ([218.212.26.103])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm23606395a91.15.2026.12.07.07.07.18
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Dec 2026 07:07:20 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,77 +89,45 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH] Revert "ASoC: cpcap: use the platform OF node setter"
+From: Yige Jiang <yigejiang86@gmail.com>
+In-Reply-To: <00293d5d-3cfd-47c2-a091-1f9fb21807ac@sirena.org.uk>
+Date: Mon, 7 Dec 2026 23:07:06 +0800
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <172AC482-8F03-4162-8D50-6F6291BDEC71@gmail.com>
+References: <20261204-cpcap-revert-7c77abb58d64-yigejiang86@gmail.com>
+ <00293d5d-3cfd-47c2-a091-1f9fb21807ac@sirena.org.uk>
+To: Mark Brown <broonie@kernel.org>
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: arizona: arizona_jack_disable_jack_detect() skips
-  runtime PM resume
-- [Low] ASoC: arizona-jack: arizona_jack_disable_jack_detect() skips rev
-  A 0x294 reset
---
+Thanks, and I will do avoid these mistakes next time.=20
 
-commit a93edd1f1cbfde58a941721af6f566c86ee5ca33
-Author: Suyuan Wang <stevewong@hust.edu.cn>
+> On Dec 7, 2026, at 8:30=E2=80=AFPM, Mark Brown <broonie@kernel.org> =
+wrote:
+>=20
+> On Mon, Dec 07, 2026 at 04:46:24PM +0800, Yige Jiang wrote:
+>> This reverts commit df67373b0eec5a614b4139974e53f6b61181b47d.
+>=20
+> Please submit patches using subject lines reflecting the style for the
+> subsystem, this makes it easier for people to identify relevant =
+patches.
+> Look at what existing commits in the area you're changing are doing =
+and
+> make sure your subject lines visually resemble what they're doing.
+> There's no need to resubmit to fix this alone.
+>=20
+> Please include human readable descriptions of things like commits and
+> issues being discussed in e-mail in your mails, this makes them much
+> easier for humans to read especially when they have no internet =
+access.
+> I do frequently catch up on my mail on flights or while otherwise
+> travelling so this is even more pressing for me than just being about
+> making things a bit easier to read.
 
-ASoC: arizona: Disable jack detection when the component is removed
-
-This commit calls arizona_jack_set_jack(component, NULL, NULL) in the
-component_remove callbacks of wm5102, wm5110, wm8997, and wm8998, and
-switches their component registration from devm to explicit
-snd_soc_register_component() and snd_soc_unregister_component() calls.
-
-> diff --git a/sound/soc/codecs/wm5102.c b/sound/soc/codecs/wm5102.c
-> index b52f1d30c3c05..38156a511f38f 100644
-> --- a/sound/soc/codecs/wm5102.c
-> +++ b/sound/soc/codecs/wm5102.c
-> @@ -1982,6 +1982,8 @@ static void wm5102_component_remove(struct snd_soc_=
-component *component)
->  {
->  	struct wm5102_priv *priv =3D snd_soc_component_get_drvdata(component);
-> =20
-> +	arizona_jack_set_jack(component, NULL, NULL);
-> +
->  	wm_adsp2_component_remove(&priv->core.adsp[0], component);
-> =20
->  	priv->core.arizona->dapm =3D NULL;
-
-[Severity: Medium]
-Can arizona_jack_disable_jack_detect() run while arizona->dev is
-runtime-suspended in cache-only AoD mode?
-
-When the sound card is unbound while audio is idle, arizona_runtime_suspend=
-()
-has already put arizona->regmap into cache-only mode, and unbinding the card
-does not resume arizona->dev.  The Arizona AoD regmap_irq_chip descriptors =
-do
-not set runtime_pm =3D true either.
-
-Unlike arizona_jack_enable_jack_detect(), arizona_jack_disable_jack_detect()
-never takes a runtime PM reference on arizona->dev, and even drops the MICD
-PM reference before clearing ARIZONA_MICD_CLAMP_CONTROL and ARIZONA_JD1_ENA.
-
-As a result, clearing IRQ wakes, freeing the jack IRQs, and clearing
-ARIZONA_JD1_ENA only hit the regmap cache.  Hardware jack detection and AoD
-wakeups stay armed, and the parent MFD stays powered in AoD mode instead of
-powering off.  The same applies to wm5110, wm8997, and wm8998.
-
-Resuming arizona->dev in arizona_jack_disable_jack_detect() (handling -EACC=
-ES
-when arizona_dev_exit() has already disabled runtime PM) would flush these
-writes to hardware and let runtime suspend power the chip off.
-
-[Severity: Low]
-Does calling arizona_jack_disable_jack_detect() on wm5102 rev A leave test
-register 0x294 set to 0x0 when MICD is active at teardown?
-
-When a headset is plugged in on wm5102 rev A (info->micd_reva set),
-arizona_start_mic() writes 0x0 to register 0x294 and enables
-ARIZONA_MICD_ENA, while arizona_stop_mic() normally restores 0x294 to 0x2.
-
-On card or codec unbind, arizona_jack_disable_jack_detect() clears
-ARIZONA_MICD_ENA directly without restoring register 0x294, leaving the
-workaround active if the MFD does not fully power off.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-arizona-ja=
-ck-remove-v2-0-1b6e02205b07@gmail.com?part=3D2
