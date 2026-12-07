@@ -1,127 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662310;
-	b=t7SexAzhjQV0+Jabo0mwTL1pegK+D2TyLxACty9Fopg4ti+PBFLfwsZFuTc0liAZ3b0t
-	 mWPAdCs3EIkHhW+y3YYLJ5DCRWR4kNnpMPYGIqj+AxHu2KyCcMgY6hLG0BeMxj6D+Sp0C
-	 92lPboEqjNNlNwRpYp/bCI4fMrVNja7t2OZETgiEt2iwATaq+hZriJuDhwe9wB8R+4NiJ
-	 hK+ciRFZ+bUE79OiqBszUDWvWkCQX9LZKY+hIrmDXMxhLT5kzMJ0uNPVAccPHNPZZ2Ac3
-	 xdZzAspA4Ac/rAWnBudAT6c8V3ayIYPUAPEcOwFw71JZBP2UOJvJ67Zg/jkeBLRCcrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662310;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=8xidwLxrkw0b5SqsyiLcR0XQAPndYQxVuOG25EuT04A=;
-	b=jyk5t1uSjyjAB3db55X9dhGIwNBEgkfxmwj4YNBVZqkPNFnYSTKqp1eZAp7LpQzGgkdQ
-	 b7BtYDjH19PvPoH6s103OQW3eFK+d8rX2azGYaVuU31FfnACUsDGobVWPfzHEdUd1PyVt
-	 FL5S1qZujreSmyd3kLNewYDkKxuXJkl8+w6mPabh8ODMDFCS/SQ5RDKsGcVQFK8M6+Dco
-	 yNiLoTjFiVk2wVaIksuwlQUeCT1JAKxvlYiqL2Qr87eVM3+82Rw3k6aJOhknXTaH8CcpS
-	 Z4wfOJ1KNRMmPcV1y3AKidN0DhGLEsFmunj6wmCgc7WRNq3KiHgM9JjPX3+fWNGx9Pg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b="dBwEI6M/";
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=IQ67CwTQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796662565;
+	b=TiFqwl1VA0VCOg1TRYg0fnYcp843FkQuHph6RgJmf6LztoAiY/oqQgzc7DCotgdYslgA
+	 GmxNMgOKqCGEUlVLeOb+SP0CgmBBVsB/GxSIMKdo2SGajptLGn0mXXrmCDJ3DswqBYL68
+	 yaTjgjrFKlxLHUyZmdWlEb+dF7oxgtTUj5xC1tn4YHcTp60PRhE6sS5Zkl/e0obY/1O6o
+	 aXfACxP8u7+GSGVKeHty1jtPvttxRiiGiDmRyNdXFwHklMbTPTgJ10+K6OvaH96mm/T/7
+	 1d3fNHIPdASMNJfwPdgsJnTG69kmH4uTw82RR3+mdgaq0vw2vL6yTPr54AKt3ikVBUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
+	b=pPutHxAk2PJupNjmgrw/JKfJMa6x63IGq2ndwhKqshFf08pd0q/O4X9/pxIhpu/JjGN4
+	 A7uxRholgyTRT2NtI5GrPMVrOGlqtVHvX2rP1KsNeP0BsvNp2s8v2Jyl41tsOIDsIkzu2
+	 rENIIpB9GfkYyQQ+ow8VVN60J4luhcf7bnyG0XF5eB52CLxmMgBbZsowI1bZV3CsJh+uj
+	 D8WmKDPdievfJuK7pLDs5E3xP6vHjDBtk/CiyZ0tGOfhLkHhVZch9cI7x/OgxNm7TjzZA
+	 OL0TUlC13HKvSFCOktWkIF47dd0Dykwt2IhbgbBMG7gg4wqAhWy87qnWjEf1czfNaBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcRkyIGj;
+	arc=none smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6820606A32D;
-	Mon,  7 Dec 2026 16:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6820606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0709F606A334
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0709F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=dBwEI6M/;
-	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=IQ67CwTQ
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FBPB0522006;
-	Mon, 7 Dec 2026 10:51:38 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=8xidwLxrkw0b5Sqsyi
-	LcR0XQAPndYQxVuOG25EuT04A=; b=dBwEI6M/0bRi0RJp2ueIGIwJ42IuTyAdls
-	SpzQeeLPVn7+Vp6z6uihG0OljTeF1sMo55Bc+SnIZP9NXU1qoluy6V/bSNhBQPq1
-	+/AEBVPlkcnfTFYaqW/qrm9pYgKQtpdizZlOF9QPn4+4BSg5w5Po+YTj6Km7gOG9
-	JNx5johe1qC9cEgmWD1iAaqVUISp5d/Jo9Qqs8hM4+mVu2Jpqh0AYZn1LQ4RxBIH
-	LcmI6sYlbQ3UCWbgmiw9LAxuzCOSOXqoGKVsBr+4NWgVlvb1iUhQ1Iq+5Hf4iLjA
-	2y02aeSiQCofWL6geYnDhfErfDAtTZF43z1quxLEYT0gSbhFOIDA==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11020075.outbound.protection.outlook.com [52.101.56.75])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jcfx1trwg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:51:38 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PMr+6kNnLezWcWSUXcGKH3gd0joG139lzGmea/J1IJ8x5heQ7LIO/9rEOuURBS57B9v94q4pm9QxCZIXAoHsZjl0cuWcT3Rwy7bLrX9ynMOo2YYJSnH5S7iA0epRoPdzwCP5IvmJVmEZ1+VRjZtjK9M8VhD7Jv/Lno1ErHXdi5jKAhN5eD43iOsbj1404LdblEeFK2PbxTVNj1UK0l+/mfSiPt7suQ6IW1keqPDkf0yhkNMkbd72IDNW8CXqBR8Nb5t0xK8HeegtfoFTz7zpA9XctUotYOCQkugmCJqY8aNTsNARAnCJNMKI9YhxNpeBU0380y0ZZoAjPnj1vPygDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8xidwLxrkw0b5SqsyiLcR0XQAPndYQxVuOG25EuT04A=;
- b=TsZoOYIo3wyvAKUiCYSLbkg8W524y2NKkoDBU5VnzNPf4fHh8dDaNVnGR0Yeqq+fhHPO0+5ZA3r0vG2yADaGsnNT/lS+O8qq200IrqX0ZGwnx/2lcwnTWPcvus0rY9n6IcS0u49adODneyu4E2YHhJyJmJhKYvjmEsdyFcnmH/Qfa6Q2WHC5RHmrN8QK+3UPrCR6uYYHtn8mvFXslxBcvY4NUnpMoGBpwl+CC0nX80eja3Ns3bwKklyyaMIWaInsLk1GLRwpaIcK7NzGkMHA6bZOvSyCNyHpA3rVTJBLYd9JUae856dd0IvNcd8uJgBCnBCzJSSR4yY+QovEOi9OiA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcRkyIGj
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e0db26c4bso880539241.2
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 08:56:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8xidwLxrkw0b5SqsyiLcR0XQAPndYQxVuOG25EuT04A=;
- b=IQ67CwTQZ7b82JWpknSINoKOsGxPl3OtpoG8m/eYduW9omLC48J0UL6SxcDwlv73wLqkwpleZSK82qAaEyKxTUf7Ua1xgvDygjG+aqv+MWoK/VswLDX0ITWzIXboc1sk+PS0JlfEhbbad8xCk2Wu2hxXr8qxU3mR6XO3IBeSVjE=
-Received: from SJ0PR03CA0138.namprd03.prod.outlook.com (2603:10b6:a03:33c::23)
- by CH3PR19MB7981.namprd19.prod.outlook.com (2603:10b6:610:165::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:51:34 +0000
-Received: from PH7PEPF0000000A.namprd04.prod.outlook.com
- (2603:10b6:a03:33c:cafe::7c) by SJ0PR03CA0138.outlook.office365.com
- (2603:10b6:a03:33c::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.10 via Frontend Transport; Mon, 7
- Dec 2026 16:51:33 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- PH7PEPF0000000A.mail.protection.outlook.com (10.167.243.41) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Mon, 7 Dec 2026 16:51:32 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 366B0406540;
-	Mon,  7 Dec 2026 16:51:31 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 1EB2B82255C;
-	Mon,  7 Dec 2026 16:51:31 +0000 (UTC)
-Date: Mon, 7 Dec 2026 16:51:29 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
-        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        patches@opensource.cirrus.com
-Subject: Re: [PATCH v4] soundwire: Add a helper function to indicate a device
- will detach
-Message-ID: <axbkET16gr+D6x+1@opensource.cirrus.com>
-References: <20261207142447.2405389-1-ckeepax@opensource.cirrus.com>
+        d=gmail.com; s=20260707; t=1796662564; x=1797267364; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
+        b=dcRkyIGjZelWjVDBotwwdRkWsZv3vvcX7ytQhFAGP5IGVcAIgDf7QajYOJ+ok85uSr
+         oHgK3iQvXLJPoDBdY6a2pUD8e7uG+1jVhh/phHJ/X7F6lz1+hCho2glf0u6sJXSpsgj+
+         s4Mgy+2U6puoKmpzZJUeeotr+Kil0dMZ2hElynZ4L9ClmYJ0OV+5DxrDOeVzqBa2rtns
+         jrWI48J/3P5XTalIO6D8GUXPGbIodx/SJuaEJS7wBwi7UFPiFAmIFzyNH8YMd9gIfoY6
+         nVsywE6oeeNsKqqHVddRW2VcRhFF9rR4NCRvqGj/m1mS17CbG+b6SCi6bESvHY3ZDLP5
+         O8ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662564; x=1797267364;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
+        b=luJz+9c5h4+I++6tqz8LuSj7SFeURbp9lc+Tj2pVfu7rrOl68EM3n5TJDwFuungpHz
+         QvitBfen28mrtQCCzp3MGDpQkIywM9hspdDlKWHlUw4Ii+JCD23CxC8mi/wAPy7xMdKU
+         19Skp4s8U4DXrOtVeUrLAC9HbSn5Cvg4Yq6FU2c6o6GuFD9VB0cYZkoQVXBuADk84KRZ
+         vimFvUPvyv94urSCSZyd2mE08zeW/ep957mCjhOgjlp9RLOAJc+lilvnOiKiZdzREwgl
+         EtUFtMUGYP93k5EdQ8y/GgO90l4QbDL+qIdbwHUgAABT68OFrBiyUWfAEsQ8KF3rRxNN
+         Q8IQ==
+X-Forwarded-Encrypted: i=1; AL+hErGl0g2bF6KTOLNnZ6TwPdrj7xNnvg3KsRYhIEnS6de/1DTfTbygWgrx/dkimV2GIZBa9YK9i74scMZ4mA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGVImbRwoUE1/TTZ/hn15Yq3gVJNegmUncmEZAaUYK5+CSfMlO
+	Oyrg/GSU9O0dbWtyphYqYHBKnhw2TUh4h5vv6MjYNU8PuTJehaCDiAAo
+X-Gm-Gg: AZFdTZfY+CboKZBuEw8ja6Dyi9ElOQHNZDYdmDJB3E5LKxzqx0C94kh5I5LqTPTFahJ
+	sCft151hfy8yuVNYz5m7DCot47vUgDOrtwJFnOVfWKM6/EDZIFBfPbhaaeri5xKrtrrUNy20UZH
+	OsL5onTBCod+nHNRO1uQr2oTOs9kVjBiRkct4Ac54s2La8PCVkyhtRrEBMCN8Hk8f0LVDfMb2cR
+	lLQ8+vTrVdJxLwfmpMZOe35r88lMdiHT/37NK/cj7pDTc27H/UuTNdR1aLDbE/C+gwQWz84BjkY
+	LVSAePAcTo75/ZSKRQOQiBXK0DlbwSoltvj6YhGkwfovjLOJ4WvLnf6Xhi3/Ch1nUp/slqn0FJw
+	BRIVCrR3W2qywHdl8ap3WQHwKA4Uk2EOCu1s284E5yWp7kv38mtAkfiqG3pp06WxMZzDdejxJhy
+	YmdBNHjs1M9Uwddzh6+4LAZwh7kjVf0DGyZtc5sPmZTTQCeHH5sEiv7dzh8ghEkelEHcy/MxZPh
+	jokTW32hOXaUdkH3Ly56RVS+W00Nb1Gu8VVpSGhKXNpskxrd5ijzDs7U9umPgqdjt0Th36XNOpX
+	qd+1DNcvVBJauacuOX1pnBGPKO/zehrYkCQz0yOTDAESSqjfcauhUR9U+1vbUt23gKEA9Tv4huI
+	Qovv6w2cxhqBurDJ30SibCvZx/w2j3Vs=
+X-Received: by 2002:a05:6122:4204:b0:5ea:d1c4:7cbe with SMTP id 71dfb90a1353d-5f01d103ee9mr9227266e0c.23.1796662563849;
+        Mon, 07 Dec 2026 08:56:03 -0800 (PST)
+Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf4d6sm6195567e0c.10.2026.12.07.08.56.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:56:03 -0800 (PST)
+From: J Sangster <jdsangster24@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	J Sangster <jdsangster24@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
+Date: Mon,  7 Dec 2026 12:55:48 -0400
+Message-ID: <20261207165548.334403-1-jdsangster24@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -131,79 +98,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207142447.2405389-1-ckeepax@opensource.cirrus.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF0000000A:EE_|CH3PR19MB7981:EE_
-X-MS-Office365-Filtering-Correlation-Id: 39965bbd-73bd-4cfc-5806-08df5482592e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|61400799027|82310400026|376014|23010399003|22082099003|18002099003|16102099003|261028144727099003|56012099006|10067099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261021135927099003|261022105027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	lalmOVctrjpACMQuMLzKJJpWIeYFo3poHsXRSMDs5WiBPaHhAe8ukFxXssfRUUvsirB46M+zKyzgcBbkk9xTVzGuK3sJNOhj1Onh3EHVOuItijXfTKf0hoZ+zQcstg/gByz8YoG1SLMpVJ6a9BgM5NVH6P3JP5VC88Wzt2T+NpuOpAjkdDdniMvH+FYzCZCWfwPkEcy29jicxLBDLTqOtDN18gw4m5HAf8xoRtPFtA6HN62V7YtNfyg+KUzjc+oz0Ldjb4DwXDNIb/hqZHy3V+QjxbcDjfFGPkivDy/m8Rfd7ix7C/VDxq1eQMJZcOyGc6gbNVizuDy+Oj3lNPWK92E7bvg13X5nh7m2ZjV5+a9bLmBWzMwJmAIfNWZ0/roDOygP9lqa0XuJdU50EBPikS5afm4nooFTrga5O+B+8ROjFNwPziMHKsfPNwK0MzN/vvlampo51yiEC5TGahT29fkKdUJ3cp0Fm1Cqf7FEtfPiDtsbIGy9B1qbK6HrFMkysgafxitdaWc61NwRzJh7b24YeLA+K/W3Y++/+rJ79ofWLt+fJVTjGMvr0KWvMcHuE93FbOYx4O0IC91cCbWEtzsEh/f1sswMn7yzYDTi1QWA0hGUsEKzu2/kQhEwE+mRpOa7H2T3bxHl7RcZX8lIJmD59NDzTX/JCHVE4LvNWQGHS+suuS2LkQbOrWCfK2AMfBhFWm12JU902PhDZunHcg==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(61400799027)(82310400026)(376014)(23010399003)(22082099003)(18002099003)(16102099003)(261028144727099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261021135927099003)(261022105027099003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jn0hOr18wE2aurPSpidfWU7cuxOo8sT7dxwtuh87Ya7tNh3JHE2tViP6OGV0djQ208fyp9EFAPMmlqMCLdnTurRKDePF2PvQ3mG80oioqLnl3xrAeQd1nrvPjomtGdy1VAjv/6MYzauZtL/eGTgR7cj2sBRESN6W1YjdTpfNUZXJo5B6Iio7Q1R8ioCHRFVUrTe0bS22ZwQlMqmeJrb/e4FJ5dRc3C5bSrkuMe8tEE3TgcXWXWyAveFyf6l4z3sReZO/rSgdwoP1keVRFqHeXTuSODtnW2lUs3fjAQN73pBEPN7zYLEJu+Rk/kS3IDMY6mmO+rZiw9YPFlU4+txal4T7lAlxgdX8ALvRtUQBXoyYLLHDA1T10kHrAVfRIUgXRAkvPeBNT8wOPCbeo0KF8BChVf8v9eeDbhJbtTSQ++yVs47pO2/BMToAOSFON8ix
-X-Exchange-RoutingPolicyChecked:
-	FqrSM0axRJpOCqEYO+kEHgKLpcHIV4UWYaRC9MHvio1nXfbGU6vPjqEy5JLeEQBHHr++uJU082JXwh+PPRmU5Ym9HS7bO8n2lC3TDYZOdyH1BVMd8xuo8QNItGl63jtdT/IMzLElqUtwvyioNslHpoR3DaTVVbFHnrU2U8CuYif1KhIR3jbEJDZJ7P/SwI3R+DdZPiXOfXzx+sPA5iGGtmOHpqkwL3RbSNO+QItWs+UkJPUAzCbqeALywUrQw5lvu/R3svTkevpgL8FUQcdCU1SJzgCnDbHdHEQlVVAoxZnOmnkGEXD/IQQdiMmvRw1gf3ciWZruDwY9nbR/3C3u9A==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:51:32.5447
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 39965bbd-73bd-4cfc-5806-08df5482592e
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-PH7PEPF0000000A.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR19MB7981
-X-Proofpoint-GUID: cVDjPbzpEvX_bACPGRPKO60rfLXjbeKm
-X-Proofpoint-ORIG-GUID: cVDjPbzpEvX_bACPGRPKO60rfLXjbeKm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NiBTYWx0ZWRfX+hbff6fBS98U
- yYbwSa4wBIt+T9b7MRFZChZLJs06Rwpd+7LvXT0eaeuojnjLZavBl095c/K5hmoXkpbC3Z7MVI5
- dXasq93tvNu6Q5yYK81AUC8Nko+3gNE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NiBTYWx0ZWRfX9PW7DK6JLSbl
- 04ZoEDpoLBxRgg5IIiDpu8SBKPPEH72eXk/Grcx2uogFuXDvXb1TYwVffmZxkL/4WkzLmsFRe2v
- D5O4DvW6iQNxTRX50vAccJxFwhYOF9tH589MkIFma12kwJJEEkK2hoFbH9pmXll5ABZi2vRsSbf
- 9TSbVtJxbK9Oajb+wyiwa/SLARRhMyY3TiEYHT9vEsibEOO3HuFlJ0Zpb8HUrz/G70dbx8mrywd
- x4F/VVYIQ69GZoERa2ZjB3WIRFo+Hcm8jbJy008ezCRsO/QxwZYInDgLURXOyiFbtXoGiN3ZFLb
- wCD2UIMGkf5bgOtdhwaW2tEQ5IceNSUeIWTsAAWGeor7j4zi+MwEb3pg2xosCToICKuH/92VUVT
- 9K992k34jHWVO56jzpoZc088ca+tNjGGi7vk/DBG7h8f4sULGKFserN170NSBO9nxw0N0/Ib1g5
- dFkNQPiATPs7T64KAnQ==
-X-Authority-Analysis: v=2.4 cv=CeCdd7rl c=1 sm=1 tr=0 ts=6b16e41a cx=c_pps
- a=JPYgw6djPvulOwJF0XPiqQ==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=w1d2syhTAAAA:8 a=8FrqaPdBR1ClVkhdyBcA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Reason: safe
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 02:24:47PM +0000, Charles Keepax wrote:
-> SoundWire devices will sometimes need to reset themselves,
-> typical times might include when taking over the device to ensure
-> a consistent state or after downloading a firmware update to boot
-> into the new version. Often such a reset will also result in the
-> device detaching from the SoundWire bus, in this case the driver
-> has to be careful. Naively calling sdw_slave_wait_for_init()
-> after doing the reset could immediately succeed if the bus hasn't
-> seen the detach yet, causing the driver to proceed attempting
-> to communicate with the device whilst it is detached.
-> 
-> Add a helper function that a driver can call to indicate it is
-> about to initiate an action that will cause the device to detach
-> from the bus. This will reinit the completions in the peripheral
-> for device attach, ensuring that the next sdw_slave_wait_for_init()
-> will not complete before the detach has been seen by the core.
-> 
-> Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-> Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-> ---
+Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
+unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
+when the bmMixerControls bitmap doesn't fit in the descriptor.  The
+error propagates to the feature unit that takes the mixer as its
+source: parse_audio_feature_unit() returns before building any control,
+so the whole output path loses its volume and mute.  Before that
+commit, the parser stopped at the overflow and returned 0, and the
+units after the mixer got their controls.
 
-Will think through the Sashiko comments.
+The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
+such mixer units, 36 and 42: 3 input pins, 2 output channels and
+bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
+requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
+and FU 30 (Speaker OT 22).  Since the backport of the commit above
+(v7.3.6) the card logs
 
-Thanks,
-Charles
+  usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
+  usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
+
+and has no playback volume or mute at all.
+
+Treat a missing or too short bitmap like a mixer without programmable
+controls: parse the sources, but create no mixer controls, so the
+bitmap is never read.  Unlike the parser before the commit above,
+which stopped at the first input pin, all sources are parsed now, so
+the feature units on the other input pins (on the AE-X, the mic
+monitor mute/volume units 35/38/41/44) get controls as well.  The
+limit of 256 matrix entries stays a hard error.
+
+Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: J Sangster <jdsangster24@gmail.com>
+---
+Tested on a Sound Blaster AE-X: v7.3.6 sound/usb reproduces the missing
+Speaker/Headphone volume and mute; with this patch they are back and work
+(volume steps and mute measured through an analog loopback).
+
+ sound/usb/mixer.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 37850f34c..84a689eb5 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -2539,15 +2539,29 @@ static int parse_audio_mixer_unit_v2(struct mixer_build *state, int unitid,
+ 	struct usb_audio_term iterm;
+ 	int pin, och, err;
+ 
+-	if (input_pins * num_outs > 256 ||
+-	    mixer_bitmap_overflow(desc, state->mixer->protocol,
+-				  input_pins, num_outs)) {
++	if (input_pins * num_outs > 256) {
+ 		usb_audio_err(state->chip,
+ 			      "invalid channels for MIXER UNIT %d: input=%d, output=%d\n",
+ 			      unitid, input_pins, num_outs);
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * Some devices have no or a too short bmMixerControls bitmap.
++	 * Failing here would drop the controls of the units that take
++	 * this mixer as their source (e.g. the output volume), too, so
++	 * treat it as a mixer without programmable controls: parse the
++	 * sources, but don't create mixer controls.
++	 */
++	if (num_outs &&
++	    mixer_bitmap_overflow(desc, state->mixer->protocol,
++				  input_pins, num_outs)) {
++		usb_audio_info(state->chip,
++			       "MIXER UNIT %d: bmMixerControls too short (input=%d, output=%d), no mixer controls\n",
++			       unitid, input_pins, num_outs);
++		num_outs = 0;
++	}
++
+ 	for (pin = 0; pin < input_pins; pin++) {
+ 		err = parse_audio_unit(state, desc->baSourceID[pin]);
+ 		if (err < 0)
+-- 
+2.56.1
+
