@@ -1,63 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667533;
-	b=1R15a7e/Q6HKpiXFig4O6xyfSOHyy3fckU5+Rn0ruSLUHmp0oSazzvlfXYsMF6uxQqeB
-	 0J3Gy9unrtUWyjvObQ/VVhIlcaFf0hQ+4f4ciX9OClsnVkvWCvYx/oQi95nUFUydhyB5G
-	 1cwQa9jrX/UGyE/ac2Z1xCavI+pmmXyWHBYbWARVvOnZ1Cfz2B9CWVrCln+NPCQJ5UOU3
-	 vV5NIxFeluYgLnFeUkDdF4unl4nJliOXwovOXoV3tpI2wRiAZWMtZFNJpWfXJxsx8a3gX
-	 GkzbHi8BK/x8RUasKCTqNwxn/fnLaxjAU2n6+OkVzioUA/YDzJN1KWG73bn+6AJD+SQ==
+	t=1796667537;
+	b=gwg9OpWFoSEsXSCOgX8gluffsQmvL447m+PIsWpmr1Qd9NpMeC8GG2E+7+AzbqX/p6wC
+	 xqplrwidvzp98rr7pv8nLWb4DW5pZ1XnqiMTMSFh1hnBr3MS7QHd+LeruJft+FN5brbeQ
+	 5HiEVn89CBPNcuGVFir1Ac1+++ooeBKqKbXjNLcE0eKObR2yP4dyTZGNj8awnqndWh+05
+	 028E9vreQbA1vhkbvKP9dTb3ebEh3XqCbcsCS16cx0T6obtaqEk7XtnSJuU13ZDLmx597
+	 OCJqB497NJXoVdeaB3Zt16Tmj67Dl0gY9YFiDgMPRHmdI/JRRJdipcRf7efFZdetwvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667537;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AhpDZnobHcqPfAefyYRI2tUGMzAyjeaaV7NdmQwfeps=;
-	b=swa6vewNJ0rX1I7fRCdwovOd/TAy8E2j5jotkYtu+6egkJKnMY4lulLnCJ8hv1WJBbkB
-	 T5Dkh6qbQ49IgiDaOGmhhuILKEzPy5Bq/RExmWJmWd4czC5fMeFfQbaYypNwq8SNmKzBF
-	 giPz9hIHHUy4BZck8RSoIqwPAmBr8kgovNKs+i0twjo0Yz5HvvOJ7kf+QFwKiclpogcP0
-	 nDe9bl1UoDr9nyDdeL4nqO9F/4NHaMZxDz9856vyi0pNSlS/YgC6ieJyntepVGxuj00PW
-	 SYOC6aVV5Yp7mM5NlKvngCWc0xKBHSKVltFZgnRu/FPnyQIhfoo8VPpCUPHb1aDndbA==
+	bh=1znwYY4x3EWKz7Lt7gkJXoPfp6tNh9PQdONj1YaCEH4=;
+	b=c9AjVYs96mKKf+LPpnpWgDpd17ZazPTd5u0cygUfBdSl3xU2re0bHB2pVIcb2xGfax0K
+	 avUy6ikLvOBOfi4j+ESkSmbi8FmKF0rjBcR7FMO55VeAZzWf08E/82gcxYuHyGqtNbYRu
+	 ShH7Ec4p8JzWnz7iRlQ2mFPNNDfH98ichLjyBUQRZA8FxZTass+8CPUd1IU5urneMsAZv
+	 KYS7c8UURmCjGJgRHBnPGpCwz/5pXi+PW3XBNLmHbhp12ihwjc8XOiRuFkG2zOQn4hr31
+	 9gdces20Y99vObRhqEMrG6S5qQfzmBmDh06vBqq+R+I6SLl1gTirXR3ryiIAjrmBycg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4uU1Ktb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRImzQVN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C636D606A689;
-	Mon,  7 Dec 2026 18:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81238606A697
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 18:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4uU1Ktb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278AB1F0093B;
-	Mon,  7 Dec 2026 18:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRImzQVN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9731F00936;
+	Mon,  7 Dec 2026 18:18:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667533;
-	bh=AhpDZnobHcqPfAefyYRI2tUGMzAyjeaaV7NdmQwfeps=;
+	s=k20260515; t=1796667537;
+	bh=1znwYY4x3EWKz7Lt7gkJXoPfp6tNh9PQdONj1YaCEH4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=H4uU1KtbVmERIxvH2WKfXinwZDP8DXIfBYz5o/YYIY7IAma9xPzgwD2Bu8+ZmI9/g
-	 u8kzdqtpw6wvUvJBFyOYpumF8tmvWQRtso0LQqGpEURokWbR1eMDGfFwsojNRd8WDl
-	 h/Z7UE4Q0oGR2gSxRfE0UKT4Ry2kHIEs4xBMVf1hT7HXhEf8QD9Poi2L1TBm9U84mT
-	 Em4xtz2WG7ZQ1X44bR9xDpoa7WtI8zi4D8fGM0tpURnDtDuIR3iUoe4VdtSFCKfwjw
-	 rqHC8Hb1lSgPefPs2SitSyyj/4JGOGUp3HEYG2fsMmVvL6nco3JAR83Y2HILZl2ldu
-	 c/8SXDHOFPZoQ==
+	b=LRImzQVN+2UYXktIAg4zT0oK/fGILHnYQF0iztED/rZIDGjTnMU03fyUEl71MnPNY
+	 5RjpxJLdw4/yUa1K39VNI8hydLxxbHdnBVP3VrtfVW8PhsW3y8MwcykSiT2YGvDTyn
+	 OFtV99kxKe2EatpkCqKBslMYXEYPEnpAQEQUR3WAyG6a55FyK2T2N6nVXsUKo9K2Oa
+	 2+TbKRfVCHCO5Rww8mu4tZmyT7/x03cKfY+3dVdHC9QTfS+OszqMt2atYKkSgMI1Fy
+	 7+/+WxbBxwL3qmxeNnf8d/UcRjf7PXFjIwoUgInqlA//6w6o3b57EL9CipXFIHMRlk
+	 V+sI+SmTFzKkw==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, 
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Ye Weihua <yeweihua4@huawei.com>
-Cc: sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261130071753.1029557-1-yeweihua4@huawei.com>
-References: <20261130071753.1029557-1-yeweihua4@huawei.com>
-Subject: Re: [PATCH v3 0/3] ASoC: SOF: ipc4-control: fix bytes control
- restore and replay
-Message-Id: <179665327251.222727.11741296424275119262.b4-ty@b4>
-Date: Mon, 07 Dec 2026 14:21:12 +0000
+To: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: linux-sound@vger.kernel.org, 
+ =?utf-8?q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>
+In-Reply-To: <87qzg1pwbc.wl-kuninori.morimoto.gx@renesas.com>
+References: <87qzg1pwbc.wl-kuninori.morimoto.gx@renesas.com>
+Subject: Re: [PATCH v2 00/11] ASoC: rename DAI/Component list name
+Message-Id: <179665181571.222727.13247980867549711712.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:56:55 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,25 +61,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1916; i=broonie@kernel.org;
- h=from:subject:message-id; bh=f+i4Q10RQGfQNgheFCGiVkFXVewF9vN4mjC0qkZxe1Q=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfnRKdDNzuhoyr3ogqpa1ZorHvRMz9RX2TTzTp7X5y
- UHHLpmYjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzk1URGhvlBXd9eHtpv4fPk
- FveLh92KL/nbgl+8CuZRWfLFnEXmzyVGhtvipUWvL+u/Lw1feqdTIOXJgYvrf715GhcsNqm88Bo
- DEz8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2326; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=eoJdcX8rPDBkECBOwD0lCTGvI/BLm7xI1vFA0CQtO18=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfvQdneamGJCec+WZpHJeiP4HqQN7yjmmSzVeW3QuO
+ 4I1wfFXRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZyppXhv6+HtaqF8/w19RnV
+ EjxF3fEKb2fpbHsa/+T3q5NOrY9rnRj+V3R48Ow9sin/7W+VVKu42F1Ri0J3LGW8oddsIbJt442
+ bfAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 07:17:50 +0000, Ye Weihua wrote:
-> ASoC: SOF: ipc4-control: fix bytes control restore and replay
+On Tue, 01 Dec 2026 02:30:00 +0000, Kuninori Morimoto wrote:
+> ASoC: rename DAI/Component list name
 > 
-> sof_ipc4_bytes_ext_put() backed up the last known good bytes control data
-> with the current payload size (scontrol->size), which can be smaller than
-> the allocation and can grow beyond the backup after a later successful
-> update. Restoring that backup therefore read past the end of the
-> kmemdup() buffer. The backup also did not cover the ABI header and
-> payload for controls loaded without initial data, and scontrol->size was
-> not rolled back when copy_from_user() failed.
+> 
+> Hi Mark
+> 
+> This is v2 patch-set
 > 
 > [...]
 
@@ -98,12 +86,28 @@ Applied to
 
 Thanks!
 
-[1/3] ASoC: SOF: ipc4-control: Fix out-of-bounds backup restore in bytes ext put
-      https://git.kernel.org/broonie/sound/c/b18d4df3d808
-[2/3] ASoC: SOF: topology: Free bytes control backup on unload
-      https://git.kernel.org/broonie/sound/c/c47d70c3d06b
-[3/3] ASoC: SOF: ipc4-control: Rebuild replay message after restoring data
-      https://git.kernel.org/broonie/sound/c/c79bad1b89f5
+[01/11] ASoC: soc-dai: rename list to dai_list
+        https://git.kernel.org/broonie/sound/c/2687df56421b
+[02/11] ASoC: soc-component: rename card_aux_list to aux_list
+        https://git.kernel.org/broonie/sound/c/91a54c5efe55
+[03/11] ASoC: soc-component: rename list to component_total_list
+        https://git.kernel.org/broonie/sound/c/e92b377e6d47
+[04/11] ASoC: soc-component: rename card_list to component_list
+        https://git.kernel.org/broonie/sound/c/ac45b0c50d56
+[05/11] ASoC: soc-core: rename list to rtd_list
+        https://git.kernel.org/broonie/sound/c/85ed11554aed
+[06/11] ASoC: soc-core: rename list to unbound_list
+        https://git.kernel.org/broonie/sound/c/a874278469f0
+[07/11] ASoC: soc-dapm: rename list to dobj_list
+        https://git.kernel.org/broonie/sound/c/fcd1dca70708
+[08/11] ASoC: soc-dapm: rename list to widget_list
+        https://git.kernel.org/broonie/sound/c/436511f5087d
+[09/11] ASoC: soc-dapm: rename list to path_list
+        https://git.kernel.org/broonie/sound/c/1f8678243c0f
+[10/11] ASoC: soc-dapm: rename list to dapm_list
+        https://git.kernel.org/broonie/sound/c/cce774a384c1
+[11/11] ASoC: soc-dapm: rename dirty to dapm_dirty_list
+        https://git.kernel.org/broonie/sound/c/37434b21bd86
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
