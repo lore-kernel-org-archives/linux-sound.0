@@ -1,102 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631110;
-	b=CURELx1u6qXJRD2f7jIFYaxtyCXT9AgJ7WFW8OpeGjWgY+XJpXAc7qKiZnp7EqamyHni
-	 fZfogAT4uE2LGTHHXEjsIqOp8O25ToEMPLVmdZi1ZBuc/Q28MP+sqOSLblI3lvni58HR1
-	 MX45l8g/Qa21ySElAkmOY78b/QkuiW6Fqj+nz4bqGwKCrwkG6Kc3jcrZ9HsX7OiWyE0z+
-	 2neUc+/Ds3vUQ9BU+H8R/Lh670BOpCS6LjLrJkB7p8b4inY8jH5O1dQA4LNXtuwE0+V/6
-	 U2ZTxIshMrWJC++aFQ2sHwooEEba9CHy7jr2Wf+VCj+YpD7qY3WnYp/qpyvrxOnsX8A==
+	t=1796631241;
+	b=ENitHkwrqXooBFfgpsZT42y4o38CpcgU1w7ICRiptqW8DputGVSYsN6XP9s8Eej/eykB
+	 cNkJBeGIowh+gsTzx3GekIRxQngfbifKFh41j5Mm7vrR1CH3pgC7K1tNr3rdzyFGAN16H
+	 VK4ymjWVts4e5vCuBh6yypEukQJbpsTmfoaSMkd9htYqqI5pl7Qk//TrBPZsGeDuXcDt8
+	 Ls2YcSIQ19yqi7sgHJ1l4/+VvZ/eHmTZLUquN3eiGsMli+x+GUrSyUZTf+uwyox2/Nxoi
+	 QPToP0Nm7mAkUqDJ7COqHDyvY4OaAYy16j6ye8bccZnLzk+Nx2FKN5X0yMzN+fLOPPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631110;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
-	b=BzIviersCPp0mnMTWW0q4Y7Ysg5qrOTAnDvCek69+XAKpRNzlmzfU5nGPlV+cpkEO3CU
-	 iDpj5kd+wHERSFSV6gkBYtlrnlm/XYjhcMoszRS8TgvE4i0QY0vxwP2/yTn9QCBteNhaT
-	 Sm1MOEGpKpST3251tQPSS84hUuntnFLBkH05clVzvf4ePJ5OtkRcyEk9jsvTeQGGqZJWT
-	 QNVt26+aKOECGoTx6xtMoazBrTZTn3LeYuwbuttsGv379u3aQy2VrQZfJspiwj68aDno1
-	 2hr3DFWj4Sisc2Eyarmlvj0WNOPXdajdfIscbeQ/nm6eJChLCA0zD+pKyIelirbqMRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631241;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FzXPgqncDAuugzMFVXP/jTWgqsF6FUkyh3763kJKv5c=;
+	b=3oDorIFz+bJvhP0vUCnuPuSWChwidmz2BzzyzB3ONL3p793soCxUrlB/wPfksuj0jXwT
+	 QpFgBzrFJJVz5LIf62uIqEFywqZnA1OO8quiZG4uiCuy3qIzcaldKpiHeKce5w8e9OS0c
+	 s2OYTGdNEUBbti727nsnmE34LoZl5adXO1PkXRc4wlDhPUyrQ1yF/T1IvUG5iATX4aTLj
+	 WzG7wCbYlRl7DsYqO/GbwgmQdXfa5+yUHjWsbSwTHjDSo6v5pvxzdrDm+b6xl4+df+o/d
+	 Hl6XfZg1c/Kbq5Aqt3R51VqDmZ3arHzJRo49a+YisMtyvBjrP8p+WzG92qe021LqJLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/+z8NW/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP8e28SI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A989C606A31D;
-	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1821606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/+z8NW/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A181F00936;
-	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nP8e28SI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A661F00936;
+	Mon,  7 Dec 2026 08:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631110;
-	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L/+z8NW/M9hffgUttC+RLdhAaLXfov6SkD3Qd9LYZpOyVBCpbJ3+VtLJz2fJMYY7S
-	 43qTFn45ODCKAr8QIFd1HrygqpVKv0xz2NY1mJFhDJPRIdJihsGEXDazhxVVje3D9b
-	 fFFDnO1QRU2NQaF91Vas1KG6x1K4uYs43IqPD9sZU0Nm7o278WGGENlfIfWgvI0D07
-	 EP9iGhKZgo26mP+sfC7hsmJYjtW5h3gKE7QhmiCiHh7YJ2f6NriJuGtwTwVBGYz7Fd
-	 zQMhYiF0NhOPABlLkQDwsIeXha2rjmO1HJoUYpdz1KX7OQFRM7sWoALAqT1n+A/VH8
-	 3bl/LQytvynlw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xaTp3-00000007AyE-3rlt;
-	Mon, 07 Dec 2026 09:11:45 +0100
-Date: Mon, 7 Dec 2026 09:11:45 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <axZqQY8bMV_-exyY@hovoldconsulting.com>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+	s=k20260515; t=1796631241;
+	bh=FzXPgqncDAuugzMFVXP/jTWgqsF6FUkyh3763kJKv5c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nP8e28SIkNdSA13L5g2/2JnP1MrjW+C5O8oSux9Ti54v0EnWhFTgx9jJI4LPO8Qy5
+	 nsU9LgQUpQ3uwyzqaIxuW22jAZdUaJyoX2v31N2YbA5LFHIDoM5qwVJjszNsf8hR81
+	 H7rAp9uUajzvgn9Dk9Wel0MFkkjk6/2bL1qhWdwjyNmlqwesC5Xezvx5QHo1a2iv1V
+	 a7reBAbRo+jUFoe1khN9LPB7gHdl2KoLMHmyGhQqxtFZlp37U1/+wY9SgXyR6qY1lB
+	 9wmPLFqfQSO9ALbB7tolgWEpolZvv54kLpBXgcnH3MzrEqBdxnLe3NpjkJfRHe7pPY
+	 jOQNokaa0IY0w==
+Message-ID: <sashiko-outbox-253547@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: serial-u16550: shut down buffer_timer on teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261207075443.378-1-luob87709@gmail.com>
+References: <20261207075443.378-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:14:00 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,64 +58,96 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
 
-On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> The USB-serial core allocates each USB driver on behalf of its serial
-> module, which deregisters and frees it during module exit. Registering
-> through usb_register() instead identifies the USB-serial core as its
-> owner, so a module reference does not retain the driver's allocation.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: serial-u16550: buffer_timer guard bypass allows rmidi
+  UAF on unbind
+--
 
-The change itself is fine (and restores the original intent) but there's
-no mention of this patch in the change log and not clear from this
-commit message why you want to fix it now (e.g. as nothing takes a
-module reference until later in this series).
+commit cdac74d1d61fcd99b870838969db0ec2331853d4
+Author: Bin Luo <luob87709@gmail.com>
 
-Note that this will also affect the async_probe module parameter which
-will now control both the USB driver and the USB serial driver.
+ALSA: serial-u16550: shut down buffer_timer on teardown
 
-Also it seems most of the findings in this series are LLM-assisted but I
-couldn't find any mention of how you used LLMs or links to Sashiko
-reports etc.
+This commit adds a SERIAL_MODE_NOT_OPENED check in
+snd_uart16550_buffer_timer() and registers a devm action in
+snd_uart16550_create() to call timer_shutdown_sync() on uart->buffer_timer
+during teardown.
 
-> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> Keep the module name separate from the USB driver name so built-in drivers
-> also link to the correct module.
-> 
-> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> ---
->  drivers/usb/serial/usb-serial.c | 4 +++-
->  include/linux/usb/serial.h      | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-> index 4a19621f08ba..ccbd0875339a 100644
-> --- a/drivers/usb/serial/usb-serial.c
-> +++ b/drivers/usb/serial/usb-serial.c
-> @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
->   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
->   * @owner: owning module
->   * @name: name of the usb_driver for this set of @serial_drivers
-> + * @mod_name: name of the module containing the serial drivers
->   * @id_table: list of all devices this @serial_drivers set binds to
->   *
->   * Registers all the drivers in the @serial_drivers array, and dynamically
-> @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
->   */
->  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
->  				  struct module *owner, const char *name,
-> +				  const char *mod_name,
+> diff --git a/sound/drivers/serial-u16550.c b/sound/drivers/serial-u16550.c
+> index 8f8bcbcdc8796..fc0fb711847b7 100644
+> --- a/sound/drivers/serial-u16550.c
+> +++ b/sound/drivers/serial-u16550.c
+> @@ -298,6 +298,8 @@ static void snd_uart16550_buffer_timer(struct timer_l=
+ist *t)
+>  	uart =3D timer_container_of(uart, t, buffer_timer);
+>  	guard(spinlock_irqsave)(&uart->open_lock);
+>  	snd_uart16550_del_timer(uart);
+> +	if (uart->filemode =3D=3D SERIAL_MODE_NOT_OPENED)
+> +		return;
+>  	snd_uart16550_io_loop(uart);
+>  }
+[ ... ]
+> @@ -780,6 +789,10 @@ static int snd_uart16550_create(struct snd_card *car=
+d,
+>  	memset(uart->prev_status, 0x80, sizeof(unsigned char) * SNDRV_SERIAL_MA=
+X_OUTS);
+>  	timer_setup(&uart->buffer_timer, snd_uart16550_buffer_timer, 0);
+>  	uart->timer_running =3D 0;
+> +	err =3D devm_add_action_or_reset(card->dev,
+> +				       snd_uart16550_timer_shutdown, uart);
+> +	if (err < 0)
+> +		return err;
 
-Please keep owner and mod_name together here.
+[Severity: Medium]
+Can snd_uart16550_buffer_timer() still dereference a freed uart->rmidi
+during unbind?
 
->  				  const struct usb_device_id *id_table)
->  {
->  	int rc;
+Because devm_add_action_or_reset() is called before snd_card_register(),
+devres teardown runs trigger_card_free() first, which frees uart->rmidi
+via snd_card_free() before snd_uart16550_timer_shutdown() runs.  Keeping
+buffer_timer idle in that window relies on uart->filemode returning to
+SERIAL_MODE_NOT_OPENED (0) once all substreams close.
 
-Johan
+However, snd_rawmidi_output_trigger() checks substream->disconnected
+without locking against snd_rawmidi_dev_disconnect(), so a concurrent
+write can set SERIAL_MODE_OUTPUT_TRIGGERED and arm buffer_timer after
+disconnect has already called trigger(s, 0):
+
+CPU0 (write/close)                    CPU1 (unbind)
+snd_rawmidi_output_trigger(s, 1)
+  checks !s->disconnected
+                                      snd_rawmidi_dev_disconnect()
+                                        s->disconnected =3D true
+                                        ops->trigger(s, 0)
+  snd_uart16550_output_trigger(s, 1)
+    filemode |=3D OUTPUT_TRIGGERED
+    arms uart->buffer_timer
+close_substream()
+  skips trigger(s, 0) (disconnected)
+  snd_uart16550_output_close()
+    filemode &=3D ~OUTPUT_OPEN
+    /* filemode !=3D 0, skips do_close */
+snd_card_do_free() -> kfree(rmidi)
+                                      <softirq>
+                                      snd_uart16550_buffer_timer()
+                                        filemode !=3D NOT_OPENED
+                                        snd_uart16550_io_loop()
+                                          uart->rmidi->name
+                                            <-- use-after-free
+                                      snd_uart16550_timer_shutdown()
+
+When the timer fires in that window, the SERIAL_MODE_NOT_OPENED check is
+bypassed and snd_uart16550_io_loop() dereferences the freed
+uart->rmidi->name if UART_LSR_OE is set.  The same race leaves
+SERIAL_MODE_INPUT_TRIGGERED set in snd_uart16550_input_close().
+
+Clearing the corresponding triggered bit in snd_uart16550_output_close()
+and snd_uart16550_input_close() (and checking for the open bits in
+snd_uart16550_buffer_timer() or shutting down the timer before rmidi is
+freed) would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207075443.378-=
+1-luob87709@gmail.com?part=3D1
