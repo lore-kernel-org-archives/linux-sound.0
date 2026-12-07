@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796640819;
-	b=YTC+F8wFv62fRpOl9H3NKNVxTOgxTswu8KkKj4ucBZSLvP9TDETS4FtNy6YpGabDG1cC
-	 fxEoWv1nRklgtAuj+4AZnxXxB+6GAOgz0aG1WksDrN0oon6kglX2F7uMB2Nw1o7Ru5PKF
-	 FbLOwFDWSyo+E1BtFPNrHSgYJW5V4TZqoxI5gdLRBihgNHQQmvCGQqrq9dk4RYse90fnz
-	 xWKsBTxRdu7jign6uU1N1KvdY3Dd2E6vD2//M7JYL702yuHbSWnJE8EKsIFCFrMpP+1/u
-	 sVA8UMguHFuwTWUS6t/ZWcLnMDwv0jWgaopDWjfsUkNe4tM+NSr5vQcErbm0lCgd9Gw==
+	t=1796640825;
+	b=SvYjLdMf+IflBr8w35P60Aw/nqO63K+i68l+Nq7H+dxwyrvBrAGuxbH3S8xCbnje0Ptw
+	 hXa8X+65bQWlcuO4WbIouKAtM+13QHbXbI7r41MGRI7dCVApehi9kVAzm/fH7cu0b+JWl
+	 2PB3hiAwxK5qnfK7UE80G1FpRd8HTi4Ir1M3XTGbmk7CSr+c995FNumsdov8IrvJNHPx+
+	 fVvFar8U+93lZiiJDpUutIA1sW8wBHsBJXyUGEO5xqeHu7dGyHSgZITRop2MOgHBFvD5A
+	 ethb3aKPFn6N/k3I+gNVPYHYPSR/aSL7CfjdiMk3QEKRWMFN0hYH9Nx8uVT7g+8p5fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640825;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -29,72 +29,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Reason;
-	bh=TDuX1Jq1TeXPFk3DDFTNSN4H3dO0nE89cKgaRGsZ9Sc=;
-	b=4X1RTpOESGD5aEMNXDaswxrRB1Wjd0Pka/YeRZqBI2GQCskPAGZeT0nUXYoemY8OSfxP
-	 jAijfAVlYskd/nwHKdjOzrg1+KuRAvR9oUAkVKP/5eh0XccpVzr7SkLccpmvUmTn01lmV
-	 gyG7zl7kU0ZnASmynq/WmNmlxGcSn4upnHnMlO9GMdHMg6p8W/hhP4aQ4A7e8r+VzOCX2
-	 o0GQd7khvQVqKblRMCUjg26z5NV3SzSN0R3sqHqwnffPYc1EfoCDhEIzQGZKGly/GHNRI
-	 yHX7FJ1ktUSjVv9fbc40yB5bNSvtOhLJqO6//atiOqGQdY++Hi1eOBDlcttb7hQJ7ew==
+	bh=Ng/Tml3ZhUqKn+FFOioWDFBDAM1QhYL0TJJSwdiaCPI=;
+	b=zzHnS1dui1WJ5XbHcGLIQcJnSl+LEMdYzzQXYqzxjBhm5pNxId5GNx2CkpPIsTeDfxkJ
+	 tyQDm96pKBp1tC129f0HKj0KkmvU6Op/ZMkMmXHyttPDclti7PgNJGfAYDGKCTnt2PLpE
+	 TnBY3x35z610JWqS6y5a0ZeGtFcKGd14GQOkeXkNnPQXavIDnDjzEQktv67TdmbovVFUz
+	 1WZnC9kj/Ffkkdup8A3CHDA5+5SkFOboy3UHiP/IXobtAQRuuRTsMjfm8DPqA7j+w8u3b
+	 RibgA9NeQDZ6PXUqebl86+4rgfsuiJ+NciyTCzBi99XykQPbeIqDqpldfMpLKUrpRAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=opensource.cirrus.com;
 	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=iQw4Is95;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=oyQsYGvb;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=oB9Kr9QN;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=z8vNf94h;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
 Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EEB606A330;
-	Mon,  7 Dec 2026 10:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EEB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1450F606A31D;
+	Mon,  7 Dec 2026 10:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1450F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=iQw4Is95;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=oyQsYGvb
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=oB9Kr9QN;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=z8vNf94h
 Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B78uDqd4071359;
-	Mon, 7 Dec 2026 04:53:36 -0600
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B77IeR03903533;
+	Mon, 7 Dec 2026 04:53:22 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=PODMain02222019; bh=TDuX1Jq1TeXPFk3D
-	DFTNSN4H3dO0nE89cKgaRGsZ9Sc=; b=iQw4Is95/gAUWGlWQrBTrLxaztoZyxLr
-	CNc7k/dZz5WvVaRKemzctNbo5mhayRs4bF1BzHxJykmaaUm+ZFMcqmJw3vR3lpok
-	RrVIFCqOU2RXONesZ/oIEc2TL3zYpc2eyyBmM30JY+uin3C3dY5838YMeUjAY5/Q
-	imQ2ICZu3bOPyP+Z54Wv3Uj4XCJoTWj/Utd3QdgUcFO8X7hMbQcwa2XGzdIrN04O
-	xXW6zmn2jgMCxvw3ErwsV0RL/MR4cp3tHe8SKkYy0LI25mDZR0nBUkzQQ07GxPdX
-	iIK6x1I4IVYBNbQ9/n4vYdbOyrU/BmMXE0mQvL0NSl5FcyvNXRgDSA==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022100.outbound.protection.outlook.com [52.101.53.100])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jcfx1t49e-1
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=Ng/Tml3ZhUqKn+FFOi
+	oWDFBDAM1QhYL0TJJSwdiaCPI=; b=oB9Kr9QNpnY9oBdXOocQU9bclhChUuinQD
+	9usfGRweJzQeoO/pwL92wdcP/AGPqfnjy65dgFD6kJKYxtQ9XIMODH/BwmYGcc30
+	9/y+RtAD3uWd0wa2BXcqHgvP7lofEIRkl2y576QC5A7CO+BPixEs4VoK0Wl3FvVd
+	lL6XtdvqbHq2IZmcWTJ2eqfOIvpIfVrZXId8I5C944NxFF4uM+vfzhwWUX72gVci
+	SUfHsrs6n6sbWXl0ESOCrSPwEtRuPLzoyBGK4v/7IMbBek5f/QbceZQFtQuxnLPj
+	5IDiFz9KHpKORC8jboCoekMbkJsfITMwczV0LYGbSN1KhfCxsC3Q==
+Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11022092.outbound.protection.outlook.com [40.93.195.92])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jcfx1t48r-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 04:52:21 -0600 (CST)
+	Mon, 07 Dec 2026 04:52:06 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OCY2tUA9ntNjbPcleOy0BZCDVA1ug3FuMdS6/mc1A6va8RB1JERyPj6/4umKjML5M3/sV7GfAegj0BHObMqVvTCKrC6IoLM8ANwcX4WTuCr0Ue79+V4BnLJyVu2GjOtP/zZdOQQRoIRgQSiRaYVyuw9FOAjXVCzUBCX3o/lfjzOWcOkshU2hPYmBcxhNQSSo47dudLvxCQ++ROoY28chN2G9bxTlBMvaGsgX9h8viTNw6EiQ3MIjgGU5JTRUd8AUOlp4oieAhWy116nEiq2vp31oOrumcp0E9btt/2UdSYo5v/BwT9euXIN6Ai3lOI/loNJdNAox0b8I8q3SUYsxnA==
+ b=ZxvW1XJng8rcMzraxKsTg7a7qH22kU2ZN3h0HF2ATpSMt9tr02JS+7eDdtcVFQZV55T9Su9nWSurJPj5KpdyCf2xnu9rAL8J1c9+7EHefCEPRLrwwlDgB5A20DzwbXApagXUGZGCiV7tAsPAq2LCt/zokqQGRBavNyv6w4W3Cm1Xv+u8jAAZNhGvH7oMa86G2oYaOlrRkefBySWYzlSX/9waoSs0jge01EeViw5tRDpGadL+ZYH/k97bvWGxJ7UJsuG1MPuJf7T83V5aKKx/C/Zhb1YKWPCBiImE+cosJKiKZxT4W8/JfYTva5+ZjveJVRX4Mf0y0uV/9DIFC9Dxkw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TDuX1Jq1TeXPFk3DDFTNSN4H3dO0nE89cKgaRGsZ9Sc=;
- b=dNVKLdrCeEyv6pI4CtKdYByWo3Yt3SY2UYiiDkOdmMZbnS1SuFuSEp5Obj6YueL092OA2VyUlYm9aMOkIMxO3iYW/gwtQbZjj0Zs7zafq5P7gGmXqlwbnp7cPZk1VShYtXFrlkqAZnPzf+BIxJYmfkeEwWeQyrriXJn0K0z6EOkEjZLEexintOOEL92m7AqGtZISFdRoGNqkdCTciOf97buh31HoMncvsIKqCyY/L0+DX3KVuZnSqd5T5nEQDFM3iF6VmOU4wAYA3nGWVqYCWfYCKvLaX9SNWrqWrIsC6bfPoD5Gro+FhjwveKQqpybAb9aM3E8cp5d+94k1gN3lkg==
+ bh=Ng/Tml3ZhUqKn+FFOioWDFBDAM1QhYL0TJJSwdiaCPI=;
+ b=zNtTKb4SLvrvT9JSqccg6P3YeqKSiwHpmE64QC16k4XAf9rQsGrqcF7TmBdz8ZSyjcia1G+AgGmPlhyyCzuBq2EI+ttr2IAVC3pJw5ZsR8KE9gik9SMeE6+wZklOsdvdft992G9vd2xAAI7cteS955uZmEnwmUDUyq/bqHlK8bUqw68LG+1VlSBSM2+14Drk6M73/eJm0makt+nw/l06adJNDpF8MBlNBftoEp3hJW6dtVPPR6K6tMcNPZvncu/0P8pcqBGHsd7lyN+MggyiK877Z+dlf8Ej+FHw3UNMF3IA+J8NptpALHikVIxmW2EKgy8uNLpJGi2a1tS7R6HDpw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ is 84.19.233.75) smtp.rcpttodomain=bootlin.com
  smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
  action=oreject header.from=opensource.cirrus.com; dkim=none (message not
  signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TDuX1Jq1TeXPFk3DDFTNSN4H3dO0nE89cKgaRGsZ9Sc=;
- b=oyQsYGvbWEGNVQ0G07pmly/xkFcuqGHk2+PODaVVo7UfbNhRKKpzE+AU9lVyARG3oOzNDKHeuDV1WvPLjh9y2zBCFhpmX6fsXMv8lnbSc782dzlLXO2OZuRgAHfxVcXWzcVXlATryBGLI9okctrylupts3D4dG86DRLJPuoTOKw=
-Received: from DS1PR07CA0011.namprd07.prod.outlook.com (2603:10b6:8:456::7) by
- SA0PR19MB4604.namprd19.prod.outlook.com (2603:10b6:806:b5::20) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 10:52:09 +0000
-Received: from DS1PEPF0005344F.namprd04.prod.outlook.com
- (2603:10b6:8:456:cafe::a0) by DS1PR07CA0011.outlook.office365.com
- (2603:10b6:8:456::7) with Microsoft SMTP Server (version=TLS1_3,
+ bh=Ng/Tml3ZhUqKn+FFOioWDFBDAM1QhYL0TJJSwdiaCPI=;
+ b=z8vNf94hj9Q9WavpFiyZEHgRVdJ1skyJqCXe0agoYmJQagiIux8Fa/mCwQ37bVtPiI1K0hnvEaVVV64fHnzKLyYEgSSEKxUbmquovc71HTO1Kd1s+ROltQScMbuvHx4sR2XO21jrXpSD7gCn8Cxb2OQwyF0BpCv0Qj3nSsxiyn4=
+Received: from MW4PR04CA0089.namprd04.prod.outlook.com (2603:10b6:303:6b::34)
+ by DS7PR19MB8855.namprd19.prod.outlook.com (2603:10b6:8:250::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 10:51:38 +0000
+Received: from MWH0EPF000C6185.namprd02.prod.outlook.com
+ (2603:10b6:303:6b:cafe::90) by MW4PR04CA0089.outlook.office365.com
+ (2603:10b6:303:6b::34) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 10:52:08 +0000
+ Dec 2026 10:51:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
  IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
  not signed) header.d=none;dmarc=fail action=oreject
@@ -102,23 +103,39 @@ X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
 Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
  opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
 Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- DS1PEPF0005344F.mail.protection.outlook.com (10.167.23.231) with Microsoft
+ MWH0EPF000C6185.mail.protection.outlook.com (10.167.249.117) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Mon, 7 Dec 2026 10:52:07 +0000
+ via Frontend Transport; Mon, 7 Dec 2026 10:51:36 +0000
 Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 70CDB406540;
-	Mon,  7 Dec 2026 10:52:06 +0000 (UTC)
-Received: from ediswws06.ad.cirrus.com (ediswws06.ad.cirrus.com [198.90.208.12])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 6ABF282255C;
-	Mon,  7 Dec 2026 10:52:06 +0000 (UTC)
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
-To: broonie@kernel.org
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        patches@opensource.cirrus.com
-Subject: [PATCH] ASoC: cs35l56: Delete bogus dev_err() in cs35l56_runtime_resume_common()
-Date: Mon,  7 Dec 2026 10:52:06 +0000
-Message-ID: <20261207105206.21760-1-rf@opensource.cirrus.com>
-X-Mailer: git-send-email 2.47.3
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 7018F406540;
+	Mon,  7 Dec 2026 10:51:34 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 56AC282255C;
+	Mon,  7 Dec 2026 10:51:34 +0000 (UTC)
+Date: Mon, 7 Dec 2026 10:51:33 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Support Opensource <support.opensource@diasemi.com>,
+        Linus Walleij <linusw@kernel.org>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Laxman Dewangan <ldewangan@nvidia.com>,
+        Richard Fitzgerald <rf@opensource.cirrus.com>,
+        Lee Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>,
+        Heiko Stuebner <heiko@sntech.de>,
+        Herve Codina <herve.codina@bootlin.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        David Rhodes <david.rhodes@cirrus.com>,
+        Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+        Nikita Shubin <nikita.shubin@maquefel.me>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org,
+        linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 10/12] pinctrl: cirrus: cs42l43: Fix firmware node
+ reference count underflow
+Message-ID: <axaPtUM1u+WMrkgz@opensource.cirrus.com>
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+ <20261204-pinctrl-fwnode-fix-v1-10-8589cbd35fb2@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -128,85 +145,93 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-10-8589cbd35fb2@gmail.com>
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS1PEPF0005344F:EE_|SA0PR19MB4604:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: c3a0d905-3a41-49c4-578d-08df54502395
+X-MS-TrafficTypeDiagnostic: MWH0EPF000C6185:EE_|DS7PR19MB8855:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6c3df8a8-ec95-433b-407f-08df545010e0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|61400799027|376014|82310400026|16102099003|18002099003|10067099003|56012099006|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|11063799006;
+	BCL:0;ARA:13230040|36860700016|61400799027|82310400026|376014|7416014|23010399003|18002099003|16102099003|22082099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|11063799006|4143699003|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	tIRS2cC7MRbWGJFCo8WrgwaQcnhw4KipAbGWBKGJoaWDqQQQLTSJSnoYyabe77iKbPBsOvjebOuazBiJnxHDhB46cqYX7RNXBn9aj8kTpdkluKMxZ1f6nujzDuFzSrkgK9uuZ2yPgo5YyiGgr8ADGJSAbGOLXHTStf6xRW7h/qdThM39GIK7oS2ATH8a7E21XbDardnsKXejx2dGbsdNGOcbZsTRZSUab1/W9WyaCicCAxhLf2SyP9tNbay9Lgex/vTRShto+iEFZvgsbaexqwaLRiz9PMelsLmTd+zI87ZbPGUA9MNgFtHLOkswsjvPkwqxS/aIcILS1dR5gGBY9R61ukq2226QIdt/vb5Zfb66jXPblDTE0/2SmV8XmV9yNtRdzPhLZJ+f0P//bRjD6LGsy+Zr86JNGAy3yAn1qds+ruY8MCQRgnhpZhECjYw2AiUQ3GWK4bwTOS8DYWvZUS6rCnWmZ5NZpI4fjVzf6lvdDf3Wq9WdsKTaCWbbrqQCB88O/aeo4YJBgqss7pmYi4+b23FlooT7RfshmRF2k34d6txytRMVMh6Cf1mU9JW4XShh+QkumiCtJowpwfJKVtm+mdk1hO9t2i3+fhvhqjrleHl8mCC5tP6HvdERmOOpMazGXfHA63bREiyBpyiE4NKknefRcHCuwluwGQApxgH6O9L+r1KarFNPOAVf44m0zQ8SpWSFCeRF4iG9CpldsQ==
+	HvLxTsAW/Qhrl1VtR26xU0BooUg0xbX2qZ/MVcuM3w00Ub5i5O0MJEPi+Cg6/Yuqr6fPm35iv+5azR80GT9++Jk2V3TxfgpFr48Gx7Hy0ElbxnSKeE7AawK0PZeYNzz+Jw0CDK388qCmeWQ6Ld93lOMEz/USx3u2fulabIUuTOptDpCqXRRGZLsIxXTTstiGyx9KCXp7ITpkHovQFFL4diAW6ZGSUcsYYXPY+pVpgU72IPeXONMhJXNjX6SRTEkdfjbZKZiXrhv2Do7/mP3sY2XVx3Wwa49bzTzfqe2KUl88iwZ+Xz8dQQGhlNpyrCUSj1AMFMBH5dXxciEYl9TORgYFKpy9gb0Wf14rwgtKcfui3/RjJvkDqP7TY030UsmAOwIJJ4kyOVwGinkjdHrCxQb+LMdkk+whmEWeBDJR6We7SuNOFJrNX45a4byn+3hV9iY/zhTA7RpWQlrduuwo2JWMPHoQi/bXFR+8RxZLXgVu3cZuo6VSl7eO+MWH2t3k3TGj0q7oAF+1eiQd6ZiNGWtjAvWPfgv1vIO1/X6Lj1lB9xIQXYxliuHg7Tb5oEOuEnBQxhibA08IxYT8ly57G93Pkwskcu5MFbDziPL9u19nH9YP7QUbEVENd6Vs212AfR/UwopVrOPamqQCEZd5OMHjcZGHxJHzeKUUjINVAzDq9SmNbnkbogf/p577AYFv7S1t0yRD/KEH20r+VU8+kQ==
 X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(61400799027)(376014)(82310400026)(16102099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006);DIR:OUT;SFP:1102;
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(61400799027)(82310400026)(376014)(7416014)(23010399003)(18002099003)(16102099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	MIqfsBDfjS+tkSw+oFJrpAXkPqMLEVA2PVWQWYgj3+6hGDkE51R0QDCywYxorg4IavSH6PD4SU8HN8kHi6v1vzq1xRf4L6vUUo76ih4ggPsRNI9oAPA6/VA9DyOScjZ6zfkLpPLqLZoLBP11dhOokBpH8dUiVkwxfh+7Bpcwb/+GJgGePsTl0ecboqAF6lkXolQyiqKTvonD3QotkrsvGQe3Q8q/6SSRIrUchTkiz3DfbizwvWd8b4SF0kX7r14Iju2HT7dgQ/fms9Peb5GIyucT9Dzh3wlfSBIWzzLg6/M+V31LsA25pGsB7ACi8YN2efWM+jS3KB7xtIJo17WMblKbX3qCJKuKOuAVc2ZTax782ffmIhq7+/K3DKwK8a69aF97HZR+EYYylMKbb6JJQ2AK0sxRFN/0wn6wjTooBycCClDI9XNdsHgccHNeELxu
+	U++T3TJ9kL42jFk9YxUtDKI+AADuOlzOqU842G7kJAPDMwy3FrP12lI147HqTb/WQUAr8B704U+M9PIm5f9GEk+KtxbWU4UGoL6ittWOTWWM4F4iBP0IwaDQ/N7zVYQIIZouq4VTiGXTaIy/cfP5DB/HfWUG90oSkMBrShQyIH0NpOQqd6CelHthO6uG0l51FJcNDVkJjGmcTOE0tYESPrC760Bt2tpBdKHhw51IGNNs8zvYBO7rPtF4+2+0xNU9OpIrssAT4368OLLDm9sv8mmYLLfKegD/23O43Aki6D3WKoY/KdzDBqaUCzbUl95zmlHSxJrSjliOzlY6vzHtdNOAKa8rL8RUGKWlh+GCwFJGyNlW18ttgPfWvhhH7ojD+O9TQdCCK6IX+i0ZOGmREd+QFd04mvk7hgp8GLPxn0h+SD4SB6zvuBJYjVvh2vvK
 X-Exchange-RoutingPolicyChecked:
-	RjAwxfc1XzWFJpije1CsW0IKcDweHgVhTCWQ576w/FKm7V7+sTYbndBNl8ZiHc8XHlxmbjwPZCHses1OicNcaIYard+z7DXglzm/TeLVKa9OsyIh+w2OgOTIxqe9A+smn3t2RcSA5PB+c5zTXaH5sZ3y3eSMw7FEUl2IrwVYyrvbeewdcMqIgyYllr9SLEefC1fn5iBHkWsHTIm54o4+fHtb5kX7Ub9CGpuwhgCVFMw0nKufhoMAENeUDQpl9oKqBGmRQzcZUqVuZ+40DQI20ZuJi8DHjkWgsB4LfU20MC1TixGzJkMQnrkTuUg93z1kSJDzBMzziArqTpWdGZrTvg==
+	B0I35PlaqGApKcdxsJrVUGMhZR47uLO/HBHDDkWU4DojCiA+5qu92voULbSG9FB5LJKD2c4+fLd6CpFrMW8/1YrCLiUPi191h2ZgEv6MXjPboECLS70XshbyOFGmIPYkI3yvmGJvDO+MaFGAHgDaRMD36sJyDfFDFTD4F0aVjrspd+2rdQMYtuz9BV93PHl6lTfVkQjI0UL33q0K3WHhCTgItrcrsuze2JMG7WJyJtZQtWt7F1jZAJCdZzb9lT4GGTtzmTK39hrRtZ+WJS01Vlr7i2LzVU/VBiODiAKhYVufa5YsJpuzMY51n8q9bGbUPTndG6Uu5ZmJ85fYkdaDFg==
 X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:52:07.8366
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:51:36.4010
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c3a0d905-3a41-49c4-578d-08df54502395
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6c3df8a8-ec95-433b-407f-08df545010e0
 X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-DS1PEPF0005344F.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-MWH0EPF000C6185.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR19MB4604
-X-Proofpoint-GUID: 4-iuiOAJbbQK9QMrTUjCoynvVtgJERoe
-X-Proofpoint-ORIG-GUID: 4-iuiOAJbbQK9QMrTUjCoynvVtgJERoe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX/qBiO5NTOvdJ
- eo0EarRyCPNIcz19CisV7IRnfk4wzpJSZgCzYPvFsY6sgGjVsDIakVkyqYFnCAtF/MH0xNk0xTS
- eDqv9k0ZazyLO56f+m/Pn6fBLYNmg44=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX3tFRVt5QQ8Ig
- 25D3l8TjeT1zTMT9+9hhzCLQTJp1oiYSzfGyMVJO68NU8BebtpT7oU3KF8fYY+emL7kd/A85adf
- /bbailaSXKuhNp3XmU6X6u6MWft7ASxJ0cRBgP2ot3x1nZ7RGJXRR4FOCTGsecov6cUZXxcuVTQ
- +suyGtfbmA8QQOrJ+tcFMNk4oOSNOcLbDNtbQ+Dp3ii/dm3f6BdxxNjbKmaY4qsU8mgglXhRE/+
- ontY7a/EhUpM72mtw7Yg/kAUwm8bvvgx+tDv76JCXOVUNHEApy551/vs26VGWflXBW9yB/PJuKq
- LrZ78jmrXeW2qzIVD20GkZwqmwklZ8eGSzEhxPvlTg3nv4S4fSPJIpqOw2LvzWJVTf8cCt0KR33
- LpYvm+1HLxzYz/dpTCzzEEU/oZguF6m598gpnXG3f7Pw8zam7a3gmaI5sOQlToPLQXmnTcudu90
- jnnmIcF85nyKwdy4hNw==
-X-Authority-Analysis: v=2.4 cv=CeCdd7rl c=1 sm=1 tr=0 ts=6b168fe5 cx=c_pps
- a=DKSSrQ+NYQ8T18zF/YpGLw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR19MB8855
+X-Proofpoint-GUID: hdSQ6N9cJ1Np6Bz4DNYOqjglWXFkJxBL
+X-Proofpoint-ORIG-GUID: hdSQ6N9cJ1Np6Bz4DNYOqjglWXFkJxBL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfXwolLbw98OWCY
+ Jr6xRdjgQqZVu7CCbmh9m9zNF8JvXSbPgPVJ2mhU4xFmtpMhjAO+/oxnRWEfmWhLedd1SiYGBja
+ zLy6+foC3HeQZmTK52v4F8/cjx3RgMw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMyBTYWx0ZWRfX8gyyDqIHzWVq
+ f83HBy8f+gQXQJx1oXfm6aru+8NrmqzoD090+gobsM4wAhc06bLZDbwzqlmIPl8CmZWj+RTbUfi
+ X9KR3DlMEsqiElggXD84B9cC7IkTe8NnmY+MlSN1Dh6Jxi0gK3IhXpDVUm7jtDS27xVeJOdoED6
+ kaMlA3GRhBPLv8rEbg+pUdeUPPrJ7qeUXYKy4ctnz5DzxoWcT/i5ykU4RALNW2uSKnxhMcoVJi4
+ hiNZkxthQABC7OUPU3+zuQ4NtjFi5ylX7iC9oATHnp8wEd2Nj9ylhML6IOWjKN8OlH4hN86fXDX
+ XRnrphR68Ryi4jVfivnQa5gV7YD2X2464IRzt3tkKeTp7Ez5w/DVmH1+FpeA+Ja/8e/tnLuJwnx
+ eQZ11T9sPzZsemJKSyGmFSzczFY240I01mKWr6YblagOxpnwAl6b24430v/UZ1W9z1LqdKTpg4F
+ NhAcVmFwfTi//n0AuJg==
+X-Authority-Analysis: v=2.4 cv=CeCdd7rl c=1 sm=1 tr=0 ts=6b168fd6 cx=c_pps
+ a=Ac3+gfpr/4H3rlTWwaJ/+g==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22 a=w1d2syhTAAAA:8
- a=gMPQlJ8EOr_vpelboRcA:9
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=pGLkceISAAAA:8 a=w1d2syhTAAAA:8 a=SkppHjJJ4jvJWunPACwA:9 a=CjuIK1q_8ugA:10
 X-Proofpoint-Spam-Reason: safe
 
-In cs35l56_runtime_resume_common() delete the error message after the
-call to cs35l56_wait_for_firmware_boot(). This message wasn't accurate
-and cs35l56_wait_for_firmware_boot() already logs an error message.
+On Fri, Dec 04, 2026 at 10:38:38PM -0800, Dmitry Torokhov wrote:
+> cs42l43_pin_probe() mishandles firmware node attachment and reference
+> counting across parent configurations. When an OF "pinctrl" child node
+> is present, commit 9b07cdf86a0b ("pinctrl: cirrus: Fix fwnode leak in
+> cs42l43_pin_probe()") drops the child reference via devres while the
+> platform device still holds it, causing platform_device_release() to
+> put it a second time (with a use-after-free in device_del() or
+> platform_device_release() if a dynamic OF node was freed early, while
+> unbinding without deleting the device leaves child->dev set). When an
+> OF parent lacks the optional "pinctrl" child node, that same commit
+> unintentionally falls back to attaching the parent codec node instead of
+> leaving the node unset as introduced by commit d5282a539297 ("pinctrl:
+> cs42l43: Add support for the cs42l43"). For non-OF parents,
+> device_set_node() attaches the parent MFD device's firmware node without
+> taking a reference, causing platform_device_release() to underflow its
+> reference count and prematurely tear down any attached software node.
+> 
+> Drop device_set_node() and supply the parent device's (or OF "pinctrl"
+> child's) firmware node via a per-instance pinctrl_desc.fwnode and
+> gpio_chip.fwnode instead. Look up only the "pinctrl" child node on OF
+> parents, leaving both fields NULL when it is absent, and release the
+> probe's firmware node reference when cs42l43_pin_probe() returns instead
+> of via devres, because pinctrl core and gpiolib (with the companion
+> gpiolib reference-counting fix) each hold their own reference. Because
+> pinctrl is registered before gpiochip, devres LIFO teardown also keeps
+> the node referenced through gpiochip_remove(). Also drop the manual
+> fwnode->dev assignment so gdev->dev (registered with gpio_chip.fwnode)
+> manages fw_devlink ownership and clears fwnode->dev on unbind without
+> violating fw_devlink invariants.
+> 
+> Fixes: d5282a539297 ("pinctrl: cs42l43: Add support for the cs42l43")
+> Fixes: 9b07cdf86a0b ("pinctrl: cirrus: Fix fwnode leak in cs42l43_pin_probe()")
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> ---
 
-The error message said that a hibernate wake failed, but the driver
-doesn't know that the amp was waking from hibernate. All it knows is that
-it couldn't read a "booted" status from the firmware.
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
----
- sound/soc/codecs/cs35l56-shared.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/sound/soc/codecs/cs35l56-shared.c b/sound/soc/codecs/cs35l56-shared.c
-index f7374afb7097..e8fa22649f6a 100644
---- a/sound/soc/codecs/cs35l56-shared.c
-+++ b/sound/soc/codecs/cs35l56-shared.c
-@@ -761,10 +761,8 @@ int cs35l56_runtime_resume_common(struct cs35l56_base *cs35l56_base, bool is_sou
- 		cs35l56_issue_wake_event(cs35l56_base);
- 
- 	ret = cs35l56_wait_for_firmware_boot(cs35l56_base);
--	if (ret) {
--		dev_err(cs35l56_base->dev, "Hibernate wake failed: %d\n", ret);
-+	if (ret)
- 		goto err;
--	}
- 
- 	regcache_cache_only(cs35l56_base->regmap, false);
- 
--- 
-2.47.3
-
+Thanks,
+Charles
