@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646923;
-	b=CmETjNtkKBjGgyVMdTDb2OMbJG0jcSxCgARt++vxutISqskTq21og15p0nfEpHT1Om4S
-	 qz7SrQCskr5iXHJNstFs95uzVAhBkyxc6rBE6B8ft4Ht0xho4G1HsCJH2+0riG9uh4YCx
-	 4d7VW3LG50TZTuiScYUFwcupzvYkBcEsuuuMqZnlMSMQn6/Tugh3uUdy2EyXrYQgLr1uU
-	 03X1K9VQDy+1thpyKBFD403jqtZVwRc0roMsXUsw+unp8h26K7MQo4s2DOas61JOcBVdm
-	 HqblpPf7x21fvhKND35Y1IFm/MytkReVoKAF8dwCe9kekfsx7hpjJUvKW3CMrThFk3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646923;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	b=JEHXQmfJVML16bRbslZzldlrBIJTrRBlsM8mzrszTvw8TKKwVCHJq69/cN/mrmZ8oeDn
-	 uqdyT+wGAlFpEbYRI5yekcNRaWNLZzRce37RAdc+GTz2QH1DnLqcQmY+W4Q1oN1Y/Dre9
-	 PmUYlXrv5mTsQIovxWTYs2tp3s9Vi6B8Ns07zR2qYta4z1+hhu5b6sJ3zYaqh5ti+tho+
-	 J7Pa0AYadHMvPcuOn1PKNqxethVojt5cjd2hwiSwZXlNaT55nSF3dB6oMkJTvukNoJeNP
-	 XNIrpjcibP+hMaDlvGnqmzbyl0Mjrk0ZXrCGsSkmC6ksXFtG/EfutZXul2lL1uWcjnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796647294;
+	b=pY+mYKgl4OP1b+n+ANByTbiB0RvH6J7YeP8E+Z5AJh9Mv9ykIK+DoY9w2eb0SnOZ4fc0
+	 nr+lZTSTd+OT4YmAkJmznTdPemzS/qsgJ9yVz4Ewux+NLvHon/NrWoSFrGnoHUj/tS7LV
+	 PtyxkSS81yodNCTJ0fv1lgNIx3KmlgWCjeMsw1DXSxSAaHzOXZK8LwM1gg5MfzAhfdysR
+	 1lwmPAfZWxpg/mZvidE2lfNzKxAJmueEaiaiqpD569HurlmKh4lLiFgG2x6C7tyVpo8vf
+	 3hMa83BzReIbvFcJsjFLKT3LgDYgW1mOAcDhmqfKP+/+sSkoQlIMU/Bo4LiHmoobgww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647294;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=GQm4s4ToWmPO4CQuAfMcq0GK23dU+YnRYYoLQ56G3O0=;
+	b=M3JCJ37lw8fRbLbHfU6i4spybK6VdlwzvAUA4YrxPU+TjWC7JpTOL1GVW1GNepJIY/uC
+	 L/H/5nom4RWKJniYV86E9VfvvGX4o3jFcmtp8AsW3KX1fhOI720Txh92ljtNQF/KrP4mv
+	 b/YufdnhKYhCYl2svNP9jQb52oJa510WTm+cW2Pyp3O45v8jfXqU35f+JfgC56kLTTguF
+	 gwEfSiEXjFMQvgRrt498TmYpF/o7id3Fz1vZkH2Ox4NZah0mgMmfXWpEIYugCaH46dVHQ
+	 qgJcKrOs01Lc5TOQ8rFV6romAiL+E7rCl1PE3j1wgGWz5FiVIJkZ54Jo33rR+jdx44w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXy+PYoI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F214606A695;
-	Mon,  7 Dec 2026 12:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5261D606A324
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 12:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646922;
-	b=tIuR1B/JZvA8S/udvyF3nY71ubVTpn5358AeqSbct+9nFnd3fskRRJSg+mt5ncYdXzUc
-	 ZiJoHhkl6vqcjDco0vGBqV7WVGvCOfMEMNVeSeRsg3XUnl9cD+ps4ue+nQEjrMIhIbdqa
-	 ToEKF+CSPiQJUULvQvDGMvse/cO1oPzvw6MyWwlOrqNZQOLDAE/iSuD56UIDDpYHo6hsz
-	 wRAsh93AJldsv1dqyo0tBF+A7o7JweTxxDLai/WzuvvK5FlwiW5ymyEKxtDtuu66mTkQi
-	 IZYzsaCwv36rnRRJGDiTINSGphO+TWc9/ruFWW54HbqBCGOzYIKxI9HYnCTyJlOILsA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646922;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	b=FUsgCq6jPwRw0Kv/yKZlbYMQy7HcVuN3aFMh0+9ePoH9FeUzJpMsjd25JdM3R8vwzjwK
-	 AjVELqs8G9bZ6fEsq067aIryxe4YuM06uQJweHAugYnYb/idSFeGIm3pjKnPbffgVcAZH
-	 iTEg7w4ltIgghJKz4dxdCusnHTkXiJSmYIdP7Ctq0RA0xjJnfg76SfKCiY3mpbDO77Ekq
-	 Zqrbg0sGwZXKftSTWPlDmysg3ADHuig+sI0YsCzJOBLLsf35iWtzCpPoyZjoJwm8LPBBF
-	 /4Zq1vh+fDMh/3A+K4TcJ5Q06yvY6HhwQGFGer/HtBTHg0uHt3NLOQyo4AGGLeoe7iw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF5AC1F00A18;
-	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXy+PYoI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67011F00936;
+	Mon,  7 Dec 2026 12:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646922;
-	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=D4gLTj4HweCo0a4L9jUonGsiGqBfOSt6KbWldEXHAfwwyi+NJ0nTxjvu27l3ZyLbx
-	 jEz0QeO9ktALlbtd3xYn+PFqd0IuK/ZDs74XSjNc4MDFnyxwiE15Kt+xCMbP+kNuil
-	 ISPfwHcZ4mIdMdxu1wuqSruT1fo83SHERGORLRJ+mYH9orAgA1KI37Ye3B/DsIWcHi
-	 fE7aW/TEyMasonOlKH8TxEwDQlpMsj8xTUYIn9jvJIyr1n8dc6EzuWqBzqN5ErzWT4
-	 +DxhQ9WeLQAmshyzrkxjzsM+Tqf43ncNZ0uGJNZK6iI+4j/0lMj75FmILlswqqLLbn
-	 tZF70FrLYghhQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 429C250BE4;
-	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: serial-u16550: shut down buffer_timer on teardown
-Date: Mon, 07 Dec 2026 20:35:16 +0800
-Message-ID: <20261207123516.506-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796647294;
+	bh=GQm4s4ToWmPO4CQuAfMcq0GK23dU+YnRYYoLQ56G3O0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IXy+PYoItgthVyvY/heSiBdeFop/6AyN3xYxapea2kbT9r14WnxRvMRJI1kmCmrrQ
+	 YQsFoMhHSRHs5MIogbkvcE7ftBkbEucnRmstlCMlK+t6pDSuySIWiXx1OgXMJAs+vI
+	 ivL7kx65uFeDt6zaarR/+h1vdflvmyrRFa7DkJgpHDdapHDVdKQ/ODshR1bhiCeRz/
+	 S3bPZFClbQ8nG2PyqKcmJlLYpGhQrvvfSH7oLvOPvq69u3b6K1i6X5hYG8YoEDlZ9p
+	 72o9buqvsGtQ/yPSK6DxqR05BR/rsVTMoFkKkPov8FhAQfXDYnbM0TUhw2dyTvwmhc
+	 +cDA+/EfgRmEQ==
+Message-ID: <sashiko-outbox-254039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] ALSA: Add driver for SGI RAD1 audio
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Imre Kaloz" <kaloz@kernel.org>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261207120642.13104-1-kaloz@kernel.org>
+References: <20261207120642.13104-1-kaloz@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:41:33 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -87,141 +58,346 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646916; l=5236;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=F//1SBQALw9AE1Z+ecINULvK4hbRFzgSmz5ZH/IazAc=;
- b=IdweuEUn/LJK3DIkew7oXhf1eyGTK6KFybW6L+92y4Y+SvaCMPSiImncAUNpnytqTiXtk5WzN
- xDdoJjyZr0VCdK50pv2F0JzznmhadN0K6wygxOjkteFfrVREihbMsMv
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Critical] ALSA: rad1: OOB memset in snd_rad1_pcm_resync() on hw_ready
+  underflow
+- [High] ALSA: rad1: unflushed posted PCI write on DMA stop in
+  snd_rad1_pcm_trigger()
+- [Medium] ALSA: rad1: unlocked ring memset in snd_rad1_pcm_prepare()
+  races with SYNC_PTR
+- [Medium] ALSA: rad1: snd_rad1_shutdown() resets hardware without
+  disconnecting or stopping timers
+- [Medium] ALSA: rad1: race between snd_rad1_pcm_trigger() and
+  uncanceled hrtimer
+- [Medium] ALSA: rad1: unpreallocated high-order DMA alloc in
+  snd_rad1_pcm_hw_params()
+- [Medium] ALSA: rad1: unbounded 1 MiB IRQ-off copy/zero and hardirq
+  hrtimer polling
+- [Low] ALSA: rad1: snd_rad1_poll() restarts hrtimer after synchronous
+  stream stop
+--
 
-In polling mode (uart->irq < 0), snd_uart16550_write_buffer() and
-snd_uart16550_io_loop() arm uart->buffer_timer to periodically drain
-buffered MIDI bytes into the UART FIFO.  However, the driver never
-synchronously shuts down uart->buffer_timer on teardown, and
-snd_uart16550_buffer_timer() does not check whether any substream is
-still open:
+commit e3e6f3786b5c992a432aa18671f8abea2139c0e8
+Author: Imre Kaloz <kaloz@kernel.org>
 
-1. snd_uart16550_do_close() runs while holding uart->open_lock and only
-   calls non-synchronous timer_delete(&uart->buffer_timer).  If
-   snd_uart16550_buffer_timer() is already executing on another CPU and
-   waiting on uart->open_lock, it acquires the lock after do_close()
-   returns, calls snd_uart16550_io_loop(uart) without checking the open
-   bits in uart->filemode, and can re-arm uart->buffer_timer if
-   uart->buff_in_count > 0.
+ALSA: Add driver for SGI RAD1 audio
 
-2. If snd_rawmidi_output_trigger() races with
-   snd_rawmidi_dev_disconnect(), SERIAL_MODE_OUTPUT_TRIGGERED (or
-   SERIAL_MODE_INPUT_TRIGGERED) can remain set when
-   snd_uart16550_output_close() (or snd_uart16550_input_close()) clears
-   only the OPEN bit, skipping snd_uart16550_do_close() and leaving
-   buffer_timer active while snd_card_free() frees uart->rmidi.
+This commit adds a PCI ALSA driver for the SGI RAD1 audio controller
+found in SGI Octane workstations, supporting analog and AES3 I/O with a
+sign-extended indirect playback ring.
 
-3. When the platform device is unbound or the module is unloaded,
-   devres releases the sound card, UART I/O region, and struct
-   snd_uart16550 without ever calling
-   timer_shutdown_sync(&uart->buffer_timer), leaving a pending or
-   running timer able to dereference freed uart->rmidi or uart memory
-   and released I/O ports.
+> diff --git a/sound/pci/rad1.c b/sound/pci/rad1.c
+> new file mode 100644
+> index 0000000000000..b89c1cb1fa55e
+> --- /dev/null
+> +++ b/sound/pci/rad1.c
+> @@ -0,0 +1,1136 @@
 
-Fix this by checking SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN
-under uart->open_lock in snd_uart16550_buffer_timer(), clearing the
-corresponding TRIGGERED bit on input/output close, and registering a
-devm action after snd_card_register() in snd_serial_probe() to call
-timer_shutdown_sync(&uart->buffer_timer).  Because devres executes
-actions in LIFO order, buffer_timer is permanently shut down before
-snd_card_register()'s trigger_card_free() frees uart->rmidi and before
-the IRQ, I/O port region, and uart object are released.
+[ ... ]
 
-Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_TIMERS)
-against an emulated 16550A UART (port=0x2f8 irq=-1): 25 cycles of
-module load, /dev/snd/midiC0D0 polling writes, close, and module
-unload, plus 10 cycles of polling writes and sysfs driver unbind/bind,
-all completing with 0 KASAN, 0 ODEBUG, and 0 Lockdep warnings.
+> +/* No interrupt is used for DMA progress; poll the position. */
+> +static enum hrtimer_restart snd_rad1_poll(struct hrtimer *timer)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D container_of(timer, struct snd_rad1_pipe,
+> +						  timer);
+> +	unsigned int pos, period;
+> +
+> +	if (!READ_ONCE(pipe->running))
+> +		return HRTIMER_NORESTART;
+> +
+> +	pos =3D snd_rad1_hw_pos(pipe);
+> +	if (pipe->starting)
+> +		snd_rad1_check_start(pipe, pos);
+> +
+> +	period =3D pos / pipe->period_bytes;
+> +	if (period !=3D pipe->period) {
+> +		pipe->period =3D period;
+> +		snd_pcm_period_elapsed(pipe->substream);
+> +	}
+> +
+> +	hrtimer_forward_now(timer, pipe->poll_time);
+> +	return HRTIMER_RESTART;
+> +}
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Register the devm timer_shutdown_sync() action after
-  snd_card_register() in snd_serial_probe() so LIFO devres teardown
-  shuts down buffer_timer before trigger_card_free() frees uart->rmidi.
-- Clear SERIAL_MODE_INPUT_TRIGGERED / SERIAL_MODE_OUTPUT_TRIGGERED in
-  snd_uart16550_input_close() / snd_uart16550_output_close().
-- Check (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN) directly in
-  snd_uart16550_buffer_timer().
+[Severity: Low]
+Should pipe->running be re-checked after snd_pcm_period_elapsed()?
 
- sound/drivers/serial-u16550.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+On playback drain completion or XRUN, snd_pcm_period_elapsed() invokes
+snd_rad1_pcm_trigger(SNDRV_PCM_TRIGGER_STOP) synchronously, clearing
+pipe->running without cancelling the timer.  Returning HRTIMER_RESTART
+unconditionally schedules one spurious timer wakeup after the stream has
+stopped.
 
-diff --git a/sound/drivers/serial-u16550.c b/sound/drivers/serial-u16550.c
-index 8f8bcbcdc879..ad60fa637d44 100644
---- a/sound/drivers/serial-u16550.c
-+++ b/sound/drivers/serial-u16550.c
-@@ -298,6 +298,8 @@ static void snd_uart16550_buffer_timer(struct timer_list *t)
- 	uart = timer_container_of(uart, t, buffer_timer);
- 	guard(spinlock_irqsave)(&uart->open_lock);
- 	snd_uart16550_del_timer(uart);
-+	if (!(uart->filemode & (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN)))
-+		return;
- 	snd_uart16550_io_loop(uart);
- }
- 
-@@ -509,7 +511,7 @@ static int snd_uart16550_input_close(struct snd_rawmidi_substream *substream)
- 	struct snd_uart16550 *uart = substream->rmidi->private_data;
- 
- 	guard(spinlock_irqsave)(&uart->open_lock);
--	uart->filemode &= ~SERIAL_MODE_INPUT_OPEN;
-+	uart->filemode &= ~(SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_INPUT_TRIGGERED);
- 	uart->midi_input[substream->number] = NULL;
- 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
- 		snd_uart16550_do_close(uart);
-@@ -545,7 +547,7 @@ static int snd_uart16550_output_close(struct snd_rawmidi_substream *substream)
- 	struct snd_uart16550 *uart = substream->rmidi->private_data;
- 
- 	guard(spinlock_irqsave)(&uart->open_lock);
--	uart->filemode &= ~SERIAL_MODE_OUTPUT_OPEN;
-+	uart->filemode &= ~(SERIAL_MODE_OUTPUT_OPEN | SERIAL_MODE_OUTPUT_TRIGGERED);
- 	uart->midi_output[substream->number] = NULL;
- 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
- 		snd_uart16550_do_close(uart);
-@@ -839,6 +841,13 @@ static int snd_uart16550_rmidi(struct snd_uart16550 *uart, int device,
- 	return 0;
- }
- 
-+static void snd_uart16550_timer_shutdown(void *data)
-+{
-+	struct snd_uart16550 *uart = data;
-+
-+	timer_shutdown_sync(&uart->buffer_timer);
-+}
-+
- static int snd_serial_probe(struct platform_device *devptr)
- {
- 	struct snd_card *card;
-@@ -916,6 +925,11 @@ static int snd_serial_probe(struct platform_device *devptr)
- 	if (err < 0)
- 		return err;
- 
-+	err = devm_add_action_or_reset(card->dev,
-+				       snd_uart16550_timer_shutdown, uart);
-+	if (err < 0)
-+		return err;
-+
- 	platform_set_drvdata(devptr, card);
- 	return 0;
- }
--- 
-2.43.0
+[ ... ]
 
+> +static int snd_rad1_pcm_hw_params(struct snd_pcm_substream *substream,
+> +				  struct snd_pcm_hw_params *params)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D snd_pcm_substream_chip(substream);
+> +	unsigned int bytes =3D params_buffer_bytes(params);
+> +	int err;
+> +
+> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE)
+> +		return 0;
+> +
+> +	snd_rad1_pcm_hw_free(substream);
+> +
+> +	err =3D snd_pcm_lib_malloc_pages(substream, bytes);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	return snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, substream->pcm->card->de=
+v,
+> +				   bytes, &pipe->ring);
+> +}
 
+[Severity: Medium]
+Can this snd_dma_alloc_pages() call stall or fail with -ENOMEM under
+memory fragmentation?
 
+Playback leaves substream->buffer_bytes_max uncapped up to SZ_1M and
+frees and reallocates pipe->ring on every hw_params call.  On SGI IP30
+with 4 KiB pages and no CMA, a 1 MiB coherent DMA allocation needs an
+order-8 physically contiguous block, which can trigger reclaim/compaction
+stalls or fail once RAM fragments after boot.  Preallocating a reusable
+DMA ring at probe (as capture does) would avoid high-order runtime
+allocations.
+
+> +static int snd_rad1_pcm_prepare(struct snd_pcm_substream *substream)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D snd_pcm_substream_chip(substream);
+> +	struct snd_rad1 *chip =3D pipe->chip;
+> +	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> +	const struct snd_rad1_pipe_desc *desc =3D pipe->desc;
+> +	dma_addr_t addr =3D runtime->dma_addr;
+> +	u32 ctl;
+> +
+> +	pipe->buffer_bytes =3D snd_pcm_lib_buffer_bytes(substream);
+> +	pipe->period_bytes =3D snd_pcm_lib_period_bytes(substream);
+> +	pipe->period =3D 0;
+> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
+> +		addr =3D pipe->ring.addr;
+> +		memset(pipe->ring.area, 0, pipe->buffer_bytes);
+> +		scoped_guard(pcm_stream_lock_irq, substream) {
+> +			memset(&pipe->rec, 0, sizeof(pipe->rec));
+> +			pipe->rec.hw_buffer_size =3D pipe->buffer_bytes;
+> +			pipe->rec.sw_buffer_size =3D pipe->buffer_bytes;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this memset() on pipe->ring.area race with snd_rad1_pcm_ack() during
+a re-prepare?
+
+When a playback stream is prepared again without an intervening hw_free
+(such as after DROP or XRUN), pipe->rec.hw_buffer_size is still non-zero
+while memset() runs outside pcm_stream_lock_irq.  SNDRV_PCM_IOCTL_SYNC_PTR
+does not take snd_pcm_buffer_access_lock() and invokes snd_rad1_pcm_ack()
+under pcm_stream_lock_irq:
+
+CPU0                              CPU1
+snd_rad1_pcm_prepare()
+  memset(pipe->ring.area, ...)
+                                  snd_pcm_sync_ptr()
+                                    lock(pcm_stream_lock_irq)
+                                    snd_rad1_pcm_ack()
+                                      /* rec->hw_buffer_size !=3D 0 */
+                                      snd_rad1_pcm_copy()  <-- data race
+                                    unlock(pcm_stream_lock_irq)
+  lock(pcm_stream_lock_irq)
+  memset(&pipe->rec, 0, ...)
+  unlock(pcm_stream_lock_irq)
+
+Samples copied by CPU1 after memset() passes them remain in
+pipe->ring.area after pipe->rec is reset to empty, breaking the
+silence-on-underrun invariant.  Zeroing pipe->rec under
+pcm_stream_lock_irq before memset() and publishing hw_buffer_size after
+closes the window without holding IRQs off across memset().
+
+[ ... ]
+
+> +static int snd_rad1_pcm_trigger(struct snd_pcm_substream *substream, int=
+ cmd)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D snd_pcm_substream_chip(substream);
+> +	struct snd_rad1 *chip =3D pipe->chip;
+> +
+> +	guard(spinlock_irqsave)(&chip->lock);
+> +
+> +	switch (cmd) {
+> +	case SNDRV_PCM_TRIGGER_START:
+> +		WRITE_ONCE(pipe->running, true);
+> +		pipe->starting =3D true;
+> +		pipe->start_tries =3D 0;
+> +		snd_rad1_write_ctl(chip, pipe);
+> +		hrtimer_start(&pipe->timer, pipe->poll_time, HRTIMER_MODE_REL);
+> +		return 0;
+> +	case SNDRV_PCM_TRIGGER_STOP:
+> +		WRITE_ONCE(pipe->running, false);
+> +		snd_rad1_write_ctl(chip, pipe);
+> +		return 0;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+[Severity: Medium]
+Can SNDRV_PCM_TRIGGER_START race with an uncanceled pipe->timer from an
+aborted linked start?
+
+If this substream is linked with another atomic substream whose
+trigger(START) fails, snd_pcm_undo_start() calls trigger(STOP) and leaves
+the stream in SNDRV_PCM_STATE_PREPARED without calling
+snd_pcm_sync_stop().  Because SNDRV_PCM_TRIGGER_STOP does not cancel
+pipe->timer, a retried SNDRV_PCM_IOCTL_START can race with the still-armed
+timer callback on another CPU:
+
+CPU0                              CPU1 (<hardirq>)
+snd_rad1_pcm_trigger(START)
+  pipe->running =3D true
+                                  snd_rad1_poll()
+                                    /* sees pipe->running =3D=3D true */
+                                    hrtimer_forward()
+                                      /* !timer->is_queued */
+  hrtimer_start(&pipe->timer, ...)
+                                      hrtimer_add_expires()
+                                        <-- mutates active RB-tree node
+
+Besides racing on pipe->starting, pipe->start_tries, and pipe->period,
+hrtimer_add_expires() mutates timer->node.expires without cpu_base->lock
+while the timer is queued in base->active (or hits
+WARN_ON(timer->is_queued) if hrtimer_start() completes first).  Calling
+hrtimer_try_to_cancel() in SNDRV_PCM_TRIGGER_STOP and serializing the
+timer rearm and start state under chip->lock avoids this.
+
+> +static int snd_rad1_pcm_sync_stop(struct snd_pcm_substream *substream)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D snd_pcm_substream_chip(substream);
+> +
+> +	hrtimer_cancel(&pipe->timer);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Does stopping DMA flush the posted PCI write before the DMA buffers are
+freed?
+
+SNDRV_PCM_TRIGGER_STOP clears RAD1_CTL_DMA_EN via a posted writel(), and
+snd_rad1_pcm_sync_stop() only cancels pipe->timer without issuing an MMIO
+readback.  On close() or DROP followed by HW_FREE, do_hw_free()
+immediately releases pipe->ring (or capture buffers larger than 64 KiB)
+via dma_free_coherent() while the disable write may still be posted or
+upstream capture DMA writes may still be in flight.
+
+With direct 64-bit physical DMA and no IOMMU on SGI IP30, this can cause
+DMA use-after-free and silent kernel memory corruption.  Reading back a
+RAD1 MMIO register on stop or in snd_rad1_pcm_sync_stop() would flush the
+posted write and order prior upstream DMA before freeing the buffers.
+
+[ ... ]
+
+> +static void snd_rad1_pcm_resync(struct snd_rad1_pipe *pipe,
+> +				snd_pcm_uframes_t hw_ptr)
+> +{
+> +	unsigned int start =3D pipe->rec.hw_io;
+> +	unsigned int bytes =3D max(pipe->rec.hw_ready, 0);
+> +
+> +	if (start + bytes > pipe->buffer_bytes) {
+> +		memset(pipe->ring.area, 0, start + bytes - pipe->buffer_bytes);
+> +		bytes =3D pipe->buffer_bytes - start;
+> +	}
+> +	memset(pipe->ring.area + start, 0, bytes);
+
+[Severity: Critical]
+Can this memset() write out of bounds past pipe->ring.area when
+pipe->rec.hw_ready underflows?
+
+In free-running playback mode (stop_threshold >=3D runtime->boundary, which
+unprivileged users can set via SNDRV_PCM_IOCTL_SW_PARAMS),
+snd_pcm_indirect_playback_pointer() subtracts the DMA advance from signed
+32-bit rec->hw_ready with no lower clamp.  During a prolonged underrun
+(~93 minutes at 48 kHz stereo S24), rec->hw_ready wraps past INT_MIN to
+near INT_MAX (~2 GiB).
+
+If userspace then calls SNDRV_PCM_IOCTL_RESET or SNDRV_PCM_IOCTL_REWIND,
+bytes is not clamped to pipe->buffer_bytes, so
+memset(pipe->ring.area, 0, start + bytes - pipe->buffer_bytes) zeroes up
+to ~2 GiB past the DMA ring buffer and panics the kernel.  Clamping bytes
+to pipe->buffer_bytes (or clamping rec->hw_ready) prevents the overflow.
+
+[ ... ]
+
+> +static int snd_rad1_pcm_ack(struct snd_pcm_substream *substream)
+> +{
+> +	struct snd_rad1_pipe *pipe =3D snd_pcm_substream_chip(substream);
+> +	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> +	struct snd_pcm_indirect *rec =3D &pipe->rec;
+> +	snd_pcm_uframes_t appl_ptr =3D runtime->control->appl_ptr;
+> +	snd_pcm_uframes_t frames;
+> +
+> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE)
+> +		return 0;
+> +
+> +	/* .ack can run before prepare has set up the ring */
+> +	if (!rec->hw_buffer_size)
+> +		return 0;
+> +
+> +	/* a rewind moves appl_ptr back over samples already in the ring */
+> +	frames =3D appl_ptr - rec->appl_ptr;
+> +	if (appl_ptr < rec->appl_ptr)
+> +		frames +=3D runtime->boundary;
+> +	if (frames > runtime->buffer_size)
+> +		snd_rad1_pcm_resync(pipe, runtime->status->hw_ptr);
+> +
+> +	return snd_pcm_indirect_playback_transfer(substream, rec,
+> +						  snd_rad1_pcm_copy);
+> +}
+
+[Severity: Medium]
+Can snd_rad1_pcm_ack() hold hard IRQs disabled for milliseconds on a
+1 MiB playback buffer?
+
+snd_rad1_pcm_prepare() leaves pipe->rec.hw_queue_size at 0, so
+snd_pcm_indirect_playback_transfer() can queue up to buffer_bytes_max
+(1 MiB) in one call under pcm_stream_lock_irq.  On a rewind of a full
+1 MiB buffer, snd_rad1_pcm_resync() zeroes up to 1 MiB and
+snd_rad1_pcm_copy() then sign-extends nearly 1 MiB from vmalloc memory in
+the same IRQ-disabled section, blocking interrupts on SGI Octane's
+175-400 MHz MIPS CPUs; setting pipe->rec.hw_queue_size to a small
+multiple of period_bytes would bound this work.
+
+In addition, pipe->timer is set up and started with HRTIMER_MODE_REL
+instead of HRTIMER_MODE_REL_SOFT, so snd_rad1_poll() runs ring clears,
+indirect copies, and snd_pcm_period_elapsed() in hardirq context rather
+than softirq context.
+
+[ ... ]
+
+> +static void snd_rad1_shutdown(struct pci_dev *pci)
+> +{
+> +	snd_rad1_free(pci_get_drvdata(pci));
+> +}
+
+[Severity: Medium]
+Should snd_rad1_shutdown() call snd_card_disconnect() before
+snd_rad1_free()?
+
+pci_device_shutdown() invokes snd_rad1_shutdown() directly during reboot,
+poweroff, or kexec without disconnecting the card.  Asserting RAD1_RESET
+in snd_rad1_free() leaves pipe->running true and pipe->timer armed, so
+snd_rad1_poll() continues polling reset hardware and can rewrite
+RAD1_CTL_DMA_EN via snd_rad1_check_start().
+
+Undisconnected userspace fds can also call snd_rad1_pcm_prepare() ->
+snd_rad1_set_clockgen(), writing RAD1_RESET_RUN to bring the chip back
+out of reset and restart bus-mastering DMA during shutdown or kexec.
+Calling snd_card_disconnect() first stops active streams, cancels the
+polling timers via snd_rad1_pcm_sync_stop(), and blocks further userspace
+access before resetting the hardware.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207120642.1310=
+4-1-kaloz@kernel.org?part=3D1
