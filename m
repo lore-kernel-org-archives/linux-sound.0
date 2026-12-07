@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732915;
-	b=X0qm2EG3GQhkVal9uw9zQy6qrT+Nu9c9kK14FvADVSbUNFRSNIVCFvc/6g3FqzK41k3S
-	 CY14P6l/P/A5RmDFdlvnwf1FKilnGaeusJvdMnfWaWU7GWOOkFlWj2xph2sykSI4KgUzp
-	 BDR5dfVPXVO4T/72axXayb5+0NptOYYKXtVJhxEC5mVWXVqiZ24JxJSUpxWJMR1uBdBn1
-	 cDVeCH3lodp2g7uEu5cjRdWcsdgfIPbZdWrrgEzF80JcSJ0wV6pojCH5nkBn1XEOyMZR6
-	 +UVhb+jIW11th4l7TIZDLpHyzejSXXPUK2uKu7MykWWX7xJmKoA81SB11sK7HBEOlhw==
+	t=1796732919;
+	b=vYEIKehH/mV1pPilvfvO/4Hi8wJ5itDkg9T8LGab0EttkBsVkJaBEUNpcBX9IVbfWaE8
+	 oC+6XLNL1bsCUIrnHelAGTC5Bod5wHBbZmRppn+54m4V4aqzT03a/umxmewLwIeM60TPE
+	 ziwt0UwVhApQOXGaQI4azF1WApxMJ/Diqwene7oxjHS9l+W7nehZq54SS2Vrw83KesnUu
+	 PNued4bYVDbfmndMaEt3GdjxNmriu2/LjVK7ANtf7Q6Jux0lf/U/umyNx/+7vELv3Sylw
+	 e9XdutOancI+oo9zZPIg2IXQ+6BlgVeedhSp8Q0jCCmwuNc8W//+0e/wTIeXk2m1VXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732915;
-	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732919;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=061LGvC7OE279fO8gYPluNPHqOQQJGh17RAFDDgB22Q=;
-	b=pEqLAyrtN3p9ruhZV7FuRa8HXVnLkbUsBG2Q6nnKOT075jgth3H1ofkRHKzH7ycpTemO
-	 cM9ahDxiEe57NZGUv1Zct3FSgIUOaNRiKx524K3jDLjvwYu66xQBUUDs2XAUhp1Pk/xMa
-	 JV00RCsD4zHCR356lJ5+cFgFYLNCmQET1y+Br+alWDdt3MvzE1kgmIDNZgs+LmceK3el/
-	 7FM47cmY54vXKRL3OVrg8WIMC68TrQZn3ghqj2Mx9mQLq05vSF+nUYFpLS9FUbP897m1f
-	 IE0PcnMA+f2Yca0eKO9DGDanPLJ/GfREeRASsd5ztsDG+H9YLA0qvGnvxoYDy3fs30Q==
+	bh=hYe0BKHXVV5dH5tj5zUKDL32sddQ6BK6niUEWA3DIUU=;
+	b=XV4OXXi2DIdV9XaWFvpJDsOYbIcc832JarM9vBeRGADhYDZCC1FTlfmxEbxiMA5QcLO/
+	 h0P/9oP95JzamcfIL0p5KV1ELWT2LXnsrVHow/QQ+BfTF/rlHCBftSDW5uStvJd4ASq17
+	 7WMjXv+9wC1cnIGyUC/k30ULFC3VjkOoCXy06roKGUApBa66wNJHloMuthYhyM10GS1W9
+	 aR9sR3okYUHXOda203NKGs5QcJSjZ24cvNpi1/3i9l42ZhtyhiwRq/N5QpR/6ibb+84Xy
+	 qyTf9ew8YjiTYSTDeEBxeRfUCBnZCvx/VewgSopLiLEKTUte3QqIu/HDmNg1d2tiiDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve7z3acK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hADVoeVa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFE3606A31D;
-	Tue,  8 Dec 2026 12:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C2B606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 12:28:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve7z3acK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A841B1F0092B;
-	Tue,  8 Dec 2026 12:28:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hADVoeVa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 307E81F00936;
+	Tue,  8 Dec 2026 12:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732914;
-	bh=061LGvC7OE279fO8gYPluNPHqOQQJGh17RAFDDgB22Q=;
-	h=From:To:In-Reply-To:References:Subject:Date;
-	b=Ve7z3acKxc19Ncfj2GhU/Qjp6qfE4o9dUonqUoykg5BDDr8B0IXVbsRLWKGHFMNtU
-	 aN7NNXdT2By6+Fr3E9mkPCYi2JNFe037RBejQC6YXQ4rzYODtU9R22645XUCO0E+Cj
-	 pnL+BAD2jrzBZFBHjaZDtuuPLBCDHk6GlhNLF7pcKgwK3JS8OBikkfRs/APa4POUbk
-	 TCdx+rS0WakQVfBKzfRMSHRGq+0UmjES8RfMbBqC442obU5X+h4QI5p9S3ky4jbiAQ
-	 5OL2ok8aN8+1KnQ0bmiT6w7I9gd6mQVzXFhQMrjEJfIFjDzZJeN+Lf0+2mRJJ5TU/c
-	 nOrAHPy4xza5Q==
+	s=k20260515; t=1796732919;
+	bh=hYe0BKHXVV5dH5tj5zUKDL32sddQ6BK6niUEWA3DIUU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hADVoeVatGY3skzPfL7TxIyKugFG+HUGka0o+txqUb8571g7lw7dA2W18I2+C3NuG
+	 c9MaFV7jk1qhg9q9HvaPDhTZNmwZdX8J/48WZ2Lqq3/x/j4fdkD7vEMe4+KnmTpaFA
+	 zu7S3XLfKPs60YtYfoFJwwGkzAW8fbx6owscvQj2ZlrNmlOb4un3Ddwo3xMhVD5r3g
+	 90wo+kY39g50uYrQTIAblOsE6um4Qo9729VZg0uBPOIGg/+g17AaVMUL+cJjnU1nsT
+	 /ziPDVGZntiLw0eaINFLBJZrMQuijCISUFH2VBGpZB4t8eVdaVGfgq9+U9Fiq36Os0
+	 GvMCLKIT/z9UA==
 From: Mark Brown <broonie@kernel.org>
-To: Ban Tao <fengzheng923@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, 
- Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-In-Reply-To: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
-References: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
-Subject: Re: [PATCH] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733
- compatible
-Message-Id: <179666840072.222727.7333253172695985061.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:33:20 +0000
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ "Binye Qi (weearc)" <qby19981121@gmail.com>
+Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
+In-Reply-To: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
+References: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
+Subject: Re: [PATCH 0/3] ASoC: Add audio support for MECHREVO WUJIE 14SAG
+Message-Id: <179666496834.222727.355682446570533504.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:36:08 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,17 +63,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9ngMaYgyrNFodv1gPUdWEMyZq2DWnVGZRq/ay/cPXQg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv79vybVlltULTptpy/xtf9HnHVNbjx3YsWtdsZun1
- 8NGff6GjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkGT8jw0fOzIA/qrPdbq94
- u32SdJioQtiqy5kB8Xrh6/R+NGZ6lzMyXJVnlntq/MFXvedC9Ytbj64uuCV5029b9FX2vN9bry3
- 4wwIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1579; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=3KKH9Sw7ufc/kEMjRovW1fCGkIXxccIBMuiNlc3S7nU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv39Ze2RJu/3Tqx9C3jquPrdKYyH3cYEpqqceXs3Z9
+ 3a39IUNcztKWRjEuBhkxRRZ4rK4X9aXvF7Dd3BhG8wcViaQIQxcnAIwkdUTGP5wn39Rax6yoOvX
+ x4rWS0pMW4W1ucpZLwaVrD0U7v7QQMKckeFE8MoLv8VmnE06Lnr7vHvErBs/HinsEvpe6biQeaq
+ +LhMfAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 02 Dec 2026 22:04:46 +0700, Nguyen Minh Tien wrote:
-> dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733 compatible
+On Mon, 07 Dec 2026 02:00:45 +0800, Binye Qi (weearc) wrote:
+> ASoC: Add audio support for MECHREVO WUJIE 14SAG
+> 
+> This series adds audio support for the MECHREVO WUJIE 14SAG
+> (U4GPLNAV), equipped with an AMD ACP 7.1 controller and an
+> Everest ES9356 SoundWire codec.
+> 
+> The series addresses three issues:
+> 
+> [...]
 
 Applied to
 
@@ -85,8 +89,12 @@ Applied to
 
 Thanks!
 
-[1/1] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733 compatible
-      https://git.kernel.org/broonie/sound/c/afb974df932a
+[1/3] ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
+      https://git.kernel.org/broonie/sound/c/8f1bba281f24
+[2/3] ASoC: amd: Add ES9356 SoundWire support for ACP70
+      https://git.kernel.org/broonie/sound/c/139d63d72dda
+[3/3] ASoC: es9356: Fix jack detection on MECHREVO WUJIE
+      https://git.kernel.org/broonie/sound/c/afbec6a234f0
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
