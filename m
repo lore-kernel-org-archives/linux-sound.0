@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649532;
-	b=a7+mVfa5NdGYOapjtVNoCNmSETCsqscnrT19BQ3nLzmC/fHLQY0RdC6KfTKW0Rb+FFp7
-	 VgyaRnabGBdptYXySLIe+ezLdRo3NdHudIfOd3Uxa9GREOguiIfqM035xpaLQlTYE7zIM
-	 ld18+ooCvv5htZInbWEQ35xHbswbrt8rSUOJp2rOt5UCrAQ/p1QQegWB7KV3E1apwZAjc
-	 C6WDDF3dastJXtZUWYhSMdyb76tuDblSfqZATzQpHgzRF/BC25vqLeHoUQtceuI7pZN+A
-	 U7b7DcgrRfKHTG16/WsP4ecYEe6IrcSdLAJm06079ludcsw+VTTcN+Zf/UbAZSaCnaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649532;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
-	b=wg66GUDP4eGXu66SINNMMmKvfFUNHc2mebMAbO+BXUdGe0A6yZuEMpPyk8eolPO4hPwT
-	 l4nd24cJJEIr/91XCGNd1n0wXGWIbGBGCNik/ggH4Im2jY98na1eP12ge36eYWQX90lXI
-	 SwHr3svr2rdcb/1Xw3DMZUcOp1kPiXdoTiIKTf6A26o1rBZ715uqpAM5/J5S1EbBCebQ3
-	 yEsyuaS9EKt5meGyGRFWbA8U1oDdKp9voss01LTstHT6yCYegVz4gYlvbjWV21LxrxoU1
-	 EQgsF+c11HbdAyHIgaVevkL1AuMinnhQujyLcmSmz7pU7FYa4wKZHUkzNVN5izf0Dgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpXxq9Na;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796650308;
+	b=u3R4iRU2JHU0SlWi5fn7tRtkS8PiiPoyk/7TSyFBwp1dnKi4NsjAVGjyJqO8O2SNH5pq
+	 XbXmV5G05PvlGoTrkjE9y3Vi3Mbq5tIrcPoMuC3hhXZH4RNY/7750MNJhOc88Dk/5VtuA
+	 TkPfKTJpHEBa/28bG2YDDPlWZ3XiTUJ7VzLm0/3D6xxyLVHbSm1QJX/0g7ZNKTvCuetDi
+	 TT3slIM/gKNOeNmBv1AC0RUItjGW9xnOxN5/4j8yV1HThYflx5Qen6PG3wdQckYCai/BX
+	 0JlocY/g3Y6Psa/8j3D3xcGd2NG9wTQ5UewnOZDeBKUvGSWTOdx8vjZQYa17EpekTxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650308;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=x2ZBWSCikbFpkvIqGSEJ4UA5IMFk1JPxkT+SCb3beXU=;
+	b=AdMZLR/wC0WvL+AtQyKXxmjd+lc1zpk+qH+ZUqQ6oh/8AJ4YBTcOcib9lXmeOMwWUNaZ
+	 C07t/UKzNtW/xxHyw1YS7WdeSk51WenO44r4ZGgNsJuy4yeK1O9pWn/yBeuD3qiS6m7fI
+	 ON3JCL7oEd0vjsa0peniAkWwnhP76MajECIUO0SeDRPWWgUqd4asRB17EuKd1/ePQ8tZd
+	 JCdbq9xY3mXXzbmJf+T6iwiHqv9v+dklgR1Oj0kTrFou616g8oiYMxcMC0qSApWNSAd6C
+	 ip7KUqlYkTXibKnu9xA7lWBsPfc5DVrCRn42gs/Y/wczR7hZRfvsufrqTeuFX0geCrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A43s3k73;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889FC606A31D;
-	Mon,  7 Dec 2026 13:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C676606A31D;
+	Mon,  7 Dec 2026 13:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpXxq9Na
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796649532;
-	b=wqCpUzFmiFLIMBdpNoxKlWlBaiN9GmusuwTbQGgGr0nbtkLcSNofIAX++lqXDGuIckEp
-	 Yg+67ioIZxdThMsRI5Nb7XcR5AN5YJbUK1jO+TcxU0DZVkATLef+G+VgAoa6AhI7t3jTO
-	 oef7UfnEs/ZqxfjwGSWdxL8lbPSYp81i7Je2St2oWHyDLMyAsY2NTNS3VCghK4RaMgwd/
-	 hDupYVmrUZ6eAxonwAo5R4se5Ml40XScsXk1buZAl7qmnjV4eIiXwJcMC6Saz5hhLrAeL
-	 ATLq8dF+JLPtDKgXiy0eNlJS1loQlDtkweysKowjPahstVHUyMLCitISYJMF9Sw3x2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649532;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
-	b=krN7eVp2Mut16iF9QpglUO4bHDU/tjrv2xxQRyu9J35vm/enS9XeyjGgHgZlDGLWClvj
-	 jNF2PIZEryPcsfGh+UfJGsT6X2PaRwLkrNT0J1mkOKGKos6ABLGM2Y9KLFwV2Y2mHNTSm
-	 P7rdrOW4CbN5AcRdEIKh9j3rvecqNNT0efPATobgitlZXtd/OGtJ+RKKtDRC284JJhRU6
-	 C8T2AMKDegZzL27D6Ud3Y3zIy5WDVVgbAgBSeiDEj7Xsr3AgLcSuKhZoutC815gQKgMso
-	 NL1FYvMOrk14TfE38zBEhByExcpd6fdzX0rXAu8bhoRV/CKH1Qn7dhDUhS2u3qSZwpQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 902AF1F00936;
-	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A43s3k73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCE71F00936;
+	Mon,  7 Dec 2026 13:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649532;
-	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=hpXxq9Na12bUiJDCS1ej4REpIygUe1Ht4L+z2Te/fsWkdYjGypBaelSvpmsWfTKlF
-	 xhtGJv63pYbheaI+rAVmhoudmTjz3gtZrAKiIuMzqCbyJpJn1stTtq1arPcJmErGql
-	 h4zVI23mNxLdhm2rkepcUFo6QQU2u/sFwgLeyDxIUiues12us1GE51H+uQ4+CTFfVS
-	 hhgYwsFsfQMrngyXhRkvtkeYY4lb0ZviNVWJYsi3Gf4WeX7dwbeCPnt6h9eY6me+sQ
-	 AYgoGT2t/uA8exwYa8SkeHIGYD3FNHSsyxuIJhymbJB3hL3A/zFmWOsRzksZBMv7Ga
-	 Lz+SH3jen9jIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2203950D1F;
-	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] arm64: dts: qcom: sc8180x: add SLIMbus and ADSP APR
- audio support
-Date: Mon, 07 Dec 2026 14:18:48 +0100
-Message-Id: <20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com>
+	s=k20260515; t=1796650307;
+	bh=x2ZBWSCikbFpkvIqGSEJ4UA5IMFk1JPxkT+SCb3beXU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A43s3k737autPQ26lNbQWpvM8wGFvrMF3pulsf9FMMiJbIPNGfUuEY0aB5D2S/rpM
+	 HMwolxfqOb4ZyeWauXDFLKH/xVJV7Qn0zPCYmFec1jkLVGUPwIdwh3sj9YwaAELPjw
+	 8M/yNJ1npg5ODG3GlN9bIS0uocZryWax9632S9VSdDSrlppMvrAeah4FxiXzmWyTGb
+	 vjDiZJ4n1bvP9+wxZxdKPFFMrcaCiuW+JFAJQKf6qu8lVvjDZgwD2ELdiP6gPraw4r
+	 2HUycHfNvUaPbXFxwpkFRMTm5rCncABSfVMdBjue2Idchf24b3S+IOz+CoGQrrHvSA
+	 8sSxPeRWbrdNw==
+Date: Mon, 7 Dec 2026 13:31:43 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: tiwai@suse.com, kees+treewide@kernel.org, ajay.nandam@oss.qualcomm.com,
+	srini@kernel.org, lgirdwood@gmail.com, perex@perex.cz,
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] ASoC: qdsp6: q6apm-dai: Close graph and free prtd on
+ compr open error
+Message-ID: <e4fafd65-ecef-43e4-a2cb-0b8b1a3e3185@sirena.org.uk>
+References: <20261207070849.4113663-1-fuwh1120@163.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,67 +59,37 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6DIBAFf8VwLg0QUeyp/9F4UFh0myoNq8bG+
- O9Fe+9xknnzNkYQEYjdso1FWJAwjAnUJWO2b8YOOLrETAlVSCVKTtZII1bezA4DdxPxwpVt5Y3
- WlcxZ2r0jeFzP5qP+Mc3tE+x0hA6jR5pC/Jynizy8f/1FcsGtd15oYwvQ+b0bGnxdbRhYve/7F
- 3DWG3TEAAAA
-X-Change-ID: 20261207-sc8180x-audio-dts-6d7b9f855914
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-sound@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649530; l=1414;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=72B9Tuh7bcotBfXeIILov7HqlzneWTtSkTe/B8WpjNw=;
- b=m1BUEC9KQnCxiZe/ku7dDZ85MnPNtbej8iUr8Ybmre1RL0ZkK6bzTkJRZVSccbGghMT2wHW6H
- Y7mJC52hg8bDA1EThPL7WDDBItRuDPbSLJYe9M3kyNINFttRgJC845H
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-
-Add the missing SoC-level audio nodes to sc8180x.dtsi:
-
-1. The LPASS SLIMbus NGD v2.1.0 controller (0x171c0000) and its
-   remotely controlled BAM DMA controller (0x17184000), disabled by
-   default for board-level opt-in.
-2. The APR v2 audio service hierarchy (q6core, q6afe, q6asm, and q6adm)
-   under the ADSP GLINK edge, including the SC8180X Q6ASM SMMU stream ID
-   (0x1b21) and audio_pd protection domain.
-
-Verified on a Microsoft Surface Pro X SQ2 (SC8180X) with WCD9341 over
-SLIMbus and stereo WSA8815 amplifiers over SoundWire.
-
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
-Changes in v2:
-- Use SMMU SID mask 0x8 on slimbam and slim (Konrad Dybcio).
-- Set slimbam num-channels to 23 (reg size 0x2a000, qcom,num-ees = 4)
-  matching the SC8180X ADSP bam_sec_config pipe allocation
-  (0x0003ffe7 | 0x007c0018 = 0x007fffff).
-- Link to v1: https://patch.msgid.link/20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com
-
----
-Robert Ijtsma (2):
-      arm64: dts: qcom: sc8180x: add SLIMbus controller and BAM DMA nodes
-      arm64: dts: qcom: sc8180x: add ADSP APR audio services
-
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 87 +++++++++++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261207-sc8180x-audio-dts-6d7b9f855914
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NSUtad9h3RJk59gE"
+Content-Disposition: inline
+In-Reply-To: <20261207070849.4113663-1-fuwh1120@163.com>
+X-Cookie: Mother Earth is not flat!
 
 
+--NSUtad9h3RJk59gE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Mon, Dec 07, 2026 at 03:08:49PM +0800, Wanhui Fu wrote:
+> In q6apm_dai_compr_open(), if snd_dma_alloc_pages() or
+> q6apm_dai_scm_assign() fails, the opened graph and prtd are leaked
+> because ASoC does not invoke the free callback for a failed open.
+
+This doesn't apply against current code, please check and resend.
+
+--NSUtad9h3RJk59gE
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWtT4ACgkQJNaLcl1U
+h9ARYQf7BNpJMrBddqtxiIOVK2gSIZZF8s51w7y5EX4D1DxcVcMO/2ZyjQnJQHBY
+NfBVxQ6RWWm/kn0WBa/ra/PK4oxpH/xVQ/fr2jyLLnoJQumwGp/M4SM38JTdetUw
+306me3FZ6dXe1d/o4/MXHH29ljsVF07Ws8aMlN1FBpAHugdUsJm499yl2lZnpTX4
+VOOtwbr/USiA8CT2HRSz9MU5YRSGyzwLivuxU73EqTpH/RnFohnWG+ofht72kFo8
+EbtQbrEHAOXtXYH6asd8lf1Dfw45/XhEQBK8iM/biygCyjDN1a2oDTTiAHr+qpeH
+NtGhVew0bWoFVHvS2SjXAhqsNWvGpA==
+=U2/4
+-----END PGP SIGNATURE-----
+
+--NSUtad9h3RJk59gE--
