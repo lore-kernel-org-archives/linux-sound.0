@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674828;
-	b=tcog8w0iERuU3lu69C6XJWZC4eU8kU3oZBq0lsiKph0f/kMge3+Yvj16x9i3hnjmIJsN
-	 KI5x8cGszdWSW85c8hI5lNNLGqvfl/uNq6tlv0kPFRZB+VQ55+pCohQ3Mc0HBwV8s6pC9
-	 gtbs3yu+KzMnLbSa2sZg1zG/+9RccDwje1jJRja6Q2/j91zkGzR73ZGTSd5Q5owjWIT6k
-	 aPMCoXkBnbU90XWtKd54auSucqsaf2CMZlLV1XeSkwUJ+MTfQQ8mO+2OJa+7n4gyVZpSb
-	 JuOSOAT3i+9/16Y0565FYpxDA5JoaZrGOgJtFz1EfsCr1rL6yEOK53jJiVil3z6NUCA==
+	t=1796674870;
+	b=Be39SuOnKWoG1Zd4dj2XX/gmK/ZVI7pqCDrsLA1qU5T33YYABfBQ2y9o1VZ9sOIsZs5t
+	 lnuILG05HMm99hBPiiRYi76w16bq7r40QGF/jLzd3dEPmqEXUDAm+hb6mi2x1PSLn4akI
+	 rQoopXO9trGZstJRz03SvcLndKG+uim9DT5GN9NS9wTAxvRbYVlGj6ywUVhYgEVdJ66rh
+	 Mo64UrjO1O0lkZVA99FaqOKgXKDKFm3cWkXsn8+Hu/jc7eyz+YD4P9PykMngGFIYIIllU
+	 7L+VUaTDy0yz5Cs/fBlrFU2oGuIMJy3x38/LJvDUQj18vd6wZvLu8deAkl8RaWDUGUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674828;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674870;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KJzacplTVbc5oi4nZeo69ztLx9GDACiuOhPgtu1w2kU=;
-	b=teJ+ksBBR6vvGfND4o3No+Uq0zg5goc6YOZYuLqR15symgr92T3g24+TlsN/0Zak/NYw
-	 jlkYog8IBjPiIIZdIek+9/m23lYjllVIsZk6X/UEEGoaOXlt6krA5/pUkBGrTyaTjERCI
-	 L1CKya15wUy8tTr8jh99BPiZ8yJW6QiISDtnKjpiOy/v/l1pltmG69nCIaZyXqKZdhoKu
-	 Y8hDqhGJo9sUtQu3wHaQnY1xOaj5md1t64HSm1aPJ8r3d60KavsrNrn07eBFpYCBug4Rt
-	 o9B010fRexiaQze/E6GIVPKL2itykrxtvA8d9MMmQu1hzN4+tpqyGGLAWsinNvlhcJQ==
+	bh=qV6Eqh+hL8k9bQEIk28rtUio9WO5by7KAi5jVL4irzA=;
+	b=25seSyRUFztiVWP55q93xLLmFGC9/Mh5wQ7TIDo4qeAw9FWbJLjBjthn/FgyIpBebDN3
+	 RMlgphbpsDfRJql9nKAgZWOnO1M7HuwgKbqiC6PCdVI40lfjVqPAf/5uZuRHr0QlKdV+v
+	 ZE59CA9nEQLL1mItTy8YrZh2APIguYWtpvSO6wJbuw6xyTIH1ch5mYnY+HoSE6rTI5MOw
+	 jfeMRqXFynEo9NJvNByphpOq3At8QcZLgQIDGe6aEe+DvwQRPKXLCOUENDjV5bW7SIInd
+	 FlrMGbbnAdmmT4IIi0vTZ8hgeFBOR1yaEfwmLU9tfvNKb1CMYGA5WIX8xtiPexezg9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7xy2HH2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nF97OWfE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D68B606A31C
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00AA606A31C;
+	Mon,  7 Dec 2026 20:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7xy2HH2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67EF51F00A04;
-	Mon,  7 Dec 2026 20:20:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nF97OWfE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305BB1F00936;
+	Mon,  7 Dec 2026 20:21:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674828;
-	bh=KJzacplTVbc5oi4nZeo69ztLx9GDACiuOhPgtu1w2kU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=a7xy2HH2fhoknAAgSCOrBaUTZUa/ueu7uJK4wyRi7DM7B8TyihIXDIazgTfsn3Y+K
-	 RDFgHvdIcU8JRULXkjVOt8j+Gjo32mNPJkhJnVz3fwcWz+VDs4UYJ/Ccwjrv2GnU/7
-	 lw7/mxqdr2bTTJpLpL084CQQB2TTlAP8an+dDas/f2fPpUCOy4HyR3LYct2/EjI4Jm
-	 UmJzguO10PwHqEBgZuzbzTIceopZmx/06+UI/tv972l6ZyQZbYE0JWCYvdKvFQiAb9
-	 UMdtUiX1TE51dAMSRcrQ4JbwQEbpRIg9EfflhUv69poBBjwUegKEPwfO9LYJTLoE9V
-	 fKWlh4UxjzhzQ==
-Message-ID: <sashiko-outbox-255000@kernel.org>
+	s=k20260515; t=1796674870;
+	bh=qV6Eqh+hL8k9bQEIk28rtUio9WO5by7KAi5jVL4irzA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nF97OWfEjpwqPjH5XNYYC2DPZxetNfy6SEFwuRcb286Sg5NJohii9XQtSZCgqy6Ib
+	 nGkUOZnCaXC/Ovi1ZHaGVKoms1MAHx6YUpbpeA62N8xMHsEZurKUt1D3fUJb+pT/cD
+	 Q3XGokdQJJjt57NfvWUshPktRodOJaI2hnzpTaQQATlUuoLCzqNQJB3qDkbPMxlUWl
+	 1JpSvoPpCEf1lM00V41rhxD5VPpf44J652ipv6UYyzB6R+eWldbbM/7my/fdL3HZdr
+	 YARFuL9Uzcq7xj6uxNA/X/KSWMvPrX16/jeiTlDwJaonvDn3Y9ePH0zhfTEvWD5+3W
+	 t82xIoj9oG4Ww==
+Message-ID: <sashiko-outbox-255003@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 11/12] ALSA: pcm: oss: Take buffer access lock before
- temporary unlocks
+Subject: Re: [PATCH v9 8/9] ASoC: qcom: lpass-tx-macro: Add support for Hawi
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207152546.2367344-12-tiwai@suse.de>
-References: <20261207152546.2367344-1-tiwai@suse.de>
- <20261207152546.2367344-12-tiwai@suse.de>
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-add_shikra_support-v9-8-0de030b0b6d0@oss.qualcomm.com>
+References: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
+ <20261207-add_shikra_support-v9-8-0de030b0b6d0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:20:27 +0000
+Date: Mon, 07 Dec 2026 20:21:09 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,93 +60,112 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ALSA: pcm: oss: snd_pcm_oss_sync() races with write1() across
-  params_lock drop
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: qcom: lpass-tx-macro: wrong CDC_ADPT0_ADPT_CTRL default
+  skips sync
+- [Medium] ASoC: qcom: lpass-tx-macro: missing DAPM routes for
+  RX_SWR_MIC on v15
+- [Medium] ASoC: qcom: lpass-tx-macro: bitwise SWR_MIC check matches
+  RX_SWR_MIC
+- [Low] ASoC: qcom: lpass-tx-macro: inaccurate REGCACHE_MAPLE and lpr
+  clk log
 --
 
-commit c8a3de7cfdf6292981a0d2e4736a69865098f32a
-Author: Takashi Iwai <tiwai@suse.de>
+commit 0f670805b7a659409bcb7b7a3c782af010bc3ba5
+Author: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-ALSA: pcm: oss: Take buffer access lock before temporary unlocks
+ASoC: qcom: lpass-tx-macro: Add support for Hawi
 
-This commit acquires the PCM buffer access lock via
-snd_pcm_buffer_access_get() before temporarily dropping
-runtime->oss.params_lock in snd_pcm_oss_write3(), snd_pcm_oss_read3(),
-snd_pcm_oss_writev3(), and snd_pcm_oss_readv3(), and releases it after
-reacquiring the mutex.
+This commit adds support for the Hawi LPASS TX macro (Bolero v4.0),
+extending the register layout and defaults, adding an optional lpr clock,
+and registering v4.0-specific decimator, SMIC, WSA, and port-select DAPM
+widgets and routes.
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 74babd3bb71e2..44aab7387c7e7 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
+> Add the v4.0 register defaults and extend the regmap accessors and
+> maximum register offset only for the v4.0 match data. Use REGCACHE_MAPLE
+> for the TX macro regmap since the register defaults are sparse and the
+> v4.0 layout extends the register range.
+
+[Severity: Low]
+This isn't a bug, but tx_regmap_config already uses REGCACHE_MAPLE since
+commit 8ed9306885eb ("ASoC: codecs: lpass-tx-macro: switch cache to
+REGCACHE_MAPLE"), so this patch does not change cache_type.
+
+Conversely, the patch adds optional lpr clock handling in tx_macro_probe(),
+tx_macro_enable_clocks(), and tx_macro_disable_clocks(), which is not
+mentioned in the commit message.
+
+> diff --git a/sound/soc/codecs/lpass-tx-macro.c b/sound/soc/codecs/lpass-t=
+x-macro.c
+> index 45dd079683b05..313b783de995a 100644
+> --- a/sound/soc/codecs/lpass-tx-macro.c
+> +++ b/sound/soc/codecs/lpass-tx-macro.c
 
 [ ... ]
 
-> @@ -1214,10 +1215,14 @@ snd_pcm_sframes_t snd_pcm_oss_write3(struct snd_p=
-cm_substream *substream, const
->  			if (ret < 0)
->  				break;
->  		}
-> +		ret =3D snd_pcm_buffer_access_get(runtime);
-> +		if (ret < 0)
-> +			break;
->  		mutex_unlock(&runtime->oss.params_lock);
->  		ret =3D __snd_pcm_lib_xfer(substream, (void *)ptr, true,
->  					 frames, in_kernel);
->  		mutex_lock(&runtime->oss.params_lock);
-> +		snd_pcm_buffer_access_put(runtime);
->  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
->  			break;
->  		/* test, if we can't store new data, because the stream */
+> @@ -480,6 +511,26 @@ static struct reg_default tx_defaults[] =3D {
+>  	{ CDC_TX7_TX_PATH_SEC6, 0x00},
+>  };
+> =20
+> +static const struct reg_default tx_4_0_defaults[] =3D {
 
-[Severity: High]
-Can snd_pcm_oss_sync() still race on runtime->oss.buffer and shared
-plugin buffers while runtime->oss.params_lock is dropped here (and in
-snd_pcm_oss_writev3())?
+[ ... ]
 
-snd_pcm_buffer_access_get() only takes a shared reference, and
-snd_pcm_oss_sync() does not call take_exclusive_buffer_access().  A
-concurrent SNDCTL_DSP_SYNC ioctl can acquire runtime->oss.params_lock
-during the temporary unlock and run snd_pcm_oss_write2() on the same
-buffers:
+> +	{ CDC_ADPT0_ADPT_CTRL, 0x00},
+> +};
 
-CPU0 (write)                  CPU1 (SNDCTL_DSP_SYNC)
-snd_pcm_oss_write1()
-  take_exclusive_buffer_access()
-  mutex_lock(&oss.params_lock)
-  oss.buffer_used +=3D tmp
-  snd_pcm_oss_write2()
-    snd_pcm_oss_write3()
-      snd_pcm_buffer_access_get()
-      mutex_unlock(&oss.params_lock)
-                              snd_pcm_oss_sync()
-                                mutex_lock(&oss.params_lock)
-                                snd_pcm_format_set_silence(...)
-                                snd_pcm_oss_sync1()
-                                  snd_pcm_oss_write2() <-- buffer race
-                                  oss.buffer_used =3D 0
-                                mutex_unlock(&oss.params_lock)
-      __snd_pcm_lib_xfer()
-      mutex_lock(&oss.params_lock)
-  oss.period_ptr +=3D tmp       <-- period_ptr > buffer_used (0)
+[Severity: Medium]
+Should CDC_ADPT0_ADPT_CTRL have a non-zero default in tx_4_0_defaults[]?
 
-Besides corrupting runtime->oss.buffer and plugin state (such as
-plugin->extra_data in io_playback_transfer() for snd_pcm_oss_writev3()),
-snd_pcm_oss_sync1() clears runtime->oss.buffer_used without setting
-runtime->oss.prepare.
+tx_macro_enable_dec() writes 0 to CDC_ADPT0_ADPT_CTRL to disable the ADPT
+block and nothing else writes a non-zero value, indicating the hardware
+reset value is non-zero (in sound/soc/codecs/lpass-va-macro.c,
+CDC_VA_CDC_ADPT0_ADPT_CTRL at offset 0x0800 defaults to 0x51).
 
-If __snd_pcm_lib_xfer() returns a partial write count,
-snd_pcm_oss_write1() advances runtime->oss.period_ptr past
-runtime->oss.buffer_used.  On a later small write with
-substream->oss.setup.partialfrag enabled,
-runtime->oss.buffer_used - runtime->oss.period_ptr underflows size_t and
-triggers an out-of-bounds read past runtime->oss.buffer.
+Both tx_macro_runtime_suspend() and tx_macro_mclk_enable() call
+regcache_mark_dirty(), which sets no_sync_defaults.  When regcache_sync()
+runs, regcache_reg_needs_sync() skips registers matching reg_defaults, so 0
+is not written back after reset and the ADPT block stays enabled.
 
-Acquiring exclusive OSS buffer access via take_exclusive_buffer_access()
-in snd_pcm_oss_sync() would serialize it against active writes.
+[ ... ]
+
+> @@ -2073,6 +2155,418 @@ static const struct snd_soc_dapm_route tx_audio_m=
+ap_v9_2[] =3D {
+>  	{"TX SMIC MUX7", "SWR_MIC11", "TX SWR_INPUT11"},
+>  };
+> =20
+> +static const char * const adc_mux_text_v9_3[] =3D {
+> +	"MSM_DMIC", "SWR_MIC", "ANC_FB_TUNE1", "RX_SWR_MIC"
+> +};
+
+[Severity: Medium]
+Does adding RX_SWR_MIC at index 3 (0b11) break the bitwise SWR_MIC checks
+in is_amic_enabled() and tx_macro_enable_dec()?
+
+Both functions test (snd_soc_component_read(component, adc_mux_reg) &
+SWR_MIC), where SWR_MIC is 1.  Since (3 & 1) is non-zero, RX_SWR_MIC is
+treated as SWR_MIC, applying AMIC HPF/unmute handling in is_amic_enabled()
+and reading the unrelated SMIC mux in tx_macro_enable_dec().
+
+Masking the 2-bit mux field (GENMASK(1, 0)) and comparing for equality
+against SWR_MIC would avoid this.
+
+[ ... ]
+
+> +static const struct snd_soc_dapm_route tx_audio_map_v15[] =3D {
+> +	/* DEC0 */
+> +	{"TX DEC0 MUX", "SWR_MIC", "TX SMIC MUX0"},
+
+[Severity: Medium]
+Are DAPM routes missing for the new RX_SWR_MIC option on TX DEC0 MUX
+through TX DEC7 MUX?
+
+tx_audio_map_v15[] only routes SWR_MIC to TX SMIC MUXn and tx_audio_map[]
+only routes MSM_DMIC.  When RX_SWR_MIC is selected,
+dapm_generic_check_power() sees no connected input endpoint, so TX DECn MUX
+never powers up and tx_macro_enable_dec() never runs.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
-344-1-tiwai@suse.de?part=3D11
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-add_shikra=
+_support-v9-0-0de030b0b6d0@oss.qualcomm.com?part=3D8
