@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665403;
-	b=LUL7GrapVrnJeAReRkdT+UTaBpjAtyA5yMumpcvv2zTcCFAionoT1j7hOeLRf08PNzlF
-	 Ce4Uiq4Sk1ir8RwwYLCODjGd0PaORzXpzvPxTq7TJxrBqqOsEtHLJyBK75hOzL5GyNRPj
-	 mlws6oL27Z8uZ45cnhKOii0Wy52m9ZnghOLSUI4Rqa3z6UtJRBN6DtAMAyJEduezTrqb5
-	 DjKw/y7Z9e975aAuWPQL9y6RDp68LyXut/z7rN+s3fnJvQuCoN5JPYlkzF+f5wOw3v6Vf
-	 F5HY0BWt7qMdHEIJF7V0u2GijE/cr9F/kExWpXgmh4/OGVgTWpaeE43X7vgJz8FGBRw==
+	t=1796665871;
+	b=CBwlY9fzyd9ZEFbOBtDbGuqqnPKw7Q4o7WTFAF8hGE2CuOfuIg96NqitDZEgL5pxOvGP
+	 dzSIcQ9f/aImoViFRD6EX1RiMN1Nw4M7DOHYDNmOb7q58/DyJ72rq7oeAOxXUomWDc3g0
+	 4A5oWj8N2fHIP6HObqXwnqyskJ6iRRNOz6JaYByZusWYQJl16FvwPYAr0t2w8fBzAgBnn
+	 AnfZXE7kp1pQ7cXA2F8ktQE5l/eoYfu6cnNGe+Dehh+/4KtlrlYm0nqEEvCSvyQe/vdvv
+	 6uo5f515JhbcDbL77LEJlUHkefA8Y1eshAb8Moj+EsIkjDKcNjizXDTFVpXudAX1oYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665403;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665871;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CErSRAfn1JF8ceXRdX1R2A2Lb/G5llqXt1r36OHy6j4=;
-	b=mMXm8MJnGOllUZtMr06B3qNupmWxhvPAOm8qjHTiEbq4rum+AR9zYoJQix11aOfncOSS
-	 D8JaHtbibcqVBvsTNdLFeZ4eE8zY8Gid/Rub+j2NN3S1Jse2GTTsL2bnPJqKlbWr013H+
-	 gqcPj0VGYPFouogRl1VBLM3o+qEifSio9OJUy9SpSbO5/d/bWqSF1ojU900ZGnlZbX22g
-	 7UdWce4ES+L0qV01PnkSr6RMqi9BG5CL8AJYKgjnTnr+5EJ+7FnKuR5NW1DlpEK8I/slT
-	 tr7px/YnORSQM4rjVusnYTa+ox/mMVxCSwJy8BtbAXylSZjI/vGZMsdOgICYfEqb0bw==
+	bh=bEjNGcr8VUYeCSU0WiP2qafv798d4rUHrkDgRKtGvik=;
+	b=eXqBINwSKgoXoJ6nv/12XLASF6LUQhA14LtqggFE0OgHgUMtqdy4xc0C7g0qwpg25UYd
+	 etuk/L9sgCiceVzb2i1O3PQuW7EBt3DveuKFSoAWInY9YQVCBLLmyyS/dvBe0gKt+BQrM
+	 WDRZcp/9tkDv5nXMSOiF48DNZolunuuMi2kUbI7ZLnGBWGlWbaQ+eFTJynmSDLsJZ+Fjq
+	 cFla7Y2fSC5hV2u5lS2dZtvc9UhXPfyDY8hwDZDmt+YdvkV4xAsPoK1FwwXY+nK9WyrIK
+	 E/LhgB8ogVWGra8XC2bnaW5HCrWTCwbtlQ8BkfjSiQegNaGiN8AueXltswz1rvM82Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkXo+2Zv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gv+lYR2K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E83B606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 17:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDA1606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 17:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkXo+2Zv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BC741F00936;
-	Mon,  7 Dec 2026 17:43:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gv+lYR2K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F5B1F00936;
+	Mon,  7 Dec 2026 17:51:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665403;
-	bh=CErSRAfn1JF8ceXRdX1R2A2Lb/G5llqXt1r36OHy6j4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LkXo+2ZvICLgQGRf4dctzk/R8AW11yaNh5oaoeg1Z4YoPVn2KqVgdvJhX8mvSiHrA
-	 FGRirl/SgH51ogMOtxx65GOkTKM8I43zqoXSOhUsbVR82dbDxnekjFIzSc1lPfKYIl
-	 sr/XludxgsyI/OYtHTqIibuRgrvIn/doUM0abSjjFEA8guVagipW/3s+AhGUP71xpm
-	 i6ESqGe1WlEfjWSPZfWdGhgIoKDIbYclwFVVGa9u5EafCcuArGgu7m2n/2FRsfLzs/
-	 F2sYEIikdetN/YW25CGCRaBALNXbFz5SNuTxMA448OQd552dn76t82slprtubaJ5lU
-	 1GfE10xA7gTZw==
-Message-ID: <sashiko-outbox-254641@kernel.org>
+	s=k20260515; t=1796665871;
+	bh=bEjNGcr8VUYeCSU0WiP2qafv798d4rUHrkDgRKtGvik=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Gv+lYR2Kx1B4fyMZW1FAUuW3i09JeB/EISyBVM2Im2ZlOiakmW+UQhGu/EkM5Rfqt
+	 6RvE4HZgtwE56pNuXFygeWVdMPrIkAeII8s1dSbN/NwEGhDLDb0dOz/2Q7jwjx2LqR
+	 5O/bxPm0xkJaGEQEyxRdmZ1tql1z+It3fiGs+q+2oOZoaDaJmC8Vkoezw3n69zposf
+	 2bW2o9VcZG36A6Vn9lILUCNWHq8uZ8QisqzZZp3CNCTpbkeNPQNiSW0lRjbPqhbECA
+	 FOMrJKppSiXiD8zurNFDnjqXJmNERh0K8gV6n7Rio86HTDRSrBSetvRJfDlJpu8/Ry
+	 J9EPSqgE17UBw==
+Message-ID: <sashiko-outbox-254662@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] ASoC: amd: yc: Add DMI entry for Acer Extensa
- 215-23
+Subject: Re: [PATCH 1/5] ALSA: core: Add snd_device_free_sync() helper
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Starostin" <ndrstrstn@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261207165042.19853-1-ndrstrstn@gmail.com>
-References: <20261207165042.19853-1-ndrstrstn@gmail.com>
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261207163534.2395807-2-tiwai@suse.de>
+References: <20261207163534.2395807-1-tiwai@suse.de>
+ <20261207163534.2395807-2-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:43:22 +0000
+Date: Mon, 07 Dec 2026 17:51:10 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,38 +59,106 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: amd: yc: obsolete Assisted-by: LLM trailer fails
-  checkpatch.pl
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: core: snd_device_free_sync() deadlocks in
+  snd_card_disconnect()
+- [High] ALSA: core: snd_device_free_sync() skips sync on non-PCM and
+  has bad doc
 --
 
-commit 5b0b8f9f16529dacc6fe34724069fb1d0060dbe3
-Author: Andrey Starostin <ndrstrstn@gmail.com>
+commit 1378b11169b67532914e49aaf7b5c49e3f500dd2
+Author: Takashi Iwai <tiwai@suse.de>
 
-> ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
->
-> The Acer Extensa 215-23 has an internal digital microphone connected to
-> the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
-> through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
-> back to the DMI quirk table, finds no match and returns -ENODEV, so no
-> DMIC sound card is created and the internal microphone is unusable.
->
-> Add a DMI entry for this model.
->
-> Assisted-by: LLM
-> Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
+ALSA: core: Add snd_device_free_sync() helper
 
-[Severity: Low]
-Should the Assisted-by trailer be dropped?
+This commit adds snd_device_free_sync(), which disconnects a device,
+waits for its open files via snd_card_file_sync(), and then frees it.
 
-Commit 1e035297ffda ("docs: remove Assisted-by references") removed the
-Assisted-by tag from the process documentation and scripts/checkpatch.pl,
-so checkpatch.pl now flags this line as a non-standard signature with an
-unrecognized email address.
+> diff --git a/sound/core/device.c b/sound/core/device.c
+> index 5f2aa476d89b3..6f8525d406987 100644
+> --- a/sound/core/device.c
+> +++ b/sound/core/device.c
+> @@ -142,6 +142,27 @@ void snd_device_free(struct snd_card *card, void *de=
+vice_data)
+>  }
+>  EXPORT_SYMBOL(snd_device_free);
+> =20
+> +/**
+> + * snd_device_free_sync - release the device from the card after synchro=
+nization
+> + * @card: the card instance
+> + * @device_data: the data pointer to release
+> + *
+> + * This releases the device like snd_device_free(), but it explicitly ca=
+lls
+> + * snd_device_disconnect() and snd_card_file_sync() for the given device,
+> + * so that all pending open files have been released beforehand.
+> + *
+> + * Note that, as snd_card_free_sync() is performed to the given @device_=
+data,
+> + * the synchronization works only when @device_data is the actual device=
+, that
+> + * is, the key used for @snd_device_register().
+> +  */
 
-Tool-use disclosure is already covered below the --- separator.
+[Severity: High]
+Does snd_device_free_sync() actually synchronize open files for non-PCM
+devices?
+
+snd_card_file_sync() only waits for card->files_list entries whose
+mfile->data matches device_data.  Currently only PCM and OSS PCM record
+mreg->private_data via snd_lookup_minor_data_file() or
+snd_lookup_oss_minor_data_file().
+
+Other device classes (hwdep, rawmidi, compress, control) call
+snd_card_file_add() with NULL data, and timers add no per-device
+entries.  Calling snd_device_free_sync() on them returns immediately
+and frees the device while fds remain open, leaving a use-after-free.
+
+The kernel-doc also writes snd_card_free_sync() instead of
+snd_card_file_sync(), and has an extra space before the closing */.
+@snd_device_register() misuses parameter markup and names the wrong
+API, as matching uses minor private_data from snd_register_device().
+
+> +void snd_device_free_sync(struct snd_card *card, void *device_data)
+> +{
+> +	snd_device_disconnect(card, device_data);
+> +	snd_card_file_sync(card, device_data);
+> +	snd_device_free(card, device_data);
+> +}
+> +EXPORT_SYMBOL_GPL(snd_device_free_sync);
+
+[Severity: High]
+Can snd_device_free_sync() deadlock card teardown when called from a
+plugin driver's remove callback during snd_card_disconnect()?
+
+Plugin synth drivers like emu8000-synth bind to SNDRV_DEV_SEQUENCER.
+snd_device_disconnect_all() walks card->devices in reverse type order,
+disconnecting SNDRV_DEV_SEQUENCER before SNDRV_DEV_PCM,
+SNDRV_DEV_RAWMIDI, and device_del(&card->card_dev).
+
+CPU0                              CPU1
+                                  open(plugin_pcm)
+                                  read(card_pcm)  /* sleeps in PCM waitq */
+snd_card_disconnect()
+  snd_device_disconnect_all()
+    snd_seq_device_dev_disconnect()
+      device_del(&dev->dev)
+        sdrv->remove()
+          snd_device_free_sync()
+            snd_card_file_sync()  <-- waits forever for plugin_pcm close
+    /* SNDRV_DEV_PCM disconnect never reached to wake CPU1 */
+
+Because snd_card_file_sync() sleeps uninterruptibly inside
+snd_device_disconnect_all(), a task holding the plugin device open
+while blocked in I/O on a lower-ordered device of the same card can
+never wake to close the file, permanently deadlocking card teardown.
+
+Even with a single open file, sleeping in snd_card_file_sync() during
+snd_card_disconnect() breaks the non-blocking contract of
+snd_card_free_when_closed().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207165042.1985=
-3-1-ndrstrstn@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163534.2395=
+807-1-tiwai@suse.de?part=3D1
