@@ -1,62 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627383;
-	b=F771gmwCo5b3uthrmDJrnCY10ji6viz2yTlHiGb4HGD06f7GSzjrQc8U9heAZzfFRhw9
-	 38ALckLZaVTB/cu8ICjLI/6YCs1NNDVu+oKnZM9pQI+zyA21pAzItmaZ6piwkGTAhXVdE
-	 Y2Y1K0jKJaq5H2ZJtA690Cpb9UqESx0y6Mrj2iA7PqSuJjfWkHonabcEGq5ub4t5yRkG2
-	 PN6OfgB+qZhQzk3B0c4D9E09EnhSyYOlKDHH6Xgai2wagIr8AReWnXmst0juxZOG24sYb
-	 zFq4xlhWOTYT5VetHs3UxkgG3ODRF2ReKPsHYOD/AS9K8Oqk25er3V9GPo5E4zbRpZw==
+	t=1796628369;
+	b=csRGHbOAJaEYhNXbvHM0KW7AsCMmC0vcSHKES38NKuaLb9Ez0fGFQ4iUmbVo4fgvW56V
+	 CljiVHD5GaZ3/XNINMtLs7D7gs3mvAa/c9/1J7iUjef+rHb9EQNP1Nctp+/BIB9lzsiNJ
+	 espvqRMDGgUJZrywMOLr2Hecl5WK90z8efURdz7tbmPo0yP2/W/03DKHqhAkc3V6EaT5b
+	 Muq3Ud7yf+V+EoJl52w5Cdp4uFv5V2FoQOcV9s9DXX6wRqBumYohObNCiV3hJ04bNZV6J
+	 pc2zE65tkiDT518XmWNzcKTA6If1sz4I2qSzrxm80Mw2okWPPsV/Y+FyGFdbLbBQZ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627383;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=US2D9RoSA5AIoHRDiKga+VqgLoBWNjEurOSZjAHmPNg=;
-	b=J6FeL0gn85vu1K08LoeLhlgJKVIw4/d+FaHsqvrEQffsswMMMXjPt763IE65UiK3/6Eb
-	 jywgHI0YnyuTqSGDKlZAEwKrJmdcRtjkMTkvqGvDjsRIfsuQ2gSV94Lktl/xY6udcWaQB
-	 7iqEH0n5ZFBL+EL/YTiTgvUu3b3ni0DViXywVL17M+bapRgjHv57U9QhyiLlpANI7FTT+
-	 NamEQam5U9PIQt8FDtOFBr9MS3aj+fgqaROKPq5ksbyv0rft/sYLcvmbPeMAvrTPTNUex
-	 zq/RhFb9TiHqH/lgepmLsLC/Zto4nWozLVgO9EYUfTnHD4ES/mWo/MlSIaRi8LQTLiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628369;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=VeCDSlWVofgVKg2r9deE5N2EqVrq00juynxvttR9VKU=;
+	b=Gdl29KTg7dU5jKYToLmtyjV7GjpNXxTB++hQg25F+JoTWyIlyW8pys0sDDt87c16A2FZ
+	 Mz20NPoDCpRCTGeGNRvj1vw7MwsvP178irkvcsbUgUQAku5FmzlT8tBUjIWgRTlloSRNn
+	 1pQCX9V+x1OStVGrf+7gre0FkW6ufuWc0O9gU1BUmGE2ra4jyy4Bbl08ZOAjfryG0ZUmK
+	 UDXGGsWVAq+tLj4DzSd0sIyhxI0HJm4nFpHvCtan9Micn56AEIBNfBedzK24bd6RWM0YT
+	 H8Y7IaEuKmCJsNzzsfkuAxVKi2x4JCcR5GBglGlXKNp/nqKKdvaEk7bCGVeJ+Tsmhww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTigNUTi;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMx9swWP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECBC606A31D;
-	Mon,  7 Dec 2026 07:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ECBC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E1C606A31F;
+	Mon,  7 Dec 2026 07:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTigNUTi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=US
-	2D9RoSA5AIoHRDiKga+VqgLoBWNjEurOSZjAHmPNg=; b=pTigNUTijM9auoTs6a
-	SHvcCxdkBLQO291ggY8uwWIsMso+i74Z9mrn5nT6mMQP3WaoeLFeUD50xx245FI8
-	2imQIjf3h26Uty+l3pJXQIClSvP3qWbIOSY8AXfPEtURxv7Vlhg8fcNbVAnNg880
-	tfgbPPNOh8NXJRh2lobX1ijYs=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P7eCWxZrIT_UNw--.44896S2;
-	Mon, 07 Dec 2026 15:08:52 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: tiwai@suse.com,
-	kees+treewide@kernel.org,
-	ajay.nandam@oss.qualcomm.com,
-	srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] ASoC: qdsp6: q6apm-dai: Close graph and free prtd on compr open error
-Date: Mon,  7 Dec 2026 15:08:49 +0800
-Message-Id: <20261207070849.4113663-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMx9swWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E81A1F00936;
+	Mon,  7 Dec 2026 07:26:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796628369;
+	bh=VeCDSlWVofgVKg2r9deE5N2EqVrq00juynxvttR9VKU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=jMx9swWPNvJZUczLTk8Pvoc/fkG9CHMkB4r25ZXQFjWCxNuyS+IyJyBedXU6PZNrA
+	 t43Y1gLWzC/WEUXorcs8ZLIgyHElziL3mp2JPPg7toRs3mMisBlG3JEfIYyxF+HFPE
+	 hU/kfkNX5hzZ6YXx3rpkUaEaujdhngKwz71U0V1h0k5qaVjAeqAsN+VUH3N6TdlvoR
+	 /7Mi3guJSvju13qo5Hl1hZMDsvpu6bzYZvluJ3B4QuR5RWwFEh7HhX4HbuCCSDdWWm
+	 fvH7NAX2U0K1DJ/v6z/+g9KiW9YM7m1Hod/kUM0JTq7n4yxeudD78ZPcG8U09MIk59
+	 LN30wZsOUCp8Q==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,77 +49,61 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P7eCWxZrIT_UNw--.44896S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF13XFWxury3CrW3tw1xuFg_yoW8trW5pa
-	yrKFZ8Jry0vFyfC39Iyrn5Wr43Jr4rAFWkGw1jk34Iy3W3Xrnavry2qry09F43KFyrJr4k
-	XwsFq34Yk3WfK3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYksgUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gRY92sWW4Ro1QAA3a
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] dt-bindings: slimbus: qcom,slim-ngd: Add the
+ SDM630's controller
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Martin Botka <martin.botka@somainline.org>, 
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+In-Reply-To: <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
+References: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
+ <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
+Date: Mon, 07 Dec 2026 08:26:05 +0100
+Message-Id: <179662836550.586375.6380650501100407104.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-In q6apm_dai_compr_open(), if snd_dma_alloc_pages() or
-q6apm_dai_scm_assign() fails, the opened graph and prtd are leaked
-because ASoC does not invoke the free callback for a failed open.
+On 2026-12-03 23:01 -0300, Fabricio Akio wrote:
+> The SLIMbus controller of the SDM630 reports version 2.0.0 in its
+> version register. Add a compatible for it, with v2.1.0, the nearest
+> version the binding has, as the fallback.
+> 
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> index 27a92b79c724..4dd479bd762d 100644
+> --- a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> +++ b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> @@ -18,9 +18,13 @@ description:
+>  
+>  properties:
+>    compatible:
+> -    enum:
+> -      - qcom,slim-ngd-v1.5.0        # for MSM8996
+> -      - qcom,slim-ngd-v2.1.0        # for SDM845
+> +    oneOf:
+> +      - enum:
+> +          - qcom,slim-ngd-v1.5.0        # for MSM8996
+> +          - qcom,slim-ngd-v2.1.0        # for SDM845
+> +      - items:
+> +          - const: qcom,slim-ngd-v2.0.0 # for SDM630
 
-Fix this by properly unwinding the DMA buffer, graph, and prtd on
-error paths.
+Not really needed. We do not document each version. Optionally we could
+switch to SoC based compatibles.
 
-Found by self-developed static analysis tool and compile-test passed.
+Best regards,
+Krzysztof
 
-Fixes: 88b60bf047fd ("ASoC: q6dsp: q6apm-dai: Add open/free compress DAI callbacks")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
- sound/soc/qcom/qdsp6/q6apm-dai.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 3dcbaa64f2c0..5102432294ad 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -823,8 +823,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 					SNDRV_PCM_STREAM_PLAYBACK);
- 	if (IS_ERR(prtd->graph)) {
- 		ret = PTR_ERR(prtd->graph);
--		kfree(prtd);
--		return ret;
-+		goto free_prtd;
- 	}
- 
- 	runtime->private_data = prtd;
-@@ -832,7 +831,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 	size = COMPR_PLAYBACK_MAX_FRAGMENT_SIZE * COMPR_PLAYBACK_MAX_NUM_FRAGMENTS;
- 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev, size, &prtd->dma_buffer);
- 	if (ret)
--		return ret;
-+		goto close_graph;
- 
- 	if (pdata->use_scm_assign && !pdata->has_reserved_mem) {
- 		ret = q6apm_dai_scm_assign(pdata, prtd->dma_buffer.addr,
-@@ -840,8 +839,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 		if (ret) {
- 			dev_err(dev, "SCM assign compr buffer failed: %d\n",
- 				ret);
--			snd_dma_free_pages(&prtd->dma_buffer);
--			return ret;
-+			goto free_dma_pages;
- 		}
- 	}
- 
-@@ -855,6 +853,14 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 
- 	q6apm_enable_compress_module(dev, prtd->graph, true);
- 	return 0;
-+
-+free_dma_pages:
-+	snd_dma_free_pages(&prtd->dma_buffer);
-+close_graph:
-+	q6apm_graph_close(prtd->graph);
-+free_prtd:
-+	kfree(prtd);
-+	return ret;
- }
- 
- static int q6apm_dai_compr_free(struct snd_soc_component *component,
 -- 
-2.25.1
-
+Krzysztof Kozlowski <krzk@kernel.org>
