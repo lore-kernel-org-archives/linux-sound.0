@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734004;
-	b=UVxvsBMnh5vNDIg+IkbBWUq2eT6oVwITI/60hV9CHH4Z6jAXXXRelnG1b/RQGs95sBDO
-	 /ez1TjwBeLpYAT5w29//6+rod8E/JaSaIBH7vvh+Ybg7vc40Cov4XkAN0Vtd6ofoDf3tM
-	 alVvB6idKr9oWy1L+a+EtaT5NZ2QuZDzLNXwINyEjDDJ8uio3B/mB/RHVzytDRqtyTah8
-	 AaO0NsE0nA/TBesP80xaoKq/LJwuBjicaTKoMUsw3puLY6mt8sVwQ6hPNNnSFWE85rSrN
-	 RRBG7Qx8Vu/U+wxh4RnyyW2RV4JjH2FNo9/Nvl5rTqw34xbVKdlkC36HtCEdlfQ+aAA==
+	t=1796734008;
+	b=0Bazqc8OEzLN1lUsK23A6j4WiGq8mRdtoKXS1Dw8T2nEYn/ge85/fcigLIXI8Fk1whQh
+	 mEuvbbfVZfPOE7Y07FDSYsNS6KNtMzVtwxZ5uk57OrBr2Dnm8bx4A+DfCQYvmiXpaRYlp
+	 PaxN6QnR3zAQZ+PILmGbzMnAwd7FaLuNey+yyn1eUwJfUkD9i+YTSBiewCBxM5eA7ZutK
+	 qSQjnrNCi74Rrvt0EWrt8zSd/XZmM/AYgZG8ZTSJvf672HCrOVjFJYRIaRAL/v7blhtGF
+	 8NZY5rENuermkCv0qtVe48yypFdiem/JzGHxPTcyCi5gc2Q9tFaDkQZ6C4pZ8m7mhWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734008;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ya9/lhK3fipDT1Fhya4yrHL60lcWFUVctxEZTrK4fn0=;
-	b=kOhf2QTzn9RYldOvB6A020+BMIelpt+eaZQrB45O2j3JTRk1BycmxKpc3uTDib2rpmNU
-	 OLB6yAWqB5zfNhfYGtlAQ/DUpfVIaaGQIVnytXuhAwo7lLDTy+jZ99BP4GNc9qVwLv7R1
-	 Ym+yXeyF7RZuTkOnZWfDrkkuSXozivln6Uu4Qodyqm/ovdbo9WLAE6Wn0QVE8UoENoFeX
-	 H5lzMA54hb3k5Ou9Pia7cp+0pu94MBJur3ZUE/ibDa3OjiZrmwqXjTfBq1LWd1we5mStW
-	 BPEnVBfOoXF9ILa63JR3wOcH3M9fK9MyuvB6sjNmhcUcFQkxghUL7sDEP8Ixe+bfT2Q==
+	bh=yP2Zd1M27SVCcTHwSsNamfuto/zghxkaGNLlHBXcaMM=;
+	b=ha9VuFhty4jqSYWG8fr9ZIdolSE5zj+brcpviVt0/Jd1S/hBRh8Bp+du9g3uaj7Jr1OC
+	 JJzPBWMln/EamY3IukaqAmxco17xMwIV3DQVpDQYLeL0OM1F/Hg1J+59hU6v1pm3Ksm9P
+	 dVlxX/rrggBA0ZcbalX1Di3xuHZoqA6vTC7w+saqwbrQtscLDupJ/ggjFHVygeSbhSFJD
+	 eynPrPW+79EEMim0Q6dmuSApq5762xXDWBFaQVsMDX5gKLcmIwZ0YDndlx4CmmXbN1S9z
+	 k0NBWNWW+qtJ9BW/55HBwd3+NSegGpy2ZVszj6FXGEbuqNrZbXpKcP/j1G2o+B9OHtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azuPwUzr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4+hpg2V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF936606A6A0;
-	Tue,  8 Dec 2026 12:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7301260A260B;
+	Tue,  8 Dec 2026 12:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azuPwUzr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 789211F0092B;
-	Tue,  8 Dec 2026 12:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4+hpg2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3CF1F0092B;
+	Tue,  8 Dec 2026 12:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734003;
-	bh=ya9/lhK3fipDT1Fhya4yrHL60lcWFUVctxEZTrK4fn0=;
+	s=k20260515; t=1796734008;
+	bh=yP2Zd1M27SVCcTHwSsNamfuto/zghxkaGNLlHBXcaMM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=azuPwUzrOFpdx4adgPCXD3vURWrNVWLy6Yywunn1nfYa0xZ+6Cp1V8Y6EaMLRGhmz
-	 6Msailmpy/+BwvNFCsXhICdVHoX9lhyeFs1//y38SFDgCM9b90AxDMCo9i1lb0+OSN
-	 er59L8FWxTWBpDb85hoNg7LVxDGtKvD4Okh0nCOfzHsqTRGEhkgcfoZo2yZg4pQuSq
-	 sqYqvb1dLZ14csM/lwiBm27wImkQfFrr6lpi5sJInLkkzbY7BgzT3EEDYwqaKAeuZu
-	 f1/fjuO36SvFyl83IXqcpJNXbwfD3Iqp4y/0fR5PV7pELkoLKE04qHicuIjj8fi3Zi
-	 xajH7BqZX8tZw==
+	b=C4+hpg2VX6OTrYdoA67AdyxJCiSL/q2xafPBajDJnDToV/mjPtUYE5qLOrlTdAzP0
+	 WDfZega88BW9FIIaYE4JdhqHB2HH9lcKwPmnwzvNKofS6o9YC5w9NQ60PPyaQWA/Q6
+	 35zb5VuteXCvXguNO5ovWXTsiOWf8EekmTru4NAIEikX7Ue9gKqDhXbpZzvYCtnGCD
+	 iEin5mkLO36jj98lTGMUOH/HVFgUHydKVxIwJwgDPIsoatLxJRrztczgfIg/QAL4M6
+	 euXmbxbPyyavtcvZrsShUKa0ZbAKshK+r8TOzvlG/obb7U8ILpQgu1gZ1NiXiQczvf
+	 k2mYo2FInO/1Q==
 From: Mark Brown <broonie@kernel.org>
 To: Haowen Tu <tuhaowen@uniontech.com>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+Cc: shenghao-ding@ti.com, kevin-lu@ti.com, baojun.xu@ti.com, sen@ti.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <045AECFC117AD938+20261202021510.2646207-1-tuhaowen@uniontech.com>
-References: <045AECFC117AD938+20261202021510.2646207-1-tuhaowen@uniontech.com>
-Subject: Re: [PATCH] ASoC: max9867: Clear stale rate constraints when
- changing sysclk
-Message-Id: <179666702028.222727.9288550102558891482.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:10:20 +0000
+In-Reply-To: <487FD383F47F371D+20261202024631.2659493-1-tuhaowen@uniontech.com>
+References: <487FD383F47F371D+20261202024631.2659493-1-tuhaowen@uniontech.com>
+Subject: Re: [PATCH] ASoC: pcm3168a: Require an exact SCKI ratio in
+ provider mode
+Message-Id: <179666624663.222727.11944016440923527421.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:57:26 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1143; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EWoog4DjPK4BbW29daaMBtlnbHKqVYjt8Kf+Lij4J4o=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF/xhMsxLiZWkuvmxkdmVevdym09vl/vp+vTjzmfo9u
- TUznXh4O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRqcEM/0MCHPVEbqyfv17r
- zfykGpG6trNXOpfJOPvt235jer/CVWFGhs+rpd8HsrEtM/aeXrI1rP144eaqlIdbMtmOph+Y8nJ
- +OQMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1135; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Z/UUJJ1R3wPCtszynnnJ96HOvwnw74+8A3udejLjfDc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF/5gIh/9J+3iqN+L5XmPR+hbpInPlMzpCTFt2VgX9D
+ PQ8G+/UUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIl48jL8r3aYMzns7O1v1xtd
+ P0XHH1mpaCGYMFE7zFXq3s/sF972bAz/7FS8PK4+F9hnffl1zr1gX/9tW+Is6nMuOt7esKHuS34
+ 3BwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 02 Dec 2026 10:15:10 +0800, Haowen Tu wrote:
-> ASoC: max9867: Clear stale rate constraints when changing sysclk
+On Wed, 02 Dec 2026 10:46:31 +0800, Haowen Tu wrote:
+> ASoC: pcm3168a: Require an exact SCKI ratio in provider mode
 
 Applied to
 
@@ -80,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: max9867: Clear stale rate constraints when changing sysclk
-      https://git.kernel.org/broonie/sound/c/2100b73d4635
+[1/1] ASoC: pcm3168a: Require an exact SCKI ratio in provider mode
+      https://git.kernel.org/broonie/sound/c/0763c6b05e42
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
