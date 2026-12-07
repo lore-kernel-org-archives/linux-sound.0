@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733895;
-	b=v/37Z6sP+mSakID7I6vKoZ9RvUPSh88wNIyAOdFaOIV/p6HbouHNGoWuJ0GBo2FI9pIH
-	 SMw2rgz1avfPcPU8muLKjvMf0p3l+d1jQFEpoyy3md+ha76SYa2JYgNudWtHfPAyJJg+z
-	 uDxyWFa3L3215ObgR8TyuXx8KVokYjxR9WqW6/kd+OZtFNTfzrrUvScHx4YPSceQ1UtV/
-	 AVRCywoP8tyOtxWumFJelsF531m7RLd2BHSYgqzOQirdmrowZAqXpxucPeqWduxkMZpM2
-	 d/q/PN00SgXR8Mrxx+bslqNco2aNkH5VYGngMZ4GPl2r9PCY/mNFbPGocaXLoxWhI0w==
+	t=1796734004;
+	b=UVxvsBMnh5vNDIg+IkbBWUq2eT6oVwITI/60hV9CHH4Z6jAXXXRelnG1b/RQGs95sBDO
+	 /ez1TjwBeLpYAT5w29//6+rod8E/JaSaIBH7vvh+Ybg7vc40Cov4XkAN0Vtd6ofoDf3tM
+	 alVvB6idKr9oWy1L+a+EtaT5NZ2QuZDzLNXwINyEjDDJ8uio3B/mB/RHVzytDRqtyTah8
+	 AaO0NsE0nA/TBesP80xaoKq/LJwuBjicaTKoMUsw3puLY6mt8sVwQ6hPNNnSFWE85rSrN
+	 RRBG7Qx8Vu/U+wxh4RnyyW2RV4JjH2FNo9/Nvl5rTqw34xbVKdlkC36HtCEdlfQ+aAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733895;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=MC16jP3pRufcT25B0OwNnsga7ChoigkAkdgqn8Ms1Skr2nAwDsbMrtnBUHOBupvXUaam
-	 7BQHpk3Y5G1gstoHPtDJPfV71iS+xqQ9P3d2ST4pWU97v8bEgTL0Hp2w/5rWO4WEnxPA0
-	 3VPaneYY9x6WE0gOBrP4yHF4bOgnhtrFic06iBJ1B673uIbOtAR0U2EdsYLSO7H9/uCyY
-	 k94r+h/PQPUPDHO+L/yuRLepRYF1W9D9bTk+/L2e8saEhJPfaSNOaBF94DX7rnlJNKUJz
-	 X3ZlM+V6srvnQ6JWr4AsZj/lYBvMfb63InaRvZ76dnDLr1nY0AcpgAR/0uul7dSVNrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734004;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ya9/lhK3fipDT1Fhya4yrHL60lcWFUVctxEZTrK4fn0=;
+	b=kOhf2QTzn9RYldOvB6A020+BMIelpt+eaZQrB45O2j3JTRk1BycmxKpc3uTDib2rpmNU
+	 OLB6yAWqB5zfNhfYGtlAQ/DUpfVIaaGQIVnytXuhAwo7lLDTy+jZ99BP4GNc9qVwLv7R1
+	 Ym+yXeyF7RZuTkOnZWfDrkkuSXozivln6Uu4Qodyqm/ovdbo9WLAE6Wn0QVE8UoENoFeX
+	 H5lzMA54hb3k5Ou9Pia7cp+0pu94MBJur3ZUE/ibDa3OjiZrmwqXjTfBq1LWd1we5mStW
+	 BPEnVBfOoXF9ILa63JR3wOcH3M9fK9MyuvB6sjNmhcUcFQkxghUL7sDEP8Ixe+bfT2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azuPwUzr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80625606A31D;
-	Tue,  8 Dec 2026 12:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80625606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF936606A6A0;
+	Tue,  8 Dec 2026 12:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=je2tTgSP;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jjfyYZeO
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 30F011FDA0;
-	Tue,  8 Dec 2026 12:44:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796733887; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=je2tTgSPeUZPjvPnG6tHWTkdedGuJ7ApLb8UFu3+IcVQdE180QyU7THwZJhyj1LxHYmAMJ
-	XV8vkhhrB44byk4rK4yH/wkgi7NKd8OcAmnWU/5H66FqEI9BDDMx7gw47DqVQnpTq0TemL
-	Bym6dgICcToAuv56ozX8fMr81X8hnok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796733887;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=jjfyYZeO0fs/jNE2n5qiOQRci+xSOudxO1aZO5E8+gPzVMP6zQaPmjHwgDrKfsx3zk/r5r
-	DmJMyQJieVJv2xBQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796733887; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=je2tTgSPeUZPjvPnG6tHWTkdedGuJ7ApLb8UFu3+IcVQdE180QyU7THwZJhyj1LxHYmAMJ
-	XV8vkhhrB44byk4rK4yH/wkgi7NKd8OcAmnWU/5H66FqEI9BDDMx7gw47DqVQnpTq0TemL
-	Bym6dgICcToAuv56ozX8fMr81X8hnok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796733887;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dCdWviPgdDFQxDsNFVInKW8GnE9HohisoVatQ/V0tXI=;
-	b=jjfyYZeO0fs/jNE2n5qiOQRci+xSOudxO1aZO5E8+gPzVMP6zQaPmjHwgDrKfsx3zk/r5r
-	DmJMyQJieVJv2xBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E156D134C6;
-	Tue,  8 Dec 2026 12:44:46 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id fe2HLr77F2vLNAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 12:44:46 +0000
-Date: Tue, 08 Dec 2026 13:44:42 +0100
-Message-ID: <87y0a0ndqd.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	Rob Hooft <hooft@chem.ruu.nl>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
-In-Reply-To: <20261208111125.2771875-1-lee@kernel.org>
-References: <20261208111125.2771875-1-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azuPwUzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 789211F0092B;
+	Tue,  8 Dec 2026 12:46:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796734003;
+	bh=ya9/lhK3fipDT1Fhya4yrHL60lcWFUVctxEZTrK4fn0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=azuPwUzrOFpdx4adgPCXD3vURWrNVWLy6Yywunn1nfYa0xZ+6Cp1V8Y6EaMLRGhmz
+	 6Msailmpy/+BwvNFCsXhICdVHoX9lhyeFs1//y38SFDgCM9b90AxDMCo9i1lb0+OSN
+	 er59L8FWxTWBpDb85hoNg7LVxDGtKvD4Okh0nCOfzHsqTRGEhkgcfoZo2yZg4pQuSq
+	 sqYqvb1dLZ14csM/lwiBm27wImkQfFrr6lpi5sJInLkkzbY7BgzT3EEDYwqaKAeuZu
+	 f1/fjuO36SvFyl83IXqcpJNXbwfD3Iqp4y/0fR5PV7pELkoLKE04qHicuIjj8fi3Zi
+	 xajH7BqZX8tZw==
+From: Mark Brown <broonie@kernel.org>
+To: Haowen Tu <tuhaowen@uniontech.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <045AECFC117AD938+20261202021510.2646207-1-tuhaowen@uniontech.com>
+References: <045AECFC117AD938+20261202021510.2646207-1-tuhaowen@uniontech.com>
+Subject: Re: [PATCH] ASoC: max9867: Clear stale rate constraints when
+ changing sysclk
+Message-Id: <179666702028.222727.9288550102558891482.b4-ty@b4>
+Date: Mon, 07 Dec 2026 18:10:20 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -114,56 +58,47 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,sashiko.dev:url];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,kss-loka.si,chem.ruu.nl,vger.kernel.org];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,sashiko.dev:url]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1143; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EWoog4DjPK4BbW29daaMBtlnbHKqVYjt8Kf+Lij4J4o=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF/xhMsxLiZWkuvmxkdmVevdym09vl/vp+vTjzmfo9u
+ TUznXh4O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRqcEM/0MCHPVEbqyfv17r
+ zfykGpG6trNXOpfJOPvt235jer/CVWFGhs+rpd8HsrEtM/aeXrI1rP144eaqlIdbMtmOph+Y8nJ
+ +OQMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 08 Dec 2026 12:10:34 +0100,
-Lee Jones wrote:
-> 
-> snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-> entries in opl3->patch_table without locking, racing with each other
-> and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-> use-after-free and double-free.
-> 
-> Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-> hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-> opl3->voice_lock in snd_opl3_load_patch(), simplify
-> snd_opl3_find_patch() to a lookup-only helper that requires
-> opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
-> in snd_opl3_clear_patches() before freeing the entries outside the
-> lock.
-> 
-> Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-> Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Wed, 02 Dec 2026 10:15:10 +0800, Haowen Tu wrote:
+> ASoC: max9867: Clear stale rate constraints when changing sysclk
 
-Applied to for-next branch.  Thanks.
+Applied to
 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Takashi
+Thanks!
+
+[1/1] ASoC: max9867: Clear stale rate constraints when changing sysclk
+      https://git.kernel.org/broonie/sound/c/2100b73d4635
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
