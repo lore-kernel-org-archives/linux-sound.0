@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633627;
-	b=eIPbtpcglvf1oUyNktHEAXz+7zbgkWoa9U5jcBR0RVjCxeqMmYFtNjfgwZnskPILL6wn
-	 VXlPCIV3VNQHwODazzBYderJBB6C36YmSuIxyjCAGLQhvEKc9dABHQ2eri+2eWjeMa8nY
-	 9kaBGci32zUzTKY9Ml6H/H1ZiCuMV3uOMGXQTQCVBniwsaNB9UFCRLvEISB6iCLPaN+UE
-	 VPMBL8ldRiLTvb8ukDgIIlE/QD43aA7TdL5ttNYeo6WJ9/umpRmzq/sDE0NmWnqTNNZsE
-	 HB9Y9m0OQTsujyiKLexMZaoC29lbNwWFHLgYKjMU3EJ54eo8pwcC88soRMpRvw+wUOQ==
+	t=1796633679;
+	b=JUbbHArUdnTGtfowh8Wsgn9o8r3A0qHid59Tky11oj6Rlmq/HGx2+vOW/371YI/XQcFb
+	 7fUKwrnH1T8145rboAFVHyjLWI4AqBiAUGqJtMnW4iDwH5wjFIFclAUb+TUDdOXNWFsDK
+	 /hKaMkBjbIGwMynL3u6k+o51zXuAt/YP1JkmTI2xd3tQkxQeVGut1PxKurSZsf9MRYstS
+	 Dv4h64qr7e+fNDGoIFrmWx5BYzr9HrgoMGshKi6BlZbDFl6PHXzOPJZC2+JzO72zZeMtA
+	 lx0avxGMK0j0rIoUMqcXPzDYhW7L6McTjMK9Yxk9LxYaqylYk8Os9LJRRbM+gC9yB6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
 	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8yBO03Lx4m7rglcKa51TIIFKDDNwy7jCL9LhY7paXMM=;
-	b=kaZJ5pI9ecrF8ZO4egkfry9HbEeGz8Jr8xCS/nTr/FcXDKw7Q4NjfInPO/7BN+Li1Dp4
-	 vBElvmkKn84ebQaiJzouhrY5/vWdjuIxXHQsPCYnN7pBllA/zlRKVpNEkXSK1xFH5M+uS
-	 pmkjeqPyyaxjlBewG4JzXVXr91BmxlgPj+UUMmhwTWDb9am9Y63qLU3dd/na1EihDWWA6
-	 N6WVU6fypK8zTfASzfxAmTztm2LGLk8n4ZMBRL2g/KdGCDZGYlobVGHmLwSjAbCxkc8NW
-	 s1WVr715WMzGzMfC04gfJzwiG9XHG6Q0dlP3or483mAtWmJSF5a7HfXc0D7iWYrRBrw==
+	bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
+	b=eneY1p2zzrBXNftK0ZHJKT1imoXYza4U1CX7vj6lzsQkn/89jE0VcFIE48RnePcensld
+	 8Tq1oJNw8KzAIBC1mI8YNOjrszAenzTxXBjSeCtXx5hJMywz24IxOqWhy1hQgEtLKyY2n
+	 o33FTxEMA5pszSIwVejC8f2NB9g8jgUIHW7ZpghWH8DDBP0JcRz3hfNONYB1H74Lnf8GA
+	 pPlfWr+HAkCbOapYaM/b7YKGAQFHJmevSdwOLs93ViflS9tz45DkQZodMbLzJ8x1Sexq0
+	 yE96q6SfHJs2Vatx5UqlZ2bJ41dd9DNNeVi1448sKR5OzogwMdLIgivH03YMgKydzqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lL3BkwIJ;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZamWTVyM;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB59C606A321
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB59C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB4F606A6AF
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB4F606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lL3BkwIJ
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1665293f8f.1
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 00:53:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZamWTVyM
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so23488895e9.3
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 00:54:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796633625; x=1797238425; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796633677; x=1797238477; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8yBO03Lx4m7rglcKa51TIIFKDDNwy7jCL9LhY7paXMM=;
-        b=lL3BkwIJryferxpKdOVlx9W8RtikkRRhSZ8+pXrLGwsurePRN9X9vi2MrckpQVOa9W
-         6n8YgoRoFCrykMHU6oblPC9BHmYA3ZSM2mcgy7W91xd3V3ki09+Ool5FfQ5/6jzLEF/m
-         FpKoNWsS6s7ax0JWXupqATSbBc629Yce8/7pf+Dq2MI4fUnubjRjVotoKh7LxbOkyO9G
-         MvAoxp3RylgzZqobQZ8UWdy50TBXMZow38NAiO/KM87OcKELl29SHcYhzotCG0GwLCz7
-         3rFxDCnFv9lCK4milKLbLI03Gqry6quI5Zu5kakvoylZn6MCIOhBlrqZeVvCI5tlh0nF
-         pFaw==
+        bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
+        b=ZamWTVyMgju2Wuvp5Om3atuLIO5eYYDoxXqhh2XIdfWR4uZp+BJcCQjj3qxqVkwcd5
+         qA+Acs9dMgLqfZ+9QSK/nqssB9uWOzIGuoU7jwOgthh5J2ZH7Wgip70ZViqbJ6M++t5r
+         mdcJMSYdHKOYQEM+aviVEWzMcLTPF7fLGkv5HT+i6Ukxvk0k+qndqkN0J0yqGEOtcZhv
+         dgw0n/o5+aSJky7HWendehhbBIF1g9wIHES6C8Vz5p1JOKw+z4MdrqqzgYKBLMY3WMte
+         mLLJW6aqu0dAYYXCBTEFkDewkOzIjWCZqQUBMLdB1jN0XcETL0QqG//90wWkOgqkTF+r
+         EMDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633625; x=1797238425;
+        d=1e100.net; s=20260707; t=1796633677; x=1797238477;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8yBO03Lx4m7rglcKa51TIIFKDDNwy7jCL9LhY7paXMM=;
-        b=nPhbqEVT8/BuIzWd8jcG2UIuS0TwhyiAjja5Z6V2AWEwz19s2itxwJ/kVujTrNbF83
-         Atxu0BSen19H5i5Uks07j9tYOlsRVvJfSQW8Eqp/PKfqZm78+w4p3lkXBO/JU5xTXT18
-         A9AQhGRCO/xe4nPROLufwPp649mmOHo42tguE/HRToKzdO7O5CabGC0CEBc7yRL5Ft3x
-         ZRF7rLbFUZ8dlN2+FP93B0hfLQuPJhvPP2ecJTcnQtIl1/3M7PWMPL2dhe/JPa+Y7Q7A
-         sSLv4H27BhlRUvteCIQEoZ+y7v/zhrQYh6H6itGjR+8GJfsisLpc6M7CTP1rUNKYzevQ
-         3Lng==
-X-Gm-Message-State: AB4q+uG9GBmZRjI81SXjMz0vD8JTG71b1JaatEPhd46QVlSB/4UzlbEr
-	XZmLcc9PSdvRLXPWTo5fwLxRbx5V9w2gpQWemWe/cj0rpeXsgvyn36mNDOecG8f4UWM=
-X-Gm-Gg: AZFdTZdSb2AioHHBWel0I6kG+HaoGPCyA2pqUiQrOzmvsARkslG7fcLCB2QZj6PhwTA
-	ZPWbAPQIsqkioIns4FNBet9skCBiQKMgElVFUiloSvGoUDGSptIyIGdp7E1hLKNGvzIEqQuSQz3
-	1ELMUhuS+rHO4v0QUF0Rw1eVfFtdZkSmGOtAw6sanvAWM8ZsW9iu5LJ7pdSPzXxNXIkyeEqI7o4
-	9PkRvaa+idwe/kZHLpCosps3nHZoh9SVRLk5Comr8XUhsgpP4xB7US5YJuVCRzSvdOsRBHkcJ82
-	GE6lwV3BtO9wGbf7HR+/anrXHki2Z47+35K1XxYGdxeKhSSNK2V1S0Jzdq6ee5c/4TrhyStxI5w
-	g5uoWUzpbjFTG7Ombh6Rs9VTRQxY5g1F2yKC9+mrS7dK3owkDcjjuyG7ge0uEfRo4gCInXeyLFE
-	TKcsHTOHbpITwJgAEiohqdYHO6A4C4VOH5dcI+uJ4IF51ScANfqFGdG2r1k6sL0eFtKZVdnARJo
-	S7YIo/PshI8UyWVcqGdumQAT1iSWyo2cEbOPlFL7yvVwu1cNrAvHYei8DOL8VwcgFOGzWzfJUYd
-	4etZpyCoMKGWukS0Xtj/DwUVMq6H4YE1ll8hAfWg1MsCscC3c+S5B75TQGhZRhpn9QJbVJC0cod
-	rKkJh
-X-Received: by 2002:a05:6000:2f88:b0:498:88f:14c8 with SMTP id ffacd0b85a97d-4d1e9b2085dmr22585653f8f.9.1796633625002;
-        Mon, 07 Dec 2026 00:53:45 -0800 (PST)
+        bh=WYhL2mwTkElu4YZuB6jeAtNvBj3Z+P9gPMOavFbQJl8=;
+        b=tvy2CeB2nvrORkslOEFtUXKdRGn4ejIfUMvYPO/XbgypkexVHeIjvKD3lEpAV9IZ/S
+         3mwBSGx8bvDukerTgsm9gnFfV1XFWBH1wRfDYVhG8ssshATPfMQMxTE8TnDxQTJiU2qe
+         sxIIje1pN274Pts4rneXzkxn3ErF+3Ch0LtadXRQ7zgptfR/jZiYNZb6Bg0QewEP4Oqj
+         LHUcGCwFK4lnS2Y4+EgqcOKfZsiMVzNpUVgs0mqZYG7fesAMI0FpBzQK2UNAikrL/23y
+         wESvvnI7OFcEYXCQr/x8ojgzQvsAjrPCmSTxk0BQXWTeb43LvkJfyqfZPZQfoY5pgm14
+         QzZg==
+X-Gm-Message-State: APuU4Z+XrcK8lSvFATKqkttBY4OOoz/GSZGcuvssHBtFVQpo77msV/bV
+	hfzO3H/5q4SEvysDWCSYUJu/s1B8JehfHIa7LQpugCDB4aUYUc5HSVKR2pSa3tEkT+I=
+X-Gm-Gg: AZFdTZduQk9RfqSD3aN5itVOC/Cn+fxGH0SVF9ej/ytgtOxVCaAQ8sh95QDHYbWhanw
+	MjSRcfI8Xc3tREqQF3aSBbLvjEPnAgpcG9pcgnSVHQuNzci0iIIDhtzpj8dc4F64zwd84LsUO+c
+	aauSr9e9AKUDFornWL7jYj2szyWun/r5sL7oeemLmJP7N0xePmHckI2plbTWHH4YrGPiCQ6iI7Z
+	aqX/pruE017URkQzm9qDh9MFqZqGBBVVHaj4vfTEJoSNZDD/I/+tsnEWkZgYWxbw6sWiNcs5hf9
+	jhlTZSlfN0KHxus48o/BYXYQBVQ+EW1gd04jLVL+Es3DnsZrG7PfzaPDrNzTlg8ZZYXf2gIy59h
+	YDjeZQ+8n48VX2mp6tbB4ZmPvGiqT3yX5L+hjU+mpYCpsCu7zGDQRLIMnk84l/MnXduOQ9Sv3T3
+	2OCCUctyxH6ls8Cp820hr8d2gWFOOgraUffW8nTK8/ES1WRgXBUDNGDqNSFVRnm4O9EAe+BJ6i7
+	Xtn8t8KOona1JtG3LDKrak+gqNLdF/3hPTdWZHULkS5gZcE2Ejde1ERjUMXAEu7ehnvCJF4BKEg
+	wPl1kMVnD54UfKzMFOTMjtWpGt7rCxPrkd97etXcszNby92V2brhHzlwj/ilI+KQgH6f6Bz+/wH
+	5XglO
+X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr174283865e9.25.1796633677041;
+        Mon, 07 Dec 2026 00:54:37 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:d450:3fe:c800:52b4? ([2a01:e0a:106d:1080:d450:3fe:c800:52b4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm22496971f8f.26.2026.12.07.00.53.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17db8d5sm84025705e9.4.2026.12.07.00.54.36
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:53:44 -0800 (PST)
-Message-ID: <1213fe24-6485-4498-b162-9278f1f72a66@linaro.org>
-Date: Mon, 7 Dec 2026 09:53:44 +0100
+        Mon, 07 Dec 2026 00:54:36 -0800 (PST)
+Message-ID: <818676f6-eef9-4ba0-a6dc-56fa1b23a835@linaro.org>
+Date: Mon, 7 Dec 2026 09:54:36 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,13 +95,14 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 17/19] ASoC: qcom: add SM8650 LPASS CPU driver
+Subject: Re: [PATCH v3 18/19] ASoC: qcom: sdw: allow LPASS_CDC_DMA_WSA_RX0 as
+ soundwire dai
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-17-8384ef0ac751@linaro.org>
- <sashiko-outbox-250333@kernel.org>
+ <20261204-topic-sm8650-el2-v3-18-8384ef0ac751@linaro.org>
+ <sashiko-outbox-250349@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -128,260 +129,116 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <sashiko-outbox-250333@kernel.org>
+In-Reply-To: <sashiko-outbox-250349@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 18:42, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
+On 12/4/26 18:52, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] ASoC: qcom: codec_dma_enable MMIO/IRQ claims collide with
->    SM8650 MI2S LPAIFs
-> - [High] ASoC: qcom: LPM memremap() mappings leak and hit
->    free_pages_exact() on teardown
-> - [Medium] ASoC: qcom: u32 underflow in lpass_platform_allocate_lpm()
-> - [Medium] ASoC: qcom: unchecked memremap() in LPM prealloc causes NULL
->    dereference
-> - [Medium] ASoC: qcom: sm8650 WRDMA channel range exceeds
->    LPASS_MAX_CDC_DMA_CHANNELS
-> - [Medium] ASoC: qcom: lpass: missing CDC DMA regcache sync on
->    suspend/resume
-> - [Low] ASoC: qcom: commit message omits Quaternary and Quinary MI2S
->    DAIs
-> - [Low] ASoC: qcom: unsigned underflow in lpass_platform_allocate_lpm()
+> - [High] ASoC: qcom: sdw: qcom_snd_is_dsp_bypass_link() misclassifies
+>    QAIF links
+> - [High] ASoC: qcom: sleep in atomic trigger context on
+>    LPASS_CDC_DMA_WSA_RX0
 > --
 > 
-> commit 7cec95248eea9dc0ea78ea2e92f97a7dcf6185dd
+> commit 901b97812de99037ffb2d847d92ed32893b5f329
 > Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> ASoC: qcom: add SM8650 LPASS CPU driver
+> ASoC: qcom: sdw: allow LPASS_CDC_DMA_WSA_RX0 as soundwire dai
 > 
-> This commit adds the SM8650 LPASS CPU driver variant with MI2S, DP, and
-> codec DMA DAIs, their LPAIF instances, clocks, and LPM DMA buffer
-> configurations.
+> This commit adds qcom_snd_is_dsp_bypass_link() to identify DSP bypass
+> links and restricts LPASS CPU DAI ID matching in qcom_snd_is_sdw_dai() to
+> those links, while also adding LPASS_CDC_DMA_WSA_RX0 as a SoundWire DAI.
 > 
->> Add the SM8650 lpass-cpu variant with the Primary, Secondary, Tertiary,
->> Senary & Septenary MI2S, DP and codec DMA DAIs, their LPAIF instances,
->> clocks and LPM DMA buffers.
-> 
-> [Severity: Low]
-> This isn't a bug, but the commit message omits Quaternary and Quinary
-> MI2S even though sm8650_lpass_cpu_dai_driver[] and
-> sm8650_lpaif_mi2s_desc[] define all seven MI2S interfaces (Primary
-> through Septenary).
-> 
->> diff --git a/sound/soc/qcom/lpass-sm8650.c b/sound/soc/qcom/lpass-sm8650.c
->> new file mode 100644
->> index 0000000000000..53c155e1b6396
->> --- /dev/null
->> +++ b/sound/soc/qcom/lpass-sm8650.c
->> @@ -0,0 +1,653 @@
-> 
-> [ ... ]
-> 
->> +static int sm8650_lpass_dev_suspend(struct device *dev)
+>> diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
+>> index 37b185a4968f3..1af9c32505e61 100644
+>> --- a/sound/soc/qcom/common.h
+>> +++ b/sound/soc/qcom/common.h
+>> @@ -32,5 +32,14 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
+>>   int qcom_snd_dp_jack_setup(struct snd_soc_pcm_runtime *rtd,
+>>   			   struct snd_soc_jack *dp_jack, int id);
+>>   
+>> +/*
+>> + * DSP Bypass links (lpass-cpu) are neither DPCM frontends nor backends,
+>> + * their cpu dai ids overlap with the DSP dai ids.
+>> + */
+>> +static inline bool qcom_snd_is_dsp_bypass_link(struct snd_soc_pcm_runtime *rtd)
 >> +{
->> +	struct lpass_data *drvdata = dev_get_drvdata(dev);
->> +
->> +	clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clks);
->> +	return 0;
+>> +	return !rtd->dai_link->no_pcm && !rtd->dai_link->dynamic;
 >> +}
+> 
+> [Severity: High]
+> Can qcom_snd_is_dsp_bypass_link() misclassify non-DSP QAIF links as
+> lpass-cpu links?
+> 
+> qcom_snd_parse_of() leaves both no_pcm and dynamic as 0 for any plain
+> CPU-to-codec DT link without a platform node, which includes QAIF links
+> such as shikra_qaif_cpu_dai_driver in sound/soc/qcom/qaif-shikra.c.
+> Unlike lpass-cpu, QAIF registers its SoundWire DAIs using
+> qcom,q6dsp-lpass-ports.h IDs (RX_CODEC_DMA_RX_0, RX_CODEC_DMA_RX_1,
+> VA_CODEC_DMA_TX_1), and sc8280xp_add_be_ops() attaches sc8280xp_be_ops to
+> those links.
+> 
+> Because qcom_snd_is_dsp_bypass_link() returns true for QAIF links,
+> qcom_snd_is_sdw_dai() returns false in its default branch without reaching
+> the second switch.  qcom_snd_sdw_startup() then returns early without
+> allocating or setting sruntime, causing a NULL pointer dereference during
+> hw_params in qcom_swrm_hw_params() -> qcom_swrm_stream_alloc_ports() (and
+> in slave codec hw_params via sdw_stream_add_slave() ->
+> sdw_master_rt_find()).
+> 
+> Identifying the lpass-cpu component/driver directly rather than inferring
+> the DAI ID namespace from !no_pcm && !dynamic would avoid breaking QAIF
+> links.
+
+Yes this is an issue when I rebased, I need to fix this.
+
+> 
+>> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
+>> index e19adb7c750b0..b071d2a797885 100644
+>> --- a/sound/soc/qcom/sdw.c
+>> +++ b/sound/soc/qcom/sdw.c
+>> @@ -6,10 +6,25 @@
+>>   #include <dt-bindings/sound/qcom,q6afe.h>
+>>   #include <linux/module.h>
+>>   #include <sound/soc.h>
+>> +#include "common.h"
+>>   #include "sdw.h"
+>>   
+>> -static bool qcom_snd_is_sdw_dai(int id)
+>> +static bool qcom_snd_is_sdw_dai(struct snd_soc_pcm_runtime *rtd)
+>>   {
+>> +	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
 >> +
->> +static const struct dev_pm_ops sm8650_lpass_pm_ops = {
->> +	SYSTEM_SLEEP_PM_OPS(sm8650_lpass_dev_suspend, sm8650_lpass_dev_resume)
->> +};
-> 
-> [Severity: Medium]
-> Will CDC DMA streams lose their hardware DMA register state across system
-> suspend and resume?
-> 
-> lpass_platform_pcmops_suspend() and lpass_platform_pcmops_resume() in
-> sound/soc/qcom/lpass-platform.c only cache-only and regcache_sync()
-> hdmiif_map and lpaif[i].map, omitting rxtx_lpaif_map, va_lpaif_map, and
-> the newly exposed wsa_lpaif_map from commit "ASoC: qcom: lpass: add
-> support for optional WSA interface".
-> 
-> Because the CDC DMA descriptors advertise SNDRV_PCM_INFO_RESUME, resume
-> calls trigger(SNDRV_PCM_TRIGGER_RESUME) without prepare().  After LPASS
-> power collapse, LPAIF_DMABASE_REG, LPAIF_DMABUFF_REG, and LPAIF_DMAPER_REG
-> stay zeroed in hardware, breaking stream resume and pointer calculations.
-
-WSA is handled like VA and RXTX, so it will work the same way.
-If there's something to fix it need to be fixed globally in a separate patchset.
-
-> 
-> [ ... ]
-> 
->> +	{
->> +		.reg_name = "lpass-rxtx-lpaif",
->> +		.irq_name = "lpass-irq-rxtxif",
->> +		.lpm_type = LPASS_RXTX_CDC_LPM,
->> +		.port_desc = (const struct mi2s_port_desc[]) {
->> +			{ .intf = 0, .id = MI2S_QUATERNARY, },
->> +		},
->> +		.port_desc_count = 1,
->> +	},
->> +	{
->> +		.reg_name = "lpass-va-lpaif",
->> +		.irq_name = "lpass-irq-vaif",
->> +		.lpm_type = LPASS_VA_CDC_LPM,
->> +		.port_desc = (const struct mi2s_port_desc[]) {
->> +			{ .intf = 0, .id = MI2S_QUINARY, },
->> +		},
->> +		.port_desc_count = 1,
->> +	},
+>> +	/* DSP Bypass usecase, cpu dai ids overlap with DSP dai ids */
+>> +	if (qcom_snd_is_dsp_bypass_link(rtd)) {
+>> +		switch (id) {
+>> +		case LPASS_CDC_DMA_TX3:
+>> +		case LPASS_CDC_DMA_RX0:
+>> +		case LPASS_CDC_DMA_WSA_RX0:
+>> +			return true;
+>> +		default:
+>> +			return false;
+>> +		}
+>> +	}
 > 
 > [Severity: High]
-> Does enabling any Codec DMA DAI alongside MI2S_QUATERNARY or MI2S_QUINARY
-> fail probe with -EBUSY?
+> Does enabling LPASS_CDC_DMA_WSA_RX0 on DSP bypass links trigger sleeping
+> in atomic context during PCM trigger?
 > 
-> of_lpass_cpu_parse_dai_data() sets drvdata->codec_dma_enable for any
-> Codec DMA node (RXTX, VA, or WSA).  asoc_qcom_lpass_cpu_platform_probe()
-> then exclusively maps both lpass-rxtx-lpaif and lpass-va-lpaif via
-> devm_platform_ioremap_resource_byname().
+> qcom_snd_parse_of() only sets link->nonatomic = 1 for DPCM links, so DSP
+> bypass links remain atomic and ALSA holds spin_lock_irq across
+> soc_pcm_trigger().  lpass_platform_wsaif_irq() can also reach
+> soc_pcm_trigger(STOP) in hardirq context on DMA XRUN or error interrupts
+> via snd_pcm_stop_xrun() and snd_pcm_stop().
 > 
-> lpass_cpu_init_lpaif() then tries to map the same region again for
-> MI2S_QUATERNARY or MI2S_QUINARY and fails probe with -EBUSY, even on
-> non-conflicting boards such as WSA Codec DMA with MI2S_QUATERNARY.
+> soc_pcm_trigger() -> snd_soc_pcm_dai_trigger() calls
+> snd_soc_dai_digital_mute() for codecs with .mute_unmute_on_trigger = true,
+> which both wsa884x and wsa883x set.  Their mute_stream callbacks perform
+> SoundWire regmap writes (regmap_update_bits() -> sdw_transfer()), which
+> acquire sleeping mutexes (map->mutex and bus->msg_lock) and wait for bus
+> transfers while atomic or in hardirq context.
 > 
-> asoc_qcom_lpass_platform_register() hits the same -EBUSY conflict by
-> requesting lpass-irq-rxtxif and lpass-irq-vaif without IRQF_SHARED
-> whenever codec_dma_enable is set.  lpass_platform_allocate_lpm() also
-> unconditionally reserves 16 KiB for rxtx_lpm_offset when RXTX is unused.
-
-Yes and the DT config is suposed to be exact and reflect hardware,
-you can's have the I2S lines on RXTX and VA and have the WDC and VA DMIC
-at the same time since they use the same IO lines.
-So this won't happen.
-
-> 
->> +	{
->> +		.reg_name = "lpass-wsa-lpaif",
->> +		.irq_name = "lpass-irq-wsaif",
->> +		.lpm_type = LPASS_RXTX_CDC_LPM,
->> +		.port_desc = (const struct mi2s_port_desc[]) {
->> +			{ .intf = 0, .id = MI2S_SENARY, },
->> +		},
->> +		.port_desc_count = 1,
->> +	},
-> 
-> [Severity: Medium]
-> Can rxtx_cdc_dma_lpm_remain underflow in lpass_platform_allocate_lpm()
-> when the DT LPM region is smaller than the Codec DMA reservation?
-> 
-> In sound/soc/qcom/lpass-platform.c (added in commit "ASoC: qcom: lpass:
-> allocate LPM buffer memory to DAIs"), lpass_platform_allocate_lpm()
-> subtracts LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2 from the unsigned u32
-> rxtx_cdc_dma_lpm_remain (twice when wsa_enable is set) without checking
-> that enough space remains:
-> 
-> sound/soc/qcom/lpass-platform.c:lpass_platform_allocate_lpm() {
-> 	...
-> 	if (drvdata->codec_dma_enable) {
-> 		drvdata->rxtx_lpm_offset = rxtx_cdc_dma_lpm_offset;
-> 		rxtx_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> 		rxtx_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-> 	...
-> }
-> 
-> If the region is undersized, rxtx_cdc_dma_lpm_remain wraps to a large
-> positive value, defeating the subsequent LPASS_RXTX_CDC_LPM capacity
-> check for SM8650 MI2S ports and causing memremap() and
-> io_remap_pfn_range() to map physical addresses beyond the LPM window.
-
-No, VA LPM will only allocate either I2S _or_ VA, never both.
-
-> 
-> [Severity: Low]
-> Can va_cdc_dma_lpm_remain similarly underflow in
-> lpass_platform_allocate_lpm() when drvdata->va_enable is set?
-> 
-> The subtraction of LPASS_VA_CDC_DMA_LPM_BUFF_SIZE from the unsigned u32
-> va_cdc_dma_lpm_remain is also unchecked, so an undersized VA LPM DT
-> region wraps around and bypasses the LPASS_VA_CDC_LPM bounds check for
-> MI2S_QUINARY, assigning out-of-bounds physical addresses to memremap().
-
-No, VA LPM will only allocate either I2S _or_ VA, never both.
-
-> 
->> +	{
->> +		.reg_name = "lpass-aud-lpaif",
->> +		.irq_name = "lpass-irq-audif",
->> +		.lpm_type = LPASS_RXTX_CDC_LPM,
->> +		.port_desc = (const struct mi2s_port_desc[]) {
->> +			{ .intf = 0, .id = MI2S_SEPTENARY, },
->> +			{ .intf = 1, .id = MI2S_TERTIARY, },
->> +		},
->> +		.port_desc_count = 2,
->> +	},
-> 
-> [Severity: Medium]
-> Can an unchecked memremap() failure for SM8650 LPM MI2S buffers cause a
-> NULL pointer dereference in lpass_platform_copy()?
-> 
-> lpass_platform_prealloc_lpm_mi2s_buffer() (and
-> lpass_platform_prealloc_cdc_dma_buffer()) in
-> sound/soc/qcom/lpass-platform.c store memremap(buf->addr, buf->bytes,
-> MEMREMAP_WC) in buf->area without checking for NULL and return 0.
-> 
-> Because lpass_component_driver supplies .copy = lpass_platform_copy,
-> ALSA's pcm_sanity_check() skips its !runtime->dma_area check, so a
-> subsequent PCM read or write passes NULL plus offset to
-> copy_from_iter_toio() or copy_to_iter_fromio().
 
 This is a pre-existing issue that need to be fixed in a separate patchset.
-
-> 
-> [Severity: High]
-> Do the LPM memremap() mappings leak and trigger free_pages_exact() on an
-> I/O mapping during PCM teardown?
-> 
-> lpass_platform_prealloc_lpm_mi2s_buffer() and
-> lpass_platform_prealloc_cdc_dma_buffer() set buf->dev.type to
-> SNDRV_DMA_TYPE_CONTINUOUS and assign an unmanaged memremap() pointer to
-> buf->area, while lpass_component_driver provides no .pcm_free callback.
-> 
-> On teardown or unbind, snd_pcm_free() -> do_free_pages() hits
-> WARN_ON(card->total_pcm_alloc_bytes < bytes) and passes the memremap()
-> address to free_pages_exact() instead of memunmap(), leaking the mapping
-> and risking page-allocator corruption.
-
-This is a pre-existing issue that need to be fixed in a separate patchset.
-
-> 
-> [ ... ]
-> 
->> +	.rxtx_wrdma_channel_start	= 5,
->> +	.rxtx_wrdma_channels		= 4,
->> +	.va_wrdma_reg_base		= 0x1a000,
->> +	.va_wrdma_reg_stride		= 0x1000,
->> +	.va_wrdma_channel_start		= 5,
->> +	.va_wrdma_channels		= 3,
->> +	.va_irq_reg_base		= 0x9000,
->> +	.va_irq_reg_stride		= 0x1000,
->> +	.va_irq_ports			= 5,
->> +	.wsa_irq_reg_base		= 0x9000,
->> +	.wsa_irq_reg_stride		= 0x1000,
->> +	.wsa_irq_ports			= 5,
->> +	.wsa_wrdma_reg_base		= 0x1a000,
->> +	.wsa_wrdma_reg_stride		= 0x1000,
->> +	.wsa_wrdma_channel_start	= 5,
->> +	.wsa_wrdma_channels		= 4,
-> 
-> [Severity: Medium]
-> Can these WRDMA channel counts overflow drvdata->rxtx_substream[] and
-> drvdata->wsa_substream[]?
-> 
-> With channel_start = 5 and channels = 4, sm8650_lpass_alloc_dma_channel()
-> can allocate channel 8, exceeding LPASS_MAX_CDC_DMA_CHANNELS (8).  Four
-> concurrently opened DAI links on LPASS_CDC_DMA_TX3 then write past
-> rxtx_substream[7] into va_substream[0] (or wsa_substream[8] into clks).
-> 
-> In addition, lpass_platform_rxtxif_irq() and lpass_platform_wsaif_irq()
-> only iterate up to LPASS_MAX_CDC_DMA_CHANNELS, so interrupts for channel
-> 8 would never be serviced.
-> 
-
-No this will never happen in practice.
-
-Neil
