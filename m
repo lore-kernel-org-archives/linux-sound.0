@@ -1,45 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628369;
-	b=csRGHbOAJaEYhNXbvHM0KW7AsCMmC0vcSHKES38NKuaLb9Ez0fGFQ4iUmbVo4fgvW56V
-	 CljiVHD5GaZ3/XNINMtLs7D7gs3mvAa/c9/1J7iUjef+rHb9EQNP1Nctp+/BIB9lzsiNJ
-	 espvqRMDGgUJZrywMOLr2Hecl5WK90z8efURdz7tbmPo0yP2/W/03DKHqhAkc3V6EaT5b
-	 Muq3Ud7yf+V+EoJl52w5Cdp4uFv5V2FoQOcV9s9DXX6wRqBumYohObNCiV3hJ04bNZV6J
-	 pc2zE65tkiDT518XmWNzcKTA6If1sz4I2qSzrxm80Mw2okWPPsV/Y+FyGFdbLbBQZ/w==
+	t=1796628917;
+	b=mlABiUk0iCX++lRb36G4y1/In9ZG7aVSdBWlR72c7KF5ELxoLkw+Ii1MkMBV/U+gzj+Z
+	 LW9/OpZKvzlZ4lBeYUT5a3D4kXCDrD/4UNSwPWpyU1kW9Ghrt4+1fYkczu1nZDpjk5TZf
+	 1cUcSTr8U3V+kIFKe3KEa8VCi3/HKBTlb9yvsw2oZVYW7SKnJkCnjpYdKhbpyZONNzp+N
+	 D/2a2gjWkEM3IeTUja5bqKgyi3I70gavjntKq3hpbT2I2ohHl2qsgzDICAsLufJYI2RWV
+	 5xQhroQei41JDOBmxe5MxBit7LZCngpLDKBrbJkFRQ9MgIujk0z1U523d2cvJ7jfUwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628369;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=VeCDSlWVofgVKg2r9deE5N2EqVrq00juynxvttR9VKU=;
-	b=Gdl29KTg7dU5jKYToLmtyjV7GjpNXxTB++hQg25F+JoTWyIlyW8pys0sDDt87c16A2FZ
-	 Mz20NPoDCpRCTGeGNRvj1vw7MwsvP178irkvcsbUgUQAku5FmzlT8tBUjIWgRTlloSRNn
-	 1pQCX9V+x1OStVGrf+7gre0FkW6ufuWc0O9gU1BUmGE2ra4jyy4Bbl08ZOAjfryG0ZUmK
-	 UDXGGsWVAq+tLj4DzSd0sIyhxI0HJm4nFpHvCtan9Micn56AEIBNfBedzK24bd6RWM0YT
-	 H8Y7IaEuKmCJsNzzsfkuAxVKi2x4JCcR5GBglGlXKNp/nqKKdvaEk7bCGVeJ+Tsmhww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628917;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TwidzWDh9M0+6icL7vdVWvdn4EEzYmMbfPDEj7DiWUE=;
+	b=RBeBDXJqozQ1qSukzeHq6rR0YaC3Puqb062WnyMjIIcKjw0qGuNADolas+mLe1JdG5Rp
+	 eXoRj9+zUX3F6MCfxwvLo/vtmz+jHcG2hIjPtoq3K8q5Iji2aUkgZf758/fSGpANSh6bu
+	 R0HA36Cir+yuhBrioMqt9hGLu/i4EDCC5hfXngGxk61YKzK2OL4cUDz4plqvk3/QQkk1P
+	 9huwltGAV90n2kxagqs0VmwkK8Kew+Of9WdW6YbY9VORmCQY/HWHn2wjRhDxA8wJksGTi
+	 Nfe8WxQQEbQ4SOyx1b03zSFvNJzVqjJG/MhCbWECB1fW9Uz638NyjAFHWpMZxoNDCJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMx9swWP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E1C606A31F;
-	Mon,  7 Dec 2026 07:26:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMx9swWP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E81A1F00936;
-	Mon,  7 Dec 2026 07:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628369;
-	bh=VeCDSlWVofgVKg2r9deE5N2EqVrq00juynxvttR9VKU=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=jMx9swWPNvJZUczLTk8Pvoc/fkG9CHMkB4r25ZXQFjWCxNuyS+IyJyBedXU6PZNrA
-	 t43Y1gLWzC/WEUXorcs8ZLIgyHElziL3mp2JPPg7toRs3mMisBlG3JEfIYyxF+HFPE
-	 hU/kfkNX5hzZ6YXx3rpkUaEaujdhngKwz71U0V1h0k5qaVjAeqAsN+VUH3N6TdlvoR
-	 /7Mi3guJSvju13qo5Hl1hZMDsvpu6bzYZvluJ3B4QuR5RWwFEh7HhX4HbuCCSDdWWm
-	 fvH7NAX2U0K1DJ/v6z/+g9KiW9YM7m1Hod/kUM0JTq7n4yxeudD78ZPcG8U09MIk59
-	 LN30wZsOUCp8Q==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F459606A31F
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 07:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F459606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: bb9a93b6f21011f19a56ed5b684f684d-20261207
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:32b2b432-578a-4372-a872-b65915fcdbae,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:cd564e6a330106e2275e3df1f0d557c9,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV
+	:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: bb9a93b6f21011f19a56ed5b684f684d-20261207
+X-User: zhangheng@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhangheng@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1538876501; Mon, 07 Dec 2026 15:35:10 +0800
+From: Zhang Heng <zhangheng@kylinos.cn>
+To: tiwai@suse.com
+Cc: matus@malych.org,
+	sboglione@gmail.com,
+	linux-sound@vger.kernel.org,
+	Zhang Heng <zhangheng@kylinos.cn>
+Subject: [PATCH] ALSA: hda/realtek: Fix mute LEDs on HP 255 G10 Notebook PC
+Date: Mon,  7 Dec 2026 15:34:44 +0800
+Message-Id: <20261207073444.127420-1-zhangheng@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -49,61 +69,31 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] dt-bindings: slimbus: qcom,slim-ngd: Add the
- SDM630's controller
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Martin Botka <martin.botka@somainline.org>, 
- Alexey Minnekhanov <alexeymin@minlexx.ru>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-In-Reply-To: <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
-References: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
- <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
-Date: Mon, 07 Dec 2026 08:26:05 +0100
-Message-Id: <179662836550.586375.6380650501100407104.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-03 23:01 -0300, Fabricio Akio wrote:
-> The SLIMbus controller of the SDM630 reports version 2.0.0 in its
-> version register. Add a compatible for it, with v2.1.0, the nearest
-> version the binding has, as the fallback.
-> 
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
->  Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
-> index 27a92b79c724..4dd479bd762d 100644
-> --- a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
-> +++ b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
-> @@ -18,9 +18,13 @@ description:
->  
->  properties:
->    compatible:
-> -    enum:
-> -      - qcom,slim-ngd-v1.5.0        # for MSM8996
-> -      - qcom,slim-ngd-v2.1.0        # for SDM845
-> +    oneOf:
-> +      - enum:
-> +          - qcom,slim-ngd-v1.5.0        # for MSM8996
-> +          - qcom,slim-ngd-v2.1.0        # for SDM845
-> +      - items:
-> +          - const: qcom,slim-ngd-v2.0.0 # for SDM630
+The HP 255 15.6 G10 (ALC236, subsystem 103c:8b2f) needs the
+ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO quirk for its mute LEDs, like
+the 15-fc0xxx (8dc9).
 
-Not really needed. We do not document each version. Optionally we could
-switch to SoC based compatibles.
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222044
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+---
+ sound/hda/codecs/realtek/alc269.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
-Krzysztof
-
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index f874eb782295..b4a3d6e32390 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8037,7 +8037,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8ad2, "HP EliteBook 860 16 inch G9 Notebook PC", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8ad8, "HP 800 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8b0f, "HP Elite mt645 G7 Mobile Thin Client U81", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+-	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
++	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+ 	SND_PCI_QUIRK(0x103c, 0x8b34, "HP 250 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x8b3a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8b3f, "HP mt440 Mobile Thin Client U91", ALC236_FIXUP_HP_GPIO_LED),
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.25.1
+
