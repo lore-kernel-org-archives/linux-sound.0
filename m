@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662262;
-	b=GLT845ofsXLVSbCOjz5Rt5HUv4W2i1mAcBCNAI7pxTaFIr52HmdSR5rdaABWk+xx5y/3
-	 os+6YNq2UYgTducgn1isRCzJp8KCqAvhO3ahwWZtbWwAOnSY37cCpGTU6rl0ZNNn4qo7z
-	 grZUO46oxPW9/Pwg1hFt5jHXcGevNE3LZZKPZHqayxO+5JC8rZgIyHGryW46TbpuGKfRh
-	 +2rm/Uy49Z322xhynOWbH73F+na5KREydwc3uLNDSBRxyaa4UAKIWusDGuL1EtuWW/jSe
-	 7eFoqO3/4vSwXLKu/64TXCAAlo+D8+atp+TWqcNEFlBu0VdcP1fV5duTU+N9Jf35R1Q==
+	t=1796662285;
+	b=TZGDpWkA4i9jrkmCUupQSN2BWiNzFofmti0QifRQhoQ/6vwP7nNl7EXPafbWYZL0b1BX
+	 wuBnseV+m9Jg3N6MwLWw+sFu53AB4btpO2/IdKZ+pruHod9eBfqJ3eFBnPxIgle8okA2W
+	 qBFrB/63xRPDHLDKdS7uEd5u10RpvWpDuS2khXM7t/9KmMpKMthVTQbBdQ7f3e+X7JZQ1
+	 k+0KC+7yrjH5LjZtKt53L2JKpC07fTKS6TMD+Q2pQ9U4UTVgMnab8OhM+cq858WXRynh7
+	 JiejDRUZVP4pNnRTg2Irig1Om2TDdV2iVc5YmSN7MHfcbb+bnSUBmZlpd3KxdXYASiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662262;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
-	b=IAJPoGRwr1vWojT03I4YUuNVpl7+aZ808BCrGftagT4u8wV4hmka3piobvUzLQYuOXLs
-	 O9sipVyDtPs9jrHdtm0FcUMO+EZ11UvmET46yfsmfrIkW+WQRr6psb9Zx9UutxzXKmJUm
-	 NockO5di1YsljNOfEPX1PY8K+jST3s0nXmea56m8zRyItvTfeKV//FonZszYjcNI0DKDi
-	 q4RhqRs+3Ydf/FKMD4gGMP9P246gTu6QAYTQL539GmXCBfwQwBWAjV7vEMRTSpyfs46c7
-	 A3J8+QyCZ5pju+dCiIs+10sQ8GCjOP13/uLzOKMlTaD3Y8RecuEwwz8oCRUhWS0rxOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662285;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dzTKDLhMbMpesDZnOE8mV6Ui+ZJqWKEQf8e3xRyYvBk=;
+	b=sEgJekUO5HVBdGIiHB42oJjxSTxd9YaNiy71rq8hwOGF3o58rwOkt+d6KE+eOqlFO5uR
+	 Q7+usi9/8lp3+2ZVmA0mCDuQmluzIoUONMt36ByvLNyiwB9bXrMH9aallvFNrBniiaNGy
+	 HzdFOmh9E45LKkeVlj5xVSFCq+EraFOrvi0NOzSdfPxDoxMgh5XcCNp1NZ4b/qPrOQTxl
+	 QedZok4/RDQn1XF3Mg+Obx48aYhjhLPmuGTqPemmurgH9XTqoIG+elu0dAMoZi4z0XFoJ
+	 eJBbfLw/Y3/3vrXgYzLq4v4+YZsYN+CaQfbpeDDTenHJ+ut+IdAXHhKER3yX4ThkJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yrp6U6E/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B25606A31D
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B25606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49817606A31D;
+	Mon,  7 Dec 2026 16:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so123453e87.0
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 08:51:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662260; x=1797267060; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
-        b=dJgseK7YPtUcI4GHTRlr9HWG1xiD8oogdnQf5tFp0YpgEeQ3nhYVyLM4wVzA95adK8
-         bLFVmpnZt2I3Imeg5Y2LBV5XhMuFb3iwS6xkk4G5wUkPcxpUKsS2m+CE0a7H2mSIje3O
-         6U1IqfMGKBYvc0mevNIQILjL42UCUop0ndht//jij23yRsCW7Jg+hm0IzPmSEvi3co2/
-         vdZIqgsm48ydyf4jAmjr1WyoULq2OWO3CGdPW6sf0fr57wrC6yIdagrvMqNFlwYqnXYe
-         KH3ZeJ4I1FiyvfRBsja/x5Za//9rzPf+XAFfNPeK4yLyw+zCIlp5GtU8RFJYCKKCTHJH
-         qNKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662260; x=1797267060;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
-        b=dBQV982x7zEt/QE71GUWFu/W4DgmMQD+++bJU+g6meFfpMUH45UTZtqhujwTRcybtF
-         DnScx8YRdxDbcGanZHIb7lve7VToitzfZSDM4NEErO0vq+3ZTdC3pg6tc0SXs3KZUP9J
-         +PA9GulU4dum6X37M5rUrqia2Nhj0I0RmjWhsFUON4Ai6IfbNZeebAQo2PGWaZVzGO5R
-         WtyYy4/vw88MlipzqShrIJNKWV0ylQ8atAoxRYavJqNI8RIf1i8xVNtxh+k/EHGIrxIF
-         88sv9XNL1jH2w+CCyFiy70Cr49scnmx2bnV0l/XU4W6FEg3odnEsWao4r5h5cQrt6zSp
-         GCeg==
-X-Forwarded-Encrypted: i=1; AL+hErH6Y7loE31W6DuLS3sql+DUlsl8rPmNdJbpXU8nEUL3gNQvijVhG74+UTVIFMgsdhKEwHDy8XdrKn5mBw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdjMTLwOrpLDUuXourXnnKqR9Ldzb81dRJ4GuEueSt43ls4uy8
-	UmlVSl0+6GpoYF0l3MuFrW+m2DbGHJhSKDwiYFDxd78HtwOrlmFaQvLO
-X-Gm-Gg: AZFdTZeBRu7vTk1EJiaTT+5T/6I6TkJsj1JHbaDfdGAyPk8PeA94f9x9hT6l5S95HzN
-	ePiahPlDNRM4+evan13PRZZ1k7MZqlRw8d9Ay3soWn22RkTQRA3rHR6yKjBsBEfwCEcqsusMDTa
-	gZR0nPl66qkND40G1ts1zZCyE95sbVv/FzUYyfhWijp9y5iqd7R9I6gMWFgXzE4ZF54vZkxhbE8
-	pXEUbR56srrGqIej5WrAJIRK19vQ9kq436RSWaIyce+XIcUcsBHcoAxO3NPCLvLCALpxoR+ohrE
-	FSJTMZ8niQ5cEbJSatU02o9TOUmfTqhSnHDw7I4NsO5IT1ylBv4LzoBb80mkrqTlm17lD/2EemD
-	wPTc74SElSCR1HMFn+zbWr+y//YRG4QW2WtLqEW60UPEYI5RxZDnfhVEcxRz1RRU4JkBAWoPEv6
-	9XhbPd4PtMdMvov1XvGl4yMsy1HdtJjBDFJjUCIe/8yfrNvGmBp4y8rFeJmuAEsVpyIVLgkx4Rl
-	KS8cZKCUR2ZfisJxNk5go9kkUXGOhRtJpAc4w5cChK4AJl0uRKtXM2vATgq4R0KP2yPVJey35yW
-	69HF5Bf/ChuDnw+UaA==
-X-Received: by 2002:a05:6512:4017:b0:5c3:a4ef:df25 with SMTP id 2adb3069b0e04-5c3a4efe30cmr582756e87.32.1796662259720;
-        Mon, 07 Dec 2026 08:50:59 -0800 (PST)
-Received: from glass ([81.25.57.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa9cc3sm3034081e87.78.2026.12.07.08.50.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:50:58 -0800 (PST)
-From: Andrey Starostin <ndrstrstn@gmail.com>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Andrey Starostin <ndrstrstn@gmail.com>
-Subject: [PATCH RESEND] ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
-Date: Mon,  7 Dec 2026 19:50:42 +0300
-Message-ID: <20261207165042.19853-1-ndrstrstn@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrp6U6E/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A1F1F00936;
+	Mon,  7 Dec 2026 16:51:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662285;
+	bh=dzTKDLhMbMpesDZnOE8mV6Ui+ZJqWKEQf8e3xRyYvBk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Yrp6U6E/+r3iGyCgPc+DJok/6PxfVbrWOCqwz04A2Z3IkUmHm7BEAu8eR6j5uIBrP
+	 nFa0LR4nZZ4JSwpqEKDfoLvZ0dlk4JC8euPk9wVzAVKbCZEmsAHp9UFBYUlDXkbIsC
+	 bVk81WqxJrT6zb/R89iAJOqzg000/m3M2n7a/Mar7wAdvgxo0q0CTJz72IkfeI8OeP
+	 bvGsY9SwiY//ruEZqVjYpPOcoyymH7l550A2UEG+ZU5vy/qafNnluYwicq1c0tA+6G
+	 tbqxkwqq7E6LkrfzVLacOnPPbKzzRw9sxANOSkr3IrVsNVpDZoqZRX/U9SsyAuK2AH
+	 yOQhY0N+pYCwQ==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
+References: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
+Subject: Re: [PATCH] ASoC: qcom: audioreach: Fix payload_size in
+ audioreach_shmem_set_media_format()
+Message-Id: <179665521978.222727.288000597620839454.b4-ty@b4>
+Date: Mon, 07 Dec 2026 14:53:39 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,70 +61,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1181; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=zLy5DI5K3ckm3jRboxj3kqfz9YNhY43EA/IvLat/GMY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFnnC2bqvaPeEdz5nCBjsmmT9115v4P/fGLLvveVFr6
+ 67Jn85P6ChlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBE0sMZfjImVbSe2i64+MGB
+ vbFuW0VXP3UL4nw8863q5pRrSoFCskKMDK1tMvcmdR65x73EqHvCtO9rV6ukvvgU+vtsD0+OjL2
+ jJSsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The Acer Extensa 215-23 has an internal digital microphone connected to
-the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
-through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
-back to the DMI quirk table, finds no match and returns -ENODEV, so no
-DMIC sound card is created and the internal microphone is unusable.
+On Sun, 06 Dec 2026 19:52:50 +0100, Lorenzo Golluscio wrote:
+> ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
 
-Add a DMI entry for this model.
+Applied to
 
-Assisted-by: LLM
-Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
----
-This was applied to broonie/sound.git for-7.3 on 2026-09-15 as commit
-581289734a6d ("ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23"),
-but it is not in the current for-7.3 history, linux-next or mainline,
-so it seems to have been dropped when the branch was rebuilt. I'm not
-aware of any report against it. Resending unchanged, rebased on current
-mainline.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-Link: https://patch.msgid.link/20260914131610.46732-1-ndrstrstn@gmail.com
+Thanks!
 
-Tested on the affected machine, running 7.2.3 and 7.3.6 with this change
-built as an out-of-tree module. Before: writing to the driver's "bind"
-attribute for acp_yc_mach.0 fails with -ENODEV and no DMIC card exists.
-After: "acp_yc_mach acp_yc_mach.0: Enabling ACP DMIC support via DMI", a
-card "acp6x" with "DMIC capture dmic-hifi-0" appears, and
-arecord/PipeWire capture live audio from the internal microphone.
-Speaker output via the HDA codec is unaffected.
+[1/1] ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
+      https://git.kernel.org/broonie/sound/c/394e1d6c5ede
 
-DMI strings of the machine:
-  sys_vendor:      Acer
-  product_name:    Extensa 215-23
-  product_version: V1.18
-  board_vendor:    MDC
-  board_name:      HerbagEX_MDU
-  bios_version:    V1.18 (06/18/2024)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Per Documentation/process/generated-content.rst: the diagnosis (HDA pin
-defaults, acp6x_probe() failure path) and this patch were produced with
-the help of an AI coding assistant (Claude); the change was reviewed and
-tested by me on the hardware.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 505d481173ce..8a602726a13c 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
--- 
-2.56.1
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
