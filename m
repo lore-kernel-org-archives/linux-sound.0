@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661406;
-	b=gLLEY3WBKMquCLyQGDg2JmDULCmVwA5ICi1DLT0aNmwjqxMjvyS0hDlYUfSYvz700EA9
-	 T6DnxPG2LW9Orrfa7mCUQp8B7VmWt5doQINRRGzaQkql8DDls58EOTw7cUjLgRojgemnD
-	 2eOxfvN/RHQ4woTFsN6t8lHYHmG1aAX0vLWUA51w2Tmfu9Rx0W+1RN+1DRj6Nsn7kk5x1
-	 esnElgjJk4NcFJ7FSwgbggewkHgJHdcbvIHbX4454FAWJKZqHMKgb/FobQV5QHsMw6BEl
-	 2X0F/75AgwbKtcvVSFa9hDo0/bVRRby0Qh63KAfPJHlN3CG6m7B0EOly6MhzOPUxrAw==
+	t=1796662262;
+	b=GLT845ofsXLVSbCOjz5Rt5HUv4W2i1mAcBCNAI7pxTaFIr52HmdSR5rdaABWk+xx5y/3
+	 os+6YNq2UYgTducgn1isRCzJp8KCqAvhO3ahwWZtbWwAOnSY37cCpGTU6rl0ZNNn4qo7z
+	 grZUO46oxPW9/Pwg1hFt5jHXcGevNE3LZZKPZHqayxO+5JC8rZgIyHGryW46TbpuGKfRh
+	 +2rm/Uy49Z322xhynOWbH73F+na5KREydwc3uLNDSBRxyaa4UAKIWusDGuL1EtuWW/jSe
+	 7eFoqO3/4vSwXLKu/64TXCAAlo+D8+atp+TWqcNEFlBu0VdcP1fV5duTU+N9Jf35R1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661406;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IHIi02j7CpG10vEA/9junAmhEP4PLUe42QEpEpMSABg=;
-	b=k0W0FK/VW4NKcT27TYPcBYCPJMhIgyi3XUDQ23OgR5FFtc9S/XO4eoDyfSmlqxPECU1a
-	 PI9WjwFm02pK37Ngc6/LzoU4Wbam46yh9LlIS+s93SKpEwflfFXEddlc4WiKQ/LGrfOnS
-	 OAAnViyD5QkVN3ASOjh0Aob19uC6GfHS1wGw3Mg5YyadKoFpW9yMuuggsYDNGTg2u3HLP
-	 Nmqnx8QhUoFtZWBV2POYpWEnNDVxw/eTw9O+FFJq/8T3UbarqbfEscU0Xjbo16J+iadOd
-	 aGW0lfTArtEZ9h0msKwmhL73mD1H6gnFa/vo0I9KDvhAWbJOYNJcP/q1KWYMEiFtmiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662262;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+	b=IAJPoGRwr1vWojT03I4YUuNVpl7+aZ808BCrGftagT4u8wV4hmka3piobvUzLQYuOXLs
+	 O9sipVyDtPs9jrHdtm0FcUMO+EZ11UvmET46yfsmfrIkW+WQRr6psb9Zx9UutxzXKmJUm
+	 NockO5di1YsljNOfEPX1PY8K+jST3s0nXmea56m8zRyItvTfeKV//FonZszYjcNI0DKDi
+	 q4RhqRs+3Ydf/FKMD4gGMP9P246gTu6QAYTQL539GmXCBfwQwBWAjV7vEMRTSpyfs46c7
+	 A3J8+QyCZ5pju+dCiIs+10sQ8GCjOP13/uLzOKMlTaD3Y8RecuEwwz8oCRUhWS0rxOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M1/Dpl09";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42A7606A68E
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B25606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B25606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1/Dpl09
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BB61F00A15;
-	Mon,  7 Dec 2026 16:36:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661405;
-	bh=IHIi02j7CpG10vEA/9junAmhEP4PLUe42QEpEpMSABg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=M1/Dpl09PcXYOchkXphMg7tot3IBfq9LDELQButbVSYCCQZUoqZD9pi1K0SL1Vj/J
-	 ek5EMQSzF0rvrDTvpY6wHhNaPVEpJcXQHRQ/RTUCOiL/G93m2SZRMR8R8PHcnWaw6D
-	 exj495MX06xphF/bsuQQABjWT5jhDUV2k30NlfsA1jl20MeOoaFAHw0VVhaub1RuCG
-	 do5Dr+sTc7WwCTQIVpYt8fsNhDcqOSdm5s+oDJdLBDR6TCmGCfLZrtPbcTL31Cp98l
-	 33Mx0ORvHPXEIEP6AnaQ6u2K2yq86AUW1tbVyFW2K2otIT70Y7GW5FvsKZZrg5L+bm
-	 yWOAqkw4sUcbQ==
-Message-ID: <sashiko-outbox-254488@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 01/12] ALSA: pcm: oss: Fix potential race between
- mmap and read/write
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261207152546.2367344-2-tiwai@suse.de>
-References: <20261207152546.2367344-1-tiwai@suse.de>
- <20261207152546.2367344-2-tiwai@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:36:45 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so123453e87.0
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 08:51:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796662260; x=1797267060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+        b=dJgseK7YPtUcI4GHTRlr9HWG1xiD8oogdnQf5tFp0YpgEeQ3nhYVyLM4wVzA95adK8
+         bLFVmpnZt2I3Imeg5Y2LBV5XhMuFb3iwS6xkk4G5wUkPcxpUKsS2m+CE0a7H2mSIje3O
+         6U1IqfMGKBYvc0mevNIQILjL42UCUop0ndht//jij23yRsCW7Jg+hm0IzPmSEvi3co2/
+         vdZIqgsm48ydyf4jAmjr1WyoULq2OWO3CGdPW6sf0fr57wrC6yIdagrvMqNFlwYqnXYe
+         KH3ZeJ4I1FiyvfRBsja/x5Za//9rzPf+XAFfNPeK4yLyw+zCIlp5GtU8RFJYCKKCTHJH
+         qNKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662260; x=1797267060;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+        b=dBQV982x7zEt/QE71GUWFu/W4DgmMQD+++bJU+g6meFfpMUH45UTZtqhujwTRcybtF
+         DnScx8YRdxDbcGanZHIb7lve7VToitzfZSDM4NEErO0vq+3ZTdC3pg6tc0SXs3KZUP9J
+         +PA9GulU4dum6X37M5rUrqia2Nhj0I0RmjWhsFUON4Ai6IfbNZeebAQo2PGWaZVzGO5R
+         WtyYy4/vw88MlipzqShrIJNKWV0ylQ8atAoxRYavJqNI8RIf1i8xVNtxh+k/EHGIrxIF
+         88sv9XNL1jH2w+CCyFiy70Cr49scnmx2bnV0l/XU4W6FEg3odnEsWao4r5h5cQrt6zSp
+         GCeg==
+X-Forwarded-Encrypted: i=1; AL+hErH6Y7loE31W6DuLS3sql+DUlsl8rPmNdJbpXU8nEUL3gNQvijVhG74+UTVIFMgsdhKEwHDy8XdrKn5mBw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdjMTLwOrpLDUuXourXnnKqR9Ldzb81dRJ4GuEueSt43ls4uy8
+	UmlVSl0+6GpoYF0l3MuFrW+m2DbGHJhSKDwiYFDxd78HtwOrlmFaQvLO
+X-Gm-Gg: AZFdTZeBRu7vTk1EJiaTT+5T/6I6TkJsj1JHbaDfdGAyPk8PeA94f9x9hT6l5S95HzN
+	ePiahPlDNRM4+evan13PRZZ1k7MZqlRw8d9Ay3soWn22RkTQRA3rHR6yKjBsBEfwCEcqsusMDTa
+	gZR0nPl66qkND40G1ts1zZCyE95sbVv/FzUYyfhWijp9y5iqd7R9I6gMWFgXzE4ZF54vZkxhbE8
+	pXEUbR56srrGqIej5WrAJIRK19vQ9kq436RSWaIyce+XIcUcsBHcoAxO3NPCLvLCALpxoR+ohrE
+	FSJTMZ8niQ5cEbJSatU02o9TOUmfTqhSnHDw7I4NsO5IT1ylBv4LzoBb80mkrqTlm17lD/2EemD
+	wPTc74SElSCR1HMFn+zbWr+y//YRG4QW2WtLqEW60UPEYI5RxZDnfhVEcxRz1RRU4JkBAWoPEv6
+	9XhbPd4PtMdMvov1XvGl4yMsy1HdtJjBDFJjUCIe/8yfrNvGmBp4y8rFeJmuAEsVpyIVLgkx4Rl
+	KS8cZKCUR2ZfisJxNk5go9kkUXGOhRtJpAc4w5cChK4AJl0uRKtXM2vATgq4R0KP2yPVJey35yW
+	69HF5Bf/ChuDnw+UaA==
+X-Received: by 2002:a05:6512:4017:b0:5c3:a4ef:df25 with SMTP id 2adb3069b0e04-5c3a4efe30cmr582756e87.32.1796662259720;
+        Mon, 07 Dec 2026 08:50:59 -0800 (PST)
+Received: from glass ([81.25.57.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa9cc3sm3034081e87.78.2026.12.07.08.50.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:50:58 -0800 (PST)
+From: Andrey Starostin <ndrstrstn@gmail.com>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrey Starostin <ndrstrstn@gmail.com>
+Subject: [PATCH RESEND] ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
+Date: Mon,  7 Dec 2026 19:50:42 +0300
+Message-ID: <20261207165042.19853-1-ndrstrstn@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,124 +97,71 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: pcm: oss: mmap_count checked outside params_lock in
-  read1()/write1()
-- [Medium] ALSA: pcm: oss: lockless mmap_count check in read1/write1
-  races with mmap
---
+The Acer Extensa 215-23 has an internal digital microphone connected to
+the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
+through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
+back to the DMI quirk table, finds no match and returns -ENODEV, so no
+DMIC sound card is created and the internal microphone is unusable.
 
-commit 6f15b434803aa97ac271c54e7dda58319f69e864
-Author: Takashi Iwai <tiwai@suse.de>
+Add a DMI entry for this model.
 
-ALSA: pcm: oss: Fix potential race between mmap and read/write
+Assisted-by: LLM
+Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
+---
+This was applied to broonie/sound.git for-7.3 on 2026-09-15 as commit
+581289734a6d ("ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23"),
+but it is not in the current for-7.3 history, linux-next or mainline,
+so it seems to have been dropped when the branch was rebuilt. I'm not
+aware of any report against it. Resending unchanged, rebased on current
+mainline.
 
-This commit moves the atomic_inc() of runtime->oss.rw_ref before the
-substream->mmap_count check in snd_pcm_oss_write1() and
-snd_pcm_oss_read1(), decrementing rw_ref again if mmap_count is non-zero.
+Link: https://patch.msgid.link/20260914131610.46732-1-ndrstrstn@gmail.com
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 35a5fa67d6f9b..21c6a7dbccc6e 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
-> @@ -1409,10 +1409,12 @@ static ssize_t snd_pcm_oss_write1(struct snd_pcm_=
-substream *substream, const cha
->  	ssize_t tmp =3D 0;
->  	struct snd_pcm_runtime *runtime =3D substream->runtime;
-> =20
-> -	if (atomic_read(&substream->mmap_count))
-> +	atomic_inc(&runtime->oss.rw_ref);
-> +	if (atomic_read(&substream->mmap_count)) {
-> +		atomic_dec(&runtime->oss.rw_ref);
->  		return -ENXIO;
-> +	}
-> =20
-> -	atomic_inc(&runtime->oss.rw_ref);
->  	while (bytes > 0) {
->  		if (mutex_lock_interruptible(&runtime->oss.params_lock)) {
->  			tmp =3D -ERESTARTSYS;
+Tested on the affected machine, running 7.2.3 and 7.3.6 with this change
+built as an out-of-tree module. Before: writing to the driver's "bind"
+attribute for acp_yc_mach.0 fails with -ENODEV and no DMIC card exists.
+After: "acp_yc_mach acp_yc_mach.0: Enabling ACP DMIC support via DMI", a
+card "acp6x" with "DMIC capture dmic-hifi-0" appears, and
+arecord/PipeWire capture live audio from the internal microphone.
+Speaker output via the HDA codec is unaffected.
 
-[Severity: Medium]
-Can snd_pcm_oss_write1() still race with snd_pcm_oss_mmap() because
-substream->mmap_count is checked outside runtime->oss.params_lock and
-never re-checked after acquiring it?  The same applies to
-snd_pcm_oss_read1().
+DMI strings of the machine:
+  sys_vendor:      Acer
+  product_name:    Extensa 215-23
+  product_version: V1.18
+  board_vendor:    MDC
+  board_name:      HerbagEX_MDU
+  bios_version:    V1.18 (06/18/2024)
 
-In this patch snd_pcm_oss_mmap() does not inspect runtime->oss.rw_ref at
-all.  Even after commit "ALSA: pcm: oss: Disallow multiple mmaps" and
-commit "ALSA: pcm: oss: Prevent mmap while reading/writing" add
-params_lock and an rw_ref check to snd_pcm_oss_mmap(),
-substream->mmap_count is not incremented until the end of
-snd_pcm_mmap_data(), after snd_pcm_oss_change_params_locked():
+Per Documentation/process/generated-content.rst: the diagnosis (HDA pin
+defaults, acp6x_probe() failure path) and this patch were produced with
+the help of an AI coding assistant (Claude); the change was reviewed and
+tested by me on the hardware.
 
-CPU0 (mmap)                       CPU1 (write)
-snd_pcm_oss_mmap()
-  mutex_trylock(&params_lock)
-  atomic_read(&rw_ref) =3D=3D 0
-  snd_pcm_oss_change_params_locked()
-                                  snd_pcm_oss_write1()
-                                    atomic_inc(&rw_ref)
-                                    atomic_read(&mmap_count) =3D=3D 0
-                                    mutex_lock_interruptible(&params_lock)
-  snd_pcm_mmap_data()
-    atomic_inc(&mmap_count)
-  mutex_unlock(&params_lock)
-                                    snd_pcm_oss_make_ready_locked()
-                                    __snd_pcm_lib_xfer()  <-- active mmap
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Once CPU1 acquires runtime->oss.params_lock, it prepares the actively
-mmapped stream and can accept partial writes into runtime->oss.buffer
-instead of returning -ENXIO.  For mono streams (the OSS default,
-runtime->channels =3D=3D 1), __snd_pcm_lib_xfer() does not reject
-SNDRV_PCM_ACCESS_MMAP_INTERLEAVED, so it transfers directly against the
-mmapped DMA buffer and advances appl_ptr concurrently with userspace mmap
-access.
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 505d481173ce..8a602726a13c 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
+-- 
+2.56.1
 
-Incrementing runtime->oss.rw_ref before checking substream->mmap_count on
-an already-mmapped stream can also transiently cause a concurrent
-parameter ioctl in lock_params() to observe rw_ref !=3D 0 and fail with
--EBUSY.
-
-Re-checking substream->mmap_count after acquiring runtime->oss.params_lock
-in snd_pcm_oss_write1() and snd_pcm_oss_read1() (as snd_pcm_oss_sync()
-does later in the series) would close this window.
-
-> @@ -1519,10 +1521,12 @@ static ssize_t snd_pcm_oss_read1(struct snd_pcm_s=
-ubstream *substream, char __use
->  	ssize_t tmp =3D 0;
->  	struct snd_pcm_runtime *runtime =3D substream->runtime;
-> =20
-> -	if (atomic_read(&substream->mmap_count))
-> +	atomic_inc(&runtime->oss.rw_ref);
-> +	if (atomic_read(&substream->mmap_count)) {
-> +		atomic_dec(&runtime->oss.rw_ref);
->  		return -ENXIO;
-> +	}
-> =20
-> -	atomic_inc(&runtime->oss.rw_ref);
->  	while (bytes > 0) {
->  		if (mutex_lock_interruptible(&runtime->oss.params_lock)) {
->  			tmp =3D -ERESTARTSYS;
-
-[Severity: Medium]
-Without a memory barrier between atomic_inc(&runtime->oss.rw_ref) and
-atomic_read(&substream->mmap_count), can weakly ordered architectures
-reorder the load of substream->mmap_count before the rw_ref increment?
-
-Both snd_pcm_oss_read1() and snd_pcm_oss_write1() use void-returning
-atomic_inc() followed directly by atomic_read(), which are unordered under
-the Linux kernel memory model.  On architectures such as arm64, powerpc,
-and riscv, the load of substream->mmap_count can occur before the store to
-runtime->oss.rw_ref, allowing concurrent mmap() and read()/write() to both
-succeed instead of returning -ENXIO or -EBUSY, and letting
-__snd_pcm_lib_xfer() access the mmapped DMA buffer on mono OSS streams.
-
-Checking substream->mmap_count under runtime->oss.params_lock (or adding
-smp_mb__after_atomic() paired with ordering on the mmap side) would
-prevent this reordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
-344-1-tiwai@suse.de?part=3D1
