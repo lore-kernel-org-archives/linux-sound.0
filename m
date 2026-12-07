@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796602602;
-	b=4FH9RiYkScJv60I0RqD1kyf6Vokea2R1u1OZJLkhxNhNW9GDr3gmbKUS5KkjoE3MMHRJ
-	 7GpDsn4a4QzXx2n1lq0xfcazXbGV2EZPbeBZBIMErLZciE/IxbP3Tx37AETAG/rHiMFux
-	 vVbaglcLIw6eI9UZi2t50I5DXDRRBQZCouTZczIRkBwf3W2deAzUKi7MiEqspuL9dhwhp
-	 VR+WWiz9+/RZqY7Koj9spJ1JrM02QL3YZs6JebhoanyROMT7C7vKct9cqkYKfltK5HXu6
-	 CXr6ugi4K2NikNqscIrjTxYfxeuNpnL7VYAwfxOaSsYftRb01CfOdeS9taxxsqWawww==
+	t=1796602601;
+	b=NicOOdRib9ZTJT7HgDVEgnIEWBGw7Dx4E2EgUr3UftjczKJ6LEdE5Ys/oxySwZIXnyL6
+	 F/1Ysj2LkU0tWoXZqxnw9wkosVG1xWNylFZvdI79fTpougNjOoaVEOAxGKTgscpKYDyw1
+	 QGzsQC4NShWJwbqT21GNs4nPuIVvDKXQvgxQ5nqFql8BBPsJ4VKMV/iwhxMcwiP04WSa+
+	 rhqANkHFgIQp1RmHvgrX3xkG4FRF4qOVkXFVVA7FG/YZZMdCYPgYnJBl5MuUQJffQquAW
+	 nJdZWcGneGqMqUPAjNyyj4RBWv1xJc1YCTShUmbJYQZAbJtmk+oxDReTSkYtQ+rsQyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796602602;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mQMsDCgJBfWiTo4444JSxq9Pyv8vQTC+BF8E1jnKkKE=;
-	b=MnBDQhwwLQ8kmH5mgijox/kr4x3ECxNexVOR5/ikjIZJFfS1xPJddFQAmwxLoQOYMWh7
-	 RgNT3e9e5xbm0gp0QGgvZ6V9AYlQEOQGVxYfS/XmGVXLnFGWDJSNd0jDluBLRDUgddmN/
-	 m7Xuvw3mlfqQyFu/zgnvNBCXMVQ4n0UJz/IX+Bi/TfK8EWMdJKJ7M9T3KcqrI1T47XIDv
-	 oMSfy5gwoxNt8P009Kkm9RKb3+yLyDzlG4BVDJVb+UEe0qHGeks5iUGl9f5mUSLVOtfE7
-	 t+yc4DAnRBiBH6YChr8k7dYpg8aPTiCs1DaY1cZZRWAjFj6RH8vg1PMyc4evltPRlcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796602601;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nYQWmoIIqYm7tktiQExrfd1EJKNwkknoenI4LwXmELo=;
+	b=T0oM0ufe/0fBEvzdvLg8UGESBvutrdLj4kfydAmgzlZHhPAiREPjKCTwUd1Y7AtkLDNi
+	 TZQ50RGQDw8A0Bkh/pYy3UkvzjCKZWkJkTDtQ7CvJKWeTud3dc4NVbk1zv9XW4SIYL4iC
+	 W4YMrp0tOKeJ6AHchfpSTvdCcydOCLKertnAS2Y4XDmGxN3Bx39J8R5pIVsQbv/i2vW+U
+	 R8V8yHP5tJxLbNK4C0elbcXCMDG+TlbflMAMLJGtCp/KmAqPLfdolwq3CktwotwqlI9DG
+	 Q6BLDviYOgQBwiXmZOrFyUIHXdLSOZ+5yZy7KpEoHV9j/xPChoRg97qHQ8vSVKsOi3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5UQGtcj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkndFRph;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F98606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64341606A321
 	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 00:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5UQGtcj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkndFRph
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796602601;
-	b=dyDu9WPRNDo/i2Yb6Gavlz+MeW8KbJNwRmae4vABjFqkCIWKrvHDaZwqEXiAd4pqsHnK
-	 s6Jd8znVRz8AVNcwxMcG1TYYoe65ctbnFWLrIa56pX+r/N2Wuukq+qb9HezpnYDcvr2az
-	 a7nq66Xx/1L+qv1Ho759PnG16tK0TgPMff1jTIpR6yhzwdu5pPTDZAZzNizlxiakhzdeq
-	 OOZci+aAdYtcDVKMsvSFHf/D8E8bT46us5hEeAvLbzPBAKBxHDkoBPhHV61qKVeSnPi8T
-	 y5wZvLZ8xwITazDKPiy+DgNzmTXXmloz5Qy1rIZQyPy5IFlLNyYGJuh0V7CXRyQnqTQ==
+	b=3q2C2pmPC/n7v5otBtMhnarJkiOf2XEKf+TZ1slIoVe2U5hhbsOaDiTDU7IMMn8hGPTa
+	 VGP/zSZCvbngXOMnzbwWx1Cy+H9SFaL0b1hd0mNhfZs6Yp6gS4rhOmRRUNDweQqdD11p/
+	 6qDiG3K1wwo4cD77FD4beTINw9OsxHW9+Zl41snicr1zLmUrB922RbISijmOsHFi5C1KV
+	 R7yboF+Ht4XTImQ2eqRfJjsHdpCjBhzDGi3zd9MSWYt/v8qXqd7aQQtbaUIshjPhKu9FD
+	 4kvbUkMPEZCtgqllEXsQWzolQoiHqoSjFE/x+LDyPRUEuO1HA6Ofrb4Ml6n5bKd6zkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796602601;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mQMsDCgJBfWiTo4444JSxq9Pyv8vQTC+BF8E1jnKkKE=;
-	b=YEk7isdrdN6IEXrVJlqizcfY7oEALWXQxCRkdjiFPG/Rh+JApy9qPRoxPVxKIEOxJRnN
-	 +voN/+lS92IKZJQWHNaFT7xmHh0b1ebw2nF+PYp1h6DFD8Fcx5WT5yRafnvNpiH/N5bsB
-	 u0KW190ynz8wULqwlMhWjqKCnqFNjOWNGW0e9DchgBzuThhjg8mhV6bfxFsSGJ39jy/mp
-	 0e9+pZdCnFWVLi6ebyBsxHlvfy/KT3g9hJqoYfIkHz4SM9MWGRY5OtIelXszN0fBHfG6z
-	 BwVgu2mvis6ApYsDOJi4lbR/K6XuPYA99uugmNph4JZaR5oRbvCHEO82IQ8hYK/Kdcw==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nYQWmoIIqYm7tktiQExrfd1EJKNwkknoenI4LwXmELo=;
+	b=AIknIJeE2Gcq7atPCwk8R3hy9UgElFbawKHDWea0lhPMvil5rxePoXkllYlKLxZlOEio
+	 +xiPrFKM2ZwrEV8e+zpUExYw/rLZbsnRO4mzw9OBPwtEY7WW7nouywDnpM/4C7eFP+yMS
+	 53BY/RvW8DGSwEIMrN2fvmQFNdV22iZwOu44trnRe1Y1EkcZGwCj0ZtUjg3jg6MIDXO7x
+	 HVEy6Y5NQfaF2Kg11EWRyY5PBLT7W1wq/3pCMelsibpZro3aa/NOrId9v8bqgG1OoK5I1
+	 NFvPNfLgh4BiP52nljcJ+nfG/3nbFkd7HeBik3KBBxZu/71g/n7VI25J4f+2yPt0WMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 427241F00A10;
-	Mon,  7 Dec 2026 00:16:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 85DEE1F0093B;
+	Mon,  7 Dec 2026 00:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796602601;
-	bh=mQMsDCgJBfWiTo4444JSxq9Pyv8vQTC+BF8E1jnKkKE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k5UQGtcj2X4BogY1KCkRbJXH9iKMgbvk9SP6FkmukbUIL0q4mgws2fQ+or0azoFIS
-	 2pCAtSiifCnfqnox4sAdSboUO0op6Kq2ht/dhR2BwAcWFERVQ+ndT/8kgXCUxoQajr
-	 954+NRyiD+v3dcnF0a1IP4yD1Ge69dXdOwA6yKXHHrG/jqUhxnLSKcwi0xK6au+wah
-	 mMA42RQo3iOhHgzqimmUxYC08Fu1uSHVXvkdSad0ZruBo5S/noIo+EyRl/TOY9kf0R
-	 FxzGv4OJD2Lh1LPztH9PXmvV9IbMMWKY83LHMtrytFdhGYsaq0O24sJ1M5Nh6f69se
-	 2z32m39MPgygA==
+	bh=nYQWmoIIqYm7tktiQExrfd1EJKNwkknoenI4LwXmELo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DkndFRphckXzwFDG2n9ZUdLLcj9FGIptsFC7GvC/irLO9QaKzM+kA9x/mcf2nI1ie
+	 3dRhiTj4p0VRUqsg27Rc+OjlBQs96fUi9wVR3TamTyTtfTmoruXpv935pTB23dEQ0Z
+	 +Hz7PdEdoLRjUpLVMPyvaSx/NTwGYHNAsIO5j7VdpAyL7ySBS18pXQMZF6luHGK9bk
+	 ke8l4sTIY+gv5qRKRBWMAIElS2RdFS0e8TWpbIjiZF20rQESS8VdSRrCYP53VD7jET
+	 UIa8vEiuvtj4BKaH5COy3Ug8PbQ9ARGrf5zjEjpej7h7OwO7qJzmWrXSfIqUO5Ik3U
+	 SOpK7v+W91fhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF849509F9;
-	Mon,  7 Dec 2026 00:16:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D507B509F1;
+	Mon,  7 Dec 2026 00:16:39 +0000 (UTC)
 From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Mon, 07 Dec 2026 01:16:36 +0100
-Subject: [PATCH 3/3] ASoC: cs35l41: Skip PLL setup when PLL already runs
+Subject: [PATCH 0/3] ASoC: cs35l41: Program PLL from DAI set_sysclk op
+Date: Mon, 07 Dec 2026 01:16:33 +0100
+Message-Id: <20261207-work-cs35l41-pll-v2-v1-0-0ac348a53886@dawidwrobel.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-work-cs35l41-pll-v2-v1-3-0ac348a53886@dawidwrobel.com>
-References: <20261207-work-cs35l41-pll-v2-v1-0-0ac348a53886@dawidwrobel.com>
-In-Reply-To: <20261207-work-cs35l41-pll-v2-v1-0-0ac348a53886@dawidwrobel.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+2AmWoKuUrpIuqkHRpUEtCCe
+ HfBd4B3oGoxrQh0oOhm1ZYZgVxDGL9x/ijbhECQVryT9sn7Un481kefO8drzrwJ+xS7wcd+mCS
+ hIaxFk/3v9fU+zwu+Ap3oZQAAAA==
+X-Change-ID: 20261207-work-cs35l41-pll-v2-6fa4b6a5bd2f
 To: David Rhodes <david.rhodes@cirrus.com>, 
  Richard Fitzgerald <rf@opensource.cirrus.com>, 
  Charles Keepax <ckeepax@opensource.cirrus.com>, 
@@ -94,66 +97,61 @@ To: David Rhodes <david.rhodes@cirrus.com>,
 Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
  =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1616; i=me@dawidwrobel.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1864; i=me@dawidwrobel.com;
  h=from:subject:message-id;
- bh=W3AZa6nDOsu42qgiXoosUMzF6yeAaDfdwuSZTR6FJRc=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWSL/npeeOSPm/SKJ9cmcW/6Yy6vxV3L9fG8l7C38UFTz
- 7neJR2LOkpZGMS4GGTFFFn00oL2WAW//P7uxe9wmDmsTCBDGLg4BWAiF7YzMhydOi/9lVi9yJOT
- m8Jn6r3xYnx84yankqFIK+Pjnq6PIvoM/z2XdTj82urruDqhhZfdQVAhWevYjNQzVhVi/7o6L1u
- r8AAA
+ bh=Y2Ymc8xR39jHRmSTZFLl3cSBMe/NMiDaT/YDK4bD3+A=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWSL/nr2bL7hy/YNrEoJ/o9tzU/N+uA8eeW2q6u0JkT9N
+ hP5YiHQ2VHKwiDGxSArpsiilxa0xyr45fd3L36Hw8xhZQIZwsDFKQATYZjByPAnR81yyfYKoeRF
+ nUJzH1cpThFg/ln3wOxMVrv5O7/amAyGP1y/HrbYsXxcpl2bwHLoKf/1exEXdjdWPPvaeH2qs8E
+ nO1YA
 X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
  fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
 X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
  auth_id=901
 X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
 Reply-To: me@dawidwrobel.com
-Content-Transfer-Encoding: 8bit
 
-From: Dawid Wróbel <me@dawidwrobel.com>
+The cs35l41 ASoC driver programs its PLL only from the component
+set_sysclk op, whereas the DAI set_sysclk op leaves the PLL untouched
+and configures only the FS monitor. As a result, a machine driver that
+calls only snd_soc_dai_set_sysclk() on the codec DAI leaves the PLL at
+its 32.768 kHz reset default, and the amplifier never finishes
+powering up.
 
-Since "ASoC: cs35l41: Program PLL from DAI set_sysclk op", both
-set_sysclk ops program the PLL. The Intel SOF and MT8189 machine
-drivers, however, call *both* with the *same* clock, resulting in the
-locked PLL getting opened, disabled and relocked twice.
+- Patch 1 moves the PLL setup into a helper; no functional change.
+- Patch 2 programs the PLL from the DAI set_sysclk op as well.
+- Patch 3 skips the PLL setup when the PLL already runs from the
+  requested source and rate.
 
-Return early from cs35l41_set_pll() when the PLL is already enabled in
-closed loop from the requested source and rate, similar to how
-cs35l45_set_pll() does it.
+Patch 3 is separate because it changes behaviour on existing boards.
+The Intel SOF and MT8189 machine drivers call both set_sysclk ops with
+the same clock, so after patch 2 they relock the PLL twice per
+hw_params, and patch 3 removes the second relock. It also stops the
+relock when the AMD Van Gogh machine driver sets the same component
+sysclk again. While I don't immediately see how this optimization
+could negatively affect those platforms, I have no means of testing it,
+so please drop if you think it's safer.
+
+Tested on a Xiaomi Pad 5 Pro (SM8250) with eight CS35L41 on two TDM
+links at a 12.288 MHz bit clock, whose (not yet upstream) machine
+driver calls only snd_soc_dai_set_sysclk(): every amplifier powers up
+and plays.
 
 Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
- sound/soc/codecs/cs35l41.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Dawid Wróbel (3):
+      ASoC: cs35l41: Factor out PLL setup
+      ASoC: cs35l41: Program PLL from DAI set_sysclk op
+      ASoC: cs35l41: Skip PLL setup when PLL already runs
 
-diff --git a/sound/soc/codecs/cs35l41.c b/sound/soc/codecs/cs35l41.c
-index 54700b225b36..669fa7ec2a8c 100644
---- a/sound/soc/codecs/cs35l41.c
-+++ b/sound/soc/codecs/cs35l41.c
-@@ -811,6 +811,7 @@ static int cs35l41_get_clk_config(int freq)
- static int cs35l41_set_pll(struct cs35l41_private *cs35l41, int clk_id,
- 			   unsigned int freq)
- {
-+	unsigned int val, pll_mask, pll_val;
- 	int extclk_cfg, clksrc;
- 
- 	switch (clk_id) {
-@@ -836,6 +837,14 @@ static int cs35l41_set_pll(struct cs35l41_private *cs35l41, int clk_id,
- 		return -EINVAL;
- 	}
- 
-+	pll_mask = CS35L41_PLL_OPENLOOP_MASK | CS35L41_REFCLK_FREQ_MASK |
-+		   CS35L41_PLL_CLK_EN_MASK | CS35L41_PLL_CLK_SEL_MASK;
-+	pll_val = (extclk_cfg << CS35L41_REFCLK_FREQ_SHIFT) |
-+		  CS35L41_PLL_CLK_EN_MASK | clksrc;
-+	regmap_read(cs35l41->regmap, CS35L41_PLL_CLK_CTRL, &val);
-+	if ((val & pll_mask) == pll_val)
-+		return 0;
-+
- 	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
- 			   CS35L41_PLL_OPENLOOP_MASK,
- 			   1 << CS35L41_PLL_OPENLOOP_SHIFT);
+ sound/soc/codecs/cs35l41.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+---
+base-commit: 92c8b08bb15f44e23aa616700a380293a3eb0c35
+change-id: 20261207-work-cs35l41-pll-v2-6fa4b6a5bd2f
 
+Best regards,
 -- 
-2.56.1
+Dawid Wróbel <me@dawidwrobel.com>
 
 
