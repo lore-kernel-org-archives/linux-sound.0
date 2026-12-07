@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674446;
-	b=fTGrBT7NM1QO5tB1RLLM7Y/rVLJFv4zd4KSpC7t9jGTOO+TlDIsib/tCJWoj0vB07RCg
-	 y834l+hbZ1emYkrXP3vFkTZZBWGkRjEc1TSsdmybP6UoGsvu5DTL/CDet4nX4GBgAxBEf
-	 ecNnXma/OzyF7kEKwO4kqsN1BxxOh8H67sWQ87uzr6Niq67hxXEC2oi1A780SMeEwE5ch
-	 0n+keHpiSO7vG3uajGb8lyPVa44C1jCHLDWvDVqEGOKu0HkH4eB7uc3Gpa5PoOcCU2VG1
-	 BNzhkxZfFuT0KgiLdC86Q41k6G0OZO3DYYLKZSyXMh1Ozin2vz4gXdYxGt5j78NM9uQ==
+	t=1796674828;
+	b=tcog8w0iERuU3lu69C6XJWZC4eU8kU3oZBq0lsiKph0f/kMge3+Yvj16x9i3hnjmIJsN
+	 KI5x8cGszdWSW85c8hI5lNNLGqvfl/uNq6tlv0kPFRZB+VQ55+pCohQ3Mc0HBwV8s6pC9
+	 gtbs3yu+KzMnLbSa2sZg1zG/+9RccDwje1jJRja6Q2/j91zkGzR73ZGTSd5Q5owjWIT6k
+	 aPMCoXkBnbU90XWtKd54auSucqsaf2CMZlLV1XeSkwUJ+MTfQQ8mO+2OJa+7n4gyVZpSb
+	 JuOSOAT3i+9/16Y0565FYpxDA5JoaZrGOgJtFz1EfsCr1rL6yEOK53jJiVil3z6NUCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674446;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=sQloJ0a3EnMIZMu/6N4wd1FO3bEBU03j/Y9uvYC4EgA=;
-	b=JSiGrJT18qv2cFFqtuLfQUkmOfgnefpj99rSI3UF9EErn2QK3ZZig6iIxsaFFIVaYBdg
-	 7ceLFvCWRSUYjeIfoprUUztDjTNQrGjUT5ZWATc6kVY2FTiR3LSxfP5rLrTvwLPOW3TE5
-	 XQCL9+Ta9hXfIUHS9QJBrvaB+vN/ofNkEReXj5mpEkGxdTVN7UK2o3IvbqR2Gk+di/bFc
-	 aI8cWBhmUKZMS5vWzu3+pmqmYwu7CSDsnx5LipSYFc7BHs5Wq84saahxHm91B66qrbriY
-	 VgVBF2Be8VrvFMUbY/vaGGVRpkTLmvAaXRBoM9AwYsc14yTcMbtA06LVe13GII3CXtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674828;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KJzacplTVbc5oi4nZeo69ztLx9GDACiuOhPgtu1w2kU=;
+	b=teJ+ksBBR6vvGfND4o3No+Uq0zg5goc6YOZYuLqR15symgr92T3g24+TlsN/0Zak/NYw
+	 jlkYog8IBjPiIIZdIek+9/m23lYjllVIsZk6X/UEEGoaOXlt6krA5/pUkBGrTyaTjERCI
+	 L1CKya15wUy8tTr8jh99BPiZ8yJW6QiISDtnKjpiOy/v/l1pltmG69nCIaZyXqKZdhoKu
+	 Y8hDqhGJo9sUtQu3wHaQnY1xOaj5md1t64HSm1aPJ8r3d60KavsrNrn07eBFpYCBug4Rt
+	 o9B010fRexiaQze/E6GIVPKL2itykrxtvA8d9MMmQu1hzN4+tpqyGGLAWsinNvlhcJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNm0MeT9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7xy2HH2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AE8606A31C
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:14:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D68B606A31C
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNm0MeT9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00A751F0093B
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 20:14:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7xy2HH2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67EF51F00A04;
+	Mon,  7 Dec 2026 20:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674446;
-	bh=sQloJ0a3EnMIZMu/6N4wd1FO3bEBU03j/Y9uvYC4EgA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=bNm0MeT9ZypYs2+AHbjNt9vtIx7U85IQHdSjKxLg4yfMiV3hse3TCQK7lcku4mD1O
-	 xAwW/dfIHmll5nhlX7rY6qAu/0q4Sv7+ZcUhIicVB0G/raeKddjpV72A5cjVKURYDE
-	 mB17CUUv2/K5BAoNKUFYaUoRHtkBvzGJ5jKKDFKvORQJzGkgFGnVfqoUdc7BBwpZS7
-	 qj9c/i7qIAXU8eYyGCjio+xxemlTazn8XYwuiFD9UoYN86K0Z8EbklG7EpRxOrSZ+f
-	 qMLHIfDQSzSUhiuQ50917YGng+ZiNNr1E+AAHcntSEUQtEjzAwCHlJxDSI8qJIK4gC
-	 Z/wvkPQTOyt3w==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 13F08198003A;
-	Mon,  7 Dec 2026 15:14:04 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 15:14:04 -0500
-X-ME-Sender: <xms:ixMXa7231nUWdENI_2zikv-Z0V_DFnkzVi2Qtp4j1Yjjz0KwgPJCrg>
-    <xme:ixMXa07dSjlG1IX7FIU5JEUWgdThuEVrjz187MEVLDMKYGDU-nmQLoqjO84ZtrwyK
-    ga7h1SxfJzufS6AJLKqF2Q9vNJ7mrqac-7AGkDddBHcaV68Ao8WN69c>
-X-ME-Proxy-Cause: dmFkZTFXS9+3qD/UZXyl/mDhepmAiSA7HLsnKbzAIgouHiouxnpK+uE2ZTfHyMZQWBaiqA
-    U5p4fIo9XpcQbz0Gro3FK3GwATWvow5BOhI6Poqt3nOZpRm3LyvpUeEZB70Cwjc2/K37oa
-    2ntFjG6kJPSMtw9II9DcD3IdYdzyK7Ee4kXSFtflZSZmR8xtWxZll2xTgxvmd03roLb4v3
-    t7aE8u9edkC5kEkpKtMvbxZymtMC2ZuPevqcnS4GHS1RCu5+7DPny1EvTfcTl6A/DoXraG
-    5VwdTLEgRWrChkpzy+4jxgBk2C7zOtGn9MS4tWpc8Au6G8ecD0UnNKfpV2vqHcuEbJEdT+
-    h+/h6WU48c1imScqooRsbO1ragYQWzEiUsO4lkA3rnFtCJJoYr04tGl36qUbqs80z3IaN0
-    bT2JTsDW8BAEgxDS4yWWcNMjNrZWp98X7QPAMxuaWfTJrtyVwktc1GNtcbBGqOS+anJ9kn
-    4owqmXTHh2c3FZe70jVHhPbh6NcLPpUGz0b7mLMmMhNVdNXYHriCRMSBLVs2OpcNss2vue
-    E6fmKevw2GTBuUL4vhvRdybzrrK0eH4GiHExgCBbdV38gwihKlbFcdJgqhM5EFZLm/ynUn
-    lXsD0JRLQQCt4b+Fz1/H4FBQ4ltNG9SiiGt0i+Zy3gBIfhoqiM9XfadsU0rw
-X-ME-Proxy: <xmx:jBMXa2yOBogZMn63Y_9KEyetbKpeo86QDwCg8RFOub3hSQfi4yrxGg>
-    <xmx:jBMXa6AvGqvBqC-vuVnZzKFLfjJwO5RfJ27b6D2btqAX-5IMEyvqDQ>
-    <xmx:jBMXa7aC0XLL-dyHjdb_OG6heuuAiRB6FTTr5XNZwSWCpDrAsELo3A>
-    <xmx:jBMXa6is_XysWTMRCTp8M5oV3K2wS8td6qXCgwTxdi0YUluvgdqjQw>
-    <xmx:jBMXa1591GnHRBbLoS5idOKbIhrhdXwTpmVukUxaKe_iGvfzlyPgOSDd>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id F12742F8005A; Mon,  7 Dec 2026 15:14:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796674828;
+	bh=KJzacplTVbc5oi4nZeo69ztLx9GDACiuOhPgtu1w2kU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=a7xy2HH2fhoknAAgSCOrBaUTZUa/ueu7uJK4wyRi7DM7B8TyihIXDIazgTfsn3Y+K
+	 RDFgHvdIcU8JRULXkjVOt8j+Gjo32mNPJkhJnVz3fwcWz+VDs4UYJ/Ccwjrv2GnU/7
+	 lw7/mxqdr2bTTJpLpL084CQQB2TTlAP8an+dDas/f2fPpUCOy4HyR3LYct2/EjI4Jm
+	 UmJzguO10PwHqEBgZuzbzTIceopZmx/06+UI/tv972l6ZyQZbYE0JWCYvdKvFQiAb9
+	 UMdtUiX1TE51dAMSRcrQ4JbwQEbpRIg9EfflhUv69poBBjwUegKEPwfO9LYJTLoE9V
+	 fKWlh4UxjzhzQ==
+Message-ID: <sashiko-outbox-255000@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 11/12] ALSA: pcm: oss: Take buffer access lock before
+ temporary unlocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261207152546.2367344-12-tiwai@suse.de>
+References: <20261207152546.2367344-1-tiwai@suse.de>
+ <20261207152546.2367344-12-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:20:27 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,76 +59,94 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: As3XXBsMaui7
-Date: Mon, 07 Dec 2026 21:13:42 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Takashi Iwai" <tiwai@suse.de>
-Cc: "Jaroslav Kysela" <perex@perex.cz>, linux-sound@vger.kernel.org
-Message-Id: <1145d89e-7378-4640-a002-42241e19d796@app.fastmail.com>
-In-Reply-To: <875wx5qf4s.wl-tiwai@suse.de>
-References: <99dc8fc1-8912-4d6e-9e74-0b9276055da9@app.fastmail.com>
- <875wx5qf4s.wl-tiwai@suse.de>
-Subject: Re: ALSA: pcm: should post_reset call .ack?
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Takashi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ALSA: pcm: oss: snd_pcm_oss_sync() races with write1() across
+  params_lock drop
+--
 
-On Mon, Dec 7, 2026, at 16:33, Takashi Iwai wrote:
-> On Mon, 07 Dec 2026 15:14:43 +0100,
-> Imre Kaloz wrote:
->> 
->> Hi Takashi and Jaroslav,
->> 
->> While working on an indirect-PCM driver (the RAD1 v3 patch,
->> https://lore.kernel.org/r/20261207120642.13104-1-kaloz@kernel.org)
->> I noticed that snd_pcm_post_reset() sets appl_ptr = hw_ptr directly,
->> whereas every other writer of appl_ptr goes through
->> pcm_lib_apply_appl_ptr() and so calls ops->ack.
->> 
->> For a driver that keeps its own copy of appl_ptr this leaves a hole.
->> The driver resyncs from its RESET ioctl, the core drops the stream
->> lock, and then post_reset moves appl_ptr. A SYNC_PTR or a period
->> interrupt in between runs .ack against the old appl_ptr, so frames the
->> reset was meant to drop can play once, or frames written afterwards are
->> skipped. SNDRV_PCM_INFO_SYNC_APPLPTR drivers get there easily,
->> since alsa-lib then uses SYNC_PTR for every update.
->> 
->> The change I have in mind is one call: invoke ops->ack at the end of
->> snd_pcm_post_reset(), under the stream lock it already takes. I looked
->> through the in-tree .ack users and found none that mind being called
->> with appl_ptr == hw_ptr. The indirect helpers do return -EPIPE for a
->> backwards appl_ptr, so the return value would have to be ignored there.
->> snd_pcm_post_prepare() has the same shape.
->> 
->> I also saw Joonho Lee's virtio series adding an ops->reset hook that
->> runs under the stream lock, which closes the same window from the
->> driver side. If that is the direction you prefer, I will drop this.
->> Otherwise I can send the patch.
->
-> Through a quick glance, calling ack should work.
->
-> OTOH, I wonder whether you can handle the special case in ops->ioctl()
-> with SNDRV_PCM_IOCTL1_RESET, instead?  Then the driver can follow the
-> reset procedure.
+commit c8a3de7cfdf6292981a0d2e4736a69865098f32a
+Author: Takashi Iwai <tiwai@suse.de>
 
-Thanks for taking a look.
+ALSA: pcm: oss: Take buffer access lock before temporary unlocks
 
-That's roughly what RAD1 v3 does at the moment: snd_rad1_pcm_ioctl()
-calls snd_pcm_lib_ioctl() and then resyncs its indirect state to
-hw_ptr on SNDRV_PCM_IOCTL1_RESET. If I read the core right, there is
-still a small window, though. The ioctl runs from do_reset, and the
-stream lock is dropped before post_reset moves appl_ptr. A .pointer
-call in between, from RAD1's poll timer or a period interrupt in other
-drivers, goes through snd_pcm_indirect_playback_pointer(), which calls
-.ack against the old appl_ptr, so frames the reset meant to drop could
-be queued again.
+This commit acquires the PCM buffer access lock via
+snd_pcm_buffer_access_get() before temporarily dropping
+runtime->oss.params_lock in snd_pcm_oss_write3(), snd_pcm_oss_read3(),
+snd_pcm_oss_writev3(), and snd_pcm_oss_readv3(), and releases it after
+reacquiring the mutex.
 
-Calling .ack from snd_pcm_post_reset() would close that for every
-driver with an .ack. If that sounds OK to you, I'm happy to send it as
-a patch, but please tell me if I'm missing something.
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 74babd3bb71e2..44aab7387c7e7 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
 
+[ ... ]
 
-Thanks,
-Imre
+> @@ -1214,10 +1215,14 @@ snd_pcm_sframes_t snd_pcm_oss_write3(struct snd_p=
+cm_substream *substream, const
+>  			if (ret < 0)
+>  				break;
+>  		}
+> +		ret =3D snd_pcm_buffer_access_get(runtime);
+> +		if (ret < 0)
+> +			break;
+>  		mutex_unlock(&runtime->oss.params_lock);
+>  		ret =3D __snd_pcm_lib_xfer(substream, (void *)ptr, true,
+>  					 frames, in_kernel);
+>  		mutex_lock(&runtime->oss.params_lock);
+> +		snd_pcm_buffer_access_put(runtime);
+>  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
+>  			break;
+>  		/* test, if we can't store new data, because the stream */
+
+[Severity: High]
+Can snd_pcm_oss_sync() still race on runtime->oss.buffer and shared
+plugin buffers while runtime->oss.params_lock is dropped here (and in
+snd_pcm_oss_writev3())?
+
+snd_pcm_buffer_access_get() only takes a shared reference, and
+snd_pcm_oss_sync() does not call take_exclusive_buffer_access().  A
+concurrent SNDCTL_DSP_SYNC ioctl can acquire runtime->oss.params_lock
+during the temporary unlock and run snd_pcm_oss_write2() on the same
+buffers:
+
+CPU0 (write)                  CPU1 (SNDCTL_DSP_SYNC)
+snd_pcm_oss_write1()
+  take_exclusive_buffer_access()
+  mutex_lock(&oss.params_lock)
+  oss.buffer_used +=3D tmp
+  snd_pcm_oss_write2()
+    snd_pcm_oss_write3()
+      snd_pcm_buffer_access_get()
+      mutex_unlock(&oss.params_lock)
+                              snd_pcm_oss_sync()
+                                mutex_lock(&oss.params_lock)
+                                snd_pcm_format_set_silence(...)
+                                snd_pcm_oss_sync1()
+                                  snd_pcm_oss_write2() <-- buffer race
+                                  oss.buffer_used =3D 0
+                                mutex_unlock(&oss.params_lock)
+      __snd_pcm_lib_xfer()
+      mutex_lock(&oss.params_lock)
+  oss.period_ptr +=3D tmp       <-- period_ptr > buffer_used (0)
+
+Besides corrupting runtime->oss.buffer and plugin state (such as
+plugin->extra_data in io_playback_transfer() for snd_pcm_oss_writev3()),
+snd_pcm_oss_sync1() clears runtime->oss.buffer_used without setting
+runtime->oss.prepare.
+
+If __snd_pcm_lib_xfer() returns a partial write count,
+snd_pcm_oss_write1() advances runtime->oss.period_ptr past
+runtime->oss.buffer_used.  On a later small write with
+substream->oss.setup.partialfrag enabled,
+runtime->oss.buffer_used - runtime->oss.period_ptr underflows size_t and
+triggers an out-of-bounds read past runtime->oss.buffer.
+
+Acquiring exclusive OSS buffer access via take_exclusive_buffer_access()
+in snd_pcm_oss_sync() would serialize it against active writes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
+344-1-tiwai@suse.de?part=3D11
