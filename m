@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612430;
-	b=uIWuMttI7UDzDJgQ3damkEvibKnqoMwDYO86v4qDpl4gHKcepUXf30Sy/C/Zc40RrE/t
-	 9Zo0gAMtL8mkwNa4nOor8V+Fry3jINUThsMNbWVSoJC0IjsY/pIb/J5j1UXdeeG14LYMr
-	 T6cXmbMht3XGKkmtWtc4fkia2rBh4GRDA4bOysHM/teAi8BK/JrO/7ELJJZChA3QbWLkZ
-	 GSV3ciUfmJn69FiUt0IKk5BHF+Xn53qnk8Bd1v+99AVk7r2SOYNUJmQIAZiH2hZd15aP1
-	 nd+qIItCOyPi60fyB4f6yJGIoEvXN//QEvnafmWiH4CAygi7LNFcDAO6lX8UjhkSDdw==
+	t=1796612442;
+	b=Y11TBqmnJggV1Y/CA48rGkkqJHCGsFVWpu7YCVdLGNPgiZivfnUeajI90mp85EPapYGF
+	 WTjzABaLL2rQ4SYN6DBmpqmYG82TpfjRMRHDQGxWiYXbz0nkKiq/Lfo3SuF1ztVIR+WHt
+	 zbaElb2MbUbRnWf+f3ylt3BCmH2tnfDScupnA+wC7prQCvyU7Ai5aWtl++KUN/gsFkRf3
+	 VjMao1AjZ3/EEusSjKZvSEJEi7p+jR6lsP2rrDztH3iwIBdGWQr6zC2eDBNN4Yup7Wdcm
+	 goqovaVCJuXGLhixePWwyOAf5pLi/tevUZiTv6jg7TUwQ8ABFzGb5kGhC3jJq7e1D1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612430;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3xbxohtRx1czLDjnu2MJ+rCuK06UYb1s8I6OAosQYVI=;
-	b=Y2O8PfBh7fG0mYEDiK45y+XtF2OkRJQXyqquYAKXo0IA1agjzbQAqIYrJgppPhyOtpSY
-	 MF9zuyfRlj1z9ut5nVRSKA7ELKkYrWZEDdsCGKjfRli1UZqf0ces7JKS1wKEQ1NWdXbRl
-	 NREe+bZ5+T8C5YjHeAiHBhdUq0MdcUoXmQufedRGThgyA83An2cETF9UMOxUuwrGz+KfU
-	 iSwns0w2E6f2B6AC7TW++TW2ZoYBEHssMK4VHK9ELM3wi5Ikv6tWyF6pE2v6+wv39gxRO
-	 rVMI+otf4Q/h2PxtD66VQvCMRXuwSsVcYmIeoPN0ofU++7w21d/7+ZseL0y3CjNjRZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+	b=qIzAFzGBJRnxOf2emIb1Ln123jR7DltkoWXQxH7qhe9IAd40GCaHGeKOWZndVt6QpYEc
+	 YXcnQrcjCLhdcY9lHosNMGP+4h5Ni0HmaMpd661/0r6lqM9W3AVN2w5Mzxd3Q9u80N1+r
+	 KU3IB/+XXpvE5iCY1Y8YLrbw4uAmyFv3qrKAu0SIh1ljDYtU/XaOj4Du8wf6rq2oK2ZU1
+	 HHpYj5Ylfuwnm6yt6vEwa7W8aeLOfukA4xsvutknqBRq2hgAgtz9OxJlpxaVq5cNg7H76
+	 Vyi+LOPKOSZLY5/yokJqlS+5UMK4GIsGOFWD1hlKecX7jSpBAL7PFbZ1YCis/t+eW+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkxFb1lG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C301606A31F;
-	Mon,  7 Dec 2026 03:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15983606A321
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 03:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15983606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkxFb1lG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FE71F0093B;
-	Mon,  7 Dec 2026 03:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612430;
-	bh=3xbxohtRx1czLDjnu2MJ+rCuK06UYb1s8I6OAosQYVI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HkxFb1lGZn4wX4ALgVS3YiLBwD3C/bFjS7MpL66U1jTmgiqvjs44fTswa2e9/cFhX
-	 Ypb0P76qqZdVQzWAgTA9tCcjBTE+ZPVqOKlEH5RoUMJmurRR6thI7BRniEPfqJddq/
-	 YbrICWCtp7G1IA09EP3i/Q0XuALlYXXFU1rbQWoJ2e4dXI77VoiTNKNLiv1bdExz45
-	 v1ZtZwrcvIE1GOEy3Uv9NRo7hI3U7OLQFKFgTuwSQymdSd8HXakTAhfm4G039ceR0r
-	 x7o4QygOIHoQ0SgaPUXZbPzRXnJH2wQ5aqZzfc/PeiAE63PixDyfucAoeg+DS25st5
-	 c30qJ1ypH95bg==
-Message-ID: <sashiko-outbox-253152@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v34 02/16] ALSA: pcm: report partial progress under the
- stream lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-2-819b5b30b259@gmail.com>
-References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
- <20261207-fix-virtio-snd-recovery-final-v34-2-819b5b30b259@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:00:29 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so16914625e9.1
+        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 19:00:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796612440; x=1797217240; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+        b=kBWjSSa51eYUBmwTw1asnN26dtYCQj57N2ht/IvhGv9+wVzD9WopPEYi4tHa/RLNKA
+         rmri9NbEE303fdqEkrNgX41YBIQYR96Waw+llm945l5YGkgMDJHeYDqLqL8T+eCT1DM/
+         oI/5L7/1gYidvxM8on3CTaVA6kq8baKBSuXSd12CKBz92fZghjcVU9Hgph5Vu4378wA9
+         FEvG6Vr8oyLcQEohyenXq5TfajtOALQrPXLL3T/Nzrfv10CCavx9FTUHdMeUa9RpSiew
+         grL0CUCX09d7A2O/smuEDcEbJyQMBVimnjTkvQoLgV8zJxlPj4VRselKu8IEdY+q4oNk
+         yf+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612440; x=1797217240;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+        b=RciuvfJd5ObI2506ie/n/bT28eqDdnQhlVCf/p6v02wY7Lnt3WYmEf/t5lOpFtQtdZ
+         eI87ZxAsXjxgJxYF/IK5omZzs6YMrciUZ+TBt8BrIfTcgbSKpUmJBryFl7E96YGrfeBd
+         zBIbikX2DuUiA1jira7A7Qc7MfgOrGa92vFVOYcXiR75YUcqshVU0s5GwVFo59QcmOSp
+         aUpc5+QJbhV2BC60WlGgWqWv1YLYsAEYVo+YWUl1I0isnZWxEX35tJtKCxAUP+z3z553
+         HA39fvw9dXZSLW++N3dZzPGI+L84vsihiZE0br4U+q4fqjmxx7RE5zQ+h4szFFYJf1S8
+         XRAw==
+X-Forwarded-Encrypted: i=1; AL+hErF7H8TN/Mk5lo0cul+5MaO76Kjl4kxe6ts+AT1+4YB0i43+DSmHPLAef5sfRUhEdr94Jj6OaKTqk5MMPQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HSX2M7+pDItYTIJawUvcSk+YJwSvDcET8gyDX8qAId/kM7EaN
+	PIgr2MT3PfFn/YccPRpLSs8RRA5XsGzve6O/t27GGSv0IhSw5u3HBUIV
+X-Gm-Gg: AZFdTZe0UrG+Pn1yR6Pe6mVJFjGM5XYDc4D8drmgQcbnHV/MumLUPwTHen0nu9XJ+xQ
+	yXAtVwwOGohPeAV/DBvDpKLlO1lgb5CjZOcxkMTV6fJbkNFOI83bhx5aUGOyqcMbKKyBzMhbuAP
+	2SXYJiDPgROrCfrDZCHrIl42QdD8HhT/nD+nTLgvaHep1gGm0xPU5etnz1UdjK3kC1XuW4WnO7C
+	hxd9bjiaaysha6J7kDe3BbisYjmbUIobU9wJYJiSvUL68GZzGyuL19WDM8YEp+MmQGxzK7DRm/q
+	FsnZOmygKo+DcD0pajzHJvw/HL8quR38sLypTJN27v/J+VtxBv/1XbBntwW/iv8O2Zb6vImSWm5
+	qy9zx5TT0JDxYIjcNdWwb5uGkR3ELri1nBLwWxNMp9b2jX4EUfiajrK/23+h0PJyX90qxkzyl9g
+	hsje+TZu6J3g+4QkwpBXonPk3hS4W3vFhEHwVoA5JTDcSZt7h5nvTcna7PXRTx2oqlk5GAM+I1/
+	Nf5DQRFOSe1ZW7PKiBSZ88+WOKRll6Rpz+IA8i186V5z1DYtghV419kjVACwb/C1y14IV8uF1fY
+	11Jy0+GpntJzfmw5HcvtVwqiFswx12CIXIDg05k3jNVqSee1yDQcdCR7+mnKtLE=
+X-Received: by 2002:a05:600c:628b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bbeb8dc311mr184683265e9.14.1796612440490;
+        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
+Received: from cachyos-x8664 ([45.90.55.201])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm206779525e9.15.2026.12.06.19.00.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
+From: Sergio Garcia Macias <sergious234@gmail.com>
+To: tiwai@suse.de
+Cc: damien.dagorn29@gmail.com,
+	dnaim@cachyos.org,
+	habilerenturker@hotmail.com,
+	kailang@realtek.com,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	patryk.dankow@protonmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	zhangheng@kylinos.cn
+Subject: Re: [PATCH 2/2] ALSA: hda/realtek: Add mute LED support for ASUS PM3406CKA
+Date: Mon,  7 Dec 2026 04:00:35 +0100
+Message-ID: <20261207030035.10332-1-sergious234@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <8733v9lk3c.wl-tiwai@suse.de>
+References: <8733v9lk3c.wl-tiwai@suse.de>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,103 +104,26 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: pcm: capture DRAINING progress races with
-  snd_pcm_prepare()
---
+    Hi Takashi, Patryk,
 
-commit 6b2a2e8b02d63c46c3616dac095fdc9cb8ea1bde
-Author: Joonho Lee <mynameisjune111@gmail.com>
+    I noticed that patch 1/2 (platform/x86: asus-wmi: Add mute LED support,
+    ASUS_WMI_DEVID_MUTE_LED 0x0004001C) is already in mainline, while this
+    patch 2/2 does not seem to be in sound/hda/codecs/realtek/alc269.c yet.
 
-ALSA: pcm: report partial progress under the stream lock
+    I backported and tested both patches on Linux 7.3.8 on another ASUS
+    ExpertBook PM3406CKA (Realtek ALC294, subsystem ID 1043:1454 with
+    CS35L41 I2C amps):
 
-This commit adds snd_pcm_progress_under_stream_lock() so drivers can
-publish subperiod progress under the PCM stream lock, including final
-tail updates for capture streams in SNDRV_PCM_STATE_DRAINING.  It also
-updates snd_pcm_update_state() and __snd_pcm_lib_xfer() to handle
-capture draining progress.
+    - With only patch 1/2, /sys/class/leds/platform::mute appears with the
+      audio-mute trigger, but does not toggle on speaker mute.
+    - With patch 2/2 applied as well, both the speaker mute LED (F1) and
+      the mic mute LED (F4) toggle in sync with ALSA/PipeWire, and speaker
+      playback via CS35L41 continues working properly.
 
-> diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-> index 3d2db8a575a37..72259cd4b48fc 100644
-> --- a/sound/core/pcm_lib.c
-> +++ b/sound/core/pcm_lib.c
+    Could this patch 2/2 be picked up through the sound tree now that
+    patch 1/2 is already merged?
 
-[ ... ]
-
-> @@ -1918,6 +1924,30 @@ void snd_pcm_period_elapsed_under_stream_lock(stru=
-ct snd_pcm_substream *substrea
->  }
->  EXPORT_SYMBOL(snd_pcm_period_elapsed_under_stream_lock);
-> =20
-> +/**
-> + * snd_pcm_progress_under_stream_lock - Report progress without a period=
- IRQ
-> + * @substream: PCM substream
-> + *
-> + * Context: PCM stream lock held, with no driver pointer or trigger lock=
-s held.
-> + * Updates the pointer and wakes readers for partial-period transfers. C=
-apture
-> + * streams may report their final tail while DRAINING. Unlike a period
-> + * notification, this does not imply an elapsed period or tick the PCM t=
-imer.
-> + * The same pointer, trigger and timestamp callbacks may be invoked.
-> + */
-> +void snd_pcm_progress_under_stream_lock(struct snd_pcm_substream *substr=
-eam)
-> +{
-> +	if (PCM_RUNTIME_CHECK(substream))
-> +		return;
-> +	if (!snd_pcm_running(substream) &&
-> +	    !(substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE &&
-> +	      substream->runtime->state =3D=3D SNDRV_PCM_STATE_DRAINING))
-> +		return;
-> +	snd_pcm_update_hw_ptr(substream);
-> +	snd_kill_fasync(substream->runtime->fasync, SIGIO, POLL_IN);
-> +}
-> +EXPORT_SYMBOL_GPL(snd_pcm_progress_under_stream_lock);
-
-[Severity: Medium]
-Can snd_pcm_progress_under_stream_lock() race with snd_pcm_prepare() on
-a capture stream in SNDRV_PCM_STATE_DRAINING?
-
-Previously, capture draining was quiescent: no core path called
-snd_pcm_update_hw_ptr() or ops->pointer() in that state.  Because of
-that, snd_pcm_prepare() only stops PAUSED and SUSPENDED substreams to
-SNDRV_PCM_STATE_SETUP under pcm_stream_lock_irq, and
-snd_pcm_pre_prepare() lets capture SNDRV_PCM_STATE_DRAINING proceed
-directly into snd_pcm_do_prepare() and snd_pcm_post_prepare() without
-holding the PCM stream lock:
-
-CPU0                                  CPU1
-snd_pcm_prepare()
-  /* capture stays in DRAINING */
-  snd_pcm_action_nonatomic()
-    snd_pcm_pre_prepare() -> 0
-    snd_pcm_do_prepare()
-      ops->prepare()
-                                      snd_pcm_progress_under_stream_lock()
-                                        snd_pcm_update_hw_ptr()
-                                          ops->pointer()  <-- races
-                                          __snd_pcm_xrun()
-    snd_pcm_post_prepare()
-      appl_ptr =3D hw_ptr  <-- unlocked
-      snd_pcm_set_state(..., PREPARED)
-
-If a local user issues SNDRV_PCM_IOCTL_PREPARE while a draining tail
-completes, the concurrent progress notification can invoke
-ops->pointer() and __snd_pcm_xrun() during prepare.  That triggers
-spurious xruns, can force the substream and linked substreams into
-SNDRV_PCM_STATE_XRUN (which persists if prepare fails), and races with
-the unlocked appl_ptr =3D hw_ptr update in snd_pcm_post_prepare() for
-drivers without ops->reset.
-
-Should snd_pcm_prepare() also transition capture
-SNDRV_PCM_STATE_DRAINING to SNDRV_PCM_STATE_SETUP under
-pcm_stream_lock_irq before calling snd_pcm_action_nonatomic()?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
--snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D2
+    Tested-by: Sergio Garcia Macias <sergious234@gmail.com>
