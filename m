@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612442;
-	b=Y11TBqmnJggV1Y/CA48rGkkqJHCGsFVWpu7YCVdLGNPgiZivfnUeajI90mp85EPapYGF
-	 WTjzABaLL2rQ4SYN6DBmpqmYG82TpfjRMRHDQGxWiYXbz0nkKiq/Lfo3SuF1ztVIR+WHt
-	 zbaElb2MbUbRnWf+f3ylt3BCmH2tnfDScupnA+wC7prQCvyU7Ai5aWtl++KUN/gsFkRf3
-	 VjMao1AjZ3/EEusSjKZvSEJEi7p+jR6lsP2rrDztH3iwIBdGWQr6zC2eDBNN4Yup7Wdcm
-	 goqovaVCJuXGLhixePWwyOAf5pLi/tevUZiTv6jg7TUwQ8ABFzGb5kGhC3jJq7e1D1Q==
+	t=1796612599;
+	b=cpjY3m9sBL4dlGcKi1vhA2Hw2zlk90eoshevbxOLtQ6VK5P0YXyrApl4ZyYNNcWAubZN
+	 bxZK5TzFRdzx05QlyprJcGs7O15WDACyBNInzTMQ4SD4qgnCWMWgd0LiyDqamgR4Dr14I
+	 Mbz6oiRsCjrWpqwlB7M3Kvh0wKW3vJ7CTlfZjjtgbHGnqV/mYMudpUBdNIxOXqjrTx24A
+	 amCgH/OLIezwBEKlewD9GIB+6iyCpVSmX6JZSNvadUHnHTNGNvh95BiwGXaXi6f24G28/
+	 ItCpJECxbBvD4z0SR1xNxuq2ScKBCKsaq2gZ9aggxAutbeDZGKFS7dqiJnILra4K/CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
-	b=qIzAFzGBJRnxOf2emIb1Ln123jR7DltkoWXQxH7qhe9IAd40GCaHGeKOWZndVt6QpYEc
-	 YXcnQrcjCLhdcY9lHosNMGP+4h5Ni0HmaMpd661/0r6lqM9W3AVN2w5Mzxd3Q9u80N1+r
-	 KU3IB/+XXpvE5iCY1Y8YLrbw4uAmyFv3qrKAu0SIh1ljDYtU/XaOj4Du8wf6rq2oK2ZU1
-	 HHpYj5Ylfuwnm6yt6vEwa7W8aeLOfukA4xsvutknqBRq2hgAgtz9OxJlpxaVq5cNg7H76
-	 Vyi+LOPKOSZLY5/yokJqlS+5UMK4GIsGOFWD1hlKecX7jSpBAL7PFbZ1YCis/t+eW+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612599;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6ri+5y8vlMObmNJsEjVmi4UhYIyRG+rAjimAYu9JsoA=;
+	b=LfBlWy3lJw8PvQmt/fYRwYiZTgxji2eE2ibkZB5qLybsWhmNn2j2I7oJ8OzL2kr3NfZ0
+	 3R97Kgs7JBGSzb7aUw1gN9HwL90HOyzz8q3t2lE2Kl02pEWCOZ3CrhI7OCdKF7QAqsHkn
+	 a4nL48xZg5yqtYlJrokiMWXr6h6L9gxND0/qVop38+DLp/4+A9pOmzrin5Er2tjAa+fAI
+	 qK62Au8TrzENvWyATV0CynwQnBv+vCyx4s17yCEXNrsl5qi25Jj+IDONegda857n2byzk
+	 q6CmlEqMn7rZakbuJsLI6gaLVKLIk8309WCoU9EZr6yuXvdpE0tWO2eTFVVD+hq9VyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6cfhAzd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15983606A321
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 03:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15983606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA4C606A31F;
+	Mon,  7 Dec 2026 03:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so16914625e9.1
-        for <linux-sound@vger.kernel.org>; Sun, 06 Dec 2026 19:00:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796612440; x=1797217240; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
-        b=kBWjSSa51eYUBmwTw1asnN26dtYCQj57N2ht/IvhGv9+wVzD9WopPEYi4tHa/RLNKA
-         rmri9NbEE303fdqEkrNgX41YBIQYR96Waw+llm945l5YGkgMDJHeYDqLqL8T+eCT1DM/
-         oI/5L7/1gYidvxM8on3CTaVA6kq8baKBSuXSd12CKBz92fZghjcVU9Hgph5Vu4378wA9
-         FEvG6Vr8oyLcQEohyenXq5TfajtOALQrPXLL3T/Nzrfv10CCavx9FTUHdMeUa9RpSiew
-         grL0CUCX09d7A2O/smuEDcEbJyQMBVimnjTkvQoLgV8zJxlPj4VRselKu8IEdY+q4oNk
-         yf+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612440; x=1797217240;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
-        b=RciuvfJd5ObI2506ie/n/bT28eqDdnQhlVCf/p6v02wY7Lnt3WYmEf/t5lOpFtQtdZ
-         eI87ZxAsXjxgJxYF/IK5omZzs6YMrciUZ+TBt8BrIfTcgbSKpUmJBryFl7E96YGrfeBd
-         zBIbikX2DuUiA1jira7A7Qc7MfgOrGa92vFVOYcXiR75YUcqshVU0s5GwVFo59QcmOSp
-         aUpc5+QJbhV2BC60WlGgWqWv1YLYsAEYVo+YWUl1I0isnZWxEX35tJtKCxAUP+z3z553
-         HA39fvw9dXZSLW++N3dZzPGI+L84vsihiZE0br4U+q4fqjmxx7RE5zQ+h4szFFYJf1S8
-         XRAw==
-X-Forwarded-Encrypted: i=1; AL+hErF7H8TN/Mk5lo0cul+5MaO76Kjl4kxe6ts+AT1+4YB0i43+DSmHPLAef5sfRUhEdr94Jj6OaKTqk5MMPQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HSX2M7+pDItYTIJawUvcSk+YJwSvDcET8gyDX8qAId/kM7EaN
-	PIgr2MT3PfFn/YccPRpLSs8RRA5XsGzve6O/t27GGSv0IhSw5u3HBUIV
-X-Gm-Gg: AZFdTZe0UrG+Pn1yR6Pe6mVJFjGM5XYDc4D8drmgQcbnHV/MumLUPwTHen0nu9XJ+xQ
-	yXAtVwwOGohPeAV/DBvDpKLlO1lgb5CjZOcxkMTV6fJbkNFOI83bhx5aUGOyqcMbKKyBzMhbuAP
-	2SXYJiDPgROrCfrDZCHrIl42QdD8HhT/nD+nTLgvaHep1gGm0xPU5etnz1UdjK3kC1XuW4WnO7C
-	hxd9bjiaaysha6J7kDe3BbisYjmbUIobU9wJYJiSvUL68GZzGyuL19WDM8YEp+MmQGxzK7DRm/q
-	FsnZOmygKo+DcD0pajzHJvw/HL8quR38sLypTJN27v/J+VtxBv/1XbBntwW/iv8O2Zb6vImSWm5
-	qy9zx5TT0JDxYIjcNdWwb5uGkR3ELri1nBLwWxNMp9b2jX4EUfiajrK/23+h0PJyX90qxkzyl9g
-	hsje+TZu6J3g+4QkwpBXonPk3hS4W3vFhEHwVoA5JTDcSZt7h5nvTcna7PXRTx2oqlk5GAM+I1/
-	Nf5DQRFOSe1ZW7PKiBSZ88+WOKRll6Rpz+IA8i186V5z1DYtghV419kjVACwb/C1y14IV8uF1fY
-	11Jy0+GpntJzfmw5HcvtVwqiFswx12CIXIDg05k3jNVqSee1yDQcdCR7+mnKtLE=
-X-Received: by 2002:a05:600c:628b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bbeb8dc311mr184683265e9.14.1796612440490;
-        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
-Received: from cachyos-x8664 ([45.90.55.201])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm206779525e9.15.2026.12.06.19.00.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
-From: Sergio Garcia Macias <sergious234@gmail.com>
-To: tiwai@suse.de
-Cc: damien.dagorn29@gmail.com,
-	dnaim@cachyos.org,
-	habilerenturker@hotmail.com,
-	kailang@realtek.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	patryk.dankow@protonmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	zhangheng@kylinos.cn
-Subject: Re: [PATCH 2/2] ALSA: hda/realtek: Add mute LED support for ASUS PM3406CKA
-Date: Mon,  7 Dec 2026 04:00:35 +0100
-Message-ID: <20261207030035.10332-1-sergious234@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8733v9lk3c.wl-tiwai@suse.de>
-References: <8733v9lk3c.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6cfhAzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D33B1F0093B;
+	Mon,  7 Dec 2026 03:03:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796612599;
+	bh=6ri+5y8vlMObmNJsEjVmi4UhYIyRG+rAjimAYu9JsoA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c6cfhAzdsVhoaFhFzgQckNQ1XxUHvBmhMrR+w0BLeaPUlGzMZbl7PuwmxE1wBnaNp
+	 DIwutj9lEHOAoZ/6xVsq53qQlpa7+BxOaMSuH+YTg4mz5fGyEKFttbEFDpSQC8wWgG
+	 0OsMzs7llzTIJs31QOltmnLV+6jSiIl0mXSLW+/ELBimILcGPEffBAPad0P47aDt0p
+	 Bd7YOU2eVWi4eaitVIIy9KGK7uRg8oMNyBOaCLg2umyB7gaZGkMir7iHGcUAgA31pD
+	 N94u+gOvp0Q3f/++aOWbd3keFvLBJC/sVd7uBMibHE/EIXOkzGHc+swomKmJU6Lk51
+	 iIdYRTeWR60dQ==
+Message-ID: <sashiko-outbox-253158@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v34 05/16] ALSA: virtio: Recover PCM state after a
+ failed start
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-5-819b5b30b259@gmail.com>
+References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
+ <20261207-fix-virtio-snd-recovery-final-v34-5-819b5b30b259@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 03:03:19 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,26 +61,149 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-    Hi Takashi, Patryk,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: virtio: delayed virtsnd_pcm_sync_stop() races with
+  snd_pcm_prepare()
+- [Medium] ALSA: virtio: early START rejections in virtsnd_pcm_trigger()
+  stall drain
+--
 
-    I noticed that patch 1/2 (platform/x86: asus-wmi: Add mute LED support,
-    ASUS_WMI_DEVID_MUTE_LED 0x0004001C) is already in mainline, while this
-    patch 2/2 does not seem to be in sound/hda/codecs/realtek/alc269.c yet.
+commit 113471bb311c21c1c5d6ac265002e8c722ed6c29
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-    I backported and tested both patches on Linux 7.3.8 on another ASUS
-    ExpertBook PM3406CKA (Realtek ALC294, subsystem ID 1043:1454 with
-    CS35L41 I2C amps):
+ALSA: virtio: Recover PCM state after a failed start
 
-    - With only patch 1/2, /sys/class/leds/platform::mute appears with the
-      audio-mute trigger, but does not toggle on speaker mute.
-    - With patch 2/2 applied as well, both the speaker mute LED (F1) and
-      the mic mute LED (F4) toggle in sync with ALSA/PipeWire, and speaker
-      playback via CS35L41 continues working properly.
+This commit marks a VirtIO PCM substream stopped and latches an XRUN with
+elapsed-period notification whenever a START trigger fails, and tracks
+whether a prepared stream still needs VIRTIO_SND_R_PCM_RELEASE in
+virtsnd_pcm_sync_stop().  It also protects vss->stopped accesses with
+vss->lock and re-arms runtime->stop_operating on release failures.
 
-    Could this patch 2/2 be picked up through the sound tree now that
-    patch 1/2 is already merged?
+> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+> index 83dd7ca780f6f..b1d2c868063b3 100644
+> --- a/sound/virtio/virtio_pcm_ops.c
+> +++ b/sound/virtio/virtio_pcm_ops.c
 
-    Tested-by: Sergio Garcia Macias <sergious234@gmail.com>
+[ ... ]
+
+> @@ -397,33 +433,40 @@ static int virtsnd_pcm_trigger(struct snd_pcm_subst=
+ream *substream, int command)
+>  			guard(spinlock)(&vss->lock);
+>  			if (vss->preparing || !vss->prepared)
+>  				return -EBADFD;
+> +			if (vss->stopped) {
+> +				substream->runtime->stop_operating =3D true;
+> +				return -EBADFD;
+> +			}
+>  			if (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE)
+>  				rc =3D virtsnd_pcm_msg_send(vss, 0, vss->buffer_bytes);
+> -			if (rc)
+> -				return rc;
+> -			vss->xfer_enabled =3D true;
+> +			if (!rc)
+> +				vss->xfer_enabled =3D true;
+> +		}
+> +		if (rc) {
+> +			virtsnd_pcm_start_failed(vss);
+> +			return rc;
+>  		}
+
+[Severity: Medium]
+Can returning -EBADFD directly on vss->preparing, !vss->prepared, or
+vss->stopped leave a playback drain stalled in SNDRV_PCM_STATE_DRAINING?
+
+When userspace calls SNDRV_PCM_IOCTL_DRAIN on a prepared playback stream
+with buffered data, snd_pcm_do_drain_init() ignores the error from
+snd_pcm_do_start() and still transitions the stream to
+SNDRV_PCM_STATE_DRAINING:
+
+sound/core/pcm_native.c:snd_pcm_do_drain_init() {
+	...
+	if (! snd_pcm_playback_empty(substream)) {
+		snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
+		snd_pcm_post_start(substream, SNDRV_PCM_STATE_DRAINING);
+	} else {
+	...
+}
+
+Because these early exits skip virtsnd_pcm_start_failed(), vss->xfer_xrun
+is not latched and vss->elapsed_period is not scheduled.  Nothing wakes
+snd_pcm_drain(), so it hangs until the buffer timeout (-EIO), or
+indefinitely when runtime->no_period_wakeup is set.
+
+Follow-up commit "ALSA: virtio: use request-owned capture and serialize
+recovery" moves the vss->stopped check into the failure path, but still
+returns -EBADFD directly when vss->preparing is set.
+
+[ ... ]
+
+> @@ -454,26 +497,38 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_sub=
+stream *substream)
+>  	struct virtio_snd *snd =3D vss->snd;
+>  	struct virtio_snd_msg *msg;
+>  	unsigned int js =3D msecs_to_jiffies(virtsnd_msg_timeout_ms);
+> -	bool stopped;
+> +	bool need_release;
+>  	int rc;
+> =20
+>  	virtsnd_pcm_block_ack(substream);
+> =20
+> +	scoped_guard(spinlock_irqsave, &vss->lock) {
+> +		vss->xfer_enabled =3D false;
+> +		need_release =3D vss->release_required;
+> +		if (need_release)
+> +			vss->stopped =3D true;
+> +	}
+>  	cancel_work_sync(&vss->elapsed_period);
+> =20
+> -	scoped_guard(spinlock_irqsave, &vss->lock)
+> -		stopped =3D vss->stopped;
+> -	if (!stopped)
+> -		return 0;
+> +	if (need_release) {
+> +		msg =3D virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_RELEASE,
+> +						GFP_KERNEL);
+
+[Severity: Medium]
+Can a delayed virtsnd_pcm_sync_stop() from SNDRV_PCM_IOCTL_DROP race with
+SNDRV_PCM_IOCTL_PREPARE and release a freshly prepared stream?
+
+snd_pcm_drop() drops pcm_stream_lock_irq before calling snd_pcm_sync_stop()
+without holding runtime->buffer_mutex, and snd_pcm_sync_stop() clears
+runtime->stop_operating before invoking ops->sync_stop():
+
+CPU0 (SNDRV_PCM_IOCTL_DROP)       CPU1 (SNDRV_PCM_IOCTL_PREPARE)
+snd_pcm_drop()
+  snd_pcm_do_stop()
+  unlock(stream_lock)
+  snd_pcm_sync_stop()
+    stop_operating =3D false
+                                  snd_pcm_do_prepare()
+                                    snd_pcm_sync_stop()  /* skipped */
+                                    virtsnd_pcm_prepare()
+                                      VIRTIO_SND_R_PCM_PREPARE
+                                      vss->release_required =3D true
+                                      vss->prepared =3D true
+    virtsnd_pcm_sync_stop()
+      virtsnd_pcm_block_ack()     <-- sets vss->preparing =3D true
+      need_release =3D true
+      VIRTIO_SND_R_PCM_RELEASE    <-- releases newly prepared stream
+                                    snd_pcm_post_prepare()
+                                      state =3D SNDRV_PCM_STATE_PREPARED
+
+SNDRV_PCM_IOCTL_PREPARE then returns 0 with ALSA core in
+SNDRV_PCM_STATE_PREPARED while the VirtIO device has been released and
+vss->preparing remains stuck true, causing subsequent I/O and
+SNDRV_PCM_IOCTL_START to fail with -EBADFD.
+
+Even after follow-up commit "ALSA: virtio: use request-owned capture and
+serialize recovery" adds vss->lifecycle_lock and checks runtime->state in
+virtsnd_pcm_sync_stop(), runtime->state is still SNDRV_PCM_STATE_SETUP
+between ops->prepare() and snd_pcm_post_prepare(), so the delayed
+sync_stop still releases the newly prepared stream.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
+-snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D5
