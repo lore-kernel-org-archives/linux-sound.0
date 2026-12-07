@@ -1,105 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630547;
-	b=j2/xB9YsAfLy0In/ZOyMYpT08YO3Jz4Cxls7dUcwCyQzGWCywtk3Dc/95lUdmCLKolgk
-	 iDzASe8Ucy67vFOS9T9JutxC/bdZcIe09O+NC+FsulUblfC0WLsWPFGBcqcyrvELx7Kb3
-	 Tkit4nrm9bsVOQHgLhjA4vQpEM6/EQBsuiwZsFSmw3FTgmkCexXuTspogTsRcCK7nxbg5
-	 YzxSSflwLt2OKDk7/J053Wq9Rdj7y4DYze+3pdfXeLbfMhkZzJv+Nf3jpVpwJt7A5Y1t2
-	 QbIYUWiIb3M4MNTZtJeUbIYG8nYSNGknOq8SGkN9hsiDmAG8cKaJw5EubD2t99Wdm2g==
+	t=1796630622;
+	b=zjyKkchITvI5CFPkBmVD0snmSsxT5xQNErR9OWZVgYiOeY886zT3hmd4TF+Hyl3upPL/
+	 gqJw0yYXk1z0gjZLZAooXf1LZZiNrthE5G4ltKBXgT3IsTRX5zdvJETasFktdNLO/rKPJ
+	 w3/f2Du6odBpop/a/tgwI14iTuma09nzvdtAE9QO0FnlyXfQrS+i9eMSkE1prNrrmBvU+
+	 FrT6cBVGr1alVkuwRL9OyLgf6RJzitmISiaxOREv1GH/HvN/xn8CYNcgsx5BxtU4O2CiU
+	 iacba4p6cyooRjQ4zoWE7/RnWI4Ryn4pQs1sAYu2bBly3l2Ztcgljy6FEX79E+8MsXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630547;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KYV9xXWG61Co6pS6erfy2rfmDAtqmlqYfc0CvW/ezSA=;
-	b=uXZSS3hz+nfyUGHw5rWh71vrh7GdMn4Mh1TwW9bjPZFwOcXCjD94IEnJlR9uRFa6L0jQ
-	 ObqDAkmp0zzxvQF4kXSOiA0tTXMyjNjecA0b3GehWO2ZedDaI69fsGhriC/EWELevOF8T
-	 /nkDo1aII+gs1dHGrnPDuxuHkuYvz1twMHte8I8y+0xG0kTBOVQyMiBN9B28o/TiY7xzy
-	 5Y9JjUeFs1TWnAyLYzDnYc0sc1oP4huwwQJvdEcCwpWtg6tziv+duWihQDBC92p+xhlwm
-	 ndinbSHPHmm4FVELiUpDlPlXewEWMlVP+CZ/Ax+ydlyCqTL5JuvI3+aM+/h2lQ1gS/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630622;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ZHTOY2kVcinBypqyO3StLOqsELm8YwERM8+N4DQnfK4=;
+	b=NgUQjNkm+QKv7saWZtawxlxwxpoSZlO3a7VDn7HjqBlZs/NFw0+ch3snq1QWLrip4LIO
+	 sSY+14hXjtV3LMiJMW+RBCpcd0WJN9DwAloOJrB06Jyjb+cqekL/MOyO9e/+N5HCnD6B1
+	 yV4s4r21F9i8t2LIMe3V0jZ6FI+PB98/rq4Qt3siFtZk2mwlx4XZIssoh1SZj9MKWtbGR
+	 F1vgOVJQ4Ltm+zb0etK8LItUtX+2J2HReIATJQ0C/kPNwUQh+AO7JixTUCsrrDueMm5M3
+	 z1oMN2ZCU6Itv0cpwBJWuCVq7u2U8HXcAfi/5YeDG1V/mRs63yXHqQAZrbBxqfQD7+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZp+sEBV;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOP9q5Ah;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C68606A324
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C68606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA46F606A31D
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 08:03:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZp+sEBV
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f045b921caso20188435ad.3
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 00:02:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796630546; x=1797235346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KYV9xXWG61Co6pS6erfy2rfmDAtqmlqYfc0CvW/ezSA=;
-        b=YZp+sEBVx6tz2VxNYtGZY/MeAQQhrLMxS6pUKeg0XSIxzrTy4WfjjLEDXnOQwjWk4e
-         VnB6YzZ/gSwbDbuuWwsQZuHMIjwNdNZ8VdSLnDK54UxU50wXPDobBFP7sEqrXx5BnWZa
-         ffgi4qAYVW4x+z0A5A4Q4HWVvuf6vzHgsGOgksYHoGx6MzAw3PhGjGmcJIrKaVWFC20I
-         jtSXftj684bro1WgXnJiBC7I0yb1MKBflx+X/M6eUN8UbqQymH1coFdxuT379v5nRi6e
-         VcDRdR3WDdnRURgMYzVP5sPkWzY+MIqKfsQtYLKsdfYTc6KD6uisBtWXrUuBJJ8NS+3v
-         tCFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630546; x=1797235346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KYV9xXWG61Co6pS6erfy2rfmDAtqmlqYfc0CvW/ezSA=;
-        b=hr5Y66iLQ13zv/J6SzASVzXtMy0MpZnn/ybPqwshyWmWoDZOyTle19VNVRH1NlpoNk
-         I46o+PTLPvzxbWae2PKa+QOPAy/QsrTCXh3/WcLZNEqCxNtdR5PO6FzhhRxbBogZO+ud
-         2ucYddY31hAkGDpchhc7/CI5VLTJMAwj2Pt7v9Js5/jKRJd0IvQaaKYyhwgCqOVSNZmm
-         4bcr+xJwHh9VK9/4LlXFGBSNnCtsD7z0EhLx9Ethw29Mp8UTkm0Nj24ztxEhLmGRv812
-         X6YTNkXWayWDJgBgHt4o373PPEUIl+HsPyc6Z/1t6pRDMBxW2OYPqn3mPPfQMJnDydgG
-         awTw==
-X-Forwarded-Encrypted: i=1; AL+hErEDhbX51YqITXQuzGy2UuxqyGIxLjizERfTtKIMeyPISdEtthWsZnyKjYvWLf/K7K7a6jqXQMSc1AXQMw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJQ/Mtfh0m1x4M2qdui5jOEj96YOIUaGpX8ow43kEeUQDYxQus
-	q3q5m/l8QzOD7YfnKsbjmM9tJW6honqgIUgBP9s2sPhfnhG5T1faKTtO
-X-Gm-Gg: AZFdTZeVQ2LdmaZ8Wt6g7VA2adYIhL+hlTI0KXF0aGfKlhXO+z92U7Oro8laBWygVso
-	QVhAXVzU8J291QOL8xSjr//XvWnxP+4oQNqxzU1xWU7GKeIY0BiMe6H5aS2zsIHVh5G4JBt+08L
-	fx474WeGB4cEJ3qMumwoQLwPdyisHmI2G/3xvLkN4PQDIa9CWUHSLRwNGFAIf6KEQ2ZhkFpB3Xj
-	fZKNzRwGoDA2sstBjaO1s9RGb1tgIIGufLoW6Sp3PsnTBRADcKMcoD4X+HsDNWBwQoWhEj5D7Z5
-	e4pqDrTBfCbbaaEK5qsdGzHV7SiP6FmdVr0szL+Djwp3+nB5a7L52FVJpI1aZ/t1KdK6z+k5n9p
-	M6E0vIQwqBAgVyGrwSrPHozNK+e8K19RUFar2OuDxPeX3gUhrTCwQpiC4HX45rmBdHsPxZ898tH
-	wuLjSpOpadEsGU+ZJ4WN7wTNhMhQDmhhY+k2VqVgOCiACKM7+e0k6O3HiJc+odQf2EVAXU6kwtz
-	GZn27j9Rm6D7z6U2JuemSz4WKImLdA0bvEeXsD1gN51Hwvjq4Fy9e+miqDE/G7TqiZBFep8Mwqa
-	f1Jnd281hZugS3idIxcjcR4TGiIjXpniEIAnOBJ6jzqS
-X-Received: by 2002:a17:903:37ce:b0:2ed:38c0:332d with SMTP id d9443c01a7336-2f1ba159d31mr89220885ad.23.1796630546100;
-        Mon, 07 Dec 2026 00:02:26 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm44858105ad.7.2026.12.07.00.02.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 00:02:25 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Harry Bit <idleassetsd@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Daniel Drake <drake@endlessm.com>,
-	Katsuhiro Suzuki <katsuhiro@katsuster.net>,
-	Matteo Martelli <matteomartelli3@gmail.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	devicetree@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: dt-bindings: everest,es8316: add everest,es8336 compatible
-Date: Mon,  7 Dec 2026 16:01:50 +0800
-Message-ID: <20261207080218.22705-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261128034219.746038-1-idleassetsd@gmail.com>
-References: <20261128034219.746038-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOP9q5Ah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DDDC1F00936;
+	Mon,  7 Dec 2026 08:03:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630622;
+	bh=ZHTOY2kVcinBypqyO3StLOqsELm8YwERM8+N4DQnfK4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GOP9q5AhkXVk1fplHiXHH0OKwaSPfVG6sXBdm0Mr4UZOpVBYkXr8/ifqOX3g1oWkV
+	 ur+OT18J9HqslfRgLDODnMXl5I1+5EYdostVHHog0e0BOdSmOXkKK1UfTUvdt3OplI
+	 pRAqF67M3p4vGzluN/CDWNqJ5zZXxK7KE5T6RDNvaogjCKo9B358ZyrzL5mLLJj3l1
+	 JNV/+0o8cZLIUz4EpnhCIuor5KmyL9m9bqtpqrD/4kuCK6vVTcYHqPyrxfWj8FacAS
+	 PcRGFstSoEIkU48V8GgIF6upvxXXbXU5KQmDHkLMeCisNxI9JMoP8pYN+sg9mv8QgH
+	 sdonJoGuHEKdw==
+Message-ID: <sashiko-outbox-253532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND] ALSA: usb-audio: Add mixer quirks for Creative
+ Sound Blaster Audigy Fx Pro
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Golicza Alpar" <galpar07@proton.me>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261207-audigy-fx-pro-quirk-v1-1-ecfea023d3ac@proton.me>
+References: <20261207-audigy-fx-pro-quirk-v1-1-ecfea023d3ac@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:03:42 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,12 +59,174 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: usb-audio: missing mutex between Audigy Fx Pro put and
+  resume
+- [Low] ALSA: usb-audio: no rollback in
+  snd_audigy_fx_pro_mic_boost_set()
+--
 
-Friendly ping on this binding patch.
+commit 452d6f27af5adfdb2d2f82fdcc6c59c3ec740121
+Author: Golicza Alpar <galpar07@proton.me>
 
-Best regards,
-Harry Bit
+ALSA: usb-audio: Add mixer quirks for Creative Sound Blaster Audigy Fx Pro
+
+This commit adds USB mixer quirk controls for the Creative Sound Blaster
+Audigy Fx Pro (041e:32b7) to retask its rear output and input jacks and
+adjust the 4-step analog rear mic boost, including probe initialization
+and resume restoration.
+
+> diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+> index 4c7d68311f204..2a401a2cb3bda 100644
+> --- a/sound/usb/mixer_quirks.c
+> +++ b/sound/usb/mixer_quirks.c
+> @@ -2213,6 +2213,340 @@ static int snd_soundblaster_e1_switch_create(stru=
+ct usb_mixer_interface *mixer)
+
+[ ... ]
+
+> +static int snd_audigy_fx_pro_mic_boost_set(struct snd_usb_audio *chip,
+> +					   unsigned int level)
+> +{
+> +	u8 nib =3D level * AUDIGY_FX_PRO_MIC_BOOST_STEP;
+> +	u8 reg =3D 0;
+> +	int err;
+> +
+> +	CLASS(snd_usb_lock, pm)(chip);
+> +	if (pm.err < 0)
+> +		return pm.err;
+> +
+> +	/* Preserve unrelated bits in both boost registers via read-modify-writ=
+e */
+> +	err =3D snd_audigy_fx_pro_reg_read_locked(chip,
+> +						AUDIGY_FX_PRO_REG_MIC_BOOST_HI,
+> +						&reg);
+> +	if (err < 0)
+> +		return err;
+> +	reg =3D (reg & 0x0f) | (nib << 4);
+> +	err =3D snd_audigy_fx_pro_reg_write_locked(chip,
+> +						 AUDIGY_FX_PRO_REG_MIC_BOOST_HI,
+> +						 reg);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	err =3D snd_audigy_fx_pro_reg_read_locked(chip,
+> +						AUDIGY_FX_PRO_REG_MIC_BOOST_LO,
+> +						&reg);
+> +	if (err < 0)
+> +		return err;
+> +	reg =3D (reg & 0xf0) | nib;
+> +	return snd_audigy_fx_pro_reg_write_locked(chip,
+> +						  AUDIGY_FX_PRO_REG_MIC_BOOST_LO,
+> +						  reg);
+> +}
+
+[Severity: Low]
+Can a transient USB error on AUDIGY_FX_PRO_REG_MIC_BOOST_LO leave the two
+mic boost registers out of sync?
+
+AUDIGY_FX_PRO_REG_MIC_BOOST_HI is written before reading or writing
+AUDIGY_FX_PRO_REG_MIC_BOOST_LO, with no rollback if the second transfer
+fails.  snd_audigy_fx_pro_mic_boost_put() then keeps
+kcontrol->private_value at the old level and returns 0 early when
+userspace tries to re-apply that value, so the two boost registers stay
+mismatched until a different level is written.
+
+Reading both registers before writing either closes the read-failure
+window, and saving the original high-register byte allows a best-effort
+rollback if the low-register write fails.
+
+[ ... ]
+
+> +static int snd_audigy_fx_pro_mic_boost_put(struct snd_kcontrol *kcontrol,
+> +					   struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct usb_mixer_elem_list *list =3D snd_kcontrol_chip(kcontrol);
+> +	long val =3D ucontrol->value.integer.value[0];
+> +	int err;
+> +
+> +	if (val < 0 || val > AUDIGY_FX_PRO_MIC_BOOST_MAX)
+> +		return -EINVAL;
+> +	if ((unsigned long)val =3D=3D kcontrol->private_value)
+> +		return 0;
+> +
+> +	err =3D snd_audigy_fx_pro_mic_boost_set(list->mixer->chip, val);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	kcontrol->private_value =3D val;
+> +	return 1;
+> +}
+> +
+> +static int snd_audigy_fx_pro_mic_boost_resume(struct usb_mixer_elem_list=
+ *list)
+> +{
+> +	return snd_audigy_fx_pro_mic_boost_set(list->mixer->chip,
+> +					       list->kctl->private_value);
+> +}
+> +
+> +static int snd_audigy_fx_pro_retask(struct snd_usb_audio *chip,
+> +				    u16 idx, u8 val)
+> +{
+> +	int err;
+> +
+> +	CLASS(snd_usb_lock, pm)(chip);
+> +	if (pm.err < 0)
+> +		return pm.err;
+> +
+> +	err =3D snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
+> +			      AUDIGY_FX_PRO_REQ_RETASK,
+> +			      USB_RECIP_DEVICE | USB_TYPE_VENDOR | USB_DIR_OUT,
+> +			      0, idx, &val, sizeof(val));
+> +	if (err < 0)
+> +		return err;
+> +
+> +	/* Allow the MCU to complete the jack retask before subsequent transfer=
+s */
+> +	msleep(150);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can runtime resume race with userspace mixer writes in
+snd_audigy_fx_pro_mic_boost_set() and snd_audigy_fx_pro_retask()?
+
+CLASS(snd_usb_lock, pm)(chip) only takes a shutdown reference and calls
+snd_usb_autoresume(chip); it provides no mutual exclusion.  During runtime
+autosuspend, usb_audio_suspend() leaves card->power_state at
+SNDRV_CTL_POWER_D0, so SNDRV_CTL_IOCTL_ELEM_WRITE is not blocked while
+usb_audio_resume() runs snd_usb_mixer_resume() without card->controls_rwsem
+or a mutex:
+
+CPU0                                CPU1
+usb_audio_resume()
+  atomic_inc(&chip->active)
+  snd_usb_mixer_resume()
+    snd_audigy_fx_pro_ctl_resume()
+      read kctl->private_value
+      snd_audigy_fx_pro_retask()
+        snd_usb_ctl_msg(0x6c)
+        msleep(150)                 SNDRV_CTL_IOCTL_ELEM_WRITE
+                                      snd_audigy_fx_pro_ctl_put()
+                                        snd_audigy_fx_pro_retask()
+                                          snd_usb_autoresume() -> 0
+                                          snd_usb_ctl_msg(0x6c) <-- overlaps
+                                        kctl->private_value =3D ...
+
+With no shared lock, concurrent put and resume paths can overlap the 150 ms
+retask settling window, interleave the four-transfer read-modify-write
+across AUDIGY_FX_PRO_REG_MIC_BOOST_HI and AUDIGY_FX_PRO_REG_MIC_BOOST_LO,
+clobber new settings with stale resume state, and data-race on
+kcontrol->private_value.
+
+Serializing the register read-modify-write sequences, retask plus
+msleep(150), and private_value accesses with a dedicated mutex (or
+chip->mutex) acquired after CLASS(snd_usb_lock, pm)(chip) avoids this
+(mixer->lock cannot be used here because mixer.c holds it across
+snd_usb_lock_shutdown()).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-audigy-fx-=
+pro-quirk-v1-1-ecfea023d3ac@proton.me?part=3D1
