@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651286;
-	b=NbaX/+99LMSjkvtQjE4z/Uv6urZ/kNJijX5E2XxgsHrVpMVjbKDSftefI7PKdy7tIp76
-	 tbuYKc2/9XP/2wCddP1abf5GOkuNUzYF3gjVlEoSCHNwhjnLclhUVHh2peZXF4m9ZYlA1
-	 KHPW6jPSgTHHZt3QxoM848LOvB6kCI4RbkqsqlTPAtGfo//j7GGhoSapntO0yC2N28kfH
-	 y5zum6GkU+w4E8pkSsRxA44GTBWVYAWkrUGAO7hCWqq9nbUO+aGiiJh6sMGtvYPa+Sr4P
-	 kDz+p8twdcuYagLu/ACMGtgVbpLJllFpXRmGdb4icQ+cKU3x/dv1QPXkLeVHFVjD50Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651286;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=lqwjfKoXQGKx8kDkfWEOBIl/8Xo0gvy7ZG2OvEW0cYH/22LNee5tO13DqcfrsRvctSj9
-	 r9aMA8p7id2hT7b9kA21gkRA+YpzMm/WM1nwQlBo6ynGrlhjCasuD85MNz7TqHHSGkIBx
-	 yj3bwoqWEWEohvHTH4cI6EdKmk98UP06B6P3qRA706zinLMWR6aSagQK0XfNAhHd6aEJL
-	 gc+glVFwm4An1zOtVmXsanw+QMoB2jwpCb5uzQMjJZb7ibr/pWkWgHBuWfeny14LKuAnI
-	 9go4qo6IOqAQKePwS9mI/N/XsIkGggQLuuHY4YH05YEXycW1R65qkRGVLHm1h5T1wLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BQIylBuE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Gw6y13tj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BiFqfRlN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t+ucsP1u;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796651671;
+	b=c+dAnA+SMTBFJtDi1gO/TRVdo1ZtN7SS4jvBXyyiU6xjWM/WF0JycBpAKLLWYQ7QtvSQ
+	 avHFSEhxdbUGCiY+pU9rYCHocpzEGAm5do8OnlpQw8v6Zissg+6YGy/3lZd+4bqd5uJhT
+	 ZiNk+EgdVWWhbS7XR0Kiq47cTqF+frkmHgJyEcLGN1SGJIx1yhBfAoGfQ+eLJICocVX89
+	 xlV7klXQXak122FNRk/vSrlEl0BXE8OD/4MMbQWMnRdQXCNT6SSGDljBIXSQlROiRuqUO
+	 BYqCt8jUJVipNxYauwc/Gg8sLFqBUcokC8k8NbR9g1f3Z4secUaBICeCFDUOWeDvYHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651671;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=d6mo9BbTr8HV3j35uSzdt6d1BC4+D/UBl6nL0u1g4XY=;
+	b=C+x4Vmp264jsgH8hw4W3nU7RAwNPkRgK9zAU691BHENfwHNaP6TNM11xAVfITqZ2n1kd
+	 oIEsTw8/vsAsXlEu+SJ1p/ZSP/+Yu+GlJK95OqWWqqXP8CdiLHtCQSkBNm7jU0bo2K2Qo
+	 AQhdOlRTYBX4vmCR6W/2nlROETomSIIbS2kxDSCeCSgJOOFXJPnIJCC8/D4ea/8XQ0HOs
+	 Peok0oyt6DuxBo8pmqH9VGNWdjsEu1tyXRbAWkH2apg74N+kFcPButGxdyM7rHar9UqdB
+	 ghJaj2lhUl1YW7RJLa77tQu8zWC8skQ+C+KXkqOAhAWUYdvf9VdERAi8EvN71FsVRtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hiy5Y/mA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500FB606A330;
+	Mon,  7 Dec 2026 13:54:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hiy5Y/mA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796651671;
+	b=THEO8Zh4MCTfYmYYwg1lBEUzWP9M0Ks0BqBP4PBg6qq+AO6SSPkOB1O+9lQMZdD9T42y
+	 OePElD7VHm0ztIEa5IBB+E6sR6gVoTS4cjittC6W0Oh0cf427L7w0UPaRo+waDTVd4Xsm
+	 NhYqNQsIy2t9KOYvbnSbpOzCg6vaHUW/mXLVh4+MQYx9yJZEeHXCEcgI89/Ax42A4YzFH
+	 iBCUCYvIVhbpCGyTbs79aFEgxI+76lhXz45imX0RTtvaeThDuUnUoTy0zkUCbvnLh+td6
+	 VjpMi+X/SRy308jvXHSvGKIW03Sw3Bwop6TXW9Pnfc5Liyav3w+jufELLmcWhV4A3Gg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796651671;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=d6mo9BbTr8HV3j35uSzdt6d1BC4+D/UBl6nL0u1g4XY=;
+	b=3l+spcZDyl+1nH8IjBUUx3fjsrOBPT1H/cbCSaaQkvzx67Ymg3P5R6YF1IruRtWxC/Iq
+	 Zx7exN8x6uJYWBGoHSYH+7nKq8TC86X7SGOb91Pa9sFXbcqVJAXKpDSkIs9j3A8MwFF1T
+	 h3r+DiDNwp8xkXavBSz+eWsOZCGzHTeBvrouCwFcEwdYNX5h1wTeuMARQ+cGsgySujKmN
+	 KFvniStbF/pqDhhw65R5kulfXuDr33eTvJj89ZgRl0XWuaS2pJIPAXUyeIHx1U5K+fWNr
+	 A9oqRMqKk5vYdtLgXuuWtI23nBpnO0HcgSw1OtLb1ILhWHf+9QxUdaPjjIqePgVh08Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95BC606A332;
-	Mon,  7 Dec 2026 13:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95BC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BQIylBuE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Gw6y13tj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BiFqfRlN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t+ucsP1u
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id DFE015FEC0;
-	Mon,  7 Dec 2026 13:48:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796651283; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=BQIylBuEvI3wimYTWbEcR6frgFiXwXDcmbu8B8ma7SYQehsRJxgACZ0tLGusJV+8W72UQC
-	lAlC8kcXpDkhXXyUC/+s2pdSDm0fZ/Gc0ZvsaiCG3JeYOuBdbtZ54EcyXUfWkEguHXi7+c
-	ucYDzaELOREDGt80EKuRAVvP5qQRsLs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796651283;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=Gw6y13tjnS402f5y2XyJlFEFayRWcHB0WgjWuNnDcHuL/qaSHb662A0avzEracpmPEdUW8
-	81YMdWakdSH/ASBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796651282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=BiFqfRlNvaKjLcaZDFm8X1SQ0fKP0SUHYk1+c9RqR36tcg6y/fEXDqsXiL6IipBITGBFcI
-	7XgPz2yynrPaiT+yibBHgDHNfGWgU+X8vOhJQb2sl9UYP08Ohr1g2M3nRx+dBUYW5ZoRJS
-	Zt/WPXqTeH5euaGvyR87vGkcFgE3eAg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796651282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=30giZjruALZygC4HJkhIBvRtkJd6fVgbwSCcQGKu4oo=;
-	b=t+ucsP1uDUbc+rtAAiSYRY5pQWAk2Ratv8pjr0TUdBcflQFcP+dtfFfr0KouiWvKH+1NHH
-	DKznHay08AiiRWDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7FDE3134C6;
-	Mon,  7 Dec 2026 13:48:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id /76jFRK5Fmt8QAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 13:48:02 +0000
-Date: Mon, 07 Dec 2026 14:48:01 +0100
-Message-ID: <87cxrdqk1a.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/9] ALSA: opl3: Synchronise patch table updates with voice_lock
-In-Reply-To: <20261207125829.3434236-7-lee@kernel.org>
-References: <20261207125829.3434236-1-lee@kernel.org>
-	<20261207125829.3434236-7-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A34291F00A11;
+	Mon,  7 Dec 2026 13:54:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651671;
+	bh=d6mo9BbTr8HV3j35uSzdt6d1BC4+D/UBl6nL0u1g4XY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Hiy5Y/mAfqtwF+t0+rjrjK02MYAISCejvAIIF2qHPjGD0NFU6e/bWBHHKrXMcEYnB
+	 Jv5Ka6FXvs37zIKyyo3IOmpqWVFHlud+d32Zg7gDQHD4rN7mxUu0q7S4G1Kg82R9Mf
+	 NFkm46mlMEuhdSTgntqA+VcHGRnpKLOeOKbUTjxrCoOGUAOBgaqjyuAmW3WwoAN2Rk
+	 Iy+YBXMn7l2ZpOqk+vtXis8JPznWoROSYYIsAR5ZNTRyb/IbwZl8+Rrvs4lk3L0h7D
+	 pUDpUIVyxxGe3xpOfU/qNj+snJmlWKpG2Olcr3TH7PHEIDypWnuC8VlpG29rY+7+Kl
+	 Q5xXNGwzPPAVg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0227A50D4C;
+	Mon,  7 Dec 2026 13:54:29 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] ASoC: arizona: Disable jack detection on teardown
+Date: Mon, 07 Dec 2026 13:54:27 +0000
+Message-Id: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -114,130 +82,69 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,kss-loka.si,vger.kernel.org];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJO6FmsC/yXMQQ6CMBBG4auQWTsJnYAEr2Jc1Pqjg7E1UyREw
+ t2tuvwW762UYYpMh2olw6xZUyyQXUXh5uMVrJdiklr2TuqOvek7Rc+jD3c2PNIMdkPbuw5N20O
+ olE/DoMvvejz9nV/nEWH6rmjbPnI/w5t3AAAA
+X-Change-ID: 20261207-arizona-jack-remove-1f5917e459e2
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: ckeepax@opensource.cirrus.com, perex@perex.cz, 
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org, 
+ linux-sound@vger.kernel.org, hansg@kernel.org, tiwai@suse.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796651668; l=1997;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=LBn6Tpa17JHqoWYEflNmFBx9g6f4rh5imHaVGvsEmvg=;
+ b=k8WBG+M8+SUP9Q69UKQBsIRlG8C3Rsp78FFqqSo03teyymOoCjtMOiXXM+EolRZ9Maa27h05X
+ a+7OXQHPGB1CozUBVYK0X8I7RMxjPVpzNzOJriHxx5XQ6tktClmVsgb
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Mon, 07 Dec 2026 13:57:36 +0100,
-Lee Jones wrote:
-> 
-> snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-> entries in opl3->patch_table without locking, racing with each other
-> and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-> use-after-free and double-free.
-> 
-> Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-> hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-> opl3->voice_lock in snd_opl3_load_patch(), and detach opl3->patch_table
-> under opl3->voice_lock in snd_opl3_clear_patches() before freeing the
-> entries outside the lock.
-> 
-> Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-> Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  sound/drivers/opl3/opl3_lib.c   |  3 +++
->  sound/drivers/opl3/opl3_seq.c   |  2 --
->  sound/drivers/opl3/opl3_synth.c | 36 ++++++++++++++++++++++++++-------
->  3 files changed, 32 insertions(+), 9 deletions(-)
-> 
-> diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-> index ea9b258b1e4b..977d3918307a 100644
-> --- a/sound/drivers/opl3/opl3_lib.c
-> +++ b/sound/drivers/opl3/opl3_lib.c
-> @@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
->  	opl3->hardware = hardware;
->  	spin_lock_init(&opl3->reg_lock);
->  	spin_lock_init(&opl3->timer_lock);
-> +#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-> +	spin_lock_init(&opl3->voice_lock);
-> +#endif
->  
->  	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
->  	if (err < 0) {
-> diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-> index 1004a7df1b8c..85fdd8736c64 100644
-> --- a/sound/drivers/opl3/opl3_seq.c
-> +++ b/sound/drivers/opl3/opl3_seq.c
-> @@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
->  	if (opl3 == NULL)
->  		return -EINVAL;
->  
-> -	spin_lock_init(&opl3->voice_lock);
-> -
->  	/* Initialize the timer before an attached port can receive events. */
->  	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
->  	spin_lock_init(&opl3->sys_timer_lock);
-> diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-> index 47a2486be46d..21e9aec66d05 100644
-> --- a/sound/drivers/opl3/opl3_synth.c
-> +++ b/sound/drivers/opl3/opl3_synth.c
-> @@ -5,6 +5,7 @@
->   *  Routines for OPL2/OPL3/OPL4 control
->   */
->  
-> +#include <linux/cleanup.h>
->  #include <linux/slab.h>
->  #include <linux/export.h>
->  #include <linux/nospec.h>
-> @@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
->  			const unsigned char *ext,
->  			const unsigned char *data)
->  {
-> -	struct fm_patch *patch;
-> +	struct fm_patch *new_patch, *patch;
->  	int i;
->  
-> -	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
-> -	if (!patch)
-> +	new_patch = kzalloc_obj(*new_patch);
-> +	if (!new_patch)
->  		return -ENOMEM;
->  
-> +	guard(spinlock_irqsave)(&opl3->voice_lock);
-> +
-> +	patch = snd_opl3_find_patch(opl3, prog, bank, 0);
-> +	if (patch) {
-> +		kfree(new_patch);
-> +	} else {
-> +		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-> +
-> +		new_patch->prog = prog;
-> +		new_patch->bank = bank;
-> +		new_patch->next = opl3->patch_table[key];
-> +		opl3->patch_table[key] = new_patch;
-> +		patch = new_patch;
-> +	}
+The arizona codecs (wm5102, wm5110, wm8997, wm8998) never disable jack
+detection when the card or the codec is unbound, so the jack interrupts
+and works keep using freed memory. v1 disabled it in the
+component_remove callbacks. Sashiko found three more problems, all real:
 
-Since this was the only caller of snd_opl3_find_patch() with
-create_patch=1, it's cleaner to change snd_opl3_find_patch() to only
-look up the entry, and drop the element creation, too.
+- On codec unbind, the codec's platform remove callback runs before
+  the devm-registered component is removed, and puts the GPIO that the
+  jack handlers use. 2/2 now registers the component explicitly and
+  unregisters it first in the platform remove callback.
+- arizona_jack_disable_jack_detect() leaked the PM reference and left
+  the HP clamp set if a headphone measurement was running.
+- It also kept the old detection state, so after the card was bound
+  again an inserted jack was not reported.
+
+1/2 fixes the last two in arizona_jack_disable_jack_detect(), so that
+2/2 can use it on teardown.
+
+Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
+with these codecs.
+
+Changes in v2:
+- New patch 1/2: finish a running HPDET measurement and reset the
+  detection state when disabling jack detection (Sashiko).
+- 2/2: register the component explicitly and unregister it first in
+  the platform remove callback, so that jack detection is stopped
+  through component_remove before the GPIO is put (Sashiko).
+- Rebased on next-20261204, which has the arizona cleanup series.
+
+v1: https://lore.kernel.org/all/20261124-arizona-jack-remove-v1-1-11d8ec426a41@gmail.com/
+---
+Suyuan Wang (2):
+      ASoC: arizona-jack: Finish HPDET and reset state when disabling jack detection
+      ASoC: arizona: Disable jack detection when the component is removed
+
+ sound/soc/codecs/arizona-jack.c | 21 +++++++++++++++++++++
+ sound/soc/codecs/wm5102.c       | 12 ++++++++----
+ sound/soc/codecs/wm5110.c       | 12 ++++++++----
+ sound/soc/codecs/wm8997.c       | 12 ++++++++----
+ sound/soc/codecs/wm8998.c       | 12 ++++++++----
+ 5 files changed, 53 insertions(+), 16 deletions(-)
 
 
-thanks,
-
-Takashi
