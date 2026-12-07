@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661342;
-	b=iJjQuaTZVgq7lFlS2dVfdYTBmypAQr9A24b/BAKbmskV57QN8eLVgT/r5reW1PObDlkc
-	 zg/A/1tnlvlCvkZHnHmPvYQNkCYrvXe4qwG4KXPprfS2njX/xvVZXa9X10PLNRdtYUZeP
-	 Wfj6yQ3rOVsRek4JSnEDNz/WqweWMMXt0OQty7GsAxmEy/HMMvt5ug5CmA3YPxHGDxJNM
-	 0Q2yxhkdIrzUGG0tzQZ8lZMjYkCnvffvtz4TQgSDByRHzdOGGVsVyaZXprcSKJetYhcQU
-	 Dpxil5HFDzamexHl4pFqV9Z/ltDDj5QCSyMA2QEGxdoTsmxeRav1+Nf2mCktowNaDYA==
+	t=1796661406;
+	b=gLLEY3WBKMquCLyQGDg2JmDULCmVwA5ICi1DLT0aNmwjqxMjvyS0hDlYUfSYvz700EA9
+	 T6DnxPG2LW9Orrfa7mCUQp8B7VmWt5doQINRRGzaQkql8DDls58EOTw7cUjLgRojgemnD
+	 2eOxfvN/RHQ4woTFsN6t8lHYHmG1aAX0vLWUA51w2Tmfu9Rx0W+1RN+1DRj6Nsn7kk5x1
+	 esnElgjJk4NcFJ7FSwgbggewkHgJHdcbvIHbX4454FAWJKZqHMKgb/FobQV5QHsMw6BEl
+	 2X0F/75AgwbKtcvVSFa9hDo0/bVRRby0Qh63KAfPJHlN3CG6m7B0EOly6MhzOPUxrAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661342;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=m98C4eTXX6gtbfQRmrooUYpNJz9HciApeRyfrsW+lsQ=;
-	b=3HotD5vGzVVcvNlyuRRoy4omIWejH+vwndbIwCQ4Zp6MJpa9ACCLhq74cKZROHpleu9J
-	 JhCFYhssQrnDkWQjENOwvbtjHr+hzjr0/H9/t3DJYbFfaolVNqqVmmC8hb2Mc4/qxxtVX
-	 mlKHOsLQvGKeErXyb3I4n4bDjkqM7aHDJsm51A6xYImgJWvJddXEkOLywC+HLGxBTm65k
-	 c/AJAOyOlEKXMhbMTcVSKP3eLJgck1LcQQgPmH3waUPeiFQ3LupBBinPH8aUEoKF28OtX
-	 969ETSPBc5Ug7AoaCk3vdctPpR1dtHvGooLGIyP7l4+4FakUEnIL5ie8H2KA4+BpQvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661406;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=IHIi02j7CpG10vEA/9junAmhEP4PLUe42QEpEpMSABg=;
+	b=k0W0FK/VW4NKcT27TYPcBYCPJMhIgyi3XUDQ23OgR5FFtc9S/XO4eoDyfSmlqxPECU1a
+	 PI9WjwFm02pK37Ngc6/LzoU4Wbam46yh9LlIS+s93SKpEwflfFXEddlc4WiKQ/LGrfOnS
+	 OAAnViyD5QkVN3ASOjh0Aob19uC6GfHS1wGw3Mg5YyadKoFpW9yMuuggsYDNGTg2u3HLP
+	 Nmqnx8QhUoFtZWBV2POYpWEnNDVxw/eTw9O+FFJq/8T3UbarqbfEscU0Xjbo16J+iadOd
+	 aGW0lfTArtEZ9h0msKwmhL73mD1H6gnFa/vo0I9KDvhAWbJOYNJcP/q1KWYMEiFtmiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZHmrobe+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8NesjeQr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZHmrobe+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8NesjeQr;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M1/Dpl09";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE774606A31F
-	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE774606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42A7606A68E
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 16:36:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZHmrobe+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8NesjeQr;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZHmrobe+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8NesjeQr
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1878E3845C;
-	Mon,  7 Dec 2026 16:35:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796661338; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m98C4eTXX6gtbfQRmrooUYpNJz9HciApeRyfrsW+lsQ=;
-	b=ZHmrobe+1zJVCH+wCmO46N9mW8i3hJYKwkr1mqJfKfc627mDnhMlSQ5URq7Cnby1ZtL9N+
-	QTv2o2nmt/HN0l1/uR5l5ISyN/MzFCIqAsPjgYWZ68GZa0SFrueQi/BimH9nsiqExvL7hl
-	BWCTxswbJRv4wDtBpX/wa0LAsTt/JSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796661338;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m98C4eTXX6gtbfQRmrooUYpNJz9HciApeRyfrsW+lsQ=;
-	b=8NesjeQrSPQ0otlr2mKyWMHxxNTaeEq00AGF3zjWtaogV7bsHdVMUYqSnr4VT+4vSTZRZO
-	1NVjGCJGPhR4HYAQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796661338; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m98C4eTXX6gtbfQRmrooUYpNJz9HciApeRyfrsW+lsQ=;
-	b=ZHmrobe+1zJVCH+wCmO46N9mW8i3hJYKwkr1mqJfKfc627mDnhMlSQ5URq7Cnby1ZtL9N+
-	QTv2o2nmt/HN0l1/uR5l5ISyN/MzFCIqAsPjgYWZ68GZa0SFrueQi/BimH9nsiqExvL7hl
-	BWCTxswbJRv4wDtBpX/wa0LAsTt/JSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796661338;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m98C4eTXX6gtbfQRmrooUYpNJz9HciApeRyfrsW+lsQ=;
-	b=8NesjeQrSPQ0otlr2mKyWMHxxNTaeEq00AGF3zjWtaogV7bsHdVMUYqSnr4VT+4vSTZRZO
-	1NVjGCJGPhR4HYAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 95F22137EB;
-	Mon,  7 Dec 2026 16:35:37 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id fpzqMFjgFmtNawAAD6G6ig:T6
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 16:35:37 +0000
-From: Takashi Iwai <tiwai@suse.de>
-To: linux-sound@vger.kernel.org
-Subject: [PATCH 5/5] ALSA: gus: Use snd_device_free_sync()
-Date: Mon,  7 Dec 2026 17:35:32 +0100
-Message-ID: <20261207163534.2395807-6-tiwai@suse.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207163534.2395807-1-tiwai@suse.de>
-References: <20261207163534.2395807-1-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1/Dpl09
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BB61F00A15;
+	Mon,  7 Dec 2026 16:36:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661405;
+	bh=IHIi02j7CpG10vEA/9junAmhEP4PLUe42QEpEpMSABg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=M1/Dpl09PcXYOchkXphMg7tot3IBfq9LDELQButbVSYCCQZUoqZD9pi1K0SL1Vj/J
+	 ek5EMQSzF0rvrDTvpY6wHhNaPVEpJcXQHRQ/RTUCOiL/G93m2SZRMR8R8PHcnWaw6D
+	 exj495MX06xphF/bsuQQABjWT5jhDUV2k30NlfsA1jl20MeOoaFAHw0VVhaub1RuCG
+	 do5Dr+sTc7WwCTQIVpYt8fsNhDcqOSdm5s+oDJdLBDR6TCmGCfLZrtPbcTL31Cp98l
+	 33Mx0ORvHPXEIEP6AnaQ6u2K2yq86AUW1tbVyFW2K2otIT70Y7GW5FvsKZZrg5L+bm
+	 yWOAqkw4sUcbQ==
+Message-ID: <sashiko-outbox-254488@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 01/12] ALSA: pcm: oss: Fix potential race between
+ mmap and read/write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261207152546.2367344-2-tiwai@suse.de>
+References: <20261207152546.2367344-1-tiwai@suse.de>
+ <20261207152546.2367344-2-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:36:45 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,58 +59,124 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.995];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
 
-Assure the all pending usages are gone before freeing the GUS timer
-instances.  Just an attempt to give a bit more harderning.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: pcm: oss: mmap_count checked outside params_lock in
+  read1()/write1()
+- [Medium] ALSA: pcm: oss: lockless mmap_count check in read1/write1
+  races with mmap
+--
 
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
----
- sound/isa/gus/gus_timer.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 6f15b434803aa97ac271c54e7dda58319f69e864
+Author: Takashi Iwai <tiwai@suse.de>
 
-diff --git a/sound/isa/gus/gus_timer.c b/sound/isa/gus/gus_timer.c
-index 14dcde138bc7..7b3225967131 100644
---- a/sound/isa/gus/gus_timer.c
-+++ b/sound/isa/gus/gus_timer.c
-@@ -170,11 +170,11 @@ void snd_gf1_timers_done(struct snd_gus_card * gus)
- {
- 	snd_gf1_set_default_handlers(gus, SNDRV_GF1_HANDLER_TIMER1 | SNDRV_GF1_HANDLER_TIMER2);
- 	if (gus->gf1.timer1) {
--		snd_device_free(gus->card, gus->gf1.timer1);
-+		snd_device_free_sync(gus->card, gus->gf1.timer1);
- 		gus->gf1.timer1 = NULL;
- 	}
- 	if (gus->gf1.timer2) {
--		snd_device_free(gus->card, gus->gf1.timer2);
-+		snd_device_free_sync(gus->card, gus->gf1.timer2);
- 		gus->gf1.timer2 = NULL;
- 	}
- }
--- 
-2.53.0
+ALSA: pcm: oss: Fix potential race between mmap and read/write
 
+This commit moves the atomic_inc() of runtime->oss.rw_ref before the
+substream->mmap_count check in snd_pcm_oss_write1() and
+snd_pcm_oss_read1(), decrementing rw_ref again if mmap_count is non-zero.
+
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 35a5fa67d6f9b..21c6a7dbccc6e 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
+> @@ -1409,10 +1409,12 @@ static ssize_t snd_pcm_oss_write1(struct snd_pcm_=
+substream *substream, const cha
+>  	ssize_t tmp =3D 0;
+>  	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> =20
+> -	if (atomic_read(&substream->mmap_count))
+> +	atomic_inc(&runtime->oss.rw_ref);
+> +	if (atomic_read(&substream->mmap_count)) {
+> +		atomic_dec(&runtime->oss.rw_ref);
+>  		return -ENXIO;
+> +	}
+> =20
+> -	atomic_inc(&runtime->oss.rw_ref);
+>  	while (bytes > 0) {
+>  		if (mutex_lock_interruptible(&runtime->oss.params_lock)) {
+>  			tmp =3D -ERESTARTSYS;
+
+[Severity: Medium]
+Can snd_pcm_oss_write1() still race with snd_pcm_oss_mmap() because
+substream->mmap_count is checked outside runtime->oss.params_lock and
+never re-checked after acquiring it?  The same applies to
+snd_pcm_oss_read1().
+
+In this patch snd_pcm_oss_mmap() does not inspect runtime->oss.rw_ref at
+all.  Even after commit "ALSA: pcm: oss: Disallow multiple mmaps" and
+commit "ALSA: pcm: oss: Prevent mmap while reading/writing" add
+params_lock and an rw_ref check to snd_pcm_oss_mmap(),
+substream->mmap_count is not incremented until the end of
+snd_pcm_mmap_data(), after snd_pcm_oss_change_params_locked():
+
+CPU0 (mmap)                       CPU1 (write)
+snd_pcm_oss_mmap()
+  mutex_trylock(&params_lock)
+  atomic_read(&rw_ref) =3D=3D 0
+  snd_pcm_oss_change_params_locked()
+                                  snd_pcm_oss_write1()
+                                    atomic_inc(&rw_ref)
+                                    atomic_read(&mmap_count) =3D=3D 0
+                                    mutex_lock_interruptible(&params_lock)
+  snd_pcm_mmap_data()
+    atomic_inc(&mmap_count)
+  mutex_unlock(&params_lock)
+                                    snd_pcm_oss_make_ready_locked()
+                                    __snd_pcm_lib_xfer()  <-- active mmap
+
+Once CPU1 acquires runtime->oss.params_lock, it prepares the actively
+mmapped stream and can accept partial writes into runtime->oss.buffer
+instead of returning -ENXIO.  For mono streams (the OSS default,
+runtime->channels =3D=3D 1), __snd_pcm_lib_xfer() does not reject
+SNDRV_PCM_ACCESS_MMAP_INTERLEAVED, so it transfers directly against the
+mmapped DMA buffer and advances appl_ptr concurrently with userspace mmap
+access.
+
+Incrementing runtime->oss.rw_ref before checking substream->mmap_count on
+an already-mmapped stream can also transiently cause a concurrent
+parameter ioctl in lock_params() to observe rw_ref !=3D 0 and fail with
+-EBUSY.
+
+Re-checking substream->mmap_count after acquiring runtime->oss.params_lock
+in snd_pcm_oss_write1() and snd_pcm_oss_read1() (as snd_pcm_oss_sync()
+does later in the series) would close this window.
+
+> @@ -1519,10 +1521,12 @@ static ssize_t snd_pcm_oss_read1(struct snd_pcm_s=
+ubstream *substream, char __use
+>  	ssize_t tmp =3D 0;
+>  	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> =20
+> -	if (atomic_read(&substream->mmap_count))
+> +	atomic_inc(&runtime->oss.rw_ref);
+> +	if (atomic_read(&substream->mmap_count)) {
+> +		atomic_dec(&runtime->oss.rw_ref);
+>  		return -ENXIO;
+> +	}
+> =20
+> -	atomic_inc(&runtime->oss.rw_ref);
+>  	while (bytes > 0) {
+>  		if (mutex_lock_interruptible(&runtime->oss.params_lock)) {
+>  			tmp =3D -ERESTARTSYS;
+
+[Severity: Medium]
+Without a memory barrier between atomic_inc(&runtime->oss.rw_ref) and
+atomic_read(&substream->mmap_count), can weakly ordered architectures
+reorder the load of substream->mmap_count before the rw_ref increment?
+
+Both snd_pcm_oss_read1() and snd_pcm_oss_write1() use void-returning
+atomic_inc() followed directly by atomic_read(), which are unordered under
+the Linux kernel memory model.  On architectures such as arm64, powerpc,
+and riscv, the load of substream->mmap_count can occur before the store to
+runtime->oss.rw_ref, allowing concurrent mmap() and read()/write() to both
+succeed instead of returning -ENXIO or -EBUSY, and letting
+__snd_pcm_lib_xfer() access the mmapped DMA buffer on mono OSS streams.
+
+Checking substream->mmap_count under runtime->oss.params_lock (or adding
+smp_mb__after_atomic() paired with ordering on the mmap side) would
+prevent this reordering.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207152546.2367=
+344-1-tiwai@suse.de?part=3D1
