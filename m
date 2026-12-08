@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.6.210.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729450;
-	b=uMntRjUkFidfJJsZg00YeizD9wIBQZpm2lkkfJJ8jMEs7IpMMo5KWvxex/wuVoA1z4BA
-	 rBPNLHHGHi0Q0v2ak1CUr9C5nX/e2YlpJI+bTL9svZUjEseWHQYB486O9oMv+yvBMrXRZ
-	 /rHuYMDMNKDKg/qNVNvOhREKuEqXDG3HVreRqKH9O98j4hU63bCYc+3olCLyemt7fgbCV
-	 v41HHVo1sBvDjAoUqaS4bOtplAjWpBchks7+JMFTCTTcNFFLlhlYeviOtxum8uQpSNxtZ
-	 lNRw8Xs/x7EPheUkTJ86gm3Iu4pn2CClHlggtcXl4WozWTa0+N0K2R/3w7FHQAUYvpw==
+	t=1796729656;
+	b=LMdIS+INVZdBfdKB3a0KVcCvXL6wxRgnzwJ3Hw3vRGjBLIZ6jSLD3EM1sewz1k7/XzCW
+	 84dRIZp0dwK4mMPLi4YEI6tFqLYZQZsDq5KimXQaOfdiUt83Zk6Y21GTvJ4yEHfcWAyHF
+	 FWhG9+w3uV/nVsjyv4OWT+vBd3g39eQVcoenuRp2XBchbf1AOIb5Lhd5/SB0g+x13lJ/u
+	 BvR69ZZYcXgKjRuNNAGA9qChcHgR8XK1sVXxEvrAIPqGxkpxoH7wvvSgNvDoIIluChGAk
+	 fxANTUJ92pk6T3xc4neICgOEPJqDYXA7EFZ/VmX/j7N5BgSwZ1N1g1pZoopm89ocR9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729450;
-	h=DMARC-Filter:Received:X-Sender:X-Auth-ID:X-SMAIL-MID:X-SMAIL-UIID:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer;
-	bh=DnoL2Vx5Kk6bEUi4NsqeScHI/MIj9JxLBZEHOKklqso=;
-	b=zoUfcv0QPLgyhJsT0YFibiAGAhsrfsg81ki9m4gq/QjPurb4I66Lw6xoI1ahXuWyOuIt
-	 /tneXp5rZvegZgJm6Ng56CnQ1l4oQ0w0bbHKXk/xTYk4IO+5/RI9ZlD+E4DvoeIHI9FHO
-	 1Q3PGZgS/OBf+KCm2JLiY2iSEVbf2UbkFF9Iz1OnAQUYcFNxbmLhjQ2/o26X/67LFuZ3h
-	 tnpIgQoz620bsq52i5fn7dpx8o9TV09WUEUi0IXIj2Lw0maJwhtaJeFm0TzwxUeFp/8CE
-	 DMKrJhtF19oARLv0wMUm6yG/BlY6qMqxivnNbr+hKzBeEVUvJkJfG8HACxBnzBI1FzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=wOMwApWdTgenUKop6Utj3/4CrZwMhmsnee9CijS9TIg=;
+	b=PZlLRlK+M14qqdJS6+i+O3d4RpvZw/6AISs8FybHmqGohKGMQdv7jsLlajHhAJ33iQBZ
+	 BBFDZM+3mSZ5G4FrJH4EIsm9Q5E/1GBowPMqIKX5HD5jmDv/Oom0uL8fDV4peI3UXAJTa
+	 Z9vjHo7QWnOADKdkZ1Ub6z2Wd7lzsag3XgYlbmkBtBabg63BavhfktZM/qB9ipsycI6ju
+	 kIMpLCj00YEwF2lpx1APK3qC7VoxQOjpB6gpWmwGWroBtZJ7xafhZ4tEXDR6l97Zu43Wz
+	 lv8sd+2gB5mLMtO8fznSioC1iipkSBy0fKDk2eU5i1KVZgE2S1DuEY922CQnGj/N6jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=everest-semi.com;
-	spf=pass smtp.mailfrom=everest-semi.com;
-	arc=none smtp.remote-ip=183.6.210.30
-Received: from smtp-hn-210.30.sina.net (smtp-hn-210.30.sina.net [183.6.210.30])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cELagRU9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109D606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1109D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=everest-semi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everest-semi.com
-Received: from unknown (HELO zy-virtual-machine.localdomain)([58.38.107.94])
-	by sina.net (10.34.252.24) with ESMTP
-	id 6B17EA55000007B4; Tue, 8 Dec 2026 19:30:32 +0800 (CST)
-X-Sender: zhangyi@everest-semi.com
-X-Auth-ID: zhangyi@everest-semi.com
-Authentication-Results: sina.net;
-	 spf=none smtp.mailfrom=zhangyi@everest-semi.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=zhangyi@everest-semi.com
-X-SMAIL-MID: 3DCA05DFDB794109B6A3E04B45121F9F
-X-SMAIL-UIID: 3DCA05DFDB794109B6A3E04B45121F9F-20261208-193033
-From: Zhang Yi <zhangyi@everest-semi.com>
-To: linux-sound@vger.kernel.org,
-	broonie@kernel.org
-Cc: tiwai@suse.com,
-	Zhang Yi <zhangyi@everest-semi.com>
-Subject: [PATCH] ASoC: codecs: ES8389: Fix CSM_JUMP write condition
-Date: Tue,  8 Dec 2026 19:30:05 +0800
-Message-Id: <20261208113005.8038-1-zhangyi@everest-semi.com>
-X-Mailer: git-send-email 2.17.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9A1606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:34:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cELagRU9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DDC1F0092B;
+	Tue,  8 Dec 2026 11:34:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796729656;
+	bh=wOMwApWdTgenUKop6Utj3/4CrZwMhmsnee9CijS9TIg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cELagRU9XECqtIwtHvQ7BxU3s+brf4caa4h1vfHJPu5sg39Rq7gpW4vTrFrSrHgiG
+	 wW0hG3EweeBknzkSg6j6uSam7ECRlGpBXqwfDlRKWdbnNHeMtpC8CnToG7przAMUNr
+	 NzjDKCXhPlFxKav7dp+12ILMmbHz7i0drbPoffQuUuP6Egf1diJ91sT2BQm0l+vaP7
+	 v48FqG9My2wpDNcjqfwZD7KP9LGB6HoozGIrfcoWucf+IBGAawkASitbpb7eUDncMj
+	 r4gmwShrpiqSVhbh8OeBBejwlL8hJd6Y5Tuw44zL3hfpDPGBnqKdQ2tm1iJT+Ac5wX
+	 4O4onw7lvuCOg==
+Date: Tue, 8 Dec 2026 11:34:11 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Qianghua Wang <qianghua.wang@senarytech.com>
+Cc: linux-sound@vger.kernel.org, alsa-devel@alsa-project.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	bo liu <bo.liu@senarytech.com>
+Subject: Re: [PATCH v4 0/1] ASoC: factor Senary SDCA helpers out of sn624x
+ (step 1)
+Message-ID: <dd19f078-aa28-44a4-85c9-2c3e4e8d5df5@sirena.org.uk>
+References: <20261208092132.764704-1-qianghua.wang@senarytech.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -56,34 +63,42 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="uoWYpbCKafovikWf"
+Content-Disposition: inline
+In-Reply-To: <20261208092132.764704-1-qianghua.wang@senarytech.com>
+X-Cookie: Vax Vobiscum
 
-ES8389_CSM_JUMP should only be written when ES8389_CSM_STATE1 is not
-ES8389_STATE_ON. Commit e41691f44469 ("ASoC: codecs: ES8389: Modify the
-startup configuration") moved this write outside the condition, so it is
-executed unconditionally.
 
-Move the ES8389_CSM_JUMP write back into the condition.
+--uoWYpbCKafovikWf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: e41691f44469 ("ASoC: codecs: ES8389: Modify the startup configuration")
-Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
----
- sound/soc/codecs/es8389.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Tue, Dec 08, 2026 at 05:21:31PM +0800, Qianghua Wang wrote:
+> v4 respin per Mark Brown and Pierre-Louis Bossart: factor shared code out
+> of the in-tree SN624x driver first, then add SN622x in a follow-up series.
 
-diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
-index 040ee141318a..c5362f4a60c1 100644
---- a/sound/soc/codecs/es8389.c
-+++ b/sound/soc/codecs/es8389.c
-@@ -873,8 +873,8 @@ static int es8389_mute(struct snd_soc_dai *dai, int mute, int direction)
- 		regmap_read(es8389->regmap, ES8389_CSM_STATE1, &regv);
- 		if (regv != ES8389_STATE_ON) {
- 			regmap_write(es8389->regmap, ES8389_DAC_RESET, 0X02);
-+			regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0xE4);
- 		}
--		regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0xE4);
- 		regmap_write(es8389->regmap, ES8389_RESET, 0x01);
- 		regmap_write(es8389->regmap, ES8389_CLK_OFF1, 0xC3);
- 		regmap_write(es8389->regmap, ES8389_ADC_EN, 0x8F);
--- 
-2.17.1
+Please don't send cover letters for single patches, if there is anything
+that needs saying put it in the changelog of the patch or after the ---
+if it's administrative stuff.  This reduces mail volume and ensures that=20
+any important information is recorded in the changelog rather than being
+lost.=20
 
+--uoWYpbCKafovikWf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsX6zIACgkQJNaLcl1U
+h9AAvgf/flOU7Xz+9II4ECofdP6cBvc0HbvBJ2GgasTtg6jQwdb/JCkMT0HDg02/
+jPM+NMua+PKygtnjFp8Mhq4iqWN+j72D1WvqNlVHF+aHwewPKe0q1thR8p2x6/LW
+5vt5jnAVYJMECvPFbvhJhOGf0lLI3/zWIANF5F5U/7CW+N3wTSbnW+6DWHnDNvd+
+zzi4DEV67bVcf7Z6/pABpjw1a6qKsd5SICp8l55zE1m+RF/hjFoUPbkUIApuqEpR
++fIFPTjCy96UWiHhD5HuJMRTrKheCC1Tq+f/YDjpQFjTXMppocjaVUH7n4LFgySK
+rENT2AEaY28woKdriHpLAv2j4w3lNA==
+=LEJ9
+-----END PGP SIGNATURE-----
+
+--uoWYpbCKafovikWf--
