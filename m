@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738216;
-	b=cy7bjxqpbKpT/gF3JcFy6BKO5Q0kYTAztdE94ramrBgoKQtVFV8koPHxVmpfMbRO9Kxt
-	 JitCCBgUNUYyOFB9juKnoVzTJr/7LKWcCkYlUJQ6cp+x6ouWkieKsU1Zque8GS+GNLjTS
-	 0bMyjDSBdOS/kuCaMBP36+23qjHC6Uz8PSEZqaKaOyGruwJE3aePIrpiXETJzkRygYm9V
-	 eI2ntuzHAorYGSnaDj8OgwCcWbmEeGh1JanPW7hXEy52wDK20Nj8VRe7nl+ADCVrB3D2v
-	 UL1IWnzgg0PIgBQ3dBQr5mEm/Npr6bHRDHCNXxwTrmNqoctLbhtWI/9+jO+wnINf3TA==
+	t=1796738393;
+	b=BhacdTUR2qhKf0SiwipkNvWxIKmMT+VVqxHicxNjSAxBApX54lSlw0q5kM7n58LWZ0zE
+	 t+q7986KAfTDVa0hSCd2+aLT4572bIMtWsD2dFjwYEMRKLQLQhoWxnWWM1fEhrdJ4/5wC
+	 C70FyzZSiERWbngAkY65h/ltheQeRUQIIZFOe13OVY86WiMVQ9zMEcYAwRVEikMvbs+86
+	 uhcfDTGbHJDin4LhZDEhfUnuK77MZI0iyo8EuE1JEtIBwneLodP66YwtVoELrzdtACK8e
+	 /P3BsTTMpS9QuSDyRSp4OFLDwblLt2AoJWdl1oTFks7mrdeVhad37KoTrGqsxtrTP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738393;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JP7C4oJ/MhLi6CZoZoIIskk+eLNZLblded+sclaMRQo=;
-	b=TeEu2oUOn5OInBJz18fhUccuF9GzM3o/5SB/dBW2hvLpX0JoHvpQ/WrE9/S3AcwEDomk
-	 taEmI0WU+6fgU2kZQJSpVDWL5w67vIWiZ7CHBOhD16praM7pC3oUAn/E7li2bvL0T7Dxk
-	 JZqDOvM/zmtY75Pnqr42AE50EjMMcUL1kjCKSwT6zD3ziS3V3E1qa2FJLuzefIV2L0z9k
-	 fq1QtjrRYdK1KfsokjxtsrAbhEc2kTMnWQEYO8iis8nh1l624NIQORJq5mRIqxSooN3ln
-	 5VLMPGzF/qYNHWM9IEwPgv4SD3T8C9ShHwGqg7QkFPT1iI/X6f1PtpKsU1HQ7r/gZxQ==
+	bh=ySRFNnETg303Zs4ZeJ7Iz6UieCpx1dQxoGAIsqITWBM=;
+	b=TqgrPhBJ32/GvBqWuP8SkmB+TOmArjPZcxPeipFju/objTfd1gkhTnY3zhbHUHzKraaU
+	 NVdespMDOz6lhG8GBVJLTeFzyKrSoVHfk7OPDEIG23Nsg8WTklUCj+LKsfVUd+C/xIKgZ
+	 OQUye2Vb0Pu/lW10QFDZhqs+TB36HRrITZVDPJSU1Aw/LLGJH3RwpcENX3rFfL/C+xCLS
+	 Tl/5BTQJGWHKqnNeBfb6XHMVN6tliqv4sydHu+oGE9+lNN9ydEBKWcpuXbeaslGjGywD8
+	 j+w80BP6CnkhTfmAyG5C6EoviFc2JxhY4r3dPJ+slonAUThJysBgqmjmCQspwcP2hjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf4wlKq4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKp7g7rx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164E3606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 13:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9027F606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 13:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf4wlKq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFF61F00A04;
-	Tue,  8 Dec 2026 13:56:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKp7g7rx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E26D1F0092B;
+	Tue,  8 Dec 2026 13:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738215;
-	bh=JP7C4oJ/MhLi6CZoZoIIskk+eLNZLblded+sclaMRQo=;
+	s=k20260515; t=1796738393;
+	bh=ySRFNnETg303Zs4ZeJ7Iz6UieCpx1dQxoGAIsqITWBM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hf4wlKq4bOXgwKQhXs11vBcLqPjNpUkVSjw1QHWYd503sBP+WcF8gkx1fSkzLOKWb
-	 wDWwLdD8qT5qfvm88Gb7K+V7ecdC7Mx4cLQmN6Mmw4ijDs7jxnWPmeleFa0V3RlZiS
-	 goHZaZIe7Dq6hh3R9O/xqeAhqcaLP06bGzsJGINtMJCt6b+m7VGP9DOSlg25swKuXO
-	 +gUc/7bRz5zOrMfpgGSjhBcjdb42WStRRMhglBvfzIVvbWqmmozIpgEzE0po5fhZR7
-	 +e0XtnTRy2pg/vO5iL9UtCYtU4I2N2F+7dHqbuhRmV2F5PEVgKKqDb+Z7vZHTmDz7D
-	 SXMNb8AYNMr0Q==
-Message-ID: <sashiko-outbox-256686@kernel.org>
+	b=UKp7g7rxxHuOl/naOBDeLXj5W/RL3V+K74D4pythW+Ool2ZOW6hz0AFRsAadrrB8W
+	 y8m5FS67V3RrlExj5CmSH/JBAHpDigUM6BkixISaNbkVyeovbkZqhW1TtYb6X3aAYl
+	 PblPjZEHXrs+kuKCbAOdt0SjTxFhxeYsSprGv4Y6x0W6SwT484iBNPi0kDP3TKPMVD
+	 mRo6q7NRcXfFCRV9hKGTNXmv8db1pfQNwyP1WWo1BUlHy+hc+Q1XrHxTVdmGERkeYB
+	 cqLOUw3hnwhKPFhpVfQZWzeLywoEGhZOcPDFMYbMZIaVGhv/gVneLzqIaEBgnS58tJ
+	 9TYeCff0Z4hyQ==
+Message-ID: <sashiko-outbox-256698@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
+Subject: Re: [PATCH v2 2/2] ASoC: SDCA: class_function: mark PDM data-port
+ terminals
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208134543.76920-2-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261208134543.76920-3-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261208134543.76920-2-srinivas.kandagatla@oss.qualcomm.com>
+ <20261208134543.76920-3-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,40 +61,68 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:56:55 +0000
+Date: Tue, 08 Dec 2026 13:59:52 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: SDCA: sdca_asoc.h uses bool without including
-  linux/types.h
+- [High] ASoC: SDCA: PDM stream leaves PCM bps in
+  class_function_sdw_add_peripheral()
 --
 
-commit 8ddd7231b78c648f0a488e93195731883b140840
+commit 76923f7a49ad527fd9c3b708bab71a090b313b3d
 Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
+ASoC: SDCA: class_function: mark PDM data-port terminals
 
-This commit adds and exports sdca_asoc_dai_is_pdm() to check whether an ASoC
-DAI is backed by a PDM SDCA terminal.
+This commit sets sconfig.type to SDW_STREAM_PDM in
+class_function_sdw_add_peripheral() when the DAI corresponds to a PDM
+data-port terminal.
 
-> diff --git a/include/sound/sdca_asoc.h b/include/sound/sdca_asoc.h
-> index 599a72f335153..99c39b5944e3f 100644
-> --- a/include/sound/sdca_asoc.h
-> +++ b/include/sound/sdca_asoc.h
-> @@ -112,4 +112,6 @@ int sdca_asoc_pde_poll_actual_ps(struct regmap *regma=
-p,
->  				 int from_ps, int to_ps,
->  				 const struct sdca_pde_delay *pde_delays,
->  				 int num_delays);
-> +bool sdca_asoc_dai_is_pdm(struct sdca_function_data *function,
-> +			  struct snd_soc_dai *dai);
->  #endif // __SDCA_ASOC_H__
+> diff --git a/sound/soc/sdca/sdca_class_function.c b/sound/soc/sdca/sdca_c=
+lass_function.c
+> index d0b8662133faa..952733f3d2c2b 100644
+> --- a/sound/soc/sdca/sdca_class_function.c
+> +++ b/sound/soc/sdca/sdca_class_function.c
+> @@ -142,6 +142,9 @@ static int class_function_sdw_add_peripheral(struct s=
+nd_pcm_substream *substream
+> =20
+>  	snd_sdw_params_to_config(substream, params, &sconfig, &pconfig);
+> =20
+> +	if (sdca_asoc_dai_is_pdm(drv->function, dai))
+> +		sconfig.type =3D SDW_STREAM_PDM;
+> +
 
-[Severity: Low]
-Should include/sound/sdca_asoc.h include <linux/types.h> now that it uses
-bool?  The header has no #include directives, and under -std=3Dgnu11 bool is
-defined in linux/types.h, so standalone headercheck builds fail to compile.
+[Severity: High]
+Does leaving sconfig.bps at the PCM container width here still fail bps
+matching in sdw_config_stream()?
+
+Unlike what the commit message describes, sdw_config_stream() does not
+inspect SDW_STREAM_PDM and unconditionally enforces bps equality:
+
+drivers/soundwire/stream.c:sdw_config_stream() {
+    ...
+	if (stream->params.bps &&
+	    stream->params.bps !=3D stream_config->bps) {
+		dev_err(dev, "bps not matching, stream:%s\n", stream->name);
+		return -EINVAL;
+	}
+
+	stream->type =3D stream_config->type;
+    ...
+}
+
+snd_sdw_params_to_config() stamps the PCM format width (such as 16 or 32)
+into sconfig.bps, which sdw_stream_add_slave() records on stream->params.bp=
+s.
+When qcom_swrm_stream_alloc_ports() then calls sdw_stream_add_master() with
+sconfig.bps =3D 1, sdw_config_stream() returns -EINVAL and skips master por=
+ts.
+
+sdw_config_stream() also overwrites stream->type with each later caller's
+stream_config->type.  Should this branch also set sconfig.bps =3D 1 for PDM
+terminals, or is a matching SoundWire core change in sdw_config_stream()
+missing?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208134543.7692=
-0-1-srinivas.kandagatla@oss.qualcomm.com?part=3D1
+0-1-srinivas.kandagatla@oss.qualcomm.com?part=3D2
