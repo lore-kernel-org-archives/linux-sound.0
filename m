@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751080;
-	b=peYsNydk6bf+XZpxVrNFrG9mbSgcidmtqo+hpbw0WoS99XqVgYQLpbsK9FZ7TusC3leJ
-	 q7NMm+AwtjeiW5Rbal8mxMDqr7HDpitJigvIvkYsKTogy9wXHJN7vDfhqNqkfX+PFCqBk
-	 pYIQd/Tigs4+1bVqUD04hbxQ/ge0sHlcTI+LX0WsXV1jUJBAKTuaDWR6LXVwHuEnqm0NG
-	 nr6PMo9D01QLB0POzJlHSMag/UvBNXainAkogiwsdMAppWJyfMns2+14ryLkrknN+ytFs
-	 r4tvfLIFbwxcUdLWeB+EndDvf1M5Ns1MMRkLFHwm0Fed3+egTFXD+EFN7i8QwZJiXIw==
+	t=1796751298;
+	b=eNgiAVfAnPZ/lGbCoBZzCqLMSA6TxegR898KcVRrFq84Nfyz2D6+9ZCpv+WKdZ7kJw5A
+	 hDWzSp3mAF9G2kSmC6RviFlv1EyGzIZL6DX1lvw4QBIQ+wZG2LSTFb7Fp6gobPk5/3kdz
+	 kpktWlnH1+9ekfVTDGtJkKtOsCzGD2EyIwxgLAmK0CqL/eS0vJLzY1AF5rL1OOozP9YVJ
+	 F2TJWH/vuaeTACwThAZ7Yfj/Gky5VKBypLTevWuFbED6+nglcr3lullILPZj0jtdlVw3G
+	 qTSA8KfKsuClCUV5/tZnaRnsBj8ELBBc62Ye8KDWzTbIlmGcqiCLA8RyxtLGJPNg1rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751080;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p/Fk8hmixjzr5YD9aQ15pmsMEr1Fw5G4LMQPj3TGzhk=;
-	b=w4nUR8u7ws6mxXmwOSM0qz8eL8dFAJpCxsBaH/FbgYzewPyVND6bofT/hg+v0katQGey
-	 Qd1l4LpqhyIXlHEe8zyNrawPpiXPFAKzSBaIxlVoDNIZ+jydV859M2TMIFotHUeqZQ3PP
-	 OHV7dM+fdzBdfBz/LoT9boa1R2O17xvpwIjOGSSzqSpQrAHB5MMiZHdJynooDtqDp54EP
-	 TchxSz09IzZFsfS9/Zsjd5HAsxsU+8KoAs9Zy5qqHq+P0Dg9VQ4dxycg5FtOlTw2hYlHs
-	 m/7LW6iwxNcr7nuaDnsVS+pVQ8biWZgAAhiZr8lTEOhjO7bf/kNl771NIY0O4wg/Lug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751298;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=STqIycbtb5LvUIVRxxMOa/oFkh3r7083xiYbbdbxgSA=;
+	b=srkLFj+YjnrkX/Ox4qGJEhlkWA3fWW5wyYfxXgA3gv72fDXve5DPQLnBWAd6eAF/ycdx
+	 Q8z8QLN+914ERYd8LUSkBxJTpsQ4wKqU4gf4tLHJRh9wwHnhtzdDo5HwDhpgd7G1BHA29
+	 JNtUpg7SYuHeDdeZxnxzCEgS1536unFKXOzQrvYLfpR9wJgFfSCTDBgcAeOmyA+Y5K5oa
+	 Sq1sppVDrxSnTliBYVxeqC4TVceMXrxDC4+Tb7zot33j/VYKViZlTuFSrZNt80jJjtAXW
+	 d65sbZJF7s7wGT5I1jfVBa1LaHV2tKc3X4zaOFvbHsq4HUvF32qKR4A5V+00duUw/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoqdVvXB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="fXvXp/jF";
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A2F606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 17:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9608F606A31D;
+	Tue,  8 Dec 2026 17:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9608F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoqdVvXB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206D01F00936;
-	Tue,  8 Dec 2026 17:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751080;
-	bh=p/Fk8hmixjzr5YD9aQ15pmsMEr1Fw5G4LMQPj3TGzhk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YoqdVvXBpUFbGFVsPHVc08CgbAfaLjcc1Bv7MdVAfc1L58CSEYRj1cVeqoB9VI8el
-	 6CU0jFDP/DTzS33z6BtVfdqttIbHpdECwYRQDQRztWLcqZ6Tmd2n49HjcsjvGF4nHx
-	 dIHiz0x8tF8BotopC7wxwPRhuCTaRgeBmcXjsZpKUqTmG+EfjVc4RsXFnXhU3sA7c/
-	 9tLWXDGAryoPcZEddp9xRm8tDrZMBVhwSAt91TikMpH3bCus5wiX4VMV1i1+1nP1tU
-	 whEoBbslHNwDPSm7h0WJIxsxZgOxz7R8gQT38iZ/MDgM1GmJ+Pueofg6++9sCu0p1Q
-	 nBiRY59cDyyiQ==
-Message-ID: <sashiko-outbox-257179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: codecs: nau8310: remove unused variable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Manuel Ebner" <manuelebnerli@mailbox.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
-References: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=fXvXp/jF
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jkR1S67gTzMm3w;
+	Tue, 08 Dec 2026 18:34:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796751292;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=STqIycbtb5LvUIVRxxMOa/oFkh3r7083xiYbbdbxgSA=;
+	b=fXvXp/jFOGAfHnDmnSuFYgL1xu+3/oIrZomZmO4Dcgrs5kceZDZuMAMkijAP+BuOBkpAaA
+	9CyPn4O0CropKsF62fUAojjyi7NTEBz50JTIzwkmxm/41cGNQsYDXpzmBGgxvWz2YJ9BYL
+	7nNKKq+R7qTIoFS6WIEOsHc9lnsCcJR87gW5idkalzCgajJrrlQcwNG6HPFencafPBQNil
+	zI5LycyWdSZ0BqzYIE4jQnW42STlPcjGfPjUwFpFJk6YR1G326ujK9r1xkJlIfweVrX2KB
+	QHslTDwgC7sZIaPqe6XeEoR6yyxCXU7JkIbl8CYWACeH/8DIuxx4KOslRPZv0w==
+From: Manuel Ebner <manuelebnerli@mailbox.org>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: usb-audio: remove needless comparison
+Date: Tue,  8 Dec 2026 18:34:16 +0100
+Message-ID: <20261208173416.2310023-2-manuelebnerli@mailbox.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,50 +69,30 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 17:31:19 +0000
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: rxk5kf6tucpng9qr4564e11g5scpd43j
+X-MBO-RS-ID: 6d78a4627e7035e1f8b
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: nau8310: bare return in int nau8310_dsp_fw_load() breaks
-  build
---
+Reported by coccicheck.
 
-commit b664c2f2a8489af9fe55ebe21248814d2559a0df
-Author: Manuel Ebner <manuelebnerli@mailbox.org>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+---
+ sound/usb/pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-ASoC: codecs: nau8310: remove unused variable
+diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
+index 4d35c3e421..a01ea5575f 100644
+--- a/sound/usb/pcm.c
++++ b/sound/usb/pcm.c
+@@ -883,7 +883,7 @@ static int hw_rule_rate(struct snd_pcm_hw_params *params,
+ 		}
+ 
+ 		r = snd_usb_endpoint_get_clock_rate(chip, fp->clock);
+-		if (r > 0) {
++		if (r) {
+ 			if (!snd_interval_test(it, r))
+ 				continue;
+ 			rmin = min(rmin, r);
+-- 
+2.56.0
 
-This commit removes the unused local variable ret from
-nau8310_dsp_fw_load() and replaces "return ret;" with "return;".
-
-> diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
-> index 257b538f6b145..3351522dcf307 100644
-> --- a/sound/soc/codecs/nau8310.c
-> +++ b/sound/soc/codecs/nau8310.c
-> @@ -1311,7 +1311,6 @@ void nau8310_software_reset(struct regmap *regmap)
-> =20
->  static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
->  {
-> -	int ret =3D 0;
->  	struct snd_soc_component *cp =3D snd_soc_dapm_to_component(nau8310->dap=
-m);
-> =20
->  	snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
-> @@ -1323,7 +1322,7 @@ static int nau8310_dsp_fw_load(struct nau8310 *nau8=
-310)
->  	nau8310->load_fw_done =3D false;
->  	schedule_work(&nau8310->load_fw_work);
-> =20
-> -	return ret;
-> +	return;
->  }
-
-[Severity: High]
-Does this bare return break the build?  nau8310_dsp_fw_load() returns
-int, so returning without a value fails compilation under
--Werror=3Dreturn-type.  Since nau8310_codec_probe() and nau8310_resume()
-both check the return value, this should return 0 instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208172350.2308=
-855-2-manuelebnerli@mailbox.org?part=3D1
