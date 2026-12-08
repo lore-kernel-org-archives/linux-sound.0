@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730209;
-	b=j1Inl+cMzd4zKdr4FRTf0kEognbgUbk99pmeVLXWW4U9n7AUSgXa20FrF2ZxJORzFE6h
-	 XILFgLCKxQhuc/YxBk+Itss47jj/hzKKiHKJXWUDrqiBD31eElqZLJSBfSyfToNu84cvC
-	 ujGtZ1DKD8Po9PSnQz60TotJrl5FURQRnxGhQVeZaeyzjfkCj/1EWIHdq71kBk2pjAHBK
-	 mcgRE51oJSmAbgvyQ7dmH7YyUu+atzzbfgEj0RjowXC+nU8qiHdP3/sTHj4TUBVGze/Kv
-	 YBGrsuEDd2Ml3mp/0LOmd2JrK+FViqVBX3Y0hm0bxlvuNX55HJ16q5+gdA8IMjoVZCg==
+	t=1796730450;
+	b=DvtJlBRv/M5R3yprLQbgYqxbevhdicSUvZMB7RQB2XvEKntt5Eg5a/K+g1b3BI1G7hYk
+	 nvD3+3OW8D8oKJJ8vIa7lwgt6X7rY9GcwbNt5sDgkNq78blb4s8WOcIhAZPGfxKscUBAf
+	 7S7hhUGauXX4RCIa0TQZ+yOIK1lSFZ1NtaMMbYp9ltmGMwW0ozKyGerfGSPe4b5D57ppm
+	 EmkxvpBEILCkT0HEnxIg+prwOkRHZagrW5sXsgDSOBRlyEaQhW1M0tsImy53LxD1o70zH
+	 r+u9HLJB7/wUTa66BmC5qK6w3U5i2HS2wnib6ZPnKqbwrO5zbwVXeb4fZMMXo9BPRIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730450;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NEX7H81gEsc6P1b70+bjrUUV9H8I+9x3QSHCFw9JzvQ=;
-	b=mMbHhn9tV2CyyRGPkX7C3zTMlOBVHABf3NO4aOD/ItYqiiUcpjccXIvSEZE4nssENF82
-	 5hAsLw+IuZiAtisuuBGNEr/ReYwcSNOvxDE/ZGxcLy7J6Qf+W7l90Qqklk2zoqMdt54zc
-	 w9CJMCV1KvdliUg4hYT+Fvk2SgxAIi3JMnISltNmhTNmfjxh7qnhMXybf5lsa4cQgOUPu
-	 /955ZDpaSKcx3+3UBzIVMUStl4qqb+tN9kEzp7d9FOyDuO0tx9Ya0AjeZ/titaWeKJ8pJ
-	 xP07DFetCpEi8MUcOE5r3o8FsycWAcBbKQvFNeDMraRg9RnwmhnNH+dfvV2Ubx1roVg==
+	bh=W6VNO8fIz+/DLgc1cW1KLxnxYd/+sxszemW9e6ywSaA=;
+	b=JGSTRPUPeXLcJUVJjixbMtk8qNsw+LgJo5flQLAmuw0D4NMhfrFvYOxPBsImIFo6xNXQ
+	 pfnADNzRYj/+DpDQTA2tjv3Z05f64L8dCOG9LZwobHC4cnIskfw5ydoqIFo+8JBAtjWeL
+	 TGDmjclnRDpwhY+2oBnghTup3uRAF4Eh+xN+fJqaTjkD2Kym8p95WGDNGMuXAKg5b2Rw+
+	 eo6kPY3D/PsSmI7YPyA8RoYJ9xOHjSqpgSYalwl0nsCRPlEd7bZgGosLlCerFS+7mkiMs
+	 E7ceN0lNd/lhUxL38exJ6+W6/zu/6roECHVmo+6iIgCXBkZf8XXnXEe58SSvIAOJEyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRtBoYbR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5afrFcH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F456606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:43:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A1A606A32F
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRtBoYbR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C0D1F0092B;
-	Tue,  8 Dec 2026 11:43:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5afrFcH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1423B1F00936;
+	Tue,  8 Dec 2026 11:47:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796730209;
-	bh=NEX7H81gEsc6P1b70+bjrUUV9H8I+9x3QSHCFw9JzvQ=;
+	s=k20260515; t=1796730450;
+	bh=W6VNO8fIz+/DLgc1cW1KLxnxYd/+sxszemW9e6ywSaA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JRtBoYbRU58QPdYEqxfVJqcVjiBs0jGIcFK7MeejWdmuFYvG2CKGLHK2pGgmkT/eN
-	 ByIuRZ+XaUOdkmKlheGGNbUkSIpJ0LyqnRc2OuVEtU1uwSmILQ5tGkAJ5zBFxi4PKj
-	 iMYsCPPvS7QkYEapxLaAdQvHoNS1rjTgY0UKdjY2z8rgNwAyYmiHd5Nu2dO3LHDzM+
-	 jxK9CJgbmImszNS1PZjX6iRfeFGPJ2JI2dN5xRJE72fPxC1yeTCmdyz6ODZgnu7ulx
-	 BqsWQh+aWflJOqcIc7nS6vuTtBK4KRcbYkwcSe45jbWX+k5ajn59c/4wpf5vu50YqZ
-	 Bq8yBH8UQrc6g==
-Message-ID: <sashiko-outbox-256313@kernel.org>
+	b=a5afrFcHYZ9C1LS+nZlJuj0Lbx92huSyLCEIZ2J2jLVWk7PwKlfNubbNofUxYLPF4
+	 /s6XgI3h7cdu7i+jTeLDnDxB4h0hrDNCTrPnvGAFMTvKGxjiFE4oaSLClGPYnVxWdL
+	 VH14HPTcfEnr9zISSkcgLfAlq9vz4XAYrGlGPvWoffsab0wVha8jZ/O+x/oVS+ZBNr
+	 22x5QCYnVoqJVL4ljITxZprO7rHvME4f5RsnUr9+nhxi0UXvEYiPiJNM+3237tvUAb
+	 GSJ44QZxyC00t6jKc4cDY2x2f7S7WDfdiMaxX0V+3DyIGFLrRoE4WaSx7a6pp/GYE5
+	 wYIpnr4PzPr2w==
+Message-ID: <sashiko-outbox-256318@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] ASoC: Intel: bytcht_cx2072x: Disable jack detection
- on exit
+Subject: Re: [PATCH v2 3/4] ASoC: codecs: da7213: Use
+ devm_pm_runtime_enable()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wong Steve" <shyckless@gmail.com>
+To: phucduc.bui@gmail.com
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208111717.1433-2-shyckless@gmail.com>
-References: <20261208111717.1433-1-shyckless@gmail.com>
- <20261208111717.1433-2-shyckless@gmail.com>
+In-Reply-To: <20261208111315.58981-4-phucduc.bui@gmail.com>
+References: <20261208111315.58981-1-phucduc.bui@gmail.com>
+ <20261208111315.58981-4-phucduc.bui@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,80 +61,79 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:43:28 +0000
+Date: Tue, 08 Dec 2026 11:47:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: bytcht_cx2072x_exit() leaves cx2072x jack GPIO active,
-  UAF on unbind
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: da7213: unchecked pm_runtime_set_active() can leak
+  regulators
+- [Low] ASoC: da7213: commit message omits da7213_power_off() behavioral
+  change
 --
 
-commit c068449e92f85e558d5bd408033f1f9b8e308f5e
-Author: Suyuan Wang <stevewong@hust.edu.cn>
+commit cc1b65f6274898ad7d854cdcf3926871f24de5b1
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-ASoC: Intel: bytcht_cx2072x: Disable jack detection on exit
+> ASoC: codecs: da7213: Use devm_pm_runtime_enable()
+>
+> Replace pm_runtime_enable() with devm_pm_runtime_enable()
+> to handle runtime PM cleanup automatically and remove the
+> redundant remove callback.
+>
+> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 
-This commit adds a byt_cht_cx2072x_exit() callback to the SSP2-Codec DAI
-link that calls snd_soc_component_set_jack(codec, NULL, NULL) to disable
-jack detection on card unbind.
+[Severity: Low]
+Should the commit message also describe the change to da7213_power_off()
+and the move of pm_runtime_set_active()?
 
-> diff --git a/sound/soc/intel/boards/bytcht_cx2072x.c b/sound/soc/intel/bo=
-ards/bytcht_cx2072x.c
-> index 0a7e6d2e37cb0..ca7442fa5cfe5 100644
-> --- a/sound/soc/intel/boards/bytcht_cx2072x.c
-> +++ b/sound/soc/intel/boards/bytcht_cx2072x.c
-> @@ -103,6 +103,13 @@ static int byt_cht_cx2072x_init(struct snd_soc_pcm_r=
-untime *rtd)
->  	return 0;
+Beyond converting to devm_pm_runtime_enable(), the patch gates
+regulator_bulk_disable() on !pm_runtime_status_suspended(dev) and moves
+pm_runtime_set_active() ahead of devm_add_action_or_reset() to avoid
+double-disabling supplies on teardown.
+
+> diff --git a/sound/soc/codecs/da7213.c b/sound/soc/codecs/da7213.c
+> index 53ed58ca9ab29..43ce5765407e3 100644
+> --- a/sound/soc/codecs/da7213.c
+> +++ b/sound/soc/codecs/da7213.c
+> @@ -2165,8 +2165,11 @@ static const struct regmap_config da7213_regmap_co=
+nfig =3D {
+> =20
+>  static void da7213_power_off(void *data)
+>  {
+> -	struct da7213_priv *da7213 =3D data;
+> -	regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
+> +	struct device *dev =3D data;
+> +	struct da7213_priv *da7213 =3D dev_get_drvdata(dev);
+> +
+> +	if (!pm_runtime_status_suspended(dev))
+> +		regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
 >  }
 > =20
-> +static void byt_cht_cx2072x_exit(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct snd_soc_component *codec =3D snd_soc_rtd_to_codec(rtd, 0)->compo=
-nent;
+>  static const char *da7213_supply_names[DA7213_NUM_SUPPLIES] =3D {
+> @@ -2206,7 +2209,9 @@ static int da7213_i2c_probe(struct i2c_client *i2c)
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> -	ret =3D devm_add_action_or_reset(&i2c->dev, da7213_power_off, da7213);
+> +	pm_runtime_set_active(&i2c->dev);
 > +
-> +	snd_soc_component_set_jack(codec, NULL, NULL);
-> +}
-> +
+> +	ret =3D devm_add_action_or_reset(&i2c->dev, da7213_power_off, &i2c->dev=
+);
+>  	if (ret < 0)
+>  		return ret;
 
-[Severity: High]
-Does calling snd_soc_component_set_jack(codec, NULL, NULL) actually stop
-the jack GPIO from reporting to byt_cht_cx2072x_headset?
+[Severity: Medium]
+Can ignoring the return value of pm_runtime_set_active() leak the enabled
+VDDA and VDDIO supplies?
 
-In cx2072x_set_jack(), a NULL jack only disables the codec registers and
-never releases cx2072x->jack_gpio:
+__pm_runtime_set_status() can fail and leave runtime_status as
+RPM_SUSPENDED if rpm_get_suppliers() fails to resume a supplier during
+probe.  If a later step in da7213_i2c_probe() fails, da7213_power_off()
+sees the device as suspended and skips regulator_bulk_disable().
 
-sound/soc/codecs/cx2072x.c:cx2072x_set_jack() {
-    ...
-	if (!jack) {
-		cx2072x_disable_jack_detect(codec);
-		return 0;
-	}
-    ...
-}
-
-On machine-driver unbind, devm_snd_soc_card_bind_release() runs before
-jack_devres_free_gpios() due to LIFO devres order on card->dev.  This
-frees byt_cht_cx2072x_headset.jack before freeing the jack GPIO, leaving
-a use-after-free window if gpio_work or the shared IRQ runs.
-
-Unbinding the cx2072x I2C device triggers snd_soc_card_unbind() without
-unbinding card->dev, so jack_devres_free_gpios() never runs.  The freed
-cx2072x_priv (embedding jack_gpio) then remains referenced by a live IRQ,
-PM notifier, and delayed work.
-
-Also, cx2072x_disable_jack_detect() does not hold cx2072x->lock, so an
-in-flight cx2072x_jack_status_check() can re-enable
-CX2072X_UM_INTERRUPT_CRTL_E after exit.
-
-Neither cx2072x_set_jack(NULL) nor jack_free_gpios() clears
-cx2072x->jack_gpio.gpiod_dev, so rebinding bytcht_cx2072x while cx2072x
-stays bound skips snd_soc_jack_add_gpios() and breaks jack detection.
-
-This needs a companion change in cx2072x_set_jack() to call
-snd_soc_jack_free_gpios(), clear jack_gpio.gpiod_dev, and disable jack
-interrupts under cx2072x->lock when jack is NULL.
+Checking the return value of pm_runtime_set_active() and calling
+regulator_bulk_disable() on failure avoids this leak.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111717.1433=
--1-shyckless@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111315.5898=
+1-1-phucduc.bui@gmail.com?part=3D3
