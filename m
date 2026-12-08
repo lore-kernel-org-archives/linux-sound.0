@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745730;
-	b=vLWgyQjT3P7eYrAY/k8nHiXKgnN0siqRDEnBJiJEKsQEUkip7mM+zNE67QBDt41r6/q1
-	 f6l7e4HZEPCDDCFgJEBwxdFsf/f9AnzSVO7hgS+Q5roBLNL9LSrLejPOn5gr+0PrqtsBq
-	 DVdJ3zybWJPdyHd4O5+JbQArJfRTkCXTukCjIIYxTbNx6b+gliBNksAwL9UZjF/rdFAfs
-	 Ze5n0uvNd33j274dXsnIzLcwPnje3Tss1OuxjmGXUw1DWCiVFvwOgHNLMy9yFcLfRHGke
-	 ShS7HyBLOqWQOUkcOS2FCRykKr+uImM7y47WSz77J1MlL2x+e9E1KMVxATltisjcGBA==
+	t=1796745739;
+	b=2xWZLw6dJqY1AmlfWCc4xtOmyXRpLMebamIu0QaU80LeUeLEYsdFaUPuf+KaunRwhZ8N
+	 GWl837owfRjPjrtctTmzCRdVOQSet64oO8LdcuQRzJd87CXzpAHwdACtojsp6EUWR7jv7
+	 2Ran0xa1NL/sGH7usNKddc/FAKytmS8as8NIYW6G/hMe2N7vae9C/M/NpEoHiqCzM+DF7
+	 NWCi/j6EeCVJaxlW2b08HywsaT2D1yIP7rT2OZZUiw1TZDmuqAIcPbS+msZe18ynX3QN1
+	 gW1wz+8lKHrAsJ+DIdNpqRMw3aqhOol2zK8koJuA3wdnS8+QAXpFYKeZV4BMh5XWa4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
-	b=CSPk9mw5mJgSsV77Ep5zYHTRKNqn3G15YFgibwUBhe7XWud1ERofAK22dhUeLjKzydVU
-	 3fJM+Ypjoe+66+vakP/EdwNGrBjpATf8Mpa7RIBkXDQOpEgL/GO6kyrQJRnharCgro29X
-	 kaEB9Uwn9KU8/ieNBZUFLMLfCFpsUn/Hti/OIQazsacSssxN8DbTR5nUFNTThfHb1RbDU
-	 EEgIzC6qqbY4p3euFbRCqHPVRSQP2fJOnkYOYZ6JWJuaLWJ1lfh4klMcyGGY1TdK+ixvK
-	 tukJ7zvNo6cL8cnhc9WlR6HVaRcz/5JORiDqMsCDjOmdlc8Y0kN6zfZz/LYlNo7Jm1A==
+	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
+	b=kgIH+6qUjBFJxUVcdjGzV1kt0sYreVXi2EcAAOw50PRG5b0S6jigE7o2L1lra1Pmfhos
+	 SerQ4+J2s4tuyLEPJ8MYSwqvMlFAhTHL8p+4Z0fxnTbkSgitLjTmJ4DaKB8NFnBKpNmQE
+	 g4ST/U4CRoRjjwBvyH+W3fN/Vp+QktpX3UwZKPDcmJoYhham/vyqvPrKNOIJr91SKE+yr
+	 rMpTIoe/JzG27hAhvIqV5Phcb0tLffq60DN2BfXE/ixiSyUJbE3afPQqwX2vqZgK18i9D
+	 fHUk/GXbfduKRkvK2bQ493sBCT12uDvgLDvkRqfK3g4jzMKQNtJP7lJVNMWJEFNR3Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz5Cyp3H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGvU9JEh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F263960A2639;
-	Tue,  8 Dec 2026 16:02:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3C606A696;
+	Tue,  8 Dec 2026 16:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz5Cyp3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA411F00A04;
-	Tue,  8 Dec 2026 16:02:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGvU9JEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4823C1F00936;
+	Tue,  8 Dec 2026 16:02:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745729;
-	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
+	s=k20260515; t=1796745739;
+	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mz5Cyp3H+GCbZNxDKi08Dx6ysoHp9XO7Fph28yCG5Yj+fuzF6m3jxq1W91TE2g5gQ
-	 337TRTlI/SHM2wF05BrfTds9xnYzRS8kuoUHSs1ShJuYz/s4FBGCqIc1ZLSrKpzJja
-	 9goZ0Sj3JUwZnEJck7q60Jl2XPMfqnLoAou3xC4rUO/hOCESXvqK8Jr+opgvmN+HZ/
-	 ep12vXIl9h3uQxYnERETWD3HhbXH8rTe2nMNYZRykEUQEdRaMvqRIigFaVEIyhvKmu
-	 bD3E/vJECWvQTz0fJsBPf8sOUmrUFqqbZOFJnLerf0220PsHy7VpgMJEAdqdwMC6mF
-	 7dbzthYJ62thg==
+	b=RGvU9JEhfVqFoAMtfNHAcjsKRtWrL+fNIuDmGxmZPFXvpwtOsisJconnzNUDHB1tt
+	 fuwO7Fj3Gve0wTne7fF2V8i6IhVyadDV7d3m+j5/YPZeb12bl0oYjrS3NA9iepIe0D
+	 OXIfDTF9BCUqL9Fp5J4EziFaD1H5hs3aMsJGIeLyWsp34AvKwfV1/UUtAUq/zT/HYH
+	 2G8/yUFGHQNoPLDtVCnfOv3LJPT9D/oF1slKJr/EQUB+Zf0y7z7Ic0hThFaBu8MPN/
+	 7tAEnsKv24uqGNNzs5C7VkVQnT9ypT2GcBiY8QSUjO99b+/5NiEJDAEBzrmtXY5FzX
+	 q797NFVTZAaaw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 06/19] USB: Reject usbfs connect requests for unregistered interfaces
-Date: Tue,  8 Dec 2026 18:01:16 +0200
-Message-ID: <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
+Subject: [PATCH 14/19] cdx: Propagate DMA configuration errors
+Date: Tue,  8 Dec 2026 18:01:24 +0200
+Message-ID: <20261208-usb-fixes-v1-14-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,47 +97,32 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-USB core does not register DT-disabled interfaces, and an interface whose
-registration failed stays in the active configuration. USBDEVFS_CONNECT
-still asks driver core to attach a driver to such an interface:
+CDX reports successful DMA configuration when firmware setup defers or
+default-domain acquisition fails. Driver probing can then proceed without
+the required DMA setup or IOMMU ownership.
 
-proc_ioctl()
-  device_attach()
-    __device_attach()
+Return the configuration result so driver core stops or defers probing
+instead of allowing a driver to use a rejected domain.
 
-The interface has no driver-core private data, so the request
-dereferences a NULL pointer.
-
-Return -ENODEV for an unregistered interface. An interface claimed by a
-sibling driver keeps reporting -EBUSY.
-
-Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead of the driver")
-Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
+Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/devio.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/cdx/cdx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 101cb9425480..1491ba015bcd 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2366,10 +2366,12 @@ static int proc_ioctl(struct usb_dev_state *ps, struct usbdevfs_ioctl *ctl)
+diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
+index a118a89a7779..0a030bf52269 100644
+--- a/drivers/cdx/cdx.c
++++ b/drivers/cdx/cdx.c
+@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
+ 			arch_teardown_dma_ops(dev);
+ 	}
  
- 	/* let kernel drivers try to (re)bind to the interface */
- 	case USBDEVFS_CONNECT:
--		if (!intf->dev.driver)
--			retval = device_attach(&intf->dev);
--		else
-+		if (intf->dev.driver)
- 			retval = -EBUSY;
-+		else if (!device_is_registered(&intf->dev))
-+			retval = -ENODEV;
-+		else
-+			retval = device_attach(&intf->dev);
- 		break;
+-	return 0;
++	return ret;
+ }
  
- 	/* talk directly to the interface's driver */
+ static void cdx_dma_cleanup(struct device *dev)
 
 -- 
 2.56.1
