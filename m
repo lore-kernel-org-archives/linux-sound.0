@@ -1,65 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751298;
-	b=eNgiAVfAnPZ/lGbCoBZzCqLMSA6TxegR898KcVRrFq84Nfyz2D6+9ZCpv+WKdZ7kJw5A
-	 hDWzSp3mAF9G2kSmC6RviFlv1EyGzIZL6DX1lvw4QBIQ+wZG2LSTFb7Fp6gobPk5/3kdz
-	 kpktWlnH1+9ekfVTDGtJkKtOsCzGD2EyIwxgLAmK0CqL/eS0vJLzY1AF5rL1OOozP9YVJ
-	 F2TJWH/vuaeTACwThAZ7Yfj/Gky5VKBypLTevWuFbED6+nglcr3lullILPZj0jtdlVw3G
-	 qTSA8KfKsuClCUV5/tZnaRnsBj8ELBBc62Ye8KDWzTbIlmGcqiCLA8RyxtLGJPNg1rQ==
+	t=1796751358;
+	b=VSFBlrzMZH1kKdezXPdkK1uamxqA2diAYVlPXKVzkFt9GLnLFm0YnYhZuqS/uRQ2URLw
+	 RgJN5E7yshb6yRjzEq3Cy8jysAsEzPSUNEzaKSEqqL0Pqp1OuOhHpQln+xHAAafQo4Ho+
+	 Ih43Pyv470Xfx3uFsNaWIDSFKS0HOY69KlqTqiKqkWRoYT8URG7a3ZzFePdgyGcQ11jJA
+	 67LJY9E3wi8/sk4Ghn+ONGw28IMhJFWUY8j7JgEiOk/TqlpmoSjyU9bTPkE+tHnzIaEoH
+	 QoNb4qBL0ZLpoVL3vOHYUAUaDi6kz0rvmeEEBRNF+qcDaL3RSnTSD59zgO3En5PO5/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751298;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=STqIycbtb5LvUIVRxxMOa/oFkh3r7083xiYbbdbxgSA=;
-	b=srkLFj+YjnrkX/Ox4qGJEhlkWA3fWW5wyYfxXgA3gv72fDXve5DPQLnBWAd6eAF/ycdx
-	 Q8z8QLN+914ERYd8LUSkBxJTpsQ4wKqU4gf4tLHJRh9wwHnhtzdDo5HwDhpgd7G1BHA29
-	 JNtUpg7SYuHeDdeZxnxzCEgS1536unFKXOzQrvYLfpR9wJgFfSCTDBgcAeOmyA+Y5K5oa
-	 Sq1sppVDrxSnTliBYVxeqC4TVceMXrxDC4+Tb7zot33j/VYKViZlTuFSrZNt80jJjtAXW
-	 d65sbZJF7s7wGT5I1jfVBa1LaHV2tKc3X4zaOFvbHsq4HUvF32qKR4A5V+00duUw/Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751358;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Bc/+L+Zcrk8gnGBwQCdH9KU2jlqL5iLZNJ5tFIKkQtg=;
+	b=NLCionS3ohwuQAE7HQZHX0Nkrox4QXKJaQkmE3yHndgEanK3W+J9LPU5hYNT5ZWgRH6L
+	 zuB2u1N0Gz44fpfuYPfDP5xy/7i0mfMemhm6OAmcTvh9FcA3vGn5wPlLlr8xzz1RWT3is
+	 RXhigyCcTt0+7wAzLlIZdn/uCSqDQ0OmmBcO1FKKxY4FutfYITvGGaakLogQqnBcW+q52
+	 toFc4pLpB25M0Rn9AeZU7cyL/WjIrp60zO4XLU6EayUpExJQ/uax0RMk4QjcZATloQUSj
+	 vXaMtJGT3kzFyTBL6xkkPN847lgvXvuLvtnY7u26xG+oO1ECtYrzlDplSUYsBi5D+KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="fXvXp/jF";
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8SeFMAG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9608F606A31D;
-	Tue,  8 Dec 2026 17:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9608F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3278606A31D;
+	Tue,  8 Dec 2026 17:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=fXvXp/jF
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jkR1S67gTzMm3w;
-	Tue, 08 Dec 2026 18:34:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796751292;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=STqIycbtb5LvUIVRxxMOa/oFkh3r7083xiYbbdbxgSA=;
-	b=fXvXp/jFOGAfHnDmnSuFYgL1xu+3/oIrZomZmO4Dcgrs5kceZDZuMAMkijAP+BuOBkpAaA
-	9CyPn4O0CropKsF62fUAojjyi7NTEBz50JTIzwkmxm/41cGNQsYDXpzmBGgxvWz2YJ9BYL
-	7nNKKq+R7qTIoFS6WIEOsHc9lnsCcJR87gW5idkalzCgajJrrlQcwNG6HPFencafPBQNil
-	zI5LycyWdSZ0BqzYIE4jQnW42STlPcjGfPjUwFpFJk6YR1G326ujK9r1xkJlIfweVrX2KB
-	QHslTDwgC7sZIaPqe6XeEoR6yyxCXU7JkIbl8CYWACeH/8DIuxx4KOslRPZv0w==
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: remove needless comparison
-Date: Tue,  8 Dec 2026 18:34:16 +0100
-Message-ID: <20261208173416.2310023-2-manuelebnerli@mailbox.org>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8SeFMAG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD4B21F0092B;
+	Tue,  8 Dec 2026 17:35:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796751358;
+	bh=Bc/+L+Zcrk8gnGBwQCdH9KU2jlqL5iLZNJ5tFIKkQtg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=O8SeFMAGyLaZzywXvsGiGQO1frVLx9hUHH7Vfr/JlJ2AmFWGAvIdRsKKjHg2f7yEe
+	 R2+DRtZ3xl9o7ZhMTSpD0bTSMrpOqrjZTBVXq/fjaZEQFWT4Vrnd0RGtuo/Tn42xF/
+	 oF8Ud5E5nXz7cfpM7unquLDxonQ8HILJ4BRrRV2u91vQ2OEt+ss+oS0if9CxZobiWU
+	 HfENQ8I0ZSl3AELK8klb7xnq4xcMg/bBCsX6kgBdlA9gsLPbllVXMTrYNVNsg2dCT7
+	 68d/eUHWn3KTHK9MRueG1pZZLQT9qpKc5er+jnMtSGH0UgxAhrUSVIE7/R+2O8R7IV
+	 1zep7zaUggxBg==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,30 +49,42 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: rxk5kf6tucpng9qr4564e11g5scpd43j
-X-MBO-RS-ID: 6d78a4627e7035e1f8b
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] ASoC: codecs: nau8310: remove unused variable
+From: Mark Brown <broonie@kernel.org>
+To: Manuel Ebner <manuelebnerli@mailbox.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Neo Chang <YLCHANG2@nuvoton.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
+References: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
+Date: Tue, 08 Dec 2026 17:35:48 +0000
+Message-Id: <179675134864.6344.7913846705272059260.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=331; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=OhMnwT8Tfegbx8ZWYo5VI8un19kxrEGLs84WIOt20aY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl7H/HLBEPi5nztWFRjnTW9y86PduEt/gvPcj5KvVL7
+ hKxp89rOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRL50M/33in8Z3pq8863uU
+ Y5bXR57tCy5//qY0a8XGZsmN/3fnq3cw/Pf7IbLr8/Rjf5+dzeBQL/AvuGEb9mBRzPnvpgu1Xba
+ Gy/EBAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Reported by coccicheck.
+> Remove unused variable ret. Reported by coccicheck.
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
----
- sound/usb/pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @@ -1311,7 +1311,6 @@ void nau8310_software_reset(struct regmap *regmap)
+>  
+>  static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
+>  {
+> -	int ret = 0;
 
-diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 4d35c3e421..a01ea5575f 100644
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -883,7 +883,7 @@ static int hw_rule_rate(struct snd_pcm_hw_params *params,
- 		}
- 
- 		r = snd_usb_endpoint_get_clock_rate(chip, fp->clock);
--		if (r > 0) {
-+		if (r) {
- 			if (!snd_interval_test(it, r))
- 				continue;
- 			rmin = min(rmin, r);
+> -	return ret;
+> +	return;
+>  }
+
+Did you try compiling this?
+
 -- 
-2.56.0
-
+Mark Brown <broonie@kernel.org>
