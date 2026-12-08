@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747637;
-	b=IAAeKQDYBO46z8P4EaAd+NKViPdeOsm+yQVeFq7DDUUgyPfxvvYILosg0vVoKxYJxNV9
-	 bns3dTiJl8cdunF3n/WMSnhzPPsfDWIQjsiu0ZBw05yzgPVPsiPAD9sK8LNA44BVsp+4Y
-	 9XxKxlnkORiwyDe3bhKSgjP/VeJ+RizELComuNpL6vcYQC1vq0cSSKSF56P8rr0/uyTt3
-	 1Rxa1U8am/0LxJvSoFvPnQ13Rm62Y5BNNuNIn4/e0pVLRf9S1tO0kuAXVORJoXgM0R81q
-	 xydpjImoiieQCpBWqH8OmCG256G2dJ116Q5Q1KdBE5wGnbXcESNQUeRwcBSgf7DKZ/A==
+	t=1796747821;
+	b=Je0MZYvnR8OeHNSKtox+DofDP4Vmt4jTWWYkra7m1uYDrjGWFexeF/S17cdHrr6fgQKq
+	 WjjQshmv6aKfdtQs4DpxzJn9tTboQc/U1aqfYN8DTuQqxTF1dBQ225ttpyIBPTpbJ1Ywx
+	 ka9yhNwkO5AKdSdl7sp6I05LNJ04HPzbDd5m175UthyJi+jrwMsFFizr8xnhbwIWy6/up
+	 u7lylST120xclgHPZ4ewnI0Gdvrq99jFe7R6KQPAJS8IoAQKj6esCcit7XGqEE+W94HfK
+	 tG68VXOi1JLyaVoNmdo3JLGnCowfc+mZuuWIlKBLygjNx+R5E6uWtPps+Ah6q9yhfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747637;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xOUAS7PxTT1g8yQWypM9AIbStk3PyVyx3fRFFDfLQ5k=;
-	b=G6XLhwL+c2z91WOr9c0VuyeJcVtw5xG7YHf0NDACY8vbUeqY7itPSRFQeT2gEfNRnwXI
-	 ukpJfH0elC123ET1gVhtzZjRAtnItObFslkh+Q4LWhh+m9FHSGY/CCv4Qd2iKJK1K8pI1
-	 9g8NRg9YhH/ykdZ5bZaBLaKq2vq7hwbPcXV7QLYD7oyVzbu1eJwvUZzzBR+2xyrQLRcXx
-	 3b7tVbmUyfZ4VwMGHw0FoJM8PrJsY0xXMDaCOUhNuwmXuGDRPSk1VH0ld+s0HHpncbHcz
-	 fyuQUY0rBoH81FlHzH0K6jZ09dzQKJi5pTxLiV/mDGp1vmXKNd0H75N4IlqniMzbx5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=8HP7h5xChKQ6KVJe4dux8JGHOTxz9fSVvwu93vnFBoc=;
+	b=oT1dKTGeEcuGRTK9+XWbw+sNmoeqnfyOIG+cteMwZBQDzk6CDpYCg+LPq/j9lTT2KZ0g
+	 ZW5MRnUrSD6VL+XNivt5CQROZOkOYEfswqxXIyT1u8CUgy2m84t7S0avEMUnQHZhy78Wk
+	 MFIdKyBVE6VqbPoMxvV1WjbqlE8NjmXvliu5GnjntnikZ3agxhZgYoAkgTJLggpSrqyJE
+	 QcqV1kY9dZm3vIGIYAmq+9sC8Thc1BpixzcDWaET/i+Fdl6km8Tl79JupPa9oAG59nV3a
+	 crJ/f8pAQ80BlgAk02MoOk9D9e+EqEZMdyqEH2geDOp+YtA0l5iAfzM06axCvl4CxSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPDB5l7k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4er4668;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE99606A330;
-	Tue,  8 Dec 2026 16:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31224606A32D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 16:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPDB5l7k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8FE1F00A04;
-	Tue,  8 Dec 2026 16:33:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4er4668
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 942FA1F00A04;
+	Tue,  8 Dec 2026 16:36:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747637;
-	bh=xOUAS7PxTT1g8yQWypM9AIbStk3PyVyx3fRFFDfLQ5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HPDB5l7kVYF2DmefDxG6pAjuifcMAmUErpZ9ZJV0wGc9RQ1kc1AuaLrYgmakBNZi6
-	 76uUfo4iLMOqobJIxW1YMrgMU27kbYRQWGmKv3Q0Nc6F2RgtcVPVNrY/DvYYbHBFXs
-	 1/N7XoAcitelwEeuyjXl3+dccErvqA0qK/US0Gb1Ksj2YSIUttmsaDoJ8kVv7BuovD
-	 tu7hlhUFeZOiB5xH6w5G8ZqFu/noR1h7+BsJxSu9LICllCASIqjo6arWMgG/g6VM84
-	 L7QyS3TJIcmpC6FELVhcoATEiDmtysy42u0c4w8r21YGiYIxJVXaXRXErlR3mcOppE
-	 g8p5kL3u+mHgg==
-Message-ID: <sashiko-outbox-257038@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/19] USB: Release interface claims according to
- binding state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leon Romanovsky" <leon@kernel.org>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208-usb-fixes-v1-7-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <20261208-usb-fixes-v1-7-61674379a6f3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796747821;
+	bh=8HP7h5xChKQ6KVJe4dux8JGHOTxz9fSVvwu93vnFBoc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S4er4668CTN1uqDyE7OJ3ck16tDc0hG11QwjBFOQ8Y9jTc1tSOBp/y1tblIMw+vof
+	 YsLH5b6d69eqhahyKDRJgCMHZpI295a4NivaqGbqowIw90afCog/mI2luCSRVdR8Zv
+	 fNgE/irE3Fm0D1DeMWdYdvuSuhuwflRPNmzUUM7e/sp8VmmmlB+n9cqZe6BmWjT+qD
+	 FG+hhx4X1+Xge+B+3mV8aCXUXJvpopw3oA+JCUbCRz5h8XTCkBNlsPTzbyqHqRte93
+	 KOw9NyNW+FUuO7pQZM0+gtTLUqoREZp65EM9MOxDd0U/YaQxJkGi55jhkNnA78Pd8g
+	 4PdE8r8MfM4NA==
+Date: Tue, 8 Dec 2026 16:36:56 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	phucduc.bui@gmail.com, olivier moysan <olivier.moysan@st.com>,
+	linux-sound@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 0/2] ASoC: stm32: spdifrx: Fix control capture error
+ handling
+Message-ID: <3fd398db-43bb-4c58-b760-e557023e7963@sirena.org.uk>
+References: <20261208-upstream_spdifrx_patches-v2-0-a99668ea19f8@foss.st.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,61 +66,39 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:33:56 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kZ+aUrHxYsPUZgx6"
+Content-Disposition: inline
+In-Reply-To: <20261208-upstream_spdifrx_patches-v2-0-a99668ea19f8@foss.st.com>
+X-Cookie: Vax Vobiscum
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: missing WRITE_ONCE() clearing dev->driver in
-  usb_unbind_claim()
---
 
-commit ca20d807830ca08a879ef3543c480b48e6232c7a
-Author: Leon Romanovsky <leon@kernel.org>
+--kZ+aUrHxYsPUZgx6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-USB: Release interface claims according to binding state
+On Tue, Dec 08, 2026 at 05:23:12PM +0100, Olivier Moysan wrote:
 
-This commit updates usb_driver_release_interface() to check
-device_is_bound() instead of device_is_registered() under device_lock(),
-falling back to a new usb_unbind_claim() helper when the interface is not
-attached to the driver's bound-device list.
+> Changes in v2:
+> - Fix sashiko issue "kclk disabled before DMA stop"
 
-> diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-> index 735ae3310b45d..d902708416d06 100644
-> --- a/drivers/usb/core/driver.c
-> +++ b/drivers/usb/core/driver.c
-> @@ -612,6 +612,15 @@ int usb_driver_claim_interface(struct usb_driver *dr=
-iver,
->  }
->  EXPORT_SYMBOL_GPL(usb_driver_claim_interface);
-> =20
-> +static void usb_unbind_claim(struct usb_interface *iface)
-> +{
-> +	struct device *dev =3D &iface->dev;
-> +
-> +	usb_unbind_interface(dev);
-> +	dev_set_drvdata(dev, NULL);
-> +	dev->driver =3D NULL;
-> +}
+Please submit an incremental change for this, I've already queued v1 for
+CI. =20
 
-[Severity: Low]
-Should this use WRITE_ONCE(dev->driver, NULL) instead of a plain store?
+--kZ+aUrHxYsPUZgx6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Previously this manual unbind path only ran before the interface was
-registered.  Now usb_driver_release_interface() calls usb_unbind_claim()
-for any unbound interface, including ones already registered and visible
-in sysfs.
+-----BEGIN PGP SIGNATURE-----
 
-CPU0                            CPU1
-usb_driver_release_interface()  uevent_show()
-  device_lock(dev)                dev_uevent()
-  usb_unbind_claim(iface)           dev_driver_uevent()
-    dev->driver =3D NULL;               READ_ONCE(dev->driver) <-- data race
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYMicACgkQJNaLcl1U
+h9D3QAf+K7rz0OnJ9/BBf8CuTmdk3R0FasmFkKOgLbvCY/FU6ZPt153vM9g8lUKQ
+3HqzeL0eEsDbZF7sIPk1tJfVgXCLvGDGDjBOTAsU1WOziOMR/t4I4tI4blQOxb5f
+1xjhPZ/BMZ+jJAjKyKLp82aEZOMgzR9pucGffA5fEiYcKsawZLmlpt/T9pdnHY8H
+uKnr7FLDLLBAc+ApGf+Sm7ElCENZZNzuCX2xT5Y7HubB0NqXkctKFxfVWa6dROe3
+n9DUJ+Cm7BnGcR4GJ8Ka54drqyE0/kuFYMyS9w1qKaneTmJ+Dqc429RTKXpEQ4SU
+fBGaNExoO7+Cw3ak8NF16/xqVIpYXg==
+=oUPq
+-----END PGP SIGNATURE-----
 
-dev_driver_uevent() reads dev->driver without holding device_lock(dev), so
-a plain store here causes a data race and possible pointer tearing.
-Driver core's device_set_driver() uses WRITE_ONCE() on dev->driver to
-pair with these lockless READ_ONCE() readers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
-v1-0-61674379a6f3@nvidia.com?part=3D7
+--kZ+aUrHxYsPUZgx6--
