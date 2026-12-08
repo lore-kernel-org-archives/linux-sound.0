@@ -1,45 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743974;
-	b=0L8o+RIJjVv/zC5bwp1biGbKboF9IBgUiTICYs7sBP9Xk+ieykYJ2Ocdu+4QJmIpAYSq
-	 Pv4H4V22T+8ZwPQER6gjYzb5iwC44NqGF+1fG5iu0jo3aQ1hxHuo5MHAtLNo5ZQK81N+Z
-	 5+dupyzZN5aXrg/POWI+puKd3H3COzXTzDK4EAke0EWuzAvyd/eTEdVJoMQTDXke32k0V
-	 wUa63O+ovmIrkmKBsVIF23Fybs1S1Gc+QFl9M2F0Suh1LNxchFp0OsuxylHt4FLoVb59D
-	 pJrkY6vUMUb6GfAXs8j2pnLW/hHld5IvPaqMDrLi86Doc8T8GkNJkipHfbNtY6u4uZQ==
+	t=1796744533;
+	b=O+thZ1zyDkF4LFo0nTVrA54/22JwdtzU0/Ws9/EivebUR0j0r1v8vilra72Ty/6dHSW8
+	 fC0c2tPr1jb0gbwTsibzblBYxdML1V3girMAES/yLtND2ZxWvfDDYwQuWf9YBdLGcaUs5
+	 uh6EeHdGw/obuWMwZ5zxWVd5sZyhLjcPxS5e8XxLKPPAV3KubsS16fOlLx+a1xB31kHq0
+	 K5d41HLTrSYb4lxV0ONpqsFWdn4/eScE6F8SHze9umm0BrXjHz6imB5wrJjgw/VURfWCo
+	 l5W6jhSV/wJauS2II+dyKgVE5Yc6mDkPgyMTGjynNn5Dy2aGcUOAcU+dWDZRKlO60yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743974;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=s8TRyu1Un3D/LPnsILuHrRON+rq0m4lYEb+xU5xnDI4=;
-	b=QB4N3YoKwZvvRT8eVX57GMdtEMGMBnrMwjp6+/xaHqOchNXPZzEC6b4krO58JhrGleSF
-	 e8cF6kgnYywe8ZYZbEe8H9m1I/mETPSDdGazTJgW16E1iIasBo7LN/FNAf6o3VM3q9x7+
-	 8Vfxi1RJvNCpz/IJreEatwzVnsZFYCo+eh0ni+StIBhoW8VgeHuX8hDVr1Il7+eLF+y5c
-	 qqQeh+MHf4JIbQ8qViBLgiQnQzXSrmfHOcO1hAuykHkEsoputCxZuLoekls8Fhyt7B6cG
-	 qiKRhq6VhLf1VFN6E0fVoONxm13EkBdq1gpri8kPAGPVS0Cfpw7MpIoUzsiff8cNMcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UgrgEoqeKnwJLvMrgMVmMcDrmgm9cNoFoVJjEmuy9fA=;
+	b=xvDR5LD/cZHq9C3geV7CndcHGufrvWUQ1IaTGANLfVMjgyqxKcMVef51YzgI9EKOpoMk
+	 l8KM3aEJ2C0nGNxh0haNXfo9fhv4HaB5tF8fHWCqvRbVLoGj1IvhQGYy+IgR7l7cBO5At
+	 XXCGX57u2wg3mPaZJ/ganp2ipHnaRFwlMc8/LSRqz64p5x+fAW1vbiPpmD3snVhmQS3sz
+	 X6h6+W4nr8TQfSV5csDXCeJQ31CJdq4vBwbMjlrq7GO3q+umdbNUXQ+sIVafSYZoHrUB9
+	 lHNr4ILY56OZerUCTlJHR6pvuXRcqWfL02n2lMP/+0G1KEAwywVX6OQ9Hifu5iGqV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvpd+oIy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1LKfahW;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A9D606A31D;
-	Tue,  8 Dec 2026 15:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99571606A68E
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 15:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99571606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvpd+oIy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BD081F0092B;
-	Tue,  8 Dec 2026 15:32:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743974;
-	bh=s8TRyu1Un3D/LPnsILuHrRON+rq0m4lYEb+xU5xnDI4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kvpd+oIy4JemhfY+YzkrmkOjh9foaVur8D6kXK9v+t+7ztv10SRIk3B7myTEMjIwB
-	 giDgDkLYW/LW0VeUO40EnUENVJ9Jit6eFmV7NmWTZ7Qv0nHOpKiVjUCCwBxpHsc72A
-	 DWw5jiyUt1SROBJw2uD10V9YgX3d+kJLjaNbxvBv1QP6Kx4ccd5w3iUU9cLk/XTCtx
-	 g8mup+YEOxIDKh93utKRkhtTpO8QxAp/0qb3n21awSj5S3xT3Zx0V9hDu1+jTp5v2s
-	 UIgQan2cyqJqbXCRby1C/jlfhT6jBJnLw/0yRE1UVd+FDWiQeR+D1QnOyuz8mAkWCH
-	 1bBd5sGcDADzw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1LKfahW
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cc751eddf25so2643658a12.3
+        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 07:42:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796744532; x=1797349332; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UgrgEoqeKnwJLvMrgMVmMcDrmgm9cNoFoVJjEmuy9fA=;
+        b=T1LKfahWg57szuo4DAYx+PE4AzulHuEBiPWe5/mmcQsBkKUpZXmGLl/XdVo7mJkGFQ
+         6Zk8KYoilMp6hQXgm75Dt3Yv/ukC0E48Kt51HuQBykybFjZI1eZn2Ju9RazTtC2yu44c
+         7PxyIovUnQGBvM14d3kc7eiB5/c/OY96JGKYRXUkaR/BhD9Z5CS7YzN5WKfcSkCsNQZE
+         AKpisIF/4LVafmJYDCV2ihRl2IoBm9GT2VaMox8/jQrFzj2pVOPrM2rrexwq3uowX+9E
+         JffyDhVR23mx+WdxtuES5mdWQcXZ4LGX9yAff5RLy5Yr67x2OSEETBZSVE6CV2cmBxRj
+         4S4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744532; x=1797349332;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UgrgEoqeKnwJLvMrgMVmMcDrmgm9cNoFoVJjEmuy9fA=;
+        b=Ss6WM0M0876p9MPPlMDNf1dQfMYKBDuMjx4/PVgKkimfJLPKVwVDL3kK2kYzl1uGS1
+         ZAUQLO3BwFM7BBDZPFeVvMYFTE2I7eyAopOZ6e7XQfiscmGr5v6U5+QsZCT/Zl17OQjD
+         EaXmI59P0Vw2K63+rpPXYlGsQH9wo3foXGt3H6WNc5yLaxcZzfG/53DTpMIPkqP50+eF
+         ZsWtXRLyx9xQj2K9NOIZECZeTFljLdx7Fbf4/xXaJt27Nvo6NARAmg+NPlxSB/ylPwXk
+         m6CA6y5bDhIP0dvBOeVO52NxBuXyHO418dQUMztBveWncP/gZwXnjfQZGDH3/1SjW2Ix
+         ZB3A==
+X-Forwarded-Encrypted: i=1; AL+hErFA0ziHSC6+KT5fsyZVWJnH6ZlL4say+8jVblhj9W2ht1XqJ/cpFJmhImmNHNw8H3VJl/3kSXSbd2WzHA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jYVTZz+VJieFfjrt8k+L1blXwggVDYqojDqm/tx+UB0oqCh+4
+	Q9BfuIWCNwsBrIKdONkEmCfMm66gue4PVtcxQxBS0CtVLtm6RwTBYOAx
+X-Gm-Gg: AZFdTZcoiBSN5BOeGUhE3CWAR1eZ/lvePau1qvE0wGnsM90mECZWF3+iV8xeRQ+/6TX
+	s+6ozTc/37HHdGgbQblXImcbT0WU1Y1lbYBuC6rBr5wfkMAtuIQscPXnqSsxsDBqljLQre+ojev
+	/1CkLz6shLDRnY9n0GavJ49hBTyAAFGodYiMtgVxnf1p1PLLil8Putoivp57XmE5DONUoClEO7J
+	9ZjgK9BGyMgCOqIRFC/ntXR+Wew+f3xaWCYb3QmR+YIvn53QRj3tQDZmzk/PUoMOyuxzss7vOkz
+	JbxGIs9hhoD4OxLshID4HnUohu6NSf8rZCobRB4HPi3l+ErzykChylhrkduAVYi426EVinmREK4
+	uLA9xx2mcg1mYIz2FeNEe/YzxoAsgbXtsfmk7Wl4eoSDu/W3wBFvRH/GWozWw9h8b+3eWDo3E9Z
+	gZb1Ql3ClWe7Q3zxadOp3J9Z/ujn9fbYeTUC4Mw7d8kXNJHcnoZs0SuEVO7r7GYYmOhP+7l4bpA
+	aWBj8OzdQ+kvCRWa5tzOfRBeHE7FXGjdgHkLRKWzss96LCktL2xdeF8kwtb8S43fDei6B4pJNyT
+	yaaL6CK/pxnj3Rm4OZ71vMqHi76jYUROkIIf+DLH5uzBurGtPLC80rYr+esdKthu7deTdw==
+X-Received: by 2002:a05:6a20:10c7:b0:41c:291a:befb with SMTP id adf61e73a8af0-41c291ad002mr165372637.14.1796744531939;
+        Tue, 08 Dec 2026 07:42:11 -0800 (PST)
+Received: from archlinux.taildb3d7b.ts.net ([188.75.205.146])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce15ab37929sm3044624a12.25.2026.12.08.07.42.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:42:11 -0800 (PST)
+From: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+Subject: [PATCH] docs: sound: fix typo in utimers.rst
+Date: Wed,  9 Dec 2026 00:42:02 +0900
+Message-ID: <20261208154202.48812-1-matvey.poloskov.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -49,46 +100,28 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use
- devm_clk_get_enabled()
-From: Mark Brown <broonie@kernel.org>
-To: phucduc.bui@gmail.com
-Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261208111514.59108-3-phucduc.bui@gmail.com>
-References: <20261208111514.59108-1-phucduc.bui@gmail.com>
- <20261208111514.59108-3-phucduc.bui@gmail.com>
-Date: Tue, 08 Dec 2026 15:32:47 +0000
-Message-Id: <179674396735.6344.15699340291425522161.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=616; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ukOh+WD/6GVbeum5QeYJ1S5UYEsungnwuO0tO5ZlIeg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIllBU2dPEu8ud/ELzT3u/WlMC5MTkq1fzf1h1aySZzS
- lX3SXNyRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYinMzIcD02r7D3oyNb/xfP
- Iud1MxTDpqgbHPTLPL9lI7fQwnVneBn+e1XYiWT9/Bxi7lwXeqR6vsQOrZj2Vzvefk6zz7e9ZPO
- VFQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-> The clocks are only enabled once during probe and remain
-> enabled until the device is removed. Use devm_clk_get_enabled()
-> to simplify clock management and remove the remove callback.
+Fix a grammatical typo ('binded' -> 'bound') in the code comment example.
 
->  
-> -	priv->ahbclk = devm_clk_get(dev, "ahbix-clk");
-> -	if (IS_ERR(priv->ahbclk)) {
-> -		dev_err(dev, "failed to get ahbix clk\n");
-> -		return PTR_ERR(priv->ahbclk);
-> -	}
-> +	priv->ahbclk = devm_clk_get_enabled(dev, "ahbix-clk");
+Signed-off-by: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+---
+ Documentation/sound/utimers.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Given that the clocks are only dealt with during probe we don't need to
-store anything in the private data once we've converted to devm.
-
+diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
+index ec21567d3f72..c9280e972f6f 100644
+--- a/Documentation/sound/utimers.rst
++++ b/Documentation/sound/utimers.rst
+@@ -79,7 +79,7 @@ So, the example code for creating and triggering the timer would be:
+ 
+     /*
+      * Now we want to trigger the timer. Callbacks of all of the
+-     * timer instances binded to this timer will be executed after
++     * timer instances bound to this timer will be executed after
+      * this call.
+      */
+     ioctl(utimer_info.fd, SNDRV_TIMER_IOCTL_TRIGGER, NULL);
 -- 
-Mark Brown <broonie@kernel.org>
+2.56.1
+
