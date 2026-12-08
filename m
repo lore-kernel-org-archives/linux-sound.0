@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714149;
-	b=ILnrUlFhn8D3+ZRw2povkwxKxJGXHkDzkYccM5veDv514+S2FCTj06Dz8NElaKDEbJZj
-	 R49I/mN96CNxcIX1Rca1JTFIO2VCioFi0sXMUf8lmFKLdW83lnlTvjk77Icv1bywSDzEL
-	 H0iRoHEe6nW9YnNBMrkSb8G6Ub45Df23HNJfl4+zvO8CNOXgsqM49abHih9U2Mv/Af43N
-	 J8udhAruS0jifEAa2b65lcoyFcI4VJHs8FYWKMIOiYdqcw/YFlQaS34Ub6EjlaEtxcMjt
-	 a9E7vN/8YChxB6GUJvCBe1TC8AdH5SHLvcxVP6q4zAD6Qg1Q9pDoGMbW/091SS9vUUQ==
+	t=1796714598;
+	b=Fs+XfXXUC4FTl2LoP98HsXa8o6MUCY0WsDI0GKOD9Tjtzr8CKH2yPdDLeOVsEEptcZRh
+	 RrhWW28b3BVA3zdgtbhL0M3Ksi8hxsRzxRR+sLNxB2cQ4NbNjoKMrx/4dVBhRUVIgogdL
+	 708e8Qr9yRUGox04IxM/FnFG/+R+NF0xZiXsY2Y7H5q9i8ydf+wICq4dhuChWyG4FttgE
+	 lESrJ1vPB86AQNMbpHcdmUwy6099ANoo78QaLhn1ThBX72W3sfimPUCmfXVsA4QTykxup
+	 MZ4UXDMGW7QbzyKX5KWriYk+f2BPuGAjWKznTZ/t85olIcWu1vtkHPFt+Rq3v8H0q2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714149;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=qoJq9XGeYMAjjhRsxLW/YRss3LJ8y0Wn6fCHpg0wmbkJQrZt8GddEpZLOL1vSiXE/pZE
-	 IEmvKguJ/P7iB649d4jw5qDC2pmTA9EsQbT9YvRnO6hVuoRpEMEstR7p8PtLhYyOBZyos
-	 8VhfDyk6uzT0wJ4Is08pFc0QPRkiff2lmjo6Y+eSqNvBO4xnz8GiWUGq9gic9M2NPMeFB
-	 orh2u5Tpvst4H5VIjHNIMOxBThNQFywsQZrJRICOSHZXFfqm98xvAJCcrNjLENyI2EWiy
-	 IeNN7fy9wS3JRaJ4yHIizpwY6yI41kWK6KBJT2FDvUMEEpFF03+lMStVXhYWBWKMo8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714598;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iC3RAHgz3ppZu6hyvkFsh9vPVy+GnPzdukjGFbfXTpg=;
+	b=l7ew3bz9qR0W2Zp7QeO6RwIQuUOb/wlzYDfN0HwhpHl3mfqqDfsWlHQ+xF75rMgGoxxx
+	 4/yjkyvC+0ICQnAvpan6n1MLlt14G5XxOTJOUKE9jbWV5rIBTtEGxsQ8n/asz+EfrBgDp
+	 d6vU2dtay023ys7XtHyUQJUS0Kx/dCbLxRhQwaT8mQ7AlJ4KSp53J23v4KBDDs60Scd/n
+	 d9Y8e/jGj+idZBnvc9wWg9IT8b1qSO/cIMjOSQxKZyroE5EJSOT7GBo+fA5QZ/Yk7eM39
+	 1iobwRiM/dmsz70UFMRGq3GYUvqTDcjIr/faY7lFtPdavvCu4EqUWUxFxcPkCucwjtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="D/GPXb4B";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TJr+qiV/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D97606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 07:15:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2CE606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 07:23:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D/GPXb4B
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3B6E2C08C93;
-	Tue,  8 Dec 2026 07:15:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EC9660259;
-	Tue,  8 Dec 2026 07:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AC7FD11EA090A;
-	Tue, 08 Dec 2026 08:15:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796714138; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Rg0nhHNU1jtUAWQPYbQvAtwaH0Y/yAJbKRyU20qXJyI=;
-	b=D/GPXb4B+ieCQqyKSzlJ8K8Za54hQ4Djp2l4UU/A2OhwRO1sJKYwD2wdaieBf7UeRvqUxE
-	zEnq+CJ8Y1HIFbtJYIiOmYCcViE8glpmfSazYxc23I/NAbGhd3s+YaHQMlaIKnbvyiKiMk
-	t2N3pgRfVYIHSDv2/5Hs9c+5IxcmPPPWAbxhL9uNWv9WEG+vfAH9w4xkKEQVbb8gAydOjo
-	NygauUVa5BHno86UnS4vKcJJ6x+dCoX7w4H7aRBiARLG7rleFwIJ5o5jafUS7xpKlpuz9c
-	y+uXmwidC/WWoWv3rlwLD3fFybbHBaAHee13gfS1lMUa5Hd6pcCm/D+an5yGcw==
-Date: Tue, 8 Dec 2026 08:15:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Support Opensource <support.opensource@diasemi.com>, Linus Walleij
- <linusw@kernel.org>, Charles Keepax <ckeepax@opensource.cirrus.com>, Andy
- Shevchenko <andriy.shevchenko@linux.intel.com>, Laxman Dewangan
- <ldewangan@nvidia.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, Lee
- Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner
- <heiko@sntech.de>, Christophe Leroy <chleroy@kernel.org>, David Rhodes
- <david.rhodes@cirrus.com>, Mathieu Dubois-Briand
- <mathieu.dubois-briand@bootlin.com>, Nikita Shubin
- <nikita.shubin@maquefel.me>, Bartosz Golaszewski <brgl@kernel.org>, Haotian
- Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org,
- linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/12] pinctrl: pef2256: Fix firmware node reference
- count underflow
-Message-ID: <20261208081527.17e65e30@bootlin.com>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
-	<20261204-pinctrl-fwnode-fix-v1-9-8589cbd35fb2@gmail.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJr+qiV/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD741F00936;
+	Tue,  8 Dec 2026 07:23:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796714597;
+	bh=iC3RAHgz3ppZu6hyvkFsh9vPVy+GnPzdukjGFbfXTpg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TJr+qiV/7l9TBh2aSCgvb78/UsI/s+45JWFhU0Rn/+F+X43KNT6SazFSnItYYaoRp
+	 H1YhAm2fIoxN23UwDkeUzvWNZksa62fc5M7KB7FmzoBmYWRo+xiSPEpwWUX6xlSbG8
+	 COGtoAZxycLIvXu5pCa/3IionBw7w8NE2HBVfFs54tF7OAHHFEj6RylQ/WErHMj4gJ
+	 LoNeVxoDReldlDvcd2TzNNoJUbT8/YAlDOZz/1pw6g/yprPek/teCferIoVbhRMjGE
+	 GwEKHg0o6QOTlgtjHt2jtxEc+1wMd/EeiFP/YvyhwZrQja6SPExz4sQWT2vMX5JTHc
+	 nHxllULwY5CUQ==
+Message-ID: <sashiko-outbox-255917@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Add mixer quirks for Creative Sound
+ Blaster Audigy Fx Pro
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Golicza Alpar" <galpar07@proton.me>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208-audigy-fx-pro-quirk-v2-1-f07559cee027@proton.me>
+References: <20261208-audigy-fx-pro-quirk-v2-1-f07559cee027@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,36 +60,93 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Tue, 08 Dec 2026 07:23:17 +0000
 
-Hi Dmitry,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: usb-audio: autoresume on no-op/invalid writes in Audigy
+  Fx Pro put
+--
 
-On Fri, 04 Dec 2026 22:38:37 -0800
-Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+commit 36d48dc5344732b9b1e5d163a46a83ec46eefd73
+Author: Golicza Alpar <galpar07@proton.me>
 
-> pef2256_pinctrl_probe() attaches the parent MFD device's firmware node
-> to the child platform device using device_set_node() without taking a
-> reference. On teardown, platform_device_release() calls
-> device_remove_software_node() and fwnode_handle_put(), underflowing the
-> parent's reference count and prematurely tearing down a parent software
-> node.
-> 
-> Drop device_set_node() and pass the parent device's firmware node
-> directly via pinctrl_desc.fwnode instead of mutating the registered
-> platform device during probe.
-> 
-> Fixes: 37c646dc515a ("pinctrl: Add support for the Lantic PEF2256 pinmux")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/pinctrl/pinctrl-pef2256.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/pinctrl-pef2256.c b/drivers/pinctrl/pinctrl-pef2256.c
-> index 70101e3757db..53e64b85dfaf 100644
+ALSA: usb-audio: Add mixer quirks for Creative Sound Blaster Audigy Fx Pro
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+This commit adds mixer controls for rear jack retasking and analog rear mic
+boost on the Creative Sound Blaster Audigy Fx Pro (041e:32b7), initializing
+them on probe and restoring them on resume.
 
-Best regards,
-Hervé
+> diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+> index 4c7d68311f204..df8b649ed5021 100644
+> --- a/sound/usb/mixer_quirks.c
+> +++ b/sound/usb/mixer_quirks.c
+> @@ -2213,6 +2213,399 @@ static int snd_soundblaster_e1_switch_create(stru=
+ct usb_mixer_interface *mixer)
+
+[ ... ]
+
+> +static int snd_audigy_fx_pro_mic_boost_put(struct snd_kcontrol *kcontrol,
+> +					   struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct usb_mixer_elem_list *list =3D snd_kcontrol_chip(kcontrol);
+> +	struct snd_usb_audio *chip =3D list->mixer->chip;
+> +	long val =3D ucontrol->value.integer.value[0];
+> +	int err;
+> +
+> +	if (val < 0 || val > AUDIGY_FX_PRO_MIC_BOOST_MAX)
+> +		return -EINVAL;
+> +
+> +	CLASS(snd_usb_lock, pm)(chip);
+> +	if (pm.err < 0)
+> +		return pm.err;
+> +
+> +	guard(mutex)(&chip->mutex);
+> +
+> +	if ((unsigned long)val =3D=3D kcontrol->private_value)
+> +		return 0;
+
+[ ... ]
+
+> +static int snd_audigy_fx_pro_ctl_put(struct snd_kcontrol *kcontrol,
+> +				     struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct usb_mixer_elem_list *list =3D snd_kcontrol_chip(kcontrol);
+> +	struct snd_usb_audio *chip =3D list->mixer->chip;
+> +	unsigned int new_val =3D ucontrol->value.enumerated.item[0];
+> +	const struct audigy_fx_pro_ctl_desc *desc;
+> +	unsigned int desc_idx, cur_val;
+> +	int err;
+> +
+> +	CLASS(snd_usb_lock, pm)(chip);
+> +	if (pm.err < 0)
+> +		return pm.err;
+> +
+> +	guard(mutex)(&chip->mutex);
+> +
+> +	desc_idx =3D kcontrol->private_value >> AUDIGY_FX_PRO_DESC_SHIFT;
+> +	cur_val =3D kcontrol->private_value & AUDIGY_FX_PRO_VAL_MASK;
+> +	desc =3D &audigy_fx_pro_ctls[desc_idx];
+> +
+> +	if (new_val >=3D ARRAY_SIZE(desc->items))
+> +		return -EINVAL;
+> +	if (new_val =3D=3D cur_val)
+> +		return 0;
+
+[Severity: Medium]
+Does acquiring snd_usb_lock before checking kcontrol->private_value and
+new_val cause unnecessary runtime PM wakeups on no-op or invalid writes?
+
+On a runtime-suspended device, a no-op write (such as from alsactl restore)
+triggers snd_usb_autoresume() -> snd_usb_mixer_resume(), running both
+snd_audigy_fx_pro_ctl_resume() callbacks with their msleep(150) delays.  Th=
+is
+stalls for at least 300ms under card->controls_rwsem before returning 0.
+
+Validating new_val and comparing against kcontrol->private_value under a
+scoped_guard(mutex, &chip->mutex) before taking snd_usb_lock would avoid
+waking the device when no USB transfer is needed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-audigy-fx-=
+pro-quirk-v2-1-f07559cee027@proton.me?part=3D1
