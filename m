@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765129;
-	b=YMDHrsyOT3IZmfkinn+/AJL5t4l1GEg15dUp6uJpaMRC1rBN9VpIBUVvZvZVL4yFfyoU
-	 h17bLsng7ibmWqcV86XiAWez3Jx/N/78fdNFC5hvFM+aaFC0dFMgkjGKJP/hmOBPb8/tk
-	 JuhRnwWbm4UxT9FJ0wkuAD9nT3sZG9hDJVWOmsfUmkAAWzuX/AwiZiCz4zekJxzCPq9Z2
-	 /2r2zJ753O7HFpD07N5mkCBwV9cDb5BCyVGZZe1GowXr0LkO3JMUwRm1s53ct3BnRtkll
-	 7twHHUYpheEvTpYeqD6lhlevVSbcViHhkfFmVO5tubIA/nTmO1T/Rfq+28NjapSUbug==
+	t=1796765252;
+	b=Ee3SQ2JJDbwMtfeOoli2+DBBqhaICg+LI0E13HiJuShv7NgYnC3QDMo2EvKjy95aKjZ1
+	 KZpXFN5mzwfcV+EfKcNISWW0Gulm2UAi0evIiCFe3Z1Dz5nmNaetzAsPHlrYGislnl3vF
+	 blwvkWKv3HLa+yrUHYnLXEDjL+wfLbySKF2cFskIfJwoNB+9kj7cICxRh9SYcW1jnAvv7
+	 CJcQdhnJDVUigMz83RQLNfmHKZngiZ4EhjC1PP7Z9sB/8jgOFVNsBNya2WEyM8LJ67k3q
+	 XlKyj/FLhNNHRxW7VJdSq20yvn5MKjjEeKKDvhav12jZkfqU7t0wvo1gwi+kVCp4y5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765129;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765252;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+sC0+DxTzJEqmFhWad8eOfRpFZHU8op7bzgDbf+1OVM=;
-	b=AlYRAPdAfQX/8/taJGkxAXwcohNckgjlKB8R0ixuMiVp+2s38ML1nNBF9M+GdhuZRyAW
-	 oX2Gu4sWyvoi7Q+XZP/qQbFxjxLHvEtdFn9CKxhpwRfJLO6c6OVG6KvHxp31WV1SpdTp+
-	 Ud7dNM6Z/4kk2CShAKCMkI5UOcchvH+Ox5h7D+wg+jgKKfiWmipb70rakZ8tOFZSBzUGA
-	 vs8Xiqrz09frzrwaasfaoUfujHvGg/2/ulGcLZz3OEU3A1txOGy6qdHh0ZlNDkWx76Ub4
-	 bLM1a0KQn2EPn8y0tl7wDkxPd62pd/JS9KMx70br9T9G3Zus/JAqhTh/02sBoJPmN/w==
+	bh=Op5T/ec2Yuc7VZvqyDAzLiHjuN0wNB8zxbzQLs5DKZo=;
+	b=wG0dHnbKMfLLCmU3BZmwJdGkmw1tNmGKa30+hQoj20IigVkSdrMQINVXxcu77pMLnu0N
+	 jYCB1YXdze+BG1PGREoilWgmZM582pfaapm2JYrpjuTeeeMaDI+BflQC4SXhGaycuYfed
+	 hNBzj/0iOob4h9JsufvOEcLJVcQSflse5r+kXF4fjOAuUB+IjjSSklDRnk1Vr8HNW8S1j
+	 WrfTc26sp5ZzSdcexGEaQjNqWce1d/6JRzucptQJWmv/tonENN0TsvX6iXU/OlMLOaHbJ
+	 8cGYJ/3EIIYJ8GVloNiDSwjWJZVY9U51UlDtJRiBK/Qy0tyGvGF1t2ktc2svtQ0hzfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WchVof1O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCRX4ybz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53287606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 21:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E16606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 21:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WchVof1O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D841F0092B;
-	Tue,  8 Dec 2026 21:25:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCRX4ybz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2961F0092B;
+	Tue,  8 Dec 2026 21:27:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765128;
-	bh=+sC0+DxTzJEqmFhWad8eOfRpFZHU8op7bzgDbf+1OVM=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WchVof1Ooquw5Mh48DU4LnEqENl2tzBw+tPcTXN8HDf9E7ISg3eR+YW5Q2TuW92c5
-	 5JoeVkhRnafs3sNUTaxLZx9IOXWFTdZZ+mlWe0XbiCsmZdy4JCuEE4rrdeuSm1QVsG
-	 6csTuItWKZ4ETSncpvceTo4q1fAfIuFQ72WV0fukYeKHaVGF/1c+oLw8GODmUCsPKD
-	 A2JYd+mtHJUFDxkiMkamUdcy/qU8p2dJm78OBKQVm2rcZbXEkHCQdirKKXJgEJmsD1
-	 nR+PqquYgRhTVppauJIeVa/HiBXdcQ84UcqeNGIyryVOBe5DItDlleC9m/aIaO9I/P
-	 iV7idyf5U3lEw==
-Message-ID: <sashiko-outbox-257506@kernel.org>
+	s=k20260515; t=1796765252;
+	bh=Op5T/ec2Yuc7VZvqyDAzLiHjuN0wNB8zxbzQLs5DKZo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UCRX4ybz06yvUFMSujJT9AjDTRGCaYzNLK+NFEMvoZjRy2ouMjIfpgydKTpa2zzfv
+	 yFM4Hp71/6njArYAZfuQagQ5IfdXtItY6FcEMIj2ngWXDWxa8nqO1jfwsS9vm7gc3j
+	 SOq1Vii5X0wxTc53LiotSq4VN2DXbX6TuPCGPobCKPxHmhwUSRhN/pf4DAXtw4GRs4
+	 2ploay3PHeHpJ8i9OU0flXnPG2LhuiKzQ1uxYU0HQKfGRrJEXbgDGpU8ICgoWZpYwV
+	 mT7WewSwRoKqhNlhvA0BXznt6UtUjwK8TIQ178x+82iWKrwbb6ixkeHAf6b/G0f3sR
+	 fdjXEeu/n5Ukw==
+Message-ID: <sashiko-outbox-257509@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 06/12] ALSA: pcm: oss: Set DSP_CAP_MMAP only when
- mmap-capable
+Subject: Re: [PATCH] ASoC: hdmi-codec: restart a running stream when the
+ sink is plugged again
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261208193623.58899-7-tiwai@suse.de>
-References: <20261208193623.58899-1-tiwai@suse.de>
- <20261208193623.58899-7-tiwai@suse.de>
+To: "Zhongyuan Zhang" <zhongyuan026@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208-upstream-hdmi-codec-replug-v1-1-a3d92316e4c1@gmail.com>
+References: <20261208-upstream-hdmi-codec-replug-v1-1-a3d92316e4c1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,77 +60,117 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:25:28 +0000
+Date: Tue, 08 Dec 2026 21:27:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] ALSA: pcm: oss: commit log cites runtime->info instead of
-  runtime->hw.info
-- [Low] ALSA: pcm: oss: snd_pcm_oss_get_caps1() ignores open-time mmap
-  constraints
+- [High] ASoC: hdmi-codec: plugged_cb() injects spurious XRUN on
+  repeated plug events
+- [Medium] ASoC: hdmi-codec: unpinned card UAF in
+  hdmi_codec_restart_playback()
 --
 
-commit b43138f98730d7d88b9b822a5eccbfbed4b65edd
-Author: Takashi Iwai <tiwai@suse.de>
+commit f55a11b0c276056266bb1aff280cb1fb9fdb5944
+Author: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-ALSA: pcm: oss: Set DSP_CAP_MMAP only when mmap-capable
+ASoC: hdmi-codec: restart a running stream when the sink is plugged again
 
-This commit clears DSP_CAP_MMAP in snd_pcm_oss_get_caps1() when the hardware
-does not advertise mmap and interleaved capabilities, and adds a
-SNDRV_PCM_INFO_MMAP check to snd_pcm_oss_mmap().
+This commit tracks the open playback substream in hdmi-codec and reports
+an xrun on it (or its DPCM front ends) when plugged_cb() notifies that the
+sink is plugged again.
 
-> PCM OSS layer sets DSP_CAP_MMAP bit unconditionally for now, but this
-> should have been advertised only when the mmap is supported by the
-> hardware driver.  Clear the flag if runtime->info doesn't tell the
-> capabilities.
-
-[Severity: Low]
-Should this say runtime->hw.info instead of runtime->info?
-
-snd_pcm_oss_get_caps1() checks substream->runtime->hw.info, which holds
-the unfiltered hardware capabilities set at open time.  runtime->info is
-zero until snd_pcm_hw_params() runs and is also read by snd_pcm_oss_mmap()
-later in this patch, so citing runtime->info here contradicts the diff.
+> diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
+> index d3bbca2317296..62938d8899927 100644
+> --- a/sound/soc/codecs/hdmi-codec.c
+> +++ b/sound/soc/codecs/hdmi-codec.c
 
 [ ... ]
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 15abbe4caa0f2..a04425f0e0d92 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
-> @@ -2046,6 +2046,12 @@ static int snd_pcm_oss_get_caps1(struct snd_pcm_su=
-bstream *substream, int res)
->  			res &=3D ~DSP_CAP_REALTIME;
+> @@ -956,6 +961,38 @@ static void hdmi_codec_jack_report(struct hdmi_codec=
+_priv *hcp,
 >  	}
->  #endif
-> +
-> +	if (!(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP) ||
-> +	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP_VALID) ||
-> +	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_INTERLEAVED))
-> +		res &=3D ~DSP_CAP_MMAP;
-> +
->  	return res;
 >  }
+> =20
+> +/* restart a stream that kept running while the sink was gone */
+> +static void hdmi_codec_restart_playback(struct hdmi_codec_priv *hcp)
+> +{
+> +	struct snd_soc_pcm_runtime *rtd;
+> +	struct snd_pcm_substream *fe;
+> +	struct snd_soc_card *card;
+> +	struct snd_soc_dpcm *dpcm;
+> +
+> +	scoped_guard(mutex, &hcp->lock) {
+> +		if (!hcp->playback)
+> +			return;
+> +		card =3D snd_soc_substream_to_rtd(hcp->playback)->card;
+> +	}
+> +
+> +	/* same lock order as a stream closing: DPCM first, then ours */
+> +	snd_soc_dpcm_mutex_lock(card);
 
-[Severity: Low]
-Can this check SNDRV_PCM_ACCESS_MMAP_INTERLEAVED in runtime->hw_constraints
-instead of raw runtime->hw.info?
+[Severity: Medium]
+Can snd_soc_dpcm_mutex_lock(card) dereference a freed struct snd_soc_card
+here?
 
-snd_pcm_hw_constraints_complete() already computes
-SNDRV_PCM_ACCESS_MMAP_INTERLEAVED during snd_pcm_open_substream(), taking
-hw_support_mmap() (including dma_can_mmap() on preallocated DMA buffers)
-and open-time SNDRV_PCM_HW_PARAM_ACCESS constraints into account.
+hdmi_codec_restart_playback() reads card under hcp->lock and then drops
+hcp->lock without holding a reference to card.  Safety therefore relies on
+hdmi_remove() draining any in-flight plugged_cb() via hook_plugged_cb().
 
-Because runtime->hw.info is never filtered by those checks, preallocated
-DMA devices where dma_can_mmap() returns false still advertise
-DSP_CAP_MMAP, causing OSS applications to try mmap() and fail instead of
-falling back to read()/write().
+Not all DRM drivers serialize those two paths.  In
+drivers/gpu/drm/bridge/analogix/anx7625.c, anx7625_audio_hook_plugged_cb()
+clears ctx->plugged_cb without taking any lock shared with
+anx7625_bridge_detect():
 
-Testing snd_mask_test(constrs_mask(&substream->runtime->hw_constraints,
-SNDRV_PCM_HW_PARAM_ACCESS), SNDRV_PCM_ACCESS_MMAP_INTERLEAVED) alongside
-SNDRV_PCM_INFO_MMAP_VALID would cover both hw_support_mmap() and driver
-open-time access constraints.
+CPU0 (bridge detect)               CPU1 (card unbind)
+plugged_cb(..., true)
+  hdmi_codec_restart_playback()
+    lock(&hcp->lock)
+    card =3D ...->card
+    unlock(&hcp->lock)
+                                   snd_soc_unregister_card()
+                                     /* PCM closed, hdmi_codec_shutdown() */
+                                     hdmi_remove()
+                                       anx7625_audio_hook_plugged_cb(...,
+                                                                     NULL)
+                                   devres frees card
+    snd_soc_dpcm_mutex_lock(card)  <-- use-after-free
+
+Unbinding an ASoC machine driver that dynamically allocates card (such as
+simple-card or audio-graph-card) while playback is open can then free card
+before CPU0 locks card->pcm_mutex.
+
+[ ... ]
+
+> @@ -974,6 +1011,7 @@ static void plugged_cb(struct device *dev, bool plug=
+ged)
+>  				snd_show_eld(dev, &hcp->eld_parsed);
+>  		}
+>  		hdmi_codec_jack_report(hcp, SND_JACK_AVOUT);
+> +		hdmi_codec_restart_playback(hcp);
+
+[Severity: High]
+Does this inject spurious xruns into healthy playback whenever a DRM
+driver repeats a plugged notification?
+
+plugged_cb() calls hdmi_codec_restart_playback() on every plugged =3D=3D tr=
+ue
+callback without checking whether the sink was previously unplugged.
+Previously, hdmi_codec_jack_report() deduplicated repeated notifications
+against hcp->jack_status, so redundant calls were no-ops.
+
+drm_connector_hdmi_audio_plugged_notify() (called from
+drm_atomic_helper_connector_hdmi_update() on every connector detect)
+invokes plugged_cb(dev, true) even when the sink was already connected.
+
+On polled connectors such as vc4_hdmi, output_poll_execute() runs
+detection every 10 seconds, forcibly aborting active playback with an xrun
+and causing periodic dropouts (or stopping applications that do not
+recover from xrun).
+
+Should hdmi_codec_restart_playback() only run when the sink transitions
+from unplugged to plugged (for example, checking the previous state before
+hdmi_codec_jack_report() updates hcp->jack_status)?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208193623.5889=
-9-1-tiwai@suse.de?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-upstream-h=
+dmi-codec-replug-v1-1-a3d92316e4c1@gmail.com?part=3D1
