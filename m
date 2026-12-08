@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736053;
-	b=pRMt369XAcqAp5tQP1CcqXfQ1/qlgA5zGu7Dnu5lvtMZjLn5tjkBKqqbKfD70zYPQkY7
-	 86KZxmJMY706Y9CYMXNDbZZBP8D5/oFbqVBO02YFEvG9uVouSVxvJIHsEVfFl5tSPOJrm
-	 RZZUpZTaNgOzy40kjzT09DKBmx/8ofc1CkSISn5edZwJAGupxto2QTNzVGXWQLTbDfyx+
-	 Vzpa15dF1NHzRG81qsMlsauHe/9ZbaSpQK+UY222iaWE90yL1WT0vpT04ies7nfODcLkf
-	 SAtAV1yi7NHXgsGjAo6nXRAlDlic/ZPtqdub0W1k+cZUcT056x+rUncB+VQg8Pk0+Pw==
+	t=1796736485;
+	b=2vY78g7SFA3FYt5En7fvWMoIZDY6v4QBP06wHkhOdtPF04RLZvOrhDlU03umSce8G1uy
+	 xFFg+xPWZqKEVFSXVeo7NIX9bi53hTdVyvwt9zNSGkckn8k8c7XTgNRB35ou7/A5xIopD
+	 WVtF+wcp7LXOjPbHV1l6V87NsasXHf0QdxfwCWAPalrJLnb4BOUaROp0ml4VjNuAbcPN0
+	 EP0ubQoBd74JvB6SGoNeMoXTB6X6rsfEPuQ6LGNLtPxxsGcXkogtmVh41lJ8gSsDA+pSn
+	 IDQ9osyBlhWhztRyRpZgM60jwPovZXnrn01oZee6XC+9gxoSIrsxOUdxwWoGTk6PEQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736053;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-	b=Mi528VsXhq2H7F/2By2nHyO7fMTt5tD3TUZ4E+7ipswKUGJfxoIsBGSol8QsbSR7+KLw
-	 OFzsuGw424oYq1khjSE+VyL8ukpImjh+ab66e+jCKxzJ27yZcGxlK/J40C2WlLGB8qg5K
-	 E5y6apl+oA259xan+DZTuohUjuj3pYZOS3oqtCiQbfoEdo/y0eX17rJ3AD1DDbbIPQwc4
-	 Eu9uYtlN/c2os7QjCudwE0wDVKuqKT2nDrCePMOmjVnZjghSvUSjjoJy4EAJ6UzNy6vX/
-	 8x/uLvK9/qbxHAuHyrlp5n0LOaB9XIPdvc0PbQJpJ5ix4/0G/BRXIlx7R4qRyHV2NEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736485;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=b5p4kIje5I6jFoKxEaUO63Abb7G0+XVTrQW690B+7Us=;
+	b=BYNl+vq9JwXH/ZMSAlMmONFp6asQSgdxKiUXkHG+Qq1L8eeVXys/46yLsBYE4nK2T7t3
+	 5GgyUFD7iCJWOIqM+E1nEcb+xI6pwXYiToxbtKdk925mOdBdFR0VMb56Gx4lBkh8OK76I
+	 gLiTUv86Q9sElQ65HaH+E3sT77c0sZnb66+vPiC1Lg44Bs1vdsC55fJ46afSzj8lkhhDU
+	 D4aNOdK3HSDk98TXPZrdWUE94FqLMCnR7XMq8LZFyXMZfO41Vu3I30pvIVAuYn869GbVc
+	 ZJuimCACQNQ4Xa70X8JHuFMSyy8xDM2vP5fMMTan4CRI7xFWFPhDV6XYOOnKIumAO6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnekJegb;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IwuPDT66;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28F5606A32D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 13:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66615606A32D;
+	Tue,  8 Dec 2026 13:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66615606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnekJegb
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso410451a91.2
-        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 05:20:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796736052; x=1797340852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=ZnekJegbg4gM2eBq7cmdOenSeXEt4gc5ciuouDU4YpesK+KdUoVcm2W80VspXDmrry
-         +aR9D8ivYGdlS34Bt9EcGPRFt4mO20sGJnUzon0c2MFAuIxMeVkSOAc6EgY5ARE6yG8P
-         oN2RNuvwo6SH3hg3bh93zzVyRLptO6T4ep21N+u3k6MKH09YWpPId4bi7ZfoxDmU0RdJ
-         +e5zjivZz7YzLqxv7ewxxr09Y5/fmfKxAPx8WNrzlgrgaO1oRkmRU+w/h8nb3ss9LRm1
-         LXhI7YXZ33PIbwdXiZtvH1vqVYC8yqEQTSyh7tkvz/6pdc4tIadkP8bF3/6z3Mj8SY5l
-         S83Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736052; x=1797340852;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=zFWURmymgRL6UQIb2z9k8Xp5n/ki5qft/Oxl8NUkOorpz2M4t9NML8Gm0cqAU+zmJo
-         hWuebtBX5XlrbMhv0nztGMJnujNzk116wZbvI9wD01SRLstPI+FBHCfb/VQaTUdblDQ7
-         0jIwin5jWb9Eta50DIYxEZllnM6tOvxSY+Zffki04avtVuN738pMSvjp3CJ1mrqTq6I1
-         YxygQTQa0UZa+Fal4wVS6S9Lmb6OuINmPw3JMbGQTMp2ddGbcL6ogyK8/eCbm8NUC2ae
-         8R2uEvrvD7ulr9y0w8/6cLcdsCY1dX/L+jSg2oNP18jzDed5HG7BtCefvJ+aQtPXm7sq
-         HKOA==
-X-Forwarded-Encrypted: i=1; AL+hErGp/9Ij1pFraeLDPdXNQQoLmb6eGMGf2OwdL2HhCXJB1O51b2j+dBzvUlLjEpOl23GLr3lds3h/WfPeLw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM8tZots25wzl3e/vQFg9gA/w7ktVrDvH1SfjGSEXNSj8WlfGB
-	Prwbafsm3ifVdhZIlWD9+U26CNe7X58i5y0lugDi8YxiOWpXdMk6W5X9
-X-Gm-Gg: AZFdTZe4vuMkHijJoQtFtWN4A55TZC6qDgpRqLxKjFP1ULUhULcVq5Ub9OmH30EjXRk
-	ljC9ZcG65uZqCniKDQrX3Gxlma55lmr18emK3ME3txjraODz62bNZrOVNTlEgq+bBDtE3McQHUC
-	2ibaKaZDRMDtJ50v6wiTXzF0zLLE/ko+SG8GzWGa428/auk7mJ2rAk3IspUTRbNm3kw1dTDGhVC
-	s5xwUnSf4RI/JP/Ac3ueL4MA0N3kaDb2H1CTB5H5BH3/56QflPW973n0+EzcZyoVIrV4N4yWYx5
-	VCaHhAH8gwiyQGwqQnZ09cGBbFEzEeaPoN+DGAQB3nhej5Xb6TRxqznZ6STRHDbcataOGu+nXVb
-	H7tAzU0HXUku1I3kKFrUr/4QouNK/J9SMY/W4kkqGbM8E2VvxIv4tVOYr0awc3Yjaap+9m1pyc/
-	PhxGIV8ZQQ63x1nVU5YsxClsMJb3Q1tZjfMJkW1j0epM0Y+QMSd0XZ1OiBn0Lh38g83t8UHrrDc
-	DFLmCx1XycgCDnsGuoYJbq95gC5/Y0F7jm5q3wkhxtveoXg8MQGB5uXrP9VzYV3yUFnX4btAkgg
-	BvNL97jDEECPnncPhNskGTM4HTLct9apoejWQJBYeimwYII3gaMLfNYC+HEcUKPi24Fo2HeiAQ=
-	=
-X-Received: by 2002:a17:90a:d2cf:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b5e0692d36mr12809191a91.18.1796736051979;
-        Tue, 08 Dec 2026 05:20:51 -0800 (PST)
-Received: from localhost.localdomain ([103.178.205.185])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbcef1esm4484581a91.0.2026.12.08.05.20.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:20:51 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IwuPDT66
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=b5
+	p4kIje5I6jFoKxEaUO63Abb7G0+XVTrQW690B+7Us=; b=IwuPDT66FIxLB2Pai8
+	bArgHgKTyr+7R5z2TktlTSj0GUIbbzCG57YnoEDEfcjEnsQnRYPaoZeAQY32l2o3
+	UQRBuJgYC3i7PmuHUdCi6A1gY12H39LTUwbWRJ6qSYVlexmK88IXV45Ee9ckQo2f
+	z0QuXl2rf3irSRGBXTXmUbq3g=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335jIBRhr6c0KNg--.39324S2;
+	Tue, 08 Dec 2026 21:27:36 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
 	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH] ALSA: hda: Validate codec address in get_response
-Date: Tue,  8 Dec 2026 13:20:23 +0000
-Message-ID: <20261208132023.4012-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87se07oqw5.wl-tiwai@suse.de>
-References: <87se07oqw5.wl-tiwai@suse.de>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: usx2y: do not clear urb->transfer_flags after usb_submit_urb()
+Date: Tue,  8 Dec 2026 21:27:35 +0800
+Message-ID: <20261208132735.2151721-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,10 +61,63 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD335jIBRhr6c0KNg--.39324S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw15XrW5Aw43JFyrCFy7trb_yoW8ur13pr
+	97Wa15tFyDJanYv3WDXF40yw4jyrn0yFyUGrWrZa98AF15Aw1fZ3WxKa4Ygr43GrW7CFyj
+	grnFqry8Wws0k37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXIDcUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ghUpGsYBcjNoQAA3E
 
-Hi,
+Both usx2y_usbpcm_urbs_start() and usx2y_urbs_start() overwrite
+urb->transfer_flags with 0 after usb_submit_urb() has succeeded.
 
-Thanks for applying the patch!
+Once an URB is submitted, it is owned by the USB core and HCD until its
+completion handler runs. During submission, usb_submit_urb() sets internal
+flags such as URB_DIR_IN and URB_DMA_MAP_* in urb->transfer_flags.
+Clearing urb->transfer_flags while the URB is in flight races with
+completion and can prevent usb_hcd_unmap_urb_for_dma() from properly
+unmapping the transfer buffer.
 
-Best regards,
-Sreeraj
+Neither usx2yhwdeppcm.c nor usbusx2yaudio.c sets any driver-owned flags in
+urb->transfer_flags, and the USB core manages its own internal flags across
+submissions, so simply remove both post-submission assignments.
+
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ sound/usb/usx2y/usbusx2yaudio.c | 1 -
+ sound/usb/usx2y/usx2yhwdeppcm.c | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
+index 798c9bb53..d79c0e16d 100644
+--- a/sound/usb/usx2y/usbusx2yaudio.c
++++ b/sound/usb/usx2y/usbusx2yaudio.c
+@@ -522,7 +522,6 @@ static int usx2y_urbs_start(struct snd_usx2y_substream *subs)
+ 				if (!i)
+ 					usx2y->wait_iso_frame = urb->start_frame;
+ 			}
+-			urb->transfer_flags = 0;
+ 		} else {
+ 			atomic_set(&subs->state, STATE_STARTING1);
+ 			break;
+diff --git a/sound/usb/usx2y/usx2yhwdeppcm.c b/sound/usb/usx2y/usx2yhwdeppcm.c
+index f1d5b4b79..6bdb578ea 100644
+--- a/sound/usb/usx2y/usx2yhwdeppcm.c
++++ b/sound/usb/usx2y/usx2yhwdeppcm.c
+@@ -465,7 +465,6 @@ static int usx2y_usbpcm_urbs_start(struct snd_usx2y_substream *subs)
+ 					if (!u)
+ 						usx2y->wait_iso_frame = urb->start_frame;
+ 				}
+-				urb->transfer_flags = 0;
+ 			} else {
+ 				atomic_set(&subs->state, STATE_STARTING1);
+ 				break;
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
