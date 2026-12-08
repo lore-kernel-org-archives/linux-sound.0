@@ -1,56 +1,180 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742398;
-	b=DnwoppwzWdH4LtvYDXXdBIowE9jD/DeqeNmNk36I9iBVHEHJ/L+K7AbflVAxWID3uKe8
-	 GODSw0Z28CVc2hUiDOJCBu4NoUdbsPasXfa9Fr2eFyWYaUftXNup2sgo+OapN1ZESxjih
-	 ZO8Nx1Z4gEECA1xXJAzi0rjxS8ZAcS5r64d/pbyWjlVRqkj3LkcvJpYZrM9Tnlj6DGJ+0
-	 Evze4DG9biN3AFe5zMfMY4R45+GyJzv7bjGFIExVAKy+N9zijAgHwzBaPWZfLOnPWIYE3
-	 fPFpeAOHwI/0ce5/vKA3LXt+9aD04BlNnwIVPGiihE7Q3o+Dj0R8H5becbk+aytx1bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742398;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kQZxm7M3g3UiQlbrbxsO2DgTqEO4Ga23Iskke6yiodI=;
-	b=bXjjpQvi+L3vJZolYEwUVQNNYC1N2/P4IntqtS54heggIqQ7n4PP+jUs6RSUPjMVQ41u
-	 5i6GQGBNK60JtMJ27yo5k5cmcIPCG9rPoM5Kik2HWWTkkK8rF/LZqaEQEXWE6q5hwAxqM
-	 c38c7GqFhSFpUfTa9bGReoUZtJpodH7W6GHrxhKTNvUFR35dnyTEWZVpdNUqQYkwSkFpl
-	 9gMHR4tgB8tWTJwOyttpbrr1cQvP8RmFc8H4cLTnxdRUPVZOS50IwXd2gmWtF4Yl+JNu/
-	 BlRjv0MGo3djSAZKtzoFWeYCc4J07B86sfvb6cqwiXMa8H4HOFR4Zd4QV2W8yn89vlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU88pcO6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743015;
+	b=aU4eUcUpMJjaloXUblED+aoM4hA4XeVxSnRkVO6NnnevxzyDIEP/SmhiREU2iL6mFNbs
+	 PNoDWRYuoyZkfLCXP6xDIb9HwVKBy+d958p9JT7i5deAdTeESSFwWetoKxb+TJYg+ogZu
+	 XxZJxp7fnxWama7fw0/pAG5sI9hgru9IZqsYNTBAnNs+mgy1G+SUxyQoeDWtY8C/RYz7d
+	 wyw3I0chWO80q4ayNyZuiiX5pi2mfgmdVvvzyBtjKUjD2dCtBUMhJM+h+MDY2XxVyUjEU
+	 FBjW74EV823w7hzglUU8g8biTeZEP2o05FGiVNOGetX/nVz6GrN73hR74R0osEsWy1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743015;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ld-processed:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=vu8IfjWXgW1Aa5plasB0dhaa0/LPmaM/VjdZWocia50=;
+	b=zKQuS8eBEKEUZN6O+dwQSpoa/KrBiXt8tfr4FM+DRsUHkpW7lL559YpjJeEvR7vw6zk2
+	 R4PmPpDLnjeB6dL3sdGiObs+4QRKCWzkEcif8BPUOUQ6u9XZ+ThK1Yf5wwJ3Ww9bfC3d5
+	 BmR9B/cGvFXbocgIifiQgyHUVNAWsdFyJ2fHPxKkkb5AQGYCd3f5L1j2B/+tICvtMEG9x
+	 NSpqjb7IZ7xi0JZQ4ivJ/26yX4yp32aCPrP9bXvqNnu5QoKJD1eGCJQXIGlhbHpNuuHNw
+	 ZBEdZPdXtybTTRqH86zNXrmEB7iUEIigUw/u6nXbJVJGsXEyabd8H3eWAXURae4otkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Sn9u8F59;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=FTPDRlAM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DA5606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 15:06:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E668C606A31D;
+	Tue,  8 Dec 2026 15:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E668C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gU88pcO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8011F0092B;
-	Tue,  8 Dec 2026 15:06:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742397;
-	bh=kQZxm7M3g3UiQlbrbxsO2DgTqEO4Ga23Iskke6yiodI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gU88pcO6Rrb4lWTSseef8VnCf9AKN8xHAeZrTnJqfHvqVwrkXYpbWsuNAHlVNUIpd
-	 0Y/+WicDg/yF7IuI5JSM8vIeoW6lXenY4HFugXip8EhTpEHkGAoqnuS1Wif76g0ZNn
-	 ljWzv1dVKIPkXHAg9izAT7FDI0kMcr23cNi734IRPNJFTmUDHi6BeZ58kyNWiZxhlk
-	 ehzsjS/C791ZAaTtKNq8uuS0JO8wcTxkyrxuD5hFKPz1pOUfhQB6L+w8Vw6ftYIQ0Y
-	 JKVx6Y4xbNrPBC6SFeBDAgm1/VW1q8TJizDuEzYF0/vuB46Quk3Zc1xkGUIDUHKNtt
-	 PeTUrZ08mVBag==
-Message-ID: <sashiko-outbox-256838@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ALSA: hda/cs420x: Support headset mic type
- detection on MacBook8,1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shih-Yuan Lee" <fourdollars@debian.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208143548.7333-3-fourdollars@debian.org>
-References: <20261208143548.7333-1-fourdollars@debian.org>
- <20261208143548.7333-3-fourdollars@debian.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Sn9u8F59;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=FTPDRlAM
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8FGY4Q3479817;
+	Tue, 8 Dec 2026 09:16:35 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=vu8IfjWXgW1Aa5plasB0dhaa0/LPmaM/VjdZWocia
+	50=; b=Sn9u8F59/uu+QltjcH7Dl1vDF7sWsWkTjWly8b/zxFcp4l0JJMeY2iI2+
+	pT6Xb/rupKCe4DF3ApxoTZB5lJPTS12JRl0R1OUMzBKvxF/UNtDQeAfV5/YjvkTZ
+	K1KppkSX9H6E+4PetuzeTuOBIBoF3x3DYBQsdL70J6BsilahGh1tv6FfMVSIfQkD
+	zsHIjBIMP0u22oa4ZKqSV45YBuHjJUQOkdo3rUeYGzFdp97WMdge15oujQnISfHY
+	18kLcQqqv1RVMXyLlFcf9I+CJ3qxVcH/TzBVPjhhqWxXCB763Xp6f4KUEXGs56gF
+	ghnWuXeMQHqyTloh6gA5qkBuwnYlw==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011045.outbound.protection.outlook.com [40.93.194.45])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4je6vnv1e3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:16:34 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HK7/9GJn2AzZEwSIBOr7yxslsdP29ZQeG8sp6fTAPw50sgDtoVfsXq/n6hXfyPukOV6HlldN7YVi2b8ozZVmiwTNC6LAXc00tie1tZGPXqdyXRxVBUg0qYruvOHBNmwqcfvkKcZKHRKvZwqdvXXcacRIJhJwsDiwr+cqpHg1Yc7frqZ5+2LNE052q1NxY4tVW/sSobVNZDs8oFfPIzKCFMW5KfRkk5cNDNSqc+TpMCdeRQ8MvUJKZFv7N4BGsoIg75XDuY+nFsS6fIXd7/WwtkHGakhsFUpueTrJF8u+nMM/FhhkBfYL1TzZ5hSXEeLlh9u5JJ8kSlIRZAbA38lPaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vu8IfjWXgW1Aa5plasB0dhaa0/LPmaM/VjdZWocia50=;
+ b=b5k1MuwH+JTWJiCUnsuXQDEOSFLqUOnnpYY5d6eyooWxZefghnDeoSqosdmbsLTs5vpFvoYgm+DJ8iN4Cx3LGT/X/d2W11dkI+1umWE3AdQ8KztfLBWbTLKyw0kTuDmYNa7Qp7VN2Wdp4laJ8Ndy78ct/ZvrGaJnK2K0MuYSXbJm4JMR+940IF3aNAVyAkYPvMgnowiZ2sMkqQY90G8VBhbC/3ZJfbwo3LY2AgW1JZEBRB1tpyCGzPkCK2qIMpxvh38W6F1vXp/3UaQRUvoGzfekVrAOiKxVHDEZf/dTAV3JknaaZejNrEkjQxCEI8fjf5jA/iAXORFPv7V+SUNQ3w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ti.com; dmarc=pass action=none header.from=ti.com; dkim=pass
+ header.d=ti.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vu8IfjWXgW1Aa5plasB0dhaa0/LPmaM/VjdZWocia50=;
+ b=FTPDRlAMZ2n07Xtp6Rg8wjynNG/N1xXZpCY3RncZwTyVnYyeE9SBmKA4fyFFFFdFEQkQN4UtKw8D39TIYWqf5o+gcOlH1o+DAc+JWMTKbXCJ6UU0E0WXJlx6tjejGxCluNF8p5OKi7QYO6Lk2I/IE4p7lBswnJkE05zvMILektE=
+Received: from CH0PR10MB4907.namprd10.prod.outlook.com (2603:10b6:610:db::8)
+ by DS0PR10MB997650.namprd10.prod.outlook.com (2603:10b6:8:313::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 15:16:32 +0000
+Received: from CH0PR10MB4907.namprd10.prod.outlook.com
+ ([fe80::465b:e3a3:e261:9716]) by CH0PR10MB4907.namprd10.prod.outlook.com
+ ([fe80::465b:e3a3:e261:9716%6]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
+ 15:16:32 +0000
+From: "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>
+To: Mark Brown <broonie@kernel.org>
+CC: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "ckeepax@opensource.cirrus.com" <ckeepax@opensource.cirrus.com>,
+        "lgirdwood@gmail.com" <lgirdwood@gmail.com>,
+        "perex@perex.cz"
+	<perex@perex.cz>, "tiwai@suse.com" <tiwai@suse.com>,
+        "cezary.rojewski@intel.com" <cezary.rojewski@intel.com>,
+        "peter.ujfalusi@linux.intel.com" <peter.ujfalusi@linux.intel.com>,
+        "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
+        "kai.vehmanen@linux.intel.com" <kai.vehmanen@linux.intel.com>,
+        "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
+        "Xu,
+ Baojun" <baojun.xu@ti.com>,
+        "Ding, Shenghao" <shenghao-ding@ti.com>,
+        "Kasargod, Sandeep" <sandeepk@ti.com>,
+        "Hampiholi, Vallabha"
+	<v-hampiholi@ti.com>
+Subject: RE: [EXTERNAL] Re: [PATCH v2 1/2] ASoC: tac5xx2-sdw: add missing
+ 2-byte registers to tac_sdca_mbq_size()
+Thread-Topic: [EXTERNAL] Re: [PATCH v2 1/2] ASoC: tac5xx2-sdw: add missing
+ 2-byte registers to tac_sdca_mbq_size()
+Thread-Index: AQHdhxMyUc6cZQXcgkuANNeGkG5XZbdTJngAgAAYJpA=
+Date: Tue, 8 Dec 2026 15:16:31 +0000
+Message-ID:
+ <CH0PR10MB4907F39E0E7788BA6B13182888562@CH0PR10MB4907.namprd10.prod.outlook.com>
+References: <20261208125316.1322-1-niranjan.hy@ti.com>
+ <a146b663-a57d-49c2-9b55-baed69f3a925@sirena.org.uk>
+In-Reply-To: <a146b663-a57d-49c2-9b55-baed69f3a925@sirena.org.uk>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ti.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH0PR10MB4907:EE_|DS0PR10MB997650:EE_
+x-ms-office365-filtering-correlation-id: 911289cb-1e53-4354-a58c-08df553e3da3
+x-ld-processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|4143699003|56012099006|18002099003|22082099003|261022105027099003|10067099003|261028144727099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info:
+ IgHEIkY97ayzRpBJ/1P95tYZawsquCP0E9ibjc9+sOpTHkFMl9orI02vKZ9xAio6LC99H0E87rI1l4CAu4Z2qS+cuXNy9IpSjfLkH+UwqqcrDMm6ZHEb7wdT/QY5XeeOpBfiqcfTGz5xOSBjCbAHXkITsgbflazJ1t+8NdhCgiFESF0BIYUG5KaMhyNALrUFdH5TVixvAoR2mbbaTvjkSsEHwRfrgjKqAXkda8GET1h36d06TGdX+HpnvHbjr+QmZ4odrLp98+i24j3ioEqA8gZIP5CYQxOcUGLZP5589hepStJ9KDCEHKhX8H7lkT4gDKFUxlCmsln+lK1VexoEuTWntMs9ETsNaSlPm6fHEY9gRELpLWCtZMKs56zYp7TS9Gs2dQlWveTCuADc5eKNQH7uPbXDIL/UCs3zXZS9KSzUyjsMkgG4XCqaUyDXWOP7UVw7ma3CAmgEwK7FeL+3ic3BzLRlyThDMooXgAsOQw5C9HQtyqbKnJeSniaxVVk5FOiWzC0MQf8kCmiUgUFjXgrJeXXoB2YLjd8eJ1A4dqIDmkHMKLcNR/riJFU4ExJ3zv1fUOzwMgoMoR1kDN5zl9I5LEiFdIeO0/djYV1Tc1CxccUNLK4l5Y/Z+0/5nqWX+CoflmRyg0igww7RyLY4zWeupNSJj52SZrXbrT4b7czzwCr7pcD5oK65tTB8FK0WMLU8LHR7A1cXsNocN5fmgpzOFjoQSLcUzMgrzYs3DiU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR10MB4907.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(4143699003)(56012099006)(18002099003)(22082099003)(261022105027099003)(10067099003)(261028144727099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?9JRU9jEM97KNLCgLsLWhRngTk1AIQdGaK2K6rSa2qSjB+cggjkUQAMoWz77c?=
+ =?us-ascii?Q?ljLcz2V9Zx1/VGt6GCkPyT6tWC1xY1D3jGA8udSLyVs2zAoQxO0CQyBkQkNN?=
+ =?us-ascii?Q?O3BJUVIMlBuF0P/8ulsEuJ3i2GCseX76qCEUUMtgaw4Xpz2Wu41juM6bhbXd?=
+ =?us-ascii?Q?9lBGQvxDBsctXqsDZXvotP/J3V8hYESVcni1a5qrVPNxpC+9HXkzLBcERL3c?=
+ =?us-ascii?Q?kozxJTDHEKpgPpvUAWOS7743RHgGW+G+3IvxcbCX07or0UKR2GhN79VPCAsP?=
+ =?us-ascii?Q?Z6fYfybIoglo7EQKb5BRTp0OY8495HUXLyD1M5+K3yAoVVlXbvLE9DNl68pI?=
+ =?us-ascii?Q?QG1pv4HpnV9gAIiIBy6CwFKlOxVbnmNVmzLC9+jw73ug2vzYCPhOc/RPU7bw?=
+ =?us-ascii?Q?6yU1nNIhQbXK3brE9qj97+Kg1UzOUH4HJwGGHigRiDhAmaVCuprEDJ9q1o4w?=
+ =?us-ascii?Q?85cEm/CDFcrkl2C0utqa/+wlpdGtsVqR0XALZeRNqZWoL4zyWU6sZaAUQfGV?=
+ =?us-ascii?Q?es66A5a9gXs0nLUcuVqBeLIP8JLeoYK2d1C0ir4mw1yPbxIDjCWb4Z2NKePv?=
+ =?us-ascii?Q?9Qvg49q/oqNjBYsK8XWYRyiEjTnEzqwgtAk/hBvqC9rk2hNf35H6KWvL1Ac7?=
+ =?us-ascii?Q?EU8NPZNh8eHgQVPY8pUJ6gfLUvV9xoWmN8InI3/u52rZ8CE+gNJ+VEMxV54C?=
+ =?us-ascii?Q?3FW+60YQWr10EE7udWh6ZYo5eNFbzcd5RUlWm/c/IzjQHUbBx3FZYJiQQNbY?=
+ =?us-ascii?Q?n2+sksxPywJI0po6Y7Wfpyg36xwb47Lg6ocEaeBy7Ql4OfucdA2mM8NkgWv/?=
+ =?us-ascii?Q?KY9XS2HLfLcFEhCuRGd8YcvYluIwUdkxGGxjqDHQUnRRG3TvDI9GSAf31ehA?=
+ =?us-ascii?Q?sFdRx+sb+YF98kc9l4jjh06mLA5kYt17zuZSkcYVxbpdwdaecmEuBmBzsc1q?=
+ =?us-ascii?Q?zvTXHsV6UHrj34zqveDHa+fHIDyDki817XeA9me1m03e098TwBDSH4D7F2gU?=
+ =?us-ascii?Q?ZsTlFXKOmg8lhLId96piBDhoNN1TXBgnnjMvfO5TOAqY2OR4xVCwDrtSZhbH?=
+ =?us-ascii?Q?wy/DjR8xHg1x6P7YipGnWXwdsak5gB0fFOpOc+zOlM19mtrAj1DP95tlrbNg?=
+ =?us-ascii?Q?e26YDkCeDGw2Zi1qhfSaBLYjopdTAF9QCw3TApvYI75V3Bzv2Rtx+OazgJJG?=
+ =?us-ascii?Q?KFywkIcYuKzHCbTG7E80jfRQF8YBKb/KkzSkTyiPNGfWN3j5RjjfXM1qm1XZ?=
+ =?us-ascii?Q?713bEJIVzkCGLbmqLtbng0k6kWyXMFrj/SOt7f4KEaoMVZWzovquhOKfDNOK?=
+ =?us-ascii?Q?Ex3XbmeKUdidMYOjbm4UArRr8vkEAnkH12hrwZGeZtj5LJoHL7ItgtwheWOi?=
+ =?us-ascii?Q?TO63zFEa3HnzuBxAUndJwHusluieMx/gf1Q1ghK9NbSfkvZ8c0ncGTLsfOmq?=
+ =?us-ascii?Q?GFd0KkTgusLQ/cFxNeZAqnfkUDMw9GYd++xLykXclk2e124187Pc1qm5Ql9+?=
+ =?us-ascii?Q?Lh136b9o5HOPDYRSOphWvpwgHCkiUPOrO6DFC4snu22maBlylu6LnV8/oa6k?=
+ =?us-ascii?Q?Vj3v1NVw+IlydRbV73UP+tY7IESugOeWAgXz3kyLN8D750Wl+JUAR2gFSht4?=
+ =?us-ascii?Q?Qm3UE6K6lBzNA3V3LYxDkvWdd2njcU+vLodCneXQC/ow8Ckr6kVpfweapRK/?=
+ =?us-ascii?Q?m41TY9hBg214PguJT09lReh97Rpq3FCd7NENZDspoegzgOs9?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -61,429 +185,60 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:06:37 +0000
-
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] hda/cs420x: UAF in cs_remove() racing with runtime PM
-  cs_suspend()
-- [High] ALSA: hda/cs420x: UAF in cs4208_mb81_hs_detect_work() on jack
-  teardown
-- [Medium] hda/cs420x: cs_suspend() cancels hs_detect_work on runtime
-  autosuspend
-- [Medium] hda/cs420x: unchecked -1 codec read errors corrupt HS
-  detection and pin state
-- [Medium] hda/cs420x: cs_pm_ready() races jack registration and
-  shortens S3 debounce
-- [Medium] hda/cs420x: hs_detect_locked() abort clobbers hs_mic_present
-  without sync
-- [Medium] ALSA: hda/cs420x: hda_jackpoll_work() races with
-  cs4208_mb81_sync_mic_jack()
-- [Medium] sound/hda: lock-order inversion in
-  cs4208_mb81_mic_autoswitch()
-- [Medium] ALSA: hda/cs420x: cs_init() grounds mic and delays HS detect
-  on every resume
-- [Medium] ALSA: hda/cs420x: hs_detect_work() not stopped on CONFIG_PM=3Dn
-  shutdown
-- [Low] hda/cs420x: comment and commit log misstate stream_enabled vs
-  pin_enabled
-- [Low] hda/cs420x: hs_detect_work is not stopped at shutdown under
-  CONFIG_PM=3Dn
---
-
-commit aadc4fcbc77bef95c6bacccd3a5cb05408458686
-Author: Shih-Yuan Lee <fourdollars@debian.org>
-
-ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
-
-This commit adds asynchronous CS4208 HS3/HS4 headset microphone type
-detection for MacBook 8,1, configures GPIO4/GPIO5 and single_adc_amp, and
-keeps pin 0x18 powered while serializing its jack state under a new
-per-model structure.
-
-> diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/c=
-s420x.c
-> index a5232782da3db..eda8778c32f00 100644
-> --- a/sound/hda/codecs/cirrus/cs420x.c
-> +++ b/sound/hda/codecs/cirrus/cs420x.c
-
-[ ... ]
-
-> @@ -277,6 +316,286 @@ static const struct hda_verb cs4208_mb81_coef_verbs=
-[] =3D {
-
-[ ... ]
-
-> +static bool cs4208_mb81_hs_sleep(struct cs4208_mb81_data *mb81,
-> +				 unsigned int seq, unsigned int msecs)
-> +{
-> +	unsigned long rem;
-> +
-> +	if (READ_ONCE(mb81->hs_stopping) || mb81->hs_seq !=3D seq)
-> +		return true;
-> +	mutex_unlock(&mb81->hs_mutex);
-> +	rem =3D wait_for_completion_timeout(&mb81->hs_stop_comp,
-> +					  msecs_to_jiffies(msecs));
-> +	mutex_lock(&mb81->hs_mutex);
-> +	return rem !=3D 0 || READ_ONCE(mb81->hs_stopping) || mb81->hs_seq !=3D =
-seq;
-> +}
-
-[Severity: Medium]
-Can an in-flight detection keep issuing HDA verbs after azx_shutdown() stops
-the controller when CONFIG_PM is disabled?
-
-Under CONFIG_PM=3Dn, pm_runtime_force_suspend() in snd_hda_codec_shutdown()=
- is
-a no-op stub, so cs_suspend() never sets mb81->hs_stopping or completes
-mb81->hs_stop_comp.  Because cs4208_mb81_hs_detect_work() only checks
-cs_is_shutting_down() at entry and cs4208_mb81_hs_sleep() never checks it,
-the worker wakes up after azx_shutdown() stops CORB/RIRB and hits repeated
-RIRB timeouts and IRQ teardown/re-acquisition on the shutting-down PCI
-device.
-
-[ ... ]
-
-> +	pwr =3D snd_hda_codec_read(codec, 0x18, 0, AC_VERB_GET_POWER_STATE, 0) &
-> +	      AC_PWRST_SETTING;
-> +	pinctl =3D snd_hda_codec_read(codec, 0x18, 0,
-> +				    AC_VERB_GET_PIN_WIDGET_CONTROL, 0);
-
-[ ... ]
-
-> +	/* Re-verify plug presence after bias ramp */
-> +	if (!(snd_hda_codec_read(codec, hp_pin, 0,
-> +				 AC_VERB_GET_PIN_SENSE, 0) &
-> +	      AC_PINSENSE_PRESENCE))
-> +		goto out_abort;
-
-[ ... ]
-
-> +	for (i =3D 0; i < 20; i++) {
-> +		if (cs4208_mb81_hs_sleep(mb81, seq, 20))
-> +			goto out_abort;
-> +		status =3D cs_vendor_coef_get(codec, CS4208_COEF_HS_DET_STATUS);
-> +		if (status & CS4208_HSDET_AUTO_DONE)
-> +			break;
-> +	}
-
-[Severity: Medium]
-What happens if snd_hda_codec_read() or cs_vendor_coef_get() returns -1
-(0xffffffff) on a verb read error?
-
-Here, pwr becomes 0x0f and pinctl becomes 0xffffffff, which
-cs4208_mb81_restore_mic_pin() writes back to pin 0x18.  The same unchecked
--1 return sets AC_PINSENSE_PRESENCE in the pin-sense checks (here and in
-cs4208_mb81_hs_detect_work()), sets CS4208_HSDET_AUTO_DONE to break out of
-polling early, and if one of c_ctia or c_omtp fails in the manual comparator
-fallback, misclassifies a 3-pole headphone as CTIA or OMTP.
-
-[ ... ]
-
-> +out_abort:
-> +	if (!READ_ONCE(mb81->hs_stopping)) {
-> +		cs4208_mb81_restore_mic_pin(codec, pinctl, pwr);
-> +		cs4208_mb81_reset_hs_state(codec, true);
-> +	} else {
-> +		cs4208_mb81_reset_hs_state(codec, false);
-> +	}
-> +	return !READ_ONCE(mb81->hs_stopping) && mb81->hs_seq =3D=3D seq;
-
-[Severity: Medium]
-Does out_abort clobber mb81->hs_mic_present without syncing jack state when
-aborted by a superseding plug event?
-
-If a jack bounce or HP unsol event arrives with hp_present =3D=3D true duri=
-ng
-cs4208_mb81_hs_sleep(), cs4208_mb81_hp_cb() increments hs_seq without
-clearing hs_mic_present.  The waking detection jumps here, sets
-hs_mic_present to false via cs4208_mb81_reset_hs_state(), and returns false
-so the caller skips cs4208_mb81_sync_mic_jack().  Any intervening
-cs4208_mb81_mic_autoswitch() or cs_init() before the rescheduled detection
-completes then flaps the headset mic to unplugged while the headset is still
-connected.
-
-[ ... ]
-
-> +static void cs4208_mb81_sync_mic_jack(struct hda_codec *codec, bool repo=
-rt)
-> +{
-> +	struct cs_spec *spec =3D codec->spec;
-> +	struct cs4208_mb81_data *mb81 =3D spec->mb81;
-> +	struct hda_jack_tbl *jack =3D snd_hda_jack_tbl_get(codec, 0x18);
-> +	bool present =3D READ_ONCE(mb81->hs_mic_present);
-> +
-> +	if (jack) {
-> +		jack->pin_sense =3D present ? AC_PINSENSE_PRESENCE : 0;
-> +		jack->jack_dirty =3D 0;
-> +	}
-> +	snd_hda_gen_mic_autoswitch(codec, NULL);
-
-[Severity: Medium]
-Can hda_jackpoll_work() race with cs4208_mb81_sync_mic_jack() and leave the
-capture mux stuck on Internal Mic when jackpoll_ms is enabled?
-
-Because jack->phantom_jack is 0 and snd_hda_jack_poll_all() ignores
-jack->block_report, hda_jackpoll_work() runs without mb81->hs_mutex and
-marks pin 0x18 dirty:
-
-kworker (hs_detect_work)          kworker (jackpoll_work)
-cs4208_mb81_sync_mic_jack()
-  jack->pin_sense =3D PRESENCE
-  jack->jack_dirty =3D 0
-                                  snd_hda_jack_set_dirty_all()
-                                    jack->jack_dirty =3D 1
-  snd_hda_gen_mic_autoswitch()
-    jack_detect_update()          <-- reads hw sense 0, clears jack_dirty
-      mux_select(Internal Mic)
-  snd_jack_report(Headset Mic)
-                                  snd_hda_jack_poll_all()
-                                    !jack->jack_dirty -> skipped
-
-Userspace is told Headset Mic is present while the capture mux stays on
-Internal Mic, and subsequent poll ticks see old_sense =3D=3D 0 =3D=3D new_s=
-ense and
-never invoke the callback to recover.
-
-> +	if (report && jack && jack->jack)
-> +		snd_jack_report(jack->jack, present ? jack->type : 0);
-> +}
-
-[Severity: High]
-Can this snd_jack_report() call hit a use-after-free on jack->input_dev or
-struct snd_jack during driver unbind or card removal?
-
-mb81->hs_detect_work is only stopped in cs_remove(), which runs after
-snd_hda_jack_tbl_disconnect() in hda_codec_driver_remove() and after
-snd_device_free_all() frees SNDRV_DEV_JACK during snd_card_free():
-
-CPU0 (rmmod / unbind)             CPU1 (hs_detect_work)
-hda_codec_driver_remove()
-  snd_hda_jack_tbl_disconnect()
-    snd_jack_dev_disconnect()
-      input_unregister_device(
-        jack->input_dev)          cs4208_mb81_sync_mic_jack()
-                                    snd_jack_report(jack->jack, ...)
-                                      input_get_device(jack->input_dev)
-                                        <-- use-after-free
-      jack->input_dev =3D NULL
-  driver->ops->remove(codec)
-    cs_remove()
-      disable_delayed_work_sync()
-
-On card teardown (snd_card_free()), SNDRV_DEV_JACK is freed before
-SNDRV_DEV_CODEC calls cs_remove(), exposing struct snd_jack itself to a
-use-after-free here.
-
-> +static bool cs_pm_ready(struct hda_codec *codec)
-> +{
-> +	return !IS_ENABLED(CONFIG_PM) ||
-> +	       pm_runtime_enabled(hda_codec_dev(codec));
-> +}
-
-[Severity: Medium]
-Is pm_runtime_enabled() a reliable check for probe completion and S3/S4
-resume?
-
-During probe under CONFIG_PM=3Dy, snd_device_register_all() registers
-SNDRV_DEV_CODEC (calling pm_runtime_enable()) before SNDRV_DEV_JACK, so a
-retrying hs_detect_work can call snd_jack_report() concurrently with
-snd_jack_input_dev_register() setting up jack->input_dev.  Under
-CONFIG_PM=3Dn, cs_pm_ready() is already true inside cs_init(), allowing
-hs_detect_work to run before cs_build_controls() creates jack kctls or sets
-jack->block_report =3D 1.
-
-During S3/S4 resume under CONFIG_PM=3Dy, pm_runtime_force_resume() invokes
-cs_init() before pm_runtime_enable(), so cs_pm_ready() returns false and
-shortens the debounce delay in cs_init() from 500 ms to 100 ms.
-
-[ ... ]
-
-> +static void cs4208_mb81_mic_autoswitch(struct hda_codec *codec,
-> +				       struct hda_jack_callback *cb)
-> +{
-> +	struct cs_spec *spec =3D codec->spec;
-> +	struct cs4208_mb81_data *mb81 =3D spec->mb81;
-> +
-> +	if (!mb81)
-> +		return;
-> +
-> +	mutex_lock(&mb81->hs_mutex);
-> +	cs4208_mb81_sync_mic_jack(codec, false);
-> +	mutex_unlock(&mb81->hs_mutex);
-> +}
-
-[Severity: Medium]
-Does acquiring mb81->hs_mutex without first pinning runtime PM invert the
-runtime PM -> hs_mutex lock order?
-
-cs4208_mb81_sync_mic_jack() calls snd_hda_gen_mic_autoswitch() ->
-mux_select(), which issues HDA verbs via call_exec_verb() ->
-pm_runtime_get_sync() when codec->core.in_pm =3D=3D 0.  When reached from t=
-he
-Channel Mode kcontrol path (ch_mode_put() -> set_multi_io() ->
-update_automute_all(), e.g. after pin reconfiguration enables multi-IO), no
-runtime PM reference is held:
-
-CPU0 (mixer write)                CPU1 (pm_wq)
-----                              ----
-lock(&mb81->hs_mutex)
-                                  hda_codec_runtime_suspend()
-pm_runtime_get_sync()               cs_suspend()
-                                      lock(&mb81->hs_mutex)
-
- *** DEADLOCK ***
-
-CPU0: ch_mode_put() -> set_multi_io() -> cs4208_mb81_mic_autoswitch()
-CPU1: hda_codec_runtime_suspend() -> cs_suspend()
-
-If the codec is already suspended, pm_runtime_get_sync() re-enters cs_init()
-and self-deadlocks on mb81->hs_mutex.  Adding CLASS(snd_hda_power_pm, pm)
-before locking mb81->hs_mutex, matching cs4208_mb81_update_gpio(), avoids
-this.
-
-[ ... ]
-
-> @@ -337,25 +656,62 @@ static void init_digital_coef(struct hda_codec *cod=
-ec)
-
-[ ... ]
-
-> +			cs_vendor_coef_set(codec, CS4208_COEF_HSDET_CTL,
-> +					   CS4208_HSDET_MANUAL_DIS);
-> +			cs_vendor_coef_set(codec, CS4208_COEF_HS_SWITCH_CTL,
-> +					   CS4208_HS_SW_HEADPHONE);
-> +			cs4208_mb81_sync_mic_jack(codec, true);
-> +			if (!READ_ONCE(mb81->hs_stopping) &&
-> +			    !atomic_read(&mb81->hs_detecting)) {
-> +				unsigned long delay =3D cs_pm_ready(codec) ?
-> +					msecs_to_jiffies(500) :
-> +					msecs_to_jiffies(100);
-> +
-> +				mb81->hs_seq++;
-> +				queue_delayed_work(system_freezable_power_efficient_wq,
-> +						   &mb81->hs_detect_work,
-> +						   delay);
-> +			}
-
-[Severity: Medium]
-Will grounding HS3/HS4 and deferring detection by 500 ms on every runtime
-resume cause silent capture and extend D0 residency?
-
-Because cs_codec_ops.resume is NULL, every runtime resume (including
-azx_pcm_open() after idle) runs cs_init(), which writes
-CS4208_HS_SW_HEADPHONE while leaving hs_mic_present true.  Capture streams
-opened after idle therefore record at least ~720 ms of silence (500 ms
-debounce, 100 ms VREF ramp, and ~120-400 ms auto-detect) before the switch
-is restored.  In addition, every brief wake with 3-pole headphones runs the
-200 ms manual comparator fallback and resets the autosuspend timer via
-snd_hda_power_down().
-
-[ ... ]
-
-> @@ -845,19 +1235,36 @@ static void cs4208_fixup_mb81(struct hda_codec *co=
-dec,
-
-[ ... ]
-
-> +		/*
-> +		 * Keep headset mic pin 0x18 powered in D0 while AFG is active:
-> +		 * dyn_adc_switch hot-swapping an already-open capture stream
-> +		 * from 0x06/0x19 to 0x07/0x18 does not update stream_enabled
-> +		 * on the newly selected input pin, leaving 0x18 in D3.
-> +		 */
-> +		err =3D snd_hda_gen_fix_pin_power(codec, 0x18);
-
-[Severity: Low]
-This comment (and point 4 of the commit message) states that dyn_adc_switch
-does not update stream_enabled on pin 0x18, but is that accurate?
-
-mux_select() -> dyn_adc_pcm_resetup() -> snd_hda_codec_setup_stream() calls
-snd_hda_gen_stream_pm() -> set_path_power(), which does set
-path->stream_enabled =3D true.  What remains false is path->pin_enabled,
-because pin 0x18 has no mechanical jack-sense switch and its unsol event is
-disabled, so pin_power_up_callback() never runs and is_active_nid() skips
-the path unless pin_fixed is set.
-
-[ ... ]
-
-> @@ -988,17 +1406,74 @@ static int cs4208_probe(struct hda_codec *codec)
-
-[ ... ]
-
-> +	if (shutting_down) {
-> +		/*
-> +		 * On shutdown, abort any in-flight detection and drain
-> +		 * hs_mutex without waiting on runtime PM (lock order is
-> +		 * always runtime PM -> hs_mutex).
-> +		 */
-> +		WRITE_ONCE(mb81->hs_stopping, true);
-> +		complete_all(&mb81->hs_stop_comp);
-> +	}
-
-[Severity: Low]
-Is cs_suspend() ever called on shutdown when CONFIG_PM is disabled?
-
-snd_hda_codec_shutdown() invokes ops->suspend via
-pm_runtime_force_suspend(), which is a no-op stub returning 0 under
-CONFIG_PM=3Dn, so hs_detect_work is never cancelled or drained via hs_mutex=
- on
-shutdown in that configuration.
-
-> +	cancel_delayed_work(&mb81->hs_detect_work);
-> +	mutex_lock(&mb81->hs_mutex);
-> +	mb81->hs_seq++;
-
-[Severity: Medium]
-Can runtime autosuspend cancel pending headset detection here?
-
-hda_codec_runtime_suspend() calls cs_suspend() on runtime autosuspend as
-well as system sleep, and neither cs4208_mb81_hp_cb() nor cs_init() holds a
-runtime PM reference across the 500 ms debounce window.  If autosuspend
-fires within 500 ms (for example with autosuspend_delay_ms <=3D 500),
-cs_suspend() cancels hs_detect_work and bumps hs_seq, leaving newly inserted
-headsets undetected and CS4208_COEF_HS_SWITCH_CTL stuck in
-CS4208_HS_SW_HEADPHONE after brief wakes.
-
-[ ... ]
-
-> +	if (mb81) {
-> +		WRITE_ONCE(mb81->hs_stopping, true);
-> +		complete_all(&mb81->hs_stop_comp);
-> +		disable_delayed_work_sync(&mb81->hs_detect_work);
-> +		mutex_destroy(&mb81->hs_mutex);
-> +		mutex_destroy(&mb81->gpio_mutex);
-> +		kfree(mb81);
->  		spec->mb81 =3D NULL;
->  	}
->  	snd_hda_gen_remove(codec);
-
-[Severity: High]
-Can cs_remove() race with runtime PM and trigger a use-after-free in
-cs_suspend()?
-
-__device_release_driver() drops its runtime PM reference before calling
-device_remove(), and hda_codec_driver_remove() invokes cs_remove() before
-snd_hda_codec_cleanup_for_unbind() disables runtime PM.  An active
-hs_detect_work calls snd_hda_power_down() right before
-disable_delayed_work_sync() returns, which can schedule asynchronous runtime
-suspend into cs_suspend():
-
-CPU0 (unbind / rmmod)             CPU1 (pm_wq)
-cs_remove()
-  disable_delayed_work_sync()
-  mutex_destroy(&mb81->hs_mutex)
-  kfree(mb81)
-  snd_hda_gen_remove(codec)
-                                  hda_codec_runtime_suspend()
-                                    cs_suspend(codec)
-                                      cancel_delayed_work(&mb81->...)
-                                      mutex_lock(&mb81->hs_mutex)
-                                        <-- use-after-free
-
-A concurrent runtime resume into cs_init() has the same use-after-free on
-codec->spec and mb81.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208143548.7333=
--1-fourdollars@debian.org?part=3D2
+X-Exchange-RoutingPolicyChecked:
+	iRDhr3dbKCeLxfJWTCMeZmXu1OgnEfQt7sScbI1DCEFCa6W7N0AF719a2QE+yN3h95wFeuQmw3v4uOW5gusFfCvvuO7Wl6PtuLkFcdAh/zRyJyV7I9wqz23VcKbafG1pLqhidztjw4/89qYNkQMypIJQr3QIhM3onSY2I0FL8pv6uaMaqiFJvbzTlrRUIniZPanfi1X5uBa71qjsb4zIMc9qixdfksr+8PvTh12tyyZT4kVry3xooR2jFnKHLef2dD/0FuWZS2lKaz8f8kn/K3SahUxohYTnSRdoqKyNF9jPNk+50ZBpzz3OJw9B7GTPNYBLBCOX3YMG792/FcPK7g==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR10MB4907.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 911289cb-1e53-4354-a58c-08df553e3da3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 15:16:31.9931
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: yLRGdrOx1U05UIyaA1IajrbyIcUyw0sg1aMDBnXln5jeFLKKmr8VwI0XYxR48FrKBBqAnF/bhmMKIOUAPcsq9g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB997650
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfXxximhxoER2TM
+ MWj2abuVnkRv2ZWyLfdmL0mgxwtYWl3V1ocWrqvKN5iSyf5C5266eIaheyEe5hFvPFIfag6I05o
+ 4edw2k1IvxRVyMcjp/irGkwAkoU84HA=
+X-Proofpoint-ORIG-GUID: uiLRcVnHXiBJ-E--QUrPOCim2v8kWj-Q
+X-Authority-Analysis: v=2.4 cv=a4ClZkSF c=1 sm=1 tr=0 ts=6b181f52 cx=c_pps
+ a=z/rjtr9/JqYX5j7IdmSYkQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=RU6oHL2hPjG9sEymtmgA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MyBTYWx0ZWRfX9nUl1xi/ygoN
+ 6xueO88uXzz26Qg1oPzQ3I0DNt2xd875pBTEOPcyijwJ3p5rUCxB1GL3vHONV6rkNIugw3fFyre
+ CqqW53TQgc4QON9JzZaKAZv1NKwptbh2x/l+ovbTyh1z/dxCClfFOf7PqrBqNepGj4DsY7BRQ0k
+ aMoC8FYcbm4XHgYVotfMV4e5VPAfcW7LVq2sm5JbesOKOja/Eav34ymHKnNo16VBLSlcFJ7KHxn
+ p9lt5Ey3TtMYdMFv6oUtIX+ArRdlYSZvW3Skz1twjY4Hb/VoTilJfBAus3McFK5i2YCBsGfdV/z
+ Twa9uLkb5166DXLv1790vleGVR7TZJ7jssjzn2U/iGP19CNDLnAFB/F7JGBbQ+58X+flqyqPny7
+ b43aHhl8KyTVOp+22b1JE7klcCr39Pm2ZhahXcmmYvYaSfwKIkLynDCfbpGxYOxP/9B9mlZ0xWT
+ 2njDx3RL6v/7vbtP6sA==
+X-Proofpoint-GUID: uiLRcVnHXiBJ-E--QUrPOCim2v8kWj-Q
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 impostorscore=0 clxscore=1011 priorityscore=1501
+ adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080053
+
+> On Tue, Dec 08, 2026 at 07:15PM, Mark Brown wrote:
+> Subject: Re: [PATCH v2 1/2] ASoC: tac5xx2-sdw: add missing 2- byte regist=
+ers to tac_sdca_mbq_size()
+>>On Tue, Dec 08, 2026 at 06:23:15PM +0530, Niranjan H Y wrote:
+>> SDCA Volume (sel=3D0x02), Gain (sel=3D0x0B), HorizontalBalance (sel=3D0x=
+12),
+>> and VerticalBalance (sel=3D0x13) registers are 2-byte Q7.8 format.
+>> tac_sdca_mbq_size() was missing entries for several FU and PPU blocks,
+>> causing regmap to treat them as 1-byte.
+>
+> v1 is already in CI and/or pushed.
+
+Ack. I will drop this in next spin.=20
+
+Regards
+Niranjan=20
