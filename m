@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817088;
-	b=VQk2s9h5llVqK1TtGNEYK5g8WsNJjkELdjto3aZbiGdl2+CrpoMqtrIzNWy5oQtJFvcU
-	 0ueWAfQXAnELn+7vHgpx3t1BrJoR0VArNluKxWYZetoDeL1Lozea83DAgTnC0e7M4LnlK
-	 KcH5VTpZVYZYgw2qgTU8ZeScUzr4mi06bpvq1RUMiUQVf73qQgrCOyzJbcfCr0MhOPeKV
-	 uwe4rN9nEmddWYzdVqxQ+hUQHecrzXIw+PxP22LWs1VQRcmCY1ISXwJk4RwSnGeiDCWxI
-	 vC3Z2VbHrLpMkemKYPXzlUwe3rYu8ZpQsl/za10RDDNROeex1A1D5hE6FqxnqIN3hCA==
+	t=1796817094;
+	b=BuRrQJBrcgN1MoUtxQ71qs3yzvJydHLNpDENrfB1jeJXjiUGmNLmHrgXGAopvQUeNdTu
+	 fn6VtWNHhcUpxURfKf+9RVNBQYc1TtfSwyxAw0q7843m2RJ7sGL8Kk4E4a5vX0dR66pEc
+	 Q0fDNAjGsNbzPS9hXeGyhtCXdiLObI+UUNO1soJAr2d9HuA4PLOw+d0T9DwOvaia87YuL
+	 EHRszD4ozKh/UfA5Qdf7lJB3KZgavQbd3/3PzevL1Pgzar56897t7h4N/6GgMENFo6YKp
+	 RNBjmi2ACtmbMuWT1dIxZrAt3rXoVkhqDirZdTrP0BebhU+Uj+khWXX9g8EExW6o4RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817094;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
-	b=v6C7nbBq7U+JL+jM83uoSG34kXqqrO4j+yYJu31LKznInPubhdGadIn4zyvAqgeCknHU
-	 RtlJVuwuFyqacVaxw9yult8OmtcbXrB/zmyAu0uZblVgvsmIF0M/CWRKn5PrDo0A3SDOl
-	 bemFTJKBaC6bN4SaocBX3CX9aYY5exGc+L2K8lxgBhFdbkw0Bay06DVKhgxLVCtTo9Yx6
-	 a3QYCAI/pngF4NfQiVsLmIeIJMyzncwvdmQF/2pXMS8Smm57ctcBBxOVjzKxPAejmk16B
-	 LWx+jysF9O7VgvkWCMx8DCkuY/qMt44q5hj0kxflsefqIH2+xIdUgYovV+Te6wv2sOg==
+	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
+	b=r3PcOsbktTJvjS53HqZUhQI/u7sUDCnUDTJy3AnirVl2UEGEPZWPynT+kcoeny0fRSN8
+	 Gu0QY3FzYPxMRRwwem5vU+PAca22Et01eF/oyQSQFqbCrfJzmHcBYSACxKIVeBWLEXAo6
+	 hn5XB+wSZCMFvEzCzrEbMqBX2aPVSCboXXKc/lJhJuejCXNqFz/PluowLWnfUIdhbstH9
+	 rTXYbNrWDSxLi/4SS5FknBCMKr6cvzOwpgbQgpf8dXQnzvLhihjm9Z2khkmor/yBIlGGb
+	 hQHnghAHtP+BACeaFRPwwb3wRk2RI1W5s5kW4N9B8b6Noj2ZC7jO99ixLEPevzEc1EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8895606A330;
-	Wed,  9 Dec 2026 11:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B92606A31D;
+	Wed,  9 Dec 2026 11:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0761F0092B;
-	Wed,  9 Dec 2026 11:51:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
+	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817087;
-	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
+	s=k20260515; t=1796817093;
+	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Jcuy0QrVwL3jChNqunnPoB1XN+BsY69JOdXzpzWIxb1V6pqd6RV0F811A4dWjHmm1
-	 ZZt/ge2yujlGLt2cedO7bhKi2zgaqOHzWMC3JLqXWuRGCI4XA/JBZJwP20I63yP3FU
-	 ux4GM67pGrj8N6juYOAEZD5FYpTcR9okkOULFQt1JApY9YhgplCqCbBU7MbvzBT67g
-	 CHhEGkVEKJJBE6FKICELfNrul2y8lsLZS2U7I+V1V09VSJS9ayVeLpbgWbqy7M4kUg
-	 /TytKYn/CEWHyGHTOy7Zb3KD7GEboFCuP4GKoLO5pL3w2k/kPWAfQVIMrouCI1eHCO
-	 QK4PmEjzsqEmg==
+	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
+	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
+	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
+	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
+	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
+	 X/z06wk0Fi6wQ==
 From: Mark Brown <broonie@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
-In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-Subject: Re: [PATCH v4 0/3] regmap: handle values wider than val_bits
- consistently
-Message-Id: <179674831526.6344.3931549239968640612.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:45:15 +0000
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, stable@vger.kernel.org
+In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
+ in probe
+Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:56:53 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,41 +66,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1844; i=broonie@kernel.org;
- h=from:subject:message-id; bh=RCcEZt1WIew3o3xG25Je+SxTRH0S2MKlMWqT4nU6EJk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHXZXxnNPbDp8i5dna5/evO2PyhbONvJM/aK+9uEF4
- +23BQ2Pd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAimjsZ/ldxl7RcZdiaufZP
- 4yrBNddi4sTcryjknrdUeWo4QfFA/AtGht/com+l3Std2xVvRL2MrfqnPq+tQSe3cMP889UH8/P
- m8wMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
+ Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
+ j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
+ w8AMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 06 Dec 2026 12:28:06 +0000, Raffaele Tranfaglia wrote:
-> regmap: handle values wider than val_bits consistently
-> 
-> regmap_write() takes an unsigned int, and what happens to the bits above
-> val_bits currently depends on the bus and on the cache type. As agreed
-> on the RFC, mask them in the core, before the cache is updated.
-> 
-> Patch 1 prepares nau8360, which sets val_bits = 16 but writes 32-bit
-> values to its DSP registers, so it would break with the masking.
-> Patch 2 adds the masking.
-> Patch 3 adds the KUnit tests from the RFC, which now pass.
-> 
-> [...]
+On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
+> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
 Thanks!
 
-[1/3] ASoC: codecs: nau8360: set val_bits to the widest register size
-      https://git.kernel.org/broonie/regmap/c/15008e68e2f6
-[2/3] regmap: mask values to val_bits on write
-      https://git.kernel.org/broonie/regmap/c/4d4d3b36c5fd
-[3/3] regmap: kunit: add tests for values wider than val_bits
-      https://git.kernel.org/broonie/regmap/c/a7eaa518c1d8
+[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/2595e92913b0
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
