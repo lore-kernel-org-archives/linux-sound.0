@@ -1,54 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817062;
-	b=uf940Oo5S1mlzdYHskzBNgLLA8nCsTtaddX73TRSrh8IFVssmlRUpCVPEqrKpKtqoW7E
-	 XtEIM82UEWrYmx+1NVIOUS9TY97t8Ro741+AqGg7SECSpaDsDh9fyuH5pJAP4Hfm3p24z
-	 su56faf/HzlXawYT4vx0MVWsbJ9orKExFEqQI81TmSj1+O8ofstRh3St2AlHizW5/4FK6
-	 XTOgea/WCqtIf7kNXaEin441BqUtpyQb3Lo6K27wzM17OuHcWnncqhhvFOHADLA9BN+kS
-	 M81RmZDzl+uph53C5x5gMiYKfGA44cDWQNEwVVt+rhq5LQbAWe2o9QUIwZPiedEYp+w==
+	t=1796817088;
+	b=VQk2s9h5llVqK1TtGNEYK5g8WsNJjkELdjto3aZbiGdl2+CrpoMqtrIzNWy5oQtJFvcU
+	 0ueWAfQXAnELn+7vHgpx3t1BrJoR0VArNluKxWYZetoDeL1Lozea83DAgTnC0e7M4LnlK
+	 KcH5VTpZVYZYgw2qgTU8ZeScUzr4mi06bpvq1RUMiUQVf73qQgrCOyzJbcfCr0MhOPeKV
+	 uwe4rN9nEmddWYzdVqxQ+hUQHecrzXIw+PxP22LWs1VQRcmCY1ISXwJk4RwSnGeiDCWxI
+	 vC3Z2VbHrLpMkemKYPXzlUwe3rYu8ZpQsl/za10RDDNROeex1A1D5hE6FqxnqIN3hCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817088;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=SQyUk6OZ1H86v+gF9NP4t64i1DNJz33HI4MW5wiU33g=;
-	b=KyH2gYv5/Z+Fiib3+tTeZ9y4RvxvPhnKRYvknlaY9sPldaVGOfu6zJyeDIDy2erqvNAA
-	 jIb0WsQwwYEB8Evfab7DtnZLBZLikeK047D526ltSwaf+HQ0PmHWC0ESMnl3tg7elcKI+
-	 Sdv/rwriWMUt9ZNLf12kLZR7lt2RU1LQfJSjrXn1OwchDVYaAqh2NqEeZNGX/U2WAhWjs
-	 kzEO5Am/sxdw+ChaLhcvqSrQlboRjMZA81RGrDJp8m37SwAvRFTDs3FMhYa6MdFb+0XML
-	 EnzIn8Fzjvs2BWQ1ylroUDeiYQLtyPDkeSt3zOOX92pjPnigMatyn55ZMZnSjAMXtfQ==
+	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
+	b=v6C7nbBq7U+JL+jM83uoSG34kXqqrO4j+yYJu31LKznInPubhdGadIn4zyvAqgeCknHU
+	 RtlJVuwuFyqacVaxw9yult8OmtcbXrB/zmyAu0uZblVgvsmIF0M/CWRKn5PrDo0A3SDOl
+	 bemFTJKBaC6bN4SaocBX3CX9aYY5exGc+L2K8lxgBhFdbkw0Bay06DVKhgxLVCtTo9Yx6
+	 a3QYCAI/pngF4NfQiVsLmIeIJMyzncwvdmQF/2pXMS8Smm57ctcBBxOVjzKxPAejmk16B
+	 LWx+jysF9O7VgvkWCMx8DCkuY/qMt44q5hj0kxflsefqIH2+xIdUgYovV+Te6wv2sOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4EP1Kv+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642FD606A32D;
-	Wed,  9 Dec 2026 11:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8895606A330;
+	Wed,  9 Dec 2026 11:51:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4EP1Kv+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0CF1F00936;
-	Wed,  9 Dec 2026 11:51:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0761F0092B;
+	Wed,  9 Dec 2026 11:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817061;
-	bh=SQyUk6OZ1H86v+gF9NP4t64i1DNJz33HI4MW5wiU33g=;
+	s=k20260515; t=1796817087;
+	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=m4EP1Kv+FqsUbci3sHiafZf2CQYKOS4UBDAqoBrz/iO8pLeO193/T6mjZy9vRSMqq
-	 JjMXe5M+W9qGfHZEwP7QJnDhakYvm0Ui2Ignc0mPvKveya/dklWrfAojisYRkUKMbg
-	 uoGST5aKaPRaPQPZm9vOGv0cztqdkjw18MQ9yIZjK15KdRvEGQ8S0ilSiGB05/zOpP
-	 3ghbdPMn+iQ+twrzpR8GhSlYA+oN+ErMdtu4/PPE3+lr4zQIdEPLVJAMXUP5i50c0D
-	 WeTVqV2Nbl5EE64vk8zcXvKdsa4iePItxMwH7TNQJWLwZmGGrbhmfenxKXI+VFPI40
-	 7qp34+2Rcgs/A==
+	b=Jcuy0QrVwL3jChNqunnPoB1XN+BsY69JOdXzpzWIxb1V6pqd6RV0F811A4dWjHmm1
+	 ZZt/ge2yujlGLt2cedO7bhKi2zgaqOHzWMC3JLqXWuRGCI4XA/JBZJwP20I63yP3FU
+	 ux4GM67pGrj8N6juYOAEZD5FYpTcR9okkOULFQt1JApY9YhgplCqCbBU7MbvzBT67g
+	 CHhEGkVEKJJBE6FKICELfNrul2y8lsLZS2U7I+V1V09VSJS9ayVeLpbgWbqy7M4kUg
+	 /TytKYn/CEWHyGHTOy7Zb3KD7GEboFCuP4GKoLO5pL3w2k/kPWAfQVIMrouCI1eHCO
+	 QK4PmEjzsqEmg==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Manuel Ebner <manuelebnerli@mailbox.org>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261208180631.2363980-2-manuelebnerli@mailbox.org>
-References: <20261208180631.2363980-2-manuelebnerli@mailbox.org>
-Subject: Re: [PATCH v2] ASoC: codecs: nau8310: remove unused variable
-Message-Id: <179675539363.6344.7447547801508534975.b4-ty@b4>
-Date: Tue, 08 Dec 2026 18:43:13 +0000
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
+Subject: Re: [PATCH v4 0/3] regmap: handle values wider than val_bits
+ consistently
+Message-Id: <179674831526.6344.3931549239968640612.b4-ty@b4>
+Date: Tue, 08 Dec 2026 16:45:15 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,26 +68,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1108; i=broonie@kernel.org;
- h=from:subject:message-id; bh=suPJ2F679jQzuD1/VuqWCg/qg8bxMWS+Lz8MpfxoihI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHRb5TFx9ptmu72j9PRbeTDeThY/mbRXsK53BtV7Mp
- enSS0PljlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykdxojw/6DHzcETHd6ZG5Q
- JHV0b++1dg9mYbGYyMlHNy85/7xpnxzDX9mbPR+vT0kuYtfKuLf+SJv6uptnH9nnVHD7dRlOdtt
- zmwcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1844; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=RCcEZt1WIew3o3xG25Je+SxTRH0S2MKlMWqT4nU6EJk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHXZXxnNPbDp8i5dna5/evO2PyhbONvJM/aK+9uEF4
+ +23BQ2Pd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAimjsZ/ldxl7RcZdiaufZP
+ 4yrBNddi4sTcryjknrdUeWo4QfFA/AtGht/com+l3Std2xVvRL2MrfqnPq+tQSe3cMP889UH8/P
+ m8wMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 08 Dec 2026 19:06:31 +0100, Manuel Ebner wrote:
-> ASoC: codecs: nau8310: remove unused variable
+On Sun, 06 Dec 2026 12:28:06 +0000, Raffaele Tranfaglia wrote:
+> regmap: handle values wider than val_bits consistently
+> 
+> regmap_write() takes an unsigned int, and what happens to the bits above
+> val_bits currently depends on the bus and on the cache type. As agreed
+> on the RFC, mask them in the core, before the cache is updated.
+> 
+> Patch 1 prepares nau8360, which sets val_bits = 16 but writes 32-bit
+> values to its DSP registers, so it would break with the masking.
+> Patch 2 adds the masking.
+> Patch 3 adds the KUnit tests from the RFC, which now pass.
+> 
+> [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: codecs: nau8310: remove unused variable
-      https://git.kernel.org/broonie/sound/c/2f718e6985d8
+[1/3] ASoC: codecs: nau8360: set val_bits to the widest register size
+      https://git.kernel.org/broonie/regmap/c/15008e68e2f6
+[2/3] regmap: mask values to val_bits on write
+      https://git.kernel.org/broonie/regmap/c/4d4d3b36c5fd
+[3/3] regmap: kunit: add tests for values wider than val_bits
+      https://git.kernel.org/broonie/regmap/c/a7eaa518c1d8
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
