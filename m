@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732919;
-	b=vYEIKehH/mV1pPilvfvO/4Hi8wJ5itDkg9T8LGab0EttkBsVkJaBEUNpcBX9IVbfWaE8
-	 oC+6XLNL1bsCUIrnHelAGTC5Bod5wHBbZmRppn+54m4V4aqzT03a/umxmewLwIeM60TPE
-	 ziwt0UwVhApQOXGaQI4azF1WApxMJ/Diqwene7oxjHS9l+W7nehZq54SS2Vrw83KesnUu
-	 PNued4bYVDbfmndMaEt3GdjxNmriu2/LjVK7ANtf7Q6Jux0lf/U/umyNx/+7vELv3Sylw
-	 e9XdutOancI+oo9zZPIg2IXQ+6BlgVeedhSp8Q0jCCmwuNc8W//+0e/wTIeXk2m1VXQ==
+	t=1796733028;
+	b=ei+k1/oqWW5okGDkpCC/dBXYxmnrJweEDhv4UQQfgvva++Lrl0+yL9ltlbLaQF70aiIG
+	 jbiw+h2avgyQ2lt8PD8f6U5t0MLSngYRw11nPrATi23K8ESlAMkElmdawc4+49S5XeNQl
+	 XAw2paVGzh7qUD+CIkBMG8h5tg/hlb7tI71sbTstdTG49Q8vraiOJ3MMpmPFZviD8lnEb
+	 T0rhEm8OkDsOgUseoK7NpJZLA6th5tALHwk7hXJU5ewLF4BVGoVB7UyhJap7nNcgbFG5N
+	 8RQa1Pf83ps89igQQUga6B/HnEUiynlFBQTFEzjTYj6C7+6e6rn5JjQgdoPvC4csqvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732919;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=hYe0BKHXVV5dH5tj5zUKDL32sddQ6BK6niUEWA3DIUU=;
-	b=XV4OXXi2DIdV9XaWFvpJDsOYbIcc832JarM9vBeRGADhYDZCC1FTlfmxEbxiMA5QcLO/
-	 h0P/9oP95JzamcfIL0p5KV1ELWT2LXnsrVHow/QQ+BfTF/rlHCBftSDW5uStvJd4ASq17
-	 7WMjXv+9wC1cnIGyUC/k30ULFC3VjkOoCXy06roKGUApBa66wNJHloMuthYhyM10GS1W9
-	 aR9sR3okYUHXOda203NKGs5QcJSjZ24cvNpi1/3i9l42ZhtyhiwRq/N5QpR/6ibb+84Xy
-	 qyTf9ew8YjiTYSTDeEBxeRfUCBnZCvx/VewgSopLiLEKTUte3QqIu/HDmNg1d2tiiDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733028;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3Be08HRoJYy80yj8IATtXY1oDjMVH9HC2RwCR9mpjJ4=;
+	b=FyG7lLerUXcDUKzUF40ARJzUwlP+rPOzNluMxHty6XdhbaydMwkUPuN5tAeZlhDXXk2N
+	 AFd124R0DlHrauxM4GmpAoYT7ucXcjCB/sxefsNBiv5Qp72tUi3hf83G0rSex3+NZ/iOP
+	 Jzi1gZD5MPYq1x1sdKtMqtSE1RHFeJChmwYrZsCFvzmBP0GaN4wk/4BqaGqQSgTU/BafY
+	 mugSK9XOgMZJ1ieAFPw6knecuSaKxOdKBlEtWDd465ryjZ1We+bXJ4ZkPgLgmnP1N+vPf
+	 HADaSPlpAbqsH+eOsTvjdFlBXtKBleK9Vw+LMWUOiH2o8apFzIs9+hTD9H0B8bDuFSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hADVoeVa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAalG7DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C2B606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 12:28:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4C5606A32F
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 12:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hADVoeVa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 307E81F00936;
-	Tue,  8 Dec 2026 12:28:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAalG7DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAC41F0092B;
+	Tue,  8 Dec 2026 12:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732919;
-	bh=hYe0BKHXVV5dH5tj5zUKDL32sddQ6BK6niUEWA3DIUU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hADVoeVatGY3skzPfL7TxIyKugFG+HUGka0o+txqUb8571g7lw7dA2W18I2+C3NuG
-	 c9MaFV7jk1qhg9q9HvaPDhTZNmwZdX8J/48WZ2Lqq3/x/j4fdkD7vEMe4+KnmTpaFA
-	 zu7S3XLfKPs60YtYfoFJwwGkzAW8fbx6owscvQj2ZlrNmlOb4un3Ddwo3xMhVD5r3g
-	 90wo+kY39g50uYrQTIAblOsE6um4Qo9729VZg0uBPOIGg/+g17AaVMUL+cJjnU1nsT
-	 /ziPDVGZntiLw0eaINFLBJZrMQuijCISUFH2VBGpZB4t8eVdaVGfgq9+U9Fiq36Os0
-	 GvMCLKIT/z9UA==
-From: Mark Brown <broonie@kernel.org>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- "Binye Qi (weearc)" <qby19981121@gmail.com>
-Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
-In-Reply-To: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
-References: <179658004571.33712.7775028229985749120.mechrevo-wujie-audio-v1-0@gmail.com>
-Subject: Re: [PATCH 0/3] ASoC: Add audio support for MECHREVO WUJIE 14SAG
-Message-Id: <179666496834.222727.355682446570533504.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:36:08 +0000
+	s=k20260515; t=1796733027;
+	bh=3Be08HRoJYy80yj8IATtXY1oDjMVH9HC2RwCR9mpjJ4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kAalG7DJmhLSyUJOyavHu5lUfbXhB/qZPnigPTzYEEgZcZpjV4xUG8Jm3TRZOB1wi
+	 dtiN6FpwNNEEhCE7bDz6q5LR2G8pHuDaJcFlGV3dV6UOhKq8VPmKoaqVFnBcK/tVRK
+	 Hmyx9lasb5IjTDb2jCuqgUn4JsA/QtVZt2XGIJpCyygpbCQmNF3r+hgD33JtK5JohS
+	 +nEKXs818yduhgZCzVYBZwRZ+46Uq6wwtYW+YhLeQyTn6pY94UpJgakuRWW7y5wBSn
+	 5un7HM8mH8gDMLKxvGmsNB6KI3bjVph3JSXtAiqCfBIfETu0J7GN8pv80MSr29yXbW
+	 SpI11/bIcMRaw==
+Message-ID: <sashiko-outbox-256462@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] ASoC: arizona-jack: Undo the rev A MICD
+ workaround when disabling jack detection
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wong Steve" <shyckless@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208111622.1453-4-shyckless@gmail.com>
+References: <20261208111622.1453-1-shyckless@gmail.com>
+ <20261208111622.1453-4-shyckless@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,58 +61,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1579; i=broonie@kernel.org;
- h=from:subject:message-id; bh=3KKH9Sw7ufc/kEMjRovW1fCGkIXxccIBMuiNlc3S7nU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv39Ze2RJu/3Tqx9C3jquPrdKYyH3cYEpqqceXs3Z9
- 3a39IUNcztKWRjEuBhkxRRZ4rK4X9aXvF7Dd3BhG8wcViaQIQxcnAIwkdUTGP5wn39Rax6yoOvX
- x4rWS0pMW4W1ucpZLwaVrD0U7v7QQMKckeFE8MoLv8VmnE06Lnr7vHvErBs/HinsEvpe6biQeaq
- +LhMfAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Tue, 08 Dec 2026 12:30:27 +0000
 
-On Mon, 07 Dec 2026 02:00:45 +0800, Binye Qi (weearc) wrote:
-> ASoC: Add audio support for MECHREVO WUJIE 14SAG
-> 
-> This series adds audio support for the MECHREVO WUJIE 14SAG
-> (U4GPLNAV), equipped with an AMD ACP 7.1 controller and an
-> Everest ES9356 SoundWire codec.
-> 
-> The series addresses three issues:
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ASoC: arizona-jack: Fixes trailer cites ffcc84b9e814 instead of
+  00053de52231
+- [Low] ASoC: arizona-jack: duplicate arizona_stop_mic() in disable path
+--
 
-Applied to
+commit d021f658649dec6235af429a21435be1d42a45de
+Author: Suyuan Wang <stevewong@hust.edu.cn>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+> ASoC: arizona-jack: Undo the rev A MICD workaround when disabling jack de=
+tection
+>
+> On wm5102 rev A, arizona_start_mic() writes 0x0 to the test register
+> 0x294 before enabling MICD, and arizona_stop_mic() writes 0x2 back after
+> disabling it. arizona_jack_disable_jack_detect() disables MICD directly
+> and leaves 0x294 at 0x0 if MICD was enabled at that point, for example
+> with a headset plugged in.
+>
+> Restore 0x294 when the disable path turns MICD off, the same way
+> arizona_stop_mic() does.
+>
+> Sashiko pointed this out while reviewing v2.
+>
+> Fixes: ffcc84b9e814 ("ASoC: arizona-jack: convert into a helper library f=
+or codec drivers")
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
-Thanks!
+[Severity: Low]
+Should the Fixes tag cite 00053de52231 ("extcon: arizona: Disable mic
+detect if running when driver is removed") instead?
 
-[1/3] ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
-      https://git.kernel.org/broonie/sound/c/8f1bba281f24
-[2/3] ASoC: amd: Add ES9356 SoundWire support for ACP70
-      https://git.kernel.org/broonie/sound/c/139d63d72dda
-[3/3] ASoC: es9356: Fix jack detection on MECHREVO WUJIE
-      https://git.kernel.org/broonie/sound/c/afbec6a234f0
+Commit ffcc84b9e814 ("ASoC: arizona-jack: convert into a helper library
+for codec drivers") only renamed arizona_extcon_remove().  The direct
+ARIZONA_MICD_ENA disable without restoring 0x294 came from the earlier
+commit, so the current tag cuts off the affected stable range.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+> diff --git a/sound/soc/codecs/arizona-jack.c b/sound/soc/codecs/arizona-j=
+ack.c
+> index 5e888c40c6e4b..72eb8b448194d 100644
+> --- a/sound/soc/codecs/arizona-jack.c
+> +++ b/sound/soc/codecs/arizona-jack.c
+> @@ -1444,6 +1444,17 @@ static int arizona_jack_disable_jack_detect(struct=
+ arizona_priv *info)
+>  	if (ret < 0) {
+>  		dev_err(arizona->dev, "Failed to disable micd on remove: %d\n", ret);
+>  	} else if (change) {
+> +		if (info->micd_reva) {
+> +			const struct reg_sequence reva[] =3D {
+> +				{ 0x80,  0x3 },
+> +				{ 0x294, 0x2 },
+> +				{ 0x80,  0x0 },
+> +			};
+> +
+> +			regmap_multi_reg_write(arizona->regmap, reva,
+> +					       ARRAY_SIZE(reva));
+> +		}
+> +
+>  		regulator_disable(info->micvdd);
+>  		pm_runtime_put(arizona->dev);
+>  	}
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+[Severity: Low]
+Could this block call arizona_stop_mic(info) instead of duplicating the
+rev A 0x294 restore and partial MICD teardown?
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Keeping a second open-coded stop path leaves MICVDD bypass disallowed if
+jack detection is disabled mid-detection, and leaves the MICBIAS/MICVDD
+DAPM pin force-enabled on runtime disable when micd_force_micbias is set.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+All jack IRQs and delayed works are already stopped by this point, and
+snd_soc_card_unbind() clears card->instantiated before cleanup so the
+snd_soc_dapm_sync() inside arizona_stop_mic() is a safe no-op during
+teardown while arizona->dapm is still valid.
 
-Thanks,
-Mark
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111622.1453=
+-1-shyckless@gmail.com?part=3D3
