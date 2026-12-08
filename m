@@ -1,107 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719054;
-	b=wewJwED8erpeQ/cO5uCv/AF8rZsk8vhzQSBy/Gekhgri6mRmGFeCbtISshzxyBss5ugs
-	 TjyU3+Vz+T4gtS1jASuBdFo9jermUpgc+N2HF6QGcsZDYrqF8jJsJSxjDfP0cyG5jvBGs
-	 z5aaFLL4ZAXQ3Pbvw8xI/YVLZimrnZXtFtl549ANb1PKyG1lkmQkyJc2MZYhuKKleB9P1
-	 Fi4Joo/T0nxK4wIyp+JaoCvtSddUQCHZ3Vl3KCbfjr3FLtUqKV3/LGYQm6BcdnrxHHkpi
-	 R1kFFCcbrymWzAIbCVtBZ0RRgaa3cM1TnV9EX3nR6XZMkwZtl16vW0DoGFK/Sqa1nJA==
+	t=1796719131;
+	b=j91BQAeaZ6TisaYfx+W/pYJloTnix2xTTS/fbz9Be8T6zJM1wfqrTYrMnQJR3KHH7abZ
+	 LJlflcY7GmL3loV1sulyaKZ4y4Jgg/ik8Uzw3Ha3ysP3yJx9qagtUK2nELg6zTIZPxvvp
+	 oYqUMeu3NV457noIfleupdosGucNGe2iw/d+XJg2DOFUcyzJLcf1nLD4chFogDEEsbR25
+	 21F1Xbb9AZrTA+GjLT2zNI1xPCDVJkGs7eo6ZKkCXkd5nbRfqtNzDhW9e4YOzThIBEKxb
+	 tUzQWNikr9R2cW/55CVU/02+W7S1yygboBtYl/EedI2CrSQwmz/nvyQvN4zGE6h2iQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719131;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=rYGOnm9Kstm7ndaRWo1r79b1lbYM2Tn4wo6SRlrbDlFr8UUaYibdRyC6evdclYNcEfZ+
-	 FhII/GRhxVDPwjgE6dnjSS2xUFK/CNUai3WXvw2J01O24AW0zDCN/fuR9MOv4QiIQa0VU
-	 wxUuuzpYsmxkzJbqeL0SwDVjZ2eRGsCetrKkdfGQU/KQ8VhOCzfWpotyEypuENUkQeA9o
-	 8GJJXcTFAZfb+POeoV6DrFlMHIJO2kMWZZuQBee91o6biiTimCd6QEk8HnWNG9QmCVkMd
-	 wCurhljoAGuE1+JEbyFfT6QkSwWBQDGA22shlfF/DPPn12ZhSlt2c01DHrx4pK7J/tQ==
+	bh=mWWiS8NG5uKAfQxv/6BcnrYbQ/I26pXVQJIZAAUz3s4=;
+	b=2y/d8org8K1fLHY7jTUS8AbXcmOUKMGqWM6lloHn16nl0Ip3aV3NJsID6CFgsoWSuutn
+	 2bVAnBPa4Qafl5fnJ4h5lYOLcGb2JEnn9Nh8wjKE/nWb6pwiyy4xxABYjvS9P4+QJQ4n5
+	 A+TkAK1hwdNlHZDmLfxSiso8ECOJZmwOIbtNkIm+H+Dh2C6Yp/VMpE4Ui1zQHY6J5wZYd
+	 MfcJXyQ1muwNf1d+fD5spotgrilVr4rrgocfkknHtFvMTVELqYy5e6EWoVs2BKoNYBBzB
+	 VomDNlNygwZWs/tKZ2xqsxM59jkIKaif9dtTJXdPYXGHkS8Bge1MhG3k8oAk7txFIDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="b3iXFHj/";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jrRJHuCx;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=080M6pOt;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jrRJHuCx;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=080M6pOt;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96C9606A691;
-	Tue,  8 Dec 2026 08:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96C9606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F6F606A687
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 08:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F6F606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=AiCHZwo0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pVNWuAMb;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b3iXFHj/;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ujUxMZn6
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jrRJHuCx;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=080M6pOt;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jrRJHuCx;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=080M6pOt
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AB7B7202FD;
-	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 17BBC1F8B9;
+	Tue,  8 Dec 2026 08:38:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719049; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796719129; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=AiCHZwo06QxPv1LmYuuuDYcIUKmXtnPz4LJAwXkjbHmd40EE5ydzJCFISd0RhJE2zICF2N
-	UkbwgtwdJS4M+CN4emiPdWc9Q+x1xkUJueoDsTdEzE/ZjSd2TS44oNm0eAh5vPQXbLBf1o
-	b1YTwk4Bz84M/E38nR7Vi66nQznAPk4=
+	bh=mWWiS8NG5uKAfQxv/6BcnrYbQ/I26pXVQJIZAAUz3s4=;
+	b=jrRJHuCxg+bl34Qma4cohavWqW+BjO4h9aGoSldm8CAeHcrNgqo7uozhfn+fdUhwrIr/Bj
+	QT37UEkXXTiaDdNAV4DxxGmngysuJnJt4DgmAxZbcCI142J78evgGY6J3BoOUOBC0CRVcX
+	Y7E5ZHk/UsB7+GI9RQLUr+YbhFDVUGY=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719049;
+	s=susede2_ed25519; t=1796719129;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=pVNWuAMb//LdXOIxI73bIz5iWC1dxAQ7tqJrQ9E2kVwp1nrdm8rz2jOXHE9g51yIEEnXbK
-	EwdNwDWl8gcU3cBQ==
+	bh=mWWiS8NG5uKAfQxv/6BcnrYbQ/I26pXVQJIZAAUz3s4=;
+	b=080M6pOthbWpJnU7uDzjqfdARC1l6EJNjZ/MY/6v6XLmV7tyyBj+o/MVAelBsSWI45ZNBE
+	5RqQhecZyXryUYDQ==
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719048; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796719129; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=b3iXFHj/VUePUd38oNI8TDcZvEY297AqQEkIUwFcM6JJqQA/SD1CWoAV9Lx5avYz8cuEj+
-	R2HFG5EzCJS+6bzLY7V+ACweEhV43+XwRrHPBDoiKz1AqagvYaI5nhKjbNvA8Gt0uEulOq
-	cloztV8JN7DVSTon5JCJxmFyMkRLibE=
+	bh=mWWiS8NG5uKAfQxv/6BcnrYbQ/I26pXVQJIZAAUz3s4=;
+	b=jrRJHuCxg+bl34Qma4cohavWqW+BjO4h9aGoSldm8CAeHcrNgqo7uozhfn+fdUhwrIr/Bj
+	QT37UEkXXTiaDdNAV4DxxGmngysuJnJt4DgmAxZbcCI142J78evgGY6J3BoOUOBC0CRVcX
+	Y7E5ZHk/UsB7+GI9RQLUr+YbhFDVUGY=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719048;
+	s=susede2_ed25519; t=1796719129;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=gsx4x5XxT72Ae0tuBnNR0iPc1+7d0KyaMt++/KeE4wU=;
-	b=ujUxMZn6wbUv7+EJj4VPqPKZmBP0USlY0j0rU866zOCr0yk8nYi5SYAR5TJlSw5oejQi1T
-	oDeFKZ34VR37/6AA==
+	bh=mWWiS8NG5uKAfQxv/6BcnrYbQ/I26pXVQJIZAAUz3s4=;
+	b=080M6pOthbWpJnU7uDzjqfdARC1l6EJNjZ/MY/6v6XLmV7tyyBj+o/MVAelBsSWI45ZNBE
+	5RqQhecZyXryUYDQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5E004134C6;
-	Tue,  8 Dec 2026 08:37:28 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C8612134C6;
+	Tue,  8 Dec 2026 08:38:48 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bvzZDcjBF2viLQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:37:28 +0000
-Date: Tue, 08 Dec 2026 09:37:27 +0100
-Message-ID: <87h5gop3qw.wl-tiwai@suse.de>
+	id 21p/JxjCF2t4LwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:38:48 +0000
+Date: Tue, 08 Dec 2026 09:38:48 +0100
+Message-ID: <87fqw8p3on.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: J Sangster <jdsangster24@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-In-Reply-To: <20261207165548.334403-1-jdsangster24@gmail.com>
-References: <20261207165548.334403-1-jdsangster24@gmail.com>
+To: Hsinyi Chien <suzu1dev@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] ALSA: hda/realtek: Fix headphone jack pop on ASUS GU605C
+In-Reply-To: <20261207143539.19750-1-suzu1dev@gmail.com>
+References: <20261207143539.19750-1-suzu1dev@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -120,61 +118,101 @@ X-Spamd-Result: default: False [-12.30 / 50.00];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_THREE(0.00)[4];
+	TO_DN_SOME(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
 X-Spam-Score: -12.30
 X-Spam-Level: 
 X-Spam-Flag: NO
 
-On Mon, 07 Dec 2026 17:55:48 +0100,
-J Sangster wrote:
+On Mon, 07 Dec 2026 15:35:37 +0100,
+Hsinyi Chien wrote:
 > 
-> Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
-> unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
-> when the bmMixerControls bitmap doesn't fit in the descriptor.  The
-> error propagates to the feature unit that takes the mixer as its
-> source: parse_audio_feature_unit() returns before building any control,
-> so the whole output path loses its volume and mute.  Before that
-> commit, the parser stopped at the overflow and returned 0, and the
-> units after the mixer got their controls.
+> v1 put the GU605CX on the power-save deny-list:
 > 
-> The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
-> such mixer units, 36 and 42: 3 input pins, 2 output channels and
-> bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
-> requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
-> and FU 30 (Speaker OT 22).  Since the backport of the commit above
-> (v7.3.6) the card logs
+>   [RFC PATCH] ALSA: hda/intel: Disable power saving on ASUS GU605CX
 > 
->   usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
->   usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
+> Takashi pointed out that the deny-list is a last resort and that a
+> codec quirk is usually the better fix. That is the case here. The
+> pop comes from the headphone pin control write in alc225_shutup(),
+> not from D3.
 > 
-> and has no playback volume or mute at all.
+> Changes since v2:
+>   - Patch 1: add the Fixes tag that the Sashiko review pointed out
+>     and Takashi asked for, and the history behind it. No code change.
+>   - Rebase onto the current for-linus.
 > 
-> Treat a missing or too short bitmap like a mixer without programmable
-> controls: parse the sources, but create no mixer controls, so the
-> bitmap is never read.  Unlike the parser before the commit above,
-> which stopped at the first input pin, all sources are parsed now, so
-> the feature units on the other input pins (on the AE-X, the mic
-> monitor mute/volume units 35/38/41/44) get controls as well.  The
-> limit of 256 matrix entries stays a hard error.
+> Changes since v1:
+>   - Drop the deny-list entry and its DMI match.
+>   - Patch 1 makes alc225_shutup() honor no_shutup_pins, as the other
+>     shutup functions do.
+>   - Patch 2 sets the flag for SSID 1043:1034.
+>   - Use my real name in From and Signed-off-by.
 > 
-> Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: J Sangster <jdsangster24@gmail.com>
+> Patch 1 also changes other machines that already set no_shutup_pins.
+> Its changelog has the details. If that is not acceptable, I can keep
+> the change local to this model.
+> 
+> Tests on the GU605CX. Unless noted, iLoud Micro Monitor powered
+> speakers are on the 3.5 mm jack. Each run plays a 1 s tone with
+> power_save=10, waits for the codec to runtime-suspend, and records
+> whether I heard a pop:
+> 
+>   7.2.15 distro kernel, default            pop     2/2
+>   7.2.15, hint "shutup = no"               no pop  2/2
+>   7.2.15, power_save_controller=N          pop     2/2
+>   7.3.4 Arch kernel, stock alc269 module   pop     2/2
+>   7.3.4, alc269 module with both patches   no pop  2/2
+>   same, with headphones on the jack        no pop  2/2
+> 
+> The hda trace events were recorded for every run. The stock module
+> writes SET_PIN_WIDGET_CONTROL 0 to pin 0x21 twice at suspend. The
+> patched module still sends the coef 0x4a toggle, the HP amp mute,
+> EAPD off and D3, and no pin control write.
+> 
+> Replaying the alc225_shutup() verbs through hwdep on 7.2.15, with the
+> codec kept in D0:
+> 
+>   full sequence                            pop     2/2
+>   without the pin control write on 0x21    no pop  2/2
+>   without the coef 0x4a toggle             pop     2/2
+>   without the HP amp mute                  pop     1/2
+> 
+> Shutdown and reboot pop with the stock module. One shutdown with the
+> patched module did not pop. The shutdown checks were not traced.
+> 
+> Limits of the testing:
+>   - The patched module was built from the v7.3.4-arch1 source plus
+>     the same change as these two patches. On this base the series is
+>     only compile tested.
+>   - Headphones were only tested with the patched module. I do not
+>     know whether they pop without the patches.
+>   - Not tested: internal speakers, switching between the internal
+>     speakers and the jack, system suspend and resume, and every
+>     other machine that patch 1 affects.
+> 
+> Tool use: v1 was prepared with OpenAI Codex. For v2 an LLM coding
+> assistant (Anthropic Claude) wrote the two test scripts, read the
+> traces, and drafted the patches, the changelogs and this letter,
+> starting from my request to try a codec-side fix. I ran every
+> listening test myself and reviewed the result.
+> 
+> Hsinyi Chien (2):
+>   ALSA: hda/realtek: Honor no_shutup_pins in alc225_shutup()
+>   ALSA: hda/realtek: Fix headphone jack pop on ASUS GU605C
 
-Applied now.  Thanks.
+Applied to for-next branch.  Thanks.
 
 
 Takashi
