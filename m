@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740960;
-	b=WAPWCeg5DL4MMaZmrw53e21ltQw7ZSYRu8EX2BqcjawtlxvYiDy6GTKqvQybwaz1FarF
-	 wo/glH5V9o0ac8ve7eX4WPu64motlSaS50cw7/hgT2XOezrNlz7/RGio10qJgCu6xI6e5
-	 ubV8z2eBPFF00wMeznEIQMX5oabVrj2iVehqjzakQhLdEyChWgbg5Rgs2c8RvmsKr2YV6
-	 HX4BbC61T7d4OKtFzTbmaijxUClhsxDMu7abkJYrYZaGdy3ANJKqQY3LjjW8biknEd8Tp
-	 orLQpoqeepPWb+eGGZgBcibcQCwb5WSTlYeq5tJCJt0jOilQ9Cb5thaRahytuLyhmjQ==
+	t=1796740966;
+	b=g0Ojy5qdKnF+ypHT/FxhfGwgllAt0PnTAH0JKciHUQx7xOLypJ7I2H3QgexrG2T5CEK9
+	 By7GfuX5LviqRrrGdMqpdGa9IITqD/emhU1GrcFpwyAtSbm52Iifb6bKkJXiAU/0hgKIl
+	 0xEDIbdT0fFV7kijxXcy2z7QStZdioJ0D9qpdrRZAAKIX/nPvxrN4m2j7ucGM9h96tKz3
+	 uWJVHW+ddzEUc4VWn4Kk689Yot8bw1I/kcli+K/9xsGWytZ4NEwREM0pttED3GcgPHI7J
+	 XyxkNeQiv6syC89tnGD/BIxv08DGfPBhmVErJGawVDShHXsVYapPfJOvD0AvB16Gp7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740966;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZU1RgmVzOdzIMDZJg6blz4lCJweC/0wlL5r9W7s4Qxk=;
-	b=h7Kz1dZ5qHFl+l7GYNKqa9eiL4wpjQFpIqXP7a+t10IRVI6MMrLUh57P7G0p03+OcYC9
-	 g1ncmGTAthlCgX6UYNvnjU357vtwBdvx+Q0xbYnMD0vM5LqqVVfr43G/0kdi22zJPGOpI
-	 cFB6kVtJrQFwiR+wSB+YoDQLvBtym52An72QjfahloIr8ZaCtlklvDuFM5i1rsAaaiEfA
-	 tdyH74k9aHPul+ZpYr3T73EmQJbCUN5NqCucR0XinGkMg5jruhVbX77xS7z8UCfb/eQbd
-	 PeyUsr/Pl2QbU94m4lyWd6iYA3YsoEgVYXWC9cgaqmi9DDNHDSg8yD5FoTRwfWPxWOg==
+	bh=5eLZZtWgdmgzbO7Hzd8M2on97Z2A/A/Id78LCEORmA4=;
+	b=dEKTkGbpJLgmf4SHpUDqV6WN/20gCq3YMhT+r2SkLdfMr9jV8oYuSQdptk1KpwCrs0bs
+	 r548AawIWFT/AW53+QEi+9TETPI+PYdsN1ibKf2LndI+C48XgJE7YQKEjtpOA4CDba5zD
+	 VhltNwPrtVAKgHugcX4Qt/hDD/jeP43T3UJA+ihEO1D/Iu0dRKEYDguZ1/IL3mqIPwEDj
+	 0gCPpyw2y5HUjO/zLsYdyCtYW+YOriObfOMSI6Qg9WZDx4gluzo3BrUrDqQ3fjIZPgvxA
+	 U5ftIKNN830nVTVWh9LrSXYSB2hItVmAHgI2d2v/D0mtNXYVa4l/ykyk7WEExsLyG6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mc/gO708";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFVELT91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A81606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 14:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E15606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 14:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mc/gO708
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2661F00936;
-	Tue,  8 Dec 2026 14:42:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFVELT91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A03311F0092B;
+	Tue,  8 Dec 2026 14:42:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740960;
-	bh=ZU1RgmVzOdzIMDZJg6blz4lCJweC/0wlL5r9W7s4Qxk=;
+	s=k20260515; t=1796740966;
+	bh=5eLZZtWgdmgzbO7Hzd8M2on97Z2A/A/Id78LCEORmA4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mc/gO708Ubjj3NiXZAGqv8YNMwqyXvDD+wXKBiLHBYHyJFhzW+4l38+cq4rtyp4Ey
-	 n2QKJQu/InT/IsAZ8oJsb+5C5UI1G1XF2OqRZxm6P/CQDBDLM5BVG+JTIRl8a+wKhV
-	 R0DkUADy2H3fczULgsZ6FiZue1eYHZhmgCJaDrjOF24iUh7s2qH3xn+6MGzPxHlcFA
-	 bvDBJosjSM+Vyk2r9PozNFbUkVCz/uLGNNI1UrtlM4yBQucGIRBIb42Y0B4TrfeRKx
-	 xOvg7pN6b2MIuxt0oDaueoVWU4fowYlOHSAADqu+HWa+oFvD3VoE6/8Q7skT23vWvM
-	 iBfKs3C8iMw6w==
-Message-ID: <sashiko-outbox-256775@kernel.org>
+	b=iFVELT91OUKU3wOS2xyByWC+1O2ochiAqyS2sfB6F8T5LRjlm53PZwyTw4qhiKsdf
+	 sOi1Kgp+S0xUH5xy9NtU6aOuM+0gpAcEv7XSHwG6QuMe/uSbTtEkf7cMxCSZHB0qEp
+	 wrfw0670W+G5O8ECMrvZYKuKOuGytKHKrsTJWq5FU+X0YoWt19EXSyNHEeKmmdPVA+
+	 ZNbv5tQDMYe2FRywfMRPyvxNHGX4K8eNqE+FZxDUQvpK9vwFjrROwUMc29MxsrNn7x
+	 FXKEHGaz6rBwy70Kj3VJAgA2dMQ7Epfud2jr3XnwsYis/0NuYQTBkVwCC3wmbM4ge+
+	 7au5Gc9nVLbHw==
+Message-ID: <sashiko-outbox-256776@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/11] ALSA: pcm: oss: Unlock temporarily around
- schedule() in snd_pcm_oss_sync1()
+Subject: Re: [PATCH v5 01/11] ALSA: pcm: oss: Serialize concurrent
+ reads/writes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261208142155.2730929-9-tiwai@suse.de>
+In-Reply-To: <20261208142155.2730929-2-tiwai@suse.de>
 References: <20261208142155.2730929-1-tiwai@suse.de>
- <20261208142155.2730929-9-tiwai@suse.de>
+ <20261208142155.2730929-2-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,79 +60,63 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:42:39 +0000
+Date: Tue, 08 Dec 2026 14:42:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ALSA: pcm: oss: missing reset recheck after relock in
-  snd_pcm_oss_sync1()
+- [Medium] ALSA: pcm: oss: lock_params() returns spurious -EBUSY on
+  concurrent ioctls
 --
 
-commit 6fa3b10d2b80d7f7bd0fbe1ab6743ae3be727191
+commit 82700dc6895abac064b8aca984157bf82c2dde61
 Author: Takashi Iwai <tiwai@suse.de>
 
-ALSA: pcm: oss: Unlock temporarily around schedule() in snd_pcm_oss_sync1()
+ALSA: pcm: oss: Serialize concurrent reads/writes
 
-This commit temporarily releases runtime->oss.params_lock around
-schedule_timeout() in snd_pcm_oss_sync1() so other tasks are not blocked
-while the sync loop waits.
+This commit replaces runtime->oss.rw_ref with a new runtime->oss.buffer_lock
+mutex to serialize concurrent OSS read, write, and sync operations while
+keeping runtime->oss.params_lock short-lived.
 
 > diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 082a685cf24bb..371c4ac30c820 100644
+> index 81f2cea92e32d..e533ba9fd72ce 100644
 > --- a/sound/core/oss/pcm_oss.c
 > +++ b/sound/core/oss/pcm_oss.c
-> @@ -1648,7 +1648,9 @@ static int snd_pcm_oss_sync1(struct snd_pcm_substre=
-am *substream, size_t size)
->  			set_current_state(TASK_RUNNING);
->  			break;
->  		}
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		res =3D schedule_timeout(10 * HZ);
-> +		mutex_lock(&runtime->oss.params_lock);
+> @@ -819,11 +819,11 @@ static int choose_rate(struct snd_pcm_substream *su=
+bstream,
+>  /* parameter locking: returns immediately if tried during streaming */
+>  static int lock_params(struct snd_pcm_runtime *runtime)
+>  {
+> -	if (mutex_lock_interruptible(&runtime->oss.params_lock))
+> -		return -ERESTARTSYS;
+> -	if (atomic_read(&runtime->oss.rw_ref)) {
+> -		mutex_unlock(&runtime->oss.params_lock);
+> +	if (!mutex_trylock(&runtime->oss.buffer_lock))
+>  		return -EBUSY;
+> +	if (mutex_lock_interruptible(&runtime->oss.params_lock)) {
+> +		mutex_unlock(&runtime->oss.buffer_lock);
+> +		return -ERESTARTSYS;
+>  	}
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Can dropping runtime->oss.params_lock here let a concurrent reset leave
-snd_pcm_oss_sync1() writing stale runtime->oss.buffer data into a freshly
-prepared stream?
+Can lock_params() now return a spurious -EBUSY for concurrent parameter
+ioctls when no streaming I/O is active?
 
-CPU0                                CPU1
-snd_pcm_oss_sync()
-  mutex_lock(&oss.buffer_lock)
-  mutex_lock(&oss.params_lock)
-  snd_pcm_oss_sync1()
-    snd_pcm_oss_write2() -> -EAGAIN
-    mutex_unlock(&oss.params_lock)
-    schedule_timeout(10 * HZ)
-                                    snd_pcm_oss_reset()
-                                      SNDRV_PCM_IOCTL_DROP
-                                      mutex_lock(&oss.params_lock)
-                                      oss.prepare =3D 1
-                                      oss.buffer_used =3D 0
-                                      oss.period_ptr =3D 0
-                                      mutex_unlock(&oss.params_lock)
-                                    snd_pcm_oss_post()
-                                      snd_pcm_oss_make_ready()
-                                        ... -> snd_pcm_oss_prepare()
-    mutex_lock(&oss.params_lock)
-    snd_pcm_oss_write2(...)  <-- writes discarded buffer
+Previously, lock_params() waited on runtime->oss.params_lock and returned
+-EBUSY only when runtime->oss.rw_ref was non-zero.  Now it holds
+runtime->oss.buffer_lock itself, so a second concurrent SNDCTL_DSP_SPEED
+ioctl fails on mutex_trylock() instead of serializing.
 
-Because snd_pcm_oss_reset() and snd_pcm_oss_post() take only
-runtime->oss.params_lock and not runtime->oss.buffer_lock, both can run
-while snd_pcm_oss_sync1() is sleeping.
+The window widens when a query ioctl such as SNDCTL_DSP_GETOSPACE holds
+params_lock across snd_pcm_oss_change_params(), leaving the first
+lock_params() caller holding buffer_lock while blocked on params_lock.
 
-Once snd_pcm_oss_prepare() puts the stream in SNDRV_PCM_STATE_PREPARED and
-clears runtime->oss.prepare, the next loop iteration writes the discarded
-runtime->oss.buffer into the newly prepared stream and restarts playback.
-
-Even without a follow-up snd_pcm_oss_post(), retrying snd_pcm_oss_write2()
-while the stream is in SNDRV_PCM_STATE_SETUP fails with -EBADFD instead of
-exiting cleanly as the state check before schedule_timeout() does.
-
-After reacquiring runtime->oss.params_lock, checking runtime->oss.params,
-runtime->oss.prepare, or whether both runtime->oss.buffer_used and
-runtime->oss.period_ptr were cleared and breaking out of the loop would
-avoid retrying on a reset stream.
+On a full-duplex file descriptor, setters like snd_pcm_oss_set_rate()
+update capture and playback in separate lock_params() calls, so an -EBUSY
+on playback after updating capture leaves the two streams with diverged
+parameters.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208142155.2730=
-929-1-tiwai@suse.de?part=3D8
+929-1-tiwai@suse.de?part=3D1
