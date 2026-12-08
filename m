@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796699543;
-	b=cV/8S7nrCcY17sPfImBE3BpPIDKFdhyBj5qmsDPZkYIoQkcnMqG6cERnbRrDHUqTg0Xz
-	 AtddCj8noyWcJx6R1QvP7vO5efZ+Oel4Q4NCwisEfHLL8soWqpHTDZkkWfhQkzd2IQJ1d
-	 lrnOelPsdooLFSZGqJHXYsN+ziO1mjkc8K+eQ6aMSId0qnORtU5EHQYn+3q1m4L5fu7Hv
-	 nAhhO4ixqANGIjRfoe3yupDPIuQKsrnL5UXA+Wk8zV1fPB6y23SmJEw+2K2kqnSu10qo5
-	 x+szEJ0lSdJ9sDTY9Z/okBweLocwHsDV5KkOY+1Ts/FmqM/Ky96lrjt0CmRFPV8Wixw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699543;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Eb415D/wx8cb2cVeOXbK8kM94HgKvShvz3lOP96z2zQ=;
-	b=1ufX947Dhu7ehSpThuv/AaQ4ugBTYxUeA0z0j120ddUo9f/bmnpm8XBCSCaQaB9EjM7u
-	 u9SWFRgUS/x5Ulr0sHgEJA5FjqF3D6QGpEG9BOaVVB9qyyuWD3rnD3hoHZ6ZvSc0u0nBK
-	 c/eQG4r9K1HY/yK1F+SqeLo57B/U2QPPbZJHInrCM51njj/7wZi+oseJ/qeEO1UwEXh+z
-	 v5FXGRoJ5u4eTYy0A4F+4mAgXWfwbAgW7ltYXuC236omjaObO3A3a/xcDVxFQE+lh0AH/
-	 6kmYymWJjNffhY/kKHv2L3EVSMUJOdTKFBFXksWaF0tRd2u1KTD9OVn0uwPv3e1gQrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVix4K5J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB06F606A31D;
-	Tue,  8 Dec 2026 03:12:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVix4K5J
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796699542;
-	b=xn1DuPJ1YsLRaSHYL7oZKbeI475GkgdUq/vykRqQwTxBey+XiZlYTt4/n/vkdRJlUlXo
-	 R/BNDMwqtMSIJZkKkWkgpTRV3+//lpUQ2qCv0lzcqpeoJ1cPFZX5lsVkxcwOBDc9YBa4W
-	 DxkxpRsaMoWatGGqYHuDJcFfd0YzN+ErINAAWVBgOWMDuMnE7uASImpLNpnVsn4/p0Cmy
-	 uI/Dto8VpUb0uwi6/iICmhLRVFL57tXOH3aoCiAZPQuJkLUXyjuiQlmyV5VDCrUBYdS5b
-	 uLXCVMu/arnjkinMe+tCiIHOv/PjEnrsQErpxKHG3GDMg060IRpbeT2qcoIgQM6o/dA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796699542;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Eb415D/wx8cb2cVeOXbK8kM94HgKvShvz3lOP96z2zQ=;
-	b=BmyYaIanCv/idbuLHJ5U5rkrup++LG+FcW1XfO6Iroh+/3OKJzHo/0IgExXkKIVIuAAA
-	 bryjLBzr40YbaYmDCgoknGNRXsV6XQN/yj5kZ45nTBPRwfbNYRVfEdCpFQTup8wdJVQ1R
-	 C8mzWA1U78b4HGlGGxayH3YJf5dQLS6E0comc5T5IV/Z2kksNAY9GTyIEvCJfGkiRSbAn
-	 wKI1rAJHw0Cd2QRNIsiQWvmOrnHG0c13z+Czru0LaRm9xCzrcodOtx7PQFIU6/zceekM4
-	 sZGlm26AEg2q/YRsTxRCyCBkZKJow5vTKG3aJnJJKC39COJcG0KUijBuyBH0Z6Zhpfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796704687;
+	b=h7nGxIIu/KuF4R8e0sBLJ8DGhtmoFeD45DZ5VYIxZsAWyetKXlm5JYgFJ4avsTMIu7zG
+	 NwQ8O/WAvulcTA8TvAoKmAMFm7B2T3S+LHEOdaVZxpK/rF8YSvhKHkQ8JYqz/i8a/k4HH
+	 i4g8TSLl8/XLO9xadLTpIlLbVkrNuZm8kEp7VjPShoWQbfJXuwLCiEaVljx/HxPFnuC+N
+	 lj7JVfnOYnmQKDqqf7lRLBC1zCVwypaWmEK9pmwVR5V6XHxh9IegCdeZSDiC5W+ZL/ISJ
+	 ERQotSS1vJV6A9EMYzKbit8AzK2lCJsqIeo0ACZlKxcxE7hSvDJz+Js+dU7QP+DkVVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704687;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=aWWsVB6JjLXfDfR6mKDDbnN1VF7Dkfed56hsvZN62t0=;
+	b=MN24s5BLNsQ/Xoffg/BLL0rHVTMfsu3IA4anTD5wTnI84DQwa8JPu4H9Qz8s1f48B6/u
+	 +xTgIIZnuQ+UoTxpmg19/47Y0FS8qnzks65ts6aAFMmCmslvt150Ecj10yTcu/G1s0eem
+	 t4p8UrmGIXXjESeJoJy1NwmcctZtRP4DlsjnlZD9DWFwOxT7ZoDJ8MTukyp0OMCAmiVie
+	 e3Igr8Jvz5K6KTF+aTqsPHkr41d1BjO0UYU4adcXiSUHouG2TVRezie8alKUlRdPzFfpI
+	 ZyELHP+wFv6w/LK0RHvJdEG3fgbCa5HbOYqsIysV36SmhaY6XQEUZqUsrj69320FBjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b="XV1Fy/G7";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Kv3Uvs7F;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EB0811F0092B;
-	Tue,  8 Dec 2026 03:12:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796699542;
-	bh=Eb415D/wx8cb2cVeOXbK8kM94HgKvShvz3lOP96z2zQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TVix4K5JbOqkR4Uz89+fHHFr4jA2GmnAND48QYTqe2egcQfmIu92GdEq8Rx7YZUXC
-	 pVLa6Ug6bdkO0amhq1Jwg4H5eR/LHDDuVXPmTIz8+ERDqwXI0VJ/Zv68+6OGjmyCzf
-	 tVQC9rRhBI+aBkZfJXDl/kzZSORv/WpHdiXNSeriId1S9Pxfw9erjzrAlkOBJOq5Y/
-	 Eu3jbCcY6VW/Ku271Q016tlKHnm8VXmVY5mm1ZIZ7oB9r4lEyr4EXhwxIamta7p1Hy
-	 O0E+cetTCMHe7vNMXokUzrxZILDFtD0rSwOHlget3pVeP+Ea1Sub6bRm+e7sQAKQvF
-	 bu0v4qKS/VRIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6A018510DC;
-	Tue,  8 Dec 2026 03:12:21 +0000 (UTC)
-From: Ivan Novikov via B4 Relay <devnull+ivan.novikov.lv@kernel.org>
-Date: Tue, 08 Dec 2026 11:12:14 +0800
-Subject: [PATCH v2] ALSA: hda/realtek: Fix headset mic and buttons on Acer
- Predator PT315-53
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48875606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 04:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48875606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=XV1Fy/G7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Kv3Uvs7F
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5CA4C1D002C7
+	for <linux-sound@vger.kernel.org>; Mon,  7 Dec 2026 23:38:05 -0500 (EST)
+Received: from phl-imap-06 ([10.202.2.83])
+  by phl-compute-10.internal (MEProxy); Mon, 07 Dec 2026 23:38:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+	 t=1796704684; x=1796791084; bh=aWWsVB6JjLXfDfR6mKDDbnN1VF7Dkfed
+	56hsvZN62t0=; b=XV1Fy/G72GEuvdsQGf6o+r68ffb3Xcato32auOeYHi3mx7S9
+	U9VBLIbshqweZ6MNpfYFDwyLUaDQ+DfzCVdTAHBp7jwyQHrNiNawWcjUsbV/jHem
+	Df2JyUnabc7f+orI4/kiQJBDXcbYw8YiYrEylbHoYAVHzOJl58SFgUgrCLwidg9I
+	+ixvYvYRBiLwBjcHDRoF2hA/68XO/MdgvRbcPPUpy3zwHi01uFKGeiUQ5Fb+A+Uw
+	fga+YUuoDtTPRYiwFT02s4r/dQrWG+8mGESrhdq7kmgkkd3YLZuYr2zZ64sHzwNE
+	AwKPRlqnjumaAwrIh8pN5h7sBSOH831p10ffMQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796704684; x=
+	1796791084; bh=aWWsVB6JjLXfDfR6mKDDbnN1VF7Dkfed56hsvZN62t0=; b=K
+	v3Uvs7F75uma1KcnVEP8NYg2iJQosMXllvp5KFYQbemwwEFtnCCA+3oJRvEIN01w
+	ns8x9LuS5zb25M+hbIQrtKkzT/OxJBoFWQDVoQWA236s7F0JPPcUTXPvmWtX9WNJ
+	Yr+5nxkXWZxW6vncOgsPVJmvJqkIgg4M9bjjoRD+7/Cb18tiASMc2B1lgihMJL4s
+	XMsdBye3CYIeVDwO16/7AOGyhFh2oXiKJDvYYCnUckEW8RMIhddkL+soUFvq3tWl
+	4fEZyytPMDkAXVe6sq1k9dN9PJAa72Tt+XHuFVAqbltNr13dvBPkQ3GcOBEjs3VM
+	nrkalIkFLtZDFTy+iST1g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796704684; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:Y31AbEKVDwKuRSirmDqZg4iiSWAbbAOnbhSYo5P5Cm0vp/+
+	mINMOYXW07Q+Yu098f4UKh02LH4eOIKmrVN2AIC5Y0yf2n/t2tLS8pKRsoYyimW8
+	+h4YyhLhm07EJSWz2HmL5AJWRCz+gPCq5vA856KuEPI4On1LgqQyf2CTSCqIqFn8
+	D3YaygQRhxTUN3GE0BmBH1BvPybjfAx4h97+mCpoV+7IYqeY+VCZ/55C+gnbV2N8
+	TkNQTCJ4Zqrz7T7nZ2hJl1QpQ+5ZqE4kLQG0/db5CuauWRrfHhlJymdAvbGjZDmC
+	Eo4e2D3RF/8n4XtgryNpszQ3dywcATxGKKjNYbg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iULPfBKYDoGHEGE+/5+r3IaZEN1itm8dJgNLwTHTmdU=:DoPbPUiMajb7GZe+Nw4eDTye7+ctZ41mwScbSLjChxU=;
+X-ME-Sender: <xms:rIkXax9qV95KEdxVUMquRurjNgMhOsRCI9OU9YhbZsJ8Z0aV-c_zVA>
+    <xme:rIkXawjdssYGxEH1zj4CIhirGNo_HcFdcTSWRJZUrWpIolI7FWE1ZB2IciXpQ-F8k
+    x3RB4p7jfBLsWQGZ9CUyTLl5Fcke1A7y4zr5S4gZ-liKz067CqE870>
+X-ME-Proxy-Cause: dmFkZTF7+nvClqM7GfrEFjt5NL2muGey3wofa3eSYTDf+R+Pkj7fF5T21mR+jxfePnQLg5
+    vTNVa8OGAdGNSXAsU5WPEhDixZzS9v9D6hXqOTvaY6dpnYMoeaESFs1wT0VmMqe2DmjOGF
+    Kjet0c6X09JLvK1vp3dY5+iPCQyUCRFQjfGQ2469uNXpppYXjbAq9lBECw9u0rqQI8dwDC
+    Mxym79Ko/RpRw+hHlfQfwsB+dJpRKNc4qavF1egTUL8l7qJ7ZFmMhJpQL4djbZa1cDYRLI
+    G7XvaOzc6SdYqEQMPgXqvwioCbjCWmBz+N1cFVKKDhJXNm9HLYCA+p9DKj7t9e7H0aA8ee
+    FpqSO2kc3Dwa/ZARrTRBnAAfG/Km3140HNiR23vFV19WY0FoHE9/JNXFI0VFxaGY6tPnLV
+    GeyIhgYkHBBUotij6dw6ciIeTdc4Er53wcI+QKdgC8hHkZ0KGwhcGTRnVD8XNvdN7XIxnG
+    1m6PhhNPDFld7ps6x6idCecYIVQT0G6O0rcVBnq+8nRHVVWpw95WYJHDzXgekNfKya1EeK
+    JDSjyAGSbYPc8hMZH0qVolZrbwqRI2ZHCvgwNM747ncYIllqFFTPnl1NdxK9zb5EZkgifv
+    eFxfL2tvxX6kpLQoV4UI5BBM40/aH3gL+vo/Lqce0IgmwHFQirjnl+167u1w
+X-ME-Proxy: <xmx:rIkXa4jgB0iq4M_PHThECaUsKbG7DFcgKGyfUemBtyaBL48OuUN1ZQ>
+    <xmx:rIkXayj0FTJKSwMv6Ut1I4JwTbnr8MN4gsUh0JDiejiKRmaQAt-MhA>
+    <xmx:rIkXawKiqgaiYf_UY0RyFuJOksBf8Ir_CyPQ7elN7d1qUCQdvobGxw>
+    <xmx:rIkXa5EgCT5oY4A-iOFQHwYOfRgGU07QXIvrOkS4t_4sA09SOBqkag>
+    <xmx:rIkXawkMCSGsRmG3shjBUCZM4JBNIQ07cqLlhClBVI0twoMZas_3BZap>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 06BBE240009A; Mon,  7 Dec 2026 23:38:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,132 +115,140 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-acer-pt315-headset-v2-1-cddb357826b0@novikov.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jFMefhY+R+GRaFTGTWUtLXRE
- P5dwL3Lk5x77gSBvXCAczaB5yRB3LCA2mXQ9Xq4MYpZGFSualJ5ibpjj2MsqMKetQkcsThoo0p
- q8yNbWIajZyvvLXptfhxe7Z27uJZWo5cQnf9sr4lW7+9BIiQ0XJ+IS22trS6DS/Jwaf9M0Mzz/
- AUcUhXuxwAAAA==
-X-Change-ID: 20261204-acer-pt315-headset-37ad241b08ef
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ivan Novikov <ivan@novikov.lv>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796699540; l=4255;
- i=ivan@novikov.lv; s=20261204; h=from:subject:message-id;
- bh=3Bs6i+wAHj8bWwPA1BYZ02iMFEWAys/UGcwwrEOlTpM=;
- b=wDw5jX8U39Sl85r0nynUc79zR4bYdo8mhpeNP/zDSlA7i0AmstpC+Hw48bTwxZ+5VZuxrH/jI
- 98uB4HvQ5d7Dh4+rxV4Jd8w2Uarl8/+utSyg3QeMmlzt+92FI2UXNyF
-X-Developer-Key: i=ivan@novikov.lv; a=ed25519;
- pk=Y1y7agMchVPTrOAvICkeJDz34HtdGN9UwuXEtfef3Ig=
-X-Endpoint-Received: by B4 Relay for ivan@novikov.lv/20261204 with
- auth_id=1738
-X-Original-From: Ivan Novikov <ivan@novikov.lv>
-Reply-To: ivan@novikov.lv
+X-ThreadId: AMIYOgaaW5XB
+Date: Tue, 08 Dec 2026 13:37:43 +0900
+From: "Takashi Sakamoto" <o-takashi@sakamocchi.jp>
+To: maoyixie.tju@gmail.com, "Clemens Ladisch" <clemens@ladisch.de>
+Cc: "Takashi Iwai" <tiwai@suse.com>, linux-sound@vger.kernel.org,
+ "Jaroslav Kysela" <perex@perex.cz>
+Message-Id: <398181f9-33d0-4012-8ff8-42334706b678@app.fastmail.com>
+In-Reply-To: <20261207-firewire-avc-bounds-v6-3-7a37a140790e@gmail.com>
+References: <20261207-firewire-avc-bounds-v6-0-7a37a140790e@gmail.com>
+ <20261207-firewire-avc-bounds-v6-3-7a37a140790e@gmail.com>
+Subject: Re: [PATCH v6 3/3] ALSA: oxfw: bound the stream format entries to the response
+ length
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: Ivan Novikov <ivan@novikov.lv>
+Hi,
 
-The BIOS of the Acer Predator PT315-53 (ALC295, SSID 1025:1540) leaves
-the combo jack mic pin 0x19 unconfigured, so a headset mic does not
-work.
+On Mon, Dec 7, 2026, at 18:27, Maoyi Xie via B4 Relay wrote:
+> From: Maoyi Xie <maoyixie.tju@gmail.com>
+>
+> snd_oxfw_stream_parse_format() takes the number of two-byte entries of
+> a stream format from format[4] and never sees the length of the
+> response. A count of 254 or 255 can read past the 512-byte response
+> buffer. An accepted format is copied into a buffer of the response
+> length and parsed again later. A count that needs more than that length
+> reads past the copy.
+>
+> Add check_and_parse_format() for each response from the unit, at
+> discovery and in snd_oxfw_stream_get_current_formation(). It takes the
+> check for AM824 compound from snd_oxfw_stream_parse_format() and still
+> returns -ENXIO for any other format. It returns -EIO when the entries
+> do not fit into the response. Otherwise it calls
+> snd_oxfw_stream_parse_format(). The cached formats passed both checks.
+>
+> Found with a CodeQL-based static analysis tool. Reproduced in a
+> userspace harness under AddressSanitizer. Not tested on hardware.
+>
+> Fixes: 5cd1d3f47a63 ("ALSA: oxfw: Change the way to make PCM rules/constraints")
+> Fixes: 3c96101f1900 ("ALSA: oxfw: Add proc interface for debugging purpose")
+> Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+> ---
+> I used an LLM to help write the harness and this patch.
+>
+> v6: Check for AM824 compound in check_and_parse_format() only. The
+> length check stays there, because the cached formats have no length.
+> ---
+>  sound/firewire/oxfw/oxfw-stream.c | 33 ++++++++++++++++++++++-----------
+>  1 file changed, 22 insertions(+), 11 deletions(-)
+>
+> diff --git a/sound/firewire/oxfw/oxfw-stream.c 
+> b/sound/firewire/oxfw/oxfw-stream.c
+> index 5e36d7153a7b..29ce18d6cf5d 100644
+> --- a/sound/firewire/oxfw/oxfw-stream.c
+> +++ b/sound/firewire/oxfw/oxfw-stream.c
+> @@ -484,6 +484,25 @@ void snd_oxfw_stream_update_duplex(struct snd_oxfw 
+> *oxfw)
+>  	}
+>  }
+> 
+> +/* Check the format in a response from the unit before it is parsed. */
+> +static int check_and_parse_format(const u8 *format, unsigned int len,
+> +				  struct snd_oxfw_stream_formation *formation)
+> +{
+> +	/*
+> +	 * this module can support a hierarchy combination that:
+> +	 *  Root:	Audio and Music (0x90)
+> +	 *  Level 1:	AM824 Compound  (0x40)
+> +	 */
+> +	if (format[0] != 0x90 || format[1] != 0x40)
+> +		return -ENXIO;
+> +
+> +	/* The entries should be within the response. */
+> +	if (len < 5 || len < 5 + format[4] * 2)
+> +		return -EIO;
 
-The pin's presence detect works only after the jack has been switched
-to headset mode, and the driver does that only while the headset mic
-is the selected input, so auto-mic never picks it.  Configure 0x19 as
-a headset mic without presence detect, disable auto-mic so the input
-is selected manually, and enable the headset button detection.
+I prefer checking whether each format entry is supported, and simplify the
+parser implementation.
 
-Tested with a 4-pole CTIA headset: the mic and the volume keys work,
-and the internal mic still works when selected.
+> +	return snd_oxfw_stream_parse_format(format, formation);
+> +}
+> +
+>  int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
+>  				enum avc_general_plug_dir dir,
+>  				struct snd_oxfw_stream_formation *formation)
+> @@ -504,7 +523,7 @@ int snd_oxfw_stream_get_current_formation(struct 
+> snd_oxfw *oxfw,
+>  			if (len < 3)
+>  				err = -EIO;
+>  			else
+> -				err = snd_oxfw_stream_parse_format(format, formation);
+> +				err = check_and_parse_format(format, len, formation);
+>  		}
+> 
+>  		kfree(format);
+> @@ -555,14 +574,6 @@ int snd_oxfw_stream_parse_format(const u8 *format,
+> 
+>  	memset(formation, 0, sizeof(struct snd_oxfw_stream_formation));
+> 
+> -	/*
+> -	 * this module can support a hierarchy combination that:
+> -	 *  Root:	Audio and Music (0x90)
+> -	 *  Level 1:	AM824 Compound  (0x40)
+> -	 */
+> -	if ((format[0] != 0x90) || (format[1] != 0x40))
+> -		return -ENXIO;
+> -
+>  	/* check the sampling rate */
+>  	for (i = 0; i < ARRAY_SIZE(avc_stream_rate_table); i++) {
+>  		if (format[2] == avc_stream_rate_table[i])
+> @@ -664,7 +675,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum 
+> avc_general_plug_dir dir,
+> 
+>  	/* parse and set stream format */
+>  	eid = 0;
+> -	err = snd_oxfw_stream_parse_format(buf, &formation);
+> +	err = check_and_parse_format(buf, *len, &formation);
+>  	if (err < 0)
+>  		goto end;
+> 
+> @@ -746,7 +757,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
+>  		}
+> 
+>  		/* parse and set stream format */
+> -		err = snd_oxfw_stream_parse_format(buf, &dummy);
+> +		err = check_and_parse_format(buf, len, &dummy);
+>  		if (err < 0)
+>  			break;
+> 
+>
+> -- 
+> 2.34.1
 
-The analysis, the fixup and this changelog were produced with the AI
-coding assistant Claude (Opus 5.5) in an interactive session; I
-reviewed the result and tested it on the affected machine.
+Thanks
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Ivan Novikov <ivan@novikov.lv>
----
-ALC2XX_FIXUP_HEADSET_MIC, used for several Acer Nitro models with the
-same codec, is not enough on this machine: it configures the pin but
-never switches the combo jack into headset mode, so the mic records
-only noise.  The new fixup follows alc287_fixup_legion_16iax10h_aw88399(),
-which combines alc_fixup_headset_mode_no_hp_mic(), alc_fixup_headset_jack()
-and suppress_auto_mic in the same way.
----
-Changes in v2:
-- Shorten the code comment and the changelog
-- Drop the new model string
-- Disclose the use of an AI coding assistant in the changelog
-- Link to v1: https://patch.msgid.link/20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv
----
- sound/hda/codecs/realtek/alc269.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a4b433387..07b8b7091 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -3993,6 +3993,24 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 	}
- }
- 
-+/* Headset mic presence is detectable only in headset mode; select it manually */
-+static void alc295_fixup_acer_headset_jack(struct hda_codec *codec,
-+					   const struct hda_fixup *fix, int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+	static const struct hda_pintbl pincfgs[] = {
-+		{ 0x19, 0x03a1113c }, /* headset mic, no presence detect */
-+		{ }
-+	};
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		snd_hda_apply_pincfgs(codec, pincfgs);
-+		spec->gen.suppress_auto_mic = 1;
-+	}
-+	alc_fixup_headset_mode_no_hp_mic(codec, fix, action);
-+	alc_fixup_headset_jack(codec, fix, action);
-+}
-+
- static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
- 					  const struct hda_fixup *fix, int action)
- {
-@@ -4608,6 +4626,7 @@ enum {
- 	ALC287_FIXUP_CS35L41_I2C_4_THINKPAD_ACPI,
- 	ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD,
- 	ALC2XX_FIXUP_HEADSET_MIC,
-+	ALC295_FIXUP_ACER_HEADSET_JACK,
- 	ALC289_FIXUP_DELL_CS35L41_SPI_2,
- 	ALC256_FIXUP_ACER_SFG16_MICMUTE_LED,
- 	ALC256_FIXUP_ACER_HEADSET_MICMUTE_LED,
-@@ -7288,6 +7307,10 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc2xx_fixup_headset_mic,
- 	},
-+	[ALC295_FIXUP_ACER_HEADSET_JACK] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc295_fixup_acer_headset_jack,
-+	},
- 	[ALC289_FIXUP_DELL_CS35L41_SPI_2] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cs35l41_fixup_spi_two,
-@@ -7661,6 +7684,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x151e, "Acer Nitro AN515-45", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1534, "Acer Predator PH315-54", ALC255_FIXUP_ACER_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1025, 0x1539, "Acer Nitro 5 AN515-57", ALC2XX_FIXUP_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x1025, 0x1540, "Acer Predator PT315-53", ALC295_FIXUP_ACER_HEADSET_JACK),
- 	SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x1597, "Acer Nitro 5 AN517-55", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x159e, "Acer Nitro 5 AN515-46", ALC2XX_FIXUP_HEADSET_MIC),
-
----
-base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
-change-id: 20261204-acer-pt315-headset-37ad241b08ef
-
-Best regards,
---  
-Ivan Novikov <ivan@novikov.lv>
-
-
+Takashi Sakamoto
