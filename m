@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728289;
-	b=rM7TaoSe8vVB4tw1MU6cecrPb14/PRLG4gyNThosH2jEp1Mw2cZ+rm6uvgIj1xisad5F
-	 AXzSjpoC1P8eC7OAq13bP4K7VYwQSBdIrSXq14KVSkoBHdcGDIdC1bEsLYLatIX4Vfx14
-	 QdigwLHKNgY4HGI8dtWD5dhiWCMjKWIWBP2i4pul3VQJCaGB7or2y1oMjGavw2FxZ1mrh
-	 K35OpZaIMBvL26BUAmOeak+T045vtY5I9gsZRZe2IQdKraT4xbvNhQ4HBMCzyBwwKYb/O
-	 i5bLruTvJkIC2mwqfVSubHVLroahqVIGYE3n6ftdaJTjM/KTh3Jl5EEaepvk1K36Z7A==
+	t=1796728301;
+	b=hc6pLAmeBVS8pPNsDpbBPnI9yNzKXsGXewHeMM5qcYBJjJlGQWoI7kPH6xUnqV+jTcen
+	 Eqplj1rT2UYVT6uJ/J9vSu5zAFtXuLsBgdv0fO8Dl/GyeOZwEOkih6KAeVszN5Vs0Cihv
+	 edct/RSZMI2YiGFUQVLb14ILC/YIT/E9F2L27AlBrym6UnuHwFGlcZ7Bkn2mN+Yqxs1Zw
+	 4GBrlRcLrTDL7grUxnwUC9S2VMSsTXXbl2CeAHbRU57DMWJsSJ6AHCitDgLXKl83qEauW
+	 +0WaXarLdN96yXc47sy/Dk0XkJOWneUDA5t7HigxzU9vS79zl40aecJpLWPQaSr0irg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728289;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	b=LACU7bgYXs0jmnViGvodFCd00pE2r9hsdQ4nht5okrdrVi/HxgwXz8QZryb0klH1iOAs
-	 /MrGXIOaNB5FcPl4WIBY5FeA+zl+oDPvXlx8pd3C3yWwUqtKOOu4t4v+WHCgy4D3K1e3T
-	 9tPj/POALJV6RaQ4k95P5l/e1gWOXlj0c17bBq8dvcvf8IKzuPIG/UKR89jchFfJRx1EX
-	 YrSN5Zy/DONgCx9yatNoHnYS7I8NZNGPVt6G/hqeLWfYGqMPx0YnbHCsfWqx3+PT70rhq
-	 27MDR4VKQ9webviI8qXoec0HGEB8zgcfNOTFmS8ZdpdzeKjd+a7tuU8R0azDteEQ63w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VzyUCNJ5pemGSvHxywLwcc87BsBzyjOPtUPMvosT8JA=;
+	b=G1oCXMAyeiaU8Q/+Y+wt1IXdoBpbL8Amr8dVp5X/v1KqDe8W/9HD0YnS05QsHbTJL8y/
+	 ikHVPX6G0SW6swiSnOmPdzyb3sL7SbxWyLtONNDZbrsrPna1OIkdUEQI1OupsBfQqBQ1v
+	 Gy1fI6sr26t8BrPqOMCYoDuz99e2eq/xSA/v/C/z8bH30BTAT8ekEthx0kT5r2vabE8Vu
+	 xjMHyYYCZEJaWuZHxvqu+lXVouhNeHtINu4zbHGxWUqj1CzAnP4ABwQHAc0tOuS9KSQPx
+	 TlFpWClARpPVN/RMd76/49ZCKW6RY3uhmpuUyiIeV6h188kJkg+pS35p9VXgdX9/jpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsQweTFY;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB88D606A333;
-	Tue,  8 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F413D606A32F
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F413D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQyy1sII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F721F0092B;
-	Tue,  8 Dec 2026 11:11:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796728289;
-	bh=dvCTnFRxYeQ4M7aqFl7c4joUfJ5XUyuIhyb9TdnEOQ4=;
-	h=From:To:Cc:Subject:Date;
-	b=nQyy1sIIOfrgZ0hnbpqtPMo3uOHC4z3nKqCh7XMPmHCfyP4ami8bPF89sdDl62jfV
-	 IlanOxI4k4+960UPMEH0bf7n42VN0h1oTi6DJmMwPc9QlG5k6mAkD3sF5881DgYIrk
-	 mwkgBj0Ng+ZSN8Y1G7cQsARgESJJv679MOgTfU7x2vAr4A2p1mIU8UJOjPf5STbJYC
-	 tRjVc7zR7YKuYru5Liws9f7VpZWfou2escsdVLVu/4aFhqQuvMRKwAn8C1gfHobNr6
-	 JLGjMQDyK39iytHqVdXOwqy6jOTePDOxkpth3pzaAZoYJomZqBlQZeAEyzlDaRPuXD
-	 5KnaZoAbco2Kw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsQweTFY
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so1781481b3a.1
+        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 03:11:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796728300; x=1797333100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VzyUCNJ5pemGSvHxywLwcc87BsBzyjOPtUPMvosT8JA=;
+        b=RsQweTFY0Dbh6BuQK+tHTHFndHezwwlurjQYydBstewY7ASJzmTrNF7O4wySnWtQhw
+         WPMvX6uWbZRTyrqdQhkCnfS9Y552A12PyrhyYPdGsSGK+y3z5Pmtuyf8IjuvbXWigGR+
+         AE4Dg97/OuOJgpuENEf4Ajum9WWGP+NN4Kes9oqdU9/nf+nWipvXm8f8VMysaOlRrPEt
+         89cvJgHcXXiH/q7fFR0tKVumfDxxQOW9YduarZD9H6W4MWkH2iv2gcWtNTjGWRMSivTW
+         qcBidHdV3IU0EuRtDzEzfeALYWcAFn4zX+Qwoih2mDQuxx2Lwgj57XnE8tHTdoPPzQA9
+         MFEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796728300; x=1797333100;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VzyUCNJ5pemGSvHxywLwcc87BsBzyjOPtUPMvosT8JA=;
+        b=dLnoiyZ4Yjeof1YbhaiFjD2onNewHbgdUPDydDKHz++P+VDBJCljik0XYmTfCJIWtK
+         RMW4neFUpuQYkiBOc5aOkHw0+8vKsJxH7YpqTrbM6EF3QWXaPRzg4FUpFP8OWyzup452
+         FrvxtuMob8UOLbh50CyjIW1R0MxyQ9aKW0SzvFSMt4wet+detnY4oOnDFdCLeWixgRfx
+         6c6P55N3wOfuBeDMQM8HuGLcNkgPMAwExyFQiBKH3HKkZ2FRlePoGZDXhXkm47CFaEcO
+         p1yCHgEgtHLbACvG5u8Ef3KEwqx1ITsl/owE9DgJGBI9XS2G6Va0SwlLpE7eELIo6/Mp
+         5TnA==
+X-Forwarded-Encrypted: i=1; AL+hErFZgwoDeLmf9e+WMX359PaBTGdeIWpOGAbuvvMdq09r67wCuUGf1RxfhUNLw/dtDQCMVe2Cd+wZs3e9QQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z94DZZX1WmhsTHrdsG8Kw8iUb7ocrrNcAsPJ4vTk9UQbv7RpBKf
+	vzSAnUYKxP/OFDf+8mdH9HGBIttMuR16KTRCvt3S3/giy0dplZr4h5yK
+X-Gm-Gg: AZFdTZfwbnTgQOfX+0oPJeIA9UtlXejqZ59300XsOMyqW9ughAtEGU4IcMzp2FuFp2F
+	R8HQ0UsVXNFhMu/nKLlhncMF+WI6RyS9P+V1HGutlfmQAOuaD+GPO/oZBiY4f1pyiC2fTEjdRG9
+	KpqkUGnKaaPuL/drFhU6SCk40ckIs6ppvS/Tcc4qvRRKTBHLzkYzrQPxxT/X+BACxdgMJEVmzu9
+	tuoIgJJwON+Db2RkUX1AOF2Y01pHEgg8B0ocbpuglPooMi8S54CA2HEKEMgF97s31dfGnm/zI5p
+	5hUIuTlNKFt3qPGj/yDTrHvJr1WmGwCXwG5fKc6IyW3+p6cKwgv7CLj4ZuXWlabw9LI8BQVF/1l
+	nEHrfS1XVOToskVsYmmBh9Z4PvRmEQYXBiq4+/gUc4Nd3a6xldH4iDaT72+0CeoVUgTJMw9YpDY
+	UMQ3azo9ipmTim53GdGlzGIfC8L5LfAcaCRw8/oRtkRiPK4l5T5FdaOylZ/uh3XXGQFhOXn6V38
+	gHuMHE2U5g4TUitxfA9JzgadMGO2Dton4bJK01wQtjX5oXusvwVMCiKgjivXtXTfizWDwVouejR
+	+kEPVDxIR/nHL9bE1YaAwWZR859YdJNMsgSOFCV2Lbm1V9hhAYBCFZwc90h5ko6PKSbjRlL2dXJ
+	ym9CreKcBZ6w95FPObM5DXV6K+whV10jyLGtqMayJMmvi
+X-Received: by 2002:a05:6a00:429b:b0:8e2:1ff5:130f with SMTP id d2e1a72fcca58-8e21ff514b0mr5048406b3a.32.1796728300147;
+        Tue, 08 Dec 2026 03:11:40 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0daf71c7asm4237726b3a.47.2026.12.08.03.11.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:11:39 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Xiubo Li <Xiubo.Lee@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Uros Bizjak <uros@kss-loka.si>,
-	Rob Hooft <hooft@chem.ruu.nl>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ALSA: opl3: Synchronise patch table updates with voice_lock
-Date: Tue,  8 Dec 2026 11:10:34 +0000
-Message-ID: <20261208111125.2771875-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
+	Chancel Liu <chancel.liu@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v2 0/2] ASoC: fsl_mqs: Improve resource management and error handling
+Date: Tue,  8 Dec 2026 18:11:19 +0700
+Message-ID: <20261208111121.58855-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,203 +107,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_opl3_clear_patches() and snd_opl3_load_patch() mutate and free
-entries in opl3->patch_table without locking, racing with each other
-and with snd_opl3_note_on() (which holds opl3->voice_lock) to cause
-use-after-free and double-free.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Initialise opl3->voice_lock in snd_opl3_new() so it is ready before any
-hwdep ioctl or write arrives, pre-allocate new_patch before acquiring
-opl3->voice_lock in snd_opl3_load_patch(), simplify
-snd_opl3_find_patch() to a lookup-only helper that requires
-opl3->voice_lock, and detach opl3->patch_table under opl3->voice_lock
-in snd_opl3_clear_patches() before freeing the entries outside the
-lock.
+Hi all,
 
-Fixes: 224a033252bb ("[ALSA] opl3 - Use hwdep for patch loading")
-Closes: https://sashiko.dev/#/bug/linux-1685fe73-aa88-46fa-82a5-597daef0fdf2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Use dev_err_probe() for initialization errors and
+devm_pm_runtime_enable() to simplify error handling and
+runtime PM cleanup in the MQS driver.
 
-v1 => v2:
- - Resubmit as a standalone patch per Takashi Iwai (other 8 patches applied to sound/for-next)
- - Drop the create_patch parameter and simplify snd_opl3_find_patch() to a lookup-only helper requiring opl3->voice_lock
- - Pre-allocate new_patch outside opl3->voice_lock in snd_opl3_load_patch()
- - Initialise opl3->voice_lock in snd_opl3_new() before snd_device_new()
+Link v1:
+https://lore.kernel.org/all/20261207114353.491662-1-phucduc.bui@gmail.com/
 
- include/sound/opl3.h            |  4 +--
- sound/drivers/opl3/opl3_lib.c   |  3 ++
- sound/drivers/opl3/opl3_midi.c  |  2 +-
- sound/drivers/opl3/opl3_seq.c   |  2 --
- sound/drivers/opl3/opl3_synth.c | 58 ++++++++++++++++++++-------------
- 5 files changed, 42 insertions(+), 27 deletions(-)
+Changes since v1:
+ - Add Chancel Liu's Reviewed-by tag.
+ - Use dev_err_probe() for syscon_node_to_regmap() and
+   devm_regmap_init_mmio_clk().
 
-diff --git a/include/sound/opl3.h b/include/sound/opl3.h
-index 052395a2f876..637b869108dd 100644
---- a/include/sound/opl3.h
-+++ b/include/sound/opl3.h
-@@ -364,8 +364,8 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const char *name,
- 			const unsigned char *ext,
- 			const unsigned char *data);
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch);
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock);
- void snd_opl3_clear_patches(struct snd_opl3 *opl3);
- #else
- #define snd_opl3_write	NULL
-diff --git a/sound/drivers/opl3/opl3_lib.c b/sound/drivers/opl3/opl3_lib.c
-index ea9b258b1e4b..977d3918307a 100644
---- a/sound/drivers/opl3/opl3_lib.c
-+++ b/sound/drivers/opl3/opl3_lib.c
-@@ -332,6 +332,9 @@ int snd_opl3_new(struct snd_card *card,
- 	opl3->hardware = hardware;
- 	spin_lock_init(&opl3->reg_lock);
- 	spin_lock_init(&opl3->timer_lock);
-+#if IS_ENABLED(CONFIG_SND_SEQUENCER)
-+	spin_lock_init(&opl3->voice_lock);
-+#endif
- 
- 	err = snd_device_new(card, SNDRV_DEV_CODEC, opl3, &ops);
- 	if (err < 0) {
-diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
-index de611214cdac..c51d9b9991bd 100644
---- a/sound/drivers/opl3/opl3_midi.c
-+++ b/sound/drivers/opl3/opl3_midi.c
-@@ -340,7 +340,7 @@ void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan)
- 	}
- 
-  __extra_prg:
--	patch = snd_opl3_find_patch(opl3, prg, bank, 0);
-+	patch = snd_opl3_find_patch(opl3, prg, bank);
- 	if (!patch)
- 		return;
- 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 1004a7df1b8c..85fdd8736c64 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -213,8 +213,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 	if (opl3 == NULL)
- 		return -EINVAL;
- 
--	spin_lock_init(&opl3->voice_lock);
--
- 	/* Initialize the timer before an attached port can receive events. */
- 	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
- 	spin_lock_init(&opl3->sys_timer_lock);
-diff --git a/sound/drivers/opl3/opl3_synth.c b/sound/drivers/opl3/opl3_synth.c
-index 47a2486be46d..67beb4e1a807 100644
---- a/sound/drivers/opl3/opl3_synth.c
-+++ b/sound/drivers/opl3/opl3_synth.c
-@@ -5,6 +5,7 @@
-  *  Routines for OPL2/OPL3/OPL4 control
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <linux/nospec.h>
-@@ -242,13 +243,28 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- 			const unsigned char *ext,
- 			const unsigned char *data)
- {
--	struct fm_patch *patch;
-+	struct fm_patch *new_patch, *patch;
- 	int i;
- 
--	patch = snd_opl3_find_patch(opl3, prog, bank, 1);
--	if (!patch)
-+	new_patch = kzalloc_obj(*new_patch);
-+	if (!new_patch)
- 		return -ENOMEM;
- 
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+
-+	patch = snd_opl3_find_patch(opl3, prog, bank);
-+	if (patch) {
-+		kfree(new_patch);
-+	} else {
-+		unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
-+
-+		new_patch->prog = prog;
-+		new_patch->bank = bank;
-+		new_patch->next = opl3->patch_table[key];
-+		opl3->patch_table[key] = new_patch;
-+		patch = new_patch;
-+	}
-+
- 	patch->type = type;
- 
- 	for (i = 0; i < 2; i++) {
-@@ -295,32 +311,24 @@ int snd_opl3_load_patch(struct snd_opl3 *opl3,
- EXPORT_SYMBOL(snd_opl3_load_patch);
- 
- /*
-- * find a patch with the given program and bank numbers, returns its pointer
-- * if no matching patch is found and create_patch is set, it creates a
-- * new patch object.
-+ * Find a patch with the given program and bank numbers, returning its
-+ * pointer or NULL if no matching patch is found.
-  */
--struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank,
--				     int create_patch)
-+struct fm_patch *snd_opl3_find_patch(struct snd_opl3 *opl3, int prog, int bank)
-+	__must_hold(&opl3->voice_lock)
- {
- 	/* pretty dumb hash key */
- 	unsigned int key = (prog + bank) % OPL3_PATCH_HASH_SIZE;
- 	struct fm_patch *patch;
- 
-+	lockdep_assert_held(&opl3->voice_lock);
-+
- 	for (patch = opl3->patch_table[key]; patch; patch = patch->next) {
- 		if (patch->prog == prog && patch->bank == bank)
- 			return patch;
- 	}
--	if (!create_patch)
--		return NULL;
- 
--	patch = kzalloc_obj(*patch);
--	if (!patch)
--		return NULL;
--	patch->prog = prog;
--	patch->bank = bank;
--	patch->next = opl3->patch_table[key];
--	opl3->patch_table[key] = patch;
--	return patch;
-+	return NULL;
- }
- EXPORT_SYMBOL(snd_opl3_find_patch);
- 
-@@ -329,15 +337,21 @@ EXPORT_SYMBOL(snd_opl3_find_patch);
-  */
- void snd_opl3_clear_patches(struct snd_opl3 *opl3)
- {
--	int i;
--	for (i = 0; i <  OPL3_PATCH_HASH_SIZE; i++) {
-+	struct fm_patch *patches[OPL3_PATCH_HASH_SIZE];
-+
-+	scoped_guard(spinlock_irqsave, &opl3->voice_lock) {
-+		memcpy(patches, opl3->patch_table, sizeof(patches));
-+		memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
-+	}
-+
-+	for (int i = 0; i < OPL3_PATCH_HASH_SIZE; i++) {
- 		struct fm_patch *patch, *next;
--		for (patch = opl3->patch_table[i]; patch; patch = next) {
-+
-+		for (patch = patches[i]; patch; patch = next) {
- 			next = patch->next;
- 			kfree(patch);
- 		}
- 	}
--	memset(opl3->patch_table, 0, sizeof(opl3->patch_table));
- }
- #endif /* OPL3_SUPPORT_SYNTH */
- 
+Compile-tested only.
+
+Best regards,
+Phuc
+
+bui duc phuc (2):
+  ASoC: fsl_mqs: Use dev_err_probe() for initialization errors
+  ASoC: fsl_mqs: Use devm_pm_runtime_enable()
+
+ sound/soc/fsl/fsl_mqs.c | 52 +++++++++++++----------------------------
+ 1 file changed, 16 insertions(+), 36 deletions(-)
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
