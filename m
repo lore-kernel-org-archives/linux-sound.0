@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796763780;
-	b=ce2ua2Nvxyh1ITTNul/r6oQsLG+iBWGK46yS/mRsD7TwdJDsXyP64BjD0m5kb2D3KGM8
-	 GDh8aXnlqD49bOv1cCppfUc1C91BeIwwvyFtVHiR+u3R721g3Z4jM43aOTyOtfVR75nj0
-	 IBlBhanjU8ZvrKzs+7QP/LQ1JshpDtFJHDJx6FHUuef/B01T2sbquppRTCSzkptkykrmN
-	 slI6YdkYCgNIFXfi/F/yVT65KU1J/F+NRVT3ESpHTPiIOYP+a780WZgrxPAdsZCXoNt+U
-	 u05qqkNVC+Mruwe4zfygrg0995gVnmLhs6F5x/3QIQrLfiTTp4wiIkBDWma8DXQk2Xw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763780;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mgg1WXaBnPYAsDTGxLWRrSlhQKbHYMXqGeNSEfL1z8Y=;
-	b=lTPQFcXLLLKwFX7WpxUCsA+U4OYhyrUD+9eMx2lkr4Y1EFN+jRJJdzACJXd54mox9Mct
-	 pI0JMoEl7kSgdBsPC6PPGBLMGc+evCDwPegjRUZx+J/oJkh9UmcNg0NzSaXIXP4vI8VE9
-	 Qg/K/PxNsWlacC5JjN+mliHeJqMG+Oxg2JJROYGQeQZo1wKgR/eOPh0nV0lziWwKP3UtA
-	 cOLW0BiP0EycjQNB990doslt+aKWz25IAQu4V+D7EOyOWix8j+AlHWcRo/zJhWncZTCkN
-	 H8dW5SR60NIBGfN8P+rEH/Yc3dtjcLvB0c93C9nIdUGAEILgD6qpvTDTAjfHsCdFgLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWD8GIHw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22028606A32D;
-	Tue,  8 Dec 2026 21:02:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWD8GIHw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796763779;
-	b=qSjc7r74oRyzHWAqxjgTfuZBZv+O69E2yd7xVMUGOq13fESlwd6wiln/03jFPNZILrPl
-	 kW8knzwtDHIYMMIoJkyiQr/kc6NNFEiRzXpNQTiasXErhxgfmB8pTldb5Jt9JWwquQ8Np
-	 /M7qrCkIs1GI0xq/HXfjWOENDsSJ8ZZ30YbVTEJkMMJeFlymc43TBPPfhRATwIyBU+m9M
-	 K++lz75wrgvg+SAQ+eTQu+m7x1zVUEf0+e0rkY6i2GaVg78OiGDCUWAVq5yFrz24WQrB+
-	 +QWxpP9y+A28+TzFPeyWvyFTJvwWSDcVDVqheiwN+DjxDLWT50aRBNfMMejMAougzNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796763779;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mgg1WXaBnPYAsDTGxLWRrSlhQKbHYMXqGeNSEfL1z8Y=;
-	b=ekcTzF+ssbN6MhJW0SOt/sLHsrkDr7IuGeVbecBEjsQHFLdWpuJUzuN1Du5IvF77cYDG
-	 mEayacDI6g6KvWhgVg3kkSakMI2cC2SZpDf/BN4RHz+QDQ3yB9VuB9T6xqMi5jPw+zyd+
-	 bsr5vrKblBfoxpiu20LzCy3TqxS1Br+zMo6VRiYxswGaJ2w+g8xbrO0aFsalbJGVbmdDK
-	 hYozizcK6CRCHDRqxFgKA57HmGJeUPfVGNhxNdMkrbfkZ39lw3H6gpAfH8kioDeO+vgv2
-	 308Dg8iYYnBo5krsoNEmje1TOmaSESLI9ijoYOVF8zPrrQXB6HaVwN/QYIon/BDBZGQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796764141;
+	b=Gl7rTUzwn6qC6jgLBD9BG5nXpc94QiKZcKoWE8uRW9nhdgV5ZFJaeX2mKwQx0eqhGCly
+	 4gc5kBHY/1QwwGb3cPfbs8PyOzUoMj9acitWLvqTaC6hKtI4j6lqgl1tJ1n31feSLuZL5
+	 lsP3qSqklxVMK5iEmpcFE7tAK1wp8AfSnVID8hbcr1vJnpK6lZmSpnh4cz91/LpzUGy2K
+	 XFj39W+UI29ayTIk+4Twby6ESVKgQyHWAzaTRjambuo/Lz6fVe7yFspwhr9yx4YeYvqt2
+	 u5CmQmsD7vyo54W00DajHofSf4sN9ud9Mk9dHRANkqm1g2YUuT6K38GV31S/aIPpezQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+	b=OiHa0SDhZF3lPtc3G0zdZYF0cLcqloLwSf7u+U7/N6OMNrwJ/nmopiuvNZ40gQGnyPcz
+	 Jmfr3wMxaaFy5HY9BS4Fp7vgZAL5utt9OqX0oiV3PvWXPUcnXcohGLcO+IPzwrdEmidPQ
+	 j8kw5j5WRsw9WY1D6tWhIxsT8FX37/4phhpKEk/Rkqz8YQns7GVrxg5IkfiXs59ACigYj
+	 dGg46z4rKmuBONVd2rWVAKK4qI/goS+SKSSfsHQb0LMHp4IBQrZCoWaKyKg7pKlqJ9PAx
+	 9EhRQ5zueO7aXgAr9UN89CVGQyE7BYxbpf/8UlfODegoS6fvdh1K+1SmMSOyZVKGugQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG;
+	arc=none smtp.remote-ip=209.85.217.46
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1187A1F0092B;
-	Tue,  8 Dec 2026 21:02:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763779;
-	bh=Mgg1WXaBnPYAsDTGxLWRrSlhQKbHYMXqGeNSEfL1z8Y=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZWD8GIHwDwDY+/64nggzW+GLeYTIeK/DeOaYw54XEvBvFw3wo9ohVvjAoMyhDxlsn
-	 am1bsbBEWuOfzkFAR3PUbPBqNqprICzpk6+hwCPRiuMvZ0ilu/8k0K7gkz0jhSid5G
-	 ZLWeC9kL5IGosCD55S+YaXzX7T8VI9kz/Nuch12BFLOgIm4QS+2+PwHDQnkhAnIgvq
-	 ZgbtPWQ7rmYtjMGdbqhtP2/4ep/FFvMIqa/mwsM984mAhUgREdoOidpjpDYgO0Igjo
-	 SRn/TNtjU6WIsVuttyxzmfJD5BmbBY83Q0Wfx8FDeNWByt7TjJEmeQRXfPKbIB4G34
-	 UqqlNb3NKvF/Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80386515B0;
-	Tue,  8 Dec 2026 21:02:58 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 22:02:39 +0100
-Subject: [PATCH] ASoC: hdmi-codec: restart a running stream when the sink
- is plugged again
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB40606A334
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 21:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB40606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db06eacdd2so76074137.2
+        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 13:08:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796764139; x=1797368939; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+        b=kICdO1dGcl3n79LR4cim7/0yiU9fSR4YNhb/EaubK/MqLhGFRdX3yCnC23oKmi2yNY
+         Z453WnMtgJhU9xqvtP5PycrCbssUBL5ayAEXgwKb/Nfr7u6rjuOv+Qxus/4zbSvAQop8
+         04qEeV2dmqFTcQDxH57Udaq28jjBRud9imx9o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796764139; x=1797368939;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+        b=MnYkqmJvbGTtKWQN3Hz+eMlVjTv7T6CXZenFzlUyvDCwRzPQ2RkEcO3ZIQQtCXUL5r
+         DBQkCc5qv3ywfDs0fGUG2880/G1Wo6LuiO9dmQUGUOUtmKlh0YgNlvt2PCZb7lXyH9+d
+         ai7hb+VMcqbOZDOBuRR5bBzhuyLTqGyzBoZE8Q4nXZ2CsjKwtgxrP9uBWYqcuY1/sjoF
+         mYTUJUQ6tP+GydBBSa9CgcL5VhcIdLS1f0eCskiQYjcbDI9O/OElX64SsnAXc1ijEOvi
+         gVi7fL7pFMHmwZRhHQ8qnhLK3sUp9c/xZFlLmYyI7rtL5ogHC9fH+DLdtkI3QIEQ9kzs
+         8P7Q==
+X-Gm-Message-State: AB4q+uHuQVFG2GL5mASJjTAO80QkwSH8TFuofi78hB5E3gj4TWn2u1nM
+	Ovv36O9Ai9453i8lOhvF+VH+oUlxSjvrQlIAKULO2+wmJYhMdF72WyDNJewgCvYyFA==
+X-Gm-Gg: AZFdTZe+Kjo6YJ4rU6qNgMcee3Y3gGwoCUoSatORSY6Me3aQPXeZ6xewO/oiG2Z7QST
+	39k/ZTho9uqRch1VNSL8mvaCpyXx90Q/Ia/y/2BShVpo5zRnUkZF4qX7X2VWZOulJmMXkYC2N1R
+	9crjlPj1i8W0blI0Tf4iWcJySZBmcCEYTLcsvxJwxBmw5sSsPESD88/YxyurmmM7fAoO2oycKgU
+	WBj8ZIKOQxmgVXe7CpCRUmXLl7mFQ36nrTUqKuwJc9F6mlWAqyrEdocCBz9nY+uvuOdOCgl4zEz
+	LoWyOkH2CNgJ7dZDdgkqT51Nyxw+xtzdybta/6QTeYsXwmj+lv68lvswJ6bTq8QNpbhK5rEtPM1
+	H+N5zWHR3LR8qthB1wxpcOAzv0bYbocdtoB3oqT5TlC5DDRxr8d7u4bGJlOBxbQ84IF1tiDrdBm
+	BSRZB2118CZfs76CtYyy6WScSSIf2CSJW+TpQVBAbkwcYpzwq+MtWc0UoxW+EB1h8O4lXEBCViS
+	AeIxCEacjeQntXvC30m1OxU8kGTZoPmRt7lxerpThGdHGOvB8odUS5zl31+Xwn4f2rT/gnt0Ymw
+	X2evHJcmXT3RO/QCc0DyQuHGG+nKd/HXHiXMMmAyZt/klBXbs3y1Rr71SUtngtHySHGnxIQWw6B
+	WFpRtr+y6ctCQMwC+jco=
+X-Received: by 2002:a05:6102:e14:b0:7db:1611:487f with SMTP id ada2fe7eead31-7db48fa0dc7mr329562137.23.1796764139004;
+        Tue, 08 Dec 2026 13:08:59 -0800 (PST)
+Received: from ripwilburliny3.c.googlers.com (237.250.145.34.bc.googleusercontent.com. [34.145.250.237])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4847de7esm263667137.4.2026.12.08.13.08.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 13:08:58 -0800 (PST)
+From: Steven 'Steve' Kendall <skend@chromium.org>
+Date: Tue, 08 Dec 2026 21:08:55 +0000
+Subject: [PATCH v3] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,170 +89,230 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-upstream-hdmi-codec-replug-v1-1-a3d92316e4c1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDvUBCraq5QuJnHUlBplJhZBv
- HuTdvk/Ht8ByhJY4V4dIPwJGpaYw1wq8BPFkTH0ucHWtjG2bnFbNQnTjFM/B/RLzx6F1/c2Ymc
- sdWRuTTt4yMAqPIT9hz+e/9bNvdinIpaHI2V0QtFPZYq8p+tMmljgPL81mZOJnAAAAA==
-X-Change-ID: 20261208-upstream-hdmi-codec-replug-912a9a1568fc
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>, 
- linux-arm-msm@vger.kernel.org, Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796763778; l=5224;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=LH74HCA5wN0TWMV2QawhdFe+OBt1M6J7/ezt5TW/Beg=;
- b=jIW4baeUhmavTwuQ34s44851sZBX+kKOl4Q0oTXhNj/eHE5ndiYhx+xYOtBHxQY3J1uukXTLe
- zwQHOAux3cDA5WmLSI9jduedoaYXGiCVI25B0gc+3GATi2WyU0voCMA
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-gauteng-audio-class-set-v3-1-b8310e16c75e@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAOZxGGsC/4WNwQ6CMBAFf4X0bA27SAVP/ofxUNot1Cg1LTQaw
+ r9L8WBiYjxO8t7MxAJ5S4Edsol5ijZY1y9QbDKmOtm3xK1emGGOAgBq3spxoL7lctTWcXWVIfB
+ AA8dSmL2olYRix5b33ZOxj9V8Or85jM2F1JB0adHZMDj/XNMR0u5/JQIHThVoYbTAXOqj6ry72
+ fG2db5lKRTxo8K8+q3CRWUagQiFlKWBL9U8zy/DCJuHHgEAAA==
+X-Change-ID: 20261119-gauteng-audio-class-set-256f769ca134
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ sound-open-firmware@alsa-project.org, linux-pci@vger.kernel.org, 
+ Steven 'Steve' Kendall <skend@chromium.org>
+X-Mailer: b4 0.15.2
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+(HD Audio, no DSP) on the Intel Apollo Lake audio controller
+([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+analog HDA codec and the firmware otherwise sets up the DSP.
+Consequently both snd_intel_dsp_driver_probe() and SOF's
+hda_dsp_probe_early() reject the device for DSP use and fall back to
+the legacy HDA driver.
 
-A playback stream can keep running while the sink behind the codec is
-gone: the display was disabled and enabled again for a mode change
-while a sound server kept the PCM running, or the system suspended in
-the middle of playback, so that userspace could not react to the jack
-event before the link went down. On Qualcomm SoCs, where the DSP feeds
-the DisplayPort controller, such a stream does not recover by itself
-once the link is back: the PCM stays in the running state but the
-hardware pointer no longer moves, and the player hangs until it closes
-and reopens the device.
+Add a shared snd_intel_dsp_check_pci_class() helper in
+intel-dsp-config that treats PCI class 0x040300 as 0x040100 on
+Gauteng W3S Apollo Lake systems without modifying pci->class, and use
+it from both snd_intel_dsp_driver_probe() and hda_dsp_probe_early()
+so SOF can claim the device. This fixes internal speaker and
+headphone audio output but not jack detection.
 
-Remember the open playback substream and report an xrun on it when the
-sink is plugged again, so that userspace prepares and starts it again
-for the sink that is now there. On a DPCM card the codec sits on a back
-end, whose substream userspace does not see, so report the xrun on its
-front ends. Take the DPCM lock before the codec's own lock, as the
-stream close path does.
+This patch and its initial changelog were generated by Google
+Gemini during an interactive debugging session given
+dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+laptops to diagnose why SOF failed to bind. This change was tested
+on physical MODEL-W3S hardware.
 
-Tested on the Xiaomi 13 Ultra (SM8550, DisplayPort over USB-C through
-the q6apm DSP) with next-20261207 and out-of-tree board support, with
-a tone playing on the monitor through PipeWire: without this change the
-stream stays frozen after a 15 s suspend and after a monitor mode
-change; with it, playback continues after both.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
 ---
-Found while fixing DisplayPort audio on an SM8550 phone. This patch
-covers streams that keep running while the sink is gone (suspend, a
-sound server that keeps the PCM running across a mode change). On msm
-DP, DPMS off/on additionally needs a DP driver change, sent separately
-to the msm list as "drm/msm/dp: stop audio before the link goes idle".
-Test matrix on next-20261207, tone on the monitor through
-PipeWire, without / with this patch (and with the msm DP change as well):
+Changes in v3:
+- Fix Signed-off-by line
+- Link to v2: https://patch.msgid.link/20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org
 
-                            none      this     +msm DP
-  15 s suspend              frozen    ok       ok
-  monitor mode change       frozen    ok       ok
-  DPMS off/on               -         fails    ok
-  mode change, login screen frozen    -        ok
-
-(the DPMS case without any change was not measured on its own)
-
-The xrun goes to the DPCM front ends; for a codec on a plain link it
-goes to the codec's own substream. I could only test the DPCM case.
+Changes in v2:
+- Move the DMI quirk out of drivers/pci/quirks.c into
+  sound/hda/core/intel-dsp-config.c. 
+- Link to v1: https://patch.msgid.link/20261119-gauteng-audio-class-set-v1-1-e81d6fd620ad@chromium.org
 ---
- sound/soc/codecs/hdmi-codec.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ include/sound/intel-dsp-config.h  |  9 ++++++
+ sound/hda/core/intel-dsp-config.c | 68 +++++++++++++++++++++++++++++++++------
+ sound/soc/sof/intel/hda.c         | 15 ++++-----
+ 3 files changed, 74 insertions(+), 18 deletions(-)
 
-diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
-index d3bbca231729..62938d889992 100644
---- a/sound/soc/codecs/hdmi-codec.c
-+++ b/sound/soc/codecs/hdmi-codec.c
-@@ -12,6 +12,7 @@
- #include <sound/pcm.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
-+#include <sound/soc-dpcm.h>
- #include <sound/tlv.h>
- #include <sound/pcm_drm_eld.h>
- #include <sound/hdmi-codec.h>
-@@ -287,6 +288,7 @@ struct hdmi_codec_priv {
- 	unsigned int chmap_idx;
- 	struct mutex lock;
- 	bool busy;
-+	struct snd_pcm_substream *playback;
- 	struct snd_soc_jack *jack;
- 	unsigned int jack_status;
- 	u8 iec_status[AES_IEC958_STATUS_SIZE];
-@@ -492,6 +494,8 @@ static int hdmi_codec_startup(struct snd_pcm_substream *substream,
- 	}
+diff --git a/include/sound/intel-dsp-config.h b/include/sound/intel-dsp-config.h
+index 34c975910574..ec584227fd98 100644
+--- a/include/sound/intel-dsp-config.h
++++ b/include/sound/intel-dsp-config.h
+@@ -8,6 +8,8 @@
+ #ifndef __INTEL_DSP_CONFIG_H__
+ #define __INTEL_DSP_CONFIG_H__
  
- 	hcp->busy = true;
-+	if (tx)
-+		hcp->playback = substream;
++#include <linux/pci_ids.h>
++
+ struct pci_dev;
  
- 	return ret;
- }
-@@ -511,6 +515,7 @@ static void hdmi_codec_shutdown(struct snd_pcm_substream *substream,
- 	hcp->hcd.ops->audio_shutdown(dai->dev->parent, hcp->hcd.data);
+ enum {
+@@ -21,11 +23,18 @@ enum {
  
- 	guard(mutex)(&hcp->lock);
-+	hcp->playback = NULL;
- 	hcp->busy = false;
- }
+ #if IS_ENABLED(CONFIG_SND_INTEL_DSP_CONFIG)
  
-@@ -956,6 +961,38 @@ static void hdmi_codec_jack_report(struct hdmi_codec_priv *hcp,
- 	}
- }
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci);
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci);
+ int snd_intel_acpi_dsp_driver_probe(struct device *dev, const u8 acpi_hid[ACPI_ID_LEN]);
  
-+/* restart a stream that kept running while the sink was gone */
-+static void hdmi_codec_restart_playback(struct hdmi_codec_priv *hcp)
+ #else
+ 
++static inline int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
 +{
-+	struct snd_soc_pcm_runtime *rtd;
-+	struct snd_pcm_substream *fe;
-+	struct snd_soc_card *card;
-+	struct snd_soc_dpcm *dpcm;
-+
-+	scoped_guard(mutex, &hcp->lock) {
-+		if (!hcp->playback)
-+			return;
-+		card = snd_soc_substream_to_rtd(hcp->playback)->card;
-+	}
-+
-+	/* same lock order as a stream closing: DPCM first, then ours */
-+	snd_soc_dpcm_mutex_lock(card);
-+	scoped_guard(mutex, &hcp->lock) {
-+		if (!hcp->playback)
-+			break;
-+		rtd = snd_soc_substream_to_rtd(hcp->playback);
-+		if (!rtd->dai_link->no_pcm) {
-+			snd_pcm_stop_xrun(hcp->playback);
-+			break;
-+		}
-+		for_each_dpcm_fe(rtd, SNDRV_PCM_STREAM_PLAYBACK, dpcm) {
-+			fe = snd_soc_dpcm_get_substream(dpcm->fe, SNDRV_PCM_STREAM_PLAYBACK);
-+			snd_pcm_stop_xrun(fe);
-+		}
-+	}
-+	snd_soc_dpcm_mutex_unlock(card);
++	/* Assume DSP is present when CONFIG_SND_INTEL_DSP_CONFIG is disabled */
++	return PCI_CLASS_MULTIMEDIA_AUDIO << 8;
 +}
 +
- static void plugged_cb(struct device *dev, bool plugged)
+ static inline int snd_intel_dsp_driver_probe(struct pci_dev *pci)
  {
- 	struct hdmi_codec_priv *hcp = dev_get_drvdata(dev);
-@@ -974,6 +1011,7 @@ static void plugged_cb(struct device *dev, bool plugged)
- 				snd_show_eld(dev, &hcp->eld_parsed);
+ 	return SND_INTEL_DSP_DRIVER_ANY;
+diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp-config.c
+index f0a44fd111f3..d11fa89c5553 100644
+--- a/sound/hda/core/intel-dsp-config.c
++++ b/sound/hda/core/intel-dsp-config.c
+@@ -678,9 +678,63 @@ static int snd_intel_dsp_check_soundwire(struct pci_dev *pci)
+ }
+ #endif
+ 
++/*
++ * Gauteng Education Dept MODEL-W3S laptops report PCI class 0x040300
++ * (HD Audio, no DSP) on the Apollo Lake audio controller ([8086:5a98])
++ * even though the Audio DSP (BAR 4), NHLT ACPI table, and I2S ESSX8336
++ * codec are enabled and no analog HDA codec is present.
++ */
++static const struct dmi_system_id dsp_pci_class_quirk_table[] = {
++	{
++		.ident = "Gauteng Education Dept W3S",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Gauteng Education Dept"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "W3S"),
++		}
++	},
++	{}
++};
++
++/**
++ * snd_intel_dsp_check_pci_class - Check PCI class for Intel Audio DSP presence
++ * @pci: PCI device
++ *
++ * Return: effective PCI class (0x040100 or 0x040380) if DSP is present,
++ * -ENODEV if PCI class indicates legacy HDA only (0x040300), or
++ * -EINVAL for an unrecognized PCI class.
++ */
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
++{
++	u32 class = pci->class;
++
++	if (pci->vendor == PCI_VENDOR_ID_INTEL &&
++	    pci->device == PCI_DEVICE_ID_INTEL_HDA_APL &&
++	    class == 0x040300 &&
++	    dmi_check_system(dsp_pci_class_quirk_table)) {
++		dev_info_once(&pci->dev, FW_BUG "Overriding PCI class 0x040300 -> 0x040100\n");
++		class = 0x040100;
++	}
++
++	/*
++	 * detect DSP by checking class/subclass/prog-id information
++	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
++	 * class=04 subclass 01 prog-if 00: DSP is present
++	 *  (and may be required e.g. for DMIC or SSP support)
++	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
++	 */
++	if (class == 0x040300)
++		return -ENODEV;
++	if (class != 0x040100 && class != 0x040380)
++		return -EINVAL;
++
++	return class;
++}
++EXPORT_SYMBOL_GPL(snd_intel_dsp_check_pci_class);
++
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ {
+ 	const struct config_entry *cfg;
++	int ret;
+ 
+ 	/* Intel vendor only */
+ 	if (pci->vendor != PCI_VENDOR_ID_INTEL)
+@@ -703,21 +757,15 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ 	if (dsp_driver > 0 && dsp_driver <= SND_INTEL_DSP_DRIVER_LAST)
+ 		return dsp_driver;
+ 
+-	/*
+-	 * detect DSP by checking class/subclass/prog-id information
+-	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
+-	 * class=04 subclass 01 prog-if 00: DSP is present
+-	 *  (and may be required e.g. for DMIC or SSP support)
+-	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
+-	 */
+-	if (pci->class == 0x040300)
++	ret = snd_intel_dsp_check_pci_class(pci);
++	if (ret == -ENODEV)
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+-	if (pci->class != 0x040100 && pci->class != 0x040380) {
++	if (ret < 0) {
+ 		dev_err(&pci->dev, "Unknown PCI class/subclass/prog-if information (0x%06x) found, selecting HDAudio legacy driver\n", pci->class);
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+ 	}
+ 
+-	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", pci->class);
++	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", ret);
+ 
+ 	/* find the configuration for the specific device */
+ 	cfg = snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_table));
+diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+index 9fc95806697e..42309d632f89 100644
+--- a/sound/soc/sof/intel/hda.c
++++ b/sound/soc/sof/intel/hda.c
+@@ -760,22 +760,21 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
+ 
+ 	if (!sdev->dspless_mode_selected) {
+ 		/*
+-		 * detect DSP by checking class/subclass/prog-id information
+-		 * class=04 subclass 03 prog-if 00: no DSP, legacy driver is required
+-		 * class=04 subclass 01 prog-if 00: DSP is present
+-		 *   (and may be required e.g. for DMIC or SSP support)
+-		 * class=04 subclass 03 prog-if 80: either of DSP or legacy mode works
++		 * Detect DSP by checking PCI class/subclass/prog-if
++		 * (see snd_intel_dsp_check_pci_class() for details).
+ 		 */
+-		if (pci->class == 0x040300) {
++		ret = snd_intel_dsp_check_pci_class(pci);
++		if (ret == -ENODEV) {
+ 			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting probe\n");
+ 			return -ENODEV;
+-		} else if (pci->class != 0x040100 && pci->class != 0x040380) {
++		}
++		if (ret < 0) {
+ 			dev_err(sdev->dev, "unknown PCI class/subclass/prog-if 0x%06x found, aborting probe\n",
+ 				pci->class);
+ 			return -ENODEV;
  		}
- 		hdmi_codec_jack_report(hcp, SND_JACK_AVOUT);
-+		hdmi_codec_restart_playback(hcp);
- 	} else {
- 		scoped_guard(mutex, &hcp->lock) {
- 			memset(hcp->eld, 0, sizeof(hcp->eld));
+ 		dev_info_once(sdev->dev, "DSP detected with PCI class/subclass/prog-if 0x%06x\n",
+-			      pci->class);
++			      ret);
+ 	}
+ 
+ 	chip = get_chip_info(sdev->pdata);
 
 ---
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-upstream-hdmi-codec-replug-912a9a1568fc
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261119-gauteng-audio-class-set-256f769ca134
 
 Best regards,
 --  
-Zhongyuan Zhang <zhongyuan026@gmail.com>
-
+Steven 'Steve' Kendall <skend@chromium.org>
 
