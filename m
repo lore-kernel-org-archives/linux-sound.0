@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688620;
-	b=gc/tozqFOkumWVkjukmVjNTvyI1h9YRiMhrpj1ZlmfYFMEqJl2ZPdY1XNoSPU4ZAqSxk
-	 9sZC3otqpPkbxHBFbNsi+xxNAUMo9i9BZb4OQGAobBp0leMx5nhZR62Z+X9SJF2FOGSLX
-	 s5ayKmDm4oA3QDWz4e8hT0Dn6plvb0bfDjHO65Ee4bKOhHo65NoJyDyhe4VWjQFLHxGX/
-	 EghvG4ATiE8DvliFtJQ4O2PbhPb/+1FgZZsRP1hopvLVpVMWv/tGwyhC0gbDLVTvqkttq
-	 oodPk+GqvZaYCTLXpbgyupmVzQp/lWRzFqeaGa2OvD52JhYTh2m0fxLVaFTSvxZjDdA==
+	t=1796698857;
+	b=O7LAAEiYr2zUl3ZunxB4iQf+Ubsiwc3gPOwY1WfVhbVh5LNuPkdayoarbVeC6slhHU0q
+	 qwNylUXSf0ooLBAclVHOvndXxt8lImSFTxKLdrEn5OtJ5cv6v1pl6a9pfuXQK30HB+ab6
+	 edtzIYTz0KV9Lar8h68945VtWgFcFFhuE84mmnPrXhR6za5yEioqbv8yxQams3A1eEq6R
+	 Tz+gl1D5zSo8rxjLKHqRIl/98X3urX255BdITqJokQaxYiVd4e/UK/6suuUcIcAzOQRue
+	 uji+B19GxAIrZXKvfLJ/sWhmX2VsHiVdmvM34pEIvLg4WMFQkwDrvZZv0JjKHiuhTHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iJopVLjUHIpg2KmhYHYP8usF1sLdxK5dNrxMLKnp3k0=;
-	b=kUq1bhxXdBJ5SoDUTiL0uwIJOFcdfg0AgmrustqOpAZ9ayb60wOvq40NsSUpuKm2Znrm
-	 w7p0sWSax/XZqwuzFiDI6qXEKyMG8tcslE0nx+EKxUjbRHiF9nI5FWmXEP839sZokF431
-	 yOtQhbvFkbQATeFbdDLns6Ka/7HmTR0GrfLs5PLVYB93ADUU1qJOeHl4eFbjdbrYfOh/Z
-	 lhNY2vKWnhcb/u48tv706oI0bMz0pLXQ9aOwkiH6q9brSqnC53/RbPlG+CYKiTkPGRcud
-	 pD54P7HEpDQXKtVi7qyYwXr0RD803HwptG5V01iQaGUJ7Lf+EMIIwyQBfqi0YZi6t1A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OjWVYf3ssgtMJd7J1leSa3tZAmJ9LiS6TF3mCQJaAoo=;
+	b=VCUbyduIcutgpGgFOh7m5lD82evOzRx9RL8ISfBL9Gk8normDxBKSSux3z8IFd5hbn9L
+	 5BMd4HLfPUYiUDRRuju3mB3XPj1gVBXEVLkuAQxgWpdA+C15PDXpvsCpEWGsZANLiDp4r
+	 Sx/Npg3WWbto64zc9anUUuNZzU7SOZGMJY2pAfo5M3/8iH/MrZadHM+KxSudF9A4Nifms
+	 RhdXuqZYkAC7W+9Z1OaV75PD40XaFLBtbwc9GJ7JdzbyHY4gZnEVlgxG/AqLbALrMBxBD
+	 CgcH2y3SsYDf1Oh8CIqL07zNbPzILV1letcHBVo6yXDcW84elILX2OMfAqN5d75gAow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcvPXOv5;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aa0UwdrN;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F89606A32D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 00:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F89606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF963606A32D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 03:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF963606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vcvPXOv5
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0634667aaso1982755ad.0
-        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 16:10:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aa0UwdrN
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-86103aaac12so281387a34.0
+        for <linux-sound@vger.kernel.org>; Mon, 07 Dec 2026 19:00:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796688619; x=1797293419; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iJopVLjUHIpg2KmhYHYP8usF1sLdxK5dNrxMLKnp3k0=;
-        b=vcvPXOv5r6TEgYo77MIfizR9YM7uOE/gPwCi36W+mfK+7jje9V9fVrZpbd7WoAIb8D
-         1l7th2XBgqV4M2DXw0Yb7No6zbT4F5PJH7Tp+TfYxAiSBdbuyUqntBeGd20Qa/MoXl/X
-         wTWbHZ162ScYGDcr1TKkRhfxGd79GhAtFILDigknVkhqR1ZeO1aMM92SqGnL5gZLFQ46
-         /83WSixWJlh3jVjII/FLevk5wgu5OVkWKbkLkVL/zb7wjSpUQ6H8BiFOXLllmixzqOaj
-         XecOG07PjkJNC8amdrrRcJApu4MWPsehHd4VQqLv439cFHePIB1BhC+pDkYtwWpdskTM
-         kRtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796688619; x=1797293419;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796698856; x=1797303656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iJopVLjUHIpg2KmhYHYP8usF1sLdxK5dNrxMLKnp3k0=;
-        b=vb+0tZW0cRatgUCTrBNZ2U5o0rkGMUf7DtiWx81HY4rgkWp4wRZ5Lhc8b/t5WzWcaD
-         6Pa2pRmMBY51e1d+92y0mFKYrKSgqLobqWkFzFe8tUb0+QhBy4pAinzqbKW65j1lBIYQ
-         /LvmFdNofOLLE14717ug5+A7yPb5Ghl/KiZKbtGp3sfM92ttDTwHGxdkeekT0Su/YWCP
-         rYh15DOklDaJFJ8BCC+1ImL2q1hKwyWs+fCh/IJScgMIr5+/3Evba/W9ZAU/dChWeHwL
-         Y4Vl+6k20ezGfPOUQDP49nStuOHDyrfclGVRKl8oDw//SMWISjgtJOLlzjBYGBzW/yCr
-         8j9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFybIVsPtOC+E4NEC9TKiuKNsq/nZhxOYpFh3DpGVv4lNHy8vn2y6MCL4EHXr9sH0boeNJXUgJCuXrAow==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9+xCEq1J4EF51sukFNDZMlbVJmk0M0B+AceVkB7nGjQyaH893
-	1BoPNMD5BNFwu/bEpUwrAu5GnSNrjXYspC7OjUCFACf0bRtX6PDKCWhT
-X-Gm-Gg: AZFdTZflkpUZiIuQicysTV/pb6fqyGnHcfKRGL3OAnPeEhhPYLt+KS+sYXtFSIvMz+x
-	ttURYr/uvj7MkjwhorbNpa1kE7JLSgtwjD7yZbwZgCChOGhnTE/ewdRxhh4PLShY+wqlUFqJ633
-	FKkx9/sNKxUJHDkWbIW2gwEhS+vigQY2AE6nqtdkIj0pymMuBelJ5yf6AwNJ2LXerAaTaiUfR3I
-	iWPW06c9ylMU7X9axp2s/Xr4CwK8rkNlmjoRbivlQ4AxRrOlVWFmClPIMUIUJotC2s4tYYFQnBl
-	2JsyprJW/hts/5r65SXI/nRrdyAghIuS8/AcHds94tDmMAfBrboFx8N8/D3h6uX/GyyY3snjJoO
-	V/Fi/8V1fXReZorYtgeHhHOfCZyRjqlqnYI4a5BWVUkiq0OMpoSR6f17DqMP4l8YBjxERGUZQM9
-	woyn2F3dlh/ZQBKlZXRmiaLNrlL3UbedSJYzBu2TYatO/IQrf2mFH/FHpiie+82BKRzVVJIIZ32
-	x85EsC0VrFQL7ZTV0yc+6Aruzwmy6R5dF1/08sICnmZfXrYPTr/C9UhO8xBh3u/Li0QutCef79g
-	K9APfvCLvRTNzCAesMTziD/xU7vLBSFEASrH6Kwn+681oL98t/W/KkC/XPSwB6eOobpNNe2rRGn
-	xxI555kaPq4IDD/bE0oAg0iWPTQ8Qbv1D9wHKdUMJ
-X-Received: by 2002:a17:902:ea0a:b0:2e9:57bb:72df with SMTP id d9443c01a7336-2f3fe81ebc0mr7247755ad.28.1796688618793;
-        Mon, 07 Dec 2026 16:10:18 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3b362d622sm23858105ad.17.2026.12.07.16.10.16
+        bh=OjWVYf3ssgtMJd7J1leSa3tZAmJ9LiS6TF3mCQJaAoo=;
+        b=aa0UwdrNvF/HYWfa64C/oSZZh7/IY4T1XnNy6xAOBt76ZHtiquSgxNAJbhWJpcFlH/
+         VxQzPcaT/pn5jA8qSgGlMYv+fjYVUPZ9pQePOGUgkMBKwmlw3XAir0Mysxx8ayLVbatH
+         bg7u/YUWD+Wy7KUHG2gQAui+OnK5SLvnP7dQO+1011JpgkMQZZiShJZ5FztoFtf2fbFW
+         yKFfBU1FdIBVUJtSj/6f2EdTtgrF2oU3Gd30RPGq7sz3wNVe7KiFjSwfkQeZLST7N7AS
+         N2cSnexoJ1rTGFqj+CeXZvHkGWmPtnCU2iniIFcqgUM5PyonSb79jvGRUihY7B2+nBcF
+         LdhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698856; x=1797303656;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OjWVYf3ssgtMJd7J1leSa3tZAmJ9LiS6TF3mCQJaAoo=;
+        b=DKn0hSpWB/gbFXuvACyHb+KvFZb6BJL5/m+WLwQKnJZnEoF6jcQEVmI7aA/CKhmesL
+         1LK30WmeskAiARgiaBUZsCAnhH8LMxSF99tEAdnDLQK3OsertdDIsri3nTr0pw9uQrPo
+         2liPSzPoghB4dTZqxcujQdB//gJhz7CjcVTODQ45udWTkJ565O+AR0hDpsgB8m7+R5XJ
+         ESU/3VHXwR/vU3SHflkaGh8RqvMJl8JUlvw1AHcsMHfUhDPNrFz2PNxAlXXYVtPYPJvW
+         rAKCThW9gNYOfhoNeFs9uDE9O5F9mUCwdMWMp2BIlVtxFpPBgCYzrN2jvf5DVmwQoDoS
+         DDcg==
+X-Forwarded-Encrypted: i=1; AL+hErEHZ71IyWq5M0cCAP1BmVuiNz9B3cbsPsqE13up95r4Bh6OYpbi73VQb07MaNTdiNpQWbUzQDfO9ySy8g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AIt1i7snSstuEh7QIUw4eND4QSsuBpBOTpNzqdzMd2ZLim8TT
+	7EhYopOrGWMY8yrGJLMn9rz6p8gubpLEZIb2tZG+Ucc7ja8+Q/97+PIU
+X-Gm-Gg: AZFdTZdBSkJi9IUrTvbOKkG9+EKywwwHmuq3fbLRaxvwM5bWPubPhk8a6ma1QVLmGzi
+	l6s4EaOlWfx62us5GLd3+11gbS+Ivi3e+27slEZBqViJK1FiRtlKcjxcJjuPeOHOcnrY2vjLVix
+	3wzztgT/soJ5UicT+qtHfEC1RQiJdEZ1eL3GpfzKDWm1D/RSQUF/WSOOlWQFshkIxaBoPFM8EyW
+	s4bIRsVngtYWP+cRt1zug5CZGCByn2dQZsReSzPYx46eFDR+Vg6htXocILCQSRkTo0eN5rnfhOQ
+	7z/BcrsCwE5mNy3wDPfmd3JsaMF9z7/RFPTOJ5JMUmqP4WK/xheTRdz3NH1YU34QVvk9bPw92eS
+	CayejZ+H6J6BDrJcuToa9Zw3mpSRNVwOHBHE+W7gYgiAPAanJHaGi5Fq+wnOk+7QQVWta0ppUi6
+	rQetg9/tPGaDy9S8cMTDVA4/SSJdYT07sQDpVC4JPC69CbBeBZa5LJx4UKxlHAtcihqPNm3NmNc
+	zOIaikB96K2+r9bLG7sZ9Net/wt0J5OAn64AaloZ14IwV/TowRuauWqpSylUGYqxj2rnKB5I/jZ
+	Htx87CUL3vabyZPMKR4rxE9jgEjex54R0ZIaZwRHLTu7NWQ=
+X-Received: by 2002:a05:6830:6410:b0:862:a575:22c1 with SMTP id 46e09a7af769-8642a2c6e7cmr1262260a34.22.1796698855561;
+        Mon, 07 Dec 2026 19:00:55 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm12362054a34.18.2026.12.07.19.00.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:10:18 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: broonie@kernel.org,
-	lgirdwood@gmail.com
-Cc: perex@perex.cz,
-	tiwai@suse.com,
+        Mon, 07 Dec 2026 19:00:55 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Christian Ruppert <arc@gmx.li>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	HyeongJun An <sammiee5311@gmail.com>
-Subject: [PATCH] ASoC: dapm: Don't shift by a NOPM widget's shift field
-Date: Tue,  8 Dec 2026 09:10:11 +0900
-Message-ID: <20261208001011.1301320-1-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>
+Subject: Re: [PATCH v3 00/21] ALSA: usb-audio: Audient driver and iD14 MkI support
+Date: Mon,  7 Dec 2026 21:00:42 -0600
+Message-ID: <20261208030042.3750404-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <axb_SuI8Sxm0g1QY@khmer.arcnet>
+References: <axb_SuI8Sxm0g1QY@khmer.arcnet>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,66 +103,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The dapm_seq_run_coalesced() builds the mask and value from w->shift
-before it checks that the widget has a register. A widget without one
-can carry other data in shift. The wm8904 driver stores the output
-register there (0x5A and 0x5E), and a regulator supply widget stores its
-disable delay.
+Hi Christian,
 
-On the Toradex Verdin iMX8M Plus with a wm8904, mixer-test triggers this
-on the 6.6.y kernels in the kselftest-alsa runs at lava.sirena.org.uk,
-here on 6.6.159-rc1:
+Thanks for the answers, and for testing the series on the EVO4.
 
-  UBSAN: shift-out-of-bounds in sound/soc/soc-dapm.c:1602:19
-  shift exponent 94 is too large for 32-bit type 'unsigned int'
-   dapm_seq_run_coalesced+0x1f0/0x250
-   dapm_seq_run+0xbc/0x3c8
-   dapm_power_widgets+0x5a4/0xa68
+On Mon, Dec 07, 2026, Christian Ruppert wrote:
+> Not sure which one that is but my preference for this kind of things is
+> generally the most generic implementation with as few special cases as
+> possible, even if it means some additional reading/writing after resume.
 
-The debugfs dump and the initial power state read check w->reg >= 0
-before they use w->shift. Do the same here. The mask and value were
-never written to the device for a widget without a register, so nothing
-else changes.
+Sorry, I was not clear. The simpler version cleared the mixer cache
+and sent FU 12 again, nothing else. I kept it small because the
+device's own driver on other systems writes nothing at resume; there,
+an application writes the saved state each time it starts. On Linux,
+the usual udev rules run alsactl restore only when a card is added.
+When a resume keeps the card, nothing writes the state back, so I
+agree that the driver should.
 
-Fixes: 81628103dd85 ("ASoC: Coalesce power updates for DAPM widgets with events")
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
----
-Mainline has the same code. The 7.4 KernelCI builds have no UBSAN, so
-only the 6.6 runs show it, in all 20 runs I checked, for example
-https://lava.sirena.org.uk/scheduler/job/96961
-No other driver in sound/ has a NOPM widget with a shift of 32 or more.
+So v4 patch 22 now does what restore_mixer_value() does for the
+generic controls: on resume, it sends every cached value again,
+readable or write-only. It has no flag or special case per control.
+On the EVO4 it writes each cached mixer channel. On the iD14 MkI it
+writes up to 13 write-only channels and up to 56 mixer channels. Like
+restore_mixer_value(), it also runs on a runtime resume.
 
-Built for arm64 with W=1. Not tested on hardware.
+Each write can wait for the USB timeout, so after the first failed
+write in a resume, our resume callbacks send nothing more. Each channel it
+does not write loses its cached value: the next get reads the device,
+or returns the init value for a write-only channel.
 
-Prepared with Claude Code (Claude Opus 5.5).
+The callback takes a mutex of its own, and our get and put take the
+same mutex in place of mixer->lock. The reason: a generic put holds
+mixer->lock while it resumes the device, and the resume calls our
+callback in the same thread.
 
- sound/soc/soc-dapm.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+I tested it on the iD14 MkI across a system suspend that kept the
+card. The callback sent all 69 values in about 23 ms, with no error,
+and no value changed. With a test-only build that fails the fifth
+resume write, the callback sent four writes and then nothing more, the
+next gets on the mixer read the device, and the next resume wrote
+only the cached channels. I could not test a runtime resume, or a resume
+after the device lost power.
 
-diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
-index ce2e92d4d599c..0bef8ec8609a7 100644
---- a/sound/soc/soc-dapm.c
-+++ b/sound/soc/soc-dapm.c
-@@ -1907,11 +1907,14 @@ static void dapm_seq_run_coalesced(struct snd_soc_card *card,
- 		WARN_ON(reg != w->reg || dapm != w->dapm);
- 		w->power = w->new_power;
- 
--		mask |= w->mask << w->shift;
--		if (w->power)
--			value |= w->on_val << w->shift;
--		else
--			value |= w->off_val << w->shift;
-+		/* Widgets without a register can use shift for other data */
-+		if (reg >= 0) {
-+			mask |= w->mask << w->shift;
-+			if (w->power)
-+				value |= w->on_val << w->shift;
-+			else
-+				value |= w->off_val << w->shift;
-+		}
- 
- 		dapm_pop_dbg(dev,
- 			"pop test : Queue %s: reg=0x%x, 0x%x/0x%x\n",
--- 
-2.43.0
+> IMHO, we can also submit this as a follow-up, no need to include it in the
+> current series if it's a separate patch anyway and the bug it fixes is
+> rather cosmetical.
 
+I'd like to keep it in v4, if that's OK with you. Patch 21 drops the
+restore that the generic FU 12 control did on resume, and patch 22
+gives it back, so the series never loses it. Could you test v4 across
+a suspend on the EVO4? Your Tested-by is for v3, so I will not put it
+on patch 22 until you have.
+
+> The fix would be to move the set_bit to before the get (and also set!) and
+> clear the bit again in case the operation fails, as so:
+> [...]
+> What's your opinion?
+
+I agree: leave it out of this series, and fix it in all drivers in a
+separate RFC. Your fix looks right to me. Patch 22 already clears the
+bit when a write fails, so it fits.
+
+> It's true that patch 14 could use some more explanation of why caching is
+> important for the iD14 driver (write-only values) and also that it was
+> previously not implemented because all EVO4 values are readable and most
+> are volatile. Let's also add a note that the bot discovered the race
+> condition on elem->cached which will be addressed more generally in a
+> future RFC series.
+
+Here is what I'd add to the patch 14 message, after "In preparation of
+id14 support, add control value caching.":
+
+    The iD14 has write-only controls: a GET on them stalls or returns a
+    value that is not the control's. The driver must keep the value it last
+    wrote and return that on a get. The EVO4 did not need a cache: all its
+    values are readable, and most are volatile.
+
+    On the EVO4 the driver now caches the mixer. Cached controls lose the
+    volatile flag, a UAC2 status interrupt clears the cached value, and
+    mixer->lock serializes the transfers and the cache.
+
+    sashiko-bot found a race on elem->cached. The status interrupt clears a
+    cache bit without that lock. A get that reads the device at the same
+    time then sets the bit again and keeps a stale value. The generic
+    USB mixer has the same pattern. A separate RFC will fix it in the
+    drivers that have it.
+
+The second paragraph answers the bot's other point on patch 14 (the
+EVO4 changes). Is that OK, or would you change it?
+
+> I'm not certain, however, what details should be added to 3, 4 and 5
+> without making everything overly verbose.
+
+I left 4 and 5 as they are. With the Fixes tags, patches 3 and 8 get
+one paragraph each, so that the tag has a reason. Patch 3:
+
+    Move the access flags from snd_ctl_evo_info() to the control template,
+    so that they can include TLV_READ. This also fixes a bug:
+    __snd_ctl_elem_info() replaces uinfo->access with the element's access
+    flags. So the VOLATILE flag never reached user space, and with
+    CONFIG_SND_DEBUG the assignment in the info callback triggered a
+    snd_BUG_ON().
+
+Patch 8:
+
+    Before this check, a short read returned a partly uninitialized buffer
+    as a control value, and nothing detected a short write.
+
+Patch 10 stays as it is, as you said.
+
+I'll send v4 when you are happy with the text above and with patch 22.
+
+Thanks,
+Will
