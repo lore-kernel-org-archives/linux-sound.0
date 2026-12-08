@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734808;
-	b=lngjESPRlQQFaPMdFZ2En53hJZih/u16Qt8KGT95VbKdDXcbJIJfclqwKyCofz151cyo
-	 zoRoeuS5detCGGb21qc0ITcTLnaWCJSpSrkBub1lX3en3AovRccs6E/ZQCl7X+KqhGqYE
-	 zih0fKbuan6Gmzj25nFZ3AfllpVUZolKusuNxv+ZjbaOZQB6DbTZc6ne1ZUmn9b1AN8qg
-	 Qqr7thd3qaSDsI1ZakPG9b0tVPJXDD9bArljeWXquPZRP202feIE2HG+wFzXiCoWsJA+k
-	 Ix1zMD/1kskYOVDM5x0HizmxfQ2VHfUiLA4Cn9Sozzw6vWpbKVRI4rDQr7SnhyLbrdA==
+	t=1796735279;
+	b=2G+Tlbqwu68hYiSCJOtjcV9t5gTR9foNVbQXl5+1GbPx++TAcaL0QOXY+cszxQScz45r
+	 SGMpgcWsltalxCPAbDK07YxI78ougS7rjfhQFENN7J824NuzpeQXbnd+Bcoa/ugq59Jbs
+	 PA6RUTIssJETrgWAWgsEIK3joAnCDcIgGzbFwD15U6ZPlFIcmnp1QLvsj9Z+ciI3dUDa2
+	 fuD4vC09KQVANrkBNM/K3R0EwebFZpEx3TdR3LpHjLfOdEYe0LBxlnXNLNWG6cAzkhYnk
+	 FVgJDIuHq5sbkZk4G5Jo7VJfFeB3DlqZvl2sql6fFJBXdCNgAN/fYgFteHwA6vcZ5hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-	b=T3SSoHEsaPPGIBlLdnC3fyX8DeQdqACtLGoJkMtE+628i/SHzaVsBBK2844Uj+/63lOr
-	 wao5pTAQjIxLJ+agQ8lbZOVnWr9rSQT6DuF5mSB4cF4tSRFzZmenTYrFQ9p6j7zgLB85L
-	 SM2sZMl8pWZpYG5JmyeJgnSoluE3M8haeJsMDCyyh59IsclUAxkstO2LK8UtNRa5agd0I
-	 pdOLH2fYa2Qx0LnkNi3CnRG7pfbZCIfMK7auGiXyMZJnI9qqws6uQIsNZCniJuNEw7Msw
-	 GVivmhjqPWgwnIkgLa7com6kTsxcGEFZQQy/q999n87dl560ICdLkDpzK+TIaiW7Z1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735279;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TtBs8KCN5ep/z1WjYCxhA465cJ1UcCWKru0VRp892GI=;
+	b=IldrIQa8PHaM6QP85T1G50E06NWcW5okkvqMvDxRg3Y+AtgaPof7OBkKT8u5J6UPWFCu
+	 VoAjuYZPgbNW4SNJM+VtBza19qVkzBLSHUBUa9r2EMSOzQOIOrF42S1Z0xy24M9eRjj3y
+	 uOw/EDBMqqJ2zJ15rHHJU2QiYpGYHVFx4G8voXYa3fY35SLMdm4zzFlpZo9qhjfhZPEV8
+	 EYaBzHwHTLl8m4AhYA+v/P/aFvwqJPgxfmT3ZWMyDtDGnkmIQ4ouU6Cc7b6V6jjH1p3s6
+	 ABVPYi84r8OBqI94vJC/tlsPnOS85TWywHtS4QVBvo08vL5dLBUY9EBifxJNtxBGnww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhka+12P;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9HFo+HV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6A6606A339
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 13:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6A6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880A9606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 13:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhka+12P
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c336eab8so967449eec.0
-        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 05:00:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796734808; x=1797339608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=Mhka+12PLz2wvWTpS5HadoqrIaHv+So/mNsv/GhYJRgXRwgDMGrIUT2UJfaE4Zpss6
-         mciCijt1xMahbJCpxnkeagH+tx5bXilkVMrH3JYsWLy+EgoAN+vOzcc9Nz/I2gv7ur6q
-         1hOKvvaLEhGlv+4EN/lnM2dp+eBUNYe+/t6CYEKiT5IPChxXSoNbElBJuHIV92OWalPn
-         rKqINzBAKbbe2HKfHYjh7XWEBDpj9GTYUBxjOaiUGMswBB3b0hrBEZPNuDjwVisnlmwC
-         4Vabu3jFIniu2dLoBZdg7Tw8JU+kdSsjIHWFSREE5GOkMaxEB5x3NmtIiIj+6Ol3NCMO
-         x5bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734808; x=1797339608;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=wcUQLLKXpWcGa/Eg+zuKCbcEDKx6/gIE5GBpJpvwQen02OosoqRgwvvOLL0B4fdWFQ
-         yIvmt5zMLqTTIbQQJI41o0h3l0WssJ6YyPbj2GDxDVdG9W03tKfrHizVyJWSTO4M+i96
-         7fc59CrtSzHjttrmLKyK96llx7E5gga1jUtslLgxSdGL73T7ZwdPA2og7FoLdK8GWsuq
-         LfrgbgqqfgltKsU/pkbo6sauwfpk/v/MVDSsQv6bAqKqDDHu9tFF9M1tIotXQb+tt17t
-         wjui9dGSkv8cQUEJsYw44QsqkCcdpd0wlF3iE1+BJEPOOXB1i0yaL+B9FbSZ+pqEjBBO
-         G2Gw==
-X-Forwarded-Encrypted: i=1; AL+hErEX4ie5ybL5GUM4XPm4fMqUxoHajZY5NLwcHR601lxjPjLWTyijhlsa/ISfmbrWSkTqAzTvSVMlT1uplw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETiYWQ1x+aZpOeDhT6pBDt47Q/FGpv1GsGelqL11fBBi9SMO31
-	QqoXsmLzpUjhmFr0tlFkLl+vQ5O2JhbxmivkohU30qm2Mxuy0KzWXQSY
-X-Gm-Gg: AZFdTZcXxBfsnolNRY7EEhFPaNSHJ2oUbzVRmFh7Q789rV1s9DEGFT+xXBntG1dSPDj
-	OV9RBtEaVybcJP+yUrYS+r+VYJCjcC6GiF/f1LAUCA9HulicrxlGRNrj+QohfS2w4dH0ftUJPaI
-	zpc7ClQX1B0F6k3btWXoGqD9gUi0ibAGEgCGK36IMlMamQiBdGOcecpScgS5ahuz5HfEynNpvPH
-	ol49fjrGh2gmPL+80hofpQT9+lT9xsMnBkyG57FTdx1SAGH/1EeOTlIU2AD4p35kOLqZkcefYYB
-	pb/gxKY+E/1jtrslohKIf9/9gm7bMaRwl8bFTjYRNjlWjmsxDZvV903EH190PCaxE4Qfjsxsaos
-	PMo93um2j3atPHKkqeiI6pFDIpjIpTGo4Eam0FfLC2+K6WDz0N2jfdxD4OtKtG7crgnZnj38e1t
-	xokSXUkw9JijNp0Wgrt1c6z1+vQWUxovofruPo+yT7SVw3SCVvsfRzP8rw4D9EgBrNOlrgIdsdr
-	o2FfqciZFk8XCca0/qUKg8Ay3iiCWixCxC7QPwPBMwWYfRNrIyIciNB8KLoYU8JPUjGZl/ddZ3n
-	alrlgztLZDAlV2nTK6LjQibO8/Mmq7pCvimggrWwN/QyQNkSwFuG
-X-Received: by 2002:a05:693c:87d0:20b0:36a:79cd:12df with SMTP id 5a478bee46e88-389abd73f7amr2510427eec.9.1796734806141;
-        Tue, 08 Dec 2026 05:00:06 -0800 (PST)
-Received: from localhost.localdomain ([103.178.205.185])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm50778531eec.9.2026.12.08.05.00.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:00:05 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH v2] ALSA: hda: Reset jack_detect on failure
-Date: Tue,  8 Dec 2026 12:59:41 +0000
-Message-ID: <20261208125941.2657-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87tskpqxdr.wl-tiwai@suse.de>
-References: <87tskpqxdr.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9HFo+HV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5FF1F0092B;
+	Tue,  8 Dec 2026 13:07:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735279;
+	bh=TtBs8KCN5ep/z1WjYCxhA465cJ1UcCWKru0VRp892GI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=D9HFo+HV+1HPG6arX5PBA22aGUcvPt6AfHsE5T+ptkWtCUi4tO/jyBisjkhNahvZ/
+	 Kpu8VOEuQuT7hsjEPRdDpLkHGDX1q2SyMCji7Fdy7ntY10+r/8ReoZEFmOpKFIhZZy
+	 n1jsUmlHRQ+rgK/BolC8nT05sNGrt6hzvZ69/DZjcp/Vpk9zHmefot9Xvg4UAGFVm6
+	 m8740oPaqUS1EbF4X6uGVuABl11N7hdMcGPnNQaJW5FKtYtgLKBinlCnDJQ5rl3lwo
+	 Z+/rp0rRLUf+BhReo6BogNg6l09nz2i89ofdZMFAlTALyjx8gfj/A0pjEi4jc1zQoZ
+	 cBbXIkw19lG1A==
+Message-ID: <sashiko-outbox-256575@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] ASoC: tac5xx2-sdw: use raw regmap for ACPI
+ init-table writes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Niranjan H Y" <niranjan.hy@ti.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261208125316.1322-2-niranjan.hy@ti.com>
+References: <20261208125316.1322-1-niranjan.hy@ti.com>
+ <20261208125316.1322-2-niranjan.hy@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,11 +60,148 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 13:07:58 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ASoC: tac5xx2-sdw: missing select REGMAP_SOUNDWIRE causes link
+  failure
+- [High] ASoC: tac5xx2-sdw: raw_regmap init writes desync and get
+  clobbered by regcache
+- [Medium] ASoC: tac5xx2-sdw: unshared regmap locks allow concurrent MBQ
+  interleaving
+- [Low] ASoC: tac5xx2-sdw: unnamed tac_raw_regmap collides in regmap
+  debugfs
+--
 
-Thanks for applying the patch!
+commit 19506548af88cbdfe05dd824c4cb647fea723692
+Author: Niranjan H Y <niranjan.hy@ti.com>
 
-Best regards,
-Sreeraj
+ASoC: tac5xx2-sdw: use raw regmap for ACPI init-table writes
+
+This commit adds an uncached 8-bit SoundWire regmap and switches the
+four sdca_regmap_write_init() calls in tac_io_init() to use it instead
+of the cached MBQ regmap.
+
+> diff --git a/sound/soc/codecs/tac5xx2-sdw.c b/sound/soc/codecs/tac5xx2-sd=
+w.c
+> index 6a658449decdf..66eb14ebeeec4 100644
+> --- a/sound/soc/codecs/tac5xx2-sdw.c
+> +++ b/sound/soc/codecs/tac5xx2-sdw.c
+
+[ ... ]
+
+> @@ -581,6 +582,15 @@ static const struct regmap_config tac_regmap =3D {
+>  	.use_single_write =3D true,
+>  };
+> =20
+> +/* Raw 8-bit regmap for ACPI init-table writes =E2=80=94 bypasses MBQ se=
+quencing */
+> +static const struct regmap_config tac_raw_regmap =3D {
+> +	.reg_bits =3D 32,
+> +	.val_bits =3D 8,
+> +	.max_register =3D 0x47FFFFFF,
+> +	.use_single_read =3D true,
+> +	.use_single_write =3D true,
+> +};
+
+[Severity: Medium]
+Can concurrent MBQ accesses on tac_dev->regmap and tac_dev->raw_regmap
+interleave on the SoundWire bus?
+
+Neither tac_raw_regmap nor tac_regmap shares a lock, so each creates its
+own internal mutex.  In tac_update_status(), regcache_cache_only() is
+cleared before tac_io_init() runs sdca_regmap_write_init() on
+raw_regmap, allowing live MBQ traffic from ALSA controls or DAPM to
+interleave with the paired 8-bit init-table writes:
+
+CPU0 (tac_update_status)          CPU1 (ALSA kcontrol)
+regcache_cache_only(regmap, false)
+tac_io_init()
+  sdca_regmap_write_init(raw_regmap)
+    regmap_write(MBQ_CTL(reg), hi)
+                                  regmap_sdw_mbq_write_impl()
+                                    sdw_write_no_pm(MBQ_CTL(r2), hi2)
+                                    sdw_write_no_pm(r2, lo2)
+    regmap_write(reg, lo)  <-- latches hi2 instead of hi
+
+This can corrupt the peripheral's MBQ holding register and write the
+wrong 16-bit value.  Sharing a single mutex across both regmaps via
+.lock, .unlock, and .lock_arg would serialize the bus transfers.
+
+[Severity: Low]
+Will leaving .name unset here cause a debugfs directory collision with
+tac_regmap?
+
+Both tac_raw_regmap and tac_regmap omit .name and are attached to
+&peripheral->dev in tac_sdw_probe(), with raw_regmap registered first.
+When CONFIG_DEBUG_FS is enabled, regmap_debugfs_init() falls back to
+dev_name(map->dev) for both, so raw_regmap claims the directory and
+tac_dev->regmap fails with -EEXIST, logging an error on every probe and
+leaving the primary cached regmap without debugfs entries.  Setting a
+distinct .name on tac_raw_regmap avoids the collision.
+
+[ ... ]
+
+> @@ -1805,7 +1815,7 @@ static int tac_io_init(struct device *dev, struct s=
+dw_slave *slave, bool first)
+>  	}
+> =20
+>  	if (tac_dev->sa_func_data) {
+> -		ret =3D sdca_regmap_write_init(dev, tac_dev->regmap,
+> +		ret =3D sdca_regmap_write_init(dev, tac_dev->raw_regmap,
+>  					     tac_dev->sa_func_data);
+
+[Severity: High]
+Does writing the ACPI init tables through raw_regmap leave
+tac_dev->regmap's cache out of sync and cause regcache_sync() to clobber
+those registers?
+
+All four sdca_regmap_write_init() calls in tac_io_init() now bypass
+tac_dev->regmap's REGCACHE_MAPLE cache, which is pre-populated from
+tac_reg_default with no_sync_defaults unset.  Immediately afterward,
+tac_update_status() flushes the cache back to hardware (and
+tac5xx2_sdca_dev_resume() does the same on every resume):
+
+sound/soc/codecs/tac5xx2-sdw.c:tac_update_status() {
+	...
+	regcache_mark_dirty(tac_dev->regmap);
+	regcache_cache_only(tac_dev->regmap, false);
+	ret =3D tac_io_init(&slave->dev, slave, first);
+	...
+	ret =3D regcache_sync(tac_dev->regmap);
+}
+
+Any ACPI init-table register overlapping tac_reg_default is overwritten
+back to its hardcoded default on attach and resume, defeating the init
+table for those MBQ and 8-bit controls.  The stale cache entries also
+cause stale reads and clobbered bitfields when regmap_update_bits()
+runs on tac_dev->regmap.
+
+[ ... ]
+
+> @@ -2044,6 +2054,11 @@ static s32 tac_sdw_probe(struct sdw_slave *periphe=
+ral,
+>  	tac_dev->rev_id =3D 0x0;
+>  	dev_set_drvdata(dev, tac_dev);
+> =20
+> +	tac_dev->raw_regmap =3D devm_regmap_init_sdw(peripheral, &tac_raw_regma=
+p);
+> +	if (IS_ERR(tac_dev->raw_regmap))
+> +		return dev_err_probe(dev, PTR_ERR(tac_dev->raw_regmap),
+> +				     "Failed to init raw regmap");
+
+[Severity: High]
+Should SND_SOC_TAC5XX2_SDW in sound/soc/codecs/Kconfig also select
+REGMAP_SOUNDWIRE?
+
+SND_SOC_TAC5XX2_SDW currently selects only REGMAP_SOUNDWIRE_MBQ, but
+devm_regmap_init_sdw() depends on regmap-sdw.o under
+CONFIG_REGMAP_SOUNDWIRE.  Configurations that enable
+SND_SOC_TAC5XX2_SDW without another driver selecting REGMAP_SOUNDWIRE
+will fail to link with an undefined reference to
+__devm_regmap_init_sdw.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208125316.1322=
+-1-niranjan.hy@ti.com?part=3D2
