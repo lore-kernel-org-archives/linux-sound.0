@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768755;
-	b=jrfnG15ztElKGoKCUkDWGxffUfR/jEr9JgEcalR3kUB30dekTOhSB7A2I0MnZ5UuFm89
-	 mH27I3OfjCESE7pfiCABcWAxZYdjxWgHnOYuoumsuX5A3Eny5ROouI/WJmOGQrVtCdEaW
-	 XuZVJpYczj/zYLQedt2t0p0usembSK908BZImjr1MwiJmHiv/qk1WP0C8FdmfSH0ZxWKH
-	 spbrc25tTgroPwmPzICpQ7S/jK+3owJVJb8y6m6eVGc3ihm0yoaTR6mzJJK9vZ/TY0gRC
-	 OtRLcCcLN55SGwQVX45sIb8dXZHq4socjsZJJcr0ZyzcmOhz6S8QvtLgDngKOjESyaQ==
+	t=1796769735;
+	b=wf3vq6KHvGg5VWeBfa0KLFqboz8X3N03cwDQq9zIcZSmj/ko1XlaGqt2VG5btrIDhlLO
+	 b7lTTVtOEX0GWDPJPu08kJBd7dLQwhg7WJUAnihMJifgyemlyf+8cYQYiF5kke9oPBCRA
+	 /s9hGSgNYCL8iKXXdo0utoGSo/7XcrQmpn8zYjeLEUmeZddu4KJJYQq7HmoGOmNYqJaGd
+	 KODhZSCDPluSSlil5iuCpohsQjFHIckhhf1+9TQfphNS1fyAEHD1tlgf6DNuOooaTU8wW
+	 lUe5javRbnDMhW+eCXEnoR++C+Rdasg6fxTq1BVIpVHRNzeB4Kf1TTaUF9WB5Z3BggA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768755;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=87S3ff2eBKwTg/mmFhXw/bkeeOB3GG28PIf42H0l3KI=;
-	b=GjwhUTX3zAVHuGRfppJTKV7UHyC2X/zzoYmoZ514N69vqCu6WXRJZA1w+l5lmzt4TA72
-	 EopPsAkN5N6kiZojDTIf9pe0f1FEXdASDzXPGPOoaV5LcQeO/ze9fm1Wv4oDAvtnCEOC3
-	 NIj8ZMkEasmPLl/bZyG4ylgfwi/EVr4blXr6caTEmq1VTEEcE529yzJAQy3mMgt7xT/IF
-	 3VW0hRDTqq2e9EaiJ4uS+Kkp6Qua5Y3fkkm8nxahnC/ct30+JrKIHurzDhrclAsEHtwO2
-	 Fv89wSmfnKB60soYxD1dCnyVJAVR+GHFjwmFA2zkkQnh6Ia9W9tioW7iCgXSxBJSuXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769735;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=l/X3Ar/DT7TqnDsOTVI5wrgESfisuJICTL2nwzh+rrk=;
+	b=inXP0RsTnarmBltVGgHxaHIm3N38MbM8RgQQrhKWOE0iJ9g1xSRJGIm2rybH5enIs2gy
+	 ScHKf/jT8M5bXuzhYp2eEFhQCjJpgO5Hn1TWO/w2pHFC+uvAP/qGM0DquyV2oriqZQFQ4
+	 PeDj9VzKxrE733HgoQLcZXhNyHAQBXQAfrgsk0NAHFHoXEolcdYo1BrBK6zLboHhBZ8GK
+	 VNx1BLN5DXyw3iO5a7CyFW0RSWePdvFW5geINbeU8wVKz5tGPsJHNVsdHXgsm7RjAnClP
+	 6Jg30NxWKk/Wqi58YXbrWI1yshP1H0CLQQOGKarLXK8hzFxtiZXOLBgwU4cppKq6VSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=sung-woo.kim;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY0zKp7Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7AD606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=sung-woo.kim
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94958650b09so31554685a.1
-        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 14:25:54 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796768753; x=1797373553;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=87S3ff2eBKwTg/mmFhXw/bkeeOB3GG28PIf42H0l3KI=;
-        b=1NJLGJhF5vSaWSwXqUEIV56nvhakR7SuyCq9t5WTgA2ksTBDIz+aiZ1dkCwUbDK9F5
-         CMnY7j0R4TkNPsm/kp5mI0PNndiWf/e+39KQp/j4RbriwD417T5ow4Rp8P4rCCJd2dqI
-         jnvQHmEqI4sorR18V506odcmRqN1WyO0WC5SHqGZ1TV5E3ZJ5/4VWTWyShMzllJJULpn
-         JLsI1dxLFJeRTEqMDzuSSXep3qwCAJFUvwEWuHIELI4p4d4iXEzg+aMhWLLqWUIxDQyV
-         BEesDTddUELFd2l31XAqlyebR8Ei/314TThlpOKPHHziJYHT0MVgpTcqHBhS/8QWMcYj
-         gA1w==
-X-Forwarded-Encrypted: i=1; AL+hErH/2bP7Qi4GIioVvA0s7a/Xjd4M0haLUBSvrXz1deomKpfusCDI7FjNLGqHpgGIvkKNeY1GhbnwDninPw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oR+dOlxfJGAPNWyps/gYTJaa7IJx2+J4eHb1BiDG+Nmxdg5Uc
-	iZ+0Q/IISxHgJb5xTFN9XDvtaFYkKQWplVgb3nSjXlo//xeDJtxwryta/phw1mzV
-X-Gm-Gg: AZFdTZc8rymmI8WyMkKfq3A764jcqWS38aJlJ6TUO3FlRXOBDiy+ldTo9D8qjqfgnxD
-	5p73Plz+MtviukmN4TH0eHfNe2eryxxqspvFxJla7Yb4BhZVw6bfP/E6eu1XpfaxGSkF/KTfIdx
-	vaABifyikRvxtwLUbANRiASnft8NouVxoG4Zebe9vD4giMPmuEP+i0my9fJYDiZKfYYzMl1gTQN
-	gdhwjthUQd1JYv5EAzG4E+1CR4WDOr0rxBQ2Le1Y4hxQVl04TDsMUqK93JdDEtXJnC+91gKV5NH
-	Sq5dzYyUEBVAtKurVqnZgChKq0uH5Ygnnq15eU8G4laPDcEq37oVd0M485Xgm52OA5j0v+QcNzm
-	pt3cFprxP7ikkPx1IN0kX5fs698X2EyVUYG83tgoBfZT2z2k4ORvr7ezBFVfs30iaHLCv3dizKZ
-	WxgCt9ki1sGzRh56mJyvBaMdmX0wNGcAQHauBTFXSGTvSk6kvsZAnGpyBOQtgSLiqUs5OBl16vv
-	EbLxuNSAm48O0Pl2kPN/WZyngmc87RvweDXIBQ5iEkbzo0Cvx5j0yxPWeN8hhP8Nnzdj3/jpPNL
-	MJXBVbJQbv2jfS3stqVMdU5GsHI2PlhV55PDKnAkghLEjB/n3aOF+D6BPsItU2bZvdv9vg==
-X-Received: by 2002:a05:620a:2b93:b0:949:c86f:886d with SMTP id af79cd13be357-94ac2ea78b1mr173892985a.12.1796768753379;
-        Tue, 08 Dec 2026 14:25:53 -0800 (PST)
-Received: from tofu.taila6b446.ts.net ([128.210.0.165])
-        by smtp.googlemail.com with ESMTPSA id af79cd13be357-94ac451f62asm28785985a.42.2026.12.08.14.25.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 14:25:52 -0800 (PST)
-From: Sungwoo Kim <iam@sung-woo.kim>
-To: Cezary Rojewski <cezary.rojewski@intel.com>,
-	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans de Goede <hansg@kernel.org>
-Cc: Dave Tian <daveti@purdue.edu>,
-	Sungwoo Kim <iam@sung-woo.kim>,
-	linux-sound@vger.kernel.org
-Subject: [PATCH] ASoC: Intel: sof_es8336: Fix missing GPIO mapping terminator
-Date: Tue,  8 Dec 2026 17:25:17 -0500
-Message-ID: <20261208222517.2989727-2-iam@sung-woo.kim>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176D2606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:42:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY0zKp7Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52391F0092B;
+	Tue,  8 Dec 2026 22:42:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796769734;
+	bh=l/X3Ar/DT7TqnDsOTVI5wrgESfisuJICTL2nwzh+rrk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WY0zKp7QITG3ZtJRRLBig1KnfQPiRiu7jl0ryYJ7ECJJBLLyaC0HQfmQTsHU78eMH
+	 0zLbiM1d5YhKodqjzPm72Mgn7OKqX5uXvrHYx6Yjn7v+TYzgqeehgV6aRqiX0S6YOJ
+	 SU3X1nhapVc0KGYdDxBZsDGaK+QCCBWy/SWF5ewUv1zaLdzcE2zpHjYKNRQt2r+MSr
+	 Ml0kZ1MGgfpKglLw9D9XYbSqw4nXNjlhl2KMzKSowx2TBTp+2ihJENRp3Oe74nwl7N
+	 rUApcvZoqvRp/rJbptoEuqzwMlyOABRnxHZd79dPH31NSNwr6NobdhX+gvcc+jyzjV
+	 bkp1jl64oshqQ==
+Message-ID: <sashiko-outbox-257629@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 11/12] ALSA: pcm: oss: Temporarily unlock during
+ readv/writev calls
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261208193623.58899-12-tiwai@suse.de>
+References: <20261208193623.58899-1-tiwai@suse.de>
+ <20261208193623.58899-12-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -90,32 +60,92 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 22:42:14 +0000
 
-The acpi_speakers_enable_gpio1[] array lacks a terminating empty
-entry, which can result in an out-of-bounds read when traversing
-the array.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ALSA: pcm: oss: writev3() unlock races with set_trigger/prepare
+  on period_ptr
+--
 
-Add the missing terminating entry.
+commit bf68d33aa92b858ceb851c9697f14f410eb92a35
+Author: Takashi Iwai <tiwai@suse.de>
 
-Fixes: 6e1ff1459e00 ("ASoC: Intel: sof_es8336: support a separate gpio to control headphone")
-Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
----
- sound/soc/intel/boards/sof_es8336.c | 1 +
- 1 file changed, 1 insertion(+)
+ALSA: pcm: oss: Temporarily unlock during readv/writev calls
 
-diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
-index d86e4aa940ec..a20f3a4b7596 100644
---- a/sound/soc/intel/boards/sof_es8336.c
-+++ b/sound/soc/intel/boards/sof_es8336.c
-@@ -82,6 +82,7 @@ static const struct acpi_gpio_mapping acpi_speakers_enable_gpio0[] = {
- 
- static const struct acpi_gpio_mapping acpi_speakers_enable_gpio1[] = {
- 	{ "speakers-enable-gpios", &enable_gpio1, 1, ACPI_GPIO_QUIRK_ONLY_GPIOIO },
-+	{ }
- };
- 
- static const struct acpi_gpio_mapping acpi_enable_both_gpios[] = {
--- 
-2.47.3
+This commit releases and reacquires runtime->oss.params_lock around
+snd_pcm_kernel_writev() in snd_pcm_oss_writev3() and
+snd_pcm_kernel_readv() in snd_pcm_oss_readv3(), matching the locking in
+snd_pcm_oss_write3() and snd_pcm_oss_read3().
 
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index fafff5ef489af..9814a5bc45ab8 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
+
+[ ... ]
+
+> @@ -1289,7 +1290,9 @@ snd_pcm_sframes_t snd_pcm_oss_writev3(struct snd_pc=
+m_substream *substream, void
+>  			if (ret < 0)
+>  				break;
+>  		}
+> +		mutex_unlock(&runtime->oss.params_lock);
+>  		ret =3D snd_pcm_kernel_writev(substream, bufs, frames);
+> +		mutex_lock(&runtime->oss.params_lock);
+>  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
+>  			break;
+
+[Severity: High]
+Can releasing runtime->oss.params_lock here race with concurrent ioctls
+and leave runtime->oss.period_ptr greater than runtime->oss.buffer_used?
+
+CPU0                                 CPU1
+snd_pcm_oss_write1()
+  lock(&oss.params_lock)
+  snd_pcm_oss_write2()
+    old_reset =3D oss.reset_count
+    ... -> snd_pcm_oss_writev3()
+      unlock(&oss.params_lock)
+      snd_pcm_kernel_writev()
+        /* partial xfer, sleeps */
+                                     snd_pcm_oss_set_trigger(0)
+                                       lock(&oss.params_lock)
+                                       oss.prepare =3D 1
+                                       SNDRV_PCM_IOCTL_DROP
+                                       unlock(&oss.params_lock)
+      /* wakes, returns partial > 0 */
+                                     snd_pcm_oss_post()
+                                       lock(&oss.params_lock)
+                                       snd_pcm_oss_prepare()
+                                         oss.prepare =3D 0
+                                         oss.period_ptr =3D 0
+                                         oss.buffer_used =3D 0
+                                       unlock(&oss.params_lock)
+      lock(&oss.params_lock)
+    /* reset check bypassed */
+    return tmp > 0
+  oss.period_ptr +=3D tmp              <-- period_ptr > buffer_used (0)
+
+Neither snd_pcm_oss_set_trigger() nor snd_pcm_oss_prepare() increments
+runtime->oss.reset_count, and snd_pcm_oss_prepare() clears oss.prepare
+back to 0.  When __snd_pcm_lib_xfer() returns the partial count written
+before SNDRV_PCM_IOCTL_DROP, snd_pcm_oss_write2() misses the reset.
+
+snd_pcm_oss_write1() then advances runtime->oss.period_ptr while
+runtime->oss.buffer_used stays 0, dropping the start of the next buffered
+period in default mode.
+
+With partialfrag enabled via procfs, a subsequent smaller write underflows
+the unsigned size_t subtraction buffer_used - period_ptr and passes an
+unclamped frame count through copy_transfer() to snd_pcm_area_copy(),
+causing an out-of-bounds read and write.
+
+Incrementing runtime->oss.reset_count in snd_pcm_oss_prepare() and when
+dropping in snd_pcm_oss_set_trigger() would let snd_pcm_oss_write2()
+detect the reset, and would also close the same window in
+snd_pcm_oss_write3().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208193623.5889=
+9-1-tiwai@suse.de?part=3D11
