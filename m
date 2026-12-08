@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730450;
-	b=DvtJlBRv/M5R3yprLQbgYqxbevhdicSUvZMB7RQB2XvEKntt5Eg5a/K+g1b3BI1G7hYk
-	 nvD3+3OW8D8oKJJ8vIa7lwgt6X7rY9GcwbNt5sDgkNq78blb4s8WOcIhAZPGfxKscUBAf
-	 7S7hhUGauXX4RCIa0TQZ+yOIK1lSFZ1NtaMMbYp9ltmGMwW0ozKyGerfGSPe4b5D57ppm
-	 EmkxvpBEILCkT0HEnxIg+prwOkRHZagrW5sXsgDSOBRlyEaQhW1M0tsImy53LxD1o70zH
-	 r+u9HLJB7/wUTa66BmC5qK6w3U5i2HS2wnib6ZPnKqbwrO5zbwVXeb4fZMMXo9BPRIw==
+	t=1796730725;
+	b=27qLj9SDR2t0b3K7yeDjl2eAxngyONOUhhCf1l6HQfMdAPJ8MSEsG0x5RC2bK/QMofXe
+	 ODwAIUHBalvAn34ND701pTdpVySAASRRUGgbHyvNRqSOacHDXheY8p8IoexXuyrCEBHLy
+	 UHDzxU5obV3u9C9YTQuNmDV1Yr+lCiw394vx5lUSL5OZzX1sg+c9bDJGrP9+LhyFDonSX
+	 zhji80Ue2VlGN3fi54BZX1tf8wzcnYezf7epdndV0vD84AleauhJqPY8lPWp25dfQsG0n
+	 EQnxHuvhahSki7i6AoQh7y5PVKAU6oEvXBbD6DbAfap+zez9V3YbGpURtYUvempNJbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730725;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=W6VNO8fIz+/DLgc1cW1KLxnxYd/+sxszemW9e6ywSaA=;
-	b=JGSTRPUPeXLcJUVJjixbMtk8qNsw+LgJo5flQLAmuw0D4NMhfrFvYOxPBsImIFo6xNXQ
-	 pfnADNzRYj/+DpDQTA2tjv3Z05f64L8dCOG9LZwobHC4cnIskfw5ydoqIFo+8JBAtjWeL
-	 TGDmjclnRDpwhY+2oBnghTup3uRAF4Eh+xN+fJqaTjkD2Kym8p95WGDNGMuXAKg5b2Rw+
-	 eo6kPY3D/PsSmI7YPyA8RoYJ9xOHjSqpgSYalwl0nsCRPlEd7bZgGosLlCerFS+7mkiMs
-	 E7ceN0lNd/lhUxL38exJ6+W6/zu/6roECHVmo+6iIgCXBkZf8XXnXEe58SSvIAOJEyg==
+	bh=P6RWgGyaMbPNQMs8xae8rz+6WTEETC0nH/YJEyz3ois=;
+	b=WZn7N4ZDS/r36rWr0nBbVTlCdJMqQ1/wLg4E1f5ISR/GqsvPCVibgb39zkSIiytYItie
+	 jkFfz8OhZPhyIuJjI4wvhkzY1IHO0M42lydXc89t5BBAzw0G8ZgMljKsoIKPWGEovh7An
+	 jLRG5pw0+5/Owg6t+3uJjfrPdXVs2VQs+z5/vOMggyXb24pj+FftKuX7dXTH55kkEYlvO
+	 BIMKazDMoLDzo7jk4l0eBq3ODt1voDjZqJ4u5c7TZrh65Y9w1yH1kt82dWj6RTmA3/f/p
+	 kiqzR8jRJ/AIQAnRELf3ORjvExsunQlish3Q2tu6LGRKhnT82Hu6saoxo9eb/d+TTgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5afrFcH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHNfDOZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A1A606A32F
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B55606A32F
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5afrFcH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1423B1F00936;
-	Tue,  8 Dec 2026 11:47:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHNfDOZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA96C1F00936;
+	Tue,  8 Dec 2026 11:52:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796730450;
-	bh=W6VNO8fIz+/DLgc1cW1KLxnxYd/+sxszemW9e6ywSaA=;
+	s=k20260515; t=1796730724;
+	bh=P6RWgGyaMbPNQMs8xae8rz+6WTEETC0nH/YJEyz3ois=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a5afrFcHYZ9C1LS+nZlJuj0Lbx92huSyLCEIZ2J2jLVWk7PwKlfNubbNofUxYLPF4
-	 /s6XgI3h7cdu7i+jTeLDnDxB4h0hrDNCTrPnvGAFMTvKGxjiFE4oaSLClGPYnVxWdL
-	 VH14HPTcfEnr9zISSkcgLfAlq9vz4XAYrGlGPvWoffsab0wVha8jZ/O+x/oVS+ZBNr
-	 22x5QCYnVoqJVL4ljITxZprO7rHvME4f5RsnUr9+nhxi0UXvEYiPiJNM+3237tvUAb
-	 GSJ44QZxyC00t6jKc4cDY2x2f7S7WDfdiMaxX0V+3DyIGFLrRoE4WaSx7a6pp/GYE5
-	 wYIpnr4PzPr2w==
-Message-ID: <sashiko-outbox-256318@kernel.org>
+	b=QHNfDOZ5cN52riumuk9duYNgzyQjcr3KW7W+doNpPXn9r4Gn1j6Yv3BPDFJggf1IS
+	 aCVhL1rTbVrndJQ6isKo0bhoVU5v4t5oRghi6+D8IfuJssMn2kROXvOZ6Wqfih7z9M
+	 QeHYNrPgWfp5dPn23/kxeH+vaXxYH9zxmb9ol8s6bTEA0LQ0NWT9nentPoWSI6hE7z
+	 mmmXwrJQ9EmmMBJcWHS1ohC5O+pILw/QxHEoQrchW2/lyHRbwayYv2bIbWjWT2YC9v
+	 0Xl7zwh6WSkelsoQCuYvjTUNzLQW5GTrQAfxAJhURY0rqqBQMqsnPpAuzfZxkN3EZi
+	 Dnks9fV2QtnyA==
+Message-ID: <sashiko-outbox-256349@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] ASoC: codecs: da7213: Use
- devm_pm_runtime_enable()
+Subject: Re: [PATCH v3 03/10] ASoC: amd: raven: Use devm_pm_runtime_enable()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: phucduc.bui@gmail.com
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208111315.58981-4-phucduc.bui@gmail.com>
-References: <20261208111315.58981-1-phucduc.bui@gmail.com>
- <20261208111315.58981-4-phucduc.bui@gmail.com>
+In-Reply-To: <20261208111409.59054-4-phucduc.bui@gmail.com>
+References: <20261208111409.59054-1-phucduc.bui@gmail.com>
+ <20261208111409.59054-4-phucduc.bui@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,79 +60,99 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:47:28 +0000
+Date: Tue, 08 Dec 2026 11:52:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: da7213: unchecked pm_runtime_set_active() can leak
-  regulators
-- [Low] ASoC: da7213: commit message omits da7213_power_off() behavioral
-  change
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: amd: raven: PM enabled before INTR_ENB restore in
+  acp3x_audio_probe()
 --
 
-commit cc1b65f6274898ad7d854cdcf3926871f24de5b1
+commit f6d7807631a0b0d45920852875c6dee78d17e776
 Author: bui duc phuc <phucduc.bui@gmail.com>
 
-> ASoC: codecs: da7213: Use devm_pm_runtime_enable()
->
-> Replace pm_runtime_enable() with devm_pm_runtime_enable()
-> to handle runtime PM cleanup automatically and remove the
-> redundant remove callback.
->
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+ASoC: amd: raven: Use devm_pm_runtime_enable()
 
-[Severity: Low]
-Should the commit message also describe the change to da7213_power_off()
-and the move of pm_runtime_set_active()?
+This commit moves runtime PM setup before component registration in
+acp3x_audio_probe(), switches to devm_pm_runtime_enable() so
+acp3x_audio_remove() can be removed, and restores mmACP_EXTERNAL_INTR_ENB at
+the end of probe.
 
-Beyond converting to devm_pm_runtime_enable(), the patch gates
-regulator_bulk_disable() on !pm_runtime_status_suspended(dev) and moves
-pm_runtime_set_active() ahead of devm_add_action_or_reset() to avoid
-double-disabling supplies on teardown.
-
-> diff --git a/sound/soc/codecs/da7213.c b/sound/soc/codecs/da7213.c
-> index 53ed58ca9ab29..43ce5765407e3 100644
-> --- a/sound/soc/codecs/da7213.c
-> +++ b/sound/soc/codecs/da7213.c
-> @@ -2165,8 +2165,11 @@ static const struct regmap_config da7213_regmap_co=
-nfig =3D {
+> diff --git a/sound/soc/amd/raven/acp3x-pcm-dma.c b/sound/soc/amd/raven/ac=
+p3x-pcm-dma.c
+> index 700c0ca20e181..b397559143bc9 100644
+> --- a/sound/soc/amd/raven/acp3x-pcm-dma.c
+> +++ b/sound/soc/amd/raven/acp3x-pcm-dma.c
+> @@ -408,6 +408,15 @@ static int acp3x_audio_probe(struct platform_device =
+*pdev)
+>  	adata->i2s_irq =3D status;
 > =20
->  static void da7213_power_off(void *data)
->  {
-> -	struct da7213_priv *da7213 =3D data;
-> -	regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
-> +	struct device *dev =3D data;
-> +	struct da7213_priv *da7213 =3D dev_get_drvdata(dev);
+>  	dev_set_drvdata(&pdev->dev, adata);
 > +
-> +	if (!pm_runtime_status_suspended(dev))
-> +		regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
+> +	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+> +	pm_runtime_use_autosuspend(&pdev->dev);
+> +	pm_runtime_mark_last_busy(&pdev->dev);
+> +	pm_runtime_set_active(&pdev->dev);
+> +	status =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (status)
+> +		return status;
+> +
+>  	status =3D devm_snd_soc_register_component(&pdev->dev,
+>  						 &acp3x_i2s_component,
+>  						 NULL, 0);
+> @@ -422,17 +431,9 @@ static int acp3x_audio_probe(struct platform_device =
+*pdev)
+>  		return -ENODEV;
+>  	}
+> =20
+> -	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+> -	pm_runtime_use_autosuspend(&pdev->dev);
+> -	pm_runtime_mark_last_busy(&pdev->dev);
+> -	pm_runtime_set_active(&pdev->dev);
+> -	pm_runtime_enable(&pdev->dev);
+> -	return 0;
+> -}
+> +	rv_writel(1, adata->acp3x_base + mmACP_EXTERNAL_INTR_ENB);
+> =20
+> -static void acp3x_audio_remove(struct platform_device *pdev)
+> -{
+> -	pm_runtime_disable(&pdev->dev);
+> +	return 0;
 >  }
-> =20
->  static const char *da7213_supply_names[DA7213_NUM_SUPPLIES] =3D {
-> @@ -2206,7 +2209,9 @@ static int da7213_i2c_probe(struct i2c_client *i2c)
->  	if (ret < 0)
->  		return ret;
-> =20
-> -	ret =3D devm_add_action_or_reset(&i2c->dev, da7213_power_off, da7213);
-> +	pm_runtime_set_active(&i2c->dev);
-> +
-> +	ret =3D devm_add_action_or_reset(&i2c->dev, da7213_power_off, &i2c->dev=
-);
->  	if (ret < 0)
->  		return ret;
 
 [Severity: Medium]
-Can ignoring the return value of pm_runtime_set_active() leak the enabled
-VDDA and VDDIO supplies?
+Can enabling runtime PM before restoring mmACP_EXTERNAL_INTR_ENB leave
+hardware interrupt state out of sync with runtime PM?
 
-__pm_runtime_set_status() can fail and leave runtime_status as
-RPM_SUSPENDED if rpm_get_suppliers() fails to resume a supplier during
-probe.  If a later step in da7213_i2c_probe() fails, da7213_power_off()
-sees the device as suspended and skips regulator_bulk_disable().
+On re-probe after devres teardown ran acp3x_pcm_runtime_suspend(),
+mmACP_EXTERNAL_INTR_ENB is 0 while the parent PCI device may stay active.
+Marking the device active and enabling runtime PM before
+devm_snd_soc_register_component() lets snd_soc_card_rebind() expose the PCM
+device before the trailing rv_writel() restores interrupts:
 
-Checking the return value of pm_runtime_set_active() and calling
-regulator_bulk_disable() on failure avoids this leak.
+CPU0                                 CPU1
+acp3x_audio_probe()
+  pm_runtime_set_active()
+  devm_pm_runtime_enable()
+  devm_snd_soc_register_component()
+    snd_soc_card_rebind()
+                                     PCM open
+                                       pm_runtime_get_sync()
+                                       (already active, skips resume)
+                                       <-- mmACP_EXTERNAL_INTR_ENB =3D=3D 0
+  devm_request_irq()
+  rv_writel(1, ...INTR_ENB)
+
+Because acp3x_audio_probe() holds no runtime PM usage reference, a stream
+that opens and closes after component registration can also trigger
+acp3x_pcm_runtime_suspend() once the autosuspend delay elapses, after which
+the trailing rv_writel() writes 1 to mmACP_EXTERNAL_INTR_ENB while runtime
+PM considers the device suspended.
+
+Restoring mmACP_EXTERNAL_INTR_ENB before pm_runtime_set_active() and
+devm_pm_runtime_enable(), or holding a runtime PM reference across probe
+initialization, avoids both windows.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111315.5898=
-1-1-phucduc.bui@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111409.5905=
+4-1-phucduc.bui@gmail.com?part=3D3
