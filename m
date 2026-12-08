@@ -1,55 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730725;
-	b=27qLj9SDR2t0b3K7yeDjl2eAxngyONOUhhCf1l6HQfMdAPJ8MSEsG0x5RC2bK/QMofXe
-	 ODwAIUHBalvAn34ND701pTdpVySAASRRUGgbHyvNRqSOacHDXheY8p8IoexXuyrCEBHLy
-	 UHDzxU5obV3u9C9YTQuNmDV1Yr+lCiw394vx5lUSL5OZzX1sg+c9bDJGrP9+LhyFDonSX
-	 zhji80Ue2VlGN3fi54BZX1tf8wzcnYezf7epdndV0vD84AleauhJqPY8lPWp25dfQsG0n
-	 EQnxHuvhahSki7i6AoQh7y5PVKAU6oEvXBbD6DbAfap+zez9V3YbGpURtYUvempNJbw==
+	t=1796732280;
+	b=zQStYR5+O50KK7znVNTAOnyEfIsPLrUxpi1NE2BjN9u3kozBXZFWXHJG9HPYl1EnyfCD
+	 qYRQs+exmlF0+A3M4JNwHbynrmClL4y2oja6khQS1LlxQ5sv5869tkHIfRsU0O6l6g+bz
+	 Z0pqwaJyI6ndP+Ssm5DrEFvH2rBqNPUy+R4FNCvz4ZJmp8Bj/d/Fu82LbcLBf5JXatcZQ
+	 jDh8h52YM2NIg8jEa+d96UuCayBtjsq1ENvmgI1WOVlZ2SQSvLUUMhckUZU4wxPmiKLcF
+	 g661Cp2/UpDt4klkAV2DRRBJbugWFWR7Z0IIkYV6MqJEBf5TKEss5MPZSA1vvQ7Y9/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730725;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=P6RWgGyaMbPNQMs8xae8rz+6WTEETC0nH/YJEyz3ois=;
-	b=WZn7N4ZDS/r36rWr0nBbVTlCdJMqQ1/wLg4E1f5ISR/GqsvPCVibgb39zkSIiytYItie
-	 jkFfz8OhZPhyIuJjI4wvhkzY1IHO0M42lydXc89t5BBAzw0G8ZgMljKsoIKPWGEovh7An
-	 jLRG5pw0+5/Owg6t+3uJjfrPdXVs2VQs+z5/vOMggyXb24pj+FftKuX7dXTH55kkEYlvO
-	 BIMKazDMoLDzo7jk4l0eBq3ODt1voDjZqJ4u5c7TZrh65Y9w1yH1kt82dWj6RTmA3/f/p
-	 kiqzR8jRJ/AIQAnRELf3ORjvExsunQlish3Q2tu6LGRKhnT82Hu6saoxo9eb/d+TTgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732280;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
+	b=LkKocAecQwM79pDdmjY1Si9CKDMQ1JvTLETrG64hVXmJHIrvbXJs33jcNdEyxcoKw+VQ
+	 Fv6Zur4OvXDp9B2aShUVT7gW65trDC+M9RzePxTAfLCat/TaycymHVmStviVgU0vJofNn
+	 eNzPBCs0QuOr90DBGw5VGoc6L25/MYzZ+aw+eDEcSWKyNsRplN4K9YTq+tM/kD01n1IaR
+	 sX+TY/IfCx0JNzozuUnq00JIOi1Hp6xgpyUjr6dF++sXoQKT8yVxcsdjqNrgQcF0Nx4O5
+	 QGAESnUwHq9qypqu/N2nMxZuavD3FXysf9lD21Z3uYh0kn15bzzg+F9ECWYUr6EwfYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHNfDOZ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Z/GtSN6i";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B55606A32F
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 11:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C7606A31D;
+	Tue,  8 Dec 2026 12:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHNfDOZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA96C1F00936;
-	Tue,  8 Dec 2026 11:52:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796730724;
-	bh=P6RWgGyaMbPNQMs8xae8rz+6WTEETC0nH/YJEyz3ois=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QHNfDOZ5cN52riumuk9duYNgzyQjcr3KW7W+doNpPXn9r4Gn1j6Yv3BPDFJggf1IS
-	 aCVhL1rTbVrndJQ6isKo0bhoVU5v4t5oRghi6+D8IfuJssMn2kROXvOZ6Wqfih7z9M
-	 QeHYNrPgWfp5dPn23/kxeH+vaXxYH9zxmb9ol8s6bTEA0LQ0NWT9nentPoWSI6hE7z
-	 mmmXwrJQ9EmmMBJcWHS1ohC5O+pILw/QxHEoQrchW2/lyHRbwayYv2bIbWjWT2YC9v
-	 0Xl7zwh6WSkelsoQCuYvjTUNzLQW5GTrQAfxAJhURY0rqqBQMqsnPpAuzfZxkN3EZi
-	 Dnks9fV2QtnyA==
-Message-ID: <sashiko-outbox-256349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 03/10] ASoC: amd: raven: Use devm_pm_runtime_enable()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261208111409.59054-4-phucduc.bui@gmail.com>
-References: <20261208111409.59054-1-phucduc.bui@gmail.com>
- <20261208111409.59054-4-phucduc.bui@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Z/GtSN6i
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029cae38;
+	Tue, 8 Dec 2026 20:17:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -59,100 +48,136 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 11:52:04 +0000
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] ALSA: pcxhr: allocate the common RMH before requesting the
+ IRQ
+Message-Id: <70D0E990-42F5-4B5D-A35E-A5BFF5FDAA7A@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:17:42 +0800
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+ =?utf-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>,
+ =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>,
+ linux-sound@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25596bfdd03a1kunmf6ae918e1642c4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTBkYVh5MGkIZSE9KQxkeHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=Z/GtSN6iZGDYVVCNjMdZAsv3nSRgPrsI2HXPClAFYciU8/ieBtwX57+8oDuKqm83K3hmgCJeMClWlXDd4zYd8fM2wvSOtGcgEHVsRC5PoPxXWWWO1amVpLW6Oy5noG6btbHDy+qu8BfJMpZGtnJBCJXgK4dcVWtRit01UbzuutI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=o4E4M6zy6Ht22rL2KeVTxAXVzyyRkYucfW7MQW1JjB0=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: amd: raven: PM enabled before INTR_ENB restore in
-  acp3x_audio_probe()
---
+pcxhr_probe() requests the interrupt handlers before it allocates the
+common RMH buffer the threaded handler works on:
+request_threaded_irq(pci->irq, pcxhr_interrupt, pcxhr_threaded_irq,
+IRQF_SHARED, ...) is at sound/pci/pcxhr/pcxhr.c:1545 and mgr->prmh =3D
+kmalloc(..., GFP_KERNEL) at :1558 (master 292ac9b693fa). mgr comes from
+kzalloc() (:1494), so the handlers run with mgr->prmh =3D=3D NULL until =
+the
+allocation at :1558 completes.
 
-commit f6d7807631a0b0d45920852875c6dee78d17e776
-Author: bui duc phuc <phucduc.bui@gmail.com>
+On a shared interrupt line the handlers can run as soon as
+request_threaded_irq() has registered them: pcxhr_interrupt()
+(sound/pci/pcxhr/pcxhr_core.c:1211) wakes the threaded half on an event,
+pcxhr_threaded_irq() (:1260) calls pcxhr_msg_thread() (:1324), which
+takes prmh =3D mgr->prmh (:1030) and, when the event bits include
+FREQ_CHANGE or TIME_CODE, calls pcxhr_init_rmh(prmh, CMD_TEST_IT)
+(:1045).  pcxhr_init_rmh() writes rmh->cmd[0] at :721, a write at NULL +
+8.
 
-ASoC: amd: raven: Use devm_pm_runtime_enable()
+Trace from a v7.3 KASAN test kernel with an unmodified snd_pcxhr module,
+bound to the guest's e1000 PCI device with driver_override. A test
+module held the probe thread for 3 s right after request_threaded_irq()
+with a kretprobe and called the two handlers from a kernel thread in
+that window, as a device on the shared interrupt line would:
 
-This commit moves runtime PM setup before component registration in
-acp3x_audio_probe(), switches to devm_pm_runtime_enable() so
-acp3x_audio_remove() can be removed, and restores mmACP_EXTERNAL_INTR_ENB at
-the end of probe.
+ BUG: KASAN: null-ptr-deref in pcxhr_threaded_irq+0x546/0x650 =
+[snd_pcxhr]
+ Write of size 4 at addr 0000000000000008 by task pcxhr_trig/85
+ CPU: 1 UID: 0 PID: 85 Comm: pcxhr_trig Tainted: G           O        =
+7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  pcxhr_threaded_irq+0x546/0x650 [snd_pcxhr]
+  worker_fn+0x18d/0x1f0 [pcxhr_trig]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000008
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
 
-> diff --git a/sound/soc/amd/raven/acp3x-pcm-dma.c b/sound/soc/amd/raven/ac=
-p3x-pcm-dma.c
-> index 700c0ca20e181..b397559143bc9 100644
-> --- a/sound/soc/amd/raven/acp3x-pcm-dma.c
-> +++ b/sound/soc/amd/raven/acp3x-pcm-dma.c
-> @@ -408,6 +408,15 @@ static int acp3x_audio_probe(struct platform_device =
-*pdev)
->  	adata->i2s_irq =3D status;
-> =20
->  	dev_set_drvdata(&pdev->dev, adata);
-> +
-> +	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
-> +	pm_runtime_use_autosuspend(&pdev->dev);
-> +	pm_runtime_mark_last_busy(&pdev->dev);
-> +	pm_runtime_set_active(&pdev->dev);
-> +	status =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (status)
-> +		return status;
-> +
->  	status =3D devm_snd_soc_register_component(&pdev->dev,
->  						 &acp3x_i2s_component,
->  						 NULL, 0);
-> @@ -422,17 +431,9 @@ static int acp3x_audio_probe(struct platform_device =
-*pdev)
->  		return -ENODEV;
->  	}
-> =20
-> -	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
-> -	pm_runtime_use_autosuspend(&pdev->dev);
-> -	pm_runtime_mark_last_busy(&pdev->dev);
-> -	pm_runtime_set_active(&pdev->dev);
-> -	pm_runtime_enable(&pdev->dev);
-> -	return 0;
-> -}
-> +	rv_writel(1, adata->acp3x_base + mmACP_EXTERNAL_INTR_ENB);
-> =20
-> -static void acp3x_audio_remove(struct platform_device *pdev)
-> -{
-> -	pm_runtime_disable(&pdev->dev);
-> +	return 0;
->  }
+0x8 is the offset of cmd[0] in struct pcxhr_rmh.  On a kernel without
+KASAN the same write faults and the IRQ thread is killed by the Oops.
 
-[Severity: Medium]
-Can enabling runtime PM before restoring mmACP_EXTERNAL_INTR_ENB leave
-hardware interrupt state out of sync with runtime PM?
+Allocate the common RMH before request_threaded_irq(), so that the
+handlers always find mgr->prmh set.  The failure path stays correct: a
+failed kmalloc() runs pcxhr_free(), whose free_irq() is skipped because
+mgr->irq still holds the -1 stored at sound/pci/pcxhr/pcxhr.c:1536 and
+whose kfree() is safe on NULL.
 
-On re-probe after devres teardown ran acp3x_pcm_runtime_suspend(),
-mmACP_EXTERNAL_INTR_ENB is 0 while the parent PCI device may stay active.
-Marking the device active and enabling runtime PM before
-devm_snd_soc_register_component() lets snd_soc_card_rebind() expose the PCM
-device before the trailing rv_writel() restores interrupts:
+Fixes: e12229b4d2b7 ("[ALSA] Add PCXHR driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ sound/pci/pcxhr/pcxhr.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-CPU0                                 CPU1
-acp3x_audio_probe()
-  pm_runtime_set_active()
-  devm_pm_runtime_enable()
-  devm_snd_soc_register_component()
-    snd_soc_card_rebind()
-                                     PCM open
-                                       pm_runtime_get_sync()
-                                       (already active, skips resume)
-                                       <-- mmACP_EXTERNAL_INTR_ENB =3D=3D 0
-  devm_request_irq()
-  rv_writel(1, ...INTR_ENB)
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+snd_pcxhr module built from an unmodified v7.3 source and bound to the
+guest's e1000 PCI device via driver_override: a test module held the
+probe thread for 3 s right after request_threaded_irq() with a kretprobe
+and called the interrupt handlers from a kernel thread in that window,
+as a device on a shared interrupt line would, producing the report above
+in 4/4 runs.  With this patch applied the same test gave no report in
+1/1 run and the threaded handler returned IRQ_HANDLED; the
+negative-control module was built from an earlier copy of this patch
+whose only difference is one explanatory comment.  checkpatch --strict
+is clean.  The pcxhr_probe() order is the same on master 292ac9b693fa,
+where the patch applies.
 
-Because acp3x_audio_probe() holds no runtime PM usage reference, a stream
-that opens and closes after component registration can also trigger
-acp3x_pcm_runtime_suspend() once the autosuspend delay elapses, after which
-the trailing rv_writel() writes 1 to mmACP_EXTERNAL_INTR_ENB while runtime
-PM considers the device suspended.
+A reproducer is available privately on request.
 
-Restoring mmACP_EXTERNAL_INTR_ENB before pm_runtime_set_active() and
-devm_pm_runtime_enable(), or holding a runtime PM reference across probe
-initialization, avoids both windows.
+diff --git a/sound/pci/pcxhr/pcxhr.c b/sound/pci/pcxhr/pcxhr.c
+index 60cc0721d0a6..cb099022b9dc 100644
+--- a/sound/pci/pcxhr/pcxhr.c
++++ b/sound/pci/pcxhr/pcxhr.c
+@@ -1542,6 +1542,15 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 	/* init setup mutex*/
+ 	mutex_init(&mgr->setup_mutex);
+=20
++	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
++			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
++					   PCXHR_SIZE_MAX_STATUS),
++			    GFP_KERNEL);
++	if (!mgr->prmh) {
++		pcxhr_free(mgr);
++		return -ENOMEM;
++	}
++
+ 	if (request_threaded_irq(pci->irq, pcxhr_interrupt,
+ 				 pcxhr_threaded_irq, IRQF_SHARED,
+ 				 KBUILD_MODNAME, mgr)) {
+@@ -1555,15 +1564,6 @@ static int pcxhr_probe(struct pci_dev *pci,
+ 		 "Digigram at 0x%lx & 0x%lx, 0x%lx irq %i",
+ 		 mgr->port[0], mgr->port[1], mgr->port[2], mgr->irq);
+=20
+-	mgr->prmh =3D kmalloc(sizeof(*mgr->prmh) +
+-			    sizeof(u32) * (PCXHR_SIZE_MAX_LONG_STATUS -
+-					   PCXHR_SIZE_MAX_STATUS),
+-			    GFP_KERNEL);
+-	if (! mgr->prmh) {
+-		pcxhr_free(mgr);
+-		return -ENOMEM;
+-	}
+-
+ 	for (i=3D0; i < PCXHR_MAX_CARDS; i++) {
+ 		struct snd_card *card;
+ 		char tmpid[16];
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111409.5905=
-4-1-phucduc.bui@gmail.com?part=3D3
