@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769735;
-	b=wf3vq6KHvGg5VWeBfa0KLFqboz8X3N03cwDQq9zIcZSmj/ko1XlaGqt2VG5btrIDhlLO
-	 b7lTTVtOEX0GWDPJPu08kJBd7dLQwhg7WJUAnihMJifgyemlyf+8cYQYiF5kke9oPBCRA
-	 /s9hGSgNYCL8iKXXdo0utoGSo/7XcrQmpn8zYjeLEUmeZddu4KJJYQq7HmoGOmNYqJaGd
-	 KODhZSCDPluSSlil5iuCpohsQjFHIckhhf1+9TQfphNS1fyAEHD1tlgf6DNuOooaTU8wW
-	 lUe5javRbnDMhW+eCXEnoR++C+Rdasg6fxTq1BVIpVHRNzeB4Kf1TTaUF9WB5Z3BggA==
+	t=1796769891;
+	b=rn0xT7BamFjW0U48xlk3tOea7l0+4cXLuOi1hd3nwuPjU+HYZ5pcPj7ZaGtLlFe8Nm7C
+	 XmGzjkdLYoa4HDd+BDGJkOJcEI8OaFicRGx8UeaJExFDsrBx3OfleZwuzf8n93E00BGEB
+	 Pcj0naPBin0vpLm7DKdfc1zc+Ey3IQ5Iz7ODRTRN8LS4H4FakX9Z4FhgBZoPVf5EI3Gvq
+	 JxihMeLMmVwPoVCcBlEfqxG8AKthIvtePdBsRkewvDe1erAjL3JNAg41eDSkBE+S9adOS
+	 PES3BBkxfoee6L/QJlwbDf/ehOGz4PreoTt3/Umvq9Cas8aQQwmOtDG4/a/yQqgyIjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769735;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769891;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l/X3Ar/DT7TqnDsOTVI5wrgESfisuJICTL2nwzh+rrk=;
-	b=inXP0RsTnarmBltVGgHxaHIm3N38MbM8RgQQrhKWOE0iJ9g1xSRJGIm2rybH5enIs2gy
-	 ScHKf/jT8M5bXuzhYp2eEFhQCjJpgO5Hn1TWO/w2pHFC+uvAP/qGM0DquyV2oriqZQFQ4
-	 PeDj9VzKxrE733HgoQLcZXhNyHAQBXQAfrgsk0NAHFHoXEolcdYo1BrBK6zLboHhBZ8GK
-	 VNx1BLN5DXyw3iO5a7CyFW0RSWePdvFW5geINbeU8wVKz5tGPsJHNVsdHXgsm7RjAnClP
-	 6Jg30NxWKk/Wqi58YXbrWI1yshP1H0CLQQOGKarLXK8hzFxtiZXOLBgwU4cppKq6VSw==
+	bh=Nmepq/cNk1F7td+SNpKet4UVE7rGkF3qFDMZXy44Zug=;
+	b=wBP8xonfYOaflLicQ8chqn6mdavtqJIHwD5Po1incAYhIlvJIE1TOvzgw9/0NVJHkDl+
+	 AELPKk7FXbqxDfuF06RWBdFowlpauHCjoXySvDd+RZqjclvxzebVQNwuJD8CdSLMILJZg
+	 qgGOgHs6tRDGKp+o2iVRL8t8VxtbV1CNbSYYBAdmeaF7PSqaIULAnjJ4iSChpsYxoxEfu
+	 iCleLkqOLCUHqDLt5rzwvuGYUzkfChPbP6f5zVPt5Qa7q0xt8ooWyxNE5YGni0jaBJ9UQ
+	 Ohz3LaeSdtwD5gMk4gm+qhhgo6BUEllXnRPQrp1erKYR7d3z4USjdkUWnd/yIhi15Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY0zKp7Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDl6sBt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176D2606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:42:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062A9606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WY0zKp7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52391F0092B;
-	Tue,  8 Dec 2026 22:42:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDl6sBt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419031F0092B;
+	Tue,  8 Dec 2026 22:44:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769734;
-	bh=l/X3Ar/DT7TqnDsOTVI5wrgESfisuJICTL2nwzh+rrk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WY0zKp7QITG3ZtJRRLBig1KnfQPiRiu7jl0ryYJ7ECJJBLLyaC0HQfmQTsHU78eMH
-	 0zLbiM1d5YhKodqjzPm72Mgn7OKqX5uXvrHYx6Yjn7v+TYzgqeehgV6aRqiX0S6YOJ
-	 SU3X1nhapVc0KGYdDxBZsDGaK+QCCBWy/SWF5ewUv1zaLdzcE2zpHjYKNRQt2r+MSr
-	 Ml0kZ1MGgfpKglLw9D9XYbSqw4nXNjlhl2KMzKSowx2TBTp+2ihJENRp3Oe74nwl7N
-	 rUApcvZoqvRp/rJbptoEuqzwMlyOABRnxHZd79dPH31NSNwr6NobdhX+gvcc+jyzjV
-	 bkp1jl64oshqQ==
-Message-ID: <sashiko-outbox-257629@kernel.org>
+	s=k20260515; t=1796769890;
+	bh=Nmepq/cNk1F7td+SNpKet4UVE7rGkF3qFDMZXy44Zug=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GDl6sBt7MeH9VgP5felVqK+XfnhXfkimrckVD15dK6949KniZan8JphTW+RyXuGoZ
+	 Ca75Lozjwu+hIpbk28SuUNFpl0es9cHEOT+h0jMW49qSc9ejyop5CNd2pVybMs1WUB
+	 C262Mm+1E0moVnVz7hBSZ6GWjAKD4KQRyq6au4kAzilIoHpAF4BFskyBohl1lbYGa4
+	 +I/XKLpaOP+rnqhiEBQ+GJOq+QdBcQ9H4/7NUV2qA+syPzVJh3Sjoc35QJy4nO04ZS
+	 t+0T93Pdes0NDA1eJOaGYOlnprbiJwUDxfnK1AqgeKN0aX2onZHbN8SrtYWLDROQ0U
+	 CiIbgHFQ/nX6A==
+Message-ID: <sashiko-outbox-257630@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/12] ALSA: pcm: oss: Temporarily unlock during
- readv/writev calls
+Subject: Re: [PATCH] ALSA: hda/realtek: Fix incorrect fixup definitions in
+ alc269
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261208193623.58899-12-tiwai@suse.de>
-References: <20261208193623.58899-1-tiwai@suse.de>
- <20261208193623.58899-12-tiwai@suse.de>
+To: "Sungwoo Kim" <iam@sung-woo.kim>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208222448.2933219-1-iam@sung-woo.kim>
+References: <20261208222448.2933219-1-iam@sung-woo.kim>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,92 +60,66 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:42:14 +0000
+Date: Tue, 08 Dec 2026 22:44:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] ALSA: pcm: oss: writev3() unlock races with set_trigger/prepare
-  on period_ptr
+- [High] ALSA: hda/realtek: dual-codec fixup suppresses HP jack headset
+  callback
 --
 
-commit bf68d33aa92b858ceb851c9697f14f410eb92a35
-Author: Takashi Iwai <tiwai@suse.de>
+commit 3c540183a54469bbc84b1391d8298ae2604eba03
+Author: Sungwoo Kim <iam@sung-woo.kim>
 
-ALSA: pcm: oss: Temporarily unlock during readv/writev calls
+ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
 
-This commit releases and reacquires runtime->oss.params_lock around
-snd_pcm_kernel_writev() in snd_pcm_oss_writev3() and
-snd_pcm_kernel_readv() in snd_pcm_oss_readv3(), matching the locking in
-snd_pcm_oss_write3() and snd_pcm_oss_read3().
+This commit adds a missing zero terminator to the pin table in
+ALC255_FIXUP_PREDATOR_SUBWOOFER and changes ALC236_FIXUP_DELL_DUAL_CODECS
+from HDA_FIXUP_PINS to HDA_FIXUP_FUNC so alc1220_fixup_gb_dual_codecs() is
+called instead of being treated as a pin table.
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index fafff5ef489af..9814a5bc45ab8 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
+/alc269.c
+> index 768dc5b4bff56..a43029725e7f6 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
 
 [ ... ]
 
-> @@ -1289,7 +1290,9 @@ snd_pcm_sframes_t snd_pcm_oss_writev3(struct snd_pc=
-m_substream *substream, void
->  			if (ret < 0)
->  				break;
->  		}
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		ret =3D snd_pcm_kernel_writev(substream, bufs, frames);
-> +		mutex_lock(&runtime->oss.params_lock);
->  		if (ret !=3D -EPIPE && ret !=3D -ESTRPIPE)
->  			break;
+> @@ -7272,7 +7273,7 @@ static const struct hda_fixup alc269_fixups[] =3D {
+>  		.chain_id =3D ALC269_FIXUP_DELL4_MIC_NO_PRESENCE,
+>  	},
+>  	[ALC236_FIXUP_DELL_DUAL_CODECS] =3D {
+> -		.type =3D HDA_FIXUP_PINS,
+> +		.type =3D HDA_FIXUP_FUNC,
+>  		.v.func =3D alc1220_fixup_gb_dual_codecs,
+>  		.chained =3D true,
+>  		.chain_id =3D ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
 
 [Severity: High]
-Can releasing runtime->oss.params_lock here race with concurrent ioctls
-and leave runtime->oss.period_ptr greater than runtime->oss.buffer_used?
+Does enabling alc1220_fixup_gb_dual_codecs() here prevent
+alc_update_headset_jack_cb() from running on headphone plug-in?
 
-CPU0                                 CPU1
-snd_pcm_oss_write1()
-  lock(&oss.params_lock)
-  snd_pcm_oss_write2()
-    old_reset =3D oss.reset_count
-    ... -> snd_pcm_oss_writev3()
-      unlock(&oss.params_lock)
-      snd_pcm_kernel_writev()
-        /* partial xfer, sleeps */
-                                     snd_pcm_oss_set_trigger(0)
-                                       lock(&oss.params_lock)
-                                       oss.prepare =3D 1
-                                       SNDRV_PCM_IOCTL_DROP
-                                       unlock(&oss.params_lock)
-      /* wakes, returns partial > 0 */
-                                     snd_pcm_oss_post()
-                                       lock(&oss.params_lock)
-                                       snd_pcm_oss_prepare()
-                                         oss.prepare =3D 0
-                                         oss.period_ptr =3D 0
-                                         oss.buffer_used =3D 0
-                                       unlock(&oss.params_lock)
-      lock(&oss.params_lock)
-    /* reset check bypassed */
-    return tmp > 0
-  oss.period_ptr +=3D tmp              <-- period_ptr > buffer_used (0)
+At HDA_FIXUP_ACT_PRE_PROBE, alc1220_fixup_gb_dual_codecs() calls
+alc_fixup_dual_codecs(), which sets spec->gen.suppress_auto_mute =3D 1.  Th=
+at
+makes check_auto_mute_availability() return early without registering the
+call_hp_automute jack callback on cfg->hp_pins[].
 
-Neither snd_pcm_oss_set_trigger() nor snd_pcm_oss_prepare() increments
-runtime->oss.reset_count, and snd_pcm_oss_prepare() clears oss.prepare
-back to 0.  When __snd_pcm_lib_xfer() returns the partial count written
-before SNDRV_PCM_IOCTL_DROP, snd_pcm_oss_write2() misses the reset.
+The chained ALC255_FIXUP_DELL1_MIC_NO_PRESENCE -> alc_probe_headset_mode()
+sets spec->gen.hp_automute_hook =3D alc_update_headset_jack_cb without
+registering a jack callback itself, and snd_hda_jack_add_kctls() only
+registers a NULL callback.
 
-snd_pcm_oss_write1() then advances runtime->oss.period_ptr while
-runtime->oss.buffer_used stays 0, dropping the start of the next buffered
-period in default mode.
+On boot or S3/S4 resume with headphones unplugged, alc_update_headset_mode()
+runs alc_headset_mode_unplugged(), which on ALC236/ALC3204 (0x10ec0236)
+hardware-mutes NID 0x21 via alc_hp_mute_disable() and writes unplugged COEF=
+s.
 
-With partialfrag enabled via procfs, a subsequent smaller write underflows
-the unsigned size_t subtraction buffer_used - period_ptr and passes an
-unclamped frame count through copy_transfer() to snd_pcm_area_copy(),
-causing an out-of-bounds read and write.
-
-Incrementing runtime->oss.reset_count in snd_pcm_oss_prepare() and when
-dropping in snd_pcm_oss_set_trigger() would let snd_pcm_oss_write2()
-detect the reset, and would also close the same window in
-snd_pcm_oss_write3().
+When headphones are plugged in later, the jack unsol event has no callback
+to unmute NID 0x21 or leave unplugged mode, leaving headphone playback
+silent on the affected Dell laptops.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208193623.5889=
-9-1-tiwai@suse.de?part=3D11
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208222448.2933=
+219-1-iam@sung-woo.kim?part=3D1
