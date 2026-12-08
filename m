@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741677;
-	b=hZzyCKlDapLisrHCt9/KdOgHdG/SNV31SeZTSivsmbZFTgR0pMk0ubLbSa0/EZAE+HAK
-	 Q4fxcXcnD9h1JwmzHh8gL6IJ/WCvgDNv/Ueu874TEXsdD0RS0w7dMFPzlNyGTJPzJGKZa
-	 xWn6aC1MMK2zXYeG0ecto7WPCntef0Fu3QdA+QiHCoL3RibmPGxVQkQF4e2tkxsZipmC7
-	 VWBzTnAay6qwoT5sSkdJgNTozqfxH6BHwJiZDksFjRzWA01toKf+Gm5Fi2sqwZTBgrLUB
-	 KXQBkzYAxYfmnIMzeYRs8vqoLqyZjTAqLsVOIYacZnDHX/rGHZihXpx9RllfFd1TjMg==
+	t=1796742055;
+	b=r1g+rSnOprvEmFBWLa+GksyuUW7aw0St6m0PmuWvfn1WfERWe/bQHAs28jSvtBSFMXLl
+	 1F0+GRudYkCKHVgHVY884it8UU5xQrqcRm6r6gXa0AjJLrR193eKzf56a/EeFYCSx+WJz
+	 rJoxiZfnAyOGAWXbWMDP0Jryn8W+x1riZ3/fZzKYKMH9gzpoZae0GhHXwU5mkEJMltiEB
+	 /pP2cx6Ar6WAIsJss7pamR4CAu3daLh27cYokZzR8kaoUwfPpv/KZS2xNCeTKKTkWgDa6
+	 lsQPPyX4VltqnHU4X5y0ms/Sr9aYOENIgDM7BalJX1r+hLCZ1g7BKWFHxhyiBlTXDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741677;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742055;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uJt8rLltwp6XPfgxPXPWHWi2MV27URRfWkq5SrUcQVo=;
-	b=Ug3wQwCl/TPymKTqKvnWGlh5rK8tx6Z/8Gnf3WPrnqCAhM9pxrZS8gPOi1rUvGtrw/Y3
-	 6aBoLd5VTnich9vMVBGo6uvL+LfBKQ87YvX1bpRtd92ZWomWppuIwDfGyIs09ZwHqoktW
-	 pzCMQcDdTnVR/DstY+va3jeP+wZlScIQqpaQuo1iT7b7EU3inm4vMSKQySxa8dkisHHyF
-	 PYlWxnVU8O/XdbX3YmWDh00pr1BBPyJZ4lmRyIFzT/YzIZcP+eviFmkoGJEsoGEEf/QEv
-	 y2n5DZt45AUE5qkEnxA0cFbpJRsWz96qVsfi+9KVAr9h+OG1MLaK0IRClKbhMFIpB7Q==
+	bh=o8nLECIhM+N33dmXcFXDu/mtFWswmKCY9c+aIGbauhI=;
+	b=bimHMcb5EjxsMoXfMrRR+aq6K96sT13rDivPTAYeK/6no5XZsHEE+xemlhV98UCWsvkB
+	 KKoMoztK40bHWrcGPaFDqxnLcFtTIHzLvu6GM5rGamcXScAUJd4LjCZwfb+4YnBEH/jzm
+	 H27uxlnSReJqzu4d7BSpCFS48AYqbr19thP++SR/nlxU/zN86/owNUx36Fr3icaK09Q19
+	 QYzyEWF7vqLZKovWhTilIaowEdqfWwPS7cvD6nY5cijPKNFqmxfB8AlUPHNRv6dgk5ls6
+	 z2ZMNAB5opL9EccBqdZrOTN+GtBm+LMkMUZHF6F7kOE7tOGWpskb4NJG0wdMwnztqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8KAH9Pa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4ldsHsE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E547F606A685
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 14:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE8D606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 15:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8KAH9Pa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8451F00A04;
-	Tue,  8 Dec 2026 14:54:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4ldsHsE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529C11F0092B;
+	Tue,  8 Dec 2026 15:00:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741676;
-	bh=uJt8rLltwp6XPfgxPXPWHWi2MV27URRfWkq5SrUcQVo=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=d8KAH9Pa3XD3YPXTBzpQ4tRD+M8KH7nxrFIXWKTmjajpXdijHOQ3iWw+Zo6utglGa
-	 4Yqymj+2WDm4r6rnZuWnFYezuXiZ4hygAlrmM1jv3mI1YvGRgdkT353Ue5vbljKJoc
-	 PNfrB0yVw2vZBLt0DVE+yXy/MGp1i+cmNmHueE+WhIWIUOEUqeUyyqlGicSIbLpugN
-	 MhirZElUgISrE+5cPNzG85xs2zxeOteD9NjQkLsyC5qUjjJQJWcf5slCimrOUO6UTQ
-	 LjmwTiupHSloKa8daxV2jsEOAvqnTVD2eTaqY4r0qGY/sGkVHL9RLiPlCszCHXgSEZ
-	 gXTAOXwbD/U8A==
-Message-ID: <sashiko-outbox-256810@kernel.org>
+	s=k20260515; t=1796742055;
+	bh=o8nLECIhM+N33dmXcFXDu/mtFWswmKCY9c+aIGbauhI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a4ldsHsEuElJaAW+r56gzcVFCSgdK1krC+wEOn0d3Oeo5rFQ9lrnGg/3mvpUINvOp
+	 DGM0pzkY7vhA4b+XS37rhXxibjJSY3gVniyYRmpnEj8mC1u18TQDyfjpxEBid89a3U
+	 wXYg8ZZ/+ZF1Jpivz7o1nUn04m9+lUmZZqJNI5RzQCACBzeGA5viaBCntHLJpZZBR/
+	 ucnI/kIEKND3FejEHfz9YsVjC+oBB2S5Z2e0AAbFO8waGmNj1Z72FHZuxFcCyGIlgy
+	 bCPE//pBok8iUTTPkRls3HtiSgp4i17JVvYTrLyNlhEkZczmM6/olFAgfRk6t8ENna
+	 O6dA/jr0eqTcw==
+Message-ID: <sashiko-outbox-256823@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/11] ALSA: pcm: oss: Fix locking in
- snd_pcm_oss_sync() around writing out
+Subject: Re: [PATCH v2 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup
+ for MacBook8,1
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261208142155.2730929-12-tiwai@suse.de>
-References: <20261208142155.2730929-1-tiwai@suse.de>
- <20261208142155.2730929-12-tiwai@suse.de>
+To: "Shih-Yuan Lee" <fourdollars@debian.org>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208143548.7333-2-fourdollars@debian.org>
+References: <20261208143548.7333-1-fourdollars@debian.org>
+ <20261208143548.7333-2-fourdollars@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,138 +61,111 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:54:35 +0000
+Date: Tue, 08 Dec 2026 15:00:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ALSA: pcm: oss: snd_pcm_oss_sync() skips drain on mmapped
-  playback streams
-- [High] ALSA: pcm: oss: missing buffer access gate in
-  snd_pcm_oss_sync()
+- [Medium] ALSA: hda/cs420x: unlocked share_spdif/kctl update in
+  cs4208_fixup_mb81()
+- [Medium] ALSA: hda/cs420x: cs4208_mb81_hp_present() treats phantom
+  jack as plugged
 --
 
-commit a1903df9ff0e2bc90613e3789be3cbc20a1c3337
-Author: Takashi Iwai <tiwai@suse.de>
+commit 8c17c501cff597484f6f503db14a2eb00415f718
+Author: Shih-Yuan Lee <fourdollars@debian.org>
 
-ALSA: pcm: oss: Fix locking in snd_pcm_oss_sync() around writing out
+ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
 
-This commit unlocks runtime->oss.params_lock before calling
-snd_pcm_lib_write() and snd_pcm_lib_writev() in snd_pcm_oss_sync(), and
-re-acquires it around updating substream->f_flags and
-runtime->oss.prepare.
+This patch adds a CS4208_MB81 fixup for the 12-inch MacBook (MacBook8,1) to
+configure the 4-channel TDM digital speaker path on pin 0x1d, constrain its
+playback format and channel map, and toggle GPIO0 speaker amplifier power on
+headphone jack events.
 
-Link: https://lore.kernel.org/sashiko-outbox-252459@kernel.org
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D110561
 
-> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index 41b34f488fcca..1215fa1a5295b 100644
-> --- a/sound/core/oss/pcm_oss.c
-> +++ b/sound/core/oss/pcm_oss.c
+> diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/c=
+s420x.c
+> index 160c4e10714e8..a5232782da3db 100644
+> --- a/sound/hda/codecs/cirrus/cs420x.c
+> +++ b/sound/hda/codecs/cirrus/cs420x.c
 
 [ ... ]
 
-> @@ -1688,30 +1688,33 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_fi=
-le *pcm_oss_file)
->  		 * Fill the remain portion of ALSA period with zeros.
->  		 */
->  		size =3D runtime->control->appl_ptr % runtime->period_size;
-> -		if (size > 0) {
-> +		if (size > 0)
->  			size =3D runtime->period_size - size;
-> +		mutex_unlock(&runtime->oss.params_lock);
+> +static bool cs4208_mb81_hp_present(struct hda_codec *codec)
+> +{
+> +	hda_nid_t hp_pin =3D cs4208_mb81_hp_pin(codec);
 > +
-> +		if (size > 0) {
->  			if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_INTERLEAVED)
->  				snd_pcm_lib_write(substream, NULL, size);
->  			else if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
->  				snd_pcm_lib_writev(substream, NULL, size);
->  		}
+> +	return hp_pin && snd_hda_jack_detect(codec, hp_pin);
+> +}
 
-[Severity: High]
-Can snd_pcm_lib_write() and snd_pcm_lib_writev() now race with
-SNDRV_PCM_IOCTL_PREPARE because they do not acquire
-runtime->buffer_accessing?
+[Severity: Medium]
+Can cs4208_mb81_hp_present() treat a phantom headphone jack as plugged in
+and keep the internal speaker amplifiers powered off?
 
-snd_pcm_lib_write() and snd_pcm_lib_writev() call __snd_pcm_lib_xfer()
-without reserving the buffer via SND_PCM_BUFFER_ACQUIRE().  Previously
-runtime->oss.params_lock serialized them against snd_pcm_oss_prepare(),
-but SNDCTL_DSP_RESET and SNDCTL_DSP_POST only take params_lock:
+When jack detection is disabled via the jack_detect=3D0 hint, add_jack_kctl=
+()
+marks pin 0x10 as a phantom jack.  snd_hda_jack_detect() returns true for
+HDA_JACK_PHANTOM (unlike detect_jacks(), which checks =3D=3D HDA_JACK_PRESE=
+NT),
+so cs4208_mb81_update_gpio() drives GPIO0 low and leaves the speakers off.
 
-CPU0                              CPU1
-snd_pcm_oss_sync()
-  mutex_unlock(&oss.params_lock)
-  snd_pcm_lib_write(..., size)
-    __snd_pcm_lib_xfer()
-      snd_pcm_stream_unlock_irq()
-      fill_silence()
-                                  snd_pcm_oss_reset()
-                                    SNDRV_PCM_IOCTL_DROP
-                                    runtime->oss.prepare =3D 1
-                                  snd_pcm_oss_post()
-                                    snd_pcm_oss_prepare()
-                                      snd_pcm_prepare()
-                                        snd_pcm_buffer_access_lock()
-                                        substream->ops->prepare() <-- races
-                                        appl_ptr =3D 0
-      snd_pcm_stream_lock_irq()
-      pcm_lib_apply_appl_ptr()    <-- overwrites reset appl_ptr
+In addition, cs4208_fixup_mb81() calls snd_hda_jack_detect_enable_callback()
+under HDA_FIXUP_ACT_PROBE without checking is_jack_detectable(codec, hp_pin=
+),
+enabling unsolicited events on a non-detectable pin.  Checking for
+HDA_JACK_PRESENT and gating registration on is_jack_detectable() fixes both.
 
-Because runtime->buffer_accessing remains zero,
-snd_pcm_buffer_access_lock() succeeds instead of returning -EBUSY,
-allowing substream->ops->prepare() to run concurrently with
-fill_silence() and letting __snd_pcm_lib_xfer() write a stale appl_ptr.
+[ ... ]
 
-Calling snd_pcm_kernel_write() and snd_pcm_kernel_writev() instead goes
-through snd_pcm_lib_get_and_xfer() and acquires runtime->buffer_accessing.
+> +	case HDA_FIXUP_ACT_BUILD:
+> +		if (!spec->mb81)
+> +			return;
+> +		/*
+> +		 * Never mirror 2-channel analog HP playback onto the 4-channel
+> +		 * TDM speaker converter or clamp HP stream capabilities to it.
+> +		 */
+> +		spec->gen.multiout.share_spdif =3D 0;
+> +		kctl =3D snd_hda_find_mixer_ctl(codec,
+> +					      "IEC958 Default PCM Playback Switch");
+> +		if (kctl)
+> +			kctl->vd[0].access &=3D ~SNDRV_CTL_ELEM_ACCESS_WRITE;
+> +		break;
 
-> -unlock:
-> -		mutex_unlock(&runtime->oss.params_lock);
-> -		if (err < 0)
-> -			goto error;
-> +
->  		/*
->  		 * finish sync: drain the buffer
->  		 */
-> +		mutex_lock(&runtime->oss.params_lock);
->  		saved_f_flags =3D substream->f_flags;
->  		substream->f_flags &=3D ~O_NONBLOCK;
-> +		mutex_unlock(&runtime->oss.params_lock);
->  		err =3D snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DRAIN, NULL);
-> +		mutex_lock(&runtime->oss.params_lock);
->  		substream->f_flags =3D saved_f_flags;
->  		if (err < 0)
-> -			goto error;
-> -		mutex_lock(&runtime->oss.params_lock);
-> +			goto unlock;
->  		runtime->oss.prepare =3D 1;
-> +
-> +unlock:
->  		mutex_unlock(&runtime->oss.params_lock);
-> -error:
->  		mutex_unlock(&runtime->oss.buffer_lock);
->  		if (err < 0)
->  			return err;
+[Severity: Medium]
+Does clearing share_spdif and stripping SNDRV_CTL_ELEM_ACCESS_WRITE here
+race with concurrent userspace control writes during codec reconfiguration?
 
-[Severity: High]
-Does moving the unlock label past the drain block cause mmapped playback
-streams to skip SNDRV_PCM_IOCTL_DRAIN and runtime->oss.prepare =3D 1?
+During reconfig_codec(), the card is already registered, so
+snd_hda_gen_build_controls() publishes "IEC958 Default PCM Playback Switch"
+as writable before HDA_FIXUP_ACT_BUILD runs.  Mutating share_spdif without
+codec->spdif_mutex and vd[0].access without card->controls_rwsem can race:
 
-Earlier in snd_pcm_oss_sync():
+CPU0 (reconfig_codec)             CPU1 (userspace ioctl)
+snd_hda_gen_build_controls()
+  snd_hda_create_spdif_share_sw()
+    snd_ctl_add() /* RW */
+  share_spdif =3D 1
+cs4208_fixup_mb81()
+  share_spdif =3D 0
+                                  snd_ctl_elem_write()
+                                    down_write(&card->controls_rwsem)
+                                    vd->access & WRITE /* true */
+                                    spdif_share_sw_put()
+                                      mutex_lock(&codec->spdif_mutex)
+                                      share_spdif =3D 1
+                                      mutex_unlock(&codec->spdif_mutex)
+                                    up_write(&card->controls_rwsem)
+  kctl->vd[0].access &=3D ~WRITE    <-- data race; share_spdif stuck at 1
 
-sound/core/oss/pcm_oss.c:snd_pcm_oss_sync() {
-    ...
-		if (atomic_read(&substream->mmap_count))
-			goto unlock;
-    ...
-}
+This leaves share_spdif stuck at 1 on a read-only control, allowing analog
+headphone playback to cross-route onto or clamp against the 4-channel TDM
+converter, and causes a data race on kctl->vd[0].access with concurrent
+control ioctls.
 
-Previously, goto unlock with err =3D=3D 0 unlocked runtime->oss.params_lock
-and proceeded to drain the stream and set runtime->oss.prepare =3D 1.  Now
-it jumps straight to the end and returns 0, leaving queued playback audio
-undrained on SNDCTL_DSP_SYNC.
-
-Jumping to a separate label right before saving substream->f_flags while
-runtime->oss.params_lock is held would keep mmapped streams draining.
+Stripping SNDRV_CTL_ELEM_ACCESS_WRITE under card->controls_rwsem before
+clearing share_spdif under codec->spdif_mutex (or skipping creation of the
+SPDIF share switch in snd_hda_gen_build_controls()) avoids the race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208142155.2730=
-929-1-tiwai@suse.de?part=3D11
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208143548.7333=
+-1-fourdollars@debian.org?part=3D1
