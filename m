@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750692;
-	b=BaG1QrhP7QqMMiZqt70eY4EiubLNbVFiKiuKGJEH2RoEbi9soYLH2fGFJfP/llOhvPkj
-	 bS2Uyl/SxROgPXwf0TxmiTpf5gJGi1rVfiJMcsxFWDJ/CVxQmnA2odhG86BMYe8DZJdRT
-	 Gbqh/cRjyVP/S6g6PRqS1F0ay1wmVY3D3muJzhn1SMrZtMKmb6Zbw2FoWKLHTH+i7Wxxx
-	 4h6gbhvCIcjBAJFBJwHHkUNRPdWH9tz9cQbjR7gUjhS7TPOC3s/hatT0ogIJJKA5m/3vl
-	 deppNKl7NHfA3sBI5Bgrlvrp02MUuMekEEXax5UvrsU1tsGOzLiSq4Vt0iehNfJ2U9A==
+	t=1796751080;
+	b=peYsNydk6bf+XZpxVrNFrG9mbSgcidmtqo+hpbw0WoS99XqVgYQLpbsK9FZ7TusC3leJ
+	 q7NMm+AwtjeiW5Rbal8mxMDqr7HDpitJigvIvkYsKTogy9wXHJN7vDfhqNqkfX+PFCqBk
+	 pYIQd/Tigs4+1bVqUD04hbxQ/ge0sHlcTI+LX0WsXV1jUJBAKTuaDWR6LXVwHuEnqm0NG
+	 nr6PMo9D01QLB0POzJlHSMag/UvBNXainAkogiwsdMAppWJyfMns2+14ryLkrknN+ytFs
+	 r4tvfLIFbwxcUdLWeB+EndDvf1M5Ns1MMRkLFHwm0Fed3+egTFXD+EFN7i8QwZJiXIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750692;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=dAR63Vbz/MvQQQnSpJNkItEzgjA3M1/IvB5FJnsBLA8=;
-	b=3N28yW6DQq2zj44zOyuPN4LFNMf8rrTyr0f3l5l3b+ndRkQHLn+yv/4NSP4Mx3Sb2TRj
-	 jIeqQnVIiiwp/eFI5MbA1fpohxS5T+pjwatu9myVTazFovRvQulD2/B1E7+JcWvrIW9+i
-	 zDfe3GMliJ8rDqmCefI8Qanx02tn/q6H07bQWheJJoTRYd4VI+9Fr7OKtlfXOStSjrPE+
-	 NE95Ai0keaaGTODvpWxtIdQoL0YsOJUEP3HHpVQY0SXlqrNtjIi2SaF13yCzyGwNIfvcX
-	 tZgvEhuGSz4wffuePqkdcLI++CdTeN+WaTeAc7TkHL8kCKHBRHpR3Y5Upv8eaFasQXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751080;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p/Fk8hmixjzr5YD9aQ15pmsMEr1Fw5G4LMQPj3TGzhk=;
+	b=w4nUR8u7ws6mxXmwOSM0qz8eL8dFAJpCxsBaH/FbgYzewPyVND6bofT/hg+v0katQGey
+	 Qd1l4LpqhyIXlHEe8zyNrawPpiXPFAKzSBaIxlVoDNIZ+jydV859M2TMIFotHUeqZQ3PP
+	 OHV7dM+fdzBdfBz/LoT9boa1R2O17xvpwIjOGSSzqSpQrAHB5MMiZHdJynooDtqDp54EP
+	 TchxSz09IzZFsfS9/Zsjd5HAsxsU+8KoAs9Zy5qqHq+P0Dg9VQ4dxycg5FtOlTw2hYlHs
+	 m/7LW6iwxNcr7nuaDnsVS+pVQ8biWZgAAhiZr8lTEOhjO7bf/kNl771NIY0O4wg/Lug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nwD7cfYQ;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoqdVvXB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B747B606A32D;
-	Tue,  8 Dec 2026 17:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B747B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A2F606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 17:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nwD7cfYQ
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jkQnq5lcnzKpKS;
-	Tue, 08 Dec 2026 18:24:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796750687;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=dAR63Vbz/MvQQQnSpJNkItEzgjA3M1/IvB5FJnsBLA8=;
-	b=nwD7cfYQGvarrzoufV6WCGCXw1JoOPLyrh3SBUkmaGQ7ZmdyBtfDpMhC5Fhja7/j0pNihF
-	ob39tyjcpE4XW/DUuINMN4BApQWtfzhUkFNPBx92jId44l9vuTGCqE3QG2l7qLfmT0Fr7X
-	8kLgCtbvXMdWdCp5OCpVOu0g1aELPTdhaj/RwqZ4h2H+PyPX5UDg9ltFONY1uZbkb/dwgy
-	PPjXNg90eiT7T2j7UOkjq+zSB4gKTUikV+41AVCbR4++vht3zc4wEdamfnZcWv3O0KqqWA
-	6EoCGXB65AsoY0ejjs9GMAoBNNNl9lvLOixR3lcTxUjy51ml88agRj9mYBuEJQ==
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	Neo Chang <YLCHANG2@nuvoton.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: nau8310: remove unused variable
-Date: Tue,  8 Dec 2026 18:23:50 +0100
-Message-ID: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoqdVvXB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206D01F00936;
+	Tue,  8 Dec 2026 17:31:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796751080;
+	bh=p/Fk8hmixjzr5YD9aQ15pmsMEr1Fw5G4LMQPj3TGzhk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YoqdVvXBpUFbGFVsPHVc08CgbAfaLjcc1Bv7MdVAfc1L58CSEYRj1cVeqoB9VI8el
+	 6CU0jFDP/DTzS33z6BtVfdqttIbHpdECwYRQDQRztWLcqZ6Tmd2n49HjcsjvGF4nHx
+	 dIHiz0x8tF8BotopC7wxwPRhuCTaRgeBmcXjsZpKUqTmG+EfjVc4RsXFnXhU3sA7c/
+	 9tLWXDGAryoPcZEddp9xRm8tDrZMBVhwSAt91TikMpH3bCus5wiX4VMV1i1+1nP1tU
+	 whEoBbslHNwDPSm7h0WJIxsxZgOxz7R8gQT38iZ/MDgM1GmJ+Pueofg6++9sCu0p1Q
+	 nBiRY59cDyyiQ==
+Message-ID: <sashiko-outbox-257179@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: codecs: nau8310: remove unused variable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Manuel Ebner" <manuelebnerli@mailbox.org>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
+References: <20261208172350.2308855-2-manuelebnerli@mailbox.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,39 +59,50 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: yt9ih7633g76r7ydimgh6wxqcmqtkbuc
-X-MBO-RS-ID: d58a5fee945e882abad
+Date: Tue, 08 Dec 2026 17:31:19 +0000
 
-Remove unused variable ret. Reported by coccicheck.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: nau8310: bare return in int nau8310_dsp_fw_load() breaks
+  build
+--
 
-CC: Neo Chang <YLCHANG2@nuvoton.com>
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
----
- sound/soc/codecs/nau8310.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+commit b664c2f2a8489af9fe55ebe21248814d2559a0df
+Author: Manuel Ebner <manuelebnerli@mailbox.org>
 
-diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
-index 257b538f6b..3351522dcf 100644
---- a/sound/soc/codecs/nau8310.c
-+++ b/sound/soc/codecs/nau8310.c
-@@ -1311,7 +1311,6 @@ void nau8310_software_reset(struct regmap *regmap)
- 
- static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
- {
--	int ret = 0;
- 	struct snd_soc_component *cp = snd_soc_dapm_to_component(nau8310->dapm);
- 
- 	snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
-@@ -1323,7 +1322,7 @@ static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
- 	nau8310->load_fw_done = false;
- 	schedule_work(&nau8310->load_fw_work);
- 
--	return ret;
-+	return;
- }
- 
- static void nau8310_load_fw_work(struct work_struct *work)
--- 
-2.56.0
+ASoC: codecs: nau8310: remove unused variable
 
+This commit removes the unused local variable ret from
+nau8310_dsp_fw_load() and replaces "return ret;" with "return;".
+
+> diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
+> index 257b538f6b145..3351522dcf307 100644
+> --- a/sound/soc/codecs/nau8310.c
+> +++ b/sound/soc/codecs/nau8310.c
+> @@ -1311,7 +1311,6 @@ void nau8310_software_reset(struct regmap *regmap)
+> =20
+>  static int nau8310_dsp_fw_load(struct nau8310 *nau8310)
+>  {
+> -	int ret =3D 0;
+>  	struct snd_soc_component *cp =3D snd_soc_dapm_to_component(nau8310->dap=
+m);
+> =20
+>  	snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
+> @@ -1323,7 +1322,7 @@ static int nau8310_dsp_fw_load(struct nau8310 *nau8=
+310)
+>  	nau8310->load_fw_done =3D false;
+>  	schedule_work(&nau8310->load_fw_work);
+> =20
+> -	return ret;
+> +	return;
+>  }
+
+[Severity: High]
+Does this bare return break the build?  nau8310_dsp_fw_load() returns
+int, so returning without a value fails compilation under
+-Werror=3Dreturn-type.  Since nau8310_codec_probe() and nau8310_resume()
+both check the return value, this should return 0 instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208172350.2308=
+855-2-manuelebnerli@mailbox.org?part=3D1
