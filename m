@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796758589;
-	b=GarvQW1hVvKDA05l93qiJpWVzaP+c4S/jVybSml6XfgMJDpgppKIkJAxFypEo21tHHEg
-	 HI7rjfQVQVrdOfJPMV0CZ4cTRdWkpAHdCvynb3Ld7UU642eGpilcZih3vWTFsDaMafBuu
-	 63a0dwR19/kmdTahGdBh/gWPiM/7u9gOL0RYiiesng7x8rLiFzqLxxB2IMu6vEGHcF637
-	 cokePMW/UhZv0gMQ9Xw9fUclN6teR2QMb80nEWNJefKsB8Qu3Mv5eTbl9WF6XNIYXrb8e
-	 WEy12DNm26FX5ckTf7PiW/p9ClvC3pbKLpYKrm0z3U/i5//8v4+wSaf1ulMVcG/mTPQ==
+	b=1ojv2DUawWxzDRUfZYUXPJDMbCGJdaM93M/eVkfU/ulb/8xKmxn8wlm4ulfzX0LIMdjy
+	 SG6Z6vezPeDQVArz5O8fPR8ifNzeKeE9hjqGBF0ppT0uKoBlXiW+vTwG/VV/BExG8j575
+	 TyYIP2xlFBExC8VEQxqctkt4ThMd3z8okyzPHLn/5/8HXzTNkDvBmQOYz3jkupqp+qcTH
+	 LpRjKwViBEE7BsWDBpjlaLGoYSLCs419EfkhGDs1hVvR2D6iM7YDvNybExSIPhc5GF4yk
+	 MeQMY/KwmIc0XhH/1cEDz7IjU+r1GcFIgk/Y+UJL7Qc7lW9udnoUKKfvEEHXTawj5UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796758589;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=AyDcjvJpPNoMi4UTfIwU9vtVXLY4OuRobLz/ICjMw2k=;
-	b=C+EinRj1cIvPFNk4HVwo38l1AX1NrD8j510wi8BNqZJPAkjpJMWca+VgpXRG0u7FdWOC
-	 MwXO9+bgbdbQFyzBf5IhkseWzX/l4R9dIVMCf3ts5pNYs9+/MUDKzSvM9krIVIRtEbPlY
-	 leU5Nahij3fL3hzO292NgExGZLGVpuMPNAs6NAHrcDSeAufdawkj6ZmzT+ivTlQc6RsSd
-	 Zx1k8MzWvsnOqIhBpib+sHW/aw/XXqaSS/tq7cHRC+3/fq5Brln4O1lPkuUjyC9ZauzDQ
-	 zUexz0rqEI0bFebeDAGGXxG+hMPlcneJPGQ/gtn2Jy+PmkpTzjMBwjIRQB6VJKu8X2w==
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Flag;
+	bh=9vi6TQ49dSgd5LVfHXK2R0mOq64UBSyzXJfHrEjuE2c=;
+	b=E3WvgkG+Dp0ZS9B3+i4NF94Guq0A5ggW4RoKqIb8eSpnvRRld3LcChv+jit36KPlCUnZ
+	 CvZ6v8u3U1BITsDkylhq7bcYzFLuHmO7WBVBwsWwDQip6SXocHNFUo09ke2oS5T7VQJhr
+	 VcErgRoVq/c/FPgor8D5nXpXjVPCVxhX9jsj7NMJml9dzGGp5EzBuWNCnkBtzPqzpNKMW
+	 na9QOgp0/xQ0zNt9EI7WsvaT+izz+nscpwklCmXWDDddketbTIuNAgUT7IFXvqSlWdEui
+	 hncclCRJzhaqkCI4rBDKbxZPAcHYNw40zjQm+EaG+CI3Vd6LFUeiY+ObogkOvzVpCNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BnKtAxR0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9igqHgC;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BnKtAxR0;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9igqHgC;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FqupSKyc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="W/hUtJS1";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FqupSKyc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="W/hUtJS1";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9AD606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A7C606A33A
 	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 19:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C9AD606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A7C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BnKtAxR0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9igqHgC;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BnKtAxR0;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9igqHgC
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FqupSKyc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W/hUtJS1;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FqupSKyc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W/hUtJS1
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D26BB33799;
+	by smtp-out2.suse.de (Postfix) with ESMTPS id D42B31FD9F;
 	Tue,  8 Dec 2026 19:36:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
 	t=1796758586; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AyDcjvJpPNoMi4UTfIwU9vtVXLY4OuRobLz/ICjMw2k=;
-	b=BnKtAxR0GPuM6RxxNRguKktiy1cKpEnYs1q+LMiYR3X42fe39nYvm6RsjBKiIFZmUHGJtX
-	QaxgUzGsN9VTHwS0js2VuN0D+oI9GmRIdA+ptMy0VUz3yDfXOS6MWwLEOf6xUIJ4/Fms8v
-	0eA+zqKLhaSt519ERjyeYbtj2KpM2Ko=
+	bh=9vi6TQ49dSgd5LVfHXK2R0mOq64UBSyzXJfHrEjuE2c=;
+	b=FqupSKycFISHLS4eR8SRqToD3Q1lOAlRusmGPwVblNvQ4EFJ87UiAJxo8+7yV+vkkgP4SG
+	iP9CF+SalYXpmWoYVmbP5d86QdAqJZdQKT4yLhXBVpANT2AnAWtOfjUPvNi5clI5oYRGA5
+	OnbDuM4/kVkOO8f/YkEnWgORK1tD/W8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
 	s=susede2_ed25519; t=1796758586;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AyDcjvJpPNoMi4UTfIwU9vtVXLY4OuRobLz/ICjMw2k=;
-	b=t9igqHgCP4NuswnQ/PRFjIKesj+qRCiGnzSmk5/KNXdHjC0WhWBichUM3KXkJr9xlIw2Em
-	sQxCpWIiQPRUPzCg==
-Authentication-Results: smtp-out1.suse.de;
+	bh=9vi6TQ49dSgd5LVfHXK2R0mOq64UBSyzXJfHrEjuE2c=;
+	b=W/hUtJS1T1NBiR0YRtJaicJmH13kRNqQdAGBAlW9GzCe+0XUBA6ZRQQ/ECZXm1qjamt9SI
+	8q6/bDO0XXVlHxBQ==
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
 	t=1796758586; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AyDcjvJpPNoMi4UTfIwU9vtVXLY4OuRobLz/ICjMw2k=;
-	b=BnKtAxR0GPuM6RxxNRguKktiy1cKpEnYs1q+LMiYR3X42fe39nYvm6RsjBKiIFZmUHGJtX
-	QaxgUzGsN9VTHwS0js2VuN0D+oI9GmRIdA+ptMy0VUz3yDfXOS6MWwLEOf6xUIJ4/Fms8v
-	0eA+zqKLhaSt519ERjyeYbtj2KpM2Ko=
+	bh=9vi6TQ49dSgd5LVfHXK2R0mOq64UBSyzXJfHrEjuE2c=;
+	b=FqupSKycFISHLS4eR8SRqToD3Q1lOAlRusmGPwVblNvQ4EFJ87UiAJxo8+7yV+vkkgP4SG
+	iP9CF+SalYXpmWoYVmbP5d86QdAqJZdQKT4yLhXBVpANT2AnAWtOfjUPvNi5clI5oYRGA5
+	OnbDuM4/kVkOO8f/YkEnWgORK1tD/W8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
 	s=susede2_ed25519; t=1796758586;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AyDcjvJpPNoMi4UTfIwU9vtVXLY4OuRobLz/ICjMw2k=;
-	b=t9igqHgCP4NuswnQ/PRFjIKesj+qRCiGnzSmk5/KNXdHjC0WhWBichUM3KXkJr9xlIw2Em
-	sQxCpWIiQPRUPzCg==
+	bh=9vi6TQ49dSgd5LVfHXK2R0mOq64UBSyzXJfHrEjuE2c=;
+	b=W/hUtJS1T1NBiR0YRtJaicJmH13kRNqQdAGBAlW9GzCe+0XUBA6ZRQQ/ECZXm1qjamt9SI
+	8q6/bDO0XXVlHxBQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4788A13A22;
-	Tue,  8 Dec 2026 19:36:26 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DB7A813A01;
+	Tue,  8 Dec 2026 19:36:25 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id o38MNThcGGsSYgAAD6G6ig:T10
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 19:36:26 +0000
+	id o38MNThcGGsSYgAAD6G6ig:T7
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 19:36:25 +0000
 From: Takashi Iwai <tiwai@suse.de>
 To: linux-sound@vger.kernel.org
-Subject: [PATCH v5 09/12] ALSA: pcm: oss: Use snd_pcm_lib_get_and_xfer() for snd_pcm_oss_sync()
-Date: Tue,  8 Dec 2026 20:36:18 +0100
-Message-ID: <20261208193623.58899-10-tiwai@suse.de>
+Subject: [PATCH v5 06/12] ALSA: pcm: oss: Set DSP_CAP_MMAP only when mmap-capable
+Date: Tue,  8 Dec 2026 20:36:15 +0100
+Message-ID: <20261208193623.58899-7-tiwai@suse.de>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208193623.58899-1-tiwai@suse.de>
 References: <20261208193623.58899-1-tiwai@suse.de>
@@ -113,8 +113,6 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
 X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -136,33 +134,55 @@ X-Spamd-Result: default: False [-11.80 / 50.00];
 	TO_DN_NONE(0.00)[];
 	RCVD_TLS_ALL(0.00)[]
 X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-The silencing in snd_pcm_oss_sync() used snd_pcm_lib_write() and
-*_writev() helpers, but those don't take the proper buffer_access
-locking.  Replace with the new snd_pcm_lib_get_and_xfer() helper that
-does both locking and transfer.
+PCM OSS layer sets DSP_CAP_MMAP bit unconditionally for now, but this
+should have been advertised only when the mmap is supported by the
+hardware driver.  Clear the flag if runtime->info doesn't tell the
+capabilities.
+
+Also, add the sanity check of SNDRV_PCM_INFO_MMAP, too.  It's not
+always guaranteed that SNDRV_PMC_INFO_MMAP is set together with
+SNDRV_PCM_INFO_MMAP_VALID.
+
+This can't be a perfect check (and it's almost impossible to get the
+perfect mmap capability check at the early open phase due to the
+design of hw_params), so it's seen as a best effort to improve the
+current situation.
 
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 ---
- sound/core/oss/pcm_oss.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/core/oss/pcm_oss.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 10db15879311..a973ce5c754f 100644
+index 15abbe4caa0f..a04425f0e0d9 100644
 --- a/sound/core/oss/pcm_oss.c
 +++ b/sound/core/oss/pcm_oss.c
-@@ -1720,9 +1720,9 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_file *pcm_oss_file)
- 		if (size > 0) {
- 			size = runtime->period_size - size;
- 			if (runtime->access == SNDRV_PCM_ACCESS_RW_INTERLEAVED)
--				snd_pcm_lib_write(substream, NULL, size);
-+				snd_pcm_lib_get_and_xfer(substream, NULL, true, size, false);
- 			else if (runtime->access == SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
--				snd_pcm_lib_writev(substream, NULL, size);
-+				snd_pcm_lib_get_and_xfer(substream, NULL, false, size, false);
- 		}
- unlock:
- 		mutex_unlock(&runtime->oss.params_lock);
+@@ -2046,6 +2046,12 @@ static int snd_pcm_oss_get_caps1(struct snd_pcm_substream *substream, int res)
+ 			res &= ~DSP_CAP_REALTIME;
+ 	}
+ #endif
++
++	if (!(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP) ||
++	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP_VALID) ||
++	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_INTERLEAVED))
++		res &= ~DSP_CAP_MMAP;
++
+ 	return res;
+ }
+ 
+@@ -2944,7 +2950,8 @@ static int snd_pcm_oss_mmap(struct file *file, struct vm_area_struct *area)
+ 	if (substream == NULL)
+ 		return -ENXIO;
+ 	runtime = substream->runtime;
+-	if (!(runtime->info & SNDRV_PCM_INFO_MMAP_VALID))
++	if (!(runtime->info & SNDRV_PCM_INFO_MMAP) ||
++	    !(runtime->info & SNDRV_PCM_INFO_MMAP_VALID))
+ 		return -EIO;
+ 	if (runtime->info & SNDRV_PCM_INFO_INTERLEAVED)
+ 		runtime->access = SNDRV_PCM_ACCESS_MMAP_INTERLEAVED;
 -- 
 2.53.1
 
