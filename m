@@ -1,108 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739725;
-	b=N/XjFl9ZDV7yIHVwLh27wx9jyKsyv1WDJqvSkHckEDcXb7dRdIbeJ+6ccDBSJvPYeA5Q
-	 v3CmFMby8V3aL7G0IEQ9u3dUg/kBpB2V4seFLWSqGSs510NvofCGyhrbSGRJTvQJkdVcP
-	 Lw+pe72SQm3x9qlid6tuS1xqIXnmSEoZVz9YPN0tiW8Bpjtqmbs9vTkpup3d0xsaJCFxp
-	 ysaREOIEYMYoV8H3HNAvmEWeYKu5UBxa9BbUXq7mBUwAGPJKskNMu+4G9FNp+SOWwzfKx
-	 FsDdrawC6z17VhLWcEonRsmtlF/deCtRdDLwUdTrf18BDAfbwPvLbVLq4ufn1X6D08g==
+	t=1796740566;
+	b=FubxbdCifq8vakqE6EPWFwIy1HJj8iGRKdEFtSL93/kV0M0Qz3z704jsmdxRs9o40Jaf
+	 eQeIagCICzrbgRpZw4M4Qv19bNUpKFSOfDsB47obFdcbjMpTqWoO5o4mSkMtCUX+De9fF
+	 ZLNBUJ9i2GQ93QDRh7FmbOBrO7WArr7mgPNQ2U1HvnHbqghSWn36gA/tk+EJNcV5sCJ41
+	 vcY5gDO2QTCSxAXSeWMB+OtOc37070QAHvj/ZsQxp/8YzCXZuGQXrsLbeD/0KzxYiq9Bt
+	 cLJd4bFvt46q2U3YdWHm8q1P/9E8t9pXVk8cHoDT2HSLwn/3T+r1RhCcQIQDRmF3cPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739725;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=tNCFK3Y36xwuz7yVhU/irujesZ723SN4v7syYXYiiU8=;
-	b=dnW31SBIHG9EGSCgL3QaHfLNO9OHfRPYZ0pNsafXplawOlzzf7GYmcwDGviNCU1jk0E+
-	 KGdP59R28qUf+JrgMXT/G9SCsRGVVx9MVqLIDg8OdYSCrYxxaKc+vvmP7W1w1SOPGb+uq
-	 pTnFqfnaFYQF5BgDFJW7TrbiddtkZatugGgsHOsU8QWxtrYcmua7aD4aiH5NkOjmLu3Kw
-	 +eufkwLje7ekXX5g0fspAYrNPHJoYNXUapd+jMIHb0UJdMnwLcj9Uden0bfhlTl8/8odS
-	 2PporCKKS29efErOL4EM1XWBwY4VVJlI9KKbnqMcULOYp+6gA7wJQlT/EEfFrwC0qnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740566;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=ErN8aXK0iidt4hYZNSmtA21jP4YklVewwK54jB9E+BQ=;
+	b=1ONQ4BmOQ2uMvdjN0Nkz/TIJ6t7vQZeyZZlRNWrq0euiLHBYXI3ti5eykx8/EEkClXEB
+	 BMFTJM+9CiYkUSLnzsjFesIc4Abp/1e3NQQj47fwxxe3B8YeE2BoI6pUWhHmI65cVlcEr
+	 PUYR7tZo5x10TVO+N7QwZbOVv+224p4ySKw/cSuxoDauoyyzez+BZWxWVXHJh6XLzz5Jr
+	 pyy2SlUlxbrX2hpYK0fdJmJ7qUXPuqDuHdpniOs/5xWEUjO0u9dt9yjcSSzswrhu2Szbq
+	 syG8mdsYihqDtl80eHicZELIgmTZfZJFLEr3QGe16OKPf/wot9dQ05e4VLk2Q1bPLSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Mx4t3UWD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="b/HyE7lf";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Mx4t3UWD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="b/HyE7lf";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qc22WoLc;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33CA606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 14:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33CA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E9B606A32F;
+	Tue,  8 Dec 2026 14:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E9B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Mx4t3UWD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=b/HyE7lf;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Mx4t3UWD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=b/HyE7lf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3181121E16;
-	Tue,  8 Dec 2026 14:22:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796739721; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tNCFK3Y36xwuz7yVhU/irujesZ723SN4v7syYXYiiU8=;
-	b=Mx4t3UWDoEHavDa6XkFQN1voCJQ7ZALavW75eJ63HEQdlkXbdselhMytlj4Q3TNbu3K93k
-	Zfi4wWUJcVLNoTwIu/Im4ygQhI1Cmam4mRgNu/QqVnxKoWEX1Gb/Dw3BZQIZ0SgU6kjBld
-	o4/XUCdNyR3GGbGMO8CaHlo4OKKHgAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796739721;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tNCFK3Y36xwuz7yVhU/irujesZ723SN4v7syYXYiiU8=;
-	b=b/HyE7lfAgZMqoGWH6TIbBusxOrZx90wsgxsYVjRHA7+Ply4wSNg3SI0Ej4LWPlWQTWpBM
-	dyA3LLQE1J5gk8CQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796739721; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tNCFK3Y36xwuz7yVhU/irujesZ723SN4v7syYXYiiU8=;
-	b=Mx4t3UWDoEHavDa6XkFQN1voCJQ7ZALavW75eJ63HEQdlkXbdselhMytlj4Q3TNbu3K93k
-	Zfi4wWUJcVLNoTwIu/Im4ygQhI1Cmam4mRgNu/QqVnxKoWEX1Gb/Dw3BZQIZ0SgU6kjBld
-	o4/XUCdNyR3GGbGMO8CaHlo4OKKHgAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796739721;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tNCFK3Y36xwuz7yVhU/irujesZ723SN4v7syYXYiiU8=;
-	b=b/HyE7lfAgZMqoGWH6TIbBusxOrZx90wsgxsYVjRHA7+Ply4wSNg3SI0Ej4LWPlWQTWpBM
-	dyA3LLQE1J5gk8CQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0B605134C6;
-	Tue,  8 Dec 2026 14:22:01 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id x1cSFIgSGGsHHQAAD6G6ig:T10
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 14:22:01 +0000
-From: Takashi Iwai <tiwai@suse.de>
-To: linux-sound@vger.kernel.org
-Subject: [PATCH v5 09/11] ALSA: pcm: oss: Fix races at preparing substreams
-Date: Tue,  8 Dec 2026 15:21:50 +0100
-Message-ID: <20261208142155.2730929-10-tiwai@suse.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208142155.2730929-1-tiwai@suse.de>
-References: <20261208142155.2730929-1-tiwai@suse.de>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qc22WoLc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=ErN8aXK0iidt4hYZNSmtA21jP4YklVewwK54jB9E+BQ=; b=qc22WoLc0bMRea7qyN1wW4FFd7
+	htyzv0XYN7YFO+i9wlKSwAojNP5pLVrrWHWjAhdfb304Ao4M8gpu6qeHyTgcIwcnbFDXKGHoG7YIU
+	hIqnkHglA3qW2DMoEVVgAKL1rWzF5izgJbrCh/hx1U++D7nuKpyRHRklzSfHqvA4r8sxiH5RPB8R8
+	wUeQec/YJys9npk6bIQUuzj8BdErXxwO6aDLGU7P+iH37LpawpvPdDSVp+lN4fdygR4r0ZwPZnuiS
+	Vv+epEpO7dJAXLxExqg9K7p8LXRAH6dj918Hm+ois4ACThs4DLffDu0kreYR1/9CjjbLKOsoPsy8u
+	rt8Quo7A==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <fourdollars@debian.org>)
+	id 1xawIQ-006Fxg-1B;
+	Tue, 08 Dec 2026 14:35:58 +0000
+From: Shih-Yuan Lee <fourdollars@debian.org>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Andrea Righi <arighi@nvidia.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shih-Yuan Lee <fourdollars@debian.org>
+Subject: [PATCH v2 0/2] ALSA: hda/cs420x: MacBook8,1 speakers and headset mic
+Date: Tue,  8 Dec 2026 22:35:46 +0800
+Message-Id: <20261208143548.7333-1-fourdollars@debian.org>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -113,428 +70,103 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.995];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_ONE(0.00)[1];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
+X-Debian-User: fourdollars
 
-snd_pcm_oss_make_ready() still has a small race window between
-snd_pcm_oss_change_params() and snd_pcm_oss_prepare() calls, as the
-runtime->oss.params_lock is taken separately at each place.  So it's
-still possible that an unexpected state change is sneaked in between
-those calls.
+This series adds audio support for the 12-inch MacBook (MacBook8,1,
+codec SSID 106b:6400, Cirrus Logic CS4208), which currently has no
+working internal speakers or headset microphone on mainline.
 
-Also, some ioctls manipulate or refer to runtime->oss.* attributes
-without locking and/or calling the PCM trigger outside the lock, which
-might lead to unexpected state changes, too.
+Patch 1 adds a CS4208_MB81 fixup for the four MAX98357B TDM speaker
+amplifiers (digital pin 0x1d / converter 0x0a, enabled via GPIO0), with
+a { FL, FR, NA, NA } channel map and GPIO0 automute on headphone
+plug/unplug.
 
-For covering those, in this patch, we apply runtime->oss.params_lock
-more widely; namely,
+Patch 2 adds 4-pole TRRS headset mic support.  Pin 0x18 has no
+mechanical jack sense, so CTIA/OMTP/3-pole polarity is detected with the
+CS4208 HS3/HS4 impedance detector and routed via NID 0x24 CIR 0x1a.
 
-- The calls of snd_pcm_oss_make_ready() are changed to
-  snd_pcm_oss_make_ready_locked() in the params_lock, as done for each
-  ioctl handlers like snd_pcm_oss_post(), snd_pcm_oss_sync(), etc.
-- SNDRV_PCM_IOCTL_START and SNDRV_PCM_IOCTL_DROP ioctl calls and
-  parameter are done in a single lock.
-- Reduce the unnecessary uses of mutex_lock_interruptible() and use
-  more guard(), instead.
+Changes since v1 [1]:
 
-Fixes: 02a5d6925cd3 ("ALSA: pcm: Avoid potential races between OSS ioctls and read/write")
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
----
- sound/core/oss/pcm_oss.c | 176 +++++++++++++++++----------------------
- 1 file changed, 78 insertions(+), 98 deletions(-)
+ - Patch 1: Pin runtime PM with CLASS(snd_hda_power_pm, pm)(codec)
+   before taking mb81->gpio_mutex in cs4208_mb81_update_gpio() to fix
+   the runtime PM <-> gpio_mutex lock inversion / deadlock reported by
+   Sashiko AI review and confirmed by Andrea Righi.
+ - Both patches: Add Tested-by: Andrea Righi <arighi@nvidia.com>
+   (independently verified on another MacBook8,1, Early 2015, Core
+   M-5Y31, CS4208).
+ - Rebased onto tiwai/sound master (989f9fa70f46) so the series applies
+   cleanly on top of the MacBookPro 11,1 CS4208 quirk (0x106b:0x5d00).
 
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 7179daadf5b4..09a697291431 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -1097,21 +1097,6 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream,
- 	return err;
- }
- 
--/* this one takes the lock by itself */
--static int snd_pcm_oss_change_params(struct snd_pcm_substream *substream)
--{
--	struct snd_pcm_runtime *runtime = substream->runtime;
--	int err;
--
--	if (mutex_lock_interruptible(&runtime->oss.params_lock))
--		return -ERESTARTSYS;
--
--	err = snd_pcm_oss_change_params_locked(substream,
--					       !!atomic_read(&substream->mmap_count));
--	mutex_unlock(&runtime->oss.params_lock);
--	return err;
--}
--
- static int snd_pcm_oss_get_active_substream(struct snd_pcm_oss_file *pcm_oss_file, struct snd_pcm_substream **r_substream)
- {
- 	int idx, err;
-@@ -1123,8 +1108,10 @@ static int snd_pcm_oss_get_active_substream(struct snd_pcm_oss_file *pcm_oss_fil
- 			continue;
- 		if (asubstream == NULL)
- 			asubstream = substream;
-+		guard(mutex)(&substream->runtime->oss.params_lock);
- 		if (substream->runtime->oss.params) {
--			err = snd_pcm_oss_change_params(substream);
-+			err = snd_pcm_oss_change_params_locked(substream,
-+							       !!atomic_read(&substream->mmap_count));
- 			if (err < 0)
- 				return err;
- 		}
-@@ -1163,28 +1150,6 @@ static int snd_pcm_oss_prepare(struct snd_pcm_substream *substream)
- 	return 0;
- }
- 
--static int snd_pcm_oss_make_ready(struct snd_pcm_substream *substream)
--{
--	struct snd_pcm_runtime *runtime;
--	int err;
--
--	runtime = substream->runtime;
--	if (runtime->oss.params) {
--		err = snd_pcm_oss_change_params(substream);
--		if (err < 0)
--			return err;
--	}
--	if (runtime->oss.prepare) {
--		if (mutex_lock_interruptible(&runtime->oss.params_lock))
--			return -ERESTARTSYS;
--		err = snd_pcm_oss_prepare(substream);
--		mutex_unlock(&runtime->oss.params_lock);
--		if (err < 0)
--			return err;
--	}
--	return 0;
--}
--
- /* call with params_lock held */
- static int snd_pcm_oss_make_ready_locked(struct snd_pcm_substream *substream)
- {
-@@ -1588,13 +1553,12 @@ static int snd_pcm_oss_reset(struct snd_pcm_oss_file *pcm_oss_file)
- 		if (!substream)
- 			continue;
- 		runtime = substream->runtime;
-+		guard(mutex)(&runtime->oss.params_lock);
- 		snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DROP, NULL);
--		mutex_lock(&runtime->oss.params_lock);
- 		runtime->oss.prepare = 1;
- 		runtime->oss.buffer_used = 0;
- 		runtime->oss.prev_hw_ptr_period = 0;
- 		runtime->oss.period_ptr = 0;
--		mutex_unlock(&runtime->oss.params_lock);
- 	}
- 	return 0;
- }
-@@ -1605,14 +1569,15 @@ static int snd_pcm_oss_post(struct snd_pcm_oss_file *pcm_oss_file)
- 	int err;
- 
- 	substream = pcm_oss_file->streams[SNDRV_PCM_STREAM_PLAYBACK];
--	if (substream != NULL) {
--		err = snd_pcm_oss_make_ready(substream);
--		if (err < 0)
--			return err;
--		snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_START, NULL);
--	}
-+	if (!substream)
-+		return 0;
-+	guard(mutex)(&substream->runtime->oss.params_lock);
-+	err = snd_pcm_oss_make_ready_locked(substream);
-+	if (err < 0)
-+		return err;
- 	/* note: all errors from the start action are ignored */
- 	/* OSS apps do not know, how to handle them */
-+	snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_START, NULL);
- 	return 0;
- }
- 
-@@ -1678,11 +1643,11 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_file *pcm_oss_file)
- 	substream = pcm_oss_file->streams[SNDRV_PCM_STREAM_PLAYBACK];
- 	if (substream != NULL) {
- 		runtime = substream->runtime;
--		if (atomic_read(&substream->mmap_count))
--			goto __direct;
- 		if (mutex_lock_interruptible(&runtime->oss.buffer_lock))
- 			return -ERESTARTSYS;
- 		mutex_lock(&runtime->oss.params_lock);
-+		if (atomic_read(&substream->mmap_count))
-+			goto unlock;
- 		err = snd_pcm_oss_make_ready_locked(substream);
- 		if (err < 0)
- 			goto unlock;
-@@ -1725,37 +1690,38 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_file *pcm_oss_file)
- 		}
- unlock:
- 		mutex_unlock(&runtime->oss.params_lock);
--		mutex_unlock(&runtime->oss.buffer_lock);
- 		if (err < 0)
--			return err;
-+			goto error;
- 		/*
- 		 * finish sync: drain the buffer
- 		 */
--	      __direct:
- 		saved_f_flags = substream->f_flags;
- 		substream->f_flags &= ~O_NONBLOCK;
- 		err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DRAIN, NULL);
- 		substream->f_flags = saved_f_flags;
- 		if (err < 0)
--			return err;
-+			goto error;
- 		mutex_lock(&runtime->oss.params_lock);
- 		runtime->oss.prepare = 1;
- 		mutex_unlock(&runtime->oss.params_lock);
-+error:
-+		mutex_unlock(&runtime->oss.buffer_lock);
-+		if (err < 0)
-+			return err;
- 	}
- 
- 	substream = pcm_oss_file->streams[SNDRV_PCM_STREAM_CAPTURE];
- 	if (substream != NULL) {
--		err = snd_pcm_oss_make_ready(substream);
-+		runtime = substream->runtime;
-+		guard(mutex)(&runtime->oss.params_lock);
-+		err = snd_pcm_oss_make_ready_locked(substream);
- 		if (err < 0)
- 			return err;
--		runtime = substream->runtime;
- 		err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DROP, NULL);
- 		if (err < 0)
- 			return err;
--		mutex_lock(&runtime->oss.params_lock);
- 		runtime->oss.buffer_used = 0;
- 		runtime->oss.prepare = 1;
--		mutex_unlock(&runtime->oss.params_lock);
- 	}
- 	return 0;
- }
-@@ -2084,7 +2050,7 @@ static int snd_pcm_oss_set_trigger(struct snd_pcm_oss_file *pcm_oss_file, int tr
- {
- 	struct snd_pcm_runtime *runtime;
- 	struct snd_pcm_substream *psubstream = NULL, *csubstream = NULL;
--	int err, cmd;
-+	int err = 0, cmd;
- 
- #ifdef OSS_DEBUG
- 	pr_debug("pcm_oss: trigger = 0x%x\n", trigger);
-@@ -2093,24 +2059,29 @@ static int snd_pcm_oss_set_trigger(struct snd_pcm_oss_file *pcm_oss_file, int tr
- 	psubstream = pcm_oss_file->streams[SNDRV_PCM_STREAM_PLAYBACK];
- 	csubstream = pcm_oss_file->streams[SNDRV_PCM_STREAM_CAPTURE];
- 
-+	if (psubstream)
-+		mutex_lock(&psubstream->runtime->oss.params_lock);
-+	if (csubstream)
-+		mutex_lock_nested(&csubstream->runtime->oss.params_lock,
-+				  SINGLE_DEPTH_NESTING);
-+
- 	if (psubstream) {
--		err = snd_pcm_oss_make_ready(psubstream);
-+		err = snd_pcm_oss_make_ready_locked(psubstream);
- 		if (err < 0)
--			return err;
-+			goto error;
- 	}
- 	if (csubstream) {
--		err = snd_pcm_oss_make_ready(csubstream);
-+		err = snd_pcm_oss_make_ready_locked(csubstream);
- 		if (err < 0)
--			return err;
-+			goto error;
- 	}
--      	if (psubstream) {
--      		runtime = psubstream->runtime;
-+
-+	if (psubstream) {
-+		runtime = psubstream->runtime;
- 		cmd = 0;
--		if (mutex_lock_interruptible(&runtime->oss.params_lock))
--			return -ERESTARTSYS;
- 		if (trigger & PCM_ENABLE_OUTPUT) {
- 			if (runtime->oss.trigger)
--				goto _skip1;
-+				goto skip_p;
- 			if (atomic_read(&psubstream->mmap_count))
- 				snd_pcm_oss_simulate_fill(psubstream,
- 						get_hw_ptr_period(runtime));
-@@ -2119,48 +2090,47 @@ static int snd_pcm_oss_set_trigger(struct snd_pcm_oss_file *pcm_oss_file, int tr
- 			cmd = SNDRV_PCM_IOCTL_START;
- 		} else {
- 			if (!runtime->oss.trigger)
--				goto _skip1;
-+				goto skip_p;
- 			runtime->oss.trigger = 0;
- 			runtime->start_threshold = runtime->boundary;
- 			cmd = SNDRV_PCM_IOCTL_DROP;
- 			runtime->oss.prepare = 1;
- 		}
-- _skip1:
--		mutex_unlock(&runtime->oss.params_lock);
--		if (cmd) {
--			err = snd_pcm_kernel_ioctl(psubstream, cmd, NULL);
--			if (err < 0)
--				return err;
--		}
-+
-+		err = snd_pcm_kernel_ioctl(psubstream, cmd, NULL);
-+		if (err < 0)
-+			goto error;
- 	}
-+
-+ skip_p:
- 	if (csubstream) {
-       		runtime = csubstream->runtime;
- 		cmd = 0;
--		if (mutex_lock_interruptible(&runtime->oss.params_lock))
--			return -ERESTARTSYS;
- 		if (trigger & PCM_ENABLE_INPUT) {
- 			if (runtime->oss.trigger)
--				goto _skip2;
-+				goto error;
- 			runtime->oss.trigger = 1;
- 			runtime->start_threshold = 1;
- 			cmd = SNDRV_PCM_IOCTL_START;
- 		} else {
- 			if (!runtime->oss.trigger)
--				goto _skip2;
-+				goto error;
- 			runtime->oss.trigger = 0;
- 			runtime->start_threshold = runtime->boundary;
- 			cmd = SNDRV_PCM_IOCTL_DROP;
- 			runtime->oss.prepare = 1;
- 		}
-- _skip2:
--		mutex_unlock(&runtime->oss.params_lock);
--		if (cmd) {
--			err = snd_pcm_kernel_ioctl(csubstream, cmd, NULL);
--			if (err < 0)
--				return err;
--		}
-+
-+		err = snd_pcm_kernel_ioctl(csubstream, cmd, NULL);
- 	}
--	return 0;
-+
-+ error:
-+	if (csubstream)
-+		mutex_unlock(&csubstream->runtime->oss.params_lock);
-+	if (psubstream)
-+		mutex_unlock(&psubstream->runtime->oss.params_lock);
-+
-+	return err;
- }
- 
- static int snd_pcm_oss_get_trigger(struct snd_pcm_oss_file *pcm_oss_file)
-@@ -2193,10 +2163,11 @@ static int snd_pcm_oss_get_odelay(struct snd_pcm_oss_file *pcm_oss_file)
- 	substream = pcm_oss_file->streams[SNDRV_PCM_STREAM_PLAYBACK];
- 	if (substream == NULL)
- 		return -EINVAL;
--	err = snd_pcm_oss_make_ready(substream);
-+	runtime = substream->runtime;
-+	guard(mutex)(&runtime->oss.params_lock);
-+	err = snd_pcm_oss_make_ready_locked(substream);
- 	if (err < 0)
- 		return err;
--	runtime = substream->runtime;
- 	if (runtime->oss.params || runtime->oss.prepare)
- 		return 0;
- 	err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DELAY, &delay);
-@@ -2221,15 +2192,14 @@ static int snd_pcm_oss_get_ptr(struct snd_pcm_oss_file *pcm_oss_file, int stream
- 	substream = pcm_oss_file->streams[stream];
- 	if (substream == NULL)
- 		return -EINVAL;
--	err = snd_pcm_oss_make_ready(substream);
--	if (err < 0)
--		return err;
- 	runtime = substream->runtime;
-+	mutex_lock(&runtime->oss.params_lock);
-+	err = snd_pcm_oss_make_ready_locked(substream);
-+	if (err < 0)
-+		goto unlock;
- 	if (runtime->oss.params || runtime->oss.prepare) {
- 		memset(&info, 0, sizeof(info));
--		if (copy_to_user(_info, &info, sizeof(info)))
--			return -EFAULT;
--		return 0;
-+		goto unlock;
- 	}
- 	if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DELAY, &delay);
-@@ -2245,7 +2215,7 @@ static int snd_pcm_oss_get_ptr(struct snd_pcm_oss_file *pcm_oss_file, int stream
- 		fixup = -runtime->oss.buffer_used;
- 	}
- 	if (err < 0)
--		return err;
-+		goto unlock;
- 	info.ptr = snd_pcm_oss_bytes(substream, runtime->status->hw_ptr % runtime->buffer_size);
- 	if (atomic_read(&substream->mmap_count)) {
- 		snd_pcm_sframes_t n;
-@@ -2272,6 +2242,10 @@ static int snd_pcm_oss_get_ptr(struct snd_pcm_oss_file *pcm_oss_file, int stream
- 			info.bytes = (runtime->oss.bytes + delay) & INT_MAX;
- 		}
- 	}
-+ unlock:
-+	mutex_unlock(&runtime->oss.params_lock);
-+	if (err < 0)
-+		return err;
- 	if (copy_to_user(_info, &info, sizeof(info)))
- 		return -EFAULT;
- 	return 0;
-@@ -2284,7 +2258,7 @@ static int snd_pcm_oss_get_space(struct snd_pcm_oss_file *pcm_oss_file, int stre
- 	snd_pcm_sframes_t avail;
- 	int fixup;
- 	struct audio_buf_info info;
--	int err;
-+	int err = 0;
- 
- 	if (_info == NULL)
- 		return -EFAULT;
-@@ -2293,10 +2267,12 @@ static int snd_pcm_oss_get_space(struct snd_pcm_oss_file *pcm_oss_file, int stre
- 		return -EINVAL;
- 	runtime = substream->runtime;
- 
-+	mutex_lock(&runtime->oss.params_lock);
- 	if (runtime->oss.params) {
--		err = snd_pcm_oss_change_params(substream);
-+		err = snd_pcm_oss_change_params_locked(substream,
-+						       !!atomic_read(&substream->mmap_count));
- 		if (err < 0)
--			return err;
-+			goto unlock;
- 	}
- 
- 	info.fragsize = runtime->oss.period_bytes;
-@@ -2335,6 +2311,10 @@ static int snd_pcm_oss_get_space(struct snd_pcm_oss_file *pcm_oss_file, int stre
- 		"pcm_oss: space: bytes = %i, fragments = %i, fragstotal = %i, fragsize = %i\n",
- 		info.bytes, info.fragments, info.fragstotal, info.fragsize);
- #endif
-+ unlock:
-+	mutex_unlock(&runtime->oss.params_lock);
-+	if (err < 0)
-+		return err;
- 	if (copy_to_user(_info, &info, sizeof(info)))
- 		return -EFAULT;
- 	return 0;
+[1] https://lore.kernel.org/linux-sound/20261201153214.25157-1-fourdollars@debian.org/
+
+Userspace needs a matching alsa-ucm-conf profile (SplitPCM to expose the
+4-channel TDM PCM as a stereo sink); I will send that once this is
+settled.  Background and reverse-engineering credits are in
+https://bugzilla.kernel.org/show_bug.cgi?id=110561 (Leif Liddy,
+Thomas Shirley, Zach Robinson and others).
+
+Questions for review:
+
+ - Patch 1 locks the "IEC958 Default PCM Playback Switch" read-only in
+   HDA_FIXUP_ACT_BUILD to stop analog playback from being mirrored onto
+   the 4-channel TDM converter.  Would you prefer a flag in
+   hda_gen_spec (e.g. no_share_spdif) that skips
+   snd_hda_create_spdif_share_sw() instead?
+ - Patch 2 calls snd_hda_gen_fix_pin_power() for pin 0x18, because
+   dyn_adc_switch does not propagate stream_enabled to the newly
+   selected input pin when switching an already open capture stream.
+   Should this be fixed in generic.c rather than worked around here?
+
+Known limitations: speaker protection (pin 0x22 IV-sense) is not
+implemented, so keep volume moderate.  Only MacBook8,1 was tested;
+MacBook9,1/10,1 share the hardware family but are not added.
+
+Testing, on a real MacBook8,1 (Ubuntu 7.0.0-44-generic, built as an
+out-of-tree module of this cs420x.c since no mainline kernel with this
+base is installed there), plus independent testing by Andrea Righi on a
+second MacBook8,1:
+
+ - Cold boot matches the quirk; speaker playback (4ch/44.1kHz/S16_LE
+   via UCM SplitPCM), headphone plug/unplug with GPIO0 automute,
+   internal mic, and TRRS headset mic hotplug all work.
+ - Runtime PM D3 -> D0 -> D3 transitions (with power_save=1) keep
+   runtime_usage balanced at 0, restore GPIO0/4/5, and work across S3
+   suspend/resume.  On this machine the codec does not wake the HDA link
+   from D3 on jack plug/unplug, hence cs_init() re-runs debounced
+   detection on resume.
+ - Caveat for S3: on this MacBook8,1 suspend/resume is only reliable
+   with three platform workarounds that are unrelated to this series:
+   the ACPI LID0 wakeup source is disabled (otherwise the machine
+   wakes again about 2 seconds after suspending with the lid open),
+   the WiFi/Bluetooth kernel modules are unloaded before suspending,
+   and my separate spi-pxa2xx patchset (currently under review) is
+   applied.  Without those, suspend/resume fails or wakes up
+   immediately regardless of this driver.
+ - Analog headphone playback (hw:PCH,0, 48/96 kHz S32_LE) leaves
+   converter 0x0a idle (stream=0).
+ - checkpatch.pl --strict is clean and W=1 builds with no warnings on
+   tiwai/sound master.
+ - The locking and runtime-PM interaction (hs_mutex and gpio_mutex vs.
+   runtime PM, mixer automute callbacks, unplug vs. resume, unsol vs.
+   resume) was modelled in SPIN and checked exhaustively (0 errors;
+   reproducing both the self-deadlock and AB-BA deadlock when the
+   CLASS(snd_hda_power_pm) guard is removed).
+
+Tool disclosure: I used an AI coding assistant for review feedback and
+iteration on the code and for drafting parts of the changelogs, and the
+SPIN model above was written with its help.  I reviewed and tested
+everything myself and take responsibility for the submission.
+
+Shih-Yuan Lee (2):
+  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+
+ Documentation/sound/hd-audio/models.rst |   2 +
+ sound/hda/codecs/cirrus/cs420x.c        | 756 +++++++++++++++++++++++-
+ 2 files changed, 752 insertions(+), 6 deletions(-)
+
+
+base-commit: 989f9fa70f465ec623af9fe0e5bcc4c643f55db1
 -- 
-2.53.0
+2.39.5
 
