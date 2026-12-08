@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747821;
-	b=Je0MZYvnR8OeHNSKtox+DofDP4Vmt4jTWWYkra7m1uYDrjGWFexeF/S17cdHrr6fgQKq
-	 WjjQshmv6aKfdtQs4DpxzJn9tTboQc/U1aqfYN8DTuQqxTF1dBQ225ttpyIBPTpbJ1Ywx
-	 ka9yhNwkO5AKdSdl7sp6I05LNJ04HPzbDd5m175UthyJi+jrwMsFFizr8xnhbwIWy6/up
-	 u7lylST120xclgHPZ4ewnI0Gdvrq99jFe7R6KQPAJS8IoAQKj6esCcit7XGqEE+W94HfK
-	 tG68VXOi1JLyaVoNmdo3JLGnCowfc+mZuuWIlKBLygjNx+R5E6uWtPps+Ah6q9yhfaw==
+	t=1796748260;
+	b=OM4+LeZRhqX1ug/L0m05wABgmVkf6e+XuOKrIE4DGPPv/SDtwdS4ASAT5RMCQrsjL2gq
+	 8LOV4BtnEwQmHt5560GInQMjfQpqtQMXyz6r6jD2+uZ13Daz5YSGT1pN+5AIZs6/Zd2dM
+	 iHUlTmZwNvusU3WGk4kQfJR42lpZHaa+XK2P3138NGVPe0xny0fmZFE2KIe0jCqhhoo2t
+	 X14Uy4GFrjREBI/yr+wlLvKujUy1pVgvwDxRjXE4EMpggtEvURdHdLrxYfxRgIi2/LFmO
+	 89mLFsv1Xl5DaOiGTs0XPU8/+4rY3fwPbTQ1ECmTWZEJR6bJTZYoTlho2ZEH0Xe64bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747821;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=8HP7h5xChKQ6KVJe4dux8JGHOTxz9fSVvwu93vnFBoc=;
-	b=oT1dKTGeEcuGRTK9+XWbw+sNmoeqnfyOIG+cteMwZBQDzk6CDpYCg+LPq/j9lTT2KZ0g
-	 ZW5MRnUrSD6VL+XNivt5CQROZOkOYEfswqxXIyT1u8CUgy2m84t7S0avEMUnQHZhy78Wk
-	 MFIdKyBVE6VqbPoMxvV1WjbqlE8NjmXvliu5GnjntnikZ3agxhZgYoAkgTJLggpSrqyJE
-	 QcqV1kY9dZm3vIGIYAmq+9sC8Thc1BpixzcDWaET/i+Fdl6km8Tl79JupPa9oAG59nV3a
-	 crJ/f8pAQ80BlgAk02MoOk9D9e+EqEZMdyqEH2geDOp+YtA0l5iAfzM06axCvl4CxSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748260;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xkV+iWl229y6nDyer7N/lWpTSHevIQ1xgJNGai5ON4M=;
+	b=btoEGn1+u/Rw8O5i6JWYOcNgVtfTz4kxe7/rGnIUMCZXtDBziKyKcUMSlX00CfIWjmzK
+	 /ejENTIfduB3OzhFilz51QiyzREdGYaf4Igl00S0Z0DUXSx2v9EwYSAlWGPowKso6FuZZ
+	 AXA3jpnhTU5xuFSEjV0vvY9XrQKTwMOhSG0ntllQJGrWBVSYg++mRW6bKW/fHotZRc3hA
+	 WQnZ2ao7PYSecdKRLN++mzabWuU+6zgpduZ+eh7HJPcI4Qbj6r9fSJevNLJw3O6wxdRNC
+	 irramAr55JR2Llefy7BrfgCF0s/jmDKsE4CeBcCvsj8MylOEVHWS4zyFyZjraU/zeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4er4668;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6rVlnTP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31224606A32D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 16:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CD3606A32D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 16:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4er4668
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 942FA1F00A04;
-	Tue,  8 Dec 2026 16:36:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6rVlnTP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FD81F0092B;
+	Tue,  8 Dec 2026 16:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747821;
-	bh=8HP7h5xChKQ6KVJe4dux8JGHOTxz9fSVvwu93vnFBoc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S4er4668CTN1uqDyE7OJ3ck16tDc0hG11QwjBFOQ8Y9jTc1tSOBp/y1tblIMw+vof
-	 YsLH5b6d69eqhahyKDRJgCMHZpI295a4NivaqGbqowIw90afCog/mI2luCSRVdR8Zv
-	 fNgE/irE3Fm0D1DeMWdYdvuSuhuwflRPNmzUUM7e/sp8VmmmlB+n9cqZe6BmWjT+qD
-	 FG+hhx4X1+Xge+B+3mV8aCXUXJvpopw3oA+JCUbCRz5h8XTCkBNlsPTzbyqHqRte93
-	 KOw9NyNW+FUuO7pQZM0+gtTLUqoREZp65EM9MOxDd0U/YaQxJkGi55jhkNnA78Pd8g
-	 4PdE8r8MfM4NA==
-Date: Tue, 8 Dec 2026 16:36:56 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Amelie Delaunay <amelie.delaunay@foss.st.com>,
-	phucduc.bui@gmail.com, olivier moysan <olivier.moysan@st.com>,
-	linux-sound@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 0/2] ASoC: stm32: spdifrx: Fix control capture error
- handling
-Message-ID: <3fd398db-43bb-4c58-b760-e557023e7963@sirena.org.uk>
+	s=k20260515; t=1796748260;
+	bh=xkV+iWl229y6nDyer7N/lWpTSHevIQ1xgJNGai5ON4M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N6rVlnTP+ChHltbZ2JvnbroYK+JJyaDJ9AG+3wDT5m5JuNH/F8mWRLBiCzuv31HML
+	 /CcEn2bWqxMVkPaEkhGMYOzqK7ImLfHUDCOr1GEktTm95Jykpu8nTTwm0uLZ0BUO5h
+	 CRlZOZPA8hz6iB0ieQS0gS1oamHsaNdBky9sQROlTHx0RpUjouPYNrvAW3D8KA48EG
+	 3QsUBDnOOBiztjocujFzalKpRbwQZ4nOmUoDQiFUmwiGV7RO7rwo1sC5VJbBVSze5N
+	 ApltnHXsahjK+W4YaosfPK7LGRH4HhZvHvQe2Vewa/bJ8SA/hhP8ZVr3E54U5u26Bs
+	 8ALLxGynjRpqw==
+Message-ID: <sashiko-outbox-257063@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] ASoC: stm32: spdifrx: Balance refcount on
+ control sync failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Olivier Moysan" <olivier.moysan@foss.st.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261208-upstream_spdifrx_patches-v2-2-a99668ea19f8@foss.st.com>
 References: <20261208-upstream_spdifrx_patches-v2-0-a99668ea19f8@foss.st.com>
+ <20261208-upstream_spdifrx_patches-v2-2-a99668ea19f8@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,39 +61,76 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kZ+aUrHxYsPUZgx6"
-Content-Disposition: inline
-In-Reply-To: <20261208-upstream_spdifrx_patches-v2-0-a99668ea19f8@foss.st.com>
-X-Cookie: Vax Vobiscum
+Date: Tue, 08 Dec 2026 16:44:19 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: stm32: spdifrx: refcount leak on trigger start sync
+  failure
+- [Low] ASoC: stm32: stm32_spdifrx_trigger() leaks refcount on
+  start_sync() error
+--
 
---kZ+aUrHxYsPUZgx6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 245b7b565fbed7e20602f0e0a4dcd90a2820c29d
+Author: Olivier Moysan <olivier.moysan@foss.st.com>
 
-On Tue, Dec 08, 2026 at 05:23:12PM +0100, Olivier Moysan wrote:
+ASoC: stm32: spdifrx: Balance refcount on control sync failure
 
-> Changes in v2:
-> - Fix sashiko issue "kclk disabled before DMA stop"
+This commit moves the spinlock guard and spdifrx->refcount increment
+before enabling IRQs in stm32_spdifrx_start_sync(), and routes
+synchronization errors in stm32_spdifrx_get_ctrl_data() through
+stm32_spdifrx_stop().
 
-Please submit an incremental change for this, I've already queued v1 for
-CI. =20
+> diff --git a/sound/soc/stm/stm32_spdifrx.c b/sound/soc/stm/stm32_spdifrx.c
+> index 59088e7159fff..a05febf817d54 100644
+> --- a/sound/soc/stm/stm32_spdifrx.c
+> +++ b/sound/soc/stm/stm32_spdifrx.c
+> @@ -322,16 +322,17 @@ static int stm32_spdifrx_start_sync(struct stm32_sp=
+difrx_data *spdifrx)
+>  {
+>  	int cr, cr_mask, imr, ret;
+> =20
+> +	guard(spinlock_irqsave)(&spdifrx->lock);
+> +
+> +	/* Callers always balance refcount with stm32_spdifrx_stop(). */
 
---kZ+aUrHxYsPUZgx6
-Content-Type: application/pgp-signature; name="signature.asc"
+[Severity: Low]
+Is this caller contract true for stm32_spdifrx_trigger()?
 
------BEGIN PGP SIGNATURE-----
+stm32_spdifrx_trigger() returns errors from stm32_spdifrx_start_sync()
+without calling stm32_spdifrx_stop().  On SNDRV_PCM_TRIGGER_RESUME,
+snd_soc_pcm_dai_trigger() skips rollback on the failing DAI and
+snd_pcm_undo_resume() skips suspend while the stream is not running.
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYMicACgkQJNaLcl1U
-h9D3QAf+K7rz0OnJ9/BBf8CuTmdk3R0FasmFkKOgLbvCY/FU6ZPt153vM9g8lUKQ
-3HqzeL0eEsDbZF7sIPk1tJfVgXCLvGDGDjBOTAsU1WOziOMR/t4I4tI4blQOxb5f
-1xjhPZ/BMZ+jJAjKyKLp82aEZOMgzR9pucGffA5fEiYcKsawZLmlpt/T9pdnHY8H
-uKnr7FLDLLBAc+ApGf+Sm7ElCENZZNzuCX2xT5Y7HubB0NqXkctKFxfVWa6dROe3
-n9DUJ+Cm7BnGcR4GJ8Ka54drqyE0/kuFYMyS9w1qKaneTmJ+Dqc429RTKXpEQ4SU
-fBGaNExoO7+Cw3ak8NF16/xqVIpYXg==
-=oUPq
------END PGP SIGNATURE-----
+A regmap failure there permanently leaks spdifrx->refcount, so later
+stm32_spdifrx_stop() calls can never disable the peripheral.
 
---kZ+aUrHxYsPUZgx6--
+> +	spdifrx->refcount++;
+> +
+>  	/* Enable IRQs */
+>  	imr =3D SPDIFRX_IMR_IFEIE | SPDIFRX_IMR_SYNCDIE | SPDIFRX_IMR_PERRIE;
+>  	ret =3D regmap_update_bits(spdifrx->regmap, STM32_SPDIFRX_IMR, imr, imr=
+);
+>  	if (ret)
+>  		return ret;
+
+[Severity: Medium]
+Can this early return leak spdifrx->refcount when called from
+stm32_spdifrx_trigger()?
+
+Previously, a regmap_update_bits() failure on STM32_SPDIFRX_IMR returned
+before incrementing spdifrx->refcount.  Now both STM32_SPDIFRX_IMR and
+STM32_SPDIFRX_CR failures return with spdifrx->refcount incremented.
+
+For linked PCM streams, snd_pcm_action_group() stops undoing before the
+failing stream and snd_soc_pcm_dai_trigger() skips unmarked DAIs, so
+stm32_spdifrx_stop() is never called.  This permanently leaks
+spdifrx->refcount and leaves SPDIFRX_IMR_OVRIE and SPDIFRX_CR_RXDMAEN set.
+
+Rolling back spdifrx->refcount and partial state inside
+stm32_spdifrx_start_sync() on error would avoid the leak without risking
+an underflow on unlinked start failures where snd_pcm_undo_start() runs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-upstream_s=
+pdifrx_patches-v2-0-a99668ea19f8@foss.st.com?part=3D2
