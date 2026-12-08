@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764141;
-	b=Gl7rTUzwn6qC6jgLBD9BG5nXpc94QiKZcKoWE8uRW9nhdgV5ZFJaeX2mKwQx0eqhGCly
-	 4gc5kBHY/1QwwGb3cPfbs8PyOzUoMj9acitWLvqTaC6hKtI4j6lqgl1tJ1n31feSLuZL5
-	 lsP3qSqklxVMK5iEmpcFE7tAK1wp8AfSnVID8hbcr1vJnpK6lZmSpnh4cz91/LpzUGy2K
-	 XFj39W+UI29ayTIk+4Twby6ESVKgQyHWAzaTRjambuo/Lz6fVe7yFspwhr9yx4YeYvqt2
-	 u5CmQmsD7vyo54W00DajHofSf4sN9ud9Mk9dHRANkqm1g2YUuT6K38GV31S/aIPpezQ==
+	t=1796765129;
+	b=YMDHrsyOT3IZmfkinn+/AJL5t4l1GEg15dUp6uJpaMRC1rBN9VpIBUVvZvZVL4yFfyoU
+	 h17bLsng7ibmWqcV86XiAWez3Jx/N/78fdNFC5hvFM+aaFC0dFMgkjGKJP/hmOBPb8/tk
+	 JuhRnwWbm4UxT9FJ0wkuAD9nT3sZG9hDJVWOmsfUmkAAWzuX/AwiZiCz4zekJxzCPq9Z2
+	 /2r2zJ753O7HFpD07N5mkCBwV9cDb5BCyVGZZe1GowXr0LkO3JMUwRm1s53ct3BnRtkll
+	 7twHHUYpheEvTpYeqD6lhlevVSbcViHhkfFmVO5tubIA/nTmO1T/Rfq+28NjapSUbug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764141;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
-	b=OiHa0SDhZF3lPtc3G0zdZYF0cLcqloLwSf7u+U7/N6OMNrwJ/nmopiuvNZ40gQGnyPcz
-	 Jmfr3wMxaaFy5HY9BS4Fp7vgZAL5utt9OqX0oiV3PvWXPUcnXcohGLcO+IPzwrdEmidPQ
-	 j8kw5j5WRsw9WY1D6tWhIxsT8FX37/4phhpKEk/Rkqz8YQns7GVrxg5IkfiXs59ACigYj
-	 dGg46z4rKmuBONVd2rWVAKK4qI/goS+SKSSfsHQb0LMHp4IBQrZCoWaKyKg7pKlqJ9PAx
-	 9EhRQ5zueO7aXgAr9UN89CVGQyE7BYxbpf/8UlfODegoS6fvdh1K+1SmMSOyZVKGugQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765129;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+sC0+DxTzJEqmFhWad8eOfRpFZHU8op7bzgDbf+1OVM=;
+	b=AlYRAPdAfQX/8/taJGkxAXwcohNckgjlKB8R0ixuMiVp+2s38ML1nNBF9M+GdhuZRyAW
+	 oX2Gu4sWyvoi7Q+XZP/qQbFxjxLHvEtdFn9CKxhpwRfJLO6c6OVG6KvHxp31WV1SpdTp+
+	 Ud7dNM6Z/4kk2CShAKCMkI5UOcchvH+Ox5h7D+wg+jgKKfiWmipb70rakZ8tOFZSBzUGA
+	 vs8Xiqrz09frzrwaasfaoUfujHvGg/2/ulGcLZz3OEU3A1txOGy6qdHh0ZlNDkWx76Ub4
+	 bLM1a0KQn2EPn8y0tl7wDkxPd62pd/JS9KMx70br9T9G3Zus/JAqhTh/02sBoJPmN/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG;
-	arc=none smtp.remote-ip=209.85.217.46
-Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WchVof1O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB40606A334
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 21:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB40606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53287606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 21:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG
-Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db06eacdd2so76074137.2
-        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 13:08:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796764139; x=1797368939; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
-        b=kICdO1dGcl3n79LR4cim7/0yiU9fSR4YNhb/EaubK/MqLhGFRdX3yCnC23oKmi2yNY
-         Z453WnMtgJhU9xqvtP5PycrCbssUBL5ayAEXgwKb/Nfr7u6rjuOv+Qxus/4zbSvAQop8
-         04qEeV2dmqFTcQDxH57Udaq28jjBRud9imx9o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764139; x=1797368939;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
-        b=MnYkqmJvbGTtKWQN3Hz+eMlVjTv7T6CXZenFzlUyvDCwRzPQ2RkEcO3ZIQQtCXUL5r
-         DBQkCc5qv3ywfDs0fGUG2880/G1Wo6LuiO9dmQUGUOUtmKlh0YgNlvt2PCZb7lXyH9+d
-         ai7hb+VMcqbOZDOBuRR5bBzhuyLTqGyzBoZE8Q4nXZ2CsjKwtgxrP9uBWYqcuY1/sjoF
-         mYTUJUQ6tP+GydBBSa9CgcL5VhcIdLS1f0eCskiQYjcbDI9O/OElX64SsnAXc1ijEOvi
-         gVi7fL7pFMHmwZRhHQ8qnhLK3sUp9c/xZFlLmYyI7rtL5ogHC9fH+DLdtkI3QIEQ9kzs
-         8P7Q==
-X-Gm-Message-State: AB4q+uHuQVFG2GL5mASJjTAO80QkwSH8TFuofi78hB5E3gj4TWn2u1nM
-	Ovv36O9Ai9453i8lOhvF+VH+oUlxSjvrQlIAKULO2+wmJYhMdF72WyDNJewgCvYyFA==
-X-Gm-Gg: AZFdTZe+Kjo6YJ4rU6qNgMcee3Y3gGwoCUoSatORSY6Me3aQPXeZ6xewO/oiG2Z7QST
-	39k/ZTho9uqRch1VNSL8mvaCpyXx90Q/Ia/y/2BShVpo5zRnUkZF4qX7X2VWZOulJmMXkYC2N1R
-	9crjlPj1i8W0blI0Tf4iWcJySZBmcCEYTLcsvxJwxBmw5sSsPESD88/YxyurmmM7fAoO2oycKgU
-	WBj8ZIKOQxmgVXe7CpCRUmXLl7mFQ36nrTUqKuwJc9F6mlWAqyrEdocCBz9nY+uvuOdOCgl4zEz
-	LoWyOkH2CNgJ7dZDdgkqT51Nyxw+xtzdybta/6QTeYsXwmj+lv68lvswJ6bTq8QNpbhK5rEtPM1
-	H+N5zWHR3LR8qthB1wxpcOAzv0bYbocdtoB3oqT5TlC5DDRxr8d7u4bGJlOBxbQ84IF1tiDrdBm
-	BSRZB2118CZfs76CtYyy6WScSSIf2CSJW+TpQVBAbkwcYpzwq+MtWc0UoxW+EB1h8O4lXEBCViS
-	AeIxCEacjeQntXvC30m1OxU8kGTZoPmRt7lxerpThGdHGOvB8odUS5zl31+Xwn4f2rT/gnt0Ymw
-	X2evHJcmXT3RO/QCc0DyQuHGG+nKd/HXHiXMMmAyZt/klBXbs3y1Rr71SUtngtHySHGnxIQWw6B
-	WFpRtr+y6ctCQMwC+jco=
-X-Received: by 2002:a05:6102:e14:b0:7db:1611:487f with SMTP id ada2fe7eead31-7db48fa0dc7mr329562137.23.1796764139004;
-        Tue, 08 Dec 2026 13:08:59 -0800 (PST)
-Received: from ripwilburliny3.c.googlers.com (237.250.145.34.bc.googleusercontent.com. [34.145.250.237])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4847de7esm263667137.4.2026.12.08.13.08.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:08:58 -0800 (PST)
-From: Steven 'Steve' Kendall <skend@chromium.org>
-Date: Tue, 08 Dec 2026 21:08:55 +0000
-Subject: [PATCH v3] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
- class on Gauteng W3S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WchVof1O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D841F0092B;
+	Tue,  8 Dec 2026 21:25:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796765128;
+	bh=+sC0+DxTzJEqmFhWad8eOfRpFZHU8op7bzgDbf+1OVM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WchVof1Ooquw5Mh48DU4LnEqENl2tzBw+tPcTXN8HDf9E7ISg3eR+YW5Q2TuW92c5
+	 5JoeVkhRnafs3sNUTaxLZx9IOXWFTdZZ+mlWe0XbiCsmZdy4JCuEE4rrdeuSm1QVsG
+	 6csTuItWKZ4ETSncpvceTo4q1fAfIuFQ72WV0fukYeKHaVGF/1c+oLw8GODmUCsPKD
+	 A2JYd+mtHJUFDxkiMkamUdcy/qU8p2dJm78OBKQVm2rcZbXEkHCQdirKKXJgEJmsD1
+	 nR+PqquYgRhTVppauJIeVa/HiBXdcQ84UcqeNGIyryVOBe5DItDlleC9m/aIaO9I/P
+	 iV7idyf5U3lEw==
+Message-ID: <sashiko-outbox-257506@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 06/12] ALSA: pcm: oss: Set DSP_CAP_MMAP only when
+ mmap-capable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261208193623.58899-7-tiwai@suse.de>
+References: <20261208193623.58899-1-tiwai@suse.de>
+ <20261208193623.58899-7-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -88,231 +60,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-gauteng-audio-class-set-v3-1-b8310e16c75e@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAOZxGGsC/4WNwQ6CMBAFf4X0bA27SAVP/ofxUNot1Cg1LTQaw
- r9L8WBiYjxO8t7MxAJ5S4Edsol5ijZY1y9QbDKmOtm3xK1emGGOAgBq3spxoL7lctTWcXWVIfB
- AA8dSmL2olYRix5b33ZOxj9V8Or85jM2F1JB0adHZMDj/XNMR0u5/JQIHThVoYbTAXOqj6ry72
- fG2db5lKRTxo8K8+q3CRWUagQiFlKWBL9U8zy/DCJuHHgEAAA==
-X-Change-ID: 20261119-gauteng-audio-class-set-256f769ca134
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, 
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- sound-open-firmware@alsa-project.org, linux-pci@vger.kernel.org, 
- Steven 'Steve' Kendall <skend@chromium.org>
-X-Mailer: b4 0.15.2
+Date: Tue, 08 Dec 2026 21:25:28 +0000
 
-Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
-(HD Audio, no DSP) on the Intel Apollo Lake audio controller
-([8086:5a98]) even though the board uses an I2S ES8336 codec with no
-analog HDA codec and the firmware otherwise sets up the DSP.
-Consequently both snd_intel_dsp_driver_probe() and SOF's
-hda_dsp_probe_early() reject the device for DSP use and fall back to
-the legacy HDA driver.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ALSA: pcm: oss: commit log cites runtime->info instead of
+  runtime->hw.info
+- [Low] ALSA: pcm: oss: snd_pcm_oss_get_caps1() ignores open-time mmap
+  constraints
+--
 
-Add a shared snd_intel_dsp_check_pci_class() helper in
-intel-dsp-config that treats PCI class 0x040300 as 0x040100 on
-Gauteng W3S Apollo Lake systems without modifying pci->class, and use
-it from both snd_intel_dsp_driver_probe() and hda_dsp_probe_early()
-so SOF can claim the device. This fixes internal speaker and
-headphone audio output but not jack detection.
+commit b43138f98730d7d88b9b822a5eccbfbed4b65edd
+Author: Takashi Iwai <tiwai@suse.de>
 
-This patch and its initial changelog were generated by Google
-Gemini during an interactive debugging session given
-dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
-laptops to diagnose why SOF failed to bind. This change was tested
-on physical MODEL-W3S hardware.
+ALSA: pcm: oss: Set DSP_CAP_MMAP only when mmap-capable
 
-Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
----
-Changes in v3:
-- Fix Signed-off-by line
-- Link to v2: https://patch.msgid.link/20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org
+This commit clears DSP_CAP_MMAP in snd_pcm_oss_get_caps1() when the hardware
+does not advertise mmap and interleaved capabilities, and adds a
+SNDRV_PCM_INFO_MMAP check to snd_pcm_oss_mmap().
 
-Changes in v2:
-- Move the DMI quirk out of drivers/pci/quirks.c into
-  sound/hda/core/intel-dsp-config.c. 
-- Link to v1: https://patch.msgid.link/20261119-gauteng-audio-class-set-v1-1-e81d6fd620ad@chromium.org
----
- include/sound/intel-dsp-config.h  |  9 ++++++
- sound/hda/core/intel-dsp-config.c | 68 +++++++++++++++++++++++++++++++++------
- sound/soc/sof/intel/hda.c         | 15 ++++-----
- 3 files changed, 74 insertions(+), 18 deletions(-)
+> PCM OSS layer sets DSP_CAP_MMAP bit unconditionally for now, but this
+> should have been advertised only when the mmap is supported by the
+> hardware driver.  Clear the flag if runtime->info doesn't tell the
+> capabilities.
 
-diff --git a/include/sound/intel-dsp-config.h b/include/sound/intel-dsp-config.h
-index 34c975910574..ec584227fd98 100644
---- a/include/sound/intel-dsp-config.h
-+++ b/include/sound/intel-dsp-config.h
-@@ -8,6 +8,8 @@
- #ifndef __INTEL_DSP_CONFIG_H__
- #define __INTEL_DSP_CONFIG_H__
- 
-+#include <linux/pci_ids.h>
-+
- struct pci_dev;
- 
- enum {
-@@ -21,11 +23,18 @@ enum {
- 
- #if IS_ENABLED(CONFIG_SND_INTEL_DSP_CONFIG)
- 
-+int snd_intel_dsp_check_pci_class(struct pci_dev *pci);
- int snd_intel_dsp_driver_probe(struct pci_dev *pci);
- int snd_intel_acpi_dsp_driver_probe(struct device *dev, const u8 acpi_hid[ACPI_ID_LEN]);
- 
- #else
- 
-+static inline int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
-+{
-+	/* Assume DSP is present when CONFIG_SND_INTEL_DSP_CONFIG is disabled */
-+	return PCI_CLASS_MULTIMEDIA_AUDIO << 8;
-+}
-+
- static inline int snd_intel_dsp_driver_probe(struct pci_dev *pci)
- {
- 	return SND_INTEL_DSP_DRIVER_ANY;
-diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp-config.c
-index f0a44fd111f3..d11fa89c5553 100644
---- a/sound/hda/core/intel-dsp-config.c
-+++ b/sound/hda/core/intel-dsp-config.c
-@@ -678,9 +678,63 @@ static int snd_intel_dsp_check_soundwire(struct pci_dev *pci)
- }
- #endif
- 
-+/*
-+ * Gauteng Education Dept MODEL-W3S laptops report PCI class 0x040300
-+ * (HD Audio, no DSP) on the Apollo Lake audio controller ([8086:5a98])
-+ * even though the Audio DSP (BAR 4), NHLT ACPI table, and I2S ESSX8336
-+ * codec are enabled and no analog HDA codec is present.
-+ */
-+static const struct dmi_system_id dsp_pci_class_quirk_table[] = {
-+	{
-+		.ident = "Gauteng Education Dept W3S",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Gauteng Education Dept"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "W3S"),
-+		}
-+	},
-+	{}
-+};
-+
-+/**
-+ * snd_intel_dsp_check_pci_class - Check PCI class for Intel Audio DSP presence
-+ * @pci: PCI device
-+ *
-+ * Return: effective PCI class (0x040100 or 0x040380) if DSP is present,
-+ * -ENODEV if PCI class indicates legacy HDA only (0x040300), or
-+ * -EINVAL for an unrecognized PCI class.
-+ */
-+int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
-+{
-+	u32 class = pci->class;
-+
-+	if (pci->vendor == PCI_VENDOR_ID_INTEL &&
-+	    pci->device == PCI_DEVICE_ID_INTEL_HDA_APL &&
-+	    class == 0x040300 &&
-+	    dmi_check_system(dsp_pci_class_quirk_table)) {
-+		dev_info_once(&pci->dev, FW_BUG "Overriding PCI class 0x040300 -> 0x040100\n");
-+		class = 0x040100;
-+	}
-+
-+	/*
-+	 * detect DSP by checking class/subclass/prog-id information
-+	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
-+	 * class=04 subclass 01 prog-if 00: DSP is present
-+	 *  (and may be required e.g. for DMIC or SSP support)
-+	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
-+	 */
-+	if (class == 0x040300)
-+		return -ENODEV;
-+	if (class != 0x040100 && class != 0x040380)
-+		return -EINVAL;
-+
-+	return class;
-+}
-+EXPORT_SYMBOL_GPL(snd_intel_dsp_check_pci_class);
-+
- int snd_intel_dsp_driver_probe(struct pci_dev *pci)
- {
- 	const struct config_entry *cfg;
-+	int ret;
- 
- 	/* Intel vendor only */
- 	if (pci->vendor != PCI_VENDOR_ID_INTEL)
-@@ -703,21 +757,15 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
- 	if (dsp_driver > 0 && dsp_driver <= SND_INTEL_DSP_DRIVER_LAST)
- 		return dsp_driver;
- 
--	/*
--	 * detect DSP by checking class/subclass/prog-id information
--	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
--	 * class=04 subclass 01 prog-if 00: DSP is present
--	 *  (and may be required e.g. for DMIC or SSP support)
--	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
--	 */
--	if (pci->class == 0x040300)
-+	ret = snd_intel_dsp_check_pci_class(pci);
-+	if (ret == -ENODEV)
- 		return SND_INTEL_DSP_DRIVER_LEGACY;
--	if (pci->class != 0x040100 && pci->class != 0x040380) {
-+	if (ret < 0) {
- 		dev_err(&pci->dev, "Unknown PCI class/subclass/prog-if information (0x%06x) found, selecting HDAudio legacy driver\n", pci->class);
- 		return SND_INTEL_DSP_DRIVER_LEGACY;
- 	}
- 
--	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", pci->class);
-+	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", ret);
- 
- 	/* find the configuration for the specific device */
- 	cfg = snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_table));
-diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
-index 9fc95806697e..42309d632f89 100644
---- a/sound/soc/sof/intel/hda.c
-+++ b/sound/soc/sof/intel/hda.c
-@@ -760,22 +760,21 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
- 
- 	if (!sdev->dspless_mode_selected) {
- 		/*
--		 * detect DSP by checking class/subclass/prog-id information
--		 * class=04 subclass 03 prog-if 00: no DSP, legacy driver is required
--		 * class=04 subclass 01 prog-if 00: DSP is present
--		 *   (and may be required e.g. for DMIC or SSP support)
--		 * class=04 subclass 03 prog-if 80: either of DSP or legacy mode works
-+		 * Detect DSP by checking PCI class/subclass/prog-if
-+		 * (see snd_intel_dsp_check_pci_class() for details).
- 		 */
--		if (pci->class == 0x040300) {
-+		ret = snd_intel_dsp_check_pci_class(pci);
-+		if (ret == -ENODEV) {
- 			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting probe\n");
- 			return -ENODEV;
--		} else if (pci->class != 0x040100 && pci->class != 0x040380) {
-+		}
-+		if (ret < 0) {
- 			dev_err(sdev->dev, "unknown PCI class/subclass/prog-if 0x%06x found, aborting probe\n",
- 				pci->class);
- 			return -ENODEV;
- 		}
- 		dev_info_once(sdev->dev, "DSP detected with PCI class/subclass/prog-if 0x%06x\n",
--			      pci->class);
-+			      ret);
- 	}
- 
- 	chip = get_chip_info(sdev->pdata);
+[Severity: Low]
+Should this say runtime->hw.info instead of runtime->info?
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261119-gauteng-audio-class-set-256f769ca134
+snd_pcm_oss_get_caps1() checks substream->runtime->hw.info, which holds
+the unfiltered hardware capabilities set at open time.  runtime->info is
+zero until snd_pcm_hw_params() runs and is also read by snd_pcm_oss_mmap()
+later in this patch, so citing runtime->info here contradicts the diff.
 
-Best regards,
---  
-Steven 'Steve' Kendall <skend@chromium.org>
+[ ... ]
 
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 15abbe4caa0f2..a04425f0e0d92 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
+> @@ -2046,6 +2046,12 @@ static int snd_pcm_oss_get_caps1(struct snd_pcm_su=
+bstream *substream, int res)
+>  			res &=3D ~DSP_CAP_REALTIME;
+>  	}
+>  #endif
+> +
+> +	if (!(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP) ||
+> +	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_MMAP_VALID) ||
+> +	    !(substream->runtime->hw.info & SNDRV_PCM_INFO_INTERLEAVED))
+> +		res &=3D ~DSP_CAP_MMAP;
+> +
+>  	return res;
+>  }
+
+[Severity: Low]
+Can this check SNDRV_PCM_ACCESS_MMAP_INTERLEAVED in runtime->hw_constraints
+instead of raw runtime->hw.info?
+
+snd_pcm_hw_constraints_complete() already computes
+SNDRV_PCM_ACCESS_MMAP_INTERLEAVED during snd_pcm_open_substream(), taking
+hw_support_mmap() (including dma_can_mmap() on preallocated DMA buffers)
+and open-time SNDRV_PCM_HW_PARAM_ACCESS constraints into account.
+
+Because runtime->hw.info is never filtered by those checks, preallocated
+DMA devices where dma_can_mmap() returns false still advertise
+DSP_CAP_MMAP, causing OSS applications to try mmap() and fail instead of
+falling back to read()/write().
+
+Testing snd_mask_test(constrs_mask(&substream->runtime->hw_constraints,
+SNDRV_PCM_HW_PARAM_ACCESS), SNDRV_PCM_ACCESS_MMAP_INTERLEAVED) alongside
+SNDRV_PCM_INFO_MMAP_VALID would cover both hw_support_mmap() and driver
+open-time access constraints.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208193623.5889=
+9-1-tiwai@suse.de?part=3D6
