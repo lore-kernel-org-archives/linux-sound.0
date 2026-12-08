@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796770213;
-	b=YnnE9A8lPdTmJDdDI0YbyZE4WvO84N3MDqTWgTOs6/cykukmHtpXqvUtBIwCssJldtGB
-	 aLq9E9dyqLZCWADUgla2YJrPC311ofcW4rA4MalRrvOx79sIdLSvRHd8DCFKRpGWxkhRT
-	 rrOXJMf9IZfWbNzarPWg0KD/ay13ucJWMFPEKWNAw1F5VMS1pAbqfnp0mOTPqriyzHXI3
-	 m4/L30hmD1nITcEnnO6ZZOmgRLdXMhhdDcvbZALMBmuwJ9MkCTXFkvAZPyQ9czjMjdvBL
-	 9A9nNJ9NYvh5+e5X0MELSc385lkvhL8A1CoNaA+nppnAptibZev8O3MIPxUb7bJ+MVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770213;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2LGHRqTMAZtiJ94ZRGK7hgcHEG2oAwZFH5W0K4yno7k=;
-	b=pfpm5Ls/FIiTHEJf6/h2LC5la3gZSlSILDqI4o4GykCEWDM5Yrl8OBaPmtj6w6rEayFV
-	 Wo0A3PSUSNTUy+4FtcfvMc+sV4jDpld8bCv156fTKq5pqFrmBSlRRXn5tTy0w7nwV12iW
-	 p9ejdaXh7KM9PUySevJ+rUULyiZFCc3AclsGrn4EWZpNanyTuLXcUd/oOOMuUDODMb5Lp
-	 YRgd1WZIaKaskvMi+OLOMTxtLxgVRqmZk7tiJjGqu9ACRrtOrDLFy7VTDMRSMv13FdSKW
-	 YW5jGxTYsD5f5/QYJRpbGqzfGCikinHHvOuei5m9ecJr8dmJtzEYPzu1aphUagIpydA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hdsf/WIm";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796770635;
+	b=2aVLVepTJMxEEqxRDON2pPKbNX/q0Ck6BRP0lmkBmA9PtwPFACzmhci9RpR5gw8gV4vC
+	 rAuBp8d2ejsi2StVLS2HX41gdJvMJ6eq223PKnX5Xa+Svj7sOXte0YB5HQNznEe5tizPB
+	 kfeqSrwyzdsVG34mwnBBHZYRIhVGkz8BQPRO96NKttrG263M8eMbOfF/TR2sYxrtd3r+P
+	 ivT6LTLSmrIw6dQ42QEW9CU2A0JpVcQ0996wgscgPvplPH9bdS/2VaQSKLwMx6ttApSj3
+	 s07RUQ5JQGIgm2INQwNoR5ry2M1ZEjWGVlnx90tWiZUPwGX+7tEVzcmAujMaSCuES5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770635;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ri1KYV9U2e8fqeBy01pMc3BccaTDKb3P869ZnEscdH8=;
+	b=aYD9dlxGbm8hw5W4ypQUSsIaB3J75/4FRfMGuu7f7KoCrjA5cjpltqT0PgFxzbQbTIoh
+	 prQMgeCUfZyq3Lg8NST01XMaTJe9igNhPuSTcg2ChCWYfFR3aySquHIgvDDieWdu79v1N
+	 931wPRvwRY62uSaNocWExJVnofC/1f8khuZCJr3lMObg1uS+kO+hbIlFj/irHB2GaZAUQ
+	 IazAMXEdH+Qok0i5uXdMK2M00tHu1xdRlOrFCvOx8/+NyFk2YTe3oVwJPt0tn2XaVyuU0
+	 ZmwxtX4RGuybS3fDsojAoJ3MEAwSmQCkXSAqMNf+qTaon6YwDpIqUReZmCoXEBHQHIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IiQxIz7c;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4B6606A31D;
-	Tue,  8 Dec 2026 22:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084D7606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdsf/WIm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796770213;
-	b=jiK1rlEdWV349EjALEtXuixJHLWHEx6m6Zd+msBRaoE6jP9eqF05zmn7SyrONhVax9BH
-	 9NClPrWsAsGDg4hl4/lbFaR233FqduPALEzfyZs4cJ+NnE2YLeLsAyFuidLMSZd4rgP9y
-	 D00J7Gf6th2fMj7PlwRHDu3GR6voWzcoZVKVXDMkugGijkzDHHBwV6U6oz5KrWjLoT+RO
-	 +eFwA7kfDKKSV5D5V5692XYx+M3eUnnQJMnCledzNDpjPJUO7mxVqmVsyhXJW8eoAbHiK
-	 kCoAJDcyrIz0g2KTKol5y5hOqL/LgQcoDHkqWdyrh0ozGrCPjHgrPVjgXT7swtjjg/A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796770213;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2LGHRqTMAZtiJ94ZRGK7hgcHEG2oAwZFH5W0K4yno7k=;
-	b=crIaH36mMPOwUFCim374Aj7nt2zdM44e4Y2PipNggGngqS0bn5+XfvAwWzngHS6EFFKU
-	 XMjp6uAHyzZlji/q74utYSMS39X5MTYyNC1M+eDTPM0hpb/StYzl5Wat8oI34hQY9bHAt
-	 uLLrz9MjR2RIsOqz4mTZ+ngPikju4hxzFecJjm5a4VUcAn9+NfOsI0xv8EgsP8Zkq9CBz
-	 mg+x4kp/6Tdv37zF4Lu0hseH4Y3SkwOYhUnP+lM9wWdW/uTLjafRBpujAbEz1WgTlK+HS
-	 Cy6umiwyQA2XMooz7xrx5jHe+SCryXUZsIiSrC6U3xpLpUfzmT50fkXpViI9pl3cj2Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E3ACE1F0092B;
-	Tue,  8 Dec 2026 22:50:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IiQxIz7c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8934F1F0092B;
+	Tue,  8 Dec 2026 22:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770213;
-	bh=2LGHRqTMAZtiJ94ZRGK7hgcHEG2oAwZFH5W0K4yno7k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hdsf/WIm8nzChFlpuEHCilUkDM/TYFQ0Z1iM9edjLuFZznv/V8YZgq4iUbQdGS8Ud
-	 EGPmCDJrngx+xYnQecxAhLkaA1rB6ZHdGYzFpdq9+JuhT4VnKLZSNvCaGJAwpFJPIx
-	 KjTdwjT/EC3E6gAE6rzsK6QJG2gsx9IGV/b12Z26V4OYWMz3+e1P7XrSBgR+zxLEtT
-	 l+dMfYg8bfkabH/odQVPmPJ3I8NN9MmD8rO5foF6io/pf+qg0vvKDV29n9ZQIro2/0
-	 zEaIIFgtTC/AHgCTH2/A4aneC6GmDtZYKYCx23IRnFdA6RlQ13TvC3ZUD8cj7IbJHz
-	 R7KiGFz3HBPaQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4109A5160C;
-	Tue,  8 Dec 2026 22:50:12 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 23:49:53 +0100
-Subject: [PATCH v2] ASoC: hdmi-codec: restart a running stream when the
- sink is plugged again
+	s=k20260515; t=1796770634;
+	bh=Ri1KYV9U2e8fqeBy01pMc3BccaTDKb3P869ZnEscdH8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IiQxIz7c+0sk6PVvSZ8eGELacSuishxGTlNNy6jKYmQYTGTeFHzC8QdGL2Fl0u8F1
+	 G+FF5cU92ol+HIuVXhI9+yPMu94d0yzYi+I44fL8NXMhOHgCFcX/KNc9/1iX/cQjY4
+	 ksCVU/aadgIr1nQpSae/7LTE3mQAFISC5RFmu7gG38gTDK2ZI2It5TSEcv28k4CAIX
+	 RpEJgvi3rGE499/218+0TsSM5sO/XmJ4nYFOupk1WKUgaUIx5702gHEtKww6T6WXfd
+	 2kNE0RCH+U6itw6R/P+otZEUXoCo7vCcYfc/2Klhk6IaFugsLxIHSLlGbAXEW7qYiI
+	 mbjZ+06a3eXOw==
+Message-ID: <sashiko-outbox-257648@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 12/12] ALSA: pcm: oss: Fix locking in
+ snd_pcm_oss_sync() around writing out
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261208193623.58899-13-tiwai@suse.de>
+References: <20261208193623.58899-1-tiwai@suse.de>
+ <20261208193623.58899-13-tiwai@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,230 +60,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-upstream-hdmi-codec-replug-v2-1-e483dddb7ac7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBREr2K69istSsCV9zAsPuVDa2hL2kIwh
- LtL8QIu38zkZVYWyGsK7HFamadZB+3sDuJ8YlKh7Ql0uzMTmSi4yEqYxhA9oQHVGg3StSTB0zh
- MPVRcYIX8XpSdZLtg9NTp5ZC/6h+HqXmTjMmYFg0GgsajlSpFlpZ4NRgi+dQqHaLzn+PbzJPlr
- xszBw6Yt5XIeUE3yZ+9QT1cpDOs3rbtCw1e+rv0AAAA
-X-Change-ID: 20261208-upstream-hdmi-codec-replug-912a9a1568fc
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>, 
- linux-arm-msm@vger.kernel.org, Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796770211; l=7467;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=sacqc/Akx6h5FUJdpzRCfpbooCpGpEP/F1z9hPGJI6c=;
- b=4vTWVUe7zx6aK65no7T2OYvW/c4UEdZW0xYhweavH75ELP7pG357gtMdHSpeqa3VHn6v3N6Xa
- rjECaoa+tDVCaT6E1Tzvq8F6bI0RHAlLfvAXB5r5phk+JQCKhpTwz+F
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 22:57:14 +0000
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ALSA: pcm: oss: playback sync error drops capture in
+  snd_pcm_oss_sync()
+- [Low] ALSA: pcm: oss: commit message contradicts diff in
+  snd_pcm_oss_sync()
+- [Low] ALSA: pcm: oss: missing Fixes trailer for snd_pcm_oss_sync()
+  deadlock fix
+--
 
-A playback stream can keep running while the sink behind the codec is
-gone: the display was disabled and enabled again for a mode change
-while a sound server kept the PCM running, or the system suspended in
-the middle of playback, so that userspace could not react to the jack
-event before the link went down. On Qualcomm SoCs, where the DSP feeds
-the DisplayPort controller, such a stream does not recover by itself
-once the link is back: the PCM stays in the running state but the
-hardware pointer no longer moves, and the player hangs until it closes
-and reopens the device.
+commit 774d9ccc3b1e0a2cbe04b15d70f53c11ff3e3b47
+Author: Takashi Iwai <tiwai@suse.de>
 
-Remember the open playback substream and report an xrun on it when the
-sink comes back after an unplug, so that userspace prepares and starts
-it again for the sink that is now there. Repeated plugged notifications
-for a sink that stayed connected leave the stream alone. On a DPCM card
-the codec sits on a back end, whose substream userspace does not see, so
-report the xrun on its front ends. Take the DPCM lock before the codec's
-own lock, as the stream close path does, and make hdmi_remove() wait for
-a restart in progress so that the card is not freed under it.
+> ALSA: pcm: oss: Fix locking in snd_pcm_oss_sync() around writing out
+>
+> snd_pcm_oss_sync() performs snd_pcm_lib_write() and
+> snd_pcm_lib_writev() for writing out the pending data, and this could
+> lead to a potential deadlock like other writers.
+>
+> Protect the buffer access while the whole sync operation for playback,
+> and unlock before the snd_pcm_lib_write*() calls properly.
+>
+> Move those writes to outside the locking, too.
 
-Tested on the Xiaomi 13 Ultra (SM8550, DisplayPort over USB-C through
-the q6apm DSP) with next-20261207 and out-of-tree board support, with
-a tone playing on the monitor through PipeWire: without this change the
-stream stays frozen after a 15 s suspend and after a monitor mode
-change; with it, playback continues after both.
+[Severity: Low]
+Does the commit message still match what this patch changes?
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
----
-Found while fixing DisplayPort audio on an SM8550 phone: a playback
-stream that keeps running while the sink is gone (suspend, a sound
-server that keeps the PCM running across a mode change) never recovers
-on msm DP. Tested on next-20261207, tone on the monitor through
-PipeWire:
+The message refers to unlocking before snd_pcm_lib_write() and
+snd_pcm_lib_writev(), but commit "ALSA: pcm: oss: Use
+snd_pcm_lib_get_and_xfer() for snd_pcm_oss_sync()" already replaced those
+calls with snd_pcm_lib_get_and_xfer().
 
-                              none     v1 alone   v2 + msm DP change
-  15 s suspend                frozen   ok         ok
-  monitor mode change         frozen   ok         ok
-  mode change after suspend   -        -          ok
-  mode change, login screen   frozen   -          ok
+It also mentions protecting buffer access across the playback sync
+operation, though runtime->oss.buffer_lock was already held across that
+block since commit "ALSA: pcm: oss: Fix races at preparing substreams".
 
-DPMS off/on on msm DP additionally needs a DP driver change ("drm/msm/dp:
-stop audio before the link goes idle"), which is being reworked after
-review. The DSP port errors still logged in some of these runs belong
-to that change, not to this patch.
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://lore.kernel.org/sashiko-outbox-252459@kernel.org
+> Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
-The xrun goes to the DPCM front ends; for a codec on a plain link it
-goes to the codec's own substream. I could only test the DPCM case.
----
-Changes in v2:
-- Only restart when the sink comes back after an unplug, so that
-  repeated plugged notifications for a connected sink (e.g. connector
-  polling) leave a healthy stream alone (Sashiko).
-- Make hdmi_remove() wait for a restart in progress, so that the card
-  cannot be freed under it (Sashiko).
-- Link to v1: https://patch.msgid.link/20261208-upstream-hdmi-codec-replug-v1-1-a3d92316e4c1@gmail.com
+[Severity: Low]
+This fixes a pre-existing deadlock from holding runtime->oss.params_lock
+across the blocking silence writes in snd_pcm_oss_sync().  Should this
+include:
 
-To: Liam Girdwood <lgirdwood@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org
----
- sound/soc/codecs/hdmi-codec.c | 62 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 56 insertions(+), 6 deletions(-)
+  Fixes: e3a5d59a17e9 ("[ALSA] Fix races in PCM OSS emulation")
 
-diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
-index d3bbca231729..d2a62c14610b 100644
---- a/sound/soc/codecs/hdmi-codec.c
-+++ b/sound/soc/codecs/hdmi-codec.c
-@@ -12,6 +12,7 @@
- #include <sound/pcm.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
-+#include <sound/soc-dpcm.h>
- #include <sound/tlv.h>
- #include <sound/pcm_drm_eld.h>
- #include <sound/hdmi-codec.h>
-@@ -287,6 +288,8 @@ struct hdmi_codec_priv {
- 	unsigned int chmap_idx;
- 	struct mutex lock;
- 	bool busy;
-+	struct snd_pcm_substream *playback;
-+	struct mutex restart_lock; /* hdmi_remove() vs. a running restart */
- 	struct snd_soc_jack *jack;
- 	unsigned int jack_status;
- 	u8 iec_status[AES_IEC958_STATUS_SIZE];
-@@ -492,6 +495,8 @@ static int hdmi_codec_startup(struct snd_pcm_substream *substream,
- 	}
- 
- 	hcp->busy = true;
-+	if (tx)
-+		hcp->playback = substream;
- 
- 	return ret;
- }
-@@ -511,6 +516,7 @@ static void hdmi_codec_shutdown(struct snd_pcm_substream *substream,
- 	hcp->hcd.ops->audio_shutdown(dai->dev->parent, hcp->hcd.data);
- 
- 	guard(mutex)(&hcp->lock);
-+	hcp->playback = NULL;
- 	hcp->busy = false;
- }
- 
-@@ -946,14 +952,52 @@ static int hdmi_dai_remove(struct snd_soc_dai *dai)
- 	return 0;
- }
- 
--static void hdmi_codec_jack_report(struct hdmi_codec_priv *hcp,
-+static bool hdmi_codec_jack_report(struct hdmi_codec_priv *hcp,
- 				   unsigned int jack_status)
- {
--	if (jack_status != hcp->jack_status) {
--		if (hcp->jack)
--			snd_soc_jack_report(hcp->jack, jack_status, SND_JACK_AVOUT);
--		hcp->jack_status = jack_status;
-+	if (jack_status == hcp->jack_status)
-+		return false;
-+
-+	if (hcp->jack)
-+		snd_soc_jack_report(hcp->jack, jack_status, SND_JACK_AVOUT);
-+	hcp->jack_status = jack_status;
-+
-+	return true;
-+}
-+
-+/* restart a stream that kept running while the sink was gone */
-+static void hdmi_codec_restart_playback(struct hdmi_codec_priv *hcp)
-+{
-+	struct snd_soc_pcm_runtime *rtd;
-+	struct snd_pcm_substream *fe;
-+	struct snd_soc_card *card;
-+	struct snd_soc_dpcm *dpcm;
-+
-+	/* hdmi_remove() waits for this, so the card stays valid */
-+	guard(mutex)(&hcp->restart_lock);
-+
-+	scoped_guard(mutex, &hcp->lock) {
-+		if (!hcp->playback)
-+			return;
-+		card = snd_soc_substream_to_rtd(hcp->playback)->card;
-+	}
-+
-+	/* same lock order as a stream closing: DPCM first, then ours */
-+	snd_soc_dpcm_mutex_lock(card);
-+	scoped_guard(mutex, &hcp->lock) {
-+		if (!hcp->playback)
-+			break;
-+		rtd = snd_soc_substream_to_rtd(hcp->playback);
-+		if (!rtd->dai_link->no_pcm) {
-+			snd_pcm_stop_xrun(hcp->playback);
-+			break;
-+		}
-+		for_each_dpcm_fe(rtd, SNDRV_PCM_STREAM_PLAYBACK, dpcm) {
-+			fe = snd_soc_dpcm_get_substream(dpcm->fe, SNDRV_PCM_STREAM_PLAYBACK);
-+			snd_pcm_stop_xrun(fe);
-+		}
- 	}
-+	snd_soc_dpcm_mutex_unlock(card);
- }
- 
- static void plugged_cb(struct device *dev, bool plugged)
-@@ -973,7 +1017,8 @@ static void plugged_cb(struct device *dev, bool plugged)
- 			else
- 				snd_show_eld(dev, &hcp->eld_parsed);
- 		}
--		hdmi_codec_jack_report(hcp, SND_JACK_AVOUT);
-+		if (hdmi_codec_jack_report(hcp, SND_JACK_AVOUT))
-+			hdmi_codec_restart_playback(hcp);
- 	} else {
- 		scoped_guard(mutex, &hcp->lock) {
- 			memset(hcp->eld, 0, sizeof(hcp->eld));
-@@ -1119,6 +1164,10 @@ static void hdmi_remove(struct snd_soc_component *component)
- 	if (hcp->hcd.ops->hook_plugged_cb)
- 		hcp->hcd.ops->hook_plugged_cb(component->dev->parent,
- 					      hcp->hcd.data, NULL, NULL);
-+
-+	/* wait for a restart still using the card */
-+	mutex_lock(&hcp->restart_lock);
-+	mutex_unlock(&hcp->restart_lock);
- }
- 
- static const struct snd_soc_component_driver hdmi_driver = {
-@@ -1161,6 +1210,7 @@ static int hdmi_codec_probe(struct platform_device *pdev)
- 
- 	hcp->hcd = *hcd;
- 	mutex_init(&hcp->lock);
-+	mutex_init(&hcp->restart_lock);
- 
- 	ret = snd_pcm_create_iec958_consumer_default(hcp->iec_status,
- 						     sizeof(hcp->iec_status));
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 9814a5bc45ab8..5d48310c74aad 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
 
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-upstream-hdmi-codec-replug-912a9a1568fc
+[ ... ]
 
-Best regards,
---  
-Zhongyuan Zhang <zhongyuan026@gmail.com>
+> @@ -1688,34 +1689,37 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_fi=
+le *pcm_oss_file)
 
+[ ... ]
 
+> +unlock:
+>  		mutex_unlock(&runtime->oss.params_lock);
+> -error:
+>  		mutex_unlock(&runtime->oss.buffer_lock);
+> -		if (err < 0)
+> -			return err;
+> +		result =3D err;
+>  	}
+> =20
+>  	substream =3D pcm_oss_file->streams[SNDRV_PCM_STREAM_CAPTURE];
+> @@ -1732,7 +1736,8 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_file=
+ *pcm_oss_file)
+>  		runtime->oss.prepare =3D 1;
+>  		runtime->oss.reset_count++;
+>  	}
+> -	return 0;
+> +
+> +	return result;
+>  }
+
+[Severity: Medium]
+Should a playback sync error still return early instead of falling through
+to the capture substream?
+
+On a full-duplex descriptor, if SNDRV_PCM_IOCTL_DRAIN is interrupted by a
+signal (-ERESTARTSYS), execution now continues into the capture block,
+which prepares and drops the capture stream, discarding captured audio and
+resetting capture state before the syscall can restart.
+
+In addition, any error from the capture block overwrites playback's saved
+result, while an interruption on runtime->oss.buffer_lock still returns
+immediately without touching capture.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208193623.5889=
+9-1-tiwai@suse.de?part=3D12
