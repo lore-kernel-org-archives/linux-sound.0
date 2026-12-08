@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743133;
-	b=Nnr7/h9cluIlNOytAMPdRi0W0TKxpZomHEMXEh58jFAXPNIBSCgjQs6OaYlwaN5uDSsu
-	 +GdcKJNMAB44x4/gPNWRFNbKBPAcidGy9F6lFrVMb+U+0iWhuFW+LZcFJOWVeRT5bS8zQ
-	 gBbQawH+VAvqQykXkcSekcemqG/xQBeb6xv5wugFzeN6E2ZaatrtsC+YMYHsFymiETqCU
-	 u5CnWIfN8bLe0n5TuY2HRRWZWNv5VFuUAij0wMjaE896ALFDOmlJmxm3i5thkT3FOoyBz
-	 ewprU63LlAM239uQzSzuTrUVFbDdKAUKQm3d4mmV+EXxbAIr6EUKeraTHli9UW0LiAw==
+	t=1796743269;
+	b=dUJvH+/2CThjYaOPPtyCAF7lxhJgAtTzVOiQgLj6/2JtVg0iAvlpX0o98AjgYlgeA+6h
+	 kneT9HcP6YaPOPtQJciWrevl8LY87IOMgD0a8oPnd0z3tuSq0qEaxGUsvZHeWPC5txbX9
+	 +i1jCzGElUBriueRFFSS3RMBuwKCDiYvu4ewazRRctX6tk+u09VbkhVbchyxL8JTlRaHv
+	 T9vp1vL4GKuHpryARDi3eIiSdUyx7TDbLvJoyx64/Y45QElGu7NzZ6JMHPmHyXNXzAZOl
+	 56daYmSyivOADeRsCY0YSqd1AeePEVaaiXai5e+wYhaIb5ZFiKwNRJKWx3hUX1ue3sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743133;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=DU2raiu503ZagknRziR5YkY2S+KF48yDdW09CzQ+2/I=;
-	b=24RqNrB4ej6q28KdfWORX4KXejfsZwGGGLIcMkT4qTiToAWrE5WEdHJpV1BgAc0i2SvD
-	 8hGxmLyFjeHZ5tG2gC6AZBkBxUcNnaxMD1UePn4pigu01iG/f5nrDwHOSwm9+hVr/bmDz
-	 M06JFQP8VATnepg6fHq+xZAPzu66W+S0nXVOuJUYHjsMKy4wD+/eGNfzFh3WgStFy9IuP
-	 kuKeLyXEs1AmEtn6XzJk+FT/N1KOsowAWNsoHGQyB4wPHmwFjDu4vjvgkRTmQhQZTkyZD
-	 OT7YQCIbYIcJNsJiwPEkF36J4cLN0hikPYVUEUA50ZCicEvmByHfwf9As2bv2sV+WAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743269;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GVV2W3/Ng6kt2895pG2WRbCULWRAA5QmSkDwSyOycog=;
+	b=TZvL5g9WcaxJbv76Nz9613Z2Bm87v/6qpmR7q3owkCF8U2l2k2N4dq4hrocaR6dyfvxd
+	 LzSYNTS3y1FFD1BNbmdYKC9PWc60el9d1EUwuRKQRsELU5oEErqXN4PXa7RjeXr8Abjtq
+	 +BjbfJkQhuOs0MnjH+SSjvrdvWj2D8UDdKUKoAAHV9Ths4t6gmUx99Q2dzjS2XdJo2f68
+	 2lzjY7zNXwLIQPkU2OCwRUOPX0EKKetbwSQwgvPjIerXm1jBqs4dKI5z20YCfaEJx/5Cb
+	 CEHT4TvcHydYH9MCUu56oJvHgn89aJ48Bu1VSSArvJK0b6gu2c2+9qYaqa0iUR5IP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aZI7Myb2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=k9vWiGRS;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aZI7Myb2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=k9vWiGRS;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc6nrjb+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96890606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 15:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96890606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563F7606A333;
+	Tue,  8 Dec 2026 15:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aZI7Myb2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=k9vWiGRS;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aZI7Myb2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=k9vWiGRS
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CB1E11F804;
-	Tue,  8 Dec 2026 15:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796743130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DU2raiu503ZagknRziR5YkY2S+KF48yDdW09CzQ+2/I=;
-	b=aZI7Myb2pwTKFN5SKxFwMrJ8xWhPdRgHQCwmKjlTqmjJfgaowclrw8e/ApLSmVbQ/NeCjA
-	mDXInD9GZShA4AeWEzQGRCiPTVV3jTWPf9b/psZsUUv3jnwimsh18BaxlPZ5bE6YLV/a5n
-	aEMNY8pigYCMuVrLsgJlp9zRyzh/WgE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796743130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DU2raiu503ZagknRziR5YkY2S+KF48yDdW09CzQ+2/I=;
-	b=k9vWiGRS1X+C9cznmJfAix9ZtO9o2AjIin4pxn6aIK9cDGMC2xGoPbU2cKNu0nZPuk/0Yh
-	iqQD+3VWHI9TBqBg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796743130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DU2raiu503ZagknRziR5YkY2S+KF48yDdW09CzQ+2/I=;
-	b=aZI7Myb2pwTKFN5SKxFwMrJ8xWhPdRgHQCwmKjlTqmjJfgaowclrw8e/ApLSmVbQ/NeCjA
-	mDXInD9GZShA4AeWEzQGRCiPTVV3jTWPf9b/psZsUUv3jnwimsh18BaxlPZ5bE6YLV/a5n
-	aEMNY8pigYCMuVrLsgJlp9zRyzh/WgE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796743130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DU2raiu503ZagknRziR5YkY2S+KF48yDdW09CzQ+2/I=;
-	b=k9vWiGRS1X+C9cznmJfAix9ZtO9o2AjIin4pxn6aIK9cDGMC2xGoPbU2cKNu0nZPuk/0Yh
-	iqQD+3VWHI9TBqBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 983D61339F;
-	Tue,  8 Dec 2026 15:18:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6zSeHNofGGuuWAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 15:18:50 +0000
-Date: Tue, 08 Dec 2026 16:18:50 +0100
-Message-ID: <87ecbrdcmd.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: "Imre Kaloz" <kaloz@kernel.org>
-Cc: "Takashi Iwai" <tiwai@suse.de>,
-	"Jaroslav Kysela" <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Subject: Re: ALSA: pcm: should post_reset call .ack?
-In-Reply-To: <1145d89e-7378-4640-a002-42241e19d796@app.fastmail.com>
-References: <99dc8fc1-8912-4d6e-9e74-0b9276055da9@app.fastmail.com>
-	<875wx5qf4s.wl-tiwai@suse.de>
-	<1145d89e-7378-4640-a002-42241e19d796@app.fastmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc6nrjb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D901F00A04;
+	Tue,  8 Dec 2026 15:21:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743268;
+	bh=GVV2W3/Ng6kt2895pG2WRbCULWRAA5QmSkDwSyOycog=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fc6nrjb+PXKuIgYDfUsnsKlBBHsqmFF5B4JGDKVFfV/JXYaAKcfOnJbrnoV6u7iro
+	 2edBM3uS+mwvDi+RydLvYME1ppwnmj4hXUzcoxGGYlhIReeAJUwIwkdJIT++Azj4gT
+	 I+CK6sdWsawy0G1Hw5KCetkIwuop0iOBrGoycTYs+pXgTI/OBe2IGgUAGhrbhXcQrU
+	 peiljhU2TCMd7+anpjraU/aBzRXWxVusOseIge1XmuJPDmnySTwU21ZcF0SfE+JF6z
+	 m7H66FbXI27AILs0QNPub5c+CpXrejig79t8SDxDj+0E2FLauO1Fkk3ls8Bx3tuz/S
+	 w8h2CfRoCMw0w==
+From: Mark Brown <broonie@kernel.org>
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Joseph Telaak <joseph@telaak.dev>
+Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+Subject: Re: [PATCH v4 0/2] ASoC: ti: omap-mcbsp: TDM slots for generic
+ cards
+Message-Id: <179673301588.6344.2661618863349884113.b4-ty@b4>
+Date: Tue, 08 Dec 2026 12:30:15 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,95 +60,57 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUBJECT_ENDS_QUESTION(1.00)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1564; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=DVJE0+34Gd9Zp49LXvns4nH+yyvZg2/YICKMNRev4p8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlFBIteszM2y0fnXicxLpCVnZfZPSkPbEr3jXU7lz6J
+ mszx4brHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIfRYjw/wtk416jvUYc7PU
+ 8FSmxV9XcTyxitn/2RKHfr0oxt1ynQx/RdksG6tPckQ89hLTid67bsFx3gzBAj3N40le6ufqerU
+ YAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 07 Dec 2026 21:13:42 +0100,
-Imre Kaloz wrote:
+On Thu, 03 Dec 2026 22:13:15 -0500, Joseph Telaak wrote:
+> ASoC: ti: omap-mcbsp: TDM slots for generic cards
 > 
-> Hi Takashi,
+> With simple-audio-card or audio-graph-card, McBSP as clock provider runs
+> its bit clock at the full SRG input, since only a machine driver can set
+> its divider. Patch 2 adds set_tdm_slot() so these cards can ask for a
+> frame of slots x slot_width bit clocks; patch 1 lets the divider use all
+> 8 bits of CLKGDV.
 > 
-> On Mon, Dec 7, 2026, at 16:33, Takashi Iwai wrote:
-> > On Mon, 07 Dec 2026 15:14:43 +0100,
-> > Imre Kaloz wrote:
-> >> 
-> >> Hi Takashi and Jaroslav,
-> >> 
-> >> While working on an indirect-PCM driver (the RAD1 v3 patch,
-> >> https://lore.kernel.org/r/20261207120642.13104-1-kaloz@kernel.org)
-> >> I noticed that snd_pcm_post_reset() sets appl_ptr = hw_ptr directly,
-> >> whereas every other writer of appl_ptr goes through
-> >> pcm_lib_apply_appl_ptr() and so calls ops->ack.
-> >> 
-> >> For a driver that keeps its own copy of appl_ptr this leaves a hole.
-> >> The driver resyncs from its RESET ioctl, the core drops the stream
-> >> lock, and then post_reset moves appl_ptr. A SYNC_PTR or a period
-> >> interrupt in between runs .ack against the old appl_ptr, so frames the
-> >> reset was meant to drop can play once, or frames written afterwards are
-> >> skipped. SNDRV_PCM_INFO_SYNC_APPLPTR drivers get there easily,
-> >> since alsa-lib then uses SYNC_PTR for every update.
-> >> 
-> >> The change I have in mind is one call: invoke ops->ack at the end of
-> >> snd_pcm_post_reset(), under the stream lock it already takes. I looked
-> >> through the in-tree .ack users and found none that mind being called
-> >> with appl_ptr == hw_ptr. The indirect helpers do return -EPIPE for a
-> >> backwards appl_ptr, so the return value would have to be ignored there.
-> >> snd_pcm_post_prepare() has the same shape.
-> >> 
-> >> I also saw Joonho Lee's virtio series adding an ops->reset hook that
-> >> runs under the stream lock, which closes the same window from the
-> >> driver side. If that is the direction you prefer, I will drop this.
-> >> Otherwise I can send the patch.
-> >
-> > Through a quick glance, calling ack should work.
-> >
-> > OTOH, I wonder whether you can handle the special case in ops->ioctl()
-> > with SNDRV_PCM_IOCTL1_RESET, instead?  Then the driver can follow the
-> > reset procedure.
-> 
-> Thanks for taking a look.
-> 
-> That's roughly what RAD1 v3 does at the moment: snd_rad1_pcm_ioctl()
-> calls snd_pcm_lib_ioctl() and then resyncs its indirect state to
-> hw_ptr on SNDRV_PCM_IOCTL1_RESET. If I read the core right, there is
-> still a small window, though. The ioctl runs from do_reset, and the
-> stream lock is dropped before post_reset moves appl_ptr. A .pointer
-> call in between, from RAD1's poll timer or a period interrupt in other
-> drivers, goes through snd_pcm_indirect_playback_pointer(), which calls
-> .ack against the old appl_ptr, so frames the reset meant to drop could
-> be queued again.
-> 
-> Calling .ack from snd_pcm_post_reset() would close that for every
-> driver with an .ack. If that sounds OK to you, I'm happy to send it as
-> a patch, but please tell me if I'm missing something.
+> [...]
 
-As there aren't much users of this method, we can change semantics
-slightly, too.  For example, we can move the update of appl_ptr into
-snd_pcm_do_reset() instead of post and/or make the behavior dependent
-on the return value from IOCTL1_RESET if appl_ptr is modified there.
+Applied to
 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Takashi
+Thanks!
+
+[1/2] ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
+      https://git.kernel.org/broonie/sound/c/313b4535416a
+[2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+      https://git.kernel.org/broonie/sound/c/81cc0254cecd
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
