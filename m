@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796768746;
-	b=YPHKgMHZULmtrZqfWzgN22Hw1c3ZMRFKhEkiFAA4+YS34P3fxOrBzCYz1JBCsF3I2PDU
-	 BS7zOgf3d+B7Dzh69nR3tqWNuKpiue+NMF6K34YXGru55+/B0TZ2el7WdeVfxMPcDiCs5
-	 w4kQMtzAqTcJCRauqXFHwBIEuYkTVNrSvvFSjmzTZQjwf1tereWQOqCyFf8f/cuEpgjp8
-	 9wADIR1AmF/Gjt+A74h2AirNP7fW5ZDhgY2I8hDopoiw68QsE5uz9TtDjEyxacAHBJKk8
-	 L5nUyvOriwa+uQBuqDqWG/8WFhFaXwWuUTY3lBp2l50kXHOGckjCgfl5A9hFGgP1BYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Xfl/CQ8Ziuh9waEQeiIa30FSVoSCD4PE6nxu1Kzsbvc=;
-	b=NU3YkMdaYBayjebkWriRPjYeOcnFU88l+1OPlSlV2pmX6FCZhiar7GElAr+d/r7FnEOZ
-	 2jHRcswu/LR3cTnH6w4X5WbcH22PR/cUZ47fe/u8LZ3XQJA157V2YbFmxe8mHjlI5+kSX
-	 CWQEFQHtW/2oY1Yu6mkvO+0Vz6QMoU264hfav/3to+MgGEN8P51q5RdJK/OOQW8G1xyvK
-	 EoKM9NGaguuYU+ACoC2wsLvCZLLE7OK1TD+yTm9UEf5NkY32hzKDaBe4zT4v6HHJ2mBbT
-	 b2r45GoALmxh9CtF9ARQln8dF8BCUtY+zEJGicwQoKWisbnJlTnUgDQLryEADfsuPcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796768755;
+	b=jrfnG15ztElKGoKCUkDWGxffUfR/jEr9JgEcalR3kUB30dekTOhSB7A2I0MnZ5UuFm89
+	 mH27I3OfjCESE7pfiCABcWAxZYdjxWgHnOYuoumsuX5A3Eny5ROouI/WJmOGQrVtCdEaW
+	 XuZVJpYczj/zYLQedt2t0p0usembSK908BZImjr1MwiJmHiv/qk1WP0C8FdmfSH0ZxWKH
+	 spbrc25tTgroPwmPzICpQ7S/jK+3owJVJb8y6m6eVGc3ihm0yoaTR6mzJJK9vZ/TY0gRC
+	 OtRLcCcLN55SGwQVX45sIb8dXZHq4socjsZJJcr0ZyzcmOhz6S8QvtLgDngKOjESyaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768755;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=87S3ff2eBKwTg/mmFhXw/bkeeOB3GG28PIf42H0l3KI=;
+	b=GjwhUTX3zAVHuGRfppJTKV7UHyC2X/zzoYmoZ514N69vqCu6WXRJZA1w+l5lmzt4TA72
+	 EopPsAkN5N6kiZojDTIf9pe0f1FEXdASDzXPGPOoaV5LcQeO/ze9fm1Wv4oDAvtnCEOC3
+	 NIj8ZMkEasmPLl/bZyG4ylgfwi/EVr4blXr6caTEmq1VTEEcE529yzJAQy3mMgt7xT/IF
+	 3VW0hRDTqq2e9EaiJ4uS+Kkp6Qua5Y3fkkm8nxahnC/ct30+JrKIHurzDhrclAsEHtwO2
+	 Fv89wSmfnKB60soYxD1dCnyVJAVR+GHFjwmFA2zkkQnh6Ia9W9tioW7iCgXSxBJSuXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=sung-woo.kim;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcDo0jL8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06866606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06866606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7AD606A31D
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 22:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=sung-woo.kim
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcDo0jL8
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c559930c761so14573466b.2
-        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 14:25:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796768744; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YRO8CjREniLv9SNrfFJ7eqXRxMnfIkJfYCN2tzlgCdMnZgabKS2nGm8B5O9NdWNgh5
-         e4KQ+mmUArlCbPJ/xDIGyQ681RYI39ca0vnKJW2soN8KUzprMjZKTq0STLPBRmb9sU6W
-         4WtxHqWRK1aw0iTovTg20eUjly9xAY+3KIunVzZE4Jx+P9Gk1oVka2Rr8NqH7qm0UABT
-         hkhAJEx9q8L1Pfm5SRhrESUJJjiw2HH52g9ge6TxFxQU76iNlyCLF7cLiK+wY9h/zewY
-         Qvizit3b1mJavpr7tzCa2Rp//aaihceTGHlhh+PFHbTK5huY0SFT0RUHIyl/43u/TNZK
-         0zwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=Xfl/CQ8Ziuh9waEQeiIa30FSVoSCD4PE6nxu1Kzsbvc=;
-        fh=3MQyI9Vtl65ZMW+CHCmlJDblFp14DOXV6QWEmOkO7Go=;
-        b=gqn8n1PdtLZYJu/V7RBA0XXb8tcwpbWzwA1dt1I0ZI4wGO767jUrO7M3DOghbvjmOF
-         yw4mex/BOYD2cbozhaASTR6iGUAI/wzEHBQUSQs/FT8qGHh8P9+muyJw6bG9pNOINvfq
-         dzbs5Mphzy3ZsRMT2pr5HX1HPJxOwNw9FHvsmGQMD0yss9F9YWgPTdS0WWvET5+LqvPV
-         ZNQn6+WRr26yum1QZhN+GnD7eugH9w+elVjvC/QcbB4PZdlJrH2GNNrgCoYcSyrGjbns
-         6miYMxYj11ksLxIw4MqXKhTffRWiFtnYVOkI2pj7Cghoam3JQpHYOReK+rFbHepgumGM
-         a5Hg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796768744; x=1797373544; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Xfl/CQ8Ziuh9waEQeiIa30FSVoSCD4PE6nxu1Kzsbvc=;
-        b=UcDo0jL8kcLkmXt2YHQCpJ7TmdAh57k01IDId0N75dyVnGmHYdyXBl2/YsmREnO3xQ
-         rDHmP+l9icror/GgqSVZ3IWX/EQQMeafKMjF9+fMSaY/z+DGjCPWZSw6P0f8t1+uYmVV
-         sLJ+G2UXUzRPWKtVYr4gFAiV8yn1QcNziXuRooyb1L8AAlA7cCSisJftSne+3wbwA0JJ
-         Rap1yvULMAhJHjph1uGdOkqhphGB8JobHuH+jjZxcv4uYlJzEp9GJfQ3sVvyp2KS+h2n
-         wfbRXvSU8cqvCduLRwS0F0auhFWp8f4RzUXio0wOnDDv3Vyvu7OCGA1BIoIS4anq5M1O
-         7/QQ==
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94958650b09so31554685a.1
+        for <linux-sound@vger.kernel.org>; Tue, 08 Dec 2026 14:25:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796768744; x=1797373544;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Xfl/CQ8Ziuh9waEQeiIa30FSVoSCD4PE6nxu1Kzsbvc=;
-        b=WG9/+YLHAqyiZ1Pm+u4wRgmADBe18Brcs9fbFgZuPU6uj4eCptrsPYk42mP/CU3r6T
-         i68yg5BamE7mJF5x2ufm5nQg9UGuzWsqfXiqtVtS3EN9joxgfguJzRGmZqCVXSewwCRL
-         yW8hpxIy/YUhzY25M4iwptZVKDb2x4GUuZ60mBVVjxE7ijcGQWMSe0q2HKr0+wKPWAui
-         2dq0XgVs4oiuuqghtS1YByFPiCpySHSgPSBYsAKGajoGNYDrtE9gWfqwW6vwY9p/Jk9d
-         fxFYxZHsZT0fnDwsrunoWwbfvSyQvoCwd5Nuf7A9/ybu/lC3Imq5PIh9/d9OD70dEP3v
-         Jq8g==
-X-Gm-Message-State: AB4q+uFiaBHma8XfJHtPnSV2xsxd+xiCf5qBBOenipWKbIPsgE9+E/re
-	3T9WLAdWl87K9e7yb16Jque/BKnlT21S+WZ6VnwaE883LNvp0nLm2llRFJPlXGwhH0hWpugjVez
-	j4JjuwjruoH4a4pmeF18uk1Ho9xrZDtSq3e4nZn8=
-X-Gm-Gg: AZFdTZccsaqU9lWxE9qr3Xx04aHNrTannRaL5dnCiAso0KkI4fIh3D/23vvVdyznuzg
-	vFpLH9EPw1gJ9x+z5e6w3FJwemaF+fyV5fCJjTWvQz7tHMPwmbvwhRhLNw2hFHXKXFxmh3BMJdU
-	2FReEZNlFxCFhonxHAbrp/3eRN5q0vNWDa/qVeDP83DVwdiatlJDQFZR/oAuKY7Puns6i7uVp9E
-	iSJuWta1mUKYJE9iJHnwam4grFImLkmsPhNjozBbtagau99zFxDloBmiMHR4BvL+aOZYPhoipnV
-	o2En+9rR90vlFTuWueYpTy/DqFP2qaEOD4XQwskgqyGNKIhNKdoILyUZsMlUX54AZ91SNZIQjp0
-	scxvtCceRjBME8fhmFEAy++ICmomN3mhYZlgb
-X-Received: by 2002:a17:907:3f8c:b0:c54:9fc0:dfdc with SMTP id
- a640c23a62f3a-c5596097465mr68340466b.16.1796768744295; Tue, 08 Dec 2026
- 14:25:44 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 14:25:42 -0800
+        d=1e100.net; s=20260707; t=1796768753; x=1797373553;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=87S3ff2eBKwTg/mmFhXw/bkeeOB3GG28PIf42H0l3KI=;
+        b=1NJLGJhF5vSaWSwXqUEIV56nvhakR7SuyCq9t5WTgA2ksTBDIz+aiZ1dkCwUbDK9F5
+         CMnY7j0R4TkNPsm/kp5mI0PNndiWf/e+39KQp/j4RbriwD417T5ow4Rp8P4rCCJd2dqI
+         jnvQHmEqI4sorR18V506odcmRqN1WyO0WC5SHqGZ1TV5E3ZJ5/4VWTWyShMzllJJULpn
+         JLsI1dxLFJeRTEqMDzuSSXep3qwCAJFUvwEWuHIELI4p4d4iXEzg+aMhWLLqWUIxDQyV
+         BEesDTddUELFd2l31XAqlyebR8Ei/314TThlpOKPHHziJYHT0MVgpTcqHBhS/8QWMcYj
+         gA1w==
+X-Forwarded-Encrypted: i=1; AL+hErH/2bP7Qi4GIioVvA0s7a/Xjd4M0haLUBSvrXz1deomKpfusCDI7FjNLGqHpgGIvkKNeY1GhbnwDninPw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oR+dOlxfJGAPNWyps/gYTJaa7IJx2+J4eHb1BiDG+Nmxdg5Uc
+	iZ+0Q/IISxHgJb5xTFN9XDvtaFYkKQWplVgb3nSjXlo//xeDJtxwryta/phw1mzV
+X-Gm-Gg: AZFdTZc8rymmI8WyMkKfq3A764jcqWS38aJlJ6TUO3FlRXOBDiy+ldTo9D8qjqfgnxD
+	5p73Plz+MtviukmN4TH0eHfNe2eryxxqspvFxJla7Yb4BhZVw6bfP/E6eu1XpfaxGSkF/KTfIdx
+	vaABifyikRvxtwLUbANRiASnft8NouVxoG4Zebe9vD4giMPmuEP+i0my9fJYDiZKfYYzMl1gTQN
+	gdhwjthUQd1JYv5EAzG4E+1CR4WDOr0rxBQ2Le1Y4hxQVl04TDsMUqK93JdDEtXJnC+91gKV5NH
+	Sq5dzYyUEBVAtKurVqnZgChKq0uH5Ygnnq15eU8G4laPDcEq37oVd0M485Xgm52OA5j0v+QcNzm
+	pt3cFprxP7ikkPx1IN0kX5fs698X2EyVUYG83tgoBfZT2z2k4ORvr7ezBFVfs30iaHLCv3dizKZ
+	WxgCt9ki1sGzRh56mJyvBaMdmX0wNGcAQHauBTFXSGTvSk6kvsZAnGpyBOQtgSLiqUs5OBl16vv
+	EbLxuNSAm48O0Pl2kPN/WZyngmc87RvweDXIBQ5iEkbzo0Cvx5j0yxPWeN8hhP8Nnzdj3/jpPNL
+	MJXBVbJQbv2jfS3stqVMdU5GsHI2PlhV55PDKnAkghLEjB/n3aOF+D6BPsItU2bZvdv9vg==
+X-Received: by 2002:a05:620a:2b93:b0:949:c86f:886d with SMTP id af79cd13be357-94ac2ea78b1mr173892985a.12.1796768753379;
+        Tue, 08 Dec 2026 14:25:53 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.googlemail.com with ESMTPSA id af79cd13be357-94ac451f62asm28785985a.42.2026.12.08.14.25.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 14:25:52 -0800 (PST)
+From: Sungwoo Kim <iam@sung-woo.kim>
+To: Cezary Rojewski <cezary.rojewski@intel.com>,
+	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans de Goede <hansg@kernel.org>
+Cc: Dave Tian <daveti@purdue.edu>,
+	Sungwoo Kim <iam@sung-woo.kim>,
+	linux-sound@vger.kernel.org
+Subject: [PATCH] ASoC: Intel: sof_es8336: Fix missing GPIO mapping terminator
+Date: Tue,  8 Dec 2026 17:25:17 -0500
+Message-ID: <20261208222517.2989727-2-iam@sung-woo.kim>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,49 +90,32 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: geocausa@gmail.com
-Date: Tue, 8 Dec 2026 14:25:42 -0800
-X-Gm-Features: Aa3M54pu4tbblwHWwXmRfr-ayCdyoI-m4hWIA1VVHEYqbPJAotCcsxXfUPJXsOQ
-Message-ID: <CA+7Hbh+=Fy0-a7P_NeVTQ+0Dh6vbW0u2o1jNE0ZTCQry4_Ox8A@mail.gmail.com>
-Subject: [RFC] ASoC: Denali speaker protection and voltage/current feedback ordering
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Srinivas,
+The acpi_speakers_enable_gpio1[] array lacks a terminating empty
+entry, which can result in an out-of-bounds read when traversing
+the array.
 
-I have a working protected speaker setup on a Snapdragon Surface Pro
-11 OLED (Denali, two WSA8845s). I=E2=80=99d like to bring the board-specifi=
-c
-pieces upstream alongside your AudioReach work, rather than submit the
-entire downstream stack.
+Add the missing terminating entry.
 
-One finding that may be useful: on my downstream setup, explicitly
-writing WSA TOP_CFG1=3D0x03 after enabling each VI pair changed the
-first valid feedback samples before SP_VI from I,V,I,V to V,I,V,I,
-without reordering channels in the DSP. The resulting build passed 20
-cold-start protection cycles with no amplifier faults or XRUNs; one
-isolated audio transient is noted in the test record.
+Fixes: 6e1ff1459e00 ("ASoC: Intel: sof_es8336: support a separate gpio to control headphone")
+Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
+---
+ sound/soc/intel/boards/sof_es8336.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-I applied all 24 patches of your Dec 4 v5 at the posted base and built
-the relevant ARM64 objects, including the WSA macro with that small
-change. This was a build check only. The published Denali board
-description and topology don=E2=80=99t yet activate the protected VI path, =
-so
-I haven=E2=80=99t verified the ordering with v5 on hardware.
+diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
+index d86e4aa940ec..a20f3a4b7596 100644
+--- a/sound/soc/intel/boards/sof_es8336.c
++++ b/sound/soc/intel/boards/sof_es8336.c
+@@ -82,6 +82,7 @@ static const struct acpi_gpio_mapping acpi_speakers_enable_gpio0[] = {
+ 
+ static const struct acpi_gpio_mapping acpi_speakers_enable_gpio1[] = {
+ 	{ "speakers-enable-gpios", &enable_gpio1, 1, ACPI_GPIO_QUIRK_ONLY_GPIOIO },
++	{ }
+ };
+ 
+ static const struct acpi_gpio_mapping acpi_enable_both_gpios[] = {
+-- 
+2.47.3
 
-Would a small Denali enablement series be useful here, with the WSA
-macro change kept separate until the ordering is verified on your
-stack?
-
-Downstream change:
-https://github.com/geocausa/SP11X1e-audio/blob/main/patches/0072-ASoC-lpass=
--wsa-macro-SP11-materialize-Windows-TOP-CFG1.patch
-
-Test record:
-https://github.com/geocausa/SP11X1e-audio/blob/main/docs/checkpoints/2026-0=
-8-24-GOLDEN-V33-PROMOTED.md
-
-Thanks,
-George
