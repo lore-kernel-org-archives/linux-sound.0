@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719423;
-	b=qetvEovURIdZkERS4wWiA4in3Ig4K88ZiwVha88TUlyjU37ZjdmjEGGSBRkwYefsntCB
-	 nKA91xytXM/PEuLjVNeIFx24sn4VSDmkqthZe+AuPoiyJaX5ICLMjmB9cDz4Cqid27IgH
-	 rU07PCLJ+pZcKnRsH2ZGv0d/8TMIwqlTgdD038R+80Z1iCPf2h2KlpZbizeI1SIhEwer/
-	 ml4GNNLZYf81uTXba1btjXcggeLl2FYrKviPSTpEKOXIXvRu8KfRPY98tUwwXGnYbPKyq
-	 puljBHdC8WoedZabN4C3yhvJym9hyRkZYp6JbCaQZli/aXbWU1q0p7tvasNhBzqofRA==
+	t=1796719549;
+	b=VhchE3rM4cS3+ul9mpu9L/nPWRZ8We/Cjc1Xxtt3XAD4IdEP9ET0euUlkP3lb2/ZHMnN
+	 BT2yIGN3TjKg2Ot691O+cevJ+0UhMI2rkIahOZ5v/uWp8hSQa4GTcCXL4bsoCLF30Rahv
+	 i4VYXUbHXW4rjItTYCW6QINzmbCB6YMwGoQMCjgYcAXijWnJaFoLKgK4HsQbVG4VCz219
+	 n/mA0rNR6fyLOa1mgA3jtgdqfcHH4PZF+OaSWRbMOAtxd6tO6ifZhKHs9KNpmXlnyx/2K
+	 odXx/2F1Azz7/Gg3JECQTpwbxQ4SjVzAU43JC15MaRGWitB3YyK/wXzUZYiuDLuQTzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719549;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pnal3vabRnoaRW2YeiJLKTilgQa8lEV1xB+njXSrscE=;
-	b=ZF6E+8PjaeHFWFnGVPYJmSEkCCHz9KXlDM6407akDkFaDn03fPBv03TzqiTERa5Qg2PT
-	 ajtcTr+LeCUeEvjluw/iTpkO0KqJDWlFZ7eh+mWc7kAfANb7EQbAHXnBuAYg5OtxBy/D+
-	 ivzGXsErVulH+SzBz9zUQyeCnC/Hz4A91UMTePVinAgpMgI2XxH6cvBIWosIOxUWR9tmC
-	 +Epw37Sb39ObKIa0FJJ/rgVqTbVCV/CwMtBO/SICaPsGq/5tpDy5H8kgfGk1irgAQFZ7s
-	 jhA4RzIK9Lzsnm0415li7rAzFxGiOBFtnauVMYu26o7ubhDI69uuY4h9o3MLCsp/PPA==
+	bh=XN4G0TjuMUhSOMBfxJ3vY5MEVMvQAqRCenTWnaSThNM=;
+	b=KIyRE5xbbM10XxpOMpQXZz9xZl5gzsoqK95R+sgQM+JmoU0ZOqwekqxdMaPqJKdNRgEn
+	 loBUVtJ1gXonuw3PRNk5TGIkRPeBMbH8dIlHtbfC8gDGCgtfQHCU/YqwXfbKE2UOG6tZM
+	 boIQRFO67HrIp6dwW2aR6cIB2z4cqrHma7l+0H6/sWI59gXH0t0M5CTauKDa1RzWUaY3B
+	 bbUlHUcaVZ0tuz3MDfTBX6ue4p9b/GVl3zi8DHI6xE7McWxzeFzOrUy/ujzlWcfpfi5kS
+	 Cs1SAYUN05s/ZpjKSxqo7S1M6w3rVtiFriJOJaAEEU0S/fHlUOMmJu3jJvHF06/8cew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirY1fXH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dglVhLKz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9CF606A31D
-	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 08:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA53606A333
+	for <linux-sound@vger.kernel.org>; Tue,  8 Dec 2026 08:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirY1fXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACCE51F00936;
-	Tue,  8 Dec 2026 08:43:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dglVhLKz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3351F0092B;
+	Tue,  8 Dec 2026 08:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719422;
-	bh=pnal3vabRnoaRW2YeiJLKTilgQa8lEV1xB+njXSrscE=;
+	s=k20260515; t=1796719548;
+	bh=XN4G0TjuMUhSOMBfxJ3vY5MEVMvQAqRCenTWnaSThNM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NirY1fXHB1Mp4p/sedBWhuZHKXE5xkzCa9j45YDMqwmN/SKWMwvmh3wCfWf5A3qsN
-	 6SdEzW5rtN/hUWir22r8rfPHTqAZ2b8KZvTke5nEj3Ub4kHvs86RUG0T9I7qfVo0Om
-	 GcQ4js9iDcjitlVudM6G+3/LtJwEJlWKAeJAfZoZi5tK4Vomqz7kw3FRZ1uWF/N/gX
-	 9kWSRT2he/0JGgu4hYsaLs+e82UFtdq/Ztf5pxnfOEKo9GTCzGw5pDMeC1MGQ632Ci
-	 XFZhIKU7gbguf1XcjpDD53v7WL9kJGgaojdTWUl6Wpv6Halgy2thtx1yPVD29LgCW4
-	 6R9C6po16MPmA==
-Message-ID: <sashiko-outbox-256003@kernel.org>
+	b=dglVhLKzeN8aa3u5codLUdyX22NszYiFfTv9BQsYRdZMEbTlYs28fDuYu1AR6mKn1
+	 Z8QVhhHmnLj9QeACthdMDDWRgTmmJ8aaAgjV7ooPTmXsVJg+XlbwVmtaol4SGpOAx1
+	 2gI3CDXAZGxr2/RyZJljZqk+iwFX5jEl2JuZRi/oJIA2CFOMkkfRu4LMcVF+N6rVd1
+	 WV3Jt+hWxL1EcJ0nnza+10dcY8f+JNSRip1HqMHdYpVGPAxbVwMiO+YahXOM15L61a
+	 qpxnJ0kDbNNge0gZPoETScTlmpLkGoYeiMR8akBEtf6cAajdARs4GS8KaSm1NMZDBi
+	 tVVLm3+LpU+OA==
+Message-ID: <sashiko-outbox-256006@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 08/10] ALSA: pcm: oss: Fix races at preparing
- substreams
+Subject: Re: [PATCH v4 10/10] ALSA: pcm: oss: Fix locking in
+ snd_pcm_oss_sync() around writing out
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261208080939.2483722-9-tiwai@suse.de>
+In-Reply-To: <20261208080939.2483722-11-tiwai@suse.de>
 References: <20261208080939.2483722-1-tiwai@suse.de>
- <20261208080939.2483722-9-tiwai@suse.de>
+ <20261208080939.2483722-11-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,105 +60,166 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:43:42 +0000
+Date: Tue, 08 Dec 2026 08:45:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ALSA: pcm: oss: params_lock held across copy_to_user() in
-  get_ptr/get_space
-- [Low] ALSA: pcm: oss: missing Fixes tag for 02a5d6925cd3 on race-fix
-  commit
+- [High] ALSA: pcm: oss: snd_pcm_oss_sync() skips drain for mmapped
+  playback streams
+- [High] ALSA: pcm: oss: missing buffer access gate in
+  snd_pcm_oss_sync()
+- [Medium] ALSA: pcm: oss: data race on substream->f_flags between sync
+  and read/write
 --
 
-commit 16b1163046d83c4cb1dc4c6b5686ecedaee66c41
+commit b573bd7fe9dd5f8ca12c939fc8d802f4cf49a927
 Author: Takashi Iwai <tiwai@suse.de>
 
-> ALSA: pcm: oss: Fix races at preparing substreams
->
-> snd_pcm_oss_make_ready() still has a small race window between
-> snd_pcm_oss_change_params() and snd_pcm_oss_prepare() calls, as the
-> runtime->oss.params_lock is taken separately at each place.  So it's
-> still possible that an unexpected state change is sneaked in between
-> those calls.
->
-> Also, some ioctls manipulate or refer to runtime->oss.* attributes
-> without locking and/or calling the PCM trigger outside the lock, which
-> might lead to unexpected state changes, too.
->
-> For covering those, in this patch, we apply runtime->oss.params_lock
-> more widely; namely,
->
-> - The calls of snd_pcm_oss_make_ready() are changed to
->   snd_pcm_oss_make_ready_locked() in the params_lock, as done for each
->   ioctl handlers like snd_pcm_oss_post(), snd_pcm_oss_sync(), etc.
-> - SNDRV_PCM_IOCTL_START and SNDRV_PCM_IOCTL_DROP ioctl calls and
->   parameter are done in a single lock.
-> - Reduce the unnecessary uses of mutex_lock_interruptible() and use
->   more guard(), instead.
->
-> Signed-off-by: Takashi Iwai <tiwai@suse.de>
+ALSA: pcm: oss: Fix locking in snd_pcm_oss_sync() around writing out
 
-[Severity: Low]
-This fixes race windows introduced by commit 02a5d6925cd3 ("ALSA: pcm:
-Avoid potential races between OSS ioctls and read/write").  Should this
-include a Fixes: tag?
+This commit unlocks runtime->oss.params_lock before calling
+snd_pcm_lib_write() and snd_pcm_lib_writev() in snd_pcm_oss_sync(), wraps
+the substream->f_flags updates around SNDRV_PCM_IOCTL_DRAIN with
+params_lock, and moves the unlock label to the end of the playback block.
 
-  Fixes: 02a5d6925cd3 ("ALSA: pcm: Avoid potential races between OSS ioctls=
- and read/write")
+Link: https://lore.kernel.org/sashiko-outbox-252459@kernel.org
 
 > diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-> index ced7d3a6a1e6a..9f6ea5493648e 100644
+> index c4ff80a1a4444..794bae7cf2488 100644
 > --- a/sound/core/oss/pcm_oss.c
 > +++ b/sound/core/oss/pcm_oss.c
 
 [ ... ]
 
-> @@ -2215,10 +2186,11 @@ static int snd_pcm_oss_get_ptr(struct snd_pcm_oss=
-_file *pcm_oss_file, int stream
->  	substream =3D pcm_oss_file->streams[stream];
->  	if (substream =3D=3D NULL)
->  		return -EINVAL;
-> -	err =3D snd_pcm_oss_make_ready(substream);
-> +	runtime =3D substream->runtime;
-> +	guard(mutex)(&runtime->oss.params_lock);
-> +	err =3D snd_pcm_oss_make_ready_locked(substream);
->  	if (err < 0)
->  		return err;
-> -	runtime =3D substream->runtime;
->  	if (runtime->oss.params || runtime->oss.prepare) {
->  		memset(&info, 0, sizeof(info));
->  		if (copy_to_user(_info, &info, sizeof(info)))
-> @@ -2287,8 +2259,10 @@ static int snd_pcm_oss_get_space(struct snd_pcm_os=
-s_file *pcm_oss_file, int stre
->  		return -EINVAL;
->  	runtime =3D substream->runtime;
-> =20
-> +	guard(mutex)(&runtime->oss.params_lock);
->  	if (runtime->oss.params) {
-> -		err =3D snd_pcm_oss_change_params(substream);
-> +		err =3D snd_pcm_oss_change_params_locked(substream,
-> +						       !!atomic_read(&substream->mmap_count));
->  		if (err < 0)
->  			return err;
->  	}
+> @@ -1682,30 +1682,33 @@ static int snd_pcm_oss_sync(struct snd_pcm_oss_fi=
+le *pcm_oss_file)
+>  		 * Fill the remain portion of ALSA period with zeros.
+>  		 */
+>  		size =3D runtime->control->appl_ptr % runtime->period_size;
+> -		if (size > 0) {
+> +		if (size > 0)
+>  			size =3D runtime->period_size - size;
+> +		mutex_unlock(&runtime->oss.params_lock);
+> +
+> +		if (size > 0) {
+>  			if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_INTERLEAVED)
+>  				snd_pcm_lib_write(substream, NULL, size);
+>  			else if (runtime->access =3D=3D SNDRV_PCM_ACCESS_RW_NONINTERLEAVED)
+>  				snd_pcm_lib_writev(substream, NULL, size);
+>  		}
+
+[Severity: High]
+Can unlocking runtime->oss.params_lock before snd_pcm_lib_write() and
+snd_pcm_lib_writev() let SNDRV_PCM_IOCTL_PREPARE race with the silence
+transfer?
+
+Unlike snd_pcm_kernel_write() and snd_pcm_kernel_writev(),
+snd_pcm_lib_write() and snd_pcm_lib_writev() call __snd_pcm_lib_xfer()
+directly without reserving runtime->buffer_accessing.  Concurrent OSS
+ioctls such as SNDCTL_DSP_RESET and SNDCTL_DSP_POST only acquire
+params_lock, not buffer_lock:
+
+CPU0                                CPU1
+snd_pcm_oss_sync()
+  mutex_unlock(&oss.params_lock)
+  snd_pcm_lib_write()
+    __snd_pcm_lib_xfer()
+      /* buffer_accessing =3D=3D 0 */
+      fill_silence()
+                                    snd_pcm_oss_reset()
+                                      /* takes only params_lock */
+                                      SNDRV_PCM_IOCTL_DROP
+                                      oss.prepare =3D 1
+                                    snd_pcm_oss_post()
+                                      SNDRV_PCM_IOCTL_PREPARE
+                                        snd_pcm_buffer_access_lock()
+                                          /* succeeds; resets pointers */
+      pcm_lib_apply_appl_ptr()  <-- writes stale appl_ptr
+
+Because runtime->buffer_accessing is 0 while __snd_pcm_lib_xfer() drops
+the stream lock around fill_silence(), snd_pcm_buffer_access_lock() does
+not return -EBUSY.  substream->ops->prepare() then runs concurrently with
+the silence fill and resets hw_ptr and appl_ptr to 0, after which
+__snd_pcm_lib_xfer() writes back its stale pre-reset appl_ptr.
+
+Calling snd_pcm_kernel_write() and snd_pcm_kernel_writev() instead would
+acquire runtime->buffer_accessing around these silence writes.
+
+> -unlock:
+> -		mutex_unlock(&runtime->oss.params_lock);
+> -		if (err < 0)
+> -			goto error;
+> +
+>  		/*
+>  		 * finish sync: drain the buffer
+>  		 */
+> +		mutex_lock(&runtime->oss.params_lock);
+>  		saved_f_flags =3D substream->f_flags;
+>  		substream->f_flags &=3D ~O_NONBLOCK;
+> +		mutex_unlock(&runtime->oss.params_lock);
+>  		err =3D snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_DRAIN, NULL);
+> +		mutex_lock(&runtime->oss.params_lock);
+>  		substream->f_flags =3D saved_f_flags;
 
 [Severity: Medium]
-Should runtime->oss.params_lock stay held across copy_to_user() in
-snd_pcm_oss_get_ptr() and snd_pcm_oss_get_space()?
+Does wrapping substream->f_flags with runtime->oss.params_lock still leave
+a data race with snd_pcm_oss_write() and snd_pcm_oss_read()?
 
-The function-scoped guard(mutex) keeps params_lock held while copying the
-local info struct to user space, after substream->runtime is no longer
-accessed.  A stalled page fault (for example via FUSE or userfaultfd) then
-holds params_lock for the duration of the fault.
+Both snd_pcm_oss_write() and snd_pcm_oss_read() assign and test
+substream->f_flags before acquiring buffer_lock or params_lock, and
+snd_pcm_drain() reads substream->f_flags after params_lock is unlocked:
 
-Since this patch also converts the OSS ioctl paths to uninterruptible
-mutex_lock()/guard(mutex), concurrent threads on the same fd block in
-uninterruptible sleep and ignore SIGKILL.  Contention on params_lock also
-causes snd_pcm_oss_mmap() to fail with -EAGAIN via mutex_trylock().
+CPU0                                CPU1
+snd_pcm_oss_sync()
+  mutex_lock(&oss.params_lock)
+  substream->f_flags &=3D ~O_NONBLOCK
+  mutex_unlock(&oss.params_lock)
+                                    snd_pcm_oss_write()
+                                      substream->f_flags =3D
+                                        file->f_flags & O_NONBLOCK
+                                      mutex_trylock(&oss.buffer_lock)
+                                        /* fails, returns -EAGAIN */
+  snd_pcm_kernel_ioctl(...DRAIN)
+    snd_pcm_drain()
+      if (substream->f_flags &
+          O_NONBLOCK)  <-- aborts drain with -EAGAIN
 
-Using scoped_guard() so copy_to_user() runs outside params_lock, and
-keeping interruptible locking on the ioctl paths, would avoid this.
+In the opposite order, a non-blocking write() can see O_NONBLOCK cleared
+between writing and testing substream->f_flags and block on buffer_lock
+for the entire drain.
+
+Checking file->f_flags & O_NONBLOCK in a local variable before taking
+buffer_lock and updating substream->f_flags only while holding buffer_lock
+would serialize both paths.
+
+>  		if (err < 0)
+> -			goto error;
+> -		mutex_lock(&runtime->oss.params_lock);
+> +			goto unlock;
+>  		runtime->oss.prepare =3D 1;
+> +
+> +unlock:
+>  		mutex_unlock(&runtime->oss.params_lock);
+> -error:
+>  		mutex_unlock(&runtime->oss.buffer_lock);
+>  		if (err < 0)
+>  			return err;
+
+[Severity: High]
+Does moving the unlock label here cause mmapped playback streams to skip
+draining?
+
+Earlier in snd_pcm_oss_sync(), the mmap_count check still branches to
+unlock:
+
+  if (atomic_read(&substream->mmap_count))
+          goto unlock;
+
+Previously that jumped just above the drain block so mmapped streams
+skipped only the OSS buffer flush and silence padding.  Now it bypasses
+SNDRV_PCM_IOCTL_DRAIN and runtime->oss.prepare =3D 1 completely, leaving
+queued playback audio undrained on SNDCTL_DSP_SYNC and close().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208080939.2483=
-722-1-tiwai@suse.de?part=3D8
+722-1-tiwai@suse.de?part=3D10
