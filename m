@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830145;
-	b=1PKWrsYLW0tWRX/KU0p5XyzsLQpsrGmT0+y9zY7/Nv485nEBC76Mxx4pDxgwxDJtwT4A
-	 zVweKefkcBISBAlCpU1Df51NYYepggpc5ULv5u6/oqK0OSugCMdA+C/4kf6gOi0hDnQNz
-	 BGg/8ePQu+BzrC7EwNRv3vs4muKAaFY7mU+bCEd4xtqndu4Pm3zDwEA4K45MuBIuIEPHy
-	 A78Zpm0d8UgA9KrSBoWR+WE+CjpnVCMj4UEpQT9VkoYS3+0Kihsh5gFlhMqXsbCs20IR6
-	 jDSDZRlavpW8euPEuvySnFXsR1ZSy3/kB7c0e+S1dykJMaS/W/Ff8NAFJfeo0b3MF2g==
+	t=1796830841;
+	b=d/Ua5DGptHIOx7n7z0bnsrbP5rm6iPzojyDdUtRbNqBiqy3FpvA4UjbkKTmb0JzoVfaJ
+	 g+klet4wmkfpSqMgVd9Gk7QpwQxeTvgkKQgXuWP+X3w/4CW2Xjijq60sCpx0buSats2V9
+	 DfsGM10M/RUgiOOewxZ0rG7sRerN9xaV9KJ90/tX2D7DEAEkteMGfH7YyMIL0UVJHMK6f
+	 vw8CQQxySalQtFIeTPQKAXry9lYEHUN9GGQySd46i+pVHvxI8nkfOX5s+jRNp7JrXaakQ
+	 0c2ThKy9g1ihnMkn2SAoOmxXdqUMPm9xln0ex41M7cuxLOSd7K5iBGY45ft6FsYJI2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830145;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wG2ByUGu62x8A6NNdgJe11GQpJ1ryZsA5vNFkCI5KWU=;
-	b=Yxvre5cK9l9iZC3pSrBSWrGaT7/PqFi/pxqVyWmyahBq8k5kfidErQLdhk3rWW9QmmF9
-	 6vEE0+mR5tcrXpRpf8l2tJRbNwsZDkpQO4XGjZeCdxDgdviduYal+ydw1A+BRvH+9oABy
-	 lj/EFwa+KBsA8VsZ7Y9+B9z1xfb2ShFbfGTGDROtbCDZ7eXKjWDjjLEC9MmASA1twvw42
-	 ac8qekT91bmAXWxGYqfD0hLgdo+Q+P/VgDut8VxUQvIzQQVkw/VoPm/jB5UWmruiYOBgC
-	 R0BxhQliSPW1mDzrOY5a2QOVGOiNKpwM51gyiOyDnpbk7BBIfjGvW06Rpe0vivPBtBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830841;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tlVgvPSpNSXW7EnK4KT9+/IsPNb8xAK8JBYPPNvr9WU=;
+	b=eBsRf+JARRLZEbz30BgZERcXEMLufY3AZXwWUCXBZcxgDsPZfmH9micSUuwg84CmmD0I
+	 KguTSeiL15yk6SELnKGqPT83ByrizTyDHxkgeJFAIJ5u0HhZlI2X2l9m3WM82vdhaMGzl
+	 Z332vz3792hy3pPCyOV6JDk3k3BboAQam3wVGMX0NsAuYN0/5XdjMTsQHKxXA5ctZK2ay
+	 ZG76Bqd5B6GlM64kqgDd8feI6vSqjE491AKcHxPXButzwftTco7ofwoETxiVup7cUjuk3
+	 sO0hG1yBiOp9JAkoNkqXXwTqzde1HuOzzKgWYv6KNpFbQICT2B4vIHjAm9Be+wI3TSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/dLgVI2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyPCcHMF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC2D606A688;
-	Wed,  9 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794B8606A31D;
+	Wed,  9 Dec 2026 15:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/dLgVI2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD72A1F0092B;
-	Wed,  9 Dec 2026 15:29:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyPCcHMF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865491F0092B;
+	Wed,  9 Dec 2026 15:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830145;
-	bh=wG2ByUGu62x8A6NNdgJe11GQpJ1ryZsA5vNFkCI5KWU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=R/dLgVI2pxHVunOcFFy+GkfxwIrppW9Is1CKPHMmhtwPE593XVnejB8HqqyNArrrW
-	 qdJN2fS0vYC9Svj/VvvrhBkpFs6/F6VOlXL0UiAfY5Em89DtAQCuCtuFfwh8KDPnlI
-	 V3YhxUrzIXLD8QuXjwkJO0qfXhmc6HetPYuK6gO4kipGW+cx2B/FoxHrx/fVMjfxg+
-	 hGXFif7wzvaz5Ufgh4upguQ21rA4XhfkENWrhpip2HhOwHWWlWS1pI0nP/v12mzoC5
-	 9yWW7FcaeUKSOuFLbr9pffDY7UhWQ3r1NQ7jksfN1Df2IRYRKi4jSHZ+2hI1keZUAN
-	 6X5FTzDLMXYkQ==
-Message-ID: <6e105033-5463-4238-b9cf-52dd5d0335d7@kernel.org>
-Date: Wed, 9 Dec 2026 16:29:01 +0100
+	s=k20260515; t=1796830841;
+	bh=tlVgvPSpNSXW7EnK4KT9+/IsPNb8xAK8JBYPPNvr9WU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JyPCcHMFwNzz/ix78hiR4CZEFklX5UIFKbm6/zwNgfxMB0+5nNhCELK4rP1roO0Ri
+	 /AI4+kllJjpos/yO1XuFeZxzGzua7Jtk4c5qoGqnsuE3ac6QyfNvGBB0Cc0mkSotAB
+	 2NytWbiayoOGdqdUgslSsW01RzDsUILn4qKrcWlwjPdAbnnogSLz8s/sbLxAcyZ9/6
+	 guiqkSCCkmc5I3AF+r8rsQnhg9hUxQUaOVfWQ4LFKoh7VbRTWLOlq6zUus3JJ08xp/
+	 YpmkhazFq0kYOxhGcF18FPJi43/MpkLT9F/1hUbO8LZixdn9i066ied/HfKzy0Qv+3
+	 qU83xV7GU7mmA==
+Date: Wed, 9 Dec 2026 15:40:36 +0000
+From: Lee Jones <lee@kernel.org>
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org,
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+	patches@opensource.cirrus.com
+Subject: [GIT PULL] Immutable branch between MFD and Soundwire due for the
+ v7.5 merge window
+Message-ID: <20261209154036.GN12361@kernel.org>
+References: <20261116110913.3555209-1-ckeepax@opensource.cirrus.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,91 +59,54 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/5] ASoC: Intel: bytcr_rt5640: Disable jack detection
- on exit
-To: shyckless@gmail.com, lgirdwood@gmail.com, broonie@kernel.org
-Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com,
- linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, tiwai@suse.com,
- pierre-louis.bossart@linux.dev, kai.vehmanen@linux.intel.com,
- linux-sound@vger.kernel.org, oder_chiou@realtek.com, perex@perex.cz,
- peter.ujfalusi@linux.intel.com
-References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
- <20261209-intel-jack-exit-v2-3-cb56a8ceec71@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261209-intel-jack-exit-v2-3-cb56a8ceec71@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116110913.3555209-1-ckeepax@opensource.cirrus.com>
 
-Hi,
+Enjoy!
 
-On 9-Dec-26 13:39, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> When a jack-detect source is configured, byt_rt5640_init() enables jack
-> detection on the codec with snd_soc_component_set_jack(). The driver
-> clears the jack again on suspend, but not in its exit callback. The ASoC
-> core used to call set_jack(NULL) when removing a component, until
-> commit 7db53c21b1c3 ("ASoC: core: Remove invalid
-> snd_soc_component_set_jack call"). Since then the machine driver has to
-> do it.
-> 
-> Without it, the rt5640 keeps its jack interrupt and work running and
-> reports to priv->jack after the card is unbound, when the snd_jack
-> behind it has been freed, and after the machine driver is unbound, when
-> priv->jack and priv->jack_data have been freed.
-> 
-> Clear the jack in the exit callback, under the same condition as in
-> byt_rt5640_init(), after freeing the jack GPIOs, in the reverse order
-> of init.
-> 
-> Fixes: 7db53c21b1c3 ("ASoC: core: Remove invalid snd_soc_component_set_jack call")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Hans de Goede <hansg@kernel.org>
-> Acked-by: Cezary Rojewski <cezary.rojewski@intel.com>
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Thanks, patch looks good to me:
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+are available in the Git repository at:
 
-Regards,
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-soundwire-v7.5
 
-Hans
+for you to fetch changes up to 6f651e5c55c0228cb2a26a425cf8251a7a7173bf:
 
+  mfd: cs42l43: Move to core detach helper (2026-12-09 15:39:20 +0000)
 
+----------------------------------------------------------------
+Immutable branch between MFD and Soundwire due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
 
-> ---
-> Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
-> with these codecs.
-> ---
->  sound/soc/intel/boards/bytcr_rt5640.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/sound/soc/intel/boards/bytcr_rt5640.c b/sound/soc/intel/boards/bytcr_rt5640.c
-> index 623d98f382ae..679959bb910b 100644
-> --- a/sound/soc/intel/boards/bytcr_rt5640.c
-> +++ b/sound/soc/intel/boards/bytcr_rt5640.c
-> @@ -1502,6 +1502,7 @@ static int byt_rt5640_init(struct snd_soc_pcm_runtime *runtime)
->  
->  static void byt_rt5640_exit(struct snd_soc_pcm_runtime *runtime)
->  {
-> +	struct snd_soc_component *component = snd_soc_rtd_to_codec(runtime, 0)->component;
->  	struct snd_soc_card *card = runtime->card;
->  	struct byt_rt5640_private *priv = snd_soc_card_get_drvdata(card);
->  
-> @@ -1509,6 +1510,9 @@ static void byt_rt5640_exit(struct snd_soc_pcm_runtime *runtime)
->  		snd_soc_jack_free_gpios(&priv->jack2, 1, &rt5640_jack2_gpio);
->  		snd_soc_jack_free_gpios(&priv->jack, 1, &rt5640_jack_gpio);
->  	}
-> +
-> +	if (BYT_RT5640_JDSRC(byt_rt5640_quirk))
-> +		snd_soc_component_set_jack(component, NULL, NULL);
->  }
->  
->  static int byt_rt5640_codec_fixup(struct snd_soc_pcm_runtime *rtd,
-> 
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZdjIACgkQUa+KL4f8
+d2EJcxAAldtvnXIi9Wv/jxpsTHUQExHNewJomSl1I+qhc85xY1k2B9xRPYa57ERF
+APmwnMf3cSqJckD81klvANmbl3IaIUyBfkxh3Xx6vTH6WzDcRDINbyLQ5heGEVrV
+ISYhv92dJ48dURjfBw6XelLwQaHV+g0v7WMKB3f/zV6lO9WrcjIQEXXz/5PMwUe6
+ZD0eA7PGE/42eQqnvoy9R56YRf1ZWw74L4E3HdcuTWs66FjhSAeQbO2taEX2P/kB
+syvtBnblybs8Lk0tMgMTjdg5fPBDZlMGIb8/kfd1vsApzmfeuDBlIwx8LlS5TRQP
+PesrznSBzVdYVQ59ozxZkILvo0od6enHbNrLIe1mwK/tIqZz+POs/jvsZUnOtIoR
+35OZvQD8Tbr8mI3iA499TB82hAPEyGeA4r24jtRLWNDLKzi6LPTEiGnOTZIpvoyE
+/FBPAhIPst3fj4fnMm4LM0c3TKyhxqajlsL0TEcxRWajZNohUSEm/Y3QVgdaBvci
+UTe6C+wpryZUHkKuY0jRPgojKptLk5R0rYfzW0ooJmnzZ650ePHDVd9Whmhhmbfh
+EsWu6RGulla7+tpv+M64mPQtf7Rh4umO4zyDohhJOHpxlxLd8k2gXphRaUJ1+MAc
+lNJSUjlaYL4oEdpRy3qXWWvqv6y+jaUSgo31TusddEaEXPFVSlI=
+=wD2G
+-----END PGP SIGNATURE-----
 
+----------------------------------------------------------------
+Charles Keepax (2):
+      soundwire: Add a helper function to indicate a device will detach
+      mfd: cs42l43: Move to core detach helper
+
+ drivers/mfd/cs42l43-sdw.c     |  2 --
+ drivers/mfd/cs42l43.c         | 21 ++++-----------------
+ drivers/soundwire/bus.h       |  6 ------
+ include/linux/mfd/cs42l43.h   |  1 -
+ include/linux/soundwire/sdw.h | 26 ++++++++++++++++++++++++++
+ 5 files changed, 30 insertions(+), 26 deletions(-)
+
+-- 
+Lee Jones
