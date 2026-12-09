@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776934;
-	b=jbDjeTWwz6YJ7gr4QHOmAaKPzosUHISDJLdrxgXTHNIaBhmzbcok7wWP5HZjfRoEA7+x
-	 LoXNWuHBFHcnNFj15jKeXgjR8BHpjLmBXRGA8TpmLXpz9/GxV0JnwW1N4R0cAWxKEdWg2
-	 qtuxWPMB3M+wX1yKoMDZXxQT7nmjFQ0nMgJXWASx3RA9zhc5Hr1UL2IxXCIg4ya3at5Rt
-	 AvULk579kzt7s1kuOxcdSm3RhmNarnkub0LDe5VGGrgmJRRu4rgMmdFFF6wftpfMH0EOO
-	 pQRmnOvAnMoJreNQPxzLo7pXyXRF4c4buJPibPfAhwXQb6LfoR6CLA2NwfYcS9FT1bQ==
+	t=1796789556;
+	b=pNd5TBgbbA5h8d+eKbA9aBzJxuTO8NTzUUf1LJ9pAJCrq5ZWuHRwd9kLCzijIUJ5FkAz
+	 v8Os1Y5pw3L8/0wAOwP3v+hc/J6Q9gHr/PH5RGqNjvKL9BR3x9QCDwY+YrFpHS1t0aCt4
+	 +wsSbr31qvlHIJ2VqaUlKQlnlHpBI1+2EvGYvVxAR4QBFpOkKz6TNj2ldzGIvD9FUxst2
+	 o1jrABkpmq6ZVby+yOKWhBl1/1AswP3NbsEd9Ko3+VyTxj22DicexaBK/GXZN5IeVA1xm
+	 LsyoeJfUExJhtgcDCSBic9FVzI4KFkT2QM5tdBEo/u2XHtgcBia6BP//6xEhMwr9+Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776934;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0nx8q5U9XbqYUEMG86oa444GCHg/MHnc2y82hnMfgiA=;
-	b=Lvd9Y08ib1cfTHgy1E7LA97siQ05LCtXjPo6j7iNozqrKonDudINK+mzlQ+r1IA+7dzB
-	 a4V/QSEnetn53HTXEN5uv3NdrAjxczQYbpfvrg1s3rkQaE5G0mePKW4absq2K5IZc/7RI
-	 fISovu1Ok/EVQMKF9NqDs9R8tWT2se/OO9hxhHFnI2YMIuAKK4SZfNWRvVLdysUaXfAaF
-	 nAyE3lh/mC0MLKRmWpV65hLGiroF7Hr9Y5Cfgfj1NxgV76dXOKn77pGAHPLSyHG/KTy6J
-	 ZCfEDbKvjobCX10hiiZATOfn2da24Ycl2iMjGpnRr4DD9v4YNCnMuVrGFBvt/z7YjjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789556;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=A8SfQnD6/yDCNmZevVDxqAJg7I/DWuyV7rKPQ0bOpck=;
+	b=y4INx0mIOAJomDne8A/yGeEpUjI1elECcVdl0DEzqoQ+XU67uBONz3c8C2CbErFBr+lq
+	 DL1eKkjvUspCjbdZI4/Am7aIIJgSpXuFJUzbdlZ/6QGO8hciIluxnIS1rrZoJHdpLd+UP
+	 CzdaZaveKk0Mt9dl6vTZB6/ff/107VFVqMUtagIqokoBi33YUjOabEZ7De6psjJ5TTMCY
+	 Tb9YNYR25NflhcJDVUea6fctUYhcn224BksEtPaJ5ci6YBjG+51zFBvgjnoWTXJG2aKjL
+	 lHb6sV8QdEIDIDZyLJDS7Un17ibSqtrzopuFMfkrLYZO/eTdryb/g0tdzUnVk4GfvYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXLs4uVc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHpiDT9O;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECB0606A336
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 00:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0580E606A32D
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 04:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0580E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXLs4uVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2689B1F00A12;
-	Wed,  9 Dec 2026 00:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796776934;
-	bh=0nx8q5U9XbqYUEMG86oa444GCHg/MHnc2y82hnMfgiA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TXLs4uVcuflscywsC2kg5k2jjk9iOYbiqwmw+xUjWqfyJpoWitu3uP1kgtwldMeKQ
-	 wbLmy6pyIE6mPQBGqQezBS5guxX9CSqBZBiBxO0URtyYfNRBdNE0fddm9XgLDYwkjc
-	 qg3UQrS3fzMJsZgBwX7M3Gtjr17LSyIj7Z+ApjICH4nNSzG4fhcTZeP7F5SpVuDmzw
-	 iNm1o539j5sZ4o750WmnhBncFpAaqs71loZOYSdoC+E/fENmu255cLGm6Ny9suvAFo
-	 MqOxoLxdpOm9pwy0+f4Yiji8LAru0ttZ4gWHxN7Jc2NV+u8P3oPdQHp9IA52FuHaZ1
-	 2rEkx76YC9S8w==
-Message-ID: <sashiko-outbox-257725@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Add quirks for new HP HDA audio
- platforms
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Q2hpYS1MaW4gS2FvIChBY2VMYW4p?= <acelan@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261209002456.282347-1-acelan@gmail.com>
-References: <20261209002456.282347-1-acelan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHpiDT9O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796789558; x=1828325558;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=A8SfQnD6/yDCNmZevVDxqAJg7I/DWuyV7rKPQ0bOpck=;
+  b=CHpiDT9OUwJDHLAB1pRSryMccNFWXsk8nZov4dJe7wSGNTg1SJtZpxBV
+   hCuXJT95WPBrNL5RzTEb2R9OMacfNrwPJW0oo5VoUN2tiLw3Z12T9Qf2v
+   ZhOnhJMjkk/QsSeWASJtMDpzGa5NaTWDQQkZ9IqjXW0xgh37/67+ph8FR
+   zna/KNwcgLwJZRYN+KzFSdjGtILlyG8L8Ns9bkQ6/6kUMcYf7QCk9SLKh
+   5XGWyhOLyoEXjSWUd4lcJZiLbY3Ex5RESihhQZVsKWp/bvqICka1WGPFF
+   4AtZN77Rw5paq54fcpGUcT3j7/dmQB/pwygPfQ4QCUzOBbj9vvyr/kADz
+   Q==;
+X-CSE-ConnectionGUID: DjkzymtMTCebv9HATsUGGw==
+X-CSE-MsgGUID: ATyN1baKQ7++4QyNlFLcGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5795156"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5795156"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:12:37 -0800
+X-CSE-ConnectionGUID: e0MOHwfQSQiebliTTr/qiQ==
+X-CSE-MsgGUID: W5whNc//QYCStNSK6GUICg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15307822"
+Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:12:34 -0800
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
+To: broonie@kernel.org,
+	tiwai@suse.de
+Cc: linux-sound@vger.kernel.org,
+	bard.liao@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	stefan.ghetu@nxp.com,
+	daniel.baluta@nxp.com
+Subject: [PATCH] ASoC: SOF: keep the topology module parameter on DT platforms
+Date: Wed,  9 Dec 2026 12:12:25 +0800
+Message-ID: <20261209041225.3801811-1-yung-chuan.liao@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,99 +81,47 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 00:42:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ALSA: hda/realtek: 0x103c:0x9068 uses non-inverted mute LED
-  quirk
-- [Low] ALSA: hda/realtek: commit message contradicts 18 LED-only HP
-  quirks
-- [Low] ALSA: hda/realtek: 0x103c:0x9068 TAS2783A/TAS2781 I2C driver
-  mismatch
---
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit 92d628cef0ca97d28c5a3106a7f4e6b03e398377
-Author: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+A topology name given with the tplg_filename module parameter is saved
+in sof_pdata->tplg_filename before the machine is selected. On DT
+platforms sof_of_machine_select() then overwrites it unconditionally
+with the machine table entry, so the parameter is ignored.
 
-ALSA: hda/realtek: Add quirks for new HP HDA audio platforms
+With an IPC type override this also breaks the IPC selection: the file
+check looks for the machine's default topology in the IPC4 topology
+directory, does not find it and falls back to IPC3, e.g. on i.MX8MP:
 
-This commit adds 19 PCI SSID entries to alc269_fixup_tbl[] for new HP
-platforms using Realtek HD-Audio codecs.
+  sof-audio-of-imx8 3b6e8000.dsp: Using fallback IPC type 0 (requested type was 1)
 
-> - 16 inch workstation (0x9068, ALC3315 with 2x TI TAS2783A I2C
->   amps) -> ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED, following
->   HP ZBook 8 G2a
+Only take the machine's topology name when none was given, as the HDA
+machine selection already does.
 
-[Severity: Low]
-Does the 0x103c:0x9068 platform actually use TAS2781 (ACPI HID TXNW2781)
-rather than TAS2783A?
+Fixes: 6c393ebbd74a ("ASoC: SOF: core: Implement IPC version fallback if firmware files are missing")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+---
+ sound/soc/sof/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED calls tas2781_fixup_txnw_i2c(), which
-only binds i2c-TXNW2781:00-tas2781-hda.0.  tas2781_hda_i2c_probe() has no
-TAS2783A support; in-tree TAS2783A support only exists in the SoundWire
-driver sound/soc/codecs/tas2783-sdw.c.
+diff --git a/sound/soc/sof/core.c b/sound/soc/sof/core.c
+index 79e63f3fbce9..8722c684f3e4 100644
+--- a/sound/soc/sof/core.c
++++ b/sound/soc/sof/core.c
+@@ -191,7 +191,9 @@ static struct snd_sof_of_mach *sof_of_machine_select(struct snd_sof_dev *sdev)
+ 
+ 	for (; mach->compatible; mach++) {
+ 		if (of_machine_is_compatible(mach->compatible)) {
+-			sof_pdata->tplg_filename = mach->sof_tplg_filename;
++			/* keep a topology name given as a module parameter */
++			if (!sof_pdata->tplg_filename)
++				sof_pdata->tplg_filename = mach->sof_tplg_filename;
+ 			if (mach->fw_filename)
+ 				sof_pdata->fw_filename = mach->fw_filename;
+ 
+-- 
+2.43.0
 
-If this machine exposes an ACPI HID other than TXNW2781, the companion amps
-will fail to bind and leave the speakers silent.  Otherwise, the commit
-message should be updated to match the hardware.
-
-> Without these entries the codec gets no fixup, leaving speaker and
-> headphone output silent and the mute/mic-mute LEDs unconfigured on
-> these models. The quirks have been verified on hardware.
-
-[Severity: Low]
-Is this description accurate for the 18 ALC3247 entries?
-
-ALC236_FIXUP_HP_GPIO_LED and ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF only
-configure mute and mic-mute LEDs with no chained audio fixup, so they do not
-affect speaker or headphone output.  Unmatched 0x103c codecs also fall back
-to ALC269_FIXUP_HP_MUTE_LED in alc269_fixup_vendor_tbl[].
-
-If speaker and headphone playback are actually silent on those models, these
-LED-only quirks will not fix it; otherwise the commit message should reflect
-that they only configure the LEDs.
-
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index d4646f0253688..6789e87963065 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-
-[ ... ]
-
-> @@ -8176,6 +8178,23 @@ static const struct hda_quirk alc269_fixup_tbl[] =
-=3D {
->  	SND_PCI_QUIRK(0x103c, 0x8f7e, "HP Messi", ALC245_FIXUP_HP_TAS2781_I2C_M=
-UTE_LED),
->  	SND_PCI_QUIRK(0x103c, 0x8f94, "HP ZBook 8 G2a 14", ALC245_FIXUP_HP_TAS2=
-781_I2C_MUTE_LED_INVERTED),
->  	SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2=
-781_I2C_MUTE_LED_INVERTED),
-
-[ ... ]
-
-> +	SND_PCI_QUIRK(0x103c, 0x9068, "HP ZBook Fury 16 G3i", ALC245_FIXUP_HP_T=
-AS2781_I2C_MUTE_LED),
-
-[Severity: Medium]
-Should 0x103c:0x9068 use ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED
-instead?
-
-The commit message says this entry follows HP ZBook 8 G2a, but all six HP
-ZBook 8 G2a entries (0x8f40, 0x8f41, 0x8f42, 0x8f62, 0x8f94, 0x8f95) use
-ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED after commit 022e9f8f0942
-("ALSA: hda/realtek: Use inverted mute LED quirk for HP ZBook 8 G2a").
-
-ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED installs
-alc245_hp_spk_mute_led_update() after commit d3be95efc6a1 ("ALSA:
-hda/realtek - Fixed Speaker Mute LED for HP EliteBoard G1a platform"), which
-drives COEF 0x0b on when unmuted and off when muted.
-
-If 0x9068 shares HP ZBook 8 G2a's LED polarity, the speaker mute LED will
-work backwards; if it genuinely needs non-inverted polarity on mainline, the
-commit message should not say it follows HP ZBook 8 G2a.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209002456.2823=
-47-1-acelan@gmail.com?part=3D1
