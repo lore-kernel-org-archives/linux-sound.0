@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916775;
-	b=5gP2vRHI5sJA3Jgzpv6juMfCa1BTtowDqxF0Uy43Jl4T/3NyY8jnJ7YhqhneRsc7zxoF
-	 HPX+Cl2ve8tpL+eoKJCh6t9fY6klI4qMIU9UTWuq8w5Qy0ahez4Q+MjK26chKhcwe+KDE
-	 b4SLP9Vxqi7OjIxoicfVITk5QN77UVq1U4CG5W19SNgChh53hS6E5OqoAXQNCiLgTexwO
-	 o3KQR7PsWupr8p3UgcgOx7ZH87I0j2JFOfjzJdNcELny4JWjIE55SfEMSm8CcR7LPBOil
-	 6/5SYTJcXyVBGx/kF9Vm3n69yIs8kXyA5nskTMG+n8+wud/4U/iXf2ZUZRpJx9NIsVA==
+	t=1796917114;
+	b=aIO5RQyzd0VqWB7dW/W+b1abDXycSdgk36+ecVEirrkcTz7r9evjG+dMrxK4skEjFbk1
+	 4Xmh92AXnGJ6eJYwYrsBtVNYFIG5ZyIaD6gOgr6wcDgwlmnGhLKiWvBRv3tgt59SYC+tW
+	 EpEYZBqEwJK0Qw3dXKRZnrI0dzLaZDymiMdsuLz6jtrwoJnRneLy2qPk7Mr9ovG8nMQud
+	 zWTrGcq+MGaHHhvtKDgkuSCd2NSO0FUTeaJ+byGZKCAFEPADZMmMx9gJhP93RdygJW2ll
+	 IGxn1A+/itWOdlYCi5w4zIqxaZq9OB/D1xYwAimXyd3aYWGvpMNHULx7QHlGpi/Xzyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916775;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8sLYXoDwUI7US/PCtNaLbXAX5kKooo9/j4eAltGvDhQ=;
-	b=uNpvEoeeFSSZdFEDZGltGWiHI3vxMTGc3LApt8EFr6qMMmvMUoMnk/9PyT1cbzc/ZEjN
-	 ZTjg/lifdNQiJlZLg7xzI3Q6sFwhjSczumxrsN1vUx72p/4d+s4jEBR5vVcHREbvDfGsZ
-	 /2gplhPiq5Oz4O6EF6JYHq1eEMneh0dSbIwdv1aAMLz/XLHOLYGNC9bPXRN1jwy46sMTK
-	 XF3zM5oCFBw8YM3wt+FewMyDbLjCVIpagvhKlcGN5uRkFeH3zgKJVTV8fofvp9xYHBcYU
-	 OwNqXGOeWgI0hFxlYjWHT4tS9zwDEB8KjpJvGItgzCbZ6zy+XvF94Z9tZN66jAX32+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917114;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=IxaxzndXkwFUIWpYTME3RcQzLdEJx51z6aGCbSl2d3A=;
+	b=TlWPlSY3QCQTpUnSKxO8RJta6oz9Q7fDb3Q7JtjyhaDJXxc3F1Y8z/sho1+ngnZdbwE4
+	 7uYYKwGT666lLLuxUxNGRti3bp02cROnvZrcQ5FZ9L6W8QdN3s4SOd0+2tosTlI0xnyJi
+	 OZ5JMs/T53zLwFj/7TgsSQxpFo/dDk4xdOOJ3dJ1qW9sBKegsCeeYSfnJWIpvd/wkM73j
+	 oT69Q0lmvIMnCtHwl8lBLVCzD+LkgzyVdAWwn3zqq7ZZGRtChPht3lhlfeuG8bSe5fTnb
+	 TfVal3sNNzYDpypHGTGm1iDzJTtjHuAyhpDoo+Af9OtbTaQj/Z+rBcRgIHw2FYh9DXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgpwAdXR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEOBt6lk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C339A606A325;
-	Thu, 10 Dec 2026 15:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A5606A31D;
+	Thu, 10 Dec 2026 15:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgpwAdXR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608E61F0092B;
-	Thu, 10 Dec 2026 15:32:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEOBt6lk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4051F0092B;
+	Thu, 10 Dec 2026 15:38:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916775;
-	bh=8sLYXoDwUI7US/PCtNaLbXAX5kKooo9/j4eAltGvDhQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SgpwAdXRbOnxmnXB+d99qUiF6WUpl3fR0krabIodp0HPFD84ujME475qNM+dA57lZ
-	 OEkER+wmAtNLxU5J1pkKMRwAbnc8Hgmt4V7ExfIOfCJuUuCWtz3k1OGR6HjTWCPcvS
-	 JFz8Y0MD7wYnXy074HXOWo3Aq+ruXiAcKfud/HyYNi+PGz9pltoEXzHmV6vewKSLSN
-	 9dqfD02svrIbZrMeqwRXhQlwROeN28bRtMGJUg3UP/4flgsjv5UDV9pXbIuSLczsm9
-	 1dN7S9YGabNcBZP7zVUGBgHGTAon+97q/E+EuCtBLI9ebqhNraC+mVxN1n8ZruBBtJ
-	 xyjU47YRAhEeQ==
-Message-ID: <sashiko-outbox-261468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/14] ASoC: qcom: sc8280xp: fix the lpass-cpu links
- handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-4-b90ed214e5f3@linaro.org>
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-4-b90ed214e5f3@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796917114;
+	bh=IxaxzndXkwFUIWpYTME3RcQzLdEJx51z6aGCbSl2d3A=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NEOBt6lkLQwtHmdSjzmsTKRSVw9iLQk/H1yNTcpcrvlXot3yVeWbYeIJVCxpJZZ/d
+	 u9LUQkopLHqA1G3ul8zvApnm2GQ9aaBGXF2bWHazpJKoEZXrzu2YRKSSQq2z+kmdG5
+	 EjptpzstcC+KmRsEFFqDLCblVKFxDtsfB4il/oUOFR7BexkMjwY6kwTWG93/47Xf+1
+	 maB+WF5S7GdNTBMsOEmrBZ7FA0HZsbJAJAAGQWa73wDp8KDVFpwRZ5KxWlHzRglAPw
+	 I0wBPqbcMpvqBcAtf79dYVX+fHTgHtmz/UAy4WESZ4Ms5Z3bTaWjOnbqDiOtY5nlYm
+	 ponX95WO15lEg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, 
+ Luca Weiss <luca.weiss@fairphone.com>, 
+ Jorijn van der Graaf <jorijnvdgraaf@catcrafts.net>, 
+ Val Packett <val@packett.cool>, Federico Amedeo Izzo <federico@izzo.pro>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht
+In-Reply-To: <20261016120000.aw88261-trigger-v2-1-tvlad744@gmail.com>
+References: <20261016120000.aw88261-trigger-v2-1-tvlad744@gmail.com>
+Subject: Re: [PATCH v2] ASoC: codecs: aw88261: complete the start at
+ trigger time
+Message-Id: <179685900079.65207.10591789349078820177.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:30:00 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,136 +66,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:32:55 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1140; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ieH/z/aIuFasvpURrZY1sDGp/LyRdzti3afVS8mpZ3c=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljpfyfV/m+cdAU+PAXTm72v+63L7pj3v9MpbMErE8V
+ f9L1XJeRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZyNovhv3eryIkKOfG9kzkr
+ TDbnrzm8bF4u1/LgrOOztz4K3F24TIvhf1HfUvf/WacvrJ2Wcs8heM/f785n7pyKOqbAz2P4dFP
+ TYgYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: qcom: undefined qcom_snd_is_wcd_jack_link() breaks
-  common.c build
-- [High] ASoC: qcom: sc8280xp: missing DP jack cleanup in
-  sc8280xp_lpass_snd_exit()
-- [Medium] ASoC: qcom: TOCTOU race in qcom_snd_is_lpass_cpu_dai_link()
-  during probe
---
+On Sat, 17 Oct 2026 13:00:40 +0300, Vladyslav Tymoshchuk wrote:
+> ASoC: codecs: aw88261: complete the start at trigger time
 
-commit 7b2aeea1bfeb9bd85214782042c89a6009956e0f
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Applied to
 
-ASoC: qcom: sc8280xp: fix the lpass-cpu links handling
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-This commit adds qcom_snd_is_lpass_cpu_dai_link() to identify lpass-cpu
-DAI links by looking up the "lpass-cpu" component on the CPU DAI device,
-and uses it in sc8280xp_add_be_ops() to attach the lpass-cpu init, exit
-and ops callbacks before the DSP branch.
+Thanks!
 
-> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
-> index 5a4c4dd1cb1cc..243660c17e975 100644
-> --- a/sound/soc/qcom/common.c
-> +++ b/sound/soc/qcom/common.c
-[ ... ]
-> @@ -366,6 +367,22 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
->  }
->  EXPORT_SYMBOL_GPL(qcom_snd_parse_of);
-> =20
-> +bool qcom_snd_is_lpass_cpu_dai_link(struct snd_soc_dai_link *link)
-> +{
-> +	struct platform_device *pdev;
-> +	bool ret;
-> +
-> +	pdev =3D of_find_device_by_node(link->cpus->of_node);
-> +	if (!pdev)
-> +		return false;
-> +
-> +	ret =3D !!snd_soc_component_lookup(&pdev->dev, "lpass-cpu");
-> +	put_device(&pdev->dev);
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(qcom_snd_is_lpass_cpu_dai_link);
+[1/1] ASoC: codecs: aw88261: complete the start at trigger time
+      https://git.kernel.org/broonie/sound/c/8b9cb258abf6
 
-[Severity: Medium]
-Can a concurrent lpass-cpu unbind during sc8280xp_platform_probe() leave
-DSP callbacks permanently attached to lpass-cpu links?
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-No lock or device link spans qcom_snd_parse_of(), sc8280xp_add_be_ops(),
-and devm_snd_soc_register_card():
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-CPU0                                    CPU1
-sc8280xp_platform_probe()
-  qcom_snd_parse_of()
-                                        lpass-cpu unbind
-                                          snd_soc_component_unregister()
-  sc8280xp_add_be_ops()
-    qcom_snd_is_lpass_cpu_dai_link()
-      snd_soc_component_lookup() -> NULL  <-- falls through to DSP ops
-  devm_snd_soc_register_card()
-    snd_soc_card_bind() -> -EPROBE_DEFER
-    list_add(&card->unbound_list, ...)
-                                        lpass-cpu rebind
-                                          snd_soc_card_rebind()
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-snd_soc_card_bind() turns -EPROBE_DEFER into 0 and queues the card on
-unbound_list_head, so sc8280xp_platform_probe() does not retry and
-sc8280xp_add_be_ops() never runs again when lpass-cpu rebinds.  The
-overlapping qcom,lpass.h DAI IDs are then handled as DSP DAI IDs.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-Dispatching on the existing qcom_snd_is_lpass_cpu_link(rtd) helper inside
-the runtime callbacks (and setting be_hw_params_fixup only for
-link->no_pcm) avoids the probe-time lookup race.
+Thanks,
+Mark
 
-[ ... ]
-
-> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-> index ac3a807562c7b..ac211f01caec2 100644
-> --- a/sound/soc/qcom/sc8280xp.c
-> +++ b/sound/soc/qcom/sc8280xp.c
-> @@ -660,6 +660,18 @@ static void sc8280xp_add_be_ops(struct snd_soc_card =
-*card)
->  	int i;
-> =20
->  	for_each_card_prelinks(card, i, link) {
-> +		/*
-> +		 * lpass-cpu links are plain CPU <-> codec links like the
-> +		 * Shikra QAIF ones, but their cpu dai ids overlap with the
-> +		 * DSP ones.
-> +		 */
-> +		if (qcom_snd_is_lpass_cpu_dai_link(link)) {
-> +			link->init =3D sc8280xp_lpass_snd_init;
-> +			link->exit =3D sc8280xp_lpass_snd_exit;
-> +			link->ops =3D &sc8280xp_lpass_ops;
-> +			continue;
-> +		}
-
-[Severity: High]
-Does sound/soc/qcom/common.c still fail to build because
-qcom_snd_wcd_jack_cleanup() calls an undefined qcom_snd_is_wcd_jack_link()?
-
-Commit "ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit"
-introduced qcom_snd_wcd_jack_cleanup() calling qcom_snd_is_wcd_jack_link()
-(invoked here via sc8280xp_lpass_snd_exit()), which is neither declared nor
-defined anywhere in the tree.  This breaks compilation whenever
-CONFIG_SND_SOC_QCOM_COMMON is enabled.
-
-[Severity: High]
-Does sc8280xp_lpass_snd_exit() leave hdmi-codec's hcp->jack dangling on
-LPASS_DP_RX links, causing a use-after-free on card rebind?
-
-sc8280xp_lpass_snd_init() attaches &data->dp_jack[0] via
-qcom_snd_dp_jack_setup(), while sc8280xp_lpass_snd_exit() only cleans up
-the WCD jack.  On card unbind, hdmi_remove() does not clear hcp->jack and
-snd_card_free() frees data->dp_jack[0].jack (and platform device unbind
-also frees data).
-
-When the card rebinds, snd_soc_card_bind() calls
-snd_soc_card_link_components_probe() before link->init runs.  hdmi_probe()
-hooks plugged_cb via drm_connector_hdmi_audio_hook_plugged_cb(), which
-synchronously calls hdmi_codec_jack_report(); if the DisplayPort plug state
-changed while unbound, snd_soc_jack_report() dereferences the freed jack.
-
-Detaching the DP jack with snd_soc_component_set_jack(..., NULL, NULL) in
-sc8280xp_lpass_snd_exit() (and similarly in sc8280xp_snd_exit() for DSP DP
-links) avoids the dangling pointer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
-50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D4
