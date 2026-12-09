@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817107;
-	b=G+mVzFkgcsqmeOUh3PY7agiW6yj5J6zuqPkFrgeRk4W518OZ/NEklIH5jHsu4LZCMmbu
-	 CGlGtJs0C9PinRI5sBZScCyoz4OIyk2phHpzQO6M28kR8L2AZ/4cjMCXy3jrwV7b3+thR
-	 /fPYD7r3QmVSU1YYr1GtjWWkVQWQiPDZ2Uc6vKyM5x3XPZMhp3Y+dpwIAFx0F013wlLZu
-	 Ao6JXC36fpdoM8Z+BcdFjfvNRhX2/BkKQQv4K9hBOw/FRzNy4vXCa2LU/JZ1/DGskuGFr
-	 aXjq11SuXTRRpX9JD0CpwK/3U8djsmwjSsorN20ict2RC+fiHSkRk/HaWDcCvQiaYUQ==
+	t=1796817123;
+	b=kTV6sq+vho3n93T5li2gDkUHixkAhd/QlEce2m3aRd/zO94G1o79vB61WgjE3t76VO3d
+	 M0SFLCMQrpG+eqsG58KvdBGOMzZg/qFENY4org4aX4mjKiX0Cjjzah3OGaWYvWc0fDQsI
+	 B9YEAjwGiGGOXAIloNp7+GcKuZ/I6ACyXMeGmnpmUm1toOeHjwpfAh5S55FQOjfvZXxSc
+	 ZjtZfWsACMAcXD0e2yirdjAf4Gz+cMaSoDlraibOMhTHft3YBu6yIRLxNLsMb1VKDqIH8
+	 WIyJQ7su0tUyzIGxn30YtCM+wnigsLGeksDsHD7hWT59oUAl3sQXy9bwQyVNE6t/Vpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817107;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kurDPbM98N5k9nui9M2j+Opxcx3fZApibqF9rUikHJc=;
-	b=pjxnSBwHTGAYmWp9+l+ZYuSMs1CV0ZdpTCpHYTO7TjvDJDn6a+6VDUthRAfKyzjiXVqt
-	 +LwelPgyaBizCHvaTq6dpz4trt10IXjBMDU+PKZY/JJmLck4rptbUVCFRP7/yd+qAL6BP
-	 GPHepTkEIU0YzQDXPX+gnAHvER5K/arAMaSFCxtJXcqI2hpg/TNaPdytzGMo4FsBr4vHC
-	 L6JQfgjmXeVSx95aTeY6pPHRbSSbAU6IJcXMFIlgEECcMW2J6ifOe3KMz4YmfMLDpugOC
-	 j4cS/00TXPXT5a1m7zvEKnRDl1TJGoklK67U6VbBtZbhAUaj6B5BmI/42oAr4Xmh9iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817123;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
+	b=5NMDdSng1y1sYGnQTR8Sv6oOB5LLHGmc23XeZ//7/ZKMGPEyZgxrz/qZYpFoZSlIEYGT
+	 V6sIkX/rzdtBkcOni8SLQE1w4Dn5Q0RCCyi3b4fzHly6K2T+XQbNcce8TnYsdfP+lkeDC
+	 gYa5F+lwrtV5yppwqsQ1/ydon8IfKKfcEuH/4jsaFkSCSuw4yJVVDirRJsoj62pXFHZfk
+	 a7XmmmkviSMtXr4OFaJA0X4ICAir8PtygzPDgRUa4m8uEGSw2bMYzyso/ZgTrPE014MaQ
+	 9+AMxNI8AgzdE1zyxTjRZL+QE7Sfku6Bna56Ks9/V1G3RA4ZFxJJa2610SHTv+bh6mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0uoj4+S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L2/tJW2a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296D1606A32D;
-	Wed,  9 Dec 2026 11:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64007606A31D;
+	Wed,  9 Dec 2026 11:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0uoj4+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE2A1F00936;
-	Wed,  9 Dec 2026 11:51:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2/tJW2a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7511F00936;
+	Wed,  9 Dec 2026 11:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817107;
-	bh=kurDPbM98N5k9nui9M2j+Opxcx3fZApibqF9rUikHJc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=C0uoj4+Sca39PnQXdP7mzfjvRHOdCQcQAXBxJc0hkOCqAbXAQO6coCJDaXWdzmvaB
-	 BFoRyJUMwpTBZ2CJt42sCHLVb2oNLeIUD3AP6lhfb5Oh+RyMfECEJpl2u7EoLq0gAU
-	 gvfgEVYb1UxiY7ABse/ZIpV2Argjz9vUZvYQ8w0iL2ZxtmmJ9Kej9pm97tgHpcQadp
-	 Wi79tE6MqopkNDeYmrWT1TYLv4OmSr3/wI9T8gLPO9YCSWmpS0RK/T7rQvdttFsKvg
-	 /B5ftvz4NCFZ7MJZgqo15WzUIqvQuqQlwx5kgUYccqIVrhlcoVHzhJppio033xKfOL
-	 I3lrx/jnLouEQ==
+	s=k20260515; t=1796817123;
+	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L2/tJW2a7Gwdk+JGouNeiSy3YuqCvXKVG+C+L7uJBsKoNYXSzx4Qbp396vA1wLIOV
+	 qGJvulFJMOUAxX5ZR+K7VsQEoeJghhxVZiPqQZQtnKlaw3oUhxHBBQgztbgD7JPt0a
+	 9X7QCJRtOfuYQ37eUb4kKOsP1DpPVjzXrWphidiEe5QhnoZAs4xrKYCz/tjZQWfzLx
+	 YhCkDrs69VhiHPrkYmelN4Bcq9vLPX/IpZ4CkuI2U90r02dkmAUyUDDO7yWdeotQwg
+	 831OU1mc+R7NAjD6Sr7FDLmSI/D8Ucqkt+3kIziGiveGIAzLSpU+SFKFtRJDYg3lZr
+	 GiI5+N8bL5ckQ==
+Date: Wed, 9 Dec 2026 11:51:58 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Geert Uytterhoeven <geert@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
- Geert Uytterhoeven <geert+renesas@glider.be>
-In-Reply-To: <65d4068e5d8fe3d201083e6a51585599c9906776.1796374706.git.geert+renesas@glider.be>
-References: <65d4068e5d8fe3d201083e6a51585599c9906776.1796374706.git.geert+renesas@glider.be>
-Subject: Re: [PATCH] ASoC: codecs: SND_SOC_LPASS_*_MACRO should depend on
- SND_SOC_QCOM
-Message-Id: <179674952107.6344.4534002929471679774.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:05:21 +0000
+To: Bui Duc Phuc <phucduc.bui@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use
+ devm_clk_get_enabled()
+Message-ID: <6dd23314-8b50-447e-a8aa-1b3aac7bd841@sirena.org.uk>
+References: <20261208111514.59108-1-phucduc.bui@gmail.com>
+ <20261208111514.59108-3-phucduc.bui@gmail.com>
+ <179674396735.6344.15699340291425522161.b4-review@b4>
+ <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,46 +65,38 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=iTeHJBXKYBiyfqfhI7mhdDcrlPfwJ59B26PTjTDlUZg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHc6LPv6d5KsnvHhNhdRnlYLDLIJrM2f5dUiWW5qwe
- xibfNrbUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIlwvmb4nyKw0PQD75udncXP
- 16s+WqnNw1Rvc8Hj5LVQw4jLEku6KxkZljPt0lO/kXCN403XFR4VY1W3RcvifrfnmdacDPwvsF2
- ZDwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4eFtUdTsyYF7L1uO"
+Content-Disposition: inline
+In-Reply-To: <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
+X-Cookie: glibido:
 
-On Fri, 04 Dec 2026 10:02:35 +0100, Geert Uytterhoeven wrote:
-> ASoC: codecs: SND_SOC_LPASS_*_MACRO should depend on SND_SOC_QCOM
 
-Applied to
+--4eFtUdTsyYF7L1uO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+On Wed, Dec 09, 2026 at 12:34:13PM +0700, Bui Duc Phuc wrote:
 
-Thanks!
+>   A) Keep the current approach: struct msm8916_wcd_digital_priv stays,
+>      but only holds mclk, with ahbclk becoming a local variable in
+>      probe.
 
-[1/1] ASoC: codecs: SND_SOC_LPASS_*_MACRO should depend on SND_SOC_QCOM
-      https://git.kernel.org/broonie/sound/c/3c53ee4f2a86
+That sounds good.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+--4eFtUdTsyYF7L1uO
+Content-Type: application/pgp-signature; name="signature.asc"
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+-----BEGIN PGP SIGNATURE-----
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZQN4ACgkQJNaLcl1U
+h9DRKgf/Vx5Ptn5q5XW0Fj93qQeVDf8yA+rpZwKiLo46mguhbjiYMj1RvGn6OUzs
+iZ1sUgCLtsAb2+sY9ChsnwKl88YuxRwx9bSLYl7ZVF4La36SfFFAM+Q9nb5xuCxi
+kFEj0YcKRZWgQ/AcVQ/Xu1OAM7tm24IqgEQyb3/nJYL6we6UJcjdZUQgznf7+yQV
+chZ06tzOg/sErY1ZuR5npozyXMp4IwaZKs7uJd4TgkyRD23lf7ycErX7JiLyX8/6
+O2sUpqXRBrPmNJrTTNGH2jR+8ODyQprF2KCpQifMgL36kq69S2l7ldXtUQsZW4qD
+GsKFso8yMLgFLTGBScx7HxzSpHuacw==
+=K5HP
+-----END PGP SIGNATURE-----
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--4eFtUdTsyYF7L1uO--
