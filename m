@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805490;
-	b=Kwh4CfR6ay2PH0howy4JNjfZMrJVUeMG6KbM7jhhdPBBhJy6wO9mnLsYapgIjCOt4mpJ
-	 t8BBV1w1EXxPEylpSv+HMr5eKjnnZaEch/hY2W7w2tag051lbMQsEsuLTxCSZIWkgStX2
-	 zvPibQVNbTntl/sUTwMvaKqIG4rf4bTNqcXTF+2fgcKfxgfavpza27uBc2GmvzeZt01ln
-	 gJmFe+nBnzv4xBsUeMZDKWGh+AkO2q9tQGFawWKmC1RUbVcI2fxO7NQTkzAi++j3bcTZI
-	 Vn4bmFcvBauvoG42Kz9ft/TXgflhB8GAiV7QGZTe21Ba8NGH8cq/8AcTNUE721E3Zlw==
+	t=1796805779;
+	b=UiWrMg9+RxTNl+qkhBCTT/gOItJ+WwZW1yYuHtUxFrjuDRdhVF+Jez1BnKyB77ldAoYs
+	 Yn1U4hqky+1em95LMDTjgZBjDe+xMgu58kjVB9qXudEd2J27BQAITxBD+wgwU9NbNQaG7
+	 CJcCHGSfHi3yCfJaL7jT4zEg2uJ3oFWioozXfhwL/pi2waA7wEU4vw4JaGeIM8F5Nc1TG
+	 Ya6C2WQ5Y8nmJ5tOV9spfIESxAKqzCPCrP8BAEEUwxdBs6AgyPCcrwQCb53RRM9W3cg6e
+	 TWFwiwUyFBfu+16x2mSB0DPSiDGxg5q6LdZGcP9XcdfqRAiY8ILncIvOd+/wpVjyXTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BBNHaevyQL5uO9Wn+pGXxjOjaWx95cTPMzhdTtDP/CI=;
-	b=EFfKbYwXQUUNV/fN5z/te2Ej/0/hfLQp6vJ8HhQPmUYOic1RLf9U3B+JER/Iv/aulfmO
-	 iT6HFzgcvwjL/uaC2bN572kqajbST7IffGo+rKTfxRsagfJBlqJRWtJQuRGWnKcdmzWYq
-	 Z5YSfAqdWPl0PXJtybw6Qao3sAHy+rx0VQnVhsoB0UbBpZ5PPyA4f7EqGtMPXrERm8e0h
-	 qj8YmDrdwDQ/2t1RZo3vDtukxrp44ThPK+gd7T0GvuBhQHPdMV80VbjsPUY/xc44F/tRS
-	 1rGrhXjzzDdm4vAhuMnEFjmNQl/eHHM0genaeTgde/KVXD/TeXW/5EoiUPlkUrAF2KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805779;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=dm395+bLjiYT3CdWZ4bMGWOdo2wR2Vza8ZSaFAgC+DU=;
+	b=GtiRUDoG5mcqOFWZMsJAY6HNxlUSr94F63b+anBmQk63FafCJ/VHXJzbypM14ioG52Aw
+	 FbWUARHQafmf4RfSrbVWaAu+LHQBHw9H6eBkCCYB3amS401e9gY0JMOBHwGFgKrn12ZOq
+	 MlrrDYa7dI0WodbU0pTEtDo4N/7B+v2LSB4noZcktzVKJgLO8TH/L85wI06yRL8paH1Hv
+	 hGefT1U5W09sHE89AhPfvr04p12BgMifX+VdQhpZ8ltcUqfHsmho2Ps3slZqXUSwM9Ier
+	 CNUBp53YvDgjXWlbW8ThJMOH2tjRz0HWhuV/kpmh68JIBKfR9HBcx/fVOC9Xlt/vbgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8FhQuSp;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIHzMlQk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HO8RI9wg;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E18606A32D
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 08:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E18606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE50606A32F
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 08:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE50606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8FhQuSp
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1397ad3d891so259243c88.0
-        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 00:38:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIHzMlQk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HO8RI9wg
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97a6GY3273197
+	for <linux-sound@vger.kernel.org>; Wed, 9 Dec 2026 08:42:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	dm395+bLjiYT3CdWZ4bMGWOdo2wR2Vza8ZSaFAgC+DU=; b=JIHzMlQkC35/9SkZ
+	Q9eMBNQnNvo/sPOgJSt3+YPTe3hojuUCJbSaTvQhhRBYBErIh7q2se+HIBqzK+5l
+	x++31oSJBbZTWrypG3FPEM+KsP3hesTt+XWqqcLwEbzyVgPEc33X5BhH3dfq2m+7
+	1zMx1GHVYMRE9vjSU7FrS7Q320JctMygxGw3II+TP5aOWLJGJXajQTBgLludLSLI
+	j7DrwsNsoPz0lIKkGphGfIv+jZASY43Ij2icJchhSRA7oaOKCQWcx3gMJpQEoZ4B
+	gfxY9GKyqHp/4i/L0ARSZ6wt082s0LWsFZ7LZNQXIdDB2XGXqZIyfnnZbk6x1PyQ
+	xtuCXQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9a9m3f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 08:42:57 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53657d237ddso1359611cf.2
+        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 00:42:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796805488; x=1797410288; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BBNHaevyQL5uO9Wn+pGXxjOjaWx95cTPMzhdTtDP/CI=;
-        b=f8FhQuSpy0MG1/lRpGyZaTvAza5j8/7hT2HNgBEO2DEnrkYwimd/iwMBrN18Dcp/os
-         4qJGRFv/4R4Cv+3xYi18sicrWOZl4lYARMYorQJV6wj9XTXimah8gICKAVDbeX+GrT5n
-         z22Vdu28D9Die4A17opnJtQs2CB8mgKsfDgw6fn0E3VsAdCjk4E+ldy4cdPQk2Nx5g85
-         kU0glZf+JhUiqzo+uMk5bN67Qza/heilteSODrrhAi77cqow9mZASdlXI4q2vbxSAZB3
-         3eiT1YUp3+Ai9P/1KdT/JvwEEDDo6wgp+zOlp8yMECPHM+pfEGQ3OGAm60GgK5P/wOL+
-         gyFQ==
+        d=oss.qualcomm.com; s=google; t=1796805777; x=1797410577; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dm395+bLjiYT3CdWZ4bMGWOdo2wR2Vza8ZSaFAgC+DU=;
+        b=HO8RI9wgra3P1SrAPMwoMz3BZCHbybETAwL992TmJl6r5I4zkaDW+9iFkQAKuMV5PQ
+         2h2OCBNb9IJqZEbwB8GcglCJj8EJr4mxsl17aH+jBwI7D6MbouH7iD+pmYFCEdhNpFXN
+         7+KC8dyTzUmE/j4FR8c3awAeVfEQfhXYTGP0FCqQEUgI0btzR3+0IssfC/PFuMKTGC1c
+         U08GzvpVIvKIsacLkuziUvw4THFyt2zhjDRLkO5+rZV2GDhkv/OXngJzZrk+5PVLhqjK
+         jAVXrUi3YW8UsKxGEgH+PigBxQwcqw8vVNmZXVXfqwwuuNWyo4LxyzcKBP1pOF+x4Kg7
+         ECmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805488; x=1797410288;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796805777; x=1797410577;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BBNHaevyQL5uO9Wn+pGXxjOjaWx95cTPMzhdTtDP/CI=;
-        b=IFcWk/oHa/NIIkyMu3oTzkhOmO0/afH/j4bMUCVco9AR/7vZZBoktG9pKzt6omTLKZ
-         ozJyuGs02ORW4m0Bz+DLDKg40K3GiN7Kuq2NPPF2vI6pg1+ExcZAY3kkJO3BOYtI2dhn
-         V0FScDtGtkm5xx0X0SueM3Rax0BAvYMtjMgBN9FbUkP7pmlFncWEBE51cjqovrDwwddI
-         mdoXKoiB90VdXMiM0CIsX8FwMVwA7ZbiCQrgY2D03RbiJMcIDs5T5XLxPM2bOArcTrG8
-         ahRBCvK4y815Uy0TW1kW975qswZWvQOiTxzFrEBbFASvWwwvMmfPxTpR79EiwxGSUgPK
-         PzbA==
-X-Forwarded-Encrypted: i=1; AL+hErHwwWVt6U4eGfGad7e67s1zwpCxTXW3z9HCeiF294EW2sYIOs+FxPJIj36FfS+4V8CQAXn70jaOCq5K3w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8A7vH2PWtu0nNoSafGHQDEq/eE4YUyTqmrcc6aRlciVhh2wa1S
-	B/nyCLSSE0NlNKDfcnF9sgtzUQrxpsjzOtNTvNssPjkhkL/VUXQZIERr
-X-Gm-Gg: AZFdTZekcxqD91sUz5YfGHpFMNY/NG7jPwDxbtKPlVsQbUavLZnlffj7wvmznXJZpn7
-	B+PQatSfwu9yRgWeIN0L9Zb0j+/u1j0/k0tohye0KITgEN2wJythGF++8wq2V41onnJdmCDQy7Y
-	VUMYmBwDQZ024sDHr7ceXNY02tre99Q9eDLQTVaql3cM6ffyS52dW3PpioWGm/LHAPfTJni6EnT
-	S6GSr0H0Y6qciRtRRRqBDTspdKNYPQkjqx5ZshX28VKKxXsfv5ZdNFGHwAPD6iMqvsE8WKXdl8j
-	NyfISl3bTQe9uK14WnsNlxxye6kfWrUOx6WY4oy2oYS9+/EpXGNzxsNyRHdQJ0Xq8sjvGr0BI9h
-	LzF0atzKAT31pEIFXxxU0fnOlLH8NTHYRMailWSVyh+LSY+w0CHgHYdbx79BWbVXmaWSDbNRKEX
-	VIDTF4CByTnGC2pqhR8lWZ3d/9pSo6vVnC12QhpRFtTZW35QWE81076Zx4JRCeGt37h77xD8FrZ
-	tRSD4WkIN6Z0Xq/Twn5GuBWD6mZHaEHBN2Ybw7UuFw1COXkIocLBxZjI+XfrCI3m9EeAv9KDZKa
-	TFqTRiV6Rsqv3i4kUXJNzwUy/Q==
-X-Received: by 2002:a05:701b:4582:20b0:15b:afce:62c2 with SMTP id a92af1059eb24-1b5fe8d9535mr1476062c88.41.1796805488358;
-        Wed, 09 Dec 2026 00:38:08 -0800 (PST)
-Received: from MS-A2.. ([38.103.200.64])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66a2d8sm6233113c88.7.2026.12.09.00.38.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:38:07 -0800 (PST)
-From: liruijian <li.richking@gmail.com>
-To: ansuelsmth@gmail.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com
-Cc: liruijian <li.richking@gmail.com>,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	phucduc.bui@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] ASoC: airoha: fix DAI node reference leak on an7581-wm8960 probe
-Date: Wed,  9 Dec 2026 16:38:01 +0800
-Message-ID: <20261209083801.73985-1-li.richking@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=dm395+bLjiYT3CdWZ4bMGWOdo2wR2Vza8ZSaFAgC+DU=;
+        b=qztJVB90sJx7sx2w1k4/bdpdwRMNVUuAS7E2ca2RmmZfr4V847FvPsAl45i2xlSr7u
+         E++EatGayN6K7u5X+iMk34ap+9uLyx25Ws8rOphgPLpgsJkVqvJ+ZtZD3mMktsEAtbR+
+         QeBrslXxNwH/dtZf/3/yE801xQLzS3JolgItbFkS4gGvsXKr9r26KkWcBlEQgHr6g0i1
+         ilL1+vp4SbYRVA4lV/yl/8YxuFL91fy5H3OTjd2yPtbKKzotzCkXqaOVEjbnjFeBQZDU
+         ZfLjaY53wTJynYeXNc0Cf1J2ANfSMMNac7KkGZAmjvODVMHLFpcfT3K2DVeTaj7xrLG5
+         Wu2A==
+X-Gm-Message-State: APuU4Z9OUPKF7NjQptcEsKEhUfJUjuxXQ6qpwiXdDKTyfxyAHPlA0Vkr
+	9Mdl721M3a4eQrqc0As7AN9NEG4wP0Y+6y7xxHpUgBaFVFZB4yHHsBWQAsK1v61x60wTS/kgI7B
+	GyEH5/IEOXGmsXoIucjnzaRFJFZo/D8HMVCvzYjVZr2aSxNHHvClzQNMsCfIE29a4Wg==
+X-Gm-Gg: AZFdTZe802IYo6X7S7Q8G4WCsU0B/sA2UpfMjxYCi5nJVGKf0ODCCQkGVdbB72+1fWW
+	ufLNnNIytYMOnWTTsb7XaLTLzo1Yehm0Gp0vhi5h//t1o5l3H0LT3cC7G6ErV26oVnw4yKkNnbl
+	4xO+ZJZF0k73CvuMklUnEVYvhGWxwLf6ZbxNitDitakwk3w50nLvyeJ1i0gR02GtaKH2d3bavUN
+	JVIdKbL8i+l8JdgAaWMvmSAH/aqq0U/71HxhoGrk+Ey5X4wFReiO4lvSnZsh/72dxH89UL7zyUn
+	zkV5d1Py+vtD7VNNHgKDXwXDIH6J0wRj4V4dISE8QkyVUpxqOepyNdy/s0OtLaithmNRdI+WU0H
+	DPU02xfMLuyOIYV59qjiMLUx+z7UJ/6kRP0wT+ID8MYvsj9h8sijLZIR0wp0/ZGmsMRUxdg==
+X-Received: by 2002:a05:622a:a8c6:10b0:55c:b745:bcc5 with SMTP id d75a77b69052e-55e84f9b1f2mr6721301cf.1.1796805776910;
+        Wed, 09 Dec 2026 00:42:56 -0800 (PST)
+X-Received: by 2002:a05:622a:a8c6:10b0:55c:b745:bcc5 with SMTP id d75a77b69052e-55e84f9b1f2mr6721051cf.1.1796805776416;
+        Wed, 09 Dec 2026 00:42:56 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf8e33sm61040566b.44.2026.12.09.00.42.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 00:42:55 -0800 (PST)
+Message-ID: <a1ed19c1-66a4-4183-9a71-6e97f1a26833@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 09:42:53 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,99 +113,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: qcom: apq8016_sbc: decrement mi2s_clk_count on
+ startup failure
+To: devopenm@proton.me, Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Stephan Gerhold <stephan@gerhold.net>
+References: <20261209-apq8016-sbc-clk-count-fix-v1-1-4c1449d6f90a@proton.me>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209-apq8016-sbc-clk-count-fix-v1-1-4c1449d6f90a@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b191491 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=S7NRiSUfzvY0_T3qg_YA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: XUbazWybjAVcY4f0gOQ6H0l_IUCFAsbQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMSBTYWx0ZWRfX9XwJBqP8T5m1
+ c4pxSUM7DdVpZdrEWAQBi9hJENw3GY101zCprUB78hqs7IN0HQTPOFjAMfyO5bji0PCeX2SjlYC
+ 9/MySX1komvSZ26/K73ZEHNQJSrkbbRjmHHXjIznLu0UbKXxuqMCbVoY4lENNSSgrD13X8TMde5
+ bAudnZ4Xj8NvISUUa6/xSB0KCV+DIYqqR1Bhf1swNqZVzhrF5h6lz8AKIsskoAXHvjr4u2ikDsy
+ 9Q3rZoaJnIY/4qyV6CZT+5hHwNLe7HyDwFIlt0ayRljvpxVc8DrTuw2WlLAwWPTC0WybjT0trjK
+ 5leL8o397u3iFFZyyWacvSm51V21zeBE5GJWKxJUXkIG8pRJp5TlB/4XjQFjj0eJ2nEi9l3EULB
+ FyIEHi5DsO7kJYSKFNDMn3iJCmk64gfOZ4ef4E29876CZaxmPJIDIVWjYGku66VWX4VuaUb8gyp
+ ybhZOGqNz4uCR5IIaFw==
+X-Proofpoint-GUID: XUbazWybjAVcY4f0gOQ6H0l_IUCFAsbQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMSBTYWx0ZWRfX5Tl9ndLkDIQx
+ krgMwVkpil8VVbJDnR7OpNK60ChXesMQKEXo1N5ghf+Akl+01YT/IUIWRj502sgjuivqsCvYEue
+ 28vSHunZ2nAKGSrNbK1+RwzteyAUYsk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090031
 
-The AN7581 machine driver takes references to the platform and codec
-DAI nodes during probe. It drops them on probe failure, but keeps both
-after a successful probe and never drops them on detach.
+On 12/9/26 9:03 AM, Devon Openheim via B4 Relay wrote:
+> From: Devon Openheim <devopenm@proton.me>
+> 
+> msm8916_qdsp6_startup() increments mi2s_clk_count[mi2s] before calling
+> snd_soc_dai_set_sysclk() to enable LPAIF_BIT_CLK. However, ASoC does not
+> call ops->shutdown() when ops->startup() returns an error:
+> snd_soc_link_startup() only marks the substream as started on success,
+> and the rollback path in snd_soc_link_shutdown() returns early when
+> that mark is absent.
+> 
+> As a result, a failed first enable leaves mi2s_clk_count[mi2s] leaked
+> at 1. Subsequent startup() calls then increment it to 2, hit the
+> "> 1" early return, and incorrectly skip enabling LPAIF_BIT_CLK.
+> 
+> Decrement mi2s_clk_count[mi2s] when enabling the clock fails, so a
+> later startup() can retry enabling it.
+> 
+> Fixes: a78a42fb48b8 ("ASoC: qcom: apq8016_sbc: Allow routing audio through QDSP6")
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
+> ---
+>  sound/soc/qcom/apq8016_sbc.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/sound/soc/qcom/apq8016_sbc.c b/sound/soc/qcom/apq8016_sbc.c
+> index c12b699f9..9677bf4c0 100644
+> --- a/sound/soc/qcom/apq8016_sbc.c
+> +++ b/sound/soc/qcom/apq8016_sbc.c
+> @@ -206,8 +206,10 @@ static int msm8916_qdsp6_startup(struct snd_pcm_substream *substream)
+>  		return 0;
+>  
+>  	ret = snd_soc_dai_set_sysclk(cpu_dai, LPAIF_BIT_CLK, MI2S_BCLK_RATE, 0);
+> -	if (ret)
+> +	if (ret) {
+>  		dev_err(card->dev, "Failed to enable LPAIF bit clk: %d\n", ret);
+> +		data->mi2s_clk_count[mi2s]--;
+> +	}
 
-Register a devres action after each successful phandle lookup, before
-registering the card. The references then remain valid across deferred
-binding, and devres drops them after it unregisters the card.
+Perhaps a cleaner solution would be to move the increment after the
+set_sysclk() succeeds
 
-Claude and Codex helped identify the leak, draft the change and its
-description, and review the error paths.
-
-Fixes: 272d6e51bc1f ("ASoC: airoha: Add machine driver for Airoha AN7581")
-Signed-off-by: liruijian <li.richking@gmail.com>
----
-Build-tested the driver object on arm64 with GCC 13.3.0 and W=1
-(next-20261207). No hardware test was run.
-
- sound/soc/mediatek/an7581/an7581-wm8960.c | 30 ++++++++++++++---------
- 1 file changed, 19 insertions(+), 11 deletions(-)
-
-diff --git a/sound/soc/mediatek/an7581/an7581-wm8960.c b/sound/soc/mediatek/an7581/an7581-wm8960.c
-index 03ea5732563c..3037a70d122c 100644
---- a/sound/soc/mediatek/an7581/an7581-wm8960.c
-+++ b/sound/soc/mediatek/an7581/an7581-wm8960.c
-@@ -63,6 +63,11 @@ static struct snd_soc_card an7581_wm8960_card = {
- 	.num_links = ARRAY_SIZE(an7581_wm8960_dai_links),
- };
- 
-+static void an7581_wm8960_of_node_put(void *np)
-+{
-+	of_node_put(np);
-+}
-+
- static int an7581_wm8960_machine_probe(struct platform_device *pdev)
- {
- 	struct device_node *platform_dai_node, *codec_dai_node;
-@@ -83,6 +88,12 @@ static int an7581_wm8960_machine_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "Failed to parse platform/sound-dai property\n");
- 			return -EINVAL;
- 		}
-+
-+		ret = devm_add_action_or_reset(&pdev->dev,
-+					       an7581_wm8960_of_node_put,
-+					       platform_dai_node);
-+		if (ret)
-+			return ret;
- 	} else {
- 		dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
- 		return -EINVAL;
-@@ -106,12 +117,16 @@ static int an7581_wm8960_machine_probe(struct platform_device *pdev)
- 		of_node_put(codec);
- 
- 		if (!codec_dai_node) {
--			of_node_put(platform_dai_node);
- 			dev_err(&pdev->dev, "Failed to parse codec/sound-dai property\n");
- 			return -EINVAL;
- 		}
-+
-+		ret = devm_add_action_or_reset(&pdev->dev,
-+					       an7581_wm8960_of_node_put,
-+					       codec_dai_node);
-+		if (ret)
-+			return ret;
- 	} else {
--		of_node_put(platform_dai_node);
- 		dev_err(&pdev->dev, "Property 'codec' missing or invalid\n");
- 		return -EINVAL;
- 	}
-@@ -125,20 +140,13 @@ static int an7581_wm8960_machine_probe(struct platform_device *pdev)
- 	ret = snd_soc_of_parse_audio_routing(card, "audio-routing");
- 	if (ret) {
- 		dev_err(&pdev->dev, "Failed to parse audio-routing: %d\n", ret);
--		goto err_of_node_put;
-+		return ret;
- 	}
- 
- 	ret = devm_snd_soc_register_card(&pdev->dev, card);
--	if (ret) {
-+	if (ret)
- 		dev_err_probe(&pdev->dev, ret, "%s snd_soc_register_card fail\n", __func__);
--		goto err_of_node_put;
--	}
--
--	return 0;
- 
--err_of_node_put:
--	of_node_put(platform_dai_node);
--	of_node_put(codec_dai_node);
- 	return ret;
- }
- 
--- 
-2.43.0
-
+Konrad
