@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796847150;
-	b=qT+1uRO+VE4pWoUj2ZfGSXf0o8AvhrtosSdjCpToW8Ze5aIgKxK7UaM/wN+Q1qKPUN47
-	 edAX0qYC9hOovgyxbiCjjFd6AtWCGt0vq2PVz3P97s08TbejS3HSu7EEVieIwZLBG+GxZ
-	 EZZ5tAGreF0HmuKVgkKKg/GZYkuEHQ1sSG5Z3ddowJMDj7xNsBfsQQLNGoklkJHer0a8R
-	 assw51Y7kLK5D+mZ8YwXpWCFAquu41xC3hO7qzmagAc5f7igRilPxyhbIC0PZxaiN1pR8
-	 00ybRs5gwUeVO1u1/0LWtRc44OUJ1o/WjWkFAxbnYnIfRzns+h3z2sdR8MdFeJiH9Bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847150;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eteF9lXDFMWpdEQDYTeDBiKio7byWKfq9WUnBBPziNU=;
-	b=Ev9L6KmLQJOayMkW3ZPT4e+0yG3n2dZYRcLJCYAsD8rM4cOkC0Eik3BD/qQVxtvFUfQa
-	 QWNAkrUUbsF1jeEIXWgEM8mFcRgB792EylppGyhHbZPJeKqESjweWJjZ+cwK6ENyd2nlM
-	 7I56jeSsjvuGPXjq1ZuWaKzp7Ic/kdGy5o6eqwdsOnC4TpeIUPeNKTGF2CMndB6czZB9v
-	 JfnSxrn+80OHFNDjctEAwztWaUXHEHYo2dvENvNEy1rksVDHwDt4gdxA4c6738O3yrABD
-	 U025rmPDUZKZNlHU+mLcuop/6mvb5EvSNvHp8fIdIGCZwkufn/1m/vBa2FnYPdZLHwg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFrsxJMs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32062606A31D;
-	Wed,  9 Dec 2026 20:12:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFrsxJMs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796847150;
-	b=FR5XOFqfbI87Knk1NRJTHCkNtQ9w82w8NvBvSErRazijbDmpdg3wl7Cloc+Yj5mpKmTe
-	 1i8+/n/UyMxtVCpj6+wvjT4jWai95QdfBK7zcoXJdGopDIt/WAB5dnFf9Tb850vwWiGJ4
-	 8YlUoC1UYggiWJNdCNJ9YXZD7HOCcRj4XsZzwarB6QW9DWBW3WPTRZXmhno89teg9JhkE
-	 I1C9XOpotqtiSDsG1yMPeTAwYhhHVlE6HQ8+pQVtUrWbcS7KQxa+/OWr8HObXEjn2IfZL
-	 ihW5H+OeLkAkECbpr2Tu0rE6PlRvnlR9n9et0L1Q3IUk+HuUsKcZYgFmXIepBVO3SsQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796847150;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eteF9lXDFMWpdEQDYTeDBiKio7byWKfq9WUnBBPziNU=;
-	b=RArlYqAAPaGtEXh49fQG7dmxZptDI3yT9h0679rG2wtLKKkjTpNKBTOF5X4XWACme0Dz
-	 /GARaljmgxzUqlSQw+k6L1HzeaE5jwRtvqN7G76UOrO3R30OW7NSJs49x2O4Qj4cE3vhB
-	 gLJtDPQiBqxHsjoiBEgIAyo3Rwq1EVkOWQ1wX/euNDyqIdvHbpj1r5sbLEsM+YmyIB2p2
-	 iovcb7UJnXun+vnryzdRMFm4Vg/Qq1p7u6+3E9TPQAltAQPJtGoHFGQFp+ouUoq1sKHli
-	 hsp+fM6K/w/a8+VgnM4eiPFDDgWxtLA/mfJHsQ0KmVY62amLy2+symfRr0gwGvhskrg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.175.63
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796848431;
+	b=kQg2lX2w+54VPoYjOcQUh/ufIAQ2J52ZQdbN4qfaJNnuLa8BJyfWqpxJy3d/jDShheUG
+	 +kmkIoWuBG/KHWDc+6TH8c1IIWHbRIn8KMtlxx8CngUFFWaFeNRbpdT3ZR1l+p14bGanI
+	 G1j9iVMXZUV4SQcDmMO2G30OucvRfz7mPZY4E55gIj4CocPHln4EL5zbMM0T6qZTvraLC
+	 XFwbFQEgOcG2UPEA7qfCLxlmL7X7gLNh1w57p8foJbi9btk3BhAURq3Ev91XLQwRRGpnK
+	 yQghM0ehW4D6E8lcBEAblrsjYDA1WrvN+KJs9p1zx712OOg+GUBt6tonEDcGw/9dqxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848431;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EQSTVdw7lw1rlNIKGBmJ6JH0dpqcwvQ03q9kR1AijBs=;
+	b=SzBZC8e1Ag7lhI0l0YST56vjsn38+HFeqWVBcZgLS3UQEkUZ2ka2OTiCpJ6TQ6mwxuUe
+	 Irb0ZQkog4ieWgzWucnoIql4A14Ak039j/3YzTZKXqUwnH34P/QKU8+L5TxUGIwOpe/Dz
+	 LEdjpXznz70+2rmi1q52nzhy+f/ljTUghK54s7H1hw/JAEZNa0ERoveb8vyTBa/7wVF+r
+	 lVlqYt2705i4t/zjZgnJcHSWnzozXQP6VGyyAKcNexH21tkSH9n2Hdw+o4nQot95PWj0a
+	 hl+ge+wTrTv8NTko+oU3VLfTo88WKRNTzdm3hrwtvgoBYwgTn16nPrnyTy0aIEA/ZWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dennis.gg;
+	spf=pass smtp.mailfrom=dennis.gg;
+	dkim=pass header.d=dennis.gg header.i=@dennis.gg header.a=rsa-sha256 header.s=mail header.b=iZ2GKT52;
+	arc=none smtp.remote-ip=157.90.175.63
+Received: from mx.dennis.gg (mx.dennis.gg [157.90.175.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E92C91F00936;
-	Wed,  9 Dec 2026 20:12:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796847150;
-	bh=eteF9lXDFMWpdEQDYTeDBiKio7byWKfq9WUnBBPziNU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bFrsxJMs4yO0FpjOe/wZSp9Gw40h7yh7zG05tUFfPipRV8ubDGMRB5Ags4qM86ydH
-	 xyhRIIT/L5rxsf5Pr9Dq6Kn3/54ZmYUvS7icZ/NlR1lFdh6EdDQ2HS5VHYd2s1GTEu
-	 dRwhQtdgHnAzdlFGj+DBCiCvgl0gtYeZ4+y8AcsQktUJEjo7s8YwAKtjkjtUknWQjT
-	 eCgGYm+Qn9WhWT4H/25MDNWYetYhxFV/WytF6/0NJnRkrUi5to1j/P2W16y4GbdLU8
-	 p4zM034xBIn6UU93pRLf7hEnnpBKk/j7e08kyG27m1MR8vzxV/0weGb0QbXbtqFFo3
-	 iqAa/2fiQpfTA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7754C51B72;
-	Wed,  9 Dec 2026 20:12:28 +0000 (UTC)
-From: Andreas Paul via B4 Relay <devnull+a.paul.paro-it.de@kernel.org>
-Date: Wed, 09 Dec 2026 21:10:55 +0100
-Subject: [PATCH 1/2] ASoC: amd: acp: Add ACP70 ACPI flag override for ASUS
- Zenbook 14 UM3406GA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8296C606A32F
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 20:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8296C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=dennis.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dennis.gg
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dennis.gg header.i=@dennis.gg header.a=rsa-sha256 header.s=mail header.b=iZ2GKT52
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dennis.gg; s=mail;
+	t=1796848423; bh=viSOf5GAUBXK/iwueCCM6y7II7oRARRygV2kA3IwylQ=;
+	h=From:To:Cc:Subject;
+	b=iZ2GKT52k4wREWEwLvBweJ80jh6u1saSy+GIAtiHMtzYCT8UdC3/Kz8P6iZnA0QRq
+	 +EXx+thnYpIvvn+ppTbIHbdSjChK+EyZ6zNNoagytIJhpB3HPi/rXlO37hx8njZMPp
+	 62CNxOZkIHzSXkpK1lQmxvDRGKnK8h4TUwK/0Sr2vA8wvjPJMhSE/vfoAFU9xzMUMb
+	 ZOEAwA5axFecGghMQhW+IvsCXf/EbDFQb95RJ/uEZoLcrH8wwc+C/5ToJUcV8LXFqY
+	 g1lZIKWWqrLVIVAVxdarH1kuqY29EjkqjlvX7uDOlbqdGVGNwi5MTgc8D2z1CMSUZn
+	 6XD/kTbgpMDdA==
+Date: Wed, 9 Dec 2026 21:33:44 +0100
+From: Dennis Rijsdijk <hello@dennis.gg>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org
+Subject: [BUG] snd-usb-audio: Elgato Wave:3 mute/volume changes reported
+ only once
+Message-ID: <20261209213344.00002c08@dennis.gg>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,76 +57,104 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-um3406ga-mic-v1-1-97c74a00ea5a@paro-it.de>
-References: <20261209-um3406ga-mic-v1-0-97c74a00ea5a@paro-it.de>
-In-Reply-To: <20261209-um3406ga-mic-v1-0-97c74a00ea5a@paro-it.de>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
- Andreas Paul <a.paul@paro-it.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796847147; l=1551;
- i=a.paul@paro-it.de; s=20261209; h=from:subject:message-id;
- bh=ZSSZEHD6sebWs3MFMMpgaIPN+s6/cgvXFBvMdp7fTxk=;
- b=nnd/7RdK8DQ/zgtSsnkbHyqxzA/k4oiPR8atxNAEfy0UuA45s2GfRNudBSeAkWiHMyGlHymui
- Q87939wXyaTA7AWpBUgj0B/xJ2zJAUBPTzacl+RpL9XsArNdsrCU7GC
-X-Developer-Key: i=a.paul@paro-it.de; a=ed25519;
- pk=KG07upv+LR2MEemqgVSnOGPWu0JR7Myy8ga0suQL5UA=
-X-Endpoint-Received: by B4 Relay for a.paul@paro-it.de/20261209 with
- auth_id=1815
-X-Original-From: Andreas Paul <a.paul@paro-it.de>
-Reply-To: a.paul@paro-it.de
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Andreas Paul <a.paul@paro-it.de>
+Hello,
 
-The ASUS Zenbook 14 UM3406GA (ACP PCI revision 0x72) sets
-acp-audio-config-flag to 0x10 (FLAG_AMD_LEGACY_ONLY_DMIC) and returns 0
-from _WOV, although its PDM microphone is described in ACPI
-(acp-audio-device-type is PDM). snd_acp_pci binds the ACP without a
-DMIC, the kernel logs "No matching ASoC machine driver found" and the
-internal microphone is missing.
+On the Elgato Wave:3 USB microphone, changes made with the mute button
+or the volume knob reach userspace only once after the device is
+plugged in. After that, ALSA keeps showing the old values, although the
+device itself mutes and changes volume.
 
-Add the model to acp70_acpi_flag_override_table, as already done for
-the Zenbook S14 UM5406GA and S16 UM5606GA, so that snd_pci_ps handles
-the ACP and registers the DMIC.
+The device waits for the host to acknowledge each UAC1 status interrupt
+with a Get Status request before it sends the next one, and
+snd-usb-audio never sends that request.
 
-Tested on the UM3406GA (BIOS 305) with a 7.3.6 kernel: the DMIC
-capture device appears and the internal microphone records.
+Hardware and software
+---------------------
+Device: Elgato Wave:3, USB ID 0fd9:0070, bcdDevice 1.24, UAC1, full
+  speed. Status interrupt endpoint 0x83 on AudioControl interface 0;
+  Feature Unit 5 is the headphone output, Feature Unit 6 the microphone.
+Kernel: Arch Linux, v7.4-rc6 without extra patches, stock snd-usb-audio:
+  Linux version 7.4.0-rc6-1-mainline (linux-mainline@archlinux) (gcc
+  (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP
+  PREEMPT_DYNAMIC Wed, 09 Dec 2026 17:45:43 +0000
+  Same on 7.2.14, v7.4-rc4 and -rc5.
 
-The root cause analysis and this changelog were drafted with the help of
-an AI coding assistant (Claude Code); the change was reviewed and tested
-by me on the device.
+Reproduction
+------------
+1. Plug in the Wave:3 and run: alsactl monitor hw:Wave3
+2. Press the mute button a few times, then turn the volume knob.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Andreas Paul <a.paul@paro-it.de>
----
- sound/soc/amd/acp-config.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Only the first change produces events; nothing after that until the
+device is replugged.
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index d98b0c16a..00d6d1531 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -188,6 +188,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "16U55U"),
- 		},
- 	},
-+	{
-+		/* ASUS Zenbook 14 UM3406GA (ACP 7.2) */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Zenbook 14 UM3406GA"),
-+		},
-+	},
- 	{}
- };
- 
+USB trace
+---------
+usbmon right after replugging, while pressing mute about six times and
+then turning the knob. Status and control endpoints, two unrelated
+SET_INTERFACE requests left out:
 
--- 
-2.47.3
+  C Ii:1:010:3 0:128 2 = 8006
+  S Ii:1:010:3 -115:128 2 <
+  S Ci:1:010:0 s a1 81 0200 0600 0002 2 <
+  C Ci:1:010:0 0 2 = 0028
+  S Ci:1:010:0 s a1 81 0100 0600 0001 1 <
+  C Ci:1:010:0 0 1 = 01
 
+Status word 80 06: Interrupt Pending, unit 6. The driver reads volume
+and mute with GET_CUR but sends no GET_STAT, and no further status
+words arrive.
 
+Acknowledging the interrupt from userspace fixes it
+---------------------------------------------------
+With a pyusb script that detaches snd-usb-audio from interface 0 and
+reads endpoint 0x83 itself (20 s per run, checked with usbmon):
+
+- GET_CUR only, like the driver: 1 status word, then nothing.
+- GET_CUR plus a zero-length GET_STAT (bmRequestType 0xa1, bRequest
+  0xff, wValue 0, wIndex = unit << 8 | interface 0) to the originating
+  unit after each status word: the device kept reporting (15 to 43
+  status words per run, from units 5 and 6), every GET_STAT accepted.
+
+Run on v7.4-rc4 through -rc6.
+
+The device keeps the pending state across driver reloads; only a
+GET_STAT or a replug brings the interrupts back. The Windows class
+driver shows the same symptom, but not with Elgato's Wave Link
+installed.
+
+UAC1 1.0 section 3.7.1.2 says the Interrupt Pending bit stays set until
+the interrupt is serviced, with a Get Status request as the proper
+response; section 5.2.4.2 defines that request with a null data stage
+for now, which matches the zero-length GET_STAT above. The spec doesn't
+require a device to stop reporting meanwhile; the Wave:3 just does.
+
+Other reports
+-------------
+I only found reports from Elgato Wave owners, so a per-device quirk
+seems the right fit:
+
+- Another Wave:3 owner (kernel 6.17):
+  https://bugs.kde.org/show_bug.cgi?id=512963
+- A Wave:1 owner (possibly a Wave XLR):
+  https://discuss.cachyos.org/t/elgato-wave-1-mic-preserves-settings-from-windows-for-only-one-boot/38664
+
+I found the problem and ran all tests on the device myself. An AI
+coding assistant (Claude Code, Claude Opus 5.5) analysed the captures,
+the driver and the spec, wrote the test scripts and drafted this
+email; I checked the trace and counts against the raw captures.
+
+It also wrote a proof-of-concept quirk flag that sends GET_STAT for
+each status interrupt, once per unit when the mixer is created, and,
+after a system resume, for any acknowledgment still pending from
+before the suspend. It works here on v7.4-rc6 (and before that on
+-rc4), also when loaded over a device left waiting by the stock
+driver. One suspend/resume cycle on -rc4 went fine, but nothing was
+pending at suspend, so that resume path has never run. I can send it
+as an RFC, and I'm happy to test fixes or send full captures and
+lsusb -v output.
+
+Thanks,
+Dennis Rijsdijk
