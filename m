@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817123;
-	b=kTV6sq+vho3n93T5li2gDkUHixkAhd/QlEce2m3aRd/zO94G1o79vB61WgjE3t76VO3d
-	 M0SFLCMQrpG+eqsG58KvdBGOMzZg/qFENY4org4aX4mjKiX0Cjjzah3OGaWYvWc0fDQsI
-	 B9YEAjwGiGGOXAIloNp7+GcKuZ/I6ACyXMeGmnpmUm1toOeHjwpfAh5S55FQOjfvZXxSc
-	 ZjtZfWsACMAcXD0e2yirdjAf4Gz+cMaSoDlraibOMhTHft3YBu6yIRLxNLsMb1VKDqIH8
-	 WIyJQ7su0tUyzIGxn30YtCM+wnigsLGeksDsHD7hWT59oUAl3sQXy9bwQyVNE6t/Vpg==
+	t=1796817327;
+	b=pb/8NXtoG9ZTxHdD9cSrtrU9fY5bY9DsHpWqAgxeHPBMUVP+Rc6jrNZhYLZC6Eu4lNNx
+	 PXo3mZvOAeFoggz/zx97/DlqJtLqyiqGyrbS4i3j2OCV3/s29RJ48zxgvAgqiC91u3O7I
+	 fPXRgzWpjFbt+G4FAjFn3JSRKN7tzg6lJihEG2jKKUTNiG3r3o/OPjLvmQFUmx8qeZhuB
+	 qrXAzyURoj7Uu9sft8DOXDfL38s5J92wf4F2GFBgth8ii3WauSxmUtWjLnX8o/KN+7muL
+	 1yMkcyRaD3aWykSl3nDgeLCtFpyuKVEeMgTrOPKYiQ5wyl5UwtLnf9/XcMTcOXJyyWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817327;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
-	b=5NMDdSng1y1sYGnQTR8Sv6oOB5LLHGmc23XeZ//7/ZKMGPEyZgxrz/qZYpFoZSlIEYGT
-	 V6sIkX/rzdtBkcOni8SLQE1w4Dn5Q0RCCyi3b4fzHly6K2T+XQbNcce8TnYsdfP+lkeDC
-	 gYa5F+lwrtV5yppwqsQ1/ydon8IfKKfcEuH/4jsaFkSCSuw4yJVVDirRJsoj62pXFHZfk
-	 a7XmmmkviSMtXr4OFaJA0X4ICAir8PtygzPDgRUa4m8uEGSw2bMYzyso/ZgTrPE014MaQ
-	 9+AMxNI8AgzdE1zyxTjRZL+QE7Sfku6Bna56Ks9/V1G3RA4ZFxJJa2610SHTv+bh6mw==
+	bh=A/upa4Q3w91gANyoLpAcd0dVTCA4zWwSh1nvmbuUlcs=;
+	b=mVHCGM/2pE/yjfmPCuDEbjuJgqJscbyrtWOszTyj31fE8f58AZ9jAmtPzakV7zYlbW3j
+	 XFV6Lwyjo1o5gi08onEiTbt9sF3gPaax0qkpvBlrIm/5CzUy4BlGzZFdFsltd274Oq0L+
+	 xazts+uMW9/jl5W6l/U4HovxHXedQ/g6+iYcm8d6mWTiJFEh1CzDLrfm2Xa04BXFu0Qfc
+	 86ZyMk4UBKOS6n3gAv+Cjz7xH+AbC2i2DpqiCAHd7rmxXH2sAy6T814zcx9lB7iRmtB/E
+	 f3013k2ZBEuOMAkYfBI9RiRvWWlDCw6ngJBIxi6xz66qh37efLBwT5TGHYha5wicEvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L2/tJW2a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOpaH6uZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64007606A31D;
-	Wed,  9 Dec 2026 11:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDA6606A31D;
+	Wed,  9 Dec 2026 11:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2/tJW2a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7511F00936;
-	Wed,  9 Dec 2026 11:52:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOpaH6uZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7677F1F0092B;
+	Wed,  9 Dec 2026 11:55:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817123;
-	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
+	s=k20260515; t=1796817327;
+	bh=A/upa4Q3w91gANyoLpAcd0dVTCA4zWwSh1nvmbuUlcs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L2/tJW2a7Gwdk+JGouNeiSy3YuqCvXKVG+C+L7uJBsKoNYXSzx4Qbp396vA1wLIOV
-	 qGJvulFJMOUAxX5ZR+K7VsQEoeJghhxVZiPqQZQtnKlaw3oUhxHBBQgztbgD7JPt0a
-	 9X7QCJRtOfuYQ37eUb4kKOsP1DpPVjzXrWphidiEe5QhnoZAs4xrKYCz/tjZQWfzLx
-	 YhCkDrs69VhiHPrkYmelN4Bcq9vLPX/IpZ4CkuI2U90r02dkmAUyUDDO7yWdeotQwg
-	 831OU1mc+R7NAjD6Sr7FDLmSI/D8Ucqkt+3kIziGiveGIAzLSpU+SFKFtRJDYg3lZr
-	 GiI5+N8bL5ckQ==
-Date: Wed, 9 Dec 2026 11:51:58 +0000
+	b=bOpaH6uZJPYk52pwmUO/ZKRq917cNb2HxucKsGi0rJZrBGbEH5mwYWCso6LDD18rL
+	 2QBlYlDkhVsO8I3Wwthww2QjBnS24a08HscstxrUTpDZwXmo6MrlLSp8F3M/SbCZ4U
+	 pPPlFB/h0ux5wMWF9kPVmGWywVanx2hBdRzLFuKTQiOxudDZr3ioZzDXLWixTfNtfy
+	 tJjDN/1GpQP/VElsYZKUBOigxsd9+61+KSXocRg9ENLpGZ3yjGvf9mYC6YnN3zC1Eu
+	 /jdcCKBKOAsW7VQTciJJD486gEYSqsiaLFMjzF04abzcyd4Qedihmawx7hFeryIMSy
+	 39ycfKS20rt4Q==
+Date: Wed, 9 Dec 2026 11:55:22 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Bui Duc Phuc <phucduc.bui@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
+To: Lee Mann <leepaulmann@gmail.com>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	Niranjan H Y <niranjan.hy@ti.com>, Baojun Xu <baojun.xu@ti.com>,
+	Shenghao Ding <shenghao-ding@ti.com>, Sen Wang <sen@ti.com>,
+	Kevin Lu <kevin-lu@ti.com>, Liam Girdwood <lgirdwood@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use
- devm_clk_get_enabled()
-Message-ID: <6dd23314-8b50-447e-a8aa-1b3aac7bd841@sirena.org.uk>
-References: <20261208111514.59108-1-phucduc.bui@gmail.com>
- <20261208111514.59108-3-phucduc.bui@gmail.com>
- <179674396735.6344.15699340291425522161.b4-review@b4>
- <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] ASoC: tas2783-sdw: keep the volume settings across
+ resets
+Message-ID: <d66262cc-15ac-4c1f-87e7-c9c895c1a704@sirena.org.uk>
+References: <c04f287c-f4d9-4633-925c-1010e0b91b17@linux.dev>
+ <20261209104014.24485-1-leepaulmann@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,37 +66,63 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4eFtUdTsyYF7L1uO"
+	protocol="application/pgp-signature"; boundary="5ef8No2EQffhGG0g"
 Content-Disposition: inline
-In-Reply-To: <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
+In-Reply-To: <20261209104014.24485-1-leepaulmann@gmail.com>
 X-Cookie: glibido:
 
 
---4eFtUdTsyYF7L1uO
+--5ef8No2EQffhGG0g
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 12:34:13PM +0700, Bui Duc Phuc wrote:
+On Wed, Dec 09, 2026 at 10:40:14AM +0000, Lee Mann wrote:
+> On Sun, 25 Oct 2026 at 21:54, Pierre-Louis Bossart wrote:
+> > let's move all the TI folks in the To: list to ask for feedback...
+> >
+> > My guess is that this inconsistency comes from the commit a3b0cd6 "ASoC:
+> > tas2783A: use custom firmware", which suggests the use of the same
+> > firmware as Windows - but guess what there's no regmap in Windows, is
+> > there? By allowing firmware to set volume levels by bypassing regmap,
+> > there's now an inconsistent state with what regmap and userspace think
+> > is the valid volume.
+> >
+> > Possible fixes:
+> > - make all registers touched by firmware volatile.
+> > - use regmap_write instead of sdw_nwrite_no_pm for configuration
+> > registers managed by regmap.
+> > - add checks to make sure sdw_write_no_pm is only used for e.g. memories
+> > supposed to contain DSP firmware.
+>=20
+> Gentle ping on this one. The volume loss is unchanged in broonie/sound
 
->   A) Keep the current approach: struct msm8916_wcd_digital_priv stays,
->      but only holds mclk, with ahbclk becoming a local variable in
->      probe.
+Please don't send content free pings and please allow a reasonable time
+for review.  People get busy, go on holiday, attend conferences and so=20
+on so unless there is some reason for urgency (like critical bug fixes)
+please allow at least a couple of weeks for review.  If there have been
+review comments then people may be waiting for those to be addressed.
 
-That sounds good.
+Sending content free pings adds to the mail volume (if they are seen at
+all) which is often the problem and since they can't be reviewed
+directly if something has gone wrong you'll have to resend the patches
+anyway, so sending again is generally a better approach though there are
+some other maintainers who like them - if in doubt look at how patches
+for the subsystem are normally handled.
 
---4eFtUdTsyYF7L1uO
+--5ef8No2EQffhGG0g
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZQN4ACgkQJNaLcl1U
-h9DRKgf/Vx5Ptn5q5XW0Fj93qQeVDf8yA+rpZwKiLo46mguhbjiYMj1RvGn6OUzs
-iZ1sUgCLtsAb2+sY9ChsnwKl88YuxRwx9bSLYl7ZVF4La36SfFFAM+Q9nb5xuCxi
-kFEj0YcKRZWgQ/AcVQ/Xu1OAM7tm24IqgEQyb3/nJYL6we6UJcjdZUQgznf7+yQV
-chZ06tzOg/sErY1ZuR5npozyXMp4IwaZKs7uJd4TgkyRD23lf7ycErX7JiLyX8/6
-O2sUpqXRBrPmNJrTTNGH2jR+8ODyQprF2KCpQifMgL36kq69S2l7ldXtUQsZW4qD
-GsKFso8yMLgFLTGBScx7HxzSpHuacw==
-=K5HP
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZQakACgkQJNaLcl1U
+h9CGcAf+OOEGfxVlbooFAquI0qsmZSgr8t4gRcsx0ntF40UV2dJaQgszPqwktF4V
+Vo74MwZoM+Pk8GkW8wBtGqJnvFg5WRPaYsuqrpU93OX9ZeOuDoYPUmU9gwYEWIzO
+Y8FYNs7DpwhCJsJAfrS9UJW1iWN3CyzMPqwNRUnChU88wlG90stVlVoj2KkrkDGM
+9CGSiKokVvWsRH0evFJPewWjzwRJRGjVTB6ImcEoXe6mPuFptB/aDLpvUNoQWm/v
+8Q2IUnt+1q4sADXj57cA0VZT50mp2vowLMcf8kHVCLlFWQOcYPMVbOFDBs8NXMTM
+UrtpHrqhQCKh0+jAl58FOA3jveLMoA==
+=pF3g
 -----END PGP SIGNATURE-----
 
---4eFtUdTsyYF7L1uO--
+--5ef8No2EQffhGG0g--
