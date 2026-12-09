@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902612;
-	b=Wb/J1zh2YBnU6lR9TPpSY1I7lO+0a1mzYAinraRchzRwqo+qsDZx1gPN7CaHVx6Q+o5Z
-	 gzz2X6PN1iFbCEayycfyJvR9QQzbApvTY68CgL+HN6ejCm0zpp0JLofWEc0+PfY2oCqE7
-	 83xMCVAyMJ8QqBerssyA5IRWl93mwQvh+k/Q4X1i+Gm2yGeGCk6Nhi3SM+rwHVjAjPLS3
-	 SLt1gNEyv0IzV0Y6KIuiOwXyLrWv1RFVb7Ys7gF4Qhe5dfDVfdcuT6+xRZNaZpGhMZcx5
-	 m3sU8xSejDAWGqxNVOVXIn7IOY7aVkxBG7EZ1te89X55iwa+36bOuPfLNoy7ID2k+aA==
+	t=1796902616;
+	b=TrCyrDWnceZmaQ31JquDAGpR6Ie8RNX4R0XWoSL2Jp+sJNPBS6ft0n2xhqjSDbjkLdVO
+	 ngprJZqHyufUp79nNXM9yXQp3isWuQRJwS5EvbUUebeGlQnofjbaaWUYHruWvwUZ/MJKR
+	 uDjpY9WwSWfVv/Gikp3xuTlZoCL65nonnXUwArUXPFds7HyT1fGYajwpBJtHZDEKCDosM
+	 jllMkz5ChO+dPtjtOciPv5d8ElDMOdLEoIvYiyhVkyAQunz+5QQ34XFhsYo9PAgAV9g36
+	 wcPNbxI6X4yhm5ng2H2HNNlwaGqdrVEqnGWxtbEpGDgcWDEl0enjwBGDxoVy5XD1xfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902616;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NJnL0Fh4xc+nhR5R4lXQT3fVQ9ywwup4+jPAma+ttIk=;
-	b=w6f+LVOjaaG6xUGt7VRBtgN9sW4b+YecDR8Efp2hX7gCiD12qbcxCe4+YVjMwX+xVjW1
-	 qOLFJmrio89hjDec3G8lRkkh/J/e3DDfp3aP4+lmcIiRDB00E6RTW0yNK90JwkgSlc0KD
-	 FKnBoLMe14q6wY2HXGwLyYa/IoZaAeZpvbomo8cnudFRKjmavG473pHngE2CSYYARb9/G
-	 VKrqxLm7/Jk0dag+3nKXaOyuhwxRCNSyhZM1BlTXb7WUPmUJubfXvHkUSR9GfPDVUHwDH
-	 BJef0nlRwtjhBV9TYPaDPJo9cd1lkB3yBFUvo4vV5UNUN9jyeM20gY9oibl/rtLFCjg==
+	bh=mUoZM0uQQh4TbyZinPIFZTjnZr7HNIpY+ZsmJWSWQV0=;
+	b=dTb7dHdyrES+Qaf8qZ409q3bas/0AP2ZYOgh4iuj9Vz1c3l4xmZe/xyupmXfRWKE/Uc0
+	 LbELcdFtE6QK8bLSgyhCKU1VPIGbJrTj49TQ4qRlp6fKss3OosSfVKUJdjmxbdlbnzZfd
+	 Ko7oxC8i2lNUS6DPnmhSFb6rq1RMi7Ic1okN6Hnbg/90Za5BhcWmk5AGsqUquIcel3ytG
+	 o/tdl0XvH1i6xdJWa06ToaQv/Rg4+mg7GsMl1eqSkfZlHpCqBesHNWb2nMtX9vffOU9h/
+	 OgWS92n38NlPxYkxoQbHrU29c1WMn8iB52wx5yu+P0NTD0dF7tHkQ+aWcQbtivP8HPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec8Xq+U9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0wJiiDh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0D6606A33E
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 11:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A48606A33F
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 11:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec8Xq+U9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064FA1F0092B;
-	Thu, 10 Dec 2026 11:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0wJiiDh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22951F00936;
+	Thu, 10 Dec 2026 11:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902612;
-	bh=NJnL0Fh4xc+nhR5R4lXQT3fVQ9ywwup4+jPAma+ttIk=;
+	s=k20260515; t=1796902615;
+	bh=mUoZM0uQQh4TbyZinPIFZTjnZr7HNIpY+ZsmJWSWQV0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ec8Xq+U9LdJRAS6su9Me0zrEEUvQ/m0k6zHHUqXhpE+REzS32U6bGQoodwDZPZm/N
-	 C/2jwUCh1zMjuG2F41K/KPIeXd3XbjnC7dkVVFLWVSqT9emYFBrqZSCvocsB5ckmm+
-	 p9+mzjTUtVx2NkSTi7KxcSyrWvcoH1j41f4hYL89gRkG8WSgp7bxlMiEEYdWmf8Rps
-	 XVfyBhTbThPh8oydgbndTHUgMsoHKuYLGElLtJ55D+aFpLHjz8zNMaHvBVGwMX8qUn
-	 tB5n0yQ+1l9va4eQGEA23yiu4j63AZQn82QU3gw+9aPuOfDFucgSb7p4svmR3//oeb
-	 G6evf5vDEI8dw==
+	b=F0wJiiDhZ+TV2Yn2/B9ePhkaPqz1g5wNMyWssfA2BSB/V7y1x3cbEpKxZtLg7CzAl
+	 8URnW7sIan3eDHnc0WLjT/QsD55e5mj1dHMkiaYfO2d09FWYGaCrVWagJpKf87wHTa
+	 PLH8LmylGV19U9pSKSDlsUpDfTQEy4ETpH0QzsvdoXa9KHQxxr7SGIdIIAELdpCzAB
+	 6GVdf8yEKOhHp4DgI1HldZMBSaiLn4duPBkgWU+G0kr73onmZge0EYYsIbv7XUFE/R
+	 3I2a+dJxD1Z5VXsMVSoo89vpycHDlQysuDY2fT+d0IWFQ4URRzYCeLwu0/6rPuBmbl
+	 nGlbdN2zuuMYQ==
 From: Mark Brown <broonie@kernel.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Viorel Suman <viorel.suman@nxp.com>, 
- linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- shengjiu.wang@oss.nxp.com
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-In-Reply-To: <20261203032545.2079364-1-shengjiu.wang@oss.nxp.com>
-References: <20261203032545.2079364-1-shengjiu.wang@oss.nxp.com>
-Subject: Re: [PATCH] ASoC: fsl_xcvr: Check the IRQ status read result
-Message-Id: <179685728811.65207.2693188755266484650.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:01:28 +0000
+To: tiwai@suse.de, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, bard.liao@intel.com, 
+ peter.ujfalusi@linux.intel.com
+In-Reply-To: <20261203070519.3434782-1-yung-chuan.liao@linux.intel.com>
+References: <20261203070519.3434782-1-yung-chuan.liao@linux.intel.com>
+Subject: Re: [PATCH] ASoC: Intel: soc-acpi-intel-arl-match: add rt721 on
+ link 0 config
+Message-Id: <179685741486.65207.12005475022270710364.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:34 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,17 +62,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1127; i=broonie@kernel.org;
- h=from:subject:message-id; bh=UeqQsMxbRB+gshC7TS2a0cV3zCn2s2S0os9QuVf3w4E=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl+i609x3+9prj7ck9DnabN5avM45ayNhk2dUc5rnzi
- 3zQmYv3O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR7kBGhqbE6WwCS+VF3rzn
- vMVXduy8P8/7z5MjPsSXPOtVlnFWSQSquL+jKCBVqvHZtnyvNnvu68adCRr7IsuefBT6bnayYg4
- vAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4ozCifDVmk238xWOn9O086g5AI3KFEyiwuYFGCb5gSA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl+q6yCeTpbNfl2ywj17ntQKjoGUu/ZrXPb1omTF8k+
+ ObTT8n9HaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI/z2MDM0Xnq45LffFzXrV
+ v5z8uCxdLtU3Kfqv9rbfm3itPG/9VF6Gf1qO7js4w89YVJ8Wl98/Reev8otewQDVMCX7Rj2l8/1
+ 6fAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 03 Dec 2026 11:25:45 +0800, shengjiu.wang@oss.nxp.com wrote:
-> ASoC: fsl_xcvr: Check the IRQ status read result
+On Thu, 03 Dec 2026 15:05:19 +0800, Bard Liao wrote:
+> ASoC: Intel: soc-acpi-intel-arl-match: add rt721 on link 0 config
 
 Applied to
 
@@ -83,8 +80,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: fsl_xcvr: Check the IRQ status read result
-      https://git.kernel.org/broonie/sound/c/d09764425be4
+[1/1] ASoC: Intel: soc-acpi-intel-arl-match: add rt721 on link 0 config
+      https://git.kernel.org/broonie/sound/c/6da77da52652
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
