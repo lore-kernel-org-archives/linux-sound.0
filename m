@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796819945;
-	b=bEQKmbhS3O0Glgd+VGfCV1IllNqZ+rJApzkjxsvqbneTN2Zv4z2+FPfAWpEaVenHgOrA
-	 Lqi65Kvp/SQ6pWb0eahrzxD/QOS7zPWQ1gilAUsk17L6JPRecT6riGy29RIuhI5DX7kLn
-	 di3GVhvBvCHJIHpsTcMg7tx8f8QzF+1H2XCUMbV4fUk9/+sPbJwVARtg8UAIJRDJcPbPr
-	 zuDLuzArcUJAWOgKbknNyzgUVFvVfuWsM/wK4t61lFL1Bs6XDw0I51+XPYouzKfttRPPh
-	 eK+O1pdVrf3+UEzXvpwBgKsKZ325VJ8cSwfeBRjDD5E5YRCY7gHEGmapsN+U2EBIW/Q==
+	t=1796819977;
+	b=PeQoeVu07i+aiUAjG4LkH+VTJIyAl1qcW1MDnVCvNBgO3jrfsOU90ttriIAmMLjTMvdj
+	 zCZeMe3YiV6EHMloo3Ol4X2zWqcWreody4BUMJ2pYk6L9yhT/muVchtW9n+7fp97psyXF
+	 r8NYfzxSZHW10qd14zbUklOirZKW01wfQ7P6vFQPOWgspbN2Puw2WmfWhxAcUO0BeW72v
+	 xZEYrZSqH9jPrFJyEiVaewr8bRMwitw6D/ciThL/WD0Mp6ZZJiPxMJgv41hg9N2tZjwhl
+	 G+I+QABIm2wbAQXTLMX2VOie+CVfVo6ptEebYJ+dl4TqXAQmxWsWbt+9ZQOo9KTmshQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819945;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
-	b=Hp1oV/bMDowedJwqvlp7XLUgH6Jte9T9bz4nvo62xs6JylDn/diN0WC0BvO4i8f8g6v3
-	 mVuA4D6ykdOQAAjhnBHJqrjljBg4X39zAemPpGJdG1y8vmyBXm4s0eP9mh2AtqqQnSOVW
-	 WzODN14ZH1w/r5XX29ErvaoJUIA8p8Ytj1CabzKQyO2MeU6RHv6tZ33VtdQsnSUbgo0IX
-	 42WPalvJ9GiTO6WGE3ZpNiESu/eJTglq0G1+LCP7xJSB+RHHeypK46JAFxFQQ+uORqUNW
-	 KwPM+NKYghWp6CbHafqHIw9yUVMMECuzzyQgqwqYL5l5pELcN7xMtNjHWyDfGXTcqIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819977;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1+rcw11tiCQEi7M7xbJgRvlFKY1P2xPGZ+UWVMXrJbY=;
+	b=33UR6DKau7T6I+cfkV97HpbcteWytSOm7zWw2jBMnNeHKcE97oYYDMYdbVm3HjZ+qcZ9
+	 ozJwOzeb2RG4vkIcMsXoaZK2/LgvYk9q4VY8y3t5BgvmNbGNQYKgFC/mWWRgaGVI7OQxn
+	 Ay5rnN2Io8kZ6ojSWLQaW8eX0hSuet0AORHU0XDoOzmdaZL5C+QEaTA9fsl0GZe8Mzm/X
+	 Bc3iW24n9t3WwxDYotpqBk7JPYbWrmH0ZgcEfblf/h+qPDLx/VwAld4u+GPHT7KtvG7kT
+	 hCABYD5EWlEt3OsRgEGpX7LOgl6ao0jF0jmSaz4BCkVgOSrmpFLVcuKqhT1PlzucG7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1S2zN51;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F3F606A685;
-	Wed,  9 Dec 2026 12:39:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1S2zN51
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796819944;
-	b=aQxCv+c8mRsPQ7wgQprL2S6A83fUHazJOoj8Q+Dw+O+KtX3dRr8M/24p7plH/Zgdtge/
-	 0h2a0VfdM1wBduey8lsQ51vGoEsGlYR6028ELEUhVkXFaFFsJo0VM8oycb/bZYXasfNId
-	 B0GaPXYfpkhfzkQEwUgDWrWu/ReBoWy9jrVbl/fglxYHuGZEaD55flBKKEbfpfyAmMvii
-	 9y+EErQLcl/QH60CvdIpusA6WNB1zcMsXhIyR8qIYtjHGFqq4zzyEGS8P7u7ncF8MFRf2
-	 OA9Fn/eA4W7m2IkodiwjRko3jj7eDGghhnRkRWFG3p3GejPMGubxZLxGUxLz23t+EVg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796819944;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
-	b=rxlUnki6auntM8sEd+TE39vLZ/BwnnZ4yYrzlrpE6mvAUnxkXOyl/d1Omb5MxUyBDucQ
-	 7iDGUDgamkvEmQubiZdNgjNQv8ho9+TZ69n1Rr8+G2xoM0is4BM7XOsXtVqdjG/9M4tEN
-	 wCu3MzQN1X9uvspdqnuCL2dn4t5NsZQfIiTcUAkVgWbRXL/nZwgJEsQav1DycyczX6cmW
-	 la5IhEbT1P2USM/G7hRz8Je3/BUT1xT9PDOoFwVGKFNEoBzqYQ9xkA3udO7TXSCDaMsZ+
-	 J+N7S+5JhG4aKaj9PpmPrjPgUm35SLGqlxfNh99Do1mQS1QcW8Rv7tq41K/hEvg4Qng==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XJKiTtT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E9A01F00A12;
-	Wed,  9 Dec 2026 12:39:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819944;
-	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=o1S2zN513kpUWvFLwFpJjLsG3i4+3kx5nVggBty0rncqtkxdWr3wIhleuZIpciHvU
-	 qpmdHYeNlVg8UL2NzfQnDmTsv85x52izr9S1ZcrNgMiWdl1HICh7WJykvhCMTLV4T8
-	 pSjnyLZ5MDaHjnnjR1t7hbNnTVhYaokchH1TPUEDBvLt2m6TlDQi7tHukGxE/nNlAM
-	 C14VzeOHCfD5ywXN//cG98Iwb3Hmv29jT5ZNcMM+X906dWDYd+dOP0yXvYdDl7AVK2
-	 4xTRIZtRbPqlpBqWzNP+kUfQqe97lHH2eWpFQ514sYX9eDWnjj0cIx9tTbxmKrlVo6
-	 967QUllNoPGfA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EFDFD51929;
-	Wed,  9 Dec 2026 12:39:02 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 12:39:03 +0000
-Subject: [PATCH v2 4/5] ASoC: rt5651: Don't disable the IRQ twice when
- disabling jack detection
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB88606A32D
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 12:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB88606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XJKiTtT
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce16b3e3f93so373809a12.2
+        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 04:39:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796819976; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CfZfCD9OullSJ8AZ0RJD47wMAlGv+jsOJGD4hEXsTd46WFOd0G7+YI9tMBnx+NYB7T
+         xDD86irXJ5awiFYEe+Vm+pT0jeWZr9uJUeLP0xZxsH7v6JSDO4I3mM289ANq2K+KXVIQ
+         JjI7DnceI7Zm7l6wPQJjeRuducYOVqe57MOLKH4Y74KXloCLIYMPrdb8N8YSB7V1lCbJ
+         wtEC9Q2MAu+6eKQnVrZdkzv0/50xSttWn9pDkDtvhhG7GmfgNi5N07EescsT07WcFfrY
+         OiEwuMUPU2fupW3hvSLzeauPr8l5K0EIEtJtjvG1wrriG1dtzSSixqe078wGNS6/aJFg
+         LLLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1+rcw11tiCQEi7M7xbJgRvlFKY1P2xPGZ+UWVMXrJbY=;
+        fh=dKRgwCZHvFBMD4Ee07ELZQd+VvkrLDmJ1oea3svQT/0=;
+        b=QIJVZVYx8Iw9nmYZkYaqcm0cpMn7JH7Es2Pt9HDhVkFy5z4M64+IgUCfjXo68tsHuV
+         8p+7BcWsNge8VG67VNTrznEDCSlF0JqgGzuRET3PufcEFskObW3B0SPvRbFwR5GtdNOd
+         j3UdgNK4rjXDfx4fmI0KiJuhanD94CQ++pVaJSiOrW1PS0i7NPSNqOtubwBRPN45nc4o
+         Q9NQnFD3XyTn+iPgk/XxALrm/EcPCB5uf/I8U64o3wUQKALG24KBD0xRuoF0xucfnM21
+         +VPQhLLw/TcgZ2efNU5wTmDgbQJC2u6bOqXEv1VTodU237508OwktSdZt1pOur7BJgjt
+         ASfQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796819976; x=1797424776; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1+rcw11tiCQEi7M7xbJgRvlFKY1P2xPGZ+UWVMXrJbY=;
+        b=0XJKiTtTXmJ3TARC1Amf4ui1i1bb0YgEsvpLrQdXrPlZecY7r+gChJ5jc7Z36Iy1UK
+         iJl7pqN1llDJY8vKVeBHu2U2LfmcXGQTgzaSbLcb1PBBemsdZbdJCgK2unDb/ZX5FkUc
+         pl3pvFjr20dPlHFOfIuIkFnXvkolhcm/08BN6pkumqEi6OKFcbAcReMVj/Wp8MWJrvHc
+         3HccVT6nUWEdYIekWjLtwAnEmeWjEGkDpYa8E/lrmw1XlcamEJOJph1Ft18bwYb6Fx3i
+         BEedF0OJVIKnfpvJKjrOZRneLLcIg+j9Cn6qlK5IpPtlWtxEAmCGrKgMPlduEF9toGJU
+         8HVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796819976; x=1797424776;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1+rcw11tiCQEi7M7xbJgRvlFKY1P2xPGZ+UWVMXrJbY=;
+        b=0mX5yIfxp+7T1/Dop2W0UtCTdpvkjeofcZQ/4m63So1Ty88GgGMvV+DKPHXJ9vZa5e
+         9H1ZoCIonHUPAgjWIbxHzSunHK+4GH9EdtPrxehB0l4L0PUX8A84Xi1SlcvX/dwDwpel
+         M1jnrGQtS5bgIewWTxW7iRd5VNXs3OIQ/08c5F81EJsZsYDt3ic6V5hrFoJchRyGLqOR
+         Vcz7jYna6rb1DNk44pRX2wrovUrTkoDlty2u3spD4ruvTfXckTNiyMNyb7TYuxGMCupo
+         Z0PQKrmgWJyW2jUaSkNUcY6RUVMbrQ2tDVjhChHkQv63gst18tBoQY5MpppaZpztnywv
+         RfWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKUjn2odw995TwfNfCORvefQn0Uvtw0Ve51C3FEwCqeIlYm72xaJCljUFpjFJqUemH24WCJ8Cfi242ZQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8f8LZoVuo+3iZmtrSYiFGBKYpLtiOS58vDcWmry6pevkFR6zvn
+	SWnCJ090m21QBoAC5YcVD1u2xmcnkwt9+1LfaWcmdMQG3sjFLBFIIEH8yMezqqmrtSVeS+wngfg
+	qZktUCFhuWWjDRUmsZiD6KOWLmeKWSoA=
+X-Gm-Gg: AZFdTZc3RMC/NAn+m0zOz0OvvRbHGN4shVWl1RnukDbUB5u4+oCD5D592eJCdgKoXzx
+	W0YfhdhYqDkcw+GD0ztXkKoDWusX3Lix467asZ3SgnFNtNiEb1YipPftOUqFn5l2NjlP8ZAwiMp
+	mfhCFHPR3S5a1p9SPWyELlX5IS7DpnILdJCSmBoRGbS4iXDtnQdJGQ51cWbCmnPthaJ6ffhBk+6
+	7cx4DhJY7U32AokFGLHbc+vha2DDnBdNdz7x7MCP8jagR+8SH5GG8jB0N5fqUiMj3r5KW/n3/Qo
+	pFX1B9Rg0s2X+yfOptmV+ompYBPWzD0oNJ8jb+RRWVXzPyzExC9G5hzrTyJQr7nX7PM44QBbdf3
+	UQ/EwQmbI71NEPi6b/W8zt4ubh2jmG5mpIQCDFS3+zx9bKY5xf+huvyY2ulF/7BNtxxNt5CDwpw
+	LssY8jufQM1oLLwoCFRmtnXaUyozuZ1CcU0Vu6nCIpVJV0NNytynI=
+X-Received: by 2002:a05:6372:4590:b0:3e2:3392:5421 with SMTP id
+ adf61e73a8af0-41c565bcab6mr3103228637.6.1796819975882; Wed, 09 Dec 2026
+ 04:39:35 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,77 +104,32 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-intel-jack-exit-v2-4-cb56a8ceec71@gmail.com>
-References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
-In-Reply-To: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
-To: lgirdwood@gmail.com, broonie@kernel.org
-Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- hansg@kernel.org, linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, 
- tiwai@suse.com, pierre-louis.bossart@linux.dev, 
- kai.vehmanen@linux.intel.com, linux-sound@vger.kernel.org, 
- oder_chiou@realtek.com, perex@perex.cz, peter.ujfalusi@linux.intel.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796819940; l=1802;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=irrijEh4SIY8Ac6OgSKJYxjFTzao8ChRu9LdSKal4H0=;
- b=vmPkiOTMBFKD9v/+0dBjL5jGfDB/feeZhi5x5wQXWBBe4qFlcyG0XdvHPloAjFGJq88DaX1QA
- EXiBYOP/RWKCkKtceTTThi6X9N0A4GA+uXXFnKeHLCV5Ry47Isp78qx
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+References: <20261208111514.59108-1-phucduc.bui@gmail.com> <20261208111514.59108-3-phucduc.bui@gmail.com>
+ <179674396735.6344.15699340291425522161.b4-review@b4> <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
+ <6dd23314-8b50-447e-a8aa-1b3aac7bd841@sirena.org.uk>
+In-Reply-To: <6dd23314-8b50-447e-a8aa-1b3aac7bd841@sirena.org.uk>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Wed, 9 Dec 2026 19:39:24 +0700
+X-Gm-Features: Aa3M54qOJ0xswaoits8Dm7DTeSBxgMQ9SUeikvV8CylAKsL_uv-dyZeiCRsJNXo
+Message-ID: <CAABR9nHzAR8VZBimLS0qyAGENcP3O1fBc3_T2KaiMvJE9vvAKA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use devm_clk_get_enabled()
+To: Mark Brown <broonie@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, linux-sound@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi Mark,
 
-The rt5651 IRQ is requested with IRQF_NO_AUTOEN and is enabled only by
-rt5651_enable_jack_detect(), once a jack-detect source has been set up.
-rt5651_disable_jack_detect() calls disable_irq() unconditionally, so a
-set_jack(NULL) while jack detection is already off leaves the IRQ with
-an extra disable depth. The next enable_irq() then doesn't enable it and
-jack detection stays dead until the driver is reloaded.
+> >   A) Keep the current approach: struct msm8916_wcd_digital_priv stays,
+> >      but only holds mclk, with ahbclk becoming a local variable in
+> >      probe.
+>
+> That sounds good.
 
-This happens with bytcr_rt5651 when the card is unbound after a system
-suspend, before the deferred resume work has re-enabled jack detection:
-the suspend_pre callback has already called set_jack(NULL), and the
-exit callback added by the next patch calls it again.
+Thanks for confirming.
+I'll send a patch following this approach soon.
 
-rt5651->hp_jack is only set when the IRQ gets enabled, so return early
-if it is NULL, like rt5640 and es8316 do.
-
-Sashiko pointed this out while reviewing the bytcr_rt5651 patch.
-
-Fixes: 34c906ddacd2 ("ASoC: rt5651: Allow disabling jack-detect by calling set_jack(NULL)")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
-with these codecs.
----
- sound/soc/codecs/rt5651.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/sound/soc/codecs/rt5651.c b/sound/soc/codecs/rt5651.c
-index 1115a1b14d1d..9983d81806cb 100644
---- a/sound/soc/codecs/rt5651.c
-+++ b/sound/soc/codecs/rt5651.c
-@@ -1971,6 +1971,9 @@ static void rt5651_disable_jack_detect(struct snd_soc_component *component)
- {
- 	struct rt5651_priv *rt5651 = snd_soc_component_get_drvdata(component);
- 
-+	if (!rt5651->hp_jack)
-+		return;
-+
- 	disable_irq(rt5651->irq);
- 	rt5651_cancel_work(rt5651);
- 
-
--- 
-2.34.1
-
-
+Best regards,
+Phuc
