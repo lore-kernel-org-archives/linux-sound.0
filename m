@@ -1,56 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824979;
-	b=kscY9WK6iwiuJ57gVJYr7OfbBSpe+sKXOzNikg24Ptw63y3RgCVUwNUqQ9nOFtOQiYsL
-	 kE4crFFOcILNZ2D3PUue0QD+3DH/e5s2Rx8u0tX1qSRk/xOVyMXZBs56KmSfn61wpQjIl
-	 XmKDxvHlqaQvpGwhRO+nByG5vJrAbGYd5P3B6fLw4OzvzzZoSr+Iizg16sdSlcWoU73UP
-	 3eKiqVvt719LGiNWT7qbr0nOmL4PKM0uCqMhq6dtUzE0ReNa53Znj1u+JMXROxonmm9Cq
-	 v/29gH/akSH7hVrhPFBe9BQ1RU4pXQQz6UPcr0fzYgsreb1YgBnkxxQHSAlDSS6e6eQ==
+	t=1796825240;
+	b=NldQDlruG15Ngw/UXkl8e/02nEsCZm9XnkhoZ9a3db18q7yn1Gv3PMb8tZSRs9sXEe2u
+	 dX/IysgjN4SvvG7aoEof0WZHJe5Zfo5AZiObrpKvj0UZB0JhAQJSd0kayAnBWlLjdhLhC
+	 vUHybCnNOetBfsxyiBGYNyxQkxIt8p0TagC4hsTyTxttkHWUW0yvCfRIC+EG1LASLt7La
+	 SDItqyIgZBWPR/BdA/svEVBWK8MWdS3JFj3/s4ewewJBWJZfSTVcB4eITkozihEeqHjs0
+	 Tu6+e9oJ4GgTdBLsti9Pfrr70I12SMBYzM44kzzZ92wdLTSYnI0yLOk47NqDcIV/New==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824979;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UohiBPl72d5kva9aUvCqYfVEONkg1Ab25gkEcztDDPg=;
-	b=Cr+3pKTq2Njyn9+qljDSSjeCrMsTsk+EGOhzGm7LXELNSQvUonjLP1fdYqw3SfJQY2O6
-	 iMMvhhCrtPi/ncdQjFD8CgE3zVmPVQAIyw4Ct2sKDs3IqNgLAs3gCC6boOrEifftCP1cp
-	 u/q9iB645YNP1Qz89yvx5MTtp5TprnDjdtwNLev7BDWptlESsyXikbfidx56NGRv3bEnU
-	 vx5RvHBzMLdS4Nn1JJgfv6JmNEYhGJJ3+gkvw+mFXt1iLxqKUebSpyV/9/S6D2tY1Ytp9
-	 o0Gu72xCvlF93i4MAW+UfI2Gt7DG1vqID0p38iRAgryuZHqKlZWdoVaT45tz/lNTcWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825240;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=Tet5nCi3OO10axOomkvCTfzA9WBC8Z3HewKSayWHxNc=;
+	b=wAd9ZopgTL1nJoQahvyw961NOVIXRoEYKYJhxvIbZdySjdawxl11q4JBdBfQPORU4Um+
+	 dZ3w4fK6zrhotzN6rj7cnSvNFJo7t1eHChyxFJpQ+wfFw1eIl/4zhmWnXXyMlmzm2mMK8
+	 q4TK+Sb/uGKoGVvkWj596t+yq9lwCXcdYQZYs4tzPvqCimaiw9WG4SJihtdJLMbJKjsuE
+	 /y/QmVTobptFbujPgecxNWQwrqlCcxt+S/BpFJXTESW8swhUBxBcKwQercQm5d+mH2rFE
+	 uYSwj1BPEVYhHS8wraKePc1kN4ZJwF4QNenIK3y0XoVk+I8uJVisP9KuvI5KapA5Rrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BD/OS8gK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1tzqkrDE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kBWyr9oJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1vWLkly+;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Ur6Ey/ii";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DCB606A32D
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 14:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD1C606A68F;
+	Wed,  9 Dec 2026 14:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD1C606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD/OS8gK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DC01F00A06;
-	Wed,  9 Dec 2026 14:02:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824979;
-	bh=UohiBPl72d5kva9aUvCqYfVEONkg1Ab25gkEcztDDPg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BD/OS8gKr8ooLiljo6Hqodod0YnWOIzk1AwNxzfONoZJ7NvtkJnk4zgKQ1kXc/+yX
-	 Nyc8V/AcvM4mb04uwy5mYhIwuiyjuLZ6jjQFpsTQqszb7W6IRzS56ZE4q2vAwFkOAa
-	 iV516e6sH7/0a4Sheps0EEbXzr/wRJOD5kJ41Z3EixB24al1y/sFX16JTN1yR8Ad3y
-	 75+ho1QEOW7lqiDiHBB4TCPHDd4l4jCDJTmImwQf4IuY2vOCPPLAYJtGwG8M5KQ5vO
-	 o6uRlSKA68o5NQXZqmUhHTjUfcU+hv/wV/SpoyNwh4JBGY05gOrmKLd8UMarumg4hQ
-	 vZB0Xq0VZhHqg==
-Message-ID: <sashiko-outbox-258872@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ASoC: codecs: nau8310: implement return value in
- nau8310_dsp_fw_load()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Manuel Ebner" <manuelebnerli@mailbox.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261209134109.2381324-2-manuelebnerli@mailbox.org>
-References: <20261209134109.2381324-2-manuelebnerli@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1tzqkrDE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kBWyr9oJ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1vWLkly+;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ur6Ey/ii
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id AB1F11FDCD;
+	Wed,  9 Dec 2026 14:07:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796825238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tet5nCi3OO10axOomkvCTfzA9WBC8Z3HewKSayWHxNc=;
+	b=1tzqkrDE4u8QHr75SMbKekAtyuISV+bopJpsKWBTkDfITiRGEIfbXmLAmEacyTKOzNW4qs
+	oEqZl3COTWIk947Rmfi2tMIicAAJz6YYKFFUbSCZzCGm27cEDywoYdFCo+tscSCHqcgmj9
+	AzIQtabMUZejTmeot4u4D42ZdoKRaI0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796825238;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tet5nCi3OO10axOomkvCTfzA9WBC8Z3HewKSayWHxNc=;
+	b=kBWyr9oJ56M+T75Cy8O4fzNqa8QU8F6EDklTqFrfvq0YEqg1SsnQtk6XHVq/hgt/Bubf5n
+	hlO48cG+cLwp30AA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=1vWLkly+;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="Ur6Ey/ii"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796825237; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tet5nCi3OO10axOomkvCTfzA9WBC8Z3HewKSayWHxNc=;
+	b=1vWLkly+QuEt6nzP9CF8nB1dxIrAgXmXG92jo9CGdR2/Mb0nzxL1acz0ncNnuhKSId39sF
+	pWKGuzttR7i4fyqpsV36Ww7rfjan7oykZaMONrTVMcf/XTx2vBo8Ch/WXc9ZM6lmhkAvmy
+	PpKR7b66XBrFCR9T3cnz0YrXhY7Ek5Y=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796825237;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Tet5nCi3OO10axOomkvCTfzA9WBC8Z3HewKSayWHxNc=;
+	b=Ur6Ey/iikchm5DleQLZXBoiup6t006w813w6JLP2Zior11xixbWAfaKTK7FpH5GPV0M3HK
+	UK6RGFC2iMSB3sDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A3206134C6;
+	Wed,  9 Dec 2026 14:07:14 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id X0c6HpJgGWtbKQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 14:07:14 +0000
+Date: Wed, 09 Dec 2026 15:07:14 +0100
+Message-ID: <87v752a6p9.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	zhanjun@uniontech.com,
+	kernel@uniontech.com
+Subject: Re: [PATCH RFC 2/3] ALSA: usb-audio: allow overriding mixer volume minima
+In-Reply-To: <20261209-sound-rfc-v1-2-da82e842da35@linux.dev>
+References: <20261209-sound-rfc-v1-0-da82e842da35@linux.dev>
+	<20261209-sound-rfc-v1-2-da82e842da35@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,80 +119,79 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:02:58 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: AB1F11FDCD
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: nau8310: early returns in nau8310_dsp_fw_load() leave
-  load_fw_done stale
-- [Low] ASoC: nau8310: missing Fixes trailer for nau8310_dsp_fw_load()
-  bug fix
---
+On Wed, 09 Dec 2026 05:34:46 +0100,
+Cryolitia PukNgae wrote:
+> 
+> Some USB audio devices mute the output over several volume steps even
+> though these settings are advertised as part of the valid range. Such
+> devices need a device-specific range quirk to make the hardware volume
+> control usable at low levels.
+> 
+> Add a mixer_range module parameter to override the minimum of a Feature
+> Unit volume control. Match the USB ID, AudioControl interface and unit
+> ID instead of relying on the device probe order or ALSA control name.
+> Accept multiple entries so that a single module can handle multiple
+> controls and devices.
+> 
+> Apply the override after the built-in range quirks and before computing
+> the dB range. Ignore values outside the reported range or misaligned
+> with the mixer resolution.
+> 
+> This allows users to test and report corrected ranges without having to
+> rebuild the driver or disable the hardware mixer altogether.
+> 
+> Assisted-by: Codex:gpt-6.2
+> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-commit 38f0544d11acfa4c70d16be48b975cf4a7756cae
-Author: Manuel Ebner <manuelebnerli@mailbox.org>
+I think the options can be simple strings, and the evaluations can be
+done at parsing the device.  That allows the values there a bit more
+freedom, e.g. if we want to extend this for the max value or the
+resolution, it can be updated more easily.  That also avoids to show
+ugly uninitialized values.
 
-> ASoC: codecs: nau8310: implement return value in nau8310_dsp_fw_load()
->
-> Relay return value of snd_soc_component_set_sysclk() and
-> regmap_update_bits(). Reported by coccicheck.
->
-> CC: Neo Chang <YLCHANG2@nuvoton.com>
-> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+And, one more important thing is to show an example static
+configuration built in the code.  That is, if user reports those
+quirks needed, we want to put in the code statically.  That'll be some
+array, and its prototype should have been provided in the patch set,
+too.
 
-[Severity: Low]
-This fixes ignored error returns in nau8310_dsp_fw_load().  Should this
-include:
+Once when the table is available, I guess we can convert many of the
+existing entries in volume_control_quirks().
 
-  Fixes: 8aaede9ea8ac ("ASoC: codecs: nau8310: Add support for NAU83G10 amp=
-lifier")
 
-> diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
-> index 257b538f6b145..1d69a9b3dac9b 100644
-> --- a/sound/soc/codecs/nau8310.c
-> +++ b/sound/soc/codecs/nau8310.c
-> @@ -1314,11 +1314,15 @@ static int nau8310_dsp_fw_load(struct nau8310 *na=
-u8310)
->  	int ret =3D 0;
->  	struct snd_soc_component *cp =3D snd_soc_dapm_to_component(nau8310->dap=
-m);
-> =20
-> -	snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
-> +	ret =3D snd_soc_component_set_sysclk(cp, NAU8310_CLK_ID_INT, 0, 0,
->  		SND_SOC_CLOCK_IN);
-> +	if (ret)
-> +		return ret;
-> =20
-> -	regmap_update_bits(nau8310->regmap, NAU8310_R68_ANALOG_CONTROL_7,
-> +	ret =3D regmap_update_bits(nau8310->regmap, NAU8310_R68_ANALOG_CONTROL_=
-7,
->  		NAU8310_MU_HALF_RANGE_EN, NAU8310_MU_HALF_RANGE_EN);
-> +	if (ret)
-> +		return ret;
-> =20
->  	nau8310->load_fw_done =3D false;
->  	schedule_work(&nau8310->load_fw_work);
+thanks,
 
-[Severity: Medium]
-Can these early returns leave nau8310->load_fw_done stale as true after a
-failed resume?
-
-During resume, nau8310_resume() calls nau8310_dsp_fw_load() while
-load_fw_done is still true from before suspend.  If userspace configured a
-256x DAC oversampling rate prior to suspend, snd_soc_component_set_sysclk()
-fails with -EINVAL in nau8310_clock_config().
-
-snd_soc_component_resume() logs the error from nau8310_resume() and still
-clears component->suspended, leaving the codec active with load_fw_done
-true.  That bypasses the -EBUSY guards in nau8310_startup() and
-nau8310_dsp_snd_soc_dapm_put(), letting audio use an uninitialized DSP.
-
-If regmap_update_bits() fails, the early return also leaves the DSP
-unstalled and the internal oscillator selected.  Clearing
-nau8310->load_fw_done before these calls and handling DSP stall and
-oscillator cleanup on failure would avoid this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209134109.2381=
-324-2-manuelebnerli@mailbox.org?part=3D1
+Takashi
