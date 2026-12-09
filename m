@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858016;
-	b=wu3NppHGCIH4/0ZcgWKzShoBHub83YRK/roR6oMEaExD1kSY5Ui1EHcn5a61FVKhGt3a
-	 oBbsbPwvaUw66Y7IZw04l89iV/8qwePHwEjNUThlFKtjQms6Xhcl3mxXFyX2LMGQwOxdN
-	 Uc49nvqszucVNQyQI9OGj55b9Ai3TZJgCxOAqJHvozaaTgMCu1Vknh+fThuzUEMQTWybv
-	 UFbYKEPREkngGHTeuAuZei0keJuDoDEkigx3raKbf18Kb5C2llDhw1zuNps2ABI2LjyHh
-	 BPuJDHWP/ba6L5Io3Sgv/ceV21tGwOvxOfK7XyxZ/x3WQEFsz/j/d92AlLNsByuxDYA==
+	t=1796858477;
+	b=BS1iUubn4hR3I5UHta23z2yFz8KkNCPPKXVZGVfFHi/PI2fL3JMCwj4BeH7S/Bcyt4YD
+	 9BPYvmPw5ZKp5i9sRQeC1W3yebZX77+lyM2hUYyDq8FNe1LOCEhlLiF+/D5kTwgEmbpfB
+	 vUOkWtffWVYTllbb2GICK6r7h1liZnYCY5lImESxlo9yoowm7kSQwKi4f8g8KaCZXGfZQ
+	 AV6A9HW8TxiE9N0CxGQ0+fTmHze7ZFqbPAqrXyY5sAQGaEXFQ+hdRTuM2ZG61XjMRMjCM
+	 8RsmiV5dJyR0FavME2Cnuoi12ahgZTxB/yhYXh6R28IFCY9IGIZlLUOQq5q03fpuHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858016;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XW3mu+L0tkzcrouWI0XT8Q0+Y6nTW8JSsrJd/FCVNJs=;
-	b=iRscMEFD33M3IedHaC0zVUaFW567QEDvn0FnCVN/liV7DwWijGpX8JK49AoKw+LpYhoG
-	 7LJGokv6M4LgF3+/fUr1J+LiZRK1J3rDmJBatDlMe6RwJiGxfRgdOTEegwmW5yEOwZGGf
-	 djXQT8oFxYTp4FePjVa8beCD/wjrJrleO8Lb0OTP99oFD3GpH+IAhZy7qlfWJ5Tuw2bnQ
-	 mUO+Nxq4Z5+S7ftsn3R42qVg5U77jt+8qVekQWiK1egl2v2MCFiHjOSUpSgILe6x8ExVO
-	 FW8ceg1whzFM9l2CM+2QEa3367RgPi02ik9a1Ay88tZ044elSqX0pYFN+MWCNiZ/EBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858477;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
+	b=TAIEBcQT9fPk8mYXmrnmnRtxvpMNoBmtFF8nxz+gDfSy+xoh+gqiWcWOALrti3VBXusX
+	 sFMpWQ/nV3tem4gFv/eFbm2i/45de0BAzOItPMSL+DKEMJh3qDsr/7JSYeuRJ4PNZjT/i
+	 4OYbycHjML1E549557Ln4E05Pnsa3Ugl4sPcI62HtSc3mt5QXiTLKTxmM/D2ol3rdUwH2
+	 Ns7iXHRa4sAIqK/svNOXfuP6TGLsnU3nftX4PdVn6aO7+asX7NoWTMUjQikeY8KV1/aN3
+	 zhThJkYs4nx+Ugg8mtV+eyVWdPrYgvL+xGoZ75eIJkZQ0fI0dRPnEZ3c2QDCPgYTvXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNfSMCii;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6AD606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 23:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378CD606A31D;
+	Wed,  9 Dec 2026 23:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNfSMCii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C738F1F0092B;
-	Wed,  9 Dec 2026 23:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8471F00A10;
+	Wed,  9 Dec 2026 23:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858015;
-	bh=XW3mu+L0tkzcrouWI0XT8Q0+Y6nTW8JSsrJd/FCVNJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lNfSMCiiMbA9rlIOR0l3Oto2caxKD4Fq33xqVOsJeCJLpqQ0ZgpcKbw/T+9Avm3nB
-	 W/ua6hVNDyB0yn9B/8TfITa+WVvG+cNds9c0RmL2pwolV8itu1/dcPJoQYVC7qRSzF
-	 pIjl3NV17tCdb5k2wya4rqKpwvJbOYnuhg7p7cUx9sUq31ptvadXr5UazYGoqVW5Q9
-	 3lPgan/g3zEa+pZI+jH/Kc29JJmEz2odfIxKxfe0iT9FhfPATllUKvN/PaUld80m59
-	 W4jO3wsncov2nCcwG2DvL2t3Pl5xBilz0rQlpCr2KJ3xsb0SnCz6w2m0KVeTAQMz5z
-	 7HCn4YkP8q/og==
-Message-ID: <sashiko-outbox-259858@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] ALSA: hda: Add MAX98390 side codec driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stephan Lensky" <linux@slensky.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261209225539.41646-4-linux@slensky.com>
-References: <20261209225539.41646-1-linux@slensky.com>
- <20261209225539.41646-4-linux@slensky.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796858476;
+	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mWXCn512y0jhUY6jvEFMw9lT38pdyt+plzc1G5+8bogH0RJT0L47A/DiRPHaQ0gie
+	 6LC1IxVLlmBxrCInx2gpK1I0db/qe2WuJdFF8PUc49e1dcXfivedQzj3dbtEJQDAgb
+	 xZ917jVYBcy7WIAgAvVJmT5wNEVDemXs/kQqygpumC/X1xdiABHOq5AoFjlRbJ5Swx
+	 fS365Nd0AB2AJAJWznwXl76k291XH/N45xtl9W1GgoHmgeR1pPhWf98p8rFs3ZIUom
+	 utw6MBJ7usVv4+y17LSHuYZr+pbj4qmF+Kl+de7EIZJLxDwF2nCAfZgi80qMQQhpA3
+	 TYTn/pw2l+DxQ==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,75 +49,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:13:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 14/24] ASoC: qcom: audioreach: send cached R0/T0 to
+ the VI module in normal mode
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+In-Reply-To: <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 23:21:10 +0000
+Message-Id: <179685847050.65207.10583613060984720896.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1427; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH6XfZJtVIpvFb2irq8i2+MKz7P7TVRP4VdqOqji/U
+ tm09RpLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYSJMzwz9TZav6lo4Zu/0/Y
+ aef+n7jWeE7hq/O1rjynrAIt3zoHXmdkmG3X9UA99+RBo9et3RM80vcIxV7rOJ0z4Y8ep0qw9d1
+ 0BgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: hda/max98390: global_disable_time captured before
-  regmap_write()
---
+> In normal mode the VI module needs each speaker's calibrated resistance
+> and temperature, otherwise thermal protection has no reference.
+> 
+> Send the stored values with PARAM_ID_SP_TH_VI_R0T0_CFG in normal mode
+> and store the result of each successful calibration. Values written
+> from userspace are range checked, and a graph whose speaker count does
+> not match the stored set is refused instead of being partly configured.
 
-commit 3d960b395fef2bf3ddabb9376814129d22c5cbed
-Author: Stephan Lensky <linux@slensky.com>
-
-ALSA: hda: Add MAX98390 side codec driver
-
-This commit adds an HD-audio side codec driver and I2C binding for the Maxim
-MAX98390 smart amplifier, hooking into HDA playback open/close events and
-loading optional DSM tuning firmware.
-
-Link: https://github.com/thesofproject/linux/pull/5616
-
-> diff --git a/sound/hda/codecs/side-codecs/max98390_hda.c b/sound/hda/code=
-cs/side-codecs/max98390_hda.c
-> new file mode 100644
-> index 0000000000000..2cf370367e956
-> --- /dev/null
-> +++ b/sound/hda/codecs/side-codecs/max98390_hda.c
-> @@ -0,0 +1,433 @@
-
-[ ... ]
-
-> +static int max98390_hda_set_global_enable(struct max98390_hda_priv *priv=
-, bool enable)
-> +{
-> +	if (!enable)
-> +		priv->global_disable_time =3D ktime_get();
 > +
-> +	return regmap_write(priv->regmap, MAX98390_R23FF_GLOBAL_EN,
-> +			    enable ? MAX98390_GLOBAL_EN_MASK : 0);
-> +}
-> +
-> +static int max98390_hda_set_speaker_enable(struct max98390_hda_priv *pri=
-v, bool enable)
-> +{
-> +	unsigned int val =3D MAX98390_HDA_AMP_EN_DEM;
-> +	s64 elapsed_us;
-> +
-> +	if (enable) {
-> +		val |=3D MAX98390_AMP_EN_MASK;
-> +	} else {
-> +		elapsed_us =3D ktime_us_delta(ktime_get(), priv->global_disable_time);
-> +		if (elapsed_us < MAX98390_HDA_AMP_OFF_DELAY_US)
-> +			fsleep(MAX98390_HDA_AMP_OFF_DELAY_US - elapsed_us);
-> +	}
-> +
-> +	return regmap_write(priv->regmap, MAX98390_R203A_AMP_EN, val);
-> +}
+>  static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
+>  				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
+>  {
+> @@ -1475,37 +1493,20 @@ u32 audioreach_get_sp_operation_mode(void)
+>  static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
+>  static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_fn);
+>  
+> -static void audioreach_sp_disarm_vi(void)
+> -{
+> -	guard(mutex)(&sp_vi_r0_lock);
+> -	sp_vi_r0.armed = false;
+> -}
 
-[Severity: Medium]
-Should priv->global_disable_time be recorded after regmap_write() succeeds
-rather than before?
+Here we delete a function...
 
-Because priv->regmap is an I2C regmap, regmap_write() can sleep on locks or
-the bus transfer before MAX98390_R23FF_GLOBAL_EN clears in hardware.  That
-delay is subtracted from the 50 ms wait in max98390_hda_set_speaker_enable(=
-),
-so MAX98390_R203A_AMP_EN can clear too early and cause audible pops.
+>  		rc = audioreach_register_events(graph, module);
+> -		if (rc)
+> +		if (rc) {
+> +			audioreach_sp_finish_calibration();
+> +			audioreach_sp_disarm_vi();
 
-Recording the timestamp before the write also overwrites global_disable_time
-even when regmap_write() fails.
+...we add a call for which will break the build (it gets fixed later).
+There are extensive Sashiko findings for this series, many of which look
+valid but I'm a bit overwhelmed trying to triage them all, please take
+a look.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209225539.4164=
-6-1-linux@slensky.com?part=3D3
+-- 
+Mark Brown <broonie@kernel.org>
