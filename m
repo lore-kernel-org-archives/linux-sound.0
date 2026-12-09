@@ -1,88 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835933;
-	b=0Mu37uTsyvF/tt4qMuvmQhVlvck3oJRh8WglIwpnYE4DOCNRixvGk0FPO92b+f+d0aAA
-	 SuEZSZMAIrl4xFVI9+nw/h+Fq9N4l/UOh/JK1LHny5GKroO5q3ZKCYWFIYgF6LT17YT1o
-	 pFE/c4S5gVqpJEhDNwtAhlJh4RYzqTcGHnEhAzbyDYOUA5+rkHY1YYhzGuTFHi6L2Zfqn
-	 bvuomL/OFkir8LFWDQDIfMJ2W1yUtOcwAmM6n4ALkQlT1J22IuFf1nc7U1afxjkheiCxu
-	 pVhFjU1UHl2W5KUjCFhAZgo5QFr6LACzy1+mKokWxshhDG+eyUAg8JwyaDSnJ/4x06Q==
+	t=1796837356;
+	b=1dbb3vh+2bIqJbUbgWLtDoPrA3W6CRZhL8eZ/xDpkm0W2XU/442gkF6CJzCdYbrD0+lV
+	 lO0yHA28k9baEkLI5UvuzodtolDl/wdss7FiposFf7hDqzfk3PdvqV1zhPVWPOHR52EOk
+	 2YVV9bLQOt0CjCPNODtM5wV62TAFRq593AZ4KzbRCxIk0khh6K7BnEGANrFAl9jRNSRpJ
+	 kcZnnSDMBkYa97KknhONdfMFFBWTf7XaIwzSbJlWY/wz1XXk2MZG02Cy062MPth9wxPsq
+	 FY8lymfy4qLMs0UpImAuFe3qjNOAInNot2yQqwm7yX7wDBVLZmcskyPK3hifIqwB6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835933;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-	b=eboIlb0rWt+gCykQ1yUh7lnysoUA7GKai0/UVRKkrAi9RZGWYNJXvvS3w0Ti1vOqp2Lk
-	 id360UrKgc9QDn3JYk9entnES6u1wJHg0n6I2y+1Kj9VlgzuAHs9KSLX1mHpDyABp+cl0
-	 yPLyaxDdAhmbRkTOp0AGxA3rxHaIszKAltclaZTUrDXN/rr6OilMg2SiBKGBq+ff1Lrkr
-	 Wt7/Q4eXWPqpW/Ed9JKckBL3i+hRno2XzlC5VjRoLW9HU8lfIM9q1LvAxFo12Xkfb7VlE
-	 cvpCCJCwD1xAJWaA/H2tr80M5RdVX0gObAI/NZiUWJP9T6JB+26R2+YSB84t8TDu/rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837356;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qJPW8taf2cKBMvWUdtufhdaEdygrZZmgTsZKelX2nxI=;
+	b=i7s48J7F3ipu9W4q+Pwr7SmI4rcT9/ad7LrI4yptX20u9qDbt7TyWFGUYcNUdhfdffef
+	 fQ5at1uvZfFJPM9HOMfsRArCmGEyY36JttY1L20vv0IHf9v+8pn4SYrSnsBH7b3KiNhh/
+	 hfWZXEfdOpLGlZO+YZFX1FiNIfco+NR5qHcE2v8r0EqsmBVj3aEstsQPeJ4cy/AIMumUv
+	 v0FNRSpkg2iTP6NI7w6zLafEaueeKguP+9d9zT0RBEJchVeNu8NIezuqHer7boBU9lgBd
+	 bay4blTwEkoDH7RzHKqKWKmjNqUvo8V240o9IPDSEaiyxsD0nPGRVKYZ0wSLpdoXFgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=ismailbahloul.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OR7jL8sk;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D3C606A682
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 17:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D3C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239B7606A330
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 17:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 239B7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ismailbahloul.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OR7jL8sk
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so876373f8f.1
-        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 09:05:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796835932; x=1797440732; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-        b=OR7jL8skO9ngZDYyzksmhIYVqR5q98jrg4eJzTnF6PEWNj0bvOTWS5Ard/364EzkfW
-         4MwNzwspxMfg4Pn79Cnm+6sJK6hETji63FDv/tPLhXaQ+65FOjO6D/cLGIJaV2DOZtrN
-         VWz3g/Ok/cOdCRWzpQp3HuoEiCW90fX0BInB1x9d6ISggK5nwQ4nE6gOCfhUyvji+8W0
-         E2hfEwXnG6WiXVgTYjDBPJ9HtULwvBUdD9maDEEA1g5QrmVkATpalGti4/aIySK1uXME
-         cV2AFBwVuvwXqtSOw6gEsAcw+n9jUF38wdloVFDD08MXO+mpGI32xEujPZwkSEjzM3zu
-         +O+w==
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so906200f8f.1
+        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 09:29:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835932; x=1797440732;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-        b=Daj7SKhn5+Tft9ptKj4fx4wHNEvCnguFYks7YnQx4BeYN1/YQ+J9bdw13Zk1f6C+XX
-         WHPTU3gBVwN7NrR/6xnq9zaoX6sTFc1x/jAWw0gGet2CFNlLz/wqT8PBpwcSsnsgbfAT
-         TsHr1zbHtd2Ek/TisMbP9cIOLpcKO7S4WTNKc3xd/X3gdxJ3RplOv0r5cRICl310wHY4
-         8Va0s0L1ouyEulQUWex+AmKcDho8xHBDWWr4KQqa4r6tBN9croWetmhwag0bo46XxoZV
-         /O5KL6s9a0mtFazzIBCuTK4/SeI5CosZIuf+x9keP3b6TH1WcFz+7BqpYWO+GRoifgm/
-         DOVA==
-X-Gm-Message-State: AB4q+uEtvI3EkZRR08Q1DUDMW4P+WsGUIyXYfkY2w7h3TH8hXDjr8Tzl
-	CMnIJxaETTUcGCoc8kvzxvEdOBwk+bFZGsmELWSzyAuCuyGIoZ939oGb
-X-Gm-Gg: AZFdTZd3l4KhpfMIinVaVnyqb3KoGFUZJqQ9ZcqnBROxt8kq7NI3O+9XJ6kH6t/BNnE
-	/H80/AN7SUIp6r0GcZ/glJ9jSDcR8quoj2Ov2ncm3cSbJ4WACWX5/RwjE5+rsSk4x4Joo0Qbc5A
-	yY59E7EGzvpk0sFDW17saNIoG5aFXxRbIubJYjZ8pRcqxY8yhhZlfa5HOcs8ytcY2rbVlBWYP29
-	aeVQPs0/viwZiQoU4u2C48CpvqORmxQEoKUo1k1AKnEJdc7VT4b71S5yCnzRDIqJ/z1F/tQ3Gjj
-	6KBOJ5qRQePi8v+tvTiqq6NoFEVstyLi4Qe7q8a2s8ff4C/KgeNzwTtA4OK0CPufu4108lXi4zx
-	fRl/W0QE2shNftYaIhP5LZd2G9aObILUejf/HTdwRdVUKgVGDkg+LQfRW7traKYRpRAaNxy0F/C
-	shBkjqxMSGOyiVe1Pq5yhmzBrUXMf/RoeFVaAgdgf+Pmw6d4mM65C3Cbxu1m/2ntJm4c+PWQgBc
-	7TaOs37mxDvNBRw+Wsj7LE4XomDGWlKCPXVLjrY50GV1D29YF7hjBGxV3dA27S1NjzPv60awUgD
-	GRb6/CoJnYZ1ltYTIdkYeGb80kiav8SpOGbAeEdtpBrkIK3LAvD+mk8wJkH9PEdNOQZvo3/F/te
-	epwKPU9Ax2CUAX2XFwX6OaP4IeHwIUV9lvMWZQRmMi82OQwDZbReTzqR8YlKP
-X-Received: by 2002:a05:6000:2b93:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4e03fd8e801mr5217447f8f.7.1796835931554;
-        Wed, 09 Dec 2026 09:05:31 -0800 (PST)
-Received: from [127.0.1.1] ([2001:4bb8:139:e73d:a170:4d18:e357:1e45])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e19604d2e6sm866513f8f.23.2026.12.09.09.05.30
+        d=1e100.net; s=20260707; t=1796837355; x=1797442155;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qJPW8taf2cKBMvWUdtufhdaEdygrZZmgTsZKelX2nxI=;
+        b=yGFmezMDN5bKOjvNuR2F/lQRqZiX8fv6T0VAG+W/mpIKkEnY2hsYns3+aAKWmOl7lG
+         gfhbIj23QXa1hh5nSa2Et1SiKi1dvIaPShfD0jqZL3XIO49HKmS00sPhWNS+FY0TfFAD
+         T2V1ZQRHkY68ulAdy/VqGmFQAMHVBH1qWesWb+Y4Yy/0Cx8Trod9i4a4kBFs7fvOGwMk
+         jG7gMS3fVzRate/TJH6rglfZq6OU4pf90BEMXRJT5agtiHM7iOrNTk4sW0f3CqzjkKrc
+         JGKI6dpdTEclolmP3DpSCFJVmrdosisZ88wlCux635Zrf0Imk/ODiPVlbD2jlYV9sTbf
+         0AxA==
+X-Gm-Message-State: AB4q+uFw/hH+2h7XQaoDWTKedxxzI+7+ZxEYWVdf4g/gTmA0+3uoIjCe
+	bJ+wZADQkUZaOw4VneUwMEPTFgXx/zHqyxogOwZPbOSg3qzMJeDYnisOvZjDuJHk
+X-Gm-Gg: AZFdTZeKH8Wh07H0At9usWkwlS5XVJiw/b5D8jv1IPyD6Sprpcf8/gVXjzs7iVrZB3v
+	4g/R+3SE3t+HdnaGa6JG82ns0Tsy8/usSPVBA9KGfs8lEaCbkJmUEAU8wvzUkvfWltRbNO0Dgl6
+	UTt8PM9+HANb3oJsemUtEFM8lNmg8hsBMaYyIL5m1YV8m0AUqkBfKOa6WPtnL6dY6KKOjyxKQXH
+	21iXDTefK1Jr/2gDUljtrm99ZuvzQEgBth2c7EFVwXGbNia30zYXO4BhuVf1JEhYpFOe96+jwty
+	Y8FCYtI6VfYAZLrKEoTrIaiY8/OiCbggnwpBQZcZTPk3toN7iKCpAZqGJuU+8ne1suVtgI3CJYE
+	UEQo8SSpeK6Y7SQFmA/qJpX2FYL0GNbAdO611OEt8uWoI/D4G7UrgQC4uZ/UnGaXcqJzXCZeYuB
+	JbbEk8gOiUrxWrrLjfGWCel+d6+JGK66U1/yf23vh6skwmiZGoYBgZW7zSQn8zie3p36LtVXGrj
+	50v0CeywMnPUuKzN6mjCftwxsVRdbU7fg1Z3XRU94ohrFjc8R6poBShe05h917+0oOcNNsca0Xf
+	56ctLpp8RUW0N0RYMbDZTHtQ/CKSnJAvBEinOAImdEOy3n913AH1ZM6YVIAtVpv9gyNlLDfiV5d
+	O7SMS81Uq4A2lV3P1GkZWaPPsQYF0QbijO1Uu7djr7J4PadksqE0FSDiqfFzqWc56T4I36LroiQ
+	==
+X-Received: by 2002:adf:e008:0:10b0:4a7:e4c7:2795 with SMTP id ffacd0b85a97d-4e04a07fa39mr4519606f8f.36.1796837354350;
+        Wed, 09 Dec 2026 09:29:14 -0800 (PST)
+Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr. [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:05:31 -0800 (PST)
-From: Javier Carrasco <javier.carrasco.cruz@gmail.com>
-Date: Wed, 09 Dec 2026 18:05:26 +0100
-Subject: [PATCH 2/2] MAINTAINERS: update my email address for touch-overlay
+        Wed, 09 Dec 2026 09:29:13 -0800 (PST)
+From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
+To: linux-sound@vger.kernel.org
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-usb@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
+Subject: [PATCH v9 0/8] ALSA: usb: add RME Babyface Pro driver (proprietary mode)
+Date: Wed,  9 Dec 2026 18:28:53 +0100
+Message-ID: <20261209172901.61994-1-ismail@ismailbahloul.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,50 +88,287 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-update_email-v1-2-129a4db93ee9@gmail.com>
-References: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-In-Reply-To: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Javier Carrasco <javier.carrasco.cruz@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=651;
- i=javier.carrasco.cruz@gmail.com; s=default; h=from:subject:message-id;
- bh=bJlKhuHruRcQyBlA9b2/tnnamseQ18FNhcVTihry24I=;
- b=owGbwMvMwCVm0N/85L2KVTvjabUkhmzJrvDPWX9f/8zoZGuuuZL4qHgW18R90Vzxqwy+2N1a8
- kubw7ioo5SFQYyLQVZMkaX+rtSDyGPnnn7zOboQZg4rE8gQBi5OAZiIKivDP8OeW4bzJ6XPv6NZ
- fb558U13zkcZR+KXJb7Ney43adtuBwVGhivOHlPDDS03/5XJuG38c646g2PHtKYPt1caPKi74vc
- 3kBMA
-X-Developer-Key: i=javier.carrasco.cruz@gmail.com; a=openpgp;
- fpr=7FDD1AE059C6CEE5F64CC5A1308F83E4EF243A87
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The original email address does not exist anymore, but I still
-maintain the code.
+Hi Takashi,
 
-Signed-off-by: Javier Carrasco <javier.carrasco.cruz@gmail.com>
----
- MAINTAINERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is v9 of the RME Babyface Pro proprietary-mode driver.  The split
+is unchanged from v5 (core, masters and crosspoints, preamp, routing
+flags, suspend/resume, front panel, DSP EQ, design document).  The
+series is now based on the sound tree's for-next (base-commit below);
+the rebase only moved the context of the MAINTAINERS hunk.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..ee361c370283 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28385,7 +28385,7 @@ S:	Maintained
- F:	drivers/platform/x86/toshiba-wmi.c
- 
- TOUCH OVERLAY
--M:	Javier Carrasco <javier.carrasco@wolfvision.net>
-+M:	Javier Carrasco <javier.carrasco.cruz@gmail.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	drivers/input/touch-overlay.c
+Most of it comes from new USB captures of TotalMix FX, made with
+usbmon on a unit passed through to a Windows VM, and from a user's
+captures of the same software on a non-FS unit.  They showed that
+several things v8 did were wrong in ways an application can see: the
+crosspoint scale of the stereo sources, a single ref level for two
+inputs, a DIM that could make a quiet output louder, and an EQ written
+to the wrong inputs.  I would rather fix those before the driver is
+merged than change a control's meaning afterwards, so v9 carries only
+fixes.  The features added out of tree since v8 are left for a
+follow-up series once this one is in (list at the end).
 
+Two controls change shape, both in a direction a saved state survives:
+"Instrument Ref Level" has two values (IN3, IN4) instead of one, and
+the single "Width" control is replaced by one "<source> Width" control
+per stereo source.  Everything else keeps its name and range, except
+that the stereo sources' crosspoints now go up to +6 dB.
+
+I also changed my address: the series is signed off with
+ismail@ismailbahloul.com instead of i.bahloul01@gmail.com, and the
+MAINTAINERS entry and MODULE_AUTHOR follow.
+
+Changes since v8:
+
+ - Probe and stream (patch 1), the Sashiko findings on v8.  Probe
+   checks that the three streaming altsettings carry the interrupt
+   endpoints the URBs are submitted to.  The URBs and their coherent
+   buffers are freed at disconnect, once the session is down, instead
+   of at the last close of the card, when the host controller that
+   allocated them may be gone.  A failed session start stops both
+   directions with an xrun, since the other one may have started and
+   has no URBs left.  The period floor follows the rate through two hw
+   rules, so a period the double and quad speeds cannot carry is no
+   longer offered and then refused in hw_params().  Each unit takes
+   the first index[]/id[] entry no other card holds.  The calls that
+   disabled autosuspend at probe and enabled it at disconnect are gone:
+   the driver does not set supports_autosuspend, so the USB core keeps
+   the device awake anyway, and the enable at disconnect changed the
+   power policy of the whole device, its MIDI interface included.
+
+ - Crosspoints (patch 2).  A stereo source (AS1/2, ADAT, the
+   playbacks) is 0x2000 at 0 dB and 0x4000 at +6 dB, as TotalMix FX
+   writes it; only a mono input sits at 0x16a0 per side, the centre of
+   the pan law.  v8 used the mono scale for every source, so the stereo
+   sources read 3 dB off, stopped at +3 dB, and the playback default
+   was 3 dB below TotalMix's.  The playback default is now 0x2000.  A
+   saved level keeps its raw value, so it sounds the same and reads
+   3 dB lower.
+   The two high bits of wIndex in a 0x12 write are not a transaction
+   counter, as v8 assumed: they are the two lowest bits of an 18-bit
+   level, the way snd_bbfpro_vol_update() splits it for the same unit
+   in class-compliant mode.  Cycling them moved the level of every
+   output but AN1/2 by up to 2.7 dB from one write to the next.  Every
+   write now leaves them at 0.
+
+ - Preamp and inputs (patch 3).  IN3 and IN4 each have a ref level:
+   +4dBu is bit 2 (IN3) and bit 3 (IN4) of the preamp byte, and Boost
+   is bit 0 (IN3) and bit 1 (IN4) of the 0x21 commit, so the control
+   has two values.  The preamp state reads back at wIndex 0; v8 read it
+   at the write index, which always returns 0, and after the cold init,
+   which clears it, so every probe found 48V and PAD off.  Probe now
+   reads it first and writes it back after the cold init.  48V and PAD
+   are written even when the cache already matches, because the cache
+   can be stale.  Trim and phase have no registers of their own; v8
+   wrote the trim level over the faders and a fader move dropped the
+   phase invert.  Both now ride on every write of the input's
+   crosspoints, the trim scaling the fader level in every output's
+   mix.  The stereo split writes nothing, as TotalMix FX does: a joined
+   pair and the same pair split hard left and right feed the same
+   cells.  v8 wrote 0 dB on the left side and silence on the right.
+
+ - Routing flags (patch 4).  DIM takes 20 dB off the current Phones
+   level instead of setting it to -20 dB, which made any level below
+   -20 dB louder; the v8 capture was made at 0 dB, where the two agree.
+   The MS processor goes through the crosspoint write path, so a later
+   fader move on AN2 no longer unmutes it.  The Width control wrote
+   fixed values into the AN1 and AN2 crosspoints of two outputs, over
+   the levels set there, although AN1 and AN2 are mono inputs.  Width
+   belongs to a stereo source: "<source> Width" (-100..100, 100 is
+   plain stereo) rewrites the source's four crosspoints in every output
+   it feeds.  The replay helper, bf_state_apply_flags(), now arrives in
+   this patch, where the first state it replays does.
+
+ - Controls (patches 2 to 4, 6 and 7).  Every put returns -ENODEV once
+   the device is gone, as hw_params() does.  The mute and loopback
+   switches have one value and their get no longer writes a second
+   one; the boolean controls use snd_ctl_boolean_mono_info().  Every
+   snd_ctl_new1() result is checked.
+
+ - Suspend/resume (patch 5).  Suspend moves the card to D3hot and
+   suspends the PCM kept at probe, instead of walking card->devices;
+   resume moves it back to D0, also when it fails, so a client gets an
+   error instead of waiting.  The register replay is a helper called
+   under scoped_guard().  Plus the autosuspend change above and the
+   replay changes of patches 3 and 4, which drop the separate Trim and
+   MS replays.
+
+ - Front panel (patch 6).  The MIX wheel works on the stereo scale for
+   a stereo source and writes through bf_xpoint_write(), so it keeps
+   trim and phase, and does nothing while no channel is selected.  The
+   poll work changes the IN/SELECT selection and the MIX seed under
+   chip->mutex, as the Front Panel Selection put does, and each wheel
+   or SET handler reads the selection once, so a concurrent put can no
+   longer make one press toggle 48V on both inputs.  The panel state
+   controls notify after the first poll, which runs after the card is
+   registered.
+
+ - EQ (patch 7).  Each strip's block goes to its own channel (byte 2,
+   0-3 for AN1-AN4); v8 uploaded two blocks per strip, so AN1's EQ also
+   acted on AN2, and AN3's and AN4's landed on AS1/2 and ADAT.  The
+   high shelf's a1 had the wrong sign (+3 dB at 5 kHz came out about
+   17 dB low), and the shared gain is the product of the three bands'
+   b0/a0, not the last band's.  Both now match the words TotalMix FX
+   writes, to a few LSB.  The low-cut slope factor divides with
+   div_s64(), the put checks the whole long before narrowing it and
+   restores the cached value when the upload fails, and a failed
+   re-upload now fails hw_params() or the resume.
+
+ - Documentation (patch 8).  No change.
+
+Sashiko's review of v8:
+
+You asked on v7 to fix Sashiko's findings or explain them.  Its v8
+review raised again the v7 findings that were still open, so this goes
+through all 36 findings on v8.  24 are fixed as described above.  The
+others:
+
+ - Module parameters in kernel-parameters.txt (patches 1 and 6): that
+   file lists boot parameters; like the other ALSA drivers, these are
+   described by MODULE_PARM_DESC.  I can add them to
+   Documentation/sound/alsa-configuration.rst if you prefer.
+
+ - "Mic 1 Capture Volume", "Phantom Power Mic 1" and "Pad Mic 1" with
+   an index (patch 3): one name per kind of control, the index being
+   the input (0-3, 0-1 for 48V and PAD).  I kept them.
+
+ - The wheel counter stops at +-32767 (patch 6): it is a position that
+   clients follow through its change notifications, and the end takes
+   32767 clicks the same way.  The comment that said it is reset on
+   read was wrong and is fixed.
+
+ - A band at 0 Hz (patch 7): w0 = 0 gives alpha = 0 and a non-zero a0
+   for every band type, so there is no division by zero and no shift
+   overflow; the band is flat, or a shelf at DC.
+
+The seven front-panel and probe points, five fixed in patches 6 and 7:
+
+ - The selection restore window (patch 6) opens at probe, before the
+   card is registered, and a resume no longer opens it again.
+
+ - The MIX level when the unit is already in MIX at the first poll
+   (patch 6) is seeded from the crosspoint, as a MIX press does.  The
+   display value written when MIX is engaged now goes to the channels
+   the wheel moves: none for SELECT None, both for Both.
+
+ - The OUT wheel's own level (patch 6) is dropped when the master is
+   set by anything else, the control or the balance wheel, so a stale
+   offset below the floor cannot come back.  The resync at rest stays
+   for the output turned last and is skipped while a side is below
+   -64 dB, where the 8-bit codes are not known: it only corrects a
+   click whose speed was guessed wrong, and the 16-bit level the wheel
+   wrote is already right.
+
+ - The SELECT hold (patch 6) is timed, 200 ms from the first poll that
+   sees the flash, instead of counting 10 polls; the fast poll after an
+   OUT wheel click made that 50 ms.  A SELECT press in OUT mode no
+   longer steps the IN selection: checked on the unit, it keeps its
+   selection there, and back in IN the next press only shows it, which
+   the driver now follows too.
+
+ - The EQ at probe (patch 7): the four strips are sent as off, the
+   blocks EQ Enable Off sends, so a reload no longer leaves the
+   previous filters running while the controls read Off.
+
+And two explained:
+
+ - The MIX wheel on Opt with no channel selected (patch 6): Opt is the
+   AS1/2 pair, one stereo source, so SELECT has no left or right to
+   choose there and the wheel moves the pair whatever the selection.
+
+ - A selection put while the IN pair is not known (patch 6): the IN
+   pair is not in the readback in OUT or MIX mode.  The put stores the
+   value for its pair, and it is loaded when the pair is known (first
+   IN readback).  Until then the wheels and SET do nothing rather than
+   guess a channel.
+
+Every patch builds on its own in the tree with clang, W=1 and no
+warnings, sparse is clean, and the driver also builds for i386 with no
+64-bit division helper.  checkpatch --strict reports no errors; the
+known false positives are the same as v8 ('ang' for the CORDIC angle,
+BIT() for the signed Q27 constant, and the MAINTAINERS note on the
+patches that add files).
+
+Validated on the unit (Babyface Pro FS, firmware 322) with this tree:
+
+ - The SELECT and MIX handling of patch 6 with presses on the panel:
+   the driver's selection followed the unit's LEDs through OUT and
+   back, and TotalMix FX, captured with usbmon on the same unit, also
+   writes the MIX display value to both channels of the pair.
+
+ - regress.sh --mixer-restore --disconnect-test: 41/41 (every rate
+   from 32 to 192 kHz in full duplex with no xrun, period/buffer
+   renegotiation, start/stop stress, the mixer cache across an
+   unbind/rebind, and an unbind mid-stream), with nothing in dmesg.
+
+ - usbmon at probe: the four EQ strip blocks go out on ep 0x0A and
+   complete with status 0.
+
+Each fix was also measured on its own when it was made, on a Babyface
+Pro FS (firmware 322): the stereo scale, DIM, the EQ words and the
+split against TotalMix FX with usbmon; the low wIndex bits through the
+AS1/2 loopback (a level that moved between -72.5 and -75.2 dBFS now
+reads -75.24 every time); each input's ref level and EQ on the noise
+floor of its own capture channel.
+
+Known limitations:
+
+ - USB autosuspend is not supported; S3 suspend/resume works.
+
+ - The exact high-frequency warping of the EQ coefficients against the
+   vendor curve is still open.  The other open points listed in v8 are
+   settled: the preamp readback index (wIndex 0), the width ownership
+   (it belongs to a stereo source), and DIM's scope (TotalMix's Main
+   Out setting writes nothing to the unit).
+
+ - The URB size and count are load-time parameters, though the size
+   follows the period the application asks for.
+
+Left for a follow-up series: the unit's MIDI ports in this mode, the
+14-channel PCMs with the FX bus for host effects, per-source FX sends
+and per-output FX returns, Cue and Main Out, Dim Level and Main Mono,
+EQ for Record, and Meter Post FX.
+
+Disclosure: as with previous versions, the reverse-engineering and
+substantial portions of the kernel implementation were written with
+heavy assistance from AI coding assistants.  All of it was verified by
+hand on real hardware; the human authors remain responsible for the
+result via Signed-off-by.
+
+Thanks,
+Ismaïl
+
+
+Ismaïl Bahloul (8):
+  ALSA: usb: add RME Babyface Pro driver core (probe, PCM stream)
+  ALSA: usb: babyfacepro: add output masters and crosspoint routing
+  ALSA: usb: babyfacepro: add mic preamp, phantom/pad and input trim
+  ALSA: usb: babyfacepro: add routing flags and varispeed pitch
+  ALSA: usb: babyfacepro: add S3 suspend/resume
+  ALSA: usb: babyfacepro: add the front-panel poll and controls
+  ALSA: usb: babyfacepro: add the hardware DSP EQ
+  Documentation: sound: add the Babyface Pro proprietary-mode design doc
+
+ Documentation/sound/cards/babyface-pro.rst |  218 ++
+ Documentation/sound/cards/index.rst        |    1 +
+ MAINTAINERS                                |    6 +
+ sound/usb/Kconfig                          |   17 +
+ sound/usb/Makefile                         |    2 +-
+ sound/usb/babyfacepro/Makefile             |    4 +
+ sound/usb/babyfacepro/babyfacepro-ctl.c    | 4056 ++++++++++++++++++++
+ sound/usb/babyfacepro/babyfacepro.c        | 2053 ++++++++++
+ sound/usb/babyfacepro/babyfacepro.h        |  579 +++
+ 9 files changed, 6935 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/sound/cards/babyface-pro.rst
+ create mode 100644 sound/usb/babyfacepro/Makefile
+ create mode 100644 sound/usb/babyfacepro/babyfacepro-ctl.c
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.c
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.h
+
+
+base-commit: 07538242a33fe14b159cf484896eaca7558173a7
 -- 
-2.53.0
+2.56.1
 
