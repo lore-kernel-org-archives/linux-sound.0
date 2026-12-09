@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818035;
-	b=OMRMPVl9sZf4bU3etOYxw+M5B8CdWWcVGXTFK5QmpXkYMRMf1Yerm5Rkp1l4bIhGt/zp
-	 wwAvyvdzKZORuL76rbkxDpSYWMsh2pjQ5aeVHpaP+wkudry3rrBMKTlymsY4ZMJ65Xf+8
-	 5AUHrlh5SOHj2ZdmJKoLlGtfdhfsytX01bJ3VsG3l7cu9GBro77Julh2Bu3uhy4baCOGI
-	 IBUKzoNGthtAh+iA2cdZ6N/oCTUjlK7IqHfSfyXcc8/ZB8YJ5DYQkUe2dPzSxRguttzUv
-	 gW9KWjeqHacZo5nymz+3H4Or5AYU4KUlOyGk7HIYIqwI1Eygl8kfi9bfLvu3sBiothA==
+	t=1796818047;
+	b=OgrgLQm+1WuyHvWCJNl0OYemjGFfCzHSJbIm2LejyQx9iSF7/AREKB1B+i5UCwWowWhB
+	 fl5cdf/FBn+BjuKQOcnxdq9555hcaHpedG3T/wdPUTZxI3tCg38xX8PFPePQXiQuWvuw3
+	 N1mWylGGu9vKeK/BCY6s5tAoKKnJqir5fMsWpjvJAD+3xKet99tlW82eklUJS3j2TM2Kl
+	 WrJ84ZdWzjTgbv43zR0NKhw+c2S0LvdWFdrA0+XhxqSB8g+Y813GHLbzJ38ZGsw346+vl
+	 N3ifJO0FIj/+9kDYeTBvgU/mCH1Usxs9PV5XBeqnrDvrhejDfz2T5c+glVXZW5OzN/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818047;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=erWTvG3ARDjspTX+5+68/CSYpggTzuuV1Yuk+yPNpeU=;
-	b=fy7B94PHs0IyOiMZHpDctIMih98Et7dUeQiwGn95niFPHCw+j4sNrhidkNEfFZusCrh9
-	 uLbrzIjAHipE9nO3RQvQjLVLw4+ZljYQfB4qP8Xy5kKhIAEIZA+hu3UQGx5iITVdyDY7n
-	 20Re+HG/AsFcYfzoK4DVRJyYlcClUWgIjQBrZ4NenkZOxNjsQBPMjozWms7u1L2qUePgR
-	 1ojvLSywZfDO72MHGtQL/Cq7Nunv52aWVw2VjAPOVz7TaBOA0ufO0+V4mTCbsy5A+U6xO
-	 58qmLNelHN8U0e3fBJWMewIVsDDN98UQ0CmbRfNIv3GScDLt3klJx8eSNJAi2v02/KA==
+	bh=ZEVZt5ZZn35FyaLgHOvd0neJDqhgxG9gcX1Gz0KvfgI=;
+	b=pEpHr7y5+RWojbskTVSWYEUfx1/e/bQ2ce6JuEBZ3avy69/sqYrBKfVBTryj0dXrQGLY
+	 3nfL9tpTkyWhNuhbBEJ1GDGNbULmnue3OCOPDMibjgZvX2E2mIRhsJkZy5BQwbuG/B0zY
+	 YrDlyWRDAhvFVXsMgCnSCFdd7lgmHb/++pKixSlTGaPDlwnk+ZgYvgvQ8e9I4YHgWlYNi
+	 B6p3WRNNmM4/y2NPjjCOML/N/FZd4k+2jeO9JJNibLB25Vdt2BkR2FabkYjKUC4Gf+A4R
+	 MXk5eOce4bYYlIRAIW2+WAG4MUssuMH+zP13X9ce4ccUStZN4krbz2m/RSG/cDjD3KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UT+wO8oY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jB+yQpkQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED9C6606A31D;
-	Wed,  9 Dec 2026 12:07:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5470E606A31D;
+	Wed,  9 Dec 2026 12:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UT+wO8oY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2821F00936;
-	Wed,  9 Dec 2026 12:07:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jB+yQpkQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870881F0092B;
+	Wed,  9 Dec 2026 12:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818034;
-	bh=erWTvG3ARDjspTX+5+68/CSYpggTzuuV1Yuk+yPNpeU=;
+	s=k20260515; t=1796818047;
+	bh=ZEVZt5ZZn35FyaLgHOvd0neJDqhgxG9gcX1Gz0KvfgI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UT+wO8oYnC6bTqEUZxR5Zc2E1b3/9+UqvPuIvjaBkWR1IjRFUx4+7tBeEHeDywJuc
-	 Kw6ywIu0FqM3BCxxDWJxuUmGUeHJJqts0CdTme/Bx0Z9G59C3C1rR1vLbNiP9CMgUL
-	 fRWBS6obrTOedKRD3GeXXWTOj1AsCrVfXQnodm3+FTpruJI6Be6GJx5A6SGHVVYjOW
-	 sK3Pb6doezrOdROsLJfH7wPpWjsY9PY5/Vz024KgO/V/Frj+Dzckty7ZTdweIgUQCt
-	 mm4UW7UgKe7Xn2Kj5mGx+6/cL2E8gNkCqJ0uqz0ZskLfqp/SB/xgE1yVJ62WNpt+DB
-	 QMKrmxMswJqMg==
-Message-ID: <fda36e08-a807-4eae-9324-0d731efa7c54@kernel.org>
-Date: Wed, 9 Dec 2026 13:07:11 +0100
+	b=jB+yQpkQqdXlFCgLj71/YQDoNHn3rLDyFgAY1Gwo5CKz6z1zRJw7IsyWRl8aMzs4z
+	 C5+zM0HYQ1iVo7iaYL3yFXXp0GiP6DVapy3ad6Ue1Ux3Rb8xP+fUnWyl6cRYzZRApX
+	 mTc8rmTe0KN6tiBD4u6EO4TDYUlC4c5f2yBgpIq/+7fAFnzZr4vzTFC9A17T2Sxj/u
+	 UzOoUFdHJIer4gSotb+9jA6F/NNVwzpOkGsRvE5mtJLNQXkA+D4koHYRTSG6YIaV/U
+	 U8Fum7yN7SIHuKesXW7peJUmm2PVKNYAUdOf3azOd8jsB0GITNJPhY6D8pO8P67tSL
+	 BimdhmvfAlA2A==
+Message-ID: <c764a0ad-459c-462d-b477-5d436a2af803@kernel.org>
+Date: Wed, 9 Dec 2026 13:07:23 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] ASoC: Intel: bytcht_cx2072x: Disable jack detection
- on exit
+Subject: Re: [PATCH 2/4] ASoC: Intel: bytcht_es8316: Disable jack detection on
+ exit
 To: Wong Steve <shyckless@gmail.com>, broonie@kernel.org, lgirdwood@gmail.com
 Cc: cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com,
  peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com,
@@ -61,10 +61,10 @@ Cc: cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com,
  perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261208111717.1433-1-shyckless@gmail.com>
- <20261208111717.1433-2-shyckless@gmail.com>
+ <20261208111717.1433-3-shyckless@gmail.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261208111717.1433-2-shyckless@gmail.com>
+In-Reply-To: <20261208111717.1433-3-shyckless@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -73,19 +73,19 @@ Hi,
 On 8-Dec-26 12:17, Wong Steve wrote:
 > From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
-> byt_cht_cx2072x_init() enables jack detection on the codec with
-> snd_soc_component_set_jack(), but nothing disables it again. The ASoC
-> core used to call set_jack(NULL) when removing a component, until
-> commit 7db53c21b1c3 ("ASoC: core: Remove invalid
-> snd_soc_component_set_jack call"). Since then the machine driver has to
-> do it.
+> byt_cht_es8316_init() enables jack detection on the codec with
+> snd_soc_component_set_jack(). The driver clears the jack again on
+> suspend, but not in its exit callback. The ASoC core used to call
+> set_jack(NULL) when removing a component, until commit 7db53c21b1c3
+> ("ASoC: core: Remove invalid snd_soc_component_set_jack call"). Since
+> then the machine driver has to do it.
 > 
-> The snd_jack behind byt_cht_cx2072x_headset is freed when the card is
-> unbound, but the codec keeps raising jack interrupts, and the jack GPIO
-> that cx2072x_set_jack() added keeps reporting them to the jack.
+> Without it, the es8316 keeps its jack interrupt enabled and reports to
+> priv->jack after the card is unbound, when the snd_jack behind it has
+> been freed, and after the machine driver is unbound, when priv->jack
+> itself has been freed.
 > 
-> Add an exit callback to the dai_link that clears the jack again, like
-> the init callback sets it.
+> Clear the jack in the exit callback, before MCLK is disabled.
 > 
 > Fixes: 7db53c21b1c3 ("ASoC: core: Remove invalid snd_soc_component_set_jack call")
 > Cc: stable@vger.kernel.org
@@ -102,35 +102,24 @@ Regards,
 
 Hans
 
-
 > ---
->  sound/soc/intel/boards/bytcht_cx2072x.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+>  sound/soc/intel/boards/bytcht_es8316.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> diff --git a/sound/soc/intel/boards/bytcht_cx2072x.c b/sound/soc/intel/boards/bytcht_cx2072x.c
-> index 0a7e6d2e37cb..ca7442fa5cfe 100644
-> --- a/sound/soc/intel/boards/bytcht_cx2072x.c
-> +++ b/sound/soc/intel/boards/bytcht_cx2072x.c
-> @@ -103,6 +103,13 @@ static int byt_cht_cx2072x_init(struct snd_soc_pcm_runtime *rtd)
->  	return 0;
+> diff --git a/sound/soc/intel/boards/bytcht_es8316.c b/sound/soc/intel/boards/bytcht_es8316.c
+> index dff8c25e5c14..9759af0b03e1 100644
+> --- a/sound/soc/intel/boards/bytcht_es8316.c
+> +++ b/sound/soc/intel/boards/bytcht_es8316.c
+> @@ -268,9 +268,11 @@ err_disable_mclk:
+>  
+>  static void byt_cht_es8316_exit(struct snd_soc_pcm_runtime *runtime)
+>  {
+> +	struct snd_soc_component *codec = snd_soc_rtd_to_codec(runtime, 0)->component;
+>  	struct snd_soc_card *card = runtime->card;
+>  	struct byt_cht_es8316_private *priv = snd_soc_card_get_drvdata(card);
+>  
+> +	snd_soc_component_set_jack(codec, NULL, NULL);
+>  	byt_cht_es8316_disable_mclk(priv);
 >  }
 >  
-> +static void byt_cht_cx2072x_exit(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct snd_soc_component *codec = snd_soc_rtd_to_codec(rtd, 0)->component;
-> +
-> +	snd_soc_component_set_jack(codec, NULL, NULL);
-> +}
-> +
->  static int byt_cht_cx2072x_fixup(struct snd_soc_pcm_runtime *rtd,
->  				 struct snd_pcm_hw_params *params)
->  {
-> @@ -196,6 +203,7 @@ static struct snd_soc_dai_link byt_cht_cx2072x_dais[] = {
->  		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
->  					      | SND_SOC_DAIFMT_CBC_CFC,
->  		.init = byt_cht_cx2072x_init,
-> +		.exit = byt_cht_cx2072x_exit,
->  		.be_hw_params_fixup = byt_cht_cx2072x_fixup,
->  		SND_SOC_DAILINK_REG(ssp2, cx2072x, platform),
->  	},
 
