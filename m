@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840709;
-	b=5cKWdEgl/9AvLdFP6fE8RubwAsiV0iqgBRcSA75IJL2uO1EUOBVHo29N+zhGxs5ky2pG
-	 eeFvixYIDfi0rNSRoifajtQIBCO03gGCTo96EEeAfnbilJAxc0OniJLj2Hp0WC18MVLbP
-	 fp/Tse2jDQuvWwVdHppuhK7hIiCorTbwIl/hJ6mShx+jxJ9Mlffy5KlC9SWewfFEvcWvT
-	 JgnRJsoJyX099Aw2ZaQT5nvUaOq9ldAdTtQmt3gYpxOzFkmndKcqzvG5j+k6RP9W/AmKo
-	 DyU/ZzoA11AymQ/5AP8hCeuVeElVZvkrwkd49CPzz2YUHuRvECJ30oqWsZ78unDe8Gw==
+	t=1796841182;
+	b=JWwvspWB6gH6QaXJ23rrDy9z+9UL6dGRYS07jyNXj1cjrpWJLBqQJrb2cnYw/g6X2tBI
+	 RJENY1vtofrCueSDzXnB2gR+rYK2xy2qExqmT+iemtAb7ZWpbAPL2dEUjsLnNRTrbFM3V
+	 m59pv3BYnkcT39jhV9l4pWktJXvnazgijr64F2pelLyG3mKIquRuomEaYbiuMzfkuPYbx
+	 zMpIOc1fgdJxmSg02IIWaIVSMfeF+m9ZVywr1YO5C6Z2CHrYsXTYHP9HZ/1gH62laBgXg
+	 h+54X0inI1HXzm/jQth6ZLH4C1IB2xbZz9VYLFX7cGUpnCeDfZOGUpyTDem2YwnJZLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841182;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2wY4C6GbaJoFvMAIARpLG/qC+sLVomOC/EdLOImhl3s=;
-	b=PaESc0QM6ZYjBnQ32EIIqhSriaActuB2Ucq01YFQ7ofMMi2sDvZuZvvyh5a0/CULvAcX
-	 EcTTwmkeWRRDXbV2lh4/4bVeB08xw0KtKNvNtMxB3CGvIiGVkP/2JUS/ePdwveHUOLt+L
-	 r1wYFxR6RlIZiD+XjwGhghRROsugt29JtYvoJbyCwFpKU7Cx/gUqyE4zeJt1M3HUGJVn5
-	 MZj5RD3lTjJv/9GoC8MwIR7MfodhWH3hZqAB0pit9WK9h4mi79b+6NRbWCLa4gK9pHoq6
-	 pNKJIqBHBuk8YCNJX8nD1sX0bxzIxz80O/IZFva90vl1Qs6MLvBk/PzHLhdOVq/AmKw==
+	bh=+Ds0BQWLEEg5TEVYongIsN57v/n9qKrEmGcf+xEOlpQ=;
+	b=LE1yqwY0g+6lgc7bS1CRAG64BWC57dtVvrjHCJkXWxvq536l+FvzwVZ3p8XdtJGroMHn
+	 USH+vPnoiK8/bCuHqF3bXZXJBbarxEvWX0lKAuT5odzzjnxrLzZz0IibSL5Ybtv/kLIGD
+	 sCOtrb0HyM1y1jLJbH+GPd29sw+KSdzFeTAflx5ohto9oU1GKXSfe1mgeFKx2P0/UsngZ
+	 92hnrADK2DM21rm7l5lst3AR27iJZzF/u7TuhrrHqd9JF4/nNzB+oENCBSQGh5N0MngFS
+	 T8rYM3cis5DPja3u8JvqVKKwZwH4Iu0Rum4D9topOT7VgCHyMtwLHutFlhij+9DbWWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak0amChd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Z4ZDa0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E849606A31A;
-	Wed,  9 Dec 2026 18:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C63606A68C;
+	Wed,  9 Dec 2026 18:33:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ak0amChd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3951F0092B;
-	Wed,  9 Dec 2026 18:25:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Z4ZDa0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1074D1F00A1F;
+	Wed,  9 Dec 2026 18:33:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840708;
-	bh=2wY4C6GbaJoFvMAIARpLG/qC+sLVomOC/EdLOImhl3s=;
+	s=k20260515; t=1796841182;
+	bh=+Ds0BQWLEEg5TEVYongIsN57v/n9qKrEmGcf+xEOlpQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ak0amChdWNlUOVlztcF9haXWlFoohJGHJYMBq7Z86N54v4FzbHdkX3Qm5JNOMF9qY
-	 vV2jciBwrZi1gEq8ogoP+qoKQXbjLUe2T64BtpzVwMT8isS8eGeXwRVinMTc09fW3K
-	 uwbhOdXMXhz1iYANIA8JAGqdOhv+52afzuUdfQRmnc/3HnO1rGqsQbTT2i7mol4OFE
-	 Btc5mOXRR9AGv5m9m9QNZKG2KteVq3vWQxqZX4HVHT7kHUM50Vp2OkuXRRoBkiVZTJ
-	 hL5/am4h0iBhjLHOc8HotbwAyzn2FTzzYkipht3oU4yfq4zdBACTXtTMQfE8LOPoLg
-	 1GG8V+pd0/yvw==
-Message-ID: <sashiko-outbox-259359@kernel.org>
+	b=o3Z4ZDa0+TW26uHemIqH70oKAoCb2WUleCPUp8BX3sL0YhHWAyOEeVuCjpfNEJ9IE
+	 19E3DuPFs+hlQOsMJSZas6UfGF9JGlxihWbN444aBJ8Ks9QLgC9XStHdhPYxnmgx0e
+	 HORmWo8rR6aqjGWv2ATWOlpyU8TL5RsoB0UIE314QKmhAyzX1LYKFaexDeI65xircy
+	 YiR/Db5q9nfh6WaR7oP+r5sc9CtONadyJ74D/tc8XfFs/OvkySl49NaP9CeZ8mAKru
+	 TPMeMpJcWQxsf9/yd0wwojyI2Q2mqaNjQWxAiFuYrxhvv81+miWpAAK8i3kRpWp3ed
+	 ebFdzsEnq/oyw==
+Message-ID: <sashiko-outbox-259371@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 7/8] ALSA: usb: babyfacepro: add the hardware DSP EQ
+Subject: Re: [PATCH v9 8/8] Documentation: sound: add the Babyface Pro
+ proprietary-mode design doc
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?SXNtYcOvbCBCYWhsb3Vs?= <ismail@ismailbahloul.com>, linux-sound@vger.kernel.org
 Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261209172901.61994-8-ismail@ismailbahloul.com>
+In-Reply-To: <20261209172901.61994-9-ismail@ismailbahloul.com>
 References: <20261209172901.61994-1-ismail@ismailbahloul.com>
- <20261209172901.61994-8-ismail@ismailbahloul.com>
+ <20261209172901.61994-9-ismail@ismailbahloul.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,224 +61,177 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:25:08 +0000
+Date: Wed, 09 Dec 2026 18:33:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] ALSA: usb: babyfacepro: left shift of negative signed integer
-  in bf_exp2()
-- [Medium] ALSA: usb: babyfacepro: signed 32-bit Q27 overflow in
-  bf_eq_cascade()
-- [Medium] ALSA: usb: babyfacepro: missing DC and Nyquist guards in
-  bf_eq_band_words()
-- [Medium] ALSA: usb: babyfacepro: rate committed before
-  bf_eq_reupload() fails
-- [Medium] ALSA: usb: babyfacepro uses unclaimed, unvalidated interface
-  1 ep 0x0A
-- [Low] ALSA: usb: babyfacepro: unnecessary non-static linkage for
-  bf_eq_band_words()
-- [Low] ALSA: usb: babyfacepro: plain data race on chip->shutdown in
-  disconnect
+- [Low] Documentation: sound: broken section ref and probe restore
+  inaccuracy
+- [Low] Documentation: sound: false claim that URB handlers read
+  appl_ptr
+- [Low] Documentation: sound: URB sizing omits default 1.5-period split
+  and floor
+- [Low] Documentation: sound: false claim PipeWire detaches driver via
+  usbfs/libusb
+- [Low] Documentation: sound: mischaracterizes snd-usb-caiaq transport
+  and vendor
+- [Low] Documentation: sound: false claim class-compliant mode has no
+  mixer quirk
+- [Low] Documentation: sound: OUT-wheel description contradicts hardware
+  smoothing
+- [Low] ALSA: babyfacepro: missing MAINTAINERS entry for
+  babyface-pro.rst
 --
 
-commit 90abff8ed76f12e2800bb5634ac1368c953172e1
+commit a767d812eba2261ebc5f0972125d2d2512b53b20
 Author: Isma=C3=AFl Bahloul <ismail@ismailbahloul.com>
 
-ALSA: usb: babyfacepro: add the hardware DSP EQ
+Documentation: sound: add the Babyface Pro proprietary-mode design doc
 
-This commit adds support for the 4-strip 3-band plus low-cut hardware DSP EQ
-on the RME Babyface Pro, including fixed-point Q27 biquad coefficient math,
-64-byte bulk uploads to endpoint 0x0A, ALSA controls, and re-uploads on rate
-changes and resume.
+This commit adds design documentation for the snd-usb-babyface-pro
+driver in Documentation/sound/cards/babyface-pro.rst and links it from
+Documentation/sound/cards/index.rst.
 
-> diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyface=
-pro/babyfacepro-ctl.c
-> index ca2c5a34631d2..aa3ae6618f1a5 100644
-> --- a/sound/usb/babyfacepro/babyfacepro-ctl.c
-> +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-
-[ ... ]
-
-> +/* 2^u for u in Q27, u in [-2, 2] (gain-amplitude range). */
-> +static s64 bf_exp2(s64 u)
-> +{
-> +	s64 n =3D u >> 27;
-> +	s64 r =3D u - (n << 27);
-
-[Severity: Medium]
-Does n << 27 left-shift a negative signed integer here?
-
-Any negative band gain (-240..-1) passes a negative exponent u from
-bf_eq_band_words() into bf_exp2(), so n is -1 or -2.  Left-shifting a
-negative s64 is undefined behavior and triggers a UBSAN shift-out-of-bounds
-warning (or trap under CONFIG_UBSAN_TRAP) on kernels with
-CONFIG_UBSAN_SHIFT=3Dy.  Using n * BF_EQ_Q27 or r =3D u & (BF_EQ_Q27 - 1)
-avoids the signed left shift.
-
-[ ... ]
-
-> +static s32 bf_eq_cascade(s32 acc, s32 band_c4)
-> +{
-> +	return (s32)(((s64)acc * band_c4 + (1 << 26)) >> 27);
-> +}
-
-[Severity: Medium]
-Can this cast to s32 overflow when multiple bands on a strip boost?
-
-Signed 32-bit Q27 tops out at S32_MAX / 2^27 (about 16.0, or +24.08 dB),
-while bf_eq_put() allows up to +24.0 dB on each of the three bands.  Two
-+15.0 dB high-shelf bands already produce a cascaded product above S32_MAX,
-wrapping the shared output gain c4 to a negative s32 and inverting audio
-polarity or corrupting output levels.  Accumulating in s64 and clamping to
-[0, S32_MAX] before narrowing to s32 would prevent wrap-around.
-
-[ ... ]
-
-> +void bf_eq_band_words(s32 *w, int type, s32 freq_hz, s32 q100,
-> +		      s32 gain_x10, s32 fs)
-
-[Severity: Low]
-bf_eq_band_words() is only called from bf_eq_update_strip() in this file,
-so it can be marked static and its prototype removed from babyfacepro.h.
-
-> +{
-> +	s64 f =3D freq_hz;
-> +	s64 w0, c, s, u, su, cu, alpha, A, sq;
-> +	s64 b0, b1, b2, a0, a1, a2;
-> +	s64 pi =3D 0x1921FB54;	/* pi, Q27 */
-> +	s64 hpi =3D 0xC90FDAA;	/* pi/2, Q27 */
-> +	s64 t;
-> +	int both =3D 0, cflip =3D 0;
+> diff --git a/Documentation/sound/cards/babyface-pro.rst b/Documentation/s=
+ound/cards/babyface-pro.rst
+> new file mode 100644
+> index 0000000000000..2b79a52d963e1
+> --- /dev/null
+> +++ b/Documentation/sound/cards/babyface-pro.rst
+> @@ -0,0 +1,218 @@
+> +.. SPDX-License-Identifier: GPL-2.0
 > +
-> +	if (type =3D=3D 0 || gain_x10 =3D=3D 0 || q100 <=3D 0) {
-
-[ ... ]
-
-> +	/* w0 =3D 2.pi.f/fs (Q27), reduced to [0, pi/2]. */
-> +	w0 =3D div_s64(f * BF_EQ_Q27, fs);
-> +	w0 =3D (w0 * 0x3243F6A9) >> 27;	/* x 2.pi */
-> +	t =3D w0;
-> +	if (t > pi) {
-> +		t -=3D pi;
-> +		both =3D 1;
-> +	}
-
-[Severity: Medium]
-Should bf_eq_band_words() guard against freq_hz <=3D 0 and freq_hz >=3D fs =
-/ 2?
-
-bf_eq_defaults() leaves band_freq[] at 0 Hz and bf_eq_put() accepts 0 Hz,
-so setting a band's type and gain before its frequency reaches the biquad
-math with w0 =3D 0 and alpha near 0, uploading a double pole on (or outside)
-the unit circle at DC.
-
-At fs =3D 32000 Hz (supported in bf_rates[]), band frequencies up to 20000 =
-Hz
-are also allowed: 16000 Hz places a pole on the unit circle at z =3D -1, and
-16001..20000 Hz folds across pi and aliases down to fs - freq_hz.  Treating
-freq_hz <=3D 0 as inactive and clamping or bypassing freq_hz >=3D fs / 2 av=
-oids
-unstable filters and Nyquist aliasing.
-
-[ ... ]
-
-> +	guard(mutex)(&chip->mutex);
-> +	if (chip->shutdown)
-> +		return -ENODEV;
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +RME Babyface Pro / Pro FS (snd-usb-babyface-pro)
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 
 [Severity: Low]
-Is there a data race on chip->shutdown between bf_eq_put() and
-babyface_disconnect()?
-
-babyface_disconnect() sets chip->shutdown =3D true as a plain store just
-before taking chip->mutex:
-
-sound/usb/babyfacepro/babyfacepro.c:babyface_disconnect() {
-    ...
-	chip->shutdown =3D true;
-	scoped_guard(mutex, &chip->mutex) {
-    ...
-}
-
-Because bf_eq_put() reads chip->shutdown under chip->mutex (and
-babyface_panel_work() reads it unlocked), a concurrent disconnect triggers
-a KCSAN data race.  Moving the store inside chip->mutex and using
-WRITE_ONCE()/READ_ONCE() for lockless readers avoids the race.
-
-> diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/=
-babyfacepro.c
-> index bdb0e6d71e8ad..3f6a925e8a6a9 100644
-> --- a/sound/usb/babyfacepro/babyfacepro.c
-> +++ b/sound/usb/babyfacepro/babyfacepro.c
-> @@ -1242,6 +1242,10 @@ static int babyface_pcm_hw_params(struct snd_pcm_s=
-ubstream *subs,
->  		new_rate =3D true;
->  		chip->alt =3D r->alt;
->  		chip->frame_bytes =3D r->frame_bytes;
-> +		/* The DSP EQ coefficients depend on fs: re-upload. */
-> +		ret =3D bf_eq_reupload(chip);
-> +		if (ret < 0)
-> +			return ret;
->  		dev_dbg(&chip->dev->dev, "rate %u Hz (alt %u)\n",
->  			chip->rate, chip->alt);
->  	}
-
-[Severity: Medium]
-What happens on a retry if bf_eq_reupload() fails after chip->rate,
-chip->alt, and chip->frame_bytes have already been updated?
-
-Because those fields are committed before bf_eq_reupload() runs and are not
-rolled back on error, a subsequent hw_params retry at the same rate sees
-r->rate =3D=3D chip->rate and skips the rate-change block.  The failed EQ
-strips stay computed for the old rate, and new_rate stays false, which can
-also skip the URB geometry recalculation below and leave chip->urb_frames
-smaller than the new altsetting packet size, causing -EOVERFLOW errors.
+Should this commit also add F: Documentation/sound/cards/babyface-pro.rst
+to the Babyface Pro entry in MAINTAINERS added earlier in commit
+"ALSA: usb: add RME Babyface Pro driver core (probe, PCM stream)"?
+Without it, get_maintainer.pl will not route patches to this document to
+the driver maintainer.
 
 [ ... ]
 
-> @@ -1860,6 +1867,28 @@ static int babyface_probe(struct usb_interface *in=
-tf,
->  	 */
->  	chip->panel_start =3D jiffies;
-> =20
-> +	/* The DSP coefficient stream (EQ, bulk ep 0x0A) lives on interface
-> +	 * 1, which has a single altsetting (alt 0) already active in the
-> +	 * default configuration - the endpoint is scheduled, no
-> +	 * SET_INTERFACE or interface claim is needed (the earlier
-> +	 * -EAGAIN was the on-stack transfer buffer, and SET_INTERFACE on
-> +	 * interface 1 wedged the iface-5 audio stream - playback URBs
-> +	 * never completed).
-> +	 */
-> +	err =3D babyface_create_eq(chip);
-> +	if (err < 0) {
-> +		dev_err(&intf->dev, "EQ control creation failed: %d\n", err);
-> +		goto error;
-> +	}
-> +	/* bf_cold_init() does not clear the DSP EQ, so a reload would leave
-> +	 * the previous filters running while the controls read Off.  Send
-> +	 * the four strips as they now are (off), as a rate change does.
-> +	 */
-> +	scoped_guard(mutex, &chip->mutex)
-> +		err =3D bf_eq_reupload(chip);
-> +	if (err < 0)
-> +		dev_warn(&intf->dev, "EQ reset failed: %d\n", err);
+> +it; the driver is standalone, modelled on ``snd-usb-caiaq`` (another
+> +interrupt-streaming RME/NI-style device).
 
-[Severity: Medium]
-Should probe claim interface 1 via usb_driver_claim_interface() and
-validate bulk OUT endpoint 0x0A instead of using it unclaimed?
+[Severity: Low]
+Is this description of snd-usb-caiaq accurate?  In
+sound/usb/caiaq/audio.c:alloc_urbs(), snd-usb-caiaq streams PCM over
+isochronous endpoints via usb_sndisocpipe() and usb_rcvisocpipe(), not
+interrupt endpoints, and sound/usb/caiaq/device.c only matches Native
+Instruments devices (USB_VID_NATIVEINSTRUMENTS), not RME hardware.
 
-usb_driver_claim_interface() only binds the driver in software without
-sending SET_INTERFACE on the bus, and usb_unbind_interface() also skips
-SET_INTERFACE when bAlternateSetting is 0, so claiming interface 1 will not
-wedge interface 5 streaming.
+> +Why interrupt endpoints and not isochronous is a hardware/firmware
+> +choice on RME's side, not something this driver can change - the
+> +class-compliant mode already exists on the same device for users who
+> +want a fully standard, quirk-free path with a subset of the
+> +functionality (no mixer, no front panel).  This driver is for users
+> +who want the full mixer, routing matrix, and hardware DSP EQ that
+> +only the proprietary mode exposes.
 
-Leaving interface 1 unclaimed lets usbfs claim it concurrently and issue
-competing transfers or SET_INTERFACE, and leaves in-flight EQ bulk URBs
-uncancelled when interface 5 is unbound.  Skipping endpoint validation also
-lets a device without bulk OUT ep 0x0A pass probe with only a warning, only
-to fail every later rate change in babyface_pcm_hw_params() and every
-resume.
+[Severity: Low]
+Does this contradict the existing class-compliant Babyface Pro FS quirk
+in snd-usb-audio?  In sound/usb/mixer_quirks.c,
+snd_bbfpro_controls_create() already exposes the 12x12 input and PCM
+crosspoint routing matrix, Main-Out volumes, mic/line gains, and switches
+for USB ID 2a39:3fb0, so class-compliant mode is neither quirk-free nor
+mixer-less and the routing matrix is not exclusive to proprietary mode.
+
+[ ... ]
+
+> +* A full reset of the device's registers - which the cold init at
+> +  probe and at resume does - has to be followed by replaying the
+> +  *entire* cached state back, in the right order, or the card comes
+> +  back silent or at the wrong levels.  This is what
+> +  ``babyface_restore_state()`` and ``bf_state_apply_flags()`` do (see
+> +  "Mixer-state persistence" below).
+
+[Severity: Low]
+Does probe actually replay cached state via babyface_restore_state()?  In
+sound/usb/babyfacepro/babyfacepro.c, babyface_restore_state() is only
+called from bf_resume_locked() on resume (along with
+bf_state_apply_flags() and bf_eq_reupload()), whereas babyface_probe()
+writes factory defaults via babyface_write_default_mixer(),
+bf_state_apply_flags(), and bf_eq_reupload() and leaves saved user
+settings to alsactl.
+
+Also, there is no "Mixer-state persistence" section in this document; the
+section below is titled "Mixer state across re-probes and resume".
+
+[ ... ]
+
+> +``hw_params`` splits the period into the fewest URBs of at most
+> +``frames_per_urb`` frames, each a whole number of the device's IN
+> +packets, and keeps two periods' worth in flight (at most ``nurbs``).
+
+[Severity: Low]
+Does this match the default urb_split=3D0 behavior in bf_urb_frames() and
+babyface_pcm_hw_params()?  For common 128- and 256-frame periods (for
+example at 44.1/48 kHz), bf_split_period() returns true, halving the URB
+size into two URBs per period and decrementing the queued URB count so
+that 3 URBs (1.5 periods) stay in flight rather than two periods' worth.
+
+bf_urb_frames() also clamps the URB size against a lower bound of
+urb_frames_min rounded up to whole IN packets.
+
+> +The URB handlers copy to and from the ring the core allocates and take
+> +the application's position from the shared control page, so the ring can
+> +also be mapped by the application, which JACK requires.
+
+[Severity: Low]
+Do the URB handlers actually read the application's position from the
+shared control page?  Neither babyface_capture_copy() nor
+babyface_playback_copy() reads rt->control->appl_ptr; both copy
+unconditionally at chip->hw_ptr[dir] % buf_frames and advance hw_ptr by
+the full URB frame count, as the next paragraph notes.
+
+[ ... ]
+
+> +A userspace client can claim the proprietary interface directly via
+> +``usbfs`` (``USBDEVFS_DISCONNECT_CLAIM``) - both PipeWire grabbing the
+> +device for a sink and the project's own TuxMix userspace daemon do
+> +this via libusb.  That detaches the kernel driver and the ALSA card
+> +disappears for the duration; when the client releases the interface,
+> +the driver re-probes.
+
+[Severity: Low]
+Does PipeWire really detach the kernel driver via libusb and
+USBDEVFS_DISCONNECT_CLAIM when grabbing the device for a sink?  PipeWire
+opens the ALSA PCM and control devices provided by this driver; detaching
+the kernel driver removes the ALSA card rather than giving PipeWire a
+sink.
+
+[ ... ]
+
+> +The front panel (IN/OUT/SET/MIX/SELECT/DIM buttons, the rotary
+> +wheel) has no on-device intelligence of its own for turning a wheel
+> +click into a mixer change - on Windows/Mac, RME's TotalMix
+> +application polls the same 0x17 status register this driver polls,
+> +decodes button/wheel deltas, and performs the resulting mixer writes
+> +itself.  Standalone (no host software) mode exists on the hardware,
+> +but the proprietary USB mode this driver targets always has a host
+> +attached, so this driver has to do what TotalMix does: poll 0x17 on
+> +a delayed work item (``panel_poll_ms`` module parameter, default
+> +20 ms to match TotalMix's own ~50 Hz), decode the button flash and
+> +signed wheel delta, and apply the resulting change (an output level
+> +step, a preamp gain step, a monitoring level step, a phantom toggle)
+> +exactly like the corresponding ALSA control's ``.put`` would.
+
+[Severity: Low]
+Does this contradict how the OUT wheel works in
+sound/usb/babyfacepro/babyfacepro-ctl.c?  The firmware autonomously moves
+an analog output's level on wheel clicks with ~12 ms smoothing (and even
+raises a muted analog output unless bf_panel_remute() re-mutes it).  To
+avoid zipper noise, bf_panel_out_wheel() does not apply the step like
+bf_master_put() would: it writes only the 16-bit master register while
+turning and defers the 8-bit master write until 150 ms after the wheel
+comes to rest in bf_panel_out_resync().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209172901.6199=
-4-1-ismail@ismailbahloul.com?part=3D7
+4-1-ismail@ismailbahloul.com?part=3D8
