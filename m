@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796790891;
-	b=gJmdM5F1sgzfWJ3o0XNFS1BNw6MYG6mlNDM+3yH4fzB4fpXycfYX66dThf+6LO87JMAR
-	 8e4syBnHeR0WbDxtCNjZTD4jAPFD6C4/UbXkeNNJ96zwm0UN4ZYqHHeTYMQqlRC59tAXM
-	 IplWDL9Lc9hVnQpikOh3BoUo78B5fjm9gDjNCQUH3Tw4HHiG1jwUj0bUnPo/aKuLMaYTg
-	 QYsYhPVTVR+WtOUGS2TzEXVyQFeCLvZVF3EN3FKjgD8PCr5Ynbi4CYZcZJbJ3p4batVq3
-	 bca274Y+Yud/8yxzbmzd3WasE3x1HDYC2vK9yIBMKXagl2f2NQD0UML9lS2c+MrdxIw==
+	t=1796790890;
+	b=gIqCGWo9hEQZ54kNB4+A3/SoE91XTxOvUZ83TMwbhimAiyQQZVetatJhadU2rKae6+Ge
+	 /y/7NmJRfO2uNtHm4RrdA4ZQ5XeuebBMJWIOztMWjuNPssZV7a6994z21eGx06Xa0Ck2d
+	 sMk5fzWg7cvRFcTq/QsnnT6h2i6mdPZCSdaphvm4XVXMzma9sGS5z65Hw6KSOSg0ck+VT
+	 GM+rqwa55PU6yetqBZdI/ux5DCAmyeQ1kDGlrepFozOpKB8EyXr1BXzt83udCzvsUv2+m
+	 mU5DIEmGXjq0fHPtSybrG5eA1uPn7sV6w3TPB1djsAlj2gzNR0e6Os0iE7eNgSn8aeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790890;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=gF/Oic3EAXXQN+20zJhV7Uwg+r4lC4D7AfWce7ZESg8=;
-	b=FfPUS81s+5NleUzW3YWAqw8kWYaF9BrYpJ/t0h0Pu5FKW3yq5b/be1GWvc7Mgvj7m5SG
-	 0kXfydaXJ3U3rHuLTqXSwm9ZaH959rtCJOoVqzUmIn/mVVtmiCGRwUa8xEMPRgcOir+aC
-	 eaf5Eq95R2C36iIOV2xMnwWXmv/RQpAoTXJy8YFMXZ0hIvAu9931rclCSGNfos+mMuA38
-	 FVCufVNDvLpCp2E1v+2fXiJgG8EukLguygdtqHogx5Yp4vzV0PTZPh1ALRkRtmTeGYZ6d
-	 m39ZFi/ZdAOCjalUFq6QbyXecWuo4sjzGm8PlrR18q3D/XdtvGHkK5O4DVKguKgWAWw==
+	bh=IdRiDl9fOkI3D9SKBV0lx7gO8QKZJ4wGwKkKjlmoYhk=;
+	b=ObAf1V4x4eHqudaQ7ZP6pNued9YWbRLYYkdomLGMD5X/kwqb0u13OH/5Zk62X4TAWPvG
+	 lBKW7gbp0WweoFNkleAdNst9K0lbUOztjxvpTINuAICSZwtcyoPjx6DpSLmhIhzPNYmtp
+	 vO3RtpUuvrTTRG4KUoOVdxPdw20/7ArgvrbKrbeoAAAGeD+YhTAt3CGQbPFEymboImwbD
+	 8eJHVwXUKMNyIFxVV+aVOfjpUdfO+KMhYVKs0Dvn8n73ZglSky4SrnuiTBZmJTYj8vtc5
+	 2YA9zj1OeDB15UYQ+F+A0/PNWR1A1FvPLlA13dgGv4ZD9gCzYBsxIZXVEuQniwrOWcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=WITRBorH;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=MWxUogXs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAC9606A68D;
-	Wed,  9 Dec 2026 04:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801E4606A339;
+	Wed,  9 Dec 2026 04:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=WITRBorH
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=MWxUogXs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796790891;
-	b=FbfAK5oYw74zC+j8zJn1f7QmsUsQsyGAWWNU8QBiO2SJ8nKHxzTlR7Zj4u0VxX4plQBS
-	 wkXXVPfmO4Gabpd20QoYQJFL76NrO7h2ka5uJEetQbJEhKYCzRfzFRFgXVeSgUyU6XBUF
-	 YIpZF83uPzmdXu/6aZ+K1xwCsVj0gB6Z0Fg9mMAbP51CtjtV/9/s0hQCzXiT1L0gPeA0N
-	 9eHgJbPJD3LunK5l59nzdrhx79bQEJATrncQJnuJYzsv4g8S4pESTXXPMtjWnqY9pAlJl
-	 gZJjq2wiGoftopAOcBsehlzTKeRKd1M/dDF3NoocvRQPppPQCP2T2QU1SL+KcgnuOUw==
+	t=1796790890;
+	b=HiiW5KWBmK4YV1s3TZxPMDB8Ms1Qu7+5LpWZQk1JLKwISQ/DEpny2SexNJgEhCH+yVkz
+	 TcWXVVuxc0AW8EtCDWwOHjLU5CB8eKqtwYEcsz0/tCtXD9dQMzvu1wuXBaKuDTfzF5G5A
+	 JMaM61+KlYTCfRuISePReILO2ux695x/k0uE7u+0t1pl5D3qlPCEsHfBxvT9ijalJjr4V
+	 NICK8Skp4CKckGj7CAPlnMMHk0b22IWk9vzxSVg2G7dDBczBtmSWS9O09LsT3ybtkiib3
+	 Pw2mFAOeiSm5Yf1X0dT0oPwpWOXEXoakmZ/evfiyQaAjLoLzvwLEyIa/cXX1+7w3ImQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796790891;
+	c=relaxed/relaxed; t=1796790890;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=gF/Oic3EAXXQN+20zJhV7Uwg+r4lC4D7AfWce7ZESg8=;
-	b=WQZrWoC18/yTSxTlfNK8c/QK9eDhyRrrv4+LqhL27KywnB/MuTK/8Uqr0+nJOZomlcHR
-	 NTanQEnuOyXGFyl6nZ4WJqrvnrxRl3bA7NUQhfyZ9PYfo2qGRRbKpjO4A46csHaJ+tBW4
-	 eNF7qb/jpOYHn/8hvQkUdMI3RH6NVDwzXJ9060+3BqnJ+its6o/ilwCcyKM1j806wzj00
-	 p+cT3122toAyeCStTYY753LDP+mjq3BTJg8xkWzmgwjyoUvxy8pkTt90I+OEfeFDSnJXB
-	 C6dZaye6u/hw0uKM4vojnzbfbcG1jWQQZmXtUJzQMDILaYYLy4/oHeFnTYLeK5MdZWw==
+	bh=IdRiDl9fOkI3D9SKBV0lx7gO8QKZJ4wGwKkKjlmoYhk=;
+	b=r5isbTbc2pDbCsy6g91VSBYfOdeQT63Y2bc1ArVIE4H0k16MZhHLmsWJOuHBRVWtgw4v
+	 LS56JuwnZWIuU1XjX32a1222Hk8Foo42KJ2c49aLuEk1UbOLatqJPeJDfCLjsWjoupRfV
+	 x57+GUDpdhABOXE005EoKkOXuwrTdE/yfXXyZU+mfKyrwfyLw+KcacAeVKuMMZKwAjj2p
+	 hQOMO0R1dtat/dpOC8tuH9VOsZ3ZjnveYHwgio1qFrvecrHpoNIlFGmV80IwptpRwJNni
+	 XXrKJW+A5kpb/ry6/kTw9VGtI47n17dINHam+jGZYOexp/heJT3HRG+uXDtyYuhRyBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E7881F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C6D71F00A07;
 	Wed,  9 Dec 2026 04:34:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796790890; bh=gF/Oic3EAXXQN+20zJhV7Uwg+r4lC4D7AfWce7ZESg8=;
+	t=1796790890; bh=IdRiDl9fOkI3D9SKBV0lx7gO8QKZJ4wGwKkKjlmoYhk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WITRBorHFDo4SoRCra50/ofdE/y7+slNPnr9XGvyeJSjMz+UpiktUdLUgKmXr+xv/
-	 UYhfDy3tTkrd2L0zsXYAEu5K/jwm0+KTG7SKShklXIl0SYHeDdrmISj2kg0BCni3E7
-	 hUeZ2mK4T+AOjxNqIVJfnQaD5Kl2oAjkZN6K7sTw=
+	b=MWxUogXsyyuPqMCIbx2DpdCXwxqf9dMDWBanuVdxMHuJuOBhlfle+mXXSalPtwWwO
+	 g9RgdOGIeX5e4COU6bLlfJy4T3Uxt/p3wE6g2rmYuFhqJmxjIARsSDN6PSdTWGOW8R
+	 WsfwQPSmHcl7uM7I2lfSlCCd/d6Gq+Bv4FN64Xeg=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1DDB51706;
-	Wed,  9 Dec 2026 04:34:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 28F045170A;
+	Wed,  9 Dec 2026 04:34:49 +0000 (UTC)
 From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Wed, 09 Dec 2026 12:34:46 +0800
-Subject: [PATCH RFC 2/3] ALSA: usb-audio: allow overriding mixer volume
- minima
+Date: Wed, 09 Dec 2026 12:34:47 +0800
+Subject: [PATCH RFC 3/3] ALSA: docs: document the mixer_range USB audio
+ parameter
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -80,7 +80,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-sound-rfc-v1-2-da82e842da35@linux.dev>
+Message-Id: <20261209-sound-rfc-v1-3-da82e842da35@linux.dev>
 References: <20261209-sound-rfc-v1-0-da82e842da35@linux.dev>
 In-Reply-To: <20261209-sound-rfc-v1-0-da82e842da35@linux.dev>
 To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
@@ -90,189 +90,66 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com, 
  Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796790887; l=5593;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796790887; l=2739;
  i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=rN9Wajs3zOnY9vhogFGsPU8z/poq+s7dRI+BuCF3jeo=;
- b=2vAc+qHQmZcfMX9PSRcyd9v4G3y7gwE+nkFCIOP/+KZ9Il5oLOOwSGm62VP+VLZvznYtPFEkw
- EEIhFOEHPQjC8UQixT9VJHN046OQfIg53/YW5Tg62gWZmnPTpp6mq7D
+ bh=mvOjL8y2BSOgJB7NRW6bncPASD/5nlQfBVLnMIQVT3E=;
+ b=WYxHFJCdQjNwmXfx9a/5myBtBcuZeZzTMO2dzrZNAsjDdmlg8AJapmz8dy9DYiYrdDXZ04kYa
+ qRGTuKqOCnMAlloOpYtfHuPuugk3TUCbMQI1Hc7/82lMgr6EUvmJyv8
 X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
  pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
 X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
  with auth_id=712
 
-Some USB audio devices mute the output over several volume steps even
-though these settings are advertised as part of the valid range. Such
-devices need a device-specific range quirk to make the hardware volume
-control usable at low levels.
-
-Add a mixer_range module parameter to override the minimum of a Feature
-Unit volume control. Match the USB ID, AudioControl interface and unit
-ID instead of relying on the device probe order or ALSA control name.
-Accept multiple entries so that a single module can handle multiple
-controls and devices.
-
-Apply the override after the built-in range quirks and before computing
-the dB range. Ignore values outside the reported range or misaligned
-with the mixer resolution.
-
-This allows users to test and report corrected ranges without having to
-rebuild the driver or disable the hardware mixer altogether.
+Describe the rule format, control matching and USB volume units of the
+mixer_range module parameter. Provide an example and explain how the
+override interacts with the built-in range and minimum-mute quirks.
 
 Assisted-by: Codex:gpt-6.2
 Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 ---
- sound/usb/mixer.c | 114 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 113 insertions(+), 1 deletion(-)
+ Documentation/sound/alsa-configuration.rst | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index 5cb16cf150bf..85effc075073 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -29,8 +29,10 @@
- 
- #include <linux/bitops.h>
- #include <linux/init.h>
-+#include <linux/kstrtox.h>
- #include <linux/list.h>
- #include <linux/log2.h>
-+#include <linux/moduleparam.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/usb.h>
-@@ -52,6 +54,71 @@
- 
- #define MAX_ID_ELEMS	256
- #define MAX_UNIT_DEPTH	16
-+#define MAX_MIXER_RANGES	32
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index 689eccf6a592..0dbc7f5f1d47 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2296,6 +2296,35 @@ skip_validation
+     The option is used to ignore the validation errors with the hexdump
+     of the unit descriptor instead of a driver probe error, so that we
+     can check its details.
++mixer_range
++    Override the raw mixer volume range of a USB Audio Feature Unit.
++    This can be used for devices whose reported volume range includes
++    settings that mute the output instead of attenuating it.
 +
-+struct usb_mixer_range {
-+	u32 usb_id;
-+	u8 iface;
-+	u8 unit;
-+	s16 min;
-+};
++    The option accepts up to 32 comma-separated entries in the format
++    ``VID:PID:IFACE:UNIT:min=VALUE``.  The vendor and product IDs are
++    hexadecimal numbers; the AudioControl interface number, Feature Unit
++    ID and value are decimal numbers.  The IDs can be obtained from
++    ``/proc/asound/card*/usbmixer``.  The value is in USB Audio volume
++    units (1/256 dB), not ALSA mixer steps or percentages.
 +
-+static struct usb_mixer_range mixer_range[MAX_MIXER_RANGES];
-+static unsigned int num_mixer_ranges;
++    For example, ``mixer_range=3302:12c5:0:16:min=-14464`` sets the
++    minimum volume of Feature Unit 16 on AudioControl interface 0 of the
++    device 3302:12c5 to -56.5 dB.  It applies to the master and/or
++    per-channel volume controls of that unit, but not to other controls.
 +
-+static int param_set_mixer_range(const char *val, const struct kernel_param *kp)
-+{
-+	struct usb_mixer_range *range = kp->arg;
-+	char buf[sizeof("ffff:ffff:255:255:min=-32768\n")];
-+	char *p = buf, *field;
-+	u16 vid, pid;
-+	u8 iface, unit;
-+	s16 min;
++    The last matching entry takes precedence over earlier entries and
++    built-in range quirks.  The requested minimum must be at least the
++    reported minimum, below both the reported and effective maximums,
++    and aligned with the mixer resolution.  An invalid minimum is ignored
++    with a warning.  Malformed entries are rejected when parsing the
++    module parameter.
++    Device-specific dB mappings and the minimum-mute quirk flags remain
++    in effect; if a minimum-mute flag applies, the overridden minimum
++    still represents mute, not the lowest audible volume.
 +
-+	if (strscpy(buf, val, sizeof(buf)) < 0)
-+		return -EINVAL;
-+
-+	field = strsep(&p, ":");
-+	if (!field || kstrtou16(field, 16, &vid))
-+		return -EINVAL;
-+	field = strsep(&p, ":");
-+	if (!field || kstrtou16(field, 16, &pid))
-+		return -EINVAL;
-+	field = strsep(&p, ":");
-+	if (!field || kstrtou8(field, 10, &iface))
-+		return -EINVAL;
-+	field = strsep(&p, ":");
-+	if (!field || kstrtou8(field, 10, &unit) || !unit)
-+		return -EINVAL;
-+	if (!p || !strstarts(p, "min=") || kstrtos16(p + 4, 10, &min))
-+		return -EINVAL;
-+
-+	range->usb_id = USB_ID(vid, pid);
-+	range->iface = iface;
-+	range->unit = unit;
-+	range->min = min;
-+	return 0;
-+}
-+
-+static int param_get_mixer_range(char *buffer, const struct kernel_param *kp)
-+{
-+	const struct usb_mixer_range *range = kp->arg;
-+
-+	return scnprintf(buffer, sizeof("ffff:ffff:255:255:min=-32768\n"),
-+			 "%04x:%04x:%u:%u:min=%d\n",
-+			 USB_ID_VENDOR(range->usb_id), USB_ID_PRODUCT(range->usb_id),
-+			 range->iface, range->unit, range->min);
-+}
-+
-+static const struct kernel_param_ops param_ops_mixer_range = {
-+	.set = param_set_mixer_range,
-+	.get = param_get_mixer_range,
-+};
-+
-+#define param_check_mixer_range(name, p) __param_check(name, p, struct usb_mixer_range)
-+
-+module_param_array(mixer_range, mixer_range, &num_mixer_ranges, 0444);
-+MODULE_PARM_DESC(mixer_range, "Override USB mixer ranges (VID:PID:IFACE:UNIT:min=VALUE)");
- 
- struct usb_audio_term {
- 	int id;
-@@ -1309,6 +1376,46 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
- 	}
- }
- 
-+static void apply_mixer_range_override(struct usb_mixer_elem_info *cval,
-+				       struct snd_kcontrol *kctl,
-+				       int reported_min, int reported_max)
-+{
-+	struct usb_mixer_interface *mixer = cval->head.mixer;
-+	struct snd_usb_audio *chip = mixer->chip;
-+	int max = min(reported_max, cval->max);
-+	unsigned int i;
-+
-+	if (cval->control != UAC_FU_VOLUME || cval->val_type != USB_MIXER_S16)
-+		return;
-+
-+	/* The last matching entry takes precedence. */
-+	for (i = num_mixer_ranges; i > 0; i--) {
-+		const struct usb_mixer_range *range = &mixer_range[i - 1];
-+
-+		if (range->usb_id != chip->usb_id ||
-+		    range->iface != mixer_ctrl_intf(mixer) ||
-+		    range->unit != cval->head.id)
-+			continue;
-+
-+		if (range->min < reported_min || range->min >= max ||
-+		    cval->res <= 0 || (range->min - reported_min) % cval->res) {
-+			usb_audio_warn(chip,
-+				       "%d:%d: ignoring %s minimum override %d (range %d/%d/%d)\n",
-+				       cval->head.id, mixer_ctrl_intf(mixer),
-+				       kctl->id.name, range->min, reported_min, max,
-+				       cval->res);
-+			return;
-+		}
-+
-+		usb_audio_info(chip, "%d:%d: overriding %s minimum from %d to %d\n",
-+			       cval->head.id, mixer_ctrl_intf(mixer), kctl->id.name,
-+			       cval->min, range->min);
-+		cval->min = range->min;
-+		cval->max_exposed = 0;
-+		return;
-+	}
-+}
-+
- /* forcibly initialize the current mixer value; if GET_CUR fails, set to
-  * the minimum as default
-  */
-@@ -1473,8 +1580,13 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
- 		cval->initialized = 1;
- 	}
- 
--	if (kctl)
-+	if (kctl) {
-+		int reported_min = cval->min;
-+		int reported_max = cval->max;
-+
- 		volume_control_quirks(cval, kctl);
-+		apply_mixer_range_override(cval, kctl, reported_min, reported_max);
-+	}
- 
- 	/* USB descriptions contain the dB scale in 1/256 dB unit
- 	 * while ALSA TLV contains in 1/100 dB unit
++    This option can only be set when loading the module or with
++    ``snd_usb_audio.mixer_range=...`` on the kernel command line.
+ quirk_flags
+     The option provides a refined and flexible control for applying quirk
+     flags.  It allows to specify the quirk flags for each device, and can
 
 -- 
 2.56.1
