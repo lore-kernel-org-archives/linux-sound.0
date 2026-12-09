@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818706;
-	b=TQw+O8W9GHcRZuUk45I+KKBRm9zlqam78+uoAWonVgFDFOynqJNafzaATUE9WWbWyuvr
-	 SiJOemId7TSEZ4dv9oF/rSQx17HcsPrkp2tcrNqAlEqK4BZWku/N7rKc9bSRQ7GzE6pDQ
-	 dpRj3OEBSdY/RwU8K5mc3n7U4fw28/pZ5MGi0FFGZfP7cVEfVQgv8UyVErNuT9OTIEJLk
-	 svyrlAgDdq159OyQ0+UqjNAwwOci4wA+iAooZdyPeUrtr0XxhLaG5A8sI/2TLzuP09nnh
-	 XRCEUPdriSrkaJKcLogch5tx+GJIlPtdUnwrvgDDhyqh07oaPuwQ1YTeAU0771uEDpw==
+	t=1796818821;
+	b=pPBl6ZwSp27029CM/lix3pu13YR+3F7fvpySTDVMSHU+tBct50425prXDZekUxe8jALn
+	 N8U6+ulL9p8eyZss9DLOzQ6NqTaKo43EI4HVbV5ZlaScprIFNuNUlkQg43nElP2KweaKH
+	 bsbECqOjXxUg42YcMjl6U/nErS8F+igablPn7OXJBiQoH/aax3qzBsshdrYvRFufp2KSP
+	 H7DJEAZJb8C4H8QIiGWsgDAhn5z/OxiG2+4oRY+HJVKIVoDqFzfglQk+SlN9E7MBr7hzD
+	 5DK4kAw82BwudxCAMAlD2Hxg6wm1RHP7qDqU+WI6nW0bAIw5sH9yclJvgTD+zIuUXCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818706;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uJEb6DU+FwS5nQzYdVfX6VVriey86ZnYr3RrCMQRHSY=;
-	b=LnI4qLUJHHRaVrI0BOE+pUUQcqNsOYLaGlXax1AH3pI67kkPKAk0o7Nv/fzMnAo3v0IZ
-	 r7vKFmMMloJ957Zt/vn6r5W+Bq+PcP4qzXiPGALNM81X8o3DqsZUHGhWVjH3nDrNRXQZ4
-	 V/Y7moan2aVNXTbB92o21Gf7ScG2+2IboGlUimkmdZtQlmc7FbrFqcyalMvQPygiQbW7h
-	 hyBU5uKCFBxAlAFDoxh1z7kP0BES6QJC7yVb07dDlOdOOC5y+0WJFHPo7SDGPbSragf3x
-	 NQKZF34jfRUiEWSpBFsBtzWI/+fVHO9KMwVg3lCy7aPyPS9SkOSYartHX4oNVZH711A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=KqIIGcmMPwGAmAh57xUhht897dS+aBjMmlrcIypCjBw=;
+	b=Sqz7zeezjn+RMKks4+FpfqjZs5drOV5BPNvdRAu8Em7J+/vheYEvXGYPPbkPXzByKjSy
+	 Vdhdz9Mwd/1SPFeX5m0SA0Or/dpFUFkWvr2JBVHJsuXgwApNLwJeLxAwSCJuf1slY2kFs
+	 kDmMDT3I/mad2ycIJSAKgj0wahv/mXH2FEFKeQdDdAJ/vFvdqYhai2gN9f739lKR9k+Z1
+	 4tuK5jDrjZQDUCXQE9jbj38K1tV7iP3+k3+i9HTQZ92lMWP2uHBhqBd6GnqiXysI1qTiY
+	 oSGQOEQ+f+Aig9//N6bYjpaNmkEPnR9rEEn2gzUd4t3xZUG/qDS+C/93CkxZwNke+2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFF3WgEZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9SilYRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77551606A32D
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 12:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1F7606A32D;
+	Wed,  9 Dec 2026 12:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFF3WgEZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001DE1F0092B;
-	Wed,  9 Dec 2026 12:18:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9SilYRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD361F0092B;
+	Wed,  9 Dec 2026 12:20:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818706;
-	bh=uJEb6DU+FwS5nQzYdVfX6VVriey86ZnYr3RrCMQRHSY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EFF3WgEZxzRT1l4fky2S3eTugT7bnGdVELUwZrn3zrvsgn5d6lbMyVfGWC6olIFl6
-	 CRQH2Huu39zCo97OvUz4g4FZ/lCn09BgIogxevRZInV45CWr8kVh2mZLu1naQb/M/e
-	 ZghKsIw6pkB53TO/G9ET70QXQ8drLxkyWEYggsHDTV897P/B0VtmiDzrsNikxS0D+8
-	 PzcX638LgJcWd8D0nSumDJ+HFnWYorcSxdkplrAsbRQNqBoxEE+xrwmux4oQl/o/et
-	 OVxxrF6FbkLcqaWfiz6SbPKh8pP19L8VeBaQJvnluD+XdMOoItx/TPPHpxtyShJlgv
-	 iWF286otrKUHA==
-Message-ID: <sashiko-outbox-258722@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] ASoC: tas2781: Fix wrong config count used in fw
- header parsing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shenghao Ding" <shenghao-ding@ti.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261209120843.810-1-shenghao-ding@ti.com>
-References: <20261209120843.810-1-shenghao-ding@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796818821;
+	bh=KqIIGcmMPwGAmAh57xUhht897dS+aBjMmlrcIypCjBw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U9SilYRVHDcDcWjfCqPFtce9P+40cvmt11WDZJ75tX+TppzcLPuaEOwvE52iR65Hn
+	 ULHtaVJDk2TssuVV9JfcGPBS0kijWeqrIiWfLfOrmzdYm6O7L0fHxSgthBbmMo6LSg
+	 txlKOki8Hx8hgapR+S5AF4/QgvQIB+J+LLJ6prQzJgZ3MVDERRivW1X0Zu0UFuC61h
+	 B/4B+3EKCo6L0gFOUPJj+2g9d2Joldnaa700b/DvvkkDBw6pFaaSTMjXeO4mApAL/H
+	 BzTKFr9oTxw+A1RczEEC+1PY/J+9xQzbaJmV9qJguOVoAy3moRmECveL8owAlFBLlU
+	 UgoUTQx/bk6Tw==
+Date: Wed, 9 Dec 2026 12:20:17 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: rafael@riseup.net, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Message-ID: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+ <axlCcWKwd2vSnWhe@opensource.cirrus.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,48 +58,42 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 12:18:25 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LyusRVl9LBdQDKMG"
+Content-Disposition: inline
+In-Reply-To: <axlCcWKwd2vSnWhe@opensource.cirrus.com>
+X-Cookie: glibido:
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: tas2781: commit message misdescribes OOB write as OOB
-  reads
---
 
-commit 978b584af4eddeb25aa88d3b8912c154e3667dcc
-Author: Shenghao Ding <shenghao-ding@ti.com>
+--LyusRVl9LBdQDKMG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-ASoC: tas2781: Fix wrong config count used in fw header parsing
+On Wed, Dec 09, 2026 at 11:58:41AM +0000, Charles Keepax wrote:
 
-This commit updates fw_parse_variable_header_kernel() to use
-tas_fmw->nr_configurations instead of tas_fmw->nr_programs when populating
-tas_fmw->configs[] and advancing the firmware buffer offset past unused
-configs.
+> Probably a bit of a question if one wants the converters to power
+> up in that case as well, since I guess it might well make sense
+> to start a capture from the line bypass case.
 
-> fw_parse_variable_header_kernel() iterates over tas_fmw->configs[] but
-> bounds the loop by tas_fmw->nr_programs. This causes out-of-bounds reads
-> when nr_programs exceeds nr_configurations, and leaves cfg_size
-> uninitialized when it is smaller. The offset adjustment for skipped
-> configs makes the same error.
+> In which case the Converters Power widget probably needs linked
+> to Output Mixer too. But let me know what you think.
 
-[Severity: Low]
-Should this say out-of-bounds writes to tas_fmw->configs[] rather than
-out-of-bounds reads?
+I don't super care but the capture and bypass case does sound like a
+plausible thing you might want to do (record and monitor).
 
-Before the loop, fw_parse_variable_header_kernel() checks that
-nr_programs <=3D TASDEVICE_MAXPROGRAM_NUM_KERNEL (smaller than max_confs)
-and that offset + 4 * max_confs <=3D fmw->size, so reading from buf[offset]
-is always in bounds.
+--LyusRVl9LBdQDKMG
+Content-Type: application/pgp-signature; name="signature.asc"
 
-When nr_programs exceeds nr_configurations, the loop instead writes
-config->cfg_size past the end of tas_fmw->configs[].  Describing this heap
-out-of-bounds write as out-of-bounds reads can mislead stable backport and
-security triage.
+-----BEGIN PGP SIGNATURE-----
 
-Also, because tas_fmw->configs is allocated with kzalloc_objs(), the
-remaining cfg_size entries are left zeroed rather than uninitialized when
-nr_programs is smaller than nr_configurations.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZR4AACgkQJNaLcl1U
+h9Ap5gf/Uk7XrZxjkvjXSzgZN/NlKfee2bB2LnexkUFWUrLC0oyMjwEXCGZiWNDb
+Vnm80BTpPKMUlauWaWEUV2n1jZtToaPdTjSorQHTFf4yHC/Q/ubctwJOXBSGVnHh
+VrxFnRYON9U7ep6pASNmSgbK1btCGMrP2R08TaMvbo1BA9JOWlssx3dmvUEJqu7M
+yTuWJxJYTa7MNuU8Lpl7ur4UHfHWIfKwkTkIN188anCJCIDXhyvpH3k4wu8y9Kjz
+AihQ7yfWefwPf6TEsJSq+vWtg3yU51xAxjUzLGWtmxfvnW3oByi2hukjipNT15TG
+ki6ixE6pUalOPH7lbnA3W8FTn/rJhg==
+=gvQF
+-----END PGP SIGNATURE-----
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209120843.810-=
-1-shenghao-ding@ti.com?part=3D1
+--LyusRVl9LBdQDKMG--
