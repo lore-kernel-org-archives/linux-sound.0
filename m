@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808267;
-	b=DgeXSG4SjGKDh8rTJY5bujKD/wi1u+NH+RVLkahOes6X51NldFdAsgnR4umgHynUVasa
-	 JmoyOzaEblzkdoZyYjIWq0mTkbXTuGXQUBPzlI5np0EpKnh5wlvdvS374Te3Qm7ywIWsn
-	 nTs5r6VWOqFQslZ4CXaAKt9aCFKeLO4Oir9FU3Ym1a1IkzRuEZOIEmOUmQ6Hy3C8oFNcp
-	 Fr4Q5TRmUebGGJxD3VkAF3S5SoIc9h9kcVFUxY1eyjcqjxObSQc9lcDEiwkbYQHfvcnay
-	 S2537MDnAJSiYyzr7mIsTwyiVPcR2zuTgV03khV24/A94lLOBe9UovGUTM0xrDmRthQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808267;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zL+smS4L1f7WF/wgbqfquzggrG/T7KYIrYHctwxIVJA=;
-	b=bqUd1a7s0jv/YZ3TL7jf8X71OP4EIE/7tSLISbl1DzjylBkRJX5mX1ToSx4U+LiETvT6
-	 sLQCpSuLy9hiMM7QDgAExfOgKqyCNSkFR44ktla70LLf+yJWIuaMbKbvUFiCaKzgY2yKJ
-	 CHGxainyCqpCQ98TThx59J24UXq8D87M6ygjzVW7LV020Pt/L4Oh2l0tajUVBpLuFESZQ
-	 aQvgCyMtvaSfI4xBPKXFoi1jGpyAwV/BXELhWMVRK0mJ2lDRkK05UVI0Ih8xcKcSBaMjJ
-	 ok0xbNQhwjukU/kq7UEf4HgfJXfTF41kGS6deDhM02VJxENOwqWq3nGUqI9qQ5AoX6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dtQH/4LE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796810033;
+	b=o7iQ59U3HTNu55BWZCKvk0P2Ft0Y5YgfAS1Pb2bXNXTVO2pUAW1F4l2/veYvpIGnif5C
+	 8PJivKfAHL1E8i4z4w8Fawl7HCiuPJOgLBmJUTIShnP96VUfNfTBv8Vi7aqlKuFD9jHon
+	 VB6YEKHBWb+meD2z/16xA6hJW1F7s6AZwEJBsFNES9jkC+N1yeAq1M6GcsG6Li7hoC8LE
+	 2hSZ0NdigxfjS5zru/KHUuyXA3twJRaqMQM0XIDkZdaC67lFGs1Mh4iL09eJX1O3OXVDb
+	 iUeao5HO1P6YVammFfZ+fia//6d7toLCaP1DDep0svlRHTOthBHnN/kuShn5v8wBTow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810033;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=g6GQoEShrClQF16FYcl8/lqPiq69WcU6zKhyaom0/CU=;
+	b=HfpYDjSxK6lPC00H2Jj/lcvmmh6p6ReoVHCl1qJfMnNuDzSLHFzB0xQLjS9/pRePRpYl
+	 iw58aH03gj6REw4dOx4Mn2cyoqSGIjiq8yknOrq2v/uvUZ+fuPeMjhCZU7NWssyqq2u5J
+	 bu76gPxz+YA6EQohtU6g+4+eL5iUsLjk04Aw5zYNv0W2Ju+1MLc8lFKNknvlVH87Q9Md7
+	 PWxLd2YpONgZ5ahZF/u//DZYtwm7zUZ0zgq27Z6jv57taCum8BYelTabNylhFL7iqVvt0
+	 LtgnEOP5ITA7aAMdx3lUSb2IYVjXHuMV9o7OoyBptQEwdGfMgOIB9TCWGO8XIyKR+Hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Yc41pUIk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.6
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013006.outbound.protection.outlook.com [52.101.83.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BF1606A31D
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 09:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86FF606A32D
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 09:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86FF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtQH/4LE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AFAE1F0092B;
-	Wed,  9 Dec 2026 09:24:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808266;
-	bh=zL+smS4L1f7WF/wgbqfquzggrG/T7KYIrYHctwxIVJA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=dtQH/4LEf3kNvUoaDCBTMHt9OMavwymavWeuoYJTQDpn7SqetBOpPe6xpYClyf/Cp
-	 tIrU/vuQRLPUlU06s3eoVTUj4kpkwx9kTMZI5QjO+dMvbFBdz+86T8MWaX4aUOpwnV
-	 Grm1Zt7hQLQTWmuoXaL038hz9CdiS87XidihjmZfZsHgASYheVcX17vedX3Jb/Goxr
-	 /ihSD7xlvZmbX7U0Afj1m9wJJlx3L6kWM4K48rkRNVMubGoC7lirfSXFkzqLZJlL93
-	 1HNC8zR/d9h7ZwxG1TTETZw+us4Ghvb8biczmXlSGhfD1MYrKc746sYPUaGONhAWRH
-	 MhorMiEgqy0Ag==
-Message-ID: <sashiko-outbox-258386@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ASoC: tac5xx2-sdw: use raw regmap for ACPI
- init-table writes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Niranjan H Y" <niranjan.hy@ti.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261209084753.2533-1-niranjan.hy@ti.com>
-References: <20261209084753.2533-1-niranjan.hy@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Yc41pUIk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OW2PwYxAwW3e0gqn9Lu/aQBidaaRhNKIYlESBofIyjqGfcxLmSDx8MUobeMStKYVWFfqcnQPzXZjCtuq4FvVpYYJXiUtn/C3DyeWVcYK7pPVhLH1xN/yNgqy6a18ts7SUwJf6CY+X3BTVfaMN5zY2qrzMJyVDXE3HsT0KgV82IzdSFSsdmK3CiaPQ7K4SkuuAjny3dvEBVqZDVx/qjgaRUpK5dKMPzXrb3kNILbN0Ngk+ViFC5m9OwwjI4GOmfYKtcnRiamBjfQGqnpijdOXApj7TtO+upOLH8D4DeO/DB5GdsnIiS4ezPq8Cycyca/0bkzKlQTPuCisApqchNsc0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=g6GQoEShrClQF16FYcl8/lqPiq69WcU6zKhyaom0/CU=;
+ b=lSEfAcFv7IklNb6juqVqRvLiUVdo6HZqiRHfe1Av96GLJnP6uduXkzIHNSxEMmC1PqkVCCkq/z0dL+Z5KgjgRLctAK10fQ9UM8CwdiWMJYapuI2Cym/YgD3WJoFkksjcSmYvnURxTLawaDpL0KBdHYAUSwDspm92sF9+7zK2R/V1HyBFEJ1aiHBeuucrkZHU58/+Pco6yV+84wwf8HZhsBGj3XZyyvIDTLxbChegQYW2SU+wNT+J1i+1Suk3S24vqIP51zInPuiqPhJZceYE8LZ6mvX1nR/Ma6dw80E/XpQXKjt5SQlDx3T3ioAicO1JNcOfeckiY5cxsBtRLDj4JQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=st-md-mailman.stormreply.com
+ smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
+ header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=g6GQoEShrClQF16FYcl8/lqPiq69WcU6zKhyaom0/CU=;
+ b=Yc41pUIkgjSkHJ3bzSIx8QU5W9kxFai+rhIPSu1JzvXVEYnv0uRBh8f9F3pyotzMAdbVlnIE2V7g9TXjsBYxMoBifrfclON9mAOOcjGypVsPXr2F8cnFMXa0ae9LlD7mgKxwfadVi3gy3l8dVeD/oosvAwlXdBBcf7fcuGspDt0ZHiE6zFyBIy63zmVivxuoDitSHZLAhmkCwZ5YPfQmEGheOALpreuelgXTRLujv69dyZmsQkTgKHsIrI11o3e7Ex4SiUidHwIrFsbygVFi6a5I9voUAh8v4VobljCAvvu0v4Zg5qKNRjqpAiFUHyM6AGKMjOzumaD77ZSajlFB5g==
+Received: from PA7P264CA0016.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2df::11)
+ by AS8PR10MB7757.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:630::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 9 Dec 2026
+ 09:53:44 +0000
+Received: from MI3PEPF00008498.eurprd03.prod.outlook.com
+ (2603:10a6:102:2df:cafe::48) by PA7P264CA0016.outlook.office365.com
+ (2603:10a6:102:2df::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 09:53:44 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MI3PEPF00008498.mail.protection.outlook.com (10.167.240.183) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 09:53:44 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
+ 2026 10:55:06 +0100
+Received: from localhost (10.252.23.233) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
+ 2026 10:53:43 +0100
+From: Olivier Moysan <olivier.moysan@foss.st.com>
+Date: Wed, 9 Dec 2026 10:53:33 +0100
+Subject: [PATCH] ASoC: stm32: spdifrx: Stop control DMA before disabling
+ kclk
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,228 +105,118 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:24:26 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261209-for-next-v1-1-d6202f37668f@foss.st.com>
+X-B4-Tracking: v=1; b=H4sIABwlGWsC/yXMSwqAIBSF4a3IHSeo9MC2Eg163Oo20NAKQdx7V
+ sMP/nMieHSEHloWweFNnqzJkAWDaRvMipzmbFBC1VIJzRfruMFw8kpLLcpG1LqSkPPD4ULhu+r
+ 63/4ad5zOdw8pPbD4Rf9sAAAA
+X-Change-ID: 20261209-for-next-591904706951
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, Liam Girdwood
+	<lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela
+	<perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>
+CC: <linux-sound@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, Olivier Moysan
+	<olivier.moysan@foss.st.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008498:EE_|AS8PR10MB7757:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0900a41d-6c1a-4eb3-8aa0-08df55da4ff8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|23010399003|261028144727099003|11063799006|18002099003|10067099003|56012099006|261021121427099003|261022105027099003|261026140227099003|261021123027099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	W/kGlgdk2qmx/RXcJqDYa79vywGscmqSYyle0zGLMhdCg2rrSiY48RmfVIMWG78ChTGiqf7XgcMPWOq9LtWEce+xmOmAvwh4xTCSxUyZZx90a3g9fu5zmzAj4Mvlo96QhH9Yk//JCBWdBd9hGk3wqGeBpt1jiBNmWXakx8A3jSgVYmR/RBJcLMrMSbqDRuua6TjiSQF0b6lzVFjOsZHtjXxv0qs9TTxcpikrY8ZZKkTNvxs3kDe7goYkt70NcKXPU3QyHoqWluQyCRHLTP8t7L7yvkUFz0miJk0NiOcuyA/Z+EV2tdACpcyhYD0Nb//Rr0MyI+sXTkCsH1orEBa11jbDAn+9d2Oq+pPUnSbbSDP4UKJEBPhBdX/6NXzNf57pxehevw2wna0OeCUr1PxoerTC9/0M8jlVfOdeXW7IzmIfZ3otMYV0N3460uaobuF+hn9J6iBHBME0AFcYU10JQ1byUl1Hl0/d3ra4V5NDGIKfTmoDMwdi6Nt0BBW8zEM6MO3ixcNIc/q5HX55gN25oxKgPAxHFxYJB5rgSBL6lX8F5zlAWf19tXEBMC74nQ6vZyLZDGqGlJuHmJdgKVRFLi8jPKte1R82O8/VFKN9v9VSdUBpFz4m1nwz4fRLdEyp+GMCMGNfNXlCSmoyv5EunTxOdAxrfwp7GKYBzOe1wdRonQZDwsf61yEaFsiOb1hktAtevYXDpt0fu2Gmm+Aq8Q==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(23010399003)(261028144727099003)(11063799006)(18002099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	y8xzmbhGhJ6Tgnk1C1E8Swg+XvzPCXVE/OAzVflU9+djvNz3/q1GzScZKxcZoABJnPB8d+C2YexWo9Vr6qVgKwhTcT8l0DFR/PgdcfIbpBz7HolW2AEMQ299eT9qK4dWG6f+1u+9/Pl/YitO4zIpcV+COP3LDJjuhqYaqxGn+MFI5/HhlSILhGyxl2n5WAUn8NjlcY72SHtvdNzAe9gVEo9MlnMW7vR+2v9PVvc8SxNiYqsbhmsrvRvFc4LsRwq3crdWLmNVc9Ced7whAE7oIOrlECxI5ta8XwbQ3JxXjvnvjmcCtSJDLuVOvUhyvl3C90bmAUiAqdl1DyaFSDjVlsa7sqYXp09djv38Kz4v8HJrW6MS15e9Kjo0vhxNccAcdBz7TOVj/SoiGzcUoDwXJfxamPC0sR7m3KcDk2LTIpboEdI4P9SKD2648M/qNNUF
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:53:44.2458
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0900a41d-6c1a-4eb3-8aa0-08df55da4ff8
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF00008498.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7757
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] ASoC: tac5xx2-sdw: tac_io_init() overwrites Amp Volume cache
-  on re-attach
-- [Medium] ASoC: tac5xx2-sdw: unused TAC_GAIN_REG defaults clobber ACPI
-  init values
-- [Medium] ASoC: tac5xx2-sdw: tac_io_init() sets hw_init before exiting
-  cache_only
-- [Medium] ASoC: tac5xx2-sdw: tac_update_status() cache_only guard races
-  with PM resume
-- [Medium] ASoC: tac5xx2-sdw: tac_io_init() leaves SDCA regmap cache
-  stale
-- [Low] ASoC: tac5xx2-sdw: tac_raw_regmap comment falsely claims
-  probe-only usage
---
+The control capture path can start DMA before kclk is enabled and
+release kclk before the transfer has stopped.
 
-commit 7838ddbaf60104dfb34985491952685feb89dddf
-Author: Niranjan H Y <niranjan.hy@ti.com>
+Enable kclk before starting control DMA. Once control DMA has started,
+terminate it synchronously on exit path. This ensures that no transfer or
+completion callback is still running when the driver releases kclk.
 
-ASoC: tac5xx2-sdw: use raw regmap for ACPI init-table writes
+Fixes: 02849f1501d3 ("ASoC: stm32: spdifrx: Stop control DMA on setup errors")
+Signed-off-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
+Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+---
+ sound/soc/stm/stm32_spdifrx.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-This commit adds an uncached 8-bit raw SoundWire regmap for ACPI
-function init-table writes, trims tac_reg_default[], and keeps the MBQ
-regmap in cache-only mode during tac_io_init().
+diff --git a/sound/soc/stm/stm32_spdifrx.c b/sound/soc/stm/stm32_spdifrx.c
+index c54e910cb734..a05febf817d5 100644
+--- a/sound/soc/stm/stm32_spdifrx.c
++++ b/sound/soc/stm/stm32_spdifrx.c
+@@ -315,7 +315,7 @@ static int stm32_spdifrx_dma_ctrl_start(struct stm32_spdifrx_data *spdifrx)
+ 
+ static void stm32_spdifrx_dma_ctrl_stop(struct stm32_spdifrx_data *spdifrx)
+ {
+-	dmaengine_terminate_async(spdifrx->ctrl_chan);
++	dmaengine_terminate_sync(spdifrx->ctrl_chan);
+ }
+ 
+ static int stm32_spdifrx_start_sync(struct stm32_spdifrx_data *spdifrx)
+@@ -464,16 +464,16 @@ static int stm32_spdifrx_get_ctrl_data(struct stm32_spdifrx_data *spdifrx)
+ 	memset(spdifrx->cs, 0, SPDIFRX_CS_BYTES_NB);
+ 	memset(spdifrx->ub, 0, SPDIFRX_UB_BYTES_NB);
+ 
+-	ret = stm32_spdifrx_dma_ctrl_start(spdifrx);
+-	if (ret < 0)
+-		return ret;
+-
+ 	ret = clk_prepare_enable(spdifrx->kclk);
+ 	if (ret) {
+ 		dev_err(&spdifrx->pdev->dev, "Enable kclk failed: %d\n", ret);
+-		goto dma_stop;
++		return ret;
+ 	}
+ 
++	ret = stm32_spdifrx_dma_ctrl_start(spdifrx);
++	if (ret < 0)
++		goto clk_disable;
++
+ 	ret = regmap_update_bits(spdifrx->regmap, STM32_SPDIFRX_CR,
+ 				 SPDIFRX_CR_CBDMAEN, SPDIFRX_CR_CBDMAEN);
+ 	if (ret < 0)
+@@ -493,9 +493,9 @@ static int stm32_spdifrx_get_ctrl_data(struct stm32_spdifrx_data *spdifrx)
+ stop:
+ 	stm32_spdifrx_stop(spdifrx);
+ end:
+-	clk_disable_unprepare(spdifrx->kclk);
+-dma_stop:
+ 	stm32_spdifrx_dma_ctrl_stop(spdifrx);
++clk_disable:
++	clk_disable_unprepare(spdifrx->kclk);
+ 
+ 	return ret;
+ }
 
-> diff --git a/sound/soc/codecs/tac5xx2-sdw.c b/sound/soc/codecs/tac5xx2-sd=
-w.c
-> index 6a658449decdf..6e268c3c254f8 100644
-> --- a/sound/soc/codecs/tac5xx2-sdw.c
-> +++ b/sound/soc/codecs/tac5xx2-sdw.c
-> @@ -159,234 +160,8 @@ struct tac5xx2_prv {
->  };
-> =20
->  static const struct reg_default tac_reg_default[] =3D {
+---
+base-commit: 3bed354c95bdb036446215560504c56761656486
+change-id: 20261209-for-next-591904706951
 
-[ ... ]
+Best regards,
+--  
+Olivier Moysan <olivier.moysan@foss.st.com>
 
-> +	{TAC_AMP_LVL_CFG0, 0x8},
-> +	{TAC_AMP_LVL_CFG1, 0x8},
->  	/* SA */
->  	{TAC_MUTE_REG(SA, FU21, LEFT), 0x1},
->  	{TAC_MUTE_REG(SA, FU21, RIGHT), 0x1},
-
-[Severity: Medium]
-Can the six unused TAC_GAIN_REG entries left in tac_reg_default[]
-overwrite ACPI init-table gain settings during regcache_sync()?
-
-TAC_GAIN_REG(SA, FU23, LEFT/RIGHT), TAC_GAIN_REG(SM, FU113, LEFT/RIGHT),
-and TAC_GAIN_REG(SM, FU11, LEFT/RIGHT) remain defaulted to 0x0 even
-though no mixer control, DAPM widget, or driver write references them.
-Because sdca_regmap_write_init() now bypasses tac_dev->regmap,
-regcache_sync() after tac_io_init() can flush 0x0000 over platform gain
-calibration programmed by the ACPI init-table.
-
-[ ... ]
-
-> @@ -581,6 +356,25 @@ static const struct regmap_config tac_regmap =3D {
->  	.use_single_write =3D true,
->  };
-> =20
-> +/*
-> + * Raw 8-bit regmap for ACPI init-table writes =E2=80=94 bypasses MBQ se=
-quencing.
-> + *
-> + * disable_locking is set intentionally: this regmap is used exclusively
-> + * during probe for sequential ACPI init-table writes and is never acces=
-sed
-> + * concurrently, so locking overhead is unnecessary.  As a side effect,
-> + * disable_locking suppresses debugfs registration for this regmap, which
-> + * is desirable since reads without MBQ sequencing would corrupt the high
-> + * byte of any MBQ register.
-> + */
-> +static const struct regmap_config tac_raw_regmap =3D {
-
-[Severity: Low]
-Is this comment accurate in claiming raw_regmap is only used during
-probe?
-
-tac_io_init() runs from tac_update_status(), which executes
-asynchronously when the slave attaches and again at runtime after every
-SDW_SLAVE_UNATTACHED transition.  What actually serializes raw_regmap
-accesses is slave->sdw_dev_lock held by the SoundWire core around
-update_status() callbacks.
-
-[ ... ]
-
-> @@ -1813,6 +1608,15 @@ static int tac_io_init(struct device *dev, struct =
-sdw_slave *slave, bool first)
->  		}
->  		dev_dbg(dev, "smartamp init done\n");
-> =20
-> +		/*
-> +		 *Align amp gain cache with init-table values so regcache_sync
-> +		 * does not overwrite them.
-> +		 */
-> +		if (!regmap_read(tac_dev->raw_regmap, TAC_AMP_LVL_CFG0, &val))
-> +			regmap_write(tac_dev->regmap, TAC_AMP_LVL_CFG0, val);
-> +		if (!regmap_read(tac_dev->raw_regmap, TAC_AMP_LVL_CFG1, &val))
-> +			regmap_write(tac_dev->regmap, TAC_AMP_LVL_CFG1, val);
-> +
->  		if (first) {
-
-[Severity: Medium]
-Does syncing TAC_AMP_LVL_CFG0 and TAC_AMP_LVL_CFG1 outside the if (first)
-guard overwrite user Amp Volume settings on re-attach?
-
-On SDW_SLAVE_UNATTACHED, tac_update_status() clears hw_init while keeping
-first_hw_init_done set, so re-attach calls tac_io_init() with
-first =3D=3D false.  sdca_regmap_write_init() resets those registers in
-hardware to the ACPI init-table defaults, and these unconditional reads
-and writes then clobber the cached user Amp Volume before regcache_sync()
-can restore it.  Restricting this sync to if (first) would match how
-tac_spk_seq is handled below.
-
-[ ... ]
-
-> @@ -1834,7 +1638,7 @@ static int tac_io_init(struct device *dev, struct s=
-dw_slave *slave, bool first)
->  	}
-> =20
->  	if (tac_dev->uaj_func_data) {
-> -		ret =3D sdca_regmap_write_init(dev, tac_dev->regmap,
-> +		ret =3D sdca_regmap_write_init(dev, tac_dev->raw_regmap,
->  					     tac_dev->uaj_func_data);
-
-[Severity: Medium]
-Does writing the function init-tables through raw_regmap leave
-tac_dev->regmap's cache stale for the remaining SDCA defaults?
-
-Only TAC_AMP_LVL_CFG0 and TAC_AMP_LVL_CFG1 are read back into
-tac_dev->regmap, while 34 SDCA control defaults remain in
-tac_reg_default[].  Because regcache_mark_dirty() sets no_sync_defaults,
-regcache_sync() skips registers still holding their default value,
-leaving the cache out of sync with hardware values written by the ACPI
-init-table.
-
-As a result, ALSA reads such as UAJ Playback/Capture Volume report stale
-defaults, and regmap_update_bits() in volume controls and DAPM widgets
-skips hardware writes whenever the requested value matches the stale
-cached default.  Dropping cached defaults with regcache_drop_region()
-after init-table writes, as the SDCA class driver does, would avoid
-this desynchronization.
-
-[ ... ]
-
-> @@ -1901,13 +1705,16 @@ static int tac_update_status(struct sdw_slave *sl=
-ave,
->  	pm_runtime_get_noresume(tac_dev->dev);
-> =20
->  	regcache_mark_dirty(tac_dev->regmap);
-> -	regcache_cache_only(tac_dev->regmap, false);
-> +
-> +	/* Keep MBQ regmap cached during io_init to avoid race with raw_regmap.=
- */
-> +	regcache_cache_only(tac_dev->regmap, true);
->  	ret =3D tac_io_init(&slave->dev, slave, first);
->  	if (ret) {
->  		dev_err(dev, "Device initialization failed: %d\n", ret);
->  		goto err_out;
->  	}
-> =20
-> +	regcache_cache_only(tac_dev->regmap, false);
->  	ret =3D regcache_sync(tac_dev->regmap);
->  	if (ret)
->  		dev_warn(dev, "Failed to sync regcache after init: %d\n", ret);
-
-[Severity: Medium]
-Can tac_sdw_hw_params() race with cache_only still enabled because
-tac_io_init() sets tac_dev->hw_init =3D true before returning?
-
-CPU0                              CPU1
-tac_update_status()
-  regcache_cache_only(..., true)
-  tac_io_init()
-    tac_dev->hw_init =3D true
-                                  tac_sdw_hw_params()
-                                    if (!tac_dev->hw_init) // false
-                                    tac_clear_latch()
-                                      regmap_update_bits(TAC_INT_CFG)
-                                        <-- -EBUSY (volatile + cache_only)
-  regcache_cache_only(..., false)
-  regcache_sync()
-
-tac_sdw_hw_params() only checks tac_dev->hw_init and does not take
-slave->sdw_dev_lock, and runtime PM resume is skipped if the device is
-already RPM_ACTIVE (for example during a re-attach while a stream is
-open).  Under cache_only, volatile TAC_INT_CFG and TAC_SDCA_ACTUAL_PS
-reads fail with -EBUSY, and the volatile TAC_SDCA_REQUESTED_PS write is
-silently dropped so polling fails with -ETIMEDOUT.  Moving
-tac_dev->hw_init =3D true after regcache_cache_only(tac_dev->regmap, false)
-and regcache_sync() closes this window.
-
-[Severity: Medium]
-Does setting cache_only here actually prevent MBQ regmap traffic from
-racing with raw_regmap during tac_io_init()?
-
-CPU0                              CPU1
-sdw_bus_probe()
-  tac_update_status()
-    pm_runtime_set_active()       // fails -EAGAIN, stays RPM_SUSPENDED
-    first_hw_init_done =3D true
-    regcache_cache_only(..., true)
-    tac_io_init()
-      sdca_regmap_write_init(raw)
-                                  pm_runtime_resume()
-                                    tac5xx2_sdca_dev_resume()
-                                      sdw_slave_wait_for_init() // done
-                                      regcache_cache_only(..., false)
-                                      regcache_sync()
-                                        <-- concurrent MBQ + raw I/O
-
-When the slave enumerates before tac_sdw_probe(),
-sdw_handle_slave_status() already signals initialization_complete, and
-pm_runtime_set_active() fails with -EAGAIN because pm_runtime_enable()
-already ran.  A concurrent runtime resume then clears cache_only and runs
-regcache_sync() without slave->sdw_dev_lock while tac_io_init() is
-issuing lockless paired 8-bit MBQ writes on raw_regmap, corrupting the
-latched high byte (or hitting WARN_ON(map->cache_only) in regcache_sync()
-on a runtime re-attach).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209084753.2533=
--1-niranjan.hy@ti.com?part=3D1
