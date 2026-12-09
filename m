@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902397;
-	b=V2Aagqhz3vnHWsKvnR6yQbTtPQNCh823ZBmyvr2zWCreXKNlF8OQUVKpPi6ID/LIPDUF
-	 htopq9JHkk+SDK+u7OhS05gruV+kb/foL8BxoW3cuNjsTDdZawddX+T0NMDvnPkAYT7vL
-	 raJBEnzrpwnrkA+pkzV2+IpKlJ9bIe4w3wbq1fYUApk7qcXV6TksxzUMT+rR1ifNDQExp
-	 7c2ALs1ZWjxuJEdVFb0P1QJGkqVwCRjTpjBCoSPWs5J60MmGVOvaBMJfkvMTzzrgxrOXy
-	 F0hjLsxZnOLdSuDGtkn6hu6wvWi/p/Pjypz7QgwUwCA07jipDOvxAAplnnooRD8IL3w==
+	t=1796902597;
+	b=suIFiQWViAJS/byPf3Id0G7I/LrmgLS7QZLGlI70Q66alXGvhaOtkzFg1PFrt48LTYGV
+	 kG966QXJ7dyF6kVWgvQc5qgRUlNRjokBoG0Pre5jW0mjpmuvT9b+dDS5wB2fOkl6NhG4/
+	 NZZAsLAvUcG6fTvEUQmQv631tq8Z5EQ9nAo3rjS1izP6f16HRRpZTg3Jspa3UGMYSjA7O
+	 r+DDP3jr7dB+8FUzmFBAkT3gLdhORfBD85M6GHSCZQR+FYlT2/fJbfmj3wRPq3Z3VvVRy
+	 S7l7QK6yMSIstb3YbuiY7DhzZ36nRKrBPCu1c/L4MizCNnuwN4hq0lgspD/pvaROKMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902397;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=hHzcZMYP89DcOmKFhNZylQDidD+ppCDSsMWbCJ5RmR4=;
-	b=fA47ix58vIKs+UElMgcyo9+apalArDwesd2aLemM4IZKdC99FdFLwtSg1thuBFkik5Pu
-	 e+9+XW549/vYURokxxxqW6JzhP/vBj9lS3+Fl47V1GCkjcjQQH26oxqMRCibVI7vpJ+NX
-	 bLfDpvprS6wPcqapKtaHy6FmPsX3cUINUfBe7mZSSecDJ1EXtdp4wb4UfCob7PkNPMerg
-	 kmT0yj972LPETbNzvJ/l0b1bgH/F+fB0cmEHLQBYq5LzfbFagFQOPfU9RCr5Neibi3H6P
-	 lN8ZEHuLJB2caAlTibkIRP4eZ76lD59qEjE6lnbbp1PL7FzISksvPdO/+sEq8+L0y0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902597;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7oA7lHgRXhEyEYqL4isxx6ket6YGPl+A+jK+GFsiTSk=;
+	b=kVctzEmTuWLHzjfdOmf5m786JpPrhz9e8ot7j3NkViNsPgsavJMysBRCSjQpLRd7uxWR
+	 cqh6vhXujPkJeLPHKFps17f4p7MYQhCaA/+5BcbI9Exz6SNrJmxVRa7z0noyL+77saLBv
+	 J5Jj6H8UGsHYXpx0kskbn4M2OIoC6BEehqQ6H92irOzRR1dSZ1MF+cazwC1zyEDZHleBB
+	 r9Pds+Z3vjt0SIMD8JtzaLYF3mXqdlQhAbNRc/6BO5ZRLZsmE+YJIMZYPQ2T3ubTT+fiE
+	 OWTAb7FSmNerbuuZnWj3rioLEV9J2qL4bmKwORIxZtR3hVlPQupQO0joVf5TO2n5JdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1mUtXy1e;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="99/L0TaL";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wUx2otqe;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mjvVdkyd;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfGMm4Pd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93729606A32E
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 11:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93729606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EFF606A68E;
+	Thu, 10 Dec 2026 11:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1mUtXy1e;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=99/L0TaL;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wUx2otqe;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mjvVdkyd
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id E31D41F7E2;
-	Thu, 10 Dec 2026 11:33:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796902393; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hHzcZMYP89DcOmKFhNZylQDidD+ppCDSsMWbCJ5RmR4=;
-	b=1mUtXy1eCL1nxVXiVOXntMYP7bEmifHryaYDtGGOZYQ1alS79M/GSvlHngs8Kaq5CxALH4
-	qo2gHwlXmuGrEesnltxgiO7DraNh6PWUQtvMnkmJ/sGqH9AeW1yZ/fYZ4F7bwJsQA/KKQy
-	JwEkHjQf/Hh7i0pV1APFEVIhWjxryfk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796902393;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hHzcZMYP89DcOmKFhNZylQDidD+ppCDSsMWbCJ5RmR4=;
-	b=99/L0TaLVk9REJVq3UaGUZF2+pXYgBsKDEJCo+tk9ba73dK2ZYwDMuppo9XrhdnYAHFjFs
-	FVM1qq9r2rpmXvDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796902392; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hHzcZMYP89DcOmKFhNZylQDidD+ppCDSsMWbCJ5RmR4=;
-	b=wUx2otqe9GiOsyVnqzGXMx3/z3vEOgsWLT46OGlZ/DTRee0CbeWVTJq8+JErSuvAknz92L
-	rz8vMDXGAQg3NMokG0RbL0dyHisAXzAocSq4Vsn0njaEHPBHq/o5L/Rg5fOv8IMuw23IZX
-	u/1vshQz3GqxfXdFecbhZhXIZi4YlS4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796902392;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hHzcZMYP89DcOmKFhNZylQDidD+ppCDSsMWbCJ5RmR4=;
-	b=mjvVdkyd0kMbqaX87conqvuAzFKV05tNXVKgU9JCgeZGjkHA2GW2+WZWSkAYZ1DynnlfQW
-	67YqU7IsQq0634Dg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 53DAC13A56;
-	Thu, 10 Dec 2026 11:33:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 1tbBCfiNGmt8QgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 11:33:12 +0000
-Date: Thu, 10 Dec 2026 12:33:11 +0100
-Message-ID: <87jylh8j60.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: J Sangster <jdsangster24@gmail.com>
-Cc: tiwai@suse.de,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Add native DSD support for Creative Sound Blaster AE-X
-In-Reply-To: <20261210022539.1982695-1-jdsangster24@gmail.com>
-References: <20261210022539.1982695-1-jdsangster24@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfGMm4Pd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120911F0092B;
+	Thu, 10 Dec 2026 11:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796902597;
+	bh=7oA7lHgRXhEyEYqL4isxx6ket6YGPl+A+jK+GFsiTSk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OfGMm4PdhMfVgT0MrEQR5EPyTR9Z48qdsgAYfWUEo3PrLpFVlJvQaeTpumo4kip9d
+	 7XoHHqfVbWBrM5Vjf3uUz+SapzFFjKsDc7MCv1KCyUTC/Yzm3oDRJsbdt928kV4h1Y
+	 JsYw+iObDgPBMv6ha+NmvDbYPzut0hUesOqSA+RB3L/NoKbBK3JtpBcvjgJmY04l1+
+	 9qp94PMJLDpJF7wfTdCHHbZ1BURNuO2AonVZeUQ0BQAUsY+tckLXpgkc6D/+BCuzGM
+	 +s0UWCLDKbhVQkU24OAGbHybqCr/3eomZq29yIebrOUWLf/XE7ZPf7fBZaxJt5Wxe9
+	 nsHFHlR2PagUw==
+From: Mark Brown <broonie@kernel.org>
+To: Haowen Tu <tuhaowen@uniontech.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <BE10026BE8A8E412+20261202030932.2673173-1-tuhaowen@uniontech.com>
+References: <BE10026BE8A8E412+20261202030932.2673173-1-tuhaowen@uniontech.com>
+Subject: Re: [PATCH] ASoC: ak4619: Turn off DAC de-emphasis when disabling
+ it
+Message-Id: <179685749617.65207.3395493699060679817.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:04:56 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,167 +58,47 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1127; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=bfI9dNAER3snZex/XcXdk9yHzQ9i57ZyX4T1IRhWRr4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl+g7l//50vYNVtvDk7yxBrU8H/725HJk853d8++HqP
+ 9OCr4WxdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiNu8YGb4di5o2fWJYYsmj
+ xxc+iKUHRqm6vD4aX3rh3cwrhziPzm9h+F8j/TelwVml2MN0bUDasclpZQvetq+za75ps2uyCnO
+ +MC8A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 10 Dec 2026 03:25:39 +0100,
-J Sangster wrote:
-> 
-> The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082 USB audio
-> controller) plays native DSD on its analog outputs.  Altsetting 3 of the
-> front panel (interface 4) and rear (interface 5) playback interfaces,
-> the 32-bit one, takes DSD in 32-bit words at the DSD bit rate / 32 once
-> a vendor request has put the interface in DSD mode:
-> 
->   bmRequestType 0x40, bRequest 0x6c, wValue 0, wIndex 0, 4 data bytes
-> 
-> The data holds one mode byte for each of the interfaces 4, 5 and 6 plus
-> an unused fourth one; 0xff leaves an interface as it is.  The modes are
-> 0 = PCM, 1 = DSD64, 2 = DSD128 and 3 = DSD256.  The Windows driver sends
-> the mode when it sets the format of a stream, waits 50 ms before it
-> sets up the stream, and sends PCM mode again when the stream is closed.
-> 
-> The altsetting still has to carry S32_LE PCM at all of its rates, so add
-> a DSD_U32_LE copy of its audioformat that only has the DSD rates 88200,
-> 176400 and 352800 Hz.  The front panel goes up to 192 kHz, so it gets
-> DSD64 and DSD128 only.  Send the mode for the PCM format and rate from
-> snd_usb_select_mode_quirk(), which gets the endpoint instead of the
-> audioformat for that, and set PCM mode again when the interface is
-> closed after a DSD stream.
-> 
-> Tested on the rear output with this patch: aplay -f DSD_U32_LE at
-> 88200, 176400 and 352800 Hz sends modes 1, 2 and 3, PCM mode again on
-> close (also after an interrupted stream), and plays a clean 1 kHz DSD
-> tone through an analog loopback at all three rates (52-56 dB tone to
-> noise); a DSD rate the card can't take is refused; S32_LE PCM on the
-> same altsetting, and PCM right after a DSD stream, play at the normal
-> level.  DSD_U32_LE (oldest DSD byte in the most significant byte of each
-> little-endian word) is the right byte order: with the bytes the other
-> way round the tone to noise drops from 52 dB to 12 dB.  On the front
-> panel output, DSD64 and DSD128 send modes 1 and 2 and PCM again on
-> close, and a DSD tone sounds as clean as the PCM one on headphones (by
-> ear only; there is no loopback for that jack).
-> 
-> The mode request was seen in the Windows driver's USB traffic; the DSD
-> mode values were confirmed on the card.  The code and this message were
-> written with the help of an AI coding assistant (Claude).
-> 
-> Signed-off-by: J Sangster <jdsangster24@gmail.com>
-> ---
->  sound/usb/endpoint.c |  10 ++--
->  sound/usb/quirks.c   | 136 ++++++++++++++++++++++++++++++++++++++++++-
->  sound/usb/quirks.h   |   7 ++-
->  sound/usb/stream.c   |  14 ++++-
->  4 files changed, 160 insertions(+), 7 deletions(-)
-> 
-> diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-> index 02f0049cacf3..87c2724c90ee 100644
-> --- a/sound/usb/endpoint.c
-> +++ b/sound/usb/endpoint.c
-> @@ -965,9 +965,11 @@ void snd_usb_endpoint_close(struct snd_usb_audio *chip,
->  	usb_audio_dbg(chip, "Closing EP 0x%x (count %d)\n",
->  		      ep->ep_num, ep->opened);
->  
-> -	if (!--ep->iface_ref->opened &&
-> -		!(chip->quirk_flags & QUIRK_FLAG_IFACE_SKIP_CLOSE))
-> -		endpoint_set_interface(chip, ep, false);
-> +	if (!--ep->iface_ref->opened) {
-> +		if (!(chip->quirk_flags & QUIRK_FLAG_IFACE_SKIP_CLOSE))
-> +			endpoint_set_interface(chip, ep, false);
-> +		snd_usb_endpoint_close_quirk(ep);
-> +	}
+On Wed, 02 Dec 2026 11:09:32 +0800, Haowen Tu wrote:
+> ASoC: ak4619: Turn off DAC de-emphasis when disabling it
 
-Here is OK, but...
+Applied to
 
->  
->  	if (!--ep->opened) {
->  		if (ep->clock_ref) {
-> @@ -1514,7 +1516,7 @@ int snd_usb_endpoint_prepare(struct snd_usb_audio *chip,
->  			return err;
->  	}
->  
-> -	err = snd_usb_select_mode_quirk(chip, ep->cur_audiofmt);
-> +	err = snd_usb_select_mode_quirk(chip, ep);
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Why do you *have to* change this?  Unless really needed, leave as is.
+Thanks!
 
-> diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-(snip)
-> +/* called when the last endpoint of an interface has been closed */
-> +void snd_usb_endpoint_close_quirk(struct snd_usb_endpoint *ep)
-> +{
-> +	struct snd_usb_audio *chip = ep->chip;
-> +
-> +	/* don't leave the interface in DSD mode for the next user */
-> +	if (creative_aex_dsd_iface(chip, ep->iface) &&
-> +	    ep->cur_format == SNDRV_PCM_FORMAT_DSD_U32_LE &&
-> +	    !atomic_read(&chip->shutdown))
-> +		creative_aex_set_dsd_mode(chip, ep->iface, AEX_DSD_MODE_PCM);
-> +}
+[1/1] ASoC: ak4619: Turn off DAC de-emphasis when disabling it
+      https://git.kernel.org/broonie/sound/c/0748f1928286
 
-Separate the stuff needed for your device from this entry point.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-That is, it's OK to have a form like:
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-void snd_usb_endpoint_close_quirk(struct snd_usb_endpoint *ep)
-{
-	if (is_buggy_device_foo(ep))
-		buggy_device_foo_close_quirk(ep);
-	else if (is_buggy_device_bar(ep))
-		buggy_device_bar_close_quirk(ep);
-	....
-}
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-then you can keep the device-specific code in a single place.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-I'm planning to split the quirks.c (also mixer quirks) into several
-per-device files (likely with some quirk_ops table of callbacks), and
-a form like the above make easier for such a transition.
+Thanks,
+Mark
 
-> +/*
-> + * snd_usb_dsd_audioformat_quirk() is called from stream.c for devices that
-> + * take native DSD on an altsetting that carries PCM as well, but only at
-> + * some of its rates.  It returns a copy of @fp with the DSD format and
-> + * these rates, or NULL.
-> + */
-> +struct audioformat *
-> +snd_usb_dsd_audioformat_quirk(struct snd_usb_audio *chip,
-> +			      const struct audioformat *fp)
-> +{
-> +	static const unsigned int aex_dsd_rates[] = { 88200, 176400, 352800 };
-> +	struct audioformat *dsd, *ret = ERR_PTR(-ENOMEM);
-> +	unsigned int i, j, rate;
-> +
-> +	if (!creative_aex_dsd_iface(chip, fp->iface) || fp->altsetting != 3 ||
-> +	    !(fp->formats & SNDRV_PCM_FMTBIT_S32_LE))
-> +		return NULL;
-
-Ditto.  Split the entry point and the device-specific code.
-
-
-thanks,
-
-Takashi
