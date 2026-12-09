@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831592;
-	b=zADljDQKdwiYZ7bqtvtL8+7TvyWpk6FNHcejcMcpWbywcTPgbFSPjRkZLQX4Zz40ryde
-	 mkZD8UQcUBa6Q/NerxYgRsjHVflKIBpmQUnBsASnKpEYlTSAAscmC5EBcGEmeDTSjTi+x
-	 VyE3qWGpW2GUIlWZ7uy34zhAKESHk/FGHyKMsC6hgd+xLhT7h62ph/pyb7thr9agnxso3
-	 31ncU1aw3WonWqX5BqNUZY6dxYOIg+2nKhgr8XGWXaZ51iECPrJROS6hUrrTrAeh1gGw5
-	 ovVu+s788qH8v5k8nw2wib17ijRTi0feLH3C+nMNRoy12CfIH2vOvIF6WZBZOBAp8Sg==
+	t=1796832510;
+	b=kbJJvi1EnsdRPQrSL6euuG67qJJontYM+kAPz0ynO8WJ8n8i74+UFqdmK02iTKp4hAoK
+	 3x0Os4sSir16vTR8aG1oZiWN3K3uyc6Nyc14VM45YSHvdFVR0LExeXr/6NuWF9EPquwWD
+	 0GunlTQAkw13WZbr3hGKQ+knHSIQxB8Y6zm9Ip64+M8Sc+AeVkPLEFEblFu+cqIABvTAT
+	 DECgQF0p8q5gH7+VvnA9I9w3NrtUz/CFccJvaWnifV5I0MIetuencCiZa6zbW7cYO8eUs
+	 zGJTvSmHRjJdrFSk2eOr7O3KQKjU/M6Sq27R2Y2979hAqiMXbB3olkyrPkvt3XxV3ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831592;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EEhVdo/8jHdPy3t29GZkpD9iTl7Z3gUea4+6ij5BQE0=;
-	b=HSgbotLP+q2KFDDwFyUAeA7r9UNNipmUvnn8KvgqVz50xSuTQUm6yT/I/JbNgjG4OAQv
-	 oUr8kQaD1TCHQJFn1jDCqnXqMBBYyXO0CoAvzIHgt4wrILzVRxyoawXUiq400XXSjoSI3
-	 8uvtAEDnr3ezE80a26fYZhmdaFrC2n81sAwb4wwGjBMt0avj+RmTD21wsj25rGZOIHNcZ
-	 T7OqA5qV0K3ysd9VHg8okoZ9VQEL/MHXozs9O1IczLBychrpYZSD8/a/cMmt8ZpTAXuw1
-	 /TqoRPdAlsRy52msZjcsGVd4RSqWWxysxHPZfL/dyTlKsHkA3y1wB9LMLV2YJ5Dgp+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832510;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DsjaN3NBf3ROF4TPCofq3nbDKNOIoSi43zwCg384r7o=;
+	b=sGH1RtCsCFNjtKjKQPdQ8ZkAYLYWStJ5AjYJ2VCdP4RltBlIiD72qQhlKf4sJQUOdlga
+	 XUMtmDGnMJUQu4Okbe8qtxWa/tep4HpOT9stK6SGSCWrYaXC3vAse5r+5V572FIsNeAA/
+	 8Rsuted4dey0IbQqJbNEdr7LGGRh3Gnnh6zDIO86XN3TMIKkTUy2bv0v8NVQlzDAJtR9q
+	 aAlG/r5+1A7e62auwpjXlpAdqmg6h0Huu3J7KT1UPZlG7g4V3A/OcLO/8EqDxX0MrnB6V
+	 Lvx29bglOfiZ+WUsac9x+ZAAbAbVEp1Igfs5ddfrJeQlX+2PiIy+DtAmSvbkl7foc0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dotNIqEl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=ismailbahloul.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD55606A32F;
-	Wed,  9 Dec 2026 15:53:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dotNIqEl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4F61F0092B;
-	Wed,  9 Dec 2026 15:53:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831592;
-	bh=EEhVdo/8jHdPy3t29GZkpD9iTl7Z3gUea4+6ij5BQE0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dotNIqEl2CHxk1Y4411UiKcp8xNz4nXX9qVy+ravmkSez7QtMxiBBeQthpUWdgZHp
-	 MzQ9gEcZVf4+aO9w0OQvKzl172QfOxd6DWrIp1zdJ/3Pp3YqLQfhSJ+hMGhoHkEqf1
-	 y4CX4eMoLzUjzP1MtWfwvSO7yosT8aGR/Yo8cK1dKn6Q69uEkvf1u5EXL2cSNGdDVU
-	 yRmrtHWC+SN5Mp0AWka8AIKS962U6rJ/ejkZMvP9QtjIvH5dGeexeWHFiP5AAxNBbj
-	 MQXMrczkhzVSEV1fkW1pbC6rk9hpavQ2tKaePqWe70bV6ja0xfVmOLrI6quq2008ca
-	 FlKX39aNQ18iA==
-Message-ID: <54e913e5-eba5-4542-98ee-d4c4a75efe6b@kernel.org>
-Date: Wed, 9 Dec 2026 16:53:08 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9602606A32F
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 16:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9602606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ismailbahloul.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so9698635e9.2
+        for <linux-sound@vger.kernel.org>; Wed, 09 Dec 2026 08:08:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832508; x=1797437308;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DsjaN3NBf3ROF4TPCofq3nbDKNOIoSi43zwCg384r7o=;
+        b=d99PtL4J/VLqtKQ4/GgGcTShG+aHMIfILMSkGKuoMXSVbtADnPMCiGHTgqkarjyuk1
+         hg9OPAhigUTDOKcMhAbnZ5KnHNMOGz50JNBz5KjluH/JYCYj1pPqLpn2V7UlJHp6/DWa
+         9VHZDlcZyiCflCgit65Zi8xOUizSDpkXbZ4u7su9PLg5sxDfGLg+36Bux4vD/UhEKOcS
+         dfof+GmvuoZvpWylryIFu8b4Sg9rkzCNkYXnadOlq6NU/4v5hmWUZQB/Uv/cuWdUxUz8
+         KSvRMgZx6rPXEIfjknay0m8LkQj8F255ha3xarqSO/RjrGy5ilCqg1cWqVPVhIb/aOlF
+         BS+Q==
+X-Gm-Message-State: APuU4Z8E0xAsl6gRaM907qYn9Yjychqd1GsKC4lLjKBqv4G6yNTsvUam
+	X2RgVofPbEjkIiaklwFfElMyB7QR6cguZxDa6gSWrtylfdDnFVqBed8V
+X-Gm-Gg: AZFdTZdxsQ/dxKc5zK+DuNhH/pTeK0Q4yhs8sgfmIzSqN1Xd1IstuXv73qiepE+m22U
+	eca3374P3/k45IlMjYUTW4HT1tRLB/wviix5CDgg+s88FY2S3UBNBPaX1mDmR6ug8bLGin895UR
+	ljsqW6IMQJi4FpiYGauCIYcRi5tdXZB+zT1faCa3iQx0XGIvMnRJCbG8sxtCyzDpKOiasZLH1Ib
+	xcaC1FUVx+f8kayzwKBl2F2Z6kNig/tHkhbVOdxp5BGZ8MQBymukZKpTDPv8keLYOge5A5Dv8P0
+	faW3lJmRRyP5dfGCInjSMi1j0XvyT+1p4oV+iGak/3nnS37SqAzmD1QCZUlhrxCGSESEB0ow0sv
+	wNFw7PE21kMsD/wmvGzDveBA8f3fAO5cVizV75pYJ8jPAXtHtN9MCWH+YZXuvsFIDZk8ZMDME/p
+	zm2n3/nTmnVUbl5OGWtQpqDYETy7TsC2f+a0XonQAN61QyXJ6YfFfFHPD7pWYWoy7fi5p2mzwII
+	rgzdo10SCLlk7QjGCUWl3RNWyapZlO4u5xvnEuLFrqznqdiqGRzOFggByEXaseySNERMqFXzFn3
+	hMbrr/lcKe+Seq7hBhLBO7vNzJRg5BhbkRWIvy+s4mUc8Ng3sJMxrJ5D5HBLh/GbucmJmG+iJcG
+	2TGt10UWkCaj4xkEzxVa7mHqztKuKyHExcIdBxZuQW323UPDg8uPY
+X-Received: by 2002:a05:600c:4e01:b0:4bc:866:305 with SMTP id 5b1f17b1804b1-4bc0ed2ef3dmr63123265e9.25.1796832507774;
+        Wed, 09 Dec 2026 08:08:27 -0800 (PST)
+Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr. [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm7195354f8f.52.2026.12.09.08.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:08:27 -0800 (PST)
+From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
+Date: Wed,  9 Dec 2026 17:08:13 +0100
+Message-ID: <20261209160813.28623-1-ismail@ismailbahloul.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <87o6b51pc4.wl-tiwai@suse.de>
+References: <87o6b51pc4.wl-tiwai@suse.de>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,92 +86,65 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/5] ASoC: arizona-jack: Use arizona_stop_mic() when
- disabling jack detection
-To: shyckless@gmail.com, broonie@kernel.org, lgirdwood@gmail.com
-Cc: linux-kernel@vger.kernel.org, perex@perex.cz,
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
- peter.ujfalusi@linux.intel.com, tiwai@suse.com,
- kai.vehmanen@linux.intel.com, yung-chuan.liao@linux.intel.com,
- pierre-louis.bossart@linux.dev, ckeepax@opensource.cirrus.com,
- cezary.rojewski@intel.com
-References: <20261209-arizona-jack-remove-v4-0-a4873503303d@gmail.com>
- <20261209-arizona-jack-remove-v4-3-a4873503303d@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261209-arizona-jack-remove-v4-3-a4873503303d@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The Babyface Pro mixer controls keep their register index and their
+value in private_value as idx | (val << SND_BBFPRO_MIXER_VAL_SHIFT).
+Commit e9606148a671 added the main outs at index 992 and widened
+SND_BBFPRO_MIXER_IDX_MASK from 0x1ff to 0x3ff, but left the value
+shifted by 9, so bit 0 of the value now lands on bit 9 of the index.
 
-On 9-Dec-26 13:36, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> When jack detection is disabled while MICD is running, for example with
-> a headset plugged in, arizona_jack_disable_jack_detect() clears
-> ARIZONA_MICD_ENA and drops the MICVDD and runtime PM references itself.
-> That is only part of what arizona_stop_mic() does. It leaves 0x294 at
-> 0x0 on wm5102 rev A, leaves MICVDD out of bypass, and leaves the MICBIAS
-> pin enabled if micd-force-micbias is set.
-> 
-> Call arizona_stop_mic() instead. If MICD is already off, all it does is
-> restore the bypass and the rev A register, which is harmless.
-> 
-> The open-coded version came from commit 00053de52231 ("extcon: arizona:
-> Disable mic detect if running when driver is removed") in the old
-> extcon driver and was moved here unchanged.
-> 
-> Charles suggested not duplicating the rev A sequence, and Sashiko pointed
-> out the rest while reviewing v2 and v3.
+Writing an odd value to a crosspoint (index below 512) therefore sets
+bit 9 of its index: every later write to that control goes to register
+idx + 512 instead, and the control reads back as value | 1, until the
+module is reloaded. alsactl restore of a saved odd value does this at
+every boot. The main outs already have bit 9 set, so they always read
+back odd (an unwritten one reads 1) but keep their register.
 
-Thanks, patch looks good to me:
+Shift the value by 10 bits. The 18-bit value still fits.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Seen on a Babyface Pro FS in class-compliant mode, on 7.3.6, writing 1
+then 32768 to "PCM-AN1-ADAT3 Playback Volume" (index 168). Without
+this patch the second write goes out with wIndex 0x02a8 (index 680)
+and reads back 32769. With it, every write goes to index 168 and
+reads back exactly.
 
-Regards,
+Note for users: a state saved by alsactl on an affected kernel holds
+1 for any main out that was never written. The old kernel skipped
+restoring it, since the control already read 1. With this fix the
+write goes through and sets that main out to 1/65536 (about -96 dB),
+so those outputs come up nearly silent until the level is set again.
 
-Hans
+Fixes: e9606148a671 ("ALSA: usb-audio: Add input gain and master output mixer elements for RME Babyface Pro")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
+---
+v2 (Takashi's review of v1):
+ - sent with git send-email as plain text: v1 went through a relay
+   that added an HTML part, so the lists rejected it and the tabs and
+   spaces came out broken
+ - no stray text before the commit message
+ - Fixes: on a single line
+ - address in the Signed-off-by
+v1 reached only Takashi and Jaroslav: the lists rejected it.
 
-> 
-> Fixes: 00053de52231 ("extcon: arizona: Disable mic detect if running when driver is removed")
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
->  sound/soc/codecs/arizona-jack.c | 12 +-----------
->  1 file changed, 1 insertion(+), 11 deletions(-)
-> 
-> diff --git a/sound/soc/codecs/arizona-jack.c b/sound/soc/codecs/arizona-jack.c
-> index 5e888c40c6e4..ef235edc4d20 100644
-> --- a/sound/soc/codecs/arizona-jack.c
-> +++ b/sound/soc/codecs/arizona-jack.c
-> @@ -1393,8 +1393,6 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
->  {
->  	struct arizona *arizona = info->arizona;
->  	int jack_irq_rise, jack_irq_fall;
-> -	bool change;
-> -	int ret;
->  
->  	if (!info->jack)
->  		return 0;
-> @@ -1438,15 +1436,7 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
->  		info->hpdet_active = false;
->  	}
->  
-> -	ret = regmap_update_bits_check(arizona->regmap, ARIZONA_MIC_DETECT_1,
-> -				       ARIZONA_MICD_ENA, 0,
-> -				       &change);
-> -	if (ret < 0) {
-> -		dev_err(arizona->dev, "Failed to disable micd on remove: %d\n", ret);
-> -	} else if (change) {
-> -		regulator_disable(info->micvdd);
-> -		pm_runtime_put(arizona->dev);
-> -	}
-> +	arizona_stop_mic(info);
->  
->  	regmap_update_bits(arizona->regmap,
->  			   ARIZONA_MICD_CLAMP_CONTROL,
-> 
+ sound/usb/mixer_quirks.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+index 60ac92a1c..7614b73eb 100644
+--- a/sound/usb/mixer_quirks.c
++++ b/sound/usb/mixer_quirks.c
+@@ -2920,7 +2920,7 @@ enum {
+ #define SND_BBFPRO_MIXER_MAIN_OUT_CH_OFFSET 992
+ #define SND_BBFPRO_MIXER_IDX_MASK 0x3ff
+ #define SND_BBFPRO_MIXER_VAL_MASK 0x3ffff
+-#define SND_BBFPRO_MIXER_VAL_SHIFT 9
++#define SND_BBFPRO_MIXER_VAL_SHIFT 10
+ #define SND_BBFPRO_MIXER_VAL_MIN 0 // -inf
+ #define SND_BBFPRO_MIXER_VAL_MAX 65536 // +6dB
+ 
+-- 
+2.56.1
 
