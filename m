@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850769;
-	b=QDNndAqffspUVMh9ObMcneQ0ij0QdLbKeFkigoCgWrjYonJcxU+997m2MtAVl4+m+djy
-	 Wa1zbI2Kc4uI9X9VdvBD68xSBR2jkNX1SOiJ8Vtw8muNDGVRdq6cX41KX3yRQUxsn9yIG
-	 wBI3dUiJvzntQOaJGBXGtOl3x1HYozwUO9RGg5nAid+ey2o1tVaoxk6JaMK+7v9EB2F5X
-	 F4eg/W0LU0pBZSOVIWkcC069YZvEuC/K4q2R/XPVLDfDsXDn3sNcZYb7eIXqMba5jAcn+
-	 GU9IDvsyxd+mgQ0lRm7xiLa1hxIqDJg3bQ9vNz4CfJS5yPbO7l+7m5GjnVG7SlW2Zvg==
+	t=1796850965;
+	b=csz0Djey0fCZx06OWj5syaO9Y3YvVJCKN/T6qIafltlwQSnjKMIZemCyUe6/V+WWsvhF
+	 DQSC+F3bsytc5i4nS1g6msMQtSA9Bsdz84GMPNPb7Xi2Fy1ynDQOUz18SohtXS5mrszV7
+	 hqI8Hy7Y+9az29mQB4aW0xVJtMby/+AM3W2uR9wtXjeTg3HPl+eaCLop1BcIAEwXgm6yG
+	 SngX8fJHrAJgvRvfUqbPIg1M9pjfCy9hu3Oi5Fk3Gz6D7A96P8TEg6wh5/YWFQtYr2lZh
+	 WlbUaS1ki2VF9yKP0LNX3OkCV+RluMFXCf783G9CcJEw9LCZX/wYI84WndM1/8HCPug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850965;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fhzwgj49uoz7UCpEuLhltHZsBMr+lCsu5IIGYQGCmfY=;
-	b=H6ODSWMhsMUdMjlWBIyQVZw6ttL01rO0NSJzriykW5d8cRhbfsNBu4DPrT6EcTZbANrx
-	 /xGey0hMnlGWAnoLLSE1eSTcnr99I21p8oOZ5Zi8EXWO1bsUhKyHnVgf3JIYAsWn8ON0M
-	 aR4+ZVu48IbgHsa9i6tq+cUcKIddbaF7XMs/T4aM2qlfz+eZ5Fcvne/azDLxu0RcG6gpa
-	 8e0af3f4ktybXxFsVqwrCgBOS9FE/m6zGU1hMcwuWMjg+UtDoR3Yj3tO58qH/bnimyGAJ
-	 dphLzUrundbxotWv10DkDqcSxQKJPnxhMckJARjFQ/dxtA07+l1Jw7LpFcq7yqrMXkw==
+	bh=UFJjiB+9iyHyE6APjE17BJ308Q4WDwE41GhwRpLQx2I=;
+	b=MZfh6VtEI0KdBr9ss8f1km265f7m3vIto8QYuhUZSX3htPEKBRGpq47OqkIYso35NGki
+	 u4WLUPYgRDk0Uk2EShBZxg1XyFzp34QQaWLWfKj6tE19Bj3DKTIptqBpXNUWqvH6Kt1sg
+	 oH+0jGbPayVEh7RTY6OIFg0UIet49bBL5MEsXhnHPJ1zP/JMSSt/56bW4Ffps7MRQdudD
+	 nvCCkWP3XYxyguQUlw6TCEB87tQUfbM5ja/yURDmquycNnk/x+z4L6b5X6/yPzW1DS7XB
+	 ElBehoAM+NXasoFX0TydpbpGmETUPnmJW+qK7NNtEollmXXNC5siG4Yt4lg56eQO/JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAtX6s8a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coZsqpsb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35377606A31A
-	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 21:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E630606A31A
+	for <linux-sound@vger.kernel.org>; Wed,  9 Dec 2026 21:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAtX6s8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4738B1F0092B;
-	Wed,  9 Dec 2026 21:12:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coZsqpsb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3794C1F00A04;
+	Wed,  9 Dec 2026 21:16:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850768;
-	bh=fhzwgj49uoz7UCpEuLhltHZsBMr+lCsu5IIGYQGCmfY=;
+	s=k20260515; t=1796850965;
+	bh=UFJjiB+9iyHyE6APjE17BJ308Q4WDwE41GhwRpLQx2I=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NAtX6s8acUQn764WvWcVp5Z9S78TUvTFsoyeC6BYRHU+0uLrXFg3UVYWa07S5CrU3
-	 6nonnjhFciVEDCTbu5jmY9jPffk/tjsLvKdxgYtPpCfdvNE2clGV3WoHqemUY7D+nx
-	 TSqEUXiE+745uaWZa/dQOn5Y/Dl7YUlVArCpFUh0HHdYI1ubKZH5f5/fiQQ5Awaetn
-	 Lg01r2Tc1TA6E94EgnDZG2sPygbmaQXiPhF3e/rSUj1rqnqVoUTjOGiBq5MSvPMaOz
-	 qjYRwsskB4kfB1NHY/yNoBKZSnjAcGHc+T49KBLJzeb2FaONgINizYIBEOLqJjnjo6
-	 LAD45B6HmFPvQ==
+	b=coZsqpsbRzib3V7YKndBb5e8n408F5rvrmnunnZfG+QjBh2CMeHnoA5eFLcezOmiC
+	 XxanTmKksoydA7hVUr/D9aYF6LgPElT9y9cVaPhtmEujnNBXpr6Av1gD1y9nAdNGDU
+	 iZe1xMW8zQV1XS6r2+TfX2huL1mfyggPe8c/rGDKKe8tyOKBP7nJ6t+LTirMx0okrC
+	 I8wkd3xAosYQbB4z/cR98QjTFpXGjeQF2ygFVTvxxs2hMmVZsHf9/CtR6DKN9wZl+R
+	 /N43JJlOo30VB2tAA2p5woUoKlibZ0O8l/eP52kZZMukbk+n8VJrRRxILbh5fyLCT/
+	 wFcBc/BFC+KdQ==
 From: Mark Brown <broonie@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>
-Cc: tiwai@suse.de, 13916275206@139.com, perex@perex.cz, lgirdwood@gmail.com, 
- linux-sound@vger.kernel.org, baojun.xu@ti.com, k-lu@ti.com
-In-Reply-To: <20261209120843.810-1-shenghao-ding@ti.com>
-References: <20261209120843.810-1-shenghao-ding@ti.com>
-Subject: Re: [PATCH v1] ASoC: tas2781: Fix wrong config count used in fw
- header parsing
-Message-Id: <179683760803.65207.10264940401916848548.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:33:28 +0000
+To: Shengjiu Wang <shengjiu.wang@nxp.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261207114322.491638-1-phucduc.bui@gmail.com>
+References: <20261207114322.491638-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH 0/2] ASoC: fsl: fsl_aud2htx: Simplify resource
+ management and error handling
+Message-Id: <179684280915.65207.13567673868567982370.b4-ty@b4>
+Date: Wed, 09 Dec 2026 19:00:09 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,26 +65,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
- h=from:subject:message-id; bh=SCjHc7HskX5T5q8zKmDZLGNsmddR7qsng68yOAEB0mg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlj/iWW0z5NyvtgN1SdoP27jnHTjx7Y2I84c+2I2ULv
- r9cIS64saOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATeSfJyPDGMCX8sWfgv9Qm
- ni2ykk+//oyu5Ao2/n/c8vUbX6GaTzmMDB2yHwXEFP/I6E88ExRpOe/RvEeVdsUsD03n1qj9yFH
- 9xAwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1461; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=3+qpwL7D+hCxqv03lZIQ4qS0pWkujRFzarvVVN40qbA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIljwqeWrJaQ3lP7y2rkwtCj5ao1t685iSXGaTeZHTqG
+ dvrsNS9HaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiITA4jw2s7/vOCJ588ZfKf
+ L/mJ51s/J9uKBl2+k1YPe2/8KfX56MDI0NP1e5m6RNL8LlervRa1Ir3LsmVPHr+xV36veNhizwR
+ BHgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 20:08:43 +0800, Shenghao Ding wrote:
-> ASoC: tas2781: Fix wrong config count used in fw header parsing
+On Mon, 07 Dec 2026 18:43:20 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: fsl: fsl_aud2htx: Simplify resource management and error handling
+> 
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> Use devm_pm_runtime_enable() to handle runtime PM cleanup
+> automatically and simplify probe error handling.
+> 
+> [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: tas2781: Fix wrong config count used in fw header parsing
-      https://git.kernel.org/broonie/sound/c/3bb8ef711929
+[1/2] ASoC: fsl: fsl_aud2htx: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/22cebd48f093
+[2/2] ASoC: fsl: aud2htx: Simplify probe error handling
+      https://git.kernel.org/broonie/sound/c/697eead7a423
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
