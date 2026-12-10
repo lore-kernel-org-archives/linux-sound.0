@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796878476;
-	b=S/emAgngAxQKdvrhnHmG3Y7FdpO+NkUJMYaBvwXMNduuUlg8tyvSqI1SEWf09EkECL72
-	 TKGfaQz2nbZME2IR+yKVz3ARIH0pICJ/QgVqflKoDYmzUxfdnhllZQia/yHq2/EcMONEo
-	 ZIErs6PkbdsbCkQZ08lfA49qMHj+RFUjHS9exgdcewMkJns50uWa6ff+p+S7xoBQXxSwK
-	 TkJ+oZh6MImyrVOLflWPgIDQD9qCL2SmzEy649vSC8HydUP7ekgVOUzitk1ytLGakodOg
-	 Y/8jDxYlNbWsG/4lUeEZmJtKp8gOT0rsrUK4BLd+0mVzTvN/eScIG0pEoz1ZrRHLufA==
+	b=dqwnfsO5TnzORcG+ChZ9G4RJ3FNUtEI6H33IXFWw8xLmP5+CyMufs8jYPZJvpa1TD8qv
+	 QKuI4zJ1/xtxkrvjcX/3SekbPtUQi2nOnWayBrzeoakZHrJjpwo+XYbKcc0dwd5AKJdr7
+	 u9hrOVt3nXtb3cEXyk/U8HdmYXY8XI0d7Ol8No7dfDlvDuRwfRDyRnuoiCKO0uaZ0X1ms
+	 //LPYODGSrJDZa+zwj5ySIfen7Kd1kenre3y9g2sMhw1FZdJzQdMICa15RicxV3OPLbNn
+	 DN8zMzvmHttN9KwUz0Z+pYCZRLmLnMIDAIXW5V3dXFvavikDF96smtbhXBA6SDmejhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796878476;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
-	b=pMVXIDzOiNSOLKFLFEo34kHVNw82h9s0/0cQVHEpwYgRzJ45iN1IAq+/3jXOENV+BYa/
-	 XsOENwWibaL7J/hh8TpdAdQqGXgxeIB125YLEcPtUXRrQ0ZC/FHcJO7NGII3Fmv5LA2hC
-	 cDfynYFCswAlBqRcD3PGTeVlfTbp2OmV9T9hQdVCoxCKYELtf1Gyu8OyYhPv5IhgHC3Yk
-	 qE8wMl7bkc1EQPRQFWgX9Vo2PDQ+pL++AaNXAdZ6Mip9SG+i0mKrLdSOdYXKxlVyl8FE/
-	 nKU3nHSeZ5wTgybArNq8dfEvJY9Yehba4zzbnZ60p0l0U6e08CdTw7yk5px5Jrph+yg==
+	bh=g67WizFqWSDKJOCYN9xJj9u7rEh8PV01BiV9zf2UW6Y=;
+	b=QMwQApWWP1AP2xqPiSyAPNRkoBBvvLPlOvFrUkHRW54Frrmuj/aov6EIFUGtwwheh/Hd
+	 D4G9CUVbVwOd0IQJYcnNF3XJ4ZyJV3y6NoLGS+cqML7tqH5TbRCMQHwrjdqi939I8vNk4
+	 zfW3TbvRDyJjoovVgLQHHM+KfdAV3SAh8xLqFPbLTQJKbkmESdHA7hI8lCB4DIe8alWga
+	 DMeCvh3wv4qTrT9Nj98/X+mMrew4wLKFvdLK++tPpvbQHYaCoNB9eCaH269tQuJGlCkcA
+	 aSD/wS0NyjUbHBprn2FVJvz7RsIbO3BEdC1FU2Yd9iniBd5R7lXu+8qQ8WZnvWRHKBA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=tmLF9Ty8;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=2lGpJpwa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6467D606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84109606A33C;
 	Thu, 10 Dec 2026 04:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=tmLF9Ty8
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=2lGpJpwa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796878476;
-	b=u/DPisvIiaz9hHYhNVUNQv5uGJj4hopfTBGA3ComUj+749SxN1XS2LZiBsPTD0E+PAkI
-	 ANmZ1bp00WjuSs66shCrTYIb78L99LLj4oceYK8tA+yulvKOHcGBM96MOpzikXfEEe9Q+
-	 zovbBrTpv/7HHx5OrRHZDF/srvgJ9lBdhL+NqTCXNikf3m/cxh8yxSC41+X0Z9KyHUWzf
-	 liZy3MjQtOYHE143k4PXiXiwd2bs8rsl0JZKRTmjZZKR8F9L3fc+nANvEQhAlI4tZ3pdv
-	 qSvVaZxJu9ykz1qai6VF/n4nIEGz1eg5hUSq9IjxvgOV+gLm7qCHGSJE2l4E5oFAWkw==
+	b=rLLL5ddhDHUMv9g1VA2zpx0Ql4WvdYf/eYHxxz6rboIwvB2J/2PqRfaxx82NnPJOMuHO
+	 1s09J6fQyFNjb5Ipkd3/M/UHIc0BoVi0Goyi2ouT8RkwlDnR/ptMN8l47owkzKjgBI+Xz
+	 4pb/IPZXXwwku5gtSvuoe8A7A0a2u+C4QMd1V/WrMsNqCbWMMkFWPJvGyWehvBL2VI1AM
+	 YkE7j5UUJUVs8FRCrmjY7mHRgwpmDyasB5vDk6vcvy6pC1utJfODz5sp2hj0q95nrwjDY
+	 zmqzavSd7nPc4z2DCRw0K+rueDf5WGFROJ7LBc9wOCxsYo/KUaHn86Lb4xMliXfl6/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796878476;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
-	b=h2ZWJZMqS0IQPUXkmgXxWwww3V2q9de3MoSLZzAPsfNkXMmgtRc7KE2CLgFsIy+rAzvu
-	 Yp0YtaS3amp8+BXt4uagZSS7Y4LIediaSsyLpmGYY+yVreyQpXqRgF0pOj8N+8YOTmpJR
-	 eBoeSym7VbuGIRuhQLl422lbXlpPnOt7XAMgsycxZfUh7bDUwJXRg8TvFAO5hwkWENLbs
-	 L8Fm7Lxw8SFdTytZr35zy1Vr00Q0rUwfa1zhxbymJKJqrpyo9XkXwCIJK4n8GqFtHmI31
-	 YDFFN9N0zyt7sEnmKUwnB2bt01Ua/Opixpjk8Pk1iH8eUStdf2MPSLgfsMeBhCfKSlw==
+	bh=g67WizFqWSDKJOCYN9xJj9u7rEh8PV01BiV9zf2UW6Y=;
+	b=qjou90uRS7Miuao1t0S5b5T//1af8lhwug05iWDUoz5vk8tMI/qPf3+q99CQsRZ5vmpo
+	 HeRowu65+L0c8ZkNEprjFQMO3BYCKX5PNg289jFim4GHolSD2MTPB3wm4VxCS4CiuJUBh
+	 w2hn1lxQ3s6sW4/NFgI6aKnkT1Mf2pPlX7v8ZkiPZg9y80NoVmPMO3W6i+ESsbAHYOkD2
+	 buPhj5V17fpJf1GWBe/SPi7wG5mNiXXSw35ze8ijey6X+4ATkTu2NOO3doGqcSRevDue0
+	 ZDNgxlrmb7J7d4HUWa5u1YZJxQEAwHdJn1ANorurW4E1kpvAW7wF70q8cDZNnX+7O4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 536CF1F00A07;
-	Thu, 10 Dec 2026 04:54:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E9DF71F00A06;
+	Thu, 10 Dec 2026 04:54:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796878476; bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
+	t=1796878476; bh=g67WizFqWSDKJOCYN9xJj9u7rEh8PV01BiV9zf2UW6Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=tmLF9Ty8xumvItt6jbjtSABQZe3+ET51XidN+p62v5r92d6/itpLVYDT5wDZmgn87
-	 2C1xCypng1zIFhUsaMl8b10w7W7TCLop8gsOm0s4jwkStfVT01QYBcxFnVnxJi2VDd
-	 VE/8goyrm/KQxZVEqR0EgS7agE3z+e6d0Tp6U5O8=
+	b=2lGpJpwaJ3+vFnB+Ah6VWn0TGLOchEJFlWuQ/uyrjDPFZKW4aP/BVQXy4EpuqVnaz
+	 bHOvW6+Z4Q5mysoiQCGTLs8r2APzPA196/x8Gdg9Wyck3iQMGAYbWLasKob5RhI/CK
+	 GzNrmfea29MDq5+cTdTUYYcREpKfx8R5d21lPWF0=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEA8751DB7;
+	by lkml.kernel.org (Postfix) with ESMTP id 715EF51DAF;
 	Thu, 10 Dec 2026 04:54:34 +0000 (UTC)
 From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Thu, 10 Dec 2026 12:54:25 +0800
-Subject: [PATCH RFC v2 4/4] ALSA: docs: document the mixer_range USB audio
- parameter
+Date: Thu, 10 Dec 2026 12:54:23 +0800
+Subject: [PATCH RFC v2 2/4] ALSA: usb-audio: move fixed mixer range quirks
+ into a table
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -80,7 +80,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sound-rfc-v2-4-945612822bbf@linux.dev>
+Message-Id: <20261210-sound-rfc-v2-2-945612822bbf@linux.dev>
 References: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
 In-Reply-To: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
 To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
@@ -91,68 +91,377 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  zhanjun@uniontech.com, kernel@uniontech.com, 
  Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796878472; l=2848;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796878472; l=13084;
  i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=HfSD7Sqglv64XXRFRlSPgGHmf76/qTnA6r/xM6C+NeY=;
- b=WQDFXB5LJ4oTXmwthcitfHV0WJiOYtML4oLMDjvf6WrvLjaP/YnXZrQj4fCYhh4jDrpHY9x3e
- g+ZqWun6lVTBhxo1c0kXLk3pgCpfpMN2rt/8m41ztGKZGqS6OdNfpKl
+ bh=qcECbKTOv9hbx3zbW6UtKhVSLb5iH1xgvZALR6FuXPU=;
+ b=aJDiR7YH7SGZHJZNF6yPeE8zSULpTLb0sGxrTCcMxzF0tpZU9cmDo6mFrt/I5nbrC5XMWaNw5
+ fz/EqpVGHtLAJz0VKuPntlDaslEpmwM5pO5BZc+W2pnkZ3dXGm591ez
 X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
  pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
 X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
  with auth_id=712
 
-Describe the rule format, control matching and USB volume units of the
-mixer_range module parameter. Provide an example and explain how the
-override interacts with the built-in range and minimum-mute quirks.
+Many USB mixer range quirks in volume_control_quirks() match a device
+and control name and assign fixed minimum, maximum or resolution
+values. Adding another such quirk requires another branch.
+
+Represent these corrections as a table of USB IDs, control name
+patterns and range values. Use glob_match() so that plain names retain
+exact matching and patterns surrounded by '*' retain the existing
+substring matching. Keep the first-match order and use a bit mask to
+specify which values to override.
+
+Leave quirks that require conditions on the reported value in
+volume_control_quirks(), along with the existing microphone resolution
+quirk flags. Apply these before looking up the static table.
 
 Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 ---
- Documentation/sound/alsa-configuration.rst | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ sound/usb/Kconfig |   1 +
+ sound/usb/mixer.c | 279 +++++++++++++++++++++++++++++++-----------------------
+ 2 files changed, 159 insertions(+), 121 deletions(-)
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 689eccf6a592..c6bb702a5c4d 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2296,6 +2296,38 @@ skip_validation
-     The option is used to ignore the validation errors with the hexdump
-     of the unit descriptor instead of a driver probe error, so that we
-     can check its details.
-+mixer_range
-+    Override the raw mixer volume range of a USB Audio Feature Unit.
-+    This can be used for devices whose reported volume range includes
-+    settings that mute the output instead of attenuating it.
+diff --git a/sound/usb/Kconfig b/sound/usb/Kconfig
+index b4588915efa1..8e46bf822e31 100644
+--- a/sound/usb/Kconfig
++++ b/sound/usb/Kconfig
+@@ -17,6 +17,7 @@ config SND_USB_AUDIO
+ 	select SND_PCM
+ 	select SND_UMP if SND_USB_AUDIO_MIDI_V2
+ 	select BITREVERSE
++	select GLOB
+ 	select SND_USB_AUDIO_USE_MEDIA_CONTROLLER if MEDIA_CONTROLLER && (MEDIA_SUPPORT=y || MEDIA_SUPPORT=SND_USB_AUDIO)
+ 	help
+ 	  Say Y here to include support for USB audio and USB MIDI
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index cbc91746c619..05998d20a2be 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -28,6 +28,7 @@
+  */
+ 
+ #include <linux/bitops.h>
++#include <linux/glob.h>
+ #include <linux/init.h>
+ #include <linux/list.h>
+ #include <linux/log2.h>
+@@ -53,6 +54,128 @@
+ #define MAX_ID_ELEMS	256
+ #define MAX_UNIT_DEPTH	16
+ 
++enum {
++	USB_MIXER_RANGE_MIN = BIT(0),
++	USB_MIXER_RANGE_MAX = BIT(1),
++	USB_MIXER_RANGE_RES = BIT(2),
++};
 +
-+    The option accepts a comma-separated list of entries in the format
-+    ``VID:PID:IFACE:UNIT:min=VALUE``.  The vendor and product IDs are
-+    four-digit hexadecimal numbers with an optional ``0x`` or ``0X`` prefix;
-+    the AudioControl interface number, Feature Unit ID and value are decimal
-+    numbers.  The IDs can be obtained from ``/proc/asound/card*/usbmixer``.
-+    The value is in USB Audio volume units (1/256 dB), not ALSA mixer steps
-+    or percentages.
++#define USB_MIXER_RANGE_ALL (USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX | USB_MIXER_RANGE_RES)
 +
-+    For example, ``mixer_range=3302:12c5:0:16:min=-14464`` sets the
-+    minimum volume of Feature Unit 16 on AudioControl interface 0 of the
-+    device 3302:12c5 to -56.5 dB.  It applies to the master and/or
-+    per-channel volume controls of that unit, but not to other controls.
++struct usb_mixer_range {
++	const char *name;	/* ALSA control name pattern */
++	unsigned int flags;
++	int min, max, res;
++};
 +
-+    Overrides are applied after the built-in quirks.  The last matching
-+    minimum override takes precedence over earlier entries.  The requested
-+    minimum must be at least the reported minimum, below both the reported
-+    and effective maximums, and aligned with the mixer resolution.
-+    An invalid minimum is ignored with a warning.  Malformed entries are
-+    ignored with a warning when the mixer is created.
++struct usb_mixer_range_map {
++	u32 usb_id;
++	struct usb_mixer_range range;
++};
 +
-+    Overrides are only supported for ordinary volume controls with
-+    standard dB reporting and a range read during device initialization.
-+    Controls with device-specific dB mappings or minimum-mute quirks
-+    are left unchanged.
++static const struct usb_mixer_range_map mixer_range_quirks[] = {
++	/* M-Audio Fast Track C400 */
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0x0000, .max = 0xffff, .res = 0x00e6 } },
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "Effect Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0xff } },
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "Effect Feedback Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0xff } },
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "*Effect Return*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb706, .max = 0xff7b, .res = 0x0073 } },
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "*Playback Volume*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb5fb, .max = 0xfcfe, .res = 0x0073 } },
++	{ USB_ID(0x0763, 0x2030),
++	  { .name = "*Effect Send*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb5fb, .max = 0xfcfe, .res = 0x0073 } },
++	/* M-Audio Fast Track C600 */
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0x0000, .max = 0xffff, .res = 0x00e6 } },
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "Effect Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0xff } },
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "Effect Feedback Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0xff } },
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "*Effect Return*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb706, .max = 0xff7b, .res = 0x0073 } },
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "*Playback Volume*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb5fb, .max = 0xfcfe, .res = 0x0073 } },
++	{ USB_ID(0x0763, 0x2031),
++	  { .name = "*Effect Send*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0xb5fb, .max = 0xfcfe, .res = 0x0073 } },
++	/* M-Audio Fast Track Ultra 8R */
++	{ USB_ID(0x0763, 0x2081),
++	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0x0000, .max = 0x7f00, .res = 0x0100 } },
++	{ USB_ID(0x0763, 0x2081),
++	  { .name = "Effect Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0x7f } },
++	{ USB_ID(0x0763, 0x2081),
++	  { .name = "Effect Feedback Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0x7f } },
++	/* M-Audio Fast Track Ultra */
++	{ USB_ID(0x0763, 0x2080),
++	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 0x0000, .max = 0x7f00, .res = 0x0100 } },
++	{ USB_ID(0x0763, 0x2080),
++	  { .name = "Effect Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0x7f } },
++	{ USB_ID(0x0763, 0x2080),
++	  { .name = "Effect Feedback Volume", .flags = USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX,
++	    .min = 0x00, .max = 0x7f } },
++	/* CM102-A+/102S+ */
++	{ USB_ID(0x0d8c, 0x0103),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -256 } },
++	/* MS LifeChat LX-3000 Headset */
++	{ USB_ID(0x045e, 0x070f),
++	  { .name = "Speaker Playback Volume", .flags = USB_MIXER_RANGE_RES,
++	    .res = 192 } },
++	/* QuickCam E3500 */
++	{ USB_ID(0x046d, 0x09a4),
++	  { .name = "Mic Capture Volume", .flags = USB_MIXER_RANGE_ALL,
++	    .min = 6080, .max = 8768, .res = 192 } },
++	/* ESS Technology Asus USB DAC */
++	{ USB_ID(0x0495, 0x3042),
++	  { .name = "*Playback Volume*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = -90, .max = 0, .res = 1 } },
++	{ USB_ID(0x0495, 0x3042),
++	  { .name = "*Capture Volume*", .flags = USB_MIXER_RANGE_ALL,
++	    .min = -90, .max = 0, .res = 1 } },
++	/* PDP Riffmaster for PS4/PS5 */
++	{ USB_ID(0x0e6f, 0x024a),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -2560 } }, /* Mute below this value */
++	{ USB_ID(0x0e6f, 0x0249),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -2560 } },
++	/* MOONDROP Quark2 */
++	{ USB_ID(0x3302, 0x12db),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -14208 } }, /* Mute below this value */
++	/* Huawei Technologies Co., Ltd. CM-Q3 */
++	{ USB_ID(0x12d1, 0x3a07),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -11264 } }, /* Mute below this value */
++	/* MOONDROP JU Jiu */
++	{ USB_ID(0x31b2, 0x0111),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -10880 } }, /* Mute below this value */
++	/* TTGK Technology ECHO-A */
++	{ USB_ID(0x3302, 0x12c5),
++	  { .name = "PCM Playback Volume", .flags = USB_MIXER_RANGE_MIN,
++	    .min = -14464 } }, /* Mute below -56.5 dB */
++};
 +
-+    This option can only be set when loading the module or with
-+    ``snd_usb_audio.mixer_range=...`` on the kernel command line.
- quirk_flags
-     The option provides a refined and flexible control for applying quirk
-     flags.  It allows to specify the quirk flags for each device, and can
+ struct usb_audio_term {
+ 	int id;
+ 	int type;
+@@ -1148,7 +1271,18 @@ void snd_usb_mixer_elem_free(struct snd_kcontrol *kctl)
+  * interface to ALSA control for feature/mixer units
+  */
+ 
+-/* volume control quirks */
++static void set_mixer_range(struct usb_mixer_elem_info *cval,
++			    const struct usb_mixer_range *range)
++{
++	if (range->flags & USB_MIXER_RANGE_MIN)
++		cval->min = range->min;
++	if (range->flags & USB_MIXER_RANGE_MAX)
++		cval->max = range->max;
++	if (range->flags & USB_MIXER_RANGE_RES)
++		cval->res = range->res;
++}
++
++/* Apply special range quirks before the table-driven ones. */
+ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
+ 				  struct snd_kcontrol *kctl)
+ {
+@@ -1169,70 +1303,6 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
+ 	}
+ 
+ 	switch (chip->usb_id) {
+-	case USB_ID(0x0763, 0x2030): /* M-Audio Fast Track C400 */
+-	case USB_ID(0x0763, 0x2031): /* M-Audio Fast Track C600 */
+-		if (strcmp(kctl->id.name, "Effect Duration") == 0) {
+-			cval->min = 0x0000;
+-			cval->max = 0xffff;
+-			cval->res = 0x00e6;
+-			break;
+-		}
+-		if (strcmp(kctl->id.name, "Effect Volume") == 0 ||
+-		    strcmp(kctl->id.name, "Effect Feedback Volume") == 0) {
+-			cval->min = 0x00;
+-			cval->max = 0xff;
+-			break;
+-		}
+-		if (strstr(kctl->id.name, "Effect Return") != NULL) {
+-			cval->min = 0xb706;
+-			cval->max = 0xff7b;
+-			cval->res = 0x0073;
+-			break;
+-		}
+-		if ((strstr(kctl->id.name, "Playback Volume") != NULL) ||
+-			(strstr(kctl->id.name, "Effect Send") != NULL)) {
+-			cval->min = 0xb5fb; /* -73 dB = 0xb6ff */
+-			cval->max = 0xfcfe;
+-			cval->res = 0x0073;
+-		}
+-		break;
+-
+-	case USB_ID(0x0763, 0x2081): /* M-Audio Fast Track Ultra 8R */
+-	case USB_ID(0x0763, 0x2080): /* M-Audio Fast Track Ultra */
+-		if (strcmp(kctl->id.name, "Effect Duration") == 0) {
+-			usb_audio_info(chip,
+-				       "set quirk for FTU Effect Duration\n");
+-			cval->min = 0x0000;
+-			cval->max = 0x7f00;
+-			cval->res = 0x0100;
+-			break;
+-		}
+-		if (strcmp(kctl->id.name, "Effect Volume") == 0 ||
+-		    strcmp(kctl->id.name, "Effect Feedback Volume") == 0) {
+-			usb_audio_info(chip,
+-				       "set quirks for FTU Effect Feedback/Volume\n");
+-			cval->min = 0x00;
+-			cval->max = 0x7f;
+-			break;
+-		}
+-		break;
+-
+-	case USB_ID(0x0d8c, 0x0103):
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-				 "set volume quirk for CM102-A+/102S+\n");
+-			cval->min = -256;
+-		}
+-		break;
+-
+-	case USB_ID(0x045e, 0x070f): /* MS LifeChat LX-3000 Headset */
+-		if (!strcmp(kctl->id.name, "Speaker Playback Volume")) {
+-			usb_audio_info(chip,
+-				"set volume quirk for MS LifeChat LX-3000\n");
+-			cval->res = 192;
+-		}
+-		break;
+-
+ 	case USB_ID(0x0471, 0x0101):
+ 	case USB_ID(0x0471, 0x0104):
+ 	case USB_ID(0x0471, 0x0105):
+@@ -1249,64 +1319,29 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
+ 			cval->max = -256;
+ 		}
+ 		break;
++	}
++}
+ 
+-	case USB_ID(0x046d, 0x09a4):
+-		if (!strcmp(kctl->id.name, "Mic Capture Volume")) {
+-			usb_audio_info(chip,
+-				"set volume quirk for QuickCam E3500\n");
+-			cval->min = 6080;
+-			cval->max = 8768;
+-			cval->res = 192;
+-		}
+-		break;
+-
+-	case USB_ID(0x0495, 0x3042): /* ESS Technology Asus USB DAC */
+-		if ((strstr(kctl->id.name, "Playback Volume") != NULL) ||
+-			strstr(kctl->id.name, "Capture Volume") != NULL) {
+-			cval->min >>= 8;
+-			cval->max = 0;
+-			cval->res = 1;
+-		}
+-		break;
+-
+-	case USB_ID(0x0e6f, 0x024a): /* PDP Riffmaster for PS4 */
+-	case USB_ID(0x0e6f, 0x0249): /* PDP Riffmaster for PS5 */
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-				"set volume quirk for PDP Riffmaster for PS4/PS5\n");
+-			cval->min = -2560; /* Mute under it */
+-		}
+-		break;
++static bool apply_mixer_range_table(struct usb_mixer_elem_info *cval,
++				    struct snd_kcontrol *kctl)
++{
++	struct snd_usb_audio *chip = cval->head.mixer->chip;
++	const struct usb_mixer_range *range;
++	unsigned int i;
+ 
+-	case USB_ID(0x3302, 0x12db): /* MOONDROP Quark2 */
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-				"set volume quirk for MOONDROP Quark2\n");
+-			cval->min = -14208; /* Mute under it */
+-		}
+-		break;
+-	case USB_ID(0x12d1, 0x3a07): /* Huawei Technologies Co., Ltd. CM-Q3 */
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-				       "set volume quirk for Huawei Technologies Co., Ltd. CM-Q3\n");
+-			cval->min = -11264; /* Mute under it */
+-		}
+-		break;
+-	case USB_ID(0x31b2, 0x0111): /* MOONDROP JU Jiu */
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-				       "set volume quirk for MOONDROP JU Jiu\n");
+-			cval->min = -10880; /* Mute under it */
+-		}
+-		break;
+-	case USB_ID(0x3302, 0x12c5): /* TTGK Technology ECHO-A */
+-		if (!strcmp(kctl->id.name, "PCM Playback Volume")) {
+-			usb_audio_info(chip,
+-					"set volume quirk for ECHO-A\n");
+-			cval->min = -14464; /* Mute under it */
+-		}
+-		break;
++	for (i = 0; i < ARRAY_SIZE(mixer_range_quirks); i++) {
++		if (mixer_range_quirks[i].usb_id != chip->usb_id)
++			continue;
++		range = &mixer_range_quirks[i].range;
++		if (!glob_match(range->name, kctl->id.name))
++			continue;
++		set_mixer_range(cval, range);
++		usb_audio_dbg(chip, "%d:%d: %s range quirk: %d/%d/%d\n",
++			      cval->head.id, mixer_ctrl_intf(cval->head.mixer),
++			      kctl->id.name, cval->min, cval->max, cval->res);
++		return true;
+ 	}
++	return false;
+ }
+ 
+ /* forcibly initialize the current mixer value; if GET_CUR fails, set to
+@@ -1473,8 +1508,10 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+ 		cval->initialized = 1;
+ 	}
+ 
+-	if (kctl)
++	if (kctl) {
+ 		volume_control_quirks(cval, kctl);
++		apply_mixer_range_table(cval, kctl);
++	}
+ 
+ 	/* USB descriptions contain the dB scale in 1/256 dB unit
+ 	 * while ALSA TLV contains in 1/100 dB unit
 
 -- 
 2.56.1
