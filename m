@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796868489;
-	b=k1luwCdIXMPwAg9/H5JUU2CPCJPZLdHKEO7yFVKppdVaBX54qFlcIH+JrcQsrJ7GFPVM
-	 9XlP+kD2Z+i4ZYBNTBRuQL/OzubeXIrR1sGYeU/CgvDuKkTYiWb4zWwxrnLcNa0ETuUjF
-	 8DZ4E6Vhxe24vhWvuVYPZICopNSOXFFR8WkDeG0vmnkUnBK7N10quFS8APBwDidpPHGP+
-	 k3qsjGGuU4MVc5iP4e2XWIfOp3HX9LOmpexue/W0A6X5bHBfubdYwseupuichYFv3UVsN
-	 dALYQuV9ULhSQvzbpWtnFQXMHCAJZ/wJUgSQEMWI/60Cqh3/zRl9rh3wsHhKEYkqNtg==
+	t=1796869410;
+	b=GRT+3U3kLDnFrF6RRsh6yo/mUrZU+46auM7BBd2h/PUiRxTLnJJmOUm2rI4ht0PNODhq
+	 T/E8fFg22iG+RKUACT61JWtyvNfMa9HCgosgmwhz4AqqAnKVF4sUimHFebpX0P2TK8eXa
+	 7fEiW/DpFzmIc62uErwgLS8EYl0gTetJmv5xqfd3vavay74rdBjOz+xx8GwObEet+8LMn
+	 2MC2vrH//wTYJzhZSWpiYHSCOgHUkujQrF8ju/94AWLTIEqbxlaGIfx3GObZoT4cmR6/r
+	 3XjXrgjZW9NDLg1a7kZ/t/1oj1frSAvn3Am/vH7ydOz0BgB1DbKDmBHDCnzT73b4N7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868489;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mS8ESZjuoHeDytGlsyFcs5QT1sSxVfW2oeiO6d2cgoA=;
-	b=YWXRGiPicf0l9i7xF3m7TJ8kIQv0W+JPVJ7JDmLmDspLM1Y9++n1o0vd+XAFNQTRtEdc
-	 jOD+ETxdFyfu/RH04eV6KXA9yEYpPdlv2jBs/KPXSApY01bHo2OXqlZMwYFeU6AhiL5pb
-	 8Ds5uoyyyrHOeqVOFGuuRGPby7a7lrk8yiCC2PIw+N687m6XZIs9dekDUZY+3fMWPuj6p
-	 anvV9Jg4oNkdqcACl9W7umw4ZRTEN7EtoxojvkUS+wy6fZ9g/rbEkSt7AKP8XotuJdAs0
-	 15UPJfPjSEbwjR4Z3sMYYwQJ7VSrjx4iQkUSoTyJBABkcql8s6qSgBmj8wJwneU6IbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869410;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	b=yR4urTdKYBmL7cVC5/zw0AZd5e9ghTmsSfe0GPWXYzr6uaaxNJUBwTtHeyW7E5IQfkhn
+	 4dLq2FtZ4mfGMpU7EacyyCGNL6aTJpOGOdk/oVMtBuAL6X0iETb112NgRoOll2JlXDA0n
+	 krXEM1EIYGI0a0LVpRDZkyaOd1519lYJtB4/+NcdRYiYKDvpeL7bgaysWGph42ZxlS7lH
+	 hH+3rSOWHMHJcvTLedT/n7bBnF2T8yB5Yju+R1mhG0VlnHc95gITGKV6RsT5qOZdX3Gbv
+	 Z8YVK/lFJu4i4fsR9i2dHNJq+YkSQrwE/bD3rMjXyHuDqLgeOznWX1/Jf76SI7RTGZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="DhG/j6uo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.1
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010001.outbound.protection.outlook.com [52.101.69.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BWkT/Bx8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F3F606A323
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 02:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F3F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC98606A32D;
+	Thu, 10 Dec 2026 02:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=DhG/j6uo
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AMMVB55Cy79jSiMxa7//VglfiE+jfygeGAESfjxt8ttiswKiUv059fG0Z9lTf/IiIEktI9DYsNC/BIgknyikYB25PX/MRm1fSi0HdU6YfVt1nif0AsivtnTAHlw7Itt4paK+I3jiB44VfXAZeNcJteOxIr8ycvWSAjWQ7Ly+qnmLZkKj6fVhzAnOD7QqpE96DZAM6QtYprvsn9FVDEp5Y98TamZRuoJ0qoHj1szz1W3xJFlvvKb8P7YP7iTu0unmvSh/KALnXJlBhY6F1kfnM5+a/IsiIo7Jp6uxpwLIPGuLdHO0TECRPpzzj+JYS3uyMEdY3f05bmF4rXDhbQf8vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mS8ESZjuoHeDytGlsyFcs5QT1sSxVfW2oeiO6d2cgoA=;
- b=vO8qPLi8im7k3Xlq4L7o+mmCSmPiv8ykICLWiEl49OSob6EGqLV35qpbCbZc1AAWP9jOLV7Ct7ZsGWkErxZnnmT8LUIK4RdHoisrSgrw1aoOWqUdBzjXaLOMbV4WUVZpOyxWcs+wbzeAAXpKIKd4LV+Q85BhKbm7QygGgd2C+Xj1TB2gs51AgsKcj8hZcA4bIfeTWe+rG2LwJJ4cShFQr5ML/ivJb7gxzLh2k/CJ030hQXkoqStR5ntqSO0ZCxZ4uhiQ/4blBTMeriXpn5eYEZrLMvxyCuJlQgE1T2Oz8dJt7rB2aGluwYuo9hjKeT2BZsGA3d2QYWuvT3bGhWKYhQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mS8ESZjuoHeDytGlsyFcs5QT1sSxVfW2oeiO6d2cgoA=;
- b=DhG/j6uojUtCGssphkIkkkOIgB2qQrgIzXinzT9AXImkF0dg4/uek98ngUs08gSjQz6Ne3vr/VRoTKrPcH44zpBjcYdXXtk4RlpUh/qYsxoC0skcMRfat1Yq5ZHS8bRfz0u+Mdri8xg38roGXwADVkYPLjc8BAwwJjRSGsDm5AVjV0XDbLjInkaPkjmzJVZAltICjmtFwDPaa0SBni4zcElQXnwRNJNItytJsukzVJ4HUfEpjFnLPaAUBBKd7Iz9poLOqeeO7uWwiSAxgGOD1iSUMp3LlqT6dBI1Tq9JrLPuxR6kBTNmpEjIT92kP2TaXV/h2ib6hB1y6WHvzTLVSw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
- by AM9PR04MB8505.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 02:08:06 +0000
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:08:06 +0000
-From: shengjiu.wang@oss.nxp.com
-To: shengjiu.wang@gmail.com,
-	Xiubo.Lee@gmail.com,
-	festevam@gmail.com,
-	nicoleotsuka@gmail.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-Subject: [PATCH] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
-Date: Thu, 10 Dec 2026 10:09:57 +0800
-Message-Id: <20261210020957.2465166-1-shengjiu.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR06CA0230.apcprd06.prod.outlook.com
- (2603:1096:4:c8::21) To PAXPR04MB9351.eurprd04.prod.outlook.com
- (2603:10a6:102:2b6::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWkT/Bx8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796869409;
+	b=HB0ZURLlYoGK3kUMpqmkjkFtUe2dnWDseOWK54LJhjmgtDkJaZVSA7jj89WRImqiVh/y
+	 4fiphFgzqg1NcPjDRd+GdxB3bAx8FdbfTgeI+yPJArskRSOB+4hIEBj1SeHRKdhBbD9Ih
+	 lyYrdL9U2TYrv6a3BUF4if9JZPs5D9e1b781znLndfIMRUZabv/42TLv0b03tL9/XdEt9
+	 eDqCScDXF+zOdHSKMoF14o9rvRs6Qqpjb/wG4ii403Jojd8Fui0nl9+l/F4IwEXkMgXCP
+	 LjutH+7LjsZZcUWighWsPkutS3qOc3AuO9J78PsJ7N494r9KmFPvi7GEnyWPuz4o49Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796869409;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	b=QBl/j4dlyxQJJlSm2zqtZ7UNJfAiP+Aqc29tDpuzG9HQmmdHxQUOSIYfhLCc+eJj8m0n
+	 /UAkMHURNKhrlJNUUx7LNQapzIs5O78lZgTJQzEW/aMDARY87cUX1AunftH4OtoiZjb+q
+	 HN9Nwjspgjy8oq/qJ6ne8n7QbCIMc2rDV2J8mnNQoKTEHjfUezNPlXEoc1IfNDpmGiIgR
+	 YyiRPFlV+3ITWdZfO5dBJ35sQ7C2DCJtfwEQ1Bn0bTSdWVA6qe676SuWCrGZzQ6DqlSvk
+	 /HOGTtohviTKF1fv6Wqp6hR2R6vvPw8Ngp6y3S0gz2uq5V2i0gHPNj5Ti5eNXTKd9Dg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 850311F00A07;
+	Thu, 10 Dec 2026 02:23:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869409;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BWkT/Bx8usFUIYvzk4nbWs8Dh9/8GobzNeKhZg/MZr174CciC2EAfDUgLbE+H02Zv
+	 ULuyBt9JYkzcLAw1kZTof9j6RLhQa0HMgKXJip9zWeG55nJip/adVWw8eRbn7H9voI
+	 sG26IQdTE5JEb0Aqf0fhlu/pgFyhmGjZ8m7wgRx2DhNNEeyUTmkpjeRsaAuF0YEbGA
+	 q0JT3P4YxIAwvp7/iWihLeWhnCo87/1kfn9oBk965Cqnmi9fNWdVxMAOp8J7wT2JWF
+	 SldpgTEN232IrqrdMUILdQC6iU+C6U8FckFmysRMZ8DBRSJJp/gu014HX6G058fW/h
+	 +2/Zhg24U6mFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1569351D1B;
+	Thu, 10 Dec 2026 02:23:27 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Thu, 10 Dec 2026 03:23:26 +0100
+Subject: [PATCH 2/2] ASoC: cs35l35: Fix classh-bst-overide node lookup and
+ duplicate read
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,104 +83,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|AM9PR04MB8505:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 458dd869-564a-4b90-9bd3-363a257fbf1c
-request-id: f8a8ec65-a633-418a-8c27-08df56626df4
-X-MS-Office365-Filtering-Correlation-Id: f8a8ec65-a633-418a-8c27-08df56626df4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|376014|7416014|23010399003|1800799024|11063799006|261009221227099003|261009223027099003|921020|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	oWlDZ24r5LS7Fvsk3ZNYGQxSu/JOOPjby1R26zeJ++vTT9RB8XdoM8IeimsLPQS/Le9uiYArChF68aYA8BHgeWg33fvBwiY5l6DFY5G4fch5OxE/2/REpDvubbVBt5XWK7ZrSv5JfXMib48a3pkcwDSf0vPsQ4rlMd7bc80zWAhaVgko7QlY4cIVSrckzumS0xklcmRB3OAiHhDVdmfZM5d4en+fXksM4WetV+9UNrQwHz2+laqev3nkyFql5nVW5yCFi2TyYtH2eAgRsoKy56lnR4SfWRUngDqHUYRV4EQVtS+NTCCLxJf8WyvZy6FSSVCZWp3Dcp3BR7hIen+nL/U+djiFcNAfpUHK7ClVWUkpr4Nxm8OG0856bl6nQ6FumXfhcvCmPpUTIqYvPb+pYBywEqVnqwmWgp660Vp8iP+uKW7LwdWcPwKz74yNblA3fWT0s+jLBi4gGFIdL0mxw2Pk34VsBAAe6DBrLc2DTomeY/J2NoUCbgy3Jp2knWPMyPMUuZBI8HkmxGDSg7wR/V4TB2M5rBNAmF/nwcSF/Wc5SZWJEyxkjp1nI+SkBZj+MEGqFkbMA1zdSdXDyQRByr9lRPNTLs3Zjq4BgVROTpRID19lylQY8uBE9kz8eBq4fdObIdRW0ZCI/lBtCFiAeGW41MaJnUnmmdWHqIJnhNXxk3CTIhH7QcJ3E6srUJbAB0YutvGTmO/MmLNdlHJN4w==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(261009221227099003)(261009223027099003)(921020)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xYvnJNS3Y134NhKenE8Os+hqDM74JiaRn2r+VfyqfCisZ8htLFVeswNSmjcZ?=
- =?us-ascii?Q?Ju0XCIqQJ9cw+HNonWaNlIm4AAHLCdele8KSI3hb2bWZn3FL2o7Tfz41hW1x?=
- =?us-ascii?Q?eqtVL8lTvzQu5idiyi/BNXAUNAMaE83vqTjXISNVr7A29rKEMJg6tZeZDu+A?=
- =?us-ascii?Q?1y9lGKmGpyC0fkuXcLIkqSZUiW+6uxuuytKq2OyQh/Dv/MwME5oC84BpYdMp?=
- =?us-ascii?Q?+acWSZ6NB7xZK7e3hF4dhXCbKMT5Eho8l4P4VxoVgY+2ZvmUt9Riw2DNUYhy?=
- =?us-ascii?Q?OZESsp356SWfwJ4SIAGDIeVjW3s6Ihi6sfd1L2FApSKVoY0ySIU132rpJJwh?=
- =?us-ascii?Q?IEJrgavn+/4KpLwcaiAtJnKVPegx/OB895GYD+Iyk+5lh63GFO5JAGIxVids?=
- =?us-ascii?Q?tD04J582D790G0wGe3gdj7aj40EvIisCYVRFY1dCA+91er8GUll27FYwEdcq?=
- =?us-ascii?Q?pX92KNMHH7t5FkKqxdcqlACqCII/XyOA+QfnWrAtmkmgAHwwVf0x0Zk0ShIM?=
- =?us-ascii?Q?akUhIAGb9Qj2XF0+9bXCvb//UTcgB2o0RwuCNhMpgE42feUcE3frUNGI34QW?=
- =?us-ascii?Q?T8RIwR0TObuybMFPFpdkicGSoZeSot5+ZJ9h+wAs91nU3GgOfLKSJ1tBZWmu?=
- =?us-ascii?Q?sh039lWKLtWdFzlTyiDPUG9Hr2iUwR9mGAp1zh6h4dXM90zigWBb8jwL3AyL?=
- =?us-ascii?Q?EazunR/EMq2Y+osqr0/Nuc2XTWuM4fSo2v3OUESjEJzlKTsmMC9ZvluY4KtD?=
- =?us-ascii?Q?1q6PY06yudelF6TKS66CLg5jXiAaLktJGQ9vfgWp5dN0T2mT7qzPVGmSw5h9?=
- =?us-ascii?Q?jW6sZm/GzW495TVdmPn+qwdttbfvKZI0AjQYIasD977MMz0gy5ZQ9EMuIONM?=
- =?us-ascii?Q?LxoHTirHCw8xJZSYUVaSoE8gzX8Hl9NfKujgdRx+Lp3j9q0hwmbrYVjrXwy/?=
- =?us-ascii?Q?KLS2zWWwWh1pI0tSjmSZq/fdNy/ZbnMkjfYo1e2TizMIFK3ctg9pun0/XcZy?=
- =?us-ascii?Q?IAj5R/Q3H3plKUafINtkruShWQAddnkRJ0JJ9nkZ4VnOrwz8ETlyqHqpMLDf?=
- =?us-ascii?Q?D+CGEWB0D+niAVZkPf9cm/pwwPrMCcEhSLRWkcSjX/1i2dh2FH6lm8qEzZk4?=
- =?us-ascii?Q?o4hODlYoQuphRzPuQ1mDsjm/Ntxo3vPWsl0zLJypBdOHlyrx0FsD0u5zsVwU?=
- =?us-ascii?Q?duBYJ9+mvXCya29OWNUGyQC8ClwaWc1LeI/DmL56o8KCIjOKfsi+pBJpfEMj?=
- =?us-ascii?Q?7xJSb7hvHajxnPm5lUJHY9Djw2uaYYVzQ5110uKYxoevxc0SD+jvHdxgiVw5?=
- =?us-ascii?Q?qqnR+3Wx4RbneLaGzmMuEecjRMDpnRTwSG2z5mn3MTG+y18Vy70tgMDRO1QQ?=
- =?us-ascii?Q?nF/mGKfsZRCo/awrUW8F9NiD9Asr1tNNhmf3PK75fdF9GbfEyL2sOShPhYbR?=
- =?us-ascii?Q?UwqfoM7vp5F/Iz8fuPh3K6Txnif9etCcwyjTKCXy3cUX/7RXnsz4RmZD5MiA?=
- =?us-ascii?Q?RYhy7rWDq50vp9uUwJOIkSCJ9wHW7DSjUhZQRqUZyynEinJAFb/kigZKLOdn?=
- =?us-ascii?Q?Y/h7g1MrZDpIonBp7AGK05+WFVA7hpkPhDueuaR2czK2nkVfwlkk0sU83NHi?=
- =?us-ascii?Q?4zxmvRkbEq5/huCyJf9yt4bt8FwzhnxXLodwGQ6U21zq7uUwgpuHUajrRyiT?=
- =?us-ascii?Q?euat4AwJ63+lLIx+ypPF2u5hPaga8DiqN/l+51JgxuMhXgGJs9/2nI2wNawR?=
- =?us-ascii?Q?shBvnOePkB9n62YSpZAsPsuZDAnOI98tPY6Pau90H6HAz8QEdvlvN7p/WdB0?=
-X-MS-Exchange-AntiSpam-MessageData-1: 6RQ1T3O/AjM9WA==
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8a8ec65-a633-418a-8c27-08df56626df4
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:08:06.3397
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ALX0iZFu7InP6TZU9w1++EY7/Xrg3XB1v3W5EqYCqA3s8OIRSTxdjpOMWrot6NH1WO8DhFQVv52gDuRo2o6Kettaoh4AvvaKdU7KhQK5f6rbVqbvPJxC128GA+dNrg8G
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8505
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-cs35l35-yaml-bindings-v1-2-cbfa4f687c12@proton.me>
+References: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
+In-Reply-To: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
+To: David Rhodes <david.rhodes@cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796869405; l=1496;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=f3LxowWdNHxqVIQXUpIefA+c+rVxsRKMOxaWDH2nrAg=;
+ b=hkKp7eS8VsvydxpmYNGF3Pzdm0vjiZlb+HugSlYkN0VBoIZO/POrkczYaxTqqX7Je0oFehEN7
+ Z46yVBvXE02DCwybg/H2VKnUqTt719tuzCpQifTfVXAMQTFZjZld/H4
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-From: Shengjiu Wang <shengjiu.wang@nxp.com>
+From: Devon Openheim <devopenm@proton.me>
 
-Runtime suspend disables the SAI bus clock before putting the regmap
-in cache-only mode. If the interrupt handler runs in that interval,
-its volatile status read can reach the hardware with the clock off.
+cs35l35_handle_of_data() reads cirrus,classh-bst-overide from
+the parent device node (np) instead of the
+cirrus,classh-internal-algo child node (classh) where the
+binding documents it and where all other Class H properties
+are read from. As a result the property is never found in
+normal device trees. Read it from classh instead.
 
-Switch the regmap to cache-only mode before disabling the clocks. The
-regmap lock serializes the transition with in-flight register accesses,
-and subsequent status reads fail without touching the hardware. The
-interrupt handler already checks those read errors.
+Also remove the duplicate back-to-back read of
+cirrus,classh-bst-max-limit, which read and assigned the
+same property twice in a row.
 
-Fixes: 2277e7e36b4b ("ASoC: fsl_sai: Don't use devm_regmap_init_mmio_clk")
-Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+Fixes: 6387f866a2cc ("ASoC: Add support for Cirrus Logic CS35L35 Amplifier")
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- sound/soc/fsl/fsl_sai.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ sound/soc/codecs/cs35l35.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
-index 606ec7259608..ae4e860a0654 100644
---- a/sound/soc/fsl/fsl_sai.c
-+++ b/sound/soc/fsl/fsl_sai.c
-@@ -1928,6 +1928,9 @@ static int fsl_sai_runtime_suspend(struct device *dev)
- {
- 	struct fsl_sai *sai = dev_get_drvdata(dev);
+diff --git a/sound/soc/codecs/cs35l35.c b/sound/soc/codecs/cs35l35.c
+index 33b6bca40..00e15437b 100644
+--- a/sound/soc/codecs/cs35l35.c
++++ b/sound/soc/codecs/cs35l35.c
+@@ -1318,15 +1318,7 @@ static int cs35l35_handle_of_data(struct i2c_client *i2c_client,
  
-+	/* Block register access before disabling the clocks. */
-+	regcache_cache_only(sai->regmap, true);
-+
- 	if (sai->mclk_streams & BIT(SNDRV_PCM_STREAM_CAPTURE))
- 		clk_disable_unprepare(sai->mclk_clk[sai->mclk_id[0]]);
- 
-@@ -1939,8 +1942,6 @@ static int fsl_sai_runtime_suspend(struct device *dev)
- 	if (sai->soc_data->flags & PMQOS_CPU_LATENCY)
- 		cpu_latency_qos_remove_request(&sai->pm_qos_req);
- 
--	regcache_cache_only(sai->regmap, true);
+ 	if (classh_config->classh_algo_enable) {
+ 		classh_config->classh_bst_override =
+-			of_property_read_bool(np, "cirrus,classh-bst-overide");
 -
- 	return 0;
- }
+-		ret = of_property_read_u32(classh,
+-					   "cirrus,classh-bst-max-limit",
+-					   &val32);
+-		if (ret >= 0) {
+-			val32 |= CS35L35_VALID_PDATA;
+-			classh_config->classh_bst_max_limit = val32;
+-		}
++			of_property_read_bool(classh, "cirrus,classh-bst-overide");
  
+ 		ret = of_property_read_u32(classh,
+ 					   "cirrus,classh-bst-max-limit",
+
 -- 
-2.34.1
+2.56.1
+
 
