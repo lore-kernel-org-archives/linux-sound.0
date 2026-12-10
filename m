@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942386;
-	b=eMqSWCH0rRGJn3fk1uZO6mu3hueZ14lbnJ6A9WI3Z4TW+P50EOW2wURxz8tjOVQTt4sX
-	 8UWwU52akBUk44ANb+rUW20vgQ31YB0U620O8FZaz2pblLaxuoICWsMzVgBFvFNMvMNdI
-	 3151OekneL8WzssTBCogqactV5YtmRui0R3zbxBL0eLPUnT7zkQ+Pyfo2kvRghqFdjCcB
-	 khuv6GhlBqtVQ6O7n/YmtyWd4B7LKeVINgAbJxIjUjbl0/Rg5KtHNwjBfZc8Hei5qhrJc
-	 MsedVAF2ifE9yYpLopLDC/stQWALjOA6mBRYyVhUCMk2DvC5AOKcnC0Amz05qUwoJJw==
+	t=1796942389;
+	b=HvsfopmoXk1L9Ksh5zOfyYzJk1uzCbfBdifwH/NnEj0EPUKJouwlf8ankykE2+2sREoh
+	 fD+OcAhauMh6kZec0GG5AICQPSFQuT6x/N5qiq758kN0ylsk4TpynCEW1BHmI7ET5LGFo
+	 KIFguMEFFZ2VCSRmynrqjwdnzSQc1eNNHf+jZUCYfgc7L1vuotGCPJjUqk5U61T7mmTby
+	 Wl1GCdwM+QtLJm/iFM/qMUDT50df0s4ty0EJLVaFHROup1fu5iuTsLnwuRJKwZTPa3MCV
+	 VObHY9i28FsMJa6WuFHMmGUV9YF19jRW3tYNwUQojyxwnnLYPkfs41tnwjJPhSNmEfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942389;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=tUwgUIJQJmP4Lqk7XOX2NoVXr/KFpwSeOtobLXnwvVw=;
-	b=UvvrhnJEtPPHSO3sdq6VCsmp5pP3AkxHvakf8NcWpA93u3e9f093RXtKeXJYGCjqGss1
-	 DL+u9Kbzp3lCv7zCWiGuT14jKrM+xhVH1ayNw7LnoRhoTJu/iniRx8Ij9iQ+uDkSBUQ79
-	 zHfwPB9IulUlHTsZYOAhNho0MJm0ouOwUGtNjqO3NMFPvFrf4bKogZ+5xYENdwTQrmRcg
-	 ggEYkLalbT+VA4b/FCX9El3JLvjw+KlVBBkh24S5r3DBVG3h66HO5UHl6HbHwXHJZkFNR
-	 i92qC0xCNU0DvFLVfrsVT2h1nhMaZ/CWM65ZTJWahdihmxRdxgbweazvfJUdR7gjVJg==
+	bh=oOSS4VtudLe1BL/csyVGqGRf6PPP4g7t8NYZO4HJlaE=;
+	b=bT7zXS+L43/ayn1QcURjHBGbsN8wnoYTwR9NKxtxammZOuItnao68wgONcSOKEeX3qbn
+	 e+9aeqoqdLMgq5FBsND/g0j9THkpWAzFY1Kg7F9kuSlnJn6qEU4RdiMtGKflvLWLPGvrY
+	 C3t9EKrYDo7OK0qQydrU6V8SWd6E5pQb+sUoDwK+9EGxEItg9B/kvFsoFL2u4d8ge4ifI
+	 QEJA0TQ5IY8OJLl0yaxUeyYmh2y64ik1QcAWbSVYWecMW/f1cKXg8h8fQxAX9ng3K3YLj
+	 5YqWh8Gln/EUbfliq19+UrQXJtAQrvI9qwfFCfBQY5lp9Enr4yLkayzazRa+xB/jgtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xvlym7dr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj2wI5yK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF75606A31D;
-	Thu, 10 Dec 2026 22:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3AB606A329
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 22:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xvlym7dr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A411E1F00A04;
-	Thu, 10 Dec 2026 22:39:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj2wI5yK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2458A1F00A07;
+	Thu, 10 Dec 2026 22:39:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942385;
-	bh=tUwgUIJQJmP4Lqk7XOX2NoVXr/KFpwSeOtobLXnwvVw=;
+	s=k20260515; t=1796942389;
+	bh=oOSS4VtudLe1BL/csyVGqGRf6PPP4g7t8NYZO4HJlaE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Xvlym7drgxc2CR+gMFPeq9fZ4Psz8P1H6bnhWal00oWXyN+5+UPktTy3BW2p8O/HA
-	 hZZxOpoIWku3uK5LYaGGyoR2p8V6Ev5Q5rv2XRg8AZu104Ltc/iOioRoADn6NWtDKa
-	 jcb2ZODRCz7DABESNUnZ830UG7bJF1tODSwuSw0HUrYrs6heTPhUdzVdVLM98oYaSW
-	 by9WsCfqnLopLo0+pV1pKjxu/3pWuRGlBWWjxRbSRvRyM3OW3+yScF3lhf0B8xfqwc
-	 7n9k+L7vZLAQ29sxljKGuWlG1JzyVaPVdIpWmu98RQSeYJSwaZEU6EGRT+l/QOh1SI
-	 7xOjxCVHPPHQw==
+	b=Fj2wI5yKLvsfTBZTFlCNJ9KVSbfzSD2NfVoW8/zDLy4t+ei8cTT4FKQw61btKQDaB
+	 W1ZOpPJZlV7uHAWpQjbe4Fjg7t9iHcv4FTpCPhqbt44IgfuWG5cLpQ27GD2jjuR4VM
+	 6J4AahyZxWNm6C4a7XmQZkTOhm4GHLD9cpAYlAIYpzd8/vhMEaQ/Z85Oypb7Sivz28
+	 lR9htXqPkxT9MWUKxl7b9iKON5Qbp5hiiOXJuZRqQynZVOXc9/BRmhTY8pHiYe2u3N
+	 IgLwfvH8jdJ4ku1kkYoBAD3hFz6f5YTCoRW6GlnvwpwDxqlab6Y26bR7upoV2pgMhP
+	 SEioSGQvR7TyQ==
 From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, Niranjan H Y <niranjan.hy@ti.com>
-Cc: linux-kernel@vger.kernel.org, ckeepax@opensource.cirrus.com, 
- lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com, 
- yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com, 
- pierre-louis.bossart@linux.dev, baojun.xu@ti.com, shenghao-ding@ti.com, 
- sandeepk@ti.com, v-hampiholi@ti.com
-In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
-References: <20261210073311.3628-1-niranjan.hy@ti.com>
-Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
- dBFS
-Message-Id: <179692951392.176092.15671188594628110955.b4-ty@b4>
-Date: Thu, 10 Dec 2026 19:05:13 +0000
+To: Shenghao Ding <shenghao-ding@ti.com>
+Cc: tiwai@suse.de, 13916275206@139.com, perex@perex.cz, lgirdwood@gmail.com, 
+ linux-sound@vger.kernel.org, baojun.xu@ti.com, k-lu@ti.com
+In-Reply-To: <20261210140805.988-1-shenghao-ding@ti.com>
+References: <20261210140805.988-1-shenghao-ding@ti.com>
+Subject: Re: [PATCH v1] ASoC: tas2781: fix wrong page address of TAS2573
+ realtime registers
+Message-Id: <179692879739.176092.9632904258154210511.b4-ty@b4>
+Date: Thu, 10 Dec 2026 18:53:17 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,8 +63,8 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
 
-On Thu, 10 Dec 2026 13:03:11 +0530, Niranjan H Y wrote:
-> ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
+On Thu, 10 Dec 2026 22:08:05 +0800, Shenghao Ding wrote:
+> ASoC: tas2781: fix wrong page address of TAS2573 realtime registers
 
 Applied to
 
@@ -76,8 +72,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
-      https://git.kernel.org/broonie/sound/c/f8c76399a515
+[1/1] ASoC: tas2781: fix wrong page address of TAS2573 realtime registers
+      https://git.kernel.org/broonie/sound/c/71090be293c4
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
