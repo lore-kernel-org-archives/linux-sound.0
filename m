@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919867;
-	b=ODfuWL6RmTSH3HZcbyyMgEE304OAKd24MCssSyhuteXS4+5x2Tw2JDmH/UJUPl8PQLAE
-	 C0FZd5XTbSi2/zecJ8ubCa8GpLePCVJE9G5SCEQ2aXDQteBkxtBPrmXlLeXLxDFD3xFDh
-	 yVCVlgl/3Q0XUJ5e9s6qJiLnDR81ehThGjAyZhYUECh2vchzG7/C5JkDyZKlVaIZu+MLU
-	 62ASDNKvR/FcGS1lUh5Ct5YkcgTEJw63m5nyLZFW1MrZmlO3Eof/cfZ+9I7NdNiwzsvCG
-	 Rmvl4ai2MBhjk4amjIMSzBZAOOkqn2JIGcRGECLcR1y9OOEIw2xqEWeVqZrtYCuDgWw==
+	t=1796919953;
+	b=ZLA6SjJSyCjunzk9voB9teJ7h4uDtwTLXpp3z1vmKWZHujlL+aoLDruzTMybfFbeapfe
+	 1/5TIwSKx6epGxXMkEEt16wNBlQlX70OJTjBaH//AHW0X7bO86IhCUDt8ZnNoDlzSlYy6
+	 ahoqjQL+qXZ67n2m47fbL3qvtRE+2Moobd5zFfxYza2CIHjqWx+woQyYm6VyuMWU0fPCw
+	 pmbiXDJBVa2U8yiFlqunggbvOl2xrbxQrVDKy0w9RokCUd72MDbgLAVKOPEVYhNo4yH69
+	 0JpKn7amNj4Jsz/60smSuJQqNLpg5xVRqVjjhvLxeGKj86z2eOMS6xy5/0aAcl90Tkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919953;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p/IlLfWlLr4+nNC7Vh+sGVFyCue6I2gBbbDVp8X3llc=;
-	b=WKn2IRBtPyFpxzUZ9K/gjpAEUJjG7+uXcmLlKdoP/bPNRqvmnYeSvUXdYyqHJrLs88Zg
-	 SeDC0JO0lEwJ7DytyzV3+zV1KBavE6k/PjO0hlmZsvH0V55/7OUo4v0Lkh8PfL8ZkC4Lb
-	 KQuixnZpG/pA/QdXPSYB5fKkaP0PCq++uvH+DLVqKSxnR+Xt9MjUkm0dlK02VkT8opv5C
-	 v1GNJaqUCMclvjCRcPvVGoiJ04dPi9qSDdrtfylWzjnKD8kRqCpQgaQajc/NdYJb5zmkc
-	 yhyLHgoJmNdIetYUjtCm8vv8c86zKEpFw+qxIPf9jdiinP5mWbw3xf+n6mHFSKcxC0A==
+	bh=xjOLscGCkTuysapbSf0RmSh+EgnTX4hA/9BvnpHRMco=;
+	b=EenHUU97aAcdc+m2KeMYazhLOhPssLwYU5o9zS/D8C1fvnUF7bRquF+kMqoh7IuK9II/
+	 hNsypvk+3vWMMPCt1lxRJ/s0VEnxnAUStw4qg8LGow1b+NskFN7JABKYv1azQnazV5O8k
+	 uLLm0zUwd1KiVXjLU3ua7/h1ZUD2zf8j/DSjpfkhQsHvGAL1m8QUTJex6Rnt0qgMQkDr+
+	 lJ/OqBSRUcVY9+LeOX07ZwSKToz9FZsknzdamuSsmbTJ6qSg2rr9woiGhVwjUSynwI5uT
+	 FSCDVtcdJ7wQloFRmqTuS/FNFDpPI9Pr9fWNFI6A5IRzD1w23kVv5F1LH7Ie1XjK+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iq2VEP/z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpYf6uqW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAF8606A31A;
-	Thu, 10 Dec 2026 16:24:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F2606A329;
+	Thu, 10 Dec 2026 16:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iq2VEP/z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4412D1F0092B;
-	Thu, 10 Dec 2026 16:24:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpYf6uqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F7B1F0092B;
+	Thu, 10 Dec 2026 16:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919867;
-	bh=p/IlLfWlLr4+nNC7Vh+sGVFyCue6I2gBbbDVp8X3llc=;
+	s=k20260515; t=1796919952;
+	bh=xjOLscGCkTuysapbSf0RmSh+EgnTX4hA/9BvnpHRMco=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Iq2VEP/zyoqL7PX+1t3nLn91Hts2xJbzCdAhzk/RzkB4dgQAK7v9vw0VdjA+X4tBq
-	 LzdTZEoGzAFHlTgRYtZMwXpEBKC3NpRXTppVwFLwWbPafD0gfPD1EHEco72cIVWEvG
-	 OhkZpcHzAKyshid1NPL1wUAHGBmkrwXgBf/DDxYJhxEWTucs1q7fv8BpzgCV6RgKQw
-	 Fi9yDoFNcDcAfmi6CG3wjuSWjEBSYTwNvZ8G6zVtYlmGLl8meCn0VvXkPXUeL+EUhT
-	 ohLbYMAPRY1ZmoB1o2IyEZzXx3FptYdFNi2uH5YfuKqh5+6N0yvc6XxydN6pWTfsKM
-	 z983eva1QavZg==
-Message-ID: <sashiko-outbox-261593@kernel.org>
+	b=FpYf6uqWcnbkjab26Rw+jptC2nqFTeLRxJ3jRyXtkbA2e/JxN9Dckcp1xqCykZZaH
+	 B7IkdXBEM+WzR8suq9VPnOkmEa09b9mFiDAh6srwbbST5HP02rcQkkQ9atn68DrD8A
+	 D1UP8OYFSRotzlmLuGJWVslRHJRnYXGKoWGiKCSh66r8gxXKQ4+3Uy+XRz6HgVVC5e
+	 hI8y/Zi76gtBskERyb0MTDr09vxqfdyRiGl8aHwbc09b88TxNb4aPjgAO0eZEZFt3N
+	 LWtSdyhjEGYdqHhhTPN/cx6f1LRBllGlm3FUZlvY1tYb7+L731Q5sa33WGo0vPy6+w
+	 MrR+xgY2AUyNQ==
+Message-ID: <sashiko-outbox-261600@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: bridge: analogix,anx7625:
- add #sound-dai-cells
+Subject: Re: [PATCH v2 3/3] arm64: dts: qcom: qrb2210-arduino-imola: add DP
+ audio playback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210161459.642000-2-r.mereu.kernel@arduino.cc>
+In-Reply-To: <20261210161459.642000-4-r.mereu.kernel@arduino.cc>
 References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
- <20261210161459.642000-2-r.mereu.kernel@arduino.cc>
+ <20261210161459.642000-4-r.mereu.kernel@arduino.cc>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,68 +61,52 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:24:26 +0000
+Date: Thu, 10 Dec 2026 16:25:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: anx7625: missing dai-common.yaml ref and
-  unevaluatedProperties
-- [Low] dt-bindings: anx7625: undocumented #sound-dai-cells const 1 for
-  single DAI
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: decimal unit address dai@18 mismatches
+  SECONDARY_MI2S_RX
 --
 
-commit 4075cad22d5a93dc279b3677e18c3002f6fcf2c4
+commit 952908ef9b4327fe57437c9caebf4241e140bbbc
 Author: Riccardo Mereu <r.mereu@arduino.cc>
 
-dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
+arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
 
-This commit adds the #sound-dai-cells property (with a constant value of 1)
-to the Analogix ANX7625 display bridge binding and updates its example.
+This commit adds DisplayPort audio playback over the ANX7625 bridge on the
+Arduino UNO Q by configuring the Secondary MI2S interface, LPI I2S2 pins,
+and a MultiMedia4 frontend link, and enables DTB symbols for overlays.
 
-> diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,an=
-x7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7=
-625.yaml
-> index 6ad466952c02d..e9eff7b438060 100644
-> --- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.y=
-aml
-> +++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.y=
-aml
-> @@ -21,6 +21,9 @@ properties:
->    reg:
->      maxItems: 1
->=20
-> +  "#sound-dai-cells":
-> +    const: 1
-> +
+> diff --git a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts b/arch/ar=
+m64/boot/dts/qcom/qrb2210-arduino-imola.dts
+> index cc0afb63bb6dd..518e21323e1dd 100644
+> --- a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
+> +++ b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
 
-[Severity: Low]
-Should this binding also reference /schemas/sound/dai-common.yaml# under
-allOf and switch additionalProperties: false to unevaluatedProperties: fals=
-e?
+[ ... ]
 
-ASoC reads sound-name-prefix from the bridge node via
-snd_soc_component_set_name_prefix() -> snd_soc_component_to_node().  Without
-dai-common.yaml and unevaluatedProperties: false, any DT setting
-sound-name-prefix on an analogix,anx7625 node fails dtbs_check.
-
-Other bridge DAI bindings follow this pattern, including lontium,lt9611.yaml
-and those updated in c2cf36221021 ("dt-bindings: display: bridge: Reference
-DAI common schema").
+> @@ -340,6 +368,21 @@ &pm4125_vbus {
+>  	status =3D "okay";
+>  };
+> =20
+> +/* Secondary MI2S uses SD0 for audio on the ANX7625 DP bridge */
+> +&q6afedai {
+> +	dai@18 {
+> +		reg =3D <SECONDARY_MI2S_RX>;
+> +		qcom,sd-lines =3D <0>;
+> +	};
+> +};
 
 [Severity: Low]
-Should #sound-dai-cells be const: 0 instead of const: 1?
+Should this node be named dai@12 instead of dai@18?
 
-anx7625_register_audio() registers hdmi-codec with only a single I2S/TDM DA=
-I,
-and snd_soc_get_dlc() resolves #sound-dai-cells =3D <0> directly to dai_drv=
-[0].
-Using const: 1 locks a redundant zero specifier cell into the DT ABI and
-leaves its meaning undocumented in the schema.
-
-Unless ANX7625 hardware has a second addressable audio DAI whose cell values
-should be documented here, const: 0 matches other single-DAI bridge bindings
-such as adi,adv7533.yaml and ite,it6263.yaml.
+SECONDARY_MI2S_RX is decimal 18 (0x12) in
+include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h, while Devicetree unit
+addresses are lowercase hexadecimal.  Using dai@18 (0x18, decimal 24)
+mismatches the reg value and would collide if PRIMARY_TDM_RX_0 were also
+added under &q6afedai.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210161459.6420=
-00-1-r.mereu.kernel@arduino.cc?part=3D1
+00-1-r.mereu.kernel@arduino.cc?part=3D3
