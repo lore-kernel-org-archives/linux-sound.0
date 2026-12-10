@@ -1,107 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891591;
-	b=jFl/0HGQa5wn7gnjOs8fgeDbMQ3Db2T3Uyd+NiwrQ5KASkitIqBF+plmudDYp0eMTtee
-	 ZJG5Vkqx+yWaq7hfsy4avLi2Xo6ffg9GNczj+yrPUmvXLVjPmZFOfY10btULmca0GdUjm
-	 kQTpo33HFxCkVTjri38R19oclBMU1+7VyfYO9k8xeFlvVbqxWErH3Xu2YHvQoWHSiQDIH
-	 QtthnvnyXkxefG9/HoM3LsEWbVy6ktoQtHeFZ4p9cGtsMypptrZWLfCjYmFYJZLbYpgTS
-	 twYARCd9DuvxA1x8ygSnO5acwtpiYuHLOEIgAhMXLkbwLnrJy+J5mI5V7QAJHbWZd1g==
+	t=1796891871;
+	b=gvJPenX8bkkiVK4g4E8xgYNBvA8JhYjyE4KyyIoshNQYQlyqAMtyE4tBS/MeivCNhzVe
+	 aOeb85G2jVRGMEkoT2SmhGLMD7wH71dYe8AxaFMb4ImtNwSq2AsgStnmUESwcl/aCHuRS
+	 KFE+aK0Cl8CgQNFCVPPYddUqemac7GdjPlP0lZQ4TMz88zNrRzzp5uCEZiMa/51C7EKc0
+	 GIWxpjXQd8LBmbbOYuZeGuxC5mZLySTR13X2BF9n5Z/H5Sy0tmf8A5yNnDJ3FNZWdVJWv
+	 CrJIedB7obnONS7MfNFbCEiS4rbz38YCNv+VpZ4HQHeEkp1KUAwWol8s/YqwTjDOqbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891871;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=Kc4OoAZjI5AMSpnheuryEvWOPkz8Kl9KWoPswwzBfwk=;
-	b=HYFlpgUHXHYNwqFhOp6MpNBt3QwaONhbkdQKh3k+Qi2wNYyP9vu4hcNdnAa187pV6b/3
-	 4ricxFc6jyxmJsA2Bn9Pi0cz2DbdNO/lyPyY9weZljn6/csUaCDZhb8d77lhzmJRUrXAc
-	 kmFqF0NsIQY2H5Zk3nNTLJXo4McdP0+gkeGs13ZJxiv3uB93GC2XYAg1J2Q31IXbDbO4q
-	 TYbxZQZ3sokhBwZsyNLBizdweYCf0pO1Dz3Y4NDCEf8ES9PMYY/jWEIGTko82Nrcw+Cxr
-	 9LBVUayxciIh5pPF+vRhq2BS3+JtWT8KuK0zcuUfKkmyN/s/91Ct5pXLXSlH2Y1xiWw==
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
+	b=uczbAqLu4eXEYxhOSxJIN7nDnYr0o+c0JTUCWQtzee37Crqx4O1YAI8RzWrnwFybku5Q
+	 G8OP9qLfyZz0l3jeGjYg0kYVx+WTlRVYKBBAi8nCZYuo8/CxHhUuI+rX10Piwybz4iJY4
+	 GOghagSF5qqABjR6GzwYMLcP4+RzuMdewpuQfLsBNV9wUjuvpiW20F6KV2bGiaS+bL579
+	 mCl6X4wOLy0PYeH4gMe+ag8WOQbv6utUN9iec8MAq/Ij0hNTVH7/tInEWSxml7BOFPrVR
+	 syAJnqYj9+NBaf1zHfBtKITf3zQYutpQAQOfta4N8L2WtJRiH0lu1LlxAqskpvVMYSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lguoCUPB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Sjue9XFs;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lguoCUPB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Sjue9XFs;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9CF606A680
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9CF606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F1C606A339;
+	Thu, 10 Dec 2026 08:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25F1C606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lguoCUPB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Sjue9XFs;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lguoCUPB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Sjue9XFs
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 3FA651F848;
-	Thu, 10 Dec 2026 08:33:08 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 3C9C82239D;
+	Thu, 10 Dec 2026 08:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891588; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kc4OoAZjI5AMSpnheuryEvWOPkz8Kl9KWoPswwzBfwk=;
-	b=lguoCUPBCLIPXEJYmPjl4ut3RpHkF5QEgPlhWpLt6RTqW6PNp2wxyPVNdF6X57VnRd8842
-	5PSVsvu6SRFG5SI1NadAw9Rvguj1d4U+iflQ0wwKeOuVhPneRGUuUEL0dDX3+ruosQKBTR
-	LrxY9AdVQwqZdCFmNw0J/qmIDPP+Y/Q=
+	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
+	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
+	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
+	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891588;
+	s=susede2_ed25519; t=1796891869;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kc4OoAZjI5AMSpnheuryEvWOPkz8Kl9KWoPswwzBfwk=;
-	b=Sjue9XFsmNJX1FCPN2Wdq4InboJ1JdQHQiAirUiUfphombuhSVPYXeil+jEv1qq03FFOmM
-	5u9iaiwxf0btPsBg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=lguoCUPB;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Sjue9XFs
+	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
+	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
+	YrtXQWZNMr3RC7CA==
+Authentication-Results: smtp-out1.suse.de;
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891588; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kc4OoAZjI5AMSpnheuryEvWOPkz8Kl9KWoPswwzBfwk=;
-	b=lguoCUPBCLIPXEJYmPjl4ut3RpHkF5QEgPlhWpLt6RTqW6PNp2wxyPVNdF6X57VnRd8842
-	5PSVsvu6SRFG5SI1NadAw9Rvguj1d4U+iflQ0wwKeOuVhPneRGUuUEL0dDX3+ruosQKBTR
-	LrxY9AdVQwqZdCFmNw0J/qmIDPP+Y/Q=
+	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
+	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
+	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
+	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891588;
+	s=susede2_ed25519; t=1796891869;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kc4OoAZjI5AMSpnheuryEvWOPkz8Kl9KWoPswwzBfwk=;
-	b=Sjue9XFsmNJX1FCPN2Wdq4InboJ1JdQHQiAirUiUfphombuhSVPYXeil+jEv1qq03FFOmM
-	5u9iaiwxf0btPsBg==
+	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
+	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
+	YrtXQWZNMr3RC7CA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F38A713527;
-	Thu, 10 Dec 2026 08:33:07 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2D6213527;
+	Thu, 10 Dec 2026 08:37:48 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HMeTL8NjGmt/aQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:33:07 +0000
-Date: Thu, 10 Dec 2026 09:33:07 +0100
-Message-ID: <871p7pa62k.wl-tiwai@suse.de>
+	id i6NRK9xkGmucbgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:37:48 +0000
+Date: Thu, 10 Dec 2026 09:37:48 +0100
+Message-ID: <87zeud8rab.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
+To: Seyediman Seyedarab <imandevel@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
 	linux-sound@vger.kernel.org,
-	alsa-devel@alsa-project.org
-Subject: Re: [GIT PULL] ASoC fixes for v7.4-rc6
-In-Reply-To: <30b6c00b7c5f70fa8f19a8b013cca2bb@kernel.org>
-References: <30b6c00b7c5f70fa8f19a8b013cca2bb@kernel.org>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
+In-Reply-To: <20261210054628.23447-1-imandevel@gmail.com>
+References: <20261210054628.23447-1-imandevel@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -113,63 +112,58 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,vger.kernel.org,alsa-project.org];
-	DKIM_TRACE(0.00)[suse.de:+];
 	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_TLS_ALL(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_THREE(0.00)[4];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3FA651F848
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
 
-On Wed, 09 Dec 2026 23:27:45 +0100,
-Mark Brown wrote:
+On Thu, 10 Dec 2026 06:46:28 +0100,
+Seyediman Seyedarab wrote:
 > 
-> The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+> The microphone of the Razer Kiyo X webcam (1532:0e06) is a UAC1 device.
+> Its capture endpoint (0x86) advertises the Sampling Frequency control,
+> but the firmware stalls every GET_CUR request on it, so each probe logs:
 > 
->   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+>   usb 1-3.3: 3:1: cannot get freq at ep 0x86
+>   usb 1-3.3: 3:2: cannot get freq at ep 0x86
+>   usb 1-3.3: 3:3: cannot get freq at ep 0x86
 > 
-> are available in the Git repository at:
+> usbmon shows that the request is well formed (bmRequestType 0xa2,
+> GET_CUR, wValue 0x0100, wIndex 0x0086) and is sent after the alternate
+> setting is selected and a SET_CUR has succeeded. The device answers
+> with a STALL (-EPIPE) at every one of its eight fixed rates, both at
+> probe time and when the PCM is opened. SET_CUR itself is accepted:
+> capturing at 8000, 16000 and 48000 Hz returns the expected number of
+> frames, so the requested rate is in effect and only the readback is
+> unsupported.
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git tags/asoc-fix-v7.4-rc6
+> Add the device to the quirk table with QUIRK_FLAG_GET_SAMPLE_RATE so
+> the readback is skipped.
 > 
-> for you to fetch changes up to 3bb8ef7119298ae3e24cc787d719dd79b60546e1:
-> 
->   ASoC: tas2781: Fix wrong config count used in fw header parsing (2026-12-09 17:31:47 +0000)
-> 
-> ----------------------------------------------------------------
-> ASoC: Fixes for v7.4
-> 
-> This is actually mostly quirks, though we do have a couple of bug fixes
-> for TAS2738 and RT712 which were causing regressions in real systems
-> along with some Qualcomm and TAS2781 overflow fixes.
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Seyediman Seyedarab <imandevel@gmail.com>
 
-Pulled now.  Thanks.
+Applied now.  Thanks.
 
 
 Takashi
