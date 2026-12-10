@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881862;
-	b=WCrWFZpNhgf3N8hQxj4K860SesyCksztsZ1UkLVPG23LuwasKWGnzR2rz/ond0S5B1SJ
-	 i4DNlsypUCj3LRPd6quO4JpizGoHYZu3gf1LlZUhhZmZWggp6q4NOs1oTH39ndaO8/uFY
-	 b9dQBQeO0bNGDcyh4v9aHxXsCQYrJDTDTgU3NNXrQ/DuSt1LpqzMwrKhwkP3NblLHczf+
-	 I0AL9CqJmWLBRYepsCPnM72uOyTCmZT8LoQtA/n27a6EQZcawnO3cQtQyZPIejZBG5NDx
-	 SAW7dtCaLXqiJdwVfNmMXveLmN013atXhdw9nK7o2Ko9Lgti3aa8Pj3UJ7qdpneUtmA==
+	t=1796881906;
+	b=w/gUidw71s+Q7UfAfZHwvfVQ9QshLZdnoba0i2qAF75fhb8hhxV/JnMGWWLr85t2bNur
+	 5QscRLGCKhkw2ar9lse1Iljxk06WbbEpVuVmw5fTQHaaSbGQp8oGSNQFTgCo033QLWFeL
+	 lhqB3WU8XoZ0iLKBcxGf7yb5215awU1EriiKjxfHrlI55I/I8+aWP3nm0ocdQlYpk6NLA
+	 hbSJn7CHWxZfvmc4R8ykPX9KFfaKkdaKQ7l/kryDjzdfmNG2fWdP9qP2E3AgRHGLQ48pW
+	 iphyvDMups9lV+LAbwW03ui2nPBg/CwE9ePhpQ7gmqpOOwHUiCi09p5klG8mAXBe9Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881862;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=O1usc9msWA+IiDyNxJXL6l6c/a0/iP0AoGnYadU/xLo=;
-	b=5PzeAYXhpGUnEpok/JelcxA/PqTf6aj59A1uW7m0TeRd8m8v2kcT0+2/c8T5+07ZoVIN
-	 qXU6q36qRYHLFbpGeqH758kiq4ztg9o0efrxQ4XrEMkmihgaXrPWwa32VYt8KZXaIAyn8
-	 Cc2AhKNZAeHwiiA4gED5nDNqQ42LRFtUIuX/34Y3Pmw/Vhf5WSaHN/6t1aQ/Z5DEUfpMl
-	 q0eEIqpL+f46+tspso0gmGelCMcj1SYs16ybi7Pfmxv24d589/3wzno9lANzhqzk51EmJ
-	 gfvKpBf6ez+lsOAaJQ2a/mUcacKz4b58W16Yx+r0FeM1e2Pd1JNnyocjuTPYtlZHLxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881906;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UK2W9pnLPqWtBRd4pC4j1FhtWZZLItMqU/W9wLlWMWs=;
+	b=csnx7ZiEwsOtmww2pVTWdx9Ev4gpkim+i+ht7lvpX61/VNA63j7xmeHuSUVY+Xb3mLCh
+	 NHdZz0Vytv2YVT0vCQ+2FKOisrABcFIL2bz35Tv9o7tyaJIVJ2D1gbfeliSITLpUhymxz
+	 US/lxQNUk4/dBxuKEBKVKrhBQ1JHOvlOg/5k7g0Y9T/0aahhg+fWlxKYh0lDvbxkurI0o
+	 LA/l9JD3h4ILIuyhfL+tY3VysREBuRLxHUc7jw+yFWgxV/ptcg7myLIvPs9de7XKxS8k4
+	 lwo+Di5F8nazXXl4g2WdxaPuSijXhBY8otMPelS08bxfkC2vjsv+fBHRWB/h2s3+4aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1i1X6D7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rw0AiZSD;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2914606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7F3606A325
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7F3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1i1X6D7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4031F00936;
-	Thu, 10 Dec 2026 05:51:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881862;
-	bh=O1usc9msWA+IiDyNxJXL6l6c/a0/iP0AoGnYadU/xLo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A1i1X6D7brR5XhkzTxqIFJZjK3EKcpt71NtcdBuPnuWzSh5YPowcPo2ejmh0NLa59
-	 hxofdMUvjqUFOU9UMZDZSc5YsLON0LvwZ/2wHO1XYflvE41hqfdK92zAk8r710cLxn
-	 V+dskvkbmNBBXZtGsBjduw0EG4DkMyom6sJht9Jzl9VsqkOvMizXz2lc5OjVQOngcm
-	 1ukEgCxZMCxnkhuPiB3pTdlthfws4MAf7m8uFWapf2lM+L4KwQeHiJqx2z6yJDG0d7
-	 1srzwGxc5dzIk+1YQdKZ2B1+LLPv7AZUOuIF/QNZw4O0gIg76V79WQRR1OMoRUuf+T
-	 WScxkY8q0cLbw==
-Message-ID: <sashiko-outbox-260283@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/23] ASoC: soc-component: add
- soc_component_{to/from}_member()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87v7514s68.wl-kuninori.morimoto.gx@renesas.com>
-References: <87wlph4s6p.wl-kuninori.morimoto.gx@renesas.com>
- <87v7514s68.wl-kuninori.morimoto.gx@renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rw0AiZSD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796881907; x=1828417907;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=lpO7sV26aMaBm29qpIDnJFTKfmEGdjE5cDUUhKLC+as=;
+  b=Rw0AiZSDrulusg+s2SPvw4cv2727JkrRZfUt9Xv63mL02Y02bqODB+RC
+   7hsWFvJLQMoN5Uw3ujGnggyOEBtFBrStinvml87CyEWtZg2NOb8WOdE6B
+   t5ZHofLM2KHROJODi8+AUNWZjmx4ljUh7LIMJVe6rTIjGJP9aAzcfcBSU
+   K+7ZrqzjqTzVpoV3o8NSVbCJgv1BcMxYJE0ticLofYLF//xjeVXR/JVwy
+   23oJibz7iDwsTynf2jzlNy4WjUVu6MSXhYF4Kc1EbEahQTCvxULh71OtX
+   f7trs72neb952BLEAHZZzHNNchRejFrB9NPJwj0S6sW+uRz6w0s4FBZkp
+   g==;
+X-CSE-ConnectionGUID: QuTYOB3JQF6bVpLV71OBaw==
+X-CSE-MsgGUID: cXLJBJFNRkeIIb7PvySrQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="628403"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="628403"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 21:51:46 -0800
+X-CSE-ConnectionGUID: b7AKBHrpR1ahVnZg2R3Izg==
+X-CSE-MsgGUID: N8ujKgFOQeWP3YhoVYCDjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15671419"
+Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 21:51:43 -0800
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
+To: broonie@kernel.org,
+	tiwai@suse.de
+Cc: linux-sound@vger.kernel.org,
+	bard.liao@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	Deep.Harsora@Dell.com
+Subject: [PATCH] ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0 support
+Date: Thu, 10 Dec 2026 13:51:36 +0800
+Message-ID: <20261210055136.3908364-1-yung-chuan.liao@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,129 +80,96 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:51:02 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] ASoC: soc-component: core-internal list accessors exported
-  publicly
-- [Low] ASoC: soc-component: misspelled SOC_COMPOENT macros leaked in
-  public header
-- [Low] ASoC: soc-component: four newly exported list helpers have no
-  callers
---
+Add a match table entry for the RPL platforms that have a single
+rt722 SDCA codec on SoundWire link 0:
 
-commit f6832c2a434c09a57c765eb2e4a39db12da837f8
-Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+  link 0 mfg_id 0x025d part_id 0x0722 version 0x3
 
-ASoC: soc-component: add soc_component_{to/from}_member()
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+---
+ .../intel/common/soc-acpi-intel-rpl-match.c   | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-This commit adds helper functions to access the list_head members of
-struct snd_soc_component via macros, and updates for_each_component(),
-for_each_component_dais(), and soc-topology.c to use them.
+diff --git a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+index b83ac2e6337c..e798e88da8f3 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+@@ -57,6 +57,27 @@ static const struct snd_soc_acpi_endpoint cs42l43_endpoints[] = {
+ 	},
+ };
+ 
++static const struct snd_soc_acpi_endpoint rt722_endpoints[] = {
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 2,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
++
+ static const struct snd_soc_acpi_adr_device cs42l43_0_adr[] = {
+ 	{
+ 		.adr = 0x00003001FA424301ull,
+@@ -192,6 +213,15 @@ static const struct snd_soc_acpi_adr_device rt714_3_adr[] = {
+ 	}
+ };
+ 
++static const struct snd_soc_acpi_adr_device rt722_0_single_adr[] = {
++	{
++		.adr = 0x000030025D072201ull,
++		.num_endpoints = ARRAY_SIZE(rt722_endpoints),
++		.endpoints = rt722_endpoints,
++		.name_prefix = "rt722"
++	}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_cs42l43_l0[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -373,6 +403,15 @@ static const struct snd_soc_acpi_link_adr rpl_sdw_rt1316_link12_rt714_link0[] =
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr rpl_rt722_only[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt722_0_single_adr),
++		.adr_d = rt722_0_single_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_sdca_rvp[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -545,6 +584,12 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_rpl_sdw_machines[] = {
+ 		.drv_name = "sof_sdw",
+ 		.sof_tplg_filename = "sof-rpl-rt711-l2-rt1316-l01.tplg",
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = rpl_rt722_only,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-rpl-rt722-l0.tplg",
++	},
+ 	{
+ 		.link_mask = 0x1, /* link0 required */
+ 		.links = rpl_rvp,
+-- 
+2.43.0
 
-> diff --git a/include/sound/soc-component.h b/include/sound/soc-component.h
-> index cba4657b0882c..e01b83724f3c7 100644
-> --- a/include/sound/soc-component.h
-> +++ b/include/sound/soc-component.h
-
-[ ... ]
-
-> @@ -308,6 +308,20 @@ struct snd_soc_component *snd_soc_component_lookup_n=
-olock(struct device *dev,
->  struct snd_soc_component *snd_soc_component_lookup(struct device *dev, c=
-onst char *driver_name);
->  struct snd_soc_component *snd_soc_component_lookup_by_name(const char *c=
-omponent_name);
-> =20
-> +#define SOC_COMPOENT_LIST_DEFINE(member)				\
-> +struct list_head *snd_soc_component_to_##member##_list(struct snd_soc_co=
-mponent *component);\
-> +struct snd_soc_component *snd_soc_component_from_##member##_list(struct =
-list_head *list)
-> +
-> +#define SOC_COMPOENT_LIST_HEAD_DEFINE(member)				\
-> +struct list_head *snd_soc_component_to_##member##_list_head(struct snd_s=
-oc_component *component)
-
-[Severity: Low]
-SOC_COMPOENT_LIST_DEFINE and SOC_COMPOENT_LIST_HEAD_DEFINE misspell
-COMPONENT as COMPOENT, leak into the preprocessor namespace without
-#undef for every driver including sound/soc.h, and hide the generated
-prototypes from git grep and ctags.
-
-Writing the explicit prototypes in the header would be shorter and
-searchable.  SOC_COMPOENT_LIST_ENTRY and SOC_COMPOENT_LIST_HEAD_ENTRY in
-sound/soc/soc-component.c repeat the COMPOENT typo, and list_entry()
-there wraps struct snd_soc_component in a redundant typeof().
-
-> +
-> +/* see with SOC_COMPOENT_LIST_ENTRY() in soc-component.c */
-> +SOC_COMPOENT_LIST_DEFINE(component_total);
-> +SOC_COMPOENT_LIST_DEFINE(component);
-> +SOC_COMPOENT_LIST_DEFINE(aux);
-
-[Severity: Low]
-Are snd_soc_component_{to,from}_component_list() and
-snd_soc_component_{to,from}_aux_list() used anywhere?
-
-They have no callers even at the end of this series, leaving four unused
-EXPORT_SYMBOL_GPL() symbols.
-
-for_each_card_components(), for_each_card_auxs(), and
-for_each_card_auxs_safe() in include/sound/soc.h, as well as
-snd_soc_card_aux_bind() and snd_soc_card_aux_unbind() in
-sound/soc/soc-card.c, still access component_list and aux_list directly.
-
-[ ... ]
-
-> diff --git a/sound/soc/soc-component.c b/sound/soc/soc-component.c
-> index 5dce8af9e7553..1a90a1832b0e1 100644
-> --- a/sound/soc/soc-component.c
-> +++ b/sound/soc/soc-component.c
-> @@ -150,6 +150,55 @@ int snd_soc_component_device_link_add(struct snd_soc=
-_component *component)
->  	return 0;
->  }
-> =20
-> +#define SOC_COMPOENT_LIST_ENTRY(member)				\
-> +struct list_head *snd_soc_component_to_##member##_list(struct snd_soc_co=
-mponent *component)\
-> +{									\
-> +	return &component->member##_list;				\
-> +}									\
-> +EXPORT_SYMBOL_GPL(snd_soc_component_to_##member##_list);		\
-> +									\
-> +struct snd_soc_component *snd_soc_component_from_##member##_list(struct =
-list_head *list)\
-> +{									\
-> +	return list_entry(list, typeof(struct snd_soc_component), member##_list=
-);		\
-> +}									\
-> +EXPORT_SYMBOL_GPL(snd_soc_component_from_##member##_list)
-> +
-> +#define SOC_COMPOENT_LIST_HEAD_ENTRY(member)				\
-> +struct list_head *snd_soc_component_to_##member##_list_head(struct snd_s=
-oc_component *component) \
-> +{								\
-> +	return &component->member##_list_head;			\
-> +}								\
-> +EXPORT_SYMBOL_GPL(snd_soc_component_to_##member##_list_head)
-
-[Severity: Low]
-Should snd_soc_component_{to,from}_component_total_list() and
-snd_soc_component_to_dobj_list_head() be exported via EXPORT_SYMBOL_GPL()
-and declared in include/sound/soc-component.h?
-
-Both lists are internal to snd-soc-core: component_total_list_head and
-for_each_component() live in sound/soc/soc-internal.h, and dobj_list_head
-is only used by soc-component.c and soc-topology.c, which are linked
-together into snd-soc-core.
-
-Declaring them in sound/soc/soc-internal.h without EXPORT_SYMBOL_GPL()
-would avoid exposing raw mutable internal list_head pointers to external
-drivers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87wlph4s6p.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D1
