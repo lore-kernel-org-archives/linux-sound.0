@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942372;
-	b=jGEN0TJpz5K3kMw3U7H4+Tlhho357b3gsVXj+VgU4Kq8DPFC6uoK6IE521kdyDxVw5YI
-	 wMnyBKU07WDAjVJAOr29eZ7DiRQGK1CISEt14/NHGEGq434Ftzho0RevluApxD1WIyKmA
-	 /+cIWRuuc9H7xe4l5nz8pABgHDpLvV1lQxdCxnixcoSh+agb2A9QF832cZRfiI66jtFl0
-	 a5yWQWxhPB7zhTpEL0zQftHKjR/Lkvh2NMlAoIxmkJRSjZ2lH8KNg3+xONvnaxTnUfzYj
-	 49aKhFNNnWAl/1xYQDQAagE1qnBOnanVezd2w++I1LTWwu64/Lkq6EqTyXVL+OeGhTw==
+	t=1796942376;
+	b=g0m1AubyhKOXxGlg7tkFGooWSsCmFjY/o+3AOgfF9RYbtzEAy++wviU43/QVr2FS8BOQ
+	 6DhoLSEpmPvBqcmyqb6Mrn8TLLXnra+3vZCRtOyzQ6CAF35Zs+mtmjasmt8hL3UQ3X7b6
+	 LrKx9MIA2yy5wiqUj0y5jWcN/o7wDVcwDi1vWcd6Kb04/YZHStB/0cj+8e9YGnkfo27LT
+	 muBaAF1ZqKojOnBx8DttkvdCrVfd/+fV9fbVJd0oCWRzqB+C7e807xl+EvIZk32Tc38NV
+	 jdfHJDmDMwuPmc4BbXmX0CVdHwD2uEj1nHtDjLRubRCswFRwELpcynOk+OwvHH2FYwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942376;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
-	b=Ei1kLYvFLexA+omeOy312BdhbDtSdwMZkDB2HK6N9Ccc8Svo8UPCG2ACXfi7i47qiIl/
-	 5ghu+o5/1Zst+YzFYacve4TRQTohxR++9Ya9tCZSk8bjhbHEWwG4i11RKIpVIamSvRcOs
-	 cG4YoOUHHZHSSnrmrryJKwGIc/kWYsZxNuZOfu64NOyZl07SZsWWTxAimreMeMZHquhD8
-	 p3qV1WXHcwGs7szJic7/2t3sj4lF40Sgj4jvbbGltCabNBdwh7AwrMjTVH7wnY7UXjlpW
-	 DWIfChpkmEOp+b3D3sC9jkC1T5CA+YmgHC4o7jAdoGrNA3z7kxuJMYbEhJJdNwMyDRQ==
+	bh=t+L/fgiWtHAyKEwA8yuHuX3cJyTDPEiCryVsWKMV9K8=;
+	b=uLRfRpO8ygqoWV+XIbewHtKUVxnfz0VXZpxIuayJTn9Rbx6Ufte38KP8ezAx2MlPJrHd
+	 jm1DdzlFtPoKWUbHaJ50SncNvDNFX5WGZBlkRZll7nwWc6NVhkLszFcUy5OWZ/sBoMucV
+	 vfhJzBnSsE3MxriSTlx5Xhiqaq4A1TLMtEtiQqO8kFJzz5gsiRokT4oEMwIa3RbqD5D95
+	 v5oZ0tPb4RlFhQJodDdt+EwDxe4QUmf0dXJYKfN5TrgEeSWnZ9hqIWoWn0Yeslrfnjx3J
+	 PuJpM9X0gcnlHY5G+lU4D4PH86YM8nxyNddPa8jkTYE0lte1U6cYh1HLt/ozvmHCa4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yxf7MGQ9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542EA606A32D;
-	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BB8606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 22:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900641F0092B;
-	Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yxf7MGQ9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C121F0092B;
+	Thu, 10 Dec 2026 22:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942372;
-	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
+	s=k20260515; t=1796942376;
+	bh=t+L/fgiWtHAyKEwA8yuHuX3cJyTDPEiCryVsWKMV9K8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=T1DnYgX7YqTHRAXL/+Pd3D/fwc+4JQ8dHi648qszT4EQhAAjtTNZ5KIr64z4dctcx
-	 /GKTaaxd9307rRqkA53RhuJyqnEsv86hpPSkWdeOiPIirpXfo3f5ZYR/TNl+6TYrcH
-	 nNXH7twNMAhywZAxxN7k8tsXJwkqoWdbi3aX4+m6qzqCLQpcDAKrkmvS+S4xynqBEw
-	 5jm318CBH6AeF3kX2LSltmwLG4/mu1eGtqUSP4qbIDJD/eRzQPLnqur8oaVGbQu4if
-	 2IuaDnPY8Sr2sWwdvXatg1kNd6HkOyVVuFGpEWqPLELuYnulotrlE+RsUSf3OSWaok
-	 TQ07jchYvE9TA==
+	b=Yxf7MGQ9LlpJUWLm9qw2fokE/E0vsGIriyed0p6OXCiOghAIePXxuDhER1psdYyV6
+	 7Fv5lAOODkl/06VuSePIrPoYExZtrikXkojZ4hLMDVMddz9nQKZORGXnvY6f0zim4E
+	 gvYmZXaZp1swsWk16HoQSl3nIOsqdjMZsvpWiAJLV5seONmtjKk1su1YAwxVCieMHr
+	 7kmWjAvpymiFpQu+tUlumvFkRjZ3jR8CPhjOPpSb/QG0TB0kx8mSPq6ddwnmMlISDq
+	 D1q3Si05P3W2JvOsS6ZLmAEXt3pcGXuaGm4jwbycKmtstq8gmcH+PEz8rd3D+VIgoo
+	 xSTSjJ2vPPQZg==
 From: Mark Brown <broonie@kernel.org>
-To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Vinod Koul <vkoul@kernel.org>, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
- Maciej Strozek <mstrozek@opensource.cirrus.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Sanyog Kale <sanyog.r.kale@intel.com>, Takashi Iwai <tiwai@suse.com>, 
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/2] ASoC: SDCA: PDM data-port terminal support
-Message-Id: <179691961429.176092.17801189284692629588.b4-ty@b4>
-Date: Thu, 10 Dec 2026 16:20:14 +0000
+To: tiwai@suse.de, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, bard.liao@intel.com, 
+ peter.ujfalusi@linux.intel.com, stefan.ghetu@nxp.com, daniel.baluta@nxp.com
+In-Reply-To: <20261209041225.3801811-1-yung-chuan.liao@linux.intel.com>
+References: <20261209041225.3801811-1-yung-chuan.liao@linux.intel.com>
+Subject: Re: [PATCH] ASoC: SOF: keep the topology module parameter on DT
+ platforms
+Message-Id: <179692974059.176092.13274581149794507774.b4-ty@b4>
+Date: Thu, 10 Dec 2026 19:09:00 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,17 +63,8 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
 
-On Tue, 08 Dec 2026 13:45:41 +0000, Srinivas Kandagatla wrote:
-> ASoC: SDCA: PDM data-port terminal support
-> 
-> Leftovers from the v1 series [1]. Patches 1-3 landed via
-> sound-fix-7.4-rc1 and patch 5 ("soundwire: stream: skip bps mismatch
-> check for PDM streams") landed via soundwire-next as afd88e7ad781.
-> What remains is patch 4 (the sdca_asoc_dai_is_pdm() helper) and
-> patch 6 (the SDCA class_function tag that uses it); reposting the
-> pair so the branch can pick them up.
-> 
-> [...]
+On Wed, 09 Dec 2026 12:12:25 +0800, Bard Liao wrote:
+> ASoC: SOF: keep the topology module parameter on DT platforms
 
 Applied to
 
@@ -87,10 +72,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
-      https://git.kernel.org/broonie/sound/c/eaba8a7e396c
-[2/2] ASoC: SDCA: class_function: mark PDM data-port terminals
-      https://git.kernel.org/broonie/sound/c/d43ae3ee0a10
+[1/1] ASoC: SOF: keep the topology module parameter on DT platforms
+      https://git.kernel.org/broonie/sound/c/f89ac7c0e594
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
