@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920335;
-	b=cTRg3Sdu5+fcpTh0YIAiYkifmN6J6q52/4iAilLXOUbYM498ZcVS8oKlZNuZKZOoriAq
-	 v/JEFF4JEOGhNuEzWlQ5bRvqVUKPIcz9uxSB96ln1Xf5r/PdLbUDd+yOEzQhzq9EJkOER
-	 oUZFEmwcJTkbiQYfLdwz2ArI1QrpTi1pDt3NxpWYGUu8rJ/s7nOqOaK/ZKBsbYCGG/tQU
-	 YCkjzd6uSRNwZWlQmFiLFWbK/YANUNOl7duTMWKlpnYytc4kBcDjnX8wNf0ZDjvtoJw5z
-	 wQ156k95d/abFLGH0zohSiniQ1z5SMIpzZh1jIzB/cho5Y40VZTyZfVxErk9YzdrsKw==
+	t=1796920332;
+	b=xmmv5NCFuj9xQCqWnALy6f1LlBM8KhTSYfp9tf/Ii+9BUDCOFL3OZQ0hSYeHuUvA0v9r
+	 D5BRtX5ntBEaj4fY5zTaG5EAFUe1nUs+l9AGuRGcz0KC4qMahRux/VVMvZQmoUERNFUUo
+	 n0ra4KOyhtLtLiSEhbtpE2AkRHLynulwp4hSf+UkVHIrEG8op5HN14yXlcoSNqBPnJEgG
+	 1R31KIq5MXvCFWefw5I+KKO2Bum1se5buqj+l7OFvCYpgOAfLAXSYdEUsvXnEYZLEKRHH
+	 qVCi8le2waH7waYTqKex5V2rMy/HYtp301Nf0ZfG29pcboFBkmPfs/msHbb5VffD0Eg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920335;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2GYy1rW5CKFEzxRq/BKgbUhA0t/+dkyMeycSgwVle0=;
-	b=4ZXth/O9EAPrMmYZOFSj80j8X3McOdgyQLp4i42A9DbTTAHkrfw2a8W9st8Rdxytuy2a
-	 /mWbDydgoYtTlKJxVgCEtVSv1D1mWokFYYIKzppMH0LO9L8SzQX1gZqjaneGqNoY2Y5fo
-	 xoaM0/dpO/v26NuIkHPdPGiLTsUdhPCXL/l7+zXdgozIzGYLDj13NNmkdC8X8QfR2U2ux
-	 JNI9kIZ/70esRpo/uCDx7P8nQ63tQeWQhGq+w77WeDL1L7FESTbgTqTJ8cDxj2zYhFz6Z
-	 Qt7rpsb/T91n9c9j0CtGf7m7pkfZ9kdnTODubQbDeMP9NWH3fRsSSRsaSt2O6f/qZEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920332;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IyWH+jHWV65aj0JZ4+7weMhISWxNvn7WF78n+d1bkDk=;
+	b=eCGgGbU02VuJW/5gECKu+Prg31lt7h1coqnv4OAjohNxB6b+uAGt/JkdqnysSMllrLjU
+	 Hda5NpGt5M3xHh8Ub6dNqf7cp0XkUs+HLURNxGr9Ee5Bdofctqqj9wclxtss3ct291RFO
+	 r4/qCHKADouegP4k/vkvPWn7qdig/c6otcIFH+rPWMkFqvNU8G3/vQkomeKPSl3uUdroA
+	 HnyhUCblueWOArJ2AAi+qKm0MxvutWy2krZ0RoMcC+MZBg5rGk/qQBQhtBmee3Yew/C7k
+	 0JuncACfd3znN/2PuDmUHZ2ypAH2Ee+x8FEvZzY/9jo3M32IA9lUFesgqlTu40Al+ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhSHZILi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMRcUqLt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A704E606A339;
-	Thu, 10 Dec 2026 16:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578C7606A338;
+	Thu, 10 Dec 2026 16:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhSHZILi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMRcUqLt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796920335;
-	b=ETb+j+ywee4PKx8j9s/TwAIWwWx7SzKsu8jDs7QF5rrBX5W/J+XejjTt+Z45MLBHR9ib
-	 uMD/lqZYGnE0NpF6ojF1DloYL8bva4U//UaYO0eRVaX9HXkKJF4/PUS3X074beK5RCVNQ
-	 /6vnU56Zn99CD5bDIoPGR5Gk6e5rR/iFnUIoU54dod6jXIDZD6I2syqtOWJabK4/JWrjq
-	 yexiCzJUpkXc2Io0O6JHIP+gWKzmLQvM50Ay5rvgsu5dPVwxBq2lGF/2NfdLpt/GXntYn
-	 PVDlmFsSK+zcvIZJBW10JbDxGPuSXjB+o7ZUz/cT9hxwjSFLEeRXW2+4NzZ8ixZWc/A==
+	t=1796920332;
+	b=pYJklumsqmpj7xB9hH8KGC76oqvOakWfA+Iv16JoIiE2eIno9LBrircBDNfK5C/uX1Jf
+	 KHI2z7nc8YZqz1e31mh8ysfZmLRq8JkPeLE7n/bR9Fp0SrHZyOq2rJrQTCpUzDFd6RBEu
+	 5Q/a+l8THK45u/ewuGa7yIzk6iZ7tGEzYMkG/68gVpeRhdBU5Xkc1Adx8McHKKRk6WJZd
+	 P5HRzTcqWzM6E4DXwY6Id2J8p7cEo8uCJOMsTvULWirK35iE8vdK7rAeHoaI5hg/4ejch
+	 lL+zlXmYpYZEMPpVmLhxwxjF/i/g+PzWWAlmDIF793oE5XTMHfKZg4dHB0a2wIFMIWA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796920335;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2GYy1rW5CKFEzxRq/BKgbUhA0t/+dkyMeycSgwVle0=;
-	b=0g9wYzPiyB2gNSmKsprECsNz9XKuSc9x7br0izT4/JdV5hTSwpkNMgObxEP/XyeJKJgn
-	 YkEMrwlvKVIuQ3BqJr5XuI7XFmA27HdrhvCmuu5mYMXp5JJr2zu7A7JFpAOJ7WPXS5GyR
-	 8CQ44QNU9vgg31sH10Yu6h/urH9225RjrFdiUT+x/148v1UZNYF/+8yYx9Wwh3ny5ENuT
-	 Sr49KGCkq7Ud5EWBevg5O/WtBSWCcV701e3inztRBTUHGWgClXW4jQDX8MN57p8d+Vzg8
-	 4pDgqfksdtQ8G7aXdhFSW+iCRyWCVdlCDKMn1bb6DourvWI3iZz+tJ7KRZyGaDt+s0w==
+	c=relaxed/relaxed; t=1796920332;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IyWH+jHWV65aj0JZ4+7weMhISWxNvn7WF78n+d1bkDk=;
+	b=cgQJVMqxzyYVElorpbUHSM4blZK7mFkmuplZ0pe1tXPlKjnm9gBTKQpD0CBVawJxNAZ0
+	 x3LxQb3eSpHIxGVsn4/h7k2OJpExCFW/kul9uVVA2fI56TKlj5IdJd55ZLApDyegraXgJ
+	 Gu8UAy2z8hhQHVHFz7xfjl8Tw6M54yqnH06wMYAjJyfA1BXUEQVCPtuUqdhlz6glrYkO2
+	 TwvRxJLaxYjDgFxEMhkQfV2TR+Utwc/tvlnNOv0n4uDfmFistBNjWbvZuIbgBLBEYVYdJ
+	 A5xIIDJ6FoZZsHZJg1NrgzXyIoqU2u3KpxAPFtOrX99/0G8FZx7TL9vIACLMDIbZO4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 915871F00A17;
-	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C28911F0092B;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920335;
-	bh=e2GYy1rW5CKFEzxRq/BKgbUhA0t/+dkyMeycSgwVle0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BhSHZILiwwFzvZVqNoElN1hTuvbtGoLYcLNZqfRdi1KjklP23wCkXHcvhgER0wNGb
-	 tY7kkwjDZw3RL8Pr4uy8BAkZ1u6c9Ws9IPtY4FsX69XZX5n/JHHHM1iNg45acGtIX9
-	 9QjVhvstFH19wKqOnWjEv0Aatd15fXE1ULgEw4NlIIgmCtKN6JmnV/aqzz5pLA0BAg
-	 Ph2t6Rq7RtLlDl0Me0CnJImvJ963+zBbT5ulzlT2lJ3fnRRpAcD3SrpoJy7KC9e4Ib
-	 QVy+jtpNn1d3KYKI/IBwaJ9L7pWtOFbTVz4rj2rhf8gyFvn+f0kvjAfnnhFOxMazcV
-	 P3gfpYeOu4qrA==
+	s=k20260515; t=1796920331;
+	bh=IyWH+jHWV65aj0JZ4+7weMhISWxNvn7WF78n+d1bkDk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QMRcUqLtuQ5tw19JXOrW+jGjnB7ebnfr8m+es3rWQlH8ldKtaf/7DaklVBHxnxbsu
+	 h7A+X/BLI1E7yG+izgAVDS0m7LVbgbBV66l/pViVWaNuJJoJLqJqf7nVRc/VDhexnW
+	 45tX2p8QtyiMyVMhgDXWy9vmtarftrG6gjH8Y5z8ljKTqXoPBIZHm/X6WgF8ISvzLu
+	 KCYsUmc/hr5+kUyyooqUJ6jONLcz7IjTffAiRnNZTPkILE6klQUMxIWOr4tLULmgOq
+	 RWSgFAuwtcx+qjlpH448DMB/BssTmPPyoWJXFu9z0QyfiB2dlnZw5rZU6H7y16NOSv
+	 gfQjNeeM1w4aA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 140E2521CD;
-	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 422AA521C0;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
 From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:32:11 -0300
-Subject: [PATCH v2 4/7] ASoC: codecs: madera: Add SLIMbus streams for the
+Subject: [PATCH v2 0/7] ASoC: madera, sm8250: SLIMbus streams for the
  CS47L35
+Date: Thu, 10 Dec 2026 13:32:07 -0300
+Message-Id: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-madera-slimbus-v2-4-dab7c9fbcab1@gmail.com>
-References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
-In-Reply-To: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbU1pkBhX3sOwmJYpjKFgOkA0p
+ He34NrlS95/fwOhyCRwKzaItLLwNGYwpwJcj2NHitvMYLSpS6NrFbCliEoGDnYRVV/IW61NZdB
+ CHr0ieX4fwUfzY1nsk9y8V3ajZ5mn+Dke13L3/sbXUmml0VVXRHTo/b0LyMPZTQGalNIXTALQ0
+ L4AAAA=
+X-Change-ID: 20261206-madera-slimbus-65efb00242ab
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
  Charles Keepax <ckeepax@opensource.cirrus.com>, 
@@ -99,816 +103,107 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=26038;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=5360;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=YmB3oIWE6ilPpVcafBMHWcpAq3bniQrxG6f3SBiN9IE=;
- b=icIIj/cvNM+BZ0c0/XFcg6OYD4T0WBOxjUQjzyNJP805XINM6HU6JJitPURNsee9ItwveDmKH
- vAHuCLd2fSUB4vMcuyh3ULw2jffDkvSButi9CDE7BF+Ik91MCTOTGfa
+ bh=jY+3S+td9DlGK9DYOAfnqpx/68+dYUDvdUp9fAi9GX0=;
+ b=ssr5ayyqfaKYha4Kn4Ju1ugHX2j/AqC1aV0++Elu0mX7ynBPoB2qd36P45QxGBNSZ3ZYIb9vH
+ 88CN+45zloXDOZhgDtnFKZOSRWbThsZg2vTMcspykjSx3W6HeIcnqtk
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
  auth_id=1076
 X-Original-From: Fabricio Akio <fabricioakio@gmail.com>
 Reply-To: fabricioakio@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fabricio Akio <fabricioakio@gmail.com>
+The CS47L35 has two DAIs on its SLIMbus interface, and its driver only
+sets their sample rate. This series lets the codec connect its SLIMbus
+ports for a stream, and lets sm8250.c pass the channel map to the DSP,
+give the codec its channel numbers and clock it, so a board with a
+Qualcomm ADSP and this codec on SLIMbus can play.
 
-The SLIMbus DAIs of the CS47L35 set a sample rate and nothing else, so
-the codec's ports are never connected to the channels the other end of
-the link drives. Allocate a SLIMbus stream for each direction of the
-DAI in hw_params and enable it at trigger, on the SLIMbus device named
-by cirrus,slimbus-device and with the channel numbers set through
-set_channel_map.
+Patch 1 gives the codec driver a Kconfig prompt, since no machine driver
+selects it. Patch 2 documents the codec's SLIMbus device and patch 3
+adds a property pointing at it from the codec's node on its control bus.
+Patch 4 adds the stream handling, as a module of its own. Patches 5 to 7
+are sm8250.c's side.
 
-That device goes away with its controller, whatever the codec is doing.
-Bind a SLIMbus driver to it whose removal stops and frees the streams
-allocated on it, and allocate a stream only while the driver is bound.
+Tested on a Motorola Moto X4 (SDM630), whose board file is not in
+mainline yet, on sdm660-mainline's kernel, at 48 kHz, the rate the card
+fixes the codec's link at. A tone plays on the headphones, with the
+codec's receive ports connected and its FLL locked to the SLIMbus clock.
+A pause, its release and a stop while paused were run too. Capture was
+run on a test-only link, recording the codec's tone generator, alone and
+during playback. The SLIMbus controller's unbind during a tone was run
+under KASAN, and the series under lockdep. The second DAI was not
+tested. A system suspend during playback is not handled by sm8250.c;
+that is not part of this series. On next-20261208 the series is build
+tested.
 
-The machine driver's setting of FLL1's references passes through this
-code, which gives a running FLL1 the SLIMbus clock as its reference
-while a stream is enabled on the bus, and the reference the machine
-driver set the rest of the time. cs42l42 likewise runs from SCLK between
-unmute and mute, and cs42l43 starts its PLL itself from the source the
-machine driver named. The clock's rate, 1.536 MHz, and the framer's
-gear, 6, are the vendor kernel's.
+The codec now runtime suspends while idle. With that, the Madera core
+warns "unbalanced disables" of DCVDD after a resume from system sleep.
+That warning is not addressed by this series.
 
-The stream code is a module of its own, snd-soc-madera-slimbus, since
-the shared Madera code can be built in for another codec while SLIMbus
-is a module. The three DAI operations it reuses are exported for it.
+What follows the vendor's kernel:
+- the port and channel numbers of the two DAIs:
+  https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/codecs/madera-slimbus.c#L53-L58
+  https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/codecs/madera-slimbus.c#L335-L368
+- FLL1 from MCLK2 and from the SLIMbus clock, at 1.536 MHz:
+  https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/msm/sdm660-external.c#L1582-L1617
+  https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/msm/sdm660-external.c#L2003-L2025
+- the framer's reference gear:
+  https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/msm/sdm660-external.c#L2102-L2103
+
+The vendor's kernel reaches the codec's SLIMbus device through a
+variable its own SLIMbus driver sets at probe; patch 3's property stands
+in its place:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/codecs/madera-slimbus.c#L11-L16
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/sound/soc/codecs/madera-slimbus.c#L494-L496
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-v2:
-- A SLIMbus driver for the codec's SLIMbus device. Its removal stops and
-  frees the streams on the device, and a stream is allocated only while
-  it is bound: v1 used the stream after the controller was gone.
-- hw_free stops a stream that is still enabled.
-- The machine driver's setting of FLL1's reference passes through this
-  code, which gives a running FLL1 the SLIMbus clock while a stream is
-  enabled, and the framer gear is written here; both were in patch 7,
-  tied to the DSP port's DAPM widget, which could power up before the
-  port ran.
+Changes in v2:
+- Rebased on next-20261208; patch 5 now sits beside the hw_params
+  callback added by "ASoC: qcom: sm8250: support 32-bit MI2S slots".
+- Patch 2: the device index is fixed at 0 in the schema.
+- Patch 3: the property is refused on the CS47L15.
+- Patch 4: the codec's SLIMbus device gets a driver, whose removal stops
+  and frees the streams; hw_free stops a stream left enabled; the FLL's
+  reference follows the stream here, not in sm8250.c.
+- Patch 6: -ENOTSUPP from the codec's set_channel_map is ignored.
+- Patch 7: FLL1 runs with the codec's bias level, so the codec runtime
+  suspends while idle; the framer gear moved to patch 4.
+- Patches 2, 5, 6 and 7: the messages say more; each patch has its note.
+- The changes to patches 3, 4, 6 and 7 follow Sashiko's review of v1.
+- Link to v1: https://patch.msgid.link/20261206-madera-slimbus-v1-0-0ac48aaacaff@gmail.com
+
 ---
- sound/soc/codecs/Kconfig          |   6 +
- sound/soc/codecs/Makefile         |   2 +
- sound/soc/codecs/cs47l35.c        |  15 +-
- sound/soc/codecs/madera-slimbus.c | 429 ++++++++++++++++++++++++++++++++++++++
- sound/soc/codecs/madera.c         |  24 +--
- sound/soc/codecs/madera.h         | 103 +++++++++
- 6 files changed, 559 insertions(+), 20 deletions(-)
+Fabricio Akio (7):
+      ASoC: codecs: cs47l35: Add a Kconfig prompt
+      ASoC: dt-bindings: Add the SLIMbus device of the Cirrus Logic CS47L35
+      ASoC: dt-bindings: cirrus,madera: Add the codec's SLIMbus device
+      ASoC: codecs: madera: Add SLIMbus streams for the CS47L35
+      ASoC: qcom: sm8250: Pass the codec's SLIMbus channel map to the CPU DAI
+      ASoC: qcom: sm8250: Set the SLIMbus channel map of a CS47L35
+      ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
 
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index 977243955442..987d0166a1ab 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -1143,6 +1143,8 @@ config SND_SOC_CS47L24
- config SND_SOC_CS47L35
- 	tristate "Cirrus Logic CS47L35 CODEC"
- 	depends on MFD_CS47L35
-+	depends on SLIMBUS || !SLIMBUS
-+	select SND_SOC_MADERA_SLIMBUS if SLIMBUS
- 
- config SND_SOC_CS47L85
- 	tristate
-@@ -1483,6 +1485,10 @@ config SND_SOC_MADERA
- 	default m if SND_SOC_CS47L90=m
- 	default m if SND_SOC_CS47L92=m
- 
-+config SND_SOC_MADERA_SLIMBUS
-+	tristate
-+	depends on SLIMBUS
-+
- config SND_SOC_MAX98088
- 	tristate "Maxim MAX98088/9 Low-Power, Stereo Audio Codec"
- 	depends on I2C
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index a8a7fd6598c6..47ae78b9b1de 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -170,6 +170,7 @@ snd-soc-lpass-wsa-macro-y := lpass-wsa-macro.o
- snd-soc-lpass-va-macro-y := lpass-va-macro.o
- snd-soc-ma5311-y := ma5311.o
- snd-soc-madera-y := madera.o
-+snd-soc-madera-slimbus-y := madera-slimbus.o
- snd-soc-max9759-y := max9759.o
- snd-soc-max9768-y := max9768.o
- snd-soc-max98088-y := max98088.o
-@@ -620,6 +621,7 @@ obj-$(CONFIG_SND_SOC_LM49453)   += snd-soc-lm49453.o
- obj-$(CONFIG_SND_SOC_LOCHNAGAR_SC)	+= snd-soc-lochnagar-sc.o
- obj-$(CONFIG_SND_SOC_MA5311)	+= snd-soc-ma5311.o
- obj-$(CONFIG_SND_SOC_MADERA)	+= snd-soc-madera.o
-+obj-$(CONFIG_SND_SOC_MADERA_SLIMBUS)	+= snd-soc-madera-slimbus.o
- obj-$(CONFIG_SND_SOC_MAX9759)	+= snd-soc-max9759.o
- obj-$(CONFIG_SND_SOC_MAX9768)	+= snd-soc-max9768.o
- obj-$(CONFIG_SND_SOC_MAX98088)	+= snd-soc-max98088.o
-diff --git a/sound/soc/codecs/cs47l35.c b/sound/soc/codecs/cs47l35.c
-index 46d8a6a7922b..cebed0bc4252 100644
---- a/sound/soc/codecs/cs47l35.c
-+++ b/sound/soc/codecs/cs47l35.c
-@@ -1339,11 +1339,11 @@ static int cs47l35_set_fll(struct snd_soc_component *component, int fll_id,
- 
- 	switch (fll_id) {
- 	case MADERA_FLL1_REFCLK:
--		return madera_set_fll_refclk(&cs47l35->fll, source, fref,
--					     fout);
-+		return madera_slim_set_fll_refclk(&cs47l35->core, &cs47l35->fll,
-+						  source, fref, fout);
- 	case MADERA_FLL1_SYNCCLK:
--		return madera_set_fll_syncclk(&cs47l35->fll, source, fref,
--					      fout);
-+		return madera_slim_set_fll_syncclk(&cs47l35->fll, source, fref,
-+						   fout);
- 	default:
- 		return -EINVAL;
- 	}
-@@ -1437,7 +1437,7 @@ static struct snd_soc_dai_driver cs47l35_dai[] = {
- 			.rates = MADERA_RATES,
- 			.formats = MADERA_FORMATS,
- 		 },
--		.ops = &madera_simple_dai_ops,
-+		.ops = &madera_slim_dai_ops,
- 	},
- 	{
- 		.name = "cs47l35-slim2",
-@@ -1456,7 +1456,7 @@ static struct snd_soc_dai_driver cs47l35_dai[] = {
- 			.rates = MADERA_RATES,
- 			.formats = MADERA_FORMATS,
- 		 },
--		.ops = &madera_simple_dai_ops,
-+		.ops = &madera_slim_dai_ops,
- 	},
- 	{
- 		.name = "cs47l35-cpu-voicectrl",
-@@ -1713,6 +1713,9 @@ static int cs47l35_probe(struct platform_device *pdev)
- 	for (i = 0; i < ARRAY_SIZE(cs47l35_dai); i++)
- 		madera_init_dai(&cs47l35->core, i);
- 
-+	madera_init_slim_dai(&cs47l35->core, 3, 0, 8);
-+	madera_init_slim_dai(&cs47l35->core, 4, 4, 12);
-+
- 	/* Latch volume update bits */
- 	for (i = 0; i < ARRAY_SIZE(cs47l35_digital_vu); i++)
- 		regmap_update_bits(madera->regmap, cs47l35_digital_vu[i],
-diff --git a/sound/soc/codecs/madera-slimbus.c b/sound/soc/codecs/madera-slimbus.c
-new file mode 100644
-index 000000000000..4743544dd451
---- /dev/null
-+++ b/sound/soc/codecs/madera-slimbus.c
-@@ -0,0 +1,429 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+//
-+// Cirrus Logic Madera class codecs SLIMbus streams
-+//
-+// Copyright (C) 2026 Fabricio Akio <fabricioakio@gmail.com>
-+//
-+
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/device.h>
-+#include <linux/list.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+#include <linux/slimbus.h>
-+#include <sound/pcm.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
-+
-+#include <linux/mfd/madera/core.h>
-+#include <linux/mfd/madera/registers.h>
-+
-+#include "madera.h"
-+
-+/* The SLIMbus clock as the FLL's reference, and the gear it is in */
-+#define MADERA_SLIM_CLK_RATE	1536000
-+#define MADERA_SLIM_CLK_GEAR	6
-+
-+static struct slim_driver madera_slim_driver;
-+
-+/*
-+ * The streams allocated on a SLIMbus device, and the lock for them. The
-+ * SLIMbus device goes away with its controller, whatever the codec is doing,
-+ * and madera_slim_remove() then releases the streams on it.
-+ */
-+static DEFINE_MUTEX(madera_slim_lock);
-+static LIST_HEAD(madera_slim_streams);
-+
-+/* The caller drops the reference with put_device() */
-+static struct slim_device *madera_slim_get_device(struct madera_priv *priv)
-+{
-+	struct device_node *np;
-+	struct device *dev;
-+
-+	np = of_parse_phandle(priv->madera->dev->of_node,
-+			      "cirrus,slimbus-device", 0);
-+	if (!np)
-+		return ERR_PTR(-ENODEV);
-+
-+	dev = bus_find_device_by_of_node(&slimbus_bus, np);
-+	of_node_put(np);
-+	if (!dev)
-+		return ERR_PTR(-ENODEV);
-+
-+	return to_slim_device(dev);
-+}
-+
-+static struct madera_slim_stream *
-+madera_slim_get_stream(struct snd_pcm_substream *substream,
-+		       struct snd_soc_dai *dai)
-+{
-+	struct madera_priv *priv = snd_soc_component_get_drvdata(dai->component);
-+
-+	return &priv->dai[dai->id - 1].slim[substream->stream];
-+}
-+
-+/*
-+ * The SLIMbus clock runs while a stream is enabled on the bus. The FLL has it
-+ * as its reference for as long as it runs with a stream enabled, and the
-+ * machine driver's reference otherwise.
-+ */
-+static int madera_slim_apply_fll(struct madera_priv *priv)
-+{
-+	struct madera_slim_clk *clk = &priv->slim_clk;
-+	int ret;
-+
-+	lockdep_assert_held(&madera_slim_lock);
-+
-+	if (!clk->users || !clk->fout)
-+		return madera_set_fll_refclk(clk->fll, clk->ref_src,
-+					     clk->ref_freq, clk->fout);
-+
-+	ret = regmap_write(priv->madera->regmap, MADERA_SLIMBUS_FRAMER_REF_GEAR,
-+			   MADERA_SLIM_CLK_GEAR);
-+	if (ret)
-+		return ret;
-+
-+	return madera_set_fll_refclk(clk->fll, MADERA_FLL_SRC_SLIMCLK,
-+				     MADERA_SLIM_CLK_RATE, clk->fout);
-+}
-+
-+int madera_slim_set_fll_refclk(struct madera_priv *priv, struct madera_fll *fll,
-+			       int source, unsigned int fref, unsigned int fout)
-+{
-+	struct madera_slim_clk *clk = &priv->slim_clk;
-+	struct madera_slim_clk old;
-+	int ret;
-+
-+	guard(mutex)(&madera_slim_lock);
-+
-+	old = *clk;
-+	clk->fll = fll;
-+	clk->ref_src = source;
-+	clk->ref_freq = fref;
-+	clk->fout = fout;
-+
-+	ret = madera_slim_apply_fll(priv);
-+	if (ret)
-+		*clk = old;
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(madera_slim_set_fll_refclk);
-+
-+int madera_slim_set_fll_syncclk(struct madera_fll *fll, int source,
-+				unsigned int fref, unsigned int fout)
-+{
-+	guard(mutex)(&madera_slim_lock);
-+
-+	return madera_set_fll_syncclk(fll, source, fref, fout);
-+}
-+EXPORT_SYMBOL_GPL(madera_slim_set_fll_syncclk);
-+
-+static void madera_slim_clock_get(struct madera_priv *priv, struct device *dev)
-+{
-+	struct madera_slim_clk *clk = &priv->slim_clk;
-+	int ret;
-+
-+	lockdep_assert_held(&madera_slim_lock);
-+
-+	if (clk->users++ || !clk->fll)
-+		return;
-+
-+	ret = madera_slim_apply_fll(priv);
-+	if (ret)
-+		dev_err(dev, "Failed to move the FLL to the SLIMbus clock: %d\n",
-+			ret);
-+}
-+
-+static void madera_slim_clock_put(struct madera_priv *priv, struct device *dev)
-+{
-+	struct madera_slim_clk *clk = &priv->slim_clk;
-+	int ret;
-+
-+	lockdep_assert_held(&madera_slim_lock);
-+
-+	if (--clk->users || !clk->fll)
-+		return;
-+
-+	ret = madera_slim_apply_fll(priv);
-+	if (ret)
-+		dev_err(dev, "Failed to move the FLL off the SLIMbus clock: %d\n",
-+			ret);
-+}
-+
-+static void madera_slim_stop(struct madera_slim_stream *stream,
-+			     struct device *dev)
-+{
-+	int ret, err;
-+
-+	lockdep_assert_held(&madera_slim_lock);
-+
-+	if (!stream->enabled)
-+		return;
-+
-+	stream->enabled = false;
-+	madera_slim_clock_put(stream->priv, dev);
-+	ret = slim_stream_disable(stream->runtime);
-+	err = slim_stream_unprepare(stream->runtime);
-+	if (ret || err)
-+		dev_err(dev, "Failed to stop SLIMbus stream: %d\n",
-+			ret ? ret : err);
-+}
-+
-+static void madera_slim_release(struct madera_slim_stream *stream,
-+				struct device *dev)
-+{
-+	lockdep_assert_held(&madera_slim_lock);
-+
-+	if (!stream->runtime)
-+		return;
-+
-+	/* In case no stop came before the free */
-+	madera_slim_stop(stream, dev);
-+
-+	list_del(&stream->node);
-+	slim_stream_free(stream->runtime);
-+	stream->runtime = NULL;
-+	put_device(&stream->dev->dev);
-+	stream->dev = NULL;
-+}
-+
-+static int madera_slim_hw_free(struct snd_pcm_substream *substream,
-+			       struct snd_soc_dai *dai)
-+{
-+	struct madera_slim_stream *stream = madera_slim_get_stream(substream, dai);
-+
-+	guard(mutex)(&madera_slim_lock);
-+	madera_slim_release(stream, dai->dev);
-+
-+	return 0;
-+}
-+
-+static int madera_slim_hw_params(struct snd_pcm_substream *substream,
-+				 struct snd_pcm_hw_params *params,
-+				 struct snd_soc_dai *dai)
-+{
-+	struct madera_priv *priv = snd_soc_component_get_drvdata(dai->component);
-+	struct madera_slim_stream *stream = madera_slim_get_stream(substream, dai);
-+	unsigned int channels = params_channels(params);
-+	struct slim_stream_runtime *runtime;
-+	struct slim_device *sdev;
-+	int ret;
-+
-+	ret = madera_hw_params_rate(substream, params, dai);
-+	if (ret)
-+		return ret;
-+
-+	if (channels > stream->num_chs) {
-+		madera_aif_err(dai, "No SLIMbus channels for %u channels\n",
-+			       channels);
-+		return -EINVAL;
-+	}
-+
-+	madera_slim_hw_free(substream, dai);
-+
-+	sdev = madera_slim_get_device(priv);
-+	if (IS_ERR(sdev)) {
-+		madera_aif_err(dai, "No SLIMbus device: %ld\n", PTR_ERR(sdev));
-+		return PTR_ERR(sdev);
-+	}
-+
-+	struct device *ref __free(put_device) = &sdev->dev;
-+
-+	/*
-+	 * Held to the end: madera_slim_remove() runs under it, so the stream
-+	 * is on the list before the device's driver can be unbound.
-+	 */
-+	guard(device)(&sdev->dev);
-+
-+	if (sdev->dev.driver != &madera_slim_driver.driver) {
-+		madera_aif_err(dai, "SLIMbus device not bound\n");
-+		return -ENODEV;
-+	}
-+
-+	ret = slim_get_logical_addr(sdev);
-+	if (ret) {
-+		madera_aif_err(dai, "No SLIMbus logical address: %d\n", ret);
-+		return ret;
-+	}
-+
-+	runtime = slim_stream_allocate(sdev, dai->name);
-+	if (IS_ERR(runtime))
-+		return PTR_ERR(runtime);
-+
-+	stream->cfg.rate = params_rate(params);
-+	stream->cfg.bps = params_width(params);
-+	stream->cfg.ch_count = channels;
-+	stream->cfg.chs = stream->chs;
-+	stream->cfg.port_mask = GENMASK(stream->port + channels - 1,
-+					stream->port);
-+	stream->cfg.direction = substream->stream;
-+
-+	guard(mutex)(&madera_slim_lock);
-+
-+	/* The stream keeps the reference */
-+	stream->dev = to_slim_device(no_free_ptr(ref));
-+	stream->runtime = runtime;
-+	list_add(&stream->node, &madera_slim_streams);
-+
-+	return 0;
-+}
-+
-+static int madera_slim_trigger(struct snd_pcm_substream *substream, int cmd,
-+			       struct snd_soc_dai *dai)
-+{
-+	struct madera_slim_stream *stream = madera_slim_get_stream(substream, dai);
-+	int ret;
-+
-+	guard(mutex)(&madera_slim_lock);
-+
-+	switch (cmd) {
-+	case SNDRV_PCM_TRIGGER_START:
-+	case SNDRV_PCM_TRIGGER_RESUME:
-+	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-+		/* The SLIMbus device went away under the stream */
-+		if (!stream->runtime)
-+			return -ENODEV;
-+
-+		ret = slim_stream_prepare(stream->runtime, &stream->cfg);
-+		if (ret)
-+			return ret;
-+
-+		ret = slim_stream_enable(stream->runtime);
-+		if (ret) {
-+			slim_stream_unprepare(stream->runtime);
-+			return ret;
-+		}
-+
-+		stream->enabled = true;
-+		madera_slim_clock_get(stream->priv, dai->dev);
-+
-+		return 0;
-+	case SNDRV_PCM_TRIGGER_STOP:
-+	case SNDRV_PCM_TRIGGER_SUSPEND:
-+	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-+		/*
-+		 * A stop follows a pause or a suspend, which already did this.
-+		 * An error here would leave a DPCM back end marked as started.
-+		 */
-+		madera_slim_stop(stream, dai->dev);
-+
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int madera_slim_set_channel_map(struct snd_soc_dai *dai,
-+				       unsigned int tx_num,
-+				       const unsigned int *tx_slot,
-+				       unsigned int rx_num,
-+				       const unsigned int *rx_slot)
-+{
-+	struct madera_priv *priv = snd_soc_component_get_drvdata(dai->component);
-+	struct madera_slim_stream *slim = priv->dai[dai->id - 1].slim;
-+	struct madera_slim_stream *tx = &slim[SNDRV_PCM_STREAM_CAPTURE];
-+	struct madera_slim_stream *rx = &slim[SNDRV_PCM_STREAM_PLAYBACK];
-+
-+	if (tx_num > dai->driver->capture.channels_max ||
-+	    tx_num > ARRAY_SIZE(tx->chs) || (tx_num && !tx_slot) ||
-+	    rx_num > dai->driver->playback.channels_max ||
-+	    rx_num > ARRAY_SIZE(rx->chs) || (rx_num && !rx_slot))
-+		return -EINVAL;
-+
-+	tx->num_chs = tx_num;
-+	if (tx_num)
-+		memcpy(tx->chs, tx_slot, tx_num * sizeof(*tx_slot));
-+
-+	rx->num_chs = rx_num;
-+	if (rx_num)
-+		memcpy(rx->chs, rx_slot, rx_num * sizeof(*rx_slot));
-+
-+	return 0;
-+}
-+
-+static int madera_slim_get_channel_map(const struct snd_soc_dai *dai,
-+				       unsigned int *tx_num,
-+				       unsigned int *tx_slot,
-+				       unsigned int *rx_num,
-+				       unsigned int *rx_slot)
-+{
-+	struct madera_priv *priv = snd_soc_component_get_drvdata(dai->component);
-+	const struct madera_slim_stream *slim = priv->dai[dai->id - 1].slim;
-+	const struct madera_slim_stream *tx = &slim[SNDRV_PCM_STREAM_CAPTURE];
-+	const struct madera_slim_stream *rx = &slim[SNDRV_PCM_STREAM_PLAYBACK];
-+
-+	if (tx_num && tx_slot) {
-+		*tx_num = tx->num_chs;
-+		memcpy(tx_slot, tx->chs, tx->num_chs * sizeof(*tx_slot));
-+	}
-+
-+	if (rx_num && rx_slot) {
-+		*rx_num = rx->num_chs;
-+		memcpy(rx_slot, rx->chs, rx->num_chs * sizeof(*rx_slot));
-+	}
-+
-+	return 0;
-+}
-+
-+const struct snd_soc_dai_ops madera_slim_dai_ops = {
-+	.startup = &madera_startup,
-+	.hw_params = &madera_slim_hw_params,
-+	.hw_free = &madera_slim_hw_free,
-+	.trigger = &madera_slim_trigger,
-+	.set_sysclk = &madera_dai_set_sysclk,
-+	.set_channel_map = &madera_slim_set_channel_map,
-+	.get_channel_map = &madera_slim_get_channel_map,
-+};
-+EXPORT_SYMBOL_GPL(madera_slim_dai_ops);
-+
-+void madera_init_slim_dai(struct madera_priv *priv, int id,
-+			  unsigned int rx_port, unsigned int tx_port)
-+{
-+	struct madera_slim_stream *slim = priv->dai[id].slim;
-+
-+	slim[SNDRV_PCM_STREAM_PLAYBACK].priv = priv;
-+	slim[SNDRV_PCM_STREAM_PLAYBACK].port = rx_port;
-+	slim[SNDRV_PCM_STREAM_CAPTURE].priv = priv;
-+	slim[SNDRV_PCM_STREAM_CAPTURE].port = tx_port;
-+}
-+EXPORT_SYMBOL_GPL(madera_init_slim_dai);
-+
-+static int madera_slim_probe(struct slim_device *sdev)
-+{
-+	return 0;
-+}
-+
-+static void madera_slim_remove(struct slim_device *sdev)
-+{
-+	struct madera_slim_stream *stream, *tmp;
-+
-+	guard(mutex)(&madera_slim_lock);
-+
-+	list_for_each_entry_safe(stream, tmp, &madera_slim_streams, node)
-+		if (stream->dev == sdev)
-+			madera_slim_release(stream, &sdev->dev);
-+}
-+
-+static const struct slim_device_id madera_slim_id[] = {
-+	{ 0x01fa, 0x6360, 0, 0 }, /* CS47L35 */
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(slim, madera_slim_id);
-+
-+static struct slim_driver madera_slim_driver = {
-+	.driver = {
-+		.name = "madera-slimbus",
-+	},
-+	.probe = madera_slim_probe,
-+	.remove = madera_slim_remove,
-+	.id_table = madera_slim_id,
-+};
-+module_slim_driver(madera_slim_driver);
-+
-+MODULE_DESCRIPTION("ASoC Cirrus Logic Madera codec SLIMbus streams");
-+MODULE_AUTHOR("Fabricio Akio <fabricioakio@gmail.com>");
-+MODULE_LICENSE("GPL");
-diff --git a/sound/soc/codecs/madera.c b/sound/soc/codecs/madera.c
-index 2f6256f8e87b..caa1a11a7fc5 100644
---- a/sound/soc/codecs/madera.c
-+++ b/sound/soc/codecs/madera.c
-@@ -148,13 +148,6 @@
- #define madera_fll_dbg(_fll, fmt, ...) \
- 	dev_dbg(_fll->madera->dev, "FLL%d: " fmt, _fll->id, ##__VA_ARGS__)
- 
--#define madera_aif_err(_dai, fmt, ...) \
--	dev_err(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
--#define madera_aif_warn(_dai, fmt, ...) \
--	dev_warn(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
--#define madera_aif_dbg(_dai, fmt, ...) \
--	dev_dbg(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
--
- static const int madera_dsp_bus_error_irqs[MADERA_MAX_ADSP] = {
- 	MADERA_IRQ_DSP1_BUS_ERR,
- 	MADERA_IRQ_DSP2_BUS_ERR,
-@@ -2915,8 +2908,8 @@ static const struct snd_pcm_hw_constraint_list madera_constraint = {
- 	.list	= madera_sr_vals,
- };
- 
--static int madera_startup(struct snd_pcm_substream *substream,
--			  struct snd_soc_dai *dai)
-+int madera_startup(struct snd_pcm_substream *substream,
-+		   struct snd_soc_dai *dai)
- {
- 	struct snd_soc_component *component = dai->component;
- 	struct madera_priv *priv = snd_soc_component_get_drvdata(component);
-@@ -2966,10 +2959,11 @@ static int madera_startup(struct snd_pcm_substream *substream,
- 					  SNDRV_PCM_HW_PARAM_RATE,
- 					  &dai_priv->constraint);
- }
-+EXPORT_SYMBOL_GPL(madera_startup);
- 
--static int madera_hw_params_rate(struct snd_pcm_substream *substream,
--				 struct snd_pcm_hw_params *params,
--				 struct snd_soc_dai *dai)
-+int madera_hw_params_rate(struct snd_pcm_substream *substream,
-+			  struct snd_pcm_hw_params *params,
-+			  struct snd_soc_dai *dai)
- {
- 	struct snd_soc_component *component = dai->component;
- 	struct madera_priv *priv = snd_soc_component_get_drvdata(component);
-@@ -3047,6 +3041,7 @@ static int madera_hw_params_rate(struct snd_pcm_substream *substream,
- 
- 	return ret;
- }
-+EXPORT_SYMBOL_GPL(madera_hw_params_rate);
- 
- static int madera_aif_cfg_changed(struct snd_soc_component *component,
- 				  int base, int bclk, int lrclk, int frame)
-@@ -3211,8 +3206,8 @@ static int madera_is_syncclk(int clk_id)
- 	}
- }
- 
--static int madera_dai_set_sysclk(struct snd_soc_dai *dai,
--				 int clk_id, unsigned int freq, int dir)
-+int madera_dai_set_sysclk(struct snd_soc_dai *dai,
-+			  int clk_id, unsigned int freq, int dir)
- {
- 	struct snd_soc_component *component = dai->component;
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
-@@ -3258,6 +3253,7 @@ static int madera_dai_set_sysclk(struct snd_soc_dai *dai,
- 
- 	return snd_soc_dapm_sync(dapm);
- }
-+EXPORT_SYMBOL_GPL(madera_dai_set_sysclk);
- 
- static int madera_set_tristate(struct snd_soc_dai *dai, int tristate)
- {
-diff --git a/sound/soc/codecs/madera.h b/sound/soc/codecs/madera.h
-index 09ad6e9bce4b..efa1d0c85b23 100644
---- a/sound/soc/codecs/madera.h
-+++ b/sound/soc/codecs/madera.h
-@@ -10,6 +10,7 @@
- #define ASOC_MADERA_H
- 
- #include <linux/completion.h>
-+#include <linux/slimbus.h>
- #include <sound/soc.h>
- #include <sound/madera-pdata.h>
- 
-@@ -107,14 +108,72 @@
- struct madera;
- struct wm_adsp;
- 
-+#define madera_aif_err(_dai, fmt, ...) \
-+	dev_err(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
-+#define madera_aif_warn(_dai, fmt, ...) \
-+	dev_warn(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
-+#define madera_aif_dbg(_dai, fmt, ...) \
-+	dev_dbg(_dai->dev, "AIF%d: " fmt, _dai->id, ##__VA_ARGS__)
-+
- struct madera_voice_trigger_info {
- 	/** Which core triggered, 1-based (1 = DSP1, ...) */
- 	int core_num;
- };
- 
-+#define MADERA_MAX_SLIM_CHANNELS		4
-+
-+/**
-+ * struct madera_slim_stream - One direction of a SLIMbus DAI
-+ * @priv: The codec the DAI belongs to
-+ * @port: First of the codec's SLIMbus ports the direction uses
-+ * @num_chs: Number of entries in @chs
-+ * @chs: SLIMbus channel numbers, from the DAI's channel map
-+ * @dev: The codec's SLIMbus device, a reference held while @runtime is set
-+ * @runtime: SLIMbus stream, allocated on @dev by hw_params
-+ * @cfg: Configuration @runtime is prepared with
-+ * @node: Entry in the list of the streams that have a @runtime
-+ * @enabled: @runtime is prepared and enabled
-+ *
-+ * @dev, @runtime, @node and @enabled are protected by madera_slim_lock, which
-+ * is taken inside the device lock of @dev.
-+ */
-+struct madera_slim_stream {
-+	struct madera_priv *priv;
-+	unsigned int port;
-+	unsigned int num_chs;
-+	unsigned int chs[MADERA_MAX_SLIM_CHANNELS];
-+	struct slim_device *dev;
-+	struct slim_stream_runtime *runtime;
-+	struct slim_stream_config cfg;
-+	struct list_head node;
-+	bool enabled;
-+};
-+
-+/**
-+ * struct madera_slim_clk - The SLIMbus clock as the reference of an FLL
-+ * @fll: FLL that takes the SLIMbus clock while it runs with a SLIMbus stream
-+ *	 enabled; none if NULL
-+ * @ref_src: Reference the machine driver set for @fll
-+ * @ref_freq: Rate of @ref_src
-+ * @fout: Output rate the machine driver set for @fll, 0 if stopped
-+ * @users: Number of enabled SLIMbus streams
-+ *
-+ * Protected by madera_slim_lock, as is every change of @fll's references.
-+ */
-+struct madera_slim_clk {
-+	struct madera_fll *fll;
-+	int ref_src;
-+	unsigned int ref_freq;
-+	unsigned int fout;
-+	unsigned int users;
-+};
-+
- struct madera_dai_priv {
- 	int clk;
- 	struct snd_pcm_hw_constraint_list constraint;
-+
-+	/* SLIMbus stream of each direction, by SNDRV_PCM_STREAM_* */
-+	struct madera_slim_stream slim[2];
- };
- 
- struct madera_priv {
-@@ -143,6 +202,8 @@ struct madera_priv {
- 	int tdm_slots[MADERA_MAX_AIF];
- 
- 	int domain_group_ref[MADERA_N_DOM_GRPS];
-+
-+	struct madera_slim_clk slim_clk;
- };
- 
- struct madera_fll_cfg {
-@@ -324,6 +385,11 @@ extern const unsigned int madera_mixer_values[MADERA_NUM_MIXER_INPUTS];
- 
- extern const struct snd_soc_dai_ops madera_dai_ops;
- extern const struct snd_soc_dai_ops madera_simple_dai_ops;
-+#if IS_ENABLED(CONFIG_SND_SOC_MADERA_SLIMBUS)
-+extern const struct snd_soc_dai_ops madera_slim_dai_ops;
-+#else
-+#define madera_slim_dai_ops madera_simple_dai_ops
-+#endif
- 
- extern const struct snd_kcontrol_new madera_inmux[];
- extern const struct snd_kcontrol_new madera_inmode[];
-@@ -430,7 +496,44 @@ int madera_init_bus_error_irq(struct madera_priv *priv, int dsp_num,
- 			      irq_handler_t handler);
- void madera_free_bus_error_irq(struct madera_priv *priv, int dsp_num);
- 
-+int madera_startup(struct snd_pcm_substream *substream,
-+		   struct snd_soc_dai *dai);
-+int madera_hw_params_rate(struct snd_pcm_substream *substream,
-+			  struct snd_pcm_hw_params *params,
-+			  struct snd_soc_dai *dai);
-+int madera_dai_set_sysclk(struct snd_soc_dai *dai,
-+			  int clk_id, unsigned int freq, int dir);
-+
- int madera_init_dai(struct madera_priv *priv, int id);
-+#if IS_ENABLED(CONFIG_SND_SOC_MADERA_SLIMBUS)
-+void madera_init_slim_dai(struct madera_priv *priv, int id,
-+			  unsigned int rx_port, unsigned int tx_port);
-+int madera_slim_set_fll_refclk(struct madera_priv *priv, struct madera_fll *fll,
-+			       int source, unsigned int fref, unsigned int fout);
-+int madera_slim_set_fll_syncclk(struct madera_fll *fll, int source,
-+				unsigned int fref, unsigned int fout);
-+#else
-+static inline void madera_init_slim_dai(struct madera_priv *priv, int id,
-+					unsigned int rx_port,
-+					unsigned int tx_port)
-+{
-+}
-+
-+static inline int madera_slim_set_fll_refclk(struct madera_priv *priv,
-+					     struct madera_fll *fll, int source,
-+					     unsigned int fref,
-+					     unsigned int fout)
-+{
-+	return madera_set_fll_refclk(fll, source, fref, fout);
-+}
-+
-+static inline int madera_slim_set_fll_syncclk(struct madera_fll *fll,
-+					      int source, unsigned int fref,
-+					      unsigned int fout)
-+{
-+	return madera_set_fll_syncclk(fll, source, fref, fout);
-+}
-+#endif
- 
- int madera_set_output_mode(struct snd_soc_component *component, int output,
- 			   bool differential);
+ .../devicetree/bindings/mfd/cirrus,madera.yaml     |   3 +
+ .../bindings/sound/cirrus,madera-slimbus.yaml      |  45 +++
+ .../devicetree/bindings/sound/cirrus,madera.yaml   |   6 +
+ MAINTAINERS                                        |   1 +
+ sound/soc/codecs/Kconfig                           |   8 +-
+ sound/soc/codecs/Makefile                          |   2 +
+ sound/soc/codecs/cs47l35.c                         |  15 +-
+ sound/soc/codecs/madera-slimbus.c                  | 429 +++++++++++++++++++++
+ sound/soc/codecs/madera.c                          |  24 +-
+ sound/soc/codecs/madera.h                          | 103 +++++
+ sound/soc/qcom/sm8250.c                            | 190 ++++++++-
+ 11 files changed, 804 insertions(+), 22 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261206-madera-slimbus-65efb00242ab
 
--- 
-2.56.1
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
 
