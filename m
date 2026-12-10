@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.83
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920830;
-	b=RMF58mFRbhNJoJUppGnr4CZWUT0cDBYzXsR8o5plldGpeP3wngogSiLebvDhYnx3f5NX
-	 VYz34CkFEEpLrddVAgBdFUCcjSYAMQmB7iqsVlSjIU9fhGRVj3I5eiruV0MImZILUqabl
-	 W1w2cg8MmMn6eiiamj/49inD2m6OksiucwDDiqTMJimm+I0PYgNqQRishsf/xq2dXUu0W
-	 nzs3dt9BQQnBCY33AMZLi0e7SaBlHKHZu8fJRqvVn36/kGnnBkaaMhJKjge0Km/Z03HrZ
-	 QJZG4LBAAFvFn+5YZPtZbf2FSedbxunn6w+cZ5vbz92ssZeQKZ96MMzMwfPx2jJ18/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920830;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
-	b=0f5VwPB6A9hk9S4f7zcgHFT6OCH4z7K2B1RjK74vMdd0P1JrCPSzDn+jo2dpqkljqUlm
-	 j3RzIAzook80agb/7qe3MYMmkiMz5yjP6rFgRigy1Xv5vRZmXrv+tWDULwiw+0BnG9gTI
-	 dGpVEZc+U6HiKr42p0RyYkFU+eHQ6vzLcSfW2Yus/q/xHDiqUANuCKFdK3PJOFBfO7L2a
-	 jGv9fw9oc2H5CI33Q1YrEgglqYo720s0CeMEZs3U+e98FLdupWj/mJ5RKVSmrDjaK1DMM
-	 yOzQ371Zd8k5mvYBF48YrGlt49PfxSJqX/Vzs+JP9XgwaK1ipFP5iMwAx1GoyFBd76Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.it;
-	spf=pass smtp.mailfrom=outlook.it;
-	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=U4HEOkxQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.83
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011083.outbound.protection.outlook.com [52.103.23.83])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796921098;
+	b=3AU8I/R2hSMI04EPdNa5afO3j/7qToP41ADMQmps+oQGSlsuODg8PdVJtzbP0+jyV9VN
+	 oR8uzO6N0jTAJk0sg4qHLJC8gxOY7mP80EKlZEr/fUpzZODLJRfjtWeVRLt/wOZhB+v38
+	 7DIBGQrvs8w0wYWgXhEZscRyReAtk8ckSkV+fSt8dyFWPhWmSsximoxzXTswxojV1sqBy
+	 p9p0tvF9hDi8tx6aQNZQpC84nm+aoHWMH5jZbRFJiBs+ADe6xZvDg2k/pmGFUASBTHomE
+	 esVxt83wECqy8tuJAUk3QL5IQWWJYaFV4I5UGeehv9UHuTCcOcWKn3JWT0F6rOoST3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921098;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9byP9rakFRU7Ao+ALG9DiIb26fpO7r9hObz3rcHFUrM=;
+	b=1KieITO7Mol1tW2RC/a263ibjsnKo3yvTJCQ1nXf5J1VsNw0Kij+tSjKkS9f775AcrnZ
+	 r+maDw0iajmTVPUuAEI32eTIlaxpaMch+7mA4nwskuEz6oXmdZNbPX139+TO4w8+8xN4z
+	 NJoaDKKduoPS4bBaIVeycv7iFGZN84QqLojgms7MYLi5aUov7n05QVcWThY05q4c+Qy8B
+	 DM0Sym8pw8BA9LKnvqz/3GReJfLURAcCb19mC1nFi5YU+7Etqh/zkzlaDyYyYGJlB+YPz
+	 H5hb4WsHx7haOWuzZKk6x/e9wMg2/1cBY6+D/wjMypEY/pBSkpkqKvpUXKbPaM5zBvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR30n846;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8910E606A31D;
-	Thu, 10 Dec 2026 16:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8910E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF997606A31A;
+	Thu, 10 Dec 2026 16:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=U4HEOkxQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E0wqeb2qgcs+O/2W37d5sePfF394ot3AoeLJ3N9c39AeIl38NyT5obECTYesi7nPgwN2l5PeyBYhwP0EeydAeTET8H6OKC9rLzoFWpbageNjKxSBy9YhtFGXnNC4o7+8VDma9Jgg+10QVXKSucz0oeM58MUCluLPe379hV+XqX23PVtYWwq9P0icEbti0pncRfjcW0NaO0JKQeVc1wzdH2drkbJHvqZAcEfq6nfkfCw6we+r1X1kPo666KCfmte42lkGSiEZaFPUjFPczliexEbhb90UuWxiwNIFewVbTdaDG2QiDu/Pd6UWgAtMWLlAybxjZTJjyh+QwUpzMQ4ckQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
- b=kky+pPniryvmZiCtwuBcJDUrpXY6fZvJU4GWZSoYbSm9D5oy2/fIr01up1UG0COrZ5pvIgD9lb+22iMlJ6YjbJ+PQlgVYY4awO4u5mEfhWx7KJykoeafiTG0PnNbieaFArmY9kF7VOAjqdKvZWRKwAC63FXfehYFJcQRZnHOF+Fs01YddrOZ7ugS3Cm8o7dliW3UP2Q/vvZBIFOyYPOYBk7ZTEneWboZhaXwPxIn1ZIKTOQKbmMu4dX19weCsbpJ9IjS2TZCG/fE/TU5HCT/YnKJwTaua8fbrkmwnWT0QZF+k8ShCp9fekwMiFcR/7qgra2srURQtDZ/NMdPW/409g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
- b=U4HEOkxQsmG7S+u/4IO5CSLKQlo90x6oxNe7XLfU60CIgSyoT5SGWhoRWgS5AXzlzy9JWH/0LmG76toUAFk2oZ0rIUkjbKZ6RxzncKuh1cozkL9QMSLMlUATwf0AQi8yxpzKWFv350QM5zeEQTHR72YWn9LXvUtRO93npF98jzn51wI48xAKwN5QSMgxm4QvRZKUOo2EbPAkGAqFTRiCL9+1wgGencYcA1RC6XOBuUhMsH4bog21okXyaNa48XDhbrzFvW4IwhAZV7OsszPY32mxO4ZapqpqwB6cpn933HrpF+k6k/M3fDkEtsgHtVPiYh7p9TJN7sK9xgl0FFwbwQ==
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by CY8PR19MB6916.namprd19.prod.outlook.com (2603:10b6:930:60::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 16:40:24 +0000
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 16:40:24 +0000
-From: Marco Giunta <marco_giunta@outlook.it>
-To: xiaqinghuan@mail.ustc.edu.cn
-Cc: alsa-devel@alsa-project.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	marco_giunta@outlook.it,
-	perex@perex.cz,
-	robh@kernel.org,
-	tiwai@suse.com
-Subject: Re: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-Date: Thu, 10 Dec 2026 17:40:10 +0100
-Message-ID:
- <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-References: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF000015C7.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::60d) To SN6PR19MB2303.namprd19.prod.outlook.com
- (2603:10b6:805:56::19)
-X-Microsoft-Original-Message-ID:
- <20261210164010.55714-1-marco_giunta@outlook.it>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR30n846
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DCC1F00A04;
+	Thu, 10 Dec 2026 16:44:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921098;
+	bh=9byP9rakFRU7Ao+ALG9DiIb26fpO7r9hObz3rcHFUrM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NR30n8460B1dr+YGsWECXV8ireAbnZxuELD8fNEQaZMHVp5rhBSetGuGuc6O49Tum
+	 3lTHAIGG9pWjOKcNgJVts6viT1o/w2Fzn3NTt8ZEqfMLD/0m1Jie1Wyy02Bv8zQ8Zz
+	 AUc13gXcHlks1NcqEbfTMFEXwOdMioy5ZYpBCrWvHU5nT22lIlQYrN9lB/MCsgrtwE
+	 lGGXErBLKumX7fSm8vfts8KdM7yhx5ob0DbOK+PLW1c2kgHAfknm8gK5Mi6joYwtAm
+	 Jb1Bqu+2a6oMEQonS1Zb4xGTVmTKo09fvXKPq30R4zplA2dHcMnEX/nXRTeEhUQB5v
+	 Px7gB++ynrn1g==
+Message-ID: <sashiko-outbox-261655@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/14] ASoC: qcom: lpass-platform: fix the interrupt
+ handlers race with close
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-11-b90ed214e5f3@linaro.org>
+References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
+ <20261210-topic-sm8650-lpass-cpu-fixes-v1-11-b90ed214e5f3@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,80 +61,113 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|CY8PR19MB6916:EE_
-X-MS-Office365-Filtering-Correlation-Id: aef36534-331a-419d-dc5e-08df56dc495c
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25010399006|51005399006|24021099003|55001999006|19110799012|8060799015|260925184616899003|15080799012|5072599009|23021999003|1602099012|40105399003|10035399007|56899033|4302099013|3412199025|440099028|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?FiaSJ9KTORUiULrDmXHs3lLaWktMDVupc95T8/cAtx0+5rYoAzTRlOrOQstf?=
- =?us-ascii?Q?jIpgHrW0zUPOJ+Dd93ZgoEz1tHLb43Dlfv0VJyJgOkXRPHNw58RyXd0uhnPA?=
- =?us-ascii?Q?AAr9DkHq2742G0tsHBcN0RufsK9BjSOz1NxySpT8/7F6YUPXVJy20BTtk37F?=
- =?us-ascii?Q?+Iwusw1qaFkIT6HSf1gxRSJblj3Za4MNAV/+CTpApNS/qrEVNSQboE07rESq?=
- =?us-ascii?Q?LRuMBtnT66lBXS7fqaXHyZfFenvcmG2Nu7Ozt8lvmBesItJ6uwMwO8BF8vFQ?=
- =?us-ascii?Q?92Ys40vU34YhR93q+FA0f1P2cE9unhU4rslxaU1BhqkxoP0lAtTw+lOMHMkM?=
- =?us-ascii?Q?1qIxB1ktUORAHetQ7dx4J72EC7LvNICDbTprA0AIdEWcyjg/eTYxfdP3Aqcb?=
- =?us-ascii?Q?Vzt+krfMWRIMQP+kzaG1T+7p7T5LJoNAWKaBvwkq2yy/SutwEdWecHP+IcN+?=
- =?us-ascii?Q?qRCuN66ddyntzwSkQNwlwsiT7UaxjOqqEOWCtYx810Lf8TbwdgiDfbZA5m0o?=
- =?us-ascii?Q?eFUv8b8ZJBcp15nKbBLEyi9G+8dRJzuk0niitxh6TWX7OHLYWsnAUQLfsXG1?=
- =?us-ascii?Q?ESM00plmqlrPm8M4MySt+QxbJVmn46noF1b3eRS9Yk3GQyVD/eTiqm1Qugs9?=
- =?us-ascii?Q?rDBbPPIr3OfzlGUl6TL85hsxYuToeaheXzhKmHCyrnaALbNQZv6k/GW6G1Wo?=
- =?us-ascii?Q?q9HnJtLGXMnjBW7Udm4h9Q2LWAOJnLHplPXh5f94rqcp2LdHUSMKMFPWFDcz?=
- =?us-ascii?Q?GFlvqAgHsma7OPRHMmAcys2KEdDBrNr9HPnOwzkrJosCEFOkkBptagCOsa+T?=
- =?us-ascii?Q?ASswcSsfv1Vt39Rxv7OJhVDEgPKhvZ30r6xtJMbC1xmEg8gVGEBXU9/GFKYu?=
- =?us-ascii?Q?bPXFRef2v71bp+oWhVytPhnvq3SkvH992SO05P2CMt7eSiD21mRWJaHhSpBi?=
- =?us-ascii?Q?d4AzUQEO2jdyVlL509KLDp18FWmTZuD+tzLQVA/GFcgqSDbCkpdLF1pSENTB?=
- =?us-ascii?Q?kkAL/CauX42T++BzK7ecwZFd9z7H37FhDDltvFPGoKun6Qg=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?nxyQ6jntapLWIzQp6jvFkY0dJ2qLDdFCrn3bv65aU9VHm8ZL0PzUrOUhbEFh?=
- =?us-ascii?Q?yRlUTqEuDxS04WnPtKKAKJKSag7ybAmnjmMCtKxBOmFKkS7qaAgk6mdi3JUh?=
- =?us-ascii?Q?qmL4mfKhecReuctfBMCFC6bJXBfzIyHPIjzTW1DzHe4OOcFWuY3jcEkxHXTr?=
- =?us-ascii?Q?wvcABsXnMnpsipbgepAzddluMOVE0fJ7X4NnqTHHkuI2fhNKKivF9xJZA6Ol?=
- =?us-ascii?Q?2wyJInFkYVsTooeME5zFzdRcZM/GyAWAJytOVwcjyUfOTMWVX1ANffGott+9?=
- =?us-ascii?Q?TpbfluLG/VFUptTFb7M/D6/TDmnkJd1ki5qGCwkMaX1JA4ewQkDEiAYW8Ww0?=
- =?us-ascii?Q?eGx/BvyXNOUsJ62sSJSaj77v89n47tICrRouJoUx04gZtySDPzPlyeBJiC5u?=
- =?us-ascii?Q?qJmGcDXE1mKHTq9IxNu5C2iydNJPgCPd1Crzw5G90EKVqwRmf8UffFb/+13W?=
- =?us-ascii?Q?GBcDJbK7SRuJm2FtR+9K4itaPtbQI/YOBkxRrPhUz3rTeIDAMMmATdsAWrCx?=
- =?us-ascii?Q?edUKEw/QKx1cPdLHyCA0w8Pu+zeoPbUgCmv+seW2NEUXxqyqS/cGPBLiaKzg?=
- =?us-ascii?Q?ZzLPWZJwYuUCw2KJdb1TMpMArfQw/s7UtYCnV9JHd3rd1/5HjUvLAWepgVxZ?=
- =?us-ascii?Q?mno/WTAE7xw8f9oEn7U3WZ59Onr0iG2bRw6LIiOIt/IO/JuctfUP0bVW8v+m?=
- =?us-ascii?Q?SBw3j11VNjgjoFvWbKZ7wRo8JngBumQbLrJdZU82ZDs+ILz38kCTKz3GiV6W?=
- =?us-ascii?Q?WDqrEGmasa3izAr+T06WW9KROrOqDPaTYcgaHOLU8jtNjsHJRZVQWCO2hH7S?=
- =?us-ascii?Q?c+ONk9qzBcUJTySvwNqbtMEcIGaO08JGjJ3fF5hgq017rsyACd2PtpMD/Osj?=
- =?us-ascii?Q?XnkXRpl1XsFCnX56fT/uTBDf0KIPcIanjKewy626d/evFiGQmqs/jXiSr77F?=
- =?us-ascii?Q?fGikSXhbkqYFiFYC9Ei3WKZptNIkKf7ESCxcCdLiE+QrAcClU1aPhkWskSQH?=
- =?us-ascii?Q?AirtGeZ2wuo7QAtJAjqDLa30fGtWTO4EGR6TbP4Am80jxSuYiHP50DAa0SZL?=
- =?us-ascii?Q?BQOEyYFoeKm3UxCtgqX061I3ektdTi1coYZ0xbzLYdgQx1xxgd7VaGY+L+2+?=
- =?us-ascii?Q?15rBVo+d7XItWmGxSqDAA1obk58qNAp2qGVT2u+tFqsNWjSDQK7PHLo5zzGy?=
- =?us-ascii?Q?kShtRaBj3QS4KdLMah8rVRfT+3Dzh5k3ZS16slp7nOoNln1qAJWRL2bhRxR7?=
- =?us-ascii?Q?4+HRLEDVMQ9Fc6lwg3xW4qBYv3fTDM1xt6Xhw2w67AdFqknRTYy2br3lU8oX?=
- =?us-ascii?Q?83WCe1N7Qy2K2BSeYgxBenAPLHCQpyL8fb0xWS51RHIg2iwCuA1vatugvRif?=
- =?us-ascii?Q?S9VvGZIeMrQZQ/xui1YaudCEKyTv?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: aef36534-331a-419d-dc5e-08df56dc495c
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:40:23.9935
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR19MB6916
+Date: Thu, 10 Dec 2026 16:44:57 +0000
 
-Hi Qianhui,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: qcom: unmarked substream writes in open() race with IRQ
+  READ_ONCE()
+- [Low] ASoC: qcom: missing HDMI and inaccurate core Fixes trailers in
+  commit
+--
 
-Thank you for acknowledging my concerns.
+commit 77b2d0c855bbaf4da6e9a1af24806f3936468cb5
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-Regarding the trigger-scheduled work item: you may want to look at this
-thread, which Mark just applied for aw88261. It deals with hosts that
-only start the bit clock at trigger time, so it may be related to your
-case, though to be fair I only skimmed through it:
+> ASoC: qcom: lpass-platform: fix the interrupt handlers race with close
+>
+> The DMA interrupt handlers read the substream pointer twice without any
+> locking while lpass_platform_pcmops_close() clears it, and nothing waits
+> for a running handler before the substream runtime is freed, so a late
+> period interrupt can pass a NULL substream or use a freed runtime.
+>
+> Load the substream once in the core LPAIF, HDMI, RXTX, VA and WSA
+> interrupt handlers, clear it with WRITE_ONCE() in close and wait for a
+> running handler with synchronize_irq() before releasing the DMA channel.
+>
+> While at it, check the irqstat register read in the RXTX and VA
+> handlers like the other ones.
+>
+> Fixes: c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver")
+> Fixes: 7d7209557b67 ("ASoC: qcom: Add support for codec dma driver")
+> Fixes: e3d64d34720b ("ASoC: qcom: lpass: add support for optional WSA int=
+erface")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-250234@kernel.org
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-https://lore.kernel.org/linux-sound/179685900079.65207.10591789349078820177.b4-ty@b4/T/#t
-commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
+[Severity: Low]
+Are the Fixes tags complete and accurate?
 
-Best regards,
-Marco
+This patch also fixes the HDMI substream race in lpass_platform_hdmiif_irq()
+and lpass_platform_pcmops_close(), so it appears to be missing:
+
+  Fixes: 7cb37b7bd0d3 ("ASoC: qcom: Add support for lpass hdmi driver")
+
+In addition, c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver") had
+neither a substream[] array nor lpass_platform_pcmops_close().
+
+The per-channel substream[] double-read came from 4f629e4b8705 ("ASoC: qcom:
+Add ability to handle interrupts per dma channel"), and clearing it in close
+came from 022d00ee0b55 ("ASoC: lpass-platform: Fix broken pcm data usage").
+
+> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
+orm.c
+> index 7a264b0abf458..a4bfdb15f8bd2 100644
+> --- a/sound/soc/qcom/lpass-platform.c
+> +++ b/sound/soc/qcom/lpass-platform.c
+
+[ ... ]
+
+> @@ -1202,10 +1212,10 @@ static irqreturn_t lpass_platform_lpaif_irq(int i=
+rq, void *data)
+> =20
+>  	/* Handle per channel interrupts */
+>  	for (chan =3D 0; chan < LPASS_MAX_DMA_CHANNELS; chan++) {
+> -		if (irqs & LPAIF_IRQ_ALL(chan) && lpaif->substream[chan]) {
+> -			rv =3D lpass_dma_interrupt_handler(
+> -						lpaif->substream[chan],
+> -						drvdata, chan, irqs);
+> +		struct snd_pcm_substream *substream =3D READ_ONCE(lpaif->substream[cha=
+n]);
+> +
+> +		if (irqs & LPAIF_IRQ_ALL(chan) && substream) {
+> +			rv =3D lpass_dma_interrupt_handler(substream, drvdata, chan, irqs);
+>  			if (rv !=3D IRQ_HANDLED)
+>  				return rv;
+>  		}
+
+[Severity: Medium]
+Does hoisting READ_ONCE() above the channel interrupt mask check introduce a
+data race with lpass_platform_pcmops_open()?
+
+Previously, the short-circuit && checked LPAIF_IRQ_ALL(chan) first, so an
+interrupt on an active channel did not read inactive channel slots.  Now all
+five handlers (LPAIF, HDMI, RXTX, VA, and WSA) unconditionally load every
+substream[chan] slot on every interrupt.
+
+Meanwhile, lpass_platform_pcmops_open() still writes substream[dma_ch] using
+unmarked plain stores across all five interfaces, and does so before setting
+data->dma_ch, resetting LPAIF_DMACTL_REG, and configuring runtime hwparams:
+
+CPU0                                 CPU1
+lpass_platform_pcmops_open()
+  /* channel B */
+  substream[B] =3D substream;          lpass_platform_lpaif_irq()
+                                       /* IRQ for active channel A */
+                                       READ_ONCE(lpaif->substream[B])
+                                         <-- data race with plain write
+  data->dma_ch =3D B;
+
+Opening a stream while another channel on the same controller is streaming
+triggers a KCSAN data race and permits store tearing.  On HDMI, because
+LPAIF_IRQ_HDMI_METADONE is not channel-specific, a concurrent interrupt can
+pass a torn or uninitialized substream to lpass_dma_interrupt_handler().
+
+Publishing substream[dma_ch] with WRITE_ONCE() after open initialization
+succeeds, and checking the channel IRQ mask before READ_ONCE(), would avoid
+this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
+50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D11
