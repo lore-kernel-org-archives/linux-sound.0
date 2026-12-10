@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796905222;
-	b=oXtgmBLWcipmtXfZN6nYk0x/hc4G9InBiIHLkY/FjdZzQi/rvD08KiFai1Dujq0bLyMc
-	 2KW2Vc9QxEMkAZtDVRp0Gcnd1VYWt4PazRCvAupKFSma3OI0DIzGNaPzNvOEcApqvNFWJ
-	 jNGGdG645Fm/46CYHYRuXXfCPXL0foqQ8EmhPvksM4a2UgF7BLGgXp1bWw6AuFo3ANUAu
-	 IEtcvQV0wh1AUh5vHipbPNsM40Z8bB0VFvmFCVSL26CwoXOfszJpyvZNMMI4S7QglLdgw
-	 t+oEVJ4btAWFpzNI7kdZ6LKuUTAuYNSvaCbTSt/h0H7axXmCmEwo7SWDFWRznmPtgRg==
+	t=1796905221;
+	b=xj7ufRUyPhX3JOCi6lQ48sDzMGVijSYa1bGFrdEvqRLdx8bSOgGN2le/fUPvSI90Brob
+	 VQQK/miENHVK0WzMKBFJ/ohJ01zgMcI9qF/BkFbfY2T80djWyETj3cH8SpKRAB3vTegTT
+	 glA7SlR/xMR/kHSTSmzD3+QzEcktU5zaXcczA9m6FdB3nN58oz5bgwzEOToAIAEOtKflA
+	 V2ce9ukkpudldRELS1pG2aQ1MjQgu81zltds+nT8qYyQD8x+41YMYlVobG4sf2JXjjEcb
+	 unTK0UJUg4pZiE+w2hU+1uH7GXctFRPUMDNcdKuT+tqZYj0AyhxJ68/fQDjWAJnDtHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905222;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	b=RylyCRmfRa8XpOf5srxZGqsMW7j+lJ/x2LZ2YY+XYYVAc4YQm2Qo09psMIXbsGehJb16
-	 +OCcfYV16uGc3zvY2Rn4Rt3yBkiNXdGXh8RHXOH4dMTwPAaR31Q64Slp6KmRVXGREQCex
-	 TzjBr1E13VKCJD2OTy3zR4pDzALvpVGhFzsBs+P0OXIDspmKgkxNxlSvA39CCg8NZju0V
-	 ZeEGOQ3u1B3SZEM5W8qTnRnAFaIAKgR99rVW3kTh9TdWrTuuRJlIu09VHTF6xopwxb7F+
-	 c3DwfWuqENOI38Gee1dX5lJwm3X1h8TTSUwpnrlidC1RRmcNKKXNRWctQMCWx4BR3Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905221;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	b=28KXgZScHQW1+oN3YhGgMTDFh4sTgVDIuE7M6f3hW+/PyK+KbO8sQBo0GqadHrdE4nNS
+	 6DNhoSCBUuwkaLFEMZ3YYKr1D43BUDXwYZBbgwd+ueZN9M6EgQZeH3IelEMAYO/W70m7p
+	 A3ab4Lemctmh6PV3Om9EH5JdjODw8l2zETHxbo+5SuPHS9VIyH8qFv94A/xEReZ8FP06n
+	 J74kBzHW9M8BhlNdbGyXCmkomHdVXsdmcC4Pr5QuExYQlIr6+Bei/yWTF3HxnvceVh4HT
+	 7bE90+IxaThL/r+cd8rYPCgqMJN4h7N6aLHXqmsTxB1v8uqjcKT8EB+YPU81S4+9ptA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Y+3eD5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdGPvV1U;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E92B606A331;
-	Thu, 10 Dec 2026 12:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2AE606A330;
+	Thu, 10 Dec 2026 12:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Y+3eD5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdGPvV1U
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796905222;
-	b=uYbzIxpXb4BadM8NCn6/lM8JSpf2PecmvB+aT7zkNvj3+zaRTHsj9DD3MlQ5g0e1Ic2b
-	 kv0kMigTresq6CcsoEHgGl79qQjZve9bRFpxjGErY8vCSPoG9Gd2H3VzHS3POhVmrV/ZI
-	 jq1GZhKQriOtqklW1zdQgpGFV5G2bMFX+LUUuShsnS2l1/RvTKdwPMeZj/j0FmwRG+9wz
-	 wcrEQa09sxUCNSwQiBP6UlIh/XcNqg1QrDyctVemLBLbkn0JiZhRv+bV/vEXWUYZ4a5B5
-	 0WngUvVVjoZt79witCrdXKyIfahTvVPBk0nepTAWbJjzt8q4FSvKF+g+cK85zp8/OGQ==
+	t=1796905221;
+	b=fY/RQMaP66sDCnkE3cFjTiSy7iyaUN7Tk2moaE0PniSU2VAWtQT3ppO+th+b/hac2N9F
+	 7/pDBBESR5UYETZua02JMtFWUWM2EtN6IA9WP8DliiX2gwEgU5a4ZrJ2AIOoQK0UlYBDk
+	 GpaVBk11BZvxGjTtBWhZ2cKFu78qZYUl6C5dR6onNiHHkOgbxEU1pINroLhR4qwZhdZ/j
+	 lIfB3gQgYXioiveP4s5N7L0GBgUcsETrcYuUfrdFnveOVolqNLGfZgmfJNYG8CUIagn9i
+	 yWQbAA0LATIo15gsZRIcOWVPpVqdF0hJcSo0T9FisYqMPYsp8hTjjsJJoCtMxt+2xpg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796905222;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	b=cnfsa2ORm3VWzxChF8VTXnmzTtJXuMhYZ6tchj5fTaEOdgE80AqNieOE2jJCw/L41axq
-	 RjFzKaLeVQgwcqGNWIzLiXZJTkhhIWbGoBM5QmZJkwSWc2wnicupipL4exhrkIss/ZQe8
-	 S34a51B1ufWlDwTaU2E05PivzUbFothwZP3PVC+w8Tjl4IRKM/ddBpta+qMTdIXLxAuLS
-	 14Ua9TJMMPQFkzGbvbNxQd1mJ+ae9tAaFaq19A5z18oYMD4m/X8p+imc7KgQBypCZ581q
-	 QBfIEuDubjSmOec5hG68UOOceVj4rnmMxqnHMzPAcPiPaBE4T0RqIEqTf2YGJxXaDgg==
+	c=relaxed/relaxed; t=1796905221;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	b=T1oLU/JUBe85XNfNgq1vrg1CTDULWThPQecbJkdwaic9Tj7Y0bJT9JIID/NsmCyI9XxB
+	 O165cICnxXE/ZTJppZu392ZHMmC+Y563DHHtoMZ4C78mKAqC+kKw3qNrmbZFeo6B+8XUx
+	 Ir+CAUqQQ0xmUxnMEH2I4CQ3mPk6wCAG3jkUsMb8bCjrzPmwQBp6dMOEIvnV1Cp4KlHvG
+	 MyW2B4zMnMGdnewRCJys9aajXZlmJ9i6ZtuikZd2Nl2uUQvtregIqnrXAAXZXufpc2LQx
+	 7CeKIVg71o+ZuXxdJFeDkfXZK0MIrqRwFsfGPYCXmNSulh12+HSTDPhymfiWYXDQdyQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DBDAD1F00A12;
+	by smtp.kernel.org (Postfix) with ESMTPS id A2FAC1F00A10;
 	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905222;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K9Y+3eD5IHw3mAG0V7rN9ua06oXwXVh00rB+w6Pc6vcPiVJc3qufEoJtGXBn7ljGH
-	 r4520UNtNcl1zQ1+NXXCKyMC6GeMjcmeGZU0s1dzoGi1Bl5DmopHVY2DZvY7BGZx18
-	 3TbFhv4+ikkg3SpPQfoZyr1T6w70nAz+V67S1fucb2UkTMJLn5EF5/vhIsSYGk2EjB
-	 xqeLzst6+MloGWbHkI/6YpcaNerV+5H7VyfLaI4SS8i/pIwaXNORumu7TcLXyY3EXr
-	 oiUU+nkobmgx7ItPXcJlifS+3q5eKHRhECXTkUiabQAnH/BtTluKFYsD/I0ri8YGBA
-	 cpkyYEayv5OtQ==
+	s=k20260515; t=1796905221;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MdGPvV1UqgoG7aX8/8CIFtiAoGE5FUL3YCsQXbDBnkODZ4EuIdKTDbaRmfqDW9ySI
+	 wGcrTyb2W8nrNzfRAA+EA/AgRQGQaMV782mDkZLTv1WLhpAQtCnFRFykSoLpVtAyeI
+	 CqZ2JI+ASmehD6yTSzcvjHSxZbYt1Gr9UOuYNmFTX0lY2wUUmjV7QlIBA3KhOUbUsg
+	 QqUqgcMVehMwneQBZRspbJZ9HcpmdKLU8m0CvVMV5NZBDdKWiDCeX9ySX4m9ojAyZY
+	 jL03hoPTJ+6yYgJR7R5OA7DeqWsV/35q4Tnb3X9CX1ijMNCxRtxHSuHikx4hgxtjLe
+	 k0M6CQQX+KSOg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 64CD452014;
-	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F348E52010;
+	Thu, 10 Dec 2026 12:20:19 +0000 (UTC)
 From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 15:20:01 +0300
-Subject: [PATCH 2/3] ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize
- P divider selection
+Subject: [PATCH 0/3] ASoC: tlv320aic32x4: Fix HP gain limit, PLL P
+ selection, and add MAL/MAR bypass
+Date: Thu, 10 Dec 2026 15:19:59 +0300
+Message-Id: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tlv320aic32x4-fixes-v1-2-da719255f913@rambler.ru>
-References: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
-In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3L0QpAMBSH8VfRubbaziTzKnIx/HFKaJPU8u6Wy
+ 19fX6KIIIjUFokCboly7BmmLGhc/b5AyZRNrLk2bLS6ttuy9jJafio1y4OoHJxHg1ljsJTPM+A
+ Peez69/0A6aeRx2UAAAA=
+X-Change-ID: 20261210-tlv320aic32x4-fixes-9e9ae8ef0eb3
 To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
  Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -94,145 +97,35 @@ To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>,
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905217; l=3790;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905217; l=742;
  i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=U7P8q0bLtg9jiBWW84KwW0n0RDpVKAqoKozH4aDITn8=;
- b=SaJZmRMTqAB/9rL5mG55lZbxSAzMNshcSKBLbaZ+1O07mQc0EzWAeTwEiOjzLekpO++hStbT6
- N6aI6clWn4PBgI6GWZPiqvQMu6DLJSqrOJIMsTF06i7MSN0yCVJP3Vo
+ bh=OwKea7Vwk9+K3SAtxp2z2/2JpELMGy2PCr8jPA0fkoo=;
+ b=dN0lo/68caMSOsIQvKE7rWbk4A/4m9BM19l+VaYv05n1aTftp6thnZXq4Rn9WhWlUj/Iq05+E
+ k6mS9ChKjUlDXx0Fmfk+4MP5m2TQ2ZzVfKDOTzwXuoqWhz+GSXuo4ke
 X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
  pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
 X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
  auth_id=1824
 X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 Reply-To: minimumlaw@rambler.ru
-Content-Transfer-Encoding: 7bit
-
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-
-In Page 0 Register 5 (PLL P/R), a bitfield value of 0 encodes a divider
-of P=8 per TI SLAA463B section 2.6.2. Handle settings->p == 0 properly
-when reading back PLL parameters.
-
-Additionally, instead of always picking the smallest P, search valid P
-values in [1..8] and evaluate candidate (P, R, J, D) tuples directly
-against datasheet limits (512 kHz..20 MHz and J in 1..63 for integer
-mode D == 0; 10..20 MHz and J in 4..55 for fractional mode D != 0),
-selecting the tuple with minimum frequency error via
-clk_aic32x4_pll_calc_rate().
 
 Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
 ---
+Alex A. Mihaylov (3):
+      ASoC: tlv320aic32x4: Fix maximum HP driver gain limit to +14dB
+      ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize P divider selection
+      ASoC: tlv320aic32x4: Add MAL/MAR analog bypass mixer controls and DAPM routes
+
  sound/soc/codecs/tlv320aic32x4-clk.c | 83 ++++++++++++++++++++++++------------
- 1 file changed, 56 insertions(+), 27 deletions(-)
+ sound/soc/codecs/tlv320aic32x4.c     | 35 ++++++++++++---
+ sound/soc/codecs/tlv320aic32x4.h     |  4 ++
+ 3 files changed, 90 insertions(+), 32 deletions(-)
+---
+base-commit: fefeac395b70f9c44f5cc60a85378825d43d9287
+change-id: 20261210-tlv320aic32x4-fixes-9e9ae8ef0eb3
 
-diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
-index 8fa8e69f1f72..390d7c24835c 100644
---- a/sound/soc/codecs/tlv320aic32x4-clk.c
-+++ b/sound/soc/codecs/tlv320aic32x4-clk.c
-@@ -87,6 +87,8 @@ static int clk_aic32x4_pll_get_muldiv(struct clk_aic32x4 *pll,
- 		return ret;
- 	settings->r = val & AIC32X4_PLL_R_MASK;
- 	settings->p = (val & AIC32X4_PLL_P_MASK) >> AIC32X4_PLL_P_SHIFT;
-+	if (settings->p == 0)
-+		settings->p = 8;
- 
- 	ret = regmap_read(pll->regmap, AIC32X4_PLLJ, &val);
- 	if (ret < 0)
-@@ -153,38 +155,65 @@ static unsigned long clk_aic32x4_pll_calc_rate(struct clk_aic32x4_pll_muldiv *se
- static int clk_aic32x4_pll_calc_muldiv(struct clk_aic32x4_pll_muldiv *settings,
- 				       unsigned long rate, unsigned long parent_rate)
- {
--	u64 multiplier;
--
--	settings->p = parent_rate / AIC32X4_MAX_PLL_CLKIN + 1;
--	if (settings->p > 8)
--		return -1;
--
--	/*
--	 * We scale this figure by 10000 so that we can get the decimal part
--	 * of the multiplier.	This is because we can't do floating point
--	 * math in the kernel.
--	 */
--	multiplier = (u64)rate * settings->p * 10000;
--	do_div(multiplier, parent_rate);
--
--	/*
--	 * J can't be over 64, so R can scale this.
--	 * R can't be greater than 4.
--	 */
--	settings->r = ((u32)multiplier / 640000) + 1;
--	if (settings->r > 4)
--		return -1;
--	do_div(multiplier, settings->r);
-+	struct clk_aic32x4_pll_muldiv best = { };
-+	unsigned long best_err = ULONG_MAX;
-+	u8 p;
- 
- 	/*
--	 * J can't be < 1.
-+	 *        Fin * R * J.D
-+	 * Fpll = ------------- ; J up to 63 (4..55 if D != 0), D up to 9999, R up to 4
-+	 *              P
-+	 *
-+	 * Per TI SLAA463B Section 2.6.2 (Table 2-36):
-+	 * - 512 kHz <= Fin / P <= 20 MHz when D == 0 (integer mode)
-+	 * - 10 MHz  <= Fin / P <= 20 MHz when D != 0 (fractional mode)
- 	 */
--	if (multiplier < 10000)
-+	for (p = 1; p <= 8; p++) {
-+		unsigned long pll_in = parent_rate / p;
-+		struct clk_aic32x4_pll_muldiv cand;
-+		unsigned long actual, err;
-+		u64 mult;
-+		u32 r;
-+
-+		if (pll_in > AIC32X4_MAX_PLL_CLKIN || pll_in < 512000)
-+			continue;
-+
-+		mult = (u64)rate * p * 10000;
-+		do_div(mult, parent_rate);
-+
-+		r = ((u32)mult / 640000) + 1;
-+		if (r > 4)
-+			continue;
-+		do_div(mult, r);
-+
-+		cand.p = p;
-+		cand.r = r;
-+		cand.j = (u32)mult / 10000;
-+		cand.d = (u32)mult % 10000;
-+
-+		if (cand.d == 0) {
-+			if (cand.j < 1 || cand.j > 63)
-+				continue;
-+		} else {
-+			if (pll_in < 10000000 || cand.j < 4 || cand.j > 55)
-+				continue;
-+		}
-+
-+		actual = clk_aic32x4_pll_calc_rate(&cand, parent_rate);
-+		err = actual > rate ? actual - rate : rate - actual;
-+
-+		if (err < best_err) {
-+			best_err = err;
-+			best = cand;
-+			if (err == 0 && cand.d == 0)
-+				break;
-+		}
-+	}
-+
-+	if (!best.p)
- 		return -1;
- 
--	/* Figure out the integer part, J, and the fractional part, D. */
--	settings->j = (u32)multiplier / 10000;
--	settings->d = (u32)multiplier % 10000;
-+	*settings = best;
- 
- 	return 0;
- }
-
+Best regards,
 -- 
-2.53.0
+Alex A. Mihaylov <minimumlaw@rambler.ru>
 
 
