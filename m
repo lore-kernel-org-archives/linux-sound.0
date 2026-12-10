@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879346;
-	b=mtvzZz/lIlkQQ7enRG9cB+kvT4qVoxzAt7jTOHIfwrCTnn4aiQaM/5O7T5PLg8b84qag
-	 p3yd/ShjfRsDBnv5PDCvH42dJgJKjc56YClkoyLEo52j+XG2qyIr5rSzgg4SkX+zPPlvs
-	 mMwO4gzI6MJtmIyWCKm0mqCEskudqCmb+qg0EBCpPbxo3Gx4WkTUp5a5dxacAiydMo5Gq
-	 TdJhBiIZVGKxZGV+/JBk6NYZXK3wmLEyGeTsLkXywZiuGsMYDx7jWT67R5F2SmorKiQRC
-	 o/keItVt4z0XxcBnMM9eL85jcf41qIMKQ8m2au+LoDzZmYZQ0ZmtC1hLzwVREKG1Vgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879346;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ci2blrY8GYuC2f8UzTJ6tOQm8GqDioSqJ44W6YxAX4s=;
-	b=eu9MbEzPhvWhflsogqJMStwl2bazZgXwKOPmj7U1BZcuOLmE6tKO31DigZS3xSSooThL
-	 EStmuw98t3gNZoRqP4SDh+GkJlj6AOBzvn/+zPTVMWg8M2PoZrmHKRtPuMywC31pe7AQV
-	 qHgwnKhYJa3OS+hDvEOWgiqgyooUIIjDUJoBZ+1tz6QSIJRsul9sSA79f1brp7y8qK8v5
-	 q/ZGBDeCvzB2VP8P6y2G8IgIK9b+11ePd3/Qd8bEev5lJexZ2FiRepbf0u9CyoZAx7GTD
-	 SXlHw+Wa8p7imPdhU779oNfWyB7cPtkmcegKH9AZtBnOiMhcCzeTLrBzq+55F2/QQKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZJj537/x";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796880726;
+	b=UGSx34c0Tj/IeT3q1Yk8ANEyrVcMZwSdn/H83oPGfkNtda3DqOhA2YalTSw2YN13m5j4
+	 GGq3yL/sGcpaTvFs2hB6s1nRby4A3JDqZR0MWsCr9LluD2Dqayur1Rohv3WZfKwIHHjdX
+	 mUNG57PUslFm39Qgqy8IcscfukimCMISRQnXLYS6Hmab4ez+mWFVb4NBcMdptBw99Gyvd
+	 EqwX2sMU1TDHUzwpBDsUkionqCLiW8vxBOFDZZ9ZxlwXn8CfzAk84twHKWv3F3rkWw7E7
+	 MrJTwLLzBxEay67LY5i0FUa09yzll+Hp/7v6XliQOndfNA5V2uS46fSSjoTYZtSII4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880726;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:From:To:Cc:
+	 Subject:User-Agent:Content-Type:Date:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eR/RUiqYW0SegDE1jEB8XbU/4LN5ouAzYHR3/NcKgTQ=;
+	b=jy/ueBLTWX8dyCL+Y071RNTyfE4vVMJZHJ4GiTHcG6uHU76TuqmSw7nKezn1ySkflRp+
+	 ltc8/1Qq1+0LHIDlMX8cIZyhasV0LcK0vykywUlmBENm0UBJTJ7TFJhijAPf3ETePmIzt
+	 A8PQqmJXaGN28LEUwL7DzvEqh6Ayn/sP4KUbtblm+v0OiWwl2vPJx7pL+HdlCJxGODvsJ
+	 dTUStTs1zZsie3ZU9J8EKmuPiBTP9nvbvevjcD1H2ZfNV2URNTslHDs0sSuHfpoB5J5MH
+	 Jk3df2EV5cxVQPM3dIfexS8ZbIVWus68aUImQp+LYUOOeIRwldK1yooPPz2e9Tofo0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YDY9PAoI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.41
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010041.outbound.protection.outlook.com [52.101.229.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5214606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61088606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61088606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJj537/x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE3D1F0092B;
-	Thu, 10 Dec 2026 05:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796879346;
-	bh=ci2blrY8GYuC2f8UzTJ6tOQm8GqDioSqJ44W6YxAX4s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZJj537/xYYCu94hNPsNrOOmQJF/1JfikSk3ouaYgBoRqq6EbZQ6X85EVRQBXXt0g9
-	 OFFeer6OG0Jn6sNJVz8EqcXuGZzgTOrA0h94meJCjPLbZfTSCa/8+Y1T7eRW01BxCf
-	 LfYzDfbYX4iEcQ6OcTBr32RZRvpLZdhkWAZFzVEN6HrOssm5x0zXmftnEuUlEQg+mI
-	 hpnpigPR/AWNuGBQYjnxTqslN09ovGwHZJmO9XdulhaS8Z5BZwjrrbbD+lbHBwSk7g
-	 8b2gPe59CfUiQ95WL6gCI0R6ZFphSDL8nVQO/NDoJ6uDBC9ecIyM1icXDUpHGKFryy
-	 uLiuPeWA5T0Kw==
-Message-ID: <sashiko-outbox-260223@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 3/4] ALSA: usb-audio: allow overriding mixer
- volume minima
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cryolitia PukNgae" <cryolitia.pukngae@linux.dev>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261210-sound-rfc-v2-3-945612822bbf@linux.dev>
-References: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
- <20261210-sound-rfc-v2-3-945612822bbf@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YDY9PAoI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Io8Ks8T31dhQV2nMPIMdw2ebIE0jJ+LnqIcLRPgRfU6y+cpF4VkKfytHUF6E3gMJv5FGyN5jHdKV2CKAYHkCmYrU3qjrqc6PURSv8ikhnjE8hkpgpFmD62oROT1jW4SmuVxEuqkjR/vMn6FW9FCHCkaE1g9du7eHrc3qjHlbcIXNDOeJKdY4s01yx7TDZxYPXiBy0wthz88gAjTfK258iIwiTo803Hunh8jF7Uo8ndti0ZhglxtdZ4+AQOnFRXGti+HiCpyjm/xpQtFoKtw38wcSlrFzXeL26oaE532DxdeMkDqvt14y4xdev+jAQ6GuKPw3ql2kO7KCHp62UrtrVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eR/RUiqYW0SegDE1jEB8XbU/4LN5ouAzYHR3/NcKgTQ=;
+ b=ZqS5927gzN8Yu3XLFEHYhBvWQ9+RGjlrhIOP+GpLnEYcudZAJbp1DrX9O17sWTA2mZFlmNkGqRhIkg7UcDMYPeX8sT7rV5YZhYKCrbahnwR1cX+eSZBFmRF1m39WIpccMSahxXVBL4zKJB3uj9TLGbrH+f4KH8R3UjrpMq4ou9a9nTjWJ+1C6fIfU/x7K8ZFBtdV6NV71kc5+rk89LLddLQQHOh+DHrNCP8fLVrs7RiOcRrvZyySH++4tFH9lH2cNs0+M5SEFSkQPM7nW95WOYeTodFW+b1Gb7JCEoZdntASL57sicS86badlnU7vs9fcCMd5I3tTzJlfF6LtnO0Uw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
+ dkim=pass header.d=renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eR/RUiqYW0SegDE1jEB8XbU/4LN5ouAzYHR3/NcKgTQ=;
+ b=YDY9PAoIBJtKgKAUluyKU08CCoUO2OW7j+YhdcOKPmRMh+uc1b2mq5XSNmT75mDW4P3Qt5SOjZLDzO2czzr3dXRdRKQuigyoFULoEBfkj/LAwD+6GMEzqe7NTVbC/iQ9ofu1f0d+GXNY35hbKsr3ya/gDYWfWWiJnJ8vEcPzKM4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=renesas.com;
+Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
+ (2603:1096:604:4ba::14) by TYRPR01MB15469.jpnprd01.prod.outlook.com
+ (2603:1096:405:284::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 05:31:58 +0000
+Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
+ ([fe80::6a3b:d29c:c743:5180]) by OSOPR01MB749128.jpnprd01.prod.outlook.com
+ ([fe80::6a3b:d29c:c743:5180%4]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 05:31:58 +0000
+Message-ID: <87wlph4s6p.wl-kuninori.morimoto.gx@renesas.com>
+From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, Alvin =?ISO-8859-2?Q?=A9ipraga?=
+ <alvin.sipraga@analog.com>
+Subject: [PATCH 00/23] ASoC: move Card functions v2
+User-Agent: Wanderlust/2.15.9 Emacs/30.2 Mule/6.0
+Content-Type: text/plain; charset=US-ASCII
+Date: Thu, 10 Dec 2026 05:31:58 +0000
+X-ClientProxiedBy: TY4P286CA0117.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:37c::17) To OSOPR01MB749128.jpnprd01.prod.outlook.com
+ (2603:1096:604:4ba::14)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,97 +92,130 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:09:05 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB749128:EE_|TYRPR01MB15469:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6053f3de-2529-4929-c6ee-08df567ee917
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|52116014|23010399003|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|38350700014|18002099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	rknidCcvFuap6km8uolLYm8gnatMsjysU512oSCg8oxNKVL+CqUpOaZuXl3hBxE8bOJr3jUyKKi/NDMigqlA4a3R45+d8vMyTnsGF8giB8oKVUZFXX5xZF1T4RRP801nCuVpQ0CHd89mOGrP4fni5DRKySVufTxTmFBLgv+jr1+fyAdrrwelkDfPZAhzJIzKOAaNB2rZhEY8Ns4xSBH+ctVdY7AoH4c63JgX1v5MJzX9xusp4jpXhI8uDonl7mde2fBM4uWIU7Nj6aNJO+3A1ex2VmZGO0tQTj5yoOpEoJSv2v8E77TyvlOazAzkH3dkNxFHX/HDfxcZk85/yhwVzNWikGQ/BX4YK++RUX74D2olb6b+eUl5sGPjfXyxopTP1VFxOSlyyngM4C9qqsc9OTNRief1mYWXONbTW4mzukhaWdNTZapl8lVCA9BGfT/FS02BgyVQDVsLNhBxLYBJadR0zNtkOWEPrQCjG0q6FLcIPEcxkXtk6wmCK3l4Y0B+s72dtCdtqDf2TIURRHXIhm41G5uoqqHeGaRmfFx+O64H0qfQoZX3oweBSqqaL2P+J+spIOQqrrix9Adm7I/iegGkdj0XAAVQEeqOORNcOW/xIXDw96GyRU7HCkT6c6f2LrNekAAspKKY93KW0EW04KSqp7uxMws5oVrkLLee5rHVCCBfNRxCyeg1/cDMIMA0CfXVh4VCBCrg56CJ4RtPGw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(52116014)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(38350700014)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ygdFY2DTmQL9w0eHCz9zaIjhGWnEmkoziM2gBwPYFGdW9ROAOaQ3lPBxI2CG?=
+ =?us-ascii?Q?6AMJX3AgKPSsONQgMqbGJj6F83SaDAHK7khpV+P+t8tafgrUIqQKZzA1ucMy?=
+ =?us-ascii?Q?GAiT76S0+Jg53ultpZlKQZWsHtQx1sGs7PBq/a9LsUdmDY+vFxqfXBvjr/hE?=
+ =?us-ascii?Q?D7/eaSQd/l9OdeXDIISUexdd0TlXfYU1kaMC/DZoF6RB4oTISx83JvdM5aPW?=
+ =?us-ascii?Q?WVcSFKe3wax7d1nXWe33fujGk2UbTSHffg34C7j1/l3tIVI7vWS58jJhxwta?=
+ =?us-ascii?Q?PZsGabh3p+42gSFbLmyJ0Exhx/4uiL24lis005csZTtDwl+L8LolnVJb6I48?=
+ =?us-ascii?Q?ZvLaDvnZhWYyGwdmEes5qEGXo3oIX+8xpRvWvvny4ld8/GtbtX1CURTyIxxH?=
+ =?us-ascii?Q?N25HJKn54V/zJyc7RnJ9mhBSDXvIum9hU//3Ch5jf9b7Z3Wp61p/Qb3SlDuR?=
+ =?us-ascii?Q?BNS1D0BlFRwuQGpivdQjOkQcTmBIRb/6WOYS8XvuuYEE29fBOOxLgZWnm4I4?=
+ =?us-ascii?Q?VRDeuA2c2/xe/vhiFxYA2K70oTh7uLhYrnD42JV9K5oo/QtDXWTZPBMG9O45?=
+ =?us-ascii?Q?oXHspmFOemeRZHJQmxL2UqVuO1b+edPXNHVuJ8rYd4z6R8F0rHrmtexqwXAx?=
+ =?us-ascii?Q?4T5wBNX461GTs1pPXSIL18+HBvdw4JxN/5BiApu8hiGVf+31NurfljCgI2TM?=
+ =?us-ascii?Q?WNzguW5IuYxCA/bCwXKVnQljHtiLQCIQFqj8w1xoG5JD03emn3bRqubI4bmW?=
+ =?us-ascii?Q?EPgAe3KuHkHDB1i0p2B7+yUGWl/3DSCS+7e7YepOP5PqWCA92HR3vcTd1NW+?=
+ =?us-ascii?Q?np//meY3qe/8mgyTEReLujiw+3KHtWeFJ5CWlKmo3HFFKUnWL/behH+4fHMj?=
+ =?us-ascii?Q?VjJBhwz36QOyNCSs/9fOp3xi116KRc/Mktq7kcXQNwFYO/Id4TMugcwbep1r?=
+ =?us-ascii?Q?SNqOgx4oniDKhxqCk7vVuGx8eyNfMIcUdy0PSmpF+buTlTPKbs0SgwAR5jp7?=
+ =?us-ascii?Q?q9ckUEt8M2nlgE9ZCpjWVC/J3n7K/IE2PJW9qRQF0WMNlqI97IeWXbXROgYc?=
+ =?us-ascii?Q?cO/CCq5jZq1a+yFzM+RIRFR4iTtgXR/fVcS/KQWOuE8mCF489xv/+KJaqSHY?=
+ =?us-ascii?Q?TNHnwZAZlaWieSMin3SC77knr2Q120UDesHOLGOMYVRjrPiHUxWWvF9+131i?=
+ =?us-ascii?Q?y0jiWyb87h7Kf6BK69tp9YEHEvHCdTvXMSu16yCTAYvguJxnML4gXAK5vIIN?=
+ =?us-ascii?Q?BMTUV/o4WQC1fpYcoQZ+Y8ywJvQv+wJedQLbcwM8wNj7NE36Xhfws2iB2TBZ?=
+ =?us-ascii?Q?3n7UvGJv3AybMnSr5GXkbKYN0ueG2W+32iMFuK2/VMGgRWebbYuDTrys4Hr8?=
+ =?us-ascii?Q?g/eSc/b6GKA8EFjb8wY+ielr3fwmQUrKtESHJjeEr12/dYMNzqEpDq72katD?=
+ =?us-ascii?Q?snUrtkChSRuElca5LS7viWvV9dZ1/8bjUMhpPsDbkGj8Z/v4sDolb+i+q9iP?=
+ =?us-ascii?Q?M9cAEc6eyeKE+sXqh6pFOe+wGv4QwvqFhjkB3mdnrtcNUVAOLxERWIUxcySX?=
+ =?us-ascii?Q?BpD7Y2iZw4TIX5koYBHIMXViQx25A/hDPC3q5MDbeXc/SD0vbWor8F+tF1bw?=
+ =?us-ascii?Q?/3Rf6bGuwlhpkgepsLAVG6HlwSPv5cR2ctCXqtOfMkvAMmhJIFB3DVX02EzK?=
+ =?us-ascii?Q?fux3AUVlRIXhW2pvu+I+laMC+tLiI2Ywin0sY4zDqNJsPLl4akr5oXesO+Vw?=
+ =?us-ascii?Q?uATWSIhFtNhThLMnqrzPQWOoGNNzdVQ3y2AOE89JVJvfV9aD8ryr?=
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6053f3de-2529-4929-c6ee-08df567ee917
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB749128.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 05:31:58.7259
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Jc+w4gxzNlY6m9dIAUo2V7JpABitRWjVg4pQYAFXB+rJN7YnJcNO99EeVVSL0h3vdObJ/lthU/WbO7hX6qlUaghBT+/hpJrf0x2imKkCAj2jXniwbrYSFS+kNwzvFdX1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB15469
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ALSA: usb-audio: split __free(kfree) declaration in
-  parse_mixer_ranges()
-- [Low] ALSA: usb-audio: apply_mixer_range_override() leaves clobbered
-  cval->dBmax
---
 
-commit 53c6d6cc3f4a794d82c6257156f60921cf9c1da5
-Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Hi Mark
 
-ALSA: usb-audio: allow overriding mixer volume minima
+I'm now posting ASoC Capsuling patches.
+Current status, and this patch-set postion is below.
+This patch-set renames each list name
 
-This commit adds a read-only mixer_range module parameter and
-interface/unit-based range matching so users can override Feature Unit
-volume minima at probe time.
+x: done
+o: This patch-set
 
-> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-> index 05998d20a2be4..fa5d02dcdbf62 100644
-> --- a/sound/usb/mixer.c
-> +++ b/sound/usb/mixer.c
+[x] move DAI functions
+[x] add new DAI functions
+[x] move Component functions
+[x] move Card functions
+[x] add new Component functions
+[x] rename DAI/Component list name
+[o] move Card functions v2
+[ ] add new Card functions
+[ ] adjust Test
+[ ] use new Card register
+[ ] use new functions on all drivers
+[ ] Capsule DAI/Component/Card
 
-[ ... ]
+Kuninori Morimoto (23):
+  ASoC: soc-component: add soc_component_{to/from}_member()
+  ASoC: soc-core: move snd_soc_fixup_dai_links_platform_name() to soc-core.c
+  ASoC: soc-card: move snd_soc_card_mutex_xxx() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_dapm_mutex_xxx() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_dpcm_mutex_xxx() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_is_instantiated() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_to_dapm() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_{set/get}_drvdata() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_{set/get}_pci_ssid() to soc-card.c
+  ASoC: soc-card: move snd_soc_card_get_codec_dai() to soc-card.c
+  ASoC: soc-card: move snd_soc_get_pcm_runtime() to soc-card.c
+  ASoC: soc-card: move soc_flush_all_delayed_work() to soc-card.c
+  ASoC: soc-card: move snd_soc_[un]register_card() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_audio_simple_widgets() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_card_name() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_pin_switches() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_audio_routing() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_aux_devs() to soc-card.c
+  ASoC: soc-card: move snd_soc_of_parse_ignore_suspend_widgets() to soc-card.c
+  ASoC: soc-card: move snd_soc_fixup_dai_links_platform_name() to soc-card.c
+  ASoC: soc-card: move for_each_card_xxx() to soc-card.h
+  ASoC: soc-card: move devm_snd_soc_register_card()
+  ASoC: soc-card: move guard() for snd_soc_card_bind_call()
 
-> +/* Parse the read-only module parameter once for each mixer interface. */
-> +static int parse_mixer_ranges(struct usb_mixer_interface *mixer, int ctr=
-lif)
-> +{
-> +	struct snd_usb_audio *chip =3D mixer->chip;
-> +	struct usb_mixer_range range;
-> +	unsigned int count =3D 1, i =3D 0;
-> +	u32 usb_id;
-> +	char *p, *entry;
-> +
-> +	char *options __free(kfree) =3D NULL;
-> +
-> +	if (!*mixer_range)
-> +		return 0;
-> +
-> +	for (p =3D mixer_range; *p; p++)
-> +		if (*p =3D=3D ',')
-> +			count++;
-> +
-> +	options =3D kstrdup(mixer_range, GFP_KERNEL);
-> +	if (!options)
-> +		return -ENOMEM;
+ include/sound/soc-card.h                      | 123 ++--
+ include/sound/soc-component.h                 |  24 +-
+ include/sound/soc.h                           | 184 +-----
+ sound/soc/Makefile                            |   2 +-
+ sound/soc/amd/acp/acp-legacy-mach.c           |   7 +-
+ sound/soc/amd/acp/acp-mach-common.c           |  35 +-
+ sound/soc/amd/acp/acp-mach.h                  |   2 +-
+ sound/soc/amd/acp/acp-sof-mach.c              |   4 +-
+ sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c |   2 +-
+ sound/soc/atmel/sam9x5_wm8731.c               |   2 +-
+ sound/soc/samsung/bells.c                     |  12 +-
+ sound/soc/soc-card.c                          | 523 +++++++++++++++++-
+ sound/soc/soc-component.c                     |  49 ++
+ sound/soc/soc-core.c                          | 365 +-----------
+ sound/soc/soc-dai.c                           |   1 +
+ sound/soc/soc-devres.c                        |  25 -
+ sound/soc/soc-internal.h                      |  44 +-
+ sound/soc/soc-topology.c                      |  20 +-
+ 18 files changed, 765 insertions(+), 659 deletions(-)
+ delete mode 100644 sound/soc/soc-devres.c
 
-[Severity: Low]
-Can options be declared and initialized in a single statement at the
-kstrdup() call?  The Cleanup API convention prefers defining __free()
-variables at initialization rather than initializing them to NULL at the
-top of the function, and here the scope is identical.
+-- 
+2.53.0
 
-[ ... ]
-
-> +static void apply_mixer_range_override(struct usb_mixer_elem_info *cval,
-> +				       struct snd_kcontrol *kctl,
-> +				       const struct usbmix_name_map *map,
-> +				       const struct usb_mixer_range *reported)
-> +{
-
-[ ... ]
-
-> +	usb_audio_info(chip, "%d:%d: overriding %s minimum from %d to %d\n",
-> +		       cval->head.id, mixer_ctrl_intf(mixer), kctl->id.name,
-> +		       cval->min, range->min);
-> +	set_mixer_range(cval, range);
-> +	cval->max_exposed =3D 0;
-> +	cval->dBmin =3D (cval->min * 100) / 256;
-> +	set_mixer_volume_tlv(cval, kctl);
-> +}
-
-[Severity: Low]
-Can this leave cval->dBmax clobbered at 0 when a user override restores a
-range broken by a static quirk?
-
-In get_feature_range(), apply_mixer_range_table() and update_mixer_db_range=
-()
-run before apply_mixer_range_override().  If a static USB_MIXER_RANGE_MIN
-entry sets a negative cval->min above cval->max, update_mixer_db_range() hi=
-ts
-the cval->dBmin > cval->dBmax fallback and overwrites cval->dBmax with 0.
-
-When a mixer_range override then lowers cval->min back below cval->max, only
-cval->dBmin is recomputed here, leaving ALSA TLV metadata reporting 0.00 dB
-instead of (cval->max * 100) / 256 and bypassing the -96 dB bogus-range
-check.  Calling update_mixer_db_range(cval) here would recompute both bound=
-s.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-sound-rfc-=
-v2-0-945612822bbf@linux.dev?part=3D3
