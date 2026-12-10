@@ -1,60 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917127;
-	b=rM8c1r/QKdAF6/bZ3lAIohaROsW3ZS+Bjvt9u1LbPmgPlYVHXJEJwbrS4BtWLQ/R6JlH
-	 AZts//P6CPgUPIVWSTObvFc5ZVhNhkxWnogZA579dW8LvFvevDAA6l8ZLh85H+qcTj97B
-	 eTeSx71AoxfSHH5snsFsgeUtHxvOpK7W2e4oyx81w1FQwK8DBCa01Ojy2UBNxDMpVxiLL
-	 DAzCLQEn14jyaJlp7/23SrR48JSD6o1CJX6jRrqsiWFAX0NEvDia+rZGE8gFNZD4KZ4qZ
-	 dyiGtcyZVIfRdc6Is+2WxPV8/jJj4T/eGEIcAMmEYSiBxueajN1H3iw4HiCaYD14/Ig==
+	t=1796919303;
+	b=yj391ICYICGqDAIBZkxpmsCGzD7u/9IB3EI8gnpvIilUZjLrImwHaC3OfYP/Gho5Ukqt
+	 kYm8YerQl33isBmoL1bxHZZqQ1zEvZ0C9NAU06S4tj0bUn5zUTDKoVteAbDuu7H6hhmVC
+	 Ihwr6uK9XSUKy5oFRQXlpNn2z3o294gXWo4/LSa49dlFdW7IkCLWzHCCDi7ARDCEIeE6p
+	 qUqS8RGIhjBx3kjtJBodAuBdo1xRAw9jwbTKD0BRHYBIbtSH6YxPoAzOVh3VeuRe/aC4u
+	 tf/GClWhBo8MXTTlm7jIyhs1xPu0+fhyE9sW8f1rAzFDNn+LQrN/F7TEZHI/w/Zov7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917127;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=y9YT8RZzY4/opVV99PEiZEyfSKQr3Hzc0IfDo+S/8TM=;
-	b=f9W98NG1iUSyWY6WVkplnkXPQWumsxJIcU3T83SV9tD55vibkaevs3z26Ysr/GCSCe4u
-	 88Ntm7uJyVR8d4MGidvUP9Mqjhnu6w8UmokhQlr2qkMeUoomOIP4AX+Jvylqm5FvKqr/C
-	 d+edatsDASLD6Zf6qM0vxHWrOvDE7SbqjuA1YFzeB6NK5+wJ6rST92w0cBzUV+v56C7WE
-	 ubnErmHW9SE9uDGnRAJMHZWYaWOcshfdqK4JxOJzWQrFRgg4wX+f+7GuJACAT9md/b15W
-	 P59HI9J2OZoCJSZcOSzEIHfhtY1qQ9V+Euc8dEvhRDSCocgdZDKtO5tHi4NMQZdHiDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+	b=3bHSSyKHGQBGPsQm3DBh7c2GDRqq5WnuejojMKmLIdyhFrCc32p9cl9NpmzGySg32ajh
+	 xYTOBwfWVEms0OhkDl395l4VW+ZxKElF0ZTmelD4Z0b292uCD/M6tiQwFZ/UA77RTutaw
+	 pqVBJIZspyO4UvHSJBySEBZ8/DHFzHLOAr50splT9ZWwLJnF3gQk7keYtuVoBJZ1kMJzc
+	 Bw7qQOXMXgJPHkmGdO171qD+ouaucRif4KVF4UPKg76nLxxV2hVO5lwC7xDRHop6kPWSr
+	 0BksK8zevlrmZR2CO111bQ/jd7KH1W+oYZtbEIAWpZzkLWEaQ+x3mBGt/vYYX1OVrOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpCfpP4k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=cBwFLxTX;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C06606A31A;
-	Thu, 10 Dec 2026 15:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D652D606A32D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 16:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D652D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpCfpP4k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E071F00A11;
-	Thu, 10 Dec 2026 15:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917127;
-	bh=y9YT8RZzY4/opVV99PEiZEyfSKQr3Hzc0IfDo+S/8TM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DpCfpP4kPTcEluLQb4TxJAtky1gfVgH3pc8Y5bGYJ0zxpjx1MKXNTy4/lN/lCKb4U
-	 xX527h8u/ekF7STmmFMdrsI78tlSKqYTn2ZDJbM44OGAp4XhcNn3plf+ibWi+8ai1T
-	 OWEH1xz0mlDfRdFuq9kw238+36/kUa/LfFmSrjlxkBS1zHnsv2o8xhXF3v3hS6eAsL
-	 kBVNqJgmYN4dIkXYLSPobZujDwiA0F4vy/XU98gF45pxBL0hsN62mvQUeBt+/d0tOj
-	 77GWXXQPMTnpjQrBjn6DJYVPzYauoPizgrQLRRr7oUK+shtSy0E3fb8l+bzjOVRJS3
-	 CkB20RjOXGLrg==
-From: Mark Brown <broonie@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, linux-sound@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261126100730.10594-1-phucduc.bui@gmail.com>
-References: <20261126100730.10594-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH] ASoC: stm: stm32_adfsdm: Use devm helpers and drop
- remove callback
-Message-Id: <179685989370.65207.18377496246434667234.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:44:53 +0000
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=cBwFLxTX
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so6202885e9.3
+        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:15:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=arduino.cc; s=google; t=1796919301; x=1797524101; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+        b=cBwFLxTXE1CjyYLL4SkyNGF1koIASO2sb+GWQN8SSf2V1VYltqZ2YDu4XgB0fdJNik
+         bLmE4EtGgnaKQ3XElaVx7N3OJzXnkhMplSU6CSMv0jhXo462ljuLDlH4ybnzUtcICUMP
+         XuOmhLWIcJA2pCE3S/KRbgBtPwc5mVQKyq0bU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919301; x=1797524101;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+        b=y345yIS56L27pfq7CdA0oOPtj7YOMKaY2vaB5EYapogc01tuzEryy8NudgU1Hsh24M
+         sG6Pu6ueueW6DnMEIkS9AdxORcGJM/fpkxc5g9ZdkUEwzMA+dJaEjZicVAbWQpfpaTww
+         QEBQJRt1VVERqUl8EgRDgXAgIYlXSa5PIVFxLXZvcZrVLnIRkNKmxkyLs+h1e+rkyT4h
+         iEtm8JqXStuKiBME5GFCfR4JpxNkf4qeBcFd1ZE7ivVMzTBlGe9D2Pv0KfR18tVp1r5j
+         4jkfyb8e2oKGT6sdE7LHnVm7VrvSMVHfMeX/X132KBaYMzzHq8Rh1adId38g6HEsdXOF
+         VNFA==
+X-Forwarded-Encrypted: i=1; AL+hErGYXuDHbXeJehkD5ENzuBwMp5I4hqoWe/6fgTwkoXT7hhjf6LoVaBpK5AytEIIlnwjH4r7ZEsWQ3OV/Lw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1yXlNdE6bP1wHPi9iYxN2w/gOYsdVNpWTw5+JAv7hqkbeEpPa
+	EfJEIEFGEbjPLatO8D947Pl0wbGfnj6ysLuFkZYZm2DFyt782vcGvOjIFYaxVEgRfX4=
+X-Gm-Gg: AZFdTZfGURtTQ6eM8xEqfsoOAT6WlbB2JidopBvtF9zoQMdMZCwYBobxa330yBvnnre
+	JBDJbZTcEWCQBiGXI+TUZvgXlVdx0Hk+rXDpfkes2ZdKBlxqj71CLCLrvKg0BFBvIfyaDWmUtMx
+	GWxiC6ljSnb7yEgXYs2oC/2daxiQ1vTaneZsRPEHTEDcAnzAMo1izyJTICowBHm31E6w7IXTowE
+	1Z+fU5DCncMi6Rw6fqbsFuVvMBVNMAoKCHneEajihEfgoM8096DboAuqRWuo1WRCvPzLVfGo1HI
+	IFlqHAMlOpcKad5VOxto+ZTrchBqF4OxmaX/XYUFcAdeIdzu5G5cBpF12EP91/GCykpScgedNaQ
+	w9f+Nk9xbHUlIcYVHSlRoyL7su1rsZqznrbpSDlYKG3e1xzIgCKKH4JgE6+zMe9vUu40RS3eKm5
+	i9jspubP0CH/jN2rPD9gmrm0BEbPMfiuA427nTj7wrQmq/Lc01cVTKDJG2A0sNlKFqS2P5ddfOR
+	HXUnVtel/NZ2Ij1trdpX99dyKCeQsWY4uc4OJm7n0Qycj6TGcb5kHDNxurVjlYAL4BaCGR39egs
+	+Tesj6iMoa/HMgq2Vb5pACzODIViC7TD51y5PDvZFbm3JLjHI2DIDSBO2FtO7w==
+X-Received: by 2002:a05:600c:848c:b0:4bc:1347:f92d with SMTP id 5b1f17b1804b1-4bc1347fafemr91117085e9.8.1796919301129;
+        Thu, 10 Dec 2026 08:15:01 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadb107sm56246965e9.3.2026.12.10.08.14.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:15:00 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xin Ji <xji@analogixsemi.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] arm64: qcom: Arduino UNO Q: DisplayPort audio playback
+Date: Thu, 10 Dec 2026 17:14:54 +0100
+Message-ID: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,46 +118,69 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1159; i=broonie@kernel.org;
- h=from:subject:message-id; bh=8yb8aRB8PyDT6NfipfQniKevkWJHZjdGq0tPZcBG4XA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljjcf0mw7ILJGZ8F20dWv5ubefrSrt+uLpcTTibvPr
- L9a1sSk1VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJpJsxMvReVJu51uTSzYuX
- fSuU/j7nXP5nq8/On6Ub96fU30xTYL3N8M/oV7Ljyee9z37X7Xw3Ty7rlJimn9WcXWJF8k+K551
- d68oAAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 17:07:30 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: stm: stm32_adfsdm: Use devm helpers and drop remove callback
+The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
+through an ANX7625 bridge. The bridge takes audio on an I2S input wired
+to the LPASS Secondary MI2S interface. This series adds DP audio
+playback on top of the sound card support for the board that is already
+in linux-next.
 
-Applied to
+The ANX7625 has its I2S channel length fixed to 32 bits. The ASoC side
+of this (32-bit MI2S slots in the sm8250 machine driver, plus two
+fixes) was patches 1-3 of v1 and is now in linux-next. What is left:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+ - 1: the ANX7625 binding allows #sound-dai-cells.
+ - 2: the ANX7625 driver accepts a 32-bit sample width.
+ - 3: the board DT describes the DP audio path. An overlay that takes
+      the DSI output away from the ANX7625 (a DSI panel) must also
+      disable &dp_audio_link, otherwise the sound card waits for the
+      missing codec and does not register at all.
 
-Thanks!
+Patch 3 needs patch 1 to pass dtbs_check, and patch 2 for the link to
+work at runtime. Patches 1-2 can go through drm-misc and patch 3
+through the qcom tree.
 
-[1/1] ASoC: stm: stm32_adfsdm: Use devm helpers and drop remove callback
-      https://git.kernel.org/broonie/sound/c/99811b3d09c7
+Tested on the Arduino UNO Q on next-20261127 (v1, same code):
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+ - The I2S bus captured with a logic analyser: S16_LE, S24_3LE and
+   S32_LE reach the bridge bit-exact, MSB aligned in the 32-bit slots,
+   with a 3.072 MHz bit clock. S32_LE keeps all 32 bits.
+ - S16_LE, S24_3LE and S32_LE at the same level on a DP monitor, left
+   and right correct, also through PipeWire, which now picks S32_LE.
+ - 20 stop/prepare cycles of an open stream, 44.1 kHz resampled by the
+   DSP, and DP and headphones playing at the same time.
+ - With the DP link disabled by an overlay, the card registers without
+   it and the analog paths still work.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+Changes in v2:
+- Dropped v1 patches 1-3, applied to the ASoC tree (for-7.5):
+  ead74c6ae651 ("ASoC: qcom: common: setup fe dais before be dais"),
+  48c6e14ddc33 ("ASoC: codecs: pm4125: add compander channels to the RX
+  channel table"), a31ce44872ab ("ASoC: qcom: sm8250: support 32-bit
+  MI2S slots").
+- Rebased on next-20261209; no code changes.
+- Added Konrad's Reviewed-by to the DT patch.
+- v1 went out with a confidentiality footer added by my mail server,
+  which made it unusable for some of you. Sorry about that; it is gone.
+- Link to v1: https://lore.kernel.org/r/20261201131212.161224-1-r.mereu.kernel@arduino.cc
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Riccardo Mereu (2):
+  dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
+  arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Srinivas Kandagatla (1):
+  drm/bridge: anx7625: accept 32-bit I2S sample width
 
-Thanks,
-Mark
+ .../display/bridge/analogix,anx7625.yaml      |  4 ++
+ arch/arm64/boot/dts/qcom/Makefile             |  1 +
+ .../boot/dts/qcom/qrb2210-arduino-imola.dts   | 43 +++++++++++++++++++
+ drivers/gpu/drm/bridge/analogix/anx7625.c     |  1 +
+ 4 files changed, 49 insertions(+)
+
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+prerequisite-patch-id: 0000000000000000000000000000000000000000
+-- 
+2.56.1
 
