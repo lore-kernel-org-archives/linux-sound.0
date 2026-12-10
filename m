@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917114;
-	b=aIO5RQyzd0VqWB7dW/W+b1abDXycSdgk36+ecVEirrkcTz7r9evjG+dMrxK4skEjFbk1
-	 4Xmh92AXnGJ6eJYwYrsBtVNYFIG5ZyIaD6gOgr6wcDgwlmnGhLKiWvBRv3tgt59SYC+tW
-	 EpEYZBqEwJK0Qw3dXKRZnrI0dzLaZDymiMdsuLz6jtrwoJnRneLy2qPk7Mr9ovG8nMQud
-	 zWTrGcq+MGaHHhvtKDgkuSCd2NSO0FUTeaJ+byGZKCAFEPADZMmMx9gJhP93RdygJW2ll
-	 IGxn1A+/itWOdlYCi5w4zIqxaZq9OB/D1xYwAimXyd3aYWGvpMNHULx7QHlGpi/Xzyg==
+	t=1796917118;
+	b=2ZldIK1Pl/+GKA9dd8wu1ACTIFKptkAV0JPigcOh4f/2k3V3CPyZ0f3bSQ7Z+XetGSXe
+	 JgOFdA2494JXvVX7sJoY54JvaOzWGIVbl/jIcoFBtP/m7gN2C87VcNoSMw50y5K6KD65e
+	 7rtITppjpeuYNCERZU4AOdTW94IUb715H/4vNU2SeNeMPbLGfUAU6Ihf6JKNg2ymV98qE
+	 PDgjwm4ws4K/dhnKzUFl/e/QJOOZom+agQrc+oZ/rI6HWAKDf3s8xX7WATF+L4zjIyhUh
+	 t51dci5Oykn6MI1Y05TcD95ToxxAabqDIXxLJ0Qj/mm10oSGBPaLGl/liDHhv5ZZDYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917118;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IxaxzndXkwFUIWpYTME3RcQzLdEJx51z6aGCbSl2d3A=;
-	b=TlWPlSY3QCQTpUnSKxO8RJta6oz9Q7fDb3Q7JtjyhaDJXxc3F1Y8z/sho1+ngnZdbwE4
-	 7uYYKwGT666lLLuxUxNGRti3bp02cROnvZrcQ5FZ9L6W8QdN3s4SOd0+2tosTlI0xnyJi
-	 OZ5JMs/T53zLwFj/7TgsSQxpFo/dDk4xdOOJ3dJ1qW9sBKegsCeeYSfnJWIpvd/wkM73j
-	 oT69Q0lmvIMnCtHwl8lBLVCzD+LkgzyVdAWwn3zqq7ZZGRtChPht3lhlfeuG8bSe5fTnb
-	 TfVal3sNNzYDpypHGTGm1iDzJTtjHuAyhpDoo+Af9OtbTaQj/Z+rBcRgIHw2FYh9DXA==
+	bh=cbyTgNssBBTlaKBHDF5GYpn5q2BhHkTZpx5COiHF46M=;
+	b=1SoHAOvjNBkU8DyZ4lSaGZ4W/waAeypEVsruKRzEnMAyaOoucdHSuWpduWJH7mwHvUqX
+	 wFtsXSaQ8s0GAUirkoV9/xoHT/bZEubIJm0OZs1gZcvxsmnEYZZZVRoVeocMkGWRKwvu+
+	 l6W/RKry5uGYXyTE4D63Cf47hiRRfrppsGFrgvaxLjy2zskb+HXSTckatuQa1kn1mXiqj
+	 hjxURQmplaP1pzUx833a+CYwb6ErPLvtbK0ofM+3GlI4aZiI4D7fWbqt5ZI60YgtIw7/l
+	 juQgJXjS8hJPiPJnGhp4/hKqzanb/866q36N44NvdRtQ2KK9FvJepEZ573hzwtQ8New==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEOBt6lk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtRNnr05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A5606A31D;
-	Thu, 10 Dec 2026 15:38:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9056C606A31A;
+	Thu, 10 Dec 2026 15:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEOBt6lk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4051F0092B;
-	Thu, 10 Dec 2026 15:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtRNnr05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CE01F00936;
+	Thu, 10 Dec 2026 15:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917114;
-	bh=IxaxzndXkwFUIWpYTME3RcQzLdEJx51z6aGCbSl2d3A=;
+	s=k20260515; t=1796917118;
+	bh=cbyTgNssBBTlaKBHDF5GYpn5q2BhHkTZpx5COiHF46M=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NEOBt6lkLQwtHmdSjzmsTKRSVw9iLQk/H1yNTcpcrvlXot3yVeWbYeIJVCxpJZZ/d
-	 u9LUQkopLHqA1G3ul8zvApnm2GQ9aaBGXF2bWHazpJKoEZXrzu2YRKSSQq2z+kmdG5
-	 EjptpzstcC+KmRsEFFqDLCblVKFxDtsfB4il/oUOFR7BexkMjwY6kwTWG93/47Xf+1
-	 maB+WF5S7GdNTBMsOEmrBZ7FA0HZsbJAJAAGQWa73wDp8KDVFpwRZ5KxWlHzRglAPw
-	 I0wBPqbcMpvqBcAtf79dYVX+fHTgHtmz/UAy4WESZ4Ms5Z3bTaWjOnbqDiOtY5nlYm
-	 ponX95WO15lEg==
+	b=MtRNnr05EPD/2xYHl6p99j0dMi8sv4+MmMwZP4hvc1OufKqGFJMDcPKbr6VQIyqfo
+	 UDpU5ZPmPdmvKqjZIiNSddQ+Dy9XPoz5dxW2JggsQXdZqZgXWSUrcxCGYQMMVTrx2L
+	 KNMPAG/RnvbLrNsAi83sHUqs9Ro+OMJAFh9WPdrCTPEJ2fHwarM3ccX9Q5keN+Jw/F
+	 Gj0xLXijUMKkp59RyxxBntBvSRtz9QU2/99T8e6dqXYPwYLaQ3h3M/yG0bxbwso8zB
+	 YJBq7VyoTszW2vVu1Iz+xrVy19xa88e4Vxt7PLNJI8I5UIOJcCZph6VSciTxD7YWP5
+	 CcWx9Oo3ih1ow==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Srinivas Kandagatla <srini@kernel.org>, 
- Luca Weiss <luca.weiss@fairphone.com>, 
- Jorijn van der Graaf <jorijnvdgraaf@catcrafts.net>, 
- Val Packett <val@packett.cool>, Federico Amedeo Izzo <federico@izzo.pro>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht
-In-Reply-To: <20261016120000.aw88261-trigger-v2-1-tvlad744@gmail.com>
-References: <20261016120000.aw88261-trigger-v2-1-tvlad744@gmail.com>
-Subject: Re: [PATCH v2] ASoC: codecs: aw88261: complete the start at
- trigger time
-Message-Id: <179685900079.65207.10591789349078820177.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:30:00 +0000
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <SN6PR19MB2303BE99A9E0E7C4F64B516CFC422@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <SN6PR19MB2303BE99A9E0E7C4F64B516CFC422@SN6PR19MB2303.namprd19.prod.outlook.com>
+Subject: Re: [PATCH 1/6] ASoC: aw88166: fix RE value accumulating bits
+ across profile updates
+Message-Id: <179691360272.176092.1879387004590295868.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:40:02 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1140; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ieH/z/aIuFasvpURrZY1sDGp/LyRdzti3afVS8mpZ3c=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljpfyfV/m+cdAU+PAXTm72v+63L7pj3v9MpbMErE8V
- f9L1XJeRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZyNovhv3eryIkKOfG9kzkr
- TDbnrzm8bF4u1/LgrOOztz4K3F24TIvhf1HfUvf/WacvrJ2Wcs8heM/f785n7pyKOqbAz2P4dFP
- TYgYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1788; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=KF2pep39KvjRaD6tkttyqpc3x0IClqjVFFHiY1TZSNk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljlf/fntB5OvdHBNPmV4deaVdmX0+Lyravr9t6+C8t
+ G5S/wm7jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwkIovhf/av1PKH6jz+GQ5T
+ v12ylJYRm+x07MRRUVcPLc7nXPvqhRj+Sv8Wn2665rF+qLT+Z560j44vuA4LebEopN1XL9zOfHA
+ hKwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 17 Oct 2026 13:00:40 +0300, Vladyslav Tymoshchuk wrote:
-> ASoC: codecs: aw88261: complete the start at trigger time
+On Thu, 26 Nov 2026 22:28:43 +0100, Marco Giunta wrote:
+> ASoC: aw88166: fix RE value accumulating bits across profile updates
 
 Applied to
 
@@ -87,8 +81,18 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: codecs: aw88261: complete the start at trigger time
-      https://git.kernel.org/broonie/sound/c/8b9cb258abf6
+[1/6] ASoC: aw88166: fix RE value accumulating bits across profile updates
+      https://git.kernel.org/broonie/sound/c/3b65a2449b44
+[2/6] ASoC: aw88399: fix error checks in aw_dev_fw_crc_check()
+      https://git.kernel.org/broonie/sound/c/1d4dae94d044
+[3/6] ASoC: aw88166: fix error checks in aw_dev_fw_crc_check()
+      https://git.kernel.org/broonie/sound/c/76c9887bd942
+[4/6] ASoC: aw88166: check chip ID at probe
+      https://git.kernel.org/broonie/sound/c/68d4a9000082
+[5/6] ASoC: aw88399: fix the expected value printed in aw_dev_check_sysst() error
+      https://git.kernel.org/broonie/sound/c/037586f110ad
+[6/6] ASoC: aw88166: fix the expected value printed in aw_dev_check_sysst() error
+      https://git.kernel.org/broonie/sound/c/eaf40249449c
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
