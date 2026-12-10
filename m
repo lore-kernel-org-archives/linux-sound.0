@@ -1,106 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891871;
-	b=gvJPenX8bkkiVK4g4E8xgYNBvA8JhYjyE4KyyIoshNQYQlyqAMtyE4tBS/MeivCNhzVe
-	 aOeb85G2jVRGMEkoT2SmhGLMD7wH71dYe8AxaFMb4ImtNwSq2AsgStnmUESwcl/aCHuRS
-	 KFE+aK0Cl8CgQNFCVPPYddUqemac7GdjPlP0lZQ4TMz88zNrRzzp5uCEZiMa/51C7EKc0
-	 GIWxpjXQd8LBmbbOYuZeGuxC5mZLySTR13X2BF9n5Z/H5Sy0tmf8A5yNnDJ3FNZWdVJWv
-	 CrJIedB7obnONS7MfNFbCEiS4rbz38YCNv+VpZ4HQHeEkp1KUAwWol8s/YqwTjDOqbQ==
+	t=1796891952;
+	b=wnKIpxoeUGzZOJ61P7RhXVXs+GbhIMLkbQGLxD2N31CZ15tK0D2cZ3jg983ATarogOby
+	 p31BsUWh5sGtThyLIQuctVrZCAG5OOXPnRk8YZ97cEEO6NbWd+otP2i8YctlHLZWiOBmx
+	 DXg041NxH/ptJtKEpmDBbWvM8YPnqemYuaOMdzdnJIEa+bPe3ocY7SPMk8akR6Gci/eFe
+	 ZcDJJWNXjDKWoGO3bXbvNkQMMQuXWGkxW8pn2d4zQ/pJkzXIM5pjEuJkSAsz/tXrjfUK3
+	 uJv3kS6n0ioANafNiW1owdaI/XkGhFhTPeSv+JuUckMM161bWSTVRG+f0Ejb+CAJojw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891952;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=uczbAqLu4eXEYxhOSxJIN7nDnYr0o+c0JTUCWQtzee37Crqx4O1YAI8RzWrnwFybku5Q
-	 G8OP9qLfyZz0l3jeGjYg0kYVx+WTlRVYKBBAi8nCZYuo8/CxHhUuI+rX10Piwybz4iJY4
-	 GOghagSF5qqABjR6GzwYMLcP4+RzuMdewpuQfLsBNV9wUjuvpiW20F6KV2bGiaS+bL579
-	 mCl6X4wOLy0PYeH4gMe+ag8WOQbv6utUN9iec8MAq/Ij0hNTVH7/tInEWSxml7BOFPrVR
-	 syAJnqYj9+NBaf1zHfBtKITf3zQYutpQAQOfta4N8L2WtJRiH0lu1LlxAqskpvVMYSw==
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=Vjcdb0YSjFXjR8iqWkKBLBaX+JXzfKBWbmO7M6xOYAY=;
+	b=vwCBefKPcru25dl69/rTNNcMZlfLQPYbkx6xjFHlrxmC2viTdpubn3Vzl3mI8dovYRYv
+	 kbywCjS+dMwGsKgq5N6IaABtOGPXNQfeetzmHpUcBh2bCKvAmjmbWyEn82sgkZHKJTUqW
+	 eWsGZpB290XO0B3/DwDyigfEns69eYFznTJTdfbxT8TiIbmYiJt1ARXFkY6zQK0hXeY95
+	 4Vz3LsKc3VsnfCMlvajMMNWgJK5mq6LgZ5LKIeehNVqo+vMq7QnfAouWUxty32A/ZIlae
+	 DCoHupioSgT3SC3La4TXcap6KI6+1teOM8pkR3t2qJmH1WY95tAKuy5XHNqdSSge/pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNztAugK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=61NO5yIG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNztAugK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=61NO5yIG;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F1C606A339;
-	Thu, 10 Dec 2026 08:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25F1C606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00DF4606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00DF4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UPYqZ4jw;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4qMfnipT
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNztAugK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=61NO5yIG;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zNztAugK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=61NO5yIG
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3C9C82239D;
-	Thu, 10 Dec 2026 08:37:49 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0E25B2241A;
+	Thu, 10 Dec 2026 08:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796891950; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
-	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
-	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
+	bh=Vjcdb0YSjFXjR8iqWkKBLBaX+JXzfKBWbmO7M6xOYAY=;
+	b=zNztAugK/y8dGXJ8gUnbAt6h0i/W275EIfnUI8A4Wb0XT7yQn75jBmoNBVEm4cV40TXWgq
+	9FYso7CpkWKB1ocbmxFU3fIaD+u1fNXA0/x7516lqjxPgd0boiaSx+zUAoRIpR3i+XWSh2
+	cZxLp04qS/jqvYjnaD+9MgWnoGVxgTM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891869;
+	s=susede2_ed25519; t=1796891950;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
-	YrtXQWZNMr3RC7CA==
+	bh=Vjcdb0YSjFXjR8iqWkKBLBaX+JXzfKBWbmO7M6xOYAY=;
+	b=61NO5yIGyydjQ/OIyUT4yto7YDfevcYsUGvWkEIndCSrdlv7CH8IylFdU/kqvjbf0DKvAs
+	qwYdHCQl9dU5NWDw==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796891869; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796891950; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=UPYqZ4jwHNCLdxCafzMmjKXzKvb2O+dFpBxz5S0nSQmYk9y2dnYrMJeEvb0NfhnEbbBVT/
-	l7/9X4w6LfV3NcMCrKNCs9qkdEFIlEgHlzbMueEc9DONJEiuuG9oZuprdGrmHG64Ed5FFb
-	34XPVFcIWLgnboxTBGl+MRXhEAt6Q/4=
+	bh=Vjcdb0YSjFXjR8iqWkKBLBaX+JXzfKBWbmO7M6xOYAY=;
+	b=zNztAugK/y8dGXJ8gUnbAt6h0i/W275EIfnUI8A4Wb0XT7yQn75jBmoNBVEm4cV40TXWgq
+	9FYso7CpkWKB1ocbmxFU3fIaD+u1fNXA0/x7516lqjxPgd0boiaSx+zUAoRIpR3i+XWSh2
+	cZxLp04qS/jqvYjnaD+9MgWnoGVxgTM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796891869;
+	s=susede2_ed25519; t=1796891950;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iasuwaHZZLsXmt2zpScl+o95lLmT+ww2nbTD+w5TgWA=;
-	b=4qMfnipT8r/NanbGDSvdXNHrV0zkeE5oS7pQxUHgkAJkdbveB/2hNy7+qFJfZMJVcL25zM
-	YrtXQWZNMr3RC7CA==
+	bh=Vjcdb0YSjFXjR8iqWkKBLBaX+JXzfKBWbmO7M6xOYAY=;
+	b=61NO5yIGyydjQ/OIyUT4yto7YDfevcYsUGvWkEIndCSrdlv7CH8IylFdU/kqvjbf0DKvAs
+	qwYdHCQl9dU5NWDw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2D6213527;
-	Thu, 10 Dec 2026 08:37:48 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 857E513527;
+	Thu, 10 Dec 2026 08:39:09 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id i6NRK9xkGmucbgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:37:48 +0000
-Date: Thu, 10 Dec 2026 09:37:48 +0100
-Message-ID: <87zeud8rab.wl-tiwai@suse.de>
+	id y0bIFi1lGmuRbwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:39:09 +0000
+Date: Thu, 10 Dec 2026 09:39:09 +0100
+Message-ID: <87y09x8r82.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Seyediman Seyedarab <imandevel@gmail.com>
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
-In-Reply-To: <20261210054628.23447-1-imandevel@gmail.com>
-References: <20261210054628.23447-1-imandevel@gmail.com>
+To: Ezra Khuzadi <ezrakhuzadi@gmail.com>
+Cc: linux-sound@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>,
+	Jaroslav Kysela <perex@perex.cz>
+Subject: Re: [PATCH v3] ALSA: hda/realtek: Add quirk for HP Spectre x360 15-eb0xxx
+In-Reply-To: <CAAi7oK6R38i1UTfLgfQcYVvJP0nxBPbqN24CxBMgghwHE9oNHw@mail.gmail.com>
+References: <CAAi7oK6R38i1UTfLgfQcYVvJP0nxBPbqN24CxBMgghwHE9oNHw@mail.gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -112,8 +111,6 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
 X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -130,40 +127,66 @@ X-Spamd-Result: default: False [-12.30 / 50.00];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
+	RCPT_COUNT_THREE(0.00)[4];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_TLS_ALL(0.00)[];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
 X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Thu, 10 Dec 2026 06:46:28 +0100,
-Seyediman Seyedarab wrote:
+On Thu, 10 Dec 2026 04:59:26 +0100,
+Ezra Khuzadi wrote:
 > 
-> The microphone of the Razer Kiyo X webcam (1532:0e06) is a UAC1 device.
-> Its capture endpoint (0x86) advertises the Sampling Frequency control,
-> but the firmware stalls every GET_CUR request on it, so each probe logs:
+> From: Ezra Khuzadi <ekhuzadi@uci.edu>
 > 
->   usb 1-3.3: 3:1: cannot get freq at ep 0x86
->   usb 1-3.3: 3:2: cannot get freq at ep 0x86
->   usb 1-3.3: 3:3: cannot get freq at ep 0x86
+> Add subsystem ID 0x86e5 for HP Spectre x360 15-eb0xxx so that
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1 (GPIO amp-enable, mic-mute LED and
+> pinconfigs) is applied.
 > 
-> usbmon shows that the request is well formed (bmRequestType 0xa2,
-> GET_CUR, wValue 0x0100, wIndex 0x0086) and is sent after the alternate
-> setting is selected and a SET_CUR has succeeded. The device answers
-> with a STALL (-EPIPE) at every one of its eight fixed rates, both at
-> probe time and when the PCM is opened. SET_CUR itself is accepted:
-> capturing at 8000, 16000 and 48000 Hz returns the expected number of
-> frames, so the requested rate is in effect and only the readback is
-> unsupported.
-> 
-> Add the device to the quirk table with QUIRK_FLAG_GET_SAMPLE_RATE so
-> the readback is skipped.
+> Tested on HP Spectre x360 15-eb0043dx (Realtek ALC285, SSID 103c:86e5).
 > 
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Seyediman Seyedarab <imandevel@gmail.com>
+> Signed-off-by: Ezra Khuzadi <ekhuzadi@uci.edu>
 
-Applied now.  Thanks.
+The patch can't be applied cleanly as your mailer broke spaces/tabes.
+Please fix your mailer set up and resubmit (at best with
+git-send-email).
 
+
+thanks,
 
 Takashi
+
+> ---
+> Changes in v3:
+> - Regenerate the inline diff against Linux v7.4-rc6.
+> - Copy the sound maintainers.
+> 
+> v2: https://lore.kernel.org/r/CAAi7oK5ufiZdnojEoSXNL4JyMgz0LsbCbqxXFirrywzEqSoHoA@mail.gmail.com
+> 
+>  sound/hda/codecs/realtek/alc269.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/sound/hda/codecs/realtek/alc269.c
+> b/sound/hda/codecs/realtek/alc269.c
+> index d4646f0..2334f5f 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -7797,6 +7797,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+>  	SND_PCI_QUIRK(0x103c, 0x86c7, "HP Envy AiO 32", ALC274_FIXUP_HP_ENVY_GPIO),
+>  	SND_PCI_QUIRK(0x103c, 0x86c8, "HP Laptop 14s-dr1xxx",
+> ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+>  	SND_PCI_QUIRK(0x103c, 0x86e2, "HP Pavilion 15-cs3xxx",
+> ALC269_FIXUP_HP_MUTE_LED_MIC3),
+> +	SND_PCI_QUIRK(0x103c, 0x86e5, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+>  	SND_PCI_QUIRK(0x103c, 0x86e7, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+>  	SND_PCI_QUIRK(0x103c, 0x863e, "HP Spectre x360 15-df1xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_DF1),
+>  	SND_PCI_QUIRK(0x103c, 0x86e8, "HP Spectre x360 15-eb0xxx",
+> ALC285_FIXUP_HP_SPECTRE_X360_EB1),
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
