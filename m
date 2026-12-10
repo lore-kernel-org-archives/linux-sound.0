@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925077;
-	b=xvohVKUXuF+xVLstuIy0qPK0+7fvxmtOV4+1TTGIsK1g9u3CjQVnv1IbXyUSnD59HNC6
-	 OHkbzgsAqT1SBg5hSiwXaD1tEwBN1Q5PWNf73r9HTSBGg0auLGA4jSIoZXfPyub/yDVlA
-	 QfY7CBLSqG0UNJOIDfALFWZr5ICQlq/xTVRYKq8GLn/FKj+J6gT8o5hk8X3XdBxtL9+Cl
-	 Oh4W5XLMvy2XaLkQ+tkYWdjbpI3D+A3QU2X/NVjaCJ8R7AfE/GIvWnhnB/y+woD10h+UP
-	 9tw1oMo1gczTWyiEs0/MDUDgDmdhAC0WlWBIqrTQNijzqetS0IAMxvSlU1DEJ3hhtjQ==
+	t=1796925453;
+	b=o2EQUZdPlmREHG8T44WxLRNmIMBbKRQS89Ng4sCNAeMloDm/axh7Qnw8x8zh0+esDGIZ
+	 ifcraSBoLzL80uL3Kgyci2N7AS/DuadmQEiOum5d0jngr76e59ii90Nb3gDI7uEGackFW
+	 B2HVGJ1dwpIdOo47TdppOdBsu9z5uO03llMbyVS5Uo87qwEXMuWh+bFMR9G7LSUTPw8Zv
+	 QrJl9CJ5+eGg6RzfzBQMsB67sQBQCWWGxvYaIPtbB4ouDDu03p5cZ39K+aPkG2PWaOqXc
+	 6nRIz/P5nJX+qFu6D0/9I3hJg3lsvONzucBpoXoLMlUiEunTUyQCEFHzVl7RLiC2Asg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925077;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QkxP+oHsEz47l/gHThWwIcUXAN7kMKAb5Xt2SL3vVBg=;
-	b=m14eB/ScCLnff4JBVlXeQOjm2JCRuT/+06xyuoHws2TaoCg+ToG5XxVoi774M/42X8Ly
-	 VOCMjJX3tvssoif9WcNJnMIXe5RM7pMOl0a1ujdzuYDz0+TR7TjKVcYyvnrC3F19jXTPc
-	 aHc/CG/iAeFx955MkofzHV6RseMilUFx6nW04PRrEbvvSrwL2NbjApzyMrusXSO2iRWNY
-	 ogLsbhi7ll9TboK94LWBQP7ZGopnIOUBp+ZOxNELbC+XoIbZ5Fh5Mtm7c0WzKV7y5KJwC
-	 fHmpUTXM+uFDFRXJjf5h1Ke5E5+OuPHhMvdBCfFJjjrO2YkCFbf3IHoGyY1iB3bmRuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925453;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nO4uFQyvS1tgNV98NkLV/zNX6KrC2rX4F2zBrl/1nEc=;
+	b=otMf1uKN+HDyJRUHOAJHjsnIjYeVAKuvQmxHW1mYmglbd+ifU65LTm+FC+ogs8KXLuqr
+	 bFSyBdsf4nij2mUBV13wwgz5C7zuQaJ5CK6FJEDG+ss4gaDQkGlOWsoztPxNhULouzfY3
+	 dOHrSF9UpEl7e/fBzz3o8JIKwdz9rPgh95AZv7eAup1zbpKHXTM+t5OgwqsTU4N+wiEqV
+	 4rPuam6nhQ3IkYU/9v+H8URIq1HCyv2gPT2N4LkHwizu3I8C6GU1R5XIMVO6JKWJd1E20
+	 iLewAfetoWrgFmAz6MjZivUE1HVuLVzpLJ+dL2fhPCDFKzWQLKxAq9nLXcC1ULxeCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhbFrFCJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBtIhL7P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D27606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 17:51:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E5F606A327
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 17:57:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhbFrFCJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA001F0092B;
-	Thu, 10 Dec 2026 17:51:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBtIhL7P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8F61F0092B;
+	Thu, 10 Dec 2026 17:57:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925076;
-	bh=QkxP+oHsEz47l/gHThWwIcUXAN7kMKAb5Xt2SL3vVBg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OhbFrFCJFtEmoPkcgruYxwaLMLrp+kBGANG8BKIjl91tFSE7KMhXfchye2IBcwkgP
-	 pJXxpfPb5uHHPGE2n399ukYgw2ZJaTPWj8/qN+89+PxyiWICJWYVPXTrr9yFv7fOMf
-	 3c5RV2K8cYoRTgdAQvN6vmoOwZCACYbWTOICbj5pd2fbfR5garGu2AA9zdpitXe/y2
-	 DDXzrFHGF8Xx/fujgu6o2AD80IatLfw/aDLks7hXDBG3ZAWYcFjB9vVd8W+Y8tXCI4
-	 MdW/8VlH5zGaUMaHhFN5+jEKw/ZEscf1o/HaCA98riqb306bDluW0CMMQuNOxB/YHF
-	 gME9+/+ZUxDPg==
-From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: kernel@lists.opengamingcollective.org, lgirdwood@gmail.com, 
- perex@perex.cz, pgriffais@valvesoftware.com, superm1@kernel.org, 
- tiwai@suse.com, venkataprasad.potturu@amd.com, Vijendar.Mukunda@amd.com
-In-Reply-To: <20261210042859.3745064-1-derekjohn.clark@gmail.com>
-References: <20261210042859.3745064-1-derekjohn.clark@gmail.com>
-Subject: Re: [PATCH] ASoC: amd: acp-config: Add DMI override for MSI Claw
- A8 BZ2EM
-Message-Id: <179691471894.176092.11753704757655273261.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:58:38 +0000
+	s=k20260515; t=1796925452;
+	bh=nO4uFQyvS1tgNV98NkLV/zNX6KrC2rX4F2zBrl/1nEc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TBtIhL7PaQ6yC9Y501kQBj4H7JZyZhAENKNhb4gEyZsGEfHWPqgU5Pmzw7Q1cZgkc
+	 qdRvEbfvMSOCujksw2lkdh/zzhEw5RtIk+Na4+MX1SlYlbF9e966J6zthCuFsih+i+
+	 58buThU2mu7gZH9Q97FsyEPt8kFyRPCG7syYvBGuwaDu6vUKzWabPku4QE/I9+UCxX
+	 8gbgqXf+7AR23ARX2h8NMTtd8yGjKz8SplJh1DaXTPwh+fa1r+XnMVsVtIDLpzj/LS
+	 Rfy1JLYGuZViw/uxU7UB7JaZOB/7TRQTv3KI7/DK0YxlrBb1Mfo0SsjfiteicvuKmN
+	 qzLBTIwTtuZZQ==
+Message-ID: <sashiko-outbox-261797@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ALSA: hda/realtek: Enable mic-mute LED on HP
+ OmniBook X 16-bg0xxx
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derin Eryilmaz" <derineryilmaz0@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261210174324.153032-1-derineryilmaz0@gmail.com>
+References: <20261210174324.153032-1-derineryilmaz0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,46 +60,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1142; i=broonie@kernel.org;
- h=from:subject:message-id; bh=jjclL+xpA9ioazJtKOOzjJhBBdSo739lrD7DxeY1W5Y=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlnk2o/bbnoGnxD9m5drFLxRQv+u2XD+1/Ne3VHI7El
- W38G5Z87ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBELtxm+KcdX3Db6EPm2nu2
- HVMuZE7PTRSYzCpx+mRYWswUP9l1pvoMf0Vevlv9+p1bfOjbT4cbdZnv9p47PkFJ+U6n3pTQq2v
- 51dgA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Thu, 10 Dec 2026 17:57:31 +0000
 
-On Wed, 09 Dec 2026 20:28:59 -0800, Derek J. Clark wrote:
-> ASoC: amd: acp-config: Add DMI override for MSI Claw A8 BZ2EM
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ALSA: hda/realtek: unused ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED
+  fixup entry
+--
 
-Applied to
+commit 22aa22dcf04b175c2f18941df2a1aea5c4264516
+Author: Derin Eryilmaz <derineryilmaz0@gmail.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
 
-Thanks!
+This commit updates the 0x103c:0x8e60 quirk entry in alc269_fixup_tbl[]
+to use ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED instead of
+ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED so that the microphone mute LED is
+configured alongside the speaker mute LED.
 
-[1/1] ASoC: amd: acp-config: Add DMI override for MSI Claw A8 BZ2EM
-      https://git.kernel.org/broonie/sound/c/06782353e43d
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
+/alc269.c
+> index 2d436bf233873..ce57514f71df5 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -8347,7 +8347,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =
+=3D {
+>  	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C=
+_2_MUTE_MICMUTE_LED),
+>  	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MU=
+TE_LED_MICMUTE_GPIO),
+>  	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_A=
+IO_SPK),
+> -	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_=
+FIXUP_CS35L41_I2C_2_MUTE_LED),
+> +	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_=
+FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[Severity: Low]
+Does this leave ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED unused?
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+This quirk entry was the only user of ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED
+in the tree.  Should the enum value and its alc269_fixups[] entry also be
+removed to avoid leaving dead code?
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210174324.1530=
+32-1-derineryilmaz0@gmail.com?part=3D1
