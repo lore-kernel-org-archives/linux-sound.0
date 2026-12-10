@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881443;
-	b=VLVjgow+7tDuE07D3I+q8V3m7MC86CF7OC6cLk38DFW3PzgxVGj5Uwkzz6MP06iNMnuG
-	 OlBSprR0eLMcRbFzYMPj6+43vYu6tnJFfgY7s5b3iqxPU8ZR0PGT7K9WX4Ita2kZIYRVy
-	 D3qx9yQHgEn7Awoo2shTGKUT5bjvPEsbGzYX/IhFsrMVaFSD522NLXKOkfYn6IiEG1pNX
-	 j5oUcKbuDseEqRH514cmzs6qVVmTIviwGvUZ7PDVVB9uJwQ+39H0J3u4irp0Q5f0Cs+RZ
-	 BaYxNo3kk24R8VyorobjocJPg65ElfBYjiSiI7EfpVmu6OsYWqtDTiMvXtMNmnIPdnQ==
+	t=1796881479;
+	b=3AS07rjSjaPlLUdHasqZxBkrFi60fVnYGsYS/QQDUB9qURjuo4155bwG8ZoiCcc8ANxs
+	 S3eDB+Iu02RM1+jisesO3nVqRmVeBLcg4REAzsl8SLeeGWy5k3Nwckh0fqkOqnHNmthOa
+	 Qgp4ZUzM2HbD1KFd6xLz3YUEG6+sTID1yMGoWQthm/0EUc/CZ5iR+Fxu7QGREJQfQfrSQ
+	 cAxrnzSNic0bUBO/8Yja8cc4k/pS38kERfWZH7oKhjnECbD/F7TzucMqiPzqyHR0UA/k1
+	 PGUCE1ajXWwyS1dH4RZfe/h66Lf1BHroMOaBA+Uoi6x5ELQTqVP9HE58FGveOOWFkBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881479;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mMxANkJ2kPyDLNbNsqJKo0q2VyUpyQwf4QBsScQAGsE=;
-	b=Lq29cky2HLNvKngtc7M6fSzMDHShnKlXTu+Zs0vG66cuOHoxPqY+WGKyJlSKwLzB1qok
-	 fTSjzs/ec88nMbkiJpLISJiBbqkUmZTg+PC7c/hUUMFLm+MtZJKTS3myOaak/rkTQsGqj
-	 yQeSKO5TD5gI7io1+aT2SBS9BPAFCmQR0xzXWP4pVpPwFC3/GrCLfxUipM9drmLqPgtW2
-	 jqQaeSkQoUBrAz2yO3pjK8j5LWjt3tv18lJRqV0IIWjXkSKIf7+1eiiLi2wRQhfpzVxAy
-	 HxGFTgb4N4KFPlKsIndWk0XDdGlrxa0+l8RKaYzJv0eURJ7TfdF2OgmBt6pQDSDpw9A==
+	bh=9d+lu0durQh+FfgYO27OCdJDAUs1bc4wNTqnEmlqg4A=;
+	b=kdAWkmju+iDnRlNWTQr3Vp59LGUfj3C2QsejZOjXXd+ETeXHgbl+iscwU2IvyZmNC5e3
+	 ImshkT80FpRsgTUbgwGTmtBPj27fWYT/328L4O7PSHzRhzhatM3eFEHtL87EENBSE67yE
+	 ihQ3NtetgkKdN/bN+4P7enBDT78UW3e8lKassMwg0jbzr6G5YwfY3HdkfZURfPWckZFLX
+	 IPKCnY6qLkxqndgOGWiHjAcIMe3vhb2gXVcE8VVNYnoAiLhs4cQCzMcynluIT9d2uwynn
+	 zzWkyL8xlltSSu3Q5KkVIhxUHtzV1R55ZObILZEJAtVmEWIuxeesF8nn5s3TIbNFJyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nyu6K50F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhI6SKYv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A61F606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3D9606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nyu6K50F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D141F0092B;
-	Thu, 10 Dec 2026 05:44:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhI6SKYv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17021F0092B;
+	Thu, 10 Dec 2026 05:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881442;
-	bh=mMxANkJ2kPyDLNbNsqJKo0q2VyUpyQwf4QBsScQAGsE=;
+	s=k20260515; t=1796881478;
+	bh=9d+lu0durQh+FfgYO27OCdJDAUs1bc4wNTqnEmlqg4A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nyu6K50FwfA+VV5qwK1sLMiJwUTMItEc95JQvWaORhE90PGTa3QMmQV8YEmJGV686
-	 qJ+DSh4uLpqprMtESgFK2ivsRa1KqLFVn5uUryJAsJzy868stwUmpbH76hrHGg/Cay
-	 B+Pbc9kwMb6cV1HPme/Y5x/Hoatah4YtKpCZsnYi+zteUYTAtVMwA+z5mejqDyDykd
-	 dFlgsFC/bNqdSQbO0FY97o2izw+mB/zUs69Y9pegiol9mcg5Q95gXYdL7TAhQ0kQwl
-	 3eFquZGw4Lf3cvPqTozdvj084v2cJrEfqDtt/XEpvPBFCzfu9uH1lPj590Wh4lGS/C
-	 CTmE4IEwl9yhQ==
-Message-ID: <sashiko-outbox-260271@kernel.org>
+	b=jhI6SKYvXRK9EZ1a/FPOdhjmvyhW5WiaO6Z8xP/m/1ECB6YjqEr7z1zaeBKamGEXY
+	 z4uSnFSMepWBpy99Ck5twwNIxOCvz0aBJL0qdJbJk5KG8N6nQFN6sLX9F4hVom9Alc
+	 paQK2+vKerZBQBYGb5VzYARqB+TrQC5d5i4vZ2HAC+gzIVcBpVfdNqJzuq1JG75rwF
+	 tsBYjhzZXYnwkxseqCBMFpKN031LDTAUAx3tFGlBeW7gg6Xc7jB4Tf8O7DH93ASDp6
+	 F7a6+Q0UGJAieYRDpntRtoE5UO9zEIdaTncLOdDDOR0hamCJEr+4cLVUZ72W9Br3SI
+	 E5h1gKAPk41Dw==
+Message-ID: <sashiko-outbox-260272@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/23] ASoC: soc-card: move snd_soc_[un]register_card()
- to soc-card.c
+Subject: Re: [PATCH 23/23] ASoC: soc-card: move guard() for
+ snd_soc_card_bind_call()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87ecbp4s52.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87zeud3djo.wl-kuninori.morimoto.gx@renesas.com>
 References: <87wlph4s6p.wl-kuninori.morimoto.gx@renesas.com>
- <87ecbp4s52.wl-kuninori.morimoto.gx@renesas.com>
+ <87zeud3djo.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,64 +61,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 05:44:02 +0000
+Date: Thu, 10 Dec 2026 05:44:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ASoC: moving card registration drops kernel-doc API entries
-- [Low] ASoC: snd_soc_card_bind_call() left non-static with unused
-  prototype
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: recursive client_mutex deadlock in
+  snd_soc_card_bind_call()
 --
 
-commit de1f5fb6a2d36bd2bd9883e8bdc6a39cb3cbc5bf
+commit 3590a352459d0554faeb7e0c6ad20755b50bc481
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: move snd_soc_[un]register_card() to soc-card.c
+ASoC: soc-card: move guard() for snd_soc_card_bind_call()
 
-This commit moves snd_soc_register_card() and snd_soc_unregister_card() from
-sound/soc/soc-core.c to sound/soc/soc-card.c and repositions their
-declarations in include/sound/soc.h.
+This commit moves guard(mutex)(&client_mutex) from
+snd_soc_register_card() into snd_soc_card_bind_call().
 
 > diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 30d457c770584..365393d3e6386 100644
+> index dc696b0eb0016..437177a831bc1 100644
 > --- a/sound/soc/soc-card.c
 > +++ b/sound/soc/soc-card.c
-> @@ -1272,3 +1272,56 @@ void snd_soc_card_flush_all_delayed_work(struct sn=
-d_soc_card *card)
->  	for_each_card_rtds(card, rtd)
->  		flush_delayed_work(&rtd->delayed_work);
->  }
+> @@ -1160,6 +1160,8 @@ static int devm_snd_soc_card_bind(struct device *de=
+v, struct snd_soc_card *card)
+> =20
+>  int snd_soc_card_bind_call(struct snd_soc_card *card)
+>  {
+> +	guard(mutex)(&client_mutex);
 > +
-> +/**
-> + * snd_soc_register_card - Register a card with the ASoC core
-> + *
-> + * @card: Card to register
-> + *
-> + */
-> +int snd_soc_register_card(struct snd_soc_card *card)
+>  	if (card->devres_dev)
+>  		return devm_snd_soc_card_bind(card->devres_dev, card);
+>  	return snd_soc_card_bind(card);
 
-[Severity: Low]
-Does moving snd_soc_register_card() and snd_soc_unregister_card() to
-soc-card.c drop them from the generated ALSA Driver API documentation?
+[Severity: High]
+Can this self-deadlock on client_mutex?
 
-Documentation/sound/kernel-api/alsa-driver-api.rst extracts kernel-doc from
-sound/soc/soc-core.c and other soc-*.c files, but omits sound/soc/soc-card.=
-c.
-Both exported APIs will disappear from the docs unless a kernel-doc directi=
-ve
-for sound/soc/soc-card.c is added there.
+snd_soc_component_register() already holds client_mutex when it calls
+snd_soc_card_rebind() -> snd_soc_card_bind_call().  Whenever a card is on
+unbound_list_head (for example after -EPROBE_DEFER in snd_soc_card_bind()),
+registering a component hangs trying to lock client_mutex recursively.
 
-[ ... ]
-
-> +	return snd_soc_card_bind_call(card);
-> +}
-
-[Severity: Low]
-Now that snd_soc_register_card() lives in soc-card.c, can
-snd_soc_card_bind_call() be made static and its declaration removed from
-sound/soc/soc-internal.h?  Its only callers are now snd_soc_card_rebind()
-and snd_soc_register_card(), both in sound/soc/soc-card.c.
+Keeping the lock in snd_soc_register_card(), such as with
+scoped_guard(mutex, &client_mutex) around snd_soc_card_bind_call(),
+avoids this while leaving client_mutex held in snd_soc_card_rebind().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87wlph4s6p.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D13
+ori.morimoto.gx@renesas.com?part=3D23
