@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903190;
-	b=XREVC+1b8YcCI47bmuAHWWlY8Z1WH+3RgG9dGrxfBirlYBlu6ZmHoV2o7ChOo4/5+Djc
-	 rXE1oWrMHuMDTe5Dwe28jdFqMNDZlY6LJCynm63FBIyNJUhOnuJOJyMz8k3Bs+P22vg/m
-	 yjmY9O1jN5b0Z/mWrYIuaCn3zC4QJkzNMwidqjfLpJdyH0iJ96PDDxOX53tJC5enRVb/9
-	 bEJ3OSeGHd0qxmujcqlRZ6i0vs/qm7/ugBJfJbthaYunnWrbdzFI62aNDjWXaJThLnsHf
-	 BLJVcYb7yW5NorNfdTvUO8JcfFAO92MlvCdFT6ajjpfrvtzNMrfox6xp7pOkziLKBLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903190;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
-	b=qxbOumfGDcs/6Sww/Qlg9urkcs0uoP6rtgxDQMrp8WFAA4paUYQLakkAHCd2KGMdnD4R
-	 tMoTi3c38uZnnCommo9PY7RdOpJdDAPcibyf0A3R9wAhmR0vPjnxErEZh6PxD5JhX24Tg
-	 i2YtQivemMozpv31lfnejt1HnLMoLBnqWwSmCvXVbxXLVmUS8jrl9Iu14dIIf9HCZ7n7I
-	 sdrXVCePZKEh3AU3X4nEssoQ5bkAxktxdjc/H1LgYwuXdf8dJ2klzyBD6XJmLA6RxpSqU
-	 e4W3BhHqPoM2APkwjVWPeGZt6hHVtRFytCtNd1LNSgF4zd2RaO4RqWquTgKzsleO6fw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXw5rYgS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCFF606A32D;
-	Thu, 10 Dec 2026 11:46:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXw5rYgS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903190;
-	b=uD6XWr0kRujd/9N8Ypx/9ImXbM+3x/tAhD3T1gHzrM6yR8uoPx7RZBrBaRGu3dei9Rx8
-	 xqng1PIR7CDVRVvAo+Xg6ZKjt9saCFeh1O4dihooPz/w7BAxugYOdI8E9Y07xeU/CGoau
-	 KIHZ/pb4Ai3ok0SrBz1LapmRIPkVf0wWld/S3dOBDEisO3Qmj4dNX3LIog08Zq5Gh8wck
-	 lTa/cEyI3WRWq++zPg48MoEKdMlCORwiVF1Q+4d8DeK+QUr4XCDJ8myBSWFTSk2LqQ9Wr
-	 tQyd/Il9vGB9GGSraSgTQcb4RLw7wKsgkQUAZ4jruKXuuEdyhsQSoia0sRvD8h/kHNA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903190;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
-	b=QZiX1EWpE8e0rq/sOA2M8RZqRjV7KVuMITwuXVoCg6ZfSpX+4SBRptC11WLAjw3VmJLE
-	 kKEFM0RqKoaTB3EzrHU2yY9DmcVLEEbPamVBb253gz7x7VL5yJb8ej+AOD+XzZ4UoN3U8
-	 qChrX7P50TDwNjxHMk7QwqwkGgJMHRns1jZ6z7bSgIRletk3zw/F3lurM1qc0u6YXZbdS
-	 5zjgtGUBvbrKJToaTt6jo/bFtEEXsy31JI++rdq4UCW+rXQpcc8NtiLpnZqz8kUyCsfRy
-	 NaiOy53Cr/0/7Jm/+5VgwJLY9tLSKO3T/A+d0bKL4pGC10Rm5OSa9GK8decbwkP3Hwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903306;
+	b=0UMn0k9Eo2N78sw3DgViG82OwOgKM2i57xgFWptbbKpQfL7+kf4IY/aE0OjvJ+kh3tm1
+	 +bSnKsmK/OSHQ0MoCO60zXKCX8vt31m0/xm4p/LTcxrttVfsMCDmxaYlRcB6xE+4jhaxH
+	 +ATXcG/TOez/ZMLud+ScCgX2QDZjyRJKJTVqkP8ltoJWUWvHW2Hm2wrly9kUQZhcYDhXM
+	 EWgJNRps1jDO+EIA0N8ikcIU2ZvZKouhTwuvzY7KTO4CazaHiA7D7QrBxLwM9swiZ+ViK
+	 gys0g++c0ZY7GaNk3W/yoQseORXSjrJe6eE+GFGUDJ7O0mKdem1l0QCK6vp2/Shg4pQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uVlKSUYw+g6bRVc+ziU7m/m/v3+oZ/OogvMVqEeVleI=;
+	b=pf1ZDzEp2+mcLOywU6fWDdznMsId9rgn78cXp4cREpaRiATR0/YVocW75ToEjJlc9o/y
+	 rx4u/U89qa6FrK56mUgdSxOT5PNtRZ1zYlyXDs77uk5tMGhQiayPcZAlgmGFPfI2bWsWO
+	 XlEY6bqDps/qmNt0Kf74t79+sNjrJlBjKObyQb3TlHrsQHwdEjCpwte/tNA7RS6SBQhmt
+	 CtiY3w1m5+pHUDNvFZ56WmRMrJwuDn3B7+N7n/Dx9Q+ljQaiw/pT7k81KGmKMBsHrD26X
+	 JXOVlLx7y8qvFBqHXFTpLX2K/kKGOuiCmlJCm8ckFNVzoeQGljwSqivyU0DjRIOUDaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7NIYQpC;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20C001F00A04;
-	Thu, 10 Dec 2026 11:46:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903190;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BXw5rYgSzuqzpZPeeEAxUzmgCM1xHeKGR57KZvX6EfcFIkttIR6tGT5fyYQirobU4
-	 q4qdXsvIYVcl33A3f2phjWE99jP1o5z+P4BFUs7qnUQI13dIat6zWzA1yYcm7jqLM+
-	 dSqU0bA3c8ZEPdxD+8ps5OqMaoG9TCj9sFGbp6CpCnzIiUIWCbk9p/jz4mhuaeZtsS
-	 crZ4CIdG6F7NAdqmlj5NkfCcD4Lk24uKAUJQMZK9ZryfbBScLzxIWKjDFUnjEBl1dJ
-	 E5TC3WgvTFcSVrf+CfTbkZ2/ZH6h0kErO8CGyxJ1MEn15dv+LRv0PGvfzztQ9ZleRu
-	 dFBzplOq3RyyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B2DB51FB9;
-	Thu, 10 Dec 2026 11:46:29 +0000 (UTC)
-From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 14:46:20 +0300
-Subject: [PATCH 2/3] ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize
- P divider selection
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBA7606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 11:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBA7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7NIYQpC
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f04fab527eso5291955ad.0
+        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 03:48:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796903305; x=1797508105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uVlKSUYw+g6bRVc+ziU7m/m/v3+oZ/OogvMVqEeVleI=;
+        b=B7NIYQpCLbrx/HIB/3yul/pDZQo37trPrlICuqSZjGH3NsVO2+v+dgdWTd+b+LJ5At
+         rrv+dsY1Avm2LR983j+NYRcSSIimrUnmT3PpWKq4hY3HkDWHMh8qsD9BdnjzTO7GH4xd
+         511r8i6FpfAUHcv8O5SyAnPsChMgSOxa27MoU582GppCv9UwRvmgynU2J8Ipne0xRpVh
+         U7Nu/KZFy74tGgJT7jF21Ehn9I0jji6BGttecz/bM0Ds5ISNEdDCiSRrXCPTlJGet4MC
+         lflxbv31z/4fQZ1SSrzD2LkYdtZTGIuAM5pEffgWWGXjtYwYjWrfGNuk9ZkkRiFCA+34
+         I1Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796903305; x=1797508105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uVlKSUYw+g6bRVc+ziU7m/m/v3+oZ/OogvMVqEeVleI=;
+        b=tFKDM8kGhChk79CVMB+l53MfY1rKyl+N2uBbdDCpIlzVR71HxC9uYAKPCCTaOgf8Dh
+         Iv1+k1HNBSeUm/5DRNWzGG5Q5A9E7n/Cll8BObzyb7+O0yLlnySEd5dDFHIaYTfioHQm
+         mdADL0x+7eSWEkpm0Kq3fiM8dYudvW0sgEKHNlpeyXuwrMlRpovP8jHO0StAVeO9+y2+
+         dnjYSGa9Ahj/WFFAFhWYAEl0cr2wkyifdfyEuf2Ybx7hlg4J+ySAlCDT4WTvKBVGsQMT
+         rGg0s8EB9aTxPSTAtQ7dkBuMIoL3FqQVgDCbwEAS/qMsfL91U77f6gBp8n2XLVUBsJaH
+         e1zA==
+X-Forwarded-Encrypted: i=1; AL+hErHF42GOz62oqHTriRK32jyAKGGEqp+wQBm7lb6D4ByFjgA78Dc9G0W+2dhJJVsGTIFsT5OyAvJ4p3MZtA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeDhhh+gBCQGz5t/4KrQAearxqVmGYuqD7fSX5KiLCM54EHNJX
+	3YsS1BJET3TxqFss0x4o/U6SVpya8WnnG2tB5yBwCD8Y9Wm8YyqCz3Zv
+X-Gm-Gg: AZFdTZfzeyTsbuHvozRjOHKx+84AAcqDIpqrbzmWjZBCNj95LH2bRKJAh/Nb/DswOyR
+	3Mc2tqqXj3sqa3p1QTqBqtT96DXomqORqJHvopapdgqZyrh/oWGgzs3wTql+aQ4ks9VXFlaX3CL
+	H2Q+wmw9FPCN78rr89T7c+FMtBPBWD5JfS1E/86h+CBE7AbigjoG1vzzcr6DIJCFR6owMzG5wRF
+	tfP4KrR91fFWhokdqNpCISDPYphII3wgOu2rYtRJ4gUt7d1Re/KLJG877PSHq8FvRmhw2rjaWq5
+	HXWRdFW8kpokMr1rFX+wZV5BSF0/yecB66QDz1IsWFRfIut7JGYfFHNOqUgusDIt6UGfnRw61ln
+	HtBRKh1CjYsOBqlHWhVoq3NwESrh89p1HoYI9PVJUZE2hnlgefrBvB+g5BFWiitNU6xETspPmk+
+	vcEOYqd/1pvnk7AYLzA3sqLuaBZ8vKffRHqmGbF2zDWUWBima339DCVm7w+7WKcRQqLfcUrBtby
+	2mFbfguDw35uoZawRO9psXtNyp7MDumTK/yn/NKxq3RsFq/teujp9qrav/TzlQRyq2UfZ+QwSRF
+	FtoHccHwIwUDGQ/WK1vDJUay/nuuBckEYHhA8soEq/8zGMZ4t7UwETS0nUN60SoOOXFyjyPlLWE
+	9lyb4uAm+0F6PavCR3ICy2+wbmLMdnd74jX3I1pihF30VETC9joSfG9Y45a4nfldK9w==
+X-Received: by 2002:a17:902:ea0d:b0:2ef:eb06:387 with SMTP id d9443c01a7336-2f42c5457ffmr62120675ad.47.1796903305486;
+        Thu, 10 Dec 2026 03:48:25 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58eesm38249895ad.34.2026.12.10.03.48.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:48:25 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Syed Saba Kareem <syed.sabakareem@amd.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	wangdicheng <wangdicheng@kylinos.cn>,
+	Chris Bainbridge <chris.bainbridge@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v5 00/10] ASoC: amd: Use devm_pm_runtime_enable()
+Date: Thu, 10 Dec 2026 18:47:55 +0700
+Message-ID: <20261210114805.355101-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,145 +106,69 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tlv320aic32x4-fixes-v1-2-243ae2f62b1a@rambler.ru>
-References: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
-In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903186; l=3459;
- i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=5VLsDgGzQQX4JhXAUOENU/X3zJu3DhxuJbl5UMgxP6M=;
- b=dcpJi9OscvdiMQLCfnOKI1aLPDWyWMCTMAoLnX8fuceclq8QwwhELLjrDVLCJL5h12+ZYw/PL
- 8i5o2Lc45r1DzO92mqFByBmPNbndkckWSKKdcFkmQgfem6mf7Yeuld8
-X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
- pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
-X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
- auth_id=1824
-X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Reply-To: minimumlaw@rambler.ru
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-In Page 0 Register 5 (PLL P/R), a bitfield value of 0 encodes a divider
-of P=8 per TI SLAA463B section 2.6.2. Handle settings->p == 0 properly
-when reading back PLL parameters.
+Hi all,
 
-Additionally, instead of always picking the smallest P, search valid P
-values in [1..8] respecting datasheet PLL_CLKIN limits (512 kHz..20 MHz
-in integer mode, 10..20 MHz in fractional mode) to find an exact integer
-solution (D=0) or the smallest fractional remainder.
+Use devm_pm_runtime_enable() in AMD DMA drivers to
+automatically disable runtime PM when the devices are removed.
 
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- sound/soc/codecs/tlv320aic32x4-clk.c | 65 +++++++++++++++++++++++++++---------
- 1 file changed, 50 insertions(+), 15 deletions(-)
+This allows removing their remove callbacks.
 
-diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
-index 8fa8e69f1f72..60860255ed5b 100644
---- a/sound/soc/codecs/tlv320aic32x4-clk.c
-+++ b/sound/soc/codecs/tlv320aic32x4-clk.c
-@@ -87,6 +87,8 @@ static int clk_aic32x4_pll_get_muldiv(struct clk_aic32x4 *pll,
- 		return ret;
- 	settings->r = val & AIC32X4_PLL_R_MASK;
- 	settings->p = (val & AIC32X4_PLL_P_MASK) >> AIC32X4_PLL_P_SHIFT;
-+	if (settings->p == 0)
-+		settings->p = 8;
+Link v4:
+https://lore.kernel.org/all/20261209133619.1215-1-phucduc.bui@gmail.com/
+Changes since v4:
+ - Remove the register write function following 
+   Vijendar Mukunda's review.
+ - Add Vijendar Mukunda's Reviewed-by tag.
  
- 	ret = regmap_read(pll->regmap, AIC32X4_PLLJ, &val);
- 	if (ret < 0)
-@@ -154,35 +156,68 @@ static int clk_aic32x4_pll_calc_muldiv(struct clk_aic32x4_pll_muldiv *settings,
- 				       unsigned long rate, unsigned long parent_rate)
- {
- 	u64 multiplier;
--
--	settings->p = parent_rate / AIC32X4_MAX_PLL_CLKIN + 1;
--	if (settings->p > 8)
--		return -1;
-+	u32 best_rem = U32_MAX;
-+	u8 best_p = 0, p;
- 
- 	/*
--	 * We scale this figure by 10000 so that we can get the decimal part
--	 * of the multiplier.	This is because we can't do floating point
--	 * math in the kernel.
-+	 *        Fin * R * J.D
-+	 * Fpll = ------------- ; J up to 63 (55 if D != 0), D up to 9999, R up to 4
-+	 *              P
-+	 *
-+	 * Per TI SLAA463B Section 2.6.2 (Table 2-36):
-+	 * - 512 kHz <= Fin / P <= 20 MHz when D == 0 (integer mode)
-+	 * - 10 MHz  <= Fin / P <= 20 MHz when D != 0 (fractional mode)
-+	 * Search P in [1..8] to find an exact integer solution (D == 0) or
-+	 * the lowest fractional remainder within datasheet limits.
- 	 */
-+	for (p = 1; p <= 8; p++) {
-+		unsigned long pll_in = parent_rate / p;
-+		u64 mult;
-+		u32 rem, r;
-+
-+		if (pll_in > AIC32X4_MAX_PLL_CLKIN || pll_in < 512000)
-+			continue;
-+
-+		mult = (u64)rate * p * 10000;
-+		rem = do_div(mult, parent_rate);
-+
-+		/* Fractional mode requires Fin / P >= 10 MHz */
-+		if (rem != 0 && pll_in < 10000000)
-+			continue;
-+
-+		r = ((u32)mult / 640000) + 1;
-+		if (r > 4)
-+			continue;
-+		do_div(mult, r);
-+
-+		if (mult < 10000)
-+			continue;
-+		if (rem != 0 && (mult < 40000 || mult > 559999))
-+			continue;
-+
-+		if (rem < best_rem) {
-+			best_rem = rem;
-+			best_p = p;
-+			if (rem == 0)
-+				break;
-+		}
-+	}
-+
-+	if (!best_p)
-+		return -1;
-+
-+	settings->p = best_p;
- 	multiplier = (u64)rate * settings->p * 10000;
- 	do_div(multiplier, parent_rate);
- 
--	/*
--	 * J can't be over 64, so R can scale this.
--	 * R can't be greater than 4.
--	 */
- 	settings->r = ((u32)multiplier / 640000) + 1;
- 	if (settings->r > 4)
- 		return -1;
- 	do_div(multiplier, settings->r);
- 
--	/*
--	 * J can't be < 1.
--	 */
- 	if (multiplier < 10000)
- 		return -1;
- 
--	/* Figure out the integer part, J, and the fractional part, D. */
- 	settings->j = (u32)multiplier / 10000;
- 	settings->d = (u32)multiplier % 10000;
- 
+Link v3: 
+https://lore.kernel.org/all/20261208111409.59054-1-phucduc.bui@gmail.com/
+Changes since v3:
+ - Move the ACP_EXTERNAL_INTR_ENB restore before
+   pm_runtime_set_active().
+
+Link v2:
+https://lore.kernel.org/all/20261204111644.63432-1-phucduc.bui@gmail.com/
+Changes since v2:
+ - Move devm_request_irq() back after component registration.
+ - Add a patch to remove redundant error messages.
+
+Link v1: 
+https://lore.kernel.org/all/CAABR9nEtxzKfPEfD_ayUf5m8yMY67SEyH4fytz06UE4W1AZD2w@mail.gmail.com/
+Changes since v1:
+ - Enable runtime PM before registering IRQs and components.
+ - Restore ACP_EXTERNAL_INTR_ENB in Raven and Vangogh probe functions.
+ - Preserve original error codes instead of converting them to -ENODEV.
+ - Remove redundant error messages.
+
+Compile-tested only.
+
+Best regards,
+Phuc
+
+bui duc phuc (10):
+  ASoC: amd: ps: Use devm_pm_runtime_enable()
+  ASoC: amd: ps: Simplify component registration
+  ASoC: amd: raven: Use devm_pm_runtime_enable()
+  ASoC: amd: raven: Preserve probe error codes
+  ASoC: amd: renoir: Use devm_pm_runtime_enable()
+  ASoC: amd: renoir: Preserve probe error codes
+  ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+  ASoC: amd: vangogh: Remove redundant error messages
+  ASoC: amd: yc: Use devm_pm_runtime_enable()
+  ASoC: amd: yc: Simplify component registration
+
+ sound/soc/amd/ps/ps-pdm-dma.c         | 20 +++++-----------
+ sound/soc/amd/ps/ps-sdw-dma.c         | 21 ++++++-----------
+ sound/soc/amd/raven/acp3x-pcm-dma.c   | 33 ++++++++++++---------------
+ sound/soc/amd/renoir/acp3x-pdm-dma.c  | 31 +++++++++----------------
+ sound/soc/amd/vangogh/acp5x-pcm-dma.c | 30 +++++++++++-------------
+ sound/soc/amd/yc/acp6x-pdm-dma.c      | 20 +++++-----------
+ 6 files changed, 57 insertions(+), 98 deletions(-)
 
 -- 
-2.53.0
-
+2.43.0
 
