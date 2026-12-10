@@ -1,95 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.78
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796913228;
-	b=UG7aWWQtiU79fW0xGORmLfvit20KkEK4Tt949CDEg4a3pc9IUd0jnZgo4kJt6k0cj1kg
-	 6r++Xh2iO5wpYKIYdyiP8N0PJiBHe/im8CiKK4uiuv10cbdzekCgWgT38mAhznAuAZSFV
-	 2HoMrStF9agaa4wRsljiVR3ZsgRjTK2MqxojgoIpbjYjn+Ok11OH8uttG6kZ+PNo8yzoo
-	 3homV06/L0K0olwEeGwlLCdKoCtiepCGXfWpT/2cI3TLFTSQHoAwQybaVGvwI7+rZR1QL
-	 xfNq2rDpyw9eWbjZB+45hMSTpnwWYN5iuJSmQs7+8sOESAJoNr9r94xx9CnF9mA1JXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913228;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DxOF/X+YPHLS2pFCnJnFWNWXVHkeELEiMM3RNhdyjVk=;
-	b=p6cK9qFvZ+UcqOZNK6Z37+TqBcHNc3iADHT1vx0aS91Ceqid8162ONS7zoZ7vfzNf4VG
-	 1i7J2pbNveyBh/osgI1fLbJUSxhUc4Zx+/fgRm1PZpeoLb4ZpOM69OGh/8SjoCHo1vKpm
-	 GFTa9El7fqFNRvnlC/GYQqr8fwbNt+1baPaGrFYqsH1lsnih/HzNPFiG+cz7FoAq7CdmP
-	 Ogv7ZZoFLw4AgFqUaB0ooC4iEuOdXPtaMYs8/hqHcaxfGidvQ2WV5s7brO6KNQhJqXiLT
-	 RYlvUu64NklfILYMf8iuIxxklXoaQATtZUZ+Lj+5VuXh6w3DjRi1wB8pUgi6t7m7FkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.it;
-	spf=pass smtp.mailfrom=outlook.it;
-	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=DveTzppq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.78
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19013078.outbound.protection.outlook.com [52.103.7.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796913412;
+	b=EPMS/LRvfZrtUrCiI0BvvO5mlcJkzE26s7MST26vDnpf2gt9A4EOa6yuccvIA8wreege
+	 Uqu9hykmQSMfGA/HTjm/fnMmbxOHprDKeOJ7k8PtYvRsEt0jOD+7Tl0RisTzk8d43lXlf
+	 e1JMjpfDZHZgMd3RjRnKtBzU83UoflvQoNjKtMaKxW/0dOZsI+GsCZ4BsH1VyPns0Ern0
+	 5VhfeD2PbqRB3tFSNiLpLpjLA6eOziBUWGngNgaLKHnAgU0yOVHWW+jj+my0gFUw+/OjM
+	 KL2JN2TswzZles5GGbc0M9lb66RkLvkKFXJHmNX1PuKFoaAyCo2hH6ePdm0/SZSXFkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913412;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Xg5nr2bP0LsgwUp4bvdYJXJVEHUFs3wQBxEOvR0RWpg=;
+	b=4KBvbod9DMPAPov0ZOfYrRxW/MHWwSt74pdppAfuQZoLa93Zo1cv871Zj8dA5cmQ7oTY
+	 PssRO+ny17iaW2uFMxNteznv5gycKoBt8mxgRCe8SYUdDVvQAlIS6gVQJeFk4+e0WJKib
+	 J3TKTAkFP3Gi/4r3kaJsNY415LQ73LEAYRqbzanB0usVEcvezLvjx4UvpPIHKIOPTlcWy
+	 mTK+fxiXQvNqLJQQw/FafVGPpi+JbQyVlzxVujn+Flq5b5KCQvECPyTghnbhyzX9Mf00M
+	 wSYJRDyE21rEibt/sUEe+isbIp0q0ceemt64l5ytdfEhsQFBxu270wr5NZ8rx7QG19Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Zosqalqy;
+	arc=none smtp.remote-ip=203.205.221.173
+Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63F9606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 14:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3311606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 14:36:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3311606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=DveTzppq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S88SAjYzYng5YZhS9DvxKFRl+ZlMaVEEPHmQXtcEHT5Jb/oI/xdPdM7RxFSlAn6v4Jxn9LbO4tYyoU7IoiAKBA3hWrK3xUxsNyz2PirTiphgVnt99yHWJKvBFdaEMQrzJ6iVDmzkM0osVGFOJugugJpDmTT+Xp4g4L2+rednOpAWYwiVkeSTVQBAIcjEyjUIgS/X0zNQ8lhbd2LX8O8SMOlUtLREOFSsjTynTEvPvmaVhhNTipvpIhNhGjhmFgVcGLw+gGpZkls2WLvg9kpYQ47BFdnTZrUXYv0CBzeLdF8R7PJMpUoTtmhH5I1+XhkI/CKIhL2w1aE2tRDpVp5dCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DxOF/X+YPHLS2pFCnJnFWNWXVHkeELEiMM3RNhdyjVk=;
- b=PRssm8JECVwW5xY0QRW6hBqGw1rVeRwhE5QgtrhMtbfXOZ1uM5bMgUgeosz0DmwU8XLTFPtNJYZZ2gTonKyMblSRb9AwXzN0zfq47TtoeJrvtamTcJJswasN1z2+wl229fULY+IsmkkDoWUM/ssSOYBBFszCzmvUr8rOQXbaAGnMouOcegkJ4UQiQCIZezXxT274+j38HW3MzzN6MEDvKNf+t/6aZkwsT2vdhg9Or2n32vBH2YgyEEISbk08ANCvGK6vMn1vszn8ghudsqeqKABI12tYa+0KiVNL9hEc5YviJjr0rrwM9AdcaxS/AEHpexGtBpnjz3Ppzv+7J3QZsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DxOF/X+YPHLS2pFCnJnFWNWXVHkeELEiMM3RNhdyjVk=;
- b=DveTzppqXyA/TpeeD6EkPXUznLeAjTZT5KTSOsSEpOhWgiDYhclkflzyKK2BwnAm1BJ8q5hIj3mSG1IK7NmzfBzNoH2tCJZJQ112+Zzi9hKn3XlYMtcot3EJ33S44XSQSztDioet4wYQXXsMGNJI/JTpvD3FHbx6a5mI4G+bFa8zo6YPZg05lDGP6deBnxMGXwRDEUF+bSfvP9JeUNTBwlDc6ujGTX3uLGneZDLvfts73GvPD+54tWUWaAIN/6xpf+hHbyY1zMM+2wFqhxGZq5ghZknjYGvdbmxtDgIUj5ZtiCXV0xZ6ifj+PvCNeG+HHq8XpZS5ovw/W5S+r7944w==
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by MN2PR19MB3887.namprd19.prod.outlook.com (2603:10b6:208:1ee::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 14:33:46 +0000
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 14:33:45 +0000
-From: Marco Giunta <marco_giunta@outlook.it>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Zosqalqy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796913407; bh=Xg5nr2bP0LsgwUp4bvdYJXJVEHUFs3wQBxEOvR0RWpg=;
+	h=From:To:Cc:Subject:Date;
+	b=ZosqalqyqP5T8WJsmg79wJ3DAGBga13Bth5gLUgmZldsmd+2Jo8JPswdUCaqwcshE
+	 liCyunEny9KxMrbMXQU8lWHYmzJGx2Nxr9kTtQjNMC9PCKbffUMuOdXVyXFGKkQQJZ
+	 JnDuxlHy79iM4v9kkJiwBPtRNpy/SG+wH0nc78pU=
+Received: from server36.. ([2001:da8:b000:6213:ec9a:ec2f:3311:219b])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 92C3FA17; Thu, 10 Dec 2026 22:36:44 +0800
+X-QQ-mid: xmsmtpt1796913404ta8wsa0a3
+Message-ID: <tencent_DD2A72CDE30DAE440B13FD1D9F386E752508@qq.com>
+X-QQ-XMAILINFO: OOO9dHjlsLs7aursFDWWLILMfZJ6dbhD9iijIQdzGwlpsfsWfCMsNanyeXqoHl
+	 Qv+RiJ89wxrT9ck4Vk4CxgmsRC9xfQbpstDPrT9Ps4/oODOZyixE9eI3Tfma+cdJTpBhnkG/0HAn
+	 wlmHpznJOggc1BP+Ul1gw39lv6beebm1+YuXipxzI1dmK0Ba319ECNvxYqiS9fShAiM+7TuobMpl
+	 WkRx3o4Q3DzpDVcLvfrjRcbs3pvr1y5OnsDp7ZoYyc3SVojnGixuzUXRJ1eXvE8kb+B/lrLeVoUe
+	 BMdL/9TtGjBhWFwVqcexM4e7bEED3VEgc3Lv6jHMu32nAYygYMxJGUkZcpoeCJWKP38XVYeeg8eg
+	 fXMJq3x6cTBNeVnnxDmop8yutolZJ0MKCoq3roJ4LHURna6edwt7hCDZzM47fXJ5zx4RdPVEbyUu
+	 10xV02Uyajp94uxQjVT2dIgJCvhhzklqgSZYRL25lgt2b72gD/MCdIK4rg4vPx/XXOxvSRzh22Iv
+	 06mWnPPcNROI4H7KV71tUt0vBr5BdI6SWL2KcOn6J1FmcbtJKkZX9WD/pnhkSmvlpkQTMtvyefSt
+	 sofFVUB4O7X1UhjLtX4RlxCmm+ergBFbTQQPGXBZV08bFJaMPMeolFkgttEkUfLJatiQC7Q2iyHt
+	 DhNnFCncf+ik26W2ZOBWGMHPEcszF381ZFXmpon/cMvZ422UcsVTEQRbZQ9ptpbymYDXInw2wOc3
+	 HTMSLaPeetXDgBu+s6sQCzOhV1VY28rTaLv2v9tygGon3SBclFTFSpV+R6WhrR+BC6CUFMYKV51i
+	 +oifqkBUlPmlQiH4kDG/PhlrtzStazuZbWpF5v9dR26Aedj3iYynkaY9OhPy+e6t0JV68VASDAob
+	 RwyaxR270eW1tuJaOAiPK0HkJvqQM+y8JFSeHOSpIWFbR1MfjMuMToc+eVCNbEj9Dj/3WyEGAWLO
+	 kNCy32kCSYGiTSEpKEPpxnEhdrqVuq/2/+H+hTypfeM5LNZkl9rCZjdEdZ5/Ym6mPr+Ybl2k0Tyj
+	 K+s+yyWWulM9jMyxy9mJ3LT5LitLo0OKvFWME1cbsLZEqRweBH9frONtJGoavq5VaZjTctaRcf4g
+	 WqN+ba2DixiLPJUVw=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Syh-Xiong <1850029304@qq.com>
+To: lgirdwood@gmail.com
+Cc: peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	daniel.baluta@nxp.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	Vijendar.Mukunda@amd.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	sound-open-firmware@alsa-project.org,
 	linux-sound@vger.kernel.org,
-	Marco Giunta <marco_giunta@outlook.it>
-Subject: [PATCH RESEND 6/6] ASoC: aw88166: fix the expected value printed in aw_dev_check_sysst() error
-Date: Thu, 10 Dec 2026 15:33:21 +0100
-Message-ID:
- <SN6PR19MB2303050E6434BDDDF8E10E70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <SN6PR19MB2303B5BC9B588D646E568507FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-References: <SN6PR19MB2303B5BC9B588D646E568507FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI2P293CA0015.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::9) To SN6PR19MB2303.namprd19.prod.outlook.com
- (2603:10b6:805:56::19)
-X-Microsoft-Original-Message-ID:
- <20261210143321.36412-6-marco_giunta@outlook.it>
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] soc/sof: Handle TOCTOU in sof_ipc4_bytes_ext_put
+Date: Thu, 10 Dec 2026 22:36:41 +0800
+X-OQ-MSGID: <20261210143641.1211097-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,101 +87,158 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|MN2PR19MB3887:EE_
-X-MS-Office365-Filtering-Correlation-Id: e04c3312-2e20-43ec-ca51-08df56ca98a2
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|12121999013|15080799012|23021999003|41001999006|8060799015|19110799012|25010399006|51005399006|260925184616899003|24021099003|55001999006|3412199025|440099028|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?MHZ0J+DMb5Lfhrre/BE6feRRSGef6V5Z4J3Qe/3DeIMvYTpn3DYrtdWXtKYs?=
- =?us-ascii?Q?evv/jzvwnE6CuRK3CY67EI1rWCMVAJnIjMwyH4sSPvk8N/+1Hao1Q4hNPjrg?=
- =?us-ascii?Q?YNCldfydYEc/s4ULog2ieaNro4B/OUo/yz7zSuLM1cu9d42MWQ+gCfqDILzM?=
- =?us-ascii?Q?OdDb4CosKDQWJmX4x73QHZ5PcAngXxsJCd9uVy8qws+vEiME/v0JzIU4ivm6?=
- =?us-ascii?Q?twFVvwUC2CKEbFuWa1YJqajWKgC42o9nupnv1HggA9t2Cur5YBb3jJaq2gTW?=
- =?us-ascii?Q?h8hWLC8OlyMaI5Y585EysoPKUPnu0xrQ841IXM4zAMVXYz7gkyvrJh45uX98?=
- =?us-ascii?Q?8/BVuI3+sR5OS6i11IY2WlZuGyzULdOmkCcFlw94cwlm2W2SfUir7hfesSaN?=
- =?us-ascii?Q?TL5fRF9dcvxGRjWI4dFkug6cQItX7Bm8UuOKAasiD9dNvQGReUyY91Csx8B2?=
- =?us-ascii?Q?GgkvWLdH1iHIPyf5F4zU8ZHGPDRUYoU62uY/+wtGwWEZiZkOfZLzdWlx6Cun?=
- =?us-ascii?Q?MLNWZdxX2iBUyGuVSr/TN55JEJXYBqzMmMb4YzNZ5bBENMEsE++LLsAoLX5z?=
- =?us-ascii?Q?2O1CeF3IM6nMZSCQyHOFkAHIxDd0zxuKOkouMKE9vFNQlS5pVwatHgmzRpx4?=
- =?us-ascii?Q?Ywls+TB2l85oWf1CWZb9eeMGq3rwnFiOSiAzbMWIZ3YgQebmPhMhBrFC0de6?=
- =?us-ascii?Q?t3P9V30vZtpycWlrtMdhzI8i+g6YW6FmRoLORggZFnTsz1Sup0ugUo8/s0x1?=
- =?us-ascii?Q?v2jBSi+bGpHOCv0+DpgG0GyiYyYGg7YI1BD4JX3iJ/ZLiVlpsyRX508lt621?=
- =?us-ascii?Q?aJyrdL7LhjWuDzNhIpr25LoVQgFfnodivwU4z05xjjjS2nejrPOUbtv0ml3U?=
- =?us-ascii?Q?JLu+/ZyK3gcgTADCe2r1geiiAPB0fNyayhRv9cIJIBfkhEU3xUBfbiJNeCgY?=
- =?us-ascii?Q?WUFe4iGLzdw8K2/h9FPbaJYAvfrIwY5aGx8nuIf9gVn8k6ExmbWhqVa9elO/?=
- =?us-ascii?Q?Frw0+ot9YNHYzNhZTvie1/4tn+5F3Pri52bZcJiUGvjm1dJrfOvzaZwtNUBT?=
- =?us-ascii?Q?QSLrvTi1?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?QwhrhV/VXUOE5hnV8JH/OFDsQJTYlBO6SgxT2uJLBddlLyaCP8ayJPfQjL9O?=
- =?us-ascii?Q?8YENr+Rkj1TSkNv9X/mK8dXfWRYKV405W5DMmE/2HMgsNEvDmxmAchA3PSiA?=
- =?us-ascii?Q?p2ll/KqgUYozG3UuC1DSbi5IJA5BnK+y6a0YAu/UKJDGXHWZEjHc4VxRspkL?=
- =?us-ascii?Q?2QDcat40vgNfqKSWN+wZDUO5ElJejdWe34xmqac8gHke9bbTWEr5Q65tX4BQ?=
- =?us-ascii?Q?+o6u+ji7aBRpPuF/vFRukoFJnGyOIufSYoYsrSYy4U4RUg7rqxjyH6ZeJ4Pe?=
- =?us-ascii?Q?s+FnvGnqx7WYGZeBK1fZb16xS/fSUfkTCqAjspzNqXzDRkUkgc6k5Td1lSIc?=
- =?us-ascii?Q?aozZYQ0RYnoJZHT9NlLf+1Tu0xzBzPaBjlRUhpeZPd84hZN5gYwfjO9r6nP6?=
- =?us-ascii?Q?gM+10RxmjTnbptVrvmiFUGmfyzldrdi5uvIBNXPDeCtV5lL4CHFh2gtfvmYn?=
- =?us-ascii?Q?iNSuqgYcSewjG0lVly+coUUDsrId7JLJvfS6mOedlowgB58rdCbEfmmeUnsB?=
- =?us-ascii?Q?KN4zVY5+9DgHyuwfdvGUcTye4dd5nNYw2W+xkOnmT4nNw8i7icaI5g6EqD4z?=
- =?us-ascii?Q?Wq8bWgKYrL7ZUGN50CPX3+YSe3w0oG89PnJzmG/OlD8LoaakU0n4tVVQqcWu?=
- =?us-ascii?Q?SHqyHIIwEDS1R5rQWNpItYiIqEIyMCCIzWH4/IxH2NgCdLeHYRDe9Slily2R?=
- =?us-ascii?Q?tpBSj+o7jHHmxYq8jUqiONhjc+TYzKOjAcacpgnEf8k4Te9kwFQ1/59Q7SEV?=
- =?us-ascii?Q?eVKye5P/IR/x1JzLm7TmveEBorsUZdqvcx6ADPKah3uOduTM89xlZIfUagLn?=
- =?us-ascii?Q?Z+DC2t8KLAZFjt90Iz2w8rD3BCymnDfDEKnFCufZYanRu6cgJk0OzUCqzvhP?=
- =?us-ascii?Q?/+kl/Iox8uHHSB5G2YqU0wbVebZ2rhZ34ooC/oLtzoUXfx47xm//s1JkSVMr?=
- =?us-ascii?Q?FVPZgUgKFqZdNbDtXN0YIq1KbxZo7vX/6f/dGy2WDVsfFGbY3YOX+5NauZXr?=
- =?us-ascii?Q?o2Gjk6fhxk/CZraImZLJIPy59FE8jvMydEJ7/8fsW9DEp39NH0pnm/1ZsOjf?=
- =?us-ascii?Q?3Blgx2rAD724pm+KHgGWQgiEKGB1UQxgKyDZ3I81xiSCkrPwHucK17CSV3TF?=
- =?us-ascii?Q?dz7vVx97FAVlkfceF2m3S6joqlCvv0iLWvVgYimNZhaHjGxEmqEZaDDqqGC2?=
- =?us-ascii?Q?nCW1s1WXeET/VvvTLBOK5d+8BNyMLTdh/ulOTTFTSKgh11H2uMv5d0KtB5Xa?=
- =?us-ascii?Q?SwMQwg3s7T+dU7DgNHyIIMn/Lkww7IwwLLhSGLObVvjeq5AM1D9JMni8m7r0?=
- =?us-ascii?Q?ilHPZHC7Gxgs4vin8LvNfkbSt/P8Ce/YFIWdqQe2K8PqpLK3JiBkElY+lQ3A?=
- =?us-ascii?Q?u8VQiVZjFGq7cQLVosF/PUzM/pd9?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: e04c3312-2e20-43ec-ca51-08df56ca98a2
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:33:45.8630
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR19MB3887
+Content-Transfer-Encoding: 8bit
 
-aw_dev_check_sysst() selects the expected system status in check_val
-depending on whether the noise gate is enabled
-(AW88166_BIT_SYSST_SWS_CHECK vs AW88166_BIT_SYSST_NOSWS_CHECK).
-The value read from the SYSST register is then compared against check_val,
-and the function returns an error if they don't match.
+sof_ipc4_bytes_ext_put() validates the ABI header by copying it into a
+local struct and then copies the payload from the same user address with
+a second copy_from_user().  The validated header and the data that is
+actually handed to the firmware are therefore two independent reads of
+user memory and userspace can change the buffer in between.
 
-The error message, however, always prints AW88166_BIT_SYSST_NOSWS_CHECK
-as the expected value instead of check_val, so the log is wrong whenever
-the two differ.
+The values that are used later (abi_hdr.size as msg.data_size, abi_hdr.type
+as the parameter ID) are taken from the second, unvalidated read, so a
+caller that rewrites the buffer between the two copies can pass a valid
+size for the check and an arbitrary size into the control buffer.  That
+size is then used as the payload length in
+sof_ipc4_set_bytes_control_data() and sof_ipc4_set_get_data(), resulting
+in an out-of-bounds read of the control data allocation.
 
-Fix this discrepancy by printing check_val.
+Fix this by fetching the payload once with memdup_user() and validating
+that single copy before it is published to the control buffer.  Also
+require the payload to be large enough to contain a complete ABI header
+and bound abi_hdr.size by the number of bytes that were actually copied.
 
-Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
-Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
+Finally, update scontrol->size only after the SET succeeded.  With the
+current ordering the backup created for error recovery is smaller than
+scontrol->size at the time sof_ipc4_set_get_kcontrol_data() restores it,
+so a failed SET reads past the end of old_ipc_control_data.
+
+Fixes: a062c8899fed ("ASoC: SOF: ipc4-control: Add support for bytes control get and put")
+
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
- sound/soc/codecs/aw88166.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/sof/ipc4-control.c | 66 +++++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 31 deletions(-)
 
-diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
-index 92034c90d8d7..89ef6af6cf68 100644
---- a/sound/soc/codecs/aw88166.c
-+++ b/sound/soc/codecs/aw88166.c
-@@ -205,7 +205,7 @@ static int aw_dev_check_sysst(struct aw_device *aw_dev)
+diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
+index e29c8d89284a..3affccbcb544 100644
+--- a/sound/soc/sof/ipc4-control.c
++++ b/sound/soc/sof/ipc4-control.c
+@@ -628,29 +628,30 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
+ 	struct snd_soc_component *scomp = scontrol->scomp;
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+ 	struct sof_abi_hdr *data = cdata->data;
+-	struct sof_abi_hdr abi_hdr;
+ 	struct snd_ctl_tlv header;
++	struct sof_abi_hdr *new_data;
++	int ret;
  
- 		if ((reg_val & (~AW88166_BIT_SYSST_CHECK_MASK) & check_val) != check_val) {
- 			dev_err(aw_dev->dev, "check sysst fail, cnt=%d, reg_val=0x%04x, check:0x%x",
--				i, reg_val, AW88166_BIT_SYSST_NOSWS_CHECK);
-+				i, reg_val, check_val);
- 			usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
- 		} else {
- 			return 0;
+ 	/*
+ 	 * The beginning of bytes data contains a header from where
+ 	 * the length (as bytes) is needed to know the correct copy
+ 	 * length of data from tlvd->tlv.
+ 	 */
+-	if (copy_from_user(&header, tlvd, sizeof(struct snd_ctl_tlv)))
++	if (copy_from_user(&header, tlvd, sizeof(header)))
+ 		return -EFAULT;
+ 
+ 	/* make sure TLV info is consistent */
+-	if (header.length + sizeof(struct snd_ctl_tlv) > size) {
++	if (size < sizeof(header) || header.length > size - sizeof(header)) {
+ 		dev_err_ratelimited(scomp->dev,
+-				    "Inconsistent TLV, data %d + header %zu > %d\n",
+-				    header.length, sizeof(struct snd_ctl_tlv), size);
++				    "Inconsistent TLV, data %u + header %zu > %u\n",
++				    header.length, sizeof(header), size);
+ 		return -EINVAL;
+ 	}
+ 
+ 	/* be->max is coming from topology */
+ 	if (header.length > scontrol->max_size) {
+ 		dev_err_ratelimited(scomp->dev,
+-				    "Bytes data size %d exceeds max %zu\n",
++				    "Bytes data size %u exceeds max %zu\n",
+ 				    header.length, scontrol->max_size);
+ 		return -EINVAL;
+ 	}
+@@ -658,49 +659,52 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
+ 	/* Check header id */
+ 	if (header.numid != SOF_CTRL_CMD_BINARY) {
+ 		dev_err_ratelimited(scomp->dev,
+-				    "Incorrect numid for bytes put %d\n",
++				    "Incorrect numid for bytes put %u\n",
+ 				    header.numid);
+ 		return -EINVAL;
+ 	}
+ 
+-	/* Verify the ABI header first */
+-	if (copy_from_user(&abi_hdr, tlvd->tlv, sizeof(abi_hdr)))
+-		return -EFAULT;
+-
+-	if (abi_hdr.magic != SOF_IPC4_ABI_MAGIC) {
+-		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
+-				    abi_hdr.magic);
++	if (header.length < sizeof(*new_data)) {
++		dev_err_ratelimited(scomp->dev,
++				    "Bytes data size %u is too small for header\n",
++				    header.length);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (abi_hdr.size > scontrol->max_size - sizeof(abi_hdr)) {
+-		dev_err_ratelimited(scomp->dev,
+-				    "%u bytes of control data is invalid, max is %zu\n",
+-				    abi_hdr.size, scontrol->max_size - sizeof(abi_hdr));
+-		return -EINVAL;
++	new_data = memdup_user(tlvd->tlv, header.length);
++	if (IS_ERR(new_data))
++		return PTR_ERR(new_data);
++
++	if (new_data->magic != SOF_IPC4_ABI_MAGIC) {
++		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
++				    new_data->magic);
++		ret = -EINVAL;
++		goto free_new_data;
+ 	}
+ 
+ 	if (!scontrol->old_ipc_control_data) {
+ 		/* Create a backup of the current, valid bytes control */
+ 		scontrol->old_ipc_control_data = kmemdup(scontrol->ipc_control_data,
+ 							 scontrol->size, GFP_KERNEL);
+-		if (!scontrol->old_ipc_control_data)
+-			return -ENOMEM;
++		if (!scontrol->old_ipc_control_data) {
++			ret = -ENOMEM;
++			goto free_new_data;
++		}
+ 	}
+ 
+ 	/* Copy the whole binary data which includes the ABI header and the payload */
+-	if (copy_from_user(data, tlvd->tlv, header.length)) {
+-		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
+-		       scontrol->size);
+-		kfree(scontrol->old_ipc_control_data);
+-		scontrol->old_ipc_control_data = NULL;
+-		return -EFAULT;
+-	}
++	memcpy(data, new_data, header.length);
++	kfree(new_data);
+ 
+-	/* Update the cdata size */
+-	scontrol->size = sizeof(*cdata) + header.length;
++	ret = sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
++	if (!ret)
++		scontrol->size = sizeof(*cdata) + header.length;
+ 
+-	return sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
++	return ret;
++
++free_new_data:
++	kfree(new_data);
++	return ret;
+ }
+ 
+ static int _sof_ipc4_bytes_ext_get(struct snd_sof_control *scontrol,
 -- 
-2.56.1
+2.34.1
 
