@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916401;
-	b=xfHJWtp993sdbv0/1aJmXXsA8pzIU02xn3MV30o87NfIaA8HZD9p/xwMuZAMRN/Z0nHO
-	 7WWjjvEYfJZck1c7jLw0QpRHtNz7jjqXuKx6CY6f2YLqZD07TjOzZtzXxRJVuHSNMgBH9
-	 mzt2xeNauf7N5Tu3IICaZQWLUigrBq6z3BemdrMBPtkQAYSqB2dn1EkUsL3Z+zYSk7RYH
-	 iIYxdx0vNP84wt3vRhPPzhrM7AfTDbT9U9ezqK+uDP5xswYwFs1hgAeKfJ3V2ekcUpBsm
-	 4OCzDn0aNtOFy1zLGsEZZGmJSrzZ/wHteecBPuhnDgA6WHFb17mHxUNT/MkNPwEHwOQ==
+	t=1796916775;
+	b=5gP2vRHI5sJA3Jgzpv6juMfCa1BTtowDqxF0Uy43Jl4T/3NyY8jnJ7YhqhneRsc7zxoF
+	 HPX+Cl2ve8tpL+eoKJCh6t9fY6klI4qMIU9UTWuq8w5Qy0ahez4Q+MjK26chKhcwe+KDE
+	 b4SLP9Vxqi7OjIxoicfVITk5QN77UVq1U4CG5W19SNgChh53hS6E5OqoAXQNCiLgTexwO
+	 o3KQR7PsWupr8p3UgcgOx7ZH87I0j2JFOfjzJdNcELny4JWjIE55SfEMSm8CcR7LPBOil
+	 6/5SYTJcXyVBGx/kF9Vm3n69yIs8kXyA5nskTMG+n8+wud/4U/iXf2ZUZRpJx9NIsVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-	b=Y9HTEnEfrNhiu8ewRVdbmKjX/Q1l2NatW+KrW6gM4DX7jpL38hCvTMEeDuu1I1RVL378
-	 73GWns4y0vM4KUFrv6xnWa3K3BYpKA24EaJu9d/flEqU0HpMvMeuqXKw9Ns0hqpVqDKqf
-	 A9rmeqF04/hTa0tqS3w7+MjeXIK5QNe9RYpLm0+T6HhQQds3TeeJBdG6uyiQQpdEFt+S4
-	 ME6YhP5BL12iCqYfNl93I1K1qGZ/ZH36S/h5nA90rBneaAk0i3YVzni/vL/qwBKOFFMY9
-	 4ksA5WtAcWJ2oGczkCZnz4TKisH7KDH+nqes/eg+qrfZFz1kKo5BqYHORreRq+hx7pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916775;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8sLYXoDwUI7US/PCtNaLbXAX5kKooo9/j4eAltGvDhQ=;
+	b=uNpvEoeeFSSZdFEDZGltGWiHI3vxMTGc3LApt8EFr6qMMmvMUoMnk/9PyT1cbzc/ZEjN
+	 ZTjg/lifdNQiJlZLg7xzI3Q6sFwhjSczumxrsN1vUx72p/4d+s4jEBR5vVcHREbvDfGsZ
+	 /2gplhPiq5Oz4O6EF6JYHq1eEMneh0dSbIwdv1aAMLz/XLHOLYGNC9bPXRN1jwy46sMTK
+	 XF3zM5oCFBw8YM3wt+FewMyDbLjCVIpagvhKlcGN5uRkFeH3zgKJVTV8fofvp9xYHBcYU
+	 OwNqXGOeWgI0hFxlYjWHT4tS9zwDEB8KjpJvGItgzCbZ6zy+XvF94Z9tZN66jAX32+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgpwAdXR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 15:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1023606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C339A606A325;
+	Thu, 10 Dec 2026 15:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so577037f8f.0
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 07:26:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916399; x=1797521199; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-        b=o3bvui9cSS2pkrjetaeCqmr2iTnulnueCW05ACBxVdE70tdAA11qgZYiUXvuzJGRSK
-         1q1dFOkz/JbUpGjQW/XsETVW0l7/Uikt2q6N6pI6kytgNsacQdmIJXifwoiOJ9f2LUs6
-         1f0jUDEKB+yGd63zussu3jYjiqSSgU6ph47kXCCORdidshQwN78i1kpyPaSyJxlHWxrB
-         bQOXe0ekjL9GxhY4C9eKC6oUI+QjUcqIusH2SfsFh9FSoORGoMTeiFEqUe9xkfeF/uXD
-         4amTQU8vV+Mq8YyubcYoeNPysFWRK/Y4LWoB5WKjdnpwkNMK3NaOIV4HQQrxBeknzD52
-         qTKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916399; x=1797521199;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-        b=KT972n+hNzeRKzToH4mNOCxjrRKIcVijfWQtQJraOwEXpAk3HXPEgmV5gkj+cTwaLc
-         ZwORv3CHCzbHyqrduHcltKPxMQJcBTpt8MjgRiv3FIF/bTG4ZUXRWNGSY3w4qghhV3IB
-         YX1ImqNEEUQDeb6DcS3Qu5pvBt4q0/gJR3lZpxk+dY8d6kQCsm6b0T6mPEYC7kI1HO3k
-         cs4clRjdDvnKjtpiwPmtB2Uaj2Vg5mB3Nk7PBC3pjwGOtsfzQM5jaEYUATjRuTiCwLpt
-         hfCTaKh3y+oEexaIGYLOEG1Tso5WKTGiO3tcjAqyGAm2MrJOhv6ScIi+FDT0DnpvuPGu
-         qOIg==
-X-Forwarded-Encrypted: i=1; AL+hErFi7t15/vd4yEenxS3yDZWPP0m9+WZCIEHxLnpKwUJLUwXaFLHYQmYdd6Di5E+kBIeFeBB9nsc0nBtaxg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFtmypps2pYImXH7/FKKxxZ1jam1jMu0O8ovkhEcvA+ZwvvfBO
-	0ODlbXcLn5IVjzGoAgrt8DC1AwtmP18ZkTSp3yhX+zp7dpgvzBysBBg4
-X-Gm-Gg: AZFdTZcnoMo+RoIPI5aT2ZDjHaBmZUysYo5qzSfJhyuVoEt2qQZycYuZWy7lEA21V67
-	z27H3rlo4oyaP05cM+/qC6hkv0j8a53jEBSyusS42uKJ6669GW5bcOPsVsY2WoaIXXvg1f/tqD6
-	mOukyQl5b6ViMkAaDgxabxPCM3j1wpLGqvr+wO2sJi7Jopn+xwGKBtn0krXeeuYMRLb6KQv1ECt
-	S2cJnHaJ1OelTGln9pcV30xXQyQfzJ66AN/U7ihuY/sMXcTnAYhe/mQ/HjhYp2NGbJtptRs9Vwr
-	VgN2jSlZ0pI2mM6Xu1ytknSU+2BbrNf/XolJyyn8hsI98BFVLXrmYvB4A7Lngs7YOXvycbemims
-	LXuUGW1KGxKfmMMOP9nCfGVwU96Qu5Bgyd6k+XxUsZpR/g80QarpeqyyPoAskhC++2nBZkUIz6l
-	HYydwUSiXNCZp2CaPQxXMMLaiWsMIxK+4IWr5aNeYHWh9bkZ4ZhxixlKwKIuwaKhuh5R0iCOlei
-	BWtrrGSEsil+xoQnnKssqPiYjiTvOB5Tz5AJSLU+86SlPgNIAy+A+puDQ5ndonAoULMgOk3D/ab
-	P3ZDGxL++4nemob2cO1UQnyQiVCOiQU/+dhNCfrfzTgbVL97jtO5XZqUzW8CueLUyq2ClzW/soi
-	+9yEUialqbGhljjOoV0mJtNGSLuttAooKHQ==
-X-Received: by 2002:a05:6000:45ca:b0:4e1:3add:2d60 with SMTP id ffacd0b85a97d-4e13add2d69mr5433549f8f.56.1796916399228;
-        Thu, 10 Dec 2026 07:26:39 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([141.85.150.43])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006aa2sm13975001f8f.37.2026.12.10.07.26.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:26:38 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: lgirdwood@gmail.com,
-	broonie@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	daniel.baluta@nxp.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH v3] ASoC: dt-bindings: wm8741: Convert to DT schema
-Date: Thu, 10 Dec 2026 17:26:20 +0200
-Message-ID: <20261210152620.11885-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgpwAdXR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608E61F0092B;
+	Thu, 10 Dec 2026 15:32:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916775;
+	bh=8sLYXoDwUI7US/PCtNaLbXAX5kKooo9/j4eAltGvDhQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SgpwAdXRbOnxmnXB+d99qUiF6WUpl3fR0krabIodp0HPFD84ujME475qNM+dA57lZ
+	 OEkER+wmAtNLxU5J1pkKMRwAbnc8Hgmt4V7ExfIOfCJuUuCWtz3k1OGR6HjTWCPcvS
+	 JFz8Y0MD7wYnXy074HXOWo3Aq+ruXiAcKfud/HyYNi+PGz9pltoEXzHmV6vewKSLSN
+	 9dqfD02svrIbZrMeqwRXhQlwROeN28bRtMGJUg3UP/4flgsjv5UDV9pXbIuSLczsm9
+	 1dN7S9YGabNcBZP7zVUGBgHGTAon+97q/E+EuCtBLI9ebqhNraC+mVxN1n8ZruBBtJ
+	 xyjU47YRAhEeQ==
+Message-ID: <sashiko-outbox-261468@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/14] ASoC: qcom: sc8280xp: fix the lpass-cpu links
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-4-b90ed214e5f3@linaro.org>
+References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
+ <20261210-topic-sm8650-lpass-cpu-fixes-v1-4-b90ed214e5f3@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,159 +61,136 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 15:32:55 +0000
 
-Convert the Wolfson WM8741 audio DAC bindings from txt to DT schema.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: qcom: undefined qcom_snd_is_wcd_jack_link() breaks
+  common.c build
+- [High] ASoC: qcom: sc8280xp: missing DP jack cleanup in
+  sc8280xp_lpass_snd_exit()
+- [Medium] ASoC: qcom: TOCTOU race in qcom_snd_is_lpass_cpu_dai_link()
+  during probe
+--
 
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
-Changes since v1:
-* There was no public v1 so numbering starts at v2 (sorry for that)
-Changes since v2:
-* Fix .yaml indentation
-* Add AVDD-supply and DVDD-supply, used by the driver
-* Add #sound-dai-cells and SPI peripheral properties
-* Drop the now unused sound/wm* entry from MAINTAINERS
-* Fix errors reported by dt_binding_check and checkpatch.pl
+commit 7b2aeea1bfeb9bd85214782042c89a6009956e0f
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-Link to v2: https://lore.kernel.org/all/20261109165522.6663-1-tanaselorena3@gmail.com/
- .../devicetree/bindings/sound/wlf,wm8741.yaml | 77 +++++++++++++++++++
- .../devicetree/bindings/sound/wm8741.txt      | 29 -------
- MAINTAINERS                                   |  1 -
- 3 files changed, 77 insertions(+), 30 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
- delete mode 100644 Documentation/devicetree/bindings/sound/wm8741.txt
+ASoC: qcom: sc8280xp: fix the lpass-cpu links handling
 
-diff --git a/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
-new file mode 100644
-index 000000000000..299d1f1ee668
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
-@@ -0,0 +1,77 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/wlf,wm8741.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: WM8741 audio codec
-+
-+description: |
-+  Wolfson Microelectronics WM8741 audio CODEC
-+
-+maintainers:
-+  - patches@opensource.cirrus.com
-+
-+allOf:
-+  - $ref: dai-common.yaml#
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-+
-+properties:
-+  compatible:
-+    const: wlf,wm8741
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#sound-dai-cells":
-+    const: 0
-+
-+  diff-mode:
-+    description: Differential output mode. 0 = stereo, 1 = mono left,
-+      2 = stereo reversed, 3 = mono right.
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [0, 1, 2, 3]
-+    default: 0
-+
-+  AVDD-supply:
-+    description: Analog power supply regulator on the AVDD pin.
-+
-+  DVDD-supply:
-+    description: Digital power supply regulator on the DVDD pin.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        codec@1b {
-+            compatible = "wlf,wm8741";
-+            reg = <0x1b>;
-+            diff-mode = <3>;
-+            #sound-dai-cells = <0>;
-+
-+            AVDD-supply = <&avdd_reg>;
-+            DVDD-supply = <&dvdd_reg>;
-+        };
-+    };
-+  - |
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        codec@0 {
-+            compatible = "wlf,wm8741";
-+            reg = <0>;
-+            spi-max-frequency = <12500000>;
-+
-+            AVDD-supply = <&avdd_reg>;
-+            DVDD-supply = <&dvdd_reg>;
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/sound/wm8741.txt b/Documentation/devicetree/bindings/sound/wm8741.txt
-deleted file mode 100644
-index b69e196c741c..000000000000
---- a/Documentation/devicetree/bindings/sound/wm8741.txt
-+++ /dev/null
-@@ -1,29 +0,0 @@
--WM8741 audio CODEC
--
--This device supports both I2C and SPI (configured with pin strapping
--on the board).
--
--Required properties:
--
--  - compatible : "wlf,wm8741"
--
--  - reg : the I2C address of the device for I2C, the chip select
--          number for SPI.
--
--Optional properties:
--
--  - diff-mode: Differential output mode configuration. Default value for field
--    DIFF in register R8 (MODE_CONTROL_2). If absent, the default is 0, shall be:
--    0 = stereo
--    1 = mono left
--    2 = stereo reversed
--    3 = mono right
--
--Example:
--
--wm8741: codec@1a {
--	compatible = "wlf,wm8741";
--	reg = <0x1a>;
--
--	diff-mode = <3>;
--};
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c5519d67b6f4..62b7bf6e684f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30053,7 +30053,6 @@ F:	Documentation/devicetree/bindings/mfd/wm831x.txt
- F:	Documentation/devicetree/bindings/regulator/wlf,arizona.yaml
- F:	Documentation/devicetree/bindings/sound/trivial-codec.yaml
- F:	Documentation/devicetree/bindings/sound/wlf,*.yaml
--F:	Documentation/devicetree/bindings/sound/wm*
- F:	Documentation/hwmon/wm83??.rst
- F:	arch/arm/mach-s3c/mach-crag6410*
- F:	drivers/clk/clk-wm83*.c
--- 
-2.43.0
+This commit adds qcom_snd_is_lpass_cpu_dai_link() to identify lpass-cpu
+DAI links by looking up the "lpass-cpu" component on the CPU DAI device,
+and uses it in sc8280xp_add_be_ops() to attach the lpass-cpu init, exit
+and ops callbacks before the DSP branch.
 
+> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+> index 5a4c4dd1cb1cc..243660c17e975 100644
+> --- a/sound/soc/qcom/common.c
+> +++ b/sound/soc/qcom/common.c
+[ ... ]
+> @@ -366,6 +367,22 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_snd_parse_of);
+> =20
+> +bool qcom_snd_is_lpass_cpu_dai_link(struct snd_soc_dai_link *link)
+> +{
+> +	struct platform_device *pdev;
+> +	bool ret;
+> +
+> +	pdev =3D of_find_device_by_node(link->cpus->of_node);
+> +	if (!pdev)
+> +		return false;
+> +
+> +	ret =3D !!snd_soc_component_lookup(&pdev->dev, "lpass-cpu");
+> +	put_device(&pdev->dev);
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(qcom_snd_is_lpass_cpu_dai_link);
+
+[Severity: Medium]
+Can a concurrent lpass-cpu unbind during sc8280xp_platform_probe() leave
+DSP callbacks permanently attached to lpass-cpu links?
+
+No lock or device link spans qcom_snd_parse_of(), sc8280xp_add_be_ops(),
+and devm_snd_soc_register_card():
+
+CPU0                                    CPU1
+sc8280xp_platform_probe()
+  qcom_snd_parse_of()
+                                        lpass-cpu unbind
+                                          snd_soc_component_unregister()
+  sc8280xp_add_be_ops()
+    qcom_snd_is_lpass_cpu_dai_link()
+      snd_soc_component_lookup() -> NULL  <-- falls through to DSP ops
+  devm_snd_soc_register_card()
+    snd_soc_card_bind() -> -EPROBE_DEFER
+    list_add(&card->unbound_list, ...)
+                                        lpass-cpu rebind
+                                          snd_soc_card_rebind()
+
+snd_soc_card_bind() turns -EPROBE_DEFER into 0 and queues the card on
+unbound_list_head, so sc8280xp_platform_probe() does not retry and
+sc8280xp_add_be_ops() never runs again when lpass-cpu rebinds.  The
+overlapping qcom,lpass.h DAI IDs are then handled as DSP DAI IDs.
+
+Dispatching on the existing qcom_snd_is_lpass_cpu_link(rtd) helper inside
+the runtime callbacks (and setting be_hw_params_fixup only for
+link->no_pcm) avoids the probe-time lookup race.
+
+[ ... ]
+
+> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+> index ac3a807562c7b..ac211f01caec2 100644
+> --- a/sound/soc/qcom/sc8280xp.c
+> +++ b/sound/soc/qcom/sc8280xp.c
+> @@ -660,6 +660,18 @@ static void sc8280xp_add_be_ops(struct snd_soc_card =
+*card)
+>  	int i;
+> =20
+>  	for_each_card_prelinks(card, i, link) {
+> +		/*
+> +		 * lpass-cpu links are plain CPU <-> codec links like the
+> +		 * Shikra QAIF ones, but their cpu dai ids overlap with the
+> +		 * DSP ones.
+> +		 */
+> +		if (qcom_snd_is_lpass_cpu_dai_link(link)) {
+> +			link->init =3D sc8280xp_lpass_snd_init;
+> +			link->exit =3D sc8280xp_lpass_snd_exit;
+> +			link->ops =3D &sc8280xp_lpass_ops;
+> +			continue;
+> +		}
+
+[Severity: High]
+Does sound/soc/qcom/common.c still fail to build because
+qcom_snd_wcd_jack_cleanup() calls an undefined qcom_snd_is_wcd_jack_link()?
+
+Commit "ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit"
+introduced qcom_snd_wcd_jack_cleanup() calling qcom_snd_is_wcd_jack_link()
+(invoked here via sc8280xp_lpass_snd_exit()), which is neither declared nor
+defined anywhere in the tree.  This breaks compilation whenever
+CONFIG_SND_SOC_QCOM_COMMON is enabled.
+
+[Severity: High]
+Does sc8280xp_lpass_snd_exit() leave hdmi-codec's hcp->jack dangling on
+LPASS_DP_RX links, causing a use-after-free on card rebind?
+
+sc8280xp_lpass_snd_init() attaches &data->dp_jack[0] via
+qcom_snd_dp_jack_setup(), while sc8280xp_lpass_snd_exit() only cleans up
+the WCD jack.  On card unbind, hdmi_remove() does not clear hcp->jack and
+snd_card_free() frees data->dp_jack[0].jack (and platform device unbind
+also frees data).
+
+When the card rebinds, snd_soc_card_bind() calls
+snd_soc_card_link_components_probe() before link->init runs.  hdmi_probe()
+hooks plugged_cb via drm_connector_hdmi_audio_hook_plugged_cb(), which
+synchronously calls hdmi_codec_jack_report(); if the DisplayPort plug state
+changed while unbound, snd_soc_jack_report() dereferences the freed jack.
+
+Detaching the DP jack with snd_soc_component_set_jack(..., NULL, NULL) in
+sc8280xp_lpass_snd_exit() (and similarly in sc8280xp_snd_exit() for DSP DP
+links) avoids the dangling pointer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
+50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D4
