@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888362;
-	b=v39gpLZXU1a5pwonsgX2F+vBTNRDtq1jH3NLWNmP7URDW336PDWY6t0QQpeLrzmEgErb
-	 JA2sZZY39ODx+dXYI4HF4P8r1KPt4SPqm0dB///2muN9obCI4/gyXi4ijUL83WM4KIonY
-	 JbxdwP2qJXHyxPizRu86a+YkWzS0h8awIF0tTglGT8AlQgl5jR/EsFSwBNrLd9J6FPT6I
-	 mCQ6tnEt1Hi3A7n7et0L2kJCUrRYE2ozgdo+pG+EaiPElvwONZv3tVDsheE6NBe/0+Tny
-	 cXviYdpz9GjDrz7Hy4BShV2hnmcjXRhaTBhupgwzXW0WOMMSS2cXALmkpd8MQhbRoyA==
+	t=1796888800;
+	b=DqJuMQiIqZGdxNm7cKfUz2pYoyemaNTGrsgpXaC7cT75j2kiafz25FrKBEBe2KU3o8+C
+	 HV6x6ADRB1MgKCyDi5lRKSgkEAfjO4sDlmceO7sOfGhjxHLEyGeegZlWZfPtKpM1/uPqw
+	 6btzBz1Z15w2obYzL2K1eXsBRC8Qtu0AqNeuD4+iMTOB9li4iaeCZcAu3fj4uyrs3OBvL
+	 u2sSsDnN/HHRTFBldie+JsIujKoYs5EwRUJeMxpE4u541VDOuOmUAZd/J7craLvsMsNha
+	 sNwcV/8c7nkhKTS11AATLUghpu4o4pNwG+9ZxT35JgHsGdEjop7TB8nDBX6sko8urWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888362;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uipQDP8omIAI9OG1BMzGaTsTF+N0ROfFkFhHSXTGSYI=;
-	b=Nh0pR+JdQH2XDvXzHnmWXJdUz1AHXbXugvTBxvTU0cGqJqgPpfJImRIQbbHOvh2q15uW
-	 DTZzo3FoyGNvBZIkaEICUIcPfmv3MC1vPwJDAdIBtFkaLI9jwub0RJSuB+njoDFifk3ht
-	 VpkrDxR3iDqvxC7vHRX40HziuXrSEr7tz3W1Wf6qqIqI6N2GB22hW3hOock6M17HR4WWE
-	 ubZGM1+Q1EUdrl/NAVExmOhYYKCCi6d1d5QA42UPFtUSoNuzWqXBTRwOuNxmOq9Sz9Lkq
-	 o3H5kfi1/LCymrhxv6gNWNM3P0yqM4ey3YHzYWyxbI376OIvQNp9s1tBWGgwgYfK3Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888800;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Sg8HVP2jWbmmspuVNuyKjgN0RwYmCAsgMs350OdzBag=;
+	b=iSBxeqVZuzrspFPP3u1iJVk1mqVy1my6GF5EttQysOTyf43MAGbGNaYlQciv0C2+fa4Z
+	 VUDbtybsPG9XeoRMn/eLfsh8Fq2FNM4lBdNqhXu95Ul44Sho+RsAgHKY4tWK6TUStzlCc
+	 PRKqOx9j6jjXzayspLU9ZtluW11T0XUwaVra+o/uginTpbPHy7AVPSKNlJt3t/ST/GFRI
+	 Z6I56TURxUKqmkAzmXwR9ZXnqa5oAyvb8U95MnBCyS+U5sxqodohu4bOiaJ2sbEWGQUFc
+	 D9WDL8BytX+bZ8pIYv+uYuZ8mDvPG3CB/C5iYeWqcZs5jJSRaoVN6Fr3UzBlJb5AEOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JwataPKu;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80CE2606A31A;
-	Thu, 10 Dec 2026 07:39:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CE2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EopQDt57;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C66E606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 07:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JwataPKu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=uipQDP8omIAI9OG1BMzGa
-	TsTF+N0ROfFkFhHSXTGSYI=; b=JwataPKuZZgiDUcLIoe3s16UOcN1lTy9qmMTa
-	xYDmkVbX8TSTtQ715Qb4n9QacnRPnwXmnqZ3Lvau+2iOBPL0swbBY6WWaGvBvFAY
-	VCTqhuAghR7O8C2v2cVCXmhkMmTnSaWe+fjivLJcEW7FQE3HoG2tB5BlTogPCNh+
-	6IMo0w=
-Received: from [127.0.1.1] (unknown [114.214.183.134])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3uz8NVxprHLtJAQ--.3711S2;
-	Thu, 10 Dec 2026 15:38:53 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marco Giunta <marco_giunta@outlook.it>
-Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
- devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
- linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
- robh@kernel.org, tiwai@suse.com
-Subject:
- Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker amplifier
-Date: Thu, 10 Dec 2026 15:38:53 +0800
-Message-ID: <179688833352.884616.17789967785359407865@mail.ustc.edu.cn>
-In-Reply-To: <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EopQDt57
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2601F0092B;
+	Thu, 10 Dec 2026 07:46:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796888800;
+	bh=Sg8HVP2jWbmmspuVNuyKjgN0RwYmCAsgMs350OdzBag=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=EopQDt57ihiQKKP37tB7iQElDxZVd7QNtwTTdOoIUf5IYHAVXD/Eij+9UO2F0fGLO
+	 EOtrp6S1bpcAfj81zcRjL85i30BgcFhtRSGdFbxrZuC/op+VEccfXWpFkJVK+Jbm/6
+	 QVMzG4Wi0NLX9da5YvST2WVoD/5rGaTEf1qaRic6LV3RJ3ovOkSUaNCAcBpGJDsZA4
+	 fu3eH4LARW61ytVWLCEcZYONmAPKM4d7I4WsU3Dpoaw7PyRMTm6GHkLmHMMjsba5OY
+	 nLjoTgMFdBKrtgitzlfoViGPhXhYDpuz0y2kfd/cIq3Kfuhtn2sGDs1EFBA+CPfXsd
+	 4rCbTqCjuXvjw==
+Message-ID: <sashiko-outbox-260436@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Niranjan H Y" <niranjan.hy@ti.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,40 +59,72 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgA3uz8NVxprHLtJAQ--.3711S2
-X-Coremail-Antispam: 1UD129KBjvdXoWruF1fXF1xtw48GryDWFy3Jwb_yoW3Krb_u3
-	ykCr109w1qvrWIq3s8WrsFvrsIgrWUXa4rAr98WrsI9ryUXFWDXF95tr9YvFn7Wws8JFnY
-	93Wktw1ruw1j9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsxYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
-	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07jbVyxUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sZ5KQIhAAisa
+Date: Thu, 10 Dec 2026 07:46:39 +0000
 
-*** AI-assistance disclosure ***
-This reply was prepared with an LLM coding assistant; I reviewed every line and
-checked every claim against the tree, and the decisions and any errors are mine.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: sdca: q78_write() ignores platform_max, bypassing 0
+  dBFS speaker cap
+- [Low] ASoC: sdw_utils: ignored -ENOMEM from ti_spk_limit_volume() in
+  rtd_init
+--
 
-Mark applied the series already, so these are increments on top, not a v4.
-Both bugs are fixed first: I2SEN is SYSCTRL bit 6 (bit 3 of I2SCTRL1 is I2SSR's
-48 kHz code, hence the coincidence), and hw_params()/recover() no longer write
-GENMASK(9, 0) of I2SCTRL1.
-The rest is binding fixes, the mixer ABI, readability, and the two items that
-need hardware time - details in the replies to the other two mails.  Full
-rates/formats/TDM, CCO_MUX and profile controls follow as one series on top.
-You are right about the cadence: nothing is resent on sashiko feedback alone from
-now on; the next version waits for a human.
+commit 4daf788dace9e8f8d09dbd6c88f72ce3282018f6
+Author: Niranjan H Y <niranjan.hy@ti.com>
 
----
-Regards,
-Qianhui Xu
+ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
 
+This commit refactors asoc_sdw_ti_amp_initial_settings() into a
+ti_spk_limit_volume() helper and calls it from
+asoc_sdw_ti_tac5xx2_spk_rtd_init() to cap the tac5xx2 Speaker Volume
+control at 0 dBFS (144).
+
+> diff --git a/sound/soc/sdw_utils/soc_sdw_ti_amp.c b/sound/soc/sdw_utils/s=
+oc_sdw_ti_amp.c
+> index d0ae5d7efe8f7..83b0ce381e64a 100644
+> --- a/sound/soc/sdw_utils/soc_sdw_ti_amp.c
+> +++ b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
+
+[ ... ]
+
+> @@ -139,6 +144,7 @@ int asoc_sdw_ti_tac5xx2_spk_rtd_init(struct snd_soc_p=
+cm_runtime *rtd,
+>  				codec_dai->name);
+>  			continue;
+>  		}
+> +		ti_spk_limit_volume(card, prefix, TITAC_SPK_VOLUME_0DB);
+>  		ret =3D asoc_sdw_ti_add_tac5xx2_routes(dapm, prefix);
+>  		if (ret) {
+>  			dev_err(card->dev, "Failed to add routes for %s: %d\n",
+
+[Severity: Medium]
+Does this actually enforce the 0 dBFS cap on mixer writes?
+
+tac5xx2-sdw.c defines "Speaker Volume" using TAC_DOUBLE_Q78_TLV, whose
+.put callback goes through sdca_asoc_q78_put_volsw() -> q78_write():
+
+sound/soc/sdca/sdca_asoc.c:q78_write() {
+	...
+	if (val < 0 || val > mc->max - mc->min)
+		return -EINVAL;
+	...
+}
+
+Unlike soc_mixer_valid_ctl(), q78_write() ignores mc->platform_max.
+With CONFIG_SND_CTL_INPUT_VALIDATION disabled by default,
+snd_ctl_elem_write() skips uinfo bounds checks, so a mixer write like
+alsactl restore can still program 145..156 (+0.5 dB to +6.0 dB).
+
+Checking mc->platform_max in q78_write(), as soc_mixer_valid_ctl() does,
+would close this gap.
+
+[Severity: Low]
+Should this check the return value of ti_spk_limit_volume()?
+
+ti_spk_limit_volume() returns -ENOMEM without logging if kasprintf()
+fails, so ignoring it silently leaves the speaker volume uncapped at
++6 dBFS, unlike asoc_sdw_ti_spk_rtd_init() which propagates the error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210073311.3628=
+-1-niranjan.hy@ti.com?part=3D1
