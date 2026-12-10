@@ -1,57 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909972;
-	b=N4ydxvXEroh5VOh282FpbbS1gm/IHjxKDkad9592ebyG3p7bLO4tk5k924qSRZwQqJqV
-	 i6KHhhCij9LuCOyxjfBF84YgGPcPbfXhBUgbALjnxt6SAfy4AQdH0KQeZr7mlGWon9e8p
-	 Xh8+Vo3RR30crsb83yVXhpxmRBEj/J2LbK5VWtG4Fuy5ItG0NPBe7kY7aokYNpDZ9PK0F
-	 hpFvWRXf7xVtRF6wE8EE28Idi9Bu92uH2pKn8pBXzZ29978jaEPsP4Q9pRomGT9poM8w2
-	 Q8EqlZLF2eLoN9xS3JJ6KIpFhjxxmSoKfF4uwcBqrvIdXQUw0uAnaRzvmPXKfBWJR8g==
+	t=1796910192;
+	b=RZ8+Vhwn6IAUSiju0qgmk5Lgmxc4jlAF1+PbnKL+dcJscNOwjbMG1ymjZUMaIGEE/t/7
+	 ZA7MjQvNIoAbreLBHxizJd4s7Vke7mY+ooDTabxmcSYn0sivDUM2K6wWZotSqGzoPAj0A
+	 VQAuFcEorSricYa0k8TqtL17phTxuoX0fefhODPAsEZN7E3MZpuzJim1EdgQ0sTW29oPr
+	 oWFg5PNaWt+Lou2AhQ5OHSFepjp9a5sSkjhYYzJBO9mnyTR/WkaIcMGu8Kpj69vxak7zX
+	 YTO9LZkHLcX9j77+CGK7lNlTd7FZNafdHxlZ3a7z0bM87W6qnP7hYEsL5C1T1SOePBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909972;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
-	b=zBwPOBhgTHHeEI6v2tZ3JCVIRREeCStB+W46kC5d1VAOeZYBKiKEErMttRpW3h5dFGUx
-	 SDBpuHiIIDevLB+q3N4PCjXO7JNHHZkGJt4UrzR+vsoURZRmiFUadW0Ag6g15RjCn5/qo
-	 f0uZFQJLmA4roE4+hTfsXcfxbMcnbkm1vIoBtGYZa16Sk9oOpw5dJhgdWcUsHRtxkIKqQ
-	 YTvOFy1vWVjCmbaYqlseXQyqgdMa2zFz5v1J18bDOvl/pUBTXyglL8xNsje+zL6Wxs3yB
-	 3Dwgot8E2qjy3+rk8Fly17+/39WAPQEwbUNP2OMskNrf9wwZr0c2biPEOsfRpMjFiRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910192;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=HNZCIOu1P0mEosAQ3Ij0Utis0/9P5F33Aql4Hu6CKNXwtPxeT6fiqiAkLdO6uSsMacs6
+	 +vbhOHcM0TFDOIIgZeKukyCOrbOe6v02u4gj1EcS9ok0STo9TGFfCujbBEkL+8Rls9hk0
+	 dykC52sUTREcTDOw0AnxKpdOumA0YFR2yjwgxKzozkWcrFoIm3Q2IhYv2XWKRDjcS3dUQ
+	 ekfq1dhk/cJB3+LvlmbX4lscAIIPdfjAMjfYCjWykt9/ldRdDebrmiwpIUkbxHs9ZAtOw
+	 qJnfrlGotVgtVxEtO2YNFrgOeX1LIBQrjSV73m2TWIJTaNJzDxPhA646OUXz7Lxt6Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/F5AQLI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C83606A31D;
-	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93862606A31A;
+	Thu, 10 Dec 2026 13:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93862606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/F5AQLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB4B1F0092B;
-	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909971;
-	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k/F5AQLI5t0t4VA6AmqEkZyYcFxIjFKQhjMBm6R/wHDKxoG+l0InnTQ6avr5yNvkW
-	 gfqOkOOc1nIBQeEavPz+b9qCRiDMzZiXCK0O2JNYk7BHsCJlwjwEObGkAOohHPv6KL
-	 C/kbrSpqhbaIuWIRTj1A/knP7DeRE9k82CmTMeITeOvZoVKm7f4iKDczSLqb+aT068
-	 MVpqNE0G86j1Z1hX4xH2A7K0RYxh6Y7/KU2ZAx9aQoJ27TGnZxrsoKf1kjG0P/m+Ku
-	 iul87qiCYKJhJqXQ99TnoCgLfVJ/3q7dZnQlqju483T7CsL+TpSrwhOEvCDS5OffsG
-	 PIU8/CoVkzi1Q==
-Message-ID: <sashiko-outbox-261175@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ASoC: nau8810: Turn the PLL on when it is
- programmed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mehmet Fide" <mehmet.fide@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210132317.3605139-2-mehmet.fide@gmail.com>
-References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
- <20261210132317.3605139-2-mehmet.fide@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A626B1F7C3;
+	Thu, 10 Dec 2026 13:43:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796910189; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=1fOatb3GEsO42sPx3QsPFefKihfduHH4izvotptMQHbzkc511PW3K1k/VXZFTCtD4gWUXe
+	bAixrOdlpRCTuGxmVxLVohlXDHygnK4N3cbpcYYlbf4ouQyDqAry60IwgxHqTbNZWyzlXO
+	w0quxW86lgd/aliUmthiqLFmAAE1I1E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796910189;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=2G6Y8AXYqrkGt3R5Ph40UA2TNAOh5knEzE1filxAT+tu8K7ZhNwoV0+in2eXr6qZvEUECo
+	zmHvIh35o7h7QGBQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=2G6Y8AXY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796910189; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=1fOatb3GEsO42sPx3QsPFefKihfduHH4izvotptMQHbzkc511PW3K1k/VXZFTCtD4gWUXe
+	bAixrOdlpRCTuGxmVxLVohlXDHygnK4N3cbpcYYlbf4ouQyDqAry60IwgxHqTbNZWyzlXO
+	w0quxW86lgd/aliUmthiqLFmAAE1I1E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796910189;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=2G6Y8AXYqrkGt3R5Ph40UA2TNAOh5knEzE1filxAT+tu8K7ZhNwoV0+in2eXr6qZvEUECo
+	zmHvIh35o7h7QGBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 16E6213527;
+	Thu, 10 Dec 2026 13:43:09 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id MKbfNWysGmtPRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 13:43:09 +0000
+Date: Thu, 10 Dec 2026 14:43:08 +0100
+Message-ID: <877bhh8d5f.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>,
+	zhanjun@uniontech.com,
+	kernel@uniontech.com
+Subject: Re: [PATCH RFC v2 2/4] ALSA: usb-audio: move fixed mixer range quirks into a table
+In-Reply-To: <20261210-sound-rfc-v2-2-945612822bbf@linux.dev>
+References: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
+	<20261210-sound-rfc-v2-2-945612822bbf@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,133 +120,130 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:39:31 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: A626B1F7C3
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -12.51
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: nau8810: nau8810_set_pll() races with DAPM on
-  NAU8810_PLL_EN
-- [Medium] ASoC: nau8810: nau8810_set_pll() early return leaves PLL_EN
-  disabled
-- [Medium] ASoC: nau8810: nau8810_set_pll() toggles DAPM-owned PLL_EN
-  bit directly
-- [Low] ASoC: nau8810: Fixes trailer cites 04618f0ed2b1 instead of
-  b6970b48e384
---
+On Thu, 10 Dec 2026 05:54:23 +0100,
+Cryolitia PukNgae wrote:
+> 
+> Many USB mixer range quirks in volume_control_quirks() match a device
+> and control name and assign fixed minimum, maximum or resolution
+> values. Adding another such quirk requires another branch.
+> 
+> Represent these corrections as a table of USB IDs, control name
+> patterns and range values. Use glob_match() so that plain names retain
+> exact matching and patterns surrounded by '*' retain the existing
+> substring matching. Keep the first-match order and use a bit mask to
+> specify which values to override.
+> 
+> Leave quirks that require conditions on the reported value in
+> volume_control_quirks(), along with the existing microphone resolution
+> quirk flags. Apply these before looking up the static table.
+> 
+> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+> ---
+>  sound/usb/Kconfig |   1 +
+>  sound/usb/mixer.c | 279 +++++++++++++++++++++++++++++++-----------------------
+>  2 files changed, 159 insertions(+), 121 deletions(-)
+> 
+> diff --git a/sound/usb/Kconfig b/sound/usb/Kconfig
+> index b4588915efa1..8e46bf822e31 100644
+> --- a/sound/usb/Kconfig
+> +++ b/sound/usb/Kconfig
+> @@ -17,6 +17,7 @@ config SND_USB_AUDIO
+>  	select SND_PCM
+>  	select SND_UMP if SND_USB_AUDIO_MIDI_V2
+>  	select BITREVERSE
+> +	select GLOB
+>  	select SND_USB_AUDIO_USE_MEDIA_CONTROLLER if MEDIA_CONTROLLER && (MEDIA_SUPPORT=y || MEDIA_SUPPORT=SND_USB_AUDIO)
+>  	help
+>  	  Say Y here to include support for USB audio and USB MIDI
+> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+> index cbc91746c619..05998d20a2be 100644
+> --- a/sound/usb/mixer.c
+> +++ b/sound/usb/mixer.c
+> @@ -28,6 +28,7 @@
+>   */
+>  
+>  #include <linux/bitops.h>
+> +#include <linux/glob.h>
+>  #include <linux/init.h>
+>  #include <linux/list.h>
+>  #include <linux/log2.h>
+> @@ -53,6 +54,128 @@
+>  #define MAX_ID_ELEMS	256
+>  #define MAX_UNIT_DEPTH	16
+>  
+> +enum {
+> +	USB_MIXER_RANGE_MIN = BIT(0),
+> +	USB_MIXER_RANGE_MAX = BIT(1),
+> +	USB_MIXER_RANGE_RES = BIT(2),
+> +};
+> +
+> +#define USB_MIXER_RANGE_ALL (USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX | USB_MIXER_RANGE_RES)
+> +
+> +struct usb_mixer_range {
+> +	const char *name;	/* ALSA control name pattern */
+> +	unsigned int flags;
+> +	int min, max, res;
+> +};
+> +
+> +struct usb_mixer_range_map {
+> +	u32 usb_id;
+> +	struct usb_mixer_range range;
+> +};
+> +
+> +static const struct usb_mixer_range_map mixer_range_quirks[] = {
+> +	/* M-Audio Fast Track C400 */
+> +	{ USB_ID(0x0763, 0x2030),
+> +	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
+> +	    .min = 0x0000, .max = 0xffff, .res = 0x00e6 } },
+(snip)
 
-commit a703d398476c8cef2bae225584eef0fee648fa00
-Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
+I'd rather factor out those device-specific stuff into another file,
+so that mixer.c becomes more agnostic and serves only for fundamental
+stuff.
 
-> ASoC: nau8810: Turn the PLL on when it is programmed
->
-> Only the PLL DAPM supply sets PLL_EN. With pmdown_time the codec stays
-> powered after a stream on MCLK, so a stream that needs the PLL and
-> starts within pmdown_time runs from a PLL that is off.
->
-> Turn the PLL off while its dividers are written and on afterwards, as
-> nau8822 does since commit aeca8a329502 ("ASoC: nau8822: Add operation
-> for internal PLL off and on").
->
-> Fixes: 04618f0ed2b1 ("ASoC: nau8810: add MCLK support")
-> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+My original plan was to move the code in mixer_quirks.c into
+quirks/*.c with split to each different one, and move
+volume_control_quirks() there, too.
 
-[Severity: Low]
-Should the Fixes tag cite b6970b48e384 ("ASoC: nau8810: Add driver for
-Nuvoton codec chip NAU88C10") instead?  Commit 04618f0ed2b1 ("ASoC:
-nau8810: add MCLK support") only added optional MCLK handling;
-nau8810_set_pll() and the PLL DAPM supply widget were both introduced in
-b6970b48e384.
+(Maybe better with quirk/mixers/* instead of quirks/*, as I have
+ another plan to factor out other quirk code, too, not only about
+ mixer stuff.)
 
-> diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
-> index 311dfa8eea74d..1b462042a1104 100644
-> --- a/sound/soc/codecs/nau8810.c
-> +++ b/sound/soc/codecs/nau8810.c
-> @@ -581,6 +581,7 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
-dai, int pll_id,
->  		pll_param->pll_int, pll_param->pll_frac, pll_param->mclk_scaler,
->  		pll_param->pre_factor);
-> =20
-> +	regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
+The idea to use struct usb_mixer_range looks good.  So it's rather
+about the question of the code organization.
 
-[Severity: Medium]
-Can nau8810_set_pll() race with DAPM on NAU8810_PLL_EN?
 
-nau8810_dapm_widgets[] defines SND_SOC_DAPM_SUPPLY("PLL", ...) on the same
-NAU8810_PLL_EN bit in NAU8810_REG_POWER1 and updates it under
-card->dapm_mutex.  soc_pcm_hw_params() only holds card->pcm_mutex when it
-calls nau8810_set_pll(), while a concurrent DAPM mixer control update only
-holds card->dapm_mutex:
+thanks,
 
-CPU0                            CPU1
-soc_pcm_hw_params()             snd_soc_dapm_put_volsw()
-  lock(&card->pcm_mutex)          lock(&card->dapm_mutex)
-  nau8810_set_pll()               dapm_power_widgets()
-    NAU8810_PLL_EN =3D 0              ...
-    write PLLN, PLLK1               NAU8810_PLL_EN =3D 1  <-- mid-write
-    write PLLK2, PLLK3, MCLKSEL
-    NAU8810_PLL_EN =3D 1  <-- cached no-op
-
-This allows the remaining PLL dividers to be written while the PLL is
-running, and because NAU8810_REG_POWER1 is cached in REGCACHE_RBTREE, the
-final enable becomes a no-op.  In the reverse order, a concurrent DAPM
-power-down can turn NAU8810_PLL_EN back off right after nau8810_set_pll()
-enables it.
-
-[ ... ]
-
-> @@ -597,6 +598,8 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
-dai, int pll_id,
->  		pll_param->mclk_scaler << NAU8810_MCLKSEL_SFT);
->  	regmap_update_bits(map, NAU8810_REG_CLOCK,
->  		NAU8810_CLKM_MASK, NAU8810_CLKM_PLL);
-> +	regmap_update_bits(map, NAU8810_REG_POWER1,
-> +			   NAU8810_PLL_EN, NAU8810_PLL_EN);
-
-[Severity: Medium]
-Does the early return at the start of nau8810_set_pll() still leave
-NAU8810_PLL_EN disabled when reusing cached PLL frequencies?
-
-sound/soc/codecs/nau8810.c:nau8810_set_pll() {
-	if (freq_in =3D=3D pll_param->freq_in &&
-	    freq_out =3D=3D pll_param->freq_out)
-		return 0;
-
-If a client keeps the Playback PCM device open across hw_params() calls, a
-PLL-rate stream caches freq_in and freq_out and stops via hw_free(); once
-pmdown_time expires, DAPM clears NAU8810_PLL_EN without calling
-simple_util_shutdown().  Playing an MCLK-matched rate and then switching
-back to the cached PLL rate within pmdown_time hits this early return, so
-nau8810_pcm_hw_params() selects NAU8810_CLKM_PLL while NAU8810_PLL_EN stays
-0 and DAPM skips the PLL widget because Playback/DAC is already powered,
-leaving the codec with no internal master clock.
-
-Commit "ASoC: nau8810: Turn the PLL off when freq_out is zero" only clears
-the cached frequencies when simple_util_shutdown() runs on PCM close, so
-hw_free() reconfigurations on an open device still hit this.  Enabling
-NAU8810_PLL_EN on a non-zero cache hit or invalidating the cached
-frequencies when the PLL powers off would close this path.
-
-[Severity: Medium]
-Can toggling NAU8810_PLL_EN directly in nau8810_set_pll() leave the PLL
-powered on in standby after DAPM desynchronizes?
-
-After an MCLK stream, starting a PLL-rate stream within pmdown_time sets
-NAU8810_PLL_EN directly here while the DAPM PLL supply widget remains at
-w->power =3D=3D 0 because Playback/DAC is already powered.  When the stream
-stops via hw_free() on an open PCM device and pmdown_time expires,
-dapm_widget_set_peer_power() sees the PLL widget is already at power 0 and
-never clears NAU8810_PLL_EN.
-
-With idle_bias_on =3D 1, the codec then enters SND_SOC_BIAS_STANDBY and gat=
-es
-MCLK off while NAU8810_PLL_EN stays set indefinitely.  Switching back to an
-MCLK rate on the same open device also leaves NAU8810_PLL_EN enabled
-because nau8810_mclk_clkdiv() only updates NAU8810_REG_CLOCK.  Commit
-"ASoC: nau8810: Turn the PLL off when freq_out is zero" only covers the
-PCM close path via simple_util_shutdown(), not hw_free() or rate changes
-on an open device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132317.3605=
-139-1-mehmet.fide@gmail.com?part=3D1
+Takashi
