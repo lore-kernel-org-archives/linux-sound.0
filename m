@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928453;
-	b=s6Sdjn7YQpV6AWZPsxygUkKGYeNGtU/vUwbLpj5aNGurwUUtn/C4xqUMQ4H2NS3FoNN3
-	 GF1RjfVMThET430emEHTqLVdlyvjuZGZXf0gWxdhgJ8xb8xCmTeVchu16Fwgwr8f5CxAl
-	 sLQJNP8zpAkX31bacWpUBDxI7LrEJxJaLvnV2LQk3UwTMfy/fPXWPIoGffH5Q/J6GHMIh
-	 G7dh9eFP6UwQ2dHekKP9bL2IJvX81O0YLUsRDfCeO9ZasDdfsEI8nqAQIRBVPGUNqXpPi
-	 KSlNsKZAGnhVKRkSEEdyddUNpbq8XNVw9LyALVDOLYiz5j/NSBFojUI1gAtjt0wcY5A==
+	t=1796929440;
+	b=xKkRmL0eKfBAiQs3tbEFs3I++jVi+N5TwJ4yfzKgBCQjhJhh9aleMkgbaNR5lOCUaQxS
+	 OUimHG9Y0QhISHzKNGhRbZsRFojmD7JWeCVkrNeVbxByFngA8BlXrZcY8MqUQVnc2UJ1w
+	 GlkUpJ03+LTyqf3vG7zVWxIakt+ufMQ5v/HcwJhlchHcbwdOAwf90tPwkYAWjaA7Sq8Ts
+	 cztqx/zozKOk8Ogun9b2GwaFcpJ6lH8yxE/Gm/Abk4gHc67lAvKTlneTlH/NpQxa74ox/
+	 KkWXTnkBWUCckHhBNFXQj3Bfjv/W5LR85TOD0vCN3bQUFYEewJa+lUnntd4s3pJMZ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928453;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZmNVPDtIHhN5dCdA5OqPllwkkdS9JDDxoLoLZKpctaY=;
-	b=a9vI5kwV7zmxSl+QNSmwJPd9PQJU/ULCe++LUZ1xUUo6/wDmCl3Xsq5N0hbksct+cT56
-	 LCW268wtpXiJcFkcs7sI9N6IpjYXp6l3ZSjxIU8SB0tJF5N/3+56ZnLP4FaZF7cqU7qsg
-	 GgQsUaW0pzriW9Wcu83vAJLUUBLH/Nv6pSR58ZuE5FzWGsW9/P32s1r1KdKi/f9XQYeuV
-	 AypWg0bBUZWRFsnY3vIuB+cPNoqupIgP3aigWnRXemvCjcPGdN6KuKUHC/9J9KDTVXOM7
-	 dyIs6bXEn0Fgy6cYPqbGj65R3ktk/iu2volZZ3/Ts4vLhPObCIAQDfYZlxihDqR3I8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929440;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=DiF7NFGHIztKbc71fQsc4PQkrxDX/eoDPmcx/21YBZU=;
+	b=SVPvttkCdl8thzyR7akk3aM1Da3CDPPgzupJCEpNInb6GPoCxoL5YPTrt+WfLUpwR5BY
+	 rnyHIVY+QFk7cqe6M6Q0CdUdEuvOQbKLA/nqkXi3DIl+npOTU05B6Ppr4As+U2l+42Py1
+	 nkUDpk+y4nGX/PjgHkrMA7f7pG2Q83Pmi+hWv/5pAS+6GB3eEPcJsgoZtd4prEgnalyIJ
+	 PvfRekx8lj4O7+wEfrg+kYweLeeGksL+e04CWCnCudIaAkCHPwgQkFf5r5Z4N+tlfFWtM
+	 Coj0audWeE/AUwIZV4EYPtPGd075l27hKpKduVINFL6fPmDU3CYZPy/VRH1/brMMDng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTWM0I0U;
-	arc=none smtp.remote-ip=95.215.58.46
-Received: from mta1.migadu.com (out-46.mta1.migadu.com [95.215.58.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljJUojoh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5841D606A335
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 18:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5841D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54CA606A338;
+	Thu, 10 Dec 2026 19:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTWM0I0U
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sWOPWPrJw4sE1qJV2Sz6+VnICA7AQRfF2fDmblTpUTg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796928450; v=1; x=1797533250;
- b=JTWM0I0UZn1LtbkGaGE9xytwUbzcobUKUrwPoLJq+g7qDHZ5VmhnBsy3FqDhFteMuLm6QyH6
- W2dcbiKtynfKwFXS+3q2JTVjqudaInopMLUqBVNd2JX/7VeIhTRL4Z0N43hy7sPG8sJSdwyPkMK
- opG5pDe1SYkyXWggOZBKSmrk=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d585b1ea5c02526d;
-	Thu, 10 Dec 2026 18:47:30 +0000
-X-Mizu-Trace-ID: d585b1ea5c02526d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <53704609-d54b-4d83-af71-bde735756501@linux.dev>
-Date: Thu, 10 Dec 2026 19:45:54 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljJUojoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728EA1F0092B;
+	Thu, 10 Dec 2026 19:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929440;
+	bh=DiF7NFGHIztKbc71fQsc4PQkrxDX/eoDPmcx/21YBZU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ljJUojohYazBQeii484l9rwnlowTrz8yper04e2kwsej33dfxDK0zhPsTEBzZtwDV
+	 yTpMp6bmwqXEQLuCgXSdSBmqpTNkBqDMOxdwg5V6zIOUKkmioPafsENVamy99HX8W+
+	 hccFUoPsdtZaiggGeb9dO7JqoiDjsd80dWk6ERotRxOdWcE+ITCRo0+DTMECq7qs9C
+	 ZLkVH3R8KWe3frc5YB3wAQBerTrGDM4VrbjthGyOLnAmgwyl/zsLU7Fc3O5oXSbb0l
+	 DnwTuCY7Wc9QGF6//v9+2RYZztHAaNiicLr9RAYvcMT77CL45ABE7KhKY+yMlv0ZcP
+	 Rbp2nR+4qKkZg==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,102 +49,38 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ASoC: tas2783-sdw: restore speaker volume and amp gain
- on resume
-To: l1a Linux Kernel List <l1a-kernel@proton.me>,
- Lee Mann <leepaulmann@gmail.com>
-Cc: Matthew Schwartz <matthew.schwartz@linux.dev>,
- Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>,
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- Andrey Golovko <andrey.golovko@gmail.com>, linux-sound@vger.kernel.org
-References: <20261209-fix-tas2783-restore-volume-on-resume-v2-1-ea24eb3c55eb@proton.me>
- <20261210071950.259669-1-leepaulmann@gmail.com>
- <52dRVTaN8MRWmIHW2X46TtRhNzBZcG6Z9g-Lbj7vbctRh19aeTUkYAwp0oSjBHnkn58sQKmEipqBTBgcFUoQFI58B3K9H-8ImjJmIbeGtMg=@proton.me>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <52dRVTaN8MRWmIHW2X46TtRhNzBZcG6Z9g-Lbj7vbctRh19aeTUkYAwp0oSjBHnkn58sQKmEipqBTBgcFUoQFI58B3K9H-8ImjJmIbeGtMg=@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+From: Mark Brown <broonie@kernel.org>
+To: Niranjan H Y <niranjan.hy@ti.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ broonie@kernel.org, ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, 
+ perex@perex.cz, tiwai@suse.com, cezary.rojewski@intel.com, 
+ peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
+ kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev, 
+ baojun.xu@ti.com, shenghao-ding@ti.com, sandeepk@ti.com, v-hampiholi@ti.com
+In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+Date: Thu, 10 Dec 2026 19:03:55 +0000
+Message-Id: <179692943508.176092.3930249947870449306.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=310; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=7svaT6tpTepNKZQNPHl5lpe5cgnbh6n/kfvktuF379k=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlvs9mmrfzimzW7X1nHlSWPJ0v3hE+/1BVyVHjF8XGh
+ 3+q5KyY0lHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJaIUz/PeXCznKZPmHjffI
+ rKW367/yV/pryVe+1fryX+TUDZNrmpoM/yN7sgWeb+68/epr5JfUuwqrdi/ZJZlRvo3vrtlDo5d
+ TN/IAAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+>   tac5xx2 driver exposes the max speaker volume to 6dBFS
+> via mixer control "tac<partid> Speaker Volume".
+> Cap the max volume to 0dB to avoid clipping issues.
 
-> Thanks for linking the earlier thread and adding Pierre-Louis and
-> Matthew to Cc — I had missed that discussion before sending v1/v2.
-> 
-> I agree with Pierre-Louis's point about avoiding a parallel shadow
-> copy of registers in the driver if we can keep regmap as the single
-> source of truth instead.
-> 
-> Looking at the current for-linus code and the PX13 firmware binaries
-> (1714-1-0x{8,B}.bin):
-> 
-> - fid 0 (PRAM) and fid 1 (YRAM) are bulk DSP memory blocks, while all
->   remaining blocks (fid 2..51, 1-8 bytes each, including AMP_LEVEL at
->   0x800003 and DVC_LVL at 0x80001a) target Book 0 Pages 0, 1, and
->   0xfd — all of which are already 1-byte registers in
->   tas2783_sdca_mbq_size(), and tas_regmap now has .writeable_reg and
->   .volatile_reg (unlike when b627da430357 was written).
+Sashiko suggests you need a change in q78_write() to actually enforce
+this, that looks valid to me.
 
-I don't have any technical documentation to confirm all this, let's hope
-TI folks chime in.
-
-> - Because the firmware writes some Book 0 / Page 0xfd registers in a
->   specific sequence (and re-writes several registers later in the
->   table), a full regcache_sync() across all Book 0 registers after
->   tas_io_init() still looks risky unless non-control firmware
->   registers are volatile or excluded.
-
-that's a good point that applies to more classic "Initialization Writes"
-used by other drivers/devices. If specific addresses need to be written
-with a specific sequence, it'd also prevent the use of regmap_sync. IIRC
-we have to list all the addresses in regmap by increasing order and I
-presume regmap_sync does follow this order.
-
-That said, those initialization writes have to complete immediately, the
-use of the deferred access and the Function_Busy bit are not allowed in
-the SDCA spec Section 10.2.8.1. If a register access needs to be
-followed by any sort of delay, it'd have to be open-coded.
-
-> One regmap-native option that would handle both per-platform firmware
-> tuning and Matthew's runtime-suspended -EBUSY case without manual
-> shadow fields:
-> 
-> 1. Keep sdw_nwrite_no_pm() for PRAM/YRAM memory blocks and route
->    regmap-writable configuration blocks through regmap_write() during
->    firmware download. On first init (!first_hw_init), regmap learns
->    the firmware's platform-tuned AMP_LEVEL and DVC_LVL values
->    directly.
-
-I like the idea of using the first_hw_init to extract tuned values.
-I wonder though if we can avoid special-casing those two registers, and
-check if any address in the 'firmware download' is part of regmap, using
-something like regmap_reg_in_ranges(). The wording "including AMP_LEVEL
-at 0x800003 and DVC_LVL at 0x80001a" makes me think there are other
-registers that shouldn't rely on sdw_nwrite_no_pm() but regmap_write().
-
-> 2. On subsequent uninitialized re-attach (first_hw_init == true),
->    run TAS2783_SW_RESET, firmware download, and init writes with
->    regcache_cache_bypass(true) while only dropping non-volume stale
->    cache entries (or marking non-control registers volatile), then
->    restore TAS2783_AMP_LEVEL and TAS2783_DVC_LVL back to hardware via
->    regcache_sync_region().
-> 
-> Pierre-Louis, TI folks: would that direction match what you have in
-> mind (and can TI confirm whether AMP_LEVEL/DVC_LVL in the firmware
-> files are meant as initial per-platform defaults that ALSA controls
-> may override, and whether non-PRAM/YRAM blocks are safe to write
-> byte-by-byte via regmap)?
-
-If some registers in regmap are made accessible to userspace/controls,
-there's still an open in my mind on when the value chosen by userspace
-is restored (alsactl, etc) on a reboot.
-
-Could it be that there's a window of time where the tuned value is used
-instead of the user-specified one used at a later point, or worse that
-that user-specified value is overridden on the first_hw_init.
-
-In addition, I am not sure it's a great idea to expose OEM-tuned
-registers to users. That's a sure way to blow your speakers unless you
-really know what you are doing, eh?
+-- 
+Mark Brown <broonie@kernel.org>
