@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903360;
-	b=R5lMX4oj42RPfaLuPs1gy9pXlbaXoLZkHb2LiSKHO9K6bFdwdB8/ZOT+Aqzf9h4tlkCC
-	 hs5ysxvhSMtPksHuz4TvatLipzHGzWLpcI9AxR1/RXzDcKumYtYvbU59MWf24UUl2RPxZ
-	 egN4qXbwWfa1Sm3GMXt6d4F4whtHonFvCBsrcKq0MBqECsJeyi1kMwUpB3ThyMnhteyD2
-	 7VkX7t9MgLl+y0ECEe5bkT2uPf4hhcAKGLf77D0m01HxnVQfHW0dfNmH8qErfE58kbRzC
-	 C2W9JnXge7oFzY6DSTWQ+ZheEii4FMjS/3TJUY1wqTcLO2NhQLtyDYMeykcA+kFGnPQ==
+	t=1796903422;
+	b=TggyvDrHpj56xYGbIOT8CeW0vBm92YCdJVRilDT8L/uOKldiBP9OcgbFCSp8aGOxU4vl
+	 QRlNBlx6Ejt1ou7qrDbEc+TJ16yDFsjEaoTmWjVhU5ptqmA7CIDTucOs4sFEfMCex0JCO
+	 Cx4lHsyZnONIF7Q96I+FEeQWvcj+VjjlIfuMMOJMW5YxXTsXXxlenL92SJn170ZsEYLCP
+	 SmGUM8TCnwKuFx5LYHyuCF6eIdXKKOzh6uUphGrO/AGSr0i1fni+bic/WrdFwA3KOJLRR
+	 iy0FAfqDp/Gyo1Fw2AvqyCdI4iimTupoEqre12YUWnbDKwkcGctEhfeJ5uI4fAmKSjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-	b=MAMstFOedB8i7Wi6N7esyaCG/pQGKqyfoLz7VwHHEjGQaN2Q7FoKL4hqqIK9pVkvN/no
-	 ShTXimG2Cvs2+UQA6U5gE61XobEMjb6qmgu+OdeYupSD2HbWys0aeEclLeQI6ldlpiZWR
-	 qnerHBDtJNtlpis/lzBeRVDsrN3DVJUG/tWWAzrxZFMFLcrYkoL9OzDiPZ6j4avJZQpxk
-	 v1qU5zhFu5ygSvY+IuoMeU9xmjSW2sde0Yw71PjoTbeDDNUcrnDx1e+rGkeCDuIz69imR
-	 onYrW1l8e7LKXo/DAgAy7hk2x/+V69CViAgTHKQ8LMvMdPtvR0Di0i6kqkPIfPuQeqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903422;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
+	b=CpsBJuAv2FV/Ag9C/JKcODtZ2YTYfcCV2KrdnDuBC1eoWYcCyfhvujXqWTXWEWAeAMZ7
+	 n5fgT37TBH8BugaoU220VtA/cYrGCcjDW8sr8cvt4SPYPTPcBAdvMxdOXErLUOp3gi4aQ
+	 avTKQyVjNbbABNJT6tSpIgWOfZsd20mS6inPw5ArPbkHIasmijRGQ1UyKUVlNgdo8tpTR
+	 Li+aIYbFqemc5jnzMaToc8AK9i4SbC6jvePaaz3H7rfLUdUmvoQlRu9q9CKM2tC2e4WTs
+	 oiRO/NFwpI4itrzGenFhLiEtkaMGJczzs2a7vhK6Lb0nwWTrWmGR8tAKEQkd/0GTHew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HlXLjOT2;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF5E606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 11:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF5E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335B4606A681;
+	Thu, 10 Dec 2026 11:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 335B4606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HlXLjOT2
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so490661a12.1
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 03:49:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796903360; x=1797508160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-        b=HlXLjOT2gXjo6G0aPyQ0E41WTxXQbHvngoMjjUMOVm8R8QbFS16VBekB62w6rO1W59
-         O4TvB5ECRJmNvnywmnfCCNCnh2V9NPxs61CWn28gDtf1m7zcy1ZmwNUZ3f2KGGgPP3I1
-         1uQz5ixP+dsJuVK+wSWSV2IaL65RatIdVEJr/inveo+CDFpe74TjPcHeNmz1J2hSFmNZ
-         B3yyui1t4joydqvSpYBDC2NcDNpTcbfR7T5trjATRK1Nzg+ZLfJ80VwVj0H+xwRsVlQZ
-         lchLrNn8PnfGFbbd9da2G7GehVSwjoKWG8r3J6deZUNaf8Cwkww8kUIkmSvyn56mH264
-         K+ZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796903360; x=1797508160;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-        b=uQt0zlH9Km0Take+sZiVEuWdyJW7u5UhIOnOPp5t1WHHvCdkpO+/akrI10E6lZxM7L
-         sKPoC/5SDddnSmU6KKoGou6QWMz58PD0aU4h7vdp/b1L6jU6Ln8WN8hqQgn73Ji3NioC
-         j014sIdk+SeHVzk5SmsoTbeaTK4uD7WbE5sl4zTKj4NmIqf31b+qpih+u23im0mKmDJF
-         vJJ45bEUtDUFTTgz4xRWy/5dTuDkKkcZyB9J5iRcvDpO6IRXKfFPV6SP/X3yXIlslvl5
-         PwOt7EuwOeT58kWFy+URpOwX3EORdrJLerGcbUKQ1odS9aqfF6fYIJLr02SzgnPSvTjt
-         8AyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJz09d+zFavE5763+HQVNLwfQ7WlgLUsWBwGDmfWzlx43gVFqvvH/I3oey+VoXYs0x8dR3P8glh7AMNg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgts6IybF+9f8gheeMLNdMaZvBGThpEaTbnOc8fkT7pwGWdImF
-	UUSpyNxbifnvTv2yZgNuEeIienD6FbDoeyMqNR6ngKK7clzH2Z49EHDI
-X-Gm-Gg: AZFdTZe62i30WlCQ1/goUZgQF+MeCDanHi0zM7tAAkKgcAxkFuu/5/9Zk7M4IxIXkH7
-	vUd8+g3C0x1qa/efrl+cAeejjpVt10f7PJX73qi8pEp1i5MJpjuVG+x4YLtg71DC+UuH1xyiRvj
-	uR7BNzoFfCbuRVYTJFIUQXsNm6P8ZqAe5PPzLUGiOTv91KgD0R9mBnxikIybbVNw7Ip9mkxMzoV
-	AJOGff0FXCOYQx7YTkuZeSRXtyIvDbTo1gcV2p51eTn9PMlpgLwt+sZEyz6vIano5sP4ifuRVuR
-	J+/SXPEVeLn8zrF0uKDQROr7t89VEp1DnIPSonlXvY1SBfRobfNsFPLqD4ofFJKGqZfcnVo/y3r
-	PUE6ZZARUlr02NR/3cDrvXmsnigt9J93XhFVfdyTkL1yj6ZWcCX4nZG8ml/XxS46VfvCFFFWLJx
-	v/BHeLTqEFBTGPna1TkEp5DVG/vS9ZnC2aXCL/kAM0PQFIPr7E9NBTrrc6KjOwjImGXbvs3Chp2
-	ehHiHJvP4ZRzeHfXo1rO4j9bTFX4rpSKohw5AjLScsqpDBHfRDAFN/cGy6aWwCv2sAyI9aPP7pd
-	bZQV4w3WqRR9hbOMt4gmSzZFCkJvCbI6CMyVv42e5ZqCN/hMARbsnQDZKxtgJKlOtk2ShhdEBRh
-	PecjkD6z02rghSWWKPwRreWRCn+oPvIoD5MvDuDZlE9hMo/uwzMr2lYeZqPuwEhKC0Q==
-X-Received: by 2002:a17:90a:e188:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b89cf87d0emr1446997a91.17.1796903359746;
-        Thu, 10 Dec 2026 03:49:19 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58eesm38249895ad.34.2026.12.10.03.49.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:49:19 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Syed Saba Kareem <syed.sabakareem@amd.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	wangdicheng <wangdicheng@kylinos.cn>,
-	Chris Bainbridge <chris.bainbridge@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v5 10/10] ASoC: amd: yc: Simplify component registration
-Date: Thu, 10 Dec 2026 18:48:05 +0700
-Message-ID: <20261210114805.355101-11-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210114805.355101-1-phucduc.bui@gmail.com>
-References: <20261210114805.355101-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5F4061A1A10;
+	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E1F2604ED;
+	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D838111ED1238;
+	Thu, 10 Dec 2026 12:49:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796903413; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
+	b=ISHtMK9HjtSbtI2KSq3TpbOOMicr2I6iztPeMLHC53HELUq1E69uurQBYpLwTYRqC7G+P8
+	aWFU/k2enpOBZLZ9f/XcoxSgjyq1IWawHhk5i09c+IhVNp0Y2ffQLARny6u6utblx3lE+j
+	byRkeQiJhGC0rtKQt32r8hqa2Koaz4uYhCd5mL/H/kf+nuj6WvC2wOJediGjFWVJ2/zhCG
+	7U4SXhWa1D2RCAkwbiwSPm2m58im7JzV9szamP9BaOZHnSKU+il9dVC19fAcEStkHBFoLI
+	ArgoE6tmuOl7V7cbO45WEBzkGgIL3gIb8GQHcNZr05VbqCUnbRFgE9ZAwqundg==
+Date: Thu, 10 Dec 2026 12:49:57 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Abdurrahman Hussain <abdurrahman@nexthop.ai>, Richard Cheng
+ <icheng@nvidia.com>, Andrew Lunn <andrew@lunn.ch>, Rob Herring
+ <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+ <johan@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rhodes
+ <david.rhodes@cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>, Linus Walleij
+ <linusw@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Daniel Scally <djrscally@gmail.com>, Heikki Krogerus
+ <heikki.krogerus@linux.intel.com>, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, Len
+ Brown <lenb@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
+ Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Alison
+ Schofield <alison.schofield@intel.com>, Vishal Verma
+ <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
+ <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Herve Codina
+ <herve.codina@bootlin.com>, Lizhi Hou <lizhi.hou@amd.com>
+Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
+ patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-cxl@vger.kernel.org, Allan Nielsen
+ <allan.nielsen@microchip.com>, Horatiu Vultur
+ <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v14 00/10] lan966x pci device: Add support for SFPs, PCI
+ part
+Message-ID: <20261210124918.3f8dd31d@bootlin.com>
+In-Reply-To: <20261125092240.43499f8f@bootlin.com>
+References: <20261103155540.365294-1-herve.codina@bootlin.com>
+	<20261125092240.43499f8f@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -109,43 +97,224 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Hi Bjorn, Maintainers,
 
-Return the result of devm_snd_soc_register_component() directly
-instead of checking and converting the error to -ENODEV.
+Still no feedback received on this series.
 
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/amd/yc/acp6x-pdm-dma.c | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+If there is anything blocking please let me know in order to move forward.
 
-diff --git a/sound/soc/amd/yc/acp6x-pdm-dma.c b/sound/soc/amd/yc/acp6x-pdm-dma.c
-index 99977b44bc9e..057ac5b35894 100644
---- a/sound/soc/amd/yc/acp6x-pdm-dma.c
-+++ b/sound/soc/amd/yc/acp6x-pdm-dma.c
-@@ -390,16 +390,9 @@ static int acp6x_pdm_audio_probe(struct platform_device *pdev)
- 	if (status)
- 		return status;
- 
--	status = devm_snd_soc_register_component(&pdev->dev,
--						 &acp6x_pdm_component,
--						 &acp6x_pdm_dai_driver, 1);
--	if (status) {
--		dev_err(&pdev->dev, "Fail to register acp pdm dai\n");
--
--		return -ENODEV;
--	}
--
--	return 0;
-+	return devm_snd_soc_register_component(&pdev->dev,
-+					       &acp6x_pdm_component,
-+					       &acp6x_pdm_dai_driver, 1);
- }
- 
- static int acp6x_pdm_resume(struct device *dev)
+Best regards,
+Hervé
+
+
+On Wed, 25 Nov 2026 09:22:40 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
+
+> Hi Bjorn, Maintainers,
+> 
+> Just a gentle ping on this series, as it has been three weeks since it was
+> posted and hasn't received any feedback yet.
+> 
+> Please let me know if any changes or clarifications are needed from my side,
+> or if it looks good to be applied.
+> 
+> Best regards,
+> Hervé
+> 
+> 
+> On Tue,  3 Nov 2026 16:55:06 +0100
+> Herve Codina <herve.codina@bootlin.com> wrote:
+> 
+> > Hi,
+> > 
+> > Previously, I sent a big picture series adding support for SFP ports
+> > available on the LAN966x PCI device [0].
+> > 
+> > In this series patches touch several parts and sub-system in the kernel.
+> > Reviews have be done and it makes sense to split the series and send
+> > parts separately.
+> > 
+> > This current series is the extraction of patches related to issues in
+> > the PCI subsystem. It has to be seen as a continuation of the big
+> > picture series but related to this specific core part.
+> > 
+> > Patches 1 to 6 introduce and use fw_devlink_set_device() in already
+> > existing code. No functional change but the introduction of the
+> > fw_devlink_set_device() wrapper.
+> > 
+> > Patch 7 avoids a dangling pointer.
+> > 
+> > Patches 8 and 9 fix fw_devlink issues specific to PCI and the
+> > device-tree nodes created during enumeration.
+> > 
+> > Patch 10 avoids the usage of np->data and adds guards to prevent
+> > incorrect nodes removal.
+> > 
+> > [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> > 
+> > Best regards,
+> > Hervé
+> > 
+> > Changes:
+> > 
+> > v13 -> v14
+> >   v13: https://lore.kernel.org/all/20261012142826.159178-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.4-rc1
+> > 
+> >   - Patches 1, 2, 6, 8, 9
+> >     Add 'Tested-by: Abdurrahman Hussain'
+> > 
+> >   - Patch 10:
+> >     Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Other patches:
+> >     No changes
+> > 
+> > v12 -> v13
+> >   v12: https://lore.kernel.org/all/20261001142815.277550-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 9
+> >     No changes
+> > 
+> >   - Patch 10
+> >     Split a test condition into two distinct checks as suggested by
+> >     Andy. No functional change but readability improvement. Split done
+> >     in both of_pci_remove_node() and of_pci_remove_host_bridge_node().
+> > 
+> > v11 -> v12
+> >   v11: https://lore.kernel.org/all/20260909080114.591938-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 7
+> >     Add 'Reviewed-by: Bartosz Golaszewski'
+> > 
+> >   - Patches 8 and 9
+> >     No changes
+> > 
+> >   - Patch 10
+> >     Add a NULL check for the retrieved OF node in removal functions to
+> >     avoid any NULL pointer dereferences.
+> >     Robustify the guard setting cset to NULL after freeing it.
+> >     Those issues have been reported by Shashiko:
+> >     https://lore.kernel.org/all/20260909081755.444E91F00A3A@smtp.kernel.org/
+> > 
+> > v10 -> v11
+> >   v10: https://lore.kernel.org/all/20260717145147.823749-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.3-rc1
+> > 
+> >   - Patches 1 to 5
+> >     Add 'Reviewed-by: Richard Cheng'
+> > 
+> >   - Patches 6, 7 and 8
+> >     Add 'Reviewed-by: Richard Cheng'
+> >     Add 'Acked-by: Manivannan Sadhasivam'
+> > 
+> >   - Patch 9
+> >     Add 'Reviewed-by: Richard Cheng'
+> > 
+> >   - Patch 10
+> >     Rework removing np->data usage in the PCI devicetree node creation
+> >     and removal.
+> > 
+> > v9 -> v10
+> >   v9: https://lore.kernel.org/all/20260708100302.517792-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 6
+> >     No changes
+> > 
+> >   - Patch 7
+> >     Clear fwnode->dev also on error path.
+> > 
+> >   - Patch 8
+> >     Clear fwnode->dev also on error path.
+> > 
+> >   - Patch 9
+> >     No changes
+> > 
+> >   - Patch 10 (New patch in v10)
+> >     Guard against node removal with incorrect np->data.
+> > 
+> > v8 -> v9
+> >   v8: https://lore.kernel.org/all/20260630102804.413563-1-herve.codina@bootlin.com/
+> > 
+> >   - Patch 7 (new patch in v9)
+> >     Clear fwnode->dev during root bridge node removal (avoid a dangling
+> >     pointer).
+> > 
+> >   - Patch 8 (patch 7 in v8)
+> >     Clear fwnode->dev during PCI device node removal.
+> > 
+> > v7 -> v8
+> >   v7: https://lore.kernel.org/all/20260511155930.34604-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.2-rc1
+> > 
+> >   - patches 4 and 5
+> >     Add 'Reviewed-by: Andy Shevchenko'
+> > 
+> >   - Other Patches
+> >     No other changes
+> > 
+> > v6 -> v7
+> > 
+> >   Rebase on top of v7.1-rc1
+> > 
+> >   - Patch 1
+> >      Add Cc stable. Needed for patches 11 and 12
+> > 
+> >   - Patches 2 to 5
+> >     No changes
+> > 
+> >   - Patch 6
+> >      Add Cc stable. Needed for patch 13
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Patch 7
+> >      Fix a typo in commit log
+> >      Add Fixes tag + Cc stable
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Patch 8
+> >      Add Fixes tag + Cc stable
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > Older iterations:
+> >   Patches 6 to 13 in the big picture series
+> >   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> > 
+> > Herve Codina (10):
+> >   driver core: fw_devlink: Introduce fw_devlink_set_device()
+> >   drivers: core: Use fw_devlink_set_device()
+> >   pinctrl: cs42l43: Use fw_devlink_set_device()
+> >   cxl/test: Use device_set_node()
+> >   cxl/test: Use fw_devlink_set_device()
+> >   PCI: of: Use fw_devlink_set_device()
+> >   PCI: of: Clear fwnode->dev during root bridge node removal and error
+> >     path
+> >   PCI: of: Set fwnode device of newly created PCI device nodes
+> >   PCI: of: Remove fwnode_dev_initialized() call for a PCI root bridge
+> >     node
+> >   PCI: of: Avoid np->data usage for the node changeset
+> > 
+> >  drivers/base/core.c                      |  4 +-
+> >  drivers/pci/of.c                         | 52 ++++++++++++++++--------
+> >  drivers/pinctrl/cirrus/pinctrl-cs42l43.c |  2 +-
+> >  include/linux/fwnode.h                   |  6 +++
+> >  include/linux/pci.h                      | 11 +++++
+> >  tools/testing/cxl/test/cxl.c             |  4 +-
+> >  6 files changed, 58 insertions(+), 21 deletions(-)
+> >   
+> 
+> 
+> 
+
+
+
 -- 
-2.43.0
-
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
