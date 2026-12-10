@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909919;
-	b=HEHnqPZ8BNRx9uYQExu9WuwCXC25PJVr+Q2VZAvdtucszfCvooq2OE60NSPmTBgZ0qII
-	 6RL6qZMT0L05wjaoaWmyUbu7fOMeUPRPk1zm9O4Ub738iPBoXjkYcVTnwzNgX/1yTTDof
-	 SojxyPb4TP5OVrA9mmGQqhuzX3iYXe4A15XenvTQ3EedaZzh1aGC3Dt8Qg5FtngCjViAw
-	 0K8WhV10oEOSlur+tDH9OAIheuzG6tWMgZzH/hAyARmZkAqvMpDPM253FOmavbbzlqY3H
-	 nQA9JaWR1x0j0MnYuAVcRa6P+uCOKw6i8GGN5PbwBnEI4kSftJPLhh2cAJvSlOjVy8g==
+	t=1796909972;
+	b=N4ydxvXEroh5VOh282FpbbS1gm/IHjxKDkad9592ebyG3p7bLO4tk5k924qSRZwQqJqV
+	 i6KHhhCij9LuCOyxjfBF84YgGPcPbfXhBUgbALjnxt6SAfy4AQdH0KQeZr7mlGWon9e8p
+	 Xh8+Vo3RR30crsb83yVXhpxmRBEj/J2LbK5VWtG4Fuy5ItG0NPBe7kY7aokYNpDZ9PK0F
+	 hpFvWRXf7xVtRF6wE8EE28Idi9Bu92uH2pKn8pBXzZ29978jaEPsP4Q9pRomGT9poM8w2
+	 Q8EqlZLF2eLoN9xS3JJ6KIpFhjxxmSoKfF4uwcBqrvIdXQUw0uAnaRzvmPXKfBWJR8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909972;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EbZK8vwoDyJSez7QzIcKlvgO0h91wogA+MgHyshtdqg=;
-	b=S+eOeWCtqNXt1w1hHhH07T0ewWbgsEYMIpD1d6riB+NbxvPNMcdIOZsiX1Li1ORCfK88
-	 TkMk0u1DQm7ApIeqXvCWHKxY5K9xyDXhLJ3c2ZIzWn0ky/snZEA6+Y8pvXHIZVa77Sw9+
-	 m0bWXg/93fuMkbScghL1jtkKDZygp/1d2QI+0Nd9dOhE6J1FJv/HROnbbw7g6SgBYcXkU
-	 xRUmD5HzOApGS0t/gm/LUMK3JYRFQI/ze4pj/BnVdz+zZewNUTsoMWHyTUTm8XX+boRx+
-	 ugxr0lUm3hNd9vuNBwzeQpfEbW1BpQms9aohFWcTimjM4MTwfiT0+FYj5K2KX5Kr//Q==
+	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
+	b=zBwPOBhgTHHeEI6v2tZ3JCVIRREeCStB+W46kC5d1VAOeZYBKiKEErMttRpW3h5dFGUx
+	 SDBpuHiIIDevLB+q3N4PCjXO7JNHHZkGJt4UrzR+vsoURZRmiFUadW0Ag6g15RjCn5/qo
+	 f0uZFQJLmA4roE4+hTfsXcfxbMcnbkm1vIoBtGYZa16Sk9oOpw5dJhgdWcUsHRtxkIKqQ
+	 YTvOFy1vWVjCmbaYqlseXQyqgdMa2zFz5v1J18bDOvl/pUBTXyglL8xNsje+zL6Wxs3yB
+	 3Dwgot8E2qjy3+rk8Fly17+/39WAPQEwbUNP2OMskNrf9wwZr0c2biPEOsfRpMjFiRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZnX768t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/F5AQLI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C685D606A681;
-	Thu, 10 Dec 2026 13:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C83606A31D;
+	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZnX768t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DE81F00A04;
-	Thu, 10 Dec 2026 13:38:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/F5AQLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB4B1F0092B;
+	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909919;
-	bh=EbZK8vwoDyJSez7QzIcKlvgO0h91wogA+MgHyshtdqg=;
+	s=k20260515; t=1796909971;
+	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BZnX768to+7aSyKou4RrGmxktSh9Ez8Bs3HIXDZUPRPvWKpvdTpi89ynQ7hGYuefO
-	 UR7nKpuSMaPtCBMOZFVn3O5HABRVblLrR1eVLF1Bh8boKuzBseS+oMJeyB5gupCWo4
-	 73WBeYWHkHRS5DhNoY/OFZaMr5GfVuKavhcCNdAMAnhBarRdVhrL2z0WF/kDHtQX1i
-	 c6h9AbmiZfRheDVmvyEX1CBjhADt8NoeHngYmsMcWm61RNO8RgEIDZvzKLfk0PMjph
-	 z18N5D1MuPrEph78Tru5kVAJC6VBqDzRu9j5RMvlV9tdHN0tVdIptmjcjA1Nl2PAEb
-	 +TxxK0TNBSd2A==
-Message-ID: <sashiko-outbox-261173@kernel.org>
+	b=k/F5AQLI5t0t4VA6AmqEkZyYcFxIjFKQhjMBm6R/wHDKxoG+l0InnTQ6avr5yNvkW
+	 gfqOkOOc1nIBQeEavPz+b9qCRiDMzZiXCK0O2JNYk7BHsCJlwjwEObGkAOohHPv6KL
+	 C/kbrSpqhbaIuWIRTj1A/knP7DeRE9k82CmTMeITeOvZoVKm7f4iKDczSLqb+aT068
+	 MVpqNE0G86j1Z1hX4xH2A7K0RYxh6Y7/KU2ZAx9aQoJ27TGnZxrsoKf1kjG0P/m+Ku
+	 iul87qiCYKJhJqXQ99TnoCgLfVJ/3q7dZnQlqju483T7CsL+TpSrwhOEvCDS5OffsG
+	 PIU8/CoVkzi1Q==
+Message-ID: <sashiko-outbox-261175@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] ASoC: nau8810: Turn the PLL off when freq_out is
- zero
+Subject: Re: [PATCH 1/3] ASoC: nau8810: Turn the PLL on when it is
+ programmed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mehmet Fide" <mehmet.fide@gmail.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210132317.3605139-3-mehmet.fide@gmail.com>
+In-Reply-To: <20261210132317.3605139-2-mehmet.fide@gmail.com>
 References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
- <20261210132317.3605139-3-mehmet.fide@gmail.com>
+ <20261210132317.3605139-2-mehmet.fide@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,88 +61,132 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:38:38 +0000
+Date: Thu, 10 Dec 2026 13:39:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ASoC: nau8810: split PLL_EN control desynchronizes PLL state
-  and DAPM
 - [Medium] ASoC: nau8810: nau8810_set_pll() races with DAPM on
   NAU8810_PLL_EN
+- [Medium] ASoC: nau8810: nau8810_set_pll() early return leaves PLL_EN
+  disabled
+- [Medium] ASoC: nau8810: nau8810_set_pll() toggles DAPM-owned PLL_EN
+  bit directly
+- [Low] ASoC: nau8810: Fixes trailer cites 04618f0ed2b1 instead of
+  b6970b48e384
 --
 
-commit 64ba9e31b72483e8d6dde4b2ec8ecc25df931041
+commit a703d398476c8cef2bae225584eef0fee648fa00
 Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-ASoC: nau8810: Turn the PLL off when freq_out is zero
+> ASoC: nau8810: Turn the PLL on when it is programmed
+>
+> Only the PLL DAPM supply sets PLL_EN. With pmdown_time the codec stays
+> powered after a stream on MCLK, so a stream that needs the PLL and
+> starts within pmdown_time runs from a PLL that is off.
+>
+> Turn the PLL off while its dividers are written and on afterwards, as
+> nau8822 does since commit aeca8a329502 ("ASoC: nau8822: Add operation
+> for internal PLL off and on").
+>
+> Fixes: 04618f0ed2b1 ("ASoC: nau8810: add MCLK support")
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-This commit clears NAU8810_PLL_EN and resets the cached PLL input and
-output rates when nau8810_set_pll() is called with freq_out equal to
-zero.
+[Severity: Low]
+Should the Fixes tag cite b6970b48e384 ("ASoC: nau8810: Add driver for
+Nuvoton codec chip NAU88C10") instead?  Commit 04618f0ed2b1 ("ASoC:
+nau8810: add MCLK support") only added optional MCLK handling;
+nau8810_set_pll() and the PLL DAPM supply widget were both introduced in
+b6970b48e384.
 
 > diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
-> index 1b462042a1104..87ff5011b3eaf 100644
+> index 311dfa8eea74d..1b462042a1104 100644
 > --- a/sound/soc/codecs/nau8810.c
 > +++ b/sound/soc/codecs/nau8810.c
-> @@ -568,6 +568,9 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
+> @@ -581,6 +581,7 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
 dai, int pll_id,
+>  		pll_param->pll_int, pll_param->pll_frac, pll_param->mclk_scaler,
+>  		pll_param->pre_factor);
 > =20
->  	if (freq_out =3D=3D 0) {
->  		dev_dbg(nau8810->dev, "PLL disabled\n");
-> +		regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
-> +		pll_param->freq_in =3D 0;
-> +		pll_param->freq_out =3D 0;
->  		return 0;
->  	}
+> +	regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
 
 [Severity: Medium]
-Can splitting NAU8810_PLL_EN control between nau8810_set_pll() and the
-DAPM "PLL" supply widget desynchronize the PLL state?
+Can nau8810_set_pll() race with DAPM on NAU8810_PLL_EN?
 
-Both nau8810_set_pll() and the "PLL" DAPM supply write NAU8810_PLL_EN
-with separate state, and pll_param is only cleared when freq_out is 0.
-On hw_free(), soc_pcm_hw_clean() stops DAPM without set_sysclk(0), so
-after pmdown_time NAU8810_PLL_EN is cleared while pll_param stays set.
+nau8810_dapm_widgets[] defines SND_SOC_DAPM_SUPPLY("PLL", ...) on the same
+NAU8810_PLL_EN bit in NAU8810_REG_POWER1 and updates it under
+card->dapm_mutex.  soc_pcm_hw_params() only holds card->pcm_mutex when it
+calls nau8810_set_pll(), while a concurrent DAPM mixer control update only
+holds card->dapm_mutex:
 
-If that open handle runs an MCLK-matched rate and switches back within
-pmdown_time, nau8810_set_pll() returns early without setting
-NAU8810_PLL_EN and DAPM skips "PLL" because DAC is still on, leaving
-NAU8810_CLKM_PLL selected with the PLL off.
+CPU0                            CPU1
+soc_pcm_hw_params()             snd_soc_dapm_put_volsw()
+  lock(&card->pcm_mutex)          lock(&card->dapm_mutex)
+  nau8810_set_pll()               dapm_power_widgets()
+    NAU8810_PLL_EN =3D 0              ...
+    write PLLN, PLLK1               NAU8810_PLL_EN =3D 1  <-- mid-write
+    write PLLK2, PLLK3, MCLKSEL
+    NAU8810_PLL_EN =3D 1  <-- cached no-op
 
-Conversely, starting a PLL stream within pmdown_time after an MCLK
-stream sets NAU8810_PLL_EN while DAPM sees "PLL" as off, leaving it on
-past standby when the stream stops without set_sysclk(0).
+This allows the remaining PLL dividers to be written while the PLL is
+running, and because NAU8810_REG_POWER1 is cached in REGCACHE_RBTREE, the
+final enable becomes a no-op.  In the reverse order, a concurrent DAPM
+power-down can turn NAU8810_PLL_EN back off right after nau8810_set_pll()
+enables it.
 
-Switching directly from a PLL stream to an MCLK-matched rate also leaves
-NAU8810_PLL_EN set because nau8810_set_sysclk() skips nau8810_set_pll()
-when mclk_freq =3D=3D freq.  Closing a PCM stream during active Digital
-Loopback likewise clears NAU8810_PLL_EN under the active DAPM path.
+[ ... ]
+
+> @@ -597,6 +598,8 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
+dai, int pll_id,
+>  		pll_param->mclk_scaler << NAU8810_MCLKSEL_SFT);
+>  	regmap_update_bits(map, NAU8810_REG_CLOCK,
+>  		NAU8810_CLKM_MASK, NAU8810_CLKM_PLL);
+> +	regmap_update_bits(map, NAU8810_REG_POWER1,
+> +			   NAU8810_PLL_EN, NAU8810_PLL_EN);
 
 [Severity: Medium]
-Can nau8810_set_pll() race with DAPM mixer updates on NAU8810_PLL_EN?
+Does the early return at the start of nau8810_set_pll() still leave
+NAU8810_PLL_EN disabled when reusing cached PLL frequencies?
 
-soc_pcm_close() and soc_pcm_hw_params() call nau8810_set_pll() under
-card->pcm_mutex without card->dapm_mutex, while snd_soc_dapm_put_volsw()
-updates the "PLL" widget under card->dapm_mutex without card->pcm_mutex.
-Because the freq_out =3D=3D 0 path leaves NAU8810_CLKM_PLL set, DAPM can
-re-enable the PLL right after it is disabled and pll_param is zeroed:
+sound/soc/codecs/nau8810.c:nau8810_set_pll() {
+	if (freq_in =3D=3D pll_param->freq_in &&
+	    freq_out =3D=3D pll_param->freq_out)
+		return 0;
 
-CPU0                                CPU1
-soc_pcm_close() [pcm_mutex]
-  ... -> nau8810_set_pll(..., 0)
-    clear NAU8810_PLL_EN
-    pll_param->freq_in =3D 0
-    pll_param->freq_out =3D 0
-                                    snd_soc_dapm_put_volsw() [dapm_mutex]
-                                      dapm_power_widgets()
-                                        check_mclk_select_pll()
-                                        set NAU8810_PLL_EN  <-- PLL back on
+If a client keeps the Playback PCM device open across hw_params() calls, a
+PLL-rate stream caches freq_in and freq_out and stops via hw_free(); once
+pmdown_time expires, DAPM clears NAU8810_PLL_EN without calling
+simple_util_shutdown().  Playing an MCLK-matched rate and then switching
+back to the cached PLL rate within pmdown_time hits this early return, so
+nau8810_pcm_hw_params() selects NAU8810_CLKM_PLL while NAU8810_PLL_EN stays
+0 and DAPM skips the PLL widget because Playback/DAC is already powered,
+leaving the codec with no internal master clock.
 
-The same lack of serialization allows DAPM to re-enable NAU8810_PLL_EN
-while nau8810_set_pll() is mid-update of NAU8810_REG_PLLN and
-NAU8810_REG_PLLK1..3, or clear it right after nau8810_set_pll() enables
-it.
+Commit "ASoC: nau8810: Turn the PLL off when freq_out is zero" only clears
+the cached frequencies when simple_util_shutdown() runs on PCM close, so
+hw_free() reconfigurations on an open device still hit this.  Enabling
+NAU8810_PLL_EN on a non-zero cache hit or invalidating the cached
+frequencies when the PLL powers off would close this path.
+
+[Severity: Medium]
+Can toggling NAU8810_PLL_EN directly in nau8810_set_pll() leave the PLL
+powered on in standby after DAPM desynchronizes?
+
+After an MCLK stream, starting a PLL-rate stream within pmdown_time sets
+NAU8810_PLL_EN directly here while the DAPM PLL supply widget remains at
+w->power =3D=3D 0 because Playback/DAC is already powered.  When the stream
+stops via hw_free() on an open PCM device and pmdown_time expires,
+dapm_widget_set_peer_power() sees the PLL widget is already at power 0 and
+never clears NAU8810_PLL_EN.
+
+With idle_bias_on =3D 1, the codec then enters SND_SOC_BIAS_STANDBY and gat=
+es
+MCLK off while NAU8810_PLL_EN stays set indefinitely.  Switching back to an
+MCLK rate on the same open device also leaves NAU8810_PLL_EN enabled
+because nau8810_mclk_clkdiv() only updates NAU8810_REG_CLOCK.  Commit
+"ASoC: nau8810: Turn the PLL off when freq_out is zero" only covers the
+PCM close path via simple_util_shutdown(), not hw_free() or rate changes
+on an open device.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132317.3605=
-139-1-mehmet.fide@gmail.com?part=3D2
+139-1-mehmet.fide@gmail.com?part=3D1
