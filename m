@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919322;
-	b=sv35e5ksCrg7mp/WohapUDzAu1ObiQm6J1WZtSohbVOqQN+In13arct+PFT2EPsW5uYP
-	 61outVTgWWylPZMcNvzeZKvrXQK0IKPLsl5ljC3B6oAtjI7qIkA9ZYb0PBIOSOqIjazyO
-	 kg5+V40EoEl5lrOILIZDEFudpHPnrLLVBWEUQWqaMqMfbPd8pPzlHVmM0mX4+mOTlkra+
-	 1+MtFv/UkSuJ+MD7Om873gWzxPtC0Wq7KAqUfFIlM83WzFe1ZyILlpPZrdZTdeYRLmnGj
-	 3ixcJxcb3Z54wUfzDSq8A0DwHZ2cbylwKn4ZwEdWpTQe/xv/71V4J3YD/gS3rr7QWiQ==
+	t=1796919431;
+	b=hO6sEHiYCbCIrb8kHNojJ3qaauly0uFJw589W8hl9ZxMywf6lg3ENP+fr7JKVfGUbMJR
+	 KTOdNO49V7avGd283/p+13DeeEW2U+8Eol9fLOut1MR7DQWV4flUgfZ+FME6IkoJdxnER
+	 FvbNPvkRULlYQA6alSjl0v1PjbAiIFNYiMyveT7jNxL1+j2c9AibDJVoKBu+iN0cylqZR
+	 MbKxkMQURgNqBTJU6CcHN5mgFtusKJ+hesVtJcyHv/qU5zBz82sIH+4nlOa6zfjjkU3qU
+	 psaMvU9RmxGLl297lycVGgAxCan9D06Ak5bEdxWT6s31bwomg0i6YhmEWQtVswTZg8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919431;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-	b=Nm69xGj/zuG8tsVCU2pGfGqLOp2KqbngBf0HeJTK67zWFEq3KGasRGTJQ7ZcYd0i3evL
-	 PJRc5RnC0XLh/UiJjyTH8H3MxIppP36pfnA9cJDxMr1Tsnh6ZVmkZvNzFM/AwYqn+wqrJ
-	 GvAyUCXzB5vKJcHrG3Op0sjFbmi7//B8CcBvC00Z6xeVwc0CKbRgJm3vvBB96UNGAI+Ni
-	 y4wfp21latmpLsj4+8nl1KMaQ2S9PpuuAKumevITRKqjl8nRCD482Pa2MrE0nFBQeBKO6
-	 NxHQ5pJphHava0cx7Nn42yNWWtrUR7Dn06WFh7eYRFlHbMRkBIzaz+jvOHD7q7F596A==
+	bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
+	b=zCjJq1BFpZ9hFC2dKpeqUqE2H/cXz6c3OIj5cZHh/oSnSIh5UAt5uEJS9PqnX7utcM/1
+	 7VYkT2fzw4h3qXZ7FMcRAVWzOgXvc76NXhrPvcMNvHmi4lFKJv7uqnSuIAcP9pzZlwmkf
+	 EB53r8oC6Ex2CS89+bnvB5VDqKuSO9XChWWL2csRPrJv8C21m+qDacOOVWe1ZZsi32vXQ
+	 /NBcUTRpqytwmxldhF3X680TdwTN3gtdn6tvpG7zhHLxHK/troYeFP/gLOvFQxp3F0nsq
+	 Mp2uFWlbfifgt5Y2ezG6A38/GlELYAHiKUQsM4QYAgzkMpE49ZdXL9/Xjzuo6dkZmgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvVjwmtk;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b="Pi0Bj7/R";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C61606A32E
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 16:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C61606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5A8606A32D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 16:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5A8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvVjwmtk
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so9783875e9.3
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:15:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Pi0Bj7/R
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so1929479f8f.1
+        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:17:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919321; x=1797524121; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-        b=rvVjwmtkL56GovMIoHgYXf7B6QtXXPLayiEAOqi+Sv3Jr6Wu8hFrnS1z1c1LUsuxiA
-         kvv3XNEnD3xc/GyfXORBGMil5MLAEgmu8E6rHZ8UfFhIyJaJ3EBf5LE1sKynh6jVWWfA
-         2cwvKUE6YHf8hkt6Kywt7tkI3s2SR+uUAylHl63pVBUyDvPyyovGtARHTkdgtDwC16mg
-         hhTJN4EvUKiUiNBvqQjvlykJTTENotKQK8HzB+fO0k4CFcF/gwYaipRgbyMQafN/oDiY
-         rd0HKe62yNOzy5Qu1jSRh4s2WEgIlF/6kl2s2J13yUy91ehWqi828QAsCfEQk8OvJIs+
-         t0tA==
+        d=arduino.cc; s=google; t=1796919430; x=1797524230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
+        b=Pi0Bj7/RhAlO3m+SVvvt0POMcfMCDVt5OrTDtchZ0ZlE7GHw/VF9ekfcGKy+bE05zM
+         Sg9A7XHDk/2BHtQ7Q3HqTyPn3WZvi4+ZMZnCeGdWQ0/sb3Mk+Wux6fotFnO18QykgSFM
+         xrlgtGqLYVm0SwpzToaViedSg9G6Pcu/yFgdg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919321; x=1797524121;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-        b=NL0jZiivN4eg1L3A/Y12Mc7q4hxMFmAJCFwc3zT91buPx/oPJ76R2NDtvpVu93vrDx
-         VF1VsguU08hWBZWUH10EryK3kbnDQyxuUShuaIdfgcKa5egYy/rHn4i1hJo17Ek5peW0
-         tQvsHITooEYDUtjzVdyy96xJoVLNReJv7EM37SANHdbrkRy6HqJ1a8qTLit9HCCDQpJu
-         4GQSit0aatrdaeFOwUoLhvzdeiHC4DQW+aoKNmLn2fzG+Ga7pBrNR6vLahWLXbymqfbd
-         QzYkfEprSAgbn0nVMsmmQa6gU6EAzjTdpszsu6DI8RGq+gm1mNeyZVRY9sVO6rwbodjQ
-         MDFw==
-X-Gm-Message-State: APuU4Z9avidunILP5kdfHw9rRdS+OFaw1voAkxfgopdVnDU/L1jZo+Qv
-	7n2pkKcLXWKumkN+5VyWj1PBq0BAm+vsdTu6hwnFrTrMNjih622jxOx0z7G5XLoBEzo=
-X-Gm-Gg: AZFdTZdyUAdj5CgAz+8pyOXuYSKCeF3kQlAsi6Q+h9mXislejniPhS9qNjOX7myYL8Q
-	tij2eoPC/hAUb3oYcJnQN4LgZRdv2VbOwG3Lp8cAUL8AB37arEUG3JP3+xALaEpbH7PxHvtLfrR
-	7dyIDtkvFbUCb2CXlGCHqjKibwz0IYtMMaQf0bIh4mUYE5nChh5VjRmQaAXiFTEFOW4r5pwRHT/
-	vm0z1BnPuZKKkaGgKR8dsZTW0YjnmbTPXhMggQHiZ09nAYCLw3HbmYXGLsmKkI/SkJaBy5VNkEj
-	zfkWWVvrdaqUyXEYV4X0AQyvOL1JCsLF3vlZ8512pHlXYUgVASKru/GLeHKd+h82iJkA7hRLf46
-	v8XlvOITumBrI+mZDkgzYnsv51zgsOchPeRFXYWRoffHD2zfhEAmdawrXeYR1jb6xKUX5TeKYF2
-	ET0ElOkMOXldERAP+9Zr/En4GN2+gai5qYaEjD0lLwLWtMDC3bMNkTAncilz9Tasnl5okL1Ia2M
-	Kq7i7MgJZ0E6TVGqt0GVzq70RV4ZNSzpCqN3hLzNEPAmudDyeu+mO8cMcQtFa85SEZyewZS4PVX
-	OOrM7Utc0e8FawJCRrs/N2kyteYWc84RIJsNqSf26lU9yTcY3dr2FdsSxISDp2LfPqOvp9ng2v5
-	FH5qTjc/XbQ==
-X-Received: by 2002:a05:600c:83c7:b0:4bc:1ec2:10a3 with SMTP id 5b1f17b1804b1-4bc1ec21176mr34753085e9.14.1796919320568;
-        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268? ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a905444sm41058595e9.0.2026.12.10.08.15.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
-Message-ID: <90f3977a-e7c5-47d4-ae2b-83dd3f169f58@linaro.org>
-Date: Thu, 10 Dec 2026 17:15:19 +0100
+        d=1e100.net; s=20260707; t=1796919430; x=1797524230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
+        b=JbGR15hzgInuiPgnehb/vPOEyH3oDByBHGb8VnOWtN7InkK9H2Ajl3FrHn3qv9qfZT
+         d3WwHCgZ0kQYmVfsyFlpHnGCZIcAJaT0Q9UL8eRMfPCcRD+6k09paJKJeWk6E2LnM96P
+         YWSxpt4ChXkeokY66gi8FK3Ft468eMLKLJOp3LQkQ6uGcLMjGwqSC5uoZpGJEbZZcZTv
+         N99tTdNR3w/E9iprmKPKWZOCSSXT1auFTeiWjuZWm0bKTCQcMJskp37Xed+c+8IgW3B3
+         9/uP94MwQyDW8LCDvTswDps/arRANCEBb1MkyKg3xXXJGG7Bf0ZyIWn1JY+UT28DB2gB
+         Q9AQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/43btmyFjJ6tPHSjvH9kdh3z72JkX/O6l91kDZUnOFBGZ3EjAChyDdU0cZ8eJXlWwu1nPm7OcgOtAuQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRRDzvU6r9+ZRKUXmFYeMYu9qK6K4ikkAusavJwR0kJpl5tiOJ
+	yOIWt3dKjeHzWofs5o3/pPz9j2Ty4yfgROBycFM5VoCMy0/0yf37UI6iipPMk5tzl/Y=
+X-Gm-Gg: AZFdTZeTD8GvFhg57AbBf85Yunowo8EWgRSUP28QzeH4q3lmgJm3TmeddBu6J61BLMo
+	Wm+4fBjQY0nJSKt7d/89JZqKjzTyCa50IZ2978N0brdw9UMSiDwDP+KfqvCdcC+aOQIyi2tsRi6
+	1en/N46bNFGl8LPmd7Dmw81NP7Av9lWQOZWO3XzYf08GEd7/iFrtC1oR7SXW6pqLrdY/ly1ilYw
+	QrUx6HtmsS/MFb/zRLWizaO2ooDj68FgYl/Oh4hUKTsp5osw3fVXzPpkugfKKkdj2aCxrfeCa35
+	cmFNDuYwEw5LiHrBSOGEv+JBzzpqw3i2H1qyg0NNIK0PitgXxhab3eVapBzimOFx6ZdcaU3cNCH
+	OozOdZzK8K2mTAIKQMI2a8q+l7MXLZsSKffoinnPN69HNN9ppRN2RI01dYdeOahpZmnDLXB/n/L
+	PMigl5Rk1qca8+1enINsw5JFxKANq3egClNq9lfIRg/4UwhQdkLXvpNMI8kmMUvjaegcnQ3CbhC
+	UfBnj6luKxTy+UGxKFJaV5KlcAkz/QyGK4WYw4GnUeqrL1iJCCFQtEFaPlh/LJYve+bmeDnzXfu
+	f+AqCFKZ5sdGas1hrLQscZB98neW3FElhfC++XvBibQeDfNObvA1FEHBb/mFWw==
+X-Received: by 2002:a05:6000:1848:b0:48f:d7cd:a5ac with SMTP id ffacd0b85a97d-4e03b2afd2amr13352013f8f.0.1796919429810;
+        Thu, 10 Dec 2026 08:17:09 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338ef7sm14956785f8f.57.2026.12.10.08.17.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:17:09 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: Riccardo Mereu <r.mereu@arduino.cc>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] soc: qcom: apr: zero-initialize the response for packets without payload
+Date: Thu, 10 Dec 2026 17:17:06 +0100
+Message-ID: <20261210161708.642444-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,90 +99,56 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 02/14] ASoC: qcom: sc8280xp: cleanup the WCD headset jack
- on exit
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-2-b90ed214e5f3@linaro.org>
- <sashiko-outbox-261385@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-261385@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 16:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ASoC: qcom: qcom_snd_wcd_jack_cleanup() calls undefined helper
-> --
-> 
-> commit 28278701ae8d0e5e74a20ff8237e6ae2d4766a5f
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
-> 
-> ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit
-> 
-> This commit adds qcom_snd_wcd_jack_cleanup() to detach the WCD headset
-> jack and reset jack_setup, and calls it from sc8280xp_snd_exit() for
-> links using WCD jack setup.
-> 
->> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
->> index 9116297429ec3..5a4c4dd1cb1cc 100644
->> --- a/sound/soc/qcom/common.c
->> +++ b/sound/soc/qcom/common.c
->> @@ -521,6 +521,15 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
->>   }
->>   EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
->>
->> +void qcom_snd_wcd_jack_cleanup(struct snd_soc_pcm_runtime *rtd, bool *jack_setup)
->> +{
->> +	if (qcom_snd_is_wcd_jack_link(rtd))
->> +		qcom_snd_headset_jack_cleanup(rtd);
->> +
->> +	*jack_setup = false;
->> +}
->> +EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_cleanup);
-> 
-> [Severity: High]
-> Is qcom_snd_is_wcd_jack_link() defined anywhere?
-> 
-> It is neither declared nor defined in the tree, which breaks the build
-> whenever CONFIG_SND_SOC_QCOM_COMMON is enabled.  The link matching logic
-> is still open-coded in qcom_snd_wcd_jack_setup() and can be factored out
-> into a shared helper.
-> 
+From: Riccardo Mereu <r.mereu@arduino.cc>
 
-Exact, a change is missing in the previous patch.
+Since packets that are exactly as large as their header are accepted,
+apr_do_rx_callback() and gpr_do_rx_callback() pass such packets to the
+service callback with resp.payload never assigned: it is only set when
+there is a payload. resp is on the stack, so the callback gets an
+uninitialized pointer.
 
-Will fix
+Zero-initialize resp, so the callbacks get a NULL payload for these
+packets.
 
-Neil
+Fixes: 4fca1bf7c924 ("soc: qcom: apr: accept packets without payload")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-243398@kernel.org/
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+---
+Sashiko pointed this out on v1 of "soc: qcom: apr: accept packets
+without payload", but v1 was applied (4fca1bf7c924 in drivers-for-7.5)
+before I sent a v2, so this is a follow-up on top of it.
+
+ drivers/soc/qcom/apr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+index aba7321c61b6..81328ca0d42c 100644
+--- a/drivers/soc/qcom/apr.c
++++ b/drivers/soc/qcom/apr.c
+@@ -200,7 +200,7 @@ static int apr_do_rx_callback(struct packet_router *apr, struct apr_rx_buf *abuf
+ 	struct pkt_router_svc *svc;
+ 	struct apr_device *adev;
+ 	struct apr_driver *adrv = NULL;
+-	struct apr_resp_pkt resp;
++	struct apr_resp_pkt resp = {};
+ 	struct apr_hdr *hdr;
+ 	unsigned long flags;
+ 	void *buf = abuf->buf;
+@@ -271,7 +271,7 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ {
+ 	uint16_t hdr_size, ver;
+ 	struct pkt_router_svc *svc = NULL;
+-	struct gpr_resp_pkt resp;
++	struct gpr_resp_pkt resp = {};
+ 	struct gpr_hdr *hdr;
+ 	unsigned long flags;
+ 	void *buf = abuf->buf;
+
+base-commit: 103bd40a947d14ecf43e248d5538829fbccf7fbc
+prerequisite-patch-id: 0000000000000000000000000000000000000000
+-- 
+2.56.1
+
