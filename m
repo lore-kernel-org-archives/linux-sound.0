@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920333;
-	b=lhgPmDel9WBKmsz10aWV0YNZvDHIh1m29H5y4z5Mwjm3v64TSYgw0+57Q1Op44HjIhLR
-	 aMTNLJlUI5BS1xVgdzVyNcgeB927ECYvJlpdA3J1fAGFa8qV2GzVyNBWUVMcTwZDK2wsa
-	 C7TVI+346KmZjET8LJ0RfY6Ow7lfT6D4lSzgZCo4M7BRWtwGkbk40isUvEyQjrMAtutcV
-	 Aq/U/Z6zxwaJswNZRJxAAuyHS5qNEyhKpw9O5gswoAF38u6WY/8AeXy7x+G37B30LhG/N
-	 DgYtCOCK103AFFDl8lwXq1mUh+0fUJtbZwvEnTMqX/bciBFNKYwtxmwMBoQmu+m8A+g==
+	t=1796920334;
+	b=dQkN0YI+zKFmyJZSLMShXIknzWEdzBpa6S4xUYJVWrsUMNI6xBid5epIMNmT4SVvmUXr
+	 SKSDkqGd9VHcyh8m2aurintp+59YwBex53S46rio70pFSmJJ0yvvyhpLe6w/Ui+BYWG4G
+	 bU9DqWoBHtaBu8Ts6AEY6KtA0uBOpdmIt/LeMZZLHaZk3Ybdj9xfoqyPgkH8BXTXuH/Ye
+	 jbsVAqdJd8HQa3PpufgA6Faj7NJ4VygEk9IRPuzcGQpX9VWhfmSqWiw7O2RJiQtmakpuJ
+	 zbby2FamTRHXs9uerDyp0XVV8Pst6nUpwlelnnwAC7Qsw3DYn7QJ1RQh8Lpvn1EpHyQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920334;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aJ/+Lf0iGE7AJI86umsDXfUYJ66QIF0nuN/zrA1UnNE=;
-	b=uXFgDF2MS1b/H67CCf71FLAw2N/LQZQ212Ukigt3WQaVJ9YRnoGeSX5V4nReqHfTaX1g
-	 75lXR6XIC1/mA0wOKf53c4OIzSAjsAChl8jivS27Nl8YiZULP9DXj86AnivBuvzFJVBKz
-	 pkc45HCq6XZZkGrrJwTm+m0O1BFhOZtZicbfTzFCKHfmeoBxH8GUGasaSPY6YyYjFSxs+
-	 N74qZV+4EuAnGPqLvNFpsdRFDUVuu9FaM9DIlDwlWzx9bBNaDgGiFQn0Uu6S6HEygb/yt
-	 POwDb6Np/mP1828CBFmXpfVGv4CapP/j2NG+YtfFiJQC/Nu4t7cSmLX4yiPvS9cQWRQ==
+	bh=RQFtvIjbWuBHgdcMlTm5TrfLnNntEpyFnf6ttBBp4gA=;
+	b=IV2QE1iyeCRBinK3FULwMAuvrxxKiRrHYVTIYJ504QOw4b7MbD9i8fgUDeKwL1Xh7AbW
+	 p5nz04f2/qVR4fhsXVxMVkdMzyAd862N+OGNuYHzgn3nrZ//IefXDcAUEP1IqjjACRxem
+	 ko35jeKp7XZi8lSV7MEPpHhBsBW7v+gQ6ZRzUc4kvnl2ToxLC5qZ79JFPfbDPdUsCFGmB
+	 tF+IunxSCi++oMSZm5G0w4FspYp8tsTKROlLZNs6YZBQEdV+oczreGkaDikA8cYAJ3+3j
+	 HidmG/quhcZC3YaSxnbHy5d+wDDOjz4Ms8CeQu7p55bmrUlHiUm1kQjyqnQaQHGfu7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK99fOPf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwq6cKJf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF654606A697;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074B5606A32E;
 	Thu, 10 Dec 2026 16:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK99fOPf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwq6cKJf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796920333;
-	b=fduHKACVjkbqseUkR65hirlqPA2uirGJgfvfhqfyBplEacCzig0vWNHMFC3o6F7Brdsq
-	 XDhK/8ZkCcqY1DdGefombPe7haKDGzHsZobUC/wnTrQkXhEx8grQM+HInnqvcXk38HZkd
-	 6KT9kgIZzbVQIUNFLLQvAfsEWjiDbJDVTJ2YUbPa22pITZztJ/Q51tR/C9Azon5Qw/Qol
-	 8Heox68ICr+YljIxXltmTI5sV//hg9I7I4VrX/lbsgfiso1blkWaO6NSQZZp+3IYNCOeV
-	 ma9DSGxJ2j+eIIYEeu+u2c71uEbTSPOBXEHcQWzQzMluVdaukSNrsLa4W3Cp+5i6JsQ==
+	b=WfNrimXas7lT6+2KR6wbgasRCd/tNzK4c8yvqZOWVjz81yn6cSw2osrnH/P9U+2qIcNa
+	 E8/NljoEymo4ge5hqrVpEYtMNG4x4CsCIGvYXj4PwQw6481EQDg5oEZEk8QXI60txCdge
+	 5UlRS8BYC9vZial495ZlBN9/FuCJ+XmlgsDwnq4ca5CMihRZC8pHSc2xrqO/yAhLIOV9D
+	 cHvUSONfh6Cp1hV71sv3oVUVXO5Zju5ZTH/JNBmc28vZ2ZeoOmHq+iFlEvYFy4ABHFHnm
+	 Mlbbe1ZDLKL1FkOwfGpBv94fBbJtDV1E8hIEszQ0bCZDk8Ca1J3+EtCBPtiNxYZqpmA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796920333;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aJ/+Lf0iGE7AJI86umsDXfUYJ66QIF0nuN/zrA1UnNE=;
-	b=qbNaqHhacMgga5DdkxcVfIjRFg0x2lHEMTyGhDe310jxzjlgnagIypc3JbYUSsPbFcCE
-	 VEgCupuhB8U0tigO9zRN9EBiiWbRRS7abMRW+TOadCZsQDgvw7++FAJz34+rzkVPF4Wju
-	 9x7MM6sBo6a49+FQZkAO7OWuOvWL+LziZAx5LjYZ1P1gn9s9FX+RcFF3EqLOk9d/Sw291
-	 73fiHJHecK5FwDLwIt9qYnSIw1786BtihIN4+g37Zr3z5+f82EcGAaBW+EuhL+r1/hAa/
-	 wAqcKbw5wDnQHzx/WpTfk6CmEITUr4Ka1Q3wvlUOa+hEj4EJ032l/0Sj1YGTEgQ4AAQ==
+	bh=RQFtvIjbWuBHgdcMlTm5TrfLnNntEpyFnf6ttBBp4gA=;
+	b=oyncrCc58cBKuYmRtehRB0suqvBxNwB2+wuJLabvxITWdRmyE28QLsp1aCOIgGJLmuw6
+	 UsC1R5XFKY6ovaiQsJ8jnln3ALqN6jGQ9NwEtbCqv4bSK3+enJXVUnfbig3epgZzUOlkj
+	 qeCip+RvDrhwzqNjMRFG5eRx+Od9e6LlPpzvhdWgyt09QS2xJhOD79YeI71+5zwq54YvF
+	 RtP4nwsHBGDpXyay0mumtQPFJnCKty00quOssSOESfDKPrUB95UxXVGUvD4onzl0KlLjf
+	 k8g3YKUbvpnc2IHUhlMsKC7BEOShfYybeO0F1drYWAktn7Fnzb5RB4tGv7d8qJ0NCJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8C87B1F00A1B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1470D1F00936;
 	Thu, 10 Dec 2026 16:32:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796920333;
-	bh=aJ/+Lf0iGE7AJI86umsDXfUYJ66QIF0nuN/zrA1UnNE=;
+	bh=RQFtvIjbWuBHgdcMlTm5TrfLnNntEpyFnf6ttBBp4gA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WK99fOPf9mfQ9X1SkohMwwScQvNnlTPUcuIrv62cXJPRfE8rJagDYfxc3xhV6iNCh
-	 sJO/1JL3ftmosuWwIylw0lKaw4fAp+cWe3+2xIqqdgcyUWlQZ4jbk2mnrLCtJ1V19W
-	 HK9qkeQk3nkbCTLhFWfuAl2XGfg9iAz/oU2M0+sxZ/KSz2TgBMxCf5+nLMWCVYdXYO
-	 Zqi9zZLqhQ/XW2//fBGk6Dvup7Wo49waUtDM7UIczjQQycNO7zHM+HobMoHUnHBztR
-	 vHQwyhqyi7W7XxOfrPB7s+g1zrbRbxNdHU/JS6+00FjDB0ZO6myBCKfB7v9/1Zv3lk
-	 KGLPk30q84y5Q==
+	b=Pwq6cKJfqPG/+M4tiU9j0uROFFQzQGsB4NkOFcC7ZUEPbGUGrDc1sBnapHJPbxSIt
+	 vuC4SYBO2vdUR/T34WD7BNWfcUONXedTalSVwRCoF62d9DUGvTxhz1UqA0rsR1blsf
+	 u+v1rKzcrFAj/ZDKb1F663ikXO89wGef1hOTohJhSIGCRvmL1DLcMBzAV4HtJYlZMn
+	 NWFuiVmmA1EYeXf9eeRhyw97wuZwOtafqqc5G5WAIfuj45OYiMfL/vnsefrVYxa3Dl
+	 Giuvw2WiwV3PdZ1jsjXS/fB0lDxGWbeq03VEs3zaZ4Unq+y6h4UwxVK7xFWKjoFyDF
+	 CDFXKamonfIGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D364521D8;
-	Thu, 10 Dec 2026 16:32:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5A4B6521D1;
+	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
 From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:32:14 -0300
-Subject: [PATCH v2 7/7] ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
+Date: Thu, 10 Dec 2026 13:32:12 -0300
+Subject: [PATCH v2 5/7] ASoC: qcom: sm8250: Pass the codec's SLIMbus
+ channel map to the CPU DAI
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-madera-slimbus-v2-7-dab7c9fbcab1@gmail.com>
+Message-Id: <20261210-madera-slimbus-v2-5-dab7c9fbcab1@gmail.com>
 References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
 In-Reply-To: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -98,11 +99,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=5439;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=3224;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=gnNd3TNw05folewsjGWzBv4NKjX+r/NA23IYSCGutSM=;
- b=sa/CcNjaIyfZdXB5GqfjJOmX5z9iYIqMLM2L9AVPCvIeG9tiC7j9JjbsdTnk+3frqGNcKh3lD
- INXSxMnvgGEDJeCEwt7UUMSNgjQllGx/5jDVIWL/ysc2vVNZjeV84Ny
+ bh=grbHf2LS6ErbWhIi6BYiy9RCD0kABJeaeG4+Ah5l3N4=;
+ b=ZQJJgdzeoqf8Xyvf8wL+NNNEirX0QjDLzge/cNdlXKGMd67fNEx8yLpJeuh9KfZb7r2mPLy2k
+ bx60Ovu+y1KBBeAIfSCumDW8GRRLsd956iQU1i9xNXTgzvrLHou57hZ
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
@@ -113,163 +114,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Fabricio Akio <fabricioakio@gmail.com>
 
-Run SYSCLK of a CS47L35 whose audio is on SLIMbus at 98.304 MHz from
-FLL1, as the vendor kernel does. Start FLL1 from the 32.768 kHz clock on
-MCLK2 when the codec's bias level leaves standby and stop it when it
-returns, as bells does for an Arizona codec, so that the codec runtime
-suspends while idle. The codec's driver gives the FLL the SLIMbus clock
-while a stream is enabled.
+A SLIMbus AFE port is started with the channel numbers its codec uses.
+Read them from the codec DAI in hw_params and set them on the CPU DAI,
+as the SDM845 machine driver does, limited to the stream's channels
+since the port takes its channel count from the map. The port takes one
+map, so a link on which a second codec DAI has one is refused.
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-v2: FLL1 is started and stopped with the codec's bias level, where v1
-started it at the card's setup and left it running, so the codec could
-not runtime suspend. The reference's switch to the SLIMbus clock and the
-framer gear moved to patch 4. The link's exit stops the clocks.
+v2: rebased on "ASoC: qcom: sm8250: support 32-bit MI2S slots", which
+added a hw_params callback: the code is a function it calls for a port
+that is not MI2S. The message says why the map is limited to the
+stream's channels. No other change.
 ---
- sound/soc/qcom/sm8250.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 89 insertions(+), 1 deletion(-)
+ sound/soc/qcom/sm8250.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-index 5dc7d180ef21..c1634668d3f4 100644
+index 89e5259388b9..796dc2e9e63d 100644
 --- a/sound/soc/qcom/sm8250.c
 +++ b/sound/soc/qcom/sm8250.c
-@@ -12,17 +12,22 @@
- #include <linux/soundwire/sdw.h>
- #include <sound/jack.h>
- #include <linux/input-event-codes.h>
-+#include <linux/mfd/madera/core.h>
- #include "qdsp6/q6afe.h"
- #include "common.h"
+@@ -16,6 +16,9 @@
  #include "usb_offload_utils.h"
  #include "sdw.h"
-+#include "../codecs/madera.h"
  
- #define SLIM_MAX_TX_PORTS	16
- #define SLIM_MAX_RX_PORTS	16
-+#define MADERA_MCLK2_RATE	32768
-+#define MADERA_SYSCLK_RATE	98304000
- 
++#define SLIM_MAX_TX_PORTS	16
++#define SLIM_MAX_RX_PORTS	16
++
  struct sm8250_snd_data {
  	bool stream_prepared[AFE_PORT_MAX];
  	struct snd_soc_card *card;
-+	struct snd_soc_component *madera;
- 	struct snd_soc_jack jack;
- 	struct snd_soc_jack usb_offload_jack;
- 	bool usb_offload_jack_setup;
-@@ -57,6 +62,64 @@ static int sm8250_madera_set_channel_map(struct snd_soc_dai *codec_dai)
- 	return ret == -ENOTSUPP ? 0 : ret;
+@@ -131,6 +134,53 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
+ 	return qcom_snd_sdw_startup(substream);
  }
  
-+/*
-+ * The codec's FLL runs from the 32 kHz clock on MCLK2 while the codec is in
-+ * use. The codec's driver gives it the SLIMbus clock while a stream runs.
-+ */
-+static int sm8250_madera_set_bias_level(struct snd_soc_card *card,
-+					struct snd_soc_dapm_context *dapm,
-+					enum snd_soc_bias_level level)
++static int sm8250_slim_hw_params(struct snd_pcm_substream *substream,
++				 struct snd_pcm_hw_params *params)
 +{
-+	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(card);
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++	u32 rx_ch[SLIM_MAX_RX_PORTS], tx_ch[SLIM_MAX_TX_PORTS];
++	u32 rx_ch_cnt = 0, tx_ch_cnt = 0;
++	struct snd_soc_dai *codec_dai;
++	bool mapped = false;
++	int ret, i;
 +
-+	if (!data->madera || snd_soc_dapm_to_dev(dapm) != data->madera->dev)
++	if (cpu_dai->id < SLIMBUS_0_RX || cpu_dai->id > SLIMBUS_6_TX)
 +		return 0;
 +
-+	if (level != SND_SOC_BIAS_PREPARE ||
-+	    snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_STANDBY)
-+		return 0;
++	for_each_rtd_codec_dais(rtd, i, codec_dai) {
++		ret = snd_soc_dai_get_channel_map(codec_dai, &tx_ch_cnt, tx_ch,
++						  &rx_ch_cnt, rx_ch);
++		if (ret == -ENOTSUPP)
++			continue;
++		if (ret)
++			return ret;
 +
-+	return snd_soc_component_set_pll(data->madera, MADERA_FLL1_REFCLK,
-+					 MADERA_FLL_SRC_MCLK2,
-+					 MADERA_MCLK2_RATE, MADERA_SYSCLK_RATE);
-+}
++		/* The AFE port takes one map */
++		if (mapped) {
++			dev_err(rtd->dev,
++				"More than one codec with a SLIMbus channel map\n");
++			return -EINVAL;
++		}
++		mapped = true;
 +
-+static int sm8250_madera_set_bias_level_post(struct snd_soc_card *card,
-+					     struct snd_soc_dapm_context *dapm,
-+					     enum snd_soc_bias_level level)
-+{
-+	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(card);
++		/* The AFE port takes its channel count from the map */
++		rx_ch_cnt = min(rx_ch_cnt, params_channels(params));
++		tx_ch_cnt = min(tx_ch_cnt, params_channels(params));
 +
-+	if (!data->madera || snd_soc_dapm_to_dev(dapm) != data->madera->dev)
-+		return 0;
-+
-+	if (level != SND_SOC_BIAS_STANDBY)
-+		return 0;
-+
-+	return snd_soc_component_set_pll(data->madera, MADERA_FLL1_REFCLK,
-+					 MADERA_FLL_SRC_MCLK2,
-+					 MADERA_MCLK2_RATE, 0);
-+}
-+
-+static void sm8250_madera_stop_clocks(struct snd_soc_card *card)
-+{
-+	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(card);
-+
-+	/* The bias level callbacks read data->madera under this lock */
-+	snd_soc_dapm_mutex_lock(card);
-+
-+	if (data->madera) {
-+		snd_soc_component_set_sysclk(data->madera, MADERA_CLK_SYSCLK_1,
-+					     MADERA_CLK_SRC_FLL1, 0,
-+					     SND_SOC_CLOCK_IN);
-+		snd_soc_component_set_pll(data->madera, MADERA_FLL1_REFCLK,
-+					  MADERA_FLL_SRC_NONE, 0, 0);
-+		data->madera = NULL;
++		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
++			ret = snd_soc_dai_set_channel_map(cpu_dai, 0, NULL,
++							  rx_ch_cnt, rx_ch);
++		else
++			ret = snd_soc_dai_set_channel_map(cpu_dai, tx_ch_cnt,
++							  tx_ch, 0, NULL);
++		if (ret && ret != -ENOTSUPP)
++			return ret;
 +	}
 +
-+	snd_soc_dapm_mutex_unlock(card);
++	return 0;
 +}
 +
- static struct snd_soc_dai *sm8250_madera_dai(struct snd_soc_pcm_runtime *rtd)
+ static int sm8250_snd_hw_params(struct snd_pcm_substream *substream,
+ 				struct snd_pcm_hw_params *params)
  {
- 	struct snd_soc_dai *codec_dai;
-@@ -72,7 +135,27 @@ static struct snd_soc_dai *sm8250_madera_dai(struct snd_soc_pcm_runtime *rtd)
- static int sm8250_madera_init(struct snd_soc_pcm_runtime *rtd,
- 			      struct snd_soc_dai *codec_dai)
- {
--	return sm8250_madera_set_channel_map(codec_dai);
-+	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	int ret;
-+
-+	ret = sm8250_madera_set_channel_map(codec_dai);
-+	if (ret)
-+		return ret;
-+
-+	/* Once for the codec, whichever of its links comes first */
-+	if (data->madera)
-+		return 0;
-+
-+	ret = snd_soc_component_set_sysclk(codec_dai->component,
-+					   MADERA_CLK_SYSCLK_1,
-+					   MADERA_CLK_SRC_FLL1,
-+					   MADERA_SYSCLK_RATE, SND_SOC_CLOCK_IN);
-+	if (ret)
-+		return ret;
-+
-+	data->madera = codec_dai->component;
-+
-+	return 0;
- }
+@@ -140,7 +190,7 @@ static int sm8250_snd_hw_params(struct snd_pcm_substream *substream,
  
- static int sm8250_snd_init(struct snd_soc_pcm_runtime *rtd)
-@@ -110,6 +193,9 @@ static void sm8250_snd_exit(struct snd_soc_pcm_runtime *rtd)
- 	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	clk_id = sm8250_mi2s_bclk_id(cpu_dai->id);
+ 	if (clk_id < 0)
+-		return 0;
++		return sm8250_slim_hw_params(substream, params);
  
-+	if (sm8250_madera_dai(rtd))
-+		sm8250_madera_stop_clocks(rtd->card);
-+
- 	if (cpu_dai->id == USB_RX)
- 		qcom_snd_usb_offload_jack_remove(rtd,
- 						 &data->usb_offload_jack_setup);
-@@ -317,6 +403,8 @@ static int sm8250_platform_probe(struct platform_device *pdev)
- 
- 	card->driver_name = of_device_get_match_data(dev);
- 	sm8250_add_be_ops(card);
-+	card->set_bias_level = sm8250_madera_set_bias_level;
-+	card->set_bias_level_post = sm8250_madera_set_bias_level_post;
- 	return devm_snd_soc_register_card(dev, card);
- }
- 
+ 	/* The DSP clocks out whole slots, so use the physical sample width */
+ 	bclk = snd_soc_calc_bclk(params_rate(params),
 
 -- 
 2.56.1
