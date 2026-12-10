@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903422;
-	b=TggyvDrHpj56xYGbIOT8CeW0vBm92YCdJVRilDT8L/uOKldiBP9OcgbFCSp8aGOxU4vl
-	 QRlNBlx6Ejt1ou7qrDbEc+TJ16yDFsjEaoTmWjVhU5ptqmA7CIDTucOs4sFEfMCex0JCO
-	 Cx4lHsyZnONIF7Q96I+FEeQWvcj+VjjlIfuMMOJMW5YxXTsXXxlenL92SJn170ZsEYLCP
-	 SmGUM8TCnwKuFx5LYHyuCF6eIdXKKOzh6uUphGrO/AGSr0i1fni+bic/WrdFwA3KOJLRR
-	 iy0FAfqDp/Gyo1Fw2AvqyCdI4iimTupoEqre12YUWnbDKwkcGctEhfeJ5uI4fAmKSjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903422;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=CpsBJuAv2FV/Ag9C/JKcODtZ2YTYfcCV2KrdnDuBC1eoWYcCyfhvujXqWTXWEWAeAMZ7
-	 n5fgT37TBH8BugaoU220VtA/cYrGCcjDW8sr8cvt4SPYPTPcBAdvMxdOXErLUOp3gi4aQ
-	 avTKQyVjNbbABNJT6tSpIgWOfZsd20mS6inPw5ArPbkHIasmijRGQ1UyKUVlNgdo8tpTR
-	 Li+aIYbFqemc5jnzMaToc8AK9i4SbC6jvePaaz3H7rfLUdUmvoQlRu9q9CKM2tC2e4WTs
-	 oiRO/NFwpI4itrzGenFhLiEtkaMGJczzs2a7vhK6Lb0nwWTrWmGR8tAKEQkd/0GTHew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796903463;
+	b=3aBDAqPNqi57JW8skafYfqBohudwYsAM2h/6VTsehOfeiFHuK9fvTxekHCvnKDgXMoGB
+	 rp+bHJGYc4KLttxGhnygNaODQIbeUTGRzKp+R5CZB8o0IUz8f1ev5GaeS+iZha8CMcP8J
+	 hAnxVGvYTVdIxKwPRghjbEiS1dvxDcJzvUh56MMW6+914qgZ3FlQ0PeEr/wu8w33zGaAU
+	 BU0Fqgc8omSzwTtJ3pE7gkcUOFdW1gHV6pnzX53wDcIXKT7xCfBkdp5E6/wTxP6b1cYWO
+	 VOkou95dQNDxlvXc1lAPouTCNAAVytut26kgQw4i2jVN1JZXIt7np8HS4kdDtGbK0ag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903463;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gqrdL2tz7O4D5ArbVTjsLiQEfGAnZ5b5xBEbjtv4J/I=;
+	b=FjmWvaQPJR1Qf8qkXhs7zC2D1lN+KSzigotc6NRFKgMO8+pV7D50YrD0hO+iCJ1hPo2W
+	 DcE7q7/luB0NXaWZwSRzEoSmj33j1n2tzcZPYMlIc2ZVy1dfiRZgz5RKjsPT7HVewNVx3
+	 t35JtojyUIhHF8s+DowyViW21AB8bQnTNX3Qox7yEREWq8H9Jtp026AvGIqSkiWOaYbVP
+	 05OTISOLqBsb9ubqjhXfhDctNdGlK0r6GAYYKhIGB5NpEycPW6nVBoPXEC3/PQzULR26R
+	 7Bt4HD0S2QVzwaTn3vXw+1TN4xmA7g2zAeBGL9BiwiihJito1IV6euuNq+ZIYIQZG2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzsDdAS9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7917C606A31A;
+	Thu, 10 Dec 2026 11:51:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzsDdAS9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796903463;
+	b=engUdeRbeY+qT3CvAgwOgm12//IEhtayxw4akr/whHkIRtSKhhhEZTHLh4LZavwqBNgS
+	 Gf+HP22T+1Psb0r1WE3mUl49Y+tZCQya5m3Fl4sFn7aCXRzTUqh0W658O5KbrUOc0Vo7K
+	 hr4zsQCnzOuJ+rGVAIH1K8MZT372MTqK3ha15/cMZK+MihmUiNxLX+nzYgoZQOGgpGQiq
+	 P30kZdIKgWQozE8nki27ALnxxM9goz1o493SrHDU/3QUE1DU6quv83p4UKD9OFnlzBNrB
+	 3rR1PkpwVshz0UXlRjP/K0tLhf7jZx5jhpPysEu4jgogltLUKDUFIQT4z3dgVI/k6EQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796903463;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gqrdL2tz7O4D5ArbVTjsLiQEfGAnZ5b5xBEbjtv4J/I=;
+	b=UECRuC4dCZANdMgDPOiUJoJHUmZMyzb4goPazFl6FJ8XqFyY/IZI0S2bLHxr74PY6phQ
+	 vzBt0fsRbm/SDGbkMo633my72A0y0ONhMAH7AV0YTa0tOmxTTpLoqyf5+T2KUg0fQ6tcH
+	 W4VdVkzCSOwKUIRztZipBgmK4eY6qAtrp6nX538AN1iO5uqRmRyWAJvkaQy4f2v/E7PkZ
+	 XEWKpuB/Syzy5ajAae8iAB+OcFpidFcyBnHSlUYAjQ6hdznjry4R5FsW9Ed7BeZw08sew
+	 JEzSXTnG+SVZoC57M1WRnY2EBc+4IceQTPrNbAiKExoaXimBLihO9zP+qayrdaHOOEQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335B4606A681;
-	Thu, 10 Dec 2026 11:50:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 335B4606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5F4061A1A10;
-	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E1F2604ED;
-	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D838111ED1238;
-	Thu, 10 Dec 2026 12:49:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796903413; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=ISHtMK9HjtSbtI2KSq3TpbOOMicr2I6iztPeMLHC53HELUq1E69uurQBYpLwTYRqC7G+P8
-	aWFU/k2enpOBZLZ9f/XcoxSgjyq1IWawHhk5i09c+IhVNp0Y2ffQLARny6u6utblx3lE+j
-	byRkeQiJhGC0rtKQt32r8hqa2Koaz4uYhCd5mL/H/kf+nuj6WvC2wOJediGjFWVJ2/zhCG
-	7U4SXhWa1D2RCAkwbiwSPm2m58im7JzV9szamP9BaOZHnSKU+il9dVC19fAcEStkHBFoLI
-	ArgoE6tmuOl7V7cbO45WEBzkGgIL3gIb8GQHcNZr05VbqCUnbRFgE9ZAwqundg==
-Date: Thu, 10 Dec 2026 12:49:57 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Abdurrahman Hussain <abdurrahman@nexthop.ai>, Richard Cheng
- <icheng@nvidia.com>, Andrew Lunn <andrew@lunn.ch>, Rob Herring
- <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rhodes
- <david.rhodes@cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>, Linus Walleij
- <linusw@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Daniel Scally <djrscally@gmail.com>, Heikki Krogerus
- <heikki.krogerus@linux.intel.com>, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, Len
- Brown <lenb@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
- Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Alison
- Schofield <alison.schofield@intel.com>, Vishal Verma
- <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
- <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Herve Codina
- <herve.codina@bootlin.com>, Lizhi Hou <lizhi.hou@amd.com>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
- patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-cxl@vger.kernel.org, Allan Nielsen
- <allan.nielsen@microchip.com>, Horatiu Vultur
- <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v14 00/10] lan966x pci device: Add support for SFPs, PCI
- part
-Message-ID: <20261210124918.3f8dd31d@bootlin.com>
-In-Reply-To: <20261125092240.43499f8f@bootlin.com>
-References: <20261103155540.365294-1-herve.codina@bootlin.com>
-	<20261125092240.43499f8f@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by smtp.kernel.org (Postfix) with ESMTPS id 985701F0092B;
+	Thu, 10 Dec 2026 11:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903463;
+	bh=gqrdL2tz7O4D5ArbVTjsLiQEfGAnZ5b5xBEbjtv4J/I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OzsDdAS99NO1Cs6RxcvA02UACj7CX9tETlyNhCcsq1H9gLdgE22Zfc+ftkaCpd2fN
+	 358VL9a9aDcEMTPIk5eSngM40Gg9YJzf5h67IJ5zjDyuK/mL2C0LZY9pm/22dv0VyL
+	 xx+8EKx+E5cxTmEH+0o4ddHjMb+E4cj7vCGOlqQZ0QTeGQfiEj7s07/HVSLl1Etkx4
+	 4Wuyh8pdzyw3tcRoS9RZup8eF/zXm8XSN8FqEbna8g+j9Vq9KiCxh+DmwKiGcSpoKd
+	 6xdmziUZlxf7EQYgX3K6WRds/kB6iI/Qws1PstGEsiJQMUMDiBiNmofoeqHpg1tlWC
+	 BNgkXFCTHRhCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ED9F551FB4;
+	Thu, 10 Dec 2026 11:51:01 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 11:51:01 +0000
+Subject: [PATCH] ASoC: soc-card: Cancel the deferred resume work when
+ unbinding the card
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -97,224 +83,97 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-asoc-resume-cancel-v1-1-4c18ec211ad4@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACSSGmsC/yXMQQrCQAxG4auUrA3MBKviVcTFmP7ViE5lYqVQe
+ veOuvwW783kKAanYzNTwcfchlwRNw3pLeUr2LpqkiC7KDFw8kG5wMcnWFNWPDj0rSTZbw9dG6m
+ Gr4Lept/0dP7bx8sd+v6eaFlWFHZQkHYAAAA=
+X-Change-ID: 20261210-asoc-resume-cancel-0f52a2748d51
+To: broonie@kernel.org, lgirdwood@gmail.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ perex@perex.cz, tiwai@suse.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903460; l=2597;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=knOimejFWlPdpf3pfhvaKaPC2Fwo85zffayAUTEddVM=;
+ b=+Z+bPcorqg7OKYxNpsIYFWycHRSCaktKuL4Sd4iJolM/qY4e0jr9bR1PW1pzQwCCpO4La7Cyg
+ GVhNp3UNRy1CqbK3iAl2zpLyq49xhqhxL2sgngh4IY5exUoyqKYCtC8
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-Hi Bjorn, Maintainers,
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Still no feedback received on this series.
+snd_soc_resume() does the actual resume of an instantiated card in
+card->deferred_resume_work:
 
-If there is anything blocking please let me know in order to move forward.
+	if (!schedule_work(&card->deferred_resume_work))
 
-Best regards,
-Hervé
+The work powers the card up, resumes the components, calls the machine
+driver's resume_post callback and syncs DAPM. Nothing waits for it when
+the card is unbound. snd_soc_card_unbind() calls the dai_link exit
+callbacks, removes the components and frees the snd_card, so if the
+card is unbound right after a system resume, while the work is still
+queued or running, the work uses a card that is being torn down and a
+snd_card that has been freed.
 
+Cancel pending deferred resume work and wait for any running instance
+in snd_soc_card_unbind(), before tearing down the card's resources.
+Do this after clearing card->instantiated and only for an instantiated
+card, since the work is initialized during card binding.
 
-On Wed, 25 Nov 2026 09:22:40 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+Found while looking into Sashiko's review of the rt5651 jack detection
+teardown.
 
-> Hi Bjorn, Maintainers,
-> 
-> Just a gentle ping on this series, as it has been three weeks since it was
-> posted and hasn't received any feedback yet.
-> 
-> Please let me know if any changes or clarifications are needed from my side,
-> or if it looks good to be applied.
-> 
-> Best regards,
-> Hervé
-> 
-> 
-> On Tue,  3 Nov 2026 16:55:06 +0100
-> Herve Codina <herve.codina@bootlin.com> wrote:
-> 
-> > Hi,
-> > 
-> > Previously, I sent a big picture series adding support for SFP ports
-> > available on the LAN966x PCI device [0].
-> > 
-> > In this series patches touch several parts and sub-system in the kernel.
-> > Reviews have be done and it makes sense to split the series and send
-> > parts separately.
-> > 
-> > This current series is the extraction of patches related to issues in
-> > the PCI subsystem. It has to be seen as a continuation of the big
-> > picture series but related to this specific core part.
-> > 
-> > Patches 1 to 6 introduce and use fw_devlink_set_device() in already
-> > existing code. No functional change but the introduction of the
-> > fw_devlink_set_device() wrapper.
-> > 
-> > Patch 7 avoids a dangling pointer.
-> > 
-> > Patches 8 and 9 fix fw_devlink issues specific to PCI and the
-> > device-tree nodes created during enumeration.
-> > 
-> > Patch 10 avoids the usage of np->data and adds guards to prevent
-> > incorrect nodes removal.
-> > 
-> > [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Best regards,
-> > Hervé
-> > 
-> > Changes:
-> > 
-> > v13 -> v14
-> >   v13: https://lore.kernel.org/all/20261012142826.159178-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.4-rc1
-> > 
-> >   - Patches 1, 2, 6, 8, 9
-> >     Add 'Tested-by: Abdurrahman Hussain'
-> > 
-> >   - Patch 10:
-> >     Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Other patches:
-> >     No changes
-> > 
-> > v12 -> v13
-> >   v12: https://lore.kernel.org/all/20261001142815.277550-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Split a test condition into two distinct checks as suggested by
-> >     Andy. No functional change but readability improvement. Split done
-> >     in both of_pci_remove_node() and of_pci_remove_host_bridge_node().
-> > 
-> > v11 -> v12
-> >   v11: https://lore.kernel.org/all/20260909080114.591938-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 7
-> >     Add 'Reviewed-by: Bartosz Golaszewski'
-> > 
-> >   - Patches 8 and 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Add a NULL check for the retrieved OF node in removal functions to
-> >     avoid any NULL pointer dereferences.
-> >     Robustify the guard setting cset to NULL after freeing it.
-> >     Those issues have been reported by Shashiko:
-> >     https://lore.kernel.org/all/20260909081755.444E91F00A3A@smtp.kernel.org/
-> > 
-> > v10 -> v11
-> >   v10: https://lore.kernel.org/all/20260717145147.823749-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.3-rc1
-> > 
-> >   - Patches 1 to 5
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patches 6, 7 and 8
-> >     Add 'Reviewed-by: Richard Cheng'
-> >     Add 'Acked-by: Manivannan Sadhasivam'
-> > 
-> >   - Patch 9
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patch 10
-> >     Rework removing np->data usage in the PCI devicetree node creation
-> >     and removal.
-> > 
-> > v9 -> v10
-> >   v9: https://lore.kernel.org/all/20260708100302.517792-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 6
-> >     No changes
-> > 
-> >   - Patch 7
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 8
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 9
-> >     No changes
-> > 
-> >   - Patch 10 (New patch in v10)
-> >     Guard against node removal with incorrect np->data.
-> > 
-> > v8 -> v9
-> >   v8: https://lore.kernel.org/all/20260630102804.413563-1-herve.codina@bootlin.com/
-> > 
-> >   - Patch 7 (new patch in v9)
-> >     Clear fwnode->dev during root bridge node removal (avoid a dangling
-> >     pointer).
-> > 
-> >   - Patch 8 (patch 7 in v8)
-> >     Clear fwnode->dev during PCI device node removal.
-> > 
-> > v7 -> v8
-> >   v7: https://lore.kernel.org/all/20260511155930.34604-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.2-rc1
-> > 
-> >   - patches 4 and 5
-> >     Add 'Reviewed-by: Andy Shevchenko'
-> > 
-> >   - Other Patches
-> >     No other changes
-> > 
-> > v6 -> v7
-> > 
-> >   Rebase on top of v7.1-rc1
-> > 
-> >   - Patch 1
-> >      Add Cc stable. Needed for patches 11 and 12
-> > 
-> >   - Patches 2 to 5
-> >     No changes
-> > 
-> >   - Patch 6
-> >      Add Cc stable. Needed for patch 13
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 7
-> >      Fix a typo in commit log
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 8
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > Older iterations:
-> >   Patches 6 to 13 in the big picture series
-> >   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Herve Codina (10):
-> >   driver core: fw_devlink: Introduce fw_devlink_set_device()
-> >   drivers: core: Use fw_devlink_set_device()
-> >   pinctrl: cs42l43: Use fw_devlink_set_device()
-> >   cxl/test: Use device_set_node()
-> >   cxl/test: Use fw_devlink_set_device()
-> >   PCI: of: Use fw_devlink_set_device()
-> >   PCI: of: Clear fwnode->dev during root bridge node removal and error
-> >     path
-> >   PCI: of: Set fwnode device of newly created PCI device nodes
-> >   PCI: of: Remove fwnode_dev_initialized() call for a PCI root bridge
-> >     node
-> >   PCI: of: Avoid np->data usage for the node changeset
-> > 
-> >  drivers/base/core.c                      |  4 +-
-> >  drivers/pci/of.c                         | 52 ++++++++++++++++--------
-> >  drivers/pinctrl/cirrus/pinctrl-cs42l43.c |  2 +-
-> >  include/linux/fwnode.h                   |  6 +++
-> >  include/linux/pci.h                      | 11 +++++
-> >  tools/testing/cxl/test/cxl.c             |  4 +-
-> >  6 files changed, 58 insertions(+), 21 deletions(-)
-> >   
-> 
-> 
-> 
+Fixes: 6ed2597883b1 ("ALSA: ASoC: Don't block system resume")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Compile tested on x86_64 (W=1 and sparse, no new warnings). The race
+comes from reading the code; I haven't reproduced it.
+---
+ sound/soc/soc-card.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+index e858e91aee40..927e87d7fe3f 100644
+--- a/sound/soc/soc-card.c
++++ b/sound/soc/soc-card.c
+@@ -97,8 +97,14 @@ static void snd_soc_card_resume_init(struct snd_soc_card *card)
+ 	/* deferred resume work */
+ 	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
+ }
++
++static void snd_soc_card_resume_cancel(struct snd_soc_card *card)
++{
++	cancel_work_sync(&card->deferred_resume_work);
++}
+ #else
+ static inline void snd_soc_card_resume_init(struct snd_soc_card *card) { }
++static inline void snd_soc_card_resume_cancel(struct snd_soc_card *card) { }
+ #endif /* CONFIG_PM_SLEEP */
+ 
+ static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
+@@ -893,6 +899,12 @@ void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
+ 	if (snd_soc_card_is_instantiated(card)) {
+ 		card->instantiated = false;
+ 
++		/*
++		 * Cancel pending resume work and wait for any running instance
++		 * before tearing down the card and its components.
++		 */
++		snd_soc_card_resume_cancel(card);
++
+ 		snd_soc_remove_device_links(card);
+ 
+ 		snd_soc_card_cleanup_resources(card);
 
 
 
--- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+
