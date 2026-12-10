@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916280;
-	b=wqPol07QZZRbl/JRgkVBRp4OkfR7TnHLeYyWfV3O6K7LzRD68kEo7+zgeS6Kl7zq6b6s
-	 x5NN5Tr1ts0xWdrfjdzQRAirl3T1UtrDoKubxtg6wvxnHMP0GosoKVkdvvT26wsgRygCZ
-	 CFlUMiJ2I1qQ+XUzwb0sUhOnWiQHsfZCCmOEJgN3SjVNEopUG2TQQW77t2mdG5UpB6MMi
-	 Cxm81ZNl3GeT5exTTSAFS4mG3MFfVDhJ1BB5ipNyhhI0D7U7ssyQYRjnWOhjbDyCdudmC
-	 bky2lWkTQmb2ksBGxPJgQ+yxdhttV7AFXyVIHfE68onqd5PDNufhO87N7CK/cOrIgfg==
+	t=1796916401;
+	b=xfHJWtp993sdbv0/1aJmXXsA8pzIU02xn3MV30o87NfIaA8HZD9p/xwMuZAMRN/Z0nHO
+	 7WWjjvEYfJZck1c7jLw0QpRHtNz7jjqXuKx6CY6f2YLqZD07TjOzZtzXxRJVuHSNMgBH9
+	 mzt2xeNauf7N5Tu3IICaZQWLUigrBq6z3BemdrMBPtkQAYSqB2dn1EkUsL3Z+zYSk7RYH
+	 iIYxdx0vNP84wt3vRhPPzhrM7AfTDbT9U9ezqK+uDP5xswYwFs1hgAeKfJ3V2ekcUpBsm
+	 4OCzDn0aNtOFy1zLGsEZZGmJSrzZ/wHteecBPuhnDgA6WHFb17mHxUNT/MkNPwEHwOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916280;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=OFj7BbhbOLErhG6lVyUJmTU9EHLghuJZoRNgRp+kSpw=;
-	b=gI0jJe7RUU8N/ds5p6WmWL9qyZWq6URVXxC7s+J7UkIBiDk89PoXsHuki24PMD6n44g6
-	 FUVYZVhKIF5BuiwYfDx6zU5UqLTKKRI+Ueh1BUWB6P7inwEN6Oc9H9fW1I/6g3mfNyNFj
-	 MCVUVoxM3GA3SqaeWJoVdGPcuQ37Mr1g7Kolmp9w2qqu7iUgO1U13uOK/NciP5pOwdhfJ
-	 c58sMQS16rJlOBdnU7NH+ATUGx0oVMEdeOljyNXaJXVRob7vHl1CibyAIXVnQYoMQWvmP
-	 h0Ph6XmPxiOH87ovlZhfiup7T5tHWrIMes+KuZMTWNolnyDxJ1G8VRq39ble6NrG7CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
+	b=Y9HTEnEfrNhiu8ewRVdbmKjX/Q1l2NatW+KrW6gM4DX7jpL38hCvTMEeDuu1I1RVL378
+	 73GWns4y0vM4KUFrv6xnWa3K3BYpKA24EaJu9d/flEqU0HpMvMeuqXKw9Ns0hqpVqDKqf
+	 A9rmeqF04/hTa0tqS3w7+MjeXIK5QNe9RYpLm0+T6HhQQds3TeeJBdG6uyiQQpdEFt+S4
+	 ME6YhP5BL12iCqYfNl93I1K1qGZ/ZH36S/h5nA90rBneaAk0i3YVzni/vL/qwBKOFFMY9
+	 4ksA5WtAcWJ2oGczkCZnz4TKisH7KDH+nqes/eg+qrfZFz1kKo5BqYHORreRq+hx7pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=paKKAm+G;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D757606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 15:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D757606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 15:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1023606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=paKKAm+G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796916264; x=1797175464;
-	bh=OFj7BbhbOLErhG6lVyUJmTU9EHLghuJZoRNgRp+kSpw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=paKKAm+GmV0ARrgW+SL0ihIsLaeEgQPEdzfmUgPZRqh/T0A3pRPge0nekCRCdKRfK
-	 3xqyhLKgODH2I704NAez7HVn7qFzsfR7iABcMl4I9cDkLJmy57iPpNRt8hc8YbF77p
-	 ThqaIA61lXhlSEdmRvTWXz4bv+eAJbQBV7X6oQDiZW86andEJexz5+t/AZ9eHJdyF5
-	 f7ov2oDLh0kOk8yEcXamgC23A3AyXuR32xxqwH4itA5c8/hxnvRu3qXs/DyckgxhgI
-	 0yG4NJMORrXfBDsAAJ93bm63VI4Ef5h0KUyEX6uwEjtjN0vTqW/86nrlBpA56nvd4T
-	 1CBL1PIfHvcgQ==
-Date: Thu, 10 Dec 2026 15:24:17 +0000
-To: Lee Mann <leepaulmann@gmail.com>
-From: l1a Linux Kernel List <l1a-kernel@proton.me>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, Matthew Schwartz <matthew.schwartz@linux.dev>, Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Andrey Golovko <andrey.golovko@gmail.com>, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v2] ASoC: tas2783-sdw: restore speaker volume and amp gain on resume
-Message-ID: <52dRVTaN8MRWmIHW2X46TtRhNzBZcG6Z9g-Lbj7vbctRh19aeTUkYAwp0oSjBHnkn58sQKmEipqBTBgcFUoQFI58B3K9H-8ImjJmIbeGtMg=@proton.me>
-In-Reply-To: <20261210071950.259669-1-leepaulmann@gmail.com>
-References: <20261209-fix-tas2783-restore-volume-on-resume-v2-1-ea24eb3c55eb@proton.me> <20261210071950.259669-1-leepaulmann@gmail.com>
-Feedback-ID: 240573676:user:proton
-X-Pm-Message-ID: 8fcfe33b58a722cfec30551347e3a8e0a5c56544
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so577037f8f.0
+        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 07:26:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796916399; x=1797521199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
+        b=o3bvui9cSS2pkrjetaeCqmr2iTnulnueCW05ACBxVdE70tdAA11qgZYiUXvuzJGRSK
+         1q1dFOkz/JbUpGjQW/XsETVW0l7/Uikt2q6N6pI6kytgNsacQdmIJXifwoiOJ9f2LUs6
+         1f0jUDEKB+yGd63zussu3jYjiqSSgU6ph47kXCCORdidshQwN78i1kpyPaSyJxlHWxrB
+         bQOXe0ekjL9GxhY4C9eKC6oUI+QjUcqIusH2SfsFh9FSoORGoMTeiFEqUe9xkfeF/uXD
+         4amTQU8vV+Mq8YyubcYoeNPysFWRK/Y4LWoB5WKjdnpwkNMK3NaOIV4HQQrxBeknzD52
+         qTKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916399; x=1797521199;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
+        b=KT972n+hNzeRKzToH4mNOCxjrRKIcVijfWQtQJraOwEXpAk3HXPEgmV5gkj+cTwaLc
+         ZwORv3CHCzbHyqrduHcltKPxMQJcBTpt8MjgRiv3FIF/bTG4ZUXRWNGSY3w4qghhV3IB
+         YX1ImqNEEUQDeb6DcS3Qu5pvBt4q0/gJR3lZpxk+dY8d6kQCsm6b0T6mPEYC7kI1HO3k
+         cs4clRjdDvnKjtpiwPmtB2Uaj2Vg5mB3Nk7PBC3pjwGOtsfzQM5jaEYUATjRuTiCwLpt
+         hfCTaKh3y+oEexaIGYLOEG1Tso5WKTGiO3tcjAqyGAm2MrJOhv6ScIi+FDT0DnpvuPGu
+         qOIg==
+X-Forwarded-Encrypted: i=1; AL+hErFi7t15/vd4yEenxS3yDZWPP0m9+WZCIEHxLnpKwUJLUwXaFLHYQmYdd6Di5E+kBIeFeBB9nsc0nBtaxg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFtmypps2pYImXH7/FKKxxZ1jam1jMu0O8ovkhEcvA+ZwvvfBO
+	0ODlbXcLn5IVjzGoAgrt8DC1AwtmP18ZkTSp3yhX+zp7dpgvzBysBBg4
+X-Gm-Gg: AZFdTZcnoMo+RoIPI5aT2ZDjHaBmZUysYo5qzSfJhyuVoEt2qQZycYuZWy7lEA21V67
+	z27H3rlo4oyaP05cM+/qC6hkv0j8a53jEBSyusS42uKJ6669GW5bcOPsVsY2WoaIXXvg1f/tqD6
+	mOukyQl5b6ViMkAaDgxabxPCM3j1wpLGqvr+wO2sJi7Jopn+xwGKBtn0krXeeuYMRLb6KQv1ECt
+	S2cJnHaJ1OelTGln9pcV30xXQyQfzJ66AN/U7ihuY/sMXcTnAYhe/mQ/HjhYp2NGbJtptRs9Vwr
+	VgN2jSlZ0pI2mM6Xu1ytknSU+2BbrNf/XolJyyn8hsI98BFVLXrmYvB4A7Lngs7YOXvycbemims
+	LXuUGW1KGxKfmMMOP9nCfGVwU96Qu5Bgyd6k+XxUsZpR/g80QarpeqyyPoAskhC++2nBZkUIz6l
+	HYydwUSiXNCZp2CaPQxXMMLaiWsMIxK+4IWr5aNeYHWh9bkZ4ZhxixlKwKIuwaKhuh5R0iCOlei
+	BWtrrGSEsil+xoQnnKssqPiYjiTvOB5Tz5AJSLU+86SlPgNIAy+A+puDQ5ndonAoULMgOk3D/ab
+	P3ZDGxL++4nemob2cO1UQnyQiVCOiQU/+dhNCfrfzTgbVL97jtO5XZqUzW8CueLUyq2ClzW/soi
+	+9yEUialqbGhljjOoV0mJtNGSLuttAooKHQ==
+X-Received: by 2002:a05:6000:45ca:b0:4e1:3add:2d60 with SMTP id ffacd0b85a97d-4e13add2d69mr5433549f8f.56.1796916399228;
+        Thu, 10 Dec 2026 07:26:39 -0800 (PST)
+Received: from salem.tailf58dcc.ts.net ([141.85.150.43])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006aa2sm13975001f8f.37.2026.12.10.07.26.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:26:38 -0800 (PST)
+From: Lorena Tanase <tanaselorena3@gmail.com>
+To: lgirdwood@gmail.com,
+	broonie@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	daniel.baluta@nxp.com,
+	Lorena Tanase <tanaselorena3@gmail.com>
+Subject: [PATCH v3] ASoC: dt-bindings: wm8741: Convert to DT schema
+Date: Thu, 10 Dec 2026 17:26:20 +0200
+Message-ID: <20261210152620.11885-1-tanaselorena3@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,154 +103,159 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------44d2a5768588a680f53f6d1eeb86f70e71d169bb8f985f80dd8500f102cc25f7"; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------44d2a5768588a680f53f6d1eeb86f70e71d169bb8f985f80dd8500f102cc25f7
-Content-Type: multipart/mixed;boundary=---------------------ebb6e70fcef46e7e0aaf8ccc77d832e6
+Convert the Wolfson WM8741 audio DAC bindings from txt to DT schema.
 
------------------------ebb6e70fcef46e7e0aaf8ccc77d832e6
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+---
+Changes since v1:
+* There was no public v1 so numbering starts at v2 (sorry for that)
+Changes since v2:
+* Fix .yaml indentation
+* Add AVDD-supply and DVDD-supply, used by the driver
+* Add #sound-dai-cells and SPI peripheral properties
+* Drop the now unused sound/wm* entry from MAINTAINERS
+* Fix errors reported by dt_binding_check and checkpatch.pl
 
-On Wednesday, December 9th, 2026 at 11:20 PM, Lee Mann <leepaulmann@gmail.=
-com> wrote:
+Link to v2: https://lore.kernel.org/all/20261109165522.6663-1-tanaselorena3@gmail.com/
+ .../devicetree/bindings/sound/wlf,wm8741.yaml | 77 +++++++++++++++++++
+ .../devicetree/bindings/sound/wm8741.txt      | 29 -------
+ MAINTAINERS                                   |  1 -
+ 3 files changed, 77 insertions(+), 30 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
+ delete mode 100644 Documentation/devicetree/bindings/sound/wm8741.txt
 
-> On Thu, 10 Dec 2026 at 03:17, Ken Tobias wrote:
-> > Replaying the entire regcache via regcache_sync() after reset is not
-> > suitable here because tas_update_status() and tas2783_fw_ready()
-> > intentionally drop the cache across TAS2783_SW_RESET and firmware/init
-> > writes. Instead, mirror the pattern already needed for cluster state:
-> =
-
-
-> Hi Ken,
-> =
-
-
-> Thanks for picking this up. There is earlier discussion you may not
-> have seen, so I've added Pierre-Louis and Matthew to Cc.
-> =
-
-
-> Matthew posted a fix in October that also keeps the two volume
-> settings in the driver and writes them back after init [1].
-> Pierre-Louis objected to that design [2]: the firmware download writes
-> AMP_LEVEL and DVC with sdw_nwrite_no_pm(), behind regmap, so the
-> cache, the firmware's per-platform tuning and the user's setting can
-> disagree, and keeping a copy of the two registers in the driver works
-> around that rather than fixing it. He suggested making the registers
-> the firmware writes volatile, routing those writes through regmap, or
-> limiting the raw writes to DSP memory, and asked TI for their view.
-> That question is still open, and it applies to this patch too.
-> =
-
-
-> I'm on a PX13 as well and can test whichever approach is agreed.
-> =
-
-
-> [1] https://lore.kernel.org/r/20261018200009.1493438-2-matthew.schwartz@=
-linux.dev
-> [2] https://lore.kernel.org/r/c04f287c-f4d9-4633-925c-1010e0b91b17@linux=
-.dev
-> =
-
-
-> Thanks,
-> Lee
-> =
-
-
-
-Hi Lee, Pierre-Louis, Matthew,
-
-Thanks for linking the earlier thread and adding Pierre-Louis and
-Matthew to Cc =E2=80=94 I had missed that discussion before sending v1/v2.
-
-I agree with Pierre-Louis's point about avoiding a parallel shadow
-copy of registers in the driver if we can keep regmap as the single
-source of truth instead.
-
-Looking at the current for-linus code and the PX13 firmware binaries
-(1714-1-0x{8,B}.bin):
-
-- fid 0 (PRAM) and fid 1 (YRAM) are bulk DSP memory blocks, while all
-  remaining blocks (fid 2..51, 1-8 bytes each, including AMP_LEVEL at
-  0x800003 and DVC_LVL at 0x80001a) target Book 0 Pages 0, 1, and
-  0xfd =E2=80=94 all of which are already 1-byte registers in
-  tas2783_sdca_mbq_size(), and tas_regmap now has .writeable_reg and
-  .volatile_reg (unlike when b627da430357 was written).
-- Because the firmware writes some Book 0 / Page 0xfd registers in a
-  specific sequence (and re-writes several registers later in the
-  table), a full regcache_sync() across all Book 0 registers after
-  tas_io_init() still looks risky unless non-control firmware
-  registers are volatile or excluded.
-
-One regmap-native option that would handle both per-platform firmware
-tuning and Matthew's runtime-suspended -EBUSY case without manual
-shadow fields:
-
-1. Keep sdw_nwrite_no_pm() for PRAM/YRAM memory blocks and route
-   regmap-writable configuration blocks through regmap_write() during
-   firmware download. On first init (!first_hw_init), regmap learns
-   the firmware's platform-tuned AMP_LEVEL and DVC_LVL values
-   directly.
-2. On subsequent uninitialized re-attach (first_hw_init =3D=3D true),
-   run TAS2783_SW_RESET, firmware download, and init writes with
-   regcache_cache_bypass(true) while only dropping non-volume stale
-   cache entries (or marking non-control registers volatile), then
-   restore TAS2783_AMP_LEVEL and TAS2783_DVC_LVL back to hardware via
-   regcache_sync_region().
-
-Pierre-Louis, TI folks: would that direction match what you have in
-mind (and can TI confirm whether AMP_LEVEL/DVC_LVL in the firmware
-files are meant as initial per-platform defaults that ALSA controls
-may override, and whether non-PRAM/YRAM blocks are safe to write
-byte-by-byte via regmap)?
-
-Happy to put together a v3 and test it on PX13 once there is
-agreement on the approach.
-
-Thanks,
-Ken
------------------------ebb6e70fcef46e7e0aaf8ccc77d832e6
-Content-Type: application/pgp-keys; filename="publickey - l1a-kernel@proton.me - 0x4814495D.asc"; name="publickey - l1a-kernel@proton.me - 0x4814495D.asc"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey - l1a-kernel@proton.me - 0x4814495D.asc"; name="publickey - l1a-kernel@proton.me - 0x4814495D.asc"
-
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYXhtRzJCWUpLd1lCQkFI
-YVJ3OEJBUWRBL2x2ajdubnRYMzhLTWVJM1cvWEpKaXA5dTEzcUdCTVYKQWhTcHlFUWFMSVhOSzJ3
-eFlTMXJaWEp1Wld4QWNISnZkRzl1TG0xbElEeHNNV0V0YTJWeWJtVnNRSEJ5CmIzUnZiaTV0WlQ3
-Q3dCRUVFeFlLQUlNRmdtc1podGdEQ3drSENSRGVBdXVTTmZCcnUwVVVBQUFBQUFBYwpBQ0J6WVd4
-MFFHNXZkR0YwYVc5dWN5NXZjR1Z1Y0dkd2FuTXViM0pucTdybzJZZ0dGV0FPRE9FVTZaUHkKKzZY
-Q09nYkliZUJ2eXMrbTh2OHFPL1FERlFvSUJCWUFBZ0VDR1FFQ213TUNIZ0VXSVFSSUZFbGR2eVc4
-CkJHZ2UrUWZlQXV1U05mQnJ1d0FBQVlrQS8wYkozeFFCTEhNWWE2TTNKbjZCTlZCWEJoNTMyZWVz
-cEc1cQo5MGZKNlhyK0FRREwwbVdOaDVrRXBrSU83S2hHblFTMllqMDE4bEtPZk9wbUVkVS9pd3Zl
-RHM0NEJHc1oKaHRnU0Npc0dBUVFCbDFVQkJRRUJCMENqVTBWemlocmJGaHJmaWFQdFFIQWVpVE5h
-SGtHdUhadjZrY09YCnlaRnVRZ01CQ0FmQ3ZnUVlGZ29BY0FXQ2F4bUcyQWtRM2dMcmtqWHdhN3RG
-RkFBQUFBQUFIQUFnYzJGcwpkRUJ1YjNSaGRHbHZibk11YjNCbGJuQm5jR3B6TG05eVp5cE1kc0pq
-Mm5iZGNNUDRVQlQ4Rndka0h6dCsKUTlXRmx4dDNLQjNjcm5IV0Fwc01GaUVFU0JSSlhiOGx2QVJv
-SHZrSDNnTHJralh3YTdzQUFCSVRBUUN5CkZxR1pvOXVQTUJJVVJoWDEySmprTEU0MWJnVG1zZ0pU
-NjkrSHdQNW92QUQvVFBSbzk3VEJuMmsyWndHYQpaWkswSjVMOGltM1REdVlNT2R2UC9tditrQTg9
-Cj1jTkxRCi0tLS0tRU5EIFBHUCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0K
------------------------ebb6e70fcef46e7e0aaf8ccc77d832e6--
-
---------44d2a5768588a680f53f6d1eeb86f70e71d169bb8f985f80dd8500f102cc25f7
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsaxBEJEN4C65I18Gu7RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcme0iNCBMMUz+fcKz2CdRPlSDSaUKMviIheCj3+5
-IMvRrRYhBEgUSV2/JbwEaB75B94C65I18Gu7AABDkwD9FPeyub5cGGenOBzI
-fLpIa6kpNZ0aao5MQ9G7PGAbF2kBAMdgYwXwBgBLTUKjcnTcXEDMfH2//IAt
-k0Di7fxc/qoG
-=/GEs
------END PGP SIGNATURE-----
-
-
---------44d2a5768588a680f53f6d1eeb86f70e71d169bb8f985f80dd8500f102cc25f7--
+diff --git a/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
+new file mode 100644
+index 000000000000..299d1f1ee668
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
+@@ -0,0 +1,77 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/wlf,wm8741.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: WM8741 audio codec
++
++description: |
++  Wolfson Microelectronics WM8741 audio CODEC
++
++maintainers:
++  - patches@opensource.cirrus.com
++
++allOf:
++  - $ref: dai-common.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++properties:
++  compatible:
++    const: wlf,wm8741
++
++  reg:
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++  diff-mode:
++    description: Differential output mode. 0 = stereo, 1 = mono left,
++      2 = stereo reversed, 3 = mono right.
++    $ref: /schemas/types.yaml#/definitions/uint32
++    enum: [0, 1, 2, 3]
++    default: 0
++
++  AVDD-supply:
++    description: Analog power supply regulator on the AVDD pin.
++
++  DVDD-supply:
++    description: Digital power supply regulator on the DVDD pin.
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        codec@1b {
++            compatible = "wlf,wm8741";
++            reg = <0x1b>;
++            diff-mode = <3>;
++            #sound-dai-cells = <0>;
++
++            AVDD-supply = <&avdd_reg>;
++            DVDD-supply = <&dvdd_reg>;
++        };
++    };
++  - |
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        codec@0 {
++            compatible = "wlf,wm8741";
++            reg = <0>;
++            spi-max-frequency = <12500000>;
++
++            AVDD-supply = <&avdd_reg>;
++            DVDD-supply = <&dvdd_reg>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/sound/wm8741.txt b/Documentation/devicetree/bindings/sound/wm8741.txt
+deleted file mode 100644
+index b69e196c741c..000000000000
+--- a/Documentation/devicetree/bindings/sound/wm8741.txt
++++ /dev/null
+@@ -1,29 +0,0 @@
+-WM8741 audio CODEC
+-
+-This device supports both I2C and SPI (configured with pin strapping
+-on the board).
+-
+-Required properties:
+-
+-  - compatible : "wlf,wm8741"
+-
+-  - reg : the I2C address of the device for I2C, the chip select
+-          number for SPI.
+-
+-Optional properties:
+-
+-  - diff-mode: Differential output mode configuration. Default value for field
+-    DIFF in register R8 (MODE_CONTROL_2). If absent, the default is 0, shall be:
+-    0 = stereo
+-    1 = mono left
+-    2 = stereo reversed
+-    3 = mono right
+-
+-Example:
+-
+-wm8741: codec@1a {
+-	compatible = "wlf,wm8741";
+-	reg = <0x1a>;
+-
+-	diff-mode = <3>;
+-};
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c5519d67b6f4..62b7bf6e684f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30053,7 +30053,6 @@ F:	Documentation/devicetree/bindings/mfd/wm831x.txt
+ F:	Documentation/devicetree/bindings/regulator/wlf,arizona.yaml
+ F:	Documentation/devicetree/bindings/sound/trivial-codec.yaml
+ F:	Documentation/devicetree/bindings/sound/wlf,*.yaml
+-F:	Documentation/devicetree/bindings/sound/wm*
+ F:	Documentation/hwmon/wm83??.rst
+ F:	arch/arm/mach-s3c/mach-crag6410*
+ F:	drivers/clk/clk-wm83*.c
+-- 
+2.43.0
 
