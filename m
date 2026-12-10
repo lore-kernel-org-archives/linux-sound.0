@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921544;
-	b=vblLg5wDb987lSxlUG6uQDTN+Umd1OoCdwSi5Smamp34CwR8aOEuPRwj84V8cxaf+8Ho
-	 oJFVqpWEKoWFjv8tZx6lC3nwwUgCXhWZPzUbXmIFpL9j/F9ioBSbPdO3zDILOZZV+OPnU
-	 LqlS0vMhekqB8XStuDMeiblC+bUkSWchXyZhQy5K3t8bGGUTmjOGcHT0WAOuK1FR5uV+/
-	 QfhX2t9vVQLnd/A2SXIpgp7xYf9nfocWQsorG2ZD47djN8s4Yxcs3xWImSSuJj0PJ2Vki
-	 ANBoLevZHdWKkrnzd4oZmdeOo1FxLhicK6rwtS3qVPuTTMJxIqybVca9y1mZEGEygeg==
+	t=1796922097;
+	b=PKfEUAEmeqKZgnUuc9qP7yKWZe3X4+COPv0V9TwCjpfxYuz5v2EJapBWcRbKq2zs22qX
+	 ukH/qYB6yVbwAS5GBmeAw0nmXgQ/F33ROEgGxLfKOSJGphtZjsifpmos5TEZv4mFxZtxJ
+	 2JGd1lhrssGDC6F4alv9GTyMM89je7aLP4gN1fxe5AZ9+JRTll8xocmQzMOhndFN9LFhQ
+	 DsJTJPsZYSQ0q9HqE6Y9/GKm3vAjBMkNKQAH77f+nlrzg9+WvG9mCFkRP3ldt9WUYIrc0
+	 Je8I1AbH3gYLy9YQ3E8uY+CvQVV2P5YwcvMjhqVIt1AQraqBSC/NKrVX59Te13njIHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921544;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=56QN6D4JmLMig0TzwuAXg7wGkyccTEoEdZKVvxQyUH8=;
-	b=HmQD1LiOpLBzkW7CwZ7nrgdGegY34aFLjlExQcFXwgIoW7EH9axBUBi56s/esehEY8WD
-	 0Y9X9m/8uPvmivrE/ypVbjMdOYldhdbXYhwKYICbTEJm1qfF3+Q81L7843RUGEsqmy6PX
-	 VJWwmEG77Di/wJiGehM6oFZ51QKS7OPPfuDfl3FpJtjlN8BVd7xpGp/PptfldK9tqu1Gd
-	 xPMnxIDEJzttwgzXJXStAbcBz+1LhZm9KwaOhQJVPr5jC6WzjLVwbPmZ4Gj+fYAOdzot6
-	 qQnIMgKXrJB7caJLkYXnrJN/9TL0+v027KSqwoyc8HDaG+7sVBqJQTFuOAYDqn4asmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922097;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lfUhLF1oU87QzQ+e0hlx0dKLbfEDVq9OgokgFP1OVKY=;
+	b=pvAct1SXTQkXwJkGnY6iwu5dkoW8OUo4ed2lU25dh7iGbYnb78WJ+OHfamUoMGXKMjS6
+	 D90OXLIvnue2+6etyCrMYCIH/V1jVV0UJD4PRWPA0NUGLnZRHNShWxHxlyhNTq4E4nzcn
+	 8NVyjFBE2RMDtxCLAkivZx9SDB1kGy5gtzN38vxFhtLmXBJwaCZiqpz6b4FdrftXcpvJh
+	 WGRdDiqP/m4rakQzovAK/9yQLGfRgN5O178/BHWNO3AJrON7hzaQgimq1++4BRo0gfqXc
+	 oCDEUzJvCw8DXu8iaWWbLQeXBUss80N524DjH4RSfWvrepiM/v6FElU7lscJxpwuGrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ua27dkFz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jqZdFE4m;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ua27dkFz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jqZdFE4m;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoThQdNM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385FC606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 16:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5C9606A33E;
+	Thu, 10 Dec 2026 17:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ua27dkFz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jqZdFE4m;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ua27dkFz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jqZdFE4m
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 274BE1FE4F;
-	Thu, 10 Dec 2026 16:52:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796921542; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=56QN6D4JmLMig0TzwuAXg7wGkyccTEoEdZKVvxQyUH8=;
-	b=ua27dkFzoh4n5iiZRNik6jAzMvQU362AY+9yrDZ2eQB0Dn4U0jcJytLBdLlt+xbpuC0ZnX
-	X8ZzyqV5mlntdenYMhAoduMtmw3MQCFTHoHgTBaj9Y70rjpbism1S763oanOj0ay/UEx/u
-	EexdXyyNOIeLb47/vlZ8DOW4DTAO2eY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796921542;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=56QN6D4JmLMig0TzwuAXg7wGkyccTEoEdZKVvxQyUH8=;
-	b=jqZdFE4m+ZSmRqkWSyfzpRfj5Pa5jvqUy6pAd7FEiSg5NSFEihtXR20cc/o/ufo5kIRAyy
-	1gOcc0UXncJVlpBw==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=ua27dkFz;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=jqZdFE4m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796921542; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=56QN6D4JmLMig0TzwuAXg7wGkyccTEoEdZKVvxQyUH8=;
-	b=ua27dkFzoh4n5iiZRNik6jAzMvQU362AY+9yrDZ2eQB0Dn4U0jcJytLBdLlt+xbpuC0ZnX
-	X8ZzyqV5mlntdenYMhAoduMtmw3MQCFTHoHgTBaj9Y70rjpbism1S763oanOj0ay/UEx/u
-	EexdXyyNOIeLb47/vlZ8DOW4DTAO2eY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796921542;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=56QN6D4JmLMig0TzwuAXg7wGkyccTEoEdZKVvxQyUH8=;
-	b=jqZdFE4m+ZSmRqkWSyfzpRfj5Pa5jvqUy6pAd7FEiSg5NSFEihtXR20cc/o/ufo5kIRAyy
-	1gOcc0UXncJVlpBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E15AC13527;
-	Thu, 10 Dec 2026 16:52:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Gji6LcXYGmuXAgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 16:52:21 +0000
-From: Takashi Iwai <tiwai@suse.de>
-To: linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-Date: Thu, 10 Dec 2026 17:52:13 +0100
-Message-ID: <20261210165215.1285217-1-tiwai@suse.de>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoThQdNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545F11F0092B;
+	Thu, 10 Dec 2026 17:01:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796922096;
+	bh=lfUhLF1oU87QzQ+e0hlx0dKLbfEDVq9OgokgFP1OVKY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZoThQdNM1Z0meiF/OQ8vUqTuwjcIvAliBBtXRqnZ4QIFlbhJqZ80vblXMjjACl9hu
+	 urKyulhC5wXmNFrY7WHlgGytOD2p5VH+MVTWJk4QkpCtmOx83wVdNJWbdZ9iNH19Pn
+	 v2Ch673sXQUFSzvv1nI4R5USszoEo4aUkIT3BRCxyUZULKoVSd+Nf+4Xk22ezUWz8O
+	 xM4TI64FwMQv79579nPNMgs0cE79KYN5etifKHfLbkRdlPYAHlJGdfn1UlOLvLhVA/
+	 PgXuj2bSWpcFTlupDjSmQTcIrUexQzCutk5fmevT/92j9IcGG0Xd4MU0IvTwPn9wpU
+	 bbL8+9nJDYP4g==
+Message-ID: <sashiko-outbox-261698@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/7] ASoC: codecs: madera: Add SLIMbus streams for
+ the CS47L35
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabricio Akio" <fabricioakio@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261210-madera-slimbus-v2-4-dab7c9fbcab1@gmail.com>
+References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+ <20261210-madera-slimbus-v2-4-dab7c9fbcab1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,130 +61,96 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_ONE(0.00)[1];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 274BE1FE4F
-X-Spam-Flag: NO
+Date: Thu, 10 Dec 2026 17:01:35 +0000
 
-snd_seq_ioctl_set_queue_timer() for SET_QUEUE_TIMER ioctl closes and
-reopens the timer for the given queue by calling
-snd_seq_queue_timer_open() and *_close() with its queue ID.
-Meanwhile, when this queue is deleted and another queue is created
-concurrently, the new queue object may take the very same queue ID
-with the currently running queue for SET_QUEUE_TIMER ioctl.  Since
-those are different queue objects, the protection via q->timer_mutex
-doesn't cover with each other, hence they can collide and may
-eventually lead to an unexpected closing of a new queue's timer, which
-could result in a UAF.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: madera: crash in qcom_slim_ngd_xfer_msg() from
+  madera_slim_remove()
+- [Medium] ASoC: madera-slimbus: madera_slim_id only matches SLIMbus
+  instance 0
+--
 
-Instead of re-taking the queue from the queue ID, just pass the
-current queue object to snd_seq_queue_timer_open() and *_close(): this
-works around the race above.
+commit de6614ed32bf1433af158d38be207b255fa07047
+Author: Fabricio Akio <fabricioakio@gmail.com>
 
-Reported-by: Minseo Kim (neck392) working with TrendAI Zero Day Initiative
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
----
- sound/core/seq/seq_clientmgr.c | 4 ++--
- sound/core/seq/seq_queue.c     | 8 ++------
- sound/core/seq/seq_queue.h     | 4 ++--
- 3 files changed, 6 insertions(+), 10 deletions(-)
+ASoC: codecs: madera: Add SLIMbus streams for the CS47L35
 
-diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
-index 0711a9e23b5f..38b823338cc5 100644
---- a/sound/core/seq/seq_clientmgr.c
-+++ b/sound/core/seq/seq_clientmgr.c
-@@ -1779,13 +1779,13 @@ static int snd_seq_ioctl_set_queue_timer(struct snd_seq_client *client,
- 			return -ENXIO;
- 		guard(mutex)(&q->timer_mutex);
- 		tmr = q->timer;
--		snd_seq_queue_timer_close(timer->queue);
-+		snd_seq_queue_timer_close(q);
- 		tmr->type = timer->type;
- 		if (tmr->type == SNDRV_SEQ_TIMER_ALSA) {
- 			tmr->alsa_id = timer->u.alsa.id;
- 			tmr->preferred_resolution = timer->u.alsa.resolution;
- 		}
--		result = snd_seq_queue_timer_open(timer->queue);
-+		result = snd_seq_queue_timer_open(q);
- 	} else {
- 		return -EPERM;
- 	}	
-diff --git a/sound/core/seq/seq_queue.c b/sound/core/seq/seq_queue.c
-index 2c420d249c96..0083ea46558c 100644
---- a/sound/core/seq/seq_queue.c
-+++ b/sound/core/seq/seq_queue.c
-@@ -402,12 +402,10 @@ int snd_seq_queue_set_owner(int queueid, int client, int locked)
-  * q->use mutex should be down before calling this function to avoid
-  * confliction with snd_seq_queue_use()
-  */
--int snd_seq_queue_timer_open(int queueid)
-+int snd_seq_queue_timer_open(struct snd_seq_queue *queue)
- {
- 	int result = 0;
- 	struct snd_seq_timer *tmr;
--	struct snd_seq_queue *queue __free(snd_seq_queue) =
--		queueptr(queueid);
- 
- 	if (queue == NULL)
- 		return -EINVAL;
-@@ -423,11 +421,9 @@ int snd_seq_queue_timer_open(int queueid)
- /* close timer -
-  * q->use mutex should be down before calling this function
-  */
--int snd_seq_queue_timer_close(int queueid)
-+int snd_seq_queue_timer_close(struct snd_seq_queue *queue)
- {
- 	int result = 0;
--	struct snd_seq_queue *queue __free(snd_seq_queue) =
--		queueptr(queueid);
- 
- 	if (queue == NULL)
- 		return -EINVAL;
-diff --git a/sound/core/seq/seq_queue.h b/sound/core/seq/seq_queue.h
-index afcd3c5484a6..97ca660532be 100644
---- a/sound/core/seq/seq_queue.h
-+++ b/sound/core/seq/seq_queue.h
-@@ -85,8 +85,8 @@ void snd_seq_check_queue(struct snd_seq_queue *q, int atomic, int hop);
- int snd_seq_queue_check_access(int queueid, int client);
- int snd_seq_queue_timer_set_tempo(int queueid, int client, struct snd_seq_queue_tempo *info);
- int snd_seq_queue_set_owner(int queueid, int client, int locked);
--int snd_seq_queue_timer_open(int queueid);
--int snd_seq_queue_timer_close(int queueid);
-+int snd_seq_queue_timer_open(struct snd_seq_queue *queue);
-+int snd_seq_queue_timer_close(struct snd_seq_queue *queue);
- int snd_seq_queue_use(int queueid, int client, int use);
- int snd_seq_queue_is_used(int queueid, int client);
- 
--- 
-2.53.1
+This commit adds a snd-soc-madera-slimbus module that binds to the
+CS47L35 SLIMbus device, manages SLIMbus stream lifecycles in DAI
+callbacks, and switches FLL1 to the SLIMbus clock while a stream is
+enabled.
 
+> diff --git a/sound/soc/codecs/madera-slimbus.c b/sound/soc/codecs/madera-=
+slimbus.c
+> new file mode 100644
+> index 0000000000000..4743544dd4514
+> --- /dev/null
+> +++ b/sound/soc/codecs/madera-slimbus.c
+> @@ -0,0 +1,429 @@
+
+[ ... ]
+
+> +static void madera_slim_remove(struct slim_device *sdev)
+> +{
+> +	struct madera_slim_stream *stream, *tmp;
+> +
+> +	guard(mutex)(&madera_slim_lock);
+> +
+> +	list_for_each_entry_safe(stream, tmp, &madera_slim_streams, node)
+> +		if (stream->dev =3D=3D sdev)
+> +			madera_slim_release(stream, &sdev->dev);
+> +}
+
+[Severity: High]
+Can madera_slim_remove() crash the kernel when the SLIMbus controller
+tears down during an active stream?
+
+On qcom-ngd-ctrl, no runtime PM reference is held while a stream runs, so
+autosuspend calls qcom_slim_ngd_exit_dma() and sets ctrl->tx_base to NULL
+without resetting ctrl->tx_tail.  On ADSP SSR/PDR, qcom_slim_ngd_enable()
+calls qcom_slim_qmi_exit() before slim_unregister_controller().
+
+madera_slim_remove() calls madera_slim_release() -> madera_slim_stop(),
+which sends transfers via slim_stream_disable() and
+slim_stream_unprepare().  With ctrl->qmi.handle NULL,
+qcom_slim_ngd_runtime_resume() returns 0 without reinitializing DMA.
+
+qcom_slim_ngd_tx_msg_get() then computes a non-NULL offset from NULL
+ctrl->tx_base, and *pbuf =3D 0 in qcom_slim_ngd_xfer_msg() triggers a
+kernel oops.  Should madera_slim_remove() avoid issuing SLIMbus transfers
+once the controller is tearing down?
+
+> +
+> +static const struct slim_device_id madera_slim_id[] =3D {
+> +	{ 0x01fa, 0x6360, 0, 0 }, /* CS47L35 */
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(slim, madera_slim_id);
+> +
+> +static struct slim_driver madera_slim_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "madera-slimbus",
+> +	},
+> +	.probe =3D madera_slim_probe,
+> +	.remove =3D madera_slim_remove,
+> +	.id_table =3D madera_slim_id,
+> +};
+
+[Severity: Medium]
+Will madera_slim_driver fail to bind if a Device Tree uses a non-zero
+SLIMbus instance ID?
+
+Commit "ASoC: dt-bindings: Add the SLIMbus device of the Cirrus Logic
+CS47L35" constrains only the first reg cell (device index) to 0, leaving
+the instance cell unconstrained.  slim_match() requires an exact match on
+instance, and madera_slim_driver sets no of_match_table.
+
+With a non-zero instance in reg, the driver will not bind and
+madera_slim_hw_params() will return -ENODEV, breaking SLIMbus audio.  If
+CS47L35 supports non-zero instances, madera_slim_driver should match them;
+otherwise the binding should constrain the instance cell to 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-madera-sli=
+mbus-v2-0-dab7c9fbcab1@gmail.com?part=3D4
