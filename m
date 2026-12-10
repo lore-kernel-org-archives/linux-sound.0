@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889799;
-	b=P7vcNNdfTfuxr5HO+DxAnPXsxrud4sZk842YcDJH+9EUBGXYHf0TfntycEHZMt038XHq
-	 q8pYB+09NI+UfRVg4AwlE5puEdBj4G6SayNI7WMPnGlfYag8gC4sS5J1P0Nyvr99Q8vAG
-	 Yq3QA7Mvz0PXDDxtXfNxyeObvxHGu53WlaaJmM+6K/r8p8cEAudBJZfG+hTrt87PwY+0+
-	 8ElTVPWR3bRYRjYenI2rtRzXfxOvzuoB00kUTRcdfA/aMfEp4ZE3sa6aEw4ybU8cqcZHX
-	 qX4p5nY0PbYgm88JxT8U6a//rwYC+taB5N2cXAUE0+JCQu3hXo48avgTSTF+HfpznDg==
+	t=1796889948;
+	b=Mcm0NVjnUnoOU6DEHWozO+YJXyPGtdC7cGx1SSNay2fAkrj5WESRS6SIx1ruPcjlVN7W
+	 qJctdahYoLW5ltB++6ovUuFQMX2ngTbNJrEfGQ8mUfuqPdMfZxavIPZAb1NvDKygMTxdj
+	 ly9bO1Z8zZmUxmZEniqBNv8UKO3JUONf+keyxDYb2o5Zt80FvUfc3TIFf+RbdYIyPJLlQ
+	 TEQUHmOBsuOpiQ0k1kagK+/XUcowkMtqvIFD91ocTtiwXiuE+mdfEdDo62bA9g/1UEN3K
+	 N2SGBwq7yzLalNEdMn40Rc6FCypAmOPI8muOSTArRnw7dxbxUfKmHp+9pbtOQPloiWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889799;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GAPWHbGchSi1st3mfeC4vP9OkMmO/1tkArOAd6067Ig=;
-	b=t5mt3/ua5oxiW7mn5+iOyhe/bZsGOIXjmE9yks2QW3VTCHizajjUraXqYUP8N74X6r97
-	 Achv6qYsnLpdLox/xwwtiUQvKx8M7gLsSOm96Sl7VomodYo+Ggt7WRIJj/TeEal6d4suC
-	 srfdXNavHALxT8KPbt6b7NtAolnXfN8xUnHQAHoigH0PlzbDqd7Y87wW4LCBNrBK6MD0F
-	 P8TmYesi9LrpiUnfG1ihjxF8dQPCSqfcW0GebrKvK2fh0Z425d8XewUOfsME5HsblB/zT
-	 2uOElHG8GtBB341EHUdydyIbZ5grZ1YFzdk3/VNhccVgpaA3f966SdS4g/nLAC228UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889948;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jYD2oRssibbLHtArNn+LOYQHNe7ozfjBkIBWGe6q4T0=;
+	b=MoZH+ELK+1pn88YDx2bWO8Rk+Xd0XlwTF8VEK19rIT38DSqBAgPEvgM59m//5sPIoyPO
+	 sFEDA1RmBLkJMg8b6jgOjPCLkm1l2lMBdeWx99EpIQJbk2Rzy5qgdkXehLcHH8xrkEgj5
+	 5UZn2fudUQfvxxCAGZXZvvaWYjyzAvS5tD6yeu+2c07uUVhkrHnwCJm6juS9B+3VruPcJ
+	 LivWssbnJUHXmXemShcjnlV1Kf6YhjrMs7KlZyqX40nJjieTCSHD+xriaGH1KNrqKimhg
+	 kbLb2CH3YgitqNHyZ047B8kTovOtbCfz7Lt3H6WVaXgMjg7fFloS/DT9fbHwj7qM5NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Wp1xoaVc;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ITNQ1Ct/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B26606A327;
-	Thu, 10 Dec 2026 08:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B26606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5614606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Wp1xoaVc
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d4aee0;
-	Thu, 10 Dec 2026 16:03:15 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: David Rhodes <david.rhodes@cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	patches@opensource.cirrus.com
-Cc: linux-kernel@vger.kernel.org,
-	Charles Keepax <ckeepax@opensource.cirrus.com>
-Subject: [PATCH] ASoC: cs42l43: Cancel jack works after the interrupts are freed
-Date: Thu, 10 Dec 2026 16:03:12 +0800
-Message-ID: <20261210080313.1650-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITNQ1Ct/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A43A1F0092B;
+	Thu, 10 Dec 2026 08:05:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796889948;
+	bh=jYD2oRssibbLHtArNn+LOYQHNe7ozfjBkIBWGe6q4T0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ITNQ1Ct/vpgftcdeceJHtDD3uEE+rU31a8xg2iofwLArbRZsqiIUfAtw/Qi9HOk+w
+	 4b2NQQxk8yjYeC4oVmVqus9q+PRG43gw8d4Hk16a7tX1l+Sev7DcJ72Hzwd2bVBx5/
+	 6BjaomNevPN/kf5qXorKc+eq44ZaryXMZeSHurL/qtMg1IPl7c6lKqDBLAsVOWdQl/
+	 3+rBkhqczP23V0PfNqhhCH8vNDdXAS4hZtoIVtp0KGip1Ge6cMf/+ONNHuiooUiD9Y
+	 kV54S3UZp8V0YpD6+dRCjymNFVcHSxXgy52jMc8cgwIY4yAurDc5XMPmAERdIvLBBO
+	 ONeO+DhpByWnQ==
+Message-ID: <sashiko-outbox-260473@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ASoC: qcom: apq8016_sbc: only set default MCLK on
+ internal codec
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261210-apq8016-sbc-ext-codec-v1-1-99401bdd1121@proton.me>
+References: <20261210-apq8016-sbc-ext-codec-v1-0-99401bdd1121@proton.me>
+ <20261210-apq8016-sbc-ext-codec-v1-1-99401bdd1121@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,127 +61,39 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25efa5a5d03a1kunm4842c7d483211
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUsYVh9PTENJShhLSU9IS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=Wp1xoaVczgrPOG+jAhOK91bw9YUuH3kuuq05FUVJJBBbzvOv0qaTGAq461dGAcDq0fsbvgn3VXHZK/bWIASt7Ze2JZPqg3jSKzoRxCHt9LvKyp4PUmBBOrE7UAQaz4t8sKRQvZMOv7F/8ejIowm/KveKbtg5NY3UOhgCE2fk/Ww=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=GAPWHbGchSi1st3mfeC4vP9OkMmO/1tkArOAd6067Ig=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 10 Dec 2026 08:05:47 +0000
 
-cs42l43_codec_probe() registers its devm threaded interrupts,
-including two handled by cs42l43_tip_sense(), before it registers the
-component with devm_snd_soc_register_component(). On unbind the devres
-list is released in LIFO order, so cs42l43_component_remove() runs
-first, the interrupts are freed afterwards, and priv is freed last.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: qcom: missing Fixes trailer for apq8016_dai_init() default
+  MCLK fix
+--
 
-cs42l43_component_remove() drains the tip sense, bias sense timeout
-and hp ilimit clear delayed works with cancel_delayed_work_sync(), but
-cancel does not stop later requeueing: cs42l43_tip_sense() does not
-check priv->component and unconditionally calls queue_delayed_work()
-on priv->tip_sense_work (sound/soc/codecs/cs42l43-jack.c:798). A tip
-sense interrupt arriving after cs42l43_component_remove() has returned
-re-arms the work on an object that devres is about to free; on
-hardware only an interrupt already in flight when remove disables jack
-detection can do so. The work stays pending across kfree(priv): its
-timer then runs against freed memory and the work body reads freed
-memory again when it executes, which triggers KASAN
-slab-use-after-free reports. The path is an unbind through
-unbind_store -> devres_release_all.
+commit d9dc5406d7a4bc650b2206fabca532c6afc5aeb4
+Author: Devon Openheim <devopenm@proton.me>
 
-The problem exists since the driver was added; the
-cancel_delayed_work_sync() calls later added to
-cs42l43_component_remove() narrow the window but cannot stop a
-requeue.
+> ASoC: qcom: apq8016_sbc: only set default MCLK on internal codec
+>
+> apq8016_dai_init() currently calls snd_soc_component_set_sysclk()
+> with DEFAULT_MCLK_RATE (9.6 MHz) on every codec DAI in the card,
+> which only succeeds on the internal WCD digital codec and fails
+> with -EINVAL when an external codec implementing .set_sysclk
+> (such as cirrus,cs35l35) is attached. Scope the default 9.6 MHz
+> MCLK configuration to "qcom,msm8916-wcd-digital-codec".
+>
+> Keeping snd_soc_component_set_jack() unconditional for all codec
+> DAIs in the loop preserves the existing jack setup behaviour for
+> both internal and external codecs.
+>
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
 
-Register a devm action, cs42l43_quiesce_works(), with
-devm_add_action_or_reset() in cs42l43_codec_probe() before the
-interrupts are requested. Devres releases in LIFO order, so the action
-runs after every interrupt has been freed and before priv is freed, at
-which point no requeue can arrive. Being plain cancels it is not
-sticky: after a card unbind and re-register, or a codec re-probe, the
-works still queue and run. cs42l43_component_remove() is unchanged.
+[Severity: Low]
+This fixes the unconditional default MCLK setup in apq8016_dai_init()
+that causes initialization to fail with external codecs.  Should this
+include:
 
-Fixes: fc918cbe874e ("ASoC: cs42l43: Add support for the cs42l43")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU with a debug kernel
-(KASAN, lockdep); debug objects are disabled on the command line
-(no_debug_objects) and kasan_multi_shot is set. The driver was built
-unmodified as a module. As no cs42l43 hardware is present, a stub
-module provides a fake MFD parent, regmap, IRQ domain and ASoC card so
-that probe and component probe succeed, a software-node property
-cirrus,tip-debounce-ms=5000 sets the debounce delay, and the stub
-injects tip sense interrupts directly, bypassing the chip's jack
-detection gating; a kprobe_widen module delays teardown by 3000 ms
-after snd_soc_component_remove() to widen the window. The test unbinds
-the codec while those interrupts arrive. Before the patch, 3 of 3 runs
-hit KASAN slab-use-after-free in cs42l43_tip_sense_work (one run
-excerpted below). With only the patched module swapped in and
-everything else unchanged, the same run produces no WARNING, BUG,
-ODEBUG or KASAN output and reaches a clean shutdown. A separate run
-unregisters and re-registers the card and confirms the tip sense work
-still queues and executes after the remove/re-probe cycle. The patched
-module builds with no warnings and checkpatch.pl --strict is clean.
+  Fixes: 334822a3b21f ("ASoC: qcom: apq8016-sbc: set default mclk rate")
 
-A reproducer is available privately on request.
-
-[   13.475610] BUG: KASAN: slab-use-after-free in cs42l43_tip_sense_work+0x8a/0x570 [snd_soc_cs42l43]
-[   13.475620] Read of size 8 at addr ffff8880091b3040 by task kworker/u8:3/52
-[   13.475628] Workqueue: events_dfl_long cs42l43_tip_sense_work [snd_soc_cs42l43]
-[   13.475636] Call Trace:
-[   13.475674]  cs42l43_tip_sense_work+0x8a/0x570 [snd_soc_cs42l43]
-[   13.475703]  process_one_work+0x5a7/0xcf0
-[   13.475723]  worker_thread+0x30f/0x5b0
-	...
-[   13.475826] Freed by task 114:
-[   13.475835]  kfree+0x324/0x510
-[   13.475837]  release_nodes+0x72/0x90
-[   13.475839]  devres_release_all+0xec/0x140
-[   13.475842]  device_unbind_cleanup+0x4d/0x120
-[   13.475844]  device_release_driver_internal+0x25a/0x2f0
-[   13.475846]  unbind_store+0xb1/0xc0
-[   13.475887] The buggy address belongs to the object at ffff8880091b3000
-[   13.475887]  which belongs to the cache kmalloc-2k of size 2048
----
- sound/soc/codecs/cs42l43.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/sound/soc/codecs/cs42l43.c b/sound/soc/codecs/cs42l43.c
-index 52f9dd4c906d..d1281a42fe7a 100644
---- a/sound/soc/codecs/cs42l43.c
-+++ b/sound/soc/codecs/cs42l43.c
-@@ -2724,6 +2724,15 @@ static int cs42l43_request_irq(struct cs42l43_codec *priv,
- 	return 0;
- }
- 
-+static void cs42l43_quiesce_works(void *data)
-+{
-+	struct cs42l43_codec *priv = data;
-+
-+	cancel_delayed_work_sync(&priv->bias_sense_timeout);
-+	cancel_delayed_work_sync(&priv->tip_sense_work);
-+	cancel_delayed_work_sync(&priv->hp_ilimit_clear_work);
-+}
-+
- static void cs42l43_disable_irq(struct cs42l43_codec *priv, unsigned int irq)
- {
- 	int ret;
-@@ -2822,6 +2831,10 @@ static int cs42l43_codec_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_pm;
- 
-+	ret = devm_add_action_or_reset(priv->dev, cs42l43_quiesce_works, priv);
-+	if (ret)
-+		goto err_pm;
-+
- 	for (i = 0; i < ARRAY_SIZE(cs42l43_irqs); i++) {
- 		ret = cs42l43_request_irq(priv, cs42l43_irqs[i].name,
- 					  cs42l43_irqs[i].irq,
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-apq8016-sb=
+c-ext-codec-v1-0-99401bdd1121@proton.me?part=3D1
