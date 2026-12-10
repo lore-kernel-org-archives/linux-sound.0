@@ -1,111 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893172;
-	b=1P4wqo1qnqNnlcVz6kh9klBupPKea5SHlgX6T7jSNxYNoypC09rrNqepZFJFPdqSdtQH
-	 V0k+Xi9waOV88L4V9/pw0y5IUZgxB0hVNpTCezyWhoVG036NUypZCfrBROm+KZjlmG1C6
-	 SQKsC2QmsrV4ryneAKil63TPCemQevrTwNV75EkSX+TsiMgBi3wXzuPeyovDWoOSkptGf
-	 PMhLH4Ru3Oty/NYcSm8z5aQRfE7H80bI9Qtawle0XrOgkSBIuWVJMcaT7ZErxpSdQa9K6
-	 0YNA633Qwxc3C3UkAu6jDvZqRU+lCB4fbGfavnFHTrkOQYYpggicL+ned99C9J7qQ/w==
+	t=1796893339;
+	b=zw9QtZbnphFE/t349sGtG9xHCActF3kwR69++ySAtOxtcnW0LiBjODBRa+kORTgyN0Fr
+	 J2nKktepoM9dEN++vpi05O3FJkZkRWYA9cK9h+KaKslpjsozakc8WIXzuLDvEUa/4+5/H
+	 3BVLvxVMc1TLUaA6fGVUjP2nTTTzUT8txVJhcwTITAp1958DeQnyNtmYMokHM1NWSG+YA
+	 rMPWnLTr3+kwSNlyO2CyRahDQcmjF9t8pnrZkjYmNi5GjYjrqCq0OngHrCUfQ97hmt2Ll
+	 cBh5LORQExx+txM/OikkKktLaa/YUaCLpOSgaWSanTMlGJq1zFvztAc0SLcGya0FKiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893339;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
-	b=18KsFy30KTQLnIzTIMLp0grE4EG1mmG1LxGGR1BbqJy5B5tLvchd0gYs2VaqBlSzyzHE
-	 VN09UFfngxqhp/waYZeFKsbSB9aQ/gD1SmxruqJF68i/T3r3Epb8WV9RtPOXTBWQINfiI
-	 yBhnjXSht6lB6p4sGRlGS5NH5nIUCV6MvoKs5NS94Ka+eUWrH7l5Z8zpctMxi6L7RkrGB
-	 cg8JSwornQuK4KrLqeHcuc784UdLbMixaG5hQCD8Iio8mr3h+8YqmuKCryNd0L5GD7q+f
-	 tGxsPs035QdIBLy+4J1DDIZEWOd4Ed05GrqadXcetXuMH2OK5XDODhUIRmtcR9+SKAw==
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=/NFWJ3IAn2UR+K5rBCLdlztrWBR1+nWFyROD9YuZDHM=;
+	b=xj9QXc8wB1gO3QiMJDY3F8Dn6U/sO71pa111KeNasaNzn+aq5x+KdP8TGu2HX9QY2e40
+	 1pBrLObmG6JZiNx2fPn6RzMHte2i5K6vzgexXuotbv1TG/m6KBykF+c0EwRHDuOvUZXSe
+	 iFw3p1rTUhDCrmX09ul8LZpYXyMi96/vpFA+qFqEH1MfdNSyD693+ZfgJ4HaTAyvvbF9Y
+	 p40a+PslbU1omYLYqjf+iQ86AyudtP/ArecF1F/EVK+eP/TxfIO+pMZDh3aXrRgNxNMfr
+	 2urI30/bY6TvQymkZn+eVoabmnGNBMosUUpAJfSxG5QEDwICZVPKEC/ZrKVEcRwrHeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=k3wjPW2T;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MkXVagW8;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=k3wjPW2T;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MkXVagW8;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F89606A6A7;
-	Thu, 10 Dec 2026 08:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F89606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DD9606A330;
+	Thu, 10 Dec 2026 09:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DD9606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=k3wjPW2T;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MkXVagW8;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=k3wjPW2T;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MkXVagW8
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5D5A31F750;
-	Thu, 10 Dec 2026 08:59:29 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 83C491F805;
+	Thu, 10 Dec 2026 09:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796893169; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796893336; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
-	b=OomdykWpGem9qgrPwH4SYO9ZUfVhRYq7QZ/VIhcZv86fVn1fJdPQ2fm54FlW0gKFldpQUt
-	G4sy7DwfhrlsLCcUf9X3HDbqx88Gap2xIOtOglNW5faBCCnBJlanBOZWJGsTsrRKwu9DCs
-	RXWacjdkmhLsyDy09vBOlRFUNcZXL3E=
+	bh=/NFWJ3IAn2UR+K5rBCLdlztrWBR1+nWFyROD9YuZDHM=;
+	b=k3wjPW2TaIoGN3YWTFcw3O+8SBJZlxYu7nnQL84VUHH39JOKvD6rzmdno+7kCBQepGDrf9
+	S2NcM59VDNnr23catOAyq/Lhz9Zan64U7ERgIPFx/oVQYqrJ2vJmdys9ZdrxUN1qzDmPsF
+	y7xXh/QpuywOqtUt2t2tlSak+4PGAS4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796893169;
+	s=susede2_ed25519; t=1796893336;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
-	b=M599vIPe7/nauWfHcxpy+XQ84StdVxGFKCxkxNal5Ub2zsXDkJAi/ls7jWzU6rWoh9eVNw
-	8j047kN2eeRnMlBw==
+	bh=/NFWJ3IAn2UR+K5rBCLdlztrWBR1+nWFyROD9YuZDHM=;
+	b=MkXVagW8Ez5ake/qROOqToaC5yOB5Eg5G9gVla3FR/UYkzTiKkYHOTUzPTM0NoFhO8Vmv4
+	yl3h/TaNHVq2eABQ==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=OomdykWp;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=M599vIPe
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=k3wjPW2T;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=MkXVagW8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796893169; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796893336; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
-	b=OomdykWpGem9qgrPwH4SYO9ZUfVhRYq7QZ/VIhcZv86fVn1fJdPQ2fm54FlW0gKFldpQUt
-	G4sy7DwfhrlsLCcUf9X3HDbqx88Gap2xIOtOglNW5faBCCnBJlanBOZWJGsTsrRKwu9DCs
-	RXWacjdkmhLsyDy09vBOlRFUNcZXL3E=
+	bh=/NFWJ3IAn2UR+K5rBCLdlztrWBR1+nWFyROD9YuZDHM=;
+	b=k3wjPW2TaIoGN3YWTFcw3O+8SBJZlxYu7nnQL84VUHH39JOKvD6rzmdno+7kCBQepGDrf9
+	S2NcM59VDNnr23catOAyq/Lhz9Zan64U7ERgIPFx/oVQYqrJ2vJmdys9ZdrxUN1qzDmPsF
+	y7xXh/QpuywOqtUt2t2tlSak+4PGAS4=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796893169;
+	s=susede2_ed25519; t=1796893336;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
-	b=M599vIPe7/nauWfHcxpy+XQ84StdVxGFKCxkxNal5Ub2zsXDkJAi/ls7jWzU6rWoh9eVNw
-	8j047kN2eeRnMlBw==
+	bh=/NFWJ3IAn2UR+K5rBCLdlztrWBR1+nWFyROD9YuZDHM=;
+	b=MkXVagW8Ez5ake/qROOqToaC5yOB5Eg5G9gVla3FR/UYkzTiKkYHOTUzPTM0NoFhO8Vmv4
+	yl3h/TaNHVq2eABQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 09D3A132DD;
-	Thu, 10 Dec 2026 08:59:29 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 36381132DD;
+	Thu, 10 Dec 2026 09:02:16 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xgfRNPBpGmvgBQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:59:29 +0000
-Date: Thu, 10 Dec 2026 09:59:28 +0100
-Message-ID: <87se058qa7.wl-tiwai@suse.de>
+	id vocnA5hqGmsKCQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 09:02:16 +0000
+Date: Thu, 10 Dec 2026 10:02:15 +0100
+Message-ID: <87qzfp8q5k.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Shih-Yuan Lee <fourdollars@debian.org>
-Cc: Takashi Iwai <tiwai@suse.com>,
+To: Derin Eryilmaz <derineryilmaz0@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Jaroslav Kysela <perex@perex.cz>,
-	Andrea Righi <arighi@nvidia.com>,
 	linux-sound@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] ALSA: hda: Fix unbind PM/jack teardown ordering and skip blocked jacks on poll
-In-Reply-To: <20261209143431.19529-2-fourdollars@debian.org>
-References: <20261209143431.19529-1-fourdollars@debian.org>
-	<20261209143431.19529-2-fourdollars@debian.org>
+Subject: Re: [PATCH] ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X
+In-Reply-To: <20261209162558.858772-1-derineryilmaz0@gmail.com>
+References: <20261209162558.858772-1-derineryilmaz0@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -117,81 +114,79 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 5D5A31F750
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.51 / 50.00];
+X-Spamd-Result: default: False [-13.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
+	MID_CONTAINS_FROM(1.00)[];
 	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	MX_GOOD(-0.01)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
 	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
 	RCVD_TLS_ALL(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_FIVE(0.00)[5];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_COUNT_TWO(0.00)[2];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Score: -12.51
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 83C491F805
 
-On Wed, 09 Dec 2026 15:34:29 +0100,
-Shih-Yuan Lee wrote:
+On Wed, 09 Dec 2026 17:25:58 +0100,
+Derin Eryilmaz wrote:
 > 
-> Fix three core HD-audio codec teardown and jack-polling races:
+> The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
+> SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
+> Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
+> through COEF 0x0b, but it does not configure the microphone mute LED.
+> There is no micmute entry in /sys/class/leds and the LED never lights.
 > 
-> 1. In hda_codec_driver_remove(), driver->ops->remove() currently runs
->    before snd_hda_codec_cleanup_for_unbind() calls pm_runtime_disable().
->    Because __device_release_driver() drops its runtime PM reference before
->    invoking device_remove(), pm_wq can run hda_codec_runtime_suspend() ->
->    driver->ops->suspend() concurrently with or after ->remove() frees
->    codec->spec, causing a use-after-free.  Pin runtime PM active with
->    pm_runtime_get_sync() across ->remove() and
->    snd_hda_codec_cleanup_for_unbind() (canceling jackpoll_work again in
->    case resuming re-armed it), then drop the reference with
->    pm_runtime_put_noidle() once runtime PM is disabled.
+> This fix makes the microphone LED work properly, confirmed on my device.
+> The same SSID is shared with the 16-bh0xxx, which I do not have.
+> 
+> Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
 
-This is OK, but if we do, the coverage of the runtime PM could be
-widen.
-
-> 2. In hda_codec_driver_remove(), snd_hda_jack_tbl_disconnect() runs before
->    driver->ops->remove(), unregistering jack->input_dev while codec-private
->    delayed jack detection work (canceled in ->remove()) may still call
->    snd_jack_report().  Move snd_hda_jack_tbl_disconnect() after
->    driver->ops->remove().
-
-This looks like a wrong fix.  Conceptually, disconnecting before the
-remove is the right procedure.  The problem is rather the core jack
-layer calls input_unregister_device() that also releases the
-resources.
-
-I guess this should be changed in the core side.  e.g. take the
-refcount before calling input_unregister_device(), then
-input_put_device() at the device free callback for the jack.
-
-> 3. In snd_hda_jack_set_dirty_all() and snd_hda_jack_poll_all(), skip jack
->    entries with block_report set so software-managed or transitional jacks
->    are not overwritten with hardware pin sense during jackpoll_ms ticks or
->    resume.
-
-This has nothing to do with the above two?  Better split.
-Overall, there is no reason to mix all those in a single patch at all.
+The patch couldn't be applied cleanly.  Could you fix your mailer
+setup and resubmit? (Or use git-send-email at best).
 
 
 thanks,
 
 Takashi
+
+> ---
+> sound/hda/codecs/realtek/alc269.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+> index d4646f0..3477420 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -8132,7 +8132,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+> 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+> 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+> 	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
+> -	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
+> +	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+> 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+> 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+> 	SND_PCI_QUIRK(0x103c, 0x8e75, "HP Trekker G7JC", ALC287_FIXUP_CS35L41_I2C_2),
+> -- 
+> 2.56.1
+> 
