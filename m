@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904242;
-	b=fCCskg55jDBK0ijjyP9O/BnPpnw+uRobG7KISQcCKAnVUjj0sVg6SktkhQ1SLDe8oGM4
-	 5JfhNdSVmeDKOdVdCRmlZeILxfOPHx3Jj0pPKc5MtXkpR5FzEVJuM2bcCbg0gWP8EY2Q9
-	 0aar+q1WXs7vPMSWENkuL0DnlsCPZ1X0QfJDBEHdNwk7m9Axsn8Hp4vlMldezXWUIbttj
-	 bgeDpV1t253v6qJK4Ee5QU8CNRP0OxAiQhhEsw8vHqBBoAB4eM8E45FVjCTQrq7f9FPTA
-	 DfvLUBSO56xApZhExzT51OewZr2YoC7aO06FOWy/OPTjnbqlnzdXlL+5r9DQfpkAVVA==
+	t=1796904263;
+	b=YrU6KaXHJFLN9zzhR6ZzoPL4iKlWy6YA1Zo8dr3SqLHi1/FUAW8BbeObXJ9f4PGDZSk+
+	 NELgex/9lRuuJGoOyCGIC3cPFJ9//DvOWkPX29XRglhqkkqag0a8SiJYXfBfNvZiSK7TW
+	 WAVuJ+AZdUFAc3+YNxYze6B9WqroMRky0Vr4okYv4uNzYGcRyIqFkB7xWYkNbEj7X2mXB
+	 Liumdx/d+O9mrAOSK0z51uBI2P05FH4TvqfWaOGqFUco75StSmS0Y05dRTXXAlEGOONSo
+	 lSBQd9oKWZJkJtp8l27ld9gfmicDYvqfbRWWj+8D/JHmzxZLEUHNdnYsYqN2CfFptUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904263;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZzSambjLxICmxGnmfkTe1aKKSJI5OB051EyqYI0xUa0=;
-	b=xqNIFoIZ/MLYg9Ob3mG9Ulj2t1QE/DVvgfxFWgatEq76p5Crr6wDTIVRZb50IdtgpKVu
-	 dchYDvhEbcIOJpuuqRbtrXhMb+Ya61ayBECAqoeqENr2rNP56mF71bMM2p8ksf26LsM4x
-	 rYubBUT6fEBDNQL0Hu9h9CpXJGOV0GeKNd/7vdf6haxo8z2Lc6XjG+2Bg3XVhSXPlM9pM
-	 Bh+QtiFxI6101iiULKGy9GcwdxVppIKPVz8tV3D4Xm5G65RytRZx6slNaqmLCC/pWJm7x
-	 wG1tYMPyBxio8F2k36GQ7QL/4kx5lXj6JA7bgB4C+jhGHGEloA6/Bvn8CGIJZvO46mQ==
+	bh=wohWEvunfkQ0AysGuVFpqHo05U9SLB4ZXw+TAeZNqxg=;
+	b=V8aVBAlsUcqQE+ZJz5Q+jk9crQeYXgmOR+COKL4jNvaRh/VvGDfuZRv/ruwdX9HhXv4q
+	 bfMc5x5XZHyy1oqa/So00ilvEtK45pqnvw6+rWZIIzFBXlYoAU98HXC0Nk51FaKl5Qxdj
+	 wbFxmngMx0wAjZ06RfGiLEL59IE/SqfG1Zeymq5T0q9qGZl8EhPO9GGJVW13dYbLkkaP9
+	 F0rDAE+WWLIupvt5DgxuvAosifNI+n4QbLmJdbq+olM5VfFq3aFENntS8DUhtCBLXY0d5
+	 JP3O3pxFG+E6FTQYEPeZ0A2k4rzMtss9FL6/toV4Pa9uP7qqVCxNH2IDjT6x86hIElA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdvbUnW6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2cZ80sG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750C6606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 12:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0741C606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 12:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdvbUnW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F95F1F0092B;
-	Thu, 10 Dec 2026 12:04:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2cZ80sG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67C11F0092B;
+	Thu, 10 Dec 2026 12:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904242;
-	bh=ZzSambjLxICmxGnmfkTe1aKKSJI5OB051EyqYI0xUa0=;
+	s=k20260515; t=1796904262;
+	bh=wohWEvunfkQ0AysGuVFpqHo05U9SLB4ZXw+TAeZNqxg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FdvbUnW6NkffyHQWkPGWRZNLS4+SBq1CyZi4RnVAoOJvy50MaS+N9RW/2AWkt3rjI
-	 EZnlEKf+YQ/r2XJS/MHGqFOe3m4oamvXo7hqNcVaEUZSrzOkgpPI1HyJx1Y/+cBr41
-	 xDdxFQs+aI7gq1c/UHyEoWNEdWWtMDfkdhvB2OlSBllNby6YmwEnEeFWf6jYzd6BMp
-	 LtVzEU+bGOu6ufnNceMXVfZZVYngHojo34U0JjtjjA1OUjwi0UO4u07gl7mMFQWtOp
-	 SIJrJxyQsFs7lge1+j+LbHptfaTBlQBDswKAR78Jvl6FAXF0Kjz0a57o5FAf6hVHGZ
-	 cdXX5kf3Xz/hw==
-Message-ID: <sashiko-outbox-260978@kernel.org>
+	b=X2cZ80sGysYGG8a3MuUE+etQWGieT2SfSSzCuYtwZgJ7yqPWrS6zx2NArijz6e/oD
+	 IpKE2zkXsZ1vFkVpdGoA5yYMpdd+kYKPH5s0vn66pT0MNUnbjFU0HYiebRTEDn4UaX
+	 AjevpZsRzx1d9i20D3rJsjWvt/C+KDKrafKXmisNI1iM1pwv6WRXqfrALUlyHdwg2M
+	 raRmcQygtGh3BDNWxjLWA/PhkHkIa/MLeLQ8mnMv3BrV0r1HoZMmfzTk8UMnCaTaHY
+	 lpiATuYzNLLjAybHXniKykvCicxk2H07rTkhiQLYDDBttLT0YmaVN102QeixK1WN66
+	 /Xb4EY05sTPug==
+Message-ID: <sashiko-outbox-260979@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 07/10] ASoC: amd: vangogh: Use
- devm_pm_runtime_enable()
+Subject: Re: [PATCH 2/3] ASoC: tlv320aic32x4: Fix PLL P=8 readout and
+ optimize P divider selection
 Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
+To: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261210114805.355101-8-phucduc.bui@gmail.com>
-References: <20261210114805.355101-1-phucduc.bui@gmail.com>
- <20261210114805.355101-8-phucduc.bui@gmail.com>
+In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-2-243ae2f62b1a@rambler.ru>
+References: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
+ <20261210-tlv320aic32x4-fixes-v1-2-243ae2f62b1a@rambler.ru>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,60 +61,163 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:04:01 +0000
+Date: Thu, 10 Dec 2026 12:04:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: amd: vangogh: devm_pm_runtime_enable() masks IRQs on
-  re-probe
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ASoC: clk_aic32x4_pll_calc_muldiv() conflates remainder rem
+  with D
+- [Medium] ASoC: clk_aic32x4_pll_calc_muldiv() compares unscaled rem and
+  drops R rem
+- [Low] ASoC: clk_aic32x4_pll_calc_muldiv() duplicates math and dead
+  error checks
+- [Low] ASoC: tlv320aic32x4: missing Fixes trailer for P=3D8 readout fix
 --
 
-commit 610457d5daa0a70f6dc990d484e9087f7bbe4480
-Author: bui duc phuc <phucduc.bui@gmail.com>
+commit 3cf00143e12eb702dae91d844afa9e434db6daa4
+Author: Alex A. Mihaylov <minimumlaw@rambler.ru>
 
-ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+> ASoC: tlv320aic32x4: Fix PLL P=3D8 readout and optimize P divider selecti=
+on
+>
+> In Page 0 Register 5 (PLL P/R), a bitfield value of 0 encodes a divider
+> of P=3D8 per TI SLAA463B section 2.6.2. Handle settings->p =3D=3D 0 prope=
+rly
+> when reading back PLL parameters.
+>
+> Additionally, instead of always picking the smallest P, search valid P
+> values in [1..8] respecting datasheet PLL_CLKIN limits (512 kHz..20 MHz
+> in integer mode, 10..20 MHz in fractional mode) to find an exact integer
+> solution (D=3D0) or the smallest fractional remainder.
+>
+> Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
 
-This commit moves runtime PM setup ahead of component registration in
-acp5x_audio_probe() and switches to devm_pm_runtime_enable(), dropping
-acp5x_audio_remove().
+[Severity: Low]
+The P=3D8 readout change in clk_aic32x4_pll_get_muldiv() fixes a bug where
+reading back a register value of 0 left settings->p as 0 and caused a
+division by zero in clk_aic32x4_pll_calc_rate().  Should this include:
 
-> diff --git a/sound/soc/amd/vangogh/acp5x-pcm-dma.c b/sound/soc/amd/vangog=
-h/acp5x-pcm-dma.c
-> index 8b09e66610b52..f9b67fa9259a8 100644
-> --- a/sound/soc/amd/vangogh/acp5x-pcm-dma.c
-> +++ b/sound/soc/amd/vangogh/acp5x-pcm-dma.c
-> @@ -400,6 +400,15 @@ static int acp5x_audio_probe(struct platform_device =
-*pdev)
->  	adata->i2s_irq =3D status;
-> =20
->  	dev_set_drvdata(&pdev->dev, adata);
+  Fixes: 514b044cba66 ("ASoC: tlv320aic32x4: Model PLL in CCF")
+
+Splitting the readout fix from the P-divider search optimization would also
+make stable backporting cleaner.
+
+> diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv3=
+20aic32x4-clk.c
+> index 9ab794de823fd..be2cf01d38ffc 100644
+> --- a/sound/soc/codecs/tlv320aic32x4-clk.c
+> +++ b/sound/soc/codecs/tlv320aic32x4-clk.c
+
+[ ... ]
+
+> @@ -154,35 +156,68 @@ static int clk_aic32x4_pll_calc_muldiv(struct clk_a=
+ic32x4_pll_muldiv *settings,
+>  				       unsigned long rate, unsigned long parent_rate)
+
+[ ... ]
+
+> +	for (p =3D 1; p <=3D 8; p++) {
+> +		unsigned long pll_in =3D parent_rate / p;
+> +		u64 mult;
+> +		u32 rem, r;
 > +
-> +	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
-> +	pm_runtime_use_autosuspend(&pdev->dev);
-> +	pm_runtime_mark_last_busy(&pdev->dev);
-> +	pm_runtime_set_active(&pdev->dev);
-> +	status =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (status)
-> +		return status;
+> +		if (pll_in > AIC32X4_MAX_PLL_CLKIN || pll_in < 512000)
+> +			continue;
+> +
+> +		mult =3D (u64)rate * p * 10000;
+> +		rem =3D do_div(mult, parent_rate);
+> +
+> +		/* Fractional mode requires Fin / P >=3D 10 MHz */
+> +		if (rem !=3D 0 && pll_in < 10000000)
+> +			continue;
+> +
+> +		r =3D ((u32)mult / 640000) + 1;
+> +		if (r > 4)
+> +			continue;
+> +		do_div(mult, r);
+> +
+> +		if (mult < 10000)
+> +			continue;
+> +		if (rem !=3D 0 && (mult < 40000 || mult > 559999))
+> +			continue;
+
+[Severity: High]
+Does this confuse the division remainder rem with the hardware fractional
+divider D?
+
+Here rem is only the sub-0.0001 remainder from dividing by parent_rate,
+whereas D is (mult / r) % 10000.  When rem =3D=3D 0 while D !=3D 0, both
+fractional-mode checks (pll_in >=3D 10 MHz and 4 <=3D J <=3D 55) are skippe=
+d and
+the loop breaks early.
+
+During 44.1 kHz playback with a 12.288 MHz MCLK (aic32x4_setup_clocks()
+requesting 101,606,400 Hz), p =3D 1 gives a valid fractional setup
+(pll_in =3D 12.288 MHz, J =3D 8, D =3D 2687), but p =3D 2 yields pll_in =3D=
+ 6.144 MHz,
+J =3D 16, D =3D 5375 with rem =3D=3D 0.  That overwrites best_p with an out=
+-of-spec
+configuration below the 10 MHz fractional-mode minimum, which can prevent
+PLL lock or break audio playback.
+
+Dividing mult by r after the pll_in check can also turn an integer pre-R
+multiple into fractional D !=3D 0 without checking the 10 MHz or J range
+limits.  Conversely, when D =3D=3D 0 with rem !=3D 0, valid integer-mode
+candidates are falsely rejected as fractional.  Checking fractional-mode
+limits against d =3D (u32)mult % 10000 after dividing by r (and breaking
+early only when D =3D=3D 0 with zero error) would avoid this regression.
+
+> +		if (rem < best_rem) {
+> +			best_rem =3D rem;
+> +			best_p =3D p;
+> +			if (rem =3D=3D 0)
+> +				break;
+> +		}
 
 [Severity: Medium]
-Can switching to devm_pm_runtime_enable() leave ACP_EXTERNAL_INTR_ENB
-cleared on re-probe while the device is marked RPM_ACTIVE?
+Does comparing raw rem across different values of p pick a suboptimal
+divider and ignore the remainder dropped by do_div(mult, r)?
 
-devm_pm_runtime_enable() registers pm_runtime_disable_action(), which
-calls pm_runtime_dont_use_autosuspend() before pm_runtime_disable().
-Under CONFIG_DEBUG_TEST_DRIVER_REMOVE, unbind synchronously runs
-rpm_idle() -> rpm_suspend() -> acp5x_pcm_suspend(), clearing the register.
+The actual PLL output frequency error is (rem + rem_r * parent_rate) /
+(p * 10000), where rem_r is the remainder discarded by do_div(mult, r).
+With parent_rate =3D 705,600 Hz and rate =3D 90,316,800 Hz, p =3D 1 gives
+rem =3D 0 and r =3D 3, but do_div(mult, 3) drops rem_r =3D 2 (141 Hz output
+error) while the loop breaks early as if exact.
 
-When acp5x_audio_probe() runs again while parent pci-acp5x stays active,
-acp5x_enable_interrupts() does not re-run.  Because probe marks the
-device RPM_ACTIVE, a PCM open before autosuspend expires skips
-acp5x_pcm_runtime_resume() and stalls without DMA interrupts.
+Even when r =3D=3D 1, raw rem omits the factor of p in the denominator, so a
+smaller rem at a smaller p can produce a larger output clock error than a
+slightly larger rem at a larger p.  Comparing the actual output rate error
+(accounting for both rem_r and p) would select the more accurate divider.
 
-Restoring ACP_EXTERNAL_INTR_ENB before pm_runtime_set_active() (or
-leaving the device suspended on probe so the first runtime resume
-enables it) would keep hardware and runtime PM state in sync.
+[ ... ]
+
+> +	settings->p =3D best_p;
+>  	multiplier =3D (u64)rate * settings->p * 10000;
+>  	do_div(multiplier, parent_rate);
+> =20
+> -	/*
+> -	 * J can't be over 64, so R can scale this.
+> -	 * R can't be greater than 4.
+> -	 */
+>  	settings->r =3D ((u32)multiplier / 640000) + 1;
+>  	if (settings->r > 4)
+>  		return -1;
+>  	do_div(multiplier, settings->r);
+> =20
+> -	/*
+> -	 * J can't be < 1.
+> -	 */
+>  	if (multiplier < 10000)
+>  		return -1;
+
+[Severity: Low]
+Is this recomputation after the loop redundant?
+
+The search loop already computes mult and r and enforces r <=3D 4 and
+mult >=3D 10000 before updating best_p, so both return -1 branches here are
+unreachable dead code.  Saving best_r and best_mult (or best_j and best_d)
+in the loop would avoid duplicating the 64-bit divisions and dead checks.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210114805.3551=
-01-1-phucduc.bui@gmail.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-tlv320aic3=
+2x4-fixes-v1-0-243ae2f62b1a@rambler.ru?part=3D2
