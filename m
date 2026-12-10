@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796905193;
-	b=H53OnWjVz54IkLyhbt9MXblTvNdv1hBS2XJ2zhjsNJ7Rvmh19IlhDVuTunHH6Lo1H0wd
-	 mawLkN7vXCSaAX81qBxPw/VL2Gx1n9xndwWiLiW6FTVUp/+3uS788tLa11zSuyKAsPEnp
-	 ZOifQDmTs3wUVWRU8go7Ko+pl+WrVFom+uX8gK6WyO1MSnFKUg2ykfUITL79KxmpWq5vn
-	 vJJfUd8FiL13iB029agvuW0ayl+zYvPGHSlVEYCs1iK3B5hWbZVP0BniFdgF6rrSP6JPg
-	 RQV3AhBqjPrzSyeLP7VDOl0ZzTsLCo8PQC7z3isogImXBvAVg3j0Tt2nSyC15BqzxaQ==
+	t=1796905221;
+	b=LZFAs56O3E+IF+14hKtSv2icIJVs2BCBnITp2Lqzh1N3sKCAZgscmt0x2OxhgPAZuTq5
+	 dg8c8d/Spl+mJqLDaaiwFqdwQHQgIJtkj1Xw3Uhv1Otq/jLlN8DaCo/RQqFF9FH62pEou
+	 YFvojS0asI2ZJFUZUfawxh4lUcddUXZfLMa7kGDW6sLnqtU2F/xawjsVaGWu5So0O44ks
+	 Fb/1aZGAx+C+YrKfhcLhX1WMBLLAYz2EHxK7cXq+gzA0IJcU3n6mxFc1mMgJrehZTr+gD
+	 OPD3wGDFw4VEM5HxyNO/Mxj7ZBuyn587/G1lWyEiEpllUYxXhRjI9TknLdt+z3Ju5oQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905193;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=9LXyTGGuWC0Lq3dE3Ki1XOiTNpGWNnXJy0f7FDW1iZE=;
-	b=EOIpOX5/oibz29qnWARhb44RU0RXHCjpPZqASorQc0z37kNLSiIk0fZygsB9AN2ozsDJ
-	 7CtBJ4aE9kOhicl4ly/w8uIWmfG9C6VAQE+ZdspAGIBEhJeoW6f59dQupSw3yxrYVvraZ
-	 r3DADkXTwK5vmPyQGN60Xrh2NS9OzZ3TJvIjOfdLyO/vvSTGPSuoi7iaTreJMUymoCwQM
-	 XDNAikw77dE86C1SX6M13YUVcfqj7XHC+Rz9+B+/TH3JUVFRVSPM2GH1mP8nPpM7Jil4z
-	 6suoO7yil7UM/6bzmq9FSp4YnevaBbUEqM/cU8UKQU1W8Pjv2CJUpCiYLA7a7P1beug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905221;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
+	b=bR9IAGwx6cr2BqEsDTQ+6ol8lfc19VBxcFYstCt5UDLjJfBY7kSLTB9mbb5N43LkEjzV
+	 RL/Danf9QzdaHRLKZmzL404h57XDF8DyJSQa6m9POdewUNVK9mNuQJ3QbHH+ACoIVeEPb
+	 5NDOueh69e62oUosPwhmokwYjjB2uwAIXF3kuBq9Ua5mnOH66sR9VXVlDzkGCQlLw2q/v
+	 OgigwEoZGodkhOTBODlgfz5U0rQX6Fw9gUih2jJtam85dClT6Zqx4Y4g1o0ECvYhx+cPy
+	 98csm6MR9PtyMRD/sgjZAhu/ROPqrjhT+B8cA7Yaf1AVpyyZwwGa0JYPvjHgTM/vMfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gZonBW1N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/3v4qow";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D2A5606A325;
+	Thu, 10 Dec 2026 12:20:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/3v4qow
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796905221;
+	b=r3pjj+RIWcVvYC7lf1BixIJq+F06QeS2ReHDP3zE0izcl8CPS7nF2e9tK18dhKX/0eFj
+	 oP+/vOz3L5Bw0fcvM415F330hWNDWTDsSzJk8ot+ZCWYlRl1GM5wB2YSFN6NQmiRqdANn
+	 U6/rsqN8Erqrw9MDIUZypQdPDkjCFEFP1jP2nXHWwnI6rMajBmyt74698YwDaDrZDrcvg
+	 JMGiFGk3c5W5hzdSqV6zFCZzrPKZPCKV9rd/owhFkE+SrryU/8477OUky/8xBeQVdh9kr
+	 JDTE1CtIMUXtuW50W4Fm/x7SasivhwvA6U+SueXTRPlGz7Ayes42NtEUF9tGGTlMMWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796905221;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
+	b=iqplWHrFLBlhhNkulk231TAgqF0349KkFmlZVNfDMJ/24vPKk5v4AywZ6FM7TXUJ0Vqz
+	 haEqYB9QNM7FoJS/QsBaqy4uzaUA5HsjMauyfyjbtPWDhbdWDnAlsv+4YVN6aYfxQtshG
+	 0mVCUMN25pCK7pHEo1/LNq6Fo6v9baGdX3AJ1Pkdkt2eWRgV2vDrn+4P6SuoB/5g4o6od
+	 FCJ4gbxsSeaDZW3a3ds1VWxcxkZODr9ZTa8SGubFmQNz+edLDgP+vuzHiDqN+A1Z6qbya
+	 cckZqZtpo7ApJ32hqnIcOFmV3VZDFETk9IPHddCt5pZMqUH1Orl9odauAvz+g/u5BMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCA6606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 12:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCA6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gZonBW1N
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f01f296937so18851285ad.3
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 04:19:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796905193; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hl+yh/t15tQQIkyaZYLyd0DDSIb8HWcBh7YLZISG9zaxx7411E7zN/wx6JPq6UyTTV
-         5cbdCj7HWvsvw8/+kFbnrN8if+xvlw1h32+fB7e3uLzb+InjOsYovoh3iiAf3PtYrZZY
-         CoTQvf3KekyUaksx5fOKkZ+RS3erIgPdxbAfNo/+rovtPdhNboHqux2rXxj6ckyHCNN8
-         TfR1hAR35osHF88cNnP/S6O1KZFij5uLZGQBmHzm+XI8yN+kqijYgObGiBjlVMXcee+Z
-         PgbAF38j/thg+9ONCQZHMDeFYW0/K61g14B3+VMR8vq686NzWHUULBlfzjHHUAJpmUlZ
-         yTrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=9LXyTGGuWC0Lq3dE3Ki1XOiTNpGWNnXJy0f7FDW1iZE=;
-        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
-        b=ZQ9eoaHjXUdv4qJCQI3SfH+IbJI4J2tX9Wccmb9k8r5pbvJMXiyecS2DCpR17Nkudm
-         tZZrAsw/MbfpIxx7ud2+yMTJaX6RoW9bmpNPBsI4SR2B6IgxCIoe+ihLz5OXzD+ls654
-         HjBC4NMWQN0AYAvehZHcnJsJ28973KK8VAuAv+mGcfLM0EoYg7+kokm0cezsHQFbMdZU
-         Zjt7/+fKO3+wZnlp2LQX0r6Vnr4Mzpa6HA4VX7vVvOhecc5ZE63zPTIn6G1egFFO4GPW
-         hVAxF6JcHol1kuKC+M2AVImDXgOA7ATYDDhaZJUeB9qA+SdXDXoQpbTkNq9NDpVqBvKf
-         7NbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905193; x=1797509993; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9LXyTGGuWC0Lq3dE3Ki1XOiTNpGWNnXJy0f7FDW1iZE=;
-        b=gZonBW1Nh/5ADkdHI/nGs8+oby1vPOCXar1SiGQf8kXtYBqhkw1OKkUCzaDsnxtYI5
-         OZZR50O6pGHoOKv+i2GuUugeu/iu5UiVRVNlejuvPer5ynR5a6LBsT0mDcy3idwMTRz3
-         EF8QmVRGldtaks6kyT15VPb98iOcjb6SJtw7eHFx9Bm9qPZq+FNCpAlbVMLsKgCD2vuR
-         vWua2TsCrvf4KPRwHbPFDhwFqDj73Ox/oSW5mQKzU5k5/v4PKAXYRPknDgJh94+40mfH
-         7047PzSzTS7BIe5xkSYyUnm9ED5LxdvQLVIhJvE6RGm0qjWTlWuQq6jec12qmZ1WBDpu
-         wFOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905193; x=1797509993;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9LXyTGGuWC0Lq3dE3Ki1XOiTNpGWNnXJy0f7FDW1iZE=;
-        b=lsv849pZfkXvxSvEzOwo6Asqu9k6aPYZurrlJg4VnxmDACIXcUzp9UHraVSog+wrPR
-         QD3g8oIAfzENm/KaZ+9AyjQhaA8PP3p0Jt83V5ze0/vqW5YFN/PyD3CYKESCoQXtC9G5
-         gtNgIlYLdUoMQGQbwOgv7HtiSSjGWgWPFPykHnxAYse1awSe7BhPQC8n52YbBEZBYjGr
-         rEe/V9WZ0XmW/qud/udPE8LCIqPy9OvEvMg05qoseMJ1eQrhzinpjAOEm9zPMRIBQhI3
-         /02bR3v274UKo9KrAXYQQ2EKyNe4mzYUuKh7LysxLFyc71xwFHDu74mrvOOMF18Ek2WJ
-         Nt+w==
-X-Gm-Message-State: AB4q+uGoxRH6pqk01vifGZg547XfxVGpDDqljeMXJnHyoU38GAIomqsY
-	2oB2r8yx212/c6tvtOZKgFKKF2GglgPD1IQ2upyPmAR1ekVBI7NYS49TJaQzrku5xKgm53c/M4k
-	00jnJI5WZjDXLdujvW9pGXT6dQuBn4wYVDHtu
-X-Gm-Gg: AZFdTZcQziehDCNTlZVmOZliGcxzuXwK/sv5HgVg9+KcFUdA36Eqklh/3svYsC9HNJ+
-	E0zjuKXdbaOe4EZVPQsrr9b48v1yXS4UCK1OidqxsuUAwMRpZEaFhKvgAVKXREmn/uKIRhqH1R6
-	UkZrhaerArUW82ZHtVxxbYhn9SdLUm5lFs1OXQV9RtW2HmZFAx3cix2YBzgR/g0oqumoJ3Mfd+f
-	SAy/Bxn8ive5mzXPiSRM+jTicWnKJkVjXyUdiSPASbcB1VcIZJtNowCoAaRs4EIWuZoFiGCBzPc
-	k0sKts5pUdFF4LU8Tit6tAu/hTFaw2u34OH5OvnYXqtSx2/5HDTn36iVi4XpflquU1WSgJUuBdf
-	ZSp+JKyydJwOxzMQ41MOPSOitwxWOZnKYAWp8xfbfmynanV6FYWzLnkXfVjoP3UXqqXZ5Lx4XDv
-	QzPTMElObAD3Nppno9+rfga4kigXm+8anqBEK+e83B7HcevOot
-X-Received: by 2002:a17:902:fc43:b0:2f0:44b2:648a with SMTP id
- d9443c01a7336-2f42c56a28emr67120365ad.42.1796905192804; Thu, 10 Dec 2026
- 04:19:52 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id ACE0D1F00A11;
+	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905221;
+	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O/3v4qowYeVcuR9c25YKmWDg1L2NlMzs3dgnJc3uvUuc8FlNJr/XBshwvXD0h23Ul
+	 9NqGR+hiM/JrtnS7vc5g4SjeOlZHOM6PpuTmYh8d2ebwROYDCXRssYtQiWfXlohypk
+	 bn3PkbPqGMUqMbQ8arpaMEftyk6XLvVDPnDj5DJ2LyGsFfYo0L1Y7OXTDK3popAA2K
+	 Q/GJAJaewMvOUutwW5r0UyaHT70cxb4KnHUMngsXK+g2PJqWz1jzzIenRQ5F5+3LxT
+	 WzpD+hxONsxNNx7cBQMAfUb3c/Yh8BmV2jUPllY7M36pSwvgzfmhgyCr1qoZW0Wphl
+	 MnSY0jEBNK9yA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 353B852009;
+	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
+From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
+Date: Thu, 10 Dec 2026 15:20:00 +0300
+Subject: [PATCH 1/3] ASoC: tlv320aic32x4: Fix maximum HP driver gain limit
+ to +14dB
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,23 +83,60 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210114805.355101-1-phucduc.bui@gmail.com>
- <20261210114805.355101-8-phucduc.bui@gmail.com> <sashiko-outbox-260978@kernel.org>
-In-Reply-To: <sashiko-outbox-260978@kernel.org>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Thu, 10 Dec 2026 19:19:41 +0700
-X-Gm-Features: Aa3M54qUa2i5mvrfQOmkg-fMN94XTAjF1SxF7Be7tv9Vbd6F9gDuELZluuHaxfE
-Message-ID: <CAABR9nGn2cFEwnKLPpb7h+GYpLGyYBrspoE95-jSa-CG77_YsQ@mail.gmail.com>
-Subject: Re: [PATCH v5 07/10] ASoC: amd: vangogh: Use devm_pm_runtime_enable()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-tlv320aic32x4-fixes-v1-1-da719255f913@rambler.ru>
+References: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
+In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905217; l=1346;
+ i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
+ bh=sZRNPI5MH4Tmw9mVv2UOfQWhpAXF0Fu1WUtG+NC6WkU=;
+ b=TGP5rOyEGEjueL+SSsf2ySDjW3l2+U/oxNpEisFfXCegGr3M8qubcMdGczkuxBQJ8UpAyaPjF
+ z33eEwQSzffD4a6fZgQA7bQEUeTrRugJA7YSiRsAuxTTGypP2aVsWIz
+X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
+ pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
+X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
+ auth_id=1824
+X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Reply-To: minimumlaw@rambler.ru
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Medium]
-> Can switching to devm_pm_runtime_enable() leave ACP_EXTERNAL_INTR_ENB
-> cleared on re-probe while the device is marked RPM_ACTIVE?
->
+From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 
-Vijendar Mukunda pointed out that this register write is redundant and
-can be dropped,
-so I removed it following his review.
+Per TI TLV320AIC3204 Application Reference Guide (SLAA463B, sections
+5.3.14 and 5.3.15, Page 1 Registers 16 and 17), valid HPL/HPR driver
+gain settings span from -6dB (0x3a) to +14dB (0x0e), while values
+0x0f..0x1f are reserved and cause severe output distortion.
+
+Fix the maximum control value from 0x1d (+29dB, which applies only to
+LOL/LOR line outputs) to 0x0e (+14dB).
+
+Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
+---
+ sound/soc/codecs/tlv320aic32x4.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
+index 1695441a1f20..098a6ef63e5e 100644
+--- a/sound/soc/codecs/tlv320aic32x4.c
++++ b/sound/soc/codecs/tlv320aic32x4.c
+@@ -273,7 +273,7 @@ static const struct snd_kcontrol_new aic32x4_snd_controls[] = {
+ 	SOC_ENUM("DAC Left Playback PowerTune Switch", l_ptm_enum),
+ 	SOC_ENUM("DAC Right Playback PowerTune Switch", r_ptm_enum),
+ 	SOC_DOUBLE_R_S_TLV("HP Driver Gain Volume", AIC32X4_HPLGAIN,
+-			   AIC32X4_HPRGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
++			   AIC32X4_HPRGAIN, 0, -0x6, 0x0e, 5, 0, tlv_driver_gain),
+ 	SOC_DOUBLE_R_S_TLV("LO Driver Gain Volume", AIC32X4_LOLGAIN,
+ 			   AIC32X4_LORGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
+ 	SOC_DOUBLE_R("HP DAC Playback Switch", AIC32X4_HPLGAIN,
+
+-- 
+2.53.0
+
+
