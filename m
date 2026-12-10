@@ -1,109 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926650;
-	b=nLVKLoE65Pk+bnYPvKhop4VDaOC67ymvAK6oLzTXt9PPDCiHk32x93uxNUpcTfS5/NVO
-	 4j50E3gIzpcsdYLbXpWJYMoByQ9Izd2mBOmXinjcNx53d/Hvntgx33WkdlRUwzm2kAZBX
-	 iqq48XABie1LjuXG5uDVdtnfSjuSDipLSLG9IdmQ/xarmAkrX257ThQZH6OZwv5ixE69U
-	 shsOmIeFGtgAh36x7Jm7L54FCCDusX0Et7wK4CfDo2v8rteqilfa3/AAlVNoqIDm8iAQ/
-	 Jzba9LuyDxIqrskPpKD0cLZuKFaZeODregFPeS+4C6Wlk/axn6lUxmgiqUs7/8JqRsg==
+	t=1796928275;
+	b=Wd3rOYMBSLosMFai5/MsQBeKpUENPgCMFe9d3R2CgF2AHyvP1zhpet5gmQhb19Cw+o3e
+	 9HV+CHywwfyHhnYpj7pwAOhZaUG8amGR17yg5oIK3PW39PTcN2hMCCJ9nw/DV0oVvbvSL
+	 fm+0Q4kdxJ3IxyR97XcOE2hGg2qRC1AqirDS8vWhqSyIKcJtwJnqCksoKNX3bskTy8R6K
+	 GJv/o8dTMegMBpGPvJuFDxPnk4LLoaslhQM7AacMd0u1TbWSd3LevxjtS6C1vKFqgDwdT
+	 qptxyr+cruvRtsi/QPhhSPao0f/+fKukWvVHsvCUZBmeeJJS+6DIToWfBT348M2H0ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926650;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=Js/VvFvSkbcOk9hb/xuRQXTCtCiQ0FoyTKWDiaeg0+Y=;
-	b=TbwtvkbIiMJMwaZIZT+2AFiUoygjXtlseVklWpwgnNqcahthmhZi1TKHS9H2EOYiUGEx
-	 gG+vnDimaedn4AbD4dfvUJwsNg4RPrtvj9cZmeP9VPiYFEIZQC8i1YvaSF7uyrb1GnewJ
-	 a07D5mkE+NDTRIX2E8bcHC1YI2hpr6zL2vvgIpvNZ2GqNGNKptgcpI99w1GqikOuovZWh
-	 x7SlPCcBDxC+VOSHffKYwB3EhuHx/cNG0J9K9R5mywBZB6c58NY1kfqQQQqcGc7lovg7Q
-	 lZW9eovaw27NiAp2vDAE148hlqaKS5uJbZPux5Q6AA4PStokkkcoqYzidAUPNWM2SRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928275;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=WiWxSw8q1YGlm/Knl1dEhQ4Mzl1CXKt0sPSDRaJNgJk=;
+	b=KC69tGDyO9k/XENiePseSxNld+D0yDhM63Ae9jzJbFuEKpE6sGtLT5D//lg0UJsnsaPZ
+	 Inq7NffPkXoLGJu4qxd5a+fZB53VxDiqtUsdxaP9gFztTyiRTTBckrrjpUmMdGNtermpZ
+	 OZgFL6ZmjgPP9IcuA0QHJ169CvmDruY4FgFa7B95f3XvyU0svA4kWw5L14ZOaq1bC2wHe
+	 Q8diRqQ58unXi8Ysg8TLJfJrHD6Xn2X74aO1iwMMcZVWeTUVoe4RLOaR0+46xA8UiUpL8
+	 dX3evJrHFyaOM/TywuIbE5Bm4UiWdIHvYhq3pKrR5TYgPC2Z59EWkCaE89Xjv/Rcsqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="FzGWkkv/";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qdNyu5DC;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="FzGWkkv/";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qdNyu5DC;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeUpeJ9X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E9C606A336;
-	Thu, 10 Dec 2026 18:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E9C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704AF606A31A;
+	Thu, 10 Dec 2026 18:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FzGWkkv/;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qdNyu5DC;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FzGWkkv/;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qdNyu5DC
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id C587733BB3;
-	Thu, 10 Dec 2026 18:17:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796926645; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Js/VvFvSkbcOk9hb/xuRQXTCtCiQ0FoyTKWDiaeg0+Y=;
-	b=FzGWkkv/j7WsMmJX0GwIXYDaQvAiObednsSIAXic4b4arwhQlNRAutPQgI61pIatUYmb88
-	yG3YXD5sOTip5NDlADVbMwURPzCHGhzTD6K82v2zgv7NjoPn6k0/gKnE3/3T4lTvl5pDG5
-	zZsjqHHQZGDz+HT1su59TQSCvn+ln+Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796926645;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Js/VvFvSkbcOk9hb/xuRQXTCtCiQ0FoyTKWDiaeg0+Y=;
-	b=qdNyu5DCk5hvAjt+NkSXQNsc/21CbBgivrYbEcV/VCIy1WM7wD6vYSSEZWqUHl8EQ+o567
-	o0hqm9K3ZggN5qDQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="FzGWkkv/";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=qdNyu5DC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796926645; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Js/VvFvSkbcOk9hb/xuRQXTCtCiQ0FoyTKWDiaeg0+Y=;
-	b=FzGWkkv/j7WsMmJX0GwIXYDaQvAiObednsSIAXic4b4arwhQlNRAutPQgI61pIatUYmb88
-	yG3YXD5sOTip5NDlADVbMwURPzCHGhzTD6K82v2zgv7NjoPn6k0/gKnE3/3T4lTvl5pDG5
-	zZsjqHHQZGDz+HT1su59TQSCvn+ln+Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796926645;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Js/VvFvSkbcOk9hb/xuRQXTCtCiQ0FoyTKWDiaeg0+Y=;
-	b=qdNyu5DCk5hvAjt+NkSXQNsc/21CbBgivrYbEcV/VCIy1WM7wD6vYSSEZWqUHl8EQ+o567
-	o0hqm9K3ZggN5qDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7DFB513504;
-	Thu, 10 Dec 2026 18:17:25 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id AKJmFbXsGmtHUwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 18:17:25 +0000
-Date: Thu, 10 Dec 2026 19:17:25 +0100
-Message-ID: <87wlph6lvu.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Derin Eryilmaz <derineryilmaz0@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
-In-Reply-To: <20261210174324.153032-1-derineryilmaz0@gmail.com>
-References: <20261210174324.153032-1-derineryilmaz0@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeUpeJ9X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368A11F0092B;
+	Thu, 10 Dec 2026 18:44:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928275;
+	bh=WiWxSw8q1YGlm/Knl1dEhQ4Mzl1CXKt0sPSDRaJNgJk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BeUpeJ9X5/GLs6PjYnn9eQOVPcpwL+gLtpqgps4pHrej6r4VHTV57X3t8d/lT2IwX
+	 zWce9u6w9gFJsZ5xO+j/rk+bHmQ1c1BOVYzLYN9G0p/6hGoBlWlmZ9O6jbDyLp0/aP
+	 KKuipMk33svbKnIt5kgHAf3utwHZuiIbmIJArfybF1P76nwBU8wlzhLJ1sGWJQqlpH
+	 IZIJJNjuCa/2LCYIi+xo6BKGhNeheMPVUn2A4qjN54vSGbt8+ZEa2A9qkS4dMqn26e
+	 WMV+pxtd5nP1f6zeRiKsnRlZs3in58RfQStvntF6C2xPCQ6eVBU19yIndvONhl6fNI
+	 rt+etVZ8GTLyw==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,58 +48,52 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: C587733BB3
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -12.51
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] ASoC: sdw_utils: cs42l43: Limit headphone volume
+ on ASUS UX5406AA
+From: Mark Brown <broonie@kernel.org>
+To: Maciej Strozek <mstrozek@opensource.cirrus.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Srinivas Kandagatla <srini@kernel.org>, 
+ Johan Hovold <johan+linaro@kernel.org>, patches@opensource.cirrus.com, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210142820.1907103-3-mstrozek@opensource.cirrus.com>
+References: <20261210142820.1907103-1-mstrozek@opensource.cirrus.com>
+ <20261210142820.1907103-3-mstrozek@opensource.cirrus.com>
+Date: Thu, 10 Dec 2026 18:44:30 +0000
+Message-Id: <179692827016.176092.1905669436725775735.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=810; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6I8OXdDokW7KWydkhnju47QHbcU87LMdeAUJF16JciQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlPvPLb9Lv8s2125jNfE192oo5p7JU07arWs2PUXdQW
+ /px+er6jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzEv4HhfzljgPNVx9lZS659
+ Mr/AuH/ZVEG3m18uLt+4nnW37HNdjsmMDOtLGk7HTOo3fuJdcm21QpXNKpe8/zxl054m52p86sh
+ uYwYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 10 Dec 2026 18:43:24 +0100,
-Derin Eryilmaz wrote:
-> 
-> The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
-> SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
-> Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
-> through COEF 0x0b, but it does not configure the microphone mute LED.
-> There is no micmute entry in /sys/class/leds and the LED never lights.
-> 
-> This fix makes the microphone LED work properly, confirmed on my device.
-> The same SSID is shared with the 16-bh0xxx, which I do not have.
-> 
-> Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
+> Loud playback on the Zenbook S14 UX5406AA can trigger false button
+> interrupts with an OMTP headset. Limit the CS42L43 headphone digital
+> volume to -2.5 dB for that laptop only, which is the highest setting
+> that produced no spurious fake button interrupts on a test unit.
 
-Applied now.  Thanks.
+>  
+> +	if (!snd_soc_card_get_pci_ssid(card, &vendor, &device) &&
+> +	    vendor == PCI_VENDOR_ID_ASUSTEK && device == 0x1464) {
+> +		ret = snd_soc_limit_volume(card, "cs42l43 Headphone Digital Volume",
+> +					   CS42L43_HP_VOLUME_MINUS_2P5DB);
+> +		if (ret < 0)
+> +			return dev_err_probe(card->dev, ret, "Failed to limit headphone volume\n");
+> +	}
+> +
 
+This feels like it should be looking a value in a table, I can't imagine
+this is the only system that needs a limit.
 
-Takashi
+-- 
+Mark Brown <broonie@kernel.org>
