@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909003;
-	b=3C3wz/XoKifJArlCfS9LfLPJqL0+Ill/h/ZebnZNbgdpJs8/vrX7zXeJUFBioynIQcxc
-	 SB7xZc/7SsNYNh5kK7swJD3RY86zB2NcuUV9YgwoPjTfH4otHP1KaZc4sycXEBcSxnJ7A
-	 wK/gU3k4qISASkKhM+Y9qgREdN/FCeJ0ZMtiF7O9ijfoefTnS16Bh0/FSV6RjOmppl0zn
-	 IeRFBvSNZLq/TQXyyIOCp5b73zSq5u13oED50ao33mYCOouj80lyk+sogZew4R5y52a1X
-	 x5L/pF1MvEdBq7IL+denov0vKlDvGq59BUz5YjnKKMk5cOSqE9wJeHBqOpvJnmcv6HA==
+	t=1796909919;
+	b=HEHnqPZ8BNRx9uYQExu9WuwCXC25PJVr+Q2VZAvdtucszfCvooq2OE60NSPmTBgZ0qII
+	 6RL6qZMT0L05wjaoaWmyUbu7fOMeUPRPk1zm9O4Ub738iPBoXjkYcVTnwzNgX/1yTTDof
+	 SojxyPb4TP5OVrA9mmGQqhuzX3iYXe4A15XenvTQ3EedaZzh1aGC3Dt8Qg5FtngCjViAw
+	 0K8WhV10oEOSlur+tDH9OAIheuzG6tWMgZzH/hAyARmZkAqvMpDPM253FOmavbbzlqY3H
+	 nQA9JaWR1x0j0MnYuAVcRa6P+uCOKw6i8GGN5PbwBnEI4kSftJPLhh2cAJvSlOjVy8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-	b=OgXV2Cf1bLOjfrQNRK1RMGy2C2HOwj5F+b4eoDkNpn0i/3eGdkklDeLJmpJB7UxstBwT
-	 DDzHBdjWTQ6YLoy//CQAhfWggbAy+F6stUQcXU4F76+zQ1CwuxTqSV0PHpssEAD5tx8W3
-	 kpTi0T9hPTcCk5WbW7WWeUneYo1OicXiBBkUU3b4LhDSzVak8eouSVg8gJpetvOLOWql0
-	 CaTIjqYFH73GEay+58j8ZlUkE0IXwr7D0YjwZvftQ2K6ifarWpxh2YF13o9pflaADOFqC
-	 OTb/48iAWRfKqQYpEipU3Taz6b3H6AravF5AYYynkoTEXzTTbukTKdmmxNsyeGdvJ2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909919;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EbZK8vwoDyJSez7QzIcKlvgO0h91wogA+MgHyshtdqg=;
+	b=S+eOeWCtqNXt1w1hHhH07T0ewWbgsEYMIpD1d6riB+NbxvPNMcdIOZsiX1Li1ORCfK88
+	 TkMk0u1DQm7ApIeqXvCWHKxY5K9xyDXhLJ3c2ZIzWn0ky/snZEA6+Y8pvXHIZVa77Sw9+
+	 m0bWXg/93fuMkbScghL1jtkKDZygp/1d2QI+0Nd9dOhE6J1FJv/HROnbbw7g6SgBYcXkU
+	 xRUmD5HzOApGS0t/gm/LUMK3JYRFQI/ze4pj/BnVdz+zZewNUTsoMWHyTUTm8XX+boRx+
+	 ugxr0lUm3hNd9vuNBwzeQpfEbW1BpQms9aohFWcTimjM4MTwfiT0+FYj5K2KX5Kr//Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iufOQQZw;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZnX768t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842F7606A696
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 13:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842F7606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C685D606A681;
+	Thu, 10 Dec 2026 13:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iufOQQZw
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so3989305e9.1
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 05:23:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796909002; x=1797513802; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-        b=iufOQQZwXBeGEJxoFRJidW7QYdZJcBybUBp4BCtMMd+W4L0OBm1yzVFd2I9wI3rHTl
-         T4h/7xODMulJ6mYbZAZkMDcGVOjixXiRXpwEO55sCNuPu9LVZBFbDchUXauazUXwsJEH
-         Leq30LF8gs8P1m6SJloyugO6OqXG3PTgc2vl1AKEHabNL7IGMlQUGS7lydyNDKdOoZFg
-         gaV00k08P6H9p+RMrqriIhsk/lYeVicevqPh3th/3WQct92rcCLQCPyD31X+iQqVpDd6
-         sbCiPqdHLwRV1n6rffTnFvOCUN/8NE4KCmu4m5l168EBNe+NE/Agkcy7GSO+d/WXZuRN
-         3FGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796909002; x=1797513802;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-        b=UKEOBiN2/gpEAM9ZL/Pkv9obSGAFceAP2oVtTXr4e19P5pMycB1xBZojZaMWBo3Xqr
-         c4mxOVJLnOcGfKGdCykCsJV9v0rO89o+qTzRpewhvkkPAlgHZDkjNgnmRvDcd3S56eNA
-         7IfE1ApNGx15vddlbRjcz0XVDROyjuGJLIqXz0ez9XwknGmxuy21MMdh4uMpuSxLddiP
-         HmbPORk1LenahVmqpC1fmutPI16TNbRW0ytSkepWibbGjsJ7NW3qbcd6/qf7GVHGHFV0
-         Ulw/179CruKSqWWbJKzvJmeCPIX39PVfsS6ojIa9p0kUyVpe+qmY2cij0F0sqrmo6c6k
-         d3+w==
-X-Forwarded-Encrypted: i=1; AL+hErEwtk9xn7ORAKq2p9vytjzC1nCpv13CJ9Pj57INwCBJ+8obJTeFe9suwhQmjTfbycBQzwLlzP/TwGoeuA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+307uZQhAL2mjS4lR0zzcG+j38rEBRbaKiSeLXy/ep7ntjrSY8
-	iYoXQhUpfF5HL/0VvdCRF/yL6RZ/SBWcHQgSpZRs8xFJigfw2N/dF4zh
-X-Gm-Gg: AZFdTZfYzJ9ePB/fgHJiXkRLqSf90I1RSTn9e6L23wPTh9ZI+GG876Xgqf+OUO+yjFK
-	hrGXNJP36vmpmtfbAa4VMXmjN+O8/tDHNbEsMbA9hl6BpOL6f4VNr5mMjcf8a+RCRlXjfPqDy8b
-	PqLc0uX0xLhkQDQFThn6bTAeiPvwsWUCMJ+Mus7VqQy7WhilJGJ1h6mmhF5m3CrK1nYdS0vJdfx
-	eLXBCa/gDJWv8l2JpRBM7+cNzOLtyogvaWEj5GZF37n+8FAdkIq6QOZhYWVMxw5x1CipyKmNbdL
-	Qu5LnIH+FkH0N3iopuhvlni05Upi4gQ5mpqVK1Cbkxqs3bQLEjzRVgZ0vLkDzrIs+ID3iOfD2yy
-	p7NkVbtR9zM/Acx6m+nwamZb+pWomTe0OIFogbH+0CHj2MGcIQhmagQhVMRRbmQ/06bTzIIaIeP
-	3B3JQ/LWShLp4zTcR5IHvYQygWTXdvj7YHcM43NxsHpwc00Auv3IWp7zpuQrIydFBUV7yxLAR17
-	xnfHrmj3bt7dRhCEqim/6CWHjeAkYqopmwSwKkFA62LTx9tTjyW+TgAOLP2ac7PYvwbsDBdJJzz
-	jIjH9jmzY2Y9/CVdn8+wNQYSXTehOPoVZEQ=
-X-Received: by 2002:a05:600c:83c3:b0:4bc:22df:90b4 with SMTP id 5b1f17b1804b1-4bc22df928bmr22069605e9.20.1796909001760;
-        Thu, 10 Dec 2026 05:23:21 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4551bbsm58157695e9.2.2026.12.10.05.23.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:23:21 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH 3/3] ASoC: dt-bindings: nau8810: List compatible and reg first in the example
-Date: Thu, 10 Dec 2026 14:23:17 +0100
-Message-ID: <20261210132317.3605139-4-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZnX768t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DE81F00A04;
+	Thu, 10 Dec 2026 13:38:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909919;
+	bh=EbZK8vwoDyJSez7QzIcKlvgO0h91wogA+MgHyshtdqg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BZnX768to+7aSyKou4RrGmxktSh9Ez8Bs3HIXDZUPRPvWKpvdTpi89ynQ7hGYuefO
+	 UR7nKpuSMaPtCBMOZFVn3O5HABRVblLrR1eVLF1Bh8boKuzBseS+oMJeyB5gupCWo4
+	 73WBeYWHkHRS5DhNoY/OFZaMr5GfVuKavhcCNdAMAnhBarRdVhrL2z0WF/kDHtQX1i
+	 c6h9AbmiZfRheDVmvyEX1CBjhADt8NoeHngYmsMcWm61RNO8RgEIDZvzKLfk0PMjph
+	 z18N5D1MuPrEph78Tru5kVAJC6VBqDzRu9j5RMvlV9tdHN0tVdIptmjcjA1Nl2PAEb
+	 +TxxK0TNBSd2A==
+Message-ID: <sashiko-outbox-261173@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] ASoC: nau8810: Turn the PLL off when freq_out is
+ zero
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mehmet Fide" <mehmet.fide@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210132317.3605139-3-mehmet.fide@gmail.com>
 References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+ <20261210132317.3605139-3-mehmet.fide@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,32 +61,88 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 13:38:38 +0000
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: nau8810: split PLL_EN control desynchronizes PLL state
+  and DAPM
+- [Medium] ASoC: nau8810: nau8810_set_pll() races with DAPM on
+  NAU8810_PLL_EN
+--
 
-Use the usual property order in the example, as Sashiko pointed out.
+commit 64ba9e31b72483e8d6dde4b2ec8ecc25df931041
+Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Fixes: 39fc148050c7 ("ASoC: dt-bindings: nau8810: Add MCLK clock")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
- Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ASoC: nau8810: Turn the PLL off when freq_out is zero
 
-diff --git a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-index 285dc08ab289..570fb4f496cf 100644
---- a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-+++ b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-@@ -44,8 +44,8 @@ examples:
-         #size-cells = <0>;
- 
-         codec@1a {
--            #sound-dai-cells = <0>;
-             compatible = "nuvoton,nau8810";
-             reg = <0x1a>;
-+            #sound-dai-cells = <0>;
-         };
-     };
--- 
-2.56.0
+This commit clears NAU8810_PLL_EN and resets the cached PLL input and
+output rates when nau8810_set_pll() is called with freq_out equal to
+zero.
 
+> diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
+> index 1b462042a1104..87ff5011b3eaf 100644
+> --- a/sound/soc/codecs/nau8810.c
+> +++ b/sound/soc/codecs/nau8810.c
+> @@ -568,6 +568,9 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
+dai, int pll_id,
+> =20
+>  	if (freq_out =3D=3D 0) {
+>  		dev_dbg(nau8810->dev, "PLL disabled\n");
+> +		regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
+> +		pll_param->freq_in =3D 0;
+> +		pll_param->freq_out =3D 0;
+>  		return 0;
+>  	}
+
+[Severity: Medium]
+Can splitting NAU8810_PLL_EN control between nau8810_set_pll() and the
+DAPM "PLL" supply widget desynchronize the PLL state?
+
+Both nau8810_set_pll() and the "PLL" DAPM supply write NAU8810_PLL_EN
+with separate state, and pll_param is only cleared when freq_out is 0.
+On hw_free(), soc_pcm_hw_clean() stops DAPM without set_sysclk(0), so
+after pmdown_time NAU8810_PLL_EN is cleared while pll_param stays set.
+
+If that open handle runs an MCLK-matched rate and switches back within
+pmdown_time, nau8810_set_pll() returns early without setting
+NAU8810_PLL_EN and DAPM skips "PLL" because DAC is still on, leaving
+NAU8810_CLKM_PLL selected with the PLL off.
+
+Conversely, starting a PLL stream within pmdown_time after an MCLK
+stream sets NAU8810_PLL_EN while DAPM sees "PLL" as off, leaving it on
+past standby when the stream stops without set_sysclk(0).
+
+Switching directly from a PLL stream to an MCLK-matched rate also leaves
+NAU8810_PLL_EN set because nau8810_set_sysclk() skips nau8810_set_pll()
+when mclk_freq =3D=3D freq.  Closing a PCM stream during active Digital
+Loopback likewise clears NAU8810_PLL_EN under the active DAPM path.
+
+[Severity: Medium]
+Can nau8810_set_pll() race with DAPM mixer updates on NAU8810_PLL_EN?
+
+soc_pcm_close() and soc_pcm_hw_params() call nau8810_set_pll() under
+card->pcm_mutex without card->dapm_mutex, while snd_soc_dapm_put_volsw()
+updates the "PLL" widget under card->dapm_mutex without card->pcm_mutex.
+Because the freq_out =3D=3D 0 path leaves NAU8810_CLKM_PLL set, DAPM can
+re-enable the PLL right after it is disabled and pll_param is zeroed:
+
+CPU0                                CPU1
+soc_pcm_close() [pcm_mutex]
+  ... -> nau8810_set_pll(..., 0)
+    clear NAU8810_PLL_EN
+    pll_param->freq_in =3D 0
+    pll_param->freq_out =3D 0
+                                    snd_soc_dapm_put_volsw() [dapm_mutex]
+                                      dapm_power_widgets()
+                                        check_mclk_select_pll()
+                                        set NAU8810_PLL_EN  <-- PLL back on
+
+The same lack of serialization allows DAPM to re-enable NAU8810_PLL_EN
+while nau8810_set_pll() is mid-update of NAU8810_REG_PLLN and
+NAU8810_REG_PLLK1..3, or clear it right after nau8810_set_pll() enables
+it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132317.3605=
+139-1-mehmet.fide@gmail.com?part=3D2
