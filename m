@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923315;
-	b=RcbcsMgVkjAwZ/R6iqO2oh3lRmx/7gPrGi+otA9c6OwdIYxYkaaFM945niIzhNaKDM2U
-	 i+wmvmMqsDXg7SWY0YT08KHB/PVxIdikpZowo73b9S1jvE4N1io7lOpeCJ9YZ1hehhxAE
-	 RSe+nUb12ba7gKfizlU7cfODsYDIvHk0ygxIdZUioqE1bWkPz964fX18EkaRIq9RTqwxH
-	 xd1y6SB8TeAOD7pyhlZa1am+Yf/aElBfIdPViApvn98pZEkRYmiYzeH2fDleiTRDkjS1I
-	 /QPoea0rHTksIhSXhXtb6RB7vX9xpvUMG2vs+MedG+DeFM+Jrd8NoAezFiqWifbBYOw==
+	t=1796924044;
+	b=bkgKyynwTPRAE1AjGKCUKngCcW0PjuX1K24SXCYo9vkJv6eHXHtYuDc66zx4YH8v+Yg/
+	 xvRFDb9GYSzSMohVBW5f3aXzFCMBgXyYnpH1AWTqs/M1Ws8Td2hj/RcmU7yYq3maIEVkk
+	 YwNw88nCdpqspOB6aKKN1/t9MEjKknI8Max5ZorFRvGrh9SP1s3dqVt40s4VzflBPuyWh
+	 8oShHxTmwoUVBFCulKSkW9ElAWSZblGpMl7fS9wJvI5X9e80q3QGgPrpSmjDkd8YlHEOh
+	 cdu2gvZk5cBSxhvsFXK0WS1OUzhBA+znpiA9x5WhEax/H8ped1qHelB6KDd5x/EV1TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-	b=K7tXne8l/AAG1pMiK+F4dMtHtJFt+8PzBnEIKV3wlvk01kE40l4NcrvIxOJU6H6TNtL3
-	 T5c/zP2nvQO77+/CpHB6TuGpr2XaR9N0s8bxpxVNf6fgWYE1Z1WgMtexU8Mz5SQDTQvwQ
-	 Z19qI9GVqh7zd7rwQrtFq4Y5tGzzywnDJyw6UMEgJ5nMneWwk8fS5siGDIwSmh7mK6S25
-	 S8YZNueVdodwDr7x9pH+pB9TfDOOW3ApWe0A0+eU/4UiF4Qq4vkaatBpBZTOKQ2ssCTpH
-	 TA7qhRkkpqIVzQOYuzwcqmGTj1qwh7a6i+2AkBox1c4zIS3tKmCAilSp9uYdOrdBRSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924044;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Aaj2knkughHbblSVd4GU72DkKBqOLjuG2aX5Mffi+UY=;
+	b=IOP+SFC9as4l7zbRTB5U67EhNJ+n1bZDFhj4IGlOAQ2B399H6m5Ok0E7xptQYmwjjVEG
+	 r0CWlvsupnGJhj/HAjGflA+pDMIoSSFARUJ46lRrv6w6H6O4+kS86KnKFfisdGlMB5fKR
+	 oucR7oRv/kh1ZLioY43t7X/JLQOCrPGv3NY6zHYXm2DPey2zi6H5BVMseL+juS2ZHMxLU
+	 ZyhYxu5BwC2Nvf4kK9dAhPd7IZ8F4hxpV6atxzFNLzBAmxinNN+151qcv8GhD2BdNF7Ql
+	 sB0GKnbZnrdABKlgHlUIjdg0BApfqOPM6XR1TdDdACqqofrrjzUSPjv06pfsVL7RcMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHgmCAYL;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAGAFoyb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5A8606A325
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 17:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5A8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DE2606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 17:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHgmCAYL
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386ab9ab619so4010388eec.1
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 09:21:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796923314; x=1797528114; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-        b=JHgmCAYLQZJV7/kxND3pdjeDNfK4+tcm95jcz0xjEn3MJaxOAEEpa1QNvAnp0ckN1Y
-         XwGId1ry61VnBn0Esa/vTzRfMxGoyOIJvcCRkRsz3O+D3tfT6FdqK7FMe+4SHmOStMn7
-         bgjcm4Pd/kR7hmGeMgruE4IVKAQ835RDgwt5ZP4FkKcreshcwUx4wIZhboS2h+HZ3YKK
-         FtXzUapy0Wk7tNpX3ujLpEluBiGR4qur7a4zYolVDqn+81tdFKRB6FvGiHE2XlAKSEoU
-         l0EfL5U4djqoJXXD533vgMRyTrjV6+th8daeTpLLzi9WSG/tfUZ/wt/zhvR00ykQJWpc
-         H0Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923314; x=1797528114;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lbELuXxFjtSGxeBMf7OpvbEv3YjiXRPxXELXD9t7k7U=;
-        b=BWBfQdLnlcqcaPSj7iZ/2EH+aLJrHvxyZqviCuYpHJqyGazHMJHQr7fK2XRmsxzAMq
-         HIT34YBL5YBxnmeTKFwBYMXZnLDdbMDHuTVOxOunufUAePg37lzc8aS3m5LEFTJ4st6M
-         ip7hPmavWInHSGfXqNVB2DxqC8kOsZsiExYFSeS8nWTiNXWX/UKWuOtmTwA4LIirTdQm
-         e26Dq581HIy6MHo5t453UC9Z77JaxMrJUUynOkoiDay/J6VPqYe7maNYvOpPXXfuQ7qT
-         iqOgTA5q3sR4uMrEtSUBpoC3siEa8wZ3NlX4uPisAllNNitrk078LfJNmzcWLQndCRZ7
-         gCfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNOig4iM1L/1zIL0xmqPtySz57uszleG2wvoxMKmqjtIgRnB/+I0g/s+ZFLIHO4CGq54l8XXsPY4iZtg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pUX5t+asfYQWQ82J5V1mcV3dbs49EkyeA9vyKwzETS3LaJ/Pm
-	iat7RlNnTIaYX4Nh0durQoH5eKV/2oIuYyjLZdfLBPI4zicr95p1N50U
-X-Gm-Gg: AZFdTZcTz7sYvrOcNOHyqs289rED5u5JFKwM0hB6tRIi5C1ZZavEwGB6aAWupfmnd0u
-	x8d5vf05cP3ettdPYWGlN/gIRvZ8JPBSf7s8yUV/eeHA/Uh1KIECPiyT71Vhzz3lSZLSQyieRW9
-	8MqWMiSwvzyhlwuFQLYzMxvlKxb7RHfhGWfZsOwCmm9cDTSqg4ZSkkc5pU1VuDuBvYVgycjRWU7
-	zKSxh1ILsh1yu0kV8z4OU2g6Z/uZ3Q9qTl+k5xAG3as6NqvpzJnkJZM2yeejMhsO1FUqPInF8fO
-	N2kO8cz3bvtB9vX+7qQIpSQGaGisPwn1+Rgbi1cpF+u4eGqYn+8/TGZoZHVzeGnSWaDasKqEJkx
-	8+UzQHaQCOZX/gf5LLWXLA6jzCn9NxBeSF8LWpTbJdOzm7PBPGvu5ILuDQSD/kFxUZMJT3PXTIu
-	ZykYIiMZRA7hq59vZPbJrUJ6Q8UGwYYv2JIqbj5PXEn1Ybrl3ehT8V6WcSjuKU08XVdW/mZxOk9
-	gceeU2mhTlZGCjtwmivfNpzEqE4jAVVPMPUZrhPF3vbdVaDD1YHid2dSmOTO+/3GN2NORBYREG2
-	46Rf80NsriGXPd06dE+qTa/fW3U7O/0/mM6M0afpg1A78WnUTtdSZT8xIWtMmrjQSQMXiwfZ
-X-Received: by 2002:a05:7300:e58b:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389bc32fbaamr9411548eec.7.1796923314331;
-        Thu, 10 Dec 2026 09:21:54 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:305c:93fb:9fea:a2cb])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm20989003eec.1.2026.12.10.09.21.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:21:51 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:21:48 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Support Opensource <support.opensource@diasemi.com>, 
-	Charles Keepax <ckeepax@opensource.cirrus.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Laxman Dewangan <ldewangan@nvidia.com>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
-	Lee Jones <lee@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Herve Codina <herve.codina@bootlin.com>, 
-	Christophe Leroy <chleroy@kernel.org>, David Rhodes <david.rhodes@cirrus.com>, 
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, Nikita Shubin <nikita.shubin@maquefel.me>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, 
-	linux-sound@vger.kernel.org, patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 00/12] pinctrl: Fix firmware node reference count
- underflows
-Message-ID: <axrfZ_L2D4grDnEI@google.com>
-References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
- <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAGAFoyb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1631F00936;
+	Thu, 10 Dec 2026 17:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924043;
+	bh=Aaj2knkughHbblSVd4GU72DkKBqOLjuG2aX5Mffi+UY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=bAGAFoybf03mBieovjZ3FedHXpQl3l3HPYuY343UaKhgprvLba0F3MAzzhDAXipL0
+	 YP80H10RkWI4VKc7zfdtfYt3emZbpmKcq/t1eLuphA5lIXsl5dXPe7SqB6eTI+Y0Ri
+	 hW9IIloqnUzr7sbdSJVbvRCAD/rlysNAhiA7wrQNTYiGfnD/XfQHZV2PMuFyA/zGfP
+	 szug5qtwPV7/S5X5DpSdH6SkyUuXe3ut+JkmjrqrpODXUFBvJh9h2kCbMGEg4b846Y
+	 pgAtBq2SpePsX0WOvugjzcR84cu8Mfciv8dCcylP229UB+3brJWfn8MDCBnF6cYyUk
+	 NgWoGjmmRzNYg==
+From: Mark Brown <broonie@kernel.org>
+To: tiwai@suse.de, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, bard.liao@intel.com, 
+ peter.ujfalusi@linux.intel.com, Deep.Harsora@Dell.com
+In-Reply-To: <20261210055136.3908364-1-yung-chuan.liao@linux.intel.com>
+References: <20261210055136.3908364-1-yung-chuan.liao@linux.intel.com>
+Subject: Re: [PATCH] ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0
+ support
+Message-Id: <179691400516.176092.10353626451994994715.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:46:45 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,36 +59,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Pjh4ngS9eDJuRgd08SklccIwUPAy6HIvl0GdFrjUQD8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlHnU8eW1TxMGmqn3r9HuRp/t27nyik7SxxUGg4NKUB
+ vaccmOjjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzEW4yR4f5KWb7oKazVf2sz
+ 6m/obFF90KMXtedcbO7chwKM7IlPHRkZFvz5ldiw5FyOa7qzeFnpWmMp266p99fGOn2f/PVP8ot
+ UBgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Linus,
+On Thu, 10 Dec 2026 13:51:36 +0800, Bard Liao wrote:
+> ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0 support
 
-On Thu, Dec 10, 2026 at 03:23:42PM +0100, Linus Walleij wrote:
-> Hi Dmitry,
-> 
-> thanks for your patches, much appreciated!
-> 
-> On Sat, Dec 5, 2026 at 7:39 AM Dmitry Torokhov
-> <dmitry.torokhov@gmail.com> wrote:
-> 
-> > Dmitry Torokhov (12):
-> >       pinctrl: devicetree: Factor out dt_find_controller() helper
-> >       pinctrl: devicetree: Do not re-claim hogs for sibling devices
-> >       pinctrl: Add optional fwnode to struct pinctrl_desc
-> 
-> Applied these.
-> 
-> After this point the patches do not apply to my "devel" branch,
-> and needs a non-trivial rebase (maybe other patches fixed
-> similar issues?)
+Applied to
 
-Is your "devel" not published to linux-next? I just rebased the stack on
-top of the latest and it applied cleanly...
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-Thanks.
+Thanks!
 
--- 
-Dmitry
+[1/1] ASoC: Intel: soc-acpi-intel-rpl-match: add rt722 l0 support
+      https://git.kernel.org/broonie/sound/c/003443a318c7
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
