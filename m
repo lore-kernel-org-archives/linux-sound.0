@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942380;
-	b=TKpb5F9olxkDTV3PJKIrQuQ405awbh/dn0T6JHRBCz2J9rF5zWHWHaJdDtlu8YgzqPCM
-	 l6hSvtHZ5Kyq3SncQrC+xJqaWfDccAIuuTzyGs1TkfqJoZwpaqp+B5zq1hx7vHkO9xV5W
-	 sE6X7Il/1sEO4rAtOayVN6NCQxRueFnzDwIwOwwLvDP2gB2KzV4Ai5N1y9jlVuUcE0IyH
-	 V8iOEj9/TFOD5auwJSb+CRJZET33ZJy6FMEnjYTGQJvsOd3pXQSCMB+LEN3P0rcnEF3J8
-	 1g5auMLDlBciqqCuE/UcdhWLAPLtLICGXl3F3Dcb/8bEmkBDEMcKpE/mFVtnTUxzBUQ==
+	t=1796942386;
+	b=eMqSWCH0rRGJn3fk1uZO6mu3hueZ14lbnJ6A9WI3Z4TW+P50EOW2wURxz8tjOVQTt4sX
+	 8UWwU52akBUk44ANb+rUW20vgQ31YB0U620O8FZaz2pblLaxuoICWsMzVgBFvFNMvMNdI
+	 3151OekneL8WzssTBCogqactV5YtmRui0R3zbxBL0eLPUnT7zkQ+Pyfo2kvRghqFdjCcB
+	 khuv6GhlBqtVQ6O7n/YmtyWd4B7LKeVINgAbJxIjUjbl0/Rg5KtHNwjBfZc8Hei5qhrJc
+	 MsedVAF2ifE9yYpLopLDC/stQWALjOA6mBRYyVhUCMk2DvC5AOKcnC0Amz05qUwoJJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942386;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=MMutoVF2ulnS8ffUJsqzr7cP1hxvkG4adkmn/4z941k=;
-	b=BsLDDZq08IylJpeApBUBOpkxgdj4dUz/uh4GkWghihZ5oa4sqK2gExErQz0NLzj3K1pl
-	 QR88HUXAbkWHsuyXhEJgwW6UJVa1iaI+N2pFG8927Vj4dL7SYr+KYYTMGc2XQI4+AL/nj
-	 T9ZUoQ2cgwn4P8fMy+AiSZ5A/SP2+QHpHa59AG5h0Spsu8qKg7EhNJxpLobrymKemOMfc
-	 nvLu2kkzmQVjW72hiiWmJVJVlT7lx+8HwLukqBXfFHk1JGXID+2A01LUxP9uWTKWnPB22
-	 3nLFB1Zt81bgWCkSHt6YObm4FyfsR4hYYNxk80juO32FH3VAuH9KruyFoVzcqJwTOXA==
+	bh=tUwgUIJQJmP4Lqk7XOX2NoVXr/KFpwSeOtobLXnwvVw=;
+	b=UvvrhnJEtPPHSO3sdq6VCsmp5pP3AkxHvakf8NcWpA93u3e9f093RXtKeXJYGCjqGss1
+	 DL+u9Kbzp3lCv7zCWiGuT14jKrM+xhVH1ayNw7LnoRhoTJu/iniRx8Ij9iQ+uDkSBUQ79
+	 zHfwPB9IulUlHTsZYOAhNho0MJm0ouOwUGtNjqO3NMFPvFrf4bKogZ+5xYENdwTQrmRcg
+	 ggEYkLalbT+VA4b/FCX9El3JLvjw+KlVBBkh24S5r3DBVG3h66HO5UHl6HbHwXHJZkFNR
+	 i92qC0xCNU0DvFLVfrsVT2h1nhMaZ/CWM65ZTJWahdihmxRdxgbweazvfJUdR7gjVJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uozu7pr3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xvlym7dr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38921606A32D;
-	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF75606A31D;
+	Thu, 10 Dec 2026 22:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uozu7pr3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905CA1F00A04;
-	Thu, 10 Dec 2026 22:39:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xvlym7dr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A411E1F00A04;
+	Thu, 10 Dec 2026 22:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942380;
-	bh=MMutoVF2ulnS8ffUJsqzr7cP1hxvkG4adkmn/4z941k=;
+	s=k20260515; t=1796942385;
+	bh=tUwgUIJQJmP4Lqk7XOX2NoVXr/KFpwSeOtobLXnwvVw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Uozu7pr3SwycRKhH4GH5qppmmLaFw/mnl19CKa8apJamtnzVnfLrrrjIhQofIQfbK
-	 MNDev784K6Q/6mIpOQAXzckzHOJOx+EbFhBOXDcBBD5IE6UtvGdRJDdH3qVr1AqG0c
-	 9atpravEDgxrmUSvY7J5zCgpLbTvlMUFy3o1X6iHPyi6S1cVG6G+BKFLFJJUgRCa1v
-	 Tjc76QeFkRWL2wuGsy7OWl4Lav1XZOp03WD0xAskuo98wWVxsaqqdKSBc1A8pebs8v
-	 12o2k3Gb2KSJ2s6V4zqOsvm7a5DENVcfe93vy3T5D0OakJOFrYbM7AgcUEtzHTXRB0
-	 Yd6f5vHDSyifw==
+	b=Xvlym7drgxc2CR+gMFPeq9fZ4Psz8P1H6bnhWal00oWXyN+5+UPktTy3BW2p8O/HA
+	 hZZxOpoIWku3uK5LYaGGyoR2p8V6Ev5Q5rv2XRg8AZu104Ltc/iOioRoADn6NWtDKa
+	 jcb2ZODRCz7DABESNUnZ830UG7bJF1tODSwuSw0HUrYrs6heTPhUdzVdVLM98oYaSW
+	 by9WsCfqnLopLo0+pV1pKjxu/3pWuRGlBWWjxRbSRvRyM3OW3+yScF3lhf0B8xfqwc
+	 7n9k+L7vZLAQ29sxljKGuWlG1JzyVaPVdIpWmu98RQSeYJSwaZEU6EGRT+l/QOh1SI
+	 7xOjxCVHPPHQw==
 From: Mark Brown <broonie@kernel.org>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Andreas Paul <a.paul@paro-it.de>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261209-um3406ga-mic-v1-0-97c74a00ea5a@paro-it.de>
-References: <20261209-um3406ga-mic-v1-0-97c74a00ea5a@paro-it.de>
-Subject: Re: [PATCH 0/2] ASoC: amd: Enable the internal microphone on ASUS
- Zenbook 14 UM3406GA
-Message-Id: <179693005061.176092.9299050320330788006.b4-ty@b4>
-Date: Thu, 10 Dec 2026 19:14:10 +0000
+To: linux-sound@vger.kernel.org, Niranjan H Y <niranjan.hy@ti.com>
+Cc: linux-kernel@vger.kernel.org, ckeepax@opensource.cirrus.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com, 
+ yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com, 
+ pierre-louis.bossart@linux.dev, baojun.xu@ti.com, shenghao-ding@ti.com, 
+ sandeepk@ti.com, v-hampiholi@ti.com
+In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+Message-Id: <179692951392.176092.15671188594628110955.b4-ty@b4>
+Date: Thu, 10 Dec 2026 19:05:13 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,18 +67,8 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
 
-On Wed, 09 Dec 2026 21:10:54 +0100, Andreas Paul wrote:
-> ASoC: amd: Enable the internal microphone on ASUS Zenbook 14 UM3406GA
-> 
-> The internal PDM microphone of the ASUS Zenbook 14 UM3406GA (ACP 7.2)
-> is not detected. Two values in the BIOS (version 305) get in the way:
-> 
-> - acp-audio-config-flag is 0x10, so snd_acp_pci takes the ACP instead
->   of snd_pci_ps. Patch 1 adds the model to
->   acp70_acpi_flag_override_table, as already done for the Zenbook S14
->   and S16.
-> 
-> [...]
+On Thu, 10 Dec 2026 13:03:11 +0530, Niranjan H Y wrote:
+> ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
 
 Applied to
 
@@ -84,10 +76,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: amd: acp: Add ACP70 ACPI flag override for ASUS Zenbook 14 UM3406GA
-      https://git.kernel.org/broonie/sound/c/84573272fc50
-[2/2] ASoC: amd: ps: Ignore _WOV on ASUS Zenbook 14 UM3406GA
-      https://git.kernel.org/broonie/sound/c/f2168302ca5f
+[1/1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
+      https://git.kernel.org/broonie/sound/c/f8c76399a515
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
