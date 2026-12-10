@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938734;
-	b=ktERVuKQYKEmQ7yuSV5+JlNcT46MZ1PIvAgY6woqmbtxgfbs6rbL0LIOvIdCsaU5Ft9S
-	 YLznvzoJVrxtbYcAtprMMNsKACYJeQzaTUQWzFKgr6CG57eLUTS17If4CRf+o5J83xVUK
-	 p/fU2UmtnFBbwYX+2WhVRb5WJlUjm2RgUZvOeU/hLJ1uumOiMadslAxPUFJDFfKF2v6ko
-	 gWERFVVusFnSXbw1jDrmlqoI2lDru6vrGvCM2hO9HtIp5dE8oaPpMGT7uZ5sf7kI97nUv
-	 M+VSWdmiuADIP58ULkP1fEpt7xYOOJO2RXOlHcZstYPiKVPej/2m+KWnLXlhcoPWFsQ==
+	t=1796939064;
+	b=yyqlfzg43m8QGWMt2OeAIYBee+qY9gwekn5LqtBZw/c9rzzDkw44TErwj6BLZSpub0Lu
+	 AB6dHsI4OFy2GDZNn3Podn884N47mknmvrYUWvzTMom4R8sk7wDPQ1f2jTmcA7Y8ORtR1
+	 d5cw+NaawCVRUKjeYeWu87nObrDOfRdIn6/TVy6VIyPUt294u7lgGMppyLakjxmnRNTPs
+	 vyc7BJ1zwTCKouWmcqYS6wy1z+/eM4kN1QjxORzhXKMLqAyRzSB0kzJf1ZIIdd79iwPJp
+	 w0v6en3KyUxpzwAkilwaJ3eaDtjbQI2Ezjxfo4cyC7ZBP4wJhTL9a9bHAf13j8iP5AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939064;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k7oSPLcwzbEkt3xPH658lgXkKwSssqU4gnjFF/UZmw8=;
-	b=ll1duOExr67atihZxlNN1+v99oRRxlA0q0nfHqaFnmPfNicvlrMpJ7F9Z/SfdwuLKym3
-	 2GzeyN8ZDqV4Sek6wsUtNfs0XZeK9iMdUs7WmzXFk7XF+LfsHmlM2/GSFgTCX55jSomlV
-	 qtSmYYDAws+nsnbsxrpJYQqIpMVFNUpRaWJljgA3LgNqdEKI9DphR1qScKeYuEpGrO5Ie
-	 6aU4iKGVrR1EMqVO9RUDxsgUTSvmuYTpGY55NeZM25cJ/NP712RBXzlMM49vxSz6A9ylR
-	 jOUAhZhPEyfwnfrnpdi+gDhP2nsI5D9Vw5KZ696wr41Yy6zWhRJzm55k1ZQizAiWZbw==
+	bh=64CQo3YKdKxDdLUt4kB0A90EvNK+5vVRk9Sdcd8YX5Q=;
+	b=IyyUfi8iBPSLCGwi9clFglH1ZJeN3TupEevyl8bSJNdZycPObQzJv01URUqflZdsYIZO
+	 QjXLj50WMxcsVnppXyDMUtZMqbkpZYiIDh2VDwtODpbpgxhmyVBFnYnDB7MApA8/o4V4H
+	 /X0S12vH5djJgHaX9VMcFzWLYCDkhv2IITdBGkykpamQnY4+t0dgtLIXAJJn5wcEwRT6Z
+	 ZTAMYHrSnquDi1qEaOsYeoVSDPfpZ7WQnR74DL/2juLLuh3pDMzvZGLtC29SFZ66Sw9Hi
+	 Lz5wb2B8avktnDSlYhgchlqGbmD9dz3pUDjjvkL+ILstr1OD8f7ksQh2Xd/o/5Bv2CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ki1SrKRX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql9fRcPi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293FC606A31A;
-	Thu, 10 Dec 2026 21:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E848606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 21:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ki1SrKRX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02981F0092B;
-	Thu, 10 Dec 2026 21:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql9fRcPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DB31F0092B;
+	Thu, 10 Dec 2026 21:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938733;
-	bh=k7oSPLcwzbEkt3xPH658lgXkKwSssqU4gnjFF/UZmw8=;
+	s=k20260515; t=1796939063;
+	bh=64CQo3YKdKxDdLUt4kB0A90EvNK+5vVRk9Sdcd8YX5Q=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ki1SrKRXZbt0MO/AUEqQNjXE2XdZqEjrl1lqO4xtLruwWicn3dvwvRbGnHwG9ZBuE
-	 I0zCIaGBDrdYf5MTnUXxS/GYcMV5Qzh5HuG1b53B4axynaBF9JdummYU9C0z47nOgM
-	 M++/0yMRI6FQVDtL48CFa3wnblNCWPQuxd04WqjUg1am+08wz6Q7DRKEj4vIAkn80d
-	 wQ8ZBAaw4Xhm18QYdob0T2++BXZ5hvP6cQru0w4xYzUZW/0HcjQYznXNrm2HLHseFL
-	 U1kOTzZ2n5h2wP7fHvEALYBc7/EVE0dKsEtXU19tdOVJJnofjOgAWFRoZfwJZRLc5z
-	 k4ureDUWzRXCQ==
+	b=Ql9fRcPi9gCHcI+lB/FzEml90tNkIdkddeKcOtsN6i2tLoKvPmQsAWMZXqdB7mT0n
+	 UgEq05r/nrhmcNGWMursgoNkeBYDnyH1qynXOX+860/KzkLpIIkf3XGs/vnT7TiX8b
+	 R+3lXGfEiDAeC07rYYsjsCExGMj0GtjJ0k3rd/Jh8zlbIoRZr31LnXmCG7pu8CnoR4
+	 JtFWABoLy6pRR5TS82hQqbGzFFl4IJkZw5b2eyork368p6boqWkFy4vjzNeArfhf7o
+	 U2r55HtwZrhSARe6DuOk0VP5HXnM3XzLQK4GyrSgsv8EuAdYQMZJ+NDs8nPBnOYEqI
+	 oV4xOOdMumWGg==
 From: Mark Brown <broonie@kernel.org>
-To: Maciej Strozek <mstrozek@opensource.cirrus.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Srinivas Kandagatla <srini@kernel.org>, 
- Johan Hovold <johan+linaro@kernel.org>, patches@opensource.cirrus.com, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261210142820.1907103-1-mstrozek@opensource.cirrus.com>
-References: <20261210142820.1907103-1-mstrozek@opensource.cirrus.com>
-Subject: Re: [PATCH 0/2] ASoC: Limit CS42L43 headphone volume on ASUS
- UX5406AA
-Message-Id: <179692870670.176092.8533979923247615733.b4-ty@b4>
-Date: Thu, 10 Dec 2026 18:51:46 +0000
+To: shengjiu.wang@gmail.com, Xiubo.Lee@gmail.com, festevam@gmail.com, 
+ nicoleotsuka@gmail.com, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261210020957.2465166-1-shengjiu.wang@oss.nxp.com>
+References: <20261210020957.2465166-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: fsl_sai: Enter cache-only mode before disabling
+ clocks
+Message-Id: <179692980484.176092.14732964597555037883.b4-ty@b4>
+Date: Thu, 10 Dec 2026 19:10:04 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,24 +64,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1532; i=broonie@kernel.org;
- h=from:subject:message-id; bh=jshI8EY7xVcFi48t3nZVtLRctvNLMFh1IuIVyDPq+04=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlpV9qVgs/i3hUdcPVtOwgw08Wiaai/VuevDeJ1r3ha
- l1/8ej1jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkxUxGhjc/o3if7J6ilFbd
- kbMs41670LnihL2hvdumRlaUTX5v9YaRYffx6LDXKj4OE8NvMP5u+67FMkFur9mEZ78TNmadnJ4
- ZzgcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1151; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EbcJa+/Nz6VtAomioUwJFxr91W6Qv2i537nTEEziVCc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlZU0MOvesP8/j8P1gvuE0bt+dK9rXVPRzvO55wyvQr
+ bR6yb1rHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIQhXDPxuH8/Vlsv8kfFkq
+ qzO+yJUvsEuedH9Srx9byMG5X+frcDIyzH8Xe2fvxKkesYws5RprrkiJ5W8P6z9mb7Pu8IIkD3M
+ NfgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 10 Dec 2026 14:28:18 +0000, Maciej Strozek wrote:
-> ASoC: Limit CS42L43 headphone volume on ASUS UX5406AA
-> 
-> The first patch fixes how the volume limit is calculated in
-> snd_soc_limit_volume() for SX controls, which is necessary for the second
-> patch to correctly limit the headphone volume on the ASUS UX5406AA, where
-> maximum volume causes false button interrupts.
-> 
-> [...]
+On Thu, 10 Dec 2026 10:09:57 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: fsl_sai: Enter cache-only mode before disabling clocks
 
 Applied to
 
@@ -91,10 +82,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: ops: Fix volume limit for SX controls
-      https://git.kernel.org/broonie/sound/c/8ebc1c130e9e
-[2/2] ASoC: sdw_utils: cs42l43: Limit headphone volume on ASUS UX5406AA
-      https://git.kernel.org/broonie/sound/c/08a4fb7a42c7
+[1/1] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
+      https://git.kernel.org/broonie/sound/c/c187bb58a2ca
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
