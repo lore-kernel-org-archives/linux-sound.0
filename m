@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913791;
-	b=C+gE+R8LpEPTDwUZ60p9FkHKAj8MpgnUVq9UlKU+byPiBgiaa76gAX8O09BtpLwYvfR5
-	 ftcujKQc8pCJziv/a5+0PBsd0k9SKMvyHcvE3XSLsENOn5dB1xHcNWrv5iF35gqfBn4WC
-	 1gzaJPSKsWOBD5a9Agi4WAzeYcR1tie+Aqnqja3ziTnbDJngMPozu/TysMwZNPsXKwjBv
-	 QiAFbU+jhIc4WHbK6xi41G+su85yJqBRiKtrSiKPpzBdK4ko07q3Sti4WAFebwZUZ55Qd
-	 i9si+XmzJUmHSPABP8DZhd8YNTQ5fA/XkN1+HOMBH0zO9NFWbfLgSEJOPoTk/VSPceA==
+	t=1796914036;
+	b=tUgyeOvxMEMHE7HXujatuBecTTU7aVwnPz4qSZ6x/gNHQsj0gD7D9g1RCgbTSAmFA3CO
+	 D+Nv3K1EoQk+uXANmdzU9DE6d8ATo1xbXIW6ApXIn/UdhuZ/eqQitZR6C9TfemfPUdzRN
+	 3y9baoVpg2sA59kgQgiZoEAH7ZsZCl8t8hTrlDn/RvNyqaxvRp4ClCBpMYlufGrkH/ABd
+	 0EklHdyTzCH+gXa1z0yc5frpgZmefPomrEpr5Ms9ByJsVwATM3IcAMVCLA2WF11nB0W7A
+	 Wyl3v0koh7rpinjzby97GU8gblok685IjLL4Y/vgZI3Z11zpULfXp9c30aWTh5ODdqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913791;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=AQ/iTyhzzv8/tjZRT7DlsJYIMmf+XBmEvJ7BOA1JY1w=;
-	b=QDf5D8EMsDDyZbDXkF+/9B745fZcxhDH1NILVJGbw44Zcjh+zMM29+F14TtUc37XJuJ3
-	 WgfdxntIBqnc58C0+ACqNGq+C1G0gb0QIAQPNHiHvhrb4YqtEjiwCeYmOfkf4c5i8v7br
-	 3Q9fYcjiWf8glBZz3pKthZWnkZxnx08rcjWH7HqxfOB8MJOwY8KzcCAFU1gFWVdazk1Cg
-	 tBCBylwsMLDcGakl7EkRuBXGTyJbXN3Eem/DQNBPUefKpbEWyKmtmHzXxmEUAkylQ2x13
-	 AA1Z1rPEy3mQwNVrcMKs8SovbP608oaCpI8rm0q7cA7QtieLLxoXDWYI6atHq2YFNRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914036;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zve8C7zGkMkcDiUT/mk3gG9nbfKWmjxU6eChsRb21xM=;
+	b=wvTAoHYPO/6ZHrlptDgvu8vdqbxte5sSRVjcMiGUQ6GewBCWj8y/59lRR/sweZGmFKMA
+	 IzHH/s5S56A3o4sQuAqV4BCA9pryGD4qWIw2WyC/6o8voPrDyAgVCu+RrAMQBC1Qzj9Km
+	 qRPoVYym/tnRwACSaZhm6v73zKHd/Pf5mekziw4P0i31GfW/qUZu3tgMIpmZnHzPrUOcu
+	 VQHVLX8/nuZUvTXQ8IIYtIMCoR7LZvGEDkfJnDVbB51iJFT4RejOz6P3EYz/4yOm5AaZQ
+	 KMt5yHxdDGLKhJyL67294nG67xSL4BsQpV0Hp/IrHWNyfUt9pPW+5BTS49nB3mi0beQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0HWc1TT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DUdURS/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84529606A32D
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 14:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E0A606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 14:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0HWc1TT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E912F1F0092B;
-	Thu, 10 Dec 2026 14:43:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUdURS/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4C81F00A04;
+	Thu, 10 Dec 2026 14:47:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913791;
-	bh=AQ/iTyhzzv8/tjZRT7DlsJYIMmf+XBmEvJ7BOA1JY1w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z0HWc1TTPbsObbnk8I2Vq1ArXP3qmrXQFHxZBV0lXUN1FlWinXOo4b6zR6IK4g1vr
-	 GZz36RMCaiWW5guZxeI3Q7pdonzTniZy5liSWiMb+QuDd3+LO8K6zJ9DxL1L52rDrD
-	 rVIVi5AEmD4ZbA6cbn6Aow7wjmLbpaozTcn0rIOHGN593JjeVVBEn5g9D12YphCskL
-	 D9DFCLy2wvwFztaU2bB8HjuP+2xPnJCZvmJSKS0QkqXsy4MpO6MBWsoTnRxmHlNhHG
-	 WQb03UuullWq4xOEryruZRjfFupRKJQwZM/tnwGOLkIjTMZ5oDjcJvRhhykPGpyHQr
-	 KFkQU/0jGWvTg==
-Date: Thu, 10 Dec 2026 14:43:06 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Syh-Xiong <1850029304@qq.com>
-Cc: lgirdwood@gmail.com, peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com, daniel.baluta@nxp.com,
-	kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
-	Vijendar.Mukunda@amd.com, perex@perex.cz, tiwai@suse.com,
-	sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH] soc/sof: Handle TOCTOU in sof_ipc4_bytes_ext_put
-Message-ID: <b79e4e2d-a0c7-43f8-9382-ab70386d7653@sirena.org.uk>
-References: <tencent_DD2A72CDE30DAE440B13FD1D9F386E752508@qq.com>
+	s=k20260515; t=1796914035;
+	bh=zve8C7zGkMkcDiUT/mk3gG9nbfKWmjxU6eChsRb21xM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DUdURS/rqOvwYdVt8NMtwP+NAFCvH1VhhZjBDbXr9vJMZfg1IdD6YQl91jndDdHgK
+	 pGdjkavnWXkxwR4XrCZoGeqzqmOBNP1Pg1Mp8IfWQO+J7yfqw3wlNpWbUeeQfsErnm
+	 B0Jw9nII1cyfWKZtqRb6JbtVi0GzAZ66GNUL4Dut9f2QtqwoaAt8SbLuO68Rbz8BGR
+	 IcPpqWTDB/WtwZ6BIqEtNzYQP9ZyxMK3FXguN0Qzi0T/IUX1ssP8UakMOATIkT6wf4
+	 KK/yCiKpzgUi7GctlWFvZylG21VG7OHk5ORUlFI+KVETnoBQ0oLwXVRFi2b33E3p3z
+	 L+eycggfiyKig==
+Message-ID: <sashiko-outbox-261345@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND 3/6] ASoC: aw88166: fix error checks in
+ aw_dev_fw_crc_check()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marco Giunta" <marco_giunta@outlook.it>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <SN6PR19MB23030601B3705BB654636CFBFC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <SN6PR19MB2303B5BC9B588D646E568507FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <SN6PR19MB23030601B3705BB654636CFBFC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,39 +61,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aGCsy5b/NCLFDHk1"
-Content-Disposition: inline
-In-Reply-To: <tencent_DD2A72CDE30DAE440B13FD1D9F386E752508@qq.com>
-X-Cookie: You are as I am with You.
+Date: Thu, 10 Dec 2026 14:47:15 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: aw88166: aw_dev_fw_crc_check() leaves CRC_CODE_EN set on
+  read error
+--
 
---aGCsy5b/NCLFDHk1
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+commit 3a5fe7f0df74a01912adaabd2bd0d113bf676b51
+Author: Marco Giunta <marco_giunta@outlook.it>
 
-On Thu, Dec 10, 2026 at 10:36:41PM +0800, Syh-Xiong wrote:
-> sof_ipc4_bytes_ext_put() validates the ABI header by copying it into a
-> local struct and then copies the payload from the same user address with
-> a second copy_from_user().  The validated header and the data that is
-> actually handed to the firmware are therefore two independent reads of
-> user memory and userspace can change the buffer in between.
+ASoC: aw88166: fix error checks in aw_dev_fw_crc_check()
 
-This doesn't apply against current code, please check and resend.
+This commit checks the return value of regmap_update_bits() before sleeping
+and stores the return value of regmap_read() in aw_dev_fw_crc_check().
 
---aGCsy5b/NCLFDHk1
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+> index b3d11e1b5d679..5e891bf99bffe 100644
+> --- a/sound/soc/codecs/aw88166.c
+> +++ b/sound/soc/codecs/aw88166.c
+> @@ -461,11 +461,13 @@ static int aw_dev_fw_crc_check(struct aw_device *aw=
+_dev)
+>  	/* enable fw crc check */
+>  	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_CRCCTRL_REG,
+>  		~AW88166_CRC_CODE_EN_MASK, AW88166_CRC_CODE_EN_ENABLE_VALUE);
+> +	if (ret)
+> +		return ret;
+> =20
+>  	usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+> =20
+>  	/* read crc check result */
+> -	regmap_read(aw_dev->regmap, AW88166_HAGCST_REG, &reg_val);
+> +	ret =3D regmap_read(aw_dev->regmap, AW88166_HAGCST_REG, &reg_val);
+>  	if (ret)
+>  		return ret;
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+Does this early return leave AW88166_CRC_CODE_EN enabled in
+AW88166_CRCCTRL_REG when regmap_read() fails?
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsaunkACgkQJNaLcl1U
-h9Aqzwf/aG8sydKfOLMYDAcMJInP2o4m+Ve3sasYYwZQwHhgTeL2POSeaXjZU2oB
-LobfHxa1A0WSgXA/EZsnVeKDXQxgAa8NYe+KQ/V4mijFhiFtALgfYU/HWvxAnmGr
-L0/LoYUQLKomg5IIO2S4++Xlft1Vll3xq+Xh1Ez9+XDyMdxeqQ5qMESujsikzCFw
-RUr85e1Ce28Ys9u46wZ6TI40VD9Zwoy3DLyQ6FKK4wIMEBvN5H8JY8oXX6i9yU+v
-3CCqXr3Z988Q0WsfxdHIxZEz3mNZcDlz+JGL3CJKSN06xxS+vi+zDCEvgwSlt6TW
-jeHuluiGUYwwP39ro4rIeJO6WzMu1g==
-=4Ssy
------END PGP SIGNATURE-----
+Previously a failed read left ret at 0 and fell through to the disable
+write.  Returning here skips that write, and the crc_check_failed path in
+aw_dev_hw_crc_check() restores AW88166_I2SCFG1_REG without restoring
+AW88166_CRCCTRL_REG.
 
---aGCsy5b/NCLFDHk1--
+If aw88166_start_pa() retries after a failed aw88166_dev_fw_update(),
+AW88166_CRC_CODE_EN is still 1, so the next regmap_update_bits() to enable
+it sees no change and skips the write.
+
+Disabling AW88166_CRC_CODE_EN before returning on a read error avoids
+leaving it enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SN6PR19MB2303B5BC9B=
+588D646E568507FC542@SN6PR19MB2303.namprd19.prod.outlook.com?part=3D3
