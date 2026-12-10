@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914353;
-	b=zzd1J+t/JNKu69tQZqMTYHYPxwGoUC2OJ60+OPvytclpYcrAKXobQc4vhuKbY1ZaOn8u
-	 qjIW4f7PYSQZzpY6u29GrU9HIXz4HTCSQrJ2g2+j1kFf2CUhp96kxGNH6/qEVBDzjmf4h
-	 PRGc4v8unFSBxIwshNto1LDN9YTAuptuSCBi0oir3fxYM9iE3WaOvL6RI2UrKEjhBBh4B
-	 ZL3fJHnyP55h3XN2MDwG0lzQKxoR1P0gikjgITqQqBy42SlwHF7VPUADJW3nIVr5OkQeQ
-	 riYVN0xrFdyMpRw2ixuJLPPmmHYs1U2mF1GAt/pPYSrqSS8A5R0cOQoFlel17p205ww==
+	t=1796915161;
+	b=WpFzPdwb+7E0nW4OoKG7ho3nQECI07rnFZ5q8yemXV/qp+UPY9zu2lKnEo/7W3YMiuV1
+	 rodWMD+F2AtX5lSj5BmVRtsalHqnWnjs5hdGagDMf5BHu7CXzkTlMubYD1Cs+eA1K4s+5
+	 AzDN6+j/q7qtrY1fSPJbDiZ89AX7gmraPmo9IE/1Uj0r2Vy3jDZ9GCoINVI/55EW5p55Z
+	 wta10+cVKfi36aJu3omd+xwnMMuTsc58vB5tNU0JbQkiA8/Do8NcJPQe3IHXsQExkcBJg
+	 9OM3Z2bBbPd6yROREm6TctAYalKIdC/F+OHN65vORixi031Huk5TTUf+KsyLwXR17uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915161;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=h7Ibr4LxzYP/G7FP2H62PpPJvNfdNTHRH9W+5XhLMeU=;
-	b=HTSCILq7M1HdBIqMk9c1hm3RqXRu5BIt23XA6wNmpVazUYIN58zUwf2yag7biN/xiRNJ
-	 v96HKuD0je2gkJcqEUlGGuiNCehsJBKoK0pYaJCOV+Ud1cdMhMyi7D7uPwgRvIgYkI647
-	 oO+DJdL3+RVmJA2qxQ+9Kz32a1quV2gTtWKw+wQqO/qq2P1B3q7l5H5xQ61hyfIZGZNAH
-	 JqJPxv9vSFVz7bpj5MydPSIDHQVZihSsDI+r4D8zZomzGD/3ZrKNOKfLHwUW1M0pmFkK6
-	 bIlli2TI2uhUEJzQErlSQaeLKFZJA/+X6G1Ju7tOfV3X/ufy6oTpG0aEubcEjodikLQ==
+	bh=eLsxslMLsMOJImVmTo0GCivzCthQtohaYGVXNLCCMqk=;
+	b=zpTBI2AdoKvFKuP5CnFIqpxnlxJRKukYd3KMjelj51nW19h9fW0AN9bsDfud50BP6mYW
+	 KX8LYY93I7N2JccF8aVPWbva5DyXSlXu5bkvfMx9KlHGUdBa+Ta0r2HQCntTRUucP6ykV
+	 3+VTIK5EqvmNh5XIYW62wKpN1NSoSIcSlG5UCtHBBXznPR0lcgoJcsuLo7hTd9tYiiqMA
+	 fb5pbnf6RS0YQGcYshwctFO8YoWhNPVyoRr/xiyPSiUVLpiY602eEU+Z21iRLGrif+t8H
+	 EYmuogfPPYhz4qyA4cQWzkMH/jVIIzwghyKo+ED1ywp77ZZa691RF3OTXAiDHFlUQTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0mtL9Q1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeiILnLk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CDB606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 14:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF19606A334;
+	Thu, 10 Dec 2026 15:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0mtL9Q1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904441F0092B;
-	Thu, 10 Dec 2026 14:52:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeiILnLk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A861F0092B;
+	Thu, 10 Dec 2026 15:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914353;
-	bh=h7Ibr4LxzYP/G7FP2H62PpPJvNfdNTHRH9W+5XhLMeU=;
+	s=k20260515; t=1796915161;
+	bh=eLsxslMLsMOJImVmTo0GCivzCthQtohaYGVXNLCCMqk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J0mtL9Q1bToIb0d9JtP/rRmVBfYYr+fZnRG5dN0Tt/CaQ6jpmGdxvqJa/dMq22Euo
-	 ujeG4HlAXM1X7dvPHh1k2eAjSi6yrVYVYvz67162UC1YdBPCtZed8u1G4OPPvpZiH5
-	 /7P0TCc1uQH0FZbvBYx+vuny5fMKg/ZXiGBsj3kJnT2rVAYxS8LlRmbnzmGti1Hfbx
-	 FZ+MfrThd/x59bcOd3a5hqBnBPq4UpzgnsmgPZMAfDOTpNiwlNdGBqFZvApVevAQTb
-	 069zrnqfDY3FB1ZM2D+NcqoCEI7+tAhQRctA3HToppcZQvzRa+x8hVIBzw86Gga76P
-	 s0sO/smt/tKQQ==
-Message-ID: <sashiko-outbox-261356@kernel.org>
+	b=XeiILnLkY7L+qAAmT/HwgPcQ81bHgHPn23Ns8Wt/UkGhfP6bRCNFpOLs80Y4jPzNQ
+	 vP9/S9z84L7pnVXHnZlHl8rTYZeD+QuTSjTQvbMLofIET2Kz9ZhSlVRRjF1r/oP0d/
+	 gVBDcV8DbHH2AhmE7TNzt4TcIJCtbSKmbOxI4pGuiuLKM27h+oegPqrkyy8XHk1gTN
+	 1o4wkp5u4Ek17MhB97ou2Q/2FMoMYHnDm6WDP9qtwO0/Z5Yb03zZyVGpe4DuipGrRX
+	 2v5qKplPcPg+mRWrRvURj/ex/K7ojcn5SIDZDy9tk4d7CmBOIdYNVVDwYSCc1s6EIK
+	 G4XQEyV82xtDg==
+Message-ID: <sashiko-outbox-261385@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] soc/sof: Handle TOCTOU in sof_ipc4_bytes_ext_put
+Subject: Re: [PATCH 02/14] ASoC: qcom: sc8280xp: cleanup the WCD headset
+ jack on exit
 Reply-To: sashiko-reviews@lists.linux.dev
-To: Syh-Xiong <1850029304@qq.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <tencent_DD2A72CDE30DAE440B13FD1D9F386E752508@qq.com>
-References: <tencent_DD2A72CDE30DAE440B13FD1D9F386E752508@qq.com>
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-2-b90ed214e5f3@linaro.org>
+References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
+ <20261210-topic-sm8650-lpass-cpu-fixes-v1-2-b90ed214e5f3@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,138 +61,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:52:33 +0000
+Date: Thu, 10 Dec 2026 15:06:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] ASoC: SOF: missing new_data->size validation in
-  sof_ipc4_bytes_ext_put()
-- [High] ASoC: SOF: OOB read of old_ipc_control_data in
-  sof_ipc4_bytes_ext_put()
-- [Medium] ASoC: SOF: high-order memdup_user() alloc in
-  sof_ipc4_bytes_ext_put()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: qcom: qcom_snd_wcd_jack_cleanup() calls undefined helper
 --
 
-commit 5b28a0ad10abe2e38efac15bf89c4d65e04eaa3a
-Author: Syh-Xiong <1850029304@qq.com>
+commit 28278701ae8d0e5e74a20ff8237e6ae2d4766a5f
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-soc/sof: Handle TOCTOU in sof_ipc4_bytes_ext_put
+ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit
 
-This commit copies the TLV payload once with memdup_user() in
-sof_ipc4_bytes_ext_put() instead of reading the ABI header and payload
-separately from userspace, and defers updating scontrol->size until after
-sof_ipc4_set_get_bytes_data() returns.
+This commit adds qcom_snd_wcd_jack_cleanup() to detach the WCD headset
+jack and reset jack_setup, and calls it from sc8280xp_snd_exit() for
+links using WCD jack setup.
 
-> diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-> index e29c8d89284af..3affccbcb544c 100644
-> --- a/sound/soc/sof/ipc4-control.c
-> +++ b/sound/soc/sof/ipc4-control.c
-> @@ -658,49 +659,52 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_co=
-ntrol *scontrol,
-
-[ ... ]
-
-> -	if (abi_hdr.size > scontrol->max_size - sizeof(abi_hdr)) {
-> -		dev_err_ratelimited(scomp->dev,
-> -				    "%u bytes of control data is invalid, max is %zu\n",
-> -				    abi_hdr.size, scontrol->max_size - sizeof(abi_hdr));
-> -		return -EINVAL;
-> +	new_data =3D memdup_user(tlvd->tlv, header.length);
-> +	if (IS_ERR(new_data))
-> +		return PTR_ERR(new_data);
-
-[Severity: Medium]
-Should this use vmemdup_user() and kvfree() instead of memdup_user()?
-
-IPC4 bytes_ext controls can carry payloads well above
-PAGE_ALLOC_COSTLY_ORDER (up to 1 MiB - 1 for LARGE_CONFIG_SET), and
-sof_ipc4_bytes_ext_put() runs while snd_ctl_ioctl() holds the card-wide
-card->controls_rwsem write lock.
-
-Under memory fragmentation, a contiguous GFP_USER allocation can stall all
-ALSA control accesses in direct reclaim or fail with -ENOMEM even when
-non-contiguous memory is available.  replace_user_tlv() in
-sound/core/control.c uses vmemdup_user() for this reason.
-
+> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+> index 9116297429ec3..5a4c4dd1cb1cc 100644
+> --- a/sound/soc/qcom/common.c
+> +++ b/sound/soc/qcom/common.c
+> @@ -521,6 +521,15 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runti=
+me *rtd,
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
+>
+> +void qcom_snd_wcd_jack_cleanup(struct snd_soc_pcm_runtime *rtd, bool *ja=
+ck_setup)
+> +{
+> +	if (qcom_snd_is_wcd_jack_link(rtd))
+> +		qcom_snd_headset_jack_cleanup(rtd);
 > +
-> +	if (new_data->magic !=3D SOF_IPC4_ABI_MAGIC) {
-> +		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
-> +				    new_data->magic);
-> +		ret =3D -EINVAL;
-> +		goto free_new_data;
->  	}
-
-[Severity: Critical]
-Is new_data->size missing a bounds check here?
-
-The commit message says abi_hdr.size is bounded by the number of bytes
-copied, but the old abi_hdr.size check was removed and only new_data->magic
-is validated after memdup_user().
-
-A single TLV write with an arbitrary new_data->size (up to U32_MAX) is copi=
-ed
-into cdata->data (allocated for scontrol->max_size bytes), and
-sof_ipc4_set_get_bytes_data() passes data->size directly to
-sof_ipc4_set_bytes_control_data() or sof_ipc4_set_get_data().
-
-That causes a deterministic out-of-bounds read past
-scontrol->ipc_control_data, leaking slab memory to the DSP firmware or
-oopsing on an unmapped page.  Validating
-new_data->size > header.length - sizeof(*new_data) before memcpy() fixes it.
-
->  	if (!scontrol->old_ipc_control_data) {
->  		/* Create a backup of the current, valid bytes control */
->  		scontrol->old_ipc_control_data =3D kmemdup(scontrol->ipc_control_data,
->  							 scontrol->size, GFP_KERNEL);
-> -		if (!scontrol->old_ipc_control_data)
-> -			return -ENOMEM;
-> +		if (!scontrol->old_ipc_control_data) {
-> +			ret =3D -ENOMEM;
-> +			goto free_new_data;
-> +		}
->  	}
-> =20
->  	/* Copy the whole binary data which includes the ABI header and the pay=
-load */
-> -	if (copy_from_user(data, tlvd->tlv, header.length)) {
-> -		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
-> -		       scontrol->size);
-> -		kfree(scontrol->old_ipc_control_data);
-> -		scontrol->old_ipc_control_data =3D NULL;
-> -		return -EFAULT;
-> -	}
-> +	memcpy(data, new_data, header.length);
-> +	kfree(new_data);
-> =20
-> -	/* Update the cdata size */
-> -	scontrol->size =3D sizeof(*cdata) + header.length;
-> +	ret =3D sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
-> +	if (!ret)
-> +		scontrol->size =3D sizeof(*cdata) + header.length;
-> =20
-> -	return sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
-> +	return ret;
+> +	*jack_setup =3D false;
+> +}
+> +EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_cleanup);
 
 [Severity: High]
-Can sof_ipc4_set_get_kcontrol_data() still read past
-scontrol->old_ipc_control_data after a successful write grows
-scontrol->size?
+Is qcom_snd_is_wcd_jack_link() defined anywhere?
 
-old_ipc_control_data is only allocated when NULL and is only freed in the
-error rollback path of sof_ipc4_set_get_kcontrol_data(), never when
-sof_ipc4_set_get_bytes_data() returns 0.
-
-If a first write grows scontrol->size (e.g. from sizeof(*cdata) when topolo=
-gy
-priv_size is 0) and succeeds, old_ipc_control_data keeps the smaller size. =
- A
-later failing write then makes sof_ipc4_set_get_kcontrol_data() memcpy()
-scontrol->size bytes from that smaller backup, reading out of bounds.
-
-In addition, when sof_ipc4_set_get_kcontrol_data() rolls back and its retry
-of iops->set_get_data() succeeds, it returns 0, so the if (!ret) branch here
-still overwrites scontrol->size with the rejected header.length.
+It is neither declared nor defined in the tree, which breaks the build
+whenever CONFIG_SND_SOC_QCOM_COMMON is enabled.  The link matching logic
+is still open-coded in qcom_snd_wcd_jack_setup() and can be factored out
+into a shared helper.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_DD2A72CDE30=
-DAE440B13FD1D9F386E752508@qq.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
+50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D2
