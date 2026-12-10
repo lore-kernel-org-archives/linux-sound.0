@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888800;
-	b=DqJuMQiIqZGdxNm7cKfUz2pYoyemaNTGrsgpXaC7cT75j2kiafz25FrKBEBe2KU3o8+C
-	 HV6x6ADRB1MgKCyDi5lRKSgkEAfjO4sDlmceO7sOfGhjxHLEyGeegZlWZfPtKpM1/uPqw
-	 6btzBz1Z15w2obYzL2K1eXsBRC8Qtu0AqNeuD4+iMTOB9li4iaeCZcAu3fj4uyrs3OBvL
-	 u2sSsDnN/HHRTFBldie+JsIujKoYs5EwRUJeMxpE4u541VDOuOmUAZd/J7craLvsMsNha
-	 sNwcV/8c7nkhKTS11AATLUghpu4o4pNwG+9ZxT35JgHsGdEjop7TB8nDBX6sko8urWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888800;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Sg8HVP2jWbmmspuVNuyKjgN0RwYmCAsgMs350OdzBag=;
-	b=iSBxeqVZuzrspFPP3u1iJVk1mqVy1my6GF5EttQysOTyf43MAGbGNaYlQciv0C2+fa4Z
-	 VUDbtybsPG9XeoRMn/eLfsh8Fq2FNM4lBdNqhXu95Ul44Sho+RsAgHKY4tWK6TUStzlCc
-	 PRKqOx9j6jjXzayspLU9ZtluW11T0XUwaVra+o/uginTpbPHy7AVPSKNlJt3t/ST/GFRI
-	 Z6I56TURxUKqmkAzmXwR9ZXnqa5oAyvb8U95MnBCyS+U5sxqodohu4bOiaJ2sbEWGQUFc
-	 D9WDL8BytX+bZ8pIYv+uYuZ8mDvPG3CB/C5iYeWqcZs5jJSRaoVN6Fr3UzBlJb5AEOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EopQDt57;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796889300;
+	b=JbRy2547BgKFu2mhPLwsut6SPGjH4Zc6SLbx7l7kGQHVfW0bgCfnEefMN0yVausWM6YU
+	 C4DkPhQIVle6ZZcYUd6WYrXxwndoqy5TFCAAiMqI5X3KE8+Id2r9tscfffGO2iGh83g25
+	 kQ626VWWPP9kctqPPqLCKeOdOSQHAZipqm/yS4S8fZ4fsnx69pi6D8eHWMLkwj3ZRe17D
+	 ZsRNehHzHX3wYnqnaSQ62YMj6N4ZtAzs6DwS2Y4a4gFwoUVp/cY/693klYXgL2MlrJx3i
+	 wap4BpyO++VMCioHSAZIMVpT+zOsp2bS4S0vDQOeeTNRcpGB/blUWP587Bjbu7t7nwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889300;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LWE7e3iGt6aMkrpkQppT8T+hWuNuKCuKM8kcX4xR4a4=;
+	b=Dba48JlBiHQ5GBSDiarf9Ym2JZ7mbiQbfb652kaBeeZtcS41vtOJx38dYNYTmJDB3sHJ
+	 PWM7Z2OdLQs/w/stlulH7YeO+oJNxtQLRvsPHauQVYDr7vwl0FlenaK8MJVmXeNEu/s2u
+	 /CPvEQgPi9pQZq8FHO5lV9S0DoyeVHfpV6Fa+9N9PLRLYzHkDpqaq/bNjVPNUSFg7cT1x
+	 zLt/4+lXZTeQaMFrhjoLj64U1kng5sAShB0X5XV57HhsVX0r72ykpH1E9EJe8S1PR9E/D
+	 Q2kUGQEPqvGpZ5H+WWi+Jv+j7u7GiycC7QFNs1YrWUux00Bx/Fjgda/p/y/st0Bk5Bg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW78W20s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C66E606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 07:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02B3606A327;
+	Thu, 10 Dec 2026 07:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EopQDt57
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2601F0092B;
-	Thu, 10 Dec 2026 07:46:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW78W20s
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796889300;
+	b=oauOVQanLpjm3JmKSsDVWL37FAsEHnynkDPlOPSrxsDlYCTeesbJuNeYQSU8wM4xmn2u
+	 PcsCjWh1WIZ3RFQ6rsd8yhBssZLaz8NCJznRU8nco0upPyN3c2DxGNMn0MRuZauQQQPbQ
+	 x1Y4MTkAZMyo7ZRc061jI4/0iZ+j8XoQudpvm0fSn9q3YGgA738xW8WY/Szpma3V6sQmT
+	 FAXwOgSXCJK8GkVSINxJ+JUmdprqlKPnPdZzjoNtQ5uxXW4XODt+tZPBX2UuxQpZDU49W
+	 iSs4IGSil75eeUJGhm1OqzJl7rI/DaZV14ZB3U3ZVlhy+1L3nCSjjDJzPXDJ6iVtrNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796889300;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LWE7e3iGt6aMkrpkQppT8T+hWuNuKCuKM8kcX4xR4a4=;
+	b=QxRHX2RAcnDH4LCS/KymyVvNvUBS2/fDmV5xyjHjMYTDsOapmt9ALXK1eXUmQtw2uSax
+	 mXKCdubiCi14/ypWH4r6gWeC8zrMB/0bpuGNYRk0oi5X+Dv0KvJZL872DpBCveWv/NsF4
+	 UxvcnsfyIBKKwOVPBNz/Tlec0sMqy6hWfeLm9xkGlUFQPeP2gUbaHAg8JhMEC2NG5I/7D
+	 xOw5J/rbJL/WaV2DSG86lrhnO3qXugdToCE/mHG29S1weRnmwfu8vaja+39El8gIkPy+o
+	 U/WcSLfNy3y5x/kmXvACP/id+3BWUOSxLWAozzFSepj1jfGQ0V0BKCQnWlZEpJg95Kw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CF2A1F0092B;
+	Thu, 10 Dec 2026 07:54:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888800;
-	bh=Sg8HVP2jWbmmspuVNuyKjgN0RwYmCAsgMs350OdzBag=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=EopQDt57ihiQKKP37tB7iQElDxZVd7QNtwTTdOoIUf5IYHAVXD/Eij+9UO2F0fGLO
-	 EOtrp6S1bpcAfj81zcRjL85i30BgcFhtRSGdFbxrZuC/op+VEccfXWpFkJVK+Jbm/6
-	 QVMzG4Wi0NLX9da5YvST2WVoD/5rGaTEf1qaRic6LV3RJ3ovOkSUaNCAcBpGJDsZA4
-	 fu3eH4LARW61ytVWLCEcZYONmAPKM4d7I4WsU3Dpoaw7PyRMTm6GHkLmHMMjsba5OY
-	 nLjoTgMFdBKrtgitzlfoViGPhXhYDpuz0y2kfd/cIq3Kfuhtn2sGDs1EFBA+CPfXsd
-	 4rCbTqCjuXvjw==
-Message-ID: <sashiko-outbox-260436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
- dBFS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Niranjan H Y" <niranjan.hy@ti.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
-References: <20261210073311.3628-1-niranjan.hy@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796889300;
+	bh=LWE7e3iGt6aMkrpkQppT8T+hWuNuKCuKM8kcX4xR4a4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WW78W20sngp9C7B2FBTFVD8TSEuXLGIqhSZ6LFFeYUzmf2QfruDnjFiXz57y/J72o
+	 tkmvtFo9ghiZJ1Hv/+HfSvsE4mZ+r6OYpS1DCXNs9qSvu5C80kRgL5vsmXJnc6u12F
+	 ZbrbOhUXnQniai6vwFYdGhdAfUrBkKf/uQuCrN490HGFDcQ90QSmx/irV+WHNUqewS
+	 if5AkJCq0vuQ/pNNXzaVBX90HLJx6WEp6xZbhRBzXDJMU3XBcOIzFdXSwUpIGgpblb
+	 HFmK5S2GD7wI4Ma1DqMAqco9cUz5xR2u+yMsIoE/bZkP5Z5OiXFOdLET8MKZuxtgh7
+	 dUXtE7MZ9rtWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0991051E54;
+	Thu, 10 Dec 2026 07:54:59 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH 0/2] ASoC: qcom: apq8016_sbc: support external I2S codecs
+ on QDSP6
+Date: Thu, 10 Dec 2026 08:54:57 +0100
+Message-Id: <20261210-apq8016-sbc-ext-codec-v1-0-99401bdd1121@proton.me>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,72 +84,55 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:46:39 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm0yLcmgXsW4GDpV6wJwioaEc
+ HdGXb7F/yu4FlOHc7NC0Y+5jUMFHRqQRxruipargQNHYgqYptcxUETvBXWZUcasgh1HTq1kpe4
+ EtZ2K3mz5fS/Xv/3dP1Xm7wy2bQftfleaeQAAAA==
+X-Change-ID: 20261210-apq8016-sbc-ext-codec-7262a3cde179
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Stephan Gerhold <stephan@gerhold.net>, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796889298; l=1000;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=zY+Aycbuw7Ax1uOC7AR1wSqIw9AcLv4Qg75xaTPaNPU=;
+ b=9mQsqvVOIrSVu9TmXWs4dculeyLO6nsby5iTG4s5BYt4H0ZVYr7gF+5w+9OyygLkenPdTLOSk
+ YZey2v7S4ZGCBCTlj+nXoDe91jW5BkxwVgpi8di9KNdl2D9ZxxJCqdt
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: sdca: q78_write() ignores platform_max, bypassing 0
-  dBFS speaker cap
-- [Low] ASoC: sdw_utils: ignored -ENOMEM from ti_spk_limit_volume() in
-  rtd_init
---
+This series allows external I2S codecs to be used with the QDSP6
+path in apq8016_sbc on MSM8916/APQ8016:
 
-commit 4daf788dace9e8f8d09dbd6c88f72ce3282018f6
-Author: Niranjan H Y <niranjan.hy@ti.com>
+- Only set the default 9.6 MHz MCLK on the internal
+  qcom,msm8916-wcd-digital-codec, instead of failing with -EINVAL
+  on external codecs implementing .set_sysclk.
+- Configure each codec DAI on QDSP6 with
+  SND_SOC_DAIFMT_CBC_CFC | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S
+  and MI2S_BCLK_RATE, ignoring -ENOTSUPP for codecs without these
+  callbacks.
 
-ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+Devon Openheim (2):
+      ASoC: qcom: apq8016_sbc: only set default MCLK on internal codec
+      ASoC: qcom: apq8016_sbc: configure codec DAI format and BCLK on QDSP6
 
-This commit refactors asoc_sdw_ti_amp_initial_settings() into a
-ti_spk_limit_volume() helper and calls it from
-asoc_sdw_ti_tac5xx2_spk_rtd_init() to cap the tac5xx2 Speaker Volume
-control at 0 dBFS (144).
+ sound/soc/qcom/apq8016_sbc.c | 35 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261210-apq8016-sbc-ext-codec-7262a3cde179
 
-> diff --git a/sound/soc/sdw_utils/soc_sdw_ti_amp.c b/sound/soc/sdw_utils/s=
-oc_sdw_ti_amp.c
-> index d0ae5d7efe8f7..83b0ce381e64a 100644
-> --- a/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-> +++ b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
-[ ... ]
 
-> @@ -139,6 +144,7 @@ int asoc_sdw_ti_tac5xx2_spk_rtd_init(struct snd_soc_p=
-cm_runtime *rtd,
->  				codec_dai->name);
->  			continue;
->  		}
-> +		ti_spk_limit_volume(card, prefix, TITAC_SPK_VOLUME_0DB);
->  		ret =3D asoc_sdw_ti_add_tac5xx2_routes(dapm, prefix);
->  		if (ret) {
->  			dev_err(card->dev, "Failed to add routes for %s: %d\n",
-
-[Severity: Medium]
-Does this actually enforce the 0 dBFS cap on mixer writes?
-
-tac5xx2-sdw.c defines "Speaker Volume" using TAC_DOUBLE_Q78_TLV, whose
-.put callback goes through sdca_asoc_q78_put_volsw() -> q78_write():
-
-sound/soc/sdca/sdca_asoc.c:q78_write() {
-	...
-	if (val < 0 || val > mc->max - mc->min)
-		return -EINVAL;
-	...
-}
-
-Unlike soc_mixer_valid_ctl(), q78_write() ignores mc->platform_max.
-With CONFIG_SND_CTL_INPUT_VALIDATION disabled by default,
-snd_ctl_elem_write() skips uinfo bounds checks, so a mixer write like
-alsactl restore can still program 145..156 (+0.5 dB to +6.0 dB).
-
-Checking mc->platform_max in q78_write(), as soc_mixer_valid_ctl() does,
-would close this gap.
-
-[Severity: Low]
-Should this check the return value of ti_spk_limit_volume()?
-
-ti_spk_limit_volume() returns -ENOMEM without logging if kasprintf()
-fails, so ignoring it silently leaves the speaker volume uncapped at
-+6 dBFS, unlike asoc_sdw_ti_spk_rtd_init() which propagates the error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210073311.3628=
--1-niranjan.hy@ti.com?part=3D1
