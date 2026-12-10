@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904196;
-	b=j9Bk++lNTK0Dcgqk4tGJ4K7eSdWPb9WmKpWKIG1kjKpINxHBG7eFJSr8X9oZ6Ex64YHA
-	 sdGvAvxSYGXRNw+Ywg5LZqsipIoS73UkJDaOANjKQHgt+iz5xPRgS0C8JBbeJJ0W5Lo6k
-	 VK9hdJXkr0PIgZfOW7nhXtB3e2BBfo8HT8H1VsFMqF037VILSYKYocgDUe5ci69XHsKl7
-	 yBskgJLxE0yqf8nOlAoirQQcMIFzubToFCwAX2KzdvmX0n8H9dgY74hTNT3cDFX/YMZiU
-	 Ctp7L8AHQC/pPi+xDNwXTq9dFNCN3/UsEyw8h8z9y1maELTJR6LGUcfRE9KLjZmyXBw==
+	t=1796904242;
+	b=fCCskg55jDBK0ijjyP9O/BnPpnw+uRobG7KISQcCKAnVUjj0sVg6SktkhQ1SLDe8oGM4
+	 5JfhNdSVmeDKOdVdCRmlZeILxfOPHx3Jj0pPKc5MtXkpR5FzEVJuM2bcCbg0gWP8EY2Q9
+	 0aar+q1WXs7vPMSWENkuL0DnlsCPZ1X0QfJDBEHdNwk7m9Axsn8Hp4vlMldezXWUIbttj
+	 bgeDpV1t253v6qJK4Ee5QU8CNRP0OxAiQhhEsw8vHqBBoAB4eM8E45FVjCTQrq7f9FPTA
+	 DfvLUBSO56xApZhExzT51OewZr2YoC7aO06FOWy/OPTjnbqlnzdXlL+5r9DQfpkAVVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904242;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eCpLPn6krgNpXFRc/efiIAnw9iL5pMJypirXymzGF1o=;
-	b=All5oJlVQWF0MyAxNk0juG5GFGv52mAxuYoKhfPuJTfVenin09pxCe0UaHUCH9qpdNGm
-	 iqfTAWIsBeKfAn1zIxJO5P3dwGb7JAIhXoFxuZXGwEP233++TpzB6kaVMbjGNO+2yFdMK
-	 cKUnrU/xaHCKZDCqgygziFh8FRbnkNKO0Nx49/Uhp+8JvQcD/wElDy91M2i8ZztBfHCZH
-	 t7WHukXtnaWlIVTb1OmZLv8HbLvyWsxMmWRI2I3EtlcF0wsV/neuhOOr+JEnHAsgsMPbl
-	 VYwHX9ItCxUb+Uxdy6qkus8qBkqTDe1U2he2CZqEP/6IA45lyp9w5zO5cU7/18OOrlQ==
+	bh=ZzSambjLxICmxGnmfkTe1aKKSJI5OB051EyqYI0xUa0=;
+	b=xqNIFoIZ/MLYg9Ob3mG9Ulj2t1QE/DVvgfxFWgatEq76p5Crr6wDTIVRZb50IdtgpKVu
+	 dchYDvhEbcIOJpuuqRbtrXhMb+Ya61ayBECAqoeqENr2rNP56mF71bMM2p8ksf26LsM4x
+	 rYubBUT6fEBDNQL0Hu9h9CpXJGOV0GeKNd/7vdf6haxo8z2Lc6XjG+2Bg3XVhSXPlM9pM
+	 Bh+QtiFxI6101iiULKGy9GcwdxVppIKPVz8tV3D4Xm5G65RytRZx6slNaqmLCC/pWJm7x
+	 wG1tYMPyBxio8F2k36GQ7QL/4kx5lXj6JA7bgB4C+jhGHGEloA6/Bvn8CGIJZvO46mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLsGqP2B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdvbUnW6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749C0606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 12:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750C6606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 12:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLsGqP2B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9005A1F00936;
-	Thu, 10 Dec 2026 12:03:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdvbUnW6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F95F1F0092B;
+	Thu, 10 Dec 2026 12:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904195;
-	bh=eCpLPn6krgNpXFRc/efiIAnw9iL5pMJypirXymzGF1o=;
+	s=k20260515; t=1796904242;
+	bh=ZzSambjLxICmxGnmfkTe1aKKSJI5OB051EyqYI0xUa0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dLsGqP2BkWKYTHf0daaC8SCEln9e/48IOySsnep/pnHVv4fN+cgndBettP25UTpjE
-	 pU0sHw+bwM2sHsKB5Rjj/SRI27Vt98Z/oFsq4zHrtIAufUuWv/6IZF7l9joGrGGY5o
-	 N3HzCdimo9kF2KH10J6nuB4o/JzjnUBpZZu+yD+k2GCCmo4O1u2JqK7LhiTvjTakEF
-	 M12T4lGcZOGVcRupj+k8cUAgNVy256ekwQDzvkKKl38JecQtkQpN+e6eJjlRHPtqFs
-	 df8R4NFweQ7eP7KwrZAhKwQGzv8n/CMOIRpslcdUyAEAN3rPTiKZ2NhAcnRMRnPuzr
-	 kQ5q5qak59OXg==
-Message-ID: <sashiko-outbox-260975@kernel.org>
+	b=FdvbUnW6NkffyHQWkPGWRZNLS4+SBq1CyZi4RnVAoOJvy50MaS+N9RW/2AWkt3rjI
+	 EZnlEKf+YQ/r2XJS/MHGqFOe3m4oamvXo7hqNcVaEUZSrzOkgpPI1HyJx1Y/+cBr41
+	 xDdxFQs+aI7gq1c/UHyEoWNEdWWtMDfkdhvB2OlSBllNby6YmwEnEeFWf6jYzd6BMp
+	 LtVzEU+bGOu6ufnNceMXVfZZVYngHojo34U0JjtjjA1OUjwi0UO4u07gl7mMFQWtOp
+	 SIJrJxyQsFs7lge1+j+LbHptfaTBlQBDswKAR78Jvl6FAXF0Kjz0a57o5FAf6hVHGZ
+	 cdXX5kf3Xz/hw==
+Message-ID: <sashiko-outbox-260978@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ASoC: tlv320aic32x4: Fix maximum HP driver gain
- limit to +14dB
+Subject: Re: [PATCH v5 07/10] ASoC: amd: vangogh: Use
+ devm_pm_runtime_enable()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+To: phucduc.bui@gmail.com
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-1-243ae2f62b1a@rambler.ru>
-References: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
- <20261210-tlv320aic32x4-fixes-v1-1-243ae2f62b1a@rambler.ru>
+In-Reply-To: <20261210114805.355101-8-phucduc.bui@gmail.com>
+References: <20261210114805.355101-1-phucduc.bui@gmail.com>
+ <20261210114805.355101-8-phucduc.bui@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,69 +61,60 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:03:15 +0000
+Date: Thu, 10 Dec 2026 12:04:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: tlv320aic32x4: HP driver gain cap at +14 dB breaks spec
-  and UAPI
-- [Low] ASoC: tlv320aic32x4: missing Fixes trailer on bug-fix commit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: amd: vangogh: devm_pm_runtime_enable() masks IRQs on
+  re-probe
 --
 
-commit 0c9ecf966db6c89102439a68edda84914afe3f6e
-Author: Alex A. Mihaylov <minimumlaw@rambler.ru>
+commit 610457d5daa0a70f6dc990d484e9087f7bbe4480
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-> ASoC: tlv320aic32x4: Fix maximum HP driver gain limit to +14dB
->
-> Per TI TLV320AIC3204 Application Reference Guide (SLAA463B, sections
-> 5.3.14 and 5.3.15, Page 1 Registers 16 and 17), valid HPL/HPR driver
-> gain settings span from -6dB (0x3a) to +14dB (0x0e), while values
-> 0x0f..0x1f are reserved and cause severe output distortion.
->
-> Fix the maximum control value from 0x1d (+29dB, which applies only to
-> LOL/LOR line outputs) to 0x0e (+14dB).
->
-> Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
+ASoC: amd: vangogh: Use devm_pm_runtime_enable()
 
-[Severity: Low]
-This is submitted as a bug fix for the headphone driver gain limit.  If
-this change is kept, should it include:
+This commit moves runtime PM setup ahead of component registration in
+acp5x_audio_probe() and switches to devm_pm_runtime_enable(), dropping
+acp5x_audio_remove().
 
-  Fixes: 1d471cd1261a ("ASoC: Add TI tlv320aic32x4 codec support.")
-
-> diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320ai=
-c32x4.c
-> index 875d934bb5c8d..30e7c6cd19aa2 100644
-> --- a/sound/soc/codecs/tlv320aic32x4.c
-> +++ b/sound/soc/codecs/tlv320aic32x4.c
-> @@ -283,7 +283,7 @@ static const struct snd_kcontrol_new aic32x4_snd_cont=
-rols[] =3D {
->  	SOC_ENUM("DAC Left Playback PowerTune Switch", l_ptm_enum),
->  	SOC_ENUM("DAC Right Playback PowerTune Switch", r_ptm_enum),
->  	SOC_DOUBLE_R_S_TLV("HP Driver Gain Volume", AIC32X4_HPLGAIN,
-> -			   AIC32X4_HPRGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
-> +			   AIC32X4_HPRGAIN, 0, -0x6, 0x0e, 5, 0, tlv_driver_gain),
->  	SOC_DOUBLE_R_S_TLV("LO Driver Gain Volume", AIC32X4_LOLGAIN,
->  			   AIC32X4_LORGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
->  	SOC_DOUBLE_R("HP DAC Playback Switch", AIC32X4_HPLGAIN,
+> diff --git a/sound/soc/amd/vangogh/acp5x-pcm-dma.c b/sound/soc/amd/vangog=
+h/acp5x-pcm-dma.c
+> index 8b09e66610b52..f9b67fa9259a8 100644
+> --- a/sound/soc/amd/vangogh/acp5x-pcm-dma.c
+> +++ b/sound/soc/amd/vangogh/acp5x-pcm-dma.c
+> @@ -400,6 +400,15 @@ static int acp5x_audio_probe(struct platform_device =
+*pdev)
+>  	adata->i2s_irq =3D status;
+> =20
+>  	dev_set_drvdata(&pdev->dev, adata);
+> +
+> +	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+> +	pm_runtime_use_autosuspend(&pdev->dev);
+> +	pm_runtime_mark_last_busy(&pdev->dev);
+> +	pm_runtime_set_active(&pdev->dev);
+> +	status =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (status)
+> +		return status;
 
 [Severity: Medium]
-Does capping HP Driver Gain Volume at 0x0e (+14 dB) regress valid hardware
-settings and userspace mixer controls?
+Can switching to devm_pm_runtime_enable() leave ACP_EXTERNAL_INTR_ENB
+cleared on re-probe while the device is marked RPM_ACTIVE?
 
-Per the TI TLV320AIC3204 (SLOS602, SLAA557), TLV320AIC3254 (SLAS549,
-SLAA408A), and TLV320AIC3206 (SLAS634) specs, Page 1 Registers 16 and 17
-span -6 dB (0x3a) to +29 dB (0x1d), with only 0x1e..0x39 reserved.
+devm_pm_runtime_enable() registers pm_runtime_disable_action(), which
+calls pm_runtime_dont_use_autosuspend() before pm_runtime_disable().
+Under CONFIG_DEBUG_TEST_DRIVER_REMOVE, unbind synchronously runs
+rpm_idle() -> rpm_suspend() -> acp5x_pcm_suspend(), clearing the register.
 
-Because aic32x4_probe() shares soc_component_dev_aic32x4 between
-AIC32X4_TYPE_AIC32X4 and AIC32X4_TYPE_AIC32X6, this removes 15 dB of valid
-gain across both families and narrows the ALSA control range from 0..35 to
-0..20.
+When acp5x_audio_probe() runs again while parent pci-acp5x stays active,
+acp5x_enable_interrupts() does not re-run.  Because probe marks the
+device RPM_ACTIVE, a PCM open before autosuspend expires skips
+acp5x_pcm_runtime_resume() and stalls without DMA interrupts.
 
-Existing mixer state files (such as alsactl restore) writing values 21..35
-now fail with -EINVAL in soc_mixer_valid_ctl().  A board needing a lower
-headphone gain ceiling can cap it with snd_soc_limit_volume() instead.
+Restoring ACP_EXTERNAL_INTR_ENB before pm_runtime_set_active() (or
+leaving the device suspended on probe so the first runtime resume
+enables it) would keep hardware and runtime PM state in sync.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-tlv320aic3=
-2x4-fixes-v1-0-243ae2f62b1a@rambler.ru?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210114805.3551=
+01-1-phucduc.bui@gmail.com?part=3D7
