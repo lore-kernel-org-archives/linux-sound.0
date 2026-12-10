@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919431;
-	b=hO6sEHiYCbCIrb8kHNojJ3qaauly0uFJw589W8hl9ZxMywf6lg3ENP+fr7JKVfGUbMJR
-	 KTOdNO49V7avGd283/p+13DeeEW2U+8Eol9fLOut1MR7DQWV4flUgfZ+FME6IkoJdxnER
-	 FvbNPvkRULlYQA6alSjl0v1PjbAiIFNYiMyveT7jNxL1+j2c9AibDJVoKBu+iN0cylqZR
-	 MbKxkMQURgNqBTJU6CcHN5mgFtusKJ+hesVtJcyHv/qU5zBz82sIH+4nlOa6zfjjkU3qU
-	 psaMvU9RmxGLl297lycVGgAxCan9D06Ak5bEdxWT6s31bwomg0i6YhmEWQtVswTZg8w==
+	t=1796919867;
+	b=ODfuWL6RmTSH3HZcbyyMgEE304OAKd24MCssSyhuteXS4+5x2Tw2JDmH/UJUPl8PQLAE
+	 C0FZd5XTbSi2/zecJ8ubCa8GpLePCVJE9G5SCEQ2aXDQteBkxtBPrmXlLeXLxDFD3xFDh
+	 yVCVlgl/3Q0XUJ5e9s6qJiLnDR81ehThGjAyZhYUECh2vchzG7/C5JkDyZKlVaIZu+MLU
+	 62ASDNKvR/FcGS1lUh5Ct5YkcgTEJw63m5nyLZFW1MrZmlO3Eof/cfZ+9I7NdNiwzsvCG
+	 Rmvl4ai2MBhjk4amjIMSzBZAOOkqn2JIGcRGECLcR1y9OOEIw2xqEWeVqZrtYCuDgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
-	b=zCjJq1BFpZ9hFC2dKpeqUqE2H/cXz6c3OIj5cZHh/oSnSIh5UAt5uEJS9PqnX7utcM/1
-	 7VYkT2fzw4h3qXZ7FMcRAVWzOgXvc76NXhrPvcMNvHmi4lFKJv7uqnSuIAcP9pzZlwmkf
-	 EB53r8oC6Ex2CS89+bnvB5VDqKuSO9XChWWL2csRPrJv8C21m+qDacOOVWe1ZZsi32vXQ
-	 /NBcUTRpqytwmxldhF3X680TdwTN3gtdn6tvpG7zhHLxHK/troYeFP/gLOvFQxp3F0nsq
-	 Mp2uFWlbfifgt5Y2ezG6A38/GlELYAHiKUQsM4QYAgzkMpE49ZdXL9/Xjzuo6dkZmgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919867;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p/IlLfWlLr4+nNC7Vh+sGVFyCue6I2gBbbDVp8X3llc=;
+	b=WKn2IRBtPyFpxzUZ9K/gjpAEUJjG7+uXcmLlKdoP/bPNRqvmnYeSvUXdYyqHJrLs88Zg
+	 SeDC0JO0lEwJ7DytyzV3+zV1KBavE6k/PjO0hlmZsvH0V55/7OUo4v0Lkh8PfL8ZkC4Lb
+	 KQuixnZpG/pA/QdXPSYB5fKkaP0PCq++uvH+DLVqKSxnR+Xt9MjUkm0dlK02VkT8opv5C
+	 v1GNJaqUCMclvjCRcPvVGoiJ04dPi9qSDdrtfylWzjnKD8kRqCpQgaQajc/NdYJb5zmkc
+	 yhyLHgoJmNdIetYUjtCm8vv8c86zKEpFw+qxIPf9jdiinP5mWbw3xf+n6mHFSKcxC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b="Pi0Bj7/R";
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iq2VEP/z";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5A8606A32D
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 16:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5A8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAF8606A31A;
+	Thu, 10 Dec 2026 16:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Pi0Bj7/R
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so1929479f8f.1
-        for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 08:17:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796919430; x=1797524230; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
-        b=Pi0Bj7/RhAlO3m+SVvvt0POMcfMCDVt5OrTDtchZ0ZlE7GHw/VF9ekfcGKy+bE05zM
-         Sg9A7XHDk/2BHtQ7Q3HqTyPn3WZvi4+ZMZnCeGdWQ0/sb3Mk+Wux6fotFnO18QykgSFM
-         xrlgtGqLYVm0SwpzToaViedSg9G6Pcu/yFgdg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919430; x=1797524230;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rrN8wj+2pQtG1DX7ETXgBm23EQfzqZ3DqZVsNZPXv+s=;
-        b=JbGR15hzgInuiPgnehb/vPOEyH3oDByBHGb8VnOWtN7InkK9H2Ajl3FrHn3qv9qfZT
-         d3WwHCgZ0kQYmVfsyFlpHnGCZIcAJaT0Q9UL8eRMfPCcRD+6k09paJKJeWk6E2LnM96P
-         YWSxpt4ChXkeokY66gi8FK3Ft468eMLKLJOp3LQkQ6uGcLMjGwqSC5uoZpGJEbZZcZTv
-         N99tTdNR3w/E9iprmKPKWZOCSSXT1auFTeiWjuZWm0bKTCQcMJskp37Xed+c+8IgW3B3
-         9/uP94MwQyDW8LCDvTswDps/arRANCEBb1MkyKg3xXXJGG7Bf0ZyIWn1JY+UT28DB2gB
-         Q9AQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/43btmyFjJ6tPHSjvH9kdh3z72JkX/O6l91kDZUnOFBGZ3EjAChyDdU0cZ8eJXlWwu1nPm7OcgOtAuQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRRDzvU6r9+ZRKUXmFYeMYu9qK6K4ikkAusavJwR0kJpl5tiOJ
-	yOIWt3dKjeHzWofs5o3/pPz9j2Ty4yfgROBycFM5VoCMy0/0yf37UI6iipPMk5tzl/Y=
-X-Gm-Gg: AZFdTZeTD8GvFhg57AbBf85Yunowo8EWgRSUP28QzeH4q3lmgJm3TmeddBu6J61BLMo
-	Wm+4fBjQY0nJSKt7d/89JZqKjzTyCa50IZ2978N0brdw9UMSiDwDP+KfqvCdcC+aOQIyi2tsRi6
-	1en/N46bNFGl8LPmd7Dmw81NP7Av9lWQOZWO3XzYf08GEd7/iFrtC1oR7SXW6pqLrdY/ly1ilYw
-	QrUx6HtmsS/MFb/zRLWizaO2ooDj68FgYl/Oh4hUKTsp5osw3fVXzPpkugfKKkdj2aCxrfeCa35
-	cmFNDuYwEw5LiHrBSOGEv+JBzzpqw3i2H1qyg0NNIK0PitgXxhab3eVapBzimOFx6ZdcaU3cNCH
-	OozOdZzK8K2mTAIKQMI2a8q+l7MXLZsSKffoinnPN69HNN9ppRN2RI01dYdeOahpZmnDLXB/n/L
-	PMigl5Rk1qca8+1enINsw5JFxKANq3egClNq9lfIRg/4UwhQdkLXvpNMI8kmMUvjaegcnQ3CbhC
-	UfBnj6luKxTy+UGxKFJaV5KlcAkz/QyGK4WYw4GnUeqrL1iJCCFQtEFaPlh/LJYve+bmeDnzXfu
-	f+AqCFKZ5sdGas1hrLQscZB98neW3FElhfC++XvBibQeDfNObvA1FEHBb/mFWw==
-X-Received: by 2002:a05:6000:1848:b0:48f:d7cd:a5ac with SMTP id ffacd0b85a97d-4e03b2afd2amr13352013f8f.0.1796919429810;
-        Thu, 10 Dec 2026 08:17:09 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338ef7sm14956785f8f.57.2026.12.10.08.17.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:17:09 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: Riccardo Mereu <r.mereu@arduino.cc>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] soc: qcom: apr: zero-initialize the response for packets without payload
-Date: Thu, 10 Dec 2026 17:17:06 +0100
-Message-ID: <20261210161708.642444-1-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iq2VEP/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4412D1F0092B;
+	Thu, 10 Dec 2026 16:24:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796919867;
+	bh=p/IlLfWlLr4+nNC7Vh+sGVFyCue6I2gBbbDVp8X3llc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Iq2VEP/zyoqL7PX+1t3nLn91Hts2xJbzCdAhzk/RzkB4dgQAK7v9vw0VdjA+X4tBq
+	 LzdTZEoGzAFHlTgRYtZMwXpEBKC3NpRXTppVwFLwWbPafD0gfPD1EHEco72cIVWEvG
+	 OhkZpcHzAKyshid1NPL1wUAHGBmkrwXgBf/DDxYJhxEWTucs1q7fv8BpzgCV6RgKQw
+	 Fi9yDoFNcDcAfmi6CG3wjuSWjEBSYTwNvZ8G6zVtYlmGLl8meCn0VvXkPXUeL+EUhT
+	 ohLbYMAPRY1ZmoB1o2IyEZzXx3FptYdFNi2uH5YfuKqh5+6N0yvc6XxydN6pWTfsKM
+	 z983eva1QavZg==
+Message-ID: <sashiko-outbox-261593@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: display: bridge: analogix,anx7625:
+ add #sound-dai-cells
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210161459.642000-2-r.mereu.kernel@arduino.cc>
+References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+ <20261210161459.642000-2-r.mereu.kernel@arduino.cc>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,56 +61,68 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 16:24:26 +0000
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: anx7625: missing dai-common.yaml ref and
+  unevaluatedProperties
+- [Low] dt-bindings: anx7625: undocumented #sound-dai-cells const 1 for
+  single DAI
+--
 
-Since packets that are exactly as large as their header are accepted,
-apr_do_rx_callback() and gpr_do_rx_callback() pass such packets to the
-service callback with resp.payload never assigned: it is only set when
-there is a payload. resp is on the stack, so the callback gets an
-uninitialized pointer.
+commit 4075cad22d5a93dc279b3677e18c3002f6fcf2c4
+Author: Riccardo Mereu <r.mereu@arduino.cc>
 
-Zero-initialize resp, so the callbacks get a NULL payload for these
-packets.
+dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
 
-Fixes: 4fca1bf7c924 ("soc: qcom: apr: accept packets without payload")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-243398@kernel.org/
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
----
-Sashiko pointed this out on v1 of "soc: qcom: apr: accept packets
-without payload", but v1 was applied (4fca1bf7c924 in drivers-for-7.5)
-before I sent a v2, so this is a follow-up on top of it.
+This commit adds the #sound-dai-cells property (with a constant value of 1)
+to the Analogix ANX7625 display bridge binding and updates its example.
 
- drivers/soc/qcom/apr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,an=
+x7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7=
+625.yaml
+> index 6ad466952c02d..e9eff7b438060 100644
+> --- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.y=
+aml
+> +++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.y=
+aml
+> @@ -21,6 +21,9 @@ properties:
+>    reg:
+>      maxItems: 1
+>=20
+> +  "#sound-dai-cells":
+> +    const: 1
+> +
 
-diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
-index aba7321c61b6..81328ca0d42c 100644
---- a/drivers/soc/qcom/apr.c
-+++ b/drivers/soc/qcom/apr.c
-@@ -200,7 +200,7 @@ static int apr_do_rx_callback(struct packet_router *apr, struct apr_rx_buf *abuf
- 	struct pkt_router_svc *svc;
- 	struct apr_device *adev;
- 	struct apr_driver *adrv = NULL;
--	struct apr_resp_pkt resp;
-+	struct apr_resp_pkt resp = {};
- 	struct apr_hdr *hdr;
- 	unsigned long flags;
- 	void *buf = abuf->buf;
-@@ -271,7 +271,7 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- {
- 	uint16_t hdr_size, ver;
- 	struct pkt_router_svc *svc = NULL;
--	struct gpr_resp_pkt resp;
-+	struct gpr_resp_pkt resp = {};
- 	struct gpr_hdr *hdr;
- 	unsigned long flags;
- 	void *buf = abuf->buf;
+[Severity: Low]
+Should this binding also reference /schemas/sound/dai-common.yaml# under
+allOf and switch additionalProperties: false to unevaluatedProperties: fals=
+e?
 
-base-commit: 103bd40a947d14ecf43e248d5538829fbccf7fbc
-prerequisite-patch-id: 0000000000000000000000000000000000000000
--- 
-2.56.1
+ASoC reads sound-name-prefix from the bridge node via
+snd_soc_component_set_name_prefix() -> snd_soc_component_to_node().  Without
+dai-common.yaml and unevaluatedProperties: false, any DT setting
+sound-name-prefix on an analogix,anx7625 node fails dtbs_check.
 
+Other bridge DAI bindings follow this pattern, including lontium,lt9611.yaml
+and those updated in c2cf36221021 ("dt-bindings: display: bridge: Reference
+DAI common schema").
+
+[Severity: Low]
+Should #sound-dai-cells be const: 0 instead of const: 1?
+
+anx7625_register_audio() registers hdmi-codec with only a single I2S/TDM DA=
+I,
+and snd_soc_get_dlc() resolves #sound-dai-cells =3D <0> directly to dai_drv=
+[0].
+Using const: 1 locks a redundant zero specifier cell into the DT ABI and
+leaves its meaning undocumented in the schema.
+
+Unless ANX7625 hardware has a second addressable audio DAI whose cell values
+should be documented here, const: 0 matches other single-DAI bridge bindings
+such as adi,adv7533.yaml and ite,it6263.yaml.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210161459.6420=
+00-1-r.mereu.kernel@arduino.cc?part=3D1
