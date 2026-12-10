@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941063;
-	b=cgwoUTMpnzuOdjYlI3o/4XKh85W2R7r0kWg0yJ6eVwzvX4K6lT1kiI9p8DyW+QBJApXO
-	 ActH1Z9KU1q+VOKAsK+JdU03Pg/ixyoFH2E0m0TrgYIE77V2OGinn/Jr1MbOLKfrPeQQD
-	 uBwX7z3LgwAoorlRJVj2zzemx/bpIK2aAEct0vwS1mxziiDYqirzETrTI63fNruNRHk43
-	 8gTstALfcAON4TSmrfqC61Raxd6Hzi8jkkVsCHzS6ndo80w1xTF3VdzW1c+m5zY+joVdS
-	 nODhvvHJmxUnPBo7u0qu+RaTf9aJ63axMhX2ZlCcqtDxHodt/VHdLPJiC1LhZFFQq1A==
+	t=1796942372;
+	b=jGEN0TJpz5K3kMw3U7H4+Tlhho357b3gsVXj+VgU4Kq8DPFC6uoK6IE521kdyDxVw5YI
+	 wMnyBKU07WDAjVJAOr29eZ7DiRQGK1CISEt14/NHGEGq434Ftzho0RevluApxD1WIyKmA
+	 /+cIWRuuc9H7xe4l5nz8pABgHDpLvV1lQxdCxnixcoSh+agb2A9QF832cZRfiI66jtFl0
+	 a5yWQWxhPB7zhTpEL0zQftHKjR/Lkvh2NMlAoIxmkJRSjZ2lH8KNg3+xONvnaxTnUfzYj
+	 49aKhFNNnWAl/1xYQDQAagE1qnBOnanVezd2w++I1LTWwu64/Lkq6EqTyXVL+OeGhTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942372;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wKh6j6mxNZCQkmEkURgGA+Jax2LyMDmW/ByR7dbjTVY=;
-	b=TtIEWIO0ANlONdBpvCe4rRgwrxM3dpn4E4WuU3vNa/poZBpFFMaQ4fbAdiCXfIE6UCJO
-	 hfsZfpqBz0ldK7xLRDZCJ+UXxPcpWeNTrmzlXsbDumW3e5YljyJrDnydap9Zn7FOnDkNb
-	 3rL3BCeyASQjwqVyM/J7LDsaCthPa5u4HwKsB06s0ZDYA8WTIjlS0Qpi7P0GrqYHYoHgY
-	 rStmbXGJlA8IbuSPLQD5b4sc8qVBX1GD+/iK0pjeQDlr1EeYIItG78w4egGUjFW7D6nzi
-	 ZSjmKFHbqNyDoeLuu3p98d4fnrx0WFIzxKLftNJdJk3pCflbK/OrNaMxWRj4PRdxZ/g==
+	 X-Mailer;
+	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
+	b=Ei1kLYvFLexA+omeOy312BdhbDtSdwMZkDB2HK6N9Ccc8Svo8UPCG2ACXfi7i47qiIl/
+	 5ghu+o5/1Zst+YzFYacve4TRQTohxR++9Ya9tCZSk8bjhbHEWwG4i11RKIpVIamSvRcOs
+	 cG4YoOUHHZHSSnrmrryJKwGIc/kWYsZxNuZOfu64NOyZl07SZsWWTxAimreMeMZHquhD8
+	 p3qV1WXHcwGs7szJic7/2t3sj4lF40Sgj4jvbbGltCabNBdwh7AwrMjTVH7wnY7UXjlpW
+	 DWIfChpkmEOp+b3D3sC9jkC1T5CA+YmgHC4o7jAdoGrNA3z7kxuJMYbEhJJdNwMyDRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgoz1Med;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86462606A31A;
-	Thu, 10 Dec 2026 22:17:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542EA606A32D;
+	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgoz1Med
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F861F00936;
-	Thu, 10 Dec 2026 22:17:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900641F0092B;
+	Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941063;
-	bh=wKh6j6mxNZCQkmEkURgGA+Jax2LyMDmW/ByR7dbjTVY=;
+	s=k20260515; t=1796942372;
+	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Mgoz1Medf3oELAhagnKCYWD4+OPWc60L3fYzmIOLY0x4KQ66Zm2MD9n5wiTcbElgd
-	 s1qsLRlCoHOhxPJW+gDhXE2MVhI26XtHUCBWV3ndmS2512h+x05FfXJ3jRkwOKg/ke
-	 Vnuqn69CQKmv4tuoG/s037l2awjoYcetTmdKi31UPgt8+pPE4iMa+gcCrro25nRXTy
-	 tx0vzufJCqHvqsgqO9Wa8T+VcYb0YO9zc67pxBw/A5UHLRSUtYgyi8Qp4+UxqTx80K
-	 IL6AvVbKxQS0uadS4SGd3fSUmLosdfqtcN4zyiRiyfBuOx8Yh1dipmCcMeN7DvZmD8
-	 LfZj+jdlss05w==
+	b=T1DnYgX7YqTHRAXL/+Pd3D/fwc+4JQ8dHi648qszT4EQhAAjtTNZ5KIr64z4dctcx
+	 /GKTaaxd9307rRqkA53RhuJyqnEsv86hpPSkWdeOiPIirpXfo3f5ZYR/TNl+6TYrcH
+	 nNXH7twNMAhywZAxxN7k8tsXJwkqoWdbi3aX4+m6qzqCLQpcDAKrkmvS+S4xynqBEw
+	 5jm318CBH6AeF3kX2LSltmwLG4/mu1eGtqUSP4qbIDJD/eRzQPLnqur8oaVGbQu4if
+	 2IuaDnPY8Sr2sWwdvXatg1kNd6HkOyVVuFGpEWqPLELuYnulotrlE+RsUSf3OSWaok
+	 TQ07jchYvE9TA==
 From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, Suyuan Wang <shyckless@gmail.com>
-Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- hansg@kernel.org, linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, 
- tiwai@suse.com, pierre-louis.bossart@linux.dev, 
- kai.vehmanen@linux.intel.com, linux-sound@vger.kernel.org, 
- oder_chiou@realtek.com, perex@perex.cz, peter.ujfalusi@linux.intel.com
-In-Reply-To: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
-References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
-Subject: Re: [PATCH v2 0/5] ASoC: Intel: Disable jack detection on exit in
- BYT/CHT boards
-Message-Id: <179690898266.176092.11429821429166800436.b4-ty@b4>
-Date: Thu, 10 Dec 2026 13:23:02 +0000
+To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Vinod Koul <vkoul@kernel.org>, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Maciej Strozek <mstrozek@opensource.cirrus.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Sanyog Kale <sanyog.r.kale@intel.com>, Takashi Iwai <tiwai@suse.com>, 
+ patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/2] ASoC: SDCA: PDM data-port terminal support
+Message-Id: <179691961429.176092.17801189284692629588.b4-ty@b4>
+Date: Thu, 10 Dec 2026 16:20:14 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,25 +68,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2120; i=broonie@kernel.org;
- h=from:subject:message-id; bh=28Xr4q8278v6x9BURcoHn6k5x3INnPpJhrkdTKPNYBg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlVZk8c/grK/Q0bH01KgXuHvDZw/v66YZEQdcNvjbaR
- xuWLPnTUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIk81GJkWPc7U8yLQ5nb/nlU
- zba9Jiap0Tb8PlH1W97dvLX2vrKANiPDNP+Z8w/c45xdeqqvtVJA/YD6x5yjbg+WTFOLzSm7HnC
- XCQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 12:38:59 +0000, Suyuan Wang wrote:
-> ASoC: Intel: Disable jack detection on exit in BYT/CHT boards
+On Tue, 08 Dec 2026 13:45:41 +0000, Srinivas Kandagatla wrote:
+> ASoC: SDCA: PDM data-port terminal support
 > 
-> These machine drivers enable jack detection with
-> snd_soc_component_set_jack() in their dai_link init callback, but never
-> clear the jack on teardown. bytcht_es8316, bytcr_rt5640 and
-> bytcr_rt5651 only clear it on suspend. The ASoC core did this for them
-> until commit 7db53c21b1c3 ("ASoC: core: Remove invalid
-> snd_soc_component_set_jack call"). Since then the codec can keep
-> reporting jack events to a jack that was freed with the card.
+> Leftovers from the v1 series [1]. Patches 1-3 landed via
+> sound-fix-7.4-rc1 and patch 5 ("soundwire: stream: skip bps mismatch
+> check for PDM streams") landed via soundwire-next as afd88e7ad781.
+> What remains is patch 4 (the sdca_asoc_dai_is_pdm() helper) and
+> patch 6 (the SDCA class_function tag that uses it); reposting the
+> pair so the branch can pick them up.
 > 
 > [...]
 
@@ -93,16 +87,10 @@ Applied to
 
 Thanks!
 
-[1/5] ASoC: Intel: bytcht_cx2072x: Disable jack detection on exit
-      https://git.kernel.org/broonie/sound/c/64a6afeec31e
-[2/5] ASoC: Intel: bytcht_es8316: Disable jack detection on exit
-      https://git.kernel.org/broonie/sound/c/2a0b69241f53
-[3/5] ASoC: Intel: bytcr_rt5640: Disable jack detection on exit
-      https://git.kernel.org/broonie/sound/c/1420621cf66a
-[4/5] ASoC: rt5651: Don't disable the IRQ twice when disabling jack detection
-      https://git.kernel.org/broonie/sound/c/f5f05cbbcda0
-[5/5] ASoC: Intel: bytcr_rt5651: Disable jack detection on exit
-      https://git.kernel.org/broonie/sound/c/0d62b30c4be8
+[1/2] ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
+      https://git.kernel.org/broonie/sound/c/eaba8a7e396c
+[2/2] ASoC: SDCA: class_function: mark PDM data-port terminals
+      https://git.kernel.org/broonie/sound/c/d43ae3ee0a10
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
