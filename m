@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001270;
-	b=jbhbXPf1eoIKaG4g1EB7zqDZIAdUGnXi8NhrsgsjZm/2BXTmmVma900GZ7uLcL9ySvQn
-	 k5/VYSYkbyEjZBdA50/UJVOytncYmf5R2+LkxHXUY1upYs+uKz0cbEZGzWsiBXXaVCMdU
-	 isocX9MrP6LLHYyZLnkBHOfrIRcNXEBLKL1lLHNV5rr/AZ2PKo1yVGucDKMxAeSVoPmR+
-	 v7hErUbye0HPfgtEpgCXn+mxtGNcWh83h4sJeU15z8hJ9o1g0AHX3U60CQE1T0wx4aHD0
-	 NaiP3qsRmNsgB+RZXceqELoSWlta/OnROfbsrTyj8dIG5LZ3UivXix1OJXbCZfKc7Sg==
+	t=1797001490;
+	b=jM0iPS5imGH/3YtL/DQKAckoQfOMOsMDx45N2MXI1KhrWlrXyc75/4tVV6wf0hgZ/dMh
+	 MsFBlcmy7KBR0Tmdl5xWklGyJhQc01nnazh38VnNmx7c5/0opWk7t0fYfmTGHNnjNUepl
+	 kannXh96iKpEHLSwdSIn5zimDyWVjpt7MR30EbSM80mdUYo1W07M2Ks7/4wesqUbbHVyH
+	 gdtsQlMfll+BmdW6ljAeL6SMO4KGoTH8TbHOregDiSQSsbw9ibxYKjA0es99NXoadGpaE
+	 Xe5fuiVE+o0BOf3fldZP4+ZqzzxfQ3w5jJM+YFLCPH30cuUwM3huvzwOADBfrTtwIyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001270;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=W+TpyNwG0RepQtBNrMNQ0KjC4dXX66ZM+f+xKwwCPmE=;
-	b=dnvonbm60x+qLAjmatQF3JbxI/2e3U26WEedY0BVqziyST2OlzB/mrXIwbhrkCC06IYw
-	 pH1kync8QzfOBsEbZppzJiNW5bx5Rvyvf4ltiCObNwWIhuN1/tkEsd4G+ag0I52NbGXY2
-	 Ww1QrD8V9NjHG2oXIFD9StU4/8SMn1hIpQsMrgHHUToH0uewI9LnrIBcs72cgBFiYFTF6
-	 XHuWw4HwM635mSXKvQL1A9JuV7F+cD2rlw2M+JwMTh5e4IgZ8r5Oul563RbqVrZPo4Dg/
-	 6OxCh16jXZI4jJhKMglGFnYjLUYwP3WcmSwVVCudnGBDvWhf22DDXS9Mp4093OuUdpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001490;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j4mHdTQ6HA4oGKYR1Vb8xk4OmLeB6j/3X45dRXg3aQQ=;
+	b=pCUf9slHSDM18AtZ0QDUib0DMXY2n9k5br6Vs0ZVIyCQ48/cspJiss04SQza+mK0BaxH
+	 uLSae0XTYL5KdfqPpAd8MK6cHEGwsxxBj5VvMKrmHpldzkfpaqCEasnwYqIRgWGUV8Ejh
+	 4vy1hKqhkbqvTHc49drrNfLSEBl9RuqjFM9p4H86cLN6MSLcqIu94nU4Y3OcyshW9U4Rq
+	 5Fh5cMwEtBp5TZb+RDTdwq8N5mWkbfGzptoMtx9+HWf61Pnem6mzxLgvXPEiJkqguO6p+
+	 0odE/RfImZlEjn70JqoEmXUUrJOv6OxMghbZAFAEpKaa+5Ks6o1pEO4so3FTUPtZGgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hGbmgq+o;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2 header.b=F8z4q1oH;
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4EF606A31D;
-	Fri, 11 Dec 2026 15:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D4EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D6A606A31A;
+	Fri, 11 Dec 2026 15:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hGbmgq+o
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709eb8172;
-	Fri, 11 Dec 2026 23:01:03 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org
-Cc: u.kleine-koenig@baylibre.com,
-	kees@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: mixart: init mgr->lock before requesting threaded IRQ
-Date: Fri, 11 Dec 2026 23:00:58 +0800
-Message-ID: <20261211150102.1665071-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2 header.b=F8z4q1oH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2; t=1797001477;
+	x=1797260677; bh=j4mHdTQ6HA4oGKYR1Vb8xk4OmLeB6j/3X45dRXg3aQQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=F8z4q1oHF7X+nk2hDQj+E8SEMBBBjntPstjv5alDUVNdHA3GfIg9jN5ctnhQ96tQU
+	 w+YuMbR4YsituoVV8WbzFrVajxMB7WqQCHlLUViMp818utG2tA41Pe5OMgEnwvk4dr
+	 HpausFcSaC21Hn1sP4k6Qkmn88AWQn15uvEpO9k//LwCzcu4ESrcVUwWk0oo6WUEZc
+	 QAbxAA0ujwW4bod7aHZqiQP7lO4fnJnl4k3dQr26QWIeE0B9zyMfslkfUj4tjUrF86
+	 jJqp4SKre2LXvCgrnLvy3ac1ZKx3nltJOPXSNJ3K3hFHJRp0xCNAnRQPKTCFt0mb1R
+	 KF0lAX3gaPWIg==
+Date: Fri, 11 Dec 2026 15:04:30 +0000
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Djebli Zakaria <devopenm@proton.me>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH 1/2] ASoC: qcom: apq8016_sbc: only set default MCLK on internal codec
+Message-ID: <GQ3_iU8kisABI30r6wTTXLfW4NQ81ztnGHVkz3wFoxqv8oInTx7VfoAh7NW1MECD0PCIeq_pKpof-bsjIYwAGPUgORHWYpvlQy69Y20iJIY=@proton.me>
+In-Reply-To: <faffd6a7-e05a-49df-bad4-1eae087f69c7@oss.qualcomm.com>
+References: <20261210-apq8016-sbc-ext-codec-v1-0-99401bdd1121@proton.me> <20261210-apq8016-sbc-ext-codec-v1-1-99401bdd1121@proton.me> <faffd6a7-e05a-49df-bad4-1eae087f69c7@oss.qualcomm.com>
+Feedback-ID: 195534043:user:proton
+X-Pm-Message-ID: 18297fe5d9b4fb2b579797a2c13b88b11d7383ce
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -56,99 +64,32 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2659f3aec03a1kunm67861832e2fa0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGB0eVhlIGEMZQ01ITEpCSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=hGbmgq+op6XoK4jmdKeS0jZ6+CMMsRSXue7z0+GVHUJ3TbpW3NzSMdZN4vSH0WqEbjhEspt6TnhWmh8T2ZdW5dlag6a4NN3e/W4q59ni+3zeJd1PG3F4q+WyJOwE7TrMonnTNrHlv12q+aS0tvOfTJBRCiXnsJM0ymdc4ZXtMjo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=W+TpyNwG0RepQtBNrMNQ0KjC4dXX66ZM+f+xKwwCPmE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-snd_mixart_probe() requests the threaded IRQ (request_threaded_irq() with
-IRQF_SHARED) before mutex_init(&mgr->lock).  mgr is kzalloc'ed, so until
-mutex_init() runs, mgr->lock is an all-zero mutex.  On a shared interrupt
-line, an interrupt from another device can be delivered while
-request_threaded_irq() is still running, and the IRQ core may run the
-thread handler snd_mixart_threaded_irq() before request_threaded_irq()
-returns; its first statement is guard(mutex)(&mgr->lock) (mixart_core.c).
+On Thu, Dec 10, 2026 at ... Konrad Dybcio wrote:
+> I don't know the audio stuff very much, but that sounds like this
+> set_sysclk() perhaps shouldn't have been here in the first place.
 
-Locking a zeroed mutex trips DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
-__mutex_lock() on kernels with CONFIG_DEBUG_MUTEXES; without the debug
-checks the lock is silently acquired, leaving the mailbox state
-unprotected.  Observed on Linux 7.3.0 (QEMU i440fx, a snd-mixart device
-sharing its interrupt line with an e1000):
+after checking msm8916-wcd-digital.c and all mainline DTS users of apq8016_=
+sbc:
 
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#0: irq/10-snd_mixa/250
-  Call Trace:
-   <TASK>
-   snd_mixart_threaded_irq+0x92/0x790 [snd_mixart]
-   irq_thread_fn+0x45/0xb0
-   irq_thread+0x275/0x470
-   kthread+0x1dc/0x220
-   ret_from_fork+0x3ca/0x530
-   </TASK>
+- msm8916-wcd-digital only calls devm_clk_get() + clk_prepare_enable() in p=
+robe() and never calls clk_set_rate(), while its startup() expects mclk to =
+be 9.6 MHz or 12.288 MHz.
+- apq8016_sbc.c is currently the only place in mainline that sets GCC_CODEC=
+_DIGCODEC_CLK to 9.6 MHz (via msm8916-wcd-digital's component set_sysclk).
+- Every other codec currently paired with apq8016_sbc in mainline (msm8916-=
+wcd-analog, adv7533, tfa989x, ak4375) lacks set_sysclk and only survived be=
+cause -ENOTSUPP is ignored.
 
-Move the initialization block (msg_fifo pointers, mgr->lock,
-mgr->msg_lock, mgr->msg_sleep, msg_processed, setup_mutex) ahead of
-request_threaded_irq().  These initializations depend only on mgr itself
-and mutex_init() cannot fail, so no error path changes.
+so dropping the call from apq8016_sbc.c without touching msm8916-wcd-digita=
+l.c would leave mclk at whatever rate the bootloader/clock driver defaulted=
+ to.
 
-Fixes: 8d3a8b5cb57d ("ALSA: mixart: Use nonatomic PCM ops")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on the shared v7.3 forensic kernel (QEMU x86_64, CONFIG_DEBUG_MUTEXES,
-KASAN, LOCKDEP) with the unmodified snd-mixart driver bound to a stand-in PCI
-device sharing its interrupt line with an e1000: the WARNING at
-kernel/locking/mutex.c:625 in __mutex_lock() fired in 4/4 runs before this
-patch and did not appear in any post-patch run.  On torvalds/master
-b83b037f934e only git am and checkpatch were done.  A reproducer is
-available privately on request.
+Srinivas / Mark: for v2 would you prefer to keep this compatibility check i=
+n apq8016_sbc.c as-is? or move the 9.6 MHz fallback default into msm8916-wc=
+d-digital.c (if the current rate is not already 9.6 or 12.288 MHz) and drop=
+ the set_sysclk() call from apq8016_sbc.c entirely?
 
- sound/pci/mixart/mixart.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/sound/pci/mixart/mixart.c b/sound/pci/mixart/mixart.c
-index f451554cff5f..6bb354fe82bf 100644
---- a/sound/pci/mixart/mixart.c
-+++ b/sound/pci/mixart/mixart.c
-@@ -1270,15 +1270,6 @@ static int snd_mixart_probe(struct pci_dev *pci,
- 		}
- 	}
- 
--	if (request_threaded_irq(pci->irq, snd_mixart_interrupt,
--				 snd_mixart_threaded_irq, IRQF_SHARED,
--				 KBUILD_MODNAME, mgr)) {
--		dev_err(&pci->dev, "unable to grab IRQ %d\n", pci->irq);
--		snd_mixart_free(mgr);
--		return -EBUSY;
--	}
--	mgr->irq = pci->irq;
--
- 	/* init mailbox  */
- 	mgr->msg_fifo_readptr = 0;
- 	mgr->msg_fifo_writeptr = 0;
-@@ -1291,6 +1282,15 @@ static int snd_mixart_probe(struct pci_dev *pci,
- 	/* init setup mutex*/
- 	mutex_init(&mgr->setup_mutex);
- 
-+	if (request_threaded_irq(pci->irq, snd_mixart_interrupt,
-+				 snd_mixart_threaded_irq, IRQF_SHARED,
-+				 KBUILD_MODNAME, mgr)) {
-+		dev_err(&pci->dev, "unable to grab IRQ %d\n", pci->irq);
-+		snd_mixart_free(mgr);
-+		return -EBUSY;
-+	}
-+	mgr->irq = pci->irq;
-+
- 	/* card assignment */
- 	mgr->num_cards = MIXART_MAX_CARDS; /* 4  FIXME: configurable? */
- 	for (i = 0; i < mgr->num_cards; i++) {
--- 
-2.43.0
-
+thanks.
