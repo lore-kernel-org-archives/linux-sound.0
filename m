@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796961565;
-	b=Tp8U3dG5ktWa8q+/G3S+zB0AqIzBu9GhoYyCF3MzemUI/lgFPvRhY3qnliUquqgA3BeU
-	 r7iA5wYyoqua8aqcT1yZTElbsfSIqzX003IcbDM+pRy4xcwgv3dgs3hf+cURb9MpjcURd
-	 tkbYBaTP23DyfHLBEPBq86Q3rN22nl8b+rLhc4z4AeLmOWqOAu5amTKWSGof86L1zcmCp
-	 6QPacGkSwcGEFkO9cFFyJOgR2RU+IsIgQCtF9WeLEUaua7Gsc5y4B4F8efqhXfdIUcb5v
-	 L+ZJMhJWHhPauhPbB99ocnVm4f50HsNc8bZWiuZzsQQkjaIYuVn8HSogGAMJjkF1ooA==
+	b=YJW72WPza1bWx64zLcLyPu9aTnqcX1MAmCdz8+gGzV3/Zxz7XvoukIRWCbvyNFXc8eme
+	 JCKW8005VihYQegXTCrB0+VK9PPJWBXqyioy5EKWsqzlcYJceMDk2PsF23Ok+vNeWiHBx
+	 EEKgyM+JJ1qJnALmI18Nc0FJnP7dq0Vr37ZiTf3Xlsii9l5cIdXJDeIjLP/gYkh+Af/cz
+	 EpU1pX35FjPnl2c+yvTR9lFVkE0ytVO++99UYLVrO92y93N3TQUulCSLxPwOifxkELbmQ
+	 3W0Zboy1qesGnT/iDfYarAotHliXPy3jViwhFlGTngHg343owvbM5B6DvV1+tptNUwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796961565;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=tWQNAncOrO3d0G6sICMUCIXtYhTW+2PoSTFs7YDY77Q=;
-	b=FrFzjrJ8l8x89ggGTgYLLIs3qKqColCawmYpToBgCrviUH5yRYMKGt2PPaAMh/iVHdgm
-	 +ojuXTUC/ZU2lHgfcbUcJB+1vHkoLgn33aOm+pawhqR9vfLJy2Gwsm5ZAJkygEDHy3NaN
-	 GPlW0aBzkGuX58DkkSpu1GBuaVju+FoSKVQQ0PkEwuTECrf8VxzjTMqsnv9xldSQsZuk7
-	 7Sp1V+dqzqDS5Zya5NvFQDSDdOkAa1p0CfAqU7OhfmFKPLYk+VMqYWGFcN/fRP2ScGv3j
-	 /ipgpG+xfmNHiQ0TMbyEdFAHFsCpuCrip56PZhNV7AwCnJvIPqIpC8hXtE+zlgnTkaw==
+	bh=Rbck1FGBYv5D0W345eV7bvEFaAi2y057UmZ+jyXaAi8=;
+	b=duKJDI85663MTaIlgwuSd56EaZSdeKwavdf9uj2hK785244cGpPS/yQs8AH31wsQDyTO
+	 aJJ8VwRs7UdwMOqpuMD05vvOxF1WGOqHcBI9dA5sm/feqxBvk0T8GyfHug2uTDBcJ7bCl
+	 V2MkFDE917SL0Vlq7LZH0vTYOaGWq5/w2uizf94skU5d/SfrmkQRgu555n2ekTsSM3WI4
+	 yeK0fmnt0pCRvb1HhmdvdAHP0sZYRKstfcPivPMqOpeNU2L7ydyfFDfk2nRazptIa2IvI
+	 HzEAxkfkMRxe5IaZjux6o8U9FzJJBjCmors3Mw/Y80qtwG414aDTWsKFRx9jZg8E3UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Pf5W/ELV";
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pE7mT7oB;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9744606A33E;
-	Fri, 11 Dec 2026 03:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9744606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 089CC606A32F;
+	Fri, 11 Dec 2026 03:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 089CC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Pf5W/ELV
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pE7mT7oB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=tWQNAncOrO3d0G6sICMUCIXtYhTW+2PoST
-	Fs7YDY77Q=; b=Pf5W/ELVi32mLigUfAFcw/XldUaCPTulOZquWsCf3Ob+hUtYPr
-	EzWosePfr4dl/rahjZpKThuQoQnP765gy4xgCYBi4ewQPGMrBGmLY60QQOFZqJW6
-	iKfjPpWmBa7eelfCzO9fq03K2basqv2ajw2Ic/yCzWeN2X2v7MSvdEruI=
+	Content-Transfer-Encoding; bh=Rbck1FGBYv5D0W345eV7bvEFaAi2y057Um
+	Z+jyXaAi8=; b=pE7mT7oBUvn9Z75NRiykH9utErOlVzpMZ2qDdyk7SXV/6dLAzw
+	dMwUaoYxsh7Abu7WtbDrEewjZiIn+b0xts/cg5x1bTDCOnfCGx9Ejn/rBydII9cC
+	Gv26bW1oNyH5XfMAq4DKvpBAd9VYv03IFSE/eNBae8I/uSsJ7NsYW2IFs=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.195.61])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_jLsdBtrN51PAQ--.272S8;
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_jLsdBtrN51PAQ--.272S7;
 	Fri, 11 Dec 2026 11:58:53 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
@@ -52,9 +52,9 @@ Cc: lgirdwood@gmail.com,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 06/10] ASoC: codecs: aw88461: use named delays and poll timeouts
-Date: Fri, 11 Dec 2026 11:58:32 +0800
-Message-ID: <20261211035836.2233433-7-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH 05/10] ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+Date: Fri, 11 Dec 2026 11:58:31 +0800
+Message-ID: <20261211035836.2233433-6-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -68,11 +68,11 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCH_jLsdBtrN51PAQ--.272S8
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFW5Gw4kZry5Kw4kAw4rGrg_yoW7KFW5pF
-	yUJF98tr4qgrZ8JF1aqF4qq3WFy34xJFZ7WF9rtw4jyw1qy3y7tF45JrW5tFy3uFyDtw18
-	Jws8G3yrGay3ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:3pYKCgCH_jLsdBtrN51PAQ--.272S7
+X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1DCFW8AryrZF45tr4fKrg_yoW7KF1DpF
+	sxJFZrtFs0gw43Gw1jqF17X3ZayryxtanruwnFq3W2yw1vyrW09FW7Jw45JFnxCFykKr1U
+	Ja15GrWrX3y3ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
 	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
@@ -84,16 +84,20 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxtFW5Gw4kZry5Kw4kAw4rGrg_yoW7KFW5pF
 	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
 	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0
 	I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07b5fOcUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgBIs+
+	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
+	nUUI43ZEXa7IU83UUUUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgBHsx
 
-The start/stop sequences spelled out every delay and poll interval as a
-number, which hides what they are for and where the values come from.
+The control was an untyped 0-1023 range named "Playback Volume", and the
+written attenuation was the profile level plus the inverse of the control
+value, so every value below the profile level mapped to mute and the dB
+mapping was shifted by that level.  Once the driver is in a release that
+range and name are userspace ABI.
 
-Give them names and take the vendor driver's values: the PLL and SYSST
-polls are 10 attempts 2 ms apart and the output is muted for 5 ms before
-the transmitter is turned off, so the PLL wait drops from 100 ms to 20 ms.
+Follow the AW88261: name it "PCM Playback Volume", describe the linear
+1023-step attenuation of SYSCTRL2.VOL with DECLARE_TLV_DB_MINMAX(-9623, 0)
+and drop the profile offset from the written value.  The control starts at
+the profile level so that the initial level does not change.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
@@ -103,138 +107,124 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 
- sound/soc/codecs/aw88461.c | 40 +++++++++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ sound/soc/codecs/aw88461.c | 37 ++++++++++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 6ee9568c8e5c..153ed9ba6041 100644
+index e921069203e3..6ee9568c8e5c 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -50,6 +50,18 @@
-  */
- #define AW88461_MUTE_VOL	1023
- #define AW88461_VOL_MIN_DB	(-9623)	/* 0.01 dB units */
-+/* Delays and poll intervals, as in the vendor driver. */
-+#define AW88461_POLL_US			2000
-+#define AW88461_PLL_LOCK_TIMEOUT_US	20000
-+#define AW88461_READY_TIMEOUT_US	20000
-+#define AW88461_RESET_DELAY_US		1000
-+#define AW88461_RESET_SETTLE_US		2000
-+#define AW88461_PWDN_DELAY_US		2000
-+#define AW88461_MUTE_DELAY_US		5000
-+#define AW88461_TXEN_DELAY_US		1000
-+#define AW88461_FADE_STEP		64
-+#define AW88461_FADE_IN_STEP_US		100
-+#define AW88461_FADE_OUT_STEP_US	500
+@@ -17,6 +17,7 @@
+ #include <linux/unaligned.h>
+ #include <linux/workqueue.h>
+ #include <sound/pcm_params.h>
++#include <sound/tlv.h>
+ #include <sound/soc.h>
+ 
+ #include "aw88395/aw88395_device.h"
+@@ -43,6 +44,12 @@
+ #define AW88461_I2SFS		GENMASK(7, 6)
+ #define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
+ #define AW88461_I2SSR_48KHZ	8
++/*
++ * SYSCTRL2.VOL is a linear attenuation in 1023 steps of 0.0940625 dB, i.e.
++ * 96.23 dB in total, unlike the 6 dB + 0.125 dB split of the AW88261.
++ */
++#define AW88461_MUTE_VOL	1023
++#define AW88461_VOL_MIN_DB	(-9623)	/* 0.01 dB units */
  #define AW88461_NOISE_GATE	BIT(0)
  #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
  #define AW88461_BOOST_READY	BIT(9)
-@@ -97,7 +109,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
- 	ret = regmap_write(map, AW88461_ID, AW88461_SOFT_RESET);
- 	if (ret)
- 		return ret;
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
- 	for (i = 0; i < amp->seq_len; i += 4) {
- 		address = get_unaligned_le16(amp->seq + i);
- 		value = get_unaligned_le16(amp->seq + i + 2);
-@@ -171,9 +183,9 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- 	if (!amp->reset)
- 		return aw88461_down(amp, -EIO);
- 	aw88461_reset(amp);
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
- 	gpiod_set_value_cansleep(amp->reset, 0);
--	usleep_range(2000, 2500);
-+	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
- 	amp->powered = false;
- 	if (aw88461_apply_seq(amp))
- 		return -EIO;
-@@ -193,7 +205,7 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
- static int aw88461_fade(struct aw88461 *amp, int from, int to,
- 			unsigned int delay_us)
+@@ -142,7 +149,8 @@ static int aw88461_down(struct aw88461 *amp, int error)
+ 	if (regmap_update_bits(map, AW88461_SYSCTRL, AW88461_I2SEN, 0))
+ 		dev_err(amp->aw_dev.dev, "failed to disable the I2S interface\n");
+ 	/* Write the register directly: aw88461_set_volume() is defined below. */
+-	if (regmap_update_bits(map, AW88461_SYSCTRL2, AW88461_VOLUME, 1023))
++	if (regmap_update_bits(map, AW88461_SYSCTRL2, AW88461_VOLUME,
++			       AW88461_MUTE_VOL))
+ 		dev_err(amp->aw_dev.dev, "failed to reset the volume\n");
+ 	if (regmap_update_bits(map, AW88461_SYSCTRL,
+ 			       AW88461_AMPPD | AW88461_PWDN,
+@@ -178,7 +186,8 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
  {
--	int step = from < to ? 64 : -64;
-+	int step = from < to ? AW88461_FADE_STEP : -AW88461_FADE_STEP;
- 	int ret;
+ 	return regmap_update_bits(amp->aw_dev.regmap, AW88461_SYSCTRL2,
+-				  AW88461_VOLUME, min(attenuation, 1023U));
++				  AW88461_VOLUME,
++				  min(attenuation, (unsigned int)AW88461_MUTE_VOL));
+ }
  
- 	while (from != to) {
-@@ -219,20 +231,20 @@ static int aw88461_stop(struct aw88461 *amp)
+ static int aw88461_fade(struct aw88461 *amp, int from, int to,
+@@ -209,8 +218,8 @@ static int aw88461_stop(struct aw88461 *amp)
+ 				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
  	if (ret)
  		return aw88461_down(amp, ret);
- 	ret = aw88461_fade(amp, AW88461_MUTE_VOL - amp->volume,
--			   AW88461_MUTE_VOL, 500);
-+			   AW88461_MUTE_VOL, AW88461_FADE_OUT_STEP_US);
+-	ret = aw88461_fade(amp, min(amp->profile_volume + 1023 - amp->volume, 1023U),
+-			   1023, 500);
++	ret = aw88461_fade(amp, AW88461_MUTE_VOL - amp->volume,
++			   AW88461_MUTE_VOL, 500);
  	if (ret)
  		return aw88461_down(amp, ret);
  	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_HMUTE, AW88461_HMUTE);
- 	if (ret)
- 		return aw88461_down(amp, ret);
--	usleep_range(10000, 10500);
-+	usleep_range(AW88461_MUTE_DELAY_US, AW88461_MUTE_DELAY_US + 500);
- 	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0);
- 	if (ret)
- 		return aw88461_down(amp, ret);
- 	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_I2SEN, 0);
- 	if (ret)
- 		return aw88461_down(amp, ret);
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_TXEN_DELAY_US, AW88461_TXEN_DELAY_US + 200);
- 	ret = regmap_update_bits(map, AW88461_SYSCTRL,
- 				 AW88461_AMPPD | AW88461_PWDN,
- 				 AW88461_AMPPD | AW88461_PWDN);
-@@ -256,12 +268,12 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -304,8 +313,8 @@ static int aw88461_start(struct aw88461 *amp)
+ 				 AW88461_HMUTE | AW88461_ULS_HMUTE, 0);
  	if (ret)
  		goto down;
- 	amp->powered = true;
--	usleep_range(2000, 2200);
-+	usleep_range(AW88461_PWDN_DELAY_US, AW88461_PWDN_DELAY_US + 200);
- 	ret = regmap_read_poll_timeout(map, AW88461_SYSST, status,
- 				       (status & AW88461_PLL_LOCK) == AW88461_PLL_LOCK ||
- 				       (status & AW88461_FAULTS) ||
- 				       !aw88461_active(amp),
--				       2000, 100000);
-+				       AW88461_POLL_US, AW88461_PLL_LOCK_TIMEOUT_US);
- 	if (ret) {
- 		dev_err(amp->aw_dev.dev, "PLL lock failed: %d, status %#x\n", ret, status);
- 		goto down;
-@@ -279,7 +291,7 @@ static int aw88461_start(struct aw88461 *amp)
- 	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_AMPPD, 0);
- 	if (ret)
- 		goto down;
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_TXEN_DELAY_US, AW88461_TXEN_DELAY_US + 200);
- 	ret = regmap_read(map, AW88461_NGCTRL3, &noise_gate);
- 	if (ret)
- 		goto down;
-@@ -290,7 +302,7 @@ static int aw88461_start(struct aw88461 *amp)
- 				       (status & ready) == ready ||
- 				       (status & AW88461_FAULTS) ||
- 				       !aw88461_active(amp),
--				       2000, 20000);
-+				       AW88461_POLL_US, AW88461_READY_TIMEOUT_US);
- 	if (ret) {
- 		dev_err(amp->aw_dev.dev, "amplifier ready failed: %d, status %#x\n", ret, status);
- 		goto down;
-@@ -314,7 +326,7 @@ static int aw88461_start(struct aw88461 *amp)
- 	if (ret)
- 		goto down;
- 	ret = aw88461_fade(amp, AW88461_MUTE_VOL,
--			   AW88461_MUTE_VOL - amp->volume, 100);
-+			   AW88461_MUTE_VOL - amp->volume, AW88461_FADE_IN_STEP_US);
+-	ret = aw88461_fade(amp, 1023,
+-			   min(amp->profile_volume + 1023 - amp->volume, 1023U), 100);
++	ret = aw88461_fade(amp, AW88461_MUTE_VOL,
++			   AW88461_MUTE_VOL - amp->volume, 100);
  	if (ret)
  		goto down;
  	return 0;
-@@ -647,9 +659,9 @@ static int aw88461_probe(struct i2c_client *client)
- 	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
- 	if (ret)
+@@ -523,13 +532,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+ 	long volume = value->value.integer.value[0];
+ 	int ret;
+ 
+-	if (volume < 0 || volume > 1023)
++	if (volume < 0 || volume > AW88461_MUTE_VOL)
+ 		return -EINVAL;
+ 	guard(mutex)(&amp->lock);
+ 	if (amp->volume == volume)
+ 		return 0;
+ 	if (amp->powered) {
+-		ret = aw88461_set_volume(amp, amp->profile_volume + 1023 - volume);
++		ret = aw88461_set_volume(amp, AW88461_MUTE_VOL - volume);
+ 		if (ret)
+ 			return aw88461_down(amp, ret);
+ 	}
+@@ -537,9 +546,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+ 	return 1;
+ }
+ 
++static const DECLARE_TLV_DB_MINMAX(aw88461_volume_tlv,
++				   AW88461_VOL_MIN_DB, 0);
++
+ static const struct snd_kcontrol_new aw88461_controls[] = {
+-	SOC_SINGLE_EXT("Playback Volume", SND_SOC_NOPM, 0, 1023, 0,
+-		       aw88461_volume_get, aw88461_volume_put),
++	SOC_SINGLE_EXT_TLV("PCM Playback Volume", SND_SOC_NOPM, 0,
++			   AW88461_MUTE_VOL, 0, aw88461_volume_get,
++			   aw88461_volume_put, aw88461_volume_tlv),
+ };
+ 
+ static int aw88461_event(struct snd_soc_dapm_widget *w,
+@@ -614,7 +627,7 @@ static int aw88461_probe(struct i2c_client *client)
+ 	amp->aw_dev.chip_id = AW88461_CHIP_ID;
+ 	amp->aw_dev.prof_info.prof_type = AW88395_DEV_NONE_TYPE_ID;
+ 	/* Play at the profile level until userspace sets a volume. */
+-	amp->volume = 1023;
++	amp->volume = AW88461_MUTE_VOL;
+ 	ret = device_property_read_u32(&client->dev, "awinic,audio-channel", &amp->aw_dev.channel);
+ 	if (ret && device_property_present(&client->dev, "awinic,audio-channel"))
  		return ret;
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
- 	gpiod_set_value_cansleep(amp->reset, 0);
--	usleep_range(2000, 2500);
-+	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
- 	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
+@@ -645,6 +658,8 @@ static int aw88461_probe(struct i2c_client *client)
+ 	ret = aw88461_load_profile(amp);
+ 	if (ret)
+ 		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");
++	/* Start at the level the ACF profile asks for (it is in raw steps). */
++	amp->volume = AW88461_MUTE_VOL - amp->profile_volume;
+ 	ret = devm_add_action_or_reset(&client->dev, aw88461_cancel_work, amp);
  	if (ret)
  		return ret;
 -- 
