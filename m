@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983841;
-	b=dj3t2AtvxTNJnyvSR6BsFFwRxVtoRKdUy2bgaZ8IMRPBHaXGKyEx2nEgDXU2YGuLM6lm
-	 W3Jg0c+9yXZ42rDuVKqLxmmort9PMwGW0oAoH8h3oYkeIl8pMDN2ECR3ksOtqPBcT/mPu
-	 sJwf+2z3wvA6xerE2gQOeoiBq/MIjGYMXD8BEU4FTNmQzdIzlm+F5Z35KeSLwnCwFf3Dm
-	 /sdTnbde3nv9ubz8steZO6XwlEVsaNk5ICmhfrA/9xv2dgvjMYgzLFmL8BJjBI29ZJnbF
-	 hwxyK4jV5gBquQTfW8qxr4OG/GHa8DkHaV89pZuHY+wqdYRwpLlBjxDS+DFUpIqk5/Q==
+	t=1796984179;
+	b=Wm2QtJSB20A1q2+EAW15qDKLR4mznOEX0DiKXFf4KkFDFEeYXs94FI8mQNWngbpXLQN/
+	 LtsUBmijh0PzDz5NRRwhXTYSoEN/dXJ7xJr6pj+1V0S+eArqkLn7tPnpQ9iutp5uXy6H6
+	 r8Q64Ugl0De9rLXWBZ7zD+foECPOcwvRFgV3MwacAmrO9oPYLEpY8srRTfwFQvs3gbqJL
+	 RRH7sr7L92gzGPzagwkZqYsM+K9Ihxuccj0fjqK02z5Swgx8BtkOUpxzoWegYqrt2t1uP
+	 HhcctcVHpAscdeG1Jl5AW/a+QCLyXau1Jk/SCpcYYMnQF9oQBxSyz+ViP76Xo0FPJLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984179;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=t/vQ5/74TMEddHUqkq9GV4szmHLYhWOJbZcnUG2YxDY=;
-	b=Md12GQN163upuFuynKO41UBbBNTJMLuGQRMeBF7QyqMLkkp2g6W2yaZbMRoeHhowe+3L
-	 CPeWYJy9Xkn5omzVvD9UyhGpPM9cSaVHl2h02wi7HhObiNUfRl62jo1MXykGYUjLDIp3f
-	 PnYxgdacvHvkWiEO+poNcEfDZGUc7BoIUEP7e0TOwdvxa3wbNpEM/9C9OUaNNeWV6s0TI
-	 GXimzsS1qREN9zvrZjIuJVrD/p7iE4LOhIMJ2Loezu8SWbkE2QlZh0rjtHIabk1c6CskX
-	 /s1jPn7sCVlwWh4atZqnh1SsCRjwYMhJb+RlV/jK1tbBDF3JWxqmALH/H/5+xhKrLiw==
+	bh=XssSrGjMQlb82vjZi/SoJ3hEaNCZvAD8nDvVugOmgu8=;
+	b=tZj+Q3XGDgmVLdYc8wsoF3GOmL9bU63yDb5dzFD8A0BGtKm9k5ryHRpvBYYzGdA7gkSA
+	 HoICSBsX44T54Ei9BjpwHapRhvU0XCiXcwif3K4X7T42pFmBAc11Am5k5wFg+5qc6n8Ih
+	 HJt4TDZoQ6nZI7GX6EUvR8RFfdcBOZBIB4FvRW7UAqTAXjahbS2OjUKb3jSYp/jELSD3b
+	 P3gSYv6jhN2cx9zlSLMlM+0qBbgNZu9ursFe9wbJ0L//Nntd3+K8NdwUzV4sT9y5BmRdz
+	 r46ufifChSH6lLiXPbS9x2UaaJJBkEfnSKPLASCNKN/p1xWXbMcUaJbj7Tmh059EMwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKJfqoQl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sf19EZEu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB3B606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 10:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0188A606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 10:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKJfqoQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212651F0093B;
-	Fri, 11 Dec 2026 10:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sf19EZEu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846F61F0093B;
+	Fri, 11 Dec 2026 10:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983841;
-	bh=t/vQ5/74TMEddHUqkq9GV4szmHLYhWOJbZcnUG2YxDY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LKJfqoQlMdacPjP6PyhVKyDXYQgcQjKzVw3+uAbGy/auGtcUZvuFpyzrmthSiPaEx
-	 vjcopCBMVvKMGWMMw4cK14JicZ6vtbQnz4bFtzPDAt+Ox4VjazWptXFTnY6LtRgney
-	 8iMijfkz0n0mv54F2A8RBwk9w7qJ31yhvWKHweHup+F3LFJZQ2Zc4mQzqo2DdDzGw+
-	 uaAEvTEaGmPTKskZ49J0lVclnG2eEfO4mGRHvVqUpYZORW/BXTxvyFjH4GZo6Gt5c0
-	 cXrla/ylHQ4KW/gaQKXBZkoD61wKqDCde0dxP1agWsmkwoTKnx5gHu3xml+rBn+cGP
-	 bpiUSssENRePg==
-Message-ID: <sashiko-outbox-263050@kernel.org>
+	s=k20260515; t=1796984178;
+	bh=XssSrGjMQlb82vjZi/SoJ3hEaNCZvAD8nDvVugOmgu8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Sf19EZEuJ8R9JHZpTLRzaay5+60LksvFyLduAoN/a7WxJ/BPY6Bxfa1Ca4/p4td2X
+	 kP4vow1L8zPJtckeUx+ciAoCaSsb2lIObf3tIlrMnWZKM61NPZH0a5Ynh9tKoTApad
+	 pDDobFmdRAdzh0PKDAxYb1lJbvDb1pT8d6NKgolm88hqBbrldfF+5e/MT9iI4ZLWJM
+	 /SATFxTXFDHyR8a2zvUuWPS9oFKVQEG7p5vTW+1icOwzPmGGlUEcys5wS9fI2DJRtB
+	 gnWPNCZdoZLBPnK9UIBY92cA0NW4g9PmiU1yJQ8gVam1iR4+l5XSZhH3y36qsjmRkL
+	 NBGm/H3jP3GNw==
+Message-ID: <sashiko-outbox-263063@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] ALSA: seq: Don't assign to the queue during
- deletion
+Subject: Re: [PATCH 01/12] soundwire: mediatek: add common definitions and
+ core register access
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
-In-Reply-To: <20261211092352.1381196-1-tiwai@suse.de>
-References: <20261211092352.1381196-1-tiwai@suse.de>
+To: "Trevor Wu" <trevor.wu@mediatek.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261211092750.47819-2-trevor.wu@mediatek.com>
+References: <20261211092750.47819-1-trevor.wu@mediatek.com>
+ <20261211092750.47819-2-trevor.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,74 +61,92 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:10:40 +0000
+Date: Fri, 11 Dec 2026 10:16:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] ALSA: seq: QPTR_DELETING sentinel dereference in
-  queue_list_remove()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] soundwire: mediatek: commit message claims core transfer code
+  absent from diff
+- [Low] soundwire: mediatek: duplicates Cadence SoundWire Master IP
+  library
+- [Low] soundwire: mediatek: MCP_INT_MST_ERR_MASK enables RXWL and omits
+  CMD_ERR
 --
 
-commit cdc58ff28422909440889ba7af5785e60627da7f
-Author: Takashi Iwai <tiwai@suse.de>
+commit 8e983e5ce2a830b2bd4ead5de4492f28f11d0160
+Author: Trevor Wu <trevor.wu@mediatek.com>
 
-ALSA: seq: Don't assign to the queue during deletion
+soundwire: mediatek: add common definitions and core register access
 
-This commit marks queue_list[] entries with a QPTR_DELETING sentinel during
-deletion and clears them only after queue_delete() finishes, so a new queue
-cannot reuse the same ID while the old one is still being torn down.
+This commit adds the shared MediaTek SoundWire master headers, MCP register
+definitions, core data structures, and MMIO register access helpers.
 
-> diff --git a/sound/core/seq/seq_queue.c b/sound/core/seq/seq_queue.c
-> index 0083ea46558cf..6d2761a67989e 100644
-> --- a/sound/core/seq/seq_queue.c
-> +++ b/sound/core/seq/seq_queue.c
-> @@ -46,6 +46,8 @@ int snd_seq_queue_get_cur_queues(void)
-> =20
->  /*----------------------------------------------------------------*/
-> =20
-> +#define QPTR_DELETING	((void *)-1)
-> +
->  /* assign queue id and insert to list */
->  static int queue_list_add(struct snd_seq_queue *q)
->  {
-> @@ -74,7 +76,7 @@ static struct snd_seq_queue *queue_list_remove(int id, =
-int client)
->  		if (q->owner =3D=3D client) {
->  			/* found */
->  			q->klocked =3D 1;
-> -			queue_list[id] =3D NULL;
-> +			queue_list[id] =3D QPTR_DELETING;
->  			num_queues--;
->  			return q;
->  		}
+> Add the shared structures of the MediaTek SoundWire master driver and
+> the interface of its controller core, and start the core with the
+> register accessors, the command issue and completion handling, the
+> SCP address programming, the message preparation and the SoundWire
+> message transfer path used by the bus, as well as reading the ping
+> status.
 
-[Severity: Critical]
-Can queue_list_remove() dereference QPTR_DELETING?
+[Severity: Medium]
+Does the commit message match what this patch actually adds?
 
-Unlike queueptr(), queue_list_remove() only checks if (q) before taking
-&q->owner_lock.  Because queue_list[id] holds QPTR_DELETING until
-queue_list_clear() runs at the end of queue_delete(), another client closing
-/dev/snd/seq can scan the same slot concurrently in
-snd_seq_queue_client_leave():
+mtk-sdw-core.c only defines core_readl(), core_writel(), and core_updatel(),
+and mtk-sdw-core.h declares no controller core interface functions beyond
+bus_to_core().  The command issue, SCP address programming, message transfe=
+r,
+and ping status logic described here are absent from this commit.
 
-CPU0                                CPU1
-snd_seq_queue_delete(id)
-  queue_list_remove(id)
-    queue_list[id] =3D QPTR_DELETING
-  queue_delete(q)
-    mutex_lock(&q->timer_mutex)
-    ...
-                                    snd_seq_queue_client_leave()
-                                      queue_list_remove(id)
-                                        q =3D queue_list[id]
-                                        guard(spinlock)(&q->owner_lock)
-                                          <-- invalid pointer dereference
+> diff --git a/drivers/soundwire/mediatek/mtk-sdw-core.h b/drivers/soundwir=
+e/mediatek/mtk-sdw-core.h
+> new file mode 100644
+> index 0000000000000..e65a0f309132b
+> --- /dev/null
+> +++ b/drivers/soundwire/mediatek/mtk-sdw-core.h
+> @@ -0,0 +1,223 @@
 
-Dereferencing ((struct snd_seq_queue *)-1)->owner_lock crashes the kernel
-while holding queue_list_lock with interrupts disabled, and if panic_on_oops
-is 0, leaves queue_list_lock permanently held.  Should queue_list_remove()
-also check q !=3D QPTR_DELETING?
+[ ... ]
+
+> +#define MCP_CONFIG                  0x0000
+> +#define MCP_CONTROL                 0x0004
+> +#define MCP_CMDCTRL                 0x0008
+> +#define MCP_SSPSTAT                 0x000c
+> +#define MCP_FRAMESHAPE              0x0010
+> +#define MCP_FRAMESHAPEINIT          0x0014
+> +#define MCP_CONFIGUPDATE            0x0018
+
+[Severity: Low]
+Could this driver reuse soundwire-cadence (drivers/soundwire/cadence_master=
+.c)
+instead of redefining the Cadence MCP register map and controller core?
+
+The register offsets, banked DP/PDI layout, and bitfields in mtk-sdw-core.h
+match cadence_master.c, and struct mtk_sdw_core mirrors struct sdw_cdns
+rather than embedding it.  Maintaining a parallel copy of the Cadence IP co=
+re
+risks diverging on hardware errata, locking, and interrupt-handling fixes.
+
+[ ... ]
+
+> +#define MCP_INT_RXWL                BIT(2)
+> +#define MCP_INT_RXNE                BIT(3)
+> +#define MCP_INT_CMD_ERR             BIT(7)
+
+[ ... ]
+
+> +#define MCP_INT_MST_ERR_MASK        (MCP_INT_RXWL | \
+> +				     MCP_INT_PARITY_ERR | \
+> +				     MCP_INT_DATA_BUS_CLASH | \
+> +				     MCP_INT_CTL_BUS_CLASH)
+
+[Severity: Low]
+Should MCP_INT_MST_ERR_MASK include MCP_INT_CMD_ERR instead of MCP_INT_RXWL?
+
+MCP_INT_RXWL is the normal RX FIFO watermark interrupt (as in
+drivers/soundwire/cadence_master.c), not a bus error, so unmasking it in the
+error mask generates spurious interrupts when commands are polled.  At the
+same time, omitting MCP_INT_CMD_ERR leaves command error interrupts masked.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092352.1381=
-196-1-tiwai@suse.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
+9-1-trevor.wu@mediatek.com?part=3D1
