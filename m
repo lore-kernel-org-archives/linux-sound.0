@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996339;
-	b=my+gEgYFioO+E6rboNCgoRP3Ts//bqbW37of8YXzd+mVUTz8BMHwv3rSDDQLE6AwIM0B
-	 rUKaUp0oMFXaceteYsns3PxOIOzXtNA7vCcNgQJx1GQdYDDeueiiV3LeKDOc50liYUJcx
-	 4N5rq5S+QNeMs7iQCXhz4onbT390epI6j3AmWZyVDD/iiqWdSqvZsQmVZSWz0cvQQnJNQ
-	 RhEE1ZG+4/aqzvp3rFpqj5hRVjK/TNtqzAW2VVODstdQ8JjcKZpld0jspIrTjwXJ2zGHc
-	 0snUXw2WwhjhcXyrxvFf5IxWwoVl+6H18bnZnWga5QNyOjAf+e+jMp3TjH5OvYAFKTQ==
+	t=1796996953;
+	b=fxXLlapp1N/koT9KPBSHKkU+21xsVttTtS9mxrhCVe0OkV4RpCHt9tai4W7CBaAxRdDX
+	 3+Gt4yTKIptvIWp0pZtB4iHnZLJsW4OLzdb8DNM7bRIqedyaLGvjmj4W8kNJuEbUxqrpE
+	 /R7NLWa/5Kd0hUufdHekSrFy+pC+1Img3IcoDuc+g1WuKY7XDbOsE9tLH+xhq1F5UJxTq
+	 cwKKUcBtsu6Oxfd8LQK5feMIy5i9tDmYHuTiVadwn6THNzS/xax/REYsarpbhiKBv8Qog
+	 /AQj8c1EeoSgIfKgtgpqQZPWmYMgo40ENHEl1cVgUZjdvgi+4aWlrq4NfwJcxeNwGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996339;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4Q4MHMfN+GNKxIAJbLy2mvppN8fg1cyWLV5uPKDptvQ=;
-	b=XfPz2glRh2RfK4S0YhYU+1fEX79+vw/D/9L1E9Zuq1HXXyE1RlK9h/tbmN/v57U8+j5h
-	 oGun66oMnMmUcAYPx+X09K1JDKDhhQXdgbPpeHo43wST3r+KfnBnlwOzZobQwv/u0p1Ra
-	 ypiuY4kz3yB9RZBQa/rAHsOaOsz6T60s0WktzFRMj+FpFU+RU+nzKHHhFH8CUmSk3vHlC
-	 YABe44/dRJxGMNPH8ezsusnJE+igJ+lWlbVVgDxnxj4zK1ORsWisQX5TmxU7ad1lAjevh
-	 Wn1YimvOBIMfMv2Gh/t+YKuSSl5iL4MNNLaSwAo/0v58Vt5cThgEh53vsBKifHiFBzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996953;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R4sLWJanptUA=;
+	b=FnRH3Gl1f2VitXORi5cK1N5nXVFjjhZSX0+bMDqp9fIsR76LIsF9EfbFXuqGyfQXE5aS
+	 VkGOs8ttbq7QvbMAcWQ1Xrh7XYj7KqKC+yRKgu3wpyArucJIprQVI2rx8D8qhh1EuHEbA
+	 nlUeH861FKXDD1G4Y437Ql6rrFt2HU2mfYn0PWs5cq80W12rlyLeuFN01HKhD//yYPxmA
+	 tkA/rBbNDFxTTpVW8lgh52s3ZQ8Mud+GB+31zXyCD7f0IdS2aXtu+1E9PzsxRoUIr0ytq
+	 hXGBHdIK8QuOn92phJ84psjbMWPPbd72c0kJszBaTkEd6NakZXKNuRqepkItAjwJJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bkq96Msz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mantly.vip;
+	spf=pass smtp.mailfrom=mantly.vip;
+	dkim=pass header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=NqygDdlz;
+	arc=none smtp.remote-ip=144.172.75.126
+Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF62606A325
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D43606A32E
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D43606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bkq96Msz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C701F0092B;
-	Fri, 11 Dec 2026 13:38:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996339;
-	bh=4Q4MHMfN+GNKxIAJbLy2mvppN8fg1cyWLV5uPKDptvQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bkq96MszUSSlOkrYd9tLKCGPPY9aJJY8Lb7PzwUaqEaIAn9O0HzLipvEWc/fwL6Su
-	 mUJhsBKWJmxO7EMFK1SLDDx/Ksj8w6j3OQCXwW8+tzM7/OzREUKw+x1ffiLqszFKmS
-	 hEggYtGNM2/24yNTEeLKnrXMB/TRB0WtdDUwjcHwnBkOVN4HxB5yBZz7S6vM3CcSA7
-	 6zFgMLlkMJBUPGnBbgkvSdM7NeOKBUkrZUYvJGDlUEm1/8tIdt8qTY5SfXTRPoKFrO
-	 5j8pjn1C/zKOkojUiS7WfF3k/B2UI+NR8OcUjd4hsO5+Hroh0Nn83BI5bH3GVBBczT
-	 cMGW7k5YZ2jng==
-Message-ID: <sashiko-outbox-263536@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: soc-card: Finish the deferred resume work when
- unbinding the card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Suyuan Wang" <shyckless@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
-References: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=NqygDdlz
+Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
+	by mail.wgnode.com (Postfix) with ESMTP id 4jm9sh0Gytz3NtV
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
+	content-transfer-encoding:content-type:mime-version:references
+	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
+	 t=1796996951; x=1799588952; bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R
+	4sLWJanptUA=; b=NqygDdlzceHCPAN4lVipINqP96hfuECurIdIQcONVDPhccQV
+	BluXqAnvPu8lbuSPXUi2ZsEq+NTI4FGgoeVZQ/bHNLzpvWYx/KvgYDaSXTc6KrLJ
+	8k2ezb+92PQoIieSst8qYOmH1LSvMu05RDTSQg9Jq90ncyxOPmtXrRcLFAHSlvVd
+	YKco/L+mw5pDu8rWefj07Eed6gsoOunYZM3Y0BZokhywdy9ncojB3QfPzu1Qq2bD
+	NoaW4iyaL8a7qCym1DTAoRtDbJ16AHE8IYazfnGVUE8fXO4hH5ipi4l0R96eMjPJ
+	bvQL0gse2pVBhg3ct/MF4jGZl2rptCY1E31MMw==
+X-Virus-Scanned: Debian amavis at mail.wgnode.com
+Received: from mail.wgnode.com ([127.0.0.1])
+ by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id mb3C9gK6oyty for <linux-sound@vger.kernel.org>;
+ Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
+Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
+	by mail.wgnode.com (Postfix) with ESMTPSA id 4jm9sd4PyTz3Nt1;
+	Fri, 11 Dec 2026 13:49:09 +0000 (UTC)
+From: William Mantly <william@mantly.vip>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: abelvesa@kernel.org,
+	alsa-devel@alsa-project.org,
+	andersson@kernel.org,
+	broonie@kernel.org,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	devicetree@vger.kernel.org,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	kuninori.morimoto.gx@renesas.com,
+	lgirdwood@gmail.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz,
+	pierre-louis.bossart@linux.dev,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org,
+	tiwai@suse.com
+Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
+Date: Fri, 11 Dec 2026 08:49:08 -0500
+Message-ID: <20261211134908.63867-1-william@mantly.vip>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com> <20261210181618.29458-1-william@mantly.vip> <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,102 +92,16 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:38:58 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: soc-card: snd_soc_card_resume_finish() races with
-  snd_soc_resume()
---
+On 12/11/26 11:21 AM, Srinivas Kandagatla wrote:
+> Exactly, I will be spinning a new v6 series hopefully today or early
+> next week I can test full end-to-end on A16 including the full tplg
+> changes and share it the details.
 
-commit ab9d95fe93114dea310838e4ad9392df55aa9ee8
-Author: Suyuan Wang <stevewong@hust.edu.cn>
+Thanks Srini, that's great. I'll watch for v6 and test it on the
+UX3607OA as soon as it lands, including calibration, and report back
+on the thread.
 
-ASoC: soc-card: Finish the deferred resume work when unbinding the card
-
-This commit adds snd_soc_card_resume_finish() to flush and disable
-card->deferred_resume_work in snd_soc_card_unbind() before tearing down
-an instantiated card's resources.
-
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index e858e91aee404..cbe4703c5398b 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
-> @@ -97,8 +97,15 @@ static void snd_soc_card_resume_init(struct snd_soc_ca=
-rd *card)
->  	/* deferred resume work */
->  	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
->  }
-> +
-> +static void snd_soc_card_resume_finish(struct snd_soc_card *card)
-> +{
-> +	flush_work(&card->deferred_resume_work);
-> +	disable_work_sync(&card->deferred_resume_work);
-> +}
->  #else
->  static inline void snd_soc_card_resume_init(struct snd_soc_card *card) {=
- }
-> +static inline void snd_soc_card_resume_finish(struct snd_soc_card *card)=
- { }
->  #endif /* CONFIG_PM_SLEEP */
-> =20
->  static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
-> @@ -893,6 +900,13 @@ void snd_soc_card_unbind(struct snd_soc_card *card, =
-bool reuse)
->  	if (snd_soc_card_is_instantiated(card)) {
->  		card->instantiated =3D false;
-> =20
-> +		/*
-> +		 * Let pending resume work finish, so that the components are
-> +		 * resumed, and keep snd_soc_resume() from queueing it again
-> +		 * before tearing down the card and its components.
-> +		 */
-> +		snd_soc_card_resume_finish(card);
-> +
->  		snd_soc_remove_device_links(card);
-> =20
->  		snd_soc_card_cleanup_resources(card);
-
-[Severity: Medium]
-Can snd_soc_card_resume_finish() still race with snd_soc_resume() and cancel
-card->deferred_resume_work instead of letting it complete?
-
-snd_soc_resume() does not hold client_mutex, and component unregistration
-runs snd_soc_card_unbind(card, true) without holding device_lock(card->dev)
-because snd_soc_component_device_link_add() uses DL_FLAG_STATELESS:
-
-CPU0                              CPU1
-snd_soc_resume()                  snd_soc_component_unregister()
-  snd_soc_card_is_instantiated()    ... -> snd_soc_card_unbind(card, true)
-  /* returns true */                  card->instantiated =3D false
-                                      snd_soc_card_resume_finish()
-                                        flush_work(...)  /* no-op */
-  schedule_work(...)
-                                        disable_work_sync(...)
-                                          <-- cancels newly queued work
-
-If schedule_work() runs between flush_work() and disable_work_sync(),
-disable_work_sync() cancels the work without running it; if it runs after
-disable_work_sync(), schedule_work() fails and logs a spurious error.
-
-In either case snd_soc_card_resume_deferred() never runs.  Because
-snd_soc_component_remove() and snd_soc_component_probe() never clear
-component->suspended, surviving components stay marked suspended across a
-rebind and later snd_soc_suspend() calls skip them.
-
-On a reuse rebind, snd_soc_card_bind() calls INIT_WORK() before bind finish=
-es
-and clears the disabled state, so a stalled snd_soc_resume() can queue the
-work concurrently with bind or after probe_end frees card->snd_card, causing
-a NULL pointer dereference in snd_power_change_state().
-
-Unlocked snd_soc_resume() also still walks card->component_list_head while
-snd_soc_component_remove() unlinks and frees components, risking a
-use-after-free or infinite loop.
-
-Serializing snd_soc_resume() with client_mutex (matching the existing
-device_lock -> client_mutex lock order) would close these races together.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-asoc-resum=
-e-finish-v2-1-a04dbaca2faf@gmail.com?part=3D1
+William
