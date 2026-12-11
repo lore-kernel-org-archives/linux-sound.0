@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796993228;
-	b=3TRqzbws+RP2yY+Frftt0KsNQ01SSvxIijI6kyBl49MyvIf+DvpZqqVt/kNWIvPNfQRc
-	 okbPXsscMaoMgTmGl/rGKF2900Y2OW3TQBgpy66KkScvMCmApbPFplkcSFe6zTRDqDmyI
-	 oCUJevrPmpouX8GlLrXnfh8wmKTUD1CfCvj4wOxXkTapAYCbMmnbtJZCSduXX67inzVjY
-	 zbO0N7fA42W8/vIm+n7wF4kKzs34ucAC1nf4JlUdCKtHO6yKfwrishcBQAkcxmXhBjNBH
-	 MjTp1VSFco1MlPgb2pqwtZ4D+VpK4AmYcsQY/Q6XZJS0y7wEIvZ76DdGgEsKX8n7qHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993228;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796993542;
+	b=D426dPTTo9z9a6mnOOEYVwMQCUiFW3zhxI71fTXDEuru5I49Ihs1vMl1MSVSXjDT63+9
+	 XORJtGya2DtgpkjOI6RZWth5kww4Zj2v1+TbShJH6+Xb4A9L9Gg/xKZjx3AOPwz9Xh9up
+	 /lk1KvyZGeXuAU7E9Rhrxr1+Gdy6jNvdYy8rcchHoiyTQA0L9tY+tlpJ3uOk9DUIcWnYl
+	 lHAQRp42nRNme5O7mtx10A3aKjUU4i2PJj6Tm5SXdnYSiLiU+NgMZnjG+ElI2c1XDmw3V
+	 8zlozSvrTA1JuyB+PSE2JbnmZ7pTsku2YTzosTt8rH6kicFzcd4cadFq+Hzd1u3x1vQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=QHOKkC5D/CEv8+0v+vGSMkFDZ4qiZ7FzX1SnTAQ/9FM=;
-	b=iaqoMlWqnkt9777x0NwVUqyVjJa27BPhfAT/T9UayL9fJsP86h9YP9JrmHXhmVdqV/DS
-	 wvaiBI3vf3xKdErYCcwNO1LuxgqxHqi5BsQhB5w/IKwhgSMtTyMTV0AvaK0Rtwae/SZTq
-	 +sHs3rjympR1LacAk5FcF2ivG4UXCCdXxLj/p4omv4CO8q9FwvUJFAFrWtFVHYaIlRGUh
-	 6KNxplzSCzf1kE3bVZ4HZDGSG0JKCimAWyojebmvFQGEXKjJKIt6VeSZNIJanhf93+Co0
-	 o4SGPXXxSwcRHE7R448xrEDW2eNXgRlaS08xWr2KuynqapEIYhvm92JpwXj/MGO2HEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+	b=esL3Cu3lTI5gcaUH0lMMNYr4gH5fnU8lmuuUbQsvj6puTxj2HEgzTHtq29pdYdXfd3Ey
+	 U4Mmka6pHKW0IB9U7oiAc0PfF/lOTSxm4zkfWpH3Opb6xbPfVGpDbokoa2eloBVolZW6/
+	 Bdl4Y6B2gWgWL22jsdmKC0awv7fRAeYhX++tC6NJsUj7Vi9le8FFaxfJM7ivF6iCcrgAc
+	 hwSLE69SSIq5ZUw4o1PN9Wd6z6ZujAI4lQIHr9mmAHnJkFkGC0HFCvdjztsNEuthQFda3
+	 bwmUj8iqj5QLVAHzVeSBzvSq6EA49KX0oFeu+V41gXpLT6P+aFCDiSFF93kToDt9sRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dl8QxI5y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47149606A32D
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:47:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47149606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD40606A329
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD40606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dl8QxI5y
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce12248de51so396663a12.0
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 04:47:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796993228; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q9IKj2I9Fn1lwC+9Zx2xRgdU/yjnoMlCTM4mDjGB6171czyG+KNyuTyu9dUABR+Cfh
-         Oh2QTagj+Cl2dCvS2NPkgmPmMorMm8+jaFgFMmgHLN0Yghs52h/P6+lO2BLSdy7sKYWN
-         IzW4rQWIDVi/5JNhxWavUlEZPoNsssoAhRz9KAl2OWDEn4eMdSzQw9PvrlP0QNqPbbdR
-         WWHTAWGKzurAZf5+2a+jnaQo311j4iQMVwCnCCW3yYo85xeeEXWGPf3O3hgfCZOsSFRb
-         J1HUOnOJg/XCaxdpncBtEXeIkLj/2ZILZ7cYnZkHFgBUOQsCYjogl4BuLywIqAsFKD28
-         BaPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QHOKkC5D/CEv8+0v+vGSMkFDZ4qiZ7FzX1SnTAQ/9FM=;
-        fh=ntOiyHdQKfnY4MGwnqBBZFnaVGo8VwV73BELvDdO4n0=;
-        b=U6ZvLAi2zifwHhEphnsan6Qh0Vc4loMpoKai+KCAEhljRllUGhNWps+RgzqPtsF5kb
-         YJdBCtVYKy7f9tGfHYStXGZ+lmBbfR7994G6CN5zqw4BmOJ5bXXaLdmK1mSYtULP/nH7
-         /dEmm/yzUecfbF3YqWANVcFzgaw/AM82XWrLIDvl8rpg4/Ir2E85LptHHT5dwTjw7Xjp
-         ZkEeeUPSGAxUbpUWTYkvZbevY1iGYCa2v5t6MGICkPmkFCztmqMI/xbOT2P6HkWP62oj
-         C4VmIz2/XfLVzbCAlPeVf8vBdaqjn0S6VdbyStUAjuxaxp45mxIe/d+wSH1/ezV91Gdk
-         43tA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY3hzBge
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385c497bf94so1135949eec.1
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 04:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993228; x=1797598028; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QHOKkC5D/CEv8+0v+vGSMkFDZ4qiZ7FzX1SnTAQ/9FM=;
-        b=dl8QxI5yJEFqvAAFBdjIcp4uOzz0Y3YIMlXe573qitUH4v3hCTtVz6nyOW/FM20UXy
-         /0v9d4bpmymWYBEhvfX1Yfadg06kzebSRsM7Q+xgbwOZUu2oLOlM5exMPj3SAG4TsIN3
-         /OJKFfCUoBvVhMM7SC2cU4avjAZbuJWshqeRGbX5sS1PfiAMrwSdyRxqAbL5/CBzpgT8
-         VjV2DogUtQ7/KYc9enPW9USRCFtASEwC6pd79qQV1mTCd8/PYXd5DxpMNiHEeYNe0hgw
-         M5WrR1kKXYNLLKbI64HqyTtIn2ISXPF6ECg7rL/7exdhmkN6Qt/TggbOKrnav+cCIiLg
-         Gm/A==
+        d=gmail.com; s=20260707; t=1796993541; x=1797598341; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+        b=KY3hzBgenqF7P/IGR939U9h6lA+MkS4mIcSocp+A+cMuB5ve+Jx5A6Z8Mr0/mZilNZ
+         43JhQBhdyFxdQak1ROaR3ivltKdyJXlgp+LuVxp6j9YqEd472Zl4yHhLsDbwTWQyupLD
+         ZHm39SqKRcIVHYPukRepGJsk7rBSjHEctKBSSZdkIHi77hjmKdzn+NyAa3AH00S+iExv
+         eq5pKfqX2R+hXTQyr+lscxqH0WAE9mtHQgtUMGB/kGQApj6qWWytp+zl/KY+t8nCPTF/
+         /uBYC9sfR4mKD3OnWGZEUKmA32GWPErjQ/5pPULoa6ARyZkUJ1aeu4cHDySgcQ/FqbQa
+         rB2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993228; x=1797598028;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QHOKkC5D/CEv8+0v+vGSMkFDZ4qiZ7FzX1SnTAQ/9FM=;
-        b=czRcbUDzdHqC0Dw058tmHVkgHyDArArR3zzBj0QXYP5ltDQWhXjG6H4Xott1YPtcBJ
-         DLQ/v7XQxrubyeKy13rNHCvJK9Wm9JQUudSQ+QtioVonu758rLNBO+Y6u43mCcqpgmKy
-         7j7hl6gU/IJ2k6aUSVIGfREYkI330rxQ7hgsOHxwVR30n1cGiS53GxGbk1vDZPj9f+lJ
-         /jMG2tibKAtAgg77UeynETmgrgCmTgwVtDm0/kPUjX7830+Yz2OrZgzDG2Uz2pLGcP3N
-         NLl2KMKvgXp9n5nsVZNgjRN7zjjeKWcxU66gyGW/7vzu+i0r4qjiNYa1wi3ZHz8ZMg7e
-         vWnw==
-X-Forwarded-Encrypted: i=1; AL+hErGGfQM/KfcxJ7te+DGmfVq/7JbQKocKdOKUHx9Oojw+Y6Oudf6C0pp9JeujPla7ltRDPqFCGNkvQC26Uw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq7C4LQDK4wftWylAlM8MKf2T92PspJRJe2JzKi6GDuPKp3fP8
-	uqWArL+kQpN8I5qqQQR4KL0b4dC2+GJgS/te/ukaZIOqq9vRTjDmdaszkoRDiCiF+S4GL13iiuG
-	VbYgHNwS28U/0a/F6rucdE4D7kz/3R/4=
-X-Gm-Gg: AZFdTZfXVvoqcgNZvtPVFwCyl80l6gtCUFUH2gu/IokRXShFs2qkXQzTT+lLCCrQJco
-	c+VcDBxTkvSbEYBJgWQ0WnVJUEKFunW95nNpmqlerWWB8NXUsZOjQeqlXC+U6cOkxEMqLqM/0td
-	8I3AuiLPEFcdKyhaVf1dnBmWZvGlXLxRSCbuhnO8P51Xa76nlxxs88Zn0RkAzjgsVicqxk5+6II
-	9nV9jeJkoEZlc3Za7SjBBkyPFm8meAvgkhpDfKb60XHeR9KkmihutU2g5RUJd+nlQOMCsVLxek3
-	IxLS7LSqDEOiYe5y/nm2igqxYqCeatOc3++tG15jAqf3kP+xic4cz0bzX5wOjQ6H/JvH8hlTbjo
-	j07goRg7izETV4/nwFaE5x9BTNw1Lu8CV/ckkRebI0Ry4eCqMqxmqTKywH+SzNwM/G1x74vgdv4
-	fnL0aDYvIn2N0Mxz/imIgEaalG7UDZl42sFp6Ga4PpWOliTvbLbNI=
-X-Received: by 2002:a17:903:3b8c:b0:2ed:fdb:b37a with SMTP id
- d9443c01a7336-2f47b58fe3amr27231335ad.4.1796993227542; Fri, 11 Dec 2026
- 04:47:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796993541; x=1797598341;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1yORcxPEeeo3GASqFmIGY/LW/CWCsDpOuNj6N2ZqI6g=;
+        b=Qul5P8zPPTHatyP/+7S4VEZ5T9dUqXPlvSwV0XVM/kNL1YpEqMVEELtLzzPEggzjUj
+         a8ISbgdPqFex2lYGaDfIyoU6tP2EHqMZAushBEnYLlR7MPIpnm9Eo13C5u3PNt+KxfCv
+         qOG43tO2ISjBAI3+f5rSAu/tae0qZ/bzcwhCTvw3KJJFIiH1bT2Fi++l4D6AfpbtyEFn
+         dAJM5ko4FJvq9tN0N20Vbfu9RMBAQWZNYTbmTOyxqL1FvYV9RCojO2V+j73bidnKzQKy
+         q3ERuuDJNNFGlGQW3s/HgYISHn+OCKaOwZk/dfC9fF3LVc7SDRNlsm4B8Jt/2hhkBDxE
+         C8ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGWFRPgC+lwR1uOy3v9aB48GLEaWNAKkrSWcDT1j35W/vx+mOldkGUsUOh79ZMn1PstwO3SHiuyCNlqw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVWfYzdRDO1PF/MwTGuuhQJhWxnsparQ7kWLjv1/o92uS6ax7W
+	kgf1Gfq7FoYAx7Ygf1oPYaKAA3P05tNE6pz6JNe0oPVidHl2ZaVVBiqi
+X-Gm-Gg: AZFdTZdspC3hBMekZnHS3VBhla3F0Fza0WEq+xiDxCPaSXFTHpDMtZE2epypTM5FvDB
+	DobYxGbCh8vzxpbHCgdF/4FF88AMMQKqlYnP/55ZfJH/CCGzy7lbZIvqM4EGko+1LFcdgTZujd9
+	STtgkcMElGtkBjflqbHaMvIYzb5ZjpGJlHSdAymqH9nztX+VKyMpPQiwC6ph3a9k65g2N7XyhJK
+	+C5v4R1CWxMR0eW8YS5/a72AqvYCiSxHdWnaBrPBBVvbI2R0LBRiTJuNDqnVnBjfPLjdyNIRUN/
+	yj4MyjkDc38/NlvAb84M3Yll5xi2NbeO+TIp2iwl+m+qPBN+IbM9pFQoD4hMCp2U1sDMrs51AMC
+	7oB6RN8Grkr/hjCFd+aM5aHqg9fqon1rZcB6iFbAG9rJH13tSJvwEdfn+K0g5pTUYQZnJGd0PXa
+	Mk5l7J16hBCPLusslnG1KrxcLxg3gSruc4QtqQtsrngyK4ik8DOs0UeESJ8LdiCgAu591qFhfUI
+	wlXwpTgTshbUrMmJDNk+8/Ecnd5jHMYCfxR7GwtF2YGEDIK3ZHj9lV4c68kMZdowRnphE2ijrD/
+	ZDjGgDDWYnwDqBEoD7rbD3B9F5iKwhepzRlnBwi+UIOBuAC+cCXesdlBnNY7TZr9+kGlFmf6Li7
+	49L9eaRiKcpi8vhbKkSNiw7I=
+X-Received: by 2002:a05:7300:6115:b0:387:55b4:75f8 with SMTP id 5a478bee46e88-389e36acbb6mr2625632eec.39.1796993541383;
+        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
+Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460b94sm8621562eec.3.2026.12.11.04.52.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 04:52:21 -0800 (PST)
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: hda: hdmi: Protect channel-map put against runtime detach
+Date: Fri, 11 Dec 2026 09:52:17 -0300
+Message-Id: <20261211125217.14049-1-joasantonio108@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,115 +97,79 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
- <wvxnbkdpSfydRP5z9FGUhg@collabora.com> <CAABR9nE+YSjdWG4nLiGmZz-wtHhpE-cO4_4VrR3CL17v+hTKgg@mail.gmail.com>
-In-Reply-To: <CAABR9nE+YSjdWG4nLiGmZz-wtHhpE-cO4_4VrR3CL17v+hTKgg@mail.gmail.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Fri, 11 Dec 2026 19:46:56 +0700
-X-Gm-Features: Aa3M54pys_bMFiVEyfr7MWESJvawdlmRkjlMtg2EgS8l2-GMQAOiyvC6zGnMOe8
-Message-ID: <CAABR9nFzOmWEd=S5Gks_NgRFMETNsC1bBSckUYnbCBwSohyq2w@mail.gmail.com>
-Subject: Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM
- handling in probe
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Pei Xiao <xiaopei01@kylinos.cn>, Sugar Zhang <sugar.zhang@rock-chips.com>, 
-	arina.kharlamova@mbzuai.ac.ae, linux-rockchip@lists.infradead.org, 
-	linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+hdmi_chmap_ctl_put() checks substream->runtime and then reloads it to
+read the stream state.  Final PCM close clears and frees the runtime
+under pcm->open_mutex, while the control callback holds only
+controls_rwsem:
 
->
-> As this is untested and changes more behaviour than Arina's patch,
-> I'd suggest taking hers as the fix for stable. Once the board arrives,
-> I'll test her patch first and then send this as a proper patch on top.
->
+  Control PUT                         Final PCM close
+  -----------                         ---------------
+  snd_ctl_elem_write()
+    down_read(controls_rwsem)
+    hdmi_chmap_ctl_put()
+      check substream->runtime
+                                      lock(pcm->open_mutex)
+                                      snd_pcm_release_substream()
+                                        snd_pcm_detach_substream()
+                                          substream->runtime = NULL
+                                          kfree(runtime)
+                                      unlock(pcm->open_mutex)
+      substream->runtime->state
+        NULL or freed-pointer access
+    up_read(controls_rwsem)
 
-I received the ArmSoM Sige5 board two days ago. After setting up the
-testing environment,
-I tested the patch on the board running Linux 7.4-rc6.
+Commit bb4834d5242c ("ALSA: pcm: Protect channel-map reads against
+runtime detach") fixed this for the generic pcm_chmap_ctl_get(), but the
+HDMI codecs replace the put callback of the same control with
+hdmi_chmap_ctl_put(), which has the same pattern and was not converted.
 
-Before the patch, HCLK remained enabled even when the device was
-runtime suspended,
-so the clock state was not consistent with the runtime PM status.
+Copy the stream state under open_mutex, as the generic get does.  Use
+trylock with -EBUSY for the same reason: snd_pcm_dev_disconnect() takes
+open_mutex before removing controls under controls_rwsem.
 
--------------------------------------------------------------------------------------------------------------------------------------------------
-user@debian-rockchip-sige5-rk3576:~$
-user@debian-rockchip-sige5-rk3576:~$ cat
-/sys/bus/platform/devices/2a610000.sai/power/runtime_status
-suspended
-user@debian-rockchip-sige5-rk3576:~$ sudo cat
-/sys/kernel/debug/clk/clk_summary | grep hclk_sai1
-[sudo] password for user:
-                hclk_sai1_8ch        1       2        0
-198000000   0          0     50000      Y
-2a610000.sai                    hclk
---------------------------------------------------------------------------------------------------------------------------------------------------
+Fixes: d45e6889ee69 ("ALSA: hda - Provide the proper channel mapping for generic HDMI driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+---
+ sound/hda/core/hdmi_chmap.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
+diff --git a/sound/hda/core/hdmi_chmap.c b/sound/hda/core/hdmi_chmap.c
+index c897fc443467..062e3d945650 100644
+--- a/sound/hda/core/hdmi_chmap.c
++++ b/sound/hda/core/hdmi_chmap.c
+@@ -779,6 +779,7 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
+ 	unsigned int ctl_idx;
+ 	struct snd_pcm_substream *substream;
+ 	unsigned char chmap[8], per_pin_chmap[8];
++	snd_pcm_state_t state;
+ 	int i, err, ca, prepared = 0;
+ 
+ 	err = chmap_value_check(hchmap, ucontrol);
+@@ -793,9 +794,18 @@ static int hdmi_chmap_ctl_put(struct snd_kcontrol *kcontrol,
+ 
+ 	ctl_idx = snd_ctl_get_ioffidx(kcontrol, &ucontrol->id);
+ 	substream = snd_pcm_chmap_substream(info, ctl_idx);
+-	if (!substream || !substream->runtime)
+-		return 0; /* just for avoiding error from alsactl restore */
+-	switch (substream->runtime->state) {
++	if (!substream)
++		return 0;
++	/*
++	 * PCM disconnect takes open_mutex before removing controls.
++	 * Use trylock to avoid a deadlock with controls_rwsem.
++	 */
++	scoped_cond_guard(mutex_try, return -EBUSY, &info->pcm->open_mutex) {
++		if (!substream->runtime)
++			return 0; /* just for avoiding error from alsactl restore */
++		state = substream->runtime->state;
++	}
++	switch (state) {
+ 	case SNDRV_PCM_STATE_OPEN:
+ 	case SNDRV_PCM_STATE_SETUP:
+ 		break;
+-- 
+2.39.5 (Apple Git-154)
 
-With the patch, HCLK is disabled when the device is runtime suspended
-and enabled during playback.
-
--------------------------------------------------------------------------------------------------------------------------------------------------
-user@debian-rockchip-sige5-rk3576:~$
-user@debian-rockchip-sige5-rk3576:~$ cat
-/sys/bus/platform/devices/2a610000.sai/power/runtime_status
-suspended
-user@debian-rockchip-sige5-rk3576:~$ sudo cat
-/sys/kernel/debug/clk/clk_summary | grep hclk_sai1
-[sudo] password for user:
-                hclk_sai1_8ch        0       1        0
-198000000   0          0     50000      N
-2a610000.sai                    hclk
---------------------------------------------------------------------------------------------------------------------------------------------------
-
-The SAI has two clocks: HCLK and MCLK. MCLK appears to be shared with
-other devices,
-so I could not reliably verify its runtime PM behavior.
-
---------------------------------------------------------------------------------------------------------------------------------------
-user@debian-rockchip-sige5-rk3576:/sys/bus/platform/drivers/rockchip-sai$
-sudo cat /sys/kernel/debug/clk/clk_summary | grep -Ei
-'hclk_sai1|mclk_sai1'
-                hclk_sai1_8ch        0       1        0
-198000000   0          0     50000      N
-2a610000.sai                    hclk
-                mclk_sai1_8ch_src    1       1        0
-12288000    0          0     50000      Y                  deviceless
-                    no_connection_id
-                   mclk_sai1_8ch     1       2        0
-12288000    0          0     50000      Y
-2a610000.sai                    mclk
-                         mclk_sai1_to_io 1       1        0
-12288000    0          0     50000      Y
-3-0010                          no_connection_id
----------------------------------------------------------------------------------------------------------------------------------------
-
-
-Playback through the onboard ES8388 codec works as expected. Unbind
-and bind testing did
-not reveal any clock count issues, although the sound card reported a
-CPU DAI (null) not registered
-warning after rebinding.
-
----------------------------------------------------------------------------------------------
-user@debian-rockchip-sige5-rk3576:~$ echo 2a610000.sai | sudo tee
-/sys/bus/platform/drivers/rockchip-sai/unbind
-[sudo] password for user:
-2a610000.sai
-user@debian-rockchip-sige5-rk3576:~$ echo 2a610000.sai | sudo tee
-/sys/bus/platform/drivers/rockchip-sai/bind
-2a610000.sai
-[ 1918.389672] asoc-simple-card es8388-sound: ASoC: CPU DAI (null) not
-registered
-user@debian-rockchip-sige5-rk3576:~$
----------------------------------------------------------------------------------------------
-
-One limitation is that I could not build the kernel with CONFIG_PM=n,
-so I was unable to test this configuration.
-
-Tested-by: bui duc phuc <phucduc.bui@gmail.com>
-
-Best regards,
-Phuc
