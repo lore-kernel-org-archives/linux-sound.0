@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996275;
-	b=yYmRYjwYiEYP4vEyj/yZG9/hUzm6Ufa3gvjC4aQNjB+LGPkKAstGIBJuQgOxa5NbsBLY
-	 QdUfQjKoYFTwGb4xaAhB9ozNegm3a36gjmSVmplHViZcjjvI2roV5qSZs8dWtEuwbJiaP
-	 lyMdEvAVxWUdTS4S1s1ZsqS/Jpu08acZdTua5uaocZ68nD0CvZKTE415GIjOUPhrqOsjv
-	 D5mWHh9mSMjzi6or53pY+OpHKdUyFF+WNzYTf3pY6qTRXhzD4q+10zBoXjuJ18E+V6Ia9
-	 RYLIQvgSSdpaUiHRTCt3nS7VaVWpQm2d3sKwtDK63AivYQ33rAsvhFJXJHOkxoBLoQw==
+	t=1796996339;
+	b=my+gEgYFioO+E6rboNCgoRP3Ts//bqbW37of8YXzd+mVUTz8BMHwv3rSDDQLE6AwIM0B
+	 rUKaUp0oMFXaceteYsns3PxOIOzXtNA7vCcNgQJx1GQdYDDeueiiV3LeKDOc50liYUJcx
+	 4N5rq5S+QNeMs7iQCXhz4onbT390epI6j3AmWZyVDD/iiqWdSqvZsQmVZSWz0cvQQnJNQ
+	 RhEE1ZG+4/aqzvp3rFpqj5hRVjK/TNtqzAW2VVODstdQ8JjcKZpld0jspIrTjwXJ2zGHc
+	 0snUXw2WwhjhcXyrxvFf5IxWwoVl+6H18bnZnWga5QNyOjAf+e+jMp3TjH5OvYAFKTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996275;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=4HVf041cB6njevbxwdmawQrC7CgF+eNBjrlkSYVA0nw=;
-	b=XIJWhK8iLoXlRJtVmGp35n2lUtKfcZkWex7M36rjInFS2HGd3kHFHX4SCBNFyZrM7TcY
-	 T8RrCVKJAkgGMQwtc/hAEJOopemGxzqU7xeH9MVgbAZ4Bmkd220pQgqb3aIkFcI4qYyQ6
-	 p2NORIJzfDPj/YLPSoU7TuSV9aDPMPdmxuMx52JwdTdnuqiS2gSNKby5T72z9D/wrJtHa
-	 FsQHBRipS6Vwuow4HzoH193HnxTh/9lk1DDr2FE/YOUVc8YcPPa9UUYEj2ZYisDAV0So/
-	 94SU+tZDFDGMDQ+qNN+U+fRJ6lP9oGf4Uv890XOPNodv0U/8+6ucWlf8UWLlQrmLlWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996339;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4Q4MHMfN+GNKxIAJbLy2mvppN8fg1cyWLV5uPKDptvQ=;
+	b=XfPz2glRh2RfK4S0YhYU+1fEX79+vw/D/9L1E9Zuq1HXXyE1RlK9h/tbmN/v57U8+j5h
+	 oGun66oMnMmUcAYPx+X09K1JDKDhhQXdgbPpeHo43wST3r+KfnBnlwOzZobQwv/u0p1Ra
+	 ypiuY4kz3yB9RZBQa/rAHsOaOsz6T60s0WktzFRMj+FpFU+RU+nzKHHhFH8CUmSk3vHlC
+	 YABe44/dRJxGMNPH8ezsusnJE+igJ+lWlbVVgDxnxj4zK1ORsWisQX5TmxU7ad1lAjevh
+	 Wn1YimvOBIMfMv2Gh/t+YKuSSl5iL4MNNLaSwAo/0v58Vt5cThgEh53vsBKifHiFBzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bllxX69t;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LTjF0LN9;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjPrZjqi;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mAbETrTp;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bkq96Msz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1880C606A334
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:37:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1880C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF62606A325
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bllxX69t;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LTjF0LN9;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjPrZjqi;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mAbETrTp
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E63CD21E1E;
-	Fri, 11 Dec 2026 13:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796996273; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4HVf041cB6njevbxwdmawQrC7CgF+eNBjrlkSYVA0nw=;
-	b=bllxX69tF/WBeHQRzDD9saAFxZOxqU/mxIlquA4BaHXsbwkx7FfLCuP7Sb1uitXavRXHKu
-	3mxfSDM1fMYOTobY04sc5ab+GmoAY0HQ4R4AQsoRaLfdYzVbhlwoNVLLjOSpL385qHqXHW
-	AQnMPDxOhg8Gsjw6jDMb1X0fPbSD5lU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796996273;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4HVf041cB6njevbxwdmawQrC7CgF+eNBjrlkSYVA0nw=;
-	b=LTjF0LN9f6HZOPu9v8p0/FFRy4IVq922W6zIZhcJNvEX4pWBdkLF4wRGiMw59LPaALg3tx
-	Ue5smyklaFi/zxAQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=hjPrZjqi;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=mAbETrTp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796996271; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4HVf041cB6njevbxwdmawQrC7CgF+eNBjrlkSYVA0nw=;
-	b=hjPrZjqikvY49yIBvkkwoRNa15Vt76oQEnGlw3W/bGI+fEvr82t4L8Zx96KYPLBslCqgmj
-	30badCwG1ucEJC7+r7YPaZlL2+RXiIDw5/wTpHWuuMgQcsZL7ruPd6YpDvDYUOFg2PAOn0
-	gor6WSj38ZXrhypnDPhiGURhaRSQIvg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796996271;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=4HVf041cB6njevbxwdmawQrC7CgF+eNBjrlkSYVA0nw=;
-	b=mAbETrTpoB9xEtFxOURC2je17Bw6FX1Rkrr1qNmoejm4teRp79WEtIjREQN4MB1ZmuBciC
-	KHNOYo0ryB65GyCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A9A791344D;
-	Fri, 11 Dec 2026 13:37:51 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id zYIWH6/8G2vHTwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 13:37:51 +0000
-From: Takashi Iwai <tiwai@suse.de>
-To: linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: seq: Don't assign to the queue during deletion
-Date: Fri, 11 Dec 2026 14:37:49 +0100
-Message-ID: <20261211133750.34229-1-tiwai@suse.de>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bkq96Msz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C701F0092B;
+	Fri, 11 Dec 2026 13:38:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996339;
+	bh=4Q4MHMfN+GNKxIAJbLy2mvppN8fg1cyWLV5uPKDptvQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Bkq96MszUSSlOkrYd9tLKCGPPY9aJJY8Lb7PzwUaqEaIAn9O0HzLipvEWc/fwL6Su
+	 mUJhsBKWJmxO7EMFK1SLDDx/Ksj8w6j3OQCXwW8+tzM7/OzREUKw+x1ffiLqszFKmS
+	 hEggYtGNM2/24yNTEeLKnrXMB/TRB0WtdDUwjcHwnBkOVN4HxB5yBZz7S6vM3CcSA7
+	 6zFgMLlkMJBUPGnBbgkvSdM7NeOKBUkrZUYvJGDlUEm1/8tIdt8qTY5SfXTRPoKFrO
+	 5j8pjn1C/zKOkojUiS7WfF3k/B2UI+NR8OcUjd4hsO5+Hroh0Nn83BI5bH3GVBBczT
+	 cMGW7k5YZ2jng==
+Message-ID: <sashiko-outbox-263536@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ASoC: soc-card: Finish the deferred resume work when
+ unbinding the card
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Suyuan Wang" <shyckless@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
+References: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,142 +60,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_ONE(0.00)[1];
-	FROM_EQ_ENVFROM(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: E63CD21E1E
-X-Spam-Flag: NO
+Date: Fri, 11 Dec 2026 13:38:58 +0000
 
-When a sequencer queue is deleted, it unregisters from the queue list
-at first, then processes the rest.  Meanwhile, another thread can
-create a new queue and gets the freshly freed queue slot with the same
-queue id.  This may confuse the system as the old resources with the
-very same queue id are still being handled.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: soc-card: snd_soc_card_resume_finish() races with
+  snd_soc_resume()
+--
 
-This patch changes the behavior slightly: now, the queue list entry
-that is being deleted is marked as "deleted", and it won't be
-reassigned until the former entry gets fully released.  When another
-queue is opened concurrently, assure to assign another ID.
+commit ab9d95fe93114dea310838e4ad9392df55aa9ee8
+Author: Suyuan Wang <stevewong@hust.edu.cn>
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
----
-v1->v2: check the deleted pointer in queue_list_remove(), too
+ASoC: soc-card: Finish the deferred resume work when unbinding the card
 
- sound/core/seq/seq_queue.c | 31 ++++++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+This commit adds snd_soc_card_resume_finish() to flush and disable
+card->deferred_resume_work in snd_soc_card_unbind() before tearing down
+an instantiated card's resources.
 
-diff --git a/sound/core/seq/seq_queue.c b/sound/core/seq/seq_queue.c
-index 8f52bbe21ddb..5c3d6ce60693 100644
---- a/sound/core/seq/seq_queue.c
-+++ b/sound/core/seq/seq_queue.c
-@@ -46,6 +46,13 @@ int snd_seq_queue_get_cur_queues(void)
- 
- /*----------------------------------------------------------------*/
- 
-+#define QPTR_DELETING	((void *)-1)
-+
-+static inline bool is_valid_queue(const struct snd_seq_queue *q)
-+{
-+	return q && q != QPTR_DELETING;
-+}
-+
- /* assign queue id and insert to list */
- static int queue_list_add(struct snd_seq_queue *q)
- {
-@@ -69,12 +76,12 @@ static struct snd_seq_queue *queue_list_remove(int id, int client)
- 
- 	guard(spinlock_irqsave)(&queue_list_lock);
- 	q = queue_list[id];
--	if (q) {
-+	if (is_valid_queue(q)) {
- 		guard(spinlock)(&q->owner_lock);
- 		if (q->owner == client) {
- 			/* found */
- 			q->klocked = 1;
--			queue_list[id] = NULL;
-+			queue_list[id] = QPTR_DELETING;
- 			num_queues--;
- 			return q;
- 		}
-@@ -82,6 +89,18 @@ static struct snd_seq_queue *queue_list_remove(int id, int client)
- 	return NULL;
+> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+> index e858e91aee404..cbe4703c5398b 100644
+> --- a/sound/soc/soc-card.c
+> +++ b/sound/soc/soc-card.c
+> @@ -97,8 +97,15 @@ static void snd_soc_card_resume_init(struct snd_soc_ca=
+rd *card)
+>  	/* deferred resume work */
+>  	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
+>  }
+> +
+> +static void snd_soc_card_resume_finish(struct snd_soc_card *card)
+> +{
+> +	flush_work(&card->deferred_resume_work);
+> +	disable_work_sync(&card->deferred_resume_work);
+> +}
+>  #else
+>  static inline void snd_soc_card_resume_init(struct snd_soc_card *card) {=
  }
- 
-+static void queue_list_clear(struct snd_seq_queue *q)
-+{
-+	int idx;
-+
-+	guard(spinlock_irqsave)(&queue_list_lock);
-+	idx = q->queue;
-+	if (idx >= 0 && queue_list[idx] == QPTR_DELETING) {
-+		queue_list[idx] = NULL;
-+		q->queue = -1;
-+	}
-+}
-+
- /*----------------------------------------------------------------*/
- 
- /* create new queue (constructor) */
-@@ -131,6 +150,7 @@ static void queue_delete(struct snd_seq_queue *q)
- 	snd_seq_prioq_delete(&q->tickq);
- 	snd_seq_prioq_delete(&q->timeq);
- 	snd_seq_timer_delete(&q->timer);
-+	queue_list_clear(q);
- 
- 	kfree(q);
- }
-@@ -145,7 +165,7 @@ void snd_seq_queues_delete(void)
- 
- 	/* clear list */
- 	for (i = 0; i < SNDRV_SEQ_MAX_QUEUES; i++) {
--		if (queue_list[i])
-+		if (is_valid_queue(queue_list[i]))
- 			queue_delete(queue_list[i]);
- 	}
- }
-@@ -200,8 +220,9 @@ struct snd_seq_queue *queueptr(int queueid)
- 		return NULL;
- 	guard(spinlock_irqsave)(&queue_list_lock);
- 	q = queue_list[queueid];
--	if (q)
--		snd_use_lock_use(&q->use_lock);
-+	if (!is_valid_queue(q))
-+		return NULL;
-+	snd_use_lock_use(&q->use_lock);
- 	return q;
- }
- 
+> +static inline void snd_soc_card_resume_finish(struct snd_soc_card *card)=
+ { }
+>  #endif /* CONFIG_PM_SLEEP */
+> =20
+>  static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
+> @@ -893,6 +900,13 @@ void snd_soc_card_unbind(struct snd_soc_card *card, =
+bool reuse)
+>  	if (snd_soc_card_is_instantiated(card)) {
+>  		card->instantiated =3D false;
+> =20
+> +		/*
+> +		 * Let pending resume work finish, so that the components are
+> +		 * resumed, and keep snd_soc_resume() from queueing it again
+> +		 * before tearing down the card and its components.
+> +		 */
+> +		snd_soc_card_resume_finish(card);
+> +
+>  		snd_soc_remove_device_links(card);
+> =20
+>  		snd_soc_card_cleanup_resources(card);
 
-base-commit: 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4
-prerequisite-patch-id: 1b3fbfd15c862ebdeeadf076682bfa0abb83c466
--- 
-2.53.1
+[Severity: Medium]
+Can snd_soc_card_resume_finish() still race with snd_soc_resume() and cancel
+card->deferred_resume_work instead of letting it complete?
 
+snd_soc_resume() does not hold client_mutex, and component unregistration
+runs snd_soc_card_unbind(card, true) without holding device_lock(card->dev)
+because snd_soc_component_device_link_add() uses DL_FLAG_STATELESS:
+
+CPU0                              CPU1
+snd_soc_resume()                  snd_soc_component_unregister()
+  snd_soc_card_is_instantiated()    ... -> snd_soc_card_unbind(card, true)
+  /* returns true */                  card->instantiated =3D false
+                                      snd_soc_card_resume_finish()
+                                        flush_work(...)  /* no-op */
+  schedule_work(...)
+                                        disable_work_sync(...)
+                                          <-- cancels newly queued work
+
+If schedule_work() runs between flush_work() and disable_work_sync(),
+disable_work_sync() cancels the work without running it; if it runs after
+disable_work_sync(), schedule_work() fails and logs a spurious error.
+
+In either case snd_soc_card_resume_deferred() never runs.  Because
+snd_soc_component_remove() and snd_soc_component_probe() never clear
+component->suspended, surviving components stay marked suspended across a
+rebind and later snd_soc_suspend() calls skip them.
+
+On a reuse rebind, snd_soc_card_bind() calls INIT_WORK() before bind finish=
+es
+and clears the disabled state, so a stalled snd_soc_resume() can queue the
+work concurrently with bind or after probe_end frees card->snd_card, causing
+a NULL pointer dereference in snd_power_change_state().
+
+Unlocked snd_soc_resume() also still walks card->component_list_head while
+snd_soc_component_remove() unlinks and frees components, risking a
+use-after-free or infinite loop.
+
+Serializing snd_soc_resume() with client_mutex (matching the existing
+device_lock -> client_mutex lock order) would close these races together.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-asoc-resum=
+e-finish-v2-1-a04dbaca2faf@gmail.com?part=3D1
