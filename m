@@ -1,73 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008780;
-	b=jbUdO0y/hj1yZfy9q24nfNPULL8U5A/m2Lq2/F6OrY+LrMx6S/FYVa6SkSlLW09kWAvW
-	 sQaepTX3Kk6yz+/fh9E4qjhRWgxNXvgnbDsu/NoBvNjU0jm0gcp+JC2zqak8qaLHkElQR
-	 Dd6vqBXyLLbpubtI04bQjbheqFfk45LWCjQNt1apPJcsVj4d5hf9XfYltMzZ71wRbumEi
-	 3UjTzYeZr97WwWrkBESbXEdXaciZ2B3GIE152JyziUf4AW194wWSa/B8HxP+9nYVAAtXJ
-	 29CBtPXH2Xx55/JL2JyHnYkkYmvPrA/jhapmRFl43ArUgyKv5KoIPP3OxCR6vOl41kQ==
+	t=1797008792;
+	b=loFOeo5q0qTdbmTD2UuViVxRfAZwlFlmfNi2y2TYC6xziKfZYO/kQ/nVece7khz9hzMr
+	 jWrzDnGNzYfXl1yYk0UBfdqf/QM2gKvEeFeVG7ZbrXfBD400IRBZqUJxU8YWXiRUGxs8V
+	 izsSeFfHPr5TO3qAlegmXvB7CYmzi6YfRrwMcJr8Ep3oM8Vpx1xE4OrHFJlrTGRGCIGjP
+	 9DFH0hmrltDRxnQaAjlM3AqPf7wZwnJhlQItSBtrlkmjJYPHOKUBUlQ6DzfRMnEY2jmig
+	 trmySchKlCIF13r/otE6i0Dj2CTAts53oN9yQT5iNdUqt3z9kQX0Eai425FE60LCsIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
-	b=bUsN3oCRPoyAx2aUAu9Mksa2Zja+RY76/HaL4wud0JWzen44pPTBTvHhkCMHu9y8rGwd
-	 hqu1pWIk8Ca5wxJ8l9+L90m4ws0OYisoxc/dsQtTo6omo2wM1xOXBuQDieuqnwUjRERve
-	 eecZTcJyMinGFAgyykAPZC5Hrn2Vo/yO4KgllYmPuU3Hc8WqABzPtqmtClZe9SNIMekb+
-	 x0qV0zOUlBwBh1CmYwUNR07DpA2+/t5Ks2wLuyKzGHcsqd7wvtXsiVuPFbM6HssfQndur
-	 NSMYrt21HWTWDs70TS8ml/zQnnp/1Avm0FkS3TJAIjDXqvENw29OKBCBYWaLAR4lLAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008792;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=pVJEys9TrW5qH7i4iConotypHN+mH5k5a40Aenf9ZiXi30zNkzNrXcDzyWYgw2Fld0+m
+	 C2jFMfXAsz4u5dS9SOkWJz4hcFpwOGufbI+AUhcqSLV1lzlgqMYOjQqDaKfRSDsgsohgV
+	 6GHRqsULuHLeP4kuOOLDue6IRJhhkWxuQoRv6LGF9xDWYde0GL6Qd7w6uxCjJE4wncCnK
+	 iLz0kVXN3pFJ8IQi1i0LztDFQ/4/38Rx+WZsWsV7DF4ZQtM7Jj5CbFCb3RmfdXeAr/0Ep
+	 phiFvihoJe7MEUEHNKzQuXCMFqHubyHph+Cg/pEZxlbHMf2dk1Y+TtRljR/DvwU+alg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b="mcVcJZ/G";
-	arc=none smtp.remote-ip=80.12.242.72
-Received: from smtp.smtpout.orange.fr (smtp-72.smtpout.orange.fr [80.12.242.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pAXJk3l5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DQTxJmFI;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A1ozxTts;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="BXpDBi0/";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B6606A33E;
-	Fri, 11 Dec 2026 17:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5B6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4298D606A33C;
+	Fri, 11 Dec 2026 17:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4298D606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=mcVcJZ/G
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id c44QxmnwFxvp9c44QxQ8pm; Fri, 11 Dec 2026 18:06:11 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797008771;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=mcVcJZ/GqpvMvVODi111YRco5L2EfrY6J6sY7B9Uazs7zJt372zQ1fbtVTU3t2Y3M
-	 W/qp4Bhb6yuRflxVuxeWzH6sf0uAI6Z7cJR18HxkGE5EyP2pky4odrTJBTCmRlQkLN
-	 pZx24WSXYsOBeEd+WK0iepen5Vfhm7xwEVRxIyTASBCO42vGB6P74L6oGtBh1Leply
-	 liUht7XQo0071rnVuboEjnOnxaLsYrff2LUzRgj0f+DX4nJLIEm/7reGUSFX0d44ys
-	 F3lf9rQbxs+8hHdGJRdvmIF5hi0WYAeltyEceYkD7BqvcegXMCKkKPc77i2MfKgRep
-	 iXzxKauvjwYPw==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Fri, 11 Dec 2026 18:06:11 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Andrei Simion <andrei.simion@microchip.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pAXJk3l5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DQTxJmFI;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A1ozxTts;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BXpDBi0/
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 20BB71F836;
+	Fri, 11 Dec 2026 17:06:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797008790; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=pAXJk3l5sv6LOvBzTgfzeszty8IYjKTmbG67xemBfIJUP2g5x1XMLrFf9WTG2fj+eCnLRD
+	dXIiEsAPWjNMMLhDjMK0/YhoHLzgCZeRkEE48rOkzzT1JnBXUQcM3gnzwTK5z7hKLeau4O
+	D54aSyZqH87s7rzCFs/SJKDTo83iArU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797008790;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=DQTxJmFIua+lEx2oduOJSIcXD8boxyPaKpStQhBWRV58Trqb2AoTUlx3OwJn/MaNevnjIY
+	dbogdaL6eDZbPDBQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797008789; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=A1ozxTtsACa4DAaipxNffNkMgQ0QHgEAh0FRI1LEcfH0isUhpkvYb/06TLOTipNam8dGbx
+	219AeviPig35/5ax8idrFBLX1CyZ144eCUu84+CRDHHLX/UMIiaSN1wIAQifutH2Em0JpH
+	HUVvLSmIVjfRb95xP+u3r6BmFAZKvpo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797008789;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=BXpDBi0/QOnCz+eXj78+JG5wwdwOwjRRWRngzy2Ne2XXI/RnOxqbh6m/yu+ZUVYdThrJhF
+	VQ6IRH9cWMGGOaAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A5A3413316;
+	Fri, 11 Dec 2026 17:06:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id GzE3H5QtHGuCXwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:06:28 +0000
+Date: Fri, 11 Dec 2026 18:06:28 +0100
+Message-ID: <87bj6rycff.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
 	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
-Date: Fri, 11 Dec 2026 18:03:30 +0100
-Message-ID: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
+In-Reply-To: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,62 +114,52 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
+X-Spam-Level: 
 
-'struct snd_kcontrol_new' is not modified in these drivers.
+On Fri, 11 Dec 2026 09:54:41 +0100,
+Yuanfu Xie wrote:
+> 
+> atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
+> chip->card and chip->regs are assigned. devm_request_irq() enables the
+> interrupt line immediately, and atmel_ac97c_interrupt() starts with
+> ac97c_readl(chip, SR), so an interrupt delivered in that window
+> dereferences a NULL chip->regs and oopses in hardirq context.
+> 
+> The peripheral clock is enabled before the request, interrupts are not
+> masked before it, and the controller reset is only issued after it, so a
+> pending interrupt left by the firmware or by a previous user of the
+> controller reaches the handler right away.
+> 
+> Initialize the fields used by the interrupt handler and reset the
+> controller before publishing the handler.
+> 
+> Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+Applied to for-next branch.  Thanks.
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  32739	  11424	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  25972	  10416	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  33507	  10656	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  26260	  10128	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
-
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
----
-Compile tested only.
----
- sound/soc/atmel/mchp-spdifrx.c | 2 +-
- sound/soc/atmel/mchp-spdiftx.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/atmel/mchp-spdifrx.c b/sound/soc/atmel/mchp-spdifrx.c
-index e37470165717..761ae02fdddc 100644
---- a/sound/soc/atmel/mchp-spdifrx.c
-+++ b/sound/soc/atmel/mchp-spdifrx.c
-@@ -884,7 +884,7 @@ static int mchp_spdifrx_rate_get(struct snd_kcontrol *kcontrol,
- 	return ret;
- }
- 
--static struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
-diff --git a/sound/soc/atmel/mchp-spdiftx.c b/sound/soc/atmel/mchp-spdiftx.c
-index 0406a11caf7d..cce01e9e2c22 100644
---- a/sound/soc/atmel/mchp-spdiftx.c
-+++ b/sound/soc/atmel/mchp-spdiftx.c
-@@ -664,7 +664,7 @@ static int mchp_spdiftx_subcode_put(struct snd_kcontrol *kcontrol,
- 	return changed;
- }
- 
--static struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
--- 
-2.56.1
-
+Takashi
