@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976826;
-	b=epTmuApQ/2HGe+S4NX0v/KgItv+bS/Zr2FLuUWiInQGd+tJ6NxCVrcO1RCb5ARDtrkbC
-	 iUtzmBE2aTfGDsB88VNq1KDE8tE7XrZCdvjwqyt94mVXmXmaXRAlZ+RGujNR2e3/hzW3p
-	 Q2nymC6+2rDU/ttSaPrgoEYgddNfa8nIBabd7WzqxfEIVjVq0TwZ5IxJ7Orqzp10qu1J2
-	 QaRQxl7f2K1G5v7oHbEUAGKtchjJf/Ywe9uzKTAPoRQCUbMFiiGIxjuws9wo8PsvYEZyy
-	 tcRwftWU2wpbPkJXP5VU0yDCiZeZNkvvypK7w193T5oauLtwDG6uQwNq0Gahdeyf+wA==
+	t=1796977051;
+	b=AnqjdxzF2XX/iX6PuSGBbwaG75vcnb3fIOwv5ju92PAki3UWFhUCQlQzhM/nPbScXLxO
+	 KMZrbt9e31jCYuWBa/iXGbobELa3bT0IaaFCTYTxyNAP+eGK5aXG6ZPahbTm+LkJzVGEX
+	 Wo7MYlSN5cJInkkxEh41KRIspWTsqjUmMfpeLCdXwDS2JTreb5hQBZH+qBIZ3ZTIJXg0W
+	 fBwGkptg6fb2R4i6v+IBWii1O6sgw9JMNAhZyMZ3jgmR4nSz7fnB+snwRu9NaSyxAzJOi
+	 2BInPNolCIlpUNw1HEkRvELJEx4grJ0GEuaAHg+SSIUejncTizrZ3+pI+jrWp+29AWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976826;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
-	b=vKcsFbi8DGjHRtPNdOIS3f2qBKuly/XncUr8YtAfMRHEYUVlCD/yJGZx19pZ+RlZADmc
-	 WApCtNCv8ilfi8MLZsnBmsL98Q9+3IJTMUBpFDaeoRwlFQr+wP/F6mr97QrReiW2DruBl
-	 oRiQxulQzOIOrD15/dqGz4Jc4HjWZbFp+5ZLkRjveaOnveDQOOfdbJVG08KvfRCTdqBAU
-	 qkRUX35tmDsXTSW7Zqv/4ct13ckecR4hFnZCLor+w/9LyaOKdWhP7TbPvD8qMJtyd+c+O
-	 4uS+pV1fOJHnu8hJ5HYXy1uuvvA4xHnpu/7ax04xgCclonjECSKMr+z/2BPhCoOJlRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977051;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7dLWdn8crRNdovTiYoYu9h9yz9EdtwJ26+XrFgaHEHo=;
+	b=FPjm1btN0iCJjE0U5MH7IvUOSYRQ3Am6/zvDyfSl7JrEaVOJwMMxnSg4yYMVs09Kc12k
+	 a11BBWkPJYBxTtCfzRfV0f5ipg7DVhu/k/BXVWcB4eDxVKp70GRjBmNJ1/IX3/5JfuRPW
+	 KMsk9YLh6HXTyUmArn7KruAmLMtMTCCQWv9fzE12HCtny6mX+b1PfmJz2ZTzftxFRXSw0
+	 w5WoiCZeBfPRCGfCJ2ueyiVOYnrCT2VXVy614GQezml8Daj+HkYujlDvrHqU+pj5MmZP/
+	 rGPKN/kWwdQ9k4RxbZ1e1gDBROmw3tniODtdjf8xn2+O5fzEtgERuYOhy64qCkUdmtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+FNj8km;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82526606A31D;
-	Fri, 11 Dec 2026 08:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82526606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8991C606A325;
+	Fri, 11 Dec 2026 08:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 706404E4196A;
-	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A39760223;
-	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3E7911ED0761;
-	Fri, 11 Dec 2026 09:13:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796976821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
-	b=EKToVt3dHn61TvEMx+QewiYx4R2YeCWNcukjy5I17j+lnsCZhDSVwiALnCWNpkV4/4Slr6
-	Y8jrO650fnZDTerxccEiWHAm7QUMC3AJq81wsvKJcblq2uxIJWFflC07KfyO0WjFjADv5f
-	9cy5lfaf1peSmpe6hJwc27FAw/G18tac5PKahEbgyL/CVXLABrzF0XNeqSsTvbt/AP6Uu9
-	eS7++TsDsPl6lvh+3yVExDr4HEmFYmSX/kxzPX3aVl/g5pmlrNyTph7r4gcjGUDJmkny8k
-	03x4ZUZanEWaXdLZJTeFtL8k3twbPd3P7Nd/X2qs3iUueA8KghrAWKe7gNNNnQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+FNj8km
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1D61F0092B;
+	Fri, 11 Dec 2026 08:17:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796977051;
+	bh=7dLWdn8crRNdovTiYoYu9h9yz9EdtwJ26+XrFgaHEHo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U+FNj8km3HGvpbS9xxboG5o1TEmQaLKM+By0h2kr1BacMUgCVseQ3kM4zMjBr3Haz
+	 tfPqF0i0F0QS9JslL7J2UTrv6ggrECXvGIhzIUBpl/AKBkTQmCXB3XDKHQ2fb4tqG3
+	 rJN8cXYB1eiChQ116xTpXaFDTTvZP0HA1jFVmSK6iTAZWMGGX8Dyi1gcxOywXVA0im
+	 /EMwwaC+YL0fCP08/Y31vEGKcc0APSVmZ8uVTeDFZOft1wfbVY7r6d9e3CbdVojebZ
+	 Z4lBvHGBmHOUd++aHLdW66qawF/vzHkT0NFjnyyk12TJnuOtT37UW9FoXaEnRcEL+e
+	 +jU7Q3RYaRTLA==
+Message-ID: <sashiko-outbox-262871@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11] arm64: dts: amlogic: Add Amlogic S4 Audio
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiebing Chen" <jiebing.chen@amlogic.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com>
+References: <20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,57 +58,61 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 09:13:32 +0100
-Message-Id: <DNHR471172NM.30CPAX9I2QXNU@bootlin.com>
-Cc: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>, "Srinivas
- Kandagatla" <srini@kernel.org>, "Loic Poulain"
- <loic.poulain@oss.qualcomm.com>, "Igor Opaniuk"
- <igor.opaniuk@oss.qualcomm.com>, "Konrad Dybcio"
- <konrad.dybcio@oss.qualcomm.com>, "Alexey Klimov"
- <alexey.klimov@linaro.org>, <dri-devel@lists.freedesktop.org>,
- <devicetree@vger.kernel.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Xin Ji" <xji@analogixsemi.com>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v2 2/3] drm/bridge: anx7625: accept 32-bit I2S sample
- width
-X-Mailer: aerc 0.22.0
-References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
- <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
-In-Reply-To: <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 08:17:30 +0000
 
-On Thu Dec 10, 2026 at 5:14 PM CET, Riccardo Mereu wrote:
-> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
->
-> Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
-> 32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
-> from each slot. Right now hw_params turns down a 32-bit width with
-> -EINVAL, so these hosts get no audio at all.
->
-> Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
-> widest word length the chip has.
->
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
-
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: amlogic: possible wrong TDMIN loopback mux
+  indices on AQ222
 --
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+
+commit 482bdceebe5ffaaf76276ec98dcd33988de56958
+Author: Jiebing Chen <jiebing.chen@amlogic.com>
+
+arm64: dts: amlogic: Add Amlogic S4 Audio
+
+This commit adds the audio device nodes for the Amlogic S4 SoC and enables
+basic audio support on the Amlogic AQ222 board.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts b/arch=
+/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> index 0a3f81ea0fb0a..9086954d64f5c 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
+[ ... ]
+> @@ -129,6 +140,141 @@ vddcpu: regulator-vddcpu {
+[ ... ]
+> +	sound {
+> +		compatible =3D "amlogic,axg-sound-card";
+[ ... ]
+> +		audio-routing =3D "TDMOUT_A IN 0", "FRDDR_A OUT 0",
+[ ... ]
+> +				"TDMIN_A IN 0", "TDM_A Capture",
+> +				"TDMIN_A IN 1", "TDM_B Capture",
+> +				"TDMIN_A IN 3", "TDM_A Loopback",
+> +				"TDMIN_A IN 4", "TDM_B Loopback",
+> +				"TDMIN_B IN 0", "TDM_A Capture",
+> +				"TDMIN_B IN 1", "TDM_B Capture",
+> +				"TDMIN_B IN 3", "TDM_A Loopback",
+> +				"TDMIN_B IN 4", "TDM_B Loopback",
+> +				"TDMIN_C IN 0", "TDM_A Capture",
+> +				"TDMIN_C IN 1", "TDM_B Capture",
+> +				"TDMIN_C IN 3", "TDM_A Loopback",
+> +				"TDMIN_C IN 4", "TDM_B Loopback",
+
+[Severity: Medium]
+Should the TDM_A and TDM_B Loopback routes on TDMIN_A, TDMIN_B, and TDMIN_C
+use IN 13 and IN 14 instead of IN 3 and IN 4?
+
+In meson-s4.dtsi the TDMIN nodes use compatible =3D "amlogic,sm1-tdmin".  On
+SM1, the TDMIN loopback mux inputs moved from IN 3/4 to IN 13/14, as seen in
+43ffb52862c6 ("arm64: dts: meson: vim3: enable hdmi audio loopback").
+
+Since axg-tdmin maps IN 0..15 directly to the TDMIN_CTRL selector without
+per-SoC remapping, using G12A's IN 3 and IN 4 will select the wrong hardware
+input and break internal TDM loopback capture if S4 shares SM1's mux wiring.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-audio_drvi=
+er-v11-1-68ab40a96691@amlogic.com?part=3D1
