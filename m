@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961565;
-	b=1fytqwIqehbsM9iWvD7IO/pHI9IM1TW1uDHC+MB7nl73btSh/HxQnCU4XmtRHx1lcVnJ
-	 Pqsq4oJL89TpD+2m9qGJFG5u5r10eBGVt5OHD8MwL3QcUg18TDiRMb/CyAtFNjDCyilbC
-	 eiVMh1ZvOTa1S0pu1QtlbDoDt1nEPY5VVn35VR1aKYYGWmLqfmZJbS2n0leUF+F+l75ou
-	 CvkP9nwkOMNUMWqj5SabsQES5l8N/apd5gQCKllXj10nZKRif612mwVJrYQQHaVJt2iEv
-	 uJotstqfSsf8PVfkePWx9k2tcc9oriIYPjWXQCwrovTlTU6AtG4itMG9h3e2JsWTqrw==
+	t=1796961759;
+	b=mmg8mcMFXwCXD07EkGv0qM/hIRASt4oiKI93u6VP25rTN/gE/X0sWlL9wsVk2RZomjUK
+	 LQFzNg6sHEfgxFY9tLxdLl2pA0arLFJ7qO30fQpjCaIpEN3p53XNuGbD4QRdARMFeEopN
+	 ng3KjovaKplix9SvncBkPvsHfqHHIDe6y6+oGAcXBhS1CDOoBC1peOiQrbKLq10b/x4oh
+	 6CwXn3C41Faj1NqaVFjR3R20fjW3080tH45V2XAztck3s7Iyb1b2h6zVQy9JpH/c7//tW
+	 tHl5ii0KDAm4wEeyMoYf6fGjC+whr0rg99FPHfFgdu79vNHIWOofB14LTVx4iFvrYKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961565;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ePFB3a2IBdhbNVttKXGkha0qcXgqs6tq4ZH8G7PaWEQ=;
-	b=F3nau1ah8azLBPsOnV0ytX2EQIk2IsWjtP2NqpKNo3pdf0R4Mw1wKY34BH6YmAMXSuHR
-	 ZiYzRjpvCBLz4KUDRcs3L5cXDd+T0hsYc1Oj5z3rtL9tWzEm1MfLDrQj4t9RWtV9GreaK
-	 972zxIEdBROFUPUiuCYx+vRIJbf80xyfp8wcqhCRiprOecAXaYgzm24GrNoo8Xafz0b9a
-	 9VEg5h4URIFAYVNppRhlxpbjxab7ObDW2/t8Ph55lxFNUM4ThgFD5SWCCL6DPuYB/s3v/
-	 XvgKMb7vQ/CEWTIADoXn4e0913gnBvbDxwX2XIP25Nee3Dinhl/aaRKJV9BmZYjpwwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961759;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ujkkr+fhKoOVRaLqHe3Ks9aNGSBzomt6w92dIrUbmDo=;
+	b=vh++DFsFEOnaqLICuyjY3WgVEXJTftkaeZdrHlNMW0lLvKU3ajCXlO6UwPSAJvy+Gtfx
+	 5vVqDS4dLPgetwx57Kxg93eGPGcKF+IvMIiEfSphRDx1J34Tad7MuJR4fXFYhLKM45Hrg
+	 msWx5kDDdGduOx4I2uy5v1R2ItG9obdJ5sER2MIcYU7ZWe4cxavYfi3AhQOGE4Gz4lui8
+	 Qdh+Crjfr4w4CnhTSZvjINVEqogukl0CuT/ckmVEZkSEMwPC36unfWEQc4Dvf7jvGuFjO
+	 qqkbMbtyBKv87o0WY9QJSoYm1DElpBadM/yDvrSxqJZ2juIEO11YwuRn25FEIGFE+AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TicmbSyD;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21705606A33B;
-	Fri, 11 Dec 2026 03:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21705606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dEldXT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0760606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 04:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TicmbSyD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=ePFB3a2IBdhbNVttKXGkha0qcXgqs6tq4Z
-	H8G7PaWEQ=; b=TicmbSyD1TmFNdgWvR9VG/ZfOaUX2NhYJz9VFkHJ6C50VZAoLg
-	d2ZK2YyY0/rYQSREvN1zSRVf15pvD1Dw49LYGos4QYPLXJFJa5tCHgds60J/QA+w
-	7qhybdWST35YrbBWiGPUWoWsuO6NJJ9GsJ4HDbmEWYUuCxrNACg03xHR0=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.195.61])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_jLsdBtrN51PAQ--.272S5;
-	Fri, 11 Dec 2026 11:58:48 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 03/10] ASoC: codecs: aw88461: support boards without RSTN and a default image
-Date: Fri, 11 Dec 2026 11:58:29 +0800
-Message-ID: <20261211035836.2233433-4-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dEldXT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5C31F00A07;
+	Fri, 11 Dec 2026 04:02:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796961758;
+	bh=ujkkr+fhKoOVRaLqHe3Ks9aNGSBzomt6w92dIrUbmDo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U5dEldXT1rln2nymL7uLCHajn5FwGrl0qbYCQBkH/lU949OwVU6ntRI2NZKw4qhCe
+	 nICEa+H7BwDHy7DHfZiZcKrMxlqvi55sVgC/RUdyYnLJg44iftohM4BtJ+fAoVZNUN
+	 pC5IWko13mm+aAM5U2b20xonF+jCvbaDgX0Vp0R6bo6kCKSTE5+OpJbSzIgRf9iFmH
+	 MdPVELTXakIS07VwGq9J8+1EhS7APljZp3uWXR7+Q6MRsZkX5CjQ/Cdi0u6S9NEGM/
+	 hG6NJW79u82hQHC4Q6AGYIm0Ts3P+2vEMlgpvIiNrWVyPs42GLyrCn3vNmJIvh934l
+	 tyC+f6L+3X1Bg==
+Message-ID: <sashiko-outbox-262542@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v3 2/4] ALSA: usb-audio: move fixed mixer range
+ quirks into a table
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cryolitia PukNgae" <cryolitia.pukngae@linux.dev>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261211-sound-rfc-v3-2-1b82f044f69d@linux.dev>
+References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+ <20261211-sound-rfc-v3-2-1b82f044f69d@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,97 +61,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCH_jLsdBtrN51PAQ--.272S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF17tFykJw17uF1rJFWDArb_yoW5CF4rpF
-	4qkFs0kFWDKr18C3yUXF4UA3Za9wsxtFsrua4jgw1qy3WDtr92qF4jkw15tFs3uF92gF15
-	trW7KrWruFW5Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPlb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIE
-	c7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
-	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
-	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x
-	0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
-	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
-	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
-	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
-	IE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZF
-	pf9x07je6wZUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgBFsz
+Date: Fri, 11 Dec 2026 04:02:37 +0000
 
-RSTN may be tied high on a board and the ACF image has a well known name,
-so request both the GPIO and the firmware with a fallback like the other
-Awinic drivers do.  A fault cannot be recovered without the reset line
-since the fault bits of SYSST are sticky, so park the amplifier instead.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: usb-audio: mixer_range_quirks hardcodes -90 for
+  0x0495:0x3042
+--
 
-The part has a DVDD pin; enable the supply when the board describes it.
+commit 35fb9bbfbf69bec36c420eb3bbe1a07f55da26c0
+Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
+ALSA: usb-audio: move fixed mixer range quirks into a table
 
- sound/soc/codecs/aw88461.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+This commit moves fixed USB mixer volume range quirks from
+volume_control_quirks() into a static table in quirk/mixers/range.c
+matched with glob_match(), keeping value-dependent quirks and mic
+resolution flags in snd_usb_mixer_apply_special_range_quirks().
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 45e0e6f83655..e921069203e3 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -12,6 +12,7 @@
- #include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- #include <linux/string.h>
- #include <linux/unaligned.h>
- #include <linux/workqueue.h>
-@@ -28,6 +29,7 @@
- #define AW88461_I2SCTRL1		0x06
- #define AW88461_NGCTRL3		0x5e
- #define AW88461_CHIP_ID		0x2308
-+#define AW88461_ACF_FILE	"aw88461_acf.bin"
- #define AW88461_SOFT_RESET	0x55aa
- #define AW88461_PWDN		BIT(0)
- #define AW88461_AMPPD		BIT(1)
-@@ -157,6 +159,9 @@ static int aw88461_down(struct aw88461 *amp, int error)
- static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- {
- 	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
-+	/* The fault bits are sticky: without RSTN there is no way to clear them. */
-+	if (!amp->reset)
-+		return aw88461_down(amp, -EIO);
- 	aw88461_reset(amp);
- 	usleep_range(1000, 1200);
- 	gpiod_set_value_cansleep(amp->reset, 0);
-@@ -350,7 +355,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
- 
- 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
- 	if (ret)
--		return ret;
-+		name = AW88461_ACF_FILE;
- 	ret = request_firmware(&fw, name, aw_dev->dev);
- 	if (ret)
- 		return ret;
-@@ -619,7 +624,11 @@ static int aw88461_probe(struct i2c_client *client)
- 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
- 	if (IS_ERR(amp->aw_dev.regmap))
- 		return PTR_ERR(amp->aw_dev.regmap);
--	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
-+	ret = devm_regulator_get_enable_optional(&client->dev, "dvdd");
-+	if (ret)
-+		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
-+	/* RSTN can be tied high on a board, so the line is optional. */
-+	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(amp->reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
- 	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
--- 
-2.53.0
+> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+> index cbc91746c6199..716b7f183e08e 100644
+> --- a/sound/usb/mixer.c
+> +++ b/sound/usb/mixer.c
+> @@ -1148,165 +1148,32 @@ void snd_usb_mixer_elem_free(struct snd_kcontrol=
+ *kctl)
 
+[ ... ]
+
+> -	case USB_ID(0x0495, 0x3042): /* ESS Technology Asus USB DAC */
+> -		if ((strstr(kctl->id.name, "Playback Volume") !=3D NULL) ||
+> -			strstr(kctl->id.name, "Capture Volume") !=3D NULL) {
+> -			cval->min >>=3D 8;
+> -			cval->max =3D 0;
+> -			cval->res =3D 1;
+> -		}
+> -		break;
+
+[ ... ]
+
+> diff --git a/sound/usb/quirk/mixers/range.c b/sound/usb/quirk/mixers/rang=
+e.c
+> new file mode 100644
+> index 0000000000000..de0d60e7cf080
+> --- /dev/null
+> +++ b/sound/usb/quirk/mixers/range.c
+> @@ -0,0 +1,185 @@
+
+[ ... ]
+
+> +	/* ESS Technology Asus USB DAC */
+> +	{ USB_ID(0x0495, 0x3042),
+> +	  { .name =3D "*Playback Volume*", .flags =3D USB_MIXER_RANGE_ALL,
+> +	    .min =3D -90, .max =3D 0, .res =3D 1 } },
+> +	{ USB_ID(0x0495, 0x3042),
+> +	  { .name =3D "*Capture Volume*", .flags =3D USB_MIXER_RANGE_ALL,
+> +	    .min =3D -90, .max =3D 0, .res =3D 1 } },
+
+[Severity: Medium]
+Should USB_ID(0x0495, 0x3042) stay in
+snd_usb_mixer_apply_special_range_quirks() instead of hardcoding
+.min =3D -90 here?
+
+The previous quirk computed cval->min >>=3D 8 from the reported value, and
+the commit message says value-dependent quirks remain in the special
+quirk function.  Hardcoding -90 changes the range and dBmin for any
+matching control or variant whose reported minimum does not shift to -90.
+
+For example, a control reporting minimum 0 previously ended up with
+cval->max <=3D cval->min and was skipped by __build_feature_ctl(), whereas
+this entry fabricates a -90..0 range and lets init_cur_mix_raw() send
+out-of-range control values.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-sound-rfc-=
+v3-0-1b82f044f69d@linux.dev?part=3D2
