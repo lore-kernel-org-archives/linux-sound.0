@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=66.45.233.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001542;
-	b=aTtFwxpd25GB3oWy54b+NcBEthNNyQgt9IwVdnaLjErewrKpeMJw+Ma5kG/zxmDodZkz
-	 N7DTNLu+xqCuCJK/HFC6sAd7QvjqhVVO2vqAxDBtLu+z27GFKbDfzv0Gw6V8W8xY2b2mG
-	 397Uq8mybE2Go/lhLVk+kLWJcZejv8jc2Sm3L0xc2GdsDSvG/m0m/RHedJwvu9PDPsUxx
-	 oBI+lhf9VKdULlqoy9uHi/Lj9ifwdN6SbrD9npCfh8cRtVdrftz6Leb9ZcFuktO1h6oAO
-	 znGAQIdF/HxkKTjpibvYubsISAN9Z7SyZdxGk30/Omil8UufhmsqHpAKg7I8CniAZaw==
+	t=1797003955;
+	b=w5LR1EQRk2Ac3yXNt8MqhqS6qpyE/lh640a60Ikol4KKLbLdff0jXZ8Tz5ds4ceVrvmN
+	 ggb3spVMd8cH2trziU0ZUMmrRIGIk/n3C8wnytCUA1bS0SIo0VLIpvOdPnLQTHw4prBUr
+	 purHhHo+TUSPAJDRBMliYbhF1kPFof0+YtiHb4v3GIhjvaH8V9A/BifoEWvUzkSO16CA1
+	 tYMFB8bf3sj+jvcRt+hR8QlAwZGhonfKEML4mUcRC/ekK2Z9/DI1DOfsmofMt50P2LxGb
+	 z2FpvLIb1jM7+XV5MEtVRSlEhCkzu/w05WgcV14UzkpxCIYTgSREkwVrC6xpkHXKE4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
-	b=dpxCSJdl4CPff0mJPP4WIfhL5RjxACXHnCMv2N3nSjSXKhz7JG0v+eKVmNKxlu7wIITC
-	 1WC1DRiO9wVyukBtQBOC8LyXxCVZrvionkBBlj0RHTvGoiRWMM7wt6IgeDHgHnwPOJddw
-	 No03VxAv0sy1Hr0V0XGS+mMJvRrr4VNrs3+ZBCB4JzhMrFctWyJuv1IXgsGyaMUIZzNm+
-	 wpfbiu5ZMn1UtKnbvHlpHR2Zmegs/3rb4gj+mc0krjTzPhqqpL8sPWKDQOmCX0txRjD6D
-	 NovfPfl7uNUdxvZN4HCvWkOvLI2DZnpXNoHj8UOMs61ROnlw3Qj/8qVy4pMI83vCxXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003955;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:X-MB-ID:Feedback-ID:
+	 X-NS-SCAN:X-MAILBABY-ORIGIN:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Received:
+	 DKIM-Signature;
+	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
+	b=ESEtR+cz9tiOLtU4iwmeKwocFA2NGG6AIIDTyhU+Wn/6AUux4maLbYd94GncHWGmNLfR
+	 oWKGIWuqAYllP5sRTT8rERUpJIj+7wexfGWbAPXGGgR2sl/E0Wi91XbKwSN9rpiTigmhk
+	 POmOXgfubEiGynNI1pzQbwGr1mcPF69Ae1KUDNmNsbQcCgFXt5it7P98MPaphs6NMeoe+
+	 4vMiuCCgugMvhb1kQt5Ko+wtY+BV0e1vVIJ5A1tDhZV/6MseVyZj2yxhGVlrV9yy1erEd
+	 yCeoW+mC9NzC7aOoUWzlclQgtnw1we1h0kM43euSEIBtagNdZpO4AR86dpk+zAcuYrw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6Y9S3Be;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zoysoftware.com;
+	spf=pass smtp.mailfrom=zoysoftware.com;
+	dkim=pass header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b="UWS4ARs/";
+	dkim=pass header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=66.45.233.20
+Received: from relay2-d.mailbaby.net (relay2-d.mailbaby.net [66.45.233.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7875C606A327
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7875C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEF8606A327
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEF8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zoysoftware.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zoysoftware.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6Y9S3Be
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b10d24345dso9706427b3.3
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 07:05:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001541; cv=none;
-        d=google.com; s=arc-20260327;
-        b=s2eZlF9q6DbzzWhf01lpQskfauH3o2KnevCCfXB7tTyZtR5wBoON+h7ubcPmEX7Ay5
-         kl34wpv+PYyCPyKnlSpBuTX99jdHyrU9wXqw8aH3KdiG/WOH4rSNQAqFo352qPwIAolA
-         I8i1Bo1eNIOk2yOd0bf42FOgPXlY4Surf+KLYGhKqcFFxMlCnA/2LzSGryQfuxA3/bjT
-         4yrSb0xRiR1kreVO1Fgnp7j1cbRj6schwfK9gw6yZDkVKYBjdMwM+4Kww5aBw7jJxOjN
-         whsdDtVnVumx/Sn2kx0+szqH1PPoYyWG/RDBPL7kckPwNPepGqskNieAZLXAMoY1frGv
-         h3tA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
-        fh=cAiBki4trfsq7b49eL5OSH8B4MZhq4u4/74EKaTeCY4=;
-        b=q8xsLd3jPFlI9Jigmx1zyx5iQBrcjyw7RlcrWAQPi5iAD8uxnNhigyAu2F8coDQm0s
-         XMNaklNAKOrpo9K7UnrOgxleMdwQevBX8nl3rR+IrEZDXgQ6UcjnhfLtRbrUwXOO79dk
-         WtlnY3ZEZC5JBU0GPPwb+c8SS06NRW8SUTtyEK9i1EAP5F6vSKS0mZ9CAZNybQHmNWRg
-         rBPhoA+A+ZLsklxRyfcCAXFUhk8F05WWIXpjgLiIrInanqp2f6udhN0sPBNXzTjpdbI7
-         GQRyGWXfmViEGJNEKLy4CKkFO0XqYNzaXwbzITkkDFX4LG67E6D8I6Q34zk3QXSl1gqa
-         Y3gQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001541; x=1797606341; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
-        b=v6Y9S3Be0KXEITfAHZUo+Sjxe1N93ZS9Zm58XS6ku0Y+/0RvoY05b6rVrH2nKaEZBn
-         09KofMv9kdvXwKHtmlLLVExOpM1EBgW0488h1hgk0kRvTKkmESGymaT+0b7RceuFEeRk
-         +PpjsKPcbjcS7pNFX/O953H2NwJF/S7s8z2N9EwQvvUpGX80S6sEnqjWygDG6FbxOMiF
-         ER36WngOYLoNARocVuEtO0Xo3gjB26ga82XMqyF+5G1/PiDiEHUj3D9NO0c+JX5QWiZd
-         bpMzVF/JkVUS36LOT037NhfWppaFDrOLvm/dl/ys8YSo0Q2HnY4mYGwvezHEGUg2wncz
-         iVgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001541; x=1797606341;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
-        b=JcD6w/x0S9Wqeb6Tr8KrsrIJgWvdi1Uol/YkXgUJAg+aLjPcM/L1sECkftlNEfYa5l
-         htF5YPM7VnhCzmZGRmcqrrM8tj6SZd4INTseiZ7F11Y2IbCytAU4LuWxEj7a6ZWjscD3
-         YH4oqHbaurAbBYvlcyaIhbwFKcEcTU9uvGkCEQpD6ZGi7uVRJQBbE246DATab3kWZxE4
-         mzquwHjn/Kjzkii9Pl/1qQD5kGeag3nDH7j+64MdiSjPfn12g9QV35rRMV9tTsc8XgdM
-         10gfyz4coZN8xHqkj+9Rje1js7nLjgW43HDpSXzxr4AlYKcHDGK/Tn5rNC3mmbmEjpnT
-         JD5g==
-X-Forwarded-Encrypted: i=1; AL+hErHH9C093Uuhp2TFYLJe2753EpWw2rK6QduxNMdEz45V4WV12ici1u930yKYmUtdLQIYrDQ2Ye9oqk534A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0OoDgS6C8By6eHibuLAaq13SKJjcF1UjszhY+mrcdnoNI/rPd
-	y5k2vo0QLis5C/jJ8opQ6aqM0qFB+QYPLYs5hgAbTXH5HOI2+S60x3lcEHcueTbHI39wVgIMvVq
-	jIitcUlHqhXsWpJJ8s5J5Ceh9/WbIB7Y=
-X-Gm-Gg: AZFdTZdritvD8+E99IKYfN1Xl81XyQ5Mbp4BXNf02TQKujAxGcMzsO5KruO/Snw+WFS
-	sTcgL63dyyqNXZRsTRpfmEXOSNLZfVPiA0eQn+Wsc0cTG1gtGWqH7L/Z5OYPdkXHf7TjWXJ+KXC
-	PY94I/EPi+OfIkwUM2+Xt3Gaq+dNStPT0TzCUXbXYxf6CCX40dVUrI1eHk6SZkiqQ9q6mt2Jscp
-	2lWRgm1j7DUfd6GA8QfbEcyW8N2epGW1gHnJga4sFf2EuxMgRFbszkTJ7pKxv9xvt637UqNuZ3o
-	8TSnLWfKZ72cBK7R30pZo6aoIsm2nefbUswkRSAbpwAsp9uwE2mwCXnru8Zfp+Gc/ruSU6Rajgv
-	WbkRoUBg92xZtlBJm1cAQBS5r3FtisJfJvYJV59AqMBWnnwfoCpG94oVF9lTZX/Jh2uJS1V1cKI
-	T3QQ6ygnhUvMfQ7c9bDeM=
-X-Received: by 2002:a05:690c:3382:b0:8b5:6578:5c9f with SMTP id
- 00721157ae682-8b75eb3cc03mr16555707b3.57.1797001541288; Fri, 11 Dec 2026
- 07:05:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b=UWS4ARs/;
+	dkim=pass (2048-bit key) header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbaby.net;
+ q=dns/txt; s=bambino; bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-transfer-encoding:feedback-id;
+ b=UWS4ARs/Ne6MZ6O7/yJnoBZM0OlQZn5NmTKxzgfNjTati1R5Pz4407BcF9wAayqhvgX5oS0EH
+ wFh5v6HwWemNpFMTwFs9iU+h5PNYwtHxTs7B8ZlM5sZ0jrihigaE6WrsYj9mClGymUes73Rzigw
+ oLSxwts/yA12KmB6OLEYRtU=
+Received: from mail.zoysoftware.com [162.216.112.20] (Authenticated sender: mb84774)
+ by relay2-d.mailbaby.net (MailBabyMTA) with ESMTPSA id 1a265c82007000c5e1.001
+ for <linux-sound@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 11 Dec 2026 15:45:43 +0000
+X-Zone-Loop: 08c6916137bbe3d271b60b1bfb4ff7743aa0a9272413
+ARC-Authentication-Results: i=1;	rspamd-cluster22.mailbaby.net;	auth=pass
+ smtp.auth=mb84774 smtp.mailfrom=ricardo.castro@zoysoftware.com
+ARC-Seal: i=1; a=rsa-sha256; d=mailbaby.net; s=detka; cv=none;
+ t=1797003944;
+	b=gbzOVzHD6lyByXKDpGTcgeL5oWNUZ/yNCZMFt4Pp1byr0FJkHn041Ny+0xES5DlKNdtmYQ
+	XV+1oWCkb2r8PP/ezklU4WqrXbaq2Qa1Ndg3XvzIixKIN1DaKrZ8VoKjEDS0Sm61nWvGad
+	ZWn4x4tWHoel6mN0jAHXWcQ0eIOgr2B2BijWeRdzbuaJD5M8pAssDKawcrQp5i2xPud9+v
+	a6DDY7aRHmEwlZMbGhQ5aAYwRKp5dNfsCv8mqihLj5tJha65664Tgit+Pv4WuhLRJRSbTf
+	CNPXelGBaPFIr8ZO1KeRxURKwCRidEC1WX88XLhUgbR/zB/4+Ue6SbSKwPvW/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mailbaby.net;	s=detka; t=1797003944;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
+	b=QOxh0oravtNvU/A5+XmbffDDpLmfVz9reLVYvntmoY+70HPsRrNJODh/NSOyxxPBtuvAh/
+	noohGBWunfn9ThzCEhZUQEt6VXbOCKV7i1p39JgyrMR1LKBqo8sTbqsmBRctbmdkzZEn9F
+	y2LKWZEe5FnQ+ko3ZDVWIkIbwQszo5ahB2gHSD0shsuFlPFeOpT742RADVdg1TvLXxmWzn
+	gGkQ2ZxuN5x+x0P//S+6VD222fUm2IJKOdESBZ2P1nbV5wR0bWJLWdkMDpMMhUKv7QVsBG
+	vWKmm4S8/FHaHxbrIfBJltwoH9RJ06bBsCHKWlX2XAbw/tObHbF8ui8Mj2N6Sg==
+X-MB-ID: mb84774|zoysoftware.com
+Feedback-ID: mb84774:zoysoftware.com:587c46465b425f5d42505e5a4b59:mbaby
+X-NS-SCAN: PASS
+X-MAILBABY-ORIGIN: PASS
+Authentication-Results: mail.zoysoftware.com;
+	auth=pass (plain)
+From: Ricardo Castro <ricardo.castro@zoysoftware.com>
+To: linux-sound@vger.kernel.org
+Cc: Ricardo Castro <ricardo.castro@zoysoftware.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
+Date: Fri, 11 Dec 2026 11:45:33 -0400
+Message-ID: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,45 +97,112 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com> <CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
- <87mrqbyiow.wl-tiwai@suse.de>
-In-Reply-To: <87mrqbyiow.wl-tiwai@suse.de>
-From: =?UTF-8?B?0JDQvdC00YDQtdC5INCQ0LvQtdC60YHQsNC90LTRgNC+0LI=?= <aladex@gmail.com>
-Date: Fri, 11 Dec 2026 16:05:29 +0100
-X-Gm-Features: Aa3M54qqr-qVJAT9ot4b9_WlQYraoCaBvE69CfD5FpA5M8CVTYZxvHYdn68Yw7I
-Message-ID: <CAJBC9hjixEVur5_robyzXgJ=K71v2YqoQs07RYb3Q74jefGvWg@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2
- volume ring work
-To: Takashi Iwai <tiwai@suse.de>
-Cc: tiwai@suse.com, perex@perex.cz, dmitry.torokhov@gmail.com, 
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Received: from localhost (Unknown [127.0.0.1])
+	by mail.zoysoftware.com (Haraka) with ESMTPSA id AE9D7A8A-AA57-4904-8A3A-2882CA71BECD.1
+	envelope-from <ricardo.castro@zoysoftware.com>
+	tls TLS_AES_256_GCM_SHA384 (authenticated bits=0);
+	Fri, 11 Dec 2026 15:45:43 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zoysoftware.com;
+ h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
+ To: From; q=dns/txt; s=s20260409331; t=1797003943;
+ bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
+ b=D61MNq0EuzuPfP/4ptH4v03XnbNVJFFaBwluDNEF6R89FfiZ5fvHhFIUmpKiwC79XdxStmEqs
+ lioZdE6azZSpBy1q+EeiPER9akkCwmsvagR3QLto8zD2/zMpg+qpV/X0Zmm4t24P2goJ9H1yYlx
+ VSoy8JVF0MPDR2PXpBjHuJqbPcz9IqXYgPvDO+c861cnKpu7SozmHBZBEzzekjVg+DCuVKcdrv/
+ TuX5aA7sLqgNSUVvwcEvmtHdMlW98/JODilzkXLjErtfTrX6DjwDmNz7VmW+jOfuXWjWKlwxxWC
+ Z1JSL6LNbylgorqu3RpGHQOfKaKnPA/sFrLIOsh8ExwA==
 
-On Fri, 11 Dec 2026, Takashi Iwai wrote:
-> If that improves the usability, it's acceptable.
-> But, the lack of dB info without TLV is awful for user-space, no? How
-> can user-space adjust the volume properly for a certain level?
+The HP Victus 15-fb3xxx (board 8DD0) ships an ACP6x audio coprocessor
+(PCI 1022:15e2, revision 0x63) whose DMIC is enabled by the firmware
+(_WOV returns 1 under the ACP ACPI node). On this board the Pink
+Sardine stack (snd_pci_ps + snd_soc_ps_mach) registers the DMIC PCM but
+captures invalid, non-audio data, while the legacy Yellow Carp PDM path
+captures valid audio. The WOV/PDM register block is identical between
+ACP 6.2 and 6.3 (offsets 0x2C04-0x2C60).
 
-Hi Takashi,
+Add a DMI override so the legacy YC PCI driver binds on this board, and
+add the board to the Yellow Carp machine driver quirk table.
 
-Thanks for looking at this. You're right about the cost: without the
-TLV, user space can only set a percentage, not a given dB level.
+Tested on: HP Victus by HP Gaming Laptop 15-fb3xxx (8DD0),
+Ryzen 7 7445HS, kernel 7.3.6.
 
-I left it out because this device has its own volume display, which
-shows the position on the Windows volume scale. Without the TLV,
-PipeWire and PulseAudio map their volume linearly to the control, so
-50% on the desktop is 50 on the device, as on Windows. With a correct
-TLV they use their own cubic curve: 50% on the desktop becomes -18 dB,
-which the device shows as 30, and turning the ring to 50 gives 67% on
-the desktop. The audio level would be right, but to the user the two
-would look out of sync.
+Signed-off-by: Ricardo Castro <ricardo.castro@zoysoftware.com>
+---
+ sound/soc/amd/yc/acp6x-mach.c |  7 +++++++
+ sound/soc/amd/yc/pci-acp6x.c  | 27 +++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
 
-For this device I think matching numbers matter more than dB info, and
-they would work out of the box. Would you accept it without the TLV,
-with this explained in the commit message? If you still prefer to have
-it, I can add a DB_RANGE TLV for the table and try to solve the display
-mismatch in PipeWire instead.
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 96b0bfe..f7821ef 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -675,6 +675,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb2xxx"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index bacbfc5..e0b0a7e 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -11,6 +11,7 @@
+ #include <linux/delay.h>
+ #include <linux/platform_device.h>
+ #include <linux/interrupt.h>
++#include <linux/dmi.h>
+ #include <sound/pcm_params.h>
+ #include <linux/pm_runtime.h>
+ 
+@@ -141,6 +142,26 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
+ 	return IRQ_NONE;
+ }
+ 
++/*
++ * ACP rev 0x63 (Phoenix) machines are normally served by the Pink Sardine
++ * stack (snd_pci_ps + snd_soc_ps_mach). On HP Victus 15-fb3xxx that stack
++ * registers the DMIC PCM but captures invalid, non-audio data, while the
++ * legacy Yellow Carp PDM path captures valid audio. The machine firmware
++ * enables the DMIC (_WOV returns 1 under the ACP ACPI node). Take over the
++ * device only on the systems listed below; the WOV/PDM register block is
++ * identical between ACP 6.2 and 6.3 (acp6x_chip_offset_byte.h vs
++ * include/sound/acp63_chip_offset_byte.h, offsets 0x2C04 through 0x2C60).
++ */
++static const struct dmi_system_id acp63_pdm_override_table[] = {
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
++		},
++	},
++	{}
++};
++
+ static int snd_acp6x_probe(struct pci_dev *pci,
+ 			   const struct pci_device_id *pci_id)
+ {
+@@ -165,6 +186,12 @@ static int snd_acp6x_probe(struct pci_dev *pci,
+ 	case 0x6f:
+ 	case 0x62: /* RPL */
+ 		break;
++	case 0x63:
++		if (!dmi_first_match(acp63_pdm_override_table)) {
++			dev_dbg(&pci->dev, "acp6x rev 0x63 not overridden\n");
++			return -ENODEV;
++		}
++		break;
+ 	default:
+ 		dev_dbg(&pci->dev, "acp6x pci device not found\n");
+ 		return -ENODEV;
+-- 
+2.56.1
 
-Thanks,
-Andrei
