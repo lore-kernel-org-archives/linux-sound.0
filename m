@@ -1,101 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796988722;
-	b=y9V/Zf4RsUrZbQDnIxdx8jt7JRgoTr4F5CS5ldjqEG7T0H+v+FDDcPPL2QmE2UcZ9DuP
-	 y4AQ6UlpuC8FgLMUNtHH/h5B4osxi6RdssNUOG0LqQsgEMt2E4ps19NBVnUomtl3GYJM8
-	 GJAotoqwu5aYOLxmJETLSrUmEYJNIL1lTTDmuHFLq74Z1gxThMAjFC4UXCmJQCGEvfUQ6
-	 QHopRhOtFfy+3tpuwbY+HJ3oRGH9P/Oys09IA+bgNat9htrrhPmNyWVwW3vkBsgUy4J0P
-	 bh8laMjB/VZGmdYYTE7tThCGxU1qDxUEeBxzEIyyhbDkXdcOpjRh0y+KOPfjI/UfQQw==
+	t=1796988755;
+	b=BMqQkJyjKdA3jXbvV/oC2BBuMpyrCTjvvIOkqCX8IG44wzZWuWonvekPnazVgd9uQCog
+	 SfxD7kV1545bjQEMVJ2Dka43tTDI5qToM+I45BTX9Bt0tXCprBHND2Bh+uH6n6IU24BW/
+	 mGdJHOP5PJdKVW/yzm/IISqtgnqBWcJjHyNJoSU+pcWDVsCfJI1YK09cWC1cZkLFFDsfW
+	 LhE1pJ9HaQfqjrhDKSJKWq6lr0OB0O2IyhAujIrHpHDB1JcWymK4bhzq2DS4ZZ6pkvGDN
+	 KTqEKV9uBGrHNNQzLkEjKe7KpvuK52o2LHk9LWIV1KrR1b59+ArWttKIJK9zozqJqrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988722;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988755;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=I3brvFF89K+XqTQfnAjmBhxBNvA18dx3lK2qAwA3OWo=;
-	b=gEUz0b+nMBaTMRNZytff9w7gbd0/kMdRYzFP/ii7FwTMtfBotiOvWpD2SOxOgOGb65Uc
-	 JEzowmopb+IElhfHo8H9mkCEuNzjBVRGGVFMt/SFI70cxNEPRXfu9hDD2KA75sC3JW9RD
-	 9OJM+LNQBRaNlzAAsk7wuaS87jLFcbPbmdSQreTsBY7Vgg1eWLE091CRirtpie54tfs/i
-	 t6MSxcBtGTJgSqguyZDucKQdvnBn/uW8qte1lVMdJ3LlJ868LyVpfk2fUA2zdg/G0KzFZ
-	 3NXChcKFytiXJThi5yOu1DERuN0o4zEbALbIEDSiD6kYV04GsjzeSBD/JuTsrT0L6+A==
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Reason;
+	bh=mIS5NP+Yqt5ZfZtCcdvfNC8SCvbPjdiRdR3vdheMZYk=;
+	b=mUfzB7LCiewkEo1xX+wm30RpjOJdN6gr2uMs78yfBwb8PDhvtiD+XOm+a86yGhwisRDd
+	 nlZXJxbr/kOgIUb9bQ7iUGYVkrkrPyE49ri+2kkNNTo3EpA76q9zBaiXnyrFYyNzkaPrV
+	 +R+cRvwY1CiiWaHZhz9pH5HYgNTpQIHi/v1ijRKVNiSK/KUNUgPPBEu12ZwoxxfM/DxFr
+	 SSkEdNoYmMrdjkW87rtu121qcqcnZ9+PC1hbA83xvl/7KAv4D5YgxW6Z5VzmichY10QOh
+	 LQ8NtjGdLC+wv02GWiinD7q9DPBAnBqaXEJXAe0KOKAai/6gPBbfcqrkTtZM8sTHSAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.it;
-	spf=pass smtp.mailfrom=outlook.it;
-	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=D7gs7vI7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.49
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazolkn19012049.outbound.protection.outlook.com [52.103.2.49])
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b="e/CyMNNW";
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=hOWCTqxk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6631A606A31A;
-	Fri, 11 Dec 2026 11:32:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6631A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327D0606A31A;
+	Fri, 11 Dec 2026 11:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=D7gs7vI7
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=e/CyMNNW;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=hOWCTqxk
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBAwhKi1628025;
+	Fri, 11 Dec 2026 05:32:11 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=mIS5NP+Yqt5ZfZtCcd
+	vfNC8SCvbPjdiRdR3vdheMZYk=; b=e/CyMNNWFGM2oqr7+9fw8FjgReLgpCe0NP
+	mDHaKyO+dcNsWfcAojPAqSsEIqxU5ZvUuBH41xxCzsDFbhrvjaKYxG9Dc/hoMt3u
+	Ge5lV9h9MVUfrsB0fFk+RLZJP7G7KNvqh5w9swgRA8hH1LJZyfVn0TpgjBdkj0LB
+	hua3Y0Eavvz4Q1mu3JZUJTpl9/rjpTm2AbnRAo/TODZb9lVKSnaczyhrwdqrBKDS
+	gZy0NJTUYxtd4y8Wkolwy9/G6uB8fHbSeflLL3cGJUP0fvOjr4LCg2/dMjlyXXde
+	sfVxjUdATILnToZx5ntnKXV8WdAzNzNuiGC2/zk/52jLrVjEzO+g==
+Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11022139.outbound.protection.outlook.com [40.107.200.139])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jf9u73fjm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 05:32:11 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QaaKoUY91J22oKhzZhYBSQUPHh3fmPeSnsdpTPVtq7UE3J4SzvhSlaZLZ34vv30NWIxAdRP65ivoYaDIMkbCsKzLD+l98de+N82OxnLxh/CoBKXPCR1CE+cuOv00RSphWx3DxBwnWQuEfdpyGZ7hSeRI6SaMdmZ0V3r63uyNerbYLfZ5tumYJgJpeTNXh6kJuS3zUDYfNbSqyl9VAk1GdgIUBnkWvVtfNtZGavLaNCaT1ZJil7XtSmeAZQnuqG7wDJMG2cQmog+Og2QcvX+nryReIoEiPo3HYkJg+v51drKbXPjreurXDi0TD7+g1x8ueZdqu8IADJm2tRcxVNxVFQ==
+ b=cCzhxl9xjlSGqNRnyM3BGnjIQ0h/WEVNmpxmWuTLLqQOJf75IiDDaFRYuxuu2NLD012vBjL7ngogJzV4UsGyZYZ7XvPw9MHS+FRsBr1qF3t80QgewyoerAI+NZoG8f6dddabgD5QsDtRtWmDA76EhlPSMTo6Z+UPDD+D/IIRGai9zJ4v9hW0VoVE/i9QTXnQ6YNkrv83Cs89v5zM1QMXp+994H5g14nAlX47tULGoVFefT7VRoxljTOUHdZBQmhgatQ+AFT6RBOgzdgHJWJP1JlGW8wJuHRM11TeeKIB3DFcRVtBp3gjXEBw/89t7o5XDMKu9BLo2nxRvw0OmdOo0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I3brvFF89K+XqTQfnAjmBhxBNvA18dx3lK2qAwA3OWo=;
- b=q71thxtyKLL4zSx5L0YRwMv/QBqT9lGmAoIyqImfxEkIZ9SPDaewzhOewXhyRUMIc01g/ptcEMBjJ/8A7JYlJ/IDpc4SZd9v21SUj9pzbUp+85yF2wSzapPUywtdTJca2k0xyx1lh7xnUWLK3wNFiEw2ZXPBeLD2QXbp7vLxCakpN+rBujqIXOXLmINhXaZCiXRIQmqK/x2XNw6CQ12DZAcZIhYDiaWD+Xa++uZPxOordgMjqmftj/xD+W2vpOlMZRHiakPTUDqknB3tuA3yYW6jjVMLuDSCeQ8IYR/FJuADVPvH49UK0gL9fDjNEgTqAMuj1cm9h3pg3fzZL62YVQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
- s=selector1;
+ bh=mIS5NP+Yqt5ZfZtCcdvfNC8SCvbPjdiRdR3vdheMZYk=;
+ b=S9Gr2cqYQ0TOStGTtvk2HqT+Vz5aeRSvyuNKrpa606uVkWPCdPinfVjJQHm+o8PhhYRb3tupyDxWtT5ZdlcVsUa7RpmYgvQnVoeeSRbAUYlJmgUvOo5wdMkqt2EKnE7A9y7cIijGqVMYywmhVfXAgBFia5Ouvvz/TninvUoWuDPSzX58VY4RlnYHEojGRsnjbjl1wev3iHp8BWX8+obgw4wWe9fg6EuqumPky7JeEk17QC+GabJmUISoWgcgtstqGSipX8OLAO1SX1eTlTIPhyyqK+So+LmbBIHdnsJ5UzYnvzu1dDmX8EXGtjqS4KP3SOIzTkt2/VnnWkUD8fR7mw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=gmail.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I3brvFF89K+XqTQfnAjmBhxBNvA18dx3lK2qAwA3OWo=;
- b=D7gs7vI7aRSYE04CVua+C99suPRns+UTYo7FlhEIcUAMz9/IkUNKBE6ktZbJn+WzvHYi0Gb+S4GZwCw9bncTX5jD14OQNXA5Q1ND7Pcnymno26JLdrLsfkfvXliS9TKoJx0gkevL4FvsEWrGZ14vGPWSkKEhfBkW7v6C8By19kvZkZmTLZSS5Fmi/I0lYuaU2pjQ4g6Ksb8xgcoBWLSPwIYBef+Xs0yXG2UB4XRKFWd9pm4TA6YmCkBCykCxJ8UK/zhHOedE3gZTkVKV9S/phpFC1mAKIZQyihy+iejfy+ywn6CPHH4OkOyvtpYhTXLV7ZhvHYY+t35I6GPDDdav2Q==
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by IA6PR19MB724120.namprd19.prod.outlook.com (2603:10b6:208:5e4::23) with
+ bh=mIS5NP+Yqt5ZfZtCcdvfNC8SCvbPjdiRdR3vdheMZYk=;
+ b=hOWCTqxkbkkGFoZm3vCHa1hLwRJFsnaqSAonZfLxh5BXQpftMrrYIKrRRbf91ckKltsoHljoqqHIWvCb029A45QMsKFUOtvBFSrXAZKlii5ot6rJ5DOrhBVuoi6+4Zeczm50VHywYJDEyh5uARpSLzTyE7OFlVv8apMh62oZttU=
+Received: from CH0P220CA0001.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:ef::19)
+ by SA0PR19MB4382.namprd19.prod.outlook.com (2603:10b6:806:90::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Fri, 11 Dec
- 2026 11:32:00 +0000
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 11:32:00 +0000
-From: Marco Giunta <marco_giunta@outlook.it>
-To: xiaqinghuan@mail.ustc.edu.cn
-Cc: broonie@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	robh@kernel.org,
-	tiwai@suse.com,
-	marco_giunta@outlook.it
-Subject: Re: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the applied series
-Date: Fri, 11 Dec 2026 12:31:49 +0100
-Message-ID:
- <SN6PR19MB23032A37439C9DC2310C9F00FC532@SN6PR19MB2303.namprd19.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ZR0P278CA0147.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:41::21) To SN6PR19MB2303.namprd19.prod.outlook.com
- (2603:10b6:805:56::19)
-X-Microsoft-Original-Message-ID:
- <20261211113149.25828-1-marco_giunta@outlook.it>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 11:31:57 +0000
+Received: from CH2PEPF000166C3.namprd04.prod.outlook.com (2603:10b6:610:ef::4)
+ by CH0P220CA0001.outlook.office365.com (2603:10b6:610:ef::19) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8
+ via Frontend Transport; Fri, 11 Dec 2026 11:31:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ CH2PEPF000166C3.mail.protection.outlook.com (10.167.244.231) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 11:31:57 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 15581406554;
+	Fri, 11 Dec 2026 11:31:56 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id E7898820273;
+	Fri, 11 Dec 2026 11:31:55 +0000 (UTC)
+Date: Fri, 11 Dec 2026 11:31:54 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>
+Cc: Mark Brown <broonie@kernel.org>,
+        "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "lgirdwood@gmail.com" <lgirdwood@gmail.com>,
+        "perex@perex.cz" <perex@perex.cz>, "tiwai@suse.com" <tiwai@suse.com>,
+        "cezary.rojewski@intel.com" <cezary.rojewski@intel.com>,
+        "peter.ujfalusi@linux.intel.com" <peter.ujfalusi@linux.intel.com>,
+        "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
+        "kai.vehmanen@linux.intel.com" <kai.vehmanen@linux.intel.com>,
+        "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
+        "Xu, Baojun" <baojun.xu@ti.com>,
+        "Ding, Shenghao" <shenghao-ding@ti.com>,
+        "Kasargod, Sandeep" <sandeepk@ti.com>,
+        "Hampiholi, Vallabha" <v-hampiholi@ti.com>
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+Message-ID: <axvfKpRsZXOr3zLQ@opensource.cirrus.com>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+ <179692943508.176092.3930249947870449306.b4-review@b4>
+ <CH0PR10MB49079A3FE18C86049B9682B888532@CH0PR10MB4907.namprd10.prod.outlook.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,225 +143,82 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CH0PR10MB49079A3FE18C86049B9682B888532@CH0PR10MB4907.namprd10.prod.outlook.com>
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|IA6PR19MB724120:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8883d0fa-1de5-4852-369a-08df577a5e93
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C3:EE_|SA0PR19MB4382:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21d8771d-d6ef-41ad-a65e-08df577a5d4f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24021099003|55001999006|51005399006|25010399006|41001999006|8060799015|10092599007|12121999013|19110799012|5072599009|15080799012|23021999003|260925184616899003|1602099012|40105399003|10035399007|4302099013|3412199025|440099028|1710799026;
+	BCL:0;ARA:13230040|376014|7416014|30052699003|36860700016|61400799027|23010399003|82310400026|16102099003|22082099003|18002099003|56012099006|261022113327099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|10067099003|6133799003|4143699003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?AggsdvfmuDBr4QK1ZMS62in20XACtQjr15T1QiUzaKNRdiRQw3drtd1FIh7E?=
- =?us-ascii?Q?o4HOefa3CxIOj6kEO4uls0+TMoMRbJGOIQmxNEii77lZ23UPL3UbXyXJw7kE?=
- =?us-ascii?Q?3L+LprYvZM0unGd8mCli48ayw6NFUcMxjENfpN3dA87kGig7C+AaSgS4hdZl?=
- =?us-ascii?Q?8/FTjIPfTNq+Xc/nUYX0+Tw/opp15cS8kigUP6fblfO6UiKO38WO8FxJ6wyL?=
- =?us-ascii?Q?/b1XzNTwoqsf/j2OOCbwF/653kNAxol2GcwJmclgUznmFiNQEKnzi+B29fxU?=
- =?us-ascii?Q?VzGRf/0FEsBqG4yDWN+WrynxbZyMu5o5TVVC3HmNtWBFHgqEXmyRcgzIXLMz?=
- =?us-ascii?Q?8Eq7TeM2zG36ttwy2y77XLyXhLg8s3+kuD2tyvWWZt0gcemMo5U5/PgDOfMt?=
- =?us-ascii?Q?LQl18x5lakTHxG3XVeIPfurxenxc6Ha+RI8EKfzPjXMjg4GyjOj7DSiDZEVW?=
- =?us-ascii?Q?arJZiDlDzm8EDNA+r5ER6tcbGb/CVwJj6DXskcK9Lq+BlFghptM86QckuAI0?=
- =?us-ascii?Q?5dAqOJMyb97KGqEF/H2iTxqKXDxyeAkqCN+vdYX96vjSY8EcK8RDqAI5HFHd?=
- =?us-ascii?Q?m8ei3pON3z+lYmsphJo8+U4DfNML1VOaMH9SINifNeMZK3Obg8FjekmmQdnt?=
- =?us-ascii?Q?qE2R8Grw6uOR4rsacCOp8KlDQjn0FVU0bv7f/seAnuoruZxQz/QUCPMm9ZAI?=
- =?us-ascii?Q?XZYCmxSAGqifBZ99TQyOVHNX4iN9k1Yy7khWNmKJKomeMawmdpWhbt6E9MzT?=
- =?us-ascii?Q?nAKF9b4abVA2TCS8cBJDoAB4VQFwEhNBLQGckl0CyCexQeTOVcfm3bWXBNiv?=
- =?us-ascii?Q?mmTqgTaHFgACQGcw79berhiUV0d6E4QpUNToMSFsR5ObF+33Zqbr/17Jfkgr?=
- =?us-ascii?Q?39ufGgWZqGPbcG52HDCGycuAySMuXJL0mrqVFN8CzfRTJwYztCS48S6mCbw8?=
- =?us-ascii?Q?dqAG10lngj02aVepOujpzlRZsPUgVPH8IwJNsWxUy+PNKyWVrHe2xT3RDsoH?=
- =?us-ascii?Q?a6imIE4jErLY12NmN7Zci28kTlFRyW/XaH8+NWTVVnHVD2/M02DmOUwNvQO2?=
- =?us-ascii?Q?mM/gLCS7OoojkkFaS1xy7M+G4pvsIf6cJcqee+lghm27KO4Y7XjQ5yl1PUqy?=
- =?us-ascii?Q?tD+qPWlVRH3z?=
+	9MgUusX464bCbeiOFQLbtNbhuyL9YPWpcgMwlI8SE9vWb3z75b90Lhe5rj8PKKoIe4A+lpm+7w7NewRMpdpvdnIrEjDLh5PfBSZEWjk3MUVcwf0BHksFg377Bc8YMIcjot3PrVEjoSPqixU1wrkUpJacDaBmsXj8K6NtDkNaqMFcrRZyV9UPXNaCB2djZs5yzrNPZiRhsNXOL1YLY5mHGwSBsBWiH1XIEBeb2TjGNn4OlTX+jMhTDhXJGShBlVrnKBLg3cecosUpo2HMSBIETwk6mR1N0ipfBb14QQ/+MVXR8313sqv85Rn/Qj2aRaJo2vcYoh6X21U9rGd4h4wXIjmp8glTSjumgU69K7pHHKrWhM4A6i0CbZtX3iRaoJBQZ+jQb2RDfXTGarEVnY9ZKO+gWGoo/j60Cjs9hyy24RrGAoMlv2PMfu3UMvh/q6UkDcVStT3GlTUgF/ro1pcIGEpDjjdBb32KofiqqSr0H0ggG9YopB6HBcj9qTGD/KZNcryvMQhdQb9ng5+O/uJ0sr/jFUnYDdGdC1nuTBNKeYYbR7/uZKxI5i4DljBEZ9ldNyNI8MfDLCsO9W22YQYtzIhe3iIsnDuOsN8oXplPXlnMMgdy9X591ioJFdPhQADhJ97yXhdcWHsFHu3AvfNCXTvgRyZcedPnEO2aJBLPiaVw4vdclvzk4tz8SOoVcFZ9
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(30052699003)(36860700016)(61400799027)(23010399003)(82310400026)(16102099003)(22082099003)(18002099003)(56012099006)(261022113327099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hR9Zrg1/WrZ8WTydiDpSc4QOC7+WrQRpBQ4qE3SNiHHJhDI0GL1S+/BLuaFo?=
- =?us-ascii?Q?idl7hflg3w6EHxGAaGHOulYFRf7Mfd6oP1JcYFo/4hdC6sF4HMra2Mt4TszV?=
- =?us-ascii?Q?/Au6j2WGq04LLdaVJTJuNorxp9oWZHPSOu5onkUjRhDCTzFc4xKZf8rbMo4h?=
- =?us-ascii?Q?N3Rwx8rYUAZ7N6Dtxjbw0pp9I/+XB0xegEMXD/S6z7vQuPoFj1YveXLDuvZF?=
- =?us-ascii?Q?BxVpEQs0u1+aXwKGdDabA5i5QBh98A8ZwZqpkjr4iSxAzqCfCgflRfXdG4BJ?=
- =?us-ascii?Q?iRy+aAW+MNRb7Dr4pqvsZ3a+YuJ1idI0qn/gQuHi7fD9PX6uR1pTLhp9grvC?=
- =?us-ascii?Q?5qxK897zq8+oD95CM04JTg/Xh3HlTLKV01lrvSvB9CUMT+SrlreW/KpUEeGG?=
- =?us-ascii?Q?MUbpOGKPqy55QD2BVqfC9jAp4Fn4juZItHEIz/JGm1BDnQUp/MlTpQK+bdPp?=
- =?us-ascii?Q?A9BcA/HDD8Fobys46Xz0pZZDsf7Je25y6vY95sR5oZeTPh53PI3fC5IVXbI4?=
- =?us-ascii?Q?EmSDHoV6VnF2yjcJPIF+be2dgmNIowfnDLXTYky0paFoo65bMXhb/3bSvsQv?=
- =?us-ascii?Q?GcnSCoxRxoyI6By8OYEniOrfZY2WpYfMSH225O+Z4bjr+MDW1z0FkfIvLyJW?=
- =?us-ascii?Q?GTq3wOzefLXYROgVjDYDjQ61pjKEzxB4xQDfFO6tgd49omHMTJUrcgKqnYQY?=
- =?us-ascii?Q?FUousrrqFLGuFGbhVVbxRdsbKcIR7VmmH0rj+QDq324nLJlQXNLuDxc64Lo9?=
- =?us-ascii?Q?gMv4RXBDTqpFoQKvZsOtRo8+0Gxxcsd/jXn1Bhp1wvtuxisE6YF6RWCm9buG?=
- =?us-ascii?Q?evQeao4lkpJ/TV6T10NYzfvyV2HiQD68PtWqhu+eqRuYSC9eKzZSQDK3juo8?=
- =?us-ascii?Q?dHWz2G9qB9f/TWvXBipP3414g4YlGwIi1n6fpG1jho1WhagLqMgmAU46DFnr?=
- =?us-ascii?Q?93dwCNoZ5L040ZZdVEVRXMxB2i5aSL+RrpfcUbi1KiSSwjmeQy13SYDxqr16?=
- =?us-ascii?Q?zoNcD6mRK318EgpkuYEhsQQisx8XEdb4NsuuJ11FgDIAajPZEQF/w1M4QhXL?=
- =?us-ascii?Q?aFyhTSo8yc9tTXmj72d8vG28z8JG+mdiX+4SxCF1fu8Ob0vePqkm6Q7pCGlw?=
- =?us-ascii?Q?ua0ffFoOi3FcGRgKDu+rWRZz4tyGLgYBkvFhNxtsEqwocWz1/GQotPw2kNTB?=
- =?us-ascii?Q?d/nZ/4cEEBSySgreZ5XDsbwVQ59MQ8l1eP7nB0f59Y6B1MC8/Pf94wfJMNwb?=
- =?us-ascii?Q?ayshiAlDObrfkxNEPKhGYV/CBu1F/Adddj+0O6ltH+bkvk1bnCnUZRCxkz3/?=
- =?us-ascii?Q?96EE1cAi61/ZjzvLN+m5F89rgy4/x0g/b0gGVwNBO9p2/oUhM6+J9aOcTc0y?=
- =?us-ascii?Q?iFqqAuPA7EljdKoIZBw5If006AT5?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8883d0fa-1de5-4852-369a-08df577a5e93
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:32:00.0698
+	TBHuZfZ5RrtEed0JyLJsT0rR8xPBS8BSAMcH8WZm8TsomGU2AMNWxakhFTpertTZEBtJft745w+kU5DyQ8OR/hpTRlwktg6o8xWyV1h/QhPPawqy/7CjhKScTyG3OWQcWECUCWNlKzxw/Prdaehlvhly1DcWqyxjN/8Ijef8kPO0vGfUZdxT9WI62z6Wz5AhxwTEm2JmfjvdrX8sGUrrCSnvNj6aRFJx1wo0wagwuGNzXI9kzJiHUcBlXND/lh6iEiQBM99razzFd3jl/SNueYowXxaX2ZRopoAEgRfgMD3T70YPU2ni3DSiMcINtGB7dn33HDlmI+YcvBnhY/t1Xp357P+SxsDOCtQxLQiHfiV5QrnElznR688Hgn5eQRBRp5UNrcfSDNIuuEsZmurmsmfPGVKaHzj+xPGq/KwclAjsZ2ddmBH0UwQjareQCa1Q
+X-Exchange-RoutingPolicyChecked:
+	aeZJyfjlRIZahzMMYagSSGXuAYCHL4kP0YUHGuiJKEYvIAlr9XCXqEGcieEx2Sjbw9BAxGG2AzQdZtjHxI+OPNZ/T5NcHrlaUChqgfHNncXPWMPCE6ZbJxFNuV552olYO5xPevoTt2Dw4tlJH+E8PLml4CVpuQCpjPehqoKLTmXXXRyTC5m6mZsIBrFLHZzc2FFrkCCr9EhOcsvjTEIeOnZHrwYgjy97dVHhA9BIKiQEiH/dnMVLAi+/Bu8ZKusfQhtCSe8HKKejd8XC/lJujZ2RVNQhPPBmzS2gZduUlXuZO6C86gUlZiL1PYcXVKYcLJYgux705KJhypDvM2x71Q==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:31:57.0664
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA6PR19MB724120
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21d8771d-d6ef-41ad-a65e-08df577a5d4f
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH2PEPF000166C3.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR19MB4382
+X-Proofpoint-GUID: r3RidXLeKGZ_UL820HEE2-o3bwz6S6gN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX1IIrpehdEIlD
+ kmYvTvkaqpJxmJOy7s1UqDqvymg9DoRpc/me9Go7C88TfI2AOqwFPr1dSQU2/kwJdUiJNJWE3Gg
+ ZTEo6uFrXbRvUVTCw724GcThjRkBuss=
+X-Authority-Analysis: v=2.4 cv=Q89HcI2a c=1 sm=1 tr=0 ts=6b1bdf3b cx=c_pps
+ a=3IUGx84TntR8WEbolwO0nA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=VwQbUJbxAAAA:8 a=n2ioGdu3j2xff2xKUQsA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX9B5hWLriOfbC
+ +4eO/Qs9sgdisPYh8WmLoGF7yjXBwF3vFJCT2xmDzt4deYS77vZ6QmpQb4DbGYj6P6P+/eK8DtD
+ kQeJvuKcS8JozZRbeBDem1mmAwr3QCCcNLrpHXNl+b8iowBAcFaLBKb0Y/+im9v7TV9c9fLVvIl
+ P/6TrvYKtmH0qxJAWIY/3ymiUcxYQKzRT2ERs8AV3zjmefp1Wn66OlU2I0GF23tH3BcHMrzMgVB
+ WmlIdyOagBHw9wax4FfRUfNmbhy4ugdBWPYKOuGjS9fZ/jKHkGOS0bmoN1eisKfcoCRSQ9M/1V5
+ suVT04Ud5TodybmHQ/FYPd+KnwQIwlC8fB0u4BfhwkilRJwBkMnGgPxPRfziF6UWIs2M/y00Zgs
+ tKiZt8qXwDz0i7V0BAki636OapGsAJvl4lw7i0YmObKAXRQ4rWfQDosuKypQiyNE1k2OQiEcCq2
+ Vn7D75xE0L7RSSoCBoA==
+X-Proofpoint-ORIG-GUID: r3RidXLeKGZ_UL820HEE2-o3bwz6S6gN
+X-Proofpoint-Spam-Reason: safe
 
-Hi Qianhui,
+On Fri, Dec 11, 2026 at 08:54:53AM +0000, Holalu Yogendra, Niranjan wrote:
+> > From: Mark Brown <broonie@kernel.org>
+> > Sent: Friday, December 11, 2026 12:34 AM
+> > Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
+> > >   tac5xx2 driver exposes the max speaker volume to 6dBFS
+> > > via mixer control "tac<partid> Speaker Volume".
+> > > Cap the max volume to 0dB to avoid clipping issues.
+> > 
+> > Sashiko suggests you need a change in q78_write() to actually enforce
+> > this, that looks valid to me.
+> 
+> Based on my testing with amixer and ucm2 on Ubuntu it did not 
+> seem to hit this corner case. This is good enough for me at this 
+> moment with a fresh system. I can check it in my free time and
+> send a follow-up patch. Thanks
 
-before going into some technical details, I have to raise some points about
-the process.
+I believe since the SDCA controls use snd_soc_info_volsw() the
+info reported by the control will report the limited range which
+means a well behaving user-space will respect that and not attempt
+to write out of range values. However, if user-space was naughty
+and wrote a value from the limited section of the range the kernel
+would apply it.
 
-* I am not CC'd on a series that exists because of my review, where my
-  name is literally the first word of the cover letter. Seriously?
-* Yesterday I asked you to use devm_regulator_get_enable(), because the
-  _optional variant is wrong for this chip:
-  https://lore.kernel.org/linux-sound/SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com/
-  You presumably agreed to this change:
-  https://lore.kernel.org/linux-sound/179695510556.1881577.3724102046040951580@mail.ustc.edu.cn/
-  and promised you'd be more critical of AI output:
-  https://lore.kernel.org/linux-sound/730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn/
-  Then you still did this in patch 3:
+So probably worth adding platform_max to q78_write() but it's
+likely not super urgent.
 
-> ret = devm_regulator_get_enable_optional(&client->dev, "dvdd");
-
-  Since your patch 1 makes dvdd-supply optional in the binding, this
-  returns -ENODEV when the property is absent and probe fails;
-  devm_regulator_get_enable() would fall back to a dummy regulator
-  instead and continue probe. Please don't paper over this with
-  a -ENODEV check: DVDD must always be powered for this chip to work,
-  so if DT doesn't describe the rail, the right assumption is that it's
-  there and on, which is exactly what the non-optional variant does.
-  The majority of Sashiko's "High" findings are about this very point,
-  which you then promised to fix in a v2 of this series. What happened
-  between agreeing and sending?
-* Every patch says you "ran the gates quoted in the cover letter". The
-  cover letter says "the gates quoted below" in the closing paragraph.
-  Below where?
-* The cover letter doesn't say whether the series was tested on hardware
-  at all. The only times you mention hardware tests are to say you didn't
-  do something. Please test your proposed patches, and report your
-  findings.
-* Several commit messages and comments are my *exact* sentences barely
-  reworded, apparently without the reasoning behind them having been
-  checked. Copy-pasting my sentences doesn't particularly inspire
-  confidence you understood them.
-* I asked you to slow down and give humans time to look into the code
-  before resubmitting:
-  https://lore.kernel.org/linux-sound/SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com/
-  You apparently agreed:
-  https://lore.kernel.org/linux-sound/179688833352.884616.17789967785359407865@mail.ustc.edu.cn/
-  Technically, this series did come after a human review, but the point
-  was to slow down in general: give reviewers (Mark included) time to
-  weigh in, and give yourself time to understand the feedback, research
-  the documentation I pointed to, and write *and test* proper fixes.
-  Instead, you sent a 10-patch series less than 24 hours later, and it
-  seems you just fed my emails to your AI agent and immediately sent
-  everything.
-
-Taken together, I honestly can't tell whether I'm discussing with a person
-who reviews what gets sent, or is simply relaying review comments to a tool.
-AI disclosure is fine, and so is AI usage in general; what matters is that
-a real human verifies the LLM's output before it reaches the list, and
-that doesn't seem to have happened here.
-
-Let me give some examples.
-
-* My review said that the real I2SEN bit "is never set". From the context,
-  I think it's obvious I meant "never set by this driver". Assuming your
-  original driver works on real hardware, the profile read from the
-  firmware sets this bit at probe, and then the driver leaves it alone.
-  Yet you simply copy-pasted the sentence and said "the I2S enable bit
-  [...] was never set" in patch 2's commit message.
-  Did you think this through critically to review this nuance?
-* The patch then sets I2SEN only after the PLL lock and boost-ready
-  polls, and clears it in stop() and down(). The datasheet says that
-  SYSCTRL.I2SEN enables the whole I2S interface module, that the PLL
-  reference is BCK or WCK (SYSCTRL.IPLL), i.e. the two I2S clocks, and
-  that the power-up sequence configures I2S before PWDN=0 (it assumes the
-  I2S clock is already active and stable by the time the PLL starts).
-  With this patch, the first playback still works because I2SEN is
-  still presumably set from the profile (see above). The first stop clears
-  it, so from the second playback onward the PLL lock poll runs with the
-  I2S module disabled. If the PLL reference goes through that module,
-  the poll times out, down() is called, and since that's not a fault,
-  recover() never runs to restore the bit: every playback after the first
-  one would be silent until the module is reloaded. Sashiko pointed out
-  this problem as well.
-  The datasheet doesn't say explicitly whether that is the case, so
-  please test it: play twice in a row, and read SYSST during the second
-  start to see whether NOCLKS is set.
-  Whether or not this is the case, if you don't leave I2SEN to the profile
-  as you accidentally did originally, this bit should be set before PWDN=0
-  and cleared only after PWDN=1, matching the power-up sequence documented
-  in the datasheet.
-  Alternatively, do as the other Awinic drivers do: they never touch
-  the I2S module enable bit (only I2STXEN), so it is left to the profile.
-  I think this is the better option: it's what the applied driver already
-  does on your hardware, it keeps the driver consistent with the others,
-  and simplifies the code. I can't really think of a real benefit in
-  turning the I2S module on and off either way.
-* For the things that are actual bugfixes, you didn't include the Fixes:
-  tag. Why?
-* You left in the typical LLM overcompensation comments, such as:
-
-> # The AW88461 has a DVDD pin as well, so do not forbid the supply for it.
-> /* SYSCTRL, not an I2SCTRL1 bit */
-> /* Delays and poll intervals, as in the vendor driver. */
-
-  These are redundant with the commit messages, and not particularly
-  informative on their own.
-
-> +/*
-> + * SYSCTRL2.VOL is a linear attenuation in 1023 steps of 0.0940625 dB, i.e.
-> + * 96.23 dB in total, unlike the 6 dB + 0.125 dB split of the AW88261.
-> + */
-
-  Comments aren't supposed to describe what the code is clearly doing (but
-  rather why something not obvious is being done), and again you copy
-  pasted a sentence of mine that made sense within the review context but
-  isn't particularly relevant here. Just let the named macros and the TLV
-  macros describe themselves.
-* For things like these:
-
-> +#define AW88461_POLL_US			2000
-> +#define AW88461_PLL_LOCK_TIMEOUT_US	20000
-> +#define AW88461_READY_TIMEOUT_US	20000
-> +#define AW88461_RESET_DELAY_US		1000
-> +#define AW88461_RESET_SETTLE_US		2000
-> +#define AW88461_PWDN_DELAY_US		2000
-> +#define AW88461_MUTE_DELAY_US		5000
-> +#define AW88461_TXEN_DELAY_US		1000
-> +#define AW88461_FADE_STEP		64
-> +#define AW88461_FADE_IN_STEP_US		100
-> +#define AW88461_FADE_OUT_STEP_US	500
-
-  I don't think having duplicated macros, one for each delay, particularly
-  improves readability. You could just do as the other Awinic drivers:
-
-  enum {
-      AW88261_500_US = 500,
-      AW88261_1000_US = 1000,
-      AW88261_2000_US = 2000,
-  };
-
-  which in your case would remove the duplication of identical macros,
-  and avoid abusing a certain macro where it doesn't belong, as Sashiko
-  pointed out in its reply to patch 6. Or alternatively, you could simply
-  add yet another macro for AMPPD.
-* You lumped together things that would benefit from separate patches.
-  For example, split patch 3 when you redo it: optional RSTN, the default
-  firmware name and the DVDD supply are three separate changes.
-  More generally, rather than sending a bunch of unrelated fixes in one
-  go, consider splitting this up over time: first a series with the
-  fixes, then another with the code clean-ups after the first has been
-  merged.
-
-Overall I'm not particularly convinced my concerns have actually been
-addressed. As I said yesterday, I won't spend more time reviewing this
-work unless the next version clearly shows that a human has properly
-checked it.
-
-Best regards,
-Marco
+Thanks,
+Charles
