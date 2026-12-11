@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796981328;
-	b=0YIGEDe+fxeY68WZqC3Y5k5cWgg1jPT2lcJBYy6UfZXjF2mzxPXFyL6NoPkP/6kOHFvD
-	 0r+JmhF4jNao9A5bcRjHf4Nl6CkQuPA2+IFXkHnFY4a+Rrnq8ugnjtHzpm7b3ZcJwC0u9
-	 Z5eQuwkvqJ+dqFrDgmUFQUQtZDktFzXbivebSZ6MFmR5An/MpGJ09Tyic8lIoMN6SMmku
-	 nV+ZcgObptyOwyl+iGsON+IW65SLv5yXqouGVDkSycsEqTQWwLiVWS6d4B733aVKX1y8P
-	 tJKj9F0BJy71qDSh/breveon9PhT1hNo+vqW+Fg+zIp+1MuwlOZczLLQDHXhEMrutBw==
+	b=kk8eDxgeSJqw77u+s+2iVZ0AnE2y486NCHHKnmgRaKU++uXsiWoS7a5BOY2nGpv/SoW6
+	 UuMjVsQT3YJpJLZx6MJlL/4wC91upNctyFFTz+hOXA/ESXjWusiYlrT2J9DK4XQwD/ieh
+	 yPHFL8585vk5C8VCYAEtTlc/2zecGPpEnwHjLTyG0KnSotPDno0DM7qDra0pIScja6VEs
+	 MFBGqVbAp7OjKO3Qq+qfH92jscHiJZ8zeruwXeQlMGDk5DDT2A3CkvJcOp1mH52YoB3Lx
+	 CDfqLcvSX4ftSL+XcITkyFNY3NNb99gtF3uHeSTQmkUb0/V4tGWecrpVCNy46DOLPQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796981328;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-CACHE:X-CID-P-RULE:
-	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
-	 X-UUID:Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-MTK;
-	bh=z2dvLnwoldpzSzo/XbMW/zXI8uzORBfRrsI5RPoAhjk=;
-	b=DuFNcs0it5nq3LTyk1L8NjbZFloUEQ9uLpM4Kfbj1omqyBR3K8lH6/9wcIqdGpxbYJJm
-	 JrTuXcSUppwfCUKgKwf/HxmEttY3j2Zbw7aO14Pdf8VXPP1a41lE3S6b/tbGkcPWuWY3V
-	 cBmztiqFF3hMhthiN0WzoKhBFg2jpJGiki25KSLwDD1M4Qx1DhhPkQaf3lGgYLm9JdG3D
-	 zREl7wMfNjI7KXOaT9kQFGEzX6VWHtKZhLy7mtOMhzWV5hislh8IFwOaoWyyp0/llFN35
-	 gDnchkIF8Zv3VvyI/hFTzuBDYUGWz4BDUIdHfaT/Eg49AFSmRNKQxQoViJN005mX+Iw==
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-MTK;
+	bh=C7tUO+bmMq3hI+2HMRFnlSHTA6nfjzeJYPcQj/LxNdc=;
+	b=OA6jJ3TWigvNKy9OEfdIi27IAgBlC4enO85wOlqi1JYBUQqprVoqPJ0uZk1DGB2BI4Sy
+	 Q+3kS/2bzgei+vGR8MTcqPae+BiOKHCbtVFD6dfYeJ+CbVX8psYlDI6g5dnfO4zsZAR/q
+	 s0+cv/XF8Uv+FiaX3FYMxIOECir2Udtjt7w/bUzMBInOiwMjudvu4FKBtpoD+HQ8y2Xco
+	 mKWrewz5crgvnYIsOpLkGwKc7XPUmPKkdFDF9a5qLn38T5GqyDNoZIBkX5pBX1gzOE0Hm
+	 ntZHNHDPHfC9cetOLdTaf1Ebiw2KOjteadIKCaTnz7yWIOnuPB9+Mh5OMFhJjdl3Unw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qAj2gEuO;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Ge9AxnQC;
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38894606A334;
-	Fri, 11 Dec 2026 09:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38894606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D595606A33A;
+	Fri, 11 Dec 2026 09:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D595606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qAj2gEuO
-X-UUID: 40c68cfcf54511f1a7aecdb2598be72c-20261211
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Ge9AxnQC
+X-UUID: 40c4c2dcf54511f1a7aecdb2598be72c-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=z2dvLnwoldpzSzo/XbMW/zXI8uzORBfRrsI5RPoAhjk=;
-	b=qAj2gEuOF0Pr2w1ikQcGQkRFsa746mycT4TTvkoOyfPRHemQYwbdpGpKx3HgcUoNL1NbiAG3gE11Mr1GRVs5tQQQksMkscrsqWgPpTwuIyQ4ad5TsWSlS4mNHxtJsfRt9pw9nztW5slWC7VaKBouUwkZU3eXU/Ieroqjs5MW5Q0=;
-X-CID-CACHE: Type:Local,Time:202612111632+08,HitQuantity:2
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=C7tUO+bmMq3hI+2HMRFnlSHTA6nfjzeJYPcQj/LxNdc=;
+	b=Ge9AxnQCZNMpv9hN47I2IomFuUmOvnmfB9199XJ3oN0l06eEB8sfAsecz1wctyQmzkbEm0vyOibWGuXCj/ckNJvJs8uGnu4zu7E6fzgoAU/TzQafLL4hvkGHHrvDB3iT9Q1iDOk841AbXYSmt+YASP6IKqUfZW9IOi/4bd6kixw=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:eff0d0ba-d36d-4269-b026-faae09aafe90,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:925a8b8f-22b1-48bf-bb37-a863fffe45d1,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:05b5ad65-4590-48ff-b272-d50ba242e6dc,B
+X-CID-META: VersionHash:d36851b,CLOUDID:d59a33d4-0044-43bb-a2c6-bc47c0fbb17f,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -52,11 +51,11 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 40c68cfcf54511f1a7aecdb2598be72c-20261211
+X-UUID: 40c4c2dcf54511f1a7aecdb2598be72c-20261211
 Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2141166672; Fri, 11 Dec 2026 17:28:41 +0800
+	with ESMTP id 519449114; Fri, 11 Dec 2026 17:28:41 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
  MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
@@ -73,9 +72,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 09/12] soundwire: mediatek: add ASoC DAI operations
-Date: Fri, 11 Dec 2026 17:27:43 +0800
-Message-ID: <20261211092750.47819-10-trevor.wu@mediatek.com>
+Subject: [PATCH 08/12] soundwire: mediatek: add MT8901 clock operations
+Date: Fri, 11 Dec 2026 17:27:42 +0800
+Message-ID: <20261211092750.47819-9-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
 References: <20261211092750.47819-1-trevor.wu@mediatek.com>
@@ -92,372 +91,398 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Add the DAI operations that connect ASoC PCM streams to the SoundWire
-data ports: the stream handling, hw_params, hw_free, prepare and
-trigger.
+Add the per-chip clock operations through which the master driver
+enables the AFE clock while a link is up and maps the sample rate to
+the code programmed into the top block, with the implementation for
+the MT8901, and the glue that selects the operations for the
+hardware version.
 
-The manager only supports an even number of channels, so pad the
-channel count of the master port to the next even number. The
-peripherals keep their real channel count.
+Only these operations are implemented for now. The other clock
+operations will be added when the change they depend on has landed.
 
-Co-developed-by: David Cemin <dcemin@nvidia.com>
-Signed-off-by: David Cemin <dcemin@nvidia.com>
+Co-developed-by: Weiyi Hsieh <weiyi.hsieh@mediatek.com>
+Signed-off-by: Weiyi Hsieh <weiyi.hsieh@mediatek.com>
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- drivers/soundwire/mediatek/mtk-sdw.c | 294 +++++++++++++++++++++++++++
- drivers/soundwire/mediatek/mtk-sdw.h |  22 ++
- 2 files changed, 316 insertions(+)
+ drivers/soundwire/mediatek/mt8901-afe-clk.c | 126 ++++++++++++++++++++
+ drivers/soundwire/mediatek/mt8901-afe-clk.h |  39 ++++++
+ drivers/soundwire/mediatek/mtk-sdw-clk.c    |  75 ++++++++++++
+ drivers/soundwire/mediatek/mtk-sdw-clk.h    |  24 ++++
+ drivers/soundwire/mediatek/mtk-sdw-common.h |   5 +
+ drivers/soundwire/mediatek/mtk-sdw.c        |  15 ++-
+ 6 files changed, 282 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/soundwire/mediatek/mt8901-afe-clk.c
+ create mode 100644 drivers/soundwire/mediatek/mt8901-afe-clk.h
+ create mode 100644 drivers/soundwire/mediatek/mtk-sdw-clk.c
+ create mode 100644 drivers/soundwire/mediatek/mtk-sdw-clk.h
 
-diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/mediatek/mtk-sdw.c
-index c233fa149bd8..a0facee681e2 100644
---- a/drivers/soundwire/mediatek/mtk-sdw.c
-+++ b/drivers/soundwire/mediatek/mtk-sdw.c
-@@ -10,11 +10,15 @@
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/soundwire/sdw.h>
-+#include <sound/pcm.h>
-+#include <sound/pcm_params.h>
- #include <sound/soc.h>
- #include <sound/soc-acpi.h>
-+#include <sound/soc-dai.h>
- #include "mtk-sdw.h"
- #include "mtk-sdw-clk.h"
- #include "mtk-sdw-mach.h"
-+#include "mtk-sdw-top.h"
- #include "bus.h"
- 
- static int mtk_sdw_parse_dp_allocation(struct mtk_sdw *mst, int idx,
-@@ -87,6 +91,296 @@ static int mtk_sdw_parse_link_subprops(struct mtk_sdw *mst, int idx)
- 	return ret;
- }
- 
-+/* =======================================================================
-+ * ASoC DAI layer  (ALSA <-> SoundWire stream binding)
-+ * =======================================================================
+diff --git a/drivers/soundwire/mediatek/mt8901-afe-clk.c b/drivers/soundwire/mediatek/mt8901-afe-clk.c
+new file mode 100644
+index 000000000000..1ca60780e0aa
+--- /dev/null
++++ b/drivers/soundwire/mediatek/mt8901-afe-clk.c
+@@ -0,0 +1,126 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * mt8901-afe-clk.c  --  MediaTek 8901 afe clock ctrl
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
++ *         Weiyi Hsieh <weiyi.hsieh@mediatek.com>
 + */
 +
-+static int mtk_sdw_set_sdw_stream(struct snd_soc_dai *dai, void *stream,
-+				  int direction)
++#include <linux/regmap.h>
++#include "mtk-sdw-clk.h"
++#include "mtk-sdw-common.h"
++#include "mt8901-afe-clk.h"
++
++#define AUDIO_ENGEN_CON0_USER1   (0x0018)
++#define AUDIO_ENGEN_CON0_APLL2_MASK         BIT(3)
++#define AUDIO_ENGEN_CON0_APLL1_MASK         BIT(2)
++#define AUDIO_ENGEN_CON0_26M_MASK           BIT(0)
++
++static int mt8901_afe_enable_afe_on(struct mtk_sdw *mst)
 +{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+
-+	mst->dais[dai->id].sruntime = stream;
-+	return 0;
-+}
-+
-+static void *mtk_sdw_get_sdw_stream(struct snd_soc_dai *dai, int direction)
-+{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+
-+	return mst->dais[dai->id].sruntime;
-+}
-+
-+static void mtk_sdw_dai_release_params(struct mtk_sdw *mst,
-+				       struct mtk_sdw_dai *mdai)
-+{
-+	int i;
-+
-+	for (i = 0; i < mdai->pdi_count; i++)
-+		mtk_sdw_clear_pdi_settings(&mdai->link->core,
-+					   &mdai->pdi_params[i]);
-+	mdai->pdi_count = 0;
-+	mtk_sdw_clear_stream_ctx(&mdai->link->core, mdai->sruntime);
-+
-+	if (mdai->top_stream.group_sync_id > 0)
-+		mtk_sdw_top_group_sync_release(&mst->top,
-+					       mdai->top_stream.group_sync_id);
-+	memset(&mdai->top_stream, 0, sizeof(mdai->top_stream));
-+	memset(mdai->top_pdi_params, 0, sizeof(mdai->top_pdi_params));
-+}
-+
-+static int mtk_sdw_dai_hw_params(struct snd_pcm_substream *substream,
-+				 struct snd_pcm_hw_params *params,
-+				 struct snd_soc_dai *dai)
-+{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+	struct mtk_sdw_dai *mdai = &mst->dais[dai->id];
-+	struct sdw_stream_config sconfig = { 0 };
-+	struct sdw_port_config pconfig = { 0 };
-+	struct mtk_sdw_port_params mtk_port_param = { 0 };
-+	struct mtk_sdw_top_pdi_params *top_params;
-+	int dir, ret, i, fs;
-+	unsigned long pdis;
-+	unsigned int pdi;
-+	unsigned int channels = params_channels(params);
-+	struct mtk_sdw_stream_ctx ctx = {
-+		.stream = mdai->sruntime,
-+		.pcm_ch = channels,
-+	};
-+	unsigned int rate = params_rate(params);
-+	unsigned int pdi_count;
-+	unsigned int ch_per_pdi = SDW_DEFAULT_CH_PER_PDI;
-+	unsigned int tmp = 0;
-+	unsigned int group_sync_config = 0;
-+	unsigned int pdi_begin;
-+	unsigned int last_pdi;
-+
-+	mdai->suspended = false;
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+		dir = SDW_DATA_DIR_RX;
-+	else
-+		dir = SDW_DATA_DIR_TX;
-+
-+	fs = mtk_sdw_derive_fs_mode(mst, rate);
-+	if (fs < 0)
-+		return fs;
-+
-+	pdis = (mdai->port_num < MTK_SDW_MAX_DP) ?
-+		mst->dp_pdi_mask[mdai->port_num] : 0;
-+	for_each_set_bit(pdi, &pdis, MTK_SDW_MAX_DP) {
-+		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+			dev_dbg(dai->dev, "DP%u -> PDI%u\n",
-+				mdai->port_num, pdi);
-+		else
-+			dev_dbg(dai->dev, "DP%u <- PDI%u\n",
-+				mdai->port_num, pdi);
-+		if (tmp++) {
-+			if (pdi != last_pdi + 1) {
-+				dev_dbg(dai->dev,
-+					"unexpected last PDI %u, PDI%u\n",
-+					last_pdi, pdi);
-+				return -EINVAL;
-+			}
-+		} else {
-+			pdi_begin = pdi;
-+		}
-+		last_pdi = pdi;
-+	}
-+
-+	pdi_count = (channels + ch_per_pdi - 1) / ch_per_pdi;
-+	if (pdi_count > SDW_PDI_CONFIG_NUM) {
-+		dev_err(dai->dev, "too many PDIs %u for %u channels\n",
-+			pdi_count, channels);
-+		return -EINVAL;
-+	}
-+
-+	if (tmp != pdi_count) {
-+		dev_err(dai->dev, "pdi mask 0x%lx doesn't match channel %u",
-+			pdis, channels);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * ALSA allows HW_PARAMS again from SETUP or PREPARED without an
-+	 * intervening HW_FREE: drop the previous call's group sync
-+	 * reference and PDI state so nothing leaks or is released twice.
-+	 */
-+	mtk_sdw_dai_release_params(mst, mdai);
-+
-+	if (pdi_count > 1) {
-+		ret = mtk_sdw_top_group_sync_acquire(&mst->top,
-+						     dir == SDW_DATA_DIR_TX);
-+		if (ret <= 0)
-+			return -EINVAL;
-+		mdai->top_stream.group_sync_id = ret;
-+
-+		ret = mtk_sdw_top_group_sync_config_get(&mst->top,
-+							mdai->top_stream.group_sync_id,
-+							&group_sync_config);
-+		if (ret < 0)
-+			goto err_release;
-+
-+		mdai->top_stream.use_group_sync = true;
-+	}
-+
-+	/* update pdi_params */
-+	mdai->pdi_count = pdi_count;
-+	mdai->top_stream.need_enable_delay = true;
-+	for (i = 0; i < pdi_count; i++) {
-+		mdai->pdi_params[i].pdi_num = pdi_begin++;
-+		mdai->pdi_params[i].port_num = mdai->port_num;
-+		mdai->pdi_params[i].ch_mask = (1 << (i * ch_per_pdi)) |
-+			(1 << (i * ch_per_pdi + 1));
-+
-+		top_params = &mdai->top_pdi_params[i];
-+		top_params->group_sync = group_sync_config;
-+		top_params->bra_slave = 0;
-+		top_params->bra_mode = 0;
-+		top_params->bra_eop = (top_params->bra_mode != 0) ? 1 : 0;
-+		top_params->dmic_1xen = 0;
-+		top_params->pdm_one_wire = 0;
-+		top_params->pdm_mode = 0;
-+		top_params->clock = IS_48K_RATE_DOMAIN(rate) ? 1 : 0;
-+		top_params->pdm2pcm = 0;
-+		top_params->sdw_ip_sel = mdai->link->ip_idx;
-+		top_params->domain = MTK_SDW_APLL_CLK_DOMAIN;
-+		top_params->fs = (u32)fs;
-+
-+		if (top_params->bra_mode != 0 && top_params->bra_slave != 0)
-+			mdai->top_stream.need_enable_delay = false;
-+	}
-+
-+	pconfig.num = mdai->port_num;
-+	/* the manager only supports an even number of channels: mono uses CHANNELEN 0x3 */
-+	pconfig.ch_mask = GENMASK(round_up(channels, 2) - 1, 0);
-+
-+	sconfig.frame_rate = rate;
-+	/* an even count reserves the right bandwidth, mirror mode is redone in compute_params */
-+	sconfig.ch_count = round_up(channels, 2);
-+	sconfig.bps = snd_pcm_format_width(params_format(params));
-+	sconfig.direction = dir;
-+	sconfig.type = SDW_STREAM_PCM;
-+
-+	mtk_port_param.port_num = pconfig.num;
-+	mtk_port_param.bpt_payload_type = 0;
-+	mtk_port_param.bpt_en = true;
-+	mtk_sdw_configure_port_params(&mdai->link->core, &mtk_port_param, dir);
-+
-+	for (i = 0; i < mdai->pdi_count; i++) {
-+		top_params = &mdai->top_pdi_params[i];
-+		mtk_sdw_top_configure_pdi(&mst->top, mdai->pdi_params[i].pdi_num,
-+					  top_params);
-+		mtk_sdw_configure_pdi_params(&mdai->link->core,
-+					     &mdai->pdi_params[i]);
-+		mtk_sdw_clear_pdi_fifo(&mdai->link->core,
-+				       &mdai->pdi_params[i]);
-+	}
-+
-+	mtk_sdw_set_stream_ctx(&mdai->link->core, &ctx);
-+
-+	ret = sdw_stream_add_master(&mdai->link->core.bus, &sconfig, &pconfig,
-+				    1, mdai->sruntime);
-+	if (ret)
-+		goto err_release;
-+
-+	return 0;
-+
-+err_release:
-+	mtk_sdw_dai_release_params(mst, mdai);
-+	return ret;
-+}
-+
-+static int mtk_sdw_dai_hw_free(struct snd_pcm_substream *substream,
-+			       struct snd_soc_dai *dai)
-+{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+	struct mtk_sdw_dai *mdai = &mst->dais[dai->id];
++	unsigned int mask = AUDIO_ENGEN_CON0_APLL2_MASK |
++			    AUDIO_ENGEN_CON0_APLL1_MASK |
++			    AUDIO_ENGEN_CON0_26M_MASK;
 +	int ret;
 +
-+	ret = sdw_stream_remove_master(&mdai->link->core.bus, mdai->sruntime);
-+	if (ret < 0)
-+		dev_err(dai->dev, "remove manager from stream %s failed: %d\n",
-+			mdai->sruntime->name, ret);
++	guard(mutex)(&mst->afe_lock);
 +
-+	mdai->suspended = false;
-+	mtk_sdw_dai_release_params(mst, mdai);
-+	return ret;
-+}
-+
-+static int mtk_sdw_dai_prepare(struct snd_pcm_substream *substream,
-+			       struct snd_soc_dai *dai)
-+{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+	struct mtk_sdw_dai *mdai = &mst->dais[dai->id];
-+	struct mtk_sdw_port_params mtk_port_param = { 0 };
-+	int i, dir;
-+
-+	if (mdai->suspended) {
-+		mdai->suspended = false;
-+
-+		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+			dir = SDW_DATA_DIR_RX;
-+		else
-+			dir = SDW_DATA_DIR_TX;
-+
-+		mtk_port_param.port_num = mdai->port_num;
-+		mtk_port_param.bpt_payload_type = 0;
-+		mtk_port_param.bpt_en = true;
-+		mtk_sdw_configure_port_params(&mdai->link->core,
-+					      &mtk_port_param, dir);
-+
-+		for (i = 0; i < mdai->pdi_count; i++) {
-+			mtk_sdw_configure_pdi_params(&mdai->link->core,
-+						     &mdai->pdi_params[i]);
-+		}
++	if (!mst->afe_on_refcnt) {
++		ret = regmap_set_bits(mst->afe_regmap, AUDIO_ENGEN_CON0_USER1,
++				      mask);
++		if (ret)
++			return ret;
 +	}
-+
-+	for (i = 0; i < mdai->pdi_count; i++) {
-+		mtk_sdw_clear_pdi_fifo(&mdai->link->core,
-+				       &mdai->pdi_params[i]);
-+	}
++	mst->afe_on_refcnt++;
 +
 +	return 0;
 +}
 +
-+/* configure top stream here, it is called before dai_link ops */
-+static int mtk_sdw_dai_trigger(struct snd_pcm_substream *substream, int cmd,
-+			       struct snd_soc_dai *dai)
++static int mt8901_afe_disable_afe_on(struct mtk_sdw *mst)
 +{
-+	struct mtk_sdw *mst = snd_soc_dai_get_drvdata(dai);
-+	struct mtk_sdw_dai *mdai = &mst->dais[dai->id];
++	unsigned int mask = AUDIO_ENGEN_CON0_APLL2_MASK |
++			    AUDIO_ENGEN_CON0_APLL1_MASK |
++			    AUDIO_ENGEN_CON0_26M_MASK;
 +
-+	switch (cmd) {
-+	case SNDRV_PCM_TRIGGER_START:
-+	case SNDRV_PCM_TRIGGER_RESUME:
-+	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-+		return mtk_sdw_top_enable_stream(&mst->top, &mdai->top_stream,
-+						 mdai->top_pdi_params,
-+						 mdai->pdi_params,
-+						 mdai->pdi_count);
-+	case SNDRV_PCM_TRIGGER_SUSPEND:
-+		mdai->suspended = true;
-+		fallthrough;
-+	case SNDRV_PCM_TRIGGER_STOP:
-+	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-+		return mtk_sdw_top_disable_stream(&mst->top, &mdai->top_stream,
-+						  mdai->pdi_params,
-+						  mdai->pdi_count);
++	guard(mutex)(&mst->afe_lock);
++
++	if (mst->afe_on_refcnt > 0)
++		mst->afe_on_refcnt--;
++
++	if (!mst->afe_on_refcnt)
++		return regmap_clear_bits(mst->afe_regmap,
++					 AUDIO_ENGEN_CON0_USER1, mask);
++
++	return 0;
++}
++
++static int mt8901_sdw_enable_link_clock(struct mtk_sdw *mst, int link)
++{
++	return mt8901_afe_enable_afe_on(mst);
++}
++
++static int mt8901_sdw_disable_link_clock(struct mtk_sdw *mst, int link)
++{
++	return mt8901_afe_disable_afe_on(mst);
++}
++
++static int mt8901_sdw_derive_fs_mode(struct mtk_sdw *mst, unsigned int rate)
++{
++	int fs;
++
++	switch (rate) {
++	case RATE_384000:
++		fs = MT8901_FS_384K;
++		break;
++	case RATE_352800:
++		fs = MT8901_FS_352D8K;
++		break;
++	case RATE_192000:
++		fs = MT8901_FS_192K;
++		break;
++	case RATE_176400:
++		fs = MT8901_FS_176D4K;
++		break;
++	case RATE_96000:
++		fs = MT8901_FS_96K;
++		break;
++	case RATE_88200:
++		fs = MT8901_FS_88D2K;
++		break;
++	case RATE_48000:
++		fs = MT8901_FS_48K;
++		break;
++	case RATE_44100:
++		fs = MT8901_FS_44D1K;
++		break;
++	case RATE_32000:
++		fs = MT8901_FS_32K;
++		break;
++	case RATE_24000:
++		fs = MT8901_FS_24K;
++		break;
++	case RATE_22050:
++		fs = MT8901_FS_22D05K;
++		break;
++	case RATE_16000:
++		fs = MT8901_FS_16K;
++		break;
++	case RATE_12000:
++		fs = MT8901_FS_12K;
++		break;
++	case RATE_8000:
++		fs = MT8901_FS_8K;
++		break;
 +	default:
 +		return -EINVAL;
 +	}
++
++	return fs;
 +}
 +
-+static const struct snd_soc_dai_ops mtk_sdw_dai_ops = {
-+	.hw_params = mtk_sdw_dai_hw_params,
-+	.hw_free = mtk_sdw_dai_hw_free,
-+	.prepare = mtk_sdw_dai_prepare,
-+	.trigger = mtk_sdw_dai_trigger,
-+	.set_stream = mtk_sdw_set_sdw_stream,
-+	.get_stream = mtk_sdw_get_sdw_stream,
++const struct mtk_sdw_clk_ops mt8901_clk_ops = {
++	.enable_link_clock       = mt8901_sdw_enable_link_clock,
++	.disable_link_clock      = mt8901_sdw_disable_link_clock,
++	.derive_fs_mode          = mt8901_sdw_derive_fs_mode,
 +};
+diff --git a/drivers/soundwire/mediatek/mt8901-afe-clk.h b/drivers/soundwire/mediatek/mt8901-afe-clk.h
+new file mode 100644
+index 000000000000..c0471d9b538e
+--- /dev/null
++++ b/drivers/soundwire/mediatek/mt8901-afe-clk.h
+@@ -0,0 +1,39 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * mt8901-afe-clk.h  --  MediaTek 8901 afe clock ctrl definition
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
++ *         Weiyi Hsieh <weiyi.hsieh@mediatek.com>
++ */
 +
- /* =======================================================================
-  * Per-IP bring-up
-  * =======================================================================
-diff --git a/drivers/soundwire/mediatek/mtk-sdw.h b/drivers/soundwire/mediatek/mtk-sdw.h
-index 447586abb78f..7ccb3101d234 100644
---- a/drivers/soundwire/mediatek/mtk-sdw.h
-+++ b/drivers/soundwire/mediatek/mtk-sdw.h
-@@ -8,6 +8,28 @@
- #ifndef __MTK_SDW_H
- #define __MTK_SDW_H
- 
++#ifndef _MT8901_AFE_CLK_H_
++#define _MT8901_AFE_CLK_H_
++
 +#include "mtk-sdw-common.h"
 +
-+enum mtk_sdw_clk_domain {
-+	MTK_SDW_HOPPING_CLK_DOMAIN = 0,
-+	MTK_SDW_APLL_CLK_DOMAIN = 1,
++enum mt8901_afe_fs_mode {
++	MT8901_FS_8K = 0,
++	MT8901_FS_11D025K = 1,
++	MT8901_FS_12K = 2,
++	MT8901_FS_16K = 4,
++	MT8901_FS_22D05K = 5,
++	MT8901_FS_24K = 6,
++	MT8901_FS_32K = 8,
++	MT8901_FS_44D1K = 9,
++	MT8901_FS_48K = 10,
++	MT8901_FS_88D2K = 13,
++	MT8901_FS_96K = 14,
++	MT8901_FS_176D4K = 17,
++	MT8901_FS_192K = 18,
++	MT8901_FS_352D8K = 21,
++	MT8901_FS_384K = 22,
++	MT8901_FS_TOP_PDI_IP0_PDI0 = 24,
++	MT8901_FS_TOP_PDI_IP1_PDI0 = 25,
++	MT8901_FS_TOP_PDI_IP0_PDI1 = 26,
++	MT8901_FS_TOP_PDI_IP1_PDI1 = 27,
 +};
 +
-+#define IS_48K_RATE_DOMAIN(x) (((x) % 8000) == 0)
++extern const struct mtk_sdw_clk_ops mt8901_clk_ops;
 +
-+#define SDW_DEFAULT_CH_PER_PDI 2
++#endif
+diff --git a/drivers/soundwire/mediatek/mtk-sdw-clk.c b/drivers/soundwire/mediatek/mtk-sdw-clk.c
+new file mode 100644
+index 000000000000..746e9ea8ea14
+--- /dev/null
++++ b/drivers/soundwire/mediatek/mtk-sdw-clk.c
+@@ -0,0 +1,75 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * mtk-sdw-clk.c -- clock control of the MediaTek SoundWire controller
++ * driver, dispatched to the chip-specific clock operations.
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
++ */
 +
- #define SDW_DEFAULT_MCLK_CLK_FREQ       (24576000)
++#include <linux/device.h>
++#include "mtk-sdw-clk.h"
++#include "mtk-sdw-common.h"
++#include "mt8901-afe-clk.h"
++
++int mtk_sdw_clk_ops_select(struct mtk_sdw *mst, int hw_ver)
++{
++	switch (hw_ver) {
++	case MTK_SDW_HW_VER_MT8901:
++	case MTK_SDW_HW_VER_MT8971:
++		mst->clk_ops = &mt8901_clk_ops;
++		break;
++	default:
++		dev_err(mst->dev,
++			"no clock control ops for hw-ver %u\n",
++			hw_ver);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++int mtk_sdw_enable_top_clock(struct mtk_sdw *mst, int link)
++{
++	int ret;
++
++	if (!mst->clk_ops || !mst->clk_ops->enable_link_clock)
++		return 0;
++
++	ret = mst->clk_ops->enable_link_clock(mst, link);
++	if (ret)
++		dev_err(mst->dev, "[%d]failed to enable top clock, ret %d\n",
++			link, ret);
++
++	return ret;
++}
++
++int mtk_sdw_disable_top_clock(struct mtk_sdw *mst, int link)
++{
++	int ret;
++
++	if (!mst->clk_ops || !mst->clk_ops->disable_link_clock)
++		return 0;
++
++	ret = mst->clk_ops->disable_link_clock(mst, link);
++	if (ret)
++		dev_err(mst->dev, "[%d]failed to disable top clock, ret %d\n",
++			link, ret);
++
++	return ret;
++}
++
++int mtk_sdw_derive_fs_mode(struct mtk_sdw *mst, unsigned int rate)
++{
++	int ret;
++
++	if (!mst->clk_ops || !mst->clk_ops->derive_fs_mode)
++		return 0;
++
++	ret = mst->clk_ops->derive_fs_mode(mst, rate);
++	if (ret < 0)
++		dev_err(mst->dev, "failed to derive fs mode, ret %d\n",
++			ret);
++
++	return ret;
++}
+diff --git a/drivers/soundwire/mediatek/mtk-sdw-clk.h b/drivers/soundwire/mediatek/mtk-sdw-clk.h
+new file mode 100644
+index 000000000000..bac8861dcc0a
+--- /dev/null
++++ b/drivers/soundwire/mediatek/mtk-sdw-clk.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * MediaTek SoundWire master - clock control.
++ *
++ * Copyright (c) 2026 MediaTek Inc.
++ * Author: Trevor Wu <trevor.wu@mediatek.com>
++ */
++#ifndef __MTK_SDW_CLK_H
++#define __MTK_SDW_CLK_H
++
++struct mtk_sdw;
++
++struct mtk_sdw_clk_ops {
++	int (*enable_link_clock)(struct mtk_sdw *mst, int link);
++	int (*disable_link_clock)(struct mtk_sdw *mst, int link);
++	int (*derive_fs_mode)(struct mtk_sdw *mst, unsigned int rate);
++};
++
++int mtk_sdw_clk_ops_select(struct mtk_sdw *mst, int hw_ver);
++int mtk_sdw_enable_top_clock(struct mtk_sdw *mst, int link);
++int mtk_sdw_disable_top_clock(struct mtk_sdw *mst, int link);
++int mtk_sdw_derive_fs_mode(struct mtk_sdw *mst, unsigned int rate);
++
++#endif /* __MTK_SDW_CLK_H */
+diff --git a/drivers/soundwire/mediatek/mtk-sdw-common.h b/drivers/soundwire/mediatek/mtk-sdw-common.h
+index 45a518415541..9a6687c6063e 100644
+--- a/drivers/soundwire/mediatek/mtk-sdw-common.h
++++ b/drivers/soundwire/mediatek/mtk-sdw-common.h
+@@ -15,6 +15,7 @@
+ struct regmap;
+ struct mtk_sdw;
+ struct mtk_sdw_dai;
++struct mtk_sdw_clk_ops;
  
-+struct mtk_sdw_dai {
-+	struct mtk_sdw_link *link;
-+	unsigned int port_num;
-+	struct sdw_stream_runtime *sruntime;
-+	unsigned int pdi_count;
-+	struct mtk_sdw_pdi_params pdi_params[SDW_PDI_CONFIG_NUM];
-+	struct mtk_sdw_top_pdi_params top_pdi_params[SDW_PDI_CONFIG_NUM];
-+	struct mtk_sdw_top_stream top_stream;
-+	bool suspended;
-+};
+ enum mtk_sdw_sample_rate {
+ 	RATE_384000 = 384000,
+@@ -72,7 +73,11 @@ struct mtk_sdw {
+ 	u32 controller_list;
+ 	u32 controller_en_list;
+ 	struct mtk_sdw_top top;
++	const struct mtk_sdw_clk_ops *clk_ops;
+ 	u32 hw_ver;
++	/* afe_lock: serializes afe_on_refcnt for afe on/off */
++	struct mutex afe_lock;
++	int afe_on_refcnt;
+ 	struct mtk_sdw_dai *dais;
+ 	int num_dais;
+ 	u16 dp_pdi_mask[MTK_SDW_MAX_DP];
+diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/mediatek/mtk-sdw.c
+index 90893fd916cc..c233fa149bd8 100644
+--- a/drivers/soundwire/mediatek/mtk-sdw.c
++++ b/drivers/soundwire/mediatek/mtk-sdw.c
+@@ -13,6 +13,7 @@
+ #include <sound/soc.h>
+ #include <sound/soc-acpi.h>
+ #include "mtk-sdw.h"
++#include "mtk-sdw-clk.h"
+ #include "mtk-sdw-mach.h"
+ #include "bus.h"
+ 
+@@ -109,11 +110,15 @@ static int mtk_sdw_link_init(struct mtk_sdw *mst, int idx)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = mtk_sdw_enable_top_clock(mst, idx);
++	if (ret)
++		return ret;
 +
- #endif /* __MTK_SDW_H */
+ 	ret = sdw_bus_master_add(&core->bus, mst->dev, mst->dev->fwnode);
+ 	if (ret) {
+ 		dev_err(mst->dev, "IP%d: bus_master_add failed: %d\n",
+ 			idx, ret);
+-		return ret;
++		goto err_bus;
+ 	}
+ 
+ 	mtk_sdw_enable_irq(core, true);
+@@ -122,11 +127,16 @@ static int mtk_sdw_link_init(struct mtk_sdw *mst, int idx)
+ 	if (ret) {
+ 		mtk_sdw_enable_irq(core, false);
+ 		sdw_bus_master_delete(&core->bus);
+-		return ret;
++		goto err_bus;
+ 	}
+ 
+ 	dev_info(mst->dev, "IP%d: SoundWire bus ready\n", idx);
+ 	return 0;
++
++err_bus:
++	mtk_sdw_disable_top_clock(mst, idx);
++
++	return ret;
+ }
+ 
+ static void mtk_sdw_link_deinit(struct mtk_sdw *mst, int idx)
+@@ -135,6 +145,7 @@ static void mtk_sdw_link_deinit(struct mtk_sdw *mst, int idx)
+ 
+ 	mtk_sdw_enable_irq(core, false);
+ 	sdw_bus_master_delete(&core->bus);
++	mtk_sdw_disable_top_clock(mst, idx);
+ }
+ 
+ static void mtk_init_sdw_master(struct mtk_sdw *mst)
 -- 
 2.45.2
 
