@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796995281;
-	b=YKRGLrzwco7E/k/E8XccalKXbp/XMQoT/jWEjP1K1OJcqNcMd86bOkZDpMCQJaRiLnJA
-	 j+6mdKfS7dGSTA1y+TILVwYv+qlq/kDYf4oLESmtnTpzvdRMZXGBN24NY1ukdisIJqEmS
-	 +T99Rrc0epnJEK1vOofropK20mNNQv873YA/bm7eYdWd9JiA6gedPLDDhQNCvsxj1yEO6
-	 CLyn0lAUwONVBH0TTzynirPETaK1P8o+stQcSwWdGldfQ49xs2D9RkdkS28snlXPOkoYL
-	 Sj7gvZtFWmkmb+hZvV3Vy8WkcD1WFychhjTk09NVQlXBd0vQp8nRi3Cnku/p6CjqGdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995281;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	b=htapyz+yhB/44Wn8eI4pesP05bm9bGfm6W3ECaEKaKrvr5HzGb5+ofvzxAAfdy+sxdA+
-	 sjjyla0uE0VgI4+FyI62EiKA8uepKdN97pV1G4VmDpjUPmd2HNC5280gxxevrbbSu/MB9
-	 rInO+kk+ZW7VrmzFkRgCyRqm8k73ZuJEiWXS0TTqpLLaNRy/h6Zvm179d8BWrcs4RoumC
-	 jxBI4PCuhbrDT9GsmzaEw25S3dSWsnJ49OCToIc9P0zhJC+OUNZIt1zIUtavcYyKjYqs3
-	 ElNApHbD9IzIYrTH9bS178TEiZG5u49PnQUlCryOrDIgO55mS0cQ1cJpHvyUW5sbjZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796995807;
+	b=muxSqbVLPe9z40KvOcsImdRQwT7l57KiYbsuWPvwy1ph7AGzwzZ+X0dAuDbvLONqnfJa
+	 l17NE7DFgQcwnkF4tRrH3UN4s4sxEeqHYKXqikaz1r28U1ce0Eu1ljoEZO8yiZHJQQOoN
+	 Ky/T/QROYD1By/L+03TTXtECNOzHNcoiE4p4e7Ajljy4HQsiIyHj6NoRYkBn33o4Mp7mO
+	 Rpg0vBel4Mnkwf/uZRXom3dmjJaxSLIetD1798N9l8R90a65aDynk6diUEEZBTmzZ4WWY
+	 8OXv3nB4BptjDsSk3e/y8+gsXf5Fr+2CGUBQYON+o+QwLhjyUfwwk47SWTZ/n2yka/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995807;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oHdvVLmJJjYkkAnc4ds6YnRpOH1YHu60IyldsD6oouA=;
+	b=SrBX7Dj9m0O/Ec7o4YDFyC3ydSN0CDE6pyHSTENjcjXFJwbRYOh0vsaKzBpbjgw741Ty
+	 Fng9WbcVJFOUk8nszEo/8mZymrI6TGlomVxDpgC+mTtbprlP27wrKFQx/C4n2/9MvUuTC
+	 v91D2GdW8+9ISdkDB8kDaUDyPtm7UZeModU8p8FoG8JcfSpj+sXaBlaY0WnxcXCa/kZZ/
+	 hxCyisWDg/EopCA5okyVMyavZ6z1LCBCGs/mdDTZnKkbr+OLr4vmpz3OAECELhRrS5YeG
+	 QZCM+PzlQS3rprvt83UOQbJG/aNJtAn/zVpLH3Cxvlh0iED39C1CyBZ7Ea0oko/4bNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg2Viu1i;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E770606A31A;
-	Fri, 11 Dec 2026 13:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0855606A327;
+	Fri, 11 Dec 2026 13:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me35ugcv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796995280;
-	b=BqgzDsdyg8+K+V2aPA1SxI6Wnp5FN9+IjAslKrH0kmjdbnx+MfoqIV9OtJWUDrPSw3T4
-	 hnVT3cQ9o7oslKcPz1EY0jTs0xeGkT81Ves/zi4g48U8dgxlLQZvor3ZcIF6nnLzplsiU
-	 SzMkEV6F2L8qznoSgge2jShW6NueN+7d1lb555oqbRWXJCin2mbOlCBpUyrvEOrJXjDyg
-	 7eSjHThiv8lJTnVb7jE8U6PNmDIaGlbV4rBcL1K8t5fsYVB/CF3igpEnhoGj8YGbmLSIZ
-	 +YhhWYnvjXq4A+IYtLAgMLfRzYjQYB1YO4TNwb7SHF78umS+ooJYRHB2pf9bJbUU/3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796995280;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	b=ic3kjcWIlwePIhY7GI/GyPlsQW/cAyUUspBJHKt3TKaUU62No9zvl3zSkN1WABSWGO9s
-	 RCIgfNzUEb4IK/7fsY/emK14cDGcpC9s0pTJjdLhE2F18su4LnJhky/xVd5Hq9GpRdkde
-	 n4IUJVEQRfkMzeBonhb9mbfZzAZ41FF23hClutsoNducfGIOt9gUJfwIflY3SMh46/Qpn
-	 W4y1jGLs/XKnWFjnqCIr51978TNT1YS5GZMh1rbPdyhA65nNyEDDtGAMgJMWub5In2a9l
-	 HOgToyIGy+J6zCJpwqYThW3YU7vO3+llIHZi9WuOSoJQiGkohCR5TDHhSHFqwALwNwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CB481F0092B;
-	Fri, 11 Dec 2026 13:21:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg2Viu1i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25B1F1F0092B;
+	Fri, 11 Dec 2026 13:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995280;
-	bh=R77QX9+kWN0OO3mDAj5N+z15PoIWTwSO0zaryff5bZw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Me35ugcv2eHMM7vyj3co2kkIsUZn31lGv17oL+TYShc7FZ7qnMMlXSzwsvHmToYMe
-	 aYIYzZW13S0KCKgSoJN/IkBQjI0cSA6Nhc1hkNKKk/Ndy8LS9ygCxKLF/WU4wwOqTk
-	 o3XPMk7bz7r1BoVEzqJgS0aGExwHh3Tg7Yg9rWZdwwl7lSyd5DULga28CBLNpzKfOR
-	 Eap3SDYp/mDxyRYxVFWmW/HImNeetyPCMgrltbfGVrKkFBgymOb6sFsypiZmIbU5sA
-	 AfsGadREqcsU0COsxwEAMhcYgfwn8Z314WT4yqpucZ+dJH8J8vHKJzuJ9b92w/hsTn
-	 H0c/d1pIeOkaQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CB99852801;
-	Fri, 11 Dec 2026 13:21:19 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 13:21:19 +0000
-Subject: [PATCH v2] ASoC: soc-card: Finish the deferred resume work when
- unbinding the card
+	s=k20260515; t=1796995807;
+	bh=oHdvVLmJJjYkkAnc4ds6YnRpOH1YHu60IyldsD6oouA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Yg2Viu1iiivyN6pBvl0V67M3QbEjJpsmoLL6SxdktbF6Sh1a7ouqjILGV57cnImp6
+	 MKujIV4RNo1azJx82srRfTD1JqT4x60/nC2Otxtg6Mp1lUbjO0IXsDX9czyUQtkS/l
+	 GLBP2oMKFzgbdxNYegR28Fp5D1sOZ7K3MmzLrbSz44yU0XPG+Cqlfm8GsmGtm1leGA
+	 yZAdHE3u+6/XQs4BrSu9VsrCfrutZeN8F+C7YR9kVj/dDSuqCluu+1m6YeFvCI7z/2
+	 XYeorYgq+yzWiN+mCfwVO7oo8ETnSruY0bxQInLePilb/GG9emlGtoP7RERuc1N3Ec
+	 DI+//1tFhf8+w==
+Message-ID: <sashiko-outbox-263513@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/11] ALSA: virtio: Synchronise message allocation and
+ freeing with ack callbacks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, virtualization@lists.linux.dev, linux-sound@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261211130835.3757133-9-lee@kernel.org>
+References: <20261211130835.3757133-1-lee@kernel.org>
+ <20261211130835.3757133-9-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,112 +61,145 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-asoc-resume-finish-v2-1-a04dbaca2faf@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAM74G2sC/yXMQQqDMBBG4avIrB0wgUbpVaSLJP3VERolo1IQ7
- 960XX6L905SZIHSvTop4xCVJRXYuqI4+TSC5VlMtrHOWGPY6xI5Q/cXeJAkOjFMaG6uDc75jkq
- 4Zgzy/k37x9+6hxlx+57ouj4T+fC9dgAAAA==
-X-Change-ID: 20261211-asoc-resume-finish-e1b0567b66a8
-To: lgirdwood@gmail.com, broonie@kernel.org
-Cc: perex@perex.cz, linux-kernel@vger.kernel.org, 
- linux-sound@vger.kernel.org, tiwai@suse.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796995278; l=3351;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=zeEBC8hO4wyxy2+kkeUxWVRm1T+vmwBG++n9xHdjMyI=;
- b=VyW7f+RPoRpY6DGm9olKzC4sdaF4Ilm85zj5I+//LphecTTzimexOWf6IfY8xmXdhE0p0YGJs
- R3lVDRA5ti3Ce+WyNLaU6+EcYDaUP68KZGsrhWuiaSeIYr646G/cqUe
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Date: Fri, 11 Dec 2026 13:30:06 +0000
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: virtio: virtsnd_pcm_msg_free() races with
+  virtsnd_pcm_pb_pointer()
+- [Low] ALSA: virtio: virtsnd_pcm_msg_alloc() mixes goto unwinding with
+  scoped_guard()
+--
 
-snd_soc_resume() does the actual resume of an instantiated card in
-card->deferred_resume_work:
+commit ec7ba99034d576a9e6f03ae0c2051994d4dcb8be
+Author: Lee Jones <lee@kernel.org>
 
-	if (!schedule_work(&card->deferred_resume_work))
+ALSA: virtio: Synchronise message allocation and freeing with ack callbacks
 
-The work powers the card up, resumes the components, calls the machine
-driver's resume_post callback and syncs DAPM. Nothing waits for it when
-the card is unbound. snd_soc_card_unbind() calls the dai_link exit
-callbacks, removes the components and frees the snd_card, so if the
-card is unbound right after a system resume, while the work is still
-queued or running, the work uses a card that is being torn down and a
-snd_card that has been freed.
+This commit populates the message array locally before publishing vss->msgs
+under vss->lock in virtsnd_pcm_msg_alloc(), detaches vss->msgs and zeroes
+vss->pcm_indirect under vss->lock in virtsnd_pcm_msg_free(), and guards the
+ack callbacks against NULL vss->msgs or inactive stream states.
 
-In snd_soc_card_unbind(), before tearing down the card's resources,
-flush the work so that a pending resume completes and the components
-are no longer marked suspended, and then disable it. snd_soc_resume()
-does not hold client_mutex, so it can still queue the work after
-card->instantiated is cleared, and disabling the work turns such a late
-schedule_work() into a no-op. Do this only for an instantiated card,
-since the work is initialized when the card is bound, which also
-enables it again on the next bind.
+> diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+> index 0d19a3eada2d5..8355d3b870ef3 100644
+> --- a/sound/virtio/virtio_pcm_msg.c
+> +++ b/sound/virtio/virtio_pcm_msg.c
 
-Found while looking into Sashiko's review of the rt5651 jack detection
-teardown.
+[ ... ]
 
-Fixes: 6ed2597883b1 ("ALSA: ASoC: Don't block system resume")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Changes in v2:
-- Flush the work instead of cancelling it, so that suspended
-  components still get resumed before they are removed, and disable it
-  afterwards so that an unlocked snd_soc_resume() can't queue it again
-  (Sashiko).
-- Rename the helper to snd_soc_card_resume_finish() to match.
+> @@ -148,7 +147,7 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substream=
+ *vss,
+> =20
+>  		msg =3D kzalloc_flex(*msg, sgs, sg_num + 2);
+>  		if (!msg)
+> -			return -ENOMEM;
+> +			goto err;
+> =20
+>  		msg->substream =3D vss;
+>  		sg_init_one(&msg->sgs[PCM_MSG_SG_XFER], &msg->xfer,
+> @@ -158,10 +157,22 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substre=
+am *vss,
+>  		virtsnd_pcm_sg_from(&msg->sgs[PCM_MSG_SG_DATA], sg_num, data,
+>  				    period_bytes);
+> =20
+> -		vss->msgs[i] =3D msg;
+> +		msgs[i] =3D msg;
+> +	}
+> +
+> +	scoped_guard(spinlock_irqsave, &vss->lock) {
+> +		vss->msgs =3D msgs;
+> +		vss->nmsgs =3D periods;
+>  	}
+> =20
+>  	return 0;
+> +
+> +err:
+> +	for (unsigned int j =3D 0; j < i; ++j)
+> +		kfree(msgs[j]);
+> +	kfree(msgs);
+> +
+> +	return -ENOMEM;
+>  }
 
-v1: https://lore.kernel.org/all/20261210-asoc-resume-cancel-v1-1-4c18ec211ad4@gmail.com/
+[Severity: Low]
+This isn't a runtime bug, but virtsnd_pcm_msg_alloc() newly mixes goto
+error unwinding with scoped_guard().  Since err has only a single jump
+site inside the if (!msg) branch, freeing msgs[0..i-1] and msgs inline
+before returning -ENOMEM avoids mixing cleanup styles.
 
-Compile tested on x86_64 (W=1 and sparse, no new warnings). The race
-comes from reading the code; I haven't reproduced it.
----
- sound/soc/soc-card.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+[ ... ]
 
-diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-index e858e91aee40..cbe4703c5398 100644
---- a/sound/soc/soc-card.c
-+++ b/sound/soc/soc-card.c
-@@ -97,8 +97,15 @@ static void snd_soc_card_resume_init(struct snd_soc_card *card)
- 	/* deferred resume work */
- 	INIT_WORK(&card->deferred_resume_work, snd_soc_card_resume_deferred);
- }
-+
-+static void snd_soc_card_resume_finish(struct snd_soc_card *card)
-+{
-+	flush_work(&card->deferred_resume_work);
-+	disable_work_sync(&card->deferred_resume_work);
-+}
- #else
- static inline void snd_soc_card_resume_init(struct snd_soc_card *card) { }
-+static inline void snd_soc_card_resume_finish(struct snd_soc_card *card) { }
- #endif /* CONFIG_PM_SLEEP */
- 
- static void snd_soc_card_fill_dummy_dai(struct snd_soc_card *card)
-@@ -893,6 +900,13 @@ void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
- 	if (snd_soc_card_is_instantiated(card)) {
- 		card->instantiated = false;
- 
-+		/*
-+		 * Let pending resume work finish, so that the components are
-+		 * resumed, and keep snd_soc_resume() from queueing it again
-+		 * before tearing down the card and its components.
-+		 */
-+		snd_soc_card_resume_finish(card);
-+
- 		snd_soc_remove_device_links(card);
- 
- 		snd_soc_card_cleanup_resources(card);
+> @@ -172,14 +183,22 @@ int virtsnd_pcm_msg_alloc(struct virtio_pcm_substre=
+am *vss,
+>   */
+>  void virtsnd_pcm_msg_free(struct virtio_pcm_substream *vss)
+>  {
+> -	unsigned int i;
+> -
+> -	for (i =3D 0; vss->msgs && i < vss->nmsgs; ++i)
+> -		kfree(vss->msgs[i]);
+> -	kfree(vss->msgs);
+> +	struct virtio_pcm_msg **msgs;
+> +	unsigned int nmsgs;
+> +
+> +	scoped_guard(spinlock_irqsave, &vss->lock) {
+> +		msgs =3D vss->msgs;
+> +		nmsgs =3D vss->nmsgs;
+> +		vss->msgs =3D NULL;
+> +		vss->nmsgs =3D 0;
+> +		memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
+> +	}
 
+[Severity: Medium]
+Can this memset(&vss->pcm_indirect, 0, ...) race with
+virtsnd_pcm_pb_pointer()?
 
+virtsnd_pcm_msg_free() zeroes vss->pcm_indirect under vss->lock without
+holding pcm_stream_lock.  virtsnd_pcm_pb_pointer() only holds vss->lock
+while reading vss->hw_ptr and releases it before calling
+snd_pcm_indirect_playback_pointer() on &vss->pcm_indirect.
 
+On a non-empty SNDRV_PCM_STATE_PREPARED playback stream, snd_pcm_drain()
+does not check runtime->buffer_accessing < 0 in snd_pcm_pre_drain_init()
+and can transition the stream to SNDRV_PCM_STATE_DRAINING while
+snd_pcm_hw_free() (or snd_pcm_hw_params()) is running:
 
+CPU0                                  CPU1
+snd_pcm_hw_free()
+  snd_pcm_buffer_access_lock()
+  pcm_stream_lock_irq()
+  /* state =3D=3D PREPARED */
+  pcm_stream_unlock_irq()
+                                      snd_pcm_drain()
+                                        snd_pcm_do_drain_init()
+                                          /* state -> DRAINING */
+                                      snd_pcm_status64()
+                                        ...
+                                        virtsnd_pcm_pb_pointer()
+                                          lock(&vss->lock)
+                                          hw_ptr =3D vss->hw_ptr
+                                          unlock(&vss->lock)
+  virtsnd_pcm_msg_free()
+    lock(&vss->lock)
+    memset(&vss->pcm_indirect, ...)
+                                          snd_pcm_indirect_playback_pointer=
+()
+                                            <-- data race on vss->pcm_indir=
+ect
+
+Zeroing hw_buffer_size and sw_buffer_size mid-update breaks wrap-around
+calculations in snd_pcm_indirect_playback_pointer(), and it can write
+stale non-zero hw_io, hw_ready, and sw_io values back after
+virtsnd_pcm_msg_free() cleared the struct.
+
+virtsnd_pcm_pb_pointer() cannot simply hold vss->lock across
+snd_pcm_indirect_playback_pointer() because it calls virtsnd_pcm_pb_ack(),
+which takes queue->lock before vss->lock.  Rejecting
+SNDRV_PCM_STATE_PREPARED in snd_pcm_pre_drain_init() when
+runtime->buffer_accessing < 0 (matching snd_pcm_pre_start()) would prevent
+starting the stream during hw_free or hw_params.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211130835.3757=
+133-1-lee@kernel.org?part=3D8
