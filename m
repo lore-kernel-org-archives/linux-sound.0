@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797018635;
-	b=bq1qyDB4u8WhoEN4s08lwS2ylRhmt9MGFs1Zi4N/eelgLCKGOHl6JNfOxeNGckPvdFfL
-	 XblxKWHF8OMPO/zBuAitr70HUakM2HIzTQbHYac2favNPIOwKhMc+hgdTLnBM32XTwwHV
-	 tBRSlVCr0ygtrY+pumv/4F2u2SC1qCbl5mQufAgvnqVmEO0VmcPhwGELY4zmoEn1eOcPj
-	 q6qB65OtkKbUPrccnMiSVynPB/WZwsBgxJO+kpSUfM/VSM0Xsm2G0Tuq3uMcHz4Cmwdex
-	 5eN+tmhwVDW2N19TNsl+xa/ZdHhgDVZFRhiW4qAAvWcyRyHN9FaeF6crdhu3fhUHoPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018635;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=XaMhsJAUTN4om7OZsNr9hOH2mL5VytcPkKBpn5X4Mkk=;
-	b=xONWtfES9/yv1unnMUFZmSOZuiDxf5G5u9m4BCp0jAjcwtdexPsu8vTgfV3k5IF3tq7E
-	 65dxrupLT51y04eRRLeX6vGDOvRr2uO/ApAZ5A+uao8f0zG62pvWDkUvy/ffnCfJ0Xw6t
-	 GezeXQZL7tQyf+/wkll6Gy7XRpJTG3P+DKvXPY217VeqcRfZZRSN6oGZG5s2JQlay73vD
-	 oD8NCdbgApVVVGKqEDbr38qguj7tufk0YaaUvZjRI9dRfrGpX3hatDwyQfQFew/1lCaaL
-	 xIQMTdDSLhLqZ4LPek1NnMO/Imf6WJfcLg/QNtRoXCC6Spbf/SUZ7EUdzoMEvDaV2LA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="OgFfr/Dv";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797019054;
+	b=QSiAVsiqiGIhixTxRc/2MN+F9xHRD9RsmWBLnqyuMnGmSwcHrXhtoOAmet3syC71Kyje
+	 O/biszjXfOQqAgfz3OABLF6DZDE/wkJP8iYVKHToJ7jUGyCd+fguyQFUrHI5CfdAIIwsa
+	 Ij1AKEilZvrhwri+wJEn9osFyc1qayP3IlWVNuo48HJHf3H51W1LxSTradv0Ff/LCu9kU
+	 bvveon2DwCmlmlga26RNycjNXmUA8Nb3sORK00qyL0aQF0IOHRTFd0gKGyhCx/nUCehhw
+	 TIXLcB+F/9b/Ow7cqOFbbayKWN9xS6MkAQIwiCRS+JWol+on88iKIQchgtbvxKcfaWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019054;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=14MPJsu3YmBzDz6+BMuerAHuVzvM6qU1YsXu++XFFH8=;
+	b=KuwJDbpRhGdvdwmxoRZVJNAIU1Iq2LY5XN6WyQc/E7wLkXU1Ynfx1Hu+havq+KxuDkro
+	 lAOpy7Ibm5nvrjTglpXQXsOeAxHKs+4oy5YEXhSLB45R0Xoagr7UX7KAWp/QA+pWm4X/M
+	 owTtmzrRdKkEOejX9yTrgFinN+E1dYFmJl5Cbc7SIOnpnPUn+zKsUaiTwz8vxKUzR5U4k
+	 W2qsbJbbnaBQzMCglD/RknjsybfM/aexRO5AfCrGiOCGdnlIhPcT2XvPsFjWq2SHAj3cB
+	 oaNJTbLc+NelIxvyv3oxqgqGfrrRwQrrlXjUPsvOXiQ/e5aAflnpJ6a9AKz464N2jrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sS18Rmjj;
+	arc=none smtp.remote-ip=95.215.58.122
+Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F5E606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 19:50:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F5E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B146606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 19:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B146606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=OgFfr/Dv
-ARC-Seal: i=1; a=rsa-sha256; t=1797018588; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=anWscsSawJtruuYCChuHw2mG7Z/jESzakPl2m8foF+ZyY05qZG2C98jIaE0a9/B5LMa+gs3esZfZuix4/QsPrvYJqP4aQYaF3SdUp5wWB90xamco4Zi1h6P/CXbArQB1p1NDjVrp1yLv5UKi8bX1j4cvJNrax8aQ+qGVHwoasbc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797018588; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XaMhsJAUTN4om7OZsNr9hOH2mL5VytcPkKBpn5X4Mkk=; 
-	b=Z+bxzbICke1ec5gxGYupRKezWXYAIt9U8/Kh4QY/IHihtS21hKc8QowH0Fb9oi+wVt4sJOC8JX3/1ydFQacCQwmBAuajwVCB0CxfaeIGCx+SblkazCiANzll502BPmxFwWa5QSFqfjIw2XyngOzsvdI61QXrt7AoSvbzzHhuxac=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=OgFfr/DvVoJW52nziGRH1BhNCfMuLOFnJ1oGq9u6734jk62GUK83nchrh2pdm7W0vrhhCDNaFkk0SC7yeNRllHdlR5o+OVcX3Nmy46/rl88ojx34LnrMi7QOtstTwKeQhRUnCodKajROBhzC05WWN07vfstMJcuBrfJEavOOO7k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XaMhsJAUTN4om7OZsNr9hOH2mL5VytcPkKBpn5X4Mkk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797018585569206.49772011545213;
-	Fri, 11 Dec 2026 11:49:45 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Bui Duc Phuc <phucduc.bui@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- Heiko Stuebner <heiko@sntech.de>, Pei Xiao <xiaopei01@kylinos.cn>,
- Sugar Zhang <sugar.zhang@rock-chips.com>, arina.kharlamova@mbzuai.ac.ae,
- linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject:
- Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in
- probe
-Date: Fri, 11 Dec 2026 20:49:40 +0100
-Message-ID: <y6UYhxmQSrO71uD87sbBfg@collabora.com>
-In-Reply-To:
- <CAABR9nFzOmWEd=S5Gks_NgRFMETNsC1bBSckUYnbCBwSohyq2w@mail.gmail.com>
-References:
- <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
- <CAABR9nE+YSjdWG4nLiGmZz-wtHhpE-cO4_4VrR3CL17v+hTKgg@mail.gmail.com>
- <CAABR9nFzOmWEd=S5Gks_NgRFMETNsC1bBSckUYnbCBwSohyq2w@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sS18Rmjj
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=U+hUyMboVwOzCjbhs9Ip9WnASa3wjSBvrwGmzyloX08=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797019052; v=1; x=1797623852;
+ b=sS18RmjjVS+0x2U9pEUYVzwAQOvMKlPZaGo9Cy3NxhC2K4LZlTHCw3p4f3/367ZsIbWYtdxN
+ /PzHc1BBORp/Kljl6+HjdwUEU3AGOBBMZKil6lvrq88T93V8tENmX6aCwyEBzQglL6V1Wgkzvhy
+ cRICIcQhCGmoGBU+ksS0RZVk=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b7cdf63bea5c54e8;
+	Fri, 11 Dec 2026 19:57:31 +0000
+X-Mizu-Trace-ID: b7cdf63bea5c54e8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e2541cbe-2cff-4729-bed2-24b8f7e88596@linux.dev>
+Date: Fri, 11 Dec 2026 20:56:43 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -75,44 +58,72 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: Remove bus argument from
+ sdw_extract_slave_id()
+To: Richard Fitzgerald <rf@opensource.cirrus.com>, vkoul@kernel.org,
+ yung-chuan.liao@linux.intel.com, srini@kernel.org
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, patches@opensource.cirrus.com
+References: <20261211165259.3071677-1-rf@opensource.cirrus.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <20261211165259.3071677-1-rf@opensource.cirrus.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Friday, 11 December 2026 13:46:56 Central European Standard Time Bui Duc Phuc wrote:
-> Hi all,
+On 12/11/26 17:52, Richard Fitzgerald wrote:
+> The struct sdw_bus * argument to sdw_extract_slave_id() isn't needed for
+> the ID conversion that this helper function performs.
+
+no objections.
+
+> The bus argument was only used to get a struct device * for two dev_dbg()
+> statements. This forced callers to have a valid struct sdw_bus object just
+> to convert an ID from u64 to struct sdw_slave_id.
 > 
-> >
-> > As this is untested and changes more behaviour than Arina's patch,
-> > I'd suggest taking hers as the fix for stable. Once the board arrives,
-> > I'll test her patch first and then send this as a proper patch on top.
-> >
-> 
-> I received the ArmSoM Sige5 board two days ago. After setting up the
-> testing environment,
-> I tested the patch on the board running Linux 7.4-rc6.
-> 
-> [... snip ...]
+> The debug print is now a utility function sdw_debug_log_slave_id() that
+> can be used anywhere and only requires a struct device *.
 
-Thanks for the extensive testing!
+but you removed the first log, see below?
 
-> One limitation is that I could not build the kernel with CONFIG_PM=n,
-> so I was unable to test this configuration.
+> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+> index 15c66effbf4f..a5a2420ebe8b 100644
+> --- a/drivers/soundwire/bus.c
+> +++ b/drivers/soundwire/bus.c
+> @@ -794,22 +794,23 @@ static int sdw_assign_device_num(struct sdw_slave *slave)
+>  	return 0;
+>  }
+>  
+> -void sdw_extract_slave_id(struct sdw_bus *bus,
+> -			  u64 addr, struct sdw_slave_id *id)
+> +void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id)
+>  {
+> -	dev_dbg(bus->dev, "SDW Slave Addr: %llx\n", addr);
+> -
 
-What's blocking the CONFIG_PM=n build? If it's something common to all
-of Rockchip, then I can at least stop worrying about CONFIG_PM=n even
-needing to be considered in drivers. :) I've wondered before whether
-anyone actually uses CONFIG_PM=n on real hardware.
+unless I am mistaken, this patch removes this specific log, doesn't it?
+I personally liked it, it was helpful to search if there was a matching
+_ADR in the DSDT tables. IIRC this was also the same ID used for machine
+driver tables.
 
-Kind regards,
-Nicolas Frattaroli
+The other log which breaks down the different fields is more
+human-friendly but it's less useful to track mismatches between board
+setup and actual hardware.
 
-> 
-> Tested-by: bui duc phuc <phucduc.bui@gmail.com>
-> 
-> Best regards,
-> Phuc
-> 
+>  	id->sdw_version = SDW_VERSION(addr);
+>  	id->unique_id = SDW_UNIQUE_ID(addr);
+>  	id->mfg_id = SDW_MFG_ID(addr);
+>  	id->part_id = SDW_PART_ID(addr);
+>  	id->class_id = SDW_CLASS_ID(addr);
+> +}
+> +EXPORT_SYMBOL(sdw_extract_slave_id);
+>  
+> -	dev_dbg(bus->dev,
+> +void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
 
+could we add the adr as a parameter and keep the existing log?
 
-
-
+> -	sdw_extract_slave_id(bus, addr, id);
+> +	sdw_extract_slave_id(addr, id);
+> +	sdw_debug_log_slave_id(bus->dev, id);
