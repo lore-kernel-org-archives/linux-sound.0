@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987649;
-	b=tiRWcIOcXZLeTiUfibzBFQNUFJSp58VMZ/DE0NyLgJckjIKXEQDLMpbstRGF/2tLNdK8
-	 fU8yakOxov3COUO4gcYTTbu4m9JkA5019dLVeLErLXQRBWWyA1c/nTZfYzXz2+sbBbJ9F
-	 9QzasTd1JNl+ia6eB+zSqJJk7cPboD6KyPWxmNMFbNVJzc8qajR7Gv8J6PsLkF8orF+ZF
-	 YHi6UMCVYqvj9CgeDnIt/96jzFJRTuRkSm8ek6Tu3jDhWDADYiOOO++1Li0uRZooq2Rzr
-	 omT73mJEXev89Okhs6OhJnYlqGE/0uS/KyOGYafwES5wFloFA2iEVRJg7UkeiUtIpPg==
+	t=1796987792;
+	b=06oKD5nVygjg/P8CP0skLYYJoja/gZPUS+kaeDiLaI9GWHwdg5Dt+9lsMTd+7vsE7C3N
+	 AHqPLksDMi2rSDv01XLweGvml0V6NY/4+Eq0y9zTrdgl4CGz39Kl+AAvG1n6IRq+qizs8
+	 A6sB71wC7tvj1EMfrVhd65hEEwGYX3ioq7pXnA+xS1AqZ5+nALwy9N5o0lFx1ofWvHRjE
+	 KkU4oV1y5eMcbcc5izZFFaXvpWPmAVugidCahVQOdBdXBtZMr3JUehxVSCmDiCOtSvq5J
+	 d98h1bfPLBnvYielfDRKGlcYAP11yk/BQBAo05Pox1U+14Yvsp/TrQW0YHlpM4Ncbuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987792;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/8KbJwD5bN25UkoZcpT01RNWXeH4Q6mk8uh2dbK3t3U=;
-	b=iEc56L58QWD/Knrts3MBeZ70NzaVOzoOM2RpPTYO9cPFqDVSqiqg/RzD+l3Kp1JA+UNv
-	 2kn2zTZwhNe4LOUvRkRsrA92zUVJ4vUKV/pZH8xX1ENq87a2oo8oWAVLQ5eg3j3EfWiNA
-	 bR4/gS4+3GDLLh4MwjAaPQWi4QpPzh+4FiPghlZOYvZal/i9wEiTd8xJgNT2ZBPN1osgx
-	 Na9dJlyZStU2ruGjOpXfx2DpBa4sQsG2/ostCqz2SCwSZYTMHgyed5uj2453hdZ5cMml8
-	 Hfz2UGIycI69c41nWyZ7uMfxxW1mIyXi139jHnG7ZZzO7EARj8UR7o5DbQyugtEGFLg==
+	bh=XuzLcd2R5YCgxEUDvKFuzU2Z/zFxyoznr+hePv3fK6E=;
+	b=tRvBVF9Mq56fKwiu50JF2mTegsSjKNPzK+L8K0TqphCxezypB3eEYiayY3QySmb7FxkB
+	 gRSsH/QWjcqAkt5kpwpXHRQlkJT98hjBW7fbqqVmHqeKkUHaIlgvmP6olSyoK74AfKh1I
+	 F9pumC3D8FW6BmGCJEtyD5vrh5sS+DNFHMWilWtYgu++iMVTAaDa0PfveeOFLRfuI06ly
+	 HiHQmMfOlUaabqx+/WLc6snFbUA4B6WS/3RDBzHVEN8LHgXstcXC4CL9i0VVFL+rCfdxy
+	 8SlZ5WKYd2Xq8WqCjlCYhzIkrom67GRWYTH1TX+G5ehG6/cqW/JRNtE6QHr4Jra02MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnWFbZ1y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na8LaKK8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68820606A32D
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 11:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A68A606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 11:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnWFbZ1y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F9391F00A04;
-	Fri, 11 Dec 2026 11:14:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na8LaKK8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86A11F0093B;
+	Fri, 11 Dec 2026 11:16:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987649;
-	bh=/8KbJwD5bN25UkoZcpT01RNWXeH4Q6mk8uh2dbK3t3U=;
+	s=k20260515; t=1796987791;
+	bh=XuzLcd2R5YCgxEUDvKFuzU2Z/zFxyoznr+hePv3fK6E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SnWFbZ1ymvz9QhwAPaSKBU4PX7xR7f5gfAIVH9jaCyjS35/qmQnrnn+iHg3Dkkef8
-	 zGhlmpFTdMVkUeGS5Z6vYZv+g707qG+dNK14MSxxwqnDgY+9MZBvGiYH4omG5n66Gv
-	 q8iaNZG6Jji3WM3lnoqZFd4CEXcuPWzvgFbwASHWBdNcH6VfX7qdqseY/o7NubIRrX
-	 1OBKyHx1vY31bpxaQ2FHf/+XxOAAUvfxeR4gyhiW2cHtbwPNtj1/Z+cVUKLMsVdd+b
-	 LMiqm5F37ovdc25BDdS6KwkEvBbojZ+GPapTXumsbUKgPvdF3nBxVBQo4utTowaGkd
-	 Sutp9Cj0VF6og==
-Message-ID: <sashiko-outbox-263238@kernel.org>
+	b=na8LaKK8hkAvHXLaDwFBEGwpRykl0G9VxYIHfoLb444/VikHEGzIBxo87JrvTvF/1
+	 xHdpsGrNY5zOY2Q/Wp1GYyJiD5TPD2b7uVo3Qf2vFeAsClq5kJrdlp/IpYHfqSd2yY
+	 09/lwT+1C7gVxtNOhWiTHZqs1ROxfCv1PdOWypw1gWkghgOwybk0nJ04gsHmg8Sj9H
+	 75mNVo14uipZhB9YwPs5f5jvR9TWwtKmkHTAfHwzMxBrX0RTMAOJFU+ptKYNNvlHeK
+	 ies+u2To1RuEancDRU+GlUTgz0J+Wg4kvlMnuSkWMaeq+84+L2sopCrQSZLNw6t58X
+	 J7mweIGLwenyQ==
+Message-ID: <sashiko-outbox-263244@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/15] ASoC: mediatek: mt8901: add channel merge support
+Subject: Re: [PATCH 04/12] soundwire: mediatek: add hardware init and reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trevor Wu" <trevor.wu@mediatek.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211100320.55882-7-trevor.wu@mediatek.com>
-References: <20261211100320.55882-1-trevor.wu@mediatek.com>
- <20261211100320.55882-7-trevor.wu@mediatek.com>
+In-Reply-To: <20261211092750.47819-5-trevor.wu@mediatek.com>
+References: <20261211092750.47819-1-trevor.wu@mediatek.com>
+ <20261211092750.47819-5-trevor.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,89 +60,231 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:14:08 +0000
+Date: Fri, 11 Dec 2026 11:16:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: mediatek: mt8901: dead fields and triplicated layout in
-  mt8901_afe_cm
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] soundwire: mediatek: mtk_init_control_setting() clears
+  CMD_ACCEPT_MODE
+- [Medium] soundwire: mediatek: races in mtk_sdw_enable_irq() teardown
+  and MCP_INTMASK
+- [Medium] soundwire: mediatek: mtk_init_clock_ctrl() fails to derive
+  default_col
+- [Low] soundwire: mediatek: duplicates Cadence IP init from
+  cadence_master.c
+- [Low] soundwire: mediatek: commit message claims ops tables and reset
+  added
+- [Low] soundwire: mediatek: logging format bugs in
+  mtk_init_clock_ctrl()
 --
 
-commit bf4f7a55a092bc9fc09cd62ff569d30f312c7bc0
+commit a746a41dbfa977709b5993058152f4ec73f00d0a
 Author: Trevor Wu <trevor.wu@mediatek.com>
 
-ASoC: mediatek: mt8901: add channel merge support
+> soundwire: mediatek: add hardware init and reset
+>
+> Add the configuration update, clock and control setup, core and
+> hardware initialization, and the master operations tables that tie the
+> core to the SoundWire bus.
 
-This commit starts the MT8901 AFE platform driver with sample rate timing
-lookup and channel merge (CM) configuration and enable helpers for the
-uplink memifs.
+[Severity: Low]
+Does the commit message accurately describe what this patch adds?
 
-> diff --git a/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c b/sound/soc/media=
-tek/mt8901/mt8901-afe-pcm.c
-> new file mode 100644
-> index 0000000000000..f82fa6ba233a2
-> --- /dev/null
-> +++ b/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
+Neither mtk_sdw_core_ops nor mtk_sdw_core_port_ops is added here; both
+tables were already introduced in commit "soundwire: mediatek: add bus
+properties and port configuration", and this patch only assigns pointers
+to them in mtk_sdw_core_init().  Likewise, no bus or soft reset helper
+(MCP_CONTROL_HW_BUS_RST or MCP_CONTROL_SOFT_RST) is added;
+mtk_init_control_setting() only programs MCP_CONTROL_RST_DELAY and
+MCP_CONTROL_CMD_RST.
+
+> diff --git a/drivers/soundwire/mediatek/mtk-sdw-core.c b/drivers/soundwir=
+e/mediatek/mtk-sdw-core.c
+> index e61004e3f925f..4b4bed443bcc5 100644
+> --- a/drivers/soundwire/mediatek/mtk-sdw-core.c
+> +++ b/drivers/soundwire/mediatek/mtk-sdw-core.c
 
 [ ... ]
 
-> +struct mt8901_afe_channel_merge {
-> +	int id;
-> +	int reg;
-> +	unsigned int sel_shift;
-> +	unsigned int sel_maskbit;
-> +	unsigned int sel_default;
-> +	unsigned int ch_num_shift;
-> +	unsigned int ch_num_maskbit;
-> +	unsigned int en_shift;
-> +	unsigned int en_maskbit;
-> +	unsigned int update_cnt_shift;
-> +	unsigned int update_cnt_maskbit;
-> +	unsigned int update_cnt_default;
-> +	unsigned int domain_shift;
-> +	unsigned int domain_maskbit;
-> +	unsigned int fs_shift;
-> +	unsigned int fs_maskbit;
-> +	unsigned int output_mux_shift;
-> +	unsigned int output_mux_maskbit;
-> +};
+> @@ -396,6 +398,102 @@ const struct sdw_master_ops mtk_sdw_core_ops =3D {
+>  	.set_bus_conf     =3D mtk_sdw_set_bus_conf,
+>  };
+> =20
+> +static int mtk_do_config_update(struct mtk_sdw_core *core)
+
+[ ... ]
+
+> +static int mtk_init_clock_ctrl(struct mtk_sdw_core *core)
+> +{
+> +	struct sdw_bus *bus =3D &core->bus;
+> +	struct sdw_master_prop *prop =3D &bus->prop;
+> +	int c;
+> +	int r;
+> +	u32 val;
 > +
-> +static const struct mt8901_afe_channel_merge
-> +	mt8901_afe_cm[MT8901_AFE_CM_NUM] =3D {
-> +	[MT8901_AFE_CM0] =3D {
-> +		.id =3D MT8901_AFE_CM0,
-> +		.reg =3D AFE_CM0_CON0,
-> +		.sel_shift =3D 31,
-> +		.sel_maskbit =3D 0x1,
-> +		.sel_default =3D 0,
-> +		.ch_num_shift =3D 2,
-> +		.ch_num_maskbit =3D 0x1f,
-> +		.en_shift =3D 0,
-> +		.en_maskbit =3D 0x1,
-> +		.update_cnt_shift =3D 16,
-> +		.update_cnt_maskbit =3D 0x7fff,
-> +		.update_cnt_default =3D 0x6,
-> +		.domain_shift =3D 13,
-> +		.domain_maskbit =3D 0x7,
-> +		.fs_shift =3D 8,
-> +		.fs_maskbit =3D 0x1f,
-> +		.output_mux_shift =3D 7,
-> +		.output_mux_maskbit =3D 0x1,
-> +	},
+> +	dev_dbg(core->dev, "[%u]mclk %d max %d row %d col %d\n",
+> +		bus->link_id, prop->mclk_freq, prop->max_clk_freq,
+> +		prop->default_row, prop->default_col);
+
+[ ... ]
+
+> +	r =3D sdw_find_row_index(prop->default_row);
+> +	c =3D sdw_find_col_index(prop->default_col);
+> +	val =3D FIELD_PREP(MCP_FRAMESHAPE_NC, c) |
+> +	      FIELD_PREP(MCP_FRAMESHAPE_NR, r);
+> +
+> +	core_updatel(core, MCP_FRAMESHAPEINIT,
+> +		     (MCP_FRAMESHAPE_NC | MCP_FRAMESHAPE_NR), val);
+
+[Severity: Medium]
+Should prop->default_col be derived from bus->params.curr_dr_freq before
+programming MCP_FRAMESHAPEINIT?
+
+When firmware lists multiple frequencies in
+mipi-sdw-clock-frequencies-supported, mtk_sdw_read_prop() picks the
+highest frequency for prop->max_clk_freq and sdw_bus_master_add() sets
+bus->params.curr_dr_freq from it, while prop->default_col may still match
+a lower default clock.  Using the stale default_col makes the initial bus
+frame rate disagree with prop->default_frame_rate, so MCP_SSP_CTRL_B0/B1
+generates SSP at the wrong rate instead of 8 kHz GSYNC until the first
+bank switch, and sdw_compute_bus_params() evaluates bandwidth against an
+inaccurate default_col.
+
+Both cdns_init_clock_ctrl() in drivers/soundwire/cadence_master.c and
+amd_sdw_clk_init_ctrl() in drivers/soundwire/amd_manager.c recompute
+prop->default_col =3D bus->params.curr_dr_freq / prop->default_frame_rate /
+prop->default_row before programming the initial frame shape.
+
+> +
+> +	if (prop->default_frame_rate % SDW_GSYNC_HZ) {
+> +		dev_warn(core->dev,
+> +			 "[%u]FrameRate:%u not aligned with GSYNC:%d",
+> +			 bus->link_id, prop->default_frame_rate, SDW_GSYNC_HZ);
+> +	}
 
 [Severity: Low]
-Does struct mt8901_afe_channel_merge need per-instance bitfield descriptors
-and unused fields when all three CM blocks share the same register layout?
+This dev_warn() format string is missing a trailing newline, and the
+dev_dbg() above uses signed %d instead of %u for four unsigned u32 fields
+in struct sdw_master_prop (mclk_freq, max_clk_freq, default_row, and
+default_col).
 
-The id, update_cnt_default, output_mux_shift, and output_mux_maskbit fields
-are never read anywhere (mt8901_afe_config_cm() derives update_cnt
-dynamically).  All three mt8901_afe_cm[] entries also repeat the same
-shift, maskbit, and default values and differ only in reg.
+[ ... ]
 
-Shared register bitfield definitions with a register offset lookup (as in
-mt8189 and mt8196) would remove the duplication, and mt8901_afe_config_cm()
-could combine its five regmap_update_bits() calls to cm->reg into one.
+> +static int mtk_init_control_setting(struct mtk_sdw_core *core)
+> +{
+> +	u32 val;
+> +	u32 mask;
+> +
+> +	mask =3D MCP_CONTROL_RST_DELAY | MCP_CONTROL_CMD_RST |
+> +	       MCP_CONTROL_CMD_ACCEPT_MODE;
+> +
+> +	val =3D FIELD_PREP(MCP_CONTROL_RST_DELAY, 1) | MCP_CONTROL_CMD_RST;
+> +
+> +	core_updatel(core, MCP_CONTROL, mask, val);
+> +
+> +	return mtk_do_config_update(core);
+> +}
+
+[Severity: Medium]
+Should MCP_CONTROL_CMD_ACCEPT_MODE be set in val rather than cleared?
+
+With CMD_ACCEPT_MODE cleared, the Cadence MCP hardware discards broadcast
+commands when a CMD_IGNORED reply is received, as described in commit
+36eee232df7b ("soundwire: cadence_master: always set CMD_ACCEPT").
+Because sdw_bank_switch() treats -ENODATA (SDW_CMD_IGNORED) as non-fatal
+and unconditionally flips bus->params.curr_bank and next_bank, a
+peripheral losing sync or detaching during a bank switch leaves software
+and hardware on different register banks, causing subsequent next_bank
+writes to overwrite the active bank.
+
+[ ... ]
+
+> @@ -757,6 +855,36 @@ static int mtk_sdw_compute_params(struct sdw_bus *bu=
+s,
+>  	return 0;
+>  }
+> =20
+> +int mtk_sdw_core_init(struct mtk_sdw_core *core)
+> +{
+> +	core->bus.ops            =3D &mtk_sdw_core_ops;
+> +	core->bus.port_ops       =3D &mtk_sdw_core_port_ops;
+> +	core->bus.compute_params =3D mtk_sdw_compute_params;
+> +
+> +	spin_lock_init(&core->stream_ctx_lock);
+> +	INIT_WORK(&core->status_work, mtk_sdw_slave_status_work);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can mtk_sdw_core_irq() schedule core->status_work after
+mtk_sdw_enable_irq(core, false) cancels it during driver removal?
+
+mtk_sdw_core_init() initializes core->status_work with no IRQ-safe lock
+protecting core->interrupt_enabled or MCP_INTMASK.  In
+mtk_sdw_enable_irq(core, false), MCP_INT_IRQ is only cleared after
+core->interrupt_enabled =3D false and cancel_work_sync(&core->status_work),
+without synchronizing against an in-flight IRQ handler:
+
+CPU0                              CPU1
+mtk_sdw_enable_irq(core, false)   mtk_sdw_core_irq()
+                                    if (core->interrupt_enabled) // true
+  core->interrupt_enabled =3D false
+  cancel_work_sync(&core->status_work)
+  core_updatel(..., MCP_INT_IRQ, 0)
+  ... (delete bus, clocks off, free)
+                                    schedule_work(&core->status_work)
+                                  mtk_sdw_slave_status_work()
+                                    core_readl(...)  <-- use-after-free
+
+In addition, mtk_sdw_enable_irq(core, false) clears MCP_INT_SLV_MASK
+before cancel_work_sync(), so an already-running
+mtk_sdw_slave_status_work() unconditionally calls
+mtk_sdw_enable_slave_irq(core, true) at the end and leaves
+MCP_INT_SLV_MASK enabled.
+
+Finally, mtk_sdw_core_irq(), mtk_sdw_slave_status_work(), and
+mtk_sdw_enable_irq() all perform unlocked read-modify-write updates to
+MCP_INTMASK via core_updatel(), allowing concurrent updates across
+hardirq, workqueue, and process contexts to lose mask bits (such as
+restoring MCP_INT_SLV_MASK while slave status remains pending in
+MCP_INTSTAT).  Protecting core->interrupt_enabled and MCP_INTMASK with an
+IRQ-safe spinlock and disabling MCP_INT_IRQ (plus synchronizing the IRQ)
+before cancelling core->status_work would close these races.
+
+> +
+> +int mtk_sdw_core_hw_init(struct mtk_sdw_core *core)
+> +{
+> +	int ret;
+> +
+> +	ret =3D mtk_init_clock_ctrl(core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D mtk_init_control_setting(core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D mtk_init_config_setting(core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can this reuse the shared Cadence SoundWire IP library in
+drivers/soundwire/cadence_master.c instead of duplicating its
+initialization?
+
+The MCP register layout and initialization sequence here
+(mtk_do_config_update(), mtk_init_clock_ctrl(),
+mtk_init_control_setting(), mtk_init_config_setting(), and
+mtk_sdw_core_hw_init()) mirror cdns_config_update(),
+cdns_init_clock_ctrl(), and sdw_cdns_init().  CONFIG_SOUNDWIRE_CADENCE is
+already a standalone vendor-neutral library; duplicating it prevents
+future Cadence IP fixes from reaching MediaTek and already reintroduces
+known Cadence initialization issues such as clearing CMD_ACCEPT_MODE.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211100320.5588=
-2-1-trevor.wu@mediatek.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
+9-1-trevor.wu@mediatek.com?part=3D4
