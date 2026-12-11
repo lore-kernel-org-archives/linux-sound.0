@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978858;
-	b=bDbDaCr9t+fbgTF9XrTMfVFslNfiHz7lnu2sNCIeZy7pCq9ln7ztuR8eJAprzTRRrIjD
-	 BSV6CBcNqgbWjO28hFL5oRwYNSiIhFqF9c78kHapTE7R9tB/995gumvS+X4R3wYYXuJGC
-	 dC7dmF8QYKmItz69ftz9VypgOD1YHseWsBoQ86eSSJVe1yKflt6dLeTakPs4neCqS+CFI
-	 QSfQMqktncYIlq32a9otpVg4gYI5EaEQhXJwO/U0yjkSB2lejSkPqh4Hctq4p1EmN6734
-	 oISP0qbWVOFH5TUR7GLUpgObD+Vfu8aGbt4LNIYy/MgnShweSJRsikrvOjJPyXUwT3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=88Cppywqcjbf2A5kMM2LowJL/aHkl8CGJC+y4o6TB2E=;
-	b=MoK0/TQsPGcx66+8DVncLy481mBsF54hFspKToCHWVdbaIJiyLR2MIst0CQGlwqsryao
-	 jVy3aGdgqfrSDH72XtqVHRDum7pGwNhDeC/303gR5w/sUCJIMT0PtiBfkJQfIJfVfvOsN
-	 y+lOKbZPNd4tnWWzVQYbYDcOGF5mZcS6sDzETdEkM6AdVYIwqjqPLzVkZvg4/w64y66Op
-	 tnv0hHrsgLhg3ejYc/ULOmcCNHlzNHs0yvxlPzqLgrOPtJZziysUzZWquuKVpeaszmvWv
-	 7Ti/oJHhxaPEWZwnHI/YYrmO3B0diXI/rpyN7cx6A8uEQAJ2x4eabrZ9duauaOaAnkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIfTEoZh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796979291;
+	b=jTRtzjW9sm1OMbMkeJy55tCmHP2QH5uuoLtJaEe9matBLZG+Pcj0lqFMYKS641g97Y9O
+	 mcbWMF4laWt7o2DWY7CMq14pepUpLTdh4Nv30oKkPB6ud7opO8m//kP9nozR1Cb/OuXB1
+	 KvB2Hua9UVPALyZtmhd3A8K/nlblk+TkuCB+qPjNPMaAnqe3O0wlyFxUdHnS12eoFEkO8
+	 cFOGTAV5y8HjVsMCUUKWx1cemCWRz9ric0QUK4hwcLpmAJhQ+kJj0tUtbt2F8YqR6K1iv
+	 fttzfe4ljXAwbE8M/3vyykAhXdqID5cIbFDNfN/HkAY0hMuFj8ReH3fTTszR2Je3SVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979291;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=;
+	b=JURH6qU4zwTkNDkfmPceNc+h2pILfBdtcOoQALGUXjBVeJFhW4P8ccC4GLe1gpIFcjdG
+	 uP+9YpNLhIZ25caoHmjRajXSTxaMLYzlLaxsrbbZc5GjBMLMsslyUNQAx4mAAwK7PwnN+
+	 UatroF+hbzTLa67Pjv/Yp7s5Pcw2aZ9798UwBTN9Qsk/rssrzRO3+Ah0RZm5Q2m3zHDjU
+	 JXWv2X+gOIqg83kDq6WIPCT4a4JYzOM7Cg+fi3sZ+/ckAUBK2Odk7oDD0eH+e+xCMCg+x
+	 gbjJ0jW4biU/AXjr3C7G0+Z9foVVbnNh/oQDDpr/boaRQGJo3EiZ8n/ho3F2Igm3hTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K6Age8PS;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDEE606A685
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 08:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDEE606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34364606A68F;
+	Fri, 11 Dec 2026 08:54:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34364606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIfTEoZh
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b51871c5c4so2788167b3.1
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 00:47:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796978857; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bUvSGZbMYj+xrfiFKfP5RV9ZFXnouDO0TW6Y3yER1uwr12/EdcNOvaaH7O8NMzaqqc
-         v2dBR6BJkPxy53W13m/znGvIJEQ7yOD05WdBFCZOCDPP8xvHjPYFGg7s+zQ2RyBYymR3
-         dIOM5aFpW6HAepROGu6mR6CW5389fqjy3oj1g0W5bdErplYPzsWlSO4byHvUVji4Up/b
-         xmOBFr5bPrRzBpoeTeDF0icamX1iEvWpJMxvHklw3Nxb7Px3BkyxgX26JAOm6a+xmFjM
-         AH/XlpwhlJRnsrOdq6ihnb3fE1Qz659Od1tdh6ryXR4GpgIGlss3DDUIHz0NzyGWKgd/
-         DsRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=88Cppywqcjbf2A5kMM2LowJL/aHkl8CGJC+y4o6TB2E=;
-        fh=4DeNNgA5erMjGg2NXpDO4wfAvzQHtG9+F9O4QFbFOUE=;
-        b=TGL0HEMnOPzLSn/iAkyc5VjoxWdMmkMClnpB0jdm1c60I+Ah+54pH8S3xuKck5RqBF
-         isiU+4hxHynAa7Sx8he2e9EQFZeLO4zJWAhgvnL3Qhrzz/SZ0pX2hMcjAScfeHQ0lfFL
-         kYTOr2nnI+vwaMbHGvyZr8EVIZn3Ki2xYrNyajaB5O0pFOYBuaPFYcRsDU9m9Z0PKcXi
-         lVOy/O9RRcOFuUl9LCWqTycylkyWBcoLSWoFhc3UfVlHUlmAvdCmrptpE7tUKXCxe76B
-         rMzE12gW+BUvBnAegWxQBYg1GsgrCGXyDlGmTxE1cTgmz/ZeaaYX3nzrQ4Ik7kFjfyui
-         7Kpw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796978857; x=1797583657; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=88Cppywqcjbf2A5kMM2LowJL/aHkl8CGJC+y4o6TB2E=;
-        b=JIfTEoZhkvU5O6y653BNVEaSWsUmyrrNaV4pL+c6u/sKBBYA7D+BeXS1mFxKjJyJa6
-         LrT9DEDcZHdM3/My2d52exc6bDNBjG8afIFcJy17qBK06fNAfyc6RUhLbT/IEUcGgVBc
-         Gr1KnUGBhUcApUGet7RliR9yYu/gXb4RlV/Tsss1EUfChfGlin2bEAh8ovsZpp9X0FrD
-         0KW7skkW0YYNgT7ztTECaLexoSkc7fxWvmQ9BYdi/vNAwqc9rCnZTcgC84jB2jBwR1aS
-         vLrMclKiwhMpdGAqgfSnoElxHVTqvsMHdO+ws4CG9kuv2J/2gemOhJA211V0/Z8Cc1fy
-         /ZQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796978857; x=1797583657;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=88Cppywqcjbf2A5kMM2LowJL/aHkl8CGJC+y4o6TB2E=;
-        b=iBwQvNxNj4DMblxnGYUvoeI7a+GCyC6xv74bBjw5DJMCcSgdIhGps58QK/MPJZ9iz4
-         pblKG495pXDXMpwHalL+W8BByRoHo1QPTOXhFLzl3FHhYD4ojctKN1SgeaRntwJx3O8+
-         oK+CeI1VVwZYjrsOXRX62BHZPmGFvcd8khPBZLzj1MSZu/um6K2KNtroiKg43ZbPlE0D
-         b8/Z6S7K2rF+Q//JVWILDSO+SKxg7c2uux8oTwI0Mw7ZKNK+gMgyhkL/FwHP+2+WP2Fc
-         DIQXsFBUC9OA0X9aCrUn3hcWk0/XU91iNiptEf8poFyUqeNWQFsuVh08vfryXH6o21z5
-         Yv/A==
-X-Forwarded-Encrypted: i=1; AL+hErEmxfsoKFmIgfkCLF5/u9buRO8On2cNTbnEISWz/PE4HrOxC6SDyCiHk9t9qR9X44tuuzpSqrqnJFwoTQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CJl2frkL013asYP5jj6otr+UKYKVJvrQM253cOVFx5SSacwyX
-	1p0SS+QMUZW1SYnKumDKeidteTinMTuJjPRgq+l/4Z4Vuta5xdE8KVzMF+8ZtGsC7uvvf2b2RfH
-	ob9mRfApMDiAyPwTQ6zb4Z5MUS4ut40T8sqU3
-X-Gm-Gg: AZFdTZcKqHxZvbA0nL8jc9sMor4CGSe1hh+/UpxbVkbZlJektgCCIY64ZbXpeC27r+b
-	/T6cG1ot0PZkLKUInAGYWUXPKWaRLWqFUdjTFu8zGkqjyNIg43rG6Rc/H6T5EEsbAy0WVkZDrAh
-	m1TjXTx70RZnF0ia0F7mzOYwDtWOq2L+wo1Usb1aHH08VJxhONvyvAWKvfwIoFZdeaSNQjhi919
-	9t1pPej0r2NbhgtPHQ9uMcs6aLxipUV8b/7hD2fy0LvGWBNX0ImpLRs4p+YSed0fmzKVvW57pP1
-	sxZwTE+Ma5vYS5ySx1DrBx+t+Uor/YpDCCGSSqQEJwGcqBc+KonQM30wNlU3YAd7YXFBgeYcVTi
-	POWNgpYpK0VLVhs3lMZLo+iaeEuZStnmqFQ==
-X-Received: by 2002:a05:690e:1686:b0:67e:5e9:b390 with SMTP id
- 956f58d0204a3-680551dcd9fmr545714d50.31.1796978857233; Fri, 11 Dec 2026
- 00:47:37 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 11 Dec 2026 00:47:36 -0800
-From: MuXian Chen <a18165943161@gmail.com>
-In-Reply-To: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
-References: <082900f0-c203-489f-b57e-ff26d8afd6e7@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K6Age8PS
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70952b9ac;
+	Fri, 11 Dec 2026 16:54:44 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
+Date: Fri, 11 Dec 2026 16:54:41 +0800
+Message-ID: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,50 +58,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:47:36 -0800
-X-Gm-Features: Aa3M54pYEC-zIWoI94gBtQ26PW79ztJT4FXqnV4UdgOwWrmXZT27xwI-06FpNLw
-Message-ID: <CA+gYdc3pFtVdnJA3kh8RFGDhFGJENctx6eSjL_fZ3zknFgy4zQ@mail.gmail.com>
-Subject: Re: [PATCH v5 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is wired
-To: Diogo Sousa <diogogsousa@gmail.com>
-Cc: Vijendar Mukunda <vijendar.mukunda@amd.com>, Mario Limonciello <superm1@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, David Glushkov <david.glushkov@sntiq.com>, 
-	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Jaroslav Kysela <perex@perex.cz>, 
-	Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pci@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2644fd87803a1kunm40c5236ecdf5b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVhlCTE1OGRlLQktKSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=K6Age8PSEa/l++pvFfKfnMwLww4qdnrXvmHWyBVUlnsjgPIh4BKS8Ku7Q+p+yp9wO3Lv7U6+WK5w9f4a62KEYCH7Rxi5MtwKuu7dNpvbz0XtGwuHTneN9ajlXMey1ZA+Iia1qc9ChCI9Bg20Ab1hg/W1HatbW4Xwg91RrV4+WHU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=MlWOim4W/WZvLIaLiHQZ2D0rHelQk5FEvhq1zsLn6FE=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Diogo,
+atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
+chip->card and chip->regs are assigned. devm_request_irq() enables the
+interrupt line immediately, and atmel_ac97c_interrupt() starts with
+ac97c_readl(chip, SR), so an interrupt delivered in that window
+dereferences a NULL chip->regs and oopses in hardirq context.
 
-Thanks for the analysis.  It explains a data point I could not account for
-before, and I can confirm it on the MECHREVO JIAOLONG.
+The peripheral clock is enabled before the request, interrupts are not
+masked before it, and the controller reset is only issued after it, so a
+pending interrupt left by the firmware or by a previous user of the
+controller reaches the handler right away.
 
-I ran a controlled pair on the same boot, with the stock (unmodified)
-driver bound in both cases, so acp6x_init() and acp6x_deinit() ran and
-gated the shared clock on every suspend:
+Initialize the fields used by the interrupt handler and reset the
+controller before publishing the handler.
 
-  pm_async=0, two s2idle cycles: no CORB errors
-  pm_async=1, two s2idle cycles: "CORB reset timeout#2" on the first cycle
+Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ sound/atmel/ac97c.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-The only variable is whether ACP and HDA resume in parallel.  That rules
-out the clock gating alone as the trigger and matches the _PS0 race you
-describe.
+Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
+out-of-tree (its Kconfig symbol depends on ARCH_AT91), bound to a virtual
+platform device, and one interrupt was injected in the window after
+devm_request_irq(). Before the patch the guest oopses with "BUG: kernel
+NULL pointer dereference, address: 0x50" in atmel_ac97c_interrupt()
+(3/3 runs); with the patch the same run produces no splat. Builds with
+W=1 and default options are warning-free.
 
-This board's firmware has the same shape: SSDT24 contains
-_SB.PCI0.GP17.AZAL and _SB.PCI0.GP17.ACP_, methods M276/M277/M278/M279
-and M27A-M27E, plus the "Wait mmRSMU_PGFSM_STATUS_ACP status timeout"
-strings that M276 executes before the flag check.
 
-So I support the PCI quirk.  It covers the DMIC-list boards this series
-cannot reach (HP OMEN 16-ap0xxx, MSI Raider A18 HX A9WJG), and the two
-changes do not conflict.
+diff --git a/sound/atmel/ac97c.c b/sound/atmel/ac97c.c
+index 234549e17351..3f660c09472c 100644
+--- a/sound/atmel/ac97c.c
++++ b/sound/atmel/ac97c.c
+@@ -726,14 +726,6 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
+ 
+ 	chip = get_chip(card);
+ 
+-	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
+-	if (retval)
+-		return retval;
+-
+-	chip->irq = irq;
+-
+-	spin_lock_init(&chip->lock);
+-
+ 	strscpy(card->driver, "Atmel AC97C");
+ 	strscpy(card->shortname, "Atmel AC97C");
+ 	strscpy(card->longname, "Atmel AC97 controller");
+@@ -749,6 +741,14 @@ static int atmel_ac97c_probe(struct platform_device *pdev)
+ 
+ 	atmel_ac97c_reset(chip);
+ 
++	retval = devm_request_irq(&pdev->dev, irq, atmel_ac97c_interrupt, 0, "AC97C", chip);
++	if (retval)
++		return retval;
++
++	chip->irq = irq;
++
++	spin_lock_init(&chip->lock);
++
+ 	/* Enable overrun interrupt from codec channel */
+ 	ac97c_writel(chip, COMR, AC97C_CSR_OVRUN);
+ 	ac97c_writel(chip, IER, ac97c_readl(chip, IMR) | AC97C_SR_COEVT);
+-- 
+2.43.0
 
-The report about blacklisting causing hard power-offs matters for patch 4.
-I will rework the series so it no longer claims to fix the CORB regression:
-the rationale is only that a function with no consumer should not be
-initialized, and the CORB fix belongs to the quirk.  If unbinding is
-unsafe on some boards, patch 4 should be dropped rather than kept as a
-workaround.
-
-Thanks,
-MuXian
