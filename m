@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009243;
-	b=lowBwRHLSWlq6dnZZW12HaxovARiqMqQ/avXRS53kXbVHuXvSOrpFxGUFofOzEHEMFXc
-	 upqMnpQaGjnhaznItqwyqomnxe/mOqxNxI8jk5I5u73Kkvby/3xByZ8L1eO+06TrcEOyu
-	 XmE/e3GZP+8IcMTMZeO0PQrW1N56D2fy4L53IzjZQnomptOeL/41XP49bnsVTTLCc5upI
-	 +Zx2cdVdCjAjDalRjTrhUB48SDJi85rhEpQqIXglzfie+T95kRDSeVmn5seAAU16cIT2G
-	 kPy3FD3Ga7H+Xohmnr4NWlBro2idre8oP13ipFS9nlHUqat2R51i0Ch/Pr51FDAUGFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009243;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=VnKZl/wZdVqk0yXNZAvWK86OZIvvhXoQZjx0/CQZjHrzGTABHeBUKk6iA5/DAtsXLJZo
-	 nskAFLsNWZN+pGkYoxNIH6uQ1yl0WQMJNlvohnmZ/SDd93WPyEEGL6EcpYqP/PNKlbe/m
-	 SiocUqR/GADznDlMD5XFKP0kPk8gpbEY34ZpN4a92fPMR+EFrToCrqJ3pwXjc8cJH1aJ+
-	 D5FfHqRp/BjtZ/JF8an0kxJFnAhWB7W4yJ4AaFB4eTknWT3e1vBbKanh5AjVS+3L7ldho
-	 6HtrXOBcKm/xa8EOunKOrQ3Crpf0TKTMv3YjHblj4bOCWaOA6hV4RB9fGSotybOVwmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="PqUe//t0";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797010433;
+	b=eWSlLcQOReGTtp7DNgotNqgM//Cyt5+a8V4hG63XxEbA/GRglyFevd3FFVUM/eq82RnH
+	 qOWtjLIJPqdV6//c1qulOlyWk84BOgPtX+kv6h2Waed/47OLVvjcIlBCZDlU6L7fRuD9m
+	 xM4L03QCqH41knRUeuJ5+8GO5pK9lucJf5uFRFZBSONfrDlf4IRlFzAjlj8Isq/PVOIHh
+	 84XNsZLmDsPIOq5Cjby50Jn4my54RWFBCMpqnusWJAP9aBDOGLxaz1//T1dPnpX/2UrD4
+	 NpSBUzxXc5JlAEciyivzr/3dXcrDbZIGx2DkYn+06plNCDLcxz5c1k7oIrZpBc3EW6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010433;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LdCNCw/camke1gX7qr7ke9eBmp257BXriNQ6MSw5kWU=;
+	b=HRzpyXpL8FaD+o+GIP3vtLLZvfYjw1PNNhB8j6rf87tN0W6nj2/DJASMwlZICDzC5etN
+	 U7HHMSPVVE1nLSww15RECZMrNpPGzbUw2d75A/uvcdOaR2eKO45AimvDUeWVclDcY77+Q
+	 rvMKLTpKyS2A5XSob/fqRY4N6JPe/X3iiZJD8sQuBoQ0BDQYs/4ekvf+OCzZgRZgH0C8z
+	 BRnj+P92IZuJ35mLcEJKn6Ak7ezDD0LCnAd8Q2ALnn5C/wWqHNvosM+fKAk4uBhhPcYQQ
+	 lLM+5d3cB7fH6hjdcLEqSYMYX2QkXEnbfw1bJGGAbdrsR+BeVNKYANQHpsVtMVDPeTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OW9Hipg/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E6C606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 17:33:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW9Hipg/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797010433;
+	b=urBFURZ5baNJ3SpD89TmLHMVOpOq4GjQ/x9fLe1vP+8GY4hip0/iZcASXpCjXzUyMN1b
+	 ksOhpaB8bt4bkwUshuU7efn5sGB3ZJYGimiZ3mAl2zzlpHOjyP6lelQ81T3fpJ79n2dt2
+	 p4GCYequrmVBQugYRPawgDIs5cP/uBSLPBoSJi3Bn0LWu85JKhomVihjsD5ZVxSvtslWN
+	 CXXAGmVYwNvxcDRnuG/mkRmC2h7LI8ZSmMNMToNAWA5w/br0yN4hUOOWZ4KJuq76etvYP
+	 kvsUE8ujSxZwJDOpGy/SnFcmiG4Z2m4rXRoXk1nbsIv/AiqF8ZSpmFouQc3miyF8GcQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797010433;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LdCNCw/camke1gX7qr7ke9eBmp257BXriNQ6MSw5kWU=;
+	b=I8JBfqx7wuzj8eIbYclXotHAWaZrJ74+4nlcYZ3KVelSYGDpUf3FJCHMLZYlxcUl91P2
+	 Uzeqa0fKAK8CEHqYckzCuFOxR9fSmoLqPbEdV8Tg+QhsahSWTXcfS8xtbGRdO9/jv1Isu
+	 gDbwKarEZIQfkbjmNxZDt6t9ZxsPlepGeRPHtOf73D43OexfwjRXEugwsGZT7y3BcBK0h
+	 w3ICTbQ4c9MDW8jotaSxhCHzYUNG+CZNcoAvWtNlC913MR+eXF2I8TtY4Qpe6mfJ+NyPW
+	 DQowB48cVqeDpMUYjTAWvLMCBsSxOgBTbyA+6AosTwGBMM0/RO5e99zFYwwUst5N/gA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DCD606A334;
-	Fri, 11 Dec 2026 17:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DCD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=PqUe//t0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6D19A21C12;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009240; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=PqUe//t0SDGF5yrGR8MgdNloTTuKlQI3a563tygDYysp0nYHe/qI2M62CLjE1JB0x45E08
-	KTtJ4wnXqpeWIuT8pERCyMMrIfT3VgAg0RPzb8fAvzyECBjIhGRJ0k19dTx1jaHxAMqhzx
-	wWEMuf8L8kiZJIyEagcTaEI/+8vPK+E=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009240;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=Yhukxnbg3TNcklY+9qsDPdI3UH3AbbVPQiwq2ik1zNA0tmkRe0Rfx0x7MRYY9PXNFnafqb
-	CyWKeJo6RWx4b0DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=R+fdma1yqBH+BkhSCahCLCR3X4WwPGluSMUncvk3ReDuI+1gQ/lS/dIj2iCeAcb6MRwK3c
-	kVMkJYGLpVgWileuOHPx+H6FXcags6xPt70gGuE+7SglaUqL/4KD72dhfnm89xZVGRbzC+
-	s3MRlja+WpOnVDH9pVkN7ZLyBQyDoiA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009238;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=udAGslg8vrSsHJ2IkBh2w7tfpRFy7WaYUKW1zYkWYXiUtqdxybWirzk+K4B+q3YBVEZVuV
-	uwetRDD1Jw+WvWBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0DAD313316;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id V8tJNVUvHGujZwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:13:58 +0000
-Date: Fri, 11 Dec 2026 18:13:57 +0100
-Message-ID: <877bhfyc2y.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-In-Reply-To: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 6F6F11F01562;
+	Fri, 11 Dec 2026 17:33:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010433;
+	bh=LdCNCw/camke1gX7qr7ke9eBmp257BXriNQ6MSw5kWU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OW9Hipg/QIVAuGHdF1BWd9/PSt0ro9FQR3PMHYz4+QPgDx1QWaXh94Qd4RMaBtByn
+	 4SX6/Ep0YkCqijgOJ+Fa6oQF4XvQDuLBfw7rbtXxrU2v/G4A0cOQQetghm4NUQfcYl
+	 ggyEfJR4cZVBKi3MUqYwMGxevx1+5eO7rYogMcLoCTbSbgCuv7JfRjnJagT62bAfHH
+	 dRQ/+pu3P+WEB4WOGJug7YRlanDPYSEPejb8dyWF0WYVmVJV/FnkX4aLL6qAit8RUK
+	 08uZvMH4O/y8qZY9CvkpvyVpkTGjlUksRAwq9qTn1D2LTrqFzO13Y/ODyf/ZG8vjx1
+	 Y7f6RoZhbeCnw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DDEFD5291B;
+	Fri, 11 Dec 2026 17:33:51 +0000 (UTC)
+From: Valery Teslenko via B4 Relay <devnull+teslenko.70.mail.ru@kernel.org>
+Date: Fri, 11 Dec 2026 21:33:43 +0400
+Subject: [PATCH] ASoC: amd: acp3x-es83xx: Add HP GPIO active-low quirk for
+ Huawei BOM-WXX9
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,62 +82,89 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-for-next-v1-1-17a958c7598f@mail.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avIrBMcFyFdJVqUjTUtNNQiCO+e1
+ fKD/70bEkWmBJ24IdLJiYOvwEaAXUe/kOS5GrTSLWpE6UKUnq4slVbGoZoNEkLN90iOr++qH36
+ nY9rI5ncPpTwe/GP3bAAAAA==
+X-Change-ID: 20261211-for-next-0208f10d81e1
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, Valery Teslenko <teslenko.70@mail.ru>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797010431; l=2093;
+ i=teslenko.70@mail.ru; s=20261211; h=from:subject:message-id;
+ bh=VJkIaW5nXWP4sdODftttfPj2YO6JfcAxu43PeGqkEvs=;
+ b=CbNB47jv2DLW6t1liqs+CwEvQkvLX0E3WZcHcKTipfiHizirDZxS66Bzcjc7I2okEIejE8wXV
+ 8bw5ip+xroKCuI/vOyBJOhE/ZdtaApjds6ttznOD5QgOgsuq6DZyz5x
+X-Developer-Key: i=teslenko.70@mail.ru; a=ed25519;
+ pk=FBrjmQ7YCgEgjHXYqVy9ZaVOH58+EL9HXhZXxN8FgXs=
+X-Endpoint-Received: by B4 Relay for teslenko.70@mail.ru/20261211 with
+ auth_id=1843
+X-Original-From: Valery Teslenko <teslenko.70@mail.ru>
+Reply-To: teslenko.70@mail.ru
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 10:32:14 +0100,
-Yuanfu Xie wrote:
-> 
-> snd_korg1212_create() requests the shared interrupt before the MMIO
-> register pointers and the shared DMA buffer are set up.  The interrupt is
-> enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-> korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-> dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-> commands, is assigned even later.
-> 
-> Move the IRQ request after both initializations.
-> 
-> The crash seen when the interrupt arrives during the window:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor read access in kernel mode
->  RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
->  Call Trace:
->   <IRQ>
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_fasteoi_irq+0x15f/0x3d0
->   __common_interrupt+0x58/0x120
->   common_interrupt+0x79/0x90
->   </IRQ>
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+From: Valery Teslenko <teslenko.70@mail.ru>
 
-Applied to for-next branch.  Thanks.
+On the Huawei BOM-WXX9 (M1010) the headphone amplifier enable GPIO
+(_CRS GpioIo entry 1) is active low, while the driver unconditionally
+configures it as active high. As a result the headphone amplifier is
+driven with inverted polarity and there is no sound from the headphone
+jack.
+
+Add an ES83XX_HP_ACTIVE_LOW quirk bit and enable it for this model.
+Speaker GPIO polarity is unchanged.
+
+Tested on Huawei BOM-WXX9 (M1010) with kernel 7.3.8: with the quirk
+applied, headphone output works.
+
+Signed-off-by: Valery Teslenko <teslenko.70@mail.ru>
+---
+ sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
+index d0ba84182..e5a0205d5 100644
+--- a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
++++ b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
+@@ -30,6 +30,7 @@
+ 
+ #define ES83XX_ENABLE_DMIC	BIT(4)
+ #define ES83XX_48_MHZ_MCLK	BIT(5)
++#define ES83XX_HP_ACTIVE_LOW	BIT(6)
+ 
+ struct acp3x_es83xx_private {
+ 	bool speaker_on;
+@@ -237,7 +238,7 @@ static int acp3x_es83xx_configure_gpios(struct acp3x_es83xx_private *priv)
+ 	priv->enable_hp_gpio.crs_entry_index = 1;
+ 
+ 	priv->enable_spk_gpio.active_low = false;
+-	priv->enable_hp_gpio.active_low = false;
++	priv->enable_hp_gpio.active_low = !!(priv->quirk & ES83XX_HP_ACTIVE_LOW);
+ 
+ 	priv->gpio_mapping[0].name = "speakers-enable-gpios";
+ 	priv->gpio_mapping[0].data = &priv->enable_spk_gpio;
+@@ -364,7 +365,8 @@ static const struct dmi_system_id acp3x_es83xx_dmi_table[] = {
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "BOM-WXX9"),
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1010"),
+ 		},
+-		.driver_data = (void *)(ES83XX_ENABLE_DMIC|ES83XX_48_MHZ_MCLK),
++		.driver_data = (void *)(ES83XX_ENABLE_DMIC | ES83XX_48_MHZ_MCLK |
++					ES83XX_HP_ACTIVE_LOW),
+ 	},
+ 	{
+ 		.matches = {
+
+---
+base-commit: 14dad104f01665a81d402cfb57179b36516b5271
+change-id: 20261211-for-next-0208f10d81e1
+
+Best regards,
+--  
+valery teslenko <teslenko.70@mail.ru>
 
 
-Takashi
