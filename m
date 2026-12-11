@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991947;
-	b=Eog73+GN/57Mn49xI0MYqGX68wFiwu50wm8qkOmBHTyReSEThXX0c++8AroDCorIb6GK
-	 c9VNko0nAcQi9/paML92eCRkvubwVptOoB2GUxkinpCCScDt3cZ6lSlgHg4Gfa8/OJgze
-	 PxHuJonzNcpWybBuwf7minrA/3nfOtC4U7vG/Hzo864nHSu6FQ/OYF8kRTXYkhqcUnF3E
-	 DmwZ2QjTK47DO86HERGEM2vCdxS61LCKoKQBi82aZlVYpOHxCy44vOHOUdJTRDlag0NRP
-	 C3DGm0lJRD2DZP3T2UkewnZsRcBIDR39t9eKO+2osr17P5namDQLqusRfPHoZ4fnGkg==
+	t=1796992884;
+	b=wxKkEtwGUs8vI8h0Tm5bBwWcpPNW6XQfDB7FLBmX5f7MsPASFOKDQKXh10YkZrzjPaIY
+	 G2oJ+cmBg0kDlT9VJ7VErE5w00CRMbzJ8OqbqwysGlPp9RwG9LphBp0BhfD//qosJRd+L
+	 nfdnRO2zo4gbHQVYuLl7JAkh5swJ8V1JXXCJK2DGkrCxRP+EGEbPqFahlKcQMb33sBJ0+
+	 WcuyLSRwi9omJPkbHlqgqH8pECV/Gpu+pY30wpy5Z1ofUG0MTc9+4GtwuR9vOyv+ywaTW
+	 O9iZWV7lhAxNhGecHzcfcdk7EgyijCeZCkaA75FlIEBDVaxhmWcNYrN+XDypfeeJskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992884;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=R/AmR91SvGE+CyZIhTe4OZb6B+bv632sPU+DySbIqo0=;
-	b=XpjgAipi7OzGhEl6qX9joTzZ4Ua8DySFJogUvEpZMQ7GfYH9j/8TynFxy6GfwVf2luAk
-	 X18clhfi/qBKdtrSH8aUedkiwNpJBSEEVZTkhDYN6fWv3xd0VqHcbMYMuAMnpSMBMOqcm
-	 PJ+UKAiLOa/9tBnYWAJ4tSrAKZ9F1R3OMVhIyeIv5a7OUTAOIPKGYsHMFVzGkkrsdz4v2
-	 wPZ+B6XR2nl18KtNS5T+GgE/WHJf1tFF2maAw7frP4FspASxl7FbhEbOK3tqos5+nyEa5
-	 TUDJmrb4ZGVFq4EEY1bM04LOXBhT6qHkN5k51ZszDVUZ/WA/Qb61bk9CVrRoEqVaFWQ==
+	bh=BSIL7MQhiC3ew335UhiWKnvWVy0T7AkywZOaQRca3Dc=;
+	b=QVMMfqvveYEKcqKjJ+NZI2nAX00uHK8LnkD0gFlIvnqzNdSGinAPTIrdd68xMiihxuog
+	 WK6tFjIP8N3WiIRj6LOk7SFevWArQSvtPPhzc00J+Z/U7n0AhJFhnCRCMlb9SqakBCoGT
+	 ntkO5TF3rycEetuFzOs5b2GinzqMlztM5FrmsfvHeFE+FJz+N4FCafZyi3cG8VQ+76Dus
+	 QbqC7dwzOyxekoxoOPTgJNljOIUn9nClDft6pS/d9gadeq6NevY+7aSavikNkj7rhwU+U
+	 rjCPZwZ4QQbolbagJmU5KjB7I/2pexAY2Bdn1UigrOInV+F6EktNyOAihDWE0xI9z9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WafJM1RA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucama+cN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15726606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31517606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WafJM1RA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897C41F00A10;
-	Fri, 11 Dec 2026 12:25:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucama+cN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CF61F0092B;
+	Fri, 11 Dec 2026 12:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991946;
-	bh=R/AmR91SvGE+CyZIhTe4OZb6B+bv632sPU+DySbIqo0=;
+	s=k20260515; t=1796992883;
+	bh=BSIL7MQhiC3ew335UhiWKnvWVy0T7AkywZOaQRca3Dc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WafJM1RAjQzvKpLjxJd9UYsevdQ0W5vYkteSgEnmTw/bDp0iwz7/CkehUNqGaMXkQ
-	 xCQv5TOIUCGabAIqHA9jHNsUzQDyT9G+uxWpw2Molc53DkFVXm+pQxuvV3qmNE1dUs
-	 tYCe3rDpSAa/xxl0Kr/CqjJGY2lO2QL6wop9sCeQWulMnRRNUx0JRCVa1J0SyWBvT7
-	 WmfhRxHX1Jsu+SGfdwKNjLztwRZrfx0wI6eDrES4Ez/gJMN9oN2XlUX5+1+dBc99tG
-	 Zk7I0XxWkQ15ONY1CGauM/vGqQGJQpwbp98Ss63oJjhnqTQmKC9Fd6Ras66mcRaDFy
-	 j8+MNs8eX84+Q==
-Message-ID: <sashiko-outbox-263380@kernel.org>
+	b=Ucama+cNo6LpXMlL3BlAlWCpMOfWM7JRoZ5E29qhtlY3/DD7qW57KCHarbj30AEq5
+	 c7kmXmfB8tGKB+t1RXyJW7UGILJw+k1uut5pmLFDTKv1Z+6S7goSiaLIIng8YNQdWr
+	 ZahRv7QBWMOUThSuusMJ9aKfk9uKmOc/0Iz9n2k4CTMeZZUwVVC3Ft/NQ/8/yT5fvw
+	 SdyeVIKBo7jWxoaPGNDjRy95FBC0i78T7dDf71olfO/WaLbppALJ/AasLLiCC2gVaq
+	 f0QottlggY1C3FZ7H9GMNqqrjJsXsf3Ly2Mzlis81t9cHIkSXMFxAehhMIKgPNiGVk
+	 ub9bprlrP334A==
+Message-ID: <sashiko-outbox-263417@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/12] soundwire: mediatek: add ASoC DAI operations
+Subject: Re: [PATCH 10/12] soundwire: mediatek: add ASoC component
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trevor Wu" <trevor.wu@mediatek.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211092750.47819-10-trevor.wu@mediatek.com>
+In-Reply-To: <20261211092750.47819-11-trevor.wu@mediatek.com>
 References: <20261211092750.47819-1-trevor.wu@mediatek.com>
- <20261211092750.47819-10-trevor.wu@mediatek.com>
+ <20261211092750.47819-11-trevor.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,237 +60,219 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:25:46 +0000
+Date: Fri, 11 Dec 2026 12:41:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] soundwire: mtk_sdw_get_sdw_stream() returns NULL instead of
-  ERR_PTR(-EINVAL)
-- [Medium] soundwire: mtk_sdw_dai_trigger() assumes wrong trigger order
-  vs dai_link ops
-- [Medium] soundwire: mediatek: incomplete suspend/resume port and PDI
-  restore
-- [Medium] soundwire: mediatek: mtk_sdw_dai_hw_params() fails to cap
-  channels at 8
-- [Medium] soundwire: mediatek: IS_48K_RATE_DOMAIN misclassifies 12 kHz
-  rate
+- [Medium] soundwire: mediatek: data race on dp_pdi_mask in
+  mtk_sdw_pdi_route_put()
+- [Medium] soundwire: mediatek: unchecked ACPI DP counts in
+  mtk_sdw_register_dais()
+- [Medium] soundwire: mediatek: DAI rate mask mismatch in
+  mtk_sdw_init_dai()
+- [Medium] soundwire: mediatek: stale dp_pdi_mask on rebind in
+  mtk_sdw_component_probe()
+- [Medium] soundwire: mediatek: active PDI clobbered via
+  mtk_sdw_pdi_route_put()
 --
 
-commit 67107c07bdc78331fde487078083142568226f34
+commit 01ae3f1e329ac4d461b5faebb3ed825357fb39c6
 Author: Trevor Wu <trevor.wu@mediatek.com>
 
-soundwire: mediatek: add ASoC DAI operations
+soundwire: mediatek: add ASoC component
 
-This commit adds the ASoC DAI operations for the MediaTek SoundWire
-manager, wiring PCM stream binding, hw_params, hw_free, prepare, and
-trigger to the SoundWire core and top-level PDI hardware.
+This commit adds the ASoC component driver for the MediaTek SoundWire
+master, including PDI-to-DP DAPM routing controls, widgets, routes, and
+per-link DAI registration.
 
 > diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/med=
 iatek/mtk-sdw.c
-> index c233fa149bd84..a0facee681e25 100644
+> index a0facee681e25..fb564f89768fa 100644
 > --- a/drivers/soundwire/mediatek/mtk-sdw.c
 > +++ b/drivers/soundwire/mediatek/mtk-sdw.c
-
-[ ... ]
-
-> @@ -87,6 +91,296 @@ static int mtk_sdw_parse_link_subprops(struct mtk_sdw=
- *mst, int idx)
->  	return ret;
->  }
+> @@ -381,6 +381,377 @@ static const struct snd_soc_dai_ops mtk_sdw_dai_ops=
+ =3D {
+>  	.get_stream =3D mtk_sdw_get_sdw_stream,
+>  };
 > =20
-> +/* =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> + * ASoC DAI layer  (ALSA <-> SoundWire stream binding)
-> + * =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> + */
-> +
-> +static int mtk_sdw_set_sdw_stream(struct snd_soc_dai *dai, void *stream,
-> +				  int direction)
-> +{
-> +	struct mtk_sdw *mst =3D snd_soc_dai_get_drvdata(dai);
-> +
-> +	mst->dais[dai->id].sruntime =3D stream;
-> +	return 0;
-> +}
-> +
-> +static void *mtk_sdw_get_sdw_stream(struct snd_soc_dai *dai, int directi=
-on)
-> +{
-> +	struct mtk_sdw *mst =3D snd_soc_dai_get_drvdata(dai);
-> +
-> +	return mst->dais[dai->id].sruntime;
-> +}
-
-[Severity: High]
-Can mtk_sdw_get_sdw_stream() trigger a NULL pointer dereference when no
-stream is bound to the DAI?
-
-snd_soc_dai_get_stream() is expected to return an ERR_PTR() on error, and
-callers such as sdw_shutdown_stream() and asoc_sdw_trigger() only check
-IS_ERR().  Returning raw NULL before set_stream() or after teardown lets
-sdw_shutdown_stream() dereference sdw_stream->name; returning
-ERR_PTR(-EINVAL) when sruntime is NULL matches intel_get_sdw_stream() and
-amd_get_sdw_stream().
-
-mtk_sdw_set_sdw_stream() also overwrites sruntime without rejecting
-duplicate non-NULL or duplicate NULL assignments.  In addition,
-mtk_sdw_dai_hw_params() and mtk_sdw_dai_hw_free() pass mdai->sruntime to
-sdw_stream_add_master() and sdw_stream_remove_master() and log
-mdai->sruntime->name without checking for NULL.
 
 [ ... ]
 
-> +	pdi_count =3D (channels + ch_per_pdi - 1) / ch_per_pdi;
-> +	if (pdi_count > SDW_PDI_CONFIG_NUM) {
-> +		dev_err(dai->dev, "too many PDIs %u for %u channels\n",
-> +			pdi_count, channels);
+> +static int mtk_sdw_pdi_route_put(struct snd_kcontrol *kc,
+> +				 struct snd_ctl_elem_value *uc)
+> +{
+> +	struct snd_soc_dapm_context *dapm =3D snd_soc_dapm_kcontrol_to_dapm(kc);
+> +	struct snd_soc_component *comp =3D snd_soc_dapm_to_component(dapm);
+> +	struct mtk_sdw *mst =3D snd_soc_component_get_drvdata(comp);
+> +	struct soc_enum *e =3D (struct soc_enum *)kc->private_value;
+> +	unsigned int item =3D uc->value.enumerated.item[0];
+> +	unsigned int pdi, dp, d;
+> +
+> +	if (sscanf(kc->id.name, "PDI%u", &pdi) !=3D 1)
 > +		return -EINVAL;
-> +	}
-
-[ ... ]
-
-> +	for (i =3D 0; i < pdi_count; i++) {
-> +		mdai->pdi_params[i].pdi_num =3D pdi_begin++;
-> +		mdai->pdi_params[i].port_num =3D mdai->port_num;
-> +		mdai->pdi_params[i].ch_mask =3D (1 << (i * ch_per_pdi)) |
-> +			(1 << (i * ch_per_pdi + 1));
-
-[ ... ]
-
-> +	pconfig.num =3D mdai->port_num;
-> +	/* the manager only supports an even number of channels: mono uses CHAN=
-NELEN 0x3 */
-> +	pconfig.ch_mask =3D GENMASK(round_up(channels, 2) - 1, 0);
+> +	if (pdi >=3D BITS_PER_TYPE(mst->dp_pdi_mask[0]))
+> +		return -EINVAL;
+> +	if (item >=3D e->items)
+> +		return -EINVAL;
+> +
+> +	for (d =3D 0; d < MTK_SDW_MAX_DP; d++)
+> +		mst->dp_pdi_mask[d] &=3D ~BIT(pdi);
+> +
+> +	if (item && sscanf(e->texts[item], "DP%u", &dp) =3D=3D 1 &&
+> +	    dp < MTK_SDW_MAX_DP)
+> +		mst->dp_pdi_mask[dp] |=3D BIT(pdi);
+> +
+> +	return snd_soc_dapm_put_enum_double(kc, uc);
+> +}
 
 [Severity: Medium]
-Can mtk_sdw_dai_hw_params() silently truncate hardware channel masks when
-more than 8 channels are requested?
+Can mtk_sdw_pdi_route_put() race with mtk_sdw_dai_hw_params() on
+mst->dp_pdi_mask[]?
 
-Checking pdi_count against SDW_PDI_CONFIG_NUM (8) allows up to 16 channels,
-and in DPCM dpcm_be_dai_hw_params() forwards FE hw_params without enforcing
-the BE DAI's channels_max when dpcm_merged_chan is unset.
+ALSA invokes .put callbacks under card->controls_rwsem, while
+mtk_sdw_dai_hw_params() runs under card->pcm_mutex without holding
+card->controls_rwsem or any shared driver lock.  Because the clear loop
+strips BIT(pdi) from every entry before setting the target DP, even a
+write re-selecting the same DP briefly clears that bit:
 
-Because MCP_PDIN_CONFIG_CHANNELMASK and MCP_DPN_CHANNELEN_EN are only 8 bits
-wide, FIELD_PREP() truncates ch_mask for i >=3D 4 to 0 in
-mtk_sdw_configure_pdi_params() and drops bits 8..15 in
-mtk_sdw_dpn_port_enable_ch(), leaving those PDIs disabled while SoundWire
-core still reserves bandwidth for the extra channels.  Rejecting channels >=
- 8
-here would avoid the silent misconfiguration.
+CPU0                               CPU1
+snd_ctl_elem_write()
+  down_write(&card->controls_rwsem)
+  mtk_sdw_pdi_route_put()
+    dp_pdi_mask[dp] &=3D ~BIT(pdi)
+                                   soc_pcm_hw_params()
+                                     snd_soc_dpcm_mutex_lock(rtd)
+                                     mtk_sdw_dai_hw_params()
+                                       pdis =3D dp_pdi_mask[port]  <-- race
+    dp_pdi_mask[dp] |=3D BIT(pdi)
+
+A concurrent hw_params() observing that window sees a missing bit or
+non-contiguous mask and spuriously fails with -EINVAL.  Updating
+mst->dp_pdi_mask[] before snd_soc_dapm_put_enum_double() also exposes a
+moved PDI to hw_params() before DAPM disconnects the previous route.
+Guarding mst->dp_pdi_mask[] with a driver lock (released before calling
+snd_soc_dapm_put_enum_double() so snd_soc_dpcm_runtime_update() cannot
+deadlock) would close the race.
+
+[Severity: Medium]
+What prevents mtk_sdw_pdi_route_put() from reassigning a PDI while
+another DAI is actively streaming on it?
+
+For example, if a 4-channel playback stream is running on DP2 using PDI2
+and PDI3, switching PDI3 Demux to DP3 leaves PDI2 connected to DP2, so
+DAPM keeps the DP2 DAI active with PDI3 still in mdai->pdi_params[].
+Starting a second stream on DP3 then reprograms SDW_TOP_PDIN_CON0 and
+MCP_PDIN_CONFIG and soft-resets the PDI3 FIFO in mtk_sdw_dai_hw_params(),
+corrupting the active stream, and stopping either stream disables PDI3
+out from under the other.
+
+Checking whether the PDI is currently owned by any configured DAI before
+allowing reassignment would prevent clobbering active hardware state.
 
 [ ... ]
 
-> +static int mtk_sdw_dai_prepare(struct snd_pcm_substream *substream,
-> +			       struct snd_soc_dai *dai)
+> +static int mtk_sdw_component_probe(struct snd_soc_component *comp)
 > +{
-> +	struct mtk_sdw *mst =3D snd_soc_dai_get_drvdata(dai);
-> +	struct mtk_sdw_dai *mdai =3D &mst->dais[dai->id];
-> +	struct mtk_sdw_port_params mtk_port_param =3D { 0 };
-> +	int i, dir;
+> +	return mtk_sdw_add_dai_routes(comp);
+> +}
 > +
-> +	if (mdai->suspended) {
-> +		mdai->suspended =3D false;
-> +
-> +		if (substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE)
-> +			dir =3D SDW_DATA_DIR_RX;
-> +		else
-> +			dir =3D SDW_DATA_DIR_TX;
-> +
-> +		mtk_port_param.port_num =3D mdai->port_num;
-> +		mtk_port_param.bpt_payload_type =3D 0;
-> +		mtk_port_param.bpt_en =3D true;
-> +		mtk_sdw_configure_port_params(&mdai->link->core,
-> +					      &mtk_port_param, dir);
-> +
-> +		for (i =3D 0; i < mdai->pdi_count; i++) {
-> +			mtk_sdw_configure_pdi_params(&mdai->link->core,
-> +						     &mdai->pdi_params[i]);
-> +		}
-> +	}
-
-[Severity: Medium]
-Can system suspend/resume leave MCP_DPN_PORTCTRL and MCP_PDIN_CONFIG
-unrestored on open streams?
-
-mdai->suspended is only set on SNDRV_PCM_TRIGGER_SUSPEND, which
-snd_pcm_do_suspend() and dpcm_be_dai_trigger() skip for non-running open
-streams such as PREPARED or PAUSED.  When userspace recovers those streams
-after resume, mtk_sdw_dai_prepare() sees mdai->suspended as false and skips
-reprogramming the core port and PDI registers.
-
-In addition, SNDRV_PCM_IOCTL_RESUME invokes SNDRV_PCM_TRIGGER_RESUME direct=
-ly
-without calling .prepare(), so mtk_sdw_dai_trigger() re-enables the top
-stream without restoring the core port/PDI registers, clearing PDI FIFOs, or
-clearing mdai->suspended.  In both cases audio silently fails until userspa=
-ce
-reconfigures hw_params.
-
-[ ... ]
-
-> +/* configure top stream here, it is called before dai_link ops */
-> +static int mtk_sdw_dai_trigger(struct snd_pcm_substream *substream, int =
-cmd,
-> +			       struct snd_soc_dai *dai)
-> +{
-> +	struct mtk_sdw *mst =3D snd_soc_dai_get_drvdata(dai);
-> +	struct mtk_sdw_dai *mdai =3D &mst->dais[dai->id];
-> +
-> +	switch (cmd) {
-> +	case SNDRV_PCM_TRIGGER_START:
-> +	case SNDRV_PCM_TRIGGER_RESUME:
-> +	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-> +		return mtk_sdw_top_enable_stream(&mst->top, &mdai->top_stream,
-> +						 mdai->top_pdi_params,
-> +						 mdai->pdi_params,
-> +						 mdai->pdi_count);
-
-[Severity: Medium]
-Does mtk_sdw_dai_trigger() actually run before dai_link->ops->trigger on
-stream start?
-
-In soc_pcm_trigger(), snd_soc_link_trigger() always runs before
-snd_soc_pcm_dai_trigger() on START, RESUME, and PAUSE_RELEASE in all ASoC
-trigger orders (DAI trigger only precedes link trigger on STOP, SUSPEND, and
-PAUSE_PUSH).
-
-As a result, dai_link->ops->trigger (such as asoc_sdw_trigger()) enables the
-SoundWire DataPort before mtk_sdw_top_enable_stream() enables the top PDI
-engine, sleeps 1000-1100 us, and activates multi-PDI group sync.
-
-> diff --git a/drivers/soundwire/mediatek/mtk-sdw.h b/drivers/soundwire/med=
-iatek/mtk-sdw.h
-> index 447586abb78f4..7ccb3101d2342 100644
-> --- a/drivers/soundwire/mediatek/mtk-sdw.h
-> +++ b/drivers/soundwire/mediatek/mtk-sdw.h
-> @@ -8,6 +8,28 @@
->  #ifndef __MTK_SDW_H
->  #define __MTK_SDW_H
-> =20
-> +#include "mtk-sdw-common.h"
-> +
-> +enum mtk_sdw_clk_domain {
-> +	MTK_SDW_HOPPING_CLK_DOMAIN =3D 0,
-> +	MTK_SDW_APLL_CLK_DOMAIN =3D 1,
+> +static const struct snd_soc_component_driver mtk_sdw_component =3D {
+> +	.name             =3D "mtk-soundwire",
+> +	.probe            =3D mtk_sdw_component_probe,
+> +	.dapm_widgets     =3D mtk_sdw_dapm_widgets,
+> +	.num_dapm_widgets =3D ARRAY_SIZE(mtk_sdw_dapm_widgets),
+> +	.dapm_routes      =3D mtk_sdw_dapm_routes,
+> +	.num_dapm_routes  =3D ARRAY_SIZE(mtk_sdw_dapm_routes),
 > +};
-> +
-> +#define IS_48K_RATE_DOMAIN(x) (((x) % 8000) =3D=3D 0)
 
 [Severity: Medium]
-Does IS_48K_RATE_DOMAIN() misclassify 12 kHz as the 44.1 kHz clock domain?
+Should mtk_sdw_component_probe() (or a .remove callback) clear
+mst->dp_pdi_mask[]?
 
-12000 % 8000 is 4000, so IS_48K_RATE_DOMAIN(12000) evaluates to false even
-though mt8901_sdw_derive_fs_mode() accepts RATE_12000.  On a 12 kHz stream,
-mtk_sdw_dai_hw_params() programs top_params->clock to 0 alongside
-MT8901_FS_12K, causing a sample-rate mismatch and FIFO underrun/overrun.
+mst->dp_pdi_mask[] has platform-device lifetime, whereas the virtual
+SND_SOC_NOPM mux/demux controls are freed on card unbind without calling
+mtk_sdw_pdi_route_put() and recreated at item 0 ("None") on rebind.
+After a card unbind and rebind, stale bits remain in mst->dp_pdi_mask[]
+out of sync with DAPM, causing mtk_sdw_dai_hw_params() to fail with
+-EINVAL or program unrouted PDIs.
 
-Checking (((x) % 4000) =3D=3D 0) classifies 12 kHz and all other 48 kHz-fam=
-ily
-rates as 1 while keeping 44.1 kHz-family rates as 0.
+> +static int mtk_sdw_init_dai(struct mtk_sdw *mst, struct snd_soc_dai_driv=
+er *drv,
+> +			    int idx, struct mtk_sdw_link *link,
+> +			    unsigned int port, int offset, bool playback)
+> +{
+
+[ ... ]
+
+> +	stream->channels_min =3D 1;
+> +	stream->channels_max =3D 8;
+> +	stream->rates =3D SNDRV_PCM_RATE_8000_384000;
+
+[Severity: Medium]
+Does SNDRV_PCM_RATE_8000_384000 match the rates supported by
+mt8901_sdw_derive_fs_mode()?
+
+SNDRV_PCM_RATE_8000_384000 includes 11025 Hz and 64000 Hz, which
+mt8901_sdw_derive_fs_mode() rejects with -EINVAL during hw_params(), and
+omits 12000 Hz and 24000 Hz, which it explicitly handles.
+
+[ ... ]
+
+> +static int mtk_sdw_register_dais(struct mtk_sdw *mst)
+> +{
+> +	struct snd_soc_dai_driver *drvs;
+> +	struct device *dev =3D mst->dev;
+> +	int i, p, idx =3D 0, num =3D 0, ret;
+> +
+> +	for (i =3D 0; i < mst->num_links; i++) {
+> +		if (!mtk_sdw_link_enabled(mst, i))
+> +			continue;
+> +		num +=3D mst->links[i].src_num + mst->links[i].sink_num;
+> +	}
+> +	if (!num)
+> +		return dev_err_probe(dev, -EINVAL, "no data ports allocated\n");
+> +
+> +	mst->dais =3D devm_kcalloc(dev, num, sizeof(*mst->dais), GFP_KERNEL);
+> +	if (!mst->dais)
+> +		return -ENOMEM;
+> +
+> +	drvs      =3D devm_kcalloc(dev, num, sizeof(*drvs), GFP_KERNEL);
+> +	if (!drvs)
+> +		return -ENOMEM;
+> +
+> +	for (i =3D 0; i < mst->num_links; i++) {
+> +		struct mtk_sdw_link *link =3D &mst->links[i];
+> +		int offset;
+> +
+> +		if (!mtk_sdw_link_enabled(mst, i))
+> +			continue;
+> +
+> +		offset =3D 0;
+> +		/* Source ports -> playback DAIs */
+> +		for (p =3D 0; p < link->src_num; p++, idx++, offset++) {
+> +			ret =3D mtk_sdw_init_dai(mst, &drvs[idx], idx, link,
+> +					       link->src_base + p, offset,
+> +					       true);
+> +			if (ret)
+> +				return ret;
+> +		}
+
+[Severity: Medium]
+Can malformed ACPI acpi-scd-dp-allocation counts overflow num and cause
+heap out-of-bounds writes into mst->dais and drvs?
+
+mtk_sdw_parse_dp_allocation() stores raw u32 values in src_num and
+sink_num without bounds checking, so summing them into signed int num
+can wrap to a small positive value and under-allocate mst->dais and
+drvs, after which the registration loops write past both arrays.
+
+Neither mtk_sdw_register_dais() nor mtk_sdw_add_dai_routes() checks that
+playback ports fall in DP2..DP6, capture ports fall in DP7..DP15, or
+that DP ranges are disjoint across enabled links.  Overlapping ranges
+alias different links onto the same global DP widget and
+mst->dp_pdi_mask[] entry, while out-of-range ports can truncate dp[8] or
+pass invalid port numbers to MCP_DPN_CONFIG_B0().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
-9-1-trevor.wu@mediatek.com?part=3D9
+9-1-trevor.wu@mediatek.com?part=3D10
