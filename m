@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001490;
-	b=jM0iPS5imGH/3YtL/DQKAckoQfOMOsMDx45N2MXI1KhrWlrXyc75/4tVV6wf0hgZ/dMh
-	 MsFBlcmy7KBR0Tmdl5xWklGyJhQc01nnazh38VnNmx7c5/0opWk7t0fYfmTGHNnjNUepl
-	 kannXh96iKpEHLSwdSIn5zimDyWVjpt7MR30EbSM80mdUYo1W07M2Ks7/4wesqUbbHVyH
-	 gdtsQlMfll+BmdW6ljAeL6SMO4KGoTH8TbHOregDiSQSsbw9ibxYKjA0es99NXoadGpaE
-	 Xe5fuiVE+o0BOf3fldZP4+ZqzzxfQ3w5jJM+YFLCPH30cuUwM3huvzwOADBfrTtwIyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001490;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=j4mHdTQ6HA4oGKYR1Vb8xk4OmLeB6j/3X45dRXg3aQQ=;
-	b=pCUf9slHSDM18AtZ0QDUib0DMXY2n9k5br6Vs0ZVIyCQ48/cspJiss04SQza+mK0BaxH
-	 uLSae0XTYL5KdfqPpAd8MK6cHEGwsxxBj5VvMKrmHpldzkfpaqCEasnwYqIRgWGUV8Ejh
-	 4vy1hKqhkbqvTHc49drrNfLSEBl9RuqjFM9p4H86cLN6MSLcqIu94nU4Y3OcyshW9U4Rq
-	 5Fh5cMwEtBp5TZb+RDTdwq8N5mWkbfGzptoMtx9+HWf61Pnem6mzxLgvXPEiJkqguO6p+
-	 0odE/RfImZlEjn70JqoEmXUUrJOv6OxMghbZAFAEpKaa+5Ks6o1pEO4so3FTUPtZGgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2 header.b=F8z4q1oH;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797001542;
+	b=aTtFwxpd25GB3oWy54b+NcBEthNNyQgt9IwVdnaLjErewrKpeMJw+Ma5kG/zxmDodZkz
+	 N7DTNLu+xqCuCJK/HFC6sAd7QvjqhVVO2vqAxDBtLu+z27GFKbDfzv0Gw6V8W8xY2b2mG
+	 397Uq8mybE2Go/lhLVk+kLWJcZejv8jc2Sm3L0xc2GdsDSvG/m0m/RHedJwvu9PDPsUxx
+	 oBI+lhf9VKdULlqoy9uHi/Lj9ifwdN6SbrD9npCfh8cRtVdrftz6Leb9ZcFuktO1h6oAO
+	 znGAQIdF/HxkKTjpibvYubsISAN9Z7SyZdxGk30/Omil8UufhmsqHpAKg7I8CniAZaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
+	b=dpxCSJdl4CPff0mJPP4WIfhL5RjxACXHnCMv2N3nSjSXKhz7JG0v+eKVmNKxlu7wIITC
+	 1WC1DRiO9wVyukBtQBOC8LyXxCVZrvionkBBlj0RHTvGoiRWMM7wt6IgeDHgHnwPOJddw
+	 No03VxAv0sy1Hr0V0XGS+mMJvRrr4VNrs3+ZBCB4JzhMrFctWyJuv1IXgsGyaMUIZzNm+
+	 wpfbiu5ZMn1UtKnbvHlpHR2Zmegs/3rb4gj+mc0krjTzPhqqpL8sPWKDQOmCX0txRjD6D
+	 NovfPfl7uNUdxvZN4HCvWkOvLI2DZnpXNoHj8UOMs61ROnlw3Qj/8qVy4pMI83vCxXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6Y9S3Be;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D6A606A31A;
-	Fri, 11 Dec 2026 15:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D6A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7875C606A327
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7875C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2 header.b=F8z4q1oH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=l46emg5ohzh3zlhs3dmuq7tkra.protonmail2; t=1797001477;
-	x=1797260677; bh=j4mHdTQ6HA4oGKYR1Vb8xk4OmLeB6j/3X45dRXg3aQQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=F8z4q1oHF7X+nk2hDQj+E8SEMBBBjntPstjv5alDUVNdHA3GfIg9jN5ctnhQ96tQU
-	 w+YuMbR4YsituoVV8WbzFrVajxMB7WqQCHlLUViMp818utG2tA41Pe5OMgEnwvk4dr
-	 HpausFcSaC21Hn1sP4k6Qkmn88AWQn15uvEpO9k//LwCzcu4ESrcVUwWk0oo6WUEZc
-	 QAbxAA0ujwW4bod7aHZqiQP7lO4fnJnl4k3dQr26QWIeE0B9zyMfslkfUj4tjUrF86
-	 jJqp4SKre2LXvCgrnLvy3ac1ZKx3nltJOPXSNJ3K3hFHJRp0xCNAnRQPKTCFt0mb1R
-	 KF0lAX3gaPWIg==
-Date: Fri, 11 Dec 2026 15:04:30 +0000
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-From: Djebli Zakaria <devopenm@proton.me>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, Stephan Gerhold <stephan@gerhold.net>
-Subject: Re: [PATCH 1/2] ASoC: qcom: apq8016_sbc: only set default MCLK on internal codec
-Message-ID: <GQ3_iU8kisABI30r6wTTXLfW4NQ81ztnGHVkz3wFoxqv8oInTx7VfoAh7NW1MECD0PCIeq_pKpof-bsjIYwAGPUgORHWYpvlQy69Y20iJIY=@proton.me>
-In-Reply-To: <faffd6a7-e05a-49df-bad4-1eae087f69c7@oss.qualcomm.com>
-References: <20261210-apq8016-sbc-ext-codec-v1-0-99401bdd1121@proton.me> <20261210-apq8016-sbc-ext-codec-v1-1-99401bdd1121@proton.me> <faffd6a7-e05a-49df-bad4-1eae087f69c7@oss.qualcomm.com>
-Feedback-ID: 195534043:user:proton
-X-Pm-Message-ID: 18297fe5d9b4fb2b579797a2c13b88b11d7383ce
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6Y9S3Be
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b10d24345dso9706427b3.3
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 07:05:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797001541; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s2eZlF9q6DbzzWhf01lpQskfauH3o2KnevCCfXB7tTyZtR5wBoON+h7ubcPmEX7Ay5
+         kl34wpv+PYyCPyKnlSpBuTX99jdHyrU9wXqw8aH3KdiG/WOH4rSNQAqFo352qPwIAolA
+         I8i1Bo1eNIOk2yOd0bf42FOgPXlY4Surf+KLYGhKqcFFxMlCnA/2LzSGryQfuxA3/bjT
+         4yrSb0xRiR1kreVO1Fgnp7j1cbRj6schwfK9gw6yZDkVKYBjdMwM+4Kww5aBw7jJxOjN
+         whsdDtVnVumx/Sn2kx0+szqH1PPoYyWG/RDBPL7kckPwNPepGqskNieAZLXAMoY1frGv
+         h3tA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
+        fh=cAiBki4trfsq7b49eL5OSH8B4MZhq4u4/74EKaTeCY4=;
+        b=q8xsLd3jPFlI9Jigmx1zyx5iQBrcjyw7RlcrWAQPi5iAD8uxnNhigyAu2F8coDQm0s
+         XMNaklNAKOrpo9K7UnrOgxleMdwQevBX8nl3rR+IrEZDXgQ6UcjnhfLtRbrUwXOO79dk
+         WtlnY3ZEZC5JBU0GPPwb+c8SS06NRW8SUTtyEK9i1EAP5F6vSKS0mZ9CAZNybQHmNWRg
+         rBPhoA+A+ZLsklxRyfcCAXFUhk8F05WWIXpjgLiIrInanqp2f6udhN0sPBNXzTjpdbI7
+         GQRyGWXfmViEGJNEKLy4CKkFO0XqYNzaXwbzITkkDFX4LG67E6D8I6Q34zk3QXSl1gqa
+         Y3gQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797001541; x=1797606341; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
+        b=v6Y9S3Be0KXEITfAHZUo+Sjxe1N93ZS9Zm58XS6ku0Y+/0RvoY05b6rVrH2nKaEZBn
+         09KofMv9kdvXwKHtmlLLVExOpM1EBgW0488h1hgk0kRvTKkmESGymaT+0b7RceuFEeRk
+         +PpjsKPcbjcS7pNFX/O953H2NwJF/S7s8z2N9EwQvvUpGX80S6sEnqjWygDG6FbxOMiF
+         ER36WngOYLoNARocVuEtO0Xo3gjB26ga82XMqyF+5G1/PiDiEHUj3D9NO0c+JX5QWiZd
+         bpMzVF/JkVUS36LOT037NhfWppaFDrOLvm/dl/ys8YSo0Q2HnY4mYGwvezHEGUg2wncz
+         iVgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797001541; x=1797606341;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uRe874TrDvualEBDVqjM/dFClQRpeInC3tgjZ60ojB4=;
+        b=JcD6w/x0S9Wqeb6Tr8KrsrIJgWvdi1Uol/YkXgUJAg+aLjPcM/L1sECkftlNEfYa5l
+         htF5YPM7VnhCzmZGRmcqrrM8tj6SZd4INTseiZ7F11Y2IbCytAU4LuWxEj7a6ZWjscD3
+         YH4oqHbaurAbBYvlcyaIhbwFKcEcTU9uvGkCEQpD6ZGi7uVRJQBbE246DATab3kWZxE4
+         mzquwHjn/Kjzkii9Pl/1qQD5kGeag3nDH7j+64MdiSjPfn12g9QV35rRMV9tTsc8XgdM
+         10gfyz4coZN8xHqkj+9Rje1js7nLjgW43HDpSXzxr4AlYKcHDGK/Tn5rNC3mmbmEjpnT
+         JD5g==
+X-Forwarded-Encrypted: i=1; AL+hErHH9C093Uuhp2TFYLJe2753EpWw2rK6QduxNMdEz45V4WV12ici1u930yKYmUtdLQIYrDQ2Ye9oqk534A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0OoDgS6C8By6eHibuLAaq13SKJjcF1UjszhY+mrcdnoNI/rPd
+	y5k2vo0QLis5C/jJ8opQ6aqM0qFB+QYPLYs5hgAbTXH5HOI2+S60x3lcEHcueTbHI39wVgIMvVq
+	jIitcUlHqhXsWpJJ8s5J5Ceh9/WbIB7Y=
+X-Gm-Gg: AZFdTZdritvD8+E99IKYfN1Xl81XyQ5Mbp4BXNf02TQKujAxGcMzsO5KruO/Snw+WFS
+	sTcgL63dyyqNXZRsTRpfmEXOSNLZfVPiA0eQn+Wsc0cTG1gtGWqH7L/Z5OYPdkXHf7TjWXJ+KXC
+	PY94I/EPi+OfIkwUM2+Xt3Gaq+dNStPT0TzCUXbXYxf6CCX40dVUrI1eHk6SZkiqQ9q6mt2Jscp
+	2lWRgm1j7DUfd6GA8QfbEcyW8N2epGW1gHnJga4sFf2EuxMgRFbszkTJ7pKxv9xvt637UqNuZ3o
+	8TSnLWfKZ72cBK7R30pZo6aoIsm2nefbUswkRSAbpwAsp9uwE2mwCXnru8Zfp+Gc/ruSU6Rajgv
+	WbkRoUBg92xZtlBJm1cAQBS5r3FtisJfJvYJV59AqMBWnnwfoCpG94oVF9lTZX/Jh2uJS1V1cKI
+	T3QQ6ygnhUvMfQ7c9bDeM=
+X-Received: by 2002:a05:690c:3382:b0:8b5:6578:5c9f with SMTP id
+ 00721157ae682-8b75eb3cc03mr16555707b3.57.1797001541288; Fri, 11 Dec 2026
+ 07:05:41 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,32 +104,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com> <CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
+ <87mrqbyiow.wl-tiwai@suse.de>
+In-Reply-To: <87mrqbyiow.wl-tiwai@suse.de>
+From: =?UTF-8?B?0JDQvdC00YDQtdC5INCQ0LvQtdC60YHQsNC90LTRgNC+0LI=?= <aladex@gmail.com>
+Date: Fri, 11 Dec 2026 16:05:29 +0100
+X-Gm-Features: Aa3M54qqr-qVJAT9ot4b9_WlQYraoCaBvE69CfD5FpA5M8CVTYZxvHYdn68Yw7I
+Message-ID: <CAJBC9hjixEVur5_robyzXgJ=K71v2YqoQs07RYb3Q74jefGvWg@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2
+ volume ring work
+To: Takashi Iwai <tiwai@suse.de>
+Cc: tiwai@suse.com, perex@perex.cz, dmitry.torokhov@gmail.com, 
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 10, 2026 at ... Konrad Dybcio wrote:
-> I don't know the audio stuff very much, but that sounds like this
-> set_sysclk() perhaps shouldn't have been here in the first place.
+On Fri, 11 Dec 2026, Takashi Iwai wrote:
+> If that improves the usability, it's acceptable.
+> But, the lack of dB info without TLV is awful for user-space, no? How
+> can user-space adjust the volume properly for a certain level?
 
-after checking msm8916-wcd-digital.c and all mainline DTS users of apq8016_=
-sbc:
+Hi Takashi,
 
-- msm8916-wcd-digital only calls devm_clk_get() + clk_prepare_enable() in p=
-robe() and never calls clk_set_rate(), while its startup() expects mclk to =
-be 9.6 MHz or 12.288 MHz.
-- apq8016_sbc.c is currently the only place in mainline that sets GCC_CODEC=
-_DIGCODEC_CLK to 9.6 MHz (via msm8916-wcd-digital's component set_sysclk).
-- Every other codec currently paired with apq8016_sbc in mainline (msm8916-=
-wcd-analog, adv7533, tfa989x, ak4375) lacks set_sysclk and only survived be=
-cause -ENOTSUPP is ignored.
+Thanks for looking at this. You're right about the cost: without the
+TLV, user space can only set a percentage, not a given dB level.
 
-so dropping the call from apq8016_sbc.c without touching msm8916-wcd-digita=
-l.c would leave mclk at whatever rate the bootloader/clock driver defaulted=
- to.
+I left it out because this device has its own volume display, which
+shows the position on the Windows volume scale. Without the TLV,
+PipeWire and PulseAudio map their volume linearly to the control, so
+50% on the desktop is 50 on the device, as on Windows. With a correct
+TLV they use their own cubic curve: 50% on the desktop becomes -18 dB,
+which the device shows as 30, and turning the ring to 50 gives 67% on
+the desktop. The audio level would be right, but to the user the two
+would look out of sync.
 
-Srinivas / Mark: for v2 would you prefer to keep this compatibility check i=
-n apq8016_sbc.c as-is? or move the 9.6 MHz fallback default into msm8916-wc=
-d-digital.c (if the current rate is not already 9.6 or 12.288 MHz) and drop=
- the set_sysclk() call from apq8016_sbc.c entirely?
+For this device I think matching numbers matter more than dB info, and
+they would work out of the box. Would you accept it without the TLV,
+with this explained in the commit message? If you still prefer to have
+it, I can add a DB_RANGE TLV for the table and try to solve the display
+mismatch in PipeWire instead.
 
-thanks.
+Thanks,
+Andrei
