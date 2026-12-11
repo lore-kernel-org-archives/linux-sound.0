@@ -1,54 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000250;
-	b=cRm2OL7AG6rGcy+Ovm3KvG7mbhhiU9tKsPtnixsZoi8CdXM0a98TkdGzwzMlRNEzxX/w
-	 KscK1nrQTK498/XnWS1gEXbSYpH5JvXn75fNUYO/LxDDo+JjMpS9MoPb4jLP2CzW4akpQ
-	 ikqder85nMu/FU8mWTL6S11Z+BbGq+Pf1Yl2XWwxOxtC8tCD9dTVa2i4tGz+1eviIytis
-	 16fdmWN2pOJXSUZjsYwBGpcJR42d0VWYmr/8Z5dOyqbV32ZZxTJLzUGMyp7Kh9alHeNVT
-	 Z13CJxjp+yH4y79U7MrAxG1f7Sctd6XRpkzYh66bDSbbsJUFGiwvloVrmtyY2nmZFLA==
+	t=1797000682;
+	b=zGIj9fHc8KB1ORwTWinHEibIoTizf9hZkc4AzRZII5eEOqFQLGmHQWpA8ux98XwfnMcK
+	 lSoR9hoKbfWxymChoN7ZMYYYSWkttBknTNnhQf0nAoY1ZlvPEOq0daPLKK7xhRAddlWN7
+	 GaMwABhPwZCMAFnk1CMy0RD9Z7BPtV/QGPXN2XHJR5WURdRYAjMl2l9FNCWb/i0mOC12X
+	 I6EXypXzmZpJcXLzeIM0kHlTHyYv9jVoQzz3uE9TojX0Vm9Z+yUW4qE3Fb0R9Ynj00hGD
+	 HXH207PMwLZc1EoXJJl1H5CRRxt78wezKrZMle3GMnHmjzWRPmVm8maA6qP/xMMT1nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000250;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=;
-	b=NqgCC5DinsU7j3y9BhCw5kDwPdG/Gb6ohu8NDBszr/aO7nu3b3407N9r28WS0iyhBZYd
-	 hcuMHjGU5UOpehy7NzUEpLTD39Vy9JV6TT0XkVsi2W0e1MgSqnajPStSEVMZwJ5CacztG
-	 v2dTtYsBoYhi91VPGsQdFviMWtFGTH4srcmpZ769WnFpyz53Md+6YKYkIQ1+TSVSQewbP
-	 gptxPKDA395ZihZz0NygNKfdzQcbVIVk0mxDstVHHZLgK42Tn7rSnm1dpgS1pqSQskkVc
-	 Wo5yj6UN9wXljSTHRIvz1YoPwSMrs0k7diFNzvhrKStNSk4Rf1/x6HwEnsm8zRHq40g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000682;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
+	b=pxRc+SPFpHaZSvPtR5PtMNvU/vE98kcAVK2Z+OMv3N1rpqV45vpz5sxf1+AYn+NP8F0b
+	 /vKezBTeR8Wc3tZahBxs4amOOtw9tRQmMe5JzyYgAReDv1GCicrdfJ/0VHbvU9Y6OkRf3
+	 UFax5IGv0AqeuWkOJsCGdA7OVRyB8na2XhPdbP76XX2zqCZsUoysx/hU/0JDp7mVleRxW
+	 YclXHl18287BFFGBB3l2RZTcDDStM7SrO+HLRL0LBO7DCh2Y/ioCCeS3jb8meqxqFA1p+
+	 o/YEA5h82KqpiOll17OAhpxNGY1H6Tau0JnkUmv1V5a4GFNtQuIqbhufpaUP2KQOq3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aWvL2pXQ;
-	arc=none smtp.remote-ip=95.215.58.209
-Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="N/mTXzuN";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="N/mTXzuN";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD62C606A325
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 14:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD62C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3829606A331
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 14:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3829606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aWvL2pXQ
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PlVCKYvep5oPbUvEYLRpmm8WDWoFCzPOSMjsb/Uxt48=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797000247; v=1; x=1797605047;
- b=aWvL2pXQFt+5wk4sD0lCEYjc0EOv1LYNVpoipFBGOnLK9uhY7iDEP1A78mEQpryuw/Qefe6+
- 5rRPzplhUZWj4/7NmQ136r85j7SJFTHb2ir0R6kjZrqT3q0x+pubArncWX2/91XyNf+cqklFd9v
- xzEsoUvIo7AR+nn4PzEUktN0=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aca2ade766ed9788;
-	Fri, 11 Dec 2026 14:44:07 +0000
-X-Mizu-Trace-ID: aca2ade766ed9788
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ddd2cd92-4952-4ae6-a095-3599e734ab6a@linux.dev>
-Date: Fri, 11 Dec 2026 15:41:53 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=N/mTXzuN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=N/mTXzuN;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0A91621EDF;
+	Fri, 11 Dec 2026 14:51:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797000672; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
+	b=N/mTXzuNkJ0b0A/zWgpHx3ZJJISk9mtiYrmW+WtJR40VtpG/VpJJU9aheEhwe4FnAnh50Y
+	XiwmiQ/Eak52d91SdDeT+EwctnJgPoVdX67G3p6O2VL8KTgq03QgMyOUMsSqQPLdbSHauM
+	I1kuA5z8Lts859MU3c4mIg0cwUTYw9k=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797000672;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
+	b=iRcbjFp5WdlmgBeYQRipsD2e84poEi3X1l3BOrK6N/SQA5peTC3R8UALEbXPBcr2A1ENlY
+	s9Jih4sUGUf+XcAg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="N/mTXzuN";
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=iRcbjFp5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797000672; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
+	b=N/mTXzuNkJ0b0A/zWgpHx3ZJJISk9mtiYrmW+WtJR40VtpG/VpJJU9aheEhwe4FnAnh50Y
+	XiwmiQ/Eak52d91SdDeT+EwctnJgPoVdX67G3p6O2VL8KTgq03QgMyOUMsSqQPLdbSHauM
+	I1kuA5z8Lts859MU3c4mIg0cwUTYw9k=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797000672;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
+	b=iRcbjFp5WdlmgBeYQRipsD2e84poEi3X1l3BOrK6N/SQA5peTC3R8UALEbXPBcr2A1ENlY
+	s9Jih4sUGUf+XcAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A2027134B2;
+	Fri, 11 Dec 2026 14:51:11 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id byzSHd8NHGvoIAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 14:51:11 +0000
+Date: Fri, 11 Dec 2026 15:51:11 +0100
+Message-ID: <87mrqbyiow.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: =?KOI8-R?Q?=E1=CE=C4=D2=C5=CA_=E1=CC=C5=CB=D3=C1=CE=C4=D2=CF=D7?=
+ <aladex@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v2 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume ring work
+In-Reply-To: <CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
+References: <20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com>
+	<CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,81 +121,146 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
- driver
-To: Trevor Wu <trevor.wu@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261211092750.47819-1-trevor.wu@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=KOI8-R
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_CC(0.00)[suse.com,perex.cz,gmail.com,vger.kernel.org];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[launchpad.net:url,msgid.link:url,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,gitlab.freedesktop.org:url]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 0A91621EDF
+X-Spam-Flag: NO
 
-Well, it's not every day that we have such a big/new patchset to review.
+On Fri, 11 Dec 2026 10:43:45 +0100,
+áÎÄÒÅÊ áÌÅËÓÁÎÄÒÏ× wrote:
+> 
+> 
+> Hi Takashi, Jaroslav,
+> 
+> Gentle ping on this series. I would mostly like to know whether the
+> overall approach is acceptable: a 0..100 control without TLV, and
+> handling the ring in the driver through an input filter. If it is,
+> I'll send a non-RFC version.
 
-Thanks for sharing this.
+If that improves the usability, it's acceptable.
+But, the lack of dB info without TLV is awful for user-space, no?  How
+can user-space adjust the volume properly for a certain level?
 
-> The manager is based on the Cadence SoundWire IP, and its master control
-> port registers largely follow the Cadence layout. This driver still does
-> not use cadence_master.c, because the control flow verified on this SoC
-> differs from what that code provides to its existing users. The flow in
-> cadence_master.c might work on this SoC as well, but checking every aspect
-> of it here would take significant effort. Supporting the verified flow in
-> cadence_master.c would need many new options in shared code that I cannot
-> test with its other users. Keeping the IP control in a separate file avoids
-> disrupting them, and also makes it easier to follow any future
-> customization of the IP by MediaTek.
-I must admit I find a number of directions controversial, specifically
-this suggestion to fork and re-implement the Cadence IP support.
 
-It's possible that it's the right decision in the end, but you'll have
-to explain why with technical details. It wouldn't hurt e.g. to describe
-what parts of the IP are used differently. IIRC the Cadence IP has been
-around since 2015 and it's rather small. I find it surprising that you'd
-find ways to use it in completely incompatible ways requiring
-duplication of everything.
+thanks,
 
-One difference that I see in patch 2 is the use of polling for commands
-v. an interrupt. That's a valid use of the IP, but I don't see this as a
-good-enough reason to introduce a different module that uses the same
-register layout, the same MIPI DisCo properties, the same concept of
-ports and PDIs.
+Takashi
 
-At the same time, the calculation of block offsets and bandwidth
-allocation isn't dependent on the Cadence IP, that should be indeed part
-of a Mediatek-only module - just like Intel did.
-
-An additional comment beyond the code partitioning/reuse open is "how is
-this IP connected to the rest of the system"?
-
-- Patch 11 introduces a stand-alone _HID ACPI device, that's something
-we haven't seen so far. I see this as raising interesting suspend-resume
-problems if there's no parent-child relationship with the rest of the
-audio subsystem. I didn't see any mention of suspend-resume btw, which
-is probably 90% of the job for a controller driver...
-
-- In addition, it wouldn't hurt to describe how data will flow from the
-audio subsystem to the PDIs and data ports. The Cadence IP was
-deliberately designed to allow for all sorts of connections, be they
-DMAs, FIFOs, you name it. I see a description of data ports as PGAs, a
-demux to reach PDIs, but nothing about the host-facing connections.
-Somehow there's got to be a DAPM graph continuity with some elements of
-this IP tied to FEs, BEs and DAIs, no?
-
-And before you say "this is all addressed in the other patchset", I did
-look at those additional 15 patches and found *another* ACPI NVDA9022
-_HID, and yet another platform device for the machine driver. So 3
-platform devices and still no power management?
-
-Can I please ask that you show with ascii-art or simple text how the
-various parts are connected? Also a tentative plan on if/when power
-management would be introduced would help review. Thanks!
-
+> 
+> Thanks,
+> Andrei
+> 
+> On Fri, Nov 27, 2026 08:38 AM, Andrei Aleksandrov via B4 Relay <
+> devnull+aladex.gmail.com@kernel.org> wrote:
+> 
+>     The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
+>     Linux: turning it makes the volume oscillate or run down, and the usual
+>     workaround is to disable it with a hwdb rule [1][2][3]. This series makes
+>     it behave as on Windows, based on USB captures of the Windows inbox
+>     driver (usbaudio.sys + HID, there is no vendor driver):
+>    
+>     - the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
+>     š matches the ring position, and compares it with 1/256 dB precision;
+>     - Windows writes fractional dB values from its 0..100 % scale to
+>     š channels 1 and 2 of FU 12, in 2 % steps per ring detent.
+>    
+>     Patch 1 replaces the 1 dB FU 12 volume with a 0..100 control that writes
+>     the exact values measured from Windows. Patch 2 answers the ring's
+>     Vol+/Vol- in the driver with the Windows step.
+>    
+>     This is an RFC because of two design choices I would like your opinion
+>     on:
+>    
+>     1. The new control has no dB TLV, on purpose: with a TLV, PipeWire and
+>     š šPulseAudio map their volume through the dB curve, and the number on
+>     š šthe device display no longer matches the desktop percent. Without it
+>     š šthey map linearly onto the 101 steps and the display matches, as on
+>     š šWindows. Would you prefer a TLV (e.g. a DB_RANGE over the table)
+>     š šinstead, accepting the display mismatch?
+>    
+>     2. Patch 2 registers an input handler with a .filter callback that
+>     š šswallows KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's own HID
+>     š šinterface. Subscribing to HID input from mixer_quirks.c has a
+>     š šprecedent (the DualSense jack detection), filtering does not. Is this
+>     š šacceptable in snd-usb-audio, should it be optional (a module
+>     š šparameter), or would you rather see it done elsewhere?
+>    
+>     Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
+>     (005f, 00a1) are likely similar, but I have no captures of them.
+>    
+>     The captures, their decoding and a DKMS package of the same code (in
+>     use on 7.3) are at https://github.com/Aladex/epos-gsx.
+>    
+>     Disclosure: the reverse engineering and these patches were prepared with
+>     the help of an AI coding assistant. I reviewed the code, and I tested it
+>     on my own device; the captures are from my hardware.
+>    
+>     [1] https://bugs.launchpad.net/bugs/1821496
+>     [2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
+>     [3] https://github.com/evilphish/sennheiser-gsx-1000
+>    
+>     Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
+>     ---
+>     Changes in v2:
+>     - Take the snd_usb_lock reference before vol->lock everywhere: taking it
+>     š under vol->lock could autoresume the device, and the resume callback
+>     š takes vol->lock (self-deadlock). Reported by the Sashiko AI review.
+>     š Tested by forcing the device into runtime suspend and setting the
+>     š volume from it.
+>     - Link to v1: https://patch.msgid.link/20261127-gsx1000-v1-0-833554c37b82@
+>     gmail.com
+>    
+>     ---
+>     Andrei Aleksandrov (2):
+>     š š š ALSA: usb-audio: Add Windows volume scale quirk for EPOS GSX 1000 v2
+>     š š š ALSA: usb-audio: Handle the EPOS GSX 1000 v2 volume ring in the
+>     driver
+>    
+>     šsound/usb/mixer_maps.cš š|š 11 ++
+>     šsound/usb/mixer_quirks.c | 355 ++++++++++++++++++++++++++++++
+>     +++++++++++++++++
+>     š2 files changed, 366 insertions(+)
+>     ---
+>     base-commit: 486060b97284c95384744f030706f89e1980a46e
+>     change-id: 20261127-gsx1000-950f29774080
+>    
+>     Best regards,
+>     --š
+>     Andrei Aleksandrov <aladex@gmail.com>
+> 
