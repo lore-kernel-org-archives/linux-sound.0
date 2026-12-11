@@ -1,104 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982586;
-	b=D0ddLrrVgmufwtHG0A5F6aIpqgMlp96SJG35NS1Px/r2Rix6ya2bzcgRiHXfMX6djbSK
-	 NqUrqwnUdbA2GOQysmqBUj1YzZEHzVFEOnz0yPTSvKNT0ozeMhodNBX3F3UGwdyw6VrGJ
-	 wocsnApPmtdiTra76D05NfG1RDmK25EzK8+QPDsH89DQLkfmXixrclPYTdyBpg7VinbgA
-	 jfPvKT2yw3vnSzhYtFOZBdLaHoU8xEVvttRwAaYSTdpNiADmwer5bRm0AG6nIasJrlGmE
-	 3fqbv1DSwrQsZQtT/Ns6q4F15QtXBRJ0z/DynbOzmqkaNfxD1U8Xg9davp9UXCEPQpg==
+	t=1796983124;
+	b=U3mo6WK0UXVhEsjZHtlUsEDVOtozv6cI2C5hw/iu5IhF1vAyWFPBeTh7mXQJPOzQmNTJ
+	 ibJZTy9UB18czskLl2clFpKuanGc9aJ5KkscJJ3dsZCsMIfvklBk4qgTE/PxkmsTsFSFf
+	 nNy8+/5xXSZsVtV8BM9tv9hlsLRyCvdrby9ac8sQCQxQtQPSq4RzDnBkDkHG8tt/KOsaU
+	 pOrdBN1Enpx0AxuPPDBfz3jteIWrz2iXKoQPbyHcQ3CC98OpWHZ3sBNN1n98aNSVytF2F
+	 /y1XtOx/vJ14Y2vyQaZblNSiVEzJu97LYkaHrHIab05yWIqBNind8ZFyN00/HA+fOUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982586;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=vGFE9r/Q6q2WziFj+r11GopQ4w59rOudq2kgG2Aw5fkn8d21tXeJkki/Mqa29Mg5fsaa
-	 LkOxiv/cRsLjUk/LO8nMaKejaTOanbW2lpCCBSNLhOnhsovCD5z/1SgxffgAo8/Iix27F
-	 OFuQYyYfDGsg3UsdU025gPmgUzEKqgYcm5ETPVwMFN0OFEBpYMRy7kNeJOy18pcGnnIW3
-	 hZbQ8CscwQBM3NmY73h4hNFFfVW6lBEJUepETeRW2sRI/ZRxMoDBMWv97uDtJ0Mmha0xp
-	 N4ckNp9bFXyDSvkpmFV1bHZyvey+Dwl4XWBM8kj9TnJ2gjsoPtdCZiEJ/NBauFy4LRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983124;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+	b=ol0j1CH2wk+ROlTPuCky3CLaoEBI2sOeSLqiz3JBvFhHLffOCn5SCBdsZuGnK/kDwe/0
+	 ytL7UTHmSpyUWV64GzeJ+0PtMr2+hc4Qx+1r6GL3s/9hopoyyxP+XnEZ/qi/oooyBvMBc
+	 l45yUi95Qn8yGHK9LNEgDFQmM61sJmu7ITIwoWqYPMX+X+lp1fIJoJ+vfAAg/wlQ1w1l+
+	 JVJ01XhvOJz4yo3IayQHEFbIczIVmrDIXbXfPTWuPVtVmf9NtXOX0VDyH2wR74kH31yWY
+	 odhB0pZoRJFET1Cn3m/UIJvcxexdQY5iaW+zzhDT47yzGLQOuoly59baTjqGN7cd9MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Pn+G/rXc";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Pn+G/rXc";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovi1m8Rk;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8F2606A33F;
-	Fri, 11 Dec 2026 09:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8F2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BEF606A680
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 09:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BEF606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pn+G/rXc;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gc7Y5TRh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pn+G/rXc
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id C26071FB20;
-	Fri, 11 Dec 2026 09:49:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796982583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=gc7Y5TRhi24yUjZTR4di2naGHUtzbVE13yqCvF+tEO3Zj7Apg2U6MvkQ8f/bqvqn2xViyo
-	2ByIZIg1u2EIS1VFrtAW6EvDxbdCsE+bB9ul0ye88ViNmgleFHMgInyHr8B59nkUr13vjf
-	ZDo1lHGbBQf0GoXOpoWUv2z/PP6SXc8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796982583;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=Pn+G/rXcO+6dm/ygp9KMo1UBKEVwRe0IXBruB3YwrOcMWdc/CwB+Uo0S0wgjP0qBFoC9fk
-	YsfcrjI9kaVQ4RDA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796982583; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=gc7Y5TRhi24yUjZTR4di2naGHUtzbVE13yqCvF+tEO3Zj7Apg2U6MvkQ8f/bqvqn2xViyo
-	2ByIZIg1u2EIS1VFrtAW6EvDxbdCsE+bB9ul0ye88ViNmgleFHMgInyHr8B59nkUr13vjf
-	ZDo1lHGbBQf0GoXOpoWUv2z/PP6SXc8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796982583;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=A6/vNmN0O3bO4VcBSsbVAe2av4J0+Fn8xvt+W2r6+KQ=;
-	b=Pn+G/rXcO+6dm/ygp9KMo1UBKEVwRe0IXBruB3YwrOcMWdc/CwB+Uo0S0wgjP0qBFoC9fk
-	YsfcrjI9kaVQ4RDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7A73E1344D;
-	Fri, 11 Dec 2026 09:49:43 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 7ZlUEzfHG2uvUwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 09:49:43 +0000
-Date: Fri, 11 Dec 2026 10:49:42 +0100
-Message-ID: <87jylg6tah.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Linux Sound Mailing List <linux-sound@vger.kernel.org>, Linux Kernel
- Mailing List <linux-kernel@vger.kernel.org>
-Subject: [GIT PULL] sound fixes for 7.4-rc7
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovi1m8Rk
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so271541b3a.3
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 01:58:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796983123; x=1797587923; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+        b=ovi1m8Rk02lfuMszO6gcy+bOS2/RIA53jgBiAQICsSIAdQO0ggnv+rqXzYQLgt0ZJv
+         6hz++1dJax6X/C/iAb/u7Ahti0WCphj3LYXH3U5ObSqp+JH1QjUCq227YkiSy4QFUsYy
+         /DymuFzuGhBTZrLGX4hZm5dW2iXHQkiFfXKGOKbwl5SdhHDHfQ9jriJ5b5B2pePCxG/A
+         e0R5+1vWE4B3JffoeWja04aLJQMmpl5l8ngL0HTOyMlwTn9Zh0KLTSFvHa5XUWLz3eJA
+         /HO7uhD5UxjMPE4CSr+zBbRN/2eMGQVPmGFzhw32KI9S8aPPVNgJe3nuOLDSKJtVmghl
+         BVEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796983123; x=1797587923;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+        b=2bRpB4QkS+5qnUeTU5EKpKa9FB+rUia1myb/SUk66iNLIKYk9IlgNlxPxxkJRmu4OH
+         +iUjSUgKquq7L/VONe8f3BJqfxD+VLKLzkz8ZMLmAEwtv3SzIWMBLeg+WxZnqQOmvBQ5
+         JJqvCCjXTX4O/azx3299Y7CuM6Je6OIZYntPSxy8Bit0j94SQgPPwzTzSaIGaxbh0z5j
+         Uj1B3PlyJdk50/u+i7kAcxexDhD9R6SneC6BmC2GXbC+BGX9gYubL+ZpsvAAIsSMOrIV
+         rWgV6X5s9SjIQByZmmDeaUBcgi4GkDnaAQQql4OM0yfFyJRILuBBWfWxptI2aJMslYKX
+         +8Vw==
+X-Forwarded-Encrypted: i=1; AL+hErH/Lhx4U8WbXxAWwFbFhz4nOyC/zveAmMR9Pm+JFiQy9u0s8/iiFlECYzsWQRRhw7eamoL+loc4eiDRfA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0rBOECyiLMmw68kpg+nHddN3XgOZkLEGntGSHMfc+0opJ4d2/
+	Zqz76OT6yD/cNEJtzTBtbs5CeMxLJDmIcWFAE10H35rW69qaXq5N1QK9
+X-Gm-Gg: AZFdTZccq0/F+SRhTdpNZQIOuuLo2U4CRAorT4L2HktrQiRn6tMgrmzzYYNgXNo91x/
+	75dPSSSwxE1QOpwyb/d6FWeB+twWPFHwpmF5tSrSmIwG/TxXoJUgIBe/fzI5q8YriI4lZmEYUJe
+	+XbQKMNaEfEXgr3C/OaQn0eHFoyA3YdHi3COUqQ7ddZe6qZ0rOL/4eSg0L2IzfEaaYXtwNMfuj9
+	vRahZmo4COBTW1YAgOjHeieCG748qY/Rz/UBDhMDeQ0+T3CQm94sOVu+XlvkYvEdkgFckrIK8sZ
+	UEnHo4v9OAvOm6xbfq9JK3MTJIL4MLpCcFXRg/PczQdyJhhdTcLR1N3XbVXSLW4jUTmScLSXwg+
+	G31UocVVcO9ClIHvnLgdaVXHQIL3T/TCMJmuKQ6wdkhf0B4bGodjRXppXHd1V5pG6u5sguUoS9D
+	nd3Tw7eiirfJht3ynjGopU1twOe/j9Cmsa8vJRavoZkauFbhHj1ktkx6pC6yId+cnPytbN21rjr
+	IJyzn3KQR7ahDJO7uRpRRqZIOwxtsKnPf/dAk7bqYisgcLH1Hpm274KsVjCEWIkPy7ZSMd23q2u
+	oF17r4ceTAtjOcGitLKE4toAajHfwQlhiVpqthNrMwUQt5y2jSl2hap+C7bDGW+JlPnMPpQhPUc
+	M12ZOF6gVNiGASekxT+aGoafhvQboBtERynDVLncyX7hK3vcVfsrO5VxORDnnmg==
+X-Received: by 2002:a17:90b:3910:b0:3a4:967c:6947 with SMTP id 98e67ed59e1d1-3b8ba7f30a0mr1464910a91.21.1796983122895;
+        Fri, 11 Dec 2026 01:58:42 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm2858669a91.0.2026.12.11.01.58.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:58:42 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: tiwai@suse.com,
+	broonie@kernel.org
+Cc: perex@perex.cz,
+	shuah@kernel.org,
+	ivan.orlov0322@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH] selftests: ALSA: Count utimer ticks without an async handler
+Date: Fri, 11 Dec 2026 18:58:36 +0900
+Message-ID: <20261211095836.3214937-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -107,141 +100,96 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
+MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_DN_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,gmail.com,vger.kernel.org];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
 
-Linus,
+The utimer test fails with alsa-lib 1.2.13 to 1.2.16.1:
 
-please pull sound fixes for v7.4-rc7 from:
+  global-timer: async.c:167: snd_async_del_handler: Assertion `0' failed.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git tags/sound-7.4-rc7
+The global-timer helper counts the ticks in an async handler. Since
+alsa-lib 1.2.13, snd_async_del_handler() reaches a switch that has no
+case for a timer handler, and it hits assert(0). The helper calls it
+through snd_timer_close(), so it aborts before it prints the tick count,
+and the test sees 0 ticks. The alsa-lib fix came from a report of this
+test failing on Ubuntu 26.04, which has 1.2.15.3. It is in alsa-lib git
+but not in any release yet.
 
-The topmost commit is 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4
+Read the ticks with poll() and snd_timer_read() instead. The helper then
+does not depend on the alsa-lib async code, and it no longer spins on
+the CPU while it waits.
 
-----------------------------------------------------------------
-
-sound fixes for 7.4-rc7
-
-Nothing thrilling here, just a collection of small fixes.
-There is one core fix for sequencer, and all the rest are
-device-specific ones as usual.
-
-* ALSA core
-- Fix race / potential UAF at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-
-* HD-audio
-- Fix incorrect fixup definitions in Realtek ALC269
-- Mute and mic-mute LED quirks for various HP laptops
-
-* USB-audio
-- Skip controls of UAC2/3 mixer units with short bitmap
-- Fix mixer index bit collision for RME Babyface Pro
-- Skip sample rate readback for Razer Kiyo X
-
-* ASoC
-- Fixes for AMD ACP70 ES9356 SoundWire support, MECHREVO WUJIE jack
-  and ACPI fixes, quirk for Acer Extensa
-- Fixes for TAS2781 firmware handling, TAS2783 SoundWire, and RT712
-  SDCA PLL2
-- Fix Qualcomm payload size calculation in AudioReach
-- DT bindings for sun4i-i2s sun50i-h6-dmic
-
-----------------------------------------------------------------
-
-Andrey Starostin (1):
-      ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
-
-Bharat Dev Burman (1):
-      ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming 15 dk-2xxx
-
-Binye Qi (weearc) (3):
-      ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
-      ASoC: amd: Add ES9356 SoundWire support for ACP70
-      ASoC: es9356: Fix jack detection on MECHREVO WUJIE
-
-Derin Eryilmaz (1):
-      ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
-
-Ismaïl Bahloul (1):
-      ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
-
-J Sangster (1):
-      ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-
-Jack Yu (1):
-      ASoC: rt712-sdca: extend settling time in PLL2 clock patch
-
-Lee Mann (2):
-      ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-      ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
-
-Lorenzo Golluscio (1):
-      ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
-
-Nguyen Minh Tien (2):
-      ASoC: dt-bindings: sun4i-i2s: Add Allwinner A733 compatible
-      ASoC: dt-bindings: sun50i-h6-dmic: Add Allwinner A733 compatible
-
-Roman Popov (1):
-      ALSA: hda/realtek: Add quirk for HP ProBook 455 G8 mute LED
-
-Seyediman Seyedarab (1):
-      ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
-
-Shenghao Ding (1):
-      ASoC: tas2781: Fix wrong config count used in fw header parsing
-
-Sungwoo Kim (1):
-      ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
-
-Takashi Iwai (1):
-      ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-
-Zhang Heng (1):
-      ALSA: hda/realtek: Fix mute LEDs on HP 255 G10 Notebook PC
-
+Link: https://github.com/alsa-project/alsa-lib/pull/525
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 ---
- .../bindings/sound/allwinner,sun4i-a10-i2s.yaml    |  1 +
- .../bindings/sound/allwinner,sun50i-h6-dmic.yaml   |  1 +
- sound/core/seq/seq_clientmgr.c                     |  4 +--
- sound/core/seq/seq_queue.c                         |  8 ++----
- sound/core/seq/seq_queue.h                         |  4 +--
- sound/hda/codecs/realtek/alc269.c                  | 12 ++++++---
- sound/soc/amd/acp-config.c                         |  6 +++++
- sound/soc/amd/acp/amd-acp70-acpi-match.c           | 30 ++++++++++++++++++++++
- sound/soc/amd/yc/acp6x-mach.c                      |  7 +++++
- sound/soc/codecs/es9356.c                          |  8 +++++-
- sound/soc/codecs/rt712-sdca.c                      |  9 ++++---
- sound/soc/codecs/tas2781-fmwlib.c                  |  4 +--
- sound/soc/codecs/tas2783-sdw.c                     | 27 +++++++++++++++++++
- sound/soc/qcom/qdsp6/audioreach.c                  |  8 +++---
- sound/usb/mixer.c                                  | 20 ++++++++++++---
- sound/usb/mixer_quirks.c                           |  2 +-
- sound/usb/quirks.c                                 |  2 ++
- 17 files changed, 124 insertions(+), 29 deletions(-)
+Seen on arm64 Debian trixie kselftest runs since the selftest config
+enabled CONFIG_SND_UTIMER.
+
+Tested in QEMU on x86_64 (sound/for-next, CONFIG_SND_UTIMER=y) with
+alsa-lib 1.2.11, 1.2.14 and 1.2.16.1. Before this patch, 1.2.11 passes
+and the other two fail as above. With it, all three pass, and 20 runs
+in a row pass on 1.2.14. A kernel that drops every other trigger still
+fails the test (5 of 10 ticks).
+
+Prepared with Claude Code (Claude Opus 5.5).
+
+ tools/testing/selftests/alsa/global-timer.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/tools/testing/selftests/alsa/global-timer.c b/tools/testing/selftests/alsa/global-timer.c
+index c15ec0ba851ac..6bd453ba905e7 100644
+--- a/tools/testing/selftests/alsa/global-timer.c
++++ b/tools/testing/selftests/alsa/global-timer.c
+@@ -9,20 +9,18 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <alsa/asoundlib.h>
++#include <poll.h>
+ #include <time.h>
+ 
+ static int ticked;
+-static void async_callback(snd_async_handler_t *ahandler)
+-{
+-	ticked++;
+-}
+ 
+ static char timer_name[64];
+ static void bind_to_timer(int device, int subdevice, int timeout)
+ {
+ 	snd_timer_t *handle;
+ 	snd_timer_params_t *params;
+-	snd_async_handler_t *ahandler;
++	snd_timer_read_t tr;
++	struct pollfd pfd;
+ 
+ 	time_t end;
+ 
+@@ -44,8 +42,8 @@ static void bind_to_timer(int device, int subdevice, int timeout)
+ 		exit(EXIT_FAILURE);
+ 	}
+ 
+-	if (snd_async_add_timer_handler(&ahandler, handle, async_callback, NULL) < 0) {
+-		perror("Can't create a handler");
++	if (snd_timer_poll_descriptors(handle, &pfd, 1) != 1) {
++		perror("Can't get the poll descriptor");
+ 		exit(EXIT_FAILURE);
+ 	}
+ 	end = time(NULL) + timeout;
+@@ -55,10 +53,10 @@ static void bind_to_timer(int device, int subdevice, int timeout)
+ 	}
+ 	printf("Timer has started\n");
+ 	while (time(NULL) <= end) {
+-		/*
+-		 * Waiting for the timeout to elapse. Can't use sleep here, as it gets
+-		 * constantly interrupted by the signal from the timer (SIGIO)
+-		 */
++		if (poll(&pfd, 1, 100) <= 0)
++			continue;
++		while (snd_timer_read(handle, &tr, sizeof(tr)) == sizeof(tr))
++			ticked += tr.ticks;
+ 	}
+ 	snd_timer_stop(handle);
+ 	snd_timer_close(handle);
+-- 
+2.43.0
 
