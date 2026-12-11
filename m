@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962347;
-	b=Jk70uLfl/uvey7x5WyNfhMfbW5wEXIz9kn4YMxPtD9niRl8V2swpJH5BQ1JTlL9oPd1+
-	 tezdfEkURs9wBeSuq/7Z0sQ0JfzMp8nK1i+w+4znC77HGbLZJ4aQaA475E8upB/FUFuaF
-	 Kmbz+sLluqwhDAG/nWB5Oju/+yH7HfN7bBi9rlOVj01Hq/G9gVCqnpqVSApySEzvGS1We
-	 xERSnY7Efv1y0xeEPk/t2GEY48oOQhiWQcaV89lHunefUgUpR1D8S/Dvu2/3BhbeqIxJK
-	 8FuQa3Jg83fy+7UcQoxXzvda0yns0a4Wz8ODU1e7TNFeClIBNq/egVgxygRxsdhlN1Q==
+	t=1796962498;
+	b=gjb95FRBzajQEkULpfLGPB8Ea7fhd8FDe6856JDjOtca5GB1L2MVL2fDZ84LUkBUDjmZ
+	 L9fyupkjcxCz4kQkjUpPgooLD5j/aQlcJsEmcuSLBEFZLJdkOSlg/oIdYyN/ozEK6Lv/8
+	 XIZ1lTV8aNggNxohfbsW1WpQq5pldk+L5dp81wpSSwa08FdFHWm5IquqjcIoSyVbLZs4x
+	 C8m7HMhfUJW5vBlMQ3F+XuSXny5YqFUxz6siz7zpc97Mtg8K1cDAFAJw+zwb7HEyFmWSa
+	 +tqA4aEpE8TyAKGj3OgsV+CmrGUEABi5V7sqe1VS9eb5tLgoGwAJsNEkDUA+iNN0oRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962498;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hMYVi3x/AnrnXGvR+jMHgBj6tYqR7lm6V5OgfulqEXc=;
-	b=pnyDVti8ZZMZHYt3uYdObclTQyJcX+DLgMxXZ1KGYDRJwqqcgpNQgxsiJjXyohB+wKL8
-	 ekEulMnQ940ZiCQUCVPKajnDt8mNrs6j8MnNh9UDCQbY+z0r49HTBeYYofeLCpGFzEc7J
-	 DCkE4rQ5usY3gkT1RT0HObq5iPcv/G74yK0TTAZAeqdH0NB5aYBAMF+7eiU7Pr5oztRl7
-	 7+foFYsmxU6qorPV24BtuNdJFoUMSy6npBlR5EURbQi6Y2WA3KoeHSamth0AZ6hPhorQF
-	 ZZ+XtVBBhUbdOouTqShQh/WG9VrfoS3qw36jzLaW12q+qHTgAcs7pQDRahl8tiE1JiA==
+	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
+	b=uywgdwz4eTftugIXn0gQs1xY1xLtYww+6tWtIMkMKp4SkZwiG8y4AVHwz9KjuC040jGY
+	 hqN4l4BHzRulNxgknvNlYQSgp2N1n+QxHQ5CAEHisbyoEfBkkQrnuJaBjD+NYRMUgeA93
+	 MxAL5d0h5J3+he+P1vEvLephAA6iCvNTORuEIFglNEP7e5rGsq47Z9MIRXTjbV+eUMO4J
+	 m/nOn9wmBPBkdDB0uZKFU9gxOI3a/2hg4ZHbJwDnlFTp2bRjvvt4ZL4nyyciVOvVSLdra
+	 XcVr+qlEe4WlgOmR/aHjstalH9F4RD1/2qJRGd2ymhNOi2Gf0H35nMo9gX2kxdcs9NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyrYhh1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EB2606A31A;
-	Fri, 11 Dec 2026 04:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E20606A31A;
+	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyrYhh1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCDA41F0093B;
-	Fri, 11 Dec 2026 04:12:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422031F00A04;
+	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962347;
-	bh=hMYVi3x/AnrnXGvR+jMHgBj6tYqR7lm6V5OgfulqEXc=;
+	s=k20260515; t=1796962498;
+	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JyrYhh1VQX3BSQNvUFW94f9kAiWqEsE5whMnq8Opzifw1burIDHlmZbX4V28RXrrz
-	 XkB9rozNFNZ3ARqD3WBD28q/ojdmojvAosyJTun/44vl+l6CDJQ3YkAs7AiwTEwAP2
-	 zYev21nFV4Jh0vWh3dDusFTQMU6/LDxJGJIj8f2KHN1KYkdGfuAfWhJw3mIdAm9pIG
-	 aHZDyO89LZ/Tyx0O5DE7wtQbVnLq2U3PABAoI1lfHHvTwk0eLZUNHVeK6uRb3ySDGO
-	 rVwB4zXdWRsy/2jcu8Eb425H3pP74vzmUmya6fwWmmx8/OOt5yMDNLtMV1DunIf6d8
-	 dqWUscQMfQCDQ==
-Message-ID: <sashiko-outbox-262558@kernel.org>
+	b=MbsuXvkWUvbuAcDZhRRUbCO/mnfJNo+TrYJps8JTBqVHx2qMK1dvHv5emZZvuxzA+
+	 8Jxz3Qnp2hPDRtOfuZrt7rsKRZiKRWWi5uHceQLRn5kh2C95IkOdUdEP+F/tmyJiB/
+	 BILNOSW1glkzRNuVy5YnYKw5k5bWFlYt9R/l5Nd9bdFsm4rQ/bjbCHrquyA4mH5WZE
+	 JFfxj2iZQR6IcR1BNia2nfRmsH+dZqR6j+oH+K/YS2BCT4h2xIeQkkcOo5/nTMzVo2
+	 LFUg60AjDWHk1JGnyCqAlEbqY3d+Qj0lko4BzXrQj5lz35+HzNJWguAOKnp5LqxM3u
+	 Zcs8PhGAbbHlA==
+Message-ID: <sashiko-outbox-262561@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/10] ASoC: codecs: aw88461: fix the I2S enable bit and
- the I2SCTRL1 writes
+Subject: Re: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211035836.2233433-3-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261211035836.2233433-3-xiaqinghuan@mail.ustc.edu.cn>
+ <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,110 +60,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:12:26 +0000
+Date: Fri, 11 Dec 2026 04:14:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: codecs: aw88461: aw88461_apply_seq() leaves
-  AW88461_I2SEN set
-- [Medium] ASoC: aw88461: aw88461_start() enables I2SEN only after PLL
-  lock poll
-- [Low] ASoC: codecs: aw88461: missing Fixes trailer for commit
-  e316e097ee60
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: aw88461: dropping select FW_LOADER breaks probe via
+  stub
 --
 
-commit 4626d35290275c8d6c97bc9c24e0bfc478f7cf20
+commit 3a09e4973a3ddda0e1027b237ccaab220684c442
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-> ASoC: codecs: aw88461: fix the I2S enable bit and the I2SCTRL1 writes
->
-> AW88461_I2SEN was defined as BIT(3), but bit 3 of I2SCTRL1 is the top bit
-> of I2SSR and 0b1000 is the 48 kHz code of that field, so the write only
-> happened to select the right sample rate and the I2S enable bit (bit 6 of
-> SYSCTRL, per the datasheet) was never set.  Name the rate code explicitly
-> and assert the enable bit in the start/stop sequences instead.
->
-> hw_params() and recover() also wrote GENMASK(9, 0) of I2SCTRL1, which
-> clobbers I2SMD and overwrites I2SSR.  Restrict those writes to the fields
-> the driver computes (I2SSR, I2SBCK, I2SFS) and add a macro per field
-> instead of using magic masks.
->
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+ASoC: codecs: aw88461: drop the FW_LOADER select
 
-[Severity: Low]
-This fixes register bit and mask bugs introduced when the driver was
-added.  Should it include:
+This commit removes the FW_LOADER Kconfig select from SND_SOC_AW88461.
 
-  Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speak=
-er amplifier driver")
-
-> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-> index 13144a6b2d6f5..45e0e6f83655b 100644
-> --- a/sound/soc/codecs/aw88461.c
-> +++ b/sound/soc/codecs/aw88461.c
-
-[ ... ]
-
-> @@ -132,6 +137,8 @@ static int aw88461_down(struct aw88461 *amp, int erro=
-r)
->  		dev_err(amp->aw_dev.dev, "failed to mute the amplifier\n");
->  	if (regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0))
->  		dev_err(amp->aw_dev.dev, "failed to disable the transmitter\n");
-> +	if (regmap_update_bits(map, AW88461_SYSCTRL, AW88461_I2SEN, 0))
-> +		dev_err(amp->aw_dev.dev, "failed to disable the I2S interface\n");
->  	/* Write the register directly: aw88461_set_volume() is defined below. =
-*/
->  	if (regmap_update_bits(map, AW88461_SYSCTRL2, AW88461_VOLUME, 1023))
->  		dev_err(amp->aw_dev.dev, "failed to reset the volume\n");
+> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+> index f4f21560e5a3b..9d8a35405c92d 100644
+> --- a/sound/soc/codecs/Kconfig
+> +++ b/sound/soc/codecs/Kconfig
+> @@ -679,7 +679,6 @@ config SND_SOC_AW88461
+>  	depends on I2C
+>  	select REGMAP_I2C
+>  	select GPIOLIB
+> -	select FW_LOADER
 
 [Severity: Medium]
-Should aw88461_apply_seq() also clear AW88461_I2SEN when parking
-AW88461_SYSCTRL?
+Can dropping select FW_LOADER break aw88461_probe() when CONFIG_FW_LOADER
+is built as a module or disabled?
 
-sound/soc/codecs/aw88461.c:aw88461_apply_seq() {
-    ...
-		if (address =3D=3D AW88461_SYSCTRL) {
-			amp->profile_txen =3D value & AW88461_TXEN;
-			value |=3D AW88461_PWDN | AW88461_AMPPD |
-				 AW88461_HMUTE | AW88461_ULS_HMUTE;
-			value &=3D ~AW88461_TXEN;
-		}
-    ...
-}
+In include/linux/firmware.h, request_firmware() is guarded by
+IS_REACHABLE(CONFIG_FW_LOADER) and otherwise compiles to a stub returning
+-EINVAL.  With CONFIG_SND_SOC_AW88461=3Dy and CONFIG_FW_LOADER=3Dm (under
+CONFIG_EXPERT=3Dy), the driver builds without warning against that stub.
 
-aw88461_load_profile() calls aw88461_apply_seq() at probe without
-calling aw88461_down() afterward.  If the ACF profile sets AW88461_I2SEN,
-the chip stays parked with I2S enabled and the first aw88461_start()
-brings up PWDN, the PLL, and AMPPD with I2S already active.
-
-[ ... ]
-
-> @@ -277,6 +287,10 @@ static int aw88461_start(struct aw88461 *amp)
->  		return aw88461_recover(amp, status);
->  	if ((status & ready) !=3D ready)
->  		return aw88461_stop(amp);
-> +	ret =3D regmap_update_bits(map, AW88461_SYSCTRL, AW88461_I2SEN,
-> +				 AW88461_I2SEN);
-> +	if (ret)
-> +		goto down;
->  	ret =3D regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN,
->  				 amp->profile_txen);
->  	if (ret)
-
-[Severity: Medium]
-Can the PLL still lock during aw88461_start() when AW88461_I2SEN is
-cleared?
-
-aw88461_stop() and aw88461_down() now clear AW88461_I2SEN, so every
-playback after the first stop polls for AW88461_PLL_LOCK while
-AW88461_I2SEN is 0.  Because aw88461_apply_seq() leaves bit 6 from the
-profile intact, a single playback after boot would not hit this path.
-
-AW88461 has no MCLK input and locks its PLL to the I2S clocks, and
-sibling Awinic drivers only toggle I2STXEN across stop and start.  If
-SYSCTRL bit 6 gates the I2S clock path rather than only audio data,
-every playback after the first stop will time out waiting for PLL lock.
+Because aw88461_probe() -> aw88461_load_profile() requires
+request_firmware() with no fallback, probe fails with -EINVAL before
+registering the ASoC component and leaves the amplifier unusable.  Keeping
+select FW_LOADER prevents this, as FW_LOADER has no depends on constraints.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035836.2233=
-433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D2
+433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D4
