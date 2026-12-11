@@ -1,56 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992884;
-	b=wxKkEtwGUs8vI8h0Tm5bBwWcpPNW6XQfDB7FLBmX5f7MsPASFOKDQKXh10YkZrzjPaIY
-	 G2oJ+cmBg0kDlT9VJ7VErE5w00CRMbzJ8OqbqwysGlPp9RwG9LphBp0BhfD//qosJRd+L
-	 nfdnRO2zo4gbHQVYuLl7JAkh5swJ8V1JXXCJK2DGkrCxRP+EGEbPqFahlKcQMb33sBJ0+
-	 WcuyLSRwi9omJPkbHlqgqH8pECV/Gpu+pY30wpy5Z1ofUG0MTc9+4GtwuR9vOyv+ywaTW
-	 O9iZWV7lhAxNhGecHzcfcdk7EgyijCeZCkaA75FlIEBDVaxhmWcNYrN+XDypfeeJskg==
+	t=1796993043;
+	b=SrVVuPppvY1I6rSTJG6oxvMVRsZNfsNwY0mo/s/+kNeU4N/MYsEimF3+M44t/DNj+2Cj
+	 O+BAJyhhidM/D9R2Nqe9Mp+sQF3vftlI1Crn8+cj5hOX5zu5PG2U9t/lHa0Schdpr1i7J
+	 rhxAN81cHxxpwFzWNASPtMh7bqGK0b+Vdd0Ka53JsOowjS+Ju9FSZEQUVT0WfZo3gbcoy
+	 CXr5FIHgJIPkvAyz4p88D/vN6/f1gVO6zlNphk5zkNCLWRopPxxnIXB4KDo6DMNmfrHMX
+	 0eNbqy2b/DFVOcRmWzCUAxOai3XFg4Nc1n5FidybsVElJBOKNDFOd+mnpk33DLYD3lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992884;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BSIL7MQhiC3ew335UhiWKnvWVy0T7AkywZOaQRca3Dc=;
-	b=QVMMfqvveYEKcqKjJ+NZI2nAX00uHK8LnkD0gFlIvnqzNdSGinAPTIrdd68xMiihxuog
-	 WK6tFjIP8N3WiIRj6LOk7SFevWArQSvtPPhzc00J+Z/U7n0AhJFhnCRCMlb9SqakBCoGT
-	 ntkO5TF3rycEetuFzOs5b2GinzqMlztM5FrmsfvHeFE+FJz+N4FCafZyi3cG8VQ+76Dus
-	 QbqC7dwzOyxekoxoOPTgJNljOIUn9nClDft6pS/d9gadeq6NevY+7aSavikNkj7rhwU+U
-	 rjCPZwZ4QQbolbagJmU5KjB7I/2pexAY2Bdn1UigrOInV+F6EktNyOAihDWE0xI9z9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993043;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=6gRym/GdBsyC/NVzP69gDM5tEi1NP+kQ7cg/PLijLYU=;
+	b=vzCGQEAUolH15SyjJQ5spejHI9lbWtCV+JNVtwwK9/j/0ltJKNCnslu6pRKxXBG0NHe4
+	 phBLutRKZoiGaEeYN0kKMEcVE2usMcTRBP093GgvNdkaqociXHiq+4OVCQbFR1RAJGjAb
+	 3ovPrphNrtNJuAmX6Dn7crDbPC31RpzJNrQDmLAaaU5Mpxnf/HV5hhzJkVuP6RSYrrfwP
+	 m0TP3NRl8wIZPsmfJ/zJ5Myz9z2FHe5IBuzadWwsGK5f5dU/WXJy53LyehbouHuN97w15
+	 XmS+ItAAXwShKsuzSCcp9mcvw8p4AQe6C70LwkWEJqfL0WyYlYJ4GQGI68172LUGDuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucama+cN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrPfiAT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31517606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87417606A325;
+	Fri, 11 Dec 2026 12:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucama+cN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CF61F0092B;
-	Fri, 11 Dec 2026 12:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrPfiAT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1573A1F0092B;
+	Fri, 11 Dec 2026 12:43:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992883;
-	bh=BSIL7MQhiC3ew335UhiWKnvWVy0T7AkywZOaQRca3Dc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ucama+cNo6LpXMlL3BlAlWCpMOfWM7JRoZ5E29qhtlY3/DD7qW57KCHarbj30AEq5
-	 c7kmXmfB8tGKB+t1RXyJW7UGILJw+k1uut5pmLFDTKv1Z+6S7goSiaLIIng8YNQdWr
-	 ZahRv7QBWMOUThSuusMJ9aKfk9uKmOc/0Iz9n2k4CTMeZZUwVVC3Ft/NQ/8/yT5fvw
-	 SdyeVIKBo7jWxoaPGNDjRy95FBC0i78T7dDf71olfO/WaLbppALJ/AasLLiCC2gVaq
-	 f0QottlggY1C3FZ7H9GMNqqrjJsXsf3Ly2Mzlis81t9cHIkSXMFxAehhMIKgPNiGVk
-	 ub9bprlrP334A==
-Message-ID: <sashiko-outbox-263417@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/12] soundwire: mediatek: add ASoC component
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Trevor Wu" <trevor.wu@mediatek.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211092750.47819-11-trevor.wu@mediatek.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
- <20261211092750.47819-11-trevor.wu@mediatek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796993043;
+	bh=6gRym/GdBsyC/NVzP69gDM5tEi1NP+kQ7cg/PLijLYU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KrPfiAT2K3Yi6Y1y80U+I5VWSxIvLcscsswun6wFksP0+voUP1ErJeVaqzXeL2C78
+	 ZY+Oq5ijewd3+7mXtWqaVjdElaOVvBMfJzev7pPc+0bV37H7yWJE14UK+FRM+EE8vw
+	 mTpE8ZlwyV3Fyr3rkA0sTJzfM5jzLqcOka/F5CFO+pjPVGHv0uJScSBmydz/2MiDQr
+	 fB5YDm44NawWKN425ZIUtvfYv9bEtuSUtf0QR2EqL1/VUVF70vWOVZ03AkoqARKGyP
+	 qP8RS+EBgX1R5mv5tL0cxd+lqdt7YpHu9Dw47sMcEpDTqNhLygZVUKFoqfsAFgncQ7
+	 uj9fx0AowE3AA==
+Date: Fri, 11 Dec 2026 12:43:49 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>,
+	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"lgirdwood@gmail.com" <lgirdwood@gmail.com>,
+	"perex@perex.cz" <perex@perex.cz>,
+	"tiwai@suse.com" <tiwai@suse.com>,
+	"cezary.rojewski@intel.com" <cezary.rojewski@intel.com>,
+	"peter.ujfalusi@linux.intel.com" <peter.ujfalusi@linux.intel.com>,
+	"yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
+	"kai.vehmanen@linux.intel.com" <kai.vehmanen@linux.intel.com>,
+	"pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
+	"Xu, Baojun" <baojun.xu@ti.com>,
+	"Ding, Shenghao" <shenghao-ding@ti.com>,
+	"Kasargod, Sandeep" <sandeepk@ti.com>,
+	"Hampiholi, Vallabha" <v-hampiholi@ti.com>
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+Message-ID: <929d3170-d2f6-4b49-b93e-261feb9f7fcc@sirena.org.uk>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+ <179692943508.176092.3930249947870449306.b4-review@b4>
+ <CH0PR10MB49079A3FE18C86049B9682B888532@CH0PR10MB4907.namprd10.prod.outlook.com>
+ <axvfKpRsZXOr3zLQ@opensource.cirrus.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,219 +74,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:41:23 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6L737WsiN8n7KYhj"
+Content-Disposition: inline
+In-Reply-To: <axvfKpRsZXOr3zLQ@opensource.cirrus.com>
+X-Cookie: Never trust an operating system.
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] soundwire: mediatek: data race on dp_pdi_mask in
-  mtk_sdw_pdi_route_put()
-- [Medium] soundwire: mediatek: unchecked ACPI DP counts in
-  mtk_sdw_register_dais()
-- [Medium] soundwire: mediatek: DAI rate mask mismatch in
-  mtk_sdw_init_dai()
-- [Medium] soundwire: mediatek: stale dp_pdi_mask on rebind in
-  mtk_sdw_component_probe()
-- [Medium] soundwire: mediatek: active PDI clobbered via
-  mtk_sdw_pdi_route_put()
---
 
-commit 01ae3f1e329ac4d461b5faebb3ed825357fb39c6
-Author: Trevor Wu <trevor.wu@mediatek.com>
+--6L737WsiN8n7KYhj
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-soundwire: mediatek: add ASoC component
+On Fri, Dec 11, 2026 at 11:31:54AM +0000, Charles Keepax wrote:
+> On Fri, Dec 11, 2026 at 08:54:53AM +0000, Holalu Yogendra, Niranjan wrote:
+> > > From: Mark Brown <broonie@kernel.org>
 
-This commit adds the ASoC component driver for the MediaTek SoundWire
-master, including PDI-to-DP DAPM routing controls, widgets, routes, and
-per-link DAI registration.
+> > > Sashiko suggests you need a change in q78_write() to actually enforce
+> > > this, that looks valid to me.
 
-> diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/med=
-iatek/mtk-sdw.c
-> index a0facee681e25..fb564f89768fa 100644
-> --- a/drivers/soundwire/mediatek/mtk-sdw.c
-> +++ b/drivers/soundwire/mediatek/mtk-sdw.c
-> @@ -381,6 +381,377 @@ static const struct snd_soc_dai_ops mtk_sdw_dai_ops=
- =3D {
->  	.get_stream =3D mtk_sdw_get_sdw_stream,
->  };
-> =20
+> > Based on my testing with amixer and ucm2 on Ubuntu it did not=20
+> > seem to hit this corner case. This is good enough for me at this=20
+> > moment with a fresh system. I can check it in my free time and
+> > send a follow-up patch. Thanks
 
-[ ... ]
+> I believe since the SDCA controls use snd_soc_info_volsw() the
+> info reported by the control will report the limited range which
+> means a well behaving user-space will respect that and not attempt
+> to write out of range values. However, if user-space was naughty
+> and wrote a value from the limited section of the range the kernel
+> would apply it.
 
-> +static int mtk_sdw_pdi_route_put(struct snd_kcontrol *kc,
-> +				 struct snd_ctl_elem_value *uc)
-> +{
-> +	struct snd_soc_dapm_context *dapm =3D snd_soc_dapm_kcontrol_to_dapm(kc);
-> +	struct snd_soc_component *comp =3D snd_soc_dapm_to_component(dapm);
-> +	struct mtk_sdw *mst =3D snd_soc_component_get_drvdata(comp);
-> +	struct soc_enum *e =3D (struct soc_enum *)kc->private_value;
-> +	unsigned int item =3D uc->value.enumerated.item[0];
-> +	unsigned int pdi, dp, d;
-> +
-> +	if (sscanf(kc->id.name, "PDI%u", &pdi) !=3D 1)
-> +		return -EINVAL;
-> +	if (pdi >=3D BITS_PER_TYPE(mst->dp_pdi_mask[0]))
-> +		return -EINVAL;
-> +	if (item >=3D e->items)
-> +		return -EINVAL;
-> +
-> +	for (d =3D 0; d < MTK_SDW_MAX_DP; d++)
-> +		mst->dp_pdi_mask[d] &=3D ~BIT(pdi);
-> +
-> +	if (item && sscanf(e->texts[item], "DP%u", &dp) =3D=3D 1 &&
-> +	    dp < MTK_SDW_MAX_DP)
-> +		mst->dp_pdi_mask[dp] |=3D BIT(pdi);
-> +
-> +	return snd_soc_dapm_put_enum_double(kc, uc);
-> +}
+No, there's an optional config option that enforces the limits but as
+standard they are purely advisory.
 
-[Severity: Medium]
-Can mtk_sdw_pdi_route_put() race with mtk_sdw_dai_hw_params() on
-mst->dp_pdi_mask[]?
+--6L737WsiN8n7KYhj
+Content-Type: application/pgp-signature; name="signature.asc"
 
-ALSA invokes .put callbacks under card->controls_rwsem, while
-mtk_sdw_dai_hw_params() runs under card->pcm_mutex without holding
-card->controls_rwsem or any shared driver lock.  Because the clear loop
-strips BIT(pdi) from every entry before setting the target DP, even a
-write re-selecting the same DP briefly clears that bit:
+-----BEGIN PGP SIGNATURE-----
 
-CPU0                               CPU1
-snd_ctl_elem_write()
-  down_write(&card->controls_rwsem)
-  mtk_sdw_pdi_route_put()
-    dp_pdi_mask[dp] &=3D ~BIT(pdi)
-                                   soc_pcm_hw_params()
-                                     snd_soc_dpcm_mutex_lock(rtd)
-                                     mtk_sdw_dai_hw_params()
-                                       pdis =3D dp_pdi_mask[port]  <-- race
-    dp_pdi_mask[dp] |=3D BIT(pdi)
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb8AQACgkQJNaLcl1U
+h9CuBAf/Vlk4z8ehJ/eG9Aov/rP6oBECOmMtR5WKemH5C40CSGJPsBcECQ5yoGEh
+NbG72utH66+dCjkURLeJUY7bRRzuwNdKcVEYoMft5Fz5Tq72SlrI3ljralkppcDM
+wjuVswW46OVGEEUEnEkbP7ftm2J0sG81qSemnUHGFSRtVfRJMPRFLMj2UwOOh3HJ
+tOyrRNyRVeiZnnc/Uwt+tjT3vG9oYIfkG9G2tT5qZIrs0MTS/3a09+wojTB/HhZc
+fmzbU5hCYD5wYyC9feDEIQfPa/UDJusF2+Sl62xKWDKU9b1ihibVHWrjvYmzQUnL
+tQcFoRNWwIMu9/FuLVa9EA6vjplRhA==
+=pQjG
+-----END PGP SIGNATURE-----
 
-A concurrent hw_params() observing that window sees a missing bit or
-non-contiguous mask and spuriously fails with -EINVAL.  Updating
-mst->dp_pdi_mask[] before snd_soc_dapm_put_enum_double() also exposes a
-moved PDI to hw_params() before DAPM disconnects the previous route.
-Guarding mst->dp_pdi_mask[] with a driver lock (released before calling
-snd_soc_dapm_put_enum_double() so snd_soc_dpcm_runtime_update() cannot
-deadlock) would close the race.
-
-[Severity: Medium]
-What prevents mtk_sdw_pdi_route_put() from reassigning a PDI while
-another DAI is actively streaming on it?
-
-For example, if a 4-channel playback stream is running on DP2 using PDI2
-and PDI3, switching PDI3 Demux to DP3 leaves PDI2 connected to DP2, so
-DAPM keeps the DP2 DAI active with PDI3 still in mdai->pdi_params[].
-Starting a second stream on DP3 then reprograms SDW_TOP_PDIN_CON0 and
-MCP_PDIN_CONFIG and soft-resets the PDI3 FIFO in mtk_sdw_dai_hw_params(),
-corrupting the active stream, and stopping either stream disables PDI3
-out from under the other.
-
-Checking whether the PDI is currently owned by any configured DAI before
-allowing reassignment would prevent clobbering active hardware state.
-
-[ ... ]
-
-> +static int mtk_sdw_component_probe(struct snd_soc_component *comp)
-> +{
-> +	return mtk_sdw_add_dai_routes(comp);
-> +}
-> +
-> +static const struct snd_soc_component_driver mtk_sdw_component =3D {
-> +	.name             =3D "mtk-soundwire",
-> +	.probe            =3D mtk_sdw_component_probe,
-> +	.dapm_widgets     =3D mtk_sdw_dapm_widgets,
-> +	.num_dapm_widgets =3D ARRAY_SIZE(mtk_sdw_dapm_widgets),
-> +	.dapm_routes      =3D mtk_sdw_dapm_routes,
-> +	.num_dapm_routes  =3D ARRAY_SIZE(mtk_sdw_dapm_routes),
-> +};
-
-[Severity: Medium]
-Should mtk_sdw_component_probe() (or a .remove callback) clear
-mst->dp_pdi_mask[]?
-
-mst->dp_pdi_mask[] has platform-device lifetime, whereas the virtual
-SND_SOC_NOPM mux/demux controls are freed on card unbind without calling
-mtk_sdw_pdi_route_put() and recreated at item 0 ("None") on rebind.
-After a card unbind and rebind, stale bits remain in mst->dp_pdi_mask[]
-out of sync with DAPM, causing mtk_sdw_dai_hw_params() to fail with
--EINVAL or program unrouted PDIs.
-
-> +static int mtk_sdw_init_dai(struct mtk_sdw *mst, struct snd_soc_dai_driv=
-er *drv,
-> +			    int idx, struct mtk_sdw_link *link,
-> +			    unsigned int port, int offset, bool playback)
-> +{
-
-[ ... ]
-
-> +	stream->channels_min =3D 1;
-> +	stream->channels_max =3D 8;
-> +	stream->rates =3D SNDRV_PCM_RATE_8000_384000;
-
-[Severity: Medium]
-Does SNDRV_PCM_RATE_8000_384000 match the rates supported by
-mt8901_sdw_derive_fs_mode()?
-
-SNDRV_PCM_RATE_8000_384000 includes 11025 Hz and 64000 Hz, which
-mt8901_sdw_derive_fs_mode() rejects with -EINVAL during hw_params(), and
-omits 12000 Hz and 24000 Hz, which it explicitly handles.
-
-[ ... ]
-
-> +static int mtk_sdw_register_dais(struct mtk_sdw *mst)
-> +{
-> +	struct snd_soc_dai_driver *drvs;
-> +	struct device *dev =3D mst->dev;
-> +	int i, p, idx =3D 0, num =3D 0, ret;
-> +
-> +	for (i =3D 0; i < mst->num_links; i++) {
-> +		if (!mtk_sdw_link_enabled(mst, i))
-> +			continue;
-> +		num +=3D mst->links[i].src_num + mst->links[i].sink_num;
-> +	}
-> +	if (!num)
-> +		return dev_err_probe(dev, -EINVAL, "no data ports allocated\n");
-> +
-> +	mst->dais =3D devm_kcalloc(dev, num, sizeof(*mst->dais), GFP_KERNEL);
-> +	if (!mst->dais)
-> +		return -ENOMEM;
-> +
-> +	drvs      =3D devm_kcalloc(dev, num, sizeof(*drvs), GFP_KERNEL);
-> +	if (!drvs)
-> +		return -ENOMEM;
-> +
-> +	for (i =3D 0; i < mst->num_links; i++) {
-> +		struct mtk_sdw_link *link =3D &mst->links[i];
-> +		int offset;
-> +
-> +		if (!mtk_sdw_link_enabled(mst, i))
-> +			continue;
-> +
-> +		offset =3D 0;
-> +		/* Source ports -> playback DAIs */
-> +		for (p =3D 0; p < link->src_num; p++, idx++, offset++) {
-> +			ret =3D mtk_sdw_init_dai(mst, &drvs[idx], idx, link,
-> +					       link->src_base + p, offset,
-> +					       true);
-> +			if (ret)
-> +				return ret;
-> +		}
-
-[Severity: Medium]
-Can malformed ACPI acpi-scd-dp-allocation counts overflow num and cause
-heap out-of-bounds writes into mst->dais and drvs?
-
-mtk_sdw_parse_dp_allocation() stores raw u32 values in src_num and
-sink_num without bounds checking, so summing them into signed int num
-can wrap to a small positive value and under-allocate mst->dais and
-drvs, after which the registration loops write past both arrays.
-
-Neither mtk_sdw_register_dais() nor mtk_sdw_add_dai_routes() checks that
-playback ports fall in DP2..DP6, capture ports fall in DP7..DP15, or
-that DP ranges are disjoint across enabled links.  Overlapping ranges
-alias different links onto the same global DP widget and
-mst->dp_pdi_mask[] entry, while out-of-range ports can truncate dp[8] or
-pass invalid port numbers to MCP_DPN_CONFIG_B0().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
-9-1-trevor.wu@mediatek.com?part=3D10
+--6L737WsiN8n7KYhj--
