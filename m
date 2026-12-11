@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994522;
-	b=p66N8P4K/ouxDvtOpYe0DImB3ocbsxfuWlqyVx3R4+wQIA6QzBWQC/dxWoGLTxDfZSZE
-	 LJETGPTtNGbz8sB0QBS9h/SVqI9VCihtfZPLX8Gy6bQGjnQpRV1G5LaVqEfiZFidcl6Na
-	 zFy1wm73D4yc7iKWByZ6fwS/cBuoC2QaPgSBu1vdxS4N84EV8qorDCORPuWyLFoXYBN0W
-	 H/8dGaIw/KhmmogF7QUCwxPplEQp7Uj5e1JYV4D6famWvQhjM/9iEBnD/oGwEP7MN1afY
-	 IhXitHKMDRxW4cSJFLz+YIFAzNRTEAMmC5X/Icx43EJ+1JlrlJdZrpG0NeYal6K0xKQ==
+	t=1796994528;
+	b=Cbo7HQt2bpT5gJ7eRMaYUoRr1zZ/vzgxNeSA7Rov+C8lxB39rDQGLafXN0+K9RGSs8Lc
+	 S/Vs5S4Fx/19YIkBW32AJbTjt5mbWL5RKina8ZXy+NCPObsU5YpJt9L2qXjiifyndwQ30
+	 QCxNp/y8VW/O76mI/XiAEU405hwRScFZHxc3E7iXENq/e4QR9x/0ZrEZ3mOpG1a+CjX9P
+	 cT77SIo70LSit7i3HWn4eYCikXLzjRC7kjK9uWe5kwq0wIm5GFNTnunQHmsncWDX6vFcI
+	 oR03BOcVb7OSjz+bNqV8XxJXWaglWh2QMx9DvQTu1KwBge0Ea2zF2zsUZDDsywURQ2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=y6mILI8BT+7cA6ONqhJgB4yLrS5Vf0jUANK254rovUg=;
-	b=3qIF8/R8kJ5zNXvV7q1MiM8HdoIeIut3KWNXKfEx6Cw0vF5CVDZjidxpv9Tm4lT55xWJ
-	 DrJp6LDzyEowed1VcboVqQNTW8FG+nwMZGct1cFKpkKYD0dMQYo2q/vHK09caRNF7Sd+W
-	 w0U3ldHljXEgYC/0nHP3F3tA8WZZX08879g6kXN5wchhu5xvmWXPIgmr9sUu4CS/jQMG4
-	 jdO6qYhHn1xFPWzR1ukMqlnZTATQmNLvZw3DmEzIuejneO8hjTju8b2IMmghDTTca52it
-	 1rUvbqwUOu6jic95vzLilepI3vKKTkylq2yKBBDFkSda211/zy6ShdHGcPe3pGFbszA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=O6/+wHGIof3ZUOjbRtHi2enirdGwj94YzhjiLP4WtEk=;
+	b=gpHBsSL5esw1T6BxmvGBHcHJd75MWoHB5vsU4NlvC1swTGg+Jv3XQbPKzwZ6AWlfOxGg
+	 c2HHKmYE7ntEPHS7d6oCbxzQJG8oAUn0iHwgTR5u40UM1133T6kZkKJ7sYOsa0aFhPLX/
+	 oZAolU5XEj0P1tpJHAWuNNkTip0HhuKb+H7jurAPHADVaMpq2x413mB2ibKd/utdVUTNU
+	 2dy+8ZbLcTEUvsT1XcJ6u1faSTuAzWoZHliqreBhD5Dk9U8381NMzJmb1DQP4obJB/h2G
+	 kaysTTnnZcrspPg6IihxvBveUMLaCob+TmUnDuCKCFn4SKekl4yw4On+OUF5RKyN91A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcsvl1EF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcnUCoPd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF382606A31D;
-	Fri, 11 Dec 2026 13:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFC0606A32D;
+	Fri, 11 Dec 2026 13:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcsvl1EF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B83F1F0092B;
-	Fri, 11 Dec 2026 13:08:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcnUCoPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B622C1F00A06;
+	Fri, 11 Dec 2026 13:08:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994521;
-	bh=y6mILI8BT+7cA6ONqhJgB4yLrS5Vf0jUANK254rovUg=;
-	h=From:To:Cc:Subject:Date;
-	b=Lcsvl1EFHEx6+1V51eN8SxasLEwMb/V4TjOMKzLCDhISX7aqQiZeBVX/4BQvJMPDD
-	 CFg4N8oj5vg0jGlr4byaWggQuDUdAqMIUDtw29RJb9jb+mNY2oovh5yeNbhwvwQ5Zj
-	 9RUWVCOPQHFmqyvwk5Mk55L4ga4JXR8faPGVK72UBGmbb2LQjz7HiPvdp2kdbfZ4FG
-	 JaJcZkuR8qv979Sphwxzk7+7AHalZqNz7i/U2AOmsHipelPz4K2QLRztZ+IUiksLNS
-	 FzjLu6GBguBmkk11bscVBNelwl/w7ydghctTFl+NuGJWFeCqzqtormPenM4DQ2fdLs
-	 SPOx8BUCNsbgg==
+	s=k20260515; t=1796994528;
+	bh=O6/+wHGIof3ZUOjbRtHi2enirdGwj94YzhjiLP4WtEk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KcnUCoPdkKGHP/zQYk+/m6PpuzqCQCBIYJJ6iWLBq9fBRvbZFxeLQCrFbMyf4K8OV
+	 xLnevhFBwwlj+oR5/uLrSRuLj1Yh1+YnfSJqLVrrelzwebWJE3krllDLjqS+aSGFib
+	 VdH7fq8T50rrejsNWdFql0+OP66jADuLSs72S6psM4ktOrIsaLkTzmWjbvlpQLcd7k
+	 b8agHtpKX3lXj0PGTBiw5KjyZcTzpi+YCrM+D27GJkjV2szL26bS2mjm8aFM00HvtI
+	 pgsN/KMietW2JqxQ5wtjGzY7ctDhtUpJYK+TnrbNSPk1gTuRXa4xXx/angW5j9+lpX
+	 pDjMpf1G5avtA==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Daniel Mack <zonque@gmail.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
+To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
-	Karsten Wiese <fzu@wemgehoertderstaat.de>,
-	linux-sound@vger.kernel.org,
-	Markus Grabner <line6@grabner-graz.at>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Matze Braun <MatzeBraun@gmx.de>,
-	Ricard Wanderlof <ricard.wanderlof@axis.com>,
 	Takashi Iwai <tiwai@suse.com>,
-	virtualization@lists.linux.dev,
-	William Light <wrl@illest.net>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Zach Brown <zab@redhat.com>
-Subject: [PATCH 00/11] ALSA: Fix USB, VirtIO, and PCI audio issues (batch 2)
-Date: Fri, 11 Dec 2026 13:07:09 +0000
-Message-ID: <20261211130835.3757133-1-lee@kernel.org>
+	Markus Grabner <line6@grabner-graz.at>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/11] ALSA: line6: Drop oversized capture packets in handle_audio_in()
+Date: Fri, 11 Dec 2026 13:07:10 +0000
+Message-ID: <20261211130835.3757133-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
+References: <20261211130835.3757133-1-lee@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,69 +63,41 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+handle_audio_in() logs an error when fin->actual_length exceeds
+line6pcm->max_packet_size_in, but then continues and passes the
+oversized fsize to line6_capture_copy(), reading out of bounds past the
+URB transfer buffer.
 
-This second ALSA batch fixes eleven bounds-checking, URB teardown,
-message lifecycle, and buffer-management bugs across USB, VirtIO, and
-PCI audio drivers.
+Use dev_err_ratelimited() and skip the malformed packet with continue.
 
-Cc: "Cássio Gabriel" <cassiogabrielcontato@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>
-Cc: Daniel Mack <zonque@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@suse.de>
-Cc: Jaroslav Kysela <perex@perex.cz>
-Cc: Karsten Wiese <fzu@wemgehoertderstaat.de>
-Cc: linux-sound@vger.kernel.org
-Cc: Markus Grabner <line6@grabner-graz.at>
-Cc: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-Cc: Matze Braun <MatzeBraun@gmx.de>
-Cc: Ricard Wanderlof <ricard.wanderlof@axis.com>
-Cc: Takashi Iwai <tiwai@suse.com>
-Cc: virtualization@lists.linux.dev
-Cc: William Light <wrl@illest.net>
-Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Zach Brown <zab@redhat.com>
+Fixes: 1027f476f507 ("staging: line6: sync with upstream")
+Closes: https://sashiko.dev/#/bug/linux-97fadb1e-1279-45f4-911d-9b4f0f59a5c1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ sound/usb/line6/capture.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Lee Jones (11):
-  ALSA: line6: Drop oversized capture packets in handle_audio_in()
-  ALSA: line6: Reset only the prepared stream under its spinlock
-  ALSA: usx2y: Kill in04_urb before unlinking as04 sequence on
-    disconnect
-  ALSA: usb-us122l: Disallow writable mappings of read_size usb_stream
-    pages
-  ALSA: usb-us122l: Poison URBs during usb_stream_stop() to prevent
-    resubmission
-  ALSA: virtio: Constrain period_bytes to integer and bounds-check
-    message index
-  ALSA: virtio: Always refresh buffer_bytes and hw_ptr in
-    virtsnd_pcm_prepare()
-  ALSA: virtio: Synchronise message allocation and freeing with ack
-    callbacks
-  ALSA: usb-audio: Account for tx_length_quirk headers in playback URB
-    bounds
-  ALSA: caiaq: Publish cdev->input_dev only after
-    input_register_device() succeeds
-  ALSA: es1968: Guard against freeing mmapped buffers and clear runtime
-    buffer
-
- sound/pci/es1968.c            | 16 +++++++++---
- sound/usb/caiaq/input.c       | 13 +++++++---
- sound/usb/endpoint.c          | 14 ++++++++--
- sound/usb/line6/capture.c     |  7 ++---
- sound/usb/line6/pcm.c         | 15 ++++-------
- sound/usb/line6/pcm.h         |  1 -
- sound/usb/pcm.c               |  6 +++--
- sound/usb/usx2y/us122l.c      |  2 ++
- sound/usb/usx2y/usb_stream.c  |  8 ++++--
- sound/usb/usx2y/usbusx2y.c    |  2 +-
- sound/virtio/virtio_pcm_msg.c | 48 ++++++++++++++++++++++++++---------
- sound/virtio/virtio_pcm_ops.c | 21 ++++++++++++---
- 12 files changed, 110 insertions(+), 43 deletions(-)
-
+diff --git a/sound/usb/line6/capture.c b/sound/usb/line6/capture.c
+index fa98c26cf77d..f72d1be5c38b 100644
+--- a/sound/usb/line6/capture.c
++++ b/sound/usb/line6/capture.c
+@@ -180,9 +180,10 @@ static bool handle_audio_in(struct urb *urb)
+ 		fsize = fin->actual_length;
+ 
+ 		if (fsize > line6pcm->max_packet_size_in) {
+-			dev_err(line6pcm->line6->ifcdev,
+-				"driver and/or device bug: packet too large (%d > %d)\n",
+-				fsize, line6pcm->max_packet_size_in);
++			dev_err_ratelimited(line6pcm->line6->ifcdev,
++					    "driver and/or device bug: packet too large (%d > %d)\n",
++					    fsize, line6pcm->max_packet_size_in);
++			continue;
+ 		}
+ 
+ 		length += fsize;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
