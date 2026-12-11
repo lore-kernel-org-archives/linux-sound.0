@@ -1,93 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=66.45.233.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003955;
-	b=w5LR1EQRk2Ac3yXNt8MqhqS6qpyE/lh640a60Ikol4KKLbLdff0jXZ8Tz5ds4ceVrvmN
-	 ggb3spVMd8cH2trziU0ZUMmrRIGIk/n3C8wnytCUA1bS0SIo0VLIpvOdPnLQTHw4prBUr
-	 purHhHo+TUSPAJDRBMliYbhF1kPFof0+YtiHb4v3GIhjvaH8V9A/BifoEWvUzkSO16CA1
-	 tYMFB8bf3sj+jvcRt+hR8QlAwZGhonfKEML4mUcRC/ekK2Z9/DI1DOfsmofMt50P2LxGb
-	 z2FpvLIb1jM7+XV5MEtVRSlEhCkzu/w05WgcV14UzkpxCIYTgSREkwVrC6xpkHXKE4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003955;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Zone-Loop:X-MB-ID:Feedback-ID:
-	 X-NS-SCAN:X-MAILBABY-ORIGIN:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Received:
-	 DKIM-Signature;
-	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
-	b=ESEtR+cz9tiOLtU4iwmeKwocFA2NGG6AIIDTyhU+Wn/6AUux4maLbYd94GncHWGmNLfR
-	 oWKGIWuqAYllP5sRTT8rERUpJIj+7wexfGWbAPXGGgR2sl/E0Wi91XbKwSN9rpiTigmhk
-	 POmOXgfubEiGynNI1pzQbwGr1mcPF69Ae1KUDNmNsbQcCgFXt5it7P98MPaphs6NMeoe+
-	 4vMiuCCgugMvhb1kQt5Ko+wtY+BV0e1vVIJ5A1tDhZV/6MseVyZj2yxhGVlrV9yy1erEd
-	 yCeoW+mC9NzC7aOoUWzlclQgtnw1we1h0kM43euSEIBtagNdZpO4AR86dpk+zAcuYrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zoysoftware.com;
-	spf=pass smtp.mailfrom=zoysoftware.com;
-	dkim=pass header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b="UWS4ARs/";
-	dkim=pass header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=66.45.233.20
-Received: from relay2-d.mailbaby.net (relay2-d.mailbaby.net [66.45.233.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797004871;
+	b=HJXnrjQ8jj7FTq73QIAbt5lHycG2hFJV5Rh+dZRdRNT71Mfzu3QX3NMPr3LtbhYpycrB
+	 ByMkJWsBIwVqrNQSVc6e9N0equboWVDp3AHPgAPi61CizG5m3M3pEssti82YyjzOf6Gzx
+	 HLZ0Oe6+7Y8SsOuB8tHrCCfGlLvsvH/aDVocc/8eBj1Cvi0uTuu1pTDTKsQKOCZXFTeYA
+	 FBVHVcmxfgY2jWUDtXvjjnsy3MsPtqtGUCH4VNBIvm+6+u5SrUBF/XDUFrx2jfB+yJoW2
+	 vs75EvG9FPu/YHF1YQ89EXPr4honPNHTRkI6tQLtXeQBWxI8BWFCoPprzTLKW1yT47g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004871;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Eyo2Su1cq+V5Y0IcvQZyxYtZBU/uca+V9oMf5IqqTBc=;
+	b=3DJnbXIjxiA8Qr25KRXKXKjR3wSlrUix/T9CzYTAAX1r5kY6y7J4s05T/TOSUzfvocry
+	 FsHbAOLQvPT1iYvSru6pa33XNc69uy2SYx+NC3hL+oQLmoec9OXNMqR5FnHyeNhy2n9nW
+	 to0mx6JkKcAoL+abOwL6rEUtpo72rwJQDwpVRQLnmhCvS62tR1bg2wGH/SwUutdz+nQXU
+	 KSfx7x8C2WB3ubwx/dta+/XJR5EinptOM6X5890gMgUEYjIcHxwgspbebtKYRaqCbrU+a
+	 RhkfqA4Y6JZ8reFrMQTa1g4/0ZL4vdM+ukmgPn2V/zVc1AJQ1yZB5qsD36fgqSN3EyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpqDeBrR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEF8606A327
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEF8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zoysoftware.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zoysoftware.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6926B606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 16:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mailbaby.net header.i=@mailbaby.net header.a=rsa-sha256 header.s=bambino header.b=UWS4ARs/;
-	dkim=pass (2048-bit key) header.d=zoysoftware.com header.i=@zoysoftware.com header.a=rsa-sha256 header.s=s20260409331 header.b=D61MNq0E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbaby.net;
- q=dns/txt; s=bambino; bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
- h=from:subject:date:message-id:to:cc:mime-version:content-transfer-encoding:feedback-id;
- b=UWS4ARs/Ne6MZ6O7/yJnoBZM0OlQZn5NmTKxzgfNjTati1R5Pz4407BcF9wAayqhvgX5oS0EH
- wFh5v6HwWemNpFMTwFs9iU+h5PNYwtHxTs7B8ZlM5sZ0jrihigaE6WrsYj9mClGymUes73Rzigw
- oLSxwts/yA12KmB6OLEYRtU=
-Received: from mail.zoysoftware.com [162.216.112.20] (Authenticated sender: mb84774)
- by relay2-d.mailbaby.net (MailBabyMTA) with ESMTPSA id 1a265c82007000c5e1.001
- for <linux-sound@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 11 Dec 2026 15:45:43 +0000
-X-Zone-Loop: 08c6916137bbe3d271b60b1bfb4ff7743aa0a9272413
-ARC-Authentication-Results: i=1;	rspamd-cluster22.mailbaby.net;	auth=pass
- smtp.auth=mb84774 smtp.mailfrom=ricardo.castro@zoysoftware.com
-ARC-Seal: i=1; a=rsa-sha256; d=mailbaby.net; s=detka; cv=none;
- t=1797003944;
-	b=gbzOVzHD6lyByXKDpGTcgeL5oWNUZ/yNCZMFt4Pp1byr0FJkHn041Ny+0xES5DlKNdtmYQ
-	XV+1oWCkb2r8PP/ezklU4WqrXbaq2Qa1Ndg3XvzIixKIN1DaKrZ8VoKjEDS0Sm61nWvGad
-	ZWn4x4tWHoel6mN0jAHXWcQ0eIOgr2B2BijWeRdzbuaJD5M8pAssDKawcrQp5i2xPud9+v
-	a6DDY7aRHmEwlZMbGhQ5aAYwRKp5dNfsCv8mqihLj5tJha65664Tgit+Pv4WuhLRJRSbTf
-	CNPXelGBaPFIr8ZO1KeRxURKwCRidEC1WX88XLhUgbR/zB/4+Ue6SbSKwPvW/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mailbaby.net;	s=detka; t=1797003944;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
-	bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
-	b=QOxh0oravtNvU/A5+XmbffDDpLmfVz9reLVYvntmoY+70HPsRrNJODh/NSOyxxPBtuvAh/
-	noohGBWunfn9ThzCEhZUQEt6VXbOCKV7i1p39JgyrMR1LKBqo8sTbqsmBRctbmdkzZEn9F
-	y2LKWZEe5FnQ+ko3ZDVWIkIbwQszo5ahB2gHSD0shsuFlPFeOpT742RADVdg1TvLXxmWzn
-	gGkQ2ZxuN5x+x0P//S+6VD222fUm2IJKOdESBZ2P1nbV5wR0bWJLWdkMDpMMhUKv7QVsBG
-	vWKmm4S8/FHaHxbrIfBJltwoH9RJ06bBsCHKWlX2XAbw/tObHbF8ui8Mj2N6Sg==
-X-MB-ID: mb84774|zoysoftware.com
-Feedback-ID: mb84774:zoysoftware.com:587c46465b425f5d42505e5a4b59:mbaby
-X-NS-SCAN: PASS
-X-MAILBABY-ORIGIN: PASS
-Authentication-Results: mail.zoysoftware.com;
-	auth=pass (plain)
-From: Ricardo Castro <ricardo.castro@zoysoftware.com>
-To: linux-sound@vger.kernel.org
-Cc: Ricardo Castro <ricardo.castro@zoysoftware.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
-Date: Fri, 11 Dec 2026 11:45:33 -0400
-Message-ID: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpqDeBrR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300D41F01563;
+	Fri, 11 Dec 2026 16:01:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004871;
+	bh=Eyo2Su1cq+V5Y0IcvQZyxYtZBU/uca+V9oMf5IqqTBc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=LpqDeBrRqTe7qdW8NVAPLCP1sGqD4agzO9EBNgEP9ejgC2aOea/yDwzLwNo5Lifpn
+	 Mzt+U8xY9DxzmQC4q3gD9e3S3qWLeIHgTvDur3LE1o0iwfsH9rahvO+HGga2aLc//B
+	 k+eM3Z2hSzTwr7sYLOPlt4YS3uQXMT5U3U2IFa56UJSOiaGtBOUv2KF8snDJWF9rkv
+	 OO3PEqr0xO4ThVUwURbb/5WfdtUtV5pNj7w/CgX/qwHemrFPoIswXUfQJzDK85nLDl
+	 3xHVPOUNNr0ZHeDDEEcODt6VS5eaWsDDCW/w8k6nI6gTwKkNKHM5DSuIHW/jVVljeW
+	 hq/lt7Fbk0vKw==
+Message-ID: <sashiko-outbox-263897@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ricardo Castro" <ricardo.castro@zoysoftware.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
+References: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -97,112 +58,131 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received: from localhost (Unknown [127.0.0.1])
-	by mail.zoysoftware.com (Haraka) with ESMTPSA id AE9D7A8A-AA57-4904-8A3A-2882CA71BECD.1
-	envelope-from <ricardo.castro@zoysoftware.com>
-	tls TLS_AES_256_GCM_SHA384 (authenticated bits=0);
-	Fri, 11 Dec 2026 15:45:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zoysoftware.com;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From; q=dns/txt; s=s20260409331; t=1797003943;
- bh=eDnyDrwS+wfoA5I+gYk2qIMRuQHh44ChM2GWCu2JeVI=;
- b=D61MNq0EuzuPfP/4ptH4v03XnbNVJFFaBwluDNEF6R89FfiZ5fvHhFIUmpKiwC79XdxStmEqs
- lioZdE6azZSpBy1q+EeiPER9akkCwmsvagR3QLto8zD2/zMpg+qpV/X0Zmm4t24P2goJ9H1yYlx
- VSoy8JVF0MPDR2PXpBjHuJqbPcz9IqXYgPvDO+c861cnKpu7SozmHBZBEzzekjVg+DCuVKcdrv/
- TuX5aA7sLqgNSUVvwcEvmtHdMlW98/JODilzkXLjErtfTrX6DjwDmNz7VmW+jOfuXWjWKlwxxWC
- Z1JSL6LNbylgorqu3RpGHQOfKaKnPA/sFrLIOsh8ExwA==
+Date: Fri, 11 Dec 2026 16:01:10 +0000
 
-The HP Victus 15-fb3xxx (board 8DD0) ships an ACP6x audio coprocessor
-(PCI 1022:15e2, revision 0x63) whose DMIC is enabled by the firmware
-(_WOV returns 1 under the ACP ACPI node). On this board the Pink
-Sardine stack (snd_pci_ps + snd_soc_ps_mach) registers the DMIC PCM but
-captures invalid, non-audio data, while the legacy Yellow Carp PDM path
-captures valid audio. The WOV/PDM register block is identical between
-ACP 6.2 and 6.3 (offsets 0x2C04-0x2C60).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ASoC: amd: PCI probe race between snd_acp6x_probe() and
+  snd_acp63_probe()
+- [High] ASoC: amd: pci-ps does not yield ACP rev 0x63 to
+  snd_acp6x_probe()
+- [Medium] ASoC: amd: yc: missing ACP_ZSC_DSP_CTRL programming for ACP
+  6.3 D0/D3
+- [Medium] ASoC: amd: yc: routing ACP 6.3 to yc breaks platform
+  separation and ps stack
+--
 
-Add a DMI override so the legacy YC PCI driver binds on this board, and
-add the board to the Yellow Carp machine driver quirk table.
+commit edf5cb55cf8ae6f4d519c14d7cde6418c67fde93
+Author: Ricardo Castro <ricardo.castro@zoysoftware.com>
 
-Tested on: HP Victus by HP Gaming Laptop 15-fb3xxx (8DD0),
-Ryzen 7 7445HS, kernel 7.3.6.
+ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
 
-Signed-off-by: Ricardo Castro <ricardo.castro@zoysoftware.com>
----
- sound/soc/amd/yc/acp6x-mach.c |  7 +++++++
- sound/soc/amd/yc/pci-acp6x.c  | 27 +++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
+This commit adds a DMI override in pci-acp6x.c so the Yellow Carp PCI
+driver binds to ACP revision 0x63 on the HP Victus 15-fb3xxx, and adds
+the machine to the Yellow Carp machine driver quirk table.
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 96b0bfe..f7821ef 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -675,6 +675,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb2xxx"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
-diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
-index bacbfc5..e0b0a7e 100644
---- a/sound/soc/amd/yc/pci-acp6x.c
-+++ b/sound/soc/amd/yc/pci-acp6x.c
-@@ -11,6 +11,7 @@
- #include <linux/delay.h>
- #include <linux/platform_device.h>
- #include <linux/interrupt.h>
-+#include <linux/dmi.h>
- #include <sound/pcm_params.h>
- #include <linux/pm_runtime.h>
- 
-@@ -141,6 +142,26 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
- 
-+/*
-+ * ACP rev 0x63 (Phoenix) machines are normally served by the Pink Sardine
-+ * stack (snd_pci_ps + snd_soc_ps_mach). On HP Victus 15-fb3xxx that stack
-+ * registers the DMIC PCM but captures invalid, non-audio data, while the
-+ * legacy Yellow Carp PDM path captures valid audio. The machine firmware
-+ * enables the DMIC (_WOV returns 1 under the ACP ACPI node). Take over the
-+ * device only on the systems listed below; the WOV/PDM register block is
-+ * identical between ACP 6.2 and 6.3 (acp6x_chip_offset_byte.h vs
-+ * include/sound/acp63_chip_offset_byte.h, offsets 0x2C04 through 0x2C60).
-+ */
-+static const struct dmi_system_id acp63_pdm_override_table[] = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
-+		},
-+	},
-+	{}
-+};
-+
- static int snd_acp6x_probe(struct pci_dev *pci,
- 			   const struct pci_device_id *pci_id)
- {
-@@ -165,6 +186,12 @@ static int snd_acp6x_probe(struct pci_dev *pci,
- 	case 0x6f:
- 	case 0x62: /* RPL */
- 		break;
-+	case 0x63:
-+		if (!dmi_first_match(acp63_pdm_override_table)) {
-+			dev_dbg(&pci->dev, "acp6x rev 0x63 not overridden\n");
-+			return -ENODEV;
-+		}
-+		break;
- 	default:
- 		dev_dbg(&pci->dev, "acp6x pci device not found\n");
- 		return -ENODEV;
--- 
-2.56.1
+> diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+> index baf2baeb99524..b7a9041742239 100644
+> --- a/sound/soc/amd/yc/pci-acp6x.c
+> +++ b/sound/soc/amd/yc/pci-acp6x.c
 
+[ ... ]
+
+> @@ -141,6 +142,26 @@ static irqreturn_t acp6x_irq_handler(int irq, void *=
+dev_id)
+>  	return IRQ_NONE;
+>  }
+> =20
+> +/*
+> + * ACP rev 0x63 (Phoenix) machines are normally served by the Pink Sardi=
+ne
+> + * stack (snd_pci_ps + snd_soc_ps_mach). On HP Victus 15-fb3xxx that sta=
+ck
+> + * registers the DMIC PCM but captures invalid, non-audio data, while the
+> + * legacy Yellow Carp PDM path captures valid audio. The machine firmware
+> + * enables the DMIC (_WOV returns 1 under the ACP ACPI node). Take over =
+the
+> + * device only on the systems listed below; the WOV/PDM register block is
+> + * identical between ACP 6.2 and 6.3 (acp6x_chip_offset_byte.h vs
+> + * include/sound/acp63_chip_offset_byte.h, offsets 0x2C04 through 0x2C60=
+).
+> + */
+> +static const struct dmi_system_id acp63_pdm_override_table[] =3D {
+> +	{
+> +		.matches =3D {
+> +			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "Victus by HP Gaming Laptop 15-fb3xxx"),
+> +		},
+> +	},
+> +	{}
+> +};
+
+[Severity: High]
+Does keeping acp63_pdm_override_table local to pci-acp6x.c leave
+snd-pci-ps claiming PCI revision 0x63 first?
+
+Both snd_acp6x_ids[] and snd_acp63_ids[] in sound/soc/amd/ps/pci-ps.c
+export the same PCI modalias for 1022:15e2, and snd_acp63_probe() still
+unconditionally accepts ACP63_PCI_REV (0x63).  When both drivers are built
+as modules, snd-pci-ps can bind the device first and prevent
+snd_acp6x_probe() from running unless snd-pci-ps rejects the overridden
+board or the selection is coordinated through sound/soc/amd/acp-config.c.
+
+Matching DMI_BOARD_NAME "8DD0" rather than DMI_PRODUCT_NAME alone would
+also avoid matching unrelated 15-fb3xxx board variants.
+
+[ ... ]
+
+> @@ -165,6 +186,12 @@ static int snd_acp6x_probe(struct pci_dev *pci,
+>  	case 0x6f:
+>  	case 0x62: /* RPL */
+>  		break;
+> +	case 0x63:
+> +		if (!dmi_first_match(acp63_pdm_override_table)) {
+> +			dev_dbg(&pci->dev, "acp6x rev 0x63 not overridden\n");
+> +			return -ENODEV;
+> +		}
+> +		break;
+>  	default:
+>  		dev_dbg(&pci->dev, "acp6x pci device not found\n");
+>  		return -ENODEV;
+
+[Severity: High]
+Can snd_acp6x_probe() and snd_acp63_probe() race to bind the same ACP
+0x63 PCI device on HP Victus 15-fb3xxx?
+
+snd_amd_acp_find_config() returns 0 for this board, so both drivers pass
+their config check and accept revision 0x63.  On modular kernels where
+both drivers load in arbitrary order (or if CONFIG_SND_SOC_AMD_PS=3Dy and
+CONFIG_SND_SOC_AMD_ACP6x=3Dm), snd_acp63_probe() wins the bind and leaves
+the broken Pink Sardine stack attached without manual blacklisting.
+
+[Severity: Medium]
+Does routing revision 0x63 through pci-acp6x.c drop the ACP_ZSC_DSP_CTRL
+programming needed for ACP 6.3 D0 and D3 transitions?
+
+Commit 25cd677636d3 ("ASoC: amd: ps: add ZSC control register programming
+sequence") clears ACP_ZSC_DSP_CTRL in acp63_init() on D0 entry and sets it
+to 1 in acp63_deinit() on D3 entry so ACP 6.3 can enter its low-power
+state.  acp6x_init() and acp6x_deinit() never touch ACP_ZSC_DSP_CTRL,
+which can increase idle and suspend power consumption on this laptop.
+
+[Severity: Medium]
+Should this be fixed in sound/soc/amd/ps rather than reintroducing
+revision 0x63 into the Yellow Carp driver?
+
+Commit 37bee1855d0e ("ASoC: amd: yc: Revert "add new YC platform variant
+(0x63) support"") explicitly removed case 0x63 from snd_acp6x_probe()
+because revision 0x63 belongs to Pink Sardine.  The main PDM-related
+difference between the two drivers is that acp6x_init() writes 0x03 to
+ACP_CLKMUX_SEL while acp63_init() stopped doing so in commit a4d432e9132c
+("ASoC: amd: ps: update the acp clock source.").
+
+Diverting the device to pci-acp6x.c also drops ACP 6.3 wakeup enablement,
+ACP_ERROR_IRQ setup, and ACPI DMIC probing, fails when
+CONFIG_SND_SOC_AMD_ACP6x is disabled, and changes the ALSA card name from
+acp63 to acp6x for userspace UCM matching.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211154533.2088=
+52-1-ricardo.castro@zoysoftware.com?part=3D1
