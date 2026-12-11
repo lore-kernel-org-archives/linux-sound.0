@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008353;
-	b=pphs7OcblRelvK9JxHL+biWRy5sKE56wqWNajKfUE1ZrqFHpFJnitUqkwe801C4AHfrR
-	 cF8ejU7l03aWSWa/+45VZkJk4XsQe9/p2TvARw5ypsYWoYlQ0xmIxiw9VZ9O9mIIMNqH+
-	 6xBKvzVVCP8TaqDD/Mj1Fpoac0M4gib29AXVAdyezaJzX4tO7ts6QtrMtBaJb8X13PZ8i
-	 g+bIF2R1V8LlUvRH5iTu2yMNVCfbci5zKdPoFzJnk3rh5iT3bPsGA87M1aZETmGppRnsN
-	 iysBreASr+XP1LLCvULtyXl8TARX5hQ7rEyl16Gnnzqp1nydoNNd1N69r26kLoMxIGA==
+	t=1797008780;
+	b=jbUdO0y/hj1yZfy9q24nfNPULL8U5A/m2Lq2/F6OrY+LrMx6S/FYVa6SkSlLW09kWAvW
+	 sQaepTX3Kk6yz+/fh9E4qjhRWgxNXvgnbDsu/NoBvNjU0jm0gcp+JC2zqak8qaLHkElQR
+	 Dd6vqBXyLLbpubtI04bQjbheqFfk45LWCjQNt1apPJcsVj4d5hf9XfYltMzZ71wRbumEi
+	 3UjTzYeZr97WwWrkBESbXEdXaciZ2B3GIE152JyziUf4AW194wWSa/B8HxP+9nYVAAtXJ
+	 29CBtPXH2Xx55/JL2JyHnYkkYmvPrA/jhapmRFl43ArUgyKv5KoIPP3OxCR6vOl41kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008353;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bGCfwWAvxBkMSA2zFzdD8viu7AJltKJ1uZf6dO7s7nQ=;
-	b=MtIVCTuX5r1aFURtpqEnINPMxduujyrY4bWwYKAplUSlsQxsQDNoyEE/bp+g8n0X54u2
-	 zk5TSKrWySASyk3i663CtmstMfxZEBfk7OwK0Q7G9jDZY40EAI29kYCu6NccmwlC+rO0h
-	 qUrlFOg+RuQemKWvgire6vx0BY87osdZhVUSVmSRzri4ZrRD9IH+8Hz65RhtE8xP1WdgR
-	 phtYEFabSwsNhmA6Ag9wUJ3VeDdL/gawdkLitiu6bSr3tjA8qh448jGLwma+nE70MPylS
-	 wF70MxJzGcnBnJdkZfe5wkZpalcGJHKEdZ0Dke5aim6ZRd4xbN/0y9WC1Kgoiv+yYig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
+	b=bUsN3oCRPoyAx2aUAu9Mksa2Zja+RY76/HaL4wud0JWzen44pPTBTvHhkCMHu9y8rGwd
+	 hqu1pWIk8Ca5wxJ8l9+L90m4ws0OYisoxc/dsQtTo6omo2wM1xOXBuQDieuqnwUjRERve
+	 eecZTcJyMinGFAgyykAPZC5Hrn2Vo/yO4KgllYmPuU3Hc8WqABzPtqmtClZe9SNIMekb+
+	 x0qV0zOUlBwBh1CmYwUNR07DpA2+/t5Ks2wLuyKzGHcsqd7wvtXsiVuPFbM6HssfQndur
+	 NSMYrt21HWTWDs70TS8ml/zQnnp/1Avm0FkS3TJAIjDXqvENw29OKBCBYWaLAR4lLAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=Lnkhs6yM;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b="mcVcJZ/G";
+	arc=none smtp.remote-ip=80.12.242.72
+Received: from smtp.smtpout.orange.fr (smtp-72.smtpout.orange.fr [80.12.242.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C67606A32D;
-	Fri, 11 Dec 2026 16:59:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C67606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B6606A33E;
+	Fri, 11 Dec 2026 17:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5B6606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=Lnkhs6yM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1797008341; x=1797267541;
-	bh=bGCfwWAvxBkMSA2zFzdD8viu7AJltKJ1uZf6dO7s7nQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Lnkhs6yMOsN2HbWdjo51mbPtLUHmqi9sKt136Vm0o88Z0oP6wrpLP3oy1kbfyR+W7
-	 55B9Fy4cxz3ohAenQwIlbLa289nEpkLXIFi6fbRGA1M/EaZZ9pqr9kx4sS6Usnk/yi
-	 5H5dd6loKYUGv4ambxkvWfeQIKc0kUUyBDb94hcOLULEGDpBgaJIp/8Pqvuv3HkQLM
-	 xpbOlxVzM0d4aDJzULbbjShPzIgb1ym4M/llK9RZYpGREyY9JaCe/K+IARRqBg5OtI
-	 lXbSxXfREAz8IEASTwTrwjMfp8aK+xelFWdXXpKuumgAWxFDRIFNpULHjVEXEIw1Zq
-	 dzlMVGEclIxLg==
-Date: Fri, 11 Dec 2026 16:58:55 +0000
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, Mark Brown <broonie@kernel.org>
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Subject: Re: [PATCH v5 16/24] ASoC: qcom: audioreach: add speaker protection mixer controls
-Message-ID: <79979f99-077b-4be8-9dbb-e14cbec5e725@dawidwrobel.com>
-In-Reply-To: <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com> <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: f64fe23209ebf22a8d3f2c5a87336b8413f0088f
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=mcVcJZ/G
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id c44QxmnwFxvp9c44QxQ8pm; Fri, 11 Dec 2026 18:06:11 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797008771;
+	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=mcVcJZ/GqpvMvVODi111YRco5L2EfrY6J6sY7B9Uazs7zJt372zQ1fbtVTU3t2Y3M
+	 W/qp4Bhb6yuRflxVuxeWzH6sf0uAI6Z7cJR18HxkGE5EyP2pky4odrTJBTCmRlQkLN
+	 pZx24WSXYsOBeEd+WK0iepen5Vfhm7xwEVRxIyTASBCO42vGB6P74L6oGtBh1Leply
+	 liUht7XQo0071rnVuboEjnOnxaLsYrff2LUzRgj0f+DX4nJLIEm/7reGUSFX0d44ys
+	 F3lf9rQbxs+8hHdGJRdvmIF5hi0WYAeltyEceYkD7BqvcegXMCKkKPc77i2MfKgRep
+	 iXzxKauvjwYPw==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Fri, 11 Dec 2026 18:06:11 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Andrei Simion <andrei.simion@microchip.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
+Date: Fri, 11 Dec 2026 18:03:30 +0100
+Message-ID: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,43 +77,61 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 4.12.2026 12:30, Srinivas Kandagatla wrote:
+'struct snd_kcontrol_new' is not modified in these drivers.
 
-> +/*
-> + * "Speaker Protection Operation Mode" is read-only status. Enter
-> + * Calibration via the "Speaker Protection Calibrate" trigger instead,
-> + * so a stale alsactl state file cannot flip the DSP into Calibration
-> + * and nothing can leave the system stuck there.
-> + */
-> +static int audioreach_put_sp_op_mode(struct snd_kcontrol *kcontrol,
-> +=09=09=09=09     struct snd_ctl_elem_value *ucontrol)
-> +{
-> +=09return -EACCES;
-> +}
-(...)
-> +static int audioreach_get_sp_r0t0(struct snd_kcontrol *kcontrol,
-> +=09=09=09=09  struct snd_ctl_elem_value *ucontrol)
-> +{
-> +=09audioreach_get_sp_vi_r0t0(ucontrol->value.integer.value,
-> +=09=09=09=09  AR_SP_R0T0_CTL_COUNT);
-> +
-> +=09return 0;
-> +}
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-Cirrus in their cs35l56 calibration control code also that it should
-also prevent restoring stale data from asound.state, i.e. for the same
-reason you made audioreach_put_sp_op_mode read-only, so=C2=A0their
-CAL_DATA=C2=A0getter returns zeros and the real values are exposed through =
-a
-separate read-only CAL_DATA_RB control (32172cf3cb54 ("ASoC: cs35l56:
-Allow restoring factory calibration through ALSA control")).
+On a x86_64, with allmodconfig:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  32739	  11424	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
+  25972	  10416	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
-Doesn't this also affect you here?
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  33507	  10656	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
+  26260	  10128	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
---=20
-Regards,
-Dawid Wrobel
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+---
+Compile tested only.
+---
+ sound/soc/atmel/mchp-spdifrx.c | 2 +-
+ sound/soc/atmel/mchp-spdiftx.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/atmel/mchp-spdifrx.c b/sound/soc/atmel/mchp-spdifrx.c
+index e37470165717..761ae02fdddc 100644
+--- a/sound/soc/atmel/mchp-spdifrx.c
++++ b/sound/soc/atmel/mchp-spdifrx.c
+@@ -884,7 +884,7 @@ static int mchp_spdifrx_rate_get(struct snd_kcontrol *kcontrol,
+ 	return ret;
+ }
+ 
+-static struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
++static const struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
+ 	/* Channel status controller */
+ 	{
+ 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
+diff --git a/sound/soc/atmel/mchp-spdiftx.c b/sound/soc/atmel/mchp-spdiftx.c
+index 0406a11caf7d..cce01e9e2c22 100644
+--- a/sound/soc/atmel/mchp-spdiftx.c
++++ b/sound/soc/atmel/mchp-spdiftx.c
+@@ -664,7 +664,7 @@ static int mchp_spdiftx_subcode_put(struct snd_kcontrol *kcontrol,
+ 	return changed;
+ }
+ 
+-static struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
++static const struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
+ 	/* Channel status controller */
+ 	{
+ 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
+-- 
+2.56.1
 
