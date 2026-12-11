@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962498;
-	b=gjb95FRBzajQEkULpfLGPB8Ea7fhd8FDe6856JDjOtca5GB1L2MVL2fDZ84LUkBUDjmZ
-	 L9fyupkjcxCz4kQkjUpPgooLD5j/aQlcJsEmcuSLBEFZLJdkOSlg/oIdYyN/ozEK6Lv/8
-	 XIZ1lTV8aNggNxohfbsW1WpQq5pldk+L5dp81wpSSwa08FdFHWm5IquqjcIoSyVbLZs4x
-	 C8m7HMhfUJW5vBlMQ3F+XuSXny5YqFUxz6siz7zpc97Mtg8K1cDAFAJw+zwb7HEyFmWSa
-	 +tqA4aEpE8TyAKGj3OgsV+CmrGUEABi5V7sqe1VS9eb5tLgoGwAJsNEkDUA+iNN0oRw==
+	t=1796962556;
+	b=IQpumnMo+WvUbLai6507WnmihBtezPMUWhNOfcz0jAg/wW2LmeuEgAcifJk+LmgjGCM4
+	 UyIst/AaWB+dygtu+o1iryGgrNWXXQjXz3hliZCbkgYE4VM22i9Tn8I0if2lzKZdebU5G
+	 yc4eHT1bXTTIwzmfgf0PHTouc2V+4RVGv5wRVSCbXgo38IaEOx2+oy+K4/6zMkoFylidl
+	 75puoyUy5zxaHnl+ebha++nxnHqnxr6WlANmvrKwus5adi/ctZMnLJlSVzbaqtm90YW9z
+	 DzagQCRaXPfhlYNEnOh8WfMpFbjEGQHef/834qE6b/t9L8XecCqMnaEhP+ZJqrEc88g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962556;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
-	b=uywgdwz4eTftugIXn0gQs1xY1xLtYww+6tWtIMkMKp4SkZwiG8y4AVHwz9KjuC040jGY
-	 hqN4l4BHzRulNxgknvNlYQSgp2N1n+QxHQ5CAEHisbyoEfBkkQrnuJaBjD+NYRMUgeA93
-	 MxAL5d0h5J3+he+P1vEvLephAA6iCvNTORuEIFglNEP7e5rGsq47Z9MIRXTjbV+eUMO4J
-	 m/nOn9wmBPBkdDB0uZKFU9gxOI3a/2hg4ZHbJwDnlFTp2bRjvvt4ZL4nyyciVOvVSLdra
-	 XcVr+qlEe4WlgOmR/aHjstalH9F4RD1/2qJRGd2ymhNOi2Gf0H35nMo9gX2kxdcs9NQ==
+	bh=Zo1T087LHdi67yL4VzMRYeupWnALhPxHZ9AMTeLUTZ0=;
+	b=vgxwmh9pbiTAnE2bcT90qxH1S4N7nnLeeTQdZVd5cXQmktSzPwNh1g23EOQC7gbCaMZU
+	 GYMm4ccX/5Xsf4W4P/xVFcny65qGnENa38m7+kKV4pJYRHlwcrAehpDjssY7YUGbS+ef5
+	 lDbTTp7DzyizhMonTGw+vZ6JCgeSIqYJQXAhe7cPQ4Alo+ojCIg4Fsuj1W8Rr4bR0g12d
+	 c5AkGMjUSHVUjKDUBlE6OQBLYJKtuy6jH9lYTbiZujHkKMx+JDJi37tFX+WMmM0gSMQQ3
+	 cYAhxXNkDzmFb/8n9pCdK9m4NSNuqgx/RInPi+Ps0zl7mqAaViJsk3Nkc7lYh8eNMEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAzYxKC3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E20606A31A;
-	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA465606A31A;
+	Fri, 11 Dec 2026 04:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422031F00A04;
-	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAzYxKC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969241F0093B;
+	Fri, 11 Dec 2026 04:15:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962498;
-	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
+	s=k20260515; t=1796962555;
+	bh=Zo1T087LHdi67yL4VzMRYeupWnALhPxHZ9AMTeLUTZ0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MbsuXvkWUvbuAcDZhRRUbCO/mnfJNo+TrYJps8JTBqVHx2qMK1dvHv5emZZvuxzA+
-	 8Jxz3Qnp2hPDRtOfuZrt7rsKRZiKRWWi5uHceQLRn5kh2C95IkOdUdEP+F/tmyJiB/
-	 BILNOSW1glkzRNuVy5YnYKw5k5bWFlYt9R/l5Nd9bdFsm4rQ/bjbCHrquyA4mH5WZE
-	 JFfxj2iZQR6IcR1BNia2nfRmsH+dZqR6j+oH+K/YS2BCT4h2xIeQkkcOo5/nTMzVo2
-	 LFUg60AjDWHk1JGnyCqAlEbqY3d+Qj0lko4BzXrQj5lz35+HzNJWguAOKnp5LqxM3u
-	 Zcs8PhGAbbHlA==
-Message-ID: <sashiko-outbox-262561@kernel.org>
+	b=AAzYxKC3H4Xh0fzzUQYV/e2C9+di7y9x1EuL4K1eYAElJC6T6xs6m2XnuhSVOrxaT
+	 jkTZlgB5D81AjRDtUbLsh6QPCC0O0cS6tKS4Ms1DTxt5uxw/8BIJzrzotd5xngXns5
+	 FYlJTghzukmAH4eMX5uvOOEhQ8nVhW1l6lYsAsy0GhIneG/t51qL1QYbmyyCZ1V+i7
+	 OA3TSwhDEczlcI+PySc1viVRBWtGqIj+meFHcg1km/pYAMF/v9MFE20b4wd3YKGWua
+	 iDqY4hEppbp05I5iKcCfiUGs9E9+Y5J3NPQO0vj5hL7uSIl1vUQgPPhx138YHTYKCp
+	 YVEuo+vnTriYA==
+Message-ID: <sashiko-outbox-262564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select
+Subject: Re: [PATCH 09/10] ASoC: codecs: aw88461: keep the stop error paths
+ uniform
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261211035836.2233433-10-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
+ <20261211035836.2233433-10-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,45 +61,94 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:14:57 +0000
+Date: Fri, 11 Dec 2026 04:15:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: aw88461: dropping select FW_LOADER breaks probe via
-  stub
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: aw88461: aw88461_probe() fails on absent optional
+  dvdd-supply
+- [Medium] ASoC: aw88461: aw88461_shutdown() leaves active amp powered
+  without reset GPIO
 --
 
-commit 3a09e4973a3ddda0e1027b237ccaab220684c442
+commit 8b08cbf1caea3444c47c95291758f53f53ba63c5
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-ASoC: codecs: aw88461: drop the FW_LOADER select
+ASoC: codecs: aw88461: keep the stop error paths uniform
 
-This commit removes the FW_LOADER Kconfig select from SND_SOC_AW88461.
+This commit replaces the inline aw88461_down() error returns in
+aw88461_stop() with a shared down label and renames the aw88461_fade()
+parameters.
 
-> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-> index f4f21560e5a3b..9d8a35405c92d 100644
-> --- a/sound/soc/codecs/Kconfig
-> +++ b/sound/soc/codecs/Kconfig
-> @@ -679,7 +679,6 @@ config SND_SOC_AW88461
->  	depends on I2C
->  	select REGMAP_I2C
->  	select GPIOLIB
-> -	select FW_LOADER
+> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+> index 7dabe5e8242f6..8b8b1b3e35adf 100644
+> --- a/sound/soc/codecs/aw88461.c
+> +++ b/sound/soc/codecs/aw88461.c
+
+[ ... ]
+
+> @@ -229,26 +230,30 @@ static int aw88461_stop(struct aw88461 *amp)
+
+[ ... ]
+
+>  	ret =3D regmap_update_bits(map, AW88461_SYSCTRL,
+>  				 AW88461_AMPPD | AW88461_PWDN,
+>  				 AW88461_AMPPD | AW88461_PWDN);
+> -	return ret ? aw88461_down(amp, ret) : 0;
+> +	if (ret)
+> +		goto down;
+> +	return 0;
+> +down:
+> +	return aw88461_down(amp, ret);
+>  }
+
+[Severity: High]
+Does aw88461_probe() fail on boards that omit the optional dvdd-supply?
+
+Earlier in this series, commit "ASoC: codecs: aw88461: support boards witho=
+ut
+RSTN and a default image" added this check:
+
+sound/soc/codecs/aw88461.c:aw88461_probe() {
+    ...
+	ret =3D devm_regulator_get_enable_optional(&client->dev, "dvdd");
+	if (ret)
+		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply=
+\n");
+    ...
+}
+
+When dvdd-supply is absent, devm_regulator_get_enable_optional() returns
+-ENODEV rather than substituting a dummy regulator.  Because the binding on=
+ly
+requires dvdd-supply for awinic,aw88261, probing fails on any awinic,aw88461
+board without that supply; ignoring -ENODEV (ret && ret !=3D -ENODEV) would
+avoid breaking probe.
 
 [Severity: Medium]
-Can dropping select FW_LOADER break aw88461_probe() when CONFIG_FW_LOADER
-is built as a module or disabled?
+Can aw88461_shutdown() leave an active amplifier powered and unmuted on
+boards without a reset GPIO?
 
-In include/linux/firmware.h, request_firmware() is guarded by
-IS_REACHABLE(CONFIG_FW_LOADER) and otherwise compiles to a stub returning
--EINVAL.  With CONFIG_SND_SOC_AW88461=3Dy and CONFIG_FW_LOADER=3Dm (under
-CONFIG_EXPERT=3Dy), the driver builds without warning against that stub.
+Earlier in this series, commit "ASoC: codecs: aw88461: support boards witho=
+ut
+RSTN and a default image" switched aw88461_probe() to
+devm_gpiod_get_optional(), so amp->reset can be NULL:
 
-Because aw88461_probe() -> aw88461_load_profile() requires
-request_firmware() with no fallback, probe fails with -EINVAL before
-registering the ASoC component and leaves the amplifier unusable.  Keeping
-select FW_LOADER prevents this, as FW_LOADER has no depends on constraints.
+sound/soc/codecs/aw88461.c:aw88461_shutdown() {
+	struct aw88461 *amp =3D i2c_get_clientdata(client);
+
+	aw88461_cancel_work(amp);
+	guard(mutex)(&amp->lock);
+	aw88461_reset(amp);
+}
+
+When amp->reset is NULL, aw88461_reset() calls gpiod_set_value_cansleep() on
+a NULL descriptor and returns without doing anything.  Because
+aw88461_cancel_work() disables start_work without running aw88461_stop(), t=
+he
+output stage stays powered across shutdown or reboot; calling aw88461_stop()
+(or aw88461_down()) before aw88461_reset() would power it down over I2C.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035836.2233=
-433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D4
+433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D9
