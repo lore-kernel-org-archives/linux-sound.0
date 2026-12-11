@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030770;
-	b=tlDcR2FBSVuiMmh0VSrRd5qn3S60out7HjhYA1B36BxvjHNeRnKLxuu1m9ybLFhxosZS
-	 5YwdNtky1zy6eujwMi6WzNVngYtA+QkmJePnDbIOolhrkeQmyZoyHiji/sM8QGit33Mkp
-	 12qJ0829LzCiKOjCKfEuUCEFM1cHxx1qntFmN+FbdzcWG92/ao7+djVfPAhjRP91XZkO1
-	 71zlzoAhp6fCt0BNGNW1MvsDODlrhcaLUYYpG6ARLl8t/6QLvKMH+kOi4L3ZfuU084zr7
-	 BPVLiSOj9VfK2LGCp7g/LvHJooLl4qAmv0q6ocPOJjYR7IAaVgoG9QmziNJXlIceE3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030770;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
-	b=1vzyMhsW+aBbOOLruYsHR9nyPRz2YUKoAKoFTN4cgZOXTJORcWSJRNTha94lD9utRMgi
-	 m3pa8dXkKO12e5BYL8TlMbsAFrtzkQ5IZHQgf7tN1hkCRRvucsv28/7lJPir6j7bpKNao
-	 mEQr232Y3zIful+X6ydUUWCjGHuMCNCcXP2wCllpaSgcztotjJla6Z5RdSswX7nrDTJ2/
-	 h869CBLun+FjVy15dVkL9iJ6Vx8c9G6z7JM/Njho5zIpJqBjqsaHOecp3GF8GfEIlU9nj
-	 z9EbzpbMBt06E1rl2O09foNqin3m0jPG6KPJRj/eKBPdVKz3YmMqCPGsxqXl2X+BxRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="MxOoiFs/";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797031815;
+	b=GkL3SaG4OWQ1ri6D7OkqRKD2/AQ3qph8pN9ATq2eBvervz4a/8BCGDq+MoTkNz9VAP7Q
+	 Y72r/J2Zhe4a5cUxcTNiW2B8FZLqyVFlXSt7nTncTQN4piXBytn8qLqtpVwxeaOsuVj5U
+	 d/Wx+LJrvS3InA4moe7abi9wbE8jHOcQGBGvTYYAO4ElBmzYEPTbu5xTY+TNbsopVbu6y
+	 ONbXE2ehMJsZ0/yV4Qb97uJEK3/Tg8AUdD0NCKZmc5cN6aWHrhjaCDbWkUVk6NCNhseKi
+	 DncFiKjwm0xG3NRh3JIVtV7TCnXdJpk8srONqifO+NQup7uHaK/2kcCgMADoWO+YR0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797031815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:MIME-Version:
+	 X-Received:Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
+	b=oPl/jyCFWhKq70ERQfM+DroeZwl/rSKSqJK6Wkh1p9gWcE3JpFH/0hPQH9lFi/tGKK0W
+	 ZXdCUG1ZW52BuKcUfWOxap3dfP32+/zPNE6MPb7N+WULQFe2DquUFNLSNuDdENnsbQeVQ
+	 6PUbwCpye7TiUIDBgVdud1O3JqKN9/9FH1WqmKFknV4Hk9cJqFOrn/EWlQGnV7gwjc89F
+	 dbOrLB1TsC1Os+X3vb5DRvXH7+amWmEsn8rfY8td1vp6K53ksGY+MuIPZnIK6ZfFci+lO
+	 gcrIYoE9hoy26F8O4bYI+wDFLivWkCJEUk2cz18WyWNuZG2ziLlz+Rwex2d4+zQ2FEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nX+jAkJk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AC0606A31A;
-	Fri, 11 Dec 2026 23:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD94606A31D
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 23:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD94606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MxOoiFs/
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 20A1053400D5;
-	Sat, 12 Dec 2026 00:12:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797030761;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
-	b=MxOoiFs/QKf3YYqWeiPYYj2RttdiRxANjIC8MtfF+sByd2Bv2roI7CHRF55lVC5ehpOMY1
-	/lPZ4fi0tT54ptyDTsBq9c7FrXLA3KgXyEAvj8sWDCfJTEKVBKA390O43uYyW2FyP26xj9
-	LUtWMTz7yG96ICsPp85BddwLZq75qf4=
-Message-ID: <aec5ac31-fadd-49fa-bb51-7f29a71f7110@ixit.cz>
-Date: Sat, 12 Dec 2026 00:12:40 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nX+jAkJk
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-677d35fd1d2so1629275d50.1
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:30:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797031814; cv=none;
+        d=google.com; s=arc-20260327;
+        b=el+5q+7ovauqj44GprTz11rj2YXW5VeczmnFUl1gnK3hpEaoDx2HVb7N5vFb7wShdM
+         h318HaF20RsLtapU/46l9ppAIz62wNrihZzmZI4vENdKuHJv3JixI5IIfqJ/1CevnIfn
+         vEjlNKl6p/k8KSF2n2rrJVsGGiqQyGhbb4vmaEbl2P5cWkXfPNSdzm6/5E17RNNEeI6m
+         PbUO15I9/iKVmEdEyHCxA3qGLFRQRE38KrYHQOiU6t+o4CnPBXFAXA6Z5s48zOF35kzX
+         68LSc/9d4LJ44aE3A4eViAn+4R8JJXqsEh7DMpJCbkM5V+iBZJX0m0Gy3HUPlOrE7y0X
+         4leg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
+        fh=ikFOYs7xly9k7fvPjYJQ68Sc8ee3AfKkQV3kfaFJfHY=;
+        b=ldT+O5zSKZsS5zkp0LPlf60jTTqy93M+w/1wG9dKjrgxBnCSLBdYImBlB1fyEWx2mb
+         +S1Q8QoEA1SFLjIeesbbOhljFGiDwQSr0YvwQIH/YzqE3j+tVJbT+yRntv16DF6fIaTK
+         tHJchByYtvldJ6GkJtbCC1FDwX7U3+DyLTxvbTX/bcuvpK8Rdl0uyy4fJvjhOmWwhoc/
+         b4GtXkl/7TBCXV258YLs1bbQ0/xG/pnw6AfaTpe0wzmIsxyZTYwqqaXGtr0syU8HCafH
+         0OTmUKKwx21UVz+pNRP/A47eeRXBWMXX3UwmhEDgbFMeR7pUV35+55RyjWj0NellN2fo
+         7EiA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797031814; x=1797636614; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
+        b=nX+jAkJkssR08WdHRfmCueCyZN79/Fwl6ifL1WOzrXZhBGz1M3qYu2ku2T0Ckp2vXA
+         XofMO5gMiVK5Xjb6rxDunrvA4SmnljO4sKIR6hOa6AVW1mMFhN5cXeIEoXusNpP/eS9r
+         BNyRbnAOdL0wN9vF1dgvrG/Uvx0PZ5+NOn81XEugjY6oeah9IveIFGSva53JodhBS9xE
+         aw0NXYLMR5WxMTFgNBDFwwADNcGnD/mzFJ4aG5PsDsjTL8HPxfo2AU8MNMZs5MDZti7z
+         ofI93AiqA+6PL7APGhJC1cTvY0g/VKT7ZRSY3jxm3H0guT/Id57k5wbySXA8oVFUmpeT
+         Ow1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797031814; x=1797636614;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
+        b=UnxurMQYwiz4f5i02kOZXzgSz9IgTKNfqjQmzfAxMaEPbaZp2JnXslYjGBSrs6Ftj3
+         wat6JIen1p6txoO+/EHR/lGKIe92c4oI1MkMGVkTyJQVLOyhG3xHQq1s+Bz8R/Mt4nwz
+         I4SCQ7eQ4eUWJB+7PrM7O8VzRus7lApLZbtuoLojXNJ0JEOTIw0Q2POB8knqZC4cPnFD
+         c0K6vJfRhrCGGBqF7GDqPfNAJQXyQwHYfO/fMNsSmzeEntSv4n7PhLMyhLemwlpz0vAg
+         I6n0Z3Qk/2hEi3vPw2j213PROwDA4RcodG8JtwoomA6G2JHFrdNORUcxzwdIq+u4hata
+         ZtLA==
+X-Forwarded-Encrypted: i=1; AL+hErFNXtrGQJYty6lGQsQbRYQtiWEZraYsrd+pITs2mTc15VEZsOa5WBcin5kPXTJHEoJuK9xhlHNV06I3bA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPkYyBXknwQ5nFsEL8+AnN2wXJTww7Ccv41TVNoS5UfB5QqXyU
+	C+Jq1uJtJk8z6o2X411RKJg9ztbcIokNYGC1jQrJpJP0jlf8lcv0NuBRsTxheAo3lM2zh7F9Xcx
+	qU+5YXePqb+xrXIW0y/HweMNmCF6qhHY=
+X-Gm-Gg: AZFdTZco44D4YTYc7QaI9TxR7LiWxJbLv53AFRUoUcKZFh0dK9aF8tFtngcmPQbsW6p
+	hFP61YI6WvwM640oTxbJeDk/GcW8r1lnphkqPSrUGkeeemChx2bddsE41kPhmuUG3I7aXe0FIdS
+	Oj/+U2P1rJFBpgMtzEeTm98CFFrp4O+5mdhDTTftmFvOHBpuIn7iTwN9kJao84W7MLQHTMMxFNR
+	ZvJZHcZxHiNWWbfu/0omWaBptgaT85LY3wazAPokbnRvYFAxJgPqeSmeRIaCpT/7Siolhy+TTRL
+	QxEr1UJe4GTtKsz+mwM0eSpT8SrEtWIs8EKh3fwzwAT3xAaulWHF/fkfqawRxMjEdCuVbvLT+aj
+	YBbE09hBR8x86K5HBEaO2oYfx1vpEixYKATNjKlNS/jCtW1QBgE7EROvY12n+aFPAo+aORc36IN
+	Ri
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,116 +99,79 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] ASoC: qcom: common: setup fe dais before be dais
-To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
- Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Arnaud Ferraris <aferraris@debian.org>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Riccardo Mereu <r.mereu@arduino.cc>,
- phone-devel <phone-devel@vger.kernel.org>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
- <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:690e:1489:b0:67d:9fef:d61a with SMTP id
+ 956f58d0204a3-6804fee071emr2271380d50.8.1797031813804; Fri, 11 Dec 2026
+ 15:30:13 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 11 Dec 2026 18:30:12 -0500
+From: Otto Corley <otto.corleyiv@gmail.com>
+Date: Fri, 11 Dec 2026 18:30:12 -0500
+X-Gm-Features: Aa3M54pBQJ-KBQkKugn0hH82B35by-NRETYYvut2pCz8t8l9jW--H3EaA-Vv7zI
+Message-ID: <CAMfySaFu-fppGfQL8P47P=Xo5MQaXXREkzQUa5J2CbOu5oTvjA@mail.gmail.com>
+Subject: [PATCH] soundwire: dmi-quirks: add ADR remap for Surface Laptop 7
+ (Intel, SKU 2108)
+To: vkoul@kernel.org, yung-chuan.liao@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 01/12/2026 14:12, Riccardo Mereu wrote:
-> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> 
-> qcom_snd_parse_of() registers DAI links in the devicetree order of
-> the sound{} child nodes. q6routing wires static routes such as
-> 
->      "MM_DL1" -> "MultiMedia1" -> "HDMI Mixer"
-> 
-> which need the frontend (MultiMediaN) widgets to exist before the
-> backend widgets that reference them. This is a latent ordering
-> bug: any devicetree or overlay that lists a backend node before
-> its matching frontend trips it with
-> 
->    q6routing ...routing: ASoC: Failed to add route MM_DL1(*) -> [MultiMedia1] -> HDMI Mixer
->    q6routing ...routing: ASoC: Failed to add route MM_DL2(*) -> [MultiMedia2] -> HDMI Mixer
->    ...
-> 
-> and today it is easily triggered just by reordering the sound{}
-> children, or by an overlay that appends a backend link.
-> 
-> Iterate the children twice, frontends (no codec child) first and
-> backends (codec child) after, so frontend PCM DAIs are always
-> registered before the backends. Per-node setup is moved into a
-> new qcom_snd_setup_dai_link() helper so both passes are identical;
-> cards where every child has a codec child (non-DPCM) hit only the
-> second pass and see no change.
-> 
-> Fixes: c25e295cd77b ("ASoC: qcom: Add support to parse common audio device nodes")
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
-> ---
->   sound/soc/qcom/common.c | 182 ++++++++++++++++++++++++----------------
->   1 file changed, 109 insertions(+), 73 deletions(-)
-> 
-Heya!
+The Microsoft Surface Laptop 7th Edition with Intel (SKU
+Surface_Laptop_7th_Edition_With_Intel_For_Business_2108) describes its
+single physical RT1320 amplifier twice on link 0, as two _ADR entries
+differing only in SDCA class id and sharing the same unique id. Only
+the class 1 entry enumerates; the class 0 entry is a ghost whose
+SmartMic endpoint collides with the real one, so sof_sdw fails to
+probe with a duplicate SDW0-Capture-SmartMic stream (-EEXIST) and no
+sound card registers.
 
-While there isn't anything wrong with this series in general, it'll cause some 
-unpleasantness, due to fact some tools hardcoded ALSA PCM device numbers [1], 
-which is now changed.
+Mirror the existing Surface Pro 11 (Intel) remap (commit
+d32e04c05234) for the SKU of this model: remap the ghost _ADR
+0x000030025d132000 to 0.
 
-[2] this approach can be solution to the upcoming problem.
+Tested on a Surface Laptop for Business 7th Edition with Intel
+(SKU 2108) with a 7.3-based kernel: the ghost device no longer
+enumerates, the sof-soundwire card registers, and Speaker,
+Headphones, HDMI and Mic all work.
 
-David
+Signed-off-by: Otto Corley <otto.corleyiv@gmail.com>
+---
+--- a/drivers/soundwire/dmi-quirks.c
++++ b/drivers/soundwire/dmi-quirks.c
+@@ -111,6 +111,23 @@
+ 	{}
+ };
 
-[1] 
-https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
-[2] 
-https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
-
-[...]
++/*
++ * The Microsoft Surface Laptop 7th Edition with Intel describes its single
++ * physical RT1320 amplifier twice on link 0, as two _ADR entries differing
++ * only in SDCA class id and sharing the same unique id. Only the class 1
++ * entry enumerates; the class 0 entry is a ghost. Mirrors the upstream
++ * Surface Pro 11 (Intel) entry (commit d32e04c05234), keyed on this model's
++ * product SKU.
++ */
++static const struct adr_remap microsoft_sl7_intel[] = {
++	/* ghost rt1320 on link0 */
++	{
++		0x000030025d132000ull,
++		0x0000000000000000ull
++	},
++	{}
++};
++
+ static const struct dmi_system_id adr_remap_quirk_table[] = {
+ 	/* TGL devices */
+ 	{
+@@ -235,6 +252,15 @@
+ 		},
+ 		.driver_data = (void *)ghost_realtek,
+ 	},
++	/* LNL devices */
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_SKU,
++					"Surface_Laptop_7th_Edition_With_Intel_For_Business_2108")
++		},
++		.driver_data = (void *)microsoft_sl7_intel,
++	},
+ 	{}
+ };
