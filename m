@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986756;
-	b=pRK0rHMKw30QNymo4X6dZzv93dBjjA7KZ4yEcrlR9NPSPEfHQKuiIAwP5vPQt56vzul6
-	 eMmNcCTL80+wDKqnvCLmSGQn18CwhWyWgdM+HeJq2BSb61ViItE/qg4j0b3O9WJPi+pur
-	 V60AlZBwesczhEhD5dMbE4k6429ylQRIenhxXh+dPpM5T2ZX4XUVvhcPlq9Ar3tXf6YlJ
-	 ZrT8Axm1jkkNzCtC3QQl+74k0VCPdCJ4HgKflxJExdsQ3mgAnpZA9CNXhsr4vcq9kSZxl
-	 ECroqbtxBEPFyVcwl4r+dNUm9A5bC01lKhq3ONFui2t9d3y4it5CmcwmmvvUjOmG9cQ==
+	t=1796987018;
+	b=Mljt16RJIOGr0BBsVp+84SaYlQsQ8zX/vGW22K8P1BBvmxIfdHARVzSpRoIKNMp/Zm6y
+	 3K/mfkEonT/YLXQFKSc2RJV1ybBQQ7ZLLHiNEyR1pdE5SwA9CWzmZVwjuYriBCqYCO2aI
+	 JUhu08OcWVF1gbhCm811C/XWcZ5M9BabXhnq5y3DALZ6C7tQmEdFgvwII3YFNHIN2jjid
+	 eua98IfHmhgGAPsk1QvLPkCEXOaNmZt6s8H+i9+46y1R0fXJbUZ7/sWFPA/XWhh7HHnD6
+	 tVWVpjNbYr6rRr9ypF17ONOhAMg9RwRYvsO8Fwf7VRLosvxEQ4EcBew9KjgRYt41U6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987018;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pQGWgXFdQQknJa8SIEdGrJZq7u12DGS4AecsXDgYcsU=;
-	b=JaIMPJmiXlBp0l0QfrFS0bkPPvOUGHwSMXoJsMyGgRPOHCyKUuU7cGhrwuJqIBxrlgpD
-	 em3ez495dKnoJQKCVnExykPbGpJjbSLvjwBAHVQv2eXgMJL43SjtifxEsxEH+4hd6meMr
-	 x6vpPniYWSlT7kS9HPHd5Jryk/e0wpy/X0h6EENQPYcyv1YRmgg+M0vUSdUotqZEL5Q/c
-	 3sKgmVp0M5TqdF9g3F0JAtsG7sROZTTkL6BOq4F8mBdi5hd4HTzUmQANgGPSos22NHeyL
-	 WlcK0M5ZnBV02kZHowxT2PLlccfp+VAm7qn6ZAwYtlfjIcPW1tIQ4f94eCewcqANLSw==
+	bh=+Yqy8UPZgbo+2WatxW87ZpI8kmHJC++YMjIsZh06ZB0=;
+	b=Q5mkLimH+yVGTrq2n7nq5Xe6u6ThsmQ9U9mGsZ4BykdPBaZsPdppbzRWBY64A8jUu8Zb
+	 J4omhLduxiZdkQfFSf5eUKwIJeBQU2zL0XUdm8mxcusltdwGsphF2ltKks7Qqg/jnaszd
+	 6RHUr2ECGkdRBIvTWf26FqtLImOFTRgMLPZqKectsH8APDX747T+HtHlU3uel4csMcef1
+	 ucr1+9RycQNoKJMvcw61fKoU7H4jlIR5TlE3RRVCWK3tLlG03OxAW5T1cO7JkVUTF1sKB
+	 Ix1j/+1zyoRCGEATqH1UXcm6S5CTP9qrBdeUCzXn2YqU3TpPDCs6+bPYATypuTNwjzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TALaHaCX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOb3AmvH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E55606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 10:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F947606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 11:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TALaHaCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918CC1F0092B;
-	Fri, 11 Dec 2026 10:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOb3AmvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29B11F0092B;
+	Fri, 11 Dec 2026 11:03:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986755;
-	bh=pQGWgXFdQQknJa8SIEdGrJZq7u12DGS4AecsXDgYcsU=;
+	s=k20260515; t=1796987017;
+	bh=+Yqy8UPZgbo+2WatxW87ZpI8kmHJC++YMjIsZh06ZB0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TALaHaCXNNXE7QJ59DwWr/OIV8OVYXyYj5QecUrJcRmUqPPJ98U10DKRmtlGsmZ/X
-	 eH/oCHMmnAoW5yQpyhrBQYTIkShGEcsTCppcnovZ1r4sBV6Dg7F9ijTN07cV3DBIk0
-	 3oUeT6VvGxGBBR73DxFGLGeBr4CUhVUnLMgQvL1L6rUD4UoivWMuELYgFw21597KPw
-	 oz8KT0IJ5Vgwii3F0GTJxiRdwCj8LRJwnovNpy2Pw0oHXhP6PQMwdnitFtanh8IKO6
-	 jYdssxJi++XF6s0mve/Iw1Xqa+IpaOth3/5M3XwmzFevAJ6VBMYZIoePbJOpGP5cLT
-	 kwLThjTMs07xw==
-Message-ID: <sashiko-outbox-263191@kernel.org>
+	b=aOb3AmvHfPcRhP0YgoO8ghJxuOLkjR1imBOXHoG2uPNpCeqwKIHX5zBPz6kij4mbv
+	 BZWh46duLkF80wqedcO1LyQovJ/5LFvtWOcZ4R5ePERNS/C/7VGsbJiekdDYxhotbX
+	 +U2oJ465YLw7BVXFJ0WrDOyohU3mxgpN6wRWthFweWsUtOyhIl4Mnx2kPL+OUWte87
+	 qhpj3UXtd+tDYtlReQsliCipIxK3MVsCbxXJZnwUtrXN1B9yTkNwG3Xt+1CEOVz6+V
+	 T72cIf9+Qog/lOj71phld55UHtB1gLLNVCvzySCV60U6s2s7I7TsE10+NIrSFQMwZK
+	 SdJma/J6EmEog==
+Message-ID: <sashiko-outbox-263205@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/12] soundwire: mediatek: add slave status and
- interrupt handling
+Subject: Re: [PATCH 05/15] ASoC: mediatek: mt8901: add register definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trevor Wu" <trevor.wu@mediatek.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211092750.47819-4-trevor.wu@mediatek.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
- <20261211092750.47819-4-trevor.wu@mediatek.com>
+In-Reply-To: <20261211100320.55882-6-trevor.wu@mediatek.com>
+References: <20261211100320.55882-1-trevor.wu@mediatek.com>
+ <20261211100320.55882-6-trevor.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,237 +60,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:59:15 +0000
+Date: Fri, 11 Dec 2026 11:03:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] soundwire: mediatek: IRQ race queues status_work after
-  cancel_work_sync()
-- [High] soundwire: mediatek: unlocked MCP_INTMASK RMW race across IRQ
-  contexts
-- [Medium] soundwire: mediatek: wrong mask-clear order in
-  mtk_sdw_enable_irq()
-- [Medium] soundwire: mediatek: MCP_INT_RXWL enabled despite polled
-  command path
-- [Low] soundwire: mediatek: duplicate Cadence MCP IRQ and status
-  handling
-- [Low] soundwire: mediatek: unratelimited dev_warn() in
-  mtk_sdw_core_irq()
+- [Medium] ASoC: mediatek: mt8901: wrong 0xFF multiplier in GASRC TH_LOW
+  macro
+- [Low] ASoC: mediatek: mt8901: wrong 4-bit mask for APLL tuner
+  UPPER_BOUND field
+- [Low] ASoC: mediatek: mt8901: UL_ENABLE_INT_ODD_RFT misplaced and
+  misspelled
 --
 
-commit 7d126d32bd94a9d8ac1d526ca8c7ac1d20d0b992
+commit 1172c741ef514a636509d458a43f360c10c7a396
 Author: Trevor Wu <trevor.wu@mediatek.com>
 
-soundwire: mediatek: add slave status and interrupt handling
+ASoC: mediatek: mt8901: add register definitions
 
-This commit adds interrupt enable/disable helpers, the slave status update
-work item, data port interrupt handling, and the controller interrupt
-handler for the MediaTek SoundWire driver.
+This commit adds the AFE register offsets and bit field definitions for
+the MediaTek MT8901 SoC in sound/soc/mediatek/mt8901/mt8901-reg.h.
 
-> diff --git a/drivers/soundwire/mediatek/mtk-sdw-core.c b/drivers/soundwir=
-e/mediatek/mtk-sdw-core.c
-> index 5702cd5158179..e61004e3f925f 100644
-> --- a/drivers/soundwire/mediatek/mtk-sdw-core.c
-> +++ b/drivers/soundwire/mediatek/mtk-sdw-core.c
+> diff --git a/sound/soc/mediatek/mt8901/mt8901-reg.h b/sound/soc/mediatek/=
+mt8901/mt8901-reg.h
+> new file mode 100644
+> index 0000000000000..4dcec1bfff229
+> --- /dev/null
+> +++ b/sound/soc/mediatek/mt8901/mt8901-reg.h
 
 [ ... ]
 
-> @@ -381,6 +396,187 @@ const struct sdw_master_ops mtk_sdw_core_ops =3D {
->  	.set_bus_conf     =3D mtk_sdw_set_bus_conf,
->  };
-> =20
-> +static void mtk_sdw_enable_master_irq(struct mtk_sdw_core *core, bool en=
-able)
-> +{
-> +	u32 mask =3D MCP_INT_MST_ERR_MASK;
-> +
-> +	core_updatel(core, MCP_INTMASK, mask, enable ? mask : 0);
-> +}
-
-[Severity: Medium]
-Should MCP_INT_MST_ERR_MASK unmask MCP_INT_RXWL when command transfers are
-polled?
-
-core_send_cmd() polls MCP_STAT_RX_NE in process context and pops
-MCP_COMMAND(0), while mtk_sdw_core_irq() only logs and clears MCP_INT_RXWL
-without draining the RX FIFO.  If the hardware default watermark triggers
-during a polled transfer, this generates spurious hard interrupts and can
-trigger an interrupt storm starving core_send_cmd() until timeout if the
-interrupt re-asserts while the FIFO remains non-empty.
-
-Also, mtk_sdw_core_irq() checks MCP_INT_CMD_ERR even though it is not
-included in MCP_INT_MST_ERR_MASK.  Removing MCP_INT_RXWL from
-MCP_INT_MST_ERR_MASK avoids the spurious watermark interrupts.
-
-> +void mtk_sdw_enable_irq(struct mtk_sdw_core *core, bool enable)
-> +{
-> +	u32 stat;
-> +
-> +	if (enable) {
-> +		/* Clear slave status latched while the interrupts were off */
-> +		stat =3D core_readl(core, MCP_SLAVEINTSTAT0);
-> +		core_writel(core, MCP_SLAVEINTSTAT0, stat);
-> +		stat =3D core_readl(core, MCP_SLAVEINTSTAT1);
-> +		core_writel(core, MCP_SLAVEINTSTAT1, stat);
-> +
-> +		core_writel(core, MCP_SLAVEINTMASK0, MCP_SLAVE_INTMASK0_MASK);
-> +		core_writel(core, MCP_SLAVEINTMASK1, MCP_SLAVE_INTMASK1_MASK);
-> +	} else {
-> +		core_writel(core, MCP_SLAVEINTMASK0, 0);
-> +		core_writel(core, MCP_SLAVEINTMASK1, 0);
-> +	}
-> +
-> +	mtk_sdw_enable_slave_irq(core, enable);
-> +
-> +	mtk_sdw_enable_master_irq(core, enable);
-> +
-> +	core->interrupt_enabled =3D enable;
-> +
-> +	if (!enable)
-> +		cancel_work_sync(&core->status_work);
-> +
-> +	core_updatel(core, MCP_INTMASK, MCP_INT_IRQ, enable ? MCP_INT_IRQ : 0);
-> +}
-
-[Severity: High]
-Can an in-flight mtk_sdw_core_irq() queue status_work after
-cancel_work_sync() has already returned?
-
-On disable, mtk_sdw_enable_irq() clears core->interrupt_enabled and calls
-cancel_work_sync(&core->status_work) while MCP_INT_IRQ is still enabled
-and without locking or synchronizing against mtk_sdw_core_irq():
-
-CPU0                                CPU1
-                                    mtk_sdw_core_irq()
-                                      if (core->interrupt_enabled) // true
-mtk_sdw_enable_irq(core, false)
-  core->interrupt_enabled =3D false
-  cancel_work_sync(...)
-  ...
-  sdw_bus_master_delete(&core->bus)
-  devm_kfree(mst)
-                                      schedule_work(&core->status_work)
-                                    mtk_sdw_slave_status_work()
-                                      core_writel(...)  <-- use-after-free
-
-During device unbind or probe error unwind, this leads to a use-after-free
-of core and &core->bus (as well as unclocked or unmapped MMIO accesses)
-when status_work runs.  Mask MCP_INT_IRQ and synchronize with in-flight
-handlers via synchronize_irq() or an IRQ-safe spinlock before calling
-cancel_work_sync(&core->status_work).
-
-> +void mtk_sdw_enable_slave_irq(struct mtk_sdw_core *core, bool enable)
-> +{
-> +	core_updatel(core, MCP_INTMASK, MCP_INT_SLV_MASK,
-> +		     enable ? MCP_INT_SLV_MASK : 0);
-> +}
-
-[Severity: High]
-Can unlocked read-modify-write updates to MCP_INTMASK lose mask bits
-across IRQ, workqueue, and process contexts?
-
-core_updatel() reads and writes MCP_INTMASK without a lock or local IRQ
-masking, while mtk_sdw_core_irq(), mtk_sdw_slave_status_work(), and
-mtk_sdw_enable_irq() all update MCP_INTMASK concurrently:
-
-mtk_sdw_slave_status_work()
-  mtk_sdw_enable_slave_irq(core, true)
-    tmp =3D core_readl(core, MCP_INTMASK)
-    <hardirq>
-      mtk_sdw_core_irq()
-        mtk_sdw_enable_slave_irq(core, false)  // clears MCP_INT_SLV_MASK
-        schedule_work(&core->status_work)
-        clearstat &=3D ~MCP_INT_SLV_MASK         // leaves slave status set
-    core_writel(core, MCP_INTMASK, tmp | MCP_INT_SLV_MASK)
-                                               // <-- hard IRQ storm
-
-Because MCP_INT_SLV_MASK is left set in MCP_INTSTAT for status_work to
-clear, restoring the mask bit re-triggers the hard IRQ immediately.  The
-same race against mtk_sdw_enable_irq(core, false) can also restore
-MCP_INT_IRQ or MCP_INT_MST_ERR_MASK after teardown.  Protect all
-MCP_INTMASK read-modify-write accesses with an IRQ-safe spinlock.
-
-> +static int mtk_sdw_update_slave_status(struct mtk_sdw_core *core,
-> +				       u64 slave_intstat)
+> +/* AFE_APLLx_TUNER_CFG */
+> +#define AUDIO_APLL_TUNER_CFG_ON                    BIT(0)
+> +#define AUDIO_APLL_TUNER_CFG_XTAL_SEL_SET(x)       (((x) & 0x3) << 1)
+> +#define AUDIO_APLL_TUNER_CFG_XTAL_SEL_MASK         (0x3UL << 1)
+> +#define AUDIO_APLL_TUNER_CFG_APLL_DIV_SET(x)       (((x) & 0xf) << 4)
+> +#define AUDIO_APLL_TUNER_CFG_APLL_DIV_MASK         (0xfUL << 4)
+> +#define AUDIO_APLL_TUNER_CFG_UPPER_BOUND_SET(x)    (((x) & 0xf) << 8)
+> +#define AUDIO_APLL_TUNER_CFG_UPPER_BOUND_MASK      (0xfUL << 8)
 
 [Severity: Low]
-Can this reuse drivers/soundwire/cadence_master.c instead of duplicating
-the Cadence MCP interrupt and slave status handling?
+Should AUDIO_APLL_TUNER_CFG_UPPER_BOUND_SET() and
+AUDIO_APLL_TUNER_CFG_UPPER_BOUND_MASK use 0xff instead of 0xf?
 
-The register map in mtk-sdw-core.h matches the Cadence SoundWire Master
-IP, and mtk_sdw_enable_irq(), mtk_sdw_update_slave_status(),
-mtk_sdw_slave_status_work(), and mtk_sdw_core_irq() re-implement
-sdw_cdns_enable_interrupt(), cdns_update_slave_status(),
-cdns_update_slave_status_work(), and sdw_cdns_irq() (including the same
-Device 0 retry loop).  Duplicating the shared library means missing future
-Cadence IP fixes and has already introduced divergences such as the
-disable-ordering and MCP_INT_RXWL issues above.
+Sibling MediaTek AFE headers sharing this register layout (such as
+mt8189-reg.h and mt8196-reg.h) define UPPER_BOUND as an 8-bit field at
+bits 15:8.  Masking only 4 bits would leave bits 15:12 untouched on
+regmap_update_bits() and truncate values of 16 or above.
 
 [ ... ]
 
-> +	} while (retries++ < SDW_MAX_DEVICES);
+> +/* AFE_GASRCx_NEW_CON13 */
+> +#define GASRC_CON13_FREQ_CALI_AUTORST_TH_HIGH_MASK      GENMASK(23, 0)
+> +#define GASRC_CON13_FREQ_CALI_AUTORST_TH_HIGH(x)        (((x) * 0x11) >>=
+ 4)
 > +
-> +	mtk_sdw_enable_slave_irq(core, true);
-> +}
+> +/* AFE_GASRCx_NEW_CON14 */
+> +#define GASRC_CON14_FREQ_CALI_AUTORST_TH_LOW_MASK       GENMASK(23, 0)
+> +#define GASRC_CON14_FREQ_CALI_AUTORST_TH_LOW(x)         (((x) * 0xFF) >>=
+ 4)
 
 [Severity: Medium]
-Does mtk_sdw_slave_status_work() leave MCP_INT_SLV_MASK enabled when
-racing with mtk_sdw_enable_irq(core, false)?
+Should GASRC_CON14_FREQ_CALI_AUTORST_TH_LOW() multiply by 0xF instead of
+0xFF?
 
-mtk_sdw_enable_irq(core, false) clears MCP_INT_SLV_MASK before calling
-cancel_work_sync(&core->status_work), and only clears MCP_INT_IRQ
-afterward:
-
-CPU0                                CPU1
-                                    mtk_sdw_slave_status_work()
-mtk_sdw_enable_irq(core, false)
-  mtk_sdw_enable_slave_irq(false)
-  core->interrupt_enabled =3D false
-  cancel_work_sync(&core->status_work)
-                                      mtk_sdw_enable_slave_irq(core, true)
-                                        // sets MCP_INT_SLV_MASK while
-                                        // MCP_INT_IRQ is still set
-  core_updatel(..., MCP_INT_IRQ, 0)     // <-- MCP_INT_SLV_MASK left set
-
-This leaves MCP_INT_SLV_MASK enabled after interrupts are disabled, and
-if a slave interrupt fires before MCP_INT_IRQ is cleared,
-mtk_sdw_core_irq() skips masking MCP_INT_SLV_MASK because
-core->interrupt_enabled is false.  Clear the mask registers after
-cancel_work_sync() and check core->interrupt_enabled under a lock before
-re-enabling slave interrupts here.
+With 0xFF this evaluates to (255/16) * x rather than (15/16) * x, which
+is roughly 15 times larger than GASRC_CON13_FREQ_CALI_AUTORST_TH_HIGH(x)
+((17/16) * x).  That inverts the auto-reset threshold window so frequency
+calibration auto-reset triggers spuriously, and overflows the 24-bit
+register field for x >=3D 0x101011.
 
 [ ... ]
 
-> @@ -561,6 +757,87 @@ static int mtk_sdw_compute_params(struct sdw_bus *bu=
-s,
->  	return 0;
->  }
-> =20
-> +irqreturn_t mtk_sdw_core_irq(int irq, void *data)
-> +{
-> +	struct mtk_sdw_core *core =3D data;
-> +	struct sdw_bus *bus =3D &core->bus;
-> +	u32 intstat =3D core_readl(core, MCP_INTSTAT);
-> +	u32 clearstat;
+> +/* AFE VULx_CON0 */
+
+[ ... ]
+
+> +#define VUL_HD_MODE_SFT			0
+> +#define VUL_HD_MODE_MASK		0x3
+> +#define UL_MINLEN_SFT			20
+> +#define UL_MINLEN_MASK			0x3
+> +#define UL_MAXLEN_SFT			16
+> +#define UL_MAXLEN_MASK			0x3
+> +#define UL_ENABLE_INT_ODD_RFT		0
 > +
-> +	if (!(intstat & MCP_INT_IRQ)) {
-> +		dev_warn(core->dev,
-> +			 "[%u]interrupt request not enabled IntStatus:0x%x",
-> +			 bus->link_id, intstat);
-> +		return IRQ_NONE;
-> +	}
+> +/* AFE VUL_CMx_CON0 */
 
 [Severity: Low]
-Should this dev_warn() be ratelimited (or dropped) to avoid flooding logs
-from hard IRQ context?
+Does UL_ENABLE_INT_ODD_RFT belong under AFE VUL_CMx_CON0 rather than AFE
+VULx_CON0, and is the _RFT suffix a typo for _SFT?
 
-On a spurious or stuck interrupt, or when an in-flight IRQ races with
-mtk_sdw_enable_irq(core, false), this unratelimited warning can flood
-dmesg and serial consoles and cause hardirq latency spikes before the
-spurious IRQ detector disables the line.  The format string here, and the
-dev_dbg() in mtk_sdw_slave_status_work(), are also missing a trailing
-newline.
+Bit 0 of AFE_VULx_CON0 is already VUL_HD_MODE_SFT (bits 1:0), whereas
+INT_ODD_FLAG at bit 0 belongs to AFE_VUL_CMx_CON0 (matching sibling
+mt8196-reg.h).  Moving it under AFE VUL_CMx_CON0 with a _SFT suffix, or
+dropping it if unused, would avoid the collision.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
-9-1-trevor.wu@mediatek.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211100320.5588=
+2-1-trevor.wu@mediatek.com?part=3D5
