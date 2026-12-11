@@ -1,86 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946402;
-	b=2TrM65M9GrZ8Uf+8yNYF1ovdV+n6dm4WmTl//TvKaAdqHTUOCL7w2H5k3JvRT0kpbXXd
-	 PE2X4c44ypsZCqfmfPJP63UitmHFv0vuVkU98Gpbe+2zqZjVx3tr7rR37kL+G9Jpl9c3O
-	 e6XXLfvs01tRgcOcEGSVqhSDHA3CJmlE5qbBe6MdGULPPvJq64WHkIMWzEHOUk9Dnxl0W
-	 iVCs8z1vic7C3GjWHNPR5WwC3L/2b0BrRERkHr+l7YOX2oSnKZaJzNAmjH2F1JTrAXrTR
-	 3LMN8AKPFJzzbiC/Kh1iMOUS9srliQBDwwi891y9cQiumRrSctXd18s2l40O0nhdYOg==
+	t=1796955124;
+	b=rsDRZOEllL1ydoc0gwXRdgXAZaSb92dPrmA2iSYvDCNRZKOzRPc2eVoF8AbhrNo3BPxl
+	 Oik9QoZkkq2SZ6gwGWlHjM+9PpWbBB40USYT55m+E8/TlKXAX+NtC1AmzengjRrBt7Y/S
+	 V1abVWYoKC3UuvM49Qp2xm4yQFUX18TeaJ4NY/IOue5xGBK+A3vOaaq9BRErYmV/gWd2t
+	 IpkDO0sQlE5zjhFD9EL+XJvKNI4JeejlW4ltlC6i6GWc83O7UBGfw2TRNKjtXXy41i626
+	 lZ1l0wQEbe/FcJqAwqkh9XaQtlgnn+kG08FB95NY7X2JvfcpQmZBkjZ5sWTezEkfxiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946402;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=u+RerZv3NDaeyZe+HvGigQMBfvrjTGftOilPwHul8Oc=;
-	b=dS6yQs4+bMoe8t/o+BQLJVSFkWl6E8uOyx3HtAPl038GycQFd60+Z6+9l6PjgSbpOzRC
-	 8l+vU88cWChMsSgN5HjDgTwTbOA/2nY1ivjClJMzHoteCguLB2dyFOtVs4vuzGvDEz2qA
-	 udEdCZjSBWB7z05tb5u8stkdtjW8p52+moohDnUeaaAYn3Fr5D/QAIqywxS1s6VshbtwM
-	 BuUrkcHtHuc988mvS0yoA8sV1MHmsTJdt4YQ9MQxB0bMSrPo48yd3Br/gHlNao4Qe5UY8
-	 uRO42uOaO/SqdvrBL+JpbT4UGqHxSRkgBfsE4g3Ziv1xyTr8cxoKR3Cm+OCIR3n51oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955124;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3MfySlyVTGUAxmh2hOTf1cBalHJYzW3mXxhUfFJRPuk=;
+	b=U+F4r45V9ew33TuQNTEQMnW/gIA82/2S3epCdTA+2E2Nt9y9L28d3bwpdLxUdB6j/Twh
+	 yq30bWTqkJls1lHzQqZdZgzQvpC2iE5g+0D07p8RPJvaPSDAlT6FvKLayFh++PlafSasr
+	 Jqmm0Pu8ukKXo7SxeakhUaRsR/wLf8pRYQhyRWx5LDUkwufZpXZi7k5Ax6UaO39yXk7xA
+	 v++tYbCRO33uifg1KUrV4mIB6h7Vn4ianYN4K0rrqYdqLULN7dB1GUfT989S2Glzwfy/s
+	 ZCEDrRgZBdJfmHgZYtUqPJky2mWipFVLX8aAGkwY5BhsXqUW+WhYDhaFqZkAx3mp5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hp.com;
-	spf=pass smtp.mailfrom=hp.com;
-	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=PtUlGRx+;
-	arc=none smtp.remote-ip=170.10.129.162
-Received: from us-smtp-delivery-162.mimecast.com (us-smtp-delivery-162.mimecast.com [170.10.129.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388C1606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 10 Dec 2026 23:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388C1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hp.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81A33606A32E;
+	Fri, 11 Dec 2026 02:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A33606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=PtUlGRx+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hp.com; s=mimecast20250822;
-	t=1796946401;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u+RerZv3NDaeyZe+HvGigQMBfvrjTGftOilPwHul8Oc=;
-	b=PtUlGRx+FOZK/dB4+RI6b+5vFa2geEGYWnZVFn3JY3HpvgeDa7nJJY8y0cd5OM71JFOy+g
-	gpRcuujV952A7RhBwFOaDUR37eRLIIu/nP98Ad21YxL96qbsbYrn4GMQfpfTHtOJMfZOao
-	pJcWr5csFv3IkCg5NxsbKVfqUQHgZqNKmynRYjxc8sTweSbJ183u3XAPjFil0N75GmlC2n
-	yNfp0DioLSQxnlk3RXEcQj37letzr+c4s8LzOsUZFJl60ROd5ISOitqxV/RbRq+FvdZ73j
-	ir071Tio+47VS3qQy5e/JWMp5F7lpYVP5icFuKzdPUF5qwd1WHTgcKsPAoYmxg==
-X-MC-Rep: binary re single
-Received: from g8t13017g.inc.hp.com (hpifallback.mail.core.hp.com
- [15.72.64.135]) by relay.mimecast.com with ESMTP with STARTTLS with
- 8BITMIME (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-221-dMq4zHwkP-O5clk4s7s_Bg-1; Thu, 10 Dec 2026 23:46:36 +0000
-X-MC-Unique: dMq4zHwkP-O5clk4s7s_Bg-1
-X-Mimecast-MFC-AGG-ID: dMq4zHwkP-O5clk4s7s_Bg_1796946395
-Received: from g7t16459g.inc.hpicorp.net (g7t16459g.inc.hpicorp.net [15.63.18.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by g8t13017g.inc.hp.com (Postfix) with ESMTPS id 5C82B6004D77;
-	Thu, 10 Dec 2026 23:46:34 +0000 (UTC)
-Received: from HP-1H95300STY (g7a11059g.inc.hpicorp.net [15.63.26.134])
-	by g7t16459g.inc.hpicorp.net (Postfix) with ESMTP id CCEF160000A2;
-	Thu, 10 Dec 2026 23:46:24 +0000 (UTC)
-From: Gagniuc <alexandru.gagniuc@hp.com>
-To: alexandru.gagniuc@hp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org
-Cc: sashal@kernel.org,
-	gregkh@linuxfoundation.org,
-	zhangheng@kylinos.cn,
-	wse@tuxedocomputers.com,
-	qin.wan@hp.com,
-	damien.dagorn29@gmail.com,
-	sean@starlabs.systems,
-	kailang@realtek.com,
-	dnaim@cachyos.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: Add micmute LED quirk for HP EliteBook 6 G2a
-Date: Thu, 10 Dec 2026 17:46:23 -0600
-Message-ID: <20261210234623.708-1-alexandru.gagniuc@hp.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=3MfySlyVTGUAxmh2hOTf1
+	cBalHJYzW3mXxhUfFJRPuk=; b=V9+9t+7zmF0CkGnjF2jjS+K30Xm1NKmWrh6Bk
+	ADjxjhTx9Ix1aY7QIZhAiLw6ZNi7sgMs6lWu8Y/iMnbA17+F7tSPHOcXUFig00LE
+	AUf4iG6d0KEGENe23sxz0qwzVMvmsI5VitWZgk5e3I/NWiPvKDxp8lNal+d0fsUA
+	HSfL+g=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3NTrhWxtrGhJPAQ--.1920S2;
+	Fri, 11 Dec 2026 10:11:45 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
+ linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
+ robh@kernel.org, tiwai@suse.com
+Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
+ speaker amplifier driver
+Date: Fri, 11 Dec 2026 10:11:45 +0800
+Message-ID: <179695510556.1881577.3724102046040951580@mail.ustc.edu.cn>
+In-Reply-To: <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn> <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -90,71 +66,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: hLdDbG4RNkWc-NQkQo2E81P2oOo2wAKRupsQweJqCCg_1796946395
-X-Mimecast-Originator: hp.com
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=WINDOWS-1252; x-default=true
+X-CM-TRANSID:3pYKCgC3NTrhWxtrGhJPAQ--.1920S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFW8CF47Kw1DurW5tF43Wrg_yoW8Jw4Dp3
+	98tF9xAws09r95Zw4Yvr18X34fAr4UJFsxWrsrJ347Aa45ZayxCF4rKF4Yya4UJrsYgw4a
+	kFs8KrW5GFsIqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xK
+	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxU2IzuDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgAysE
 
-From: James Fu <james.fu@hp.com>
+> commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
 
-The HP EliteBook 6 G2a laptops use several subsystem IDs, all of which
-require the ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF.
+The split there is at the PLL lock check: PWDN, the I2S/PLL setup and the boost
+stay in DAPM; the lock check, AMPPD, the SYSST check and the unmute move to a
+trigger-time unmute through .mute_stream.
 
-ID's 0x8f14 and 0x8f19 are also used on the SODIMM variants, while
-103c:8f9a and 103c:8f9b are used on the LPDDR5 variants.
+aw88461 gets that ordering from the other side. .trigger only sets running
+(aw88461.c:479) and aw88461_start() runs from the work item only when
+aw88461_active() sees DAPM powered and running set (aw88461.c:274, 583), so the
+lock poll at aw88461.c:296 cannot run before the trigger either. What is missing
+here is only the pre-clock part left in DAPM; all of it runs in the work item,
+which keeps an atomic PCM working since .trigger does no I2C.
 
-Add the missing IDs.
+Whether this board powers DAPM up without a trigger is not answerable from the
+code, and there is no playback regression on this driver yet, only probe. I will
+test that path and send the result, or an incremental patch with the same split.
 
-CC: stable@vger.kernel.org
-Signed-off-by: James Fu <james.fu@hp.com>
-Signed-off-by: Qin Wan <qin.wan@hp.com>
-Signed-off-by: Alexandru Gagniuc <alexandru.gagniuc@hp.com>
----
- sound/hda/codecs/realtek/alc269.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Two items from your earlier mail: dvdd through devm_regulator_get_enable()
+(aw88461.c:641, as aw88261), and aw88461_hw_reset() returning early when RSTN is
+absent (aw88461.c:110).
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/a=
-lc269.c
-index 5c3b383bb618..ca879ffd7ab0 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8169,6 +8169,8 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x103c, 0x8f07, "HP OmniBook 7 Laptop 14-hg0xxx", ALC287_=
-FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
- =09SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPI=
-O_LED),
- =09SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPI=
-O_LED),
-+=09SND_PCI_QUIRK(0x103c, 0x8f14, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_=
-MUTE_LED_MICMUTE_VREF),
-+=09SND_PCI_QUIRK(0x103c, 0x8f19, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_=
-MUTE_LED_MICMUTE_VREF),
- =09SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_=
-2),
- =09SND_PCI_QUIRK(0x103c, 0x8f2e, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_=
-2),
- =09SND_PCI_QUIRK(0x103c, 0x8f37, "HP EliteBook 6 G2i", ALC236_FIXUP_HP_GPI=
-O_LED),
-@@ -8185,6 +8187,8 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x103c, 0x8f7e, "HP Messi", ALC245_FIXUP_HP_TAS2781_I2C_M=
-UTE_LED),
- =09SND_PCI_QUIRK(0x103c, 0x8f94, "HP ZBook 8 G2a 14", ALC245_FIXUP_HP_TAS2=
-781_I2C_MUTE_LED_INVERTED),
- =09SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2=
-781_I2C_MUTE_LED_INVERTED),
-+=09SND_PCI_QUIRK(0x103c, 0x8f9a, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_=
-MUTE_LED_MICMUTE_VREF),
-+=09SND_PCI_QUIRK(0x103c, 0x8f9b, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_=
-MUTE_LED_MICMUTE_VREF),
- =09SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_AS=
-US_GA403U_HEADSET_MIC),
- =09SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS=
-_MIC_NO_PRESENCE),
- =09SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SP=
-I_SPEAKER2_TO_DAC1),
---=20
-2.56.0
+This reply was drafted with an AI assistant; I checked the aw88261 split against
+the v2 patch text, and the line numbers against sound/soc/codecs/aw88461.c.
 
