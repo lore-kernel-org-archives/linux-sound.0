@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797023578;
-	b=jiipwe8KtM3yLEcg18qUeoyiE57HmCc0mm2jFGD7m6ui4kpG2ODiDQ7pIx1/yWoUt2/Q
-	 dxKGPHSzNfLG52MvHt4JIgHpTdLsBipksAdB6W2o7SQegQ/Arw/7Vj42jWbBgIesaLws2
-	 8KrY8pkda5D0YqxX0HU5R/EIDmCA04tX8Us8nkKOIaM+c2Y4pjt/QFoJSKBYdoFQEFoof
-	 SYn3WjqzFKq61G/f6s8Ljc/kmdn6v37GjPJPIgu1vgt5Fav6XAaeU36z416fqfsu7JILi
-	 w0tAgvj9/fw0AIRsiXLZv7YlcEin9w+C8f6zkGjQ5hwMzKQ86ozwYapqenLaENKxokQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023578;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=XzconQMCFgSYMKrirIDO/W3dfWQ0eeFRt9eRDBQhW20=;
-	b=PvsJevWxfdMvd+FtmELD62IMSBZWHuHMm8MnldXXSABvj3aM58DEMwjfhjtT+mxypkkW
-	 DmLmzv6karaZrI1/e1mwJOmE4PdN90wPtjZ/LwmrWovAGrZTOryN80cpjAhvKI7v4bWFe
-	 ZPxibnBCA2rdbs5sMozMWtvcC9NBB74ZssIFMWSWdXI3f0CsYsmUVOeT4IBhomy2aRJ4W
-	 /1ROh7zhniLNPFMu2kO7ZIwGWCG/LnqnHPzfMmfok1vVVTGJw5VpvBP4H0UQ6KW43Q8KV
-	 bOXL3aZhqXT79zh/vEAlHxAxbzPq/LR7CVMCsiB67K5bUxKKFLKsPTyBzqFIjMpbFVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYyq2pKR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797024392;
+	b=D35eGHfO9lIbjH2VAyF8TpzxTwQn11S1Trwo3YeeJiWvOQPEYwzHvzY/NvdSIjo4Q31Z
+	 C7inBTXTaYAgI00sx6hSybWG5DYb+8UPwdj3dTIrJW5jXKKdfgCAw+MYpiYsebZT58Piz
+	 1pjmFYB7j1Un5Zi5HxXIi17Bj+WSSWQuNRShXFeIJBAu1CF6XG4Z3b8qx6i7N/XkYElaj
+	 1xv1Jh3mpeZVTVSWUGDzYSbZOpSxnzGPR4cWKzfQc/b09/TttK1HScmMCRiBBnJAfz901
+	 Pmk/cm7cKSGWZxFs4SWs2SnLIzwSkqB+ipGJaSbWhI6xpI7cGMZzc7svaphwrdlHshg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hg/Ii7/qpR+2D5w4v8S9MYd0XQMHu2zSR+4IVfxR6zE=;
+	b=ht4Bku0Em2y9iGx1gTYiz5zsvNFWIg26gvwKD56XBQUd9O7W8KIKnPkwq/AsE4KuMbSP
+	 6zKIu40CC3Aht2r/32bHPSfoaLXWViWzHMS7AeqCjOIRmDGGNz78plyeh3AjUWPmOZK8q
+	 sp/LqMq5q3imcnxE7YfK55+sY9hgWHuy1+Rde7D5RQXdt6R73cb8j3gj8tkHBMlImcZlD
+	 6wKHFPrSl7gpBWwV1F/ZTygpLfRRkzMsRHBfmAymTtgyjmrEB/2p93jgWswFVJA/Wxk/O
+	 KN602kFox4xflW7sg+4HjuBrZiJjh7zSmWPuXsE9IvHAeGdsDU0DKzNLh/ct1xmuvXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EL/T5owZ";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6980E606A31D;
-	Fri, 11 Dec 2026 21:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C63B606A334;
+	Fri, 11 Dec 2026 21:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYyq2pKR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797023578;
-	b=kBopzu2kJg8i8r5GlDmpnJAmIG48vIuSpmMj/zh8TzvH/ZEDRp9rkw0tKfLWRdyYcJIH
-	 YSDrZptrd3sRjH+iKQBBltniD6M0KIJ7HKTKg+a9dGRjEl/OMuKaK87Wj/5ZM3o9a+dhN
-	 FgG4qLpsYWh+yuFmkp9Ke870PdtZJuahDrgnOh499OJSloybmXbrUfNR4+WEAvPUa0L+Z
-	 BQ/GXqQGWYqv+U+lDLBhqQx/nOLDi+zL2OMYgWcjKz92FlwbZdMK8qfys1BVetZsIL30v
-	 W8OYgZn+KrBT112SWvP3eM9Xlw0O0oUFzkn6ZQw+WQYRn4IFqDTGSFn0G5mwzSCj42Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797023578;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=XzconQMCFgSYMKrirIDO/W3dfWQ0eeFRt9eRDBQhW20=;
-	b=VhIV4kLv9DVi2ZD6VpvY2HxCCxC897xOvcT9K5t5qvPHZ2+/auY1XpczXJ603cQzwPJA
-	 3/TcmKqz2qfn32csQgFvs3DDFxzhyJc3qng9/g9mKxPaQGRN4EK/o7Xg4DLLWKAE+C22e
-	 qLvJl13BIwgSfRnOR6BgrA4MW5LPNusyr+ZVTE6ugcCgtABsVGqE8s5ek9OpR6bMrd4ca
-	 AnNYOcs1wCIc0xPIzqP9zwxG/x9WAtlhSvkKRmBteDk1egGRWUsEKxweLcSU/aQt4Dy3z
-	 cWR9D/ct3X+i0fG+MlpUvlVAldshcFu7VIT86O1tjm/HuVQYVL+g29AOv46NB5AynBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6CCF21F01562;
-	Fri, 11 Dec 2026 21:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL/T5owZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288FA1F01564;
+	Fri, 11 Dec 2026 21:26:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023578;
-	bh=XzconQMCFgSYMKrirIDO/W3dfWQ0eeFRt9eRDBQhW20=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RYyq2pKRXRmc+GnrveeQ+N8BKSCH/vds6kmtM1YWRIkjfHAYAPFjhnMkQtKAvdM7f
-	 RCuE/vGh+6+0EaCjPCGb8vMkSA8UdeD35MB+kWdZxPJjcy30gjXBgfblcLK4Sj2L99
-	 mCM8jFrtlduayKWAPnEbxe4+HrCd2lIx/4vOnmT2MWLBHChtUJ9KHTccr8p7HJ7EO3
-	 yL6tYGw+rUO2DlAeJ/ZIKubRsbotO21VneXIp7xqDSMFQKVbYZ6887vaQvdsaRMca4
-	 aPRALikhd7apctxa31ABOf3yOIP/Ozppxj3o1sMRS6SGG0UatuffzOVsOoiRN6cMoW
-	 kmp7j2K1fZ77A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0BCB52AA7;
-	Fri, 11 Dec 2026 21:12:56 +0000 (UTC)
-From: Andrei Aleksandrov via B4 Relay <devnull+aladex.gmail.com@kernel.org>
-Subject: [PATCH v5 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume
- ring work
-Date: Fri, 11 Dec 2026 22:12:56 +0100
-Message-Id: <20261211-gsx1000-v5-0-761e5f981bfc@gmail.com>
+	s=k20260515; t=1797024392;
+	bh=hg/Ii7/qpR+2D5w4v8S9MYd0XQMHu2zSR+4IVfxR6zE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EL/T5owZ+ELpsb30MI6CdFXnzUkOMOTr0MKQ7TMsQWLo4kEZeO7a6HnEv8Iegl5bx
+	 Wj+wruk4MgVCpRzjcv7LGr7VDUUCTvsJluEzRBRBTTx07gxADjbfVfxUpKCeOVE/IK
+	 bklvbYOJ1DdPo2AmArVSTCzmD+Itind5ROP6Ga1wuvZnzoNARDAZPkBjMbB+qjIID0
+	 e4xqWd+zDCBd+Gwodtz+sZPU8E4Uvp6dRopITr63MmsCLwiQt3oAbK2nuwGMLnzrlE
+	 DiVNhMgwoQW8kTSJ6LppJ2MiS81f5LVLEe4W1jmH+FwEP8G6HNBMMZ/0b8czwkpSW9
+	 55fTEFDDZDsXg==
+Message-ID: <sashiko-outbox-264623@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U3RldmVuICdTdGV2ZScgS2VuZGFsbA==?= <skend@chromium.org>
+Cc: linux-sound@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
+References: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,118 +60,114 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOQQ6CMBAF0KuYrq2Zmba0deU9jIsCBWtUDFWCI
- dzdgguixuVP/vszA4u+DT6y7Wpgre9CDM01BbVeseLorrXnoUyZEVCGSJrXsUcA4FZBRVZrCQZ
- Yat9aX4V+Xtof3jk+8pMv7hOfGscQ7037nE91OPV+VzvkwI0QSslC6NzQrr64cN4UzYVNqx39c
- ZQcuPQSVOiodN9OLI4QFyeSsz6XVltd5sp8O/nHyeSEy7LMYamk+bg3juMLnIKzkFgBAAA=
-X-Change-ID: 20261127-gsx1000-950f29774080
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Andrei Aleksandrov <aladex@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797023576; l=4389;
- i=aladex@gmail.com; s=20261127; h=from:subject:message-id;
- bh=n5rTWJFULpTb1ncfISgI1sf5oAj/hSxCQWEDVxH8ZMw=;
- b=B2lBtyPvGMnzvWFRnmxxzixz9yfT2I7TliyuCX0mH7c6PSz7DMwgT+6NE1ih3qkSTm8HmAz1A
- 3ZPl37o2LaQDULHNsvFi1yPKohl1DnQhl0++idpfNA7IoruLSnQN2SH
-X-Developer-Key: i=aladex@gmail.com; a=ed25519;
- pk=BRFQEVGQ1X027TItMW+SIsAtbYscopzlk1EJT8Girkg=
-X-Endpoint-Received: by B4 Relay for aladex@gmail.com/20261127 with
- auth_id=1663
-X-Original-From: Andrei Aleksandrov <aladex@gmail.com>
-Reply-To: aladex@gmail.com
+Date: Fri, 11 Dec 2026 21:26:31 +0000
 
-The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
-Linux: turning it makes the volume oscillate or run down, and the usual
-workaround is to disable it with a hwdb rule [1][2][3]. This series makes
-it behave as on Windows, based on USB captures of the Windows inbox
-driver (usbaudio.sys + HID, there is no vendor driver):
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ALSA: hda: snd_intel_dsp_driver_probe() breaks disabled-DSP
+  fallback
+- [Medium] ASoC: SOF: Intel: missing ppcap check in
+  hda_dsp_probe_early() for 0x040300
+- [Low] ALSA: hda: snd_intel_dsp_driver_probe() probes NHLT on 0x040300
+  devices
+--
 
-- the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
-  matches the ring position, and compares it with 1/256 dB precision;
-- Windows writes fractional dB values from its 0..100 % scale to
-  channels 1 and 2 of FU 12, in 2 % steps per ring detent.
+commit 49d036621612fb8c4e0771925caffef9cf0c7198
+Author: Steven 'Steve' Kendall <skend@chromium.org>
 
-Patch 1 replaces the 1 dB FU 12 volume with a 0..100 control that writes
-the exact values measured from Windows, with a DB_RANGE TLV fitted to
-them. Patch 2 answers the ring's Vol+/Vol- in the driver with the Windows
-step: an input handler with a .filter callback swallows
-KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's own HID interface only.
+ALSA: hda/intel-dsp-config: Override Apollo Lake PCI class on Gauteng W3S
 
-With the TLV, PipeWire and PulseAudio map their volume through the dB
-curve, so the desktop percent differs from the number on the device
-display (50 on the device shows as 67 %). I'll propose a udev rule to
-PipeWire that sets ACP_IGNORE_DB for this device; with that rule the two
-match, tested here.
+This commit moves the config_table[] lookup ahead of the PCI class check
+in snd_intel_dsp_driver_probe() so DMI-matched entries bypass the class
+check, and adds a Gauteng W3S Apollo Lake ES8336 entry.  In SOF's
+hda_dsp_probe_early(), it allows PCI class 0x040300 to proceed when
+HDA_DSP_BAR is present.
 
-Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
-(005f, 00a1) are likely similar, but I have no captures of them.
+> diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp=
+-config.c
+> index f0a44fd111f3b..de0e76d8c3b39 100644
+> --- a/sound/hda/core/intel-dsp-config.c
+> +++ b/sound/hda/core/intel-dsp-config.c
 
-The captures, their decoding and a DKMS package of the same code (in
-use on 7.3) are at https://github.com/Aladex/epos-gsx.
+[ ... ]
 
-Disclosure: the reverse engineering and these patches were prepared with
-the help of an AI coding assistant. I reviewed the code, and I tested it
-on my own device; the captures are from my hardware.
+> @@ -703,6 +718,11 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+>  	if (dsp_driver > 0 && dsp_driver <=3D SND_INTEL_DSP_DRIVER_LAST)
+>  		return dsp_driver;
+> =20
+> +	/* find the configuration for the specific device */
+> +	cfg =3D snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_=
+table));
 
-[1] https://bugs.launchpad.net/bugs/1821496
-[2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
-[3] https://github.com/evilphish/sennheiser-gsx-1000
+[Severity: Low]
+Can calling snd_intel_dsp_find_config() before the pci->class =3D=3D 0x0403=
+00
+check trigger unnecessary NHLT lookups and spurious warnings on systems
+with the DSP disabled?
 
-Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
----
-Changes in v5:
-- Patch 2: run the ring work on the freezable workqueue, so it does not
-  race with system suspend and resume.
-- Patch 2: take a runtime PM reference on the control interface in the
-  ring work instead of snd_usb_lock: probe and resume raise chip->active
-  without runtime PM references, and the work is not synchronized with
-  them, so snd_usb_autosuspend() could drop references it never took.
-- Patch 2: unregister the input handler and cancel the work on
-  disconnect, not when the card is finally freed.
-- All three reported by the Sashiko AI review. Its suggestion to share
-  the input handle connect/disconnect helpers with the DualSense quirk
-  is left out to keep the DualSense code untouched; I can do it as a
-  follow-up if you prefer.
-- Link to v4: https://patch.msgid.link/20261211-gsx1000-v4-0-3a666a1d548a@gmail.com
+On a non-DMI system with pci->class =3D=3D 0x040300 whose DSDT exposes an
+unused ES83x6 HID, snd_intel_dsp_find_config() calls intel_nhlt_init()
+and logs "NHLT table not found" warnings on every driver probe, even
+though the match is discarded and legacy HD-Audio is selected.
 
-Changes in v4:
-- Update the cached volume only after both USB writes succeed, and write
-  again after a failed write even if the value is unchanged: a partial
-  write could leave the channels apart, and a reader could see a value
-  that never reached the device. Reported by the Sashiko AI review.
-- Link to v3: https://patch.msgid.link/20261211-gsx1000-v3-0-9eb49797db58@gmail.com
+> +	if (cfg && cfg->dmi_table)
+> +		goto found;
 
-Changes in v3:
-- Add a DB_RANGE TLV to the volume control (requested by Takashi Iwai).
-- Drop the RFC prefix and the design questions from the cover letter.
-- Link to v2: https://patch.msgid.link/20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com
+[Severity: Medium]
+Does bypassing the PCI class check for all dmi_table entries break
+legacy HD-Audio fallback when the DSP is disabled in BIOS?
 
-Changes in v2:
-- Take the snd_usb_lock reference before vol->lock everywhere: taking it
-  under vol->lock could autoresume the device, and the resume callback
-  takes vol->lock (self-deadlock). Reported by the Sashiko AI review.
-  Tested by forcing the device into runtime suspend and setting the
-  volume from it.
-- Link to v1: https://patch.msgid.link/20261127-gsx1000-v1-0-833554c37b82@gmail.com
+Pre-existing dmi_table entries (such as the vendor-only AAEON entries
+and Google Chromebooks) now jump to found even when pci->class is
+0x040300 with BAR 4 absent, returning SND_INTEL_DSP_DRIVER_SOF or
+SND_INTEL_DSP_DRIVER_SST.
 
----
-Andrei Aleksandrov (2):
-      ALSA: usb-audio: Add Windows volume scale quirk for EPOS GSX 1000 v2
-      ALSA: usb-audio: Handle the EPOS GSX 1000 v2 volume ring in the driver
+Legacy azx_probe() then aborts with -ENODEV, while SOF's
+hda_dsp_probe_early() also aborts with -ENODEV (and AVS's
+avs_pci_probe() fails with -ENXIO) due to the missing BAR 4, leaving no
+audio driver bound.
 
- sound/usb/mixer_maps.c   |  11 ++
- sound/usb/mixer_quirks.c | 416 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 427 insertions(+)
----
-base-commit: 486060b97284c95384744f030706f89e1980a46e
-change-id: 20261127-gsx1000-950f29774080
+Restricting the class 0x040300 bypass to an explicit entry flag and
+checking pci_resource_len(pci, 4) would keep driver selection consistent
+with hda_dsp_probe_early().
 
-Best regards,
---  
-Andrei Aleksandrov <aladex@gmail.com>
+[ ... ]
 
+> diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+> index 9fc95806697e1..fc537194f4eb8 100644
+> --- a/sound/soc/sof/intel/hda.c
+> +++ b/sound/soc/sof/intel/hda.c
+> @@ -766,9 +766,11 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
+>  		 *   (and may be required e.g. for DMIC or SSP support)
+>  		 * class=3D04 subclass 03 prog-if 80: either of DSP or legacy mode wor=
+ks
+>  		 */
+> -		if (pci->class =3D=3D 0x040300) {
+> +		if (pci->class =3D=3D 0x040300 && !pci_resource_len(pci, HDA_DSP_BAR))=
+ {
+>  			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting=
+ probe\n");
+>  			return -ENODEV;
+> +		} else if (pci->class =3D=3D 0x040300) {
+> +			dev_warn(sdev->dev, FW_BUG "DSP BAR present despite PCI class 0x04030=
+0\n");
 
+[Severity: Medium]
+Can allowing pci->class =3D=3D 0x040300 based solely on HDA_DSP_BAR lead to
+a NULL pointer dereference of sdev->bar[HDA_DSP_PP_BAR] in
+hda_dsp_probe()?
+
+If a 0x040300 device has a mappable BAR 4 but lacks SOF_HDA_PP_CAP_ID
+in BAR 0, hda_init() -> hda_dsp_ctrl_get_caps() returns 0 with
+sdev->bar[HDA_DSP_PP_BAR] left NULL.
+
+hda_dsp_probe() then unconditionally calls hda_dsp_ctrl_ppcap_enable()
+when !sdev->dspless_mode_selected, performing MMIO against NULL +
+SOF_HDA_REG_PP_PPCTL and oopsing during probe.
+
+Checking that sdev->bar[HDA_DSP_PP_BAR] is non-NULL after hda_init()
+when !sdev->dspless_mode_selected would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gauteng-au=
+dio-class-set-v4-1-78a9689150c4@chromium.org?part=3D1
