@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797020305;
-	b=eMRW1BtudwvcaZLCvFf48VCCjJCZH9bWRpvpmvwHy6q6TvurjywB0XvZxghAD9mmjSMp
-	 cc5/PqGqw6cmbsRbuwKY23AbKIP0IXYR511yxd8ymzBIsVaOcu1QcsWbEgGo1SxP/ap3S
-	 NmJKTyXHIkD4Y01/r0Ru1WLOH3DoYXLu1mR7Pd4p4O8ZW+0+FFF4rHN+vo1W+tDKO+czU
-	 12EC0M/MwrR7OzrjumOCJwjW5PwEhk9AF8WwwIfrMlPwg7OVvIpL8I4hO+GOq/mte7ptn
-	 612L4FNEJ1PhqwSLmi/YATICulpBH0qK7tPrcqsZJbZBzD5eZm1xhW8lWpzl9+noTgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020305;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yt2y96c/vy0mwoUVRl/AG6NLSX+ueyLiR+Gh71I6hB0=;
-	b=I7GcRjmd9Id3mwkPA92zudfKa3tdXSpq8ipMRUo2r8GEcMaDxgozr2BwP4EkCKIEi8xY
-	 s5Qazl3xYqGz1dvzbDkT8d6FEdpw8cnPlRgynrYrftVY6jstBk7KHhBFifXY31ij0A/t3
-	 ov4jU8zx4t3KPYLlLmWoIWv2QT6i0Tjfjq/Mdif8yure9Ya0m9RcjsG+Dc2SwL+qda4JJ
-	 Dngo4/bwxVwPHhdpQztXbI/E5jm1xLV90j38Uqr2T9X98iouSaAZd2TRUCCclg5oMCqza
-	 co6yUR0aNzlkKMPL/kBTTVG/3jWVP41EBUuesU2nxK3npZKoySq/yWC0eMbvV716uBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWGuAiw2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797021086;
+	b=1fkIdXupHf7EC/0KHrpUQrdPyj5U9gKLgvgEBrLdocVH+PDJ7tWwlYuQ+JDhN6Kn5F3R
+	 eDk7VuZlUIyN+AIc7Jcb5o3knwnayMaqZ+E4iBKLUVKhcn9K6/WxFutibT+S39duW2Too
+	 un9tTMXgClHOeViDcfH6A0Se0UiwPB3dyCcHRetmr2sWBfelAq7qi2HX8CBcy4jrXZli0
+	 V9MGM5t3/rR1B5NQGWtLvsCzSfivx264HTBhHnKIKKVPgB1fMCqmWuh7BVSFLEUQe04JW
+	 Vtr/hChlEQCknGDgPge9v/Bed6SLXk9tIPb/A5h39IQYD8lPd+nhEPcwAeAFZLUxORA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021086;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mxNVtJwxXX5vMoS/DgzCcPGhMvz6EdEek6qrXQd2JOE=;
+	b=aq+8VRzg6CNM1sf/Jzeijgng68nLmmD3IXLGIoypcAdA4MxjE2MBvyiupmU5bfrOCQoA
+	 LV6VSEo+th957aPGyD3XjwhTZzxnkcxFKO/jWBa16/tRcTDf3Cz4Y/WActzBpNS0xphNz
+	 6Po1rvN+giSSD24EHtc4Lxk/gyxc+RRn9LcUcw+WU/AZoCSVCo6ax/rJjPoMHrhKyiWMr
+	 o0CLNNdJgBBWYzBHUwOKjWk56NVhcXiPiajVAEbPGHnArqiT6hhup1yr1DbMXmhtqerb0
+	 Gk/wO5lgxruXG+yo0rKtX42m5gavG4Mr2L9Zn2eeWl2DfpiEs1x886mq11ytYhMKnyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEZhYyPM;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EF9606A6A4;
-	Fri, 11 Dec 2026 20:18:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB05606A31D;
+	Fri, 11 Dec 2026 20:31:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWGuAiw2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797020304;
-	b=NczCYRDkeu3T7Y49cEREzWpexqLTi8Q06I7calgFTM63wvcviiDH9SSwKEYe2UJODY2/
-	 BJYdU2fiXTTPgpYlCcMvtKv5DW8DJGk/HblaUIAHOSy3QLM3piDHk0dTq+TJrYeUXELTD
-	 /HDN0vIKlm8iStPoGvTAXfl7Eu1PnDDPcMr1CA0J7B9wGop2gCVI9zRw8kuloEnd0RJzH
-	 iBf+QsbAW1wEb8++v/++eqmf16xuKtJmT1xpVbN+smWJQwevAjsReef5hS/8Y4Hk8/Zn6
-	 A/Q/HAFyUxkZSCoww8Q6uEyOZNYEvaf2s9ziy4VgpmV2BZvryNaYztDXoVlNINXL8Yg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797020304;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yt2y96c/vy0mwoUVRl/AG6NLSX+ueyLiR+Gh71I6hB0=;
-	b=pw2J486MByArUAlXAt+vixF+mClfRf7FIWk6l86vJgGRnRYd7lamcfDd0AOr6Oci6yc4
-	 8/iAsWmd3yZyVOUfDUNoU4nZbyDdiP+mL28dCIMWDAYD1OmYG01np7XfOd4MkI+UP5qtT
-	 DzzBPEIEcqB3PYzLsWmjYY3VhsdKT8SxdOkMyhV1iHZfpyhwUiC+cJV7jQiecKyqbu6uh
-	 uD3G2A/lae0xTRZhO8L5x6RaUslyEEj5oAmu7dfU3z+UhFYM9BUwWxS9Xl3EYvpS/Y/Sg
-	 5+l5iDKvGc0aL93Sc4SqVT3GxGkr+Uq1k+W3t4LB3wtLADdoV+4GswyzJvT3BhfrKVA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 168161F01564;
-	Fri, 11 Dec 2026 20:18:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEZhYyPM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD601F01568;
+	Fri, 11 Dec 2026 20:31:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020304;
-	bh=yt2y96c/vy0mwoUVRl/AG6NLSX+ueyLiR+Gh71I6hB0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RWGuAiw2h3YRw0XxRlhq84pZHmh8vU0y2YYTTfSP2S+6YPjEyGbDB1S1qw8NqQF/K
-	 i066qgP5fItpb/ydwut/tm3RAM27dhxwvDW1evccMhBD/bsrHObVnPk8inCWDX6smr
-	 Q6W9xu/ORksZiji1bh5hlsm3+CfzNOV9HrVRnt0UDULcNCuj9bssEr7kqASK9JHS9r
-	 AFncVc9Q3p+yBZg2Igx7PZZUIQ58mmdaz+B/lRc1uQJ9/yeJpZNqwHH5jK9yg/HnfR
-	 WVm8S8mIy/hykeXOkH+gKINTdYmEOK5J337Bc9DWRglhZLSUMtv+AkRkmJZTpAk8Hh
-	 E0aFWKp4rzJmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C0D952A15;
-	Fri, 11 Dec 2026 20:18:22 +0000 (UTC)
-From: Andrei Aleksandrov via B4 Relay <devnull+aladex.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 21:18:22 +0100
-Subject: [PATCH v3 1/2] ALSA: usb-audio: Add Windows volume scale quirk for
- EPOS GSX 1000 v2
+	s=k20260515; t=1797021086;
+	bh=mxNVtJwxXX5vMoS/DgzCcPGhMvz6EdEek6qrXQd2JOE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aEZhYyPMKw7EVPSK0iOlTvw0K9pm1VrqLFwWQ1v4siDkUOl1bX7G3lU67DbVEPhDR
+	 yDjgCr51XBwOq6k24Nrh3eWB9B6c1QmbOdk57jarzqSKyO7KKMigSWIGBNdm003Bx+
+	 G1Ee4lz3+eCSdeZfL9cbXIZY4EjV7qV5RvqBgmM5JtmvBYdaYDd4D2Sm2kYIkL1rBo
+	 y4vRq4kp98nEeGt/4lz8j/n3Qc3133BlAcYBq4FjdBma7DLy69E2m0xduQQk8k1mL5
+	 4aYe31493OTXRQ78804gQ1Qwgl4fiBiciwMsCG8TUHiw7t54/t7aaCggK82p35FlSk
+	 SmnkC0QHh9w5g==
+Message-ID: <sashiko-outbox-264542@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] ALSA: usb-audio: Add Windows volume scale quirk
+ for EPOS GSX 1000 v2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrei Aleksandrov" <aladex@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-sound@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211-gsx1000-v3-1-9eb49797db58@gmail.com>
+References: <20261211-gsx1000-v3-0-9eb49797db58@gmail.com>
+ <20261211-gsx1000-v3-1-9eb49797db58@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,333 +61,137 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-gsx1000-v3-1-9eb49797db58@gmail.com>
-References: <20261211-gsx1000-v3-0-9eb49797db58@gmail.com>
-In-Reply-To: <20261211-gsx1000-v3-0-9eb49797db58@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Andrei Aleksandrov <aladex@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020301; l=10463;
- i=aladex@gmail.com; s=20261127; h=from:subject:message-id;
- bh=OJS9YTT4cDm/GAbGsDxBX+tlzvRQwf1kypLnwWOXmR8=;
- b=VBxlDUdN2koFKeilsZE6YK1eZ0Ujsk7/3q4Xfg2tlcWjFjt6R7767C4EhjLrittawHvhxXnpA
- ajX3EdfHpfHAJ1CAMtuqULM6cxfBjLWGbNEylNY71xetF41hH6HMQxz
-X-Developer-Key: i=aladex@gmail.com; a=ed25519;
- pk=BRFQEVGQ1X027TItMW+SIsAtbYscopzlk1EJT8Girkg=
-X-Endpoint-Received: by B4 Relay for aladex@gmail.com/20261127 with
- auth_id=1663
-X-Original-From: Andrei Aleksandrov <aladex@gmail.com>
-Reply-To: aladex@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 20:31:25 +0000
 
-From: Andrei Aleksandrov <aladex@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: usb-audio: hardware volume desyncs on partial or probe
+  write failure
+- [Medium] ALSA: usb-audio: data race on vol->value in
+  __snd_gsx1000_vol_set()
+--
 
-The EPOS / Sennheiser GSX 1000 v2 (1395:00b1) is a UAC1 device whose game
-output volume lives in Feature Unit 12 on interface 3. The descriptor
-claims -74..0 dB with 1 dB resolution, but the device expects the volume
-in the finer steps that the Windows inbox driver writes: Windows maps its
-0..100 % scale to fractional dB values (raw = trunc(dB * 256)) and writes
-them to channels 1 and 2, leaving the master channel alone. The number on
-the device display is derived from that value and shows the Windows
-percent.
+commit d0f8ecfb8d9ea3b4b2d1d2dd33f5ae88a1643458
+Author: Andrei Aleksandrov <aladex@gmail.com>
 
-With the stock 1 dB control the device never sees the value it expects.
-The display drifts from the desktop volume, and the volume ring (which
-sends HID Vol+/Vol- until the host volume matches the ring position, see
-the next patch) keeps correcting forever.
+ALSA: usb-audio: Add Windows volume scale quirk for EPOS GSX 1000 v2
 
-Replace the FU 12 volume with a single 0..100 control that writes the
-exact Windows value to channels 1 and 2. The table was measured with
-USBPcap from a 0 -> 100 -> 0 sweep on Windows; up and down produced the
-same 101 values. The value is written again on probe and on resume,
-because the device falls back to -1 dB on reconnect.
+This commit replaces the Feature Unit 12 volume control on the EPOS GSX
+1000 v2 with a 0..100 control that writes the Windows inbox driver's
+fractional dB table to channels 1 and 2, along with a piecewise DB_RANGE
+TLV.
 
-The control has a DB_RANGE TLV fitted to the table, within 0.13 dB of the
-written value at every step. alsa-lib accepts at most 256 bytes for a
-DB_RANGE, so it has 10 linear segments rather than one item per step.
-
-Captures and the decoded protocol:
 Link: https://github.com/Aladex/epos-gsx
 
-Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
----
- sound/usb/mixer_maps.c   |  11 +++
- sound/usb/mixer_quirks.c | 221 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 232 insertions(+)
+> diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+> index 4c7d68311f204..b340e443efda9 100644
+> --- a/sound/usb/mixer_quirks.c
+> +++ b/sound/usb/mixer_quirks.c
 
-diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
-index 9218ca6314ad..7db0de3e55b1 100644
---- a/sound/usb/mixer_maps.c
-+++ b/sound/usb/mixer_maps.c
-@@ -566,6 +566,12 @@ static const struct usbmix_name_map avermedia_gc553pro_map[] = {
-  * Control map entries
-  */
- 
-+/* EPOS GSX 1000 v2: FU 12 volume is provided by a mixer quirk */
-+static const struct usbmix_name_map epos_gsx1000_map[] = {
-+	{ 12, NULL, UAC_FU_VOLUME },
-+	{ 0 }
-+};
-+
- static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
- 	{
- 		.id = USB_ID(0x041e, 0x3000),
-@@ -799,6 +805,11 @@ static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
- 		.id = USB_ID(0x1532, 0x0552),
- 		.map = razer_barracuda_x_2_4_map,
- 	},
-+	{
-+		/* EPOS GSX 1000 v2 */
-+		.id = USB_ID(0x1395, 0x00b1),
-+		.map = epos_gsx1000_map,
-+	},
- 	{
- 		/* Sennheiser Communications Headset [PC 8] */
- 		.id = USB_ID(0x1395, 0x0025),
-diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index 4c7d68311f20..b340e443efda 100644
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -4656,6 +4656,224 @@ static int snd_xiisound_init_fu_pins(struct usb_mixer_interface *mixer)
- 	return 0;
- }
- 
-+/*
-+ * EPOS / Sennheiser GSX 1000 v2
-+ *
-+ * The volume ring does not report its direction: it sends HID Vol+/Vol-
-+ * until the host volume written to FU 12 matches the ring position, and the
-+ * display shows the host volume on the Windows audio-taper scale.  The
-+ * descriptor claims 1 dB resolution, but Windows writes fractional dB values,
-+ * so a 1 dB grid never lands on the value the device expects.
-+ *
-+ * Replace the FU 12 volume with a 0..100 control on the Windows scale.
-+ */
-+#define SND_GSX1000_CTRL_IFNUM	3
-+#define SND_GSX1000_FU_ID	12
-+#define SND_GSX1000_VOL_STEPS	100
-+#define SND_GSX1000_VOL_DEFAULT	60
-+
-+/* Volume per percent in 1/256 dB, as written by the Windows inbox driver */
-+static const s16 snd_gsx1000_vol_table[SND_GSX1000_VOL_STEPS + 1] = {
-+	-18944, -15718, -13978, -12781, -11866, -11126, -10505, -9969, -9498, -9078,
-+	-8699, -8354, -8037, -7743, -7471, -7216, -6977, -6751, -6538, -6336,
-+	-6144, -5961, -5787, -5620, -5459, -5305, -5157, -5014, -4877, -4744,
-+	-4615, -4491, -4370, -4253, -4140, -4029, -3922, -3818, -3716, -3617,
-+	-3520, -3426, -3334, -3244, -3156, -3070, -2986, -2904, -2823, -2744,
-+	-2667, -2591, -2517, -2444, -2372, -2301, -2232, -2164, -2098, -2032,
-+	-1967, -1904, -1841, -1780, -1719, -1660, -1601, -1543, -1486, -1430,
-+	-1375, -1320, -1266, -1213, -1161, -1109, -1058, -1008, -958, -909,
-+	-860, -812, -765, -718, -672, -627, -582, -537, -493, -449,
-+	-406, -364, -321, -280, -238, -198, -157, -117, -78, -38,
-+	0,
-+};
-+
-+/*
-+ * dB scale of the table above, a piecewise fit within 0.13 dB.  alsa-lib
-+ * limits a DB_RANGE to 256 bytes, so it cannot have one item per step.
-+ */
-+static const DECLARE_TLV_DB_RANGE(snd_gsx1000_vol_tlv,
-+	0, 1, TLV_DB_SCALE_ITEM(-7400, 1260, 0),
-+	2, 3, TLV_DB_SCALE_ITEM(-5460, 467, 0),
-+	4, 6, TLV_DB_SCALE_ITEM(-4624, 266, 0),
-+	7, 10, TLV_DB_SCALE_ITEM(-3885, 165, 0),
-+	11, 16, TLV_DB_SCALE_ITEM(-3251, 107, 0),
-+	17, 24, TLV_DB_SCALE_ITEM(-2627, 72, 0),
-+	25, 36, TLV_DB_SCALE_ITEM(-2060, 49, 0),
-+	37, 51, TLV_DB_SCALE_ITEM(-1481, 34, 0),
-+	52, 73, TLV_DB_SCALE_ITEM(-971, 24, 0),
-+	74, 100, TLV_DB_SCALE_ITEM(-442, 17, 0),
-+);
-+
-+struct snd_gsx1000_vol {
-+	struct usb_mixer_elem_list list;	/* kctl private data */
-+	struct mutex lock;			/* serializes value and USB writes */
-+	unsigned int value;			/* 0..SND_GSX1000_VOL_STEPS */
-+};
-+
-+#define to_gsx1000_vol(l)	container_of(l, struct snd_gsx1000_vol, list)
-+
-+/*
-+ * Caller holds a snd_usb_lock reference and vol->lock, taken in that order:
-+ * the lock reference may autoresume the device, and resume calls
-+ * snd_gsx1000_vol_resume(), which takes vol->lock.
-+ */
-+static int snd_gsx1000_vol_write(struct snd_gsx1000_vol *vol)
-+{
-+	struct snd_usb_audio *chip = vol->list.mixer->chip;
-+	__le16 buf;
-+	int ch, err;
-+
-+	/*
-+	 * Windows writes the same value to channels 1 and 2 and leaves the
-+	 * master channel alone, so expose a single value and do the same.
-+	 */
-+	buf = cpu_to_le16((u16)snd_gsx1000_vol_table[vol->value]);
-+	for (ch = 0; ch < 2; ch++) {
-+		err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
-+				      UAC_SET_CUR,
-+				      USB_RECIP_INTERFACE | USB_TYPE_CLASS | USB_DIR_OUT,
-+				      (UAC_FU_VOLUME << 8) | (ch + 1),
-+				      (SND_GSX1000_FU_ID << 8) | SND_GSX1000_CTRL_IFNUM,
-+				      &buf, sizeof(buf));
-+		if (err < 0)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+/* Returns 1 if the value changed, 0 if not, or a negative error */
-+static int __snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
-+{
-+	unsigned int old;
-+	int err;
-+
-+	lockdep_assert_held(&vol->lock);
-+	if (value == vol->value)
-+		return 0;
-+	old = vol->value;
-+	vol->value = value;
-+	err = snd_gsx1000_vol_write(vol);
-+	if (err < 0) {
-+		vol->value = old;
-+		return err;
-+	}
-+	return 1;
-+}
-+
-+static int snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
-+{
-+	CLASS(snd_usb_lock, pm)(vol->list.mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	guard(mutex)(&vol->lock);
-+	return __snd_gsx1000_vol_set(vol, value);
-+}
-+
-+static int snd_gsx1000_vol_info(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = SND_GSX1000_VOL_STEPS;
-+	uinfo->value.integer.step = 1;
-+	return 0;
-+}
-+
-+static int snd_gsx1000_vol_get(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
-+
-+	ucontrol->value.integer.value[0] = READ_ONCE(vol->value);
-+	return 0;
-+}
-+
-+static int snd_gsx1000_vol_put(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
-+	long value = ucontrol->value.integer.value[0];
-+
-+	if (value < 0 || value > SND_GSX1000_VOL_STEPS)
-+		return -EINVAL;
-+	return snd_gsx1000_vol_set(vol, value);
-+}
-+
-+static int snd_gsx1000_vol_resume(struct usb_mixer_elem_list *list)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(list);
-+
-+	/* Resume holds chip->active, so this does not autoresume again */
-+	CLASS(snd_usb_lock, pm)(list->mixer->chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	guard(mutex)(&vol->lock);
-+	return snd_gsx1000_vol_write(vol);
-+}
-+
-+static const struct snd_kcontrol_new snd_gsx1000_vol_control = {
-+	.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+	.name = "PCM Playback Volume",
-+	.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
-+		  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-+	.info = snd_gsx1000_vol_info,
-+	.get = snd_gsx1000_vol_get,
-+	.put = snd_gsx1000_vol_put,
-+	.tlv = { .p = snd_gsx1000_vol_tlv },
-+};
-+
-+static void snd_gsx1000_vol_free(struct snd_kcontrol *kctl)
-+{
-+	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kctl));
-+
-+	mutex_destroy(&vol->lock);
-+	kfree(vol);
-+	kctl->private_data = NULL;
-+}
-+
-+static int snd_gsx1000_controls_create(struct usb_mixer_interface *mixer)
-+{
-+	struct snd_gsx1000_vol *vol;
-+	struct snd_kcontrol *kctl;
-+	int err;
-+
-+	if (mixer->hostif->desc.bInterfaceNumber != SND_GSX1000_CTRL_IFNUM)
-+		return 0;
-+
-+	vol = kzalloc_obj(*vol);
-+	if (!vol)
-+		return -ENOMEM;
-+
-+	vol->list.mixer = mixer;
-+	vol->list.id = SND_GSX1000_FU_ID;
-+	vol->list.resume = snd_gsx1000_vol_resume;
-+	vol->value = SND_GSX1000_VOL_DEFAULT;
-+	mutex_init(&vol->lock);
-+
-+	kctl = snd_ctl_new1(&snd_gsx1000_vol_control, &vol->list);
-+	if (!kctl) {
-+		mutex_destroy(&vol->lock);
-+		kfree(vol);
-+		return -ENOMEM;
-+	}
-+	kctl->private_free = snd_gsx1000_vol_free;
-+
-+	/* On failure the control is freed together with vol */
-+	err = snd_usb_mixer_add_list(&vol->list, kctl, false, true);
-+	if (err < 0)
-+		return err;
-+
-+	/* The device falls back to -1 dB on reconnect; make it match the control */
-+	err = snd_gsx1000_vol_resume(&vol->list);
-+	if (err < 0)
-+		usb_audio_warn(mixer->chip,
-+			       "GSX 1000: cannot set initial volume: %d\n", err);
-+	return 0;
-+}
-+
- int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- {
- 	int err = 0;
-@@ -4852,6 +5070,9 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- 	case USB_ID(0x1c75, 0xaf02): /* Arturia AudioFuse */
- 		err = snd_audiofuse_controls_create(mixer);
- 		break;
-+	case USB_ID(0x1395, 0x00b1): /* EPOS GSX 1000 v2 */
-+		err = snd_gsx1000_controls_create(mixer);
-+		break;
- 	}
- 
- 	return err;
+[ ... ]
 
--- 
-2.56.1
+> +static int snd_gsx1000_vol_write(struct snd_gsx1000_vol *vol)
+> +{
+> +	struct snd_usb_audio *chip =3D vol->list.mixer->chip;
+> +	__le16 buf;
+> +	int ch, err;
+> +
+> +	/*
+> +	 * Windows writes the same value to channels 1 and 2 and leaves the
+> +	 * master channel alone, so expose a single value and do the same.
+> +	 */
+> +	buf =3D cpu_to_le16((u16)snd_gsx1000_vol_table[vol->value]);
+> +	for (ch =3D 0; ch < 2; ch++) {
+> +		err =3D snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
+> +				      UAC_SET_CUR,
+> +				      USB_RECIP_INTERFACE | USB_TYPE_CLASS | USB_DIR_OUT,
+> +				      (UAC_FU_VOLUME << 8) | (ch + 1),
+> +				      (SND_GSX1000_FU_ID << 8) | SND_GSX1000_CTRL_IFNUM,
+> +				      &buf, sizeof(buf));
+> +		if (err < 0)
+> +			return err;
+> +	}
+> +	return 0;
+> +}
+> +
+> +/* Returns 1 if the value changed, 0 if not, or a negative error */
+> +static int __snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned i=
+nt value)
+> +{
+> +	unsigned int old;
+> +	int err;
+> +
+> +	lockdep_assert_held(&vol->lock);
+> +	if (value =3D=3D vol->value)
+> +		return 0;
+> +	old =3D vol->value;
+> +	vol->value =3D value;
+> +	err =3D snd_gsx1000_vol_write(vol);
+> +	if (err < 0) {
+> +		vol->value =3D old;
+> +		return err;
+> +	}
+> +	return 1;
+> +}
 
+[Severity: Medium]
+Can a failed USB write leave the hardware volume out of sync with
+vol->value?
 
+In snd_gsx1000_vol_write(), channels 1 and 2 are updated in separate
+snd_usb_ctl_msg() calls.  If the second channel fails, channel 1 stays at
+the new value while __snd_gsx1000_vol_set() restores vol->value to old.
+Any later write of old then hits the value =3D=3D vol->value check and skips
+USB I/O, leaving the channels persistently imbalanced.
+
+The same short-circuit happens if the initial snd_gsx1000_vol_resume() in
+snd_gsx1000_controls_create() fails: the device stays at its -1 dB
+reconnect fallback while vol->value is SND_GSX1000_VOL_DEFAULT, so writing
+60 is ignored.  Tracking whether the hardware is in sync (for example with
+a dirty flag set on write failure and checked alongside value =3D=3D
+vol->value) would let retries resync the device.
+
+[ ... ]
+
+> +static int snd_gsx1000_vol_get(struct snd_kcontrol *kcontrol,
+> +			       struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct snd_gsx1000_vol *vol =3D to_gsx1000_vol(snd_kcontrol_chip(kcontr=
+ol));
+> +
+> +	ucontrol->value.integer.value[0] =3D READ_ONCE(vol->value);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does this READ_ONCE(vol->value) race with the plain stores to vol->value in
+__snd_gsx1000_vol_set()?
+
+snd_gsx1000_vol_get() does not hold vol->lock, while __snd_gsx1000_vol_set()
+writes vol->value without WRITE_ONCE() before the blocking USB transfers
+and reverts it on error.  Because snd_mixer_oss_put_volume1_vol() invokes
+kctl->put() under a read lock on card->controls_rwsem, it can run
+concurrently with snd_ctl_elem_read():
+
+CPU0                                    CPU1
+snd_mixer_oss_put_volume1_vol()
+  down_read(&card->controls_rwsem)
+  ... -> __snd_gsx1000_vol_set()
+    vol->value =3D value                  snd_ctl_elem_read()
+    snd_gsx1000_vol_write()               down_read(&card->controls_rwsem)
+      [blocks on USB I/O]                 snd_gsx1000_vol_get()
+                                            READ_ONCE(vol->value)  <-- race
+    vol->value =3D old  (on error)
+
+In commit "ALSA: usb-audio: Handle the EPOS GSX 1000 v2 volume ring in the
+driver", snd_gsx1000_ring_work() also calls __snd_gsx1000_vol_set() without
+card->controls_rwsem.  This causes a KCSAN data race and lets concurrent
+readers observe an uncommitted or failed volume value.
+
+Passing the target value directly to snd_gsx1000_vol_write() and updating
+vol->value with WRITE_ONCE() only after the USB transfers succeed would
+avoid both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gsx1000-v3=
+-0-9eb49797db58@gmail.com?part=3D1
