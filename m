@@ -1,51 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981541;
-	b=uexdrZlBH1gTK9oN4yeoA/NHNbkPZoGUi1KOCzrOmXGww6kBJ15sXELEXyxTgkoAulVW
-	 WatiE9XLUP+H/Rb4qmKjCq+xoMm2J06D9ciLbiRPZu1+Uw6EfWpAnjH/QDIJ6Feidz1Th
-	 EIRJSBw8/PN+U4ATeTYWczprSGUpte1JsREJ3OULwDGu75mDzBR+0rNMLz6khabajuXgv
-	 aK+IKkpFjroAnhUMi4h6jS6c5LBCherd6NqZeCvkWD4DnkLSU9ncRzCrDZktboDjBHshj
-	 /V1p8Bk2FPmLu/HL5SK5BJw99I6luiLVI28XRlD7RS+ugZk5kiwVh2CMRIqrBdoiMsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981541;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	b=NXCdrO+XcJ9JoGBJ9Meyl4eWaW475jBWph2+Z7wipkJQnr6g6mllXHBCcUUsbUS0tqin
-	 rxLibwLvrfkKtOhWJIKR339nGm72vYYH5+CdFxK+HP57/1pjLlbn6J4tPU/P7mInC20Tb
-	 CjIJkSncfaOmGEmDyfx9mTVTxZO36/FX3hvn5EfajRi1hU1brpVv59OPn/h2MMVZNDl5K
-	 p89nhUznUGjRSH09FqxY80UEF5hrGaEHNSyrIZuPIAYr0kmwvNHfXntr+F+PmXe/M8geN
-	 vUy9C2CAF6HLgAeEu2Zmxxt5ME/9Xx/fZTivchfa3f9n+iXEE8X2/NqzJIHZyClgFRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796981898;
+	b=J4e1jPKXMDuh75QiG5C9Flhj5C+X2zB1gEZvXeEs5zO668opupuz2o0bXdfRPmkg/swD
+	 LCDbcCHuRT5fX0SY8TfQGjGZc9iwakWazkwAGt53IDZFPNSbLkHZQAvLijJAujgReF2hG
+	 OYLxUDPREimoGEMTvVH0WFvgIQdRATJjWOgSLciNwufgUZumT34CXtTS3ZytwvTGD0Lk6
+	 lzQ56MBe7TsDmBqgnr1zALvA0VdiuHikTMtmgzbyRUGjDPWzGkP9y+632HiOWa131Q4iy
+	 GpgW/5R+5BkKlNnnLPRL77AMVu35M8/phoAJ6zspe46KGVlC/JhqAyR7xXu0rVzxabg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981898;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	b=lnmz78nlayGlAas8pRzYm80te2JFYAQCQtc4kjmzct3NrLCSKk3iAeadBdOi/vmwdoTn
+	 CMSzAUZo5TpwYwtC/9GQRZGT5UjRe7vOHss8MuDpen/DlIjvVlMfehNZfBFjjsp3sN93Y
+	 N5I/iI7awUIzJMLP7HL8R2QLI5e3PEbbngBfYf2b6wD4mCu6mq2WuJ7fjNODK1Wg95H+3
+	 1YB4LEBntvSdshRIr9tuaoNQlWjN9L0a7zN8rlLpMr8iZ15h/yhJ9P0pev1SBXUYnCmq0
+	 dBz3VfcHbVoiCCV6NmtOWmTMlnX8465MtHm5U+bzaeEE2H2jZRYUE2XtTejK2qY3Diw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbefQUJ9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF18606A327;
+	Fri, 11 Dec 2026 09:38:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbefQUJ9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796981898;
+	b=xdS7/xQfAwjCUbNbJ2PK0WSNqNJmEg8201PuM084HMiWX7UolX/iUwUp1yvoSGcGk7/X
+	 rAgZCTPKz8eO8QydC4S+AcktPHuBscmuWKU6uTrD01WANVzFOM/oAGw4da8L2bsowj8+K
+	 OlhD/yRBwP3+n6LQgB9f/OhrJfLkMPeaYzp8OWOOMHlJgT1wW6VXEtUixD6eD8GFECDO0
+	 m8kXFZKnc0hjKCXM4C7fEvSU+mQZFWZ364vtXDWdtSkbhLiqqgcgAjRL7rHjV6rJFWU0R
+	 6m/Py0/aF85DT1LiHemmC5sddd46h9faOKwLxxEhPzuz6b7QLZpLvQuPDsmYzsRAeBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796981898;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	b=jOVF5nF94ttYRSwgS1UInDVliHHvwiEJjh9IRYmOTcn5aTtiadEK7navJUhDJZUcxAZ6
+	 y2hHCy7+Li4FTfott0weoBJebJKGiRfB+5LM11OhWbXCn047z62yCLLAopRNJKvCxelWh
+	 r0hTans3viTLrFg6Xf2Nm5uNmxPHMCrjvdmH83ifK7ERYk7w7k3kvu6BXyduQ/TW8s/g/
+	 H0kQ/isaY/pp0tg11zzA7jEv8V7OsowRBaNQEryyHAHgKTsAYyR3LMosmJao7/dr0KmWC
+	 V91g2dPjSBmmGymehgCAmNvaXPhuDIZclecGATBdTNq9XDUn36Ea1IbO0r+CJki8sWQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F76606A31D;
-	Fri, 11 Dec 2026 09:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aWk9gkDY
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e4e10;
-	Fri, 11 Dec 2026 17:32:16 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-Date: Fri, 11 Dec 2026 17:32:14 +0800
-Message-ID: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id B09BF1F0092B;
+	Fri, 11 Dec 2026 09:38:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981898;
+	bh=UUcHawNX3jntTuJdyzEeEwNV4hRmnLpjPtIlY8i2/jo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MbefQUJ9CWT9kcidIo9/uieq3C+kcWAUWX2+W7jYAdDznNlJ1ZDRigscuUMy/1Fli
+	 m/TlMO69DgxPsgEmNba7b+C826Vu3R6LmGteWxpx+jBTT+4mx6MkMm+5t4DdDq7/xT
+	 OZXX6AHEGbH+oR9/mchTL5elfsb6tcO/kk/+rCArH+noIZ49YLoJ3jWUp/e6TYAhnB
+	 kQ28pmetlyl91sQQHupDdEdklkG5gP5eV8LgucxJC59aT7D13YJn8yniAUoAbKMztP
+	 DnhplGdEpzcbWtyFQn7Z+K0jCv4G6BYi4x0ZghtFtfDlcykk3dQC6frWdguByJPUuE
+	 VqYkO52t4dgLw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 465EC5275E;
+	Fri, 11 Dec 2026 09:38:17 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+Date: Fri, 11 Dec 2026 09:32:28 +0000
+Message-Id: <20261211-btrfs-alsa-61-v1-0-93d2ccb0b18c@certik.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -55,90 +83,57 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26472368a03a1kunm017df869d0cd3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR9JVk8dT0NDHx9NSk4fSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=aWk9gkDYK10enuFomPtuTRMWlPcsBhFs/+r0QR5F5L7L+iJ2GrjQmGHVjse7/XCcZjgtMJMk/9YFEQ+nPqKGyrnqSYAJ5SYirffvi+6RXxRNexn5ADp9zVqUfIfbx7cKrhgcAQHCZrQbr1otDA/FSdy7BOm6x+uX64QfSpOyAow=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=E3a8fZahTlssNDaBuVQh8yOZIaZpG5qK3qEnQGT3NoM=;
-	h=date:mime-version:subject:message-id:from;
+X-B4-Tracking: v=1; b=H4sIACzDG2sC/1WNwQ6CMBBEf4Xs2UVasCH+CvGwLYvUkGK61WgI/
+ 26rJ4/zMvNmA+HoWeBcbRD56cWvIQd1qMDNFK6MfswZdKON0kqhTXESpEUIjcIT9X1n26Yj10L
+ e3CNP/vX1DWBqVb/h8sPysDd2qbhK0ZIw2kjBzQUJhzGt64KFH/8+YN8/JyyxBqYAAAA=
+X-Change-ID: 20261211-btrfs-alsa-61-5a884b304ac3
+To: stable@vger.kernel.org
+Cc: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>, 
+ linux-btrfs@vger.kernel.org, cassiogabrielcontato@gmail.com, 
+ Takashi Iwai <tiwai@suse.de>, linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981548; l=959;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=mIHk8LCEdz4Zd5nR0/mcRUoBhNPL/pNCaalYE5d20Uw=;
+ b=xawQ9jYYKNoAojF1JVPlnbioV44CLglwgOFmi3E48bKlqFuVwPt5Gp4mSzx2xAn1udIhIWO8u
+ bfiofa42dmwAIKPDbukHGUcIx7paKEmNB0odOPVJTzSyilfbrbd5mEt
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-snd_korg1212_create() requests the shared interrupt before the MMIO
-register pointers and the shared DMA buffer are set up.  The interrupt is
-enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-commands, is assigned even later.
+Two fixes that 6.6.y and newer already carry, both adapted to
+6.1.y. Each patch notes the difference and the tests that ran on
+v6.1.194.
 
-Move the IRQ request after both initializations.
+1. btrfs: ensure no dirty metadata is written back for an fs with
+   errors (CVE-2025-40303)
+2. ALSA: pcm: oss: Fix setup list UAF on proc write error
 
-The crash seen when the interrupt arrives during the window:
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor read access in kernel mode
- RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
- Call Trace:
-  <IRQ>
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_fasteoi_irq+0x15f/0x3d0
-  __common_interrupt+0x58/0x120
-  common_interrupt+0x79/0x90
-  </IRQ>
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP): with the unmodified
-module bound to QEMU's edu device (1234:11e8) through new_id, raising its INTx
-while the request_irq() return path is delayed produced "BUG: kernel NULL
-pointer dereference" at RIP snd_korg1212_interrupt in 3/3 runs.  With the
-reorder applied, the same init.sh raises the interrupt inside the window, the
-handler reads the mapped register, and probe continues without any report
-(firmware load then fails as expected).  W=1 and default builds show no new
-warnings; checkpatch --strict is clean.
- sound/pci/korg1212/korg1212.c | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+Cássio Gabriel (1):
+      ALSA: pcm: oss: Fix setup list UAF on proc write error
 
-diff --git a/sound/pci/korg1212/korg1212.c b/sound/pci/korg1212/korg1212.c
-index bb442b556158..091ab9cf0e91 100644
---- a/sound/pci/korg1212/korg1212.c
-+++ b/sound/pci/korg1212/korg1212.c
-@@ -2041,15 +2041,2 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 
--	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
--                          IRQF_SHARED,
--                          KBUILD_MODNAME, korg1212);
--
--        if (err) {
--		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
--                return -EBUSY;
--        }
--
--        korg1212->irq = pci->irq;
--	card->sync_irq = korg1212->irq;
--	card->private_free = snd_korg1212_free;
--
- 	pci_set_master(korg1212->pci);
-@@ -2098,2 +2085,12 @@ static int snd_korg1212_create(struct snd_card *card, struct pci_dev *pci)
- 	korg1212->sharedBufferPhy = korg1212->dma_shared->addr;
-+	err = devm_request_irq(&pci->dev, pci->irq, snd_korg1212_interrupt,
-+			       IRQF_SHARED, KBUILD_MODNAME, korg1212);
-+	if (err) {
-+		dev_err(&pci->dev, "korg1212: unable to grab IRQ %d\n", pci->irq);
-+		return -EBUSY;
-+	}
-+
-+	korg1212->irq = pci->irq;
-+	card->sync_irq = korg1212->irq;
-+	card->private_free = snd_korg1212_free;
- 
+Qu Wenruo (1):
+      btrfs: ensure no dirty metadata is written back for an fs with errors
 
--- 
-2.43.0
+ fs/btrfs/disk-io.c       |  9 +++++++++
+ sound/core/oss/pcm_oss.c | 21 +++++++++++++--------
+ 2 files changed, 22 insertions(+), 8 deletions(-)
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261211-btrfs-alsa-61-5a884b304ac3
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
