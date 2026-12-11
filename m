@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959411;
-	b=dDoTmhnf6NMp7HsSVb4jwo1sPLj1XUG3hLyDErikTiYretON5nk1kE7HthfggObJxhI4
-	 3MogAqcsx9ed8NKEH1Ctlu1K0VOlEvXVjNNg83GUEWtIuchwTWqbSH8NhZ6mAPyk1+H2p
-	 yqo0kzVkLCUVEpslDhBgciQdjT2qXl37adnYCelTXGzv/ZvVwei/tN97p2S8QClmPjY6t
-	 WrglClfAC5N0Hu4Clrcam1pAtoEvgOXs1rEf/M20c2r8PYjl2/wl7PjcdEQ1WS6ueJ8ZJ
-	 AC92VjIbrlMOoCOdwz5VFq0+Uad/tSfj00Cwtv0l89p+MHmN0aNxoP9pBm8AkGmwsmg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959411;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vQLn7PqYAf0bQcanQV4aOQ38oTSh8qSSMqp73kY2axs=;
-	b=a19HCIJ8Q8ffuDrRMgAPdiInjOocNr7X+/Lf9TsuRqQO8hBuOS+dPw10H/EzHBTscmzT
-	 JIIn9rqJTKGjYzmboCEXLTp2IhNZbjwWGBs2iQJDDC45ql+P++FoKcoP9chQXPFiNOp/f
-	 to/Hh/qeaSNBR+4W99Z9ZCxzYTvvZXgTbPPWqPHeTdFaNktbsNtzOXlYLm9TjF9KhhZC1
-	 V8E+VgTTEqX6aFJ4JQ0nzHPf/7KMbXEuFBdbGnG+eEQHUiiTWFRtRqsHqPL9ZdumS+dzq
-	 zRQNzbANrnoUvKN921b2HCBFFWS5CZpETFbAqI4zAsi0xZH3LBmjEZcZKBZES+vgUUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llxBEriu;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796961165;
+	b=02KEHotr24xj+fDaFnCpcV9gMvJo+M+fhi1QQSXS21znco/6igF7s+YdobQYrJKkskKA
+	 fJOzM3fT8IlwR9q1omkaq13jIK6ia0f1SrDZgnAD0hQDAGlnrLlWO7cqJNY2CIIlkN38I
+	 SdLcBU794xr0qc5fVKObt6g4CBKQRGJIxjR9aTSFmWpkEn/BCtTKqZLzjX5cuoumDfuId
+	 1JbG72Kwi7h8xRk19F0upIs8d9OVK1F1czNPGTDPNhR1lKY274SZJBzsJbnl5NVzrPXl2
+	 +WuLj3IwexzraWrqdbVQzusc3QMJt0ulaQTRvxzfVzS1hQHB647Jc6yWHrdnQgjiieQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961165;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
+	b=3uCHV9a6o8oceWpNq9dzwYJoEE6zrjxVizr+FNaTOS02S/k34e/hlwZABOXxbo0toFdS
+	 y29f8Setdgr4enm+eX0cN91TlgPnTmIK2I61riCdA4tM5SrhdUtYbPd6IjJaYDAriz3MC
+	 ZKXJcD18OvyHIcUXg1R82u+ucGz7ixqNLZLZLSEnOaxrDFI0N3QEWNY6Sebx2We2huCwL
+	 eNBnAQSgltRW9IJor4JU3th5VaSXIm9CDPRR1rkv2SrJBLoN6o1oRZEAFBMKHLUkW7/Fn
+	 gZQz9JWrs5gej68ntAMfHtbnepGDNNN0jwWnESIoABYDDlRJMnVSPSskiPyTGMLsI+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=ccsPkH6m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 545F8606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 03:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C021F606A31A;
+	Fri, 11 Dec 2026 03:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llxBEriu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0BC41F0092B;
-	Fri, 11 Dec 2026 03:23:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959410;
-	bh=vQLn7PqYAf0bQcanQV4aOQ38oTSh8qSSMqp73kY2axs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=llxBEriukmnyP4FMAdIj0G/2FmY1UQl0WuJBbFVDt8iITwkBxpQYJ6ResvbGtdhRy
-	 58ombd1hoQaq8htX5pGk2ZKK+HrDsBtmrsiYidoE8xoN9Fl/b4byBheZX4RBfT/u6F
-	 z4dirBL8QjMend4UYMOoX7OQTeACtf/YEEzbI0it7oTKYOTlno95EpIYiE59NDdPxM
-	 2ybQHf6CInRZmRwNssyjcNuThTYTyZweK+mIlkpzCdShTjOYpUxU4qMk/mSYLakSEi
-	 ezOLgID0+IL61xAezkqiNCl8tlla+FWaqnFxkoYZklpRTW3tYBZKxp+WKWKPY8nqLU
-	 oEsxAxOkHDrkw==
-Message-ID: <sashiko-outbox-262481@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: SOF: ipc4-control: Handle TOCTOU in
- sof_ipc4_bytes_ext_put()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Syh-Xiong <1850029304@qq.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <tencent_E038BE6BD6C25C3FF0A78D9B5549829CC706@qq.com>
-References: <tencent_E038BE6BD6C25C3FF0A78D9B5549829CC706@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=ccsPkH6m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796961165;
+	b=oz71vW4MfswU6+1o6Hj5PydybIGRpQt23XTDXQ01aUmNR9E0biS1ZzPJ4qfLxpRju86h
+	 +oUp8QP2GVXyJXYZHANoGkui0zB251LNJgmiax2xusKlcgZInP33PzpBectu9xNQw1Gzg
+	 Aeg+OEH5h1fQW7J/qXTj93vdtfVEwtaZeOeDameL3iujUq2jkftHZ1tL9XBB4Rd4D/a2D
+	 5YFdamfh+EJB+FmwuXU05OuLVEFc8+77Bio9KGRj33JOckx8SonT65CNU2g93YZ8on/OQ
+	 g9ANzIZ5SXhI3teL1U3ZWAKZkd+U2V4j+wZHUdX8xVF24d8ws8ge59ERw95DeCTH2dQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796961165;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
+	b=K2OnsIDnrjhkxEwOS+Mt2MxTg1Hr1AmwOvvn88lZvLOSn+VKekk3gLaVpX8CtIJCMa8N
+	 egZXJLxmJhKNo9AImojZY0rwxdHTJFtEX1DOT0B4GcZD6bvJSOYPo01/w88qEcU/IkuI7
+	 QtaMEqqCM+JC8oScxIZbkUTmICllDMSzbzHMdy1BLqrb8EEKN50QKIGfv/tnZkLXCIKDX
+	 TXizA/BwBdsHTbCVkFH3v7eNpR8FM+bGg1/FbIAkl0qfMpFpdqKwK3UKjM6p/3GfclIDo
+	 FfBFMry/oZi9SciS93TEvbqQDKHVAkx6dXpamOLbSA5XvMlYyt276xZHS8YVufiu+tw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C358D1F0092B;
+	Fri, 11 Dec 2026 03:52:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1796961165; bh=jlCbR3x16UPmYX87DNjw7cFX4k6XBkNWyLaBhlq0i7M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=ccsPkH6mGQCQ9OdvPyAeCK2+ms5kfXvbXXVxcIYowVr84zk05vS7e7uiZJrm406bh
+	 QZjUSHuJdz/GThkX5GSkzqCw6J83kyZTkGCP7dG8lTQYkwBk4mOspWOAZwKmvwmlsK
+	 dbVu+g5/0w4MzRj5TTDMmdf/K044LwX0U1RUYDgE=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4C14852496;
+	Fri, 11 Dec 2026 03:52:44 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Fri, 11 Dec 2026 11:52:42 +0800
+Subject: [PATCH RFC v3 1/4] ALSA: usb-audio: report mixer resolution in
+ procfs
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,167 +78,68 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:23:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-sound-rfc-v3-1-1b82f044f69d@linux.dev>
+References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+In-Reply-To: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Chris Chiu <chris.chiu@canonical.com>, 
+ zhanjun@uniontech.com, kernel@uniontech.com, 
+ Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961162; l=1539;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=CQJuw16YJ6JZd8IXvKcXD1x51GXMcRsMK91fYo58EBo=;
+ b=b8u1AEvdcCy/Wi39P8lIu7mI5Q0ujbPuXAORCZb1FTWFNeSusePDXjGMa3IPBfSf2qBNmCLgF
+ 7niHGyV0jnPBtLjdTtNblIIiIAsyeawoLptAYvlELul0gab7JpwlZsG
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ASoC: SOF: sof_ipc4_bytes_ext_put() exposes unvalidated data
-  size
-- [High] ASoC: SOF: err_restore in sof_ipc4_bytes_ext_put() races on old
-  backup
-- [Medium] ASoC: SOF: sof_ipc4_bytes_ext_put() rolls back to stale
-  backup on error
-- [Low] ASoC: SOF: commit message misstates tlvd->tlv as user pointer
-  read
---
+The usbmixer proc file reports the minimum and maximum values of each
+mixer control, but not its resolution. This makes it difficult to work
+out which raw USB volume value corresponds to a given ALSA mixer step.
 
-commit ea7ad9257d2ee2cf3f5ab9d4a733156058199c56
-Author: Syh-Xiong <1850029304@qq.com>
+Include the resolution in the range dump to help diagnose devices with
+broken mixer volume ranges. Hold the mixer mutex while dumping the
+control so that the range is consistent with lazy initialization.
 
-ASoC: SOF: ipc4-control: Handle TOCTOU in sof_ipc4_bytes_ext_put()
+Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+---
+ sound/usb/mixer.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-This commit changes sof_ipc4_bytes_ext_put() to copy the TLV payload
-from user space into the control buffer before validating the ABI header
-magic and size, and routes validation failures to a shared err_restore
-path.
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index bc1bdd5c43f5..cbc91746c619 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -3727,12 +3727,17 @@ static void snd_usb_mixer_dump_cval(struct snd_info_buffer *buffer,
+ 		[USB_MIXER_U32] = "U32",
+ 		[USB_MIXER_BESPOKEN] = "BESPOKEN",
+ 	};
++
++	guard(mutex)(&list->mixer->lock);
++
+ 	snd_iprintf(buffer, "    Info: id=%i, control=%i, cmask=0x%llx, "
+ 			    "channels=%i, type=\"%s\"\n", cval->head.id,
+ 			    cval->control, cval->cmask, cval->channels,
+ 			    val_types[cval->val_type]);
+-	snd_iprintf(buffer, "    Volume: min=%i, max=%i, dBmin=%i, dBmax=%i\n",
+-			    cval->min, cval->max, cval->dBmin, cval->dBmax);
++	snd_iprintf(buffer,
++		    "    Volume: min=%i, max=%i, dBmin=%i, dBmax=%i, res=%i\n",
++			    cval->min, cval->max, cval->dBmin, cval->dBmax,
++			    cval->res);
+ }
+ 
+ static void snd_usb_mixer_proc_read(struct snd_info_entry *entry,
 
-> Fix by copying the data first and validating magic and size on the same
-> kernel buffer that is used afterwards. Also require the TLV payload to
-> contain the complete ABI header and the payload it declares, and read
-> the TLV pointer from user memory only once.
+-- 
+2.56.1
 
-[Severity: Low]
-Is "read the TLV pointer from user memory only once" accurate?
 
-struct snd_ctl_tlv defines unsigned int tlv[] as a flexible array member,
-not a pointer stored in user memory.  Evaluating tlvd->tlv only computes
-an address offset without reading user memory, and the new local variable
-tlv is only used once.
-
-> diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-> index 665afea29d281..da706ecc4c509 100644
-> --- a/sound/soc/sof/ipc4-control.c
-> +++ b/sound/soc/sof/ipc4-control.c
-
-[ ... ]
-
-> @@ -721,26 +713,47 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_co=
-ntrol *scontrol,
->  			return -ENOMEM;
->  	}
-> =20
-> -	/* Copy the whole binary data which includes the ABI header and the pay=
-load */
-> -	if (copy_from_user(data, tlvd->tlv, header.length)) {
-> -		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
-> -		       sizeof(*cdata) + scontrol->max_size);
-> -		scontrol->size =3D sizeof(*cdata) + sizeof(*data) + data->size;
-> -		kfree(scontrol->old_ipc_control_data);
-> -		scontrol->old_ipc_control_data =3D NULL;
-> -		return -EFAULT;
-> +	if (copy_from_user(data, tlv, header.length)) {
-> +		ret =3D -EFAULT;
-> +		goto err_restore;
-> +	}
-
-[Severity: High]
-Can copying directly into data expose an unvalidated data->size to a
-concurrent widget setup and cause an out-of-bounds kernel heap read?
-
-sof_ipc4_bytes_ext_put() holds card->controls_rwsem, not
-swidget->setup_mutex.  While copy_from_user() is stalled on a page fault
-after writing the ABI header, or before the size check runs, a concurrent
-sof_pcm_prepare() can read the unvalidated data->size from shared control
-memory:
-
-CPU0 (TLV write)                   CPU1 (PCM prepare)
-down_write(&card->controls_rwsem)
-sof_ipc4_bytes_ext_put()
-  copy_from_user(data, tlv, ...)
-  /* writes unvalidated data->size */
-                                   sof_pcm_prepare()
-                                     sof_widget_setup()
-                                       mutex_lock(&swidget->setup_mutex)
-                                       sof_ipc4_widget_kcontrol_setup()
-                                         sof_ipc4_set_get_bytes_data()
-                                           sof_ipc4_send_bytes_control_data=
-()
-                                             memcpy(..., data->data,
-                                                    data->size)
-                                             <-- out-of-bounds read
-  if (data->size > ...)
-    goto err_restore;
-
-Because an unprivileged audio user can trigger both ioctls, this allows
-reading past scontrol->ipc_control_data into adjacent heap memory or
-causing an oops.  Copying the user payload into a temporary buffer and
-validating it before updating scontrol->ipc_control_data under
-swidget->setup_mutex would avoid publishing unvalidated data.
-
-> +	if (data->magic !=3D SOF_IPC4_ABI_MAGIC) {
-> +		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n", data->magi=
-c);
-> +		ret =3D -EINVAL;
-> +		goto err_restore;
-> +	}
-
-[ ... ]
-
-> +err_restore:
-> +	/* Restore the last known good configuration */
-> +	memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
-> +	       sizeof(*cdata) + scontrol->max_size);
-> +	scontrol->size =3D sizeof(*cdata) + sizeof(*data) + data->size;
-> +	kfree(scontrol->old_ipc_control_data);
-> +	scontrol->old_ipc_control_data =3D NULL;
-> +	return ret;
-
-[Severity: Medium]
-Does jumping to err_restore on ABI validation failure roll
-scontrol->ipc_control_data back to a stale backup?
-
-old_ipc_control_data is only allocated when NULL and is never freed or
-refreshed after a successful put; sof_ipc4_set_get_kcontrol_data() only
-frees it when ret < 0.  After a valid put updates a control from state A
-to state B, old_ipc_control_data still holds A.
-
-A later put with bad magic or size now overwrites B in place and jumps to
-err_restore, which copies A back into scontrol->ipc_control_data without
-updating the DSP.  This silently discards B and leaves the host and DSP
-out of sync.  Validating in a temporary buffer before modifying
-scontrol->ipc_control_data avoids clobbering the active state.
-
-[Severity: High]
-Can err_restore race with sof_ipc4_set_get_kcontrol_data() and cause a
-NULL pointer dereference, use-after-free, or double free on
-scontrol->old_ipc_control_data?
-
-Because sof_ipc4_bytes_ext_put() does not hold swidget->setup_mutex, a
-concurrent sof_pcm_prepare() can send the transiently overwritten invalid
-payload to the DSP, which rejects it and frees old_ipc_control_data before
-err_restore runs:
-
-CPU0 (TLV write)                   CPU1 (PCM prepare)
-sof_ipc4_bytes_ext_put()
-  copy_from_user(data, tlv, ...)
-                                   sof_pcm_prepare()
-                                     sof_widget_setup()
-                                       sof_ipc4_widget_kcontrol_setup()
-                                         sof_ipc4_set_get_kcontrol_data()
-                                           /* DSP rejects payload */
-                                           kfree(old_ipc_control_data)
-                                           old_ipc_control_data =3D NULL
-  if (data->magic !=3D ...)
-    goto err_restore;
-err_restore:
-  memcpy(..., old_ipc_control_data, ...)
-  <-- NULL pointer dereference
-
-If err_restore reads old_ipc_control_data before CPU1 clears it to NULL,
-memcpy() reads freed memory and kfree() double-frees it.  Validating the
-payload in a temporary buffer before taking swidget->setup_mutex and
-updating scontrol->ipc_control_data closes this race as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_E038BE6BD6C=
-25C3FF0A78D9B5549829CC706@qq.com?part=3D1
