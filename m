@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996953;
-	b=fxXLlapp1N/koT9KPBSHKkU+21xsVttTtS9mxrhCVe0OkV4RpCHt9tai4W7CBaAxRdDX
-	 3+Gt4yTKIptvIWp0pZtB4iHnZLJsW4OLzdb8DNM7bRIqedyaLGvjmj4W8kNJuEbUxqrpE
-	 /R7NLWa/5Kd0hUufdHekSrFy+pC+1Img3IcoDuc+g1WuKY7XDbOsE9tLH+xhq1F5UJxTq
-	 cwKKUcBtsu6Oxfd8LQK5feMIy5i9tDmYHuTiVadwn6THNzS/xax/REYsarpbhiKBv8Qog
-	 /AQj8c1EeoSgIfKgtgpqQZPWmYMgo40ENHEl1cVgUZjdvgi+4aWlrq4NfwJcxeNwGRQ==
+	t=1796998338;
+	b=y3tA/sr8AVkjV50wF7OOXHKKdExl9y+Gfgr6omqXzu5Xk61GC9pPZ26DYOK4yxO+zq6r
+	 mf41o/tedDJPZdYonNuGu6fhHXYAZq0gZ0GHlaDwByaHPpMDRrrml/5mup/KK883CDcbN
+	 QNWQfV5qp0JtqqGPNZ1sDEokRvi6LW0avzpXbjfbdiOljuHt9oyuQ3cWnJUs2InAccCWZ
+	 2yVIM5PQCbikU6qlPPCCDoczlwWwqY6fh0b95jmV0VpVtwd+c2ij0vNGVPEWHtV/yIVim
+	 GeIEKjuK83w5pOYgg5v9mp0QPDK3szvISlf+cqZFktmrlh1ogKdjEh6WOdSYLBnMWMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R4sLWJanptUA=;
-	b=FnRH3Gl1f2VitXORi5cK1N5nXVFjjhZSX0+bMDqp9fIsR76LIsF9EfbFXuqGyfQXE5aS
-	 VkGOs8ttbq7QvbMAcWQ1Xrh7XYj7KqKC+yRKgu3wpyArucJIprQVI2rx8D8qhh1EuHEbA
-	 nlUeH861FKXDD1G4Y437Ql6rrFt2HU2mfYn0PWs5cq80W12rlyLeuFN01HKhD//yYPxmA
-	 tkA/rBbNDFxTTpVW8lgh52s3ZQ8Mud+GB+31zXyCD7f0IdS2aXtu+1E9PzsxRoUIr0ytq
-	 hXGBHdIK8QuOn92phJ84psjbMWPPbd72c0kJszBaTkEd6NakZXKNuRqepkItAjwJJDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998338;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+K/HWfMGT92GA3T5HtKXzksDK72QyrcDFNxT5DD6xkE=;
+	b=F6M79+l+clh3EFVIRwwLoC7hOaWe0lxc8WYSCVbcaKDAQjTd/Qu4f0d5RQ7wOgomyUhV
+	 duLufJIG1TyHddu1EOjF7iwVkIgtU47tqkHEHps4gUIJ6gDd2ilEkvlNHGbR0/ep1OISG
+	 7k1bK/H6gQ4QyYWwqjxx+aMMpEGVQbrEzH4ctSiJPOtmNMRWckvPeDVghMcTmrt9cazZz
+	 uZw9ulfcPLuVqiYc4JHGoCRyugoYDko+A+ElxsHKx/s90nkJ4g+guQlNdiaoliPyDhM+6
+	 GujdSN+7BPaED1oJpXm6yFiQ8O+FfHMTOpBlpxbBr1gceZ4UNzvX8MByWFJFkapXh+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mantly.vip;
-	spf=pass smtp.mailfrom=mantly.vip;
-	dkim=pass header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=NqygDdlz;
-	arc=none smtp.remote-ip=144.172.75.126
-Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gq/mIXvH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D43606A32E
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D43606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD3D606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 14:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=NqygDdlz
-Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
-	by mail.wgnode.com (Postfix) with ESMTP id 4jm9sh0Gytz3NtV
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 13:49:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
-	content-transfer-encoding:content-type:mime-version:references
-	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
-	 t=1796996951; x=1799588952; bh=yXRteCI+ouR/Y4NjKNZVn6C+ZzvHrp6R
-	4sLWJanptUA=; b=NqygDdlzceHCPAN4lVipINqP96hfuECurIdIQcONVDPhccQV
-	BluXqAnvPu8lbuSPXUi2ZsEq+NTI4FGgoeVZQ/bHNLzpvWYx/KvgYDaSXTc6KrLJ
-	8k2ezb+92PQoIieSst8qYOmH1LSvMu05RDTSQg9Jq90ncyxOPmtXrRcLFAHSlvVd
-	YKco/L+mw5pDu8rWefj07Eed6gsoOunYZM3Y0BZokhywdy9ncojB3QfPzu1Qq2bD
-	NoaW4iyaL8a7qCym1DTAoRtDbJ16AHE8IYazfnGVUE8fXO4hH5ipi4l0R96eMjPJ
-	bvQL0gse2pVBhg3ct/MF4jGZl2rptCY1E31MMw==
-X-Virus-Scanned: Debian amavis at mail.wgnode.com
-Received: from mail.wgnode.com ([127.0.0.1])
- by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id mb3C9gK6oyty for <linux-sound@vger.kernel.org>;
- Fri, 11 Dec 2026 13:49:11 +0000 (UTC)
-Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
-	by mail.wgnode.com (Postfix) with ESMTPSA id 4jm9sd4PyTz3Nt1;
-	Fri, 11 Dec 2026 13:49:09 +0000 (UTC)
-From: William Mantly <william@mantly.vip>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: abelvesa@kernel.org,
-	alsa-devel@alsa-project.org,
-	andersson@kernel.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	devicetree@vger.kernel.org,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	kuninori.morimoto.gx@renesas.com,
-	lgirdwood@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	pierre-louis.bossart@linux.dev,
-	rdunlap@infradead.org,
-	robh@kernel.org,
-	skhan@linuxfoundation.org,
-	tiwai@suse.com
-Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
-Date: Fri, 11 Dec 2026 08:49:08 -0500
-Message-ID: <20261211134908.63867-1-william@mantly.vip>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com> <20261210181618.29458-1-william@mantly.vip> <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq/mIXvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EDF21F00A22
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 14:12:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998338;
+	bh=+K/HWfMGT92GA3T5HtKXzksDK72QyrcDFNxT5DD6xkE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gq/mIXvHGjmGawKxAwBgTJUhVPfniEsluk88RMht7UMNQMoylwU8ENS4puz3ua68c
+	 DzbVGEnEu40XY961woiNiEA9BmbkEDY/88GkLuUAanlQUJeiZ34PoY1Dyy/YE70oVo
+	 yzRauq5y5TQwT1HieQt3QPjuHHzWHPGumaClN8lkUW43rkTwZjUZd8OetgkdMGFiKe
+	 P2F3cIL45awMsY1SUYVkflmePXsfUkvuWBZf6n2QzDrFzLvi8LuYsv7/frxHv+c3fQ
+	 +CZZNsSCmXUegU2W2RjK+uvFwgpsg3Ynlvgl89nn1wqABRBUWDJ5Jv4UHOhvPMUQIN
+	 fiJTPCmkYwitQ==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso686962e87.1
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 06:12:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEX+jTPDwDZqn6gGXVmQK9sSNmUlDI4jUZeL+lagZbSAB8MFBMkLhonz+BfoDJ8yhb0GWedXpWsibv87A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uETNWeW4fsBj37o1hxXcg/sy3N21oYOmjIv6ReHs5Llf7bnTfkP
+	teBohZeynWl5RkQZfGQZIrFa+qmi4PyjvCTAQ3JywUJtLltg9yLceeO0fBteRzUBC3+2KS2Sr4j
+	fB5dd6P5Khf9SmDobOtG7aTLupaKzR2Y=
+X-Received: by 2002:a05:6512:10c4:b0:5c3:7f98:6db8 with SMTP id
+ 2adb3069b0e04-5c50558ef1bmr626496e87.66.1796998336990; Fri, 11 Dec 2026
+ 06:12:16 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,16 +59,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
+ <CAD++jL=7CFoo9S1RBZbu-uGM-gpHW1FJLRftDD5LhOYG2rF4JQ@mail.gmail.com> <axrfZ_L2D4grDnEI@google.com>
+In-Reply-To: <axrfZ_L2D4grDnEI@google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:12:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnpiMNp+ti=PQrB=m_xyDMB_T+BuNqB3D20ifokum0KeA@mail.gmail.com>
+X-Gm-Features: Aa3M54qGVR09WGOhEBwYO1Dmzh_eURI0uqgHv69bi9V606rfHO23g8nidD66Dlk
+Message-ID: <CAD++jLnpiMNp+ti=PQrB=m_xyDMB_T+BuNqB3D20ifokum0KeA@mail.gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: Fix firmware node reference count underflows
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Support Opensource <support.opensource@diasemi.com>, 
+	Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+	Joseph Chen <chenjh@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Herve Codina <herve.codina@bootlin.com>, Christophe Leroy <chleroy@kernel.org>, 
+	David Rhodes <david.rhodes@cirrus.com>, 
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+	Nikita Shubin <nikita.shubin@maquefel.me>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Haotian Zhang <vulab@iscas.ac.cn>, linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org, 
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 11:21 AM, Srinivas Kandagatla wrote:
-> Exactly, I will be spinning a new v6 series hopefully today or early
-> next week I can test full end-to-end on A16 including the full tplg
-> changes and share it the details.
+On Thu, Dec 10, 2026 at 6:21=E2=80=AFPM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
+> On Thu, Dec 10, 2026 at 03:23:42PM +0100, Linus Walleij wrote:
 
-Thanks Srini, that's great. I'll watch for v6 and test it on the
-UX3607OA as soon as it lands, including calibration, and report back
-on the thread.
+> > Hi Dmitry,
+> >
+> > thanks for your patches, much appreciated!
+> >
+> > On Sat, Dec 5, 2026 at 7:39=E2=80=AFAM Dmitry Torokhov
+> > <dmitry.torokhov@gmail.com> wrote:
+> >
+> > > Dmitry Torokhov (12):
+> > >       pinctrl: devicetree: Factor out dt_find_controller() helper
+> > >       pinctrl: devicetree: Do not re-claim hogs for sibling devices
+> > >       pinctrl: Add optional fwnode to struct pinctrl_desc
+> >
+> > Applied these.
+> >
+> > After this point the patches do not apply to my "devel" branch,
+> > and needs a non-trivial rebase (maybe other patches fixed
+> > similar issues?)
+>
+> Is your "devel" not published to linux-next? I just rebased the stack on
+> top of the latest and it applied cleanly...
 
-William
+It usually is, but sometimes there is a window where I wait for things
+to be test-built and not yet in -next and then there is the case
+with v7.4-rc fixes that also gets merged into -next.
+
+Yours,
+Linus Walleij
