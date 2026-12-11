@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019054;
-	b=QSiAVsiqiGIhixTxRc/2MN+F9xHRD9RsmWBLnqyuMnGmSwcHrXhtoOAmet3syC71Kyje
-	 O/biszjXfOQqAgfz3OABLF6DZDE/wkJP8iYVKHToJ7jUGyCd+fguyQFUrHI5CfdAIIwsa
-	 Ij1AKEilZvrhwri+wJEn9osFyc1qayP3IlWVNuo48HJHf3H51W1LxSTradv0Ff/LCu9kU
-	 bvveon2DwCmlmlga26RNycjNXmUA8Nb3sORK00qyL0aQF0IOHRTFd0gKGyhCx/nUCehhw
-	 TIXLcB+F/9b/Ow7cqOFbbayKWN9xS6MkAQIwiCRS+JWol+on88iKIQchgtbvxKcfaWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019054;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=14MPJsu3YmBzDz6+BMuerAHuVzvM6qU1YsXu++XFFH8=;
-	b=KuwJDbpRhGdvdwmxoRZVJNAIU1Iq2LY5XN6WyQc/E7wLkXU1Ynfx1Hu+havq+KxuDkro
-	 lAOpy7Ibm5nvrjTglpXQXsOeAxHKs+4oy5YEXhSLB45R0Xoagr7UX7KAWp/QA+pWm4X/M
-	 owTtmzrRdKkEOejX9yTrgFinN+E1dYFmJl5Cbc7SIOnpnPUn+zKsUaiTwz8vxKUzR5U4k
-	 W2qsbJbbnaBQzMCglD/RknjsybfM/aexRO5AfCrGiOCGdnlIhPcT2XvPsFjWq2SHAj3cB
-	 oaNJTbLc+NelIxvyv3oxqgqGfrrRwQrrlXjUPsvOXiQ/e5aAflnpJ6a9AKz464N2jrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sS18Rmjj;
-	arc=none smtp.remote-ip=95.215.58.122
-Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797019472;
+	b=wwYj2y4H+kyz2qiYhYU/CcOAiZ9becQAfsW3Jzmt5dzWt2PfugbLuiWXn24GfLSB7zoM
+	 qTY+uCOs5XwWPdvfrHvso39Hw2M4CylYl1Gy00liFjYOSDYY7X8VrkO5glgsfgyYmiQlh
+	 65IjgdnuFrpChOkaDWpzz5mJNYguyb1Mdt3aB+UM2MKiMK1FOLRy5+v6JqaP/rXkcLS9B
+	 QyDYD0VI3SejxO2jAHRxvDRwtZy0oNTeS+iO/H9R+bOPqbq00iwufMPl+zhvoAitKVcIB
+	 u76sUHM+xGkImP97ChKQEuCd3J6qBp06paKt8paH0Lk4SAWYVZK3GUrNPpEP529C8bQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1nRU1n9aiaGKBadNcQ/rFYtBJZWIITi8yFOJ4RppRHQ=;
+	b=qH+4y4FnaDMHUUrHX9tRxQ55q01L/QvSUMvBv5eeVj4g51ISRByz6jWXd4IQUJNkPwT/
+	 k6tlKyK/MAwWD1tWB3jgUod49eO+H/4vDBb2Ky5VBPaISEruAt4eDoOrSjchiWN5X3M9p
+	 pG2v/xfLBXCg4r26ky8BjXqg7VAsgN1So3wSilVQMUiPM2SW31IYTTKNTE91ix5vWFh2E
+	 0Q7FBVpiGQDV3PWJAkWKU1o694up0V/Y72BL1KE3xT5Q8VPPUOftjEaZ1/XnT3YzGnwbe
+	 0YrPog60Qs2WK0vSCS2+9bHMB9rigkEeHEo/lgtUokvQ3jbNkHzyp9bRziE8NSbRIHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmKXMsZH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B146606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 19:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B146606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F80606A325
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 20:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F80606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sS18Rmjj
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U+hUyMboVwOzCjbhs9Ip9WnASa3wjSBvrwGmzyloX08=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797019052; v=1; x=1797623852;
- b=sS18RmjjVS+0x2U9pEUYVzwAQOvMKlPZaGo9Cy3NxhC2K4LZlTHCw3p4f3/367ZsIbWYtdxN
- /PzHc1BBORp/Kljl6+HjdwUEU3AGOBBMZKil6lvrq88T93V8tENmX6aCwyEBzQglL6V1Wgkzvhy
- cRICIcQhCGmoGBU+ksS0RZVk=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b7cdf63bea5c54e8;
-	Fri, 11 Dec 2026 19:57:31 +0000
-X-Mizu-Trace-ID: b7cdf63bea5c54e8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e2541cbe-2cff-4729-bed2-24b8f7e88596@linux.dev>
-Date: Fri, 11 Dec 2026 20:56:43 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmKXMsZH
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db0791748so1282887d50.1
+        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:04:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797019471; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BM1rivjMP8rx2wPIS5wrBPV/38Trcg20BMHDRzIlxIpy2zeKVHNjfjVVKI9yvUCeVN
+         4InrrmdWNLnH7dlVdoMHoDRAuewjO1RxeJTpYoHJJph+ZtpI0i/MgTIJ4pdC2cX0gzpq
+         408PyURO3Y16FvswKj1Yc7rV9Zv7Ow1zyO6dZVgx6UZCgQjcP4MQ3hJEXWP8Y+pQg0ma
+         yvTVoPKorfYAjS9JNsSYthkJ6BC4MWvArtwBZRNiXtqZ3cEv2Gz8QFvgaRBctXsKMr46
+         ttkMvPgf9H4tBmbGBywSNWlpb6I/P6+VFUcxQ2SViC5AvUCqggOZpTlE/+dqabPeO1bY
+         LrnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1nRU1n9aiaGKBadNcQ/rFYtBJZWIITi8yFOJ4RppRHQ=;
+        fh=UqBSl82SrSb8nDUFtSYoz6FF1xtnSISI7Fe3C0bRMp4=;
+        b=aSPv/7MTQo0t59ZW6O3jrvL3KiJRfur4e7icOAonTZpFQ18H+eu+hIvnO+6zw5Q7A3
+         tbxGKtKVN4Fukl84VqJWiz4biskWdevWh2WHyy9YkjNljl6r0XpVRMqGpo2y6oaZFyvQ
+         HilbP8kWHi3SssAWxEvs8ey99pQwpsf/LQMUSzQfOzG/kQ0QY1mx8b1TSCVfSmNcqRa6
+         W/eX930o2EF2NevUfe4D+scBT7R6WtSXc7/xe/GnNzq/vu0l5xdr6Vr1vMoRp+Zt6C7O
+         lF4OKaSEg8/q2vGN2PZJiu7uAH8Q396XA7nW/yxvWjP2UmjXveaCI9+VL3MQZWBKC76S
+         8LbQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797019471; x=1797624271; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1nRU1n9aiaGKBadNcQ/rFYtBJZWIITi8yFOJ4RppRHQ=;
+        b=fmKXMsZHzXFJgq/1D4k+uBV774iRQWcbRVc+HyjbqHmZyu8I1KWZ4Q1/8fSzZQo7Dr
+         Id8n41sUWI/StNc+rXq1LJ/2+7xO4Sqzt2Kq6aHJRUoIwgRQ4Xv0wIc2jk+3kOfrulIm
+         gQ70902nDmvXM06950YihosHd3+uSxgQWfUbs2ekItlZBSBqno2Q802djP8FKtoXdilH
+         K0rBPLQKu9m10PWW1sX3wlMWPhIOejpMzxBL0aBpPbovqRPbuzdQZFOfMPa0HAII4u4V
+         iKOgAmzUU+OEgam18UjRTnerSCVVMqfUkKd+15ttOg5chFwe/bv0Jr2vOWu0lmr0Wpdj
+         xfkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797019471; x=1797624271;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1nRU1n9aiaGKBadNcQ/rFYtBJZWIITi8yFOJ4RppRHQ=;
+        b=AOYxfY/Z+VyhQyPhFD4ziwPsWjO2E5K5TgAOtNgM7XxTP9lfq9Nqxp/2t++gKUAkP5
+         A+R7lVvAMOfN0BpvswoTfq6whJghFdthniE7EV0Ec9AEL0wto/7kD7RYpMtIqoA7laxZ
+         JDmX+JQEtJGPzjy8VfUWPmlglNQ1TyRbNpebyYzB5R/uRpWnO0MjVymWLsISFZ/H+2KA
+         JV09Kryz4RUQYQGB7Lj63yvWPsnGGKYSLgEqrcsPIn93T2pg80au4ai6YhQxzh3Z3csX
+         iVn88f6r21kmzuT/h0nRpySXSvTvAGDmQ4f6ULzW+BISo5F+7ruFr3pVRCEAey/s11f2
+         rEmw==
+X-Forwarded-Encrypted: i=1; AL+hErGrIMAAqaY60KTOPR5TrJ2+k4FCILt2vnH0++g6cmr2aw3Rn56RKWEK/JgaGhkQI1tgPrvwxzdYSJKXVQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl38phP4X1FjyhgAOhmxQrYdoQP0eTfATzG9a5Z9tQszmudRIr
+	Y5/+HAGKltQ36UezDnqAdXDgpAQJ1GpWaogiapEfzUlQlBfxGcmbXDLp1JSZz/hOOk9ykm7/483
+	8EbJ66QN60WN9Gk0jTz73qjCYeCc3siU=
+X-Gm-Gg: AZFdTZdFT09xVipZbsFu02Jys2VIrzqqf3SN8EgMCyD2n93P03gHFgURbZuM4v19dYp
+	V6yXHM+p730EBfZBncXUX8AkffvvPw1EQso17ujX83HswHgLkJFr3D3UD2Aq4WAe8dGgOiLaeHY
+	ehalDHKpZ1SFJ7ShiA+q+y06RNDTq6V62nROs+ejnAhs8kuecEW5l4o9uhXx2kbArFmClp5XDEe
+	N2Vhi1ZUdu92Ap4EX5K6Z2j6YMQcn2hjqLiUpAaUi/5+x5j1Yi2xFeRIQZjxZhmxIth5RwwJzo5
+	i4oRsWk/tu01ao5S/z63RpkLsYs5VaJt578A7xrMEthy9jj102wDU/3ehim5JZYXSgHy+Y2+RDp
+	xZC275t73WfUTexzFIWleSKYU+OZ+R55qpmeeQp3exvJrKIXojgabwy4o8mI0vwNBWKuxttvRd1
+	wMavN2ZUBSVZFE4EiXPpw=
+X-Received: by 2002:a05:690e:a47:b0:67e:653b:313b with SMTP id
+ 956f58d0204a3-680500a39bamr2130581d50.16.1797019470777; Fri, 11 Dec 2026
+ 12:04:30 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,72 +104,38 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: Remove bus argument from
- sdw_extract_slave_id()
-To: Richard Fitzgerald <rf@opensource.cirrus.com>, vkoul@kernel.org,
- yung-chuan.liao@linux.intel.com, srini@kernel.org
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261211165259.3071677-1-rf@opensource.cirrus.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261211165259.3071677-1-rf@opensource.cirrus.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com> <CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
+ <87mrqbyiow.wl-tiwai@suse.de> <CAJBC9hjixEVur5_robyzXgJ=K71v2YqoQs07RYb3Q74jefGvWg@mail.gmail.com>
+ <871p7ny7fr.wl-tiwai@suse.de>
+In-Reply-To: <871p7ny7fr.wl-tiwai@suse.de>
+From: =?UTF-8?B?0JDQvdC00YDQtdC5INCQ0LvQtdC60YHQsNC90LTRgNC+0LI=?= <aladex@gmail.com>
+Date: Fri, 11 Dec 2026 21:04:19 +0100
+X-Gm-Features: Aa3M54r1xG1rDH2j3y5t5tNcrhenOEWhYfyDS6RUiDoZA080SjB-5_GeOQ5-94g
+Message-ID: <CAJBC9hhuLexGJNxEZCg1=Y=-HB2tGU_FtfEtXCroP3D60CA4ww@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2
+ volume ring work
+To: Takashi Iwai <tiwai@suse.de>
+Cc: tiwai@suse.com, perex@perex.cz, dmitry.torokhov@gmail.com, 
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/11/26 17:52, Richard Fitzgerald wrote:
-> The struct sdw_bus * argument to sdw_extract_slave_id() isn't needed for
-> the ID conversion that this helper function performs.
+On Fri, 11 Dec 2026, Takashi Iwai wrote:
+> IMO, the dB info is a must.  Your argument above is biased too much
+> with the experience on Windows, and that's not always what user
+> requires.  With dB info, user-space can see and adapt whatever it
+> should behave.
 
-no objections.
+Fair point, I agree. I'll add a DB_RANGE TLV that matches the Windows
+volume table, so the control reports the real dB value at every step.
+The rest stays as it is: the 0..100 control, the table, and the ring
+handling.
 
-> The bus argument was only used to get a struct device * for two dev_dbg()
-> statements. This forced callers to have a valid struct sdw_bus object just
-> to convert an ID from u64 to struct sdw_slave_id.
-> 
-> The debug print is now a utility function sdw_debug_log_slave_id() that
-> can be used anywhere and only requires a struct device *.
+To keep the device display and the desktop volume in step, I'll look at
+PipeWire instead. It already has a rule for this device, so that seems
+like the right place to handle it.
 
-but you removed the first log, see below?
+I'll send v3 without the RFC tag.
 
-> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
-> index 15c66effbf4f..a5a2420ebe8b 100644
-> --- a/drivers/soundwire/bus.c
-> +++ b/drivers/soundwire/bus.c
-> @@ -794,22 +794,23 @@ static int sdw_assign_device_num(struct sdw_slave *slave)
->  	return 0;
->  }
->  
-> -void sdw_extract_slave_id(struct sdw_bus *bus,
-> -			  u64 addr, struct sdw_slave_id *id)
-> +void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id)
->  {
-> -	dev_dbg(bus->dev, "SDW Slave Addr: %llx\n", addr);
-> -
-
-unless I am mistaken, this patch removes this specific log, doesn't it?
-I personally liked it, it was helpful to search if there was a matching
-_ADR in the DSDT tables. IIRC this was also the same ID used for machine
-driver tables.
-
-The other log which breaks down the different fields is more
-human-friendly but it's less useful to track mismatches between board
-setup and actual hardware.
-
->  	id->sdw_version = SDW_VERSION(addr);
->  	id->unique_id = SDW_UNIQUE_ID(addr);
->  	id->mfg_id = SDW_MFG_ID(addr);
->  	id->part_id = SDW_PART_ID(addr);
->  	id->class_id = SDW_CLASS_ID(addr);
-> +}
-> +EXPORT_SYMBOL(sdw_extract_slave_id);
->  
-> -	dev_dbg(bus->dev,
-> +void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
-
-could we add the adr as a parameter and keep the existing log?
-
-> -	sdw_extract_slave_id(bus, addr, id);
-> +	sdw_extract_slave_id(addr, id);
-> +	sdw_debug_log_slave_id(bus->dev, id);
+Thanks,
+Andrei
