@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984179;
-	b=Wm2QtJSB20A1q2+EAW15qDKLR4mznOEX0DiKXFf4KkFDFEeYXs94FI8mQNWngbpXLQN/
-	 LtsUBmijh0PzDz5NRRwhXTYSoEN/dXJ7xJr6pj+1V0S+eArqkLn7tPnpQ9iutp5uXy6H6
-	 r8Q64Ugl0De9rLXWBZ7zD+foECPOcwvRFgV3MwacAmrO9oPYLEpY8srRTfwFQvs3gbqJL
-	 RRH7sr7L92gzGPzagwkZqYsM+K9Ihxuccj0fjqK02z5Swgx8BtkOUpxzoWegYqrt2t1uP
-	 HhcctcVHpAscdeG1Jl5AW/a+QCLyXau1Jk/SCpcYYMnQF9oQBxSyz+ViP76Xo0FPJLQ==
+	t=1796984212;
+	b=F5BQ2/ktJ3gobTNBCYpKMjSpwDpvW9OSgf3K9MFMh6REUCgyx71B59xfn+KUkJzKNy5a
+	 64h/6rtFgyi5Jq189VciWjTyNGuzcL3gHbQKL5Vfauani2IEmeImM0wTRlrWVxEo4PSE2
+	 3uBLRzGQXciE5oe6KQ0zA4o4AXYEepBPsVv2zY1mXumRLJhmeghjzrbgOPKbMiejC93nK
+	 jKNtQIBokM2w4JKnEdsTnSfpZ645RZQh2gOId0h96l0jrcnjaOlGAoyofmij81H3P8gCN
+	 a65gmsyOduo7USSvrxPqaZZKIFbgMpAD3g5aDItpPUMiKRMyarGEB9H0aQnXCWnkJSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984179;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984212;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XssSrGjMQlb82vjZi/SoJ3hEaNCZvAD8nDvVugOmgu8=;
-	b=tZj+Q3XGDgmVLdYc8wsoF3GOmL9bU63yDb5dzFD8A0BGtKm9k5ryHRpvBYYzGdA7gkSA
-	 HoICSBsX44T54Ei9BjpwHapRhvU0XCiXcwif3K4X7T42pFmBAc11Am5k5wFg+5qc6n8Ih
-	 HJt4TDZoQ6nZI7GX6EUvR8RFfdcBOZBIB4FvRW7UAqTAXjahbS2OjUKb3jSYp/jELSD3b
-	 P3gSYv6jhN2cx9zlSLMlM+0qBbgNZu9ursFe9wbJ0L//Nntd3+K8NdwUzV4sT9y5BmRdz
-	 r46ufifChSH6lLiXPbS9x2UaaJJBkEfnSKPLASCNKN/p1xWXbMcUaJbj7Tmh059EMwg==
+	bh=d/H3zEgaiGESLFH2NKAPYPT7t5I1geeH2yQu2ASG0I4=;
+	b=vMOH0esGO1pm4TNox7yGDmmhpl/8ZH84HrplXjT6Xwa/+e2ZkSDMFeuvGvKvsi9P9w+f
+	 h8V2BxE+j/oAelpEIokAI4xl3D3C3Heijv2M8GDguefIG+xl7BqjHVMzg25xCDHrIa/6F
+	 6WXoTKsQv/tAtyQziG4nK9/wpzNMjdHStIeyDYgrLDpJaKtOlEqzmPCkysh9JlDOKlKRI
+	 jj5g1jHEEN2mJz0AJ9Di/OmXTlw+wW4Z0RgOb3U8ZsN1u+wR5D3t8ruYLo77Aul0z6esx
+	 yLIqtjdIhSWUCqDaDmlBqbxw2aPs+ogGkST6j3IssiMBjdlAP5Hrkf/Sx0x7lybXObw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sf19EZEu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7eY42hx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0188A606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 10:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ABE606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 10:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sf19EZEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846F61F0093B;
-	Fri, 11 Dec 2026 10:16:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7eY42hx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ADEC1F0092B;
+	Fri, 11 Dec 2026 10:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984178;
-	bh=XssSrGjMQlb82vjZi/SoJ3hEaNCZvAD8nDvVugOmgu8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sf19EZEuJ8R9JHZpTLRzaay5+60LksvFyLduAoN/a7WxJ/BPY6Bxfa1Ca4/p4td2X
-	 kP4vow1L8zPJtckeUx+ciAoCaSsb2lIObf3tIlrMnWZKM61NPZH0a5Ynh9tKoTApad
-	 pDDobFmdRAdzh0PKDAxYb1lJbvDb1pT8d6NKgolm88hqBbrldfF+5e/MT9iI4ZLWJM
-	 /SATFxTXFDHyR8a2zvUuWPS9oFKVQEG7p5vTW+1icOwzPmGGlUEcys5wS9fI2DJRtB
-	 gnWPNCZdoZLBPnK9UIBY92cA0NW4g9PmiU1yJQ8gVam1iR4+l5XSZhH3y36qsjmRkL
-	 NBGm/H3jP3GNw==
-Message-ID: <sashiko-outbox-263063@kernel.org>
+	s=k20260515; t=1796984212;
+	bh=d/H3zEgaiGESLFH2NKAPYPT7t5I1geeH2yQu2ASG0I4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=A7eY42hxZtpynewUZYEHvpNupeoa8BHTBBbxLYKgTaBUN5ujm4v8acaRYBf8lb/BT
+	 ht0v1jkkkWaOueWEuuiJ64W3DGGCVkt9cx7CAAOSkBHNnCsFVSYAgxmjWfrFmpnjpt
+	 f7M+DR7+EyOKhM5vzjI5RfMVLCAbgs8b5tQk+CZiOF2I98ZWd/t/TWw4kFa/7VPNpP
+	 /V0quaD/BNH8O+y8nAqCGE8hNs7mjjj/WDPzFRrVS1jYYT8nA2l7YSiWLt3PUkyaE8
+	 RVBprIV3hCiPVvkxYe4CjMArReAXxJ7fWPNrQfmKn6bGkcjV/y98GMCrKfub+MMiee
+	 OkiQhB27BJ+ZA==
+Message-ID: <sashiko-outbox-263070@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/12] soundwire: mediatek: add common definitions and
- core register access
+Subject: Re: [PATCH] ALSA: pcm: oss: Fix inconsistent
+ runtime->oss.period_ptr
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Trevor Wu" <trevor.wu@mediatek.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211092750.47819-2-trevor.wu@mediatek.com>
-References: <20261211092750.47819-1-trevor.wu@mediatek.com>
- <20261211092750.47819-2-trevor.wu@mediatek.com>
+To: "Takashi Iwai" <tiwai@suse.de>, linux-sound@vger.kernel.org
+In-Reply-To: <20261211092217.1380463-1-tiwai@suse.de>
+References: <20261211092217.1380463-1-tiwai@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,92 +59,63 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:16:18 +0000
+Date: Fri, 11 Dec 2026 10:16:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] soundwire: mediatek: commit message claims core transfer code
-  absent from diff
-- [Low] soundwire: mediatek: duplicates Cadence SoundWire Master IP
-  library
-- [Low] soundwire: mediatek: MCP_INT_MST_ERR_MASK enables RXWL and omits
-  CMD_ERR
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ALSA: pcm: oss: reset_count increment in snd_pcm_oss_prepare()
+  breaks recovery
 --
 
-commit 8e983e5ce2a830b2bd4ead5de4492f28f11d0160
-Author: Trevor Wu <trevor.wu@mediatek.com>
+commit a5a2a717476929153048405cb2cc1a99c593ee3f
+Author: Takashi Iwai <tiwai@suse.de>
 
-soundwire: mediatek: add common definitions and core register access
+ALSA: pcm: oss: Fix inconsistent runtime->oss.period_ptr
 
-This commit adds the shared MediaTek SoundWire master headers, MCP register
-definitions, core data structures, and MMIO register access helpers.
+This commit increments runtime->oss.reset_count in snd_pcm_oss_prepare()
+and snd_pcm_oss_set_trigger() so snd_pcm_oss_read2() and
+snd_pcm_oss_write2() can detect resets while params_lock is temporarily
+dropped.
 
-> Add the shared structures of the MediaTek SoundWire master driver and
-> the interface of its controller core, and start the core with the
-> register accessors, the command issue and completion handling, the
-> SCP address programming, the message preparation and the SoundWire
-> message transfer path used by the bus, as well as reading the ping
-> status.
+> diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+> index 906a59b550886..e6329d02b9951 100644
+> --- a/sound/core/oss/pcm_oss.c
+> +++ b/sound/core/oss/pcm_oss.c
+> @@ -1146,6 +1146,7 @@ static int snd_pcm_oss_prepare(struct snd_pcm_subst=
+ream *substream)
+>  	runtime->oss.prev_hw_ptr_period =3D 0;
+>  	runtime->oss.period_ptr =3D 0;
+>  	runtime->oss.buffer_used =3D 0;
+> +	runtime->oss.reset_count++;
+> =20
+>  	return 0;
+>  }
 
-[Severity: Medium]
-Does the commit message match what this patch actually adds?
+[Severity: High]
+Does incrementing runtime->oss.reset_count here break inline xrun,
+suspend, and setup recovery inside snd_pcm_oss_write2() and
+snd_pcm_oss_read2()?
 
-mtk-sdw-core.c only defines core_readl(), core_writel(), and core_updatel(),
-and mtk-sdw-core.h declares no controller core interface functions beyond
-bus_to_core().  The command issue, SCP address programming, message transfe=
-r,
-and ping status logic described here are absent from this commit.
+Both functions snapshot old_reset and return 0 when reset_count changes.
+snd_pcm_oss_write3() and *_writev3() call snd_pcm_oss_prepare() on xrun
+or suspend (and *_read3() / *_readv3() on SNDRV_PCM_STATE_SETUP), so
+recovery now trips that check and returns 0 despite transferring frames.
 
-> diff --git a/drivers/soundwire/mediatek/mtk-sdw-core.h b/drivers/soundwir=
-e/mediatek/mtk-sdw-core.h
-> new file mode 100644
-> index 0000000000000..e65a0f309132b
-> --- /dev/null
-> +++ b/drivers/soundwire/mediatek/mtk-sdw-core.h
-> @@ -0,0 +1,223 @@
+In snd_pcm_oss_sync1(), if playback is in xrun during SNDCTL_DSP_SYNC,
+close(), or process exit, snd_pcm_oss_write2() recovers, writes a period
+that restarts playback, and returns 0.  snd_pcm_oss_sync1() then sleeps
+until that period hits xrun again and loops forever (unkillably once
+PF_EXITING is set in do_exit()).
 
-[ ... ]
+During normal I/O recovery, returning 0 also makes snd_pcm_oss_write1()
+write the same period twice (or return -EAGAIN on O_NONBLOCK) and makes
+snd_pcm_oss_read1() discard the captured period.
 
-> +#define MCP_CONFIG                  0x0000
-> +#define MCP_CONTROL                 0x0004
-> +#define MCP_CMDCTRL                 0x0008
-> +#define MCP_SSPSTAT                 0x000c
-> +#define MCP_FRAMESHAPE              0x0010
-> +#define MCP_FRAMESHAPEINIT          0x0014
-> +#define MCP_CONFIGUPDATE            0x0018
-
-[Severity: Low]
-Could this driver reuse soundwire-cadence (drivers/soundwire/cadence_master=
-.c)
-instead of redefining the Cadence MCP register map and controller core?
-
-The register offsets, banked DP/PDI layout, and bitfields in mtk-sdw-core.h
-match cadence_master.c, and struct mtk_sdw_core mirrors struct sdw_cdns
-rather than embedding it.  Maintaining a parallel copy of the Cadence IP co=
-re
-risks diverging on hardware errata, locking, and interrupt-handling fixes.
-
-[ ... ]
-
-> +#define MCP_INT_RXWL                BIT(2)
-> +#define MCP_INT_RXNE                BIT(3)
-> +#define MCP_INT_CMD_ERR             BIT(7)
-
-[ ... ]
-
-> +#define MCP_INT_MST_ERR_MASK        (MCP_INT_RXWL | \
-> +				     MCP_INT_PARITY_ERR | \
-> +				     MCP_INT_DATA_BUS_CLASH | \
-> +				     MCP_INT_CTL_BUS_CLASH)
-
-[Severity: Low]
-Should MCP_INT_MST_ERR_MASK include MCP_INT_CMD_ERR instead of MCP_INT_RXWL?
-
-MCP_INT_RXWL is the normal RX FIFO watermark interrupt (as in
-drivers/soundwire/cadence_master.c), not a bus error, so unmasking it in the
-error mask generates spurious interrupts when commands are polled.  At the
-same time, omitting MCP_INT_CMD_ERR leaves command error interrupts masked.
+Since every concurrent path that sets runtime->oss.prepare =3D 1
+(snd_pcm_oss_reset(), snd_pcm_oss_sync(), and snd_pcm_oss_set_trigger())
+already increments reset_count, dropping the increment from
+snd_pcm_oss_prepare() should avoid this regression.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
-9-1-trevor.wu@mediatek.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092217.1380=
+463-1-tiwai@suse.de?part=3D1
