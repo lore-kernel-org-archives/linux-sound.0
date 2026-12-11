@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990032;
-	b=uGol+QmSaz/HgujTsbvs76U8wil3FDSNHFKLwlSyHDzcRFO6fwIrzREk4CBM1YgplKHI
-	 lsN+YUX0F16C2kv31oULHjs0aAWkO4YiuhQcfjc/M5JBEGLwBIGP+zT6mS4HZKFu+55sk
-	 xfwDyEfH2kBnwh5ozEr0K13JLNvJA1ubc1yNMXhtUMgCKrEoQVw5GTsYINTV20b5Nh+Ss
-	 0J1G9/gtiHEnn/6khg16gwr4DVqaiaaT9rf/c13WxQ2jfEqhWF5TAHQ9rO/HC4L4VCI6M
-	 a0myyjvFaC2PLLlSoVw3tEzuZ1NmG+bA5CmtOHpaFOjBAyKnG21uReO0EhDqfwtNnLA==
+	t=1796990702;
+	b=REQwKTkRqzP/MWbI0DkqTxL15RXAYIFJAwoQz90RuZFMdqmSIuR/TeQ6e3258NQiDZSf
+	 Y3kqcmnWM/gzm2IccjRRFJnORAZr31C5DTgihm1br0ChCug9Ispp6An/9BKdHFEcf/Rtp
+	 gmp7x2Kq1BLh27jPJpN6cNd0zEeGdXebuMwxexFbZqa25UZTIzXiZ311TKMD7kXCOe1ZL
+	 eBIxgaON0Qi+SqUNqEZk3/cgtQAzKzBdTBj3Jqm/zwm/FVA0LQeAXYGo6O8t+bKGJZqll
+	 j9jx4yxZMTTO9smtk2evpR/w14ASwSzZ2SqkcVk/pa5KD6jIlk9TGj22Hfvi13wHDaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990702;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=V8GVPPF+YVh18E8RGZvd46ze996bgPSHralawK5+qqc=;
-	b=n4j2xi7VVNXuGDZWANkuXdEyH9DLhieKtb3JXtskQDQ/35dK+Is1Gs7qCvzmzshYj/QW
-	 NwWbOmpddwsq5615l2WPz4jZOyhicaT0048DjZuHuYiMWcPLRux/pQK3bCKo5hUZQC+ct
-	 jXFCcCYkfR/ONER8KcQRYK9Hf/u4dSalBjgco3NEkN9vUywkd8Ig4yftNsOrFgXlIy4zP
-	 PDqx4Hxk49NP8CcTaB3L7hJ4qVZ77YPf7bQvlk6DnARas15cnEGQMzSsKU6O7qOi+vncG
-	 KXeEBGD3Mtyn0iWDSPMO8FXgb5eMptPMo9CojBJG6ntlAVW8xp5WiQhJw4IEYiqia6w==
+	bh=radJw2slCCFiSAWstXQYm4Ivqu2g0/5+aWVRkAGQKJs=;
+	b=zw5amapOwAhENjDqwvt7NOBHadM20cJrazjJzJ3g3UK968rRb/q9irdjPCxQ7oFhNuqY
+	 2ZS99AW1gdyjqtPH48KipgdofbK6mw80hJQNBKrdqwf+C+1p4rKceQe7zAgQZ0sxlH0PK
+	 OR+lFnJ1keJYpuIoFOOjyEK0iK3AEaiCbPX1/+pEgrHB7WA9aX/ZQ83IJENuc2jD8Aimb
+	 +bZ0ScPu3QksNVSI/+0ReaISmZ/EbgD/JyT4oAVTeub9dt3JOZ+lOGLc2bc+/oHMeLhBe
+	 DYvuXlj0n8+y5cvPTt4RKjpYOrQPz8TrqYsS2n3RG0BKFYSUFVqBOqEXBD2qn4JXhWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxqUVja9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJPdibiN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A208606A31D
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 11:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED52606A327
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 12:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxqUVja9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273D21F0092B;
-	Fri, 11 Dec 2026 11:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJPdibiN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23F191F00A04;
+	Fri, 11 Dec 2026 12:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990032;
-	bh=V8GVPPF+YVh18E8RGZvd46ze996bgPSHralawK5+qqc=;
+	s=k20260515; t=1796990702;
+	bh=radJw2slCCFiSAWstXQYm4Ivqu2g0/5+aWVRkAGQKJs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QxqUVja9V5fvuqTJ6mR4qQzV+pWGQKqGbS/0gTICXLsVl3HqVAjDmpagDf8GWOyVN
-	 MaTVydsE/+fmRbA2yMgI5cZWqV+eqqKCQej+3DGKzSnfZac1nBCTuwZYGwy8vOhLi2
-	 afTcXj86xjLZ46G1by0GPBm7uBDoOM7EMmNfRbBR+k0q2CfDIVUQ65mas7VUo0pzjQ
-	 kiviKhvkJg3dcNhbvZaAZ0karWLd6ymif5Z5Hpy38B+s410S10wWLhFnh6XkvI2svT
-	 XGddMkMOtNXgBy9eE8jzsZeeuDsWgmd1MQr2Ti21kuXnLv+HqmB9KteZHFTV9USHBl
-	 WLVDX48LvdJfQ==
-Message-ID: <sashiko-outbox-263311@kernel.org>
+	b=JJPdibiN4i+zXoNK0hQ1UBkFkxRAyDObJSayfgiP4Yn+Iqw9OPZjiV1jhZ/dyAMHn
+	 qytrFglcAasw1x4r5ldZ5osVuXHxaZKEydpCZCketdnqBa3I2+XYpfPCi/TlZUpRAL
+	 hTKCeOtb8VkJKfWMsn80W7Fldyv79LYh5k7tx5XJ2y4SIPo3eDfbuco6BUqwxRlkSo
+	 YKGlI1z4xDCz8OMyXR3cWDLvAeeMlrSBE36zs0aWu1cIBwtIFQx/Rr34Qexnck7pRc
+	 0Lv/7b35YiaZ5k06HQyUvF9fELil09i63XCzGiV6Sn4HCcJVUW9ZbWegpuCmQQrw3E
+	 lLFyjmhTYzo5g==
+Message-ID: <sashiko-outbox-263334@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/12] soundwire: mediatek: add ACPI property parsing
- and link setup
+Subject: Re: [PATCH 08/12] soundwire: mediatek: add MT8901 clock operations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trevor Wu" <trevor.wu@mediatek.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261211092750.47819-8-trevor.wu@mediatek.com>
+In-Reply-To: <20261211092750.47819-9-trevor.wu@mediatek.com>
 References: <20261211092750.47819-1-trevor.wu@mediatek.com>
- <20261211092750.47819-8-trevor.wu@mediatek.com>
+ <20261211092750.47819-9-trevor.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,214 +60,116 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:53:51 +0000
+Date: Fri, 11 Dec 2026 12:05:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] soundwire: mediatek: IRQ/status_work teardown race in
-  mtk_sdw_enable_irq()
-- [Medium] soundwire: mediatek: mtk_sdw_register_machine() silently
-  ignores OOM
-- [Medium] soundwire: mediatek: mtk_sdw_link_init() enables IRQs before
-  HW init
-- [Medium] soundwire: mediatek: unpinned sdw_slave UAF in
-  mtk_sdw_register_machine()
-- [Low] soundwire: mediatek: unchecked DP range in
-  mtk_sdw_parse_dp_allocation()
+- [Medium] soundwire: mediatek: mt8901_sdw_derive_fs_mode() omits
+  RATE_11025
+- [Medium] soundwire: mediatek: teardown race in mtk_sdw_enable_irq()
+  causes UAF
 --
 
-commit d1aa469d248b16b8bd620a71eee9fcfddfdaaabd
+commit 2473009163b9657018858c222d5c4312778abdd4
 Author: Trevor Wu <trevor.wu@mediatek.com>
 
-soundwire: mediatek: add ACPI property parsing and link setup
+soundwire: mediatek: add MT8901 clock operations
 
-This commit adds ACPI property parsing for MediaTek SoundWire controllers,
-per-link bus master setup and teardown helpers, and ASoC machine device
-registration.
+This commit adds the chip-specific clock operations framework for the
+MediaTek SoundWire master driver along with the MT8901 implementation,
+and wires top clock enable/disable into link initialization and teardown.
+
+> diff --git a/drivers/soundwire/mediatek/mt8901-afe-clk.c b/drivers/soundw=
+ire/mediatek/mt8901-afe-clk.c
+> new file mode 100644
+> index 0000000000000..1ca60780e0aa1
+> --- /dev/null
+> +++ b/drivers/soundwire/mediatek/mt8901-afe-clk.c
+
+[ ... ]
+
+> +static int mt8901_sdw_derive_fs_mode(struct mtk_sdw *mst, unsigned int r=
+ate)
+> +{
+> +	int fs;
+> +
+> +	switch (rate) {
+
+[ ... ]
+
+> +	case RATE_12000:
+> +		fs =3D MT8901_FS_12K;
+> +		break;
+> +	case RATE_8000:
+> +		fs =3D MT8901_FS_8K;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Is RATE_11025 missing from this switch statement?
+
+MT8901_FS_11D025K is defined in enum mt8901_afe_fs_mode and RATE_11025 is
+defined in enum mtk_sdw_sample_rate, but 11025 Hz falls into the default
+case and returns -EINVAL when an 11025 Hz PCM stream is configured.
+
+[ ... ]
 
 > diff --git a/drivers/soundwire/mediatek/mtk-sdw.c b/drivers/soundwire/med=
 iatek/mtk-sdw.c
-> new file mode 100644
-> index 0000000000000..90893fd916ccd
-> --- /dev/null
+> index 90893fd916ccd..c233fa149bd84 100644
+> --- a/drivers/soundwire/mediatek/mtk-sdw.c
 > +++ b/drivers/soundwire/mediatek/mtk-sdw.c
 
 [ ... ]
 
-> +static int mtk_sdw_parse_dp_allocation(struct mtk_sdw *mst, int idx,
-> +				       struct fwnode_handle *node)
-> +{
-> +	struct mtk_sdw_link *link =3D &mst->links[idx];
-> +	u32 dp[4];
-> +	int ret;
-> +
-> +	ret =3D fwnode_property_read_u32_array(node, "acpi-scd-dp-allocation", =
-dp,
-> +					     ARRAY_SIZE(dp));
-> +	if (ret)
-> +		return dev_err_probe(mst->dev, ret,
-> +				     "link %d: bad acpi-scd-dp-allocation\n",
-> +				     idx);
-> +
-> +	/* { source_base, source_num, sink_base, sink_num } */
-> +	link->src_base =3D dp[0];
-> +	link->src_num =3D dp[1];
-> +	link->sink_base =3D dp[2];
-> +	link->sink_num =3D dp[3];
-> +
-> +	dev_dbg(mst->dev, "link %d DP alloc: src %u..%u, sink %u..%u\n", idx,
-> +		link->src_base, link->src_base + link->src_num - 1,
-> +		link->sink_base, link->sink_base + link->sink_num - 1);
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can link->src_base + link->src_num - 1 underflow here when a link has zero
-source or sink ports, and should these values be validated against
-MTK_SDW_MAX_DP?
-
-On a single-direction or unused link with base and count both 0, the dev_db=
-g()
-arithmetic wraps to 4294967295.  In addition, storing raw u32 counts without
-checking bounds or addition overflow against MTK_SDW_MAX_DP lets malformed
-ACPI properties overflow the signed int total in mtk_sdw_register_dais()
-(added in commit "soundwire: mediatek: add ASoC component") and under-alloc=
-ate
-mst->dais.
-
-[ ... ]
-
-> +static int mtk_sdw_link_init(struct mtk_sdw *mst, int idx)
-> +{
-
-[ ... ]
-
-> +	mtk_sdw_enable_irq(core, true);
-> +
-> +	ret =3D mtk_sdw_core_hw_init(core);
-> +	if (ret) {
-> +		mtk_sdw_enable_irq(core, false);
-> +		sdw_bus_master_delete(&core->bus);
-> +		return ret;
-> +	}
+> @@ -135,6 +145,7 @@ static void mtk_sdw_link_deinit(struct mtk_sdw *mst, =
+int idx)
+> =20
+>  	mtk_sdw_enable_irq(core, false);
+>  	sdw_bus_master_delete(&core->bus);
+> +	mtk_sdw_disable_top_clock(mst, idx);
+>  }
 
 [Severity: Medium]
-Should mtk_sdw_enable_irq(core, true) wait until clock, frame shape, and
-command FIFO reset setup have completed?
+Can mtk_sdw_slave_status_work() still run after sdw_bus_master_delete()
+and mtk_sdw_disable_top_clock() during link teardown?
 
-mtk_sdw_enable_irq(core, true) unmasks MCP_INT_SLV_MASK and MCP_INT_IRQ
-without clearing stale MCP_INTSTAT bits.  mtk_sdw_core_hw_init() then
-reprograms bus clocks and asserts MCP_CONTROL_CMD_RST while polling
-MCP_CONFIGUPDATE.
+mtk_sdw_enable_irq(core, false) sets core->interrupt_enabled =3D false and
+runs cancel_work_sync(&core->status_work) without synchronizing against an
+in-flight mtk_sdw_core_irq(), and only clears MCP_INT_IRQ afterward:
 
-If MCP_INTSTAT has latched bits (for example after an unbind/rebind) or an
-interrupt fires during that poll, mtk_sdw_core_irq() schedules status_work,
-which writes MCP_COMMAND(0) concurrently with the command FIFO reset and can
-cause command timeouts or missed peripheral enumeration.
-
-Splitting pre-IRQ setup ahead of mtk_sdw_enable_irq(core, true) and clearing
-MCP_INTSTAT before unmasking, leaving only the SDWC_OM_NORMAL transition
-afterward, would avoid the race.
-
-[ ... ]
-
-> +static void mtk_sdw_link_deinit(struct mtk_sdw *mst, int idx)
-> +{
-> +	struct mtk_sdw_core *core =3D &mst->links[idx].core;
-> +
-> +	mtk_sdw_enable_irq(core, false);
-> +	sdw_bus_master_delete(&core->bus);
-> +}
-
-[Severity: Medium]
-Can mtk_sdw_slave_status_work() use-after-free core->bus here (and on the
-mtk_sdw_core_hw_init() error path) when tearing down a link?
-
-mtk_sdw_enable_irq(core, false) clears core->interrupt_enabled without lock=
-ing
-or synchronize_irq(), and leaves MCP_INT_IRQ enabled until after
-cancel_work_sync(&core->status_work) returns while the devm-managed IRQ is
-still active:
-
-CPU0                                  CPU1
+CPU0                                CPU1
 mtk_sdw_link_deinit()
   mtk_sdw_enable_irq(core, false)
-                                      mtk_sdw_core_irq()
-                                        if (core->interrupt_enabled)
+                                    mtk_sdw_core_irq()
+                                      if (core->interrupt_enabled) // true
     core->interrupt_enabled =3D false
-    cancel_work_sync(...)
-    clear MCP_INT_IRQ
+    cancel_work_sync(&core->status_work)
+                                      schedule_work(&core->status_work)
+    core_updatel(..., MCP_INT_IRQ, 0)
   sdw_bus_master_delete(&core->bus)
-                                        schedule_work(&core->status_work)
-                                      mtk_sdw_slave_status_work()
-                                        sdw_handle_slave_status(&core->bus)
-                                          <-- use-after-free
+  mtk_sdw_disable_top_clock(...)
+                                    mtk_sdw_slave_status_work()
+                                      mtk_sdw_update_slave_status()
+                                        <-- use-after-free / unclocked MMIO
 
-In addition, an already-running mtk_sdw_slave_status_work() unconditionally
-calls mtk_sdw_enable_slave_irq(core, true) on exit, re-setting
-MCP_INT_SLV_MASK while cancel_work_sync() waits.  Process, hardirq, and work
-contexts also perform unlocked core_updatel() RMWs on MCP_INTMASK, so a
-concurrent hardirq can overwrite the clearing of MCP_INT_IRQ.
+When status_work runs later, it accesses MMIO with the top clock disabled
+and passes a deleted (or freed, after driver remove) core->bus to
+sdw_handle_slave_status().
 
-[ ... ]
+In addition, if status_work is already running when cancel_work_sync()
+waits, its trailing mtk_sdw_enable_slave_irq(core, true) re-sets
+MCP_INT_SLV_MASK after mtk_sdw_enable_irq() cleared it.  MCP_INTMASK is
+also updated via unlocked read-modify-write in core_updatel() concurrently
+from process, workqueue, and hardirq contexts, so mask updates can be
+lost.
 
-> +static int mtk_sdw_register_machine(struct mtk_sdw *mst)
-> +{
-> +	struct snd_soc_acpi_mach *mach;
-> +	int ret;
-> +
-> +	mach =3D mtk_sdw_machine_select(mst);
-
-[Severity: Medium]
-Can snd_soc_acpi_sdw_link_slaves_found() dereference a freed struct sdw_sla=
-ve
-during mtk_sdw_machine_select()?
-
-Because mtk_sdw_link_init() enables IRQs and starts bus operation before
-machine registration runs, an undescribed peripheral attaching on the bus c=
-an
-trigger sdw_slave_add() concurrently.  mtk_sdw_get_peripherals() copies raw
-struct sdw_slave pointers from bus->slaves and drops bus->bus_lock without
-pinning them:
-
-CPU0                                  CPU1
-mtk_sdw_register_machine()
-  mtk_sdw_machine_select()
-    mtk_sdw_get_peripherals()
-                                      mtk_sdw_slave_status_work()
-                                        ... -> sdw_slave_add()
-                                          list_add_tail(&slave->node, ...)
-      lock(&bus->bus_lock)
-      peripherals->array[idx] =3D slave
-      unlock(&bus->bus_lock)
-                                          device_register(&slave->dev) fails
-                                          list_del(&slave->node)
-                                          put_device(&slave->dev) -> kfree()
-    snd_soc_acpi_sdw_link_slaves_found()
-      peripheral->bus->link_id
-        <-- use-after-free
-
-Splitting sdw_bus_master_add() from mtk_sdw_enable_irq() and
-mtk_sdw_core_hw_init(), and running machine selection before starting link
-IRQs and hardware, would keep bus->slaves stable during matching.
-
-> +	if (!mach) {
-> +		dev_info(mst->dev, "no card from this controller\n");
-> +		return 0;   /* no card from this controller; not an error */
-> +	}
-
-[Severity: Medium]
-Does returning 0 here silently swallow -ENOMEM from
-mtk_sdw_get_peripherals()?
-
-mtk_sdw_get_peripherals() returns NULL when kmalloc_flex() fails, and
-mtk_sdw_machine_select() propagates that NULL the same way as an unmatched
-card.  That leaves the controller bound without registering the ASoC machine
-device instead of failing probe.
-
-Returning ERR_PTR(-ENOMEM) on allocation failure and checking IS_ERR(mach)
-here would separate the two cases.
+Clearing MCP_INT_IRQ and synchronizing with the IRQ handler (and serializing
+MCP_INTMASK and interrupt_enabled with an irqsave spinlock) before
+cancel_work_sync() would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211092750.4781=
-9-1-trevor.wu@mediatek.com?part=3D7
+9-1-trevor.wu@mediatek.com?part=3D8
