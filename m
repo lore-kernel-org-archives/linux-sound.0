@@ -1,97 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083827;
-	b=2RT3ZjJfQt+y9rFiMrZNNu7Uta23EYHPrKvklhDxVkHc77t1qQ6YYZJR1GZJui48mys0
-	 9uaZyWNiXmjmQRx2FX00BYRTXFwlBx5MfgkxfOX+zqzj6/eNho0aCDHE2vrvvKQjpaENI
-	 IMrZqPFpK1B3vDGGsL1vyhriIyZCzyOQBOcDaIaBPs49UUtiQfklkTDCcYVzTYikhwqFP
-	 5O5tIPESm0ccVvD0ne6LIRhqxyLqeZ7f9z+t4L6eaJVTONeDvdUAL8qpy1/QmGFB+PtIQ
-	 kOS/l1WbgJitgn1djHiP3AtIgpkpneyvT+NkbxHZWOT8pQW315gs6eVibC8dHoQQjKg==
+	t=1797084141;
+	b=g2ouqnYtegqRVo8JmdvCvQGMFHG3wM6erFM3ZUumsQqN75GwpMIDj+mjEtig9YSTB+f2
+	 7RH1RHeazRKaEoG2Erwd0cYH5VS/prFU7+g9MQdLZlAMD23S79eHX6fat9xt5pocYp1Oa
+	 bNPHIEQ57sJZaTrTGxRwNamhI6Mp0BGOa6xRr8KEil32jRpQMnn7tzdMI/oKHwh9aaM84
+	 hGt7wzjJICXZGeF5DFVrs3MavlOWUKBsQCWJKIkW2iuc8FSZZMDX/Oz04A4y5/0JwjR6n
+	 5x+8KANsAE3amZJ4EmLLm73vrSs4c+tjn7eNw5TCv40kSA8zddJ64ZgReLiw0p0ZqnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084141;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
-	b=escEYpwrhCfPK2UjRwrbzHD9ZBzTCR/cxHOs2KOEtK0ThLH1ARobb8hliuHcLJdKGz41
-	 4W1mI6ddamHvSTWoyiGRxWIV0XIO6yTWc6tLVI9b5OPzPfum7Iba0lLsJv1JGuQWNKTT2
-	 3oozE+q18KRVtNAhuqSwdRyldmatThUbvX/l/dOOXMuYjCJ7L3iWw1oxgng5sdt3VyauQ
-	 QeLMW3mRUZigzc8fnpJHJRI18wx8gY+z3GCwISSlmC/a2JwKOYcXSzGtjHumkPxWiXkZD
-	 BxtH0seRULmTvePcVCsTOUONSHOfMk0gCYMb1extcM+JFYx20pDh6LtiVZEdXUr+jWA==
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=jYc5HydbRciAee5ZcrV6aY78dltZbQRaWol9j0nDHynkPORi14idZofWTPNXdCJQ922O
+	 LRP0FYWtv4M8h/shVL1KzQdsDKfAli4TgM5FED5DUQr1l7VzrKVYxX4Rig1nd0Ie6/hgB
+	 q1YLDGjrakzySJNMOQFv1UXsdrPo/ReJTFHdYyui34n4eK8AtSc/ujvpxxaR5skKrB7EE
+	 +IwhH13Nw/zq2eXOICblJ5yETQhhRrzt0jsaxvs9rwK0EUTlnSZLFDbgMU5UITBunQ1lp
+	 2B4bteqjRMkPJDRMuFNq+AirnGUjGYqhIFvKJ+0HIqKpdMiRfCNwUlK1dzoGklrLDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C8B606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 13:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C8B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDFB606A32C
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 14:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BDFB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 531FF21FBA;
-	Sat, 12 Dec 2026 13:56:56 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 55F26220FF;
+	Sat, 12 Dec 2026 14:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797083816; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
-	b=hskEmuJkVmxD1IgauDPrNI1llCzAEh4Ueol+MR3dJabkZv4Xp8nyi81jjTlzw5n/gm4A0G
-	7zQsyXUuOIRbgAlK+qqwrisPm1deBfgAba3UjwPAYiew4N7bEV28Md7bnf0yQ4H1erfLfQ
-	ebmZbqPmJLPU5IiXPcPDR3qjnpivQxs=
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
+	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
+	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797083816;
+	s=susede2_ed25519; t=1797084130;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
-	b=RCc276z0d5dQ174P8ZvPbV5LX2Bv7Y6s2uFkj7YnqnQmbW2Olr3HDyenIYRuyiX0KTQm3P
-	VS7luiCpfSWA7tBA==
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
+	CP5jZy+j69NBUNCQ==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797083816; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
-	b=hskEmuJkVmxD1IgauDPrNI1llCzAEh4Ueol+MR3dJabkZv4Xp8nyi81jjTlzw5n/gm4A0G
-	7zQsyXUuOIRbgAlK+qqwrisPm1deBfgAba3UjwPAYiew4N7bEV28Md7bnf0yQ4H1erfLfQ
-	ebmZbqPmJLPU5IiXPcPDR3qjnpivQxs=
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
+	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
+	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797083816;
+	s=susede2_ed25519; t=1797084130;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
-	b=RCc276z0d5dQ174P8ZvPbV5LX2Bv7Y6s2uFkj7YnqnQmbW2Olr3HDyenIYRuyiX0KTQm3P
-	VS7luiCpfSWA7tBA==
+	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
+	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
+	CP5jZy+j69NBUNCQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 968C2134B1;
-	Sat, 12 Dec 2026 13:56:55 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 88F12134B1;
+	Sat, 12 Dec 2026 14:02:09 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id J1JGGqdSHWtyMgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 13:56:55 +0000
-Date: Sat, 12 Dec 2026 14:56:55 +0100
-Message-ID: <87ik0ywqjc.wl-tiwai@suse.de>
+	id tffHF+FTHWuJNwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:02:09 +0000
+Date: Sat, 12 Dec 2026 15:02:09 +0100
+Message-ID: <87h5giwqam.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
 To: mynameisjune111@gmail.com
 Cc: linux-sound@vger.kernel.org,
@@ -107,10 +107,10 @@ Cc: linux-sound@vger.kernel.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
 	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v35 03/16] ALSA: pcm: add an optional reset operation under the stream lock
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-3-01f61ec0cdbd@gmail.com>
+Subject: Re: [PATCH v35 01/16] ALSA: pcm: mark stop-threshold accesses for capture policy sampling
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
 References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-	<20261212-fix-virtio-snd-recovery-final-v35-3-01f61ec0cdbd@gmail.com>
+	<20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -122,8 +122,6 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
 X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -145,47 +143,33 @@ X-Spamd-Result: default: False [-12.30 / 50.00];
 	RCVD_COUNT_TWO(0.00)[2];
 	RCVD_TLS_ALL(0.00)[];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
 X-Spam-Level: 
 
-On Sat, 12 Dec 2026 14:42:12 +0100,
+On Sat, 12 Dec 2026 14:42:10 +0100,
 Joonho Lee via B4 Relay wrote:
 > 
 > From: Joonho Lee <mynameisjune111@gmail.com>
 > 
-> A driver may need to synchronize private capture accounting with the
-> common RESET pointer observation and the core's position rebase.
+> The staged virtio-snd capture path needs to sample stop_threshold from
+> completion context to distinguish free-running capture from bounded
+> capture. Software parameters can update this field while capture runs.
 > 
-> Add an optional reset operation called under the member's stream lock.
-> Expose snd_pcm_lib_reset() so the callback can retain common pointer and
-> time handling. On zero return the core completes that member's rebase
-> before unlocking it. Drivers without the callback retain the ioctl path.
-> The operation is also used after a successful prepare.
+> Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
+> sw_params read with READ_ONCE. This pairs the assignments with the driver's
+> staged-capture policy sampling.
 > 
-> Zero permits the position rebase; it does not promise XRUN recovery. A
-> negative return skips the core rebase, so a callback returning an error
-> must leave coherent pointer state even after partial work.
-> 
-> Linked RESET and prepare stop at the first error without rollback.
-> Earlier callback members may already have completed. Legacy members keep
-> the existing post_action policy. Applications must recover the group
-> after partial failure before relying on shared positions.
-> 
-> This adds an internal kernel operation and no userspace ioctl or layout.
-> Out-of-tree modules using snd_pcm_ops need to be rebuilt.
-> 
-> Rebase appl_ptr once under the stream lock in the reset path.
-> Keep explicit RESET playback silence processing and
-> leave prepare-time filling to the normal START path, preserving samples
-> written and rewound after prepare.
+> These annotations do not provide a transaction for the entire sw_params
+> update. The driver serializes its cached policy and accounting with its
+> own substream lock.
 > 
 > Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-I don't want to introduce yet another ops for this exceptional case.
-This kind of changes is a typical suggestion by AI, too.
-
-The situation about RESET was discussed in another thread, and I
-believe we can work around it rather modifying the ioctl ops, instead:
-  https://lore.kernel.org/all/99dc8fc1-8912-4d6e-9e74-0b9276055da9@app.fastmail.com/
+Well, there is no reason that only stop_threshold must be ordered, and
+ideally speaking all printed parameters should be.
+That said, you can take the stream lock, get the parameters snapshot,
+and print them out.
 
 
 thanks,
