@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072979;
-	b=0aBHguQX4x4qFFuWil88Ajek8NVt+tRKsvDUpWXxHtOnBHE6fbTcTT4E/km1uTEcDw1p
-	 aUsJmXKiz57DD9iVg4SmqBmYR55lMQ88TS18jgPc3ap3s+WypPxcpqsE/t+gAHVPuMk3v
-	 J/FMTIGOz0yFasKNONHuYDYquGviOiXJvqtc+JBsCAGSC/v/dAstRVpA9AifZXVQXweCY
-	 IJbVI5Wzqz5WrFJatYxl7H4m+rXOER74g9X/v8cITFCRZoTuudcERpaoQN+XP3FuOMSCF
-	 KIw8kwVOXuPoGH1bMWpKLN7Z0v3VWCPlUuuahHzG/RycT781wlhjVv5RunZFgL8aepA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072979;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-	b=3Ku+NnOtvp6NsG2D9EhZDtowlPD0AU5TuyEnHRVnKlZvtm1/wD9xd72mRCw2BBhGw2Nq
-	 3v/TtZWSD49c1KhfrwLBjGQjzgLMhGCytYak425Z9mLBa2F1cgX7C93NcojZQ4flUor0H
-	 dXBOqiG7lXPbuqn9xyYDEtWRWUWmxLwiCb0uEA3QtLkg7PnMnN7xY8GcIJdwZ40JykaPZ
-	 NkNbzL8ZIZBMD/npdw9bWR67SCqaqu8f0FcWtFvb4DjUIw4b5N0k9h7AR6sVsXVUznf/T
-	 pgSK5vPx/axOWE6gtzKGxapUqdpHaZu6QmuwZdMAIRYDkY/s+x8cc+2prfBJZP7tT+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRR4kVVo;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797075498;
+	b=LZ7OPOXgI7a11ZYy1jlYb8ETxAI96ixWZJGutaYHEVZwXQhggrVvbIdvSTvEqsmwqIZR
+	 sN4ngmBsHPi7BflcceiSEG1EtztqbPhf2PeX/dFn6GxZ/3RgXr9YhxcGTS9U3HoYjxFd3
+	 s8Vpa5feKxHmQl4qw/f9NpupSB9dVJ0r4tAH9jedbC/4NN/wFpZW36Yh5lA5sTVblFs5d
+	 O4MTcN/ld6bsd+MiyrSOnDxAforuyvqPyFy15PoyKbrN+6dQAgFUJtoeqbWvHWB++Vvbl
+	 qsLTzmy/qjl6EqHLiXKLOYGCHoINViQFGp9KFM7Dxr5WJBVxVmr4Qx/vp/VNE5/eSaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075498;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
+	b=chKVBhgjuZ+IFlhcv6IQQCgwVy5Ey+jqq63Pb4V49cfYxdz17OjKVze0cTNoRO51yfXS
+	 JpjiPWYM/TxpjyKqXIuSK0yQMnuOjBo+8IhFJ1TrFUqVvKque8WNXWNbJictC2AYQhbQ4
+	 PHbqvYri0r/LF26zvb4vDbbMZQa02TtNT8w7AzWP0zRDJgOnt4aPRqk/sIvV+j52cIlzC
+	 eu1JpI92TD0gBjZoWKr0Sc3NDr2ocKVStenJeXsscKYgwrvl4AMwbfm9XkTa+Kymad6GZ
+	 JGxTQS8wV1ZauBg2R3m8KhZYXr7cOQrmky2aNV/Mk6028vuUHWoNMRuedS/xWNVUifg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7RRpJsf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F721606A31D;
+	Sat, 12 Dec 2026 11:38:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7RRpJsf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797075498;
+	b=FKLZewuswlycPDMkahomkAbfZTQqg73QzVU5S2ENM8GXHSeKS32vDX+xx0fGhtFMMrov
+	 4/Aa1oxXyi37A4suMQajSjjbkP8+Qwh4Ke1Z0D3XvfsLnY2RL1TscRal/VVVFhBHUKxk9
+	 s3Wo6Fv4zXI/vAZrGnQF6wqJs7FkWpB9T+egJOsUrg7zy3cTWVmRYGPlBPkDDB8OFl7vD
+	 DM83yQTpisEYaUee8qKdjtP7gQGC6lffrAhxYN9lhL967lnkvJ9F5Msd27Dyv1vofLMx+
+	 Y0Mn+9ka99ZqER+3zr1gmX9hsZb7pCwjSW+nF22zitKI03AVNw9DX3YdrkQBRG0IiiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797075498;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
+	b=CIrjMj0TXgGn/dsW7eU6xfOv00sClD6gUCtCsZX3G9Fg7mCgPJwFg8IaJ4xHKl2AzfEH
+	 vHWYuK5GLFOMlAMft1LsYTDfPPj1I56R1GKUftEL1yws8yEsimRcPN0seT8N5vUeAU9Yf
+	 5d70MmW0A5xDEi1ER+y+9TK7OeeTzShPwO8pKG/RlG7fJMp36LydQrv8ALgUxshUgj2cd
+	 dMEd4Le8J3EUxQsRgsXzSr8Q1Mh06UFThw2Gk0L931e5rZoD+r3s5QcX0tYQwBsgDIW96
+	 qVa4pCb9m7Sz3zCIAWgZ87oRN8V+DhnV3RK1z9jey1GctbRPYMGdRFXFI9ktmCx0OUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4D1606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 10:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRR4kVVo
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b546061d58so4095421c88.1
-        for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 02:56:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797072978; x=1797677778; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-        b=CRR4kVVo/YsRHtzpj+DoI279IS+NShK09ybNWoJpxzoLtenpy6eKfcVkT8SY6hc89O
-         IIh2wO/oZkfCTz1JaM4F83qgJQJ051wgocvYd3goDqNGbgj4glRFHoN0EuRb8mtR/CM1
-         tKsTLX+RYVlNy7XPkPqS/CYHZO6NmwVmFWa7wtH+3f2A8pxJ9mvI7SJ8xhoLVjtB9ZEk
-         zuPHGZZyxnP/3og0ULsgO7EnqGpmnzN0VSCm2/fPepq8ty751H0ukungPgb9wMCLTOC1
-         z8Jq+alOySu4WG51j3kPZ+4b1OAjcaxEp7vhbjSMEzDE4EETzGxjUAQyT8/1+MuvPIZj
-         J3lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797072978; x=1797677778;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-        b=NDN6/J2LvGco2Sv2zYu3P2mtjB5RRuIEbD0jGTQGHgDmxlQmInoB1F9qiGyC+9QVi5
-         ynvs03LlI08yri/RNJU/sxXhVUDk0yuXo3Ya0D3GSVjCKKP0c951On3hV0DL9bCoSYEm
-         Az4UG/T1ggHshJL2mZktj8FHBJ5u2SC4sveSxo4LcLbs07aN5aiLs/635OCsnEt+STse
-         74pKPG7SPVsiYdndus2pLzW+OyVd0GY645kwbidFWkAFfqLSuWbLLru5WSwYB8WjFR1k
-         9waW0HfKY3bbOYeDzBctspPayl2lvZ2RdyCHxAPVT6Y0SFx2oTGbbClbO5k+QMo0wmWT
-         7lTg==
-X-Forwarded-Encrypted: i=1; AL+hErFhw3zWC+2bm211EyLL97/ZB33Zpec6y2gkVR1OIEvLg/Hq1yvZRkQ2sLOPKG+3XCzETtsEF7sOXZAcxA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kKxWBh5F9WIp63KCh3pdONd6NHdP0lJzZESfyi+jbrMKfXA5J
-	ux6XKD2tltmmbLP/hXAsQez5IAO379/n6Vi9iBcwA1gfwknmvbPnJ5+6
-X-Gm-Gg: AZFdTZd6mtgE/Id07YGDr4m2EZjlIrK8PFhgvQSyy+Xr+Z+Rxt89+El6rRe54bMFHfi
-	v/K3A7Qmgu6s+KeSVgmtIRoV5VyZx7dSCEE3H57NuoPa2UviYlVpTyzVa1CG9YF6gv5jDk/CBJt
-	9NuV1b0qJA96CScN4HOU3DIfZgNfAj23cUwD3WVJsol44xmx0e7dSsLYk7f4WvFcUk0WqnoKCLD
-	AGHGlev1yf71hRngmURo37jFsu26jdVyVKMqJQ04B7EJ16PkMghHP7WWXGPPtEtseYbKlS173E0
-	UQRkH3WhepHyq3djHjfB1RuYDXKdhXPsVSgyPIU6otK9OOQu07UR93On631jtRLIB9HZ8MQmSrh
-	BdcGtOOz5nWjfBMITbyFz5S/ZQIgPvZi12sDYf9ABpzojxuVel7dZ54DCDEktvaX09XyXtFt8mr
-	ZnCnoRTVE9Q++72UToP6s3ofC1m5K17WUABcPNvnyYywJQXHZno8BYdgRqloWJnEWddBGdzP2l7
-	wTs2xrzO9VIiKf3cZAXl2R1ciLhidRJjCuGZZyQZKlHkVIVJTzIxRW6HrtBVpJht/ElKrwyUvEs
-	f3B118/c65C5Nzgt0lsxnhEc5WS6MeWIWPCWsOoiMCklJOTr/tU=
-X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr382052c88.3.1797072978272;
-        Sat, 12 Dec 2026 02:56:18 -0800 (PST)
-Received: from dell-xps ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm5591730c88.2.2026.12.12.02.56.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:56:17 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Fabricio Akio <fabricioakio@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
-Date: Sat, 12 Dec 2026 07:54:55 -0300
-Message-ID: <20261212105538.1061143-1-fabricioakio@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn>
-References: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 80B6D1F00936;
+	Sat, 12 Dec 2026 11:38:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797075498;
+	bh=K+CIVQ+qsWxpM+iaxgGmMRoDUD2RMvwF2XOXzAhGBfE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=R7RRpJsfoTQdtfMlB9VzGvUDgxr3oRk1eUfmQwE2KyI7pV7LtXSAGP4CF3Sn3LZ1w
+	 aQzGsNd86QiCzla0OORBKhUEjE+ppv3Fdq/MhTRqD+XNi6likQNsriV9AGyz8ZnUom
+	 J0cIuI21Tg4rkon31RmJCfQkWvzbPTsk2CxCPDMtVQcUCRFj+uRKBOxqR0XAaA69wL
+	 Uo0FUYbFYIrXt3IFRlz+5sCPIk+tx1fk2vcji9VRLqKFgl0LUrGYdNNmnMYHEvuwYO
+	 iUO8IVSeTL8sdSv818Um2L9CYQpIhHcRxtaW+aV8zuqCtz4AJkJ0q/QUd5BcSt1VG1
+	 vlw5vK9xqAUbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DAA7052E0F;
+	Sat, 12 Dec 2026 11:38:16 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Subject: [PATCH 0/2] ASoC: Intel: sof_es8336: Fix GPIO handling on unbind
+ and probe errors
+Date: Sat, 12 Dec 2026 11:38:14 +0000
+Message-Id: <20261212-sof-es8336-v1-0-105a0c5eb72c@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -102,48 +84,56 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACcyHWsC/yXMQQ5AMBBA0avIrDUxFSWuIhZtDcYC6SAScXfF8
+ i3+v0AoMAnUyQWBDhZe5ghME/CjnQdS3EWDzrRBjVrJ0iuSKs+NMtYVzmeIZUkQgzVQz+c3a9r
+ fsruJ/PYe4L4fOyqAIm4AAAA=
+X-Change-ID: 20261212-sof-es8336-6ab5bc01177e
+To: broonie@kernel.org, yung-chuan.liao@linux.intel.com, 
+ peter.ujfalusi@linux.intel.com, cezary.rojewski@intel.com, 
+ kai.vehmanen@linux.intel.com, liam.r.girdwood@linux.intel.com
+Cc: linux-kernel@vger.kernel.org, perex@perex.cz, tiwai@suse.com, 
+ tgaraev653@gmail.com, pierre-louis.bossart@linux.dev, 
+ linux-sound@vger.kernel.org, mchehab@kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797075495; l=1108;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=Fvuv/4OPVpW4Umd3qZ2koq5NY1cZH+IEEFbqJos3aGI=;
+ b=NxSy4LF2YQCSDMxYiXL9zTvdoL+f5OC2d4YX41wX4XDvAuFgil+QLSo7RzY8cTrERcIMWmJMn
+ BCX4VfLfJ/RAL9wFTyTEjK0MJ1nccYRkg8w5rGT6ZOmfwaU9Z51nqYX
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On 2026-11-18 22:16 +0800, Guangshuo Li wrote:
-> +		dma_free_coherent(ctrl->dev,
-> +				  (QCOM_SLIM_NGD_DESC_NUM + 1) * SLIM_MSGQ_BUF_LEN,
-> +				  ctrl->tx_base, ctrl->tx_phys_base);
-> +		ctrl->tx_base = NULL;
+Two fixes for the GPIOs of the sof_es8336 machine driver.
 
-This came up in the review of a driver that is not in mainline yet
-[2], and I then ran it. The NULL dereference the Sashiko review of this
-patch describes [1] happens at an ADSP crash during playback:
+1/2 unregisters the card at the start of remove(). With
+devm_snd_soc_register_card() the card is unregistered only after
+remove() has cancelled pcm_pop_work and put the speakers GPIO, and the
+DAPM shutdown during the unregister can queue the work again.
 
-  1. qcom_slim_ngd_runtime_suspend() calls qcom_slim_ngd_exit_dma():
-     tx_base is NULL while the controller is suspended.
-  2. The ADSP goes down: qcom_slim_ngd_enable(ctrl, false) calls
-     qcom_slim_qmi_exit(), then slim_unregister_controller().
-  3. A device's remove() disables its stream, which sends a message.
-  4. qcom_slim_ngd_runtime_resume() returns at !ctrl->qmi.handle, so
-     the buffers are not allocated again.
-  5. qcom_slim_ngd_tx_msg_get() returns tx_base + offset, and
-     qcom_slim_ngd_xfer_msg() writes to it.
+2/2 puts the headphone GPIO, which is never released, and the speakers
+GPIO when getting the headphone GPIO fails.
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000000000000a0
-  pc : qcom_slim_ngd_xfer_msg+0x290/0x5f8 [slim_qcom_ngd_ctrl]
-   qcom_slim_ngd_xfer_msg_sync+0x68/0xf0 [slim_qcom_ngd_ctrl]
-   qcom_slim_ngd_disable_stream+0x158/0x268 [slim_qcom_ngd_ctrl]
-   slim_stream_disable+0x98/0x1bc [slimbus]
-   madera_slim_stop+0x7c/0x208 [snd_soc_madera_slimbus]
-   madera_slim_remove+0x84/0xdc [snd_soc_madera_slimbus]
-   slim_device_remove+0x44/0x58 [slimbus]
-   ...
-   slim_unregister_controller+0x34/0x60 [slimbus]
-   qcom_slim_ngd_ssr_pdr_notify+0xc4/0x124 [slim_qcom_ngd_ctrl]
+Tagir Garaev's HWSP RFC [1] also adds the two missing headphone
+gpiod_put() calls as part of a larger change. 2/2 is a standalone fix
+and also covers the speakers GPIO on the headphone error path.
 
-Seen on a Motorola Moto X4 (SDM630), 7.3 with this patch applied. The
-device driver in the trace is the one under review [2]. I can change it
-to send nothing once the controller is down, but the two paths the
-review of this patch gives do not depend on a device's remove().
-Without this patch the same message fails with -EINVAL.
+Found with a static analysis tool and checked by hand. Compile tested
+on x86_64 (W=1); I don't have the hardware.
 
-[1] https://lore.kernel.org/r/sashiko-outbox-221213@kernel.org
-[2] https://lore.kernel.org/r/20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com
+[1] https://lore.kernel.org/all/20260614161028.10405-1-tgaraev653@gmail.com/
 
-Thanks,
-Fabricio
+---
+Suyuan Wang (2):
+      ASoC: Intel: sof_es8336: Unregister the card before putting the GPIOs
+      ASoC: Intel: sof_es8336: Release the headphone GPIO
+
+ sound/soc/intel/boards/sof_es8336.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+
