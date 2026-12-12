@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072503;
-	b=PT6vdIETccbms5QawZp6sIaLxyGRIKZLSGZZsXCZLzeSq816but2nfrc/Gk11G027KDl
-	 7xMHC6u4foS2I/h7XiO3X8yxXrqzTgk3UwmKSE7dQJNklWYVuzYIGwkNHz+sZHuGP7AGs
-	 l2h6gn9Yxru09asqDKGFizyqh2n26RzAurItam1uWyiW29OIKaCJgDPibC/FF5nlne04+
-	 KD2kIErs6tjaW1NfXq8qiXxsplZLY93qWgcMOLx57v7aRcD1/qZu0bgx+3OWRJ1PTmaWZ
-	 TBCRiCTbWQF/SNWvTwlwOP8x+9BjQYufupL3UIO1M/XZsx4mWmF1zC6U5Jp2qfvjMUQ==
+	t=1797072685;
+	b=IoD7nnl0f8eJp0tr47JDLEg+jZ2r8FKMpLHaaUzVPrPgsq7gsIK2gALaEpbGAgudQFdy
+	 q8Vypgx0Dki0ICIvv2Z37OL+f6agCpK9dSZSw6NvFw5LHvgigEqXLAjncE9wvfgTbdEKH
+	 uApNWaiJ8X4haLH5DCHej8kirt3eSVOQuMBSehVY+HbSUpruAgHc6kqgBhAlEQ8XOm67M
+	 8ndv48FoD+WRD9sqV5HGyeYLCas2zg+/xEBb0I5xLIYT9INf3fXc850MKyPWWCkRfTJcF
+	 qc3ph5AV2lhRk6gJrQWHrXzYSBFIMTsyredgcxTfOSTWTdrfQ7dXzw66WU84jvDWoJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072685;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=+Ek4axWQ6T9TqhTLazLvYXbuUp+uI62yrF/zZY1X9yg=;
-	b=BsgPFPeDVN9GjW0gx99ZTdtaU1XxryP+HfMd541S7TEUQzxU5t0XKK2VsbS2ZPqbL7WC
-	 TQVeMI6I3s7pdy78JYi0FD/g23hsxDgxkUK5H/bkG3w2+4Xy4CAmlosp1u04qQfiYWPBo
-	 lu/cGKNT4SNmeUQy+OX1D2RqslUvQsC8eKkqty60GvZ3DnZtms0ebyqTTRy1fJTMOkKee
-	 +0SFlg5GlwMuaJK1mi7NVyU4Y5Tj0ANsfdadjt7hMNAQLloV45wgsfJiVUSecYB/0cf0y
-	 aMQvEUpRcpJ1fLaRhb3bJF/Yfldl+UwUZQSfxA+RDRJQAX40o8lq1tVmViGtMvwtiiA==
+	bh=OYznSgND0Fb/j5kKb+XylvTnPbU8BE7KjJHiqIv6e98=;
+	b=KtxNOk9Omm5wMSIsCnRqNX52y3bKtpM6hNWJ/gLjuVvOvi45DS+Ixd3MV9l9+j2KjudG
+	 ZkVG+60TC5EV//NR8lo4emeVQrPC/1RBcqFtc/DZn28764fn/4jBcfhfOWhLSAadkCWPZ
+	 XlvrXlUd0XJktDSZZrARuSSVcZ/7C7IVKJH93UNMlweM+vrbbor/eT3DVbouGjbkhRjBP
+	 P9sgmM/jUy9gTBC65mzmNKS+bdAIBHyU2A+4krxsQsyaT1WtK1Uebv0nhmdzDA20l71U6
+	 e1P62LotMVTa6vjCDiRT0ids/Jz8cB3snZV7L+x3GHnU9HaPWJotiEzPxm4Hqlqgy5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5t4pwuU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4qSlFoN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECE3606A31A;
-	Sat, 12 Dec 2026 10:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1341606A31A;
+	Sat, 12 Dec 2026 10:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5t4pwuU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025A71F01562;
-	Sat, 12 Dec 2026 10:48:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4qSlFoN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADE81F00936;
+	Sat, 12 Dec 2026 10:51:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797072503;
-	bh=+Ek4axWQ6T9TqhTLazLvYXbuUp+uI62yrF/zZY1X9yg=;
+	s=k20260515; t=1797072685;
+	bh=OYznSgND0Fb/j5kKb+XylvTnPbU8BE7KjJHiqIv6e98=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G5t4pwuUzt9WMMQHm42AF8V2MeRjCJJqznCNyJ2RSWErTOEHwVhgowyR6qoEUNWfz
-	 8BekhmVyAT5K8b0EzvjktlsBZ+s8r3/faNLcdh1LencrY3J3yajA9SZAekeB0HLcak
-	 DNYRB8EsPrNhLXIUU164NM9t9nO/mVMiR7IhiiKIZW0tVComHCH+8084bB2JJDab6K
-	 kGmGe5SZrunCkydbUbbj/NFBRmUt7pzf7fKMdXO1KOU00EKeyQJqlz5LsNdkBj+Aj9
-	 MG1PpJxbupUPip3Qvvyx82rICgdPqmuc/JrZIDPEZWuv7HWqSNJh4WZ6pzswVTTWPy
-	 nlBB9T5ui49OA==
+	b=B4qSlFoNw4MxjUQBWvGFikTuXtKrZeYq5/m6VyyazlGkcqVVoBlBCpsqcQr8L90AK
+	 v1qUN3IhWQhB18kolMZIyJ3Bzb9x70cBJ6VYp5LOzmm+NodgF1SMD7tzoppQUD5EUe
+	 k50iJsxZmFC10Z6k3C242vEFRhwwxHeiAlDUxIJ27QPHg/TwuMiBJO5CPGjzFRXTKs
+	 aJpoohfIvEVl+ckkmYKlplf13J6xz/z1IiAJ9tLXswz+ERNYYAavllsPOts/s/DrzU
+	 i9lt8YIWm5qlsbkHW07nCBFEO5LFQVi8UnrQq7yl5YpDnt/QM6qGgC/y1dcer4mqRe
+	 fR0HhXoD6dl9Q==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 829CD375B9C3; Sat, 12 Dec 2026 10:48:20 +0000 (GMT)
-Date: Sat, 12 Dec 2026 10:48:20 +0000
+	id E752E3774FCA; Sat, 12 Dec 2026 10:50:59 +0000 (GMT)
+Date: Sat, 12 Dec 2026 10:50:59 +0000
 From: Mark Brown <broonie@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
+Cc: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: wcd-mbhc-v2: cancel button work before freeing
- MBHC data
-Message-ID: <6d9f3efa-a5e5-4df1-83c8-5dbecc7b9863@sirena.org.uk>
-References: <20261212093157.2754847-1-haojiang@stu.pku.edu.cn>
+	linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
+ unbind
+Message-ID: <ac5ee74d-e74c-41ee-813e-241d1ae722c4@sirena.org.uk>
+References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,33 +69,33 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Ekg6HOSSaxU66IqM"
+	protocol="application/pgp-signature"; boundary="Cn6+tNbpGf61VTHW"
 Content-Disposition: inline
-In-Reply-To: <20261212093157.2754847-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
 X-Cookie: snafu = Situation Normal All F%$*ed up
 
 
---Ekg6HOSSaxU66IqM
+--Cn6+tNbpGf61VTHW
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Sat, Dec 12, 2026 at 05:31:57PM +0800, Hao Jiang wrote:
-> wcd_mbhc_deinit() frees the MBHC data but does not cancel
-> mbhc_btn_dwork.  The delayed work is queued by
-> wcd_mbhc_btn_press_handler() with a 400 ms delay when a headset
-> button is pressed.  If the codec is removed or its component is
+On Sat, Dec 12, 2026 at 05:29:52PM +0800, Hao Jiang wrote:
+> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
+> the ASoC component registered by devm_snd_soc_register_component() is still
+> registered.  The component is only unregistered by devres after remove()
+> returns, and that unregistration leads to snd_soc_unbind_card() and then
 
 This doesn't apply against current code, please check and resend.
 
---Ekg6HOSSaxU66IqM
+--Cn6+tNbpGf61VTHW
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0mdAAKCRAv73Ows9A4
-iTMJAQCorrwX/rd+9tm2SFwxE4Il8eqeAJ/PMP6aSSfxcfOfYgD9FJa7Um5kVzcr
-P6eav7T1N1g5HIOvPaRrUwN4P21gPQE=
-=/o+9
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0nEwAKCRAv73Ows9A4
+iTiEAQDy2YgOXRpc7x8BzVFZBuZ198BwB1kXHCOW/Z+pITnAtwEA4yD7uzyQ5e4l
+gTecTfDnhwohOtmYyYh8BnMn8TtRvAM=
+=xhh3
 -----END PGP SIGNATURE-----
 
---Ekg6HOSSaxU66IqM--
+--Cn6+tNbpGf61VTHW--
