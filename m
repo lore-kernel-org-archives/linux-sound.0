@@ -1,55 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.16.231.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080924;
-	b=C4lQEWHIsaBxSGdZ+3DJh98ot1wrIU0QE43RDTBwBwlYpe8n3TYVjkhmXXByY2Qfjhkg
-	 FhOWK/pmYW/o8U+JQ6ZOOYI2SYWS6vv7DRd8azxg24RVykfzxBaIzT0Z/3+dczKRCitWh
-	 TMZNwY8zrZPcuWVwVoLT1ZLJznR7HdO8R2f7kHgkMVfC8RO2hwHD7J173SpU60GrxaCF8
-	 2VMHPXgVuD4NfWqg5NFwgAKnsIzu+4KZB2FEwz1utBnMcGWLdo66kv1Lk1gHzJHOMsBTl
-	 w58ZMmuSQ6V/UodABoFG+Z1zHe2huz1uNBdSGDMZ9nt9OsWNhdX5MlWt6diATcjsj1A==
+	t=1797082007;
+	b=47WdzCGJHyz+x9vQK0nfX4Fu+YwWZE9BbRUsD3jGfESKu5KrM3qR9k7b+qO2YJMIfNmR
+	 VZd2rMNyWFVWDrpyRhdZVhQnIT2veGQu1EKpKCN+sG9kzS6RVMYZbNIGmZ59zGhsk+41P
+	 xZmNbb0KvHoU/0CD7eTi1sfwtb4aNtld7UNk2Z8EBe1F8FkZ4vdqgkADae2hhg351+9ZT
+	 big8zZse3If7uiJ5ntVUeOsy9Ycs6t/i/dXnkuYmZC+cG0md4Dpb+R1GCxUMBu1KXhrm2
+	 YBKZ4/cJ/JL1eaM+Bbi7oWS8v4zTvT3RjFm5ITZ38nTtlt2A9x2RIZ6ejyw1XTkzV7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080924;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=U7a9LILXn5xEYQ8xFOfR5h+IeGziF9v6y2AgRszpm2A=;
-	b=Eezz8X4/zXVmsrthPJgHE7ZubN/zmk5BMaBg/IJ1HWAueeXUDCd7Mu5EfkqEuQxFuM8h
-	 2iL1GDhWdlmK+M18AokD82JV1eDz/V3Zb4vZPk3P+ZzL8oKGROfCmv1wJXthltQPNqLBx
-	 KpIYJ5hhse+xQsu59hceCmBeYBvoyAlISPk6Gmr9Hfqm8QiFCLYxrok2AC42XXkqnOjMc
-	 jTqpij9rPhYA3ElrLGuwvdOZiygcxQaCvvmxWdgTaq3htfFtIlBJvOYPrqNNu9rkuSR9Z
-	 kWQCA0XMwW9+mspEB/Bn0RZQtBkcyqgYZpTMjWQSNUTUC7OgbaWkCZ0zFLf4qIUNp5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082007;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
+	b=umTsEz3md/pyDRtOYK0PDMEE0gWFuSjJt6K4r3zG52A29+1HTu1Z7ZhGm0BkSK8YwiUu
+	 MLZXOr5zlfXwc4aDeVdx22I4Y7bfa/TjN4cWvcBhsJm58qhV7D1OumTRR0RR3qHacdCPF
+	 BVvjNGer0CguRyNKfN0Jm+161z67P13YUXUtSds3MnYRa7KtryelQy6sfFuclDftsvjjG
+	 N0b8QhH3Cuif+/vmErWqDZbF3ggFKezWoLH1Jedp62ad1DSWUoW3gniNea2BfAKCPMsdI
+	 is7mxZ9FWxscewZ8naKGOlO8nNgG1dP9vjC551LX47YUjkpbGJE0VR8ZAMCnZsQgUaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=b4.vu;
-	spf=pass smtp.mailfrom=b4.vu;
-	dkim=pass header.d=b4.vu header.i=@b4.vu header.a=rsa-sha256 header.s=m1 header.b=cpNF12u7;
-	arc=none smtp.remote-ip=203.16.231.148
-Received: from m.b4.vu (m.b4.vu [203.16.231.148])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2986606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 13:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2986606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=b4.vu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=b4.vu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF14D606A325;
+	Sat, 12 Dec 2026 13:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF14D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=b4.vu header.i=@b4.vu header.a=rsa-sha256 header.s=m1 header.b=cpNF12u7
-Received: by m.b4.vu (Postfix, from userid 1000)
-	id 76A85604B97F; Sat, 12 Dec 2026 23:38:34 +1030 (ACDT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 m.b4.vu 76A85604B97F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=b4.vu; s=m1;
-	t=1797080914; bh=U7a9LILXn5xEYQ8xFOfR5h+IeGziF9v6y2AgRszpm2A=;
-	h=Date:From:To:Cc:Subject:From;
-	b=cpNF12u7GmtJOpTdGrhVPSOilJ3mFkx/L8NPbVx0q8jju6GTTljydckqdSdhYsBEl
-	 5Pg3YFGhbSVX0Qw02olGM3jVrU1U3qogC7g3IYPsVh7EixjIqvZRbv20GK7HuNxr3N
-	 PwPcNweDdxDTZYEbkKA2OLijSOLlvgfIwjz6FHB8wfkk0MKyn7m6qGC1EU0LXcGZpv
-	 wPPEBUAgolqyofm48k+G9d0oxzZXbAaaubQ+D738NyIoIk8JhZ6YNnffGPXcrX88F+
-	 qGc0s6nAuz4taQFCntNiCRuanPoVmJVcflZc7qHtEkVUtkoHGaFq/Q1ojtbJyFp/m8
-	 AUriimJ/+MXHg==
-Date: Sat, 12 Dec 2026 23:38:34 +1030
-From: "Geoffrey D. Bennett" <g@b4.vu>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: Don't wait for interfaces a quirk rejects
-Message-ID: <ax1HUrRwXPB7vT0K@m.b4.vu>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 97709224C9;
+	Sat, 12 Dec 2026 13:26:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797082004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
+	b=CaMMALfoAOiDtznF13RWPGU7WvaNvKCA93064ZFEVNwHjUlvAMixzW0gC2oJjeTkogGtuy
+	0+7Gkh4zPjD5iCo8AS+CRgfEnTU4GC9N7B2YKd2sironGVBFL7pd0G6OJK70a1K+Q+GHR9
+	W85tI7K0tgdv14aoBz2yjye6seWqqsg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797082004;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
+	b=6ZffWmMaucHbpcKEJZKl6LD6muoCLhfEFxwYj77/1yldgsH5Aeo7bAUzcG4twAkNRZ+lYQ
+	aIHZLVm/wZV2d0Bg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=CaMMALfo;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=6ZffWmMa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797082004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
+	b=CaMMALfoAOiDtznF13RWPGU7WvaNvKCA93064ZFEVNwHjUlvAMixzW0gC2oJjeTkogGtuy
+	0+7Gkh4zPjD5iCo8AS+CRgfEnTU4GC9N7B2YKd2sironGVBFL7pd0G6OJK70a1K+Q+GHR9
+	W85tI7K0tgdv14aoBz2yjye6seWqqsg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797082004;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
+	b=6ZffWmMaucHbpcKEJZKl6LD6muoCLhfEFxwYj77/1yldgsH5Aeo7bAUzcG4twAkNRZ+lYQ
+	aIHZLVm/wZV2d0Bg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BBF4F134B1;
+	Sat, 12 Dec 2026 13:26:43 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id WG4zI5NLHWtFFgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 13:26:43 +0000
+Date: Sat, 12 Dec 2026 14:26:43 +0100
+Message-ID: <87jylewrxo.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: Steven 'Steve' Kendall <skend@chromium.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	sound-open-firmware@alsa-project.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI class on Gauteng W3S
+In-Reply-To: <0b17a591-eaf5-4cd4-8773-ac50ec0c7191@linux.dev>
+References: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
+	<0b17a591-eaf5-4cd4-8773-ac50ec0c7191@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,169 +123,87 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: 97709224C9
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[chromium.org,perex.cz,suse.com,gmail.com,linux.intel.com,nxp.com,amd.com,kernel.org,vger.kernel.org,alsa-project.org];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
+X-Spam-Level: 
+X-Spam-Score: -12.51
 
-find_last_interface() records the last interface that matches
-usb_audio_ids, and the card is registered once that interface is
-probed, or at an earlier interface if the last one is already
-claimed. A quirk with a fixed ifnum makes usb_audio_probe() reject
-every other interface matching that entry, so when a rejected
-interface comes last, the card is registered only if that interface
-has already been claimed.
+On Sat, 12 Dec 2026 11:06:44 +0100,
+Pierre-Louis Bossart wrote:
+> 
+> On 12/11/26 22:11, Steven 'Steve' Kendall wrote:
+> > Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+> > (HD Audio, no DSP) on the Intel Apollo Lake audio controller
+> > ([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+> > analog HDA codec and the firmware otherwise sets up the DSP.
+> > Consequently both snd_intel_dsp_driver_probe() and SOF's
+> > hda_dsp_probe_early() reject the device for DSP use and fall back to
+> > the legacy HDA driver.
+> > 
+> > Look up config_table[] before checking pci->class in
+> > snd_intel_dsp_driver_probe() and bypass the PCI class check when an
+> > entry matches via dmi_table, then add a Gauteng W3S Apollo Lake
+> > ES8336 DMI entry selecting SOF. In SOF's hda_dsp_probe_early(), only
+> > abort on PCI class 0x040300 when HDA_DSP_BAR (BAR 4) is absent.
+> > This fixes internal speaker and headphone audio output but not jack
+> > detection.
+> > 
+> > This patch and its initial changelog were generated by Google
+> > Gemini during an interactive debugging session given
+> > dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+> > laptops to diagnose why SOF failed to bind. This change was tested
+> > on physical MODEL-W3S hardware.
+> 
+> This device breaks one fundamental rule based on the PCI class, added
+> some 7 years ago, and changing the rules adds a risk of breaking some
+> devices, as shown by the Sashiko results.
+> 
+> If this is a one-off model, would there be any merit in using the
+> dsp_driver kernel parameter to fix the detection problem?
+> 
+> Alternatively, if this is indeed a Chromebook, can't the bad PCI class
+> information be fixed in CoreBoot?
 
-The DOREMiDi MPC-20 MIDI pedal converter uses the CH345's USB ID
-(1a86:752d), whose quirk has .ifnum = 1, and also has CDC interfaces
-2 and 3. Their union descriptor names interfaces 0 and 1, so cdc-acm
-doesn't bind them, and the card created at interface 1 is never
-registered.
+If it's possible, that'd be easier than fixing the kernel.
 
-Move the quirk lookup, including any quirk alias, and the ifnum checks
-from usb_audio_probe() into helpers, and have find_last_interface()
-skip the interfaces the probe rejects. The QUIRK_NODEV_INTERFACE check
-is included to match the probe; the current entries reject every
-interface of their devices, so no card is created for them.
+After all, the workaround in intel-dspcfg side looks messier than I
+expected.  As a conclusion, I guess the quirk in PCI core would be a
+more straightforward solution; otherwise we'd need to modify the
+existing code here and there as exceptions.
 
-Fixes: 6392dcd1d0c7 ("ALSA: usb-audio: Register card at the last interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Geoffrey D. Bennett <g@b4.vu>
----
- sound/usb/card.c | 90 ++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 64 insertions(+), 26 deletions(-)
 
-diff --git a/sound/usb/card.c b/sound/usb/card.c
-index 59979b793fe9..93082c415da3 100644
---- a/sound/usb/card.c
-+++ b/sound/usb/card.c
-@@ -823,23 +823,6 @@ static int check_delayed_register_option(struct snd_usb_audio *chip)
- 
- static const struct usb_device_id usb_audio_ids[]; /* defined below */
- 
--/* look for the last interface that matches with our ids and remember it */
--static void find_last_interface(struct snd_usb_audio *chip)
--{
--	struct usb_host_config *config = chip->dev->actconfig;
--	struct usb_interface *intf;
--	int i;
--
--	if (!config)
--		return;
--	for (i = 0; i < config->desc.bNumInterfaces; i++) {
--		intf = config->interface[i];
--		if (usb_match_id(intf, usb_audio_ids))
--			chip->last_iface = intf->altsetting[0].desc.bInterfaceNumber;
--	}
--	usb_audio_dbg(chip, "Found last interface = %d\n", chip->last_iface);
--}
--
- /* look for the corresponding quirk */
- static const struct snd_usb_audio_quirk *
- get_alias_quirk(struct usb_interface *intf, unsigned int id)
-@@ -864,6 +847,62 @@ get_alias_quirk(struct usb_interface *intf, unsigned int id)
- 	return NULL;
- }
- 
-+/*
-+ * return the quirk for intf: the alias ID's quirk if a quirk alias
-+ * applies, otherwise the one from the matched usb_id
-+ */
-+static const struct snd_usb_audio_quirk *
-+get_iface_quirk(struct usb_interface *intf, const struct usb_device_id *usb_id,
-+		bool alias, unsigned int id)
-+{
-+	if (alias)
-+		return get_alias_quirk(intf, id);
-+	return (const struct snd_usb_audio_quirk *)usb_id->driver_info;
-+}
-+
-+/*
-+ * return 0 if the quirk allows probing interface ifnum, or the error
-+ * usb_audio_probe() should return
-+ */
-+static int check_quirk_ifnum(const struct snd_usb_audio_quirk *quirk,
-+			     int ifnum)
-+{
-+	if (!quirk)
-+		return 0;
-+	if (quirk->ifnum >= 0 && ifnum != quirk->ifnum)
-+		return -ENXIO;
-+	if (quirk->ifnum == QUIRK_NODEV_INTERFACE)
-+		return -ENODEV;
-+	return 0;
-+}
-+
-+/*
-+ * look for the last interface that we will probe and remember it;
-+ * alias says whether chip->usb_id comes from a quirk alias
-+ */
-+static void find_last_interface(struct snd_usb_audio *chip, bool alias)
-+{
-+	struct usb_host_config *config = chip->dev->actconfig;
-+	const struct snd_usb_audio_quirk *quirk;
-+	const struct usb_device_id *match;
-+	struct usb_interface *intf;
-+	int i, ifnum;
-+
-+	if (!config)
-+		return;
-+	for (i = 0; i < config->desc.bNumInterfaces; i++) {
-+		intf = config->interface[i];
-+		match = usb_match_id(intf, usb_audio_ids);
-+		if (!match)
-+			continue;
-+		ifnum = intf->altsetting[0].desc.bInterfaceNumber;
-+		quirk = get_iface_quirk(intf, match, alias, chip->usb_id);
-+		if (!check_quirk_ifnum(quirk, ifnum))
-+			chip->last_iface = ifnum;
-+	}
-+	usb_audio_dbg(chip, "Found last interface = %d\n", chip->last_iface);
-+}
-+
- /* register card if we reach to the last interface or to the specified
-  * one given via option
-  */
-@@ -930,24 +969,23 @@ static int usb_audio_probe(struct usb_interface *intf,
- 			   const struct usb_device_id *usb_id)
- {
- 	struct usb_device *dev = interface_to_usbdev(intf);
--	const struct snd_usb_audio_quirk *quirk =
--		(const struct snd_usb_audio_quirk *)usb_id->driver_info;
-+	const struct snd_usb_audio_quirk *quirk;
- 	struct snd_usb_audio *chip;
- 	int i, err;
- 	struct usb_host_interface *alts;
- 	int ifnum;
-+	bool alias;
- 	u32 id;
- 
- 	alts = &intf->altsetting[0];
- 	ifnum = get_iface_desc(alts)->bInterfaceNumber;
- 	id = USB_ID(le16_to_cpu(dev->descriptor.idVendor),
- 		    le16_to_cpu(dev->descriptor.idProduct));
--	if (get_alias_id(dev, &id))
--		quirk = get_alias_quirk(intf, id);
--	if (quirk && quirk->ifnum >= 0 && ifnum != quirk->ifnum)
--		return -ENXIO;
--	if (quirk && quirk->ifnum == QUIRK_NODEV_INTERFACE)
--		return -ENODEV;
-+	alias = get_alias_id(dev, &id);
-+	quirk = get_iface_quirk(intf, usb_id, alias, id);
-+	err = check_quirk_ifnum(quirk, ifnum);
-+	if (err < 0)
-+		return err;
- 
- 	err = snd_usb_apply_boot_quirk(dev, intf, quirk, id);
- 	if (err < 0)
-@@ -1004,7 +1042,7 @@ static int usb_audio_probe(struct usb_interface *intf,
- 			err = -ENODEV;
- 			goto __error;
- 		}
--		find_last_interface(chip);
-+		find_last_interface(chip, alias);
- 	}
- 
- 	if (chip->num_interfaces >= MAX_CARD_INTERFACES) {
--- 
-2.56.1
+thanks,
 
+Takashi
