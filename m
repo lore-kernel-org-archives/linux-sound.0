@@ -1,109 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085481;
-	b=He+k2waP24IGdaMyXB0BoNAUlfM3xbJejYmraXn2GsursktE7tIUC4oEwbezREXAcjFO
-	 voinixHKiMH7KEJ+4aoNDC1UsH0IqYR81dEvOV/2Ng6I2+fS2/QnhLJ6lAzEHYaYcHlYx
-	 LbwC07wK64oJQuRZXYOk7J3Fmc7riqj/AMJLCmBKdY0QMKfSRVHkH2j1kLETp/W8r6W+r
-	 3Bz9TfRn3SsAT3FISd711xTOFbVdsUq0XpMD5jvlVp514NPC4kFeyRQT/kKNqHgDViFJk
-	 V04jWd74ULQJrHWH9dh8b8gZ+7NApFOWC4P6PvIOmg1hkNwlZ3gFtxNlm1vLAaW1KAA==
+	t=1797085540;
+	b=pHePvQ6X4F6xu8Ysuv/ZF06DewRIqXtfjL5q/Klfil+oNGHRwe3FKuY1yhC92qjliGvD
+	 WTQLyltEhNVnG2kq586w+Vq3ez3kkkFqkCNGlxVJfriCdlT/YZedSf1bcHbGEXGS4Rkxj
+	 /rkFJc5CUXDRTupldkfpJTHkbJOVQnAFgDwsUDQ5NOX/DMAvfXgEGAhzUjWGdn96ZF3ZB
+	 OT6HlXB0eHt8OnGAjZU60pJLaw0gH6nZDQfI1rmErxDaOf/HNQkVZPjvsa9qiAGX1Bgpk
+	 9S8OgYsiPFrO5oTxQ+4nJ9uLWvzSl9NsHZx8R4fPMyFlpvD3Zpza5i/2ZR8tHzAi0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085481;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=4iKbPFha/lYSiEH6mb4WqyC7SxbuUstFd7QkvWG/w8yXkmbJbHKkOXGceFQ1qhqZ0ru/
-	 Fl1a/ez87yWdpZFSV0YlIBh/sr4iaX9yTF+abDoAVX/BS9GnJb6z76WScD4SheUhMN783
-	 UZUnPWXouuN1E6Nky4BFNaCGSQxA9RLy11E8cmFYUBrhPh8E/aLBAnX0DY536Zi0Drunl
-	 LGKco1Zr2pJBnVIimJRwfqRoU7cDU+YvaLZBQ/ZuvsNIOfk1vIcT63vxVKlrVBrYIEN7X
-	 91ucV67IOhF8FtIzN43kk0qJyBfX0kS1PdHrLvw/kggVDhC8pG9MZrErf1PaGlmNu+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085540;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=flz1P2ROAt+OgDEeD7icuYDPyUwh+7Ml9KWRcpfEtiU=;
+	b=35mAnSBrqHus6RkxhPmrYXdqEloHTxmBBhOsI9LJWiPkqoIEEvwe81of+fZOmsObFMTm
+	 GiE0LDi/i43vzh2+YUf20MLkBvDVMxDEiOI8CSIvHpqgpYscZEjj0vG6y1bhKSCKpbI5U
+	 MeenFJ2ncoqbErGxuuDY/DVE9blHhKExFD2Iwx1HsDW19Cwpk5+KuO0ArZQ5b/6F+9npO
+	 1gPTKWzfq/T3W5UFPu58SPutPYLF29JHyA7sYFmTJLWffxX/6cA4L5/x2DhUx38kan+du
+	 gM1qKUe0fZfc4YKNJJQemU1GrgcRqBv4kgAlmtCMebsz/RX5MPriam8xntUfaFpQsRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwMF8S9r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA2F606A325
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 14:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA2F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13356606A32F;
+	Sat, 12 Dec 2026 14:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jaNgynMq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=SiTFwzD0
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5BE2D1F832;
-	Sat, 12 Dec 2026 14:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
-	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
-	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
-	qq5W5cfyC9Bx4xDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=jaNgynMqCBRfXX3ftTWJNesX7uwzdovsuxeTUBMe74PXU+Xa2wqI3RGlKvGp4X6dXLbtcV
-	nJc17/FsLH8N2ytK8LcAmYzuNYN3ddUrV37t+KF2guaLSnb7RtM+fAJt4KGbZh7DU0gB+H
-	JoHfiOXOx53Q9CQ3seApk3RoezSEBwE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085471;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5n6M7/WAFLWOPicaFG66egeik7N6VwR0hDbrzrGvIno=;
-	b=SiTFwzD0KqpMNY3N590NcAYgqgQT/rS27LT4xjTRPqj/Y1simQ7+f/+OqET3sdvh5jQb8d
-	qq5W5cfyC9Bx4xDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D81A5134B1;
-	Sat, 12 Dec 2026 14:24:30 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bgvqKR5ZHWskTAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:24:30 +0000
-Date: Sat, 12 Dec 2026 15:24:30 +0100
-Message-ID: <87a4mawp9d.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: aladex@gmail.com
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 0/3] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume ring work
-In-Reply-To: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
-References: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwMF8S9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03B51F01562;
+	Sat, 12 Dec 2026 14:25:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797085539;
+	bh=flz1P2ROAt+OgDEeD7icuYDPyUwh+7Ml9KWRcpfEtiU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EwMF8S9raWU/gqLTumPvj70LRioWhNMRmJciwxAggieFfreb+NUPWyJLuPOGQjw4G
+	 ShhKoaYDk5FbOnGCxQ6Q/mXsGWCTP4w4+QVs8Jd/IJE+su/pNFh8IrPewIrftrmxAR
+	 IMZ8+DCm8xGXbk0deMrIKD35amzgk7aRyGgXCvGijgKwqKrpNAMgpft5SyIV1Bad0d
+	 IFsyeH1QyTAPgurq2Pp96uw5w5Zp0mt4Wcl1dlLTE2BEPveUZM1/ieTH6IhF9UBvDu
+	 WpSRuGCFxUgGxoFi0w04r8/F0t9eTPv30VyKkelx2wklAuz+DjeQ+yM3w7D+w62oAC
+	 9qu1dicPJWiIg==
+Message-ID: <sashiko-outbox-265649@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v35 16/16] ALSA: virtio: settle PCM control state from
+ late replies
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-16-01f61ec0cdbd@gmail.com>
+References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+ <20261212-fix-virtio-snd-recovery-final-v35-16-01f61ec0cdbd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,80 +61,251 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -10.80
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,vger.kernel.org];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 14:25:39 +0000
 
-On Sat, 12 Dec 2026 11:12:09 +0100,
-Andrei Aleksandrov via B4 Relay wrote:
-> 
-> The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
-> Linux: turning it makes the volume oscillate or run down, and the usual
-> workaround is to disable it with a hwdb rule [1][2][3]. This series makes
-> it behave as on Windows, based on USB captures of the Windows inbox
-> driver (usbaudio.sys + HID, there is no vendor driver):
-> 
-> - the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
->   matches the ring position, and compares it with 1/256 dB precision;
-> - Windows writes fractional dB values from its 0..100 % scale to
->   channels 1 and 2 of FU 12, in 2 % steps per ring detent.
-> 
-> Patch 1 renames the DualSense input handle connect/disconnect helpers
-> so the GSX quirk can share them. Patch 2 replaces the 1 dB FU 12 volume
-> with a 0..100 control that writes the exact values measured from
-> Windows, with a DB_RANGE TLV fitted to them. Patch 3 answers the ring's
-> Vol+/Vol- in the driver with the Windows step: an input handler with a
-> .filter callback swallows KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's
-> own HID interface only.
-> 
-> With the TLV, PipeWire and PulseAudio map their volume through the dB
-> curve, so the desktop percent differs from the number on the device
-> display (50 on the device shows as 67 %). I'll propose a udev rule to
-> PipeWire that sets ACP_IGNORE_DB for this device; with that rule the two
-> match, tested here.
-> 
-> Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
-> (005f, 00a1) are likely similar, but I have no captures of them.
-> 
-> The captures, their decoding and a DKMS package of the same code (in
-> use on 7.3) are at https://github.com/Aladex/epos-gsx.
-> 
-> Disclosure: the reverse engineering and these patches were prepared with
-> the help of an AI coding assistant. I reviewed the code, and I tested it
-> on my own device; the captures are from my hardware.
-> 
-> [1] https://bugs.launchpad.net/bugs/1821496
-> [2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
-> [3] https://github.com/evilphish/sennheiser-gsx-1000
-> 
-> Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ALSA: virtio: INT_MAX clamp yields MAX_SCHEDULE_TIMEOUT on
+  32-bit HZ=3D1000
+- [Medium] ALSA: virtio: virtsnd_ctl_msg_wait_pcm() blocks SIGKILL and
+  delays freeze
+- [Low] ALSA: virtio: commit message contradicts code on
+  open/hw_free/sync_stop waits
+- [Low] ALSA: virtio: undisclosed virtsnd_remove() and
+  virtsnd_reset_vqs() changes
+--
 
-Applied to for-next branch.  Thanks.
+commit fcbda4427955aae9ce299528dba3c9f3427e5400
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
+ALSA: virtio: settle PCM control state from late replies
 
-Takashi
+This commit tracks timed-out native PCM control requests so late replies
+from the device can update the stream state instead of requiring a device
+reset.  It also adds a shared wait window for settling pending replies and
+switches PCM state-changing control waits to wait through ordinary signals.
+
+> Trigger still fails while the state is unknown, so it does not hold the
+> PCM stream lock any longer. The first uncertain request starts a shared
+> four-timeout wait window. hw_params, hw_free, prepare and open consume
+> the remaining time and continue from the reported state if a reply
+> arrives.
+[ ... ]
+> Prepare and sync_stop close transfer admission and quiesce period work
+> before waiting. On failure they preserve stop_operating and leave the
+> stream closed.
+
+[Severity: Low]
+Does the commit message match the implemented wait behavior for open,
+hw_free, and sync_stop?
+
+virtsnd_pcm_control_settle() is only called from virtsnd_pcm_hw_params()
+and virtsnd_pcm_prepare_locked().  Both virtsnd_pcm_open() and
+virtsnd_pcm_hw_free() go straight to virtsnd_pcm_sync_stop_locked(),
+which returns -EBUSY or -EIO immediately when vss->control_uncertain is
+set, without waiting and before clearing vss->prepared, vss->xfer_enabled,
+or quiescing period work.  The new text in
+Documentation/sound/alsa-configuration.rst matches the code, so the commit
+message looks stale.
+
+[ ... ]
+
+> diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
+> index 6e7ae7c4b8633..eb275edc3f1d6 100644
+> --- a/sound/virtio/virtio_card.c
+> +++ b/sound/virtio/virtio_card.c
+> @@ -383,28 +383,42 @@ static void virtsnd_reset_vqs(struct virtio_snd *sn=
+d)
+>  		vss->device_running =3D false;
+>  		vss->release_required =3D false;
+>  		vss->control_uncertain =3D false;
+> +		vss->control_late =3D 0;
+> +		vss->control_deadline =3D 0;
+> +		vss->playback_period_pending =3D false;
+> +		vss->playback_pending_bytes =3D 0;
+>  		vss->capture_reset_observing =3D false;
+>  		vss->xfer_enabled =3D false;
+>  		vss->suspended =3D true;
+> +		/* Waiters observe resetting and return instead of timing out. */
+> +		wake_up_all(&vss->control_wait);
+>  	}
+>  	virtio_reset_device(vdev);
+> =20
+>  	/* Deleting a virtqueue does not unmap its outstanding descriptors. */
+>  	for (i =3D 0; i < VIRTIO_SND_VQ_MAX; ++i) {
+>  		struct virtio_snd_queue *queue =3D &snd->queues[i];
+> -		unsigned long flags;
+> +		struct virtqueue *vqueue;
+>  		void *msg;
+> =20
+> -		spin_lock_irqsave(&queue->lock, flags);
+> -		if (queue->vqueue)
+> -			while ((msg =3D virtqueue_detach_unused_buf(queue->vqueue)))
+> -				if (i =3D=3D VIRTIO_SND_VQ_TX || i =3D=3D VIRTIO_SND_VQ_RX)
+> -					virtsnd_pcm_msg_cancel(msg);
+> -		if (i =3D=3D VIRTIO_SND_VQ_EVENT)
+> -			snd->event_vq_enabled =3D false;
+> -		/* IRQ callbacks must never see a detached ring as live. */
+> -		queue->vqueue =3D NULL;
+> -		spin_unlock_irqrestore(&queue->lock, flags);
+> +		/* Wait for the last callback and prevent new queue users. */
+> +		scoped_guard(spinlock_irqsave, &queue->lock) {
+> +			vqueue =3D queue->vqueue;
+> +			queue->vqueue =3D NULL;
+> +			if (i =3D=3D VIRTIO_SND_VQ_EVENT)
+> +				snd->event_vq_enabled =3D false;
+> +			if (i =3D=3D VIRTIO_SND_VQ_RX) {
+> +				while (!list_empty(&snd->capture_refills))
+> +					list_del_init(snd->capture_refills.next);
+> +			}
+> +		}
+> +		if (!vqueue)
+> +			continue;
+> +		while ((msg =3D virtqueue_detach_unused_buf(vqueue))) {
+> +			if (i =3D=3D VIRTIO_SND_VQ_TX || i =3D=3D VIRTIO_SND_VQ_RX)
+> +				virtsnd_pcm_msg_cancel(msg);
+> +			cond_resched();
+> +		}
+>  	}
+>  	if (snd->vqs_initialized) {
+>  		vdev->config->del_vqs(vdev);
+> @@ -449,9 +463,6 @@ static void virtsnd_remove(struct virtio_device *vdev)
+> =20
+>  	virtsnd_disable_event_vq(snd);
+> =20
+> -	if (snd->card)
+> -		snd_card_free(snd->card);
+> -
+>  	virtsnd_ctl_msg_cancel_all(snd);
+> =20
+>  	virtsnd_reset_vqs(snd);
+> @@ -459,6 +470,9 @@ static void virtsnd_remove(struct virtio_device *vdev)
+>  	virtsnd_ctl_msg_cleanup(snd);
+>  	virtsnd_cancel_period_work(snd);
+> =20
+> +	if (snd->card)
+> +		snd_card_free(snd->card);
+> +
+
+[Severity: Low]
+Should the commit message mention these virtsnd_remove() and
+virtsnd_reset_vqs() changes, or should they be split out?
+
+Moving snd_card_free() after virtsnd_reset_vqs() and
+virtsnd_ctl_msg_cleanup() changes unbind ordering so the device is reset
+and pending control waits are cancelled before snd_card_free() disconnects
+the PCM devices.  virtsnd_reset_vqs() also clears playback pending
+progress, drains snd->capture_refills, and detaches unused buffers outside
+queue->lock with cond_resched(), none of which is noted in the commit
+description.
+
+> diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
+> index 414fd69577434..10d8892669e18 100644
+> --- a/sound/virtio/virtio_ctl_msg.c
+> +++ b/sound/virtio/virtio_ctl_msg.c
+
+[ ... ]
+
+> +/* Keep PCM commands serialized while allowing a syscall to reach the fr=
+eezer. */
+> +static long virtsnd_ctl_msg_wait_pcm(struct completion *done,
+> +				     unsigned long timeout)
+> +{
+> +	u64 deadline =3D get_jiffies_64() + timeout;
+> +	unsigned long remaining =3D timeout;
+> +	unsigned long rc;
+> +	u64 now;
+> +
+> +	if (!IS_ENABLED(CONFIG_FREEZER))
+> +		return wait_for_completion_timeout(done, timeout);
+> +
+> +	do {
+> +		rc =3D wait_for_completion_timeout(done,
+> +					 min_t(unsigned long, remaining, HZ));
+> +		if (rc)
+> +			return rc;
+> +		if (freezing(current))
+> +			return -ERESTARTSYS;
+> +		now =3D get_jiffies_64();
+> +		remaining =3D time_before64(now, deadline) ?
+> +				(unsigned long)(deadline - now) : 0;
+> +	} while (remaining);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can virtsnd_ctl_msg_wait_pcm() hang unkillably on SIGKILL and delay
+suspend?
+
+Using wait_for_completion_timeout() puts the caller in
+TASK_UNINTERRUPTIBLE, so a stalled backend blocks SIGKILL and OOM kills
+for up to msg_timeout_ms while holding ALSA locks such as
+vss->lifecycle_lock and pcm->open_mutex.  Switching to
+wait_for_completion_killable_timeout() (with a signed long rc) matches
+virtsnd_pcm_control_settle(), and the existing -ERESTARTSYS handling in
+virtsnd_pcm_send_sync() already defers the request for late-reply
+settling.
+
+Also, freeze_task() wakes userspace tasks via fake_signal_wake_up(),
+which only wakes TASK_INTERRUPTIBLE waiters, not TASK_UNINTERRUPTIBLE
+here or TASK_KILLABLE in virtsnd_pcm_control_settle().  Both loops can
+stall suspend by up to HZ before polling freezing(current), and at the
+default 1000 ms timeout virtsnd_ctl_msg_wait_pcm() never exits early for
+the freezer at all.
+
+[ ... ]
+
+> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+> index 42bafb2e5e936..9c2f587875c89 100644
+> --- a/sound/virtio/virtio_pcm_ops.c
+> +++ b/sound/virtio/virtio_pcm_ops.c
+
+[ ... ]
+
+> +/* A late control reply gets one shared wait window across PCM callbacks=
+. */
+> +#define VIRTSND_PCM_SETTLE_TIMEOUTS	4
+> +
+> +static unsigned long virtsnd_pcm_settle_jiffies(void)
+> +{
+> +	u64 ms =3D (u64)max(READ_ONCE(virtsnd_msg_timeout_ms), 1U) *
+> +		 VIRTSND_PCM_SETTLE_TIMEOUTS;
+> +
+> +	return msecs_to_jiffies(min_t(u64, ms, INT_MAX));
+> +}
+
+[ ... ]
+
+> @@ -1468,7 +1685,7 @@ static int virtsnd_pcm_release_locked(struct snd_pc=
+m_substream *substream)
+>  	struct virtio_pcm_substream *vss =3D snd_pcm_substream_chip(substream);
+>  	struct virtio_snd *snd =3D vss->snd;
+>  	struct virtio_snd_msg *msg;
+> -	unsigned long js =3D msecs_to_jiffies(virtsnd_msg_timeout_ms);
+> +	unsigned long js =3D virtsnd_control_timeout();
+
+[Severity: Medium]
+Can clamping timeouts to INT_MAX before msecs_to_jiffies() turn bounded
+waits into infinite sleeps on 32-bit kernels with CONFIG_HZ=3D1000?
+
+On 32-bit HZ=3D1000, msecs_to_jiffies(INT_MAX) returns 0x7fffffff, which
+equals MAX_SCHEDULE_TIMEOUT rather than MAX_JIFFY_OFFSET, so
+schedule_timeout() arms no timer and sleeps indefinitely.  With
+msg_timeout_ms >=3D INT_MAX, switching virtsnd_pcm_release_locked() and
+virtsnd_pcm_pause_restart_sync_stop() to virtsnd_control_timeout() passes
+MAX_SCHEDULE_TIMEOUT directly to wait_event_timeout(), causing an
+infinite unkillable sleep on a stalled backend regardless of
+CONFIG_FREEZER.
+
+The same regression affects virtsnd_pcm_settle_jiffies() for
+msg_timeout_ms >=3D 536870912 and virtsnd_ctl_msg_wait_pcm() when
+CONFIG_FREEZER is disabled.  Clamping the jiffies result to
+MAX_JIFFY_OFFSET (or bounding msg_timeout_ms to a smaller millisecond
+limit) avoids both the MAX_SCHEDULE_TIMEOUT collision and multi-week
+waits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
+-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D16
