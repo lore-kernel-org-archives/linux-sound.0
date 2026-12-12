@@ -1,95 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797049054;
-	b=oD45VVNBQZQoI1vGqmMqTPek7+3Iaj4BbPTS25TcHkXZEflI4FICo4Dlnh+TG8258513
-	 yPQeIUnTsz3K0dwTlutdrI2pZ22QiDv4k8a2rCOZKikasmKVurEDstk/kNk9GyE2Vf1Tw
-	 UqQ2uRsCxI2IIYBcx/RWU3eydN4hrq6qG7qN3yWvP5JJ9wFFkH0TQ0pvkv1zG1Ovd/14u
-	 ojg5kPVOj7HbyiZvMcSic/GxT6riOJZUKAa+oU+3Qs5Fvpe4WwX7vdAyfIp88ZhMQvaR8
-	 9cu3qADTaK1uZYWNIFuRUNx7xdKkizIPmwv4a0EnFyJUZiZg+KOypUl1DiaEPs1l1Lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=so5pjhrqYZd5Ww1ixWFdD1MeMpMoMAJiKTvGSQVMHTo=;
-	b=x2WIJLbCCqOWwKW2sR8LhFbqsXKyCjXdFY10b7J3flCZDlrqfAMjsH/vj+CpXkTeVYLz
-	 rS7HyMOdoHAnT/gbnO0TJ7rT0E9ZBjTqgWFl1GfyaWyJyGqXr/FNvULxlguHNKLVxzmCy
-	 B5FbD7zcqlBtHhK2rcqJBgY0VSc5d0oUYgz7OtkS+fDNHlWT6OUcUt4rUaFMYo48+UKh3
-	 dqryBUApV5hfuXNy4QmVNi82qHVnilmFwBf7gEMbCFKXrHrf5hS9t8Sux7gv7qtP5Apvl
-	 owdruhLDIOdM8RvsWRCoT9/cjRqUpSbsJGtJrD6N3OYH+/wiOTp/jbU7uLubKY4St9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnBEQPDN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797050374;
+	b=BVs5m2IXjVgBQR1lBvV/HFMmcLxZL3leqtsVAE+z//Wyx2TAd1cYrTYPIleYz6W8Ab73
+	 Q4EcdF/hne2NHyzPVzm/ZXZ5NXPSq7S7F7bkwgutSgwob4prOvIXoKGQqys+NXpm2dtK/
+	 DZYyG5IXPHz9bzQLqEIPCGCvP1A6aTtgxhobbuOBroOjXMn0CtkfJGzJihBhuxVqnalGJ
+	 5EQ3bVEKPmiPUMC3+A9BYkwPr0qjJnuFeA9ItJS9CCqWCXuKU38HefaM2/1hTQSc+eb9E
+	 Vdd1ZT7q6ct8FhoN5DT/Wdevjsr4pAsjL4V1p7zRX3CYyqvBNhRr5MnpbCmWpwMHkGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050374;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
+	b=zL6j0p6O6zTq76K6u0grSlMB4hUIa8AHYBHyBoq5L9/7S7WqGiAi9xmkDWJmyRnlkHeu
+	 5M3o46ztb/s4RGCSWsmFLvwit0pV4EeiUjGOj9vMTVoBYAC3aWI+Bzza84k0yQxe30HA6
+	 M6geH0eRcPba+miWioZJsh70jCo6Dflr86xSJlq107zEkiiOSQ9R4/Ch2AxKa/wcjm80U
+	 CV2xtW758fuifncrO7UFEwzsFirIJ3/xFIwl3x9RqblE8dV6enGZJkxwAaAXG191r5QYx
+	 KRNTQoliEkZSNP4SYeWZlNfy7yyS4JiZIUu8F0RpY0mwScPBJfARlHHOeuV2xvpz+HQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A34606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 04:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CD5606A31D;
+	Sat, 12 Dec 2026 04:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CD5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnBEQPDN
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso16434785e9.0
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 20:17:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797049053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dqAszSpiFEKpE0BdpfFLzNkSxhb0iQ7PyRMXBZAkAAoQYI+PeBDDDhAaYhvcrlyEA5
-         L1TZsMUww0cDKEWDlD+A6/pklsmu4h7iVRFgFwmrsLaRXBc2xVJogqA1EqDPbZD95H3H
-         ndRfodTYH2asV1LS6TiD0IeESZo+am2F4rL99EplxSsn6HwtFVi+gaQz3KNukDSgEoHX
-         BPhIBtkLg4neVoRr+MO34O1grFw+5A2Aw58l2H9b5I0izeUTH338mMTKlfj7svmqKpLL
-         7ZI1rfgNVvJEZpKo44O4qmQtr+OWfWW3qIdoGdgFVlIY4dfvTz7+NFgNtXbVL9YFT5ju
-         GhHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=so5pjhrqYZd5Ww1ixWFdD1MeMpMoMAJiKTvGSQVMHTo=;
-        fh=aAjySkCCJ0w505SsLN5frkjdB4MN2noKaJ5lPmOKroY=;
-        b=Ydo8JV4Utgzob1+ueWm6q2SzOOCFbqG0zhuK0olljjr1OORBICVxrKWu68a6fmy9r4
-         dXUMe2MUFssq7g5Q2aiHO+N48prvJlnyJWVlAsosKNjZk4KOpUPDlZzHzX8hSAo6UUr6
-         ucBwivwGmrFR/G1U57VTs99HIMgqnhlKRi72HqgPqv2OvpVdLzJzY0PvEGfnJ0qZJbka
-         06079DTcF7gbgsuPb+NZq2kxvbNSUqJvAvZpOmKH35HnGejOv09Yh2XE+7VWFm9Y+bab
-         TxiuS9SiPBGYuaUXS5AGayyLQNgpMbMzULWXPWc8pOWQ7RaBfoup6Fk1AkYptZ67edlb
-         JMMA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797049053; x=1797653853; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=so5pjhrqYZd5Ww1ixWFdD1MeMpMoMAJiKTvGSQVMHTo=;
-        b=AnBEQPDNf6X534nyv7M0Yv2BiTlcp4DpyYEGnyPYLYdcznlkaeQxrCZk5BA3geIxgp
-         WXxftN9OnDXrl1tvtAHrLGBhIZHohO2NlFIX5Nwn+yqHMzGWgtJl46isMd7gS1EuzIZS
-         J48mgFQ0BzYAoKbCxu/wlGDLDjo9fbR9frMfzzXPpPGl4eKePX3RSKYY3Tz6TG6vRPuK
-         88V25ApK/KFIa0D5Pe6VUFqlxpvjGIdbeEtn0bN180373Cp7BQaY6AkiBjpi0DzQ1iWp
-         TVuGVQux5zJPsFxBHLloQSjG+gecbs1OlzUICx+Lc7HWE95eR7qfiDQfOYtDSOUpILkw
-         0XSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797049053; x=1797653853;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=so5pjhrqYZd5Ww1ixWFdD1MeMpMoMAJiKTvGSQVMHTo=;
-        b=zWl5ASgkg6F5sA9sCKkWF5HBFFAKJxCzMwe/x+F8A/WlgLA0/zAAWGF8KTcINl74PV
-         w3ACqJCMZgxuNLpkMzt8TT5XRokWPLktlGcM8Wqg8UCqDe1Tqr3YmIy8yPzJYL59/ZG+
-         hMWiaQwgFd2u728umbi3zbCVhfWP0OomoOAO9/8WYzLxqkSYUhjDc8t3U5CuEZ41ER2L
-         K3hrRzbFUsUe8Y9/Bj6rnDyMNVaNgnMa+bPnYRI90MLNqQn2QAyTn72lQyhmxQDvHloB
-         mJjZtXbInckq2M5Vo28kY7bfKlw4KlPqilYl6V6XlkGAKsjLkqt/QEi8jc2sFQpJbVId
-         U57A==
-X-Gm-Message-State: APuU4Z8VQlpqV07wAScRbWOEpwwAI1bOd4LP83cau6mVPfwqFaVOvkuG
-	mOMv/voMZwvqXUaJw7nwFscIl2sDGuY2CJ1sHCFLPpVla9S30CKGiQRFOvixC27aBLWKVw+zajA
-	E1d8/aaZD/3WnVMh0Eglcxflqe1ysaOgVLJwCDOE=
-X-Gm-Gg: AZFdTZcWNg7ZP6S3U0sYuIKx1sO2khUYxFEjbYE7oVKbPmi+O607npXMVPonZcDPPgS
-	YKFI888vEevfQZNhCtoHYBiuBtT+BchJPj2EyWo5rnXgsIApKwBsIctQR6MiCD/ISl5b8L0HIGA
-	hivibAMvEyClbOtXUdufpSLM7w6HUV93UptPmGFow20lfKTjvRBBu8icOc9IU8ZqTRnBScLjtmD
-	o+cTX5TScuNaFlQMJJTBsO3GDhPdkXxp7RMQyu0ANfzYkq2GF/h0AxO3x3YFSOA/AuXCerFL7Mq
-	TcXNg/w9Hf0hu56bxduGg4+O8TUK1Od87M1GOPN9C1CUNzZAxHcuyp5QI8n9yMlB/N8reNYbigp
-	8/2DEuw1nz1cce/DvOiWASOKd6EQWneAT
-X-Received: by 2002:a05:600d:1b:b0:4a4:4d57:8487 with SMTP id
- 5b1f17b1804b1-4bc279f8277mr89300735e9.5.1797049052471; Fri, 11 Dec 2026
- 20:17:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1aa1f;
+	Sat, 12 Dec 2026 12:39:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	linux-sound@vger.kernel.org
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] soundwire: master: set md->bus before device_register()
+Date: Sat, 12 Dec 2026 12:39:26 +0800
+Message-ID: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,49 +56,113 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Aekkapob Pangtan <not6248minecarft@gmail.com>
-Date: Sat, 12 Dec 2026 11:17:20 +0700
-X-Gm-Features: Aa3M54oHRPFsp__zWTThWRLZUux9FCsfCBZUroT4K0Em9LJE9jAJDcAmtFVc9Jg
-Message-ID: <CANz07AGwwy9FaFeGYr4gbwrWyr4SSZbZWh39LjnhHZB1egxWCw@mail.gmail.com>
-Subject: ALSA: hda/realtek: HP Victus 16-r1xxx (103c:8c99) headset mic not
- detected at boot
-To: linux-sound@vger.kernel.org
-Cc: tiwai@suse.de
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2688c880903a1kunm1ff8584c103305
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHklDVhhMT0kYT0lJS0sfSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=a7+a0WdxXbeLSbX+S/WFH8+7CxKpKn03AOuwVDdYUELEH33YfWXe6M5OkTqSjVc4kB1zaNcvcYH+CqDMQQb3Ol2h+tdBp3WQbqFiC3Tk4oN1fos+EL6w0jJ/McTISMdn6c7z+Kx5F5IeumD662e4P3rB1qFZ58wf/OoWNkQR3ts=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+sdw_master_device_add() attaches the master_node_groups attribute
+group to the device and calls device_register() before md->bus is
+assigned.  device_add() creates the attribute files and emits the
+KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
+"clock_frequencies" and the other master sysfs properties become
+readable while md->bus is still the NULL returned by kzalloc_obj().
 
-The headset mic is not detected when a TRRS headset is plugged in at
-boot on an HP Victus 16-r1xxx (PCI SSID 103c:8c99, Realtek ALC245,
-SOF sof-hda-dsp). Could a proper quirk for this SSID be added?
+The show callbacks (revision_show() and friends) dereference
+md->bus->prop.* with no guard, so a read of any of these attributes
+during that window is a NULL pointer dereference and oopses the
+reader.  The attributes are 0444, so any local user who reads one of
+the new /sys/devices/.../sdw-master-N-M files in that window can do
+this; a uevent handler reacting to KOBJ_ADD lands naturally at the
+edge of the window.
 
-Setup:
-- Fedora 45 KDE, kernel 7.3.4-300.fc45.x86_64, PipeWire 1.6.11
-- Codec: Realtek ALC245, Subsystem 0x103c8c99, snd_hda_codec_alc269
-- SOF firmware sof-rpl-s.ri, topology sof-hda-generic-2ch.tplg
-- Headset: FANTECH Trinity MH88, 3.5mm TRRS plugged directly into the
-  combo jack (no splitter), mic switch ON
+Trace from a v7.3 KASAN test kernel with the soundwire-bus module
+built from unmodified sources.  A test module calls
+sdw_bus_master_add() for a platform device parent while a kretprobe
+holds device_register() for 1 s; the reader, pinned to the same CPU
+as the probe, reads the new revision attribute once the hold ends,
+while md->bus is still NULL:
 
-Problem:
-- 100% reproducible with the headset plugged in at boot
-- Headphone Jack is on but Mic Jack is off. Mic2 Stereo Microphone is
-  not available and the fallback is the internal DMIC
-- Unplug and replug once fixes it until the next reboot
-- No hda_model option is set and the boot log is clean
+ BUG: KASAN: null-ptr-deref in revision_show+0x30/0x50 [soundwire_bus]
+ Read of size 4 at addr 0000000000000278 by task cat/80
+ CPU: 0 UID: 0 PID: 80 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  revision_show+0x30/0x50 [soundwire_bus]
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  do_splice_direct+0xe8/0x160
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000278
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Tried:
-- hda_model=dell-headset-multi makes the headset mic appear at boot
-  (Headset Mic=0x19, Headphone Mic=0x1a), but the internal DMIC then
-  captures only noise, so that generic quirk is not correct for this
-  machine. I reverted it.
+0x278 is offsetof(struct sdw_bus, prop) plus the offset of the
+revision field in struct sdw_master_prop, taken from a NULL md->bus.
 
-Note: the symptom looks similar to the Acer Nitro ANV16-42 case
-(ALC2XX_FIXUP_HEADSET_MIC, bug 221623).
+Assign md->bus before device_register() so the attributes always find
+the bus pointer set.  The assignment only needs the function argument
+bus, which is already valid at that point; the device_register()
+failure path only drops a reference and does not need changes, and
+bus->dev / bus->md keep their original position on the success path.
 
-Full logs (alsa-info, dmesg, codec proc) from an unmodified boot:
-https://gist.github.com/not6248/a13b56ef317ab561e904634fdce8acca
+Fixes: 7ceaa40b930e ("soundwire: bus_type: add sdw_master_device support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel, with the
+soundwire-bus module built out of tree from the unmodified v7.3
+soundwire sources: a test module creates a platform device parent
+(sdw-stub.0) and calls sdw_bus_master_add() with bus->ops == NULL, so
+the master device and its attributes stay visible after the call
+fails; a kretprobe holds device_register() for 1 s and the reader is
+pinned to the same CPU as the probe, so it runs once the hold ends,
+still before "md->bus = bus".  On the unmodified module this produced
+the report above in 3/3 runs; with this patch applied the same test
+read the attribute normally, with no report, in 1/1 run.  The natural
+window without the kretprobe hold was not tested.  master.c compiles
+under W=1 with zero C warnings, before and after the patch; that run
+builds the single file and stops at modpost, so it never links a
+module, and the soundwire-bus module loaded in the guest was built
+with the default options.  On current master the order of
+device_register() and "md->bus = bus" is unchanged; on that tree only
+git am and checkpatch --strict were run, no build or runtime test.
 
-I am happy to test patches and reboot to verify.
+A reproducer is available privately on request.
 
-Thanks,
-Aekkapob
+ drivers/soundwire/master.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/soundwire/master.c b/drivers/soundwire/master.c
+index 440bfc52ccba..4a75c6d9deb8 100644
+--- a/drivers/soundwire/master.c
++++ b/drivers/soundwire/master.c
+@@ -147,6 +147,9 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
+ 
+ 	dev_set_name(&md->dev, "sdw-master-%d-%d", bus->controller_id, bus->link_id);
+ 
++	/* add shortcuts to improve code readability/compactness */
++	md->bus = bus;
++
+ 	ret = device_register(&md->dev);
+ 	if (ret) {
+ 		dev_err(parent, "Failed to add master: ret %d\n", ret);
+@@ -158,8 +161,6 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
+ 		goto device_register_err;
+ 	}
+ 
+-	/* add shortcuts to improve code readability/compactness */
+-	md->bus = bus;
+ 	bus->dev = &md->dev;
+ 	bus->md = md;
+ 
+-- 
+2.43.0
+
