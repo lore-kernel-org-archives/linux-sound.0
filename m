@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065909;
-	b=2Poob9c3Oi+ySSHrv/twvV51XsXlqjjGEYzD72giN9OSmbW27uBZPbs922a1Ux/XUZnG
-	 5MJJjjWG+64VRS4YkecE0iR4DxYgqAVFGdsNFUYpzAR0QHxDCE7cinmeDl9W3Dmn/qGCC
-	 xS91F4LyxgO03tbAgZXukSDSc56q+F/qg4CyH53NezYLigzc2ewkJWncq0q8eWISY1fVL
-	 ehq6F+7OuhBAGjkHvGP1iOn6Sg4Jh2B6HAEUWbVUFtcr6SamMC7RRz1IvU57v9zNhswlW
-	 yovXdzt5T83CEHKZpm9PgEQN8EwaXVLc/wXoqMPxwyW4cPMi7hTsjHMAvfw9L3BCarg==
+	t=1797067748;
+	b=XZRBMYRPauovUhSEPvBb5NVDTAHm/fFafTlLQutT8lSDEpqj7jtesN7DblGwBebDcJgi
+	 oyFq+D9XRn/RW/fA0Khsh8w/fRH08y/Fy2b38JbSsP/qvYOvrt94aCD4Bcj5h09qf25U3
+	 kVeXwwTiJOXTuv+iLPaqjiaq1qtpH58v8g1+G3W079SoghgMr7jLE67uLPPSUdyo/kH8W
+	 pBvhFtOBfco5ZEr8IrFOlm30hkjHfkNjKaLWH0cOdoaV8MRqdBEi+7m/UsxhYfyScDvSE
+	 y9vi5sqPMI/ohk60FBFXoacNWX8dRGLrXBPklRbzGgs2O+iTQ9fAP87wS16Tc9lXjcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Cc:To:In-Reply-To:References:Subject:Message-ID:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UDk1MH1p7bV3pC2L98tfUMakPQhmioDrx2rqGgK9HvI=;
-	b=Z12oWBF6oyUc5F1BZ06MmD1djWewpLxKOuhEoKP+F/oiTsdj3hK9/y5By8AdTu7+xDAD
-	 3oU7+6LyeB/vHaMUwDhrv2NW46dWDRqbbmylDob0dUUtOp6Iwok+QP6pl8C1EiK1yJs0w
-	 adcwlWaSPm0TE5t66aV+ER3SWgN3/qM36ruH6sXiNTGrYgnZGWUXw07pvryVJl0YzXxn7
-	 +KJ5oQl/A4SSWz4JJUwNr6m0nOJjY1CjLrZxtUXk+moeE8SbQCSoVNkoGbFKsGx+vhbmJ
-	 P+Mztd899lEFuFLfYP7KB7bcz+SnDS/0l3BQVX+GENMwiXZq45w8zpIyJvM8n65M5Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067748;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=KLqvUdSKp3b639f46zJIGpjLivM3uLMT7H9jbR/oP9M=;
+	b=WQDCU8aPjynILxOS4ZUGy6gbzLRB8DOGznZ9rKWlhrUIiyMLkkPpPj9JUzA3PH5DDzTp
+	 CVEXjBcpxFp0rJtSuS7iwmXevzmKiafYM1oFGcGiQYepLdSe9CMtdsBu+5wpOQ01UsN56
+	 3ilYJb1vwfyh592YCUcvwhw5kNfBqb04xkdARifmfrm/mpUzl8otDKC80rx7WAHVF0Nd3
+	 0PIGkxwL0j+82LKfhCNGXB/GwehLz4NDqlrhlCWmmpA6vcF8nQ4SA4pyqlxff9LV6pQU0
+	 clYN9drxsIfJZ7Xv+7jwVTKPY9PbKlFKSh0y/CwzZ/4ZM6/edObJPNyayOlnTZ8sSZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zs6GzsMl;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hZkSLNgM;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B89606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 08:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B89606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7811D606A32F;
+	Sat, 12 Dec 2026 09:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7811D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zs6GzsMl
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso942461f8f.1
-        for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 00:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797065908; x=1797670708; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:to:cc:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UDk1MH1p7bV3pC2L98tfUMakPQhmioDrx2rqGgK9HvI=;
-        b=Zs6GzsMlxPV6d1cBQzU3AZJqzzD05yzGOPk2j6uiu9M7vEsW7hlgNHqqq8hKT1tAMO
-         EDincCBHZYrx7pxbgVln48/cQitlLQWHyNR3nPSgHOmAbrwimpEyY9m4wwgJIzEHROqV
-         bFYO/WvaNU2j2UgvORFBTxxZON6hKcu4ITZ+u5kiTp6XfP8Fi1vgxClgRcS1/RnvXGUZ
-         zZLbAqe7ZlCbhCBzKB7DnsP564iPB+DXA8uu+SFmydPH2HfslfGJ8takSqJBDjCx8jGA
-         ocjWMVw2liGjqdHdkzDxwZh4aVBlTHf+MHixpZTYcHOY/odJcoQ0VIh7ho3IYENX8Um3
-         KA5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065908; x=1797670708;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:to:cc:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UDk1MH1p7bV3pC2L98tfUMakPQhmioDrx2rqGgK9HvI=;
-        b=BF3zPXzhl0b+koJQf/gYL/EeldPlUYHq2NgPc9yr+JrMG1RCUuNSRxEr3mWy8yviwK
-         wHkBJGlnZN1YtXmrtMpqPTbvvqW34qXxWVX+Q2T881kNH+VtppanyHnc+h6Jvm/gcLjO
-         pEcd/mfaH8RpiIpkQNOpj468xfjbthmVSS3hDhOlFsM5EDdUfaIWiLXL9TVNqsL4v3N4
-         TlzCc160MoZG224yWhG9NPgdJ5xUSCV2MxCy+Mo15qhg7OTXCX7L6GPIh1U5i3eb86g1
-         dAtVO96tU/cnCvYLeS3b8km7oCzMgXqa8jRxXqt+meJ2Z7EdgyjnxMghnx7xn0IhrYy5
-         hfnA==
-X-Forwarded-Encrypted: i=1; AL+hErHNtsXtoTbkpx34qAp9rvhbcQ6+nUOw7emsf4ZfaAqw1nB13cH7FtQrNj9Hs+NoIVbTAfPZJu6pAfDPag==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFE3BMLmPra5W3MD6wUzOBJ31SyEpG3QgR6TAPRwh0+h2ijGRFO
-	dIvcVtHgEKZYC7zlZ/IGr+qd5pGn0eB3/BvY/JlwcNgsMURKC9iQXNgo
-X-Gm-Gg: AZFdTZe0ofGKDBydTIQX8xJU/URLlYUsw8Mz+72uqq632GrbfD9Z3f6Bo01xZmJTbJo
-	Mcuekc3pxV85E+GgXldsaqylQ8XUptO2nHXmWfBVYZj6wN8uweYhrpYPNVLxzKVK3VYfJQ6x1zn
-	HP6Z8fz3SkvLbEdez5E0yzHlOXIcScIYwgfe+iDjYqqOEClzZ55wDjhGeQivd2T6hl3TjYv9dlj
-	Kwk/2HgA3y+IxsxUgw31pPW8u2f/trsUmC+pRt2nVTeefx2UEYfEOgD0SUOygV7cDfddy+P2dR4
-	X3t0Abi5Uc6KBWftxPfLz1pTzxsWG3QKGXaP4t7r47JGqY3xBXfbPngZwrHnw8y6vgmssDzbOOB
-	Voe9Zx/S6Wh4epmhzufr6EpGC6p4fC17XCK4NMJx2ZwrQ7uKCDfx4F7xGkNJawYjS+i+IW3FjYF
-	pMxkb6raX/sJ+a8cPdDzkTt7gpyegL8YOBrjsLYJyIKEhOuAZyXtwjlxXQpGJ0HiiqNy/ahlgkO
-	oKoFVhErc6L5+XGU0mriBCgsW684dbncabKyz6TAnwI/uTo/4hZ7KnANyKqAsT9MkfMKdqc0rbr
-	hekPm+/D6Zxo+2YqdL2ccjDMHcWOgTBYAhwE37Vg8e0GW85rci3H1KTnNxCKe/7mri7bIA23Ts8
-	ta/u9K7d3ioIqQvxJbHsigBflQDvGbyp6bilCwBybchoioqWRZe6jALwS3k75wEWwOgAyF3ytS7
-	W33dGE+PmI/00bLdyeE68=
-X-Received: by 2002:a05:6000:18ab:b0:4e1:936b:e14a with SMTP id ffacd0b85a97d-4e4b4c7df18mr3538483f8f.9.1797065907493;
-        Sat, 12 Dec 2026 00:58:27 -0800 (PST)
-Received: from [127.0.0.1] ([2a02:8109:8892:b700:a1f0:cfc:7b0b:f17c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8883sm11266598f8f.56.2026.12.12.00.58.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:58:27 -0800 (PST)
-From: =?utf-8?Q?=C3=89tienne_Robert?= <etiennerobert33@gmail.com>
-Cc: <perex@perex.cz>, <tiwai@suse.com>, <linux-sound@vger.kernel.org>,
- <mrwillporter@gmail.com>, <arc@gmx.li>
-To: "Takashi Iwai" <tiwai@suse.de>
-In-Reply-To: <87se02x4m9.wl-tiwai@suse.de>
-References: <20261211-id14-input-gain-v2-1-ff9cd7043a39@gmail.com>
- <87se02x4m9.wl-tiwai@suse.de>
-Subject: =?us-ascii?Q?Re:_[PATCH_v2]_ALSA:_usb-audio:_Add_fixed_input_gain?=
- =?us-ascii?Q?_range_for_Audient_iD14_MkII?=
-Message-ID: <18f075eba4372f8a.cb893ad4395804cf.8525fa31046f8905@tower>
-Date: Sat, 12 Dec 2026 08:58:26 +0000
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hZkSLNgM
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad916a7;
+	Sat, 12 Dec 2026 17:29:03 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: rt5663: cancel the jack detect work on remove
+Date: Sat, 12 Dec 2026 17:29:02 +0800
+Message-Id: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,21 +59,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26995a21c03a1kunm7803b7ee111114
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTx1OVh4dQxoaHUseSEpCQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=hZkSLNgMHzG34Cg/G/iiD/NO+k/tkkHg6srV1wQNcnJHkVEN1DvBRyIuEV3U7xb5iYsWjvCqDNXztnuJoxg/kg8sFbqJkJn1GcgLKhIVexSmzzJw7mwzoqk6hBRERkY5zg8/EXKxsIa95J9DjQSdbgArraAzmoWr7TK+wid6IC8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=KLqvUdSKp3b639f46zJIGpjLivM3uLMT7H9jbR/oP9M=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat, 12 Dec 2026 09:52:46 +0100, Takashi Iwai wrote:
-> There is a large patch set for improving iD14 mixer support, and yours
-> might be addressed or integrated there, too?
->   https://lore.kernel.org/20261206164605.3509988-1-mrwillporter@gmail.com
+rt5663_i2c_remove() frees the IRQ and disables the regulators but does not
+cancel rt5663->jack_detect_work.  rt5663_irq() queues that delayed work with
+a 250 ms delay, and rt5663_set_jack_detect() queues the same work through
+rt5663_irq(0, rt5663).  If the work is queued before the driver is removed,
+its timer expires after the i2c core has released the device resources:
+i2c_device_remove() calls driver->remove() and then devres_release_group(),
+which frees the rt5663 data allocated in rt5663_i2c_probe().  The work then
+runs rt5663_jack_detect_work() on the freed object, first reading
+rt5663->component, and the timer and workqueue code also touch the freed
+memory while running the work.  rt5663_suspend() already cancels both
+delayed works; remove() does not.
 
-That series covers the iD14 MkI (2708:0002) only; the MkII stays on the
-generic driver. On the MkII the FU 11 gain control reads and writes
-fine and only its RANGE request stalls, so this patch just supplies the
-range in the generic path. It doesn't conflict with the series.
+A KASAN report in rt5663_jack_detect_work() is included below.
 
-Will, Christian: if you later move the MkII to mixer_audient, I can test
-on mine.
+Cancel the work after free_irq() and before regulator_bulk_disable().
+free_irq() first makes sure no new interrupt can queue the work, and
+cancel_delayed_work_sync() then removes a pending timer and waits for a
+running instance to finish, so nothing can touch the object after
+regulator_bulk_disable() and devres_release_group().  remove() runs in
+sleepable context, the work is initialized unconditionally before the IRQ is
+requested, and the cancel is unconditional as well, which also covers the
+rt5663_set_jack_detect() queueing path.
 
-Thanks,
-Etienne
+Fixes: df7c52168ee1 ("ASoC: add rt5663 codec driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_DEBUG_OBJECTS_TIMERS=y; booted with no_debug_objects because
+debugobjects would otherwise cancel the pending timer and hide the
+use-after-free, while KASAN, lockdep and the other checks stay enabled).
+Without the patch the signature appears in the timer expiry path and in
+rt5663_jack_detect_work() (3/3 runs); with the patch the same sequence
+produces no KASAN report (2/2 runs).
+A reproducer is available privately on request.
+
+ [    8.808311] BUG: KASAN: slab-use-after-free in rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+ [    8.808319] Read of size 8 at addr ffff88800c0ff038 by task kworker/u8:3/50
+ [    8.808332] Workqueue: events_unbound rt5663_jack_detect_work [snd_soc_rt5663]
+ [    8.808339] Call Trace:
+ [    8.808369]  kasan_report+0xca/0x100
+ [    8.808385]  rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+ [    8.808417]  process_one_work+0x5a2/0xcf0
+ [    8.808480] Allocated by task 78:
+ [    8.808495]  devm_kmalloc+0x57/0x140
+ [    8.808498]  rt5663_i2c_probe+0x9f/0x14e0 [snd_soc_rt5663]
+ [    8.808567] Freed by task 32:
+ [    8.808581]  kfree+0x31f/0x500
+ [    8.808588]  devres_release_group+0x144/0x1d0
+ [    8.808592]  i2c_device_remove+0x67/0xd0
+
+ sound/soc/codecs/rt5663.c | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/sound/soc/codecs/rt5663.c b/sound/soc/codecs/rt5663.c
+--- a/sound/soc/codecs/rt5663.c
++++ b/sound/soc/codecs/rt5663.c
+@@ -3737,6 +3737,7 @@
+ 	if (i2c->irq)
+ 		free_irq(i2c->irq, rt5663);
+ 
++	cancel_delayed_work_sync(&rt5663->jack_detect_work);
+ 	regulator_bulk_disable(ARRAY_SIZE(rt5663->supplies), rt5663->supplies);
+ }
+ 
+-- 
+2.43.0
