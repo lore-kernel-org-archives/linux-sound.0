@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085010;
-	b=4Ojh3UDTpchO93wleKUOrP17Eh81YsZcUArCMwyahgCPWwuVjw9dsueURBYqtPPYTnkd
-	 In73pfKfOBmLVfS5oP/4wnVEuPneiPuyYGCgys+ZMT/ZTSxpjEPQVEtiaFffQvo2xs1Kj
-	 gMAoBvzDjfurpLGwaUeJOjscGxOL8u1zkj7LISGDcHb/ikEjjJyPWVLpucd2ENG02Ioum
-	 alwQqKUBiUXiX8NOQ2vFRW8TKDMaZcp2rmnDfsw1eA2eJT9bxdKVwni5oSYv3pONAj0Td
-	 FStGEAyNd4z6FtuO5rtXivBlHHvAcW50kZgYZ0dYLX060JQg8SVYMI4ugQQb9iIqKFQ==
+	t=1797085051;
+	b=OGW5JstHuMUS6bAoBQfYsC0OS0/F7iinHwElm7ofIwS2VimciVJ+3Hzn8zdTA/Krf1OD
+	 aydqxCT3VAptgnb8Qj/GI9tAVPvHvHIOy9FOnOnoU5qtoeZDOs6LaEaO4WFsIEaS9cbdo
+	 JsXMIWwVtjDRKtIN12hqBq8KCl1l0o8JNBzA7Ya4b1rE2rmbne4pnVFQao85f6YTXU7Uk
+	 2xfh+Z8SSAyCdQBBYsGDk+bNi3h1RqD4y+njpXIV3B45eGvsxS/cIOgpH4ptOv/F5YTIG
+	 Ghu42fF+9+JezJ/U6kFyNPmjxa+3tn3Ia6+RSF+l/IyvTp48EWrowmjTVKiyLhzPlMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085010;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=obx55han/om0s9BeAMqOCzAKw//yEIoDtCOV3IMrhQU=;
-	b=U5M59fNTE08m0FwC9cJKFg6GvqadBcG7vKbBCroveXhaOogpAONt1j25LqcKTXRvxJvn
-	 S9SKK5b4VYgiBNb6Nh9ax8hw/zK0MuJT75/VwXBZtpqRhmwXwbOh/1YEPkbOK8p66UvsA
-	 UEqdjz1oKHuASVk9k7ApLrTl0rVSSXLAJ5yEARtDfaZJhgvdIX6UF8AkifnkCP5irMNIg
-	 fjEKM3JB6PAZ1xxHPX6abjkiZoRrXDdTMkaydEPCELzx9B06i/dU6GTbR1UvKJXwG2Yyv
-	 vfX//Dk8uz+rXgN858U5v+FpwHkMMvCYSsqAvllLDTUhoHR/Y1N+9IDPfHoo3/fQnYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085051;
+	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Rspamd-Pre-Result;
+	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
+	b=ClbgQHk+rg0Yb7bAJ4/Yo4cRsW6HojvxN7qHFmgeQFWs1OiqD/+bgrXY2v60drV33o6E
+	 KKLeuGL5H8WbfvnR1agE/pII/mHqzz35/6aWIVilEXiivguadZSeHKFSO3Au29acGWCu3
+	 p4DFxEkyoPFMy6T+prYCh11lcxQMBuPt5p2VZMnKtu3fKvoFmoXVPwEY2FLusbz+e6Rr+
+	 P2ixKD5iiA9+Hn9EspA2okRSHfnR0p3Q1h9SDNTDqu96XjrzhAfDdrEp0isp9/uVvLuRL
+	 WpzBj8up5mQ48FKggeYtBOx3iTPNiFGEZ0rLCt2xNbTCLFZn2AAq0RcoioX8ozO9Eiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ft5+A6dV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7B9606A31D;
-	Sat, 12 Dec 2026 14:16:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ft5+A6dV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9B31F01562;
-	Sat, 12 Dec 2026 14:16:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797085010;
-	bh=obx55han/om0s9BeAMqOCzAKw//yEIoDtCOV3IMrhQU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ft5+A6dVJvXr1XnChf6F+J8g7gO0pW2b7lNt57ZxPstF/MkynrxfrpTe5xR2ufOLe
-	 AtGAPXot/B/Iv9uFEpe2nWbfVwzRQfY0Pw4VxKivR1wckFylxqMM9Pu0bwRXFNyY5+
-	 eXz1GVx6OL6X414HvdbK+O21TG79SVxwV+xLkrYzz2gaWvapxHEhzhszl6/pDbc0FK
-	 lLso8PvLQ+5lahQk3EiDQYzEu88RL+acgulH523tbS6so8MoXhwTVoV941xhdfO1HW
-	 SsSrfR0JXOo+UT7KIIfKPPL5yQLiM1Sez8GY1emXc3A9x6tvRmkKveQ/KDOCj14OII
-	 faPqKRXIAGDAw==
-Message-ID: <sashiko-outbox-265645@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v35 11/16] ALSA: virtio: add opt-in capture pause by
- release and reprepare
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-11-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
- <20261212-fix-virtio-snd-recovery-final-v35-11-01f61ec0cdbd@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52CB606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 14:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A52CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
+	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
+	none
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
+	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NQ0uJmFXHWulRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
+Date: Sat, 12 Dec 2026 15:17:05 +0100
+Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
+ <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
+ Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
+	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
+ <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
+ <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
+ =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
+ <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
+ Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
+ <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
+ <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
+ <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
+ <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
+	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
+ Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
+ <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
+ <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
+ <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,161 +96,64 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:16:49 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
+X-Spam-Score: -4.00
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[];
+	TAGGED_RCPT(0.00)[]
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 39BBA1F793
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ALSA: virtio: virtsnd_pcm_prepare_locked() races with
-  virtsnd_pcm_trigger()
-- [Low] ALSA: virtio: duplicate PCM control state machine for
-  capture_pause_restart
---
+On Sat, 12 Dec 2026 11:02:05 +0100,
+Ethan Nelson-Moore wrote:
+> 
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
+> 
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks. There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-commit c3836d60813ccc3d68589eb6015d0ecb45425f8e
-Author: Joonho Lee <mynameisjune111@gmail.com>
+I'm not much against such a removal, but the motivation here sounds a
+bit doubtful.
 
-ALSA: virtio: add opt-in capture pause by release and reprepare
+Haven those stuff been ever so maintenance burden?
+I didn't know, at least for the sound drivers side, they were trivial
+and haven't been touched over years.
 
-This commit adds the opt-in capture_pause_restart module parameter so captu=
-re
-streams can stop and release on pause and reprepare and restart on resume.
-It introduces a separate pause-restart state machine and helper paths across
-prepare, trigger, teardown, pointer, and ack handling.
+Then, the only reason to drop is that those hardware are obsolete?
+But a bunch of PCI drivers are included in this series, and many of
+them are still known to be actively used by users.  That can't be
+justified blindly as obsolete.
 
-> diff --git a/sound/virtio/virtio_pcm.h b/sound/virtio/virtio_pcm.h
-> index 6d256ced64a57..7328a3fc90a22 100644
-> --- a/sound/virtio/virtio_pcm.h
-> +++ b/sound/virtio/virtio_pcm.h
-> @@ -18,6 +18,22 @@ struct virtio_pcm;
->  struct virtio_pcm_msg;
->  struct page;
-> =20
-> +enum virtio_pcm_pause_restart_state {
-> +	VIRTSND_PCM_PAUSE_RESTART_NONE,
-> +	VIRTSND_PCM_PAUSE_RESTART_CONFIGURED,
-> +	VIRTSND_PCM_PAUSE_RESTART_SET_PARAMS_SUBMITTED,
-> +	VIRTSND_PCM_PAUSE_RESTART_PREPARE_SUBMITTED,
-> +	VIRTSND_PCM_PAUSE_RESTART_PREPARED,
-> +	VIRTSND_PCM_PAUSE_RESTART_START_SUBMITTED,
-> +	VIRTSND_PCM_PAUSE_RESTART_RUNNING,
-> +	VIRTSND_PCM_PAUSE_RESTART_STOP_SUBMITTED,
-> +	VIRTSND_PCM_PAUSE_RESTART_STOPPED,
-> +	VIRTSND_PCM_PAUSE_RESTART_RELEASE_SUBMITTED,
-> +	VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT,
-> +	VIRTSND_PCM_PAUSE_RESTART_RELEASED,
-> +	VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED,
-> +};
+Again, I'm not against removal, but I'd like to know whether the
+action can be seen as significant benefit without regression.
 
-[Severity: Low]
-Could this opt-in capture pause path extend the existing native control sta=
-te
-instead of adding a parallel 13-state machine?  virtio_pcm_ops.c already
-tracks device control state via vss->prepared, vss->stopped, vss->suspended,
-vss->device_running, vss->release_required, and vss->control_uncertain, and
-the nine new helpers duplicate the send, trigger, and teardown logic while
-still mirroring those fields for shared callers.
+Last but not least, it's really late in the game for 7.5.  Such a
+change would be better done earlier.
 
-In virtsnd_pcm_pause_restart_sync_stop(), cancel_work_sync() is redundant
-because its only caller virtsnd_pcm_release_locked() already ran
-disable_work_sync(), and the SNDRV_PCM_STREAM_CAPTURE check is already
-guaranteed by virtsnd_pcm_pause_restart_enabled().
 
-Resetting vss->pause_restart_state in virtsnd_cancel_period_work() also
-splits control-state teardown from the other PCM control fields reset in
-virtsnd_reset_vqs().
 
-[ ... ]
+thanks,
 
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index 55c89b60207e3..7be4962a7bded 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
-
-[ ... ]
-
-> @@ -596,6 +805,270 @@ static int virtsnd_pcm_prepare(struct snd_pcm_subst=
-ream *substream)
-
-[ ... ]
-
-> +static int virtsnd_pcm_pause_restart_pause(struct virtio_pcm_substream *=
-vss)
-> +{
-> +	struct virtio_snd_msg *msg;
-> +	enum virtio_pcm_pause_restart_state state;
-> +	bool xrun;
-> +	int rc;
-> +	u64 epoch;
-> +
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		if (vss->resetting)
-> +			return -ECANCELED;
-> +		epoch =3D vss->reset_epoch;
-> +		state =3D vss->pause_restart_state;
-> +		xrun =3D vss->xfer_xrun;
-> +		if (state !=3D VIRTSND_PCM_PAUSE_RESTART_RELEASED) {
-> +			vss->xfer_enabled =3D false;
-> +			vss->stopped =3D true;
-> +			vss->capture_stopping =3D true;
-> +			vss->capture_quiet_sequence =3D
-> +				vss->capture_submit_sequence;
-> +		}
-> +	}
-
-[ ... ]
-
-> +	if (state =3D=3D VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-> +	    virtsnd_pcm_pause_restart_transitioning(state)) {
-> +		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-> +		return -EIO;
-> +	}
-
-[Severity: High]
-Can virtsnd_pcm_prepare_locked() race with virtsnd_pcm_trigger() on
-vss->pause_restart_state and permanently wedge the capture substream?
-
-snd_pcm_prepare() drops pcm_stream_lock_irq before entering
-snd_pcm_action_nonatomic(), and snd_pcm_pre_prepare() allows
-SNDRV_PCM_STATE_PAUSED.  Because snd_pcm_pre_pause() does not check
-runtime->buffer_accessing and virtsnd_pcm_start_admission() only checks
-vss->preparing, a concurrent pause release can start the stream before
-virtsnd_pcm_prepare_locked() sets vss->preparing:
-
-CPU0                              CPU1
-----                              ----
-snd_pcm_prepare()
-  (runtime->state =3D=3D PAUSED)
-  virtsnd_pcm_prepare_locked()
-                                  SNDRV_PCM_IOCTL_PAUSE (release)
-                                    virtsnd_pcm_pause_restart_start()
-                                    runtime->state =3D
-                                      SNDRV_PCM_STATE_RUNNING
-  vss->preparing =3D true
-  unlock(pcm_stream_lock)
-  virtsnd_pcm_sync_stop_locked()
-    pause_restart_state =3D
-      ..._STOP_SUBMITTED
-    virtsnd_ctl_msg_send_sync()
-      (sleeps)
-                                  SNDRV_PCM_IOCTL_PAUSE (push)
-                                    virtsnd_pcm_pause_restart_pause()
-                                      sees ..._STOP_SUBMITTED
-                                      virtsnd_pcm_pause_restart_fail()
-                                        <-- latches RESET_REQUIRED
-
-virtsnd_pcm_prepare_locked() does not check substream->runtime->state before
-dropping pcm_stream_lock_irqsave, and virtsnd_pcm_trigger() does not gate
-PAUSE_PUSH, STOP, or SUSPEND on vss->preparing.  Once
-VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED is latched, closing and reopening
-the capture device cannot recover because pause_restart_state is only reset
-in virtsnd_cancel_period_work() on device freeze or remove; every subsequent
-operation fails with -EIO until the device is reprobed.
-
-Checking runtime->state under pcm_stream_lock_irqsave in
-virtsnd_pcm_prepare_locked() and gating trigger against vss->preparing would
-prevent prepare and trigger from overlapping on pause_restart_state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
--snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D11
+Takashi
