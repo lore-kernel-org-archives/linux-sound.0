@@ -1,96 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037918;
-	b=bSzwcTv3hxMWEqIuAkBezW4NJ/plCzTzNYTMREormFbjO4F/Vk+EajIJ1F35M/VyeZfa
-	 LiZmNB19+Mc7qHVSktVT+YkpEK7D3SC7tuFUANWjTgi4ZkSnDUF/Lvp3hwXKgvo1iWIh3
-	 Av8S6Jz4543cqT+OliOMY9vqt60KNrE5J0YCTKMyZofnW8RyblFTvegNlWneWdKuKwvs0
-	 T9/pvw1eKnuH2V4lAfuY55X9OFoI7sdbip6iQ9j+SMPwLvhoK8S9885ngHPD6ZI5bjUWS
-	 LaGbcGkxz3Xnt/IcZDG3Mk0P/i2Z9zXxaVHWPggyMFNpCsI/zJ3BRjOGnk234NQfrJw==
+	t=1797038705;
+	b=pFIjhX+3rWKoZM5/1yOiHdt6P7/7M4gUmzvyuEIdwRnhQr5Yhu9IIHhlGGsrePc2c6to
+	 /NlND8nnfFiX1YdAKVwlYbiDPB+XxALdg5HKujlN4u0XFNBeqf/WXeVRO6r0AGBuhNaUy
+	 +GMTpPoV0mtozSZZg5XqQT1wESwMheHwwG2qLSsN6sGCU2W7l5thOtaXbEQb/buKYWmQz
+	 PnHP0KrGyTgW6+buawQs//Q7TXCd1TcXgdEGdlVZ480Gf4J4nlIuIIN2zcGf7C2ayknqn
+	 uEBxczSR/abS5SnVEJpsWf+QN9n6SDqnZjs++xfm7b6gWGLehcat4hTBrBRPNg/mQyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
-	b=U8zbC+X0YXGo/bSeImVymU5yYiGUnaYHTGUeRkK1e2149CM7uTnhQZuFUTeG1fZghGaw
-	 dY6k4laYuv89kjX2LadJRM6dRl3M1z7VEhDRUR2XjCxwCDSdU5m6yH53d/FSgVLAfuDOe
-	 Z2VjC5/OalDpXifhNRmO0jOo5hfKShsjJd36TA+UvUgHVx/j+dvhEjahLgrs7pCgsW3sk
-	 vVTF0ppUKObvUR70nZfGo/AsYR/V54RHe+vnjB4r0d9pJGhy7UYO7Klf6Di32SXTncpog
-	 0GM/jGq3zYpOpKpwLd04d2i9TBPrKhXXkYv18Yr54FB4kZeQEH1YxBN1yD+7KRr7/tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038705;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=LHpuarVq2OqfHI12El/6fElG8bl4FCs2aDXezLs2YWE=;
+	b=XmCAmG/+Ck5sFudqlsvE5xl20bKcWSnxqOJ+ZhV0dWLEpNzS2H+xQr2iwU9eQ8SnEMgR
+	 VnjFtnhPPEy9uUATAeuRvRdSP6+UiTNt66u6pAUoF+m87LjhBj+eGdJ3CUhiWyR7/zi3C
+	 b1VVxIPa3MSFjxwqkB+ZmMujSMk3ZhlKDLvvipgeFYH69HTDSLMdRoqiKeMKFI111CDTZ
+	 PfB3WDuVl62GyOKMAYgqz1TLVMaPoK8uINDPcMYa8x6JHROD5JdUA3KGCngkL7tTVB5sP
+	 n6ZhT9PLQZj/+aVK8PuFTfBKAbGbNwDAVIGqKgqMh917Z2KuftNf6+RcKTpX4VHGZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIhlSDiG;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=g+l4z8j5;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pdoc9wFm;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1424606A330
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 01:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1424606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F90D606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 01:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F90D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIhlSDiG
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b98b2e47so773149a34.2
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 17:11:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037917; x=1797642717; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
-        b=zIhlSDiGAGL3q5KP5sNs7o2knKnYtb4qqCPI2o69+jFvDJwZrBn1/ItO5CCFBOdPcY
-         7clq7GVtJyWd8NNKT8Ru0rxujYCThq0R6vsb53uHfLRhlI48g5r+7AOYd3SsRjUFWqnl
-         1JmiQ4lP+kLSuLqrRjPRiRzjrmS0hd+olJFlm6Tn/njFR9zRebrPUI/JU9WlWK3opjEI
-         GLTmBqN7JmDcizWBUzcXWb44Sj1lkO335OIjMZbRCbtiNp2syJeRFRoSRNqGzbBGAGvP
-         IerkJ1VAWDBRa8htYEEnwet93FVUnBdMKDsy9FakMvqmL4DOHdNnzjgG7nnhGCijbF7k
-         P3Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037917; x=1797642717;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
-        b=nbOTvqwyAUkMeuC9APC8OaRN7I0gqP2Ovz5d+Tqq/PsoD8NoP9lGbk/Gy1RW9f0oz6
-         H0PXx2iF6sjAHOt12QKwX7wlX186/vKwYtaSFo6ITHUQrnmNOqBSDRofL/pJTFCuWAgc
-         VlCBiHJRzlwFzCFVyf5wnoj2jPq6pr7LMaoqguVvxdDstw2jUrRxZCPD8h2CGWKa9Iv3
-         8Rz0+BPAeBq10mpdPIXSBwEm8ILe36PBHuqqycHQqG5ggLCvTlte0hn4sOMQ8cMultbi
-         j9tpXq0E/6+SPSenoPRphr0MNJp63K3o9lDhxkEjbxEileFm4xuZnmXpwfAUn0OGvktK
-         Qbeg==
-X-Forwarded-Encrypted: i=1; AL+hErHbjW9pBO3uiEYno1h0q76KXtE+p10KVmfNBNQQ0UN64JVaWpMxygeS86EjFpTgpqUCwURaqtLLnyKsUQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/hj+TeknffRGrXZ06ugs6jqxuXa155/ZabH9Hg7xDqT2rSMgB
-	Fd7D26uRt9iFVcHInkRamKrnpTad5M1atowHqoEbO31wtlNmIJueim0v
-X-Gm-Gg: AZFdTZfX/WmiGneu1s32lbweSfbiVbsWow0veNColZH27lj+XOHWU79P+X8zvc37Tde
-	8kLGqw7idhmDMheB30RqyW9PVJJHxz2Ra+ha8cQ4bo4J04jSr1oVWn+T5kNnFipczEmd5rm42Dd
-	cwEHKBvKbzH85p4mZ/ReyzG2nFQCP9K7cG621Nlu6NbgGlTTJs9fpe3WgOPht19ffjg1q/lRYPQ
-	WkQCxVPYYa+eJO658+Fz3v/ABRPfzmyBRQ9olfPa6KPqEcamx83oDu2IzC6XDq6sTxhp9gnkWEs
-	ALzwwc0jRj7TnupIrYaD4nSaowKAtkRvgU4zgt6GATvxLK97ft7zTFwX+bENKG8QsSKdyAReii2
-	0R3kQZm3kUtk+fGWCl99VtaOgBEs7dhtPfSIkSnGrbkiFjQywEMr9ggt94QOsYdQCCkI3oLM77b
-	8FmjWe+rOdaMqugKp+of30lZ+n2/jSXxlACsxh7gDHSC1AIicNT8n7Bk1TnM4a1k7LscIWUutYy
-	befyt5j3FjrHcA0lXT8314jGv2ywyhzjFdutLj8V/VIj8wNLwS+kozmDfU0uqsUopFOY6g3NIwi
-	IXtE6/a/7wzUI2G/SFAy9E0CaZCxIkr3UEujqHp5T8ZP3oqIEPl0kr/k+koNai6R7P6to3ia1jz
-	bsAstDrxyOr3fovhDZ+XyMloT18o1EGxSM5Vt9czUEQeDlDfd7WRIyYgI2lQL041KYo4=
-X-Received: by 2002:a05:6830:25c6:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8646f72d3e3mr459884a34.13.1797037916929;
-        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd967e4sm221223a34.20.2026.12.11.17.11.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Joonho Lee <mynameisjune111@gmail.com>,
-	linux-sound@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	Yuho Choi <oss.patchbox@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: virtio: cancel control messages after resetting the device
-Date: Sat, 12 Dec 2026 01:11:49 +0000
-Message-ID: <20261212011154.759806-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=g+l4z8j5;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pdoc9wFm
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 987921D00246
+	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 20:25:03 -0500 (EST)
+Received: from phl-imap-06 ([10.202.2.83])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 20:25:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm1;
+	 t=1797038702; x=1797125102; bh=LHpuarVq2OqfHI12El/6fElG8bl4FCs2
+	aDXezLs2YWE=; b=g+l4z8j5vnTdStcqnbl379vJl2euMKgivx6NZ8zIBCw3+reb
+	1a6hY2CQtbjDW1Yc+z3cE2NsJyshkG/kdNJ8vVWYUXfpa29T7vwuLky6kixAqUgJ
+	2PFR+ZKeVOUMO17bAqIynX1SCkeWAwzwbZEKdAYCIVjE9V5ixMaJdAYAXnAnnpR6
+	Fi9OnT8PEzfcq/yYeyF9RavOrSIcQMSn1IIDJdsOX9nRiCO9CNNlR/cEkLaleL+q
+	gSohZsFMq8tgqSZxuikahgUNvmX5Aqjmnsj0WSiC5NPbj8edE2ybMODrf5+3pnJC
+	CVmCY+MwGIOs6Tn9uyG+0YY11TLKS8a6wLvNVg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797038702; x=
+	1797125102; bh=LHpuarVq2OqfHI12El/6fElG8bl4FCs2aDXezLs2YWE=; b=P
+	doc9wFmOidMlOthJwvDSo242kWdz5E8ekYdei3QnbA3hVK6xoc9VP0LML3TQkn0H
+	B8+sIAe/WV37k8hriTXvHnZugA30RNLlqYK0pPdpQlx40C/VchxIWBKhA3u0rN5R
+	yfYsS49ukIS6QbfIjKKoPzGip6//IIgGVRXy9ZAcIGC/HQPounQLdFZKLtUvU5zx
+	A9hqZFitl0LyoHZLm1XgOTIeBH3gCt4vkgYHAjvlQWcBm2XEw8GHLO8lp9V6k3Ua
+	pgRWnJaIorT4j1cVi5OZumXkBe0pZMQNtQXJ+86zkcz5R1dc1uvBuPeNvaxIrTg8
+	ZJHsjnpFCA1LXJgR/kKFA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797038702; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:CLlSZhea2W5jxPtVN7XVkTzX1rAGYOAFLTZHZgLYaRh1v5k
+	hi/8d+Zwqt70kzZuBlm3FrtzkPj1f7KyFKUq4ilIPTKzXSNLyjJrwYhUMWO4B/tJ
+	7ar3+1SasylMAhpML/Bae++FI9qmyWbY6m3wdXxvFqE9Fkuvj80NrRI5UZSlV4f/
+	9Xmvsrt+1Ju5Xi3CBRExifm1zGmU9Yo8WxzaNzM50BizkxoUhagmKw3gDJkvwhac
+	yhlrqFIrFe+Jj6fD79p+j9BUTK3yPkfHwMlCs18hHuAopmVH4+POgczBloMCOOZd
+	X+JpZ3ZxNtBkJZJ6+V4ez4+KTiwvx2M+YCekpMQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1mXdzccA1ze3P95XpAOczhqDSGxzTi4jLEtCvwEy/9Q=:xJ0uJegCViVKS6InBngaN+P1UA+zqgjrHig9VkLDNT0=;
+X-ME-Sender: <xms:bqIca7obA86hPhsj8lcc98jcV9cM0xk2EOBhnGNljo2RtXOYGvM_EQ>
+    <xme:bqIcawe-QjlYiQ3CXYh8UZH1Syxbc8Nzq4Pk7OxEozhYHbv_9wQ_15hbKssvtMXHM
+    lOYF4QbQ-JEvSGQGbBg6OLioxa5tqLuDbvFc1-Vg1zXnitVR2suwK3u>
+X-ME-Proxy-Cause: dmFkZTF//Uj9RWa+MU681DIXJpDEu4jfAq32LavIa0cltB7cwZeR2fXM9RSV0oXR0sDEke
+    VP8VarpQm26QWF+NHDyDGyZdxm6aKXvBfWhwQc+5cRZrO+7heif0FM2EpU8vKUqVZBmPEk
+    BDXBguW3LnDmHtwTud4mZJCtxBz5a28jjQOWWp2mJdN2g7y0GiELHgB/EPOXONKAowwy7W
+    kaU2f0vralu47ar5QSZPQKBNRIsyBSOfJDdG1x1qNCm8NPN2rrjhjZP2kQk+2S+72ylJkm
+    NXDb3UIepDQJ9lvlFDlxOd9Riq/Ho3kuebqo4c8k0mbH+4xmWtq6uoGJRFMyJedf+zymWU
+    wZqR4rDgXOfROLah8SfwGNHfMiinkhq/7y/BggOik3x1F4OTQ+af4pcM0M47uL+R7Zz8yO
+    i1M/0lGeJy9K+zUgovCC26g8upo43KB4rTPAvz9wmjtKwfisMCDscanS9RTQRR973H94ZU
+    Kd9t5tCFZMJ6FISGCffpn/6voa8uWismPIWYk/7Axat5IHBLVUu09KfciDf4q2VIsOpmMr
+    fzw46BwyIXPLi9JgGNUC2pwB6LD5kg7WJOXeRmA2tqpZj8dx35htvjUJc1bepS43z90DO/
+    NeWcexxMp2FlEDP3mqdd435iFOdqpmZAbpKEplxzZqid27Z/Z13N+TWV4dbQ
+X-ME-Proxy: <xmx:bqIca5uMkUBZHKz7D-T14k1aXg8sLzkCgpgsrhxqR13_NQrCEHNOaw>
+    <xmx:bqIcaz9K0dD6-WWwAPRtG1aH8Featln8bW1GUl4BZYaAURr4vqIt8g>
+    <xmx:bqIca83z-jr6_P8WxAdvbgdXMhH2ET78HoUnI9BGKbmuytPnJ2JJaQ>
+    <xmx:bqIcawBW3B5n2xrXSFX_MsmfsYDoGfG3pC-J9xeJbKqBmcHJw8Q1pA>
+    <xmx:bqIca0TXSqOkhvFY8Gli-yF6VD5HZWo5BzCVKzjcYERr3_XlqCjx_I5R>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 66C7F2400098; Fri, 11 Dec 2026 20:25:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,70 +115,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A7tPL8t2q6Rw
+Date: Sat, 12 Dec 2026 10:24:42 +0900
+From: "Takashi Sakamoto" <o-takashi@sakamocchi.jp>
+To: "Maoyi Xie" <maoyixie.tju@gmail.com>,
+ "Clemens Ladisch" <clemens@ladisch.de>
+Cc: "Takashi Iwai" <tiwai@suse.com>, "Jaroslav Kysela" <perex@perex.cz>,
+ linux-sound@vger.kernel.org
+Message-Id: <aea5e2b8-ef5d-47da-8053-b3c6e5fcc2bb@app.fastmail.com>
+In-Reply-To: <20261209-firewire-avc-bounds-v7-0-f7676b006292@gmail.com>
+References: <20261209-firewire-avc-bounds-v7-0-f7676b006292@gmail.com>
+Subject: Re: [PATCH v7 0/3] ALSA: bebob/oxfw: bound AV/C response walks to the response
+ length
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-virtsnd_remove() and virtsnd_freeze() cancel the pending control
-messages before resetting the device. Canceling drops the queue's
-reference, so a waiter can free a message the device still owns. When
-the device completes it before the reset, virtsnd_ctl_notify_cb() uses
-the freed message. Cancel the messages after the reset, when the device
-can no longer complete them.
+Hi,
 
-Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
-Fixes: 575483e90a32 ("ALSA: virtio: introduce device suspend/resume support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped me write and run this reproduction test.
+I'm sorry for the late reply, as I'm traveling until next Monday
+without access to my development environment. Since your
+proposals do not seem to address a critical issue, they can
+wait until later (perhaps after next merge window, depending
+on the sound subsystem maintainer's schedule).
 
-Tested on sound.git for-linus b4b83f473002 in a QEMU/KVM guest with
-KASAN and virtio-sound-pci; a local, test-only QEMU change answered
-control requests 300 ms late. With PCM hw_params in flight, unbinding
-the driver, or s2idle with pm_test=devices plus a test-only sleep
-before the reset, gave without this patch (3/3 each):
 
-  BUG: KASAN: slab-use-after-free in virtsnd_ctl_notify_cb+0x1e6/0x260
+Thanks for your patience.
 
-With it there was no report (3/3 each).
+Takashi Sakamoto
 
-Joonho Lee's series ("ALSA: virtio: Retain queued messages through
-device reset", v34) also fixes this as part of a larger rework. This
-patch is only the minimal change, in case that helps for stable.
-
- sound/virtio/virtio_card.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
-index 06eefe612f4d..8932d327e7fa 100644
---- a/sound/virtio/virtio_card.c
-+++ b/sound/virtio/virtio_card.c
-@@ -349,12 +349,12 @@ static void virtsnd_remove(struct virtio_device *vdev)
- 	unsigned int i;
- 
- 	virtsnd_disable_event_vq(snd);
--	virtsnd_ctl_msg_cancel_all(snd);
- 
- 	if (snd->card)
- 		snd_card_free(snd->card);
- 
- 	virtio_reset_device(vdev);
-+	virtsnd_ctl_msg_cancel_all(snd);
- 	vdev->config->del_vqs(vdev);
- 
- 	for (i = 0; snd->substreams && i < snd->nsubstreams; ++i) {
-@@ -381,9 +381,9 @@ static int virtsnd_freeze(struct virtio_device *vdev)
- 	unsigned int i;
- 
- 	virtsnd_disable_event_vq(snd);
--	virtsnd_ctl_msg_cancel_all(snd);
- 
- 	virtio_reset_device(vdev);
-+	virtsnd_ctl_msg_cancel_all(snd);
- 	vdev->config->del_vqs(vdev);
- 
- 	for (i = 0; i < snd->nsubstreams; ++i)
-
-base-commit: b4b83f47300256700a727bf3a5fc3b18fa42ae87
--- 
-2.56.1
-
+On Wed, Dec 9, 2026, at 16:37, Maoyi Xie via B4 Relay wrote:
+> The BeBoB and OXFW drivers walk three AV/C responses by counts that the
+> device puts into the response. None of the walks is checked against the
+> length of the response. A count that is too large reads past the
+> response buffer, or later past a stored copy of the format.
+>
+> Each patch rejects such a response with -EIO. A complete response is
+> handled as before. The formats in the Griffin FireWave dump at [1] pass
+> the new check. I found no such dump of a BeBoB device.
+>
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Each case was reproduced in a userspace harness under AddressSanitizer.
+> Not tested on hardware. Compile-tested with W=1 on next-20261116.
+>
+> I used an LLM to help write the harnesses and these patches.
+>
+> Changes in v7:
+> - Patch 3 checks the entry types, the rate and the channel counts in
+>   check_and_parse_format(). snd_oxfw_stream_parse_format() now only
+>   fills the formation.
+>
+> Patches 1 and 2 are unchanged.
+>
+> v6: 
+> https://lore.kernel.org/all/20261207-firewire-avc-bounds-v6-0-7a37a140790e@gmail.com/
+> v5: 
+> https://lore.kernel.org/all/20261206-firewire-avc-bounds-v5-0-90b1f7e5ac3d@gmail.com/
+> v4: 
+> https://lore.kernel.org/all/20261206-firewire-avc-bounds-v4-0-d90e91e0088e@gmail.com/
+> v3: 
+> https://lore.kernel.org/all/20261202070452.732525-1-maoyixie.tju@gmail.com/
+> v2: 
+> https://lore.kernel.org/all/20261130104949.2216908-1-maoyixie.tju@gmail.com/
+> v1: 
+> https://lore.kernel.org/all/20261125121238.1602172-1-maoyixie.tju@gmail.com/
+>
+> [1] https://lore.kernel.org/all/543FD6AA.5080004@sakamocchi.jp/
+>
+> ---
+> Maoyi Xie (3):
+>       ALSA: bebob: bound the channel position walk to the response length
+>       ALSA: bebob: bound the stream format entries to the response length
+>       ALSA: oxfw: bound the stream format entries to the response length
+>
+>  sound/firewire/bebob/bebob.h         |   2 +-
+>  sound/firewire/bebob/bebob_command.c |   5 +-
+>  sound/firewire/bebob/bebob_stream.c  |  19 +++++-
+>  sound/firewire/oxfw/oxfw-stream.c    | 122 +++++++++++++++++++++--------------
+>  4 files changed, 96 insertions(+), 52 deletions(-)
+> ---
+> base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+> change-id: 20261206-firewire-avc-bounds-3d4723aaf14a
+>
+> Best regards,
+> -- 
+> Maoyi Xie <maoyixie.tju@gmail.com>
