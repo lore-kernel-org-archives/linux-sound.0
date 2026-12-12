@@ -1,120 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082007;
-	b=47WdzCGJHyz+x9vQK0nfX4Fu+YwWZE9BbRUsD3jGfESKu5KrM3qR9k7b+qO2YJMIfNmR
-	 VZd2rMNyWFVWDrpyRhdZVhQnIT2veGQu1EKpKCN+sG9kzS6RVMYZbNIGmZ59zGhsk+41P
-	 xZmNbb0KvHoU/0CD7eTi1sfwtb4aNtld7UNk2Z8EBe1F8FkZ4vdqgkADae2hhg351+9ZT
-	 big8zZse3If7uiJ5ntVUeOsy9Ycs6t/i/dXnkuYmZC+cG0md4Dpb+R1GCxUMBu1KXhrm2
-	 YBKZ4/cJ/JL1eaM+Bbi7oWS8v4zTvT3RjFm5ITZ38nTtlt2A9x2RIZ6ejyw1XTkzV7Q==
+	t=1797082047;
+	b=X6B+fHvjajtyqo22jUTWaEBBg2tTc8jtVPAKr278uzMi0/kkQfpf+MI+TTLyOwEgvpXz
+	 s9rCO7nxEui/66AOcmRVTcKA8CAiCvCv9bKp2wSjIrOdAQO0BSLyW7oO/YNWYvSsAkVef
+	 ii7rEYWkCyohAOv9X7NOwBPfB7aQNzXC/S9Ma23LptmtwXIE0H7Y5kxIOGo+fQFkkXSPA
+	 HUc/HNdutfObu/7REU6yfbjpSBuS8+g6KxIv7dq5HSBQKCHQrWWWF5vwngdDqfwAyVCiv
+	 WZBNhA3+xIuk1d6Um18HAgb5QUrDhMji8gQcrcz3xyAPxMroRAbUmV6zntm03FfK4Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082007;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
-	b=umTsEz3md/pyDRtOYK0PDMEE0gWFuSjJt6K4r3zG52A29+1HTu1Z7ZhGm0BkSK8YwiUu
-	 MLZXOr5zlfXwc4aDeVdx22I4Y7bfa/TjN4cWvcBhsJm58qhV7D1OumTRR0RR3qHacdCPF
-	 BVvjNGer0CguRyNKfN0Jm+161z67P13YUXUtSds3MnYRa7KtryelQy6sfFuclDftsvjjG
-	 N0b8QhH3Cuif+/vmErWqDZbF3ggFKezWoLH1Jedp62ad1DSWUoW3gniNea2BfAKCPMsdI
-	 is7mxZ9FWxscewZ8naKGOlO8nNgG1dP9vjC551LX47YUjkpbGJE0VR8ZAMCnZsQgUaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082047;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=;
+	b=TosUceeN4b9iCCvHU8k7uJoKwQiid/T1rgagwXO4S10g83fh711Df8w5B1lG2gkYQXn3
+	 4eZtNCXqv68ijXiq/whvW3zB5Z4dj/qhNcfKTx9UjWJK00H8e0iRfwnd5W9gux2RkW3bc
+	 ylwltN4ctRVBAx7mWoPbWBp+Csf6yiJHvJZcgj+66zgW0oP5gXRGXY+l9qciQdxIDQcR2
+	 4PgHaOD4ToNy+zwDdqVeO1ii6D33Ba9Vu+DExelYL2RDp/+D3R+5tMwn0XRWmu1165Ht9
+	 xzZnzw9l8jH+GGdj6dpZwSSiLrsq3WFGBvYaGZPDidmnf2qGnvJncUgjWvzq8aU0JDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CPZ6WP5v;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF14D606A325;
-	Sat, 12 Dec 2026 13:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF14D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0580D606A31A;
+	Sat, 12 Dec 2026 13:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0580D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CaMMALfo;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6ZffWmMa
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 97709224C9;
-	Sat, 12 Dec 2026 13:26:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797082004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
-	b=CaMMALfoAOiDtznF13RWPGU7WvaNvKCA93064ZFEVNwHjUlvAMixzW0gC2oJjeTkogGtuy
-	0+7Gkh4zPjD5iCo8AS+CRgfEnTU4GC9N7B2YKd2sironGVBFL7pd0G6OJK70a1K+Q+GHR9
-	W85tI7K0tgdv14aoBz2yjye6seWqqsg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797082004;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
-	b=6ZffWmMaucHbpcKEJZKl6LD6muoCLhfEFxwYj77/1yldgsH5Aeo7bAUzcG4twAkNRZ+lYQ
-	aIHZLVm/wZV2d0Bg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=CaMMALfo;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=6ZffWmMa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797082004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
-	b=CaMMALfoAOiDtznF13RWPGU7WvaNvKCA93064ZFEVNwHjUlvAMixzW0gC2oJjeTkogGtuy
-	0+7Gkh4zPjD5iCo8AS+CRgfEnTU4GC9N7B2YKd2sironGVBFL7pd0G6OJK70a1K+Q+GHR9
-	W85tI7K0tgdv14aoBz2yjye6seWqqsg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797082004;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X4ojZnqnGNlfTFENZ6u5TttLPc7gfLgf9Z1rlOXgotU=;
-	b=6ZffWmMaucHbpcKEJZKl6LD6muoCLhfEFxwYj77/1yldgsH5Aeo7bAUzcG4twAkNRZ+lYQ
-	aIHZLVm/wZV2d0Bg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BBF4F134B1;
-	Sat, 12 Dec 2026 13:26:43 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id WG4zI5NLHWtFFgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 13:26:43 +0000
-Date: Sat, 12 Dec 2026 14:26:43 +0100
-Message-ID: <87jylewrxo.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: Steven 'Steve' Kendall <skend@chromium.org>,
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CPZ6WP5v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=;
+  b=CPZ6WP5vzl/AyUlY7TjufYQ34mzoIOj3WOuAlKgSCW0XiV7mzJRnKn+E
+   CzD8qHTyCraYhwGlfVt4SVp2uoLE0yUErq5yhZCXhGFZjLcKgBiojlmf7
+   7sTuH+gp4wQh2hKk4wVTz5s2VBpkrkiruOHpwDNWnlU2JtbfR+YWJO7xm
+   A=;
+X-CSE-ConnectionGUID: RKmouK3oTzuTJCyxZgU2bg==
+X-CSE-MsgGUID: npAotpgnS6mAYo2jBNiVKg==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=Julia.Lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
+   d="scan'208";a="165493483"
+Received: from i80.paris.inria.fr (HELO i80.paris.inria.fr.) ([128.93.102.196])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 14:27:18 +0100
+From: Julia Lawall <Julia.Lawall@inria.fr>
+To: Daniel Mack <daniel@zonque.org>
+Cc: kernel-janitors@vger.kernel.org,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sound-open-firmware@alsa-project.org,
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI class on Gauteng W3S
-In-Reply-To: <0b17a591-eaf5-4cd4-8773-ac50ec0c7191@linux.dev>
-References: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
-	<0b17a591-eaf5-4cd4-8773-ac50ec0c7191@linux.dev>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: mmp-sspa: add missing clk_puts
+Date: Sat, 12 Dec 2026 14:27:11 +0100
+Message-Id: <20261212132711.2610198-1-Julia.Lawall@inria.fr>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -123,87 +72,57 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 97709224C9
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[chromium.org,perex.cz,suse.com,gmail.com,linux.intel.com,nxp.com,amd.com,kernel.org,vger.kernel.org,alsa-project.org];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
-X-Spam-Level: 
-X-Spam-Score: -12.51
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 11:06:44 +0100,
-Pierre-Louis Bossart wrote:
-> 
-> On 12/11/26 22:11, Steven 'Steve' Kendall wrote:
-> > Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
-> > (HD Audio, no DSP) on the Intel Apollo Lake audio controller
-> > ([8086:5a98]) even though the board uses an I2S ES8336 codec with no
-> > analog HDA codec and the firmware otherwise sets up the DSP.
-> > Consequently both snd_intel_dsp_driver_probe() and SOF's
-> > hda_dsp_probe_early() reject the device for DSP use and fall back to
-> > the legacy HDA driver.
-> > 
-> > Look up config_table[] before checking pci->class in
-> > snd_intel_dsp_driver_probe() and bypass the PCI class check when an
-> > entry matches via dmi_table, then add a Gauteng W3S Apollo Lake
-> > ES8336 DMI entry selecting SOF. In SOF's hda_dsp_probe_early(), only
-> > abort on PCI class 0x040300 when HDA_DSP_BAR (BAR 4) is absent.
-> > This fixes internal speaker and headphone audio output but not jack
-> > detection.
-> > 
-> > This patch and its initial changelog were generated by Google
-> > Gemini during an interactive debugging session given
-> > dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
-> > laptops to diagnose why SOF failed to bind. This change was tested
-> > on physical MODEL-W3S hardware.
-> 
-> This device breaks one fundamental rule based on the PCI class, added
-> some 7 years ago, and changing the rules adds a risk of breaking some
-> devices, as shown by the Sashiko results.
-> 
-> If this is a one-off model, would there be any merit in using the
-> dsp_driver kernel parameter to fix the detection problem?
-> 
-> Alternatively, if this is indeed a Chromebook, can't the bad PCI class
-> information be fixed in CoreBoot?
+In the non-OF case, two clocks are gotten without using devm functions.
+Add the corresponding clk_put error handling code, analogous to the
+remove function.
 
-If it's possible, that'd be easier than fixing the kernel.
+Problem found using Coccinelle.
 
-After all, the workaround in intel-dspcfg side looks messier than I
-expected.  As a conclusion, I guess the quirk in PCI core would be a
-more straightforward solution; otherwise we'd need to modify the
-existing code here and there as exceptions.
+Fixes: fa375d42f0e5 ("ASoC: mmp: add sspa support")
+Signed-off-by: Julia Lawall <Julia.Lawall@inria.fr>
 
+---
+ sound/soc/pxa/mmp-sspa.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-thanks,
+diff --git a/sound/soc/pxa/mmp-sspa.c b/sound/soc/pxa/mmp-sspa.c
+index 8219464e4384..9c6baf496e03 100644
+--- a/sound/soc/pxa/mmp-sspa.c
++++ b/sound/soc/pxa/mmp-sspa.c
+@@ -520,8 +520,8 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
+ 
+ 		sspa->sysclk = clk_get(NULL, "mmp-sysclk");
+ 		if (IS_ERR(sspa->sysclk)) {
+-			clk_put(sspa->audio_clk);
+-			return PTR_ERR(sspa->sysclk);
++			ret = PTR_ERR(sspa->sysclk);
++			goto err_sysclk;
+ 		}
+ 	}
+ 	platform_set_drvdata(pdev, sspa);
+@@ -542,12 +542,20 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
+ 	ret = devm_snd_soc_register_component(&pdev->dev, &mmp_sspa_component,
+ 					      &mmp_sspa_dai, 1);
+ 	if (ret)
+-		return ret;
++		goto err_reg;
+ 
+ 	pm_runtime_enable(&pdev->dev);
+ 	clk_prepare_enable(sspa->audio_clk);
+ 
+ 	return 0;
++
++err_reg:
++	if (pdev->dev.of_node)
++		return ret;
++	clk_put(sspa->sysclk);
++err_sysclk:
++	clk_put(sspa->audio_clk);
++	return ret;
+ }
+ 
+ static void asoc_mmp_sspa_remove(struct platform_device *pdev)
 
-Takashi
