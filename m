@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072322;
-	b=TiQP86fX8lWXQ0IncfZBnVIaJp79phUxLVfsJmEpt2zV00mN/Dk8eX0KSdpjNeoKbqU6
-	 n4v2t/R/bpRxZjNpXeOhyzZR0y9K7kPdwt3PGfNbpcem8Y/nWzdCn6G7GCsdVVnDea8R5
-	 f0+2Fx1QmVjs0CYi5Omu46rpCWaRStV5WyQZO86YfREFYBI9LRpPyO28qv/ruidfuiDnp
-	 P2seawdp7bFuxiwtivGqVOvr/ttVQBNPefcrr8tQJfQX2KPpblm1floGbspz52wpBeG+j
-	 m6MCdF40CYwRDh+MODO1ZAThG1ZAb8GRe+o+8I3qTqOZBjhDJxzC0KPSJBmII4mAcdA==
+	t=1797072441;
+	b=dHNsWHntT4nGyNljC1QBhYt3NYVCIKGMqEj/KPAsjmEJ9e+RUYA0Im+c3ZljgqAbFOOE
+	 3zmoJqYA7cHsZ9KceXGiasQMgS1LPXImmZS9epQhMqfBp6b772T06k879j4Mm8VYwcrhJ
+	 f6TMbvEGVB0smqKmCx7dTPx8X8Y3nLhgYGas5sxK/IW5obX6rm8r2OjKUnrcmW3NRtoLH
+	 +V5Dx/k0PlxJNF53Y9DtlEtRjw7BFtZRqchQ5uuSzDOpGVMF/f9C9RsfiuV/dQHLqRCyC
+	 QrswyBbYkh3dSfYZEnQPwalqJcY3RalsqeT+IVL3gZpA1At/07amtAz+W7gEDaZGzDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072322;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KPlSxss+goaZwQ0IER5IO5G01/7F6GJ+CoX0wPB0Sdo=;
-	b=bHxr2ICZlUFdCiCLG2Z6Tb7pwGfbKWdTc8z1ghdYbYVT/pi5F0P0ZOCtZsqEYYDzDIdS
-	 ZeO35z4yWQhscNRaKNNzRoXrQDNIIE9In9SdJNFdN+3/Q3WwOckQPn6BNWkLWpzeRw48y
-	 ude4L2doO5DnIsHxcSFWcxD5EaPaSZ+xQbhoKF+zyb5UwHJCpp0Dp3OTrKQWMlQP8fU/V
-	 z8+PCUW9Z6Qh6Sfkii9OE2vA9rBWs/3LlVLNKODiPnnRcTEL59l2q1Lwx6VobdNTUO6O9
-	 M6kgUDCnFCD5NoQyxhb2GJzEij28KTq3FsIr8pYtQ1QWJiKpidCwmfyWPgdtKQnlUcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072441;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=jzg+d8K8uT47SdhnLN71At+2GwygVvThSLhtZ09e3MU=;
+	b=N/3ZZLYX/WL/Vnl+t5tyEyEYyIk/eSqCBGSQGh/rLByKkT0K2W63FR8wgGlgAgUl+s3g
+	 1ab9juMRvJpB6MyiRSAP6iVXQJQo9VJNKaoopITLOPLsJ27/cDSMxs61mb7QbkRgnLPNk
+	 AZzeWFnBHVIvdDaKwzygb7NH072wWODs9kAfMlYj/q1Cum+69AHuosOc5tStpNxhwJTIv
+	 hJtT91Sth8zsIxRP191NdevDv7cP5TKXzsgUlC6LbWRIoOp9e2IDQC6lPErfVdyK+956F
+	 1haiDcr6f+qRjuvCD9HvBdxtlnueaYmbyvtXHn3LHls73NGdwixew26sR6sIu6vKskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBMg7YIi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4lEd1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEE3606A31A;
-	Sat, 12 Dec 2026 10:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1997F606A31A;
+	Sat, 12 Dec 2026 10:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBMg7YIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E767D1F00936;
-	Sat, 12 Dec 2026 10:45:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4lEd1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C2B1F01562;
+	Sat, 12 Dec 2026 10:47:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797072322;
-	bh=KPlSxss+goaZwQ0IER5IO5G01/7F6GJ+CoX0wPB0Sdo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hBMg7YIigNiLE9ykrfDLxAwjvj9hdjzWfDpkyoGpvRoQbE/crMbuWwFNxdZEyRTjZ
-	 wcr9A906ncof872rwxvLJD/c753+GDDhBgDj+9kb+Mfp02e10EyI2ZkFdOqcQC9NQw
-	 22WQm4NHLnQEinFmYxeZwGNl/ZuaQVcaOl0aBbYls8WohVd5SFgsO9vlGbeGPccCLi
-	 3pD7u8DPuUO0L/aLnF38+Z8+p3nVfomCZV1ma2wdGJPWB9o9XDFU1H2+1NhY56AyMg
-	 uE4EQ5uHzdpSca+Q9IN/znFQyImbhUv2Z4pAaPVqgJ9PJDzQ46mzmjCxzZwpM5E7Kh
-	 k1plqbiQ9QAJQ==
-Message-ID: <sashiko-outbox-265427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 28/30] Input: remove all drivers for gameport joysticks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, linux-input@vger.kernel.org, linux-sound@vger.kernel.org
-Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261212100235.42454-29-enelsonmoore@gmail.com>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <20261212100235.42454-29-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797072440;
+	bh=jzg+d8K8uT47SdhnLN71At+2GwygVvThSLhtZ09e3MU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uk4lEd1wgNzwGgeYCv+70alLFrhqEH2ihrUgBouH9xfFHsCIyl6UfkK96ewhrskSK
+	 rDn/N2Y71D7v2bgdcUnpP/upUEYXnBxem3zKA+1I9A9dx0I24EThKlaGxOmtlSYVfP
+	 vTtcEa0NUnalFDskR4pSyCeSW8FCxbln4EWDJQe282MitNRizIEYpDEOyMmeb3THIn
+	 yX8ZVZGT2Rq8m9v8C+oSth117FJy569u88l2EjJFsim35yCf+ZbItf4lPQAqaUR01V
+	 uwVNItJIWwnyXLFDFxhp7oASwN/SUdQQAjGJFEfjCKwqXYcT6AEcOhHGpsrx600D9W
+	 bD30A9ShKqS7A==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id BD65C37423F3; Sat, 12 Dec 2026 10:46:49 +0000 (GMT)
+Date: Sat, 12 Dec 2026 10:46:49 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: q6routing: unregister component before kfree
+Message-ID: <f8bb807e-55bb-4ee7-ac13-43c7ceef0a31@sirena.org.uk>
+References: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,48 +62,33 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:45:21 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mHCo24P/u383zK4s"
+Content-Disposition: inline
+In-Reply-To: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
+X-Cookie: snafu = Situation Normal All F%$*ed up
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Input: stale removed CONFIG_JOYSTICK_* symbols left in
-  ppc6xx_defconfig
---
 
-commit f38f427519445004b3992afda5d8d01945e2a838
-Author: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+--mHCo24P/u383zK4s
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Input: remove all drivers for gameport joysticks
+On Sat, Dec 12, 2026 at 05:30:12PM +0800, Hao Jiang wrote:
+> q6pcm_routing_remove() frees routing_data while the ASoC component that
+> the same driver registered in probe() is still registered.  probe() ends
+> with dev_set_drvdata(dev, routing_data) and
 
-This commit removes all gameport joystick drivers along with their Kconfig
-entries, Makefile rules, kernel parameters, and documentation as part of
-dropping gameport support from the kernel.
+This doesn't apply against current code, please check and resend,
 
-> diff --git a/drivers/input/joystick/Kconfig b/drivers/input/joystick/Kcon=
-fig
-> index 7755e5b454d2c..e3cc72a30a52f 100644
-> --- a/drivers/input/joystick/Kconfig
-> +++ b/drivers/input/joystick/Kconfig
-> @@ -16,33 +16,6 @@ menuconfig INPUT_JOYSTICK
-> =20
->  if INPUT_JOYSTICK
-> =20
-> -config JOYSTICK_ANALOG
-> -	tristate "Classic PC analog joysticks and gamepads"
-> -	select GAMEPORT
+--mHCo24P/u383zK4s
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[Severity: Low]
-Should the twelve removed CONFIG_JOYSTICK_* options also be dropped from
-arch/powerpc/configs/ppc6xx_defconfig?
+-----BEGIN PGP SIGNATURE-----
 
-CONFIG_JOYSTICK_ANALOG, CONFIG_JOYSTICK_A3D, CONFIG_JOYSTICK_ADI,
-CONFIG_JOYSTICK_COBRA, CONFIG_JOYSTICK_GF2K, CONFIG_JOYSTICK_GRIP,
-CONFIG_JOYSTICK_GRIP_MP, CONFIG_JOYSTICK_GUILLEMOT,
-CONFIG_JOYSTICK_INTERACT, CONFIG_JOYSTICK_SIDEWINDER,
-CONFIG_JOYSTICK_TMDC, and CONFIG_JOYSTICK_JOYDUMP all remain set to =3Dm in
-ppc6xx_defconfig after their Kconfig definitions are deleted here, leaving
-stale entries in that defconfig.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0mAQAKCRAv73Ows9A4
+iXroAP9aEqhvEoqCI18yr6Kxy56Dc4ER0DHR+VtaIJurCFsI0wD+JU8A41X1gGe+
+WNHXRAcfK2reRpxCWBSohrBRdvZ/8Ag=
+=kcQh
+-----END PGP SIGNATURE-----
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212100235.4245=
-4-1-enelsonmoore@gmail.com?part=3D28
+--mHCo24P/u383zK4s--
