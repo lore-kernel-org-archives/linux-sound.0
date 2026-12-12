@@ -1,121 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086028;
-	b=GkZVHPBfOzN0Ha8mv3GgEVwWEEWtOUPSJ9uZlJTtkB0LNTEU+V4dDVdERE+pP6i+VjMb
-	 AM3FnSglvoc4DSn4fFzdXzYAWzsbyXEORnopKTDo+U+xKBPEDPuIQZDjcWryH5WGPZKu2
-	 TFOVv8yEovEkwuRXc3OrI7RErBZ3Z3/K7jBHzAmitZe5hRpUJ+g0/Pi0neI2oorzRyMvp
-	 CnJaMnAiGjUaCMxS5n1RFORnZIdjWF8IaYYOv6lbJbIeUyTCp8wQTnHzP9oEzUrhOt5Hz
-	 KpPINIWglp+sIEg+U+mgGwYYo5FSL2BrCfu743FPLWNlKZ1ImK+xwuyi6DJatPaTVeg==
+	t=1797086482;
+	b=w9YICpEdYnpPR5VHCAenAGVjsoL/Mvch8Ziy/Q7bRb0gc9KuFn2qYGji0WHUetaQlxnT
+	 zWfDt9I6H3dkiKTNnIJX5wbDoHvGhnSSZAKLZNdB7aKzNBxBB1OoKG2nK+gPq/nBiCJIE
+	 sper4BxcKV6o8nv34pGzFERWoJl5PoRHSTP6g0fBqQR9rtpB7ttYSqoL/BIDH2o1iiaO4
+	 mTX5SzjxgsEG3rJi5yanMJwPNU5ipjv2mAxmCrnquOvh63/hTQXjK56IFsnqCgd9kc+mj
+	 hBbghxrhWzKN786qmkOHIkzdY2oF6OWjaTosd7rJz5y7azG4lHTGMeiDEh94QlZ7H+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086028;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=NwJ1xRrNxPj9VgL93B/25ueFD7MhES5tN6kO4K26C8oR5A9mIm95W7Tjkr0exk2h+sDL
-	 bjTOfFNciJhVKaD+gzmV5NcKSHzxSJBIqVJBNbgA/2PbXY/QS4+pvXW+xAzHZE5cScL4V
-	 ACuG1Mr/G75eeS5leQjnrQ+YMXLUWwItc4zcFit1tjwXWeaQfG//+b5YzrPDRa5yo/p0m
-	 lD53CBNrz0htyETy9FC64te/UahMCjg+Zm2JQC6z0YZ/p494cPzXhCAAJ1LGNUJjzu2Kc
-	 nkcmKn0aQ7RQtRCDzqMBS+5KpzaR7S6vOmxO4y7i53McqPIyLq2Y5A/Gvt3BeNqouRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086482;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Qr2O6BXUmKd2N4KAKdYPFb1p/cd5ouoS/546VxN7AYk=;
+	b=bwsEiIUuehD30XUrD+B/JwT723q0ODHBOJazBU/3/P4eAd0yStcO3l8BP1uWM7QZswG3
+	 SE9x33zw8un3WrMH17HDm3c8WexNKHJvhWMByAIYyvcooWns+vP+wN5QBNQV6fLIwly5S
+	 l9e8gKvjK8tj0hJKukWv3LAi08HOdPOtKZwONwOdfShcUuOe0sZwbPiC5gyIxFnqYz/6j
+	 vateSb7K3I3ub7T8eApB5dNk6MxOL+lEdlkLPXzBMMAPLL+1lxWdATUianUoeKEtbBJeO
+	 FxdJ4EMvN/094P+HUnbHC5woMrGGmBSwtitYIQH4LCrMZ1x4ncIzt0LOTHcwO5JFQTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SOV0eMIa;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64053606A325;
-	Sat, 12 Dec 2026 14:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64053606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458E8606A6B7;
+	Sat, 12 Dec 2026 14:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458E8606A6B7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 15D211F832;
-	Sat, 12 Dec 2026 14:33:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797086025; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=ZbJDouY+iNbTukiQsq55NVvXr4t1MV0XJBVcKHTKYZG0yPULPEa4Z1ZhAHF8cgLN2M0WF+
-	pvqqEzzwWKzflQuUaswZCc1os7UzChqWxRqeyWm/ZblmyYFwlzk8rGBchu4G1BdcINOCfJ
-	n7k6Zrv8P57S83DwPNYBP5HrwU5csPw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797086025;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=igpTN7nHmnw4siRWV8rlHoWSPii6xAOtqzQCZRJH1EoBbs0VUX7P+a2h9sQV9pERNP9GhJ
-	U0JBJzturWjpHZDA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=igpTN7nH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797086025; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=ZbJDouY+iNbTukiQsq55NVvXr4t1MV0XJBVcKHTKYZG0yPULPEa4Z1ZhAHF8cgLN2M0WF+
-	pvqqEzzwWKzflQuUaswZCc1os7UzChqWxRqeyWm/ZblmyYFwlzk8rGBchu4G1BdcINOCfJ
-	n7k6Zrv8P57S83DwPNYBP5HrwU5csPw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797086025;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=igpTN7nHmnw4siRWV8rlHoWSPii6xAOtqzQCZRJH1EoBbs0VUX7P+a2h9sQV9pERNP9GhJ
-	U0JBJzturWjpHZDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 77850134C1;
-	Sat, 12 Dec 2026 14:33:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id BxEPE0hbHWuvVQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:33:44 +0000
-Date: Sat, 12 Dec 2026 15:33:44 +0100
-Message-ID: <875wwywotz.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
- <cassiogabrielcontato@gmail.com>,	"Michael S. Tsirkin" <mst@redhat.com>,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,	Daniel Mack
- <zonque@gmail.com>,	Greg Kroah-Hartman <gregkh@suse.de>,	Jaroslav Kysela
- <perex@perex.cz>,	Karsten Wiese <fzu@wemgehoertderstaat.de>,
-	linux-sound@vger.kernel.org,	Markus Grabner <line6@grabner-graz.at>,	Matias
- Ezequiel Vara Larsen <mvaralar@redhat.com>,	Matze Braun
- <MatzeBraun@gmx.de>,	Ricard Wanderlof <ricard.wanderlof@axis.com>,	Takashi
- Iwai <tiwai@suse.com>,	virtualization@lists.linux.dev,	William Light
- <wrl@illest.net>,	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,	Zach Brown
- <zab@redhat.com>
-Subject: Re: [PATCH 00/11] ALSA: Fix USB, VirtIO, and PCI audio issues (batch 2)
-In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
-References: <20261211130835.3757133-1-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SOV0eMIa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Qr2O6BXUmKd2N4KAKdYPFb1p/cd5ouoS/546VxN7AYk=;
+  b=SOV0eMIaivrgGjnB7mZpuaHf+Fw/Fc3h6eZhXOzQR9P3wWPPJ5tzpg7v
+   zha8Kc/094gNMgvYxTIch10mxibDRG5kKAKcPYlMH5DRh3+P0sizfTh/e
+   UvH/EPrQveiXqPxhZQGK4Xr5bXY8hDNI56f0a+Zw81+g7EKTxGuPmuFbY
+   k=;
+X-CSE-ConnectionGUID: bAKy6KEtRx+C9NWKUpChgw==
+X-CSE-MsgGUID: JsKAcl+5RBeNsKvfhZfSZQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=Julia.Lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
+   d="scan'208";a="310190764"
+Received: from i80.paris.inria.fr (HELO i80.paris.inria.fr.) ([128.93.102.196])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:41:18 +0100
+From: Julia Lawall <Julia.Lawall@inria.fr>
+To: Shenghao Ding <shenghao-ding@ti.com>
+Cc: kernel-janitors@vger.kernel.org,
+	Kevin Lu <kevin-lu@ti.com>,
+	Baojun Xu <baojun.xu@ti.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: tas2783A: use non-devm function
+Date: Sat, 12 Dec 2026 15:41:14 +0100
+Message-Id: <20261212144114.2612701-1-Julia.Lawall@inria.fr>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -124,96 +71,54 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
+MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.de];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,gmail.com,redhat.com,opensynergy.com,suse.de,perex.cz,wemgehoertderstaat.de,grabner-graz.at,gmx.de,axis.com,suse.com,lists.linux.dev,illest.net,stu.xidian.edu.cn];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 15D211F832
-X-Spam-Flag: NO
 
-On Fri, 11 Dec 2026 14:07:09 +0100,
-Lee Jones wrote:
-> 
-> These issues were reported by Sashiko.
-> 
-> This second ALSA batch fixes eleven bounds-checking, URB teardown,
-> message lifecycle, and buffer-management bugs across USB, VirtIO, and
-> PCI audio drivers.
-> 
-> Cc: "Cássio Gabriel" <cassiogabrielcontato@gmail.com>
-> Cc: "Michael S. Tsirkin" <mst@redhat.com>
-> Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>
-> Cc: Daniel Mack <zonque@gmail.com>
-> Cc: Greg Kroah-Hartman <gregkh@suse.de>
-> Cc: Jaroslav Kysela <perex@perex.cz>
-> Cc: Karsten Wiese <fzu@wemgehoertderstaat.de>
-> Cc: linux-sound@vger.kernel.org
-> Cc: Markus Grabner <line6@grabner-graz.at>
-> Cc: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-> Cc: Matze Braun <MatzeBraun@gmx.de>
-> Cc: Ricard Wanderlof <ricard.wanderlof@axis.com>
-> Cc: Takashi Iwai <tiwai@suse.com>
-> Cc: virtualization@lists.linux.dev
-> Cc: William Light <wrl@illest.net>
-> Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> Cc: Zach Brown <zab@redhat.com>
-> 
-> Lee Jones (11):
->   ALSA: line6: Drop oversized capture packets in handle_audio_in()
->   ALSA: line6: Reset only the prepared stream under its spinlock
->   ALSA: usx2y: Kill in04_urb before unlinking as04 sequence on
->     disconnect
->   ALSA: usb-us122l: Disallow writable mappings of read_size usb_stream
->     pages
->   ALSA: usb-us122l: Poison URBs during usb_stream_stop() to prevent
->     resubmission
->   ALSA: virtio: Constrain period_bytes to integer and bounds-check
->     message index
->   ALSA: virtio: Always refresh buffer_bytes and hw_ptr in
->     virtsnd_pcm_prepare()
->   ALSA: virtio: Synchronise message allocation and freeing with ack
->     callbacks
->   ALSA: usb-audio: Account for tx_length_quirk headers in playback URB
->     bounds
->   ALSA: caiaq: Publish cdev->input_dev only after
->     input_register_device() succeeds
->   ALSA: es1968: Guard against freeing mmapped buffers and clear runtime
->     buffer
+Tas_init is called from the end of the probe function.
+snd_soc_register_component is the last potentially failing call that
+tas_init makes, so the devm function doesn't provide any value for the
+probe function.  The remove function, tas_sdw_remove, calls
+tas_remove, which calls snd_soc_unregister_component before destroying
+some mutexes.  This introduces the risk of a second call to
+snd_soc_unregister_component due to the devm register function.  It
+seems that in normal circumstances, this second call should be safe,
+because snd_soc_unregister_component searches for something to
+unregister and does nothing if it doesn't find anything.  Still, it
+doesn't seem desirable to use a devm function with an ordinary
+unregister function.  So drop devm_ and preserve the remove order.
 
-I dropped patches #6, #8 and #11, while the rest have been applied to
-for-next branch.
+Problem found using Coccinelle.
 
+Fixes: 4cc9bd8d7b32d ("ASoc: tas2783A: Add soundwire based codec driver")
+Signed-off-by: Julia Lawall <Julia.Lawall@inria.fr>
 
-thanks,
+---
 
-Takashi
+Not tested.  Another solution would be to keep the devm function and
+drop the unregister function, but that would change the order with
+respect to the mutex destroy, so the current patch seems like the
+safer option, with only a small amount of added code.
+
+ sound/soc/codecs/tas2783-sdw.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
+index 0dcc0e64b963..3b66543a7ea9 100644
+--- a/sound/soc/codecs/tas2783-sdw.c
++++ b/sound/soc/codecs/tas2783-sdw.c
+@@ -1119,10 +1119,10 @@ static s32 tas_init(struct tas2783_prv *tas_dev)
+ 	s32 ret;
+ 
+ 	dev_set_drvdata(tas_dev->dev, tas_dev);
+-	ret = devm_snd_soc_register_component(tas_dev->dev,
+-					      &soc_codec_driver_tasdevice,
+-					      tas_dai_driver,
+-					      ARRAY_SIZE(tas_dai_driver));
++	ret = snd_soc_register_component(tas_dev->dev,
++					 &soc_codec_driver_tasdevice,
++					 tas_dai_driver,
++					 ARRAY_SIZE(tas_dai_driver));
+ 	if (ret) {
+ 		dev_err(tas_dev->dev, "%s: codec register error:%d.\n",
+ 			__func__, ret);
+
