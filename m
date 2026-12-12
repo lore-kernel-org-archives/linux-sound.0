@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797031815;
-	b=GkL3SaG4OWQ1ri6D7OkqRKD2/AQ3qph8pN9ATq2eBvervz4a/8BCGDq+MoTkNz9VAP7Q
-	 Y72r/J2Zhe4a5cUxcTNiW2B8FZLqyVFlXSt7nTncTQN4piXBytn8qLqtpVwxeaOsuVj5U
-	 d/Wx+LJrvS3InA4moe7abi9wbE8jHOcQGBGvTYYAO4ElBmzYEPTbu5xTY+TNbsopVbu6y
-	 ONbXE2ehMJsZ0/yV4Qb97uJEK3/Tg8AUdD0NCKZmc5cN6aWHrhjaCDbWkUVk6NCNhseKi
-	 DncFiKjwm0xG3NRh3JIVtV7TCnXdJpk8srONqifO+NQup7uHaK/2kcCgMADoWO+YR0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031815;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:MIME-Version:
-	 X-Received:Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
-	b=oPl/jyCFWhKq70ERQfM+DroeZwl/rSKSqJK6Wkh1p9gWcE3JpFH/0hPQH9lFi/tGKK0W
-	 ZXdCUG1ZW52BuKcUfWOxap3dfP32+/zPNE6MPb7N+WULQFe2DquUFNLSNuDdENnsbQeVQ
-	 6PUbwCpye7TiUIDBgVdud1O3JqKN9/9FH1WqmKFknV4Hk9cJqFOrn/EWlQGnV7gwjc89F
-	 dbOrLB1TsC1Os+X3vb5DRvXH7+amWmEsn8rfY8td1vp6K53ksGY+MuIPZnIK6ZfFci+lO
-	 gcrIYoE9hoy26F8O4bYI+wDFLivWkCJEUk2cz18WyWNuZG2ziLlz+Rwex2d4+zQ2FEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nX+jAkJk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797035045;
+	b=Cx2p3g8SWDbzOtVipp5fRa7zD0gcqqa1d/zRgJG3I+LVYuMo5DtHuHMVbwhKRLoNa2mc
+	 NRCSKj5u3KaP+BUOFtAL6EHL49NIrytYvEGrHIeL6M40LAXhCs+12MwRd7giH514AMdG7
+	 tnGuOkIDh62qYQJYBU6QCxk550hh5mU+Go1MLiIxT02zFvqfX9r0Qb1PYV2IsUB0Kw0eM
+	 NA2VRGrSMY3tYZ9fOQCRqPkvh/C5QRt6VLbpbTo0epzLvvmX/PnfOJ1IhwJE12d/RUmU6
+	 m6tZg+6NwfWgrfhA/vbXGYUVO5LnJ0jttwrrbE5T0CN4OesS1E2ZayaqwxHUnFFmUHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035045;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
+	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
+	bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
+	b=IHI+4l7c/yoXCZaHEzLGbWUyphmp/ph1QfalvBh3ATh8Ko3Eg0h2BOhwtpzL90ZxX37V
+	 W41JaayHJmS5GQRgSnMDB5CRUWkNGPOF4SBQqLuimUJtm38U9wUhoNSkr7jNjfR/gISYo
+	 9m5jxXf92Yl5qZoWK3Iz4A+ja7ivVp9gGaA+s8qBsKD5+8cP1kqv8uhKNggTyEfdUDMUT
+	 bH0dDZ9BDRaHeFexL5yeypdnbs3NaQcw2TUo75/obXz6fLsQnpNbXc7B5RpaR7gFqOXcj
+	 c7CcTt8b3YLgSUT3RAoFRW1OclMNciZ7OhDRnuZYZpkJXdhzaXjtQLNmQ1bvB7VczJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riseup.net;
+	spf=pass smtp.mailfrom=riseup.net;
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b="LGQcnV/p";
+	arc=none smtp.remote-ip=198.252.153.6
+Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD94606A31D
-	for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 23:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42086606A31A;
+	Sat, 12 Dec 2026 00:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42086606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nX+jAkJk
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-677d35fd1d2so1629275d50.1
-        for <linux-sound@vger.kernel.org>; Fri, 11 Dec 2026 15:30:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797031814; cv=none;
-        d=google.com; s=arc-20260327;
-        b=el+5q+7ovauqj44GprTz11rj2YXW5VeczmnFUl1gnK3hpEaoDx2HVb7N5vFb7wShdM
-         h318HaF20RsLtapU/46l9ppAIz62wNrihZzmZI4vENdKuHJv3JixI5IIfqJ/1CevnIfn
-         vEjlNKl6p/k8KSF2n2rrJVsGGiqQyGhbb4vmaEbl2P5cWkXfPNSdzm6/5E17RNNEeI6m
-         PbUO15I9/iKVmEdEyHCxA3qGLFRQRE38KrYHQOiU6t+o4CnPBXFAXA6Z5s48zOF35kzX
-         68LSc/9d4LJ44aE3A4eViAn+4R8JJXqsEh7DMpJCbkM5V+iBZJX0m0Gy3HUPlOrE7y0X
-         4leg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
-        fh=ikFOYs7xly9k7fvPjYJQ68Sc8ee3AfKkQV3kfaFJfHY=;
-        b=ldT+O5zSKZsS5zkp0LPlf60jTTqy93M+w/1wG9dKjrgxBnCSLBdYImBlB1fyEWx2mb
-         +S1Q8QoEA1SFLjIeesbbOhljFGiDwQSr0YvwQIH/YzqE3j+tVJbT+yRntv16DF6fIaTK
-         tHJchByYtvldJ6GkJtbCC1FDwX7U3+DyLTxvbTX/bcuvpK8Rdl0uyy4fJvjhOmWwhoc/
-         b4GtXkl/7TBCXV258YLs1bbQ0/xG/pnw6AfaTpe0wzmIsxyZTYwqqaXGtr0syU8HCafH
-         0OTmUKKwx21UVz+pNRP/A47eeRXBWMXX3UwmhEDgbFMeR7pUV35+55RyjWj0NellN2fo
-         7EiA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797031814; x=1797636614; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
-        b=nX+jAkJkssR08WdHRfmCueCyZN79/Fwl6ifL1WOzrXZhBGz1M3qYu2ku2T0Ckp2vXA
-         XofMO5gMiVK5Xjb6rxDunrvA4SmnljO4sKIR6hOa6AVW1mMFhN5cXeIEoXusNpP/eS9r
-         BNyRbnAOdL0wN9vF1dgvrG/Uvx0PZ5+NOn81XEugjY6oeah9IveIFGSva53JodhBS9xE
-         aw0NXYLMR5WxMTFgNBDFwwADNcGnD/mzFJ4aG5PsDsjTL8HPxfo2AU8MNMZs5MDZti7z
-         ofI93AiqA+6PL7APGhJC1cTvY0g/VKT7ZRSY3jxm3H0guT/Id57k5wbySXA8oVFUmpeT
-         Ow1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797031814; x=1797636614;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yABWsTTeZSqFY+q5ciu/UDkdnOW8RFvlJ+jWw4sqjyc=;
-        b=UnxurMQYwiz4f5i02kOZXzgSz9IgTKNfqjQmzfAxMaEPbaZp2JnXslYjGBSrs6Ftj3
-         wat6JIen1p6txoO+/EHR/lGKIe92c4oI1MkMGVkTyJQVLOyhG3xHQq1s+Bz8R/Mt4nwz
-         I4SCQ7eQ4eUWJB+7PrM7O8VzRus7lApLZbtuoLojXNJ0JEOTIw0Q2POB8knqZC4cPnFD
-         c0K6vJfRhrCGGBqF7GDqPfNAJQXyQwHYfO/fMNsSmzeEntSv4n7PhLMyhLemwlpz0vAg
-         I6n0Z3Qk/2hEi3vPw2j213PROwDA4RcodG8JtwoomA6G2JHFrdNORUcxzwdIq+u4hata
-         ZtLA==
-X-Forwarded-Encrypted: i=1; AL+hErFNXtrGQJYty6lGQsQbRYQtiWEZraYsrd+pITs2mTc15VEZsOa5WBcin5kPXTJHEoJuK9xhlHNV06I3bA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPkYyBXknwQ5nFsEL8+AnN2wXJTww7Ccv41TVNoS5UfB5QqXyU
-	C+Jq1uJtJk8z6o2X411RKJg9ztbcIokNYGC1jQrJpJP0jlf8lcv0NuBRsTxheAo3lM2zh7F9Xcx
-	qU+5YXePqb+xrXIW0y/HweMNmCF6qhHY=
-X-Gm-Gg: AZFdTZco44D4YTYc7QaI9TxR7LiWxJbLv53AFRUoUcKZFh0dK9aF8tFtngcmPQbsW6p
-	hFP61YI6WvwM640oTxbJeDk/GcW8r1lnphkqPSrUGkeeemChx2bddsE41kPhmuUG3I7aXe0FIdS
-	Oj/+U2P1rJFBpgMtzEeTm98CFFrp4O+5mdhDTTftmFvOHBpuIn7iTwN9kJao84W7MLQHTMMxFNR
-	ZvJZHcZxHiNWWbfu/0omWaBptgaT85LY3wazAPokbnRvYFAxJgPqeSmeRIaCpT/7Siolhy+TTRL
-	QxEr1UJe4GTtKsz+mwM0eSpT8SrEtWIs8EKh3fwzwAT3xAaulWHF/fkfqawRxMjEdCuVbvLT+aj
-	YBbE09hBR8x86K5HBEaO2oYfx1vpEixYKATNjKlNS/jCtW1QBgE7EROvY12n+aFPAo+aORc36IN
-	Ri
+	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=LGQcnV/p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
+	t=1797035039; bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
+	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
+	b=LGQcnV/pROsn7hVzGOckOJl9NVJ0NjAlBw5StLFRC74d0Pn2wMGv4uhu7xj1RfwuH
+	 3jlldD3sIaOETUu4tAqQNkzzj/sG4SRTt8tP6uC+oPUltUBUew2J9QK20BsuBJJ7Dp
+	 k9CR+AEliz+n9H2rD9mfoAniFrwk6IK2m4+i/f8Y=
+Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jmRy72cQpz9s6j;
+	Sat, 12 Dec 2026 00:23:59 +0000 (UTC)
+X-Riseup-User-ID: E3ED730D3B72044FEC35B0FA84827B02DC49B6C06F5E6E1414A05DAAFC0D6383
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jmRy551hBz1xs2;
+	Sat, 12 Dec 2026 00:23:57 +0000 (UTC)
+Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
+Date: Sat, 12 Dec 2026 00:23:49 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,79 +60,201 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:690e:1489:b0:67d:9fef:d61a with SMTP id
- 956f58d0204a3-6804fee071emr2271380d50.8.1797031813804; Fri, 11 Dec 2026
- 15:30:13 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 11 Dec 2026 18:30:12 -0500
-From: Otto Corley <otto.corleyiv@gmail.com>
-Date: Fri, 11 Dec 2026 18:30:12 -0500
-X-Gm-Features: Aa3M54pBQJ-KBQkKugn0hH82B35by-NRETYYvut2pCz8t8l9jW--H3EaA-Vv7zI
-Message-ID: <CAMfySaFu-fppGfQL8P47P=Xo5MQaXXREkzQUa5J2CbOu5oTvjA@mail.gmail.com>
-Subject: [PATCH] soundwire: dmi-quirks: add ADR remap for Surface Laptop 7
- (Intel, SKU 2108)
-To: vkoul@kernel.org, yung-chuan.liao@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+ <axlCcWKwd2vSnWhe@opensource.cirrus.com>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Content-Language: en-US
+From: Rafael Diniz <rafael@riseup.net>
+Autocrypt: addr=rafael@riseup.net; keydata=
+ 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
+In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------XoUzjRz1Vw0YY0X2RmhEPX1F"
 
-The Microsoft Surface Laptop 7th Edition with Intel (SKU
-Surface_Laptop_7th_Edition_With_Intel_For_Business_2108) describes its
-single physical RT1320 amplifier twice on link 0, as two _ADR entries
-differing only in SDCA class id and sharing the same unique id. Only
-the class 1 entry enumerates; the class 0 entry is a ghost whose
-SmartMic endpoint collides with the real one, so sof_sdw fails to
-probe with a duplicate SDW0-Capture-SmartMic stream (-EEXIST) and no
-sound card registers.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F
+Content-Type: multipart/mixed; boundary="------------BIDnWBzr3Ruxj3b4ukDDRUhG";
+ protected-headers="v1"; hp="clear"
+Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
+Date: Sat, 12 Dec 2026 00:23:49 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: ckeepax@opensource.cirrus.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+ <axlCcWKwd2vSnWhe@opensource.cirrus.com>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+ <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Content-Language: en-US
+From: Rafael Diniz <rafael@riseup.net>
+Autocrypt: addr=rafael@riseup.net; keydata=
+ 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
+In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
 
-Mirror the existing Surface Pro 11 (Intel) remap (commit
-d32e04c05234) for the SKU of this model: remap the ghost _ADR
-0x000030025d132000 to 0.
+--------------BIDnWBzr3Ruxj3b4ukDDRUhG
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Tested on a Surface Laptop for Business 7th Edition with Intel
-(SKU 2108) with a 7.3-based kernel: the ghost device no longer
-enumerates, the sof-soundwire card registers, and Speaker,
-Headphones, HDMI and Mic all work.
+T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTI6MjA6MTdQTSArMDAwMCwgTWFyayBCcm93biB3
+cm90ZToNCj4gT24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTE6NTg6NDFBTSArMDAwMCwgQ2hh
+cmxlcyBLZWVwYXggd3JvdGU6DQo+DQo+ID4gUHJvYmFibHkgYSBiaXQgb2YgYSBxdWVzdGlv
+biBpZiBvbmUgd2FudHMgdGhlIGNvbnZlcnRlcnMgdG8gcG93ZXINCj4gPiB1cCBpbiB0aGF0
+IGNhc2UgYXMgd2VsbCwgc2luY2UgSSBndWVzcyBpdCBtaWdodCB3ZWxsIG1ha2Ugc2Vuc2UN
+Cj4gPiB0byBzdGFydCBhIGNhcHR1cmUgZnJvbSB0aGUgbGluZSBieXBhc3MgY2FzZS4NCj4N
+Cj4gPiBJbiB3aGljaCBjYXNlIHRoZSBDb252ZXJ0ZXJzIFBvd2VyIHdpZGdldCBwcm9iYWJs
+eSBuZWVkcyBsaW5rZWQNCj4gPiB0byBPdXRwdXQgTWl4ZXIgdG9vLiBCdXQgbGV0IG1lIGtu
+b3cgd2hhdCB5b3UgdGhpbmsuDQo+DQo+IEkgZG9uJ3Qgc3VwZXIgY2FyZSBidXQgdGhlIGNh
+cHR1cmUgYW5kIGJ5cGFzcyBjYXNlIGRvZXMgc291bmQgbGlrZSBhDQo+IHBsYXVzaWJsZSB0
+aGluZyB5b3UgbWlnaHQgd2FudCB0byBkbyAocmVjb3JkIGFuZCBtb25pdG9yKS4NCg0KVGhh
+bmtzIENoYXJsZXMsIHRoaXMgd29ya3MgaGVyZSBhbmQgaXMgbXVjaCBzaW1wbGVyIHRoYW4g
+bXkgdjYsIHNvDQpwbGVhc2UgZHJvcCB2NiBpbiBmYXZvdXIgb2YgdGhpcyBwYXRjaC4NCg0K
+SSB0ZXN0ZWQgaXQgdGhlIHNhbWUgd2F5IGFzIHY2LCBvbiB0aGUgQXVkaW9JbmplY3RvciBj
+YXJkIChjb2RlYyBhcw0KY2xvY2sgcHJvdmlkZXIsIDk2IGtIeiwgUzMyX0xFKTogYSByZWdp
+c3RlciB0cmFjZSwgdGhlbiAzMCByZXN0YXJ0cw0Kb2Ygb3VyIGRhZW1vbiwgYnVpbHQgd2l0
+aG91dCBpdHMgdXNlci1zcGFjZSB3b3JrYXJvdW5kLiBBbGwgMzAgaGVhcmQNCnRoZSB0ZXN0
+IHRyYW5zbWlzc2lvbiwgZXZlcnkgZnJhbWUgb2YgaXQuDQoNClRoZSB3cml0ZXMgdG8gUjYg
+YW5kIFI5LCBzdGFydGluZyBmcm9tIFI2ID0gN2U6DQoNCiAgIGNhcHR1cmUgYWxvbmU6ICBS
+NiA1ZSAoT1NDKSwgNTIgKEFEQywgREFDKSwgUjkgMQ0KICAgICAgICAgICBlbmRzOiAgIFI5
+IDAsIFI2IDVlLCA3ZQ0KICAgcGxheWJhY2sgYWxvbmU6IFI2IDVlLCA1MiwgUjkgMSwgUjYg
+NDIgKE9VVFBEKQ0KICAgICAgICAgICBlbmRzOiAgIFI2IDUyLCBSOSAwLCBSNiA1ZSwgN2UN
+CiAgIGEgc2Vjb25kIHN0cmVhbSBzdGFydGluZyBvciBzdG9wcGluZyB1bmRlciB0aGUgZmly
+c3Q6IG5vIHdyaXRlcw0KICAgYnlwYXNzIGFsb25lOiAgIFI2IDZlIChPVVRQRCkgYW5kIGJh
+Y2ssIFI5IHVudG91Y2hlZA0KDQpUaGUgbGluZSBpbnB1dCBpcyBuZXZlciBwb3dlcmVkIGRv
+d24gb24gdGhpcyBjYXJkICh0aGUgbWFjaGluZSBkcml2ZXINCmluIHRoZSBSYXNwYmVycnkg
+UGkgdHJlZSBoYXMgaXRzIExpbmUgSW4gcm91dGUgdGhlIHdyb25nIHdheSByb3VuZCksIHNv
+DQp0aGUgdHJhY2UgY2FuJ3Qgc2hvdyBMSU5FSU5QRCwgYW5kIHRoZSBtaWMgd2Fzbid0IHNl
+bGVjdGVkLiBGcm9tIHRoZQ0KY29kZSBib3RoIGFyZSB3cml0dGVuIGluIHRoZSBzYW1lIFI2
+IHdyaXRlIGFzIEFEQ1BEL0RBQ1BELCBiZWZvcmUNCkFDVElWRSwgd2hpY2ggaXMgd2hhdCB3
+ZSB3YW50Lg0KDQpSZWNvcmQgYW5kIG1vbml0b3IgYWxyZWFkeSB3b3JrcyB3aXRoIHRoZSBw
+YXRjaCBhcyBpdCBpcy4gV2l0aCB0aGUNCmJ5cGFzcyBvbiwgYSBjYXB0dXJlIHdyaXRlcyBS
+NiA0ZSAoT1NDKSwgNDIgKEFEQywgREFDKSwgdGhlbiBSOSAxLCBhbmQNCnRha2VzIHRoZW0g
+ZG93biBpbiByZXZlcnNlIHdoZW4gaXQgc3RvcHMsIGxlYXZpbmcgdGhlIG91dHB1dHMgdXAu
+DQpUdXJuaW5nIHRoZSBieXBhc3Mgb24gYW5kIG9mZiB1bmRlciBhIHJ1bm5pbmcgY2FwdHVy
+ZSB3cml0ZXMgT1VUUEQNCm9ubHkuDQoNClNvIEknZCBsZWF2ZSB0aGUgcm91dGVzIGFzIHRo
+ZXkgYXJlLiBUaGUgYnlwYXNzIGlzIGFuYWxvZyBhbmQgZG9lc24ndA0KbmVlZCB0aGUgaW50
+ZXJmYWNlOyB0aGUgZHJpdmVyIG5ldmVyIHNldCBBQ1RJVkUgZm9yIGl0IGJlZm9yZSBlaXRo
+ZXIuDQpMaW5raW5nIEFDVElWRSBhbG9uZSB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJy
+aW5nIGJhY2sgdGhlIHByb2JsZW0NCnRoaXMgcGF0Y2ggZml4ZXM6IHdpdGggdGhlIGJ5cGFz
+cyBvbiwgQUNUSVZFIHdvdWxkIGJlIHNldCB3aGlsZSB0aGUNCmNvbnZlcnRlcnMgYXJlIGRv
+d24sIGFuZCBhIGNhcHR1cmUgc3RhcnRlZCBsYXRlciB3b3VsZCBwb3dlciB0aGUgQURDDQph
+bmQgREFDIHdpdGggQUNUSVZFIGFscmVhZHkgc2V0LiBMaW5raW5nIGJvdGggQUNUSVZFIGFu
+ZCBDb252ZXJ0ZXJzDQpQb3dlciB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJlIGNvcnJl
+Y3QsIGJ1dCBpdCBrZWVwcyBib3RoDQpjb252ZXJ0ZXJzIHBvd2VyZWQgd2hlbmV2ZXIgb25s
+eSB0aGUgYnlwYXNzIGlzIGluIHVzZSwgYW5kIGEgY2FwdHVyZQ0KYnJpbmdzIHRoZW0gdXAg
+aW4gdGhlIHJpZ2h0IG9yZGVyIGFueXdheS4NCg0KVGVzdGVkLWJ5OiBSYWZhZWwgRGluaXog
+PHJhZmFlbEByaXNldXAubmV0Pg0KDQpUaGFua3MsDQpSYWZhZWwNCg==
 
-Signed-off-by: Otto Corley <otto.corleyiv@gmail.com>
----
---- a/drivers/soundwire/dmi-quirks.c
-+++ b/drivers/soundwire/dmi-quirks.c
-@@ -111,6 +111,23 @@
- 	{}
- };
+--------------BIDnWBzr3Ruxj3b4ukDDRUhG--
 
-+/*
-+ * The Microsoft Surface Laptop 7th Edition with Intel describes its single
-+ * physical RT1320 amplifier twice on link 0, as two _ADR entries differing
-+ * only in SDCA class id and sharing the same unique id. Only the class 1
-+ * entry enumerates; the class 0 entry is a ghost. Mirrors the upstream
-+ * Surface Pro 11 (Intel) entry (commit d32e04c05234), keyed on this model's
-+ * product SKU.
-+ */
-+static const struct adr_remap microsoft_sl7_intel[] = {
-+	/* ghost rt1320 on link0 */
-+	{
-+		0x000030025d132000ull,
-+		0x0000000000000000ull
-+	},
-+	{}
-+};
-+
- static const struct dmi_system_id adr_remap_quirk_table[] = {
- 	/* TGL devices */
- 	{
-@@ -235,6 +252,15 @@
- 		},
- 		.driver_data = (void *)ghost_realtek,
- 	},
-+	/* LNL devices */
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_SKU,
-+					"Surface_Laptop_7th_Edition_With_Intel_For_Business_2108")
-+		},
-+		.driver_data = (void *)microsoft_sl7_intel,
-+	},
- 	{}
- };
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsclBYFAwAAAAAACgkQosoy7GG8Tlzt
+hQ/+JEQ1deGFKXmkVCF5V3FZUz7pebfzhkf5SYAkTmnZcafcxGspH10EfQy6F5P4e4DlTk/4PoJx
+3fkj0V17IH8pwFoWuB9NVKCNcv1DoDNhtQPrbpDgUFQX9Tih71Dc83eq9XGvVxmXC+s/RolCl0d5
+C+s8E+jreM/DNqyy5Fq3p2MtSYWDJQjIYwtExiDI1R3GlTcG90GQymKOAs9xQAgFbsr0hRjm4mph
+rJd9gvJZP5wsmS2jAbePcxQFmvOgvw7FcybFOW2kO2yaTe+doQ7lzLyuplZByV+XB+gGvNkO4uKr
+UlmZkmJ8WVOu9IK770ZYnah9O2Tm+DkPbuqvBv3L6ZoJNKHj3LQKSXIfaN35DU/skG/dotJa5M+/
+3bSoKu3mcOAl+rITS6KMZnynIT9IuZXTgChY0NZBm8smI/5NnhZiN44DU2Ma5QY2hXoE6I+V2hJM
+/gs2SGLpleQ0R4SzQNoUfmTnsCYcedksE7Vl6TkywyE/AzBoan4Fa8nQy9x0NQNgx7sfKGLv2iFv
+WR0dz2XpWBD6nxd5CaYlQz/aAU4j95iIGVGadx3NprT8AWDr/lmPXK2hGbtqrhbIbf6rqyGPWsNO
+ogFbKGde8JET/EISzkDPF0wUSPv670FqsomqY0shMv2vpIyqkZ7OF/mF7gMgmSz0bkQI0Phh+XSP
+UCM=
+=vvqM
+-----END PGP SIGNATURE-----
+
+--------------XoUzjRz1Vw0YY0X2RmhEPX1F--
