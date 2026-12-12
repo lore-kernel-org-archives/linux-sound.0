@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797070335;
-	b=fEGniDj7TS8wHb8BbmXkBQUPtqSXY4dYFvooRU+jCPqpfUhQqXoHBwaJoP+D3zJNfTga
-	 WKRQaq/BaMy4bYA5PuLn18ajW58jFBQvGW75J6fj+iUROiNEMHGZTaMskL7LlmuLUAKZv
-	 O8ssVSAa0vEMBzKNWUfevD05pBlXKUKVglCgnK36ioqhN59o0Qq8+Z9ZkJd1t43+DYSJC
-	 E9RV4LDJwPjl7MgUUD+WyoiBnDBRYajjFlY1nH44p7l07/uoOu0/DbTQxQ7q+A8zZVMup
-	 /1DUKssKaEi4dCANKPzEcgfBm1tS2U6MiQqRkG95Mh/Dqsr1XwAVrUgyKZzLGVdHOnQ==
+	b=ls0Hn6DLj70nb9qV+YnLja8ke2f6pbWvACpd/vJPTfTdTQxf70D5lCbY36C3XC4Y4zi7
+	 8uGvLLDlqSnezcHS2GTX+x0XZYl0UyAxOKPO3FhL5GkMWJSHGhZ8k7g9HaQyhBExTkttY
+	 iGMQntBKmtPvmLxs7m/Tdw8iAUxskJVrQ9FWJQPo+jDmmow4hCrq/DFsjbrv/FjmhiTKe
+	 PDyFlXy/1/cgYrZxV8XF1DZ4OflFLQuzvsgHDBb8BjgTPjCgejqRf8pylnefR8QUhx1c+
+	 F9JoGSCV/Mj7sQ+nRzxuT8j70JFgP5fcN409t2SseTrIR/bXCETcoMJ7BMC3UNdxiNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797070335;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mcF5RvxHMqTXD/4rlS9ua5z68vS6P9cRMCrznKUawEY=;
-	b=05kDbcxqDU05GuBj0G25q0e/9X1rhK+49F1FVUYHU2UwDMtNSiNNtCWDNpUfKszX/KXH
-	 3TyRD7VzGQIY743GYUOoJPyk/eJZN10EhFcrC/QFAgjnYmRvktKR6NIfp80QXU4Ee6XFU
-	 QT0x/cGtf4AAFWgn9KZQwggROabSMlBIQ4g1Jax3GE0eIzggfv44mOtI5LMPgimbuPc4h
-	 NsvCCoFQQCfJj8spO8o51MbA8Ig+czKAAlwenQeKE2pc/APIxCAPMYjLgcRnr5i1HWKsA
-	 IhAO5Pmz968yth+DW/El42kFG589Q9SJZz2dyvxd2X5AEnV46mgS/dCnDzJyTgdfwAQ==
+	bh=l9hYGHHpG3KcSF4xpdIooe69GbPQWGfSRsfuJbT1Fr8=;
+	b=A1x6uAvFLmuxtD3ygdqaYG0CLzCaT9EjgcLo3ZWx149XTqeSiwu/Ugovw/ULvbtsox4h
+	 57qJV3lmsMy8z4IiUMDCU9IiM7fO8cinVBsQyPjvBxkFbtWvjzE4Jb/Y0MSwbvA43YVHX
+	 neRIG7KlQVSuktmaFzAKciE6ZjQu5lZ0t43Ge13+GTPGXaOfavMsczAhOhgLiFKqXTtcq
+	 lVSAhhufQL1J4Bbn69GNkpvHZp3txHe5j//2fq8v0M7qjOM1KpdmLPM37o+dK40C7KKXr
+	 LcRogjszYtgBodcm1wPPwKOK4T3K1e9MFOXIqTconCMPxbfpzQ8Zew/a+KA6ylcz5jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbucfPoQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2qFinJA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B81606A6AA;
-	Sat, 12 Dec 2026 10:12:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727F8606A6B4;
+	Sat, 12 Dec 2026 10:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbucfPoQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2qFinJA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797070334;
-	b=xBkv1bK6R4nH4WP+2LcL5OOk5ZCodk/uQWDO/MoxFq5rJyOPbtlIFJHJolOKW7dQqQHY
-	 GquLQvN8iKdrSD/Fk00cxUkd91pYcDYqNdNPpLLwep/yX8QWjXeFTeUBRzg3mmeiGmDgQ
-	 2Cx4fnOISE6br4SO27Lj7TToD5j2PFPMXwDWV/32iEoaucbHIsF3ueOw/JWoV/sSEZG40
-	 scQoHhjCe4PVbBpGi2e0RxN6utJ7yEed1NnN84N7RP147EjQEGFEI4dm0qbXcfiIkWMlc
-	 XyOxLK/rvvaqiGjydyeA3ZJVSK5/1ZWrA8Khqn5jDzZpWKp+8qb18vv7ZyqZcK8O7zg==
+	t=1797070335;
+	b=yD/1IYJKzYwz8dfPcWg/GwgPXf/K2sV5Hda3y63yDEwUewVsnUkB1Rz9kM0rq600XtKH
+	 63lA6v7peLcv9NL8PyaPJoT4l27trqoqdB48d21HXfgMwWhjP12XVRQWoG9fhu06MOVaz
+	 VAjLlfcVYzdyMau8jGuUFhPth7OG1uq4UAkEI3sQ2aBsHvix+9meE9AV1iudVeIi+1i/r
+	 jbYwwCpCcijPkDiNOBwKMXLBYAfrz6l4HAtyo7hfoeZbzsNk3B8fD3OU7zKxpIEXZYaTE
+	 QwJ+yfTl43+BJx+zRR909vSVkroF8lHJfl9GOVcR/ELty+b/rYolMI1eQBQ2ZdXGdyA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797070334;
+	c=relaxed/relaxed; t=1797070335;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mcF5RvxHMqTXD/4rlS9ua5z68vS6P9cRMCrznKUawEY=;
-	b=RG+bcwrIvWfy5YHz3NfSSNM0fPPXmTF0w0b/zawa55f65q5BmgRuV60QlihCI3XWL7oN
-	 N2nUjNOA69I7VHEgsjIv6janDeDuSIBDT6p6rfmOD37u4j7+npSb8rg4K+US3MEYmVr7M
-	 BlHFKZngrqSFAMI6i5JEg5L1hO0HJOy9ogC3uOzvsBk6CpgLRSpq8aTMIaq4YHpP9Idlf
-	 QGW2G65UlXpSmMLI6cEYAWljXipTlavjHLofkgl4WdVa7x+kfkuF14LELnKFSzGvurt6M
-	 J0mx5S5b1LTrs+xZ6Rj5F7Jpvkoz7c4V/P36+xVT86t+NiwdGoxqg3NSzs5s942KwkQ==
+	bh=l9hYGHHpG3KcSF4xpdIooe69GbPQWGfSRsfuJbT1Fr8=;
+	b=JKaZbogDIVtHecKlEtw/d6p0WxV4ON7psn0P3ZqLLnJscoBEUg/rnM/AImDlHVoyQu4L
+	 yuT/b4M1fjF9+6ElTZHFbDFQMbw9p+M1SuK9aKw3hY4DzFFc5isn8A/Qup98tK723pP28
+	 VxwQEMw6zJMuDdF4OuKkib3ZCIs1E0fxzMHCV0/W/cf6yMMyhhs4YZo1QAbE4JWGrcmce
+	 jsk8GZ8TklIvxSEJj+UK/RMumBqSDSYr7LQbD7obegTb81FMe6/7dsF+Dqe5VUP1acmWS
+	 QpmO6KxoHNSEVU7gvqYoiyk820dMmnAzoXpzMuW+xYKvepTVZxerqtVgLVkykObD00g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10D271F0156C;
-	Sat, 12 Dec 2026 10:12:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D423F1F0156D;
+	Sat, 12 Dec 2026 10:12:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070334;
-	bh=mcF5RvxHMqTXD/4rlS9ua5z68vS6P9cRMCrznKUawEY=;
+	s=k20260515; t=1797070335;
+	bh=l9hYGHHpG3KcSF4xpdIooe69GbPQWGfSRsfuJbT1Fr8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QbucfPoQnk0TQLnf4luamsuIrZUhxeIBeopSbaf6L+A6JJqt6d6/YIQZKuxN41ZO9
-	 X6vVe3TByq5k29tIgxR7WtScPbR1zVP6rEBcvcobK9Y3Krk+gRv453RhMjzHC6dwBb
-	 bCFJ2LysR+dzXfS4xNgpGBuYnV+vzFToFiBOXgQcEkN+z5eUDQZI+L4NrBQxkCtzKi
-	 7b7v23VW+lTwXNC2xBhoBnRLH3llrHf11Cy+U8DNVvr1nJe4YSr//Qgs8si+dDgF0I
-	 4PmD3Dx8lPk1sJa5VMmCaxFsrchKRFbFGEqwG3G+QtAIFNf2pazrAC8G/XIcqf72AN
-	 X3MY5n+JNCPJg==
+	b=e2qFinJA8ro3ftcARpo9e+5cOT8vUUeD+Cqp5a6mwMhIXu30RFI0yd6rdSLXfedcj
+	 bD+Fdve0ZzPm0Lt1b8lEaPlitYoMql0yooA8fJ3ney24h/6qksVhTL2+sUsTYRzekV
+	 xJDVBqsPUQn4bkixTWzEVZXRSzVTI/76BzkYZ/kTWM++BAjmbpK009VPzzlzGXsQfX
+	 nhENX+eRMD9bzW8q+/MHjQqRQYP5hGgdJaFrg+TlHdIWmY1h/H9CGDdFWS9iGFD0IE
+	 0EV8T/x8l7oUEEOs8KVRLJJzlrD44aPdhGj4qHhORz4Ea7WAt5mD89aNkL4xLlExEN
+	 lkEXjt9YQsu0g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7250552DE4;
+	by lkml.kernel.org (Postfix) with ESMTP id 4252952DE0;
 	Sat, 12 Dec 2026 10:12:11 +0000 (UTC)
 From: Andrei Aleksandrov via B4 Relay <devnull+aladex.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 11:12:12 +0100
-Subject: [PATCH v6 3/3] ALSA: usb-audio: Handle the EPOS GSX 1000 v2 volume
- ring in the driver
+Date: Sat, 12 Dec 2026 11:12:11 +0100
+Subject: [PATCH v6 2/3] ALSA: usb-audio: Add Windows volume scale quirk for
+ EPOS GSX 1000 v2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-gsx1000-v6-3-70a833d73e24@gmail.com>
+Message-Id: <20261212-gsx1000-v6-2-70a833d73e24@gmail.com>
 References: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
 In-Reply-To: <20261212-gsx1000-v6-0-70a833d73e24@gmail.com>
 To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
@@ -92,11 +92,11 @@ Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
  linux-input@vger.kernel.org, linux-sound@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Andrei Aleksandrov <aladex@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797070329; l=8848;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797070329; l=10723;
  i=aladex@gmail.com; s=20261127; h=from:subject:message-id;
- bh=tyam/m6lCL4NhZOZEmqwuTShx6QRUJtntoB61eEXPig=;
- b=UXclZuBA7KEX9u2NutG53lVAik+aXfIS5A0x9z/8f0N6zhLNQaizt507Ecin56OGXZ2Amv4jW
- uPyakhNz2+4APRgSo3gS7ssOPF39EtL6+LaDM/F/tB+Cq/A1N84aMlK
+ bh=eVeRUsqhg23RXHose9YDAJ7ux2DkOQEvcjGKh3QDXFM=;
+ b=Z+g4lRbcXGw2gsc/58DuJxwyd8VkIXNewLWZceq6ZdbSRbSUCRQ3lwPOUBPhAZ5dPqNRzOEIb
+ FfloIFgGNZyD66cHQB47YXzWXNA0F1p+6JD/p7ZWbNShC1/MjV/vqAo
 X-Developer-Key: i=aladex@gmail.com; a=ed25519;
  pk=BRFQEVGQ1X027TItMW+SIsAtbYscopzlk1EJT8Girkg=
 X-Endpoint-Received: by B4 Relay for aladex@gmail.com/20261127 with
@@ -107,239 +107,310 @@ Content-Transfer-Encoding: 7bit
 
 From: Andrei Aleksandrov <aladex@gmail.com>
 
-The volume ring of the GSX 1000 v2 is an encoder that does not report
-its direction. The device sends HID Vol+/Vol- (consumer usages 0xe9 and
-0xea, report 2 on interface 5) until the volume the host writes to FU 12
-matches the ring position, one event per detent. Windows answers every
-event with a 2 % step on its volume scale; the device compares the
-written value with 1/256 dB precision and stops asking once it matches.
+The EPOS / Sennheiser GSX 1000 v2 (1395:00b1) is a UAC1 device whose game
+output volume lives in Feature Unit 12 on interface 3. The descriptor
+claims -74..0 dB with 1 dB resolution, but the device expects the volume
+in the finer steps that the Windows inbox driver writes: Windows maps its
+0..100 % scale to fractional dB values (raw = trunc(dB * 256)) and writes
+them to channels 1 and 2, leaving the master channel alone. The number on
+the device display is derived from that value and shows the Windows
+percent.
 
-On Linux these events reach the desktop as global KEY_VOLUMEUP and
-KEY_VOLUMEDOWN, the desktop applies its own step size (5 % by default in
-KDE), the result does not match the ring, and the device keeps
-correcting: the volume oscillates or runs away. Existing workarounds
-remap the keys to "reserved" in hwdb, which disables the ring.
+With the stock 1 dB control the device never sees the value it expects.
+The display drifts from the desktop volume, and the volume ring (which
+sends HID Vol+/Vol- until the host volume matches the ring position, see
+the next patch) keeps correcting forever.
 
-Register an input handler that filters KEY_VOLUMEUP/KEY_VOLUMEDOWN only
-from input devices whose parent is this USB device, so another keyboard
-or another GSX is not affected. Each press steps the control added in the
-previous patch by 2, as Windows does, and notifies user space; the
-device then sees the expected value, and the ring and the display stay
-in sync. The step runs in a work item because the filter is called in
-atomic context and the USB write sleeps. The work runs on the freezable
-workqueue, so it does not race with system suspend and resume, and keeps
-the device awake with a runtime PM reference on the control interface
-rather than through chip->active, which probe and resume raise without
-taking one. On disconnect the handler is unregistered right away, even
-if user space keeps the card open.
+Replace the FU 12 volume with a single 0..100 control that writes the
+exact Windows value to channels 1 and 2. The table was measured with
+USBPcap from a 0 -> 100 -> 0 sweep on Windows; up and down produced the
+same 101 values. The value is written again on probe and on resume,
+because the device falls back to -1 dB on reconnect.
 
-Tested with a GSX 1000 v2 (firmware 2.13) on PipeWire/KDE: slow and fast
-turns in both directions, 0 -> 100 % by the ring, slider changes,
-unplug/replug and suspend/resume (the desktop volume is restored on the
-device).
-usbmon shows one SET_CUR pair per detent and no reversals, as in the
-Windows captures.
+The control has a DB_RANGE TLV fitted to the table, within 0.13 dB of the
+written value at every step. alsa-lib accepts at most 256 bytes for a
+DB_RANGE, so it has 10 linear segments rather than one item per step.
 
+Captures and the decoded protocol:
 Link: https://github.com/Aladex/epos-gsx
+
 Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
 ---
- sound/usb/mixer_quirks.c | 153 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 153 insertions(+)
+ sound/usb/mixer_maps.c   |  11 +++
+ sound/usb/mixer_quirks.c | 224 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 235 insertions(+)
 
+diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
+index 9218ca6314ad..7db0de3e55b1 100644
+--- a/sound/usb/mixer_maps.c
++++ b/sound/usb/mixer_maps.c
+@@ -566,6 +566,12 @@ static const struct usbmix_name_map avermedia_gc553pro_map[] = {
+  * Control map entries
+  */
+ 
++/* EPOS GSX 1000 v2: FU 12 volume is provided by a mixer quirk */
++static const struct usbmix_name_map epos_gsx1000_map[] = {
++	{ 12, NULL, UAC_FU_VOLUME },
++	{ 0 }
++};
++
+ static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
+ 	{
+ 		.id = USB_ID(0x041e, 0x3000),
+@@ -799,6 +805,11 @@ static const struct usbmix_ctl_map usbmix_ctl_maps[] = {
+ 		.id = USB_ID(0x1532, 0x0552),
+ 		.map = razer_barracuda_x_2_4_map,
+ 	},
++	{
++		/* EPOS GSX 1000 v2 */
++		.id = USB_ID(0x1395, 0x00b1),
++		.map = epos_gsx1000_map,
++	},
+ 	{
+ 		/* Sennheiser Communications Headset [PC 8] */
+ 		.id = USB_ID(0x1395, 0x0025),
 diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index 538e4e2267d5..ac608e3f6aaa 100644
+index cfd6549c1a65..538e4e2267d5 100644
 --- a/sound/usb/mixer_quirks.c
 +++ b/sound/usb/mixer_quirks.c
-@@ -4705,11 +4705,18 @@ static const DECLARE_TLV_DB_RANGE(snd_gsx1000_vol_tlv,
- 	74, 100, TLV_DB_SCALE_ITEM(-442, 17, 0),
- );
- 
-+#define SND_GSX1000_RING_STEP	2	/* one ring detent, as on Windows */
-+
- struct snd_gsx1000_vol {
- 	struct usb_mixer_elem_list list;	/* kctl private data */
- 	struct mutex lock;			/* serializes value and USB writes */
- 	unsigned int value;			/* 0..SND_GSX1000_VOL_STEPS */
- 	bool synced;				/* the device holds value */
-+	struct work_struct ring_work;
-+	atomic_t ring_delta;
-+	struct input_handler ih;
-+	struct input_device_id id_table[2];
-+	bool ih_registered;
- };
- 
- #define to_gsx1000_vol(l)	container_of(l, struct snd_gsx1000_vol, list)
-@@ -4829,10 +4836,150 @@ static const struct snd_kcontrol_new snd_gsx1000_vol_control = {
- 	.tlv = { .p = snd_gsx1000_vol_tlv },
- };
- 
-+/*
-+ * The ring keeps sending Vol+/Vol- until the host volume matches the ring
-+ * position, one detent per event.  Answer these requests here instead of
-+ * passing them on as global volume keys, so the desktop does not apply its
-+ * own step size to them and only this card is affected.
-+ */
-+static void snd_gsx1000_ring_work(struct work_struct *work)
-+{
-+	struct snd_gsx1000_vol *vol =
-+		container_of(work, struct snd_gsx1000_vol, ring_work);
-+	struct snd_usb_audio *chip = vol->list.mixer->chip;
-+	int delta = atomic_xchg(&vol->ring_delta, 0);
-+	struct usb_interface *intf;
-+	int value, changed, err;
-+
-+	if (!delta || atomic_read(&chip->shutdown))
-+		return;
-+
-+	/*
-+	 * Keep the device awake through its own control interface instead of
-+	 * snd_usb_lock: this work is not synchronized with probe and resume,
-+	 * which raise chip->active without taking runtime PM references, so
-+	 * snd_usb_autoresume() could pair with a put it never got.  Removal
-+	 * cancels the work before the mixer goes away.
-+	 */
-+	intf = usb_ifnum_to_if(chip->dev, SND_GSX1000_CTRL_IFNUM);
-+	if (!intf)
-+		return;
-+	err = usb_autopm_get_interface(intf);
-+	if (err < 0)
-+		return;
-+
-+	scoped_guard(mutex, &vol->lock) {
-+		value = clamp_t(int, vol->value + delta * SND_GSX1000_RING_STEP,
-+				0, SND_GSX1000_VOL_STEPS);
-+		changed = __snd_gsx1000_vol_set(vol, value);
-+	}
-+	usb_autopm_put_interface(intf);
-+
-+	if (changed > 0)
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &vol->list.kctl->id);
-+}
-+
-+#if IS_REACHABLE(CONFIG_INPUT)
-+static bool snd_gsx1000_ih_filter(struct input_handle *handle,
-+				  unsigned int type, unsigned int code,
-+				  int value)
-+{
-+	struct snd_gsx1000_vol *vol =
-+		container_of(handle->handler, struct snd_gsx1000_vol, ih);
-+
-+	if (type != EV_KEY ||
-+	    (code != KEY_VOLUMEUP && code != KEY_VOLUMEDOWN))
-+		return false;
-+
-+	/* Act on presses only; swallow releases and repeats as well */
-+	if (value == 1) {
-+		atomic_add(code == KEY_VOLUMEUP ? 1 : -1, &vol->ring_delta);
-+		/* Freezable, so it does not run across system suspend/resume */
-+		queue_work(system_freezable_wq, &vol->ring_work);
-+	}
-+	return true;
-+}
-+
-+static bool snd_gsx1000_ih_match(struct input_handler *handler,
-+				 struct input_dev *dev)
-+{
-+	struct snd_gsx1000_vol *vol =
-+		container_of(handler, struct snd_gsx1000_vol, ih);
-+	struct usb_device *snd_dev = vol->list.mixer->chip->dev;
-+	struct device *parent;
-+
-+	/* Only the HID interface of this very card, not an identical one */
-+	for (parent = dev->dev.parent; parent; parent = parent->parent) {
-+		if (parent == &snd_dev->dev)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void snd_gsx1000_ih_register(struct snd_gsx1000_vol *vol)
-+{
-+	struct usb_mixer_interface *mixer = vol->list.mixer;
-+	struct input_device_id *id = &vol->id_table[0];
-+	int err;
-+
-+	id->flags = INPUT_DEVICE_ID_MATCH_VENDOR | INPUT_DEVICE_ID_MATCH_PRODUCT |
-+		    INPUT_DEVICE_ID_MATCH_EVBIT | INPUT_DEVICE_ID_MATCH_KEYBIT;
-+	id->vendor = USB_ID_VENDOR(mixer->chip->usb_id);
-+	id->product = USB_ID_PRODUCT(mixer->chip->usb_id);
-+	id->evbit[BIT_WORD(EV_KEY)] = BIT_MASK(EV_KEY);
-+	id->keybit[BIT_WORD(KEY_VOLUMEUP)] = BIT_MASK(KEY_VOLUMEUP);
-+
-+	vol->ih.filter = snd_gsx1000_ih_filter;
-+	vol->ih.match = snd_gsx1000_ih_match;
-+	vol->ih.connect = snd_usb_ih_connect;
-+	vol->ih.disconnect = snd_usb_ih_disconnect;
-+	vol->ih.name = "snd-usb-gsx1000-ring";
-+	vol->ih.id_table = vol->id_table;
-+
-+	err = input_register_handler(&vol->ih);
-+	if (err)
-+		usb_audio_warn(mixer->chip,
-+			       "GSX 1000: cannot register ring handler: %d\n", err);
-+	else
-+		vol->ih_registered = true;
-+}
-+#else
-+static void snd_gsx1000_ih_register(struct snd_gsx1000_vol *vol) {}
-+#endif /* IS_REACHABLE(CONFIG_INPUT) */
-+
-+/* Stop handling the ring; safe to call more than once */
-+static void snd_gsx1000_ring_stop(struct snd_gsx1000_vol *vol)
-+{
-+#if IS_REACHABLE(CONFIG_INPUT)
-+	if (vol->ih_registered) {
-+		input_unregister_handler(&vol->ih);
-+		vol->ih_registered = false;
-+	}
-+#endif
-+	cancel_work_sync(&vol->ring_work);
-+}
-+
-+/*
-+ * Called on disconnect.  The control, and vol with it, may live on while
-+ * user space keeps the card open; stop swallowing the ring keys now.
-+ */
-+static void snd_gsx1000_mixer_disconnect(struct usb_mixer_interface *mixer)
-+{
-+	snd_gsx1000_ring_stop(mixer->private_data);
-+}
-+
- static void snd_gsx1000_vol_free(struct snd_kcontrol *kctl)
- {
- 	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kctl));
-+	struct usb_mixer_interface *mixer = vol->list.mixer;
- 
-+	/* The mixer outlives the control; do not let it call back into vol */
-+	if (mixer->private_data == vol) {
-+		mixer->private_free = NULL;
-+		mixer->private_data = NULL;
-+	}
-+	snd_gsx1000_ring_stop(vol);
- 	mutex_destroy(&vol->lock);
- 	kfree(vol);
- 	kctl->private_data = NULL;
-@@ -4856,6 +5003,8 @@ static int snd_gsx1000_controls_create(struct usb_mixer_interface *mixer)
- 	vol->list.resume = snd_gsx1000_vol_resume;
- 	vol->value = SND_GSX1000_VOL_DEFAULT;
- 	mutex_init(&vol->lock);
-+	INIT_WORK(&vol->ring_work, snd_gsx1000_ring_work);
-+	atomic_set(&vol->ring_delta, 0);
- 
- 	kctl = snd_ctl_new1(&snd_gsx1000_vol_control, &vol->list);
- 	if (!kctl) {
-@@ -4875,6 +5024,10 @@ static int snd_gsx1000_controls_create(struct usb_mixer_interface *mixer)
- 	if (err < 0)
- 		usb_audio_warn(mixer->chip,
- 			       "GSX 1000: cannot set initial volume: %d\n", err);
-+
-+	mixer->private_data = vol;
-+	mixer->private_free = snd_gsx1000_mixer_disconnect;
-+	snd_gsx1000_ih_register(vol);
+@@ -4657,6 +4657,227 @@ static int snd_xiisound_init_fu_pins(struct usb_mixer_interface *mixer)
  	return 0;
  }
  
++/*
++ * EPOS / Sennheiser GSX 1000 v2
++ *
++ * The volume ring does not report its direction: it sends HID Vol+/Vol-
++ * until the host volume written to FU 12 matches the ring position, and the
++ * display shows the host volume on the Windows audio-taper scale.  The
++ * descriptor claims 1 dB resolution, but Windows writes fractional dB values,
++ * so a 1 dB grid never lands on the value the device expects.
++ *
++ * Replace the FU 12 volume with a 0..100 control on the Windows scale.
++ */
++#define SND_GSX1000_CTRL_IFNUM	3
++#define SND_GSX1000_FU_ID	12
++#define SND_GSX1000_VOL_STEPS	100
++#define SND_GSX1000_VOL_DEFAULT	60
++
++/* Volume per percent in 1/256 dB, as written by the Windows inbox driver */
++static const s16 snd_gsx1000_vol_table[SND_GSX1000_VOL_STEPS + 1] = {
++	-18944, -15718, -13978, -12781, -11866, -11126, -10505, -9969, -9498, -9078,
++	-8699, -8354, -8037, -7743, -7471, -7216, -6977, -6751, -6538, -6336,
++	-6144, -5961, -5787, -5620, -5459, -5305, -5157, -5014, -4877, -4744,
++	-4615, -4491, -4370, -4253, -4140, -4029, -3922, -3818, -3716, -3617,
++	-3520, -3426, -3334, -3244, -3156, -3070, -2986, -2904, -2823, -2744,
++	-2667, -2591, -2517, -2444, -2372, -2301, -2232, -2164, -2098, -2032,
++	-1967, -1904, -1841, -1780, -1719, -1660, -1601, -1543, -1486, -1430,
++	-1375, -1320, -1266, -1213, -1161, -1109, -1058, -1008, -958, -909,
++	-860, -812, -765, -718, -672, -627, -582, -537, -493, -449,
++	-406, -364, -321, -280, -238, -198, -157, -117, -78, -38,
++	0,
++};
++
++/*
++ * dB scale of the table above, a piecewise fit within 0.13 dB.  alsa-lib
++ * limits a DB_RANGE to 256 bytes, so it cannot have one item per step.
++ */
++static const DECLARE_TLV_DB_RANGE(snd_gsx1000_vol_tlv,
++	0, 1, TLV_DB_SCALE_ITEM(-7400, 1260, 0),
++	2, 3, TLV_DB_SCALE_ITEM(-5460, 467, 0),
++	4, 6, TLV_DB_SCALE_ITEM(-4624, 266, 0),
++	7, 10, TLV_DB_SCALE_ITEM(-3885, 165, 0),
++	11, 16, TLV_DB_SCALE_ITEM(-3251, 107, 0),
++	17, 24, TLV_DB_SCALE_ITEM(-2627, 72, 0),
++	25, 36, TLV_DB_SCALE_ITEM(-2060, 49, 0),
++	37, 51, TLV_DB_SCALE_ITEM(-1481, 34, 0),
++	52, 73, TLV_DB_SCALE_ITEM(-971, 24, 0),
++	74, 100, TLV_DB_SCALE_ITEM(-442, 17, 0),
++);
++
++struct snd_gsx1000_vol {
++	struct usb_mixer_elem_list list;	/* kctl private data */
++	struct mutex lock;			/* serializes value and USB writes */
++	unsigned int value;			/* 0..SND_GSX1000_VOL_STEPS */
++	bool synced;				/* the device holds value */
++};
++
++#define to_gsx1000_vol(l)	container_of(l, struct snd_gsx1000_vol, list)
++
++/*
++ * Caller holds a snd_usb_lock reference and vol->lock, taken in that order:
++ * the lock reference may autoresume the device, and resume calls
++ * snd_gsx1000_vol_resume(), which takes vol->lock.
++ */
++static int snd_gsx1000_vol_write(struct snd_gsx1000_vol *vol, unsigned int value)
++{
++	struct snd_usb_audio *chip = vol->list.mixer->chip;
++	__le16 buf;
++	int ch, err;
++
++	/*
++	 * Windows writes the same value to channels 1 and 2 and leaves the
++	 * master channel alone, so expose a single value and do the same.
++	 */
++	buf = cpu_to_le16((u16)snd_gsx1000_vol_table[value]);
++	/* A failed write may leave one channel changed; write both next time */
++	vol->synced = false;
++	for (ch = 0; ch < 2; ch++) {
++		err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
++				      UAC_SET_CUR,
++				      USB_RECIP_INTERFACE | USB_TYPE_CLASS | USB_DIR_OUT,
++				      (UAC_FU_VOLUME << 8) | (ch + 1),
++				      (SND_GSX1000_FU_ID << 8) | SND_GSX1000_CTRL_IFNUM,
++				      &buf, sizeof(buf));
++		if (err < 0)
++			return err;
++	}
++	vol->synced = true;
++	return 0;
++}
++
++/* Returns 1 if the value changed, 0 if not, or a negative error */
++static int __snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
++{
++	int err;
++
++	lockdep_assert_held(&vol->lock);
++	if (value == vol->value && vol->synced)
++		return 0;
++	err = snd_gsx1000_vol_write(vol, value);
++	if (err < 0)
++		return err;
++	if (value == vol->value)
++		return 0;
++	/* snd_gsx1000_vol_get() reads it without vol->lock */
++	WRITE_ONCE(vol->value, value);
++	return 1;
++}
++
++static int snd_gsx1000_vol_set(struct snd_gsx1000_vol *vol, unsigned int value)
++{
++	CLASS(snd_usb_lock, pm)(vol->list.mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++
++	guard(mutex)(&vol->lock);
++	return __snd_gsx1000_vol_set(vol, value);
++}
++
++static int snd_gsx1000_vol_info(struct snd_kcontrol *kcontrol,
++				struct snd_ctl_elem_info *uinfo)
++{
++	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
++	uinfo->count = 1;
++	uinfo->value.integer.min = 0;
++	uinfo->value.integer.max = SND_GSX1000_VOL_STEPS;
++	uinfo->value.integer.step = 1;
++	return 0;
++}
++
++static int snd_gsx1000_vol_get(struct snd_kcontrol *kcontrol,
++			       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
++
++	ucontrol->value.integer.value[0] = READ_ONCE(vol->value);
++	return 0;
++}
++
++static int snd_gsx1000_vol_put(struct snd_kcontrol *kcontrol,
++			       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kcontrol));
++	long value = ucontrol->value.integer.value[0];
++
++	if (value < 0 || value > SND_GSX1000_VOL_STEPS)
++		return -EINVAL;
++	return snd_gsx1000_vol_set(vol, value);
++}
++
++static int snd_gsx1000_vol_resume(struct usb_mixer_elem_list *list)
++{
++	struct snd_gsx1000_vol *vol = to_gsx1000_vol(list);
++
++	/* Resume holds chip->active, so this does not autoresume again */
++	CLASS(snd_usb_lock, pm)(list->mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++
++	guard(mutex)(&vol->lock);
++	return snd_gsx1000_vol_write(vol, vol->value);
++}
++
++static const struct snd_kcontrol_new snd_gsx1000_vol_control = {
++	.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
++	.name = "PCM Playback Volume",
++	.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
++		  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
++	.info = snd_gsx1000_vol_info,
++	.get = snd_gsx1000_vol_get,
++	.put = snd_gsx1000_vol_put,
++	.tlv = { .p = snd_gsx1000_vol_tlv },
++};
++
++static void snd_gsx1000_vol_free(struct snd_kcontrol *kctl)
++{
++	struct snd_gsx1000_vol *vol = to_gsx1000_vol(snd_kcontrol_chip(kctl));
++
++	mutex_destroy(&vol->lock);
++	kfree(vol);
++	kctl->private_data = NULL;
++}
++
++static int snd_gsx1000_controls_create(struct usb_mixer_interface *mixer)
++{
++	struct snd_gsx1000_vol *vol;
++	struct snd_kcontrol *kctl;
++	int err;
++
++	if (mixer->hostif->desc.bInterfaceNumber != SND_GSX1000_CTRL_IFNUM)
++		return 0;
++
++	vol = kzalloc_obj(*vol);
++	if (!vol)
++		return -ENOMEM;
++
++	vol->list.mixer = mixer;
++	vol->list.id = SND_GSX1000_FU_ID;
++	vol->list.resume = snd_gsx1000_vol_resume;
++	vol->value = SND_GSX1000_VOL_DEFAULT;
++	mutex_init(&vol->lock);
++
++	kctl = snd_ctl_new1(&snd_gsx1000_vol_control, &vol->list);
++	if (!kctl) {
++		mutex_destroy(&vol->lock);
++		kfree(vol);
++		return -ENOMEM;
++	}
++	kctl->private_free = snd_gsx1000_vol_free;
++
++	/* On failure the control is freed together with vol */
++	err = snd_usb_mixer_add_list(&vol->list, kctl, false, true);
++	if (err < 0)
++		return err;
++
++	/* The device falls back to -1 dB on reconnect; make it match the control */
++	err = snd_gsx1000_vol_resume(&vol->list);
++	if (err < 0)
++		usb_audio_warn(mixer->chip,
++			       "GSX 1000: cannot set initial volume: %d\n", err);
++	return 0;
++}
++
+ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
+ {
+ 	int err = 0;
+@@ -4853,6 +5074,9 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
+ 	case USB_ID(0x1c75, 0xaf02): /* Arturia AudioFuse */
+ 		err = snd_audiofuse_controls_create(mixer);
+ 		break;
++	case USB_ID(0x1395, 0x00b1): /* EPOS GSX 1000 v2 */
++		err = snd_gsx1000_controls_create(mixer);
++		break;
+ 	}
+ 
+ 	return err;
 
 -- 
 2.56.1
