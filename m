@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.91.87.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797088658;
-	b=AM1ho+f2j0iJhlEgqTHzcGiRIcnV5MpeZtG2rhn3DWr9nP+ss52nfjri8X4rLBP0c+Aj
-	 o6UsjL0VFXZZ+bv+jYdPqxEuuFq+d+Wqz5W93GBU1IVJrIjysfx0mJzCYCndWCnr8WCRs
-	 a+WEdEnupFJs+evNPWJ6L90qPjAKY82m0rKbv2aAMLmtrWrYq0FVja9+g4ex0QbHoq5EZ
-	 5EnWqqMAyYdNzAKwczVL7G6pXdMiO1i7yNYX3jlcwE204Q5sSlS6TkUKkkYiVqvoWQE61
-	 mzH3wW69MrWlkUTp89eXezCYROXkcSBqOQ0t01MgE2162k1cLLBDPmqiMEHnEHKL+Mw==
+	t=1797093245;
+	b=p9A8LQdvHaudmFI4/SeEU57kgw88hPQVijd14kOiVSittUOiNlRda2AsCFHuHjj8HCSI
+	 YzX+EkQNtxwoOgWFEZHEC2YeymkjMVsnHTKkIWJzL2le7mEk5wSSXqCb1odyN963JAcux
+	 XU732aSGKShDUQZ7rAUFK76UL3lcFav8w8VoAPYibekYJHrFG4hcxCa1R+g171OurQMeG
+	 B1h11lB1+FmbVLr8IHzUJWsY4voDo1z6af9MzL08970wuSSDw8AG5WqKvOifFunALuh+5
+	 5iuDo5sIxVYyriwMv+Xic8h0zDgg/0cpPdX99/uv/dh45BW2tW7xyt40yqRjzjUCUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088658;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Bh6wQXSpxfYWb9FlzUTFhESBixq3d/I3jp19CpnLNNI=;
-	b=CeQd8ejLrqrJ1L2XgmpRVobn8mmY1f5tnTwjP4gKt6LZ5r2CNag8/FPTiMv31PKii8MQ
-	 SbEyGqu0SRgJBUMPw10Y51wW46xRivuKo9d0MZi0Ii9OEMZmhza7Dm+aK3L6Nj8ALFgy4
-	 PTbGcnN2yjVQho0JOfoO+LmEmiLUYUCuJ1IbYjLEWVaqbcksJw2e9U+kI6QlO/Vdt+DkQ
-	 AL3PgRKkdS1BL3TCcL6jz9ocwOx+Mu6U80fEx2oqh4kpYxL0eC1bLzeCPPO4UMjR1pin1
-	 C3mcssm/yYQNWWdlxfPcSyeretBKLAKGecrg7qVleV9c7RtVmYfWmfQ4JGEcYaiqOLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093245;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Pylter4U-dkim-type:
+	 DKIM-Signature:X-W4U-Auth;
+	bh=uJc7X7uQLN70HUd9k+7/Akc07kV2t/4tRBUyg89nfac=;
+	b=rN68Mnjqm1eE3MpzWyYfjJReev8E2rR5wJpAAaZyAkce6yjLofRir/ZEqtVvTJG8v0i9
+	 bnyZ1Gu06xDHkky+zAprtFPn8go+dyrgh2xW3MrenRo713zHo2BVFXVp+PfhbQFPF2eBL
+	 vmS9RI4ptAyZTBt0z/Mbm+sUK0ZRTPA0Lf3qfzHLT41dDP/2JwpexO2sefIS4tIO44osJ
+	 AISfPpnPQXup7sFr4gACZDVKkZHIjjrmw6OfQ4QT3YJRaP4m3ox/fRX8+ZcWBlPwWlWia
+	 YOvHAmr1WCooUONzzv3BeIGcOLbHsxsNZY8mrZZi2nsBcR/YQfo3d4u3rSXewMeIFag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuWQbd4H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=pikron.com;
+	spf=pass smtp.mailfrom=pikron.com;
+	dkim=pass header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=t06gWRI3;
+	arc=none smtp.remote-ip=81.91.87.87
+Received: from mx-8.mail.web4u.cz (smtp7.web4u.cz [81.91.87.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE46606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 15:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6C0606A31A;
+	Sat, 12 Dec 2026 16:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pikron.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pikron.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuWQbd4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53E2D1F00936;
-	Sat, 12 Dec 2026 15:17:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797088658;
-	bh=Bh6wQXSpxfYWb9FlzUTFhESBixq3d/I3jp19CpnLNNI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QuWQbd4Hgkfvjd6gOxWOsXxUfd3OkDcxTaa98B4odskk22IXYDgOpXD+yChMhd9S4
-	 lue/woJN/2w6ZZ/MxVRXn66Mf8Jq3w4sUkYtAGeYu1OAeN6T6Hu2hBwKaKLW6pyH8z
-	 Q0MojxoBOVOfnJXh+k7dYKb8JsB+3Q+ERWjjInNPmRj8phDUm+RtJNRU5LVYGyxqSj
-	 V0+iKM7GUCBoMEwlZA5VLWcFD5+V1SdHJpbB9is/OmVP+GVOcs6Anm7e8i40E+xsYy
-	 7Gq0wMlazz604YA5zGFt21YJ1bRhM9T7pto7QBEJheAJK5TsstlmkVccqkLo0vSTyb
-	 KwmVZcVLWVaLw==
-Message-ID: <sashiko-outbox-265716@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] soundwire: qcom: force runtime suspend across
- system sleep
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gopi Chandra Sekhar Reddy Kanala" <gopi.kanala@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261212-qcom-swr-system-sleep-v3-3-b4d5d0237c39@oss.qualcomm.com>
-References: <20261212-qcom-swr-system-sleep-v3-0-b4d5d0237c39@oss.qualcomm.com>
- <20261212-qcom-swr-system-sleep-v3-3-b4d5d0237c39@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=t06gWRI3
+Received: from mx-8.mail.web4u.cz (localhost [127.0.0.1])
+	by mx-8.mail.web4u.cz (Postfix) with ESMTP id 3CE91202D4C;
+	Sat, 12 Dec 2026 17:33:58 +0100 (CET)
+Received: from baree.pikron.com (unknown [84.242.78.234])
+	(Authenticated sender: ppisa@pikron.com)
+	by mx-8.mail.web4u.cz (Postfix) with ESMTPA id C4695202D4B;
+	Sat, 12 Dec 2026 17:33:57 +0100 (CET)
+From: Pavel Pisa <ppisa@pikron.com>
+To: linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	Mark Brown <broonie@kernel.org>,
+	Shen Xiaopeng <doloers@hotmail.com>
+Cc: Takashi Iwai <tiwai@suse.de>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Pisa <ppisa@pikron.com>
+Subject: [PATCH v2] ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
+Date: Sat, 12 Dec 2026 17:33:40 +0100
+Message-ID: <20261212163340.9419-1-ppisa@pikron.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,259 +63,207 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:17:37 +0000
+Content-Transfer-Encoding: 8bit
+X-Pylter4U-dkim-type: user
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pikron.com;
+	i=@pikron.com; q=dns/txt; s=w4u; t=1797093238; h=from : date : to :
+	subject; bh=J0+T7+AOgcnCYtD2L3CjaNrAUXm3dibnGSPyoxOtOsE=;
+	b=t06gWRI3UtHVLlFqqg35Tv1A4RFsSNd34knGK6qHl/7EyVPemwokD9GftIpJYz57mqAZw
+	jD3aFeEIUbEuplj2Sn+Adud/HBIzp5KpLjgwjmWrbHiY6aZcbUiDgqJvLwWCTvmL6q4hcoQ
+	/Y2i9B2HuYDQHf11kRSh94VErVj3gsAUFL96lLr6kdP3BcxX00WSbKOESxDfTeVdkVPu1qS
+	eF5DzxQ6wu5w6R7GDFlz/oSJUBNajtEKIDo9H9JmGSGU69LzuX7U4O9ATwY0Ru1ni2gyTw5
+	wkUsbuLrPwhNxCuAvYzou04s9DGjCPtD7/eCZwe0zj5VgtxpkxGtuDYWPjmQ==
+X-W4U-Auth: 3732c7faa32446d44dc3d62a19dbd2a9e3d24d03
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] soundwire: qcom: swrm_suspend() skips active dependent if
-  primary suspended
-- [Medium] soundwire: qcom: swrm_suspend() TOCTOU race with wake IRQ
-  before suspend_late
-- [Medium] soundwire: qcom: unclocked peer MMIO when dependent
-  swrm_resume() fails
-- [Medium] soundwire: qcom: TOCTOU race in swrm_resume() unmasks
-  wake_irq while active
-- [Medium] soundwire: qcom: race on clock_stop_not_supported in
-  swrm_suspend()
-- [Medium] soundwire: qcom: wake IRQ double-disable race in
-  swrm_resume()
-- [Medium] soundwire: qcom: slave irq stays enabled during
-  swrm_suspend()
---
+The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
+indexing, but the logical RX port numbers are shifted
+by WCD934X_RX_START offset (16). The unrelated registers
+has been accessed by this mistake.
 
-commit 731559a2134a6a541d93d9bf974ee17eb2b6724f
-Author: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+The logic does not check and accumulate multichannel
+bit masks correctly when two channels are mapped
+to the single port.
 
-soundwire: qcom: force runtime suspend across system sleep
+The register access macros would break if there
+an expression is used in the port number parameter.
 
-This commit adds swrm_suspend() and updates swrm_resume() to force runtime
-suspend and resume across system sleep when clock stop is supported and no
-stream is set up on the bus.
+Signed-off-by: Pavel Pisa <ppisa@pikron.com>
+---
+Changes in v2:
+- resolved problem with WCD934X_SLIM_PGD_RX_PORT_CFG shifted indexing
+- ensure that WCD934X_SLIM_PGD_RX_PORT_CFG and WCD934X_SLIM_PGD_TX_PORT_CFG
+  registers are assigned only once
+- optimized stack usage by only one multi_mask array use, only one
+  direction is possible during given wcd934x_slim_set_hw_params() call
 
-> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-> index fdea800f3a4e8..7935d16b59d67 100644
-> --- a/drivers/soundwire/qcom.c
-> +++ b/drivers/soundwire/qcom.c
+ include/linux/mfd/wcd934x/registers.h | 21 +++++---
+ sound/soc/codecs/wcd934x.c            | 75 +++++++++++++++++++++++----
+ 2 files changed, 77 insertions(+), 19 deletions(-)
 
-[ ... ]
+diff --git a/include/linux/mfd/wcd934x/registers.h b/include/linux/mfd/wcd934x/registers.h
+index 76a943c83c630..43d0a1ad52f86 100644
+--- a/include/linux/mfd/wcd934x/registers.h
++++ b/include/linux/mfd/wcd934x/registers.h
+@@ -559,6 +559,8 @@
+ #define WCD934X_WINDOW_LENGTH					0x100
+ 
+ /* SLIMBUS Slave Registers */
++/* The HW indexing in registers layout and bitfields is RX 0..15, TX 16..31 */
++/* The external SoC mapping is vice versa, which is reflected by WCD934X_RX_START */
+ #define WCD934X_SLIM_PGD_PORT_INT_EN0				0x30
+ #define WCD934X_SLIM_PGD_PORT_INT_STATUS_RX_0			0x34
+ #define WCD934X_SLIM_PGD_PORT_INT_STATUS_RX_1			0x35
+@@ -570,15 +572,18 @@
+ #define WCD934X_SLIM_PGD_PORT_INT_CLR_TX_1			0x3B
+ #define WCD934X_SLIM_PGD_PORT_INT_RX_SOURCE0			0x60
+ #define WCD934X_SLIM_PGD_PORT_INT_TX_SOURCE0			0x70
+-#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x30 + p)
+-#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + p)
+-#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + p)
+-#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + p)
+-#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + p)
+-#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * p)
++/* The local, HW matching, SLIM bus indexing expected, RX 0..15, TX 16..31 */
++#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + (p))
++/* The port numbers without WCD934X_RX_START should be used as index */
++#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x40 + (p))
++#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + (p))
++#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + (p))
++#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + (p))
++#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * (p))
+ /* ports range from 10-16 */
+-#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(p)		(0x101 + 4 * p)
+-#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(p)		(0x140 + 4 * p)
++#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(p)		(0x101 + 4 * (p))
++#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(p)		(0x140 + 4 * (p))
++#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1(p)		(0x141 + 4 * (p))
+ 
+ #define SLIM_MANF_ID_QCOM			0x217
+ #define SLIM_PROD_CODE_WCD9340			0x250
+diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
+index f274b24c58a75..a697b1b0ffd00 100644
+--- a/sound/soc/codecs/wcd934x.c
++++ b/sound/soc/codecs/wcd934x.c
+@@ -1692,7 +1692,7 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
+ 	struct list_head *slim_ch_list = &dai_data->slim_ch_list;
+ 	struct slim_stream_config *cfg = &dai_data->sconfig;
+ 	struct wcd934x_slim_ch *ch;
+-	u16 payload = 0;
++	u16 multi_mask[MAX((int)WCD934X_RX_MAX, (int)WCD934X_TX_MAX)] = {0};
+ 	int ret, i;
+ 
+ 	cfg->ch_count = 0;
+@@ -1702,7 +1702,6 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
+ 	/* Configure slave interface device */
+ 	list_for_each_entry(ch, slim_ch_list, list) {
+ 		cfg->ch_count++;
+-		payload |= 1 << ch->shift;
+ 		cfg->port_mask |= BIT(ch->port);
+ 	}
+ 
+@@ -1712,39 +1711,93 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
+ 
+ 	i = 0;
+ 	list_for_each_entry(ch, slim_ch_list, list) {
++		unsigned int port_num;
+ 		cfg->chs[i++] = ch->ch_num;
+ 		if (direction == SNDRV_PCM_STREAM_PLAYBACK) {
++			if (ch->port < WCD934X_RX_START) {
++				dev_err(wcd->dev, "%s: RX port %d < WCD934X_RX_START\n",
++					__func__, ch->port);
++				ret = -EINVAL;
++				goto err;
++			}
++			port_num = ch->port - WCD934X_RX_START;
++			if (port_num >= WCD934X_RX_MAX) {
++				dev_err(wcd->dev, "%s: RX port %d exceeds WCD934X_RX_MAX\n",
++					__func__, ch->port);
++				ret = -EINVAL;
++				goto err;
++			}
++			multi_mask[port_num] |= BIT(ch->shift);
++			dev_dbg(wcd->dev, "%s: RX port=%u ch=%u shift=%u mask=%u\n",
++				__func__, ch->port, ch->ch_num, ch->shift, multi_mask[port_num]);
++		} else {
++			if (ch->port >= WCD934X_RX_START) {
++				dev_err(wcd->dev, "%s: TX port %d >= WCD934X_RX_START\n",
++					__func__, ch->port);
++				ret = -EINVAL;
++				goto err;
++			}
++			port_num = ch->port;
++			if (port_num >= WCD934X_TX_MAX) {
++				dev_err(wcd->dev, "%s: TX port %d exceeds WCD934X_TX_MAX\n",
++					__func__, ch->port);
++				ret = -EINVAL;
++				goto err;
++			}
++			multi_mask[port_num] |= BIT(ch->shift);
++			dev_dbg(wcd->dev, "%s: TX port=%u ch=%u shift=%u mask=%u\n",
++				__func__, ch->port, ch->ch_num, ch->shift, multi_mask[port_num]);
++		}
++	}
++
++	if (direction == SNDRV_PCM_STREAM_PLAYBACK) {
++		for (i = 0; i < WCD934X_RX_MAX; i++) {
++			if (multi_mask[i] == 0)
++				continue;
++
+ 			/* write to interface device */
+ 			ret = regmap_write(wcd->if_regmap,
+-			   WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port),
+-			   payload);
++					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(i),
++					multi_mask[i] & 0x00FF);
++
++			if (ret < 0)
++				goto err;
++
++			ret = regmap_write(wcd->if_regmap,
++					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1(i),
++					(multi_mask[i] & 0xFF00) >> 8);
+ 
+ 			if (ret < 0)
+ 				goto err;
+ 
+ 			/* configure the slave port for water mark and enable*/
+ 			ret = regmap_write(wcd->if_regmap,
+-					WCD934X_SLIM_PGD_RX_PORT_CFG(ch->port),
++					WCD934X_SLIM_PGD_RX_PORT_CFG(i),
+ 					WCD934X_SLIM_WATER_MARK_VAL);
+ 			if (ret < 0)
+ 				goto err;
+-		} else {
++		}
++	} else {
++		for (i = 0; i < WCD934X_TX_MAX; i++) {
++			if (multi_mask[i] == 0)
++				continue;
++
+ 			ret = regmap_write(wcd->if_regmap,
+-				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(ch->port),
+-				payload & 0x00FF);
++					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(i),
++					multi_mask[i] & 0x00FF);
+ 			if (ret < 0)
+ 				goto err;
+ 
+ 			/* ports 8,9 */
+ 			ret = regmap_write(wcd->if_regmap,
+-				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(ch->port),
+-				(payload & 0xFF00) >> 8);
++					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(i),
++					(multi_mask[i] & 0xFF00) >> 8);
+ 			if (ret < 0)
+ 				goto err;
+ 
+ 			/* configure the slave port for water mark and enable*/
+ 			ret = regmap_write(wcd->if_regmap,
+-					WCD934X_SLIM_PGD_TX_PORT_CFG(ch->port),
++					WCD934X_SLIM_PGD_TX_PORT_CFG(i),
+ 					WCD934X_SLIM_WATER_MARK_VAL);
+ 
+ 			if (ret < 0)
+-- 
+2.47.3
 
-> @@ -2202,9 +2203,47 @@ static int swrm_runtime_suspend(struct device *dev)
->  	return 0;
->  }
-> =20
-> +static int swrm_suspend(struct device *dev)
-> +{
-> +	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	bool stream_set_up;
-> +	int ret;
-> +
-> +	if (pm_runtime_status_suspended(dev))
-> +		return 0;
-
-[Severity: Medium]
-Can a wake IRQ fire after this check and leave the controller runtime active
-across system sleep?
-
-When the controller is already runtime suspended, ctrl->wake_irq is enabled
-and runtime PM stays enabled until device_suspend_late() calls
-pm_runtime_disable(dev):
-
-CPU0                              CPU1
-swrm_suspend()
-  pm_runtime_status_suspended()
-    -> true, returns 0
-                                  qcom_swrm_wake_irq_handler()
-                                    pm_runtime_get_sync()
-                                      swrm_runtime_resume() <-- active
-device_suspend_late()
-  pm_runtime_disable()
-
-The handler's pm_runtime_put_autosuspend() cannot re-suspend because
-device_prepare() holds a runtime PM usage count.  The controller then stays
-active with hclk enabled, the bus clock running, and wake_irq disabled for
-the whole sleep, holding LPASS clock votes and blocking CX/DDR collapse in
-s2idle.  Disabling runtime PM before checking pm_runtime_status_suspended(),
-as pm_runtime_force_suspend() does, would close this window.
-
-> +
-> +	if (ctrl->mm_role =3D=3D QCOM_SWRM_MM_DEPENDENT) {
-> +		/* no bus of its own; the primary is suspended first */
-> +		if (!ctrl->peer_ctrl || !ctrl->peer_ctrl->sleep_forced)
-> +			return 0;
-
-[Severity: Medium]
-Will this skip suspending an active multi-master dependent when the primary
-is already runtime suspended?
-
-qcom_swrm_multi_master_setup() links the primary (consumer) to the dependent
-(supplier).  When the primary runtime-suspends, rpm_suspend_suppliers() only
-queues pm_request_idle() asynchronously for the dependent.  Because
-dpm_prepare() runs on suppliers before consumers, device_prepare() can
-increment the dependent's runtime PM usage count before that idle work runs
-(or before the primary's autosuspend timer fires), leaving the primary
-RPM_SUSPENDED while the dependent remains RPM_ACTIVE.
-
-swrm_suspend() on the primary then returns early with sleep_forced false, so
-the dependent sees !peer_ctrl->sleep_forced and stays active with hclk
-enabled across system sleep, preventing CX/DDR collapse in s2idle.  Simply
-checking pm_runtime_status_suspended(peer_ctrl->dev) is not enough on its
-own either: if the primary leaves runtime PM enabled and resumes before
-device_suspend_late(), rpm_get_suppliers() ignores -EACCES from a disabled
-dependent and lets swrm_runtime_resume() access peer registers with
-dependent hclk gated off.
-
-> +	} else {
-> +		scoped_guard(mutex, &ctrl->bus.bus_lock)
-> +			stream_set_up =3D !list_empty(&ctrl->bus.m_rt_list);
-> +
-> +		if (ctrl->clock_stop_not_supported || stream_set_up)
-> +			return 0;
-> +	}
-
-[Severity: Medium]
-Can this read of ctrl->clock_stop_not_supported race with
-qcom_swrm_enumerate()?
-
-ctrl->irq is still enabled during swrm_suspend(), and qcom_swrm_irq_handler=
-()
-calls qcom_swrm_enumerate(), which resets ctrl->clock_stop_not_supported to
-false before walking bus->slaves to set it back to true for clk_stop_mode1
-peripherals:
-
-CPU0                              CPU1
-                                  qcom_swrm_irq_handler()
-                                    qcom_swrm_enumerate()
-                                      clock_stop_not_supported =3D false
-swrm_suspend()
-  if (clock_stop_not_supported)   <-- sees false
-                                      clock_stop_not_supported =3D true
-  pm_runtime_force_suspend()
-
-If swrm_suspend() observes false in that window, it forces runtime suspend
-on a bus with a mode-1-only peripheral.  On resume, swrm_runtime_resume()
-then triggers SWRM_COMP_SW_RESET on peripherals that were never runtime
-suspended, breaking their state across sleep.
-
-> +
-> +	ret =3D pm_runtime_force_suspend(dev);
-
-[Severity: Medium]
-Is ctrl->irq still enabled while pm_runtime_force_suspend() runs clock stop?
-
-pm_runtime_force_suspend() increments ctrl->dev->power.disable_depth to 1
-and calls swrm_runtime_suspend(), which leaves ctrl->irq enabled through
-sdw_bus_prep_clk_stop() and sdw_bus_clk_stop():
-
-CPU0                              CPU1
-swrm_suspend()
-  pm_runtime_force_suspend()
-    pm_runtime_disable(ctrl->dev)
-    swrm_runtime_suspend()
-      sdw_bus_clk_stop()
-        lock(bus->msg_lock)
-        wait(ctrl->broadcast)
-                                  qcom_swrm_irq_handler()
-                                    sdw_handle_slave_alerts()
-                                      pm_runtime_get_sync(&slave->dev)
-                                      lock(bus->msg_lock) <-- blocks
-        timeout -> -ENODATA
-        unlock(bus->msg_lock)
-                                      SoundWire I/O <-- clock stopped
-      disable_irq(ctrl->irq)
-
-Because ctrl->dev->power.disable_depth is 1, rpm_resume() on bus->md->dev
-skips checking the parent controller, allowing a suspended slave to
-runtime-resume after its system suspend callback (and even on -EACCES,
-sdw_handle_slave_alerts() continues with bus I/O).  Because only
-qcom_swrm_irq_handler() completes ctrl->broadcast, blocking on bus->msg_lock
-causes the clock-stop broadcast to time out with -ENODATA, which
-swrm_runtime_suspend() ignores before releasing bus->msg_lock with the clock
-stopped.
-
-[ ... ]
-
->  static int swrm_resume(struct device *dev)
->  {
->  	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	if (ctrl->sleep_forced) {
-> +		ctrl->sleep_forced =3D false;
-> +		ret =3D pm_runtime_force_resume(dev);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-What happens on a multi-master setup if the dependent's swrm_resume() fails?
-
-If clk_prepare_enable(ctrl->hclk) fails in the dependent's
-swrm_runtime_resume(), pm_runtime_force_resume() marks the dependent
-RPM_SUSPENDED with hclk still disabled.  Unlike normal runtime PM,
-device_resume() still proceeds to resume the primary consumer after a
-supplier error.
-
-The primary's swrm_resume() then calls pm_runtime_force_resume() without
-checking whether ctrl->peer_ctrl resumed, and swrm_runtime_resume()
-unconditionally calls qcom_swrm_program_mm_sync(ctrl->peer_ctrl).  That
-writes SWRM_V3_MM_SYNC_CONFIG and SWRM_V3_COMP_FEATURE_CFG to the
-dependent's MMIO registers with hclk disabled, which can cause a bus error
-or hang on Qualcomm SoCs.
-
-[Severity: Medium]
-Can pm_runtime_force_resume() race with qcom_swrm_wake_irq_handler() and
-double-disable ctrl->wake_irq?
-
-When pm_runtime_force_suspend() sets needs_force_resume (for example because
-child bus->md->dev remained RPM_ACTIVE), resume_device_irqs() unmasks
-ctrl->wake_irq before swrm_resume() runs, while dev->power.disable_depth is
-still 1 and runtime_status is RPM_ACTIVE:
-
-CPU0                              CPU1
-swrm_resume()
-  pm_runtime_force_resume()
-    swrm_runtime_resume()
-      if (!irqd_irq_disabled())   qcom_swrm_wake_irq_handler()
-                                    pm_runtime_get_sync() -> 1
-                                    if (!irqd_irq_disabled())
-        disable_irq_nosync()
-                                      disable_irq_nosync() <-- depth =3D 2
-
-Because disable_depth > 0 with runtime_status and last_status both
-RPM_ACTIVE, rpm_resume() returns 1 immediately instead of waiting for
-swrm_runtime_resume().  Both CPUs can then call disable_irq_nosync(),
-driving desc->depth to 2, so the single enable_irq() in the next
-swrm_runtime_suspend() leaves wake_irq masked and silently drops peripheral
-wake events.
-
-> =20
->  	if (ctrl->wake_irq > 0) {
->  		synchronize_irq(ctrl->wake_irq);
-
-[Severity: Medium]
-Can the check after synchronize_irq() unmask ctrl->wake_irq while the
-controller is runtime active?
-
-When a controller remains RPM_SUSPENDED across sleep (including after
-pm_runtime_force_resume() defers resume), runtime PM is already enabled when
-swrm_resume() evaluates pm_runtime_status_suspended(dev) and
-irqd_irq_disabled() without synchronization:
-
-CPU0                              CPU1
-swrm_resume()
-  synchronize_irq(wake_irq)
-  pm_runtime_status_suspended()
-    -> true
-                                  qcom_swrm_wake_irq_handler()
-                                    pm_runtime_get_sync()
-                                      swrm_runtime_resume()
-                                        disable_irq_nosync(wake_irq)
-  irqd_irq_disabled() -> true
-  enable_irq(wake_irq)  <-- unmasked while RPM_ACTIVE
-
-Because wake_irq is level-high, unmasking it while the controller is active
-and driving the bus leads to spurious wake interrupts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-qcom-swr-s=
-ystem-sleep-v3-0-b4d5d0237c39@oss.qualcomm.com?part=3D3
