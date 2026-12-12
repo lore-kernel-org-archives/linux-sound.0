@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797068611;
-	b=dKE/MGpd11k6YffTkowe+A4cpdR9AReQ1g4XWnmhxeTv02V/faE6xm3NkwoATaDvgLuY
-	 BcN7nZB6BT8orHxm+xKCi2m277P58kVOwfG0QII7F+WUqSPwTTa36QRu/8TV2aXCpW12P
-	 6bUiqoNqzSHH7LWniYUZDv3J0Ef7zDsLo55F9toiym1lgYjs/JyK7yjQqPATFD9gnacqx
-	 2eiRAKGIr2PEoFXMCsfwz/ErVihVhPJxWsdbZVxbXFiovp+upb1TdaWpEaLmsCWVpF1ZS
-	 ZtiKGcPcBCfbn3Hzm6+BFXJFxR3aMNffZP2htdtt9Y4+juVSEdNBsrFaAjwq7QDVK8w==
+	t=1797068620;
+	b=JODr1y1SAWhD24p3pbIUQ/9KH1sQ/bpWZe+srHIWktjhrOLSQjDZypI8jAwLXYPW8tnA
+	 /yB34K3eDlUlO/EPsdNPmuab+ncamyvVVAfkI0w0NxlGj2EkSFO+lvQQLdqGr5Kb1JmL8
+	 2u15GB/ELpRBnnM/qzm+IqKxrDAJQIbAIVw4Y8RtEtyG+TRcTcPEBQEaGhvE9Q7D1Buqb
+	 66ETZi8gWfR9cxuyX1Qyo8xVzmngDL3yW6rObv33ilSyuLzqgpP9zcNhOs0beO9IoAUbv
+	 StD5WPsEDcEf/Z5jgyGyr/gGQZe64W8o273HoMVDoFF9SPFqh/4TF3VkY+l+YVJTpxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068620;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uNXs9vMkWfBo+kooH56IdY2MzM2ufyH8+TEFYtghLWs=;
-	b=0B87RPbIscu5xFrT9f6Gjr/4Y/HEMlysD5Uebjep3fqvepbVYC2Y8HX5PwUB4R1R9UtG
-	 kPnSWLz5uKbZJE+mujTqt0bm9mXp6RQ/Pc3fdDijP4siUB9/3aruYxKr2LcHaOMEo1l2A
-	 1/+Glzh8B4oW37rsdK1T3rBc2QdHbu3owvhV1k+8VhW0iEmm8pnbrjjWlfDLLmQqL8ZgG
-	 ETxSScBfrmDZnie+t3qPLjkn59PC0YnK+ESniJItwvt9CH06vdUgIv1MwIx7JXMlxgX09
-	 M+6J2uvpaPGrSaXcGr8TLOEAPWCEwQMbCSbMizG/YDOAn/UnJ3eFA7M8ZT7Zx4c+a9g==
+	bh=MF86mjsyaSopbbte6WZbvh7arae5b2X808bQXkT6PCE=;
+	b=hBG4oXLJkUnO86CQv1NrNv8XYwQ9bIBj0NBb4BUSKg/jJDKLvAVrRT3F7MN/UhvZWByC
+	 e14XCGGmDxHG7ga5/6cwasZYeu8y1R5sXBrzRB5T8jfngql0w3yj46VAplfRQoctm446s
+	 cU9uvbPRxa3DRuLA2wIaseCRjJnmvXrw2HsBE1/PeJ2QobV8PZTY95pRaEEQlMhPDllmn
+	 WzDcc8CFKeJIWkAx6yk8ApoVrnVNOH7IRiHe4xIGLV7bq3jTNlpSwO3kZM+m8rT+MXa1b
+	 /O5zyCoMC4y9xtDa6WXS/l2LXTt4RbJ/Fh994oHbsXMEEmTn+D/jfZxtbs7OsWnlzIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvsGYhKM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIoleImI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC34E606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 09:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A86606A31D
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 09:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvsGYhKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734951F01562;
-	Sat, 12 Dec 2026 09:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIoleImI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695381F00936;
+	Sat, 12 Dec 2026 09:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068611;
-	bh=uNXs9vMkWfBo+kooH56IdY2MzM2ufyH8+TEFYtghLWs=;
+	s=k20260515; t=1797068620;
+	bh=MF86mjsyaSopbbte6WZbvh7arae5b2X808bQXkT6PCE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PvsGYhKMEjDt0s4uoOYgRHCHhzjLukULfL24i2MlYKzJPjABEOFBNbZYE5Q3vfj73
-	 QfUI6O1RP50oHz39ESlCBk/QcLn+8+S8m/+2ptdleP6OO9nfGHL5yAKMujRUjVOn+l
-	 q9VCa2wkj5i3hgpzPmvEVWcCEc6vLhXXUSCd/UxgfPinFsjy6AVzc+BZ44UGJUUGrO
-	 gF77W1DT2VzGf7Uc382Gxih3xGD5xxp1AhC7ikelklbtvQj4uZPHCqRzRCUx5FDllY
-	 R+g1FQit02fTu1IUoP/hHiyom9VZ6As068OZ0jkAJS7gB9iXDdctRTwLaBgBdWaNmm
-	 kVCp+4Rd2r31A==
-Message-ID: <sashiko-outbox-265300@kernel.org>
+	b=oIoleImIY4zjlIk2BI/z1RU351xfv82yz3vVGS79WLDiWM2YBkVpSPaJlzes1R7kJ
+	 1LeT0h51duzkstKJolrJAE7bQajgyvqCtHwFJlZtwHdB1jhXIIPGhz2WzwIi9mJsXP
+	 qImRpXmnoYE1qePLSkSDhSi6fcVj3Xik5JLGuQfeVS5NNcFsKDYK9PO+EdKEs/pVkL
+	 IF7Z61aAbkxJ8ughnsTQXOaPhkXOX5siN+iUmwVbRqISzGi0mB0LXGGNxoKMdp7ygP
+	 Scj28xxTdEKlfTmujuJEFDRB+AqY2+2/JdK06L+wWwhC6lJXgxBFfGJMzqwQt2Iett
+	 v7gQV2lqk8Z4g==
+Message-ID: <sashiko-outbox-265301@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: sma1307: unregister component in i2c remove
+Subject: Re: [PATCH] ASoC: uda1380: cancel the flush work on remove
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hao Jiang" <haojiang@stu.pku.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
-References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
+References: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,62 +59,67 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:43:31 +0000
+Date: Sat, 12 Dec 2026 09:43:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: sma1307: double component unregister and list_del() crash
-  on remove
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: uda1380: double component unregister in
+  uda1380_i2c_remove()
+- [Medium] ASoC: uda1380: cancel uninitialized work in
+  uda1380_i2c_remove()
 --
 
-commit 32e0a00131eac6e3ce903fe80cdd6f69f96496c5
+commit 3e6ebc16ea7396a930e411f44d4858770d6b3f25
 Author: Hao Jiang <haojiang@stu.pku.edu.cn>
 
-ASoC: sma1307: unregister component in i2c remove
+ASoC: uda1380: cancel the flush work on remove
 
-This commit calls snd_soc_unregister_component() in sma1307_i2c_remove() so
-that card teardown finishes before devres_release_group() frees devm-alloca=
-ted
-driver resources.
+This commit adds a .remove callback to the uda1380 I2C driver to unregister
+the ASoC component and cancel uda1380->work synchronously before devres fre=
+es
+the driver private data.
 
-> diff --git a/sound/soc/codecs/sma1307.c b/sound/soc/codecs/sma1307.c
-> index 8b6ba2d3d8351..effa6d3bea8a3 100644
-> --- a/sound/soc/codecs/sma1307.c
-> +++ b/sound/soc/codecs/sma1307.c
-> @@ -2030,6 +2030,7 @@ static void sma1307_i2c_remove(struct i2c_client *c=
-lient)
->  	    (struct sma1307_priv *)i2c_get_clientdata(client);
-> =20
->  	cancel_delayed_work_sync(&sma1307->check_fault_work);
-> +	snd_soc_unregister_component(&client->dev);
+> diff --git a/sound/soc/codecs/uda1380.c b/sound/soc/codecs/uda1380.c
+> index d2a64740d5df5..0ab95626a3839 100644
+> --- a/sound/soc/codecs/uda1380.c
+> +++ b/sound/soc/codecs/uda1380.c
+> @@ -811,6 +811,14 @@ static int uda1380_i2c_probe(struct i2c_client *i2c)
+>  	return ret;
 >  }
+> =20
+> +static void uda1380_i2c_remove(struct i2c_client *i2c)
+> +{
+> +	struct uda1380_priv *uda1380 =3D i2c_get_clientdata(i2c);
+> +
+> +	snd_soc_unregister_component(&i2c->dev);
 
 [Severity: High]
-Does this double-unregister the ASoC component on every device removal?
+Does this unregister the ASoC component twice on every device removal?
 
-sma1307_i2c_probe() still uses devm_snd_soc_register_component(), leaving
-devm_component_release() registered on &client->dev.  Right after
-sma1307_i2c_remove() returns, i2c_device_remove() runs devres_release_group=
-(),
-and devm_component_release() unregisters the saved pointer unconditionally:
+uda1380_i2c_probe() uses devm_snd_soc_register_component(), so devres calls
+devm_component_release() right after uda1380_i2c_remove() returns.  The
+second unregister then runs list_del() on a poisoned list_head, causing list
+corruption or an oops.
 
-sound/soc/soc-component.c:devm_component_release() {
-	struct snd_soc_component **component =3D res;
+Switching to snd_soc_register_component(), or keeping devm and cancelling
+uda1380->work in soc_component_dev_uda1380.remove, would avoid the double
+unregister.
 
-	snd_soc_component_unregister(*component);
-}
+> +	cancel_work_sync(&uda1380->work);
 
-Because snd_soc_unregister_component() already unlinked
-component->component_total_list, this second unregister calls list_del() on=
- a
-poisoned list_head, triggering list corruption warnings or a crash on every
-unbind or module unload.
+[Severity: Medium]
+Can cancel_work_sync() run on an uninitialized uda1380->work here?
 
-Switching sma1307_i2c_probe() to snd_soc_register_component() (matching
-tas5805m) would avoid the duplicate unregister, and the commit message shou=
-ld
-be updated accordingly.
+uda1380_i2c_probe() zero-allocates uda1380->work, while INIT_WORK() is only
+called in the component probe callback uda1380_probe().  If the I2C device =
+is
+removed before any ASoC card binds, cancel_work_sync() reaches __flush_work=
+()
+with work->func =3D=3D NULL and triggers WARN_ON(!work->func).
+
+Moving INIT_WORK() into uda1380_i2c_probe(), or cancelling the work in the
+component .remove callback, would prevent this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212092910.2753=
-319-1-haojiang@stu.pku.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212092918.2753=
+391-1-haojiang@stu.pku.edu.cn?part=3D1
