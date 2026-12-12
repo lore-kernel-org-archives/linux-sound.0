@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067805;
-	b=kqjmu3GXiwqF7Oqmdvo27kMqCZU2w22sNO3WDsUaz3mR9hTTb40qgAGfPC8JYZXWJ+ko
-	 pgxJVSJylEKNLBTykRnHsqLCwGVQfwYGUCpevCmC9JoEkB4/JvPoqZRzVEgOHEcwAd22d
-	 BvRL1AxgBFPJcdzhN1V+Q0k5GwaIULd+1UxZLLAH2YcRBBJwAxYbbb75Yg190rdF/4IAj
-	 IxQso5zmYazX4BvptzTRjVuSNbXMloSNDoje/5YvIlYccXq2iV1l8R/5LK+scrgi4GIGv
-	 WRMqgPOWb9BMTRHS2LXmxc3KaK8RhbEvRj6zG3mk8Ag8wUmTQpdsH9KwN08PvDWPkfQ==
+	t=1797067819;
+	b=QkUiAZVm0J4v372Bd23Ce45uoj2skahqPWU5R0S2h2hAVuikq5Nl6vyJAHZbFCsHKYrb
+	 xVjB/Bq8JlSl+7UD6yTFwvGUtFpirXus70JW/ScRgMkcMRBOCHSSHfCZ0jqizs/mUrZXg
+	 2pvjbn1kQcIkh3hth/+YQf+fFRXBc7I5G2CpXlE/43j3AewrBEKqEYDgcKReJv8/3bgNw
+	 WW0nq2z8g+HLMfaBwNDlYDtDa/RyyROhi8iTYV08gCOv9f+wZEz3WLX3ebzufi31hv4uW
+	 e5MCv4OZcXG7Pt+7RX/YadpLZXosktUSKd+ph9VIxJ+XXR9ey+G4azs37pfU97ajnMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067819;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=baoIfREEdQPqTo4PuTXLdUUNXqfJapSVuBGV9OClaSo=;
-	b=ulPdN26kuP900I9ejb3ALjopzIKVTr0F8pwjM0mS5OUnTSzHEaufUrVgKz0TF7WhtRcE
-	 Szkmcyie+hWNej00jglqfWpLJDcVrQ+in4EVf56lkJXL1Mi5y9rP1maoOMTqnV7D311Ny
-	 gu5WzlOca2aMLOBs/JlcpxhI64Zha2JuHsHBMroDDB7aop013hFeZ/nKcGy4Dn1drq1iz
-	 o07/I1dON21DJ1rS21ndtKzwRdELHcKaoNOoAVUwqdiMnHzrHdI0P+yCYO6WEWS0A/NXZ
-	 zNE9TzyWKfZGvi6oIMiouk36FpPtQlFtGLDzRJxsWSxMpmISfCkeyZ/K8sA081lz3jg==
+	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
+	b=H49gW/IUxr77hJT52IukMpfZKYN0+7pB2Rqt2xZghROQGBRmzH6sZWG8i/IUF+B32IaY
+	 hsc0CEbDMWxl2u3X1vVfNcJpqTP6yo2bSitY36noXrl4IgCoLiGblXoM8WEJPmvnhB2XN
+	 iGxlWXTJMXWPtwaGLBY/E+a/dCMEcYCKLcV62p5drPG41co0jq2jA5b/x2GlgehNU9MN1
+	 c8bVTAkyweet+KVbgv6lrPsllxbDxDHTjwesv39KaI4swP2HuAsR2fyIbUj4byBn9zSPj
+	 h4gA53xx6ol0V6FQOyu5Xvmp3wr8or+YvNNbwp0lfqEdFMQUSfb5yMRwcCGGrWWQmjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KlwFuBZs;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c/N/802L";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D904A606A31A;
-	Sat, 12 Dec 2026 09:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D904A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FA0606A31A;
+	Sat, 12 Dec 2026 09:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FA0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KlwFuBZs
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c/N/802L
 Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad95641;
-	Sat, 12 Dec 2026 17:30:00 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad95cf1;
+	Sat, 12 Dec 2026 17:30:13 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Liam Girdwood <lgirdwood@gmail.com>,
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+	Takashi Iwai <tiwai@suse.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] ASoC: mediatek: mtk-btcvsd: disable the IRQ before unmapping
-Date: Sat, 12 Dec 2026 17:29:59 +0800
-Message-Id: <20261212092959.2753731-1-haojiang@stu.pku.edu.cn>
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: q6routing: unregister component before kfree
+Date: Sat, 12 Dec 2026 17:30:12 +0800
+Message-Id: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -63,128 +61,96 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269967ed003a1kunm60d035511111da
+X-HM-Tid: 0aa26996b18903a1kunmcae83962111210
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUtOVkNPSB9KQhhPTh9DSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR8ZVh0YTBhNHhhDSEpCQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
 	hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=KlwFuBZsDsjVw0NQNp2eDhakv6XipvnE7tHmMK3I8+Ba+rmloXkDrxblXByeXbJomaB7rmX/lB2+f4fC/8gD/XJAhIieAflTWobmrqzpMIz1GEPs1ARdzIGZvgi5sh7WtdJGsCRYmDnLPgjq46tnVvpQ2EFtPxASkwZlD0/KD8M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=baoIfREEdQPqTo4PuTXLdUUNXqfJapSVuBGV9OClaSo=;
+	b=c/N/802LWb8UadLmf/dApVwtCB1Aj7frqH5HH2UiaIR+wCk1iuPjSlQiKN+CRQo5LYuDsXCiOOd3B8MRpwSp0bewSOGM7D2ZGLOLlKM8exbwwxXchrK5M2bVTX1n9gHW0O1/4sNaP56zEjDRhHqVg0HLUm1imNndL8K5KRACGAI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
 	h=date:mime-version:subject:message-id:from;
 
-mtk_btcvsd_snd_remove() unmaps bt_pkv_base and bt_sram_bank2_base while
-the interrupt handler registered by mtk_btcvsd_snd_probe() is still
-installed.  The handler is requested with devm_request_irq(), so it is
-only released by devres_release_all() after remove() returns.  An
-interrupt delivered in that window enters mtk_btcvsd_snd_irq_handler();
-on the idle path it jumps to irq_handler_exit and runs
-"*bt->bt_reg_ctl &= ~BT_CVSD_CLEAR", where bt_reg_ctl is
-bt_pkv_base + cvsd_packet_indicator.  bt_pkv_base has already been
-unmapped, so the read-modify-write faults.
+q6pcm_routing_remove() frees routing_data while the ASoC component that
+the same driver registered in probe() is still registered.  probe() ends
+with dev_set_drvdata(dev, routing_data) and
+devm_snd_soc_register_component(), so the component is only removed by
+the devres action after remove() returns.  During the window between
+kfree(routing_data) and devres_release_all() the component is still part
+of the card, so a PCM backed by it can be opened and a hw_params request
+is dispatched to routing_hw_params(), which does
+mutex_lock(&data->lock) on the freed routing_data.  The drvdata still
+points at the freed object, so the lookup succeeds and the mutex is
+taken on freed memory.
 
-The same ordering exists in the probe rollback paths.  Once
-devm_request_irq() has succeeded, a later failure jumps to the
-unmap_bank2_err or unmap_pkv_err label, which iounmap() the mappings
-while the handler is still installed.  Both rollback branches disable
-the interrupt before either mapping is dropped: the unmap_bank2_err
-branch disables it and then jumps to the common unmap_pkv path, and the
-unmap_pkv_err branch disables it before falling through, so the
-interrupt is disabled exactly once per path.
+A KASAN report from that path is included below.  The failure was
+reproduced on Linux 7.4-rc6 (292ac9b693fa) with the unmodified q6routing
+module on a stub platform device and a minimal ASoC card that lets the
+ALSA core dispatch hw_params for the component through
+snd_soc_pcm_component_hw_params(); the stack below is that naturally
+dispatched path, not a direct call to the callback.  The same report is
+produced on current mainline (07aa4b02beee), where q6routing.c is
+byte-identical to 7.4-rc6.
 
-The failure was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-unmodified mtk-btcvsd module, using a stub platform device that
-provides the DT, MMIO and IRQ environment, and an injected interrupt
-while the window between iounmap() and devres_release_all() was
-widened.  The fault address is bt->bt_reg_ctl, i.e. bt_pkv_base plus
-the DT-provided cvsd_packet_indicator offset (0x28 in this setup), and
-the faulting instruction is the "andl" that implements the
-read-modify-write at mtk-btcvsd.c line 629; an excerpt is included
-below.  The same failure reproduces on current mainline (07aa4b02beee),
-where mtk-btcvsd.c is byte-identical to 7.4-rc6.
+Unregister the component before freeing the routing data: call
+snd_soc_unregister_component(&pdev->dev) before kfree(routing_data).
+That is the in-tree wrapper for
+snd_soc_unregister_component_by_driver(dev, NULL); it removes the
+component from the card and unbinds it from its rtd, so hw_params can no
+longer be dispatched to routing_hw_params().  The devres action
+installed by devm_snd_soc_register_component() still runs later, finds
+no component for the device and becomes a no-op, so the component is not
+unregistered twice.  The probe failure path needs no change because no
+component is registered there.
 
-Stop the interrupt before unmapping: call disable_irq(btcvsd->irq_id)
-at the beginning of mtk_btcvsd_snd_remove(), before the two iounmap()
-calls, and in both probe rollback paths before either mapping is
-dropped.
-btcvsd->irq_id is the value returned by platform_get_irq() for the
-devm_request_irq() call in the same probe.  The IRQ keeps being owned by
-devm_request_irq() and is released by devres_release_all() after the
-driver returns; disable_irq() keeps mtk_btcvsd_snd_irq_handler() from
-being invoked in the meantime and waits for a handler that is already
-running.  The handler can then no longer touch the unmapped registers,
-and no explicit free_irq() is needed.
-
-
-Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
+Fixes: 791940779d65 ("ASoC: qdsp6: q6routing: remove component framework related code")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-CONFIG_KASAN_VMALLOC=y and CONFIG_DEBUG_SHIRQ=y. Without the patch the
-unmodified module reports the page fault below in 3 of 3 runs; with
-disable_irq() in place, the same interrupt delivery in the same iounmap()
-window produces no fault, no oops and no handler frame in 1 of 1 run
-with this version, while the fake interrupt is still delivered every few
-milliseconds inside the window (it is discarded because the IRQ is
-disabled).
-
-
-Note: the probe rollback change is compile-tested and reviewed against
-the source only: the stub device always completes probe successfully, so
-that path cannot be exercised in the test environment.  The QEMU runs
-above cover the remove() window.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y and
+CONFIG_DEBUG_SHIRQ=y.  Without this change the KASAN report below appears
+in 3 of 3 runs on 7.4-rc6 and in 2 of 2 runs on current mainline
+(07aa4b02beee); with this change the same unbind and PCM hw_params
+sequence produces no KASAN report in 2 of 2 runs, and the component is
+no longer reachable from the card while the window is open.  A
+reproducer is available privately on request.
 
 Frames marked [test_env] in the reports below are from the test helper
 module that models the missing hardware; they are not part of the driver
 under test.
 
-[    9.945836] mtk-btcvsd-snd mtk-btcvsd-snd: mtk_btcvsd_snd_irq_handler(), in idle state: rx->state: 0, tx->state: 0
-[    9.946082] BUG: unable to handle page fault for address: ffffc90000045028
-[    9.968165] #PF: supervisor write access in kernel mode
-[    9.968628] #PF: error_code(0x0002) - not-present page
-[    9.969082] PGD 10003067 P4D 10003067 PUD 101df067 PMD 101f4067 PTE 0
-[    9.969656] Oops: Oops: 0002 [#1] SMP KASAN NOPTI
-[    9.972165] RIP: 0010:mtk_btcvsd_snd_irq_handler+0x250/0xbf0 [mtk_btcvsd]
-[    9.979158] CR2: ffffc90000045028 CR3: 000000000beee003 CR4: 0000000000370ef0
-[    9.979784] Call Trace:
-[    9.980694]  ? __pfx_mtk_btcvsd_snd_irq_handler+0x10/0x10 [mtk_btcvsd]
-[    9.981269]  __handle_irq_event_percpu+0x110/0x430
-[    9.982560]  handle_irq_event+0x54/0xc0
-[    9.982908]  handle_simple_irq+0xda/0x100
-[    9.983616]  inject_kthread+0x60/0xa0 [test_env]
+[    8.269679] ==================================================================
+[    8.269685] BUG: KASAN: use-after-free in __mutex_lock+0xff/0x1510
+[    8.269703] Read of size 8 at addr ffff88800d076438 by task trigger/89
+[    8.269760] Call Trace:
+[    8.269766]  <TASK>
+[    8.269772]  dump_stack_lvl+0x68/0xa0
+[    8.269787]  print_report+0xcb/0x5f0
+[    8.269846]  kasan_report+0xca/0x100
+[    8.269885]  __mutex_lock+0xff/0x1510
+[    8.270229]  routing_hw_params+0xb0/0x1f0 [q6routing]
+[    8.270349]  snd_soc_pcm_component_hw_params+0x75/0x110
+[    8.270370]  __soc_pcm_hw_params+0x5d3/0x600
+[    8.270470]  soc_pcm_hw_params+0x46/0x70
+[    8.270484]  snd_pcm_hw_params+0x418/0x9c0
+[    8.270518]  do_hw_params+0x30f/0x430 [test_env]
+[    8.270646]  trigger_fn+0x65/0xc0 [test_env]
+[    8.270807]  </TASK>
 
- sound/soc/mediatek/common/mtk-btcvsd.c |    7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
-index 19329dd7c..89114f205 100644
---- a/sound/soc/mediatek/common/mtk-btcvsd.c
-+++ b/sound/soc/mediatek/common/mtk-btcvsd.c
-@@ -1363,8 +1363,12 @@ static int mtk_btcvsd_snd_probe(struct platform_device *pdev)
- 	return 0;
+ sound/soc/qcom/qdsp6/q6routing.c | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
+index ea51120..372d0b9 100644
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -1235,6 +1235,7 @@ static int q6pcm_routing_probe(struct platform_device *pdev)
  
- unmap_bank2_err:
-+	disable_irq(btcvsd->irq_id);
- 	iounmap(btcvsd->bt_sram_bank2_base);
-+	goto unmap_pkv;
- unmap_pkv_err:
-+	disable_irq(btcvsd->irq_id);
-+unmap_pkv:
- 	iounmap(btcvsd->bt_pkv_base);
- 	return ret;
- }
-@@ -1373,6 +1377,9 @@ static void mtk_btcvsd_snd_remove(struct platform_device *pdev)
+ static void q6pcm_routing_remove(struct platform_device *pdev)
  {
- 	struct mtk_btcvsd_snd *btcvsd = dev_get_drvdata(&pdev->dev);
- 
-+	if (btcvsd->irq_id > 0)
-+		disable_irq(btcvsd->irq_id);
-+
- 	iounmap(btcvsd->bt_pkv_base);
- 	iounmap(btcvsd->bt_sram_bank2_base);
++	snd_soc_unregister_component(&pdev->dev);
+ 	kfree(routing_data);
+ 	routing_data = NULL;
  }
-
 -- 
 2.34.1
