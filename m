@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118548;
-	b=nvT44QmVSFq76/rXJuS15TJ34BaSj5ZJaqN8O7gP8OkwZ0DG7NMHxfU7dsdBFfRm7gRi
-	 xh0PMeCX+8AiyfwdAY1265AbvolIh3Kj3o9s4NpLlc/bRmQfNv/gvZABzuxmUa0x8HU/h
-	 CgBBn1DkDM3wpFmBpAOdOU517M2DIqx/dy3kOOhth21QeHBnRNExjaqAN8Dk2yDaWITZV
-	 R1wBdGUaeW7sEhbPeLEUz02Vgoa/kpQoOSshG7OGa+g6I+gZ4LqFVI3vVCEjYQYi0yR28
-	 VCZ1Gp4yyPFYK6MA/WyqyaVldTSR1hgKd7q9c6yAejwAtolIowhWwnq/Lc3tQN8tU6g==
+	t=1797118649;
+	b=SQOM++MAFOEt3KtzCU76huWZDQ4TmXBYKWBNpvAyq9Osew1F6wIMV52Ol049D/MsrDj7
+	 KM2Uau3/uWAnOzqM8MXaTWeeqO3cOVDroNHhdoOW3fgMYtjR/rK9VxICCNXH2G5zaA62u
+	 trptC6fE6cirfs3DsPl/c/HaRTAHLlg2TYpqAnGCwtRS74XaGbXlnRaGbm3NIBqj5vaqc
+	 1/VTz84cGtjXCUTIP7+0C1rLTJj35IAjGaFGB3VZPD/XEjDR7zv2QHhuG27ysxvTQ2yvB
+	 8fwql/jxxMZf3x7B6IUSLtFVY7IhG09TH0CFhzEy9ez/3kub7BEVI8cFFsNRNaZuyRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118649;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=gkx2po3wJNhT8bhX573yXiKMv2QpDHkEnLHum9YqBb0=;
-	b=O0caMW3wPoDdGozf+q/a745h0cD7A9R2bpaeNVp9IhrEnu7vOwJ8jVxLgSPoakL7FIip
-	 aM0gmYefLszerijbrRloU8VFzmF/ZI8TtTOmNDKlPF1meGleRbboW7KFC+6brFTFQFmgF
-	 /Rw7SVmUcBnEqLhddgge8o8fs/Mth1sCERjaSUSFRyodwjp5jWqbW4EPl+kUJ6dx64IDM
-	 spOYGQh08sKhVmCnyp+ASVIlFYTJbGYIK1IhPaaYeDGmjnnurpt/Dtv3DWyUmXiirxJyW
-	 i1twwYov3mcrZpYjozHA7ppmeYX0wXu0Bp64KKx3Y+wlAV3oOXr9KtVGhN4huE6ez2A==
+	bh=SweNGSXXXdBQhoVw0ukdltdTzGUUdYSA1jZv688cmzI=;
+	b=W+F6YdIr/pGR5DEblnPLsVQbMOG2Ro/iFwiPwhL5DlSlzC3HV49kJGDImgYoq6NzlOJo
+	 HKQtAPE10kRJmhqJTuEzCziJjUg0GRUXtPDEOs4jnL3gUlY2Gv6bbXfkFWlL5wIuOPeTw
+	 cRPDNERvNSj/agt5O9P9ByKkELnFeOuYG3uwpJLqlPU0Py1AIL5T5LFs8bWFlfwBchgrf
+	 wkjCn4r+486fbcokMjglyWr/SK1j9dhecRFxt19WzRyCTVThxyCXQQzqENpjRjoPlPMIE
+	 paeHYfjQH0WIQcY4O7u26g0ff9WcrmxSTrKxLHlAiDXDBXB0DvPU3lG2lyjPOpyQfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iYrjwM/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jqy2/R6L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4473D606A31A;
-	Sat, 12 Dec 2026 23:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323BE606A325;
+	Sat, 12 Dec 2026 23:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYrjwM/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DF581F00936;
-	Sat, 12 Dec 2026 23:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqy2/R6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9163F1F01564;
+	Sat, 12 Dec 2026 23:37:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118547;
-	bh=gkx2po3wJNhT8bhX573yXiKMv2QpDHkEnLHum9YqBb0=;
+	s=k20260515; t=1797118648;
+	bh=SweNGSXXXdBQhoVw0ukdltdTzGUUdYSA1jZv688cmzI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iYrjwM/ig3ijZ8vL6h/iF8I5Ejyy+1PkJ/LtkTkWC4Xvueu1FvAonasM0I68iDRDx
-	 TnloGITC7a8rEtjaW9CMsQPNzYANyCvk5c2ubK63DgHwOEPLyt+hHhrLrFkkuDcFWT
-	 QejlBYMGr3pjN0LbLn2s7Vr+lQAkK6doTW+AEJXsIuJECLd2wTOub9afhhrQHIgICy
-	 5cev+HMfZ5Hl1RXqHQZ1F5L0v9qBzE8p3kfW0bseaJbb70owtFqDxEM4MQQZtwR0g+
-	 1155GaIi13epQeTSKcmD5l50KwfkXiGgumBbbKepuq8ChkVyn3M5LunXf6b/VoBGNC
-	 G67uDGyC/WheQ==
+	b=jqy2/R6L6bzV//rfUU7+w1KNWCLSpPFIYE9FpomlyVzqY+ZCJbEkbrbO9NSydr95R
+	 DsHafWOiH6UH9feWRZP/lrWrC6eTUYFlK4aaTx8a1/TpvXkEegnESthhNBixv8vd41
+	 iwih37F0r7+0PrCwV+ptV6lXc+9kTW/b3qXKDa+G5Vyqtc+gv/iSqiMdUA8TRXZGnE
+	 QgKedW6HLU171dpQrk+lHw4+rV2d+g1GzXrhQ2nbWQ4f/FEIToH9bVJJH0MP45sDBH
+	 NBA9iEEBzCMD+8s+3iKFbRiQBXIsmHLDTmPyq5iu4FGf6hl79MrRBoQ59yW7vU0eGv
+	 cw7qz6Sg8JEzQ==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 6207037E4C46; Sat, 12 Dec 2026 23:35:45 +0000 (GMT)
-Date: Sat, 12 Dec 2026 23:35:45 +0000
+	id 654FA37E4D61; Sat, 12 Dec 2026 23:37:26 +0000 (GMT)
+Date: Sat, 12 Dec 2026 23:37:26 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Pavel Pisa <ppisa@pikron.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	Shen Xiaopeng <doloers@hotmail.com>, Takashi Iwai <tiwai@suse.de>,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2] ASoC: codecs: wcd934x: correct
- wcd934x_slim_set_hw_params mapping
-Message-ID: <3c4c2077-bcaa-4185-b7dd-9097de1ba2ad@sirena.org.uk>
-References: <20261212163340.9419-1-ppisa@pikron.com>
+To: Julia Lawall <Julia.Lawall@inria.fr>
+Cc: Shenghao Ding <shenghao-ding@ti.com>, kernel-janitors@vger.kernel.org,
+	Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tas2783A: use non-devm function
+Message-ID: <4387b10b-a9c0-4172-8549-17cb4efaaf0d@sirena.org.uk>
+References: <20261212144114.2612701-1-Julia.Lawall@inria.fr>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,33 +63,32 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fJAF5Jf1Te4W57Xk"
+	protocol="application/pgp-signature"; boundary="Mjp3bqXLFMOF7kHG"
 Content-Disposition: inline
-In-Reply-To: <20261212163340.9419-1-ppisa@pikron.com>
+In-Reply-To: <20261212144114.2612701-1-Julia.Lawall@inria.fr>
 X-Cookie: snafu = Situation Normal All F%$*ed up
 
 
---fJAF5Jf1Te4W57Xk
+--Mjp3bqXLFMOF7kHG
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Sat, Dec 12, 2026 at 05:33:40PM +0100, Pavel Pisa wrote:
-> The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
-> indexing, but the logical RX port numbers are shifted
-> by WCD934X_RX_START offset (16). The unrelated registers
-> has been accessed by this mistake.
+On Sat, Dec 12, 2026 at 03:41:14PM +0100, Julia Lawall wrote:
+> Tas_init is called from the end of the probe function.
+> snd_soc_register_component is the last potentially failing call that
+> tas_init makes, so the devm function doesn't provide any value for the
 
 This doesn't apply against current code, please check and resend.
 
---fJAF5Jf1Te4W57Xk
+--Mjp3bqXLFMOF7kHG
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax3aUQAKCRAv73Ows9A4
-icAtAP9CZ1U4vPEeDJYRe/uoNNLazrntfPw+Fg0pGim7nq8ZpAD/YgtQszYJ1ljw
-KUF51wtfj8t/eAHoxAmfuMyufN5r0wU=
-=yE1I
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax3atgAKCRAv73Ows9A4
+ibFoAQCQu4cmXCMi5X2nWWRqhZueG6TmJToOHB+DgBu66CPEXQEAxbj26vZWtfTu
+Log5nAihVl8CNnoUOevCIsjzoKROUwQ=
+=WSwT
 -----END PGP SIGNATURE-----
 
---fJAF5Jf1Te4W57Xk--
+--Mjp3bqXLFMOF7kHG--
