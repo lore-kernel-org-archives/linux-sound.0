@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067819;
-	b=QkUiAZVm0J4v372Bd23Ce45uoj2skahqPWU5R0S2h2hAVuikq5Nl6vyJAHZbFCsHKYrb
-	 xVjB/Bq8JlSl+7UD6yTFwvGUtFpirXus70JW/ScRgMkcMRBOCHSSHfCZ0jqizs/mUrZXg
-	 2pvjbn1kQcIkh3hth/+YQf+fFRXBc7I5G2CpXlE/43j3AewrBEKqEYDgcKReJv8/3bgNw
-	 WW0nq2z8g+HLMfaBwNDlYDtDa/RyyROhi8iTYV08gCOv9f+wZEz3WLX3ebzufi31hv4uW
-	 e5MCv4OZcXG7Pt+7RX/YadpLZXosktUSKd+ph9VIxJ+XXR9ey+G4azs37pfU97ajnMQ==
+	t=1797067923;
+	b=ceUSTTivw2WclxagIVuIYmVzBSLIqMD3ORTwR7MRz2Pe2O7icp556KmDrfUNrx8Nt4k9
+	 9MXPHFARQqFBWuaVJiWgwdTnS8sTkwawZ2onKFKUAh2689/WXpDDrlODMEkxjO49RDAvS
+	 QkppWj9gohVHNP8a+/TyQHs3uAKf8NIyPXq/FWkYoDsFNaGTVT+SGRfRQSmPtzMWBUjwJ
+	 fNaChvGKcmDRkVfNXa1sfWdOeyV6W/kE7urF/mNx271qi/PrkauqgsBBYOXytU9HJnLl2
+	 JXBUnr00VlE5OMPq+HkQnfcH/ZFrdDnpF5MBs7x9QP+JSUmDSv3t5qizohik1/7acow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067923;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
-	b=H49gW/IUxr77hJT52IukMpfZKYN0+7pB2Rqt2xZghROQGBRmzH6sZWG8i/IUF+B32IaY
-	 hsc0CEbDMWxl2u3X1vVfNcJpqTP6yo2bSitY36noXrl4IgCoLiGblXoM8WEJPmvnhB2XN
-	 iGxlWXTJMXWPtwaGLBY/E+a/dCMEcYCKLcV62p5drPG41co0jq2jA5b/x2GlgehNU9MN1
-	 c8bVTAkyweet+KVbgv6lrPsllxbDxDHTjwesv39KaI4swP2HuAsR2fyIbUj4byBn9zSPj
-	 h4gA53xx6ol0V6FQOyu5Xvmp3wr8or+YvNNbwp0lfqEdFMQUSfb5yMRwcCGGrWWQmjA==
+	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
+	b=feHjvykoltBwL9SBxv4IWofGt4wrKaiFvdxUQJCaHLIBOIHTU80TmgSZSDNR706D1xDq
+	 ONd6SFaTR6FhlMnXC7RTlcnMeL/EcNfM5F/6JwXKMnGQc7MnGWi6DPpljB4u2Jkj7dN6l
+	 Ztg7DfK7Z6b7LhzTFEytNpPER6+/fZir5xtqivaOcpQn4b2NJWQLnzNOaVkPg8hGImB3I
+	 V3jGGzrkp+krzO08BNEqBnhHStQYXChHgiBY/WVXR2M7fZpf4eL7OdfCrujxa+Vs7XlzZ
+	 gqMuUZks8Agol/u8sdM3GkuKOWeL7cuvOBGoUiBFTbBzCj2zpm5lP3n5qzGjA9NTUmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c/N/802L";
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FA0606A31A;
-	Sat, 12 Dec 2026 09:30:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FA0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED044606A329;
+	Sat, 12 Dec 2026 09:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED044606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c/N/802L
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad95cf1;
-	Sat, 12 Dec 2026 17:30:13 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TGG0Rjq9
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9a93d;
+	Sat, 12 Dec 2026 17:31:58 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
 To: Srinivas Kandagatla <srini@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -47,9 +47,9 @@ Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: q6routing: unregister component before kfree
-Date: Sat, 12 Dec 2026 17:30:12 +0800
-Message-Id: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: wcd-mbhc-v2: cancel button work before freeing MBHC data
+Date: Sat, 12 Dec 2026 17:31:57 +0800
+Message-Id: <20261212093157.2754847-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -61,96 +61,90 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26996b18903a1kunmcae83962111210
+X-HM-Tid: 0aa269984c1903a1kunm5835927811139a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR8ZVh0YTBhNHhhDSEpCQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
-	hMVUpLS1VKQktLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT01LVkgfSk9NGkoaHR1OGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=c/N/802LWb8UadLmf/dApVwtCB1Aj7frqH5HH2UiaIR+wCk1iuPjSlQiKN+CRQo5LYuDsXCiOOd3B8MRpwSp0bewSOGM7D2ZGLOLlKM8exbwwxXchrK5M2bVTX1n9gHW0O1/4sNaP56zEjDRhHqVg0HLUm1imNndL8K5KRACGAI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
+	b=TGG0Rjq9P1EOPzXlImDcdl5ArasuteDvDFXVTQsu/TD51d99YLXYLQxsxGTXMK18Ij9ZPINrCIYWsS9Fd6u1SQKrWlwk4jVN7gM51A5F7wiWvaKInNE87ko7giOFMmdqDVgm14nBlQ5qldwV9tX/lMFQIh5qtyXGznPrhphz3sg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=5/l3YH2rDUYQNfW3S8H2jD5lqCPeqq9pUuSLpjHvh7E=;
 	h=date:mime-version:subject:message-id:from;
 
-q6pcm_routing_remove() frees routing_data while the ASoC component that
-the same driver registered in probe() is still registered.  probe() ends
-with dev_set_drvdata(dev, routing_data) and
-devm_snd_soc_register_component(), so the component is only removed by
-the devres action after remove() returns.  During the window between
-kfree(routing_data) and devres_release_all() the component is still part
-of the card, so a PCM backed by it can be opened and a hw_params request
-is dispatched to routing_hw_params(), which does
-mutex_lock(&data->lock) on the freed routing_data.  The drvdata still
-points at the freed object, so the lookup succeeds and the mutex is
-taken on freed memory.
+wcd_mbhc_deinit() frees the MBHC data but does not cancel
+mbhc_btn_dwork.  The delayed work is queued by
+wcd_mbhc_btn_press_handler() with a 400 ms delay when a headset
+button is pressed.  If the codec is removed or its component is
+unbound while the button is still held, wcd_mbhc_deinit() frees the
+struct wcd_mbhc while that work is still pending.  When the timer
+expires, wcd_btn_long_press_fn() runs on the freed object and reads
+mbhc->current_plug, mbhc->buttons_pressed and mbhc->jack.
 
-A KASAN report from that path is included below.  The failure was
-reproduced on Linux 7.4-rc6 (292ac9b693fa) with the unmodified q6routing
-module on a stub platform device and a minimal ASoC card that lets the
-ALSA core dispatch hw_params for the component through
-snd_soc_pcm_component_hw_params(); the stack below is that naturally
-dispatched path, not a direct call to the callback.  The same report is
-produced on current mainline (07aa4b02beee), where q6routing.c is
-byte-identical to 7.4-rc6.
+The window is deterministic rather than a narrow race: the work is
+armed 400 ms before it runs, and nothing in wcd_mbhc_deinit()
+cancels it.  The accesses are inside the driver, so this is a
+use-after-free of the driver's own object.  A kernel with
+CONFIG_DEBUG_OBJECTS enabled can hide the problem: timer_fixup_free()
+deletes the pending timer while kfree() checks the object, so only
+the "ODEBUG: free active" hint is printed.  The KASAN report below
+was obtained with debugobjects disabled, as on production kernels.
 
-Unregister the component before freeing the routing data: call
-snd_soc_unregister_component(&pdev->dev) before kfree(routing_data).
-That is the in-tree wrapper for
-snd_soc_unregister_component_by_driver(dev, NULL); it removes the
-component from the card and unbinds it from its rtd, so hw_params can no
-longer be dispatched to routing_hw_params().  The devres action
-installed by devm_snd_soc_register_component() still runs later, finds
-no component for the device and becomes a no-op, so the component is not
-unregistered twice.  The probe failure path needs no change because no
-component is registered there.
+Cancel the delayed work before freeing the MBHC data.  free_irq()
+for mbhc_btn_press_intr already runs earlier in wcd_mbhc_deinit(),
+so the threaded handler cannot queue the work again after that
+point, and cancel_delayed_work_sync() then removes a pending timer
+and waits for a running instance to finish.  The cancel is
+unconditional, so it covers every codec that tears down through
+this helper, and it does not change any lock ordering.
 
-Fixes: 791940779d65 ("ASoC: qdsp6: q6routing: remove component framework related code")
+Fixes: a5475829adcc ("ASoC: codecs: wcd-mbhc-v2: fix resource leaks on component remove")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y and
-CONFIG_DEBUG_SHIRQ=y.  Without this change the KASAN report below appears
-in 3 of 3 runs on 7.4-rc6 and in 2 of 2 runs on current mainline
-(07aa4b02beee); with this change the same unbind and PCM hw_params
-sequence produces no KASAN report in 2 of 2 runs, and the component is
-no longer reachable from the card while the window is open.  A
-reproducer is available privately on request.
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_DEBUG_OBJECTS=y; booted with no_debug_objects because
+debugobjects would otherwise cancel the pending timer and hide the
+use-after-free, while KASAN, lockdep and the other checks stay
+enabled).  The window was opened by unbinding the codec through the
+driver core; a fake codec provider calls wcd_mbhc_init() and
+wcd_mbhc_start() from probe and wcd_mbhc_deinit() from remove, the
+same calls wcd938x makes, so the freed object is the driver's own
+struct wcd_mbhc.  Without the patch the signature appears in
+wcd_btn_long_press_fn() (4/4 runs, including an unbind issued
+immediately after the button interrupt); with the patch the same
+sequence produces no KASAN report and no ODEBUG hint (2/2 runs).
+A reproducer is available privately on request.
 
-Frames marked [test_env] in the reports below are from the test helper
-module that models the missing hardware; they are not part of the driver
-under test.
+ [   13.078484] BUG: KASAN: slab-use-after-free in wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
+ [   13.078491] Read of size 1 at addr ffff88800b9e3a00 by task kworker/0:1/12
+ [   13.078504] Workqueue: events wcd_btn_long_press_fn [snd_soc_wcd_mbhc]
+ [   13.078550]  wcd_btn_long_press_fn+0x15/0x50 [snd_soc_wcd_mbhc]
+ [   13.078557]  process_one_work+0x5a2/0xcf0
+ [   13.078625] Allocated by task 77:
+ [   13.078639]  wcd_mbhc_init+0x97/0x630 [snd_soc_wcd_mbhc]
+ [   13.078704] Freed by task 72:
+ [   13.078718]  kfree+0x31f/0x500
+ [   13.078749] Last potentially related work creation:
+ [   13.078760]  __queue_work+0x743/0xaa0
+ [   13.078764]  call_timer_fn+0x120/0x3a0
+ [   13.078767]  __run_timers+0x30f/0x560
+ [   13.078830] The buggy address belongs to the object at ffff88800b9e3800
+ [   13.078830]  which belongs to the cache kmalloc-1k of size 1024
 
-[    8.269679] ==================================================================
-[    8.269685] BUG: KASAN: use-after-free in __mutex_lock+0xff/0x1510
-[    8.269703] Read of size 8 at addr ffff88800d076438 by task trigger/89
-[    8.269760] Call Trace:
-[    8.269766]  <TASK>
-[    8.269772]  dump_stack_lvl+0x68/0xa0
-[    8.269787]  print_report+0xcb/0x5f0
-[    8.269846]  kasan_report+0xca/0x100
-[    8.269885]  __mutex_lock+0xff/0x1510
-[    8.270229]  routing_hw_params+0xb0/0x1f0 [q6routing]
-[    8.270349]  snd_soc_pcm_component_hw_params+0x75/0x110
-[    8.270370]  __soc_pcm_hw_params+0x5d3/0x600
-[    8.270470]  soc_pcm_hw_params+0x46/0x70
-[    8.270484]  snd_pcm_hw_params+0x418/0x9c0
-[    8.270518]  do_hw_params+0x30f/0x430 [test_env]
-[    8.270646]  trigger_fn+0x65/0xc0 [test_env]
-[    8.270807]  </TASK>
-
- sound/soc/qcom/qdsp6/q6routing.c | 1 +
+ sound/soc/codecs/wcd-mbhc-v2.c |    1 +
  1 file changed, 1 insertion(+)
-diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
-index ea51120..372d0b9 100644
---- a/sound/soc/qcom/qdsp6/q6routing.c
-+++ b/sound/soc/qcom/qdsp6/q6routing.c
-@@ -1235,6 +1235,7 @@ static int q6pcm_routing_probe(struct platform_device *pdev)
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1626,6 +1626,7 @@
+ 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
+ 	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_unlock(&mbhc->lock);
++	cancel_delayed_work_sync(&mbhc->mbhc_btn_dwork);
  
- static void q6pcm_routing_remove(struct platform_device *pdev)
- {
-+	snd_soc_unregister_component(&pdev->dev);
- 	kfree(routing_data);
- 	routing_data = NULL;
+ 	kfree(mbhc);
  }
+
 -- 
-2.34.1
+2.43.0
