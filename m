@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797068620;
-	b=JODr1y1SAWhD24p3pbIUQ/9KH1sQ/bpWZe+srHIWktjhrOLSQjDZypI8jAwLXYPW8tnA
-	 /yB34K3eDlUlO/EPsdNPmuab+ncamyvVVAfkI0w0NxlGj2EkSFO+lvQQLdqGr5Kb1JmL8
-	 2u15GB/ELpRBnnM/qzm+IqKxrDAJQIbAIVw4Y8RtEtyG+TRcTcPEBQEaGhvE9Q7D1Buqb
-	 66ETZi8gWfR9cxuyX1Qyo8xVzmngDL3yW6rObv33ilSyuLzqgpP9zcNhOs0beO9IoAUbv
-	 StD5WPsEDcEf/Z5jgyGyr/gGQZe64W8o273HoMVDoFF9SPFqh/4TF3VkY+l+YVJTpxA==
+	t=1797068727;
+	b=c9DuzdCGfmCsWHB1ZJlVzKW2y9eW2IukQNZo1zk+PNB+gOgozAbyvSLMYDQTWu56YrKZ
+	 3uc5pbgm7STqnxMkmVtN0Pwuc+vhMMaVBNYXHA1D1GLFWM9B2u784M3a+HEiNtgiD4X2/
+	 OLuCvOjZEkBB6FEx5i6ZwR1GBML8oe6MB7p8N9UrXaVxw3uJ2LitugRQkKghflpsbZCTA
+	 ZK5Bcsul3+ncZm4vxoQGfBgE2MIv46kVc1St6SD9+9Oy42O7Sxoycj/Rh9S1WpaJS4pUB
+	 cP26gvCTqlMo2OVw3/70Mg8qRu5H7bqjF+U/FbpJiUjVLL8gkxI2F5pAajgOtAMC/3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068727;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MF86mjsyaSopbbte6WZbvh7arae5b2X808bQXkT6PCE=;
-	b=hBG4oXLJkUnO86CQv1NrNv8XYwQ9bIBj0NBb4BUSKg/jJDKLvAVrRT3F7MN/UhvZWByC
-	 e14XCGGmDxHG7ga5/6cwasZYeu8y1R5sXBrzRB5T8jfngql0w3yj46VAplfRQoctm446s
-	 cU9uvbPRxa3DRuLA2wIaseCRjJnmvXrw2HsBE1/PeJ2QobV8PZTY95pRaEEQlMhPDllmn
-	 WzDcc8CFKeJIWkAx6yk8ApoVrnVNOH7IRiHe4xIGLV7bq3jTNlpSwO3kZM+m8rT+MXa1b
-	 /O5zyCoMC4y9xtDa6WXS/l2LXTt4RbJ/Fh994oHbsXMEEmTn+D/jfZxtbs7OsWnlzIQ==
+	bh=GUteBPC0J0VqpU78/wtJe2NlSFTpzUAyD/1TEdDXCTw=;
+	b=Czq1OhL002YpfVfhJ4T8jQ5ef7ZPLfURFSYJ8xLw9GgBaMDkj8OWiuzm/MEMdL3i8NBR
+	 OGOH6EtaGw0kcclbOr11irsSi/TZEj7ke/IpPwqzzquzlsOOZQqtekJn+9bFZHRQobxHg
+	 FoEskXpeGzj+mozDaGGhdgcEsA+AJtr124+8SsLDasZFLYKFVc6JIgDG6UtQ/TJbhqtoG
+	 uRY5t56I9Lx3qSEo6oUZNpJhsL0sz9mPBNxlta72ks+TVx6lP6pFL3B3El5ing2Zl7bPg
+	 Skz1cy9+KySw0AzbyUxog7IoAMEyzNUhPn4YGBN9Mm2x99a0qx9+v+gTuUGtNEH46Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIoleImI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZq03tLF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A86606A31D
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 09:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D6606A325
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 09:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIoleImI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695381F00936;
-	Sat, 12 Dec 2026 09:43:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZq03tLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F3361F00936;
+	Sat, 12 Dec 2026 09:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068620;
-	bh=MF86mjsyaSopbbte6WZbvh7arae5b2X808bQXkT6PCE=;
+	s=k20260515; t=1797068726;
+	bh=GUteBPC0J0VqpU78/wtJe2NlSFTpzUAyD/1TEdDXCTw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oIoleImIY4zjlIk2BI/z1RU351xfv82yz3vVGS79WLDiWM2YBkVpSPaJlzes1R7kJ
-	 1LeT0h51duzkstKJolrJAE7bQajgyvqCtHwFJlZtwHdB1jhXIIPGhz2WzwIi9mJsXP
-	 qImRpXmnoYE1qePLSkSDhSi6fcVj3Xik5JLGuQfeVS5NNcFsKDYK9PO+EdKEs/pVkL
-	 IF7Z61aAbkxJ8ughnsTQXOaPhkXOX5siN+iUmwVbRqISzGi0mB0LXGGNxoKMdp7ygP
-	 Scj28xxTdEKlfTmujuJEFDRB+AqY2+2/JdK06L+wWwhC6lJXgxBFfGJMzqwQt2Iett
-	 v7gQV2lqk8Z4g==
-Message-ID: <sashiko-outbox-265301@kernel.org>
+	b=ZZq03tLFul3UVkXzJVQT4KgQ+Snthna9hziPaUHEPXDwWD1hZG6Gsgr41S7k8z/88
+	 O1X6RZs92cNCJn0gkGuhLYFof1Qz0kuvF0beqdh6Se2uwV7mTak+N4zlOdLUyNQgMZ
+	 JyEQKFi4nPy7kVnHnl0VWHek8tQ5iWlha+a20RMhVllchNTer25P8rFSCU6X8wdy8m
+	 1D0k1WTebiPCveSoHUYDbifY08IUeYrr2SdARnVqaKcbF/SU+Clpw48jkP9A1Tg0xV
+	 LQsk9rxBrWSNBYwXnZM+FtRbGbFTPDKm2QTlTZ6enHehSeiK4WoQx4qNrzzQp+IgOL
+	 3GKUXgdbOFiZw==
+Message-ID: <sashiko-outbox-265306@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: uda1380: cancel the flush work on remove
+Subject: Re: [PATCH] ASoC: rt5663: cancel the jack detect work on remove
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hao Jiang" <haojiang@stu.pku.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
-References: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
+References: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,67 +59,91 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:43:40 +0000
+Date: Sat, 12 Dec 2026 09:45:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ASoC: uda1380: double component unregister in
-  uda1380_i2c_remove()
-- [Medium] ASoC: uda1380: cancel uninitialized work in
-  uda1380_i2c_remove()
+- [High] ASoC: rt5663: rt5663_i2c_remove() omits cancelling
+  jd_unplug_work
+- [High] ASoC: rt5663: jack_detect_work re-queued during devres card
+  teardown
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] ASoC: rt5663: I2C write to unpowered codec in rt5663_remove()
+  [1]
 --
 
-commit 3e6ebc16ea7396a930e411f44d4858770d6b3f25
+commit 4a71ffba5deaeec4a8620510b74dc33a2d5601b8
 Author: Hao Jiang <haojiang@stu.pku.edu.cn>
 
-ASoC: uda1380: cancel the flush work on remove
+ASoC: rt5663: cancel the jack detect work on remove
 
-This commit adds a .remove callback to the uda1380 I2C driver to unregister
-the ASoC component and cancel uda1380->work synchronously before devres fre=
-es
-the driver private data.
+This commit adds a cancel_delayed_work_sync() call for
+rt5663->jack_detect_work in rt5663_i2c_remove() after free_irq() and before
+regulator_bulk_disable().
 
-> diff --git a/sound/soc/codecs/uda1380.c b/sound/soc/codecs/uda1380.c
-> index d2a64740d5df5..0ab95626a3839 100644
-> --- a/sound/soc/codecs/uda1380.c
-> +++ b/sound/soc/codecs/uda1380.c
-> @@ -811,6 +811,14 @@ static int uda1380_i2c_probe(struct i2c_client *i2c)
->  	return ret;
->  }
+> diff --git a/sound/soc/codecs/rt5663.c b/sound/soc/codecs/rt5663.c
+> index 8657a79feaaec..cb5dd1445710b 100644
+> --- a/sound/soc/codecs/rt5663.c
+> +++ b/sound/soc/codecs/rt5663.c
+> @@ -3737,6 +3737,7 @@ static void rt5663_i2c_remove(struct i2c_client *i2=
+c)
+>  	if (i2c->irq)
+>  		free_irq(i2c->irq, rt5663);
 > =20
-> +static void uda1380_i2c_remove(struct i2c_client *i2c)
-> +{
-> +	struct uda1380_priv *uda1380 =3D i2c_get_clientdata(i2c);
-> +
-> +	snd_soc_unregister_component(&i2c->dev);
+> +	cancel_delayed_work_sync(&rt5663->jack_detect_work);
 
 [Severity: High]
-Does this unregister the ASoC component twice on every device removal?
+Should rt5663_i2c_remove() also cancel rt5663->jd_unplug_work?
 
-uda1380_i2c_probe() uses devm_snd_soc_register_component(), so devres calls
-devm_component_release() right after uda1380_i2c_remove() returns.  The
-second unregister then runs list_del() on a poisoned list_head, causing list
-corruption or an oops.
+When a headset button press is detected, rt5663_jack_detect_work() queues
+rt5663->jd_unplug_work, which can happen even during an in-flight run that
+cancel_delayed_work_sync() waits for.  Once scheduled, rt5663_jd_unplug_wor=
+k()
+re-queues itself every 500 ms while the jack stays inserted.
 
-Switching to snd_soc_register_component(), or keeping devm and cancelling
-uda1380->work in soc_component_dev_uda1380.remove, would avoid the double
-unregister.
+Because rt5663_i2c_remove() leaves jd_unplug_work armed, it fires after
+devres_release_group() frees rt5663, causing a slab use-after-free in
+rt5663_jd_unplug_work() and the timer/workqueue core.  rt5663_suspend()
+already cancels both works in order.
 
-> +	cancel_work_sync(&uda1380->work);
+[Severity: High]
+Can devres teardown re-queue rt5663->jack_detect_work after
+rt5663_i2c_remove() returns?
 
-[Severity: Medium]
-Can cancel_work_sync() run on an uninitialized uda1380->work here?
+Because the ASoC component is registered with
+devm_snd_soc_register_component() and snd_soc_bind_card() links the card wi=
+th
+DL_FLAG_STATELESS, the card stays bound until i2c_device_remove() calls
+devres_release_group() after rt5663_i2c_remove().
 
-uda1380_i2c_probe() zero-allocates uda1380->work, while INIT_WORK() is only
-called in the component probe callback uda1380_probe().  If the I2C device =
-is
-removed before any ASoC card binds, cancel_work_sync() reaches __flush_work=
-()
-with work->func =3D=3D NULL and triggers WARN_ON(!work->func).
+During devm_component_release() -> soc_cleanup_card_resources(), machine
+drivers such as avs_rt5663_codec_exit() clear the jack with
+snd_soc_component_set_jack(component, NULL, NULL).
 
-Moving INIT_WORK() into uda1380_i2c_probe(), or cancelling the work in the
-component .remove callback, would prevent this.
+rt5663_set_jack_detect() unconditionally calls rt5663_irq(0, rt5663) even
+when hs_jack is NULL, re-queueing jack_detect_work right before devres frees
+rt5663 and triggering the same slab use-after-free 250 ms later.
+
+Unregistering the ASoC component before freeing the IRQ and cancelling both
+delayed works (for example via devm_add_action_or_reset() registered before
+devm_snd_soc_register_component()), and skipping rt5663_irq() in
+rt5663_set_jack_detect() when hs_jack is NULL, would close this window.
+
+>  	regulator_bulk_disable(ARRAY_SIZE(rt5663->supplies), rt5663->supplies);
+
+[Severity: High]
+This problem wasn't introduced by this patch, but can disabling the
+regulators here cause rt5663_remove() to write to an unpowered codec
+[1]?
+
+Because the ASoC component is unregistered later by devres_release_group(),
+rt5663_remove() runs after regulator_bulk_disable() and issues
+regmap_write(rt5663->regmap, RT5663_RESET, 0) to an unpowered device, which
+can result in an I2C NACK or bus error.
+
+[1] https://sashiko.dev/#/bug/linux-a8cc03eb-4292-4541-82c8-3a4ecff5cabf
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212092918.2753=
-391-1-haojiang@stu.pku.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212092902.2753=
+302-1-haojiang@stu.pku.edu.cn?part=3D1
