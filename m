@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035045;
-	b=Cx2p3g8SWDbzOtVipp5fRa7zD0gcqqa1d/zRgJG3I+LVYuMo5DtHuHMVbwhKRLoNa2mc
-	 NRCSKj5u3KaP+BUOFtAL6EHL49NIrytYvEGrHIeL6M40LAXhCs+12MwRd7giH514AMdG7
-	 tnGuOkIDh62qYQJYBU6QCxk550hh5mU+Go1MLiIxT02zFvqfX9r0Qb1PYV2IsUB0Kw0eM
-	 NA2VRGrSMY3tYZ9fOQCRqPkvh/C5QRt6VLbpbTo0epzLvvmX/PnfOJ1IhwJE12d/RUmU6
-	 m6tZg+6NwfWgrfhA/vbXGYUVO5LnJ0jttwrrbE5T0CN4OesS1E2ZayaqwxHUnFFmUHg==
+	t=1797035840;
+	b=YUeBAkZ3jw+hXNMvGyl4+u2UoW4PTn21ZTxTSYsB6Pm5JzlWkqZuFhlsRGFp43mXeq5E
+	 uTNuP/oQHtKSDGz2HNyh8ApxsSpjg8K2D+XUDhfN/nT5TfH7KMDFT+k2tqRBZ0Rpy+Pa5
+	 ydyYvuR9Odl0XjVonmXns+fIUeDWjRwSY4xkFNtxCLAXisC/Xj18CzSCU3fCuqS+yZcK0
+	 pkxaKCqBpKaz5fVFNDRgxkZ4goR4p6bv2g5rAA9M33ORFBYbozfQn8ICvm76LvdVpVFYa
+	 ebCkyq3Tf6kIq1MqcJ+U9gZK/sYJqGJGUB+Plf/VOapRw9XSA5zedNrsICQlldeWXgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035045;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
-	 Message-ID:Date:MIME-Version:To:Cc:References:Subject:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
-	b=IHI+4l7c/yoXCZaHEzLGbWUyphmp/ph1QfalvBh3ATh8Ko3Eg0h2BOhwtpzL90ZxX37V
-	 W41JaayHJmS5GQRgSnMDB5CRUWkNGPOF4SBQqLuimUJtm38U9wUhoNSkr7jNjfR/gISYo
-	 9m5jxXf92Yl5qZoWK3Iz4A+ja7ivVp9gGaA+s8qBsKD5+8cP1kqv8uhKNggTyEfdUDMUT
-	 bH0dDZ9BDRaHeFexL5yeypdnbs3NaQcw2TUo75/obXz6fLsQnpNbXc7B5RpaR7gFqOXcj
-	 c7CcTt8b3YLgSUT3RAoFRW1OclMNciZ7OhDRnuZYZpkJXdhzaXjtQLNmQ1bvB7VczJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035840;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
+	b=X7EKQqPOdDAOFp5Ua9X7pbRSQnKKIsfFDFC0J2CJX/wqQHvi/ktPcsR13xS9y1v/vSbD
+	 d+jOptlMQofMVysaALf1wBhuVDQFLmeEDTqorC+26yn9gM1CFTAmLUkuH9+eVSxS8r6kn
+	 AR045RxQZQP08AafArFNYBo9rGXaUqdCW8hULyjYvSDokKs7xS3a9IRgOIbvHziXVlb3n
+	 VCyWX6Q/elXX6qYx5PHp/H/lwscQB8O5X5dW+eUbXPRy3nmKEzU2mT2ggJ+3TNyCkrGas
+	 a/TI7hpg7e4ZTbaLA3PXkA6qvVmBQS/wy7P+cPA8DK7EA+CJtn/aBNofQMeMPKbYTqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riseup.net;
-	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b="LGQcnV/p";
-	arc=none smtp.remote-ip=198.252.153.6
-Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42086606A31A;
-	Sat, 12 Dec 2026 00:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42086606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CC02606A31A;
+	Sat, 12 Dec 2026 00:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=LGQcnV/p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1797035039; bh=JCRz6Y7IagWHiu6GFJpKegCZF6FSXc0+xPDR/PnmBrY=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To:From;
-	b=LGQcnV/pROsn7hVzGOckOJl9NVJ0NjAlBw5StLFRC74d0Pn2wMGv4uhu7xj1RfwuH
-	 3jlldD3sIaOETUu4tAqQNkzzj/sG4SRTt8tP6uC+oPUltUBUew2J9QK20BsuBJJ7Dp
-	 k9CR+AEliz+n9H2rD9mfoAniFrwk6IK2m4+i/f8Y=
-Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx0.riseup.net (Postfix) with ESMTPS id 4jmRy72cQpz9s6j;
-	Sat, 12 Dec 2026 00:23:59 +0000 (UTC)
-X-Riseup-User-ID: E3ED730D3B72044FEC35B0FA84827B02DC49B6C06F5E6E1414A05DAAFC0D6383
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jmRy551hBz1xs2;
-	Sat, 12 Dec 2026 00:23:57 +0000 (UTC)
-Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
-Date: Sat, 12 Dec 2026 00:23:49 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
+	b=nbrCCEBxohfXghecp9jt6BhWGyOb2sRyixgK0YxtwaIJcUNaE0cwtJ/Yu1MWMX
+	5/YqcWDm9NlG3y4b07CX1sDAiPBqGW7kfTEjWN5u3LIx2rCV1k/a4loi8SV6PEJj
+	BC4lUllLkj7Zohak7fIY7OpQ2lPkfs1W+NTQkrXGjwf7c=
+Received: from [127.0.1.1] (unknown [114.214.176.8])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBX4kY5lxxrXsJUAQ--.5947S2;
+	Sat, 12 Dec 2026 08:37:13 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the
+ applied series
+Date: Sat, 12 Dec 2026 08:37:13 +0800
+Message-ID: <179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>
+In-Reply-To: <SN6PR19MB23032A37439C9DC2310C9F00FC532@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,201 +62,86 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------XoUzjRz1Vw0YY0X2RmhEPX1F"
+X-CM-TRANSID:3pYKCgBX4kY5lxxrXsJUAQ--.5947S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXrWDAryktw1fZw45Xw15twb_yoW5Cry7pF
+	Waq3Z5Kr1vkay8Cr4kur48Ja4Fkw4ftFW7uryUGryUCan8Ww1fArWSga98Aa9rCrsYg3WY
+	vr4UW398CFs0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
+	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
+	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07betCcUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2sbNiR8ZABcsj
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------XoUzjRz1Vw0YY0X2RmhEPX1F
-Content-Type: multipart/mixed; boundary="------------BIDnWBzr3Ruxj3b4ukDDRUhG";
- protected-headers="v1"; hp="clear"
-Message-ID: <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
-Date: Sat, 12 Dec 2026 00:23:49 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: ckeepax@opensource.cirrus.com
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
-Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-Content-Language: en-US
-From: Rafael Diniz <rafael@riseup.net>
-Autocrypt: addr=rafael@riseup.net; keydata=
- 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
-In-Reply-To: <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
+Hi Marco,
 
---------------BIDnWBzr3Ruxj3b4ukDDRUhG
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+You are right on the substance and on the process, and I am not going to
+argue either.  Let me answer point by point, since several of them are
+things I can show rather than promise.
 
-T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTI6MjA6MTdQTSArMDAwMCwgTWFyayBCcm93biB3
-cm90ZToNCj4gT24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTE6NTg6NDFBTSArMDAwMCwgQ2hh
-cmxlcyBLZWVwYXggd3JvdGU6DQo+DQo+ID4gUHJvYmFibHkgYSBiaXQgb2YgYSBxdWVzdGlv
-biBpZiBvbmUgd2FudHMgdGhlIGNvbnZlcnRlcnMgdG8gcG93ZXINCj4gPiB1cCBpbiB0aGF0
-IGNhc2UgYXMgd2VsbCwgc2luY2UgSSBndWVzcyBpdCBtaWdodCB3ZWxsIG1ha2Ugc2Vuc2UN
-Cj4gPiB0byBzdGFydCBhIGNhcHR1cmUgZnJvbSB0aGUgbGluZSBieXBhc3MgY2FzZS4NCj4N
-Cj4gPiBJbiB3aGljaCBjYXNlIHRoZSBDb252ZXJ0ZXJzIFBvd2VyIHdpZGdldCBwcm9iYWJs
-eSBuZWVkcyBsaW5rZWQNCj4gPiB0byBPdXRwdXQgTWl4ZXIgdG9vLiBCdXQgbGV0IG1lIGtu
-b3cgd2hhdCB5b3UgdGhpbmsuDQo+DQo+IEkgZG9uJ3Qgc3VwZXIgY2FyZSBidXQgdGhlIGNh
-cHR1cmUgYW5kIGJ5cGFzcyBjYXNlIGRvZXMgc291bmQgbGlrZSBhDQo+IHBsYXVzaWJsZSB0
-aGluZyB5b3UgbWlnaHQgd2FudCB0byBkbyAocmVjb3JkIGFuZCBtb25pdG9yKS4NCg0KVGhh
-bmtzIENoYXJsZXMsIHRoaXMgd29ya3MgaGVyZSBhbmQgaXMgbXVjaCBzaW1wbGVyIHRoYW4g
-bXkgdjYsIHNvDQpwbGVhc2UgZHJvcCB2NiBpbiBmYXZvdXIgb2YgdGhpcyBwYXRjaC4NCg0K
-SSB0ZXN0ZWQgaXQgdGhlIHNhbWUgd2F5IGFzIHY2LCBvbiB0aGUgQXVkaW9JbmplY3RvciBj
-YXJkIChjb2RlYyBhcw0KY2xvY2sgcHJvdmlkZXIsIDk2IGtIeiwgUzMyX0xFKTogYSByZWdp
-c3RlciB0cmFjZSwgdGhlbiAzMCByZXN0YXJ0cw0Kb2Ygb3VyIGRhZW1vbiwgYnVpbHQgd2l0
-aG91dCBpdHMgdXNlci1zcGFjZSB3b3JrYXJvdW5kLiBBbGwgMzAgaGVhcmQNCnRoZSB0ZXN0
-IHRyYW5zbWlzc2lvbiwgZXZlcnkgZnJhbWUgb2YgaXQuDQoNClRoZSB3cml0ZXMgdG8gUjYg
-YW5kIFI5LCBzdGFydGluZyBmcm9tIFI2ID0gN2U6DQoNCiAgIGNhcHR1cmUgYWxvbmU6ICBS
-NiA1ZSAoT1NDKSwgNTIgKEFEQywgREFDKSwgUjkgMQ0KICAgICAgICAgICBlbmRzOiAgIFI5
-IDAsIFI2IDVlLCA3ZQ0KICAgcGxheWJhY2sgYWxvbmU6IFI2IDVlLCA1MiwgUjkgMSwgUjYg
-NDIgKE9VVFBEKQ0KICAgICAgICAgICBlbmRzOiAgIFI2IDUyLCBSOSAwLCBSNiA1ZSwgN2UN
-CiAgIGEgc2Vjb25kIHN0cmVhbSBzdGFydGluZyBvciBzdG9wcGluZyB1bmRlciB0aGUgZmly
-c3Q6IG5vIHdyaXRlcw0KICAgYnlwYXNzIGFsb25lOiAgIFI2IDZlIChPVVRQRCkgYW5kIGJh
-Y2ssIFI5IHVudG91Y2hlZA0KDQpUaGUgbGluZSBpbnB1dCBpcyBuZXZlciBwb3dlcmVkIGRv
-d24gb24gdGhpcyBjYXJkICh0aGUgbWFjaGluZSBkcml2ZXINCmluIHRoZSBSYXNwYmVycnkg
-UGkgdHJlZSBoYXMgaXRzIExpbmUgSW4gcm91dGUgdGhlIHdyb25nIHdheSByb3VuZCksIHNv
-DQp0aGUgdHJhY2UgY2FuJ3Qgc2hvdyBMSU5FSU5QRCwgYW5kIHRoZSBtaWMgd2Fzbid0IHNl
-bGVjdGVkLiBGcm9tIHRoZQ0KY29kZSBib3RoIGFyZSB3cml0dGVuIGluIHRoZSBzYW1lIFI2
-IHdyaXRlIGFzIEFEQ1BEL0RBQ1BELCBiZWZvcmUNCkFDVElWRSwgd2hpY2ggaXMgd2hhdCB3
-ZSB3YW50Lg0KDQpSZWNvcmQgYW5kIG1vbml0b3IgYWxyZWFkeSB3b3JrcyB3aXRoIHRoZSBw
-YXRjaCBhcyBpdCBpcy4gV2l0aCB0aGUNCmJ5cGFzcyBvbiwgYSBjYXB0dXJlIHdyaXRlcyBS
-NiA0ZSAoT1NDKSwgNDIgKEFEQywgREFDKSwgdGhlbiBSOSAxLCBhbmQNCnRha2VzIHRoZW0g
-ZG93biBpbiByZXZlcnNlIHdoZW4gaXQgc3RvcHMsIGxlYXZpbmcgdGhlIG91dHB1dHMgdXAu
-DQpUdXJuaW5nIHRoZSBieXBhc3Mgb24gYW5kIG9mZiB1bmRlciBhIHJ1bm5pbmcgY2FwdHVy
-ZSB3cml0ZXMgT1VUUEQNCm9ubHkuDQoNClNvIEknZCBsZWF2ZSB0aGUgcm91dGVzIGFzIHRo
-ZXkgYXJlLiBUaGUgYnlwYXNzIGlzIGFuYWxvZyBhbmQgZG9lc24ndA0KbmVlZCB0aGUgaW50
-ZXJmYWNlOyB0aGUgZHJpdmVyIG5ldmVyIHNldCBBQ1RJVkUgZm9yIGl0IGJlZm9yZSBlaXRo
-ZXIuDQpMaW5raW5nIEFDVElWRSBhbG9uZSB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJy
-aW5nIGJhY2sgdGhlIHByb2JsZW0NCnRoaXMgcGF0Y2ggZml4ZXM6IHdpdGggdGhlIGJ5cGFz
-cyBvbiwgQUNUSVZFIHdvdWxkIGJlIHNldCB3aGlsZSB0aGUNCmNvbnZlcnRlcnMgYXJlIGRv
-d24sIGFuZCBhIGNhcHR1cmUgc3RhcnRlZCBsYXRlciB3b3VsZCBwb3dlciB0aGUgQURDDQph
-bmQgREFDIHdpdGggQUNUSVZFIGFscmVhZHkgc2V0LiBMaW5raW5nIGJvdGggQUNUSVZFIGFu
-ZCBDb252ZXJ0ZXJzDQpQb3dlciB0byB0aGUgT3V0cHV0IE1peGVyIHdvdWxkIGJlIGNvcnJl
-Y3QsIGJ1dCBpdCBrZWVwcyBib3RoDQpjb252ZXJ0ZXJzIHBvd2VyZWQgd2hlbmV2ZXIgb25s
-eSB0aGUgYnlwYXNzIGlzIGluIHVzZSwgYW5kIGEgY2FwdHVyZQ0KYnJpbmdzIHRoZW0gdXAg
-aW4gdGhlIHJpZ2h0IG9yZGVyIGFueXdheS4NCg0KVGVzdGVkLWJ5OiBSYWZhZWwgRGluaXog
-PHJhZmFlbEByaXNldXAubmV0Pg0KDQpUaGFua3MsDQpSYWZhZWwNCg==
+Cc: the recipient list was built from the MAINTAINERS entry for the ASoC
+QCom drivers, and nobody added the people already in the thread.  That is
+my mistake, not a tool's.  The v2 send script now carries a static check
+that every human address seen in the previous thread appears in To/Cc.
 
---------------BIDnWBzr3Ruxj3b4ukDDRUhG--
+DVDD: confirmed in the source, and you are right that it breaks probes.
+_devm_regulator_get_enable() returns PTR_ERR() directly, so the _optional
+variant yields -ENODEV when the supply is absent, and patch 1 had just
+made dvdd-supply optional for aw88461.  There will be no -ENODEV branch:
+the non-optional devm_regulator_get_enable() gives a dummy regulator when
+DT does not describe the rail, which is the assumption you described.
 
---------------XoUzjRz1Vw0YY0X2RmhEPX1F
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+I2SEN: I ran the test you asked for, on the board, with the driver that
+is in the tree (no follow-up patches applied), by reading/writing the
+codec registers through /dev/i2c-9.  Points that matter:
 
------BEGIN PGP SIGNATURE-----
+- The profile does set SYSCTRL.I2SEN at probe: idle SYSCTRL reads 0xd343,
+  i.e. PWDN=1, AMPPD=1, I2SEN=1.  The driver never touches that bit.
+- With I2SEN cleared before a start, the PLL still locks: SYSST reads
+  0x0211 (PLL_LOCK bits 0 and 4, BOOST_READY bit 9) and bit 5 (NOCLKS)
+  stays clear, including while the lock poll runs.
+- SYSST bit 8 (SWITCHING) only rises once I2SEN is set again, so the bit
+  does gate the audio path, it just does not gate the PLL reference.
 
-wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmsclBYFAwAAAAAACgkQosoy7GG8Tlzt
-hQ/+JEQ1deGFKXmkVCF5V3FZUz7pebfzhkf5SYAkTmnZcafcxGspH10EfQy6F5P4e4DlTk/4PoJx
-3fkj0V17IH8pwFoWuB9NVKCNcv1DoDNhtQPrbpDgUFQX9Tih71Dc83eq9XGvVxmXC+s/RolCl0d5
-C+s8E+jreM/DNqyy5Fq3p2MtSYWDJQjIYwtExiDI1R3GlTcG90GQymKOAs9xQAgFbsr0hRjm4mph
-rJd9gvJZP5wsmS2jAbePcxQFmvOgvw7FcybFOW2kO2yaTe+doQ7lzLyuplZByV+XB+gGvNkO4uKr
-UlmZkmJ8WVOu9IK770ZYnah9O2Tm+DkPbuqvBv3L6ZoJNKHj3LQKSXIfaN35DU/skG/dotJa5M+/
-3bSoKu3mcOAl+rITS6KMZnynIT9IuZXTgChY0NZBm8smI/5NnhZiN44DU2Ma5QY2hXoE6I+V2hJM
-/gs2SGLpleQ0R4SzQNoUfmTnsCYcedksE7Vl6TkywyE/AzBoan4Fa8nQy9x0NQNgx7sfKGLv2iFv
-WR0dz2XpWBD6nxd5CaYlQz/aAU4j95iIGVGadx3NprT8AWDr/lmPXK2hGbtqrhbIbf6rqyGPWsNO
-ogFbKGde8JET/EISzkDPF0wUSPv670FqsomqY0shMv2vpIyqkZ7OF/mF7gMgmSz0bkQI0Phh+XSP
-UCM=
-=vvqM
------END PGP SIGNATURE-----
+So the silent-second-playback failure does not reproduce here, but your
+conclusion is still the better one: there is no benefit in toggling the
+module, and the other Awinic drivers leave it to the profile.  v2 drops
+every I2SEN write.  What remains of that patch is the I2SCTRL1 part,
+which is a real bug: hw_params() and recover() wrote GENMASK(9, 0), so
+they clobbered I2SMD and overwrote I2SSR, and the I2SEN define pointed at
+bit 3 of the wrong register.
 
---------------XoUzjRz1Vw0YY0X2RmhEPX1F--
+FW_LOADER: patch 4 goes away; select FW_LOADER stays.
+
+Fixes: added where a commit in the tree is being fixed
+(e316e097ee60 for the codec, 2f1e8c7f7cd3 for the binding).  The commits
+that only reword or tidy code get no tag.
+
+Comments and macros: the redundant comments are gone, and the delays
+become one enum like aw88261 instead of a macro per delay.
+
+Lumping: agreed.  The series gets split - the fixes first, the cleanups
+afterwards - and patch 3 becomes three patches (optional RSTN, default
+ACF name, DVDD) as you asked.
+
+Timing: v2 will not be posted before 2026-12-18, and it will not be
+posted until I have run it on the board.  The cover letter will say what
+was run, on which board, and the register readings that back it.
+
+I understand why you cannot tell whether a human is on this end.  The
+answer has to be the patches and the test numbers, not another apology,
+so that is what the next version will be.
+
+Thanks,
+Qianhui
+
+(AI-assisted; I reviewed the code and the measurements, and the decision
+to post is mine.)
+
