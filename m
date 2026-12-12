@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069792;
-	b=uKyCDAghx+pa39Suyhhots8g7g5JpFAH/RiwHGhVoNCij7ki7WeMbbYN0ZnF76kvFZRO
-	 WBD5ZbzimqqomnmSmD/b5D85mYJpUUc4LHA5viR2RL5Bd3mYqUE2Ql7YKKhfQtw8uXpT5
-	 R5kfjnUnHdxllkp2eSvSu+ZlYQH8vYYpaf6gyS4aQAPFoyfYIUR1ZQS9voq7xQ0q4XTeR
-	 pFzJ2K3Jc2/XBhvWpNogwtedIvd7i8dNcrc28d6GGcRlUFKVWg1DfjS81ZfozwZpLlFJw
-	 FBKPtvZwsC6lKdun7+Ie9bJwZ0/nYO7gwwGLd1gmYnXTAvc6BC1YK2cOi64ElvAeYkA==
+	t=1797069799;
+	b=g3JcPIs1TE8zwplUrUpUpeYyJDyU5SZ2t7qkqu9IBVSeiLP9nV6ZUtFKInRRgNqcpXz2
+	 oX0rOv30fRPS7mUR2iv8HHjJIKyimaQMwXuGxf7l+yicHT/yz+UhCfSsISFTaaj2rUd8C
+	 kpF4XpOzwhmw1uuyztXJ/Ki+O5artaGWcAmgQCxoVWcMr8GBrGpUlQUFpYR/bVYSq7Gvf
+	 ergkDlDPasqsrJ0raUdd44LUiGYJ7fUb6Lp0Ops+WfTRhdTRJdFgySYtEa0bRAG4QF7rd
+	 Gj9lVWynohgvGUFLQFeZDpsDIDfkIgdsAaglQ3OV3w/26e08PMIlKaKcDgMlVWqctTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069799;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
-	b=vDWjh11CfvTxwBwi058WCOL1eNZEuQJnivW8dIVuKK9ep9Z9xZp+2kYLnVVRV6acpVan
-	 xHrug3j8QYs2xCyUHBKNT5gz4ofuQD1mwBOMtqOu71pQkbAwliPWppElqZxZvh0lh8oIK
-	 anm90Dnhk/3R8j13baXu4+t5cheVgRClK8aTguXhcGoHsT/hc5DJlYv/FL09h32EUbhe3
-	 KwkOkMamIApkh0TAVcmNofEWfvLls8a6y8tbe+9FhLRpQK+gzlAgUiwqorXpgOW0Y+78b
-	 H9wJjg4exa4IISPtBFn2fSnxa/SvNZhuLDJq4XBm5/2ePIPsRqPfhbRO+8jGEuoqkvg==
+	bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
+	b=FMelBtFCSZSkWhRY4pOPy97H7xpuxOJCcRtHAssJuKhfT/4asSHJUO8eGGWA0Dwa5fSe
+	 SU4qcz0V4uZ6EZyXOc2DFJC5pPaI6pMWkI7FSfVTBLjze2v+XMqOtcmFo4H+f7HAQwM6y
+	 N88cBOBgNhsDkqtMzt5dZ6mbzqLtVaiG+EfngXWl6K/EAdhlQEmZ93ldn3zQtFYPyZuNE
+	 hpr8IxEl0m83Leru8EcyYzOyL2t/t8dnIgaZfX9vBEb53QefVmstyfLxd3crICtjxDfZ6
+	 zGsePUWqIGSEhwh2xVWChGpmHaO0JXiPwK+diF6hVqvIlbdHWUZi1MuW3IpTZ1uT2Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t86tdxVs;
-	arc=none smtp.remote-ip=74.125.82.193
-Received: from mail-dy1-f193.google.com (mail-dy1-f193.google.com [74.125.82.193])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wO3dUYfU;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF2C606A329
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 10:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF2C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA51C606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 10:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA51C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t86tdxVs
-Received: by mail-dy1-f193.google.com with SMTP id 5a478bee46e88-387609bc451so1363768eec.1
-        for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 02:03:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wO3dUYfU
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so525264eec.1
+        for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 02:03:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069790; x=1797674590; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069798; x=1797674598; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
-        b=t86tdxVsUDjf3rMxe4p5UISHW6DyDQ0mFv8x6CuNKAXoKK83Jp0g3lGFcSZwihb2kP
-         H9nZx3gqzkG5N6i3M1C/QVXvIFdxicU3zp2sLcavpuMYO5h5RXST4EHWTwgk/MW7SLov
-         hgldU+51ZHWU/4DZgG+wSgCgqyXkEWel7GAfKEPxdlzpMH9BxV413h+wuYQjwTLYxFt0
-         0t6OpdXBsOjjEBOfK5d84vc12PbqeZviU60SAyXzxaPsETiL3i9aj0tFLvlz44NMbWCn
-         KfxxqEGF0FOVcJnguLcPJQ4N1CeGQNZSFnZaDgFQcAfu+4dBlD0UIeAZLR+bKVQEw9zI
-         8D/Q==
+        bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
+        b=wO3dUYfUTBDrmti44shvnGdfoE91i9oNGU1hqKYAwAQ2iXLYtfznJ0i/bH1rGx5oVh
+         zpKit5RuZBnfJBY3mpbx0Y0yV5fFiqw7D22teE0YrwgIrl/ZUlxRz/hTmmLxGmX/mVTS
+         vRXjiYFvdHWyli+FwG+hrDpnLKLVocnwaAs7Tq2F6chJZefnL5mG/zjeNQLi2Okfwxpd
+         uudTwmIsPz1Ys0yqXCWdAdDc1r9gJR9Y+CgRZrkHijt84dN7C4lVgVzMGWfpEeDYWjyD
+         ncM/KrWA3iQqIrgzDwna9tiqcsm+1LHCLxpR3yjG3vdYEHopeBVGkCgxHaUG5DL6Jlv1
+         xUXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069790; x=1797674590;
+        d=1e100.net; s=20260707; t=1797069798; x=1797674598;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
-        b=qfqxJUjlnHPzm2ZCICbTCQyOGGOHrH2MkV1m2uqgTF+wMwExnd9PdH0mMgPUNC9sj6
-         btD9Hsbpw2E8wiC0+wt2MyPjNYxBaGci8YE1rq/BO/8yGYhOwrQAvzJ/plL8AB62+mTJ
-         9XoyUeojTlTX1S05603WnQZHgp9tp1gxD5sm2ZkPCjkenMb1HPV3GypSTN00AbwVvGBd
-         FAmaCiHl7dLBErhzr/2Ew8HxB/O0R2Flu/4GJhpcEn4F6SmNRoh2Ekc4DFF8kWFXWTap
-         Z5wO81WaTyRdtSQomJ8MpsWSQLSvdcNJzVRQ4MKE2XJcqrVeIqz/9uROHO8KzCzyYj64
-         qQow==
-X-Forwarded-Encrypted: i=1; AL+hErGPr1SN7guKLc3RVf/chGoZF4b8ZIW7ul+sYuEq7FTgaLScoEVq/dy6dHxGiQUZN8zRc2Kd9Z8a5iy2aQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9znY76rXmf8Fm5anOpzOOCMtoOr8uymVPcU5++ixsXvWSyDTCF
-	E5YpYG8FpX/9FF0llOzAfN2jVmNGB15F74Y+V1fXQLiOCjvkB/yDfbuz
-X-Gm-Gg: AZFdTZfFIhlt3r4PydEN8FMdePGWgIeKTSuc9IF2SVW/JHq+K921aZek/4xF/QRt/NP
-	CXjEA0S/qNW0CE3CNEazCiMc9ulDeIcZ1I0HTuzcbBIYX1ZJK1pCRSgd5K20Nk6wigDlJ2hFQ6F
-	kY18Y8okvK7tJULsz81fJG1CHPrW5o9BOwLesvsE5Sg7oO0+EM4vcSL10hgKVvBquCaS12yIvAt
-	oNxuNwOG57IXz0VE4rGXI+7Cgla7PDc6Pl+QlO7j/6P5KwNi/2wyJpQzRuidO3+Op5F2mPpxOcv
-	Q2tWCT2V4PjXt1sbVRKka1sLk6XgcedXm/ixa8As9Pu+8QgLed48ZiqcAbti754pQFxmpA8vVy7
-	XA+DflO8ioo9asmvos8534Jc63csgxKend04PUxKnGWx80d3Lqsfdn9COVL48Vkjpi+m+S6ETva
-	tBirVUuSIwsRpqnn1G1oT+Te9tZ7FpGrPdB9xt8q1bn0MyqOwq/4yc9PVWsodPv1tTcF0IYwj1v
-	MxoAsm2iLA1KDcO/KlMw6F+h2/mffrN30MxpPFzWAHCldXGCYXlMdZyGmBZZAnHVf/VoRpSRvNg
-	3eZq5dWjHTBl1cVQwMLHaNGZk7WMHQhXKZek/VQAwG9rjV7JE40Acpk7JA50wjzrKM8ijeH8ycV
-	Ap7mWsbQI6ujL9IzTjaVribEe6psVtOINOm659CN2f+maLh0O5yVo5GH0jdnChxJGhmUAEzxm4N
-	cfzqaMWZ+QRUlBZMnOf0k=
-X-Received: by 2002:a05:701b:42c9:10b0:1b6:161f:b010 with SMTP id a92af1059eb24-1b621130870mr1194710c88.12.1797069790241;
-        Sat, 12 Dec 2026 02:03:10 -0800 (PST)
+        bh=rJgDkvF8pwotagvLOM73owPMwZB9u4Ml/WjQ3kkMAeE=;
+        b=ibOjXr3yyOhUtyeN5Pm7vpkR0DmlAOZYPOEI0oTJ1gQPhvo7fL63MnMVqV3IeZaoBS
+         h71G2UIkt3bCplaPAVnDNTdfZ/sNBpRRQpIZ64rTEgNkaYFA0A2L7A7biBEyt8yGg8NF
+         kHsrLr0rg9EpDrNHN4M7bBcqZxV5iTHjM2iWKR3Nzqdq0oxsRKdoMykYEIIFYF3BE8Vu
+         qM5+brhMlXLNgsHv1wTdbh3SrFauuQ23GKIayTvzW9XOoLb0DpgSYrtUIGAd95fz5DOI
+         AgXF4hrKshAgYwLeP0Gs5XhULaLoKB2F0E/foCa6hfYjgZBkV67imLI7c5fzAvDs5ZxH
+         BO1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGksYnEquog5sUjLbFcBwJvBRWrXOlrdhH2AsUQeGvT/5HmlkvPZAG145j2npesYib18pC+Xcyr9M2Tnw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHa47X8DZAY5W/lZg4IQXZz06W57JbriPEvO/iKdBQ101N+Xbpe
+	AFI/NFBBlztLefK1bQnoU2BLfURj27NjX1Z142ko5sFhTTzaSgR0g8vf
+X-Gm-Gg: AZFdTZfe1hYQzsuY74aK+WkdxQab85ybuZ1lZfr/fdzDpqPFD9aOuMY6PKsN7hjxU/v
+	zKtWGPGanCcVKi4YomNck7KbKx0P8U3i6ZTPvkjXduSbfFyzEA2ffEeiY/tOpDmDCQxDMrG46Xf
+	HHUy3Pr8DFohqErbfSS73cKAL8texDkcpQ2FJUklI9FqidOKAEa+/IvXb5NycOYmNxoPQDFxf+s
+	+rmuHgfIMMLVqmwtaIkfOtyJPjdreMLJm/wx+45gvG+7Ic++y44E+W1mFU8LwVPPf9jhoYBmMrx
+	ykcmwjmHlbGvv3uifOd4TcFarbPP6AVmKNUJRucFU2BjSM7SAAN/nsSWfnn6bbyi7MF1G1xR0gH
+	EZyP36R/y+9w7DuunerF5b3rwTD5xzIOyHe0x1CeQErUQvUsHo/GYA+s2J5Bucm53XkinBhR7qS
+	ezJBdmAQuKuRxuseETjKfjzdV5IuljENlaqLnFw6yEgXe3SfR11dZfzivaHQCuvGSOomBGhTtz0
+	YHVzKql05jei8m0xY3/vt14zjUXZugeDY5EmMtMjo4QO6rHh0xAOwMQxxerYYpe5k4JH/X1jFge
+	GSu2Ggp2PpS5mcxg60HabYaXDCtUTi10hhySWqOqRArM6iKfE72ob77lozBJH7CSISF7s/Vu2T0
+	G26wUkB7T2dYzTHDy+Vp1w8GY+IfpRMjVpYKbd4PD59SzuzQS+c3cCoGus3lS6VP3RP7Fr6DNRL
+	LSO+WSIm7kFaP17vf2UjM=
+X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr514269eec.10.1797069797911;
+        Sat, 12 Dec 2026 02:03:17 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.08
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:09 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:17 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 01/30] ALSA: ad1889: remove gameport reference in to-do list
-Date: Sat, 12 Dec 2026 02:02:06 -0800
-Message-ID: <20261212100235.42454-2-enelsonmoore@gmail.com>
+Subject: [PATCH 02/30] ALSA: als300: remove gameport reference in to-do list
+Date: Sat, 12 Dec 2026 02:02:07 -0800
+Message-ID: <20261212100235.42454-3-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,25 +154,25 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the ad1889 sound driver's to-do list.
+it from the als300 sound driver's to-do list.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/pci/ad1889.c | 1 -
+ sound/pci/als300.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/sound/pci/ad1889.c b/sound/pci/ad1889.c
-index 42a8fa3f4fdc..6a68eca01f3f 100644
---- a/sound/pci/ad1889.c
-+++ b/sound/pci/ad1889.c
-@@ -16,7 +16,6 @@
-  *	Better AC97 support (VSR...)?
-  *	PM support
-  *	MIDI support
-- *	Game Port support
-  *	SG DMA support (this will need *a lot* of work)
-  */
- 
+diff --git a/sound/pci/als300.c b/sound/pci/als300.c
+index 5832f4d38c4e..caa77308c275 100644
+--- a/sound/pci/als300.c
++++ b/sound/pci/als300.c
+@@ -5,7 +5,6 @@
+  *
+  *  TODO
+  *  4 channel playback for ALS300+
+- *  gameport
+  *  mpu401
+  *  opl3
+  *
 -- 
 2.43.0
 
