@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071023;
-	b=LaBTfCTzj4U/P5tFVNmqVoMoo7cuppp+xpsVV9kSUCogMvLyO4FcCRWPeyaJwcYnhhdB
-	 UUmirwPgeSSGTOQQe0PA5N3MfSoYJsktFsChLxQUVqCwX1hB5MJAJX5AUcQ8xOdCf8l1g
-	 jO2nnTZvbH2cFjFD20t8x6lrpPelQbuxeADUbqc3ifEzCvgJ94F5bhmpBr2OmhJokDitJ
-	 6goIAiz1HhECg1GGMaf309xwduYEsnAEvPswbNKnF1oZJM6DAeSd3j3U8bIY3k74Qieas
-	 lRF4dLqOrss4mgdRlhEEZC5tn/v6sIxarYdoL8pTLgz3NojySDAJtYBIKtyt3C8oW7g==
+	t=1797071017;
+	b=xDWwZ+erBU96prnO1F0UXyCwZAvbKMkWaziD6xWf82yvkbG35ptnm3XRAiqZRokqQJMY
+	 0RMW7zD8/rgDpnLHpj8x+ny9D07LdR/ANtYKuZMJazzRbOdwbjt6uCS4Xm961xWxijyT7
+	 hwUT+c57IWHgEeC2VPDmli+t0N968jojYhDdxXMirs/8Zzwct0DHj2c/jcf+uvzygYB65
+	 d+euZHDVCHDdDPsDi4evN8pfVgGJjRI9q62bcfkCRljRuwu4MIUlKts6vWKOnTMGbhrhH
+	 2EcQ5xZYNmwulOcxtlVrqcOHaAb/GJPpg+eyG3ptERdPYiDS1xZSLyYyVuqWjd/QfQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071017;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=MhKy200GuuTA98svdj3VPtx9IIZEr/xOr4GfbKp+JPs=;
-	b=L9U+YBZCBuc9yg8KU4P6aaPwbU+Y4GkTiLy/iWHwom+SoPihZtYgco1P8w/WpxBJenJQ
-	 sdYX1Rm3TvRuX9asPFmlpVoiPeuCaCOMEX3gjdJB0Q3u8CSQPO27yU0JWwI8/4jGs8mj4
-	 +oTlrqTv+kfLrjV1t/TM1AMrxCMzUHk93BiELxZvDS1vUEct2aoyCfORILzlEtya09cOw
-	 rex/L6/ebZu8g1deAsP+/ltUHeNg4k5rnxFM1T0nNcZWkeO34MDP34l/8zNeDdXq57X0W
-	 GiuWoPYoN1x2vyI57C1ZfbKTsmlwzsczTCWwt2LhPuLzRLosItT9rWEnvgWDRVTgVwA==
+	bh=1UPZzgevJBRDqogf3sAz6lcvWLdrS6lHjSZCOgiH8Wc=;
+	b=LxK2XGTVYs2tBhsbA5BQtppHlZoQg60ew+310T0RdjN+9tj2u6Y/q6VQE72adFCj4nId
+	 SLqDMG2K1a/PBBivnlyDF65CxyKdzkYNAle0Ww9LdyALboR90Bu6FAtdPQ+4I6C0pl//j
+	 /zMWsd3LFygwIRzsJ6cobX0/Fj9tE/gqAFgrm4F9FbDvNrKrMhpdLFEGTF7+k/NsfMuRS
+	 gv99FlXOdWW5Cqg4CMhm82q38zTkPgLG8PNF+nPWXwyqVSijMEDcNOv0WQVRndwEw14Q8
+	 wWNfVFIrihVWKNCBNHaMIfwOxiDiMKm4ym5anpO754rbr6GFSKak3dhBx03pybgudFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PJSXBfyy;
-	arc=none smtp.remote-ip=95.215.58.8
-Received: from mta1.migadu.com (out-8.mta1.migadu.com [95.215.58.8])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dcqc7B9M;
+	arc=none smtp.remote-ip=91.218.175.5
+Received: from mta0.migadu.com (out-5.mta0.migadu.com [91.218.175.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A7E606A327
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 10:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A7E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161B5606A325
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 10:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161B5606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PJSXBfyy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dcqc7B9M
 X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=v7r9zDPtKra62XQqEPF1uR3oCaRgFL2ifJqGc3FyiaM=;
+DKIM-Signature: a=rsa-sha256; bh=zZzAGB6PGKd4FELjSv0HDFQG3xUi2sZMRP+1oFib+cg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797071020; v=1; x=1797675820;
- b=PJSXBfyyPEJPN2eMhD82qiYsBm/298o+HM1KTI7zMmebQ46nbUSd6vl8mqaPzycTOnRGaXsY
- GHHXT1T0IFoZ3j0TBW3oWUiwAAwuNyaTQg7vUx+NEZIgk2yqjudaGRh5OOF9oQIzyK6XNIx2QY5
- Jvo0Kdje7n0M236daImTk50U=
+ t=1797071014; v=1; x=1797675814;
+ b=Dcqc7B9M0nl7WhCPCy8FLzbmOwz/vRAioUbDNfrFCTKcUMks0o87i8OnDE1WYR7zwvGJD2KX
+ JaRKeGoqycMWWpVEyjnynGjr+s+AVl0wxlsBa6ej2dEJPs8HbabFpRIY06DnrX5b9I3s/bx4a2x
+ Ftg5BM29fPZsvO0YJ2DGN0vo=
 X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e75e80fc95dcbe3d;
-	Sat, 12 Dec 2026 10:23:40 +0000
-X-Mizu-Trace-ID: e75e80fc95dcbe3d
+Received: by smtp.migadu.com with ESMTPS id 8bf3dc3f77b7150a;
+	Sat, 12 Dec 2026 10:23:34 +0000
+X-Mizu-Trace-ID: 8bf3dc3f77b7150a
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <d7c2bf62-6608-4bbb-80a2-cd5a19aa2c43@linux.dev>
-Date: Sat, 12 Dec 2026 11:21:55 +0100
+Message-ID: <0b17a591-eaf5-4cd4-8773-ac50ec0c7191@linux.dev>
+Date: Sat, 12 Dec 2026 11:06:44 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,92 +59,60 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: master: set md->bus before device_register()
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH v4] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
+To: Steven 'Steve' Kendall <skend@chromium.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Liam Girdwood <lgirdwood@gmail.com>,
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Daniel Baluta <daniel.baluta@nxp.com>,
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sound-open-firmware@alsa-project.org, linux-pci@vger.kernel.org
+References: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
 Content-Language: en-US
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/12/26 05:39, Yuanfu Xie wrote:
-> sdw_master_device_add() attaches the master_node_groups attribute
-> group to the device and calls device_register() before md->bus is
-> assigned.  device_add() creates the attribute files and emits the
-> KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
-> "clock_frequencies" and the other master sysfs properties become
-> readable while md->bus is still the NULL returned by kzalloc_obj().
+On 12/11/26 22:11, Steven 'Steve' Kendall wrote:
+> Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+> (HD Audio, no DSP) on the Intel Apollo Lake audio controller
+> ([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+> analog HDA codec and the firmware otherwise sets up the DSP.
+> Consequently both snd_intel_dsp_driver_probe() and SOF's
+> hda_dsp_probe_early() reject the device for DSP use and fall back to
+> the legacy HDA driver.
 > 
-> The show callbacks (revision_show() and friends) dereference
-> md->bus->prop.* with no guard, so a read of any of these attributes
-> during that window is a NULL pointer dereference and oopses the
-> reader.  The attributes are 0444, so any local user who reads one of
-> the new /sys/devices/.../sdw-master-N-M files in that window can do
-> this; a uevent handler reacting to KOBJ_ADD lands naturally at the
-> edge of the window.
+> Look up config_table[] before checking pci->class in
+> snd_intel_dsp_driver_probe() and bypass the PCI class check when an
+> entry matches via dmi_table, then add a Gauteng W3S Apollo Lake
+> ES8336 DMI entry selecting SOF. In SOF's hda_dsp_probe_early(), only
+> abort on PCI class 0x040300 when HDA_DSP_BAR (BAR 4) is absent.
+> This fixes internal speaker and headphone audio output but not jack
+> detection.
 > 
-> Trace from a v7.3 KASAN test kernel with the soundwire-bus module
-> built from unmodified sources.  A test module calls
-> sdw_bus_master_add() for a platform device parent while a kretprobe
-> holds device_register() for 1 s; the reader, pinned to the same CPU
-> as the probe, reads the new revision attribute once the hold ends,
-> while md->bus is still NULL:
-> 
->  BUG: KASAN: null-ptr-deref in revision_show+0x30/0x50 [soundwire_bus]
->  Read of size 4 at addr 0000000000000278 by task cat/80
->  CPU: 0 UID: 0 PID: 80 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   revision_show+0x30/0x50 [soundwire_bus]
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_splice_direct+0xe8/0x160
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000278
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0x278 is offsetof(struct sdw_bus, prop) plus the offset of the
-> revision field in struct sdw_master_prop, taken from a NULL md->bus.
-> 
-> Assign md->bus before device_register() so the attributes always find
-> the bus pointer set.  The assignment only needs the function argument
-> bus, which is already valid at that point; the device_register()
-> failure path only drops a reference and does not need changes, and
-> bus->dev / bus->md keep their original position on the success path.
-> 
-> Fixes: 7ceaa40b930e ("soundwire: bus_type: add sdw_master_device support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel, with the
-> soundwire-bus module built out of tree from the unmodified v7.3
-> soundwire sources: a test module creates a platform device parent
-> (sdw-stub.0) and calls sdw_bus_master_add() with bus->ops == NULL, so
-> the master device and its attributes stay visible after the call
-> fails; a kretprobe holds device_register() for 1 s and the reader is
-> pinned to the same CPU as the probe, so it runs once the hold ends,
-> still before "md->bus = bus".  On the unmodified module this produced
-> the report above in 3/3 runs; with this patch applied the same test
-> read the attribute normally, with no report, in 1/1 run.  The natural
-> window without the kretprobe hold was not tested.  master.c compiles
-> under W=1 with zero C warnings, before and after the patch; that run
-> builds the single file and stops at modpost, so it never links a
-> module, and the soundwire-bus module loaded in the guest was built
-> with the default options.  On current master the order of
-> device_register() and "md->bus = bus" is unchanged; on that tree only
-> git am and checkpatch --strict were run, no build or runtime test.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/soundwire/master.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> This patch and its initial changelog were generated by Google
+> Gemini during an interactive debugging session given
+> dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+> laptops to diagnose why SOF failed to bind. This change was tested
+> on physical MODEL-W3S hardware.
 
-Sounds totally useless/overkill in practice but it's not wrong either.
+This device breaks one fundamental rule based on the PCI class, added
+some 7 years ago, and changing the rules adds a risk of breaking some
+devices, as shown by the Sashiko results.
 
-Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+If this is a one-off model, would there be any merit in using the
+dsp_driver kernel parameter to fix the detection problem?
 
-I don't think this belongs in any stable branch though.
+Alternatively, if this is indeed a Chromebook, can't the bad PCI class
+information be fixed in CoreBoot?
+
+In addition, what's the deal with jack detection? This can't possibly be
+related to the SOF driver selection, are you saying there are more
+problems on the codec driver side? Wouldn't be a big surprise, I tried
+to help with this codec but gave up.
+
