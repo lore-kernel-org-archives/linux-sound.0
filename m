@@ -1,110 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065481;
-	b=EYrMFf6SDIOxp/acwhOt/r2z9tWA+RHjAKyZfsVN8qb41V6WY/R7VuF6QJdnyhXmhVGw
-	 B6RjBAwXEyQhXW/CwVKabyjD/dLuaOcUlRIpeZQ69zTzcX4qXwHLLSXnYtx5hEgixwcW4
-	 vTBX3rPXm85jkZ1OY0bf8i6PxUSmZje/qwauTs0oOkmzjiogdDebjs9lwRxctpVj5piel
-	 1izDnj1IAe2oIpVHF2GqW0m7xwOrmeGqG4F2MFAMRSliBYP7Y5DVUWWcNH/6OdB7AfUCL
-	 xwcn0+8guRRZjRFLjbO1hFuv+XlHh5hZnsQ58VB20BA5S2QYpTCHdvaE0fdtLua22Bg==
+	t=1797065571;
+	b=EIYsYeae6VmTe3sO3f5pEk3N/3LGEjpGMHXF5RQMcjI+/uceJaUK40Ob4XT2vsxUNMEd
+	 cZVCG14/1aISMc9A7QaHgurfWEi5Wg0o9uEnjKiGBErw0zKnY4FzWvfpD4lSDi4UfQe5h
+	 /PvQM0lViz+Ta+AOPxSrBOmazrJF16WcwFe/ouHZVG93U6bdHuNV1S+RZ5D+jBsAUBYcy
+	 OyQj59S7y0pLugDrW6vw9Zm1S7dEdkW3Wld4mmIf0FRErcIoTPbl+7Qr6sudzCIP81tbb
+	 lR7jWB54Tam2NNRlDfJZmPSO8W9Xr8Fb2cV4J7jO56xAip1VcjmcvdVS56/nkNl05lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065571;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=8uecbZJWRzqfp0I5DHycFsW+70eGsJBq/AQHS4SttqA=;
-	b=HcD+iW07LcwWAPTI5PnuHjBkRN70mwl+sjvez+JSMIT4Q8s4gcimDlTh0svHnXCNkHBp
-	 Y+xps2uPf3B99at5FEOJuNdqYmqU/Unvbmt80Vc87bdhm37ZVr63wQyFCRQ7EggrAT+HE
-	 Cosw/FHOfV3bLLvoAECN5OKt2aFlXvVTWAOHjARAgb0Nv1Lfd5OgDKPf4BKHcANHWNX+v
-	 p2GCTGH/JWwYGRnP7cky+/sKJcU8q55U0t//qYRLGLwj+wPoQk66UjAN5p58BIabdpKxQ
-	 TC/ii+Z86A1tFqml32QnengMYNGZlFGnHzZrAPAN6VPts5dPjqalXEa/1m8QH/aaMCA==
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=0NuFzsi6Q4uiCEBKVLAoMjYxZZVIvec6VOUDkukg5lc=;
+	b=c8Ovxf0bdtD9Tkf9ffqRyNHthTizvjGHF5B9VCYQ/vMJE6oPQbQKzTnhEBSXlp2JncWv
+	 kg0AXIcWSShD/5S2e0fiKKEIl98YTR9ZjpoMX3kxX8dZLRg8csqK5eYamvbf6+F/9YHHS
+	 VD6RXqLW0Mx0SWWsJe8UgZj48L9D/5mc3cw90PsT9oi+eFzq8YYWglDVoPGaujnGoU4Nx
+	 ljS5rqMnJpQQHsw8QCwq6z2CnZB7+kXvb/Q7U2MzUM4bvRuBiO5IC82ztHfQ04HdJ5Yzk
+	 0cyZcdtRtwcdcWJOAPeKRxir2iAWfSVvYVM13b14QgXg31Fo9kgdIlfPyMkvp+BhwGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hyfytGQM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="1G8Eb7/D";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hyfytGQM;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="1G8Eb7/D";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=asO5Txp1;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oxivBTlu;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=asO5Txp1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oxivBTlu;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C26A606A31D;
-	Sat, 12 Dec 2026 08:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C26A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622E5606A32C
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 08:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622E5606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hyfytGQM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1G8Eb7/D;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hyfytGQM;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1G8Eb7/D
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=asO5Txp1;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oxivBTlu;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=asO5Txp1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oxivBTlu
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 252AB1F387;
-	Sat, 12 Dec 2026 08:51:19 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7333E21FEC;
+	Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797065479; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797065567; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8uecbZJWRzqfp0I5DHycFsW+70eGsJBq/AQHS4SttqA=;
-	b=hyfytGQMFmY1EZ4ySOiWO0X+hdMLxLwGHkbGH2QGLsq0L23e2TlBHiWRErovL1H6E2my+t
-	i22Pa2aPLuVxY5Y1lVJACajQ2z3s4KFXauChyx639qnSEsN5jBvURSWxuqLZTk4exKwCQQ
-	GrQXE085ugxPq48LxADWbvP1Elj91bI=
+	bh=0NuFzsi6Q4uiCEBKVLAoMjYxZZVIvec6VOUDkukg5lc=;
+	b=asO5Txp1yZpGUscFa5Gz0Km9r7+dKBlJ+FljelmLRHxq+mYLudy7BWnjOUN3lwo2TCxEOI
+	eM9VdJjwNs6co2ZFxwJDkzj4bpAEgytMcNtRekCRra6mGkGUuB+FrbbO8K12B1Xe38J6Nb
+	laWi4FrYd2VQ41uCihk8nOBQQtrEpIw=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797065479;
+	s=susede2_ed25519; t=1797065567;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8uecbZJWRzqfp0I5DHycFsW+70eGsJBq/AQHS4SttqA=;
-	b=1G8Eb7/DIt7zQtvmXGucpg4PLUt371x08rcwzjaKu2ppbpuWM4cGfUJ5ZTcXsy1/HSiBZT
-	hVc64exitVcrxPAg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=hyfytGQM;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="1G8Eb7/D"
+	bh=0NuFzsi6Q4uiCEBKVLAoMjYxZZVIvec6VOUDkukg5lc=;
+	b=oxivBTlu5XysTMfNAld0Jp/ZWylcLTfbhqUEK04Ki1znVIXOO1gTZp7nEDkOpXuMOXD5OU
+	rHq6ivq30nLmaIDw==
+Authentication-Results: smtp-out1.suse.de;
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797065479; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797065567; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8uecbZJWRzqfp0I5DHycFsW+70eGsJBq/AQHS4SttqA=;
-	b=hyfytGQMFmY1EZ4ySOiWO0X+hdMLxLwGHkbGH2QGLsq0L23e2TlBHiWRErovL1H6E2my+t
-	i22Pa2aPLuVxY5Y1lVJACajQ2z3s4KFXauChyx639qnSEsN5jBvURSWxuqLZTk4exKwCQQ
-	GrQXE085ugxPq48LxADWbvP1Elj91bI=
+	bh=0NuFzsi6Q4uiCEBKVLAoMjYxZZVIvec6VOUDkukg5lc=;
+	b=asO5Txp1yZpGUscFa5Gz0Km9r7+dKBlJ+FljelmLRHxq+mYLudy7BWnjOUN3lwo2TCxEOI
+	eM9VdJjwNs6co2ZFxwJDkzj4bpAEgytMcNtRekCRra6mGkGUuB+FrbbO8K12B1Xe38J6Nb
+	laWi4FrYd2VQ41uCihk8nOBQQtrEpIw=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797065479;
+	s=susede2_ed25519; t=1797065567;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8uecbZJWRzqfp0I5DHycFsW+70eGsJBq/AQHS4SttqA=;
-	b=1G8Eb7/DIt7zQtvmXGucpg4PLUt371x08rcwzjaKu2ppbpuWM4cGfUJ5ZTcXsy1/HSiBZT
-	hVc64exitVcrxPAg==
+	bh=0NuFzsi6Q4uiCEBKVLAoMjYxZZVIvec6VOUDkukg5lc=;
+	b=oxivBTlu5XysTMfNAld0Jp/ZWylcLTfbhqUEK04Ki1znVIXOO1gTZp7nEDkOpXuMOXD5OU
+	rHq6ivq30nLmaIDw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C0B7F134C1;
-	Sat, 12 Dec 2026 08:51:18 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 289BE134C1;
+	Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id x02tJQYLHWvMDgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 08:51:18 +0000
-Date: Sat, 12 Dec 2026 09:51:18 +0100
-Message-ID: <87tskix4op.wl-tiwai@suse.de>
+	id d96hAF8LHWvJEAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 08:52:47 +0000
+Date: Sat, 12 Dec 2026 09:52:46 +0100
+Message-ID: <87se02x4m9.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	u.kleine-koenig@baylibre.com,
-	kees@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: mixart: init mgr->lock before requesting threaded IRQ
-In-Reply-To: <20261211150102.1665071-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211150102.1665071-1-yuanfuxie@stu.pku.edu.cn>
+To: etiennerobert33@gmail.com
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Add fixed input gain range for Audient iD14 MkII
+In-Reply-To: <20261211-id14-input-gain-v2-1-ff9cd7043a39@gmail.com>
+References: <20261211-id14-input-gain-v2-1-ff9cd7043a39@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -116,74 +111,132 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 252AB1F387
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.51 / 50.00];
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_ALL(0.00)[];
 	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_COUNT_TWO(0.00)[2];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[pku.edu.cn:email,suse.de:dkim];
-	DKIM_TRACE(0.00)[suse.de:+]
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_THREE(0.00)[4];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[msgid.link:url]
 X-Spam-Level: 
-X-Spam-Score: -12.51
 
-On Fri, 11 Dec 2026 16:00:58 +0100,
-Yuanfu Xie wrote:
+On Fri, 11 Dec 2026 17:52:28 +0100,
+Etienne Robert via B4 Relay wrote:
 > 
-> snd_mixart_probe() requests the threaded IRQ (request_threaded_irq() with
-> IRQF_SHARED) before mutex_init(&mgr->lock).  mgr is kzalloc'ed, so until
-> mutex_init() runs, mgr->lock is an all-zero mutex.  On a shared interrupt
-> line, an interrupt from another device can be delivered while
-> request_threaded_irq() is still running, and the IRQ core may run the
-> thread handler snd_mixart_threaded_irq() before request_threaded_irq()
-> returns; its first statement is guard(mutex)(&mgr->lock) (mixart_core.c).
+> From: Etienne Robert <etiennerobert33@gmail.com>
 > 
-> Locking a zeroed mutex trips DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
-> __mutex_lock() on kernels with CONFIG_DEBUG_MUTEXES; without the debug
-> checks the lock is silently acquired, leaving the mailbox state
-> unprotected.  Observed on Linux 7.3.0 (QEMU i440fx, a snd-mixart device
-> sharing its interrupt line with an e1000):
+> The Audient iD14 MkII (2708:0008) declares a UAC2 Input Gain control on
+> feature unit 11 for its 10 input channels, but stalls every RANGE
+> request for it, whatever the channel or wLength. The driver then logs
+> "cannot get RANGE values for control 11 (id 11)" at probe and on
+> every later mixer access ("cannot get min/max values" on 6.18), and
+> leaves the control with the failsafe 0..1 range, which makes it
+> useless.
 > 
->   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->   WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#0: irq/10-snd_mixa/250
->   Call Trace:
->    <TASK>
->    snd_mixart_threaded_irq+0x92/0x790 [snd_mixart]
->    irq_thread_fn+0x45/0xb0
->    irq_thread+0x275/0x470
->    kthread+0x1dc/0x220
->    ret_from_fork+0x3ca/0x530
->    </TASK>
+> The control itself works: GET_CUR and SET_CUR are answered, the value
+> survives re-enumeration, and it applies a digital gain to the input.
+> Measured on the noise floor of an unused input, settings from -10 dB
+> to +12 dB change the level by the set amount within 0.5 dB; above
+> +12 dB the gain no longer tracks. Audient documents this as a digital
+> boost of up to +10 dB in its own software.
 > 
-> Move the initialization block (msg_fifo pointers, mgr->lock,
-> mgr->msg_lock, mgr->msg_sleep, msg_processed, setup_mutex) ahead of
-> request_threaded_irq().  These initializations depend only on mgr itself
-> and mutex_init() cannot fail, so no error path changes.
+> Add a quirk that supplies the range 0..+10 dB in 1 dB steps for this
+> control instead of querying the device.
 > 
-> Fixes: 8d3a8b5cb57d ("ALSA: mixart: Use nonatomic PCM ops")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Tested on 6.18.66 with an iD14 MkII: the error is gone, and setting the
+> control to 5 and 10 with amixer raises the input level by 5.1 and
+> 10.1 dB. On for-next the change is only compile-tested.
+> 
+> The investigation, the raw USB measurements, the patch and this
+> changelog were produced with Claude Code (Claude Opus 5.5), driven and
+> reviewed by the submitter.
+> 
+> Signed-off-by: Etienne Robert <etiennerobert33@gmail.com>
+> ---
+> The iD14 MkI (2708:0002) may stall the same request; I only have a MkII
+> to test, so the quirk is limited to it.
 
-Applied to for-next branch.  Thanks.
+There is a large patch set for improving iD14 mixer support, and yours
+might be addressed or integrated there, too?
+  https://lore.kernel.org/20261206164605.3509988-1-mrwillporter@gmail.com
 
+
+thanks,
 
 Takashi
+
+> ---
+> Changes in v2:
+> - Add the missing Signed-off-by.
+> - Link to v1: https://patch.msgid.link/20261211-id14-input-gain-v1-1-88049e593f6c@gmail.com
+> ---
+>  sound/usb/mixer.c | 23 +++++++++++++++++++++++
+>  1 file changed, 23 insertions(+)
+> 
+> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+> index 38227a0ff..570a36ca4 100644
+> --- a/sound/usb/mixer.c
+> +++ b/sound/usb/mixer.c
+> @@ -1409,6 +1409,26 @@ static void check_volume_control_res(struct usb_mixer_elem_info *cval,
+>  	}
+>  }
+>  
+> +/*
+> + * Some devices stall the range query of a control that otherwise works.
+> + * Returns true after filling in a known range for such a control.
+> + */
+> +static bool get_fixed_range_quirk(struct usb_mixer_elem_info *cval)
+> +{
+> +	switch (cval->head.mixer->chip->usb_id) {
+> +	case USB_ID(0x2708, 0x0008): /* Audient iD14 MkII */
+> +		/* Digital input boost, documented as up to +10 dB */
+> +		if (cval->head.id == 11 && cval->control == UAC2_FU_INPUT_GAIN) {
+> +			cval->min = 0;
+> +			cval->max = 10 * 256;
+> +			cval->res = 256;
+> +			return true;
+> +		}
+> +		break;
+> +	}
+> +	return false;
+> +}
+> +
+>  /*
+>   * retrieve the minimum and maximum values for the specified control
+>   */
+> @@ -1436,6 +1456,9 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+>  				}
+>  		}
+>  
+> +		if (get_fixed_range_quirk(cval))
+> +			goto no_checks;
+> +
+>  		ret = get_ctl_range(cval, (cval->control << 8) | minchn);
+>  		if (ret < 0)
+>  			return ret;
+> 
+> ---
+> base-commit: ad0d75422cd55b023025d1ab30000c152a1848ea
+> change-id: 20261209-id14-input-gain-3a5400fa0ec4
+> 
+> Best regards,
+> --  
+> Etienne Robert <etiennerobert33@gmail.com>
+> 
+> 
