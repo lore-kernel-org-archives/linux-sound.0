@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085051;
-	b=OGW5JstHuMUS6bAoBQfYsC0OS0/F7iinHwElm7ofIwS2VimciVJ+3Hzn8zdTA/Krf1OD
-	 aydqxCT3VAptgnb8Qj/GI9tAVPvHvHIOy9FOnOnoU5qtoeZDOs6LaEaO4WFsIEaS9cbdo
-	 JsXMIWwVtjDRKtIN12hqBq8KCl1l0o8JNBzA7Ya4b1rE2rmbne4pnVFQao85f6YTXU7Uk
-	 2xfh+Z8SSAyCdQBBYsGDk+bNi3h1RqD4y+njpXIV3B45eGvsxS/cIOgpH4ptOv/F5YTIG
-	 Ghu42fF+9+JezJ/U6kFyNPmjxa+3tn3Ia6+RSF+l/IyvTp48EWrowmjTVKiyLhzPlMg==
+	t=1797085067;
+	b=MXqM89velUCh4yEzCUItmmLSuHsH2I+M6GSSGEtWiIrIgEGiM6KfYPdafp5RGftLKz7h
+	 LX6PLyQnzP9uUTcn2W1tvFwCwU0Ci2NpkuuXfXfEl1j3olD3bDjRQeuNoKxxmQWV4B9TZ
+	 YCJzboe+NL9HKkI0nCpDzwk0P3ysqNZ4gGx6lQ+tX0JOWwjHpdKXX/ZQ+zxMwh3QrhMja
+	 /xGI4vd4JUwyyUeC00DCwUBM4HIjO9ZowqUmAvcB6nghYAc+sM6T6L2L0QKG7nrwszuN/
+	 lh1Ex6CS0EgDFEs+T2I4rf7NSxjz0dXAf1FBL3ibGNiS8Y6klNA7/4MgLTqowC4Qc2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085051;
-	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Rspamd-Pre-Result;
-	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
-	b=ClbgQHk+rg0Yb7bAJ4/Yo4cRsW6HojvxN7qHFmgeQFWs1OiqD/+bgrXY2v60drV33o6E
-	 KKLeuGL5H8WbfvnR1agE/pII/mHqzz35/6aWIVilEXiivguadZSeHKFSO3Au29acGWCu3
-	 p4DFxEkyoPFMy6T+prYCh11lcxQMBuPt5p2VZMnKtu3fKvoFmoXVPwEY2FLusbz+e6Rr+
-	 P2ixKD5iiA9+Hn9EspA2okRSHfnR0p3Q1h9SDNTDqu96XjrzhAfDdrEp0isp9/uVvLuRL
-	 WpzBj8up5mQ48FKggeYtBOx3iTPNiFGEZ0rLCt2xNbTCLFZn2AAq0RcoioX8ozO9Eiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085067;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
+	b=jYaJ9mhWp12vDLW2YVefXyNlaUPIUtIzx7VT7/HQilkL4KQVIc69V3yEx5uX4KmoS92s
+	 J9VkG9p7vMiovhqj6olIcYoa2PJX7sdQl6t0u0zuWtsYNp16B0NNw0+ZSBv1RTmWzYPzU
+	 lHUGy9oBjHdgOLgSYgNcrKKTZkr4LpoealEhGbflQu3QQqZi3bqnfV7+yCrKyx2CkFHUv
+	 C7J1doLeUvfiBGdO/5JTMhzHaCrpObG4rKkO/ltgzFNiJcapCGBa7CfrxDIkEARQJ4VO+
+	 q9JnKVZx9x/y22SQNSU76fea0vZ/hq4oY2h6IBmtfMEm4lVjvq/blduhoYL8LYLa1Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52CB606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 14:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A52CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
-	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
-	none
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
-	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id NQ0uJmFXHWulRQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
-Date: Sat, 12 Dec 2026 15:17:05 +0100
-Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
- <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
- Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
- <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
-	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
- <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
- <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
- =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
- <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
- <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
- Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
- <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
- <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
- <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
- <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
-	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
- Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
- <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
- <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
- <linusw@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2616A606A31A;
+	Sat, 12 Dec 2026 14:17:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C771F01562;
+	Sat, 12 Dec 2026 14:17:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797085067;
+	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EliSrMBOz/wnZ+u6pfsU/LDcixssCELaSnH2wtBZb2zP7n8mYmuG1uXeAUqs7rA2P
+	 jpFB8UXd0F4ElPDnsWpU0alvsqXfPlwjt+BIC3UylKA5+p+/lCP1IIw66IaT0dEY8O
+	 JBq3pspQBwhL/vBx9AJS13jGGrehZmZ07+4aBVExdlTW/HXPdeNT0R7WBrKJIgs8KT
+	 3UfeF2yf02VRHSTMX4w3PfqwLfAz2nq7ESTH0XBUAgECRecjF8m7icgYv5d6UzH2YH
+	 FD4X1MRvejeS0BJ/sycxh9gm26MZoRqzCRCucRVP1gtd40fFWWytqTUYUnrV08yjyd
+	 CHnIc2qcsaQoQ==
+Message-ID: <sashiko-outbox-265646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v35 15/16] ALSA: virtio: preserve playback progress
+ across pause and buffer access
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
+References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+ <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -96,64 +61,139 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
-X-Spam-Score: -4.00
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[];
-	TAGGED_RCPT(0.00)[]
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 39BBA1F793
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 14:17:46 +0000
 
-On Sat, 12 Dec 2026 11:02:05 +0100,
-Ethan Nelson-Moore wrote:
-> 
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
-> 
-> Numerous sound drivers contain gameport support code, and the kernel
-> also contains input drivers for many gameport joysticks. There are also
-> a few standalone gameport drivers that are not coupled to a sound
-> driver. This adds up to almost 10,000 lines of code that likely sees
-> almost no use in the real world.
-> 
-> Reduce future maintenance workload and eliminate this dead weight by
-> removing all gameport drivers, documentation, and support code from the
-> kernel.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: virtio: stale playback_period_pending causes false wrap
+  XRUN
+- [Medium] ALSA: virtio: virtsnd_pcm_period_elapsed() drops blocked
+  playback wakeups
+--
 
-I'm not much against such a removal, but the motivation here sounds a
-bit doubtful.
+commit a8e82b01fc02d809efe5723590d835d7ac8d4b76
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-Haven those stuff been ever so maintenance burden?
-I didn't know, at least for the sound drivers side, they were trivial
-and haven't been touched over years.
+ALSA: virtio: preserve playback progress across pause and buffer access
 
-Then, the only reason to drop is that those hardware are obsolete?
-But a bunch of PCI drivers are included in this series, and many of
-them are still known to be actively used by users.  That can't be
-justified blindly as obsolete.
+This commit tracks completed playback bytes separately from the ring
+offset, caches device latency independently of the ALSA runtime, and
+guards playback period notifications and pointer-driven ACK refills
+across pause, reset, and blocked buffer access.
 
-Again, I'm not against removal, but I'd like to know whether the
-action can be seen as significant benefit without regression.
+> diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
+> index 71dd781cac014..3f3f30437b686 100644
+> --- a/sound/virtio/virtio_pcm.c
+> +++ b/sound/virtio/virtio_pcm.c
+> @@ -338,6 +338,12 @@ static void virtsnd_pcm_period_elapsed(struct work_s=
+truct *work)
+>  	}
+> =20
+>  	if (vss->direction !=3D SNDRV_PCM_STREAM_CAPTURE) {
+> +		scoped_guard(spinlock_irqsave, &vss->lock) {
+> +			if (!vss->xfer_xrun && !vss->playback_period_pending &&
+> +			    !vss->playback_pending_bytes)
+> +				return;
+> +			vss->playback_period_pending =3D false;
+> +		}
+>  		snd_pcm_period_elapsed_under_stream_lock(substream);
+>  		return;
+>  	}
 
-Last but not least, it's really late in the game for 7.5.  Such a
-change would be better done earlier.
+[Severity: Medium]
+Can clearing vss->playback_period_pending before virtsnd_pcm_pb_pointer()
+drains vss->playback_pending_bytes leave the flag stale and trigger a false
+hw_ptr wrap XRUN?
 
+Because the PCM is nonatomic, guard(pcm_stream_lock_irqsave)(substream)
+acquires a mutex without disabling interrupts, so a TX completion can run
+between releasing vss->lock here and reacquiring it in
+virtsnd_pcm_pb_pointer():
 
+CPU0 (kworker)                    CPU1 (TX IRQ)
+virtsnd_pcm_period_elapsed()
+  lock(&vss->lock)
+  playback_period_pending =3D false
+  unlock(&vss->lock)
+                                  virtsnd_pcm_msg_complete()
+                                    lock(&vss->lock)
+                                    playback_pending_bytes +=3D period
+                                    playback_period_pending =3D true
+                                    schedule_work(&elapsed_period)
+                                    unlock(&vss->lock)
+  snd_pcm_period_elapsed_under_stream_lock()
+    virtsnd_pcm_pb_pointer()
+      lock(&vss->lock)
+      drains playback_pending_bytes  <-- playback_period_pending stays true
+      unlock(&vss->lock)
 
-thanks,
+virtsnd_pcm_pb_pointer() consumes all pending bytes (including the racing
+period) without clearing vss->playback_period_pending, leaving
+runtime->status->hw_ptr equal to runtime->hw_ptr_interrupt while the flag
+is still set.
 
-Takashi
+When pause and resume backdate runtime->hw_ptr_jiffies in
+snd_pcm_do_pause(), virtsnd_pcm_trigger_inner() sees
+virtsnd_pcm_playback_progress_pending() return true and schedules
+elapsed_period.  The worker then calls
+snd_pcm_period_elapsed_under_stream_lock() with zero new progress, and
+snd_pcm_update_hw_ptr0() treats the equal cursors and backdated timestamp
+as a full-buffer wrap and raises a spurious XRUN.
+
+Clearing vss->playback_period_pending under vss->lock inside
+virtsnd_pcm_pb_pointer() once all pending bytes are consumed would close
+this window.
+
+[ ... ]
+
+> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+> index 7be4962a7bded..42bafb2e5e936 100644
+> --- a/sound/virtio/virtio_pcm_ops.c
+> +++ b/sound/virtio/virtio_pcm_ops.c
+
+[ ... ]
+
+> @@ -1612,8 +1647,13 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *s=
+ubstream)
+>  		return virtsnd_pcm_cached_pointer(runtime);
+>  	}
+> =20
+> -	return snd_pcm_indirect_playback_pointer(substream,
+> -		&vss->pcm_indirect, hw_ptr);
+> +	vss->playback_pointer_active =3D true;
+> +	position =3D snd_pcm_indirect_playback_pointer(substream,
+> +						     &vss->pcm_indirect, hw_ptr);
+> +	vss->playback_pointer_active =3D false;
+> +	if (full_ring && position !=3D SNDRV_PCM_POS_XRUN)
+> +		virtsnd_pcm_schedule_period_elapsed(vss);
+> +	return position;
+>  }
+
+[Severity: Medium]
+Can virtsnd_pcm_period_elapsed() permanently drop the wakeup for a deferred
+full_ring period or final TX completion when buffer access is temporarily
+blocked?
+
+virtsnd_pcm_period_elapsed() returns without rescheduling while
+snd_pcm_buffer_access_blocked(runtime) is true:
+
+sound/virtio/virtio_pcm.c:virtsnd_pcm_period_elapsed() {
+	...
+	if (!runtime || snd_pcm_buffer_access_blocked(runtime))
+		return;
+	...
+}
+
+On a running or draining stream, a concurrent ioctl such as
+SNDRV_PCM_IOCTL_HW_REFINE or a virtsnd_pcm_playback_reset() returning
+-EBUSY temporarily acquires snd_pcm_buffer_access_lock(runtime) before
+failing, and snd_pcm_buffer_access_unlock() does not notify the driver.  If
+elapsed_period runs during that window when vss->msg_count has already
+reached zero, no further TX interrupt will arrive to re-trigger it, leaving
+the held-back period in vss->playback_pending_bytes stranded and stalling
+poll() or drain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
+-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D15
