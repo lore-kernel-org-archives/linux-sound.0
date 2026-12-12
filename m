@@ -1,58 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085067;
-	b=MXqM89velUCh4yEzCUItmmLSuHsH2I+M6GSSGEtWiIrIgEGiM6KfYPdafp5RGftLKz7h
-	 LX6PLyQnzP9uUTcn2W1tvFwCwU0Ci2NpkuuXfXfEl1j3olD3bDjRQeuNoKxxmQWV4B9TZ
-	 YCJzboe+NL9HKkI0nCpDzwk0P3ysqNZ4gGx6lQ+tX0JOWwjHpdKXX/ZQ+zxMwh3QrhMja
-	 /xGI4vd4JUwyyUeC00DCwUBM4HIjO9ZowqUmAvcB6nghYAc+sM6T6L2L0QKG7nrwszuN/
-	 lh1Ex6CS0EgDFEs+T2I4rf7NSxjz0dXAf1FBL3ibGNiS8Y6klNA7/4MgLTqowC4Qc2g==
+	t=1797085308;
+	b=J03N8lHJv9rQ67y1yckq3WF7gmSRD24yry1+c7eo8Mn07oRPskucC8sawWIZi3TfpvXB
+	 LQYvK/v/1e3DFKWxpu1QPkX0F8CLqgJu1DB+B2TsQ9opAdBt6AjgK3MybbC9qc0W8ctbN
+	 Coc1D+DxVvoG/b4+KgvuICHPayVQ6SqcTCanYIirzJH3FAXwxGodZTljSQGWyf49ZF6QC
+	 xmADZhVF/Ciy2iDMonz69hkkBzzS9QTU6wHqW1Q9bJ3z9DIYi1IAxqAx2/XuGyHTg9Le8
+	 KctpNQ9jVePuGEq+Al4m6wxhFDc99qQVBOL/ARZcVhubSJaS5WQIaHm+7SLIE+GEj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085067;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
-	b=jYaJ9mhWp12vDLW2YVefXyNlaUPIUtIzx7VT7/HQilkL4KQVIc69V3yEx5uX4KmoS92s
-	 J9VkG9p7vMiovhqj6olIcYoa2PJX7sdQl6t0u0zuWtsYNp16B0NNw0+ZSBv1RTmWzYPzU
-	 lHUGy9oBjHdgOLgSYgNcrKKTZkr4LpoealEhGbflQu3QQqZi3bqnfV7+yCrKyx2CkFHUv
-	 C7J1doLeUvfiBGdO/5JTMhzHaCrpObG4rKkO/ltgzFNiJcapCGBa7CfrxDIkEARQJ4VO+
-	 q9JnKVZx9x/y22SQNSU76fea0vZ/hq4oY2h6IBmtfMEm4lVjvq/blduhoYL8LYLa1Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085308;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=DZoWzcPCMir1jO9Q3TcimKQsfklMsq48oFVKvgphjiVzgkMbJT46S5HpvlM6nmP27vV5
+	 xhaflNS8A7dJrU4aN1CVGSDw3W0bRCcXzDxP4aLeoX28RN+YGMJB3Pww81PTTjM/r2hE5
+	 +3WOjWIRXztlSkEpUq9nItn9ACdY6JHSiaUTjq2P0JWutuVfeOoZdZpv+QC7dUwWkgc9M
+	 j++mb1+09eygSC5tyJu40LScR6hvaSiHsUnXrBtdPFlXB62yAO7QN4bEiScY3v00xHnNa
+	 QPaAQRS8/uNEBE0uxmwW9adoZ+6DQvupzRv0YEns/2dq/c2OURmQ8EcPuoVQ9bXy9+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2616A606A31A;
-	Sat, 12 Dec 2026 14:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB6606A31A;
+	Sat, 12 Dec 2026 14:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C771F01562;
-	Sat, 12 Dec 2026 14:17:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797085067;
-	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EliSrMBOz/wnZ+u6pfsU/LDcixssCELaSnH2wtBZb2zP7n8mYmuG1uXeAUqs7rA2P
-	 jpFB8UXd0F4ElPDnsWpU0alvsqXfPlwjt+BIC3UylKA5+p+/lCP1IIw66IaT0dEY8O
-	 JBq3pspQBwhL/vBx9AJS13jGGrehZmZ07+4aBVExdlTW/HXPdeNT0R7WBrKJIgs8KT
-	 3UfeF2yf02VRHSTMX4w3PfqwLfAz2nq7ESTH0XBUAgECRecjF8m7icgYv5d6UzH2YH
-	 FD4X1MRvejeS0BJ/sycxh9gm26MZoRqzCRCucRVP1gtd40fFWWytqTUYUnrV08yjyd
-	 CHnIc2qcsaQoQ==
-Message-ID: <sashiko-outbox-265646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v35 15/16] ALSA: virtio: preserve playback progress
- across pause and buffer access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
- <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CdJvA4ph;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+d01dRgP;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=96sfNGDA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id EC1AF1F832;
+	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=CdJvA4phRcGvCI37ONsDmIdPwkEpAowA1sAEYBA6xrd2c42vZyBZ1vrcMRlsN4NSHt4CZ+
+	zLK5xk1P/5kgazFX4tghAUIHzIGo/noipfuxjSkmLmsLY09E9fFfFmDyqgPODsWpsCxWs8
+	Y00imZUJcMPCVOK1RA95WIkaYKkdBuo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085306;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=+d01dRgP6paTR8q1p9Is1v3JltCTRS2fRFuUKvdZxVFMZ04GGX9gUJvWyykbzSa+LAExYT
+	Cbt3GfurQZDR0mAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=fuGtVMn3;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=96sfNGDA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797085305; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=fuGtVMn3BUuWW9iS6Y/0MqxJ9Nb/2AMBI3WdhUqZH9kW6Y3AyqHZQXTKli87b0Lc59Sx/b
+	H/A5fDhO23vSrcIJAv9hTC5003tP+5vXC62RbDRYqoMPc2RWlf+2/rhqdbndlDT2xD5CEa
+	QCBqjwZvgqeaQWRSHtaU+pccpQr2Cy0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797085305;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z7A6xWzBqGoRbPxmZfGSzpbEvLFNVOfpiyM1aQvDe58=;
+	b=96sfNGDAL0dvpvFqksfDR7Qc53QcT3xvSEhrUbA2EEXrFsokNS2/TABtg8hC36bgDawiMI
+	Xek/DMZzMRkQ/aDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79E19134B1;
+	Sat, 12 Dec 2026 14:21:45 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gFDnE3lYHWtzSgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:21:45 +0000
+Date: Sat, 12 Dec 2026 15:21:45 +0100
+Message-ID: <87cxr6wpdy.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>,
+	zhanjun@uniontech.com,
+	kernel@uniontech.com
+Subject: Re: [PATCH RFC v3 0/4] ALSA: usb-audio: allow user-defined mixer volume ranges
+In-Reply-To: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+References: <20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,139 +119,85 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:17:46 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: EC1AF1F832
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -12.51
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: virtio: stale playback_period_pending causes false wrap
-  XRUN
-- [Medium] ALSA: virtio: virtsnd_pcm_period_elapsed() drops blocked
-  playback wakeups
---
+On Fri, 11 Dec 2026 04:52:41 +0100,
+Cryolitia PukNgae wrote:
+> 
+> Some USB audio devices mute the output over part of their reported
+> volume range, as discussed for the ECHO-A quirk [1]. This series lets
+> users determine a usable minimum without rebuilding the driver and
+> provides a table for incorporating the resulting quirks.
+> 
+> Following the v2 feedback, the device-specific range table and the
+> remaining special range quirks are kept in quirk/mixers/range.c. The
+> generic matching and range application stay in mixer.c. The table
+> can set min, max and res, and retains existing name-based matches
+> using glob patterns. The ECHO-A entry demonstrates an interface/unit
+> match for a quirk reported through the module parameter.
+> 
+> The read-only mixer_range module parameter accepts a comma-separated
+> list of VID:PID:IFACE:UNIT:min=VALUE entries. For example:
+> 
+>     snd_usb_audio.mixer_range=3302:12c5:0:16:min=-14464
+> 
+> The rules are applied after the special quirks and static table.
+> Only minimum overrides for ordinary Feature Unit volume controls
+> with standard dB reporting and a range available at probe are
+> supported. Device-specific dB/TLV and minimum-mute quirks remain
+> untouched. The usbmixer proc file also reports the resolution.
+> 
+> The ESS Technology Asus USB DAC (0495:3042) still uses a fixed minimum
+> of -90, based on the original report in commit 4020d1ccbe55.
+> 
+> The series builds with the Arch Linux kernel configuration. The v2
+> parameter was tested on an ECHO-A; the v3 offline regression tests
+> also cover the dB bounds reported by Sashiko.
+> 
+> Codex (GPT-6.2) assisted with the implementation, documentation,
+> commit messages, test harness and revisions based on review feedback.
+> 
+> [1] https://lore.kernel.org/all/20261208-sound-v1-1-07249d6ccc40@linux.dev/
+> 
+> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-commit a8e82b01fc02d809efe5723590d835d7ac8d4b76
-Author: Joonho Lee <mynameisjune111@gmail.com>
+The code changes looks mostly OK, and I guess we can go for
+upstreaming.  Could you submit v4 without RFC after addressing an
+issue suggested by Sashiko?  If it's done quickly, we can take for
+7.5, too.
 
-ALSA: virtio: preserve playback progress across pause and buffer access
 
-This commit tracks completed playback bytes separately from the ring
-offset, caches device latency independently of the ALSA runtime, and
-guards playback period notifications and pointer-driven ACK refills
-across pause, reset, and blocked buffer access.
+thanks,
 
-> diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-> index 71dd781cac014..3f3f30437b686 100644
-> --- a/sound/virtio/virtio_pcm.c
-> +++ b/sound/virtio/virtio_pcm.c
-> @@ -338,6 +338,12 @@ static void virtsnd_pcm_period_elapsed(struct work_s=
-truct *work)
->  	}
-> =20
->  	if (vss->direction !=3D SNDRV_PCM_STREAM_CAPTURE) {
-> +		scoped_guard(spinlock_irqsave, &vss->lock) {
-> +			if (!vss->xfer_xrun && !vss->playback_period_pending &&
-> +			    !vss->playback_pending_bytes)
-> +				return;
-> +			vss->playback_period_pending =3D false;
-> +		}
->  		snd_pcm_period_elapsed_under_stream_lock(substream);
->  		return;
->  	}
-
-[Severity: Medium]
-Can clearing vss->playback_period_pending before virtsnd_pcm_pb_pointer()
-drains vss->playback_pending_bytes leave the flag stale and trigger a false
-hw_ptr wrap XRUN?
-
-Because the PCM is nonatomic, guard(pcm_stream_lock_irqsave)(substream)
-acquires a mutex without disabling interrupts, so a TX completion can run
-between releasing vss->lock here and reacquiring it in
-virtsnd_pcm_pb_pointer():
-
-CPU0 (kworker)                    CPU1 (TX IRQ)
-virtsnd_pcm_period_elapsed()
-  lock(&vss->lock)
-  playback_period_pending =3D false
-  unlock(&vss->lock)
-                                  virtsnd_pcm_msg_complete()
-                                    lock(&vss->lock)
-                                    playback_pending_bytes +=3D period
-                                    playback_period_pending =3D true
-                                    schedule_work(&elapsed_period)
-                                    unlock(&vss->lock)
-  snd_pcm_period_elapsed_under_stream_lock()
-    virtsnd_pcm_pb_pointer()
-      lock(&vss->lock)
-      drains playback_pending_bytes  <-- playback_period_pending stays true
-      unlock(&vss->lock)
-
-virtsnd_pcm_pb_pointer() consumes all pending bytes (including the racing
-period) without clearing vss->playback_period_pending, leaving
-runtime->status->hw_ptr equal to runtime->hw_ptr_interrupt while the flag
-is still set.
-
-When pause and resume backdate runtime->hw_ptr_jiffies in
-snd_pcm_do_pause(), virtsnd_pcm_trigger_inner() sees
-virtsnd_pcm_playback_progress_pending() return true and schedules
-elapsed_period.  The worker then calls
-snd_pcm_period_elapsed_under_stream_lock() with zero new progress, and
-snd_pcm_update_hw_ptr0() treats the equal cursors and backdated timestamp
-as a full-buffer wrap and raises a spurious XRUN.
-
-Clearing vss->playback_period_pending under vss->lock inside
-virtsnd_pcm_pb_pointer() once all pending bytes are consumed would close
-this window.
-
-[ ... ]
-
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index 7be4962a7bded..42bafb2e5e936 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
-
-[ ... ]
-
-> @@ -1612,8 +1647,13 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *s=
-ubstream)
->  		return virtsnd_pcm_cached_pointer(runtime);
->  	}
-> =20
-> -	return snd_pcm_indirect_playback_pointer(substream,
-> -		&vss->pcm_indirect, hw_ptr);
-> +	vss->playback_pointer_active =3D true;
-> +	position =3D snd_pcm_indirect_playback_pointer(substream,
-> +						     &vss->pcm_indirect, hw_ptr);
-> +	vss->playback_pointer_active =3D false;
-> +	if (full_ring && position !=3D SNDRV_PCM_POS_XRUN)
-> +		virtsnd_pcm_schedule_period_elapsed(vss);
-> +	return position;
->  }
-
-[Severity: Medium]
-Can virtsnd_pcm_period_elapsed() permanently drop the wakeup for a deferred
-full_ring period or final TX completion when buffer access is temporarily
-blocked?
-
-virtsnd_pcm_period_elapsed() returns without rescheduling while
-snd_pcm_buffer_access_blocked(runtime) is true:
-
-sound/virtio/virtio_pcm.c:virtsnd_pcm_period_elapsed() {
-	...
-	if (!runtime || snd_pcm_buffer_access_blocked(runtime))
-		return;
-	...
-}
-
-On a running or draining stream, a concurrent ioctl such as
-SNDRV_PCM_IOCTL_HW_REFINE or a virtsnd_pcm_playback_reset() returning
--EBUSY temporarily acquires snd_pcm_buffer_access_lock(runtime) before
-failing, and snd_pcm_buffer_access_unlock() does not notify the driver.  If
-elapsed_period runs during that window when vss->msg_count has already
-reached zero, no further TX interrupt will arrive to re-trigger it, leaving
-the held-back period in vss->playback_pending_bytes stranded and stalling
-poll() or drain.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
--snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D15
+Takashi
