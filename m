@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797044413;
-	b=MZt4CPeGYqwLsDJ2+8GHjZJMyIu0MG/+6gMRcfEXVRpP4E3H0MOPBxh0ziQ1GK+10G1k
-	 Cdd1Hi4cB+tKeBGtQSCodAhituBu5gkxOBa46V+XkMNhVZnh16DVVx1AA9OatKRZK/J9h
-	 +GCrnMPUOhhIhNjFQGTwwkI9zTl2dLkIOZB9zq/ynZKdK5+DOSN6VjL6HNRNoIXBF/qRh
-	 eETjdEIkG1hQ52joQ952EkAgwmSGvz0zHXNddMpUXjw1axbpaOaUIezBOyLRxIn9pEAtq
-	 lkg4JKoLQdOvG2ywbqnc3m6D22SIdaFSkNyIBJg5IuSXifTIiDes6Baxo8ZzCoE/Bfg==
+	t=1797046974;
+	b=VJpBDExBGtTEshftZvyqZqKlxQbgKtWFj7pc0xSMjXPefoJxlblz6RIwXdnQYwBNqZOq
+	 Z/NGhW7sH9sgGS0sgidnvS1OecT2VBsobgAj9w07E4Hj5bfgypqt3GTzAF8byJM8qZR0x
+	 jPa7VoqSetI+usAEeGM0ZPDoI+gInDdI0j17+PPsckQrtju/YZ+vfzpjq3/HU5itiMZF3
+	 eeEcUiwrT6YooTUaF4QNugFfV1QzNoeFcgs587owg8SsAyC/WQErdRTvjslkgDUQd5uWE
+	 1Z9drwfViAtRef/IB2nPOVv8U1Irn5GffpMByYAUjJjbu1Kr87fzuIjA734YXcQ+r5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797044413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046974;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=;
-	b=R/Tbw0AXUQ9C0RGnq8/kn+neg9yZtr8aq/6YmP/x5os0R4r5gw3Paldz/1dFptx7UU0C
-	 iBdncDcPy9ByHXsG7W1EY1zW8c6YfAAhG5rMSGyjVuzd3W6blG4N5OAvKxzLlqPZl4dU1
-	 cwue3B5hsHKzl8F0le+fvCCXUa3jsYCkn0zHZnsvUMuAoiSzFj9cZw+Pf/lnNc55nOtYA
-	 qyF3CQmAI32awaevCbKv5Lgcnwliwzb444up7tECTHuc+VAjoTJDe3mx07duk29Zp5jrR
-	 rgzZNJnCgPMVbr8Tj0TV5xbNcG8klCXmsvngC3Tmls4WgTuCBfAu5Jr5h4H3DHLR3KA==
+	bh=9QXNZrYI7SP52D660LObqvm52jgPbVZYezxI8uOLahU=;
+	b=JS8rketNqpaXUwA/2hYQPR9t2cvaQHzFefREnitZNlGncIqxKIZlUcLLq1FUxzN7Ltfu
+	 APm1LLsdNuUaVsO/ylwPO9k9Qj7cOv0ZNLkaiOhTwKzYkLbyOJaKxG3w/eZLClnHlD0UC
+	 6zoZgloLySZ7SNRTYSwavqMjlpWTiIci01a54pqfDKfFaPCUL5DtaXvg5sp0qcMpajDs+
+	 OfKPm80+ocO9cl5ot20TnVx8mwmkkC8wsCSTM9/rq4SFF/KoqlKs/6zYp2DUrfkLcQvH4
+	 GpvVjTWxK6KTSHfkYQMXPDdM6OOy3MqOKIHG0MFe8IISVA6qMC00l/hqhT2JBSU+EXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b8AswlfP;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="KdcB/tU6";
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62D4606A31A;
-	Sat, 12 Dec 2026 03:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62D4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E129606A31A;
+	Sat, 12 Dec 2026 03:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E129606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b8AswlfP
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KdcB/tU6
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a8c8a03;
-	Sat, 12 Dec 2026 11:00:06 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a964932;
+	Sat, 12 Dec 2026 11:42:48 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Olivier Moysan <olivier.moysan@foss.st.com>,
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
-	Mark Brown <broonie@kernel.org>,
+To: Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Jaroslav Kysela <perex@perex.cz>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	Michal Simek <michal.simek@amd.com>,
+	linux-sound@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
-Date: Sat, 12 Dec 2026 11:00:03 +0800
-Message-ID: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+Date: Sat, 12 Dec 2026 11:42:45 +0800
+Message-ID: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -64,129 +61,106 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26831875903a1kunm7800788dfe317
+X-HM-Tid: 0aa26858a04703a1kunm6bf60c041004a0
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkgfVkNJTUNMTUofSU1LS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEpKVkMfGU9KSUtDTxlJT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+	JKVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=b8AswlfPjRp7YeR5V7NT0ODWbAQnVF/0R86rsPRvGD3B8DfdxhYBvxxxqPuiRppT/UKGD0/8rCGoCyMCshuDHVczZz+QNU7Tg4hT2VZCOen6Ouk/femEOJ2FiswwbkHsO42dfmWHjFO0b5kUWoxFSd0FJnEEMwjTF0z4/pQs5Ic=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=vnpmAoRf0+mOvz7l5c+YXPQX1r+0bjg7yxse4kVqhiY=;
+	b=KdcB/tU6FkwZRIpD6dIXNjsXONotmXaTGozjVnYOEioKGNBUzokUbrgInoa+qjyw15Keow/gPpvdMn3QTUUD7qIN56YNxqy3D91zteS0N2KI+U+hWsR8bCSJreiWLx9gfIXg6AHu3AEcb1KHbVq4vNhkfatXG9Pp0t9ekPG4HUk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=9QXNZrYI7SP52D660LObqvm52jgPbVZYezxI8uOLahU=;
 	h=date:mime-version:subject:message-id:from;
 
-stm32_i2s_parse_dt() registers the master clock provider as soon as the
-device tree node has a #clock-cells property:
+xlnx_spdif_probe() requests the receive interrupt handler before it
+initializes the wait queue that handler wakes:
 
-  /* Register mclk provider if requested */
-  if (of_property_present(np, "#clock-cells")) {
-      ret = stm32_i2s_add_mclk_provider(i2s);
-      if (ret < 0)
-          return ret;
-  }
+	ret = devm_request_irq(dev, ret, xlnx_spdifrx_irq_handler, 0,
+			       "XLNX_SPDIF_RX", ctx);
+	if (ret)
+		return ret;
+	init_waitqueue_head(&ctx->chsts_q);
 
-stm32_i2s_add_mclk_provider() calls devm_clk_hw_register() and then
-devm_of_clk_add_hw_provider(), which links the provider into the global
-of_clk_providers list under of_clk_mutex and returns with that lock
-released. From that point on any clock consumer can look the mclk up and
-enable it. i2s->regmap is only assigned later in stm32_i2s_probe() by
-devm_regmap_init_mmio_clk(), and stm32_i2s_data comes from a zeroing
-allocator, so regmap is NULL while the provider is already visible.
+ctx comes from devm_kzalloc_obj(), so chsts_q is all zero until
+init_waitqueue_head() runs.  Once devm_request_irq() has returned the
+action is installed and unmasked, so an interrupt arriving in that
+window runs xlnx_spdifrx_irq_handler() with an uninitialized queue.
+The handler calls wake_up_interruptible(&ctx->chsts_q) when the device
+reports a channel-status change, and __wake_up_common() dereferences
+chsts_q.head.next, which is still NULL, at address 0.
 
-stm32_i2smclk_enable() and stm32_i2smclk_disable() use i2s->regmap
-directly:
+A device that reports a channel-status change right after probe starts,
+for example because its interrupt enable and status were left set by
+the bootloader or a previous kernel, turns this into a NULL pointer
+dereference in interrupt context.
 
-  return regmap_update_bits(i2s->regmap, STM32_I2S_CGFR_REG,
-                            I2S_CGFR_MCKOE, I2S_CGFR_MCKOE);
+Trace from a v7.3 KASAN test kernel, driver module built from unmodified
+v7.3 source.  A test module registers the platform device, keeps the status
+register reporting a channel-status change, and delivers the interrupt
+through the IRQ core while probe is held after devm_request_irq().  The
+interrupt is raised from a kernel thread in the test, so the frames below
+show the injection path; the same test run with the interrupt raised from
+hardirq context ends in "Kernel panic - not syncing: Fatal exception in
+interrupt":
 
-A consumer that calls clk_prepare_enable() on the mclk before probe
-reaches the regmap assignment therefore dereferences a NULL regmap in
-regmap_update_bits_base(). The trace below is from a 7.4-rc6 KASAN test
-kernel with the unmodified driver module; a test module held probe at the
-provider registration for 1.5 s and a kernel thread called
-clk_prepare_enable() on the mclk in that window, as a device tree
-consumer would:
-
-  BUG: KASAN: null-ptr-deref in regmap_update_bits_base+0x45/0xf0
-  Read of size 8 at addr 0000000000000090 by task repro/86
+  BUG: spinlock bad magic on CPU#1, repro/79
+   lock: 0xffff88800af7bd58, .magic: 00000000, .owner: <none>/-1...
   Call Trace:
-  <TASK>
-  regmap_update_bits_base+0x45/0xf0
-  stm32_i2smclk_enable+0x43/0x50 [snd_soc_stm32_i2s]
-  clk_core_enable+0x110/0x340
-  clk_enable+0x30/0x50
-  </TASK>
-  BUG: kernel NULL pointer dereference, address: 0000000000000090
+   <TASK>
+   _raw_spin_lock_irqsave+0x48/0x60
+   __wake_up+0x21/0x60
+   xlnx_spdifrx_irq_handler+0x88/0xa0 [snd_soc_xlnx_spdif]
+   __handle_irq_event_percpu+0x115/0x430
+   handle_simple_irq+0xdf/0x100
+   handle_irq_desc+0x60/0x80
+   generic_handle_irq_safe+0x4c/0x60
+   fire_fn+0xe1/0x180 [spdif_stim]
+   </TASK>
+  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+  Read of size 8 at addr 0000000000000000 by task repro/79
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
 
-0x90 is the offset of lock in struct regmap. The consumer runs on another
-CPU, and probe holds only the per-device device_lock() while the clock
-core takes its own prepare_lock and enable_lock, so nothing serializes
-the two.
+chsts_q is at context + 32 and its head.next at context + 96; both are zero
+until init_waitqueue_head() runs.
 
-Move the provider registration out of stm32_i2s_parse_dt() to the point in
-stm32_i2s_probe() right after devm_regmap_init_mmio_clk() has succeeded,
-so the mclk never becomes visible to consumers before the regmap it needs
-exists. The registration is still devres managed: a failure there returns
-before probe registers anything else, and the resources taken so far are
-released by devres as before.
+Move init_waitqueue_head() before devm_request_irq().  The queue is the
+only state the handler touches that is not set up earlier; it does not
+depend on any later probe step, and the failure path needs no change
+because init_waitqueue_head() cannot fail.
 
-Fixes: 8a262e614ef8 ("ASoC: stm32: i2s: add master clock provider")
+Fixes: b1d2a4cca20c ("ASoC: xlnx: add SPDIF audio driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- sound/soc/stm/stm32_i2s.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ sound/soc/xilinx/xlnx_spdif.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Tested in a QEMU guest on a 7.4-rc6 KASAN + lockdep kernel, with the
-stm32_i2s module built from unmodified v7.3 source: a test module
-registered a platform device whose node has #clock-cells, held probe at
-devm_of_clk_add_hw_provider() for 1.5 s with a kretprobe, and called
-clk_prepare_enable() on the mclk from a kernel thread on the other CPU in
-that window. The report above appeared in 4/4 runs; with the same change
-applied to the v7.3 source the test gave no report in 2/2 runs and
-clk_prepare_enable() returned 0.
-The patched module built with no new warnings and checkpatch --strict is
-clean. On master b3b75d4f18c4 only git am and checkpatch were run, not a
-build or a boot: the hunk context was adjusted there because 1b207c85551f
-moved the IRQ request out of stm32_i2s_parse_dt(). The 0x90 in the trace
-is the offset of lock in struct regmap in that kernel's layout; it moves
-with the config, for example with DEBUG_LOCK_ALLOC.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, the driver
+built from unmodified v7.3 source and a test module registering the platform
+device: the report above appeared in 4/4 runs.  With this patch applied, the
+same test produced no report in 1/1 run and the handler returned normally.
+On v7.3 the patched driver builds with no new warnings with W=1, checkpatch
+--strict is clean, and the patch applies to master b3b75d4f18c4.
+
 A reproducer is available privately on request.
 
-
-diff --git a/sound/soc/stm/stm32_i2s.c b/sound/soc/stm/stm32_i2s.c
-index 79465be82cb8..d1d04ee25fc8 100644
---- a/sound/soc/stm/stm32_i2s.c
-+++ b/sound/soc/stm/stm32_i2s.c
-@@ -1235,13 +1235,6 @@ static int stm32_i2s_parse_dt(struct platform_device *pdev,
+diff --git a/sound/soc/xilinx/xlnx_spdif.c b/sound/soc/xilinx/xlnx_spdif.c
+index 9fdafd45c381..c3ecc90de47f 100644
+--- a/sound/soc/xilinx/xlnx_spdif.c
++++ b/sound/soc/xilinx/xlnx_spdif.c
+@@ -266,13 +266,14 @@ static int xlnx_spdif_probe(struct platform_device *pdev)
+ 		if (ret < 0)
  			return ret;
+ 
++		init_waitqueue_head(&ctx->chsts_q);
++
+ 		ret = devm_request_irq(dev, ret,
+ 				       xlnx_spdifrx_irq_handler,
+ 				       0, "XLNX_SPDIF_RX", ctx);
+ 		if (ret)
+ 			return ret;
+ 
+-		init_waitqueue_head(&ctx->chsts_q);
+ 		dai_drv = &xlnx_spdif_rx_dai;
  	}
  
--	/* Register mclk provider if requested */
--	if (of_property_present(np, "#clock-cells")) {
--		ret = stm32_i2s_add_mclk_provider(i2s);
--		if (ret < 0)
--			return ret;
--	}
--
- 	/* Reset */
- 	rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
- 	if (IS_ERR(rst))
-@@ -1292,6 +1285,13 @@ static int stm32_i2s_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->regmap),
- 				     "Regmap init error\n");
- 
-+	/* Register mclk provider if requested */
-+	if (of_property_present(pdev->dev.of_node, "#clock-cells")) {
-+		ret = stm32_i2s_add_mclk_provider(i2s);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
--- 
-2.43.0
-
-
