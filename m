@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.91.87.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093245;
-	b=p9A8LQdvHaudmFI4/SeEU57kgw88hPQVijd14kOiVSittUOiNlRda2AsCFHuHjj8HCSI
-	 YzX+EkQNtxwoOgWFEZHEC2YeymkjMVsnHTKkIWJzL2le7mEk5wSSXqCb1odyN963JAcux
-	 XU732aSGKShDUQZ7rAUFK76UL3lcFav8w8VoAPYibekYJHrFG4hcxCa1R+g171OurQMeG
-	 B1h11lB1+FmbVLr8IHzUJWsY4voDo1z6af9MzL08970wuSSDw8AG5WqKvOifFunALuh+5
-	 5iuDo5sIxVYyriwMv+Xic8h0zDgg/0cpPdX99/uv/dh45BW2tW7xyt40yqRjzjUCUrw==
+	t=1797093925;
+	b=UYGTSzGFsL7ZZHoFD1spQ5YAdgLbhnYelbzI8yzqcJ8ZJSmEAZY/vgDzwQJ1bkJQOBed
+	 C24nsP5F9SG9xF2Ql0EUGmDfwoslbZiVmi62rM5FQbLeWlULRbBwrPqBUJDVbtcD46fmx
+	 tI06g2yC8kP2vO/iU6NeZR47MlecM8w9yF8EoXUpyCPWYGMYyJjV5nZj7ZXslPW0mbFIk
+	 LuihqsclSBDQR13H0kAoYIHL4XQfP1TQXQ7ms9BHzx2V5itXwzQsx6PtAN/NFNtcfni7a
+	 kKY1ps7lrF3iOP55jlqEj9mrLk+XGgkr/AMzdadktxfkJRU/2hGN4rJc0BbF8BjI+ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093245;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Pylter4U-dkim-type:
-	 DKIM-Signature:X-W4U-Auth;
-	bh=uJc7X7uQLN70HUd9k+7/Akc07kV2t/4tRBUyg89nfac=;
-	b=rN68Mnjqm1eE3MpzWyYfjJReev8E2rR5wJpAAaZyAkce6yjLofRir/ZEqtVvTJG8v0i9
-	 bnyZ1Gu06xDHkky+zAprtFPn8go+dyrgh2xW3MrenRo713zHo2BVFXVp+PfhbQFPF2eBL
-	 vmS9RI4ptAyZTBt0z/Mbm+sUK0ZRTPA0Lf3qfzHLT41dDP/2JwpexO2sefIS4tIO44osJ
-	 AISfPpnPQXup7sFr4gACZDVKkZHIjjrmw6OfQ4QT3YJRaP4m3ox/fRX8+ZcWBlPwWlWia
-	 YOvHAmr1WCooUONzzv3BeIGcOLbHsxsNZY8mrZZi2nsBcR/YQfo3d4u3rSXewMeIFag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093925;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WBtMtvV1s6x57nrMKdRGBateTOSHPHEyEBZ85psJxtk=;
+	b=W77r24HTOw5xqYPrsvkaTO4ujl+2BDfNCrP4W+z6yabHpARHcz1CM8w0v/EL/0xR8ZaD
+	 /Bgd5Po9HlKxaUrFtnvudNnfW3VVeukSgA4hCSoyfkYFNdrQ+8SSJREDKM6x8FfjWF7rx
+	 5g1cDasCD/8fBmz620fVRdJu/9iDgkLvSMVIpZQRRqx61Hf9M8byTF/4xTV3TcJO9xG1d
+	 WoSdReDkgAvG/WC4kjQ3O2QJ2RVavWlnEpZOSbSjZssgxgwzkVyGFQOmIdm2Ey5Va6Fay
+	 6rgI31uSkOt2qEdxMbUse4+TOv+E/oJ5/HlEBad3+7tgQVzhjJLtdIxOzgE0CuEIa3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pikron.com;
-	spf=pass smtp.mailfrom=pikron.com;
-	dkim=pass header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=t06gWRI3;
-	arc=none smtp.remote-ip=81.91.87.87
-Received: from mx-8.mail.web4u.cz (smtp7.web4u.cz [81.91.87.87])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJOqLBXt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6C0606A31A;
-	Sat, 12 Dec 2026 16:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pikron.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pikron.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7366B606A325
+	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 16:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=t06gWRI3
-Received: from mx-8.mail.web4u.cz (localhost [127.0.0.1])
-	by mx-8.mail.web4u.cz (Postfix) with ESMTP id 3CE91202D4C;
-	Sat, 12 Dec 2026 17:33:58 +0100 (CET)
-Received: from baree.pikron.com (unknown [84.242.78.234])
-	(Authenticated sender: ppisa@pikron.com)
-	by mx-8.mail.web4u.cz (Postfix) with ESMTPA id C4695202D4B;
-	Sat, 12 Dec 2026 17:33:57 +0100 (CET)
-From: Pavel Pisa <ppisa@pikron.com>
-To: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	Mark Brown <broonie@kernel.org>,
-	Shen Xiaopeng <doloers@hotmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Pisa <ppisa@pikron.com>
-Subject: [PATCH v2] ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
-Date: Sat, 12 Dec 2026 17:33:40 +0100
-Message-ID: <20261212163340.9419-1-ppisa@pikron.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJOqLBXt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9B41F00936;
+	Sat, 12 Dec 2026 16:45:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797093925;
+	bh=WBtMtvV1s6x57nrMKdRGBateTOSHPHEyEBZ85psJxtk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OJOqLBXtqsAneF4rdHF3DErmOx5dm3N1NKk3qJUNcEdl6Pslc8CHYP7qOUpwWQo2s
+	 renBM6/qORG7jhN+50Nq0azcJAsM3u7J4rTBJ2SUrGD0uUZLM6gLEaGX2U8yohyhMY
+	 y3By/4L5lWRPmIB3GX5Sg8ZLd0ZbJVlW2MANUfRnvYGip8lK0B/i2U+F96VMEey9ZL
+	 PcRp30uV7zkUpGmUMLK+pfeuizexkeosDPNJBHV7mls0k7XaqohN50OJKJrmFvgoFC
+	 KQQWLiz0oUMZJfD/Y/+quiggqHXUPu9KsHaWx7cYVJHP3hDPCTVjwod0o2Q1QjcUUL
+	 RGzT2Ol+no0+w==
+Message-ID: <sashiko-outbox-265808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ASoC: codecs: wcd934x: correct
+ wcd934x_slim_set_hw_params mapping
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pavel Pisa" <ppisa@pikron.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261212163340.9419-1-ppisa@pikron.com>
+References: <20261212163340.9419-1-ppisa@pikron.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,207 +59,158 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Pylter4U-dkim-type: user
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pikron.com;
-	i=@pikron.com; q=dns/txt; s=w4u; t=1797093238; h=from : date : to :
-	subject; bh=J0+T7+AOgcnCYtD2L3CjaNrAUXm3dibnGSPyoxOtOsE=;
-	b=t06gWRI3UtHVLlFqqg35Tv1A4RFsSNd34knGK6qHl/7EyVPemwokD9GftIpJYz57mqAZw
-	jD3aFeEIUbEuplj2Sn+Adud/HBIzp5KpLjgwjmWrbHiY6aZcbUiDgqJvLwWCTvmL6q4hcoQ
-	/Y2i9B2HuYDQHf11kRSh94VErVj3gsAUFL96lLr6kdP3BcxX00WSbKOESxDfTeVdkVPu1qS
-	eF5DzxQ6wu5w6R7GDFlz/oSJUBNajtEKIDo9H9JmGSGU69LzuX7U4O9ATwY0Ru1ni2gyTw5
-	wkUsbuLrPwhNxCuAvYzou04s9DGjCPtD7/eCZwe0zj5VgtxpkxGtuDYWPjmQ==
-X-W4U-Auth: 3732c7faa32446d44dc3d62a19dbd2a9e3d24d03
+Date: Sat, 12 Dec 2026 16:45:24 +0000
 
-The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
-indexing, but the logical RX port numbers are shifted
-by WCD934X_RX_START offset (16). The unrelated registers
-has been accessed by this mistake.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: wcd934x: per-port multi_mask breaks SLIMbus multi-channel
+  grouping
+- [Low] mfd: wcd934x: comment misclassifies PORT_INT_SRC/STATUS index
+  space
+- [Low] ASoC: wcd934x: missing Fixes trailer on SLIMbus register
+  indexing bug fix
+--
 
-The logic does not check and accumulate multichannel
-bit masks correctly when two channels are mapped
-to the single port.
+commit afba80357fb12b3fa0a13d67ebab6178acd54221
+Author: Pavel Pisa <ppisa@pikron.com>
 
-The register access macros would break if there
-an expression is used in the port number parameter.
+> ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
+>
+> The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
+> indexing, but the logical RX port numbers are shifted
+> by WCD934X_RX_START offset (16). The unrelated registers
+> has been accessed by this mistake.
+>
+> The logic does not check and accumulate multichannel
+> bit masks correctly when two channels are mapped
+> to the single port.
+>
+> The register access macros would break if there
+> an expression is used in the port number parameter.
+>
+> Signed-off-by: Pavel Pisa <ppisa@pikron.com>
 
-Signed-off-by: Pavel Pisa <ppisa@pikron.com>
----
-Changes in v2:
-- resolved problem with WCD934X_SLIM_PGD_RX_PORT_CFG shifted indexing
-- ensure that WCD934X_SLIM_PGD_RX_PORT_CFG and WCD934X_SLIM_PGD_TX_PORT_CFG
-  registers are assigned only once
-- optimized stack usage by only one multi_mask array use, only one
-  direction is possible during given wcd934x_slim_set_hw_params() call
+[Severity: Low]
+This fixes the shifted RX port register indexing in
+wcd934x_slim_set_hw_params() and the SLIMbus PGD macro definitions.
+Should this include:
 
- include/linux/mfd/wcd934x/registers.h | 21 +++++---
- sound/soc/codecs/wcd934x.c            | 75 +++++++++++++++++++++++----
- 2 files changed, 77 insertions(+), 19 deletions(-)
+  Fixes: a61f3b4f476e ("ASoC: wcd934x: add support to wcd9340/wcd9341 codec=
+")
+  Fixes: 6ac7e4d7ad70 ("mfd: wcd934x: Add support to wcd9340/wcd9341 codec")
 
-diff --git a/include/linux/mfd/wcd934x/registers.h b/include/linux/mfd/wcd934x/registers.h
-index 76a943c83c630..43d0a1ad52f86 100644
---- a/include/linux/mfd/wcd934x/registers.h
-+++ b/include/linux/mfd/wcd934x/registers.h
-@@ -559,6 +559,8 @@
- #define WCD934X_WINDOW_LENGTH					0x100
- 
- /* SLIMBUS Slave Registers */
-+/* The HW indexing in registers layout and bitfields is RX 0..15, TX 16..31 */
-+/* The external SoC mapping is vice versa, which is reflected by WCD934X_RX_START */
- #define WCD934X_SLIM_PGD_PORT_INT_EN0				0x30
- #define WCD934X_SLIM_PGD_PORT_INT_STATUS_RX_0			0x34
- #define WCD934X_SLIM_PGD_PORT_INT_STATUS_RX_1			0x35
-@@ -570,15 +572,18 @@
- #define WCD934X_SLIM_PGD_PORT_INT_CLR_TX_1			0x3B
- #define WCD934X_SLIM_PGD_PORT_INT_RX_SOURCE0			0x60
- #define WCD934X_SLIM_PGD_PORT_INT_TX_SOURCE0			0x70
--#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x30 + p)
--#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + p)
--#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + p)
--#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + p)
--#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + p)
--#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * p)
-+/* The local, HW matching, SLIM bus indexing expected, RX 0..15, TX 16..31 */
-+#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + (p))
-+/* The port numbers without WCD934X_RX_START should be used as index */
-+#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x40 + (p))
-+#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + (p))
-+#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + (p))
-+#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + (p))
-+#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * (p))
- /* ports range from 10-16 */
--#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(p)		(0x101 + 4 * p)
--#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(p)		(0x140 + 4 * p)
-+#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(p)		(0x101 + 4 * (p))
-+#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(p)		(0x140 + 4 * (p))
-+#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1(p)		(0x141 + 4 * (p))
- 
- #define SLIM_MANF_ID_QCOM			0x217
- #define SLIM_PROD_CODE_WCD9340			0x250
-diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
-index f274b24c58a75..a697b1b0ffd00 100644
---- a/sound/soc/codecs/wcd934x.c
-+++ b/sound/soc/codecs/wcd934x.c
-@@ -1692,7 +1692,7 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
- 	struct list_head *slim_ch_list = &dai_data->slim_ch_list;
- 	struct slim_stream_config *cfg = &dai_data->sconfig;
- 	struct wcd934x_slim_ch *ch;
--	u16 payload = 0;
-+	u16 multi_mask[MAX((int)WCD934X_RX_MAX, (int)WCD934X_TX_MAX)] = {0};
- 	int ret, i;
- 
- 	cfg->ch_count = 0;
-@@ -1702,7 +1702,6 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
- 	/* Configure slave interface device */
- 	list_for_each_entry(ch, slim_ch_list, list) {
- 		cfg->ch_count++;
--		payload |= 1 << ch->shift;
- 		cfg->port_mask |= BIT(ch->port);
- 	}
- 
-@@ -1712,39 +1711,93 @@ static int wcd934x_slim_set_hw_params(struct wcd934x_codec *wcd,
- 
- 	i = 0;
- 	list_for_each_entry(ch, slim_ch_list, list) {
-+		unsigned int port_num;
- 		cfg->chs[i++] = ch->ch_num;
- 		if (direction == SNDRV_PCM_STREAM_PLAYBACK) {
-+			if (ch->port < WCD934X_RX_START) {
-+				dev_err(wcd->dev, "%s: RX port %d < WCD934X_RX_START\n",
-+					__func__, ch->port);
-+				ret = -EINVAL;
-+				goto err;
-+			}
-+			port_num = ch->port - WCD934X_RX_START;
-+			if (port_num >= WCD934X_RX_MAX) {
-+				dev_err(wcd->dev, "%s: RX port %d exceeds WCD934X_RX_MAX\n",
-+					__func__, ch->port);
-+				ret = -EINVAL;
-+				goto err;
-+			}
-+			multi_mask[port_num] |= BIT(ch->shift);
-+			dev_dbg(wcd->dev, "%s: RX port=%u ch=%u shift=%u mask=%u\n",
-+				__func__, ch->port, ch->ch_num, ch->shift, multi_mask[port_num]);
-+		} else {
-+			if (ch->port >= WCD934X_RX_START) {
-+				dev_err(wcd->dev, "%s: TX port %d >= WCD934X_RX_START\n",
-+					__func__, ch->port);
-+				ret = -EINVAL;
-+				goto err;
-+			}
-+			port_num = ch->port;
-+			if (port_num >= WCD934X_TX_MAX) {
-+				dev_err(wcd->dev, "%s: TX port %d exceeds WCD934X_TX_MAX\n",
-+					__func__, ch->port);
-+				ret = -EINVAL;
-+				goto err;
-+			}
-+			multi_mask[port_num] |= BIT(ch->shift);
-+			dev_dbg(wcd->dev, "%s: TX port=%u ch=%u shift=%u mask=%u\n",
-+				__func__, ch->port, ch->ch_num, ch->shift, multi_mask[port_num]);
-+		}
-+	}
-+
-+	if (direction == SNDRV_PCM_STREAM_PLAYBACK) {
-+		for (i = 0; i < WCD934X_RX_MAX; i++) {
-+			if (multi_mask[i] == 0)
-+				continue;
-+
- 			/* write to interface device */
- 			ret = regmap_write(wcd->if_regmap,
--			   WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port),
--			   payload);
-+					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(i),
-+					multi_mask[i] & 0x00FF);
-+
-+			if (ret < 0)
-+				goto err;
-+
-+			ret = regmap_write(wcd->if_regmap,
-+					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1(i),
-+					(multi_mask[i] & 0xFF00) >> 8);
- 
- 			if (ret < 0)
- 				goto err;
- 
- 			/* configure the slave port for water mark and enable*/
- 			ret = regmap_write(wcd->if_regmap,
--					WCD934X_SLIM_PGD_RX_PORT_CFG(ch->port),
-+					WCD934X_SLIM_PGD_RX_PORT_CFG(i),
- 					WCD934X_SLIM_WATER_MARK_VAL);
- 			if (ret < 0)
- 				goto err;
--		} else {
-+		}
-+	} else {
-+		for (i = 0; i < WCD934X_TX_MAX; i++) {
-+			if (multi_mask[i] == 0)
-+				continue;
-+
- 			ret = regmap_write(wcd->if_regmap,
--				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(ch->port),
--				payload & 0x00FF);
-+					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(i),
-+					multi_mask[i] & 0x00FF);
- 			if (ret < 0)
- 				goto err;
- 
- 			/* ports 8,9 */
- 			ret = regmap_write(wcd->if_regmap,
--				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(ch->port),
--				(payload & 0xFF00) >> 8);
-+					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(i),
-+					(multi_mask[i] & 0xFF00) >> 8);
- 			if (ret < 0)
- 				goto err;
- 
- 			/* configure the slave port for water mark and enable*/
- 			ret = regmap_write(wcd->if_regmap,
--					WCD934X_SLIM_PGD_TX_PORT_CFG(ch->port),
-+					WCD934X_SLIM_PGD_TX_PORT_CFG(i),
- 					WCD934X_SLIM_WATER_MARK_VAL);
- 
- 			if (ret < 0)
--- 
-2.47.3
+> diff --git a/include/linux/mfd/wcd934x/registers.h b/include/linux/mfd/wc=
+d934x/registers.h
+> index 76a943c83c630..43d0a1ad52f86 100644
+> --- a/include/linux/mfd/wcd934x/registers.h
+> +++ b/include/linux/mfd/wcd934x/registers.h
 
+[ ... ]
+
+> @@ -570,15 +572,18 @@
+>  #define WCD934X_SLIM_PGD_PORT_INT_CLR_TX_1			0x3B
+>  #define WCD934X_SLIM_PGD_PORT_INT_RX_SOURCE0			0x60
+>  #define WCD934X_SLIM_PGD_PORT_INT_TX_SOURCE0			0x70
+> -#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x30 + p)
+> -#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + p)
+> -#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + p)
+> -#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + p)
+> -#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + p)
+> -#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * p)
+> +/* The local, HW matching, SLIM bus indexing expected, RX 0..15, TX 16..=
+31 */
+> +#define WCD934X_SLIM_PGD_PORT_CFG(p)				(0x40 + (p))
+> +/* The port numbers without WCD934X_RX_START should be used as index */
+> +#define WCD934X_SLIM_PGD_RX_PORT_CFG(p)				(0x40 + (p))
+> +#define WCD934X_SLIM_PGD_TX_PORT_CFG(p)				(0x50 + (p))
+> +#define WCD934X_SLIM_PGD_PORT_INT_SRC(p)			(0x60 + (p))
+> +#define WCD934X_SLIM_PGD_PORT_INT_STATUS(p)			(0x80 + (p))
+
+[Severity: Low]
+Should WCD934X_SLIM_PGD_PORT_INT_SRC() and
+WCD934X_SLIM_PGD_PORT_INT_STATUS() be grouped under the unified HW index
+comment with WCD934X_SLIM_PGD_PORT_CFG() instead?
+
+WCD934X_SLIM_PGD_PORT_INT_RX_SOURCE0 is 0x60 and
+WCD934X_SLIM_PGD_PORT_INT_TX_SOURCE0 is 0x70, and
+wcd934x_slim_irq_handler() indexes 0x60 + j with unified HW indices 0..15
+for RX and 16..31 for TX.  Passing a 0-based TX port index as the comment
+above suggests would access RX interrupt registers instead of TX ones.
+
+[ ... ]
+
+> diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
+> index f274b24c58a75..a697b1b0ffd00 100644
+> --- a/sound/soc/codecs/wcd934x.c
+> +++ b/sound/soc/codecs/wcd934x.c
+> @@ -1692,7 +1692,7 @@ static int wcd934x_slim_set_hw_params(struct wcd934=
+x_codec *wcd,
+>  	struct list_head *slim_ch_list =3D &dai_data->slim_ch_list;
+>  	struct slim_stream_config *cfg =3D &dai_data->sconfig;
+>  	struct wcd934x_slim_ch *ch;
+> -	u16 payload =3D 0;
+> +	u16 multi_mask[MAX((int)WCD934X_RX_MAX, (int)WCD934X_TX_MAX)] =3D {0};
+>  	int ret, i;
+
+[ ... ]
+
+> +			multi_mask[port_num] |=3D BIT(ch->shift);
+
+[ ... ]
+
+> +	if (direction =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
+> +		for (i =3D 0; i < WCD934X_RX_MAX; i++) {
+> +			if (multi_mask[i] =3D=3D 0)
+> +				continue;
+> +
+>  			/* write to interface device */
+>  			ret =3D regmap_write(wcd->if_regmap,
+> -			   WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port),
+> -			   payload);
+> +					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(i),
+> +					multi_mask[i] & 0x00FF);
+> +
+> +			if (ret < 0)
+> +				goto err;
+> +
+> +			ret =3D regmap_write(wcd->if_regmap,
+> +					WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1(i),
+> +					(multi_mask[i] & 0xFF00) >> 8);
+
+[ ... ]
+
+>  			ret =3D regmap_write(wcd->if_regmap,
+> -				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(ch->port),
+> -				payload & 0x00FF);
+> +					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(i),
+> +					multi_mask[i] & 0x00FF);
+>  			if (ret < 0)
+>  				goto err;
+> =20
+>  			/* ports 8,9 */
+>  			ret =3D regmap_write(wcd->if_regmap,
+> -				WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(ch->port),
+> -				(payload & 0xFF00) >> 8);
+> +					WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(i),
+> +					(multi_mask[i] & 0xFF00) >> 8);
+
+[Severity: High]
+Does replacing the stream-wide payload with per-port multi_mask[] break
+SLIMbus multi-channel port grouping?
+
+WCD934X_SLIM_RX_CH() and WCD934X_SLIM_TX_CH() set port_num =3D=3D ch->shift
+1:1, and slim_stream_prepare() maps one SLIMbus channel per port bit, so
+two channels never share a single port.  Each active multi_mask[i]
+therefore holds only BIT(i), and MULTI_CHNL_0/1 receives only the port's
+own bit instead of the combined bitmask of all ports in slim_ch_list.
+
+On any multi-channel stream such as stereo playback or multi-mic capture,
+peer port bits are dropped (e.g., 0x01 on port 0 and 0x02 on port 1
+instead of 0x03 on both), regressing multi-channel TX capture and leaving
+RX ports ungrouped.  Keeping a single combined payload bitmask (as in
+wcd9335_slim_set_hw_params()) and writing it to each active port's
+MULTI_CHNL_0/1 registers preserves multi-channel grouping.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212163340.9419=
+-1-ppisa@pikron.com?part=3D1
