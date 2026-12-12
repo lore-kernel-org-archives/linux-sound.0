@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051657;
-	b=oQ573iXCCj9vRDR0Q5pM6WilJp8Ef3Y98O2sfudIddE8Vz68xGXmm5ltr6wHLuQ/tkMH
-	 2CBwufstvkvwcjigDqz6txonUQfmDdFhKlPKjSILSSKX1VoFZ5Dt1UG5kGYUzh4unv5RU
-	 lV5/TSIGSL6RRqcDG0t4G71D30wpVLZmoPOlu5BgZ6sg7VfVnlNeyfhaDDhHX9n+HjSjE
-	 m1dIPl/qTvyZbbzC4TprsfiDhn/fKBnjAEbTMi5qUwy07/HiBLgR13+iwhCUTLCCx6NY3
-	 b2/XKgBdusJwRYNwuJEusQxIxHcsH1RzbYAoZUElIeCCOMHN6xMTk56s4rlIw3lUnnQ==
+	t=1797054791;
+	b=L1FFTZy3zZlupTq6rjRdD5zHuwhofFvg/XUYHL9V7zAwSwqtzUG9ZQWyx2xXI/39DRi+
+	 LRUs1KuxVjq4EvzF2C2HgOt1+OH0KOQZafm4gWKbblkcBcWzAXNMz3l3iXocb0o9+Agid
+	 ig6oiobqgHcMt3my8wBsRZnFjibD/ADBC3GILJ4vy3iH5wmHuvhJl2DnHewWumBkYXLh6
+	 xmJwlcb/TDuUkkoBqJ3P8zuJaM+W/TE3BmpatAkiuPPaYO3P4mE9jSnX7fWhFudBLYfAY
+	 kJG1q3Nk0JWVw0yUmKbr9X0N6zjSdKPDj2qGXjGyZNKQvBF1dYxFgApCmLRo181dVCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051657;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s4Kox/af+niLl3tSQk35SGed8IiM60oX8ajG5WvOpG8=;
-	b=aBeubyE+ORFCxVGXGX/u26ugxEHXUhaX8BzSgdvej9mRgXlx05H6WohOsLclHbI9CA6T
-	 u4fXrQqwKh1q0ly/rM9dEGdOzx/IaPu0qof4idrkgm3geNoKCRfe7wRGH90RGgW0tFvTZ
-	 bJ6PL27X2kUkC8nDBGuLcy6gcAvEGDSSi9DbB5vldYSlImbfPkGAjvLULIXLqIAuFVaZJ
-	 yFmyw0Xc9exv0NSQ5ongknp8X5qTLAMMUxAW0r9QFba0mnqtfLHs6+KKLV8024UcMch5s
-	 6T0fJcec/VN+aCTMKCXoRvBibgV7/rf9P90JA3SPFIRP9V+iQnjKlMOijyA7WfPo6sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054791;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
+	b=lsT9Wa+0YcpUADUm/js5KRbKkFfhPjw+OK+t6rm48fqfetdglQFAh5mkPvLauvU5tOrb
+	 FrI9faDqGAhQ+XyVQL8DmgELLOatsMjNPASfQEB2ocKsEMJWPebRxclnTBjLx5GMLLjaU
+	 SRmYJfUv9aew60NAK7t6RA/ht3S1fOZeJW1F7QAqgrDtwfFpDvJ3J5r9BaLFuZoGW1Dh+
+	 5REyQfFftDgwmqoy1jXZiixya9sC1uor1xBvTTy7xLh8ZKo520aoouz7FmlkVF5Cf9ojb
+	 TOB98tQXfBLi7chEsp0ObqU4TUbVo4lOwItpHU0M4WiBY6bF2xAeWSxmAseNEVMv1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ca7t/jCX";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF36606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 05:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836D3606A31A;
+	Sat, 12 Dec 2026 05:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ca7t/jCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247781F01562;
-	Sat, 12 Dec 2026 05:00:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797051657;
-	bh=s4Kox/af+niLl3tSQk35SGed8IiM60oX8ajG5WvOpG8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ca7t/jCX8iXnrkEUvG97JIfzLeXcIWzlB54DmX6OcKW2wPEVoN+b78CGpu1TLBphq
-	 nox9Fvql5Wr8tc+jB8cShA/o9kTAUeO2c+AmcWvrN7jH3L4CYHE+qkVcb+XX7TT3Yi
-	 ex9MJhxSDbqvAEcdkrdVoeK5sr9XT+HUx9lpelasseobf8neT826+4J0UWUwaQxlY7
-	 6mPY0pOcy9InJ1rX0/57RYkC9+59JSs9BdwG5mUGi7ODP+Q+oylkceUWYBty6p6j+Y
-	 m1Zqqcz55B7WJccXaS/ZAHdi/q+p5yj9zmmGGKaj6XWqa4R8AtIbGRLMkkGoifl+Ol
-	 0nqzo0WxM6Neg==
-Message-ID: <sashiko-outbox-265045@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:Content-Type:
+	MIME-Version; bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
+	b=AerOFC2mtuAvw/Y5Qd3pakMEnxLlUm23I6zLAyD5axkQ/mET0cVGNYRbXSI0RD
+	arxntG0AjPUVUdLjDuL1w5qeuHtnte20RLg6Ckp9dBHy0bllBXHun1hTIa04XXOD
+	dMfXipu+Sypj0I7kS2R5RFPaCAXK4S2jsUAbBEhGtZUOc=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3jyb_4Bxrv_x_OQ--.61141S2;
+	Sat, 12 Dec 2026 13:52:03 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
  without a regmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yan Junzhe" <yan_kernel@163.com>
-Cc: linux-sound@vger.kernel.org
+Date: Sat, 12 Dec 2026 13:51:58 +0800
+Message-Id: <179705471883.218501.173821693514611031@163.com>
 In-Reply-To: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
 References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,63 +66,22 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:00:56 +0000
+X-CM-TRANSID:_____wD3jyb_4Bxrv_x_OQ--.61141S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUTiiSUUUUU
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-ARbfWsc4QQRyQAA3U
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: wcd-common: wcd_interrupt_callback() skips status
-  recheck on RX
---
+Hi,
 
-commit 53ccefec50f141d31869eb2be3b54cfa39b7ec03
-Author: Yan Junzhe <yan_kernel@163.com>
+Please disregard this patch.  The RX interrupt path is not reachable on
+the hardware I have, so I cannot provide a reproducer or test it, and
+this version also skips the RX status recheck loop.
 
-ASoC: codecs: wcd-common: skip the IRQ status read without a regmap
+I will follow up with a corrected version if I can get access to a
+WCD938x board with a headset jack.
 
-This commit returns IRQ_HANDLED after a single handle_nested_irq() call in
-wcd_interrupt_callback() when the SoundWire slave has no regmap, avoiding
-a NULL regmap_read() on the RX slave instance.
+Sorry for the noise.
 
-> diff --git a/sound/soc/codecs/wcd-common.c b/sound/soc/codecs/wcd-common.c
-> index 7c2d96ace030f..5f99ba6ae499b 100644
-> --- a/sound/soc/codecs/wcd-common.c
-> +++ b/sound/soc/codecs/wcd-common.c
-> @@ -134,6 +134,15 @@ int wcd_interrupt_callback(struct sdw_slave *slave, =
-struct irq_domain *slave_irq
->  	/* A failed read or a stuck status must not hold sdw_dev_lock forever. =
-*/
->  	for (i =3D 0; i < WCD_IRQ_MAX_RETRIES; i++) {
->  		handle_nested_irq(irq_find_mapping(slave_irq, 0));
-> +
-> +		/*
-> +		 * The RX slave shares these ops but has no regmap; the status
-> +		 * registers live behind the TX instance and the nested handler
-> +		 * has already serviced and cleared the interrupt.
-> +		 */
-> +		if (!regmap)
-> +			return IRQ_HANDLED;
+Thanks,
+Yan
 
-[Severity: Medium]
-Can returning early here drop edge-triggered codec interrupts on the RX
-slave?
-
-regmap_irq_thread() reads the status registers only once before invoking
-child handlers and does not re-read them afterward.  Handlers such as
-wcd_mbhc_adc_hs_rem_irq() sleep for up to 100 ms, leaving a window for
-another edge-triggered interrupt to latch.
-
-Once wcd_interrupt_callback() returns, sdw_handle_slave_alerts() clears
-SDW_SCP_INT1_IMPL_DEF in SDW_SCP_INT1, which can leave those newly
-latched interrupts unserviced.
-
-If pm_runtime_get_sync() or read_irq_data() fails inside
-regmap_irq_thread(), returning IRQ_HANDLED also silently masks that
-failure.
-
-Could wcd_interrupt_callback() recheck the status registers through the
-codec's TX regmap instead, or avoid enabling SDW_SCP_INT1_IMPL_DEF on
-the RX slave if it is not a codec interrupt source?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-wcd938x-rx=
--irq-followup-v1-1-11f5c9ed3365@163.com?part=3D1
