@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182857;
-	b=pS2KvJo3kSVOafjYVHWPdXR7MdXybn2YqzMXWs8zhB7S6cX5fdD7eudu3oXoA57Tk5Na
-	 8VaFaXxVgiEEUPPwmPFHj9BHv3VVJybPUdFP31kBE3QzAtXcpknAntz2UVwESnxEOJVdn
-	 ySogiZ5ZtZqgmEgSF2xl3dgHBvd8+Hh1Y473/ZLJg2Y8dpa0+rtf4zmJtjyKdO1wdkuhs
-	 Yvu8S5KzQbQj0CKbfYTn3fwFMQubwr0S/lOX1kjCTnSdalExMewYFc9SyLOZYaumnCiQ0
-	 uJJbgIwlPRqgZKgZeYV05QA8rnFSDYw4GkNyffufkkaKFalPLNgQ/PLsCphDddlzZlg==
+	t=1797182994;
+	b=gybalxB3FBEJq+b/S+CZOK6UfnwZnspdxADDbI2YWNge5AwvGQj7S86pC362T/jWqSJE
+	 gFGvYkwVW1M83RVKIGlQFwDms6qi8UvyRvqC/rYhJjORmEwqYO6EsHZs7ydB3g98ha2md
+	 KlXG2tYYwZoHkW5rOrDAtv3W+lHpUFZft+sA3Rt0ULiFpjEgSKaLR/RHbS+p9tmu4atb2
+	 PGb6ktnFvq4iTxJEryBoe+UcV2r7LSJMhmzOKAARaxUfzlQ2CGo9nQosXQ1ZlDdoILyJh
+	 O1ofVlH9PQTlQQiMh2lmiNHmdmiC9SbKOgX8G2uKlS8ikeBUfPoYA4ScJamuTfFvSSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182994;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wvswuYO9iRXVfVbzBZiYAcLgPvU3pUzeTbktePtP0d8=;
-	b=sTCSKQINFn0x45GLgozD0xvvdR2s91ryqm5UDX5IAh8H/JHjJCK9+0TqO7LrMgFPGDgD
-	 goK8xiWrj4Sxs2/E+0GiF+F7AV3CtrgHQiodE4YjU+9UV8TKvaSmhIKGUbCG7xZzqWNFU
-	 roKNSSKPjiM6iUUWKkRpwk6f2flw5guUHFNrql3WzmtDfm48RGqBw9uhbJ9ykTKvJ6T4e
-	 9i9/F4Lflsge02kS24T1A05uexBJOlmSXk9uPjhSfIf4xY/botSfDyQH6y6XJOYM0tMhI
-	 vKJtUkqip30PwDrHjloZv6x+SWwO5y+jHhsa5nOjO2Svm+flSxGJZ/evRVnVFMvI3oQ==
+	bh=X/q3QgTiuxG63MVJuRprpieyngS9k3Zw11BfI1SvUBk=;
+	b=c/tCVNamlvgdm+y2s22o1fIDHSln270JPaQmIGq38PczrdXUFhV1JfgweQ88+0PBNVGf
+	 sP5f5O661DW/l23PjTYqttDCF3wwT91yTJIB3l3Rwu8Iy78EdQwBWrfu7MPnKVZstGUF5
+	 rmvdpv67hYW8X/d2mcntszv0t72U0U6zfRDK05OSoIrtBIcSsVVmOHKQSS2RDw0mcMIlU
+	 MuoaxSZdMtLiLemQfPNKn0NK6mH4Qpi8BYh0EvV5V4J+3C97f2+awIicbZubfvqFEAVLE
+	 pTgZjMcqcB4vYQL8oLMjhj9JDwtLS/UfTCtL5dZhjdKBZweCEuTeaiv1wxU2c1SebpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRKKTd0t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjgOz+gV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DA6606A327
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C040606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRKKTd0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA7D1F01562;
-	Sun, 13 Dec 2026 17:27:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjgOz+gV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9531F1F01562;
+	Sun, 13 Dec 2026 17:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182857;
-	bh=wvswuYO9iRXVfVbzBZiYAcLgPvU3pUzeTbktePtP0d8=;
+	s=k20260515; t=1797182993;
+	bh=X/q3QgTiuxG63MVJuRprpieyngS9k3Zw11BfI1SvUBk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GRKKTd0tz3MB1rOMhckjLBAE97NrN49ogiRXk2Y+OiMevzlxeWUaLSryEJFH3lphv
-	 bzkYDghU+b4v49EKPJMBYjlzXulspXQFqXIN2Z5iLPZ8ahXP7bmpIeoVhFhSzroFJZ
-	 wkAVuY6yX5U2M6NokH64+C12AZzeQ7QRj49cZI0ZLEtsJVyODGfrZzDJXKonCsz07l
-	 enyMNFQSrWYQx+vsunRvDF1pPbz7GweQcpRo4oBDoNIxU5nMzTQ8bkJe91L5WIiEPQ
-	 VvvMEZtdLs383riadI4b/SOVYYUXEFqQCUSU0Z3i/yS/8g2O2SDcVwotj5BOweBrB/
-	 XiCNPHZiHY6/w==
-Message-ID: <sashiko-outbox-267082@kernel.org>
+	b=XjgOz+gV0vkxol1FxF0K4LOs12agpqFk02ixfSAMCWIP86mgxPraaqnN5KcU7sOEZ
+	 VehnZF8DjIex9gX7caDc/wSeS70cVmvMTjeG9t2sT3S5Vw2H1DBHHtxr+AP/dvzZs+
+	 rUgtH0RitR8yFYvVLW1/LDoOVMJCJ4BBkNVedUVRH77XgA25hADi7M7qEIjIWpKwpG
+	 lVqFSX/KSODPtZih2eUhf4zk3Ts1BCjbVtimezwhOf6eS+a3xRiVVTm0jC4GRPeiV4
+	 p0qOMdK6C8vB1klHRM8wFhI0Uc33k7j08n+ZgpBdOOkUn54rfsakc1bIH3Mzhxdr+T
+	 js6MuJG+1QYew==
+Message-ID: <sashiko-outbox-267083@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: codecs: wcd938x: handle impedance failures
+Subject: Re: [PATCH v2] ASoC: qcom: q6apm: don't log an expected SPF state
+ timeout
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yong Zhang" <zy349931@163.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261213171755.27030-1-zy349931@163.com>
-References: <20261213171755.27030-1-zy349931@163.com>
+In-Reply-To: <20261213171805.27296-1-zy349931@163.com>
+References: <20261213171805.27296-1-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,176 +60,122 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:27:36 +0000
+Date: Sun, 13 Dec 2026 17:29:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ASoC: wcd938x: floating impedance on ramp failure misclassifies
-  headphones
-- [Medium] ASoC: wcd938x: unchecked wcd938x_mbhc_zdet_ramp() returns
-  misclassify mono
-- [Medium] ASoC: wcd938x: ramp failure goto zdet_complete skips surge
-  re-enable
-- [Low] ASoC: wcd938x: ramp failure emits two warnings contradicting
-  commit message
-- [Low] ASoC: wcd938x: bug-fix commit is missing a Fixes trailer
+- [Medium] ASoC: qcom: q6apm: masks apm_probe() callback-order timeout
+  as boot delay
+- [Low] ASoC: qcom: audioreach: unnecessary EXPORT_SYMBOL_GPL and
+  wrapper duplication
 --
 
-commit 0bb1ea5fc75fffb4b7fa029cf20f3e043a47b8bc
+commit 20c0d73faa90c57825d793697af12dcc288caeaf
 Author: Yong Zhang <zy349931@163.com>
 
-> ASoC: codecs: wcd938x: handle impedance failures
->
-> When the impedance ramp does not complete, c1 or x1 is zero and the
-> measurement helper leaves zdet at 0.  calc_impedance() then treats that
-> as a valid, very low impedance and can report a mono headphone even
-> though nothing is plugged.
->
-> Make the measurement helper report whether a valid impedance was
-> obtained and abort the classification on failure, leaving the plug type
-> unchanged.  Keep one warning for the failure instead of one error per
-> ramp.
->
-> Tested on the Xiaomi Pad 6S Pro (sm8550), which has no 3.5mm jack and
-> therefore hits this path on every boot: four errors become one warning
-> and the jack is no longer classified as mono.  Injected 32 ohm values
-> still classify as stereo, and injected floating values are reported as
-> an invalid or extension cable.
->
-> This change was developed with AI assistance: the analysis, initial patch
-> text and the device testing were done with an AI coding assistant, and the
-> submitter reviewed the result and takes responsibility for it.
->
-> Signed-off-by: Yong Zhang <zy349931@163.com>
+ASoC: qcom: q6apm: don't log an expected SPF state timeout
 
-[Severity: Low]
-This fixes a bug in the impedance measurement code introduced when MBHC
-support was added.  Should it include:
+This commit adds audioreach_send_cmd_sync_may_timeout() to log command
+timeouts at debug level instead of error level, and uses it in
+q6apm_get_apm_state() for APM_CMD_GET_SPF_STATE queries.
 
-  Fixes: bcee7ed09b8e ("ASoC: codecs: wcd938x: add Multi Button Headset Con=
-trol support")
-
-> diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
-> index 1c4833584b5ef..6086caccfcf9e 100644
-> --- a/sound/soc/codecs/wcd938x.c
-> +++ b/sound/soc/codecs/wcd938x.c
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index d439e2ba3ae0a..7a425e47333d6 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
 [ ... ]
 
-> @@ -2091,16 +2092,19 @@ static void wcd938x_mbhc_get_result_params(struct=
- snd_soc_component *component,
->  		usleep_range(5000, 5050);
+> @@ -618,8 +623,28 @@ int audioreach_send_cmd_sync(struct device *dev, gpr=
+_device_t *gdev,
+>  	mutex_unlock(cmd_lock);
+>  	return rc;
+>  }
+> +
+> +int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+> +			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+> +			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+> +			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
+> +{
+> +	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, por=
+t,
+> +					       cmd_wait, pkt, rsp_opcode, false);
+> +}
+>  EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
 > =20
->  	if (!c1 || !x1) {
-> -		dev_err(component->dev, "Impedance detect ramp error, c1=3D%d, x1=3D0x=
-%x\n",
-> -			c1, x1);
-> +		dev_warn(component->dev, "Impedance ramp failed, c1=3D%d, x1=3D0x%x\n",
-> +			 c1, x1);
->  		goto ramp_down;
->  	}
+> +int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_=
+t *gdev,
+> +					 struct gpr_ibasic_rsp_result_t *result,
+> +					 struct mutex *cmd_lock, gpr_port_t *port,
+> +					 wait_queue_head_t *cmd_wait,
+> +					 struct gpr_pkt *pkt, uint32_t rsp_opcode)
+> +{
+> +	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, por=
+t,
+> +					       cmd_wait, pkt, rsp_opcode, true);
+> +}
+> +EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync_may_timeout);
 
 [Severity: Low]
-Does a failed ramp now emit two warnings instead of the single warning
-described in the commit message?  When c1 or x1 is zero,
-wcd938x_mbhc_get_result_params() logs this warning and
-wcd938x_wcd_mbhc_calc_impedance() immediately logs a second dev_warn()
-on the false return.
+Does audioreach_send_cmd_sync_may_timeout() need to be exported with
+EXPORT_SYMBOL_GPL()?
+
+Its only caller is q6apm_send_cmd_sync_common() in q6apm.c, which is
+linked into the same snd-q6apm module.
+
+Making the common helper an internal cross-file function and passing
+may_timeout directly would avoid both the unused export and the
+duplicated 8-argument call in q6apm_send_cmd_sync_common().
 
 [ ... ]
 
-> @@ -2243,7 +2254,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct=
- snd_soc_component *component,
->  	/* First get impedance on Left */
->  	d1 =3D d1_a[1];
->  	zdet_param_ptr =3D &zdet_param[1];
-> -	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
-> +	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1))=
- {
-> +		dev_warn(component->dev,
-> +			 "impedance measurement failed, leaving plug type unchanged\n");
-> +		*zl =3D WCD938X_ZDET_FLOATING_IMPEDANCE;
-> +		*zr =3D WCD938X_ZDET_FLOATING_IMPEDANCE;
-> +		goto zdet_complete;
-> +	}
+> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+> index 4cb597d737b16..e8a0427814b6a 100644
+> --- a/sound/soc/qcom/qdsp6/q6apm.c
+> +++ b/sound/soc/qcom/qdsp6/q6apm.c
 
-[Severity: High]
-Does writing WCD938X_ZDET_FLOATING_IMPEDANCE into *zl and *zr here (and
-on the right-channel failure path below) cause
-wcd_mbhc_report_plug_insertion() to misclassify a headphone as a lineout?
+[ ... ]
 
-sound/soc/codecs/wcd-mbhc-v2.c:wcd_mbhc_report_plug_insertion() {
-...
-	wcd_mbhc_compute_impedance(mbhc);
-	if ((mbhc->zl > mbhc->cfg->linein_th) &&
-	    (mbhc->zr > mbhc->cfg->linein_th) &&
-	    (jack_type =3D=3D SND_JACK_HEADPHONE)) {
-		jack_type =3D SND_JACK_LINEOUT;
-		mbhc->force_linein =3D true;
-		mbhc->current_plug =3D MBHC_PLUG_TYPE_HIGH_HPH;
-...
+> @@ -149,7 +161,11 @@ static int q6apm_get_apm_state(struct q6apm *apm)
+>  	if (IS_ERR(pkt))
+>  		return PTR_ERR(pkt);
+> =20
+> -	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
+> +	/*
+> +	 * This query also serves as a DSP readiness check, and the DSP may
+> +	 * still be booting when it is sent; a timeout here is expected.
+> +	 */
+> +	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, true);
+> =20
+>  	return apm->state;
+>  }
+
+[Severity: Medium]
+Does this mask a callback-ordering bug in apr_device_probe() rather than
+an expected DSP boot delay?
+
+apr_device_probe() installs adev->svc.callback only after adrv->probe()
+returns:
+
+drivers/soc/qcom/apr.c:apr_device_probe() {
+	...
+	ret =3D adrv->probe(adev);
+	if (!ret)
+		adev->svc.callback =3D adrv->gpr_callback;
+	...
 }
 
-Because WCD938X_ZDET_FLOATING_IMPEDANCE (0x0FFFFFFE) exceeds
-cfg->linein_th (5000), a ramp failure rewrites SND_JACK_HEADPHONE to
-SND_JACK_LINEOUT and latches mbhc->force_linein until plug removal.  It
-also breaks wcd_mbhc_get_impedance(), which uses 0 to return -EINVAL for
-failed measurements and instead reports 268435454 ohms as valid.
-Setting *zl and *zr to 0 on failure preserves both contracts.
+Because apm_probe() calls q6apm_get_apm_state() synchronously before
+returning, adev->svc.callback is NULL while it waits, so
+gpr_do_rx_callback() silently drops the reply even if the DSP is already
+up.  That causes a 5-second boot stall and explains why a delay failed.
 
-[ ... ]
-
-> @@ -2276,7 +2293,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct=
- snd_soc_component *component,
->  		__func__, *zl);
-> =20
->  	/* Start of right impedance ramp and calculation */
-> -	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1);
-> +	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1))=
- {
-> +		dev_warn(component->dev,
-> +			 "impedance measurement failed, leaving plug type unchanged\n");
-> +		*zl =3D WCD938X_ZDET_FLOATING_IMPEDANCE;
-> +		*zr =3D WCD938X_ZDET_FLOATING_IMPEDANCE;
-> +		goto zdet_complete;
-> +	}
-
-[Severity: Medium]
-Do these new goto zdet_complete exits leave HPHL/HPHR surge protection
-disabled?  wcd938x_wcd_mbhc_calc_impedance() clears bits 0xC0 in
-WCD938X_HPH_SURGE_HPHLR_SURGE_EN before the ramps, while the re-enable
-sits just above the zdet_complete label, so any early ramp failure skips
-it until a future full measurement completes.  Moving the re-enable
-below zdet_complete would restore it on all exit paths.
-
-[ ... ]
-
-> @@ -2330,9 +2353,11 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct=
- snd_soc_component *component,
->  	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
->  				      WCD938X_HPHPA_GND_R_MASK, 1);
->  	if (*zl < (WCD938X_ZDET_VAL_32/1000))
-> -		wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls, NULL, d1);
-> +		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls,
-> +					     NULL, d1);
->  	else
-> -		wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls, NULL, d1);
-> +		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls,
-> +					     NULL, d1);
->  	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
->  				      WCD938X_HPHPA_GND_R_MASK, 0);
->  	snd_soc_component_write_field(component, WCD938X_HPH_R_ATEST,
-
-[Severity: Medium]
-Can ignoring the return value of wcd938x_mbhc_zdet_ramp() here still
-misclassify a stereo headset as mono?  wcd938x_mbhc_zdet_ramp()
-unconditionally writes zdet (initialized to 0) to *zl, so on failure
-z1Ls becomes 0 and the mono/stereo check evaluates
-(zMono * *zl) > (*zl * zMono), which is always false and sets
-WCD_MBHC_HPH_MONO.  The second left and right range ramps earlier in
-wcd938x_wcd_mbhc_calc_impedance() also ignore the return value and can
-similarly overwrite z1L or z1R with 0.
+Commit ef7062864c05 ("ASoC: qcom: q6apm: Guard callbacks until probe
+data is ready") already prepared for registering adev->svc.callback
+before adrv->probe().  Silencing this log leaves the stall unfixed and
+also hides real post-probe DSP timeouts in prm_probe().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213171755.2703=
-0-1-zy349931@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213171805.2729=
+6-1-zy349931@163.com?part=3D1
