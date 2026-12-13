@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182078;
-	b=uwOm8yIsiYyzLg0RVFk3FTxgE02rhOjadnUujRH1cMFUAFtwzO476Wvf4Z9LuHoN4Dki
-	 MkG4s11qGiANYoWyIAW21P12hFp3ifSoq7ngUC7j+MFQQysOclk6+Fgq2kk1tR2wFqmUF
-	 dPVZC7RKa3MqP4w1kChmHfqHsEwPrWWGnyZDatwLhU+M4mJIjIxLQ1fONvmCBcv43zOYX
-	 MzpBqHO9BrZXXFoFarRjhXefyI8TDSvp9SRRk7FfV1H9Rt4FKf+YUyKN3+S8URGbyc4hJ
-	 0dVEm/BOrHwAKI5ST5wt1XaxYx6N+tnTBGE9MYmCbX1Eo4Uh9eE8F2kmF/bLlq0XO4w==
+	t=1797182308;
+	b=1yiyNTcqk9DLKRBSHhAU9gk8kuwVl1NlJhYtItGQ4cSGjjJV94zZ623wT/r33ZBoI87W
+	 M20fskzXJ8fnd0D1UqrkWja2ddFmZULHH6Z/ilYD55vvQMxFfGojKnWxDAzIZ7ae3p0cC
+	 Yj2vyL4YcxlvdR/KrjxRXvkSQPDrfJhXEZ8JAGzLXlEgX08QHTdISgbhq982JWCz3AkCl
+	 bKtxpe1PgzM8P4QNS9lGXmwvOthBjAl91YUdiQkwCNN8rqYEQkjViY0WCpk8Siwt4tVXK
+	 mvGLpa6P9aU3PbHg/2J+6LAP3sHGtP4in1FAboK7xQ5ljtGAkI4W4ej/GCdGAkp3Ucg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182078;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KWajeaSbIj767RiQiEdBbX3dltlDCxw5qXRSorcOBuA=;
-	b=KBSw9TGnjAc6n7tBC34OCPsvmexJLrnJA84DKdUlcbE5GoMVT4VVEa8H5nlW5Q04DatA
-	 MMeI5uDXCHNYMR+IJju6Mm9fvBLKcuTNSsVLWFL42V7weAR1TDX24dHy3M0OI+W86M0p1
-	 cS/ioxdkcsOgmTJ/TbpKU8OR7D0kmicv2ZhqbXDG8mbm1BZZvwByRFA154H4vC1cbgcfm
-	 q27kmbFDkNvs1kebHJG4kysu8zMT7vOF1SX1rdyK+JVQNK3S0f6WADx/cDIwH4gKqp4YX
-	 9Ir6bCMcpvbWbkSrCKpsdej+ejLFx9WLKdEnyzcvhSb0VfY+VRSsCfnef9BbruF91UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182308;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=xWOB/LE6+VcNgycS40j3QcZnUH+q2AVkpLMnQ3qWr7c=;
+	b=srdau/0czzd+KImsNu2Ntu3sZ1oe/6P5j1EYQNIzlrscwbhTXa0/nqo0+P7Rx7M64yxl
+	 K+rByhhshO3WtxYwFL9S+UikVmMuco7fG1F7/GkmbMp31saPaJ9CKM/LKW2aTM7m/kVqK
+	 R72aJLYfakEBce00MkQgRRSCT8/xd/VZ8s+Ti32VXj1RebmoSX2Ee44Tt32fVPgzlUAim
+	 yipfNrAVtXjHTwbg3a6uTBp9dVkGzvbsXUh9BNNMSodojYv2K5qDyi/VNCPKTpJztQs1F
+	 TWgZYTl5FryWRw6fMWLtd1Wg9eed5Qmo0YWziWB3QMsVnh7BVGMAw3JPmzQSO/q0JOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn6o1SR3;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKkNZo7q;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65861606A327
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65861606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A69C606A338;
+	Sun, 13 Dec 2026 17:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A69C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn6o1SR3
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94a7abed56aso305164385a.2
-        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 09:14:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797182077; x=1797786877; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KWajeaSbIj767RiQiEdBbX3dltlDCxw5qXRSorcOBuA=;
-        b=pn6o1SR3idXd/ObUH/aHfMVM7HdDk0PFjhJ9vCoG/+3GmE0IRLZ2STHU+8rrRTnWxc
-         NNWRCJ4cDPVYC9A6M3tfsLNHlXc7tWLsaPM/3O04HQq/O3y0uy/vlnuburdqBHJFRHzr
-         Oj8dulGu87Frb9jFb/JWQQEJo5Lxa7krWPk3+LiFL1fLXyx/6hRqTn0rsmMHGKsZPUzp
-         4+KSOtel+JZsdoEcAeY+xCDzA1hk76uXYfT2MJZJB+zVpk76/U+kEV9sgFtmMV08ySKI
-         Q440OydrUucvGSn7MxOI0StJOEN5X3lYRzJGZCfXYmECuyr9ASUN9AZGY+FYmH3JCAHj
-         329A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797182077; x=1797786877;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KWajeaSbIj767RiQiEdBbX3dltlDCxw5qXRSorcOBuA=;
-        b=FqclQ2A8nHKMA3hfsw3nYq2edyW3smkQuZNCyx+tccltFJXorRL4ArHIK6TSzpnCL8
-         6dU4DdtJBNru9H403yKa94PNI1IZhxYK1vE1zFY7bOJu6e9ZIv2Ysy0ZvoA2ykfXXRVD
-         CSE+8PKOTvI2G1Poo1WTsSQIEh/OMXI4j3pWcwdkjVhLF/0kkzwBX2Amu6BujbfzMDcr
-         Wnuek2koghQ86wHLyJt+XZ18XpwchpA1niiAG6PM9VFF8Au+v8f+S0LXxHBSNSCrUfi3
-         mapi8OACYX0s0VwL6jYXPAZWS3CIqp9NEBXosui+doOscYUVQ8SBQSz+FVfR2pLCYBYE
-         nYfA==
-X-Forwarded-Encrypted: i=1; AL+hErGSirdZdmxSFNIm89qI0ow/NEQJhxNm5DCbEPhiI+hlVz4Vbg76viQNsRzprJiyu9udzZYC1opXIY0edg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/32+vn4mDFkWlXz7nNuCGftSMGmARa5h0GWz37kAH18JOrsObU
-	jUYlotJ27j2RlEPGErTIL3nBfKVBD5TqC1ndl4gwb3mcXZarSTmjEG/X2n7/EFw0yRk=
-X-Gm-Gg: AZFdTZeKcvy/GTa09FXwBe7Ka9MCUL4D7zvlfAe24Qc9MvxRs48LaAy1sGWQ2LSLGya
-	uEh6N3Jd4LnuzHk19fFsIi+AxfDKu3nqRMpjyqsLCZhpsbawHQwi0kfm+XpZxkIjpEvqPsPEUDD
-	A2Hnkc+8+fdXBRzW9hKzA+FbMItp9HKP8Af1ZdBIqhL7OtW3vNrJG0eZCMwe3jumTAqCetxMfdS
-	Hm6gWsTl4oXg/txs3OYcaFCRJmjypR3qp0czKQCX4FMQCbdPdfCO6BoJx9uhp7mbZTGUVjvEbf4
-	QJrM9Cx4kjZd/HhV4pjdlTvJf3lc37ZmkKEs0EQIn4oN+Utx9UzqQcoYLn3zCUr8GMyeldetJhm
-	cprYGrwQCHsTmolCvRYNO2iZklR5qw4QMZ2sknsdXnBbR0Uv95nCVIqlHDzJRXsL+Mt66FAspVS
-	203NqVcQoM0aosotksWPexzm8ZqyH4HRbB2qb+/uVIzQdYMncYCjD/RSMxJBfrGdfUWUwxE9WWC
-	2DgRDOZEb3lIYd23fGxnIC6Yuf15rA0WjyTd7TEBCeEAPgrZPecwLPqDchHpSTNXjJtB2/dB4Ue
-	gRmyFZHSoB+bL64IrFYRmiUOXPIkKiQMyfXRVepZdn+WRxbXBMTQQlUbg4ALyZzJe3JkYo4s2Om
-	GVrx45U7sXooZEHyTiUQGnau3MTd1A9kzdNRPgZW/aTwwxCHLtcgF1eKWaGyDfx1a4+nX82/5
-X-Received: by 2002:a05:620a:44d4:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94b0037edc8mr776679385a.54.1797182077235;
-        Sun, 13 Dec 2026 09:14:37 -0800 (PST)
-Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2732a8b0sm196212385a.19.2026.12.13.09.14.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:14:36 -0800 (PST)
-From: J Sangster <jdsangster24@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Connor McAdams <conmanx360@gmail.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKkNZo7q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xW
+	OB/LE6+VcNgycS40j3QcZnUH+q2AVkpLMnQ3qWr7c=; b=YKkNZo7qKsAlol+zyn
+	DJ8gXBaUueVfRnZ4TVv3rcsutkPZQD/Lz7hiWwECJHMPh/wQMlRPr51QSkjJ5opd
+	z8eBqscnKA6osI5wu7PKKrHhDJbb64o59zOKu9fJ0qAnB1PxM+J+Hnl9CsIV03Fk
+	svOWhuENJEpdXx/OzPYN27fO4=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H8RD0x5r19POOQ--.642S2;
+	Mon, 14 Dec 2026 01:17:56 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: broonie@kernel.org,
+	srini@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: hda/ca0132: Report the front headphone jack after a plug event
-Date: Sun, 13 Dec 2026 13:14:26 -0400
-Message-ID: <20261213171426.206377-1-jdsangster24@gmail.com>
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v2] ASoC: codecs: wcd938x: handle impedance failures
+Date: Mon, 14 Dec 2026 01:17:55 +0800
+Message-ID: <20261213171755.27030-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213164849.158186-1-jdsangster24@gmail.com>
-References: <20261213164849.158186-1-jdsangster24@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,37 +66,185 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H8RD0x5r19POOQ--.642S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Xry3uF4rur18AF47KF1ftFb_yoWxtryfpa
+	90ka90kryjv3WY934Yy3ykZ347ur4xAF47CayxK3yUJws8Jr95Gr18K3409Fy5tFZ5JryD
+	uFWqqw4kA3W8Ka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRnL0nUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QRobWse00QQ5AAA3+
 
-Hi Takashi,
+When the impedance ramp does not complete, c1 or x1 is zero and the
+measurement helper leaves zdet at 0.  calc_impedance() then treats that
+as a valid, very low impedance and can report a mono headphone even
+though nothing is plugged.
 
-The Sashiko review of v2 has a point about block_report, and I'd like
-your opinion on how to handle it.
+Make the measurement helper report whether a valid impedance was
+obtained and abort the classification on failure, leaving the plug type
+unchanged.  Keep one warning for the failure instead of one error per
+ramp.
 
-jack_dirty and block_report share a bitfield word in struct hda_jack_tbl,
-and nothing locks them. If a new unsol event for a jack comes in just
-while ca0132_unsol_hp_delayed() clears block_report on that jack, the
-write can undo jack_dirty = 1 and the event gets lost until the next
-plug. v2 makes that window smaller but doesn't close it.
+Tested on the Xiaomi Pad 6S Pro (sm8550), which has no 3.5mm jack and
+therefore hits this path on every boot: four errors become one warning
+and the jack is no longer classified as mono.  Injected 32 ohm values
+still classify as stereo, and injected floating values are reported as
+an invalid or extension cable.
 
-It isn't new: the rear headphone jack has the same race without my
-patch, and cm9825 uses block_report in the same way. With the patch, the
-front jack has it too, but without the patch the front jack stops
-reporting after its first event.
+This change was developed with AI assistance: the analysis, initial patch
+text and the device testing were done with an AI coding assistant, and the
+submitter reviewed the result and takes responsibility for it.
 
-My idea is to take block_report out of the bitfield in hda_jack.h and
-make it a separate bool, so that the two can't overwrite each other.
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ sound/soc/codecs/wcd938x.c | 59 +++++++++++++++++++++++++++-----------
+ 1 file changed, 42 insertions(+), 17 deletions(-)
 
-Would you prefer:
+diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+index 1c4833584..6086caccf 100644
+--- a/sound/soc/codecs/wcd938x.c
++++ b/sound/soc/codecs/wcd938x.c
+@@ -2060,9 +2060,9 @@ static int wcd938x_mbhc_micb_ctrl_threshold_mic(struct snd_soc_component *compon
+ 	return wcd938x_mbhc_micb_adjust_voltage(component, micb_mv, MIC_BIAS_2);
+ }
+ 
+-static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+-						s16 *d1_a, u16 noff,
+-						int32_t *zdet)
++static bool wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
++					   s16 *d1_a, u16 noff,
++					   int32_t *zdet)
+ {
+ 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
+ 	int i;
+@@ -2070,6 +2070,7 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 	s16 c1;
+ 	s32 x1, d1;
+ 	int32_t denom;
++	bool valid = false;
+ 	static const int minCode_param[] = {
+ 		3277, 1639, 820, 410, 205, 103, 52, 26
+ 	};
+@@ -2091,16 +2092,19 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 		usleep_range(5000, 5050);
+ 
+ 	if (!c1 || !x1) {
+-		dev_err(component->dev, "Impedance detect ramp error, c1=%d, x1=0x%x\n",
+-			c1, x1);
++		dev_warn(component->dev, "Impedance ramp failed, c1=%d, x1=0x%x\n",
++			 c1, x1);
+ 		goto ramp_down;
+ 	}
+ 	d1 = d1_a[c1];
+ 	denom = (x1 * d1) - (1 << (14 - noff));
+-	if (denom > 0)
++	if (denom > 0) {
+ 		*zdet = (WCD938X_MBHC_ZDET_CONST * 1000) / denom;
+-	else if (x1 < minCode_param[noff])
++		valid = true;
++	} else if (x1 < minCode_param[noff]) {
+ 		*zdet = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		valid = true;
++	}
+ 
+ 	dev_dbg(component->dev, "%s: d1=%d, c1=%d, x1=0x%x, z_val=%d (milliohm)\n",
+ 		__func__, d1, c1, x1, *zdet);
+@@ -2118,14 +2122,17 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 		if (i == WCD938X_ZDET_NUM_MEASUREMENTS)
+ 			break;
+ 	}
++
++	return valid;
+ }
+ 
+-static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+-				 struct wcd938x_mbhc_zdet_param *zdet_param,
+-				 int32_t *zl, int32_t *zr, s16 *d1_a)
++static bool wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
++				   struct wcd938x_mbhc_zdet_param *zdet_param,
++				   int32_t *zl, int32_t *zr, s16 *d1_a)
+ {
+ 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
+ 	int32_t zdet = 0;
++	bool ok = true;
+ 
+ 	snd_soc_component_write_field(component, WCD938X_MBHC_NEW_ZDET_ANA_CTL,
+ 				WCD938X_ZDET_MAXV_CTL_MASK, zdet_param->ldo_ctl);
+@@ -2147,7 +2154,8 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x80);
+ 	dev_dbg(component->dev, "%s: ramp for HPH_L, noff = %d\n",
+ 		__func__, zdet_param->noff);
+-	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
++	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
++					     &zdet);
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x00);
+ 
+@@ -2155,17 +2163,20 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+ 
+ z_right:
+ 	if (!zr)
+-		return;
++		return ok;
+ 	/* Start impedance measurement for HPH_R */
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x40);
+ 	dev_dbg(component->dev, "%s: ramp for HPH_R, noff = %d\n",
+ 		__func__, zdet_param->noff);
+-	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
++	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
++					     &zdet);
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x00);
+ 
+ 	*zr = zdet;
++
++	return ok;
+ }
+ 
+ static void wcd938x_wcd_mbhc_qfuse_cal(struct snd_soc_component *component,
+@@ -2243,7 +2254,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 	/* First get impedance on Left */
+ 	d1 = d1_a[1];
+ 	zdet_param_ptr = &zdet_param[1];
+-	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
++	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1)) {
++		dev_warn(component->dev,
++			 "impedance measurement failed, leaving plug type unchanged\n");
++		*zl = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		*zr = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		goto zdet_complete;
++	}
+ 
+ 	if (!WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1L))
+ 		goto left_ch_impedance;
+@@ -2276,7 +2293,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 		__func__, *zl);
+ 
+ 	/* Start of right impedance ramp and calculation */
+-	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1);
++	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1)) {
++		dev_warn(component->dev,
++			 "impedance measurement failed, leaving plug type unchanged\n");
++		*zl = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		*zr = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		goto zdet_complete;
++	}
+ 	if (WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1R)) {
+ 		if (((z1R > WCD938X_ZDET_VAL_1200) &&
+ 			(zdet_param_ptr->noff == 0x6)) ||
+@@ -2330,9 +2353,11 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
+ 				      WCD938X_HPHPA_GND_R_MASK, 1);
+ 	if (*zl < (WCD938X_ZDET_VAL_32/1000))
+-		wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls, NULL, d1);
++		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls,
++					     NULL, d1);
+ 	else
+-		wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls, NULL, d1);
++		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls,
++					     NULL, d1);
+ 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
+ 				      WCD938X_HPHPA_GND_R_MASK, 0);
+ 	snd_soc_component_write_field(component, WCD938X_HPH_R_ATEST,
+-- 
+2.56.1
 
- 1) v2 as it is, and the hda_jack.h change as a separate patch later, or
- 2) a v3 series with the hda_jack.h change first?
-
-Or would you rather solve it another way, e.g. with a lock in the common
-jack code?
-
-The second point of the review (the other jack may be reported before
-its 500 ms are over) looks harmless to me, as the delayed work runs
-again for that event and sets the output then.
-
-Thanks,
-J Sangster
