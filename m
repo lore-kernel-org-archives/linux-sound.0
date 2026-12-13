@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151393;
-	b=Cn5emwa1YSdXsFZLmGxj1YcbZhBWUEp/dQJzASFJaQQULXSvzIPeL7XacBlDnqpqCsWe
-	 egTjBW3caMRuW+7CZwwyv1RUv+ayKJCdFRhU/0mdsLa0T205aDIyKyLJCxXIa7kGJrN62
-	 kOlbbQaZ4PdA+p0E6NrpQJMYG3ltNO+UvgpVf2UBVYhcpC6OUHFHc+Oay/DpPE6L1+unf
-	 n7NgJMKTuJtj7ZNAn+t/5X6ePKtGIkC5PsxtMVvjGykXLBYr+nSG/T78YyjpFWQuyy2eI
-	 AeQr9ntUo9UO0hYBMtT0mRxdU3MXPMTrJU77j+b+8DfLv4vuwd/05IlUPmSaQo31kiQ==
+	t=1797151719;
+	b=Dc56xnwTflHljv0gOpxQuukF3vrC9LBWVfYCrfD3euufHocoESvuOPX/Rj0G2sBhg/RX
+	 rL8k+qb/yuQxIlJAflY37H8CB8AAuITWCKm5gLX3p9b+AzaCf4lPIvtfjeOv6Z7FSO0YK
+	 Ske5jREuXQqVlfJoW++r491gyXrbNUEdt4E38Gs/ZAlm3TRPClwK8S+p/LWpHRK+b3kqB
+	 lIKmz4S1HWdvVSMhA4G0YrWENhaxOipb/gMPQ1CpeWJcdM4vIy9tnXXXeKenVixSl4/+a
+	 dcXArTsFlQGzNYdMfkQsQS/NCAs9z3ua0fCcWQEbyqj/8Ui0LOkHxjP7XogAaxAf15w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151393;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=Nx4wx0y6jcWUtA2EzHxIeji/PUp3z2KTKzTPXEBzvEw=;
-	b=esfrlanMB/jbIPa3gA5638dtFuBlkFmzlalHzmmqOBg/ALy4t/64h5REm/NPOgc38ECq
-	 JbRMp6icxm47tURcoqQCV/zeyk4LOIPIFscmZzvsYHh8UFLuuH3C4ugrUuj6ie3FCtEYV
-	 9HkJJBXfcWUhv41r5neTQnJpNbFLsHoe77GPQHxPnvXKTqEW+OpamXjyuzpkvRuWWvmM7
-	 635MoBgCtsnyGnYUv9qqNtnrgJ144ADi+3Uq1gT4gz9Cl+M2NoSjgl6lJjjgUwGqyfLUG
-	 rKp6weGeYXU986kwCANV6a8oF4w8nM8PSN1WIpMZNqgILrsN9sIphzHzFEfkMei7DNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151719;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ehm92vWnrt5yX7kqcc1Hp7tpLTDnbdv5uqiie3RRiVU=;
+	b=g7s9CxBekoiQAHLiFaR0CN6FYoK/xpd+YewJJtp97+sItj7h7wv5vMp7SPeTS4ycEaoR
+	 F4ulltxc7O61CKS6cEc9ZY9ylu7ZrkerIZ+HrY+K23V+mnWs75O8svLAgMrJkBL+jIjlQ
+	 ZEjEVx4Tn8dJIvEGwxQFW3Eh97qLTphYFt6IKJpLWPv6NZQns3GX5g1PkqMW1m9n0SNfq
+	 1EX8hUVBnMshmyzqcVgphGCI2GICtM2id1XmP4R3mTHhq41eJ3OfCQVhlrMDC0AJW9fIe
+	 bF4TVgDgtjSOhvDhWd0tkoYY1TBCw5o3MALKg5gEXi8s2FZEMEsmw5STt6EtK+i+Zdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NDqShVhf;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M0tu0Xpt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b67j270Q;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1boKDrKG;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGg9PakA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D56A606A331
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 08:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D56A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C883606A32C;
+	Sun, 13 Dec 2026 08:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NDqShVhf;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M0tu0Xpt;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b67j270Q;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1boKDrKG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id EA13122504;
-	Sun, 13 Dec 2026 08:43:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797151390; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx4wx0y6jcWUtA2EzHxIeji/PUp3z2KTKzTPXEBzvEw=;
-	b=NDqShVhf7H7ZmPzgsQUmJnbzpwdQDXCvbTtAfTSGM8WECMbozb0WJO1NWANLKuNxyY1sy2
-	T7LsTjqfS9i4WbRCxR3JxbGLUnW46A+cU0SrD3q51yECu1e4YTv43h2aHCXn7Z3u8h9+nR
-	YhpaWCZ6KtqI3q7bORGkOVRI6h3Q3ec=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797151390;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx4wx0y6jcWUtA2EzHxIeji/PUp3z2KTKzTPXEBzvEw=;
-	b=M0tu0XptCL/cW9B54FCLESOPzcE0EkRWYuLu0Ci+ZZwGGm23Ey0GRyS6wGFK1zA49vFKZF
-	+odALMFKJjUFrzCw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797151389; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx4wx0y6jcWUtA2EzHxIeji/PUp3z2KTKzTPXEBzvEw=;
-	b=b67j270Q1sl32et0/WQp178O7IeIgMwj2tlA1YwK0EySOZZ2D/6F0yuWVRc3/JVwGP3+tz
-	Ee2ST4NSBg0TgUIe9c16SkxDR9EiS7HGupxMgUT9XlxQM/zn45GXvQkxI7dHT0e4gYPFMT
-	M8oz4t7IHizvQinMrxCD4kA2yrXNJPY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797151389;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx4wx0y6jcWUtA2EzHxIeji/PUp3z2KTKzTPXEBzvEw=;
-	b=1boKDrKGERDW8/mk/nUlX87tu1hnijbkx9K7qodQ4H6Rg7/mwvEOMZS43O7Db3qM0lFtHi
-	fjmUo1mrnEafOKDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 906B113326;
-	Sun, 13 Dec 2026 08:43:09 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id JgndGZ1aHmvpYwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sun, 13 Dec 2026 08:43:09 +0000
-Date: Sun, 13 Dec 2026 09:43:09 +0100
-Message-ID: <87y09tvaea.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Avishek Sen <x0rzavi@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Kailang Yang <kailang@realtek.com>,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Add mute LED quirk for HP Laptop 15s-gr0xxx
-In-Reply-To: <20261212190157.14579-1-x0rzavi@gmail.com>
-References: <20261212190157.14579-1-x0rzavi@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGg9PakA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 373D51F01565;
+	Sun, 13 Dec 2026 08:48:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797151718;
+	bh=Ehm92vWnrt5yX7kqcc1Hp7tpLTDnbdv5uqiie3RRiVU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZGg9PakADAFd+JIcCbPQSdO+ejBgudWK0waM3+hNAhg3KWh5JmOEAQbqGjnXsd2lN
+	 CrTTSmCMzbsqlXIwrA2GLLSNfqAPE8Q8MjCI+dujOBWNNcdR5GBvE/e2l9MkWZVIVu
+	 z101uARld2IcUL3W+XtoCBe1PV+2BKBLbtwDDsX67ZCKYBmdrdV6tcWkpMBKP3PdGr
+	 9HDi0Zno5a6VKUMAs+z61TQNix8IBxvzX39X9gLH0jqJM84da/fMAVG4a545SjqzeL
+	 vgSD2EIDNZylyGFfftJKlJUyJxURNipG7S1SSBTK3bTs2PzhgrljS0Gg8gmekb/k7E
+	 2ruXI5TaTiGjg==
+Message-ID: <sashiko-outbox-266477@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -110,46 +59,118 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[99.99%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5]
-X-Spam-Level: 
+MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 08:48:36 +0000
 
-On Sat, 12 Dec 2026 20:01:57 +0100,
-Avishek Sen wrote:
-> 
-> The mute LED on HP Laptop 15s-gr0xxx (SSID 103c:87d1, ALC236 codec)
-> does not work. It is driven by bit 0 of COEF 0x07, like on other HP
-> 15s models, so apply ALC236_FIXUP_HP_MUTE_LED_COEFBIT2.
-> 
-> Confirmed on an HP 15s-gr0009au by toggling the COEF bit with
-> hda-verb, then tested with the quirk applied on the same machine.
-> 
-> Signed-off-by: Avishek Sen <x0rzavi@gmail.com>
-> Cc: stable@vger.kernel.org
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: sound: mt8192-afe-pcm adds non-standard iram
+  instead of sram
+- [Low] dt-bindings: sound: mt8192-afe-pcm allOf omits per-SoC property
+  bans
+- [Low] dt-bindings: sound: mt8192-afe-pcm duplicates clocks instead of
+  splitting
+--
 
-Applied now.  Thanks.
+commit 06320f27a3956b37384e14b89ed2ae96f623cc8c
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
+dt-bindings: sound: mt8192-afe-pcm: Add MT6983
 
-Takashi
+This commit adds the mediatek,mt6983-audio compatible to the MT8192 AFE PCM
+binding, moves the clock lists into per-compatible allOf conditionals, and
+adds an iram property for the MT6983 audio SRAM.
+
+> diff --git a/Documentation/devicetree/bindings/sound/mt8192-afe-pcm.yaml =
+b/Documentation/devicetree/bindings/sound/mt8192-afe-pcm.yaml
+> index 16ae3328f70dd..bf6d90970ea1e 100644
+> --- a/Documentation/devicetree/bindings/sound/mt8192-afe-pcm.yaml
+> +++ b/Documentation/devicetree/bindings/sound/mt8192-afe-pcm.yaml
+
+[ ... ]
+
+> @@ -43,135 +45,275 @@ properties:
+
+[ ... ]
+
+> +  iram:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle of the audio SRAM, used for the capture buffers on MT6983.
+
+[Severity: Medium]
+Should this use the standard sram consumer property instead of adding a new
+unprefixed iram property?
+
+Documentation/devicetree/bindings/sram/sram-consumer.yaml already defines
+the generic sram property for on-chip SRAM regions, so adding iram locks a
+non-standard property into the DT ABI.
+
+Even though snd_dma_iram_alloc() in sound/core/memalloc.c looks up "iram",
+the binding can use sram with maxItems: 1 and the ALSA helper can look up
+sram before falling back to iram.
+
+>  required:
+>    - compatible
+>    - interrupts
+> -  - resets
+> -  - reset-names
+>    - mediatek,apmixedsys
+> -  - mediatek,infracfg
+>    - mediatek,topckgen
+>    - power-domains
+>    - clocks
+>    - clock-names
+> =20
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt6983-audio
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: AFE clock
+
+[Severity: Low]
+Would MT6983 be cleaner as its own binding schema instead of extending
+mt8192-afe-pcm.yaml?
+
+Because MT6983 omits two clocks in the middle of the positional list and
+diverges on resets, mediatek,infracfg, and the SRAM phandle, combining both
+SoCs duplicates 54 clock descriptions and 54 clock-names entries verbatim
+across a large allOf block and leaves the document title MT8192-specific.
+
+Splitting MT6983 into a separate schema document avoids the duplication and
+matches the other per-SoC MediaTek AFE bindings.
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt8192-audio
+> +    then:
+> +      properties:
+> +        clocks:
+
+[ ... ]
+
+> +      required:
+> +        - resets
+> +        - reset-names
+> +        - mediatek,infracfg
+
+[Severity: Low]
+If both compatibles stay in one schema, shouldn't each allOf branch disallow
+the properties that only apply to the other SoC?
+
+The mediatek,mt6983-audio branch does not set resets, reset-names, and
+mediatek,infracfg to false, and the mediatek,mt8192-audio branch does not
+set iram (or sram) to false.  Because they remain in top-level properties,
+dtbs_check will silently accept non-existent resources on each SoC.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-audi=
+o-v1-0-686258d9d0d8@yahoo.com?part=3D1
