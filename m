@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202584;
-	b=sgjR9pQoweSxhJK6Yb7hX3pWiKYdrwioxul09x3vhBEcIoBDwt5FYQZVMTBC4IB+4PxH
-	 VI5/XMjpcVxlsHqiPtVG8X0zxYhF/ld4iJfIgfUX8gJB+6vwz7L9Rpy1mVNzJOc5qrq4V
-	 XwunzOaOvxjTilbrDcViFH3R2omBMuXOLYqRQUBqARaR99HmEvLXjikHtPVYoMYx2IqZu
-	 Svo87R8YUSe7SVQZikTTHlvPnFMi9bdcLmTDO8upbV5BB/v2sbtxfyfD//qMk0LnVizP0
-	 TWNNVMod9PhtMyidaBlXWKUmj5xaEj5E0mAWhKHOO8iisuzCk8BMCpJQn95anCRwFAQ==
+	t=1797202702;
+	b=apZqLYDuFL6/m9ZEnKTcWA03tqwpBtU3KIPsBMhcBBtlFWvuMEGO1viZjzC1oFWY4LQN
+	 f1HP0jUtwpLuPgdHWU+LThBXynK5zojFEXsxOxxIqRlLBzQvKwfUEHEAHurFntnXjvJ4O
+	 mWeNSCpFpkZlriE+Wa9iIB25wgxqkSr+1ZlyeZ9guoZnlHiOgiwIXLX4dPkRJ0pPDCTE4
+	 J7iWAdG1aL9XboyCeE++kWzUy9xjX01D9Vw59vCoudJbkLtn02i2L+0kjLgUiFGkv1xfX
+	 NNLbr10inXhVN4r8mXi/4rpDJDkJBezFGgyUYvTojtPQMsTAdb3xvIpsBkalmpdPkoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202702;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5RxPEIulwvkG6wUDMH5w6YGFl12sS6h6cBZuQQteuQ8=;
-	b=s8uDrMC2q67etYaLIGUQv5NE6JD16SYk+xGVoxUhksNVFSTs5omFHJdpWjaaYoxcqBMy
-	 wupMyDQOsk2t7uLUKhC4gdhCrjf536v2Ojp94jT5dBn864ywHxjnyY2kLV/DsrVVtqu2C
-	 +c3Ox3N2qhpL1TPydvSi6q4QP06Cao4KVlHXnkmrGl79XeOwHalueAmj2kxp5ezUELsI9
-	 b27FFbvimF+3EDxDK5ICBGMxvor2xWAGZ6PUh5shQl1JK0YzK4YmQnyADe7U2GEVxgbbE
-	 AGtyZmjBotAGdzYBnazi6Z764v0/i5LQKAgtDQYyjK+pESsD4BszeiJCFEYBCGdDOFQ==
+	bh=6fuGteigHS2/qfoMIjDkVtyWmWmYzalDNgSjdUspRXs=;
+	b=syJugxa1uRU4PZswwo0GALpO/i0XcnQkWULdLk9xlZkzDoxrlQd6sFm6sWH+dxpbuARC
+	 bJ+lWyN1yY1EktP/ngrOmK5FPkQEzRPGYGVBwnz9HjD0WvsF3zQHlrI2Qa3WCtuIckW6h
+	 wd77dEtICBZP0vewbiMRBNewgdVc0riqNLL9bOcoEDrBAm84phnIvHutZlWJtbqu7thQ1
+	 wu3GGBymSfESw/T3e1Kb2HMP+s8xeUxTMa1rTqLR5Yur1wojFMJsB1KxNcNs+uuW4P1Dq
+	 XH4J+9gusZXLTxHklUI6a8tbkQ+dwAkmdsi2w50aK98/wDJMkG6m0/G0EwNDDIQFKcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dD/JuDai";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NACzmdkL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0ED606A31D
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 22:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0A8606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 22:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dD/JuDai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFF81F01562;
-	Sun, 13 Dec 2026 22:56:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NACzmdkL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCDE1F01562;
+	Sun, 13 Dec 2026 22:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202583;
-	bh=5RxPEIulwvkG6wUDMH5w6YGFl12sS6h6cBZuQQteuQ8=;
+	s=k20260515; t=1797202702;
+	bh=6fuGteigHS2/qfoMIjDkVtyWmWmYzalDNgSjdUspRXs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dD/JuDaiiljdJjPEUpfJLdxw+Gbpua4IPU0XYczqd85dqo+snqWQUsYlz8ovCQR77
-	 L4qOm37Mjrq1uUPRy/U5MbvMDd0yQxkW8fATu39yNL2oslNHquH0a8DdYVxXbPFXFx
-	 DgQrmNLEsDYqG9CDNvdd7WZxwgmdqDs7Z+fq45OD+9hPrMAnPSAqszvoBlYlTcJvXe
-	 59GDW0PB/v3MxlGaMpL+dLnVrXZfPFjyGyC1132Eqn0AN6IJngg0wcXO/33omItBov
-	 9/2h6f1GjW3fPo6jU6LWz4do+34FmWzDKwyzLs8VH1FqzhZakDx6JulZnSuXn0UR9j
-	 ToOruEBJIpasw==
-Message-ID: <sashiko-outbox-267387@kernel.org>
+	b=NACzmdkLqS0FoVNIl8BZYv2Ss3j1wiAmN+NWEwp63N7SLWeqE65H/2xZ5DBnXY6qW
+	 yU6884pwiDqOFPw8FvvAszKsgPgnT/SoKj8t8yTZ7UOVQprfXBFqFknqi6FUABbZav
+	 fuF6Votz9XjWqO8xdIvOgNwzE768LyHg7ahV66nVE0kCknCU938WmXiaRrzBRe6xSp
+	 baonl79ZcdylaOUro7yLJ6F4L3R3RcAZW0EvRplnlujScFj/1Kx1bQ1Nm/tYifWz7v
+	 2VflmNfTCBDF3hWFNohv12VsNegqU2oxP5jauFM5GCOeDRwKhKyW79TsC5CEWhaJpL
+	 4QWSLxalvKALw==
+Message-ID: <sashiko-outbox-267392@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] ASoC: qcom: q6apm: install the callback once the
- driver data is ready
+Subject: Re: [PATCH v4 1/2] soc: qcom: apr: add a helper to publish the
+ service callback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yong Zhang" <zy349931@163.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261213224603.25387-3-zy349931@163.com>
+In-Reply-To: <20261213224603.25387-2-zy349931@163.com>
 References: <20261213224603.25387-1-zy349931@163.com>
- <20261213224603.25387-3-zy349931@163.com>
+ <20261213224603.25387-2-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,87 +61,144 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:56:23 +0000
+Date: Sun, 13 Dec 2026 22:58:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ASoC: qcom: q6apm: duplicate and premature g_apm publication
-  in apm_probe()
-- [Low] ASoC: qcom: q6apm: missing Fixes trailer for commit 5477518b8a0e
+- [Medium] soc: qcom: apr: premature dev_set_drvdata(dev, NULL) in
+  apr_device_probe()
+- [Medium] soc: qcom: apr: missing release ordering in
+  apr_device_probe() fallback
+- [Low] soc: qcom: apr: stale svc.callback after remove breaks re-probe
+  check
+- [Low] soc: qcom: apr: gpr_set_callback() NULL removal lacks rxwq sync
+  and doc
 --
 
-commit 1c6c73890a9398e583e9a6d6f72c28f1573fbc9b
+commit 6d83a88485407683fb8e91e2d12ae103d9c7969c
 Author: Yong Zhang <zy349931@163.com>
 
-> ASoC: qcom: q6apm: install the callback once the driver data is ready
->
-> q6apm sends APM_CMD_GET_SPF_STATE from its probe and waits for the reply.
-> Install the service callback right after publishing the driver data, so
-> that the reply is handled instead of being dropped.
->
-> The callback is published with release semantics through
-> gpr_set_callback(), which pairs with the acquire load in the GPR receive
-> path, so everything initialised before this point is visible to it.
->
-> Signed-off-by: Yong Zhang <zy349931@163.com>
+soc: qcom: apr: add a helper to publish the service callback
 
-[Severity: Low]
-This fixes a boot bug where apm_probe() sends APM_CMD_GET_SPF_STATE before
-the GPR callback is installed and drops the reply.  Should this include:
+This commit adds gpr_set_callback() so GPR drivers can publish their
+service callback with release semantics before probe() returns, pairs it
+with an acquire load in gpr_do_rx_callback(), and tears down the callback
+and driver data on probe failure.
 
-  Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 4cb597d737b16..6eaedd797f6cc 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
+> diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+> index 028e57bfae1e3..32f60eeb5faed 100644
+> --- a/drivers/soc/qcom/apr.c
+> +++ b/drivers/soc/qcom/apr.c
 
 [ ... ]
 
-> @@ -906,6 +908,14 @@ static int apm_probe(gpr_device_t *gdev)
->  	dev_set_drvdata(dev, apm);
->  	g_apm =3D apm;
+> @@ -342,11 +345,24 @@ static int apr_device_probe(struct device *dev)
+>  {
+>  	struct apr_device *adev =3D to_apr_device(dev);
+>  	struct apr_driver *adrv =3D to_apr_driver(dev->driver);
+> +	struct packet_router *apr =3D dev_get_drvdata(dev->parent);
+>  	int ret;
 > =20
-> +	/*
-> +	 * Install the callback once the driver data is in place: the state
-> +	 * query below is answered asynchronously and the reply is handled by
-> +	 * apm_callback().
-> +	 */
-> +	gpr_set_callback(gdev, apm_callback);
-> +	g_apm =3D apm;
-> +
->  	q6apm_get_apm_state(apm);
+>  	ret =3D adrv->probe(adev);
+> -	if (!ret)
+> -		adev->svc.callback =3D adrv->gpr_callback;
+> +	if (ret) {
+> +		/*
+> +		 * The driver may have installed its callback before it failed.
+> +		 * Drop it and drain the receive workqueue before devres frees
+> +		 * the driver data, and make sure the stale driver data cannot
+> +		 * be observed on a re-probe.
+> +		 */
+> +		WRITE_ONCE(adev->svc.callback, NULL);
+> +		flush_workqueue(apr->rxwq);
+> +		dev_set_drvdata(dev, NULL);
 
 [Severity: Medium]
-Should the earlier g_apm =3D apm assignment before gpr_set_callback() be
-removed?
+Can clearing dev_set_drvdata(dev, NULL) here cause NULL pointer dereferences
+before really_probe() finishes cleanup?
 
-Leaving it in place publishes g_apm before apm_callback is installed, so a
-concurrent caller of q6apm_is_adsp_ready() can send a command whose reply
-is dropped:
+device_unbind_cleanup() already calls dev_set_drvdata(dev, NULL) on probe
+failure, after devres_release_all(dev) and device_set_driver(dev, NULL).
 
-CPU0                              CPU1
-apm_probe()
-  g_apm =3D apm
-                                  prm_probe()
-                                    q6apm_is_adsp_ready()
-                                      q6apm_get_apm_state(g_apm)
-                                        ...
-                                        send APM_CMD_GET_SPF_STATE
-                                        <-- callback still NULL
-  gpr_set_callback(...)
-  g_apm =3D apm
+For PR_TYPE_APR devices, apr_do_rx_callback() ignores svc->callback and
+invokes adrv->callback() while adev->dev.driver is still set, so callbacks
+such as q6adm_callback() dereference NULL drvdata.
 
-If the DSP reply arrives before gpr_set_callback(), gpr_do_rx_callback()
-drops it and q6apm_is_adsp_ready() stalls for the 5-second timeout while
-holding apm->lock, blocking apm_probe()'s own state query and returning a
-false not-ready result.
+devres_release_all(dev) can also tear down children from
+devm_of_platform_populate() and invoke parent helpers such as
+q6prm_release_lpass_clock() after drvdata is already NULL.  Dropping this
+call lets the driver core clear drvdata at the right point.
 
-Even without the first store, g_apm =3D apm can reorder ahead of
-gpr_set_callback() on weakly ordered CPUs, and q6apm_is_adsp_ready() reads
-g_apm without acquire ordering.  Pairing smp_store_release() on g_apm with
-smp_load_acquire() in q6apm_is_adsp_ready() (or a lock) would avoid both.
+> +	} else if (!READ_ONCE(adev->svc.callback)) {
+
+[Severity: Low]
+Will a stale adev->svc.callback left behind by apr_device_remove() cause
+this check to skip installing adrv->gpr_callback on re-probe?
+
+apr_device_remove() never resets adev->svc.callback to NULL, so after an
+unbind and re-probe (for example via sysfs unbind/bind or
+CONFIG_DEBUG_TEST_DRIVER_REMOVE), adev->svc.callback still holds the
+previous driver's pointer.
+
+apr_device_remove() currently also removes adev->svc.id from svcs_idr and
+probe does not re-insert it, so gpr_do_rx_callback() cannot reach the stale
+pointer today.  Clearing adev->svc.callback in apr_device_remove() keeps
+the state consistent.
+
+> +		/* Drivers that need replies while probing install it earlier. */
+> +		WRITE_ONCE(adev->svc.callback, adrv->gpr_callback);
+> +	}
+
+[Severity: Medium]
+Should this fallback store use gpr_set_callback() instead of WRITE_ONCE()?
+
+gpr_do_rx_callback() loads svc->callback with smp_load_acquire().  On
+weakly-ordered architectures such as ARM64, a plain WRITE_ONCE() here lets
+the callback store become visible to apr->rxwq before probe initialization
+stores such as dev_set_drvdata() and init_waitqueue_head() in prm_probe().
+
+A concurrent reply can then observe NULL drvdata or uninitialized waitqueue
+state.
+
+> diff --git a/include/linux/soc/qcom/apr.h b/include/linux/soc/qcom/apr.h
+> index 2e4231092088e..ebafab24218bb 100644
+> --- a/include/linux/soc/qcom/apr.h
+> +++ b/include/linux/soc/qcom/apr.h
+> @@ -149,6 +149,20 @@ struct apr_device {
+> =20
+>  typedef struct apr_device gpr_device_t;
+> =20
+> +/**
+> + * gpr_set_callback() - install the service callback
+> + * @gdev: the GPR device
+> + * @cb: the callback, or NULL to remove it
+> + *
+> + * Publishers use release semantics, so everything the driver set up
+> + * before this call is visible to the callback.
+> + */
+> +static inline void gpr_set_callback(gpr_device_t *gdev, gpr_port_cb cb)
+> +{
+> +	/* Pairs with the acquire load in gpr_do_rx_callback(). */
+> +	smp_store_release(&gdev->svc.callback, cb);
+> +}
+
+[Severity: Low]
+Is it safe to advertise passing NULL to gpr_set_callback() to remove the
+callback when it does not synchronize with apr->rxwq?
+
+Storing NULL does not wait for an in-flight gpr_do_rx_callback() on
+apr->rxwq to finish.  Because struct packet_router is opaque to drivers,
+callers cannot flush rxwq themselves before freeing non-devres state,
+risking a use-after-free.
+
+In addition, calling gpr_set_callback(gdev, NULL) before returning 0 from
+probe() is silently undone when apr_device_probe() sees
+!READ_ONCE(adev->svc.callback) and reinstalls adrv->gpr_callback.
+
+Either gpr_set_callback() should flush rxwq out-of-line when cb is NULL, or
+the kernel-doc should not advertise NULL removal without documenting these
+constraints.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213224603.2538=
-7-1-zy349931@163.com?part=3D2
+7-1-zy349931@163.com?part=3D1
