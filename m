@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150899;
-	b=4Rt8YVqpOtSwXw7V1CgThfnz7b7ljBWgF659lQOZcfhYZTWMKqGEehCQWu7hocn/zTQa
-	 qdA+WJ+yKAE0qGfIV4TkFYPdIJVIpyabCU8jpab2pdm8gRdiR5ZYH9Rd7GrEWkhjpyZ2X
-	 evur2lnPFey9vonC5DnAjW/h10gU+qOkDY287BnD74bKv39qVDJTA4ZI48s32VsMO0N3E
-	 hjJlrLLlbzDr3FmJ0Ll1yzPOibBFvdrqaHFnR6jomopx3fugaiqUSbix21jEiqW4/1VW1
-	 /4hs7MRkIfwwepkHVfYqI1AWj43GW8k2CUfkUdTLZm7J9YxmEhSDgQ0eaDIvHJivVBw==
+	t=1797150901;
+	b=Q3wN81FckZ6dlbLyoOlZ774tJ6OY8cxGSASsLpERK7W+rJOPAf82RxqP5PUKcKtVT+Vs
+	 ymEPbY0FTsVcumr7XHUz+AOeVsLTCwlP+O47XjYFDEarr6ahymDT6wVWdtI3zp7oL8GJM
+	 A2q5/XzFVGJVlipp9kHwx8M1pmx8i7L5ZK21ZkTpE9SpHBgyZHdNOZZztP2CZArt6QdHR
+	 eBEzikZyklXlXQz2BHGENglb6DJ1mFdjoTIxU209CtXo7+tjben643KYPrsIBVyJR5fL0
+	 xWmIjzDpVNqkhXWjXntCC+/2JOGZMTLzOvvfAzWKA6nNEoTQcBOLVOsRPl7x17On7Fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150901;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tqMp8va4aVn5ZhX7kiiOBr3sTCz3PAnE4TNOwpFVrkc=;
-	b=hiI786oCxJQSndXzdMxCjSk/hb4YfsdQAS5FW1qyev6ehxk+Sr7BOCZu/PUkzQT9BuP2
-	 qkiIcJpBSU1Bly0HHzsrSysVE01bIndF7TS0LnNYNRB1VHwSnsuuy5x3/5rX+av8s57MW
-	 p1tMqnmgGS5wie6Y1mc3J+53j2quYQmNRfbA1vde+m5R+l1Ui/aC0TgOEdUlUJ5Q9hGNl
-	 1uJUAWH4npOXA7+Z8G+3hkImZ8MDCFwc8XZLRIwC7SNPvbFcPUBNEgZ/szL1yS4XYBei5
-	 TMiXwmw+ajh++9jwpGaT8uLGecGFlikbtz9mzhoZwuF0rze4hWKRCI2YZnjn+AmD5Ug==
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
+	b=kt/cpP06i8It0Xuj5R9brY4XFC9IDaDmcDdm1sYbgJnIcUKDJvclNw7jtk6xnQn7GJC+
+	 gu5SvndkXgSqfL4wQY9r8clIclMjfbdsuQY+8hUqaoOD3mPzCzbmmUbh5IQxZcsAqcS7U
+	 a/sZ5lvYOJrW0np+M8pjNxNgv0zy8r1e26XHNdEhcZApX8FNI/CzNqEIXQBlGqtREjW/+
+	 qMRG75bgMUyWQibGHV19+kMtnUtAj9Ahyrx1VVqJQlgXNVVU2yyvmzdiXV1nfVilPB8Qt
+	 dqyeMd1WaMAD1ucYcVYXITk5CEwwP9IjFb9hINPHEXvLt4I40G6y01zZeTiXI7f+GhA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keSK0kYP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw3mvip;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3453D607D50E;
-	Sun, 13 Dec 2026 08:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D9A607E1EC;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keSK0kYP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWw3mvip
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150898;
-	b=Hr/qkv7xD0hr8rgF8Gmvlrg1W+N3qUSTGjxfiSoeBkMlaPxXoh4HzUfwClvYhYswpEgh
-	 nUcxiusAyucKmOyr4EDfcuC/ed2BX2yuiFupee24uU7y8tFyvUqm2Rm6/9KJClNcImrfZ
-	 Zj5uRVyDGAcvj7xVsuTAz5FUoFfLkWX2eIY5u9gLMi6jzoXPvNN2EN9FB4QBy9sL8l7gP
-	 r1lIAAZTVR58f21RIURZPcw8pSZeCE9EbVXLmSeP28ZpMale5HEOjVaSCM9TRYLc80J3i
-	 5JCZsUtOrWNo7TB2ngcaaCt9d/PcI0Zm6bW8y3WoBgOswqgRy42k9OpY3GM7sDoa0Bw==
+	t=1797150901;
+	b=j43OUtmU5+yV1wyWfGaiIoXxGMuBhC1uythBY3TVizbaK5Us82FrqtqcGNlMvS7RSQFU
+	 vXNSko5JGAoL8f4F/zrc1ePcuQIkzJ+xHD8TrZpBVxdhVyzG++WdGlFvaFKnCoIVHI8G0
+	 uvTtjkyejrIILu3ZEtaoFpUCnUxdMHzx7TN7LNW4mummB+WY40f9lggULyvyaFJUgOB2T
+	 c8YFsetR0n9QEFWssCI8bwWbWQqyqsawoUcraoM0UhRYVTfvCNVXGr1TDC3PjZ/G7TJdp
+	 9aPSJYkVEA78seSHA++/UPvDE03ur5208CV8qkwZGH1QI9MmvcwNt8XYbLuwXWEJCig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150898;
+	c=relaxed/relaxed; t=1797150901;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tqMp8va4aVn5ZhX7kiiOBr3sTCz3PAnE4TNOwpFVrkc=;
-	b=k1V+vMLwlSxM7/BcEDu7zHQZO0bjA4Rt/Q6xoLMbpAjFrOOofEgoJjlgR12ZtK2lSofj
-	 qXUA4H5HlwRWrA6YfIeTOeRoVQedI+IrMPfMsbBTGyxGTW72ipBTZDw0Se9v6uE7qKu24
-	 5qZAxr5LPkzh/l6AGCUv7HuFqHBSQC18FZOLKrRGn6hCMk3j29CrG72JnaW5PbWk7vLgR
-	 VbQYA+dbiVoyrlEIC9ALR7xV3MtR+ES7c0SXdXb4T+QW25/oWP+Vo48TQ45e1l9gS2Lol
-	 g3noK5U4bPm7CS88ouI4Wyl8Vwz1pcljc4yDIzCj1lH+LXDbAEt3Q1YNNNvwmEnOdPg==
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
+	b=j7CNjUKWo1Noy3aqB/P/5H1dgRe3MfBm/kUv4AQM1VZyFCV5oR0YObUeF0A62nqCVaXX
+	 J18fw6w7a6zW0jvTuZwbk/HLKIOp4nYFkzIUuJyheDz8Fh2+hkVqqiQZJS1Kxp7E7Wyvh
+	 2zT3rFa6D60rolIR6RCXIBAqLL5FmpT5p5CJl+W2VwMalpGan9h3wykAOa3kYBS1sgoq+
+	 Eptm1vLtT6Sana10z2/cK7hIovMrHanJCP8BHyCziiW1GdnWU//ccOJMyhIW2M/++BjDI
+	 i2/uNIbYpkmjYhjqVfDxnaMsDOSAzCJkMpexE0peZKY61iIO2wohKbShgK/8yv3DvXg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA0291F01D5D;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 19AF41F01D63;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150898;
-	bh=tqMp8va4aVn5ZhX7kiiOBr3sTCz3PAnE4TNOwpFVrkc=;
+	s=k20260515; t=1797150900;
+	bh=Ss0Im4potHEay+3ma8nzMF/bm6o5YN20wB13ebSrE4g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=keSK0kYPiFAJkGSGRGsPs6MFIcn39kRK63H8rUxdf93bt5XL1T2U059m5E9Af9E8U
-	 nUR0N6+lnE529VwEKzI7gKnujESX39oobqmKsg+jpmo4B4AzKvT2uKTm1j1Im0wOX9
-	 g6g2CeD1CyCkGTq+kycx/z65zqKblJ8E88zWnvD79kn5dU1AsBTcA2N0jpE+jwN7zR
-	 w562cRoPbRTXQ22IUWCp6yoKcyX3rx6jW2Kxwse58by/y1+lkgkbUa5Ogntij5LWfA
-	 Wwhexnx7gFIGgVdW15QGdxQjWmFVx4xUMfTs4GCy9QKOrQ9md4HFLNLRBSvogTvBFB
-	 RRCxNIEoITuOw==
+	b=EWw3mvipydwW7ufM/2d+N73EtkwWSfNcqELu03A81BBjqIt4c7dngZRaWj0hpG3rK
+	 ogxso43EEEC0y+y4B9ZTGk6E2TmuuCPXVtQT7BLtMoCWtwi8fMjyYfQsOC9l1pOOfn
+	 Jzqa+NLX0QR+qKtQWEEbN5+5cquexIFT4C160zmfNs3AREUXXkYSgos6M1q2he1jqo
+	 ofvzwQ/z4kJQQZVSMiUO9cTPEIDE/aYUXz4+uaf3p01XjpTaNE28QTDs0+5TSbV1w9
+	 pt+mzWKRyh+wGcyicP3NQa+5IA0Rl2bPgkxKoA+birkdL3Vm2t9T1MFFASqnU4KH2m
+	 dRWosFvWWrSMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6717A533A9;
+	by lkml.kernel.org (Postfix) with ESMTP id 9B90F533AD;
 	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:49 +0530
-Subject: [PATCH 05/11] ASoC: mediatek: mt8192: Add SoC specific data
+Date: Sun, 13 Dec 2026 14:04:50 +0530
+Subject: [PATCH 06/11] ASoC: mediatek: mt8192: Allow a private regmap
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-5-686258d9d0d8@yahoo.com>
+Message-Id: <20261213-aries-audio-v1-6-686258d9d0d8@yahoo.com>
 References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
 In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=6471;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=3748;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=BBsq4MZSrJIIJzCoX2KEMkuONa40lhfWmavXhxQaFCY=;
- b=x0AKQEIjaoLaQ1eV8OZZEPNvZtAfSztCHT7t6k90kjGIpApHqSXjwez4HdJLRNgdLoyXAGnTv
- dG1el9suiPcD/AxD081loQvPP1uMakFZ6fPOnlnAtBVPou43mt/IJ9p
+ bh=b3akyuJ1nSinxKNLHERpsA3EmTH5QpHTEWLwWfuepkE=;
+ b=RaYnkIFXWfm+ER1W4hjUR/g4/AtvnQnTGgjmKXOPPpRCXvieXcfcWkKq8AqLahsQqtaT5qBM1
+ wF7KxOAjBP2DUG5J4olPh7P8uEKuzxZ06IWS4PBmbEn3FBcIn6wbe2b
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,178 +114,101 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 AFE is close to the MT8192 one, but has its memory interface
-enable bits in a different register, more registers, no audiosys reset
-and no bus DCM control in infracfg.
+The AFE shares the syscon regmap of its parent audsys node, and attaches
+its register cache to it. On MT6983 the audsys clock gates live in the
+same register space and are written through that regmap: with the cache
+in cache only mode while the AFE is suspended, the gate writes done
+while resuming are swallowed.
 
-Add SoC data for these, and use it instead of the MT8192 constants.
-
-No functional change for MT8192.
+Allow the AFE to map the registers and create its own MMIO regmap
+instead.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-clk.c    |  3 +++
- sound/soc/mediatek/mt8192/mt8192-afe-common.h | 15 +++++++++++
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 39 ++++++++++++++++++++++-----
- 3 files changed, 50 insertions(+), 7 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 42 ++++++++++++++++++++++-----
+ 2 files changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-clk.c b/sound/soc/mediatek/mt8192/mt8192-afe-clk.c
-index 583ea4c48332..74dbec46e7aa 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-clk.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-clk.c
-@@ -689,6 +689,9 @@ int mt8192_init_clock(struct mtk_base_afe *afe)
- 		return dev_err_probe(afe->dev, PTR_ERR(afe_priv->topckgen),
- 				     "Cannot find topckgen controller\n");
- 
-+	if (!afe_priv->data->has_infra_dcm)
-+		return 0;
-+
- 	afe_priv->infracfg = syscon_regmap_lookup_by_phandle(of_node,
- 							     "mediatek,infracfg");
- 	if (IS_ERR(afe_priv->infracfg))
 diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-index cd5630f26615..cb22de200276 100644
+index cb22de200276..c9ef63e25d16 100644
 --- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
 +++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-@@ -127,7 +127,22 @@ enum {
- 
- struct clk;
- 
-+/**
-+ * struct mt8192_afe_data - SoC specific data
-+ * @memif_enable_reg: register holding the memory interface enable bits
-+ * @max_register: highest AFE register
-+ * @has_audiosys_reset: the AFE has an "audiosys" reset
-+ * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
-+ */
-+struct mt8192_afe_data {
-+	unsigned int memif_enable_reg;
-+	unsigned int max_register;
-+	bool has_audiosys_reset;
-+	bool has_infra_dcm;
-+};
-+
- struct mt8192_afe_private {
-+	const struct mt8192_afe_data *data;
- 	struct clk **clk;
- 	struct regmap *topckgen;
- 	struct regmap *apmixedsys;
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index d8d75b0b8bdc..ca955a02005b 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -14,6 +14,7 @@
- #include <linux/of_address.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/pm_runtime.h>
-+#include <linux/property.h>
- #include <linux/reset.h>
- #include <sound/soc.h>
- 
-@@ -2111,8 +2112,9 @@ static int mt8192_afe_runtime_resume(struct device *dev)
- 	}
- 
- 	/* enable audio sys DCM for power saving */
--	regmap_update_bits(afe_priv->infracfg,
--			   PERI_BUS_DCM_CTRL, 0x1 << 29, 0x1 << 29);
-+	if (afe_priv->infracfg)
-+		regmap_update_bits(afe_priv->infracfg,
-+				   PERI_BUS_DCM_CTRL, 0x1 << 29, 0x1 << 29);
- 	regmap_update_bits(afe->regmap, AUDIO_TOP_CON0, 0x1 << 29, 0x1 << 29);
- 
- 	/* force cpu use 8_24 format when writing 32bit data */
-@@ -2159,10 +2161,19 @@ static const dai_register_cb dai_register_cbs[] = {
- 	mt8192_dai_memif_register,
+@@ -133,12 +133,14 @@ struct clk;
+  * @max_register: highest AFE register
+  * @has_audiosys_reset: the AFE has an "audiosys" reset
+  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
++ * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
+  */
+ struct mt8192_afe_data {
+ 	unsigned int memif_enable_reg;
+ 	unsigned int max_register;
+ 	bool has_audiosys_reset;
+ 	bool has_infra_dcm;
++	bool own_regmap;
  };
  
-+static const struct mt8192_afe_data mt8192_afe_data = {
-+	.memif_enable_reg = AFE_DAC_CON0,
-+	.max_register = AFE_MAX_REGISTER,
-+	.has_audiosys_reset = true,
-+	.has_infra_dcm = true,
-+};
+ struct mt8192_afe_private {
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+index ca955a02005b..042499929322 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+@@ -2168,6 +2168,11 @@ static const struct mt8192_afe_data mt8192_afe_data = {
+ 	.has_infra_dcm = true,
+ };
+ 
++static void mt8192_afe_iounmap(void *base)
++{
++	iounmap(base);
++}
 +
  static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
  {
  	struct mtk_base_afe *afe;
- 	struct mt8192_afe_private *afe_priv;
-+	struct mtk_base_memif_data *memifs;
-+	struct regmap_config regmap_config;
- 	struct device *dev = &pdev->dev;
- 	struct reset_control *rstc;
- 	int i, ret, irq_id;
-@@ -2180,6 +2191,7 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	if (!afe->platform_priv)
- 		return -ENOMEM;
- 	afe_priv = afe->platform_priv;
-+	afe_priv->data = device_get_match_data(dev);
+@@ -2227,14 +2232,37 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	regmap_config.max_register = afe_priv->data->max_register;
+ 	regmap_config.num_reg_defaults_raw = afe_priv->data->max_register;
  
- 	afe->dev = dev;
- 
-@@ -2195,7 +2207,10 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	/* reset controller to reset audio regs before regmap cache */
--	rstc = devm_reset_control_get_exclusive(dev, "audiosys");
-+	if (afe_priv->data->has_audiosys_reset)
-+		rstc = devm_reset_control_get_exclusive(dev, "audiosys");
-+	else
-+		rstc = devm_reset_control_get_optional_exclusive(dev, "audiosys");
- 	if (IS_ERR(rstc))
- 		return dev_err_probe(dev, PTR_ERR(rstc), "could not get audiosys reset\n");
- 
-@@ -2208,12 +2223,16 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	/* regmap init */
-+	regmap_config = mt8192_afe_regmap_config;
-+	regmap_config.max_register = afe_priv->data->max_register;
-+	regmap_config.num_reg_defaults_raw = afe_priv->data->max_register;
+-	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
+-	if (IS_ERR(afe->regmap))
+-		return dev_err_probe(dev, PTR_ERR(afe->regmap),
+-				     "could not get regmap from parent");
++	if (afe_priv->data->own_regmap) {
++		/*
++		 * The audsys clock gates live in this register space and are
++		 * written through the syscon regmap of the parent. Keep our
++		 * cache out of that regmap: in cache only mode it would
++		 * swallow the gate writes done while resuming.
++		 */
++		afe->base_addr = of_iomap(dev->parent->of_node, 0);
++		if (!afe->base_addr)
++			return dev_err_probe(dev, -ENOMEM, "could not map registers\n");
 +
- 	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
- 	if (IS_ERR(afe->regmap))
- 		return dev_err_probe(dev, PTR_ERR(afe->regmap),
- 				     "could not get regmap from parent");
++		ret = devm_add_action_or_reset(dev, mt8192_afe_iounmap,
++					       afe->base_addr);
++		if (ret)
++			return ret;
  
--	ret = regmap_attach_dev(dev, afe->regmap, &mt8192_afe_regmap_config);
-+	ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
- 
-@@ -2225,7 +2244,7 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, ret, "failed to resume device\n");
- 	}
- 
--	ret = regmap_reinit_cache(afe->regmap, &mt8192_afe_regmap_config);
-+	ret = regmap_reinit_cache(afe->regmap, &regmap_config);
- 	pm_runtime_put_sync(dev);
- 	afe_priv->pm_runtime_bypass_reg_ctl = false;
- 
-@@ -2241,8 +2260,14 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	if (!afe->memif)
- 		return -ENOMEM;
- 
-+	memifs = devm_kmemdup_array(dev, memif_data, ARRAY_SIZE(memif_data),
-+				    sizeof(memif_data[0]), GFP_KERNEL);
-+	if (!memifs)
-+		return -ENOMEM;
+-	ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++		afe->regmap = devm_regmap_init_mmio(dev, afe->base_addr,
++						    &regmap_config);
++		if (IS_ERR(afe->regmap))
++			return dev_err_probe(dev, PTR_ERR(afe->regmap),
++					     "regmap init fail\n");
++	} else {
++		afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
++		if (IS_ERR(afe->regmap))
++			return dev_err_probe(dev, PTR_ERR(afe->regmap),
++					     "could not get regmap from parent");
 +
- 	for (i = 0; i < afe->memif_size; i++) {
--		afe->memif[i].data = &memif_data[i];
-+		memifs[i].enable_reg = afe_priv->data->memif_enable_reg;
-+		afe->memif[i].data = &memifs[i];
- 		afe->memif[i].irq_usage = memif_irq_usage[i];
- 		afe->memif[i].const_irq = 1;
- 	}
-@@ -2317,7 +2342,7 @@ static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
- }
++		ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
++		if (ret)
++			return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++	}
  
- static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
--	{ .compatible = "mediatek,mt8192-audio", },
-+	{ .compatible = "mediatek,mt8192-audio", .data = &mt8192_afe_data },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, mt8192_afe_pcm_dt_match);
+ 	/* enable clock for regcache get default value from hw */
+ 	afe_priv->pm_runtime_bypass_reg_ctl = true;
 
 -- 
 2.56.1
