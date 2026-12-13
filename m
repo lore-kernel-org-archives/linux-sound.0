@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170903;
-	b=Ly+trvb+RVgih3McufiOfioCZ8nhsj/0Qo4fvQQdBRN0ILYy7698KEJ7IaM0vDyPeqCw
-	 Z2U9a9x9+rsBczvU3V8vWIOiMshSVG169KIrhb30WtMveO9DxH15TbPIfJVm0PhokkkSG
-	 q3RdW4Tj8JVctWYlM6ouVDbbkdJJs1OX0f3KSgAPag1IdW02LuMxtDdom4ewGDs/gkX7j
-	 ylpMlH9WXT4RVzy4EoFpBHSbR9836o19pS0pmPJee5v9lS5cBPAvDcGCaIBf41IHWImIi
-	 e4YbIJaM+451pGGnunRnrIxSjM7JkkSn95ILH8o9FGByy9G9RB9i7s1CEZDocVsIh9Q==
+	t=1797171227;
+	b=EQnvzmuCriC+9eihtumgcEikpkad0nO2eV3IYNPDbmL5bHUl/0tEaaE2ux0b3BEgGHvT
+	 hnyRJ6daweqhNjZOAxziK5/+dLM7uSncLVu6asfmuJTL1tIJsUPv1bIIa6VV8qLm3Zd1s
+	 1iicSzIhximgxHWhDMR2O62Wys5j8D28DRvl0YpiRAI3JBHHHgKTtvCevxwpucVP0dTOj
+	 YXLWOmPtLFK66n5+rnDbF0L7TbhXUzF4Y3Vef6uErKUAObA+eeGv2BSf2zb/9Cl41WEps
+	 N1T0qX2ZG6/J/V+r4s/behjN3EQuMLxzl/vvOU73xYkeUrWt5czNY1ghsRAh87dtV1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170903;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:
-	 X-Hostingpalvelu-MailScanner-Information:
-	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
-	 X-Hostingpalvelu-MailScanner-SpamCheck:
-	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
-	 X-AntiAbuse;
-	bh=LoyAaHKLmpLzb++8VEKjGyIVuxa/Ts/VekjtRaQ7TL8=;
-	b=ISHue87yX/3IL1m4Qm4r8Vf3RMt0mBtpKt2m7HYfx5wwC9plVI2WM2CSxu9X3NpcYLl7
-	 sBKlRUEpds6Y6//BWYk7ltSA7nM6fk7ybUblPCL/135PKMqbX1fJA9ziXJni2zZepJdBN
-	 QFgrn8T7QnBIwuSxztNGv7V4uKVXttFGhaU1Qbn3g1RkKtyhgE9FWXwuUS5cYHceJLTF1
-	 PvkLvj0qEHZtPzWhq7yyQx/Smpunk/SVpm56EaiyHL6nOkOst4mu0/igQZ1l4S74m/F1h
-	 Apsb5jdkMsqWDrGTYS024SS3arJWqG6vVQxLuDLOhwxcm2FlzJ6Wm//CMsrEKRIkVlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171227;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iO4pOGJmwr++c0yZzWsT6f6HrauElTCd1LFWmm7pOCc=;
+	b=FlSQwRfLLkaHDzkJ/+LBteKoOIpYcsWW1ozfFHyqSd1FAjgGQthC52SlRpD6dGGWeZyy
+	 JXicb4Z/AVmRJC31fLuVKWr4F/A+a3N3Cba4XpIqH2XaTL+JxQzrdHg0yC4KEwSnHqZJW
+	 cdZTZ/ZL2q2EM9p1Y2K2CPKSvZJydO+pEchRA1L92PuY16l2NlP9kS++C6Uxn5i/LQESI
+	 vpfH7E3g7aZDr2DRRU5axlMBmzLrHeVBJAmjvUfGyrXn5Q+7So9kNiqHt0VAC/WF9Bwq6
+	 gfWkuujzqyAz9fUJmYyKeGbwfmqNmgpl5W9QyJdZ5gOpfcHL94nZCKDP4pCOY6AU6wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bitmer.com;
-	spf=pass smtp.mailfrom=bitmer.com;
-	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=g5b9OYOJ;
-	arc=none smtp.remote-ip=31.217.193.162
-Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRpeP2Ed;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032FA606A32C
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032FA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA5B606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=g5b9OYOJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=LoyAaHKLmpLzb++8VEKjGyIVuxa/Ts/VekjtRaQ7TL8=; b=g5b9OYOJUWkDG+Qj8umQPIpqvm
-	iex9jI2XtC6l2kF0MxMP59NJMgUtj3t8zoLrW2w0NdNG8UOWfXbNaa9dZ8XzMujQeErVhB6EC5vBn
-	faaUzysjl1dqUkF9ZN94vo8yGNwqF64Z600824nPkh6J/NJYSkqfDsYiLLiV876+Jab8enNw1eTzq
-	kp1VC6LzTyzT2/GsfmizMYN+H3i3F5HiwAkWxdsOAbZlOC6/g7I/KfZJR0flm1ZvYQNcyKyhhA5pg
-	Uy0xwSzQlrP9gMp+JmO/sKNYYIvJBtNHsa08LV1k2agqlXXUxuru3BrpVocQ2x4VZTVmP4cG+Gb6L
-	zBIFbcow==;
-Received: from 85-156-96-66.elisa-laajakaista.fi ([85.156.96.66]:52758 helo=[192.168.0.12])
-	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.97.1)
-	(envelope-from <jarkko.nikula@bitmer.com>)
-	id 1xckFB-000000096oV-2y1p;
-	Sun, 13 Dec 2026 15:08:05 +0100
-Message-ID: <f7600a3b-405f-4eb7-b04b-065e405b3799@bitmer.com>
-Date: Sun, 13 Dec 2026 16:08:01 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRpeP2Ed
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35821F00936;
+	Sun, 13 Dec 2026 14:13:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797171226;
+	bh=iO4pOGJmwr++c0yZzWsT6f6HrauElTCd1LFWmm7pOCc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PRpeP2EdBwYh3oC9JgDSXL1rXk0dNmiQZndebUuQm/eONoUHKzVY6sF0Ws0rH+0dK
+	 BpCOvhCRmaJFxJ1yQwN2vS7eLnZXOGMzVD6KjHAiFuxgmVbqlhXQoi70CBo3yLBCKG
+	 ZHa27OaZfH2fN580vPR1ztRx6CePymWJvGOSjwVfcRXtO+QbXzUXNiePAgPNuZH9C/
+	 JAGrAi8kzrPvWAOzyGr5PkVnF5wuFRh6SKCBAO9xSxv/sskeNvEz8AiQM1dr2/oqob
+	 8JYF1J9OC94u7Zm73SevaJPO3ls8CqbnwDqFRztpv877091NYJtkNfeDygIGl21bLz
+	 bvzI6OkXFFlHw==
+Message-ID: <sashiko-outbox-266851@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: hda/conexant: Add quirk for Huawei MateBook 16s
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitriy Barabanov" <qbarabanov@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261213140220.40362-1-qbarabanov@gmail.com>
+References: <20261213140220.40362-1-qbarabanov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,107 +59,120 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
- st_taps
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, broonie@kernel.org,
- lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
- linux-sound@vger.kernel.org, linux-omap@vger.kernel.org
-Cc: sen@ti.com, tony@atomide.com, stable@vger.kernel.org
-References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Jarkko Nikula <jarkko.nikula@bitmer.com>
-In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
-X-Hostingpalvelu-MailScanner-ID: 1xckFB-000000096oV-2y1p
-X-Hostingpalvelu-MailScanner: Found to be clean
-X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.511,
-	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
-	KAM_DMARC_STATUS 0.01, TVD_RCVD_IP 0.00)
-X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
-X-Spam-Flag: NO
-X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
+Date: Sun, 13 Dec 2026 14:13:46 +0000
 
-Hi
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ALSA: hda/conexant: uncached NID 0x16 CONNECT_SEL clobbered on
+  codec resume
+- [Medium] ALSA: hda/conexant: cxt_mb16s_automute() breaks when
+  Auto-Mute Mode is Disabled
+- [Medium] ALSA: hda/conexant: NID 0x17 EAPD shutoff overwritten by
+  Conexant EAPD management
+- [Low] ALSA: hda/conexant: cxt_mb16s_automute() duplicates
+  snd_hda_codec_set_gpio()
+--
 
-On 12/12/2026 6:39 am, Yuanfu Xie wrote:
-> omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
-> via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
-> attribute callbacks are reachable as soon as the group is created and
-> do not take any lock held by the probing thread, so during that window
-> st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
-> still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
-> st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
-> dereference, Oops: 0002) in st_taps_store; reading it faults the same
-> way in st_taps_show().
->
-> BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
-> Write of size 256 at addr 0000000000000012 by task sh/80
->
-> Call Trace:
->  <TASK>
->  __asan_memset+0x24/0x50
->  st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
->  kernfs_fop_write_iter+0x1d7/0x280
->  vfs_write+0x602/0x7d0
->  ksys_write+0xc9/0x160
->  </TASK>
->
-> BUG: kernel NULL pointer dereference, address: 0000000000000114
-> Oops: 0002 [#1] SMP KASAN NOPTI
-> RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
->
-> Assign mcbsp->st_data before the attributes are published, and clear it
-> again if devm_device_add_group() fails, so the pointer is only non-NULL
-> while the attributes exist, matching the previous error semantics.
->
-> Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
-> out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
-> write loop racing the McBSP probe hit the window - only a few
-> instructions wide in the in-tree code; the unwidened window was not
-> exercised - widened by a kretprobe that busy-waits 1 s after
-> devm_device_add_group() returns, on a platform-device stub registering
-> the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
-> control, the driver was rebuilt with only this change applied (the
-> kernel, the stub and the kretprobe module unchanged) and the same loop
-> ran 1241 times inside the same widened window with no fault (1/1
-> run).  The addresses and offsets above are from this x86_64 build.
-> No new build warnings with W=1 and with the default options.  The
-> patch was also applied to torvalds/master b83b037f934ea2bc and is
-> clean under checkpatch --strict; it was not runtime-tested there.
->
-> A reproducer (the platform-device stub and the window-widening
-> kretprobe module) is available privately on request.
->
-> diff --git a/sound/soc/ti/omap-mcbsp-st.c b/sound/soc/ti/omap-mcbsp-st.c
-> index 7c0c23296ec4..fa44bfd76636 100644
-> --- a/sound/soc/ti/omap-mcbsp-st.c
-> +++ b/sound/soc/ti/omap-mcbsp-st.c
-> @@ -348,11 +348,13 @@ int omap_mcbsp_st_init(struct platform_device *pdev)
->  	if (!st_data->io_base_st)
->  		return -ENOMEM;
->  
-> +	mcbsp->st_data = st_data;
-> +
->  	ret = devm_device_add_group(mcbsp->dev, &sidetone_attr_group);
-> -	if (ret)
-> +	if (ret) {
-> +		mcbsp->st_data = NULL;
->  		return ret;
-> -
-> -	mcbsp->st_data = st_data;
-> +	}
->  
->  	return 0;
+commit c2e1d9bcecaefd8cd48f644a4e57477d3061efad
+Author: Dmitriy Barabanov <qbarabanov@gmail.com>
+
+ALSA: hda/conexant: Add quirk for Huawei MateBook 16s
+
+This commit adds a PCI quirk for the Huawei MateBook 16s (SN6140, PCI SSID
+19e5:3e5f) that installs an automute hook to switch NID 0x16 connection
+select, NID 0x17 EAPD, and GPIO1 based on headphone jack presence.
+
+> diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+> index 5b5250043a502..c6970640c8343 100644
+> --- a/sound/hda/codecs/conexant.c
+> +++ b/sound/hda/codecs/conexant.c
+
+[ ... ]
+
+> @@ -888,6 +889,35 @@ static void cxt_fixup_matebook14_sn6140(struct hda_c=
+odec *codec,
+>  	cxt_mb14_route_unmute(codec);
 >  }
-Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
+> =20
+> +/* Huawei MateBook 16s (SN6140): switch the headphone pin routing, the
+> + * speaker EAPD and GPIO1 according to the headphone jack state.
+> + */
+> +static void cxt_mb16s_automute(struct hda_codec *codec)
+> +{
+> +	struct conexant_spec *spec =3D codec->spec;
+> +	bool hp;
+> +
+> +	snd_hda_gen_update_outputs(codec);
+> +	hp =3D spec->gen.hp_jack_present;
+> +
+> +	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL, hp ? 0 : 1=
+);
 
+[Severity: High]
+Will snd_hda_regmap_sync() overwrite this uncached CONNECT_SEL write on
+resume?
+
+On runtime PM and system resume, hda_call_codec_resume() marks the regmap
+dirty and calls snd_hda_gen_init().  init_multi_out() and init_extra_out()
+cache the parser's default connection index for NID 0x16 via
+snd_hda_activate_path(), update_automute_all() then runs
+cxt_mb16s_automute(), and immediately afterward snd_hda_regmap_sync()
+replays the stale cached index back to NID 0x16, breaking speaker routing
+whenever no headphones are plugged in.
+
+Using snd_hda_codec_write_cache() here would keep the regmap in sync.
+
+> +	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE,
+> +			    hp ? 0 : 0x02);
+
+[Severity: Medium]
+Can Conexant's generic EAPD management immediately re-enable NID 0x17
+EAPD while headphones are plugged in?
+
+cx_auto_parse_eapd() adds every EAPD-capable pin to spec->eapds[].  When
+!spec->dynamic_eapd, cx_init() calls cx_auto_turn_eapd(..., true) right
+after snd_hda_gen_init() runs cxt_mb16s_automute(), writing 0x02 back to
+NID 0x17 on boot and resume.  When spec->dynamic_eapd is set,
+cx_auto_vmaster_hook() does the same on init and on every Master unmute,
+leaving the speaker amplifier enabled while headphones are active.
+
+> +	snd_hda_codec_write(codec, 0x01, 0, AC_VERB_SET_GPIO_MASK, 0x02);
+> +	snd_hda_codec_write(codec, 0x01, 0, AC_VERB_SET_GPIO_DIRECTION, 0x02);
+> +	snd_hda_codec_write(codec, 0x01, 0, AC_VERB_SET_GPIO_DATA,
+> +			    hp ? 0 : 0x02);
+
+[Severity: Low]
+Can these three writes be replaced with
+snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0)?  That helper
+is already used elsewhere in this file (for example in
+cxt_init_gpio_led()) and targets codec->core.afg rather than hardcoding
+NID 0x01.
+
+> +}
+> +
+> +static void cxt_fixup_huawei_mb16s(struct hda_codec *codec,
+> +				   const struct hda_fixup *fix, int action)
+> +{
+> +	struct conexant_spec *spec =3D codec->spec;
+> +
+> +	if (action =3D=3D HDA_FIXUP_ACT_PRE_PROBE)
+> +		spec->gen.automute_hook =3D cxt_mb16s_automute;
+> +}
+
+[Severity: Medium]
+What happens here if userspace sets Auto-Mute Mode to Disabled?
+
+Because spec->gen.suppress_auto_mute is not set, the Auto-Mute Mode
+control is exposed.  If a user disables it while headphones are plugged
+in, cxt_mb16s_automute() ignores spec->gen.speaker_muted and leaves NID
+0x16, NID 0x17 EAPD, and GPIO1 in headphone state.  After that,
+snd_hda_gen_hp_automute() returns early whenever !spec->automute_speaker
+&& !spec->automute_lo, so subsequent unplug events and boot/resume never
+invoke cxt_mb16s_automute() and the internal speakers stay silent.
+
+Setting spec->gen.suppress_auto_mute (or handling HDA_FIXUP_ACT_INIT and
+respecting spec->gen.speaker_muted) would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140220.4036=
+2-1-qbarabanov@gmail.com?part=3D1
