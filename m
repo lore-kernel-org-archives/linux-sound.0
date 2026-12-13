@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177105;
-	b=Sn5kU+ri7TNLxN6xAn2GiZy/XSHljk3k2oL1ox9BmoInnkdQc378UEEreDh9RgX2WkTW
-	 aH8IohurOj6T3LrU9rl8TmIod1DR1NfnGFMNB7wt7RddlBAFdapWIRiY/G9m4Cq28zWRz
-	 Bd8ki1E5dcN+fc8mCGjCGjJF9jcE2qqy3wb0cmD5Vu1t28/lZeLsz5SEi9PigCHxpZgEN
-	 ULWhnd0RYeEQReXCodNGX/5za6HBeMColoDiGBdLXlX34zvxY0iRmkIFojQcpFUleIqB+
-	 ZmoM8/x+Ww3Hpwj1oxaYs/2jpDytjtlMw4rSfHaXwgc6Elen44i+CNLR6+Px14BtWwQ==
+	t=1797177165;
+	b=SwwPDId5bLpyd2m/JPfgR3LEfx2Arx0sODnymJ5Etng7RPdiOQOaGgGL1dd9g5ICgd/Q
+	 OL4Up+SEAEbUFflbpuVM5mJhRH9MLACRxcDmqN2s1wVdw6gLSIOMto0I0hN2PQqMEiQHL
+	 3ZwH5wGlFcnW58c7QGo5wrn/dm+cwy0CzigOh6JNUI+SsDmw0QLJU7MhS1gfpCqr/sfz9
+	 BHPWr/KkoyNvQxAMlhIzi86L0IwtYppyeWgVR4QOLUh1MYXSUPwg8ZGNhjDhz66+Dner1
+	 bArbE24V9o+logQskWoe4aYKd+wFPQ5Ry0ktccjPkxOv105BafwAuebC6hIzebgQ7bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177105;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dR7jOC6aCVxRu7eL+3IqqPUXQ1FhmxCI39NyoOQjulU=;
-	b=VsvLb/8IlQETZXREk1wpLZZUTTaaVtl5tK/QGLGcuZD1mHQ8ddiQX0l9Tgzd+mWg9ngN
-	 yYM9kLSlsUZdGvOXBEiH6BXqGDR+WFA9/Wy3kBbaaEriLXRsO1O9acRkgCrjsehwd35kV
-	 SxZlZhNrLH2TZYcM3He93MqPsCjZNrKz7ZsUTY1IsKFIjYzc70oJZBmRzElsSOwcs5BRL
-	 7lS+9QdDDEfTdm58olKW25hNSZFXy31DKPsRuC4+QhHYPeLhtqlCqb3WCa4K6UdEsIcuY
-	 ZjfniEvDuUvFLC2aUjhvEAQ5f0t9enHPcLot9/Xc6KRYqyFchC4DUuezfP4JJfMUA4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177165;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=3mkAm252KhAAHSa7kRFp14unta+HUesaR4fU7nmEyDw=;
+	b=2IoNfmR6zOzllDQdcWK/Oodvg8QWZ6gbPHJC86BFj17h8hEe+dGLwmYjTQ0i8GU03heF
+	 f8KH5tOGaeaPtNLEUfufeHU/pexEPH2NPkNxFnDkJ4ucYLdksEwV8v3nGw/Itgq4pwPk3
+	 iMRLDhmfsLEMM+1vsDJJUlYt9SmRdwVPIpxwcbyR2nFtObmX4kCgIIz++fRDU9+eHNnJl
+	 7YmfS3eGxHinFsXBKXOk8UE1L70vmQBg6lyEC5nGUwM4BsKvDlrNcRlmCZJq2Z8Rpc/h0
+	 ZIqZV6te1nUol8L4uyhcczbCSD4j5mt/bqqD10LXgzbS5oSyteKA1Yx1yj4DANp5heQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doiiDxvz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=e6E977Ss;
+	arc=none smtp.remote-ip=117.135.210.6
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C713606A31D;
-	Sun, 13 Dec 2026 15:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E78C606A31D;
+	Sun, 13 Dec 2026 15:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E78C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doiiDxvz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BF6E1F00936;
-	Sun, 13 Dec 2026 15:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177104;
-	bh=dR7jOC6aCVxRu7eL+3IqqPUXQ1FhmxCI39NyoOQjulU=;
-	h=From:To:Cc:Subject:Date;
-	b=doiiDxvzybROlDNc55U1V03nrAHC03dZHH//sd3Fdq58RgYdmCueBdzpT2h06Vuwo
-	 aTd1NqnVmAhtletAk7a//ptqf1ZayeQ/TGI7toMfNjoc+nUtukE8+Pq/f0SIv3JmkL
-	 +pVbTRIqPUCTSa1DM3f9uH6++Ni8/agDI+rv3WvqL5G5kL922OxpAzo/149KX11aSC
-	 rAhrfNck8kbyaKiDKdEMJNbCTTHT5jp7JsErxAFe4HEcMco9jTBxMai+uAwQi3XYjT
-	 5cS46CHHkaBNgmfyw+CEEMz7+jncdvSReP9jBcrJVV7vFpCWl4ar+3cejH83W6X2vi
-	 MDC2+u+Qggv3w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH] ALSA: pcm: Constrain period_bytes to an integer
-Date: Sun, 13 Dec 2026 15:51:23 +0000
-Message-ID: <20261213155140.2996081-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=e6E977Ss
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3m
+	kAm252KhAAHSa7kRFp14unta+HUesaR4fU7nmEyDw=; b=e6E977SsDt4drQ8Dke
+	vsIB+9eopdHX06OUXXK7vgFp4s28FNCf2iJ1tAmgjQxZByaHNZK2rkmoQV26mQzF
+	eeQhvLhD0lCufpCmbvPt/zFui2KSoVrpU8pXfI+M2tfAsei6i1m2xKB6Q6ragnFv
+	zB3xQtGdlBPI+AnbzA1kSbVYk=
+Received: from Swin-X1C6.fudan.edu.cn (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3H637vh5r9KCAEw--.3866S2;
+	Sun, 13 Dec 2026 23:51:37 +0800 (CST)
+From: Shao Kaixin <shaokaixin2002@126.com>
+To: Takashi Iwai <tiwai@suse.de>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Zhang Heng <zhangheng@kylinos.cn>,
+	Branislav Klocok <branislav.klocok@orava.sk>,
+	Jeremy Bryan Smith <helamonster@gmail.com>
+Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone hiss on ThinkPad X1 Carbon Gen 6
+Date: Sun, 13 Dec 2026 23:49:15 +0800
+Message-ID: <20261213154915.17804-1-shaokaixin2002@126.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,44 +65,89 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H637vh5r9KCAEw--.3866S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF45XFy8tF1UGr4UWFy7GFg_yoWrWw1Up3
+	y8Ja4rCFs7Ga10yay0ya17Za48Kan7Ga15Ary5t34Sya1Y9F1vyFyvy3yjgF1YkrsYgr17
+	Za1Iqry8ua13ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_5rxUUUUU=
+X-CM-SenderInfo: 5vkd0ypdl0x0asqqjqqrswhudrp/xtbBpwtUO2sevwunyAAA3t
 
-snd_pcm_hw_constraints_init() constrains SNDRV_PCM_HW_PARAM_BUFFER_BYTES
-to an integer, but omits SNDRV_PCM_HW_PARAM_PERIOD_BYTES.  For 4-bit
-formats such as SNDRV_PCM_FORMAT_IMA_ADPCM, drivers that only constrain
-SNDRV_PCM_HW_PARAM_PERIODS can therefore end up with a fractional
-period_bytes where buffer_bytes exceeds periods * period_bytes, causing
-drivers such as virtio-snd to index past their per-period message array.
+Headphones on the ThinkPad X1 Carbon Gen 6 (ALC285, 17aa:225c) hiss
+while a playback stream is active, even with digital silence.
 
-Add an integer constraint for SNDRV_PCM_HW_PARAM_PERIOD_BYTES in
-snd_pcm_hw_constraints_init() alongside BUFFER_BYTES.
+Commit 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to
+Headphone on ThinkPad X1 Carbon 6th") added a PCI quirk that preempts
+the Lenovo pin quirk that writes coefficient 0x36. Commit 715cab5c2b0a
+("ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th") chained
+the entry to ThinkPad ACPI for the LEDs, still skipping that write.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://sashiko.dev/#/bug/linux-55523690-71ca-44ff-a615-2ac0d215ba22
+Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE instead would also
+run alc285_fixup_invalidate_dacs(), forcing speaker and headphone onto
+shared DAC 0x02. With alc285_lenovo_dac_rename() renaming that shared
+control to "Headphone Playback Volume", it dropped to its minimum on
+unplug on this machine and left the internal speakers silent.
+
+Set bit 14 and clear bit 13 of coefficient 0x36 at codec initialization.
+These match the bits used temporarily in alc285_hp_init() and the
+corresponding bits of the pin fixup's 0x57d7, while preserving the other
+bits and separate speaker and headphone DACs.
+
+Across two independent boots on this machine, this masked update kept
+headphone playback quiet before and after S3, and internal speakers
+worked after unplugging the headphones.
+
+Fixes: 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to Headphone on ThinkPad X1 Carbon 6th")
 Cc: stable@vger.kernel.org
-Suggested-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Shao Kaixin <shaokaixin2002@126.com>
 ---
+Changes in v2:
+- Drop redundant codec->core.vendor_id == 0x10ec0285 check in
+  alc285_lenovo_dac_rename() (Takashi Iwai).
+- Link to v1: https://lore.kernel.org/r/20261212224021.55341-1-shaokaixin2002@126.com
 
-v1 => v2:
- - Move the SNDRV_PCM_HW_PARAM_PERIOD_BYTES integer constraint into ALSA
-   PCM core (snd_pcm_hw_constraints_init()) as suggested by Takashi Iwai,
-   replacing the driver-local virtio-snd patch
+Testing notes on ThinkPad X1 Carbon Gen 6 (20KHCTO1WW, ALC285 0x10ec0285,
+PCI SSID 17aa:225c) on mainline c7e6e95444f8 with distro HDA
+early-patching isolated, power_save=1, 45s digital-zero WAV at 20% volume
+(Master -41.25 dB, DAC amp 0x20):
+- Unmodified upstream (2 boots): steady audible hiss on headphones
+  (confirmed pre- and post-S3 on boot 1; pre-S3 on boot 2).
+- Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE and
+  ALC285_FIXUP_LENOVO_HEADPHONE_NOISE (1 boot): headphones quiet, but
+  shared "Headphone Playback Volume" (DAC 0x02) dropped to its minimum
+  (0/0, -65.25 dB) on unplug, leaving internal speakers silent.
+- Exclude DAC 0x03 alone (1 boot): headphone hiss persisted and internal
+  speakers were silent on unplug.
+- Full-word write 0x36 <- 0x57d7 without hiding DAC 0x03 (1 boot): quiet
+  pre- and post-S3, speakers worked.
+- v1 patch with vendor_id check (2 independent boots): quiet pre- and
+  post-S3 across all four 45s intervals; separate Speaker (0x02) and
+  Headphone (0x03) volumes preserved across jack cycles and PipeWire
+  restarts. Mute LEDs worked on boot 1; on boot 2, F4 mic-mute toggling
+  required a one-time KDE mixer intervention before normal F4 LED
+  operation was confirmed manually. COEF 0x36 readback and hardware PC
+  beep stimulus were not separately instrumented on the pure builds.
+  v2 was build-tested and checked via x86-64 disassembly diff against v1.
 
- sound/core/pcm_native.c | 1 +
- 1 file changed, 1 insertion(+)
+The author wrote the fix and ran the listening tests; AI tooling assisted
+with source analysis, test design and automation, and changelog drafting.
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 4f7af9e2d839..eea710ae59fa 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -2683,6 +2683,7 @@ static int snd_pcm_hw_constraints_init(struct snd_pcm_substream *substream)
- 	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_CHANNELS));
- 	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_BUFFER_SIZE));
- 	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_BUFFER_BYTES));
-+	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_PERIOD_BYTES));
- 	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_SAMPLE_BITS));
- 	snd_interval_setinteger(constrs_interval(constrs, SNDRV_PCM_HW_PARAM_FRAME_BITS));
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+ sound/hda/codecs/realtek/alc269.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 522efd599..d4ec3fb3b 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -2743,6 +2743,9 @@ static void alc282_fixup_asus_tx300(struct hda_codec *codec,
+ static void alc285_lenovo_dac_rename(struct hda_codec *codec,
+ 				     const struct hda_fixup *fix, int action)
+ {
++	if (action == HDA_FIXUP_ACT_INIT)
++		alc_update_coef_idx(codec, 0x36, 3 << 13, 1 << 14);
++
+ 	if (action == HDA_FIXUP_ACT_BUILD)
+ 		rename_ctl(codec, "Line Out Playback Volume",
+ 			   "Headphone Playback Volume");
+
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 
