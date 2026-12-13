@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204010;
-	b=2aI0cHW6Ltdj2wWbAp4IQF3EpaHgddIgxPuYyAPCKfZuCNBahAjL0J4ZSWpwZEi4BoQo
-	 GFNhMipfWLNx7IVO2huCqYlVh1MNcQFVlznid7Addr2nkQm89cSKztZBaHeY0h7I8nxSS
-	 wx0iHx1BTKa5RzBjUqcZ1f4T11TNi++nSU5t6bMhxk1pkEYbwo3/pllw1jVM6lAzdyIIY
-	 nVHYIVCO1LQvjqwSjNIvi1xaoAjrdo/elWLiYw5CzF8dkGjvY5RKLwvvX2Oq7Z8ZIFeMi
-	 bbFJ/lFt8/ZId0tblRiOiNE/xtlQlzvDaIbbw2jpYjHFdhyCWxtBI9RU8SYY28fnvLw==
+	t=1797204719;
+	b=a7XJEaCVQBNLzA+JqnXR8PxEzZztPVi8Hw13m6zCLSBblHMEjpjSTVMONud1Q1/z+BUA
+	 1YATe1U3orXT16h8i/BiEfYTjDhJFzm6h8ZcTI9UnPA7H8nixLqtIFi2iuXb5+hG7mVod
+	 dOyxeaRrweOAMq5wvGWEOKBpChqPVY9TT0rBvt+R5MsmUjbc2oKX2fElg9OJIKqVG7Vxb
+	 /LScS7G5HiEsu9Kps0hJHyq9D64sTrw6N4iN0l88iIJCC/ldn8xN80/gpALh/gjtTQzUa
+	 S0y1860AAlTByJNJ9XVJPU0w/0yHiciPguM88x747n913N4yK8kWFI4sem9U/n4sk7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204010;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1LFV5YXQWnZcdgL3/i2HL5mS4ovXCLez5QGrzeD4AU4=;
-	b=HbycNBPp1WfCZwcEDF9RAkA5gJCT4tq6/pywETRYqxwS5pGkAle0C54rXvGAunOu8fu5
-	 xSYZSP7feXjNzuTN66s3H5TdZiMAfYVBmwkBN7FEY2NM6N4ugdVyPSOE+/kuUG5+DdlIf
-	 xfXjBdAEhV75lyxebvxs665T58ih9F4hZeS/nRf6cRa1vcAb+j3Mk1Bvy9XITCvGbavkL
-	 Rd0zjgD2VbI1lluGVtncomHi0kqTSw2QWNfBSumXHGtFJTPbzdPYJtapEibihDgjVFoSj
-	 /ACXAdJDFz+k+7/GgmR6NnDOqa+OKJt920JzyDKooAwPVWrjnN5KfSk2FIOQmh5sqeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204719;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0IlTHuu/dizc/jxMV99XVQne04IlshOgYQ0IxSWQ1jg=;
+	b=vW4WPXVAdhRlmzQDdq588hjR2J34LvS5P0oLJr9cS26v5oMUIQHLbdsG1wEtKlcQCxDE
+	 GSL06ycSqZtww0bwfJCRbk4yXumQMZa2KE1hIRcBtVrfAQzNTn7xV8VNoKkYrytyRb2vr
+	 1/7LBArDNkMd+FcEDaD5p5BCRIypIlr0Or/mErfarYdapEo9Tr8xxsHvm9oFgGmQCm/4r
+	 SNxY8UKiv/xCBYjuiA+wkE7oAYWeCzEfhYnYaSpW3tXBsK7kUxnhlVxbU38Btn7zwVmEi
+	 grNbDmMPR8ANGPvjxVlJn0ehgRkhnxZGm7yG8eSDA5eIFleGMZs8hZ6975l9/ZeZkgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bpVXkkjK;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTyJRZsP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F4F606A31D;
-	Sun, 13 Dec 2026 23:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F4F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296D9606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 23:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bpVXkkjK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1L
-	FV5YXQWnZcdgL3/i2HL5mS4ovXCLez5QGrzeD4AU4=; b=bpVXkkjKFw5qn9ZrtF
-	jUznBztozJXteio7uUQL3WsUcCiex1T7bcWl5j7D2+KlKptS/VkUOjegnoZhp2/V
-	/YBd1bYZbOerjxJmDpNym7FehreA5VpvCN9vv0FBM3JRBLEvlpnkGcxCgdbO5zHP
-	yz0J7A5VEoi83Yt5kUX1JQARQ=
-Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgA3SCcKKB9r5tAvLw--.53320S2;
-	Mon, 14 Dec 2026 07:19:38 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	broonie@kernel.org,
-	srini@kernel.org
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v5 0/2] soc: qcom: apr: let drivers install their callback when ready
-Date: Mon, 14 Dec 2026 07:19:35 +0800
-Message-ID: <20261213231937.8635-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTyJRZsP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62B71F00936;
+	Sun, 13 Dec 2026 23:31:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797204719;
+	bh=0IlTHuu/dizc/jxMV99XVQne04IlshOgYQ0IxSWQ1jg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oTyJRZsP9AnaqNkF2ZsrTtLV8vRQPjwX+xkFC18euqd4hBPLR1I06Zgf0rl+y4bww
+	 OUlAjDOv8UECSsL2iNNEDt9WIissrrR/M46yFYJyE/LScwKsdUrCoa2OPq8S58Czhn
+	 ttHtStfb4CL+oqzQyqdaN4fcnoGZYWmnnm8aSMYR+F6gpO2AeOSLyKl6rzwys4Cd2A
+	 DXD2R0XsbBpkHKubZ+mDwmcj8LBobjSUWkB0HEDXHLWEoOj1lN3r9ugN2hopamowUj
+	 yTzeZmZFcO16QaXMKUGy3sP0Sw0l486oujhWAuo2agqTCUGD54Gp2mG35ZhLaEpZ1B
+	 AWKzid+eQxnYg==
+Message-ID: <sashiko-outbox-267452@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/2] soc: qcom: apr: add a helper to publish the
+ service callback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261213231937.8635-2-zy349931@163.com>
+References: <20261213231937.8635-1-zy349931@163.com>
+ <20261213231937.8635-2-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,39 +61,96 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgA3SCcKKB9r5tAvLw--.53320S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrtrW8AF43CryDtw48Zw1rtFb_yoW8JrW5pF
-	ZI9F98KrykJrWfAw13Jr48GF1Yyr4fJFWUKrn7K34Y93Z8GFyUJry7Za4jkF47XrWktF1j
-	yr1rGry7GrWDCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piCD73UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Quus2sfKAsJwwAA3i
+Date: Sun, 13 Dec 2026 23:31:57 +0000
 
-The APR bus installs a driver's service callback only after its probe
-returns, so a reply to a command sent from probe is dropped.  q6apm sends
-APM_CMD_GET_SPF_STATE from apm_probe() and waits five seconds for the
-reply on every boot.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] soc: qcom: apr: spurious rxwq flush in gpr_set_callback() on
+  NULL callback
+--
 
-Patch 1 adds gpr_set_callback(), which publishes the callback with release
-semantics and drains the receive workqueue when the callback is removed.
-The core uses it for the probe failure and remove paths, and installs the
-driver's callback after a successful probe only when the driver has not
-installed it itself.  Patch 2 makes q6apm install its callback once its
-driver data is in place, before sending the query, and publish the q6apm
-pointer to q6apm_is_adsp_ready() only afterwards.
+commit 680467c43c93cb5b21673da7353d1ebfc9ae22cf
+Author: Yong Zhang <zy349931@163.com>
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the query is answered while the
-driver is probing and the boot no longer waits for the timeout.
+soc: qcom: apr: add a helper to publish the service callback
 
-Yong Zhang (2):
-  soc: qcom: apr: add a helper to publish the service callback
-  ASoC: qcom: q6apm: install the callback once the driver data is ready
+This commit adds gpr_set_callback() so GPR drivers can publish their
+service callback before probe returns, and updates apr_device_probe()
+and apr_device_remove() to install or clear the callback and drain the
+receive workqueue.
 
- drivers/soc/qcom/apr.c       | 47 +++++++++++++++++++++++++++++++++---
- include/linux/soc/qcom/apr.h |  2 ++
- sound/soc/qcom/qdsp6/q6apm.c | 24 +++++++++++++++---
- 3 files changed, 65 insertions(+), 8 deletions(-)
+> diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+> index 028e57bfae1e3..d2b1dd791e353 100644
+> --- a/drivers/soc/qcom/apr.c
+> +++ b/drivers/soc/qcom/apr.c
+> @@ -259,10 +259,33 @@ static int apr_do_rx_callback(struct packet_router =
+*apr, struct apr_rx_buf *abuf
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * gpr_set_callback() - install or remove the service callback
+> + * @gdev: the GPR device
+> + * @cb: the callback, or NULL to remove it
+> + *
+> + * The callback is published with release semantics, so everything the
+> + * driver set up before this call is visible to it.  Passing NULL also
+> + * drains the receive workqueue, so no callback is in flight when the
+> + * function returns.  It must not be called from the callback itself.
+> + */
+> +void gpr_set_callback(gpr_device_t *gdev, gpr_port_cb cb)
+> +{
+> +	struct packet_router *pr =3D dev_get_drvdata(gdev->dev.parent);
+> +
+> +	/* Pairs with the acquire load in gpr_do_rx_callback(). */
+> +	smp_store_release(&gdev->svc.callback, cb);
+> +
+> +	if (!cb)
+> +		flush_workqueue(pr->rxwq);
+> +}
+> +EXPORT_SYMBOL_GPL(gpr_set_callback);
 
--- 
-2.56.1
+[ ... ]
 
+> @@ -345,8 +370,18 @@ static int apr_device_probe(struct device *dev)
+>  	int ret;
+> =20
+>  	ret =3D adrv->probe(adev);
+> -	if (!ret)
+> -		adev->svc.callback =3D adrv->gpr_callback;
+> +	if (ret) {
+> +		/*
+> +		 * The driver may have installed its callback before it failed.
+> +		 * Remove it and drain the receive workqueue before devres
+> +		 * frees the driver data.  The driver core clears the driver
+> +		 * data after devres_release_all().
+> +		 */
+> +		gpr_set_callback(adev, NULL);
+> +	} else if (!READ_ONCE(adev->svc.callback)) {
+> +		/* Drivers that need replies while probing install it earlier. */
+> +		gpr_set_callback(adev, adrv->gpr_callback);
+> +	}
+> =20
+>  	return ret;
+>  }
+
+[Severity: Low]
+Should gpr_set_callback() skip flush_workqueue(pr->rxwq) when
+gdev->svc.callback was already NULL?
+
+APR drivers such as q6core leave adrv->gpr_callback NULL, so every
+successful APR probe hits the else-if branch in apr_device_probe() and
+synchronously flushes pr->rxwq even though apr_do_rx_callback() never
+uses svc->callback.
+
+The same flush happens on every deferred probe that never installed a
+callback, such as prm_probe() returning -EPROBE_DEFER while q6apm is
+actively receiving replies on pr->rxwq.
+
+Using xchg_release() in gpr_set_callback() and flushing only when
+clearing a previously non-NULL callback would avoid these stalls on the
+shared receive workqueue.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213231937.8635=
+-1-zy349931@163.com?part=3D1
