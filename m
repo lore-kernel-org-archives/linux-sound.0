@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182308;
-	b=1yiyNTcqk9DLKRBSHhAU9gk8kuwVl1NlJhYtItGQ4cSGjjJV94zZ623wT/r33ZBoI87W
-	 M20fskzXJ8fnd0D1UqrkWja2ddFmZULHH6Z/ilYD55vvQMxFfGojKnWxDAzIZ7ae3p0cC
-	 Yj2vyL4YcxlvdR/KrjxRXvkSQPDrfJhXEZ8JAGzLXlEgX08QHTdISgbhq982JWCz3AkCl
-	 bKtxpe1PgzM8P4QNS9lGXmwvOthBjAl91YUdiQkwCNN8rqYEQkjViY0WCpk8Siwt4tVXK
-	 mvGLpa6P9aU3PbHg/2J+6LAP3sHGtP4in1FAboK7xQ5ljtGAkI4W4ej/GCdGAkp3Ucg==
+	t=1797182320;
+	b=3AND5SPiNbTG75Zh7Ges0eMGYpFQ6raaD3KPuQ1KSCajevK9SY1+c7oi/VKUXUfktkd2
+	 KleWXqw34K3pWo3dLE9sHq9WcFRSqayXuk3SFYnfthUNsIi6VvugAFGV1sZvSyEqBMYqj
+	 mpoLQ087uVcaevkLQJLpkZh7L1FGOxo9ftS2jLm6ieCTkwCgC63b7sOB/DnGGxpJfiyF5
+	 BKOwL7TVN3T8nBUXYAwPqVsPO/BsKOZs44XRzzj0rFZuJwj1I05xgeFzLn2Pmbz1vH49L
+	 C3+Ay59hpR151YNvf9Wy/epF96X6n/oBeHpcG8oggyIPfJJMks9a9KfX1ifHRY8uyRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182320;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xWOB/LE6+VcNgycS40j3QcZnUH+q2AVkpLMnQ3qWr7c=;
-	b=srdau/0czzd+KImsNu2Ntu3sZ1oe/6P5j1EYQNIzlrscwbhTXa0/nqo0+P7Rx7M64yxl
-	 K+rByhhshO3WtxYwFL9S+UikVmMuco7fG1F7/GkmbMp31saPaJ9CKM/LKW2aTM7m/kVqK
-	 R72aJLYfakEBce00MkQgRRSCT8/xd/VZ8s+Ti32VXj1RebmoSX2Ee44Tt32fVPgzlUAim
-	 yipfNrAVtXjHTwbg3a6uTBp9dVkGzvbsXUh9BNNMSodojYv2K5qDyi/VNCPKTpJztQs1F
-	 TWgZYTl5FryWRw6fMWLtd1Wg9eed5Qmo0YWziWB3QMsVnh7BVGMAw3JPmzQSO/q0JOA==
+	bh=bGZ8ozM3UdRfFAbWOKcWxxEsrzOSXeNLJtl/EMRddRk=;
+	b=KcXmBAm+7FQtEs+mQnBQbknt/7mw3VVVGLdXBlasHl+oZNPf42pFe8SoKWRfuPdUs2mB
+	 QJook4Xw2zyFVECfOm/5YVN+BU6c1mz/z0s0oMaGPYQa02L9qUTGKECZW0+Y516pcowyA
+	 DG2Q8LcnvJNZ3JtUOyERJ7mbnKxGnsmJb+qnOggCKSxK7hwM16uEW89cLLL34uI3nSrdf
+	 viUD19NNSosl2O3FGqKcJCjhQZYicWTIma7D9tZyQHyXv1YvkoFHeJKr/1QnFOlB/18Ik
+	 HL9zVhqoOC94uaoyLdAPDUm2xCJIBWpC/KsmWcZrA+HOM4AXWtKOd1jMvZXqaOfqRKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKkNZo7q;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DFZ2vz78;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A69C606A338;
-	Sun, 13 Dec 2026 17:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A69C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BC4606A32D;
+	Sun, 13 Dec 2026 17:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19BC4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKkNZo7q
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DFZ2vz78
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xW
-	OB/LE6+VcNgycS40j3QcZnUH+q2AVkpLMnQ3qWr7c=; b=YKkNZo7qKsAlol+zyn
-	DJ8gXBaUueVfRnZ4TVv3rcsutkPZQD/Lz7hiWwECJHMPh/wQMlRPr51QSkjJ5opd
-	z8eBqscnKA6osI5wu7PKKrHhDJbb64o59zOKu9fJ0qAnB1PxM+J+Hnl9CsIV03Fk
-	svOWhuENJEpdXx/OzPYN27fO4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bG
+	Z8ozM3UdRfFAbWOKcWxxEsrzOSXeNLJtl/EMRddRk=; b=DFZ2vz78D/YO/H2KYU
+	8QasL7hX4IsK1asnPX7Rq40W6qoYjQOTwTo/mkjMmKM27FsfLTDY3A2bZPwNhsgJ
+	dIUHUtV7SddwpBsk7aWxJosv+nmcMoYKTjU4KQi0TokBRUfsPhter02SX02Ll1Ly
+	1o16WFTL7S1XOtGDJ5pYjt59o=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H8RD0x5r19POOQ--.642S2;
-	Mon, 14 Dec 2026 01:17:56 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAH0JJO0x5rZxGWLg--.37806S2;
+	Mon, 14 Dec 2026 01:18:06 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
 To: broonie@kernel.org,
 	srini@kernel.org
@@ -52,9 +52,9 @@ Cc: lgirdwood@gmail.com,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] ASoC: codecs: wcd938x: handle impedance failures
-Date: Mon, 14 Dec 2026 01:17:55 +0800
-Message-ID: <20261213171755.27030-1-zy349931@163.com>
+Subject: [PATCH v2] ASoC: qcom: q6apm: don't log an expected SPF state timeout
+Date: Mon, 14 Dec 2026 01:18:05 +0800
+Message-ID: <20261213171805.27296-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -66,28 +66,28 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H8RD0x5r19POOQ--.642S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Xry3uF4rur18AF47KF1ftFb_yoWxtryfpa
-	90ka90kryjv3WY934Yy3ykZ347ur4xAF47CayxK3yUJws8Jr95Gr18K3409Fy5tFZ5JryD
-	uFWqqw4kA3W8Ka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRnL0nUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QRobWse00QQ5AAA3+
+X-CM-TRANSID:PygvCgAH0JJO0x5rZxGWLg--.37806S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4xury3ZFy5WF1rJF1fZwb_yoWxXF18pa
+	9Fga98ZrWkWayS9ryfWFWUCr43tr1xtwsrJr1v9ay0kwnIqrn8Gw1UAw1jk3W3ur9xKr4f
+	WFyqqFn8Cw1DJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_AwI9UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g9qb2se008fbQAA37
 
-When the impedance ramp does not complete, c1 or x1 is zero and the
-measurement helper leaves zdet at 0.  calc_impedance() then treats that
-as a valid, very low impedance and can report a mono headphone even
-though nothing is plugged.
+APM_CMD_GET_SPF_STATE is also used as a DSP readiness check.  prm_probe()
+sends it and defers when the DSP is not ready; apm_probe() calls it as
+well but ignores the result.  While the DSP is still booting the query
+times out, which is expected and not actionable, but it is logged as an
+error on every boot:
 
-Make the measurement helper report whether a valid impedance was
-obtained and abort the classification on failure, leaving the plug type
-unchanged.  Keep one warning for the failure instead of one error per
-ramp.
+  qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
 
-Tested on the Xiaomi Pad 6S Pro (sm8550), which has no 3.5mm jack and
-therefore hits this path on every boot: four errors become one warning
-and the jack is no longer classified as mono.  Injected 32 ohm values
-still classify as stereo, and injected floating values are reported as
-an invalid or extension cable.
+Add audioreach_send_cmd_sync_may_timeout(), which logs the timeout at
+debug level, and use it for the SPF state query.  The existing helper and
+all other call sites are unchanged.  The five second wait is kept; a
+delay before the query was tried and did not help.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and audio
+playback and capture still work.
 
 This change was developed with AI assistance: the analysis, initial patch
 text and the device testing were done with an AI coding assistant, and the
@@ -95,156 +95,138 @@ submitter reviewed the result and takes responsibility for it.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- sound/soc/codecs/wcd938x.c | 59 +++++++++++++++++++++++++++-----------
- 1 file changed, 42 insertions(+), 17 deletions(-)
+ sound/soc/qcom/qdsp6/audioreach.c | 35 ++++++++++++++++++++++++++-----
+ sound/soc/qcom/qdsp6/audioreach.h |  5 +++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 22 ++++++++++++++++---
+ 3 files changed, 54 insertions(+), 8 deletions(-)
 
-diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
-index 1c4833584..6086caccf 100644
---- a/sound/soc/codecs/wcd938x.c
-+++ b/sound/soc/codecs/wcd938x.c
-@@ -2060,9 +2060,9 @@ static int wcd938x_mbhc_micb_ctrl_threshold_mic(struct snd_soc_component *compon
- 	return wcd938x_mbhc_micb_adjust_voltage(component, micb_mv, MIC_BIAS_2);
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index b682a6a7e..8ca36201f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
  }
+ EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
  
--static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
--						s16 *d1_a, u16 noff,
--						int32_t *zdet)
-+static bool wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
-+					   s16 *d1_a, u16 noff,
-+					   int32_t *zdet)
+-int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+-			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+-			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+-			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++static int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++					   struct gpr_ibasic_rsp_result_t *result,
++					   struct mutex *cmd_lock, gpr_port_t *port,
++					   wait_queue_head_t *cmd_wait,
++					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
++					   bool silent_timeout)
  {
- 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
- 	int i;
-@@ -2070,6 +2070,7 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
- 	s16 c1;
- 	s32 x1, d1;
- 	int32_t denom;
-+	bool valid = false;
- 	static const int minCode_param[] = {
- 		3277, 1639, 820, 410, 205, 103, 52, 26
- 	};
-@@ -2091,16 +2092,19 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
- 		usleep_range(5000, 5050);
  
- 	if (!c1 || !x1) {
--		dev_err(component->dev, "Impedance detect ramp error, c1=%d, x1=0x%x\n",
--			c1, x1);
-+		dev_warn(component->dev, "Impedance ramp failed, c1=%d, x1=0x%x\n",
-+			 c1, x1);
- 		goto ramp_down;
- 	}
- 	d1 = d1_a[c1];
- 	denom = (x1 * d1) - (1 << (14 - noff));
--	if (denom > 0)
-+	if (denom > 0) {
- 		*zdet = (WCD938X_MBHC_ZDET_CONST * 1000) / denom;
--	else if (x1 < minCode_param[noff])
-+		valid = true;
-+	} else if (x1 < minCode_param[noff]) {
- 		*zdet = WCD938X_ZDET_FLOATING_IMPEDANCE;
-+		valid = true;
-+	}
+ 	struct gpr_hdr *hdr = &pkt->hdr;
+@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
  
- 	dev_dbg(component->dev, "%s: d1=%d, c1=%d, x1=0x%x, z_val=%d (milliohm)\n",
- 		__func__, d1, c1, x1, *zdet);
-@@ -2118,14 +2122,17 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
- 		if (i == WCD938X_ZDET_NUM_MEASUREMENTS)
- 			break;
- 	}
-+
-+	return valid;
+ 	if (!rc) {
+-		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		if (silent_timeout)
++			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		else
++			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
+ 		rc = -ETIMEDOUT;
+ 	} else if (result->status > 0) {
+ 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
+@@ -634,8 +639,28 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 	mutex_unlock(cmd_lock);
+ 	return rc;
  }
++
++int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
++			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
++			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
++			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode, false);
++}
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
  
--static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
--				 struct wcd938x_mbhc_zdet_param *zdet_param,
--				 int32_t *zl, int32_t *zr, s16 *d1_a)
-+static bool wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
-+				   struct wcd938x_mbhc_zdet_param *zdet_param,
-+				   int32_t *zl, int32_t *zr, s16 *d1_a)
++int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_t *gdev,
++					 struct gpr_ibasic_rsp_result_t *result,
++					 struct mutex *cmd_lock, gpr_port_t *port,
++					 wait_queue_head_t *cmd_wait,
++					 struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode, true);
++}
++EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync_may_timeout);
++
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode)
  {
- 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
- 	int32_t zdet = 0;
-+	bool ok = true;
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 587f14ce7..4e3415d0b 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1030,6 +1030,11 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 			     struct mutex *cmd_lock, gpr_port_t *port,
+ 			     wait_queue_head_t *cmd_wait,
+ 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
++int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_t *gdev,
++					 struct gpr_ibasic_rsp_result_t *result,
++					 struct mutex *cmd_lock, gpr_port_t *port,
++					 wait_queue_head_t *cmd_wait,
++					 struct gpr_pkt *pkt, uint32_t rsp_opcode);
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
+ 				   struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..e8a042781 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,17 +29,29 @@ struct apm_graph_mgmt_cmd {
  
- 	snd_soc_component_write_field(component, WCD938X_MBHC_NEW_ZDET_ANA_CTL,
- 				WCD938X_ZDET_MAXV_CTL_MASK, zdet_param->ldo_ctl);
-@@ -2147,7 +2154,8 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
- 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x80);
- 	dev_dbg(component->dev, "%s: ramp for HPH_L, noff = %d\n",
- 		__func__, zdet_param->noff);
--	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
-+	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
-+					     &zdet);
- 	regmap_update_bits(wcd938x->regmap,
- 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x00);
+ static struct q6apm *g_apm;
  
-@@ -2155,17 +2163,20 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+-int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+-			uint32_t rsp_opcode)
++static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
++				      u32 rsp_opcode, bool may_timeout)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
  
- z_right:
- 	if (!zr)
--		return;
-+		return ok;
- 	/* Start impedance measurement for HPH_R */
- 	regmap_update_bits(wcd938x->regmap,
- 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x40);
- 	dev_dbg(component->dev, "%s: ramp for HPH_R, noff = %d\n",
- 		__func__, zdet_param->noff);
--	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
-+	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
-+					     &zdet);
- 	regmap_update_bits(wcd938x->regmap,
- 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x00);
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
  
- 	*zr = zdet;
++	if (may_timeout)
++		return audioreach_send_cmd_sync_may_timeout(&gdev->dev, gdev,
++							   &apm->result, &apm->lock,
++							   NULL, &apm->wait, pkt,
++							   rsp_opcode);
 +
-+	return ok;
+ 	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+ 					NULL, &apm->wait, pkt, rsp_opcode);
  }
  
- static void wcd938x_wcd_mbhc_qfuse_cal(struct snd_soc_component *component,
-@@ -2243,7 +2254,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
- 	/* First get impedance on Left */
- 	d1 = d1_a[1];
- 	zdet_param_ptr = &zdet_param[1];
--	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
-+	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1)) {
-+		dev_warn(component->dev,
-+			 "impedance measurement failed, leaving plug type unchanged\n");
-+		*zl = WCD938X_ZDET_FLOATING_IMPEDANCE;
-+		*zr = WCD938X_ZDET_FLOATING_IMPEDANCE;
-+		goto zdet_complete;
-+	}
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
++			uint32_t rsp_opcode)
++{
++	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
++}
++
+ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
+ {
+ 	struct audioreach_graph_info *info;
+@@ -149,7 +161,11 @@ static int q6apm_get_apm_state(struct q6apm *apm)
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
  
- 	if (!WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1L))
- 		goto left_ch_impedance;
-@@ -2276,7 +2293,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
- 		__func__, *zl);
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
++	/*
++	 * This query also serves as a DSP readiness check, and the DSP may
++	 * still be booting when it is sent; a timeout here is expected.
++	 */
++	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, true);
  
- 	/* Start of right impedance ramp and calculation */
--	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1);
-+	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1)) {
-+		dev_warn(component->dev,
-+			 "impedance measurement failed, leaving plug type unchanged\n");
-+		*zl = WCD938X_ZDET_FLOATING_IMPEDANCE;
-+		*zr = WCD938X_ZDET_FLOATING_IMPEDANCE;
-+		goto zdet_complete;
-+	}
- 	if (WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1R)) {
- 		if (((z1R > WCD938X_ZDET_VAL_1200) &&
- 			(zdet_param_ptr->noff == 0x6)) ||
-@@ -2330,9 +2353,11 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
- 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
- 				      WCD938X_HPHPA_GND_R_MASK, 1);
- 	if (*zl < (WCD938X_ZDET_VAL_32/1000))
--		wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls, NULL, d1);
-+		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls,
-+					     NULL, d1);
- 	else
--		wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls, NULL, d1);
-+		(void)wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls,
-+					     NULL, d1);
- 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
- 				      WCD938X_HPHPA_GND_R_MASK, 0);
- 	snd_soc_component_write_field(component, WCD938X_HPH_R_ATEST,
+ 	return apm->state;
+ }
 -- 
 2.56.1
 
