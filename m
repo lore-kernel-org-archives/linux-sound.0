@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182994;
-	b=gybalxB3FBEJq+b/S+CZOK6UfnwZnspdxADDbI2YWNge5AwvGQj7S86pC362T/jWqSJE
-	 gFGvYkwVW1M83RVKIGlQFwDms6qi8UvyRvqC/rYhJjORmEwqYO6EsHZs7ydB3g98ha2md
-	 KlXG2tYYwZoHkW5rOrDAtv3W+lHpUFZft+sA3Rt0ULiFpjEgSKaLR/RHbS+p9tmu4atb2
-	 PGb6ktnFvq4iTxJEryBoe+UcV2r7LSJMhmzOKAARaxUfzlQ2CGo9nQosXQ1ZlDdoILyJh
-	 O1ofVlH9PQTlQQiMh2lmiNHmdmiC9SbKOgX8G2uKlS8ikeBUfPoYA4ScJamuTfFvSSA==
+	t=1797184206;
+	b=fw5k8OD7tNRcqhNb26jVvgMGXHBU7qDahaNJhl9WI6JmekdHw0sDdrxbGYXNXFx+yaoC
+	 xS9W0dHUNwWuk3/f1+DgYnaXj6A3drxIyFLafxwlQ+dxu7RJxSeVE3ZMiPvsj/19sQN00
+	 jnv6iN9d2MHkqeZWmR2yps9rFNT9ExjwlpC65kxE2XH4vtaUG242FJebp7KgL50fcPEWS
+	 tjs5osdQQy5ZOoqsUdSACH19FnOLcTu1izkJjmdsTW/hw0Tmq6cBS7BSQebbmbct4hajo
+	 TsBcyP8RlfJFBJKc+YK/H6Oo0qhmnDr2AcR2kmu005haXdseUPlyx+NPHf5f/HyN1Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182994;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X/q3QgTiuxG63MVJuRprpieyngS9k3Zw11BfI1SvUBk=;
-	b=c/tCVNamlvgdm+y2s22o1fIDHSln270JPaQmIGq38PczrdXUFhV1JfgweQ88+0PBNVGf
-	 sP5f5O661DW/l23PjTYqttDCF3wwT91yTJIB3l3Rwu8Iy78EdQwBWrfu7MPnKVZstGUF5
-	 rmvdpv67hYW8X/d2mcntszv0t72U0U6zfRDK05OSoIrtBIcSsVVmOHKQSS2RDw0mcMIlU
-	 MuoaxSZdMtLiLemQfPNKn0NK6mH4Qpi8BYh0EvV5V4J+3C97f2+awIicbZubfvqFEAVLE
-	 pTgZjMcqcB4vYQL8oLMjhj9JDwtLS/UfTCtL5dZhjdKBZweCEuTeaiv1wxU2c1SebpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184206;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
+	b=vJkGbuDJRbvC9geGJ1D1VGONe7dL8onGdjygux8OOVXW9jCV/PXhWZYXQqnySsvS0hTO
+	 CsoUrMidlwr2d8KwO63TkghCt0Uv+U2Z+4IpoRyffG+rJ/1Lg6aWFGTQumNfdOGT9KpJz
+	 S1NQ7a1xzdg3415OO2LD3sEESjC+m1d4Kql42c1ud2628vPNpSL3sXOt5IsQoSqhJ7qda
+	 TCDYf+EmPwNiH/uhmFtZd8Jfe6KzAKpe1FvsM3t29feva0AEEyDi2h02qxKEv+NDCcTG1
+	 co14HxIkkPqv0y6XuQbmd3QElpYVQMuNDb7YZbokqiqwm414c4gpo0sG4LStaGZtp7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjgOz+gV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/dvgZhp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C040606A31D
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37084606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjgOz+gV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9531F1F01562;
-	Sun, 13 Dec 2026 17:29:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/dvgZhp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFD71F01563
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182993;
-	bh=X/q3QgTiuxG63MVJuRprpieyngS9k3Zw11BfI1SvUBk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XjgOz+gV0vkxol1FxF0K4LOs12agpqFk02ixfSAMCWIP86mgxPraaqnN5KcU7sOEZ
-	 VehnZF8DjIex9gX7caDc/wSeS70cVmvMTjeG9t2sT3S5Vw2H1DBHHtxr+AP/dvzZs+
-	 rUgtH0RitR8yFYvVLW1/LDoOVMJCJ4BBkNVedUVRH77XgA25hADi7M7qEIjIWpKwpG
-	 lVqFSX/KSODPtZih2eUhf4zk3Ts1BCjbVtimezwhOf6eS+a3xRiVVTm0jC4GRPeiV4
-	 p0qOMdK6C8vB1klHRM8wFhI0Uc33k7j08n+ZgpBdOOkUn54rfsakc1bIH3Mzhxdr+T
-	 js6MuJG+1QYew==
-Message-ID: <sashiko-outbox-267083@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: qcom: q6apm: don't log an expected SPF state
- timeout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261213171805.27296-1-zy349931@163.com>
-References: <20261213171805.27296-1-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797184205;
+	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=W/dvgZhp5Awpvqb9QdXQRdYoaPBT2ep4t/b3OoKQig9079RjQxAS/QUT8BAr5/TNZ
+	 kvAWgurkhpbZbg+RhcVxWDIyjv1GOjZvJD9/iGVbfms2Q8Vxoa26xqlBCFrei3oRLh
+	 JjPNdYsK2XfcJOhV1RjaQvpUuXMlCUsnYYiFx9V8ciTdGBCmNrDys2cXnf2pehCeP/
+	 CGchZ4WMpWBgO3efpJ2A/sNv7Yy5lpNya/KpgUIDe+HuBkxCrH9aR+mYb8VfEujTHQ
+	 fojxUO2o+silXETJSZV972YIaLtJpLp1F1zndCTag1QZOn0/54jppEkUpgAVXAFoYI
+	 OVe1zs0YmBFIA==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so1666865e87.2
+        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 09:50:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGqo5oPDTGCEOcaZGrd5lAQ3JGkk7yPum+899/HzoCLVIMgAC/zn6gE+zpjE6oxX2/aqnG+gzT+NEB6Xw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4B74WrWkcXfFUn8s4Yp1+puqhRvDJ1IfDoZcxdsKm0+aZAwSt
+	aa8GQ1Aq86L0VDL688sFvdZlP0uW9Jo0t1yIdxdMrz660ngJ5m7Fy6Gv0ndnJ8pRvgCkghguhwh
+	3GIXn4PppoXJFBxou5VlvDxtOZ5A9VRA=
+X-Received: by 2002:a05:6512:3988:b0:5c4:fead:5f44 with SMTP id
+ 2adb3069b0e04-5c51897d2a9mr803417e87.57.1797184204701; Sun, 13 Dec 2026
+ 09:50:04 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,122 +59,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:29:51 +0000
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 13 Dec 2026 18:49:52 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+X-Gm-Features: Aa3M54pBdl9smWHiW3OlXOWjpjz4J6j3sfxL48ZyrOAjWYafW2owQfghjacFUYU
+Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Andrew Lunn <andrew@lunn.ch>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
+	=?UTF-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>, 
+	Jude Gyimah <jude.gyimah87@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	"Borislav Petkov (AMD)" <bp@alien8.de>, Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
+	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, 
+	linux-doc@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: qcom: q6apm: masks apm_probe() callback-order timeout
-  as boot delay
-- [Low] ASoC: qcom: audioreach: unnecessary EXPORT_SYMBOL_GPL and
-  wrapper duplication
---
+On Sat, Dec 12, 2026 at 11:03=E2=80=AFAM Ethan Nelson-Moore
+<enelsonmoore@gmail.com> wrote:
 
-commit 20c0d73faa90c57825d793697af12dcc288caeaf
-Author: Yong Zhang <zy349931@163.com>
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-ASoC: qcom: q6apm: don't log an expected SPF state timeout
+I have one of those USB adapters that I used with a Wingman Extreme
+joystick for MAME.
 
-This commit adds audioreach_send_cmd_sync_may_timeout() to log command
-timeouts at debug level instead of error level, and uses it in
-q6apm_get_apm_state() for APM_CMD_GET_SPF_STATE queries.
+It *still* requires very tiresome calibration every time I use it...
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index d439e2ba3ae0a..7a425e47333d6 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+So the above seems to give the impression that a USB adapter
+solves some problems related to "analog" joysticks, they don't
+really, the only problem they solve is to make it a HID USB
+device class problem.
 
-[ ... ]
+But that is indeed nicer than trying to use a gameport.
 
-> @@ -618,8 +623,28 @@ int audioreach_send_cmd_sync(struct device *dev, gpr=
-_device_t *gdev,
->  	mutex_unlock(cmd_lock);
->  	return rc;
->  }
-> +
-> +int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
-> +			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
-> +			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
-> +			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-> +{
-> +	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, por=
-t,
-> +					       cmd_wait, pkt, rsp_opcode, false);
-> +}
->  EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
-> =20
-> +int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_=
-t *gdev,
-> +					 struct gpr_ibasic_rsp_result_t *result,
-> +					 struct mutex *cmd_lock, gpr_port_t *port,
-> +					 wait_queue_head_t *cmd_wait,
-> +					 struct gpr_pkt *pkt, uint32_t rsp_opcode)
-> +{
-> +	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, por=
-t,
-> +					       cmd_wait, pkt, rsp_opcode, true);
-> +}
-> +EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync_may_timeout);
-
-[Severity: Low]
-Does audioreach_send_cmd_sync_may_timeout() need to be exported with
-EXPORT_SYMBOL_GPL()?
-
-Its only caller is q6apm_send_cmd_sync_common() in q6apm.c, which is
-linked into the same snd-q6apm module.
-
-Making the common helper an internal cross-file function and passing
-may_timeout directly would avoid both the unused export and the
-duplicated 8-argument call in q6apm_send_cmd_sync_common().
-
-[ ... ]
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 4cb597d737b16..e8a0427814b6a 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-
-[ ... ]
-
-> @@ -149,7 +161,11 @@ static int q6apm_get_apm_state(struct q6apm *apm)
->  	if (IS_ERR(pkt))
->  		return PTR_ERR(pkt);
-> =20
-> -	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
-> +	/*
-> +	 * This query also serves as a DSP readiness check, and the DSP may
-> +	 * still be booting when it is sent; a timeout here is expected.
-> +	 */
-> +	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, true);
-> =20
->  	return apm->state;
->  }
-
-[Severity: Medium]
-Does this mask a callback-ordering bug in apr_device_probe() rather than
-an expected DSP boot delay?
-
-apr_device_probe() installs adev->svc.callback only after adrv->probe()
-returns:
-
-drivers/soc/qcom/apr.c:apr_device_probe() {
-	...
-	ret =3D adrv->probe(adev);
-	if (!ret)
-		adev->svc.callback =3D adrv->gpr_callback;
-	...
-}
-
-Because apm_probe() calls q6apm_get_apm_state() synchronously before
-returning, adev->svc.callback is NULL while it waits, so
-gpr_do_rx_callback() silently drops the reply even if the DSP is already
-up.  That causes a 5-second boot stall and explains why a delay failed.
-
-Commit ef7062864c05 ("ASoC: qcom: q6apm: Guard callbacks until probe
-data is ready") already prepared for registering adev->svc.callback
-before adrv->probe().  Silencing this log leaves the stall unfixed and
-also hides real post-probe DSP timeouts in prm_probe().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213171805.2729=
-6-1-zy349931@163.com?part=3D1
+Yours,
+Linus Walleij
