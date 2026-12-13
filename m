@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184206;
-	b=fw5k8OD7tNRcqhNb26jVvgMGXHBU7qDahaNJhl9WI6JmekdHw0sDdrxbGYXNXFx+yaoC
-	 xS9W0dHUNwWuk3/f1+DgYnaXj6A3drxIyFLafxwlQ+dxu7RJxSeVE3ZMiPvsj/19sQN00
-	 jnv6iN9d2MHkqeZWmR2yps9rFNT9ExjwlpC65kxE2XH4vtaUG242FJebp7KgL50fcPEWS
-	 tjs5osdQQy5ZOoqsUdSACH19FnOLcTu1izkJjmdsTW/hw0Tmq6cBS7BSQebbmbct4hajo
-	 TsBcyP8RlfJFBJKc+YK/H6Oo0qhmnDr2AcR2kmu005haXdseUPlyx+NPHf5f/HyN1Jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184206;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
-	b=vJkGbuDJRbvC9geGJ1D1VGONe7dL8onGdjygux8OOVXW9jCV/PXhWZYXQqnySsvS0hTO
-	 CsoUrMidlwr2d8KwO63TkghCt0Uv+U2Z+4IpoRyffG+rJ/1Lg6aWFGTQumNfdOGT9KpJz
-	 S1NQ7a1xzdg3415OO2LD3sEESjC+m1d4Kql42c1ud2628vPNpSL3sXOt5IsQoSqhJ7qda
-	 TCDYf+EmPwNiH/uhmFtZd8Jfe6KzAKpe1FvsM3t29feva0AEEyDi2h02qxKEv+NDCcTG1
-	 co14HxIkkPqv0y6XuQbmd3QElpYVQMuNDb7YZbokqiqwm414c4gpo0sG4LStaGZtp7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/dvgZhp";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797187101;
+	b=GXIgug7O9gTyRe6WLD4two+zsl9HMCnkQ8oDkASG6bhbrSNzYYPjI6jYRMD44gqHZmJY
+	 FNk9eUtvO2Fi1s7ZKBhfuHhDtOM8WGPyTfDO/w5gl9Ck2se8PU7jvsN3WmSKy2dKvtvAs
+	 er2VpY6ENxTup92F19UTNm+bTb2j5MphUtIo3eRBrmd7JrI5CWKtRTLdr93g04eHeazPF
+	 H6nuGMMho5wzuKI2b5hacbt7lqKJAA/nKVlwm+Nt6O+KFX7lfaddd8EPG/0uJjdFC/X2Z
+	 urwqP0r2+BlZxGlbffsgYkkViLYTLxse4ABkeDjbkTNh1U7UHUeuUwK09GdtBTUXAFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187101;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
+	b=Hx56cW//b9ANQs6C0FOgNAhxX0LQhWigXlpzrC/n/goGYIJo/5tAxBqttfm3C6lvMTVC
+	 vcTddnzhd9ctjiwrCe0WuH9x3SLutWKdBR6J2vdXaB7av3Y914bDzohc+9nQZh9UZE4Jt
+	 Su4r6HKBSaIeS7I5qkC1VW9qbpOdNzwf9XBoreNdRChQ6XCbvJ5u7DYuRg+5AeuGT4b26
+	 Z6Zsf3Uy9+g1G094l77bquLpjkkHd0XoOoFX+C8tQt6QEyz2DFGge/f023viEFAHz2Xup
+	 KqlpwGb1SrFkZXSO3YhrBqmGZBoFVwxnkJFiadBB3xYxyUgosVqVqM7eMtB/ilVSuYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hphPKLZK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37084606A31D
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3807D606A33A;
+	Sun, 13 Dec 2026 18:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/dvgZhp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFD71F01563
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 17:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hphPKLZK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797187101;
+	b=grC0sG0RkWy7EFPmLPVzOJX2ngV6zJqJOQyosysRSqHs9Vql1o83OOy+nw0Jw+oxy9cs
+	 VAiH4GDHYYa8EJ24gEcos+oKS7udWsNKUO3XbCzEHls50hfVmBrTG6LBo8in31LmYTc7W
+	 02sZTnsp0Q+MmexpXcAoauYm+r0f7XQ2peATq1Bb+iwLp3diKhc4yjkUMmNf5QcfdQ0HJ
+	 XknZez+CWcZMsA2vfroyGSz6PktRq9FhwE0BT6BTz8AMlhZ96kiR2mBKq2SfF9wnllu2q
+	 DgeZv8mFQpmna5H5jEgchYBI+oQNybhZ4nqT/bqmWTPvVx7oYT4CJ0qFfJIjyFrRoyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797187101;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
+	b=qIR52wCvDgXvysazvmWWLur0QsInZEQZ4W7goIYFKrEuQ/5uOgQernXI73NSh7yCjEvI
+	 EiPHCkCXfdfVZ4g5j9RVlVmKKg36xF7r27Abtv2TLwsjqfa/TXxBSQLIOp2SNXnxuy7uv
+	 a75kubUO9T99Bs4S7oPXG7SgpZpnTkwI99eHj/5gsttTbo6xU7CPdEwEFvtN6wS6UPD3J
+	 pjTvBp6iOjCWBlwQ3cLwZL32OEypRaAufld1+99L1+evlkKBsffjrhI5VysrSskSew8ct
+	 zgaVTYPgkF7lUHKjPrnRlBldvY5asmvpcw2gYgwERvLFo/YIzMi1EzDQsNfi3tmltTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C71F1F01562;
+	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184205;
-	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W/dvgZhp5Awpvqb9QdXQRdYoaPBT2ep4t/b3OoKQig9079RjQxAS/QUT8BAr5/TNZ
-	 kvAWgurkhpbZbg+RhcVxWDIyjv1GOjZvJD9/iGVbfms2Q8Vxoa26xqlBCFrei3oRLh
-	 JjPNdYsK2XfcJOhV1RjaQvpUuXMlCUsnYYiFx9V8ciTdGBCmNrDys2cXnf2pehCeP/
-	 CGchZ4WMpWBgO3efpJ2A/sNv7Yy5lpNya/KpgUIDe+HuBkxCrH9aR+mYb8VfEujTHQ
-	 fojxUO2o+silXETJSZV972YIaLtJpLp1F1zndCTag1QZOn0/54jppEkUpgAVXAFoYI
-	 OVe1zs0YmBFIA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so1666865e87.2
-        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 09:50:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGqo5oPDTGCEOcaZGrd5lAQ3JGkk7yPum+899/HzoCLVIMgAC/zn6gE+zpjE6oxX2/aqnG+gzT+NEB6Xw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4B74WrWkcXfFUn8s4Yp1+puqhRvDJ1IfDoZcxdsKm0+aZAwSt
-	aa8GQ1Aq86L0VDL688sFvdZlP0uW9Jo0t1yIdxdMrz660ngJ5m7Fy6Gv0ndnJ8pRvgCkghguhwh
-	3GIXn4PppoXJFBxou5VlvDxtOZ5A9VRA=
-X-Received: by 2002:a05:6512:3988:b0:5c4:fead:5f44 with SMTP id
- 2adb3069b0e04-5c51897d2a9mr803417e87.57.1797184204701; Sun, 13 Dec 2026
- 09:50:04 -0800 (PST)
+	s=k20260515; t=1797187100;
+	bh=9jIHSdOZc8H5WL2CX3IeTFewi9tKgy8xTMGqHD4GCk0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hphPKLZKZnd4h9FzFpsRAuoYCBNxHUt6MEF7tMTy5UsBxE70jdvugUAQFJcVgaFNG
+	 uOuVftQFx58bOtQC0yiiY2Igg4qdxH5OUym1vjwqzqqnvCXzCKLDNemDxIbXpe65gP
+	 rcL3TmOfK0U+gaqCUFqO9lxfYuWvinMefJ91xrUQIJOciVc0YEh3y0VUDs78eL9oTi
+	 gkVmnQDLMEEGNY7592bpSgaV3p5PiHeRhDklTfRv1A0iObhiMzBNKcMhro9umByjen
+	 IHxMPAH5BfVsu1ELMHaCI1HpRS5R95vnb2r9NP1k6XkSgmCCxaJFDFufoVwO+jRvLd
+	 qfGvxumuON2+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D23D05365C;
+	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sun, 13 Dec 2026 19:38:14 +0100
+Subject: [PATCH 3/4] ASoC: qcom: sdm845: Extract sdm845_slim_port_setup()
+ helper
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,62 +83,176 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 18:49:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-X-Gm-Features: Aa3M54pBdl9smWHiW3OlXOWjpjz4J6j3sfxL48ZyrOAjWYafW2owQfghjacFUYU
-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Andrew Lunn <andrew@lunn.ch>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
-	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
-	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
-	=?UTF-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>, 
-	Jude Gyimah <jude.gyimah87@gmail.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	"Borislav Petkov (AMD)" <bp@alien8.de>, Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
-	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, 
-	linux-doc@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-wcd-mbhc-no-jack-v1-3-40a3cda068d0@ixit.cz>
+References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4297; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=4qXaDjxfaKC96zVqMfgXNIMKrJ7C7VPvxH/UYP83muU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHuYZ6xjWBGVtNTrudSF79AiDl6qf1hvssIMyD
+ 6i6rtLBPiiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax7mGQAKCRBgAj/E00kg
+ cmjZD/9Gq2qEE1cceJN9EwQNHFJZxYA14qoLnWicVsg74zGBO67quz52W2pMKir7PJcvmecIwIa
+ /1Lb3CdweqTAwb6AtdbFcpSDvbaIS1G6tchUhVZ5YzFCXC1e1wo8oVC+iarzn6EnA1vRG63TEEh
+ 3ciJfB+AyuVEyg3ilod6z2awc905Npma9QJKdwwbSZ/QlPt4PGEDoaqmsx2XgmKLaKYaBtind1W
+ vUEyMxVnXbDw5a1zrGDBQOp5MPXozcrx84jikV+UDWfBryVRvbUKMJWWsKeGvCLKf0+bLVmzJ+q
+ OFkBNAUHurQR2jbdNcmVn9Tk4LkyIjKgksYzzfSgAifVDDDH0ij7nhY5XIEhoK0bxS/sFPKKBOc
+ xnupIBujgXZfH1zzVsAvZfxPyJr8ASSbVZKA7izP2l7aXZPjasZCYpqxeX+5XKXUV2RsJ7eCb7m
+ NT8xMHh6BqdvVqjQ4DRDbEAVwhujg/2M82yVh/nDW9dhBI8vqT5GAwWe+23mXofxGCu94arMFCH
+ O4GTLwfWigGM0zzkMz2UeAebayBPsJSWPBEmFLr9vFLXzrIvkCdY4socZYz9kFlQcTjQKZaGpPH
+ om6vQc1zy0/+yYm1QVfGSpCSrZC3r+fMsrtOdwzGvSnXWOCVzJaXCoqvPdtMm1IKaN+7jJ3OIBJ
+ qU35MmHzO0NtIxQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 11:03=E2=80=AFAM Ethan Nelson-Moore
-<enelsonmoore@gmail.com> wrote:
+From: David Heidelberg <david@ixit.cz>
 
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
+Extract the one-time SLIMbus channel map and sysclk setup from
+sdm845_dai_init() into a dedicated sdm845_slim_port_setup() helper in
+preparation for detaching SLIMbus port configuration from headset jack
+attachment.
 
-I have one of those USB adapters that I used with a Wingman Extreme
-joystick for MAME.
+No functional change, thou this is a prerequisite for a follow-up fix.
 
-It *still* requires very tiresome calibration every time I use it...
+Cc: stable@vger.kernel.org
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ sound/soc/qcom/sdm845.c | 61 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 22 deletions(-)
 
-So the above seems to give the impression that a USB adapter
-solves some problems related to "analog" joysticks, they don't
-really, the only problem they solve is to make it a HID USB
-device class problem.
+diff --git a/sound/soc/qcom/sdm845.c b/sound/soc/qcom/sdm845.c
+index d5f417566f68f..1da049a4a9486 100644
+--- a/sound/soc/qcom/sdm845.c
++++ b/sound/soc/qcom/sdm845.c
+@@ -262,36 +262,63 @@ static int sdm845_jack_init(struct snd_soc_card *card,
+ 	snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+ 	snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+ 	snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+ 	pdata->jack_setup = true;
+ 
+ 	return 0;
+ }
+ 
+-static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
++static int sdm845_slim_port_setup(struct snd_soc_pcm_runtime *rtd,
++				  struct sdm845_snd_data *pdata)
+ {
+-	struct snd_soc_component *component;
+-	struct snd_soc_card *card = rtd->card;
+-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+-	struct sdm845_snd_data *pdata = snd_soc_card_get_drvdata(card);
+-	struct snd_soc_dai_link *link = rtd->dai_link;
+-	struct snd_jack *jack;
+ 	/*
+ 	 * Codec SLIMBUS configuration
+ 	 * RX1, RX2, RX3, RX4, RX5, RX6, RX7, RX8, RX9, RX10, RX11, RX12, RX13
+ 	 * TX1, TX2, TX3, TX4, TX5, TX6, TX7, TX8, TX9, TX10, TX11, TX12, TX13
+ 	 * TX14, TX15, TX16
+ 	 */
+ 	unsigned int rx_ch[SLIM_MAX_RX_PORTS] = {144, 145, 146, 147, 148, 149,
+ 					150, 151, 152, 153, 154, 155, 156};
+ 	unsigned int tx_ch[SLIM_MAX_TX_PORTS] = {128, 129, 130, 131, 132, 133,
+ 					    134, 135, 136, 137, 138, 139,
+ 					    140, 141, 142, 143};
++	struct snd_soc_dai *codec_dai;
++	int rval, i;
++
++	/* setting up wcd multiple times for slim port is redundant */
++	if (pdata->slim_port_setup)
++		return 0;
++
++	for_each_rtd_codec_dais(rtd, i, codec_dai) {
++		rval = snd_soc_dai_set_channel_map(codec_dai,
++						   ARRAY_SIZE(tx_ch), tx_ch,
++						   ARRAY_SIZE(rx_ch), rx_ch);
++		if (rval != 0 && rval != -ENOTSUPP)
++			return rval;
++
++		snd_soc_dai_set_sysclk(codec_dai, 0,
++				       WCD934X_DEFAULT_MCLK_RATE,
++				       SNDRV_PCM_STREAM_PLAYBACK);
++	}
++
++	pdata->slim_port_setup = true;
++
++	return 0;
++}
++
++static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
++{
++	struct snd_soc_component *component;
++	struct snd_soc_card *card = rtd->card;
++	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++	struct sdm845_snd_data *pdata = snd_soc_card_get_drvdata(card);
++	struct snd_soc_dai_link *link = rtd->dai_link;
++	struct snd_jack *jack;
+ 	int rval, i;
+ 
+ 	rval = sdm845_jack_init(card, pdata);
+ 	if (rval)
+ 		return rval;
+ 
+ 	switch (cpu_dai->id) {
+ 	case PRIMARY_MI2S_RX:
+@@ -307,39 +334,29 @@ static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
+ 			return rval;
+ 		}
+ 		break;
+ 	case SLIMBUS_0_RX...SLIMBUS_6_TX:
+ 		/* setting up wcd multiple times for slim port is redundant */
+ 		if (pdata->slim_port_setup || !link->no_pcm)
+ 			return 0;
+ 
+-		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+-			rval = snd_soc_dai_set_channel_map(codec_dai,
+-							  ARRAY_SIZE(tx_ch),
+-							  tx_ch,
+-							  ARRAY_SIZE(rx_ch),
+-							  rx_ch);
+-			if (rval != 0 && rval != -ENOTSUPP)
+-				return rval;
+-
+-			snd_soc_dai_set_sysclk(codec_dai, 0,
+-					       WCD934X_DEFAULT_MCLK_RATE,
+-					       SNDRV_PCM_STREAM_PLAYBACK);
++		rval = sdm845_slim_port_setup(rtd, pdata);
++		if (rval)
++			return rval;
+ 
++		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+ 			rval = snd_soc_component_set_jack(codec_dai->component,
+ 							  &pdata->jack, NULL);
+ 			if (rval != 0 && rval != -ENOTSUPP) {
+ 				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+ 				return rval;
+ 			}
+ 		}
+ 
+-		pdata->slim_port_setup = true;
+-
+ 		break;
+ 	default:
+ 		break;
+ 	}
+ 
+ 	return 0;
+ }
+ 
 
-But that is indeed nicer than trying to use a gameport.
+-- 
+2.55.0
 
-Yours,
-Linus Walleij
+
