@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199402;
-	b=JpEGK2XpJToPIBmkMLNPwu4yBKSKw3+eVl66TRRDstnYPsV98Lt93uwnGXe1TNmpMRw4
-	 g19S8LtP7lYF47u8e6Cv2F2kfi6E1570+ttUybdZe8pe2NRl548C3/1fRowp0pobD6Kad
-	 pvDF/ssk6t1bUtKrAq0Pggo4eSRi9hV9x44hwHSG2BXn3/yJflROn7xNsfO02iLFh48ee
-	 CkvG8d07Z8i+xLgfP0BLxF4Yy0eGwwHu+4ze4ISiS/65dnkWCAze5CoVPuz+lbhbUOt5H
-	 xbde4zmXvD8pu6Lmc5Vl35bN+fVHTs1eHUwih+PeoxRARh4xqLMt1yiomBJcxElbQEA==
+	t=1797201991;
+	b=b+Tr+/cgctQySRhGXXfVbnPjLKZujqmvsxnTwqAKfBYMubqXF2G7eg7sKAjZNfEsnblx
+	 XBbNuCOs9a63sanDx8d5T0AvwW5+VAkN/0meWYbjxMXOikkNW/XMvpzXlHN52CLpjhmsS
+	 9ngO7x9MoqlyB0AIaaf3FwB86nA/OUvzLKgNgeXLdV03FTvoRnR1pR8uE5b01TRwQLK+J
+	 N57dtUQ3EH0WZNd5c1AeyXEFCOBRTPaPayybxbvYAfGX4rAgTNUQWkQpSbQw4Jwr+ypxc
+	 8PuA958+atwYqNEp269EKXuL3T+QvgQ9R4NBatfMfwoAusuuvm5mUXn6vwhdlt9J5TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201991;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=EfA/5E7e+t9PjCapxTMntRuIkQIxVUpEOx7Bj4Qf28Q=;
-	b=Pd2a9psZodeh/YI2n6j0MD5gJf5JaDp0imxrqovMWOlf36cvdD/E7uIZKnFOTATvqd8Y
-	 q8bTXmupIoA5xnJqQSEyGHXe2AcqHRvNoRnWAvOcODFL3vHgGc1PkEFAD7GdTa6P4KBkn
-	 XlKlEMLW0ORS1ImqjR/MAgKQoS9qBXoylz0zReDYi9n85+8VG1XodZxCWD7qz8AfqZGUg
-	 4cwJfA1IYj3kLconUHy6OulO9u+74i9hqeDgN6Rc4s+Xkw4aAzC8uDtzxcjpjMaFUgEyh
-	 CZg/pXKyMp0IASrpK1pYjKNlAc8bnYLZkDKlnetqTTnarTCt3jihHCP0uCCuzgJnxzw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jn/9EDxS6cSjiDSsVEn25L6rdKs0whSUpaiPGvcmeG8=;
+	b=cK16B+2ZtBzdsh3N0f05KP66QsVfFgg0sUdZWeetxvexfPel5lS8UOztSsMAppkgCQ08
+	 UzDEprl6hF3q1Okot3FGmdQAKDNtRv7GGqBBkh6bjNWk58e06AiNBQ8cwiqAXHWRmPd2S
+	 /EdXhQERDKMOd2e44JayGlp7RbrV5mMaXElMK7Z2AZ9zUlc5lzHlZk2PRgwDRi/742MgP
+	 hiteCS1sGWq4nhlBwKXg9FQn0zlhhlpoGoCDonKflWuvONH8JT2Tedfq9/g4NV74yr8gK
+	 fTSQx85FoxUrmvmiWVnndREZXYUjzbCft5ub1mS1B0TzQifgRUPJSZ9pY+zWR+OQHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aXg7gTJA;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fAzIldD1;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0A6606A31D;
-	Sun, 13 Dec 2026 22:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0A6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD25606A327;
+	Sun, 13 Dec 2026 22:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD25606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aXg7gTJA
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fAzIldD1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ef
-	A/5E7e+t9PjCapxTMntRuIkQIxVUpEOx7Bj4Qf28Q=; b=aXg7gTJAn7XtW+bqJT
-	uezcuigHZd0NX1Wf9HG6djU+MY8YrNZJlq5CCPTQP7F9Bw3pKMVpcJ/5LWqbtpBh
-	jm9DXSxBnWj6pjyt24U191KW0L6oRZNapftqVlhrYvy9p+jMsDnsU+c180aYPbeW
-	lU0fT7ppVGTPzOPEWv3YeVFe4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jn
+	/9EDxS6cSjiDSsVEn25L6rdKs0whSUpaiPGvcmeG8=; b=fAzIldD1hN/BwZgRO7
+	FM3guNKsLd6bWRARYy4TUFhsqvlcoxB15X98F+gBxY7ANuEi6YoVMa6HBpLhJqJz
+	UkLnsjKRR9/Pv7G6iYtQLjUECqAA4K+eK+V3PicciTm0XWgZBe/f7QBwBcsxaWR5
+	Vw3I1kgwkIbSMyDzrpn5sMI74=
 Received: from localhost (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndkMFh9rsQK9KQ--.29270S2;
-	Mon, 14 Dec 2026 06:02:52 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1gsIB9rK57WPQ--.31484S2;
+	Mon, 14 Dec 2026 06:46:05 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: broonie@kernel.org,
+To: andersson@kernel.org,
+	broonie@kernel.org,
 	srini@kernel.org
 Cc: lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: Re: [PATCH] ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
-Date: Mon, 14 Dec 2026 06:02:51 +0800
-Message-ID: <20261213220251.6642-1-zy349931@163.com>
+Subject: [PATCH v4 0/2] soc: qcom: apr: let drivers install their callback when ready
+Date: Mon, 14 Dec 2026 06:46:01 +0800
+Message-ID: <20261213224603.25387-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-267332@kernel.org>
-References: <sashiko-outbox-267332@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,20 +67,35 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXndkMFh9rsQK9KQ--.29270S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRtGYpUUUUU
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Q0rMGsfFg3+vQAA3T
+X-CM-TRANSID:_____wD3H1gsIB9rK57WPQ--.31484S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtrW8AF43CryDtw48Zw1rtFb_yoWDWwc_ur
+	9ay3s7Xw4UWFW7JFyxGr48ArW7GayUWr1kJa10qr9Fya48Zr1UXF1jvF1kKF13Wr4DJr17
+	JryUXFy8C3WxWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRMtxh3UUUUU==
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g21umsfIC0w+gAA3b
 
-Hi,
+The APR bus installs a driver's service callback only after its probe
+returns, so a reply to a command sent from probe is dropped.  q6apm sends
+APM_CMD_GET_SPF_STATE from apm_probe() and waits five seconds for the
+reply on every boot.
 
-I withdraw this patch.  The APR change installs the callback before probe
-only so that a reply to a command sent from probe is not dropped; such a
-reply can only arrive after the driver has sent the command, and the send
-path orders the driver data publication against it.  The drivers already
-handle a callback that arrives before their data is published, so no
-barrier is needed, and open-coding the release/acquire pair on
-dev->driver_data is not the right interface.
+Patch 1 adds gpr_set_callback(), which publishes the callback with release
+semantics, pairs it with an acquire load in the receive path, and cleans
+up on probe failure.  Patch 2 makes q6apm install its callback once its
+driver data is in place, before sending the query.
 
-Yong
+Tested on the Xiaomi Pad 6S Pro (sm8550): the query is answered while the
+driver is probing and the boot no longer waits for the timeout.
+
+Yong Zhang (2):
+  soc: qcom: apr: add a helper to publish the service callback
+  ASoC: qcom: q6apm: install the callback once the driver data is ready
+
+ drivers/soc/qcom/apr.c       | 24 ++++++++++++++++++++----
+ include/linux/soc/qcom/apr.h | 14 ++++++++++++++
+ sound/soc/qcom/qdsp6/q6apm.c | 10 ++++++++++
+ 3 files changed, 44 insertions(+), 4 deletions(-)
+
+-- 
+2.56.1
 
