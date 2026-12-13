@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150893;
-	b=k3i+3EirU9CbB0EHJrekWDvJ4yjS989eUsRn/Iij7G94AuO85wGajHy7c0yDKEhNV8Wl
-	 QpwpDJnsIYo+ozt6vU3uFNiigj8KgliYLT+0x+xp0GsP0ELV2qgsdVYqyx2l8w0P1ZZhh
-	 +oUtyXd8iMaZBFgySUtzym92yEOyxRfk/NQZzsUsbJsTYRfqiltGNUPTJmW8+UtLxbWnF
-	 zPnbt+DVJ3CUVLxsApZ4xde3p6Vi52VvQBxsRyQtUuRrvpb8RLKr5w+l5RgpS/NTNyLLK
-	 c43r86fJqdsLrRqnuMzRZK85q+6G92OM0zX27nLHy2FM9v4i2337UVatO4m2L/2xUPA==
+	t=1797150895;
+	b=Ei0BsnfIeKcGb69qNq22PcDdAfoacr3i4Qogd1SAenD83hXc04wX0EXLoo6nuM7SfA+r
+	 WdWBV6QXah/aG/d4WKGfitnEqC02MuBjP1gnSN9kJjCiRhiR8DSSX5lcFBzoA45cpTIHz
+	 /fZHNMgEnZxFBSEBiOADHa+aRDsUL/KHPGjaHuW7kHcImOSQG6s2l08kOJ536bp1GAnU9
+	 0HgHSbqR7g9WQ2X+N1H9LSxsCRtMTvh1P5EVVJU1zTgFYycyTZwmV4q/jO3kRS4rQOiRw
+	 17oihcaQ3YSnQ2ADJ36M26jgbGLx8oz+cXXqST0SCz6uujShtLwZHVQnkdrHizZln2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=K2SbyKmZW7pxdh8o1gEmErZob8jD6FL//WRrUvoN8o4=;
-	b=QYwHv62AMJ412uqDZVdDEBxm/Oofjqqrw/PalxtxSiW1lzNc04sJLbIVHjApKQob2yOx
-	 xw+K/CMVQmkCOCOJjhLgTKARZJMwDqR0JdxkX1luaz5e0aTEzDpwl6jlWLIGFw3F3MIGp
-	 pO3NjERDmyzVnj5r3TJXSYXJsvOLV08pBAlAwikecSkdtz0z1KsTO6ozCvBCQptN+oWQk
-	 sKwI3qON1OqViJc/diMyG668VnRG0Aqj8EgAwZRPY7RLBya3yn+qGn0dXVHGCxarcRIPT
-	 9cF4ly7BmDiHM03q1OlvsaHOGL1g0gusBeMkz4kDNqNUPP9ljgkV60beeWho3khYqXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150895;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
+	b=1iEN1Nn+9UkINWOUqPk5j60G5Cb4TgLkCJnYTnXOazau1l8bIGs0QOPsjfInOU7M1Vo9
+	 TXh4AL4kiwZMM24k2ilrxGph/PSc+EFuCkovyusW4I2bgII9rqM+L53JvkkTf719qc67a
+	 2zU28mp4ni+XBi49ZeY0lBLoGsdM+P635L8WPIwyPuyVpGmX2muvH8L01vx7PgclSJOgf
+	 gEJ/b0EeCW5RYJyM3ehni9uwjg1B0kLGq7vRVdkpmw14gIS9ldkii/gQ5SbhzPv7HXeq4
+	 v3NgUnoJE8CWatCymtknkV1hF4U1FDfTu20tAtRSpeRn00zZIvEsPbGFeaSmiePvbBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfTbT5Iy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ8zVncg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3717606B287;
-	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67218607B543;
+	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfTbT5Iy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ8zVncg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150893;
-	b=v+edPMsLq6F4sO106s6IyG8Z3Ku7tgkDmVyEEMATGqSw7MzHF6fJ16JTf2dhoj/FxwiZ
-	 Nlb8ol6aO3bQrRgr1OKL5M7CxSAWGSpk9+C3L2Y+NhkObrbZoIRz+xd+2zQ852Gd/vuN/
-	 GkemHrFWUt9kHx+JcszfH95gvSQhYYKiuvGQ7FAi3YMO7/E4uUFP+M9psVpcUMs3Xwoox
-	 GUNq0b9D9ZArt2frucQbpU1ikT85duWnRIwNJLmKV415i5uD916IslHcl/aFedMDNQgwe
-	 kffpdDzBjjBOvFm31xNgc9EaFzm/ln0kdmuIpmCeJqs9JeXxYtK8ys/V6fKu825mDQw==
+	t=1797150895;
+	b=WCyUVIky//+dv0wOh3BsQ2zUyIpa640F7zeBGqmxnTiCbvadApmKbyyHdmjIRmJnhlfT
+	 tkgEpiYHSnIOkU8t1HyiVeT4lDCARkQvmfQS0pGbHxzCoboWUnOxgPzFX/9xgbq0y6Jiq
+	 cpvwAjE5eNgejLvgpE20DGWNCqclkLEtoJ37TV+SSvVOy6aIzEtGCvYTOoDMJGY/jgMA/
+	 yDS8lM6vSlb1zTbb1IgIkKhuYpm7WIQyIpECBc69KR5TwxQCB6wxp1Lqej5QXTVhactxD
+	 rJ2Djqp4Pz0dap4WNxSB4N/zgDLosM69EWcrmjTRc2EdndsNfZHSGIGeN9yAxpV96iw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150893;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=K2SbyKmZW7pxdh8o1gEmErZob8jD6FL//WRrUvoN8o4=;
-	b=nWl03qPv10Cka2mXGgrwMIkgtH/ULKGsZQeGIMKNAra0wXNF1oGZMkpbWfjcUw7fYjr5
-	 2Yc7NPL6evWqQ+iwqR+Z3zPyAUgbNC89CmX3kQXc9neJJy9mktAVF085QR/09kYlAOuPg
-	 20oK7rLca9D31XPoHBAV3d594bzdRFk1VHrCtrBS17y1fti28wJXJSfGUUX3swT9z0HPv
-	 vzWiD/NVlKZxjPrXCSCOzfJMlDDA/ULgi6e2XTdtCpcn3UgBwtgKEQoLQHLni1JO8zoTy
-	 BZAwmvh1DV2nDKGZET2mpXhWUBbmJGn68mpXxKlnxd8+w9bMwdwrWtvAjUFLzvDbIsQ==
+	c=relaxed/relaxed; t=1797150895;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
+	b=X21OtS82Jwf1snyO/5tEudkfD7uruFoDJ1fZzJPoPP+/L9E5ADpLvT/togz0TMAJolAF
+	 neiZHtS3/OlNxDXvTsn/X+U3gzKwOfZTCGtNYPz6GPPmWaAFQwTEHXp2IAXUcX64lDhFE
+	 j33Cn1skvlhPsSU+PpsSnANZSzl3cAucm+ijnVmn5mBalipN7ZLTPlPq+6EHlyPJ8wL0v
+	 /L59EJlyaCuBtHA3F100w0PR9Glx268adjjQ94VnLRBp+XGXxiBeLW/0MNINTGi/OVWCc
+	 x5xrFTz1UPe+csn7bK/EB1s6yaVGAVaHx6XvduXL18JoLs/vWfISI2FNnPPX9RSK/cg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D42761F01805;
-	Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E6591F01808;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150893;
-	bh=K2SbyKmZW7pxdh8o1gEmErZob8jD6FL//WRrUvoN8o4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=mfTbT5IyA7em6bh3G5yThiU9szrVwJokEMS4gX1GQIZdGocgeVm7Mk8dklCONbvj1
-	 Q+44G/b+sW5mtsb5O6/skmz3j/0KBVN1uKDxXGltylo9+vZ1AMtImR9/R4g8+PhsfP
-	 yCvBDimai2MM+1xEocidQaORExDDohTk2zP/v0NjVApGB10tSBvzucKvsiaJslafxQ
-	 6oVxGfUlnWcUIaiJy31BSbUu6WaV2Y8uFUtFy2t7aNfqGI9vXZuhYStWfqhZz1utc0
-	 q5PQ0iR1arpeH0n7BsAw/jGjyHjrVl4YHiKCPpsy+3BHbiMfI4fKxu9uiLB5sOUWly
-	 FHFeCxwpgzcjA==
+	s=k20260515; t=1797150895;
+	bh=tvk7j6lr11ROtEaONnLqtqHKY6QGQBkK9dV3lsinQ/k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MQ8zVncg2Aa7wRLWC0SZ7GzHVsuQZ3ZP/t4us7Tugglv5pczniX5ZY0TPb67+RDCe
+	 578Zq6LUE4U9P631fVzIOw83dGea5kd/rFVzXKTbJsQowZYb7kJ+yTLRz1YD66T9z6
+	 MpzeZENxk2EqSLuJXuGSnLdlWtnVNUKhaq7XkRB99daERTc6hTK9r+sZuOMScz11zE
+	 27WdBX6kg7rt6bG9JF46k8B502Zp+hLUHDdsuJ6dS3NFSaT86rqgRXImKuusF3YeAx
+	 Enqs6UJG4D9bmMjdIB2Gs3hvY4/ZeW2pHrIAxck+dldDPC/vP/QyhhTyQYC7jP6f1N
+	 eMGtgkW2PTtrQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6130D5336B;
-	Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0BEB9533B5;
+	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH 00/11] ASoC: mediatek: Add MT6983 audio
-Date: Sun, 13 Dec 2026 14:04:44 +0530
-Message-Id: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+Date: Sun, 13 Dec 2026 14:04:52 +0530
+Subject: [PATCH 08/11] ASoC: mediatek: mt8192: Add MT6983
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3USQct3E0pTMfN0UYwPzNAOzRHMTY1MloI6CotS0zAqwadGxEH5
- xaVJWanIJyAil2loAqPtxcW8AAAA=
-X-Change-ID: 20261213-aries-audio-d307f06a7435
+Message-Id: <20261213-aries-audio-v1-8-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -102,74 +99,246 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=2766;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=8559;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=+hJ48fBsMkRt4jmP6QJbG3/3Z495N6kCRpN3mTpNEns=;
- b=jcALjJQbr56RxER61fLMi0LuXyGvZeQX1DNwxzAN2AHru3Bk+OA3YZn+ATPRwL+WpFjZ2EJaD
- kMszNxdpIH/D/2EiIg6sNjNA+PbA/dUb9OUVZAwLW7eizR//8ZTHZ6Q
+ bh=7R1l59nyFTYZt42Jg0+7Fq1DAIlOPhW60/gvd2lJGQQ=;
+ b=HjXuo+vnRp7oeBmaDq5wT0H8xSV1F6IjUhLPpxXVMgTUPQWxfkinBJCfGmeSGdmyTbcsur3AV
+ wvEAi/82U+wA4fY6TRuil4DuREGhaZ4yZw2RAzxUGtSbIlmfxMs/sOL
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Audio for the MediaTek MT6983 (Dimensity 9000), on the OnePlus Pad: four
-TFA9874 speaker amplifiers on the enhanced TDM output, and the analog
-microphone through the MT6338 codec over MTKAIF.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 AFE is close to the MT8192 one and is added to that driver,
-after making its SoC differences data.
+Add the AFE of the MT6983 (Dimensity 9000), with its own regmap and its
+enhanced TDM output.
 
-The MT6338 needs the 26 MHz audio clock from the MT6685 PMIC clock
-buffer. That driver depends on the MediaTek SPMI PMIC MFD, which isn't
-merged yet, and will follow once it is.
+The ADDA uplink of the MT6983 takes the MTKAIF v4 receiver rather than
+the MT8192 one: configure it for protocol 3, 48 kHz and four channels,
+and don't sync on the second data line, which boards may not connect.
 
-Tested on the OnePlus Pad with PipeWire: speaker playback.
-
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+DDR capture doesn't work yet on this SoC: give VUL12 its buffer from the
+audio SRAM when the board provides one.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Venkat Yadlapati (11):
-      dt-bindings: sound: mt8192-afe-pcm: Add MT6983
-      dt-bindings: sound: Add MediaTek MT6338
-      dt-bindings: sound: Add NXP TFA9873 and TFA9874
-      dt-bindings: sound: Add MediaTek MT6983 sound card
-      ASoC: mediatek: mt8192: Add SoC specific data
-      ASoC: mediatek: mt8192: Allow a private regmap
-      ASoC: mediatek: mt8192: Add the enhanced TDM output
-      ASoC: mediatek: mt8192: Add MT6983
-      ASoC: codecs: Add MediaTek MT6338
-      ASoC: codecs: Add NXP TFA9873 and TFA9874
-      ASoC: mediatek: Add MT6983 sound card
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 44 ++++++++++++++++++++++++++-
+ sound/soc/mediatek/mt8192/mt8192-dai-adda.c   | 34 +++++++++++++++++++++
+ sound/soc/mediatek/mt8192/mt8192-reg.h        |  4 +++
+ 4 files changed, 83 insertions(+), 1 deletion(-)
 
- .../devicetree/bindings/sound/mediatek,mt6338.yaml |  54 +++
- .../bindings/sound/mediatek,mt6983-sound.yaml      | 108 +++++
- .../devicetree/bindings/sound/mt8192-afe-pcm.yaml  | 378 ++++++++++++------
- .../devicetree/bindings/sound/nxp,tfa9873.yaml     |  67 ++++
- MAINTAINERS                                        |  14 +
- sound/soc/codecs/Kconfig                           |  21 +
- sound/soc/codecs/Makefile                          |   4 +
- sound/soc/codecs/mt6338.c                          | 247 ++++++++++++
- sound/soc/codecs/tfa9873.c                         | 440 +++++++++++++++++++++
- sound/soc/mediatek/Kconfig                         |  11 +
- sound/soc/mediatek/mt8192/Makefile                 |   4 +-
- sound/soc/mediatek/mt8192/mt6983-sound.c           | 199 ++++++++++
- sound/soc/mediatek/mt8192/mt8192-afe-clk.c         |   3 +
- sound/soc/mediatek/mt8192/mt8192-afe-common.h      |  23 ++
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c         | 134 ++++++-
- sound/soc/mediatek/mt8192/mt8192-dai-adda.c        |  34 ++
- sound/soc/mediatek/mt8192/mt8192-dai-etdm.c        | 281 +++++++++++++
- sound/soc/mediatek/mt8192/mt8192-reg.h             |  52 +++
- 18 files changed, 1941 insertions(+), 133 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-audio-d307f06a7435
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+index 5d1fdba2f776..5ba28048bee7 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+@@ -135,6 +135,7 @@ struct clk;
+  * @has_audiosys_reset: the AFE has an "audiosys" reset
+  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
+  * @has_etdm: the AFE has the enhanced TDM interfaces (MT6983)
++ * @mtkaif_v4: the ADDA uplink takes the MTKAIF v4 receiver (MT6983)
+  * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
+  */
+ struct mt8192_afe_data {
+@@ -143,6 +144,7 @@ struct mt8192_afe_data {
+ 	bool has_audiosys_reset;
+ 	bool has_infra_dcm;
+ 	bool has_etdm;
++	bool mtkaif_v4;
+ 	bool own_regmap;
+ };
+ 
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+index 98805beeae74..08f9d1e03fda 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/delay.h>
+ #include <linux/dma-mapping.h>
++#include <linux/genalloc.h>
+ #include <linux/module.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/of.h>
+@@ -16,6 +17,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/reset.h>
++#include <linux/sizes.h>
+ #include <sound/soc.h>
+ 
+ #include "../common/mtk-afe-fe-dai.h"
+@@ -1984,6 +1986,9 @@ static bool mt8192_is_volatile_reg(struct device *dev, unsigned int reg)
+ 	case AFE_APLL1_TUNER_CFG:	/* [20:31] is monitor */
+ 	case AFE_APLL2_TUNER_CFG:	/* [20:31] is monitor */
+ 	case AFE_DAC_CON0:
++	case AFE_AGENT_ON:
++	case AFE_AGENT_ON_SET:
++	case AFE_AGENT_ON_CLR:
+ 	case AFE_IRQ_MCU_CON0:
+ 	case AFE_IRQ_MCU_EN:
+ 		return true;
+@@ -2161,6 +2166,14 @@ static const dai_register_cb dai_register_cbs[] = {
+ 	mt8192_dai_memif_register,
+ };
+ 
++static const struct mt8192_afe_data mt6983_afe_data = {
++	.memif_enable_reg = AFE_AGENT_ON,
++	.max_register = AFE_AGENT_ON_CLR,
++	.has_etdm = true,
++	.mtkaif_v4 = true,
++	.own_regmap = true,
++};
++
+ static const struct mt8192_afe_data mt8192_afe_data = {
+ 	.memif_enable_reg = AFE_DAC_CON0,
+ 	.max_register = AFE_MAX_REGISTER,
+@@ -2173,11 +2186,26 @@ static void mt8192_afe_iounmap(void *base)
+ 	iounmap(base);
+ }
+ 
++static int mt6983_afe_pcm_new(struct snd_soc_component *component,
++			      struct snd_soc_pcm_runtime *rtd)
++{
++	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
++	struct snd_pcm_substream *capture = rtd->pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream;
++
++	/* VUL12 needs audio SRAM until DDR capture is available. */
++	if (capture && snd_soc_rtd_to_cpu(rtd, 0)->id == MT8192_MEMIF_VUL12)
++		return snd_pcm_set_managed_buffer(capture, SNDRV_DMA_TYPE_DEV_IRAM,
++						  afe->dev, SZ_32K, SZ_64K);
++
++	return mtk_afe_pcm_new(component, rtd);
++}
++
+ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ {
+ 	struct mtk_base_afe *afe;
+ 	struct mt8192_afe_private *afe_priv;
+ 	struct mtk_base_memif_data *memifs;
++	const struct snd_soc_component_driver *platform = &mtk_afe_pcm_platform;
+ 	struct regmap_config regmap_config;
+ 	struct device *dev = &pdev->dev;
+ 	struct reset_control *rstc;
+@@ -2357,9 +2385,22 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe->runtime_resume = mt8192_afe_runtime_resume;
+ 	afe->runtime_suspend = mt8192_afe_runtime_suspend;
+ 
++	if (afe_priv->data->has_etdm && of_property_present(dev->of_node, "iram")) {
++		struct snd_soc_component_driver *iram_platform;
++
++		if (!of_gen_pool_get(dev->of_node, "iram", 0))
++			return -EPROBE_DEFER;
++
++		iram_platform = devm_kmemdup(dev, platform, sizeof(*platform), GFP_KERNEL);
++		if (!iram_platform)
++			return -ENOMEM;
++		iram_platform->pcm_new = mt6983_afe_pcm_new;
++		platform = iram_platform;
++	}
++
+ 	/* register platform */
+ 	ret = devm_snd_soc_register_component(dev,
+-					      &mtk_afe_pcm_platform,
++					      platform,
+ 					      afe->dai_drivers,
+ 					      afe->num_dai_drivers);
+ 	if (ret)
+@@ -2381,6 +2422,7 @@ static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
++	{ .compatible = "mediatek,mt6983-audio", .data = &mt6983_afe_data },
+ 	{ .compatible = "mediatek,mt8192-audio", .data = &mt8192_afe_data },
+ 	{},
+ };
+diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+index d4074e9142b5..12dd531eb99a 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
++++ b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+@@ -38,6 +38,15 @@ enum {
+ 
+ #define SDM_AUTO_RESET_THRESHOLD 0x190000
+ 
++#define MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0		0x07c4
++#define MT6983_AFE_ADDA_MTKAIF_SYNCWORD_CFG	0x0e14
++#define MT6983_MTKAIF_RX_ADDA_EN			BIT(9)
++#define MT6983_MTKAIF_RX_PROTOCOL3		BIT(11)
++#define MT6983_MTKAIF_RX_48KHZ			(5 << 4)
++#define MT6983_MTKAIF_RX_FOUR_CHANNELS		BIT(1)
++#define MT6983_MTKAIF_RX_EN			BIT(0)
++#define MT6983_MTKAIF_MISO1_SYNC_DISABLE		BIT(15)
++
+ /* dai component */
+ static const struct snd_kcontrol_new mtk_adda_dl_ch1_mix[] = {
+ 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN3, I_DL1_CH1, 1, 0),
+@@ -220,6 +229,14 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
+ 	int mtkaif_dmic = afe_priv->mtkaif_dmic;
+ 	int ret;
+ 
++	if (afe_priv->data->mtkaif_v4) {
++		if (event == SND_SOC_DAPM_POST_PMD)
++			return regmap_clear_bits(afe->regmap,
++						 MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0,
++						 MT6983_MTKAIF_RX_EN);
++		return 0;
++	}
++
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+ 		ret = mt8192_afe_gpio_request(afe->dev, true, MT8192_DAI_ADDA, 1);
+@@ -330,6 +347,8 @@ static int mtk_adda_pad_top_event(struct snd_soc_dapm_widget *w,
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
++		if (afe_priv->data->mtkaif_v4)
++			return regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0xb8);
+ 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2)
+ 			regmap_write(afe->regmap, AFE_AUD_PAD_TOP, 0x38);
+ 		else
+@@ -352,6 +371,21 @@ static int mtk_adda_mtkaif_cfg_event(struct snd_soc_dapm_widget *w,
+ 	int delay_data;
+ 	int delay_cycle;
+ 
++	if (event == SND_SOC_DAPM_PRE_PMU &&
++	    afe_priv->data->mtkaif_v4) {
++		unsigned int rx = MT6983_MTKAIF_RX_ADDA_EN | MT6983_MTKAIF_RX_PROTOCOL3 |
++				  MT6983_MTKAIF_RX_48KHZ | MT6983_MTKAIF_RX_FOUR_CHANNELS |
++				  MT6983_MTKAIF_RX_EN;
++		int ret;
++
++		/* Only the first MTKAIF data line is used: don't sync on the second */
++		ret = regmap_set_bits(afe->regmap, MT6983_AFE_ADDA_MTKAIF_SYNCWORD_CFG,
++				      MT6983_MTKAIF_MISO1_SYNC_DISABLE);
++		if (ret)
++			return ret;
++		return regmap_write(afe->regmap, MT6983_AFE_ADDA_MTKAIFV4_RX_CFG0, rx);
++	}
++
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
+ 		if (afe_priv->mtkaif_protocol == MTKAIF_PROTOCOL_2_CLK_P2) {
+diff --git a/sound/soc/mediatek/mt8192/mt8192-reg.h b/sound/soc/mediatek/mt8192/mt8192-reg.h
+index f01fcbb4fd7e..56ffd5cfe065 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-reg.h
++++ b/sound/soc/mediatek/mt8192/mt8192-reg.h
+@@ -3127,6 +3127,10 @@ enum {
+ #define AFE_MAX_REGISTER AFE_SECURE_MASK_TINY_CONN7
+ 
+ /* MT6983 */
++#define AFE_AGENT_ON                                   0x1b00
++#define AFE_AGENT_ON_SET                               0x1b04
++#define AFE_AGENT_ON_CLR                               0x1b08
++
+ #define AFE_CONN62                                     0x1410
+ #define AFE_CONN63                                     0x1414
+ #define AFE_CONN64                                     0x1418
 
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
