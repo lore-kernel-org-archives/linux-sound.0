@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797179640;
-	b=Go+tD1+UJXy0aH1X9oKM+iFHHFcMuqAcNPSHnNLpwksxdDzKvzdeTft6tW5ysS6LQqph
-	 qcuBs46Do0ko67yXutHx7iwPL0VorXPSrK/Q1b4vGb+vv2f4n6v6ker0cfdEkEfsyZ/5e
-	 gJHFGdGCgPEiqQ9fFNm5K23XG4KTUwbi67yhs8hd/wp1Ndfzs/nnz3Sg1VHi5ySpwGRqI
-	 2DqHv0zjI3TCWPhjJ3oDLjqQLCwox/Noq9ZgL5uTPiXYYBQQTyL69HD3PyhVOYXg9bByv
-	 Igd+cycSh5g3Yha5N5p4ogNJm7XwCpyVBy3JmcK9rGZR22ZKmTkYMvKOGsdpYWjnsTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179640;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
-	b=2ilGvC6Y794qGL3OUHiaPpbBrm+wkUABydaRepm9bCq9oAwbmBiZDdkEh/4wcA4AjKSv
-	 JIN13zWXcbCkEef6yrr+Q9xkoD3rqjACVVxGuWcFJctCD3rxq6U1y3A8FHQ5wKbYr6CO3
-	 FA/hdAeVmvBDK3//JFz+3jgl5sXPrnDb08dNoYP6a7PlTetk0ueA/hgt2OneTR/+fZTKB
-	 eEZskAO3N3CuhnNPtUJ6/sw2dSfFwXSGV2jVqXPD6birWEZxg29ze5jJO5unIonw+Muo2
-	 Pyx51zAp2s4i2OTG7vOb/ZbbV+LgwlUxVYaZpvJouNNMpZQlSV6m33QXJrLg2V3nhaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfzqJQP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0CC606A31D;
-	Sun, 13 Dec 2026 16:34:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjfzqJQP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797179639;
-	b=uwhjaI87tgsxjZqK60tVUY48G4yrkmYs9R1kTDIVK4I/1XCOdQykBHaKaOHTtQswIfqu
-	 Saqr3xRpzQl2iZtQ3wfyAwCSFfhUCl1IVDNjmxUahqzUmLt2M7qbaYIECnU4mN4YpuzUl
-	 cR9WEQl6dTh+deJQlW9czk3naA4wWBnHMoAoIsbtJEQEAhbuKgV5Cy8312lAAU4V4QYwn
-	 8arWgRZ+Q88jvcbsJAn5Qx0N1TsQ+POaMfIPGTl4JXXROIMIYvFNMpZjXilert/1Ieke2
-	 feC2P1qzVNjethyP5ORD200cGhR0STqrK0rnrAhhnRTE16cmoVG/3TQHcAnuwsqsfag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797179639;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
-	b=EuDxKy6lXcUscQdJ7Tonehwmolb8j4tvsbfGC6E+DMLhdW4+ZNclMWKiaOl3vNZs+lXi
-	 qDpx4L2jqPiERGTrTgQ3SrarRvFpT5dIMofH9LoWotz8WKo9sDC/2UmZbhGAIvQhYoNTV
-	 cV+p6NoS4Qzh3xhyLMM3OYaXJNOC8rrc8u0dUlF2lktUFcXAdM60yOAo5/sLH/p5nzljN
-	 7eODF5mjpbnmKkU2jXXd0CHk/p3dj9g2qZHkTmoYOzSSfHLRM1A8zl05IjLInJamvMhAb
-	 MqUqNw8xJqQNf3MLlBz7dG3ErIrDSmSxBs6Zx+ZtAEtmebxArpk3KddJ9eJ9kaxDpGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797180547;
+	b=wnFuWYVkfpGXCf3CgZHM/DXYDLkaqmfFhqlUYv+a5zyWC5oW9rCm8dLWp9rs6KvAPzje
+	 AS4d7Wvc7ppmI2GkrV9ZohpqUU1rcb5aDc1z1BWGV74z1Vhfa1r35rM6jmuoB/lWSS0IU
+	 6N9287rbjRAlLBD8/MQhp3zfWbB5m4W9JMoKn5IE2444KnQAEyFbCIoLQ4fJvqmCJs1YO
+	 vNdbQvcRfWxlyanhFIMizoNcQusES6Jxq5BumF1Z6PHSR7Vn2uvLPPkMjugSwZ+hkVpNr
+	 JVks1cB8evNEWB5VgpXLGdH6b+rMpTZmAk4yR0suwF4Iw7MTJeOOqHPLcuTlNARxP4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qZr1Ciw7pl4Zjpb84vNB39l4489iPHg+sI0iy0PFJ4A=;
+	b=qGICu6nfiwJLsAAxWFrjp0q4RPtbn0AzpKK2IfwSvaGiU/18rU+f+0WuQbOrPsiKE8mv
+	 xbxhpU5hT+YZJUoSbiBdrF5l8/848KKvU3ZIsfmZ3cwYv/RlvgS6Xe4wPrG4L706vV9I/
+	 ZqJe0ssGqwjkioVP4oCIsnkwRXr6z+REfr6/AE6SO5dQxLn6+lS0j24rK7HIwgYWpcS9G
+	 rxI9wwgaFQC/YbHqsSNeTBBbAImRAAtfujyGsR798diU5kBz+bO94kBc9G8qDrFwX7/Ub
+	 QGagXdH/+Tk8Zr3CjBjjpMaFD8eORk3Xbzx3AdBvST/UOpXYFM/DrgH07sqhJ79pcDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+reGCmP;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 387EB1F00936;
-	Sun, 13 Dec 2026 16:33:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179639;
-	bh=zO3ZCfZB29eopkZ+BK5e4K9ix0rjoJ+Yd6cHiLHZDRI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GjfzqJQPc/RDxO8Z/rzLS1nudkm62bvV9mikiyk5s8F6COPAk2YsXuUout9wGoVZa
-	 U0cwOS23rpzJOVnWrkveJ0NkBOT66+jIbnbgYlC68HnUWL9pf9JX6qsblAyHHFzwkH
-	 klq0kV+IExmQp6zYyQG/88jcaK4PtNYxmwsQpsw44JdINvFuvKeltTghZppPCyHs6w
-	 8uncUkx+MOh7z9v/7j9EnTzTCjj2IlenRvU34wlk2COfukvmfIv5RCn/oo8u86F2oI
-	 8V+TLiCx2AGDrkNgUelX3spFlvbXMvQLHNFvb+IOZBSQrmvUvP5mOnF5jr0rfj3S8y
-	 HuJAI9v+7ZLwg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8904453570;
-	Sun, 13 Dec 2026 16:33:58 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] ASoC: Intel: sof_es8336: Fix GPIO handling on
- unbind and probe errors
-Date: Sun, 13 Dec 2026 16:33:56 +0000
-Message-Id: <20261213-sof-es8336-v2-0-fb49e8b15276@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799DF606A327
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 16:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799DF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+reGCmP
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f20b304c0so232052785a.3
+        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 08:49:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797180546; x=1797785346; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qZr1Ciw7pl4Zjpb84vNB39l4489iPHg+sI0iy0PFJ4A=;
+        b=p+reGCmPPJok/7IK055VM1378JEMyxOPrVkzMt3mxqpIinTYHolTitxAU59wOQd4X+
+         LMYN+D9Gdvl5ePyWQsl9KW8iSw0yTsrBXf2Y+g7o/KlQhCocAKW6Q2aEF/lq4uQlMqc6
+         j/xP/XGiTnunPQJq26CfLCQYOoKq+uwJGEoCZZbRgtc0/VXW+k8YVgBbTKb5+K6AX/69
+         bdfQTJe+0wqow3MQ8ZWqMEVEpfSxA8hNli1ozOA/Ej+GBIqCyssXzj04/IFOBOp6P+3s
+         7th+S071sw5EHTBgfyNFHQjzgM+V8fAuR5uZr1/Clo6SZoMd88iKzJD4OsgOePkjWQhN
+         +zRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797180546; x=1797785346;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qZr1Ciw7pl4Zjpb84vNB39l4489iPHg+sI0iy0PFJ4A=;
+        b=cGwf9O7CjJ3DL0crbOOroglHzyM8d/+P1RBUorQem0rcp90PUYxBeAMf29RUn9+pCC
+         6/+sbj3PFhcGhnaBcOF4AK+eYgb4fh52CeKPW7wTTMAO13jgY8W3wF5iMp7xCN0ghTYX
+         kR9NTVYpkb7/R39Eqbn1zvvJVLysZVuPYYFnW2GCpLQuZHxsEX4ykhKpnZD+h/bFzN3q
+         jvVkOPjJ+T202I/Rp774OjXc4RLMDQHJWPo1jRmeBUvwgfh8+PlfAUH5wFN86t6PMyJL
+         JpI5Z6y9uYRRoB6zBIqQXBjKr77z/2YhSe99WAlTlTiUMA1kHzl1iQn6Xsz43Kz8XGgt
+         EzvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHX31I4vt4sefj4LOSO0PhXdgFiJDccqhlw9H8MyjhaT7gd2ABSGYVeCw7nqSCcp8hKygbm9Fh13fYZg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z82ZjGeOKVGEjAThq+TlvWq6kx75OK0JhtJgPfwH+IFISCf37NV
+	gGOd0YVpCaRkxmEv+bZmYVyV3jncq8xrjrkwCM/rN0D2brbYuMyuMaFITBjFPwx+Uxk=
+X-Gm-Gg: AZFdTZfJiW9N6ZikFRNBHDFyU4YrMYSP9TyWtlqm8cK7OPd/RrVq/cd0rkBkLHwp6jU
+	fKxjDyUT0Pkzuf2SItY7/Lh1PCX1HOpM7UuIQUhtLmyZpSa8O+RYFDpE/0CLd4SiIWLXTaOTMp7
+	U2ar5UThRVq3ekw56LDJKF1824Dnvsa+yz46vHyP6EOugRnSsmlKoiSJR26VNek7KDIOCZv6mLL
+	12dQmsgLJCkNOZWvsBFNexuE2aFiOEk1YkwBLCTRE45MJwbZ1MvIYEXOtlbc90JuIBkfDzVl0Nx
+	VFGwUxZyYJp9k1lmSuXgEb0h0meoeKDDeYOnNBLPs2KE/IuQGMZaSFmJG2VdCrhudS5TOEvJ8Le
+	Sju9v7EwIYpJ3YHf4WPKGiJIH10gmkJJ/48Sbph4be/Gd4jCpfOdIX3Be6T2mnSU7V8NLJyHNKS
+	EURaPxH4eO34OxNJlmIGJ03MGkGJDHgUzUIpAq2fc4zWbAU2as2+1LfE+0Rtjir1wSnzksxI6lN
+	EY+69Cp56sLb+xBoQ6lkJkL88f+1aPAq5FfB65H/N4JbuUFLV+24uFttaui/0A/QgClOJvECpXi
+	ahkDRTEBXBjfuKDBDU319aBxoSxMvR8VEKhGxu8wCQP3HYRjTIOVboUzO5cW6MIjRPLbLxOzCGD
+	RNc9XxIMcBY2L5zC/ICBFJWf2Todyxqt4FqCMSqlwVs3Rw6PP8Jo=
+X-Received: by 2002:a05:620a:690e:b0:94c:96ef:dcbc with SMTP id af79cd13be357-94c96efdcd0mr49104485a.57.1797180546208;
+        Sun, 13 Dec 2026 08:49:06 -0800 (PST)
+Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2e4c0922sm191550085a.29.2026.12.13.08.49.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 08:49:05 -0800 (PST)
+From: J Sangster <jdsangster24@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Connor McAdams <conmanx360@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	J Sangster <jdsangster24@gmail.com>
+Subject: [PATCH v2] ALSA: hda/ca0132: Report the front headphone jack after a plug event
+Date: Sun, 13 Dec 2026 12:48:49 -0400
+Message-ID: <20261213164849.158186-1-jdsangster24@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212183210.3119608-1-jdsangster24@gmail.com>
+References: <20261212183210.3119608-1-jdsangster24@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,64 +101,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPTIHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3eL8NN3UYgtjYzPdRCNzU2NLM2MTU4skJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAM57wehuAAAA
-X-Change-ID: 20261213-sof-es8336-a2753963458b
-To: broonie@kernel.org, kai.vehmanen@linux.intel.com, 
- peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev, mchehab@kernel.org, perex@perex.cz, 
- linux-sound@vger.kernel.org, tgaraev653@gmail.com, 
- linux-kernel@vger.kernel.org, tiwai@suse.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179637; l=1491;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=9H4nH3mWVN9Xgxe462aC0b/EMDmzNiZ/0O1+nHHniVw=;
- b=isvUjtRcJuB/eXLPj+zH/2Arm9nBts9+5kjirZ+viniLPfQ//jFthjXuM4a/m+SfDTsNoDxhW
- 5Cc5Kw5hAiKBF/1tB+FgymvsRKF9nuH5EG5+xDG1Sr0y1enH/gD0abL
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Two fixes for the GPIOs of the sof_es8336 machine driver.
+hp_callback() blocks the report of the jack that had the event until
+ca0132_unsol_hp_delayed() has switched the output, 500 ms later.  The
+callback is registered for both the rear and the front headphone jack,
+but the delayed work only unblocks the rear one.  So the first plug
+event of the front jack leaves its report blocked for good, and user
+space never sees a front headphone being plugged or unplugged, although
+the driver itself reads the jack and switches to it.
 
-1/2 unregisters the card at the start of remove(). With
-devm_snd_soc_register_card() the card is unregistered only after
-remove() has cancelled pcm_pop_work and put the speakers GPIO, and the
-DAPM shutdown during the unregister can queue the work again. remove()
-now flushes that work, so the speakers are still switched off.
+Unblock whichever of the two jacks is blocked.  Both can be, as a second
+event within the 500 ms doesn't queue the work again.  Cards without a
+front headphone jack have no NID set for it, and snd_hda_jack_tbl_get()
+returns NULL then.
 
-2/2 puts the headphone GPIO, which is never released, and the speakers
-GPIO when getting the headphone GPIO fails.
+Seen on a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) on
+kernel 7.0: the codec sends the unsolicited event for pin 0x10 and the
+pin sense reads 0x80000000 with headphones in the front panel jack, but
+the jack control of that pin keeps its old value.
 
-Tagir Garaev's HWSP RFC [1] also adds the two missing headphone
-gpiod_put() calls as part of a larger change. 2/2 is a standalone fix
-and also covers the speakers GPIO on the headphone error path.
+Tested on that card with this change in Ubuntu's 7.0.0-48 driver: the
+jack controls follow plugging and unplugging on both jacks.  With the
+stock driver the front one didn't change in the same steps.
 
-Found with a static analysis tool and checked by hand. Compile tested
-on x86_64 (W=1); I don't have the hardware.
+The code was written with the help of an AI coding assistant (Claude).
 
-[1] https://lore.kernel.org/all/20260614161028.10405-1-tgaraev653@gmail.com/
-
-Changes in v2:
-- 1/2: flush pcm_pop_work instead of cancelling it after the card is
-  unregistered, so that the work queued by the DAPM shutdown still
-  switches the speakers off (Sashiko).
-- 2/2: unchanged.
-- Link to v1: https://lore.kernel.org/all/20261212-sof-es8336-v1-0-105a0c5eb72c@gmail.com/
-
+Fixes: 63177afc98a5 ("ALSA: hda/ca0132: Add pincfg for SBZ + R3Di, add fp hp auto-detect")
+Signed-off-by: J Sangster <jdsangster24@gmail.com>
 ---
-Suyuan Wang (2):
-      ASoC: Intel: sof_es8336: Unregister the card before putting the GPIOs
-      ASoC: Intel: sof_es8336: Release the headphone GPIO
+v1 -> v2:
+- Add my missing Signed-off-by.
+- Only clear block_report on a jack that has it set, so that the work for
+  one jack doesn't write to the other one's flags while a new event may
+  be changing them (pointed out by the Sashiko AI review).
+- Add the test result, and say that the control keeps its old value
+  instead of "stays off".
+v1: https://lore.kernel.org/r/20261212183210.3119608-1-jdsangster24@gmail.com
 
- sound/soc/intel/boards/sof_es8336.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ sound/hda/codecs/ca0132.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
+diff --git a/sound/hda/codecs/ca0132.c b/sound/hda/codecs/ca0132.c
+index b7c97a0793bc..80a55db97a32 100644
+--- a/sound/hda/codecs/ca0132.c
++++ b/sound/hda/codecs/ca0132.c
+@@ -4914,11 +4914,18 @@ static void ca0132_unsol_hp_delayed(struct work_struct *work)
+ 	else
+ 		ca0132_select_out(spec->codec);
+ 
++	/*
++	 * hp_callback() blocked the report of the jack that had the event.
++	 * Leave the other one alone: the flag shares its word with
++	 * jack_dirty, which a new event of that jack may be setting.
++	 */
+ 	jack = snd_hda_jack_tbl_get(spec->codec, spec->unsol_tag_hp);
+-	if (jack) {
++	if (jack && jack->block_report)
+ 		jack->block_report = 0;
+-		snd_hda_jack_report_sync(spec->codec);
+-	}
++	jack = snd_hda_jack_tbl_get(spec->codec, spec->unsol_tag_front_hp);
++	if (jack && jack->block_report)
++		jack->block_report = 0;
++	snd_hda_jack_report_sync(spec->codec);
+ }
+ 
+ static void ca0132_set_dmic(struct hda_codec *codec, int enable);
+-- 
+2.56.1
 
