@@ -1,120 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153468;
-	b=RsBVFjZm9avIJxCKueF3qpztfOcWtjhX/IcgHb6ohKdPjrdWzJpln5Nic38+jFIoFK1P
-	 9QjVjScUvUVRcZYBSAMMGcY0KxjefhuCOqaC2kQurPYGRaUFlYzLyQvZPSsjClLN16EZn
-	 IChjVbxveuK7fJ93KlDkJgESRlzonhWYNCrXgA8P9t9E2qDAMGOx1n6vrgFw4bsrEhNQf
-	 Dz9kHFHPSSnj9Yeu2hWNWFaNsnaQaTPVML6NmOhBM3Vn4rP8rAszJ8AiCXgyP2hObq5N2
-	 0RICOMFD3Wy5zlUf0qFBi68qzPZx2+gk++tSzXVfA29POOaPXGbY5g+TdoonJv2gOQw==
+	t=1797153817;
+	b=zHLW+NdRkGdyJDHZbYNw6KJpNrSW66PBma3LO7MTkL3gV7z2YlGOTQCbyMe6Jjg3tUJR
+	 qJv8szAblXLgJns6xyY8g1HxBbj3gqyGv7Fxn3puCilwn/ZFagZrUMxIPFvIX2/LUK4L/
+	 MpiQWQiGD5wt+Y7njDUmqiXuQDW4t4RBzLs4MOoICpvdM/nd6vdAoxcgTUX5S3y5aNdLq
+	 3PoUyMz4Zi1GVi2g4kBMF6+d2hFoiUW1p6kwIxfMf+OC5yH07SGNPMJM72B7UQz6ApiDj
+	 Hs/mgFP3NupU8QIfLmlC9ndM0tMrKCbaOPaNhHgVU9phf57e9otgJrTCEm9+Gw5dkwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153468;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=+FepM/ndYGGW6gyApPn9zw1Qf2xeN4WZtH5U5ub6H7c=;
-	b=shFa3ZmEAOXRZDcGqjp0vE1kybhsJgrWj2NaVAV4vOeTUvBEJbmIcPDP4TtRmYz+AMqp
-	 46VcYUQgarh1/2CU/10nkSEgwb0ttGoS3lYTzCXKEUIxjzOypXz1wZP2QIjrTdyZFQgbv
-	 YWRYiDoFVRnJi8ETPQxTSt5VyME7WLsrDf+PFJTZzfEUHjvHvOsgeK6i0g/1wDgv0CRfh
-	 2XcEeMKp59xCiCdWsOC6WC0YlShuNLvO8zgcYZuDHfN9CsCME59t2HgL89E6U56gVuh1q
-	 LAVAsMEFDvpKW3BtZzAsH07CSmQzMNURTQ2bWrqAcrPAt61RsP2KpE1baJTo8AtuVwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153817;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hYQJzDfRu38dIYcRrSY7rwDIxb4s6Ei47kmoTIkDBNE=;
+	b=sxdEJGGbRb8KuJIs5+aK/hmnuGjTFQHWD0n9u50bgdYVraE7UYwnZCVfZeFCW9VMe4VW
+	 ZX8wVw9Goi28THUl/KVuxzHWjRfqBoa8MXz2GYveGJv3+RL7mIh4OubTm7X/WyFMLLj2m
+	 +vWEZTz8unY6yVNYPHqJNukSCspb8zfs1jT75xIbk248xXDm+G3PIve2z1nvXthgQTmvb
+	 TJGgrzLyy7rVJ4Tn3At8ODcuI515dOPds3XyvKTFZ/J6FBueHyxVL9E0kBBvWkNHCf/6k
+	 0ewuHNyGx4wO6ufYXO4S+yZybAv4ehJIAU2DfYnc346n7jy1Heop4VuHTJcQBFwXCdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FUf+Q4rc;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nBgC66PS;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FUf+Q4rc;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nBgC66PS;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9XHrDzV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF00E606A327
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 09:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF00E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F15606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 09:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FUf+Q4rc;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nBgC66PS;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FUf+Q4rc;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nBgC66PS
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E2D5E2206A;
-	Sun, 13 Dec 2026 09:17:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797153463; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+FepM/ndYGGW6gyApPn9zw1Qf2xeN4WZtH5U5ub6H7c=;
-	b=FUf+Q4rcU+omh3Ccus0lSLd+KJh6LLgKwc0/Nx1az6MZr9CD1bHm5Pgl9d9sffHk7Gge+r
-	jsVnCmxTlFcD7sBKpRHN1l4+P14OIKv9xlL+Nd/Lnp/RBEUSMZ9rjEX67ouW8rbI8uixOX
-	VNUEt37uiwA66n5+Z+kowV+DzB5xEC0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797153463;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+FepM/ndYGGW6gyApPn9zw1Qf2xeN4WZtH5U5ub6H7c=;
-	b=nBgC66PSTIT1xGr7oFFTEftHwkNq/uqBD6N9b8xyNWziPFYiSsnf7kwODav7YeMyuPl8Jr
-	p6KtCmOeoxcyysAw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=FUf+Q4rc;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=nBgC66PS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797153463; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+FepM/ndYGGW6gyApPn9zw1Qf2xeN4WZtH5U5ub6H7c=;
-	b=FUf+Q4rcU+omh3Ccus0lSLd+KJh6LLgKwc0/Nx1az6MZr9CD1bHm5Pgl9d9sffHk7Gge+r
-	jsVnCmxTlFcD7sBKpRHN1l4+P14OIKv9xlL+Nd/Lnp/RBEUSMZ9rjEX67ouW8rbI8uixOX
-	VNUEt37uiwA66n5+Z+kowV+DzB5xEC0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797153463;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+FepM/ndYGGW6gyApPn9zw1Qf2xeN4WZtH5U5ub6H7c=;
-	b=nBgC66PSTIT1xGr7oFFTEftHwkNq/uqBD6N9b8xyNWziPFYiSsnf7kwODav7YeMyuPl8Jr
-	p6KtCmOeoxcyysAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 67F0113326;
-	Sun, 13 Dec 2026 09:17:43 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id RNp/EbdiHms7BQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sun, 13 Dec 2026 09:17:43 +0000
-Date: Sun, 13 Dec 2026 10:17:43 +0100
-Message-ID: <87v74xv8so.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: =?ISO-8859-1?Q?=C9tienne?= Robert <etiennerobert33@gmail.com>
-Cc: "Takashi Iwai" <tiwai@suse.de>,
-	<perex@perex.cz>,
-	<tiwai@suse.com>,
-	<linux-sound@vger.kernel.org>,
-	<mrwillporter@gmail.com>,
-	<arc@gmx.li>,
-	<cryolitia.pukngae@linux.dev>
-Subject: Re: [PATCH v2] ALSA: usb-audio: Add fixed input gain range for Audient iD14 MkII
-In-Reply-To: <18f0c4f9a8753465.ffb52ae859519653.3c018f49249eb087@tower>
-References: <20261211-id14-input-gain-v2-1-ff9cd7043a39@gmail.com>
-	<87se02x4m9.wl-tiwai@suse.de>
-	<18f075eba4372f8a.cb893ad4395804cf.8525fa31046f8905@tower>
-	<87o6aqwv64.wl-tiwai@suse.de>
-	<18f0c4f9a8753465.ffb52ae859519653.3c018f49249eb087@tower>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9XHrDzV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57EA51F01562;
+	Sun, 13 Dec 2026 09:23:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797153817;
+	bh=hYQJzDfRu38dIYcRrSY7rwDIxb4s6Ei47kmoTIkDBNE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L9XHrDzV/H0PcY8RcKbirA4A+De7FlxGVlIHZTCNrzCfzCeAY4gg03oNWGRe6LEuY
+	 b77qDt7z193cdP/H89IwPpBsIw3XVrD3EFGfko3TQIxREHoPw2GvWp9MlEL4xl4KAI
+	 fwRclg1ql7hx8moDXfO9qPvZLAabgEdW3u2AkzL9ykO9g6vz4rPov9cblLC7gTrWQf
+	 JCisbuysxP/rIKnd2+dJElKibswJPTdZDuHhLtMAdsqNaNoVxiI83xYWSZCaRSi/BA
+	 hSoD5NwBtGt6+rx+I56AULg6+NRWWrLvbrGkRJ6GNyueBQOrreEI8Vi/Q+Wj5xl2zG
+	 XbJGuHIEjy/FQ==
+Message-ID: <sashiko-outbox-266549@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: Add capture selector quirk for ASUS
+ Xonar U7 MKII
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Wedge009 <wedge009@wedge009.net>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261213-xonar-u7mkii-v1-1-9a59c2654bd8@wedge009.net>
+References: <20261213-xonar-u7mkii-v1-1-9a59c2654bd8@wedge009.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -123,68 +59,117 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: E2D5E2206A
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.li];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,perex.cz,suse.com,vger.kernel.org,gmail.com,gmx.li,linux.dev];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -12.51
+MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 09:23:37 +0000
 
-On Sun, 13 Dec 2026 10:07:07 +0100,
-Étienne Robert wrote:
-> 
-> On Sat, 12 Dec 2026 13:16:51 +0100, Takashi Iwai wrote:
-> > OK, even if so, the place to hook should be volume_control_quirk(), I
-> > guess.  And there is an ongoing work to generalize this kind of mixer
-> > volume quirk, too:
-> >   https://lore.kernel.org/20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev
-> 
-> volume_control_quirks() isn't reached for this control: GET RANGE stalls,
-> get_ctl_range() returns -EAGAIN, and get_min_max_with_quirks() returns
-> before the quirks run. Since cval->initialized stays 0, the next info
-> call retries the query and resets the range again.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: usb-audio: unguarded UAC2 quirk aborts probe in
+  snd_xonar_u7mkii_init()
+- [Medium] ALSA: usb-audio: snd_xonar_u7mkii_init() resume races with
+  selector controls
+--
 
-Hm, so it'd be an entry with the fixed entries.
+commit d463c50bcdc5d0cf8c6e1ca0940537cd78f19127
+Author: Wedge009 <wedge009@wedge009.net>
 
-> I'm happy to rework it on top of that series once it lands. Should the
-> range then come from its table, with the RANGE query skipped for
-> matching controls?
+ALSA: usb-audio: Add capture selector quirk for ASUS Xonar U7 MKII
 
-Yes, that makes sense.
+This commit adds a mixer quirk for the ASUS Xonar U7 MKII that toggles
+UAC2 Selector Unit 20 to the other input and back during mixer creation
+and resume so microphone capture works after power-up.
 
+> diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+> index 6ab868182ff5d..70f9ef42597e0 100644
+> --- a/sound/usb/mixer_quirks.c
+> +++ b/sound/usb/mixer_quirks.c
+> @@ -5205,6 +5205,55 @@ static int snd_gsx1000_controls_create(struct usb_=
+mixer_interface *mixer)
 
-thanks,
+[ ... ]
 
-Takashi
+> +static int snd_xonar_u7mkii_init(struct usb_mixer_interface *mixer)
+> +{
+> +	struct snd_usb_audio *chip =3D mixer->chip;
+> +	u8 cur =3D 1;	/* 1 =3D Mic, 2 =3D Line */
+> +	int err;
+> +
+> +	err =3D snd_usb_ctl_msg(chip->dev, usb_rcvctrlpipe(chip->dev, 0),
+> +			      UAC2_CS_CUR,
+> +			      USB_RECIP_INTERFACE | USB_TYPE_CLASS | USB_DIR_IN,
+> +			      UAC2_SU_SELECTOR << 8,
+> +			      snd_usb_ctrl_intf(mixer->hostif) |
+> +			      (XONAR_U7MKII_SELECTOR_ID << 8),
+> +			      &cur, sizeof(cur));
+> +	if (err < 0 || (cur !=3D 1 && cur !=3D 2))
+> +		cur =3D 1;
+> +
+> +	err =3D snd_xonar_u7mkii_set_selector(mixer, cur =3D=3D 1 ? 2 : 1);
+> +	if (err < 0)
+> +		return err;
+> +	return snd_xonar_u7mkii_set_selector(mixer, cur);
+> +}
+
+[Severity: Medium]
+Can snd_xonar_u7mkii_init() abort probing the entire audio device when
+the device is not in UAC2 mode, lacks Selector Unit 20, or stalls a
+control transfer?
+
+It sends hardcoded UAC2 requests to unit 20 without checking
+mixer->protocol =3D=3D UAC_VERSION_2 or whether unit 20 exists, continues to
+SET_CUR even when GET_CUR fails, and propagates negative SET_CUR errors
+to snd_usb_mixer_apply_create_quirk().
+
+In snd_usb_create_mixer(), a negative return frees the mixer and fails
+usb_audio_probe(), breaking playback as well as capture.  Guarding on
+mixer->protocol =3D=3D UAC_VERSION_2, returning 0 if GET_CUR fails, and
+warning instead of failing on SET_CUR errors would keep the card usable.
+
+[ ... ]
+
+> @@ -5424,6 +5476,9 @@ void snd_usb_mixer_resume_quirk(struct usb_mixer_in=
+terface *mixer)
+>  	case USB_ID(0x0bda, 0x4014): /* Dell WD15 dock */
+>  		dell_dock_mixer_init(mixer);
+>  		break;
+> +	case USB_ID(0x0b05, 0x183c): /* ASUS Xonar U7 MKII */
+> +		snd_xonar_u7mkii_init(mixer);
+> +		break;
+>  	case USB_ID(0x040b, 0x0897): /* Weltrend XiiSound (Redragon H878) */
+>  		snd_xiisound_init_fu_pins(mixer);
+>  		break;
+
+[Severity: Medium]
+Can snd_xonar_u7mkii_init() race with concurrent selector kcontrol
+updates during USB runtime resume?
+
+During runtime autosuspend, usb_audio_suspend() leaves card->power_state
+in SNDRV_CTL_POWER_D0, so control ioctls do not block.  usb_audio_resume()
+increments chip->active before snd_usb_mixer_resume(), so
+snd_usb_autoresume() returns early without waiting for resume to finish:
+
+CPU0                                CPU1
+usb_audio_resume()
+  atomic_inc(&chip->active)
+  snd_usb_mixer_resume()
+    snd_xonar_u7mkii_init()
+      GET_CUR -> cur =3D 1 (Mic)
+                                    mixer_ctl_selector_put(Line =3D 2)
+                                      lock(&mixer->lock)
+                                      snd_usb_autoresume() -> 0
+                                      SET_CUR(2)
+                                      unlock(&mixer->lock)
+      SET_CUR(2)
+      SET_CUR(1)  <-- reverts Line back to Mic
+
+The user's switch to Line is silently overwritten back to Mic with no
+ALSA control event notification, or skipped if mixer_ctl_selector_put()
+reads the transient value 2 between the two SET_CUR calls.
+
+Note that acquiring mixer->lock directly inside snd_xonar_u7mkii_init()
+would self-deadlock when a mixer kcontrol triggers runtime autoresume
+while already holding mixer->lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-xonar-u7mk=
+ii-v1-1-9a59c2654bd8@wedge009.net?part=3D1
