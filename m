@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171607;
-	b=uBFWbzRW4A8tYisMYGFm0P/5qmc5c0OdVhtUE4x6TfaTDU4k9u9n3cRip1XptPJJftkK
-	 5OwIEObaSXl5+WWtdP2YZfxyoXcolX57dUupfsOobmF8XX7Kam250nidbjUR6OxmTCpsv
-	 XKwPOE35tVu8abZ/AIkeJj2by8B3Qr3WewNdakepIceNXDqxBwkdVFQDFT+qt+28Op6EL
-	 LfjOqMYyaZ7nMoD2Dogr7r4MXCMQyfGGOr2Wd/00KpW2OLWNjaKJTMaANIovErtzldmqP
-	 wbmbb1mZ1nygkB1jrV3rz/d3AbQGfiqAp91eO5UesOoETBWm8kco531fMJ9spfVqa+g==
+	t=1797172445;
+	b=mm+nsfdswDaV9qqpE+Adx0z6sb5TWSWsg7h+kG0hcUZ80kbRt/AUaNTWfWTV7abGUFhh
+	 4zekHqFvE2N14OrSjuIulJ3maH1azsatCSlYsw0CTshHAKkcYQuySWv5JKmwmVTrU4fbl
+	 06/cOwkyRUuUxrmy78tW1aqvnLboIadiYD2HT6CWh/6W1lw/O/uBh8Dqm0XAe+Fz0VeOj
+	 qEU5JPzzbABCnZnMXJdXZaAnuG7PdXdjCupaRjcpryIWOaHcVZ1Ecrlk0r23mplYcIt+v
+	 Fn/FAEqypQubZGp53vmQ7LqWfT+QGWkXkVzgvph44NDqkJ8MZMuAzauc006/uMLwy6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172445;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6USLhrpuld3QeHVyisu6luBOV0wzEGSjOxVNxr5Q4Us=;
-	b=PtWoU4s9pgHtTxmMTby3+DyTJlct9vwGaUME56uNZGRGJ3soPcW2p2YEbnTICsc3wSFl
-	 QEwCzUKB+KaPadYHoQlss5S1QmIdLZ9OdHSQgC+NUkGa3LRYnkSQpEh+gWSbtl9GjGCQU
-	 LovTK7EFWEiuPaCSsYf+kV8BlzdpIvRuHzQbTNmoqYwU2JJG0Snk8/FbA661AXuIdHyF0
-	 6jDBZFWt/lkJapLHTUQOhCu3lIGPTd84zFtUJ6wVIYUM4bE7WlcNULQSUO0b9Po00+EtW
-	 dpTkkmj8w8jSAL1/ZEJ/rhvgQPgYlskXGpXXMdgWVsALqypsTlI6HfU+IKaPkqe4mbQ==
+	bh=j8UrhSQmtuGgW6g4ut9Z3MeYOoORZg/pdssplt4WSj4=;
+	b=2OI/qO7Q+cvPj98Qt7KoY57uP/gH7+iI9NN71ukxrPtM04xuvuJpOubS7PRkrhrypEN0
+	 G0sudy3zkmpOv1PB5zt11BObGCv9CBZcH5DJ5vdAuWToxE/HPOy23YpPpeBANNuZHY7Fh
+	 N57/6Zx7HhhtcCowbhH0zkTRJ55k3AQ6lkpUDIPQ9E1cmflo8EDp0OD73oicxZ3hkv5q9
+	 m3Dn6wnSXtZ/FZzzscolEpllabJfNxI1hzdWuPhFjkf61m/LBsFsvHSa+ZsfQJ3XXvmLQ
+	 quojxh88C+egtMWQnB3RVoM5Ar22/VuwDLGRChVwi2PxfiHiXqGuZzqWKdWcT0M89Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbEunINI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzkPCMlS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014FE606A682
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48019606A31D
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbEunINI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7321F0156B;
-	Sun, 13 Dec 2026 14:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzkPCMlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D372F1F01562;
+	Sun, 13 Dec 2026 14:34:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171606;
-	bh=6USLhrpuld3QeHVyisu6luBOV0wzEGSjOxVNxr5Q4Us=;
+	s=k20260515; t=1797172444;
+	bh=j8UrhSQmtuGgW6g4ut9Z3MeYOoORZg/pdssplt4WSj4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lbEunINIC2f8SWUKC2hxt3IHGCLW6I603F+DwVy1Nge9H26sxqb01aC/LuBV5MRxN
-	 INNOZBgD8czNv4u7sJo0cKU0p7MnGg0j7XrU11DJ8j//peJRcRw8WX5hJlaY/WHY1E
-	 bvTHbkQRasBgK5BA0XvennKwMWM5BNDT1PQdiZOO3dmmP3ex8H1Lxlu5jYShcDejNL
-	 PhjFU2V8UMvPBRTkdxIrxJjEI2oYeqwynvx85yRQBN+NpqVTMa7KTGwB33ByNESSZM
-	 cc1K3SfwTJi8FTwje7EARmf2JxgAzF7iMNP+Yf69RC/2WJ4h7BuV+R7tDqzlcW86n5
-	 37C2z/skDXeJg==
-Message-ID: <sashiko-outbox-266859@kernel.org>
+	b=YzkPCMlSq1sSF58yyxc35M2mLQh91bg+tAalZURwYVlUMt9SCNdQfH3jhphfsmxtS
+	 zSHpzkZ8B2wD8OOg5E/pbvzgl10lSXJsxmGIwccoHXjh+oo++pcubZh082Pt0Xkzsn
+	 ILk4WMl7ernGh2pnMte/SrcfwdRXVG1SyNPq/muJxrnWPdRjRrtxeHKMRZ87ntSF5V
+	 QNXI5OC8gVZdvEYU9SneRKtkYTo78DThimYKW8H2F8HufbM9N+Qrwwz53pwpIUt3r3
+	 WpICi5++HNhLpFPT7g3YaRxewevcuc5Bk/Oker+MhFaPpeSEpkVnxO6m3TrO4r8AxC
+	 plMg8eBXFu3Bg==
+Message-ID: <sashiko-outbox-266866@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wcd938x: quiet impedance ramp errors
+Subject: Re: [PATCH v2] ASoC: sma1307: unregister component in i2c remove
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
+To: "Hao Jiang" <haojiang@stu.pku.edu.cn>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261213140729.11981-1-zy349931@163.com>
-References: <20261213140729.11981-1-zy349931@163.com>
+In-Reply-To: <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
+References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+ <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,58 +60,91 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 14:20:06 +0000
+Date: Sun, 13 Dec 2026 14:34:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: wcd938x: silencing ramp error contradicts MBHC and
-  floating-Z logic
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: sma1307: cancel check_fault_work before unregistering
+  component
+- [Low] ASoC: sma1307: inaccurate devres ordering description in commit
+  message
 --
 
-commit 7eff2b7237550e0f89390e8ff4d14919c5f15b35
-Author: Yong Zhang <zy349931@163.com>
+commit ffa08ae1faaf99bf9e1b0ed52132dabad1cdcad9
+Author: Hao Jiang <haojiang@stu.pku.edu.cn>
 
-ASoC: codecs: wcd938x: quiet impedance ramp errors
+ASoC: sma1307: unregister component in i2c remove
 
-This patch changes the impedance detect ramp error message in
-wcd938x_mbhc_get_result_params() from dev_err() to dev_dbg().
+This commit switches sma1307 from devm_snd_soc_register_component() to
+snd_soc_register_component() and unregisters the component in
+sma1307_i2c_remove().
 
-> diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
-> index 1c4833584b5ef..8a863a27c70e1 100644
-> --- a/sound/soc/codecs/wcd938x.c
-> +++ b/sound/soc/codecs/wcd938x.c
-> @@ -2091,7 +2091,7 @@ static void wcd938x_mbhc_get_result_params(struct s=
-nd_soc_component *component,
->  		usleep_range(5000, 5050);
+> sma1307_i2c_remove() only cancels the fault work and never unregisters the
+> ASoC component.  The i2c core releases every devres entry attached to the
+> client device right after ->remove() returns (devres_release_group() in
+> i2c_device_remove()), before the component devres action runs.
+
+[Severity: Low]
+Is this description of the devres ordering accurate?
+
+i2c_device_probe() leaves client->devres_group_id open, so
+devm_snd_soc_register_component() adds devm_component_release() to that
+group.  devres_release_group() runs devm_component_release() in reverse
+order after freeing the newer sma1307_setting_loaded() devm_kzalloc()
+buffers.
+
+> diff --git a/sound/soc/codecs/sma1307.c b/sound/soc/codecs/sma1307.c
+> index 8b6ba2d3d8351..e24d9d19f4f0b 100644
+> --- a/sound/soc/codecs/sma1307.c
+> +++ b/sound/soc/codecs/sma1307.c
+
+[ ... ]
+
+> @@ -2030,6 +2030,7 @@ static void sma1307_i2c_remove(struct i2c_client *c=
+lient)
+>  	    (struct sma1307_priv *)i2c_get_clientdata(client);
 > =20
->  	if (!c1 || !x1) {
-> -		dev_err(component->dev, "Impedance detect ramp error, c1=3D%d, x1=3D0x=
-%x\n",
-> +		dev_dbg(component->dev, "Impedance detect ramp error, c1=3D%d, x1=3D0x=
-%x\n",
->  			c1, x1);
->  		goto ramp_down;
->  	}
+>  	cancel_delayed_work_sync(&sma1307->check_fault_work);
+> +	snd_soc_unregister_component(&client->dev);
+>  }
 
 [Severity: Medium]
-Does demoting this message to dev_dbg() hide a spurious plug-insertion
-and an unhandled ramp failure rather than normal unplugged behavior?
+Can check_fault_work be re-queued during snd_soc_unregister_component()
+and run after devres_release_group() frees sma1307 and sma1307->regmap?
 
-Impedance detection only runs on plug insertion via
-wcd_mbhc_report_plug_insertion() -> wcd_mbhc_compute_impedance() ->
-wcd938x_wcd_mbhc_calc_impedance().  Firing on boot with an empty jack
-points to a spurious plug detection, such as wrong devicetree jack flags.
+In snd_soc_card_cleanup_resources(), snd_soc_flush_all_delayed_work() runs
+after snd_soc_dapm_shutdown().  It flushes snd_soc_close_delayed_work(),
+which calls snd_soc_dapm_stream_event() -> dapm_power_widgets() without
+checking card->instantiated.
 
-In wcd938x_mbhc_get_result_params(), floating impedance is handled only
-when c1 and x1 are non-zero (denom <=3D 0 and x1 < minCode_param[noff]).
-When !c1 || !x1 triggers, *zdet is left at 0 from
-wcd938x_mbhc_zdet_ramp().
+If a dirty widget on a complete path through AMP Power is powered back up
+there, SND_SOC_DAPM_POST_PMU runs sma1307_startup() and queues
+check_fault_work with no later PRE_PMD or cancel_delayed_work_sync():
 
-With z1L left at 0, wcd938x_wcd_mbhc_calc_impedance() satisfies
-WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(0), runs four ramps in total, and
-misclassifies the jack as WCD_MBHC_HPH_MONO with zl =3D 0 and zr =3D 0.
-That explains the four boot errors, which are a real failure path.
+CPU0                                  kworker
+sma1307_i2c_remove()
+  cancel_delayed_work_sync(...)
+  snd_soc_unregister_component()
+    snd_soc_card_cleanup_resources()
+      snd_soc_dapm_shutdown()
+      snd_soc_flush_all_delayed_work()
+        snd_soc_dapm_stream_event()
+          dapm_power_widgets()
+            sma1307_startup()
+              queue_delayed_work(...)
+devres_release_group()
+  /* frees sma1307 and regmap */
+                                      sma1307_check_fault_worker()
+                                        regmap_read(sma1307->regmap, ...)
+                                          <-- use-after-free
+
+Cancelling check_fault_work before snd_soc_unregister_component() also
+disables thermal and fault monitoring while snd_card_disconnect_sync()
+waits for open ALSA files to close and the amplifier stays powered on.
+
+Unregistering the component before calling cancel_delayed_work_sync()
+avoids both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140729.1198=
-1-1-zy349931@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213141618.3543=
+611-1-haojiang@stu.pku.edu.cn?part=3D1
