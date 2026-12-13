@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171431;
-	b=LjWuBemCUsSqzJAVuctlIsUwTt3d/J3FQV+7/E5vdrJHcLa2qMD+3fG134tXWVcVGCkS
-	 31dD6nLU0CP4CWwg466gedapTIjXgEZkQjggBxLLuukTil1sOA41+xkJOdOUh6+gn0LRb
-	 d4xYJPvkG/HGkHnb2Qjjikde7fBEb/Z10sKfypoQmAeOVcCE05yWxxsoj5fPO/B4BaMwe
-	 pC1CGel3ZRHGw4UH6gmDlE632nyn0zAp7HFvYMabvhipQFE4zlQZAsHi0T9SMtIsKiSuZ
-	 qLtuwsXYzQ3p6A5cqO1hKX/u1lhqnI3OjCu1jh+OJ0mcxB2PHI7OUfShcUMvGnYfZjg==
+	t=1797171607;
+	b=uBFWbzRW4A8tYisMYGFm0P/5qmc5c0OdVhtUE4x6TfaTDU4k9u9n3cRip1XptPJJftkK
+	 5OwIEObaSXl5+WWtdP2YZfxyoXcolX57dUupfsOobmF8XX7Kam250nidbjUR6OxmTCpsv
+	 XKwPOE35tVu8abZ/AIkeJj2by8B3Qr3WewNdakepIceNXDqxBwkdVFQDFT+qt+28Op6EL
+	 LfjOqMYyaZ7nMoD2Dogr7r4MXCMQyfGGOr2Wd/00KpW2OLWNjaKJTMaANIovErtzldmqP
+	 wbmbb1mZ1nygkB1jrV3rz/d3AbQGfiqAp91eO5UesOoETBWm8kco531fMJ9spfVqa+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171607;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Zhh9IJ5osUfiwNposQDHqapx9W3Yj0dmYWCYgt9bgzo=;
-	b=4nquJEVFb8SNTFjpx7xowH/SMFNAE7kX2yEMFabDj9FhJIAvhCYrPCZCHZwUXTmLGmGZ
-	 6zxhcy5CtEulePQ9Nv18VfkkU1AkC9Qd0Mlr1gZpEurC7B0oAtavYIqzJNq8fBU0R8fzY
-	 LbpEkYBIH7kKsHQtJiZ6nhqn6fx+QsbSdx7WQCwHxHaNslp46NrwRpIH6tLDdAWhHekvo
-	 ui2FobumFDPKTbbwWMqqtiamOS4igzFz6dUEhnMAomTw8z1pDFQnzotHi4KxMj4S4UMl+
-	 H6B5lrIZa3jEnzdpDuyCJT2oodRIhOPaqAsHE7OvBHoh3t8f7WYNVPkJzZ3T52on6vg==
+	bh=6USLhrpuld3QeHVyisu6luBOV0wzEGSjOxVNxr5Q4Us=;
+	b=PtWoU4s9pgHtTxmMTby3+DyTJlct9vwGaUME56uNZGRGJ3soPcW2p2YEbnTICsc3wSFl
+	 QEwCzUKB+KaPadYHoQlss5S1QmIdLZ9OdHSQgC+NUkGa3LRYnkSQpEh+gWSbtl9GjGCQU
+	 LovTK7EFWEiuPaCSsYf+kV8BlzdpIvRuHzQbTNmoqYwU2JJG0Snk8/FbA661AXuIdHyF0
+	 6jDBZFWt/lkJapLHTUQOhCu3lIGPTd84zFtUJ6wVIYUM4bE7WlcNULQSUO0b9Po00+EtW
+	 dpTkkmj8w8jSAL1/ZEJ/rhvgQPgYlskXGpXXMdgWVsALqypsTlI6HfU+IKaPkqe4mbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keserzQf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbEunINI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5772F606A31D
-	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014FE606A682
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 14:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keserzQf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4971F01562;
-	Sun, 13 Dec 2026 14:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbEunINI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7321F0156B;
+	Sun, 13 Dec 2026 14:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171431;
-	bh=Zhh9IJ5osUfiwNposQDHqapx9W3Yj0dmYWCYgt9bgzo=;
+	s=k20260515; t=1797171606;
+	bh=6USLhrpuld3QeHVyisu6luBOV0wzEGSjOxVNxr5Q4Us=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=keserzQfi0E2abxfNgc6EZbUAKG+T4mhlNtx59ln8b4gRqP5iK2JvzVKjQ5XHXGWt
-	 NNbaHsyfZKtTvuYZ9ImFH7X7KfNo8qnQbqwp0hwoXY7HmoQF50zGcRn9bPfFOIk+Kk
-	 54gXsm4eqADUrY8pTxwkZESfhriwgP6nS1efIHJezlgR+/N6jdcLK84a6cIDc0aMHs
-	 APWToaoHOrLZmfTuK8GFu8FOB7qYGm6kEo2ulcdXMR8HOcOe6cdpyhtCa4H7jy11G5
-	 2Uwe9TZvwMcjCFd0EPsARl0uwl3IFVpaQai+C/QNNYAvzWuMTqWA3tu4hS6ORC20pT
-	 FSvGbU6T1Gckw==
-Message-ID: <sashiko-outbox-266856@kernel.org>
+	b=lbEunINIC2f8SWUKC2hxt3IHGCLW6I603F+DwVy1Nge9H26sxqb01aC/LuBV5MRxN
+	 INNOZBgD8czNv4u7sJo0cKU0p7MnGg0j7XrU11DJ8j//peJRcRw8WX5hJlaY/WHY1E
+	 bvTHbkQRasBgK5BA0XvennKwMWM5BNDT1PQdiZOO3dmmP3ex8H1Lxlu5jYShcDejNL
+	 PhjFU2V8UMvPBRTkdxIrxJjEI2oYeqwynvx85yRQBN+NpqVTMa7KTGwB33ByNESSZM
+	 cc1K3SfwTJi8FTwje7EARmf2JxgAzF7iMNP+Yf69RC/2WJ4h7BuV+R7tDqzlcW86n5
+	 37C2z/skDXeJg==
+Message-ID: <sashiko-outbox-266859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: qcom: q6apm: don't log an expected SPF state
- timeout
+Subject: Re: [PATCH] ASoC: codecs: wcd938x: quiet impedance ramp errors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yong Zhang" <zy349931@163.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261213140740.12421-1-zy349931@163.com>
-References: <20261213140740.12421-1-zy349931@163.com>
+In-Reply-To: <20261213140729.11981-1-zy349931@163.com>
+References: <20261213140729.11981-1-zy349931@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,75 +59,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 14:17:10 +0000
+Date: Sun, 13 Dec 2026 14:20:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ASoC: qcom: commit message misnames prm_probe() and misstates
-  apm_probe()
-- [Low] ASoC: qcom: duplicated q6apm_send_cmd_sync() wrapper and extra
-  bool parameter
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: wcd938x: silencing ramp error contradicts MBHC and
+  floating-Z logic
 --
 
-commit 08f7749e9c5ce3b8a1af64a02f4eba3520a259da
+commit 7eff2b7237550e0f89390e8ff4d14919c5f15b35
 Author: Yong Zhang <zy349931@163.com>
 
-ASoC: qcom: q6apm: don't log an expected SPF state timeout
+ASoC: codecs: wcd938x: quiet impedance ramp errors
 
-This commit adds a silent_timeout flag to audioreach_send_cmd_sync() and
-uses it from q6apm_get_apm_state() so that SPF state query timeouts are
-logged at debug level rather than as errors.
+This patch changes the impedance detect ramp error message in
+wcd938x_mbhc_get_result_params() from dev_err() to dev_dbg().
 
-> APM_CMD_GET_SPF_STATE doubles as a DSP readiness check: q6prm_probe()
-> and apm_probe() send it while the audio DSP may still be booting.  A
-> timeout is a valid answer and the caller defers and retries.
-
-[Severity: Low]
-Does apm_probe() actually defer and retry on timeout?  apm_probe()
-discards the return value of q6apm_get_apm_state() and proceeds directly
-to snd_soc_register_component(), so timeouts there are now downgraded to
-dev_dbg() even though it does not defer or retry.
-
-Also, the probe function in q6prm.c is named prm_probe(), not
-q6prm_probe().
-
-[ ... ]
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 4cb597d737b16..01755227e72c6 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-> @@ -37,7 +37,18 @@ int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_=
-pkt *pkt,
->  	pkt->hdr.dest_domain =3D audioreach_gpr_dest_domain(gdev);
+> diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+> index 1c4833584b5ef..8a863a27c70e1 100644
+> --- a/sound/soc/codecs/wcd938x.c
+> +++ b/sound/soc/codecs/wcd938x.c
+> @@ -2091,7 +2091,7 @@ static void wcd938x_mbhc_get_result_params(struct s=
+nd_soc_component *component,
+>  		usleep_range(5000, 5050);
 > =20
->  	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->l=
-ock,
-> -					NULL, &apm->wait, pkt, rsp_opcode);
-> +					NULL, &apm->wait, pkt, rsp_opcode, false);
-> +}
-> +
-> +static int q6apm_send_cmd_sync_may_timeout(struct q6apm *apm, struct gpr=
-_pkt *pkt,
-> +					   uint32_t rsp_opcode)
-> +{
-> +	gpr_device_t *gdev =3D apm->gdev;
-> +
-> +	pkt->hdr.dest_domain =3D audioreach_gpr_dest_domain(gdev);
-> +
-> +	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->l=
-ock,
-> +					NULL, &apm->wait, pkt, rsp_opcode, true);
->  }
+>  	if (!c1 || !x1) {
+> -		dev_err(component->dev, "Impedance detect ramp error, c1=3D%d, x1=3D0x=
+%x\n",
+> +		dev_dbg(component->dev, "Impedance detect ramp error, c1=3D%d, x1=3D0x=
+%x\n",
+>  			c1, x1);
+>  		goto ramp_down;
+>  	}
 
-[Severity: Low]
-Can q6apm_send_cmd_sync() and q6apm_send_cmd_sync_may_timeout() share an
-internal helper instead of duplicating the wrapper body?
+[Severity: Medium]
+Does demoting this message to dev_dbg() hide a spurious plug-insertion
+and an unhandled ramp failure rather than normal unplugged behavior?
 
-Also, adding a ninth bare bool parameter to the exported
-audioreach_send_cmd_sync() helper for a single static caller forces every
-other call site to pass an opaque trailing false literal.
+Impedance detection only runs on plug insertion via
+wcd_mbhc_report_plug_insertion() -> wcd_mbhc_compute_impedance() ->
+wcd938x_wcd_mbhc_calc_impedance().  Firing on boot with an empty jack
+points to a spurious plug detection, such as wrong devicetree jack flags.
+
+In wcd938x_mbhc_get_result_params(), floating impedance is handled only
+when c1 and x1 are non-zero (denom <=3D 0 and x1 < minCode_param[noff]).
+When !c1 || !x1 triggers, *zdet is left at 0 from
+wcd938x_mbhc_zdet_ramp().
+
+With z1L left at 0, wcd938x_wcd_mbhc_calc_impedance() satisfies
+WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(0), runs four ramps in total, and
+misclassifies the jack as WCD_MBHC_HPH_MONO with zl =3D 0 and zr =3D 0.
+That explains the four boot errors, which are a real failure path.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140740.1242=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213140729.1198=
 1-1-zy349931@163.com?part=3D1
