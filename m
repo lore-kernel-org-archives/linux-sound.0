@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797145748;
-	b=kqpEBOfsOBfb0NgeEhjj/uLElgXbu903fDjBHfR7ehmvo326iJW0izDbW1R8Ze9aIqOt
-	 tHNWivxEAi8BGn1S9LU/x1e6OOkngPjuMPOo1EjBuap22OwS3GklVxbKDcoVHPp2bm2VP
-	 9SS7TxTj9wcDBluthwa0kUk1/ZoD+TqwqRY6aWL7QwpULeGz8kaE2zvSo+nUwr5jA1CWJ
-	 UDLqu6cTRnmGVnTMnRwFwKaYj9Q4rH99PtZdWeIdavay1n/vDnT1C+ExIffpI/5i2HZmN
-	 iyWKuhTRczBTnyNtBfTEYGkWI0hQq4m1t8+FvF6pJGb9p4mCn2u9MtEfV/sq/3xmR7g==
+	t=1797146912;
+	b=kpDrvmtgKd9dPKywK7x68+Lrv+a9pcSf0DaknnZmyvIH/NPl+EDoxJmTw6zEcexXBNlH
+	 nO2xLQWyuA6F8Go235ptbfrfLqVjNFPnI0f3afO6oClaYclHgNYpxHaNsLL8Ppr0vfrBL
+	 EUADL3YdXczUx4MEe7yt6MG9Y7DSbSXNfuJbUasEgUf7v6MoA7NITiDjeoO5fujsJ6yzp
+	 EyclMaf7+tzyRWdYscSdJ7rU/FBsFPpz1AdL9G0jH5HwrO7lXjPLggE9UgWoIPATELrXq
+	 F8MiHMSNd0YmCGWgCw2F2eZ6ydcBDA0ECvLzdjgpFCnlkYPGX8kyibc8jvoCrLYplSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797145748;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+Y1bSzB6fj+UDrI3qmMmcUp/0mgpENZgDhk/fHziF24=;
-	b=M8c1afa4y85x5K1/KVyQgW6a7vqIjKijL33VB1FPYbF05FsK6d9QcZTx+EeNG+wQQk/B
-	 Wq51Yc7yUoVAjtGnVBWIRJ1Fe3CdJ9a2dMd3j3QXkpAW4KBm9M0EXrq5fpxUnK44FDYu4
-	 SNe4coAFmM5t2u7ogtvJ8mDb0fFkNNVZD3s/WLuWm0nSsmP14GVPYqJHTLGLLXR37J1s5
-	 P+3iomwTbzCD+ffFb324qG/KXstxq4K8vBY3idxdg14nSaIUjzYMP6SEHwGoX+QD1ZWjV
-	 H3MPrAQjwjasAziMHpI+sdvXfQHVJMCd1MgXA4i5xyGVm/cbLL7QzY5dXauUbjPWE2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797146912;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
+	 References:MIME-Version:Content-Type;
+	bh=4fBzYbia2CsmPeiWUaSIXnPicYU7REmgOJ/gDbfl1Yo=;
+	b=V8OahOXq3LX4qcrF+sEks9ILWpA5T7YCyYGhk/HEeTVMKzvs2yRX3F47v/dRjmAKwRL6
+	 zTUqkm8T/MrFnofKnK/9sPy5Aa4N5ojj/O1JDkRz1uUs+0Q9+nDSIH4yFsTvLkVlzSMCH
+	 /xChWibMrQdlel652x1/FvXZ4kJHX8pthN6OwjvgBPpX9kblTRLQ/Y+Fdpi6oMnpx/9aY
+	 8F42ELcXoBjt5OthKuuUPfAy/G2wjWai8Lf+O9zBXw3OXGuS0Rf3KhQD2PgIIkvQY/g5s
+	 Gooi+OgrG1Tz2sCDmibMOI9DFAECB7J5XRBeKwT038YvkWVnKeBvCCW3e1lL1YYDuKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I13uNaOO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="ur//OdFy";
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AD8606A31D;
-	Sun, 13 Dec 2026 07:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E1F606A327;
+	Sun, 13 Dec 2026 07:28:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I13uNaOO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2891F00936;
-	Sun, 13 Dec 2026 07:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797145748;
-	bh=+Y1bSzB6fj+UDrI3qmMmcUp/0mgpENZgDhk/fHziF24=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I13uNaOOxxYygMPndhfM2hkAHjkfcCAj5F5LdkuTV2xcgBF3inGaPfwbIfZH+mGgM
-	 63dySstRM7fzyktJGlRgg+7Iwu2nlTvdX00/m9lUvJMMWnRd66L5HjcRKFeYpzDXUN
-	 j4ICbsnPIvIBx8jjXUPCIP4stHZsk83Idel/+JYGNrzcYKFqY+OWAE1PPLvqLz+IFP
-	 WROl3WoH/5kjv1LSOGzTsZpc/4QS+WNRk095vPtY5fPFrDVscbKrt/KaQOVVMn5gyq
-	 pPSvPXdBxzyrrhQ/OwCaZHY/AijDxTfmX8fj3Cy69bbBVkXGnUEFZ4hrULu2R/XAJD
-	 M6yNgOnpivlMQ==
-Message-ID: <sashiko-outbox-266384@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/9] pinctrl: cirrus: cs42l43: Fix firmware node
- reference count underflow
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <20261212-pinctrl-fwnode-fix-v3-7-17b2f02d030a@gmail.com>
-References: <20261212-pinctrl-fwnode-fix-v3-0-17b2f02d030a@gmail.com>
- <20261212-pinctrl-fwnode-fix-v3-7-17b2f02d030a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ur//OdFy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=4fBzYbia2CsmPeiWUaSIXnPicYU7REmgOJ/gDbfl1Yo=;
+  b=ur//OdFy4iAM2kKogxPI3GhorvyqnlAKJKPOrlpEhB7H9F2GYGRMQsZA
+   4/eRdjH6dndmnSmfqRXXT1KFmmG+ehNzSDwLjF0W55Hk+VpW2KHtYnMu6
+   2ET5AD8+Zzcp05MCUhyvmudx6izp8yL1GI8t6gsMCikm4ObVktZaT72/B
+   8=;
+X-CSE-ConnectionGUID: H0U5fCvwTyKXiblha20QQA==
+X-CSE-MsgGUID: shiT8CVjQxmX/aPEA9DZvQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,97,1794870000"; 
+   d="scan'208";a="165520898"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 08:28:27 +0100
+Date: Sun, 13 Dec 2026 08:28:26 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Mark Brown <broonie@kernel.org>
+cc: Julia Lawall <Julia.Lawall@inria.fr>, Shenghao Ding <shenghao-ding@ti.com>, 
+    kernel-janitors@vger.kernel.org, Kevin Lu <kevin-lu@ti.com>, 
+    Baojun Xu <baojun.xu@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+    Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+    linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tas2783A: use non-devm function
+In-Reply-To: <4387b10b-a9c0-4172-8549-17cb4efaaf0d@sirena.org.uk>
+Message-ID: <64db1a1-7b29-9ba5-48f2-f1d3cff1442c@inria.fr>
+References: <20261212144114.2612701-1-Julia.Lawall@inria.fr> <4387b10b-a9c0-4172-8549-17cb4efaaf0d@sirena.org.uk>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,85 +69,19 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 07:09:07 +0000
+Content-Type: text/plain; charset=US-ASCII
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pinctrl: cs42l43: premature fwnode release without gpiolib
-  refcounting
---
 
-commit 9b6c67612929ce1acf9c75b4c050442b94d1acc9
-Author: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-pinctrl: cirrus: cs42l43: Fix firmware node reference count underflow
+On Sat, 12 Dec 2026, Mark Brown wrote:
 
-This commit removes device_set_node() from cs42l43_pin_probe() and passes t=
-he
-firmware node through per-instance pin_desc.fwnode and gpio_chip.fwnode
-fields instead, releasing the probe reference on return via
-__free(fwnode_handle).
+> On Sat, Dec 12, 2026 at 03:41:14PM +0100, Julia Lawall wrote:
+> > Tas_init is called from the end of the probe function.
+> > snd_soc_register_component is the last potentially failing call that
+> > tas_init makes, so the devm function doesn't provide any value for the
+>
+> This doesn't apply against current code, please check and resend.
 
-> diff --git a/drivers/pinctrl/cirrus/pinctrl-cs42l43.c b/drivers/pinctrl/c=
-irrus/pinctrl-cs42l43.c
-> index c548042625877..4d9bfcd1362b5 100644
-> --- a/drivers/pinctrl/cirrus/pinctrl-cs42l43.c
-> +++ b/drivers/pinctrl/cirrus/pinctrl-cs42l43.c
+Thank.  Someone else already made the same change for the same reason.
 
-[ ... ]
-
-> @@ -721,30 +729,16 @@ static int cs42l43_pin_probe(struct platform_device=
- *pdev)
->  	priv->gpio_chip.base =3D -1;
->  	priv->gpio_chip.ngpio =3D CS42L43_NUM_GPIOS;
-> =20
-> -	if (is_of_node(fwnode)) {
-> -		struct fwnode_handle *child;
-> -
-> -		child =3D fwnode_get_named_child_node(fwnode, "pinctrl");
-> -		if (child) {
-> -			ret =3D devm_add_action_or_reset(&pdev->dev,
-> -				cs42l43_fwnode_put, child);
-> -			if (ret)
-> -				return ret;
-> -
-> -			if (!child->dev)
-> -				child->dev =3D priv->dev;
-> -			fwnode =3D child;
-> -		}
-> -	}
-> +	struct fwnode_handle *fwnode __free(fwnode_handle) =3D
-> +		cs42l43_pin_get_fwnode(cs42l43->dev);
-> =20
-> +	priv->pin_desc.fwnode =3D fwnode;
->  	priv->gpio_chip.fwnode =3D fwnode;
-> =20
-> -	device_set_node(priv->dev, fwnode);
-> -
->  	devm_pm_runtime_enable(priv->dev);
->  	pm_runtime_idle(priv->dev);
-> =20
-> -	pctldev =3D devm_pinctrl_register(priv->dev, &cs42l43_pin_desc, priv);
-> +	pctldev =3D devm_pinctrl_register(priv->dev, &priv->pin_desc, priv);
-
-[Severity: Medium]
-Can releasing fwnode on probe return leave gdev->dev.fwnode dangling after
-unbind?
-
-The companion gpiolib reference-counting fix cited in the commit message is
-not in this tree.  gpiochip_add_data_with_key() calls device_set_node()
-without taking a reference, and of_gpiochip_remove() drops its OF reference
-during gpiochip_remove() before gpio_device_put(gdev).
-
-On unbind, devres runs gpiochip_remove() and then pinctrl_unregister(),
-which puts pctldev->fwnode.  If an open /dev/gpiochipN fd still holds gdev,
-gdev->dev.fwnode becomes unreferenced and can cause a use-after-free if a
-dynamic OF overlay node or software node is subsequently freed.
-
-Because this commit carries Fixes tags for earlier kernels that lack the
-gpiolib change, merging or backporting it ahead of that fix exposes this
-lifetime gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-pinctrl-fw=
-node-fix-v3-0-17b2f02d030a@gmail.com?part=3D7
+julia
