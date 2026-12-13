@@ -1,65 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.82.102.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134513;
-	b=T94dgirkALEBvX9EV5WLh75xXCSXdDjKe7DULZz2d4bQnw/olYysYTx5A+XgUJYonWhz
-	 1BZORpdXrsHt0b8GbKMVoV715HHfOHM65aJh9AiEfq7MDmDza/XL0fYx9KOyVEkCHyJim
-	 od43rJQ873P0RhyhzxGxICasOyS+TBvwpevKRqEiVQqnEArw9MVXS1A8XiSKvibgJbdJB
-	 efzD/1W6QZuy3p1w03fY5QCmMCs7aLHfPVcR0ECMcHB/rEvDHuXxhzpUv8b4hWtGwwOBN
-	 I/NcvCxicGo+9zvcWTpjaauL8rW6ywZfl6Dl8X7atv5dNkkqtPQ/GYb+SD/6/BxaIaA==
+	t=1797138236;
+	b=FcnVVxqXOe2ALsLhKkpykiVUtFtXbbra70maY8gkb3LdrZoKihgo9+3CCUQQmUQhpbow
+	 fmrkBhdVkyDtfVR3t1cf0h/Y7P0cxCF9DqT9G1+7rvcR3S3JeEXM6+o9gq5yKB/uybd/C
+	 c+ZLD2DL4V+jHrKcO9YLHcXTKR9kYMG1pSp+lAROy3s0/VmozNrvH4AnpknVW7hyWPekd
+	 BGn5ICy+4wz6rSia1I2PaTx0Po0Jli/s4LpqzE2nvhuGgt7T2X84SONsqCf89k/h2VwVL
+	 x0baj2VpIGldyXqQpQAmDxcqX9FZWMbgd52eo8kATcAJG2/bf3YseYDie40d9CggMzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134513;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RRDkUAhx60zje4ScN4R1aTWpzM6PRvH7+10lMUcIiNQ=;
-	b=nmF3ZG3OOlYVOWOCNGTdQs6gIfu2piDA/u8GU4zBSP5E/6O66IdS9pFsUF8v3tXE5S1b
-	 zEppLk+M6+U4n1x47OkQfw1J2UDQPCin+n1d4HoQOiwmG2WLbjOQA6U6dLPdRDG1pEDLp
-	 Ev2dEMXGuF2Fw51iDCXd04iuMFYPR89gOAuyhSfYQtcrVhQVkxo2WfoQzm83KG9Ly6/Da
-	 XOyvPMFBcIN6VhOYOQLz24LW+bYVU9Deyov9Wd3wp+mEqIU1WaszQCoHN+OYiNqSNRedF
-	 7QWDeeJodhqyUyX9F4lTNuhqidZIhad1YEWt/cW+RtSXiSDwXc7i3gEwYwBfU0SrB/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797138236;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zRZwCKEARULniHn0cgLtaKVzAGqKsXKOeoWPoAS24eQ=;
+	b=SnGuakkP3uC2jDm7K89dKGMwoCGpSbfFSk+EEu6wMuyKMX+FYg8ofgFSUuNfhDjqOE4c
+	 aJakBrk4JGTRtg177wQtXusZwu8gM3R3ZXFXuFLoHb1WveXl0jPaK+7dfyfjvBTgynuEJ
+	 2l+5Ln4BziPmTdRfpPRUom/rCME9N/Vn3Re9I9hHK4nwKHRgJlgnWo3PN9r5RmS4BHA8m
+	 5cb3uicynzF/Aa8Zyde7IeHHJI5EidCoRLWZgaye6+ToJh8hsfKMN7FEv6lvu/nfh4kIl
+	 BfqYsAzi8X/R9iypUNlSoxRtHR/2Z1PNNnvbazXPs7hL4kjfc2ZxiPkkFLguQZmSo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=parsaj.dev;
-	spf=pass smtp.mailfrom=parsaj.dev;
-	dkim=pass header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=DM23CfZl;
-	arc=none smtp.remote-ip=35.82.102.206
-Received: from hognose1.porkbun.com (hognose1.porkbun.com [35.82.102.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jqt/ynK4";
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444D5606A31D;
-	Sun, 13 Dec 2026 04:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=parsaj.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parsaj.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D571606A327
+	for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 05:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D571606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=DM23CfZl
-Received: from parsaj.dev (unknown [194.36.27.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	(Authenticated sender: hi@parsaj.dev)
-	by hognose1.porkbun.com (Postfix) with ESMTPSA id BF1AD475C45;
-	Sun, 13 Dec 2026 04:01:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parsaj.dev;
-	s=default; t=1797134507;
-	bh=RRDkUAhx60zje4ScN4R1aTWpzM6PRvH7+10lMUcIiNQ=;
-	h=From:To:Cc:Subject:Date;
-	b=DM23CfZlvPp5XXUWYzUkwfHbNiGanT4luM9dpZqPtr5JSf1UPY23LP1Lma/ggiEIv
-	 j7AtFup1PRSpKFF3ZGizc/H35mCZQvt8C2xp+rT/k8p3E4YcA34k0jxwvfxghgbKn2
-	 3nUKOhnJeft5sx/S8hw43WKofkhxqGQPAXtXMHyM=
-From: Parsa Jafari <hi@parsaj.dev>
-To: srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	prasad.kumpatla@oss.qualcomm.com,
-	mohammad.rafi.shaik@oss.qualcomm.com
-Subject: [PATCH] ASoC: codecs: wcd937x: Use gpiod_set_value_cansleep() for the reset GPIO
-Date: Sat, 12 Dec 2026 22:01:25 -0600
-Message-ID: <20261213040125.1816733-1-hi@parsaj.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jqt/ynK4
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-843cf077f10so3060480a34.1
+        for <linux-sound@vger.kernel.org>; Sat, 12 Dec 2026 21:03:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797138234; x=1797743034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zRZwCKEARULniHn0cgLtaKVzAGqKsXKOeoWPoAS24eQ=;
+        b=Jqt/ynK4Phz8VRkyC99+CREX0koxsKcAiFuR4dMx69MxZtf/yd5dqrBNtQK5RIf0Rv
+         UA6BnqiNUi8z7abInfQNeVWalDiprOUJtvsMpBgiI2d6iF/GdglcDad0t1j9Xym2e4rk
+         PjtoLF91Wwbj/iTRLjvzrQWbs5FXcpYhZwPtgt9yO5c+VO0lQ8GwIwrx+Hfz6FUsb0Mm
+         xQqddJpHMGIfMF9DYkPhxevM76PictplzFQSC4so0KNJMKv9aAWOcJqvlYenj9n4GKoG
+         1FyoWGlDK9Kqwm2qAGCRiPfbcPRuTBm9+9yQO8/kCuqXw9nWJZhac/+M6zK9M/lLIMKG
+         3WXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797138234; x=1797743034;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zRZwCKEARULniHn0cgLtaKVzAGqKsXKOeoWPoAS24eQ=;
+        b=khUX39yLc85WRk/c1FDZ2SMXNWDqAEJpIvKxzQOOHmy0wPexn92NZdGqfQsHTOfrUY
+         xjlFm6XDEfQkQb8dAzBbD7a1x3Mh+aH6dlpW40ACKCfqFmTBAUyjy/tqzj1E5gMSHYyb
+         Dx/CM+BvGRcCYLyubLAV9C6ML0W5FLOWYSYz7AagD/O5kfpQf607F+5FS7JBl5PMqnlW
+         LmX4DZIZ6G0vake28r6aZXNLOAoZ5OBqryqfSxPRxW8S6vayR24mjeLVtjluGbOOcuHW
+         QVMtFR4/m3jGyk1wVdMBbY/cUpfdoHwkq8NP4L/0OgTvZ8mMDdE+MAoWGNqEq/X4LOaV
+         Ubeg==
+X-Forwarded-Encrypted: i=1; AL+hErEoxXCJ8oKZHveieJkHSedFkTHfHQZNWwSAak2iBV2V45yJL1WwmaOI0M+rC6lS9kBgBRx/LKOIOtZrRQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mvvYiuf4RoXK9r2Gw0ES18lWRwS4FZKMCVmKHSamMyJlKxma3
+	tCK9KcMh09rSJDDh+R/N/69hlAhy284SayvHZV374+fVTzinhDAsbta8
+X-Gm-Gg: AZFdTZds7vciEjSZLoiOhgmoKsPMuAMwEDsqZWSnTr1UBgnAKrDiSQO7W13WVEDqDU6
+	aNMYtwwWlo69sEpekMJrQpNUg61HZJWwOY5zWyOvmdmmaYNvcm1pplTc3c8gnIOrTLZP+QWQqCT
+	wfjOV3LrKQQsnpf75964iHbGGWtV96ILlYmg9aPMf0S3zpIxmc94wUshEYit+VQVECz2rqjc6Uj
+	45bvlPcR76750ZJQcLkvQI+uD7PdPiYdtKpaM/GrBt1STgc2Wb4VzTeJkzh6851SVQyGuWuSD0M
+	XU5ZOusq5hiy5qGCLeH0y1TI3rVeXc4w9jwE3fHYQzow6H5nRYDuKZsj0SvGAmVW652hx61O7v3
+	1tVevE1NhyvxOpPZbRYCZz33aVSHdoyJe73UBR3BYaAXi2rBlVrMTlwf0IJDhEDOKygpaGuEBsz
+	1AaKI55SrkdfKUo6bksNTK80hbEKJpMk5umhjn8YkBwXhDyRVgRJXF1aKAxwfGo7Bx5F23dqKhp
+	TWPxk15kU2W9YgVW9zthxzJ6ppqQIy6MmmyJ7c5f0GsnKQD2WezYOmENcoFrG8KLm2LgQv/KvMN
+	hUJmqY3E9E8ZqK+Yolbwc0Ld+/R3xlEC/Tj+Y0XLynry6w==
+X-Received: by 2002:a05:6820:c91:b0:71a:fd4d:d61b with SMTP id 006d021491bc7-71c623a45f3mr2420267eaf.46.1797138234011;
+        Sat, 12 Dec 2026 21:03:54 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3766640eaf.3.2026.12.12.21.03.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 21:03:52 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Christian Ruppert <arc@gmx.li>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>,
+	Etienne Robert <etiennerobert33@gmail.com>
+Subject: [PATCH v4 00/22] ALSA: usb-audio: Audient driver and iD14 MkI support
+Date: Sat, 12 Dec 2026 23:03:12 -0600
+Message-ID: <20261213050334.4145299-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -71,67 +101,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wcd937x_reset() toggles the reset line with gpiod_set_value(). On boards
-that wire the codec reset to an LPASS LPI pin, both calls trip the
-WARN_ON() in gpiod_set_value() when probe reaches wcd937x_reset(),
-because the LPI GPIO chip can sleep. It is marked as such since
-commit ebc18e9854e5 ("pinctrl: qcom: lpass-lpi: mark the GPIO controller
-as sleeping").
+This series makes mixer_evo, the EVO4 driver, the shared driver for
+Audient USB devices, and adds the Audient iD14 MkI (2708:0002) to it.
 
-  WARNING: drivers/gpio/gpiolib.c:4002 at gpiod_set_value+0xcc/0xd8, CPU#0: kworker/u32:5/72
-  Workqueue: events_unbound deferred_probe_work_func
-  Call trace:
-   gpiod_set_value+0xcc/0xd8 (P)
-   wcd937x_reset+0x28/0x68 [snd_soc_wcd937x]
-   wcd937x_probe+0x268/0x2f4 [snd_soc_wcd937x]
-   platform_probe+0x7c/0xc0
+Changes since v3 (sashiko-bot findings, agreed with Christian [1]):
+- New patch 22: restore the cached controls on resume. This also
+  brings back the FU 12 restore that patch 21 drops.
+- Patch 16: correct a comment. This is the only source change in
+  patches 1 to 21.
+- Patches 3, 8, 14 and 19: clarify the commit messages.
+- Patches 3 and 8: add Fixes tags.
+- Patches 1 to 21: add Christian's Tested-by and Acked-by, which he
+  gave for the whole of v3. Patch 22 is new, so it has neither.
+- Rebased on sound for-next 443056e0eb0c.
 
-wcd937x_reset() is only called from wcd937x_probe() and already sleeps
-in usleep_range(), so use gpiod_set_value_cansleep().
+Overview:
+- Patches 1 to 4: Christian's four pending mixer_evo fixes
+  (Patchwork series 1193966), with small changes agreed with him.
+  They are not in for-next yet, so I carry them here.
+- Patches 5 to 15: rename mixer_evo to mixer_audient and extend its
+  control types. Patch 5 adds me as a second maintainer.
+- Patches 16 to 19: add step sizes, enumerated controls and the
+  iD14 MkI tables. The MkII keeps its generic controls.
+- Patches 20 and 21: merge the get and put functions, and replace
+  the generic FU 12 control of the iD14 MkI.
 
-The in-tree qcm6490-idp has the reset on TLMM and is not affected. The
-warning was reproduced on a Xiaomi Redmi Note 10 Pro (SM7150, WCD9375,
-reset on LPI GPIO 6) with a downstream v7.1-rc3 based kernel and device
-tree, in which wcd937x_reset() is identical. The baseline boot logged
-the two warnings. The patched boot logged none, and the codec bound and
-the sound card registered. On this tree the change is compile-tested
-only, as mainline has no device tree for this phone.
+Tests: Christian tested v3 on an EVO4 with 7.3.8, 7.4-rc5 and
+sound/master. I tested this version on an iD14 MkI with Linux 7.3.6.
+After a system suspend that keeps the card, the driver sends all 69
+cached values and no control value changes. With an injected write
+failure it stops after the failed write, as intended (tested before the
+last rebase, which did not change mixer_audient.c). Patch 22 is not
+tested on an EVO4 yet. Each patch builds on its own with clang, and with
+gcc and W=1, without warnings.
 
-An AI coding assistant (Claude) was used for this patch: it flagged the
-accessor while the codec was being brought up on this phone, drafted the
-change and this message, and ran the two test boots on my device.
+To follow later: a fix for the race between the status interrupt and
+the value cache (see patch 14). Other USB mixer drivers have the same
+pattern, so it gets its own RFC.
 
-Fixes: 9be3ec196da4 ("ASoC: codecs: wcd937x: add wcd937x codec driver")
-Signed-off-by: Parsa Jafari <hi@parsaj.dev>
----
+Tool use: I wrote the iD14 MkI patches and my changes to Christian's
+patches with an LLM coding assistant (Claude). I read and reviewed
+all of it, and I tested the series on the iD14 MkI.
 
-Notes:
-    wcd938x.c and wcd939x.c toggle their reset line with gpiod_set_value() in
-    the same way, also only from probe. I have no hardware with those codecs,
-    so this patch leaves them alone. I can send the same change for them,
-    compile-tested only, if that is wanted.
+v3: https://lore.kernel.org/r/20261206164605.3509988-1-mrwillporter@gmail.com
+v2: https://lore.kernel.org/r/20261130164428.2930348-1-mrwillporter@gmail.com
+v1: https://lore.kernel.org/r/20261019230159.834954-1-mrwillporter@gmail.com
+    (a separate driver for the iD14 MkI only)
 
- sound/soc/codecs/wcd937x.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[1] https://lore.kernel.org/r/20261208030042.3750404-1-mrwillporter@gmail.com
 
-diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
-index 2e8abbf7dc5..2ae226fbc5d 100644
---- a/sound/soc/codecs/wcd937x.c
-+++ b/sound/soc/codecs/wcd937x.c
-@@ -250,9 +250,9 @@ static const struct regmap_irq_chip wcd937x_regmap_irq_chip = {
- 
- static void wcd937x_reset(struct wcd937x_priv *wcd937x)
- {
--	gpiod_set_value(wcd937x->reset_gpio, 1);
-+	gpiod_set_value_cansleep(wcd937x->reset_gpio, 1);
- 	usleep_range(20, 30);
--	gpiod_set_value(wcd937x->reset_gpio, 0);
-+	gpiod_set_value_cansleep(wcd937x->reset_gpio, 0);
- 	usleep_range(20, 30);
- }
- 
+Christian Ruppert (16):
+  ALSA: mixer_evo: Remove double end marker device list
+  ALSA: mixer_evo: Fix endianness of boolean inversion
+  ALSA: mixer_evo: Add tlv for mixer channels
+  ALSA: mixer_evo: Add missing snd_usb_lock calls
+  ALSA: rename mixer_evo to mixer_audient
+  ALSA: mixer_audient: explicitly define full control names
+  ALSA: mixer_audient: clarify USB control message definition
+  ALSA: mixer_audient: Add length check to USB transfer
+  ALSA: mixer_audient: make USB control transfer size configurable
+  ALSA: mixer_audient: Allow arbitrary boolean control values
+  ALSA: mixer_audient: Add integer range checks
+  ALSA: mixer_audient: Add control initialization at probe
+  ALSA: mixer_audient: Add readback-free parameter set
+  ALSA: mixer_audient: add control value caching
+  ALSA: mixer_audient: Create matrix programmatically
+  ALSA: mixer_audient: Unify snd_audient_*_set/get functions for
+    different types
 
-base-commit: 3a35055cac29d053ada801c143acba816d07791d
+Will Porter (6):
+  ALSA: mixer_audient: Add a step size to integer controls
+  ALSA: mixer_audient: Add enumerated controls
+  ALSA: usb-audio: Give the Audient iD14 MkI its own mixer map
+  ALSA: mixer_audient: Add Audient iD14 MkI controls
+  ALSA: mixer_audient: Replace the Audient iD14 MkI FU 12 control
+  ALSA: mixer_audient: Restore cached controls on resume
+
+ MAINTAINERS               |    7 +-
+ sound/usb/Makefile        |    2 +-
+ sound/usb/mixer_audient.c | 1218 +++++++++++++++++++++++++++++++++++++
+ sound/usb/mixer_audient.h |   13 +
+ sound/usb/mixer_evo.c     |  505 ---------------
+ sound/usb/mixer_evo.h     |   12 -
+ sound/usb/mixer_maps.c    |   10 +-
+ sound/usb/mixer_quirks.c  |    5 +-
+ 8 files changed, 1248 insertions(+), 524 deletions(-)
+ create mode 100644 sound/usb/mixer_audient.c
+ create mode 100644 sound/usb/mixer_audient.h
+ delete mode 100644 sound/usb/mixer_evo.c
+ delete mode 100644 sound/usb/mixer_evo.h
+
+
+base-commit: 443056e0eb0c52be46f7a54fc0e436d6cbbde09a
 -- 
-2.56.1
+2.47.3
 
