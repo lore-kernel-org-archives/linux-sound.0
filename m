@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273402;
-	b=X97j2ADdOMgmu8P/LLJXAAHIfcjNBllDnPB2gzh3CQjAPvfWUCHtQwb+Wk3FigkrJO4U
-	 GJ2wfM9JO4xL9pFp6AHeyjqjRBh6NoLWYICc3hdWpDV/cTptA1YjOpl3b5jTAmjfUmuvL
-	 +Jk8M2nhyy0URM/B136YEqp7AYgwpiGUs/8VKM9vw1l38h7RRdjS8jWuK5Ine9Dpbd6ZF
-	 Dt79obiIaxJJZ+k6r3e8ASuGlaZUZ7MI4qlvNefDkSemukfOvFIoyqURgwkpw4EEM7Jmz
-	 nApgteSFs28fxJGSaYLGVkw4ThIuHF3NeLDaopqmVzzgPpGg8K4wwhd/Ww7szbchFbA==
+	t=1797273413;
+	b=Nc6R1wxIVpZxz2Isk+OXKSght4QVbVARWw8W3RZEW7zGWNysAzhFZW9yBhIG1CPilV/X
+	 +v2GVnO4U5WRd75WAgrdxxUhEikmlgHCCc9iaFoPBaK5VGXSkwqO3ewioiptvoWo5mvcp
+	 K7Z3a1nwRglfqYDJFn430QnqXpvl6/V9AkqlREr+iJoq1mqYFDIkMTNyTRQec6xktPVNS
+	 UdRQIobLDADaHHyEg1wXj1DTuAXeHvpoTiciwErmHkuQJFJG7NsDwXn9xbw9p6sPljDqv
+	 YJ5UMat121lsAg33xkuVy32VOESNwk4hjUcABsi96BaT1MOBgtH5jmBYAcFMcF782fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273413;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vMmkFOREWKi3xewapGGiXkxFAXFpKY5ErfB8mcWIIgM=;
-	b=rZ8OzECpD0zQ2p5zuLNXi1OXjnGC3+SA6S98xza4fKaaSRXnVoUn+Sbshssdki+K/1sV
-	 dKE581ikyKfWFdSPiX6GWV3o3fg1J8rDrprOku/Utqrcy/AXn02BoYRYPfgtk45GprohF
-	 hHG2nXaJHGzBiR6i5XswhCDK7n/TCRB38NvYYh3lJMlkyVXMSlhFo99EggVyM3/mTK3KI
-	 5uOG4CW8b4/+ZcOCmzwstmNNwEFuM1LYLnaTEXy+DrRm4qslNj2FdjX0ibxddZryjsGgt
-	 XCNxtRrA8l+yKCqICjx1vjIeLOKcLerpEPYDjOHXjHQpK1MjNt2G07doZJD2+m9xMvA==
+	bh=UzVNKEtGcEbbc/7lpLSo+VonUTtLwED08rTFSYKn0nE=;
+	b=KVpkMQqMW/e7FNaZdJqIsBpyv+ZV5zvJMM07P9a691vac+7kld3VtmG4WHNwNPvIe61r
+	 0GeDy66Lnn3AqVNhg/9/WdFL/cDGt/v0sqZrAH5qVPJIpDVwoFhtyNkADx8a2sPaUwduA
+	 Q+nEyoYyzVVq5cUgf6oRehq00XNdbhyv86g7RXNjY4bUX5UoIOaHomGhYVgzC0/T/IQ2i
+	 NvcjwUsAQU9anIEtvl1cJ0QCgtr4FRPNFxHuMUQlXOGqKbNPLvDIc7/Stgs0cIwegptMa
+	 yl62WbogmrRUI/StjqCvQZVJZbMYp1JPP9BEaA0+XHrMdMLrE7O177Iu4XS2QeyQGJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEyAJnCO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRkkEqCF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E0A606A322
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24F5606A322
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEyAJnCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB881F00936;
-	Mon, 14 Dec 2026 18:36:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRkkEqCF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DFC1F00936;
+	Mon, 14 Dec 2026 18:36:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273402;
-	bh=vMmkFOREWKi3xewapGGiXkxFAXFpKY5ErfB8mcWIIgM=;
+	s=k20260515; t=1797273413;
+	bh=UzVNKEtGcEbbc/7lpLSo+VonUTtLwED08rTFSYKn0nE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EEyAJnCOWZaivJo3Xu0tEW2HsinYJSi2Xxug672izs76WnmqF+NKFGmQqoooYw7Q6
-	 WbMjb2r4gQo1RyTKtreJWACoTwav3PMxfhyul6Kd+qGAUvRMcJ+MUjQ96C3Ip/91sW
-	 lluwLKyQVnGnkTL9hlsETLhEGzEwTHZGjfT/klxg9V1KJsSfGiRz2A/X+sbB6+u80G
-	 eMm009T5Qz0E+tXcr2NzF6qgklMQ+0aTXaykkCf7Ze3Xun+Ig4Wdzfg+6+uiu2nF6h
-	 rXMPCIImAQC5ZYgYJ7Rh9Wo7ZD0xRo2uu05PWN6iWaWajgKG57N2JXqCFwp+BZWiJr
-	 VvlDbAZVMheiw==
-Message-ID: <sashiko-outbox-269258@kernel.org>
+	b=IRkkEqCFi3U+dggLwxIShZQ37Q9quRwJkHLkSaHF1INC/+xMk/4dyb62V3vZK6zjw
+	 hQJpgyvSsjMHwEePdBUIjQnn4355ymzzpd+FjtOdsHQmqgKaBlhqvuutAax3bR9Boj
+	 arwk8qZ/qkMBMMOSafXNfGOJowMBLtuWhZA+tD9p5RIJw14pRB0KbGR1+cWfx3CCgF
+	 c+w0uJAvi/nsOBu4ANK20FCbdGbdGkvap9fMuizHh4N8XBcKH7SjwGcYg9nVMtxJZT
+	 ptiyoG6CV1JOht8aAa6+Iz8wGStEkX+wTsKxC8r6HesdwUSmZg+Ke43+RcT8CzxS8+
+	 yJ2VSA4KX8EdA==
+Message-ID: <sashiko-outbox-269259@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 04/13] ALSA: jockey3: Add PCM capture
+Subject: Re: [PATCH v6 08/13] ALSA: jockey3: Report a stalled stream
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frank van de Pol" <fvdpol@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214182100.412414-5-fvdpol@gmail.com>
+In-Reply-To: <20261214182100.412414-9-fvdpol@gmail.com>
 References: <20261214182100.412414-1-fvdpol@gmail.com>
- <20261214182100.412414-5-fvdpol@gmail.com>
+ <20261214182100.412414-9-fvdpol@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,123 +60,166 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:36:42 +0000
+Date: Mon, 14 Dec 2026 18:36:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ALSA: jockey3: PCM prepare/trigger succeed after URB ring
-  stops on errors
-- [Low] ALSA: jockey3: short capture URBs bypass consecutive-error limit
-- [Low] ALSA: jockey3: redundant locking and wake_up() in
-  jockey3_capture_callback()
+- [Medium] ALSA: jockey3: jockey3_pcm_trigger() starts stream into
+  stalled URB ring
+- [Medium] ALSA: jockey3: XRUN recovery after URB give-up hangs on dead
+  ring
+- [Medium] ALSA: jockey3: timeout in jockey3_pcm_sync_stop() risks
+  runtime UAF
+- [Low] ALSA: jockey3: jockey3_stall_check() clears stalled after URB
+  give-up
 --
 
-commit a3b9edc1c70a511e9f958a98aef46c11db480b79
+commit 53e53cd711e2afce3689941e64f9cf1137758998
 Author: Frank van de Pol <fvdpol@gmail.com>
 
-ALSA: jockey3: Add PCM capture
+ALSA: jockey3: Report a stalled stream
 
-This commit adds 6-channel S24_3LE PCM capture support, including the
-Ploytec bit-plane decoder, capture URB packet processing, and capture
-channel map registration.
+This commit adds a delayed work item that checks once a second whether each
+PCM direction has completed at least one URB with data, reporting an xrun
+and failing .prepare with -EIO while a direction is stalled.
 
 > diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-> index 7344221c419f9..6e823c2264884 100644
+> index f4563a824775c..9abe6654fa87f 100644
 > --- a/sound/usb/jockey3/jockey3.c
 > +++ b/sound/usb/jockey3/jockey3.c
 
 [ ... ]
 
-> @@ -554,11 +611,39 @@ static void jockey3_capture_callback(struct urb *ur=
-b)
->  	if (unlikely(jockey3_is_disconnected(chip)))
->  		return;
-> =20
-> -	ret =3D 0;
-> +	if (data_valid && unlikely(urb->actual_length < PLOYTEC_PKT_SIZE)) {
-> +		dev_err_ratelimited(&chip->intf0->dev,
-> +				    "Capture URB too small: %d; required at least %d\n",
-> +				    urb->actual_length, PLOYTEC_PKT_SIZE);
-> +		data_valid =3D false;
-> +	}
-
-[Severity: Low]
-Should short capture URBs count toward urb_stream->consec_errors?
-
-When a faulty device repeatedly sends zero-length or truncated bulk IN
-packets with urb->status =3D=3D 0, clearing data_valid without calling
-jockey3_urb_error_give_up() leaves consec_errors below
-JOCKEY3_MAX_URB_ERRORS.
-
-All 8 capture URBs are then resubmitted indefinitely in softirq context,
-and an active capture stream stalls without an XRUN.
-
-> +
-> +	/* Step 1: Safely fetch the pointer and join the safe zone */
->  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
->  		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
->  			urb_stream->consec_errors =3D 0;
-> =20
-> +		if (data_valid && !urb_stream->consec_errors &&
-> +		    !urb_stream->stopping &&
-> +		    urb_stream->running && urb_stream->substream) {
-> +			urb_stream->callbacks_active++;
-> +			active =3D true;
-> +			substream =3D urb_stream->substream;
-> +
-> +			period_elapsed =3D jockey3_process_in_packet(chip, urb->transfer_buff=
-er);
-> +		}
-> +	}
-> +
-> +	/* Step 2: the safe zone, as in jockey3_playback_callback() */
-> +	if (period_elapsed && substream)
-> +		snd_pcm_period_elapsed(substream);
-> +
-> +	ret =3D 0;
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		/* Leave the safe zone; last one out wakes any waiter */
-> +		if (active && !--urb_stream->callbacks_active)
-> +			wake_up(&urb_stream->drain_wait);
-
-[Severity: Low]
-Can jockey3_capture_callback() avoid dropping and reacquiring
-urb_stream->lock on idle and non-period-boundary completions?
-
-Unlike jockey3_playback_callback(), nothing runs between the two lock
-sections unless period_elapsed is true, since jockey3_process_in_packet()
-completes under the first lock.  Idle and non-period-boundary completions
-can resubmit in one lock section without touching callbacks_active.
-
-Even when leaving the safe zone, wake_up(&urb_stream->drain_wait)
-unconditionally takes drain_wait.lock on every active completion; since
-urb_stream->lock is already held, this could be guarded with
-waitqueue_active(&urb_stream->drain_wait).
+> @@ -951,6 +977,85 @@ static void jockey3_midi_in_callback(struct urb *urb)
 
 [ ... ]
 
-> @@ -1045,7 +1150,8 @@ static int jockey3_pcm_open(struct snd_pcm_substrea=
-m *substream)
->  	if (jockey3_is_disconnected(chip))
->  		return -ENODEV;
-> =20
-> -	runtime->hw =3D jockey3_pcm_hw_playback;
-> +	runtime->hw =3D substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK ?
-> +		      jockey3_pcm_hw_playback : jockey3_pcm_hw_capture;
+> +static void jockey3_stall_check(struct jockey3_chip *chip,
+> +				struct jockey3_pcm_urb_stream *urb_stream, const char *type)
+> +{
+> +	bool stalled, was_stalled, gave_up;
+> +
+> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
+> +		gave_up =3D urb_stream->consec_errors >=3D JOCKEY3_MAX_URB_ERRORS;
+> +		was_stalled =3D urb_stream->stalled;
+> +		stalled =3D urb_stream->completions =3D=3D urb_stream->completions_see=
+n;
+> +		urb_stream->completions_seen =3D urb_stream->completions;
+> +		urb_stream->stalled =3D stalled;
+> +	}
+> +
+> +	if (stalled =3D=3D was_stalled || (stalled && gave_up))
+> +		return;
+> +
+> +	if (!stalled) {
+> +		dev_info(&chip->intf0->dev, "%s stream is completing URBs again\n", ty=
+pe);
+> +		return;
+> +	}
+
+[Severity: Low]
+Can this clear urb_stream->stalled and log a recovery message after the
+direction has permanently given up?
+
+If an already-stalled direction completes one valid URB and then suffers
+JOCKEY3_MAX_URB_ERRORS consecutive errors within the same poll interval,
+completions differs from completions_seen, so stalled evaluates to false
+while gave_up is true.  That logs that the stream is completing URBs again
+and reopens jockey3_pcm_prepare() for a full second on a dead ring.
+
+Incorporating gave_up into stalled (stalled =3D gave_up || ...) would keep
+the direction marked stalled.
+
+> +	dev_err(&chip->intf0->dev,
+> +		"%s stream stalled: no URB completed for at least %u ms\n",
+> +		type, JOCKEY3_STALL_POLL_MS);
+> +	jockey3_report_xrun(urb_stream);
+> +}
 
 [Severity: Medium]
-Can PCM open, prepare, and trigger succeed after the URB ring has given up
-on errors?
+Can calling jockey3_report_xrun() from preemptible workqueue context cause
+a use-after-free on substream->runtime?
 
-Once a direction hits JOCKEY3_MAX_URB_ERRORS consecutive errors,
-jockey3_urb_error_give_up() stops all URB resubmission for that stream and
-reports XRUN, leaving zero URBs in flight with nothing to restart them.
+jockey3_stall_work() runs on system_percpu_wq in preemptible context.  In
+jockey3_report_xrun(), urb_stream->lock is dropped before calling
+snd_pcm_stop_xrun(), relying on urb_stream->callbacks_active to hold off
+teardown.  However, jockey3_pcm_sync_stop() waits with
+wait_event_lock_irq_timeout() for 1000 ms and returns 0 on timeout even
+when callbacks_active is still non-zero:
 
-jockey3_pcm_open(), jockey3_pcm_prepare(), and jockey3_pcm_trigger() only
-check jockey3_is_disconnected(chip) and ignore urb_stream->consec_errors.
-Standard XRUN recovery (prepare and start) then puts the substream back
-into SNDRV_PCM_STATE_RUNNING with no URBs in flight, hanging userspace I/O.
+kworker                           CPU1
+jockey3_stall_check()
+  jockey3_report_xrun()
+    callbacks_active++
+    unlock(&urb_stream->lock)
+    [preempted > 1000 ms]
+                                  snd_pcm_release_substream()
+                                    snd_pcm_sync_stop()
+                                      jockey3_pcm_sync_stop()
+                                        /* 1000 ms timeout, returns 0 */
+                                    snd_pcm_detach_substream()
+                                      substream->runtime =3D NULL
+                                      kfree(runtime)
+    snd_pcm_stop_xrun(substream)
+      snd_pcm_running(substream)  <-- use-after-free / NULL deref
+
+snd_pcm_detach_substream() clears and frees runtime without holding
+pcm_stream_lock, so snd_pcm_stop_xrun() is not serialized against it.
+Because nothing inside the callbacks_active safe zone sleeps or waits on
+teardown, jockey3_pcm_sync_stop() can wait unconditionally with
+wait_event_lock_irq().
+
+[ ... ]
+
+> @@ -1376,6 +1498,10 @@ static int jockey3_pcm_prepare(struct snd_pcm_subs=
+tream *substream)
+>  		return -ENODEV;
+> =20
+>  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
+> +		/* Nothing would move its data; see jockey3_stall_check() */
+> +		if (urb_stream->stalled)
+> +			return -EIO;
+> +
+>  		urb_stream->dma_off =3D 0;
+>  		urb_stream->period_off =3D 0;
+>  	}
+
+[Severity: Medium]
+Can a substream that was prepared before a stall still be started into a
+stalled URB ring?
+
+If the direction stalls while a substream is in SNDRV_PCM_STATE_PREPARED
+(for example while prefilling a playback buffer before start_threshold),
+jockey3_stall_check() sets urb_stream->stalled =3D true, and
+jockey3_report_xrun() does nothing because urb_stream->running is false.
+
+When userspace later starts the stream, jockey3_pcm_trigger() checks
+jockey3_is_disconnected() under urb_stream->lock but not
+urb_stream->stalled, so it sets running =3D true.  Later stall ticks then
+see stalled =3D=3D was_stalled and skip jockey3_report_xrun(), leaving the
+stream stuck until the ALSA core times out.
+
+Re-checking urb_stream->stalled and returning -EIO on
+SNDRV_PCM_TRIGGER_START would close this window.
+
+[Severity: Medium]
+Can immediate xrun recovery after JOCKEY3_MAX_URB_ERRORS restart a
+substream into a permanently stopped URB ring?
+
+When a direction hits JOCKEY3_MAX_URB_ERRORS, jockey3_urb_error_give_up()
+stops resubmitting URBs and calls jockey3_report_xrun(), but does not set
+urb_stream->stalled.  If a valid URB completed earlier in the current poll
+interval, urb_stream->stalled remains false for up to two poll intervals
+while userspace runs snd_pcm_prepare() and starts the stream again.
+
+When jockey3_stall_check() later sets stalled =3D true, the
+(stalled && gave_up) check suppresses jockey3_report_xrun(), leaving the
+recovered stream stuck in running state until the ALSA core times out.
+
+Checking urb_stream->consec_errors >=3D JOCKEY3_MAX_URB_ERRORS in prepare
+and trigger (or setting stalled =3D true when crossing the error limit)
+would prevent starting into a dead ring.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182100.4124=
-14-1-fvdpol@gmail.com?part=3D4
+14-1-fvdpol@gmail.com?part=3D8
