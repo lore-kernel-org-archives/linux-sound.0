@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254986;
-	b=rQFqSGiPkWSSoQNE7UGyyJZmd4VTdtUcjJ/O7XK7doMqifRitNiEH5b08rLdK8w+QJnx
-	 mZxoBo8tVoPpEnGOtZHnz2q308ihLbGk0AhZG3GrvGZ3B8UZSHMpFB8ItEHTbl9nopKhh
-	 VqeY3ZWcD7iBNXyUtyZh01aUBRSdBcEo0tbqtuaVpw0KHrb291GjFnuKp9ejwt3fpMXnM
-	 gdtYhf7lSOz5Aevt8Lg6mA7cIlqMPS8OL+1+ex+j7i6yOlEUewmSCK+f5kFcRG++pvxaP
-	 PCjKVegz+PzlcsIWAxCWYchfB+ju/iizhrTk86pS7AEp8tTsAP+6RFHqQ+qsxsCR3Bw==
+	t=1797255050;
+	b=xAlt7nEuw7OQWZwmFdsK9k9eKMifLrejPdWA5XamgHQNtsa21pRmS1oTArkJgIaIChyS
+	 xPGe/le/T2XfRBdbFMO53oyWeMpNUtzArWvu2oxgqO6nSGAygvNV6/Mjh+umI3bH3mA2F
+	 l3yfWsVioxHudnEpsmoOYqziJ4ZJim5wqJpl6k0Tda9XmyosoZKKswXU1C+5cOrOSOclb
+	 n4LbICh/uBow08SDfZVx4v0IyXS6kJ9js/Pps6iiwq2A0YPOcfnLjfX+B8i4W2EhLIINY
+	 OdSwOb1Xr+QfvHy6N3ZdEdqvfLa2tgCxyrDmLS7qse7b1e7pzU4MY91SI4p3Wb8IKQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254986;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MCq23SYnrDuK/gjBhFQ5j4skMwMQZJ/wcf3c+OoOmto=;
-	b=1s3zn163AwGKU/m+mr8nL1btWY6+obZZR4/JA5AJH9pp+Bq7zkN1JATCMnmjgCVEWfa4
-	 2lpqp0aQTktwQ1xVfqcaKUW/yqsS5i7RP7O/WVO4qPunNkMnVIIRD5BpV74tCOitE0cHm
-	 IRHnW8nUL9huYUjjOMmmXQgdEuyH9MLmWmMxxaPJGZeUzW81SDsQIvufZL4u8dKbZd+C3
-	 PGbPXysemkcge0nX2vSAcGAulPTWYtfH4NsRXQxydjkoqKkM8wcEJQflvCsXs1lUR1W4h
-	 WpCnFu8Q+OjjL7PkzmPmlXaKISQA8s1Jcc8TP3f10RRXIFgrj/Xkc5kKu99SYRuw2ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255050;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vngCRAIqufpRNrKY4YLYQ/lvFdxZsEk1FYsSfBMu+Aw=;
+	b=Fkyu7WOnNaDAGRaF4rSEnS6E3103yBJvjQYpGANq8GGmfYPToBnquGrt8JqAIs6mZJzE
+	 usCSJeYb6M1J9xGLwacJdZcbDQcaOAyJJMs3yVl1FVEpOKJR21IyGy7RsljBumkUdHwOO
+	 DT4USYJzSkbFJsnRnWMmKG2ZsAMHSrk0qsaMoqI35AFWaRU0nj/KXxNC5a1JJwrcRpPg6
+	 RVSzhkVgCzmPRH+jHFgvrz1r3jAzdxV4i1TZxNpI3LHxDUy50iAx3IYddperrK+zUBh+n
+	 oCo1XOMbov0QYGBi/gjkn1jmVLDv48DRpxg96ZmsulujaWHuspiMMstEzTvjwL5+AZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hTsaxK4R;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENIhQ0j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7296606A31D;
-	Mon, 14 Dec 2026 13:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7296606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B793606A31D;
+	Mon, 14 Dec 2026 13:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hTsaxK4R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MC
-	q23SYnrDuK/gjBhFQ5j4skMwMQZJ/wcf3c+OoOmto=; b=hTsaxK4RopSCgxFQxP
-	i0DedacMLqmWfguoNDHWYFQoSsaPlw3WP1J2shSiE974LrmuKOUy711p/sjJDjfn
-	W3ZfBcuQHtJoTiuasxc364OWVuQS2XYOUNZ/tqD4mGtPujUVGbrKuQXXJAGwYdnr
-	j6mWgA52t6T1NRKtgmyO+Nn4Q=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAH9TYc7x9rKciYOw--.54713S2;
-	Mon, 14 Dec 2026 21:29:01 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
-Date: Mon, 14 Dec 2026 21:29:00 +0800
-Message-ID: <20261214132900.228033-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EENIhQ0j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8AE81F01563;
+	Mon, 14 Dec 2026 13:30:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255049;
+	bh=vngCRAIqufpRNrKY4YLYQ/lvFdxZsEk1FYsSfBMu+Aw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EENIhQ0jAZ8zFb0A2mhs5PrVMNVXnVcrddaGbdjhNcJixDARiWNzfVNYrGHB0qMLo
+	 stbZo2HVqS3nskRNYNUNMHeSUnPruXMflRtx4Azqa882y2sWCbSS4QGcbh1c93IVUP
+	 7F2jLYpTwG8g02JgiWNUQsYhoFlMSX7T4ObkMnCPND5FuSgu+icjoC0vSVJV0JSEPO
+	 ckVMzmYHo8yYlq2rtPf7BbDDlBsUCOXiv8IOkZzODPGz6b+jhR24NcZQTH4PD3rQ6y
+	 gUFA0jHuViE5hAyffXBIeyFKhQX/tW5seDDVY/MZ+LrfUxV3UrY0f4+h/TTISCeSY7
+	 ZSk5khoskoBfQ==
+Message-ID: <sashiko-outbox-268597@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration
+ after LPASS power collapse
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
+ <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,87 +61,186 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH9TYc7x9rKciYOw--.54713S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw13Ww17tFWDZrW7KF47XFb_yoW5Xw4fpF
-	Z8CF4rKr18XF1fCw15Cw4kA39xtrWfuF18GrW7Ka47Jrn8Ar9Yvw4jyayagFy5CFWkJas0
-	va98XFy8KFyakaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg-BNUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h2l9Wsf7x2XywAA35
+Date: Mon, 14 Dec 2026 13:30:49 +0000
 
-pm4125_soc_codec_probe() allocates hphr_pdm_wd_int and hphl_pdm_wd_int
-using devm_request_threaded_irq(), while pm4125_soc_codec_remove()
-unconditionally calls free_irq() on both interrupts. When the component is
-removed and the device subsequently detaches, devres frees both IRQs a
-second time, triggering a duplicate free_irq() WARN(1) (and a panic if
-panic_on_warn is enabled).
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] pinctrl: qcom: lpi_pinctrl_restore() clobbers shared slew
+  registers
+- [Medium] pinctrl: qcom: lpi_pinctrl_lost_context() ignores slew-rate
+  registers
+- [Medium] pinctrl: qcom: lpi_gpio_set_mux() misses value_shadow for
+  high outputs
+- [Medium] pinctrl: qcom: mutex_destroy() runs before devm runtime PM
+  disable
+- [Low] pinctrl: qcom: missing mutex_destroy() on error in
+  lpi_pinctrl_probe()
+--
 
-Match sibling Qualcomm codecs (wcd937x/wcd938x/wcd939x) by switching to
-request_threaded_irq() in pm4125_soc_codec_probe() with proper error
-unwind if IRQ setup or pm4125_mbhc_init() fails.
+commit 0d550a52e4dc3b874a337b91e2d68a418ac03f90
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-Compile-tested only on x86_64.
+pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power colla=
+pse
 
-Fixes: 8ad529484937 ("ASoC: codecs: add new pm4125 audio codec driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- sound/soc/codecs/pm4125.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+This commit caches the values written to the LPASS LPI pin configuration,
+output value, and slew rate registers and restores them in the runtime
+resume callback when the hardware configuration no longer matches.
 
-diff --git a/sound/soc/codecs/pm4125.c b/sound/soc/codecs/pm4125.c
-index 22fada77b274..d99417e2e998 100644
---- a/sound/soc/codecs/pm4125.c
-+++ b/sound/soc/codecs/pm4125.c
-@@ -1334,25 +1334,37 @@ static int pm4125_soc_codec_probe(struct snd_soc_component *component)
- 	pm4125->hphl_pdm_wd_int = regmap_irq_get_virq(pm4125->irq_chip, PM4125_IRQ_HPHL_PDM_WD_INT);
- 
- 	/* Request for watchdog interrupts */
--	ret = devm_request_threaded_irq(dev, pm4125->hphr_pdm_wd_int, NULL, pm4125_wd_handle_irq,
--					IRQF_ONESHOT | IRQF_TRIGGER_RISING,
--					"HPHR PDM WDOG INT", pm4125);
--	if (ret)
-+	ret = request_threaded_irq(pm4125->hphr_pdm_wd_int, NULL, pm4125_wd_handle_irq,
-+				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
-+				   "HPHR PDM WDOG INT", pm4125);
-+	if (ret) {
- 		dev_err(dev, "Failed to request HPHR wdt interrupt: %d\n", ret);
-+		return ret;
-+	}
- 
--	ret = devm_request_threaded_irq(dev, pm4125->hphl_pdm_wd_int, NULL, pm4125_wd_handle_irq,
--					IRQF_ONESHOT | IRQF_TRIGGER_RISING,
--					"HPHL PDM WDOG INT", pm4125);
--	if (ret)
-+	ret = request_threaded_irq(pm4125->hphl_pdm_wd_int, NULL, pm4125_wd_handle_irq,
-+				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
-+				   "HPHL PDM WDOG INT", pm4125);
-+	if (ret) {
- 		dev_err(dev, "Failed to request HPHL wdt interrupt: %d\n", ret);
-+		goto err_free_hphr_irq;
-+	}
- 
- 	disable_irq_nosync(pm4125->hphr_pdm_wd_int);
- 	disable_irq_nosync(pm4125->hphl_pdm_wd_int);
- 
- 	ret = pm4125_mbhc_init(component);
--	if (ret)
-+	if (ret) {
- 		dev_err(component->dev, "mbhc initialization failed\n");
-+		goto err_free_hphl_irq;
-+	}
- 
-+	return 0;
-+
-+err_free_hphl_irq:
-+	free_irq(pm4125->hphl_pdm_wd_int, pm4125);
-+err_free_hphr_irq:
-+	free_irq(pm4125->hphr_pdm_wd_int, pm4125);
- 	return ret;
- }
- 
--- 
-2.43.0
+> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/q=
+com/pinctrl-lpass-lpi.c
+> index d855fa3bb3a6a..51783ee808309 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+[ ... ]
 
+> @@ -619,6 +653,9 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+>  	if (ret < 0 && ret !=3D -ENODEV)
+>  		return ret;
+> =20
+> +	/* Taken by the runtime resume callback */
+> +	mutex_init(&pctrl->lock);
+> +
+>  	pm_runtime_set_autosuspend_delay(dev, 100);
+>  	pm_runtime_use_autosuspend(dev);
+>  	ret =3D devm_pm_runtime_enable(dev);
+
+[Severity: Low]
+Does this skip mutex_destroy(&pctrl->lock) if devm_pm_runtime_enable()
+fails?  The error check right below returns directly instead of jumping to
+err_pinctrl, leaving pctrl->lock un-destroyed under CONFIG_DEBUG_MUTEXES.
+
+[ ... ]
+
+> @@ -679,9 +714,67 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
+>  }
+>  EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
+> =20
+> +/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
+> +#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK |=
+ \
+> +				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
+> +
+> +static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
+> +{
+> +	unsigned int pin;
+> +	u32 val;
+> +
+> +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
+> +		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
+> +		if ((val ^ pctrl->cfg_shadow[pin]) & LPI_GPIO_CFG_MASK)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can lpi_pinctrl_lost_context() miss lost slew-rate configuration after a
+power collapse?
+
+LPI_GPIO_CFG_MASK only covers bits 9:0, which excludes the per-pin slew
+bits on LPI_FLAG_SLEW_RATE_SAME_REG variants (bits 12:11 on SM8650), and
+this function never checks LPI_SLEW_RATE_CTL_REG or LPI_SPARE_1_REG.
+
+If the programmed pins have bits 9:0 matching their reset state while using
+a non-default slew rate, or if power collapse happens between
+lpi_config_set_slew_rate() and the register write in lpi_config_set(),
+restore is skipped and the next read-modify-write overwrites the shadow
+with the reset slew rate.
+
+> +static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
+> +{
+> +	unsigned int pin;
+> +
+> +	/* As in lpi_config_set(), set the output value before enabling OE */
+> +	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
+> +		iowrite32(pctrl->value_shadow[pin],
+> +			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
+> +
+> +	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
+> +		iowrite32(pctrl->cfg_shadow[pin],
+> +			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
+
+[Severity: Medium]
+Can this drive a firmware-configured high output pin low after power
+collapse?
+
+In lpi_gpio_set_mux(), when a pin with LPI_GPIO_OE_MASK already set is
+first muxed to GPIO_FUNC, lpi_gpio_write_reg() is only called for
+LPI_GPIO_VALUE_REG if the input and output bits disagree.  If the pin is
+already driving high (both IN and OUT set), value_valid stays clear while
+cfg_shadow records OE=3D1.
+
+After power collapse resets both registers, lpi_pinctrl_restore() skips
+LPI_GPIO_VALUE_REG and writes cfg_shadow with OE=3D1, actively driving the
+pin low.  Recording io_val in value_shadow and value_valid inside
+lpi_gpio_set_mux() would avoid this.
+
+> +	if (pctrl->slew_valid)
+> +		iowrite32(pctrl->slew_shadow,
+> +			  pctrl->slew_base + LPI_SLEW_RATE_CTL_REG);
+> +	if (pctrl->spare_1_valid)
+> +		iowrite32(pctrl->spare_1_shadow,
+> +			  pctrl->slew_base + LPI_SPARE_1_REG);
+> +}
+
+[Severity: Medium]
+Can these raw iowrite32() calls clobber unowned bits in the shared slew
+registers?
+
+On variants with separate slew registers, LPI_SLEW_RATE_CTL_REG packs
+multiple pins into one 32-bit register and LPI_SPARE_1_REG on SM6350 only
+assigns bits 1:0 to Linux-controlled gpio14.  lpi_config_set_slew_rate()
+stores the full 32-bit value, so writing it back unmasked overwrites any
+bits updated by ADSP firmware after a restart before Linux resumes.
+
+Tracking a bitmask of Linux-configured slew fields and doing a masked
+read-modify-write in lpi_pinctrl_restore() would preserve unowned bits.
+
+> +static int lpi_pinctrl_runtime_resume(struct device *dev)
+> +{
+> +	struct lpi_pinctrl *pctrl =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret =3D pm_clk_resume(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	guard(mutex)(&pctrl->lock);
+> +
+> +	if (lpi_pinctrl_lost_context(pctrl)) {
+> +		dev_info(dev, "lost pin configuration while suspended, restoring\n");
+> +		lpi_pinctrl_restore(pctrl);
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can lpi_pinctrl_runtime_resume() acquire pctrl->lock after it has been
+destroyed?
+
+Both lpi_pinctrl_remove() and the err_pinctrl path in lpi_pinctrl_probe()
+call mutex_destroy(&pctrl->lock) before device_unbind_cleanup() runs
+devres teardown to disable runtime PM:
+
+__device_release_driver()
+  device_remove() -> lpi_pinctrl_remove()
+    mutex_destroy(&pctrl->lock)
+  device_unbind_cleanup() -> devres_release_all()
+    pm_runtime_disable_action() -> __pm_runtime_disable()
+      rpm_resume() -> lpi_pinctrl_runtime_resume()
+        guard(mutex)(&pctrl->lock)  <-- locks destroyed mutex
+
+If an RPM_REQ_RESUME is pending when __pm_runtime_disable() runs (or a
+sysfs power/control write races before teardown), the resume callback
+locks an already-destroyed mutex.  Using devm_mutex_init() before
+devm_pm_runtime_enable() and dropping the manual mutex_destroy() calls
+keeps the lock alive until runtime PM, pinctrl, and gpiochip teardown
+finish.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214131721.5283=
+7-1-shengchao.guo@oss.qualcomm.com?part=3D1
