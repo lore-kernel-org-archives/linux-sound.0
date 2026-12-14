@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212987;
-	b=Cammd7U8gFFtijF84j87gvNn6CFyjtGdh2YLj6VtKFPVqZrwVaJmIV6mJjkbP2pczeBV
-	 kIPWRKQsp5rr4kuLsVWrtUHlhunFmYwyMFlhecWkOcKSkDBD6G7mehYWNPcQ1rvbxBeST
-	 lKbXCP6XBnaFio0CGSGZLU4KRe/Aq9MynV/Wots3W00JesClxRrVims2TbO+yhKkSMp+D
-	 VUePfbmuT3h4K282W096fx4yY6qLgewzQ1bOHAzIFbpz5Cuc5dIvtW/j1KvQY2+767kT4
-	 Rt7ObD8FybNsZEzkrMe1akjaVs0jQPXW/Bsr9bhkcJXGmhYDxM9x9nktWoDsX3lbgPA==
+	t=1797213609;
+	b=wwArmvUtRhMeO9IHDZqmf1dLd00d+uefC9ZiZA0p4Ys63jSIQoR/A2IIFASr3R5uI0lU
+	 KEcUoLnjGphsHmt+uFvvt5HbRYh4hXCZmYQmNBydlo071fD5LgVS5ixt+hTGExePlyA4i
+	 HOP2liN6Do9xKFgrRNquAFNA/U+vgmyI3SeZ8Ik5JLzm/lCAERkAZyVlKQ4qne1jcMG6C
+	 rSwNhDcR9p+H5L5THs7artDTxnQBODXUXsnzs4lV9pTeZu9aKxuHFJ+d8zWcriDRcHpUX
+	 FKuWFvaaS8pxLMbJ/fblspRIeyp6ZF1SMtwAVuvRufYLn6RbMpzjQ3mTFSynPsmuyjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212987;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lhPzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=;
-	b=givioMYADGqWssGM9YluihREmuPzqfRJ2zTfXo3z1zwwoNjW79nlKH00eiF0NB17YblZ
-	 YNCOlfCmlIEPvibYC0GXYU9SkpGV/hRZgmrO/Yi8FZbCmCxhXA+bjcAFU3AAjkRi1/7y6
-	 m+DzPTChKcudpMSbFs1g68n5d4WP9d6S5h35g0ze4VA615krKoaPtjffNfo87F+psI0+A
-	 nDlh5EhAMvETQaAu0QkEeiF1DddoXH+U7etH07frtZP0ATu6TZuDCDAefTbmUsvSVkDeI
-	 AI1Iq2VbDzK1FdI7GniwnSTpf1le6SyAz49LUYZ/2lHFthVOtRnYpF+5BoINPq/EAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213609;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3qcpt50NVxMWoaQ1I2dK+pUqrv4aoMOMy+C/CR4KPOs=;
+	b=NrKxhFWnJOPhy0tzp6D1wzLVsVVGNeRnuZYhSIWxSGQRWx8zFoiRQfHzt/Ex/CNdXfeC
+	 SnVD9EO6N7ldNvrpBeEJSqUXcoPaiYqabSInL9+WlSlbTDgBJ6NYwIQdE5K1tVE23gnd5
+	 1Kq+j1VGDTXFSmcI30nQhXMbZvDjdd6zFuVTYKs8zhISmOj8sXyxNWO0/urSs2pQ9U6KB
+	 pmvSqaTQfTscNRN8SOseWE1zTBlhbupPLcUlbBsS0rtpdVcfe09QYRa8p8vWZYYKdxpht
+	 axa4x/ymTWAmSlRI5lYU+a+pNtOz8y+rS8dOl+vCnEII6xsPb6SF79jLHFqTsH2vhQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRM2U4IZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81AC606A31D;
-	Mon, 14 Dec 2026 01:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB221606A32D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 02:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lh
-	PzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=; b=lxOR2JzpJY38Ejhopw
-	iHlt21QRWq5Wc1I6xzjh+3b8TFGJgRfcXuwzMkk+4YYYMfSxQ3VicxbE7iK4bvd2
-	if16I3ltKtYGwif2YC/RVWbEm9QKd7dDsCw26+BTSbfk5Sh2MDQ2JgLmfoAYkFDo
-	laAbA3/c00G9msjjLiviAoKAY=
-Received: from q.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnQyAESx9reXhdOg--.39377S2;
-	Mon, 14 Dec 2026 09:48:53 +0800 (CST)
-From: XinCheng Wang <guomin16600@163.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
-Date: Mon, 14 Dec 2026 09:48:52 +0800
-Message-Id: <20261214014852.27651-1-guomin16600@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRM2U4IZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380EF1F00936;
+	Mon, 14 Dec 2026 02:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797213609;
+	bh=3qcpt50NVxMWoaQ1I2dK+pUqrv4aoMOMy+C/CR4KPOs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CRM2U4IZEC8wmOTvzqYqGs4qW3giTu8wuZK93KJUcxOVfjxDxkfAvmiyESSazVUox
+	 +quroPadeoBn0NXAk8OTH7ipN/SjGPu8jok8rBGZyecVcXwB4H04W17MGPXVfvUBVa
+	 NHj/FN30V5XL/pGT4f27Rax40lUMnhStJL8cmUXH9672zeBUxcwyDLlBt39CwqSiQd
+	 2ouXgYLqc9K/q8AWOkn48Hjc3kQKWHo3MrWyaSLQ2mpTG2+/KGhmZZooPLpvVMCdpR
+	 HTMk006nzUR4G6DnYgpWyDTy1cbKXaZaToY7WGvEOwfjNhX10VM7R8RN/ypxwDHvAA
+	 NfAxeAe3iW9Bw==
+Message-ID: <sashiko-outbox-267619@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization with
+ cleanup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "XinCheng Wang" <guomin16600@163.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261214014852.27651-1-guomin16600@163.com>
+References: <20261214014852.27651-1-guomin16600@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,88 +60,57 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnQyAESx9reXhdOg--.39377S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw13Gr43XrWrGr43tw1kZrb_yoW5AFW7pF
-	1DXrn5WrZ8Wr4YkF45J3WUGF1jkF9xCw43Wr98W3sxCF43XrWvga17trWUCFWrGrW8C3WS
-	va4rAay7J398ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UiBMNUUUUU=
-X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC7AV2PGsfSwVgcQAA3I
+Date: Mon, 14 Dec 2026 02:00:08 +0000
 
-The LNL, PTL, WCL and NVL descriptors use sof_mtl_set_ops() to
-allocate IPC4 firmware data. Since this allocation is no longer
-device-managed, the driver must free it explicitly. Without an
-ops_free callback, sof_ops_free() leaves the allocation behind on
-probe failure and device removal.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: SOF: Intel: inaccurate Fixes trailer omitting introducing
+  commits
+--
 
-Use hda_ops_free as on MTL. This also covers PTL-H, which shares the
-PTL descriptor, and NVL-S, which has its own descriptor.
+commit eb3b5daee71ba9f40f61955c2380fe8ec19a7164
+Author: XinCheng Wang <guomin16600@163.com>
 
-Fixes: 9b6896538ea7 ("ASoC: SOF: Intel: Do not use resource managed allocation for ipc4_data")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <guomin16600@163.com>
----
- sound/soc/sof/intel/pci-lnl.c | 1 +
- sound/soc/sof/intel/pci-nvl.c | 2 ++
- sound/soc/sof/intel/pci-ptl.c | 2 ++
- 3 files changed, 5 insertions(+)
+> ASoC: SOF: Intel: Pair platform ops initialization with cleanup
+>
+> The LNL, PTL, WCL and NVL descriptors use sof_mtl_set_ops() to
+> allocate IPC4 firmware data. Since this allocation is no longer
+> device-managed, the driver must free it explicitly. Without an
+> ops_free callback, sof_ops_free() leaves the allocation behind on
+> probe failure and device removal.
+>
+> Use hda_ops_free as on MTL. This also covers PTL-H, which shares the
+> PTL descriptor, and NVL-S, which has its own descriptor.
+>
+> Fixes: 9b6896538ea7 ("ASoC: SOF: Intel: Do not use resource managed alloc=
+ation for ipc4_data")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: XinCheng Wang <guomin16600@163.com>
 
-diff --git a/sound/soc/sof/intel/pci-lnl.c b/sound/soc/sof/intel/pci-lnl.c
-index acb4429df9ecf64f26f49d107e88fd4ea94c6c4e..5e212b6b3acd3a7190211cc1bc796353066a7412 100644
---- a/sound/soc/sof/intel/pci-lnl.c
-+++ b/sound/soc/sof/intel/pci-lnl.c
-@@ -56,6 +56,7 @@ static const struct sof_dev_desc lnl_desc = {
- 	.nocodec_tplg_filename = "sof-lnl-nocodec.tplg",
- 	.ops = &sof_lnl_ops,
- 	.ops_init = sof_lnl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-nvl.c b/sound/soc/sof/intel/pci-nvl.c
-index bb3c29ef547773a2b598c0f7afb44bc178667212..b292b2568f323ce5fdfbca5a615ecda5610f5e2a 100644
---- a/sound/soc/sof/intel/pci-nvl.c
-+++ b/sound/soc/sof/intel/pci-nvl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc nvl_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc nvl_s_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc nvl_s_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-ptl.c b/sound/soc/sof/intel/pci-ptl.c
-index 9cb785ef763f635ea8508165d0a5a8d8964ac636..ef140f0cec76b0e789103804c11064c5a56b777d 100644
---- a/sound/soc/sof/intel/pci-ptl.c
-+++ b/sound/soc/sof/intel/pci-ptl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc ptl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc wcl_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc wcl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
--- 
-2.34.1
+[Severity: Low]
+Should the Fixes: tag cite the commits that introduced these descriptors
+instead of 9b6896538ea7 ("ASoC: SOF: Intel: Do not use resource managed
+allocation for ipc4_data")?
 
+lnl_desc omitted .ops_free =3D hda_ops_free from the start, already leaking
+the ACPI NHLT table from hda_set_dai_drv_ops() before that commit.  The
+PTL, WCL, NVL-S, and NVL descriptors were all added afterwards without
+.ops_free.
+
+Citing only that commit causes automated stable backports to skip v6.6 LTS,
+which already includes pci-lnl.c.  Consider replacing it with:
+
+  Fixes: 64a63d9914a5 ("ASoC: SOF: Intel: LNL: Add support for Lunarlake pl=
+atform")
+  Fixes: 3f8c80277759 ("ASoC: SOF: Intel: add initial support for PTL")
+  Fixes: 6b04629ae97a ("ASoC: SOF: Intel: add initial support for WCL")
+  Fixes: d3df422f66e8 ("ASoC: SOF: Intel: add initial support for NVL-S")
+  Fixes: 1800bcdc68ea ("ASoC: SOF: Intel: add support for Nova Lake NVL")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214014852.2765=
+1-1-guomin16600@163.com?part=3D1
