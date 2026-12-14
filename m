@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=p+BYSFoTzNubrtLRDhMfNIMFi2g/vt803rn3DtFK5gGbMfBiJUAgV9nA+78HlGkcVO7F
-	 hXoqunE9hQzfY00eJ4Vm4UF98RPg/PGEuHExyeJLySizezPZcvAPj6J4/Cd+SkxPkg9oA
-	 Ac4PTD1l4nzjwxGEsyplk+P4aqM+AO7Mg5wSg7lc9TIIjkd6ahFS+czlvfUWvmDg9nHxU
-	 1t90upNuC0Ii0dHG/5BLvbfwsZeb3onvZsou9I2izgKquGgAPvBkO+drD+CwhKwam6aJm
-	 bMi0koO1NaI2WnY4vWANsY1DX0irqe4OsXQp000eEfkum6iE/GTiEsJEtWMlkTZ3Azw==
+	t=1797239280;
+	b=DCv1gL8r3PQDGxww9y1FOgpq/hnuFr14hhGqXw2F1aJGiOeb83lnjfME6t43C5fqxd1O
+	 cU0ZYMLHcoKISBG2LIjtwgdfEs01BnZu/yAMFI43cpytempyZs61Fyp2yG4l/nEIUJkcE
+	 4jymZRaaxLyLa8c+TMpXW7E1j2lqd5pq7Cdg5FlNtWTc8OqzdWoR1hCA52qWmjw3QnvnG
+	 MP5BNnloJGedkl2eM8oX3zTVMNouN+R6Bfg/kcwaZbQ7Wcr9JJv7wzrU6M8crdOcZzzp7
+	 HoojzbN2HwlS06xrwsFg1a/Am/vmZc1+kOT2VVOZbTr9/msxrJzVlM5GbLFcLyJBswg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
-	b=w8EelXvSeC940KlI0o3AJK0i2X1IH0y2PNFTvZqIanfHRto+1Hg5ZXx0UWz7faJdboIV
-	 moDRz6ydae0O/VIKcgl5+XkQOnHIrL43RJEc3j4p2nqfn07Y7x9/huQgb2L3hJogImJjz
-	 4pnLAToieNRGBC1hlmjqMVOCbfiUAa5XjUJ1LknWFFAvwTEzc1ubQ32NCJkawHfVWIKwO
-	 jVjy0RBUzc7V8KHkWEBqi/65P5QPIag3Rp2JNga3+J9mjU1H8vNV5awNcZfjm1T6wcNBm
-	 F310KXtXUHVvVc5IT1kMxfuisNsRQuOm5psAfXt7jWC36MBz8WqBc5hFl8RtwfwKIhw==
+	bh=IzBlErIKrAXGSOJtlb0Ukr9ZUkCWFH2BOzxeBMyTMVI=;
+	b=RmNW3dXLuGe2w4cC2cpepqlCbLTDGy+5rzxLKOMh8FYp1oPrRgFZNivD+exW1a0gFeYN
+	 dxDFm5kZJb8kFpsTRv25C+2URHngfTXv25qvWfKnfdFUnb280+GlLdIGqKnX17E2wNYg8
+	 1x/uTPhXP5Rs61p61VvWShlBury8WqUfyKbExLhaGfeCNk/ubHqv+dvgELuYs+HwF1Xmb
+	 tnLV9dSeH5+eJOfYdQPNljpuq3T8GfUDBCX32Q3iyrSyz5ES/tShDDFvWnWV4+7iVsyhS
+	 hWvpMs8zNS+RJCn6sxEfIwht1pkf0qlvtcqbc9PBLnt+aCX1ES42l4td8v3UWDWK0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLlojuyt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEB860A3835;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877A8606FA24;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B801F01823;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLlojuyt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6DA1F02812;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
+	s=k20260515; t=1797239280;
+	bh=IzBlErIKrAXGSOJtlb0Ukr9ZUkCWFH2BOzxeBMyTMVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZPAfYovdRogN0UFL5rv5tuRJaGd5rKnWD4YymqPHYHN31DltGYuWrpfvVwLvJDO4S
-	 9bqjpFPouIi9lYWTzSDSFfp9pFiHppOLEKr00vcTkOchw7HHXf+5xUIS7SrKDbnvSo
-	 5FJisqtCW81cIfTHBfMQn4n8ouykwX8vP9Qqkg7ga3NLdmqa5X0SewE0/YiZzsrcqW
-	 +MjxfBqzW++SpvL+M8+CBzgQ0gONvvg5OMtehp4G98kCbfS/L8RFGBe+ZVGuA29IRu
-	 kv35UTWLqHxyhteCdxVvliJWvc3mHMIzkHV1vlaEUBe+LGfsgl6BGNpFDBnFaAqqXx
-	 prXCsXej8RaLw==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=RLlojuytcMrk6bpS4rPasROQOTX7aO7YCyd/eVSR5ZijKWnjzOCwSLhTHoTew8/Fd
+	 HeBuQH8WGpJYgG37Cm5QhxaVgsscTaihJVyhvBYtAAIG/JicJ8krY0lcAcniphZqqq
+	 VsKxY4FP2oD0xYOZ1r1+7rfvCG76cfcz8OQbQNBHsmO1ihNkY4rONRgcawCDkwdrZj
+	 94Ctn+WTQzHWUL8Id4HGKV1vlx5K16nlYwMB4fTIKwVkm+BoSgmsmGZxV6ReTdzswT
+	 KxPoNljSFgujEPO4lxIZcKrXuZzKjxxf4t9VKOV1MgAXhU0k5ahPsPLftfJqj4HmnX
+	 wzRXZFEf283zg==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Jaroslav Kysela <perex@perex.cz>, linux-kernel@vger.kernel.org, Takashi Iwai <tiwai@suse.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
-	Kiseok Jo <kiseok.jo@irondevice.com>
-Subject: Re: [PATCH] ASoC: sma1307: unregister component in i2c remove
-Message-ID: <20261214-aquamarine-junglefowl-of-kindness-b7d6a3@quoll>
-References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+Cc: Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Oder Chiou <oder_chiou@realtek.com>, Mark Brown <broonie@kernel.org>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+	Takashi Iwai <tiwai@suse.com>
+Subject: Re: [PATCH] ASoC: rt5663: cancel the jack detect work on remove
+Message-ID: <20261214-heavy-solid-stallion-9ef34f@quoll>
+References: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,61 +60,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:29:10 +0800, Hao Jiang wrote:
-> sma1307_i2c_remove() only cancels the fault work and never unregisters the
-> ASoC component.  The i2c core releases every devres entry attached to the
-> client device right after ->remove() returns (devres_release_group() in
-> i2c_device_remove()), before the component devres action runs.
-> sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
-> with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
-> firmware setting, so a userspace write to the "Reset Switch" ALSA control
-> that is still in sma1307_set_binary() keeps reading sma1307->set.def after
-> the devres group has freed it.
+On Sat, 12 Dec 2026 17:29:02 +0800, Hao Jiang wrote:
+> rt5663_i2c_remove() frees the IRQ and disables the regulators but does not
+> cancel rt5663->jack_detect_work.  rt5663_irq() queues that delayed work with
+> a 250 ms delay, and rt5663_set_jack_detect() queues the same work through
+> rt5663_irq(0, rt5663).  If the work is queued before the driver is removed,
+> its timer expires after the i2c core has released the device resources:
+> i2c_device_remove() calls driver->remove() and then devres_release_group(),
+> which frees the rt5663 data allocated in rt5663_i2c_probe().  The work then
+> runs rt5663_jack_detect_work() on the freed object, first reading
+> rt5663->component, and the timer and workqueue code also touch the freed
+> memory while running the work.  rt5663_suspend() already cancels both
+> delayed works; remove() does not.
 > 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
-> freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
-> the sysfs unbind, while the read is in the ioctl task.
+> A KASAN report in rt5663_jack_detect_work() is included below.
 > 
-> Unregister the component from sma1307_i2c_remove() before
-> devres_release_group() runs.  snd_soc_unregister_component() drives card
-> teardown synchronously, including snd_card_disconnect_sync() which waits for
-> open control files, so an in-flight control callback finishes before the
-> devres group releases sma1307->set.  The devm_component_release() action that
-> runs later finds no matching component and is a no-op.  The delayed fault
-> work is cancelled first, as tas5805m does.
+> Cancel the work after free_irq() and before regulator_bulk_disable().
+> free_irq() first makes sure no new interrupt can queue the work, and
+> cancel_delayed_work_sync() then removes a pending timer and waits for a
+> running instance to finish, so nothing can touch the object after
+> regulator_bulk_disable() and devres_release_group().  remove() runs in
+> sleepable context, the work is initialized unconditionally before the IRQ is
+> requested, and the cancel is unconditional as well, which also covers the
+> rt5663_set_jack_detect() queueing path.
 > 
-> Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
+> Fixes: df7c52168ee1 ("ASoC: add rt5663 codec driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee) with a fake i2c adapter, a dummy ASoC card and the unmodified
-> sma1307 module, CONFIG_KASAN=y.  Without the patch the use-after-free
-> reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on current mainline; with
-> the patch applied it does not appear in 1/1 run using the same test loop.
+> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_OBJECTS_TIMERS=y; booted with no_debug_objects because
+> debugobjects would otherwise cancel the pending timer and hide the
+> use-after-free, while KASAN, lockdep and the other checks stay enabled).
+> Without the patch the signature appears in the timer expiry path and in
+> rt5663_jack_detect_work() (3/3 runs); with the patch the same sequence
+> produces no KASAN report (2/2 runs).
 > A reproducer is available privately on request.
 > 
-> BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-> Read of size 4 at addr ffff88800c71f8d8 by task reproducer/94
-> Call Trace:
->  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
->  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
->  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
->  snd_ctl_elem_write+0x16c/0x200
->  snd_ctl_ioctl+0x1ca/0xa90
-> Allocated by task 94:
->  devm_kmalloc+0x57/0x140
->  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
-> Freed by task 73:
->  devres_release_group+0x144/0x1d0
->  i2c_device_remove+0x67/0xd0
->  unbind_store+0xac/0xb0
+>  [    8.808311] BUG: KASAN: slab-use-after-free in rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+>  [    8.808319] Read of size 8 at addr ffff88800c0ff038 by task kworker/u8:3/50
+>  [    8.808332] Workqueue: events_unbound rt5663_jack_detect_work [snd_soc_rt5663]
+>  [    8.808339] Call Trace:
+>  [    8.808369]  kasan_report+0xca/0x100
+>  [    8.808385]  rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+>  [    8.808417]  process_one_work+0x5a2/0xcf0
+>  [    8.808480] Allocated by task 78:
+>  [    8.808495]  devm_kmalloc+0x57/0x140
+>  [    8.808498]  rt5663_i2c_probe+0x9f/0x14e0 [snd_soc_rt5663]
+>  [    8.808567] Freed by task 32:
+>  [    8.808581]  kfree+0x31f/0x500
+>  [    8.808588]  devres_release_group+0x144/0x1d0
+>  [    8.808592]  i2c_device_remove+0x67/0xd0
 > 
->  sound/soc/codecs/sma1307.c | 1 +
+>  sound/soc/codecs/rt5663.c | 1 +
 >  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
