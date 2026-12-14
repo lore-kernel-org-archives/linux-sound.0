@@ -1,110 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243583;
-	b=J7BpJ7Oc5lS+u6HyNVuDtZmPmmjGd8xP8rIw8LSlRDgwxJkBZseRE11PK/FYGAa2rhqn
-	 yjC/CKnQkmoTy7cD36MiDrqgE1zi8Ae7l/d0e3c7ml91FaUGbDJm2a6/BW4UP970SIg7G
-	 EFN13ls+2MhU+IdZGp/YJYcS2HR3eshVuazsAdlwBwOaSNWTWfzK0IPnsyEfUD4H0l2Wg
-	 WeMl4cdK0+uy3ektjUyDYXdis2fN9fCxfyUijAyQ2hMleytRGd9emd8L9aodJS2qgGqEN
-	 NzTkVBwky5lBy2ps28DdBnEgFSeOUVwsasY/jH1390tZE9lL32AM3GFfYjkH3w7Hisg==
+	t=1797243698;
+	b=LGrM6C8hGbHQjFtzqwu8+fCXcwVQn6mdiTPSU/D75o5j5Eq95k5iwucoSieGLSKhFbdn
+	 Zi9EZmR+Y4qLgarYZkVu72gJcLJcH47L+Tx6Vuv6ZBbDW4biZi6FxCvBe9hgT4Zcn+3tH
+	 QDqDSOSDUvY1+4ZuiT8Eopj1VrfxYQCbR7zUTAzQ9kjklBevJUGglmQ8M3RNVdASlnmuJ
+	 4IO5l4fSrfVZkOZkjfcCS8pRxfkt4YrUzOXFbuRzx2k4lbPBQr6xkxlwhoH/DHJZn8+Tg
+	 0pR9OyMjfUeA7rIyT0YUw/b+7tyQNFhCfMCE/XgkxXmmsu+2oCcyJlbukLTXDJMB9Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243698;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
 	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=1gTIKHmg0eGWyBxn0l9oNCUxl4AvLiRd6FhmKBCN/c8=;
-	b=TNa7wlTriB8vX0+fFpMQsx7wb4fjbrCiKhYPTpr8xhhGSl+70AMJMvcw9wwwJ6kkdTaF
-	 vcMcycPNMSWjlCrjFtdtPsH5WVSVZB6VsgITl8rZIZFIGRNyfAyvifjMq5eR8Ft4ADiVT
-	 s+2IlgSVNXaEYdjBuqZZ/67eqkvsMIwBuSpAqERlcFWMugSJqgI4Bvvlt+l+H6WDMlp2/
-	 OY/0SIbacXCYR0JikrxHDLNHjPSa8eNaCnGDnHYmwqCp9jio4Ab7upQlATNaLr7qH2lpS
-	 cyyD7tbAgFvYZbjADPB/MU+/G+qQ6xKN66KS7hCmIibumhkqvpP+zTyDFvAQvZVf7kA==
+	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
+	b=Q/9nSNrMctktb+YNyecXAYpX0lI32j0W89MZLl0PzOcwf+VqOu5z7UHaiLiiWU6MfBjS
+	 xevMOfI5HuccJL54XG++4A710vox4twVP2Alnf/uMT+S8AvtdmoHhJclLJMOZV3Y0jpj2
+	 ROqoPw5RGM6tEe7xGgjrlwlZxaFaa0HenkCFT5hmPpp23GSciPkgRO+s7+0PIIxsCUPRS
+	 EGH0HV3UYQDS7RDslbjVivwrX8gTRo5cs0UyIIHhVaLOiu5KV0J69dggK8lSl3JNulHP1
+	 Xm6/CD1XWItcavc6rOXJFqNpGKNGhNyt8uqZ9Nj4S4dIXtxEO5J9ES6oIs9Re4I7xfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0Ayi60N2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="V/P5So8W";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0Ayi60N2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="V/P5So8W";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E98606A327;
-	Mon, 14 Dec 2026 10:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E98606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F68606A31D;
+	Mon, 14 Dec 2026 10:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F68606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0Ayi60N2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=V/P5So8W;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0Ayi60N2;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=V/P5So8W
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iudI4Tdx;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eRNFqCmU
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1360922772;
-	Mon, 14 Dec 2026 10:19:40 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A0D50220EE;
+	Mon, 14 Dec 2026 10:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243580; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797243695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1gTIKHmg0eGWyBxn0l9oNCUxl4AvLiRd6FhmKBCN/c8=;
-	b=0Ayi60N2X2eWQmjZhvJ0k0NNVZo4ZG6Gc8kUG/KZgsLZ8X0ztR4chU24vXKbax0x3aEelL
-	n4jrflSj51sSqOlRZbsGqDoA0rl4IGfQ5WKq59VIxOfS+rT2rXVzOjg2qBKg1KsXgQhRuc
-	uXcZORdsjowGaptjNPSyd7x3ENLchNw=
+	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
+	b=iudI4Tdx3hhzKhMPl6toM/Zq05D24RrRBa8rW7jyN6wO9pbrfAptM9ceoBr78ROf5R/sMR
+	sNNGy2YQhKO5pwH814Fa1/YUB+/tteunABs5bYkx0Eust3xyDWv4Fx+FiU0kdSmCRB9l/4
+	iz8RYvWw1OfJiKpbTH/5acjWN/vrvZQ=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243580;
+	s=susede2_ed25519; t=1797243695;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1gTIKHmg0eGWyBxn0l9oNCUxl4AvLiRd6FhmKBCN/c8=;
-	b=V/P5So8WHQwnxDpD9Ctl5oe7zHuCfM8HlGsb3H20FqSFQ5iu4FEIjyGZJz4EqFozSkRsA6
-	v4xqy6Y6kdE/PbBQ==
+	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
+	b=eRNFqCmUH8wV03sf6Y97RiUWa19t5wi/vla26ruJYZBkiCZTjRKVDK1VWEAp7rcZPY2p0n
+	z9cheCleSmWQoTBQ==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243580; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797243695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1gTIKHmg0eGWyBxn0l9oNCUxl4AvLiRd6FhmKBCN/c8=;
-	b=0Ayi60N2X2eWQmjZhvJ0k0NNVZo4ZG6Gc8kUG/KZgsLZ8X0ztR4chU24vXKbax0x3aEelL
-	n4jrflSj51sSqOlRZbsGqDoA0rl4IGfQ5WKq59VIxOfS+rT2rXVzOjg2qBKg1KsXgQhRuc
-	uXcZORdsjowGaptjNPSyd7x3ENLchNw=
+	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
+	b=iudI4Tdx3hhzKhMPl6toM/Zq05D24RrRBa8rW7jyN6wO9pbrfAptM9ceoBr78ROf5R/sMR
+	sNNGy2YQhKO5pwH814Fa1/YUB+/tteunABs5bYkx0Eust3xyDWv4Fx+FiU0kdSmCRB9l/4
+	iz8RYvWw1OfJiKpbTH/5acjWN/vrvZQ=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243580;
+	s=susede2_ed25519; t=1797243695;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1gTIKHmg0eGWyBxn0l9oNCUxl4AvLiRd6FhmKBCN/c8=;
-	b=V/P5So8WHQwnxDpD9Ctl5oe7zHuCfM8HlGsb3H20FqSFQ5iu4FEIjyGZJz4EqFozSkRsA6
-	v4xqy6Y6kdE/PbBQ==
+	bh=niqN9ndKXo+5EMgrzPWQucc9lEvBjwBE+bGRvAKkNlg=;
+	b=eRNFqCmUH8wV03sf6Y97RiUWa19t5wi/vla26ruJYZBkiCZTjRKVDK1VWEAp7rcZPY2p0n
+	z9cheCleSmWQoTBQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A29601344F;
-	Mon, 14 Dec 2026 10:19:39 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C63581344F;
+	Mon, 14 Dec 2026 10:21:34 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4ZR/ILvCH2sZIwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:19:39 +0000
-Date: Mon, 14 Dec 2026 11:19:39 +0100
-Message-ID: <87ld5s5flw.wl-tiwai@suse.de>
+	id ZpdlJS7DH2shJwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:21:34 +0000
+Date: Mon, 14 Dec 2026 11:21:34 +0100
+Message-ID: <87jylc5fip.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Shao Kaixin <shaokaixin2002@126.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
+To: J Sangster <jdsangster24@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Branislav Klocok <branislav.klocok@orava.sk>,
-	Jeremy Bryan Smith <helamonster@gmail.com>
-Subject: Re: [PATCH v2] ALSA: hda/realtek: Fix headphone hiss on ThinkPad X1 Carbon Gen 6
-In-Reply-To: <20261213154915.17804-1-shaokaixin2002@126.com>
-References: <20261213154915.17804-1-shaokaixin2002@126.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda: Set up the BDL again after loading the DSP on resume
+In-Reply-To: <20261214061829.1024971-1-jdsangster24@gmail.com>
+References: <20261214061829.1024971-1-jdsangster24@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -123,55 +119,59 @@ X-Spamd-Result: default: False [-12.30 / 50.00];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[126.com];
-	FREEMAIL_ENVRCPT(0.00)[126.com,gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,perex.cz,vger.kernel.org,lists.linux.dev,kylinos.cn,orava.sk,gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	FROM_EQ_ENVFROM(0.00)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
 X-Spam-Score: -12.30
 X-Spam-Flag: NO
 X-Spam-Level: 
 
-On Sun, 13 Dec 2026 16:49:15 +0100,
-Shao Kaixin wrote:
+On Mon, 14 Dec 2026 07:18:29 +0100,
+J Sangster wrote:
 > 
-> Headphones on the ThinkPad X1 Carbon Gen 6 (ALC285, 17aa:225c) hiss
-> while a playback stream is active, even with digital silence.
+> When a PCM stream is open over a system suspend, loading the DSP firmware
+> on resume borrows the first playback stream from it.
+> snd_hda_codec_load_dsp_prepare() saves struct azx_dev and
+> snd_hda_codec_load_dsp_cleanup() restores it, but the BDL itself isn't
+> saved: snd_hdac_dsp_prepare() writes the entries of the DSP buffer to the
+> same memory, and that buffer is freed in the cleanup.
 > 
-> Commit 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to
-> Headphone on ThinkPad X1 Carbon 6th") added a PCI quirk that preempts
-> the Lenovo pin quirk that writes coefficient 0x36. Commit 715cab5c2b0a
-> ("ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th") chained
-> the entry to ThinkPad ACPI for the LEDs, still skipping that write.
+> The next prepare of the PCM calls snd_hdac_stream_set_params(), which
+> only sets up the BDL if the buffer size, the period size or the format
+> has changed.  They are the same as before the suspend, so the stream is
+> started with the BDL of the freed DSP buffer.
 > 
-> Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE instead would also
-> run alc285_fixup_invalidate_dacs(), forcing speaker and headphone onto
-> shared DAC 0x02. With alc285_lenovo_dac_rename() renaming that shared
-> control to "Headphone Playback Volume", it dropped to its minimum on
-> unplug on this machine and left the internal speakers silent.
+> On a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) with
+> kernel 7.0, playback was dead after a resume from S3 with a running
+> stream: the PCM was in the RUNNING state, but the hardware pointer stayed
+> at 0 and there were no interrupts until the PCM was closed and opened
+> again.  The IOMMU reported:
 > 
-> Set bit 14 and clear bit 13 of coefficient 0x36 at codec initialization.
-> These match the bits used temporarily in alc285_hp_init() and the
-> corresponding bits of the pin fixup's 0x57d7, while preserving the other
-> bits and separate speaker and headphone DACs.
+>   snd_hda_intel 0000:07:00.0: AMD-Vi: Event logged
+>     [IO_PAGE_FAULT domain=0x001c address=0xfec80000 flags=0x0000]
 > 
-> Across two independent boots on this machine, this masked update kept
-> headphone playback quiet before and after S3, and internal speakers
-> worked after unplugging the headphones.
+> snd_hdac_dsp_cleanup() does clear these parameters, but restoring the
+> saved struct brings the old values back.  Clear them again after the
+> restore, so that the next prepare sets up the BDL for the PCM.
 > 
-> Fixes: 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to Headphone on ThinkPad X1 Carbon 6th")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shao Kaixin <shaokaixin2002@126.com>
+> Tested on the same AE-5 Plus with the fix applied to Ubuntu's 7.0 kernel:
+> a stream that was playing when the system went to S3 kept playing after
+> the resume, a new stream played too, and there were no IOMMU faults.
+> 
+> Fixes: eb49faa6a470 ("ALSA: hda - Fix abuse of snd_hda_lock_devices() for DSP loader")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: J Sangster <jdsangster24@gmail.com>
 
 Applied to for-next branch.  Thanks.
 
