@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285483;
-	b=KhuOS2MYBMMb+bYNVCxTynQcbW5wsykvDfxTZzdkCYNnh9UU8kBtc44ciOlRIuKFd4o7
-	 IedjSfSJUrzFAuQGQhiNlCBRBzgWEICf9d1Ve8Sh4h7hVu1jqO0ULuCIPBkaTBpLH5Mie
-	 4JOxTgdFWC4XanQQ/gOzBpSD/Ux7cgMnMDa22/ictFui/MfV3cq53EA2+6XDVvveK6aBz
-	 toltBQ3HJXDPuZlnveupJxs5rthcs9snhsLtLLEOivMoI+IQ400AlN/ZeFdPaCkjbiMd2
-	 YtNTzLDDyjzN7AJ8oQhysSKYI8nHG8lWp68DfuM+8ymvImal/WgDcrfCQ8V5zZXZ1bg==
+	t=1797286257;
+	b=uy4kC7w8KGOzVOn29W4WQwyV6K9OhleTc/ePGTytVjcyHJbWdmn1l4ejKBVh2HOqpaC5
+	 sEVp740kn9m3IMcMV92YE8Rrzx1goKrG8GUZovRAuyYfU7ErA2fD3yqWVjeQYDrxdpe1u
+	 TicJNELpq5Dpl7Nq6WgCiqAqUL4YxcspNDUZ9T/i+5PFlZKsAaN1/4O4ZmAbYKTdSn06O
+	 BA0Tr1H18AzyQopCMR2OyVSdaiNPyLtRYrhCwIeNVhW7mUXmhaOWp9SOPB3BfxoYYvoEs
+	 kjhJ9c3W7Xao5hPdAcnG8aozjX7pEcFKGU2Y50kcRhgZ43tBNLS/ZW5HJZhLOu4eJJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285483;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1hAM2QnY9oGb7xKf4CocfEnSo7zmskRGnbqRO1dQvc0=;
-	b=lC59TRG9oA1rkAggiY1wVWkJDbpMRks74tGY/5UTVXX+MSMuFpsJz5rv+PyTN9OeF1DG
-	 2frEdeHSGm9vn/Xo7KZYGXin7o/19bgb30DlaGm1fB8nfoLxtGE/KuG08O19UhgRsIj13
-	 Xw6RgVgwFvFMU8rJEHGLGCNKiymSpX5IDLh6LyTtbVjqe6aNvIkY3hWNMvazXZZDbSbqo
-	 zZYNIxAat4paQTzE82HtZjJaprdHUGMKc6z68EkMhKsp9Nxw8RlKZRm4TrlKKlXt+teZy
-	 U0nGup0omF2rjGnCRTuAfkyFDdFVjpKFzcRSqvWShRE8u6hOsPZLHyiZkcKsYw+6Iag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286257;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CLuUOmxKZoiWbbpR1j6LFtNKg3Vctm3YVcadTBGzP+0=;
+	b=ih4WZr9ar6ieQmizOgP34TjiPMtKE2V06FY9sN7lq+wBI+r2tlLsMVHM5yhxjw3O3I41
+	 upSH1LmclOAH0PiLcGaR6lfhuogm9PmT7DQgMFQFaEOE34+gFm3m0XUjzYP+zOjeCsIDs
+	 qgRk/EBUxMMpqucwFtwEZYrkBft9+TeG9hcTeuDoIJZc62C8/+cK7aAug18pOAyB4i85a
+	 AL/hFeMqtbIpKuuETXDEgMEj1hmHtI1zhCb3BmCWpyqR+480wEI6eatsl0Dn3q/FDr+jG
+	 YAj8F0b+nJM30kjdLozY8xCJx4QyG+Jl3OysJ3qT4OpwhhretpE5i8wbDdgjiNmDsFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGyMaJsS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MrbbDl8i;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557CB606A321;
-	Mon, 14 Dec 2026 21:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E5A606A31D;
+	Mon, 14 Dec 2026 22:10:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E5A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGyMaJsS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 004DB1F00936;
-	Mon, 14 Dec 2026 21:58:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797285483;
-	bh=1hAM2QnY9oGb7xKf4CocfEnSo7zmskRGnbqRO1dQvc0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oGyMaJsSYeZQKiOZSegSVWXUdnoDTgaA08lKRkSzRVYbIJxd+pyqA9S4yFBUWLRB6
-	 ur+G71i8XkyyoFouGLwPWdy1VFPQpxpzxFeb8tBonUm6BXI5NtB+C7wxFLvu0tLejU
-	 E+h7hsGsRvJTeANX9mWtcitAlLIgaqeIPjvD6p+f3RJpPlNyfTtzKU/aJLhoghr6bM
-	 2fiNYo2YAPBa/xqIQbREMWMK4TO2L6mrAQt7vVmgzcHLG+x4fmhfUJrVw/jQt/pP7n
-	 1V8gop4ANZfz1b19Ie62QOMysNYvsSmsEcXn1KSI1dnh4LDEAWLDQD77R3sT9XXb0D
-	 jJq2nIdEDk6XQ==
-Message-ID: <sashiko-outbox-269516@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: dt-bindings: tempo,tscs454: Convert to dtschema
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Gagos" <michal.gagos.dev@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
-References: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MrbbDl8i
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=CLuUOmxKZoiWbbpR1j6LFtNKg3Vctm3YVcadTBGzP+0=; b=MrbbDl8ixnk4T40ZU82PZ+GZOA
+	pZfMsj4PyrEb0FqfIIFE30CgTp5Xx8ClSY+q4jSvRKLGe1eLnx3gDQXSleq91WENI8fZYph7MDfdF
+	tKsIbwuka2jEdm4PibHOE0aEMwU2CBP+RPYtnjUiwAWwy3moy/cS2Cfw+GaiLr8lPPvaH3sFFFzsE
+	ZYr1o5CQeYffgT9KzsHNHLt82B8IY2CZj/tGS8EZSl6VY8+wAMt94nE79MHAF7s1MoTsolR51c+9o
+	mwylKQ0ioOvuS8U4PZVDh8cad3ECWYzZpzT9GAXdoXD+mYpC8Y/PkHw1G4UO0avIfq52YgS4GKrtF
+	8Axm6hBA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdEFy-000000091Nv-421q;
+	Mon, 14 Dec 2026 22:10:54 +0000
+Message-ID: <2dba1b7e-794e-4b92-a71e-dd7754ba65c0@infradead.org>
+Date: Mon, 14 Dec 2026 14:10:53 -0800
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,70 +58,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:58:02 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 01/13] ALSA: jockey3: Add probe skeleton for Reloop
+ Jockey 3 DJ controllers
+To: Frank van de Pol <fvdpol@gmail.com>, tiwai@suse.de, perex@perex.cz
+Cc: corbet@lwn.net, khan@linuxfoundation.org, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214182100.412414-1-fvdpol@gmail.com>
+ <20261214182100.412414-2-fvdpol@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261214182100.412414-2-fvdpol@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: sound: MAINTAINERS missing entry for
-  tempo,tscs454.yaml
-- [Low] dt-bindings: sound: tempo,tscs454 missing clocks->clock-names
-  dependency
---
 
-commit e6b6fb3180a550ac341ef8d197eba6057871bbd8
-Author: Michal Gagos <michal.gagos.dev@gmail.com>
 
-ASoC: dt-bindings: tempo,tscs454: Convert to dtschema
-
-This commit converts the Tempo TSCS454 audio codec devicetree binding from
-plain text to DT schema YAML.
-
-> diff --git a/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml b=
-/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
-> new file mode 100644
-> index 0000000000000..a169e16bfd171
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
-> @@ -0,0 +1,57 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/sound/tempo,tscs454.yaml#
-
-[Severity: Low]
-Should MAINTAINERS also be updated for the new tempo,tscs454.yaml filename?
-
-The Tempo Semiconductor section only matches tscs*.txt, which covered both
-tscs454.txt and tscs42xx.txt.  Without adding tempo,tscs454.yaml there,
-scripts/get_maintainer.pl will no longer route patches for this binding to
-the Tempo Semiconductor maintainer.
-
-[ ... ]
-
-> +  clocks:
-> +    maxItems: 1
-> +    description:
-> +      Phandle of the clock that provides the codec sysclk. If not provid=
-ed,
-> +      the bit clock is assumed.
+On 12/14/26 10:20 AM, Frank van de Pol wrote:
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 80912177a33aa..7e746de948e27 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23698,6 +23698,13 @@ F:	Documentation/filesystems/relay.rst
+>  F:	include/linux/relay.h
+>  F:	kernel/relay.c
+>  
+> +RELOOP JOCKEY 3 DJ CONTROLLER DRIVER
+> +M:	Frank van de Pol <fvdpol@gmail.com>
+> +L:	linux-sound@vger.kernel.org
+> +S:	Maintained
+> +W:	https://github.com/fvdpol/alsa-jockey3
+> +F:	sound/usb/jockey3/
 > +
-> +  clock-names:
-> +    enum:
-> +      - xtal
-> +      - mclk1
-> +      - mclk2
+>  REGISTER MAP ABSTRACTION
+>  M:	Mark Brown <broonie@kernel.org>
+>  L:	linux-kernel@vger.kernel.org
 
-[Severity: Low]
-Does this schema need a dependencies or dependentRequired rule linking cloc=
-ks
-and clock-names?
+sigh. That entry is not in alphabetical order, but then the one above
+it is not either. :(
 
-In sound/soc/codecs/tscs454.c, tscs454_i2c_probe() looks up sysclk strictly
-by name ("xtal", "mclk1", or "mclk2") to select the PLL input in R_PLLCTL.
-If a node specifies clocks without clock-names, it will pass dtbs_check even
-though the driver silently ignores the clock and falls back to the bit cloc=
-k.
+-- 
+~Randy
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214214925.7876=
--1-michal.gagos.dev@gmail.com?part=3D1
