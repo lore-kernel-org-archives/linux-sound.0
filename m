@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230894;
-	b=1bnAYSvP95k0hbio65cy+9N30jYQiXPLJnk7imGAcs0VaMDdrl/L6Le7dNGGI5HS04Nl
-	 Jwlt8TiDmFJZ2Kwz1q3JqqBRdeHzsy7+pj35JmvNCRwJh+TUI51rddCcsv7bGIBLG793f
-	 +z6AmB9c+9L8IthGpmL0jAgwUv71EEzA5KgX8ob4R71bqkyfFBQ3kyE5p6HssyrA1lh3T
-	 vNGCjjctUE9qpwvImYqZaxAeZcN2HOvLnJNXt1JCMfttLd11C53aXsNnMeF90t1giskM+
-	 NVTPNJTs4UoiYKFS5RBFfaADIKo60hKgAk+q+pK5tNbLGMVmDWXdiGejRfi2IP/Y07g==
+	t=1797233067;
+	b=4ak/fKMGB/v7vNrH52yL0LTTR5mITcMlX95FFBItZSErwGqUS7LBBrNtj5X0blhbfJJL
+	 bpNa1hmc02FR1I8OKRgYgAdoNUgBVngfAgwbPgp9ii0OkAY1kknByWd2X9jM8CgrkCUfI
+	 nA73xz7MWG4ru/vFcLFjE8epJsR9v9i2bMsE5cSLkqdwXQDUGgv4AkXznM6kUmQhmKdvs
+	 JrZTJHoZjlWTfE2yqDh0ldm8Kfrt+86DquHqv4SXPNauJiT42jWneUsjWnefqaS8SaV9a
+	 aSL6/3OSBURqSQdR6QM1MrbtWuA6ovn8/3XLmdrCxksAXjjX/MFXEXXbZWyUGBpmTJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230894;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JguBiSkWY1zFaXjpD9ixfH8H0gurHCt0MBIZU5pUaf0=;
-	b=B6CYvh3r9joTzJ2CNlvDhyPXPEIhYgBs3zc9f7M1jlwwp6WgFu6wEhavrMSRn70AYHt6
-	 N6Mr8NHu7cbIf6eD1DAIHHtyJ2e0pguk/p62K7zBOG9CaXjU+xd98HdQYkvpfucpwa6+5
-	 0DlmBsTxpoCAZOx3boPrMnDrx6dKM/lsoK3mYALyzmhp/lM9LwyIPI5WTLiXeJHOjAgPu
-	 NF0dHESmkSrNqGchGoOiWWHbMzxGiW3R+5+QtTDLFc6Dwm6/NBbnfV+2ZQSzfGNXjS/11
-	 lFncCjBH48ohmwLZoxjJs2dgn7wL2FU3/sWJ74elOaA0te+HgUx6yPkjCEEu0yEBlyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233067;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=qEa4WnuH51ac4w8B6qb5U+SwqkfT1aO/0VFZimqyDjE=;
+	b=rklcsVBrffG9lKJ8M6joZnDvq9wTI4V6vJPl+miaKXCjw3OG44THCbPjmckAzZDFFHmq
+	 ROolUvv98P498Dpv89zXwJ6oHNk/N4CBd9YtSkzhxJtxWgQQ0XvPKePvthHojFvx+RvdG
+	 Sm99L93dbiXiP4FI4oMkpyMgruEbdudU1f/N/TPkFNbVP8Am5olPcYoIIw8cnBMDpTemt
+	 V8K1qD+U2Ow+PLITU+zqZEUiGACQxPY0UZtR4DQH5kDpmU9dFPiLPBYO1DVD23TI9isEY
+	 nTDfuywf65mLOJz7kEzKniMZ7Irbt0jizQluUCVnmSUMF7s8HcU4+kUnX9dWqOyH16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw8XTT4U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TfGEZvET;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fLD59lzf;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TfGEZvET;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fLD59lzf;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D260606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE34606A331;
+	Mon, 14 Dec 2026 07:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FE34606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw8XTT4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91A71F00936;
-	Mon, 14 Dec 2026 06:48:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230893;
-	bh=JguBiSkWY1zFaXjpD9ixfH8H0gurHCt0MBIZU5pUaf0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fw8XTT4UgooBjpDPIFuxpGpVWupfnjJTPwlLHxSl44942LMzd7CBsjuOPh5BoEcfX
-	 zXkBgd8quYNs1l9NLufM67X+YD7E9ekhpKefJ2PtgiV6GLhrL3pqCRRRzfvVKINfgp
-	 ys7X8kj/7h/AWrSRxAupAtRI/okRSTfAGu1u23V++AJcV7wbN5mJFQghJVzYrXz5cp
-	 Z4qdwx/sMfrTKvr0V/6+XwqH/kwr6JJdWBWbouvCs9pJu/ENQnJSmnQAlYws3b9EhX
-	 6rVNi9jHb1pP1x5Rldb9VXEsXjbvf2qwYDkY7LZYmRi8xVbNARIIPKTJtZYw+HQ/e/
-	 UiYrOgJcm2Wbg==
-Message-ID: <sashiko-outbox-267934@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: qcom: audioreach: Support legacy TDM playback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Golluscio" <gollusciolorenzo@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <179723013410.3394987.1771092584212065307.audioreach-legacy-tdm@b4>
-References: <179723013410.3394987.1771092584212065307.audioreach-legacy-tdm@b4>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TfGEZvET;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fLD59lzf;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TfGEZvET;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fLD59lzf
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 056C522427;
+	Mon, 14 Dec 2026 07:24:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797233063; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qEa4WnuH51ac4w8B6qb5U+SwqkfT1aO/0VFZimqyDjE=;
+	b=TfGEZvETsvm1x6XnN4+amctAC8tGE5BfrzqH22FNQsc6kGP+y2V9YHZi1K6gFbtoAdenxS
+	+wGuGROR6RgcmSHjkSzwIFZ56AU9q3urnXM6x5jGzeMkxXGqAz31pE73pcJ4IMif6HbOkg
+	xZ4ugfemxWVw0RBgAzXTIjuO4aal+iI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797233063;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qEa4WnuH51ac4w8B6qb5U+SwqkfT1aO/0VFZimqyDjE=;
+	b=fLD59lzfzTiG2ZtMUYThVxCAE0k8e5mEP2IO7TJR1UiNeLW5V9DWE4+bOkLQVnyR9AeVu8
+	vMUQ4aMdle4XGeBQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=TfGEZvET;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=fLD59lzf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797233063; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qEa4WnuH51ac4w8B6qb5U+SwqkfT1aO/0VFZimqyDjE=;
+	b=TfGEZvETsvm1x6XnN4+amctAC8tGE5BfrzqH22FNQsc6kGP+y2V9YHZi1K6gFbtoAdenxS
+	+wGuGROR6RgcmSHjkSzwIFZ56AU9q3urnXM6x5jGzeMkxXGqAz31pE73pcJ4IMif6HbOkg
+	xZ4ugfemxWVw0RBgAzXTIjuO4aal+iI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797233063;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qEa4WnuH51ac4w8B6qb5U+SwqkfT1aO/0VFZimqyDjE=;
+	b=fLD59lzfzTiG2ZtMUYThVxCAE0k8e5mEP2IO7TJR1UiNeLW5V9DWE4+bOkLQVnyR9AeVu8
+	vMUQ4aMdle4XGeBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A621C13353;
+	Mon, 14 Dec 2026 07:24:22 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Z0W7HqaZH2vtVwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 07:24:22 +0000
+Date: Mon, 14 Dec 2026 08:24:22 +0100
+Message-ID: <87mrq8uxy1.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: J Sangster <jdsangster24@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Connor McAdams <conmanx360@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: hda/ca0132: Report the front headphone jack after a plug event
+In-Reply-To: <20261213171426.206377-1-jdsangster24@gmail.com>
+References: <20261213164849.158186-1-jdsangster24@gmail.com>
+	<20261213171426.206377-1-jdsangster24@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,70 +114,78 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:48:13 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,perex.cz,gmail.com,vger.kernel.org];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 056C522427
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: qcom: audioreach: untranslated sync_mode enum for
-  MODULE_ID_TDM_SINK
---
+On Sun, 13 Dec 2026 18:14:26 +0100,
+J Sangster wrote:
+> 
+> Hi Takashi,
+> 
+> The Sashiko review of v2 has a point about block_report, and I'd like
+> your opinion on how to handle it.
+> 
+> jack_dirty and block_report share a bitfield word in struct hda_jack_tbl,
+> and nothing locks them. If a new unsol event for a jack comes in just
+> while ca0132_unsol_hp_delayed() clears block_report on that jack, the
+> write can undo jack_dirty = 1 and the event gets lost until the next
+> plug. v2 makes that window smaller but doesn't close it.
+> 
+> It isn't new: the rear headphone jack has the same race without my
+> patch, and cm9825 uses block_report in the same way. With the patch, the
+> front jack has it too, but without the patch the front jack stops
+> reporting after its first event.
+> 
+> My idea is to take block_report out of the bitfield in hda_jack.h and
+> make it a separate bool, so that the two can't overwrite each other.
+> 
+> Would you prefer:
+> 
+>  1) v2 as it is, and the hda_jack.h change as a separate patch later, or
+>  2) a v3 series with the hda_jack.h change first?
+> 
+> Or would you rather solve it another way, e.g. with a lock in the common
+> jack code?
+> 
+> The second point of the review (the other jack may be reported before
+> its 500 ms are over) looks harmless to me, as the delayed work runs
+> again for that event and sets the output then.
 
-commit 8b1520e3ea4b7d97b8e6f9fa505246c5d3a8c737
-Author: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Please just submit v3 as a whole series.
 
-ASoC: qcom: audioreach: Support legacy TDM playback
 
-This commit adds playback support for legacy MODULE_ID_TDM_SINK endpoints
-by reusing the Audio IF topology loader and sending PARAM_ID_TDM_INTF_CFG,
-hardware endpoint media format, and frame size factor before graph
-preparation.
+thanks,
 
-Link: https://github.com/AudioReach/audioreach-graphservices/blob/95230938e=
-3bd32abb401ad54dd0d8f893d4210b6/spf/api/modules/pcm_tdm_api.h
-
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index d439e2ba3ae0a..1d5d232e71ea1 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-
-[ ... ]
-
-> +static int audioreach_tdm_set_media_format(struct q6apm_graph *graph,
-> +					   const struct audioreach_module *module,
-> +					   const struct audioreach_module_config *cfg)
-> +{
-
-[ ... ]
-
-> +	intf_cfg->cfg.slot_mask =3D cpu_to_le32(slot_mask);
-> +	intf_cfg->cfg.nslots_per_frame =3D cpu_to_le16(slots);
-> +	intf_cfg->cfg.slot_width =3D cpu_to_le16(slot_width);
-> +	intf_cfg->cfg.sync_mode =3D cpu_to_le16(module->sync_mode);
-> +	intf_cfg->cfg.ctrl_invert_sync_pulse =3D cpu_to_le16(module->ctrl_inver=
-t_sync_pulse);
-> +	intf_cfg->cfg.ctrl_sync_data_delay =3D cpu_to_le16(module->ctrl_sync_da=
-ta_delay);
-
-[Severity: Medium]
-Does writing module->sync_mode directly into intf_cfg->cfg.sync_mode swap
-the one-slot and long TDM sync modes?
-
-MODULE_ID_TDM_SINK reuses audioreach_widget_audio_if_module_load(), which
-stores AR_TKN_U16_MODULE_SYNC_MODE verbatim.  In snd_ar_tokens.h,
-AR_AUDIO_IF_FRAME_SYNC_MODE_ONE_SLOT is 1 and
-AR_AUDIO_IF_FRAME_SYNC_MODE_LONG is 2.
-
-Legacy PARAM_ID_TDM_INTF_CFG (like qcom,tdm-sync-mode in
-qcom,q6dsp-lpass-ports.yaml) swaps those values: 1 is long sync mode and 2
-is short sync slot mode.
-
-Any topology requesting one-slot or long sync mode programs the opposite
-mode into the DSP, breaking TDM frame synchronization, and unknown values
-are not rejected.  Translating the UAPI enum to the legacy TDM values and
-returning -EINVAL for unknown values would keep the token contract intact.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179723013410.339498=
-7.1771092584212065307.audioreach-legacy-tdm@b4?part=3D1
+Takashi
