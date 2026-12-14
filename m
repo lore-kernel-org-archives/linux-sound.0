@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272541;
-	b=iTgkwIuHJ46TbcAqRBI2vUd/k6RLa+oxlnGSUErcj6PZC0LNvvWb1eCle2vHqOBMnGTB
-	 2hfBaBud0XbFMfMQVE4IGBGLA4/9jXhHU8UEvBRSvnm4A1xgexcvCSb82edmiWmYEQOzi
-	 u8JbvC8pGa266/ex7AXHzG6OTLbLSrXoLwZP/x2Cxg1EEnTCZiBmKieKk9Pn6ciCdXjWr
-	 w4d2hMu8NGrpQ2CPhdneVaebLcA2BzQTch7D0dWsd4IVGO9kjY+jfZeGxV2Db0Uj5gH54
-	 UXUw8/SVDPw3sZGHiX0go+a5KKOC98nuHcT8TP786MN+zxHzB+UOUGDZuXfi0c59zDw==
+	t=1797272544;
+	b=KPu5bDO/S+1ErKZhqnolHiaEtZOtgYHsAUwZz51HcoXy4XnL/PL08VEucRAfLJAhpapQ
+	 lrzNpG1n5ZIEnMuhtdUFefyklvR+Uygzkan/eTJ+jQl27CAFIpYGg8UlVYDJrBqhPnVyv
+	 jQBbZimmBLj8U9HcQV65ZEC7Iu3sjl0PsV2CwW0uYcW+DP/OYB52W9VmPFvimsgNApuer
+	 1/QWioKJ4iDk6eUxvuALQX8TGwQdpFyuGmBNLfYUfMD9n5kKM1CYUxWkqTa0n37v9CClF
+	 TNocjOExjxoupr+DdxGqchAr0HB9c5HwxUEdhYTGBmQk9n4m1+PcGOArTKqYp7/pp+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
-	b=W+E8Ek60LXJvVY2SdQRpEXLKaX6UJ/LAF4UPt9uuB91S7mMVCNbK0+yekT5w2EUnUr2o
-	 Ov0Z5KjBXKQ7lDxDcY3dfMs5vp9yPaybzSPFYck3rLr0VJ4ns60LLmCISldg8Z73eX6N0
-	 3F1/lJseIsZ0UClJLognO3RjG7uTVZz1I1nVqbHSzsPs5cEFuk6RQp6Tfw4TMR0WdZj2L
-	 bsL2lilKVBGeQNd80NBbQ0cdOAvbpsRphmL4wcheTgekSpR5bPzkeIjjWn5Fk1+J6lt28
-	 N78V8/wU5U/fHEV3aCh+OcK8vA39Z0TBSPYs0cwwgSgJDTUK9DxsS/jZUjcj93spv5g==
+	bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
+	b=rkEe9SQuNjI2SHd8dKPlNrK2dsOFzakWvwOp/DL1UG2d2lNOW5IcShMvSyvMySzvaaGA
+	 BN5bEh/kurXquJvBUu5pz2v6Qynu2UHe+HQ44k5UsEcq241wk5N8L0h4luRcb+yNJZMES
+	 rT1uQ3fiLZjPlKbB97zpEhtSykL1IcC8iE+DVr9qIYC4dwuvP0OjsHT/ByWJuzjPuceqz
+	 0CxWC6JbR3v6UFoCfg5YhHpdfTSstovCXKXaNcs8aroDNz+BZmiZemisj43Okxh0FIXV9
+	 a+PHxU/yJiCsamR77PyGQGJjvMTvTvvzLyQZy0EsiavrJe5xHabCwHsC3fNE8FeFzOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3KYySKw;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="frq/yFST";
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A5F606A32C
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A5F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FD4606A326
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FD4606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3KYySKw
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67da564d9f2so4419261d50.1
-        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 10:22:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frq/yFST
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-677bc4704cbso3741335d50.0
+        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 10:22:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272540; x=1797877340; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797272543; x=1797877343; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
-        b=o3KYySKw4x88GK2cLXhRP4ist3uOsY9boeSchq0WSSa77JpxIc/gEtzZn2zCD39epb
-         +kxKriTzg26ifPhwRbNRxWGQzPfFvTA4EKT4z4zgY9OGMhBbcmcSQA99wRB9SDchy+i5
-         JKHvjFYGW7DFuRUVe9NY0+BM/hFnEDtqPCuBWOUbycwLm45J73tdy1/VCI0Ex6lXZh6J
-         57VOi/KoYPXaxJdMHnRRlbRdkrmDLZL+eXB1j7+TYFj3E2p9vYJwHPKdK96C1HZSSpDf
-         LkHAcx701WUCBLxbcbOCnkVk+8gPlDD+xG44XNE+/ueIuMGi+1s5SJ+WyTe6o3ZV4Nd9
-         Mfyw==
+        bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
+        b=frq/yFST0qOFcZGpgnxAKKoVEvy8Cjl3TzRa0BneObZYzBmyvAhvSUfNKZ3Wc/Ygl+
+         FrHtlBEuzd91wD/XW2kJZ2yLuOeaBh5YuhCKTQjYguxONX62fNL7IS7aTGEkOjYAwQWS
+         ArBIwj5RTSkvXbbNShVQ/M02yeER23lzrftk9DQ3CNhGWJAraaX1DHZKUAGKl/0ldVae
+         Mi4YfRx9vptpimZHCrsTW0PJaadWSajefSqRBhH2svp0jCJkwWf16ohhyB2sG+YWl8gh
+         NGP75j0TqQu5fGJ6O6PJbS2BTfvqYmsLV4FEtlOUlqvH5Y8m89GMUaI4D/Y7GzTuA007
+         gYcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272540; x=1797877340;
+        d=1e100.net; s=20260707; t=1797272543; x=1797877343;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hM2aTZAuJu6wOO/PgwCDduEDj55rxgNaFqdObYJP+vs=;
-        b=Vxhl9uYKgUp7JbbcXkWybgYuhkvOg9/uPEMN79MJGdWX7Hs+yim9lpkdViO7buhya3
-         HoLTpB6J399LMh9VYZC12XoQftA1ba4HYqQoY0FZXU0wTinVgUrtJGAnPQ7If6vPqxlL
-         LyG0OXwDCvkmvmfUXZbLYEkuzv45zmEE7fa/Bk9ucqcqc1E34I+y+KLEFCtxJqER73m8
-         amPRYsiFudwB4sDLNmaU4yzytmdigihBSsFSpv2XvZPF35cXaX93a7lPJ1D8pSbNMC4n
-         4WCp1Do1NlmlnUGEXhh69fP+a4L6AG5773pbqR5gVI4og92xpcSxFxhNgWBIwSF9d4zb
-         dubw==
-X-Forwarded-Encrypted: i=1; AL+hErE3BnatciLY2rE3LGQf+w67fOyFVw3ofJ+V23rc3qOv5XYPcUq5DNTRfR0M65W8554VZ5CyWIJhmz/JBA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm56OwnJNn/VP3QED+J2HWjnTRwb0WsTfo2ZUgYWUVmSaRejCD
-	im45ZPXrveKJNRQ5VVCUKfkKPaMza6oB7fJNEUc0TJ8CwCEMyCiWLR5i
-X-Gm-Gg: AZFdTZesUmfBfBFpgn6tBRFzFxitoP/2m9ARmORowTUIIbsYHPQKCZKZgwggrdROtrd
-	dhEd9/baWNsEhgplALoo6zs0PtNJywc+borR0xu5QdeFgqW4p5XDD97BNVF6c9YFCEHnb0A2Rdb
-	kTs/mNQsk7nrPzSCcbuFTIyz/U1aiLtg6vvNAgcTdFjiW5G7TnpvOvJ7zdwrJCHEBU0PPeY2Tl6
-	l7m3edxp8DULMmcslyJMRU9e5oLV/+6VkGEa0vKfYptZ9f9TsRmMcIxqM8NG3ebeumunBEQeK/M
-	DvaT4iodMKGYn5p1XX1x+gcpNdr38aK186BFfSBgSmcshEOhzmWbfc0nMGf+/LnwIjt55c4L7aY
-	YbHoBMml+LwmK1uHjAJrq+qfE2qTLUJgHfRRExkZ1XvMUDCFlvH32tgTZOgQknGjLPAjibUe5bg
-	8AC8+nIH9o9EiJhuW2vpR/g2YOFyvreUY0+/KVtUQRqtLJHdYb/s7lGdOtRaZHyypAPZ2KOvenN
-	2UxfHZEwwizv/WP+n3a7PNoi6mj8khbHuQoLKzbsTobecEotgIkGx3+dxrwbJoN0MWVUPESeXPN
-	y+J3Y33PE/GhuG5IrrNUCHwn2OpHuRwE/Qz8UKQ0R6dQTbxOG/GqbP9K1RwxTOUOO5UgKhyElCP
-	XqtXvrdwxPBQ7OZweXBhGLNOCairB05fhyh2TR/jM4LAncH2iiq6qeLMl4DvUsg==
-X-Received: by 2002:a53:ac98:0:b0:680:4dff:f4c1 with SMTP id 956f58d0204a3-68067e506fdmr3308673d50.75.1797272539929;
-        Mon, 14 Dec 2026 10:22:19 -0800 (PST)
+        bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
+        b=AbGKs3xPAhSXWOLXYIxSqaW6SNwh968ER8HJklN/PIYylr/hS0uggPKshCDcrY2Qe9
+         NKL2vUu6RiilKUH5XqGHCdqGO0irT8WZOEaVywOUXDNtR/M0ZW2utUKbRu3iTPhwueTw
+         p4nBHn3QqLHdBbEezYcryz/Uh6ev0wTJ7cGIfcSDKzN9MCT+PV1qeHpGLAkumA72y3Gu
+         sLbiyfN0MzPjPVzMgMhvK+P1s4wNIMD3wyOWu0wgPC44bKTrgqRv5bfbDTwu1YsiKyrv
+         0IIb6QXgXpEor/MUe67kLyjsXLijHo+G0K0MZA78xMduAVVFSda7lHRzYAlpdCIbiNok
+         xKrw==
+X-Forwarded-Encrypted: i=1; AL+hErGShzRUvwhi79/7sWL3q55nJZbmvn/nlSfNwm2HW/V69ItoDb1fV0ahiH3jctsB0sJbzikP7udZ3eOS3w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1BIfGwHdPebwM2+8fHVYU5Khm0MdwZlglsSwzzhHibeLl5Tiq
+	QuD4IuGLakhGR843P/iZu/wMG9lMRRc2FBoDtG4iVjxWCay4O7wnEQox
+X-Gm-Gg: AZFdTZek3uV/EIgXZ8/xrW3OXSylJ+BydSUtpjI6DdKPBXQ8FGsHKthlmGs7ve+PjxU
+	oI6g8qLSN5ZQHVGIIE4W3p9zxsNRMF0derBiRn2H3ZcpOf+ca6I1MauiS+phFloXdWAdfcdOP5F
+	4PAprp4s/bS+xYuVMVodcmBXR8UNwe6bldIGEHNoLbUCzVtJchUeaRJ0D+JCLbizODoB63YZ9No
+	h7kWgflRFgLNOWe8BJS1ZzLLt7emMIZozYY2MxgKrDN4+r7SBMThSE5ghZNacrJi8sMXSrT7Vnd
+	xuCVoe07AgWaIp/N2DsQG7JsH/84fvy0UzjC6lolUthKrkj99Nk/ChXzHqtaDu0YK94fnS5i6jT
+	q+wYuU4IdzblFz3XemchdkMlY1MdyKyK96IdPqo//Qk6gzTWkX+5LW5nXQiUktFMkeccTI4NqvO
+	Q19VwaT3r+hwvYVYGXXikZTpmxvNgghF+qGU8KZBYFyN/bpbVpqadPqG9+MV6fQR+6chWxtKrkb
+	t93DbgKZxOMCcxLw9Cty/SZiwGpan0ltg59z9wc/9jIXClf0+ynQVmFAQZOlMXIhtX5uJoRQDps
+	H2DT9RTQeWuMlk+gKp0PK99YnlyozZfhkzovQ10zteJzVUJlQ5JMSkTkV3Ov0+jOdIdPbTWf2H8
+	ag+aBGaJ2hjWHgXcBYXCFE9GEXubqq/P9cCwPiEf62cMdvwws+QNY8RmIQ2/yGw==
+X-Received: by 2002:a05:690e:d82:b0:67d:b7ed:26c3 with SMTP id 956f58d0204a3-68067cc7c0bmr3261513d50.1.1797272542901;
+        Mon, 14 Dec 2026 10:22:22 -0800 (PST)
 Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68069642f5fsm3361725d50.8.2026.12.14.10.22.18
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68069642f5fsm3361725d50.8.2026.12.14.10.22.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:22:19 -0800 (PST)
+        Mon, 14 Dec 2026 10:22:22 -0800 (PST)
 From: Frank van de Pol <fvdpol@gmail.com>
 To: tiwai@suse.de,
 	perex@perex.cz
@@ -88,9 +88,9 @@ Cc: corbet@lwn.net,
 	fvdpol@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 11/13] ALSA: jockey3: Add power management
-Date: Mon, 14 Dec 2026 14:20:57 -0400
-Message-ID: <20261214182100.412414-12-fvdpol@gmail.com>
+Subject: [PATCH v6 12/13] ALSA: jockey3: Keep the card across a device reset
+Date: Mon, 14 Dec 2026 14:20:58 -0400
+Message-ID: <20261214182100.412414-13-fvdpol@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214182100.412414-1-fvdpol@gmail.com>
 References: <20261214182100.412414-1-fvdpol@gmail.com>
@@ -105,104 +105,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add suspend, resume and reset_resume callbacks.
+Add pre_reset and post_reset callbacks, so that the USB core keeps the
+driver bound when something resets the device. Without them it unbinds
+and probes again, and the card goes away under the applications that
+have it open. The driver does not reset the device itself; this is for
+a reset started from outside, such as usbfs USBDEVFS_RESET.
 
-Suspend stops the URBs. Resume programs the rate again and restarts
-them; reset_resume also repeats the initialization handshake first.
-The URBs are restarted even if a step of that fails, so that the stall
-check reports a device that did not come back.
-
-The card is set to D3hot for the duration, as snd-usb-audio does, so
-the ALSA core holds every PCM ioctl until the device is back.
-
-SNDRV_PCM_INFO_RESUME is not set. The device loses stream
-synchronization across a suspend, so userspace has to prepare the
-stream again.
+pre_reset reports an xrun on the running streams and stops the URBs.
+post_reset brings the device up as reset_resume does: the
+initialization handshake, the rate, then the URBs. A failure there is
+logged and the driver stays bound.
 
 Assisted-by: LLM
 Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
 ---
- sound/usb/jockey3/jockey3.c | 110 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+ sound/usb/jockey3/jockey3.c | 50 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 48 insertions(+), 2 deletions(-)
 
 diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-index e076fa6f62c8b..5a889c44f90f0 100644
+index 5a889c44f90f0..6fa7e73a0c9ac 100644
 --- a/sound/usb/jockey3/jockey3.c
 +++ b/sound/usb/jockey3/jockey3.c
-@@ -1545,6 +1545,10 @@ static int jockey3_set_rate(struct jockey3_chip *chip, unsigned int rate, bool c
-  * SNDRV_PCM_INFO_BATCH: the hardware pointer only advances once per completed
-  * bulk URB (a whole Ploytec frame group), never per sample, so userspace must
-  * not assume a sample-accurate position.
-+ *
-+ * SNDRV_PCM_INFO_RESUME is deliberately absent: the device loses stream
-+ * synchronization across a suspend, so the ALSA core should return -ESTRPIPE
-+ * and have userspace re-prepare rather than issue TRIGGER_RESUME.
-  */
- #define JOCKEY3_PCM_INFO	(SNDRV_PCM_INFO_MMAP |		\
- 				 SNDRV_PCM_INFO_INTERLEAVED |	\
-@@ -1782,6 +1786,7 @@ static int jockey3_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
- 			urb_stream->running = true;
- 			break;
- 		case SNDRV_PCM_TRIGGER_STOP:
-+		case SNDRV_PCM_TRIGGER_SUSPEND:
- 			urb_stream->running = false;
- 			break;
- 		default:
-@@ -2649,6 +2654,108 @@ static void jockey3_disconnect(struct usb_interface *intf)
- 	usb_set_intfdata(intf, NULL);
+@@ -2655,8 +2655,8 @@ static void jockey3_disconnect(struct usb_interface *intf)
+ }
+ 
+ /*
+- * Bring the device back up after a suspend: the initialization handshake if
+- * @init, then the rate, then the URBs. Caller holds rate_mutex.
++ * Bring the device back up after a suspend or a reset: the initialization
++ * handshake if @init, then the rate, then the URBs. Caller holds rate_mutex.
+  *
+  * Stops at the first EP0 step that fails, since on a device that does not
+  * answer each one waits out a full control timeout. The URBs are started
+@@ -2756,6 +2756,50 @@ static int jockey3_reset_resume(struct usb_interface *intf)
+ 	return 0;
  }
  
 +/*
-+ * Bring the device back up after a suspend: the initialization handshake if
-+ * @init, then the rate, then the URBs. Caller holds rate_mutex.
++ * A reset of the device, which this driver never starts itself: usbfs
++ * USBDEVFS_RESET, say, or another driver on the same device. With these two
++ * callbacks the USB core keeps the driver bound across it; without them it
++ * would unbind and probe again, and the card would go away under its users.
 + *
-+ * Stops at the first EP0 step that fails, since on a device that does not
-+ * answer each one waits out a full control timeout. The URBs are started
-+ * regardless: that also schedules jockey3_stall_work(), which reports a
-+ * device that stayed silent. A device that did not come back at all is
-+ * NOTATTACHED and on its way to jockey3_disconnect(), so it gets nothing.
-+ *
-+ * Return: the first error, or 0.
++ * rate_mutex is taken and released within each callback rather than held
++ * across the reset. The USB core calls post_reset() only for an interface
++ * that is still bound, so a lock handed over from pre_reset() could be left
++ * held for good. In between, the resetting thread holds the USB device lock,
++ * which keeps jockey3_pcm_hw_params() off the hardware.
 + */
-+static int jockey3_bring_up(struct jockey3_chip *chip, bool init)
-+{
-+	int ret = 0;
-+	int err;
-+
-+	lockdep_assert_held(&chip->rate_mutex);
-+
-+	if (chip->dev->state == USB_STATE_NOTATTACHED)
-+		return -ENODEV;
-+
-+	if (init)
-+		ret = jockey3_initialize_ploytec(chip, NULL);
-+
-+	/* Unconditionally, as the vendor sequence does */
-+	if (!ret)
-+		ret = jockey3_set_rate(chip, chip->current_rate, true);
-+
-+	err = jockey3_start_urbs(chip);
-+	return ret ?: err;
-+}
-+
-+static int jockey3_suspend(struct usb_interface *intf, pm_message_t message)
++static int jockey3_pre_reset(struct usb_interface *intf)
 +{
 +	struct jockey3_chip *chip = usb_get_intfdata(intf);
 +
 +	if (chip && intf == chip->intf0) {
-+		dev_dbg(&intf->dev, "USB suspend, stopping URBs\n");
-+
-+		/*
-+		 * Holds every PCM ioctl from here on in the ALSA core's
-+		 * snd_power_wait() until jockey3_restore_device() sets D0, so
-+		 * none of them reaches the hardware while it is down. This
-+		 * driver does no autosuspend, so every suspend here is a system
-+		 * one.
-+		 */
-+		snd_power_change_state(chip->card, SNDRV_CTL_POWER_D3hot);
-+
-+		/* Notify ALSA core to transition state and unblock userspace */
-+		snd_pcm_suspend_all(chip->pcm);
++		/* Running streams lose their place; tell them before the gap */
++		jockey3_report_xrun(&chip->playback);
++		jockey3_report_xrun(&chip->capture);
 +
 +		scoped_guard(mutex, &chip->rate_mutex)
 +			jockey3_stop_urbs(chip);
@@ -210,63 +168,35 @@ index e076fa6f62c8b..5a889c44f90f0 100644
 +	return 0;
 +}
 +
-+static int jockey3_restore_device(struct jockey3_chip *chip, bool reset)
++static int jockey3_post_reset(struct usb_interface *intf)
 +{
++	struct jockey3_chip *chip = usb_get_intfdata(intf);
 +	int ret;
 +
-+	/*
-+	 * The URBs are started even when a step fails. The USB core only logs
-+	 * a failed resume and keeps the driver bound, and a ring that then
-+	 * stays silent is what jockey3_stall_work() reports. The first error
-+	 * is still returned.
-+	 */
-+	scoped_guard(mutex, &chip->rate_mutex)
-+		ret = jockey3_bring_up(chip, reset);
-+
-+	/*
-+	 * Releases the PCM ioctls jockey3_suspend() held, once the ring is
-+	 * back. Whatever the bring-up returned: left in D3hot, every PCM ioctl
-+	 * on the card would block until it is unplugged.
-+	 */
-+	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
-+	return ret;
-+}
-+
-+static int jockey3_resume(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+
 +	if (chip && intf == chip->intf0) {
-+		dev_dbg(&intf->dev, "USB resume, restoring device\n");
-+		return jockey3_restore_device(chip, false);
++		scoped_guard(mutex, &chip->rate_mutex)
++			ret = jockey3_bring_up(chip, true);
++		if (ret && !jockey3_err_device_gone(ret))
++			dev_err(&intf->dev, "Could not bring the device up after a reset: %d\n",
++				ret);
 +	}
-+	return 0;
-+}
 +
-+static int jockey3_reset_resume(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+
-+	if (chip && intf == chip->intf0) {
-+		dev_dbg(&intf->dev, "USB reset resume, restoring device\n");
-+		return jockey3_restore_device(chip, true);
-+	}
++	/* Never non-zero: that would have the USB core rebind the interface */
 +	return 0;
 +}
 +
  static const struct usb_device_id jockey3_ids[] = {
  	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_ME_PID), .driver_info = JOCKEY3_ME },
  	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_REMIX_PID), .driver_info = JOCKEY3_REMIX },
-@@ -2675,6 +2782,9 @@ static struct usb_driver jockey3_driver = {
+@@ -2782,6 +2826,8 @@ static struct usb_driver jockey3_driver = {
  	.soft_unbind = 1,
  	.probe = jockey3_probe,
  	.disconnect = jockey3_disconnect,
-+	.suspend = jockey3_suspend,
-+	.resume = jockey3_resume,
-+	.reset_resume = jockey3_reset_resume,
- 	.id_table = jockey3_ids
- };
- 
++	.pre_reset = jockey3_pre_reset,
++	.post_reset = jockey3_post_reset,
+ 	.suspend = jockey3_suspend,
+ 	.resume = jockey3_resume,
+ 	.reset_resume = jockey3_reset_resume,
 -- 
 2.47.3
 
