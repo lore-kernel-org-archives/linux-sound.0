@@ -1,93 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229121;
-	b=yDi5+K/LbSiIvygAJqubtP6yCuD2Z8jnvCf95miplYUlDvJO5uXOsCI0ptuQ7IbwQa2X
-	 Fb0hUkLP+ultnC9Vcn3t0CtAlWBYpuBZ2gZeZVPPcbslCxTYHf7QA7Ja+lzKd8FPg224F
-	 +4TT3g55KACZ0qFoBTFobviELngE+NAgjcOJFHjZEFLMx10yEE+1l1c5fXcVSkBoL/DaU
-	 NpNNNAUlBFU3mWLZ/sUmOauOUQAdMnyK7xaO4OawWHzLu3Ihew2NsfJux4sayxpT6S9dn
-	 lO/tbcpjufrkcM/HWABaV0i1ynrwCWgHkTFN9jPQ5jiiyOB56ETRmXITmuTEM5i6Twg==
+	t=1797229735;
+	b=jxEjbL9kDijGjYCDke5YkPALUK5K8yuuH08hHse8Q6H1DPZyYaKSFQy00OSwIFEZHaLi
+	 jt4+KBiEbe29Jv8nVvIdwg6Q8smCa+nZFRWID7hQQeMSbfHF/fdkqlnh0xbjZzBpnTadu
+	 j2j0RQbH+3DcuadzW3rFw5IYiHlzrdKLqofsLnf23+pDQc9ooRbq6Q+3sOhEb3eEJVaQX
+	 rZ3HQa/MbmOuZWwc6gqejPim1zJFCU3ZmRd2wLzIBSMTy+mK+0R3ZRgAzhvm47c5BG6ZL
+	 vnIBY7rsT6IuEjRWFTX/T8Yx7Sfg9wl4ZVdSItNPp25+wvrMYJvjPfkJxgPaoShgRHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-	b=pumd86c8HqSUE1tQZEdJAeRiVxnWAnyygk9WhCWqeP5OY3C9XIbo7tp5h9sPafAvIGrL
-	 8tkWiM8M6Vvwxkx4XmzwzfR8CpJkq6EjephhKtd6veb8sdPy1jAGA5YgBYbFmTKsT/+xi
-	 di7VGCr8VZB6L6etcmBHYJVUGFrktT4miopBoa6sBDiBxgIHXcgLByg2U524F2uiUasBF
-	 sxKrpKhyOQ/Mx8rwkpPOd1i0V1GQ3vfbt6u1QbDzESL4GswlKYyL11GzIVkAxBvnPIk9G
-	 5Wlhjb5maX4v4lt8ngib01y+CB5iwALIlD7lsx+f6m5dd4+nAzZ9HeQBtXH9Tla1hAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229735;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
+	b=0js6HM5F5mfIXVvLVBoxUbeiD6DaZURIyHfLaz/uHeRWJBVOr47V8bUzRKevW336BriI
+	 Lb+DSG6o0Wc6K9SSGRF6zEyYREXy2CUbLUU6YNAZDvlr7PFzEel1QKYUGY+xkQu11KRki
+	 r3ziqN/b3QODrz5NT7ce3gpeF0Mph7w+FKFp9dHUT3jEoT0oh4CzyLOgnxulG/LYqSjnl
+	 hsnK3di86fClXOf+Sd5NmnLG8MKhEaGSE6RcWEMiIXqPzUtZJ43mXhfeWdKg76KiCye+t
+	 24xc6nwg6Rh/u4EeDMHfxWSXcU5VPPvnCNi2+UP+dRiam1n0YPXFkKDVomIengsYOQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NY7W+3Cc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNWygzHz;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECEB606A327
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECEB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E20606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E20606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eba406428so12047641cf.0
-        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 22:18:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NY7W+3Cc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNWygzHz
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3evI43970392
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:28:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=tRdnRFmqruplY78Pa6Z2ZL
+	GU2vkvtV1mY6zG6LGoEwQ=; b=NY7W+3Ccl87ZbIUa3ZA73JLpJD63+x5+YsTlY4
+	tdb7izFIGpZwWh1oepu3Z98lbFSjE8j8cElxXE1sKO2NRx8+2axcqQlidldNso3X
+	kb5eDc7/EU4kUz2aNE/nVuDHKsWyXv32vlZ6ue36ZZSAY6zdz59MW5VizXbPChIz
+	thJ4JjOOZOoMbAWf1ROGNTrKnayLqsaUO3m64SLmlqUWKzija0rtpZY9rDW3ZXx1
+	H3wrxVx/z0zEht+Fuf+5lpr41HBw1xzt8tRZjPlw0Mxzyb89O+KAHq+7SxZ+A68+
+	SlA7TQOd8wUs5iWEVdl3EvoTB7de9CqxOpV+1J3xKyv00HAw==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygdcm7r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:28:53 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f02c63901aso24171895ad.3
+        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 22:28:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797229120; x=1797833920; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-        b=SYfZIUNqrpzJioWsYRFRXCRIZzG5c9xOpYIZ4SEWywtuyEWCfDftR4J0oCT5MWEsk9
-         baV6nHGCstp9MgDZk8XQQ6C0QRlDtUY9jUc+/aeTmbaqIU/axWEnysPC+oi5Lt4/tWJw
-         ZTFje1e7A3GcHUmfIJRJ4gDqc2f6Syn/vx3fj0eYBsjx1WxlegqIzMW9ELkOo0e8L0lL
-         0nV5q6fK84HectnMPBrgMWRil7KC8ZlyYHekqCGz8OUuDnXbYK8Mbspi8n2w68ozCum2
-         LHhixrrAO0003rA7IHPUl61uGxEVwelYq1BABMtr1TV92qjQYKBCSKpyl5LytHel5lAb
-         LHQQ==
+        d=oss.qualcomm.com; s=google; t=1797229733; x=1797834533; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
+        b=DNWygzHzGxcSOu0zlB8UrtdIan9OB9ONsauSQGEVLNCgMYvGPY9TqLJbhRpn4LWJm4
+         NKZp5Xj+AXEtIeFcjBFECDi6MOtlF0hh9x9Rt36D6tg+seTlyezRuQZkyfuk+89+Hxyh
+         LfFNKNRV3ySQ2IfVA/W0H+7LF1iwE3NyvemlKxatEPDOK4CNc1JbTkevUVKn1PeNXkeJ
+         I+EOYXZEDM4LWl9rge4TwhntEhOqi2X+sTvQtCU2/lyT/NhSqMp8LqFhGTTPu/s/mgej
+         manA/NJ1Qn4lZQ8pimsQp7ref97NXqUdFdscKyf+7j7ytHiDJ1h+ZQMBu5PewXsE7jgw
+         cIIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229120; x=1797833920;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-        b=YVgmRDDGvA/RKEBOXylmhTMXBmoG7XljdnhaCRTWIZeGxkYFdwKlcfiLArKUuQiG8t
-         soWrjx7saAiZdmy1drTyBjUXRN+9h6qgr/C1gVfFk2OOY13jB9LKH/39brnp7w7NDEWE
-         /usChJ3qAFcVvgeCi2ikHkTJkrLB/nuHyTFeRZouSsaJe/xVMb2yf2VsxE8Ko1foXjpr
-         paVr88wlLypHPSd2dgUoyNMzWBShX1yaZF4vgrsHCpHovdPYBRgeyVsiSbrlRikW92Q6
-         /BCggfIW06sB99msWUJP2471W32YIEoNS+HkaXUytpWhVcX5L8EGFaVwBqTChBwudHvC
-         tXfg==
-X-Forwarded-Encrypted: i=1; AL+hErH/q1wa+bfjUk/MgjEU3gS3sypKLAYe1ddYIG2nL2NAczqNve12oJAFbfSfwSgZ499JNSQsr78QbemH8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zHLrFJR9Tl7sQ41aFomqB4cY3cFqDlu5tZbLJdlmrvgdPbP2p
-	P1mhuyMTd7MmkcE8Hp/YwP8db7dtRdvKAI32DRFjcQ+c8llkLzBrKbRc
-X-Gm-Gg: AZFdTZf5kD5pO2V5SP9taZVkuJGhLmf7dU+V07s5jucnPO6SeTq5DNswpoHL09oxqLe
-	D6GYm82ITM/9MLBoGBzVJeDb6txQ7l3skBuvJ0ENxo8bfa9O7GjrClO/TYRxDCAyYe+/YXZohqt
-	JYM2fS7SBLU/gcLW/2LJcI+thaBy9/OYQhVl5TNrzX+dWWRj4dKjj9LnPob4PBHFHHFF8QQ1/SU
-	D2CWKCfup0KA+/UxPgu45w7KsWoEx1KC924x45bPLSrDY2TJrOkePf31a/EM6lRxUj04au0RNkw
-	6Gw39gHfPDXHmkFumXM5CFWYt+d6cDdkXDDDLK3KXcLQAW1Jotrb2kKTmMb/okFSTBLEzaClvXv
-	y2rSav8AQhHo1D8tct4paL0jNnHmTP0HyIWtc/1FI/Kz/tos/CpYTQTMSAIP9VspyHthedW8bua
-	CDgG9aY9QvJRIXtuux79EaIClC18andaUv3a2Mkj8gcKfta7w/yUPMZThlRJA0FQspJpuzgRYDL
-	WSMDbujFc2A/1E2f6AHGRxj8RkYLrtMV20UkRQ4SK8F7BoRICK8TU0KD9JjkjZE7LrAQxAtwnDG
-	IO47y18jsXWrevOi3LNi/CkgEKmSLfqSooGBYWmQtKuNxe8mC2h42vUkJi6HmQ8J7iqb3tgVJqI
-	cfb5JvrnUtIuaV5seULgx1SHnt+6HAnR9IVgntrN0z5N0LBWKcNc=
-X-Received: by 2002:ac8:5f4d:0:b0:55f:e8fc:6fff with SMTP id d75a77b69052e-55fe8fc7228mr59391081cf.39.1797229120485;
-        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
-Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd2a314sm34277961cf.4.2026.12.13.22.18.39
+        d=1e100.net; s=20260707; t=1797229733; x=1797834533;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tRdnRFmqruplY78Pa6Z2ZLGU2vkvtV1mY6zG6LGoEwQ=;
+        b=RwLLk7POlVfqNrRnE5QPWgmzLKz50eHIe7OdyGB6bdQLHcK+CweMHH0+OF+kz40+4Y
+         EKv9XLn5HN4kMEgeqQWif/qsWzPn4g1K373/qQtBWPWiLRUjt1XWDXKy6SE8zIijGMef
+         uyGjzWtouGhwmuk9eG/MryH6fwzKYmPaufwbvMMz60MTy1mz7Ji8PUxLdRUj5zWuKPco
+         +SfQ7jW/YNni5EfAe47dx93sQ20CANvefmoEVEq0999p1BBPIlZrfnVEXtxSwZhDa50Q
+         o7/ouOlNRxpnxg1xTX7MyfFAn7x4vTFh2kvOAyD2tjb75IcShnOMlLS4COK0MTRM2FnI
+         B5/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGz/UJY6PPJupkBtZHWIkiNSvAwQDlAolu0CB7hlzNj2m7jc4bleTQB1dqq2aiYEuMLRr+UxjAyUpYiEg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwV99+XivAQEgjkwDysg1edFaf/sK1vDhCbzJ8ORLB//qlkYe8
+	p9IutMqBPR4X7v5RYo5e665LKhJAWhUqevGizEzd1FTkVNjgqI9dI8Ev1hfX/70cdGxZRekJT6Q
+	1xkVKiYG/zYKYDCq/QNxXcinl/yB8nj+DA7zWDhsEh5yFUUshcSGVJe1yn+U2oVfl8Q==
+X-Gm-Gg: AZFdTZdHXM67SgwbqcrIW0X4Vsesa0SjRFuC+WzIMiOFgciiQLLM3+8JfXSNqu9aLfI
+	TByLZjsN0f7VtrSV9aZeSRCKkO6TXZ7eJeVKN4pYSHzcyeE/lwMBf2KiUhySsTDNDxUrq49j5dZ
+	LQ5DReLhX95V+8BTVBlqv2PEgNp2UwvSy+jv9YPMS8csskVDNA1dYEuLEOvTK7bZ5EctsCOdU8q
+	2mLvwS/+A3AoI0fvDZX+nFiJPZhwN8voeVttKTSjDw7V3ei+8Yb2aXMYSavjj4cWm+ZMk37Vs8y
+	PxWqnoFXI0g/rKRQUoq4QiX+TqrrDHqxYJ0BKvYR8B5C1Qx60cx1GJAZJ8rB1X6aszrLrGSj3W9
+	XQCqubSEjt47NX5SsSiSiKsNkv3nbyisFnjJAVguId19DTE9mXY1S1IIHtYAWUvx3sQOG/eLE1b
+	f6H9t58qUqCVvKYg==
+X-Received: by 2002:a17:903:2307:b0:2ea:1b9b:b938 with SMTP id d9443c01a7336-2f4a93e33d1mr42226465ad.55.1797229732632;
+        Sun, 13 Dec 2026 22:28:52 -0800 (PST)
+X-Received: by 2002:a17:903:2307:b0:2ea:1b9b:b938 with SMTP id d9443c01a7336-2f4a93e33d1mr42226185ad.55.1797229732033;
+        Sun, 13 Dec 2026 22:28:52 -0800 (PST)
+Received: from hu-smankad-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm32635435ad.16.2026.12.13.22.28.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
-From: J Sangster <jdsangster24@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	J Sangster <jdsangster24@gmail.com>
-Subject: [PATCH] ALSA: hda: Set up the BDL again after loading the DSP on resume
-Date: Mon, 14 Dec 2026 02:18:29 -0400
-Message-ID: <20261214061829.1024971-1-jdsangster24@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sun, 13 Dec 2026 22:28:51 -0800 (PST)
+From: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
+Subject: [PATCH v5 0/2] Add fallback method to handle RPM notification in
+ MPM driver
+Date: Mon, 14 Dec 2026 11:58:40 +0530
+Message-Id: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -97,69 +116,144 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJiMH2sC/3XP20oDMRAG4FcpuTYlmRz1yvcQKTlM3GC3W5Mal
+ LLvbraCemFuBv6B/xvmSiqWjJU87K6kYMs1L6ce1N2OhMmdXpDm2DMBBpppbqiXtE75tbjD8Tw
+ fXIz50itUunsfLHiXEEkvnwum/HGDn557nnK9LOXzdqfxbftNGi5GZOOUURGtsjFB8D49LrXu3
+ 97dMSzzvO+DbHKDH40zroYadM0Fk7hjUWlhB5r4o8Hw3Sa6JkE6H2JIFuRAk78a53aoyU3TiNY
+ ggDL6H21d1y9cn+t/rQEAAA==
+X-Change-ID: 20260617-b4-shikra_lpm_addition-4a9bc82bafee
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+        Shawn Guo <shawn.guo@linaro.org>, Marc Zyngier <maz@kernel.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>,
+        Anna-Maria Behnsen <anna-maria@linutronix.de>,
+        Frederic Weisbecker <frederic@kernel.org>,
+        Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+        Darren Hart <dvhart@infradead.org>,
+        Davidlohr Bueso <dave@stgolabs.net>,
+        =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-sound@vger.kernel.org,
+        Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
+        Maulik Shah <maulik.shah@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797229724; l=3538;
+ i=sneh.mankad@oss.qualcomm.com; s=20250818; h=from:subject:message-id;
+ bh=xGoPykrT0Rx67Haw+PuLA87hh/kuDGhrN+3ex4vKzqQ=;
+ b=Jq1t7rkX+5wYXwQsM4WIxfMldxeyFQXpv1GN8SdLOX/L4039FCtdFSR9KAtoaJLP0D51053OP
+ Vg9wD0edxaEBtq5R4qkyVix9xVsHMuhmc5YaA5pRQqndzRGi3ogpYv1
+X-Developer-Key: i=sneh.mankad@oss.qualcomm.com; a=ed25519;
+ pk=sv57EGwdcfnp6xJmoBCIT1JFSqWI+gawRHkJWj/T2B0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX+6zrJeLWElx/
+ GA+VUUsquGlRSNqI6UEPG0GH9IrbOLFpDcqDvvl90JLh2uKGPaN9iKrMrgSF3X5FATcjZbaGNGx
+ dZIOvOfwknhJK7TctSNeYWkXmtFxuPDj6+doOVnHZHvo5ulIqXpl+DKpQMqbclZW3OCDwFVDWX3
+ huzBToYOGVfeqe4rGAKC1xOFbkWKvZaGmoTFDvmRcP3SWC1ACpS1lmyk8EjFO4fHWF7m8c2SSJj
+ zU0GBWTcIq5e8lRuoUeNtG3GBi43+JwLO9RiS7OSUMMFWOaxCUuY/+kaTbBpu5S8U4eQi6hrvjW
+ vZfdYLrSp37hndcQriILW20J7dol5e0GSAD+JSWGXjM7fcvYGx8e+dA0S0WvSEOWyBCE9APE9K7
+ W3Y/LovQrlugB3gA9QVZbGdsBCpKAWqpLyXq8Lw2s8kWdagTZSh3qEBZIxTtdUVxWCPKeOoYaMK
+ TZBHikuf400z2hSeGBw==
+X-Proofpoint-ORIG-GUID: ziAVeOJnPjWIYLFYJHHr0Edfoq9GF6eY
+X-Proofpoint-GUID: ziAVeOJnPjWIYLFYJHHr0Edfoq9GF6eY
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1f8ca6 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=ag1SF4gXAAAA:8 a=EUspDBNiAAAA:8 a=-g7Su3eQ9jgtFDl0TfQA:9
+ a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfXzURCLRR+YEOg
+ hKGX30D7CwomFqtAXr8FavypzMfCwbGEKAH0nNYj4qUFVQHJH69AP3V1mNVVzC2Cxti7VpsBC7A
+ sbB5GuaEq5bTBL2ppDf8sKsfyGlFp+4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1011 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140025
 
-When a PCM stream is open over a system suspend, loading the DSP firmware
-on resume borrows the first playback stream from it.
-snd_hda_codec_load_dsp_prepare() saves struct azx_dev and
-snd_hda_codec_load_dsp_cleanup() restores it, but the BDL itself isn't
-saved: snd_hdac_dsp_prepare() writes the entries of the DSP buffer to the
-same memory, and that buffer is freed in the cleanup.
+MPM irqchip needs to notify RPM (Resource Power Manager) processor to read
+the latest wake up capable interrupts when the CPU cluster is entering the
+deepest idle state. This is done by sending IPC interrupt to RPM and is
+implemented as .power_off() callback by registering MPM as parent power
+domain to CPU cluster.
 
-The next prepare of the PCM calls snd_hdac_stream_set_params(), which
-only sets up the BDL if the buffer size, the period size or the format
-has changed.  They are the same as before the suspend, so the stream is
-started with the BDL of the freed DSP buffer.
+Such implementation earlier introduced a hard probe dependency between MPM
+irqchip and CPU cluster power domains. That is MPM irqchip needs to finish
+probe before PSCI power domains are probed.
 
-On a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) with
-kernel 7.0, playback was dead after a resume from S3 with a running
-stream: the PCM was in the RUNNING state, but the hardware pointer stayed
-at 0 and there were no interrupts until the PCM was closed and opened
-again.  The IOMMU reported:
+The above problem has since been resolved after bd7f488a8e5d ("cpuidle:
+psci: Fix support for probe deferral by dropping the faux device") / [1].
+However, it makes sense to remodel the RPM notification in MPM irqchip due
+to general consistency.
 
-  snd_hda_intel 0000:07:00.0: AMD-Vi: Event logged
-    [IO_PAGE_FAULT domain=0x001c address=0xfec80000 flags=0x0000]
+MPM is not really a power domain provider, all it needs is a notification
+when CPU cluster is going to power collapse to carry out the RPM
+notification. We can register for CPU_PM notifications for that purpose.
+This way we can avoid such unrelated dependencies.
 
-snd_hdac_dsp_cleanup() does clear these parameters, but restoring the
-saved struct brings the old values back.  Clear them again after the
-restore, so that the next prepare sets up the BDL for the PCM.
+We cannot register MPM under CPU cluster power domain and rely on
+GENPD notifications here, since that way cluster low power modes will be
+blocked whenever some consumer of MPM, and in turn MPM itself, are
+runtime active. This will add another unnecessary dependency for CPU
+cluster low power modes.
 
-Tested on the same AE-5 Plus with the fix applied to Ubuntu's 7.0 kernel:
-a stream that was playing when the system went to S3 kept playing after
-the resume, a new stream played too, and there were no IOMMU faults.
+For now as first step, register with cpu_pm as a fallback to manage RPM
+notification. Trigger the RPM notification when the last CPU in CPU cluster
+goes to power collapse.
 
-Fixes: eb49faa6a470 ("ALSA: hda - Fix abuse of snd_hda_lock_devices() for DSP loader")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: J Sangster <jdsangster24@gmail.com>
+Add idle states for CPUs and CPU cluster for Shikra.
+
+[1] https://lore.kernel.org/all/20260909134240.685115374@linuxfoundation.org
+
+Signed-off-by: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
 ---
- sound/hda/common/controller.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Changes in v5:
+- Handle a scenario where CPU has entered LPM before MPM driver registers
+  for cpu_pm notifier.
+- Link to v4: https://lore.kernel.org/r/20261118-b4-shikra_lpm_addition-v4-0-46ee87e22576@oss.qualcomm.com
 
-diff --git a/sound/hda/common/controller.c b/sound/hda/common/controller.c
-index 18dae022b324..9f6edc71d5f1 100644
---- a/sound/hda/common/controller.c
-+++ b/sound/hda/common/controller.c
-@@ -1007,8 +1007,17 @@ void snd_hda_codec_load_dsp_cleanup(struct hda_codec *codec,
- 
- 	snd_hdac_dsp_cleanup(hstr, dmab);
- 	guard(spinlock_irq)(&bus->reg_lock);
--	if (hstr->opened)
-+	if (hstr->opened) {
- 		*azx_dev = chip->saved_azx_dev;
-+		/*
-+		 * The BDL still describes the DSP buffer, which is freed now.
-+		 * Forget the parameters so that the next prepare sets it up
-+		 * again for the PCM.
-+		 */
-+		hstr->bufsize = 0;
-+		hstr->period_bytes = 0;
-+		hstr->format_val = 0;
-+	}
- 	hstr->locked = false;
- }
- EXPORT_SYMBOL_GPL(snd_hda_codec_load_dsp_cleanup);
+Changes in v4:
+- Some code correctness in the driver changes introduced.
+- Link to v3: https://lore.kernel.org/r/20261027-b4-shikra_lpm_addition-v3-0-424abcdcf824@oss.qualcomm.com
 
-base-commit: 443056e0eb0c52be46f7a54fc0e436d6cbbde09a
+Changes in v3:
+- Skip timer programming for now till we add support to register MPM
+  under CPU cluster power domain without blocking its idle states.
+- Skip modifying DTs other than Shikra to prioritize Shikra LPM
+  enablement.
+- Move genPD/cpu_pm registration after mbox_request_channel().
+- Link to v2: https://lore.kernel.org/r/20261015-b4-shikra_lpm_addition-v2-0-ac7f1a0d5638@oss.qualcomm.com
+
+Changes in v2:
+- Enable Shikra LPMs in the first patch, following patches concern
+  MPM driver.
+- Register with cpu_pm as a fallback to manage RPM notification.
+- Move USECS_TO_CYCLES and xloops_to_cycles to common header delay.h.
+- Reformat qcom_mpm_offset() as per feedback.
+- Avoid deleting cluster_pd node in qrb2210-rb1.dts.
+- Link to v1: https://lore.kernel.org/r/20260713-b4-shikra_lpm_addition-v1-0-3d858df2cbbf@oss.qualcomm.com
+
+---
+Sneh Mankad (2):
+      irqchip: irq-qcom-mpm: Register MPM with cpu_pm for RPM notification
+      arm64: dts: qcom: shikra: Add CPU idle states
+
+ arch/arm64/boot/dts/qcom/shikra.dtsi |  93 +++++++++++++++++++++++++++-
+ drivers/irqchip/irq-qcom-mpm.c       | 113 +++++++++++++++++++++++++++--------
+ 2 files changed, 180 insertions(+), 26 deletions(-)
+---
+base-commit: 7777cc195ca1301a28008ca5cdb98bdb2a9d0def
+change-id: 20260617-b4-shikra_lpm_addition-4a9bc82bafee
+
+Best regards,
 -- 
-2.56.1
+Sneh Mankad <sneh.mankad@oss.qualcomm.com>
 
