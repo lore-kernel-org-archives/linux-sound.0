@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269164;
-	b=dC666t7RtwacyA4P4IbB5uMYl0xtWxlwWbc8ZqQCfJQWbtnD6s2oL/Z1y1UJSUUAeiUg
-	 /pIgT14rlXdvv+TTcKlDLgfb/uleRJOnoNEyPoD2WMb2isAYBbRK9zN3fit1cAjyEwwbY
-	 f6i725VGHl1a4BrnAnqtcZ8DN6MkgHlPzNcjS6ltbqn3t4os0Iay0HJa/BrgecujLCqZA
-	 aEkZdM+TmEEEk0QXgxnj0kT9EZjv37v8h0MoTAqhR+pH6t5e7j6eBb4k7zNMLRjt5SclI
-	 j8IqLCRlb50smQJmJjfC8yUsu6kJGBooGjbBuoZFcmU/jCWjxutQwQ7JBAFeF255FQw==
+	t=1797269169;
+	b=hU4ujD2oSHpkTMmaUD9dLIDKcARMMV4HaBKjJWHNLZkasaHZd1VKDOtzwuuy1F/pdOkq
+	 ZekGbfnpzIP+gEgvj8qq2uRZM3Jp22M34fGUAKEEmFQlvyhnykS5rmdexmrZnGhmOpwTL
+	 +D14KdeQKmrBbRjT6vn1ZVeuMrWK5AHzrfkEqck0OL8CNiJHJTyJK6NV0H6FmwDZXoVHD
+	 WPVYbMXn6znnVjC39zU2cjbWWxCAJfYN3R5oS3k+/4aBTbBVjnP7odgEnObKHeW0sQzeG
+	 2vodK0NvGg8PlfKFm0VMHMATlMeloHTlxfOwyIq+JIFNOeGu9pREs1CcLVDhIucVc6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269169;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=syp8CB3IA6bf7xBzBMyyw2D8EN13b1GuFRcSJijU5I0=;
-	b=2gBVsYGH8PofWhMCTnGRqM38R7HkvzHeP5w7qKuO+fZ1uFTJWc+NkTqvgpDV4uDnQmag
-	 YNAtFYa42CgyT9eL3Ec0P2RLTqFHj/oAF8nRBg94dFmUZQDctUanNCpYyCzwxRINXG6zv
-	 uZ2s8ETlv4RKx0PGJ/wHHqRmGB1ZIWEg3HRLGoO/kgFmEG0H8tZcZzW7cY6rKd2qyNj0P
-	 i/RI56vvaTwN7x2dIF2GCTYVcQ8r+k+TpOSUoCdNdlBHmQ5aSX8beAY90c8OKZGeQ5sOU
-	 +LzkNaRLKL2oQ5WoUZ8fU21tM+orzrdbCEGK0SMTabmNEZuYbCpKjiiw7zHQjYh0W+A==
+	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
+	b=Rh9xekSYgTGiEWCDkLbHncrRzrM1U4YwcDaab31rJ2r7bUxniGbsSghVv1IoRo2Pw07z
+	 waOsXMga7rKhbciD73krFTdAKdBzzJ+xrt3c8L34bMUvKFzofo2pw6RyIfrdu7zBjNI0V
+	 Lx9gCNOzuIG5tuoEmZJxgZOfX+iX97QGBMVOtZOV8jhBG5kzWmTcUjQ9Ws4fU0iujlTiJ
+	 pfR7EfuOBZq5DGTwF8LCy2Ou4hL6JRcvzNZ+//tEoJHnO6w3qJkwDDmAO4p+NoxRGoIsL
+	 X8BRXAwjfZj/YHJTanpbRUbVCq7Rc7lJoG3Q8qVCkKWb52qQPd7ovBT+8orXFnouX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36Oy98e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F612606A32E;
-	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBF7606A680;
+	Mon, 14 Dec 2026 17:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36Oy98e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224E51F01564;
-	Mon, 14 Dec 2026 17:26:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129591F01564;
+	Mon, 14 Dec 2026 17:26:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269164;
-	bh=syp8CB3IA6bf7xBzBMyyw2D8EN13b1GuFRcSJijU5I0=;
+	s=k20260515; t=1797269169;
+	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=a36Oy98eA0K4kgdLBN6HCrk+rdnL49gyFX8JHM9ibZiKS6vw2QKxxsnDi3oGguf9f
-	 OCdHvbRgnoaO9nmsvT9BxprzDUUI7ue4Q7/PuEwJDHF80NHQ5o/ex+rIJe0ablWkHS
-	 7rwVgZtc1s3Q7ee50QR0SH9LN6UY5EfI/lZwXpHcuh3PXj1JF1F/TAmBxNUOVJs0tK
-	 A3XI97BSrMwBwLUnW5+KQ3pdon+OTnS7WId7AkgYigTy1Nf1/dLYZYo1qW0qgek8k7
-	 S4uRv8FapMwwvfykuzlYIO70dKNGecPHauaGDADGWdufuS1q+NEi0TpF0YhbSeu4zu
-	 uHLUzu/K08Owg==
+	b=DsnMyO5YSobAPNN6h/9hu5shCyapSDLY2BnnaqeM8RIpkYkxfCjQRrobc8nXqviK0
+	 bptRJ0iQN0wmB6rzjKJLz4LeFLnSsHDVyxqMqTdmXPKAgELqzr+1yR1Y2TqeLC2Rsw
+	 2M/CrIO2VVNu51N0w5YThfEFKe3593pggAJvuIHufVu0B51qcoEJc6QRPQGAmQ/+f4
+	 0eDD5Fh0XM3+qqJ33Kah7vmdZxiu8P+ww3ABZ59qzx32MoZv2es0mbqG1j9IolsP6+
+	 iHJ3Q1XFp2+7Q3pE5C6exZAbJMsuU2rNraFyzNcNGUcNj3C7sB+o2Q4spsSb3xih+N
+	 QOu8xx7GETBYQ==
 From: Mark Brown <broonie@kernel.org>
-To: rafael@riseup.net, Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-In-Reply-To: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
-References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
-Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-Message-Id: <179725844634.34690.16732836913049756560.b4-ty@b4>
-Date: Mon, 14 Dec 2026 14:27:26 +0000
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Andrei Simion <andrei.simion@microchip.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Cc: linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org, 
+ linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
+References: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
+Subject: Re: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
+Message-Id: <179725652122.34690.11982327347567359814.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:55:21 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,17 +66,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Wr68MktMv9WenZsxPx+q80BUUTuKXI8Hkx93JZzDFYM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1FbaXyn6XPeW48vlR6bvPU8WZU2fW5chZLq7r6eAh
- fMee7t9RykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaiIsjwv+K7f3ftVNWd4XUP
- dB+dm/xua0fLi5ZlJ6JfzbK/vWDnlTOMDFvuhPlsZ5xmNYt3isqqJ5a+S+e4Fh/6XZzddeuBcoj
- qcV4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=YFe8aYny6S1INg2xwhyq8TzwXACzmMoFfW65JqF1JRM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1NaGfBYS2LBHQWXfR4+G7elFv9aL7bA8+HfWrqkrE
+ 8uFThpXdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiea0Mf3gmp89Wlm84KnEy
+ TuDVdGZDNZZ5ZwRPnW+wjmM+NT8yLp3hf7zY+6vTLJv5LmU0Hb/h/Hqn32Wfds7lfLd5H8/qL7h
+ ynBcA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 11:21:27 +0000, Charles Keepax wrote:
-> ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+On Fri, 11 Dec 2026 18:03:30 +0100, Christophe JAILLET wrote:
+> ASoC: atmel: Constify struct snd_kcontrol_new
 
 Applied to
 
@@ -79,8 +84,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-      https://git.kernel.org/broonie/sound/c/69104a0c5c1b
+[1/1] ASoC: atmel: Constify struct snd_kcontrol_new
+      https://git.kernel.org/broonie/sound/c/f5373683dbd9
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
