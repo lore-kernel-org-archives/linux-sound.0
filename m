@@ -1,105 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243216;
-	b=nFulDZTbGF8Fy0canWFeenCoWQVe++avaPcMRbvpDFxBVOZPSK+cIWGzioMBr4qVAsLP
-	 K2a9plalQTdN63q6I8pLikzpiycIdPSqypdwb1GxBmnmQI35hB24TdPqALgvJ3ntD8+yU
-	 Dvi6rnBpY0jynzsKuzZFPAk6Z8CoMt7XZP11AQmF+ymxEjwI7eUe944jZfNDkVm4G23Nl
-	 lkge7cBGKDkWohlXcGw8Gu3Qb1ONQHwg0R4Z2xdiPxaFiJ45zv5iVZTk/TAbQPmEif8kF
-	 4eEjp51BSrl4fKcJKkWEzVBPo31gN9mCaqi15Pwdw9FRfErlHE5hrpBO3UmtSwjPFhA==
+	t=1797243388;
+	b=DqNcyLlPzqjzNHQdoEvXTPVCWaIaoVR6SjutvUL6rsQqGtkmoOapMvdu1dQEXOsn61zq
+	 1pDmhxjcSXmuj0Uib2+zfLA0xUaqZ1OxAqALfnIKejM8Yc848WUQowdo81bxbirpsKbEb
+	 onAZvXYbi4RyIgt6zmLOwr+YzUCPOOkPY9m35Le/3FYATG90NuR7J7Xia7cu+D7ii6GfH
+	 2LtHux5G7jc1NAY4E2HlY7P2nW1Y66vl+DBfN4NTpaqFUUAdRb7aER34nmLfGqmRCGHc0
+	 pp7SP4L5kIA2zgfqXxABpD6LyxcsCIP3bgnBytzw1l2zp2Az0HEZ+OVfBVkbKEYS91g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243388;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=9+w3Ec8zw7kSW0yB4MB1gaexiYW8vcrTF+JIp/J76GM=;
-	b=kOF06AO1gbJuFI5/SnRmD2900j4wWeVuqQw1XYzAWnew8iRdKKRtK9jtLl36lRblX1nY
-	 CF6NwEq9rw0ZOETul7LKAcuXpkExtm1+3o1E5BVCa23fPzbKX3Mxkp+AAvW1MflYWZUq3
-	 WphJ+RSoR/JbgJi2rUJyHfkDdtpRlSU5DXbzlz+aTnj2+RWOSireLzoxpIP35en4+bAJV
-	 UW3RdFOPXLMZByuQDAPq97tmkNFr7uz/amV9rADD7b6r4iHtZuwtCVcTM9E2bIVWQD6mG
-	 5488Wl3wsDsEV1EzqwwnSogQ4f/5LX8hwiRa6Hp19xvwM7hGC3fvtV6OypmR9pbjMdg==
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=2tvVUTKbPTVDIoPKBA0xGJ5vYvGU2KCa8sh6n5s2P7iSbvjHR/pJJj/+PWJzPvEU0LzK
+	 VWJaN6PI7//JGJTTAPOFSw/lvgAywFVYiGq2n3sKxBxQ/KrVPBC7PWwwdfS5F/15v8+Eu
+	 KLqRA6GMTSyAhgSGFlz6ED7lMHkOAVcmFLILwyo6dtfsNKg6dWgd3aRGfS8UVfNn8/khX
+	 RjNq8DuR/BRz4zsx+MDb+xQqws+5wgsqinA+2xH0kUwOwY+IjGEspDJhH6q5D3Ivldi63
+	 3S38gDnTPV+it2wvy7q74YVJUyyzgRuzPCvC/Pb9ITZGnluBWULAI7+FOeTGkz8z4RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0WNTBfAA;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CbUm0CPV;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0WNTBfAA;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CbUm0CPV;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F570606A327
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 10:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F570606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C72606A327;
+	Mon, 14 Dec 2026 10:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C72606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0WNTBfAA;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CbUm0CPV;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0WNTBfAA;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CbUm0CPV
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 8C5E620123;
-	Mon, 14 Dec 2026 10:13:34 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2FB4733CAC;
+	Mon, 14 Dec 2026 10:16:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243214; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9+w3Ec8zw7kSW0yB4MB1gaexiYW8vcrTF+JIp/J76GM=;
-	b=0WNTBfAAzOu4evBFTHoHXDa6sxLCJHYBgXCTlHdIknUTnbPija1MXY5L2SgsWYjgk2MIAm
-	2wEIj1aEZxZ7EJh9DM0KC2rotGLwnzSEp8oFrXQaH1qB84DHorR77sgcO8lN5o+4kgkL76
-	aZwtF8XHrPbBcVUz62brdNMK0EVSpa8=
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
+	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
+	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243214;
+	s=susede2_ed25519; t=1797243385;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9+w3Ec8zw7kSW0yB4MB1gaexiYW8vcrTF+JIp/J76GM=;
-	b=CbUm0CPV5RD6HXg1OsDE/4TT6wHJ2n3PIdikr5QBzeNEa+SpIpCAECSW8eMyIKVT06vFo+
-	7mBKTiyCi0vppzAw==
-Authentication-Results: smtp-out2.suse.de;
-	none
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
+	q3rcNmVFRtA/lrDw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=GsitbSdv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243214; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9+w3Ec8zw7kSW0yB4MB1gaexiYW8vcrTF+JIp/J76GM=;
-	b=0WNTBfAAzOu4evBFTHoHXDa6sxLCJHYBgXCTlHdIknUTnbPija1MXY5L2SgsWYjgk2MIAm
-	2wEIj1aEZxZ7EJh9DM0KC2rotGLwnzSEp8oFrXQaH1qB84DHorR77sgcO8lN5o+4kgkL76
-	aZwtF8XHrPbBcVUz62brdNMK0EVSpa8=
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
+	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
+	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243214;
+	s=susede2_ed25519; t=1797243385;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9+w3Ec8zw7kSW0yB4MB1gaexiYW8vcrTF+JIp/J76GM=;
-	b=CbUm0CPV5RD6HXg1OsDE/4TT6wHJ2n3PIdikr5QBzeNEa+SpIpCAECSW8eMyIKVT06vFo+
-	7mBKTiyCi0vppzAw==
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
+	q3rcNmVFRtA/lrDw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 48BD01344F;
-	Mon, 14 Dec 2026 10:13:34 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AA01C1344F;
+	Mon, 14 Dec 2026 10:16:24 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 1TNACE7BH2uxFgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:13:34 +0000
-Date: Mon, 14 Dec 2026 11:13:33 +0100
-Message-ID: <87pkv45fw2.wl-tiwai@suse.de>
+	id OOEYH/jBH2tDHAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:16:24 +0000
+Date: Mon, 14 Dec 2026 11:16:24 +0100
+Message-ID: <87o6ao5frb.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: maoyixie.tju@gmail.com
+To: Gui-Dong Han <hanguidong02@gmail.com>
 Cc: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usx2y: Check the playback descriptors from the shared memory
-In-Reply-To: <20261213-usx2y-play-desc-v1-1-1882a972a517@gmail.com>
-References: <20261213-usx2y-play-desc-v1-1-1882a972a517@gmail.com>
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia-Ju Bai <baijiaju1990@gmail.com>
+Subject: Re: [PATCH] ALSA: usb-audio: add missing memory barrier in snd_usb_lock_shutdown()
+In-Reply-To: <20261213150022.1700396-1-hanguidong02@gmail.com>
+References: <20261213150022.1700396-1-hanguidong02@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -111,56 +115,76 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -10.80
-X-Spamd-Result: default: False [-10.80 / 50.00];
+X-Spamd-Result: default: False [-12.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	TO_DN_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
+	MX_GOOD(-0.01)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
 X-Spam-Level: 
+X-Rspamd-Queue-Id: 2FB4733CAC
+X-Spam-Flag: NO
 
-On Sun, 13 Dec 2026 11:40:25 +0100,
-Maoyi Xie via B4 Relay wrote:
+On Sun, 13 Dec 2026 16:00:22 +0100,
+Gui-Dong Han wrote:
 > 
-> From: Maoyi Xie <maoyixie.tju@gmail.com>
+> In snd_usb_lock_shutdown(), snd_refcount_get(&chip->usage_count) executes
+> a relaxed atomic_inc(&ref->count), which is unordered with respect to
+> accesses to other memory locations. On weakly ordered architectures such as
+> ARM64, RISC-V, LoongArch, and POWER, the subsequent
+> atomic_read(&chip->shutdown) checks can be reordered before the increment
+> of chip->usage_count becomes visible.
 > 
-> usx2y_hwdep_urb_play_prepare() fills the iso frame descriptors of a
-> playback URB from the hwdep PCM shared memory, which user space maps
-> writable. It indexes captured_iso[] with playback_iso_head without a
-> range check. It checks the length but reads it again for the
-> descriptor, and it does not check the offset. A process that can open
-> the hwdep device can make the kernel read past captured_iso[] and
-> clear memory past the playback buffer.
+> This allows the following store-buffering race with
+> __usb_audio_disconnect():
 > 
-> Read the head, offset and length once, check them, and return -EPIPE
-> as for a bad length.
+>   CPU 0 (snd_usb_lock_shutdown)      CPU 1 (__usb_audio_disconnect)
+>   -----------------------------      ------------------------------
+>   atomic_inc(usage_count)            atomic_inc_return(shutdown)
+>   r0 = atomic_read(shutdown)         r2 = atomic_read(usage_count)
+>   r1 = atomic_read(shutdown)
+>   atomic_inc_return(active)
 > 
-> Noticed during an LLM-assisted review of a report from a CodeQL-based
-> static analysis tool. Reproduced in a userspace harness under
-> AddressSanitizer. Not tested on hardware.
+>   Initially: usage_count = shutdown = 0
+>   Allowed under LKMM: r0 = r1 = r2 = 0
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+> As a result, __usb_audio_disconnect() may disconnect the card and tear down
+> components while a concurrent caller of snd_usb_lock_shutdown() proceeds.
+> The subsequent atomic_inc_return(&chip->active) in snd_usb_autoresume()
+> does not prevent this race, because both atomic_read(&chip->shutdown)
+> checks occur before it and chip->shutdown is not rechecked afterward.
+> 
+> Add smp_mb__after_atomic() after snd_refcount_get(&chip->usage_count) to
+> order the increment before reading chip->shutdown, preventing this outcome
+> under LKMM (verified with herd7: Sometimes -> Never).
+> 
+> Fixes: 47ab15459382 ("ALSA: usb-audio: Avoid nested autoresume calls")
+> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
 
 Applied to for-next branch.  Thanks.
 
