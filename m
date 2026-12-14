@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254262;
-	b=mhvWUbOB22RdyPcq9KobvcMBQAXwgellfjtpnrq+qZpmLqO5gvP0ZmKgrWi0zkW2NjIL
-	 LkbTbw4XZ+tg62sL2Pjk8dzPPOFE/y50rmBWPTCQKB5svEhIUhKw9B7pbUq6yPh1JxiVM
-	 CAtac+zJAFwDiHD2xWi6ud389kmmj+i66odQ/OCEOaUxrzo+oeiwFixSuBoFKzRtWgcuF
-	 3/2xf4iDfgnZYrbl75tbrzNR6xhYwlPt/5W/omq1xNhesbr+7ERM7eIvmkR/W4dVjSzep
-	 DIc9YjY0mVkhXFTse0juTXE+hDQOpzxSHrmC2R8gio/qFCWAZ9IiTgBsdzWw1X221dg==
+	t=1797254266;
+	b=Wqkx64Ep3GJ/GViBbseS5Nk/a/ALnc0CWwaTyy9F1oROILhBjIg0oMSeaUAHKPeC9/V1
+	 2arFbYee5+0koxjI/o6aX8JSA9uGIRMlf7kxWpOTgr7hwAPiXdMlbGBus/3eKGAuS2IwD
+	 FJfjhxYNyaOywegxzkI3leBqnAGAYKhabT7P2uAnAie//mMCWVCPR+AACc1j2iLgqJHRB
+	 tR/3NhzTsQGPwwedIpJcmjRJ7mVuBx11Jm6BUaQhw7yJCmmv1gOQLMupkIPiEdm1o2Ypi
+	 bygFhlPeOwwZH3fVDqy0NBWDLYuM7WmieOES/OZuyS/Yy8ikQYhBYBIcOTgwxVs+elw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254266;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ZUZVTWJsgEJcR75GlvzG1ByMg7g5N/7GpHuT61DGAK8=;
-	b=GvBDJNzv6XF4vtKFQaOx8zogJEo7pfeEIeoPbff4IwQxA2giFBnYTYdKMRmA1FNoN/DE
-	 H8JH6u5dCEOY+maQJIHW21aqjZt1VN7Mhfm1uAXV6IIrJoO7AdRmOICUwUlXj5w90YpOy
-	 080ldY23wcq7zH4qNBvVUOXfzWW5wdz4+oTUS8FxouPIxo8L0mLW3d/X/zvDzR8l3Kj1T
-	 Igemgc6r8SkmfTDSZHYSioYnLTAg7QTHZQNiaZ04DgaTl7O4hyRQEt0inOH+EjEgj8dAx
-	 3LOYyW9oyVhy0vdHCub00visO7AjXq6GH4tCXHVnyZ0BTyldh2HO7RbFm82vF9dSSaA==
+	bh=4gGvilcgOUArJT6IO18dY6o+HwUCJuLlRCoed/kULBs=;
+	b=IEKG/RIvakD9HiFAH4yfyfR/EwLbWzKLZSoQn0QgmcGMS/RRzl+dx1rf84J2lyaxCcef
+	 BlxGXLLmwGVT79YunJkk/mTcVrvmlgVGBLGxOcon6qhv7Hxxlsk/xmRD2CcEmOrPgumgw
+	 EAnGUzfQ2AnaS3BG6pRjs5T3FUjL/5s5/El6rpHm6sNgUn/foB/fGPfDCJAsocVzj5TcB
+	 PxKRg1Zj3QVN114l/MB1eCnKCgi+mzKakBsJZ7sobbJCeMrFfuCj8wYHd2gGQ66wYbC4p
+	 1jMsVylQP8XZIkR1yt5YuQ4nPNgn1xIa/xqbJdnUKnEli1ba93JPQs25cH5U2y7Ey2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="axGn/q3N";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UC4ZU2PL;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWTjnfQ+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ri0RWyuA;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF6E606A68C
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF6E606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B135606A68F
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B135606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=axGn/q3N;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UC4ZU2PL
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHK0U3345210
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HWTjnfQ+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ri0RWyuA
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHYPa1966751
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ZUZVTWJsgEJ
-	cR75GlvzG1ByMg7g5N/7GpHuT61DGAK8=; b=axGn/q3NUpOmnOk1pBiUBN+e3Vu
-	INLUb5YerCKfkKRwbJxAtPJ8b3aA8l6cAq+paUQNZ811n4vsZ35pLyZBTYO+I4S+
-	2eHEVsQ0PdspGdTOXK5qoc0cyR10L6kg5y9jx+8oOgAixrMdnVyNA2xnzKQtvNEp
-	vdjIqYNv1m3EPVi/iS99Z8eMzbAGjTEkHPvKuHXqlU4a+PJqdlmV91QnLSJdE8B/
-	+LqNsKB/hxfdUuZAmvn/bwiSW2RSGSSWEENuqCS/5NrIaUI97eQN7+BIFTMYuIjP
-	KAWCGsr0lkpG7/2J29VSluFkibMuikP1Fkk7iatNv3BBaGe5YGOCsTwcomA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=4gGvilcgOUA
+	rJT6IO18dY6o+HwUCJuLlRCoed/kULBs=; b=HWTjnfQ+iPsVxMmm5uLqF/VZkm2
+	N+MHrzULiejhgZyAlYasKXC2VOPviQenDxjgFkelL9KhDxctgaOj7mvb5wIRQAta
+	bP8yzn0ObM9AvGBKSJurV+torCvDbL1g8eeNFldRh+Ud5olInealSuqXO16BsC6L
+	74snMPqXiE+/YZ5bS7QGejyrixjAlvpCgrpi4bTeb0jmcGYQNGdu+o7kUK/SVkgN
+	61Dh3We38vpvHT+HXaa1lnRiVrcBJhw776tQ04+V+vQmFCNUQDrE/0IA8mYkZ1/D
+	DcBuvAg9CR/0yIS0/Dr7pi8HBU6uEW4XZKTcF7dRebXVZXo5Bk5n6CpLG4Q==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1krfs6-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu8un4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:40 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso4808577eec.0
-        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 05:17:40 -0800 (PST)
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 13:17:44 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so6423971eec.0
+        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 05:17:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797254259; x=1797859059; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797254263; x=1797859063; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZUZVTWJsgEJcR75GlvzG1ByMg7g5N/7GpHuT61DGAK8=;
-        b=UC4ZU2PLdtclX6iHuZG5Mtx2RlpHSnH1H1mLNM+P0dFS4Ly4gT14tNhX9/6nUGtYDk
-         vYBoMih0LZzBb2dh4dciXFBWWkBQ/uA7tjAmdO89URcHdAUOZoeMDuGuldNxUYqMlcJb
-         168UPdKXbxfoklxHXl9NUYMT4A/b6W1cn62rWnhhOy7dy7vw699pO4mNVQ6qcECgXNm0
-         CJPP5Obxl+z3Iiag/rvy+ZLHigP37z3fDAVs79Ur/BXJqLyGVUdRprFbGVEUlITNaMKZ
-         wVjbchjQuhBYnySdTxrynWIAjL1wO5GgEQKiXtY/W2D6nxTrLPPiPRs2MkjXHBbmJopk
-         m3WA==
+        bh=4gGvilcgOUArJT6IO18dY6o+HwUCJuLlRCoed/kULBs=;
+        b=Ri0RWyuAMPOr7917bVcQlzb+jmNsJU7rpE9mdLAr1DErf1FU8ZF7X/GQZw86jhPUVD
+         qPR8ucLYp7tvPcRY4TRHcG9nGUFElA+zpqR1zPbVjuTwRo9nAy6GD2YvgHebot4Iw084
+         shpqEj6ZMwx/Sh64ll4XVwmsXCGZOjQNgMWBZJUwSTP4vXFb6fN4jaF2m/OR1fDlopjQ
+         IrEwfRGs/HQMr0JQuvI+NfsQXyEJfxPFfn2kuLQxS2PLrnOK4UrhdCSRBkqjZm6Hbt5T
+         8OuHVsv++65gesVcJRTRIX71gqXs8Q4dnm+24YQfvIC71PODpKycjYcQP4tMjofQxDay
+         1nIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797254259; x=1797859059;
+        d=1e100.net; s=20260707; t=1797254263; x=1797859063;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZUZVTWJsgEJcR75GlvzG1ByMg7g5N/7GpHuT61DGAK8=;
-        b=F909XwlRntX0GG0ICfH4jqVK/YZckYmNxBkBpkYetCGv96jhnN91h38JZozH6yaEoy
-         5yCHJio77m1ZykaA+pLtP1bU1RKNZ65dpmDMZkWUbR/dLAIUKL681qH80SyacXRZw4r9
-         vcoQgDtNLoSapcug9xXvDKKw0mxMdYA3djrHpTBAbFbFjBecasKtQHdmCAjsQIQ8D9EX
-         Q7EQHZMeeaFPLizcozuA6bTZaVFhwWdVdapuLtC8LbUS/J8+XElCPKxPaoHMIilVVjxq
-         s1tWxWNf6GYRuhBlJYwwOY022rC+a09YxL7PfJLlX8pHsQ3yKSLT2N29vRwbFE4PyX8+
-         ZnqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHOb81G6yFZT3wlw5LgwF57AwytIpUFEi+5QHoT/CWYH//O52oaxAtre9cZRC+EsQpwkW2t5t075oloQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2qn0+lTNyIhxzCjBIjcXjBf9ywKyxsHObx5cdYYf3vNFXaPsc
-	gtM3Fj/3L42MD+6senqeuFvjOs+1LxOUKVOc57nG6oTys3DrUIXFHQHLDq05nFFs9DNYOSV41Gp
-	fTYX8C+XtaKccSUz4xrvDbMLoUly6t4GhQcLsYKs5gVR9jRIwR8Kyvp2fmMpNXShd4Q==
-X-Gm-Gg: AZFdTZfgtaE3vKFTOsEOFIy29gAz93wxBi63sLxK2Xd8XUaZzawlwIHY/AqLYA9yRIG
-	5sBjW2UmNWP+pGyjmI4//pyejhMC28KkOHQfcTy30VS/E0hOOMZp7yv5I7yodyu4+Ked6sosSgN
-	Q0HjQxjJlqeNiOybx6JrX7YIadBc0auvErCvENgSVBPNPKStoNAt/KPAgqC82UvzXuIKyiHxtz0
-	vAUNT1n+aJ3LAzmMFJZi/FjhvettuK20QPKgWmDkDLDrEY8ZqXj2rcHj+GOUyfWx3f1lyoPnjJF
-	PVx7ns12oYJjnWDyTr4VXGCYnN06RUX6zAurlBv8y2sygqk8FgnpmVNh1s+6YF/SGDivB+3qStm
-	zddMGL+lAC3gy9RoNTgXzU1NaZuvVhOdRm7LIXmmpZnkqNVoIYwCj3xc406BXAFPwdBvCEJ1sWa
-	CtWV8SYTnapBoEOnoXN4Yx6GtME4eNp+qAKV8osIayM/1C
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr10002758eec.20.1797254259129;
-        Mon, 14 Dec 2026 05:17:39 -0800 (PST)
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr10002705eec.20.1797254258441;
-        Mon, 14 Dec 2026 05:17:38 -0800 (PST)
+        bh=4gGvilcgOUArJT6IO18dY6o+HwUCJuLlRCoed/kULBs=;
+        b=PS4Id+yBnnWG4VK32vGcfvQ6QyCToGZpYM39wCFqOxK0VCZpiL/AXT30Za7pwNB2qr
+         f5JVN2s53eRP9V4bNqtQjhaSozByS1x38imUl3ara8vakqQyGn0BY2u03+pbQbAXtP1I
+         sUejJTYhdI+UVN1JsL/hxhepiqtwRtB/EgqB7QHZRWu66jFZYdqWhk1Bjl0BUtqg/4jN
+         QCIhbNvlgxn1dcvXq7PZTDHX8sWkYTKoIvHj1gg0e47otpwCd8rp0xTshIRvMLygwx/d
+         4oP7LXe5bhb+rpgAZRpXRja/D74pTyE3+ArfmZvp5KGB0QNXIr8MqUM04jVEGwL3Hy4K
+         NxaA==
+X-Forwarded-Encrypted: i=1; AL+hErEiBGZrJJ8KCsFK+o5YsG959b9OY5hF01XhM0DolJQJ/OJN0Nd+aqiJlL2Twk+o8TbPq09slKdXyCa9mQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVBIPNFbCS8TfKITpzTaV2fLi7dkgc4FA9hSZdUatSSDzyjUsU
+	PgY8m5xC91OKLHYAh/R12AiyiUBKiO5A9DlmhZlLG5AcDJEUYnoUO0b0fjCFQcPbR1BxZkxTIGA
+	3WFY0VmDwK6DpTE7SX6VNbrr1W2yO2ksl0Bt4/f3Y1CWhHtga9NrOMmBJ9ptOLQjO+w==
+X-Gm-Gg: AZFdTZcftFiG5fGA74FXHEoqOakI0bRaEvhGocjXiRzB8ti7HVvyZ6PHlHcCCWDdMWw
+	l6ISw1Z9EhqnLcD5QEAmnxaCQpsDq/CtpkZ0k9I9u9+Tw9l6b0NvKH5Z9A+cYhewvEUJxEVdUxT
+	xy6gqy52cSCEPkBYR9TSw+jY2YLJ80QUphRm2THy3UaLu6o/uORuEXWTmX4/pzhJeGeHbKTR+KH
+	F/mXf75kbupVNIErlNSpvs4oTgGgM0MA/dXSX+uIUUwV6a5bMP8bThi5ZVEaLjLEkE3NZJnNVe2
+	fjtOQ6ym7HHKfDai+B+NMoBcBOoz3tkYOWyTxmMfYqgZELrSHt8uRNENxfzX2KZ2SCzf5/1QNm+
+	8FlSFqn10Es3jXzC62fCZmrTE7KciGMhxNrnlXY5Eo/f802PRftk4wBrfg/AIRy3riXo8EikU85
+	euqSb28JQ8N3vxyBQ1FkgL1JLs/5GX2K4/livH2dH5x6z2
+X-Received: by 2002:a05:7300:72ce:b0:389:c077:ce9 with SMTP id 5a478bee46e88-389f6315cebmr8151601eec.10.1797254263232;
+        Mon, 14 Dec 2026 05:17:43 -0800 (PST)
+X-Received: by 2002:a05:7300:72ce:b0:389:c077:ce9 with SMTP id 5a478bee46e88-389f6315cebmr8151565eec.10.1797254262631;
+        Mon, 14 Dec 2026 05:17:42 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm42541164eec.6.2026.12.14.05.17.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm42541164eec.6.2026.12.14.05.17.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:17:38 -0800 (PST)
+        Mon, 14 Dec 2026 05:17:42 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bartosz Golaszewski <brgl@kernel.org>, Vinod Koul <vkoul@kernel.org>
 Cc: Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>,
@@ -110,9 +110,9 @@ Cc: Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>,
         linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
         linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power collapse
-Date: Mon, 14 Dec 2026 21:17:20 +0800
-Message-ID: <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH 2/2] soundwire: qcom: Reinitialize the controller after it lost its state
+Date: Mon, 14 Dec 2026 21:17:21 +0800
+Message-ID: <20261214131721.52837-3-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
 References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
@@ -126,212 +126,125 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfXzs89Yp0tQlh4
- CZFpjChkFv53doFTEFnyqhXxMkp+TcAMyY2QgUwf6MgXpXz4rF4UFZAVZHdB+6xsx8hxpwy/x/W
- rsUYtXrVXsedfMVrBhZRoL0KSxfJnFKBCE870DMKCs/OEaQDDXE+WqecJuPKuABBH4Q11AU2Mtq
- A49ugmsLxROyYyMeDKhlPQ1bk6CTSylnlOEkzRBRA8Xo7mR0kqMDm0iYvCghXlHjrUPMRJWqduC
- OrAEJfmbK4b93mCTXLsXE7ivt2Tw7uvjVLHcVikFB3uHHnreD1/Sr4F3nXBG8RCpqOMrckX1yuZ
- 0fqZez7Qt9+O1Cr9Tu7jff+mNj9uhbX+UQExW9etzgY11Feb2lhMSyGQDObK2TMQReDkKfMsnL5
- 9U6TTkBiG/0CAihlFafjRZeivIXWF1YTGyjMukWjbcOGQUSj7BdOrSREUaA0b3BUA9hLEAy3IBi
- 7AmBmQYrKM8CyXhpevw==
-X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b1fec74 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfX7x9mx7AFQLpq
+ lIoWkNUj429eD5/1pxsZrYzFdIIdsiBMpjaesmjw7iACcdkDQwXRJvILEWeQ8arRH+EMrKeIlJ7
+ nypdpf2lfpWSplvmruBp0d4Xjti0xv25IIkbXh9v7GHKAGgEsdZ1PGllkijaofImE4ZViY431BP
+ c+WKOaMKeaMqWhxajKF13OE6r7tjQbLx2zuqUpOiKFCFhiXPwkzAT5bp2L9bDZVr8eaYyrlK0Q3
+ yFxM5d1Cdwh0Q96psdO03SvWTQkYzcWzPqaHRtAymVO4qXP2ppeA5r/QCfjRAEz6YBYwOJrVdx7
+ fBQ3IlY+eHcjbPMoXWn8Xqf5dz2JGkdGX1EfWigNWM9TEyisCCRIuItvCYRRegZly7DW14I1xQg
+ hwcjFLUJZxz58ZjWWDYhk5VpL9+jl4tLBeVmWSbapKIAVw4Qkoxm2cPQCFOyyVE5j0XfNETJXQd
+ EH8W5qk8MoAE7o5Wj4w==
+X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b1fec78 cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=CoUC2fWvuFJhJFx_u18A:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: 6biN64_jBt8OPrkbCHcH-X0WsPgUVdkc
-X-Proofpoint-ORIG-GUID: 6biN64_jBt8OPrkbCHcH-X0WsPgUVdkc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfX2HEAbr/8uh9y
- lMYVPcYX2DwI3FO66eqww1oopIPJupuCjqDsIEx/ylGffodBUrdx3VoB19Atrn563seWkwsm3nF
- PXGiqIn8i051Ui2t7YCuv70ox4PJRRU=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=vw-1LKpL4JjMmcbvTJcA:9 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: tyEroL4-CLZHqY-8IjK_ie4CyRCz9zGT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfXyajiXvJ8ZNfa
+ o1WDga3HAXeHhwbaNLatH6GY3FKFVH/TMt9A4857qhedbHTaEmT/bEAk8K/v7AG4XcW29iXJK1n
+ /sSFu66M9ilu49SignYerz5jSOxzoxg=
+X-Proofpoint-GUID: tyEroL4-CLZHqY-8IjK_ie4CyRCz9zGT
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140052
 
-The LPASS LPI pin controller loses its register contents when the LPASS
-is power collapsed, which happens when the ADSP restarts while the audio
-blocks are idle. The driver never programs the pins again, so after an
-ADSP restart every pin is left in its reset state: an input with a pull
-down, muxed to function 0. On the Lenovo Yoga Slim 7x, this disconnects
-the clock and data pins of both speaker SoundWire buses and drives the
-SD_N lines of the four WSA884x amplifiers low. The amplifiers never
-attach again and playback stays silent.
+The SoundWire controller loses its register contents when the LPASS is
+power collapsed while the controller is runtime suspended, which happens
+when the ADSP restarts while audio is idle. If its peripherals support
+clock stop, the controller only restarts the clock and exits clock stop
+on resume, which can't bring up a controller that was reset. The link
+never comes up and playback fails with -ENODATA:
 
-Keep a copy of the values written to the pin configuration, pin value
-and slew rate registers. On runtime resume, compare the configuration
-registers of the programmed pins with the copy and, if they no longer
-match, write all saved values back. Write the value registers before
-the configuration registers, as lpi_config_set() does, so that outputs
-don't glitch.
+  qcom-soundwire 6b10000.soundwire: swrm_wait_for_frame_gen_enabled: link status not disconnected
+  qcom-soundwire 6b10000.soundwire: link failed to connect
+  qcom-soundwire 6b10000.soundwire: swrm_wait_for_wr_fifo_avail err write overflow
+  wsa884x-codec sdw:1:0:0217:0204:00:0: ASoC error (-61): at snd_soc_pcm_component_pm_runtime_get() on sdw:1:0:0217:0204:00:0
 
-The consumers of the pin controller resume it through their device
-links before they resume themselves, so the pins are restored before
-the SoundWire controllers restart their links. Pins are not restored if
-the LPASS is power collapsed while the pin controller is runtime active.
+On resume, check the enable bit that qcom_swrm_init() sets in
+SWRM_COMP_CFG. If it is clear, mark the peripherals unattached, since
+they lost sync with the bus, and reset, initialize and enumerate the
+controller as is done for controllers whose peripherals don't support
+clock stop. Once the peripherals attach again, the core initializes
+them and their drivers sync their register caches.
 
-Initialize the lock before enabling runtime PM, since the resume
-callback now takes it.
+Pulse the audio CGCR reset before the check, as the clock stop exit path
+already did, so that the controller registers can be read.
 
-Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
-through the remoteproc sysfs interface while audio was idle.
+A restart of the ADSP while the controller is runtime active is not
+handled.
 
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 99 +++++++++++++++++++++++-
- 1 file changed, 96 insertions(+), 3 deletions(-)
+ drivers/soundwire/qcom.c | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index d855fa3bb3a6..51783ee80830 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -40,6 +40,19 @@ struct lpi_pinctrl {
- 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
- 	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
- 	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
-+	/*
-+	 * Last values written to the pin and slew registers. The LPASS can be
-+	 * power collapsed while the pin controller is runtime suspended, e.g.
-+	 * across an ADSP restart, and its registers are then reset.
-+	 */
-+	u32 cfg_shadow[MAX_NR_GPIO];
-+	u32 value_shadow[MAX_NR_GPIO];
-+	DECLARE_BITMAP(cfg_valid, MAX_NR_GPIO);
-+	DECLARE_BITMAP(value_valid, MAX_NR_GPIO);
-+	u32 slew_shadow;
-+	u32 spare_1_shadow;
-+	bool slew_valid;
-+	bool spare_1_valid;
- 	const struct lpi_pinctrl_variant_data *data;
- };
- 
-@@ -67,6 +80,14 @@ static void lpi_gpio_write_reg(struct lpi_pinctrl *state,
- 			       unsigned int val)
- {
- 	iowrite32(val, lpi_gpio_reg(state, pin, addr));
-+
-+	if (addr == LPI_GPIO_CFG_REG) {
-+		state->cfg_shadow[pin] = val;
-+		__set_bit(pin, state->cfg_valid);
-+	} else if (addr == LPI_GPIO_VALUE_REG) {
-+		state->value_shadow[pin] = val;
-+		__set_bit(pin, state->value_valid);
-+	}
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index ad28a0fa345d..cac40d1d5627 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -2076,9 +2076,26 @@ static void qcom_swrm_remove(struct platform_device *pdev)
+ 	clk_disable_unprepare(ctrl->hclk);
  }
  
- static int lpi_gpio_read(struct lpi_pinctrl *state, unsigned int pin,
-@@ -279,6 +300,19 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
- 	sval |= slew << slew_offset;
- 	iowrite32(sval, reg);
- 
-+	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) {
-+		if (reg == lpi_gpio_reg(pctrl, group, LPI_GPIO_CFG_REG)) {
-+			pctrl->cfg_shadow[group] = sval;
-+			__set_bit(group, pctrl->cfg_valid);
-+		}
-+	} else if (g->slew_base_spare_1) {
-+		pctrl->spare_1_shadow = sval;
-+		pctrl->spare_1_valid = true;
-+	} else {
-+		pctrl->slew_shadow = sval;
-+		pctrl->slew_valid = true;
-+	}
-+
- 	mutex_unlock(&pctrl->lock);
- 
- 	pm_runtime_put_autosuspend(pctrl->dev);
-@@ -619,6 +653,9 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 	if (ret < 0 && ret != -ENODEV)
- 		return ret;
- 
-+	/* Taken by the runtime resume callback */
-+	mutex_init(&pctrl->lock);
-+
- 	pm_runtime_set_autosuspend_delay(dev, 100);
- 	pm_runtime_use_autosuspend(dev);
- 	ret = devm_pm_runtime_enable(dev);
-@@ -639,8 +676,6 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 	pctrl->chip.label = dev_name(dev);
- 	pctrl->chip.can_sleep = true;
- 
--	mutex_init(&pctrl->lock);
--
- 	pctrl->ctrl = devm_pinctrl_register(dev, &pctrl->desc, pctrl);
- 	if (IS_ERR(pctrl->ctrl)) {
- 		ret = PTR_ERR(pctrl->ctrl);
-@@ -679,9 +714,67 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
- 
-+/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
-+#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK | \
-+				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
-+
-+static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
++/*
++ * The controller can be power collapsed while it is runtime suspended, e.g.
++ * when the ADSP restarts and drops its LPASS votes. Everything programmed by
++ * qcom_swrm_init() is then back at reset values, which a clock stop exit
++ * can't recover from. qcom_swrm_init() always sets the enable bit.
++ */
++static bool qcom_swrm_lost_context(struct qcom_swrm_ctrl *ctrl)
 +{
-+	unsigned int pin;
 +	u32 val;
 +
-+	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
-+		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-+		if ((val ^ pctrl->cfg_shadow[pin]) & LPI_GPIO_CFG_MASK)
-+			return true;
-+	}
++	if (ctrl->reg_read(ctrl, SWRM_COMP_CFG_ADDR, &val))
++		return false;
 +
-+	return false;
++	return !(val & SWRM_COMP_CFG_ENABLE_MSK);
 +}
 +
-+static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
-+{
-+	unsigned int pin;
-+
-+	/* As in lpi_config_set(), set the output value before enabling OE */
-+	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
-+		iowrite32(pctrl->value_shadow[pin],
-+			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
-+
-+	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
-+		iowrite32(pctrl->cfg_shadow[pin],
-+			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
-+
-+	if (pctrl->slew_valid)
-+		iowrite32(pctrl->slew_shadow,
-+			  pctrl->slew_base + LPI_SLEW_RATE_CTL_REG);
-+	if (pctrl->spare_1_valid)
-+		iowrite32(pctrl->spare_1_shadow,
-+			  pctrl->slew_base + LPI_SPARE_1_REG);
-+}
-+
-+static int lpi_pinctrl_runtime_resume(struct device *dev)
-+{
-+	struct lpi_pinctrl *pctrl = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_clk_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&pctrl->lock);
-+
-+	if (lpi_pinctrl_lost_context(pctrl)) {
-+		dev_info(dev, "lost pin configuration while suspended, restoring\n");
-+		lpi_pinctrl_restore(pctrl);
-+	}
-+
-+	return 0;
-+}
-+
- EXPORT_GPL_DEV_PM_OPS(lpi_pinctrl_pm_ops) = {
- 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
--	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+	RUNTIME_PM_OPS(pm_clk_suspend, lpi_pinctrl_runtime_resume, NULL)
- };
+ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+ {
+ 	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(dev);
++	bool reinit;
+ 	int ret;
  
- MODULE_DESCRIPTION("QTI LPI GPIO pin control driver");
+ 	/* no bus of its own; the primary restarts the link */
+@@ -2093,7 +2110,20 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+ 	clk_prepare_enable(ctrl->hclk);
+ 	enable_irq(ctrl->irq);
+ 
+-	if (ctrl->clock_stop_not_supported) {
++	reinit = ctrl->clock_stop_not_supported;
++	if (!reinit) {
++		reset_control_reset(ctrl->audio_cgcr);
++
++		if (qcom_swrm_lost_context(ctrl)) {
++			dev_info(ctrl->dev, "lost context while suspended, reinitializing\n");
++			/* The peripherals lost sync with the reset bus as well */
++			sdw_clear_slave_status(&ctrl->bus,
++					       SDW_UNATTACH_REQUEST_MASTER_RESET);
++			reinit = true;
++		}
++	}
++
++	if (reinit) {
+ 		reinit_completion(&ctrl->enumeration);
+ 		ctrl->reg_write(ctrl, SWRM_COMP_SW_RESET, 0x01);
+ 		usleep_range(100, 105);
+@@ -2110,8 +2140,6 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+ 		qcom_swrm_get_device_status(ctrl);
+ 		sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+ 	} else {
+-		reset_control_reset(ctrl->audio_cgcr);
+-
+ 		qcom_swrm_program_mm_sync(ctrl);
+ 		/* dependent was resumed first via the device link */
+ 		if (ctrl->mm_role == QCOM_SWRM_MM_PRIMARY && ctrl->peer_ctrl)
 -- 
 2.47.3
 
