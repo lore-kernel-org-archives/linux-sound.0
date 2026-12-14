@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336714;
-	b=Td7WeGsV7knLToA/BCMdYiy38BPRqKpPT9ivs7NgQIu3orFfA/JjpW8424nf9bKP8TuS
-	 l8N0Ry8OcRyhl+iJ84nRTMZNL4BD48AcxnrXRKJLDeARObzN9rYkxNkKNKqqxw11lyMWN
-	 YnR43MBPj9k4yqTpX2Pqa9YxkVXQnrTkODyEmATKCVkXFREO+PKtLiAkz7/i6xFWN46up
-	 EwqKwqj+Z+WlgMXJLFtmO+dc5UGTGetqo3dfGVVVLIf8nseIiKent8mMH4Xk0fOulp1Ua
-	 QL65L+kgfMO5uhbV5emOYhLk8BbBn9ZRm9Y0bCBvbFqXph2+ZNt9SBhWdSFypXcLJ8w==
+	t=1797336719;
+	b=AtYeHD7iGgvHQMjvScVOXlHt6XV1U/Qg1DTRmrgOH4I1cwcokjJj8Sl/A5d0RLpF/aC0
+	 lQsRNxjWJeGfE5VVTxRddjh71gwjDPJvYPgtbJt4WTUZi3NClNufCCA1p9l6YNbsJDZRJ
+	 zzKIVsfJvjMU+upx5woFoRXAHsZu/E5+savDOhIdYOpH9KsymaSgIzuVhpnrBTR9xcOvF
+	 QhcEaw2CHKA/osDiaSAuZo+XrO7+XKDP4DMzedT2eok0vnHy+nvwUQ34cS/L4wdsnADGd
+	 8as/4dOgMqIPZyszwYPGFuX7SzsD7FjIxmpv8gBBj3dnFHJexcsPaDqNjbpyGB2ppKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336719;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=t4OA6//fgDh0yQSxwx57V69RB+XW3dt88uij1cqO3DU=;
-	b=wbEAiEcPi4jgtxwerurgmJxzFPrug5jpZYTRFQ1U7V7OqsV6op+9AI/pit59LXpxWtj8
-	 FUV009syr6SX4FU7+hqLfw00DNdD2IE1EBKbf5eLl/f6FQIUELQk/89U3KX2lTLg3mnJr
-	 dT9QNae4h1VNdg9NC3VopIhHHsATbsuUUYT6zrFshvliJiPXFm6IWrISnPyxgInQe9MD8
-	 yHOY7/yfyO1uxSh9EWuz1SaHIKAhf54H70but9dzIMCfee6GRIJBYVHZoF0Ir94Oa+nTo
-	 0hj87Cr23ZGPXa7aUGugKcXUZ7JYm5f9xObdeh/XXl6XEtQE4OLKMB66z7VAoXWYokg==
+	bh=PfiEbxElVFvfbLzwEeCkoZkFR41Chr92WKpeG1x0YtI=;
+	b=DSPWyyiKg58iOAI6MIEkZ5T2UX6Bp7iFbJ2SZRZhkD65+jDFZxvCeBUAGa5+HZJAHTMx
+	 WhfdaLSbSOmV4kOld2jpNywcgEKQMD+fLFXeEJ5gMj8gs1o+qbHD8AIzUcqhhziKh9IYz
+	 b5gFddkDS8L5IaECzJKi/yDRB3/CWH6jE5ytfEA58O1WeTazhL6c7pyE8gCj1CwGtwlf1
+	 c8W9vNlxlzXlnILIfO3GzR4XlXYfxDy/d0DbN2cSRVphSHUB5TSvW7eik/xMjORdmPExT
+	 fWgTT3fNw/k3WYMCh1faJltxpH2NF5/HJzlK71pKMCxzaQ3kxFpg1gYa7g80Ngm47TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4BkknM9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJuEkDyE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CE8606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 12:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2206606A31D;
+	Tue, 15 Dec 2026 12:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4BkknM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E214C1F01567;
-	Tue, 15 Dec 2026 12:11:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJuEkDyE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C60B1F00936;
+	Tue, 15 Dec 2026 12:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336713;
-	bh=t4OA6//fgDh0yQSxwx57V69RB+XW3dt88uij1cqO3DU=;
+	s=k20260515; t=1797336719;
+	bh=PfiEbxElVFvfbLzwEeCkoZkFR41Chr92WKpeG1x0YtI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=B4BkknM9y9AiPtbCsOQSODwKb6EOP51zaN1hoEYdIPbEoX3C84K+qgf27xcrZCCPj
-	 igoDsHaPKa4BXWudk3LGbJ2NCERjqomMakrNiMbqljdwfPSu5z8rscUcEQTszRJ/+Q
-	 1dYlJeq8GyFbLyUUfo1bI5RoyrTP/sQ0gFliTEqCjMX+fL/9hxA8peYLmy+7lhnKqb
-	 ARkwKkoW/PYaxHpkNU8ABnuzwjiuuyzhVP1iuiUw5WhFjzSmgvHBRQ1PklG2Tho1My
-	 HIT/ThLUgc3A+Et02xggbVsBPd5+lQlBQSw0rXc51RONItJ2eeXCYcvYWKhWcPvP2x
-	 bRYtXG2UR4PFg==
+	b=eJuEkDyEQxWPIyypI81NL/qHCt2VDnQVGuPuxdTePiFiI7K05i6xiDLkUXkanr7d9
+	 aIXooeBD1Xnuj40v1tGocbLe2+V4Cg/BxlYcDmhbTQMrra6gNYHMcTbx7izlXGD09S
+	 1nOTVLGIljBQlHR3oA5BL30Ubby7rddA2OF7jCtsCqk6XQ5NnZUis2wMeQCzoudPZL
+	 8t/xSwmoyq9/YSVJcTqOWTJRa/YY4M5ucCtnnY2NLvzA4o98oGZ7SJTJx7ysvg0C9H
+	 iC9YdTLNfO+T0jFDKnQpIfDm7j63vpUEu2EvSrLSqYQ/At9oCAr+wKagdeUFXRC4hI
+	 FWQWlVSuDZhRA==
 From: Mark Brown <broonie@kernel.org>
-To: David Rhodes <david.rhodes@cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com
-In-Reply-To: <20261207-work-cs35l41-pll-v2-v2-0-da06f19d6e5c@dawidwrobel.com>
-References: <20261207-work-cs35l41-pll-v2-v2-0-da06f19d6e5c@dawidwrobel.com>
-Subject: Re: [PATCH v2 0/3] ASoC: cs35l41: Program PLL from DAI set_sysclk
- op
-Message-Id: <179727493097.34690.18156305076929320675.b4-ty@b4>
-Date: Mon, 14 Dec 2026 19:02:10 +0000
+To: srini@kernel.org, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ Parsa Jafari <hi@parsaj.dev>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ prasad.kumpatla@oss.qualcomm.com, mohammad.rafi.shaik@oss.qualcomm.com
+In-Reply-To: <20261213040125.1816733-1-hi@parsaj.dev>
+References: <20261213040125.1816733-1-hi@parsaj.dev>
+Subject: Re: [PATCH] ASoC: codecs: wcd937x: Use gpiod_set_value_cansleep()
+ for the reset GPIO
+Message-Id: <179727251953.34690.9401601990652673288.b4-ty@b4>
+Date: Mon, 14 Dec 2026 18:21:59 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,28 +61,19 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1725; i=broonie@kernel.org;
- h=from:subject:message-id; bh=/mYYczZL4q/lv9+quKvPr3Zsr5TWdUZDj6EI3F9gXjY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9dp+7EkvuB2598HmYyEBb/jmHPNRPMNfrnW9IejBq
- pSIh5WnOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjAR7gKG/963eO/dFLHw+bPW
- av5hUTWbfwy3p0n+Tlt66YjAqgoBoRmMDHOU8+XVzz8/ETB97veNulm1vC+7RPnfHViQ1/fgV23
- IFy4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ub5SWpwJMrJdmPLwSL0Kd42/vXmO954ALOyC6yVgnIo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9bqXTuBtdJq6kfuQ7lyHFXq3jWqCZzhutN6+40Hv2
+ +U5SgW2HaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIeCTDf+9PUo9+eGvsPlDA
+ bSPc66sV/LP9F9/B97e3uzDuDZP59ICRYfkTBtfU769KJvNErOyuZWhkto6JPL/zE+95u7qQDXO
+ zeQE=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 07 Dec 2026 01:33:59 +0100, Dawid Wróbel wrote:
-> ASoC: cs35l41: Program PLL from DAI set_sysclk op
-> 
-> The cs35l41 ASoC driver programs its PLL only from the component
-> set_sysclk op, whereas the DAI set_sysclk op leaves the PLL untouched
-> and configures only the FS monitor. As a result, a machine driver that
-> calls only snd_soc_dai_set_sysclk() on the codec DAI leaves the PLL at
-> its 32.768 kHz reset default, and the amplifier never finishes
-> powering up.
-> 
-> [...]
+On Sat, 12 Dec 2026 22:01:25 -0600, Parsa Jafari wrote:
+> ASoC: codecs: wcd937x: Use gpiod_set_value_cansleep() for the reset GPIO
 
 Applied to
 
@@ -93,12 +81,8 @@ Applied to
 
 Thanks!
 
-[1/3] ASoC: cs35l41: Factor out PLL setup
-      https://git.kernel.org/broonie/sound/c/0a1a2401759d
-[2/3] ASoC: cs35l41: Program PLL from DAI set_sysclk op
-      https://git.kernel.org/broonie/sound/c/919a800f1844
-[3/3] ASoC: cs35l41: Skip PLL setup when PLL already runs
-      https://git.kernel.org/broonie/sound/c/91b4a0991b5e
+[1/1] ASoC: codecs: wcd937x: Use gpiod_set_value_cansleep() for the reset GPIO
+      https://git.kernel.org/broonie/sound/c/4a2de344d2a1
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
