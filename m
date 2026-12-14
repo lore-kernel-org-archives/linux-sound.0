@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220435;
-	b=GScFflHgtQgL37znarN5jEm7AYKnQr+IST0n2S/pf801JXXp4hz282AMyTvCFvfMU4Pn
-	 nNXFYvQ4hp7x/nJfz3xQU0lU8FLDosDZw+pBmlmeY0mA0WXuEOb5fs0b//h62uc9aXsyL
-	 Ek9rAceQ2JYzUNgW2zWZaBYeR/eXJ+PNwo2vZgfmOg51YdJtuNNT6mVWnt4ilbMPH2PHz
-	 8yr0eO4UigBwmm0FRxb6S9mNm5d0UKs47PdCYSgp1h9NxWQD9Nf18GfazkGs8LhZh/JDC
-	 SVsiSHczyrKx01Vd8XLd+H2H0Vr5of78DdmgbqbnByvKFAyBIyiupVxDiBaDJttB1yg==
+	t=1797223019;
+	b=v064RMfV1zaYk5vBQFL5b2Zm4o5LZgbByB+cpbMrszOTORh1xUSEH5y0Rf9XISI+g7q4
+	 16bYcCMdj7mEIfPqTc5NYdAcqJ6XwtbjeGgpR+ofmIa5bOCuxOHLXnr6Ix+EEpjbOFdOW
+	 dF2ODjEjl3Pwykpl5qVuFQKq4mboE9bbXtN7Tt3QJzkPcemijgMKtptMXUlYQ2IrTGkwh
+	 SXdbJg4KTQWTDf84NdEyNdP7R6WOXuQuXgcTf6bY9dkLYq769HqkV/O2/pMdmg3toc3+O
+	 f5Tr/M0PR8JmxyyjX1jBGxwGSCfeXNhpKBIQ3yYqSv7az5lR0RmoYDnFGeO0nbrP7fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220435;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0uawXCLi+EEYlBA2q4t/fMMA1WnaJ8mr2MQMym+MzB4=;
-	b=0eiwv6jLKZjwuq75Xc5v7H51TcpQCs5sbhR+ZmzTPGnwc6MkPrNdvDyVwb6Jrnh17ddN
-	 9XgJU+buEoRQnya2UQkLbcdiHGbsXVcYYXgQL1b+c+t3ZehIfTV8Qa82R3FtYa1du3EJA
-	 q4/S/YTuPg1ODF05RiYVayPnVrmxphQ3/MRhLJ7kAB89Q1xeFeH5VmUhXknGAoNt/IGfb
-	 EvvWaStwCruM2NZqaY/Uvh8TO9lTSwqX1r+2ZDnZ+9Wd8uNOAOOqUJ5OYiEwjnRETTNLf
-	 q+PVTh1/1B6ibiGF7aiXOaF69JR2ekCvqiDyrCWXAS3QaAFXCt+U/QqZwv26iPElz7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223019;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+	b=uJyYTPjsQfWs62ICHTnaenKi2E2waC4mLzGzIUbmEDG00vs3lzn0aF8AWUquL5x2UuKP
+	 DaeKlJrCzSAsLBSxFtkyvNs9zqItvTH2w4BcvXpxDa8wuIF9vQ+IevesKSnTURnDPfrCp
+	 4Uao9Pm3KK88TQf8agHFIyY/130pDXjHEdy3JBE44+MU2A7YaUEFW7FsaAhGe+deCodPG
+	 r37bzcKhkOgO3oBWvlfOlbpyZx0wJ0eNNKAOxXmqfl63+N7ygwJsEtqMmmc62SqWajeaU
+	 soWTSa3ua8HYdTIpB08gTB4ETpGnogooAWA8o/ZFxogtsn/L0redwzj6twQN+Xrv+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgcbmIPC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6XAVjY3;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C141606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 03:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFBF606A329
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 04:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DFBF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgcbmIPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E7A1F01567;
-	Mon, 14 Dec 2026 03:53:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220434;
-	bh=0uawXCLi+EEYlBA2q4t/fMMA1WnaJ8mr2MQMym+MzB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fgcbmIPCHhxrPZ80U4BMgf0jjkQoWjQQpRuqncPb0kXkFlrqhlsr4Ay8i8ALxOcmC
-	 n/YVuVd72wQkIrufw7qrpe6GoLcPbFv98P0r8/gZwTuUfmhDmrg8dsC3rTscLGcuwT
-	 dRGhmgVFYij1b3lshKfNoRR0zOIg+62M5Jyw6LFwD5YZHt59ipw5eTjXdhRVgHp4JR
-	 oTKEuxYDFRwTUXMLIRr16wS38eXV8CA7wNWAL6EW0mSkm2YwEu0xUDAdCVlC7xb9Vl
-	 8mUTwxQJpSEgtgZThF5o1Bjy4Igp3qL0eIc86znvhWPQgj5R2KbaxkGOsBSJ5m/bdf
-	 3Es9wJrpyTqKg==
-Message-ID: <sashiko-outbox-267756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] ALSA: usb-audio: allow overriding mixer volume
- minima
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cryolitia PukNgae" <cryolitia.pukngae@linux.dev>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214-sound-rfc-v4-3-80db4d88122d@linux.dev>
-References: <20261214-sound-rfc-v4-0-80db4d88122d@linux.dev>
- <20261214-sound-rfc-v4-3-80db4d88122d@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6XAVjY3
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a18d15c4cso811675eec.1
+        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 20:36:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797223018; x=1797827818; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+        b=g6XAVjY3OD1EmWi2JDxnr+kT9zvOF7AsqrqrflEbzI0E2YuHwkAGd9xrtGvFsjIt/r
+         C06tpjTh6QE1Ghc+oCxfbPGThJG+udCl4Wl8kck0n+F779b7jhvFQjdyUOYRY53z0rPk
+         /2WWW3U5U2d+/0UgsHiEkkg7sJKa33/1enizi/67Hz+0YcuGdM6ZXIiRxA2K/F87BnoO
+         UE+w0k5qbBEI8fMAILGJcH2kU+8q3bm7bClohEV6S98URxLXY4ywpmZvfYbgaMFSldXZ
+         PpHTeMqUIMrk3Gp4XNKVUfR1n7pxeMBOZ0u7oyaAQ++JrNE9o0o7x0OGhs7wkA7EZOYT
+         H2dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797223018; x=1797827818;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+        b=Ra9pTSoHGvAcj5H9JwSXKxkPZHRIHE4J7s0XeccEFGtd3PBPykIwcFBk07tKfxgClY
+         hB0SPhwLAnP8pfXtjCHAWWwnG32iuY1jKlF7vY659PHc/WU7ot6NkCVKmGd/LUpVyctm
+         4dKlawtd9H8rObudcAMNPg/bPWna6Qg3OiI1B9rrG7cukZJt9+348I+6XMM1G8Dcyk1z
+         rtYkPRTEQZCaNFdDdM8cIj3y4khB9p/JPO/0RWTA1L2dmi44C/XYOQZ9FgxLzxQvztU9
+         duPRiuiuuTtVp/15bemTvEGcHaTOSPLuxqTriN6mdGET0arqIYObfMwRLuiM/JPVaSJ3
+         fAng==
+X-Forwarded-Encrypted: i=1; AL+hErEHkQ/fw5Fr4W3XtmSjn3cyHiEXqDFhX9VKjTcI3WU9SB+xpE45D/FoKPeY+ZMp3xbhBK50Wjg8eFcwrw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6pu8XPWXyrkPB7n2GoDeUqm/nrcHU0XUHzS7xpKWJAyIKjx7M
+	uzDuN2RL040C13qymkToR09PW/2agP2C/UAWyMTYTwQm5kdEs+cUpWEq
+X-Gm-Gg: AZFdTZfY1/7LCb9Abs7w0n/xwhaH+jwc/hOk1tAAx6I9AwCTusEkV4NRFcnmlfn/AmQ
+	AlWRLSteNAnm1dT+2sSUBuxFIKNQ/zv8gCh7lm/4hIKkKHy7CchS7RdS2eLRRqqYbGuXZn1WMy+
+	YnvO1UffNCG8CpL+7+gdLCvRr7IxlWdl9QM7mdutPPzRr++v6SAyWz9bpRYALSFL7UrTj78OQhL
+	qaqQnaBFopA56fpXo9me0jVfaIJ1mppsom8YPiRpgfB7w6iPqd4ZPs7Y++wwgCHxywBWlJH2F82
+	I+K/yeIiBUxvbr/1CqFVDQB749wO4AbDaY9J6ATmnoZMT05pSDH2r7ZElOL8RcfIf9uZKMZFXd3
+	MwbuA4k65dP84g+6jLhyoy5QfSdd5o7z7yFn3bm/m9sDXuesYItQXHiTlLH7crAFMKDNqF6q85u
+	b06x6EzYkqcEaUjHlzjGetG5Ej1y66TxppzpRO0xdeyJYQCofaKFg5ayBI2QwQdKiotQlcMX+JT
+	x1u2P2bxH2F3Tbd1/2pHT13Da6KbmeeZdbKpkkssU0F7NKF29ZLMRu6GSwpqjgCIWOfIf8VjniH
+	nIKzMEFvdfiOTKGiWkeSPPUUSMarYBhDPxKNv6QBUgoyfxA7OCLUyq7vDcs=
+X-Received: by 2002:a05:7301:3808:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-389f6455f8emr6639132eec.32.1797223018321;
+        Sun, 13 Dec 2026 20:36:58 -0800 (PST)
+Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:95c:2128:a1b3:c700])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm39438817eec.14.2026.12.13.20.36.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 20:36:57 -0800 (PST)
+From: Shigeaki Asai <asai.6265@gmail.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	yongxing.mou@oss.qualcomm.com,
+	kumar.singh@oss.qualcomm.com,
+	srini@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-sound@vger.kernel.org
+Subject: drm/msm/dp: audio playback fails with -EIO on modeset while DP audio is active
+Date: Mon, 14 Dec 2026 13:36:42 +0900
+Message-ID: <20261214043642.2558980-1-asai.6265@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,132 +104,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 03:53:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ALSA: usb-audio: apply_mixer_range_override() checks pre-quirk
-  reported.min
-- [Low] ALSA: usb-audio: get_feature_range() runs quirks and dB check
-  prematurely
---
+I am encountering the following issue and would like to ask a question.
 
-commit 29257b03615fef7189ef9b7fc8e4f4b511fe24aa
-Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Issue:
+When switching display modes while audio is playing via DisplayPort (DP),
+the application currently playing audio receives an -EIO error and stops.
+Furthermore, the mode-switching process itself is delayed, as it waits
+for the application to close the device (up to a maximum of 5 seconds).
 
-ALSA: usb-audio: allow overriding mixer volume minima
+Environment:
+Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon Q6A DTS
+series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version firmware.
+I have confirmed that the relevant code is identical in linux-next
+(as of 20261211).
 
-This commit adds a read-only mixer_range module parameter to override
-Feature Unit volume minima, extends range matching to AudioControl
-interface and unit IDs, and reorders Feature Unit quirks relative to the
-static range table and user overrides.
+Reproduction Steps:
+While playing audio over HDMI using speaker-test, switch the refresh rate
+from 74.97 Hz to 60 Hz using modetest.
+Commands (hdmi_dp is card 0, device 0, the HDMI output):
+  speaker-test -D hdmi_dp -c 2 -t sine -f 440 &
+  modetest -M msm -s 36:1920x1080-60
 
-> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-> index 716b7f183e08e..98a7021b7d9c6 100644
-> --- a/sound/usb/mixer.c
-> +++ b/sound/usb/mixer.c
+Log (with drm.debug=0x100): Mainlink turns off -> speaker-test terminates
+with error -5 -> Audio disabled (0xc0) -> Mainlink becomes READY (total
+duration: approx. 1.05 seconds). When no audio is playing, the switch
+takes approximately 0.11 seconds.
+dmesg (drm.debug=0x100):
+[  374.523768] DPTEST: modeset to 60 Hz start
+[  374.654478] [drm:msm_dp_ctrl_push_idle] mainlink off
+[  375.656487] [drm:msm_dp_audio_enable] dp_audio_cfg = 0xc0
+[  375.664774] [drm:msm_dp_ctrl_enable_mainlink_clocks] enable link clocks
+[  375.701005] [drm:msm_dp_ctrl_on_stream] mainlink READY
 
-[ ... ]
+speaker-test:
+Write error: -5,Input/output error
+xrun_recovery failed: -5,Input/output error
+Transfer failed: Input/output error
 
-> @@ -1393,7 +1548,129 @@ static int get_min_max_with_quirks(struct usb_mix=
-er_elem_info *cval,
+Switching back to 74.97 Hz after speaker-test had exited (no audio):
+[  384.569174] [drm:msm_dp_ctrl_push_idle] mainlink off
+[  384.680340] [drm:msm_dp_ctrl_on_stream] mainlink READY
 
-[ ... ]
+Relevant Code Analysis:
+From reading the code, msm_dp_display_audio_notify_disable waits for
+audio_comp for up to 5 seconds before stopping the display.
 
-> +static void apply_mixer_range_override(struct usb_mixer_elem_info *cval,
-> +				       struct snd_kcontrol *kctl,
-> +				       const struct usbmix_name_map *map,
-> +				       const struct usb_mixer_range *reported)
-> +{
-> +	struct usb_mixer_interface *mixer =3D cval->head.mixer;
-> +	struct snd_usb_audio *chip =3D mixer->chip;
-> +	const struct usb_mixer_range *range;
-> +	int max;
+Note:
+This thread might be related to this.
+https://lore.kernel.org/all/20260616151252.3599089-2-kumar.singh@oss.qualcomm.com/
 
-[ ... ]
+Question:
+What is the expected behavior for handling DP audio during a display mode
+switch?
 
-> +	max =3D min(reported->max, cval->max);
-> +	if (range->min < reported->min || range->min >=3D max ||
-> +	    cval->res <=3D 0 || (range->min - reported->min) % cval->res) {
+This inquiry includes information researched with the assistance of Claude.
 
-[Severity: Low]
-Should this validate range->min against the quirk-adjusted minimum rather
-than the raw pre-quirk reported->min?
-
-get_feature_range() saves reported.min right after read_mixer_range(),
-before snd_usb_mixer_apply_special_range_quirks() and
-apply_mixer_range_table() run.
-
-For the ESS Technology Asus USB DAC (0495:3042), the special range quirk
-rescales cval->min >>=3D 8 with cval->res =3D 1 while keeping standard TLV.
-Checking against the unshifted reported->min lets a mixer_range override
-below the rescaled minimum pass validation and undo the quirk.
-
-Full-range replacements in mixer_range_quirks[] hit the same mismatch,
-where validating step alignment against the broken hardware reported->min
-can reject valid steps on the quirked grid or accept misaligned ones.
-
-[ ... ]
-
-> +static int get_feature_range(struct usb_mixer_elem_info *cval,
-> +			      struct snd_kcontrol *kctl,
-> +			      const struct usbmix_name_map *map)
-> +{
-> +	struct usb_mixer_interface *mixer =3D cval->head.mixer;
-> +	struct usb_mixer_range reported;
-> +	bool had_standard_tlv =3D false, special_tlv;
-> +	int ret, db_ret =3D 0;
-> +
-> +	ret =3D read_mixer_range(cval, 0);
-> +	if (ret < 0 && (ret !=3D -EAGAIN || cval->max <=3D cval->min))
-> +		return ret;
-> +
-> +	if (!ret) {
-> +		reported.min =3D cval->min;
-> +		reported.max =3D cval->max;
-> +		snd_usb_mixer_apply_special_range_quirks(cval, kctl);
-> +		db_ret =3D update_mixer_db_range(cval);
-> +	}
-> +
-> +	if (cval->control =3D=3D UAC_FU_VOLUME) {
-> +		check_mapped_dB(map, cval);
-> +		set_mixer_volume_tlv(cval, kctl);
-> +		had_standard_tlv =3D mixer_has_standard_tlv(kctl);
-> +	}
-> +
-> +	snd_usb_mixer_fu_apply_quirk(mixer, cval, cval->head.id, kctl);
-
-[ ... ]
-
-> +	if (apply_mixer_range_table(cval, kctl)) {
-> +		int dbmin =3D cval->dBmin, dbmax =3D cval->dBmax;
-> +
-> +		db_ret =3D update_mixer_db_range(cval);
-> +		if (cval->control =3D=3D UAC_FU_VOLUME && map && map->dB) {
-> +			cval->dBmin =3D dbmin;
-> +			cval->dBmax =3D dbmax;
-> +		}
-> +		if (cval->control =3D=3D UAC_FU_VOLUME && !special_tlv)
-> +			set_mixer_volume_tlv(cval, kctl);
-> +	}
-> +
-> +	if (db_ret < 0)
-> +		return db_ret;
-
-[Severity: Low]
-Can this invoke snd_usb_mixer_fu_apply_quirk() on bogus controls that
-__build_feature_ctl() immediately discards?
-
-Previously, __build_feature_ctl() skipped controls with an inverted dB
-range or cval->max <=3D cval->min before applying Feature Unit quirks.
-Now snd_usb_mixer_fu_apply_quirk() runs first and logs misleading
-usb_audio_info() messages on quirked devices for controls that are freed.
-
-Calling update_mixer_db_range() before apply_mixer_range_table() also
-logs a spurious "bogus dB values" message when a device in
-mixer_range_quirks[] reports a raw range with dBmax <=3D -9600 that the
-static table replaces immediately afterward.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sound-rfc-=
-v4-0-80db4d88122d@linux.dev?part=3D3
+Thanks,
+Shigeaki
