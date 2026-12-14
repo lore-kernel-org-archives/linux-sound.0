@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251995;
-	b=YNGvtpgc89tXD6+LwEVQmR4Bdv+AYpADYreuqy9NLxH1GHVh32fXY1uah1JWQ/twIGWF
-	 E5dXXzg0s3X2n8cH1OVzz/5IUyC09aycc4e3dlOqjssPABMm7Owaug4r8oar1vWFApscm
-	 8VYCe08gsbNzRaNF4DWD/xOP6KZgO9jpRPbGw8GNyt2vm0cm5Z3YTJ3yNWjFPpiDtwkj2
-	 z+A8ENxkiQGPKYTCAlksVUwSW5PVt1N8shyVl7R6o0geXochYyGxBGPf4rh/6tvL2mXDG
-	 KGTeKtQvGaCNjtyaDiutQmlRFXZYQJAHPKly6L9Hh9eLwSklTYSTaexFW4/kJuAkRhA==
+	t=1797251997;
+	b=yDPTHa+HPGmu9nJiiXCWyMmtZxb69RXoDc8yZqzpUkXJ0CMg7iE5Bz65blU8GpcVtxS3
+	 v92jsViz62KBUJ0mNRL8LimsoiWo0r3CoxCzWsa/I6lBNLwRCeEJL3S2KPyveoOjfIax3
+	 +ZHmbpyKLBl3ohPr1TA8RS708UYuNXakmaQIzrDK5a5KdNU+WWQPghn4Sp26L4Iwx2CMd
+	 p9Oe0t816tDa1guLetGaAqsWGSURyN7vtZ88s4XCaM3nhmzsLxJ48EV0kQH862MqHbyjl
+	 bt7wp0OWRUZ3HBf8Bcp6yyZwcYA/gGAC7B3UI4q1am6T/hm8VpQ0bRVHSjhYewkP7vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251995;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hp7hr9xblnsJMr6vAZvOzO72AEw5zTEmLomQr5F0z/Q=;
-	b=s/qFyuDDXx86kuJM1DwMmDqizuY4g6uMfFX133M0p/jNthTAQjJfVQItUrkTqRRazty2
-	 e5bouL1hH0NQsVKNDLtEc3WmRz0/+qmp4Zdik+4M3y67qkAS0nTwJmLQHr1bafPOuGC2k
-	 35BuHI9fMLmrmSJnJDfyp+GtynPwGPssCN7LVWaLqY/t+rdN295tT5r0kKJCj7igX2C0O
-	 sLOR1WmA99YUM5PGv5g+/4WX68CEIo9xFkgsSWfZSaInSr10r2x2b8L4e+EsR8YBZ8ayC
-	 iqjvRfMAIDsTt0X0Nn+N+M0q8V1fL1Vt4H7wuYQYqm37JnSkq65HmB1Vhpu4wrVTO4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251997;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=/L8bY8W1PZa4p03PIJUv+D2WcnYIwXUAUx6v/+69r/s=;
+	b=2485JPwxJL++0JSXK0jHoibR9c1U6p5TYxwQK/sHo8AghHxsYcsQV9J06D5uPD+RwFg3
+	 2LIJrvT5O8kjx7HYBmuZGbNOlhrFk/phBF7RkHjySIgaCwcJsNp2xSjM1KKHUNm2Urx3x
+	 2Sgls99FvvyqQpbtdEX8gplzjyamwaADriCbC2M4cdd43MXp9uHdNYJBWYYLZRSbORKAA
+	 tYxjlXugL61zb8xAvonCA6Swd1kR4HVLj6nucodqOqtgsIIEi9jd5xBkczpEYA9IMNN3P
+	 2YtE091anUtbhhvIvdj26evEU4zugSoZWPlYuqruT+sZskEJfhun6VuBwecfvQSsH/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+Oa7nGb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZS0cQMf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C7C606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 12:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5EA606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 12:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+Oa7nGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828CE1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZS0cQMf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B650F1F01563;
 	Mon, 14 Dec 2026 12:39:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797251994;
-	bh=hp7hr9xblnsJMr6vAZvOzO72AEw5zTEmLomQr5F0z/Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S+Oa7nGbxVHQ5Bhfb1yEqpcT4gdhSE6yHaWXYnlhqZA1mVikzj2m8S8hVihljlFHG
-	 ZkmxUVOi4bMaKL3fP0YHlLkAJOZOhSXXT5lXyHcvqGyEpusbddH8ae9k1GG9v1GRI4
-	 J5fkxu3Vor1igzbp0x1k70Eu2DTxFbxqY9HfnzSfLuUiAozSnUiszr9vHhuuXF7cM8
-	 67nVE/b0ueXLUxPYSLe9GQOU/SsrVL1yR47IM4/fkTXsl4ZE7AmN+8+TeLI4mXeNSN
-	 YUwO86e4vz1SaJ2+edJ6WDhxWSmGQUN9y4sqoS6coPkTthsN7TAgbutlh3326ACwiO
-	 1eFMWtMb5SwqQ==
-Message-ID: <sashiko-outbox-268529@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797251997;
+	bh=/L8bY8W1PZa4p03PIJUv+D2WcnYIwXUAUx6v/+69r/s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mZS0cQMf14DYjt/65mOBSJf7XLlBZ62uDjnS3noizMHGmIq0pmFvcp0gsFj4Ly0Xx
+	 CQiwjRVsYrAmUMyxXx/LSLkKkEQp+Mg5eyI6t6noqsRt5hz6G0K2Ml/fpr6/7HjrZm
+	 sX/zLxvf7/kbEs6VZ5c/Pr6p5JTLipUYvfS79m/bksAVklcX9A1lxrwdRWSBvMVB/s
+	 NLig9GCkfCFMf8vjncVSn5wmevUUYqwNvZfKJiFPFtLHM1kc4q4wJyzKlpfOEbaGCi
+	 JQmfNfXYpep42NVDTkI6hn4s48mR3iXmw7Ft+R4KEAvGSAcQ69K/3Wy0tloAfPgby9
+	 ogrA/Vv5GpS5w==
+Date: Mon, 14 Dec 2026 12:39:52 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Syh-Xiong <1850029304@qq.com>
+Cc: lgirdwood@gmail.com, peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com, daniel.baluta@nxp.com,
+	kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
+	Vijendar.Mukunda@amd.com, perex@perex.cz, tiwai@suse.com,
+	sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org
 Subject: Re: [PATCH v4] ASoC: SOF: ipc4-control: Handle TOCTOU in
  sof_ipc4_bytes_ext_put()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Syh-Xiong <1850029304@qq.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <tencent_1ADCD44BB2E416C62F5C031734FA5F3FE909@qq.com>
+Message-ID: <6426241f-c7b4-4c78-88fe-f950b409bb53@sirena.org.uk>
 References: <tencent_1ADCD44BB2E416C62F5C031734FA5F3FE909@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,60 +61,40 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 12:39:54 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cvt9TrIhjFFiqaWz"
+Content-Disposition: inline
+In-Reply-To: <tencent_1ADCD44BB2E416C62F5C031734FA5F3FE909@qq.com>
+X-Cookie: You buttered your bread, now lie in it.
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: SOF: ipc4-control: redundant copy_from_user() after
-  vmemdup_user()
---
 
-commit 448114ea1a49682d4fb2e51dad68b3345e2aebc1
-Author: Syh-Xiong <1850029304@qq.com>
+--cvt9TrIhjFFiqaWz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-ASoC: SOF: ipc4-control: Handle TOCTOU in sof_ipc4_bytes_ext_put()
+On Mon, Dec 14, 2026 at 08:27:19PM +0800, Syh-Xiong wrote:
+> The function validates the ABI header from one userspace read and then
+> copies the payload from the same user pointer, so concurrent modification
+> of the user buffer can make the copied data->size differ from the
+> validated value. The unchecked size is later used as a length when sending
+> the payload to the DSP, causing an out-of-bounds read of kernel memory.
 
-This patch copies the TLV payload into a temporary kernel buffer and
-validates it before updating scontrol->ipc_control_data and sending the
-IPC under swidget->setup_mutex.
+You're sending multiple versions of this in an absurdly short time and
+providing no inter-version changelogs explaining why.
 
-> diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-> index 665afea29d281..e002673f02a25 100644
-> --- a/sound/soc/sof/ipc4-control.c
-> +++ b/sound/soc/sof/ipc4-control.c
+--cvt9TrIhjFFiqaWz
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -689,23 +698,52 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_co=
-ntrol *scontrol,
->  		return -EINVAL;
->  	}
-> =20
-> -	/* Verify the ABI header first */
-> -	if (copy_from_user(&abi_hdr, tlvd->tlv, sizeof(abi_hdr)))
-> -		return -EFAULT;
-> +	new_data =3D vmemdup_user(tlvd->tlv, header.length);
-> +	if (IS_ERR(new_data))
-> +		return PTR_ERR(new_data);
-> =20
-> -	if (abi_hdr.magic !=3D SOF_IPC4_ABI_MAGIC) {
-> -		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
-> -				    abi_hdr.magic);
-> -		return -EINVAL;
-> +	if (copy_from_user(new_data, tlvd->tlv, header.length)) {
-> +		ret =3D -EFAULT;
-> +		goto free_new_data;
-> +	}
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf45cACgkQJNaLcl1U
+h9B2dwf/Svu6BgO0ZBqXh+lo0x8LtneZF2YR/5UoxMlez8YolZ+WM1XWxkGS+Kfv
+aqZcaW+5uHQp+18FJ3qNcq8yetWjMEkHlH89cpueXGGQwUlnvVUGoglbaNsQNooF
+jxx6qEfrU90kF9mmTqBZTb407imVoK4Ug3vWZP+s/gTwd+BUfLyxH0UFB9stL6Hn
+BDhvfE6EI3lqB+kLpQWNxeUhJsdsHLhcrZcd1vjQ7QFuhc8Wzj6v41MH83Ylci8n
+e7DNpktYqRBfDfKVrti7hBulJ5jX7IGt9PoalIIfo5K6K846IgqBXxuhpConM7GL
+barL5o/LYDQoWlQxu/2exbLrZtfL1Q==
+=MD8Z
+-----END PGP SIGNATURE-----
 
-[Severity: Medium]
-Is this copy_from_user() redundant after vmemdup_user()?  vmemdup_user()
-already copies header.length bytes from tlvd->tlv into new_data and
-returns ERR_PTR(-EFAULT) on failure.
-
-Copying the payload a second time doubles the user-copy work while
-card->controls_rwsem is held for write in snd_ctl_ioctl(), and
-contradicts the commit message stating the payload is copied once.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_1ADCD44BB2E=
-416C62F5C031734FA5F3FE909@qq.com?part=3D1
+--cvt9TrIhjFFiqaWz--
