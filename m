@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=VqqLzFKLFhNCAKWXcJWBAJfZoz4cuDnQnLZcGnaj+8b2I1exd7qLI5p/xDg6EUggXEuv
-	 PevuNK2TvSASrfoiJCCc/6brsBIprtvlPK43iseCNBnHQGpFsYvs/nO7Iyi8LeBJCjSwg
-	 U6Untryk2/zHOPB8lOQ1/ru0TjtbGFncIHHk+tJWX5+8NTM+ytQM8dVY5DVwS6/EmbaUp
-	 VmUcVUSn+wR/D3jDDeWJOz6XS8J++56fjiRQq5YGyPFydHsmjLAa/e79VpobqGEWcyao2
-	 +m9MZ41PJHYg00Sv2IuTrxKuXR8h3/4gj5xCNQKSxRtaEaA5g/27wStw0hV2nMq0j1Q==
+	t=1797239275;
+	b=M5UxrUquSM33H6TYrKAyv/VDLq0jEGxcAUejyA2b0k2ikSwFS4KdfjsF1tDUKoRrqa8X
+	 KEWpNqpnPXcbbl3qBg31zEYC9emrLc46+YlPNtHRe4GFhNL9LZ9cUf1HJYq8AICs3vP64
+	 bpB8tE/9twQn4jWZZCzMG5FA6dvedTgZ+bn+f/xIV007e7PmkECrm/ZUJMaslgOsBcAGs
+	 I4EmRMdjXuBApaRMFd69P713uZaP6r7gVobvxI1x5GbAgkTLVfJWAAaUIx22VGhNOqKoG
+	 hhaQwxb9FYsyQVgsyFN3Fizbwl2KGR8u5F2IH7LYIc4lctktFn8MncptZyP2r/eY2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=APpgZCQL2zbbTtkYXz2EZnfwHxAM4tBJrMB0rbg0ICI=;
-	b=S+XppZlKV59e9CXlE3SS6W0yzBcitDR1Uz3yPRkgXf3xwCGZY2PFQHZIqOO2WakS3ZWy
-	 i8oYDk+gGz7JHLaaU1GbkPdH9nhESqr+R97K3uxgakUtKp4TEWE9saDqZNwD6+ColHcME
-	 CD74ARyPxaIr+/02N9H3VwCsTVeHYUKcyokS8hw48qYVV2vNi1/fFoVyDx3Ux7IXio032
-	 5N5ht3HxiKyXRfDfLkkb4peYTbcTwnjF8+Zw2CmpnfHcx511YUrNmwdI6Dg4hssWxguNV
-	 nt7kXsLM2dpQjgWixDtzc8mUMa37SrA/qbDJ6Bw5jT3TBx/NDGsecg6t7Bg+AnJtDSQ==
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
+	b=rjP4O5075fOYHannnGrWWTUv3vx+/0uZ1WNhT7SAEPOX4OLKOewUQnwpdPdaGd3ZY6Ot
+	 1EoJfg6DvF4ECOPV15kkbkkO1TShbGbaXZ5RskXM/6JIkbQkp+OA7tJm5B4z7mthNlzHQ
+	 xueR8l4ZxWROafzyO5+RP0XM9Bo3Gi7mqzGazchWQCy4oMvJw/9jy5hJ7Sc4Tuhl0x1j7
+	 hcHeNOa10W2fAa0eFhOOj8yfzNh/xFTo6YMBQXaLwt/obx8uP6vdhKfXxLjaY38lCkJNY
+	 6VE0aAVi7LJcbPV13+116Vgsfc98DIXVUbg0Mp/zRO6OjJOhLqwIhQxo/dfGNq/JTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRdhzLvD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1DA606DF0F;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288C9606DF30;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRdhzLvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5B01F01574;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4601F01806;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=APpgZCQL2zbbTtkYXz2EZnfwHxAM4tBJrMB0rbg0ICI=;
+	s=k20260515; t=1797239275;
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XRdhzLvDVXrBeTI4qEOIAM4WhtZeOr81Do4edPVLyanL1WDnrJAalWxWktKHEMT3e
-	 CmIuAzcQSM5x8H15l+AJY1EI5z9+wdPLIHQKgF3mAj9wQ/N4wl2GHtFHZIEVE/allG
-	 gPJdvJWlO2KkEnMosXSW2argrr0rZmjqE44u8bANeWC9fsPj7ZDzQlz1v3dXlE6h/W
-	 EKphhRDVH55HpxqhS6jPk3LaujpdzZpKhpkhzSTG7yBbpqiPxU3rkOH7o0hYMsZWgN
-	 WDgarjah6Nb/f1L1Bh8fxlXDuCpRy8pDfvNRJ+Gf9DbeNa/wp3GFVJ0BssIPQ/h52w
-	 1oF3MkryQoVTw==
+	b=MaQ44bC33zQQH/1SQK/ymDM7EET6zW6Hv/esVmQP/Fqo6EDPYdCjodi1lWDL9mgdj
+	 g10FewxaylBaOaQuTRJCiFYNNaPbDjGvCmWg8M/98Q2RR+Wea7InbemeTE3DQOOq3Y
+	 ri+MedeoxZUztGOSNmzBnTK2NsDbSwXEBGMDpevqI+HNNO7rQcDN5F/9Q6kUkoz2Lz
+	 6xloPLhBMbQTFDOJaKvlLR2aFgrIynpjUXEEYvUhmWbMNxFZJhwVJWpzog11BX5TnM
+	 VExP6sLpfyATY3td6GLFO2yPjd/WWQgcOTKUWYHjQXC5IuOSqLY74RCS3u913rMp0V
+	 +YHZOyb6MhNCA==
 Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mark Brown <broonie@kernel.org>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-kernel@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	linux-sound@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>
-Subject: Re: [PATCH] ASoC: uda1380: cancel the flush work on remove
-Message-ID: <20261214-solemn-viridian-stoat-d32bc5@quoll>
-References: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: tony@atomide.com, linux-sound@vger.kernel.org, lgirdwood@gmail.com, 
+	tiwai@suse.com, jarkko.nikula@bitmer.com, perex@perex.cz, 
+	linux-omap@vger.kernel.org, stable@vger.kernel.org, broonie@kernel.org, sen@ti.com
+Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
+ st_taps
+Message-ID: <20261214-reasonable-herring-of-politeness-c9dab0@quoll>
+References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,65 +60,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:29:18 +0800, Hao Jiang wrote:
-> uda1380_i2c_probe() allocates struct uda1380_priv with devm_kzalloc_flex(),
-> and uda1380_probe() initializes uda1380->work with INIT_WORK().  The DAI
-> trigger uda1380_trigger() queues that work with schedule_work() on PCM
-> start and stop.  The i2c driver has no .remove callback, so nothing
-> cancels the work before i2c_device_remove() calls devres_release_group()
-> and frees the uda1380 data.  A work item that is queued but has not run
-> yet then executes uda1380_flush_work() on the freed data, reads
-> uda1380->component and uda1380->i2c, and calls uda1380_write(), which
-> reads the freed uda1380 again and sends i2c transfers for a client that
-> is already gone.
+On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
+> omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
+> via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
+> attribute callbacks are reachable as soon as the group is created and
+> do not take any lock held by the probing thread, so during that window
+> st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
+> still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
+> st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
+> dereference, Oops: 0002) in st_taps_store; reading it faults the same
+> way in st_taps_show().
 > 
-> A KASAN report in uda1380_write() obtained with the unmodified driver on
-> Linux 7.4-rc6 is included below.
+> BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+> Write of size 256 at addr 0000000000000012 by task sh/80
 > 
-> Add uda1380_i2c_remove(): unregister the ASoC component and then cancel
-> the work synchronously.  i2c_device_remove() runs driver->remove()
-> before devres_release_group(), so the uda1380 data and the component are
-> still alive while cancel_work_sync() waits.  Unregistering the component
-> first takes its DAIs off the global list, so no new trigger can queue the
-> work once removal has started; cancel_work_sync() then also waits for an
-> already queued or running instance.  remove() runs in sleepable context.
+> Call Trace:
+>  <TASK>
+>  __asan_memset+0x24/0x50
+>  st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+>  kernfs_fop_write_iter+0x1d7/0x280
+>  vfs_write+0x602/0x7d0
+>  ksys_write+0xc9/0x160
+>  </TASK>
 > 
-> Fixes: ef9e5e5c31cb ("ASoC: UDA1380: change decimator/interpolator register handling")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> BUG: kernel NULL pointer dereference, address: 0000000000000114
+> Oops: 0002 [#1] SMP KASAN NOPTI
+> RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
+> 
+> Assign mcbsp->st_data before the attributes are published, and clear it
+> again if devm_device_add_group() fails, so the pointer is only non-NULL
+> while the attributes exist, matching the previous error semantics.
+> 
+> Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_LIST=y, CONFIG_PROVE_LOCKING=y; kasan_multi_shot=1 on the
-> command line) with a test harness that binds the unmodified driver to a
-> fake i2c adapter and drives the component probe and the DAI trigger.
-> Without the patch the same sequence reports slab-use-after-free in
-> uda1380_write() and uda1380_flush_work() (3/3 runs); with the patch
-> applied the same sequence produces no KASAN report (2/2 runs).
-> A reproducer is available privately on request.
+>  sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 > 
->  [    7.638566] BUG: KASAN: slab-use-after-free in uda1380_write+0x1de/0x310 [snd_soc_uda1380]
->  [    7.638574] Read of size 8 at addr ffff88800c1f1290 by task kworker/0:1/12
->  [    7.638592] Workqueue: events uda1380_flush_work [snd_soc_uda1380]
->  [    7.638601] Call Trace:
->  [    7.638654]  uda1380_write+0x1de/0x310 [snd_soc_uda1380]
->  [    7.638695]  uda1380_flush_work+0x91/0x110 [snd_soc_uda1380]
->  [    7.638702]  process_one_work+0x5a2/0xcf0
->  [    7.638782] Allocated by task 77:
->  [    7.638798]  devm_kmalloc+0x57/0x140
->  [    7.638802]  uda1380_i2c_probe+0x23/0x170 [snd_soc_uda1380]
->  [    7.638878] Freed by task 77:
->  [    7.638892]  kfree+0x31f/0x500
->  [    7.638899]  devres_release_group+0x144/0x1d0
->  [    7.638902]  i2c_device_remove+0x67/0xd0
->  [    7.638938] Last potentially related work creation:
->  [    7.638954]  queue_work_on+0x77/0x80
->  [    7.638957]  uda1380_trigger+0x99/0xe0 [snd_soc_uda1380]
+> Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
+> out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
+> write loop racing the McBSP probe hit the window - only a few
+> instructions wide in the in-tree code; the unwidened window was not
+> exercised - widened by a kretprobe that busy-waits 1 s after
+> devm_device_add_group() returns, on a platform-device stub registering
+> the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
+> control, the driver was rebuilt with only this change applied (the
+> kernel, the stub and the kretprobe module unchanged) and the same loop
+> ran 1241 times inside the same widened window with no fault (1/1
+> run).  The addresses and offsets above are from this x86_64 build.
+> No new build warnings with W=1 and with the default options.  The
+> patch was also applied to torvalds/master b83b037f934ea2bc and is
+> clean under checkpatch --strict; it was not runtime-tested there.
 > 
->  sound/soc/codecs/uda1380.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
+> A reproducer (the platform-device stub and the window-widening
+> kretprobe module) is available privately on request.
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
