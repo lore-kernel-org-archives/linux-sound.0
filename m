@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212674;
-	b=N2Z5UUljO5GhboKNQomrF1ozrTbgAe9Sbu2HcwHWn1oFOzw5jcmLWPRk5NlZyYK1i0gX
-	 yRKj9p0Ze+SgAgm48AAYkwutEP9iRegbU65t1p3qVIqxkCO561Wst4y+cfp55RVMRSudu
-	 4FAQRG9i4GqNeppZvB4tljDCMfUjHHsxpD2K8NJFA5qQlCylLGGu89fEpqCMdT6NPM+19
-	 XqffDnGp/XTEUhD0S9cvEm4KBcQgLyKAq57Ri/8AkILQ3zhl60UVzDWe1+h9xNgGEzxmm
-	 VWGTtXu/aRfP3qBAdvCyoo3/GgrGf+GMfpKuU0u2Tcz0gZDlxamy9xcZaMZ/d6j4Xuw==
+	t=1797212770;
+	b=Uad0h1wI5Toyh0n0si1sX1aENnvDVTuQcARluQP+YlJwO9Oa/kxyJkytQBQTFE0ANBB+
+	 4vpyoZRG/iYQJeOncNJYjOmlt2V2EOGc+SgzBU4r+Aafggelju81F2+lz8h9cggs+eltc
+	 EMYMAancG5DXnh1cxgU50C0I3JLgcpi/ODCfSugUQ2l/tJkqTgtLdDuYGleic/NlHQQVm
+	 F5tgCB5sm21SAVWXNQ2Vo+H29GHQuSb1FdyCHCKL8jllsFkWkqdTyvYpheTZsRO86TSwX
+	 vKkgKD33zDUyT1PKz716kkTDueTi2x+25aGJ5IWWJJmI56+AfdgMJKsur3WxIUYgdZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212770;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uisYL6qg6TjgH3MVe1vrYB4RhIZX8jm22pm6OxGO7Wg=;
-	b=2hHKzasxfSQjT5bEd3r+nqodIc700PLyTfOz4qn8LGn9ZvCCMb0I0q2BysKnoD5g6daJ
-	 A53CG6Po/dbEE76iLwxtd9+pJGH2qRhueB9X6uwmXbBct6SNkA1SKZYdtpmHPy2riZxwf
-	 0i4D61wXcIeHN+bTaogBhA2pSyJuUuX7vokf3zJA0QHAf9KC68xCQ0xJou8ON3mw1kaXS
-	 vUqMIXMbSeyhwS7bYtj+bGmclMIe1r9QBRhv0kJIaubDyc3sLAkTNWa+b57lR4havjOzZ
-	 jttHXAYX4DJAWW1WN63lqzCLI4gzcYTtyZRQVqmvONOfQ2GOhqZJVqfS2Op5qhtxnVA==
+	bh=M90HG+O68NDJ7YDpjYxnG/CrqvGAkSobrErq+gCXIsc=;
+	b=EvH6G0iXMNDZMHArN6tUC+fcIqzeq0D3aOmLZ2o/22nCAG7RE9HB1fqrdSKpXXZUvFZY
+	 voszxGBxoccNLlsK6WnvFdYIIslxSKl3sq6wvQcA9EtGvMbhH6MKhrF1/7N6WieDCH2Ue
+	 MLmhER2kcExrI8odwzAc6FU7EM8Fv58kzJAZYpHauYD9t3Rq4NP2vPq0jScc1433QwYsw
+	 Gd3PVesiv9LHqzhcXQrooFKwAyiob0fuuwKqZlfObO8BbWZfSVCQoENwO/bCWNuAKWnF+
+	 dlKvRqLvsSZtyWae0plVEt5FeZjhDZBLK0FvdxIR8JCBuZ4mR151wOPgvPQmVoo6ZIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqiU7Hxv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9MjXbNm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857DF606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 01:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376C2606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 01:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqiU7Hxv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3481F00936;
-	Mon, 14 Dec 2026 01:44:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9MjXbNm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5871F01563;
+	Mon, 14 Dec 2026 01:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797212674;
-	bh=uisYL6qg6TjgH3MVe1vrYB4RhIZX8jm22pm6OxGO7Wg=;
+	s=k20260515; t=1797212769;
+	bh=M90HG+O68NDJ7YDpjYxnG/CrqvGAkSobrErq+gCXIsc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nqiU7Hxv2iFFM4CynG3+PxgS92wEoxCTfca1Kzad9/tNNonEKUhz+/i726f+BK9U0
-	 ViyRpFdY6UenUdxg9+wNZuYNnGgMESpHzNoH3vfxUeBNAPA6YX40IEBUpYtjDi+Cqm
-	 J5RLD/LsD8toswyu6skvlaF2nKymORlyDKXeel2cax6VIkpgicho9XOlerLac0gug/
-	 3bWiqfTJGQprnbeXunBxAGeVI2oZP+TPDg9UvUt/sZ0IY8i1LwG+ezSH6jTjZADxsS
-	 pf7MHrZKE+RP9kQW5YrU8iyWc8dqK3kgyGhtZ/AgVskvjJvha+7qdyrWe/kH+/KO9x
-	 Ve826+ZqW2gnQ==
-Message-ID: <sashiko-outbox-267612@kernel.org>
+	b=Q9MjXbNmwX2h3FsqsBb/DO6z1Yyr2MCWbfir9PnfczHXLqIecrnlFIJwtF8VdJ4+g
+	 Bju5Di0nL/jMC7EBOYX7ZMlMY8VQRMppqG/nlmyLBCVyzmhYopsF2xDiMhQPZWydte
+	 b0NReQfWQzZdZvY4cYKUOGdfNBXg6K1fhrRZkYP5afdC9ulU/hoO0JyvnTgNag2SZ7
+	 1EbtT4uQWVUVx3nn51sC8MEtDMYd8gF2bboysuZKe0ByfauDepmc3cEftcVWy6/hMO
+	 3DDsXlHK2NQOIcM/RnaI84FxiAQoLv6sA/TDm/t+Im7Yz46LuFyMIu2Bz1rcNfbXv6
+	 kqj8zdbO81fnw==
+Message-ID: <sashiko-outbox-267614@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/23] ASoC: soc-card: move
- snd_soc_[un]register_card() to soc-card.c
+Subject: Re: [PATCH v2 01/23] ASoC: ma5311: don't use
+ snd_soc_dpcm_mutex_lock()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87fqw0bq7a.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87y09sbqaq.wl-kuninori.morimoto.gx@renesas.com>
 References: <87zeu8bqc0.wl-kuninori.morimoto.gx@renesas.com>
- <87fqw0bq7a.wl-kuninori.morimoto.gx@renesas.com>
+ <87y09sbqaq.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,65 +61,75 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 01:44:33 +0000
+Date: Mon, 14 Dec 2026 01:46:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ASoC: moving card registration drops kernel-doc API entries
-- [Low] ASoC: snd_soc_card_bind_call() left non-static with unused
-  prototype
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: ma5311: removing dpcm lock races reset with PCM/DAI
+  callbacks
 --
 
-commit 88908d4ee41fc3110ecaaa411e3c6b1af0d35783
+commit 917ea91520254d81c74c3994780e39ddb5230410
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: move snd_soc_[un]register_card() to soc-card.c
+ASoC: ma5311: don't use snd_soc_dpcm_mutex_lock()
 
-This commit moves snd_soc_register_card() and snd_soc_unregister_card() from
-sound/soc/soc-core.c to sound/soc/soc-card.c and relocates their declaratio=
-ns
-in include/sound/soc.h.
+This commit removes the snd_soc_dpcm_mutex_lock() and
+snd_soc_dpcm_mutex_unlock() calls from ma5311_reset_control_put().
 
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 30d457c770584..365393d3e6386 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
-> @@ -1272,3 +1272,56 @@ void snd_soc_card_flush_all_delayed_work(struct sn=
-d_soc_card *card)
->  	for_each_card_rtds(card, rtd)
->  		flush_delayed_work(&rtd->delayed_work);
->  }
-> +
-> +/**
-> + * snd_soc_register_card - Register a card with the ASoC core
-> + *
-> + * @card: Card to register
-> + *
-> + */
-> +int snd_soc_register_card(struct snd_soc_card *card)
+> diff --git a/sound/soc/codecs/ma5311.c b/sound/soc/codecs/ma5311.c
+> index d548fcd0267b4..0cc683177282f 100644
+> --- a/sound/soc/codecs/ma5311.c
+> +++ b/sound/soc/codecs/ma5311.c
+> @@ -835,7 +835,6 @@ static int ma5311_reset_control_put(struct snd_kcontr=
+ol *kcontrol,
+>  	if (!slot_control)
+>  		return -ENOENT;
+> =20
+> -	snd_soc_dpcm_mutex_lock(component->card);
+>  	snd_soc_dapm_mutex_lock(dapm);
+> =20
+>  	if (ma5311->amp_power_status || ma5311->adc_power_status) {
 
-[Severity: Low]
-Does moving snd_soc_register_card() and snd_soc_unregister_card() out of
-sound/soc/soc-core.c drop both functions from the generated ALSA driver API
-documentation?
+[Severity: Medium]
+Does removing snd_soc_dpcm_mutex_lock() allow ma5311_reset_control_put()
+to race with PCM open and DAI configuration callbacks?
 
-Documentation/sound/kernel-api/alsa-driver-api.rst pulls kernel-doc from
-sound/soc/soc-core.c, but has no kernel-doc directive for
-sound/soc/soc-card.c.
+snd_soc_component_active() reads component->active, which ASoC updates
+under card->pcm_mutex rather than dapm_mutex.  Without card->pcm_mutex,
+a PCM stream can open and configure the DAI during the >100 ms GPIO
+reset window before snd_soc_dapm_update_dai() takes dapm_mutex:
 
-[ ... ]
+CPU0                              CPU1
+ma5311_reset_control_put()
+  snd_soc_dapm_mutex_lock()
+  snd_soc_component_active() =3D=3D 0
+  gpiod_set_value_cansleep(..., 1)
+  msleep(50)
+                                  soc_pcm_open()
+                                    snd_soc_dpcm_mutex_lock()
+                                    snd_soc_runtime_activate()
+                                  soc_pcm_hw_params()
+                                    ma5311_dai_hw_params()
+                                      ma5311_setup_pll() <-- chip in reset
+  gpiod_set_value_cansleep(..., 0)
+  msleep(50)
+  ma5311_reset()
+    ma5311_restore_dai_config()   <-- races with dai_* updates
 
-> +	guard(mutex)(&client_mutex);
-> +
-> +	return snd_soc_card_bind_call(card);
-> +}
+ma5311_dai_hw_params() and ma5311_setup_pll() ignore regmap write
+errors while REGCACHE_FLAT updates the cache before I2C transfer, so
+writes during reset silently diverge regcache from hardware and record
+a stale ma5311->last_bclk.
 
-[Severity: Low]
-Can snd_soc_card_bind_call() now be made static in sound/soc/soc-card.c,
-with its prototype removed from sound/soc/soc-internal.h?  With
-snd_soc_register_card() moved here, its only callers are
-snd_soc_card_rebind() and snd_soc_register_card() in this file.
+Concurrent updates to ma5311->dai_* also race with
+ma5311_restore_dai_config(), leaving an active stream with inconsistent
+or wiped DAI and PLL registers.
+
+If codec drivers should not take card->pcm_mutex directly, ma5311 needs
+its own mutex and stream-active tracking across its DAI callbacks and
+ma5311_reset_control_put().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87zeu8bqc0.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D14
+ori.morimoto.gx@renesas.com?part=3D1
