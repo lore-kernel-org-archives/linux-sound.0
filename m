@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256201;
-	b=ESjb1TNO9SRH+VOF5FG+M1v03qNk8O+3NMHNHaPGsQHVltZ0fx71L/d1Fs4dVFrEqYlo
-	 Nqnq9GWiEbfXL7+8fWRzo4l2EUJ7AELRNM+kGQ9QfGOEkYDQlN9TCJ06Y65ZLAm7uKwnO
-	 JEDZPpFI9HiOvKg2Bd1UA0EZPLsAI9msnI0/nG5jRFFNnIxze1bhqbPcxsQafbUHpvFeR
-	 MDK44/ZHncRdAvgg34Fu0zQsq71VJINXsEDLyK3fYaxIvYxgApAo5BegFNzhrAF0JeAeN
-	 rj+wgb6TiaJPNu+yQV+LezTJS2SHzgresxOQqDBb+ea0eBCz1DRZzkm+y83aZfB3PHw==
+	t=1797256206;
+	b=EwTgYE2fbYYytaG3tA/DsYuLEtjmbJ4i4Zv+6zK/6QBKfKrx/bvCmjtFa5CNzVB1zUt7
+	 26h2Vj/x0cfDUecjeAyyABFDHQLi5Rl1reg/JDhHO0H3SpAOWU6tSx9xGXtdptoVeugKc
+	 62SSOAsRBBOZ/2GChIfli409RYIrGg941I2+Hzk6B2VIoOgNapomeZwn+0e3qd0hksHXu
+	 WEyPFxAZXc/09SWd0mg+rnYjw4SY+L8zoCkCoWDAG9cdNbqLhOPuuv49kkYgvseDw3lwQ
+	 +T8SflGQUlZqgy1A68mpC847qr5yioA5d25VfcE3OCq6qm8ykj+0EFsxGdxebr3Il6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256206;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=wbsxR481pCrvxHGQEQ3zdwNuMuY6RhmxchmgjYRuRZo=;
-	b=5tKtMRluQ5EtuFkUuSs7eqiTXDCykgwTJP4XQdBrz6AKIWw34bmTL8fy8TFy/OuSyKH4
-	 yUxX/2z+ghGPrnksaARqVdnkRPH0pCNEvM14u57gBcwBOWeZysQg8QJXse6v/mcXMycB7
-	 kG9t9pZNhQP8Vw+ckIetMTfy0UUtbdtshWwQcaISRwW4fsRu+YkL17e0LqFIa2I8vHEzP
-	 st3ReagoAYNuYtNmn1vIoh6ezlYlHM5wm1fc23kx9bZ7Ku0Afgz5aszTdGd89ke/NBpSl
-	 FEFivtu7K/eTROJvTKQzy4U+BxQ98VUIOzfvQAWvm9ysJ4b9YC3tJXVCEi5oooTxBnA==
+	bh=KDSaWKIx7uD5Pg4Va1iCqoxRggs0+RU+O1oJD4nN1YM=;
+	b=XEl5d7a68+vu7xtD1vfRrd2gPUgVl2JR0dRx2KmrM8UjoFt0oI2ItosWlR8G6sSGWgPs
+	 z1nyTlUxlxI5T13f0D0cisBbMuXJ5g2Lk0a+03k4Avr0Uy0t04YdXQITCUczwwnjY03Vj
+	 kwgpX5Ep0z08vZgkBEk0u47euvrWFL0m3GTYqk1nBbSI0Ena1ACnNsSy/55PorEf1hObD
+	 ml1LbTjp9iC+JfNp+7ySbInh8FsN5FqNDnAlSDEWS+9DcQGpYLxI1eINYY5AMW25UAEc+
+	 Vh2bnk+UeZM0ficYFSf5kiPQUghpHCtM5+NQ3RefMntb5MIzaSIpCmdYXPq8NmujM9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qo1l0tDl;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KJdgQijw;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD224606A31D;
-	Mon, 14 Dec 2026 13:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD224606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4489F606A327;
+	Mon, 14 Dec 2026 13:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4489F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qo1l0tDl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KJdgQijw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797256201; x=1828792201;
+  t=1797256206; x=1828792206;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=wbsxR481pCrvxHGQEQ3zdwNuMuY6RhmxchmgjYRuRZo=;
-  b=Qo1l0tDlBQtmn9hgUxGWnrLTgCSTbFufOZ/TGt4EGyCL+worgETkC/Ye
-   +bsyBE3vPr+LWwvgl17J7/gjMdnpaiQrR2a/1oSpOKtM02CGcg9eptuSn
-   qYFo/1Qzx2TbArhX4Z9zbH4HN+7OJnlLxaF9Nwlu1nGABdf7w/pXcfZNj
-   nbNcNKD07DDhsYZhtPVBcdTIlwTSRnCNCC2wyHwNwaJizOJwEKlsNogzU
-   1pfRO23TzLYmfA4zq6Y0sBe6LEED8rT6F4TgB9cBMtOINsl7iJfa5pGc+
-   wfhCIIb4JxZ2Gva8kJgyXJe0m/tWYcPmUYF7y+hPcmdJXq6eHJZ+kGbW0
-   A==;
-X-CSE-ConnectionGUID: o+AttEMiQv+EAVFS1yyj+Q==
-X-CSE-MsgGUID: p5YX0C4+SpuoWG8AWcC68w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278261"
+  bh=KDSaWKIx7uD5Pg4Va1iCqoxRggs0+RU+O1oJD4nN1YM=;
+  b=KJdgQijwGmB3japa0kgJi/sLU7iAyVMVLJsHIvk+B3ne+5sBXW54IpC8
+   ZsuNcwHQCBstNEiHt1mYMqKl4ZqezQDLMEW0e1NuCRiOXpn0ivhRf9Ajy
+   SrT4t49aBx23IwCcPXtRoXLM0YeD8XBK/xEEM4eYThk1KNvyydLE6Ru5A
+   c3xC2c76AHy83UP53cjsQRodcuNYfvjBab+UpY2CaoN04OyeBSRukzjmR
+   1jeAA9WHtZUTSGbjLzjUOul0oq5qpT+6/XTPK2D/Hg0NlKSDZD28gnNJg
+   NJbgJ40sbXCIeary94ZVNkg33o4rA9dBdjMCNdHutJkttMR4z/8mDQF81
+   g==;
+X-CSE-ConnectionGUID: EHe/j23bRM2YuRYbOk9Lhg==
+X-CSE-MsgGUID: dzcrqCapSdWuGxaEyolTlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278301"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6278261"
+   d="scan'208";a="6278301"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:50:00 -0800
-X-CSE-ConnectionGUID: mTHwpOhcT7+wVis8Yju7wA==
-X-CSE-MsgGUID: QI79kCcvTjKsH26e8UUbZQ==
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:50:04 -0800
+X-CSE-ConnectionGUID: JUo0zF4wT/2vMTKUNqI7mA==
+X-CSE-MsgGUID: sJLYtInaR7WUCpoAlm+dkQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="8164511"
+   d="scan'208";a="8164539"
 Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:58 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:50:02 -0800
 From: Bard Liao <yung-chuan.liao@linux.intel.com>
 To: linux-sound@vger.kernel.org,
 	vkoul@kernel.org
@@ -69,9 +69,9 @@ Cc: vinod.koul@linaro.org,
 	pierre-louis.bossart@linux.dev,
 	peter.ujfalusi@linux.intel.com,
 	bard.liao@intel.com
-Subject: [PATCH v3 RESEND 3/5] soundwire: Select the correct runtime for lane allocation
-Date: Mon, 14 Dec 2026 21:49:42 +0800
-Message-ID: <20261214134944.166619-4-yung-chuan.liao@linux.intel.com>
+Subject: [PATCH v3 RESEND 5/5] soundwire: stream: Fix bandwidth leak in multi-link aggregation failure
+Date: Mon, 14 Dec 2026 21:49:44 +0800
+Message-ID: <20261214134944.166619-6-yung-chuan.liao@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
 References: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
@@ -87,82 +87,161 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When multiple master runtimes exist on the same bus,
-sdw_compute_bus_params() selects the first runtime for which an
-additional lane is available. This can select an already running stream
-instead of the stream being prepared.
+From: David Lin <david.lin@intel.com>
 
-Changing that runtime's port lanes accounts for its bandwidth again.
-If preparing the new stream fails, restoring the bus parameters leaves
-the active stream's lanes inconsistent with its bandwidth reservation.
-Depreparing the active stream can then underflow the lane bandwidth and
-leave lane 0 bandwidth reserved.
+When preparing a multi-link aggregation stream, a failure on a subsequent
+link during _sdw_prepare_stream() causes the stream preparation to fail.
+However, the bandwidth allocated on the preceding successful links is never
+released, causing a cumulative bandwidth leak.
 
-Pass the current stream and prepare context to sdw_compute_bus_params()
-and restrict lane allocation to that stream's runtime during prepare.
-Skip lane allocation during deprepare, when its bandwidth reservation
-has already been released. Keep clock recomputation and the existing
-group and port filtering unchanged.
+Fix this by saving a snapshot of each bus's parameters before making any
+modifications. In case of failure, we iterate through the stream's master
+list and restore each bus to its original parameter state, ensuring an
+atomic rollback and preventing any bandwidth leaks.
+
+The lane assignments are stored in the port runtimes rather than in
+bus->params, so they are not restored with the snapshot. Reset the lanes of
+the stream to 0 during the rollback so that they match the restored
+lane_used_bandwidth. Otherwise, the stale lanes would be used by the port
+computation of other streams on the same bus. Skip this when the parameters
+were not updated, as the lanes are still valid in that case.
+
+A previous prepare can also leave a stale lane behind, because
+_sdw_deprepare_stream() resets p_rt->lane only when the lane's used
+bandwidth drops to zero. Reset the lanes of the stream being prepared in
+sdw_compute_bus_params() when no multi-lane is selected.
+
+Keep curr_bank and next_bank when restoring the snapshot. The failure may
+happen after the register bank has already been switched, and restoring the
+old values would make them differ from the hardware.
 
 Fixes: 7a30292ffa2a ("soundwire: generic_bandwidth_allocation: select data lane")
 Cc: stable@vger.kernel.org
+Signed-off-by: David Lin <david.lin@intel.com>
+Co-developed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
 Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
 Reviewed-by: Péter Ujfalusi <peter.ujfalusi@linux.intel.com>
 ---
- .../soundwire/generic_bandwidth_allocation.c  | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ drivers/soundwire/bus.h                       |  3 ++
+ .../soundwire/generic_bandwidth_allocation.c  | 14 +++++++
+ drivers/soundwire/stream.c                    | 40 +++++++++++++++++--
+ 3 files changed, 53 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
+index 44e4f5193917..476387b70472 100644
+--- a/drivers/soundwire/bus.h
++++ b/drivers/soundwire/bus.h
+@@ -155,6 +155,8 @@ struct sdw_slave_runtime {
+  *
+  * @bus: Bus handle
+  * @stream: Stream runtime handle
++ * @params_backup: Snapshot of original bus parameters saved before stream
++ * preparation, used for rollback recovery on failure.
+  * @direction: Data direction for Master
+  * @ch_count: Number of channels handled by the Master for
+  * this stream, can be zero.
+@@ -166,6 +168,7 @@ struct sdw_slave_runtime {
+ struct sdw_master_runtime {
+ 	struct sdw_bus *bus;
+ 	struct sdw_stream_runtime *stream;
++	struct sdw_bus_params params_backup;
+ 	enum sdw_data_direction direction;
+ 	unsigned int ch_count;
+ 	struct list_head slave_rt_list;
 diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
-index 1250fe21a3ff..e8e68dbe180b 100644
+index 9bacde2c67a1..214a1be6c33e 100644
 --- a/drivers/soundwire/generic_bandwidth_allocation.c
 +++ b/drivers/soundwire/generic_bandwidth_allocation.c
-@@ -536,8 +536,11 @@ static int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt
-  * sdw_compute_bus_params: Compute bus parameters
-  *
-  * @bus: SDW Bus instance
-+ * @stream: SoundWire stream being prepared or deprepared
-+ * @prepare: True when preparing, false when depreparing
-  */
--static int sdw_compute_bus_params(struct sdw_bus *bus)
-+static int sdw_compute_bus_params(struct sdw_bus *bus,
-+				  struct sdw_stream_runtime *stream, bool prepare)
- {
- 	struct sdw_master_prop *mstr_prop = &bus->prop;
- 	struct sdw_slave_prop *slave_prop;
-@@ -580,6 +583,14 @@ static int sdw_compute_bus_params(struct sdw_bus *bus)
- 			break;
- 
- 		list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
-+			/*
-+			 * Select only the current stream's runtime. Check prepare
-+			 * to avoid computing m_lane during deprepare, when the
-+			 * stream's bandwidth reservation has already been released.
-+			 */
-+			if (m_rt->stream != stream || !prepare)
-+				continue;
-+
- 			/*
- 			 * Get the first s_rt that will be used to find the available lane that
- 			 * can be used. No need to check all Peripherals because we can't use
-@@ -627,8 +638,8 @@ static int sdw_compute_bus_params(struct sdw_bus *bus)
- 			}
- 		}
- 		/*
--		 * Set Manager lanes. Configure the last m_rt in bus->m_rt_list only since
--		 * we don't want to touch other m_rts that are already working.
-+		 * Set Manager lanes for the stream being prepared without changing
-+		 * other runtimes that are already working.
- 		 */
+@@ -656,6 +656,20 @@ static int sdw_compute_bus_params(struct sdw_bus *bus,
  		list_for_each_entry(m_p_rt, &m_rt->port_list, port_node) {
  			m_p_rt->lane = m_lane;
-@@ -665,7 +676,7 @@ int sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
+ 		}
++	} else if (prepare) {
++		/* Clear stale lane assignments when preparing on lane 0. */
++		list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
++			if (m_rt->stream != stream)
++				continue;
++
++			list_for_each_entry(m_p_rt, &m_rt->port_list, port_node)
++				m_p_rt->lane = 0;
++
++			list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node)
++				list_for_each_entry(s_p_rt, &s_rt->port_list, port_node)
++					s_p_rt->lane = 0;
++			break;
++		}
+ 	}
+ 
+ 	if (!mstr_prop->default_frame_rate || !mstr_prop->default_row)
+diff --git a/drivers/soundwire/stream.c b/drivers/soundwire/stream.c
+index a02fd71719e0..ae46f32fccf5 100644
+--- a/drivers/soundwire/stream.c
++++ b/drivers/soundwire/stream.c
+@@ -1497,21 +1497,26 @@ static int _sdw_prepare_stream(struct sdw_stream_runtime *stream,
+ 			       bool update_params)
+ {
+ 	struct sdw_master_runtime *m_rt;
++	struct sdw_slave_runtime *s_rt;
++	struct sdw_port_runtime *p_rt;
+ 	struct sdw_bus *bus;
+ 	struct sdw_master_prop *prop;
+-	struct sdw_bus_params params;
  	int ret;
  
- 	/* Computes clock frequency, frame shape and frame frequency */
--	ret = sdw_compute_bus_params(bus);
-+	ret = sdw_compute_bus_params(bus, stream, prepare);
- 	if (ret < 0)
- 		return ret;
++	/* Pre-pass: snapshot original bus parameters for all masters */
++	list_for_each_entry(m_rt, &stream->master_list, stream_node)
++		m_rt->params_backup = m_rt->bus->params;
++
+ 	/* Prepare  Master(s) and Slave(s) port(s) associated with stream */
+ 	list_for_each_entry(m_rt, &stream->master_list, stream_node) {
+ 		bus = m_rt->bus;
+ 		prop = &bus->prop;
+-		memcpy(&params, &bus->params, sizeof(params));
+ 
+ 		/* TODO: Support Asynchronous mode */
+ 		if ((prop->max_clk_freq % stream->params.rate) != 0) {
+ 			dev_err(bus->dev, "Async mode not supported\n");
+-			return -EINVAL;
++			ret = -EINVAL;
++			goto restore_params;
+ 		}
+ 
+ 		if (update_params) {
+@@ -1562,7 +1567,34 @@ static int _sdw_prepare_stream(struct sdw_stream_runtime *stream,
+ 	return ret;
+ 
+ restore_params:
+-	memcpy(&bus->params, &params, sizeof(params));
++	/*
++	 * Revert all managers to their snapshotted original parameters.
++	 * Any manager that was not modified will safely revert to its own original state.
++	 */
++	list_for_each_entry(m_rt, &stream->master_list, stream_node) {
++		enum sdw_reg_bank curr_bank = m_rt->bus->params.curr_bank;
++		enum sdw_reg_bank next_bank = m_rt->bus->params.next_bank;
++
++		m_rt->bus->params = m_rt->params_backup;
++		/* The hardware bank may already have been switched */
++		m_rt->bus->params.curr_bank = curr_bank;
++		m_rt->bus->params.next_bank = next_bank;
++
++		/*
++		 * The lane_used_bandwidth of this stream was reverted above, so clear its
++		 * lanes too; a stale lane would be used by other streams' port computation.
++		 */
++		if (!update_params)
++			continue;
++
++		list_for_each_entry(p_rt, &m_rt->port_list, port_node)
++			p_rt->lane = 0;
++
++		list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node)
++			list_for_each_entry(p_rt, &s_rt->port_list, port_node)
++				p_rt->lane = 0;
++	}
++
+ 	return ret;
+ }
  
 -- 
 2.43.0
