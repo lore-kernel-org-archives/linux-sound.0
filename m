@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246571;
-	b=ePP9DS0BniJ1+o6gsCQE0ua+wSkfF3NYFlg9N+/5/0QuSZ/Va5l/j5S+FZnvAvwf3rla
-	 y2wHB53WlLXskUsPxsnNHeJ/oHBIJndftTo5WZqHcnzOCUtw/cJbiOX/k8bWpjBhT8LkH
-	 lZ7Z2/2JlvH5CBE8lPPs9WBuuHUUUk1dQH7VlVETajvBEwMGJf2L5J1j075wX8vjH4mrW
-	 CNVO5ZEkV1/JLT1nNLmNvCCD7/7m/a6D8Au2TFSXbpg7fAkSvYguT6TFEExo7BWPOWddv
-	 chRAPxofNK5TBPt4agw8nMCy4y18oMppC5Biu+mBDZLwjp7leRCA14dEmNRy4hdCChA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-	b=ZDpNDa4/EkfSgEtKqnTmpjzRbUdIo66FhHdCC9hQFpOwRxA6ppaJK+m9PiDs9C/LJGBe
-	 3Iz60mN2nvmNFvT3mx2BxYGFGI5sLBRmnXPY7GssBRnCcYRwX9k6NPW4yT565HCxzu3+V
-	 D7wj3+Lr9ExSBvJfzTkkoCkUTFp38AYiivtO3AV8DoRYUWmnxbQA7C1X2TYJHms0Tev/0
-	 MD3FjX5IhibdZPHTdlZT4wOZwRZGW96vbXkfPzsnLhR2maWH+blFzsm7R3ilT2NMZDPH7
-	 j/98AHexzOzH8yF1U84tNcxQ9TNibunPH+YhXDh76zSIVROugkGTTDIIVVX+VAX4Zig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797246802;
+	b=ICjSv25AF0cfaLATUEjgL+LqZQSK78+gnQokN0nee06bJudXeQUFWattIbIlrXMjEoS0
+	 xG9Xv5oPAfUKYYfNyQHSBmcOrC+7xhKrrIVAULylUjmrLPeQahUI1pZ/SeFYzM2XIJm8C
+	 7rooYtlAGv5jUViDD7TAMrhaZxPJAneMBFqexnckcz0gm9t+WxRYihhCYpUlf/eMhf4q+
+	 pwFc+oDHpCs2ZegxRPB0P/RAxJEe0++KolXwGWeFluDsyDuheec7pAmJATrE8dqwSGB89
+	 BZra8sic79A2SrNMqPNUu8ivaHiCiKVeXrIjj6M2qCha9m+Fd8EvOhLFr3GWv8ZUM3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246802;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FRLpIeEmgwEulA8wrs53N/d3aJnHPIv6Ec39VTEBdBI=;
+	b=NAowH2Vljws1FXXTTYSrXpYRW8cTXEKmllTlsqbHeee53fFm3hzeul1h0zKt48Cls+Gv
+	 6yQhpG4xXFW8K+E9cpGnUQ6kb4GkhgKEdqAaKX7B6f4/X4IFDCFjyuJfibPbys4LRm/4+
+	 qxYWUeacWkUnL0C9vOrDSRz/HaZBs3kSlpyWoJyzlj78N+8RAhjecuHbFFvLuPMuoR7/V
+	 o+x0rYP5EClrXUNLosyKNzjvbQcQ/7QNY9zw7ka8kpTnj0frAiL7BisyGSIW/WdUmWgEi
+	 KeS9E6uK1FpYyni/qvwd31sJajRqS3eucgUGGjLts4LIHj1UtC6orwZueW4kIcvB7sA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6cGhjIZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECF2606A6B6;
-	Mon, 14 Dec 2026 11:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECF2606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7634A606A33F
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:13:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246571; x=1828782571;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-  b=O9FPc2bVQ8pZ5Bg6tkkPP3SKJ5OnYuDxyMsQuN12iYf9Grii7MTVyICi
-   TYo0wsfinwMyrfkwepBSbzg+UXZzZjXdaHkFJqsiWAw7ZfT+4hBep8W4E
-   2ayvD38mDY08B2JEpJWmepFzo7AdekZCmm381h4nyP+WEH8xTIX5Kf3Ch
-   vWm5o38ZwvmgmpjnQLVJoOKNygSRo82jxhUibQ8R5YJrn2QL5orfPymXD
-   sCQEdLeGYpCx6Em1xC/Gn3yphcfAvnWJxL8+xRXR4oHMn5GgNObZm6Bib
-   GvdSzdNwgEO0/adg9NCt8ITx/NfY5mJIfsIqcykNfMOCzTi8NruzgOqaa
-   A==;
-X-CSE-ConnectionGUID: ajmpJmFNSXSYPz3dSLrimA==
-X-CSE-MsgGUID: KAFnZGzIRAG54wwUmOOrQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282609"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6282609"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:29 -0800
-X-CSE-ConnectionGUID: IezxYk9wSvmrZwoAS63rAw==
-X-CSE-MsgGUID: qzhyNcHaQiapFZJsDfMcKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18332901"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:20 -0800
-Date: Mon, 14 Dec 2026 13:09:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax_OXWKbQ1Shu9C6@ashevche-desk.local>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6cGhjIZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797246802;
+	b=26A1HPQpidKpg2vXQST2iYDH5TsBeXBw3q4wJp0yPJfNNq0HseuG0cJewTh2/RVLc51m
+	 cjEs0xBEwrMAaFi/LaS0bn4upT82w/Z2C3Z5vS3dYTJYwK5DjJQcuChHvug7w5ug42xD5
+	 am8yBIeKG1PshhoMOGNVNxTk4XfwCff2NHrfVU3lyu9pK3u+SarwxyY1dvdyFU/9ZJYmx
+	 WkDEhGRUGiC+CNiQ74tYpl3WvXVyVpEgilUIuFPZgiFFtEJIutaL+kaOY3UUK5c2fe/nb
+	 cYkxcoI4m/yHBm9bVhAvRupQhKrCRA+zY8e3Z0NvKEvdAiTxdb9FW6hvirTXjTTB/4w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797246802;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FRLpIeEmgwEulA8wrs53N/d3aJnHPIv6Ec39VTEBdBI=;
+	b=y0q9mstMeZqJwRJhfkei0YfUOUpIR3mGEK0gATdiwX2WnMpGf0CNQuYy4dja6KFpBDVt
+	 pCLHqbBhO7BnebPGViAyRDMiK/C7PBJEu3vZ1EZDJztaaHS+7TDWIvL8NWtdh2od9D/L4
+	 BTHBEdiBU7ViksOwDVlVMmsaCEedXJtUQwNOfyILvWNAEi1Qdf91iaY6bck2KYkqoCPsh
+	 MDvksvI04TZzgQI3iuKoIql46RneIEh63rha8rLp6EIpGU5qW+BaxM3v1rMkOxy5A8s32
+	 vFQ/blZyrBmvf+oXz7tXRCm80Jze/XowiDzK9LwVr+v0hSrKnAY8e4IeA+FgU0NQjDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B998E1F00936;
+	Mon, 14 Dec 2026 11:13:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797246802;
+	bh=FRLpIeEmgwEulA8wrs53N/d3aJnHPIv6Ec39VTEBdBI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I6cGhjIZkPwe7FvP6u5IiUBZCPgNAPDFKeIwvu0cRZeks5JW5CmLvmAUDiR8vFrJZ
+	 jkoayUdckHdjkpJ64Ssy6gHk9+I1CsB1YNcBxcy2VcwskEejnCklH2ln67WhuG+Mi7
+	 G862olRKAlafDqmcLtaJKCtjGgXpaQrzkWmQkC/OlDohCEasiRy+d4G/VSDyiZe2O2
+	 VIjgsJgPxPPdKpqxtzKfCW+JuOQu0LbR7zlq6sZRzklI+MMX7mS4OQOpawTvkj9+MA
+	 Z0WZuMpn+v8jEjVDSy/etN6y/k2anSJNasI1c1kSIVqg7t5kBsvGzTXxDfuh4QkH2g
+	 Bd0qviFo8qpfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1669853B16;
+	Mon, 14 Dec 2026 11:13:21 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 19:13:12 +0800
+Subject: [PATCH] ALSA: usx2y: Submit the playback URB in hwdep PCM mode
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -116,43 +82,72 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-usx2y-hwdep-play-submit-v1-1-d0d465a4a1f2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEfPH2sC/3WMQQrCMBBFr1Jm7YAJpYJXEReTZDQjGkOm1ZbSu
+ 5vo2uX7vP9WUC7CCsduhcIvUXmmCmbXgY+UrowSKoPd28FY0+Oks10wvgNnzHdaUCf3kBEtDcE
+ eAnEfDNR3LnyR+Vs+nX9czRv7seWa4UgZXaHkY5v+hZsG2/YB8CZ7S6oAAAA=
+X-Change-ID: 20261214-usx2y-hwdep-play-submit-2a6d27dae4d1
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, linux-sound@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797246792; l=1580;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=9FytNNJx1g5Ckqan+aJtQCloEqKvlBbHbNHnG3WYeBA=;
+ b=wPppcJyjHuTuyWIdWthGZtoj0FAzotfKV1LBfmJbj+8wJRqzSg5SqkWFfVngtxY1l/ywy4hSl
+ Kr2LUJJUa/EBs9SBUCOU7vXkEyZ3h/6QmJK4ovOydDyJbX81ffIWvGf
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 06:49:52PM +0100, Linus Walleij wrote:
-> On Sat, Dec 12, 2026 at 11:03 AM Ethan Nelson-Moore
-> <enelsonmoore@gmail.com> wrote:
-> 
-> > The gameport is an ISA-era analog controller/joystick port which last
-> > appeared on sound cards in the early 2000s. Its analog nature causes
-> > issues with accuracy and calibration which were bothersome even in its
-> > heyday, and it is unlikely that many people are choosing to use it over
-> > a modern controller. Furthermore, gameport to USB adapters are
-> > available which do not require specialized drivers.
-> 
-> I have one of those USB adapters that I used with a Wingman Extreme
-> joystick for MAME.
-> 
-> It *still* requires very tiresome calibration every time I use it...
-> 
-> So the above seems to give the impression that a USB adapter
-> solves some problems related to "analog" joysticks, they don't
-> really, the only problem they solve is to make it a HID USB
-> device class problem.
-> 
-> But that is indeed nicer than trying to use a gameport.
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-FWIW, I have under my table my nice Intel HX Pentium-I Dual CPU machine which
-has among others floppy drive and game port :-) And yes, I just was lucky to
-buy 256Mb of RAM before the AI rush started, so I'm able to boot a new kernels
-on it.
+Commit a829dd5b3840 ("ALSA: usx2y: Coding style fixes") split the
+prepare and submit check in usx2y_usbpcm_usbframe_complete() into two
+checks. Both checks prepare the playback URB, so the URB is never
+submitted. In the hwdep PCM mode, playback then never starts. The
+playback prepare waits until a URB error stops the streams, for example
+on unplug.
 
+Submit the URB after preparing it, as the code did before that commit.
+
+Noticed during an LLM-assisted review of
+usx2y_usbpcm_usbframe_complete(). Reproduced in a userspace harness.
+Not tested on hardware.
+
+Fixes: a829dd5b3840 ("ALSA: usx2y: Coding style fixes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
+---
+ sound/usb/usx2y/usx2yhwdeppcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/usb/usx2y/usx2yhwdeppcm.c b/sound/usb/usx2y/usx2yhwdeppcm.c
+index d6f688377951..8bc4b5cac408 100644
+--- a/sound/usb/usx2y/usx2yhwdeppcm.c
++++ b/sound/usb/usx2y/usx2yhwdeppcm.c
+@@ -202,7 +202,7 @@ static int usx2y_usbpcm_usbframe_complete(struct snd_usx2y_substream *capsubs,
+ 		err = usx2y_hwdep_urb_play_prepare(playbacksubs, urb);
+ 		if (err)
+ 			return err;
+-		err = usx2y_hwdep_urb_play_prepare(playbacksubs, urb);
++		err = usx2y_urb_submit(playbacksubs, urb, frame);
+ 		if (err)
+ 			return err;
+ 	}
+
+---
+base-commit: e6dbeaf573d11043052c0ea0dbfeb47885263aef
+change-id: 20261214-usx2y-hwdep-play-submit-2a6d27dae4d1
+
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
+Maoyi Xie <maoyixie.tju@gmail.com>
 
 
