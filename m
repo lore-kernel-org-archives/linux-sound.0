@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247619;
-	b=eNCsruoBLrqJe6ZoFoCq3RBdrNza83sy8zu7cKDb5RxIfA3rPQ9VyJuRbd0k7r8dMFS3
-	 wAEaX3RAT4n1rWyEu0kjtIXH3K0mmS/iM0LbUaZEdTxDIOgxBzU5olIYdM+nN84w77zsp
-	 /3jP9SeCZrBKSR7Jc5+DGsjy5ZlR4S9sZLXcyk4EHv145eTUxC4bE1hMdSXz8eYkbNDSp
-	 ghRRh4/YnXJ8cVu0TS9nfKLpdRAwiWGhyPkB99In9c4GuhINXPNTK2T4IobKYKNGbI0ub
-	 ebhnkCprfD6DE0AEhAo1eps0fNP/XNUvtBeR2Tpdj+C2cQN01bgpY0zEvy5opUMIa6g==
+	t=1797247623;
+	b=vCQzivyhvMSxvSK2M4uXFI08Q4Gim9KTbX11fp+QaLGxOrGzI1Ytv9r4gQhV4HC15OWc
+	 kAW1UjRym06N9dCPX4SiURWtMoWwF8ACDWsjdgs82BF234dn7wCwWZ71Q9OcJXgEq4R45
+	 wBrvRJr8HoaJHM6dMIJXnWPMrGADnWyMRAXAynWk0Ji5jaRnVLmT2kGAVvD3OTnSL6oip
+	 VY67i9rarUvRVVTomup/E3TQgqhj6221C36b6b+xqnOrmEwKgrbeZIbwO97o0Ab+VJ1Jc
+	 b2er2LvR8iSUyTqzwuK/y85UPlaww2lcQGPpIfwAd3WKUQC8zGJEtIGKCxgqIgKuS8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QQPgHhKqMFrYddxDye28NSzHFeDKgFBcpKBO27Ls20A=;
-	b=ZBtAuKhVzFDr9Au3fjZHbaI/RrHLt14RARa4EIy4uBDq72F2cFbq2wi2AEVtWFvA3ie3
-	 mYOgAqStIwcUgfGxGeh9/Yi8KEu5CQTyammrQjRYgKkgyuM+J8zlduPoOcUCDyl3lmoNE
-	 5NE+Pw2r+6wjIDu8VC9NSyfb9p9gGOcBo4N4BnvtAZVQd3ZK4tdHRHnTnlYfNw1WWh0Gh
-	 fSVOD+RXBKYG6iFrRn28ifT4pdJC1741C/R+TXJArO1pqLqII4NAgOiuckNgSuKEBjB2g
-	 lkgIgzXE92gTxHQ6k0/oRJuCLyF2ceosVBnEGSUzLQ3/P9TgatdOldWkF8O95GUQf6Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GF951xTPH6rhn/zWaWXb7RdOYW4l9RLkacg4/gDBZIE=;
+	b=u8EdId2p6Y7Qfge90Ig5jSqZVOZqeuou/cKDV6DnzumBNP75tP1vDvnArd3leXn0duqX
+	 xVQe/o1X+/C2OpJZBqwX3jclLscEZApjQCY3ulV10kzWHzijNVWCOzH76brOHR2SMrOZa
+	 F/ujR2NdR8vNYgSdJjierekDBFHCHNlxdjjD23NUOUOop952cQy2Npxn/Lwx6syDKlS98
+	 XpnRQsX1hb32mzB1rxNCgUDA3tpxFX5y/SyxwAIogMay9sYVuobPZ4o5K0ERvTT/y8+0b
+	 PQIsGnC3Gp8IYsdC04UW0vvq6cR0IsHKmrzP18W2NQP+h3j8yY408auM7VBIjJYlcpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zp8EwtGc;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Lf/tzmq4";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA1D606A686
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA1D606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C9F606A682
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C9F606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zp8EwtGc
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921df18a675so30887576d6.1
-        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 03:26:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lf/tzmq4
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1471705b3a.2
+        for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 03:27:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797247618; x=1797852418; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QQPgHhKqMFrYddxDye28NSzHFeDKgFBcpKBO27Ls20A=;
-        b=Zp8EwtGcZAeub2TrPNU0jR7P4U89S6W9S7j6oqjtyq2c2Z6DqUvTRVZI4vRAIGIgtW
-         jAk8UimWq7eGlrJy7WqwPgqz0nqG2r1Rna5XJjv+qSr2yCla2VOWp2rLQtNYL+PJmBn/
-         izfrV+ds53w7TfdW7ivo1Gi9GOkbXpE/FrjDlg+lmLbPgD8hQKKfrttYcNV/FHcPCMSH
-         ai/UhegmEHggxC4dQiopiHBx0Otl1dc6L+8/5f8M+9TNMd5m7dlkhk76DipGst1bg3TE
-         gOtkTs/v5tthA4JSmLdc3T/x47q5VAB8uSYoLw0PORryoffvb8P4j22XJawSiksESq9h
-         /yuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247618; x=1797852418;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797247621; x=1797852421; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QQPgHhKqMFrYddxDye28NSzHFeDKgFBcpKBO27Ls20A=;
-        b=N+pTovtWvBvd6dTUNPfvyl7C4HmGKmGVAImac2E486wDoHCWW8ednr7NA2Oc3SNoTN
-         6Vgx7CqGKdF+NpvRJc7qoWhHqbX2UBONF8Wf2dE5QMPxjr/Hcrfd+kFNMgH7F/cw1Rvd
-         LauGiaF1gWwyg9432PtQ/sYDe18wUKUi7r3WMQrX/o1MteS86gejRYmqZ7A08XU5m7bG
-         Q/LlRKOCQzCVqbHnt6RDoqMCpguw+hE/vsgMDrD8Z52/f0kM1zyplzP5a0VH0+b8PgXR
-         aVfB1MrxFbu0YcqBsSmL4xTzFhJBQTOHdefMuQQWSbZnjnOQJFiA2O+hfysLfnE2fN3k
-         e6Ag==
-X-Forwarded-Encrypted: i=1; AL+hErHzLJbvGhRTOw2EKZjmWfVFQehogu49yUQCwWImTJ1uDf9I2MEs1DytFlnsWuIMVj4hzF673SGgbJvorg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHK5K7OLbRiKlfJq2jg+iHApkqL9a+ztJO37RnlY+sM/KJapNil
-	didqXZ4lKwKaCDO6ucg7uuxG9xdtgSWhtiU5esIM9nMqkXZcC71VRH/3JY5cMsmEipw=
-X-Gm-Gg: AZFdTZd7UEPU8orMLhcBUm4SgY2bIE4IL9YF2HTFsEOimq0pr0oAwG0SZJyq/92wVzv
-	4DhWLJmGuecfBWeZsaEQhRuZMuAEMyfOuV14vyQL1ncjTSd4j61VXoKm2GdtRcPUuBWecTp0DgV
-	ssbIUWtP1sCxG13bMiBBebd+zOhHvw0O8gYueScdW2VKPON0a2F568Km/TV7dJc9c9acjWnNc17
-	fedUwCyriWWf3cmkAUVCeky1++s+pVUjrQaVGN0YZl2MMZtXz9XMXSB9U4iv6KDlOFJnGJKcjkY
-	Zmer8HhaX74cd5V0jP/ZFjzq2/ibZOClqJosPvmHMe7rsXp/lQtMV7hDR9YAj3mlOkjU+Oi5+MQ
-	csBLuDouFkDOd2LjY/TeTcurR1XdF04DIEtCQ+87ykfuTKWQ88hO39GNrWKSkiKAumatEaOp15s
-	u0t0z4H5w6+YDSaH/4dQKVfXCPzf7DStm2Cr2cm/AnTGoY7OAnFx53lMRoSqAguHsffmcfgNpxX
-	SXvSfwe3z2nLlin7hpXY5g2vcnCxdyMWsNpufbfHqZ8RlD27qWLAufdr9kkJQa6lyCxV6vK62S0
-	ZDZFSrMqP/XpiIT5/vgYPRvyDVDgxhn+lz3bXdT6EwDbpCXgDYQ8O0KWQr/LdvShzaSRFo3JS2x
-	Rg3SwPvOuk9fBz12QDDZgPFfbzVWG7kyN1hPC7wT4zNm9WZDUn+w=
-X-Received: by 2002:a05:6214:5705:b0:921:7e67:bab8 with SMTP id 6a1803df08f44-923f5e1c3e2mr128252476d6.37.1797247617918;
-        Mon, 14 Dec 2026 03:26:57 -0800 (PST)
-Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c9b61fsm33618546d6.41.2026.12.14.03.26.56
+        bh=GF951xTPH6rhn/zWaWXb7RdOYW4l9RLkacg4/gDBZIE=;
+        b=Lf/tzmq4wd1F+bkH4+wH6xPauhDCCPh23zzg/m6lJ0BhnrLfQkVaz8pktovrYSQlGB
+         jJH+z4Ry2OH2yXH8/jTneZJcM8R+G5qTiI49BYsnL5yALQnUjVXrrrw7B/vfrB/eEFe6
+         T/TmMMLSMoHUwhggZGo4DDfRbxtSQGgRfK/74XE5mF+vH7RJcfvgjjt3t8j1Bm7oWH6B
+         Wbx0A7z9WsrO/DCF8gfdA1+IA5xpdroZzcbq7spTG9cA3/gPUeXJZJFmDepS5O4GAKId
+         zucXGeU4Q/M73fZWBxJMEaVADFJL1euJ15c/jQySyX0pxLR8HNWG6mzwCXzOkF1vxLna
+         z5HA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247621; x=1797852421;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GF951xTPH6rhn/zWaWXb7RdOYW4l9RLkacg4/gDBZIE=;
+        b=fUWpw3Mg4dX3zBG8Rsg5fKOZ7f7P5S36Aqc95Bb4XhwmutiSDjA432lFQzTmFL2a98
+         RnWJjlT1xaSz2hZ1aFi51Yx1JLQUbpd3lxfL5iQybtjKSJ//nLOnksJaNYMxebQwpISq
+         AwKfLgMd4IvY1BxBrEeu4uFurv5Rc/XCokoqc3A5pfRjaW8HZKQPZ9gov4jef4FYdrdi
+         +EdUu+GKFp3bPQVcbft/o1L7RQ5rSLJsXOjlb3YNYfYYoyx7QNWuH9VGpQrVHd5pEWrC
+         92NU92lTvI5pMhdBImfIgTdMx4yc4fU/qgl4sTjl0iWtHDXjpcnUVTyyqG0i3c4aABYR
+         HdEA==
+X-Forwarded-Encrypted: i=1; AL+hErFJX1++qPvxyCsn1+H28NUa2Uyr+Cjl6KC33JfcwsKn8G8FgjdHrxvZu5dG9H/7YaSkGQhx22iD0CzzMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1v6naKawUzBpwsvgkUhn1QdLBOf70fXDbZiDQ3rO3A6j31EoN
+	t2dInHlt6AB5dKT4OYMPMyIOqNXhAB+olR/b5rwVfNvHvayPzoDQ0zMT
+X-Gm-Gg: AZFdTZfxqi6wisLyMqEFfRHUdXWrE8r1fg/hzNNr4neFZ5X8EEXBlYNXZWczrJ7W4UH
+	QISR8Oy6wh9U8hgfH0hPvPUKsIjjNHXEK4wsGjNP/kBncrTudtmg51y9cEPt3RTOtPqCwV+IGyY
+	ddjv69UP4tytM5evT7mN06ByMASHWzZa91B5SrTkECqKOCEeQsZwzWrpknD79E7NzwEe/VZ8LdO
+	O84ZPjYw91pbSwGqZDNNYrRPZDteL60q4bV+BKEv6T9x7fzqkeUuDQXqz1wykEs+mQ8I2dHYlq2
+	kI0Xa2i+P5AvijfvL3oNudMhY1kLjWtiBodUnDWO80Sqbiicief+KebTugE7HR1gYLg7Cy/E6MH
+	ycm0JMEbjCDIvPwy8juPGLcSn053ZgrNI0i1fhQkVyCIxDk/c3LU4mCcuD8voapA6JnrbTavy3w
+	XTA0djiyj6AkgfrqLo4LuR5jOTv8auh21y1WIXqQlqYjS69PVK1DR7w344CVuV5Qx6Zn6AdCL9d
+	qRfcvdD0WAn4YaQ3GPXMaQtwCrHviRrWIyvqvgYkiIR5WC3IsFdrAmC36zAHr8s/49Awm9hA/5o
+	YQIfkYRwvoV2HMD6A6gT8aQhbkimMshPtjBIa9Z3uICmLWZA1GScfgqgxuFMPHaF0hOMsKdOL8e
+	y7Dr6272qYaWy5O9D/rLbe4mGdDPinrnrRZc0p802Ye+g
+X-Received: by 2002:a05:6a00:ba02:b0:8e0:bb65:66fc with SMTP id d2e1a72fcca58-8e981d21482mr4458827b3a.4.1797247621051;
+        Mon, 14 Dec 2026 03:27:01 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff814sm3356527b3a.8.2026.12.14.03.26.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:26:57 -0800 (PST)
-From: J Sangster <jdsangster24@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Connor McAdams <conmanx360@gmail.com>,
+        Mon, 14 Dec 2026 03:27:00 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	J Sangster <jdsangster24@gmail.com>
-Subject: [PATCH v3 0/2] ALSA: hda/ca0132: Report the front headphone jack
-Date: Mon, 14 Dec 2026 07:26:45 -0400
-Message-ID: <20261214112647.1442693-1-jdsangster24@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 1/3] ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ handlers
+Date: Mon, 14 Dec 2026 18:26:38 +0700
+Message-ID: <20261214112640.532744-2-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214112640.532744-1-phucduc.bui@gmail.com>
+References: <20261214112640.532744-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,46 +107,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Takashi,
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-here is v3 as a series, as you asked.  Patch 1 takes block_report out of
-the bitfield, so that clearing it can't undo jack_dirty.  Patch 2 is the
-ca0132 fix from v2.
+The SAI IRQ are shared, so the handlers may run while the device
+is runtime suspended, when the regmap is cache-only.
 
-The series is compile-tested on for-next, each patch on its own.  The
-ca0132 change was tested on an AE-5 Plus as v2; v3 hasn't been run on the
-card.
+Take a runtime PM reference with pm_runtime_get_if_active() in
+handler and return IRQ_NONE if the device is not active. This also
+prevents the device from suspending while a handler is running.
 
-One thing I left alone: jack_detect_update() clears jack_dirty only after
-reading the pin, so an event that comes in between can get lost there,
-too.  That's older and separate from this series.  I can send a patch for
-it if you like.
+Tested-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
+ sound/soc/rockchip/rockchip_sai.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-v2 -> v3:
-- New patch 1.
-- Patch 2: clear block_report without checking it first, and drop the
-  comment about the shared word, as patch 1 makes both unnecessary.
-- Use the Assisted-by tag.
-
-v1 -> v2:
-- Add my missing Signed-off-by.
-- Only clear block_report on a jack that has it set.
-- Add the test result.
-
-v2: https://lore.kernel.org/r/20261213164849.158186-1-jdsangster24@gmail.com
-v1: https://lore.kernel.org/r/20261212183210.3119608-1-jdsangster24@gmail.com
-
-J Sangster (2):
-  ALSA: hda: Move block_report out of the bitfield in struct
-    hda_jack_tbl
-  ALSA: hda/ca0132: Report the front headphone jack after a plug event
-
- sound/hda/codecs/ca0132.c   | 9 ++++++---
- sound/hda/common/hda_jack.h | 3 ++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
-
-
-base-commit: e6dbeaf573d11043052c0ea0dbfeb47885263aef
+diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
+index 866b68cc706c..d3f7ecb4ed92 100644
+--- a/sound/soc/rockchip/rockchip_sai.c
++++ b/sound/soc/rockchip/rockchip_sai.c
+@@ -1353,6 +1353,11 @@ static irqreturn_t rockchip_sai_isr(int irq, void *devid)
+ 	struct rk_sai_dev *sai = (struct rk_sai_dev *)devid;
+ 	struct snd_pcm_substream *substream;
+ 	u32 val;
++	int pm_ret;
++
++	pm_ret = pm_runtime_get_if_active(sai->dev);
++	if (IS_ENABLED(CONFIG_PM) && pm_ret <= 0)
++		return IRQ_NONE;
+ 
+ 	regmap_read(sai->regmap, SAI_INTSR, &val);
+ 	if (val & SAI_INTSR_TXUI_ACT) {
+@@ -1397,6 +1402,9 @@ static irqreturn_t rockchip_sai_isr(int irq, void *devid)
+ 				   SAI_INTCR_FSLOST(0));
+ 	}
+ 
++	if (pm_ret > 0)
++		pm_runtime_put(sai->dev);
++
+ 	return IRQ_HANDLED;
+ }
+ 
 -- 
-2.56.1
+2.43.0
 
