@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270887;
-	b=RBfQ4SfDgj/Qfd6Q2Pkr3DnffIcVOPlpXPxrQuatlzW0Buxf5InwqtBtfjEwEl63nr/m
-	 EhDPhMKvxdhk4BJnAPXQa3IkFc6hu3bYukLs/JNLxP5X/IrdrZrF8obIc+nqoMBw6DFaO
-	 YEVU7lIYWvvB/LouooRWAONEAE+rQ820fdWlPyw3TNdTBQ2fJCzlrMgBqvpq0r5m6PTyJ
-	 jl109yMzUm+rKT03EqjQYR6oK8yy2NWpBN1De3W7QaofK9pAVRwV/x7lsa+9c8ThqGVZx
-	 n8dDffT5AZr+RzW+QR6+cCqye7KCDBD5xUoTbTmdXVzBA5a5OtNfKjVeiYsgNf4Tbbg==
+	t=1797271071;
+	b=r7mZ9Pldl/lT4EI4NnIzX6jlkEwkb0BDATYYv8gL0KRiBFxKTto1lEFYsSWXI2cuUE2p
+	 PPTrs81dloYoQR6oxMuIz3kTlqhGsd1lIPeS1q9AEtDFSd28WLCbXQ10hSUhoYWAUEf4U
+	 DkC3+0HFO53h6nuUq35g6MsMgCjQXw8gA9nhghVtyaZEeL2KiMMpRD1Z3ApQZVEelO4UM
+	 gZ8TQpQamQNUjlzxR1yugMEw8GG6oL1SZ50hjiVr+y747rVyZalXRrWyxkhPEAm4IIA/k
+	 ZU43bJkSz+rZn8DKhnBSKazilyFzHo6QvPQfUwtBLdK/dHty/WDg9K6GnxXuAB3D05g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271071;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7Cj6tntNiHYsg8+mf82SF56qPaB6zIZmC350OODxUH0=;
-	b=3lAG5XNTvFWYkCh1QzhPMX12mYUvKDUn7sZZtH73nVnchweKhIEQ71j/HxJZon/jucPG
-	 /KS15MkGYoGx7cxWhBdDLdiKm/K4doDpICsacbc51CDSJfEGkOajxC4fTVeBrAae2GN3s
-	 WLNAmqT0Aez2SiMw682b+JpMC9vh1Tty5UQfqKTfVQ9JsLAoDqJTTMW6A3kOEMdnt7ih4
-	 mQa8tsruVj5OcTnu2o3uTayRyaks7jov2Y5DLFVefJtY19OU9zQHxqt5QZZH9Rs4mAkC4
-	 Ht06f1pI1sMwLWp4cNHQgOwCNyXdAKpHcrng7aEpwtOyg9NhFAfzhl3EZq8YaNR3K9w==
+	bh=mMYVyYxGi5N6WNFbQRCWKBoCcTWaebyUN1jh7Va4mB8=;
+	b=oSvhQiIM+s3siWlv/Z1lNMYHcGMTDC7Haej6plYV42yu7itHQEWiiQEZYCac+OASWXTo
+	 sWABaBLbgBoOqKwczVXfw5OZfSeCLTqSfKBwapQaQkNJTn5tUIlTGW2ypnmdSRPy/VnCs
+	 P+sL6tPdDjQcZ2dL8cRnso3Rdxni/aVs/qsOHzncDfk7PtQmDDzGAG3R8sbSSLZEvXrwz
+	 MZJwlHTZ73R1StLE9tx3qhHF5wauEpNutB3124g/WXeE3wO2blYwCA46zyey05Ro7+Inv
+	 wI+NzgSIbKfUiYt6i+AYr8+qVqy2htoyYlUXCqSaTyB4/z/p2q64YyzR8w18KmFGfgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ7O4V9f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhzA4WtX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86767606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 17:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE39606A31D;
+	Mon, 14 Dec 2026 17:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ7O4V9f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B8B1F01564;
-	Mon, 14 Dec 2026 17:54:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhzA4WtX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268651F00936;
+	Mon, 14 Dec 2026 17:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270887;
-	bh=7Cj6tntNiHYsg8+mf82SF56qPaB6zIZmC350OODxUH0=;
+	s=k20260515; t=1797271071;
+	bh=mMYVyYxGi5N6WNFbQRCWKBoCcTWaebyUN1jh7Va4mB8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NZ7O4V9fqz3n6zpfuokN0xhpi6UWy/GNk3DwWIQEMTAff//upo5OdvbBVWDPVHxa/
-	 /FlILjUCNkkX4kFGL82S3XM8V8BSR5pQyf3Oj3QghkN0qP4md0a8Acqkl6KOnuZCCc
-	 kYST39gsTMei0iRFxGTa5sLqVF8rH8XjabPF1JzG+OS/HkM2XUrkVC6f1+ZU7etBDR
-	 unNodSed0qKg4hb/XWQ4BLZ+1BEjmZgCXo74IBGB3eJWLD+i+TMXexkURg305ix71r
-	 SWXs9qQAqwkaDtqUrdnKi+wM2ykVO5L1qnH9BizIKfRbUyrK5/ueQ+aQp1G5v0Teap
-	 iupWn5nz+yHFg==
+	b=PhzA4WtXatDiEOjvPVFfdBZlP9nuQ6J1XC7imFZinisPjem5jYUfYSxPRvVJs7rik
+	 hhTFwo1cWcROCSan5gfyhs8hRhwRzMOtfvcMl3i67Kk1b8rIEFtoXOoPtcvhT51PaZ
+	 X2gZIQi/k/CM4DZ3D9hhyOp4G/YZtUIVuKOYqi/g4jr8u3Cmek96Nkqsqj0+JQaFJb
+	 3YKggY6vLdCdTQfIjzgJcxdi1Whrlkf5LLFaxf8Biy97I3EvZMnZTlDS5Kc6odfuQ/
+	 rHF0k5DG6Rw25ixezbY/6tU9hCbZaZsGWIa5rQ+bniLOFY09ALNyDx5/1yDGAZGq0r
+	 GEgz3Rd3XkzXA==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,66 +51,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] ASoC: stm32: spdifrx: Stop control DMA before
- disabling kclk
+Subject: Re: [PATCH] ASoC: amd: yc: free the parent IRQ before removing
+ children
 From: Mark Brown <broonie@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
+To: Lingfei Cheng <chenglingfei@foxmail.com>
+Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Amelie Delaunay <amelie.delaunay@foss.st.com>, linux-sound@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261209-for-next-v1-1-d6202f37668f@foss.st.com>
-References: <20261209-for-next-v1-1-d6202f37668f@foss.st.com>
-Date: Mon, 14 Dec 2026 17:54:41 +0000
-Message-Id: <179727088163.34690.307489530267509920.b4-review@b4>
+ Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, 
+ linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+ stable@vger.kernel.org
+In-Reply-To: <tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com>
+References: <tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com>
+Date: Mon, 14 Dec 2026 17:57:46 +0000
+Message-Id: <179727106616.34690.17902930593799479153.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1411; i=broonie@kernel.org;
- h=from:subject:message-id; bh=hO0BHr7z0gfHp5uAEw///tPSFbqcvdzGJyIj0Y5GbAE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVdJNF6yfPa+lKu/2WPfbSWu4Vl6fISqbYeopv31z00
- XtmzwGLjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExk5jNGhuk2Zs/vf/3ccl7Z
- srTTQfhdcMuxCT4SCsHxjEc7n73Mf8TIcC/BRYQpLX3u8owkV+7l11Xu6NZ8PrZclH1vK9eF9il
- MTAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=661; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=MRNs5tsIVMULMAj5KI6qpldvYNqkeQVy6IUfHyZcifg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9KRt9ZIez9q0Ky2maPKqc3uSmoVk3q74dTXJzkDu9
+ MqFcsGrO0pYGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRhn6GHxO8lpfn/zmxaIbf
+ oSlevo9nd4qvUZHs3F5h+j7r2bYP/Az/dB/4GEQ5mp+qnZP9IijR6uWro6eKZ3WKf9hWZr5xnpY
+ FFwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> The control capture path can start DMA before kclk is enabled and
-> release kclk before the transfer has stopped.
-> 
-> Enable kclk before starting control DMA. Once control DMA has started,
-> terminate it synchronously on exit path. This ensures that no transfer or
-> completion callback is still running when the driver releases kclk.
+> snd_acp6x_remove() unregisters the PDM child devices before
+> acp6x_deinit() disables the interrupt sources, and the managed IRQ is
+> released only later by devres_release_all(). An IRQ in that window
+> reaches acp6x_irq_handler(), which reads the child drvdata through
+> adata->pdev[0] as the teardown frees the data and clears the drvdata.
 
-> @@ -315,7 +315,7 @@ static int stm32_spdifrx_dma_ctrl_start(struct stm32_spdifrx_data *spdifrx)
 >  
->  static void stm32_spdifrx_dma_ctrl_stop(struct stm32_spdifrx_data *spdifrx)
->  {
-> -	dmaengine_terminate_async(spdifrx->ctrl_chan);
-> +	dmaengine_terminate_sync(spdifrx->ctrl_chan);
->  }
->  
->  static int stm32_spdifrx_start_sync(struct stm32_spdifrx_data *spdifrx)
-> @@ -464,16 +464,16 @@ static int stm32_spdifrx_get_ctrl_data(struct stm32_spdifrx_data *spdifrx)
->  	memset(spdifrx->cs, 0, SPDIFRX_CS_BYTES_NB);
->  	memset(spdifrx->ub, 0, SPDIFRX_UB_BYTES_NB);
->  
-> -	ret = stm32_spdifrx_dma_ctrl_start(spdifrx);
-> -	if (ret < 0)
-> -		return ret;
-> -
->  	ret = clk_prepare_enable(spdifrx->kclk);
->  	if (ret) {
->  		dev_err(&spdifrx->pdev->dev, "Enable kclk failed: %d\n", ret);
-> -		goto dma_stop;
-> +		return ret;
->  	}
+>  	adata = pci_get_drvdata(pci);
+> +	acp6x_disable_interrupts(adata->acp6x_base);
+> +	devm_free_irq(&pci->dev, pci->irq, adata);
 
-This is an improvement, but we're in a get() callback here so there's
-only a read lock on the control and we could have two things going
-through the function at once.
+If we're switching to devm_free_irq() in the remove function shouldn't
+we just drop the use of devm for the interrupt entirely?
 
 -- 
 Mark Brown <broonie@kernel.org>
