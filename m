@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273413;
-	b=Nc6R1wxIVpZxz2Isk+OXKSght4QVbVARWw8W3RZEW7zGWNysAzhFZW9yBhIG1CPilV/X
-	 +v2GVnO4U5WRd75WAgrdxxUhEikmlgHCCc9iaFoPBaK5VGXSkwqO3ewioiptvoWo5mvcp
-	 K7Z3a1nwRglfqYDJFn430QnqXpvl6/V9AkqlREr+iJoq1mqYFDIkMTNyTRQec6xktPVNS
-	 UdRQIobLDADaHHyEg1wXj1DTuAXeHvpoTiciwErmHkuQJFJG7NsDwXn9xbw9p6sPljDqv
-	 YJ5UMat121lsAg33xkuVy32VOESNwk4hjUcABsi96BaT1MOBgtH5jmBYAcFMcF782fA==
+	t=1797273419;
+	b=z3Utz2LCSA0R5kMz14PiqbpPJ3gk6/ztZbEjUekex7hIzwCzkqCRQBsJbRHgAUQeNe2t
+	 KkFF3UON2aNkP6WO7JnZzAkVwJu2E5hH3kYTszer8ZQNBOmSgUhvFxiHLD69/9dpe5tG5
+	 //mKtwB2FU64YivBxto1L3wGKEme1IW0aiIv6kDNamJHNHsFLTS3qUZacpa9Y6deIyh0y
+	 4lCknWFZMmocq1h1t2hcipcAda2riFomJ5LOy1YNVQvIeKQZmvKZ5qMvzPvSbAiuPXQrK
+	 1ZuUNfL6B7K+LpLFXPFEskXFYkiumhx91LDDNwuSsuoJDy8hpp3KP62gyNsuQaLOU8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273419;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UzVNKEtGcEbbc/7lpLSo+VonUTtLwED08rTFSYKn0nE=;
-	b=KVpkMQqMW/e7FNaZdJqIsBpyv+ZV5zvJMM07P9a691vac+7kld3VtmG4WHNwNPvIe61r
-	 0GeDy66Lnn3AqVNhg/9/WdFL/cDGt/v0sqZrAH5qVPJIpDVwoFhtyNkADx8a2sPaUwduA
-	 Q+nEyoYyzVVq5cUgf6oRehq00XNdbhyv86g7RXNjY4bUX5UoIOaHomGhYVgzC0/T/IQ2i
-	 NvcjwUsAQU9anIEtvl1cJ0QCgtr4FRPNFxHuMUQlXOGqKbNPLvDIc7/Stgs0cIwegptMa
-	 yl62WbogmrRUI/StjqCvQZVJZbMYp1JPP9BEaA0+XHrMdMLrE7O177Iu4XS2QeyQGJw==
+	bh=UEOEdPiUxSCLV+6/PvuOzB8+GsPUwlBp2MVh8hzpays=;
+	b=pKv507cnBpER4MqWCFy8J0mcj5wDwlp6cQRPOw9xYkEHmE1BHCqXNBBEmsGMdfqLm2WW
+	 2L3FqAY6au8MO9M1wuj9x+cscIwHQIcKxSsliqgnpjBg8a5Wfyls0q+AHJ3EmcMFHbT/G
+	 1uvotFv7BdgQgVEtSQEEIaDoOGE+hVsdGSuiQi5bOQhYk+BtGd3M9XfBjQHftE/fwjq2+
+	 juZbqXrmHbccgNZeEd6za1Bsam/zEXVF7EscMrkg/1gMtpr7pqfDjycE7zoa5QdpGpIkX
+	 QAj9xYsV3mOXDVmfzv1X0GcorUpdcvd41S3X1BCZTjLAa/jqXqHY4ZpwjgZq3tr/1Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRkkEqCF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6n8GbxU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24F5606A322
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A035A606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRkkEqCF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DFC1F00936;
-	Mon, 14 Dec 2026 18:36:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6n8GbxU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6536E1F01564;
+	Mon, 14 Dec 2026 18:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273413;
-	bh=UzVNKEtGcEbbc/7lpLSo+VonUTtLwED08rTFSYKn0nE=;
+	s=k20260515; t=1797273419;
+	bh=UEOEdPiUxSCLV+6/PvuOzB8+GsPUwlBp2MVh8hzpays=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IRkkEqCFi3U+dggLwxIShZQ37Q9quRwJkHLkSaHF1INC/+xMk/4dyb62V3vZK6zjw
-	 hQJpgyvSsjMHwEePdBUIjQnn4355ymzzpd+FjtOdsHQmqgKaBlhqvuutAax3bR9Boj
-	 arwk8qZ/qkMBMMOSafXNfGOJowMBLtuWhZA+tD9p5RIJw14pRB0KbGR1+cWfx3CCgF
-	 c+w0uJAvi/nsOBu4ANK20FCbdGbdGkvap9fMuizHh4N8XBcKH7SjwGcYg9nVMtxJZT
-	 ptiyoG6CV1JOht8aAa6+Iz8wGStEkX+wTsKxC8r6HesdwUSmZg+Ke43+RcT8CzxS8+
-	 yJ2VSA4KX8EdA==
-Message-ID: <sashiko-outbox-269259@kernel.org>
+	b=D6n8GbxUFBTgA0eX4ll1aIUC6rxDl8AInRinDpZ2j0ijXfJ1jVQLNl3qghvB5vImJ
+	 ei42WpoGADX/SuHzpgfDnQimNkXr5c8wHX92oPXZ3McbkkgfU692wMKbWDEu6JkesJ
+	 MTdNFGVBVDnqLSkhlertr+9PObWJ6ZPamEKeNk9JpRWcmDlIvh2PLL2imxdFLkZoJU
+	 sn/rnmFXmWsPhw0y4aN7is0bKOiRPTkUjjawZ3XHtk/WZWOrb7mAmuK003GLPbEqJN
+	 FaAt8AV4WtL/MUdPQO3sSnb4ixRmxW4yQcV+ekzy3Wrvf1zUmeyiepLsdWcgEr43/e
+	 t4G/gtHLW+QVQ==
+Message-ID: <sashiko-outbox-269261@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 08/13] ALSA: jockey3: Report a stalled stream
+Subject: Re: [PATCH v6 07/13] ALSA: jockey3: Coalesce several packets into
+ one URB
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frank van de Pol" <fvdpol@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214182100.412414-9-fvdpol@gmail.com>
+In-Reply-To: <20261214182100.412414-8-fvdpol@gmail.com>
 References: <20261214182100.412414-1-fvdpol@gmail.com>
- <20261214182100.412414-9-fvdpol@gmail.com>
+ <20261214182100.412414-8-fvdpol@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,166 +61,276 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:36:52 +0000
+Date: Mon, 14 Dec 2026 18:36:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] ALSA: jockey3: jockey3_pcm_trigger() starts stream into
-  stalled URB ring
-- [Medium] ALSA: jockey3: XRUN recovery after URB give-up hangs on dead
-  ring
-- [Medium] ALSA: jockey3: timeout in jockey3_pcm_sync_stop() risks
-  runtime UAF
-- [Low] ALSA: jockey3: jockey3_stall_check() clears stalled after URB
-  give-up
+- [High] ALSA: jockey3: live playback N change causes 8x drain XRUNs and
+  stalls
+- [Medium] ALSA: jockey3: lowering capture N drops frames in
+  jockey3_capture_callback()
+- [Medium] ALSA: jockey3: coalescing at fixed N_URBS inflates playback
+  latency 8x
+- [Medium] ALSA: jockey3: 8x IRQ-off spinlock hold and idle memset under
+  lock
+- [Low] ALSA: jockey3: unused write-only n_shift field in
+  jockey3_pcm_urb_stream
+- [Low] ALSA: jockey3: signed %d format used for u32 urb->actual_length
 --
 
-commit 53e53cd711e2afce3689941e64f9cf1137758998
+commit e7ab24bdcc7b4a7c5d0c89504a95a6740dd7c505
 Author: Frank van de Pol <fvdpol@gmail.com>
 
-ALSA: jockey3: Report a stalled stream
+ALSA: jockey3: Coalesce several packets into one URB
 
-This commit adds a delayed work item that checks once a second whether each
-PCM direction has completed at least one URB with data, reporting an xrun
-and failing .prepare with -EIO while a direction is stalled.
+This commit coalesces up to eight 512-byte Ploytec packets into each
+playback and capture bulk URB.  .hw_params chooses the packet count per
+direction from the requested period size, and each URB adopts the new
+transfer length at its next resubmission without tearing down the ring.
 
 > diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-> index f4563a824775c..9abe6654fa87f 100644
+> index 8c205cb02c234..f4563a824775c 100644
 > --- a/sound/usb/jockey3/jockey3.c
 > +++ b/sound/usb/jockey3/jockey3.c
 
 [ ... ]
 
-> @@ -951,6 +977,85 @@ static void jockey3_midi_in_callback(struct urb *urb)
+> @@ -145,6 +147,36 @@ MODULE_PARM_DESC(enable, "Enable " CARD_NAME " sound=
+card.");
+> =20
+>  #define JOCKEY3_N_URBS 8
+> =20
+> +/*
+> + * Maximum Ploytec packets per URB ("N"), per direction. Several packets=
+ are
+> + * coalesced into one USB bulk transfer to cut the completion-interrupt =
+rate
+> + * (rationale and measurements in re/streaming_overhead.md).
 
 [ ... ]
 
-> +static void jockey3_stall_check(struct jockey3_chip *chip,
-> +				struct jockey3_pcm_urb_stream *urb_stream, const char *type)
-> +{
-> +	bool stalled, was_stalled, gave_up;
+> +#define JOCKEY3_PLAYBACK_N	8
+> +#define JOCKEY3_CAPTURE_N	8
 > +
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		gave_up =3D urb_stream->consec_errors >=3D JOCKEY3_MAX_URB_ERRORS;
-> +		was_stalled =3D urb_stream->stalled;
-> +		stalled =3D urb_stream->completions =3D=3D urb_stream->completions_see=
-n;
-> +		urb_stream->completions_seen =3D urb_stream->completions;
-> +		urb_stream->stalled =3D stalled;
-> +	}
-> +
-> +	if (stalled =3D=3D was_stalled || (stalled && gave_up))
-> +		return;
-> +
-> +	if (!stalled) {
-> +		dev_info(&chip->intf0->dev, "%s stream is completing URBs again\n", ty=
-pe);
-> +		return;
-> +	}
-
-[Severity: Low]
-Can this clear urb_stream->stalled and log a recovery message after the
-direction has permanently given up?
-
-If an already-stalled direction completes one valid URB and then suffers
-JOCKEY3_MAX_URB_ERRORS consecutive errors within the same poll interval,
-completions differs from completions_seen, so stalled evaluates to false
-while gave_up is true.  That logs that the stream is completing URBs again
-and reopens jockey3_pcm_prepare() for a full second on a dead ring.
-
-Incorporating gave_up into stalled (stalled =3D gave_up || ...) would keep
-the direction marked stalled.
-
-> +	dev_err(&chip->intf0->dev,
-> +		"%s stream stalled: no URB completed for at least %u ms\n",
-> +		type, JOCKEY3_STALL_POLL_MS);
-> +	jockey3_report_xrun(urb_stream);
-> +}
+> +#define JOCKEY3_PLAYBACK_XFER_SIZE	(JOCKEY3_PLAYBACK_N * PLOYTEC_PKT_SIZ=
+E)
+> +#define JOCKEY3_CAPTURE_XFER_SIZE	(JOCKEY3_CAPTURE_N * PLOYTEC_PKT_SIZE)
 
 [Severity: Medium]
-Can calling jockey3_report_xrun() from preemptible workqueue context cause
-a use-after-free on substream->runtime?
+Does keeping JOCKEY3_N_URBS at 8 while coalescing up to 8 packets per URB
+inflate steady-state playback latency by 8x?
 
-jockey3_stall_work() runs on system_percpu_wq in preemptible context.  In
-jockey3_report_xrun(), urb_stream->lock is dropped before calling
-snd_pcm_stop_xrun(), relying on urb_stream->callbacks_active to hold off
-teardown.  However, jockey3_pcm_sync_stop() waits with
-wait_event_lock_irq_timeout() for 1000 ms and returns 0 on timeout even
-when callbacks_active is still non-zero:
-
-kworker                           CPU1
-jockey3_stall_check()
-  jockey3_report_xrun()
-    callbacks_active++
-    unlock(&urb_stream->lock)
-    [preempted > 1000 ms]
-                                  snd_pcm_release_substream()
-                                    snd_pcm_sync_stop()
-                                      jockey3_pcm_sync_stop()
-                                        /* 1000 ms timeout, returns 0 */
-                                    snd_pcm_detach_substream()
-                                      substream->runtime =3D NULL
-                                      kfree(runtime)
-    snd_pcm_stop_xrun(substream)
-      snd_pcm_running(substream)  <-- use-after-free / NULL deref
-
-snd_pcm_detach_substream() clears and frees runtime without holding
-pcm_stream_lock, so snd_pcm_stop_xrun() is not serialized against it.
-Because nothing inside the callbacks_active safe zone sleeps or waits on
-teardown, jockey3_pcm_sync_stop() can wait unconditionally with
-wait_event_lock_irq().
+With JOCKEY3_PLAYBACK_N at 8, any playback stream with period_size >=3D 80
+frames (including low-latency 96- or 128-frame periods) selects n_pkts =3D =
+8.
+Because all 8 playback URBs are pre-filled and queued serially on EP 0x05,
+the USB ring now buffers 640 frames (14.51 ms at 44.1 kHz) instead of 80
+frames (1.81 ms).  jockey3_pcm_pointer() does not report this buffering via
+runtime->delay either, leaving 14.51 ms of playback latency hidden from
+userspace audio servers.
 
 [ ... ]
 
-> @@ -1376,6 +1498,10 @@ static int jockey3_pcm_prepare(struct snd_pcm_subs=
-tream *substream)
->  		return -ENODEV;
+> @@ -173,6 +206,12 @@ MODULE_PARM_DESC(enable, "Enable " CARD_NAME " sound=
+card.");
+>   *	successful completion while below JOCKEY3_MAX_URB_ERRORS, and by
+>   *	jockey3_start_urbs(). Once it reaches the limit the direction has giv=
+en
+>   *	up: no URB of it is resubmitted, successful or not, until the next st=
+art.
+> + * @n_shift: log2 of the Ploytec packets per URB ("N") the next resubmis=
+sion
+> + *	will carry, in [0, 3]; @lock. Set by jockey3_pcm_hw_params() from the
+> + *	period size and reset to the default by jockey3_pcm_close(), so an id=
+le
+> + *	direction never runs at a stale N. Each URB picks the value up at its
+> + *	next resubmission; see JOCKEY3_PLAYBACK_N.
+> + * @n_pkts: 1 << @n_shift, mirrored for loop bounds; @lock
+>   */
+>  struct jockey3_pcm_urb_stream {
+>  	struct snd_pcm_substream *substream;
+> @@ -188,6 +227,8 @@ struct jockey3_pcm_urb_stream {
+>  	wait_queue_head_t drain_wait;
+>  	bool stopping;
+>  	unsigned int consec_errors;
+> +	u8 n_shift;
+> +	u8 n_pkts;
+>  };
+
+[Severity: Low]
+Is urb_stream->n_shift ever read anywhere?
+
+It is initialized in jockey3_probe() and updated via WRITE_ONCE() in
+jockey3_pcm_set_n() and jockey3_pcm_close(), while all consumers read
+urb_stream->n_pkts directly.  Keeping n_shift local to jockey3_pcm_set_n()
+would drop the dead field and avoid maintaining the hardcoded [0, 3] range
+in the kernel-doc comment.
+
+[ ... ]
+
+> +		} else if (unlikely(urb->actual_length % PLOYTEC_PKT_SIZE)) {
+> +			/*
+> +			 * A short trailing partial packet: use the
+> +			 * complete ones and drop the rest, but this should
+> +			 * not happen on firmware behaving as described above
+> +			 * -- log it once so a change in device behavior is
+> +			 * visible instead of silently discarded audio.
+> +			 */
+> +			dev_warn_once(&chip->intf0->dev,
+> +				      "Capture URB length %d not a multiple of %d, using %d packet(s=
+)\n",
+> +				      urb->actual_length, PLOYTEC_PKT_SIZE, n_pkts);
+> +		}
+
+[Severity: Low]
+Should this format urb->actual_length with %u instead of %d?  struct urb
+defines actual_length as u32 (the dev_err_ratelimited() just above has the
+same mismatch).
+
+[ ... ]
+
+> @@ -632,7 +695,21 @@ static void jockey3_capture_callback(struct urb *urb)
+>  			active =3D true;
+>  			substream =3D urb_stream->substream;
 > =20
->  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		/* Nothing would move its data; see jockey3_stall_check() */
-> +		if (urb_stream->stalled)
-> +			return -EIO;
+> -			period_elapsed =3D jockey3_process_in_packet(chip, urb->transfer_buff=
+er);
+> +			/*
+> +			 * No more than the N this direction runs at now. A URB
+> +			 * still in flight from before jockey3_pcm_set_n() lowered
+> +			 * N carries more packets than a period may hold: taking
+> +			 * them all could cross several period boundaries, which
+> +			 * the OR'd period_elapsed reports as one, or wrap a
+> +			 * buffer smaller than the URB within one callback. Only
+> +			 * the first few completions of a stream at a lower N are
+> +			 * affected, and they lose the excess.
+> +			 */
+> +			n_pkts =3D min_t(int, n_pkts, urb_stream->n_pkts);
 > +
->  		urb_stream->dma_off =3D 0;
->  		urb_stream->period_off =3D 0;
+> +			for (sp =3D 0; sp < n_pkts; sp++)
+> +				period_elapsed |=3D jockey3_process_in_packet(chip,
+> +					urb->transfer_buffer + sp * PLOYTEC_PKT_SIZE);
+>  		}
 >  	}
 
 [Severity: Medium]
-Can a substream that was prepared before a stall still be started into a
-stalled URB ring?
+Does clamping n_pkts here cause a silent frame-loss regression on every
+low-latency capture start?
 
-If the direction stalls while a substream is in SNDRV_PCM_STATE_PREPARED
-(for example while prefilling a playback buffer before start_threshold),
-jockey3_stall_check() sets urb_stream->stalled =3D true, and
-jockey3_report_xrun() does nothing because urb_stream->running is false.
+jockey3_probe() and jockey3_pcm_close() always arm the idle capture ring at
+JOCKEY3_CAPTURE_N (8), so all 8 in-flight URBs carry 8 packets (64 frames)
+when userspace opens capture with period_size < 64 frames.  Because
+jockey3_pcm_set_n() lowers urb_stream->n_pkts without draining the ring,
+the first up to 8 completions silently discard up to 7 trailing packets per
+URB (up to 448 of 512 frames over 11.61 ms at N=3D1) and slow period wakeups
+by up to 8x.
 
-When userspace later starts the stream, jockey3_pcm_trigger() checks
-jockey3_is_disconnected() under urb_stream->lock but not
-urb_stream->stalled, so it sets running =3D true.  Later stall ticks then
-see stalled =3D=3D was_stalled and skip jockey3_report_xrun(), leaving the
-stream stuck until the ALSA core times out.
+[ ... ]
 
-Re-checking urb_stream->stalled and returning -EIO on
-SNDRV_PCM_TRIGGER_START would close this window.
+>  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
+> +		submit_pkts =3D urb_stream->n_pkts;
+> +
+>  		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
+>  			urb_stream->consec_errors =3D 0;
+> =20
+> @@ -737,9 +835,12 @@ static void jockey3_playback_callback(struct urb *ur=
+b)
+>  			active =3D true;
+>  			substream =3D urb_stream->substream;
+> =20
+> -			period_elapsed =3D jockey3_process_out_packet(chip, buf);
+> +			for (sp =3D 0; sp < submit_pkts; sp++)
+> +				period_elapsed |=3D jockey3_process_out_packet(chip,
+> +					buf + sp * PLOYTEC_PKT_SIZE);
+>  		} else {
+> -			jockey3_silence_out_packet(buf);
+> +			for (sp =3D 0; sp < submit_pkts; sp++)
+> +				jockey3_silence_out_packet(buf + sp * PLOYTEC_PKT_SIZE);
+>  		}
+>  	}
 
 [Severity: Medium]
-Can immediate xrun recovery after JOCKEY3_MAX_URB_ERRORS restart a
-substream into a permanently stopped URB ring?
+Can running up to 8 packets of codec work and idle silence memset inside
+spinlock_irqsave(&urb_stream->lock) degrade interrupt latency and lock
+contention?
 
-When a direction hits JOCKEY3_MAX_URB_ERRORS, jockey3_urb_error_give_up()
-stops resubmitting URBs and calls jockey3_report_xrun(), but does not set
-urb_stream->stalled.  If a valid URB completed earlier in the current poll
-interval, urb_stream->stalled remains false for up to two poll intervals
-while userspace runs snd_pcm_prepare() and starts the stream again.
+Based on the armhf benchmarks in ploytec_codec.c, encoding 80 playback
+frames now holds local IRQs off for ~28.7 us, and the matching loop in
+jockey3_capture_callback() holds them off for ~48.8 us across 64 frames,
+increasing contention with jockey3_pcm_pointer() and jockey3_pcm_trigger().
+In addition, the idle else branch memsets 3840 bytes of the callback-owned
+URB buffer under urb_stream->lock at ~551 Hz even though the MIDI/sync loop
+immediately below writes to buf without holding the lock; moving the
+silence loop outside the lock conditioned on !active would avoid that
+IRQ-off memset.
 
-When jockey3_stall_check() later sets stalled =3D true, the
-(stalled && gave_up) check suppresses jockey3_report_xrun(), leaving the
-recovered stream stuck in running state until the ALSA core times out.
+[ ... ]
 
-Checking urb_stream->consec_errors >=3D JOCKEY3_MAX_URB_ERRORS in prepare
-and trigger (or setting stalled =3D true when crossing the error limit)
-would prevent starting into a dead ring.
+> +/**
+> + * jockey3_pcm_set_n() - choose and arm this direction's packets per URB
+> + * @chip: driver state
+> + * @substream: the substream hw_params was just called for
+> + * @hw_params: the negotiated parameters
+> + *
+> + * Chooses how many Ploytec packets each USB bulk URB on this direction
+> + * carries, called "N" below for brevity: the largest power of two with
+> + * N * pkt_bytes <=3D period_bytes. A big period gets the full coalescing
+> + * saving, a tiny one falls back to N=3D1 automatically via .period_byte=
+s_min.
+> + * Takes effect without tearing the URB ring down (see JOCKEY3_PLAYBACK_=
+N for
+> + * why that is possible): each URB on this direction picks up the new N =
+at its
+> + * own next resubmission, so the ring turns over onto it within at most
+> + * JOCKEY3_N_URBS completions. Until it has, jockey3_capture_callback() =
+takes no
+> + * more than the new N packets from each URB.
+> + */
+> +static void jockey3_pcm_set_n(struct jockey3_chip *chip, struct snd_pcm_=
+substream *substream,
+> +			      struct snd_pcm_hw_params *hw_params)
+> +{
+> +	struct jockey3_pcm_urb_stream *urb_stream =3D
+> +		jockey3_get_pcm_urb_stream(chip, substream->stream);
+> +	unsigned int period_bytes =3D params_period_bytes(hw_params);
+> +	bool is_playback =3D substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK;
+> +	unsigned int pkt_bytes =3D is_playback ?
+> +		PLOYTEC_PLAYBACK_FRAMES * PLOYTEC_PLAYBACK_PCM_FRAME_SIZE :
+> +		PLOYTEC_CAPTURE_FRAMES * PLOYTEC_CAPTURE_PCM_FRAME_SIZE;
+> +	unsigned int max_n =3D is_playback ? JOCKEY3_PLAYBACK_N : JOCKEY3_CAPTU=
+RE_N;
+> +	unsigned int n =3D max(period_bytes / pkt_bytes, 1U);
+> +	u8 n_shift =3D clamp_t(u8, ilog2(n), 0, ilog2(max_n));
+> +
+> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
+> +		WRITE_ONCE(urb_stream->n_shift, n_shift);
+> +		WRITE_ONCE(urb_stream->n_pkts, 1 << n_shift);
+> +	}
+> +
+> +	dev_dbg(&chip->intf0->dev, "hw_params: %s using %u packet(s)/URB (perio=
+d_bytes=3D%u)\n",
+> +		is_playback ? "playback" : "capture", 1U << n_shift, period_bytes);
+> +}
+
+[Severity: High]
+Can changing playback n_pkts live here trigger immediate playback XRUNs
+when N increases and startup stalls when N decreases?
+
+Each in-flight playback URB completes at the hardware cadence of the length
+it was submitted with, not the new n_pkts.  If hw_params increases playback
+from N=3D1 to N=3D8 while 1-packet URBs are still queued (for example on a
+same-rate reconfiguration or a reopen within 1.81 ms of close), each
+retiring 1-packet URB still completes every 10 frames (0.227 ms), but
+jockey3_playback_callback() pulls 8 packets (80 frames) per completion from
+runtime->dma_area.  That drains 640 frames in 1.81 ms (8x real time) and
+triggers an immediate -EPIPE XRUN in snd_pcm_update_state() for any valid
+buffer smaller than 640 frames (such as 2 periods of 128 or 256 frames).
+
+Conversely, when a small-period stream lowers playback N from the idle
+default of 8, 8 already-queued N=3D8 silence URBs (14.51 ms) remain ahead in
+the host controller, delaying audio output by 14.51 ms and pacing period
+wakeups at N/8 speed until they drain.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182100.4124=
-14-1-fvdpol@gmail.com?part=3D8
+14-1-fvdpol@gmail.com?part=3D7
