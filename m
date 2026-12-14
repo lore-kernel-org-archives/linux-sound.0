@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248418;
-	b=uj66OXhkVjSaoKPcUqHdH96QuAerD9oFbtzql57ITKKBGRuLAQMsNRsAxAgiJUKxYH7l
-	 p3wMln1AxbPNrKE5EMzaugGACFCYxqtRED9XDp41gzvDIfm+w4ylOP/AJUfH5QfrUFhh/
-	 87oY7Zbd+hEQDaMdU+oSg+r8J5m8DCnWLL0XqeZSGtqPuqsKVNtNVbnl0MvFZU6hjnRp0
-	 kO3UeTrVHOHDN8G1bwg+tykk02f0A6fECqt8LasfBQRL9uW+uSQDN7HwQfD6+8Gi+ACwZ
-	 oR1/1zdQIAdkCyeCEbXmLoRYBrDP+zYxBn/vMMDh14+z9BYXMYcRVz4xndKscNBdXBg==
+	t=1797248420;
+	b=3D4em00Ah3aj5CCx5DNSyJzQXFLO6fjBs/Ikm69Er024aSk00Ht7bGeuvhFGZQ9gOweS
+	 tlWQ75nUn+J52DmOYzmMhWiZIGxbiq5UzbPcWONdatd1ahJTKv4a0ZmcZ3qHFpmDN5/h5
+	 xc68KUiM6oUBpdaRc+d1/c42ZkKEihFdRo9EU9ZkllAKsxw6QZIgqExITXbUmdFDBssEN
+	 NTbHxcnDF7G1SZm3qBjql0fwBOQIPZuQ0yYyeypjb2sVATmvqBqNNW+fIHTSHiegjQUCu
+	 Ch6XxMDNR78k1WsUjLlQqSuY7N8cgYAUtf8LryitnzeftrVdGaALHgDRXNMa3XjrfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248418;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=weisX++V4+ggew7Lb6q/0cAgiB57o9F1eP6tqmYN+7o=;
-	b=Ok9JzuOSUBii1zXLjxWp60MKt7W26JZ+mfQv9BCVrgxhkZrfjJfTH2AnKU8hXBw+PocP
-	 HqetHRxJjqS2j39grfow69szlDGsegVc+0WVrGQg3mCqXa+y3Zr+kWz3oYlrN+Vao5PJW
-	 OHmrdiJcZNRNnxO/A+u+c3/6NZWEX9ytQBu4gpZ2D1FWFvs55Ej8zUdRsacyTKScZqGoU
-	 rrQcpjlvKN9ua4a9K0QPaXl1//J4tdESiwL5kkBM+yRvkWth6MqDCvS60JzqVfJl9dQyT
-	 5d19ihACJMmxNAbyn2Paf3nGOUGd+KyFMMn0mRovzb9GEJ3Kp22EchtAkUlaGS6zvfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248420;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=;
+	b=RT2eeOtfAYymUjo3tqkOpJQHJAhbWQjfxDth8sysmZl7HXekxonj6/rmTp79Cil/jD23
+	 E6fEd8DqnZvCujYvzS96Qt/Elc8GJXV2kBpXQl5NTlVc7s8IZ2DnF8zZVrSQSlLjrWOK/
+	 odk1hdkPVMI24cYYgZ0sftzDhG5qjdxQAtZRmvK3zINJH5HvLfRXynmH7IC3jyF6CmOTf
+	 ueEVvvHLuywjrsuIhj9WGIL0NMqyo2Y59KSsLb/8mTVsxm6jnN28HCqQV8tKQK+LQSeCK
+	 VtRVhUQtMY8E1IpasU4GRAdu6AgvldLhENJGC2xRw+HhGJFJmmY5yNNT1e+iLgbBsng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEN1qpN1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVZ0If3h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A38606A327
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E536606A327;
+	Mon, 14 Dec 2026 11:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEN1qpN1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62F551F01563;
-	Mon, 14 Dec 2026 11:40:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVZ0If3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8180F1F00936;
+	Mon, 14 Dec 2026 11:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248418;
-	bh=weisX++V4+ggew7Lb6q/0cAgiB57o9F1eP6tqmYN+7o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aEN1qpN1k6uLfb2rz5edh9J+ZEM2rZlZ6jXxX6Q0uKhpC4tNKAWJfdTYY5JSiV0rO
-	 tPpU3grRM11Hwb+6PeQxqCDoLi1ydSQ0b/RTPD3rarx+/oFmfB41SiIetXu4ToXUYB
-	 X2jWvVnw0xYYdjLdFvyY4kfoaIAY0lJNQJnpFlUXFrSCgElRMC4UWHnVYMdFIwqaCA
-	 zqIR83CrN2ypCfhl1fubnbuX0rV4ETv9LMSsKCIeZv6ry0UoBWgPmvOj3Lgl3ItuDY
-	 Ar4B4aAPlIrOtG77aLVYV5xlpfDLJ9AISgX//CG/BaLndEaDLvRNEWO9eyYVSY0q5Z
-	 FisOfxDafhphg==
-Message-ID: <sashiko-outbox-268456@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ASoC: rockchip: rockchip_sai: Hold a runtime PM
- reference in IRQ handlers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214112640.532744-2-phucduc.bui@gmail.com>
-References: <20261214112640.532744-1-phucduc.bui@gmail.com>
- <20261214112640.532744-2-phucduc.bui@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797248419;
+	bh=HZI6cI7YJczVvq6744zoa0xXd2CHQa7I1IlcV03LwIw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NVZ0If3hycUT9rqLBvgOLHaHfVLloh1uFjlqBe7lPSRQ2mmsWO9xcILM3Jx+ECEHU
+	 Rk+AAerGyRbA2Cp8Ydyif4zV6yuuwkkvgREi1dMh4b5Epsaw3hWqBsIIgOds7J0iHi
+	 amfQPa4Zk8XIhHIajckpoF3z5Of2hGTkVazPFdZmeSPiCmc530AWHvMv9McjHM7COv
+	 +SwvHbu4mNWcPJkqxCNul5NBhazFZZAH1fTAE9fXFg0JhVFzBRNbp3pa0R4Lo1zAn3
+	 WJzp3c+s0+y0E4Y2QsBOhVFlmMgEKEMSKQw4sImrPf3kz2XVtacTRFmhobdjE8LMzV
+	 jyUKB6E/vC58g==
+Date: Mon, 14 Dec 2026 11:40:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: venkat.yadlapati@yahoo.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Message-ID: <bcbf23f7-3da2-43f6-b0fc-535441217ceb@sirena.org.uk>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,78 +68,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:40:16 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3gi+vFJO46MIjYal"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
+X-Cookie: You buttered your bread, now lie in it.
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: rockchip: level-triggered fsync IRQ storm during
-  RPM_SUSPENDING
-- [Low] ASoC: rockchip: missing Fixes trailer for bug-fix commit
---
 
-commit f89dca5816e8f8c6a077b237c7c1d91074ee821e
-Author: bui duc phuc <phucduc.bui@gmail.com>
+--3gi+vFJO46MIjYal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ handlers
->
-> The SAI IRQ are shared, so the handlers may run while the device
-> is runtime suspended, when the regmap is cache-only.
->
-> Take a runtime PM reference with pm_runtime_get_if_active() in
-> handler and return IRQ_NONE if the device is not active. This also
-> prevents the device from suspending while a handler is running.
->
-> Tested-by: bui duc phuc <phucduc.bui@gmail.com>
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+On Sun, Dec 13, 2026 at 02:04:45PM +0530, Venkat Yadlapati via B4 Relay wro=
+te:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> The AFE of the MT6983 (Dimensity 9000) is close to the MT8192 one. It
+> has no audiosys reset, its bus DCM isn't controlled in infracfg, and it
+> has no infracfg audio clocks.
 
-[Severity: Low]
-This fixes a bug where the shared IRQ handler accesses registers while
-the device is runtime suspended.  Should this include:
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-  Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) dr=
-iver")
+--3gi+vFJO46MIjYal
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockc=
-hip_sai.c
-> index 866b68cc706c1..d3f7ecb4ed92d 100644
-> --- a/sound/soc/rockchip/rockchip_sai.c
-> +++ b/sound/soc/rockchip/rockchip_sai.c
-> @@ -1353,6 +1353,11 @@ static irqreturn_t rockchip_sai_isr(int irq, void =
-*devid)
->  	struct rk_sai_dev *sai =3D (struct rk_sai_dev *)devid;
->  	struct snd_pcm_substream *substream;
->  	u32 val;
-> +	int pm_ret;
-> +
-> +	pm_ret =3D pm_runtime_get_if_active(sai->dev);
-> +	if (IS_ENABLED(CONFIG_PM) && pm_ret <=3D 0)
-> +		return IRQ_NONE;
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Medium]
-Can this cause a level-triggered IRQ storm during runtime suspend in
-slave mode?
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf1ZwACgkQJNaLcl1U
+h9Bbwgf/Yx7fX5vVxY9lzJ7W6ML+jkDIAE3Nb52vNpxN5nivmBdKXr6iGf7hyh51
+kUgbtpDnCswtKJrQ0nOihlh2IUUtkGLWNxH32n6V0eznXYNaqu8ratNkGQkE/grW
+oi4U8I0mZAFCcUGQ2tQ8HTRqPIfulMtDuTwVXO396L/eQ28ptdtYo6GE3CmzX5nb
+KZ0/gfmojxNa8pv81C+f0qmONU6zPywcRynY1+rvVUrcUUc63HrWLsi8zHI/iMHp
+Cbq2wQRr2cEyIf3kIRv5K6UHVckF++72l9h3vFTonLsj0d+mLadt68+7lmGofzBE
+bly2rs5wVOhq0zXW02jfk8bZp1TVDQ==
+=VVN8
+-----END PGP SIGNATURE-----
 
-rockchip_sai_prepare() enables the fsync lost and error interrupts, which
-stay armed across stop and shutdown until rockchip_sai_runtime_suspend()
-disables them.  rpm_suspend() sets runtime_status to RPM_SUSPENDING first,
-so pm_runtime_get_if_active() returns 0 in that window:
-
-rpm_suspend()
-  __update_runtime_status(dev, RPM_SUSPENDING)
-  rpm_callback(rockchip_sai_runtime_suspend, dev)
-    <hardirq>
-      rockchip_sai_isr()
-        pm_runtime_get_if_active(sai->dev)  /* returns 0 */
-        return IRQ_NONE;  <-- level IRQ stays asserted, re-fires
-
-If an external clock provider stops FSYNC as runtime suspend begins, the
-level-triggered IRQ can preempt rockchip_sai_runtime_suspend() before it
-disables fsync detection.  Returning IRQ_NONE without clearing or masking
-it causes an IRQ storm until the IRQ core disables the shared line.
-
-Disabling fsync detection on stream stop or shutdown (and synchronizing
-in-flight IRQs before suspend) would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214112640.5327=
-44-1-phucduc.bui@gmail.com?part=3D1
+--3gi+vFJO46MIjYal--
