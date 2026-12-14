@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270871;
-	b=VydNTvLHzGxlNDDk6rjpv1TumDUJzSD8sQdgRoxdDX43uE4gmotKLAFhRo95HKK6ar9X
-	 5o0N+WqmqDo0a7eSA2gRgikZgNgSh9R9mpEfgxL7dLox7KG6BF0RSzu69OJH+LWS+xzsp
-	 zk4cwOxkPGNfTxTa71FwmbFaa4u+h9UBgB6LKCI6vKXJ4NRNyftHLpj3LNTk4v7MIEc7a
-	 x8qafpMJXlNTFiyA5SqqMtxPchSRIFucf2sdfs63O/f5n/4Ec9YLK+s0LPg3llNNtI17E
-	 zPHaVgnxsmsJuVuL6S+A3PMvnXH1DEkCTgL8vIM4JQWKdLLxp1TZKkSk+uXItIFkaoQ==
+	t=1797270887;
+	b=RBfQ4SfDgj/Qfd6Q2Pkr3DnffIcVOPlpXPxrQuatlzW0Buxf5InwqtBtfjEwEl63nr/m
+	 EhDPhMKvxdhk4BJnAPXQa3IkFc6hu3bYukLs/JNLxP5X/IrdrZrF8obIc+nqoMBw6DFaO
+	 YEVU7lIYWvvB/LouooRWAONEAE+rQ820fdWlPyw3TNdTBQ2fJCzlrMgBqvpq0r5m6PTyJ
+	 jl109yMzUm+rKT03EqjQYR6oK8yy2NWpBN1De3W7QaofK9pAVRwV/x7lsa+9c8ThqGVZx
+	 n8dDffT5AZr+RzW+QR6+cCqye7KCDBD5xUoTbTmdXVzBA5a5OtNfKjVeiYsgNf4Tbbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270871;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
-	b=5bLsHoDhr6xlF2fn+fX1FXiVJxWnVc0l5vib9P+HuSvWmC1WcU7doHRyHlbuZ5xw4954
-	 5S7VzWb+7lwYyPV3tK0kpUv2d8n14A6ps+faF379UGbjVkfE11k5bwZfpgdNDMXTswX6S
-	 cJza9qq4u7F0NTSHrJ5ios+ozCVmbKEAOgmxyiY2+pmfAM7mHKXctoJqOkMcbbj5Kmxya
-	 nQJf+okMDydZaiNUfODYp2kMDxtzt9yRHU4KuFr2gCI5z1/hOnsLjyo1q3w0VBX3AaZaF
-	 VEZPGmojySeaIMlJtt5GK0lZv94jHP4CU4dWKMWfJZSFe4YU8oBQReynRpgTjgEwz6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270887;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7Cj6tntNiHYsg8+mf82SF56qPaB6zIZmC350OODxUH0=;
+	b=3lAG5XNTvFWYkCh1QzhPMX12mYUvKDUn7sZZtH73nVnchweKhIEQ71j/HxJZon/jucPG
+	 /KS15MkGYoGx7cxWhBdDLdiKm/K4doDpICsacbc51CDSJfEGkOajxC4fTVeBrAae2GN3s
+	 WLNAmqT0Aez2SiMw682b+JpMC9vh1Tty5UQfqKTfVQ9JsLAoDqJTTMW6A3kOEMdnt7ih4
+	 mQa8tsruVj5OcTnu2o3uTayRyaks7jov2Y5DLFVefJtY19OU9zQHxqt5QZZH9Rs4mAkC4
+	 Ht06f1pI1sMwLWp4cNHQgOwCNyXdAKpHcrng7aEpwtOyg9NhFAfzhl3EZq8YaNR3K9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=empyreal.works;
-	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL;
-	arc=none smtp.remote-ip=185.70.43.99
-Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ7O4V9f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB338606A31F;
-	Mon, 14 Dec 2026 17:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB338606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86767606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 17:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=tFlYFRvL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797270859; x=1797530059;
-	bh=uNoZaU9mx5kCcQm6uPl1lWqRmVg7F6eyCyqaGP5lNes=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=tFlYFRvL9iogGejDL77TrBtd3+cKYTZA3tttGrHWn353E0nESRfo/bMmVPKXhzh+E
-	 p9W3EvSRoOhp+dIED44uJXMS7cOMIIW9aM8e5lWxf4XKxBqVk+P5Zt0vAAPBUw4Z+V
-	 yTNeVHnsPFZT5W8rwFMYUhBEM5N4A4VLj+4s/V5NNpgzBmfX7e2A/QpvRD+UVG2u+O
-	 59qNNHAwahrncwhdC60O7O23DjYVrfYrR7Ye++WNLLwC6zf85dKvYrnbB50cAPPyQo
-	 JYnvBbAXzoPRHake349qLq5VqcjIgqC9gCJ+TgsOO4Cqm6yY1ZbIzvlYiTjvmwwSse
-	 i0quQuLOQIzpw==
-Date: Mon, 14 Dec 2026 17:54:14 +0000
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: Kailang Yang <kailang@realtek.com>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] ALSA: hda/realtek: disable internal mic boost on ASUS ROG Flow Z13 GZ302
-Message-ID: <20261214-alc269-gz302-mic-boost-9a3f71d0@empyreal.works>
-Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: b06009563f2e07c3725e2132a6d07364b8793c4f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ7O4V9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B8B1F01564;
+	Mon, 14 Dec 2026 17:54:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270887;
+	bh=7Cj6tntNiHYsg8+mf82SF56qPaB6zIZmC350OODxUH0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=NZ7O4V9fqz3n6zpfuokN0xhpi6UWy/GNk3DwWIQEMTAff//upo5OdvbBVWDPVHxa/
+	 /FlILjUCNkkX4kFGL82S3XM8V8BSR5pQyf3Oj3QghkN0qP4md0a8Acqkl6KOnuZCCc
+	 kYST39gsTMei0iRFxGTa5sLqVF8rH8XjabPF1JzG+OS/HkM2XUrkVC6f1+ZU7etBDR
+	 unNodSed0qKg4hb/XWQ4BLZ+1BEjmZgCXo74IBGB3eJWLD+i+TMXexkURg305ix71r
+	 SWXs9qQAqwkaDtqUrdnKi+wM2ykVO5L1qnH9BizIKfRbUyrK5/ueQ+aQp1G5v0Teap
+	 iupWn5nz+yHFg==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,122 +49,68 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] ASoC: stm32: spdifrx: Stop control DMA before
+ disabling kclk
+From: Mark Brown <broonie@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Amelie Delaunay <amelie.delaunay@foss.st.com>, linux-sound@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261209-for-next-v1-1-d6202f37668f@foss.st.com>
+References: <20261209-for-next-v1-1-d6202f37668f@foss.st.com>
+Date: Mon, 14 Dec 2026 17:54:41 +0000
+Message-Id: <179727088163.34690.307489530267509920.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1411; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=hO0BHr7z0gfHp5uAEw///tPSFbqcvdzGJyIj0Y5GbAE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVdJNF6yfPa+lKu/2WPfbSWu4Vl6fISqbYeopv31z00
+ XtmzwGLjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExk5jNGhuk2Zs/vf/3ccl7Z
+ srTTQfhdcMuxCT4SCsHxjEc7n73Mf8TIcC/BRYQpLX3u8owkV+7l11Xu6NZ8PrZclH1vK9eF9il
+ MTAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On the ASUS ROG Flow Z13 GZ302EA (1043:1fb3) and GZ302EAC (1043:1514),
-the internal microphone pins (0x12 and 0x13) have a high baseline noise
-floor. Combining pin boost with maximum ADC gain (+60 dB total) drives
-self-noise to full-scale clipping, and each boost step adds more noise
-than the equivalent ADC gain.
+> The control capture path can start DMA before kclk is enabled and
+> release kclk before the transfer has stopped.
+> 
+> Enable kclk before starting control DMA. Once control DMA has started,
+> terminate it synchronously on exit path. This ensures that no transfer or
+> completion callback is still running when the driver releases kclk.
 
-Override the input amp capabilities on pins 0x12 and 0x13 to remove pin
-boost while chaining the existing ALC287_FIXUP_CS35L41_I2C_2 speaker
-amp quirk; the ADC still provides up to +30 dB of capture gain.
+> @@ -315,7 +315,7 @@ static int stm32_spdifrx_dma_ctrl_start(struct stm32_spdifrx_data *spdifrx)
+>  
+>  static void stm32_spdifrx_dma_ctrl_stop(struct stm32_spdifrx_data *spdifrx)
+>  {
+> -	dmaengine_terminate_async(spdifrx->ctrl_chan);
+> +	dmaengine_terminate_sync(spdifrx->ctrl_chan);
+>  }
+>  
+>  static int stm32_spdifrx_start_sync(struct stm32_spdifrx_data *spdifrx)
+> @@ -464,16 +464,16 @@ static int stm32_spdifrx_get_ctrl_data(struct stm32_spdifrx_data *spdifrx)
+>  	memset(spdifrx->cs, 0, SPDIFRX_CS_BYTES_NB);
+>  	memset(spdifrx->ub, 0, SPDIFRX_UB_BYTES_NB);
+>  
+> -	ret = stm32_spdifrx_dma_ctrl_start(spdifrx);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	ret = clk_prepare_enable(spdifrx->kclk);
+>  	if (ret) {
+>  		dev_err(&spdifrx->pdev->dev, "Enable kclk failed: %d\n", ret);
+> -		goto dma_stop;
+> +		return ret;
+>  	}
 
-Fixes: 12784ca33b62 ("ALSA: hda/realtek: Fix Asus Z13 2025 audio")
-Fixes: 59f68dc1d8df ("ALSA: hda/realtek: Add quirk for ASUS ROG Flow Z13-KJ=
-P GZ302EAC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
----
- sound/hda/codecs/realtek/alc269.c | 35 +++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+This is an improvement, but we're in a get() callback here so there's
+only a read lock on the control and we could have two things going
+through the function at once.
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/a=
-lc269.c
-index d48c1ca7d777..d8c8fa41fd73 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2628,6 +2628,30 @@ static void alc_fixup_tpt470_dock(struct hda_codec *=
-codec,
- =09}
- }
-=20
-+/* On the ASUS ROG Flow Z13 GZ302EA/GZ302EAC the internal mic noise is
-+ * already high at 0 dB. With the pin boost and the ADC gain at maximum
-+ * (+60 dB in total) the noise alone drives the signal to full scale, and
-+ * each boost step adds more noise than the same ADC gain. Remove the pin
-+ * boost from the internal mic pins; the ADC still provides up to +30 dB.
-+ */
-+static void alc294_fixup_asus_gz302_mic(struct hda_codec *codec,
-+=09=09=09=09=09const struct hda_fixup *fix,
-+=09=09=09=09=09int action)
-+{
-+=09static const hda_nid_t pins[] =3D { 0x12, 0x13 };
-+=09int i;
-+
-+=09if (action !=3D HDA_FIXUP_ACT_PRE_PROBE)
-+=09=09return;
-+
-+=09for (i =3D 0; i < ARRAY_SIZE(pins); i++)
-+=09=09snd_hda_override_amp_caps(codec, pins[i], HDA_INPUT,
-+=09=09=09=09=09  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+=09=09=09=09=09  (0x00 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+=09=09=09=09=09  (0x27 << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+=09=09=09=09=09  (0 << AC_AMPCAP_MUTE_SHIFT));
-+}
-+
- static void alc_fixup_tpt470_dacs(struct hda_codec *codec,
- =09=09=09=09  const struct hda_fixup *fix, int action)
- {
-@@ -4759,6 +4783,7 @@ enum {
- =09ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
- =09ALC287_FIXUP_TAS2781_I2C_DAC,
- =09ALC245_FIXUP_ONEXPLAYER_AMP,
-+=09ALC294_FIXUP_ASUS_GZ302_MIC,
- };
-=20
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -7731,6 +7756,12 @@ static const struct hda_fixup alc269_fixups[] =3D {
- =09=09.type =3D HDA_FIXUP_FUNC,
- =09=09.v.func =3D alc245_fixup_onexplayer_amp,
- =09},
-+=09[ALC294_FIXUP_ASUS_GZ302_MIC] =3D {
-+=09=09.type =3D HDA_FIXUP_FUNC,
-+=09=09.v.func =3D alc294_fixup_asus_gz302_mic,
-+=09=09.chained =3D true,
-+=09=09.chain_id =3D ALC287_FIXUP_CS35L41_I2C_2,
-+=09},
- };
-=20
- static const struct hda_quirk alc269_fixup_tbl[] =3D {
-@@ -8467,7 +8498,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x1043, 0x14e3, "ASUS G513PI/PU/PV", ALC287_FIXUP_CS35L41=
-_I2C_2),
- =09SND_PCI_QUIRK(0x1043, 0x14f2, "ASUS VivoBook X515JA", ALC256_FIXUP_ASUS=
-_MIC_NO_PRESENCE),
- =09SND_PCI_QUIRK(0x1043, 0x1503, "ASUS G733PY/PZ/PZV/PYV", ALC287_FIXUP_CS=
-35L41_I2C_2),
--=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC287_FIXU=
-P_CS35L41_I2C_2),
-+=09SND_PCI_QUIRK(0x1043, 0x1514, "ASUS ROG Flow Z13 GZ302EAC", ALC294_FIXU=
-P_ASUS_GZ302_MIC),
- =09SND_PCI_QUIRK(0x1043, 0x1517, "Asus Zenbook UX31A", ALC269VB_FIXUP_ASUS=
-_ZENBOOK_UX31A),
- =09SND_PCI_QUIRK(0x1043, 0x1533, "ASUS GV302XA/XJ/XQ/XU/XV/XI", ALC287_FIX=
-UP_CS35L41_I2C_2),
- =09SND_PCI_QUIRK(0x1043, 0x1573, "ASUS GZ301VV/VQ/VU/VJ/VA/VC/VE/VVC/VQC/V=
-UC/VJC/VEC/VCC", ALC285_FIXUP_ASUS_HEADSET_MIC),
-@@ -8553,7 +8584,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
-{
- =09SND_PCI_QUIRK(0x1043, 0x1f62, "ASUS UX7602ZM", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x1f63, "ASUS P5405CSA", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x1f92, "ASUS ROG Flow X16", ALC289_FIXUP_ASUS_GA=
-401),
--=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC287_FIXUP=
-_CS35L41_I2C_2),
-+=09SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC294_FIXUP=
-_ASUS_GZ302_MIC),
- =09SND_PCI_QUIRK(0x1043, 0x3011, "ASUS B5605CVA", ALC245_FIXUP_CS35L41_SPI=
-_2),
- =09SND_PCI_QUIRK(0x1043, 0x3030, "ASUS ZN270IE", ALC256_FIXUP_ASUS_AIO_GPI=
-O2),
- =09SND_PCI_QUIRK(0x1043, 0x3061, "ASUS B3405CCA", ALC294_FIXUP_ASUS_CS35L4=
-1_SPI_2),
---=20
-2.56.0
-
+-- 
+Mark Brown <broonie@kernel.org>
