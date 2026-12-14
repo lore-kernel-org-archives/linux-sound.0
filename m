@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288614;
-	b=EgHDNTmDd7nFXYXgchZN3PdtOQRfgsVDnj8cSU2J1YBvbvPnlhifZvD4ASld0f34RyA1
-	 8G8QZ4//K6XCv5OoA6Fh3O+7ASnW8BC5f3aQRB2Wo0kh3+7lM67lpiNl2C3CV0DyuWpdu
-	 LXX3zunERutOW/0UwAXcmXEEsf8Fr1Qd7j57JJZK+XQM5PzNE3wrEd9bah918rOR9CJ3f
-	 oWZei95eNg829Tj200XuIBw/5ZZFSxlpF92C/XruNHejmLqUZnm2WhwJItw6c8ZwR0I91
-	 TP6/Smi+Q7Hw4ZUYVB+kK078VPS4jmZ5MDrR9e8n2HTz3/+y6NEb6TSepqeZj4+dETg==
+	t=1797291490;
+	b=oFx7WZy4x8vIv6tg9wPI/jizycegy4n38e8VsXjBwEtxbA2kTJbjLTBDovnzxabvq4yg
+	 h1jyGK8eRrzz7cMv7aQ9YfJe7Kh7ckTxOSZ5xPm1PfQzTy4CFqlSpQFZe67mXlk2wTwGj
+	 FY9BGb5fwuQj2RwzZXEm8pbd8EfNzBYIXA7zkJyUc3Nxa/rpFo6uoIhoi20vRaiGjoyJj
+	 Vte5sZd+OClUWGg1ulQOYMTyMMIxbiAQ8LbdFnxZtHlmMnTl5fwUbh7Cvi0AsoVES6RAl
+	 sBum5Sk4vxmjWqmYH1UB5g5j6ECISdTWLnIoFx70NgIzWT6ANfzIiLAUAlc56Bo5LyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288614;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fFzOL8pMprn/mlZ9AVXrb/SWF3Rsu7veLol1Pr+IwD8=;
-	b=wYKcNMemhrerN8oO3GVHwBWbwsoU3rqrjEPWNdwbRSXUulr8VhwOSJCliZL3y9Ht6ets
-	 w3uc09vy81wRiu6mfk5r6L6HKSj3FolX+cwxkt4AS0/DH6aPzAWrhW4OOe5KCmKUGMSXf
-	 opEJ0XRzpUOwDObFGGMseM8qdYPd8QKo+wJzJSZBYrUHfx6ygAscVrP7ZyZLHIj25RV4Z
-	 sgMxsw8jkWwpoRmzcT10VMmPfDJYgWKNRKpzaGs5+CV9jtetCT+hNmp6ZfDwwNCTbNFCj
-	 F4/wuQ1gXMyO1MZMZ9QwQloWlMqfgWN8uvEzmExhyGtRvscstP16uAOMUXyNvbrcb5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291490;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=;
+	b=aWdsGxgt/X6io1pPZAgkPAL3v0dTtyydOiTToC3c/QuKdkaIOVQDyYktzP1+yJ5rhHl/
+	 aU5boMNNt52kky+RBogFGIbm/aRWESoaRDUb1kt0Ep1YlEtqE61zoT7T9fUtgESPufx2g
+	 oQlChRBo1nMuhz8uvsguPAcOvHox3Xyh/TvUnsVA5Wt5vzruy5ujpAtWKw41NKxiO0clu
+	 wmOsJWkoNjO4DVYGV80AkMkoYWzhtyS174gFyQjT79NMemc/R1zXy7T/acR3Ha7sNeBmT
+	 lucpkZLT4vnLn3CF9FwnfEA2Z9nFzbNjiUBfdLPRmOGqHoqB6hofu1khAmYIFE0zUUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PHKs/5bS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB782606A31D;
-	Mon, 14 Dec 2026 22:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB3B606A31D;
+	Mon, 14 Dec 2026 23:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHKs/5bS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4201F00936;
-	Mon, 14 Dec 2026 22:50:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288614;
-	bh=fFzOL8pMprn/mlZ9AVXrb/SWF3Rsu7veLol1Pr+IwD8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PHKs/5bSC4sGfnIg/UJBgsBERLKqFGCMEbJvNj4Y9Gn+yk14weqP6+sAZE7D58BMy
-	 2w1CMj0qPItEHq35AlRK8MMk6RJS4+GWrvMVpRd+uUKTepS0VXbp1fJ9kfcQ6VbsBD
-	 0B4AtiJmpUkmJbXFi//jiF2+6zEnR1+wkFuOTfh6KQupr6GjhdN6rYst9BFdD11Q9h
-	 fBziR0x7oyrbiwloSK8ThY1ldr1uWsii24ZAP8Pr5FixZbAhUwGO30ZByA56QNfuQ9
-	 C9EG25A2xqnmjZZ5zd3JseHg1BoqoSOxo1vDzN+u/5O68cVwzz84h8c02t3MLL1Oa2
-	 DZPMFU9sDLkEg==
-Message-ID: <3768f127-a07c-4c20-8a3b-ab47ffde68e8@kernel.org>
-Date: Mon, 14 Dec 2026 22:50:11 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=; b=mcWmZ+4OneJTaQ/ZDDsuk3vZpm
+	8odL1/RW9iijOvKjDv7StgA6TZpt91awuSu+z9CAEJ48mSNbNTo2SLEGnLb00/LBZ8IHF3JiB2EF6
+	kWsmraq93mdFxiRJ1u+oPHbPcwfnggitTiMgk0QM38MDG9DHnbU1yd7TKDEfOyNHfYOB/Q/Fmn5R4
+	qX+IHQSygfL9PsKLoIEL+YxYVWQR4pGF7S3d/UsMOFA3vxtICkpe2rygBBU4/sI5f0auN+4ekAxTz
+	qndVJXggxZLpif6uUqrMQaV11fsJBQfz/5m9BvVv/4DGF2suGbSVKdn+vVAT4nRPjzEyOmVa3ymly
+	Z6QCx5gw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <fourdollars@debian.org>)
+	id 1xdFcJ-0042pL-0y;
+	Mon, 14 Dec 2026 23:38:04 +0000
+From: Shih-Yuan Lee <fourdollars@debian.org>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Andrea Righi <arighi@nvidia.com>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shih-Yuan Lee <fourdollars@debian.org>
+Subject: [PATCH v4 0/2] ALSA: hda/cs420x: Add MacBook8,1 speaker and headset mic support
+Date: Tue, 15 Dec 2026 07:37:12 +0800
+Message-Id: <20261214233714.30393-1-fourdollars@debian.org>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,58 +70,75 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/4] soundwire: qcom: Fix teardown, clock, IRQ mask,
- and broadcast races
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Bard Liao
- <yung-chuan.liao@linux.intel.com>, linux-arm-msm@vger.kernel.org,
- linux-sound@vger.kernel.org,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>
-References: <20261127162402.3074271-1-lee@kernel.org>
-From: Srinivas Kandagatla <srini@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261127162402.3074271-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Debian-User: fourdollars
+
+This series adds speaker and 3.5 mm combo-jack headset microphone support
+for the 12-inch MacBook (MacBook8,1, Cirrus Logic CS4208 SSID 106b:6400).
+
+Per Takashi's suggestion, this series is now scoped strictly to Cirrus
+codec changes (sound/hda/codecs/cirrus/cs420x.c and models.rst); the
+generic HD-audio core lifecycle fixes from v3 will be submitted in a
+separate follow-up series.
+
+Patch 1/2 adds the MacBook8,1 CS4208 TDM digital speaker fixup (NID 0x1d /
+converter 0x0a, GPIO0 amplifier power, { FL, FR, NA, NA } channel map, and
+disabled analog-to-SPDIF sharing).
+
+Patch 2/2 adds asynchronous 3.5 mm TRRS headset microphone polarity
+detection (CTIA / OMTP / 3-pole headphone) on pin 0x18 via the CS4208
+HS3/HS4 impedance detector.
+
+Changes in v4:
+- Drop the generic HD-audio core patch (bind.c/jack.c) from this series
+  so Cirrus-specific changes can be reviewed and merged independently.
+- Patch 1/2:
+  - Check is_jack_detectable() in cs4208_mb81_hp_present() so
+    jack_detect=0 configurations do not treat phantom jacks as plugged.
+  - Access spec->gen.multiout.share_spdif_kctl directly instead of
+    snd_hda_find_mixer_ctl(), and emit SNDRV_CTL_EVENT_MASK_INFO | VALUE
+    after clearing share_spdif.
+- Patch 2/2:
+  - Register the lifecycle device as SNDRV_DEV_JACK (after CS4208 jacks)
+    instead of SNDRV_DEV_CONTROL, which snd_device_free_all() skips in
+    pass 1, so hs_detect_work is always drained before CS4208 jack free.
+  - Make cs4208_mb81_dev_disconnect() strictly non-blocking to avoid
+    deadlocking when azx_acquire_irq() invokes snd_card_disconnect()
+    synchronously under bus->core.cmd_mutex; drain synchronously only in
+    .dev_free() and cs_remove().
+  - Track mb81->hs_detected so normal runtime resume restores the cached
+    HS switch immediately without re-running destructive impedance
+    detection (avoiding mid-stream capture dropouts and D0 wake inflation)
+    while still re-detecting on boot, S3/S4 resume, and D3 insertions.
+  - Re-check hs_stopping inside hs_mutex in cs4208_mb81_hp_cb().
+  - In cs4208_mb81_hs_detect_work(), preserve the debounce PM reference
+    and defer if a newer debounced timer is already pending after waking
+    from snd_hda_power_up(); move non-blocking cancel_delayed_work()
+    under hs_mutex across hp_cb(), cs_suspend(), and cs_init().
+  - In cs4208_mb81_hs_detect_locked() out_abort, preserve hs_mic_present
+    on bus read errors instead of clearing it without syncing the jack.
+
+Testing and tooling note:
+- Runtime-tested on MacBook8,1 (CS4208 SSID 106b:6400) via DKMS: cold
+  boot auto-match, 4ch TDM speakers, read-only IEC958 Default PCM switch,
+  TRRS headset mic detection/plug-unplug, runtime PM, and S3
+  suspend/resume.
+- Compile-tested per commit with W=1 under CONFIG_PM=y and CONFIG_PM=n;
+  checkpatch.pl --strict clean.
+- Concurrency and lifecycle fixes were cross-checked with a Promela/SPIN
+  model and automated review tooling (sashiko).
+
+Link: https://lore.kernel.org/linux-sound/20261209143431.19529-1-fourdollars@debian.org/
+
+Shih-Yuan Lee (2):
+  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+
+ Documentation/sound/hd-audio/models.rst |   2 +
+ sound/hda/codecs/cirrus/cs420x.c        | 949 +++++++++++++++++++++++-
+ 2 files changed, 945 insertions(+), 6 deletions(-)
 
 
-
-On 11/27/26 4:23 PM, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This v4 series contains the remaining four Qualcomm SoundWire fixes
-> from v3, rebased onto soundwire/next now that patches 01-06 have been
-> applied and multi-master support has landed.
-> 
-> v3 => v4:
->  - Drop patches 01-06 which have been applied to soundwire/next.
->  - Rebase the remaining four Qualcomm patches onto soundwire/next with multi-master and MMIO support.
-> 
-> Cc: Bard Liao <yung-chuan.liao@linux.intel.com>
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-sound@vger.kernel.org
-> Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-> Cc: Srinivas Kandagatla <srini@kernel.org>
-> Cc: Vinod Koul <vkoul@kernel.org>
-> 
-
-Thanks for the Patches Lee
-
-Reviewed-by: Srinivas Kandagatla<srinivas.kandagatla@oss.qualcomm.com>
-Tested-by: Srinivas Kandagatla<srinivas.kandagatla@oss.qualcomm.com>
-
---Srini
-> Lee Jones (4):
->   soundwire: qcom: Disable runtime PM and avoid clock underflow in
->     qcom_swrm_remove()
->   soundwire: qcom: Check clk_prepare_enable() return value
->   soundwire: qcom: Serialise ctrl->intr_mask updates
->   soundwire: qcom: Prevent stale broadcast IRQ from completing
->     subsequent command
-> 
->  drivers/soundwire/qcom.c | 88 ++++++++++++++++++++++++++++++++++------
->  1 file changed, 75 insertions(+), 13 deletions(-)
-> 
-
+base-commit: b3edb5894c81528937dcd2f9d8e61072d1a98f04
+-- 
+2.39.5
