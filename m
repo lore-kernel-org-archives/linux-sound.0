@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797219457;
-	b=bAouhKLpxPd+Ic8J8icTTznFH2CiQoBBBNhYq8BAByzfT3jGS6skZho6ZEGSzt5g8A47
-	 2ZCN5ReLs9Rs7zMfQHqe59CAY/3LzgXTyiPVIwkj3xW8xGvsryVd8qCXQJSYjLEgC/hnN
-	 zkqk1AJKEVkoS8mVNAxs6YNyYNhqdLuNylRly3wGCZ13zIf4xrwFvu6tLuxrrXsGgG1jj
-	 en8aIGqCgVC2yiAdqgwHa07Ocm7/V5TJwvGT2sUAX6dBQyAmf61fU1OnSM2OFzwIU6j+6
-	 30OTDpswlkOOvFBNKH/P7el452qh0OS/rdFLFfedkO4X/sXNsvsJ4IHq6mp2HBX975Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219457;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=0HR8ZUDfLpLggcqe0wdKXyimz2AjGkADVgk6/6b3gDs=;
-	b=Hw6v7WadWHfhNfWY76z+9Ol18RIV9oOUpbIHYzOO6pojsoR9NC7QOySvkZ/VrUy450Di
-	 dX4UKdg3t9wu/yRzbMG2i2tXFyHFJwAVR+a06A5YBK9kfXypl/4lhjmVBt4yq1ps1GkcR
-	 9nOvONmpkZFrIY3Z/88f0J2NWUgQiqQVWc/y6P6htsj63o7VLhdj/6Fih786+b7TU7tsO
-	 UYEBwj2eaCBbfmOWF6iJrxqZsGRMuV63/4cXt+OIVZrpqfMmb6PSgfRrkpXpIVEKP6/Z0
-	 mnobkhNYn7Tq47CawGdaIDNz7P7ZMmZnaifrHup1BEKjIfHIIeCUNm759tf+8Ug9HRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=pg+HDU6N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797220435;
+	b=GScFflHgtQgL37znarN5jEm7AYKnQr+IST0n2S/pf801JXXp4hz282AMyTvCFvfMU4Pn
+	 nNXFYvQ4hp7x/nJfz3xQU0lU8FLDosDZw+pBmlmeY0mA0WXuEOb5fs0b//h62uc9aXsyL
+	 Ek9rAceQ2JYzUNgW2zWZaBYeR/eXJ+PNwo2vZgfmOg51YdJtuNNT6mVWnt4ilbMPH2PHz
+	 8yr0eO4UigBwmm0FRxb6S9mNm5d0UKs47PdCYSgp1h9NxWQD9Nf18GfazkGs8LhZh/JDC
+	 SVsiSHczyrKx01Vd8XLd+H2H0Vr5of78DdmgbqbnByvKFAyBIyiupVxDiBaDJttB1yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220435;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0uawXCLi+EEYlBA2q4t/fMMA1WnaJ8mr2MQMym+MzB4=;
+	b=0eiwv6jLKZjwuq75Xc5v7H51TcpQCs5sbhR+ZmzTPGnwc6MkPrNdvDyVwb6Jrnh17ddN
+	 9XgJU+buEoRQnya2UQkLbcdiHGbsXVcYYXgQL1b+c+t3ZehIfTV8Qa82R3FtYa1du3EJA
+	 q4/S/YTuPg1ODF05RiYVayPnVrmxphQ3/MRhLJ7kAB89Q1xeFeH5VmUhXknGAoNt/IGfb
+	 EvvWaStwCruM2NZqaY/Uvh8TO9lTSwqX1r+2ZDnZ+9Wd8uNOAOOqUJ5OYiEwjnRETTNLf
+	 q+PVTh1/1B6ibiGF7aiXOaF69JR2ekCvqiDyrCWXAS3QaAFXCt+U/QqZwv26iPElz7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgcbmIPC;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7891F606A327;
-	Mon, 14 Dec 2026 03:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C141606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 03:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=pg+HDU6N
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797219457;
-	b=RxaZk686CnHG4ZurawxWUPvirEdaHvcD9jtWuJk6GWhdGJ16Kzmw4QcdhJsSWqB+hw0Q
-	 aontNlxlUN4Xyd96GGtxJlBBPqXOgWEmrvfFcOZtOnL5iXs0wYTNi3RNVkOTzfaZ0cGii
-	 ZKC4lf4z9Ew9On/0sa68BXUwp51G3Gxt4fX5Am3Qd3Wq3rnNCWHTNlcmx0d0ICdTXgilI
-	 xMNhcCJBjFr6BVFt7uyxL5mn2JLYeClW9Z+2BLvpcbKKUG11C6BW9J906z+fxO1iTP3a3
-	 m4onVKQ3NrqH9RcJ4UrQk6DSnvKWXgQRFIV4TarAYgMYZGhOrr+DtvvECyJ1aMJyJpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797219457;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=0HR8ZUDfLpLggcqe0wdKXyimz2AjGkADVgk6/6b3gDs=;
-	b=C9iR8E4n+Oww5dzHESmYXf0TdAtjeT81m8a5IZzQL98jcECNYXwdhWNjewiiHuXpCw4J
-	 wr+Lo+hhqTuZmCVuvs+g+nrPS2IJoJm0w1zl7ZBjNl4vFnxU7BM+4/VgQX0uh4kZ5zvKM
-	 6skl9p6qkY0POghmuysPn0wSNC1wXjOY49F/qfKqbgWrPBFbZYrX2ZhWgYjt3OflsRAqW
-	 IPsJ+lLWlELLzZH19bKFUAZ7voCLfo4Me33YXQVDm8O5SOEDfWDQEWO5HYzJxvQTbqm4n
-	 DuW34bYQH4MP34Pt9ViSRMZ9Nkduc+LV7gMnCtU+WtZVakqMf8xfLysq/IlsjReqhzw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D7521F00936;
-	Mon, 14 Dec 2026 03:37:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797219457; bh=0HR8ZUDfLpLggcqe0wdKXyimz2AjGkADVgk6/6b3gDs=;
-	h=From:Subject:Date:To:Cc;
-	b=pg+HDU6NwmP2qXhU1wV3/21bZqmVLVe6sTUiKjXq2EzAzrXwoMx8QjCADOwt7kuu7
-	 qQrr0RGAi168MlizAd9MlZKF87YAw6LjeXN6ejvWdqmqkN0ViV43/IyjczOcHJ8GJe
-	 FqCzMxK3mONk6+kc0dg5tnECsbhOvWhwbCYa5ilE=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8EEC0538F5;
-	Mon, 14 Dec 2026 03:37:35 +0000 (UTC)
-From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Subject: [PATCH v4 0/4] ALSA: usb-audio: allow user-defined mixer volume
- ranges
-Date: Mon, 14 Dec 2026 11:37:30 +0800
-Message-Id: <20261214-sound-rfc-v4-0-80db4d88122d@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgcbmIPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E7A1F01567;
+	Mon, 14 Dec 2026 03:53:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797220434;
+	bh=0uawXCLi+EEYlBA2q4t/fMMA1WnaJ8mr2MQMym+MzB4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fgcbmIPCHhxrPZ80U4BMgf0jjkQoWjQQpRuqncPb0kXkFlrqhlsr4Ay8i8ALxOcmC
+	 n/YVuVd72wQkIrufw7qrpe6GoLcPbFv98P0r8/gZwTuUfmhDmrg8dsC3rTscLGcuwT
+	 dRGhmgVFYij1b3lshKfNoRR0zOIg+62M5Jyw6LFwD5YZHt59ipw5eTjXdhRVgHp4JR
+	 oTKEuxYDFRwTUXMLIRr16wS38eXV8CA7wNWAL6EW0mSkm2YwEu0xUDAdCVlC7xb9Vl
+	 8mUTwxQJpSEgtgZThF5o1Bjy4Igp3qL0eIc86znvhWPQgj5R2KbaxkGOsBSJ5m/bdf
+	 3Es9wJrpyTqKg==
+Message-ID: <sashiko-outbox-267756@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/4] ALSA: usb-audio: allow overriding mixer volume
+ minima
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cryolitia PukNgae" <cryolitia.pukngae@linux.dev>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261214-sound-rfc-v4-3-80db4d88122d@linux.dev>
+References: <20261214-sound-rfc-v4-0-80db4d88122d@linux.dev>
+ <20261214-sound-rfc-v4-3-80db4d88122d@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -80,127 +61,132 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NTQ7CIBAF4KsY1mJggIa68h7GRfmzGNMaaElN0
- 7sLdUOMyzd535sVRRu8jeh8WFGwyUc/Djnw4wHpvhvuFnuTMwICDQXS4jjOg8HBaSwApNOEKcE
- Jyv1XsM4v+9b19s1xVg+rpzJQGr2P0xje+7NES+/fbqKYYNNJsJKD6Zi4PP0wLydjEyq7CSpJS
- S0hy5aLfJcASrlfyWpJa8mypEqCI5y7pjW13LbtA82M0g8oAQAA
-X-Change-ID: 20261209-sound-rfc-5228fc03b540
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Chris Chiu <chris.chiu@canonical.com>, 
- zhanjun@uniontech.com, kernel@uniontech.com, 
- =?utf-8?q?=C3=89tienne_Robert?= <etiennerobert33@gmail.com>, 
- Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797219453; l=4431;
- i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=YS7k3fxo3sPlUSwNMDEp34501pymY126+Jbh77qDwPE=;
- b=icEI6LoonXx+nO127iksOUdC+lsD9Oo0DwNrJmql6ERYANZQXaHSm1U6/52Y2fcT5bhmw+jck
- 2ZxoEwW+RhAA4abPhptjGUPpoEDBAsLmgdxE43EwOfqYK5b/n3rQMLF
-X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
- with auth_id=712
+Date: Mon, 14 Dec 2026 03:53:54 +0000
 
-Some USB audio devices mute the output over part of their reported
-volume range, as discussed for the ECHO-A quirk [1]. This series lets
-users determine a usable minimum without rebuilding the driver and
-provides a table for incorporating the resulting quirks.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ALSA: usb-audio: apply_mixer_range_override() checks pre-quirk
+  reported.min
+- [Low] ALSA: usb-audio: get_feature_range() runs quirks and dB check
+  prematurely
+--
 
-Following the v2 feedback, the device-specific range table and the
-remaining special range quirks are kept in quirk/mixers/range.c. The
-generic matching and range application stay in mixer.c. The table
-can set min, max and res, and retains existing name-based matches
-using glob patterns. The ECHO-A entry demonstrates an interface/unit
-match for a quirk reported through the module parameter.
+commit 29257b03615fef7189ef9b7fc8e4f4b511fe24aa
+Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-The read-only mixer_range module parameter accepts a comma-separated
-list of VID:PID:IFACE:UNIT:min=VALUE entries. For example:
+ALSA: usb-audio: allow overriding mixer volume minima
 
-    snd_usb_audio.mixer_range=3302:12c5:0:16:min=-14464
+This commit adds a read-only mixer_range module parameter to override
+Feature Unit volume minima, extends range matching to AudioControl
+interface and unit IDs, and reorders Feature Unit quirks relative to the
+static range table and user overrides.
 
-The rules are applied after the special quirks and static table.
-Only minimum overrides for ordinary Feature Unit volume controls
-with standard dB reporting and a range available at probe are
-supported. Device-specific dB/TLV and minimum-mute quirks remain
-untouched. The usbmixer proc file also reports the resolution.
+> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+> index 716b7f183e08e..98a7021b7d9c6 100644
+> --- a/sound/usb/mixer.c
+> +++ b/sound/usb/mixer.c
 
-The ESS Technology Asus USB DAC (0495:3042) stays in the special
-quirk handler, which derives the minimum from the reported value.
+[ ... ]
 
-The USB audio driver builds with the Arch Linux kernel configuration.
-The v2 parameter was tested on an ECHO-A. Offline tests compare the
-migrated range quirks with the original driver and check the dB
-bounds after user overrides.
+> @@ -1393,7 +1548,129 @@ static int get_min_max_with_quirks(struct usb_mix=
+er_elem_info *cval,
 
-Codex (GPT-6.2) assisted with the implementation, documentation,
-commit messages, test harness and revisions based on review feedback.
+[ ... ]
 
-[1] https://lore.kernel.org/all/20261208-sound-v1-1-07249d6ccc40@linux.dev/
+> +static void apply_mixer_range_override(struct usb_mixer_elem_info *cval,
+> +				       struct snd_kcontrol *kctl,
+> +				       const struct usbmix_name_map *map,
+> +				       const struct usb_mixer_range *reported)
+> +{
+> +	struct usb_mixer_interface *mixer =3D cval->head.mixer;
+> +	struct snd_usb_audio *chip =3D mixer->chip;
+> +	const struct usb_mixer_range *range;
+> +	int max;
 
-Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
----
-Changes in v4:
-- Preserve the ESS ASUS DAC minimum calculation in the special quirk
-  handler, as suggested by Sashiko.
-  https://lore.kernel.org/all/sashiko-outbox-262542@kernel.org/
-- Link to v3: https://patch.msgid.link/20261211-sound-rfc-v3-0-1b82f044f69d@linux.dev
+[ ... ]
 
-Changes in v3:
-- Move the static range table and special range quirks to
-  quirk/mixers/range.c.
-- Declare the cleanup variable at allocation.
-- Recompute both dB bounds after a user override.
-- Link to v2: https://patch.msgid.link/20261210-sound-rfc-v2-0-945612822bbf@linux.dev
+> +	max =3D min(reported->max, cval->max);
+> +	if (range->min < reported->min || range->min >=3D max ||
+> +	    cval->res <=3D 0 || (range->min - reported->min) % cval->res) {
 
-Changes in v2:
-- Hold the mixer mutex while dumping controls in procfs.
-- Use a string module parameter and parse it when creating the mixer.
-- Require four-digit VID and PID fields with optional 0x prefixes.
-- Restrict the override to Feature Unit controls explicitly.
-- Convert fixed range corrections into a static table using glob name
-  patterns, leaving the conditional quirk in volume_control_quirks().
-- Add ID-based range matching and show it with the ECHO-A quirk.
-- Apply special quirks before the static table and user rules; limit
-  user overrides to standard dB controls with ranges available at probe.
-- Describe tool usage in the cover letter instead of using Assisted-by
-  trailers.
-- Link to v1: https://patch.msgid.link/20261209-sound-rfc-v1-0-da82e842da35@linux.dev
+[Severity: Low]
+Should this validate range->min against the quirk-adjusted minimum rather
+than the raw pre-quirk reported->min?
 
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-sound@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
+get_feature_range() saves reported.min right after read_mixer_range(),
+before snd_usb_mixer_apply_special_range_quirks() and
+apply_mixer_range_table() run.
 
----
-Cryolitia PukNgae (4):
-      ALSA: usb-audio: report mixer resolution in procfs
-      ALSA: usb-audio: move fixed mixer range quirks into a table
-      ALSA: usb-audio: allow overriding mixer volume minima
-      ALSA: docs: document the mixer_range USB audio parameter
+For the ESS Technology Asus USB DAC (0495:3042), the special range quirk
+rescales cval->min >>=3D 8 with cval->res =3D 1 while keeping standard TLV.
+Checking against the unshifted reported->min lets a mixer_range override
+below the rescaled minimum pass validation and undo the quirk.
 
- Documentation/sound/alsa-configuration.rst |  32 ++
- sound/usb/Kconfig                          |   1 +
- sound/usb/Makefile                         |   1 +
- sound/usb/mixer.c                          | 487 +++++++++++++++++++----------
- sound/usb/mixer.h                          |  24 ++
- sound/usb/mixer_quirks.h                   |   6 +
- sound/usb/quirk/mixers/range.c             | 188 +++++++++++
- 7 files changed, 568 insertions(+), 171 deletions(-)
----
-base-commit: e5f6eae012fbc6139c1919eaa0451c12347597ee
-change-id: 20261209-sound-rfc-5228fc03b540
+Full-range replacements in mixer_range_quirks[] hit the same mismatch,
+where validating step alignment against the broken hardware reported->min
+can reject valid steps on the quirked grid or accept misaligned ones.
 
-Best regards,
---  
-Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+[ ... ]
 
+> +static int get_feature_range(struct usb_mixer_elem_info *cval,
+> +			      struct snd_kcontrol *kctl,
+> +			      const struct usbmix_name_map *map)
+> +{
+> +	struct usb_mixer_interface *mixer =3D cval->head.mixer;
+> +	struct usb_mixer_range reported;
+> +	bool had_standard_tlv =3D false, special_tlv;
+> +	int ret, db_ret =3D 0;
+> +
+> +	ret =3D read_mixer_range(cval, 0);
+> +	if (ret < 0 && (ret !=3D -EAGAIN || cval->max <=3D cval->min))
+> +		return ret;
+> +
+> +	if (!ret) {
+> +		reported.min =3D cval->min;
+> +		reported.max =3D cval->max;
+> +		snd_usb_mixer_apply_special_range_quirks(cval, kctl);
+> +		db_ret =3D update_mixer_db_range(cval);
+> +	}
+> +
+> +	if (cval->control =3D=3D UAC_FU_VOLUME) {
+> +		check_mapped_dB(map, cval);
+> +		set_mixer_volume_tlv(cval, kctl);
+> +		had_standard_tlv =3D mixer_has_standard_tlv(kctl);
+> +	}
+> +
+> +	snd_usb_mixer_fu_apply_quirk(mixer, cval, cval->head.id, kctl);
 
+[ ... ]
+
+> +	if (apply_mixer_range_table(cval, kctl)) {
+> +		int dbmin =3D cval->dBmin, dbmax =3D cval->dBmax;
+> +
+> +		db_ret =3D update_mixer_db_range(cval);
+> +		if (cval->control =3D=3D UAC_FU_VOLUME && map && map->dB) {
+> +			cval->dBmin =3D dbmin;
+> +			cval->dBmax =3D dbmax;
+> +		}
+> +		if (cval->control =3D=3D UAC_FU_VOLUME && !special_tlv)
+> +			set_mixer_volume_tlv(cval, kctl);
+> +	}
+> +
+> +	if (db_ret < 0)
+> +		return db_ret;
+
+[Severity: Low]
+Can this invoke snd_usb_mixer_fu_apply_quirk() on bogus controls that
+__build_feature_ctl() immediately discards?
+
+Previously, __build_feature_ctl() skipped controls with an inverted dB
+range or cval->max <=3D cval->min before applying Feature Unit quirks.
+Now snd_usb_mixer_fu_apply_quirk() runs first and logs misleading
+usb_audio_info() messages on quirked devices for controls that are freed.
+
+Calling update_mixer_db_range() before apply_mixer_range_table() also
+logs a spurious "bogus dB values" message when a device in
+mixer_range_quirks[] reports a raw range with dBmax <=3D -9600 that the
+static table replaces immediately afterward.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sound-rfc-=
+v4-0-80db4d88122d@linux.dev?part=3D3
