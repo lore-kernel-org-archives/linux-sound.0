@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=4GKs8j/OfMIm3YEeisD7swMfrN236edt5S/b8xvsKjsHRA5zzq5QY6c3oaPM0pjuiOqv
-	 thZuEiUAGUKbJZ67UtMRQTle+r/O3gHN1xQcm4xokM8Up1oP0AZBscyYvYeRFz/8ew5+9
-	 ylBT7h2F6Rtr1bXrQbrzoAXxXZdzlc7sD9TdcmHEh/32iprXkXOqbnG6YWnVr8+WqUGky
-	 yM6pOMRTwyYUu21lVDb5JYTi/si5//aqX9crqFl0Ah73AGb4pJylz0O9UzsBXKX44sWAW
-	 p7YtVaGFIFovjtAyaZUGVZdiU7Us1aoePHeulNCR6HOrBEIyLtM42sRkikCbl8hHj8w==
+	t=1797239284;
+	b=vYS8RM16xa2qPwbiSnsfXCcLMRUTACT27UZ44xnw4sY5YY0mgEV1wKP3DNz/3ogFs2x4
+	 O+5/3Q8AVdbHABDkgBTOVFLLK3ObMytk5hcSbuJfXC/jUS/P3LA9AhypFKHsccvvXk5+D
+	 4fwvipPN63SZeP9FzySHDefy+0F8QUh0xjwsCLfPwTfz9C6i2QbDwAZeARye5nXgnabA7
+	 1trpuj0t5kgUYn6J9DdFeGL/bniW1NdOy+fqMwiMo8/oHgtMvcvxbLyMOS0+1YEAp3meQ
+	 cpvC7Eyt8OQTY7gybg7Ab5JovG7P6W6ucRkyjo7wbdUfyRTpJ9C75ukt87F9y2haMhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
-	b=LcBfqMVUKUOoDFb/ZBhdPVYRQ6Plpx1+SSytJBeDzW2s9qJFxkEaD412elFTJuqtcdRn
-	 eqpWse3ZxtrowLWnXbZ4cYu2n216LLpA81sQkaeiwaLZD0V/DMBySAYNDKIRnRT4xFTe1
-	 IctjsZ5TfTSxIbIjPV5vNjDk9OLI0g7UV0B0zubB6qK68FtLS9EV03JFHhAyG5+HQQhEo
-	 JFB5CUzGbLyUvlc4ua4we7//D+ojFqPfRLJwnd2NAbyZHhos12WXTHiR9rSdf70NN0WIk
-	 RjCizbM8Ly/OCZ5CM8i83hpovih0m/GeeSs+i6agKOX7ZNP1pdAHayYcaEdN5RfE42w==
+	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
+	b=NXjn5iPXxYJfHlI7cilL5D5QCQlTrfVKdpqAxb1my3EP7x2yyq6JOahvimBEZuqYXMEt
+	 c2m+2ZaJwtSlC2KZIV5XVsvEvrgBOn09Bo7UAHhDWVEszdVLNxcaaV0x+IxSfHbcAE76n
+	 h2QH0HDuNqfPVw+wSYYMXRgeBhgo3UHw9UCJ/xU3L8YhuS09mU6RvGm3yuxrnf8Yb1Da4
+	 Elra4DxPDOQpPuHNJ4DdrpLJJAmvkypVVKjHOO/ExjfJbQmJXHii3+s3vPN06eJOzny2r
+	 dvUzLgdvqUz/nRmZVWEcgXzlLL8p+UKdJaJeMUE8yRrVJcHlgDclJXD6lPkN37SwiUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31B2606FA31;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A0060A3812;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80331F0180E;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26ED1F0283A;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
+	s=k20260515; t=1797239284;
+	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FhPxFsuYCOJlzl6SirJeiUw9Uo4PbptCMAH4z9VA92GNmKGXltm1GGJmqg+ffvA2M
-	 G0R19LgVEB94ur+AgzVyALd7SasYXfDblh9M8MPJM1xusel9+kyn+kLiWzElYeew+d
-	 i4BcFCmgwUut38xDU6H8V7s8XIe73gKlxGHXp/o5M7eW8//6eety54El8jqDqNrrAm
-	 5Ig+qE37a/YuhsqOzp+bTgFxNhES7U7nX6T+63B1cdtvyzTrOTDLipzz7Gk/dEGWa1
-	 HSo9HNV7c5Zi6Q/6B4nWpkBao+4NljY6IfuTT2VPOBbLTo6b5+tHsw357mROXVpBLQ
-	 pPa9O+LGfc/rA==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=Mbp1Qk5V/j7nCsne2hN+5wgRLmRyAO5nt8IQ2ga6Wy8bnS0DxFxhidp9Dp59nddXi
+	 Yu2wnCTMwwzdPHhjruWUCnFl803k+G2jastoa0Zh2SgHmLQeLWDXL6B4qYJgKcTWS6
+	 tl1iCrVUJ4yPVAoFnfSxaIesBgaMeqr2KOb7Y2VPSffkC2O70QLPbM7EEz/ZqxhUm3
+	 KHkBENDNB9Yg14TBOETDF2kJfFsRy7clTdhKqZejZdvSfs+7kjX/gqcHszKqo0oY1L
+	 fz/OexdekAGduHqWy5Tn8vEGrL15vCmqhqpQp/084uvOWNKkY+VsyTM6MiZh1z9uNT
+	 lmO57hM5DNMJw==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linuxppc-dev@lists.ozlabs.org, Frank Li <Frank.Li@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Mark Brown <broonie@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-arm-kernel@lists.infradead.org, 
-	Shengjiu Wang <shengjiu.wang@gmail.com>, linux-kernel@vger.kernel.org, Xiubo Li <Xiubo.Lee@gmail.com>, 
-	Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, imx@lists.linux.dev, 
-	linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Takashi Iwai <tiwai@suse.com>
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
- unbind
-Message-ID: <20261214-mellow-hypersonic-oarfish-c02cdc@quoll>
-References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, Mark Brown <broonie@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Takashi Iwai <tiwai@suse.com>, 
+	Michal Simek <michal.simek@amd.com>, linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+Message-ID: <20261214-rampant-humble-hamster-001aca@quoll>
+References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,69 +61,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:29:52 +0800, Hao Jiang wrote:
-> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
-> the ASoC component registered by devm_snd_soc_register_component() is still
-> registered.  The component is only unregistered by devres after remove()
-> returns, and that unregistration leads to snd_soc_unbind_card() and then
-> snd_card_disconnect_sync(), which waits until all open PCM file descriptors
-> are closed.  If userspace closes the PCM descriptor in that window,
-> imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
-> remove() has already destroyed, so the freed workqueue structure is read
-> again; the flush then continues and dereferences it once more in
-> flush_workqueue_prep_pwqs().
+On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
+> xlnx_spdif_probe() requests the receive interrupt handler before it
+> initializes the wait queue that handler wakes:
 > 
-> The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
-> report below was printed on 3 of 3 boots while the platform device was
-> unbound with a PCM descriptor held open.  The allocation stack shows
-> __alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
-> freed through the pool_workqueue release worker of destroy_workqueue(),
-> which is the only destruction path of that workqueue.
+> 	ret = devm_request_irq(dev, ret, xlnx_spdifrx_irq_handler, 0,
+> 			       "XLNX_SPDIF_RX", ctx);
+> 	if (ret)
+> 		return ret;
+> 	init_waitqueue_head(&ctx->chsts_q);
 > 
-> Unregister the component before destroying the workqueue.  With
-> snd_soc_unregister_component(&pdev->dev) the component is removed from the
-> card while rpmsg_wq is still alive, so any hw_free() that the card teardown
-> has to wait for flushes a live workqueue, and destroy_workqueue() runs
-> afterwards.  The devres action installed by
-> devm_snd_soc_register_component() still runs later, but the component is no
-> longer found then and the call becomes a no-op, so the component is not
-> unregistered twice.  The probe failure path needs no change because no
-> component has been registered there.
+> ctx comes from devm_kzalloc_obj(), so chsts_q is all zero until
+> init_waitqueue_head() runs.  Once devm_request_irq() has returned the
+> action is installed and unmasked, so an interrupt arriving in that
+> window runs xlnx_spdifrx_irq_handler() with an uninitialized queue.
+> The handler calls wake_up_interruptible(&ctx->chsts_q) when the device
+> reports a channel-status change, and __wake_up_common() dereferences
+> chsts_q.head.next, which is still NULL, at address 0.
 > 
-> Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> A device that reports a channel-status change right after probe starts,
+> for example because its interrupt enable and status were left set by
+> the bootloader or a previous kernel, turns this into a NULL pointer
+> dereference in interrupt context.
+> 
+> Trace from a v7.3 KASAN test kernel, driver module built from unmodified
+> v7.3 source.  A test module registers the platform device, keeps the status
+> register reporting a channel-status change, and delivers the interrupt
+> through the IRQ core while probe is held after devm_request_irq().  The
+> interrupt is raised from a kernel thread in the test, so the frames below
+> show the injection path; the same test run with the interrupt raised from
+> hardirq context ends in "Kernel panic - not syncing: Fatal exception in
+> interrupt":
+> 
+>   BUG: spinlock bad magic on CPU#1, repro/79
+>    lock: 0xffff88800af7bd58, .magic: 00000000, .owner: <none>/-1...
+>   Call Trace:
+>    <TASK>
+>    _raw_spin_lock_irqsave+0x48/0x60
+>    __wake_up+0x21/0x60
+>    xlnx_spdifrx_irq_handler+0x88/0xa0 [snd_soc_xlnx_spdif]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_simple_irq+0xdf/0x100
+>    handle_irq_desc+0x60/0x80
+>    generic_handle_irq_safe+0x4c/0x60
+>    fire_fn+0xe1/0x180 [spdif_stim]
+>    </TASK>
+>   BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+>   Read of size 8 at addr 0000000000000000 by task repro/79
+>   BUG: kernel NULL pointer dereference, address: 0000000000000000
+> 
+> chsts_q is at context + 32 and its head.next at context + 96; both are zero
+> until init_waitqueue_head() runs.
+> 
+> Move init_waitqueue_head() before devm_request_irq().  The queue is the
+> only state the handler touches that is not set up earlier; it does not
+> depend on any later probe step, and the failure path needs no change
+> because init_waitqueue_head() cannot fail.
+> 
+> Fixes: b1d2a4cca20c ("ASoC: xlnx: add SPDIF audio driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
-> KASAN report appears in 3/3 boots; with this change the same steps complete
-> with no KASAN report in 2/2 boots and the guest shuts down normally.
+>  sound/soc/xilinx/xlnx_spdif.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, the driver
+> built from unmodified v7.3 source and a test module registering the platform
+> device: the report above appeared in 4/4 runs.  With this patch applied, the
+> same test produced no report in 1/1 run and the handler returned normally.
+> On v7.3 the patched driver builds with no new warnings with W=1, checkpatch
+> --strict is clean, and the patch applies to master b3b75d4f18c4.
+> 
 > A reproducer is available privately on request.
 > 
-> [   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
-> [   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
-> [   14.930888] Call Trace:
-> [   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
-> [   14.931032]  __flush_workqueue+0xdc/0x860
-> [   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
-> [   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
-> [   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
-> [   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
-> [   14.931288]  __fput+0x1f1/0x4b0
-> [   14.931351]  __x64_sys_close+0x50/0x90
-> [   14.931491] Allocated by task 82:
-> [   14.931545]  __alloc_workqueue+0x78/0xb40
-> [   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
-> [   14.931817] Freed by task 0:
-> [   14.931868]  kfree+0x31f/0x500
-> [   14.931879]  rcu_core+0x3f8/0xdc0
-> [   14.931991]  pwq_release_workfn+0x444/0x610
-> 
->  sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
->  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
