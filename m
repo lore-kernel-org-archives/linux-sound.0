@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269161;
-	b=ydMjx8xGLodN5amXn850ayIPkMAQixBKq08UeRYxWB0ocbTHYKmN4niHMTKjXQnYL0Gb
-	 Mc97v680jR/JKETwo1JNNsJssCKvIcVu1CV38MmhGFmwp4Kdp7wBPmJU5btk2HoC7OP+0
-	 yoogETJwC7ocP7jkNtYNwVC3/lDDGZiHpCZzPtwAXQnAs6BpZbCLdYjyQ7nf8xCfwaG9u
-	 jiGkaq6DTDAgpYQhyukxqWM7NtWst5yakJTMskYw7m0tOzPXKv4W2/sbUGYRKMTzzOVzu
-	 iRvDVkhQLz/8ikXu61m+a7YJ+gZoD6zQVssuDWFLh+rhbAtwWrss6pFOb2Yj+5d13EQ==
+	t=1797269164;
+	b=dC666t7RtwacyA4P4IbB5uMYl0xtWxlwWbc8ZqQCfJQWbtnD6s2oL/Z1y1UJSUUAeiUg
+	 /pIgT14rlXdvv+TTcKlDLgfb/uleRJOnoNEyPoD2WMb2isAYBbRK9zN3fit1cAjyEwwbY
+	 f6i725VGHl1a4BrnAnqtcZ8DN6MkgHlPzNcjS6ltbqn3t4os0Iay0HJa/BrgecujLCqZA
+	 aEkZdM+TmEEEk0QXgxnj0kT9EZjv37v8h0MoTAqhR+pH6t5e7j6eBb4k7zNMLRjt5SclI
+	 j8IqLCRlb50smQJmJjfC8yUsu6kJGBooGjbBuoZFcmU/jCWjxutQwQ7JBAFeF255FQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269164;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VKIiVZ/ZynDuDF5+DdBeXC4RApJ/Z9H8coKWvLFUPcQ=;
-	b=m8sSpssmKe+VvxHun32T+GW9K98fFrdgCj2vOrRZi7GrzI4aN9XOt4TkmB0TrahmU844
-	 QWXuALyNtvVDHSGTZb2PdWkDXegHkKpNKBHzm+2fXTWd7TBP93gj/cascIiiw8lsPmN7O
-	 rz25qiEO5NvooOpxqCnsRjqW1hwvxPuXJkHKbDdzgu3ei5UxT3Bj76E1CPq1RB6OXjJWO
-	 jZJ1QuE18MT/Kq5ZaS/8yjRP8ddx2AQa8mrfUAigFUrnno+Fh/HiPGrKxJv9Uq0wDGf6h
-	 XeLGYoaeN56aNHm+ikV+vOMKQxsGZnAkMdhvzgk22QaomBTVW6MMYQtMgCbrp366BFg==
+	bh=syp8CB3IA6bf7xBzBMyyw2D8EN13b1GuFRcSJijU5I0=;
+	b=2gBVsYGH8PofWhMCTnGRqM38R7HkvzHeP5w7qKuO+fZ1uFTJWc+NkTqvgpDV4uDnQmag
+	 YNAtFYa42CgyT9eL3Ec0P2RLTqFHj/oAF8nRBg94dFmUZQDctUanNCpYyCzwxRINXG6zv
+	 uZ2s8ETlv4RKx0PGJ/wHHqRmGB1ZIWEg3HRLGoO/kgFmEG0H8tZcZzW7cY6rKd2qyNj0P
+	 i/RI56vvaTwN7x2dIF2GCTYVcQ8r+k+TpOSUoCdNdlBHmQ5aSX8beAY90c8OKZGeQ5sOU
+	 +LzkNaRLKL2oQ5WoUZ8fU21tM+orzrdbCEGK0SMTabmNEZuYbCpKjiiw7zHQjYh0W+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/BnpCE9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36Oy98e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB039606A32E;
-	Mon, 14 Dec 2026 17:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F612606A32E;
+	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/BnpCE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474B91F00936;
-	Mon, 14 Dec 2026 17:25:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36Oy98e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224E51F01564;
+	Mon, 14 Dec 2026 17:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269160;
-	bh=VKIiVZ/ZynDuDF5+DdBeXC4RApJ/Z9H8coKWvLFUPcQ=;
+	s=k20260515; t=1797269164;
+	bh=syp8CB3IA6bf7xBzBMyyw2D8EN13b1GuFRcSJijU5I0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h/BnpCE9KCDlp3xEw2M4YDXyLLhbipQhGFJnWoSDAo6Xjs6S1AyQf4o0OBDxQ8B7N
-	 JJ/gVZVWqJRR7NwuoTvGPkF5MHe6dl3y8nycbzoZ9QAnPOv/2GaaM8T7vi//l9MG8v
-	 A8Z6kSjt1T8uZl9Nlc9LOrbn4bD3aApI6XOd3JQ6iLccnKNaSdlUo73jMy/DlqtT43
-	 Amu7F5M775+F6bTyPuZG7tSpMITXYXqnJCXO8gdzdZQtFutojzLAy9AM1yHfG6Zt8P
-	 ub8sgaJim9t65X1zRbML4WFY2UhuAz4DE3gXFgOZ+fyZDIzTL4xDreB/mkqAxrm9ZZ
-	 Pk1JjmM8rOPNA==
+	b=a36Oy98eA0K4kgdLBN6HCrk+rdnL49gyFX8JHM9ibZiKS6vw2QKxxsnDi3oGguf9f
+	 OCdHvbRgnoaO9nmsvT9BxprzDUUI7ue4Q7/PuEwJDHF80NHQ5o/ex+rIJe0ablWkHS
+	 7rwVgZtc1s3Q7ee50QR0SH9LN6UY5EfI/lZwXpHcuh3PXj1JF1F/TAmBxNUOVJs0tK
+	 A3XI97BSrMwBwLUnW5+KQ3pdon+OTnS7WId7AkgYigTy1Nf1/dLYZYo1qW0qgek8k7
+	 S4uRv8FapMwwvfykuzlYIO70dKNGecPHauaGDADGWdufuS1q+NEi0TpF0YhbSeu4zu
+	 uHLUzu/K08Owg==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com, 
- cosmin.stoica@nxp.com, Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-Cc: patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
-References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
-Subject: Re: [PATCH v2 0/2] ASoC: wm8962: make GPIO-based HP detection work
-Message-Id: <179725839915.34690.2123342902603769518.b4-ty@b4>
-Date: Mon, 14 Dec 2026 14:26:39 +0000
+To: rafael@riseup.net, Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+In-Reply-To: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
+Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+Message-Id: <179725844634.34690.16732836913049756560.b4-ty@b4>
+Date: Mon, 14 Dec 2026 14:27:26 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,27 +61,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1562; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9DjVFrp13RxZvtGlOms26ZKF/Z4vZOsRVVgxn4pUReY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1JYELDdpVttzRerDVzGZbv0trutW5ec5hKyJ15QKf
- V98Pv59RykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZSUMPI0FUh/aSAx0xX3a26
- RFh1xiuXqPdLeBvjky6mpFQflGTWYPjvZpsjYlw3XXrG0u36fhrPnBx1W8zOMWrbPAsPusYx9yg
- rAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Wr68MktMv9WenZsxPx+q80BUUTuKXI8Hkx93JZzDFYM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1FbaXyn6XPeW48vlR6bvPU8WZU2fW5chZLq7r6eAh
+ fMee7t9RykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaiIsjwv+K7f3ftVNWd4XUP
+ dB+dm/xua0fLi5ZlJ6JfzbK/vWDnlTOMDFvuhPlsZ5xmNYt3isqqJ5a+S+e4Fh/6XZzddeuBcoj
+ qcV4A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 10 Dec 2026 15:56:25 +0200, Laurentiu Mihalcea wrote:
-> ASoC: wm8962: make GPIO-based HP detection work
-> 
-> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
-> Hello everyone,
-> 
-> This series contains a little bit of a mix of patches (2 features and 1
-> bug fix) that are needed to (partially) make the headphone detection
-> using the GPIO2 and GPIO5 pins work on NXP's MR-NAVQ95 board.
-> 
-> [...]
+On Wed, 09 Dec 2026 11:21:27 +0000, Charles Keepax wrote:
+> ASoC: wm8731: Power blocks before ACTIVE and OUTPD
 
 Applied to
 
@@ -93,10 +79,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: wm8962: implement GPIO .get/.direction_input callbacks
-      https://git.kernel.org/broonie/sound/c/0babe97eeecc
-[2/2] ASoC: wm8962: add GPIO interrupt controller support
-      https://git.kernel.org/broonie/sound/c/21ff78f5e5b1
+[1/1] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
+      https://git.kernel.org/broonie/sound/c/69104a0c5c1b
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
