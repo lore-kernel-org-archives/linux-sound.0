@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239275;
-	b=xilrBF+waKLoqjX0+QA4Rok0RDq0rvXiJjGeTweIC/R3SL9i6sQ8LuEI+aeIF45r1y5v
-	 XqqdY8N97CuUHXTNy6Cxj7eZn0NR1keMD2aLnzYy/x+sI34G3kcJPOkGODx91psh4+tG1
-	 0XK6VMamGGgWLv39SpSA9zeu6m4L9s42aqrgMgnP7/MdAef+p0ZSVq/s3fLUlerJ402C5
-	 YAgN/zOg3Py0Fvzq1G9ozfVHonsw11ZCr3vwPN+eaCXHhi17MHUyMz7aexqaMVZsauCab
-	 ZQen2f9Ki34kYkAAWeiJH1bhCooDPcMPTB0LQdpubtadd3DfV/3J9oSB0aBCStP7p8Q==
+	t=1797239274;
+	b=p+BYSFoTzNubrtLRDhMfNIMFi2g/vt803rn3DtFK5gGbMfBiJUAgV9nA+78HlGkcVO7F
+	 hXoqunE9hQzfY00eJ4Vm4UF98RPg/PGEuHExyeJLySizezPZcvAPj6J4/Cd+SkxPkg9oA
+	 Ac4PTD1l4nzjwxGEsyplk+P4aqM+AO7Mg5wSg7lc9TIIjkd6ahFS+czlvfUWvmDg9nHxU
+	 1t90upNuC0Ii0dHG/5BLvbfwsZeb3onvZsou9I2izgKquGgAPvBkO+drD+CwhKwam6aJm
+	 bMi0koO1NaI2WnY4vWANsY1DX0irqe4OsXQp000eEfkum6iE/GTiEsJEtWMlkTZ3Azw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kB3N5CLaKkIOaVEsVdoq7ELfH2IKzvuyft8p8AvPFBc=;
-	b=r/9oGyLFjJbfhBK9VzioRHNjp8aZdSASEEjwhTdEjlXNVQQsZKjv9Xpy8rfEQfrUzfiH
-	 VcXqXy3lTzvqqYupe4iMdNrJfogy+k9nWyoTRt8WZ82OYMxUM826NTlBcCOabpE0lV9CH
-	 DQkuKzZIasxqaN5bKzVRxHLKxv7m012fXiDUapC1Xf6pc2KqRwXSBiNgaeuK6WJwp4x0o
-	 ZOM6cx4OIby8nTceWpkgNDyPpRQEMmD6qiUueh89eaULeEj50FHbqsEBKTO+he294ZLu8
-	 qnKsNEqI+kvr5vVoTNfdTdPf6pAAvteuJKapSAD8o6DnCA0WvEp3bQIs34/iy5wFomA==
+	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
+	b=w8EelXvSeC940KlI0o3AJK0i2X1IH0y2PNFTvZqIanfHRto+1Hg5ZXx0UWz7faJdboIV
+	 moDRz6ydae0O/VIKcgl5+XkQOnHIrL43RJEc3j4p2nqfn07Y7x9/huQgb2L3hJogImJjz
+	 4pnLAToieNRGBC1hlmjqMVOCbfiUAa5XjUJ1LknWFFAvwTEzc1ubQ32NCJkawHfVWIKwO
+	 jVjy0RBUzc7V8KHkWEBqi/65P5QPIag3Rp2JNga3+J9mjU1H8vNV5awNcZfjm1T6wcNBm
+	 F310KXtXUHVvVc5IT1kMxfuisNsRQuOm5psAfXt7jWC36MBz8WqBc5hFl8RtwfwKIhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXbt9c2o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696D8606AF12;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXbt9c2o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C8D1F0180C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEB860A3835;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B801F01823;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239275;
-	bh=kB3N5CLaKkIOaVEsVdoq7ELfH2IKzvuyft8p8AvPFBc=;
+	s=k20260515; t=1797239274;
+	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RXbt9c2oAQCxDROKnd4Wip2ro5uAk9LKtEyRVpJ8VByQRVuWcyYN6oHyNxMl/Nv9L
-	 lJslDrjWRjJNBAUfLTzWKmCfWhhPsTwijnfsnrBQYQrxZ858VL+Ux1M87p3ENu85Sb
-	 nKyTF773IRCF8hHSAKD6gMHPaQqWi7i1DJHo47ZRQmfFC4UFva9s2bvLCQfD5uMX2o
-	 E4z5gwi7zEhIvIUg21gkcKC/uxP++i9gfjPhmO1QUr/1D/n5Ks3g5XVGN/f76bSP4L
-	 B4lOtp+f4UjZNwkcOPWasNCi47O8NrVVv6vuNGzsfMTELhm2GMslvtoKHhzbTOW9VD
-	 mWkNW/MauwUGw==
-Date: Mon, 14 Dec 2026 10:07:52 +0100
+	b=ZPAfYovdRogN0UFL5rv5tuRJaGd5rKnWD4YymqPHYHN31DltGYuWrpfvVwLvJDO4S
+	 9bqjpFPouIi9lYWTzSDSFfp9pFiHppOLEKr00vcTkOchw7HHXf+5xUIS7SrKDbnvSo
+	 5FJisqtCW81cIfTHBfMQn4n8ouykwX8vP9Qqkg7ga3NLdmqa5X0SewE0/YiZzsrcqW
+	 +MjxfBqzW++SpvL+M8+CBzgQ0gONvvg5OMtehp4G98kCbfS/L8RFGBe+ZVGuA29IRu
+	 kv35UTWLqHxyhteCdxVvliJWvc3mHMIzkHV1vlaEUBe+LGfsgl6BGNpFDBnFaAqqXx
+	 prXCsXej8RaLw==
+Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Takashi Iwai <tiwai@suse.com>, 
-	linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
-Subject: Re: [PATCH v2] ASoC: uda1380: cancel the flush work on remove
-Message-ID: <20261214-piquant-generous-dingo-c52dfd@quoll>
-References: <20261212092918.2753391-1-haojiang@stu.pku.edu.cn>
- <20261213141624.3543623-1-haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Jaroslav Kysela <perex@perex.cz>, linux-kernel@vger.kernel.org, Takashi Iwai <tiwai@suse.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Kiseok Jo <kiseok.jo@irondevice.com>
+Subject: Re: [PATCH] ASoC: sma1307: unregister component in i2c remove
+Message-ID: <20261214-aquamarine-junglefowl-of-kindness-b7d6a3@quoll>
+References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,122 +60,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213141624.3543623-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 22:16:24 +0800, Hao Jiang wrote:
-> uda1380_i2c_probe() allocates struct uda1380_priv with devm_kzalloc_flex(),
-> and uda1380_probe() initializes uda1380->work with INIT_WORK().  The DAI
-> trigger uda1380_trigger() queues that work with schedule_work() on PCM
-> start and stop.  The i2c driver has no .remove callback, so nothing
-> cancels the work before i2c_device_remove() calls devres_release_group()
-> and frees the uda1380 data.  A work item that is queued but has not run
-> yet then executes uda1380_flush_work() on the freed data, reads
-> uda1380->component and uda1380->i2c, and calls uda1380_write(), which
-> reads the freed uda1380 again and sends i2c transfers for a client that
-> is already gone.
+On Sat, 12 Dec 2026 17:29:10 +0800, Hao Jiang wrote:
+> sma1307_i2c_remove() only cancels the fault work and never unregisters the
+> ASoC component.  The i2c core releases every devres entry attached to the
+> client device right after ->remove() returns (devres_release_group() in
+> i2c_device_remove()), before the component devres action runs.
+> sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
+> with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
+> firmware setting, so a userspace write to the "Reset Switch" ALSA control
+> that is still in sma1307_set_binary() keeps reading sma1307->set.def after
+> the devres group has freed it.
 > 
-> A KASAN report in uda1380_write() obtained with the unmodified driver on
-> Linux 7.4-rc6 is included below.
+> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
+> current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
+> freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
+> the sysfs unbind, while the read is in the ioctl task.
 > 
-> Add uda1380_i2c_remove(): unregister the ASoC component and then cancel
-> the work synchronously.  i2c_device_remove() runs driver->remove()
-> before devres_release_group(), so the uda1380 data and the component are
-> still alive while cancel_work_sync() waits.  Unregistering the component
-> first takes its DAIs off the global list, so no new trigger can queue the
-> work once removal has started; cancel_work_sync() then also waits for an
-> already queued or running instance.  remove() runs in sleepable context.
+> Unregister the component from sma1307_i2c_remove() before
+> devres_release_group() runs.  snd_soc_unregister_component() drives card
+> teardown synchronously, including snd_card_disconnect_sync() which waits for
+> open control files, so an in-flight control callback finishes before the
+> devres group releases sma1307->set.  The devm_component_release() action that
+> runs later finds no matching component and is a no-op.  The delayed fault
+> work is cancelled first, as tas5805m does.
 > 
-> Register the component with snd_soc_register_component() rather than
-> with the devm helper so that ->remove() is the only owner of the
-> unregistration: once ->remove() has unregistered the component, the
-> helper's devres action must not unregister it again when the device's
-> devres group is released.
-> 
-> Move INIT_WORK() from the component probe callback to the i2c probe
-> callback.  The i2c device can be removed before any card is bound, in
-> which case the component probe never ran and cancel_work_sync() would
-> operate on a work_struct that was never initialized, triggering the
-> WARN_ON(!work->func) check in __flush_work().  Initializing the work in
-> the i2c probe makes it valid for the whole time ->remove() can run.
-> 
-> Fixes: ef9e5e5c31cb ("ASoC: UDA1380: change decimator/interpolator register handling")
+> Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Register the component with snd_soc_register_component() instead of
->   devm_snd_soc_register_component(), so that ->remove() is the only owner
->   of the unregistration.  The devm helper stores the component and adds a
->   devres action that calls snd_soc_component_unregister() when the device's
->   devres group is released, i.e. after uda1380_i2c_remove() has already
->   taken the component off the ASoC lists.  Reproduced with CONFIG_DEBUG_LIST
->   on linux-next 20261211 (b9e6e5246), see the list_del trace below.
-> - Move INIT_WORK() to uda1380_i2c_probe() so that cancel_work_sync() in
->   ->remove() never runs on an uninitialized work_struct when the i2c
->   device is removed before any card is bound.  The v1 code triggers
->   WARN_ON(!work->func) in __flush_work() in that case; reproduced on
->   7.4-rc6 with CONFIG_DEBUG_LIST=y (kernel/workqueue.c:4609).
-> 
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa; CONFIG_KASAN=y,
-> CONFIG_DEBUG_LIST=y, CONFIG_BUG_ON_DATA_CORRUPTION=y) and on linux-next
-> 20261211 (b9e6e5246, same debug options) with a fake i2c adapter and the
-> unmodified uda1380 driver:
-> 
-> - v1 with the i2c device removed before any card is bound: WARN_ON in
->   __flush_work() on 7.4-rc6 and on linux-next, followed on linux-next by
->   the double unregistration BUG below.
-> - v2 on both kernels: the same sequence is clean.
-> - With a card bound and the flush work parked in an i2c transfer while the
->   i2c device is removed, the unmodified module reports the KASAN
->   use-after-free below (1/1) and v2 is clean (1/1).  With v2 the remove
->   waits for the parked work in cancel_work_sync() before the devres group
->   is released.
-> 
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee) with a fake i2c adapter, a dummy ASoC card and the unmodified
+> sma1307 module, CONFIG_KASAN=y.  Without the patch the use-after-free
+> reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on current mainline; with
+> the patch applied it does not appear in 1/1 run using the same test loop.
 > A reproducer is available privately on request.
 > 
-> The helper module that models the fake i2c device and drives the
-> component/work lifetime adds the frames marked [test_env]; they are not
-> part of the driver under test.
+> BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
+> Read of size 4 at addr ffff88800c71f8d8 by task reproducer/94
+> Call Trace:
+>  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
+>  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
+>  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
+>  snd_ctl_elem_write+0x16c/0x200
+>  snd_ctl_ioctl+0x1ca/0xa90
+> Allocated by task 94:
+>  devm_kmalloc+0x57/0x140
+>  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
+> Freed by task 73:
+>  devres_release_group+0x144/0x1d0
+>  i2c_device_remove+0x67/0xd0
+>  unbind_store+0xac/0xb0
 > 
-> [    8.165920] WARNING: kernel/workqueue.c:4609 at __flush_work+0x6dc/0x700, CPU#0: insmod/77
-> [    8.180260] RIP: 0010:__flush_work+0x6dc/0x700
-> [    8.194913] Call Trace:
-> [    8.199289]  cancel_work_sync+0x77/0x90
-> [    8.199699]  i2c_device_remove+0x34/0xd0
-> [    8.200103]  device_release_driver_internal+0x21b/0x2e0
-> [    8.200660]  kbv_nocard_init+0x25e/0xff0 [kbv_nocard_stub]   [test_env]
-> 
-> [    8.285056] list_del corruption, ffff88800c6c4c60->next is LIST_POISON1 (dead000000000100)
-> [    8.285095] kernel BUG at lib/list_debug.c:56!
-> [    8.285109] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> [    8.296888] Call Trace:
-> [    8.297305]  snd_soc_component_unregister_unlocked+0x42/0xb0
-> [    8.297796]  devm_component_release+0x2a/0x40
-> [    8.298175]  release_nodes+0x55/0x90
-> [    8.298491]  devres_release_group+0x144/0x1d0
-> [    8.298877]  i2c_device_remove+0x67/0xd0
-> [    8.299664]  device_release_driver_internal+0x21b/0x2e0
-> [    8.300460]  kbv_nocard_init+0x25e/0xff0 [kbv_nocard_stub]   [test_env]
-> 
-> [    7.825670] BUG: KASAN: slab-use-after-free in uda1380_write+0x1de/0x310 [snd_soc_uda1380]
-> [    7.825677] Read of size 8 at addr ffff8880094bfe90 by task kworker/0:1/12
-> [    7.825695] Workqueue: events uda1380_flush_work [snd_soc_uda1380]
-> [    7.825703] Call Trace:
-> [    7.825771]  uda1380_write+0x1de/0x310 [snd_soc_uda1380]
-> [    7.825794]  uda1380_flush_work+0x91/0x110 [snd_soc_uda1380]
-> [    7.825882] Allocated by task 76:
-> [    7.825898]  devm_kmalloc+0x57/0x140
-> [    7.825903]  uda1380_i2c_probe+0x23/0x170 [snd_soc_uda1380]
-> [    7.825986] Freed by task 76:
-> [    7.825998]  __kasan_slab_free+0x57/0x80
-> [    7.826001]  kfree+0x31f/0x500
-> [    7.826004]  release_nodes+0x6d/0x90
-> [    7.826008]  devres_release_group+0x144/0x1d0
-> [    7.826011]  i2c_device_remove+0x67/0xd0
-> 
->  sound/soc/codecs/uda1380.c |   17 +++++++++++++----
->  1 file changed, 13 insertions(+), 4 deletions(-)
+>  sound/soc/codecs/sma1307.c | 1 +
+>  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
