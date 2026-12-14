@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343764;
-	b=cTN3qPOCPn2EjlP4UQCP4qbVJaqaoVXiwflkzTqhM+R6B3/NNUjSSWiEcOdu0q2V45tw
-	 JeJDHBX1ZERnJYlamH+IQ3LdSmYAyhPWRxN9sGAT7mjrZStrqTDEeUS2PmeYGtIbmYmH7
-	 RtrieRgE06K6Djehr+TwOXwpq6Sm639Vh4EZUbmyk8gaEOcKmwxVYw5irRgiKHWaRkugM
-	 8lrneUJuZF2HjixLVt0JPwo6+S49F7eKjaG2SfXXvKos1IAVGioF665pc9dCxcl40HNyW
-	 BjKyyHOHH35I5IqAJx5zwnX+0jYgeorSiSLivninexNCOmzAOOfQ0pTcp9Y5yJ86tFA==
+	t=1797343776;
+	b=O69MoXhf4omiMXCk7fK8aKQqKxPLjQ5z30fpovgCyvWgKmZepi7hRxfbUcnNDEFq5zrp
+	 MH8tX8C6QQUXxZLZ9M5U/1Zighj8rHElD0AlqqCf512ISkfPud8mlwCbXTdjmv4G/XPgk
+	 J+m4Qsx0TRpwTOkpM4O6eRO/5A9hf5oyPdInAt0WNtsUt9zn5q6dZAD4g70vyO/LtHhK1
+	 b3eYhqmg2NCW9+HiC98Ej6ZSI1JRRi+eF+UIS1oC2A5dWWHjlgQhQc6oBzflC3AW8jlqc
+	 BgoS9kaoy2tfEan/9Aj0AlWD1ZGs7WH4ltww8iTXN8mXUC4dDQiBUq8B9eSuWdwHRiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343776;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5xzXRm0wowjEbcojW+0jXY8IBQM5OF3CG8OtkBoNgcM=;
-	b=dUXBsvR5jpufk/m6irKzUXIviZQlw3CfzlkN5KrhiWPGT7bvfLpJpy+wblFimaQ5egUe
-	 iSZ6jOyMmrja7z0EXL3oMNYOBQEBg3LEMUt31cZLJwBZl/qS7sxKRnLLDsiuwufw06f24
-	 W4LZQ9IJQM5TEYDBOG2WTdPBGDMSz3iuN7fcS7eM4Y+3jTDSfIjkDGyOg4AevNzSnOBC+
-	 KmyiUHojSIZqUe0PcZnma4cylR0PqnHi7LQ46/hMGIJjK8NM7psJ20ZAjdu0oHHhjdbe2
-	 pLplMCN6qRGkvihdUCxim9yZvayE0TQI5iBd+NlnvenswFyJZ6JjXjSfT47aZVyqczQ==
+	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
+	b=J0CoW45vDBWI9WKX+DB/DotXrx5rHp5oWJoZT34PTKOZYzdYm1R5wqKtQXTbsivyqqQu
+	 T5Y114dYgE9ea6tLV4X1MsO8fdNzBSeGq+8EfQChlu1L7lhmEBz2OLRBH3c/PGIzKE5cH
+	 vZmr+h7EL5TmhesY8dKw/p6qo6E27gFa9PXCG5BXAA07NiihBgOZh55eDXMd4DYGL53nL
+	 4SJgGMkVBMRNw47Q7wRcfBMkSehr3aa9wzz8gxejplkAqwaZsFYxpQunmKyWF33Z5tDFC
+	 4oMA4k6Qai3KauEn8k/+3x2Ddd8gvbzKuq4Fdg3rfoEczbwfsHlxQxXyZh5G2x6uF5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9nqx1Tu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADF2606A31D;
-	Tue, 15 Dec 2026 14:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31D;
+	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9nqx1Tu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E714A1F00936;
-	Tue, 15 Dec 2026 14:09:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E91F01565;
+	Tue, 15 Dec 2026 14:09:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343764;
-	bh=5xzXRm0wowjEbcojW+0jXY8IBQM5OF3CG8OtkBoNgcM=;
+	s=k20260515; t=1797343776;
+	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=X9nqx1Tuk1GRCqkalsUg33z7HPfBybmFhaZwvJ/B4a0dj++RbVxH5WgTpyRZDXjV1
-	 mj3jtic2vHL+aPNfeigqMsJz1Sxx1uJQg7DnDTyX7snUgYRLdYVnpVWqJzE1EORlSI
-	 l5qoyuPkGbTTBMobOY3XcGISZnboAnXqAESakS05FOW+otAVzhfanVoV6xR5dotHg1
-	 rd/OruCtG6i9DQ+z83dEBDaYjgCSDBbBT6ZEb/wNHfPo/SUMpggSjzLk6Gw+q5VMx9
-	 seganoXqf1rW3ZfHqem7TqgqUzZdAccKBAtwh1jIybCK0oWDzISh3vujOO1cCwOdv0
-	 bS925E0yC7Fsw==
+	b=HnX1p+PajMEl26Yk2YQjdT60WYUaKapbhaMCe3ReCS+qgSI3NK92mlQXG8Wyx/C4N
+	 gjRkNPYEOBlFoiDFYwK3d1SYVwPTvME7GzAYcSo0IV9LJu4jWKiF6PvTtQonAGtG4T
+	 IwSQfUVGzsis9ipInFUQiCat/tqvZke3fb4a6jyxxZqRo0zHpjqzpjtC81z0yCCjH4
+	 ZsOwt8WV/yPFcn6U3qI8oTxo9XVxaXL+Vz2bo3pO4vF/SCsOxVZW242X2hIeC2SM7I
+	 2BvdAtsya/KcfBmbpiZsWRP+Us5stFg0hNqvaL24rz90wdnTMu83LCSRUQXfIfwT9Z
+	 nfNWeyWZpMhEA==
 From: Mark Brown <broonie@kernel.org>
-To: srini@kernel.org, Jiekai He <i@seaslug.moe>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <010601a2511aeb17-0f405f3a-7ff9-4b3d-afe5-b398aee9feb1-000000@ap-northeast-1.amazonses.com>
-References: <010601a2511aeb17-0f405f3a-7ff9-4b3d-afe5-b398aee9feb1-000000@ap-northeast-1.amazonses.com>
-Subject: Re: [PATCH 1/2] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate
- to u32
-Message-Id: <179727510353.34690.3651233266123174139.b4-ty@b4>
-Date: Mon, 14 Dec 2026 19:05:03 +0000
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
+Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261214181211.524793-1-irogers@google.com>
+References: <20261214181211.524793-1-irogers@google.com>
+Subject: Re: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in
+ static clock descriptor table
+Message-Id: <179727884153.34690.3045918608416227185.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:07:21 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,17 +66,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1251; i=broonie@kernel.org;
- h=from:subject:message-id; bh=GL26OI5pZGCcA2nvDT1XEMgzE+ardCS1eQoOlzvVEuQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvQRYpmybbb3rzMn54r91rR+eON/3fdcBCbPc02sFf
- Fu+zcj16ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBE3A4z/A/auTSA9fiJHMfM
- S+26K1vFnpgK5gmHKFW48KRsvyrs0QNU8SFnQvzH6wt5Ph1j4Cy9+KKy4WD0VNvUKqMn6ouleX5
- xAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=WXTrVVu8U4eM5ncetnxseA6is/9w21XqK2G9rW2cBYY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvWSkbeR+vFLb2B0vXewn2sTyqH5F9y9DK8lLR/72L
+ in+cCWmo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOpWMLI8N3mwuXccmcf7wam
+ I2EJoqkZqo9Uyjacap5/LWFG4venxUAVKYeE7d/xnvkuU8Ul39K1xftabdJXxqRj8QdupZ2Yk8A
+ LAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 07 Dec 2026 15:24:08 +0000, Jiekai He wrote:
-> ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
+On Mon, 14 Dec 2026 10:12:11 -0800, Ian Rogers wrote:
+> ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
 
 Applied to
 
@@ -81,10 +84,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
-      https://git.kernel.org/broonie/sound/c/54643d20a9c3
-[2/2] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device open
-      https://git.kernel.org/broonie/sound/c/f2f2231ce41d
+[1/1] ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
+      https://git.kernel.org/broonie/sound/c/a1035c895f6c
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
