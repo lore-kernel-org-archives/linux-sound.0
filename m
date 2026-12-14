@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286257;
-	b=uy4kC7w8KGOzVOn29W4WQwyV6K9OhleTc/ePGTytVjcyHJbWdmn1l4ejKBVh2HOqpaC5
-	 sEVp740kn9m3IMcMV92YE8Rrzx1goKrG8GUZovRAuyYfU7ErA2fD3yqWVjeQYDrxdpe1u
-	 TicJNELpq5Dpl7Nq6WgCiqAqUL4YxcspNDUZ9T/i+5PFlZKsAaN1/4O4ZmAbYKTdSn06O
-	 BA0Tr1H18AzyQopCMR2OyVSdaiNPyLtRYrhCwIeNVhW7mUXmhaOWp9SOPB3BfxoYYvoEs
-	 kjhJ9c3W7Xao5hPdAcnG8aozjX7pEcFKGU2Y50kcRhgZ43tBNLS/ZW5HJZhLOu4eJJQ==
+	t=1797286985;
+	b=U2gXowR9NOLm5iO0YELa00mVGtRtuqRmown4XH+BJxa3ZnKNHmkhuPrpovhgJqcwBml0
+	 xmb/uPJqNPQex9hZQJb41UDih+xtR04SjtC74U8LQTggWG4Bp30OHsbDyX3Zw9s2mMn3m
+	 HTLUD+jxQ0UAqXfPC4VD782wBgZ2ZTjJ0mKuWpm3chZH5X36EiJWNsa6W0M9EWXFo/onn
+	 qcSihr7ZulGhZ6ne2vtxtyCY18aCygzG6On2tV9t9474hm5T04s49YAcrpFq0eon10OWS
+	 qo2iNWunriGeYcXuotgtDWau9rUxtiVNEAXbemZr9XiTaZbnH15JmdOrVz0OiENPyCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286257;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CLuUOmxKZoiWbbpR1j6LFtNKg3Vctm3YVcadTBGzP+0=;
-	b=ih4WZr9ar6ieQmizOgP34TjiPMtKE2V06FY9sN7lq+wBI+r2tlLsMVHM5yhxjw3O3I41
-	 upSH1LmclOAH0PiLcGaR6lfhuogm9PmT7DQgMFQFaEOE34+gFm3m0XUjzYP+zOjeCsIDs
-	 qgRk/EBUxMMpqucwFtwEZYrkBft9+TeG9hcTeuDoIJZc62C8/+cK7aAug18pOAyB4i85a
-	 AL/hFeMqtbIpKuuETXDEgMEj1hmHtI1zhCb3BmCWpyqR+480wEI6eatsl0Dn3q/FDr+jG
-	 YAj8F0b+nJM30kjdLozY8xCJx4QyG+Jl3OysJ3qT4OpwhhretpE5i8wbDdgjiNmDsFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286985;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=1vlRR3cECVBu6JGYf0o9VKE8c0oEZi365KRMgp1yrlQ=;
+	b=Iy2qrW4943JAVcTJeqqEMEWwYc+Cyx6WYa1fj/NJSFf+CQf8oXRjGzZaXj3dPDopoNCO
+	 yylnLsKnPlSJkOJfuFx8nD+S3444rW5UMXsjWKCmCuahwuuCWoYmCkVhZVW37+Z/SfUqg
+	 IiRebfzQrwsjIhLT1Xi9FceOLYmrF4aMJlFoxQEHQXpOtqyA8uEgdU1o09mx9/R/0ChxI
+	 URA60qjI5B6sZV8R8jXFBHD2+ozLkkaIrj/0vWUbx4sTSdum9Pvz9Wcz0slLxZ9nb3zYi
+	 z9MfftCSdZotJuIBFVosDdC/90CXZWKx3ZQ9Jee93OZN1v7LF75vmbcovn2D2WsxLFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MrbbDl8i;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=aw3uttnsonffxbou24i6cwefe4.protonmail2 header.b=LqHw6lds;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E5A606A31D;
-	Mon, 14 Dec 2026 22:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E5A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903F9606A32C
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 22:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 903F9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MrbbDl8i
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=CLuUOmxKZoiWbbpR1j6LFtNKg3Vctm3YVcadTBGzP+0=; b=MrbbDl8ixnk4T40ZU82PZ+GZOA
-	pZfMsj4PyrEb0FqfIIFE30CgTp5Xx8ClSY+q4jSvRKLGe1eLnx3gDQXSleq91WENI8fZYph7MDfdF
-	tKsIbwuka2jEdm4PibHOE0aEMwU2CBP+RPYtnjUiwAWwy3moy/cS2Cfw+GaiLr8lPPvaH3sFFFzsE
-	ZYr1o5CQeYffgT9KzsHNHLt82B8IY2CZj/tGS8EZSl6VY8+wAMt94nE79MHAF7s1MoTsolR51c+9o
-	mwylKQ0ioOvuS8U4PZVDh8cad3ECWYzZpzT9GAXdoXD+mYpC8Y/PkHw1G4UO0avIfq52YgS4GKrtF
-	8Axm6hBA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEFy-000000091Nv-421q;
-	Mon, 14 Dec 2026 22:10:54 +0000
-Message-ID: <2dba1b7e-794e-4b92-a71e-dd7754ba65c0@infradead.org>
-Date: Mon, 14 Dec 2026 14:10:53 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=aw3uttnsonffxbou24i6cwefe4.protonmail2 header.b=LqHw6lds
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=aw3uttnsonffxbou24i6cwefe4.protonmail2; t=1797286981;
+	x=1797546181; bh=1vlRR3cECVBu6JGYf0o9VKE8c0oEZi365KRMgp1yrlQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=LqHw6ldsEBW8SYeRMe2sAphMZZDZG0nxXIBAmL8ltlZvTN8/l9LhmUMfDtxZhDqu6
+	 WjuQ3GVo07mpoV+VQGqMIrsq/UbZIExMsI43NKv82rTJspVsfZMH/GP8l2r417QvOa
+	 oCxlMCUz6IjQdXUPV+Lw1ULZw/anXWQbtWFZkpJ6+uojtVa9iAvSS2oV1fix/p6Kxz
+	 zOszUtUvVX6K1La8fUbgLXryG9cWoUk7gRoonPxp0Hey2ikS8FHAgZiZeezDEPnEvn
+	 y9D3BHuIua8W/01u+WYsnYN2GYN10eseo1GJHLigUD10gFWYNWvfNCp1jf3ENBRQvo
+	 q4k9F9V+OfZQg==
+Date: Mon, 14 Dec 2026 22:22:56 +0000
+To: tiwai@suse.com
+From: ilobilo <ilobilo0@proton.me>
+Cc: perex@perex.cz, linux-sound@vger.kernel.org, ilobilo <ilobilo0@proton.me>
+Subject: [PATCH] ALSA: usb-audio: Add quirk flags for JLab JBuds Lux ANC
+Message-ID: <20261214222214.256122-1-ilobilo0@proton.me>
+Feedback-ID: 131802977:user:proton
+X-Pm-Message-ID: e1524b8d5364415703ec32be62e6dccab9b31db2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,45 +60,78 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 01/13] ALSA: jockey3: Add probe skeleton for Reloop
- Jockey 3 DJ controllers
-To: Frank van de Pol <fvdpol@gmail.com>, tiwai@suse.de, perex@perex.cz
-Cc: corbet@lwn.net, khan@linuxfoundation.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261214182100.412414-1-fvdpol@gmail.com>
- <20261214182100.412414-2-fvdpol@gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261214182100.412414-2-fvdpol@gmail.com>
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------b4f5897c786530324b455a70eef11d03bfc187cfbeda8a7165a91ea0efceab3b"; charset=utf-8
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------b4f5897c786530324b455a70eef11d03bfc187cfbeda8a7165a91ea0efceab3b
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+From: ilobilo <ilobilo0@proton.me>
+To: tiwai@suse.com
+Cc: perex@perex.cz,
+	linux-sound@vger.kernel.org,
+	ilobilo <ilobilo0@proton.me>
+Subject: [PATCH] ALSA: usb-audio: Add quirk flags for JLab JBuds Lux ANC
+Date: Tue, 15 Dec 2026 02:22:14 +0400
+Message-ID: <20261214222214.256122-1-ilobilo0@proton.me>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
 
+The JLab JBuds Lux ANC (3654:4a55) fails the sample rate query on
+connection, which logs the following errors:
 
+  usb 1-5: 1:1: cannot get freq at ep 0x3
+  usb 1-5: 1:2: cannot get freq at ep 0x3
 
-On 12/14/26 10:20 AM, Frank van de Pol wrote:
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 80912177a33aa..7e746de948e27 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23698,6 +23698,13 @@ F:	Documentation/filesystems/relay.rst
->  F:	include/linux/relay.h
->  F:	kernel/relay.c
->  
-> +RELOOP JOCKEY 3 DJ CONTROLLER DRIVER
-> +M:	Frank van de Pol <fvdpol@gmail.com>
-> +L:	linux-sound@vger.kernel.org
-> +S:	Maintained
-> +W:	https://github.com/fvdpol/alsa-jockey3
-> +F:	sound/usb/jockey3/
-> +
->  REGISTER MAP ABSTRACTION
->  M:	Mark Brown <broonie@kernel.org>
->  L:	linux-kernel@vger.kernel.org
+The device also produces a short burst of static when the USB
+connection is established.
 
-sigh. That entry is not in alphabetical order, but then the one above
-it is not either. :(
+Set QUIRK_FLAG_GET_SAMPLE_RATE to skip the sample rate query, which
+removes the errors, and QUIRK_FLAG_IFACE_DELAY to add a delay after
+interface setup, which removes the static.
 
+Tested on real hardware by setting the quirk_flags module parameter
+of snd-usb-audio to 3654:4a55:get_sample_rate|iface_delay and
+reconnecting the device. The errors no longer appear in dmesg and the
+static burst is gone.
+
+Signed-off-by: ilobilo <ilobilo0@proton.me>
+---
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index a0976c6c8..af0b18897 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2883,6 +2883,8 @@ static const st
+ruct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
+ 	DEVICE_FLG(0x35d8, 0x011d, /* MOONDROP DAWN PRO2 */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x3654, 0x4a55, /* JLab JBuds Lux ANC */
++		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
 -- 
-~Randy
+2.56.1
+
+
+--------b4f5897c786530324b455a70eef11d03bfc187cfbeda8a7165a91ea0efceab3b
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0FgmsgbD4JED8CDprnZQblNRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmdOTpyKDZonheEVvPvq3+1CFiEEnSDb9zuB4Pqk
++Z/bPwIOmudlBuUAAMp2AQDXgl/3/xbZWDuW2CFqtdO+rkQU4FUDgweldrON
+2iM7uAEA5uiwU0dZiY+RrML4EeRC4p7s2NgZcHKzZCjt6KUodgo=
+=Dbto
+-----END PGP SIGNATURE-----
+
+
+--------b4f5897c786530324b455a70eef11d03bfc187cfbeda8a7165a91ea0efceab3b--
 
