@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236799;
-	b=v5REIfrvUs3oZRIOpUr1jewe9xv9drjEC1rVjYp2KcieNttw8RukdhJjKDcsXtO/e7wG
-	 izR1CqVze6Nw3RXt3GxVkdACsH3TibP2n6+FclpljFZ8Qj72nph6bk+B38AlRGslzWGO9
-	 iRvnPiDOkBbda6E2nMYNsXlP/6t54ix5Mp9i0oQwB/f6XcFdXrqgbiT5ufUbUe5kl401e
-	 9P8gR+enuClwxSnhkzXcE8p1Mtjvnazb5fwTJhgw6UdjUkHNGvKxIFSb4mGkOtGzaHQp/
-	 uZpy7cGPzjfEQ5SW5kanF6T1dbGvM5Z+e21GqK1dcmY4T9QRWuQz6R00SE+dX3qKpyg==
+	t=1797239274;
+	b=MvFa8GG3nnyaSxiTnxrLv7zPJswAW44R7gJOignK8ia9XqUPvH+ljxyUUrf+i9BDmwXB
+	 WRqwsT1voC8gb1+RpMxELQnguji/iL3YSIYIonNhnkIuCw46BfnV9Bh8OvdTOshFy+k0T
+	 GXz04tvdrP0IXDMhfdFilu2ycf4vOZNPAGoBEXt7KtzPMshCuW+3bGU455OeuV4csgCBJ
+	 2JaxfaaNk0JwoYZbAEpgXP/6L5HoSM9riCI+VTjwCRQpU2/Q8OC17iVM/89LJpCoT2N3f
+	 cIa0wepkly8rOtsw2nNusYCtDd0EuG4KfOxGhvGGic2cE6Q80be4fgV8Adki2D+Oj+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236799;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=goFYudeo/FfHYMrdtwLilGGJpRNROStSCeac10CmgDw=;
-	b=NMVk7L3NUerzlqvt6N5YbwI2Ki/QmodTElgltSvJerOsrmgyl6YzaLnxFTyZUVNMbDBn
-	 5kxxx0WQdZFTEu/QChyLGtLtQwCBzlzmzbGpQBZdXgTEvPWCNeRGVs/wf+pZcMEV47+Px
-	 6FG50lJbOezHUhnp3q+PWzuxcJ5DslmI0gwo2naWRv4+18/4QNCD2CWf0wV7Tahklti+I
-	 sd4hrGRk/V1LGOBwMuADpEoR7gcdrZD311jKy6umrJHyRo3pPlSOx+02rYaN5gG2GLfVq
-	 OMVSaoYgWS0VBKUh8MK72pYnL8/314hMz7/yUJMjUfQaBa/gu9s0AmSe5kR1q6piYxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VMbOh73jXReYhoGTeLK9oJnjzAtCx6LNJ57lAJRkwHM=;
+	b=tR8f3EgFeg3ADW3kfC6axCKvLd/Uc5on0SmRubhFef3376FaehiAfb4yogCkVFrCyJzN
+	 2SMJmaOxlZ7f73zl+ZTXC1d8x8Ls3wsrbMDMw+HrB4t1JOIjFgfvHGoYO6F02XR/72JIR
+	 SWUxdh9x1cr/rUILpswCNGBq8XgNY5JMk71mtVtwbaJZmc8gw2UDtE/hxZtbdOMjokg3o
+	 OCgk9JCgvo59e8WtJg+1VuPr6ttySMaJnL7bLS39FvSHhVqB4x9jKCJIiXmzrcDA/URP0
+	 qduETUgLxEJ7TGHy35Olw+/0ZRevlE2Isr/FO7KZPvUDA4x+k28ROyvcMsJCPZKPORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olPlJLcr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t12le2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC33606A327
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 08:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB8B60A6F59;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olPlJLcr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5828B1F00936;
-	Mon, 14 Dec 2026 08:26:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t12le2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807191F0157E;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236799;
-	bh=goFYudeo/FfHYMrdtwLilGGJpRNROStSCeac10CmgDw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=olPlJLcr5vyEpbQTFOke8HdFQ//IldmrTsP9k03gjEOcNYYYVtgF7Gtdz8ADN33Y/
-	 AGIKx4CKbjm7W5l8IV7SBR/NkPrd3QjY81yiN3wEstytVdzwjU1Wvz0zT/yZR6Ynie
-	 dgPZ+SZrKFl/xu4XfwVlgPPQlmJeu2C29OPFzgPiop6K07u81x1ImQsPL6E3WMIZ8z
-	 E81z9K8bwB+Nn1Peb6G2nyjzQP4X6rNPb4X6Ng0XCdf+cDjTtCLaRwNdEYp6F/nhDk
-	 xQ2Klfr2/JT7+NJnqtUHJXKCaa6iOywIM6wZn9rEvOgOjY//ECvfrkxNakJrDWil3Z
-	 tdDGQsExIfevw==
-Message-ID: <sashiko-outbox-268097@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: fsl_xcvr: Set the eARC RX PLL rate based on
- sample rate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
-In-Reply-To: <20261214081435.2822997-1-shengjiu.wang@oss.nxp.com>
-References: <20261214081435.2822997-1-shengjiu.wang@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797239274;
+	bh=VMbOh73jXReYhoGTeLK9oJnjzAtCx6LNJ57lAJRkwHM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B+t12le2Gv4d0+ZPmBuKdPIrojr70Y5XkicFhu5OiCmtjq2A9yID/hIbO4DTkSHp1
+	 MvLBZ9VkFXdyjABcsxq2DdBmuTOT1VR/CcIvdvJmgDR1jnb/d4Du7v1IQGhYVvB2pi
+	 6HlRQoDcCGNhxkxK8hSPov0O23wJEhMXFt+rCZPRWCELpR2Cz+A92mTqUAzk5QRHkg
+	 vxaOfiZ7JrE8nEekzu2k/4mnZT2HYWZRi0eveluM7HUJSLzFysCE9SCTqM1S5NYsVl
+	 1DloxIF+FfZJn0OyNHeszKpfp8C29AhIGuJt64azQxjRuGGqfnpsw7hddLsU35VQ0h
+	 O/ueHR77t9wKg==
+Date: Mon, 14 Dec 2026 10:07:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-kernel@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	Kiseok Jo <kiseok.jo@irondevice.com>, Takashi Iwai <tiwai@suse.com>
+Subject: Re: [PATCH v2] ASoC: sma1307: unregister component in i2c remove
+Message-ID: <20261214-loose-celadon-yak-fccc55@quoll>
+References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+ <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,170 +59,138 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:26:39 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: fsl_xcvr: unversioned firmware ABI break for eARC RX PLL
-  ownership
-- [Medium] ASoC: fsl_xcvr: eARC RX PLL selection in fsl_xcvr_prepare()
-  ignores channels
-- [Medium] ASoC: fsl_xcvr: regmap_phy flat cache desyncs PHY_CTRL with
-  M0+ firmware
-- [Medium] ASoC: fsl_xcvr: fsl_xcvr_en_phy_pll() leaks stale PHY_CTRL
-  mode bits
-- [Medium] ASoC: fsl_xcvr: fsl_xcvr_en_phy_pll() ignores AI bus regmap
-  errors
-- [Medium] ASoC: fsl_xcvr: fsl_xcvr_prepare() powers down PLL while
-  RX_CMDC_RESET clear
---
 
-commit 4a07b5c9ebe2b4b5b31f36bcf97ce8e12b5c9472
-Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+On Sun, 13 Dec 2026 22:16:18 +0800, Hao Jiang wrote:
+> sma1307_i2c_remove() only cancels the fault work and never unregisters the
+> ASoC component.  The i2c core releases every devres entry attached to the
+> client device right after ->remove() returns (devres_release_group() in
+> i2c_device_remove()), before the component devres action runs.
+> sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
+> with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
+> firmware setting, so a userspace write to the "Reset Switch" ALSA control
+> that is still in sma1307_set_binary() keeps reading sma1307->set.def after
+> the devres group has freed it.
+> 
+> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
+> current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
+> freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
+> the sysfs unbind, while the read is in the ioctl task.
+> 
+> Unregister the component from sma1307_i2c_remove() before
+> devres_release_group() runs.  snd_soc_unregister_component() drives card
+> teardown synchronously, including snd_card_disconnect_sync() which waits for
+> open control files, so an in-flight control callback finishes before the
+> devres group releases sma1307->set.  Register the component with
+> snd_soc_register_component() rather than with the devm helper so that
+> ->remove() is the only owner of the unregistration: once ->remove() has
+> taken the component off the ASoC lists, the helper's devres action must not
+> unregister it again when the device's devres group is released.  The
+> delayed fault work is cancelled first, as tas5805m does.
+> 
+> Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Changes in v2:
+> - Register the component with snd_soc_register_component() instead of
+>   devm_snd_soc_register_component(), so that ->remove() is the only owner
+>   of the unregistration.  The devm helper stores the component and adds a
+>   devres action that calls snd_soc_component_unregister() when the device's
+>   devres group is released, i.e. after sma1307_i2c_remove() has already
+>   taken the component off the ASoC lists.  Reproduced with CONFIG_DEBUG_LIST
+>   on linux-next 20261211 (b9e6e5246): unbinding the i2c device aborts in
+>   devm_component_release(), see the trace in the test section.
+> - Correct the v1 description of that devres action: it is not a no-op.
+>   That only holds for the lookup-based unregister helper in mainline
+>   7.4-rc6, not for the component lifetime code this patch is applied on.
+> 
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa; CONFIG_KASAN=y,
+> CONFIG_DEBUG_LIST=y, CONFIG_BUG_ON_DATA_CORRUPTION=y) and on linux-next
+> 20261211 (b9e6e5246, same debug options) with a fake i2c adapter and the
+> unmodified sma1307 driver:
+> 
+> - v1 (only the snd_soc_unregister_component() call in ->remove()) on
+>   linux-next: unbinding the i2c client hits the double unregistration and
+>   aborts.  On 7.4-rc6 the same test is clean because
+>   snd_soc_unregister_component_by_driver() looks the component up again and
+>   the missing entry ends the loop, so the second unregistration is a no-op
+>   there.
+> - v2 on linux-next and on 7.4-rc6: the same bind/unbind sequence is clean,
+>   no list corruption and no KASAN report.
+> - The "Reset Switch" use-after-free below reproduces with the unmodified
+>   module on 7.4-rc6 (1/1) and does not reproduce with v2 on the same kernel
+>   (1/1).
+> 
+> A reproducer is available privately on request.
+> 
+> The helper module that models the fake i2c device and triggers the unbind
+> adds the kbv_nocard_init frame marked [test_env]; it is not part of the
+> driver under test.
+> 
+> [    8.618059] list_del corruption, ffff88800c44bc60->next is LIST_POISON1 (dead000000000100)
+> [    8.618456] kernel BUG at lib/list_debug.c:56!
+> [    8.618668] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> [    8.637764] RIP: 0010:__list_del_entry_valid_or_report+0xc3/0x140
+> [    8.650642] Call Trace:
+> [    8.651293]  snd_soc_component_unregister_unlocked+0x42/0xb0
+> [    8.652065]  devm_component_release+0x2a/0x40
+> [    8.652467]  release_nodes+0x55/0x90
+> [    8.652809]  devres_release_group+0x144/0x1d0
+> [    8.654056]  i2c_device_remove+0x67/0xd0
+> [    8.654422]  device_release_driver_internal+0x21b/0x2e0
+> [    8.654899]  kbv_nocard_init+0x25e/0xff0 [kbv_nocard_stub]   [test_env]
+> 
+> [    8.809808] BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
+> [    8.809844] Read of size 4 at addr ffff88800c70b0d8 by task l353_ctlwrite/94
+> [    8.810102]  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
+> [    8.810133]  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
+> [    8.810230]  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
+> [    8.810258]  snd_ctl_elem_write+0x16c/0x200
+> [    8.810519] Allocated by task 94:
+> [    8.810576]  devm_kmalloc+0x57/0x140
+> [    8.810590]  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
+> [    8.810703] Freed by task 73:
+> [    8.810745]  __kasan_slab_free+0x57/0x80
+> [    8.810756]  kfree+0x31f/0x500
+> [    8.810768]  release_nodes+0x6d/0x90
+> [    8.810780]  devres_release_group+0x144/0x1d0
+> [    8.810794]  i2c_device_remove+0x67/0xd0
+> [    8.810823]  unbind_store+0xac/0xb0
+> 
+>  sound/soc/codecs/sma1307.c |    7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 
-ASoC: fsl_xcvr: Set the eARC RX PLL rate based on sample rate
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-This patch programs the i.MX8MP eARC RX PHY PLL from fsl_xcvr_prepare(),
-selecting 652 MHz for 32 kHz capture and 1.3 GHz for other sample rates,
-and enables the eARC RX differential receiver and common-mode bits in
-FSL_XCVR_PHY_CTRL.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-> diff --git a/sound/soc/fsl/fsl_xcvr.c b/sound/soc/fsl/fsl_xcvr.c
-> index a65ce9b87495d..7fc166ae22121 100644
-> --- a/sound/soc/fsl/fsl_xcvr.c
-> +++ b/sound/soc/fsl/fsl_xcvr.c
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-[ ... ]
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-> @@ -488,7 +489,7 @@ static int fsl_xcvr_en_phy_pll(struct fsl_xcvr *xcvr,=
- u32 freq, bool tx)
->  		return -EINVAL;
->  	}
-> =20
-> -	if (xcvr->mode =3D=3D FSL_XCVR_MODE_EARC) { /* eARC mode */
-> +	if (xcvr->mode =3D=3D FSL_XCVR_MODE_EARC && tx) { /* eARC TX */
->  		/* PHY: CTRL_SET: TX_DIFF_OE, PHY_EN */
->  		regmap_set_bits(xcvr->regmap_phy, FSL_XCVR_PHY_CTRL,
->  				FSL_XCVR_PHY_CTRL_TSDIFF_OE |
-> @@ -496,6 +497,12 @@ static int fsl_xcvr_en_phy_pll(struct fsl_xcvr *xcvr=
-, u32 freq, bool tx)
->  		/* PHY: CTRL2_SET: EARC_TX_MODE */
->  		regmap_set_bits(xcvr->regmap_phy, FSL_XCVR_PHY_CTRL2,
->  				FSL_XCVR_PHY_CTRL2_EARC_TXMS);
-> +	} else if (xcvr->mode =3D=3D FSL_XCVR_MODE_EARC) { /* eARC RX */
-> +		/* PHY: CTRL_SET: RX_DIFF_IE, RX_CM_EN, PHY_EN */
-> +		regmap_set_bits(xcvr->regmap_phy, FSL_XCVR_PHY_CTRL,
-> +				FSL_XCVR_PHY_CTRL_RX_DIFF_IE |
-> +				FSL_XCVR_PHY_CTRL_RX_CM_EN |
-> +				FSL_XCVR_PHY_CTRL_PHY_EN);
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Can this regmap_set_bits() call on FSL_XCVR_PHY_CTRL desynchronize with
-the M0+ firmware?
 
-fsl_xcvr_regmap_phy_cfg uses REGCACHE_FLAT with no volatile_reg callback,
-and fsl_xcvr_runtime_resume() syncs regmap_phy before releasing M0+ from
-reset.  On the first eARC RX prepare, _regmap_update_bits() reads the
-cached default and writes the full FSL_XCVR_PHY_CTRL word, clobbering any
-bits M0+ modified.
 
-On subsequent prepares, the cache already has these bits set, so regmap
-skips the hardware write even if M0+ cleared them or re-initialized the
-PHY after runtime resume.
 
-[Severity: Medium]
-Should this also clear conflicting mode bits in FSL_XCVR_PHY_CTRL?
-
-Nothing in the driver clears FSL_XCVR_PHY_CTRL mode bits during
-fsl_xcvr_shutdown() or fsl_xcvr_mode_put().  Because regmap_phy uses
-REGCACHE_FLAT and fsl_xcvr_runtime_resume() syncs it back to hardware,
-switching XCVR Mode between eARC RX and SPDIF or ARC RX leaves
-FSL_XCVR_PHY_CTRL_RX_DIFF_IE (or SPDIF_EN and ARC_MODE_* bits from a
-previous mode) permanently set.
-
-[Severity: Medium]
-Will fsl_xcvr_en_phy_pll() silently hide AI bus timeouts from
-fsl_xcvr_prepare()?
-
-Both regmap_pll and regmap_phy write through fsl_xcvr_ai_write(), which
-returns -ETIMEDOUT on poll timeout.  Because fsl_xcvr_en_phy_pll()
-discards those return values and returns 0, fsl_xcvr_prepare() proceeds
-to clear CMDC_RESET with an unprogrammed PLL/PHY.
-
-In addition, _regmap_write() updates REGCACHE_FLAT before invoking
-reg_write(), so an ignored timeout leaves the cache poisoned and causes
-later regmap_set_bits() retries to skip the hardware write.
-
-[ ... ]
-
-> @@ -651,6 +658,21 @@ static int fsl_xcvr_prepare(struct snd_pcm_substream=
- *substream,
->  				dev_err(dai->dev, "Failed to clr TX_DPTH: %d\n", ret);
->  				return ret;
->  			}
-> +
-> +			/*
-> +			 * Program the eARC RX reference/CDR PLL from the
-> +			 * driver instead of relying on the M0+ firmware fixed 1.3 GHz.
-> +			 * A single fixed PLL mis-centers the CDR sampling window at
-> +			 * 32kHz sample rates and causes intermittent bit errors. Use a
-> +			 * lower PLL for 32kHz, 1.3 GHz otherwise.
-> +			 */
-> +			ret =3D fsl_xcvr_en_phy_pll(xcvr,
-> +						  (r =3D=3D 32000) ? 652000000 : 1300000000,
-> +						  tx);
-> +			if (ret < 0) {
-> +				dev_err(dai->dev, "Failed to set eARC RX PLL: %d\n", ret);
-> +				return ret;
-> +			}
->  		}
-> =20
->  		/* clear CMDC RESET */
-
-[Severity: High]
-Does this break compatibility with existing imx/xcvr/xcvr-imx8mp.bin
-firmware and older kernels?
-
-fsl_xcvr_imx8mp_data still requests the unversioned
-imx/xcvr/xcvr-imx8mp.bin and fsl_xcvr_load_firmware() does not check
-firmware version or capabilities.  With existing firmware, M0+ is already
-running after fsl_xcvr_runtime_resume() and will overwrite the 652 MHz
-PLL setting back to 1.3 GHz while contending on the AI bus.
-
-Conversely, updating imx/xcvr/xcvr-imx8mp.bin in linux-firmware to stop
-configuring the eARC RX PLL and PHY will break eARC RX on older kernels
-that never call fsl_xcvr_en_phy_pll() in eARC mode.  Using a versioned
-firmware filename with fallback or checking a firmware version would keep
-both combinations working.
-
-[Severity: Medium]
-Should the 652 MHz vs 1.3 GHz selection account for channel count ch as
-well as sample rate r?
-
-fsl_xcvr_earc_channels allows 1, 2, 8, 16, and 32 channels, and the eARC
-wire symbol rate scales with r * ch.  Checking only r =3D=3D 32000 forces
-multi-channel 32 kHz streams (for example 8- or 32-channel LPCM, which
-match 2-channel 128 kHz or 512 kHz wire rates) down to 652 MHz, halving
-the CDR oversampling ratio.
-
-Conversely, 1-channel 44.1/48/64 kHz streams run at or below the
-2-channel 32 kHz wire rate yet remain at 1.3 GHz.  Basing the threshold
-on r * ch would match the actual wire bitrate.
-
-[Severity: Medium]
-Is it safe to reprogram the eARC RX PLL here on a repeated prepare()
-while RX_CMDC_RESET is already clear?
-
-CMDC_RESET is only re-asserted in fsl_xcvr_shutdown(), not on trigger
-stop.  On XRUN recovery or a repeated prepare(), fsl_xcvr_en_phy_pll()
-writes FSL_XCVR_PLL_CTRL0 (clearing PWP and CM1_EN), cutting the PLL
-clock for at least 125 us while the eARC RX state machine is active.
-
-In addition, M0+ is already out of reset and fsl_xcvr_ai_write() uses a
-non-atomic 4-register sequence on FSL_XCVR_PHY_AI_CTRL with no host/M0+
-arbitration, so concurrent M0+ AI accesses can corrupt the handshake or
-cause AI timeouts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214081435.2822=
-997-1-shengjiu.wang@oss.nxp.com?part=3D1
