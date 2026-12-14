@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248475;
-	b=ub7Y6QOuJcbzbEoZR03utwv4ZWXtUrWpQLObDUrqH7lcT0O2IQJYwxaq/w2le+nkxyf4
-	 VJfKNXsSMrfbY7UzcsZwoG76jiQD4+JO2+KgDwwdE9k5FKOKbzOz0ptv1f0isBQLmtJE6
-	 zx1llGQzXo8YF0GcfaPLtBbFN8BzjkdUhJ/zpzlXGWX735i17he0cIUrspyeXtXMJ8rwl
-	 PU/s2Bw8Xd1N22YSZnSlUDqzFhvPvTUFpSX5SAjZGOR62pqRWcr08vhyu389TPL7Vhums
-	 pMrT0+ojRztzqTsZLSyb4xYL0UxVpW6T3N+8vGhZ5vqUsGzzDjZmCOTeMi5wbrAXtFw==
+	t=1797248662;
+	b=P92ismpGVsVRqIckEDl5Av+wiCCQMIsSLZaDoxJxPObP/nf8sq6rHgzvzGVE+S57JE1C
+	 CB8ZpPmGmz9dSyo/lmR7YruCDupuk+vWL8MMZ8AWiALWWPnkUbRIBY02ucWzStCkdNBvl
+	 yyMVjCAPTwHNEyxsozJ4c0K6e6HJ6idFSXkYZhdsCzzFLtdfv7jdEeJi8oVWdYOO6IqtC
+	 rS7Rfdz68y+rH9bJY3+pKjv/XCfmt86/iWXt2vTbXUe9e3ICaO8RRl+H8SqohEr9EnnSt
+	 v5joGQZoX9JYARcd1YyokgvbaPM/fGWedHcxWQI+vSvV08wFlyLozjA7jnAaTGnWSAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248662;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IlZdNqk8JwKGhAVNj8/M7bZj44ILCofIcWY3HaRXEjw=;
-	b=mCrkT9mQtmLwaQK/JOnZU4vdvK8aOkOwzdnxlsG6kSzrZm9XwxfT7Hq4YSVfN/FP3ySx
-	 deUdfJGfmUBFwOqYQ93DFv0CVai48nRk6horIeJmODPOvvFQivzpq3oZsZvJ4z1UYeBZA
-	 0smd3zDsIwNUU2Sce8qHgSdUmtolAPrhbsHi3GJTCluwamq+uUW3cQE3t5RGstawaiutu
-	 CbOfalpHd26DiVOIjXecIg7VMTMc+i3aLHfI+M9BhVMrDth2SVZiIeciKsgBZDpSDPScq
-	 exmIa/b1RqdhCzWvuyIL37wSJtjMRKHSHzwxxpk5i8yvi2nIF5ECUAllF+H7zZpQflw==
+	bh=MrbZ1V5yf1f90qKQt3ih+5++eClVVQSB+LRNcHJDSeg=;
+	b=ECmIO8nasT2M1vyuStQGhrWXfALzLh2hQHac2dKp6eUA0odd/XKX6ipHafIvmi5UdhUr
+	 Cvkpa5Ju+5pFtE/pZmyr7PyjYOT/4MtvsN+Yf+4zqlAqXgK6SugrBOAqDzWbvD3KXPM7n
+	 cojDDOa/1abuJi/KQbbnta5V0L0YQlaxHoNq9zsSzFbnGPJiFTMtpSzeqjQLA/FmS9AAH
+	 ggvRrpF690xX/x+WuIzKz9H/cEtqgrR3t8k/mYaF9FejrelM5gBxwfbtn7gIM/Uv70l3P
+	 Q6m4lvlP6ABAUfsG8N7AJ7U/qqJ5caH/x2zXA3eZM39swvtrorXi0XeSgAzGpfhbMKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkoLsPwv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/ZgRCg7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B6A606A329
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EC1606A31D
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 11:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkoLsPwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3FE1F00936;
-	Mon, 14 Dec 2026 11:41:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/ZgRCg7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E3B1F00936;
+	Mon, 14 Dec 2026 11:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248475;
-	bh=IlZdNqk8JwKGhAVNj8/M7bZj44ILCofIcWY3HaRXEjw=;
+	s=k20260515; t=1797248662;
+	bh=MrbZ1V5yf1f90qKQt3ih+5++eClVVQSB+LRNcHJDSeg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PkoLsPwvkgLgW4z7U3sm4nW6PYQCbTXnIELFQctA6VxKY2YPMct28Ufa1gtEQCwDz
-	 nFLgU9OAJi2q5kl0D9VE2DEONngnhtIVbqj3ZcRs98BJeWAO7c9qL0X2fIjQ4fEcud
-	 to1gsw45CryV/VOa7+CxjYTLaBDOvVEsZT9zFaZWoQBD117KH7M2JOTB3aepZGIbFZ
-	 FUX8/axMYqBXO9IAWWjx19e7ou4QzNytoZIC8vuNLplE9C4t+dXU2jnNtqn/EiX76S
-	 CC1/KcpQMmZsED1Zz1hqiZbVJY7VxujIRejUIGcI0FsSD16ox9Gh9mA+Pl89J/F8Xt
-	 3QydpTkwZY6oA==
-Message-ID: <sashiko-outbox-268459@kernel.org>
+	b=S/ZgRCg7V+Y6oaO0pV+qgc75SJI7I0bnFvdTR6o+GlbfziHUYv6oDVENkgYlHr7k4
+	 i03fCMLjC+ZiJ5uzAKRXJ3j/C4iS6eEwtuQXEBZMWzlEnweqIEut1EOZjTcKXP/pBs
+	 irf2S/Mw0T5sIfGenMuLS2jhba9FOcxuxUrAizCN1peexr9uoljqh1AKZP5VFekXMl
+	 D4GtfgypRcZiqmY1raqJyZNJiXt4Knqprfr9bbM2iYwVVV8Xwe8LK7YzFQxRWyLoEb
+	 lwURSz2b9IEglBofpjyTpyIyQ3SfFn5WLoT858EdixEu2hp6zXVtl0ciaqz8Jw4uYC
+	 ynLFe+cdThEmQ==
+Message-ID: <sashiko-outbox-268465@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] ASoC: rockchip: rockchip_sai: Enable runtime PM
- earlier in probe
+Subject: Re: [PATCH v2] ASoC: codecs: wcd9378: defer SoundWire SCP init
+ until attachment
 Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
+To: "Ajay Kumar Nandam" <ajay.nandam@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214112640.532744-3-phucduc.bui@gmail.com>
-References: <20261214112640.532744-1-phucduc.bui@gmail.com>
- <20261214112640.532744-3-phucduc.bui@gmail.com>
+In-Reply-To: <20261214-b4-wcd9378-defer-scp-init-v2-v2-1-cae48890a012@oss.qualcomm.com>
+References: <20261214-b4-wcd9378-defer-scp-init-v2-v2-1-cae48890a012@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,63 +60,120 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:41:14 +0000
+Date: Mon, 14 Dec 2026 11:44:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: rockchip: rockchip_sai_probe() drops
-  pm_runtime_use_autosuspend()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: wcd9378: class_boot_work() races with deferred SCP init
+  on warm probe
+- [Medium] ASoC: wcd9378: failed SCP init in update_status() ignored
+  with no retry
 --
 
-commit 7b43002c6e87f70b77922de69b487966bc427837
-Author: bui duc phuc <phucduc.bui@gmail.com>
+commit f82077b4f52a78188d2b58d8029f06d882e2ae08
+Author: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
 
-ASoC: rockchip: rockchip_sai: Enable runtime PM earlier in probe
+ASoC: codecs: wcd9378: defer SoundWire SCP init until attachment
 
-This commit enables runtime PM earlier in rockchip_sai_probe() and registers
-a devm action to handle runtime suspend on probe error paths and unbind.
+This commit moves the one-shot TX PDM clock-divider and SDW_SCP_COMMIT
+writes out of wcd9378_sdca_probe() into a new sdw_slave_ops.update_status
+callback so that probe does not block on sdw_slave_wait_for_init().
 
-> diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockc=
-hip_sai.c
-> index d3f7ecb4ed92d..afe779036765a 100644
-> --- a/sound/soc/rockchip/rockchip_sai.c
-> +++ b/sound/soc/rockchip/rockchip_sai.c
-
-[ ... ]
-
-> @@ -1472,75 +1472,60 @@ static int rockchip_sai_probe(struct platform_dev=
-ice *pdev)
+> diff --git a/sound/soc/codecs/wcd9378-sdca.c b/sound/soc/codecs/wcd9378-s=
+dca.c
+> index efbbeb3dc721a..f4aa807d8dbf7 100644
+> --- a/sound/soc/codecs/wcd9378-sdca.c
+> +++ b/sound/soc/codecs/wcd9378-sdca.c
 
 [ ... ]
 
-> -	ret =3D devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
-> -	if (ret)
-> -		goto err_runtime_suspend;
-> +	pm_runtime_put_sync(&pdev->dev);
+> @@ -1012,24 +1019,11 @@ int wcd9378_sdca_probe(struct sdw_slave *slave,
+>  		usleep_range(20, 30);
+>  	}
 > =20
-> -	ret =3D devm_snd_soc_register_component(&pdev->dev,
-> -					      &rockchip_sai_component,
-> -					      dai, 1);
-> +	ret =3D devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
->  	if (ret)
-> -		goto err_runtime_suspend;
+> -	/* SCP writes below need the slave attached. */
+> -	ret =3D sdw_slave_wait_for_init(slave, 5000);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret,
+> -				     "slave attach timeout: %d\n", ret);
 > -
-> -	pm_runtime_use_autosuspend(&pdev->dev);
-> -	pm_runtime_put(&pdev->dev);
+>  	/*
+> -	 * TX PDM clock: bank-1 shadow + SCP_COMMIT.  SCP survives PDE
+> -	 * cycles; one-shot before any port is enabled.
+> +	 * SCP init moved to wcd9378_sdca_update_status(): when this driver
+> +	 * binds before the controller starts the bus, waiting for attachment
+> +	 * here would just time out.
+>  	 */
+> -	ret =3D sdw_write_no_pm(slave, WCD9378_SCP_HOST_CLK_DIV2_CTL_B1, 0x01);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret,
+> -				     "HOST_CLK_DIV2_CTL_B1: %d\n", ret);
+> -
+> -	ret =3D sdw_write_no_pm(slave, SDW_SCP_COMMIT, 0x02);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret, "SCP_COMMIT: %d\n", ret);
+> =20
+>  	/* DT has no DisCo enumeration; seed the descriptor here. */
+>  	if (!data->num_functions) {
 
 [Severity: Medium]
-Was dropping pm_runtime_use_autosuspend(&pdev->dev) intentional?
+Can class_boot_work() race ahead of wcd9378_sdca_scp_init() when the
+peripheral is already attached before this driver binds?
 
-Without it, dev->power.use_autosuspend stays false, so reads and writes to
-power/autosuspend_delay_ms fail with -EIO.  Autosuspends from
-snd_soc_pcm_component_pm_runtime_put() also suspend immediately on every PCM
-close, incurring the 40us delay, clock teardown, and a full regcache_sync().
+wcd9378_sdca_probe() tail-calls sdca_class_probe(), which queues
+class_boot_work() on system_long_wq before drv->probe() returns.  When the
+peripheral has already attached (for example on a late module load or
+deferred probe), slave->initialization_complete is already signaled:
 
-Since devm_pm_runtime_enable() already calls pm_runtime_dont_use_autosuspen=
-d()
-on teardown, keeping pm_runtime_use_autosuspend(&pdev->dev) before dropping
-the probe reference needs no extra cleanup.
+CPU0                               kworker
+sdw_bus_probe()
+  wcd9378_sdca_probe()
+    sdca_class_probe()
+      queue_work(..., boot_work)
+                                   class_boot_work()
+                                     sdw_slave_wait_for_init()
+                                     /* already complete */
+  mutex_lock(&slave->sdw_dev_lock)
+  read_prop() / sysfs_dpn_init()
+                                     class_function_boot()
+                                     devm_snd_soc_register_component()
+                                       <-- runs before SCP init
+  wcd9378_sdca_update_status()
+    wcd9378_sdca_scp_init()
+
+class_boot_work() never acquires slave->sdw_dev_lock, so it can write
+wcd9378_sdca_init_table[] and register the ASoC component and DAIs before
+wcd9378_sdca_scp_init() runs.  That allows TX PDM ports to be enabled
+before the clock-divider and SDW_SCP_COMMIT writes complete.
+
+[ ... ]
+
+> +int wcd9378_sdca_update_status(struct sdw_slave *slave,
+> +			       enum sdw_slave_status status)
+> +{
+
+[ ... ]
+
+> +	ret =3D wcd9378_sdca_scp_init(slave);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->scp_initialized =3D true;
+
+[Severity: Medium]
+If wcd9378_sdca_scp_init() fails transiently here, is there anything that
+will actually retry it while the peripheral stays attached?
+
+Both SoundWire core callers (sdw_bus_probe() and
+sdw_handle_slave_status()) only log a negative return from update_status()
+and still signal slave->initialization_complete, letting class_boot_work()
+register the ASoC component and DAIs.
+
+In steady state, qcom_swrm_irq_handler() skips unchanged status, and
+clock-stop runtime resume in swrm_runtime_resume() does not call
+update_status().  TX PDM capture then stays uninitialized until an alert
+or detach/reattach, whereas previously a failed SCP write failed probe.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214112640.5327=
-44-1-phucduc.bui@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-wcd9378=
+-defer-scp-init-v2-v2-1-cae48890a012@oss.qualcomm.com?part=3D1
