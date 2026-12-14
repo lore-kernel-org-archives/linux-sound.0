@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256197;
-	b=bew78ifPrDsJqgLOBjngETItrXNv7Qy8i2SztVJIX2C1tzcnRkc8ZI3kvitixZgQieH4
-	 FGQbjxIH2/TwIIAiWGbdYnFvBDdt5x71tvDyXlDYItZDZhRzyPDNnOUE+DMU7r3pdEfEl
-	 BZI/9tif1kXblfEeR6E1bXsFaefr8A2CSzt1pqNwzr5CsEP/oaZ47I5SPivoDRLYSzWQQ
-	 o6owhjGlvbMVn5h+yzMD16aJjBV/Y0Cbc5xCuBMOBZX8NpDMeYpA0LofTvb0Fp3Wmpiwb
-	 OI5M9/PD/dKTgjxW0oQWEwcV24i8yOFVgp0zR5kZDMtw2PlXFoaM6MyGG3RvQMLkq8A==
+	t=1797256199;
+	b=4BSRnvd05LIlXz1iqtwyWT+xgKPWv6L49pLePaOij9loLfX3WKtvbsv76zgfr9/Q/VT1
+	 8zSGJ54VRo6fnp9uFU8bJRpyfRuhZn4d+BhOYd0q4lFh5Q1cPlTknlQYQCj55+yaPfrpN
+	 SsUc9JObyTD4toZPH+wl7FGaZUhe5DHmq1ElpFneUh46S5SiZlUXsOTCydFTVXKKL3zr/
+	 EFZPlTjhIdIuUZH1OZVYuv0P3rYQkyQjM4bjA8aHn/Rq6PDikLOnbp7VuaTtTTE269aZM
+	 z/Sly+KbEZ3VSq1PJLAC5YvVEHV/oNWAxqErsh0recB92yopa65MqSBCrlfzm6zpNkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256199;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=f1+73QQTrdQLZREeofgrkiH0gQ5mLDbc72vFmoA095s=;
-	b=zvUly04k7+KrSBwUg5ym65TRtmMt2HG60xCfcQ08y2aCvQQMrVTq1ZM4VCIazh7wfVDO
-	 oIXK1v5vm6UhmjfUS8PEAaOTEAJ4vu1Wn/ZJGM8WNIbJrWRnMwmAAQOB2JHdAPbrmAjnK
-	 MoOUp13tWuY9/kjJCYaoa020HgXq3goYvdPI5qs9crvNtAtAkSj6y0n8KbvIqs/ur5OLu
-	 qfBdw8RYGufl3jyY6cFqSBhNnj42PDC7d3iWD/vLBvDPkfgirkHKdSYsLt8kQUpR7Is26
-	 Co2BBJISuP2Cnqc9h2y2DLh4bQZWX0yP9//a9SjVzqvFRIiHGise1pvHgo60DdwXbAQ==
+	bh=oegYY95VsB413KQ6LhSpQKsxvLzmb2rDCiDoibm+RQc=;
+	b=kwxgntWGbuVMzOgxQRl9URcttkQDIHm7kXFHBr11J/ScbBtIhba2VsQXw+XUi4cGoPs/
+	 GFUQ8p6K0MQQtoBmd+o4mBGgFPu/ElftQEINDm3uR5vj9a9h4agyRqgLFzj64Vf5B4Ugz
+	 dIvAifVu8F/PqpcPS7fnaO+kIap6QFuYFwthbALW2VsUz/RDEGzMQvhbo2Lab8cAQtomI
+	 EMvcvrB6WRPd0Z8TAE4jhcCfV+lO87ccUsB0EpvHnyPFtjWgSFVh5UVLeFwM5nGS/Y08x
+	 kDaf/cb4+XTxcCx1GY+2DjQdkU2GbuEbl/S6v568FPl5QM40a5dSaYL8DKYOKg+biSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4yGB+tB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LI9K1JUh;
 	arc=none smtp.remote-ip=198.175.65.17
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DCB606A334;
-	Mon, 14 Dec 2026 13:49:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DCB606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC45606A68B;
+	Mon, 14 Dec 2026 13:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC45606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4yGB+tB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LI9K1JUh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797256197; x=1828792197;
+  t=1797256199; x=1828792199;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=f1+73QQTrdQLZREeofgrkiH0gQ5mLDbc72vFmoA095s=;
-  b=S4yGB+tBvrWLJf+wLrutnaEwY/UritW1t6aDMQwVyh1IB9tPqMvH04dS
-   m2f1gO11Oska3U4bQ5V2w0ZqoUe0/0AX53I1snFDd7GCAUUshDU7MnF/F
-   dUOPmPEkxHWzddsMyykx7itJzj5m+MJEwXxo/GVzZXFOGXZKIK5FMjnBz
-   Q7+FYPenh0q1JjjaqPneaVatBSAfXSnZzlB6O3nqeXOBQtMrIoqaBefCa
-   LRqujPS0SEmJXnL1NufE/xIE/x4u4JDtjuJ5oYSMpbDV+QeYM332c3nZN
-   dx6JNHCAvr4y63elrt1Bpq8F9ovdikkl18h0TPrCv4OeYcXWv1HVtyLry
+  bh=oegYY95VsB413KQ6LhSpQKsxvLzmb2rDCiDoibm+RQc=;
+  b=LI9K1JUhF9k2/AueZybgLfWjS6L+Pr9qbaczeb2SondA6bvDfAsXLsVv
+   oiqGB6Y/5cv9ywiXob+gjQlTV6Orv0ADnUlo27WEuKHIbB7WyvJqhh0kg
+   OoqGBxg8oD1yZ5OJW7F9orDRzonGmC/Q8lJMumd/IsEorzVA3YD8J4S/N
+   v3g9Om/KUFl7X1u1Wknzyhh2pEUjRiAYDBK/DKlKUNce3yBEsUoFvwEl/
+   eYbJd+WsEAnJA3TvpggiH+7h7qOGbWKmqW0ZGsqYuSDxtq7dygKDoywfP
+   9woD6ZwinqwQkTob6n8iZa9ISIrZitzixXKY7ZukpgF9oEfe3VQSzjFGU
    g==;
-X-CSE-ConnectionGUID: iLs+uvCPRe+GsyxsLWAzNw==
-X-CSE-MsgGUID: 37z3xcQySvKsBWojgR4GQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278227"
+X-CSE-ConnectionGUID: 2mOWLnwdRtGyIYsFVc5jMw==
+X-CSE-MsgGUID: PucgYnkCRyWWCC7a+a4ODg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278246"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6278227"
+   d="scan'208";a="6278246"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:56 -0800
-X-CSE-ConnectionGUID: 8OCfRjaITkq+uszXYgyy+w==
-X-CSE-MsgGUID: crYncfsVSMuUcMvn+Xgzsg==
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:58 -0800
+X-CSE-ConnectionGUID: modwRifFTwSNwjaFVkrGLg==
+X-CSE-MsgGUID: TeX89ouNTW6CA1rFZ6lFsA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="8164483"
+   d="scan'208";a="8164495"
 Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:55 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:49:57 -0800
 From: Bard Liao <yung-chuan.liao@linux.intel.com>
 To: linux-sound@vger.kernel.org,
 	vkoul@kernel.org
@@ -69,9 +69,9 @@ Cc: vinod.koul@linaro.org,
 	pierre-louis.bossart@linux.dev,
 	peter.ujfalusi@linux.intel.com,
 	bard.liao@intel.com
-Subject: [PATCH v3 RESEND 1/5] soundwire: move lane bandwidth into bus params
-Date: Mon, 14 Dec 2026 21:49:40 +0800
-Message-ID: <20261214134944.166619-2-yung-chuan.liao@linux.intel.com>
+Subject: [PATCH v3 RESEND 2/5] soundwire: Pass prepare context to parameter computation
+Date: Mon, 14 Dec 2026 21:49:41 +0800
+Message-ID: <20261214134944.166619-3-yung-chuan.liao@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
 References: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
@@ -87,112 +87,122 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lane_used_bandwidth is used to store the used bandwidth for each lane.
-When we restore the bus->params, the lane_used_bandwidth value will not
-be restored in current code. Move it to sdw_bus_params to fix the issue.
+The compute_params callback is called from both stream prepare and
+deprepare. A followup commit will make it perform different actions
+depending on which operation invokes it.
 
-Fixes: 366fd59fb894 ("soundwire: generic_bandwidth_allocation: add lane in sdw_group_params")
-Cc: stable@vger.kernel.org
+No functional change.
+
 Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: David Lin <david.lin@intel.com>
 Reviewed-by: Péter Ujfalusi <peter.ujfalusi@linux.intel.com>
 ---
- drivers/soundwire/generic_bandwidth_allocation.c | 8 ++++----
+ drivers/soundwire/amd_manager.c                  | 3 ++-
+ drivers/soundwire/generic_bandwidth_allocation.c | 4 +++-
+ drivers/soundwire/qcom.c                         | 3 ++-
  drivers/soundwire/stream.c                       | 4 ++--
- include/linux/soundwire/sdw.h                    | 4 ++--
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ include/linux/soundwire/sdw.h                    | 9 ++++++---
+ 5 files changed, 15 insertions(+), 8 deletions(-)
 
+diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+index a3316efdf8ac..f40a3af4351f 100644
+--- a/drivers/soundwire/amd_manager.c
++++ b/drivers/soundwire/amd_manager.c
+@@ -465,7 +465,8 @@ static u32 amd_sdw_read_ping_status(struct sdw_bus *bus)
+ 	return slave_stat;
+ }
+ 
+-static int amd_sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream)
++static int amd_sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++				  bool prepare)
+ {
+ 	struct amd_sdw_manager *amd_manager = to_amd_sdw(bus);
+ 	struct sdw_transport_data t_data = {0};
 diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
-index 30a495abe19e..3d6b9c895e46 100644
+index 3d6b9c895e46..1250fe21a3ff 100644
 --- a/drivers/soundwire/generic_bandwidth_allocation.c
 +++ b/drivers/soundwire/generic_bandwidth_allocation.c
-@@ -196,7 +196,7 @@ static void _sdw_compute_port_params(struct sdw_bus *bus,
+@@ -657,8 +657,10 @@ static int sdw_compute_bus_params(struct sdw_bus *bus)
+  *
+  * @bus: SDW Bus instance
+  * @stream: Soundwire stream
++ * @prepare: True when preparing, false when depreparing
+  */
+-int sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream)
++int sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++		       bool prepare)
+ {
+ 	int ret;
  
- 	/* Run loop for all groups to compute transport parameters */
- 	for (l = 0; l < SDW_MAX_LANES; l++) {
--		if (l > 0 && !bus->lane_used_bandwidth[l])
-+		if (l > 0 && !bus->params.lane_used_bandwidth[l])
- 			continue;
- 		/* reset hstop for each lane */
- 		hstop = bus->params.col - 1;
-@@ -267,7 +267,7 @@ static int sdw_compute_group_params(struct sdw_bus *bus,
- 	}
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 65add9a74ffd..1ce8935d774b 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1328,7 +1328,8 @@ static const struct sdw_master_ops qcom_swrm_ops = {
+ 	.pre_bank_switch = qcom_swrm_pre_bank_switch,
+ };
  
- 	for (l = 0; l < SDW_MAX_LANES; l++) {
--		if (l > 0 && !bus->lane_used_bandwidth[l])
-+		if (l > 0 && !bus->params.lane_used_bandwidth[l])
- 			continue;
- 		/* reset column_needed for each lane */
- 		column_needed = 0;
-@@ -507,7 +507,7 @@ static int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt
- 					      m_rt->stream->params.bps;
- 		}
- 		if (required_bandwidth <=
--		    curr_dr_freq - bus->lane_used_bandwidth[l]) {
-+		    curr_dr_freq - bus->params.lane_used_bandwidth[l]) {
- 			/* Check if m_lane is connected to all Peripherals */
- 			if (!is_lane_connected_to_all_peripherals(m_rt,
- 				slave_prop->lane_maps[l])) {
-@@ -518,7 +518,7 @@ static int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt
- 			}
- 			m_lane = slave_prop->lane_maps[l];
- 			dev_dbg(&s_rt->slave->dev, "M lane %d is used\n", m_lane);
--			bus->lane_used_bandwidth[l] += required_bandwidth;
-+			bus->params.lane_used_bandwidth[l] += required_bandwidth;
- 			/*
- 			 * Use non-zero manager lane, subtract the lane 0
- 			 * bandwidth that is already calculated
+-static int qcom_swrm_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream)
++static int qcom_swrm_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++				    bool prepare)
+ {
+ 	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+ 	struct sdw_master_runtime *m_rt;
 diff --git a/drivers/soundwire/stream.c b/drivers/soundwire/stream.c
-index eccb279ea662..761036465c86 100644
+index 761036465c86..a02fd71719e0 100644
 --- a/drivers/soundwire/stream.c
 +++ b/drivers/soundwire/stream.c
-@@ -1814,8 +1814,8 @@ static int _sdw_deprepare_stream(struct sdw_stream_runtime *stream)
- 			bandwidth = m_rt->stream->params.rate * hweight32(p_rt->ch_mask) *
- 				    m_rt->stream->params.bps;
- 			multi_lane_bandwidth += bandwidth;
--			bus->lane_used_bandwidth[p_rt->lane] -= bandwidth;
--			if (!bus->lane_used_bandwidth[p_rt->lane])
-+			bus->params.lane_used_bandwidth[p_rt->lane] -= bandwidth;
-+			if (!bus->params.lane_used_bandwidth[p_rt->lane])
- 				p_rt->lane = 0;
- 		}
- 		/* TODO: Update this during Device-Device support */
+@@ -1522,7 +1522,7 @@ static int _sdw_prepare_stream(struct sdw_stream_runtime *stream,
+ 
+ 			/* Compute params */
+ 			if (bus->compute_params) {
+-				ret = bus->compute_params(bus, stream);
++				ret = bus->compute_params(bus, stream, true);
+ 				if (ret < 0) {
+ 					dev_err(bus->dev, "Compute params failed: %d\n",
+ 						ret);
+@@ -1824,7 +1824,7 @@ static int _sdw_deprepare_stream(struct sdw_stream_runtime *stream)
+ 
+ 		/* Compute params */
+ 		if (bus->compute_params) {
+-			ret = bus->compute_params(bus, stream);
++			ret = bus->compute_params(bus, stream, false);
+ 			if (ret < 0) {
+ 				dev_err(bus->dev, "Compute params failed: %d\n",
+ 					ret);
 diff --git a/include/linux/soundwire/sdw.h b/include/linux/soundwire/sdw.h
-index b8f5ad39e9b3..539dd24d51c8 100644
+index 539dd24d51c8..77abd98ea92b 100644
 --- a/include/linux/soundwire/sdw.h
 +++ b/include/linux/soundwire/sdw.h
-@@ -592,6 +592,7 @@ enum sdw_port_prep_ops {
-  * @bandwidth: Current bandwidth
-  * @col: Active columns
-  * @row: Active rows
-+ * @lane_used_bandwidth: how much bandwidth in bits per second is used by each lane
-  * @s_data_mode: NORMAL, STATIC or PRBS mode for all Slave ports
-  * @m_data_mode: NORMAL, STATIC or PRBS mode for all Master ports. The value
-  * should be the same to detect transmission issues, but can be different to
-@@ -605,6 +606,7 @@ struct sdw_bus_params {
- 	unsigned int bandwidth;
- 	unsigned int col;
- 	unsigned int row;
-+	unsigned int lane_used_bandwidth[SDW_MAX_LANES];
- 	int s_data_mode;
- 	int m_data_mode;
- };
-@@ -1028,7 +1030,6 @@ struct sdw_stream_runtime {
-  * @multi_link: Store bus property that indicates if multi links
-  * are supported. This flag is populated by drivers after reading
-  * appropriate firmware (ACPI/DT).
-- * @lane_used_bandwidth: how much bandwidth in bits per second is used by each lane
-  */
- struct sdw_bus {
- 	struct device *dev;
-@@ -1063,7 +1064,6 @@ struct sdw_bus {
- 	struct dentry *debugfs;
- #endif
- 	bool multi_link;
--	unsigned int lane_used_bandwidth[SDW_MAX_LANES];
- };
- 
+@@ -1019,7 +1019,8 @@ struct sdw_stream_runtime {
+  * @controller_id: system-unique controller ID. If set to -1, the bus @id will be used.
+  * @link_id: Link id number, can be 0 to N, unique for each Controller
+  * @id: bus system-wide unique id
+- * @compute_params: points to Bus resource management implementation
++ * @compute_params: points to Bus resource management implementation; the prepare
++ * argument is true when preparing a stream and false when depreparing it
+  * @assigned: Bitmap for Slave device numbers.
+  * Bit set implies used number, bit clear implies unused number.
+  * @clk_stop_timeout: Clock stop timeout computed
+@@ -1054,7 +1055,8 @@ struct sdw_bus {
+ 	int controller_id;
+ 	unsigned int link_id;
+ 	int id;
+-	int (*compute_params)(struct sdw_bus *bus, struct sdw_stream_runtime *stream);
++	int (*compute_params)(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++			      bool prepare);
+ 	DECLARE_BITMAP(assigned, SDW_MAX_DEVICES);
+ 	unsigned int clk_stop_timeout;
+ 	u32 bank_switch_timeout;
+@@ -1069,7 +1071,8 @@ struct sdw_bus {
  struct sdw_stream_runtime *sdw_alloc_stream(const char *stream_name, enum sdw_stream_type type);
+ void sdw_release_stream(struct sdw_stream_runtime *stream);
+ 
+-int sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream);
++int sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++		       bool prepare);
+ 
+ int sdw_stream_add_master(struct sdw_bus *bus,
+ 			  struct sdw_stream_config *stream_config,
 -- 
 2.43.0
 
