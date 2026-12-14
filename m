@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240704;
-	b=rW4fSI6lz6gLGGkcS58MQknYhvwG9Z6OhBLnQp2PM7gG7UvfPUdhNp2NazIyNStYWTH2
-	 OBaLu8G9Izooh8+SA56ISXRRjRhf+8znYkKmXUats5PJLZ2HWandYi5WIxWD/THczbKUk
-	 PFqv+DZoHaLg3LMxL6e/gQmsqKcTrUfijAui5gHDPjeS8RCiG9B5UKlPdV3V9csGq1o5a
-	 VX6msKQCLiv4Q+LLaoyRlVX8RMrHrE46igoz6zyI9bX/N3FIqvmyU459w013ae9XbLCLY
-	 buPXRbpKmGAv/gSn+80Eo1pKn2Ne6Y2k0OluT47h4/9K3jzpAVZ0cp1BzCr/ETQW3Ew==
+	t=1797241553;
+	b=MlXhIlQWqO+fMV/VdzE7qhOdZTRBkTNu/491ZQNDlV2AYtDPTJk6Ml9E1UvlOF3xgwdY
+	 ue6WffcskEsA7UHFM0pOF3D/m+xyVoU591UOmTqQpgvMXJyJdYUq7YovksS3ROCPC0Uzs
+	 Tdrxbp1gBd6nS4/xlJU1t1VZCk4sePNz7znbW3/0pUsfQ7ab4onpXZdAHM1y7K7eb8vuA
+	 XI55LKXYLx3D9qZx4fTs1y7d71qS4ozliH0jbNbTFmi9OFOifln6O+85VOfthDxavwNeY
+	 ot0cVMM7CjFRyb4xKCqnbbv1/4CZaAjiPO0fz0+O7fcjCByBsIsQZsLN07ra/xrCLLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240704;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iTFvgTjlKLw27v5mOSQHyYddu4Gt9bI0+csDPiXGjtY=;
-	b=TiogcLKJeYkzglAIkhxgdgfCC8x4YEkRQUyNIYhQbg9JOWDaLG5iymapjlbPoAur4nzI
-	 iFAT+hwWvgU8YX86KzkxEECsDopk46XxigJZQ7S6vZq4DvJb3SowG3iHAZaJK2o3zFww1
-	 yFY25SrY/7dt4MEIDBpV7q410Uoy274BrkZ+JPI2Ze3q0Turxmok3vBuSygvBOsc5oNPS
-	 aTBs3xMs0s/1yWR3PKDJltCk4B6g6d3rITgDR8TjcCa26j75GVsIAs/1axSlHkuMMIApd
-	 NgytA0DWhJ49L2lTbbRZgpTNk6XxigkOl/pTGSYZp/ayen2Kzi/Z8vWxFixo1GGOPMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241553;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tS5tIoTZDD94LUZ8HeBmiNRcVknDj6VHPaBd3nTR7Lo=;
+	b=zlqlk2JefUzLvHHKbz3V/TWltDiPEIkqNZ1kwWXyFhPSApbh1W+mXpoc7nzORMyeR1Ew
+	 3+U6GDEwzFfmw6NN6V+9dRoSaitbXOHWrvR3b5n3j96cR0PKApS0LyicZM93hKoyn4oBj
+	 GWDf/g+DPda2aSvdORtIKtXEFLDGecSj0W1a69s8Xcif+8bhCtjJZkmQpb/xJJJohd57e
+	 9LK4JPEF8PEaC3rju64tIves/12QKIjJYFhibGc4D4EQO4NnkUHKdNrF0UvPfN+0OHhyd
+	 tsN6P/1NSLYxcMIdGBHRaajjMSlkwPZ/ZNPl/Lm4UOcxo94PFGpRyT9UFSbWHXrf5gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TQtQQiGD;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYD8SEFm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396A8606A31D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 09:31:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D89606A32C
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 09:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TQtQQiGD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797240693; bh=iTFvgTjlKLw27v5mOSQHyYddu4Gt9bI0+csDPiXGjtY=;
-	h=From:To:Cc:Subject:Date;
-	b=TQtQQiGDCnAkaAcRvO+vk6LIrWHqA53HlkpJizrBZe5S7cUdVnMinA/pFQA2ZIhjW
-	 cn9hgu76W0s//kplGHgQUc7mTKp00BKMO9gyAyDLsbcCoWlk9Hb2X0NXPzsTmhdKTu
-	 pi3P3hpGfVAXM/ds6BNTzodU1QU5I3NJFPBxuvNA=
-Received: from server36.. ([2001:da8:b000:6213:593f:7052:1fe4:e892])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 7DE85AEF; Mon, 14 Dec 2026 17:31:30 +0800
-X-QQ-mid: xmsmtpt1797240690tmueplgu1
-Message-ID: <tencent_093E13DDE44B3EE5B0C6815CDF178EFBE309@qq.com>
-X-QQ-XMAILINFO: OOX7rA0uS0hf4lPCxP0FU3DhiWCpg8LpfN5+Q4WTgS275sZ/8MLs2nCsZQNkBg
-	 UiB5f2knxL0t2XbZXqIddjXh2mJBLTstN5wIayd6CrZxhkJ3VDNYqbmcHsIQ1R0/kUiHOup4xN1o
-	 XxBfmQoR1SoF5X2QLOWbnssLakLxH5QZXUTL/b33NBfaVVn1n3zs601h9OYcRwm9aRZLjgb8fmas
-	 5ZjS2PLws6GFcc6JWicad3fuXQm62JAcPF/8GgPOkBZcv+MPWAnOVhMt/Su+pjYdjnYuiqMSjGLU
-	 9qGhX5Lzcu/txRw47nusAgewwywSps24JoJtXMnAhxMEPetU8immwkh8wqtNyFHTkfyyIeZI/qBs
-	 OeT5dI1qZe/GQXPBHdgGDYIRKWbk8eJTCSz7ByVyGv1pPocwe+XnyADSqnvECKzOTbfW5+kUnrLO
-	 H5k6WQxie8WZm2tbCbkmPrQHIwdXK+v5BQiD+QZXvPYSOr1U+kNR65LXAVQTA/DaiFiVLQ7M0UTH
-	 IjPTRP2EZepiGyFmQtHfG+K5Xh96wLpINq7LhLTxsxJW00bkvFoSkY3d8odgGp8cGRDpch/QbPjZ
-	 9PytywUmmAiLFrQFg+H2b+ODVkc89GrgK9QbaHdodMhmpJBm+LT5o05Hm51gmxjvvPG6R/B4rTS5
-	 ESS46Wh3SblwY8BdiH9Rgql3zcbSfoNgisHrudYXimDVSJQqoAcWWigSYHKz5sQnJWF3U1A9MmGI
-	 bFoM0oMxnzZtM0gTc6WHTAOZytvNysUbgkA3ezemu/J+ZYoYZDudQcuAhm42O2ObddnjzNCgmQBI
-	 If6WAW12z/0t6hX/svnYtqGU0Y8/ktq2sq14QctIf14ZfxMFaNFtWkztrj4SQTHekEDgNgosMZlX
-	 OQRZNZZOEbDn4nM7ePJHPnL//HSibwo5A5Vw/CNXVu00fyOXVt+qP5MqmKMV0sdbdvmHQXdUFCvu
-	 BZk6emWJ1oaPWLJQTd7zWUjYOYIfIHLkK6iC56Co5xSUPnmz6DCBbgif6UU2jCn+iEoMsj/nAw5g
-	 E+MRI3+T38YLpg0jpeLRdBXZpcE9+lrsWGwi+posmPnlt4mvwYg/JsB4wfuGA4tHMXOKHjFOlV6U
-	 /2U6iTvdwfr/744LZh0HhBD+/4XA==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Syh-Xiong <1850029304@qq.com>
-To: lgirdwood@gmail.com
-Cc: peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	daniel.baluta@nxp.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	Vijendar.Mukunda@amd.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH v2] ASoC: SOF: ipc4-control: Handle TOCTOU in sof_ipc4_bytes_ext_put()
-Date: Mon, 14 Dec 2026 17:31:27 +0800
-X-OQ-MSGID: <20261214093127.4140422-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYD8SEFm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57EE1F01563;
+	Mon, 14 Dec 2026 09:45:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797241552;
+	bh=tS5tIoTZDD94LUZ8HeBmiNRcVknDj6VHPaBd3nTR7Lo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nYD8SEFm7xiZFwFm7+Serc/fG1/RBSPoOC0VPyf7RJxVQsHDsnV6POrnpo7WAEOWy
+	 nCCGm7JBXK8BiXr7SWR+PJYhp8DSLtaIG7aTRRSRVUny+x3Yw6MHxtmItp3ACX4Uyo
+	 10f9pvFT6cEt02suN3j84ZSGbGnn4GOKrkh6dOfiiEtDKhijY4XY4PpO1dK8MK3g8t
+	 tEPdKHyodF9XRb618OWQqAJFJWDskNSBJAM6S/BYf79LZfigQM9yFSG2LB0kY47dJ/
+	 IGp+1QXH1jrZNjRqTWCrvBIcMECXoDzegni8JDdwzfT+SehJnbfo/ppHoo1sglaK0S
+	 5FwYAaSE1hTfQ==
+Message-ID: <sashiko-outbox-268209@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ASoC: SOF: ipc4-control: Handle TOCTOU in
+ sof_ipc4_bytes_ext_put()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Syh-Xiong <1850029304@qq.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <tencent_093E13DDE44B3EE5B0C6815CDF178EFBE309@qq.com>
+References: <tencent_093E13DDE44B3EE5B0C6815CDF178EFBE309@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -87,133 +60,162 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 09:45:52 +0000
 
-The ABI header is validated on a local copy from user memory, but the
-data is then copied again from the same user pointer and used without
-revalidation. Concurrent modification of user memory can change
-data->size, which is later used as a length when sending the payload to
-the DSP, causing an out-of-bounds read of kernel memory.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: SOF: sof_ipc4_bytes_ext_put() exposes unvalidated
+  data->size
+- [High] ASoC: SOF: err_restore in sof_ipc4_bytes_ext_put() races on old
+  backup
+- [Medium] ASoC: SOF: sof_ipc4_bytes_ext_put() rolls back to stale
+  backup on error
+--
 
-Revalidate the header on the kernel buffer after the second copy, and
-restore the backup if validation fails.
+commit e9a7363a183e6110313fadd12549dd54def272f2
+Author: Syh-Xiong <1850029304@qq.com>
 
-Fixes: a062c8899fed ("ASoC: SOF: ipc4-control: Add support for bytes control get and put")
+ASoC: SOF: ipc4-control: Handle TOCTOU in sof_ipc4_bytes_ext_put()
 
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
----
- sound/soc/sof/ipc4-control.c | 60 ++++++++++++++++++++++++++----------
- 1 file changed, 43 insertions(+), 17 deletions(-)
+This commit adds a minimum length check on the TLV header and revalidates
+the ABI magic and payload size on the kernel buffer after copying from
+userspace in sof_ipc4_bytes_ext_put(), restoring the backup on validation
+failure.
 
-diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-index 665afea29d28..9c1d60c5528b 100644
---- a/sound/soc/sof/ipc4-control.c
-+++ b/sound/soc/sof/ipc4-control.c
-@@ -662,7 +662,7 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 	 * the length (as bytes) is needed to know the correct copy
- 	 * length of data from tlvd->tlv.
- 	 */
--	if (copy_from_user(&header, tlvd, sizeof(struct snd_ctl_tlv)))
-+	if (copy_from_user(&header, tlvd, sizeof(header)))
- 		return -EFAULT;
- 
- 	/* make sure TLV info is consistent */
-@@ -681,6 +681,13 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 		return -EINVAL;
- 	}
- 
-+	if (header.length < sizeof(*data)) {
-+		dev_err_ratelimited(scomp->dev,
-+				    "Bytes data size %d less than ABI header %zu\n",
-+				    header.length, sizeof(*data));
-+		return -EINVAL;
-+	}
-+
- 	/* Check header id */
- 	if (header.numid != SOF_CTRL_CMD_BINARY) {
- 		dev_err_ratelimited(scomp->dev,
-@@ -689,19 +696,17 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 		return -EINVAL;
- 	}
- 
--	/* Verify the ABI header first */
- 	if (copy_from_user(&abi_hdr, tlvd->tlv, sizeof(abi_hdr)))
- 		return -EFAULT;
- 
- 	if (abi_hdr.magic != SOF_IPC4_ABI_MAGIC) {
--		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
--				    abi_hdr.magic);
-+		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n", abi_hdr.magic);
- 		return -EINVAL;
- 	}
- 
- 	if (abi_hdr.size > scontrol->max_size - sizeof(abi_hdr)) {
- 		dev_err_ratelimited(scomp->dev,
--				    "%u bytes of control data is invalid, max is %zu\n",
-+				    "Bytes data size %u exceeds max %zu\n",
- 				    abi_hdr.size, scontrol->max_size - sizeof(abi_hdr));
- 		return -EINVAL;
- 	}
-@@ -721,26 +726,47 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 			return -ENOMEM;
- 	}
- 
--	/* Copy the whole binary data which includes the ABI header and the payload */
- 	if (copy_from_user(data, tlvd->tlv, header.length)) {
--		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
--		       sizeof(*cdata) + scontrol->max_size);
--		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
--		kfree(scontrol->old_ipc_control_data);
--		scontrol->old_ipc_control_data = NULL;
--		return -EFAULT;
-+		ret = -EFAULT;
-+		goto err_restore;
-+	}
-+
-+	if (data->magic != SOF_IPC4_ABI_MAGIC) {
-+		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n", data->magic);
-+		ret = -EINVAL;
-+		goto err_restore;
-+	}
-+
-+	if (data->size > scontrol->max_size - sizeof(*data)) {
-+		dev_err_ratelimited(scomp->dev,
-+				    "Bytes data size %u exceeds max %zu\n",
-+				    data->size, scontrol->max_size - sizeof(*data));
-+		ret = -EINVAL;
-+		goto err_restore;
-+	}
-+
-+	if (data->size > header.length - sizeof(*data)) {
-+		dev_err_ratelimited(scomp->dev,
-+				    "%u bytes of control data exceeds the %zu bytes provided\n",
-+				    data->size, header.length - sizeof(*data));
-+		ret = -EINVAL;
-+		goto err_restore;
- 	}
- 
- 	ret = sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
- 	if (!ret)
--		/*
--		 * Update the cdata size. Use the payload size from the control
--		 * data so that a restore of the last known good configuration
--		 * does not get overwritten with the size of rejected data.
--		 */
- 		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
- 
- 	return ret;
-+
-+err_restore:
-+	/* Restore the last known good configuration */
-+	memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
-+	       sizeof(*cdata) + scontrol->max_size);
-+	scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
-+	kfree(scontrol->old_ipc_control_data);
-+	scontrol->old_ipc_control_data = NULL;
-+	return ret;
- }
- 
- static int _sof_ipc4_bytes_ext_get(struct snd_sof_control *scontrol,
--- 
-2.34.1
+> diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
+> index 665afea29d281..9c1d60c5528b8 100644
+> --- a/sound/soc/sof/ipc4-control.c
+> +++ b/sound/soc/sof/ipc4-control.c
 
+[ ... ]
+
+> @@ -721,26 +726,47 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_co=
+ntrol *scontrol,
+>  			return -ENOMEM;
+>  	}
+> =20
+> -	/* Copy the whole binary data which includes the ABI header and the pay=
+load */
+>  	if (copy_from_user(data, tlvd->tlv, header.length)) {
+> -		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
+> -		       sizeof(*cdata) + scontrol->max_size);
+> -		scontrol->size =3D sizeof(*cdata) + sizeof(*data) + data->size;
+> -		kfree(scontrol->old_ipc_control_data);
+> -		scontrol->old_ipc_control_data =3D NULL;
+> -		return -EFAULT;
+> +		ret =3D -EFAULT;
+> +		goto err_restore;
+> +	}
+> +
+> +	if (data->magic !=3D SOF_IPC4_ABI_MAGIC) {
+> +		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n", data->magi=
+c);
+> +		ret =3D -EINVAL;
+> +		goto err_restore;
+> +	}
+> +
+> +	if (data->size > scontrol->max_size - sizeof(*data)) {
+> +		dev_err_ratelimited(scomp->dev,
+> +				    "Bytes data size %u exceeds max %zu\n",
+> +				    data->size, scontrol->max_size - sizeof(*data));
+> +		ret =3D -EINVAL;
+> +		goto err_restore;
+> +	}
+
+[Severity: High]
+Can a concurrent widget setup read unvalidated data->size directly out of
+scontrol->ipc_control_data before the revalidation checks run?
+
+copy_from_user() writes into live scontrol->ipc_control_data->data while
+holding only card->controls_rwsem.  Concurrently, sof_pcm_prepare() calls
+sof_widget_setup() under swidget->setup_mutex without card->controls_rwsem:
+
+CPU0                             CPU1
+sof_ipc4_bytes_ext_put()         sof_pcm_prepare()
+  /* card->controls_rwsem */       ...
+  copy_from_user(data, ...)        sof_widget_setup()
+    /* unvalidated data->size */     /* swidget->setup_mutex */
+                                     sof_ipc4_widget_kcontrol_setup()
+                                       sof_ipc4_set_get_bytes_data()
+                                         sof_ipc4_send_bytes_control_data()
+                                           memcpy(..., data->size)
+                                           <-- out-of-bounds read
+
+If userspace modifies tlvd->tlv between the two copies, the unvalidated
+data->size is visible to CPU1 during copy_from_user() and before
+err_restore runs.  sof_ipc4_send_bytes_control_data() or
+sof_ipc4_set_get_data() then reads past scontrol->ipc_control_data,
+leaking kernel heap memory to the DSP or triggering an oops.
+
+Copying tlvd->tlv once into a temporary kernel buffer, validating it
+there, and updating scontrol->ipc_control_data under swidget->setup_mutex
+would close the TOCTOU window completely.
+
+> +	if (data->size > header.length - sizeof(*data)) {
+> +		dev_err_ratelimited(scomp->dev,
+> +				    "%u bytes of control data exceeds the %zu bytes provided\n",
+> +				    data->size, header.length - sizeof(*data));
+> +		ret =3D -EINVAL;
+> +		goto err_restore;
+>  	}
+
+[Severity: Medium]
+Will a rejected TLV write here roll back scontrol->ipc_control_data to a
+stale backup and leave it out of sync with the DSP?
+
+sof_ipc4_bytes_ext_put() only snapshots scontrol->old_ipc_control_data
+when it is NULL, and a successful update never frees or refreshes it.
+After a valid update moves the control from state A to state B,
+old_ipc_control_data still holds A.
+
+Because data->size > header.length - sizeof(*data) is checked only after
+copy_from_user(), a malformed TLV overwrites state B and jumps to
+err_restore.  That restores stale state A without updating the DSP, so
+the next widget setup or DSP resume reprograms the DSP with state A.
+
+Also, keeping the earlier copy_from_user() into abi_hdr duplicates the
+magic and max_size checks; validating a single copy in a temporary buffer
+before touching scontrol->ipc_control_data would avoid both issues.
+
+[ ... ]
+
+> +err_restore:
+> +	/* Restore the last known good configuration */
+> +	memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
+> +	       sizeof(*cdata) + scontrol->max_size);
+> +	scontrol->size =3D sizeof(*cdata) + sizeof(*data) + data->size;
+> +	kfree(scontrol->old_ipc_control_data);
+> +	scontrol->old_ipc_control_data =3D NULL;
+> +	return ret;
+
+[Severity: High]
+Can err_restore race with sof_ipc4_set_get_kcontrol_data() on
+scontrol->old_ipc_control_data?
+
+err_restore dereferences and frees scontrol->old_ipc_control_data without
+holding swidget->setup_mutex or checking for NULL, while a concurrent
+sof_pcm_prepare() can reach sof_ipc4_set_get_kcontrol_data() under
+swidget->setup_mutex:
+
+CPU0                             CPU1
+sof_ipc4_bytes_ext_put()         sof_pcm_prepare()
+  /* card->controls_rwsem */       ...
+  copy_from_user(data, ...)        sof_widget_setup()
+                                     /* swidget->setup_mutex */
+                                     sof_ipc4_widget_kcontrol_setup()
+                                       sof_ipc4_set_get_kcontrol_data()
+                                         /* DSP rejects invalid data */
+                                         kfree(old_ipc_control_data)
+                                         old_ipc_control_data =3D NULL
+  err_restore:
+    memcpy(..., old_ipc_control_data, ...)
+    <-- NULL pointer dereference
+
+With the new -EINVAL checks routing into err_restore, an ordinary invalid
+TLV concurrent with PCM prepare can trigger this path and cause a NULL
+pointer dereference, a use-after-free in memcpy(), or a double free in
+kfree().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_093E13DDE44=
+B3EE5B0C6815CDF178EFBE309@qq.com?part=3D1
