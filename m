@@ -1,132 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259791;
-	b=eJ0MHLkFQN1jepscd9DnjgFUG7WAeCs0wFYDTOjEQDL0dy5m7QRRlpaN3np4HIloUIGh
-	 x0mET4DXY+gorriNtFEhN4BeuV8I5ahf5g5Zix8/TnFDCZygkKGmmGCFuXOAMZCeqC+dE
-	 enuUu8CvZGsfrUdSkApi8cJW8lDINyk3iAx74Blgmytj4f/H7AkNQa4zRgRSf0ohXo2wL
-	 KZzYTbz4MXAT6makkokWCcvb+/YhyQQZxXfw2x6WG/TK65aLJHZsXvjyJi2UQiNYV/Prt
-	 /uwXzJuxgjrqfn0q99Fm7GCAYXx1yNQl1b28A6jg14yZWKGrPVv82pTo8DwinrQQBYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Reason;
-	bh=Btbk8KcXcuKKXTP4uO8BOlLjgsPRVoCrMI321yD+9D4=;
-	b=bDwlZFgNaT9KzxyZ4q9n8LEVtaqdXIeIK9K0xcrWRT/ziNrpzXp612osDwArE78wbime
-	 T9LcyDMZpK2bP+sEw7M0/pwlwxykEgRupUo17pJ6P8gvHmELJ2sy7WIq33ZcDfyohxuoh
-	 CBvrid4qg6Zps6dR9L4hAJRYRIvPGWxFILEJC8mD7O4D25+jpsWAzOQ+SGHZDxt4duesk
-	 lWggbu2owS7OXUBzRY5ad9eCy1TVn8xTpkqocCwwMXoJpCf6vlocOCjNUKp6+ZT7yx4Kq
-	 YTRustNKcaOMBWYAUIolqHh+8/e9cfQVk0eQm2RCaowW6gWVM2Nt0nyFjujvjiIRNiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=VKiDBagR;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=k1+MwkGu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797260304;
+	b=OAZs+IFUjo0h++Ue5GelUEzuTyf8AKnT6lBPn/zAPv+HfnGFM40PYS1UzpaSKBTdRNBt
+	 UV2USyNNVCcK3QylG66zpFMxrKacc0Ui6qVDur/0rU26s40wubeQJGHYscrfVfnvGcKfX
+	 S7CYPwEaZoTDuhJcA7JWe4gSeFnVpOOdddi9pw+L/8f+ulXGE9CoON5OGgsWGpxeGt8YD
+	 aaCP+KVPwP+/b5FDQxYP7GONtG8/+6cyIsYSIB7TimOHTlK4AyUu5S/y60t65bJ13R3wr
+	 wcAMcMjxL0PfiYnUUcOOFJbDWptBvNZxSkMqghcvhYRUvYGGCZxVn72Vk/+TnADs3DQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260304;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=hVkeo3nh4elkHYDDa58nDB4ombS3sxf/p+iO8FUdNtw=;
+	b=LaFB4F16sG1/aB/jIiVYvxqqW49GZrBInBngBJL0E0ABPf8YqqOCRN0FEQxSc24myw/3
+	 n8kJ37MxLLPNkVntwmxWEb+Qk2OJa+nmIbaOR9rjKBCi2UiQJu9j3YnLamHOhpOTHqf2c
+	 17MvplG6hVx2lesenfDDWOWjNEa+rHfmo2zj9g89qa9CkFYOoXt7Ytav93jlO8sPphII1
+	 yVctceU07haMUHDNyNhsYftxgTUkYBVFH5VobtfF0FKXyOCOXy0VwI2BuukFrh91nEsx0
+	 xv8Olku1++FurkIY3AKh2wTrgjku+wQ30XMb7r7F55t4mPwdPg5y9lhwsCDjJY9UI0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="if/pfqA2";
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61FDC6073CBE;
-	Mon, 14 Dec 2026 14:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61FDC6073CBE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9827606A336;
+	Mon, 14 Dec 2026 14:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9827606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=VKiDBagR;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=k1+MwkGu
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEE4lwg901211;
-	Mon, 14 Dec 2026 08:49:39 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=Btbk8KcXcuKKXTP4uO
-	8BOlLjgsPRVoCrMI321yD+9D4=; b=VKiDBagRQqZ80wlcHlj+9dcjEAyf1Lu5G+
-	ZvOYz1jQq7pHlRQsM0F8MzJZ8OxhcmeDc1FYCRmxgkiudJRk9fBXDC9s1YSMvvqG
-	31+7/mspJeAbMbi8Hh4oabqWg/dJwYCS8SLShDQX8BpwclXPONysi26YlEOsq40b
-	ZFMAs3IGLrT9RyLQiUyCqGA4CY1wb02fI8Aq5hqHVeDOVlfMR+5ZRnD8B2ekAM34
-	hqWsOI+ZT0siqv6LMy+TpuWYakjkp2JowkxVacz3xB/qhCK3O+FVHzhyD1LCvtMD
-	Q+ZyB4xVSg7rJVes2cmD4EEKmmDgHGJECv9YjVfE8hCMc0Lk/Wpw==
-Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11022112.outbound.protection.outlook.com [40.107.200.112])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jhn5j1kur-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 08:49:38 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C1p7+LRhgFNsDU/Q3wse9FMeO68UqkVCT2WtaefE82Ps2g7jyShrWKz91vIiCXAXwrNAfvntcJU10PqzI3B2vYUso4+cS81vINQm8FEsEJWB+1Sy5MWLtiyZZqkXTlqkePV3cEYR3sfsQY2PumzmYUCgfvIdT0OoWmDuum/Cj7/PgD9EF2tL7OdDyADd8en7svTGLq3O/mHdjvjoPv8FtXEA2ap6K+eaiSQSRMgO96WcSc1pLECVb+wIA7G22E3ZZOFWs7TARRi9teH5IbU2UWeJLe2spm5m0JLeiTF32qm0qHLu7Jl/0W0dJRK48EltMw5rPlkvQemxHTefbZdS6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Btbk8KcXcuKKXTP4uO8BOlLjgsPRVoCrMI321yD+9D4=;
- b=leuo195VYirFWTOSrePj8k0UQ+V+cgTIA7xq76iROG+Pb5pcWHztTXzBggDtJEWJPVwvha6i/H2ff94/v8M7hI/PR5Z21v69bPEGnzBZi8mR316jYCAih3rgosMPUKA5qOomBVc8pkR/4/QqnMpo704T5cG9BIyZw5aS4f+UeP8byS6J3dPB/iM6aWEqWNlHDPY3wJ8pnIdW+/Hy+ThD2Sm16ORPLdZG/gdwjqrl4ZMlrcFtsJuOz+ZGdnYxKrA855/+KuuQI01ReLfVKTg8K/XqMla6vkzCgK9DPniRQQQN0y08omM+p0H3Wfam3Vu/sJ3MHczfRa+Pvh99yApNag==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=if/pfqA2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Btbk8KcXcuKKXTP4uO8BOlLjgsPRVoCrMI321yD+9D4=;
- b=k1+MwkGuTC249YHWbjmX2IJmaCyIl70KjZKKR5veLpGsERixMVXuCdja7Qn4l/cLUM1v1AM9uOozszRFPI8wxxgatK80OFrll6dT7aQo4IEW9sWYKJo3yvkO7gPCF+fZKCrlSIoAXrZViZDP06kbXpCurVBvd8BKKRdlXy6JdSo=
-Received: from CH3P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::35)
- by LY0PR19MB133483.namprd19.prod.outlook.com (2603:10b6:404:21d::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Mon, 14 Dec
- 2026 14:49:34 +0000
-Received: from BN7PEPF00000095.namprd03.prod.outlook.com
- (2603:10b6:610:1e8:cafe::69) by CH3P220CA0007.outlook.office365.com
- (2603:10b6:610:1e8::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 14:49:33 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- BN7PEPF00000095.mail.protection.outlook.com (10.167.245.73) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Mon, 14 Dec 2026 14:49:33 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 40F70406554;
-	Mon, 14 Dec 2026 14:49:02 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 291F5820273;
-	Mon, 14 Dec 2026 14:49:02 +0000 (UTC)
-Date: Mon, 14 Dec 2026 14:49:01 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-        elena.popa@nxp.com, cosmin.stoica@nxp.com,
-        patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: wm8962: add GPIO interrupt controller
- support
-Message-ID: <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
-References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
- <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797260303; x=1828796303;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=hVkeo3nh4elkHYDDa58nDB4ombS3sxf/p+iO8FUdNtw=;
+  b=if/pfqA2njLYG+rVzHpDNkjbSIFENBx+q/rntxXi5mYsmYMLnyFftQAP
+   AVQQKj5ewUaUg3CSEGgxzduYxKtsH74FS9DBj/31Gl7wr6jE3vLYCcvlX
+   WRIOhlgXWIjKhcsdVF2/TUCDMrl8FBPKAzJ9UfHM1UVM4y59J4XHjsgBC
+   1jUvAav/+DzyXxbRcu289ZOGdrNCZTqYM1S/P+bC+OnaZc84Qnxt5ebT9
+   Ew6a9FTNt1zTevuuuczJ9Cw2fcNAtq7oc7hKr8G+p0rvPUA+3VWtEglql
+   IqjEKBKez7cdcemOuEz/aUVSjw3hYZ3sZkcp3a6SGLkMUe7NAqbyRStus
+   Q==;
+X-CSE-ConnectionGUID: QYFEixHJSeuKPpFElrEzvA==
+X-CSE-MsgGUID: 2YFtwph0T2WY68lFs9vw9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6305005"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6305005"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:58:22 -0800
+X-CSE-ConnectionGUID: voJjpm5OTQunwicPWcQI4A==
+X-CSE-MsgGUID: FFqVM7iKQwulWnrWRrRQzg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18661833"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:58:19 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 16:58:16 +0200 (EET)
+To: Stephan Lensky <linux@slensky.com>
+cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, 
+    linux-sound@vger.kernel.org, Kevin Cuperus <cuperus.kevin@hotmail.com>, 
+    Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+    "Rafael J. Wysocki" <rafael@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+    Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+    platform-driver-x86@vger.kernel.org, 
+    =?ISO-8859-15?Q?Uwe_Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH v2 2/5] ACPI/platform: Add MAX98390 to
+ serial-multi-instantiate
+In-Reply-To: <20261209225539.41646-3-linux@slensky.com>
+Message-ID: <985008a5-689f-f184-f942-797c62e2260b@linux.intel.com>
+References: <20261209225539.41646-1-linux@slensky.com> <20261209225539.41646-3-linux@slensky.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -136,86 +84,101 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF00000095:EE_|LY0PR19MB133483:EE_
-X-MS-Office365-Filtering-Correlation-Id: e5e9a951-d1ad-4765-90bf-08df59f17759
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|61400799027|36860700016|376014|7416014|82310400026|22082099003|16102099003|18002099003|10067099003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	H4sac61iGG4KRtm1sndjLcZyeZmm4lYlE9bNRz6dxJl2psQs2Cya1zrm+gjGEbib91QzwejFOCeF+VMGHxE6gpI1M2NuSkS4HlfKYxwp/BaW0TezmJSCBgyOuGzbh8u+61eEc/UohKpS0MNlJ5MzTg0SJFC3+zzSixLCL23jP6/Cl5IQDKNkKHRKI133NeIw/YYcK03YLqe9f7RZ7mXAAlmjS+Xt6IQdEt36PSM7p0i5SorKx4vUcgcTv/PlHYR21w51Qe5164sN668jF58ARIKcV6oUVyg52sET9z6Q7sFk1V9fJVCctF+lZDSzc0wA1CxEFckl9MhJrjVvKamca3Sx3KuyLo08ubnQ//SxG59xv/Ft0bv34M1SpaGUDLWOihP28d6yIhZFj91N6LR0R8lyUQs1szT1yNKbDG+TY9mF7GpAqL+aNbN9f6t0/vKFjq1vtKDINmZZa4H7dggSVk/5MMlcYTYknQmfWi5d0utzWwKjTOpbUfjc4nw5dW35yCo/Sgjs3zsvVbqv9YTf6w1+uwZxhzTeKaRRVHed6yEvpCYlPTE8rcACv5vJFNJ7nQ9sZXLgRgz+oXrjk7XL4o8ux/W+n3clELEBg5LqgqNX5OXERYvLH7+fex0OuImpNo3hjNexbRv/55jryiM7YdMGsBCcxg774PHsipNHP60K1Qm/OBTpfv1m/ALud6fNmvj150ulLiofBrl11blFQA==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(61400799027)(36860700016)(376014)(7416014)(82310400026)(22082099003)(16102099003)(18002099003)(10067099003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	mAh3yDaSOb5U0ENTNb2CUZyb13XYHR0qGswcMGy/8jM1EDEoaXqB8vki/4Df00GEq+Km2ABoWNl1qFA8ppP42HJ2XpH2AuzMpxel4Cp+Iru5JkM29J265NL/DepvC/VsI5J86AZXYWXnAZz0TUVub2YTsBFyUw7uziMplADjJlWGprAfJa1vhhLGdiOapAllU9xiMzBOhODhNhEc/s/+B/2wLsnBiPzYdhR44MvuoQAWl4KwX8N3bhL7sLKLhBDlARX/l0uatzi0FEhA5jmYSlvMNC4y3iDJOg3CXcCI5Az8K8pFJ1EIKKPrMNWR/TPXEjH+bsQSmTJopmN3wyQhS6kjH6wzKuWb3k3tj1rinlMb3M92YHH5GimK2Sdvw+BlVCH/RwRR27vPB84hfiz3HqrL/X3X4X71YKykvk0jbj3Lo0GfO1PSOsJBAtPX+JDO
-X-Exchange-RoutingPolicyChecked:
-	jESBYkU+kiiOmRenBkIFFMl3BflCjc8NqgM2UUbPA7WU+tm9asLnz+QM6cB8De1v+NRxMito8Jhbo0+t2zMzgXJbr5xNQniu3g8npO5EMeAart0enjLX28XcDzMm1FnqIRnCsa+m5Av3FJbvH+93w/b4aNXOxFYh5xJRoUoO0VA/c4bVl1TTkyXk7uuJ6QJZfH8+x9FbfyurXmvn6MfoH91fcnfryaZyrKg6Otygzdl1hXn1epSlhfVYJ4qbADKc36AKWgk1aNFKkYl4pKZ47AIexy9WMD/oSVf7KjCxPgr70cmKi2ctQSRzTDkDv9J+9EAf7Eki113F9zn6sg4Anw==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:49:33.2113
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5e9a951-d1ad-4765-90bf-08df59f17759
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN7PEPF00000095.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR19MB133483
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfX9h5K5eJe47Yu
- nN5y0kAJLMNrIWTvA6CCsd5of2w8vtD0mjCGOUEyHbUVOtDWBjeIUzOyCoTeNmXAPuc7IxdWpjI
- K6+5t9VjlYTqph69mZDYPp3Xk2LdyBk=
-X-Authority-Analysis: v=2.4 cv=eYmo7LEH c=1 sm=1 tr=0 ts=6b200202 cx=c_pps
- a=thPb+1yXIQ2gbI/xx6itCA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=8AirrxEcAAAA:8 a=4bO7zU9-7P5UKIpPm40A:9 a=CjuIK1q_8ugA:10
- a=ST-jHhOKWsTCqRlWije3:22
-X-Proofpoint-GUID: PFezZliHpr5QVfVueWiuxbcJSODdZtxO
-X-Proofpoint-ORIG-GUID: PFezZliHpr5QVfVueWiuxbcJSODdZtxO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfXwouHdAE3a0m1
- rOcIgUDrFhp8s+r6aYsuFfawUhvA3Q/1+L4C2ENeks+wOPGD+oWUYqR3w+T9CzhiTXWasU9lbu9
- 9E+FAxvch4vlTL3gVVJWB0GQdkdRQitya8Y27x3R/PVdzd5ZSI8847cuGxvKrguVChQDF4jKzLj
- 2oPpLBozLQSHMzndcqVFFhghitTZDNN71MdJxoT25J8+z+AbxJjg5kKTnYOu9CQjimL75Gj8gTf
- neApR3CnmmlV03Vc6teuGKry8OdStHt5feyHxIfRCfA8m5tCmxT04Q19XZ3ED14VOaBlbF54816
- h0INgchOUqFRl+Y3VT59PqYLN2lWXoy6gbMEsmO7/wcwvgvxE1XoKI+kXqNxxFhEs2HPqpfgU4k
- ceR9gtlyRtSGCMbTlmKBRZzSNQvc++MbD9wq6twa0XwYthaLCGHvjZ4Up9e8dh4xSibKvrDL8uy
- UnGnBlSI/aOM+UFIHwA==
-X-Proofpoint-Spam-Reason: safe
+Content-Type: multipart/mixed; boundary="8323328-683312086-1797260296=:1197"
 
-On Thu, Dec 10, 2026 at 03:56:27PM +0200, Laurentiu Mihalcea wrote:
-> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
-> The WM8962 codec provides two GPIO pins: GPIO5/GPIO6 which can act as
-> interrupt sources. Therefore, in the context of Linux, GPIO consumer
-> devices (e.g. in this case, the sound card), could make use of these two
-> pins to handle certain events (e.g. HP detection).
-> 
-> Add support for this by modelling the WM8962 codec as a GPIO interrupt
-> controller.
-> 
-> Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323328-683312086-1797260296=:1197
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Wed, 9 Dec 2026, Stephan Lensky wrote:
+
+> From: Kevin Cuperus <cuperus.kevin@hotmail.com>
+>=20
+> The Samsung Galaxy Book4 Pro 360 (NP960QGK) describes its four MAX98390
+> speaker amplifiers with a single ACPI device, _HID "MAX98390"
+> (\_SB.PC00.I2C2.MX98), which has one I2cSerialBusV2 resource per
+> amplifier at addresses 0x38, 0x39, 0x3c and 0x3d. "MAX98390" is not a
+> valid ACPI or PNP ID, but it ships in the laptop's firmware, so list it
+> with the other non-conforming IDs.
+>=20
+> Register the "MAX98390" hardware ID with the serial-multi-instantiate
+> driver and add it to the ACPI scan ignore list so that the ACPI core
+> creates a platform device for serial-multi-instantiate, which
+> instantiates one I2C client named "max98390-hda" per amplifier, instead
+> of a single I2C client for the first resource. The amplifiers have no
+> interrupt lines, so the instances use IRQ_RESOURCE_NONE.
+>=20
+> The ASoC max98390 driver matches the "MX98390" ID used on Chromebooks
+> and is not affected.
+>=20
+> Signed-off-by: Kevin Cuperus <cuperus.kevin@hotmail.com>
+> [stephan: moved the ID to a non-conforming _HID section]
+> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> Signed-off-by: Stephan Lensky <linux@slensky.com>
 > ---
-> +config SND_SOC_WM8962_IRQ
-> +	bool "GPIO interrupt support for WM8962"
-> +	depends on SND_SOC_WM8962 && GPIOLIB
-> +	select GPIOLIB_IRQCHIP
-> +	help
-> +	  Say yes to enable GPIO interrupt support for the WM8962 codec.
+> The scan.c hunk conflicts with commit 7a3eb8c45ff1 ("ACPI: Use named
+> initializers for acpi_device_id arrays") in linux-pm's linux-next
+> branch. The resolution is to add the entry as { .id =3D "MAX98390" }.
+> ---
+>  drivers/acpi/scan.c                             |  2 ++
+>  drivers/platform/x86/serial-multi-instantiate.c | 13 +++++++++++++
+>  2 files changed, 15 insertions(+)
+>=20
+> diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+> index 9218264f8da1..88fc8de61690 100644
+> --- a/drivers/acpi/scan.c
+> +++ b/drivers/acpi/scan.c
+> @@ -1835,6 +1835,8 @@ static bool acpi_device_enumeration_by_parent(struc=
+t acpi_device *device)
+>  =09=09{"CLSA0100", },
+>  =09=09{"CLSA0101", },
+>  =09=09{"CLSA0102", },
+> +=09=09/* Non-conforming _HID for MAX98390 already released by Samsung */
+> +=09=09{"MAX98390", },
+>  =09/*
+>  =09 * Some ACPI devs contain SerialBus resources even though they are no=
+t
+>  =09 * attached to a serial bus at all.
+> diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/pl=
+atform/x86/serial-multi-instantiate.c
+> index ffec4f0a4992..f958136beb16 100644
+> --- a/drivers/platform/x86/serial-multi-instantiate.c
+> +++ b/drivers/platform/x86/serial-multi-instantiate.c
+> @@ -409,6 +409,17 @@ static const struct smi_node tas2781_hda =3D {
+>  =09.bus_type =3D SMI_AUTO_DETECT,
+>  };
+> =20
+> +static const struct smi_node max98390_hda =3D {
+> +=09.instances =3D {
+> +=09=09{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +=09=09{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +=09=09{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +=09=09{ "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +=09=09{}
+> +=09},
+> +=09.bus_type =3D SMI_I2C,
+> +};
+> +
+>  /*
+>   * Note new device-ids must also be added to ignore_serial_bus_ids in
+>   * drivers/acpi/scan.c: acpi_device_enumeration_by_parent().
+> @@ -427,6 +438,8 @@ static const struct acpi_device_id smi_acpi_ids[] =3D=
+ {
+>  =09{ "CLSA0100", (unsigned long)&cs35l41_hda },
+>  =09{ "CLSA0101", (unsigned long)&cs35l41_hda },
+>  =09{ "CLSA0102", (unsigned long)&cs35l41_hda },
+> +=09/* Non-conforming _HID for MAX98390 already released by Samsung */
+> +=09{ "MAX98390", (unsigned long)&max98390_hda },
+>  =09{ }
+>  };
+>  MODULE_DEVICE_TABLE(acpi, smi_acpi_ids);
 
-Apologies appreciate this is probably mostly my fault but I think
-it's probably ok to not have an extra Kconfig here. I think the
-other changes mean this is now basically a no-op if no one
-requests an IRQ. And probably better to build a couple extra bits
-in than have to worry about maintaining the driver with and
-without the IRQ support.
+Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
 
-Otherwise looks good to me now.
+--=20
+ i.
 
-Thanks,
-Charles
+--8323328-683312086-1797260296=:1197--
