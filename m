@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269169;
-	b=hU4ujD2oSHpkTMmaUD9dLIDKcARMMV4HaBKjJWHNLZkasaHZd1VKDOtzwuuy1F/pdOkq
-	 ZekGbfnpzIP+gEgvj8qq2uRZM3Jp22M34fGUAKEEmFQlvyhnykS5rmdexmrZnGhmOpwTL
-	 +D14KdeQKmrBbRjT6vn1ZVeuMrWK5AHzrfkEqck0OL8CNiJHJTyJK6NV0H6FmwDZXoVHD
-	 WPVYbMXn6znnVjC39zU2cjbWWxCAJfYN3R5oS3k+/4aBTbBVjnP7odgEnObKHeW0sQzeG
-	 2vodK0NvGg8PlfKFm0VMHMATlMeloHTlxfOwyIq+JIFNOeGu9pREs1CcLVDhIucVc6A==
+	t=1797269174;
+	b=uICZjYV6AQc4vhdgV//7ewa7k7tMOGbUgP0Xe49E0yekdWQezkSS7DtiDxuWEDwC7jTe
+	 aA0/wC9ZubRaTr13ml7JqjhU0ocSuo6O6PgBcjK0A3+qPph6lFZnv/ngWMkpWnimTxDjS
+	 hDJ0zp7XGlgGQ13XkFG2XYik7oHDlYa4NkITo2RlnCtiJGJwiP+jxdVfwtdOaTQSqJXwy
+	 Zv0g7p9GazgMOtQ4hYn+D2VFiapdjPA1Iqryb1p4b4M/+ohN2P0apL5WooyR9ffcf6pYA
+	 c0kcV1+9zCFUIvqppQFShzgFhRizkRWnUpfOij85xYTLwl6nvIH3ZzQMG4Cc1gxP7Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269174;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
-	b=Rh9xekSYgTGiEWCDkLbHncrRzrM1U4YwcDaab31rJ2r7bUxniGbsSghVv1IoRo2Pw07z
-	 waOsXMga7rKhbciD73krFTdAKdBzzJ+xrt3c8L34bMUvKFzofo2pw6RyIfrdu7zBjNI0V
-	 Lx9gCNOzuIG5tuoEmZJxgZOfX+iX97QGBMVOtZOV8jhBG5kzWmTcUjQ9Ws4fU0iujlTiJ
-	 pfR7EfuOBZq5DGTwF8LCy2Ou4hL6JRcvzNZ+//tEoJHnO6w3qJkwDDmAO4p+NoxRGoIsL
-	 X8BRXAwjfZj/YHJTanpbRUbVCq7Rc7lJoG3Q8qVCkKWb52qQPd7ovBT+8orXFnouX4w==
+	bh=8ZIdBKy6V4I+htHKmhP13Vpo68IHJnN471vxjYV8ujw=;
+	b=RJdPuZPIrRSspbeKL4O2RFwlz/jrqxUWnVJG4RvdM4f+FZCmIFLVil5QDqfO31wl6Afr
+	 TZjkGKZqYDZmh0keswImBkzc/FcSPa54QndkygwJ5qSZfU1xwCWFHcAc/T3h52GBq+fjE
+	 OjPVTRgjmgDw5Tx7+28Mzzid2cgkO6DWTfFDBi7ef9GArzp0sbtRtpgwdd4JJWS49ERF9
+	 qwsFI80JH8BlKcNXbp9gc40LtqDI5R2x6uZikMBRO7ZE4e5YbeuQ5E5mEXGrkdAjnu5KN
+	 +pbFt9HHZdoDNmBfA05P03MSBJI5ClJ02pB2nzX81ySeWf00912F4LGjwR8sI+1D67g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I7CGl5/9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBF7606A680;
-	Mon, 14 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6572606A327;
+	Mon, 14 Dec 2026 17:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129591F01564;
-	Mon, 14 Dec 2026 17:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7CGl5/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850201F0156F;
+	Mon, 14 Dec 2026 17:26:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269169;
-	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
+	s=k20260515; t=1797269174;
+	bh=8ZIdBKy6V4I+htHKmhP13Vpo68IHJnN471vxjYV8ujw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DsnMyO5YSobAPNN6h/9hu5shCyapSDLY2BnnaqeM8RIpkYkxfCjQRrobc8nXqviK0
-	 bptRJ0iQN0wmB6rzjKJLz4LeFLnSsHDVyxqMqTdmXPKAgELqzr+1yR1Y2TqeLC2Rsw
-	 2M/CrIO2VVNu51N0w5YThfEFKe3593pggAJvuIHufVu0B51qcoEJc6QRPQGAmQ/+f4
-	 0eDD5Fh0XM3+qqJ33Kah7vmdZxiu8P+ww3ABZ59qzx32MoZv2es0mbqG1j9IolsP6+
-	 iHJ3Q1XFp2+7Q3pE5C6exZAbJMsuU2rNraFyzNcNGUcNj3C7sB+o2Q4spsSb3xih+N
-	 QOu8xx7GETBYQ==
+	b=I7CGl5/9rsLZbRxs5SUjiilLj3TaqqzANK1eE1tuoTRJKwKVjGYeqpI80ljs+jo3L
+	 WsZupqIq8415jUHcW6sYKgNPgeCVnsTx25fiLj9dBnCfyI3QDBMxhD7t/jyZ01ODYi
+	 8qr3hLDPdeL1rqbjHEsmgdhIpTPetaOY5v9+Bx5aP7r6YBggbn4JqZ1BEmn1EzlFTz
+	 Vl50loXaizKQklUuBJbjhYS8UVXT+oW7nyV25o26lqt38r0bmSIC5Oud/gcoQpzmhs
+	 DeSxIwIAVADV4cfrRH5PTtYUbALs3Vsl0pBc8CgIwjnGdnl2kW64F8uzJ6i7bGuMTs
+	 GoNgq3clU5c9A==
 From: Mark Brown <broonie@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Andrei Simion <andrei.simion@microchip.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-Cc: linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-References: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-Subject: Re: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
-Message-Id: <179725652122.34690.11982327347567359814.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:55:21 +0000
+To: jarkko.nikula@bitmer.com, lgirdwood@gmail.com, perex@perex.cz, 
+ tiwai@suse.com, linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: sen@ti.com, tony@atomide.com, stable@vger.kernel.org
+In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
+ st_taps
+Message-Id: <179725646862.34690.6471976760716775458.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:54:28 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
- h=from:subject:message-id; bh=YFe8aYny6S1INg2xwhyq8TzwXACzmMoFfW65JqF1JRM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1NaGfBYS2LBHQWXfR4+G7elFv9aL7bA8+HfWrqkrE
- 8uFThpXdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiea0Mf3gmp89Wlm84KnEy
- TuDVdGZDNZZ5ZwRPnW+wjmM+NT8yLp3hf7zY+6vTLJv5LmU0Hb/h/Hqn32Wfds7lfLd5H8/qL7h
- ynBcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=r+BVMWvKqkKroYWlwoUcmEnPtYCmYz9HAI6cQxJnbww=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1Dbxmco+OnXsvJ3/rD4fC3fpdYHJ0x1yfnB28qdNU
+ V6wJfdrRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZy5z0jw5zeOV83xrBm7L5y
+ 74cRz3zOypqX20XuC5YeWqh98eV0oUZGhvkGDaej1/otvrKiouo/B7+k4uQwPq3zZ2/wPst73nX
+ lKxcA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 11 Dec 2026 18:03:30 +0100, Christophe JAILLET wrote:
-> ASoC: atmel: Constify struct snd_kcontrol_new
+On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
+> ASoC: ti: omap-mcbsp-st: init st_data before exposing st_taps
 
 Applied to
 
@@ -84,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: atmel: Constify struct snd_kcontrol_new
-      https://git.kernel.org/broonie/sound/c/f5373683dbd9
+[1/1] ASoC: ti: omap-mcbsp-st: init st_data before exposing st_taps
+      https://git.kernel.org/broonie/sound/c/3b6a9679f942
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
