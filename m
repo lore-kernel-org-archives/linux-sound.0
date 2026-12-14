@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797273402;
-	b=o6r/Lp3Ksj9KogfvtW47s66TxgBNhHn1N6RPP52Q+ep+k+/3GafTOJhZkF2DH1CD5Ek/
-	 w4PHYWxmgde9KspRwwzhku+ry4h77C/ou7aEnqT0ozfRzqGCLFGQ73unITj3ifcawVWAh
-	 udoWxO/UgUmitKabflKLoTvkWI2ROMi9pIO2PurKpsLr/xpOwT+gDlQUep3qvJdbxO2bm
-	 fBfb+/duqBi2eCKD2PxTi5SLgs9yj/iMtT3xVafLOXsZuYC+BgCWoVnoLF2KlRBaV3UaU
-	 EDpuvnSDnDxOfv17XAS9sLRmZaguu4WbNWaYV9zwSZDsZcZOHseiYbVVjMhfDKKBHpg==
+	b=X97j2ADdOMgmu8P/LLJXAAHIfcjNBllDnPB2gzh3CQjAPvfWUCHtQwb+Wk3FigkrJO4U
+	 GJ2wfM9JO4xL9pFp6AHeyjqjRBh6NoLWYICc3hdWpDV/cTptA1YjOpl3b5jTAmjfUmuvL
+	 +Jk8M2nhyy0URM/B136YEqp7AYgwpiGUs/8VKM9vw1l38h7RRdjS8jWuK5Ine9Dpbd6ZF
+	 Dt79obiIaxJJZ+k6r3e8ASuGlaZUZ7MI4qlvNefDkSemukfOvFIoyqURgwkpw4EEM7Jmz
+	 nApgteSFs28fxJGSaYLGVkw4ThIuHF3NeLDaopqmVzzgPpGg8K4wwhd/Ww7szbchFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797273402;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eJvxHyZaHzHiAVMrFhj7bmWiTGNcpGMFwXfxmrlaKt8=;
-	b=Pq8miOcRXLpFjzIU4uiegffABFScVGURypHdBI7gMcKGG/+omlXZMrPf3Y5vs8KbyHN1
-	 RQKllRFqmSVSYurTxZE3j+DKuXy3FoSeJvWsnl82bQJu0NPLjcRF6PNBK8ydH7ro401jW
-	 M4KQY0rss1PJnv60LS9c9O6gee/WOEb48b2d7ecnaxZWNzWRHGKaIoObzoHRAPpbpX0sW
-	 oiG2uutJ+nRDzayozA9oMZOYxXJT5ZtzNwIXz2HukqJaSXe4dnWuy+GuMkmKGWbiJnQfH
-	 fxLaoVhmxcSwbuIk+1QvNhlAFRjI/4kOIZVsujXbh2NAWgESNTq68QpLnpeCNsiPZMw==
+	bh=vMmkFOREWKi3xewapGGiXkxFAXFpKY5ErfB8mcWIIgM=;
+	b=rZ8OzECpD0zQ2p5zuLNXi1OXjnGC3+SA6S98xza4fKaaSRXnVoUn+Sbshssdki+K/1sV
+	 dKE581ikyKfWFdSPiX6GWV3o3fg1J8rDrprOku/Utqrcy/AXn02BoYRYPfgtk45GprohF
+	 hHG2nXaJHGzBiR6i5XswhCDK7n/TCRB38NvYYh3lJMlkyVXMSlhFo99EggVyM3/mTK3KI
+	 5uOG4CW8b4/+ZcOCmzwstmNNwEFuM1LYLnaTEXy+DrRm4qslNj2FdjX0ibxddZryjsGgt
+	 XCNxtRrA8l+yKCqICjx1vjIeLOKcLerpEPYDjOHXjHQpK1MjNt2G07doZJD2+m9xMvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghAIWxMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEyAJnCO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C782606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E0A606A322
 	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 18:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghAIWxMD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CAE1F00936;
-	Mon, 14 Dec 2026 18:36:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEyAJnCO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB881F00936;
+	Mon, 14 Dec 2026 18:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797273402;
-	bh=eJvxHyZaHzHiAVMrFhj7bmWiTGNcpGMFwXfxmrlaKt8=;
+	bh=vMmkFOREWKi3xewapGGiXkxFAXFpKY5ErfB8mcWIIgM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ghAIWxMD/yJgYjoNsw5BZ5aQBm5mwMHwLmZboUlRQzQdeMrtsyzZA0X2zARWfzSvG
-	 td5uqAKdF27kwpkl2J8zu3/QDmyO2cnlpt+st8rJt91tPxazGHOnOCGcbziumFVXZj
-	 xNb9pNay3Az4vaHC63C4CnsfIrJ5/2Sghn8ToBxdn+7E/zLH+msfzAyOrDW+2NmhY6
-	 7cHpLKIb6xB2MDufCGqx7zOxG/txOblakt3xF6fdu8veGKvN1jGvBozbMCJC5dnSj6
-	 pAF2Y0peQQgWpNoM+a24uf3rLgo4gDRHJwkaO8A8reZ3ynBQamOxRFv5tjdMDAMbAj
-	 7Cl2UI3ECJX1w==
-Message-ID: <sashiko-outbox-269257@kernel.org>
+	b=EEyAJnCOWZaivJo3Xu0tEW2HsinYJSi2Xxug672izs76WnmqF+NKFGmQqoooYw7Q6
+	 WbMjb2r4gQo1RyTKtreJWACoTwav3PMxfhyul6Kd+qGAUvRMcJ+MUjQ96C3Ip/91sW
+	 lluwLKyQVnGnkTL9hlsETLhEGzEwTHZGjfT/klxg9V1KJsSfGiRz2A/X+sbB6+u80G
+	 eMm009T5Qz0E+tXcr2NzF6qgklMQ+0aTXaykkCf7Ze3Xun+Ig4Wdzfg+6+uiu2nF6h
+	 rXMPCIImAQC5ZYgYJ7Rh9Wo7ZD0xRo2uu05PWN6iWaWajgKG57N2JXqCFwp+BZWiJr
+	 VvlDbAZVMheiw==
+Message-ID: <sashiko-outbox-269258@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 03/13] ALSA: jockey3: Add PCM playback
+Subject: Re: [PATCH v6 04/13] ALSA: jockey3: Add PCM capture
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frank van de Pol" <fvdpol@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214182100.412414-4-fvdpol@gmail.com>
+In-Reply-To: <20261214182100.412414-5-fvdpol@gmail.com>
 References: <20261214182100.412414-1-fvdpol@gmail.com>
- <20261214182100.412414-4-fvdpol@gmail.com>
+ <20261214182100.412414-5-fvdpol@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,41 +60,63 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:36:36 +0000
+Date: Mon, 14 Dec 2026 18:36:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] ALSA: jockey3: PCM prepare/start succeed after URB ring gives
-  up
-- [Low] ALSA: jockey3: unconditional wake_up() on every active playback
-  URB
+- [Medium] ALSA: jockey3: PCM prepare/trigger succeed after URB ring
+  stops on errors
+- [Low] ALSA: jockey3: short capture URBs bypass consecutive-error limit
+- [Low] ALSA: jockey3: redundant locking and wake_up() in
+  jockey3_capture_callback()
 --
 
-commit 69a084a82a6093fc5baa13a9e975572e14251563
+commit a3b9edc1c70a511e9f958a98aef46c11db480b79
 Author: Frank van de Pol <fvdpol@gmail.com>
 
-ALSA: jockey3: Add PCM playback
+ALSA: jockey3: Add PCM capture
 
-This commit adds a 4-channel, 24-bit 44.1 kHz PCM playback stream and
-Ploytec bit-plane encoder to the Reloop Jockey 3 USB audio driver.
+This commit adds 6-channel S24_3LE PCM capture support, including the
+Ploytec bit-plane decoder, capture URB packet processing, and capture
+channel map registration.
 
 > diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-> index f1f9700abb099..7344221c419f9 100644
+> index 7344221c419f9..6e823c2264884 100644
 > --- a/sound/usb/jockey3/jockey3.c
 > +++ b/sound/usb/jockey3/jockey3.c
 
 [ ... ]
 
-> @@ -480,6 +638,24 @@ static void jockey3_playback_callback(struct urb *ur=
+> @@ -554,11 +611,39 @@ static void jockey3_capture_callback(struct urb *ur=
 b)
 >  	if (unlikely(jockey3_is_disconnected(chip)))
 >  		return;
 > =20
-> +	/* Step 1: Safely fetch the pointer and join the safe zone */
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
-> +			urb_stream->consec_errors =3D 0;
+> -	ret =3D 0;
+> +	if (data_valid && unlikely(urb->actual_length < PLOYTEC_PKT_SIZE)) {
+> +		dev_err_ratelimited(&chip->intf0->dev,
+> +				    "Capture URB too small: %d; required at least %d\n",
+> +				    urb->actual_length, PLOYTEC_PKT_SIZE);
+> +		data_valid =3D false;
+> +	}
+
+[Severity: Low]
+Should short capture URBs count toward urb_stream->consec_errors?
+
+When a faulty device repeatedly sends zero-length or truncated bulk IN
+packets with urb->status =3D=3D 0, clearing data_valid without calling
+jockey3_urb_error_give_up() leaves consec_errors below
+JOCKEY3_MAX_URB_ERRORS.
+
+All 8 capture URBs are then resubmitted indefinitely in softirq context,
+and an active capture stream stalls without an XRUN.
+
 > +
+> +	/* Step 1: Safely fetch the pointer and join the safe zone */
+>  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
+>  		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
+>  			urb_stream->consec_errors =3D 0;
+> =20
 > +		if (data_valid && !urb_stream->consec_errors &&
 > +		    !urb_stream->stopping &&
 > +		    urb_stream->running && urb_stream->substream) {
@@ -102,134 +124,59 @@ b)
 > +			active =3D true;
 > +			substream =3D urb_stream->substream;
 > +
-> +			period_elapsed =3D jockey3_process_out_packet(chip, buf);
-> +		} else {
-> +			jockey3_silence_out_packet(buf);
+> +			period_elapsed =3D jockey3_process_in_packet(chip, urb->transfer_buff=
+er);
 > +		}
 > +	}
 > +
->  	/*
->  	 * Every packet reserves one slot for a MIDI OUT byte. Nothing feeds it
->  	 * yet, so it carries the idle byte.
-> @@ -491,10 +667,21 @@ static void jockey3_playback_callback(struct urb *u=
-rb)
->  	for (i =3D PLOYTEC_SYNC_BYTE_OFFSET + 1; i < PLOYTEC_PKT_SIZE; i++)
->  		buf[i] =3D 0x00;
-> =20
-> +	/*
-> +	 * Step 2: Safe Zone. ALSA core can't free 'substream' because
-> +	 * jockey3_pcm_sync_stop() waits for 'callbacks_active' to drain before
-> +	 * the core releases the buffer. Our lock is released here to avoid an
-> +	 * ABBA deadlock with ALSA's internal locking: snd_pcm_period_elapsed()
-> +	 * takes the stream lock, and the order is stream lock -> urb_stream->l=
-ock.
-> +	 */
+> +	/* Step 2: the safe zone, as in jockey3_playback_callback() */
 > +	if (period_elapsed && substream)
 > +		snd_pcm_period_elapsed(substream);
 > +
->  	ret =3D 0;
->  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> -		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
-> -			urb_stream->consec_errors =3D 0;
+> +	ret =3D 0;
+> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
 > +		/* Leave the safe zone; last one out wakes any waiter */
 > +		if (active && !--urb_stream->callbacks_active)
 > +			wake_up(&urb_stream->drain_wait);
 
 [Severity: Low]
-Does jockey3_playback_callback() need to enter the safe zone and call
-wake_up() on every active playback URB?
+Can jockey3_capture_callback() avoid dropping and reacquiring
+urb_stream->lock on idle and non-period-boundary completions?
 
-Outside urb_stream->lock, substream is only used when period_elapsed is tru=
-e.
-Incrementing callbacks_active unconditionally causes every active playback
-URB to call wake_up(&urb_stream->drain_wait), taking drain_wait.lock under
-urb_stream->lock even when nothing is waiting in jockey3_pcm_sync_stop().
+Unlike jockey3_playback_callback(), nothing runs between the two lock
+sections unless period_elapsed is true, since jockey3_process_in_packet()
+completes under the first lock.  Idle and non-period-boundary completions
+can resubmit in one lock section without touching callbacks_active.
 
-Incrementing callbacks_active only when period_elapsed is true and gating
-wake_up() with waitqueue_active(&urb_stream->drain_wait) would avoid this
-per-URB waitqueue lock traffic.
+Even when leaving the safe zone, wake_up(&urb_stream->drain_wait)
+unconditionally takes drain_wait.lock on every active completion; since
+urb_stream->lock is already held, this could be guarded with
+waitqueue_active(&urb_stream->drain_wait).
 
 [ ... ]
 
-> +static int jockey3_pcm_prepare(struct snd_pcm_substream *substream)
-> +{
-> +	struct jockey3_chip *chip =3D snd_pcm_substream_chip(substream);
-> +	struct jockey3_pcm_urb_stream *urb_stream =3D
-> +		jockey3_get_pcm_urb_stream(chip, substream->stream);
-> +
-> +	dev_dbg(&chip->intf0->dev, "PCM prepare stream %d\n", substream->stream=
-);
-> +	if (jockey3_is_disconnected(chip))
-> +		return -ENODEV;
-> +
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		urb_stream->dma_off =3D 0;
-> +		urb_stream->period_off =3D 0;
-> +	}
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Called by the ALSA core with the substream stream lock held and inter=
-rupts
-> + * disabled, so this callback must never sleep.
-> + *
-> + * Lock order here is snd_pcm_stream_lock -> urb_stream->lock, which is =
-why the
-> + * URB callbacks drop urb_stream->lock before calling snd_pcm_period_ela=
-psed().
-> + */
-> +static int jockey3_pcm_trigger(struct snd_pcm_substream *substream, int =
-cmd)
-> +{
-> +	struct jockey3_chip *chip =3D snd_pcm_substream_chip(substream);
-> +	struct jockey3_pcm_urb_stream *urb_stream =3D
-> +		jockey3_get_pcm_urb_stream(chip, substream->stream);
-> +
-> +	dev_dbg(&chip->intf0->dev, "PCM trigger stream %d, cmd %d\n", substream=
-->stream, cmd);
-> +
-> +	/*
-> +	 * Refuse only START once disconnected. STOP must still clear @running:
-> +	 * the ALSA core ignores the error, and jockey3_pcm_sync_stop() relies =
-on
-> +	 * @running being false so that no URB completion can join the safe zone
-> +	 * after it has drained.
-> +	 */
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		switch (cmd) {
-> +		case SNDRV_PCM_TRIGGER_START:
-> +			if (jockey3_is_disconnected(chip))
-> +				return -ENODEV;
-> +			urb_stream->running =3D true;
-> +			break;
-> +		case SNDRV_PCM_TRIGGER_STOP:
-> +			urb_stream->running =3D false;
-> +			break;
-> +		default:
-> +			return -EINVAL;
-> +		}
-> +	}
-> +	return 0;
-> +}
+> @@ -1045,7 +1150,8 @@ static int jockey3_pcm_open(struct snd_pcm_substrea=
+m *substream)
+>  	if (jockey3_is_disconnected(chip))
+>  		return -ENODEV;
+> =20
+> -	runtime->hw =3D jockey3_pcm_hw_playback;
+> +	runtime->hw =3D substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK ?
+> +		      jockey3_pcm_hw_playback : jockey3_pcm_hw_capture;
 
 [Severity: Medium]
-Can jockey3_pcm_prepare() and jockey3_pcm_trigger() start a stream onto a
-permanently stopped playback URB ring?
+Can PCM open, prepare, and trigger succeed after the URB ring has given up
+on errors?
 
-After JOCKEY3_MAX_URB_ERRORS consecutive errors, jockey3_urb_error_give_up()
-stops resubmitting playback URBs and calls jockey3_report_xrun().  Because
-prepare and SNDRV_PCM_TRIGGER_START only check jockey3_is_disconnected(),
-userspace xrun recovery succeeds with zero URBs in flight.
+Once a direction hits JOCKEY3_MAX_URB_ERRORS consecutive errors,
+jockey3_urb_error_give_up() stops all URB resubmission for that stream and
+reports XRUN, leaving zero URBs in flight with nothing to restart them.
 
-With no URBs completing, dma_off never advances and snd_pcm_period_elapsed()
-never fires, so poll-based audio servers hang indefinitely and blocking
-writes stall until the ALSA write timeout expires.
-
-Checking urb_stream->consec_errors >=3D JOCKEY3_MAX_URB_ERRORS under
-urb_stream->lock in jockey3_pcm_prepare() and SNDRV_PCM_TRIGGER_START (and
-returning -EIO) would reject recovery onto a stopped URB ring.
+jockey3_pcm_open(), jockey3_pcm_prepare(), and jockey3_pcm_trigger() only
+check jockey3_is_disconnected(chip) and ignore urb_stream->consec_errors.
+Standard XRUN recovery (prepare and start) then puts the substream back
+into SNDRV_PCM_STATE_RUNNING with no URBs in flight, hanging userspace I/O.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182100.4124=
-14-1-fvdpol@gmail.com?part=3D3
+14-1-fvdpol@gmail.com?part=3D4
