@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292389;
-	b=JMaeedOr9ma3YUaS5gi99lNIR7UfFYTRtizsZM4OZ/l1pkgx4n8hcHOyd7UCpf3FBj0V
-	 xvHr1HTKnG7dqcGEhEs+ECZ7SveM8+6vl+31AIuCOniZroXEv07WH5WsInaXLH3vN11ZY
-	 WJu6MaUjQn094yL6RIdedkShENbSXkn1L6nVJy8qm3eJJHmxPHNNWCjmhRiE3Z2nmkQZf
-	 dK2tF/+sDSGig3Tb2TMWzJxyjGd4VsJ1fLMIbq9nPuLPIE4U/3xwh0+l5WjOToZ/EcLNh
-	 ZRWmC8MS9blVz+BnpHiC/C9JKEvp1sgOO9xMEBys+OP+0xzFiylAddqxLT3e6r1Bh0w==
+	t=1797292598;
+	b=GqYL76ssA1jtVrkhQGxzq5cLJAT9Rp71F5us9+eYyAmR40+0c+JoaWk6Zcp41Ly/HAag
+	 ZA1NIKDqIQLAo/xVvyeR8LCROHGbQhV6wEnzo0LDpBp5/msAfIoyCWlv4M24ovyK8rgSe
+	 l/WoDQOvtMD5FlYsT0x66S6ihDUfS2mQqX3kRK59OJaK/0gxCj9hyF2HoruHbOyTFlMrO
+	 OLuY5FOVFGahK6N/YauC0PVGIojjBIJ39m18r1F94B0DNbbc6+y1H58eTqzaEzlE5rAQT
+	 ISYcEn07/f9J6VUc5vKZKncprGvn9bQGzwzhH0ZtCdv91rCaIblcVcDLK2jGs6ddf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292598;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A4lPcWadI879+jjM0LfyqkMvUmz1XiUWqW/a5KLNlCg=;
-	b=VlGmK7ZxiyKX9xhqRSabKXi9FgwOKajbu6OxhtTfup6A5S8DRj7IO2tt/XwwDwG72Iwu
-	 HEcnlbPQq3VSY43iM21nwiuPuyxNAgf57WP5xNr7Lezfu+80WnF2lHb1SxR6esFlkR49p
-	 WGxaUCg2SwYfNCGuvQOhUq0ukKyypT228LwPBMD8UFxWrHjo506yGPwoCgtUmIzJ8MRgs
-	 1Osp74sPt/nWAS0K13C4JuKi3yT13OkItIJbzuyj52VScfrIER5w59DSxU2HfSYvS/Yrd
-	 RkhYgiU/dcAbawz8XaJV+4ABx2zWE82NEbj7C7aGPKTUo5jAzBua32ZKNXXa/vSdjbQ==
+	bh=ANNl//KrxOjWv0i3Ao1XEwY6IAyjBCZrfOcoV0LM18Q=;
+	b=NiwTd3/OqFUrZRqb4U1qs62UGhKP3C2Vjtapn+zG3PWGjA+Ex6cMkJff1OsepWqOYO3X
+	 pAE2dwflKlUNzBJFH8XY2gYC7O3R6nUKsduthwKC0rdgXvQzYvBe5d8rj123Y0sgauC4O
+	 R/ljBBjEcrSwVwUW7hJy9oHkz2N1THHpJeW/XUafqY7S6F7miI77IGsLjXnNEY2+xMcin
+	 lQXtN1sm2aEy3Gg4oHFJ5wx40CYINxWnBZ39pl7Z91M5hss9qARVSml9KAsPISUc0ypDL
+	 YYm1QRp+3V694BGchJttQn1MPqZUTyH2d3rxA4J1irNtIemu6Kt7xIav2LwVcZI5Ddw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oJ07d0/C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Lj1JkF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44C9606A32D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 23:53:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104B3606A329
+	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 23:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJ07d0/C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652181F01569;
-	Mon, 14 Dec 2026 23:53:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Lj1JkF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45F21F0156D;
+	Mon, 14 Dec 2026 23:56:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797292389;
-	bh=A4lPcWadI879+jjM0LfyqkMvUmz1XiUWqW/a5KLNlCg=;
+	s=k20260515; t=1797292597;
+	bh=ANNl//KrxOjWv0i3Ao1XEwY6IAyjBCZrfOcoV0LM18Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oJ07d0/CX9SPQoINHNhfiZZaHuRRH01+A9C9wIm96vCUNtlsfM7jM4QhHzJfJHSp8
-	 rKKrw8e+uwIZ8NbE/Y2+MmsT34ZDOZzRjp85+qd/5olNaGpbJYIVjYaazRYo6PULeu
-	 nkMlYuXoegwjJ1FFdkaSmBTocVjpd092ouGVtHEXbbLbFPKW1gbPc/WZzTllvYc/vZ
-	 nMRgfQ+tclnjpegsZ6wKSOSmLxWSeAaHFiU3oCMGGjvhM/7PjZFnRj7vksdxkaxRk4
-	 uk9k7Snu6RXc7MXK4si2v15xml2RNoeU3O+pV7afs6YJz0nlsk9O9QvrXCf4ws74EL
-	 hzWDdamPp4Utw==
-Message-ID: <sashiko-outbox-269648@kernel.org>
+	b=Q5Lj1JkFg2NhrVZZbKa/O4RYZW30FU3cROjBAZ1eWRquQuIkK0VAYp79802NVpgdj
+	 38tberxVIcuhZzOgVIm8qhGJxgps8UvaAqAqPbrA1bZS7JQhmg4EgEy4DvLbXAzZdF
+	 Pk3Xie8fsopTIeWyqYFgGhGWrX8nhFqqmWoSTyyUqWFZNWZSggNbgtx9Oon1MwGOuU
+	 dZoapNflJQ2QLgFxSuNXVkkYp+aa/bAIbxgPjwXvfOVYkQRvqEIiGU6T73hgNiQ9t1
+	 BU+kDrDhLwi1hjROL41uXCT7p8z2wDhSFz/94+meDVhkIx0WTbW9criMXPuSYnQGiF
+	 RQCfA5Rx4JHJA==
+Message-ID: <sashiko-outbox-269652@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup
- for MacBook8,1
+Subject: Re: [PATCH v4 2/2] ALSA: hda/cs420x: Support headset mic type
+ detection on MacBook8,1
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shih-Yuan Lee" <fourdollars@debian.org>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214233714.30393-2-fourdollars@debian.org>
+In-Reply-To: <20261214233714.30393-3-fourdollars@debian.org>
 References: <20261214233714.30393-1-fourdollars@debian.org>
- <20261214233714.30393-2-fourdollars@debian.org>
+ <20261214233714.30393-3-fourdollars@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,111 +61,360 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:53:09 +0000
+Date: Mon, 14 Dec 2026 23:56:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Low] ALSA: hda/cs420x: mutating ALSA core controls_rwsem and
-  vd[0].access in fixup
-- [Low] ALSA: hda/cs420x: unpropagated OOM in cs4208_fixup_mb81() leaves
-  probe broken
+- [Medium] ALSA: hda/cs420x: ignored snd_device_new() error disables
+  headset detection
+- [Medium] ALSA: hda/cs420x: UAF in cs_suspend() racing with cs_remove()
+- [Medium] ALSA: hda/cs420x: hs_detect_work queued before
+  pm_runtime_enable() on rebind
+- [Medium] ALSA: hda/cs420x: data race on pin 0x18 jack state with HDA
+  jack polling
+- [Medium] ALSA: hda/cs420x: UAF on jack->input_dev during concurrent
+  jack disconnect
+- [Medium] ALSA: hda/cs420x: UAF on mb81 and codec->spec when
+  cs_remove() races dev_free
+- [Low] ALSA: hda/cs420x: cs_suspend() can cancel boot detection in
+  dev_register()
 --
 
-commit f7a7df7dbcfe823b435a3fd963604ce54ce0d865
+commit e83b3b0e462421091c6f7f7904b14383f7d9c178
 Author: Shih-Yuan Lee <fourdollars@debian.org>
 
-ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
 
-This commit adds the CS4208_MB81 fixup for the MacBook 8,1 to drive its
-four MAX98357B TDM digital speaker amplifiers over digital pin 0x1d and
-GPIO0.  It configures the pin defaults, vendor coefficients, 4-channel
-TDM digital playback stream, GPIO serialization, and SPDIF sharing.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D110561
+This commit adds asynchronous CTIA/OMTP headset microphone type detection f=
+or
+the CS4208 codec on MacBook 8,1 using vendor COEFs, GPIO4/GPIO5 DFET contro=
+l,
+and an SNDRV_DEV_JACK lifecycle device.
 
 > diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/c=
 s420x.c
-> index 160c4e10714e8..f2cc5dccfdd45 100644
+> index f2cc5dccfdd45..d9ccdcb4a7e31 100644
 > --- a/sound/hda/codecs/cirrus/cs420x.c
 > +++ b/sound/hda/codecs/cirrus/cs420x.c
 
 [ ... ]
 
-> @@ -664,6 +757,177 @@ static void cs4208_fixup_spdif_switch(struct hda_co=
-dec *codec,
+> @@ -278,6 +322,412 @@ static const struct hda_verb cs4208_mb81_coef_verbs=
+[] =3D {
 
 [ ... ]
 
-> +static void cs4208_fixup_mb81(struct hda_codec *codec,
-> +			      const struct hda_fixup *fix, int action)
+> +static void cs4208_mb81_sync_mic_jack(struct hda_codec *codec, bool repo=
+rt)
 > +{
+> +	struct cs_spec *spec =3D codec->spec;
+> +	struct cs4208_mb81_data *mb81 =3D spec->mb81;
+> +	struct hda_jack_tbl *jack =3D snd_hda_jack_tbl_get(codec, 0x18);
+> +	bool present =3D READ_ONCE(mb81->hs_mic_present);
+> +
+> +	if (jack) {
+> +		jack->pin_sense =3D present ? AC_PINSENSE_PRESENCE : 0;
+> +		jack->jack_dirty =3D 0;
+> +	}
+> +	snd_hda_gen_mic_autoswitch(codec, NULL);
+> +	if (report && jack && jack->jack)
+> +		snd_jack_report(jack->jack, present ? jack->type : 0);
+> +}
+
+[Severity: Medium]
+Can this race with HDA core jack polling and reporting on pin 0x18's
+struct hda_jack_tbl?
+
+Neither hda_jackpoll_work() nor snd_hda_jack_report_sync() acquires
+mb81->hs_mutex.  Because jack_dirty shares the same unsigned int bitfield
+word as block_report, plain updates to jack->jack_dirty here cause a bitfie=
+ld
+data race with snd_hda_jack_report_sync() and snd_hda_jack_set_dirty_all().
+
+When jackpoll_interval is enabled, hda_jackpoll_work() can also desynchroni=
+ze
+capture routing from the reported jack state:
+
+CPU0 (hs_detect_work)             CPU1 (hda_jackpoll_work)
+cs4208_mb81_sync_mic_jack()
+  jack->pin_sense =3D PRESENCE
+  jack->jack_dirty =3D 0
+                                  snd_hda_jack_set_dirty_all()
+                                    jack->jack_dirty =3D 1  <-- data race
+  snd_hda_gen_mic_autoswitch()
+    jack_detect_update()
+      reads hardware sense =3D=3D 0
+      jack->pin_sense =3D 0
+      switches to internal mic
+  snd_jack_report(jack, type)
+
+Userspace is then notified that the headset mic is plugged while capture
+remains routed to the internal mic, and subsequent polls see no sense change
+to recover.
 
 [ ... ]
 
-> +	switch (action) {
-> +	case HDA_FIXUP_ACT_PRE_PROBE:
-> +		mb81 =3D kzalloc_obj(*mb81);
-> +		if (!mb81) {
-> +			codec_err(codec,
-> +				  "Failed to allocate MacBook 8,1 fixup data\n");
-> +			return;
-> +		}
-> +		mutex_init(&mb81->gpio_mutex);
-> +		spec->mb81 =3D mb81;
+> +static int cs4208_mb81_dev_register(struct snd_device *device)
+> +{
+> +	struct cs4208_mb81_data *mb81 =3D device->device_data;
+> +
+> +	mutex_lock(&mb81->hs_mutex);
+> +	WRITE_ONCE(mb81->ready, true);
+> +	if (mb81->need_boot_detect && !READ_ONCE(mb81->hs_stopping)) {
+> +		mb81->need_boot_detect =3D false;
+> +		mb81->hs_seq++;
+> +		cs4208_mb81_acquire_pm_locked(mb81);
+> +		queue_delayed_work(system_freezable_power_efficient_wq,
+> +				   &mb81->hs_detect_work, 0);
+> +	}
+> +	mutex_unlock(&mb81->hs_mutex);
+> +	return 0;
+> +}
 
 [Severity: Low]
-Should cs4208_probe() propagate an allocation failure here instead of
-succeeding in a broken state?
+Can cs_suspend() cancel the boot detection queued here?
 
-Because cs4208_fixup_mb81() returns void, a kzalloc_obj() failure leaves
-spec->mb81 as NULL and skips all MacBook 8,1 pin defaults, COEF verbs,
-GPIO0 setup, and TDM stream constraints while cs4208_probe() still
-returns 0.
+During snd_hda_card_register(), SNDRV_DEV_CODEC registers before
+SNDRV_DEV_JACK, calling pm_runtime_enable() and snd_hda_power_down().  If
+runtime PM is already allowed (for example via a udev rule writing auto to
+power/control), pm_wq can enter runtime suspend before dev_register runs:
 
-Checking codec->fixup_id =3D=3D CS4208_MB81 && !spec->mb81 after
-HDA_FIXUP_ACT_PRE_PROBE in cs4208_probe() and returning -ENOMEM would
-propagate the error cleanly.
+CPU0 (snd_hda_card_register)      CPU1 (pm_wq)
+snd_hda_codec_register()
+  pm_runtime_enable()
+  snd_hda_power_down()
+                                  hda_codec_runtime_suspend()
+                                    cs_suspend()
+cs4208_mb81_dev_register()
+  mutex_lock(&mb81->hs_mutex)
+  mb81->need_boot_detect =3D false
+  pm_runtime_get_noresume()
+  queue_delayed_work(...)
+  mutex_unlock(&mb81->hs_mutex)
+                                      mutex_lock(&mb81->hs_mutex)
+                                      cancel_delayed_work(...)  <-- lost
+                                      cs4208_mb81_release_pm_locked()
+                                      mutex_unlock(&mb81->hs_mutex)
+
+Because pm_runtime_get_noresume() does not synchronize with an in-progress
+RPM_SUSPENDING transition, boot-time headset detection is silently cancelled
+until the next wake or replug.
+
+> +static int cs4208_mb81_dev_disconnect(struct snd_device *device)
+> +{
+> +	struct cs4208_mb81_data *mb81 =3D device->device_data;
+> +
+> +	/*
+> +	 * Stay non-blocking here: azx_acquire_irq() can call
+> +	 * snd_card_disconnect() synchronously under bus->core.cmd_mutex
+> +	 * (and from hs_detect_work or while hs_mutex is held).  Signal stop
+> +	 * and cancel any queued timer now; cs4208_mb81_dev_free() /
+> +	 * cs_remove() drain hs_detect_work synchronously.
+> +	 */
+> +	WRITE_ONCE(mb81->hs_stopping, true);
+> +	complete_all(&mb81->hs_stop_comp);
+> +	cancel_delayed_work(&mb81->hs_detect_work);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can this lead to a use-after-free on jack->input_dev when
+snd_jack_dev_disconnect() runs concurrently with cs4208_mb81_sync_mic_jack(=
+)?
+
+snd_jack_dev_disconnect() calls input_unregister_device(jack->input_dev)
+before clearing jack->input_dev to NULL, while snd_jack_report() reads
+jack->input_dev without taking jack->input_dev_lock.  Because
+cs4208_mb81_dev_disconnect() returns without draining an already-running
+hs_detect_work:
+
+CPU0 (hs_detect_work)             CPU1 (snd_card_disconnect)
+passes hs_stopping check
+                                  cs4208_mb81_dev_disconnect()
+                                    cancel_delayed_work(...)
+                                  snd_jack_dev_disconnect()
+                                    input_unregister_device(input_dev)
+cs4208_mb81_sync_mic_jack()
+  snd_jack_report(jack->jack, ...)
+    input_get_device(input_dev)   <-- use-after-free
+                                    jack->input_dev =3D NULL
+
+hda_codec_driver_remove() hits the same race because
+snd_hda_jack_tbl_disconnect() runs before driver->ops->remove() (cs_remove(=
+))
+stops hs_detect_work.
 
 [ ... ]
 
-> +	case HDA_FIXUP_ACT_BUILD:
-> +		if (!spec->mb81)
-> +			return;
-> +		/*
-> +		 * Never mirror 2-channel analog HP playback onto the 4-channel
-> +		 * TDM speaker converter or clamp HP stream capabilities to it.
-> +		 * Follow controls_rwsem -> spdif_mutex ordering and drop WRITE
-> +		 * permission before clearing share_spdif so concurrent ioctls
-> +		 * during reconfig cannot race and leave share_spdif stuck at 1.
-> +		 */
-> +		scoped_guard(rwsem_write, &codec->card->controls_rwsem) {
-> +			kctl =3D spec->gen.multiout.share_spdif_kctl;
-> +			if (kctl)
-> +				kctl->vd[0].access &=3D ~SNDRV_CTL_ELEM_ACCESS_WRITE;
-> +			scoped_guard(mutex, &codec->spdif_mutex)
-> +				spec->gen.multiout.share_spdif =3D 0;
-> +			if (kctl)
-> +				snd_ctl_notify(codec->card,
-> +					       SNDRV_CTL_EVENT_MASK_INFO |
-> +					       SNDRV_CTL_EVENT_MASK_VALUE,
-> +					       &kctl->id);
-> +		}
-> +		break;
+> +	err =3D snd_hda_power_up(codec);
+> +	mutex_lock(&mb81->hs_mutex);
+> +	if (!READ_ONCE(mb81->hs_stopping) && !cs_is_shutting_down() &&
+> +	    delayed_work_pending(&mb81->hs_detect_work))
+> +		/* A newer debounced plug/resume re-armed the timer; keep its PM ref */
+> +		goto out_unlock;
+> +	/* Hand off debounce PM ref to snd_hda_power_up() above */
+> +	cs4208_mb81_release_pm_locked(mb81);
+> +	if (err >=3D 0 && !READ_ONCE(mb81->hs_stopping) &&
+> +	    !cs_is_shutting_down()) {
 
-[Severity: Low]
-Can SPDIF sharing be suppressed in snd_hda_gen_build_controls() instead
-of locking card->controls_rwsem and mutating kctl->vd[0].access here?
+[Severity: Medium]
+Does an -EACCES from snd_hda_power_up() on late bind or rebind permanently
+drop initial headset detection?
 
-Acquiring card->controls_rwsem for write reaches into ALSA core internals
-that no other driver outside sound/core/ touches, leaves a permanently-0
-read-only IEC958 Default PCM Playback Switch exposed to userspace, and
-leaves a window during codec reconfig where share_spdif is writable as 1.
+In hda_codec_driver_probe(), when !codec->bus->bus_probing and
+codec->card->registered, snd_card_register() invokes
+cs4208_mb81_dev_register() before snd_hda_codec_register() calls
+pm_runtime_enable():
 
-Adding a suppression flag to struct hda_gen_spec (similar to
-suppress_vmaster or suppress_auto_mute) and checking it alongside
-!spec->no_analog in snd_hda_gen_build_controls() would avoid creating the
-control altogether.
+CPU0 (hda_codec_driver_probe)     CPU1 (hs_detect_work)
+snd_card_register()
+  cs4208_mb81_dev_register()
+    mb81->need_boot_detect =3D false
+    queue_delayed_work(..., 0)
+                                  snd_hda_power_up()
+                                    rpm_resume() -> -EACCES
+                                  cs4208_mb81_release_pm_locked()
+                                  returns without retrying  <-- lost
+snd_hda_codec_register()
+  pm_runtime_enable()
+
+Because rpm_resume() returns -EACCES whenever disable_depth > 0 and
+last_status !=3D RPM_ACTIVE, hs_detect_work exits without running detection=
+ and
+need_boot_detect is already false, leaving a plugged-in headset mic
+undetected until replug or resume.
+
+[ ... ]
+
+> @@ -882,8 +1449,34 @@ static void cs4208_fixup_mb81(struct hda_codec *cod=
+ec,
+
+[ ... ]
+
+> +		err =3D snd_device_new(codec->card, SNDRV_DEV_JACK, mb81,
+> +				     &cs4208_mb81_dev_ops);
+> +		if (err < 0)
+> +			codec_warn(codec,
+> +				   "Failed to add MB8,1 lifecycle device: %d\n",
+> +				   err);
+> +		else
+> +			mb81->snd_dev_added =3D true;
+
+[Severity: Medium]
+Does ignoring a snd_device_new() failure permanently disable headset
+detection and pin 0x18 jack reporting?
+
+mb81->ready is only ever set to true in cs4208_mb81_dev_register().  If
+snd_device_new() fails with -ENOMEM here, cs_build_controls() still succeed=
+s,
+but cs_init() and cs4208_mb81_hp_cb() will never schedule hs_detect_work or
+report pin 0x18.  Registering the lifecycle device from cs_build_controls()
+would allow propagating the error cleanly.
+
+[ ... ]
+
+> @@ -999,17 +1592,81 @@ static int cs4208_probe(struct hda_codec *codec)
+
+[ ... ]
+
+> +static int cs_suspend(struct hda_codec *codec)
+> +{
+> +	struct cs_spec *spec =3D codec->spec;
+> +	struct cs4208_mb81_data *mb81 =3D spec ? spec->mb81 : NULL;
+> +	bool shutting_down =3D cs_is_shutting_down();
+
+[ ... ]
+
+> +	mutex_lock(&mb81->hs_mutex);
+> +	cancel_delayed_work(&mb81->hs_detect_work);
+> +	mb81->hs_seq++;
+> +	cs4208_mb81_release_pm_locked(mb81);
+> +	if (shutting_down)
+> +		cs4208_mb81_reset_hs_state(codec, false);
+> +	mutex_unlock(&mb81->hs_mutex);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can cs_suspend() race with cs_remove() and cause a use-after-free on mb81
+and codec->spec?
+
+During unbind or module removal, __device_release_driver() drops its runtime
+PM reference before calling device_remove(), and hda_codec_driver_remove()
+calls driver->ops->remove() before snd_hda_codec_cleanup_for_unbind()
+disables runtime PM:
+
+CPU0 (__device_release_driver)    CPU1 (pm_wq)
+pm_runtime_put_sync(dev)
+device_remove(dev)
+  hda_codec_driver_remove()
+    cs_remove()
+      mutex_destroy(&hs_mutex)
+      kfree(mb81)
+      snd_hda_gen_remove()
+                                  hda_codec_runtime_suspend()
+                                    cs_suspend()
+                                      mutex_lock(&mb81->hs_mutex)
+                                        <-- use-after-free
+    snd_hda_codec_cleanup_for_unbind()
+      pm_runtime_disable()
+
+Because runtime PM is still active while cs_remove() destroys mb81->hs_mutex
+and frees mb81 and codec->spec, an autosuspend on pm_wq can dereference fre=
+ed
+memory and lock a destroyed mutex.
+
+>  static void cs_remove(struct hda_codec *codec)
+>  {
+>  	struct cs_spec *spec =3D codec->spec;
+> +	struct cs4208_mb81_data *mb81 =3D spec ? spec->mb81 : NULL;
+> =20
+> -	if (spec) {
+> -		kfree(spec->mb81);
+> +	if (mb81) {
+> +		if (mb81->snd_dev_added)
+> +			snd_device_free(codec->card, mb81);
+> +		else
+> +			cs4208_mb81_stop_detect(mb81);
+> +		mutex_destroy(&mb81->hs_mutex);
+> +		mutex_destroy(&mb81->gpio_mutex);
+> +		kfree(mb81);
+>  		spec->mb81 =3D NULL;
+>  	}
+>  	snd_hda_gen_remove(codec);
+>  }
+
+[Severity: Medium]
+Can cs_remove() free mb81 and codec->spec while cs4208_mb81_dev_free() and
+hs_detect_work are still running?
+
+PCI controller removal (azx_remove() -> snd_card_free()) locks only the
+parent PCI device, so snd_device_free_all() can run concurrently with codec
+driver removal.  __snd_device_free() unlinks dev from card->devices before
+invoking cs4208_mb81_dev_free():
+
+CPU0 (azx_remove)                 CPU1 (hda_codec_driver_remove)
+snd_device_free_all()
+  __snd_device_free()
+    list_del(&dev->list)
+    cs4208_mb81_dev_free()
+      cs4208_mb81_stop_detect()
+                                  cs_remove()
+                                    mb81->snd_dev_added is true
+                                    snd_device_free() -> not found
+                                    mutex_destroy(&hs_mutex)
+                                    kfree(mb81)
+      mutex_lock(&mb81->hs_mutex)   <-- use-after-free
+      mb81->snd_dev_added =3D false   <-- use-after-free
+
+Because snd_device_free() silently returns when look_for_dev() misses the
+already-unlinked entry, cs_remove() skips cs4208_mb81_stop_detect() and fre=
+es
+mb81 and codec->spec while dev_free() and hs_detect_work are still using
+them.  Concurrent snd_device_free() also traverses and modifies card->devic=
+es
+without locking against snd_device_free_all().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214233714.3039=
-3-1-fourdollars@debian.org?part=3D1
+3-1-fourdollars@debian.org?part=3D2
