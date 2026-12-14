@@ -1,112 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229749;
-	b=yYE9nTfZryexYfSQGKFnuTUQZg1rQog0VBO/NRhQ/6sU6ee6aq+skcgUUn3w/Lh+lNa/
-	 vTZND9iRaLnPsm26PGGuNJA5yM7mm2wCqXcEbeiiBwlsx5tZfapIi0zHYbwW6xdA0ZEME
-	 X6J5IGfADCatmHwfRY+AVxGWcNRZTCnr1N6Q9m6dkf8KuU0bXNwYaoUtIof9jdbBXDj7A
-	 xgGwd5MU9ltdGmKj8jb/my8tIjLbvzQch8RrMF4ZJas6rfP/vnDB0r2ucz8TUfJiivCA7
-	 Byl3qaKR2FsYFYieXGzcP4XxQ67OnwUc2GhiBPpXidqmy/JjFn6jvgou/Fm0YoJzV8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229749;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ag95/R3uXFHPg1R0rCIrV6/Src3BASDqQzI/QqiG/tI=;
-	b=MKTw72hpTLjPDz/J9oVewIqXWJb3R6fucavKwp3g30oacne22aZbzNna//BzRwjXGX5B
-	 uzmLI/O1vSyAYaVuJJBEbVaIjmpU8XMRY05TSGpXGy7ofmmTk1QOoli9ZJYU8nDlAtTqw
-	 ZPYJ4HYXax6bKR85MHC9GF7NxesMKRmRxZXAWCZM1sf7T1V1yQeDfhEoTKDCt9DvLxUlm
-	 VmaCcCGr4lIFCcUeLIlKi752I7IUyT970S/GaSQPbEzDN23WCDriWBID+do+6Co8PQWRN
-	 Kz56g7UvZwsWnCEKeC8S9AuR5o/u85NM4/VrdOVkNTTiMAkGfI1lG1c1jQhmONZJyEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B6CN2pgp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+dEmx7l;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797230141;
+	b=RN8Z0o0talkL66x5KOg1br1Ej+yS7wwgx9/IcAcH4of5Pqjnwh2IOuKzh53qF2yYNvR6
+	 drAVENhpj7NbMIfXMyFyYPhvFY4nfvldb4z8TELdqXxbQgrHqiR9IooYtVjynapPCLJmh
+	 m1QYF2PrNxuvz/lhVHOx26Gny1G6LwjDIU4OJoAuNdzQSRqIEIqDrOi3wvAOkLxU8Oxvh
+	 aIdM7BHUucTcPRoo3rNAAZ9IkqQ5szjlKdcMzHSnQ8PKuOJlg0vWTvXgoMhNip6AisGQx
+	 92ryKKXc23OHeCWkCV++j/UT+HhVbt0RyJDK4/129f5w7waaoS6j1ZLN9yEicOGhqpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230141;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=I0tt98gVm5AI07JkwBQLjyO+2xKtWJk00gAHta+oqbQ=;
+	b=BZIGDvrXXWPYzmVYRE2SSm+aKIcVV6EPATWzAbfNXX3A2sV8FWsDYsNJ50cbLMvrew3B
+	 F/2ZzbluJt9925OCZHZfar0zlMVUqiFXEz3z0Q/CExUlKY9jTIYQfBvdJop0YheCUuzQ0
+	 jBw51uyxvjou59ODM8Q0Kka09HfTluVfSqHKYv3fYauU+/7/GAIELpB5aWq1kSZ8aoViw
+	 6atHyBobvOtKww4MksaBPK/n8p9CGsMaVOpQytJMBSyBuXzMtSYh+aLB60m4w6Bzb+2pn
+	 o66b/3lX70rU1dODvq4+yeE/T3dMEwnVmrko0ydmxbgtWrgghaYxKV/1TEyAvQta+PA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNLGx68l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E7606A33B;
+	Mon, 14 Dec 2026 06:35:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNLGx68l
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797230140;
+	b=0upQnoHmAQZtJ2d1QVJGfA42urOYQXETU1JKZ2xEZaNVA4Vliz+cd/yUoO7IXWXf0AzU
+	 VIWud6m2Ks0n/L53rxNUp+3LrflgpiYO64ESr9Y4IIpkuJ3MWqA3v67YPSLygpF5pIBUc
+	 ykaoo4EfKex7nIlfm1D6TGJAm0KWw/dU0qZrPJqhndMYt1UTd8E9uGHznxD7mF5aLsojw
+	 1m4g9yRaxrd1mKtkItiymK8Y7UHNCfUAV1BvWGzMzzOU/WYtoxoKrxzxXOT9NzhelpuM5
+	 DaOMBinOAWTDICYBKRn7HxUoHX1c7KTll/RwZJTyyO9JruW+yTmrAeUb1ujoWoB9Ztw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797230140;
+	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=I0tt98gVm5AI07JkwBQLjyO+2xKtWJk00gAHta+oqbQ=;
+	b=lcOvW3SqynHtH+wMuOWQ1FXJ+ux5RZU3leYUE0RVSMa49ir6T9LFi4+N9isZKCDe3gd0
+	 PU+VA8UL5m6M/B/UasiTmo809B6neqGbjyeN4tVu9GS7ILpqinEjELf5FNE9dyCcK1h8O
+	 gg8giDmDYzhqepRYl8cXAqXqIeiY2tYb6ymAbZGbmWtaNBE3pYtmMfxwcfFOQFxqdmOwE
+	 jid8wfpPUaP51Iu/JWGyFujEwnBjGFPdYpE/6gvNzDcyixC6I/hHcz6C3MlbwzuBmthUY
+	 VZCf6eTl2b95jWF15YPVdv+cjfkZ58hr9vfR6rY+Pufb42P90yfU5i6o5C3wHUSnHEQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F75606A32D
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F75606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B6CN2pgp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+dEmx7l
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fBUW559440
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:29:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ag95/R3uXFHPg1R0rCIrV6/Src3BASDqQzI/QqiG/tI=; b=B6CN2pgpIgRE+Ceq
-	TLTcSIDBHZbw81klIiJJRO11CFDL/0TLmGjNtm6ykuM1tneBhu2vXKG9wBnJxChE
-	sXZJiETr3MRMOOfvzu7fpS0L6hcCDYcYmp1+7u168yD0Dy0wb8g4ewvEB1AMYws2
-	7KWBLWc/gfsCHwRIYvRNcdB0o9qoalnmlF028aP4Mysrx8yGHgnZ+5CtuI1f3XeR
-	OgeGQcVE6KyALq57b+yAAkB60tI55zyG6IwGyPa2SYAAYHx6kcqFer6K8fS0KhBk
-	tM7XSVb4Ypyk0yptxLSY37YPzyQKpq3r3qZ9vYJqr4tSfzfaqIGjqg4BTrAtxNOh
-	bMfGDg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt4pa3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 06:29:07 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17b9759d2so15837785ad.3
-        for <linux-sound@vger.kernel.org>; Sun, 13 Dec 2026 22:29:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797229747; x=1797834547; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ag95/R3uXFHPg1R0rCIrV6/Src3BASDqQzI/QqiG/tI=;
-        b=T+dEmx7lUlubKrR3eKEWjSowBQRCGbZaXHYruPSsnKiwsAQC2jhMfrvA6WG0Kt5ht6
-         /pHfLRnrZ+nAE6TUn/Ej1fxCRcl3Q6vAJT8PzaeQ532tUjUgrCWqPTTunmaeX5CVvVHz
-         OpZtFqMJSL8HnXISV0GfqUle2ZB4ZA2hJ4R+jhUWokvaSVDUg7Gja3NXrNyyXCbeFsiC
-         EXSJhWQPkLs2pybpmJ1vhcgcCTCDHmYsJN18yv+gWJ8RT3b2i51YcnzrTvNe8A536ShP
-         CDAMiizNRMQ6OEjOVVdu8drvoOcvONcdjLZw4V5ZbfAS7GePrhcyPP80CaRToZWk8Ddl
-         kn6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229747; x=1797834547;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ag95/R3uXFHPg1R0rCIrV6/Src3BASDqQzI/QqiG/tI=;
-        b=CcGnmbiPf6tXELPvg58uD1LopH5mbW1dBq3Q+IyYEMkrWBSD8Beh5emK0KgnTQWj7I
-         CjNmfHvNO8OOI5Pln+ZbChIMCd2M0usIPAepw+r+7vc/jCMA7Aw5ih60dqDlbjqOW45b
-         e/+mW2MdtrrT8AJ5/qip1ScfG8Oo1h7cjjc+KzDNd/E8XLevqsBDDD9ro/U3ubOjaIf7
-         I3YH3Q727ApdGHGPaukvKyd0Wxqs6reO+q9V/4xuI9eIcTp9vzfd95EC5KN0Oz4wF5ma
-         LGOVgaaAsVEAIiFR1gVxSzRl+eFfZusNYfgaFmJ8JXxyGchuQRzEsW1l/171nHuM/t1v
-         3Xeg==
-X-Forwarded-Encrypted: i=1; AL+hErHvCmZm7O4AawM8CpE9577TlRddKMN/yc3stOCQbQZagnoOXUBr+ymyuNFYJvRCNLLzYqxWhI3xevBlbw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAU7geOcm5MOkyOWUPGMp7lDythrnIqsjoOPRnLYp4uf4f8f+a
-	EFtbH24/3bZG426bxcAPfA6BZAax6LteCBP2tPv7xTht5yfCU8PsY0hPp+zOtHg7u7wlImm1clA
-	fNPfRl2F3CFZt9ZaBiyPm760hvPqZ+9AxkHk2eGsFA2IQFleOcCo8Z1xqHkIP2i1VpA==
-X-Gm-Gg: AZFdTZffY0s38DstGvgiwI2uGfOrXdv5s/tbSoQnHN2Fq4n7jdEKSurC3UvQBcvjVQF
-	P95jz3mCm2VjuvfMvr/i7jEw+Z02J3h3ailltk8JEachnhj1BJuRX5AQuxMakDPZ/Lm1jGW4VyD
-	bRv5PVIYiTyDNDHvbyFkgGnB0TeA56tpOigxER0RY+ikWNg60EY8dzQDAMHVbbs8z/21fAXhgTD
-	bZx27jtTzr8RjdJRDcAqkPnAqc3FCY3MJUUjVwuj2gSsF1H2uggEnzCD8FRgVXL6+NS3vta4V2e
-	8L8z5ZTmWK8KEAjUybickYdRvybT0i/7fByqQtuu0bnH8rGoQNiKMp36rQK94LndnjiogPvEVO2
-	BIJGuQr3oEbZRLDVYAMz2lTUwvkMirkm/ruVcTrS3V7koJN15DKUkQdn8ouOFPqjZkS9dMS00fz
-	RSv/Mr8Lwdbh30aw==
-X-Received: by 2002:a17:903:2984:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f49f547231mr45048875ad.34.1797229746796;
-        Sun, 13 Dec 2026 22:29:06 -0800 (PST)
-X-Received: by 2002:a17:903:2984:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f49f547231mr45048465ad.34.1797229746342;
-        Sun, 13 Dec 2026 22:29:06 -0800 (PST)
-Received: from hu-smankad-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm32635435ad.16.2026.12.13.22.28.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:29:06 -0800 (PST)
-From: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 11:58:42 +0530
-Subject: [PATCH v5 2/2] arm64: dts: qcom: shikra: Add CPU idle states
+	by smtp.kernel.org (Postfix) with ESMTPS id A0ECC1F00936;
+	Mon, 14 Dec 2026 06:35:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797230140;
+	bh=I0tt98gVm5AI07JkwBQLjyO+2xKtWJk00gAHta+oqbQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZNLGx68luMfsi8Rdz7ruGLsK3y77v6ZsvVEEwS0OX8+ZPtlDhIOScCDmnxpjir22D
+	 4hsZ3GJdQ8ORl1ed+wifzZEeQk8J3cfAAOOuAd0BhhAbDZ7u4hFQRv12IWB6Ss5W9V
+	 fq3PLjn08nBMFM2dF6wAz5RK5LBh5rzJkTdDzmCqPT65mBIFtVQoVuxjrSaZgkyfF7
+	 CQcbRtVXp8NpVjHHUJK0hPUtpOSdCXXqxUl20fe506Jg7bQNzT1Rz4ggOidIA02mV+
+	 zief92rMPilC/xerzu6zz08eueBGLtKDACq9f7JARDifPT3Homx6XjJkHFK7bvZAZD
+	 BzJL5zresrmUw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2F963539DD;
+	Mon, 14 Dec 2026 06:35:39 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 07:35:34 +0100
+Subject: [PATCH] ASoC: qcom: audioreach: Support legacy TDM playback
+To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org
+Message-Id: <179723013410.3394987.1771092584212065307.audioreach-legacy-tdm@b4>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -117,225 +89,268 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230138; l=9266;
+ i=gollusciolorenzo@gmail.com; h=from:subject:message-id;
+ bh=AHyeQYf6WvFbBifk3mrhZK+Lxd1PYL03N8rPOG3cUv8=;
+ b=KgViwd5mD8OODGVN1PXmiMbDVysE5IG4T+Lr8cyE/vQV3GnbjMwl2hxAGBJOA47xf1maq/2QR
+ 2uPecExPtuDDxs0+T/VfiO0FV7vQtZZbfMWgWAtNhWIkZeUdyTZ4r9O
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-b4-shikra_lpm_addition-v5-2-6062abec3ce2@oss.qualcomm.com>
-References: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
-In-Reply-To: <20261214-b4-shikra_lpm_addition-v5-0-6062abec3ce2@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Shawn Guo <shawn.guo@linaro.org>, Marc Zyngier <maz@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>,
-        Anna-Maria Behnsen <anna-maria@linutronix.de>,
-        Frederic Weisbecker <frederic@kernel.org>,
-        Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-        Darren Hart <dvhart@infradead.org>,
-        Davidlohr Bueso <dave@stgolabs.net>,
-        =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-sound@vger.kernel.org,
-        Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-        Maulik Shah <maulik.shah@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797229724; l=5028;
- i=sneh.mankad@oss.qualcomm.com; s=20250818; h=from:subject:message-id;
- bh=6o0a44B4yDjTi7ut4q0aU+MmkZ6HsZipN39mgd4l1WE=;
- b=fWzR3EaagJcJj/dGutRlCUxQ81WpZycvrsIprg334qRrv42SrFkjoMcbDV9lDIlu9/VaAo95b
- inpJHQ4ehS3CgI16bkavb9p08jdJ9puwX7AO1NPpOCetFuukuaxCI9O
-X-Developer-Key: i=sneh.mankad@oss.qualcomm.com; a=ed25519;
- pk=sv57EGwdcfnp6xJmoBCIT1JFSqWI+gawRHkJWj/T2B0=
-X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1f8cb3 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=oZC7bev9MFt5y4JAElUA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX8V4KH9FVc/1p
- 8ePO/K9tlVxyR7pQCWWAcl/NnpOZZwKnsuOdRfWoVWpTLI728lq72sxf2E0D4yXhP4b7Hnj2+Ip
- uX0FuIFsiFxRUevQgYWOP0sBZFBxt5n/9TsAPUE3Y2pMObCgqS9+Ol6a5AZ6hGaYXJjNoou14B2
- y/RgNyiJsA7TY60fWb+Jqko2cCQR+Yv7iSUqzAleieZeH81VkMeLmjW5h6Qp7YdS/DfvRJfZNVy
- YHiyua2A5i42Imj9jdGFQsZa+8ryPRYqfP4dArjSnNKV3Kj4ri/RM6tfAMyYJx97aqJYITFvgAF
- 0ViBco+dojORlKgzXtsWvSRV3I+OlhNgii15TbyzPD/p4QAvjANrqnUl+RSh1l4Bx+C2v6N2y5E
- scBbtaU552dCyX98XKBK7+NJfi7xBHpLli0/Y6KbM5G10OG86p7vUrPrP6MtBCroNCEa9pKnxVT
- HXiSL0U8luXn5kXonsg==
-X-Proofpoint-GUID: 18BeDmdQtSSczlVnGHQ2bBA4mm5a3QcY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX3j5H7zCj7EJx
- 4U+671SqhcFblj5IBYzqsj+7pzIFRE2/e9sTtsg6vhTD/pcwA3TVcj/t4DOT4AClYCz6hV9Burr
- eP4hxu0Y4BwW+cUHz1kSTwlRbci7YrQ=
-X-Proofpoint-ORIG-GUID: 18BeDmdQtSSczlVnGHQ2bBA4mm5a3QcY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 clxscore=1011 suspectscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140025
 
-Add idle states for the CPUs as well as the whole cluster. This enables
-deeper-than-WFI cpuidle.
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-Remove #power-domain-cells from MPM device so that the driver follows the
-cpu_pm notifications path to handle RPM notification. This avoids other
-probe dependencies that arise due to MPM being a power domain provider.
+The OnePlus Pad 3 speaker topology uses MODULE_ID_TDM_SINK for
+SECONDARY_TDM_RX_0. AudioReach skips the interface tokens for this
+module and leaves the sink unconfigured when preparing the playback
+graph.
 
-Signed-off-by: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
-Reviewed-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+Reuse the Audio IF parser and read AR_TKN_U32_MODULE_HW_IF_TYPE
+to select the legacy sink's LPAIF block. Use the topology's slot
+layout and sync source unless the DAI supplies them.
+
+Send the legacy TDM interface configuration, hardware endpoint media
+format and frame size factor before preparing the graph.
+
+Link: https://github.com/AudioReach/audioreach-graphservices/blob/95230938e3bd32abb401ad54dd0d8f893d4210b6/spf/api/modules/pcm_tdm_api.h
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/shikra.dtsi | 93 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 92 insertions(+), 1 deletion(-)
+Tested playback on a OnePlus Pad 3 (SM8750, 8ch/48 kHz) with an
+out-of-tree S32_LE PCM frontend patch. Also ran host tests
+covering 16-bit and 24-bit samples in 32-bit slots and
+compile-tested on arm64 and arm.
 
-diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
-index 4e5bc9e17c8ed8914733ac9fdc9b69128b40216e..74be82ae50d16c7dcc7bc7af4deb28794efd47e8 100644
---- a/arch/arm64/boot/dts/qcom/shikra.dtsi
-+++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
-@@ -40,6 +40,8 @@ cpu0: cpu@0 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x0 0x0>;
- 			enable-method = "psci";
-+			power-domains = <&cpu_pd0>;
-+			power-domain-names = "psci";
- 			next-level-cache = <&l3>;
- 			capacity-dmips-mhz = <1024>;
- 			dynamic-power-coefficient = <100>;
-@@ -50,6 +52,8 @@ cpu1: cpu@100 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x0 0x100>;
- 			enable-method = "psci";
-+			power-domains = <&cpu_pd1>;
-+			power-domain-names = "psci";
- 			next-level-cache = <&l3>;
- 			capacity-dmips-mhz = <1024>;
- 			dynamic-power-coefficient = <100>;
-@@ -60,6 +64,8 @@ cpu2: cpu@200 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x0 0x200>;
- 			enable-method = "psci";
-+			power-domains = <&cpu_pd2>;
-+			power-domain-names = "psci";
- 			next-level-cache = <&l3>;
- 			capacity-dmips-mhz = <1024>;
- 			dynamic-power-coefficient = <100>;
-@@ -70,6 +76,8 @@ cpu3: cpu@300 {
- 			compatible = "arm,cortex-a78c";
- 			reg = <0x0 0x300>;
- 			enable-method = "psci";
-+			power-domains = <&cpu_pd3>;
-+			power-domain-names = "psci";
- 			next-level-cache = <&l2_3>;
- 			capacity-dmips-mhz = <1946>;
- 			dynamic-power-coefficient = <489>;
-@@ -105,6 +113,61 @@ core0 {
- 			};
- 		};
- 
-+		idle-states {
-+			entry-method = "psci";
-+
-+			little_cpu_sleep_0: cpu-sleep-0-0 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "little-power-down";
-+				arm,psci-suspend-param = <0x40000003>;
-+				entry-latency-us = <549>;
-+				exit-latency-us = <901>;
-+				min-residency-us = <1774>;
-+				local-timer-stop;
-+			};
-+
-+			little_cpu_sleep_1: cpu-sleep-0-1 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "little-pll-power-down";
-+				arm,psci-suspend-param = <0x40000004>;
-+				entry-latency-us = <702>;
-+				exit-latency-us = <915>;
-+				min-residency-us = <4001>;
-+				local-timer-stop;
-+			};
-+
-+			big_cpu_sleep_0: cpu-sleep-1-0 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "big-power-down";
-+				arm,psci-suspend-param = <0x40000003>;
-+				entry-latency-us = <523>;
-+				exit-latency-us = <1244>;
-+				min-residency-us = <2207>;
-+				local-timer-stop;
-+			};
-+
-+			big_cpu_sleep_1: cpu-sleep-1-1 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "big-pll-power-down";
-+				arm,psci-suspend-param = <0x40000004>;
-+				entry-latency-us = <526>;
-+				exit-latency-us = <1854>;
-+				min-residency-us = <5555>;
-+				local-timer-stop;
-+			};
-+		};
-+
-+		domain_idle_states: domain-idle-states {
-+			cluster_sleep_apss_off: cluster-sleep-0 {
-+				compatible = "domain-idle-state";
-+				idle-state-name = "cluster-power-down";
-+				arm,psci-suspend-param = <0x41000044>;
-+				entry-latency-us = <2752>;
-+				exit-latency-us = <3038>;
-+				min-residency-us = <6118>;
-+			};
-+		};
-+
- 		l3: l3-cache {
- 			compatible = "cache";
- 			cache-level = <3>;
-@@ -144,6 +207,35 @@ pmu-a78c {
- 	psci {
- 		compatible = "arm,psci-1.0";
- 		method = "smc";
-+
-+		cpu_pd0: power-domain-cpu0 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>, <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd1: power-domain-cpu1 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>, <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd2: power-domain-cpu2 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>, <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd3: power-domain-cpu3 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>, <&big_cpu_sleep_1>;
-+		};
-+
-+		cluster_pd: power-domain-cluster {
-+			#power-domain-cells = <0>;
-+			domain-idle-states = <&cluster_sleep_apss_off>;
-+		};
- 	};
- 
- 	rpm: remoteproc {
-@@ -217,7 +309,6 @@ mpm: interrupt-controller {
- 			mboxes = <&apcs_glb 1>;
- 			interrupt-controller;
- 			#interrupt-cells = <2>;
--			#power-domain-cells = <0>;
- 			interrupt-parent = <&intc>;
- 			qcom,mpm-pin-count = <96>;
- 			qcom,mpm-pin-map = <2 275>,  /* TSENS0 uplow */
+ sound/soc/qcom/qdsp6/audioreach.c | 125 ++++++++++++++++++++++++++++++
+ sound/soc/qcom/qdsp6/audioreach.h |  20 +++++
+ sound/soc/qcom/qdsp6/topology.c   |   4 +
+ 3 files changed, 149 insertions(+)
 
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index d439e2ba3..1d5d232e7 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1,7 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // Copyright (c) 2020, Linaro Limited
+ 
++#include <linux/bitops.h>
++#include <linux/bits.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
+ #include <linux/slab.h>
+ #include <linux/soc/qcom/apr.h>
+ #include <sound/soc.h>
+@@ -152,6 +155,13 @@ struct apm_i2s_module_intf_cfg {
+ 
+ #define APM_I2S_INTF_CFG_PSIZE ALIGN(sizeof(struct apm_i2s_module_intf_cfg), 8)
+ 
++struct apm_tdm_module_intf_cfg {
++	struct apm_module_param_data param_data;
++	struct param_id_tdm_intf_cfg cfg;
++} __packed;
++
++#define APM_TDM_INTF_CFG_PSIZE ALIGN(sizeof(struct apm_tdm_module_intf_cfg), 8)
++
+ struct apm_audio_if_module_intf_cfg {
+ 	struct apm_module_param_data param_data;
+ 	struct param_id_audio_if_intf_cfg cfg;
+@@ -1054,6 +1064,118 @@ static int audioreach_i2s_set_media_format(struct q6apm_graph *graph,
+ 	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
+ }
+ 
++static bool audioreach_tdm_valid_width(u32 width)
++{
++	return width == 16 || width == 24 || width == 32;
++}
++
++static int audioreach_tdm_set_media_format(struct q6apm_graph *graph,
++					   const struct audioreach_module *module,
++					   const struct audioreach_module_config *cfg)
++{
++	struct apm_module_frame_size_factor_cfg *fs_cfg;
++	struct apm_tdm_module_intf_cfg *intf_cfg;
++	struct apm_module_hw_ep_mf_cfg *hw_cfg;
++	struct apm_module_param_data *param_data;
++	int ic_sz = APM_TDM_INTF_CFG_PSIZE;
++	int ep_sz = APM_HW_EP_CFG_PSIZE;
++	int fs_sz = APM_FS_CFG_PSIZE;
++	int size = ic_sz + ep_sz + fs_sz;
++	u32 slot_mask = cfg->slot_mask ?: module->slot_mask;
++	u32 slots = cfg->nslots_per_frame ?: module->nslots_per_frame;
++	u32 slot_width = cfg->slot_width ?: module->slot_width;
++	u16 sync_src = module->sync_src;
++	void *p;
++
++	if (cfg->direction != SNDRV_PCM_STREAM_PLAYBACK ||
++	    module->data_format != DATA_FORMAT_FIXED_POINT) {
++		dev_err(graph->dev, "Unsupported TDM sink direction %d or data format %u\n",
++			cfg->direction, module->data_format);
++		return -EINVAL;
++	}
++
++	switch (cfg->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
++	case 0:
++		break;
++	case SND_SOC_DAIFMT_BP_FP:
++		sync_src = TDM_SYNC_SRC_INTERNAL;
++		break;
++	case SND_SOC_DAIFMT_BC_FC:
++		sync_src = TDM_SYNC_SRC_EXTERNAL;
++		break;
++	default:
++		dev_err(graph->dev, "Unsupported TDM clock provider in DAI format %#x\n",
++			cfg->fmt);
++		return -EINVAL;
++	}
++
++	/* The legacy interface accepts a 16-bit active mask in a 32-bit field. */
++	if (!slots || slots > TDM_MAX_SLOTS_PER_FRAME || !slot_mask ||
++	    slot_mask > U16_MAX || (slot_mask & ~GENMASK(slots - 1, 0)) ||
++	    hweight32(slot_mask) != cfg->num_channels) {
++		dev_err(graph->dev, "Invalid TDM slot mask %#x for %u slots and %u channels\n",
++			slot_mask, slots, cfg->num_channels);
++		return -EINVAL;
++	}
++
++	if (!audioreach_tdm_valid_width(slot_width) ||
++	    !audioreach_tdm_valid_width(cfg->bit_width) ||
++	    cfg->bit_width > slot_width) {
++		dev_err(graph->dev, "Invalid TDM sample width %u or slot width %u\n",
++			cfg->bit_width, slot_width);
++		return -EINVAL;
++	}
++
++	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(size, APM_CMD_SET_CFG, 0);
++	if (IS_ERR(pkt))
++		return PTR_ERR(pkt);
++
++	p = (void *)pkt + GPR_HDR_SIZE + APM_CMD_HDR_SIZE;
++	intf_cfg = p;
++
++	param_data = &intf_cfg->param_data;
++	param_data->module_instance_id = module->instance_id;
++	param_data->error_code = 0;
++	param_data->param_id = PARAM_ID_TDM_INTF_CFG;
++	param_data->param_size = sizeof(intf_cfg->cfg);
++
++	intf_cfg->cfg.lpaif_type = cpu_to_le32(module->hw_interface_type);
++	intf_cfg->cfg.intf_idx = cpu_to_le32(module->hw_interface_idx);
++	intf_cfg->cfg.sync_src = cpu_to_le16(sync_src);
++	intf_cfg->cfg.ctrl_data_out_enable = cpu_to_le16(module->ctrl_data_out_enable);
++	intf_cfg->cfg.slot_mask = cpu_to_le32(slot_mask);
++	intf_cfg->cfg.nslots_per_frame = cpu_to_le16(slots);
++	intf_cfg->cfg.slot_width = cpu_to_le16(slot_width);
++	intf_cfg->cfg.sync_mode = cpu_to_le16(module->sync_mode);
++	intf_cfg->cfg.ctrl_invert_sync_pulse = cpu_to_le16(module->ctrl_invert_sync_pulse);
++	intf_cfg->cfg.ctrl_sync_data_delay = cpu_to_le16(module->ctrl_sync_data_delay);
++	intf_cfg->cfg.reserved = 0;
++
++	p += ic_sz;
++	hw_cfg = p;
++	param_data = &hw_cfg->param_data;
++	param_data->module_instance_id = module->instance_id;
++	param_data->error_code = 0;
++	param_data->param_id = PARAM_ID_HW_EP_MF_CFG;
++	param_data->param_size = sizeof(hw_cfg->mf);
++
++	hw_cfg->mf.sample_rate = cfg->sample_rate;
++	hw_cfg->mf.bit_width = cfg->bit_width;
++	hw_cfg->mf.num_channels = cfg->num_channels;
++	hw_cfg->mf.data_format = module->data_format;
++
++	p += ep_sz;
++	fs_cfg = p;
++	param_data = &fs_cfg->param_data;
++	param_data->module_instance_id = module->instance_id;
++	param_data->error_code = 0;
++	param_data->param_id = PARAM_ID_HW_EP_FRAME_SIZE_FACTOR;
++	param_data->param_size = sizeof(fs_cfg->frame_size_factor);
++	fs_cfg->frame_size_factor = 1;
++
++	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
++}
++
+ static int audioreach_audio_if_set_media_format(struct q6apm_graph *graph,
+ 						const struct audioreach_module *module,
+ 						const struct audioreach_module_config *cfg)
+@@ -1477,6 +1599,9 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+ 	case MODULE_ID_I2S_SINK:
+ 		rc = audioreach_i2s_set_media_format(graph, module, cfg);
+ 		break;
++	case MODULE_ID_TDM_SINK:
++		rc = audioreach_tdm_set_media_format(graph, module, cfg);
++		break;
+ 	case MODULE_ID_WR_SHARED_MEM_EP:
+ 	case MODULE_ID_SH_MEM_PULL_MODE:
+ 		rc = audioreach_shmem_set_media_format(graph, module, cfg);
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 542775f49..8554898d7 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -23,6 +23,7 @@ struct q6apm_graph;
+ #define MODULE_ID_PLACEHOLDER_DECODER	0x07001009
+ #define MODULE_ID_I2S_SINK		0x0700100A
+ #define MODULE_ID_I2S_SOURCE		0x0700100B
++#define MODULE_ID_TDM_SINK		0x0700100E
+ #define MODULE_ID_SAL			0x07001010
+ #define MODULE_ID_MFC			0x07001015
+ #define MODULE_ID_DATA_LOGGING		0x0700101A
+@@ -547,6 +548,25 @@ struct param_id_i2s_intf_cfg {
+ #define PORT_ID_I2S_OUPUT		1
+ #define I2S_STACK_SIZE			2048
+ 
++#define PARAM_ID_TDM_INTF_CFG		0x0800101B
++#define TDM_SYNC_SRC_EXTERNAL		0
++#define TDM_SYNC_SRC_INTERNAL		1
++#define TDM_MAX_SLOTS_PER_FRAME		32
++
++struct param_id_tdm_intf_cfg {
++	__le32 lpaif_type;
++	__le32 intf_idx;
++	__le16 sync_src;
++	__le16 ctrl_data_out_enable;
++	__le32 slot_mask;
++	__le16 nslots_per_frame;
++	__le16 slot_width;
++	__le16 sync_mode;
++	__le16 ctrl_invert_sync_pulse;
++	__le16 ctrl_sync_data_delay;
++	__le16 reserved;
++} __packed;
++
+ #define PARAM_ID_AUDIO_IF_INTF_CFG	0x08001B11
+ 
+ /*
+diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
+index aa2ab2b05..644dc75bc 100644
+--- a/sound/soc/qcom/qdsp6/topology.c
++++ b/sound/soc/qcom/qdsp6/topology.c
+@@ -786,6 +786,9 @@ static int audioreach_widget_audio_if_module_load(struct audioreach_module *mod,
+ 	while (tkn_count < le32_to_cpu(mod_array->num_elems)) {
+ 		val = le32_to_cpu(mod_elem->value);
+ 		switch (le32_to_cpu(mod_elem->token)) {
++		case AR_TKN_U32_MODULE_HW_IF_TYPE:
++			mod->hw_interface_type = val;
++			break;
+ 		case AR_TKN_U32_MODULE_HW_IF_IDX:
+ 			mod->hw_interface_idx = val;
+ 			break;
+@@ -924,6 +927,7 @@ static int audioreach_widget_load_buffer(struct snd_soc_component *component,
+ 	case MODULE_ID_I2S_SOURCE:
+ 		audioreach_widget_i2s_module_load(mod, mod_array);
+ 		break;
++	case MODULE_ID_TDM_SINK:
+ 	case MODULE_ID_AUDIO_IF_SINK:
+ 	case MODULE_ID_AUDIO_IF_SOURCE:
+ 		ret = audioreach_widget_audio_if_module_load(mod, mod_array);
+
+base-commit: 3a35055cac29d053ada801c143acba816d07791d
 -- 
-2.34.1
+2.56.1
+
+
 
