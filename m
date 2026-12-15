@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361660;
-	b=VufM37p6shDCp9/Yt3ZTzd4c+Vx/iti6INfSNgBfC+L/wCrPR+k0ARE7x2sGfFVnlc/t
-	 6C3y/g8IDc9rMf1yaRpDW4hyYNW7tQVqsOaYyZgR2rJfeCcmejOcCA0KKN5BzrvWq4s8W
-	 WyVfmbgzyeiWrWaM4Qt0ed0/hI5trpaEuA5Wz7Q1nHp3MC3JdBFW+ci1gjnBaVEzRDXBX
-	 inQsudbF0HTgTLIvlSNAeR2ltmGIDASRMyWFabdHBYZwKYH81GzOd4hjrlFdbbOGInrZ7
-	 6Ds2BqUqRJMumbfnObJki+0hRjgIpnprk2fg9Mwm408oTQRz9mUVmMV/9tZ6A+VyiJg==
+	t=1797361833;
+	b=wp6u60BAZZ7tq4eO2kSlPB9m8FVglk1vgIYCqeJ2CsrPYeFij8cXtuMe6Wj6sGpaETQq
+	 /fzdtja6gNT1giFz98FVyEAJBFAXbGMw3j28MsSKEY2coSTClsevaFsSWEP1/QKWHrTSk
+	 7/yX423/+9lP6c3K2tEMsBbRxZSs8+dHFF71gzab5aSoia/iL4p9sm/xq66lQTMrcgQpS
+	 lnOdFqHs77+Yn9cTCu8pbpobFiU1Bjanyrn0eVU2hpTmGRcsa1uXYKss97T0cWoQFlv7t
+	 uIZyiD8kGQJLjgBIJT8HqOmQQFi9Av7AwwzyPj94NkNk/cAyxJkqKxqOskCdCA5lN+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361833;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:
 	 Message-ID:Date:MIME-Version:Subject:To:Cc:References:
 	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=fa9XlLwyYRbvkK2mzZJ1Jc6MqlK8pgFZrAvxZO1s2W8=;
-	b=OjNvkW0LrLvHoGwjRDB22OBE1QhemhIxbWLkDCXShctMR1m1t8ccZ8vfDCxdBGH04Ysh
-	 bDN/80nkjqmrTUWXs4QX1E/g6HXf3+fDgBH9gql8qXiY6EradYEdYl/XKxF1OMvsAgvIA
-	 5ITi1y09xLE5MCL1VZlCjPRSu29Weo4npTvRloSX0pPCB5vVQxg0W/5VqFwi5CHg6Gzzb
-	 QYR6FHTsOSebgABWfTYsIj93HCwro0HGfksgVU0nM+auzYREGSBTHSfU977oXS03npOaf
-	 hDyTVoHmH6eQMAZoZxa76QTwe77B55bx82dY3YVX+DQGp/Ege+Ne4TGU+HOnhRbqiVg==
+	bh=tn4215rOyW3cfgivkQrc5JT0/DXbK46wG3gOltSj4SI=;
+	b=131kviSznlVOazDc/KsKVWvz/ZY4MsXRWdZtytfVHfciD0Fdck4qafEnhFYY+jvYtgBO
+	 chTUQJo5CIz0uTulDfJaZVcYYM79ygbDv5vWx+QbgVlxQzV1vRQFjXQdwmQv9jyqjR3fO
+	 WBFNl9KS+LTEg/vF6INNE+aiY0FxNDFRPyEnezRUc5V8emL5XPda9ddvDeM7cgpMt1QGQ
+	 B4+c7Q/chBCAP68IPf6Toc1l8dd8mvWzZ5o0pgHTWw2KV4+LUgZm9QSZjW4vSnm2dlVld
+	 EluYZ3pkNUX8A8E/wv92w6uWLjFp1eH6nI7HYyR5NOG5PnshpIvOnoB+It+p5k30k2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riseup.net;
 	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=EQBq3Ujd;
-	arc=none smtp.remote-ip=198.252.153.6
-Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=DTpC6Hb0;
+	arc=none smtp.remote-ip=198.252.153.129
+Received: from mx1.riseup.net (mx1.riseup.net [198.252.153.129])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE13606A327;
-	Tue, 15 Dec 2026 19:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEE13606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9257B606A31D;
+	Tue, 15 Dec 2026 19:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9257B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=EQBq3Ujd
+	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=DTpC6Hb0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1797361653; bh=fa9XlLwyYRbvkK2mzZJ1Jc6MqlK8pgFZrAvxZO1s2W8=;
+	t=1797361826; bh=tn4215rOyW3cfgivkQrc5JT0/DXbK46wG3gOltSj4SI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=EQBq3UjdGOkS7EvvpmXw4/JU/XcZOaJ/oeR6zKZqCxkxihqKt48O1h9mUKK6WdDOz
-	 MhRCHHvdz3gVjyR6Hdh1qhyQit8zVkiH3XJbkHqkbkVY7c2nPL1lPmUxByhtsD+uqe
-	 6qiXpiKll7AreQruhjnI3/IMu/T/Km/ecc8LuGsw=
+	b=DTpC6Hb0NoT490ftnyFIAc4sJXYMvwmVUHUKHZe38VqrYBWl9ee16rSwbuBhJ0ghb
+	 mM7H71iQ5MZUXamqPblJrOD/CrcRWAr2G8Gf91U5r0vp2FFbhMJ61X/8sVZOp9psic
+	 8Pl0onamC3hUPojEjMYf+xxT0ycxcKkIGC322WkQ=
 Received: from fews03-sea.riseup.net (fews03-sea-pn.riseup.net [10.0.1.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx0.riseup.net (Postfix) with ESMTPS id 4jpml93wGcz9t9j;
-	Tue, 15 Dec 2026 19:07:33 +0000 (UTC)
-X-Riseup-User-ID: 3C5E492BA5DCC01B4B1F8D3AACB603BF93696C3FDB785DD3D1213088F66C09A1
+	by mx1.riseup.net (Postfix) with ESMTPS id 4jpmpT5Q2LzDqHx;
+	Tue, 15 Dec 2026 19:10:25 +0000 (UTC)
+X-Riseup-User-ID: 145C77BC4017720E051D5F8BFAED51E1F667A6C8313B13AC1F857AE866043ADF
 Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jpml76ZW5z1y16;
-	Tue, 15 Dec 2026 19:07:31 +0000 (UTC)
-Message-ID: <8b571724-9abf-4650-badd-8cc68e649871@riseup.net>
-Date: Tue, 15 Dec 2026 19:07:18 +0000
+	 by fews03-sea.riseup.net (Postfix) with ESMTPSA id 4jpmpS1D33z1y56;
+	Tue, 15 Dec 2026 19:10:23 +0000 (UTC)
+Message-ID: <1a15111b-e729-42e0-8804-4ec76856f01e@riseup.net>
+Date: Tue, 15 Dec 2026 19:10:21 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,15 +61,12 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+To: Mark Brown <broonie@kernel.org>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org,
  linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
 References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
- <ax+9WuRG1FSVbjiX@opensource.cirrus.com>
+ <179725844634.34690.16732836913049756560.b4-ty@b4>
 Content-Language: en-US
 From: Rafael Diniz <rafael@riseup.net>
 Autocrypt: addr=rafael@riseup.net; keydata=
@@ -115,29 +112,26 @@ Autocrypt: addr=rafael@riseup.net; keydata=
  MAfZggHtg85n/y6W/fkiJfS08oRmKge58TkYuWUKAuu3LX0mqWZ4hZUOhUKGDefZFtE+u3lT
  WkHO3liKH/s76xAL204CoIUxdMVIShgu88skNeEHN03Nx+4GpdyLZpZoE9aM0dTd+Xgtb56U
  0qJOPhLLp9V74xZ2hvOaof5+L128v/1mJls7r7SXsZoVD9Y9cbRlbon0vFSF
-In-Reply-To: <ax+9WuRG1FSVbjiX@opensource.cirrus.com>
+In-Reply-To: <179725844634.34690.16732836913049756560.b4-ty@b4>
 Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
- boundary="------------0inI2eKIsQNsPiC1M4k5S422"
+ boundary="------------rP0SQC16neztDgZFxJVjE9ML"
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------0inI2eKIsQNsPiC1M4k5S422
-Content-Type: multipart/mixed; boundary="------------2MGBYU1BpaYGfe0N4nK0TjIr";
+--------------rP0SQC16neztDgZFxJVjE9ML
+Content-Type: multipart/mixed; boundary="------------o5POMdUb0yFbO0c0fEPM90I8";
  protected-headers="v1"; hp="clear"
-Message-ID: <8b571724-9abf-4650-badd-8cc68e649871@riseup.net>
-Date: Tue, 15 Dec 2026 19:07:18 +0000
+Message-ID: <1a15111b-e729-42e0-8804-4ec76856f01e@riseup.net>
+Date: Tue, 15 Dec 2026 19:10:21 +0000
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] ASoC: wm8731: Power blocks before ACTIVE and OUTPD
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: broonie@kernel.org, lgirdwood@gmail.com, linux-sound@vger.kernel.org,
+To: Mark Brown <broonie@kernel.org>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org,
  linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
 References: <20261209112127.3269002-1-ckeepax@opensource.cirrus.com>
- <axlCcWKwd2vSnWhe@opensource.cirrus.com>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <0e537849-8aac-4cbd-ad2d-d8777670edfc@sirena.org.uk>
- <372124e9-3c2d-4cc5-afeb-5fba4a5d32fa@riseup.net>
- <ax+9WuRG1FSVbjiX@opensource.cirrus.com>
+ <179725844634.34690.16732836913049756560.b4-ty@b4>
 Content-Language: en-US
 From: Rafael Diniz <rafael@riseup.net>
 Autocrypt: addr=rafael@riseup.net; keydata=
@@ -183,65 +177,58 @@ Autocrypt: addr=rafael@riseup.net; keydata=
  MAfZggHtg85n/y6W/fkiJfS08oRmKge58TkYuWUKAuu3LX0mqWZ4hZUOhUKGDefZFtE+u3lT
  WkHO3liKH/s76xAL204CoIUxdMVIShgu88skNeEHN03Nx+4GpdyLZpZoE9aM0dTd+Xgtb56U
  0qJOPhLLp9V74xZ2hvOaof5+L128v/1mJls7r7SXsZoVD9Y9cbRlbon0vFSF
-In-Reply-To: <ax+9WuRG1FSVbjiX@opensource.cirrus.com>
+In-Reply-To: <179725844634.34690.16732836913049756560.b4-ty@b4>
 
---------------2MGBYU1BpaYGfe0N4nK0TjIr
+--------------o5POMdUb0yFbO0c0fEPM90I8
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: base64
 
-VGhhbmtzIGZvciBhbGwgdGhlIHN1cHBvcnQsIENoYXJsZXMuDQoNCktpbmQgcmVnYXJkcywN
-ClJhZmFlbCBEaW5peg0KDQpPbiAxMi8xNC8yNiA5OjU2IEFNLCBDaGFybGVzIEtlZXBheCB3
-cm90ZToNCj4gT24gU2F0LCBEZWMgMTIsIDIwMjYgYXQgMTI6MjM6NDlBTSArMDAwMCwgUmFm
-YWVsIERpbml6IHdyb3RlOg0KPj4gT24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMTI6MjA6MTdQ
-TSArMDAwMCwgTWFyayBCcm93biB3cm90ZToNCj4+PiBPbiBXZWQsIERlYyAwOSwgMjAyNiBh
-dCAxMTo1ODo0MUFNICswMDAwLCBDaGFybGVzIEtlZXBheCB3cm90ZToNCj4+Pj4gUHJvYmFi
-bHkgYSBiaXQgb2YgYSBxdWVzdGlvbiBpZiBvbmUgd2FudHMgdGhlIGNvbnZlcnRlcnMgdG8g
-cG93ZXINCj4+Pj4gdXAgaW4gdGhhdCBjYXNlIGFzIHdlbGwsIHNpbmNlIEkgZ3Vlc3MgaXQg
-bWlnaHQgd2VsbCBtYWtlIHNlbnNlDQo+Pj4+IHRvIHN0YXJ0IGEgY2FwdHVyZSBmcm9tIHRo
-ZSBsaW5lIGJ5cGFzcyBjYXNlLg0KPj4+DQo+Pj4+IEluIHdoaWNoIGNhc2UgdGhlIENvbnZl
-cnRlcnMgUG93ZXIgd2lkZ2V0IHByb2JhYmx5IG5lZWRzIGxpbmtlZA0KPj4+PiB0byBPdXRw
-dXQgTWl4ZXIgdG9vLiBCdXQgbGV0IG1lIGtub3cgd2hhdCB5b3UgdGhpbmsuDQo+Pj4NCj4+
-PiBJIGRvbid0IHN1cGVyIGNhcmUgYnV0IHRoZSBjYXB0dXJlIGFuZCBieXBhc3MgY2FzZSBk
-b2VzIHNvdW5kIGxpa2UgYQ0KPj4+IHBsYXVzaWJsZSB0aGluZyB5b3UgbWlnaHQgd2FudCB0
-byBkbyAocmVjb3JkIGFuZCBtb25pdG9yKS4NCj4+DQo+PiBTbyBJJ2QgbGVhdmUgdGhlIHJv
-dXRlcyBhcyB0aGV5IGFyZS4gVGhlIGJ5cGFzcyBpcyBhbmFsb2cgYW5kIGRvZXNuJ3QNCj4+
-IG5lZWQgdGhlIGludGVyZmFjZTsgdGhlIGRyaXZlciBuZXZlciBzZXQgQUNUSVZFIGZvciBp
-dCBiZWZvcmUgZWl0aGVyLg0KPj4gTGlua2luZyBBQ1RJVkUgYWxvbmUgdG8gdGhlIE91dHB1
-dCBNaXhlciB3b3VsZCBicmluZyBiYWNrIHRoZSBwcm9ibGVtDQo+PiB0aGlzIHBhdGNoIGZp
-eGVzOiB3aXRoIHRoZSBieXBhc3Mgb24sIEFDVElWRSB3b3VsZCBiZSBzZXQgd2hpbGUgdGhl
-DQo+PiBjb252ZXJ0ZXJzIGFyZSBkb3duLCBhbmQgYSBjYXB0dXJlIHN0YXJ0ZWQgbGF0ZXIg
-d291bGQgcG93ZXIgdGhlIEFEQw0KPj4gYW5kIERBQyB3aXRoIEFDVElWRSBhbHJlYWR5IHNl
-dC4gTGlua2luZyBib3RoIEFDVElWRSBhbmQgQ29udmVydGVycw0KPj4gUG93ZXIgdG8gdGhl
-IE91dHB1dCBNaXhlciB3b3VsZCBiZSBjb3JyZWN0LCBidXQgaXQga2VlcHMgYm90aA0KPj4g
-Y29udmVydGVycyBwb3dlcmVkIHdoZW5ldmVyIG9ubHkgdGhlIGJ5cGFzcyBpcyBpbiB1c2Us
-IGFuZCBhIGNhcHR1cmUNCj4+IGJyaW5ncyB0aGVtIHVwIGluIHRoZSByaWdodCBvcmRlciBh
-bnl3YXkuDQo+Pg0KPj4gVGVzdGVkLWJ5OiBSYWZhZWwgRGluaXogPHJhZmFlbEByaXNldXAu
-bmV0Pg0KPiANCj4gVGhhbmsgeW91IGZvciB0ZXN0aW5nLiBJdCBpcyBhIGdvb2QgcG9pbnQg
-dGhhdCB0aGUgZHJpdmVyIGRpZG4ndA0KPiBzZXQgQUNUSVZFIGZvciB0aGUgYnlwYXNzIGJl
-Zm9yZSwgc28gbGV0cyBzdGljayB3aXRoIGl0Lg0KPiANCj4gVGhhbmtzLA0KPiBDaGFybGVz
-DQoNCg==
+VGhhbmsgeW91LCBNYXJrIQ0KDQotIFJhZmFlbA0KDQpPbiAxMi8xNC8yNiAyOjI3IFBNLCBN
+YXJrIEJyb3duIHdyb3RlOg0KPiBPbiBXZWQsIDA5IERlYyAyMDI2IDExOjIxOjI3ICswMDAw
+LCBDaGFybGVzIEtlZXBheCB3cm90ZToNCj4+IEFTb0M6IHdtODczMTogUG93ZXIgYmxvY2tz
+IGJlZm9yZSBBQ1RJVkUgYW5kIE9VVFBEDQo+IA0KPiBBcHBsaWVkIHRvDQo+IA0KPiAgICAg
+aHR0cHM6Ly9naXQua2VybmVsLm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvYnJvb25p
+ZS9zb3VuZC5naXQgZm9yLTcuNQ0KPiANCj4gVGhhbmtzIQ0KPiANCj4gWzEvMV0gQVNvQzog
+d204NzMxOiBQb3dlciBibG9ja3MgYmVmb3JlIEFDVElWRSBhbmQgT1VUUEQNCj4gICAgICAg
+IGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvYnJvb25pZS9zb3VuZC9jLzY5MTA0YTBjNWMxYg0K
+PiANCj4gQWxsIGJlaW5nIHdlbGwgdGhpcyBtZWFucyB0aGF0IGl0IHdpbGwgYmUgaW50ZWdy
+YXRlZCBpbnRvIHRoZSBsaW51eC1uZXh0DQo+IHRyZWUgKHVzdWFsbHkgc29tZXRpbWUgaW4g
+dGhlIG5leHQgMjQgaG91cnMpIGFuZCBzZW50IHRvIExpbnVzIGR1cmluZw0KPiB0aGUgbmV4
+dCBtZXJnZSB3aW5kb3cgKG9yIHNvb25lciBpZiBpdCBpcyBhIGJ1ZyBmaXgpLCBob3dldmVy
+IGlmDQo+IHByb2JsZW1zIGFyZSBkaXNjb3ZlcmVkIHRoZW4gdGhlIHBhdGNoIG1heSBiZSBk
+cm9wcGVkIG9yIHJldmVydGVkLg0KPiANCj4gWW91IG1heSBnZXQgZnVydGhlciBlLW1haWxz
+IHJlc3VsdGluZyBmcm9tIGF1dG9tYXRlZCBvciBtYW51YWwgdGVzdGluZw0KPiBhbmQgcmV2
+aWV3IG9mIHRoZSB0cmVlLCBwbGVhc2UgZW5nYWdlIHdpdGggcGVvcGxlIHJlcG9ydGluZyBw
+cm9ibGVtcyBhbmQNCj4gc2VuZCBmb2xsb3d1cCBwYXRjaGVzIGFkZHJlc3NpbmcgYW55IGlz
+c3VlcyB0aGF0IGFyZSByZXBvcnRlZCBpZiBuZWVkZWQuDQo+IA0KPiBJZiBhbnkgdXBkYXRl
+cyBhcmUgcmVxdWlyZWQgb3IgeW91IGFyZSBzdWJtaXR0aW5nIGZ1cnRoZXIgY2hhbmdlcyB0
+aGV5DQo+IHNob3VsZCBiZSBzZW50IGFzIGluY3JlbWVudGFsIHVwZGF0ZXMgYWdhaW5zdCBj
+dXJyZW50IGdpdCwgZXhpc3RpbmcNCj4gcGF0Y2hlcyB3aWxsIG5vdCBiZSByZXBsYWNlZC4N
+Cj4gDQo+IFBsZWFzZSBhZGQgYW55IHJlbGV2YW50IGxpc3RzIGFuZCBtYWludGFpbmVycyB0
+byB0aGUgQ0NzIHdoZW4gcmVwbHlpbmcNCj4gdG8gdGhpcyBtYWlsLg0KPiANCj4gVGhhbmtz
+LA0KPiBNYXJrDQo+IA0KDQo=
 
---------------2MGBYU1BpaYGfe0N4nK0TjIr--
+--------------o5POMdUb0yFbO0c0fEPM90I8--
 
---------------0inI2eKIsQNsPiC1M4k5S422
+--------------rP0SQC16neztDgZFxJVjE9ML
 Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmshj+cFAwAAAAAACgkQosoy7GG8Tlw/
-SA/8CeutT8AjgUa8TLqI5Lij97aHCmZ2D5PHIcf5nI9LDLjZd8XR6LlXMDkChvmK4wwSywXeBUQC
-vtOZv76AZS4IgtHPKZiSzVFEK2OLmjOeuxEGcrzW+vgkBfiPeTfPptrMk5omKQ0XKGg2W9sUZsf5
-XL2hQmTKip4c+eWkQFvWnwsIntO9VGplQGZ28VObdiPlgufYUgq/zN8XItJSbKhmpau4K1hW0IH3
-e3bVBHwh+41oUiB8ci73Pad+lxL4L8Gum9pNoeFT8/a1N1Svg4ZerC+ONVNE0uBK3Yn1f4PXp8el
-I+3VJ9T6dVmhOU7mK+nVO04PBywThL+/h3yOtxEkPfwwb8KJBq2fOjX0d1aDt7OzWg4ki7kQtCy+
-UxGD13Qm5TZA94JD6AP1CjCOEfBzI0GfSfoDkOPyKU0GXNHxztwimHmIOxRKSBR4oJrQ2spDlbtU
-JFrjEWdZDb0Yi/qCTvmndGOsPqX8Dzzf5Mz+cKIWtwQGjt8xjEJN5fNqbtkTVRRF/mgOLT4XuOix
-w5dkdpqLZCGeTUnLuqSMiX5EdQLmc8U+189ooj0BRp+qMgTnups8wBn5t359Sv0kaALMQ4AVl3YX
-49iCZOm9ugvSW19bofHBKUnhEAfGq+Oro3D3fcuMAmGY7SBlCYiSMBa35bUHvXR9JJoceoSHKtjO
-60E=
-=pKAc
+wsF5BAABCAAjFiEEhwy1rTUmyiCmsezSosoy7GG8TlwFAmshkJ4FAwAAAAAACgkQosoy7GG8Tlyd
+eg/8DQdwiI4tkEsscanx3ELtVTcef/jG3L5Oauc1YRtjPAJVY9rfKfBliI7cYLWs3QFW+XnizOxb
+aYSGV344Zs9W4R9grxACkgCkI5p5O5F952xjeOYrirp2xkR+GRWvQcyDJGJMvmuz8GF+gN2AMGqf
+0/36qTlFzNCJhCajVwJtg1k1MM19LlsUovWr/DqzNLuf3Mb4cDum9XdGjBUzNIfRY8bDGd3e/F6+
+qYEjk4+CYvAwk5oLgEfzGUmM2EVMv/WQLfdWv0PQfekNPhe9egJrt0opgvZTunmYPNPaOhaWoylD
+u4CfCtrp8A44esCKj44FRLHKPkaEpjAJA9Q7uZwQ/oIy/y1FsHPi+/4j3IH1o7MpAdQ3f1rWZuvY
+2PUJN3HuwBIstIra6MI1E1r9tSJG9ncgKnl3W46Y0IbIW27qiDpEclgNhB5z4c5Rrkmh8C32jF6f
+G5f1Po9kREywHKalGP+uCsBGiYCc+upYz4wXXsJiyEB8HxVCz6Y8rruqeIkfWAqEsqcb+AAmUrcJ
+bmzJ09Rj2NZmG+DBFHswH38EmWfZip5RMdTwAoQ2n4xEL08XlDU+FopqB2VTneWUCGJ8F91YVA8Z
+VKr/TX/dY7pj0p3r8P7i5e8Tq6iqs0VmgdsztHPuxWiyQEbfA9YxOig/fravV9ND4mAWvM9Nsvxk
+dB4=
+=yO8R
 -----END PGP SIGNATURE-----
 
---------------0inI2eKIsQNsPiC1M4k5S422--
+--------------rP0SQC16neztDgZFxJVjE9ML--
