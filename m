@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797378801;
-	b=CaxnOQr5mVuCrO188ICMZ52ya3YIXzPC7PcDIwUamo+4yHDjobSqfOHx33FnO0t8RjWL
-	 AdtYtWPf+30LVKiz9ClJvlWPSoeTQS6wlKL1fSP8qbcpEtxTTL/a2f9EZLdA+P85auBxa
-	 hmXuKRxgtyj5OY2iDACiHKrLRYYGJF6BSPR4kusmh6SdzaqubKS7SPEqcbUJQ49dbbGRa
-	 bJkczfocU9qnN4R/EgwKBmiL0T7ar7KwAEQcUMXrvkf0jhmeDDDr3fuNmceBck0WnmPil
-	 tMOo13PY7K/OfzpDRzkUP8407lx5Cds6G0eeVE9ZOqsnhB0zYXI+QBopaNneiOk0bKQ==
+	b=vCGCpvHMboscd0nfAVc9X359j/6Wu9zM+5jDR6o47+6UDbWMZ5hZzaMiPBZQEMErpK7r
+	 QVco1J7ZFs4wgnwgvQOhJLqm3CXhkJ8e2iImrEki9stdZwyDag+9MnIUCOcZHkhJPrLod
+	 zg+uPHFk41//hZnI/LG/VLwKXo434OVz3zw3IDBMeG7hm4ERErvbdC8IP+nq04V+20wKN
+	 7iU2BHxmVfWKkssvtEigKR8zK1m6X1TXc31jcEvIFuMR8EtPvdLBDxW3NVRpnbJXPLdN7
+	 XJkSRrmCtEyXY5EMHIpShQuW39zSISmQE3A7TGKa+3Pl2OpCFyJJJBep/Xhbp+W6kFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797378801;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=kj02kIuMcXFo4P/auYX8IWtyrTlhSaD/EPBudselZeg=;
-	b=UGnEMErg+F4mkB/RS+Z9VQy6ZYGS6UHrcPWGWDSID1TQ8cgkqW/sSKV872KB6XSKdln5
-	 kXcVb18NEKr80lL1NJJRPCMNgIsd31mc58AF3VmmrHTld4I9hcerPi9O5xLNPzweej9JW
-	 WD2sJeGBZy4TE9zXd+XmeuSOoSZ868gsIRRIBP0urEUKdMQNob/V/svEd7u72n7Pn5Jk9
-	 Pxn6DVWMHGEQ6/KJOlWDpEFRrHCdHvD+6WFNVcSdO21Xpy1LRG5Tyl3RC84Wb8FBkcVRi
-	 dfykPu6/zrDJ8rQj85eGZrWiVR4JLCwu8l/T5jkW+R8z/0QtwXwZI4ciBHakxiaR3lw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=78FJxuCCdaw9/z0zBNyn0VgXFxcENctQMjbHLLu3LRg=;
+	b=ZOKloKwsuXhUQ/+GLgphKipJ+Ah9ZNnwxOCvUwht1E9E8t4cdSaDD/0mcwjxvhzHpu0H
+	 ejBrvRoeLffl2dwEIghUcHhz9l6kWvVV3xjJnVKY+9uw8KVyYb4fvLjzrWASFUZqe/YtI
+	 6b3mp3VFKuYo+a7SEaMmUGhVJF9klnnUKbEXqy7+yBA+58fGUW7n6nCBWw28A2PY6z1ey
+	 CvnYpUPy/HKizvNDpV84ahLLWPpgGZuC49h6BebbK0gVhXZjCj+UiaRqnQwPzYsQ43/h5
+	 t8aQQ/abkb5MyLR7jD19NFd76yAb2pMYdRgkYdE8HVlCJkYsqEIIieFJzKbhnFthadg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbYu3Na0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS+DfJJj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F33606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBA8606A321
 	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 23:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbYu3Na0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS+DfJJj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797378801;
-	b=3DleNNzuhuUQ40fC2d8EmGMF235EHPammtPXPdXLm1vsjI+5O4EMFI4/fRdWYZyS9sTn
-	 D9Rm4dwHdTp04Yph+KETXHWvIrafcBX4jQFw6bcQYHyv76DqMXj7jiHcGBLEWjjgM/iCi
-	 pXJBGgdsJ/Dms1dSWtptDrR1Ly9YOYedMWwxDLnHUNNGQy/ewAMX9b/HUQg3V76maExAK
-	 Gobmmmsn04S6zQnE8/1l7R473gkriAD9T6cttDitA8tXIV33juvUg5RumoftvAr/HO6xu
-	 wUWRpdJwgi2kk4Mhx8X80PIg7QxiWt/1A3WQIbqwoWWTa4JLC9gWjOOvpgGymxr8vCQ==
+	b=m54v0ZnEhREgtkItiXC+bH3EabNhCoEmULqcd7f7FuwC4PQ//k9uDkXh9/aPKrxgOh/c
+	 gkX7iMwTh7esKeodunER/iZWp2HxmjJkjboz0yzQf0E/MJM2gh6iDNM1P5LFx+V+plZ51
+	 I7DkUzHdkYRnXFtomsVuCphCZtEzjTJD8l2wlum8ERBidSMRwClE2r2ClrcxQAkdZH0PK
+	 uzO4rZ8+v5pkrJyprpsBmiRemDZdn/A5kis96pNyx+Za4EP2hzHW4IxYya0zvrvvsrU4h
+	 s6ytABARA0STdYuBd5njaWDDDibsoC2f0uxd8VqwDfFaUnmKa3DGIhwnSiyAQ3vBgKw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797378801;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=kj02kIuMcXFo4P/auYX8IWtyrTlhSaD/EPBudselZeg=;
-	b=UBxqXdNvLot+cBrZDmDlNBo4ibnXESswNZ/o0cumfAJHf1MKChRG6+Vbog2D3smJA7O3
-	 lJW4jSV5UKQNbkcnMt8QXmJcrybwFTsw/B+XEIpzV3QzoVFiJ0G9aIa438a/5iXEgEACv
-	 7Z05YBOz0Awz59fk3mtt125pNdfqWFmR8pGfaxY/8wYEGouj/VxmvKa5R4c3tgO1vI2Pa
-	 Jdp8LSNJay/L6UmyUqV9y7Vipi8fXraOKtwS95Cc6dE82sT9inFG+vqi1k6fErjj1OAQY
-	 O56t2m41xu0mAbopq2Brw2CnDTAqf8FejeBFanUTDBgH66dQMOSHf4AlSkWjvJzG9ow==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=78FJxuCCdaw9/z0zBNyn0VgXFxcENctQMjbHLLu3LRg=;
+	b=P9psBClcpB6bFCr3bhMKd72L4SWp71Gtas9rDJav7If4oEV1a44pYVsXFOYeAG5DOaEX
+	 onGBCR/DGerj9grdgNPtF/FWpEjf74RCq5JT22Tf+KMve7Uan/8lKxcsb47lfWbpH0Tom
+	 Mu5IHaZWZjpm3N9RFbUWafGJMMiuIo5xgyhvKOIGlrmRf01I4d3igAb0m3WkXz9iu9omZ
+	 wzcBdSYB7UOwMGMXK9E3iQmJpv2Z61v60bdE5sNem1Wbu8xr0WGwkAGMmFxbOnM8vdgxb
+	 1DRP1Hdjn1Gr5gZ4X5wxPo42xtrRUeXLk25zy5W7V1+kmpSm1+V+Da5pz+laLyQLGgA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 699471F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id D1BFD1F01564;
 	Tue, 15 Dec 2026 23:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378800;
-	bh=kj02kIuMcXFo4P/auYX8IWtyrTlhSaD/EPBudselZeg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=SbYu3Na0FjkCynh49CBwQwtd4pQCM4H+BpZdVhGM3oY67PA/iZ235qK0/jSKpJ5vK
-	 svvKdQ6NyvOUQnGMCxYg7vKN8O3bNnFNemc/cQ0wog6I0OTDD6gx3YDsSZvhhJNiwL
-	 vktto4pQPU6pUBQ0Ud639Is7DTRw+NmUPY7+iZ7LctiSuUGhWnlhwxnns4wdcecH1I
-	 163l8dWI9giF+QSGo1WSW/dR9oUeMFYqytuJLsZKtMjhjx71QXBzPRfHofD7xstrk+
-	 EAeeNZfJAAL/i+XZVle5kjzZQMtQ3q2iWyE//F5dWz+OzPLP3DxpJnJnsGh03GsL16
-	 B1H62RclipKuA==
+	s=k20260515; t=1797378801;
+	bh=78FJxuCCdaw9/z0zBNyn0VgXFxcENctQMjbHLLu3LRg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CS+DfJJjD0xPCjzuxOPhpGoOUblQfXg6y0TrHQPEgidkUqJ2nUqfISzNyWBtPeDdD
+	 QymCnPP6mD5kzEih1sLaBRRQw3u/iuo6AG/T+jqKje55hlazxaJO3wXQqazxuFQhT5
+	 IgzU9/u3tUISOAQRhdT99mrEt9FLagpIUlO8WgtRU1Nz19HNK7HPBflgsOJpZ/QeI2
+	 WQ4015Symi8vuWr/hN0ZTAGBhlHHqp+RuDpNMC7j21Dr8qSTYLom1QdFp1rBttBARn
+	 7+fBdfMUcqAmTGuBxaBHO64HRu63MlpxYCS9W5XqNkIn2A/lmKBwYYM02gs2soEhQE
+	 0yE5xwO6ZCJoA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0C36543CA;
-	Tue, 15 Dec 2026 23:53:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 633FA543E5;
+	Tue, 15 Dec 2026 23:53:20 +0000 (UTC)
 From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Subject: [PATCH 0/3] ASoC: rt5682s, rt5682, rt5668: Fix the I2S1 data
- length for 8-bit
-Date: Tue, 15 Dec 2026 17:53:19 -0600
-Message-Id: <20261215-kbug-l2500-v1-0-462996521f68@illinois.edu>
+Date: Tue, 15 Dec 2026 17:53:20 -0600
+Subject: [PATCH 1/3] ASoC: rt5682s: Use the I2S1 data length value for
+ 8-bit on AIF1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -85,59 +84,58 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAO/SIWsC/yXMQQ5AMBBA0avIrDVpJwiuIhZtDQZBWkQi7q5Yv
- sX/F3hyTB7K6AJHB3te5gAVR2B7PXckuAkGlJgpVKkYzd6JCVMpRatNXjSYFDrTEILVUcvnN6v
- q3343A9ntPcB9PylB+eduAAAA
-X-Change-ID: 20261215-kbug-l2500-fab89d249a6a
+Message-Id: <20261215-kbug-l2500-v1-1-462996521f68@illinois.edu>
+References: <20261215-kbug-l2500-v1-0-462996521f68@illinois.edu>
+In-Reply-To: <20261215-kbug-l2500-v1-0-462996521f68@illinois.edu>
 To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
 Cc: Oder Chiou <oder_chiou@realtek.com>, 
  Derek Fang <derek.fang@realtek.com>, Jaroslav Kysela <perex@perex.cz>, 
  Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
  Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797378799; l=1200;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797378799; l=974;
  i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=KHMn6uMDDj5RaJh4SbeIAe0kvgZ1QAO7YqyuxWlWm+M=;
- b=QWydueZ7CqUq4u+s4dKa2MYJUMyhZ8dv0xZZfbt/HKiJ+G3VWbga08+a/5IJfe1ynytZol7M9
- 2QWiXJ7dSn7AxzCjkn/N2F32TFvabH9i/qQmE+VAP1+dY6HI+a1Owqx
+ bh=hSE6gZd5MuPdl6B6r512yz8jZeVuM6X+jgBz9rgmVbw=;
+ b=G89WJ58AhLplQ8hKoS2qkmiMffcgYtjOBRZKmZ50P8DmjKVIdmCfX8Eq9rzLwrfmxak/0H3y/
+ WHkjX683zDXBquET00EZ2+y9SIWxasKEuJitjoZcgW8ob5g+ARINgs2
 X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
  pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
 X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
  auth_id=1449
 X-Original-From: Weidong Wang <weidongw@illinois.edu>
 Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-The hw_params() callbacks of rt5682s, rt5682 and rt5668 set the I2S1
-data length field for 8-bit samples with the I2S2 constant, which has a
-different encoding. An S8 stream on AIF1 is then configured as 16-bit
-(rt5682s) or 32-bit (rt5682, rt5668). One patch per driver.
+From: Weidong Wang <weidongw@illinois.edu>
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+rt5682s_hw_params() sets the I2S1 data length field for 8-bit samples
+with RT5682S_I2S2_DL_8, which is 0x0 and means 16-bit in that field.
+An S8 stream on AIF1 is therefore configured with a 16-bit data
+length. Use RT5682S_I2S1_DL_8, as the other widths do.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  sound/soc/codecs/rt5668.o sound/soc/codecs/rt5682.o
-  sound/soc/codecs/rt5682s.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+Found by a static analysis tool.
 
+Fixes: bdd229ab26be ("ASoC: rt5682s: Add driver for ALC5682I-VS codec")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-Weidong Wang (3):
-      ASoC: rt5682s: Use the I2S1 data length value for 8-bit on AIF1
-      ASoC: rt5682: Use the I2S1 data length value for 8-bit on AIF1
-      ASoC: rt5668: Use the I2S1 data length value for 8-bit on AIF1
-
- sound/soc/codecs/rt5668.c  | 2 +-
- sound/soc/codecs/rt5682.c  | 2 +-
  sound/soc/codecs/rt5682s.c | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
----
-base-commit: be5c4810e92e3a5e68109f9a45a13cc9d5d3e284
-change-id: 20261215-kbug-l2500-fab89d249a6a
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
+diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
+index f72c5ea7225a..0319a25985c6 100644
+--- a/sound/soc/codecs/rt5682s.c
++++ b/sound/soc/codecs/rt5682s.c
+@@ -2089,7 +2089,7 @@ static int rt5682s_hw_params(struct snd_pcm_substream *substream,
+ 		len_2 |= RT5682S_I2S2_DL_24;
+ 		break;
+ 	case 8:
+-		len_1 |= RT5682S_I2S2_DL_8;
++		len_1 |= RT5682S_I2S1_DL_8;
+ 		len_2 |= RT5682S_I2S2_DL_8;
+ 		break;
+ 	default:
+
+-- 
+2.56.1
 
 
