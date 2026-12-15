@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332482;
-	b=1bpszlHOIxz0xMSO2CNytNL4aBiQQlZUHFVLgxRXMgMKsryUJ2Oo1MS8XwvsGc9iypCK
-	 t1e95sELTIRQsBZngIUsD4l2zvsFQ4B+46fcQYjf6d6iEQ4lrgWJVIi/Ouko5z5gk0dSl
-	 jPQNYDmgyrKCTOYe58/OxYYpty6TSAqqpQVbXfBIGuhpQKABNeQwD9FjIKMFugUeGYX+V
-	 TENIY+26G75LndoqcBJBhDRZ1vrF85qWFr+u7YZtK3nKzzcOKAfTSNlqvVEY5B6pj8hbA
-	 /JM8YF/Ep8ptL/g92n7IJ/g91HKHzbfoWlucVi36Xn77ixYI44d2J2HvvKE8HvgYwfA==
+	t=1797332958;
+	b=g/IMg+kA1R98JsA0kUEgFfhdNrtbA8zOJlEXmJw5QfLc+hXexbgnL4Tokr0JLl+vGgdw
+	 ZH7DB2nw9Xfi9eXE9swALsCCcVMUo5hkTNhlskLYfY9Nirbpj8Q3N7htRKR5SzzECs+UH
+	 OOdUwufjtCmdT98zSOu47JRXyuFgauEhIGZ80kdcFhJ36PlkZWnHQBdtrGTC6PolA1oGe
+	 i963MucGW5kgcDBz5tZ62CbzLME//gzKvf9NTf6Jmm+iC5WCC91COsqKHNJJKXbNfB/Oy
+	 2JRB6eMVCr5/5TLp9gq6PXtFmexPsJh0hItx6rBOt6zj9TphLf76AVpO2NaG8MrEDDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332482;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LRQIY0bUhV0FbklcheVJFW4NptvVcGsfyCc7bkMS1As=;
-	b=5Thd+gomWQbTOEFt9NYv6SFGAG/MT6QweOPXJ/3gU6WgeAjkY6XWb30SK1uBqxAoIL2V
-	 40rqEddl2ocBSQdaIrr5B2Vx0JdsRiJEDOocCpl9kWDLljv58gF+RTMcG5cb/ZeK8TAN7
-	 lK0Ip3XHUUndkFV3/6be6SHFRiwXB+MRLhtN8xZpYPF+iWxNkt1zRV8xx9s3iPGcre3in
-	 BhOwLsepUT2tD4nlqDr3PXcW8faLDuZN0rDU2NIYeanbLRuh9ry5uaixJkNhSGo6BRdzk
-	 q07uHHDLV9890oJe6WVE1I8Vz27eC4QBqcgT6nRabfNbp1NqSd4kYbamdo9vF+2WzKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332958;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jM06EK7YtphgByafGcLYxf0p8h0PaZ/vBO/v2Ut1kPY=;
+	b=BY2ZqCFqf94LlSeCWS6h5BZBGuZzNaqrHkY1S0druPSN7Jcd6cc4BtmiYchBBa+oqyaW
+	 lF+b8jacabp9Ehztx2F9NujHxVcRfSmsLniWYY4o7SFfJ3hB4R8ENUR0Rw57WEMSproD8
+	 ok1E9aPHFMMVHD8xaFBK4hC9YSC2fZ6/ngBH+epJeO8/rJvM0ywHzbPN4BPKTLVIlhsVG
+	 FZKF/i8TMfVfvYeYQyXgYigkkArZ9hIInYpvSH5lA0RGyoiT3XrYg6sdFzK3lUus2dmFW
+	 t9ivL83Vv6bx9rodIVXpYVKKZbho/tqwF61+NAKOvjshI+rk7SFkWKla8Y55UwKbfOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YaPAM/aQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSG3gAxV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D76606A321;
-	Tue, 15 Dec 2026 11:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C4D606A31D;
+	Tue, 15 Dec 2026 11:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaPAM/aQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35B1A1F00936;
-	Tue, 15 Dec 2026 11:01:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSG3gAxV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14CC01F01564;
+	Tue, 15 Dec 2026 11:09:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332482;
-	bh=LRQIY0bUhV0FbklcheVJFW4NptvVcGsfyCc7bkMS1As=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YaPAM/aQxlOKPOvoaq+IO2hZvwIy9YQfkZc184Jqrny1l2nJnyms7cTh9bybTjPJp
-	 Vp8YzYuYZGSV9H9QSp+8n3v/kAudopXAwIvtpJbx/8iaqLn6P56UCUb0uI6T1dfvgE
-	 MzqtTBnoM3fqWPjhcFgBWTfaVl02+rAtZcS93FXtMqXNFupUU/rZ2YbXyopjuWByyK
-	 Q3SzMMNiKbHmpqm4oYEwWmY4BJELnKqZlbXX7l6PhWYKFYrV1lFxftryrLEL06qfBg
-	 K5FUfz34OoO0H5BwkwVRbr2XvXEmDz5OM+VEfu31eTNj5FSVLXZA2R3wTs11KDftm3
-	 kOuMVfZHmh2xw==
-From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, Lorena Tanase <tanaselorena3@gmail.com>
-Cc: patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- daniel.baluta@nxp.com
-In-Reply-To: <20261210152620.11885-1-tanaselorena3@gmail.com>
-References: <20261210152620.11885-1-tanaselorena3@gmail.com>
-Subject: Re: [PATCH v3] ASoC: dt-bindings: wm8741: Convert to DT schema
-Message-Id: <179727038851.34690.2256502699459278049.b4-ty@b4>
-Date: Mon, 14 Dec 2026 17:46:28 +0000
+	s=k20260515; t=1797332958;
+	bh=jM06EK7YtphgByafGcLYxf0p8h0PaZ/vBO/v2Ut1kPY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bSG3gAxVQLGvOBin/qkPoP5PzP9l6ZlAIoqPO4AKqIyifiBQ4KGufQLbKGuQzAKHM
+	 rn+8C4f93K0NJHDs5CQxL49N5zNyFFW+TD8tqaKHC5pREVz3w5AMavJlVTONMEhuFf
+	 gBurcmnWuEaJjW3VYevXjRh5VFVBPgS7kDJGAsc8+64aKe1RLrL96+POz08v6+bIHj
+	 tpbWBYCgYWD8dl4cXivqwvpuLa0boKNU+Fa+lr5B/26Rzfu9Z9UcRB9o6ODHHrlHAQ
+	 9yVYvQqsC1m2R3vk7C2s4hQTe4HqVbqeHowrEbbS7B5ovH6nwQLDvWPCOAw7x47X4w
+	 TVl1H8st5kBIw==
+Message-ID: <sashiko-outbox-270457@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ASoC: dt-bindings: add MR-NAVQ95 WM8962 compatible
+ string
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Laurentiu Mihalcea" <laurentiumihalcea111@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215105811.704-2-laurentiumihalcea111@gmail.com>
+References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+ <20261215105811.704-2-laurentiumihalcea111@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,46 +61,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1113; i=broonie@kernel.org;
- h=from:subject:message-id; bh=znuvpyAk0OwQW/6WbTCPML6Ghkts4v26c99yNhYiPIA=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGshHf6i+gXjeQ1mmS/C9JufTwjak7HN4Yy+a2HcC6rklHiOn
- 4h1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmshHf4ACgkQL+9zsLPQOIlfggEA9OMB
- JsVZ4V4oehG7ypRCGm8ZazrwFPf4vKmFojk7iqoA/Anq4G9hE1/X1Jt/A6FQzJpX/WDBmA7xOvl
- ageW5VYUO
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Tue, 15 Dec 2026 11:09:17 +0000
 
-On Thu, 10 Dec 2026 17:26:20 +0200, Lorena Tanase wrote:
-> ASoC: dt-bindings: wm8741: Convert to DT schema
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: dt-bindings: board-specific compatible for WM8962 XTAL
+  clock wiring
+--
 
-Applied to
+commit a27839bd6c1ddeb818301486fb201ecd7c2894ef
+Author: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+ASoC: dt-bindings: add MR-NAVQ95 WM8962 compatible string
 
-Thanks!
+This commit adds the fsl,imx95-navq-wm8962 compatible string to the
+fsl-asoc-card Device Tree binding for MR-NAVQ95 boards where the WM8962
+XTI/MCLK pin is connected to an external crystal.
 
-[1/1] ASoC: dt-bindings: wm8741: Convert to DT schema
-      https://git.kernel.org/broonie/sound/c/fe527c9093fe
+> diff --git a/Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml b=
+/Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml
+> index 88eb20bb008fa..c0a0a81633d55 100644
+> --- a/Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml
+> +++ b/Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml
+> @@ -88,6 +88,7 @@ properties:
+>                - fsl,imx-audio-wm8962
+>                - fsl,imx-audio-wm8958
+>                - fsl,imx-audio-spdif
+> +              - fsl,imx95-navq-wm8962
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[Severity: Low]
+Should this crystal clock wiring be described on the WM8962 codec node
+rather than by adding a board-specific fsl,imx95-navq-wm8962 compatible
+to the generic fsl,imx-audio-* list?
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+All other standalone compatibles in fsl_asoc_card_dt_ids[] are generic
+fsl,imx-audio-<codec> entries.  In commit "ASoC: fsl-asoc-card: handle
+MR-NAVQ95 quirk", the only change from fsl_asoc_wm8962_pdata is using
+WM8962_FLL_OSC so wm8962_set_fll() enables WM8962_OSC_ENA for the XTAL.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Locking this into a board-specific card compatible creates permanent DT
+ABI that forces every future board with a WM8962 crystal to add another
+compatible and duplicate fsl_asoc_card_pdata, while leaving generic card
+drivers like simple-audio-card unable to describe the same wiring.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Modeling the crystal input in the wlf,wm8962 binding (for example via
+clock-names distinguishing a crystal from external MCLK) would let
+MR-NAVQ95 reuse fsl,imx-audio-wm8962.
 
-Thanks,
-Mark
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215105811.704-=
+1-laurentiumihalcea111@gmail.com?part=3D1
