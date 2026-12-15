@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329494;
-	b=wiPa/J8u/rQnprjIuPhdJuj1JfqKRUy9IdtoVsNHY3sSL9oU6dE1BXYdwsZlAvZ+xDvv
-	 Dx2uCtQkBcm/+1jpIJ727Y3Cfwk7gukcT0eXOnZSWXYfGCT1DBvSU3c/QpoihAAIBobj0
-	 fVZcLLz761y4HycSVA/wnVTBlX488vYJUOf1LYqOTB89+qMiVsEp+BVgeL1Bm1sxQSlOj
-	 ixKVyVhSxyJGvYfma7jvRPMnKrGTJaP8+ba9KBG49Wl82IR0G0Ntk+Gtqm4KXd7GphimI
-	 OtF5e14qIJYbx2FFMkc6TO0E1s/QzlKcwF785kWK0iR0TmUwFrLptq3UIQ0upC1yb4A==
+	t=1797330016;
+	b=ZzWVx9f5ahLa1aYtZ6l5Blly1fDTzGRSsaOcBSK/mgh2XWU7RIqC6YZwMhJLNbuoqUYj
+	 hS6ZngXA6xOVgxeUd3BlZzfPeFd3g8dvW5e003KmbWWeHhMUkRaqyf5iDGegWtpX0a0eW
+	 FdNYfZpAHViJq/JaxqsTnDna1JSwImOYwJ0CWCuFGHlPJsd6iN39yJA9ObzAkrS3Py1aT
+	 J0MXEAIamEgMTFZDstGhaVTnDEzp+su6JpJb6ymu6yW9VcGVqCMXjeNlyteqzz4VMlztf
+	 STrrqYKcCcUcXMsu7zD4YRekHB464235K4h3hATTGKTsrVSLBiXmtrr5Xm+DWoz4Bjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329494;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nSxU+r7S5BUDAc0RFgHTqYdi+fxX7skrze0nJ5k1qA4=;
-	b=CNGCXwkUHn49RzzTtcqPaurFIZ2t+5kt+SthBuj8DkGJ3SaAD9ohI+RCwfUvB6+WCPwh
-	 4Uh1fq3SjnGgKn38uEYVs1mgPMuDt/QanOIyCCMjrZ1pvOm1Cgza6OZLDoQ4WDVXaOA01
-	 5iS/mHv7x+DjoSqZNAD4M/2TN6YOTUZq/hk1Fy1j9i+dLk7nFZ5a6TizBCAG8RyvFCGNn
-	 4ofQ9hZZGnwWleUVa4fA73DPP34BADAyD8ds7RbZx7DNqWY07SroiJp+qD9Gh7B4kx1xc
-	 HM3qlk0jZKdUaLQSjMsx6C131zuDJu1VeznzGvQKIbywyesMrOTEsBF8WHubAI3Td/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330016;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=83SbbL9d/o7+8FD4y+Es4Mta83Xb8i1Y+dMaRd0ItEg=;
+	b=Wj+CWy/TBb/mVfHnr2BPg9SCPWl+KrXKTPff7hDDKaWc3RIVs+Yotw7o0F3PhDOULXCU
+	 gDxhDHEABNJRaRnBCkhUAbiqS+8nbs1oLyQHeRc688BQbSomdWDTAM6piQmL/kcEHW/4B
+	 HwGop/pQFk1P/2jMAl+eQ/De9AUYb1ZtnkHdJ/PBcLHoXtvNu8ifzexGYBvS4WaYWZkOP
+	 k65mY6RXNm8yUm2w/23I0Vyfeox2b77yyXvVmqiUeTZrep0/QRpUAe5KTqtAxsb9NpcCq
+	 u4jOAos6/2E70PvdA1BXIB4W2igVbjDiqkrMsOzPMS1nHOaAudgRTrFhmE0pl10Ow1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="A/SzD0sk";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/FsapxU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DB9606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 10:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40DB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A56606A31F
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 10:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A/SzD0sk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797329494; x=1828865494;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=nSxU+r7S5BUDAc0RFgHTqYdi+fxX7skrze0nJ5k1qA4=;
-  b=A/SzD0sk80cSiWGzeYUW2WsMuEmQbyprLU909/V8NQ5AGXmL43Xlktnp
-   teDCqkTkI4pasrOUGSaCUJiDllHbtWkK6rnp5J4NdlilVQE0apCxdDE4F
-   hO3YCBbfbhIGjMHatwuRS99uMinLZDhz4rPiDilJlWzKFAa48zyzUfqzZ
-   AviB2YGJMobgT+L0rx/CF/sY3lYZFQpxacQxvcukzxqOTXr8HytBOLEQF
-   zV+8SYXiDZ3J5iVxOd3RVaEMV4V0NqAKen+83mu9FcacU5ww9GmDbIMSR
-   UuHbKYUIxIEsYueq706JZlrdBdi11C9whkfQSMKLSA5JlQ6jk8VMrJnBR
-   A==;
-X-CSE-ConnectionGUID: a6N21WZISGWlaibIdQdrFQ==
-X-CSE-MsgGUID: +1BWRcLmSmirG4hTCr/3dg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6374805"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6374805"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:11:32 -0800
-X-CSE-ConnectionGUID: cA7Hb7K6SSS4BKPFC74omg==
-X-CSE-MsgGUID: pHZ/Z03jSsKbiBU9FG/OoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17171320"
-Received: from hrotuna-mobl2.ger.corp.intel.com (HELO [10.245.244.60]) ([10.245.244.60])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:11:28 -0800
-Message-ID: <ea74d28e-3244-4460-aae6-cb2a85414057@linux.intel.com>
-Date: Tue, 15 Dec 2026 12:11:15 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/FsapxU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E48011F00936;
+	Tue, 15 Dec 2026 10:20:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797330016;
+	bh=83SbbL9d/o7+8FD4y+Es4Mta83Xb8i1Y+dMaRd0ItEg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F/FsapxUhTjH8bZWDBZKvAkOkse8x1bwu6iWZrwbyF2MPDTAUZp8qg+sU8jRcelic
+	 AwzBsOYLleySKinhELWw0sE7cxVuaEX8PqSLaUG3uWk9wTVdw9FEtddYsYCn9q1Yb6
+	 z7dz4wsXJG9q4L0M/fOPrfbNESb7VZ9x93PuMPNsf+/MNQcybRfph6QCzjizmjfgMp
+	 1c5HwVyitYgQMig9CXW4MQA74iZ6pRvSKpeHDIVmJCSHxgWNuUWN6VSVp6+EXF6KHL
+	 k1kFMgZC970U1vOzGw9onf0j+CHv1yPUrKGiBIZo0IKgw3ux5ZEQ2+0EmDGoN/EMKI
+	 eFrdquyeDWkTA==
+Message-ID: <sashiko-outbox-270369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: hda/realtek: Use pin quirk match for Haier Boyue
+ G42
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ai Chao" <aichao@kylinos.cn>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261215100839.1332110-1-aichao@kylinos.cn>
+References: <20261215100839.1332110-1-aichao@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,77 +60,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] ASoC: SOF: ipc4-control: Handle TOCTOU in
- sof_ipc4_bytes_ext_put()
-To: Syh-Xiong <1850029304@qq.com>, lgirdwood@gmail.com,
- yung-chuan.liao@linux.intel.com, daniel.baluta@nxp.com, broonie@kernel.org,
- perex@perex.cz, tiwai@suse.com, sound-open-firmware@alsa-project.org,
- linux-sound@vger.kernel.org
-Cc: kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
- Vijendar.Mukunda@amd.com, bailideng@google.com
-References: <tencent_0D09965CCC38B82BCC42687FD167B71B4406@qq.com>
-Content-Language: en-US
-From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-In-Reply-To: <tencent_0D09965CCC38B82BCC42687FD167B71B4406@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 10:20:15 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: hda/realtek: undisclosed fixup switch drops 0x1a
+  line-out on Boyue G42
+- [Medium] ALSA: hda/realtek: pin quirk on default 0x10ec SSID risks
+  false matches
+--
 
+commit d91d7d6eb7e49727d1e1ca2eedeaec8fa6e53afa
+Author: Ai Chao <aichao@kylinos.cn>
 
-On 15/12/2026 04:07, Syh-Xiong wrote:
-> The function validates the ABI header from one userspace read and then
-> copies the payload from the same user pointer, so concurrent modification
-> of the user buffer can make the copied data->size differ from the
-> validated value. The unchecked size is later used as a length when sending
-> the payload to the DSP, causing an out-of-bounds read of kernel memory.
+ALSA: hda/realtek: Use pin quirk match for Haier Boyue G42
 
-Thank you, the double fetch is real and has been there since the bytes
-control support was added.
+This commit replaces the PCI subsystem quirk for the Haier Boyue G42 with a
+pin quirk entry in alc269_pin_fixup_tbl, and fixes indentation on two
+adjacent HP entries.
 
-> Data is also written into the live scontrol->ipc_control_data before being
-> validated and without holding swidget->setup_mutex, which exposes it to
-> concurrent widget setup and races on the backup handling in the error path.
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
+/alc269.c
+> index 135adac4c188b..d04f6b3f75d27 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -9032,7 +9032,6 @@ static const struct hda_quirk alc269_fixup_tbl[] =
+=3D {
+>  	SND_PCI_QUIRK(0x1d05, 0x3033, "TongFang X6SP45xU", ALC2XX_FIXUP_HEADSET=
+_MIC),
+>  	SND_PCI_QUIRK(0x1d05, 0x3034, "TongFang X6KK45xU", ALC2XX_FIXUP_HEADSET=
+_MIC),
+>  	SND_PCI_QUIRK(0x1d05, 0x30ba, "TongFang XxAF5xxx", ALC2XX_FIXUP_HEADSET=
+_MIC),
+> -	SND_PCI_QUIRK(0x1d17, 0x3288, "Haier Boyue G42", ALC269VC_FIXUP_ACER_VC=
+OPPERBOX_PINS),
 
-This is a separate issue and should be a separate patch. Please send v6
-as a two-patch series:
+[ ... ]
 
-1/2: copy the TLV payload once and validate the kernel copy:
-     vmemdup_user(), header.length covers the ABI header, data->size
-     within max_size and within header.length. The data->size vs
-     header.length check matches the IPC3 fix that was just merged in
-     the SOF tree:
-     https://github.com/thesofproject/linux/pull/5871
+> @@ -9492,11 +9491,16 @@ static const struct snd_hda_pin_quirk alc269_pin_=
+fixup_tbl[] =3D {
 
-2/2: hold swidget->setup_mutex over the backup handling, the update of
-     scontrol->ipc_control_data and the IPC. Keep the user copy from 1/2
-     outside the lock as you have it now, so we never fault on user
-     memory while holding setup_mutex.
+[ ... ]
 
-Baili Deng (Cc'd) has a locking change for the same race pending in the
-SOF tree, also carried in ChromeOS:
-https://github.com/thesofproject/linux/pull/6100
-Baili, it would be great if you could test v6 with your reproducer.
+> +	SND_HDA_PIN_QUIRK(0x10ec0269, 0x10ec, "Haier Boyue G42", ALC269VC_FIXUP=
+_ACER_MIC_NO_PRESENCE,
+> +		{0x12, 0x90a60140},
+> +		{0x14, 0x90170120},
+> +		{0x15, 0x04211010},
+> +		{0x18, 0x04a11030}),
 
-[...]
+[Severity: Medium]
+Was switching the fixup from ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS to
+ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE intentional?
 
-> 
-> Fixes: a062c8899fed ("ASoC: SOF: ipc4-control: Add support for bytes control get and put")
-> 
-> Signed-off-by: Syh-Xiong <1850029304@qq.com>
+ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS overrides NIDs 0x14 (internal speaker),
+0x18 (front headset mic without jack detect), and 0x1a (rear line out),
+whereas ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE only overrides NID 0x18 (as a
+rear headset mic) and leaves 0x1a unconnected.
 
-No blank line between Fixes: and Signed-off-by:. Please also add
-Cc: stable@vger.kernel.org. For 2/2 the Fixes: tag should point to
-db38d86d0c54 ("ASoC: sof: Improve sof_ipc4_bytes_ext_put function"),
-which introduced the backup handling.
+Commit 7ee5faad0f8c ("ALSA: hda/realtek - Enable audio jacks of Haier Boyue
+G42 with ALC269VC") noted that line-out and internal speaker needed the
+previous fixup.  Dropping the 0x1a override will regress line-out if it is
+wired there; otherwise, the commit message should explain the change.
 
-On the process side, as Mark already said: five versions in one day, with
-no changelog for most of them, makes this hard to review. Please wait for
-review from people before resending. Fixing the latest AI bot comment
-and reposting within the hour is not review. Include a full v1->vN
-changelog under the --- line, and base the series on Mark's for-next
-branch.
+[Severity: Medium]
+Can matching subvendor 0x10ec in alc269_pin_fixup_tbl false-match unrelated
+ALC269 laptops?
 
-Regards,
-Péter
+snd_hda_pick_pin_fixup() only checks the upper 16 bits of subsystem_id,
+vendor_id (0x10ec0269, shared across ALC269VA/VB/VC/VD), and the pin defaul=
+ts
+ignoring association and sequence.  Any laptop that leaves its codec SSID at
+Realtek's default 0x10ec0000 with this common two-jack layout will match.
 
+On a false-matched laptop with separate headphone and mic jacks,
+ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE sets AC_DEFCFG_MISC_NO_PRESENCE on NID
+0x18, making is_jack_detectable() return false so
+check_auto_mic_availability() disables automatic mic switching.
+
+Because alc269_pin_fixup_tbl runs before alc269_fixup_vendor_tbl in
+alc269_probe(), a false match also preempts vendor-level fixups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215100839.1332=
+110-1-aichao@kylinos.cn?part=3D1
