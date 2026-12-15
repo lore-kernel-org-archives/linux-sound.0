@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324641;
-	b=SioQKFuB8KXQdRikp1iiynPWUDpujNrENN9Yu9fgfv0ArDKrlNofTlLfSmJjNj7RJktL
-	 iyiAUL4iIFh5DgmWA0M4vV2rMA3YIP27QiVrY0MiG9qRJ5rQ5hBlW2kCFpeLYsSYBpqDG
-	 JZRVfzHY+OCIEDSMdPGT2susmNWTUcwgSLIvbJY/uPkTpblMXZ02XQLGLFQaQDhtPvzZy
-	 shtNj5y/v+UMHnfBCBTzvIbIIAY26F0KLTvUhjG74Uaq8VM3rtrvUUNBydy/DMvegBysK
-	 KlbA0nMvWVBXEHKW33GDJ6U8/IQvdp7B2buYY23vU7A7u3lptFhkX0/SYHeiEHRNIbg==
+	t=1797324643;
+	b=D/jEWHREuF28EHgv8sNrSQS8z5B9KTmkZyc/bzteK4xDk57WAkeds+66WC18CNmbf7cg
+	 UGRFxigHWQDX/WtfnHSRIjNy2qY6TaJR5yUlZ/16CC9m4cU/sOqIri41FuSIz7e16JDHk
+	 Vd8GKhUTgnRNXxg5ARbg2AX26Q0V5LoPj0xO4duvUtVmQIAYL2YX7t/QV4mbCUkB5yGYE
+	 ZQ7lHL0V0NMGIsoH1ZhYdXger60WWWrP4yyO2/Ea6VMaRe76XemAFCNZR/FMnGUP0ujSK
+	 q0Q44rAaLP43SFbiV7ZJsPvuFlIxzZjYSJeIFyep0xDcR1tNjnmaEKYzpAbrl7imglg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324643;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=KZjrVJttiI4gooXjfSNWtV8T0J9LjHQgzCGxFHytlmk=;
-	b=VzzJll8Ph3pCkLm9Rr62/sY8IkEx3g/2vG6wmWp5nm9Z3PknSFp/8waGIsd3RYubMYl8
-	 SJfgDDMnQoQSOsDetG3Qg0SvF/vwGYVlUQDJZ4PEgEPVof2I9gXzLjiWK66BJyVVAgUzl
-	 2qD6BRc2E/SBZXGkriP9eHpw3Cb4NsovfafyOQk5PMI5BDc4CEDvjj9vuRXolZ5h7jD3c
-	 f57rFVL8q5QNthbutjdXJIdxY7putMBO5W1Q1qFBTTLo8Sk4LatMTnOUjSJ7CQd4GPi1Z
-	 gujZ0iUUBgczVrhiaoQCaiUHNkKStepQHIMpLLGdb1bnEDmNJFMbbPGA3vVHTPrIYVw==
+	bh=hdU7zOZA5ANmIeHcKCYcS+61MgYVbSR5IC4qUpqUUyA=;
+	b=aDXaRJiCOtz0ndssNUORq3FJ7+mEm2bSA0zgIMnL4j0Nhb0p2DOT7YVdRvlIpVF1muMj
+	 +nQnhdL/Gug7Y7JamvXV92fD2rXFTvANQZ1gdkvak8JKuli09L9PKbveKBb6Ayq3qIlfU
+	 fiiZ+BrAU/KBfGiY+cjAhwuYnskpmZbw7PQgAYEf6ov8v/Bowe0irzPVPsxkW2dLD/2v6
+	 ozN1ZaSNzKApQSIuoJugkRAPOeZnjNYxEmCf3nkXSnMtFE8G0FsTJe14t0TGXD1CE/VEl
+	 II1NZm9z3YFcCakRHCZbAqzFrrpgkjMBMON4h8qQsY7dzQX33gQK5imTPSTGzct8i+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDdCcqxT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqmyqL46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C6D606A321;
-	Tue, 15 Dec 2026 08:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B86606A32C
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 08:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDdCcqxT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3481F01567;
-	Tue, 15 Dec 2026 08:50:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqmyqL46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9C41F00936;
+	Tue, 15 Dec 2026 08:50:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324641;
-	bh=KZjrVJttiI4gooXjfSNWtV8T0J9LjHQgzCGxFHytlmk=;
+	s=k20260515; t=1797324643;
+	bh=hdU7zOZA5ANmIeHcKCYcS+61MgYVbSR5IC4qUpqUUyA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hDdCcqxT4w1605vQynq2a11aJGz5i7TTX3xUeJK1zDghXnYgtzWkaPdnImH6ZjGE6
-	 LMUW+LE2jIJkotvSFC6FtEvVozyYMdvK/hlIoqc4CGTdB4zAhTauLqRQsta6LB+Vnx
-	 pcuK1f8mXgThRp+OiUBw6giSjsQAXfc6/yHqw798aeHkBuW8snmWwZq+c8oPy0dMd1
-	 FbzVspIjNvHJEQxMtXaw9LqZc1dNAMQQ2hIqbZI/xZpfytJ+ERElJt5b7m23N9naSz
-	 JmSPMsOHC4ejf73I0wRqBtseeUfXb2gRojM2gvIvcTdcWU3bQyWL9/hrLZFTHeUYwd
-	 hV/HDcC6fG+CA==
+	b=kqmyqL46aQIWLlxcAZ+Zf6Mhv2KhbPMRKojP8x3cwnFndy8fDI/KvKIqYYRT2odrj
+	 zj7w1osd/1MYocB2KiKkr9UCHp28H+eSqi2Sv68c1w+QQf12GU3k2yrCgPH7KMjdC6
+	 RpCbn8xkbKcAJcjAeT9t/UTVCzs6ezH4vDwWbgBj+DNdp93jHhhSVX6ttJD4BUo2vF
+	 t0QLQ6SRWoE1sYwjdf9g7Z/DA3lP9XlN2JV8Q+rnkksjsCQzDTs4IDc1CnJzi0ymSj
+	 XjZzRmqQbOOVyO3bxYnHFae68r9xbbU8T+Zyjh4wPtExvS86BYvihcIjc/9NAHx43k
+	 EpLu4jSsh3imw==
 From: Vinod Koul <vkoul@kernel.org>
-To: Bard Liao <yung-chuan.liao@linux.intel.com>, 
- linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] soundwire: master: set md->bus before
- device_register()
-Message-Id: <179732463872.204293.11732999241324225084.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 14:20:38 +0530
+To: yung-chuan.liao@linux.intel.com, Otto Corley <otto.corleyiv@gmail.com>
+Cc: pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org
+In-Reply-To: <CAMfySaFu-fppGfQL8P47P=Xo5MQaXXREkzQUa5J2CbOu5oTvjA@mail.gmail.com>
+References: <CAMfySaFu-fppGfQL8P47P=Xo5MQaXXREkzQUa5J2CbOu5oTvjA@mail.gmail.com>
+Subject: Re: [PATCH] soundwire: dmi-quirks: add ADR remap for Surface
+ Laptop 7 (Intel, SKU 2108)
+Message-Id: <179732464139.204293.4396603433200471072.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 14:20:41 +0530
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,20 +63,22 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Sat, 12 Dec 2026 12:39:26 +0800, Yuanfu Xie wrote:
-> sdw_master_device_add() attaches the master_node_groups attribute
-> group to the device and calls device_register() before md->bus is
-> assigned.  device_add() creates the attribute files and emits the
-> KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
-> "clock_frequencies" and the other master sysfs properties become
-> readable while md->bus is still the NULL returned by kzalloc_obj().
+On Fri, 11 Dec 2026 18:30:12 -0500, Otto Corley wrote:
+> The Microsoft Surface Laptop 7th Edition with Intel (SKU
+> Surface_Laptop_7th_Edition_With_Intel_For_Business_2108) describes its
+> single physical RT1320 amplifier twice on link 0, as two _ADR entries
+> differing only in SDCA class id and sharing the same unique id. Only
+> the class 1 entry enumerates; the class 0 entry is a ghost whose
+> SmartMic endpoint collides with the real one, so sof_sdw fails to
+> probe with a duplicate SDW0-Capture-SmartMic stream (-EEXIST) and no
+> sound card registers.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soundwire: master: set md->bus before device_register()
-      commit: 782af0c9b6c765623c2c13a680b1069a1017fbef
+[1/1] soundwire: dmi-quirks: add ADR remap for Surface Laptop 7 (Intel, SKU 2108)
+      commit: ae81ab65461ce4addf63950991e3f24e80604a63
 
 Best regards,
 -- 
