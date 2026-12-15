@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341957;
-	b=TOGHS/pYbzK60VGIl97FGVvStxkmV86HCEerRIIA6Qf/q68QbubFGLPDHcPyFVr4ORlF
-	 8x36WDR6w4vN//Ncg7+yPfwSYKX/w4AP89QCPAlJIc9pCRdmRI+7XsEG/70Lt0CuDboNq
-	 c6xabNkFc+jc1nSJULFWKard4FMs6wovwF3En/vRTDx32xLawAUBxvUaP3RA6asund/a1
-	 S9gsdX7YR//Z5f5EBxZopfjhpmXHFehX8+BhxoL0hZJfNx3JQXJEiQ/BlXeOZsscVgVgD
-	 lIgYTRcO3XF6ibTwPdaWTH05Aom6flPJ4tf4Cw8Ns5u4vtGRen6AYDhYz7sbuRzORug==
+	t=1797342315;
+	b=ZBDuF6u03fN7OMGyk9OnWdSGGQEQTRkayfMH8zrh25P5ydaiJ9UaQL1D9I5f8OSdrEh1
+	 mYW9P10/T2x2PHq/HnGUm3vFI92PHihQs462Gk8piFOaEjhjihGQhFnIY9HrexfOaFUCx
+	 W7k58wsGgxQDG8fBQJZqJQnt+renYInilhFbf2IMaz7jz6EHMk3RQDFWCxjWjkVCJxrHG
+	 CEnAKAcTSOmic40fhpbmhqkHgtTb6WAfswLIXT1WlSWsYKqj8yFCBYBlwsV/av7iyLgCa
+	 aVbSUrp2Vsy/5PZCa7ig6Qn7XB5pJuP8jt5cccNxyhRljk4P5q5npsyDt8YzOLgU0Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342315;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OFtpAIQHJX5386Gp56+T6gcxnrVxqV5Tl12VMam12Oc=;
-	b=ZCEngwy2h18z813b7Gzj/mKyg8/65SUtH0oi346uZ52QS6abNrVI1LKF6X/pC/1+ygvD
-	 YPWSGB8lvr+fWBVDjWL5GcZmfeID3gB4YpGnnozm0oPAcACGHFVmvD4CNbYGnpnbNeguG
-	 ADLGHUKYxyUp1xZue7yDvWrLLhUM9Nzacf6KDsWoU8+QsQWCH++WTL+zM8XaENZkDofsu
-	 GijYQm+SabkSvPM/5+sDKXg2T5A04PhJrlqPM4bbuzycIEK/GVEOTBaG7qJFO5Lze9iug
-	 eHRgd5F9+ERrvqAYZbk3FW0qYP1PPY3M0765TYZcSsb2bwooQmzcBF4scndKTSO6EpQ==
+	bh=nh3nsE5UxpWjp2sjzTA9qmAAXtgq8hls4vwW5RGKCrA=;
+	b=VpuDB55Wb5DsVV7mo1WZHgYY+gJVsSmALQsdMSe1JZL+cHhExTRnkGxwJSJeAZk20RkG
+	 xEe7lF6l/58MB/nFBi7c6NG7jyrpU04Lb2omG+E0xwnkssWgmCcu4c9p0G1AzsBnbhKpI
+	 aROK/NqenY9TbZK66GQA6C1UsyOe+pMaRiv4V45LqVS4KdvtiMjihAZi8hkpF4jsjTitc
+	 8N8MoWlIqVqHZ4UB3rYkiXcGk4sAjH8jMdq++Nhwwd7EheJ6O0Xh7yd8kXgVRBsEYaqr3
+	 hS0ubWqzFaECexc/cYHDTAiN1men/jmgO4b20Ca/lIH9IMFSbt60xEpuDNlSSrmBmow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiDXOdPk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKQAaHhF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35977606A31F;
-	Tue, 15 Dec 2026 13:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11DB606A321;
+	Tue, 15 Dec 2026 13:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiDXOdPk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41AD1F01564;
-	Tue, 15 Dec 2026 13:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKQAaHhF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE31F1F00936;
+	Tue, 15 Dec 2026 13:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341957;
-	bh=OFtpAIQHJX5386Gp56+T6gcxnrVxqV5Tl12VMam12Oc=;
+	s=k20260515; t=1797342315;
+	bh=nh3nsE5UxpWjp2sjzTA9qmAAXtgq8hls4vwW5RGKCrA=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BiDXOdPk/9Bth1T9wyJIBbEMM4yaDSJTXh9hDOBVrPuj/IN76IMRgIwDZ+IBW5SkC
-	 k1in2WaeHUVbEFE9YHqykvx3QBomsIXgPDKQ1LIcyH5IAtYOtwnL5ArblI2pvyM1TE
-	 NS0IruzLz9T9NfwlCmxY/KxV9pBh1NF3A0QBmmv9hxNiIJgFvv6zSlAjaa2cPtVwjO
-	 OGdlKz9TeEoJovjT51kRYfxMPfs8P/GhZyy/mmbgUdTkkz5iYLP98Iak0rPjmB0qYu
-	 sPleXqL2EjsXtPGSrPVUBl4VpJKk/9ETQsgq8azNI84qS3X5hs2pE4i0YZpWUwr90L
-	 otAVgLje69Wig==
+	b=VKQAaHhFN/ldz2FSykr99Yz02A12qtKq1G/TfEqk+lLT3tNhr53IG2gU72umHwlpZ
+	 8vZeMIEGQaHBS+OL2omzH2k2dUIOUPjLjaHVlLHRx4jZKqip0pnp/oVV9IXwF0xmLv
+	 F9uMHYWXQ4zPZ10y/Wgi/INMbKqX5fuMSsnbNn/lIvaZXkXBmBfyhqoXKLDCbbne5p
+	 QraofdYPeD/+GIKbh1E3lvuQrPMl9gcJ5Vyke6HvpaDg/uYsTxFweYZ7WhH3aPf5/z
+	 sU/L6AQWfk/Rkvlva1S5xBITfpL3XniIBEoW8povZ5RvrTzSTeazBK2Bg6EPep201u
+	 ULAMp8CwsBwpw==
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,54 +51,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1] ASoC: sdca: enforce platform_max in q78_write
+Subject: Re: [PATCH 2/2] ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
 From: Mark Brown <broonie@kernel.org>
-To: Niranjan H Y <niranjan.hy@ti.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- broonie@kernel.org, ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, 
- perex@perex.cz, tiwai@suse.com, cezary.rojewski@intel.com, 
- peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev, 
- baojun.xu@ti.com, shenghao-ding@ti.com, sandeepk@ti.com, v-hampiholi@ti.com
-In-Reply-To: <20261215091530.4750-1-niranjan.hy@ti.com>
-References: <20261215091530.4750-1-niranjan.hy@ti.com>
-Date: Tue, 15 Dec 2026 13:39:11 +0000
-Message-Id: <179734195105.5619.15851033316964238070.b4-review@b4>
+To: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Xiubo Li <Xiubo.Lee@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+ Nicolin Chen <nicoleotsuka@gmail.com>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261215105811.704-3-laurentiumihalcea111@gmail.com>
+References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+ <20261215105811.704-3-laurentiumihalcea111@gmail.com>
+Date: Tue, 15 Dec 2026 13:45:10 +0000
+Message-Id: <179734231025.5619.2118020483690926953.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1220; i=broonie@kernel.org;
- h=from:subject:message-id; bh=oECi5QWhsoCeZ/d0h9oOGoBNW55Ga+7C5PSsJGcybtI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVnf73/eLYKeAmerxBu/aExDXfjCCj/xOqVSL4vgtdX
- uoWb/Ooo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPJuMDIsNTFdpXdSvHQkBnC
- 6bNX7Vl8qJynxmZ69Bu2eKP0CxM/KDP8U3ws9uue+fWQ36WpBz7/ne4suG41+7vkOWrFvbvvzjn
- ZzwsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=748; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=7l7eXJaL7fbsj7pHCQMi7T3eflCyMaYTLj8pgR2XX4Y=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVXdJmSTv97vXukPDT1pjwSC3lrNof2Q+OX5Uv7V7E7
+ B49S2RDRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZyS4eRYfHFTTr9XGWJ75UE
+ t4s6iU+6sItZaPW/FxcFthl7neI5oMrIcIv9WMx7jizWkiSWfTsmZlzOVomdLHPv46RDy0+mvBF
+ 4yQ4A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> q78_write() validates mixer writes against the full hardware range
-> (mc->max - mc->min) but never checks mc->platform_max, so a
-> machine-driver cap set via snd_soc_limit_volume() can be bypassed
-> if raw ioctl is used skipping the .info callbacks. So add this
-> check to return error.
-> Add the same guard that soc_mixer_valid_ctl() already applies in
-> snd_soc_put_volsw() - platform_max == 0 means not set, skip
-> the check so there is no behaviour change for controls that do not
-> use snd_soc_limit_volume()
+> As opposed to other NXP WM8962-based boards, the WM8962 codec on the
+> MR-NAVQ95 board has an external XTAL tied to the XTI/MCLK pin. As such,
+> the PLL ID should be that of the XTAL and not the MCLK.
 
-> @@ -865,6 +865,9 @@ static int q78_write(struct snd_soc_component *component,
->  	if (val < 0 || val > mc->max - mc->min)
->  		return -EINVAL;
->  
-> +	if (mc->platform_max && val > mc->platform_max)
-> +		return -EINVAL;
+> +static const struct fsl_asoc_card_pdata fsl_asoc_navq95_wm8962_pdata = {
+> +	.codec_dai_name      = "wm8962",
+> +	.dai_fmt             = DAI_FMT_BASE | SND_SOC_DAIFMT_CBP_CFP,
+> +	.codec_mclk_id       = WM8962_SYSCLK_MCLK,
+> +	.has_pll             = true,
+> +	.codec_fll_id        = WM8962_SYSCLK_FLL,
+> +	.codec_pll_id        = WM8962_FLL_OSC,
 
-This should ideally be in the caller so the limit is applied before the
-value gets narrowed to an int from a long, though it's perfectly valid
-ABI wise to do whatever so long as we end up in the valid range or error
-out which we will.
-
-We should also be validating before we write either side of a stereo
-control, otherwise we might write the left channel then find the value
-in the right channel is out of bounds.
+The sashiko reports suggest a probably accurate bug in WM8962_FLL_OSC
+over system suspend, that should be fixed in the wm8962 driver though.
 
 -- 
 Mark Brown <broonie@kernel.org>
