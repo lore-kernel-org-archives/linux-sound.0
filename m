@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324635;
-	b=cxuB4FXyAsPh0SJ5HgNQzq9jKcUEFPeM21al0YTo5q4MkC7hnoGRMRYiFj+b1d7C5Cd2
-	 FXwMzI4dq59jAmSlpGhyPC0VQhZ+CfNJB4DaXtZzh89sYfYIaPfK1Z+Lgs8eiffCVzbIz
-	 PYtz0qFGnYAAHO2QWLVEsk8veXPe5gPelWt2NrQshwhhD/FUUYkJcYQ9ZLoTrsiegFWw0
-	 qbKM1LCo5iXMeoIAG+u+kMI41jjmu/N3FtWVm1M41ZmX4bmEBCuolV5ayW0BUs9CAvEMP
-	 5Qd9GOKtgOn7TpJx1O3ombfTPpMXiPpke9QnEn9Kfm2rAgiqgH6IA/gTkXAJWBMMcJw==
+	t=1797324638;
+	b=niktZcn0vfAp8Radm6y7jbr4qXQcMAJ7qsGXJkVlJkDInqtgFsrqmOMglnFhK74QpJ0H
+	 5LRACSQneSeSp4uKwwYdOmkAAmILlqilO/2B0bme8N4ayjIWtlGCbP9c6feiD030zDq/h
+	 4aN6r1Aw/3DkEcbWfwAMRBHK2IEWFHzhC3MZJguF+AG4e72wGevjuPqCZAk6J9LlTFx64
+	 M7NCWOe6SGCSbi/YWCH2pH3VT7reO7P9x0ruBoRklwlhCMUmengXhU1Sp+l2qFFNupQ5h
+	 4KwhGK8vi+8AheNw8KT5Yr39vy0z6UE3jccXagccBKP2JYfiINt0aRPIwWCftm26VvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324638;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=aRGRIcTQ36YQNgFtShXQevdaZED6T5ZH29zfyHn8Jvs=;
-	b=BI0UjCHA1srUz1T00uwYwgmW11yR5Jy2PeTZcN3yBP3rMjSe57X6O8/ApFmHDkuiUhik
-	 LywVAJBOcJS6iGNy1YWqLx9e2Vb5XGKZ6m42Dh3EBpbQmpU2bPTofDmXkBUxE0ugoWOZd
-	 K2ZWRBp8fvK7OhtofXgq0bg+ilKdRISQn+L2EgDZbGQZwKD2ZuIO2sigidVRp4inLrHI/
-	 WQI+HiJTnHm8g/NAeveRCYuU6/nDXFXSgeKo/2AlXi/8Y3b4Zq+wmMCQAfg2w+hv7wR9k
-	 vrZ1zZ+FwccCCX4zSmxKgvCdQGP1jwykkUh7Zh73B9fdzlSf7sxczjRn3dXlA+PcuvQ==
+	bh=5DAQ01BnOFDfgOkYz8IO0zwctzfwWdGcWc3G7MGLxLg=;
+	b=GD2stQye4RSWkcE++zYPxT/YGC8A7y8+7BDEdQJPcxTl46oSIaAU4ZGNadN9MEZOPEcZ
+	 e/eKcQk+EPhBIWxLgxf+/eFREm/Cx1tyC8W5GHXPw6dR2CpnBVLx0nXw98EWMPmTx/BhK
+	 tgfilQny0fhCbeJIjj11rLZw40S3TtVLOFw/MpQUE3rEXClTC4OzTmDomhoUraSPoL7IT
+	 ddGBHffoi0P0oCxlR1qecr69kxjjF3iz1h4ulaWutdhJvzFjWpio2+ZbJwQeDkqamH3ri
+	 FZ9kGK8tVgTPBeUtbg7mj+E0ggt0rOrwMxnJ13RDN8b0P3uWsA/msmjvs+2dcGurIog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/BxIi3v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPThk3Oq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58829606A31D;
-	Tue, 15 Dec 2026 08:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A015606A321;
+	Tue, 15 Dec 2026 08:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/BxIi3v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A221F00936;
-	Tue, 15 Dec 2026 08:50:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPThk3Oq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 950CA1F00936;
+	Tue, 15 Dec 2026 08:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324634;
-	bh=aRGRIcTQ36YQNgFtShXQevdaZED6T5ZH29zfyHn8Jvs=;
+	s=k20260515; t=1797324638;
+	bh=5DAQ01BnOFDfgOkYz8IO0zwctzfwWdGcWc3G7MGLxLg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=N/BxIi3v5ZwRAEcwxy7sdjpflO4AxrXOez0MEz65Y6CBukYRhGbqRgeGT1UWUUt8d
-	 eclGj65sUnNgfmhnrkpIbIh2TkZJoJLiRkcz3BMY4qMGjZhQE7/fsc0uCdgm5euDCX
-	 WeM/XGybDP9PFLK4oD9z0Mv8WcK04xZtmQnvAtbn01vtQS6XX1bSb88Ib4bZf2XR2j
-	 olF42n2JUpA7Z46ZvPOML0A0NDf2dp1qiVFiptwNTPbWu6nZdD7TL2jSL3ddQ7NJ2b
-	 1yZyNoyxltQCg1acc3jfXb+Hoo31dYT62Hmymh4l0WXWhJ5ksw5q2VLE/o2YQ2MHT+
-	 4+c8g0eJS6vDA==
+	b=SPThk3OqILvns+mxm0ASnhdz7N9kzYEP0dzOM4kL5Yuw8VAO1Vntq5R9YB74f8z7O
+	 54L0k2qrDpzA0R2o3Ak/6V6K4tcv37e40d7ZpDLOuMA9wrUx5+dbCSAgOda6HRCuP2
+	 FOdiAAZdhOydCMas7YFD8OXd09CLgFUywAHi7u/KPxHfyVLzZbEiTZH2fuvu8l8JxP
+	 srLPPROFTpijQb5n8B0Q6PsdhxTj78thLZu+yLxEikXh5bG+m8sPd1+k0O2x6WsjOc
+	 myUA6AJFNzOMkTkDzjGkaOWaJPieyg54TvRLjxVHMdt6QY2EVXWm4d0it2VwrzsQYs
+	 qYrDMfkZ0TP1w==
 From: Vinod Koul <vkoul@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>, 
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
  Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Srinivas Kandagatla <srini@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, linux-sound@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261125103825.936939-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261125103825.936939-1-srinivas.kandagatla@oss.qualcomm.com>
-Subject: Re: [PATCH 0/4] soundwire: qcom: fixes and multi-master follow-ups
-Message-Id: <179732463215.204293.7590255835151546158.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 14:20:32 +0530
+ Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261126-wip-obbardc-soundwire-qcom-fix-port-off-by-one-v2-1-c424edf85968@oss.qualcomm.com>
+References: <20261126-wip-obbardc-soundwire-qcom-fix-port-off-by-one-v2-1-c424edf85968@oss.qualcomm.com>
+Subject: Re: [PATCH v2] soundwire: qcom: Fix off-by-one error in port
+ exhaustion check
+Message-Id: <179732463515.204293.4773830416890090651.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 14:20:35 +0530
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,35 +68,21 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Wed, 25 Nov 2026 10:38:21 +0000, Srinivas Kandagatla wrote:
-> Two pre-existing bug fixes (Cc: stable) picked up while bringing SDCA
-> capture up on Glymur-CRD, followed by two multi-master follow-ups on
-> the series merged in vkoul/next. Tested on Glymur-CRD.
+On Thu, 26 Nov 2026 08:56:45 +0000, Christopher Obbard wrote:
+> Qualcomm SoundWire master ports are indexed from 1, with bit 0 of
+> port_mask reserved. Valid port numbers therefore range from 1 to
+> maxport.
 > 
-> Fixes first:
-> 
->  - Always set master p_rt->port_params.num/flow_mode/data_mode in
->    qcom_swrm_compute_params(), guard the port-params callback when
->    bps is unset, and bound-check the master port number against
->    ctrl->nports before indexing ctrl->pconfig[].  When the DT marks
->    word-length as SWR_INVALID_PARAM port_params was left zero-
->    initialised, so dpn_set_port_params() was handed port_num == 0
->    and bps - 1 = 0xffffffff was written to DPn_BLOCK_CTRL_1(offset,
->    0), which is outside the DPn register range.  Addresses the same
->    underlying bug as Marek Szyprowski's RB5 report.
+> Commit 6ccec91c3535 ("soundwire: qcom: Fix port exhaustion check in
+> stream_alloc_ports") changed the port exhaustion check from
+> pn > maxport to pn >= maxport which rejects the last valid port.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] soundwire: qcom: always set master port_params.num
-      commit: c447280e4d587145dd669babebc8901f9fcb28f0
-[2/4] soundwire: qcom: skip offset2 write when unset
-      commit: 03f82dc5f17577990139a14af7de0e99ad6cb321
-[3/4] soundwire: qcom: fan out broadcasts on multi-master primary
-      commit: a363faa7443797ce727bbb7c79ebf253040ec1b2
-[4/4] soundwire: qcom: program SSP period on multi-master primary
-      commit: 9f941d00ab5792931dc7c60d7519156fd975a177
+[1/1] soundwire: qcom: Fix off-by-one error in port exhaustion check
+      commit: 14dd733a0ca53afed6e867773856df518f5a8432
 
 Best regards,
 -- 
