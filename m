@@ -1,106 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797345679;
-	b=Y+5eXgqvrDw82a9F4aN25oYblVOcnc/SHmSSuyipYD+quy+jA8kmMyVQCmqKABWOtbyf
-	 TkmVoorG0WaXMbpfbGl6pM31/8xtC2EWt5mq5CKLfNCQTyI2VFgFV/qXzIl/z2Ved0MWv
-	 ExAQwqtXJqZXDLOnfoQPPJCz3pZoWze7MUy87MUltfolDy7wmzw1oBgTkOyxEbgrRYLeZ
-	 u8bfpqF/6gwx2gUoi3j8QnyESuwBIT2koHTjBLFBEdDll0ffYHQPRMf4x+Y4EuUep6mcW
-	 SSEj8SrhsxcHtO3wAbnA9eoMfNXjH7NY3AKdw9+0f/iql2UlhbbmeXpu5Amse3Pi7Tw==
+	t=1797347800;
+	b=pUxnAlHHHs7xKQyi21b14KYDMHXtkfkU9heAQUhHyJVLucRNrn6JyZboFcky1oH5J6od
+	 y2AFPCEVckifsF7zdyM3vWgHfYcz+ddja7rsPWFN33AHwKpqOmySZXC24Nt/DfBP7PrCe
+	 MfXYUotjVXYsWyPtzqNvF4wUfjMlFqEyKnlXPXYhbptWPYQc6d/IMa6kX9v8DqTBHkaVN
+	 1shNoWtAvHXFu02Yw82UawTVIfL7OjIUnwkc1pNbuzPryDKfc9WVtJ/usfXQ3SbshewXU
+	 kNHMIOKRMZt3Z0ynWjMEIzT8cX2VPd1xFSwUc12esMh1qAhlzYWGcgXA4+NoBAveXrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345679;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347800;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=g8962nAyo2HHkEL9G8ZmPxGb8oTLgqeY+cRDBNfJyec=;
-	b=WlxFgzmTtWFLrawEjmrJMR0zlAgsLG2VeWuP3pDD/a8ZjMt6NacSzaYfU8Em7kLe61Gb
-	 jIIWHauDzbOEL8P83j6RUwZVwIV00hYb2H6QUJC4YL2iXfuwVAjNzxJWqHSrC4Ovuzo0q
-	 +1OJgk2Y24CZ3PtwLVvyVE84NxMJl9kvvJzDhlgDnyMBMCe7RjrLHLBzvUi5Qb6/GXYtI
-	 d4p6Eb3q/v24P6O9CgmuAVqkr2ZWXZbD4ttGFAXZjZseH2tB//TV6w/CM0qJZzPoEE10/
-	 WB5D+jGLy+eb4q24qoVWOOsTJoCIX4nua4+DZI2VSl16bBLtZlMwlA6GJ6M0gkZdL+g==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=u8/45Am/zZ2BTbNxKhSy6AY2CB8AZnhGlgQJ7azGOco=;
+	b=NT/kbpE7thOi9/mzNpSG635/qOOLvVtQK+MXUrzUxzrya2c9yupHpiKeSBiNHxsm5KWy
+	 UxqxjVkUST3eRnm7XpD5y98iSR/bxJV/dZfc85/6ZMNXx7N1m1s1b/9r5CKHLvfvIc7MT
+	 BFkJg8epkchcW2Q2W8fJoEgckuAn2DESeCBukQnKBSmGP3Ut68GcOfz0S0BxRryZhW4zM
+	 zZWFC0MRKudyZVrfkbDrMZsB8ttIfbCuzYTwheQfMs27TYowa7EUVk/fXogCW3NPpQQsG
+	 61N3qT5Xpayo4LmHIyxpluAj6NEoR0o8tp+BLSZV93XV33vDTs2b+ntf6WAQn2+tJdw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xQB4dmoc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012035.outbound.protection.outlook.com [52.101.53.35])
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=jyy4ht7s;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=AiYtbT9h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD157606A31F;
-	Tue, 15 Dec 2026 14:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD157606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F694606A31D
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 15:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F694606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xQB4dmoc
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=jyy4ht7s;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=AiYtbT9h
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0YBW1543513;
+	Tue, 15 Dec 2026 09:16:20 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=u8/45Am/zZ2BT
+	bNxKhSy6AY2CB8AZnhGlgQJ7azGOco=; b=jyy4ht7sWXTOlLGrLL/ZOB0ilMsMw
+	Tj34hVQKiq8uYgHlW/iD+/42frYbNIv93z/mliLbVLe/hoBvAwmaKu5HI2sdLW14
+	3o+394FGMBY1i25ZVHZy9yMx4NLudCQj4NR6BFVUsSAIjfNUpHGWlYJg+p9bs5rv
+	nL68VvqqaX8A9Y698HM04yN/VH87gpQuc2DpUC84JQa00yw3n2oxfXxWLK/D9oCc
+	JDx6L2x+CCuOMwnf89AyBDbU7or3YQhthobEsRfxTwm0RYYwabPm08vLlvxQp3TT
+	ipqYVjkygZfht1J+ABgLP4t/p1Hh5+2eV+jHSLTqJ+HxllWNzuOXUHCmA==
+Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012033.outbound.protection.outlook.com [52.101.53.33])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jk1ebt9bd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 09:16:20 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mUSr014Dsq0IzJRAjaQDwdznV+E0dtdjzA7tfcryhJKFOD9so/1qkf6yCRPxEFLgvZZJ4OOnqfj0u8nHaj8A+mDEtfNsbPkjj6qTTVsdJQoXZ6CHWbH2oajIhN+BoFd5O77lm3ixTmYdowHqiK2AHm7O7LTeMMYD2AodVpjxgJjB6BnYCTwiibOT1Zu5Ffhq8f2rmW5RgAXRDyEsD0vForyC9u17+ZO0CEqh9QgXnMUHD361e/IxP5lpBS59+ML/b7/BDY0KXp8cd4l5FfMpLrfHqF7J20TDl4hBa4zqgKogReNG2DnpY9f4wac2g29T0wNDd12C0gSfYFjSOsxkXQ==
+ b=TUs86E47QuX6gLAdfRObUC0Iku5BZVrIyMDCfZqnqHC7cnuvCMpkNKbRsdSs0Dj6lXG9rfcvVnJGFEGKqO3PDvsHQKQrKQDwoapwUg0ozIAKMa+ipWYo4B8qAnFEengR1R5Et4+4P8R/BpNHvqt89wTxigRBSAbx5jshv/l1f6sPwPDLsT70FSTSsblBx9O4wQCxwrSFb0z5wadFpL+llLoUL++ZoP4+5t+MVv7MxzbwcHigWrjKTGwiUrI4HqkA0pceCeiZanKfXEVnTJ662YE4n/elc1DGl9YBykipMOK3Dlu9vpkeaX3SAisaHpF5Y4lr9RoYiF5RFrMjd4ctRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g8962nAyo2HHkEL9G8ZmPxGb8oTLgqeY+cRDBNfJyec=;
- b=tmse2Gz7lp6JUkgIaJEN9S+2KoCXASuYM/cGRP3tfRVFtQTEbAqJfXphgbzQfl2jnShIUDNG/ARHJxqj4NXlKjTJKfvMjUeoUKdm3SZqmz/U+pQsZ82PwiulT6+XldpkapIVaVqOcc8KhNshx88MadvviSzOTNrcNWDWLFqeQ5NNUXRW8lsrpRvnumUsOf+DC+CReD3op4NkGlfZLWk7xf15Tkr5s9FmKz3kC9Za6NHMWiyWJ600ug97YeMCrSK6x9uPzzQvTax9tgr+1EY+NTedvSEz2rjr61+nc4oZp0JvNNM2yEoWmUDZ+6XwBfGP2fhpgtYWTWHVPXPOVXsq6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=u8/45Am/zZ2BTbNxKhSy6AY2CB8AZnhGlgQJ7azGOco=;
+ b=TC1Kxh6j04eWNGhlLKWvW9wmZsx9T8PKQNdKznOxFDCmUPWgeB6fe7HE/V6Kf8HLbcH8Dzw1RRgzV8sdKRbQd7hmyDETYYKQdIXdz7anQoAIaLwlCnnAse7WJpjy2CuXC3cuyIw9CEnoMCfFCvOangj6/9SdKxRjCM/rgMV9YXrGFj/Rt+8EOOzCQ0S7ZS4VC4n3zwgjI5hAThA/VfyPXSSo+uH7cbfh9+9uFIepuKT14Z3JzhwgqwgnYSOAUQyswAQB22lCmLO7yMVMSoBgP0qcyfqtUzGcWtHjMC/tKBDB0IDS1+o66lECaKyoYAUx88/ieem7iwl7YQw/xX75GA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=g8962nAyo2HHkEL9G8ZmPxGb8oTLgqeY+cRDBNfJyec=;
- b=xQB4dmoc2IghMGSnX04MwVE+JaKYFF43yJ0kCI76meBOTNE/1oHMSFWS2zX3cWXDhZ8pvuXsa4ocmPdjrKoJiZkIIY1qJMK9uMQ0rII8mS+WxyZ40RFpI6k/b7enH9I34vMQTEmcmGsh7Ffmc8R1s4CFcPIoxft99t13t7dLNls=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by SJ2PR12MB9139.namprd12.prod.outlook.com (2603:10b6:a03:564::6) with
+ bh=u8/45Am/zZ2BTbNxKhSy6AY2CB8AZnhGlgQJ7azGOco=;
+ b=AiYtbT9h48F7fh+3ucdt+SF5sc4gYxNf2Rd/4cf07oVv2ztno5YUP0czJBd0TlsNJPYyo1mKrkRTKQos834QTvS1Jn3af9IkEgqK8RJRZR689vCRNK+NQdawZVQ4vvOgILYzSzLoEgUalcNLXg2BEklwjKu3eMhEhiDSk6Sa6hk=
+Received: from DS7PR03CA0176.namprd03.prod.outlook.com (2603:10b6:5:3b2::31)
+ by SN4PR10MB5543.namprd10.prod.outlook.com (2603:10b6:806:1ea::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
- 2026 14:41:11 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 14:41:11 +0000
-Message-ID: <e2a8ab8a-09b9-4898-baa9-aa54bc21bd54@amd.com>
-Date: Tue, 15 Dec 2026 20:09:39 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 10/24] soundwire: amd: cache ping slave status to avoid
- spurious disconnect on timeout
-To: "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>
-Cc: "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
- "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
- "Basavaraj.Hiregoudar@amd.com" <Basavaraj.Hiregoudar@amd.com>,
- "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>, "lee@kernel.org"
- <lee@kernel.org>, "linux-sound@vger.kernel.org"
- <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "Harsora, Deep" <Deep.Harsora@Dell.com>
-References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
- <20261124085033.682755-11-Vijendar.Mukunda@amd.com>
- <SJ2PR11MB84246FF6551B8809E6FE43EFFF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <SJ2PR11MB84246FF6551B8809E6FE43EFFF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0337.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:21f::13) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Tue, 15 Dec
+ 2026 15:16:13 +0000
+Received: from CY7PEPF000000F4.namprd05.prod.outlook.com
+ (2603:10b6:5:3b2:cafe::63) by DS7PR03CA0176.outlook.office365.com
+ (2603:10b6:5:3b2::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 15:16:13 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ CY7PEPF000000F4.mail.protection.outlook.com (10.167.247.152) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 15:16:12 +0000
+Received: from DLEE210.ent.ti.com (157.170.170.112) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
+ 2026 09:15:31 -0600
+Received: from DLEE201.ent.ti.com (157.170.170.76) by DLEE210.ent.ti.com
+ (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
+ 2026 09:15:31 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE201.ent.ti.com
+ (157.170.170.76) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 15 Dec 2026 09:15:31 -0600
+Received: from LT5CG31242FY.dhcp.ti.com ([10.250.161.197])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BFFFSpr1701015;
+	Tue, 15 Dec 2026 09:15:29 -0600
+From: Shenghao Ding <shenghao-ding@ti.com>
+To: <broonie@kernel.org>
+CC: <tiwai@suse.de>, <13916275206@139.com>, <perex@perex.cz>,
+        <lgirdwood@gmail.com>, <linux-sound@vger.kernel.org>,
+        <baojun.xu@ti.com>, <k-lu@ti.com>,
+        Shenghao Ding <shenghao-ding@ti.com>
+Subject: [PATCH v1] ASoC: tas2781: Remove redundant ppc3_mapping_table
+Date: Tue, 15 Dec 2026 23:15:23 +0800
+Message-ID: <20261215151524.954-1-shenghao-ding@ti.com>
+X-Mailer: git-send-email 2.33.0.windows.2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -110,235 +139,117 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SJ2PR12MB9139:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0a554acf-ae9a-4b99-9172-08df5ab97611
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F4:EE_|SN4PR10MB5543:EE_
+X-MS-Office365-Filtering-Correlation-Id: f5d1d22b-9446-4b5e-853f-08df5abe5b2d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|4143699003|56012099006|11063799006|6133799003|3023799007|18002099003|22082099003|261022115727099003|261022105027099003|261022113327099003|261028144727099003|261026130827099003|261026135527099003|261026121527099003|261021130227099003|261021135927099003|261021121427099003|261021133027099003|261021123027099003|261102123227099003|261022075727099003|261009223027099003|261026140227099003|10067099003;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|82310400026|1800799024|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261022075727099003|18002099003|56012099006|261028144727099003|261102123227099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	Hz561HUHvAPgPVyORX7FoMvOVVQwlsQ6vck8hKS0qPuWapRaqYALQzLKpygCWoplGRggMGK50njLS1U4TZyhXbyE6IEvz/irL2vxqtbj66+QoxI/EgIlZU8ZPm4/jnWk9R8RDz+m9b2izv6sgw0t7GbREXcD6V/V2B+3P+I+cH55pg7RQcF+PRIIAFQpsSKw4YpOlIJd6z8wt7Wo9xDFsgIAksQnbnTu6dbcbPTz9+cBgUhM24mtcrxHrMPFJxkWQhxy3+nknw0IETer3Jn95QJ1kGExXY4RYKfTdc8fafzfAw6HVQEfR0GXPkSnrrs6ZMEasadH7qGuNgqj2zjyPHyv0d/ceg6MB9OhXWbqJMeUd4M2uIzxDxF1h3IjfsYWz6bzIrwBbdaU7Dv/LhSMfJkpVIGW7TzojRcQP7ZZwM48f1+JUaV47mxO3rXvJiWoZ1n7skvkc/bblvp7K0vvoW++9NQpyKy7rYs/HS2ZfYhfDd+COJVCQTmNVr3hsuAdzCUeMMeZ4i0xc5limq5QJ2Wg4OsodX91gsDD7NrgFIxr5s8gDTglOy1AkkG/A0S2j2MhVNPhQloE7O76AfCIK5NaQN5pj7AzudUSKJ5S1xI4hguCEslnELopxJmr4OX2lEbknN/ebsuXQLcvK7zJy+q8J6NTF1k2zWQmKzL1J4I=
+	EV3bnDhbMHk4i3ZibDDAOEDhO6J2PURqsxdSWOK5zqpmRKBz9tGObVVWLsf7RYngQILsowOMUdYez8w0XI6lE01Kdpq414jXNdnD+tE/07xlQ3XL1fFesqjs5sTVIYKqL3yjlHj6PiDvzIev5ALBY68760yVrsjzYBO+RGOTY4Jw0AAIbom2pX4OsqFufSQy5NiJPxLHyILGks2+72PC6NlpBOuOv2fMWb2X2awJove+zw/NsTMR673vL8RSF8QtKCQoukboj+gsfBov+TIw32gcC6DW+Yx/E+S5R9xjTwawT3ZLY/JE/yBwi5n0BIO4VX2EfPkV0G1dPLSe2OnvhSypahRbTooFgAkXW/o3Nq+47TdcPa3sDBuAmaqil4+cYgfMqfBfRUFs2gOb2rsPhAyYYrsrfUuGMa0fdzhPbgLsl8J8L4oNjVK3EYWeNEiYRamOe5f8ENO4aqHYVIG5QnKqBZ4d2qEK+y/wg1YyOu1TljfBZ5Q1wSIauDtbldzPCjKR8COUUv4CNQLAJItKN0VUvseA8J47ILkwH4Jz9XoJImiq0nnWhQ4UQxQ825f5hWw8mUkj5ws3Z4rfv0upEZY7GHcW0sKxH8Fv8Bn8szs7420GauSKMTBghycL5DEJI13Gg4sq0Cd7kWJ4r+ChY/wabwOsbn6aLYcI9sguZXeieU+3onMhbYiuhtLkGFmJACpeAXpuZ9shMPy/MIOZEA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(4143699003)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(22082099003)(261022115727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261026130827099003)(261026135527099003)(261026121527099003)(261021130227099003)(261021135927099003)(261021121427099003)(261021133027099003)(261021123027099003)(261102123227099003)(261022075727099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(82310400026)(1800799024)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261022075727099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TW55N3pjSGtXVTMySyttU2NvUERTaVdka0V4Z0xjenNMUDY2ZlZFOHl4VjJz?=
- =?utf-8?B?R2tRM21PRkZLTkd2dUlDbUdUeXJzaWNjNDA2OTQ5SFA1UkxKN2J2Q3hPamVS?=
- =?utf-8?B?dnZWZTdkRzBZVU5kRkU5ZXRCdDM2NWhQQ1hvNXliTzFtU3NEWjU2cHo3V1RW?=
- =?utf-8?B?OEVUNWhKUVRRZHpsemJBbTVaMTEzTnc1VnBLZ1NhSW0rMWhDOWVyQ04wa3BD?=
- =?utf-8?B?T3BHVWlvUXptVThqQjVXc0pEZXAwVXVHNTZodXdoRzdDeFd6Ty80Tk5vNGRx?=
- =?utf-8?B?V2N5SXBnNHQ2RlYvM01yRFJPbEFGWXdCVnVZNGExRHlHQ2Rqd3k0MTdhVXZH?=
- =?utf-8?B?OEVaRnFBdEY3SnY1eDl6QUVWd0svU25XVzBQdFU0a0tIMHh1UXFkQk1mZjdK?=
- =?utf-8?B?VC9sZTZaenhaeVIvbXkzcjNUZUgyTHUvOEtLSVVpemo0OUpqZzNEdFdoTllk?=
- =?utf-8?B?c2RzNlgwT1ZDUXRRZWVEYWdHcVNKYVl1TDlhN3VWcDU3V0ZWK0w5SnJ0aEwx?=
- =?utf-8?B?T1BmRjVXL1kvTGFxd2VlU3hJZTNXbVVLWFd3QnlpcXlIZjE5KzQwTjRjdTNO?=
- =?utf-8?B?QWJzbnR2ZmZiTnNVWjR5U3JTZlQ2VlpFYjJDV3ZhaGtHZ0tYb2R2OC8yTHhD?=
- =?utf-8?B?MHNNaFRyM2U5N1dWcnNjT3FQblFMSzVpRGRrTVloNU40WElaUG9HNHZYbEVQ?=
- =?utf-8?B?VDZCR2ZlRW5oRjEyZ2pkenpzUmVic3BOYU9DampHVG1IOUlXd0tuSDVob0tu?=
- =?utf-8?B?N1l4VHp2dmpNcnZtQXdTczhCL1htdWpQYmRDRlh0NzVqQzlTOTdINk9OMjg1?=
- =?utf-8?B?QldGdGtYeUdGOEJUTi9qaUQxQlN4ZHJqRHZTanF0eVZvVXpvdzZqMldTSjlB?=
- =?utf-8?B?RzZSbExqeGo0RHY0R1l4MjVRb2hsQ25aUU90YVByZmVaWS9sWlVzeHNlRHRH?=
- =?utf-8?B?eVJDMllZdWw1YXoxaTNBVU9TRjRDdkNLNTF5REMyVFA3cVhyS2pqWE9wM1l5?=
- =?utf-8?B?OFVzV1Y5djI0d3VQMm51c05ZZml3aFdialBhWnpCejRTc3hOOWl0NHMxY0o3?=
- =?utf-8?B?aGZFeDlzVzF3RXU4L29ZYXRzdWFtTkN0Ujh1RFVJMVlscC9rUDlFQUlndnM2?=
- =?utf-8?B?QlFmcExEQm5jOWNnRzFYR3p1VVBZS2JnSE84SUxiRS8wbG5TR3Fna2pLZkxL?=
- =?utf-8?B?endvN2xpb0xoMHBTSHhDWnRmaVlCdm4xdkJpYmdBUDljUStiY3lmcEwrWjds?=
- =?utf-8?B?aHNNQkN4QkVlRW5nc28rdWJPOFRUMDIya1lBMm8xUlhqT2xvVHg0YnVocGJI?=
- =?utf-8?B?TGRzRmtqd3JQNEtESUxXTFhQdlM0YXl4Ly9tMGpScUZzcDdVK3dzTmNNNzlH?=
- =?utf-8?B?d3JZQXpBcnFLWXdPaFo0RkZvcG9wZ1FSNEE5VUVoSGxYWEJMdkJ4c09rRVVw?=
- =?utf-8?B?NFRtelErV0tjeVlIWXRQZmRzRjVJb2JFMThmUmRXdGFuT3pqVTFKc28zRHIy?=
- =?utf-8?B?OWdsNGZMeENqK290NzVtT2hBdGdFWjNFMU0rZjQxdURrdUJ3N3Bza3hsMTVB?=
- =?utf-8?B?eXhOdmllVjRMOFFlbmxrMVEwVks1d3A2YmZSMTZkMjZNUS9ucE9OVGtvZTAz?=
- =?utf-8?B?WjdBWGVWZ2Myd3NpNE00N0k5Um9nWVZwMDB5NGl1aWNQTFREL0J2ajBOSGF0?=
- =?utf-8?B?RFU5UW9NQ3lReXF3eTNQc2RGVEVPYll6dFFUSitBcVJsN3ZSVTIwS1FRV1ZT?=
- =?utf-8?B?cVFEOHdBankyTHNYK1VjK1pOY1llNnZzZndkNHBZei9mS2I1bnFPbUdwQU5O?=
- =?utf-8?B?RXYvWGxRbndIbmZIK2dhVFZaSGVmSUd0dlp2R2tKSFlYVHRsS2prcWVNQ3Fj?=
- =?utf-8?B?N3B5QjMvUVFUS2kzemsxMUJUZW9pWENlQTVkWHYyYnpnS0dqb1loeTRXMVRU?=
- =?utf-8?B?UnNFdklWVVZhV0dvemplblY5YUJMbUgvK3BGUHRxQit0dWNWZkZWNFd2dnI4?=
- =?utf-8?B?RFVuRnVMUzZSd3paWWpiUDBYbi9OQUI2cWMyZmxQeXJ3Z2xMY2IrRnA2cW1x?=
- =?utf-8?B?aFlyZEhJTFBOMXNQZW1BSWNhWm83eGlwOEF6eFhsT0s0SzU0aHpYQjNjSi8x?=
- =?utf-8?B?bDBnUXlDRVY5bitsSVlUR0pSbUlBVXIvY2RKY3FJM2g1bkNtQkVHcXNOOEgr?=
- =?utf-8?B?MkhUV0NYNVEzdXJvaHlpT0dkb3VBRUdUdW9QUTA3akN5OEcwczI5QTdQYk5r?=
- =?utf-8?B?bWdHZGZDTmpGeEdia3Yya3E1Z2orbWxpUU8zaUk5QlpEa25PdnJnb0dzMzBw?=
- =?utf-8?B?OW8zUVBqQ3pwUm9FQUY2blU5RFAwcTFscDB3andIU0E3bm9BbnlJUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a554acf-ae9a-4b99-9172-08df5ab97611
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:41:10.9468
+	OVrjtPPAxDkPhNRM62ZDCOioY1pcweY1VwtBR0UJRPOyvZkky4aAQozTKMg9zGpVsvW5jL4shoYeQkQiW/QI7sd4VrQVfbnZVFbL2eb6dBSLN50UEWXowwxub2/tyU77jxwRHobnlTAh8if7pnOegETsW6IKr/dtR6mLGgY6rMmXJXG6hKzIiQXJHHr2SWFGjYIPwWoy0Kgw8LOXuVlpnLJuI1+icJrhZlqbfzwXVuduQyV6OQfStN0RzpclF5ilchMEclatwrejgOJQLkEUzmVI2ME7mP/D6gj8tKJHricP+IDrhDeDP2wRQZz7t7qw/QjkQdk6xpSsbHlMxZJpiFnNelAZAqg8aoEASjI5pVZJG133TILOhTT0Z8K2/VPc9ecNgrXmwtZ2Vw/nJl9sZJ7pVZEiAR7ZXSj7dCRwE2R5BMEGQR3ATFlDASIbaOOv
+X-Exchange-RoutingPolicyChecked:
+	YcwjLNADGvWPRe2Dif90OmJ1Xnw5T0as0RBuub6DGwzr+lRa/7tovV3KRfugw2hnaeqG4szmNlVFPVBJy0F0KvtFZ5gejugG0AfUwEFeYLoHXCU0yihbJhnLVt0cHImCsgKPMXj/rbjWobI51CEBtRd54OZTSuUaiphG0w+tNuxAp+hvQjIsXVTXK9hFPTOcoiGJ9Fynnu2DGXnLNcsyjZEPbVCTh5Ewj/C0E1UVVa6dF8W6sunvHvJ3SZ33BEV8dylBdJ9acuRqjpDvSWE0NSJWSmh8lEIo/U4bBhINnvGZAfeC0kb/Namrh1FUIyJ8SC2bdfSAt7Y/+YEphYqCeQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:16:12.9030
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 87lf6Wg7JdZYPKtxqS/PJa2mO9ygE9KoemEie7EKcsJi2RHIs4ab+dTQjI1nkRolNj5Z7VM4o0t2+J3DFVdftw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9139
+X-MS-Exchange-CrossTenant-Network-Message-Id: f5d1d22b-9446-4b5e-853f-08df5abe5b2d
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000F4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR10MB5543
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX87T2q9C9PeFB
+ nRZKKjJG3aUIS0NedSClGSQD0e8eZ/dG9EUjmhyiLrEtSIgA/hsBpWr20vr9fl9Oqz4DFeGHuEB
+ taTIzhO7VxDOM/rYGPYz8kEaJlYEDoo=
+X-Authority-Analysis: v=2.4 cv=DfqCOftW c=1 sm=1 tr=0 ts=6b2159c4 cx=c_pps
+ a=CgODY3tvNtn0KPtxrBvszw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8 a=e6AyQHOH7XVa9YXDk74A:9
+X-Proofpoint-ORIG-GUID: pBkBTVz4QraSNJT8Ib2935b4PVxsPcKF
+X-Proofpoint-GUID: pBkBTVz4QraSNJT8Ib2935b4PVxsPcKF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX2C0PdNREVMZi
+ ZAxx6ymlUCR1eAs0gaoHfCu1h6jaMcpPe0F9q2ojDIYrq+g7Aob/NJuMg77aSx1x3zPNqc687Y2
+ JQSVK46LHYU0YeY20hd2cG3dUkh3tokkdCLvjf+CCgkGH3EQNa7xhItWFR3Ugfx0CNPaZ3P6UrS
+ 1QQfbrkQiseB1pCP3b+AwBtAdoE7ZQo8uTqr/tFBDZZPkAMrpv9+YYfHXMlZmt8DAbc2N0UvBBk
+ 70goLhrFZyqETBtoLZxTXVulJb8K+5vgFQDJxu6BBnkrLQD9CWt4BU3G9pAYz1eyZZS9DxRpQMD
+ NxsYlBXSgtUG8zXobL0Gsi1WV9jVHC9Za3ocRcMK2CO4givJzbG0x2ADew3h3Q5ZanZJEnOuydA
+ 61Rp3UZ6EEilVRvOIlumZ9NoWXLr7D37xRAL6BJWpweTyAYi8k46t5GAq/wCqX6RoFYc6WT/3kj
+ imN6GyMNPo+KFkY97yw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ clxscore=1015 phishscore=0 spamscore=0 priorityscore=1501 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150060
 
+The ppc3_mapping_table duplicates the dev_idx mapping already provided
+by ppc3_tas2781_mapping_table, so the branch selecting it for
+PPC3_VERSION_BASE <= ppcver < PPC3_VERSION_TAS2781_BASIC_MIN is dead
+weight. Drop the table and merge the range into the existing
+ppc3_tas2781_mapping_table path.
 
+No functional change intended.
 
-On 12/15/26 18:21, Liao, Bard wrote:
-> [Some people who received this message don't often get email from bard.liao@intel.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
->> -----Original Message-----
->> From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->> Sent: Tuesday, November 24, 2026 4:48 PM
->> To: vkoul@kernel.org
->> Cc: yung-chuan.liao@linux.intel.com; pierre-louis.bossart@linux.dev;
->> Basavaraj.Hiregoudar@amd.com; Sunil-kumar.Dommati@amd.com;
->> venkataprasad.potturu@amd.com; Syed.SabaKareem@amd.com;
->> Mario.Limonciello@amd.com; Richard.Gong@amd.com; Poojitha.N@amd.com;
->> lee@kernel.org; linux-sound@vger.kernel.org; linux-kernel@vger.kernel.org;
->> Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->> Subject: [PATCH v9 10/24] soundwire: amd: cache ping slave status to avoid
->> spurious disconnect on timeout
->>
->> amd_sdw_read_ping_status() returned 0 on a PING command timeout.
->> This was indistinguishable from a valid "no peripherals attached"
->> response, causing sdw_show_ping_status() to log a spurious disconnect
->> warning even when devices were actually present.
->>
->> Add ping_slave_stat to struct amd_sdw_manager to cache the slave_stat
->> from the last successful ping response. On timeout, the cached value is
->> returned instead of 0, so sdw_show_ping_status() sees the last known
->> good state. The timeout itself is still reported via
->> dev_err() - the cache does not suppress the error.
-> The only user of .read_ping_status is sdw_show_ping_status(). Codec
-> drivers call it when they time out waiting for the Peripheral
-> initialization, to report what is actually seen on the bus at that
-> point. Returning the last known good value on a PING timeout makes it
-> print a valid looking status that is not current, which hides the
-> problem this helper is meant to expose.
->
-> If the manager cannot even get a PING response, I don't think "no
-> peripherals attached" is a spurious warning, it is a reasonable
-> summary of the situation. I'd prefer to keep returning 0 on timeout.
-> In any case, this changes a debug message only and doesn't fix a
-> functional bug, so I don't think it needs a Fixes tag.
-The specific scenario this patch addresses is AMD_SDW_CLK_STOP_MODE.
-In this mode the SoundWire clock is stopped but peripherals remain
-attached and retain their register state.  PING commands time out
-because the bus clock is off, not because peripherals are absent.
-The cached value from before the clock stop accurately represents the
-current topology — the peripherals have not left the bus.  In this
-context "no peripherals attached" is a spurious warning, not a
-reasonable summary of the situation.
+Signed-off-by: Shenghao Ding <shenghao-ding@ti.com>
+---
+ sound/soc/codecs/tas2781-fmwlib.c | 21 +--------------------
+ 1 file changed, 1 insertion(+), 20 deletions(-)
 
-The concern about returning stale data is addressed for POWER_OFF_MODE.
-In that path the bus is fully torn down and peripherals lose all state;
-the patch explicitly resets ping_slave_stat to U32_MAX before any
-failable resume step, so a timeout there correctly returns 0.  The
-cache is preserved only across CLK_STOP_MODE where the topology is
-unchanged.
-
-The timeout is not suppressed; dev_err() still fires for the PING
-failure.  The reader sees both messages — the timeout and the last
-known peripheral state — which together give a clearer picture than
-"PING timed out" followed by "no peripherals attached" when peripherals
-have never left the bus.
-
-Acknowledged on the Fixes tag — will drop it in the next revision.
->> ping_slave_stat is initialised to U32_MAX in probe and reset to
->> U32_MAX under msg_lock before any failable step in the POWER_OFF_MODE
->> resume path, so a partially-failed resume cannot leave stale
->> pre-suspend data behind for a subsequent ping timeout to report.
->>
->> Fixes: d8f48fbdfd9a ("soundwire: amd: Add support for AMD Manager driver")
->> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->> ---
->>   drivers/soundwire/amd_manager.c   | 18 +++++++++++++++++-
->>   include/linux/soundwire/sdw_amd.h |  4 ++++
->>   2 files changed, 21 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/soundwire/amd_manager.c
->> b/drivers/soundwire/amd_manager.c
->> index 18ddd489ad13..7b1aa2a87a32 100644
->> --- a/drivers/soundwire/amd_manager.c
->> +++ b/drivers/soundwire/amd_manager.c
->> @@ -549,6 +549,9 @@ static void
->> amd_sdw_read_and_process_ping_status(struct amd_sdw_manager *amd_man
->>                mutex_unlock(&amd_manager->bus.msg_lock);
->>                return;
->>        }
->> +     amd_manager->ping_slave_stat =
->> +             FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response) |
->> +             (FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response) <<
->> 8);
->>        mutex_unlock(&amd_manager->bus.msg_lock);
->>        amd_sdw_process_ping_status(response, amd_manager);
->>   }
->> @@ -560,11 +563,12 @@ static u32 amd_sdw_read_ping_status(struct sdw_bus
->> *bus)
->>        u32 slave_stat;
->>
->>        if (amd_sdw_send_cmd_get_resp(amd_manager, 0, 0, &response))
->> -             return 0;
->> +             return amd_manager->ping_slave_stat == U32_MAX ? 0 :
->> amd_manager->ping_slave_stat;
->>        /* slave status from ping response */
->>        slave_stat = FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response);
->>        slave_stat |= FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response)
->> << 8;
->>        dev_dbg(amd_manager->dev, "slave_stat:0x%x\n", slave_stat);
->> +     amd_manager->ping_slave_stat = slave_stat;
->>        return slave_stat;
->>   }
->>
->> @@ -1182,6 +1186,7 @@ static int amd_sdw_manager_probe(struct
->> platform_device *pdev)
->>                dev_err(dev, "mmio not found\n");
->>                return -ENOMEM;
->>        }
->> +     amd_manager->ping_slave_stat = U32_MAX;
->>        amd_manager->instance = pdata->instance;
->>        amd_manager->mmio = amd_manager->acp_mmio +
->>                            (amd_manager->instance *
->> SDW_MANAGER_REG_OFFSET);
->> @@ -1534,6 +1539,17 @@ static int __maybe_unused
->> amd_resume_runtime(struct device *dev)
->>                        amd_sdw_oe_ctrl(amd_manager, true);
->>                }
->>                writel(0x00, amd_manager->acp_mmio +
->> ACP_SW_WAKE_EN(amd_manager->instance));
->> +             /*
->> +              * POWER_OFF_MODE tears the bus down completely;
->> invalidate the
->> +              * cached ping status before any failable step so that a
->> +              * partially-failed resume leaves the first post-resume ping
->> +              * timeout returning 0 rather than stale pre-suspend data.
->> +              * CLK_STOP_MODE leaves peripherals attached, so the cache
->> +              * remains valid there.
->> +              */
->> +             mutex_lock(&amd_manager->bus.msg_lock);
->> +             amd_manager->ping_slave_stat = U32_MAX;
->> +             mutex_unlock(&amd_manager->bus.msg_lock);
->>                if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
->>                        ret = amd_sdw_host_wake_enable(amd_manager,
->> false);
->>                        if (ret)
->> diff --git a/include/linux/soundwire/sdw_amd.h
->> b/include/linux/soundwire/sdw_amd.h
->> index c8bd8e1a4771..bf97c790c669 100644
->> --- a/include/linux/soundwire/sdw_amd.h
->> +++ b/include/linux/soundwire/sdw_amd.h
->> @@ -82,6 +82,9 @@ struct sdw_amd_dai_runtime {
->>    *   only OE was disabled; in the latter case amd_resume_runtime() restores
->>    *   OE only, leaving keeper and schmen untouched.
->>    * @power_mode_mask: flag interprets amd SoundWire manager power mode
->> + * @ping_slave_stat: cached slave status from the last ping
->> + *                transaction that returned a response;
->> + *                initialised to U32_MAX ("no valid reading yet")
->>    * @dai_runtime_array: dai runtime array
->>    */
->>   struct amd_sdw_manager {
->> @@ -111,6 +114,7 @@ struct amd_sdw_manager {
->>        u32 wake_en_mask;
->>        u32 power_mode_mask;
->>        u32 acp_rev;
->> +     u32 ping_slave_stat;
->>        bool clk_stopped;
->>        bool pad_fully_torn_down;
->>
->> --
->> 2.53.0
->>
+diff --git a/sound/soc/codecs/tas2781-fmwlib.c b/sound/soc/codecs/tas2781-fmwlib.c
+index ede0ecaed002..81a78581406e 100644
+--- a/sound/soc/codecs/tas2781-fmwlib.c
++++ b/sound/soc/codecs/tas2781-fmwlib.c
+@@ -138,22 +138,6 @@ static const struct blktyp_devidx_map ppc3_tas2781_mapping_table[] = {
+ 	{ POST_SOFTWARE_RESET_DEVICE_D, 0xC4 },
+ };
+ 
+-static const struct blktyp_devidx_map ppc3_mapping_table[] = {
+-	{ MAIN_ALL_DEVICES_1X, 0x80 },
+-	{ MAIN_DEVICE_A_1X, 0x81 },
+-	{ COEFF_DEVICE_A_1X, 0xC1 },
+-	{ PRE_DEVICE_A_1X, 0xC1 },
+-	{ MAIN_DEVICE_B_1X, 0x82 },
+-	{ COEFF_DEVICE_B_1X, 0xC2 },
+-	{ PRE_DEVICE_B_1X, 0xC2 },
+-	{ MAIN_DEVICE_C_1X, 0x83 },
+-	{ COEFF_DEVICE_C_1X, 0xC3 },
+-	{ PRE_DEVICE_C_1X, 0xC3 },
+-	{ MAIN_DEVICE_D_1X, 0x84 },
+-	{ COEFF_DEVICE_D_1X, 0xC4 },
+-	{ PRE_DEVICE_D_1X, 0xC4 },
+-};
+-
+ static const struct blktyp_devidx_map non_ppc3_mapping_table[] = {
+ 	{ MAIN_ALL_DEVICES, 0x80 },
+ 	{ MAIN_DEVICE_A, 0x81 },
+@@ -434,12 +418,9 @@ static unsigned char map_dev_idx(struct tasdevice_fw *tas_fmw,
+ 	int i, n = ARRAY_SIZE(non_ppc3_mapping_table);
+ 	unsigned char dev_idx = 0;
+ 
+-	if (fw_fixed_hdr->ppcver >= PPC3_VERSION_TAS2781_BASIC_MIN) {
++	if (fw_fixed_hdr->ppcver >= PPC3_VERSION_BASE) {
+ 		p = (struct blktyp_devidx_map *)ppc3_tas2781_mapping_table;
+ 		n = ARRAY_SIZE(ppc3_tas2781_mapping_table);
+-	} else if (fw_fixed_hdr->ppcver >= PPC3_VERSION_BASE) {
+-		p = (struct blktyp_devidx_map *)ppc3_mapping_table;
+-		n = ARRAY_SIZE(ppc3_mapping_table);
+ 	}
+ 
+ 	for (i = 0; i < n; i++) {
+-- 
+2.55.0
 
