@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324652;
-	b=Wylmv2/i8IkHB4O4P2aQzGyz/tQ52OgrcUdTAtKgsUgtw83q/uIDKRqQm/pGTJQINpHe
-	 WKNHp/3b2URsXd8pAoeq6tm0F8wqdAwHOg6rPI+FL1yOnuugnmArulWfM0ywzve/KO7nw
-	 DYnDvp9Q2MK7J/6nX4Ey6G7lYdqRD1BeifDmZtF6CEfKap2u3MSpKw0KY4ydqRVvu+O8q
-	 QxRYgFXNbz15uzAna1zomYBMfofgxTgr18x2rnr0etQCpInQHYkRcsPDUwPFvCP4neYjm
-	 zQbaRuGzqDPAWVAudcnuCsvYj1w9FAQNEfkYONsNVUIQ//zJoXbu6sjAPBubl7bGLqQ==
+	t=1797324646;
+	b=yweebOUj9Za3ITYXdI/M0wV9RgceTsVDN3ulGoycT47WBnBxMEkihDCgVirJRRQHcFPX
+	 RDF7S1LrOmpoiNPb/UrH8j8iG/abqGuHv+rE8aGvrGox6Jl2Pa/l44aZqspx6grQjwyU1
+	 m/nl7ZSIxhhppiVTZOY9nRq1HLFDUlUQNXd7MvzglUJAyMLxX36RIdcuozJXkpMxeCAtt
+	 ERe3aPIozVOUEXLqfQCWXO6AJWFr7CsVzWalq7e42PtPS9w1nwvsftYE+iHDLQQExoVkt
+	 7bPYTzRceNjtmTjnAhC3/mm3oNnw1h3AdiXF1M7kndWjcPjHJciUlQ+B3fSqZdh2acg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324646;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=ETyxEGANaqJcShPs0zRLMjVkM4uEwhpF+IVK4dlKTa0=;
-	b=PDTXAPOweup9qvCjQif5i8l18Zr5hLjgp9TGnqSoHPqC2BY7rpH1GsmRjeYM3gPH+0LK
-	 I7pTaS+wPZvJhl2si/u18UE7b8WrpbqXMgFrpHmdLSdX7/gDOKe+Vx2J67ek8cSeRa6Qq
-	 o4pCRsDliiyZp649pFRpZuqzL1C2jtZTBjermoBf6bR8XoFox/OBc32wYL/UmZ6qb3C30
-	 98IsgrGkTtI+vLFpvdrIKegnme3rgfyXQ62wxxKL0VaCX0S/sc8YuYMHWcoviYfTer0bN
-	 TzQO1JyKMC+Lc5I5/AEnZZ0qgcqQ3nXhtkJNkz6nGRxW4tTQGBr+yaU7Bqqpgfe6N5w==
+	bh=OHlmHsQyZZP+cOt1qLiOfBnXvPlQ3QOXJOxsJVmGBYA=;
+	b=TgJJ60z+t91+djVNJj9nkG4rqEfda0CLcyojdsALJAHc8Y8pAPefbFTxIotKxEFcdvQc
+	 echUambHGXTdVRoD/7S003GEc06jZCyGwRvySKPhK9OhLiDr64y/REJw+d9JGrtcBPAso
+	 XzU+CQFUiRlFv+Qdkmd1mLuH99eAhAICOvx+NP4zHijOb0jqhiYLCmQgHH1i4hL1jnEq4
+	 38Tf8rTB/Il//BUmaYlo9EBDEgmRcqL+prcX7JxwJMKA6DphizF2ChLsuANEqfJib/27I
+	 5UvsrdEpgxhFPxjusDnLJHLQ8twGsYjXyq30/XJ6kAktkOZIljIVjtLP5DGUudmHVgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRRVfS2V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD7dJnSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9396E606A32F;
-	Tue, 15 Dec 2026 08:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C753606A31D;
+	Tue, 15 Dec 2026 08:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRRVfS2V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04751F01564;
-	Tue, 15 Dec 2026 08:50:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD7dJnSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A231F01566;
+	Tue, 15 Dec 2026 08:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324652;
-	bh=ETyxEGANaqJcShPs0zRLMjVkM4uEwhpF+IVK4dlKTa0=;
+	s=k20260515; t=1797324646;
+	bh=OHlmHsQyZZP+cOt1qLiOfBnXvPlQ3QOXJOxsJVmGBYA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IRRVfS2VhvDIiKPjWqrZFIpQze9qQochp4Fm+jAGwsNn8PFXtO/CgVWmYabNOlJDX
-	 9SZXT2CzHnbzrOugBvBs+4tsQJBFgWjwCwqfQ5wg/5jEkWAiYlzK6LV2nkJ1X/P+Qi
-	 k4d9FUiFvRB65FheMu2Tz5F4e/OeXKm7D2/1q3F5seZiODVD1EYN4HdL6QhTpcEJLF
-	 lekRg6k9TlZ/F6FfRZDb7Y3667jciTi1kNmfEcQ/9J6CfeY/VybsCcqI33Fes2AWZg
-	 ja5c8/9l+HjWTIHXcyo3sDgmGmx81goHUvyI1ZwJW670SRygMi59BoW/fts2W08yhL
-	 D7JVwlT0B7/+g==
+	b=AD7dJnSR8aVuf6n3Wz7cieO3UuRFzvF1gLDKA7BMRcRmubtMDhtFwU+dqHMLtzRam
+	 o7YFMyA7JMAaSm0L+kGtEDCB8tPXxezTXIpb3gkGjrbsnEESrGB4zvaO/uqw0JSaE2
+	 99ypzlIf+w7c9E+Fjw/e3I6ZK604ENgW4+s1BDBcPSybjeYa9a1RuzJHFq+ZaISuSq
+	 XMu83hXAefirkAcYSUsbhpFCeWjRJi7brrGCNAgDic0oTB2l2Wd1JyOYTFYtn9gHHg
+	 ph5cWSParwl0478AOCWitY07O5R+iumJP0shfvuJu82TvNjvju5RLMb2uIx9IilgwW
+	 ir7ThfSfyKs7w==
 From: Vinod Koul <vkoul@kernel.org>
-To: linux-sound@vger.kernel.org, 
- Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: vinod.koul@linaro.org, linux-kernel@vger.kernel.org, 
- pierre-louis.bossart@linux.dev, peter.ujfalusi@linux.intel.com, 
- bard.liao@intel.com
-In-Reply-To: <20261210055627.3908502-1-yung-chuan.liao@linux.intel.com>
-References: <20261210055627.3908502-1-yung-chuan.liao@linux.intel.com>
-Subject: Re: [PATCH] soundwire: dmi-quirks: Add remap quirk for HP OMEN 16
- board 8A4D
-Message-Id: <179732464946.204293.16494462643342792158.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 14:20:49 +0530
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, linux-arm-msm@vger.kernel.org, 
+ linux-sound@vger.kernel.org, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Srinivas Kandagatla <srini@kernel.org>
+In-Reply-To: <20261127162402.3074271-1-lee@kernel.org>
+References: <20261127162402.3074271-1-lee@kernel.org>
+Subject: Re: [PATCH v4 0/4] soundwire: qcom: Fix teardown, clock, IRQ mask,
+ and broadcast races
+Message-Id: <179732464350.204293.1669124790197462343.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 14:20:43 +0530
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,22 +67,29 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Thu, 10 Dec 2026 13:56:27 +0800, Bard Liao wrote:
-> The HP OMEN Gaming Laptop 16-k0001sa (board 8A4D) has the same incorrect
-> ACPI description as the HP Omen 16-k0005TX: the BIOS declares a rt711
-> on link0 and link1, while the hardware actually has a rt711-sdca on
-> link0 and a rt1316 on link3.
+On Fri, 27 Nov 2026 16:23:40 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> The existing hp_omen_16 remap matches on DMI product name "OMEN by HP
-> Gaming Laptop 16", but this model reports "OMEN by HP Gaming Laptop",
-> so the remap is not applied and neither codec is bound to an ACPI node.
+> This v4 series contains the remaining four Qualcomm SoundWire fixes
+> from v3, rebased onto soundwire/next now that patches 01-06 have been
+> applied and multi-master support has landed.
+> 
+> v3 => v4:
+>  - Drop patches 01-06 which have been applied to soundwire/next.
+>  - Rebase the remaining four Qualcomm patches onto soundwire/next with multi-master and MMIO support.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soundwire: dmi-quirks: Add remap quirk for HP OMEN 16 board 8A4D
-      commit: ecf6182f815ea328d89d31a0c918b0f0165bf6f5
+[1/4] soundwire: qcom: Disable runtime PM and avoid clock underflow in qcom_swrm_remove()
+      commit: 666034b20ec22b247fe838ad145e8e4503225673
+[2/4] soundwire: qcom: Check clk_prepare_enable() return value
+      commit: 3a872d6a6e6c1b12954238eafbb77f6ed1be479c
+[3/4] soundwire: qcom: Serialise ctrl->intr_mask updates
+      commit: 145d6af786606431ac7cd56decfe216e7845f775
+[4/4] soundwire: qcom: Prevent stale broadcast IRQ from completing subsequent command
+      commit: 2fcec22ffc5c2dbc8e9f0bef465c31d33f54ee70
 
 Best regards,
 -- 
