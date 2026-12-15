@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318879;
-	b=5fTOXmHVv+tFdy9NDIexr/rp2y5K56UZ9JojUw2EGheq8YsSGur0X26vz/2OAUAfyRkc
-	 mdq2NEJUxlJAQHMVatBhhkPOFIOi+eT2+jzmqHs2FdbjNOnkpBrVavzkI/K9mVUyJCgop
-	 +SDrKSPmUrWIc8t0aPre66iqbu31VcrA7X6gUFuS+CnuSeS5tp1EkWZfFzaG3/BZ1PEz5
-	 /TeSQ/E0QsXqKmhBOW0bwDpo25pNUrCXZN/ILGlwY27elvHS7fhovYXhqIiZeig3E8bY3
-	 NtrMV7VhFfKx6TULCcKgeTqRg0DFQq72Eit3OjpRHedG0P/qUhtE/M3TpyfmKxOm45A==
+	t=1797321279;
+	b=HzHn0ZNQDl+f+swjlj9YJXUdriBWw/4JO8j4VgUPxcvf3SvI4EBshQiTQjHiWkE42eWo
+	 Ed/cgWwh18jKuAoKsoadJWPvg7ZlEx6Qp0tNJaB1Gkbj61jMWBr1zVlh/nFwUgiMqSbZa
+	 1BGCvZDQsgqgyTyvSEDxRN9uJphQGSpPkWM+N1CdFAHh4BUCAAmlGNF6XspY1iVB2ucja
+	 RTxdz9oeb4hYb2LlrTqLRGFiz1qxB/OueEvx5gF5nEToTeuqA71o0dLG2i5UtRjIpyfIT
+	 7k7Urx7YcdPKWfOKoqjNxtvJzAs+A0IO/3FQ3vY8SbM0+su5WoI70e/RFyycoswvoXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318879;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iBI3cPANOabwokZ1gAhQVlwNlNh6ahJzUldp7qAy8hk=;
-	b=gwPlK8Aail04yPTBq0bZcw3w2tFZ/yqO8xnUMmY1tSmAYSQY1wRTNGPUJ8I2RyCY2rQs
-	 vZfTj2uy10ZjZfzYOFWcZCSbqzIhgm5B4tVRhWmbEPCjFKmVMsGWIIATelTpwNINVswcX
-	 GGPS53hMA5nO9ZmLPA1rKHlOBw8FKK6buOF4c2XmkcxS6bcPTDrn8+nMDbFRZRTIozFSs
-	 bnnNI47aGpKw+bgqD4XEAecuhe2BFi7ugXBlWZU4Y7FEZ5oP9t0CSqdWsS0KxeaJVoVuq
-	 wn/17zKMdmGkfuT0wUCV2nq0HQ4ws4tyu915CJVijYHOoN72gpJ/CpbYUaGu8eLcaAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321279;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
+	b=gUAUyo1xXWhCDu5jL1f5h39GPHNk450CTNFDEjX69j5JX8dTSnR7d7CdeUCCM7mIcmSO
+	 sHIUHbI5rjN6elshH4U/0ZoBp1JzKZHytzo9vVW32RduXSamWqkJsH+IAkCN+wKRFMK9O
+	 6iScKUkHOSg+cn7mgZbz9uIFNh7JDKTtn3Il/dX/GjP3QRzv6frMbMg0tf8BmMVRW7FYW
+	 6AUAj6e8luHog1JnTl2l9OW1IulWFMAcceqSrBkoiOBdoTZ1YtQuLBGM3y9Om3fsZuoxU
+	 8cRmj7fDIO00escXC5TUgUetJb0V6DGksWbB2m2nK5WhHLB8pwtC3sNPqfkjjUr268w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNj8vYDz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VsY54rKl;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A28606A31F
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 07:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57616606A338;
+	Tue, 15 Dec 2026 07:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57616606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNj8vYDz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02171F00936;
-	Tue, 15 Dec 2026 07:14:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318878;
-	bh=iBI3cPANOabwokZ1gAhQVlwNlNh6ahJzUldp7qAy8hk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dNj8vYDzrb8dmDo5OARKZ7pdFGBKJ/ZgTM4fjqSd0ff4IQUEdwyQ8jsdCyH9odNQv
-	 XFTFcyWPqicuuk7aw+cfCUobMt+bXYbY2pbnXYOALOTF1uwGdtd6BQl3r1OCD3qexM
-	 x3RVODeDSVKjGfK8dwMsDrUStYQ14vyik7M2m7a5ND8Kp6fW6G/18Jp2HSzHDXgr/U
-	 S1TQxcDrOQdLlVomrYh5xGv+TxXe9XMYqTixu16zlOcrLCM9FcPQYILeYgWCIQdHCb
-	 KoIi94kbgXpBjjVgbWC9D28xI8SGBCmcUWdeQeF4mjDtToKPTJxCzrj5o7xUTdQb1j
-	 JEq1cCsH5yHFQ==
-Message-ID: <sashiko-outbox-270116@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: amd: acp63: add RT721 SoundWire machine
-Reply-To: sashiko-reviews@lists.linux.dev
-To: sravisar@amd.com
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261215070644.2292841-1-sravisar@amd.com>
-References: <20261215070644.2292841-1-sravisar@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VsY54rKl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797321273;
+	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VsY54rKlyrw76+R2ZdGN7/Wu7kFGsMZzxk5hz9cSCa+/ZcuxRSOiGCvCNLAvTB4m1
+	 5HJV+qlnEbXGHuNabUyGi1svFiYoZCmI3bJCwdFhpDlgxSwaQeyH3C3ZRmgjHMs32v
+	 c8IXVs0gOCtucwMycZdQULMf5/UlU7k1VtESLUas=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D9EA3C25; Tue, 15 Dec 2026 15:54:30 +0800
+X-QQ-mid: xmsmtpt1797321270tavabc3wn
+Message-ID: <tencent_D78047358EF06709B2112C4E8744540AFB05@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJBLQ0tRJQeJWxs8j2H6Lf6Y80JcW+d6e4LKYZizn4P+KDd53IKw
+	 ZxwFJOGEbFY/y/FPVucWSCDOyr+mW3j+SWgF0bxCFVk7KAIUB5h2IyJGsRhRLj3a67giuqpgsIpH
+	 Ju03Of2ozub1wMA50WK6ITJVRLPzv2QqPHbgdwxnRT4xzX3idy75ebq7skjlrBsaQ0i5PqbiD4/X
+	 1HlVEX0U2Lhy/ZiZN0PZ5e2E3GnHCdHa8yLYGzwS6rVBTlHwE2HriWuppZqMrjTrTA2116xN6AHc
+	 mZmzqrkwnEuINpBj+vDDZO2yncG+/TbZBdCSpDUl/g8ysNqAk+/F8OTAsAIsvrav6UrXDACi3R4o
+	 bsFLs9Olzxy15INusaf7SnIRy//IYSYcTrztX+jTXefDZ8HUUvUxr73f/qVLOUx7rILE0gkhph8d
+	 ThyV2WecqVAEsaxZA0lQ0xerLMxFLvCX2R1vhfwKmh6ZhWHYuzcVFXT7GEhly+cwnIOMkmF2VP73
+	 1jb6WBv1eCa1Vf7F0n5hTh+Om07/TotH+KjDGOFAtQj2T/uJTLsfnDZspmo8i/TCANlWokmb2srv
+	 Xu2/KW0E+Idu0om/J55F9OXUcKcO+coScNM1IdlMY3YzbUMSij+qRnUImfS/q9VBWcyxXky+CIQG
+	 00FUAPGE3n0FcO43jD+4u+15t0Vh50oD1CmVC582T+rJXkClSc/o/KExnUeYivP3UPAaVGwda6Gw
+	 Y87g2wcAUa2UNZ4QAdc+9awzdzFvz7bhRXxD68///2ou67r4SY7ZqJ1Vf5IEha8gMseW8CcWH1pq
+	 nZSjw013lQvIQkV3NQkmfnMTo4vbBXr5vOyUEkjsxAAWuZo8JbOekEc85Uhd5ZrXmVMUBFmrZIuF
+	 9CxP+0Oh/O1x5trY0LbBD+ADFNt5tEqi8H+fgD/a/Pk24IYqQPCiSrx8Oe/suno3wTxndntni0If
+	 ccEgBNYuIA/wc1EC0jmIJNEtD8hyIykGzn1zC1Rq785n6XDUaXMi/6e6/QBMmq3nBPmdszK+sK1a
+	 rc9yy+gtfEd4O+h1cJ/OIhqpOlVMk/SVeRvlJDnFri+T8UbX24ARRfuqIS/xqyuoFcZJDipuAg5y
+	 lWW6yEMblUDywgs08jgWNqsCadeuuQWnj5Gy3L
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ASoC: amd: yc: free the parent IRQ before removing children
+Date: Tue, 15 Dec 2026 07:54:27 +0000
+X-OQ-MSGID: <20261215075427.2500218-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179727106616.34690.17902930593799479153.b4-review@b4>
+References: <179727106616.34690.17902930593799479153.b4-review@b4>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,57 +88,75 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:14:38 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: amd: acp: SND_SOC_AMD_LEGACY_SDW_MACH omits
-  SND_SOC_RT721_SDCA_SDW
---
+snd_acp6x_remove() unregisters the PDM child devices before
+acp6x_deinit() disables the interrupt sources, and the managed IRQ is
+released only later by devres_release_all(). An IRQ in that window
+reaches acp6x_irq_handler(), which reads the child drvdata through
+adata->pdev[0] as the teardown frees the data and clears the drvdata.
 
-commit 9641631e7dd36a645d52087cf7ccbfcbf29682af
-Author: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+Request the IRQ with request_irq() instead of devm_request_irq() and
+release it with free_irq() in remove before unregistering the children.
+acp6x_disable_interrupts() turns the enables off before clearing the
+status and reads the status back, so the posted writes have reached the
+device when free_irq() detaches the handler. Clearing the status after
+the enables are off removes any PDM bit latched while the DMA was still
+active, and free_irq() waits for in-flight handlers, so the teardown
+cannot race with a handler. acp6x_deinit() only polls MMIO and does not
+need the IRQ.
 
-ASoC: amd: acp63: add RT721 SoundWire machine
+Fixes: cc0deaa2dc7300bb33e44e52cde0b6947a5d3a5d ("ASoC: amd: add acp6x irq handler")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+ sound/soc/amd/yc/pci-acp6x.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-This commit adds an ACPI match entry for ACP6.3 platforms with a single
-RT721 SDCA codec on SoundWire link 0, using the amd_sdw machine driver.
+Changes in v2
+- Use request_irq() and free_irq(), as suggested by Mark Brown.
+- Mask interrupt sources before clearing the status and read back
+  the status register to flush posted MMIO writes.
 
-> diff --git a/sound/soc/amd/acp/amd-acp63-acpi-match.c b/sound/soc/amd/acp=
-/amd-acp63-acpi-match.c
-> index 4f448c711c2cb..5dd257fbe54d3 100644
-> --- a/sound/soc/amd/acp/amd-acp63-acpi-match.c
-> +++ b/sound/soc/amd/acp/amd-acp63-acpi-match.c
+v1: https://lore.kernel.org/r/tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com
 
-[ ... ]
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index baf2bae..59b81ad 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -76,10 +76,11 @@ static void acp6x_enable_interrupts(void __iomem *acp_base)
+ 
+ static void acp6x_disable_interrupts(void __iomem *acp_base)
+ {
++	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
++	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
+ 	acp6x_writel(ACP_EXT_INTR_STAT_CLEAR_MASK, acp_base +
+ 		     ACP_EXTERNAL_INTR_STAT);
+-	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
+-	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
++	acp6x_readl(acp_base + ACP_EXTERNAL_INTR_STAT);
+ }
+ 
+ static int acp6x_init(void __iomem *acp_base)
+@@ -260,8 +261,8 @@ static int snd_acp6x_probe(struct pci_dev *pci,
+ 		}
+ 		break;
+ 	}
+-	ret = devm_request_irq(&pci->dev, pci->irq, acp6x_irq_handler,
+-			       irqflags, "ACP_PCI_IRQ", adata);
++	ret = request_irq(pci->irq, acp6x_irq_handler, irqflags,
++			  "ACP_PCI_IRQ", adata);
+ 	if (ret) {
+ 		dev_err(&pci->dev, "ACP PCI IRQ request failed\n");
+ 		goto unregister_devs;
+@@ -355,6 +356,8 @@ static void snd_acp6x_remove(struct pci_dev *pci)
+ 	int ret, index;
+ 
+ 	adata = pci_get_drvdata(pci);
++	acp6x_disable_interrupts(adata->acp6x_base);
++	free_irq(pci->irq, adata);
+ 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
 
-> @@ -533,6 +572,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp63_sdw_=
-machines[] =3D {
->  		.links =3D acp63_rt722_only,
->  		.drv_name =3D "amd_sdw",
->  	},
-> +	{
-> +		.link_mask =3D BIT(0),
-> +		.links =3D acp63_rt721_only,
-> +		.drv_name =3D "amd_sdw",
-> +	},
->  	{
->  		.link_mask =3D BIT(0) | BIT(1),
->  		.links =3D acp63_4_in_1_sdca,
-
-[Severity: Low]
-Should SND_SOC_AMD_LEGACY_SDW_MACH in sound/soc/amd/acp/Kconfig also
-select SND_SOC_RT721_SDCA_SDW if SND_SOC_SDCA?
-
-On AMD-only builds with SND_SOC_AMD_LEGACY_SDW_MACH and SND_SOC_SDCA
-enabled (and without Intel SoundWire or SND_SOC_ALL_CODECS), the RT721
-codec module is not built and amd_sdw defers card registration
-indefinitely with -EPROBE_DEFER.
-
-SND_SOC_AMD_LEGACY_SDW_MACH already selects the other codecs used by
-amd_sdw, including SDCA-dependent ones like SND_SOC_ES9356 if
-SND_SOC_SDCA.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215070644.2292=
-841-1-sravisar@amd.com?part=3D1
