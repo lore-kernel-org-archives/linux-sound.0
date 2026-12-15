@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336010;
-	b=3DrbiC0EA7JOxQbYHU+K0TfNOO8agPh7LL7q5sp2NQ1Y8eLdFANttvAOq4lUrSqDM6cW
-	 Qah5d0Xjwfv66IcpNYnN4Zy1nxHyeJSTWmkd9SBlDse8OALg2vmRM9qJht4/qkpIVRtKE
-	 XcRMk2JgxbuUX6YBkzhCuWPBnXVx4KtEGJwYCgbEUslqPWNRz5+tKH+rETNDbKE0Ic/S9
-	 5FKrAc+IswWZfOGyHxxTUvfflT+cqec4qHB3facHTEz0M6GdDp1/oBkYDBGzg2xMVQ4VW
-	 gevcFx5gpxL2FVrY2blLY6KOE++wgitKySV4qlzpeed5oMo48GuppJxnKjYUBtJMu3A==
+	t=1797336014;
+	b=MND7s45pgYoo1IfNofalbb2FRKPqNGPNepEeBfiRg2ydblZftaglxTjoKGeih0IgLWBG
+	 J8Xp1W7D8Hg9C7OLZFpBrBOpfqzMqGfKVW+ZcqfyYt+XoXZk5BjLu92ZV0Hz1T8Bx/o9N
+	 jt1EDNlMWzMPGwH/2fvcVFLE4p+0o2qoMt4BBy39ZfXrer7aIp0KYmGJchImbCeUOO363
+	 M73MtDav1M1eRx1kKtQgUEnTtkWYHKNlPl7npeSPmT317Ar46XfNdH9KWOvYDPwBHlvsX
+	 UY6rV+w79H8L8SWQzX2vFQkUW/Na1hCzTy/cgXvFYPnG2K/bkf3d3z3PtRdcR/Jt1/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336014;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BdGThTpbtSpQ5wWrHAQ4kXkSRkO3YtLkeEuZNkv6hAw=;
-	b=HPJmupix2fDwHMZQPR0q1s99toVFptKivTKZxr9E1+vRM0GsfRM2wv967j6T9AXvHzfU
-	 /bN659IfWz3OpH5Ws4ic2BdhgLuSTqfj4ecHyfFjbqewEOYWimbZB+2T7JJdvo6het+rA
-	 LpdOBMuPgSkW0FwUa0529VQwesd0QIr6YSjm7znaTewz74HepPKX+pb9wUeHfhAGx0EMM
-	 0Okasyn+LkeotRheX7IhDiU++3z55MyXcyzPCMmVP4WHFK3xUXVI3omIKViGAOndR3Uy9
-	 zCscDLsmRMBw5/i7gUi/NeAU7RcI35AHXbZpzxUjBjSspiRzUbC48xF4n2G16R3tMbQ==
+	bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
+	b=37+BI/B0yQlODkQz6JKHY2Ch/9zZZFlmIAoDCGaR4pjmgSDFu7SFTMSArB/7h5Vxa9rv
+	 zNf8reAZ675TxzoA3gSju3+oGgPc/3Rw6aPZBufHP0hZzpakWqxT1Q3nhRmjurDvw3xr8
+	 hYIvoTbqMTNxUWfeRnszi6sdpe0KvTh9bBCK4+SjdmIs85g0uoKk8wFViQdsEq35JuDzo
+	 9ZkLZ7soVEY43v/peRouHO11HAqm2PcC1YvwI2HquhL/QexSLwdcQY7ZnhdtUsW8tIzfr
+	 q+0MJuuQL5JZtrZG+Y+VSvRxUd3x/2FM9sTxcf/jFaA6sG3ogSWnEdKquC7/JZN6t6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQsXfIn9;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vn2D84sT;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38352606A322
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 12:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38352606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B17F606A324
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 12:00:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B17F606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQsXfIn9
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded3aee68bso321294a12.0
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 04:00:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vn2D84sT
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso4474315ad.2
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 04:00:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336009; x=1797940809; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797336013; x=1797940813; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BdGThTpbtSpQ5wWrHAQ4kXkSRkO3YtLkeEuZNkv6hAw=;
-        b=MQsXfIn97JdC1aKUILx5LRGxf9dwGG+AZL1qotQugpZlSazYyqA9BSYdJhID5tk38F
-         LzX1FKy0rTyBX1cTUwSkVwl1G+4y8HD2OPho/SrHhrlVgLTl+lou6r+ahx3rLUARr9fZ
-         XQO2ZechMORUiitCrqYBzBY5VVgl7aj9h0q5fL02DqxyniIhkc1sLMf6Ez5Lt7H5yg3C
-         IcxemDezDs3zD6/ztgnIltSE2Cwi7wNC7rLjhRQRzZVaWZygMGplwAEzjloD8l6n9IO7
-         NMrhtfeP3Arfq4tHLPLpC0MPRcOcNj8fDTyiwJLJgPxI2QkHjWZAx7TniMx9AnDv1eSo
-         XLzA==
+        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
+        b=vn2D84sTvS219XrNXUw70/jlyY1x1R3mUJE32SUBjNOjx1h291vtEaxFc0S1R/3tnZ
+         Yzk3vET3wuBbXjYyXKw4TdbpraoFAfmkCb0pckW3hSWfpLOBP49F6r+VXu0trYUeAzs0
+         jNNz3zdwCjhhGSzBgCLgA9QpdBbYwuUovWT4aggPg4LeWjfJW504PG7DTTTy0L+XDH6l
+         uC6fe0MreCajYAV8uRmEfgArlUviREpVndAkwXNs68q1qSsW4mkXxtOg1J/cbxQV7jmC
+         GSpllXdPikgIbVSdZkmmVY8pyUQzxGAFyBU1S6BQlByNWUk1A1aDHH+uRelPXiMRqrxq
+         vWPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336009; x=1797940809;
+        d=1e100.net; s=20260707; t=1797336013; x=1797940813;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BdGThTpbtSpQ5wWrHAQ4kXkSRkO3YtLkeEuZNkv6hAw=;
-        b=XPdytaie5tgA3bFD5to17DnsHhpEfwdmYegwYmUc0hp2KchjYJm8mvTbmMvXahB3Cd
-         vNnJs/0KUg56jDln+DdjxyFpWljKBdw6N3itivMad6vioZe0cvV6V6v1Ru+1AobYCuSj
-         RreoILwrxSnBeBjxafuJ3mjtuvVn9VqqjzpZgndYeJgphYF5zKcgNPQg3xZtDMM5YxY1
-         vtp/edRBSfW6vMXGxqITG/xLRfbfgDzydTnJptxIOdw3UJYfkxNc6lSLpyYHoRU+JRVI
-         t7Zk75RI/wrM/xOBuL9IEyGeKJYnqPDCqqkY9agvltQ4rDt9lsNzxqRyyIocSBVvs2qO
-         wp0g==
-X-Forwarded-Encrypted: i=1; AL+hErG+a9EHfsLNETcmL3J0QtC/Var5ieQq2fqcSad12maNqGs9jRUxjZ0ft/cXFsL2+qIlN13zIajO0Ro5TQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmI1io1sXtXmwXPo/fnZArMIAfl/J9ZJEfn1TNkC5NkMn7wxD8
-	qsEveDPnV6zRNH36Bv0fqfxBqtGDgq3EMd40oheoM6lRm2qqimJxgK8L
-X-Gm-Gg: AZFdTZeMwtCW01KPsU065igALD+r1JFOtgnTHywqpJLL1WqrxIBHDtSH5vA38ki6A43
-	grqLUN5RU9aYpiFrazVRclngoSA1VpSSvm6TbsXosYNOBH3DCOWa17mfuVxY+/3bfUH00YLOqZs
-	SuZ87mTQpuJi70xWMR7tpMwcUxocdEEFkdypgbwhr4UYnuPJJpmmWPlFL8V4+bdDFWYiDZLQ0gD
-	uMA713+t0Gy1EBGdH7DJz6rw+aAdqh3wCMPDbwAtOweOKtJn1ab8Jaxj3/uwY3MaHFrNE44cMXA
-	cZxjwCmIhOoAUMndm1iCkXnfXTgQpWkVbrtbjw6SHxUSxwMSRviRiJU/OYAUQcMjtbNXck23kzU
-	Zjfj50x8MliAZQmDcUXrRujEEdncl/EF89vyRQ7pdEbUVOsEH+df6s2bKnQnkckH4gYEyQm9iLR
-	b8+tC8QDr9cNBJyvCOoJKY5JugJWEOehRzZIxjWmaqSasb9AGbFsjJJ5D2e71LKfbcjKoUR1zsr
-	gjncJW9rIEZg2KwAfMgAtTQWwAYJtjNaK18VT7M9aVPSJ3jub8cfKiZo7NLOc2RF0nS0NyurOzy
-	8imXZO0wQiPfQVLwdnIFXrQvUK4IipJ6y4tDpiqsbzzGDEILC/jCT54WuprFjaAsWO0CkJvjsMB
-	/Hp25nR1zWDxypykmpSPMfFj81oMEbMn0g+MeRHjvlFUCjSBAqT6BZg9ayGojQ+7BJg==
-X-Received: by 2002:a17:902:d48f:b0:2e8:3f72:4c24 with SMTP id d9443c01a7336-2f50414ba78mr14992615ad.24.1797336009391;
-        Tue, 15 Dec 2026 04:00:09 -0800 (PST)
+        bh=753lcM9KXtBibu7DmPikTsrBEOwzvynimI3uys6YHq4=;
+        b=q0waXArYYxw3PSzxXlr+eaF1xDWoukP3OYAU196iVPjQmW5vVrWCktpmf2t3/2RfuD
+         OLImNNVXwtf6PtGLeHY2b0PLCY43amZ7ar3tux72XbJgi77M7aV/s5aC1ElYMQwFSbZd
+         OaG+sTo9I0ixMNXCZXnFi0WbjeUZXMtfD1GfYdZTYJuYGp3zVua9HpTpG/AeA6xgiPsN
+         /F6KP/QhkH4GX4Ui302TACE2X/ai3DZDpDGJ56KlFCI++IauWcBwQb7aLSxkiIG9MBeE
+         TNcc1K374UwngCM9gJJbIMJ9uf21EIz9gS/1aS0M4HAjWE5cm1mwc7RmTo80w3CezZ1G
+         Zctg==
+X-Forwarded-Encrypted: i=1; AL+hErF8uLgzIFmlQ+sPjTnEi3ZIGynGLxGvOAoqsHqWsK+uXxRxTLyZWQeJZyyI9wxILPyUDH51RK2V240fQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYbgBD20/LYZ1yYz/pS79O8JbvPpko8/W478SQp6CxbCGmfb7d
+	snS6Xd3zbRX0WkoZ2oCN49yzh0GfdQEwnh5MZuDsNeA/5NG2izfdSpVf
+X-Gm-Gg: AZFdTZdYNpzDxUJy0tjBLshqkQqQHSrPNkcPisk5hQcnGW4yFoy8NlnbdJ9mpceIZOz
+	v9Cn2jviPZPUeAQj3moYTYRuopMVkuc0LKnuxAisFqJsuW5nPtxnF7bdxbwN+lBc4Kqfewdsl4S
+	4TfyUInteXXmOUfKcIAUcDgQ/BO3vJS1I5XgcBA8LyZXQjBmrw3AWjdQgHWLo+Qtj25tIVBcr6s
+	iyUVg66AC7elu/Xawnw6ku4dibUwzT12JTwp13PquHW75VH2EGCpEQPTgFBcOO6xDRd6m+/bor8
+	5qxLsvEA9EDY7N3pfeXLzHs/kxtW1hldAPF6TH4APtwzLh42sah/BD+Qw/g80MWsbidHOAbiVrb
+	+5kv8YfYmlNACfBSDcgVWZ/w5y3zGVGl7PqdWTHteJiA+sse9EKu7t00J9fHNepKVhydvpOHG1g
+	WeXTd98xrJgn9yPQ9wEBOx9LubFoTAFdF+BJFdqZydi3sZIG7lhi/yp2Z4FpPFaoa/LzHIf/N9B
+	IL/SJ7TXBnoFwUvMIczFkHKv5hbbE0yznMIfuUQa9IxBP0rHDl2QP3w+uVOXufMu4tCnqH/zmnS
+	mUue2sdTzSd0OboI932DXd3dl5QsYZWEZfHm1IlDHzpDZA5VXFtBd4GUlHPAl452ZFZ9b5EHQUa
+	olv8MPwxsQVHj5TQcg+8I6uJLTobh4JNO5/doiMLK/hKj
+X-Received: by 2002:a17:903:144f:b0:2ed:34e2:a997 with SMTP id d9443c01a7336-2f4a94f26f3mr84804915ad.50.1797336013619;
+        Tue, 15 Dec 2026 04:00:13 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.04.00.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.04.00.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:00:09 -0800 (PST)
+        Tue, 15 Dec 2026 04:00:13 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
@@ -90,9 +90,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 2/3] ASoC: rockchip: rockchip_sai: Enable runtime PM earlier in probe
-Date: Tue, 15 Dec 2026 18:59:44 +0700
-Message-ID: <20261215115945.207942-3-phucduc.bui@gmail.com>
+Subject: [PATCH v2 3/3] ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
+Date: Tue, 15 Dec 2026 18:59:45 +0700
+Message-ID: <20261215115945.207942-4-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215115945.207942-1-phucduc.bui@gmail.com>
 References: <20261215115945.207942-1-phucduc.bui@gmail.com>
@@ -109,177 +109,34 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Enable runtime PM earlier in rockchip_sai_probe() and handle suspend
-via a devm action to avoid manual clock and runtime PM accounting on
-probe error paths and unbind.
+platform_get_irq_optional() can return errors other than
+-EPROBE_DEFER. Propagate these errors instead of silently
+continuing, while treating -ENXIO as the absence of an IRQ.
 
+Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
 
 Changes since v1:
- - Disable FSYNC detection in the shutdown callback.
+ - Add a Fixes tag as suggested by Sashiko.
  - Remove my own Tested-by tag.
 
- sound/soc/rockchip/rockchip_sai.c | 109 +++++++++++++-----------------
- 1 file changed, 47 insertions(+), 62 deletions(-)
+ sound/soc/rockchip/rockchip_sai.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
-index 5ed6eabdb070..3fcb8cfa51e8 100644
+index 3fcb8cfa51e8..d0e6a1da370b 100644
 --- a/sound/soc/rockchip/rockchip_sai.c
 +++ b/sound/soc/rockchip/rockchip_sai.c
-@@ -1416,6 +1416,14 @@ static irqreturn_t rockchip_sai_isr(int irq, void *devid)
- 	return IRQ_HANDLED;
- }
+@@ -1467,7 +1467,7 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+ 				     "Failed to initialize regmap\n");
  
-+static void rockchip_sai_runtime_suspend_action(void *data)
-+{
-+	struct device *dev = data;
-+
-+	if (!pm_runtime_status_suspended(dev))
-+		rockchip_sai_runtime_suspend(dev);
-+}
-+
- static int rockchip_sai_probe(struct platform_device *pdev)
- {
- 	struct device_node *node = pdev->dev.of_node;
-@@ -1461,14 +1469,6 @@ static int rockchip_sai_probe(struct platform_device *pdev)
  	irq = platform_get_irq_optional(pdev, 0);
- 	if (irq == -EPROBE_DEFER)
+-	if (irq == -EPROBE_DEFER)
++	if (irq < 0 && irq != -ENXIO)
  		return irq;
--	if (irq > 0) {
--		ret = devm_request_irq(&pdev->dev, irq, rockchip_sai_isr,
--				       IRQF_SHARED, node->name, sai);
--		if (ret)
--			return ret;
--	} else {
--		dev_dbg(&pdev->dev, "Asked for an IRQ but got %d\n", irq);
--	}
  
  	sai->mclk = devm_clk_get(&pdev->dev, "mclk");
- 	if (IS_ERR(sai->mclk))
-@@ -1480,75 +1480,61 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(sai->hclk),
- 				     "Failed to get hclk\n");
- 
--	/*
--	 * hclk is only needed until runtime PM takes over below, so it is
--	 * enabled by hand and not with devm_clk_get_enabled().
--	 */
--	ret = clk_prepare_enable(sai->hclk);
-+	ret = devm_add_action(&pdev->dev, rockchip_sai_runtime_suspend_action,
-+			      &pdev->dev);
- 	if (ret)
--		return dev_err_probe(&pdev->dev, ret, "Failed to enable hclk\n");
-+		return ret;
-+
-+	pm_runtime_use_autosuspend(&pdev->dev);
-+	ret = devm_pm_runtime_enable(&pdev->dev);
-+	if (ret)
-+		return ret;
-+	if (!pm_runtime_enabled(&pdev->dev)) {
-+		ret = rockchip_sai_runtime_resume(&pdev->dev);
-+		if (ret) {
-+			devm_remove_action(&pdev->dev,
-+					   rockchip_sai_runtime_suspend_action,
-+					   &pdev->dev);
-+			return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
-+		}
-+	}
-+
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
- 
- 	regmap_read(sai->regmap, SAI_VERSION, &sai->version);
- 
- 	ret = rockchip_sai_init_dai(sai, res, &dai);
- 	if (ret) {
--		dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
--		goto err_disable_hclk;
-+		pm_runtime_put_noidle(&pdev->dev);
-+		return dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
- 	}
- 
- 	ret = rockchip_sai_parse_paths(sai, node);
--	if (ret)
--		goto err_disable_hclk;
--
--	/*
--	 * From here on, all register accesses need to be wrapped in
--	 * pm_runtime_get_sync/pm_runtime_put calls
--	 *
--	 * NB: we don't rely on _resume_and_get in case of !CONFIG_PM
--	 */
--	ret = rockchip_sai_runtime_resume(&pdev->dev);
- 	if (ret) {
--		dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
--		goto err_disable_hclk;
-+		pm_runtime_put_noidle(&pdev->dev);
-+		return ret;
- 	}
- 
--	pm_runtime_set_active(&pdev->dev);
--	pm_runtime_get_noresume(&pdev->dev);
--	devm_pm_runtime_enable(&pdev->dev);
-+	if (irq > 0) {
-+		ret = devm_request_irq(&pdev->dev, irq, rockchip_sai_isr,
-+				       IRQF_SHARED, node->name, sai);
-+		if (ret) {
-+			pm_runtime_put_noidle(&pdev->dev);
-+			return ret;
-+		}
-+	}
-+
-+	pm_runtime_put_sync(&pdev->dev);
- 
- 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
- 	if (ret)
--		goto err_runtime_suspend;
-+		return ret;
- 
--	ret = devm_snd_soc_register_component(&pdev->dev,
--					      &rockchip_sai_component,
--					      dai, 1);
--	if (ret)
--		goto err_runtime_suspend;
--
--	pm_runtime_use_autosuspend(&pdev->dev);
--	pm_runtime_put(&pdev->dev);
--
--	clk_disable_unprepare(sai->hclk);
--
--	return 0;
--
--err_runtime_suspend:
--	if (IS_ENABLED(CONFIG_PM))
--		pm_runtime_put_sync(&pdev->dev);
--	else
--		rockchip_sai_runtime_suspend(&pdev->dev);
--err_disable_hclk:
--	clk_disable_unprepare(sai->hclk);
--
--	return ret;
--}
--
--static void rockchip_sai_remove(struct platform_device *pdev)
--{
--#ifndef CONFIG_PM
--	rockchip_sai_runtime_suspend(&pdev->dev);
--#endif
-+	return devm_snd_soc_register_component(&pdev->dev,
-+					       &rockchip_sai_component,
-+					       dai, 1);
- }
- 
- static const struct dev_pm_ops rockchip_sai_pm_ops = {
-@@ -1564,7 +1550,6 @@ MODULE_DEVICE_TABLE(of, rockchip_sai_match);
- 
- static struct platform_driver rockchip_sai_driver = {
- 	.probe = rockchip_sai_probe,
--	.remove = rockchip_sai_remove,
- 	.driver = {
- 		.name = DRV_NAME,
- 		.of_match_table = rockchip_sai_match,
 -- 
 2.43.0
 
