@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417283;
-	b=h7+dtEMfe4Ii4Wt/1n2Rw4vdWjcqOqx+RfoUovZaMBphVeUuCMOYWjvTkkZR5r2s2okE
-	 WH8n2GIsWZhKAQQsmZc2NFRwJbnIu1MtXrQ+iNtSoATJB5d83L/UmzMR+ppvKkzCqj3Z7
-	 GK2g5rj66gAN2L9tVObBjrG+4nwN2/OCEFHQHNfJpCtQhgm6IB2Yo4nxtKuj6BYMy4Oec
-	 3F4uJ9DUFdwEfeQlQ7mK18xgsIO1TeRbznGLpC23h+KOy0n3fYeJh+E0GNrDxn8AKjov3
-	 gEgqQaqMNioGuSS4Aafykxz/8zBXP0Ev9akzhaNGdMSG7YlBrsNLHaMO3PsMJtk3kpQ==
+	t=1797417288;
+	b=jEPJ2cxQV7l70/8pgeA2oniYKTzCRaw/092xq7jNSMGsmgZ2dGcQcwdu+m95Ainb+oOn
+	 rewdQOxU1iUUVY+20g72kGz2QiiCfWhZRJvsOC9UYvYDLKYqP8vr5nMw7O7Bk8L2YUYj0
+	 yUeNawOXOt6JPKzKHMQ4jrbdYML5mzZDFhrkTTjQqZpXsf6kWNfDxwQp6Ayw2+TmXikVR
+	 Br+5Nonk1RwSRi8vsNlKfOqYYDnc9NRUhVAWQFIeGlHpgy3iUPNfByEIr+gzdIo4tKC77
+	 ytilBfERgZMucRoD93qRwhz34vWxSFGIgUHkSZd28X41USoz2ng/CKt+dhUu42LbBTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417288;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qtML+X+ypOdFDALc3YUAM+yxaJD9IBDTB7KZT3yIOg0=;
-	b=zfx0ugWw7Q6Vdd4qEt+ehBonfqvLlImYMv65U3ZB5XzvWz1rzjIFz7AzRVE4Eb22gu9U
-	 KOGIh8Ta+eMXCvlOk70G2+27i+5lCUqd7APsX1JkHbpdDfIxfLUp4Dyhdf8oxvjLibV6l
-	 9iUXi7zsxe70ZvHI6eMozoQYYw0mHbhlIG8ddxQu2qp9wAN1S1doBkghHx08mw88SP8tI
-	 bRc2NgHK6X/gLsJMurfq3auLXFyyWYqd3C4sO+8C2KTR9lBAlCuLygkT8Xh9vrG3w3X5q
-	 NKPteMvi20bcGWPeXa5Q7ed9t3enTg36IQ8WuXapZf395wyPCurjdSrc6ac7mwRze1w==
+	bh=fZa5HMkag4l4sV9cVkZL+mzpXQ2gTJLcnU0VgAxB0JQ=;
+	b=muwVElN8+B3pbsW570mTySIcTIj+ozNbs6DKA0IDHyPms0bgJ+0VdXlxGBWDLtmHRiXI
+	 JPfO/qGyMfReIvfbRYXu5Fu/peQLDzoMisJ2Oo1iZIya7lPsH8YeyXaJccNK/aAMmn710
+	 6Nq7K+VKisK8tPiVMdMrX4irfxqzqfXRCpPnUt3TUq062ti868BivbiOhuWi3xAZ8ak1x
+	 Q1rlqWk/lOproqFZK56mXYXi+JgPbs+fjS9/3V85QLxWIwN3MPSNX2jAVu3BNI6fesEY4
+	 mkNVxN61oUfczZEO8oBnfpyms63aWMQBg4nWr92h+U2UWf56cE9RS6EtYijgrxDLSwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuF1mnr8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIlQ48eZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657A5606A31F;
-	Wed, 16 Dec 2026 10:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECE8606A322
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuF1mnr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A521F00936;
-	Wed, 16 Dec 2026 10:34:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIlQ48eZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB901F01566;
+	Wed, 16 Dec 2026 10:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417283;
-	bh=qtML+X+ypOdFDALc3YUAM+yxaJD9IBDTB7KZT3yIOg0=;
+	s=k20260515; t=1797417287;
+	bh=fZa5HMkag4l4sV9cVkZL+mzpXQ2gTJLcnU0VgAxB0JQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PuF1mnr8h5KgeM+bBPQ0YrsbHJux81fdiBlmTbmxBXEOz5zt5HFlEyNObpRz6FGJF
-	 NlM+LDSDGP/qpYlLMTFJ8WUnrwZxS5kMUKFexBhfbbaljiJHC63aUnuEgUy3ERbXaj
-	 +8D79MqleP1qPS4miCljdxSqsSM4mlz5yajLjCfiSxZ4ahRVEwJelz7lI3NGbpDpG5
-	 Jym00aiTXjxuiIfkMbiEeCDil3sLffOT8I6GkHBsFs6sxN5Hx5KQW9HYoiTvl9P/cW
-	 vu5wvyJI7pYRlULPN9a88rZUHTEJHgc4jT74UPSK6ZiSLaVRRUiZRaf3wxomC5NRD4
-	 OLu7QniuYHlVw==
+	b=YIlQ48eZvMPX0HR07VerwDRaCZKXP7e4chm9ozJVdeoYLdV1TeXu0RSlmX+A9+JvY
+	 bK/ZJ6tTLw4xNOFDr6YezjEiljMkqfpXjJg1pmY0sRbSf0n5tlzcPwOWXVbwpcWnIb
+	 i6bUVCQkn5j8kMJFGX+wyGmA8SnZ/4P0evEUsmbP3Q8kcoYddsCJRAM1rvfm4RoSzP
+	 BbvRjcwUIb1qOzg9P2VZQAGGQT6OPpi9iWgA/vY3mx3HK4uk63+020UB12PKrcN/7H
+	 7ZlTQk3jk9jZ6QQ7NZdUr42b+256/hagu5furQj5naeyUAEuuOirb8XnXeYQ2ABZ8W
+	 popaUY1xZbCtg==
 From: Mark Brown <broonie@kernel.org>
-To: Oder Chiou <oder_chiou@realtek.com>, 
- Shengjiu Wang <shengjiu.wang@nxp.com>, phucduc.bui@gmail.com
+To: Shengjiu Wang <shengjiu.wang@nxp.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ phucduc.bui@gmail.com
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Support Opensource <support.opensource@diasemi.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Cezary Rojewski <cezary.rojewski@intel.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- u.kleine-koenig@baylibre.com, Arnd Bergmann <arnd@arndb.de>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, amade@asmblr.net, 
- Hemanth Selam <hemanth.selam@gmail.com>, Chancel Liu <chancel.liu@nxp.com>, 
- Kees Cook <kees+treewide@kernel.org>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Myeonghun Pak <mhun512@gmail.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Wentao Liang <vulab@iscas.ac.cn>, 
- Tristan Madani <tristan@talencesecurity.com>, patches@opensource.cirrus.com, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209134025.1269-1-phucduc.bui@gmail.com>
-References: <20261209134025.1269-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH v3 0/4] ASoC: codecs: Use devm_pm_runtime_enable() for
- I2C codecs
-Message-Id: <179735276003.5619.12892533230043629192.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:39:20 +0000
+ Takashi Iwai <tiwai@suse.com>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Chancel Liu <chancel.liu@gmail.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org
+In-Reply-To: <20261208111121.58855-1-phucduc.bui@gmail.com>
+References: <20261208111121.58855-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH v2 0/2] ASoC: fsl_mqs: Improve resource management and
+ error handling
+Message-Id: <179735516188.5619.14160799489425190759.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:19:21 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -79,24 +66,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1690; i=broonie@kernel.org;
- h=from:subject:message-id; bh=XLwlH8XziQc/7lFv09ImZ0IlWRFLO4TcHpdM6DepOKo=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMm2KPVZ/S5oQH6E+WzSr4EPrswgvptPhX09Hhyfd+
- fxOt8Wwo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOxu8fI8Jjfl7Pr88HPb/Zs
- 3rDDyO8e+/3sedHTeNW+r/xleLKsSYSR4U/Rs+hzQtHhJa7+p5QecWo6tb2dz3H66vlnTGv3qHw
- KYgAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1493; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=kWg65iK9ffHYJfAu9OOppdDbpYIl+UxHaxrHhS6CvtY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMl3mmW3+OfmHzoys9d/5PNd6XPRJX9B3rkru4fQvZ
+ 0NPPHMN6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEHvMxMqycKMfwMrtKOWU7
+ I18w/86vZTtv/1T6NEHoBytboXCb73JGhsW2tixP3k94Jb3nPoP77gnBbefqrrqd2jZVUaGll+/
+ OQl4A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 20:40:21 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: codecs: Use devm_pm_runtime_enable() for I2C codecs
+On Tue, 08 Dec 2026 18:11:19 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: fsl_mqs: Improve resource management and error handling
 > 
 > From: bui duc phuc <phucduc.bui@gmail.com>
 > 
 > Hi all,
 > 
-> Use devm_pm_runtime_enable() in I2C codec drivers to
-> automatically disable runtime PM when the devices are removed.
+> Use dev_err_probe() for initialization errors and
+> devm_pm_runtime_enable() to simplify error handling and
+> runtime PM cleanup in the MQS driver.
 > 
 > [...]
 
@@ -106,14 +94,10 @@ Applied to
 
 Thanks!
 
-[1/4] ASoC: codecs: wm8994: Use devm_pm_runtime_enable()
-      https://git.kernel.org/broonie/sound/c/5e7c569c176a
-[2/4] ASoC: codecs: cx2072x: Use devm_pm_runtime_enable()
-      https://git.kernel.org/broonie/sound/c/faf2d263d205
-[3/4] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
-      https://git.kernel.org/broonie/sound/c/8c85a84e3189
-[4/4] ASoC: codecs: rt5670: Use devm_pm_runtime_enable()
-      https://git.kernel.org/broonie/sound/c/6a656c7e40cb
+[1/2] ASoC: fsl_mqs: Use dev_err_probe() for initialization errors
+      https://git.kernel.org/broonie/sound/c/c772ae418602
+[2/2] ASoC: fsl_mqs: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/9311c874e368
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
