@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417307;
-	b=Qiz1iyyWldGHHG6LJco8LzAqD9vHR/BKwbLI3pzJPpLMGJnKmpN4hbb5apGL5szqJa4p
-	 UWyaNux3v5iJXF7UPMg7i4iWtZwikim+VVQga7WE75ueBl2FFqc6XGDTAGjvSIAlwI+Ck
-	 6sPuh4nPwgYAbjB1rF+m3PTNoPoWFjgOpn/58de3EyBlcvyZeqYoav/bboTzLXG7jNlTK
-	 g2KYp2NAWc7H9igH+SeF42qw3lzGihoUin8hCFtSr8iGndMm/aWpUB6ut1alPBhkj/F0g
-	 R9zEUCgbYCz/Zvb4FJvsrNVG2uKaVv31naySqjWWkc2cQVpj5EgUCfXGDa4DA93Masw==
+	t=1797418480;
+	b=0kYyr5s0rourNR128bq1WNUjkibIkYCMWjUxO5l3sYnEEOQHSYxh/wEhBwogWkS1Ctmd
+	 KLHTx+ThtUuKvvBt12RVk6Xa4KuRDLmxPh+Tg+yMSzHeJKbLaUgf7sKoImx4gzbn/K1lg
+	 froggfyCnxWHczsNiuUkfuKZtFjg3oywmUil54r3nj2TTyYxJrKJoKuIgXa4l9CeuodjX
+	 SwfJ04OwxXbxYWEwepzwaPmpsBW91f/X68icxSoKmaL4ANiM6/4cZnI9uEMEBEdsimZqW
+	 tu+jyKg9O3vzNanDAYEK/EcUSORqmQqwnY3VUXaCWz2Rr3C4+KIl1JWxcya00paGpHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418480;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=;
-	b=iApPfXyWslBx0ZZaroMkfsxGFjVuBZUewUuHg+SNQejJzSObTrTG+3McPYqRc+9e/CPy
-	 8BKjVmm6/PM/fdP9BkQqO1bmbHGS3jw6seNfV545vkwvhKobpVrVsqIPg6rcWUn+iE7OT
-	 jFhhfVfVgoZQKR8YsSl+dp9txftafug5T6/vSvc/pT4A3jW3fSqsu4w2ogR0vhVUTT75n
-	 BWRwGEvxAkZ9JnBEVd26VsXI3bmsoXHVoLHIMJxr3hLXsVoCaHD5+NwOSWcdFlRCrqE22
-	 nqZYOka3St1g7Xi9fBZ5DvoX9CfpqEoDtge//pR5e8InJbx66MnLdGOI01xQogcoYlA==
+	 X-Mailer;
+	bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=;
+	b=18gNg2l6lGHrhwdkcsbHZE/Oo275tQ/oULIUVJIhGHotnzRbru6739ODtoI4EpSKJLyH
+	 e7kqmqpmk6Fy8+4xAPQqFRhEskexE1L5DipGkZOSZByJCYRkzIk3Jz79zczmEj2tPyoKt
+	 yldjQMzxTzRLloB8U0a9FcxpoXHt7jnt8E6q2hHSR6X13MxNU6DqWzv51zlYNXcb48C3z
+	 rGnnS2eU5BfDEmXpekWjR7fknhE3rR3/9xsFplmiXJiFCmQSKYwDFVmaeX+Pvu6/dpEsA
+	 fLM1veaWEI9rOGvLIGrohlo70K9L2OU/GFInd0jvobk0vphcoEYcfWo0Rk7cccaINTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjozAQCt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXJ8lNId;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1449B606A31F;
-	Wed, 16 Dec 2026 10:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016A8606A68F;
+	Wed, 16 Dec 2026 10:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjozAQCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CC01F00936;
-	Wed, 16 Dec 2026 10:35:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXJ8lNId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52381F01562;
+	Wed, 16 Dec 2026 10:54:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417306;
-	bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=;
+	s=k20260515; t=1797418479;
+	bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hjozAQCtrSiI/aL0FiEXq42VPLRfyrA0tXPP2+JYkWLlsaq44X9Ai4NqCqBIpb72Y
-	 Xxxvr1SFHHBrjeEAlrWTca7ihGdBZ481/lNj4T3GbR5IY5RGLEQ+NGbna82P22c6HA
-	 1r35MPackvmVyjJQWqVn4eMNT9qrwa2J7Vid1VPmCwf6AbIs3DN3lCztjnvxYbuWJd
-	 rruyW3lgTkthPUkn/DxkSaegzAaDJ8zdQ6gwwE1U3UiympSMXG+duadwzpPa3+UtDQ
-	 y/kNpI12Hep1vNoRhwpAmHQ5oyWCC4owFiWHo7qvAz3NMhzdFQ1EfdQlI+kifcjXSy
-	 eEsSZ+GY12ezQ==
+	b=cXJ8lNIdg8ZEVv+5KIN8EPFi2zXPFp3sbnWThVp5pEGNBU5v2B19kc9sQGNQ2Yk0G
+	 N4BnKxsbgkbsEqEOO8lK+gUD7hSoHtgjtOkyh58o8qJexS56XijJkf4rzFacp2h+Xa
+	 7KbfOY39iI2QnQenSUfKVmuV1p2q5+BooNaMk9aNooNnpWv8/RZStuEme4cJEY1MfT
+	 dOeRPCx7dHHLaYUUKrp4DVPxB6cPGMTg05vCJK0jPV9mAwQzDTc66f1nKC/veN7tn3
+	 ZlaIbpE4AlDgp1kQI3hlYphEIn8uRxhGSDHVSjBFwkrETwMR+Q6w387EtIvpNeIvpc
+	 PXsRHvM1GeJ2Q==
 From: Mark Brown <broonie@kernel.org>
-To: Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
- linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the
- IRQ
-Message-Id: <179735088005.5619.11266010481790353009.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:08:00 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Trevor Wu <trevor.wu@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
+In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
+References: <20261211100320.55882-1-trevor.wu@mediatek.com>
+Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
+Message-Id: <179735671902.5619.17136034217708297842.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:45:19 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,17 +65,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
- h=from:subject:message-id; bh=KVZutgb2qxgxCUx+WDuYjwfsU83NZ5ZueBW9X/A6pOc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMsOfHPaWczL0VCtqWC63rubOf7ui1jMctpvuPT6Uz
- qetOmNPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACayKJCRYRqXn5X3D+XTCaJL
- /8icvRdbo8+62Oxf3q/WTY4+b2aYTWD4p6L53yBHXPyr0Q45U1bu27U3i3z/c7t/u88UdlD2C4s
- ODwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
-> ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+On Fri, 11 Dec 2026 18:03:05 +0800, Trevor Wu wrote:
+> ASoC: mediatek: add MT8901 audio support
+> 
+> This series adds audio support for the MediaTek MT8901 SoC. The audio
+> front end (AFE) is described by ACPI and its memory interfaces are
+> connected to SoundWire links, so the series adds the AFE platform
+> driver, a SoundWire DAI, and a machine driver for boards whose codecs
+> are attached through SoundWire without a DSP.
+> 
+> [...]
 
 Applied to
 
@@ -83,8 +83,36 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
-      https://git.kernel.org/broonie/sound/c/c0381d599a84
+[01/15] ASoC: mediatek: common: add memif and IRQ parameters
+        https://git.kernel.org/broonie/sound/c/e227ebf87160
+[02/15] ASoC: mediatek: mt8188: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/aa6e997c1986
+[03/15] ASoC: mediatek: mt8195: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/469f340fd66e
+[04/15] ASoC: mediatek: mt8196: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/58d9c8520979
+[05/15] ASoC: mediatek: mt8901: add register definitions
+        https://git.kernel.org/broonie/sound/c/fb9a44996cd4
+[06/15] ASoC: mediatek: mt8901: add channel merge support
+        https://git.kernel.org/broonie/sound/c/eb7a4de7dda1
+[07/15] ASoC: mediatek: mt8901: add memif and IRQ helpers
+        https://git.kernel.org/broonie/sound/c/9df07cc3c75b
+[08/15] ASoC: mediatek: mt8901: add front-end DAIs
+        https://git.kernel.org/broonie/sound/c/d6c80bea1c05
+[09/15] ASoC: mediatek: mt8901: add mixer controls, DAPM widgets and routes
+        https://git.kernel.org/broonie/sound/c/ad954763bf54
+[10/15] ASoC: mediatek: mt8901: add memif data, regmap and IRQ handling
+        https://git.kernel.org/broonie/sound/c/3b92a5949359
+[11/15] ASoC: mediatek: mt8901: add SoundWire DAI
+        https://git.kernel.org/broonie/sound/c/615182d19bd7
+[12/15] ASoC: mediatek: mt8901: add probe
+        https://git.kernel.org/broonie/sound/c/7db4db145686
+[13/15] ASoC: mediatek: mt8901: add SoundWire legacy machine driver
+        https://git.kernel.org/broonie/sound/c/1113b44d452f
+[14/15] ASoC: mediatek: mt8901: set the card SSID from the machine parameters
+        https://git.kernel.org/broonie/sound/c/9547a1133460
+[15/15] ASoC: mediatek: mt8901: add Kconfig and Makefile
+        https://git.kernel.org/broonie/sound/c/14f6f99a6ece
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
