@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417292;
-	b=t2SeP0qmW72CpSCuOQ0UVAdkOUI9Rt/CgDrBAv7r1AJmqjPDIzJbbWYOMx4jmHcanieA
-	 NSKPwwUixMaxYy7APAbISTcvriZZLly28B5tbq3riDjbyGjQMR0z6rFH4zALgvuZWqCaj
-	 KdpW+8TCXqQh4/hqeTUINk07/CXJgUbe8OSyMrpCIVnBUOdGBZVyXZq8gwStbQJhzoQFu
-	 s8qoA6tYXaNK5EHywH1MnE1l4KRAveUwQD3QZUa+lo6DLAQDCoQsEOEncEBuLGN5YaiRv
-	 rQETZeaub47Cjwa+a50kvLI6yHf6KE93bSpVxJ6UXO8Fur/ntx7g56lrgiJNVLw4s8w==
+	t=1797417297;
+	b=0VicZG5wpzu/1zhFEhQSBqDKk3Jhyr+6T60fWaGrzp5Twhz/FpR+nL7LLYo+mKnjYQ2Z
+	 Xo++lyjPjwbCU5qdTF29xjkNFDGpi4k/6vZDbLDKoNyrmiprzuTNCZotxhbggsZZ+Knmq
+	 Ie97S6k9Dfijf/yma9+NL9NTGuIs1WJspfcYaMDHoNGCd+myv7bVJXecnyGXokaI02OLH
+	 A0PnDx11542IUt7H0yfITNHYs93n7mdlKwYG9TkaMyS3k6SqLf473H5lGirBMyeRMsIul
+	 MchJWSf6AKVHT0yMOA2msge80NPDBwVNfE1Qtf1oBk7PqM50m5sewPWiGycat8Sm9fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417297;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dFzZI8kg6VrG6vb/oTNg76+KE4cFKNWnqvo6PHvhhDs=;
-	b=13zv/Xg3t/YWHnaDU79fvzr+UMkx3NACmWqNSsoKib3hOizqon8vItMa3/9t415wsmkq
-	 gnCsD6y+6oLdUX9OZHgxKE/0olJBYmRbe2MBjmsaEPL6qN8ehjxiCIg9OKjwYadP/C5l5
-	 JcA6I9hJ5GWfSHmhuBthH0i/RA22OkGl46J+Bc8H1X5Cqe/cs4Bk4zeJfgnORJ7SKDBco
-	 AZbFL72ND/+19L/IDRkFHs6oENykTekSiYagUJW+7Pc28aQ3Wpp1OI1wSFEUfD9FFmJvc
-	 yPl9f/yzTPAKmly+3/UJNQtv//qguD4Nq6iYzP5aOyhV1EyI30aurFRz+ziYTjBiTUA==
+	bh=78i6G2762Q2kCzNAYXprwqidNauq6Z5OW6QrQLwu+W0=;
+	b=2zqOzNnpgWqFSu2xL31U8SPoz6MM0D3+toaHyp9Llfjazl65Neh3ihlq8j2nagXMvpgC
+	 iSewWDObmtSwjmDlReyLzNtBFE0R19QMWYh74kjB0DgULPoqs2Cf/uHDVBTPbK+4B8QFM
+	 xMK6fcP32mCYfrU92TLzsGSpbU048GGs3yPp4QqQSTZjte4j6wML7QM6AEFgoa094KFMI
+	 sZieGzLLZdPS+ysOA5MaKYzmg/8OUXl2EOAB7hsKcY+6WwHzyMuFKAQldcF1JC9qCXSRT
+	 N3fK/hScvrbdd0Q2MjAsTbeV0En6BAjMkamx2UKBOytO+TItBVNITyXQUk7S1YSd8ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GasHLKx+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3oYjsmp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58B3606A31F;
-	Wed, 16 Dec 2026 10:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78242606A320
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GasHLKx+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1001F00936;
-	Wed, 16 Dec 2026 10:34:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3oYjsmp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DD411F00936;
+	Wed, 16 Dec 2026 10:34:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417292;
-	bh=dFzZI8kg6VrG6vb/oTNg76+KE4cFKNWnqvo6PHvhhDs=;
+	s=k20260515; t=1797417297;
+	bh=78i6G2762Q2kCzNAYXprwqidNauq6Z5OW6QrQLwu+W0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=GasHLKx+KvN3s6x1LR63CFeaFxG8wMdrhnpsvkTiYfknte8haPAT3Ad9qXYicGB1J
-	 jokegOW9nFA5IoBc9p9e5LR5/BGcMNd7GIY+U230FJa+cYx/GnMLpZVJHSz6S6JKO8
-	 tHlJQZ7E9qt1vhMwN7Le92rNiFH2u6wY1fBrSPpotPbSQCLNfC8StEv490ETQeEKkF
-	 PjHy7AD++pA/7lFMLSLXNxo/Xf+jCqbfx/cbNiXU2sGdgTwDmHReN29SqjRZlhY/Pj
-	 UTjTDdauVIO0BOIwqwuwBoSMJSGW3BuUFWumYUK7GVMrAg/33PmiCCoVIBPuxHSLkj
-	 K44oYKElYCCXQ==
+	b=L3oYjsmpTOQ/q6wtPTvGdJmSOeQl+yyQqYXK+N5QfGpZgfWchqZ9vvs3t4B/TVS2V
+	 +NuqymQ7/EpWR+5F2awiJvrRezNyv0Ufw+Y+hJ2pquFhTfeDvbhpIihyf4F6JINWmS
+	 aKNvbWUGmnOySqZu1+E3XGP7fbTbKi/H3LZIosjRLn7fHrQhnmYHKQbDo+pz1GD3p8
+	 IdaV0EyJCxKiQlMAfS7QRwhwPg7cuThZez8aF9IoRRTFuTL/urO1zCDFhXBeOdiYhp
+	 a50C5t1IwvR5JEVArUf5ZITlnZi2iMJRIZyeIS6NDXmmjsszsc0h3p0PRcIOg5SKPs
+	 N+UpOoHuWSRyg==
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261209134143.1296-1-phucduc.bui@gmail.com>
-References: <20261209134143.1296-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH v2 0/2] ASoC: codecs: Use devm_clk_get_enabled()
-Message-Id: <179735154528.5619.11212974642934161396.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:19:05 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
+ Xiubo Li <Xiubo.Lee@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+ Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Chancel Liu <chancel.liu@oss.nxp.com>
+Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Chancel Liu <chancel.liu@nxp.com>
+In-Reply-To: <20261210-for-next-v1-1-b084a86ce982@nxp.com>
+References: <20261210-for-next-v1-1-b084a86ce982@nxp.com>
+Subject: Re: [PATCH] ASoC: fsl_rpmsg: Add sample rate constraints
+Message-Id: <179735201698.5619.543535482082422003.b4-ty@b4>
+Date: Tue, 15 Dec 2026 16:26:56 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,26 +65,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1448; i=broonie@kernel.org;
- h=from:subject:message-id; bh=fTGuIz5OWGLyfoF7n53L0jgX5YhgxTHWBLX5TnUGodg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMj1mK0eylqy6fb777jtDExOmGvHdZvV8Vbf+zlydq
- tOx3W5uRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaSp8bwV/517ub4HNvX5Rfs
- 7G4WqLe8iNi3s8VWsJaZQYyBKWzDM0aGU583WLM7ZtyYcr/O9KjlRr+Nz2unGHKv1RbWm8ZgvlK
- CGQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1105; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=2ivWO+w+Zs8R7F1lBlEW0bpJNJuIc8fnjtnqSYTskq8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMn1nOYfPqji43UQ8IJFJ6jPfJ5+9h2z3/zeeXObWy
+ vXcSnhORykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACbygZ2RYWmOrvuzLDXR8O+M
+ zL/jRWe+Wly34dBBsfwALuG7PXbncxj+e9R/ma0dG5SsJ7ZlikGN3/WpHeEmvO8ju/SOpxscs5/
+ JCQA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 20:41:41 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: codecs: Use devm_clk_get_enabled()
-> 
-> From: bui duc phuc <phucduc.bui@gmail.com>
-> 
-> Hi all,
-> 
-> Use devm_clk_get_enabled() to simplify clock management and
-> remove manual clock cleanup in these codec drivers.
-> 
-> [...]
+On Thu, 10 Dec 2026 15:07:28 +0900, Chancel Liu wrote:
+> ASoC: fsl_rpmsg: Add sample rate constraints
 
 Applied to
 
@@ -90,10 +83,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: codecs: inno_rk3036: Use devm_clk_get_enabled()
-      https://git.kernel.org/broonie/sound/c/855398a4ab1a
-[2/2] ASoC: codecs: msm8916-wcd-digital: Use devm_clk_get_enabled()
-      https://git.kernel.org/broonie/sound/c/8716a56f09da
+[1/1] ASoC: fsl_rpmsg: Add sample rate constraints
+      https://git.kernel.org/broonie/sound/c/d417d36dc929
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
