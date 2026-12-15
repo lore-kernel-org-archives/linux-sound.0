@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417270;
-	b=AD4KLIG8Hwsau3Rk1yOPBj7RwhZQtKKvF+QiQ6Lnr9LAQNSUtrulOlvlxdrJ3xHaMIiR
-	 PyxjNH0gvPqNpD3/oSDZK1lpvEkml3Lr5P9xhZ8lmQQyrBi52xgqZe1DV25U5GwFu2NE7
-	 MFbfLbZennOwzlDab8kZsFk1E3mnY7uy+nA9HBfwJURbhxVFQHfA2gNRP457KWwIOCCSa
-	 jepWpvyidIOC7j8OwANuxPRm+tSe4SlnEB8iliAT7jxMj6UY04hDUDmjavXtrfLJk2MoM
-	 6e6zftJSf5qTQSk0pT+iFzqm1JocvgrNKdqb8aV5+a2Oo7Oy3rMP7aqSfZrtGvO31/A==
+	t=1797417275;
+	b=FGKXfu6RVBntmapS6DrvEXpkDuggqUm1ruQxnZOOs1YhTFSzKQosa++xCWCbo7WLkGHH
+	 cMgrB447b5OBIK3oLdiXviSmkCWzjfUpABhXbHnmiQQmvhUges8O9HH/CQrLNofxNyZPP
+	 Ij7Odc4ldVox4TziJT71r9W70wehVuVdEAwQkS0WZerE8cq6av8Xt5N6acYF5G368SJ/P
+	 8tAhxEXSHkXewO6O9Ghv3TomvLuSelVcWQU3oDVFsqmw0Cw4HpjHnfILxKoEA05eDvSNs
+	 ak/0Ox6y1QXYTbTaX3FawJ8o04v+0PivLJlco4yN6/ZWa7uuxDBdwhoHeb8VYCoOZQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417275;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YSnR6uCFAB9VvqkBH/EGhfzewN53yYHndv88o9pClys=;
-	b=CCnkjcEbnySHbWTZcGu7s4UBDSVtezdlj3BAp19N6Bj57HdzSqlfWNQNuqYWXVVuRRZ0
-	 vxy6fJAexp5pHcfnGdTRGtmvDjW+kWCvwJ3ccBFTua9fKKZb5i4xuBKSLj8V1E4OI+K6F
-	 EEWjUXQU4VzEj55jOFQ1xErApPJCho3J9jsjqKbr5ZZ5jatVW9LoUH0Tc6FbMAFDZfgnN
-	 ZL+wEFAvEYgFK96EM0BdUpY3PTUNK24aAcy4atnSfZyINPPBukJ4aMskm5CxC6JJyd2K8
-	 gdWQl52/ZryvPDrzOaaI21rVKR7eTldgNoO+/VxLcHU4qfSmdRrm0hm6nzJQRQkR5VA==
+	bh=/8ceCxQwF9MiFcaoizirpqEa9WiV8vlGGTI2EaESn4g=;
+	b=U0dMeoIL5Nkf8h9DAgUno0JjdCl65o9iAL/zI3ZA7v2D1UQairgkHHxL4WRod44jKUty
+	 u5ZC5lMXF60KnR8JeSGFxvW7EEoUdeQ5AVQZ5Q0IBxLTCv1XBKLNlK5atYyteC6/q1d1b
+	 /5dYk7QTgk/zJFolrRER+L+uMH9OJMQKBMH7O2snLRWlxwJq9JgQkDKHMiSD/OL0CLPuk
+	 EV+3OQ+Asu3x/Lh7eV4RmQ32/X6jvMIYzx9Z2LnQDCUYmTWOh9nDiaXA+8lWuQusL58mv
+	 B1Fjnlgv8+Ooj+dA+eUo+lGoyIrLAtVwoy9gtDdrzQW4HvVjEFDZ3XiptbXWWvJbYpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/A/Qxpz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQbwW+u0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D451606A326;
-	Wed, 16 Dec 2026 10:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD64606A327;
+	Wed, 16 Dec 2026 10:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/A/Qxpz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1321F00936;
-	Wed, 16 Dec 2026 10:34:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQbwW+u0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148CE1F01565;
+	Wed, 16 Dec 2026 10:34:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417270;
-	bh=YSnR6uCFAB9VvqkBH/EGhfzewN53yYHndv88o9pClys=;
+	s=k20260515; t=1797417275;
+	bh=/8ceCxQwF9MiFcaoizirpqEa9WiV8vlGGTI2EaESn4g=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=b/A/QxpztcUc1pC+9v9jFsrMJXOJtiS+gWRxHcX6fuO6uW4Nchw1jAMJz83qMzODb
-	 qoeUmRLLK7AqV2MahzGNGKZCdaTHqzkHe3nM9Sm1CIYWqZ9lASNbX8S53u9NIUa5UK
-	 CMkb5gpe6mI+njkHRwTd3MrtzkLCprBgeAUaJRFtG+PdCqW6F/CKuH61QzfSac/xc0
-	 YRxDdOo78fwiIHul+DcBWOBrHsA8ZU4VGjVsXsf0dlDXcaL4qvyc6sILr71Z+r8Bwa
-	 JP8UoDHt6EVSxnPAV9fY75yuFYkl2UtxE6Ujg2vYqdcMqWLajEjanu5LwMHUVm9VUR
-	 8doQMN0jCx4Kw==
+	b=TQbwW+u0QTWI+eEVd7ls9JUN8p13FmHJvi3Q6GeBmePqhixr6QPWvX5GoR84nd/S1
+	 e0ixEuCUtGl3P63xDZm8pUhIrvlVHwgO3Vrmtprs053kiTrUpDQFed7SfiXqKrOPr4
+	 8ewCxPUyiIq7ccetTiF3q8RLjislduCKHKMyCwWHCBuBoZY7mEsU1hRfYS+u4qdmIS
+	 jglBN2y8mmTUN+Bsd+MTD+vAJIQTJk6HSDv+4GwqLblbciMKSKbTqUi85YDnoYaCZQ
+	 pW4nOyaQPRfGayDwkz4LSc4cdCi4owDHkQ5oDMvGNWyhwmHBwPt+FcQrYp0YE91zsO
+	 6dcwaXkoEri8Q==
 From: Mark Brown <broonie@kernel.org>
-To: Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
-Subject: Re: [PATCH 0/4] ASoC: Do not leak allocations across card rebind
-Message-Id: <179734528388.5619.17744450962983987120.b4-ty@b4>
-Date: Tue, 15 Dec 2026 14:34:43 +0000
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
+ Syed Saba Kareem <syed.sabakareem@amd.com>, phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ wangdicheng <wangdicheng@kylinos.cn>, 
+ Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210114805.355101-1-phucduc.bui@gmail.com>
+References: <20261210114805.355101-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH v5 00/10] ASoC: amd: Use devm_pm_runtime_enable()
+Message-Id: <179734984796.5619.15583949633309495773.b4-ty@b4>
+Date: Tue, 15 Dec 2026 15:50:47 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,22 +67,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1804; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EeeGF8gIltfPAu+LM+gg0UOSALEO8UWZ8NFCBt7SxIw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMg1ZkrzZ0vV5HH49f30pTPbVy7L4pPNBxz0vcJ9Iv
- +TY0WfbUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgImsKmFk6Lu3JeFf7exu5uQ3
- 7HMXp10Rqapl0c5fHc+k2LzzdO5jOYb/CdkpjbFdB3Y90//Iw8Tzb9XigztnGXWvfb9nYdjFwnV
- LeAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2370; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=wohyQvL/hQj18DevlqVWtlhya7+dv7pHl6ZMoxRwr5U=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMs2VeM3eCk77tzGg7JS7e/W+uQUqB9a+3RH479385
+ VbyM76GdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAidiKMDH+nrZ6iI7oucEvD
+ 4oN3JZZ5z6l9ns1R9TPl8Brbw63c06UYGZ7dTvXmmXDK5JZy9l2NXwUaCw5qcBZGnFJ7lzuvcl3
+ qf1YA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 23:11:56 +0400, Arina Kharlamova wrote:
-> ASoC: Do not leak allocations across card rebind
+On Thu, 10 Dec 2026 18:47:55 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: amd: Use devm_pm_runtime_enable()
 > 
-> These drivers allocate memory or get a supply with devm in a
-> callback that runs on every card bind, so each bind adds to what
-> stays allocated until the device itself is unbound. Move the
-> allocation to the device probe, or release it in the matching remove.
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> Use devm_pm_runtime_enable() in AMD DMA drivers to
+> automatically disable runtime PM when the devices are removed.
 > 
 > [...]
 
@@ -93,14 +94,26 @@ Applied to
 
 Thanks!
 
-[1/4] ASoC: adau7002: Allocate private data in platform probe
-      https://git.kernel.org/broonie/sound/c/1b3b667b0aa3
-[2/4] ASoC: codecs: mt6358: Fix Avdd supply leak across card bind/unbind
-      https://git.kernel.org/broonie/sound/c/82dd26795dfe
-[3/4] ASoC: codecs: twl6040: Allocate private data in the platform probe
-      https://git.kernel.org/broonie/sound/c/99dcc6779d2b
-[4/4] ASoC: ux500: Do not allocate the DMA data on every DAI probe
-      https://git.kernel.org/broonie/sound/c/6198cae2959f
+[01/10] ASoC: amd: ps: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/377fbba6bf73
+[02/10] ASoC: amd: ps: Simplify component registration
+        https://git.kernel.org/broonie/sound/c/e7239168e7f7
+[03/10] ASoC: amd: raven: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/33d5abf46c94
+[04/10] ASoC: amd: raven: Preserve probe error codes
+        https://git.kernel.org/broonie/sound/c/6abbe557a88c
+[05/10] ASoC: amd: renoir: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/c8a6297d6c8e
+[06/10] ASoC: amd: renoir: Preserve probe error codes
+        https://git.kernel.org/broonie/sound/c/3542af3543a8
+[07/10] ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/ac96d6692a38
+[08/10] ASoC: amd: vangogh: Remove redundant error messages
+        https://git.kernel.org/broonie/sound/c/88f732c3d640
+[09/10] ASoC: amd: yc: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/349cabd27670
+[10/10] ASoC: amd: yc: Simplify component registration
+        https://git.kernel.org/broonie/sound/c/a9202d05a8b9
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
