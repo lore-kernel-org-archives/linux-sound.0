@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343776;
-	b=O69MoXhf4omiMXCk7fK8aKQqKxPLjQ5z30fpovgCyvWgKmZepi7hRxfbUcnNDEFq5zrp
-	 MH8tX8C6QQUXxZLZ9M5U/1Zighj8rHElD0AlqqCf512ISkfPud8mlwCbXTdjmv4G/XPgk
-	 J+m4Qsx0TRpwTOkpM4O6eRO/5A9hf5oyPdInAt0WNtsUt9zn5q6dZAD4g70vyO/LtHhK1
-	 b3eYhqmg2NCW9+HiC98Ej6ZSI1JRRi+eF+UIS1oC2A5dWWHjlgQhQc6oBzflC3AW8jlqc
-	 BgoS9kaoy2tfEan/9Aj0AlWD1ZGs7WH4ltww8iTXN8mXUC4dDQiBUq8B9eSuWdwHRiw==
+	t=1797344456;
+	b=uyqrel/waIcc8A8eDhA4yM3vjhWRHbFWVaiiRoR2P17hU9dwft8Dp3PWl4JikoTTzOLf
+	 LL9xLyA6IBpnAuG9V6Fc4MPmfWVS2Dq8ehey05dRdSrXTECNL3egC6yZ5gMs474T+Caxa
+	 Jz3flU/lcgSy3t6ZV0cYGdTnbY4HyQLf4tgCmiQp8siP90nS1Y7YgFfOmK6LY3VAU2VOv
+	 UfaTn9t60JLLe5CW1NPXNDntxhr7v3goLoTTAsLqQoh1/ahO9PoFuS5Qm6M67M4CZZx2U
+	 jqmqiQo77HdRTXaihN6fqhIgIJHZpk52smySeE2icDXJ2mR3DJ+rlBsTf4TPjd6l/Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343776;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	b=J0CoW45vDBWI9WKX+DB/DotXrx5rHp5oWJoZT34PTKOZYzdYm1R5wqKtQXTbsivyqqQu
-	 T5Y114dYgE9ea6tLV4X1MsO8fdNzBSeGq+8EfQChlu1L7lhmEBz2OLRBH3c/PGIzKE5cH
-	 vZmr+h7EL5TmhesY8dKw/p6qo6E27gFa9PXCG5BXAA07NiihBgOZh55eDXMd4DYGL53nL
-	 4SJgGMkVBMRNw47Q7wRcfBMkSehr3aa9wzz8gxejplkAqwaZsFYxpQunmKyWF33Z5tDFC
-	 4oMA4k6Qai3KauEn8k/+3x2Ddd8gvbzKuq4Fdg3rfoEczbwfsHlxQxXyZh5G2x6uF5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344456;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=N/V3JEwSoy1tttJDChAS8y7KkK33ZC9qYkH8x4cUjCE=;
+	b=OAfppz2MZnTAl2lOYhPXdK8jlAqmfXO1WaZsadwPUK26ySlKGkX44aEOfgy0RwYkmCC4
+	 54pUA53czSYf7WQB1KtJd4bv9uvWtJjjCpv4cnWASa8k158cNsmejYN05Bu+FoBk8y+LR
+	 qCUsKa5XzwgTU+AX0ZG56TXGZHSHcmJh0Gb9VQoWYr6UsfdD3EPSmjoxO095NbyAhZxrU
+	 SP7CfW6sLKH5Ud7JbstWAAlDDh8dSMlf7w2PkLMwc6kdXGSKMmoJrAyNfPAXYS09Moxj8
+	 +JF8DwAB7lz3V8ZXelOTRIm0dOziu3n+xRb0JQt5OdQ1n/D3z/fINTLNHfjEQjMLPqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RO0P/3Vx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31D;
-	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C4C606A31F;
+	Tue, 15 Dec 2026 14:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E91F01565;
-	Tue, 15 Dec 2026 14:09:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RO0P/3Vx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28EEA1F0156D;
+	Tue, 15 Dec 2026 14:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343776;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HnX1p+PajMEl26Yk2YQjdT60WYUaKapbhaMCe3ReCS+qgSI3NK92mlQXG8Wyx/C4N
-	 gjRkNPYEOBlFoiDFYwK3d1SYVwPTvME7GzAYcSo0IV9LJu4jWKiF6PvTtQonAGtG4T
-	 IwSQfUVGzsis9ipInFUQiCat/tqvZke3fb4a6jyxxZqRo0zHpjqzpjtC81z0yCCjH4
-	 ZsOwt8WV/yPFcn6U3qI8oTxo9XVxaXL+Vz2bo3pO4vF/SCsOxVZW242X2hIeC2SM7I
-	 2BvdAtsya/KcfBmbpiZsWRP+Us5stFg0hNqvaL24rz90wdnTMu83LCSRUQXfIfwT9Z
-	 nfNWeyWZpMhEA==
-From: Mark Brown <broonie@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
-Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261214181211.524793-1-irogers@google.com>
-References: <20261214181211.524793-1-irogers@google.com>
-Subject: Re: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in
- static clock descriptor table
-Message-Id: <179727884153.34690.3045918608416227185.b4-ty@b4>
-Date: Mon, 14 Dec 2026 20:07:21 +0000
+	s=k20260515; t=1797344455;
+	bh=N/V3JEwSoy1tttJDChAS8y7KkK33ZC9qYkH8x4cUjCE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RO0P/3VxDRckMCKIsTYmTP1HEU2vRVi+j/ldjR1hmnMV5yiAqagZtRnZ4Ds2wEjrm
+	 GAK6/OZ5bc8JpNK/5KVAgqJPFOHPWGkQbJv/kLbUQPTW9pnKFBc2U1voWYLcyoi59d
+	 Hamvp8LiqsbAFMTFt2Wj0i+t12fdQa1Slb+LIPqbEA4dXFp75fmmuebjlZHBmj4Kya
+	 urDDmACzhQODBPQv3XLRh3WLkG8rDGjL1s1uZawtEnVZRhrGXT+dTCWDJBc9yU6lYc
+	 vl/zJJ8ntT/wihy40UBV2ij4MhYRhh/PBQvC/AKicZwTMAkWoBm0LkIuHbytoNWNqk
+	 K06lesNbvYT2Q==
+Date: Tue, 15 Dec 2026 14:20:51 +0000
+From: Lee Jones <lee@kernel.org>
+To: fabricioakio@gmail.com
+Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
+Message-ID: <179681568742.43862.10317206818155894808@kernel.org>
+References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,46 +59,76 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=broonie@kernel.org;
- h=from:subject:message-id; bh=WXTrVVu8U4eM5ncetnxseA6is/9w21XqK2G9rW2cBYY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvWSkbeR+vFLb2B0vXewn2sTyqH5F9y9DK8lLR/72L
- in+cCWmo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOpWMLI8N3mwuXccmcf7wam
- I2EJoqkZqo9Uyjacap5/LWFG4venxUAVKYeE7d/xnvkuU8Ul39K1xftabdJXxqRj8QdupZ2Yk8A
- LAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
+X-AI-Review-Draft: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
 
-On Mon, 14 Dec 2026 10:12:11 -0800, Ian Rogers wrote:
-> ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
+On Thu, 03 Dec 2026, Fabricio Akio via B4 Relay wrote:
 
-Applied to
+> From: Fabricio Akio <fabricioakio@gmail.com>
+>
+> The reset GPIO is set by raw value, low asserting reset, and the probe
+> releases it after turning on the chip's core supplies. It is requested
+> as GPIOD_OUT_LOW, a logical value, though, which drives it high when the
+> device tree flags it GPIO_ACTIVE_LOW, so the chip is powered up with its
+> reset released.
+>
+> Request the GPIO as is, then make it an output driving the line low
+> whatever its polarity.
+>
+> Fixes: 16b27467f46c ("mfd: madera: Add common support for Cirrus Logic Madera codecs")
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+> Tested on a CS47L35, the Motorola Moto X4, with the GPIO flagged
+> GPIO_ACTIVE_LOW and 0.
+> ---
+>  drivers/mfd/madera-core.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/mfd/madera-core.c b/drivers/mfd/madera-core.c
+> index 2f74a8c644a3..461136e1425a 100644
+> --- a/drivers/mfd/madera-core.c
+> +++ b/drivers/mfd/madera-core.c
+> @@ -389,15 +389,24 @@ EXPORT_SYMBOL_GPL(madera_of_match);
+>  static int madera_get_reset_gpio(struct madera *madera)
+>  {
+>  	struct gpio_desc *reset;
+> +	int ret;
+>
+>  	if (madera->pdata.reset)
+>  		return 0;
+>
+> -	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_OUT_LOW);
+> +	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_ASIS);
+>  	if (IS_ERR(reset))
+>  		return dev_err_probe(madera->dev, PTR_ERR(reset),
+>  				"Failed to request /RESET");
+>
+> +	/* Assert reset, driving the line low whatever its polarity */
+> +	if (reset) {
+> +		ret = gpiod_direction_output(reset, gpiod_is_active_low(reset));
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Would gpiod_direction_output_raw() make this cleaner?
 
-Thanks!
+> +		if (ret)
+> +			return dev_err_probe(madera->dev, ret,
+> +					     "Failed to assert /RESET\n");
+> +	}
+> +
+>  	/*
+>  	 * A hard reset is needed for full reset of the chip. We allow running
+>  	 * without hard reset only because it can be useful for early
+>
+> ---
+> base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+> change-id: 20261203-madera-reset-request-d61e537c5573
+>
+> Best regards,
+> --  
+> Fabricio Akio <fabricioakio@gmail.com>
+>
+>
 
-[1/1] ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
-      https://git.kernel.org/broonie/sound/c/a1035c895f6c
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+-- 
+Lee Jones
