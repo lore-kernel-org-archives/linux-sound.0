@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332005;
-	b=IsrWyHWNt0t76Wb+cDYKvzEzWmhbUpZhSgLmR1R+Ph72/fFkB0dKUUgd1XkfQQJwH8si
-	 fds4Ky5+C0xlrnvhJrgyz2HxJkGs8VgG2DIL3ILOXqZYa2jioN7VzFs0TKlFSrWr8RI1V
-	 7/syWwvUJqhb46NYX/fCNJ/hegeGeeIaF2YR7DRn1MgWRUhQCWkGFgV4fubc/0gnr86IW
-	 hYhu7tGxO2kUyWFWbiDUq3vwoXl2cezgp/FW6+LCRb6MSHLLlkuJF1iIuYGtUbpiPfgrY
-	 dMyxzRFSjS44aiv/7QmMv4f6XJUgh4gq4RVHq1UnDvAO3LKKw2WTmnOqlPOaGFEn2Lw==
+	t=1797332367;
+	b=mgZInqCWF51ApTQCkc0BU/9kr3IZho3yYljMLjdyNSd/G4zuctEZ6afN0oJLlVIPsThz
+	 WJuPvWdSZRgEUIRUwASSIybZKutqN+bWtZHcj0jkMBIK3qftdvYbxF5QR6vVrjIGn4ezJ
+	 6YpeqWpNL+OMmK/IOsVCNCuLT0ZvUfyJKZX2CHyZ6EONHGqqg0DpdS8aOQt/AB+yfIdf0
+	 OiTNNsj42mw9FdrR2ZBfXk8JPJjGPWz5Qxo6zD3yYDpXjEjBBYaaQDb5qt9yKgooTFGTM
+	 i3iliJ1/cpfKbAejATFh03X2Xhw263zJLYko2OkdAfNecuUL/HKOSaYD8OGJUWtb6Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332005;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=Jtxqk5gJHFb8a5DqPPiXkyqOWuX1zdp6hMNFUX+MprE=;
-	b=NzWU+R6689IIRrvfUI+ZxZNLowL9G1kLkhiFIwxSiSyHRApIoZkioAJJpW5jl7J6+JKG
-	 rOzYhuQHtPDBq0rUm0yfbUoyZQ/8MLY+Py8GEwgDhAhq3cuJhInumKhecgNAe6XZHm5oa
-	 i7fSt0FXXqlApdq49Gzkfrx6Oi4jHU0e4aNhcv7jx/VQShJ2Aovz6eOvphw+eEXi7QhIv
-	 Ira7LQf9V5/Yc0Gz1H3ZCYUIW1gdoiJ0o8NmsfXoLLYIh6Xm3yZW8eBD5wvsBK+IpQCRo
-	 wYwtsVvaexgegQBGrh2hpPEBl1+IDDX8GSVeG5erTo521EEezBJdB2xtwViTeJgAfWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332367;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=t3GjOY2MYWQgcycYO5MnYqiAMBBLBHdPV4AOnI7clp0=;
+	b=p89sBGPqTFl5uO54jiOVYBcqG+cylQnP/ZycZJ6E2oC62wGLEyXP4PsbsUwPswuoAr1L
+	 1yKQcLtUjRYnB6NFilcA9bzsqka+83QXy1UTX3ssl5lQzzt2P42/W1FK5QEllsFn/3hD6
+	 Bth9cVDDAo7D78qwDpaGMVHukCwGtCpyCuyyjTX9obZewKGHvgYc90sBpvzJB570nU8ru
+	 nfhQT9NEFGU5eNVHgsYXGPBE9O3dBCrwJEST2sdAS9xg7WpcmQKVE7jm16ZbxK3l3Aj2M
+	 BJvSAY8LpjK4bxRpF8gxRLmCwGVdZ/km1xa2oyOA7Lco2acGRYsOIDc+2reH3srsYPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QLhd2kJv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QUg1QY6H;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QLhd2kJv;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QUg1QY6H;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yq8WjB7U;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A50606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 10:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25680606A31F
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 10:59:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25680606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QLhd2kJv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QUg1QY6H;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QLhd2kJv;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QUg1QY6H
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9E7F222247;
-	Tue, 15 Dec 2026 10:53:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797332001; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Jtxqk5gJHFb8a5DqPPiXkyqOWuX1zdp6hMNFUX+MprE=;
-	b=QLhd2kJv0eV/JA24j0gGVzOnJXZel6UjpAeAGxu1NjryHcaRgBM2BxkSaSv0sfDSr5l/M6
-	jE7P1DaL34dRI+KkkzpQtSdXD8Su0GLcd+CeDpA1CHrnwxmhAaIBZlFHy+I9yd4lIGPYZp
-	cxAZNt9e7xfTDENelLE/Enk6tkL1x/Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797332001;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Jtxqk5gJHFb8a5DqPPiXkyqOWuX1zdp6hMNFUX+MprE=;
-	b=QUg1QY6HfaZaJGXE+RwGbEGI09sagfCTsIVJO/FJH3GOhtLAUzv84z6KL2GQq9U+iindqI
-	PY9vmc8O2szLhLCA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797332001; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Jtxqk5gJHFb8a5DqPPiXkyqOWuX1zdp6hMNFUX+MprE=;
-	b=QLhd2kJv0eV/JA24j0gGVzOnJXZel6UjpAeAGxu1NjryHcaRgBM2BxkSaSv0sfDSr5l/M6
-	jE7P1DaL34dRI+KkkzpQtSdXD8Su0GLcd+CeDpA1CHrnwxmhAaIBZlFHy+I9yd4lIGPYZp
-	cxAZNt9e7xfTDENelLE/Enk6tkL1x/Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797332001;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Jtxqk5gJHFb8a5DqPPiXkyqOWuX1zdp6hMNFUX+MprE=;
-	b=QUg1QY6HfaZaJGXE+RwGbEGI09sagfCTsIVJO/FJH3GOhtLAUzv84z6KL2GQq9U+iindqI
-	PY9vmc8O2szLhLCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5C17D1344F;
-	Tue, 15 Dec 2026 10:53:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ESVjEyEcIWtwfQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 15 Dec 2026 10:53:21 +0000
-Date: Tue, 15 Dec 2026 11:53:21 +0100
-Message-ID: <878q1q4xy6.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	Norbert Szetei <norbert@doyensec.com>
-Subject: Re: [PATCH] ALSA: seq: Close a re-opened queue timer before freeing the queues
-In-Reply-To: <20261215013716.46882-1-z2ad0nam@gmail.com>
-References: <20261215013716.46882-1-z2ad0nam@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yq8WjB7U
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1af1d8f9cso379881a12.1
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 02:59:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797332366; x=1797937166; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t3GjOY2MYWQgcycYO5MnYqiAMBBLBHdPV4AOnI7clp0=;
+        b=yq8WjB7UW092j5XU+VcCzLTfogwKbfEmqDDuJlAeXizPePzuim1oAAeslUG7Z+0zGw
+         ioF/d+YfbGFJZw0Xsmzh+iqyTuINVVdVAX/utqKSx/S02unGt35zAiit010wblBuu4BW
+         ajR+u0okw9F8/PUMVUkzionDAwncByZqejVyMcl5BG/nHq+CMZZqKbemo3MgFlUwz/EE
+         tUe8ZPeDVBQUu9WEl1oYb1lHV1Q007TeIbNF+BzWlbrJqwM+t23fZ8DP9FuwKZ1MiSrm
+         tAzRndvUe5nQfpiQ4GZqvEN6vxDg6MOf6APmsGRFrM7Nfpl/241Dgz/bpjxs6wRp8ukN
+         zDIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797332366; x=1797937166;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t3GjOY2MYWQgcycYO5MnYqiAMBBLBHdPV4AOnI7clp0=;
+        b=ZP9xX0tkRpaHhDIAipVeD+bv2NBhQWNvwhMiu5jkZslLq55ykLk+o3cdgLeOQQuf97
+         cCNrenJmaH5gw8olmkoZc9RAwRAgAaVelR+TnTI5/BI4y96db6rIsDW+pkRqccjpROyn
+         V0vMjq08hr5WH21PHHQ36wWEbWTTtpp9LD2kkZaKTXpGAtzGlroyReZapmFMNqmLU4zb
+         Q2Dzr+0suH0gb2fy3KbQgosXttA+glGEGdOc4NYWQGRMUTo6AWmbRdIlnKs7MB6TQZeG
+         vMysDMjUhKlsuoCRkSno43LdEZuKhzMdy0SyjOebhGMul+h/0GbElF4MQCf/otn7u6Gt
+         uGaw==
+X-Gm-Message-State: AB4q+uG9s6pvvHoaIAVYHxjsoRSxfqP5XQIRwxPK4LG+VdzIFDEMZ920
+	zhqb11JCD1xnpdrVF5ug+Famdf3yaF27isGBAUjUqcBIcJ6BPhQFmV9a
+X-Gm-Gg: AZFdTZcs8eA6zzyszmjTnHrAAHqC0o5kNtMm4GPNRKZBNe90p/7BwGF6HOlxiiWrusH
+	Yn5ERH8KT1M9KKssdsgnHAhYUm08qVw3sFooA5sNC+kIKKR+2vHYHYSYVpEAmb4upkqJmY4nO53
+	ogzMSm5ycE0zwIoqI5E4bbGfsc9DF5Hfs5qN+mstFoyvYTncclcrANmwigyHMqj1DFJzIzCpaiH
+	h9R7IS3tc2Hif1fsylSGy/HmlDK7wkDp5Q5A1avC83FRUT4QK7fLLca2AhmiItJpfll2h4sPv79
+	CLEy9gX7pUrRtGU01z9T8yLBwQCIF59RzbF3pr87o4YTrJn4Hxod1U2WoEEzgEo37CGXcptwv5a
+	KAGZzPTUYa4j1l/xrp2JqjAOkPAESo678C9a0HxJWuUy+i7Posc5fY1LFsHLkdGgkuT72DyWNi8
+	3OonLnATpVVnsPsWAFq6+GQb6h7Z9R57AIKP3sXQl6k3aHA1MPdgK6B70xxY8GYRcAQhL1vrHHo
+	eUn7T2Lss2Gb4UCq7R5UPa+W5CHZ1hue1ia1gCqbarTjw8VohouFfkFpRdfSvfnX9BmvNd+8L7X
+	hB/c+AlA5fwAsDW43YHyy7yR0IMnclBZuTyoRehiloiMHI9698ro7pcMKA==
+X-Received: by 2002:a17:90b:2f08:b0:3b8:a67d:9154 with SMTP id 98e67ed59e1d1-3b8ea01be41mr8146749a91.41.1797332366353;
+        Tue, 15 Dec 2026 02:59:26 -0800 (PST)
+Received: from SMW032656.wbi.nxp.com ([165.85.218.237])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm15338875ad.54.2026.12.15.02.59.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:59:26 -0800 (PST)
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>
+Cc: linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH 0/2] ASoC: fsl-asoc-card: add MR-NAVQ95 support
+Date: Tue, 15 Dec 2026 12:58:09 +0200
+Message-ID: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -110,82 +100,25 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 02:37:16 +0100,
-Sanghyun Park wrote:
-> 
-> queue_delete() closes the queue timer, waits for the borrowers of the
-> queue with snd_use_lock_sync(), frees the two priority queues and only
-> then calls snd_seq_timer_delete().
-> 
-> A borrower that took its queueptr() reference before the queue was
-> unlinked can re-open the timer after the first close
-> (SET_QUEUE_CLIENT), and another borrower can start it: a START event
-> that is still in snd_seq_queue_process_event() when the queue is
-> unlinked reaches snd_seq_timer_start() after the re-open.
-> 
-> Commit 2c4dc0ed50b0 ("ALSA: seq: close a re-opened queue timer in the
-> destructor") made snd_seq_timer_delete() close such an instance, but
-> by then the priority queues are already freed. Until that close the
-> timer keeps ticking, and its callback runs snd_seq_check_queue(),
-> which reads q->tickq and q->timeq and takes their locks. A callback
-> that fetched one of these pointers just before snd_seq_prioq_delete()
-> cleared it works on a freed struct snd_seq_prioq.
-> 
-> Close the timer again right after snd_use_lock_sync(). The queue is
-> unlinked and all borrowers are gone at that point, so the timer cannot
-> be re-opened any more, and snd_timer_close() waits for a callback that
-> is still running. The close in snd_seq_timer_delete() then finds
-> nothing to do.
-> 
-> This was found with the help of an AI coding assistant. I reproduced
-> the use-after-free with KASAN on x86_64 in QEMU, with a reproducer
-> that I can share privately. With this patch applied, the reproducer
-> runs without any report.
-> 
-> Fixes: 2c4dc0ed50b0 ("ALSA: seq: close a re-opened queue timer in the destructor")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
-> ---
-> Moving snd_seq_timer_delete() above the snd_seq_prioq_delete() calls
-> would work as well, but it conflicts with the queue_list_clear() line
-> in for-next, so I added a second close instead.
+From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-Hm, I don't get how it conflicts?  queue_list_clear() just clears the
-queue_list[] table.
+This series adds support for the MR-NAVQ95 WM8962 codec integration in the
+FSL sound card. The codec's XTI/MCLK pin is tied to an external XTAL (as
+opposed to the SoC's SAI MCLK pin, which is what you'd normally see on the
+EVK boards), which is why we need to change the PLL ID in the sound card
+and why we also need a new compatible string.
 
-Or, you mean that the patch conflicts, then please rather create a
-patch for the latest sound.git tree.
+Laurentiu Mihalcea (2):
+  ASoC: dt-bindings: add MR-NAVQ95 WM8962 compatible string
+  ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
 
-Calling snd_seq_timer_close() is safe, but it looks confusing.
+ .../bindings/sound/fsl-asoc-card.yaml           |  1 +
+ sound/soc/fsl/fsl-asoc-card.c                   | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
 
+-- 
+2.53.0
 
-thanks,
-
-Takashi
