@@ -1,126 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797375857;
-	b=IDq8yC74GQY9VEpk0f72gBwDx3+Mh6qb4+JWfUIIMUJPCccbFgX843jJ2U35sl4s13YY
-	 A1xXKvCoHTzZjomOfuHEFtNpCe6xHR/BO8cM9p1eRjhO/NjZ9Vn4DZiVXeSbsx/faZHtD
-	 CuV3YHXxlwuAhwDFWfKM7NDRbZNiUjbLCNJ/GBay8GdKRBUgnAOg6ZHsEXB00HkyIkpgz
-	 oxqTwtEmD3xdXf3iOJNS6KRlL/iacsqjNDZJr2Vszj4w+4da0STRBy1w2O9E/SJxIqqf0
-	 zFxd9ScrsygvgU+3Hi6wSq5KV0Tx+KbSDlcF5jZqte3dTsQa3808nRXFfuk0jC3BJ7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375857;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Z6Em8V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=;
-	b=0ejLjtUgLEhdXFLwM6ED73qrZao6+KT8YCocWDdrFwvoeK1Wah5SwstMGu4m7Ype/+Ik
-	 3Whzcvr02XPwtW4fpp6ZiMQsY3QiXbeMbxqXhdvngWaFhbWKCDvybPFjNncoYet9Kd0IK
-	 iYHUjwTm1CpYGHChzWChJnt93JNU/5WteS0Sce1KFXzPI6PxjkE35Q2UgwfNWalpCHnz9
-	 cHO8GuiTfxix0AJTAldSWt63ens9X+6pg9MN0ka8P8cEax0H1Ft6b1UFDAh+pxws54TRg
-	 S2ohgKXyM0P4wWvCrBB/3eaJPPvzr5YoXQtN1/ABU8ym0dkvT4uJ7Lz0VHDuccj4dyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b="HDv5sQ+/";
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Ngvdq7oF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797376867;
+	b=m0//rJU4CHZn2LgMjrcVyETqtfeS8WKi8tBw59vZEeuatVgVuJHsaZPt2vW0738MV27x
+	 eKQJkSKFfmdjeogQGleWHjR/kOOclBU/husC7MFPY7WVre9IIQ1ZmagkHUZ65UUtWDl3u
+	 rWEFhPTrV1CYwh4UPchO/c/xMwTNp1ZU12GyUQvPJ1c7ChbKEV6Wnx1lod3lS5omul34s
+	 8snFzPOmKHW2A83Tmnr/QdMXo+ehCPjfwvVCMD7sAL8Ue+0SUojx+9ujmqEuvi8b3CVJb
+	 cv9Jfj7SLBQEfSLLEEzZVvlrL/5ePHR7aucS4MKCQbAEMg2v1HdGaaclo8sJECGwpmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W13WKZzdfa/3xoZJT0TAU6qLiQ+ZztgPIQvQfRrB6TE=;
+	b=RDCvj5yxnunJD44QuY7WxTdW7JKqvAZVbwbIeg+p3iHTaiBI7jZxFjs4v4vURJTuS0U9
+	 UeVn78N18NcFd7iE7orJbrbbpE/JxSmnaSyRArsbszBDUQJ91rPISYm0jVDTW4E5pd5Ne
+	 doLjEpE5jn3HbGMU6l6escaDOetnTYngKlJob0iVIZf65niKDHIQiv4TfmiU9d+HRawwM
+	 Z1dDuWBuX3qhLZd8wUNRaQeTjPW5CRXMhHsZf+iVJGJBTOIaar1JH+FW2HvzG1wNrJ7iA
+	 eisE2ey5Z32gjH7LupBN+i5D9oKV4/yjEZcLnYpa9eC8gclw72omtR29kMVHFMK1b7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWHyVe82;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837AA606A31D;
-	Tue, 15 Dec 2026 23:04:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B92606A31F
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 23:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B92606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=HDv5sQ+/;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Ngvdq7oF
-Received: from pps.filterd (m0167091.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFbnX340108;
-	Tue, 15 Dec 2026 18:04:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=Z6Em8V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=; b=HDv5sQ+
-	/UtDhEoTr6j3xt8MxPK0gtuTNYFuJIwZmkQKs+AHCcIOzNmHJGgTp/0RP59u6u9N
-	Qf3Ug6e25y97hZg7tSXKdzelSVDwMwuby6Y7eDTCoc7UqBST7K3Jt9riBp9WyAMF
-	zMDibMxZDI8Tt4+u5/+IKtr4ixWsJQLjdvgAqbylyxePbqV4bvOPQ9n35mtVq6yH
-	rKBxR6j9rRL8lgAx3S5okj2J/N4mnR0yRfSbGHmbyDMFq7imXFRylZ/J93Lo217X
-	/OiXoKPfP0J7Om8OlfEXTX7jI/om7EGXzZqMZDfdHycsD2vxjsEsFArfrcxTuoGJ
-	lgG/vDCrQVmhn8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=Z6Em8
-	V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=; b=Ngvdq7oF0j5W2lsHnBLzY
-	ABjzsN3BuN+Zoz0d+x38E7YsRJah+bSNshyLK+FaSzmshuc9SHIpDxDIC9ZSUfti
-	I/9ICCdzgXUHrcbCzkh/OKpZ9ogjGKqHv/KDd2EPJKlyOiVZqNFfaMJ1zoUtvkEC
-	PZuc2P6nzffENjF8sLzmOaYL9CfZkJ2gZHNKtHtrrLR9eVXvF9LjfbiekmcYSlpF
-	rmAVCbFnHByqXoXJ9etYjd/9ajGGlPBFzV+rHebOiUHrzKDww37rsPD2z74BEKbl
-	Sn+aGxtJEFmCxdZ0wnnYDnH6SNfHTP2cYOFSew1NJXFEU3MO3mwt5FfUjpgnyIWY
-	w==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011025.outbound.protection.outlook.com [52.101.57.25])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jjnq8e23n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:04:00 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HHH6dscObdvSMfLBSsbpXFg0JB8/ML07V3y7MLktpxANPoS9XBrVbBBWCwopadXzrjKeXcB+5ydry7WrRJqcc2XIZ6ZXl/bCuhsE7YIyZCiBNm6vo66i+I0iKjFDsGMCm4ci1DpJZWWE3EPD6JNKECJhrgRYeO0IwFCmijX/jRGmxkpO02I/7Iy2+gLeoEJa0tTWvofUEVoJ8JDe8XdjTy4iyOaAQ1JyMy0vbsmvwrJ2m5EYSAl9QfmcWgR5M4Mh09Fb4Yi1Cz6wL8XgxZti/q7cStzxLR3U8Y8kCTB+xQ1Cw8LJ2gTvl3IGzNmTglwt1vl3HAMwyOx+ronLiqAA/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z6Em8V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=;
- b=y3Z17NgWojpThhZq7q8HOaeA0neo03rKGxnqils+DAS0tGV21CBidJIbg+gNxi32oy2lOdIHc2LHEvAW28FdvF6YWY3OuASg7nt2vUzdOfLRYvcENhA8LN+28NgWSIr8uYKFOiu1fMcLoEjAA/Hw2tt0kwQda0KOISqdGKrS7rGlfwsdyicqWU9oUUWufVTXUmo3m53vPHV4TfSzmCyPZSozp+RFoop84ZhJw0TwVonfLHDE1k7FDjyDg0dvDZMlnuqSLfG6h8P/whNuvCbm5Jsg3p8hl8kMGt3jVGwLUi4147UV2jaMr4NCKnKWv9svwBnQS7xxwQBTcpQziDVlCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
- by MN2PR03MB5310.namprd03.prod.outlook.com (2603:10b6:208:1f1::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 23:03:58 +0000
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 23:03:58 +0000
-Date: Wed, 16 Dec 2026 00:03:55 +0100
-From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Heiko Stuebner <heiko@sntech.de>,
-        Romain Perier <romain.perier@collabora.com>,
-        linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner =
- THIS_MODULE in snd_soc_card
-Message-ID: <ayHG0whGC59i3Izg@analog.com>
-References: <20261215224051.2181247-1-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215224051.2181247-1-irogers@google.com>
-X-ClientProxiedBy: AM8P190CA0016.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:219::21) To BN9PR03MB5977.namprd03.prod.outlook.com
- (2603:10b6:408:132::11)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWHyVe82
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e09aa5264so876893f8f.2
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 15:21:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797376864; x=1797981664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W13WKZzdfa/3xoZJT0TAU6qLiQ+ZztgPIQvQfRrB6TE=;
+        b=pWHyVe82ax1tt8QIRQmyaJ8e3eMdyzGhwHW2oUeSD6Kfa+6tArWoYUjsD7kFnvVDsZ
+         9Zofx0m1XOtIlZsWQmsDcp25lf7B7XBTK7+yVNw9LoArMzk2yYO7UTdWIEAKC3/VPZmS
+         EL29OOMOUbvPBg7DjeP7QEtHjkPAFUeHgO34BSyttOxfHizW1J+NKLUW9M/unn3ktjKb
+         UVZxmjpJutyZbFqSELAajj4U7FTwMTyEnEyJ0w6lpGxVIT5WMLRxlKMASk3P41DK9VMH
+         ltVqlUhXVNnm/eWWDnK7h32yF2r0co8Pv8BbLiWxDczDs/CtQi1v4hWzu8Wn2FKtuO+6
+         luxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376864; x=1797981664;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W13WKZzdfa/3xoZJT0TAU6qLiQ+ZztgPIQvQfRrB6TE=;
+        b=grZtTVoDVoYWwvYlMfHp1MrhPxq8AMcmOJ++UIPgWMGRmwkCwDmt6JVoHmYs+8S5FR
+         4GaI+/pdV2BRqctAlwiaDf4TWDrTcE53qr9X/HQsILO7pv1PDhgwfpu4mZDK8moJBkx4
+         WKYwj1pYtJjzjU+WSCkX62RD3M1Ghh+61zNYQvuJTzEZ8tI/L/wgbGKx2cI0dValGniU
+         k3PAGzqxHTO//EVwGjf5UeM1LHaxfoZf9mRQKOd2YdBB/FQkQsqfVC39nfEMDpvHI4wa
+         eK+dyIIxrI6/wHIQoIQK7VobhjwPFgV4wb7oO995l3WUmtACn6U912QcWCNkWnaZlUj2
+         VSbQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8PrWgZ6wu4+SgYOI7ThPUfCg0zYKXJNXhyJQuzOLc9nv2x6eI3AEateswAu6nrkpmdHu9ZaOmfBFuIw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG9wJM7ibpMq5RGgv1pjt2wsV0mRfrLg4O4wug/vhYqzKg0J5l
+	pKfi4HJ/l54OK6BDLNPEltTb3jSOvSfWVbX9MPIY80YMjXegM9Fyxs8k
+X-Gm-Gg: AZFdTZfOS+JnET3yQNv6jbnzE3XEtvzFNewAjPptoi+2+n27TWnAvYFBzkFV/0TQxOT
+	zMGYfRiGWgE/e6XoSYIvt+WaeKh+ZSkbeLBd0ESygIW/snrRLiEpAIoi7+4oe9s08XDcPFN3AN8
+	5UFY6/vI8NqI3DWfALQ/OfanEB/Q1lKEhLMu1UocP4Ndg9gkfS9cNPZh7/5/GWL6dc3MmQPMJIp
+	+itAK+ytT2t46aB5+swgbAvp+ClJ6ATx883FCO4KMedE3DuHi2P52o501S4l60EJO+GIq7ecgyA
+	XPjyhCTMkq7hUe82L5DZa48rMB6rvuJmRkcalUqioY5qY87G2J5TxfX5HCZIj/STKB/akXtdsHR
+	Cf3fWBGjK3nVHpM70Zn7ffG/JAQUZL86ZmvicRtGfKvJaEjjOy7b2LCG4068w3uKPP7pFGfsxNd
+	5qEsEW2qolWtvoRFJ0xp07XhGnhiUdsHcQ6hb/g1nHSOo/cu1V8iaux0iFJO2SIoqLpjqUB4AK2
+	HHOao5RInJSCWPh1obbUYthYoFNBzetBgu7zCnKJWZCNb6OpEt2q+xnItzsB0plwBybIZ7RQOeY
+	VNW/DLFVTui6mBJpm5I9b7+S0kigYqcQS+XgkTU9ojSYrcySc2HSGFjR8iHb4TFVnyTM/UgB6gQ
+	8dOZOuISy8pizhbicZV07vx6OqNHM/FFPc/vhHVHrOfs99kW95akn0FesbUUlgtEphCdhXZU+iB
+	rp7JcRUO68PbgIhNULDxiZMqNxFjnBgFZQlpGUL/IWAT4mIw==
+X-Received: by 2002:a05:6000:4386:b0:4e8:c223:fad5 with SMTP id ffacd0b85a97d-4ea7f0a82c2mr627758f8f.22.1797376864181;
+        Tue, 15 Dec 2026 15:21:04 -0800 (PST)
+Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5ce08sm1502995f8f.21.2026.12.15.15.21.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:21:03 -0800 (PST)
+From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Dmitriy Barabanov <qbarabanov@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+Subject: [PATCH] ALSA: hda/conexant: Fix speaker and headphone on Huawei MateBook 16s
+Date: Wed, 16 Dec 2026 00:21:01 +0100
+Message-ID: <20261215232101.2409182-1-christophm30@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -130,114 +100,201 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|MN2PR03MB5310:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9ca60a38-75c1-491b-c0f6-08df5affb349
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|7416014|56012099006|11063799006|6133799003|22082099003|18002099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Jm+UJ3ecjQLH7EP6eu9wk+/WyGBmN3EpDwfBVkgPzXXknIiK2+kODOuCS4ZEKRAspd9quC08LOr0uwr/MNlrivKBKi4l5VXVbDYH4eDa8MvrvBgfbPjouCxlEmzuXwtGFALN4c/aL61kmaEwbdUODcVnfHxPs+yMScJYjEYB9E6smPQJNOUn+7kJtqOaRA3p2nAyjIIWzfUC0kn+BBGZCLq4B8jAwZfnmHbRdUPj1XrsyNuIq1dqerZr8NtUkS0SmLRT2w29jPvz4KShKlNYtGcdOjHoWcUaEpqU4lhPKS1dcZ2Mm/kVOluZ7H19R9z19So/0ZgFwiQRW2CejUHq+l6CjycNiyC85qerpBeZw9YlfMb6rtGjTlMHpXkV+BOwjtlDNN6CNa5PaUSv4sa+Z3kQqXaXkeEYwlpD2IIlG1yiFNyTXa9SHD9HhQR4J93ZHU390vFyfS+bvA6O19RtymzAHXoFENr1ou9GS9PGyFHXlYF8pk8Lg2yY1++ztQ3bG3c+s6B/mIdOL4GoQSCAXxRvuR+biLi1iFZ52liNSFVia3vzOolEwPNlIs14+s/whn4aFa1Qu1XVcHjLL01is7Ilifi9jtwfd+2gePMmixSDhkJakwEMgjadt5MPR7u0LkEPrt6swReHNy74mYC/TivW2e0/ni85Ymq5uW4M9sY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(7416014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TGVoMi9WMWtJNUFXUk84ZlRNL2k0Smpwb0MwdnkyZGFwMjlIeGRqeUJUMXUy?=
- =?utf-8?B?V1Ruci9ENnZVbDVzbkhGdGlRakZEM1NlcTFVR3JsaER4NDRxK3FaaTZFNE1u?=
- =?utf-8?B?V3FzUkxyYzhKb04rSzFPN2svNXkvaTI4aEJPRWRvTmlZbWJpcnpnMHV0RmNU?=
- =?utf-8?B?OHlGdjMzWmZtSVllcFFZN2tUdkQ1ZFNyTTdUUUIxSE8ydlYvak4wdnU5ZEFR?=
- =?utf-8?B?eVhVcUVUSzN6NUlvTFdiejBLQjl0dmdPcXoyMDlvSlp5T201cUg5Qm5ja1Ux?=
- =?utf-8?B?bFliZmYzUUJ6RHU2V3o0SE53T3g0dDgwNjFjWXhrQWNvcjUzYnd5VWZ4R1Ry?=
- =?utf-8?B?RVpLOFB3N3N1WHhkUEdFU1diaVRkbk9Hb2VIQVh1N3c4dDRWSG1xTlFyY1cx?=
- =?utf-8?B?MVcyV05oOG9DUDgzRjJINytyNVdFOE5DY2x3ajlqc0tnZGNrWXRNeXREbTFL?=
- =?utf-8?B?MTdXcHNuSWMzY2YxK3dhZ1JzamFrSGhEcnhScTBmcHJlYkZqbU1yNWRPRnFm?=
- =?utf-8?B?RlFmRmRNTm5uQmd1dUFQRXJ5QUtVbmxnS3p5WXI4RVRGYzFZZ2RFWS9QbEh3?=
- =?utf-8?B?NEcrbnZvcFdIeXVVUzVWV1RqRG5lMEpqenNJSzNCRFJYeG9YeTBiZUthMTIy?=
- =?utf-8?B?ck9FUjNqMEtTeDIwclQ4NUhJWW5TbkNiTWFYUzdvWmprZDI3cHdZL2hsTXQ1?=
- =?utf-8?B?eUhNTldacVdCL2h5WGYrOXJYVlU5TldGeitZQjQxU0lJc0ZHNFZsWi93SklU?=
- =?utf-8?B?SzZnVERwenVlT3ZOYWQ0UlZzajFnZWNlUUUxcmRzYkZWTnVrY0VWWGczeXdC?=
- =?utf-8?B?VG9uUHlteUZ6Y1dHYTJtL0VUUU8xM2xwMWtWc0tzTGw0eGhEdms0Y1dYWXkr?=
- =?utf-8?B?c2tQZlZqN210dVZRN3ZBYTluVTN0MzZjN2xWL2VWMFpPVVEyRjg0UU5BWVdM?=
- =?utf-8?B?QWgvR0VnRUV6M3hYSUNnT2NSMXh2SjgrYTZ5U2pkRWE2dzl4UHRvbjI4VUhi?=
- =?utf-8?B?ZWQvbld5S09BSmVuZUpZWHpERUdRR3A0RXRlbUdGaWN5TUZIU2pRa0pFTVN6?=
- =?utf-8?B?TUZsYjVCblpqMEdQSzZaUzRPYnhFWDROd29aR1VlZWVNZDNBdEJaQnhIUVhG?=
- =?utf-8?B?Y0R4RlZhdGhYU09lYVpwdkx5elZ1UGgvbXl6Nk51Sk16alBiTGpWOVdZeWFP?=
- =?utf-8?B?aGVIUkV6UFBxbHA2eko4UVVQaFdPK1pRYjZpQk5DeFIrbnpxMzV3eW1PMElp?=
- =?utf-8?B?WnpjTXhPNHQ3UXB1dVY2VjUzQmdYNzczc0JxTm92TVRVNFFqUXhNUHpUdXJy?=
- =?utf-8?B?VmFKdk1sc2xNUjFRdDRqdnN6NThTYzRxMlZ5OStPZTdJazVSOWJNNFNNYjRD?=
- =?utf-8?B?cEt5WC9WcVVGbmQvRVNkeldzSkFWbUd3ckpiRU5OOUhaOXZXZUd3RlBqMkJ6?=
- =?utf-8?B?TjVCT3k4UEs4WCt4bjRCbzJiZjhWa1hYNkJISm9UTmZSN1o2aFh4V3BxU1Z3?=
- =?utf-8?B?Zkk4NHJ0S0t5RE1mREd0QTh2NVVjRlNVREhla0k2V3VyQWhiZ2lMcGRiZHNU?=
- =?utf-8?B?NnRiMWUranREb1NFejhUUnhTWnpFQmVpUDhOQnNPaUZQTVcvSE5XOE0zcVNG?=
- =?utf-8?B?RWc2QTNtNzl4dURoVUN3ZVB0SXQ4UmxtUU1BMnVaMjVKZGRINGdhMlhjQ0xO?=
- =?utf-8?B?VVBRRmNrR3FBY0phTi96UzRmN3VydTh4S3ppdjV3b3JVazZ6UGk0dHRMRnY3?=
- =?utf-8?B?K1hyT1JWUFRPVjd6NXpHalQrUDJ3VE9pTURNcDVQeXBMT2dEQjFHWDE1bWlC?=
- =?utf-8?B?MUMrNHRNM0F6N2tLaWlWVFdYMWlTZ3dZQk5qOXE0R0JXMmJmQTJNZE9tUU5S?=
- =?utf-8?B?Zk1PT2R5RXRUaVNxQi9ud283MXJMRGxVOXJYdFlURWd3M2QyT2t3SEFZQWE0?=
- =?utf-8?B?dWVpWWtoQVBXRDVoeXFaUWZJN0lhdm1Ba3I5U1djZ3ZRSUxaNklsdHc5cDZw?=
- =?utf-8?B?L1B3c2RmM3R5T1RySkEzeXhyUDZXZFdickNzUGo0dk5XdGgrRzVIUTFPNXg0?=
- =?utf-8?B?SjVvM3BOeW1ReEVVdjhnakhUVUN5UTh6dzdDYUI1ZWc2MHB5NDVSai9KNEpV?=
- =?utf-8?B?dTlJdjVXdU81YStVaUZ2OFF6ejBkTmRyYTVCbXRjYS9iVmtYa3ZRaGNHZ21n?=
- =?utf-8?B?Rk9GYXplWERFSXNycTBUTFRSSVo5M1hKTU1iazczM1JTWlcxZElra0kwODNs?=
- =?utf-8?B?MzlyUEhwRW5jNmZrUzY3QUpzbDY5L1NaUERoMDdxQkRwUnZIM2FERWQ0UTVM?=
- =?utf-8?B?a2pBV1ZWWVR5b2krM2EzWDI3M2RsRFpPY3ZaaHZqNTRuMVF1QU9DQT09?=
-X-Exchange-RoutingPolicyChecked:
-	CSRw3cORYrzkhrcyFcAkzmiaNLrKGphnMY/Djgwnu0hwA6EVidhKaI6pJCb1npG+PFPMS4LGGaUu+BhVUj8yyyjCQCkqVJQ58UbkAlFuB6GmWVNbWCgPfZrA0szY3GD986hjDAALxl311747ajyRbPmmvcved7PJy+2xXiCmvJc8AKhSgDa0hsoSHPc7Yl5MrB0QOhh/AINk5zD13PSNTwiO/ouAJZp7P7bZDDpx3LOEpndeupB9+r1EU3DYsEovqAzu9TYzLrpoeLp3Pq/DZJFh9eDs1ihtj2ciErqS32/dT/i+9xf+1GatjVVlCM6ouC/QruiGFk3Ep+kYWhdGFg==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9ca60a38-75c1-491b-c0f6-08df5affb349
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 23:03:58.3341
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yAG2EjGNIw6RWDiTeV7APi+19B/cZQEdH4saT4mklB0L3MHd7bH4P4MMZIsttcb4rWvtsj7Ifsz8CY1UHLf5ft0HrBDYpYXbAx2yf7gUU0s=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR03MB5310
-X-Proofpoint-ORIG-GUID: PfjANeo9IjSeswNgdzoCUjQtfn_6z7Xf
-X-Authority-Analysis: v=2.4 cv=fak4WEQF c=1 sm=1 tr=0 ts=6b21c760 cx=c_pps
- a=bgRCuGbJS/816vsCyv256w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=ugNRTJOwpmtT476g4l8T:22
- a=1XWaLZrsAAAA:8 a=gAnH3GRIAAAA:8 a=GaqTrCuDQcqQtQRce9gA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MSBTYWx0ZWRfX478VzPd2P++q
- 3s8j6h/1679natPdeodbRJ1dIhtv5DlyXPsHsC5y4JAKdKs6C1U4VdJp4Eb4uzRyHJqr1C4J5dp
- pCRemnVgdFcZrITfv2h4wRjAPiZxhN6xeyr4+6X9zj3BsH7jzD5Ra5gwwFWY4Zv/RCTmwbJs2EK
- dpaIPWpHsOjP+z6O2WtG2oZUX8TLB2jh/q+wdwss9P8HIY3Gd67I0Bpb2kiuPSfi4qQkUm+SseM
- FciB7x3AWMw4nBTQip6CzC/E71DGs5gGQX2rheuob/5Ly8GBgM78phNrrlzUk89K3dJ8Pa3No+d
- mwz9gYk8IxZ07bDX7cQr9lI0qLbCf56SL4E2ZFJH9X/157vMXDUOgWgcrTQToTuRMY9AfaMWkWn
- +UAZlbJjVQNAEFRmrkbka4Yg5McL2X44NtYlFlRQLR5ip1ZbkPITpU011IQkTOZtI2Dti1M8cOZ
- /FjxXQYY0UePovm60zA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MSBTYWx0ZWRfXxLMDzIO1f350
- UoJggYdT0Fpin5GFoO4bVE+8aSe8/ZYU4Ze0+jLCn+ZYrW2UULQJFz2WeLL5tbdWEm1jkkzFkvC
- S2+rUgIokTQbccXq9bM/lS4z2oCdnvL0l3TLsn39cXo9CQKCUt7T
-X-Proofpoint-GUID: PfjANeo9IjSeswNgdzoCUjQtfn_6z7Xf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- adultscore=0 bulkscore=0 priorityscore=1501 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150091
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 02:40:51PM -0800, Ian Rogers wrote:
-> snd_soc_bind_card() passes card->owner to snd_card_new(), which
-> triggers WARN_ON(IS_MODULE(CONFIG_SND) && !module) and stores NULL in
-> card->module. Subsequent control and PCM open paths call
-> try_module_get(card->module), failing to pin the modular machine driver
-> while audio devices are open.
-> 
-> Set .owner = THIS_MODULE in snd_soc_card_rk to match the other Rockchip
-> ASoC machine drivers.
-> 
-> Fixes: eaae2ea73593 ("ASoC: rockchip: Add machine driver for RK3288 boards that use analog/HDMI")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+On the Huawei MateBook 16s (CREF-XX, PCI SSID 19e5:3e5f) with an SN6140
+codec, the speaker is silent unless a headphone is plugged in, and with a
+headphone plugged in the sound still comes out of the speaker only.
 
-Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
+There are two reasons for this:
 
-I had a brief look and it seems that this was in fact the only card that
-didn't set its owner. Impressive!
+- The speaker pin 0x17 ignores its own connection select and follows the
+  one of the headphone pin 0x16.  The speaker is therefore fed from the
+  headphone DAC 0x10, which the ALSA UCM profile mutes as long as no
+  headphone is plugged in.
+
+- The headphone amp is enabled only while GPIO1 is driven low, but nothing
+  sets up this GPIO.
+
+Add a quirk that selects the output: DAC 0x11 in pin 0x16 for the speaker;
+DAC 0x10, GPIO1 low and the speaker EAPD turned off for the headphone.
+
+Do this in hp_automute_hook, because the ALSA UCM profile disables the
+auto-mute mode and selects the output with the playback switches instead.
+So follow these switches, too.  Otherwise there would be no sound when the
+user selects the speaker while a headphone is plugged in.
+
+The fixup for the MateBook 14 can't be reused, because it doesn't handle
+GPIO1, so the headphone would remain silent.
+
+The speaker is still audible for about 40 ms when a headphone is plugged
+in, because the codec reports the jack late.
+
+Tested with the SOF driver: boot and suspend/resume with and without a
+headphone, plugging and unplugging it during playback, and selecting the
+speaker while a headphone is plugged in.  Tested with snd_hda_intel: boot
+with a headphone, suspend/resume, and plugging and unplugging it during
+playback.
+
+Signed-off-by: Christoph Müllner <christophm30@gmail.com>
+---
+Dmitriy Barabanov posted a quirk for the same machine on 2026-12-13:
+https://lore.kernel.org/linux-sound/20261213140220.40362-1-qbarabanov@gmail.com/
+
+Compared to that one, this patch caches the connection select of pin
+0x16, so that it survives a resume, keeps cx_init() from turning the
+speaker EAPD on again, and follows the playback switches, so that it
+also works when the auto-mute mode is disabled.
+
+ sound/hda/codecs/conexant.c | 104 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 5b5250043a50..376a05f5c152 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -43,6 +43,9 @@ struct conexant_spec {
+ 	unsigned int gpio_mute_led_mask;
+ 	unsigned int gpio_mic_led_mask;
+ 	bool is_cx11880_sn6140;
++
++	/* MateBook 16s specific */
++	snd_kcontrol_put_t *output_switch_put;
+ };
+ 
+ 
+@@ -315,6 +318,7 @@ enum {
+ 	CXT_FIXUP_ACER_SWIFT_HP,
+ 	CXT_FIXUP_HUAWEI_MATEBOOK_HP,
+ 	CXT_FIXUP_MATEBOOK14_SN6140,
++	CXT_FIXUP_MATEBOOK16S_SN6140,
+ };
+ 
+ /* for hda_fixup_thinkpad_acpi() */
+@@ -888,6 +892,101 @@ static void cxt_fixup_matebook14_sn6140(struct hda_codec *codec,
+ 	cxt_mb14_route_unmute(codec);
+ }
+ 
++/*
++ * Huawei MateBook 16s (SN6140): the speaker pin 0x17 ignores its own
++ * connection select and follows the one of the headphone pin 0x16, so only one
++ * of them can be used at a time.  The headphone amp works only while GPIO1 is
++ * driven low.
++ */
++static void cxt_mb16s_select_output(struct hda_codec *codec, bool hp)
++{
++	/* The pin control doesn't silence the speaker, only the EAPD does */
++	if (hp)
++		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0);
++
++	/* DAC 0x10 for the headphone, DAC 0x11 for the speaker */
++	snd_hda_codec_write_cache(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL,
++				  hp ? 0 : 1);
++	snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0);
++
++	/* Turned off by cx_suspend(), and not turned on by cx_init() */
++	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
++	if (!hp)
++		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
++}
++
++static bool cxt_mb16s_dac_muted(struct hda_codec *codec, hda_nid_t nid)
++{
++	return snd_hda_codec_amp_read(codec, nid, 0, HDA_OUTPUT, 0) & HDA_AMP_MUTE;
++}
++
++/* Select the output that is switched on, or let the jack decide */
++static void cxt_mb16s_update_output(struct hda_codec *codec)
++{
++	struct conexant_spec *spec = codec->spec;
++	bool hp_muted = cxt_mb16s_dac_muted(codec, 0x10);
++	bool spk_muted = cxt_mb16s_dac_muted(codec, 0x11);
++
++	if (hp_muted == spk_muted ||
++	    (spec->gen.automute_speaker && spec->gen.hp_jack_present))
++		cxt_mb16s_select_output(codec, spec->gen.hp_jack_present);
++	else
++		cxt_mb16s_select_output(codec, spk_muted);
++}
++
++static void cxt_mb16s_hp_automute(struct hda_codec *codec,
++				  struct hda_jack_callback *jack)
++{
++	struct conexant_spec *spec = codec->spec;
++
++	snd_hda_gen_hp_automute(codec, jack);
++
++	/* Don't wait for user space to change the switches on jack events */
++	if (jack)
++		cxt_mb16s_select_output(codec, spec->gen.hp_jack_present);
++	else
++		cxt_mb16s_update_output(codec);
++}
++
++static int cxt_mb16s_switch_put(struct snd_kcontrol *kcontrol,
++				struct snd_ctl_elem_value *ucontrol)
++{
++	struct hda_codec *codec = snd_kcontrol_chip(kcontrol);
++	struct conexant_spec *spec = codec->spec;
++	int ret = spec->output_switch_put(kcontrol, ucontrol);
++
++	if (ret > 0)
++		cxt_mb16s_update_output(codec);
++
++	return ret;
++}
++
++static void cxt_fixup_matebook16s_sn6140(struct hda_codec *codec,
++					 const struct hda_fixup *fix, int action)
++{
++	struct conexant_spec *spec = codec->spec;
++	struct snd_kcontrol_new *kctl;
++	int i;
++
++	switch (action) {
++	case HDA_FIXUP_ACT_PRE_PROBE:
++		spec->gen.hp_automute_hook = cxt_mb16s_hp_automute;
++		/* The hook controls the EAPDs, cx_init() must not turn them on */
++		spec->dynamic_eapd = true;
++		break;
++	case HDA_FIXUP_ACT_PROBE:
++		/* Follow the switches, so that the user can select the output */
++		snd_array_for_each(&spec->gen.kctls, i, kctl) {
++			if (strcmp(kctl->name, "Headphone Playback Switch") &&
++			    strcmp(kctl->name, "Speaker Playback Switch"))
++				continue;
++			spec->output_switch_put = kctl->put;
++			kctl->put = cxt_mb16s_switch_put;
++		}
++		break;
++	}
++}
++
+ /* ThinkPad X200 & co with cxt5051 */
+ static const struct hda_pintbl cxt_pincfg_lenovo_x200[] = {
+ 	{ 0x16, 0x042140ff }, /* HP (seq# overridden) */
+@@ -1149,6 +1248,10 @@ static const struct hda_fixup cxt_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_matebook14_sn6140,
+ 	},
++	[CXT_FIXUP_MATEBOOK16S_SN6140] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cxt_fixup_matebook16s_sn6140,
++	},
+ };
+ 
+ static const struct hda_quirk cxt5045_fixups[] = {
+@@ -1256,6 +1359,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK_VENDOR(0x17aa, "Thinkpad/Ideapad", CXT_FIXUP_LENOVO_XPAD_ACPI),
+ 	SND_PCI_QUIRK(0x19e5, 0x3289, "Huawei Matebook", CXT_FIXUP_HUAWEI_MATEBOOK_HP),
+ 	SND_PCI_QUIRK(0x19e5, 0x329e, "Huawei MateBook 14", CXT_FIXUP_MATEBOOK14_SN6140),
++	SND_PCI_QUIRK(0x19e5, 0x3e5f, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
+ 	SND_PCI_QUIRK(0x1c06, 0x2011, "Lemote A1004", CXT_PINCFG_LEMOTE_A1004),
+ 	SND_PCI_QUIRK(0x1c06, 0x2012, "Lemote A1205", CXT_PINCFG_LEMOTE_A1205),
+ 	SND_PCI_QUIRK(0x1d05, 0x3012, "MECHREVO Wujie 15X Pro", CXT_FIXUP_HEADSET_MIC),
+
+base-commit: ad0d75422cd55b023025d1ab30000c152a1848ea
+-- 
+2.56.1
+
