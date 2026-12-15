@@ -1,83 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300482;
-	b=Eo06op+tcLGXX73l/sTfpPqaCGG29kzdAk8wblu5NWiCpLpgRDeb5T78xW2Yv8//m/co
-	 SXLgFIbXhOb2YRKY9n+utIDV1qZt22IBilDZJhC4ofx8K69aYQt18rHvOVlwqpx7DY9UD
-	 LnuLArcZppQNFxOBvvdTdpETZkn1V8xO2ugn6ziIaSrWKmlruVy6vfqOf1RUST7owb/0K
-	 BJYgwytuPo3nq5NPQRiKnc5v9i7Wp/r9Tzutf8Only7kqBX2i34IFXR30lyzRNcO8tWxc
-	 npl1JcdnxvSHOWswuGP58L5+MbxR6JUGR39Ne9eY7njgX5m2zn8InpzWVl0wJ29Czeg==
+	t=1797304252;
+	b=GB3dEGCG+n58uXjDkdgCwmt3jHKAB2JgMmiQVUQQzMijMQQIeXEq18DXqrR1I7+muoEP
+	 OTlVjODJCS3GWCsN0Q+E6kajcDqxbeNlr8/5mx6YB7RO8+mCq1+a3v7kVZddLrzLgZlDt
+	 +JH4vQ2SdtKcrwIb/KUS5cCJbWCBjTRAkNivONcLjlzTSMwXVhAbVYF38rPDbFeZ5t4dT
+	 PgPLKN7+4RzNQkLBFUzqgHTSkyG9tLllnDJEBHtYKNvFQChSsrbaTWvn9BH686ju7NQ8G
+	 YGujF9CCv6RXygFnCrKnbdFXW9xRQypbNpuGruodpaJimo1EOhSfAcbpgY5YM9ndj9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300482;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4a+ZQzXP1AeaDVOG+U8N+Nyx1rYWZuGhFfbU+pyQtoY=;
-	b=o6zNEEkbOzRT9pZgP/sZFLJmsjkz4u6zuSrheq8FBn6dqnSxUfqxGj67WoxmO5hVEio4
-	 QiAabxT/dgESS8PUcsuKBGXlsWbvYHoNgw8/xvqzQ3/Ksrb5BlOVBCN9WKUjqH0l/XEOx
-	 Vub990GKBbqOY1Y127JnsQKhHIHEYkT4a6IH2fRLylHUDgQIQxtx+7UKHc6C3eO/D668M
-	 kHhZTAmFJhJi/v5KVqjyaOfQmVHXUascJm2B5CVsyuFfl6cpOEzt6mHE4vG5zkpUBFTYA
-	 HN11Vi5sk9ANVJ0RxuF2jL6Tvzn0OQ/8aErADAW0Mrpl4fnRcvdm8CVaTyPhqwWPhfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304252;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=BK4sdcxlh6GobxcOW32cxmiS4gT4Yl/s7UjLh5liA8o=;
+	b=PIynqzUPktRn1rGYWdKahpJnDFOHiWbI+gAj335x5y+SfInDFX9s+olGGjcwmD33jIxA
+	 LUz/fYWMupBQl/Gg9AkmbLWu3bmKfNGEeR18rItEk4aUNA+ZExQ/IjcXwzqi3sObxKMj6
+	 MD8/A4E97Fazko7Cxy8u4uQSDsG+LvcmwbDHm8zLTolmnmlyEYHld9iYSLfmgpUvB1L28
+	 72X8N4XFGBbA5W/FRg/DSJM/llnbgGtLhp/qHVtGaWrttiqIBw5n2vuOaDO5UxiPL6vVk
+	 RRvQIU/3ZJ4gc0rzEol4ubAKOiEKqwl/qxSOaRmgQn2ru5ukKYKLc/bdxyq3nSj0ZRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=nIEmG3dW;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4hLw6+my;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE4D606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 02:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C77A606A31D;
+	Tue, 15 Dec 2026 03:10:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C77A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=nIEmG3dW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797300477; bh=4a+ZQzXP1AeaDVOG+U8N+Nyx1rYWZuGhFfbU+pyQtoY=;
-	h=From:To:Cc:Subject:Date;
-	b=nIEmG3dW6aFMMHoenZZIbgz+RKzq93CBAp/lg8YMeQdUhtclT2QjBMQvwiFKEHoev
-	 1011NF1vEfWaXpf03Lt39QUGjZf5R/n3PkjYPwJq+rxhniKkJpO9GXG31f2dokiyeE
-	 8Rjli/MOsMQyyIkD9+qmEkcIrLcqciYixmFoJlE8=
-Received: from server36.. ([2001:da8:b000:6213:2c68:3e71:7e23:672e])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 1F5AF628; Tue, 15 Dec 2026 10:07:53 +0800
-X-QQ-mid: xmsmtpt1797300473t2r4ommzr
-Message-ID: <tencent_0D09965CCC38B82BCC42687FD167B71B4406@qq.com>
-X-QQ-XMAILINFO: M9VsxC5s0NEwh9Dw3bWxONOG+Xnc4ipJ8uQ0jFlDFaxjRpjA8rEvn8oaAxL2Lt
-	 mqvPflAhEIhA+8iZudJ+ch+INhVSwFrt4keTvSCxa0/knKAo8EGrGRSkWG+GBkmXkv3sfbSXbq0D
-	 fQjQqt8YHwNPWss3hk4VoL0E8pU8274ql1tH5VtMmQ6ghr9XiuD4Y6WzQJa7Wmc4oAUOth4xxWDD
-	 huJsWb5H5KBmwdMSOcQdz7/A2lI5Lbula1owf9qrL/w/yFguNEufLgeXJAGM4tiRLfJZyX1lxA5T
-	 87FA2nJn229k3YlowAi5gOuhtd3IkvaCqaqz2LEKTUpNStsWnA/vUDZ5rmggnR2nOgXxLPfViXxz
-	 8tgC+OVoylDC1WjzGI6KQKNAAW7HXSyhaoycjfJW0lNth5Lp1Ombl938ejgxdPkjOWIl2sqe9T0e
-	 8366oIN4p4CFoLKd4gtNZz3Ms5mBavI0r2uRusHJyrGhvYjANOYvfAs6oTvMtXIMR8Vl2ItQp4lb
-	 axL55vTXeapRYDbcDhvfUoxW2PIIqOi3w7Mc+2k82nwTcrAvBVD4vGEj9jSDeN04POZMoKPTHUOU
-	 Q/faZze3qcWGTAuFpz9THEdW98vAGaMtqpd+W+DxCPdoAFU+FpXbwlk+yrQOs62LvKoU6FVQlv5V
-	 pncHqoSEv9OzH0baM5OKISKkSjH/Jv1qplnr/ylmaAemGj9Vrgkg6ORbmBhy1jxQ76DsByC6fBmc
-	 9MQI4CfPBIozhDGZ6XfHLeZWM+IrWTpB/W7vprAjZbvSYK1iCxGu+hbmDzz+5PqV/ZAnVfiUlIFV
-	 JbOsTIsLLWO6hlB0d4Y20LU//QexFI7aPnK3w/XR+udQ/Unc2UnM+TkiH0c6ny3tb/yeIo45LJ7t
-	 /nhcsfM79efoVZtnuJEd4rA0fMEH59Eq89E6bAGtCKaLjLVgaoYqf4B4dP2MiqL/pi0rqQInpGEn
-	 OnRFm9jx4I47g1iNrgS8wT1Ia9kIhIeLbkKPmaM+SAQsbr4ZGTQHbtuwOKdam4WYvt9C9ZgJ/5Xl
-	 CT4hGQ+TgLmSjSStBWOkivFtlqlvtNloP4U3dAgZ45/rHexNamA92u5F9DdihE633EQDBCGMATSN
-	 yVO+RY
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Syh-Xiong <1850029304@qq.com>
-To: lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	daniel.baluta@nxp.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org
-Cc: kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	Vijendar.Mukunda@amd.com,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH v5] ASoC: SOF: ipc4-control: Handle TOCTOU in sof_ipc4_bytes_ext_put()
-Date: Tue, 15 Dec 2026 10:07:50 +0800
-X-OQ-MSGID: <20261215020750.363225-1-1850029304@qq.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4hLw6+my
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=BK4sdcxlh6GobxcOW32cxmiS4gT4Yl/s7UjLh5liA8o=;
+	b=4hLw6+myVhUgFozryzYpWZv5BL51c5EgKmwZlY3dH0ZRzDhlugCE2wkIdt2nSgnr/C/d+99ri
+	023SmuLIsxj4u1Twy1VQU0y1iCG9vt55xX+w6WeyvzBc5u1gS/ENvpQ/KyqOK1V/OrBWhuZWrjt
+	c0n24yQl/mGG3yubMOJscYc=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jpMTH0sbTznTVr;
+	Tue, 15 Dec 2026 11:09:07 +0800 (CST)
+Received: from whupemo500017.china.huawei.com (unknown [7.152.184.243])
+	by mail.maildlp.com (Postfix) with ESMTPS id 919374058A;
+	Tue, 15 Dec 2026 11:10:47 +0800 (CST)
+Received: from huawei.com (10.67.174.49) by whupemo500017.china.huawei.com
+ (7.152.184.243) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 11:10:46 +0800
+From: Ye Weihua <yeweihua4@huawei.com>
+To: <stable@vger.kernel.org>
+CC: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Stefan
+ Ghetu <stefan.ghetu@nxp.com>, <linux-sound@vger.kernel.org>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Ye Weihua
+	<yeweihua4@huawei.com>
+Subject: [PATCH 6.6.y 2/2] ASoC: fsl_easrc: fix lock leak in release_context()
+Date: Tue, 15 Dec 2026 02:40:37 +0000
+Message-ID: <20261215024037.2817460-2-yeweihua4@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215024037.2817460-1-yeweihua4@huawei.com>
+References: <20261215024037.2817460-1-yeweihua4@huawei.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -88,173 +75,68 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemo500017.china.huawei.com (7.152.184.243)
 
-The function validates the ABI header from one userspace read and then
-copies the payload from the same user pointer, so concurrent modification
-of the user buffer can make the copied data->size differ from the
-validated value. The unchecked size is later used as a length when sending
-the payload to the DSP, causing an out-of-bounds read of kernel memory.
+The 6.6.y backport of the upstream context ownership fix converted
+upstream's guard(spinlock_irqsave) to manual
+spin_lock_irqsave()/spin_unlock_irqrestore() locking, but the new
+"context is not owned" early return returns with easrc->lock still held:
 
-Data is also written into the live scontrol->ipc_control_data before being
-validated and without holding swidget->setup_mutex, which exposes it to
-concurrent widget setup and races on the backup handling in the error path.
+	if (easrc->pair[ctx->index] != ctx)
+		return;
 
-Fix by copying the TLV payload once into a temporary kernel buffer,
-validating it there (including that it holds a complete ABI header and the
-declared payload), and only then updating scontrol->ipc_control_data and
-sending the IPC while holding swidget->setup_mutex.
+This is precisely the ownership check the commit promises to support, so
+when it is taken the lock is never released and the local CPU keeps IRQs
+disabled; the next easrc lock user deadlocks.
 
-Fixes: a062c8899fed ("ASoC: SOF: ipc4-control: Add support for bytes control get and put")
+Guard the whole function with guard(spinlock_irqsave), as upstream does,
+so every return path releases the lock.  This is a 6.6.y-only fix;
+mainline uses guard() and is not affected.
 
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Fixes: a8da2b929a20 ("ASoC: fsl_easrc: fix context ownership on repeated hw_params")
+Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
 ---
-Changes in v5:
-  - Remove the redundant copy_from_user() after vmemdup_user().
-    vmemdup_user() already allocates the buffer and copies header.length bytes
-    from userspace, returning -EFAULT on failure, so the second copy was
-    unnecessary and broke the "copy the userspace payload once" intent.
----
- sound/soc/sof/ipc4-control.c | 86 +++++++++++++++++++++++-------------
- 1 file changed, 56 insertions(+), 30 deletions(-)
+ sound/soc/fsl/fsl_easrc.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-index 665afea29d28..542865e29de5 100644
---- a/sound/soc/sof/ipc4-control.c
-+++ b/sound/soc/sof/ipc4-control.c
-@@ -653,8 +653,10 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 	struct snd_soc_component *scomp = scontrol->scomp;
- 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
- 	struct sof_abi_hdr *data = cdata->data;
--	struct sof_abi_hdr abi_hdr;
-+	struct sof_abi_hdr *new_data;
- 	struct snd_ctl_tlv header;
-+	struct snd_sof_widget *swidget;
-+	bool widget_found = false;
- 	int ret;
+diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
+index 9fc67b1e79f0..9a0febbddcda 100644
+--- a/sound/soc/fsl/fsl_easrc.c
++++ b/sound/soc/fsl/fsl_easrc.c
+@@ -1341,30 +1341,27 @@ static int fsl_easrc_request_context(int channels, struct fsl_asrc_pair *ctx)
+  *
+  * This function is mainly doing the revert thing in request context
+  */
+ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+ {
+-	unsigned long lock_flags;
+ 	struct fsl_asrc *easrc;
  
- 	/*
-@@ -662,7 +664,7 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 	 * the length (as bytes) is needed to know the correct copy
- 	 * length of data from tlvd->tlv.
- 	 */
--	if (copy_from_user(&header, tlvd, sizeof(struct snd_ctl_tlv)))
-+	if (copy_from_user(&header, tlvd, sizeof(header)))
- 		return -EFAULT;
+ 	if (!ctx)
+ 		return;
  
- 	/* make sure TLV info is consistent */
-@@ -681,6 +683,13 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 		return -EINVAL;
- 	}
+ 	easrc = ctx->asrc;
  
-+	if (header.length < sizeof(*data)) {
-+		dev_err_ratelimited(scomp->dev,
-+				    "Bytes data size %d less than ABI header %zu\n",
-+				    header.length, sizeof(*data));
-+		return -EINVAL;
-+	}
-+
- 	/* Check header id */
- 	if (header.numid != SOF_CTRL_CMD_BINARY) {
- 		dev_err_ratelimited(scomp->dev,
-@@ -689,23 +698,47 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 		return -EINVAL;
- 	}
+-	spin_lock_irqsave(&easrc->lock, lock_flags);
++	guard(spinlock_irqsave)(&easrc->lock);
  
--	/* Verify the ABI header first */
--	if (copy_from_user(&abi_hdr, tlvd->tlv, sizeof(abi_hdr)))
--		return -EFAULT;
-+	new_data = vmemdup_user(tlvd->tlv, header.length);
-+	if (IS_ERR(new_data))
-+		return PTR_ERR(new_data);
+ 	/* Nothing to release if the context is not owned by @ctx */
+ 	if (easrc->pair[ctx->index] != ctx)
+ 		return;
  
--	if (abi_hdr.magic != SOF_IPC4_ABI_MAGIC) {
--		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n",
--				    abi_hdr.magic);
--		return -EINVAL;
-+	if (new_data->magic != SOF_IPC4_ABI_MAGIC) {
-+		dev_err_ratelimited(scomp->dev, "Wrong ABI magic 0x%08x\n", new_data->magic);
-+		ret = -EINVAL;
-+		goto free_new_data;
- 	}
+ 	fsl_easrc_release_slot(easrc, ctx->index);
  
--	if (abi_hdr.size > scontrol->max_size - sizeof(abi_hdr)) {
-+	if (new_data->size > scontrol->max_size - sizeof(*new_data)) {
- 		dev_err_ratelimited(scomp->dev,
--				    "%u bytes of control data is invalid, max is %zu\n",
--				    abi_hdr.size, scontrol->max_size - sizeof(abi_hdr));
--		return -EINVAL;
-+				    "Bytes data size %u exceeds max %zu\n",
-+				    new_data->size, scontrol->max_size - sizeof(*new_data));
-+		ret = -EINVAL;
-+		goto free_new_data;
-+	}
-+
-+	if (new_data->size > header.length - sizeof(*new_data)) {
-+		dev_err_ratelimited(scomp->dev,
-+				    "%u bytes of control data exceeds the %zu bytes provided\n",
-+				    new_data->size, header.length - sizeof(*new_data));
-+		ret = -EINVAL;
-+		goto free_new_data;
-+	}
-+
-+	list_for_each_entry(swidget, &sdev->widget_list, list) {
-+		if (swidget->comp_id == scontrol->comp_id) {
-+			widget_found = true;
-+			break;
-+		}
- 	}
- 
-+	if (!widget_found) {
-+		dev_err(scomp->dev, "Widget not found for %s\n", scontrol->name);
-+		ret = -ENOENT;
-+		goto free_new_data;
-+	}
-+
-+	mutex_lock(&swidget->setup_mutex);
-+
- 	if (!scontrol->old_ipc_control_data) {
- 		/*
- 		 * Create a backup of the current, valid bytes control. Cover
-@@ -717,29 +750,22 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
- 		scontrol->old_ipc_control_data =
- 			kmemdup(scontrol->ipc_control_data,
- 				sizeof(*cdata) + scontrol->max_size, GFP_KERNEL);
--		if (!scontrol->old_ipc_control_data)
--			return -ENOMEM;
-+		if (!scontrol->old_ipc_control_data) {
-+			ret = -ENOMEM;
-+			goto unlock;
-+		}
- 	}
- 
--	/* Copy the whole binary data which includes the ABI header and the payload */
--	if (copy_from_user(data, tlvd->tlv, header.length)) {
--		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
--		       sizeof(*cdata) + scontrol->max_size);
--		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
--		kfree(scontrol->old_ipc_control_data);
--		scontrol->old_ipc_control_data = NULL;
--		return -EFAULT;
--	}
-+	memcpy(data, new_data, header.length);
- 
--	ret = sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
-+	ret = sof_ipc4_set_get_bytes_data(sdev, scontrol, true, false);
- 	if (!ret)
--		/*
--		 * Update the cdata size. Use the payload size from the control
--		 * data so that a restore of the last known good configuration
--		 * does not get overwritten with the size of rejected data.
--		 */
- 		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
- 
-+unlock:
-+	mutex_unlock(&swidget->setup_mutex);
-+free_new_data:
-+	kvfree(new_data);
- 	return ret;
+ 	easrc->channel_avail += ctx->channels;
+ 	easrc->pair[ctx->index] = NULL;
+-
+-	spin_unlock_irqrestore(&easrc->lock, lock_flags);
  }
  
+ /*
+  * Start the context
+  *
 -- 
 2.34.1
 
