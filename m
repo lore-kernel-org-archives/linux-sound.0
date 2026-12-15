@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416811;
-	b=ZyKQtDsbFYY/cv+fJ0KRh65VHAhVgmxl/aL4I10p5gHqHBbnxRNiyrsBhn1pDeAiTykj
-	 8iH9be8npcLDfZnMqsm+cCNBR/3useqQFfg4O8blXaabPP8ypZft8kxYykCQK3kxbsWm2
-	 9mfcG5J+yJSgi/v5UCYxwjkc0zV4nH50ynRc3Zqz9f36MnyxNh9crgvJauGdb+tfVJQhi
-	 1TAyIxawqr29M4zdTvBoH33xA6JYYgm8uDViLIcjLPK9YEGKTeHW1+Y/FOa82Xza6S8FF
-	 zSt3F/GoO7W1Y+K352yC1cm4+or2qsmaJ29JUu84zsQbfrbQHm33Ls1Kyd9fvgu7wkg==
+	t=1797416815;
+	b=acai6+9iniVHj76FlowJ6Z3F24l7EkHO+ohKakMl4IFp1sFsnyrUNX/WBjjIMlVqzzq0
+	 rA9kTw90fBwebvsWOCbzwYwoPuIwME4pRwXXegrgPKM9PBMaqlBPNm+schatDXxNAIwEx
+	 Khgsr70t2FmQGeCU3wDemWUb7Vqr/8FSnqJ9DjX8lOVJEIm+YWLClfSigcSerBuVmUMWm
+	 eWm+pVDN/CQcW+HfcbBPLcEHDizKU9ordPsyqMfn68icEC3trR/d95egQYv3CxRIW8bm2
+	 QGtDMH/bxxnqLmttQsgtrD1kQJya8e3gqTWwbAdcbgCLRE3+6QMlBFmV8itPlJ4ecHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416815;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
-	b=22+OPxheqQAZ69IFXis7mhOU1khNYjnXLVoIwUWMN26N2dPVr226pSMwMPQIg6bzeN3X
-	 9r171gQLQ6J9n90XRua2AsWtrX7YdUwJXLMT0wSheMjwb43rOHb0IiWCX8DNJZE+1hz/a
-	 P7M5DepYM85fT6yq9yQinHD5ljwF/bylHs/N6Q1Ks98OGVuF04Hn18Gk2o4+MHvS9oOIR
-	 GEDQXhpcggXmbZqMxffoNr3AQ/klnoXx+f7VuOOTWUYzs8+82S7sDlGDrkcv7MS6dFNJu
-	 HG7EKS6GI0UEpeNjMqyxGAX5Wyo0Ks3t8O0BxJpjvM15cmn/Eph0tqpYyVhKZjt4dDg==
+	bh=rz7f+Kbkm4ZTob6qCwUL6+yeeMNkgLLl8kMaR/Bcj8Q=;
+	b=kGqmnrh6mysiZrmqPnvwH/iMdhkSbVU269S38kqDv2UEnAV3DsrQVGTRhRroql88VWLF
+	 3cz/CKdS2VoBlXkI1/6QaqaOAt1FNKb5yWqF5BJoodfAXNxYGSZ/hU14P9VLs2TdvAKus
+	 XzHgNPNz4PsB3Q4X+JJMGwHBmXzKsYvaeaVubiTOjL5VDRm2ZCN3Kx27uWyyYzk3xHjn+
+	 KvzOf80SCQ5GKMC03lYn9lEGSLW3mWwHXVvHjTn57gbPXta6neqiDczURBoWpWKAP87lq
+	 TpsbcbqFx4SBdaF2uO2bVc2rju/31yQHaVxAsAP2KACJjZVXe4eDDCOKxJ4KwtAPfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DugwpjTN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0664606A321;
-	Wed, 16 Dec 2026 10:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0E4606A32D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC551F01562;
-	Wed, 16 Dec 2026 10:26:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DugwpjTN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40311F01566;
+	Wed, 16 Dec 2026 10:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416811;
-	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
+	s=k20260515; t=1797416815;
+	bh=rz7f+Kbkm4ZTob6qCwUL6+yeeMNkgLLl8kMaR/Bcj8Q=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P6ysnhStY7my8O3vj0Q8w5ue7+GFwhFhLz1k1BfuZoPC2Y+iLxaxvr+YBYBCYZmmd
-	 GfpzQgzYZDXARbPqDwwu4fawhe2/5dNK15P0oJwKSeVgo/24BZ7tL7OUC8KVoDlHVi
-	 387nVKAPQ1mVsR4lD5xfEB32ugFB0WrEUt6b8iXVJd/VRmWWXA6zRkm+nt+g6Id/51
-	 pw4K2cHdgICIcjTLf0bzddMjjJ6tCaF6IVwCZlPlYFK335blIaKaQ2gUFRLayiXji/
-	 teVMiWubTo0XjtrMDsuvYOfHhCmJC3y7upx2+nBHBxvau2ZWsPuW65MkEbbUh/IPZG
-	 xqCSvgqa1IhEw==
+	b=DugwpjTN8Qw1W5M0w5Ti5R/A/Tj8haBpEfkqsKRrpm5aRjsG/Xj33PpCI1LenJxLW
+	 E9ZnHbIAtBk1He34Kv3FSIruWeYZs2GTV6b6i6hDZ7VXibHRLluk4MdIaSJvcBnsso
+	 2DqU1d/LQ4C+fD0TjQwzo8oVnbHwQ0JvJ0EtGvNLcGzXVEiKRpsVuARbwVBLeWIb+G
+	 wrJ8GtSEMHMZMoAgN92bsLUQdfedjSaaNTWpm5GJNWbTR6G0hzT6KSeHuoUowlStP3
+	 8JIQ4/wiuSlGYn1W53sWoajANn+1bo4Z71jlYLtNNbSau6xmBbuiEGTRtskGWU95LL
+	 YJwHsJpQRD/Mg==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>, XinCheng Wang <guomin16600@163.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261214014852.27651-1-guomin16600@163.com>
-References: <20261214014852.27651-1-guomin16600@163.com>
-Subject: Re: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization
- with cleanup
-Message-Id: <179735555150.5619.11510198907421244250.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:25:51 +0000
+To: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, shengjiu.wang@gmail.com, 
+ shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261215084609.3027340-1-shengjiu.wang@oss.nxp.com>
+References: <20261215084609.3027340-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: ak4458: Balance shared reset on register sync
+ failure
+Message-Id: <179734964893.5619.17201508053893523171.b4-ty@b4>
+Date: Tue, 15 Dec 2026 15:47:28 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,17 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
- h=from:subject:message-id; bh=xRBbVT7wbk5/gHq0zhjDgIu/W6WfkcGtgzYRb/1hlUM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0tNu/9C2ULZ5Fs949f3+rJwVP+QaVS+qhD1xWm9+Y
- 3Lxhu7ijlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwk7RMjwz2zT6yZh+YFbPI8
- ezCV5c/7EvfmjGu573zDfvwPlZzo9YuR4fjmOIWQTvOr3Uvm31SRE3n52jvKep53F//Ui2LZPY+
- j2QE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=uH3j+b0/S2S70EIpS3UETgF4tLJ6D1iOj9wDxXsZG5Q=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0nMMHFlmCulH3twTJGlTem5B7mu2S83h60r5et755
+ C7bt7Ono5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM5F8/I8P5auP2kU8/vFjHv
+ eSC8wqHH9+zKa9ozVilNLNAwTfu+8TAjQ+N1FoM7GyS4Ts3eKFo/W2vmvIB3e1Ui6jgLH1Y/qHL
+ 6zQ0A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 14 Dec 2026 09:48:52 +0800, XinCheng Wang wrote:
-> ASoC: SOF: Intel: Pair platform ops initialization with cleanup
+On Tue, 15 Dec 2026 16:46:09 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: ak4458: Balance shared reset on register sync failure
 
 Applied to
 
@@ -88,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
-      https://git.kernel.org/broonie/sound/c/fb79f7e11a77
+[1/1] ASoC: ak4458: Balance shared reset on register sync failure
+      https://git.kernel.org/broonie/sound/c/06c4bc39d6c1
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
