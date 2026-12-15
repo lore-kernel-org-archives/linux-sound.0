@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334051;
-	b=EqeLYIUZ49jagejyweR3ssJ/9ph4LVaCkdha8pnTS6wdjRd/gMnhNKX8fZwwpGHNgyzu
-	 oz9TAekn0ZbpjXcsX37hNpEBQgIJZK7RlFSPrXksT1i5D+0ggdwNkX2Rei6d0by2Yl8Lg
-	 v6HrkfQymYLuYhAfyv2vd7noN2Sm/SEtFywocinkPlLK73rFPyjODw08q+nFrqoHZGjBo
-	 pUwvZAgF7hLXfFicqCHiClw9HVkOa1Dyz19/Ls1G/RaC7NXDKdFPifw5Ef3zAG8M6IXlu
-	 QcU6l7/d29mwEYkBCU1jz0oiqImouWBeNbeDWGfcukvxjEMwThDlZd4Q7vJxpb4n+rQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334051;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
-	b=vqEmTgrYoK5n6CnZX1mwjyligl+JfkAoocbZKhr+u7hFNVsv6K6tEifQ0gYZxcdZZ6yk
-	 WvFArH7ySVNKrj288nrCqdQGJxfGKu+yFl33RAhwr+ohuq2PU9EmjVWZVokSmq0HP8GgR
-	 L9KEeAPhU+KsVH67ruTH402y0N4AWn+7WtAFvtD6xVVysrNC9KU3T/Wjxn+ml/mzAz1+0
-	 EtAcSDndV1ZHtF9NFhglh6/R5ast85dPFKkNuNFHsrfsx8nSnWwY82nImbmRr1UvD0Tks
-	 Bh6ugSYiAnMaX1CFc5hCSRNbDikFIwQOXUwKsCdQeZTMKGGjzWk693N9fc1YW3HiMMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=a1oNHMlg;
-	arc=none smtp.remote-ip=203.205.221.240
-Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.216.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797335560;
+	b=ZI6IkWRHQiSQ5/wfNsgNuUiPMqVV2mHCx2tcC454wPuoNzRllcNE0lArwV6usdu9FepE
+	 DfneaykahIa8i/oZNqhIPBcCL94Y1aOq5X/FZ/ORQP9uynM8tDJHj4/3u5MEkAqPiK1WN
+	 WXda1Y/11cLMX8q1JwsKKSOt9WYeJk9d1xtvw3nYOqLhHWwaBJj26IhntHA3VsoviYT3q
+	 7m6ILbrTTz5FXXXu8JHAIecw+anp0Tx8n+y8a93n/ovrwpX9ofnE3edfxUTfIar8zrC5U
+	 hluafclGhrlM2KHiQiQCeJHX5XptQZLF9XQc7rjbBorDc8ctB1Eg9AjyXb6+GpXRM1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=9lsbm9ozcbMzbuxl5vR3w+ok/ykkcfiu2b7nlPByHss=;
+	b=SZ6pJHW117hmZx8PV6r5TzK8tNwORIxqMX3JFNqkYDZLBy+LM2LWpV19k0TYSYeXsT5w
+	 hlrdpHTJ0na8RdbYsP9jZ/cinglF7JHZfJ/VDF2PRroC3jRvHqN3QAC2AKGFYyynY/6m4
+	 KrmJxPr4i+UYGQnSQHE3TDqY2slDS2+3XQNqcj/8YqrziADsu7oNrFOEw1+CxroNO2q6v
+	 T0XbyVCsziRg3RNgI5aLFEn80dGhcHo6bCXsgymzzTyli4PIPkwaLKf4+wtZtklKyWds0
+	 OQ8ewwC2xqGRXAIStTF/EmLZqiadRpEN6qwCuTWwv+PZHfnYNBywf5ajKuN2EhjWklg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrOxb77B;
+	arc=fail smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF02606A31D;
-	Tue, 15 Dec 2026 11:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF02606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99ED606A31D
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 11:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=a1oNHMlg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797334020;
-	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
-	h=From:To:Cc:Subject:Date;
-	b=a1oNHMlgXz+QvWZoyHjh5w5Rp75PEA34PZBtFnSWeEj/EbVz/i6GfV5ZBHx0b06YW
-	 1A0Gh0iyOcEJ7r3BY4Xd3l1sOUBMqp7qaNMspmAUjPy1O+Nu2fg3Aw7+hb1ERqGHiM
-	 UBu/DZa1niyNytBR2JMx37WWTgNqYmhjPHvORaIE=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 6B8B82CA; Tue, 15 Dec 2026 19:26:56 +0800
-X-QQ-mid: xmsmtpt1797334016tk2ivoe0e
-Message-ID: <tencent_C609B6078F489CCC0F13E435189C8E89A806@qq.com>
-X-QQ-XMAILINFO: MZtEYADUG4Ag5rsWAg9kMnML5w4I68gkuEXaUNsVq0McjKXTZ6tJKQ17zzA7K3
-	 QtOph6cPzbhcTlRRhqfldXtvRifudBaISZM87GONvFGi5iJu/KzK8Tnls0NwLyMurGp/UXv2wm8Q
-	 fZh/5/fg9KbSdsOVOew5dEiort1soEsBCyQTRTOcXd0tHzXDjwbgtoeyeCt6J/XmahkubTP8mA+O
-	 quDXVaPdI27+zhk1RJzM8U2/KrdJ37FhKRnZf0W2EjTvOpSV1ARLvMZeeod+mzgPgctKW4Ir55AN
-	 OSNi3fKt0uM1P/7IxDOWrb0Xc3aSO6MDoEprlgMX8EfS++lcHO+PxM6vSD0DXUzSOql9ZlQP0lYY
-	 5GCSSsxrV/F2H7tZAymZVzsnwlHarG6zlPkxNTqpt6c2ZzrdMQldqapxDO3zs8QXXi8wKG1WNuDs
-	 /H251UygFGliSadY33mo8KqBbK5xmuJCwZumLatVBLywOjoVoCLEP9+kk8bH8hWw9o/GYHnc4Qwp
-	 adyOZnirMtc0Gwn6DW4YDQtnG3ceQCdzPf41Ambn0LF0rz4GMNcpUOHTRz9+aJj/5YlYRVt0F46v
-	 62mgKbfD/MwTkZT/GPDWTSOFjDLDDjlhihQZUEzlC81fWlz1sFQ2gYHPwkIWKEt/yPJNS74UNbMT
-	 7Akfzv/g7hNHJ16IOc0WEC0sFgygFonK7iwxoSWitbl+vJKckSSE8LFsx5M+RzJVggRbhSQ48dS9
-	 Vcx4qNefNhrMuBtkNtahhl11j9pjL7GoWSd5v0es4w4denPZqietsObAa7uC5LGvY2ExCCM2ykmk
-	 IJDlMv/yv2KG80hhpxYXctZg4fWkpCP4nfJn4366DdaVtJ8HZBeNK9wNYsIyN7xyokiUD2UCpDad
-	 76RP0jFzLsZd/TTF8ZgXWyblr2ZZNnt+RSC8GdurzPA9saRJDuP9Cy0LMSv9PGIgoTNwmi5jrFxJ
-	 YR1/7wlVWSyr9AmK9+JhRC0gMpVuP0AHKYjfDOF52FhpcKpOCgNPAEUM7B0ZY/nZCOHtAarZAXQE
-	 Vx9fRVI+siVXK+mwnse7f/SwdEYppHIvCVJS2n5L/rl6XB2hIcBm4r/hd2PZ8LZ6DS6/hRx/0ES2
-	 Q58oAVjYK1qNTxZQVMkYeOqWnYL94K2TLXKaSjvaNTvuowYSxsMyAL/HDp7Q==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 RESEND] ASoC: amd: yc: free the parent IRQ before removing children
-Date: Tue, 15 Dec 2026 11:26:53 +0000
-X-OQ-MSGID: <20261215112653.2728536-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrOxb77B
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so342009a91.0
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 03:52:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797335559; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dXaLBrUnAtcyFmkq0c6G69xsQWxdf4i8bNbSlDn0/gpbHrYzfGOuOhpyqSCkp4nG/D
+         mkzwj1guBrZAHxfP2Ea8Oa5z0AkomqUL2xZQvQZlSgxAzavFIP56//ENFYIaK//8BUzG
+         EggFOKX2fGQZGRTFgR2EQwYghFZ9PlfDZFw7ZUILWZ3hDzlFFOQXD/JsrAyRZ4+PBMvh
+         QHY+rn95rKcXl948sRu2+9UOKyyRefwlSsNo7i1+9zWehj36+vVtSTXQSzl6BgEpQ/D9
+         GjFVT69XtMlnzhy9Jb+Eb24lYhMZnr/bV9LnlVKV5El2yRXlA/o8IsvEzfK6mBU8ZXKn
+         rFiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=9lsbm9ozcbMzbuxl5vR3w+ok/ykkcfiu2b7nlPByHss=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=ZXL8T4zTYlkQnNDPwCSxZ5nl8wA+eQq21Y2PLFYm3Kz+mxE0bHD7ABMXFAl4PhLG2s
+         cdgZiUaJ6EjLKEaXWQCcDtYDWBPUdi/vSjL1xxW8PK4OyqY2cK2b66iFSI3MDTEG0ku7
+         sMu7qoy7dEZkEFQuiUHzxH12kNxVUGuDaYnbX5I0l4UuWqv2NQ1sLCdVOM1eZ4+RqR2I
+         xbMVelpHTCDkaO2VJ09wHgcwknSYp/egnKhCN2SeZ47jVcWWEWy2bUvTPpVE/5eseBR3
+         wG1ztfEsv+8lEb7vq1oDheL6T63pKFjrCWPGisChaBMx/axP1SI/tkb+bLuWnYzi8lLS
+         IjDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797335559; x=1797940359; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9lsbm9ozcbMzbuxl5vR3w+ok/ykkcfiu2b7nlPByHss=;
+        b=GrOxb77BYB9atUFI+KuOXWtz6gGyWILJY6hRJa4e+dmzxvjUO2kI6BOOjLZLlv4pN6
+         KPnO7mpENhgFVjyeuozlWYhIN6c2mKOJKhFu4JfqauQ2MeCU2CdheS7KMyyVSfoFX0bb
+         3h/vfyggjBLqCATDqwWIiKgbZgDzbp77MD4Lq6tAn2d4LcdEYFzfO1yue3rU/dRXTM2N
+         t2FbpB2PHiUxNdeLx1NbtKlB4H8czDbr04DXaIAHSzx/46Co2C68AxhoE1lfvIaMar+2
+         TalGRoE/22xUnHPEgEJLbag6vtPQzh8DEt15zRi3zSKHeYUUsD9LLo3/wZJdzo/wW+IY
+         5fvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797335559; x=1797940359;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9lsbm9ozcbMzbuxl5vR3w+ok/ykkcfiu2b7nlPByHss=;
+        b=L4KELj39OSAG8eKzn23CBnEWQv8+RQIl6Xal71xRzY42ueCnszsmsVH3a5gflnPiMC
+         UULZD1DFsHBHIps3mDFryn1yEbXnGKKyQ7qEpu2tjjeT12/+ipfFHNZNvMOWnZvkFKLs
+         nrnmGRxEZ3OEUuOMxUOs74hDD4A63NEg4PKZyrgsBHS+cGxWko2i4oR0rp5sDtDflluE
+         ObjJwwazqB+w1QHqKGlD3BTSMx6U2gTIHaajOm01Xq87U2TP5yjRV5fjgv20eumkgmy3
+         +nDAPIoeJQvQWe798Hnecji3NIpaWbwQKp/C0GLtMvTTSYnaBklBxEWFndDDKwp1SADH
+         o6xA==
+X-Gm-Message-State: AB4q+uGge8AJ6Xhrf+M4lz//yQrcHQcSE1vajOlTtuEz01AzI3o1qYAg
+	ZOzRAHBq+nyhtMT7jHgxGApVUyXHzGFlfWEvDzkY+XTJPSHag2u+9/xo5SGfLo2WEqf2acnFkQV
+	SIDuWa1qaw3H38tAvMZ2RO/XTbzwR0Jc/y3As
+X-Gm-Gg: AZFdTZdpWPNtRdzxvkUgZJcvuGrd/R95wclvPlU2qTbPyudHCnOQZuR56fumdnSrb8U
+	7EgVvRTpc9z2dJeiM8OxvHqJAuDRDyp53pOaTy+S0eKHY4hgc1QkPZHy4f6Ctq9DxohRhL8nKjd
+	7sQceHI+5teS9FvoCHW+RCe+St4RV+20EWXogK5AbzljQIWgsL9kc90N6UBIvgaDJZqbkd+Rv9h
+	6qhRck8GJo+bZ5eX3AQ2qmlw4I9BT+Dddp+s/GmL1hrr3vpNDbp+PgLPADpQK3GT+vkWNF//uxO
+	MrARcSIOs5J0tpuR5rKjsIfxYP0qb7Lexj8E2sximgRKKjYGtQcI4ZwpxBB7VsTBKd53YHwUtcj
+	EznLci6KopKpIAuSBkBaDaLhZED4QKwZfR6IFBv1gDQGlsXArYTR5ab3PT5m5lxPkYjQ9Q8rkHr
+	gaBh39ru9IM8ovRKLWbULZNS1frQ6WTnP6wcJJwuKCT4Agrr96CtbpvsXwhterc2Mrb45nig==
+X-Received: by 2002:a17:90b:3c0b:b0:3b0:a3eb:759d with SMTP id
+ 98e67ed59e1d1-3b8ea00f5c0mr6643501a91.10.1797335559187; Tue, 15 Dec 2026
+ 03:52:39 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -85,75 +103,36 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214112640.532744-1-phucduc.bui@gmail.com>
+ <20261214112640.532744-2-phucduc.bui@gmail.com> <sashiko-outbox-268456@kernel.org>
+In-Reply-To: <sashiko-outbox-268456@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Tue, 15 Dec 2026 18:52:28 +0700
+X-Gm-Features: Aa3M54q5KPbydAWWa6GbORi4gFjtkbDuxZ7mgdSRSVuQJ48D0MExECpITWWbmbk
+Message-ID: <CAABR9nHyDzVqFiSaxjDSvt_0OV-5mAWTGmY0f4ouYLRQnA8Kug@mail.gmail.com>
+Subject: Re: [PATCH 1/3] ASoC: rockchip: rockchip_sai: Hold a runtime PM
+ reference in IRQ handlers
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-snd_acp6x_remove() unregisters the PDM child devices before
-acp6x_deinit() disables the interrupt sources, and the managed IRQ is
-released only later by devres_release_all(). An IRQ in that window
-reaches acp6x_irq_handler(), which reads the child drvdata through
-adata->pdev[0] as the teardown frees the data and clears the drvdata.
+> [Severity: Low]
+> This fixes a bug where the shared IRQ handler accesses registers while
+> the device is runtime suspended.  Should this include:
+>
+>   Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
+>
 
-Request the IRQ with request_irq() instead of devm_request_irq() and
-release it with free_irq() in remove before unregistering the children.
-acp6x_disable_interrupts() turns the enables off before clearing the
-status and reads the status back, so the posted writes have reached the
-device when free_irq() detaches the handler. Clearing the status after
-the enables are off removes any PDM bit latched while the DMA was still
-active, and free_irq() waits for in-flight handlers, so the teardown
-cannot race with a handler. acp6x_deinit() only polls MMIO and does not
-need the IRQ.
+Agreed, I'll add it in v2.
 
-Fixes: cc0deaa2dc7300bb33e44e52cde0b6947a5d3a5d ("ASoC: amd: add acp6x irq handler")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
- sound/soc/amd/yc/pci-acp6x.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+>
+> [Severity: Medium]
+> Can this cause a level-triggered IRQ storm during runtime suspend in
+> slave mode?
+>
 
-Changes in v2
-- Use request_irq() and free_irq(), as suggested by Mark Brown.
-- Mask interrupt sources before clearing the status and read back
-  the status register to flush posted MMIO writes.
+RK3576 is currently the only SoC supported by this driver, and its SAI
+(version 2307) has no fsync lost/err detection, so it is not affected.
 
-v1: https://lore.kernel.org/r/tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com
-
-diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
-index baf2bae..59b81ad 100644
---- a/sound/soc/amd/yc/pci-acp6x.c
-+++ b/sound/soc/amd/yc/pci-acp6x.c
-@@ -76,10 +76,11 @@ static void acp6x_enable_interrupts(void __iomem *acp_base)
- 
- static void acp6x_disable_interrupts(void __iomem *acp_base)
- {
-+	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
-+	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
- 	acp6x_writel(ACP_EXT_INTR_STAT_CLEAR_MASK, acp_base +
- 		     ACP_EXTERNAL_INTR_STAT);
--	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
--	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
-+	acp6x_readl(acp_base + ACP_EXTERNAL_INTR_STAT);
- }
- 
- static int acp6x_init(void __iomem *acp_base)
-@@ -260,8 +261,8 @@ static int snd_acp6x_probe(struct pci_dev *pci,
- 		}
- 		break;
- 	}
--	ret = devm_request_irq(&pci->dev, pci->irq, acp6x_irq_handler,
--			       irqflags, "ACP_PCI_IRQ", adata);
-+	ret = request_irq(pci->irq, acp6x_irq_handler, irqflags,
-+			  "ACP_PCI_IRQ", adata);
- 	if (ret) {
- 		dev_err(&pci->dev, "ACP PCI IRQ request failed\n");
- 		goto unregister_devs;
-@@ -355,6 +356,8 @@ static void snd_acp6x_remove(struct pci_dev *pci)
- 	int ret, index;
- 
- 	adata = pci_get_drvdata(pci);
-+	acp6x_disable_interrupts(adata->acp6x_base);
-+	free_irq(pci->irq, adata);
- 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
- 		for (index = 0; index < ACP6x_DEVS; index++)
- 			platform_device_unregister(adata->pdev[index]);
-
+To be safe for newer IP versions, v2 will also disarm the detection in
+shutdown().
