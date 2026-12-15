@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797369152;
-	b=Lqhv8SWR5oprBVRJFK5PEAmiXwwqdHCKN9GD+6miO+gx6u3B8KDDelXr32JmciDbX1I8
-	 L2chGXifDgFm0Bw2cAZnksk5AqGC/lniKNHke0wSM725tHWnrhUF3hlfiomoDlTq4HZ9g
-	 xDIEL8skpcsS0xHpp7spmKmYKffcKb4zhVfqXTog0E/wi0Yd8548W1U+sof4HDzqh3UM+
-	 ySc/3cx5Rfmcw+riejlCKwNPBfFsyLcRAvhcAqNSE9IX5Fyr4GFGhFkci9UUD4GO7u/qP
-	 FdXb6FRSDvc3xWfT1VtAeCvAvMZz4/tpNqAjQOvuJiOVAoJb23W9eY1LEzkSNKOWWgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369152;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797370787;
+	b=zDRaIAAiEph6+SORnq+qG+Ks351DqtgIvz5nfN67YcN50MU9N5X9Nlrf0WmIfG15faIk
+	 2jHqfzzgxQGsh14O3r3S/LZ2aezs9SSdPZ1hhzzM5eRCbkvzDuxcL8O3irf0yeeImdC45
+	 yUBepjmDx8V1a4NRB7MpmYfTy0KPAj8ZmlFDj1BvuuNybBOmPXy2tOCLAGeBPmpfG0/YQ
+	 96+zTAuhB+atuIJDWiutX8Prdd63+3lwAXT6hQNF5mLdz4jSUCU/xOBE0vgOXOflybRiN
+	 +hwNlmR1NWFNr9lXqTjvcMUm0Z3Lt9ZKHKMYM7mnv81fpTmU4lyHQMVhedJqDtzq8oQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hZWmYvnfBSfkA5hoECJDMA43bxHJ3lewXYGZb5rK8Uc=;
-	b=k9zeLjNL4l4M6LXKQnm4VtxsVBXXzOCezQFPEZVJlAMhqNaIxBqW/uB0xtfwK37s1FVO
-	 RQaWJgvtT2znHEIkogMRxtdHdP7pxLYTMDZDkZ1USAAO+gZaUqOErdyLT08TbHovA4f68
-	 Hv8jpxwsEy2e/66uqOWfp0PaWdm20N1KPWXIKPBPR8r86PjP2rVRhlXnqkt1Ag3ScQ0mt
-	 hs60kGOOMM1lXjvYsA8GLi5rCWH0bALnUwaJUyyPnjUOX4Y5X7U0RPu/+cWxX3UMTSh7B
-	 wXnQJ2k5OLLKq5zmNqYws5u27rMptc1mxiCx6Q0hg4MY6KeozmykD9pT96LYk+4Txew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tDxDxLiukhra79cr/3hn0/12Z/JiczSwVpzN8INTC1I=;
+	b=KvpzK3EzpTrxxKAnBYRhcBdkkDkrabj2rYfFXTdBrVjnSm+Zql1v7WnHg+ENKS5Mv8jX
+	 CZqbp4zyaTP9PktDf5/rdIxTRcTHVWtxrD8oL7Lg+yVD/LHU+OPRT8KQ2PCeYDdQYsKhV
+	 rfwPWYxD/xvyUQ8xtA2SyTYPCVxnVeEVSqgLRN2cDpwFWNJhhgNme2VX8AEv5LsknP5ze
+	 Vxg5CDbAZ9KryvCqHXCYWCBcG4pOa08OICImKx1FuopYl+hZ70Vjgs86u7azXoLuSEW57
+	 +xn47sCE/w94n6gTXdZsKUVoDNH8VW1Ajdtl6iVSzGBtNTzBSyxLvTPn4cohNJT0fdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXzH9+35;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7jn9Qob;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3963A606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 21:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3963A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CF0606A31D
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 21:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CF0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXzH9+35
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-679a2b5fe87so1414988d50.3
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 13:12:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797369151; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bn+9hUqfWFQb6JjWNMhkPC11nJCgudGqTQC2dwyg7mqkwdYfwQLqbR/dRNhcpzxPhH
-         0T4tZ85JK44r62tSRyHSm5BnrOlaPzPx3oPDNJ16hfq7XuIMnkhIZappKFgQGPRtDOQJ
-         dFLQbe8kxZIF+JJCcna/17c+c2mgnG0rXNv2YUGumaokzjIQWqZ7/+og6wEMCpTrZmNq
-         lAnkUdyKFs1JD6cGYQM2ynPIg/M72Z7vgyPnfdEX49S1/pxzkignD/Zn0/yptKQtlQ6U
-         PjpZvB0dkKXBFUAFeKZunJOaMkahXExtZmXZiBMVF0Ijlucv7r/e2eHUnxdzoAdLIKQG
-         Gh6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hZWmYvnfBSfkA5hoECJDMA43bxHJ3lewXYGZb5rK8Uc=;
-        fh=Fm3kvrMxtZv5f52hLxmJhSC5MgAxAsVuFkifgnqeXBA=;
-        b=JLVXtYg2OJu6ird8uktH87PAYmH4tHcFc7OApb50vn0iO96WE/K0hrcGWYmaQJV4tE
-         WRAOw/esvTVF3CqR/GQXNl7zCnpkYYDyamgGsNMay+91UZGoRdw7iP2lcfJ7t38vsFrN
-         OawutU7a1WDfhqvM/Onh2VKSwQmjtQLdJnsDGL6rFIC1b8Wc3MxuhiopwIKthw/K43Qf
-         a6Is0zD194SnploCAM7Qz9D9R2DmFwWnfKg+rs/S9XFlG8jH+JPmteVtquK5U/D7yGx2
-         /GUz9nv1kkyGqYvJEPbE6OFUB3M271BCOD82BVOHU5vOhu6nENOggU1hBRpmMGkev8hl
-         juug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7jn9Qob
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b40a522c00so174991a91.3
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 13:39:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797369151; x=1797973951; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hZWmYvnfBSfkA5hoECJDMA43bxHJ3lewXYGZb5rK8Uc=;
-        b=kXzH9+35lo+uKMCdYqF4lpFCzqi2C21rZAscigYMO9Rcbtuel/9h+NndK320AoK05b
-         q1vVpo29WUnjgoEP4t56eaRsjnZwkKIoHBavGoMeVPCoIWUzrPuvJJtyB6RClVl1Kghe
-         N3SuB0T8hN3MDoJhj+AE245VteVCv1Wmb80pQaz41MuWR7pfZPCdyxbroGBE325oKLVJ
-         LmvuCooWwByHNXNbkhaTl5Jat3L3RPtEOEPv+PY1bZW86aAhXGw9zMM+EL8p63RbPVf9
-         Bi1Y3ITKiDZK2Sh+MwPBJlHcgiFeHhZ/1FcysUrcSDHdHrcg+LgwS4IXmOQvn0v0zSuu
-         O/tQ==
+        d=gmail.com; s=20260707; t=1797370787; x=1797975587; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tDxDxLiukhra79cr/3hn0/12Z/JiczSwVpzN8INTC1I=;
+        b=L7jn9QobQODS210kwIVvq/mnbsO07fiwpgQ1jBFQa8/vYMO+NNeZi+vkQbyqXDeN5O
+         m7A9Inu+xxySNS+YqbKiSojrWIuvdoOZsyukn5oq4IOzX3rFifGEiB4nDyEMK3MH+Xyi
+         60oTmWC2yvHdIXpunMjNoWw2gXukj3WXVuZ0mPp/YA0D9I7VSCyBXfKtUJ+/0ZVi6bpt
+         QbeJo13uAtALsuObC3LTj1cFO30giZzvQPiv9Es3o3P6XH32DEcbE5APzMZfb3Bmi8Zh
+         nOkQzUQVTUrqndtDfqwZP5ft1vWnrtvnIFOzfgtJGlcFrmYM9bh2dXu6SXGd2Qzw+mBx
+         kS6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797369151; x=1797973951;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hZWmYvnfBSfkA5hoECJDMA43bxHJ3lewXYGZb5rK8Uc=;
-        b=rdeWRjfBhuYVhwaJw54kD6v1s6wvXlNQxYvx8QTrerJKF5MrX7yaPowXOfyNDlywkq
-         SnMAFTwA3IgyMrvYhnLuxPinyFCObcKt+Upnjdb+Voelz51H5oYurn7b3lwT7x4JShuU
-         IfsG/3ltHEXj3NG3iF36lgrEWXeayy2sc8BbCmKcbT6SbVPkzpsdTwaNFcoMGbnC/J+v
-         kv+bdWl5SiymXpJ2p5IFOP7/thtwxsDzixmf72BsQjki4B+UcMlEy4gPC8HAyJO4UKZv
-         KWUx67BGYPKxkkTkCCjdwnANWMV6lVqIQVRs+hvF6RbGdXwbQMfHGvABlLS7oO9nFPAS
-         czyg==
-X-Gm-Message-State: AB4q+uGRz+infr6r3ejaJUstgEy9Qb/5rxn1/FdnsJJWUCx6dXuyMsuQ
-	OuNoqbT8Mccj+59oeBrNoupaiH1IFJAZx4+2lbHKHuTkp9SEUeUBk5vmNnP9qrzMJsDtet4z3Tb
-	AVGBxCjFfncSdhPk0lFpBC/0/sys/vXA=
-X-Gm-Gg: AZFdTZfiSIXu8SrOsBSAtotHQ4mHX1TIjdbqdkb3JLRCfMbS9pZjcTAfFfKJsc/5jaS
-	2h4xJq3jVfg+XnomHGRaVTHgAf5UFdWxeHDAmu5Fy2CxB32emQCyUmqSvp9FtE6hYKX6Y8ZcA9N
-	qPy2qof5+1TqqV7xZGlwWvgfrOZZjs4diMOXNHjKnHjSt20YTnq8dyYEGjtKLFFVaheeHAZDyzw
-	58FS8EPC61TIhx7oeSoAgME3sDO7kynbDlX6JCW9dpaPGCxV1SCpU5qgN1aOXS9T3vTZucX27j1
-	Ol29ZmspSXmpwEmJwgNOPVf29NnAcp29L+YNX9dhfkj5h+9WZNss+yQVbH8ovXqyXcTffJjP+Wg
-	BsFOijh3xkQY8p/OTS53mlwKyZnfzVuLrq95u316uCwtTweMQnRT3CRG7YR54uk/l0ziq4gH9ir
-	A9+5n3oQ078Tmz6SUrGCm3vQ7jJnVnA9/94rBC6O2uulFMeCt60Wak/EpCDkTd/q7soHjSFMyHL
-	jOrh0o6W+29Bbm33YYP/0ovC3lIPmlUtSoCDQ==
-X-Received: by 2002:a05:690e:1208:b0:67e:5eb:5ce1 with SMTP id
- 956f58d0204a3-680a4521e81mr98404d50.145.1797369151141; Tue, 15 Dec 2026
- 13:12:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797370787; x=1797975587;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tDxDxLiukhra79cr/3hn0/12Z/JiczSwVpzN8INTC1I=;
+        b=sIbutYOAnUa4B/JrYK1nuPh9htYyYlNoMLdCD0t9V5exoitYD/vFDB9CrpKfyTqdAz
+         X4/rfp9r2YzN4FotgvBFF7YPZ05wasc8h8Av7QpB98iOGcBXUmqJUBannhuhXRtA8soU
+         XCliBMld1YxXeDzfo4Yx5bOzOl6FjvI/1gNldQ17CW9v8JkQ1beMpRM5Ncr9VRghs5VX
+         owMrVenOXdZYJe+LIM6j7ls15xGi1wRd40lSbYMAidx7iqbmtd0nerb5D9hD+IDrdBgU
+         3AOiFYflw6kTJ8RYNTb202LYyfd9czjoGNbJLNwv6BTmghgxwh7jgvj2SDSwvUmnUgMd
+         n+cw==
+X-Gm-Message-State: AB4q+uFnVgM5fU/oNhFTBDTp3rqH5HkIrh3hPP9XZV/b4ASpT2XkEDbD
+	IF1Dc4ZsK7NOIZ6dviesz3hGRZkQuOjWH+vTQihnyTAgQz8i222g5uuYcowxrORtFkY=
+X-Gm-Gg: AZFdTZfUrgx9NFYEDkWmMyYW/osRMuImLesAConG77oitHbRRtLg+lQRsA2E+HMHLSh
+	E4Dj9Ru/qNzr7nd+UDz01Kw+JEMWyMdsotyuarLw5j717UnxzgX78bvS16UX+OLrDiVLuVhFlQr
+	RIlFW7ADhBEofPlR8h4TWKEw73a8N4r1N7VL+eC8pXCYRSLHsZ4DRUY0WW7TYTNkH+lVPbjv2J1
+	ZCB4e3NluXNgnjWp5rbociVWaPXjD1CWx2uXwFe/eQAqh0BI0cF0YBDPdfL4ltWU4vc+/goKDax
+	zmofVdFu6bVwruZlA2tgicvdyg2AZY++HL0gYJ5fMi/FSr5qfMdYEfLtp9fdCahs0zqwtOvTs7W
+	/Zf4hJCNz1bdWy8mefgWRtSLbrcOp5Fd/FxdLDBXO5EZ8WoYSYeEMSJq1OEYo5r5AEW5l/u7V8A
+	mtCkaRfNtNofK/KTd8rSDJLfUgd8dDq+FqHy1NE2KYTR/JBLJvFouiR913ep1ypVqkzm0dM99Fc
+	3nUWd2QD2m7j36+7qQpd4Lm9ZUFz6fmCZHmf/DW0AFKNi7P6k3S2OCNGvozLKwFzF3xRYBqnpLl
+	imJlMY8TgbA0ZkxPknHLptfF6RJJ4TvzcIwT5ZPCTgjw2SkU85gtoN5DLYTR4M13yF0qL0oPpt2
+	Jz8ytRZenbJJiCxV4TOGj39Smv66BTFo6gLA=
+X-Received: by 2002:a17:90b:5890:b0:3b4:e3e:642 with SMTP id 98e67ed59e1d1-3b945d1f7c6mr1247283a91.0.1797370786559;
+        Tue, 15 Dec 2026 13:39:46 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee70ebsm232371a91.3.2026.12.15.13.39.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 13:39:45 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	Norbert Szetei <norbert@doyensec.com>
+Subject: [PATCH v2] ALSA: seq: Close a re-opened queue timer before freeing the queues
+Date: Wed, 16 Dec 2026 06:39:30 +0900
+Message-ID: <20261215213931.65818-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261215013716.46882-1-z2ad0nam@gmail.com>
+References: <20261215013716.46882-1-z2ad0nam@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,65 +98,61 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-xonar-u7mk2-output-v1-1-9f399baafb6d@gmail.com> <sashiko-outbox-271071@kernel.org>
-In-Reply-To: <sashiko-outbox-271071@kernel.org>
-From: =?UTF-8?Q?Martin_Lindel=C3=B6w?= <lindelowmartin@gmail.com>
-Date: Tue, 15 Dec 2026 22:12:19 +0100
-X-Gm-Features: Aa3M54oAThzwMxDdAWX9SNlMjQsOyLMH91ZMAFWJ0HRWaA2oZj7M0tEvWMfrI0A
-Message-ID: <CAETbHo_9aYTfdXk1FoCpB2D1hZ5GTSK0SMxx6f+6sp8sCz9Htw@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: usb-audio: Add output mode control for ASUS Xonar
- U7 MKII
-To: sashiko-reviews@lists.linux.dev, perex@perex.cz, tiwai@suse.com
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Thank you for the review. Sashiko's AI review of v1 reported the three
-issues below; I have looked them over and prepared a v2.
+queue_delete() closes the queue timer, waits for the borrowers of the
+queue with snd_use_lock_sync(), frees the two priority queues and only
+then calls snd_seq_timer_delete().
 
-Full review: https://sashiko.dev/#/patchset/20261215-xonar-u7mk2-output-v1-=
-1-9f399baafb6d@gmail.com?part=3D1
+A borrower that took its queueptr() reference before the queue was
+unlinked can re-open the timer after the first close
+(SET_QUEUE_CLIENT), and another borrower can start it: a START event
+that is still in snd_seq_queue_process_event() when the queue is
+unlinked reaches snd_seq_timer_start() after the re-open.
 
-> - [Medium] ALSA: usb-audio: snd_xonar_u7mk2_output_read() breaks resume
->   cache restore
+Commit 2c4dc0ed50b0 ("ALSA: seq: close a re-opened queue timer in the
+destructor") made snd_seq_timer_delete() close such an instance, but
+by then the priority queues are already freed. Until that close the
+timer keeps ticking, and its callback runs snd_seq_check_queue(),
+which reads q->tickq and q->timeq and takes their locks. A callback
+that fetched one of these pointers just before snd_seq_prioq_delete()
+cleared it works on a freed struct snd_seq_prioq.
 
-snd_xonar_u7mk2_output_read() is removed in v2. The cache is no longer
-cleared before each read, so the saved value is restored on autoresume,
-and a failed read no longer loses it.
+Call snd_seq_timer_delete() before freeing the priority queues. The
+queue is unlinked and all borrowers are gone after snd_use_lock_sync(),
+so the timer cannot be re-opened any more, and snd_timer_close() waits
+for a callback that is still running.
 
-> - [Medium] ALSA: usb-audio: Xonar U7 MKII button changes desync with
->   resume restore
+This was found with the help of an AI coding assistant. I reproduced
+the use-after-free with KASAN on x86_64 in QEMU, with a reproducer
+that I can share privately. With this patch applied, the reproducer
+runs without any report.
 
-The button press arrives as a standard UAC2 status interrupt (alsactl
-monitor shows the change), so the cache is dropped and the control is
-notified. With PipeWire running, WirePlumber reads the control as soon
-as it is notified, so the cache is filled again right away.
+Fixes: 2c4dc0ed50b0 ("ALSA: seq: close a re-opened queue timer in the destructor")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+v2: move snd_seq_timer_delete() before freeing the priority queues
+    instead of a second close, based on sound.git for-next (Takashi)
 
-I tested it by switching with the button on the device, without reading the
-control myself, and suspending to s2idle:
+ sound/core/seq/seq_queue.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- with the device left plugged in, it kept its setting, and the
-  chosen output was still selected after resume;
-- with the device unplugged while suspended, it was reset on resume,
-  and the output chosen with the button was restored.
+diff --git a/sound/core/seq/seq_queue.c b/sound/core/seq/seq_queue.c
+index 5c3d6ce6069..1691fc3d66f 100644
+--- a/sound/core/seq/seq_queue.c
++++ b/sound/core/seq/seq_queue.c
+@@ -147,9 +147,9 @@ static void queue_delete(struct snd_seq_queue *q)
+ 	/* wait until access free */
+ 	snd_use_lock_sync(&q->use_lock);
+ 	/* release resources... */
++	snd_seq_timer_delete(&q->timer);
+ 	snd_seq_prioq_delete(&q->tickq);
+ 	snd_seq_prioq_delete(&q->timeq);
+-	snd_seq_timer_delete(&q->timer);
+ 	queue_list_clear(q);
+ 
+ 	kfree(q);
+-- 
+2.47.3
 
-So on a normal desktop system this works. The remaining gap is a
-system without any user space mixer, e.g. a headless machine without
-PipeWire: there, a button press just before suspend would not be
-restored if the device loses power.
-
-Should v2 cover that case too, e.g. by reading the control in the
-mixer's suspend callback when the cache is not valid? I left it out
-to keep the patch simple.
-
-I could not test S3: on this machine deep suspend is aborted by an
-unrelated amdgpu error.
-> - [Medium] ALSA: usb-audio: missing mixer->lock in
->   snd_xonar_u7mk2_output_get()
-
-get and put take mixer->lock in v2, like the generic mixer controls.
-
-I will wait a few days for other comments before submitting v2.
-
-Best regards
-Martin Lindel=C3=B6w
