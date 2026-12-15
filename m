@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416820;
-	b=2p41ylaUDwSFeqWVJQgE9E3KkAVNaJ/inx5VDrWX6kr9feJwFhWHC762AKH0OND+HAkp
-	 YUH8flvFTQ24D4zjxPYWQakWBes6VIJ3htDE3R9/BmAJZFBtHxaZYRHHLbYmrQPyQrbb2
-	 THOpu6gRTLsbnicf5oeOxhUNM/Sh6hKNCMIj9QA+WRp4zIJ7piukEoy86EQsw/DpBGZMa
-	 iHkhUBsT+52j0ZbA7Cdf26e3p1yCVWwRkSXpddQhvksZ2VKGOQmzi2fugIXHaULhhX8jm
-	 Q7DjPbieIEELhRNhvocqJDwPe2MFiZRtao3swyM2iejSPyu2YLAJVaSSPUgubFnc2Rw==
+	t=1797416826;
+	b=4eMt1lSM10LYxRLBKMLoZRY4LsIZJLdQlgERsftK6jAk9qs19QHq6ojpjly1u4RssYVw
+	 TDKSBnuVbwCLfhU8/8/z4EkhLaFsLq1eOnl7uk4TqdYUUhIqGe51fswe7xHtak3+Ira5T
+	 JZmNpDwX6eqjxMCGJo3mRTfXD1Di3sE2ST1OGlofaTRm9TCMh02gM7kQB2Bi56TSipjE8
+	 y5mLgNgVqicuyFG0VerEP1LHmGWGob/260v2f2UERr7WzZag2/Ebrj2ai55fKNsvc3Ull
+	 z26AKRmMgqe9Ck9eZ/YJbU3fZLkHb5rLY9hqqwUBtCugBYqrcAIZRqQ7+uXaD7+KUYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416826;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=59/IpzVdyvVVl8IHmFNZB2tss6WkcGRCReFOe7wGg0I=;
-	b=JK5n3X5KAjD+DghlewcSm7rCfxxiWtD9CuLkHdK9Ge2EsQHbnTepO/xvw5HZcTzcYDCA
-	 dZUwJpLzIk6UVHYbEL4sSbfufnlpJhz9PPOIi62LaHBXOiLlKq/ZsN55Gmklt+c2WkXD5
-	 CfrnGtJAKlWKAV2Um63usEzk2wjupFLCKYmK1R14tVaQ0o5n8txQ0EzDTq7btEM+sFW10
-	 1aPYUSY+Te9QSDUIHQg9oZqIVfIqUStJXYPH6OGL8Y0s1QpDfvGW4uoJ/xLazEmKx6Ni1
-	 AkaKvctxJsg2uFF3Ib7DL7z5Vgvp/0zjppCmmfZzL/zo5NndGjyCbI8tm35SyixPU7g==
+	bh=ZjwRRisA7SKTLEeEPZSgN7BZOmzyAN94NJ4gDVIExG8=;
+	b=O3LtlCrHO5g3oLeVK82yv0b7oCN7ugVFp5KEdvduYDkFRdgAsxvngyjfeQZpva+PPHV0
+	 Ipa5f836/UWrSLLXJKkTqNHtlkMHbUDLzOns2S6NQvPSmsTPmgF4YbUub0+X6flpx21/J
+	 tKmeWY63gY29qwqM/qgZnht+uoQsrjlAQZKznFs/Jpyoze5yKX55XDMlhCaLDefTuv9b0
+	 KllyAqmTgKK63Ei3S5VyfUmqvZKiL2BxHy5f+Nl4i/AEbovVn68qR9EvvNBef5v/6wnOp
+	 KloGJoJnDN70ldtXnmbZ7MpzkpuUAbyfAXxXf9W4nhP0rb0+lRcTf4SE2dyohIOMeFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVPQCPB0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iwdojq41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CEF606A322;
-	Wed, 16 Dec 2026 10:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D4606A320;
+	Wed, 16 Dec 2026 10:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVPQCPB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0E11F00936;
-	Wed, 16 Dec 2026 10:26:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iwdojq41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F4E1F00936;
+	Wed, 16 Dec 2026 10:27:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416820;
-	bh=59/IpzVdyvVVl8IHmFNZB2tss6WkcGRCReFOe7wGg0I=;
+	s=k20260515; t=1797416826;
+	bh=ZjwRRisA7SKTLEeEPZSgN7BZOmzyAN94NJ4gDVIExG8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fVPQCPB02yG3tDbcvXAZA5Ur9/DbJuP68i1HDepSshvBhZ/BKRdl5mXAnNYOeYh8T
-	 P21u6c9NWZpOhOWpsxj/i8j5tSThcEmC5IMCmDQZ4mQT2dU6sgYQg6dN2omqH+lmyS
-	 wOS7de1QFvTibFUldeOEMpzJDQyVmtPdvmgAiFv2Ky4E3wSwTug/BHl8fpQ/sLDQXC
-	 0du/gwfEy33qjcLAqBOaPn7ddqGTC0bxU2CpJpzb68vvJY5lbCN8XOFq3bVrFWVhZx
-	 ylK57J7gRqKSdV1kD6Y2+jmRF+LaMGw+Hy77McXBxO0mLCfRPv+ZPiv/SQcj1qre+Z
-	 Rw7QkBJ/I3akg==
+	b=Iwdojq41W4MUfC/gXVF3GzXUHOMeJJ9RJ6YKc4GgOYpq9yVxnoD4nUewHLhhNelPm
+	 r6scJMaho2LwIDYr8P3ufUuwr2suZxUk4hj8olhCVYF5BGqa5O6acVItS8YY0vhw5k
+	 Hv31a0y2J6YSDXy/LKMqba3pgfm87q0p/VJJW1J5NGGinGEa9xjR27HKZcVGHPldW5
+	 oSh2E0zXZfVEJr24eGDX2ZOYT1KXtzMzD6DihKV8ubOOKbSL9FzT+N6CiRm2GHkUH9
+	 3Fba4HO496qKdpVk5XJ2At5JB0wtNHru6glS9YU9EH8/gyCKs/qE//HyKNn+7HzjjQ
+	 giZIn1BidXaMg==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shengjiu Wang <shengjiu.wang@gmail.com>, 
- Xiubo Li <Xiubo.Lee@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
- Nicolin Chen <nicoleotsuka@gmail.com>, 
- Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org
-In-Reply-To: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
-References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
-Subject: Re: [PATCH 0/2] ASoC: fsl-asoc-card: add MR-NAVQ95 support
-Message-Id: <179734272710.5619.9228932015360271364.b4-ty@b4>
-Date: Tue, 15 Dec 2026 13:52:07 +0000
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Adrian Alonso <adrian.alonso@nxp.com>, Mihai Serban <mihai.serban@nxp.com>, 
+ Viorel Suman <viorel.suman@nxp.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261215092317.3027652-1-shengjiu.wang@oss.nxp.com>
+References: <20261215092317.3027652-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH linux-next] ASoC: imx-card: Release DAI link node
+ references on teardown
+Message-Id: <179734874674.5619.8789027787340221702.b4-ty@b4>
+Date: Tue, 15 Dec 2026 15:32:26 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,27 +71,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1668; i=broonie@kernel.org;
- h=from:subject:message-id; bh=FAWvWFjq0b1dTt7jK2mKnGP57L4UpRkm5Z+3lMoH2oM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0gv0/d/qadv5Zl2taEmQUL8V3F/7gtcz3TlWX+DZj
- f7NU393lLIwiHExyIopssRlcb+sL3m9hu/gwjaYOaxMIEMYuDgFYCIhhxj+ynoGpV/hDWwMZ2T7
- pfCiuzjf2fTr3l8RnJdPuK3qDWJQYPgrPjuuWPPKOvMVO8vlzKu2/NwZsPxwZXPSidwZ4ac3LH3
- GDAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1151; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=63LJDywrdLcRohdHr1+pRm6l0Ez6v6v9viW8hPQB6AA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0ksU+FctCmKK2y/FVqPXNr1b8YUpx9bGp/c9eNbvT
+ HWesNi+o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPxzWL4K57Z9ko1pMXxbcKe
+ hUWL8synFBW7u595or58jib38UaleQx/hf7xLJqTrBLbLfXEtmn5m0Re77cH+A75Fa93eOT053E
+ MFwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 15 Dec 2026 12:58:09 +0200, Laurentiu Mihalcea wrote:
-> ASoC: fsl-asoc-card: add MR-NAVQ95 support
-> 
-> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
-> This series adds support for the MR-NAVQ95 WM8962 codec integration in the
-> FSL sound card. The codec's XTI/MCLK pin is tied to an external XTAL (as
-> opposed to the SoC's SAI MCLK pin, which is what you'd normally see on the
-> EVK boards), which is why we need to change the PLL ID in the sound card
-> and why we also need a new compatible string.
-> 
-> [...]
+On Tue, 15 Dec 2026 17:23:16 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: imx-card: Release DAI link node references on teardown
 
 Applied to
 
@@ -94,10 +89,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: add MR-NAVQ95 WM8962 compatible string
-      https://git.kernel.org/broonie/sound/c/b15aeb325e02
-[2/2] ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
-      https://git.kernel.org/broonie/sound/c/74082fff3795
+[1/1] ASoC: imx-card: Release DAI link node references on teardown
+      https://git.kernel.org/broonie/sound/c/c70ce28c7a90
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
