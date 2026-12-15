@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292598;
-	b=GqYL76ssA1jtVrkhQGxzq5cLJAT9Rp71F5us9+eYyAmR40+0c+JoaWk6Zcp41Ly/HAag
-	 ZA1NIKDqIQLAo/xVvyeR8LCROHGbQhV6wEnzo0LDpBp5/msAfIoyCWlv4M24ovyK8rgSe
-	 l/WoDQOvtMD5FlYsT0x66S6ihDUfS2mQqX3kRK59OJaK/0gxCj9hyF2HoruHbOyTFlMrO
-	 OLuY5FOVFGahK6N/YauC0PVGIojjBIJ39m18r1F94B0DNbbc6+y1H58eTqzaEzlE5rAQT
-	 ISYcEn07/f9J6VUc5vKZKncprGvn9bQGzwzhH0ZtCdv91rCaIblcVcDLK2jGs6ddf8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292598;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ANNl//KrxOjWv0i3Ao1XEwY6IAyjBCZrfOcoV0LM18Q=;
-	b=NiwTd3/OqFUrZRqb4U1qs62UGhKP3C2Vjtapn+zG3PWGjA+Ex6cMkJff1OsepWqOYO3X
-	 pAE2dwflKlUNzBJFH8XY2gYC7O3R6nUKsduthwKC0rdgXvQzYvBe5d8rj123Y0sgauC4O
-	 R/ljBBjEcrSwVwUW7hJy9oHkz2N1THHpJeW/XUafqY7S6F7miI77IGsLjXnNEY2+xMcin
-	 lQXtN1sm2aEy3Gg4oHFJ5wx40CYINxWnBZ39pl7Z91M5hss9qARVSml9KAsPISUc0ypDL
-	 YYm1QRp+3V694BGchJttQn1MPqZUTyH2d3rxA4J1irNtIemu6Kt7xIav2LwVcZI5Ddw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Lj1JkF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297729;
+	b=cSQvAn6T1nngzTNXuUHN+Ipfq7ofjEse27xdYk2Oes7bH+hZbzJEb77Coho3oHHt2rJj
+	 gW07bDu/OXbzgGTNgiEexO0jOwySIyGdKRa04wENnwK81ogoCsUSUJz9bDRY7ZCUQa/MZ
+	 D58tulBRItU5CqGbkwAo1NwHSdP+TVBNCRXzAuP3cNHnFPPIpbi/ZC0YXrVs9xydmDjZ/
+	 XUKHEFUWaMLItSZuz3wEr7sKBVxJ2e5vZ7O+kHo0dCEMlUeGG5uh4Cxi5G6qNop9C9BNs
+	 PjSCGjaXykX2ujc8D528lHcq0nFiffXyVNep5Skxk/jGW09PDOZBzhx2Bk/eiQleJwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297729;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NotSetDelaration:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DeLHDwIYBUX2Fn5YnCYe9lO/TcHD3BUU6l3W7NLbjMI=;
+	b=Rnv5LGMfQN+FigDEHTmAi/TRjZRrwCtu754hDp2SAMgJzRDwMaO7yAul91h+cSGn2kTe
+	 viAD/sZsGkfpX1yuZmBU71+a9QLloOeWPEX6HS7fkQ3nYBXMZk9HV/Xlq6MLtGHgAHILu
+	 e48OBpEoKtq/BiALJDCuLxlKNtmoaLTN8Rn8rJL8tXhtor/OFu1wiHDFTuU8DcJtwrPwE
+	 HEQuCFeZLhku5IgIeZQvO5gVVLZdNSDdB2kcnMwmeYt+Rb49Dy90HSo4oEYGFZ5DD6+0p
+	 U47VB/bUeAbLwQ0MBCVmMoSzhe8fMfaJf4p4/+jcu395D+RQT1TteYgCOZVe0TlkuWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nuvoton.com;
+	spf=pass smtp.mailfrom=nuvoton.com;
+	dkim=pass header.d=nuvoton.com header.i=@nuvoton.com header.a=rsa-sha256 header.s=selector1 header.b=tL2usIlz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.50
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11012050.outbound.protection.outlook.com [40.107.75.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104B3606A329
-	for <linux-sound@vger.kernel.org>; Mon, 14 Dec 2026 23:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A10606A31D;
+	Tue, 15 Dec 2026 01:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A10606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nuvoton.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nuvoton.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Lj1JkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45F21F0156D;
-	Mon, 14 Dec 2026 23:56:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797292597;
-	bh=ANNl//KrxOjWv0i3Ao1XEwY6IAyjBCZrfOcoV0LM18Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q5Lj1JkFg2NhrVZZbKa/O4RYZW30FU3cROjBAZ1eWRquQuIkK0VAYp79802NVpgdj
-	 38tberxVIcuhZzOgVIm8qhGJxgps8UvaAqAqPbrA1bZS7JQhmg4EgEy4DvLbXAzZdF
-	 Pk3Xie8fsopTIeWyqYFgGhGWrX8nhFqqmWoSTyyUqWFZNWZSggNbgtx9Oon1MwGOuU
-	 dZoapNflJQ2QLgFxSuNXVkkYp+aa/bAIbxgPjwXvfOVYkQRvqEIiGU6T73hgNiQ9t1
-	 BU+kDrDhLwi1hjROL41uXCT7p8z2wDhSFz/94+meDVhkIx0WTbW9criMXPuSYnQGiF
-	 RQCfA5Rx4JHJA==
-Message-ID: <sashiko-outbox-269652@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] ALSA: hda/cs420x: Support headset mic type
- detection on MacBook8,1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shih-Yuan Lee" <fourdollars@debian.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261214233714.30393-3-fourdollars@debian.org>
-References: <20261214233714.30393-1-fourdollars@debian.org>
- <20261214233714.30393-3-fourdollars@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nuvoton.com header.i=@nuvoton.com header.a=rsa-sha256 header.s=selector1 header.b=tL2usIlz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qwvP74epEmC2f3ABJo47xoPhc2Z4qkf7ZAOUys7MXMicqS02yTMFfRWajB4TWbxobbg5Z6eWEjc390k5kqT7am+dJBKjb90CtFnt0owMNf78r0WXS2j/7dKwIVDy42aF83Y/FYOHHVzdA+s2FxCvimVnR9Us5GsxmdfSRHItIqobgoNPGHLpwmN18+IYvtNgZ+LiiF6uoneaUfWFwMT+x1txnyVv/bKh/2YnI6xb+TS3AGt+CA91XPgDOB9vpzGhpnjYauU9sljHnorUARnyFOhYH3l4fFvXx9tFi8lXVSYFQly0wncF0czLXWXrg659jcZozsjABzfkbonSTL7njA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DeLHDwIYBUX2Fn5YnCYe9lO/TcHD3BUU6l3W7NLbjMI=;
+ b=S8FeesJ6Yo+azfer09aUfEvxNDSXhjo9NxcBWrXDI40pdCw54ZI9NleaWhf8YAZ+29EGZwtFvX39oWhs10NNN1ryLntCy7nOjjW98t0Js8Xpzl7xjgVd9MJ6tY4Jf3UYFoCuFXdt1MMsDbuOWwEteYbmATqfO70bzznEj6kn47493X1Vkts9HhaQCvjvD2V1LuG8/JySvpeBvh/+0Nth9BEMXTjMCWOvBlTgKG7aSko1dij/v4rICirszSIFE/SajNIPr9chJHoDPH/QfYXHdde3x49UKo7QZteSNUCLPjOB2n8iUH8g5HKPp5WCwQAEG1Gu4q6row/YiS7D8CQhnA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 211.75.126.7) smtp.rcpttodomain=kernel.org smtp.mailfrom=nuvoton.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=nuvoton.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nuvoton.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DeLHDwIYBUX2Fn5YnCYe9lO/TcHD3BUU6l3W7NLbjMI=;
+ b=tL2usIlzxxQKSgSYu/mUQoL0IBbvmUwnluggW1Es8aOQSMzw8Lq7XTjjyT/jRGf7ptyFie5S6vWiPe0Qi5/OYycUG1IZ3HNMkQH3lI1InTLpV+vY3p9LlPq2Pyk+zEjO6N8iPC7wAfgpYFft+Eb9dOpEsOFjg885r2zD72j7TJ/xPDKjaOZKgqW/ddsBLh/ecBMjs5fcH2RKDTl2yuJN38sZT71GkdKhEFMF0QCv3XQ0lYlvfs1iMY6+jqLMp5S02h/nSauvxeeTZYsAIuc0eel5tomI3BQXboQH1cKT0VSDaqM2EYYklpfrN5p5vQJyU3YSv/GjURjcxaoLdnVJbA==
+Received: from SI3PR02CA0008.apcprd02.prod.outlook.com (2603:1096:4:295::16)
+ by TY0PR03MB7240.apcprd03.prod.outlook.com (2603:1096:400:276::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
+ 2026 01:22:03 +0000
+Received: from OSA0EPF000000CC.apcprd02.prod.outlook.com
+ (2603:1096:4:295:cafe::3d) by SI3PR02CA0008.outlook.office365.com
+ (2603:1096:4:295::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 01:22:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 211.75.126.7) smtp.mailfrom=nuvoton.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nuvoton.com;
+Received-SPF: Pass (protection.outlook.com: domain of nuvoton.com designates
+ 211.75.126.7 as permitted sender) receiver=protection.outlook.com;
+ client-ip=211.75.126.7; helo=NTHCCAS01.nuvoton.com; pr=C
+Received: from NTHCCAS01.nuvoton.com (211.75.126.7) by
+ OSA0EPF000000CC.mail.protection.outlook.com (10.167.240.58) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 01:22:01 +0000
+Received: from NTHCML01A.nuvoton.com (10.1.8.177) by NTHCCAS01.nuvoton.com
+ (10.1.8.28) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.1.2507.61; Tue, 15 Dec
+ 2026 09:21:59 +0800
+Received: from NTHCCAS01.nuvoton.com (10.1.8.28) by NTHCML01A.nuvoton.com
+ (10.1.8.177) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.1.2507.61; Tue, 15 Dec
+ 2026 09:21:59 +0800
+Received: from localhost.localdomain (10.11.36.27) by NTHCCAS01.nuvoton.com
+ (10.1.8.28) with Microsoft SMTP Server id 15.1.2507.61 via Frontend
+ Transport; Tue, 15 Dec 2026 09:21:59 +0800
+From: Neo Chang <YLCHANG2@nuvoton.com>
+To: <broonie@kernel.org>
+CC: <lgirdwood@gmail.com>, <perex@perex.cz>, <robh@kernel.org>,
+	<krzk+dt@kernel.org>, <linux-sound@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <alsa-devel@alsa-project.org>,
+	<neo.chang70@gmail.com>, <kchsu0@nuvoton.com>, <sjlin0@nuvoton.com>, "Neo
+ Chang" <YLCHANG2@nuvoton.com>
+Subject: [PATCH 0/2] ASoC: nau8310: Propagate clock config error and support NAU83G10VGT
+Date: Tue, 15 Dec 2026 09:21:55 +0800
+Message-ID: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,360 +115,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:56:37 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NotSetDelaration: True
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSA0EPF000000CC:EE_|TY0PR03MB7240:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b3d2afb-8890-4e84-0712-08df5a49d279
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|36860700016|1800799024|11063799006|56012099006|261009223027099003|6133799003|18002099003|261102123227099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	OreVUQY6RpOfQou2S3QRnm3lJswHuEAfgaug2DmUbOfP35WtLcV/Qm32IEpFW38Snqy/sqwQMYXc6oMD0PIdruP8KVcKeXbQBc1F37/olwETL8Sls0sn0feirJYA6zQgDSaf5PYU4o0VpHeX1HWKVUGJcOYtYKnK/UG2pylPFQm9zofgUt2BvomkH4ztmG3ubUoH/12t6TXLBs1Yl+lGqRm2fsFc8MB8t7DIXmKQQU8gTtcxtkfZUlcEMD4kAZ2jvSty4DKDhD7W57YdURgDjbKBJUogrCdaB3ikNQIc+4ZgWRpamFM3v7egxwiUY1VfKPxhxW6ErIDtBSbgd0lKboRRI9n1to3h1XJ50RK/F4n4+M2YT64+W2B4RGB+A9vWbRCaKlTxCVGtnF+45bFL0XyO/0QgyOytOaMiYgVuEDa8e6obmQxsjIHKErIzd1PGhNTD1JPCp8RSiHxCJ1Wb1dWLy9ePrePO163WF8O+CNNhj88g6v5P53N4ZxnSwH/W6lAaovVYlFYSQnuFba/88PySQDCxx39bYjawpmUMbKehk5IjO/WACPGx5GUQU5J9Hv0tX9lyHHh49Uy+cX8FM+eLediBuEHbj/6eS7l/jkMGwvlDPrkbx68gTJdy7b8oc97w2CplPQwdRYzTl80GZuJXbJN/OpG1y71rUISPTwt72BiIxBCKeuw7dblfGw+NL6b5mNohhn5FHmaH8gcElg==
+X-Forefront-Antispam-Report:
+	CIP:211.75.126.7;CTRY:TW;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:NTHCCAS01.nuvoton.com;PTR:211-75-126-7.hinet-ip.hinet.net;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(36860700016)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(18002099003)(261102123227099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	oxgeT39bga0qEIIrCbjiBU7V+vwcQgT3ZKn1RBNepy7NYn5aL6A5KYHMIT/c+VOUbT2T6OSoqoHEu2d+FbO90eQ3sLMopztPHj0yVxcDy4PL3j5TrbkUglOGDweIdZ5HlsRhGuYohUkRRgnnzlHiU3xPhpjOUbTi0SjIca48gj+D9ezMbp05XHyKoepBO6nUxKtS1l7JBJ3GFaEprDo1k4LoYcGW0aYDaaZwDnVp3JhSIZhN9M1T965Zj1qQ7uMkJfFkUVJpbFCBWAN2ILY6wBFf2oRoAXohaGdMYUIUU/BcHFJABFvJ0WYXECkjMWdIvMQlQyvANYLEL+DtpZtjG9zR+f/fEa+Sd6fopVXMk5L8sc1e9dU0pEASvr7CRgFh4c3/BHnHhC4ukv3qLTwiAn0Z1FfXQ2I+pEgT2zQeCE2H+v9CVRElD1Zw5ftiQjBm
+X-OriginatorOrg: nuvoton.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:22:01.9127
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b3d2afb-8890-4e84-0712-08df5a49d279
+X-MS-Exchange-CrossTenant-Id: a3f24931-d403-4b4a-94f1-7d83ac638e07
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=a3f24931-d403-4b4a-94f1-7d83ac638e07;Ip=[211.75.126.7];Helo=[NTHCCAS01.nuvoton.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	OSA0EPF000000CC.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB7240
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] ALSA: hda/cs420x: ignored snd_device_new() error disables
-  headset detection
-- [Medium] ALSA: hda/cs420x: UAF in cs_suspend() racing with cs_remove()
-- [Medium] ALSA: hda/cs420x: hs_detect_work queued before
-  pm_runtime_enable() on rebind
-- [Medium] ALSA: hda/cs420x: data race on pin 0x18 jack state with HDA
-  jack polling
-- [Medium] ALSA: hda/cs420x: UAF on jack->input_dev during concurrent
-  jack disconnect
-- [Medium] ALSA: hda/cs420x: UAF on mb81 and codec->spec when
-  cs_remove() races dev_free
-- [Low] ALSA: hda/cs420x: cs_suspend() can cancel boot detection in
-  dev_register()
---
+This series addresses a minor error-handling issue and adds support for
+the NAU83G10VGT silicon revision in the NAU8310 codec driver:
 
-commit e83b3b0e462421091c6f7f7904b14383f7d9c178
-Author: Shih-Yuan Lee <fourdollars@debian.org>
+- Patch 1 returns the error code from nau8310_clock_config() directly in
+  nau8310_hw_params() instead of overwriting it with -EINVAL.
 
-ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+- Patch 2 adds support for the NAU83G10VGT revision (0xe2) by selecting its
+    configuration via silicon ID during probe, and set ACPI driver_data.
 
-This commit adds asynchronous CTIA/OMTP headset microphone type detection f=
-or
-the CS4208 codec on MacBook 8,1 using vendor COEFs, GPIO4/GPIO5 DFET contro=
-l,
-and an SNDRV_DEV_JACK lifecycle device.
+Neo Chang (2):
+  ASoC: nau8310: Propagate error code from nau8310_clock_config()
+  ASoC: nau8310: Add support for NAU83G10VGT
 
-> diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/c=
-s420x.c
-> index f2cc5dccfdd45..d9ccdcb4a7e31 100644
-> --- a/sound/hda/codecs/cirrus/cs420x.c
-> +++ b/sound/hda/codecs/cirrus/cs420x.c
+ sound/soc/codecs/nau8310.c | 84 ++++++++++++++++++++++++++++----------
+ sound/soc/codecs/nau8310.h | 11 ++++-
+ 2 files changed, 72 insertions(+), 23 deletions(-)
 
-[ ... ]
+-- 
+2.25.1
 
-> @@ -278,6 +322,412 @@ static const struct hda_verb cs4208_mb81_coef_verbs=
-[] =3D {
-
-[ ... ]
-
-> +static void cs4208_mb81_sync_mic_jack(struct hda_codec *codec, bool repo=
-rt)
-> +{
-> +	struct cs_spec *spec =3D codec->spec;
-> +	struct cs4208_mb81_data *mb81 =3D spec->mb81;
-> +	struct hda_jack_tbl *jack =3D snd_hda_jack_tbl_get(codec, 0x18);
-> +	bool present =3D READ_ONCE(mb81->hs_mic_present);
-> +
-> +	if (jack) {
-> +		jack->pin_sense =3D present ? AC_PINSENSE_PRESENCE : 0;
-> +		jack->jack_dirty =3D 0;
-> +	}
-> +	snd_hda_gen_mic_autoswitch(codec, NULL);
-> +	if (report && jack && jack->jack)
-> +		snd_jack_report(jack->jack, present ? jack->type : 0);
-> +}
-
-[Severity: Medium]
-Can this race with HDA core jack polling and reporting on pin 0x18's
-struct hda_jack_tbl?
-
-Neither hda_jackpoll_work() nor snd_hda_jack_report_sync() acquires
-mb81->hs_mutex.  Because jack_dirty shares the same unsigned int bitfield
-word as block_report, plain updates to jack->jack_dirty here cause a bitfie=
-ld
-data race with snd_hda_jack_report_sync() and snd_hda_jack_set_dirty_all().
-
-When jackpoll_interval is enabled, hda_jackpoll_work() can also desynchroni=
-ze
-capture routing from the reported jack state:
-
-CPU0 (hs_detect_work)             CPU1 (hda_jackpoll_work)
-cs4208_mb81_sync_mic_jack()
-  jack->pin_sense =3D PRESENCE
-  jack->jack_dirty =3D 0
-                                  snd_hda_jack_set_dirty_all()
-                                    jack->jack_dirty =3D 1  <-- data race
-  snd_hda_gen_mic_autoswitch()
-    jack_detect_update()
-      reads hardware sense =3D=3D 0
-      jack->pin_sense =3D 0
-      switches to internal mic
-  snd_jack_report(jack, type)
-
-Userspace is then notified that the headset mic is plugged while capture
-remains routed to the internal mic, and subsequent polls see no sense change
-to recover.
-
-[ ... ]
-
-> +static int cs4208_mb81_dev_register(struct snd_device *device)
-> +{
-> +	struct cs4208_mb81_data *mb81 =3D device->device_data;
-> +
-> +	mutex_lock(&mb81->hs_mutex);
-> +	WRITE_ONCE(mb81->ready, true);
-> +	if (mb81->need_boot_detect && !READ_ONCE(mb81->hs_stopping)) {
-> +		mb81->need_boot_detect =3D false;
-> +		mb81->hs_seq++;
-> +		cs4208_mb81_acquire_pm_locked(mb81);
-> +		queue_delayed_work(system_freezable_power_efficient_wq,
-> +				   &mb81->hs_detect_work, 0);
-> +	}
-> +	mutex_unlock(&mb81->hs_mutex);
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can cs_suspend() cancel the boot detection queued here?
-
-During snd_hda_card_register(), SNDRV_DEV_CODEC registers before
-SNDRV_DEV_JACK, calling pm_runtime_enable() and snd_hda_power_down().  If
-runtime PM is already allowed (for example via a udev rule writing auto to
-power/control), pm_wq can enter runtime suspend before dev_register runs:
-
-CPU0 (snd_hda_card_register)      CPU1 (pm_wq)
-snd_hda_codec_register()
-  pm_runtime_enable()
-  snd_hda_power_down()
-                                  hda_codec_runtime_suspend()
-                                    cs_suspend()
-cs4208_mb81_dev_register()
-  mutex_lock(&mb81->hs_mutex)
-  mb81->need_boot_detect =3D false
-  pm_runtime_get_noresume()
-  queue_delayed_work(...)
-  mutex_unlock(&mb81->hs_mutex)
-                                      mutex_lock(&mb81->hs_mutex)
-                                      cancel_delayed_work(...)  <-- lost
-                                      cs4208_mb81_release_pm_locked()
-                                      mutex_unlock(&mb81->hs_mutex)
-
-Because pm_runtime_get_noresume() does not synchronize with an in-progress
-RPM_SUSPENDING transition, boot-time headset detection is silently cancelled
-until the next wake or replug.
-
-> +static int cs4208_mb81_dev_disconnect(struct snd_device *device)
-> +{
-> +	struct cs4208_mb81_data *mb81 =3D device->device_data;
-> +
-> +	/*
-> +	 * Stay non-blocking here: azx_acquire_irq() can call
-> +	 * snd_card_disconnect() synchronously under bus->core.cmd_mutex
-> +	 * (and from hs_detect_work or while hs_mutex is held).  Signal stop
-> +	 * and cancel any queued timer now; cs4208_mb81_dev_free() /
-> +	 * cs_remove() drain hs_detect_work synchronously.
-> +	 */
-> +	WRITE_ONCE(mb81->hs_stopping, true);
-> +	complete_all(&mb81->hs_stop_comp);
-> +	cancel_delayed_work(&mb81->hs_detect_work);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this lead to a use-after-free on jack->input_dev when
-snd_jack_dev_disconnect() runs concurrently with cs4208_mb81_sync_mic_jack(=
-)?
-
-snd_jack_dev_disconnect() calls input_unregister_device(jack->input_dev)
-before clearing jack->input_dev to NULL, while snd_jack_report() reads
-jack->input_dev without taking jack->input_dev_lock.  Because
-cs4208_mb81_dev_disconnect() returns without draining an already-running
-hs_detect_work:
-
-CPU0 (hs_detect_work)             CPU1 (snd_card_disconnect)
-passes hs_stopping check
-                                  cs4208_mb81_dev_disconnect()
-                                    cancel_delayed_work(...)
-                                  snd_jack_dev_disconnect()
-                                    input_unregister_device(input_dev)
-cs4208_mb81_sync_mic_jack()
-  snd_jack_report(jack->jack, ...)
-    input_get_device(input_dev)   <-- use-after-free
-                                    jack->input_dev =3D NULL
-
-hda_codec_driver_remove() hits the same race because
-snd_hda_jack_tbl_disconnect() runs before driver->ops->remove() (cs_remove(=
-))
-stops hs_detect_work.
-
-[ ... ]
-
-> +	err =3D snd_hda_power_up(codec);
-> +	mutex_lock(&mb81->hs_mutex);
-> +	if (!READ_ONCE(mb81->hs_stopping) && !cs_is_shutting_down() &&
-> +	    delayed_work_pending(&mb81->hs_detect_work))
-> +		/* A newer debounced plug/resume re-armed the timer; keep its PM ref */
-> +		goto out_unlock;
-> +	/* Hand off debounce PM ref to snd_hda_power_up() above */
-> +	cs4208_mb81_release_pm_locked(mb81);
-> +	if (err >=3D 0 && !READ_ONCE(mb81->hs_stopping) &&
-> +	    !cs_is_shutting_down()) {
-
-[Severity: Medium]
-Does an -EACCES from snd_hda_power_up() on late bind or rebind permanently
-drop initial headset detection?
-
-In hda_codec_driver_probe(), when !codec->bus->bus_probing and
-codec->card->registered, snd_card_register() invokes
-cs4208_mb81_dev_register() before snd_hda_codec_register() calls
-pm_runtime_enable():
-
-CPU0 (hda_codec_driver_probe)     CPU1 (hs_detect_work)
-snd_card_register()
-  cs4208_mb81_dev_register()
-    mb81->need_boot_detect =3D false
-    queue_delayed_work(..., 0)
-                                  snd_hda_power_up()
-                                    rpm_resume() -> -EACCES
-                                  cs4208_mb81_release_pm_locked()
-                                  returns without retrying  <-- lost
-snd_hda_codec_register()
-  pm_runtime_enable()
-
-Because rpm_resume() returns -EACCES whenever disable_depth > 0 and
-last_status !=3D RPM_ACTIVE, hs_detect_work exits without running detection=
- and
-need_boot_detect is already false, leaving a plugged-in headset mic
-undetected until replug or resume.
-
-[ ... ]
-
-> @@ -882,8 +1449,34 @@ static void cs4208_fixup_mb81(struct hda_codec *cod=
-ec,
-
-[ ... ]
-
-> +		err =3D snd_device_new(codec->card, SNDRV_DEV_JACK, mb81,
-> +				     &cs4208_mb81_dev_ops);
-> +		if (err < 0)
-> +			codec_warn(codec,
-> +				   "Failed to add MB8,1 lifecycle device: %d\n",
-> +				   err);
-> +		else
-> +			mb81->snd_dev_added =3D true;
-
-[Severity: Medium]
-Does ignoring a snd_device_new() failure permanently disable headset
-detection and pin 0x18 jack reporting?
-
-mb81->ready is only ever set to true in cs4208_mb81_dev_register().  If
-snd_device_new() fails with -ENOMEM here, cs_build_controls() still succeed=
-s,
-but cs_init() and cs4208_mb81_hp_cb() will never schedule hs_detect_work or
-report pin 0x18.  Registering the lifecycle device from cs_build_controls()
-would allow propagating the error cleanly.
-
-[ ... ]
-
-> @@ -999,17 +1592,81 @@ static int cs4208_probe(struct hda_codec *codec)
-
-[ ... ]
-
-> +static int cs_suspend(struct hda_codec *codec)
-> +{
-> +	struct cs_spec *spec =3D codec->spec;
-> +	struct cs4208_mb81_data *mb81 =3D spec ? spec->mb81 : NULL;
-> +	bool shutting_down =3D cs_is_shutting_down();
-
-[ ... ]
-
-> +	mutex_lock(&mb81->hs_mutex);
-> +	cancel_delayed_work(&mb81->hs_detect_work);
-> +	mb81->hs_seq++;
-> +	cs4208_mb81_release_pm_locked(mb81);
-> +	if (shutting_down)
-> +		cs4208_mb81_reset_hs_state(codec, false);
-> +	mutex_unlock(&mb81->hs_mutex);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can cs_suspend() race with cs_remove() and cause a use-after-free on mb81
-and codec->spec?
-
-During unbind or module removal, __device_release_driver() drops its runtime
-PM reference before calling device_remove(), and hda_codec_driver_remove()
-calls driver->ops->remove() before snd_hda_codec_cleanup_for_unbind()
-disables runtime PM:
-
-CPU0 (__device_release_driver)    CPU1 (pm_wq)
-pm_runtime_put_sync(dev)
-device_remove(dev)
-  hda_codec_driver_remove()
-    cs_remove()
-      mutex_destroy(&hs_mutex)
-      kfree(mb81)
-      snd_hda_gen_remove()
-                                  hda_codec_runtime_suspend()
-                                    cs_suspend()
-                                      mutex_lock(&mb81->hs_mutex)
-                                        <-- use-after-free
-    snd_hda_codec_cleanup_for_unbind()
-      pm_runtime_disable()
-
-Because runtime PM is still active while cs_remove() destroys mb81->hs_mutex
-and frees mb81 and codec->spec, an autosuspend on pm_wq can dereference fre=
-ed
-memory and lock a destroyed mutex.
-
->  static void cs_remove(struct hda_codec *codec)
->  {
->  	struct cs_spec *spec =3D codec->spec;
-> +	struct cs4208_mb81_data *mb81 =3D spec ? spec->mb81 : NULL;
-> =20
-> -	if (spec) {
-> -		kfree(spec->mb81);
-> +	if (mb81) {
-> +		if (mb81->snd_dev_added)
-> +			snd_device_free(codec->card, mb81);
-> +		else
-> +			cs4208_mb81_stop_detect(mb81);
-> +		mutex_destroy(&mb81->hs_mutex);
-> +		mutex_destroy(&mb81->gpio_mutex);
-> +		kfree(mb81);
->  		spec->mb81 =3D NULL;
->  	}
->  	snd_hda_gen_remove(codec);
->  }
-
-[Severity: Medium]
-Can cs_remove() free mb81 and codec->spec while cs4208_mb81_dev_free() and
-hs_detect_work are still running?
-
-PCI controller removal (azx_remove() -> snd_card_free()) locks only the
-parent PCI device, so snd_device_free_all() can run concurrently with codec
-driver removal.  __snd_device_free() unlinks dev from card->devices before
-invoking cs4208_mb81_dev_free():
-
-CPU0 (azx_remove)                 CPU1 (hda_codec_driver_remove)
-snd_device_free_all()
-  __snd_device_free()
-    list_del(&dev->list)
-    cs4208_mb81_dev_free()
-      cs4208_mb81_stop_detect()
-                                  cs_remove()
-                                    mb81->snd_dev_added is true
-                                    snd_device_free() -> not found
-                                    mutex_destroy(&hs_mutex)
-                                    kfree(mb81)
-      mutex_lock(&mb81->hs_mutex)   <-- use-after-free
-      mb81->snd_dev_added =3D false   <-- use-after-free
-
-Because snd_device_free() silently returns when look_for_dev() misses the
-already-unlinked entry, cs_remove() skips cs4208_mb81_stop_detect() and fre=
-es
-mb81 and codec->spec while dev_free() and hs_detect_work are still using
-them.  Concurrent snd_device_free() also traverses and modifies card->devic=
-es
-without locking against snd_device_free_all().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214233714.3039=
-3-1-fourdollars@debian.org?part=3D2
