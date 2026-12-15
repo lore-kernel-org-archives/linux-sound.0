@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339336;
-	b=cdi7jsnZt2jKd7mARvWyYMgHYJ411mZAeMTPpxhRMWRYx3L/lcGCFvz2WEF2nb7T4mLj
-	 fTMzpWPgst5a6dd4kN6qWlMHGFq+pGd+ToVdIxYOqmgWIBE6RTmLxVtuvz9nfKjmqitIX
-	 +7KDkORUQ04x5iHGn5KLrAc+5MlNbRBIeID3W6UpPja++RvbAJVg6awlrRND84uzUzl5I
-	 8eO4YzweMKquQlbYjB+ZMuoB9uoTeX3g90hgGj8oowNRmKL9uv008xNSg3NZttGmAIj30
-	 j+c8E/ika4te5SPsQxQZlMeC+P2AN6j3Pu9uYXzdEDiemSDO1mwllE2II8Vv7XR7N9g==
+	t=1797339856;
+	b=wGmgbgpIx3nT+/DGw929tFp38+JeTiY1XNDB/cmBBiW/Hkwa3N8KDwWJ/I/C4Obk2jcN
+	 DzFvO+Ef6zT+cDvLr9MzJHX4afCWT6Y8dNRkp/DnkD7bE3xV+RXKQ+x/YbbMQ1IefYJ+x
+	 sij6el8gXlWMhmbOVWL679h8x8n+cKPbvgw2cyXsTCRmcu2rVIWGSkRNDFyUeOEU9YLoi
+	 KgcJwRaGL0SotqvmHFGogeMkhiHtYRnqAueFhYQIi6uNontRBnLoNRsEbdhpC6bTRtn3C
+	 IKO0/h2acje9X4bicImLMBOysNrc0NWWI4myMILkWOJzOdMcTiiVISzXxiu179BfMlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339336;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+nLyOv8siixc+US6J9UY1FA54qc314uCc/xzSVdCFHE=;
-	b=XC33FoOlKLRvCZBt1Ei/VGFxrR6yvOSY1PH0jSiWCGHeVHvQqbF5XPC1yzwBQmTQMv7D
-	 UEgVDT2lQPWo6Z8Q+0H/nqfOu1Okmk9LznVRyL3MFOJoVK+JT9M8ZtGwn5VE8FiZYOIqk
-	 8kTKX71gle5dNj1KEWjR8rU4jBpJAUFjCzerbRZC/6NvMyPLRcaqEw9+6rb5YQ5r1fHFy
-	 pDmaKLYSAGBENHdfYLHSwP+pT6v2rf+5npOhSTj9KCgimDQniDfbgcBEnMPNUolE2L3Ft
-	 5ZVP+/PK/ivAQnzzOP0t4mPOr1bbUgmotyv4Q731hWdY4VUOJpJkqWzXvxkf86ooCQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339856;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=b22MdvQ+wg2wYGGEOxezIcR6/BSPOxPOOIs8Kal+hGs=;
+	b=WKGTsf63eAXWxf3UyNJ27KsEftKTBiQrSgbPxqSlLVmfXWM+W98Xtqu6WbpzLgo9iW6M
+	 KdxTGtusZ55raLljGbbbTOvgiKy/EA+shuA+/K7Ai2UFYg1pq9Sqs2lGy6iI6/oV3UMsG
+	 Upm/IHTkDacNb5qE8LpsSSoCJWcSDq11Axn0yNBuxo3MEzFH7OimS8z7PY5BDDImOjQ2G
+	 RKKm2BFKuxcVBFyH3gkIOsEsGU6zzkatmeq6m9OPQjJbEyIGVv4qV4Rw8TUHqSuIxPY3w
+	 leyAQxDgMf8Fggu76/t0sHyO7Ihw7coD0q3VO0qAs58uYGfTWeJ/SXMIiIG+K8U2sVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=BNji4eLm;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=K+7xo3gP;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+LNuYHFw;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="LDm/ik2t";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MFr+8yhs;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC42606A31D
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 12:55:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC42606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46311606A338
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 13:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46311606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=BNji4eLm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797339332; x=1797598532;
-	bh=+nLyOv8siixc+US6J9UY1FA54qc314uCc/xzSVdCFHE=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=BNji4eLmkpz/7/egIfAbFX2sIttJyv2X2RuHR/DGMJFpTOQoqVOfN6WuiOP9o4DB1
-	 opbi1R5hEteaPrOdZuopxUHt/c/+IDCP8s4Wv/0gv7XZy8ZFqRSJIT6exDwkgRyDSU
-	 I50cZRrIkokGOqpulJguRkvimRL69vrO/B0HgthnftC8+EKNIRDbIPAnpkN0+yL6Ev
-	 Yw+4rRDvx2JnwhuePmq2gStplQxDcVkDbxWY3lfzOl/phkpe77Sbeihsb+xFSKfx8v
-	 STb9ZeqgmN2Ucl9uJf6T4Uet+zXILo6Ow65pYYWUWh8e1FyoEvh9fYBswJFEiQWVs6
-	 2yCXANBWAfDHQ==
-Date: Tue, 15 Dec 2026 12:55:29 +0000
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-From: Ilia Chachanidze <ilobilo0@proton.me>
-Cc: linux-sound@vger.kernel.org, Ilia Chachanidze <ilobilo0@proton.me>
-Subject: [PATCH v2] ALSA: usb-audio: Add quirk flags for JLab JBuds Lux ANC
-Message-ID: <20261215-jlab-jbuds-lux-anc-v2-1-7587e0d816f0@proton.me>
-Feedback-ID: 131802977:user:proton
-X-Pm-Message-ID: 4afa6add86b13bebcbaaf8ea262905f2638eecdd
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=K+7xo3gP;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+LNuYHFw;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LDm/ik2t;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MFr+8yhs
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5DE8B1F7B2;
+	Tue, 15 Dec 2026 13:04:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797339854; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b22MdvQ+wg2wYGGEOxezIcR6/BSPOxPOOIs8Kal+hGs=;
+	b=K+7xo3gP/ityqAo9vSM1PHJQvZgCQmBrIbM9AWrUl9YZdgDXoTIDDZBkkYPOSGf89OD6n9
+	EvQ3ZaS6Wu0H3B4qBdmy/p2eKzgrQbkP/RuqSgDkbPncxv+B1S333sowHETB4JPLWfczAM
+	WqKyYzkpl6fRC10PTfTfUgkkB7R2tws=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797339854;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b22MdvQ+wg2wYGGEOxezIcR6/BSPOxPOOIs8Kal+hGs=;
+	b=+LNuYHFw5pYvFRQktQRn/pciKgalDt/Hn+uZvRqM/qSRpD5iv/kVdFQbI1UxFw0drpMdMo
+	yzlU2tUd80fhxFDQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797339853; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b22MdvQ+wg2wYGGEOxezIcR6/BSPOxPOOIs8Kal+hGs=;
+	b=LDm/ik2tP8Bo4Ux8vmiRFxOdg7hNdHTqU859t9zbv4m9vU5MfQhXkdO6d79FF0Ip9XHL81
+	Db19AimYIxolwSJuovC71DK23vgsXZCU96AO44oO/gdYtX5rqK48NuLJEVSbtEUjv9hKvr
+	6lnZE+uY2tvB8zhcFlmyCUa2/srFhrQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797339853;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b22MdvQ+wg2wYGGEOxezIcR6/BSPOxPOOIs8Kal+hGs=;
+	b=MFr+8yhsQagYUO07cef2VpB+Zghi876gi889fCcJCYUldV8jI4MN1n26jjRDUTO6gsq7s4
+	HGMrhFHi3ePZjxAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 431461344F;
+	Tue, 15 Dec 2026 13:04:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id D+jPDs06IWsqBgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 15 Dec 2026 13:04:13 +0000
+Date: Tue, 15 Dec 2026 14:04:09 +0100
+Message-ID: <87qzfi3dbq.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ilia Chachanidze <ilobilo0@proton.me>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Add quirk flags for JLab JBuds Lux ANC
+In-Reply-To: <20261215-jlab-jbuds-lux-anc-v2-1-7587e0d816f0@proton.me>
+References: <20261215-jlab-jbuds-lux-anc-v2-1-7587e0d816f0@proton.me>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,58 +109,55 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,proton.me:email]
+X-Spam-Level: 
 
-The JLab JBuds Lux ANC (3654:4a55) fails the sample rate query on
-connection, which logs the following errors:
+On Tue, 15 Dec 2026 13:55:29 +0100,
+Ilia Chachanidze wrote:
+> 
+> The JLab JBuds Lux ANC (3654:4a55) fails the sample rate query on
+> connection, which logs the following errors:
+> 
+>   usb 1-5: 1:1: cannot get freq at ep 0x3
+>   usb 1-5: 1:2: cannot get freq at ep 0x3
+> 
+> The device also produces a short burst of static when the USB
+> connection is established.
+> 
+> Set QUIRK_FLAG_GET_SAMPLE_RATE to skip the sample rate query, which
+> removes the errors, and QUIRK_FLAG_IFACE_DELAY to add a delay after
+> interface setup, which removes the static.
+> 
+> Tested on real hardware by setting the quirk_flags module parameter
+> of snd-usb-audio to 3654:4a55:get_sample_rate|iface_delay and
+> reconnecting the device. The errors no longer appear in dmesg and the
+> static burst is gone.
+> 
+> Signed-off-by: Ilia Chachanidze <ilobilo0@proton.me>
 
-  usb 1-5: 1:1: cannot get freq at ep 0x3
-  usb 1-5: 1:2: cannot get freq at ep 0x3
-
-The device also produces a short burst of static when the USB
-connection is established.
-
-Set QUIRK_FLAG_GET_SAMPLE_RATE to skip the sample rate query, which
-removes the errors, and QUIRK_FLAG_IFACE_DELAY to add a delay after
-interface setup, which removes the static.
-
-Tested on real hardware by setting the quirk_flags module parameter
-of snd-usb-audio to 3654:4a55:get_sample_rate|iface_delay and
-reconnecting the device. The errors no longer appear in dmesg and the
-static burst is gone.
-
-Signed-off-by: Ilia Chachanidze <ilobilo0@proton.me>
----
-Changes in v2:
-- Use full legal name in From and Signed-off-by.
-- No code changes. Fix v1 hunk header that was corrupted in transit.
----
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index a0976c6c8..af0b18897 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2883,6 +2883,8 @@ static const struct usb_audio_quirk_flags_table quirk=
-_flags_table[] =3D {
- =09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
- =09DEVICE_FLG(0x35d8, 0x011d, /* MOONDROP DAWN PRO2 */
- =09=09   QUIRK_FLAG_DSD_RAW),
-+=09DEVICE_FLG(0x3654, 0x4a55, /* JLab JBuds Lux ANC */
-+=09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_IFACE_DELAY),
- =09DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- =09=09   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- =09DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
-
----
-base-commit: e6dbeaf573d11043052c0ea0dbfeb47885263aef
-change-id: 20261215-jlab-jbuds-lux-anc-83d99584811f
-
-Best regards,
---=20
-Ilia Chachanidze <ilobilo0@proton.me>
+Applied to for-next branch now.  Thanks.
 
 
+Takashi
