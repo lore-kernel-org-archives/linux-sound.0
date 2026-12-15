@@ -1,107 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335909;
-	b=bNvxTq33tD8oaJDmVYGiLtxbSJpEDcmUVNaKAvuBg+Tfm8E2K6CL/r/AHIo7J6fpsoUF
-	 0z0KzwC3jAT5sFlWWqoVSt8H+AEly5o28/rJPlHalSLkSbAgknFlh6SumBn7FWfyjc8tV
-	 rglWQ/7H+gumiLZvkTEThtnzrAlC5BtphVk4S/lrzC4PGA6sHJ6ZXeiG5buGwMFtY+2rV
-	 IVQluqOUE2g189RMxG8FM74LWIJNBrswtFAQEdMRneqaiI7L44azCXxDvB6YyXu2VJIAS
-	 /+q0rFftgk9ljyXz1vV1zxX6vSeZxPe1ecyIuRwkMMjrLZIt2pJYx9Z2xXga1Cw4Rvg==
+	t=1797336001;
+	b=WFv5hzW4YMbIEALdtYEMchE0CRTaRXZ4ZEPy9FjAgCbyPHcUEuoRkN54ojmRWoLG/a/Z
+	 aoyn/w7e62QclajitDx5YTg8/IPZr7ooTH6L4I+qviuO6cDuT8PAXrpm7mSpeNn/hROGc
+	 fXSF9aFY9VWTIcGMPGEB/oBwE6zXXhEW4JEef+XZQmrYcE3xJhNrbcmTaKU3xcmbYmviB
+	 9ZiLMriAgIITmwnj21+BcaqYOuGO0bHhk8biNAxYk5gZv8tKIS1qLPwcPdkhfr19Q7P5j
+	 agf4fCBPf974V7yTKkvSF6rfIoP19LWK1iucpkGZPBM2YWeD2UO5ZRbNIbvqkUb7IaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335909;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=Z7ItKZ9YhvWz3Faf4FSsOdvB89o6SzvGLIHN6DmdSQM=;
-	b=p9fbjesSoQaw6H62EB/wD9PYdMZCthjailC269ktNW4J9thCWYGOnkNf0ZLQ71pWoJQC
-	 cyHJi06YyaODHBlr04oUYsTqAmI/alAke/WKgqqpWfKkzQnTHiB+uKcEcww3OJ5a2/hSZ
-	 iE2/AyNk7ETEgQcdYaNIEowRlFT6l4PEYfAFsbcukfzcr7HiTyLv7rApJekIehgf2pJkt
-	 z1WUkFoIy0mz46cLQm9WryQ+at8O2K9mj8a2a9RfxijQ1+ZVoOGBWSkJ/+NR0miKL67ay
-	 QDgodqrRK030/IX1eH8QIXmvLjxpbqrTiB2wVJxtikayLjChBo9+1Ai8+RyguNkVpMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336001;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=;
+	b=BoCc1lGF/P8/3Ef9CPuz2k7xtt+aUTDge+t0G3TSIk5dDKdeMbR5/sjpM1umnJJYvbM0
+	 RY08dCEQAmVj2GiHJCiN/rGxVW1xzjeU29ZECV8LgxLn/j30hebyLy5CDMn4DPWyEWWX4
+	 qHNZcG7Q6ll3V//OXriQE2CDcOkjelA4KP5pwvkMZqOTqzLcGm4EXzD3YghPon+E5PYaF
+	 o0CYP4ROfAi8bV/rAhpmk8SrNwBj8KTL5zrpXIfF5KrlNzpoi7hwcppoYH3JqrASQLvah
+	 TLK6+xfgnenDnAdEwODgZEXb1ECM/HqB5+/TKp6CUZfivw+5ZEUZ13ZbX6u0PK4igRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lrQf3dIT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YCw7Mfcj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lrQf3dIT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YCw7Mfcj;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqCKUbPo;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D752606A321
-	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 11:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D752606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB15606A684
+	for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 12:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB15606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lrQf3dIT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YCw7Mfcj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lrQf3dIT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YCw7Mfcj
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 32F76221E4;
-	Tue, 15 Dec 2026 11:58:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797335906; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z7ItKZ9YhvWz3Faf4FSsOdvB89o6SzvGLIHN6DmdSQM=;
-	b=lrQf3dITG+v1TZRL/2CNcXiZBCu3rTcDjYol7PIse/6IsqQz/RQMzb7hTZ1V5B6J5soU4r
-	Tr3iuRIqeQDbxE4PDoZzQosre5r0EhuCJLTgpev2+KEFmIQVIQw72Nbs5F/21XEkO8ILu3
-	DJIWG/Qye6jYXC4xqsE6eMwT5C0P9WU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797335906;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z7ItKZ9YhvWz3Faf4FSsOdvB89o6SzvGLIHN6DmdSQM=;
-	b=YCw7MfcjbGB4GaOmVJ2w89hgSd14e9OBsWgdvETlToMi2HKo73/XphT+UBNpCuPeBENWfB
-	xVy7DMyKyplhsKDg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797335906; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z7ItKZ9YhvWz3Faf4FSsOdvB89o6SzvGLIHN6DmdSQM=;
-	b=lrQf3dITG+v1TZRL/2CNcXiZBCu3rTcDjYol7PIse/6IsqQz/RQMzb7hTZ1V5B6J5soU4r
-	Tr3iuRIqeQDbxE4PDoZzQosre5r0EhuCJLTgpev2+KEFmIQVIQw72Nbs5F/21XEkO8ILu3
-	DJIWG/Qye6jYXC4xqsE6eMwT5C0P9WU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797335906;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z7ItKZ9YhvWz3Faf4FSsOdvB89o6SzvGLIHN6DmdSQM=;
-	b=YCw7MfcjbGB4GaOmVJ2w89hgSd14e9OBsWgdvETlToMi2HKo73/XphT+UBNpCuPeBENWfB
-	xVy7DMyKyplhsKDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E83C413408;
-	Tue, 15 Dec 2026 11:58:25 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id j3yaNWErIWv5QAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 15 Dec 2026 11:58:25 +0000
-Date: Tue, 15 Dec 2026 12:58:21 +0100
-Message-ID: <8733ry4uxu.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Piotr Golonka <Piotr@Golonka.fr>
-Cc: piotr@golonka.fr,
-	Takashi Iwai <tiwai@suse.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqCKUbPo
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso337829a91.1
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 04:00:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797336001; x=1797940801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=;
+        b=XqCKUbPoDSa5TTq2vE5KxBTJq786WM3sR2eaDhT/exbjsNNdVDbocWU3V4S8pYBKD/
+         QKij2Jshxhtxf33Gw1JY8qmD3c+teoO9lqVrHppe2VV6BP6dlwjwsCSWyRPNaaysACbv
+         WDIh/loW/ieBuJe17mLk3qdHauzBIgMqO5/lr4IuIH7IMgIfauDCdAH8APKL6zR8g8TU
+         5N3gwZvCit8glOZbfsI7xGKYX8yXx7rRPqb+o0YRk0RoAxvLz52kN1ToAG3mzGXQAVO2
+         nUEH76GQVX+bFdpCfU5rL1gVnm0vxKPcqBobrKK8e6hbORR9W3kz+7o/G3Mb4rhADkOk
+         Px9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336001; x=1797940801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qyfBZoS2vm85dDWeMaGUeSM/01u5F4V83d7gDiCitZk=;
+        b=HgEGjd3J3nxiJ07wWZngJabxARFwmp8gKY0lxWXjyDfvlZq+s7869K3kikQ4X5ii1v
+         I6ls4MDQ684+RdE0pNmIGA9xzmTSdPgieYjO/lhQbuUwctcDXyeKD7wWeFQQ47u4bvBs
+         Ib8Q0uD4T8A6fSZ8MHnZbOV7GoawuVwgCCZbNgJ9uh5+Xve5QBkEj7ZzkBIgzpNaMwrz
+         yLaj+tKvdlONWFKSynyNM23h54Z11HE5l/ZQgX46B3BhntiIlNoE9MQj8KgOpoUNFiue
+         pxahzbyaGdOdlhCteoTwKZ9xz6EYCTfZ5bqsOf7zskIfmDLXx1tvr1W1p6EBjnwuMvP/
+         O8bQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+Fs0n0m/OlVNx2/bMP3EK/uc1Fy8cZAzeMuFRflEtOE6ALG1YJ68Uf9EUOS3DBSJHgTgpIk2oY6/biQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhfJIwzClr05r3gedV1trYljKqv0T48fLLlppUj1br83zCYhfD
+	cubKDD8a78ExDQAqSF9p3oOYZjNPPj9cSHzD313uZB7dey79Q7y+Rd3r
+X-Gm-Gg: AZFdTZdtzSZg19T12GFqM3euD56NDQrx15lhglfstMOTEzcHlWe+2abC76IkwYaaGhO
+	l8CwnUgf9ebJ2SSGQAoMLn078HhxONZ4IEbtgtat+bjKvpKbt+fzBPghc5/xs4EgNZ8Ar+qRtM5
+	8+9DXZODkb+7EGhc6YKVTAr8Icadj+5FM5nTPZxLwxuKQhLg3wZ1fmlXsgOPkxKYzRl/k4eEItz
+	dVnTceK2gaTEplodpEe7/MvVew8zAdnDG02tANXdsJU0y6lbY+lngcJQQWffDuq/lReZtVGEuC4
+	tJFCUGGHRUPtm3Z4wlWAnbtgBJBhv10KrLRqI4ySork5Oez6vCpEA8HM8fKhB5/+hMoEOETNIIc
+	FmWt34/UtnHVdC4IYTuJooksXBrFH0kPMCLGBrtgkByk8SZ9oWdBg4Zc5qWDwL42jHFNpFgI6du
+	6vh5+EKOi9lvZRXb1WcZvPKgXydaLuC8jhRoyOYIKGtZ9VoK0DpdPDV+ZzFhqLgrfLEK3o8P6EK
+	XEkbHp4mKsmvibh50YlMdppB2I0ZBmkOfINomgJC3v5tnsczzp1ftOZzvTWbs/PxWfNqqj4Ti1X
+	4g1bidDOe+2sZladJDoD/QytKgUcq1M5O+lELm7kL6v2MOSSYD+3WOjZ0t0Nuo8qWJTz7haujfk
+	uXX+nra/ZJEcZa13iKq7YDSEoKl7iO7stfyipVoIxSHNJ9dXsYFpoutvK0fRN7WzzCw==
+X-Received: by 2002:a17:90b:4a12:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3b8ea024748mr7938228a91.31.1797336000401;
+        Tue, 15 Dec 2026 04:00:00 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm17117205ad.16.2026.12.15.03.59.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:59:59 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Fix MIDI ports for Roland FANTOM-6/7/8
-In-Reply-To: <20261214205122.17203-1-piotr@golonka.fr>
-References: <20261214205122.17203-1-piotr@golonka.fr>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v2 0/3] ASoC: rockchip: rockchip_sai: Runtime PM and IRQ probe cleanups
+Date: Tue, 15 Dec 2026 18:59:42 +0700
+Message-ID: <20261215115945.207942-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -110,58 +101,43 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 21:51:22 +0100,
-Piotr Golonka wrote:
-> 
-> In VENDOR mode (0582:0220), the Roland FANTOM-6/7/8 advertises only 1 in
-> and 1 out MIDI cable in its vendor-specific class descriptor
-> (06 24 F1 02 01 01) on interface 3. Because snd_usbmidi_detect_roland()
-> trusts those counts literally, only cable 0 is created and traffic on the
-> remaining cables is silently dropped.
-> 
-> The hardware actually provides 3 input and 4 output USB-MIDI cables on
-> interface 3:
->   - Cable 0 (in/out): Synth (internal tone generator / keyboard)
->   - Cable 1 (in/out): DAW CTRL (Logic/MainStage, Ableton, Mackie Control)
->   - Cable 2 (in/out): MIDI 1 (5-pin DIN MIDI IN and MIDI OUT 1)
->   - Cable 3 (out):    MIDI 2 (5-pin DIN MIDI OUT 2)
-> 
-> Override the cable bitmasks to 0x0007 (in) and 0x000f (out) when this
-> descriptor is encountered on 0582:0220, and add matching port metadata
-> entries in snd_usbmidi_port_info[].
-> 
-> Verified on a Roland FANTOM-6/7/8 across all 4 output and 3 input ports
-> (keyboard synth, DAW CTRL Mackie Control / SysEx, and 5-pin DIN MIDI IN,
-> MIDI OUT 1, and MIDI OUT 2).
-> 
-> Signed-off-by: Piotr Golonka <piotr@golonka.fr>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Applied to for-next branch.  Thanks.
+Hi all, 
 
+This series cleans up runtime PM and IRQ handling in rockchip_sai and has
+been tested on a Rockchip RK3576 ArmSoM Sige5 board:
+ - Acquire a runtime PM reference in the IRQ handler while the device is 
+   active.
+ - Enable runtime PM earlier in probe and use a devm action for suspend 
+   cleanup.
+ - Propagate negative error codes other than -ENXIO from 
+   platform_get_irq_optional().
 
-Takashi
+Link v1: 
+https://lore.kernel.org/all/20261214112640.532744-1-phucduc.bui@gmail.com/
+
+Changes since v1:
+ - Add a Fixes tag as suggested by Sashiko.
+ - Restore the pm_runtime_use_autosuspend() call.
+ - Disable FSYNC detection in the shutdown callback.
+ - Remove my own Tested-by tag.
+
+Best regards, 
+Phuc
+
+bui duc phuc (3):
+  ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ
+    handlers
+  ASoC: rockchip: rockchip_sai: Enable runtime PM earlier in probe
+  ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
+
+ sound/soc/rockchip/rockchip_sai.c | 127 +++++++++++++++---------------
+ 1 file changed, 64 insertions(+), 63 deletions(-)
+
+-- 
+2.43.0
+
