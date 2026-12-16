@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431267;
-	b=wEGo8zP5rFn+lLiwbGBwBHRNiY4fm/Kil5L/M4RL9Kdk4fBWll5PKwNhxCG32ohT6wfi
-	 cAmjCnOED8lj7MlSgCGH/Ef1o5HKTy0gPUhssFWMsTRNNkFaBMhEx7blgKbb53GPhs2id
-	 uHT0lluXIDuShM0xS3sLEBw000bN7C/Am0kvhiTUJugpxSc7d5L9OP2X33UqYwkKCOtV7
-	 afuID9frXRoUxOqb8AJlqG9vl1FRcO9gpnI1huVDGYPYXAp21IEpP/PrSzLlZaTFQXqhv
-	 WukBtkHMAHFVYxOzeq2/amt6+cgjilC3vdb2rGTAAZ0KIN4ftoBOAmijexegMsJynCg==
+	t=1797431392;
+	b=PTKCa3eofCBxfnsgAyUa+XdpS+EMLPjGxsT6npQvelEYTpYnXqL13MF06M0Qun1sScT7
+	 xV4Zg42TmVoJeBBgL+2eBTIfH/xaPxRT4RcMvInJDdcWkp2RZQ/8meQat6rH4ZvoW5a55
+	 cbYcb12hQSeuVVJ+0SNQLCrHqCjIwgJW0t52zBZAN/f1r9VvaJ4mlsrycJzw2Zb95qqZ1
+	 KgcSrX9UsNStFbMsMHvaWBgwmvFgKrLYcFfwsrgfysDAiT83G+XLDSCDEP0OLyCS7tKHZ
+	 GksOaPi3v1JRxD2ixx7DdeY7mNg5CCJ8t4mD0wQQI95A2RIMiejAru591Wv+5Cc4w/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431267;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/d7mRZhFgy2u2W9IXiMmJm5nfAZsKUY6UJhroN/j+Kc=;
-	b=dPqbI0ddZXeBEZGzmBoqcN6aHCe7YI5obVZS3tpbhgHAweZ3L+KHGLXDfb+KlU/XgklI
-	 Woj96NmVyqAiC/no17Trb+KxhPDQEQnXOdDaI6r5bWy6ESmprdBKhvGnGd2PHnIUq3TXT
-	 raXTeFfgU5IK+JbAaE3/H2szanHRmtcZfWhojH8BY/GiCPo37ZVm6BeL/Y7HaMk3Sy0XK
-	 KOcTAse8xefFU8ALbY8jR7i7z7Xb33ri/IOREjGoZJVV+hR17zW+WQi8y0G4u/Abk8QO1
-	 aX7PK4JiPMTb8WuaXWqB/ScwLXCM3hBr1hQ1YnOgLR3muNQXZtMTNwT8b+8GZDGaUcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KObOa2ZXdVDQX+V6SUV+/LWdCdWDcIMMpdjED8gfsL0=;
+	b=lvyXVN957R183rkKPXtnWuHOC0z9Osa3ahyIBQQHfoTEfkMEzr2tg+jfa8vyJBdL5vRO
+	 3ChvIrfV+IQRyQ+aKnjfHBdveQl97zbqW+TqU5RBbD+2kDOY80W7ZdBS6h4mq3jtXvwyc
+	 eo4tHUGNO/EwIEwsuNtyCNrymuPPFfWLGKgtHuu+dhiVPvBk7eCK0ePFP2o0i0kAXSN5F
+	 xQrH1a4tDwHwdfrIasUCkFU7L5C09kd/X7MLYaShamBDgG4+dK7+P9lNSYieXZqZyiksz
+	 YHddWH31NoAOrUhEPTA6sky1e/XwcaB5yipQKerSRlahBhOufwb+hjPXzkdTEBnlrWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=COUMuGjX;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6ihdwOv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9CD606A326
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9CD606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A98606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=COUMuGjX
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rnkoSsaoZkaGdPdiTO5MuVlhL6VbPBpqv7+R1H7LL54=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797431264; v=1; x=1798036064;
- b=COUMuGjXJ/8fzV9eUVVfeAxhRvtl6XIiQRWS2QKJCqN7mQpVr3yhp4kWaCy2OD3C1RjEhFAb
- 0+fy5a+qbmqgWCH03ICw+waroJfgzMotaLLiDVIiP4Y0m2ljemwsWhde390KHm1djcl+mbC9ELU
- xFcacnk+oG7qUo101tFkqAZM=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8acca2f276b6aa55;
-	Wed, 16 Dec 2026 14:27:44 +0000
-X-Mizu-Trace-ID: 8acca2f276b6aa55
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
-Date: Wed, 16 Dec 2026 15:26:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6ihdwOv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFCE1F01562;
+	Wed, 16 Dec 2026 14:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431392;
+	bh=KObOa2ZXdVDQX+V6SUV+/LWdCdWDcIMMpdjED8gfsL0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A6ihdwOv84pq+oT+cGlSVLkQ9Dqxa54/qUfrMZzpTIQikigQEw5wYGDSl2VGQrRo8
+	 YzjQfKRHUAFdWPidzuJoUjlt0smkMyksLmfcN3GvTgFm46ctfxOqjg4MpyRfy+5GzQ
+	 kX2TVbEzyfowmYM9GRCbIDFXZTz5jm+VAaO4QhLrS23Y0p+bMCOUG0qgZSgIInO81f
+	 mgJpcD3h/XTEXp7yQB4pJK+zsUDiKIDlQxh0jwdRnifsWHrm6y8xysWDBhuXPKZF29
+	 1iwNqQixpZXADC2ZFeiiy0PG3EJhmAMd/gnaZlK6T0Sme7q96EKyE2YcyEjKy+aVdT
+	 ghsks0F2URVOA==
+Message-ID: <sashiko-outbox-273220@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 14/22] ALSA: mixer_audient: add control value caching
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Will Porter" <mrwillporter@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261216140510.908450-15-mrwillporter@gmail.com>
+References: <20261216140510.908450-1-mrwillporter@gmail.com>
+ <20261216140510.908450-15-mrwillporter@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,236 +60,187 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
- audio DSP is down
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 14:29:51 +0000
 
-On 12/16/26 14:58, Shawn Guo wrote:
-> The SoundWire controllers in the LPASS can't be accessed while the
-> audio DSP is down. On the Lenovo Yoga Slim 7x, stopping the ADSP
-> through the remoteproc sysfs interface while audio is playing triggers
-> a hard reset of the machine about 10 seconds later, when the controller
-> runtime suspends and reads its command FIFO status. Stopping the ADSP
-> while audio is idle is fine, as nothing accesses the controllers then.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ALSA: usb-audio: race on elem->cached with
+  snd_usb_mixer_interrupt_v2()
+- [Low] ALSA: usb-audio: Audient cache hits still autoresume suspended
+  USB device
+- [Low] ALSA: usb-audio: shared unit 0x3C and channel 0 cause over-broad
+  invalidation
+--
 
-Maybe a stupid question but why are you trying to stop the audio DSP
-while something that depends on the DSP is active?
+commit 3a9b5d4dc586e3e72ae58804267bdf5bdd502312
+Author: Christian Ruppert <arc@gmx.li>
 
-This entire patch feels like the device model and power/clock
-dependencies between DSP and controller aren't quite right.
-> Register for the LPASS SSR notifications. Before the DSP shuts down,
-> while it is still running, stop accessing the controller and take a
-> runtime PM reference so that it doesn't suspend. If it is active, also
-> disable its interrupt and turn off hclk then. Once the DSP is up again,
-> suspend the controller without accessing it. Its next resume enables
-> hclk, which fails until the LPASS clock votes are restored, then marks
-> the peripherals unattached, since they lost sync with the bus or were
-> reset with it, and resets and enumerates the bus.
+ALSA: mixer_audient: add control value caching
 
-again shouln't you have some kind of device_link or a strict
-parent-child relationship so that the frameworks take care of power
-management transition in an orderly fashion.
+This commit adds control value caching to the Audient USB mixer driver
+and enables it for the EVO4 mixer controls, dropping the volatile flag on
+cached controls and serializing transfers and cache accesses under
+mixer->lock.
 
-> +/*
-> + * The controller sits in the LPASS, which is unclocked while the audio DSP is
-> + * down. Accessing it then resets the SoC, so don't.
-> + */
->  static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
->  				  u32 *val)
->  {
-> +	if (READ_ONCE(ctrl->dsp_down)) {
-> +		*val = 0;
-> +		return SDW_CMD_FAIL;
-> +	}
+> diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
+> index bdfcb7fcf531b..6c625b4734c47 100644
+> --- a/sound/usb/mixer_audient.c
+> +++ b/sound/usb/mixer_audient.c
+
+[ ... ]
+
+> @@ -304,43 +325,55 @@ static int snd_audient_raw_get_one(struct usb_mixer=
+_elem_info *const elem,
+> =20
+>  	*value =3D val;
+> =20
+> +	set_bit(cidx, elem->cached);
+> +	elem->cache_val[cidx] =3D val;
 > +
-
-and what now? how are upper layers supposed to deal with a communication
-failure?
-
-Shouldn't the whole point be to *prevent* such situations from occurring?
-
->  	*val = readl(ctrl->mmio + reg);
->  	return SDW_CMD_OK;
->  }
-> @@ -461,6 +481,9 @@ static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
->  static int qcom_swrm_cpu_reg_write(struct qcom_swrm_ctrl *ctrl, int reg,
->  				   int val)
->  {
-> +	if (READ_ONCE(ctrl->dsp_down))
-> +		return SDW_CMD_FAIL;
-> +
->  	writel(val, ctrl->mmio + reg);
->  	return SDW_CMD_OK;
->  }
-> @@ -1862,6 +1885,69 @@ static int qcom_swrm_multi_master_setup(struct qcom_swrm_ctrl *ctrl)
 >  	return ret;
 >  }
->  
-> +/*
-> + * The audio DSP owns the LPASS clocks, so the controller can't be accessed
-> + * from when the DSP starts going down until the clock votes are restored
-> + * after it is back, which is later than QCOM_SSR_AFTER_POWERUP. Keep the
-> + * controller from suspending meanwhile, as suspending accesses it, and reset
-> + * the bus on the next resume, whose clock enable only succeeds once the votes
-> + * are back.
-> + */
-> +static int qcom_swrm_ssr_notify(struct notifier_block *nb,
-> +				unsigned long action, void *data)
-> +{
-> +	struct qcom_swrm_ctrl *ctrl = container_of(nb, struct qcom_swrm_ctrl,
-> +						   ssr_nb);
-> +
-> +	switch (action) {
-> +	case QCOM_SSR_BEFORE_SHUTDOWN:
-> +		if (ctrl->dsp_down_pm_ref)
-> +			break;
-> +
-> +		/* No transfer in flight from here on */
-> +		mutex_lock(&ctrl->bus.msg_lock);
-> +		WRITE_ONCE(ctrl->dsp_restarted, true);
-> +		WRITE_ONCE(ctrl->dsp_down, true);
-> +		mutex_unlock(&ctrl->bus.msg_lock);
-
-yuck. what does the lock used for messages on the bus have to do with
-power dependencies?
-
-> +
-> +		if (pm_runtime_get_if_active(ctrl->dev) > 0) {
-> +			/*
-> +			 * The DSP is still running, so hclk can still be
-> +			 * turned off. Do it now, so that resuming after the
-> +			 * restart can only enable it, and access the
-> +			 * controller, once the LPASS clocks are back.
-> +			 */
-> +			disable_irq(ctrl->irq);
-> +			clk_disable_unprepare(ctrl->hclk);
-> +			ctrl->hclk_released = true;
-> +		} else {
-> +			pm_runtime_get_noresume(ctrl->dev);
-> +		}
-
-that's also weird, the use of get_if_active() and get_noresume() on two
-sides of a branch doesn't sound good to me - all kinds of race
-conditions could happen.
-
-> +		ctrl->dsp_down_pm_ref = true;
-> +		dev_dbg(ctrl->dev, "audio DSP going down, controller disabled%s\n",
-> +			ctrl->hclk_released ? " while active" : "");
-> +		break;
-> +	case QCOM_SSR_AFTER_POWERUP:
-> +		if (!ctrl->dsp_down_pm_ref)
-> +			break;
-> +
-> +		ctrl->dsp_down_pm_ref = false;
-> +		pm_runtime_mark_last_busy(ctrl->dev);
-> +		/*
-> +		 * Suspend now, without accessing the controller, so that the
-> +		 * next user resumes it and resets the bus. If a peripheral is
-> +		 * still active, suspend once it isn't.
-> +		 */
-> +		if (pm_runtime_put_sync_suspend(ctrl->dev) < 0)
-> +			pm_request_autosuspend(ctrl->dev);
-> +		break;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return NOTIFY_OK;
-> +}
-> +
->  static int qcom_swrm_probe(struct platform_device *pdev)
+> =20
+> -static int snd_audient_raw_set_one(struct usb_mixer_interface *const mix=
+er,
+> +static int snd_audient_raw_set_one(struct usb_mixer_elem_info *const ele=
+m,
+>  			const struct snd_audient_ctrl_type *const ctype,
+> -			const u8 cidx, const u32 value)
+> +			const unsigned int cidx, const u32 value, bool force)
 >  {
->  	struct device *dev = &pdev->dev;
-> @@ -2051,6 +2137,18 @@ static int qcom_swrm_probe(struct platform_device *pdev)
->  	pm_runtime_set_active(dev);
->  	pm_runtime_enable(dev);
->  
-> +	/* Only an MMIO controller is in the LPASS */
-> +	if (ctrl->mmio) {
-> +		ctrl->ssr_nb.notifier_call = qcom_swrm_ssr_notify;
-> +		ctrl->ssr_cookie = qcom_register_ssr_notifier("lpass",
-> +							      &ctrl->ssr_nb);
-> +		if (IS_ERR(ctrl->ssr_cookie)) {
-> +			dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
-> +				 PTR_ERR(ctrl->ssr_cookie));
-> +			ctrl->ssr_cookie = NULL;
-> +		}
-> +	}
-> +
->  #ifdef CONFIG_DEBUG_FS
->  	ctrl->debugfs = debugfs_create_dir("qualcomm-sdw", ctrl->bus.debugfs);
->  	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
-> @@ -2082,6 +2180,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
->  {
->  	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
->  
-> +	if (ctrl->ssr_cookie)
-> +		qcom_unregister_ssr_notifier(ctrl->ssr_cookie, &ctrl->ssr_nb);
-> +
->  	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
->  		pm_runtime_disable(&pdev->dev);
->  		if (!pm_runtime_status_suspended(&pdev->dev))
-> @@ -2161,15 +2262,53 @@ static int swrm_runtime_resume(struct device *dev)
+> +	struct usb_mixer_interface *const mixer =3D elem->head.mixer;
 >  	int ret;
->  
->  	/* no bus of its own; the primary restarts the link */
-> -	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
-> -		return clk_prepare_enable(ctrl->hclk);
-> +	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
-> +		ret = clk_prepare_enable(ctrl->hclk);
-> +		if (!ret) {
-> +			WRITE_ONCE(ctrl->dsp_restarted, false);
-> +			WRITE_ONCE(ctrl->dsp_down, false);
-> +		}
-> +		return ret;
-> +	}
->  
->  	if (ctrl->wake_irq > 0)
->  		qcom_swrm_mask_wake_irq(ctrl);
->  
-> -	clk_prepare_enable(ctrl->hclk);
-> +	/*
-> +	 * hclk can't be enabled without the LPASS clock votes, e.g. while the
-> +	 * audio DSP is down, and the controller can't be accessed without it.
-> +	 */
-> +	ret = clk_prepare_enable(ctrl->hclk);
-> +	if (ret) {
-> +		dev_err_ratelimited(dev, "failed to enable hclk: %d\n", ret);
-> +		if (ctrl->wake_irq > 0)
-> +			qcom_swrm_unmask_wake_irq(ctrl);
-> +		return ret;
-> +	}
->  	enable_irq(ctrl->irq);
->  
-> +	if (READ_ONCE(ctrl->dsp_restarted)) {
-> +		WRITE_ONCE(ctrl->dsp_restarted, false);
-> +		WRITE_ONCE(ctrl->dsp_down, false);
-> +		dev_dbg(dev, "audio DSP restarted, resetting the bus\n");
+>  	u32 val;
+> =20
+> -	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
+> +	if (cidx >=3D MAX_CHANNELS)
+> +		return -EINVAL;
 > +
-> +		/* The peripherals lost sync with the bus, or were reset with it */
-> +		sdw_clear_slave_status(&ctrl->bus,
-> +				       SDW_UNATTACH_REQUEST_MASTER_RESET);
-> +		reset_control_reset(ctrl->audio_cgcr);
-> +		swrm_restart_link(ctrl);
+> +	if (force) {
+>  		val =3D !value;		/* just make it different */
+>  	} else {
+> -		ret =3D snd_audient_raw_get_one(mixer, ctype, cidx, &val);
+> -		if (ret < 0)
+> +		ret =3D snd_audient_raw_get_one(elem, ctype, cidx, &val);
+> +		if (ret =3D=3D -ENODATA)	/* GET_BROKEN and not cached yet */
+> +			val =3D !value;	/* just make it different */
+> +		else if (ret < 0)
+>  			return ret;
+>  	}
+> =20
+> -	if (val !=3D value) {
+> +	force =3D force || (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN);
 > +
-> +		/* swrm_restart_link() only enumerates without clock stop */
-> +		if (!ctrl->clock_stop_not_supported) {
-> +			wait_for_completion_timeout(&ctrl->enumeration,
-> +						    msecs_to_jiffies(TIMEOUT_MS));
-> +			qcom_swrm_get_device_status(ctrl);
-> +			sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+> +	if (force || (val !=3D value)) {
+>  		__le32 buf =3D cpu_to_le32(value);
+> =20
+>  		ret =3D snd_audient_set_cur(mixer, ctype, cidx, &buf);
+>  		if (ret < 0)
+>  			return ret;
+> =20
+> -		return 1;
+> +		set_bit(cidx, elem->cached);
+> +		elem->cache_val[cidx] =3D value;
+>  	}
+> =20
+> -	return 0;
+> +	return val !=3D value;
+>  }
 
-this is super-odd, this should be done by the SoundWire core. Drivers
-aren't supposed to deal with enumeration and device status directly.
+[Severity: Medium]
+Can elem->cached race with snd_usb_mixer_interrupt_v2() and lose cache
+invalidations?
 
+snd_audient_raw_get_one() and snd_audient_raw_set_one() sleep on USB
+control transfers under mixer->lock and then unconditionally set
+elem->cached, while snd_usb_mixer_interrupt_v2() clears elem->cached in
+URB completion context without taking mixer->lock:
 
+CPU0                                CPU1 (<softirq>)
+snd_ctl_audient_integer_get()
+  guard(mutex)(&mixer->lock)
+  snd_audient_raw_get_one()
+    snd_audient_get_cur() -> old
+                                    snd_usb_mixer_interrupt_v2()
+                                      clear_bit(cidx, elem->cached)
+                                      snd_ctl_notify(...)
+    set_bit(cidx, elem->cached)     <-- invalidation lost
+    elem->cache_val[cidx] =3D old
+
+When the interrupt arrives before set_bit(), the invalidation is lost and
+a cached readable control such as SND_AUDIENT_TYPE_MIXER keeps serving
+the stale value to userspace, including on the read triggered by
+SNDRV_CTL_EVENT_MASK_VALUE.  The commit message acknowledges this race
+and defers a fix to a separate RFC.
+
+In addition, when a status interrupt arrives for channel 0 (used by
+Mic 1 Capture Volume left), snd_usb_mixer_interrupt_v2() calls
+bitmap_zero(info->cached, MAX_CHANNELS + 1).  Because MAX_CHANNELS + 1
+is 65, bitmap_zero() executes a non-atomic memset() concurrently with
+atomic test_bit() and set_bit() in process context, causing a KCSAN data
+race that also affects uncached controls since set_bit() runs
+unconditionally.
+
+[ ... ]
+
+> @@ -353,13 +386,17 @@ static int snd_ctl_audient_boolean_get(struct snd_k=
+control *kctl,
+>  	CLASS(snd_usb_lock, pm)(mixer->chip);
+>  	if (pm.err < 0)
+>  		return pm.err;
+> +	/* serializes the transfers and the cache, also between gets */
+> +	guard(mutex)(&mixer->lock);
+
+[Severity: Low]
+Does acquiring CLASS(snd_usb_lock, pm) here wake a runtime-suspended
+device even on cache hits?
+
+snd_ctl_audient_boolean_get(), snd_ctl_audient_boolean_set(),
+snd_ctl_audient_integer_get(), and snd_ctl_audient_integer_set() all call
+snd_usb_lock_shutdown() -> snd_usb_autoresume() before checking
+elem->cached.  Reading a cached control or writing an unchanged value
+while the device is idle and runtime-suspended synchronously resumes
+every USB interface and then autosuspends it again.
+
+Checking elem->cached under mixer->lock first and deferring
+CLASS(snd_usb_lock, pm) to the USB transfer helpers, as sound/usb/mixer.c
+does in request_get_ctl_v2() and snd_usb_mixer_set_ctl_value(), would
+avoid the unnecessary wakeup.
+
+[ ... ]
+
+> @@ -540,13 +591,30 @@ static int snd_audient_add_ctrl(struct usb_mixer_in=
+terface *mixer,
+>  		return -EINVAL;
+>  	}
+> =20
+> +	elem =3D kzalloc_obj(*elem);
+> +	if (!elem)
+> +		return -ENOMEM;
+> +
+> +	elem->head.mixer =3D mixer;
+> +	elem->channels =3D ctrl->channels;
+> +	elem->head.id =3D ctype->unit;
+> +	elem->control =3D ctype->sel;
+> +	elem->get_cur_broken =3D (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE)
+> +			&& (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN);
+
+[Severity: Low]
+Will sharing unit 0x3C and selector 0x01 across all
+SND_AUDIENT_TYPE_MIXER controls cause over-broad notifications and cache
+flushes in snd_usb_mixer_interrupt_v2()?
+
+All six EVO4 mixer controls are linked into mixer->id_elems[0x3C] with
+elem->control set to 0x01, so any UAC2_CS_CUR status interrupt for unit
+0x3C sends SNDRV_CTL_EVENT_MASK_VALUE for every sibling mixer control
+regardless of which channel changed.
+
+Moreover, Mic 1 Capture Volume uses hardware channel index 0
+(val_offs =3D 0), which snd_usb_mixer_interrupt_v2() treats as the UAC2
+master channel and handles with bitmap_zero(info->cached, MAX_CHANNELS + 1)
+across every matching control, flushing all cached mixer channels instead
+of just one.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216140510.9084=
+50-1-mrwillporter@gmail.com?part=3D14
