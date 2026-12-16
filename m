@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395840;
-	b=hQFZkqYPj1dUS9IKMXL/3aNGKxCwqrHWnlpMu6BfS7+h0WX5Ubp0OQeuL7mmsHqwP+Wn
-	 O9Ka4CTXIbMNWBmqXH+mkVFGShVtIKPk9z+GpOVAGckUkKaFr9PLgBoqqYMVYIDZ3PU0w
-	 vZIPlvfpZmH7z89DVp4YXHUBqJ8F2gY/8alnLTT8BiEGmOcl2TaVF4JQikiwhCHkhEE/e
-	 tGTwAQ+h1jXf40V22hQBeTMRTXoO0vecz6fO2HQpJ/VJhq4oAa90xoV5pteSvhq7Zkp92
-	 mGLgmZsM7zJ8Y/MIP0JiCQ0zvqH7oAqxrHH+0uclvHrRUyNwjjB2BY99zdPGwCKXfdA==
+	t=1797395911;
+	b=ignUVCQJk1ncAnf0CGDvGrnLmOMOa4hrRCxtVGqtFegWjzHqPp1+tGCMcEEHdWqqkK5e
+	 uT0uVvmhdfq0lbEvqAPS8NGfx8UAwy6KO39cqynuK+jIYkHw76kzXcM+kMw/eippjwRt8
+	 3RJduJAJb83gewL0cjXsYa8dLWHPTe1ivdUw85b4X3MmFcYZnOdHPxm9JTrhDrUf+V4Nz
+	 RKy/Oy/Ah1CzO8Nl6GMUc6f0e6ar8s7KDw2503A9n0XfQMSS3DccsJqrsFjzyIka33teJ
+	 dLF9VnTYuO3hmqjYYE62HBZoBsqodwctzxr53PFz8NsbgjEkkVjoYvkKS1fv7YU2rAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395911;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yD9sBwOteeqpGidMr4x1S63uAlO86mLTy5kcscuw5fU=;
-	b=Ycf02Q6NGyaRsm+G2b+wtxQ+SduMZRapjeEw3BDVSC9ZBYsW1HGVZK4cRGX/8bztvgp5
-	 NZKCTO8QumQ73Rt4OXkf/TCUe6kDv3hlqoF6Qg7fL4fzlJ7f014aK+YbyxsvrBDTGzRQq
-	 srlQzbP2Kx/oI4OQpEUTP5aWHzIBugDvZ/ihrzMgY4HYXCrHrk3lyTdQloB9XCYvuBqT1
-	 rOo9N/Dod3bGWvUo3a8mcnXrO990E3Q1j6SUzzksEdPWkcm7BmJpV2Nk4FhZ8bFdxT+yZ
-	 M1/5DoSXTInBebeiIo/BGGNMWfOr16w7aKnbhSz/u6VnR/ZZyDMBc7oywHbsSoRFw1g==
+	bh=iRVdfhjqq43Ucnsq/OO4mlAZ1h2tq6lbOebZtgCmKcQ=;
+	b=lc9K6cou+t8mzvdReue4eixjvzpLgUrcAJMrWuv4hEySA7J1WHJK4y09MUC9eTlXfcph
+	 DwCkyMN7SIv1UaHsxreDEv93uunRwTxYJiPUccIp+IXBI5rW3nBGxK/YS4E/kIKS1gLV8
+	 by9HbDn83Bvx0Sgp+PjcAdOUIOyXwW85ZKq0PLCPiJsLzmuJAyDv3vytCLs9wOIvqp6MX
+	 WhdrbSjboXSgQU9eqHwH90rTtp5fAiSk7jI7FRXoNf0apoyE1sdaA67pTM7cmU+ZySQh0
+	 K+Jby80TRDc7U9KGFgT+zuLIQWyT1pcWTt3FIzYaBu+upq4qovS7aefxXKiZGmSJS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iK0+IMhe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6PElA91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A985606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552DC606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iK0+IMhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87D01F0156D;
-	Wed, 16 Dec 2026 04:37:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6PElA91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9E451F00936;
+	Wed, 16 Dec 2026 04:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395840;
-	bh=yD9sBwOteeqpGidMr4x1S63uAlO86mLTy5kcscuw5fU=;
+	s=k20260515; t=1797395911;
+	bh=iRVdfhjqq43Ucnsq/OO4mlAZ1h2tq6lbOebZtgCmKcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iK0+IMhevHUEfeoSSbw7YrDSwHvCrfpGWhYqUqkLkAU3nhizRHFpRCgMDBPEREtp2
-	 yooYz6p1u0+NPXaz5O+2Hu9iOT1Drb7OEDzhVITvt5rEohgvTa7eWhNuVxSX782sGd
-	 ooe3SK43GTvbzGQ+rSd7w320lJMsvdb2dCjqhJ4hFIfHapofyMtO8Dyb1xLmq8l91x
-	 D3PFX/h44HsABtTOvY2a9yRgNUOQkrGUhjMz9EhCZqEJTk1yg81S6V+yQ9xvFBSBfO
-	 s0kUAkkbq901BwSJmFYkjzSnIutT/axyosSYhd2x8uqm3WsKTWEETOH28DjuIU80E5
-	 bfxY9AEioAjzA==
-Message-ID: <sashiko-outbox-272089@kernel.org>
+	b=B6PElA91WIiBMpV2lm26BCriYIjuaWcnRpwJzaPFxm0unkVgbiH6IWlNI+/08zY7L
+	 iWsU0cVJE41Fo61fJT4z4JNsJ533w5mUxjaH0wjXhOMUXq+PlqaQEQWgJcPkGcHARZ
+	 lJmj2UCXJ8jj9INtPgwLf1/TSbgz8E54TZG/jb3sPR2WtaxfUYE7OZHyOL+0FhvCde
+	 jKU4Yr0LC/MuiNL2H5uUR+YFgaeYgJ/XtL5sYql39HVGnhjZoAeOvr1NbBsuX7nGBQ
+	 goWSO1NVhFf0urQAJCpIvDec7k4h5X7I2ECpSmp6DLszfYloo0nYMUHqK5GpdzWF7w
+	 TYhm0dWzhVuxg==
+Message-ID: <sashiko-outbox-272090@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/26] ASoC: soc-card: add snd_soc_card_[un]register()
+Subject: Re: [PATCH 26/26] ASoC: soc-card: tidyup for_each_card_widgets()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87cxr1zwhs.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87tskdyhu3.wl-kuninori.morimoto.gx@renesas.com>
 References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
- <87cxr1zwhs.wl-kuninori.morimoto.gx@renesas.com>
+ <87tskdyhu3.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,98 +60,59 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:37:19 +0000
+Date: Wed, 16 Dec 2026 04:38:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ASoC: soc-card: snd_soc_card_register() omits copying 15
-  driver fields
+- [Low] ASoC: soc-card: per-iteration out-of-line call in
+  for_each_card_widgets()
 --
 
-commit 885d54c3d59ba8457742e4bf5c7957afc651ed2b
+commit eaea710767e80977fd86be672d991e7d44460038
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: add snd_soc_card_[un]register()
+ASoC: soc-card: tidyup for_each_card_widgets()
 
-This commit adds snd_soc_card_register(), snd_soc_register_card2(), and
-snd_soc_card_unregister() to register and unregister ASoC cards using
-struct snd_soc_card_driver, bridging to snd_soc_register_card() while
-drivers are transitioned.
+This commit updates for_each_card_widgets() and
+for_each_card_widgets_safe() to obtain the widget list head via
+snd_soc_card_to_widget_list_head() instead of accessing
+card->widget_list_head directly.
 
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 074ad16f127cd..7160e3b0151a2 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
-
-[ ... ]
-
-> @@ -1390,13 +1391,69 @@ int snd_soc_register_card(struct snd_soc_card *ca=
-rd)
->  }
->  EXPORT_SYMBOL_GPL(snd_soc_register_card);
+> diff --git a/include/sound/soc-card.h b/include/sound/soc-card.h
+> index bfde390e40002..a37472f0d04b6 100644
+> --- a/include/sound/soc-card.h
+> +++ b/include/sound/soc-card.h
+> @@ -264,9 +264,9 @@ SOC_CARD_LIST_HEAD_DEFINE(dapm_dirty);
+>  	list_for_each_entry(dapm, snd_soc_card_to_dapm_list_head(card), dapm_li=
+st)
 > =20
-> +int snd_soc_card_register(struct snd_soc_card *card, struct snd_soc_card=
-_driver *driver)
-> +{
-> +	if (!card->name)
-> +		snd_soc_card_set_name(card, driver->default_name);
-> +	if (!card->long_name)
-> +		snd_soc_card_set_long_name(card, driver->default_long_name);
-> +	if (!card->components)
-> +		snd_soc_card_set_components(card, driver->default_components);
-> +
-> +	card->driver	=3D driver;
-> +
-> +	/*
-> +	 * REMOVE ME
-> +	 *
-> +	 * To keep compatible, use driver settings as-is for now.
-> +	 */
-> +	card->driver_name			=3D driver->driver_name;
-> +
-> +	card->dai_link				=3D driver->dai_link;
-> +	card->num_links				=3D driver->num_links;
-> +	card->codec_conf			=3D driver->codec_conf;
-> +	card->num_configs			=3D driver->num_configs;
-> +	card->aux_dev				=3D driver->aux_dev;
-> +	card->num_aux_devs			=3D driver->num_aux_devs;
-> +	card->controls				=3D driver->controls;
-> +	card->num_controls			=3D driver->num_controls;
-> +	card->dapm_widgets			=3D driver->dapm_widgets;
-> +	card->num_dapm_widgets			=3D driver->num_dapm_widgets;
-> +	card->dapm_routes			=3D driver->dapm_routes;
-> +	card->num_dapm_routes			=3D driver->num_dapm_routes;
-> +	card->of_dapm_widgets			=3D driver->of_dapm_widgets;
-> +	card->num_of_dapm_widgets		=3D driver->num_of_dapm_widgets;
-> +	card->of_dapm_routes			=3D driver->of_dapm_routes;
-> +	card->num_of_dapm_routes		=3D driver->num_of_dapm_routes;
-> +	card->of_ignore_suspend_widgets		=3D driver->of_ignore_suspend_widgets;
-> +	card->num_of_ignore_suspend_widgets	=3D driver->num_of_ignore_suspend_w=
-idgets;
-> +	card->fully_routed			=3D driver->fully_routed;
-> +	card->component_chaining		=3D driver->component_chaining;
-> +
-> +	return snd_soc_register_card(card);
-> +}
+>  #define for_each_card_widgets(card, w)					\
+> -	list_for_each_entry(w, &card->widget_list_head, widget_list)
+> +	list_for_each_entry(w, snd_soc_card_to_widget_list_head(card), widget_l=
+ist)
+>  #define for_each_card_widgets_safe(card, w, _w)				\
+> -	list_for_each_entry_safe(w, _w, &card->widget_list_head, widget_list)
+> +	list_for_each_entry_safe(w, _w, snd_soc_card_to_widget_list_head(card),=
+ widget_list)
 
-[Severity: Medium]
-Should snd_soc_card_register() also copy owner, the 12 card callbacks, and
-ignore_suspend_widgets / num_ignore_suspend_widgets from driver to card?
+[Severity: Low]
+Does passing snd_soc_card_to_widget_list_head(card) directly to
+list_for_each_entry() and list_for_each_entry_safe() introduce an
+out-of-line function call on every loop iteration?
 
-Without card->owner, snd_soc_card_bind() passes NULL to snd_card_new(),
-firing WARN_ON(IS_MODULE(CONFIG_SND) && !module) in snd_card_init() and
-leaving card->snd_card->module NULL so ALSA opens bypass module
-refcounting.
+Both list macros evaluate their head argument in list_first_entry() and
+again in list_entry_is_head() on each iteration.  Because
+snd_soc_card_to_widget_list_head() is defined in sound/soc/soc-card.c
+without __attribute_const__, non-LTO builds cannot hoist the call.
 
-The callback wrappers in soc-card.c (such as snd_soc_card_probe()) still
-dispatch through card rather than card->driver, so probe, late_probe,
-fixup_controls, remove, PM, bias-level, and DAI-link callbacks set on
-driver are silently skipped.
+In sound/soc/soc-dapm.c, this turns tight loops like dapm_reset() and the
+nested scan in snd_soc_dapm_link_dai_widgets() into per-iteration
+cross-unit calls with extra register spills and memory reloads.
 
-Similarly, snd_soc_dapm_ignore_suspend_widgets() reads
-card->ignore_suspend_widgets and card->num_ignore_suspend_widgets, so
-built-in ignore-suspend widgets set on driver are silently ignored.
+Annotating SOC_CARD_LIST_HEAD_DEFINE() with __attribute_const__, or
+caching the list head once in the iterator macro, would avoid the repeated
+calls while keeping struct snd_soc_card encapsulated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87v74tzwjs.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D13
+ori.morimoto.gx@renesas.com?part=3D26
