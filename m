@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390745;
-	b=tfD2Jcme1/ipmHoRJmxCSD7d3SHB2IO5N5skhqv5r0qGN9rDMyLZRhcyQ6LltxUgP3xL
-	 TYMitfm8P6h4v1N3zD2pQHg+wIENoW0Rk3IdYMo2R/XKxPxQfPDgs4tGv063xqVAxQuPV
-	 3SwXq3crKmKjBdN/+76FSZRMB2tSHTYRDm1TUNbVvmqi7tppeNJ1TEYHa6AysenOtpRb8
-	 4mqp2jl+DHNRymKHKb+qKGZuDbiGflYV8E3xfujpzq08moCAd8rMhmOjSTkq2caik8eNO
-	 YPW2vuEpfR7zVG+hUbjPYBzJT3R3cK1QzwwNxIS0TdEQmY/Xb7o2Hx0ScHgnXHVvoUQ==
+	t=1797390755;
+	b=kmyMUVQDsHbOfgnKpeUpc8IvaekVJz2ySJAHuo740m7hvqg2jJ0H9n/K9kMwyEa+hpDQ
+	 FhyeHvuPiSu5yWVOG+62SaJ+c+zl0TDWUX2Tobtkkq5F9LeFUnqVKnYM/ZfhpxT6gSLex
+	 ZVTDaAaWs8QuKWVvpSRS8bMMAILvfmAjdHoqPGitlnleYMi9S5M3tuADDMKjXg1gq/Z4s
+	 Lue/zkZmAKb7iczq8/X+9MIu7EEDOM5PD3MO678T3nrVo9kMGbHOyWZTyhaLl7ckBVVP+
+	 2Bd+FyQq4u8inJtSlN99tzX6Jq1upSovCLf1Jgb7mMdczLSVWu3/56Nkx7khI/y5bGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390755;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
-	b=wZlXGYCxlprQaYz7G1DUXzmGfrcapwTKlvWimq7dnRByGyXeOKVifB8j1eQ3gc2ieMYQ
-	 7BaEsgWE9qpJV6tkr154RNnNpmajU/wk+DoapD0TbQAlRu3WyPHW/1DiscTAcvZemTphr
-	 xe2qHhuAlixei4SIyBs9xJYlJ+h4lkafeIkev6pK0rjqfW421d/rpz8YEFNqIYU0bJ99g
-	 j9pfAXMYY0XtyAzjSHDW4a81y6cI+vzbhasBJTd/L5Z0B7Pg1iV43/J4xCnuV9w+ZvpWy
-	 XXPJr24Ads74lBlxAp09IN0mV/jOc9QNOsvMb3j6COZGfBtmGT2abgN7U6kNwQvWR3Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UlNzv9h8Eo4/wTz6FUuZLnLHhM5EtHDW9RaNVujuQo8=;
+	b=s5XUo7Kf4HIVLy4PBpHnczTdPVzAaol8k9K78XRfe1t77BatpRqM77HyNPSypHqyezZx
+	 fG2P5Kvziz9afjIjcZ8KMO/GEjlm8qa4DyYZcRmRLbuAD4u+px42oVq/7LNn1PXTuebmM
+	 6DuM++bFI1EH4J/EaPuh4KSNpZewDD+2aOLaVwJku4KMpix9B6L5QaBZBT+oNr36YdAx8
+	 9204ZKjcFQtNnIymLsDPIRKqVUg7nhbNzvpqR1VGb2c3s738171lhWfTZKul5SSieeMdG
+	 +kHmCN+3+CmnfTx/zohnidWe2+bnD/gZEe7PBWWgVIAR5MwE6yvKP250s350Ql44quA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSZFNJtD;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXgx63SB;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63465606A322
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63465606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7609606A336
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7609606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rSZFNJtD
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b3402105b9so12971577b3.0
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:12:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JXgx63SB
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4cd576f2aso13883567b3.0
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:12:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797390743; x=1797995543; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
-        b=rSZFNJtDcwQU8vFxg+HPLKoEikIp8ETQ1PWNKmJYra8eMlexZfIcYsYPaG4LuAKl9F
-         7VHDi0v3M5cYIdGtXjI4svKcA7w4sO7sS9q510iYJWCzwcKWhbxi29vzjrp1+DxCXYKR
-         gTg2/d272VGr2zF0Z1UdinxY9Tz22kWvoDOqdYY4jC046PlwaHzDgXqkMmvo8XFZaTrE
-         qGN2Q0LRokjmGSz0JJYs0mk/rKS7KUFSqb+qw6jIp11WF92V6j3Sm+pgs+LzkcEHtzA7
-         d7e0ENV+B7VfpcvWYh2/ccR8bNfyQ3d26lVAwImUIO/8xWaatKwLIjD1TCG94pnEgYfF
-         FD9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797390743; x=1797995543;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797390754; x=1797995554; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XPqZfotYvYCXcRA8ExBkSQhqxpBcnYsvCfMhUTWnAss=;
-        b=TOgckI7ZUX690sPssHndsjGvC+xIoSchq3OZWAAgCnn6US3M5UD4AnQZg9rgdzuBce
-         +/BZm6gOBEM6KxGPENsDrXOi+OdqD3v3URZN9y5fgEstGk1W7DX1qxCfVYM8X53f5HjL
-         b+byhcNucn7de2d+wsEgyBrg1TLybooyzhU6K4VpbcDUvj3zUk4J62vLoqBK+BWrbG2I
-         rbMrSeXDB6yj8m4cxoRoIk3HaYrH5fxe0RKBNgh9zeUFfqN2yn3SvzuGu7ZpmHvASyFP
-         TYq39oADlyUIwJxrBjIE9OWqvPmQ59tD02dT5Ti7awmZ1FRhC9fSXrX3yqVQwgb00Srz
-         ed+w==
-X-Forwarded-Encrypted: i=1; AL+hErGKuxFLPZIQg4fiunaxni6YktqUqf/DDEao0yPQ2NLzoAWnAEcJlI0TTkCh/mDguVPtzoGmh1nEyyddXg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE46yABFIrQjZyX0xzYMKrfjVVvlUn+k9dVMtJPSpTD1FP2Y2HV
-	KqdnZmSU6cWuD46ZwV4LO8FkgLAwQdlT1L48WQM3UVEnSq0Ldj4kRB2X
-X-Gm-Gg: AZFdTZfoXIsv/XqOG1qipF7ITurn6VSQWrIvOt6hALpyAUlca3zU0DwzRYInoqw/zsa
-	eW0X1DfdlcQo9HtiitrlYQnrHo53p7WIMKwSY/KrZHli1VcSfjNm37m3sKU0M2IhJVHFkfCvSXZ
-	kjc09rdYhvfl0DuMNvLnoFMhgXKi9RvkZRq72yPBs2HBaEBh+EaNwurUU+4tQIL/5iDWcapMtBi
-	/WHKRobVCKgdWP5+v7oUfu1cmVCk4C+9XWYwkZcXry24BkJJKeT31JwW9+zISz5AvT8icRK9e6y
-	DY+ejd1SPFawpyCbTyn+VlbtgY/34Y9XSzOHsMockPN4/vEXDu/DWmC5jxhvvxqkCXbTrSudaXh
-	r7n79w8Gjtl1D8X4n7OmQwR9sMf0nKNv5kQea1UKf2s4kdjk/+8iY4KmffPJG7RuA4TBjdHm4zo
-	a70GgQleQuQUpdX1Qw5e3l0uCVTedUWaBeZrfhEDzcJv2Gav6L+RHautyyGmMlQDc+thENmY5Ov
-	AulnXHeHfUwKSxDtynSr4gFPWFVPCWpb2TzcPuoaa/zUCedgGAKb1xUpZUXazxiw1ksXvbKQIq0
-	oL7nd9lJm0vB23eB2Age1JR/Tez4rPpJBDail9j+LsFBFwS0bzHoyvv+sYLi/iePP4GeSw0WF2M
-	+4wN3BMETZz1uVex0wy5l9znMXgt8+DvPAEnIZtTuSKIYKxkfw5EOhgMNFbEv4svFR5ziACyzB4
-	JBxzWICUa7dPrWtXA5wCOQNYbBGVCW
-X-Received: by 2002:a05:690c:e650:10b0:8b4:a39e:484a with SMTP id 00721157ae682-8b7bedb3165mr1813947b3.3.1797390743205;
-        Tue, 15 Dec 2026 19:12:23 -0800 (PST)
+        bh=UlNzv9h8Eo4/wTz6FUuZLnLHhM5EtHDW9RaNVujuQo8=;
+        b=JXgx63SBGI3MKVD4ABbetusBw+Ba5fRzwzXOUbiANBYk2QQeYHidsaCMi4BdXZG3H9
+         bnz6/MjhPga8HoB/yRZWqj+7PiHrYao1qLo41a6QLYbqbFbg5FYQeywwZIw2EaKROP6g
+         KEL4HOJiUca1T2iR4b3H+f2kBwa8R0trv3rVYScopp7de9OyJnSt/9ZRVi33n0zAQsZ1
+         OBxNBxDm/Io4xVyPB6FRXDyky9qQOR/WtFJqgbhJyBAyd71rrc1Bljxn7DrlENa/8nJW
+         v2xvXAK+rn1kCmf3I1ZYytXhbrUl8sk1lIjbmdQOAd5i7nM/0OTfO9SkAk2Lf1DFUH/1
+         fZ7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797390754; x=1797995554;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UlNzv9h8Eo4/wTz6FUuZLnLHhM5EtHDW9RaNVujuQo8=;
+        b=lOhQKw/z5lwgiPw9VDc+KQKDzk7+Pj9LARJKNumFjY5T47QnFQUeaIx0dq/qlyBjNO
+         qZT9uwt0hrQauE29eU/qY8zFHQSUuReCaRA+3YPnZzzJSAK4gLDdAcGzycQzVrSnekCp
+         M4vcvs4Q213c0fVFhI5H9LLgYAp4SdD1S04VcL1na2XBzLcvV+IbjHhPj/9Vcxq20d9E
+         dWk3cnIZ3kho3SqggebYx9WwD5QQxnl67xwLbelZvwGrKbmHujVhmL3OVJ0RoNkNMt9P
+         +yUzZQZ28gdAA7/hv2IzeB4DKHu0aQHX+F/MWdiYgQWI/tRWkygAgto/ov/BlxBueArk
+         x07Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+qLfzjEgOB5+9ZsU+yJLp8Xa25AU4A7n18ljJ0MS+cCAx3Ve0DyGh637S2X2HhqEZt0XMqhouJEbDug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHISsozs5MRz+A6E9Hf1wbJTDtxW7V8wqyZyLq0k45KCzhDS/DE
+	DvEhNB/+b4UvOfr5wwAWyCEyLhwWOcf2QV22KYbXbUqCsMTlLJ5vNu+n
+X-Gm-Gg: AZFdTZf3pB96WyrAWwsV+SojNZt9F2RDaRnBR/b8RtS3Ow+x0mdB8ZetEAuxaRaEwpx
+	Qojul2jurg0GtivROotegZ6Vd+xdedsqvtwoLtCS7R5zklsQ2jTP+RaJ7qW3d//dLlu2bOR1pSE
+	flbD/dlHGmOcFANDtD80ngCVkKwrPmQpbJKP/CsvNvqV1tQbC5O0pua+XBBqC8CgW/ermZMADJ8
+	HvZbiN4/QiBpLd4C9NVvYaEfnzTL8NdgbUpVlncCjmDi1IzaXmduYdDneDlz2sMIK8JMOOUx408
+	YZHz/xRifbwijN5ro8vxVv/ZKyPQFIS7eDTVsY10MNjgFcLOqH79K13xkm1NoX7Bou2XGOenM4Q
+	ObMiIIK99qqfVH8wiRHan50Upqm9mTH3z+9BzPqb4a1lDYSnbluL4sZDUqxB4wkmCYe6WkzowWY
+	D1msdx1TcCz7H1OuxqGwvKU/zg2aQ+wZYQmmSbSserOBAfEbANQOpOnskhl9IU7S7ZwaXih/a47
+	GHHHrtEYZmGEn1fEXh8O4ZaJDPD1P0GKjCG1br6BxKXxWkw1Zof/kTVj581TKz6RagSxz/S1bKL
+	ZsQ0HT4Hz13COt+u2t/H0TMl9dE/1TAXJTQlhyn0m0wkz3aNXWocdGSQcDux+gcz0RxosNgKQBp
+	zoepH5zrxBwMfB80ZZWIAsMyTrOuPZEmiGqxFqKbNIbWlI07KInTgEp/M6gVjyp7DjEuImNpdyx
+	+zG6sZBqo=
+X-Received: by 2002:a05:690c:6893:b0:8b0:d3c7:52e9 with SMTP id 00721157ae682-8b7bf25c23cmr3122637b3.36.1797390753445;
+        Tue, 15 Dec 2026 19:12:33 -0800 (PST)
 Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.12.20
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.12.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:12:22 -0800 (PST)
+        Tue, 15 Dec 2026 19:12:32 -0800 (PST)
 From: Frank van de Pol <fvdpol@gmail.com>
 To: tiwai@suse.de,
 	perex@perex.cz
@@ -88,10 +89,12 @@ Cc: corbet@lwn.net,
 	fvdpol@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 00/13] ALSA: jockey3: Add support for Reloop Jockey 3 DJ controllers
-Date: Tue, 15 Dec 2026 23:12:01 -0400
-Message-ID: <20261216031214.1454822-1-fvdpol@gmail.com>
+Subject: [PATCH v7 01/13] ALSA: jockey3: Add probe skeleton for Reloop Jockey 3 DJ controllers
+Date: Tue, 15 Dec 2026 23:12:02 -0400
+Message-ID: <20261216031214.1454822-2-fvdpol@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216031214.1454822-1-fvdpol@gmail.com>
+References: <20261216031214.1454822-1-fvdpol@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,239 +106,914 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Takashi, Jaroslav, and the ALSA community,
+Add the start of a driver for the Reloop Jockey 3 Master Edition and
+Reloop Jockey 3 Remix USB DJ controllers.
 
-v7 fixes what the public Sashiko review of v6 found, and the order of the
-MAINTAINERS entry that Randy pointed out. The design is the same as in v6:
-the basic driver, with a check that reports a stalled stream and no
-recovery from it.
+These devices are not USB Audio Class compliant. They use a proprietary
+Ploytec framing protocol, which needs handling beyond what the existing
+quirk mechanisms can express, so the driver lives in its own directory
+rather than extending usb-audio.
 
-Sashiko reported 38 findings on v6.  28 are fixed here, among them both
-it rated High, and one more in part.  Two were on normal paths, not
-error paths: changing the packets per URB while URBs of the old size
-were still queued (patch 7), and a stream opened while the other
-direction held a rate staying pinned to that rate (patch 9).  The test
-suite has a case for each now; both fail on v6 and pass on v7.  The
-findings not fixed, and why, are listed after the changes.
+This first patch binds to the device and brings it up, and nothing more:
 
-Link: https://lore.kernel.org/all/20261214182100.412414-1-fvdpol@gmail.com/
+ - match the two device IDs and validate the three bulk endpoints;
+ - claim interface 1, which owns the capture endpoint;
+ - run the Ploytec initialization handshake over EP0 and report the
+   firmware version;
+ - register a sound card that has no PCM or MIDI devices yet.
 
-Changes v6 -> v7:
+The card is created with snd_card_new() and released with
+snd_card_free_when_closed(), so an unplug never waits for userspace to
+close the card. The "Resource lifetime" comment describes the resulting
+split between disconnect and the deferred free.
 
- - Rate switching (patch 9):
-   - take the USB device lock with usb_lock_device_for_reset(), which
-     gives up when the device is leaving; waiting for it in .hw_params
-     could deadlock against a disconnect;
-   - offer a stream only the rate the other direction holds, through a hw
-     rule as usb-audio does, instead of pinning it at open;
-   - keep a stream's own claim on the rate when .hw_params refuses a
-     different one;
-   - program the rate again after a failed rate change, resume or reset,
-     even when it is the same rate (also patches 2 and 11);
-   - set SNDRV_PCM_INFO_JOINT_DUPLEX.
- - Packets per URB (patch 7): URBs still queued at the old count move no
-   PCM data, so a stream runs at the right pace from its first frame. This
-   replaces the v6 limit on the packets taken from a capture URB.
- - Stall reporting (patches 3, 4 and 8): a direction that gave up after too
-   many URB errors counts as stalled at once, and starting a stream on it
-   fails, not only preparing it. .sync_stop waits for the URB callbacks
-   without a timeout.
- - Device reset (patch 12): stop the URBs before reporting the xrun.
- - Shorter lock hold times: fill an idle playback URB with silence after
-   dropping the stream spinlock, not under it (patches 3 and 7), and take
-   midi_lock once per playback URB instead of once per packet (patch 10).
- - Codec (patch 6):
-   - allmodconfig builds the optimized codec instead of the portable one;
-   - the encoder tables are constant data, so the module init and exit
-     functions are gone;
-   - the decoder prefetches the next frame of captured data;
-   - the performance table in ploytec_codec.c is measured in the kernel.
- - Documentation (patch 13): correct the KUnit commands, and describe the
-   rate rule and the stall reporting as they are now.
- - Smaller: do not log a firmware version that could not be read, drop
-   the unused n_shift, take midi_lock once per MIDI IN completion, and
-   correct some comments.
- - MAINTAINERS: entry moved into alphabetical order (Randy Dunlap).
- - Drop the "Assisted-by: LLM" trailers; see "Use of an LLM" below.
- - Rebase on the current for-next.
+ploytec_proto.c holds the EP0 protocol helpers. They are kept apart from
+the ALSA glue because the protocol is common and can be shared with
+other Ploytec-based devices. The alt 0 bounce in
+ploytec_initialize_device() gets its caller when rate switching is
+added.
 
-Sashiko findings not fixed:
+Streaming, PCM, MIDI and power management follow in the next
+patches.
 
- - The playback delay of the URB ring (patch 7): see "Known limitations".
- - URBs resubmitted with the stream spinlock held (patch 2): on purpose.
-   The lock orders the resubmit against jockey3_stop_urbs(), so no URB
-   goes back on the anchor after the stop has emptied it.
- - Encoding and decoding with the stream spinlock held (patch 7): the
-   codec works on the ALSA buffer at the position that .trigger and
-   .pointer read under that lock. At eight packets per URB this takes
-   19 us (encode) and 30 us (decode) per URB on a Raspberry Pi 1B+, the
-   slowest machine tested, 1.4 and 3.8 us on a Pi 4, and at most 1.3 us
-   on x86. The silence fill of the same finding is fixed, see above.
- - Two atomic operations on a diagnostic URB counter (patch 2), and a
-   wake_up() that finds no waiter (patches 3 and 4), on every completion.
-   They are uncontended, and run once per URB: up to 1,500 times a second
-   at 96 kHz with eight packets per URB, 12,000 with the smallest periods.
-   Avoiding them would make the counting harder to check, for a cost no
-   measurement shows.
- - A capture URB shorter than one packet does not count towards the URB
-   error limit (patch 4). It is logged, and it does not count as a
-   completion either, so the stall check (patch 8) reports the stream.
- - Interface 0 stays at alt setting 1 after a failed probe (patch 1). The
-   next probe selects alt 1 itself, and the endpoints carry no transfers
-   meanwhile. Setting alt 0 on a device that has just failed its handshake
-   would mostly cost a control timeout.
- - post_reset returns 0 even when bringing the device up failed (patch 12):
-   on purpose. A non-zero return makes the USB core unbind and probe again,
-   which takes the card away from its users. The failure is logged, the
-   next .hw_params programs the device again (new in v7), and a ring that
-   stays silent is reported by the stall check.
- - post_reset on a device that a failed resume left suspended (patch 12):
-   it takes a failed resume followed by a manual reset, and then costs log
-   messages and a reported stall, nothing more.
-
-The KUnit tests (patch 5) are unchanged from v6. 
-
-The series adds 6132 lines (v6: 6111), and jockey3.c is 2904 lines (v6:
-2869).
-
-Known limitations:
-
- - Playback: the ring of 8 URBs holds up to 14.5 ms of audio at 44.1 kHz
-   ahead of the device, and ALSA is not told about this delay.  Patch 7
-   describes it.  A follow-up is planned will size the ring to the
-   buffer and report the remaining delay.
- - The device stops sending capture data when the playback stream ends.
-   So when playback gives up after URB errors, capture stalls as well.
-   The stall check reports both, and a rate change restarts both. I found
-   this with injected URB errors; it fits what I know of the firmware.
-
-How the series is split (as in v6):
-
-   1  probe skeleton: device IDs, endpoint checks, the Ploytec
-      initialization handshake, a card with no devices
-   2  bulk streams: the three URB rings, running with idle payloads
-   3  PCM playback, with the portable encoder
-   4  PCM capture, with the portable decoder
-   5  KUnit tests for the codec
-   6  optimized 64-bit and 32-bit codec variants
-   7  several packets per URB
-   8  detection of a stalled stream
-   9  sample rate switching
-  10  MIDI
-  11  power management
-  12  keeping the card across a device reset
-  13  documentation
-
-Notes on the split:
-
- - Every patch builds on x86_64, i386, arm64 and armhf clean at W=1, and
-   is kernel-doc clean. The KUnit suite passes at every step from patch 5
-   on, and from patch 6 on for both the optimized and the portable codec.
- - checkpatch --strict reports nothing.
- - The rate is fixed at 44.1 kHz until patch 9. Two function arguments
-   (bounce_alt0 in patch 1 and cold_init in patch 2) get their second
-   caller there.
- - The optimized codec is hard to verify by reading. That is why the KUnit
-   tests check it against a separate description of the wire format, and
-   not against the codec's own code.
-
-Use of an LLM:
-
- - This driver was developed with the help of LLM coding assistants (mainly
-   Claude, also Gemini), over many sessions rather than from a few prompts.
-   They were used for all parts of the series: the driver code, the KUnit
-   tests, the comments and documentation, the commit messages and this
-   cover letter. They also helped to analyze the USB traces, build an
-   automated testing framework, and review the patches before sending.
- - The USB captures and the testing on the hardware are mine, and so are
-   the design decisions. I have reviewed the code, and I am responsible
-   for it.
- - v4 to v6 carried "Assisted-by: LLM", in the form Takashi asked for on
-   v4. The kernel has since dropped the tag from its documentation and from
-   checkpatch (commit 1e035297ffda, "docs: remove Assisted-by references"),
-   and asks for this information in the cover letter instead, so v7 has no
-   such trailer. I am happy to add it back if you prefer.
-
-Testing, on 7.4.0-rc6 kernels. The Raspberry Pi and i386 runs predate
-two small locking changes (patches 3 and 10); the notebook run below
-repeated the functional suite, under lockdep, with the final code, plus
-30 minutes of sustained MIDI OUT.
-
- - Dell Latitude 5540 (i7-1370P), debug config with KASAN, lockdep and
-   kmemleak: the functional test suite with 100 rate changes, suspend
-   (s2idle) idle and during playback, unplug and replug during playback,
-   and a usbfs reset during playback, which kept the card with one xrun.
-   No KASAN or lockdep report, and nothing from the driver in kmemleak.
- - Raspberry Pi 4 (arm64), production config: the functional test suite
-   without suspend, power cuts while streaming, and the two new cases
-   above. With URB errors injected by a test build, a running stream got
-   its xrun within 15 ms, prepare and start failed, and a rate change
-   brought the direction back.
- - Raspberry Pi 1B+ (armhf, ARMv6), production config: the smoke suite,
-   the rate rule case, and the injected URB errors. One playback clock
-   measurement failed, with underruns, because the single 700 MHz core
-   was too busy; that machine has done this before.
- - HP EliteDesk (i5-6500), booted as i386, production config: the
-   functional test suite with 100 rate changes and S3 suspend. This is the
-   32-bit codec on x86.
-
-
-Looking forward to any feedback and hope the driver is getting in an
-state acceptable for inclusion.
-
-Best regards,
-Frank
-
-
-Frank van de Pol (13):
-  ALSA: jockey3: Add probe skeleton for Reloop Jockey 3 DJ controllers
-  ALSA: jockey3: Start the bulk streams
-  ALSA: jockey3: Add PCM playback
-  ALSA: jockey3: Add PCM capture
-  ALSA: jockey3: Add KUnit tests for the Ploytec codec
-  ALSA: jockey3: Add optimized codec variants
-  ALSA: jockey3: Coalesce several packets into one URB
-  ALSA: jockey3: Report a stalled stream
-  ALSA: jockey3: Add sample rate switching
-  ALSA: jockey3: Add MIDI support
-  ALSA: jockey3: Add power management
-  ALSA: jockey3: Keep the card across a device reset
-  ALSA: jockey3: Add driver documentation
-
- Documentation/sound/cards/index.rst           |    1 +
- Documentation/sound/cards/jockey3.rst         |  212 ++
- MAINTAINERS                                   |    8 +
- sound/usb/Kconfig                             |    1 +
- sound/usb/Makefile                            |    1 +
- sound/usb/jockey3/.kunitconfig                |   13 +
- sound/usb/jockey3/Kconfig                     |   60 +
- sound/usb/jockey3/Makefile                    |    7 +
- sound/usb/jockey3/jockey3.c                   | 2904 +++++++++++++++++
- sound/usb/jockey3/ploytec_codec.c             |  670 ++++
- sound/usb/jockey3/ploytec_codec.h             |   34 +
- sound/usb/jockey3/ploytec_codec_kunit.c       |  884 +++++
- .../usb/jockey3/ploytec_codec_test_vectors.h  |  793 +++++
- sound/usb/jockey3/ploytec_midi.c              |   81 +
- sound/usb/jockey3/ploytec_midi.h              |   33 +
- sound/usb/jockey3/ploytec_proto.c             |  354 ++
- sound/usb/jockey3/ploytec_proto.h             |   76 +
- 17 files changed, 6132 insertions(+)
- create mode 100644 Documentation/sound/cards/jockey3.rst
- create mode 100644 sound/usb/jockey3/.kunitconfig
+Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
+---
+ MAINTAINERS                       |   7 +
+ sound/usb/Kconfig                 |   1 +
+ sound/usb/Makefile                |   1 +
+ sound/usb/jockey3/Kconfig         |  15 +
+ sound/usb/jockey3/Makefile        |   3 +
+ sound/usb/jockey3/jockey3.c       | 518 ++++++++++++++++++++++++++++++
+ sound/usb/jockey3/ploytec_proto.c | 201 ++++++++++++
+ sound/usb/jockey3/ploytec_proto.h |  55 ++++
+ 8 files changed, 801 insertions(+)
  create mode 100644 sound/usb/jockey3/Kconfig
  create mode 100644 sound/usb/jockey3/Makefile
  create mode 100644 sound/usb/jockey3/jockey3.c
- create mode 100644 sound/usb/jockey3/ploytec_codec.c
- create mode 100644 sound/usb/jockey3/ploytec_codec.h
- create mode 100644 sound/usb/jockey3/ploytec_codec_kunit.c
- create mode 100644 sound/usb/jockey3/ploytec_codec_test_vectors.h
- create mode 100644 sound/usb/jockey3/ploytec_midi.c
- create mode 100644 sound/usb/jockey3/ploytec_midi.h
  create mode 100644 sound/usb/jockey3/ploytec_proto.c
  create mode 100644 sound/usb/jockey3/ploytec_proto.h
 
-
-base-commit: e6dbeaf573d11043052c0ea0dbfeb47885263aef
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 80912177a33aa..75415fd605c9a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23707,6 +23707,13 @@ F:	Documentation/devicetree/bindings/regmap/
+ F:	drivers/base/regmap/
+ F:	include/linux/regmap.h
+ 
++RELOOP JOCKEY 3 DJ CONTROLLER DRIVER
++M:	Frank van de Pol <fvdpol@gmail.com>
++L:	linux-sound@vger.kernel.org
++S:	Maintained
++W:	https://github.com/fvdpol/alsa-jockey3
++F:	sound/usb/jockey3/
++
+ REMOTE PROCESSOR (REMOTEPROC) SUBSYSTEM
+ M:	Bjorn Andersson <andersson@kernel.org>
+ M:	Mathieu Poirier <mathieu.poirier@linaro.org>
+diff --git a/sound/usb/Kconfig b/sound/usb/Kconfig
+index b4588915efa11..d7edfbaf099be 100644
+--- a/sound/usb/Kconfig
++++ b/sound/usb/Kconfig
+@@ -205,6 +205,7 @@ config SND_USB_AUDIO_QMI
+ 	  will be called snd-usb-audio-qmi.
+ 
+ source "sound/usb/line6/Kconfig"
++source "sound/usb/jockey3/Kconfig"
+ 
+ endif	# SND_USB
+ 
+diff --git a/sound/usb/Makefile b/sound/usb/Makefile
+index 5b511b513bb50..54d8bc429450a 100644
+--- a/sound/usb/Makefile
++++ b/sound/usb/Makefile
+@@ -39,3 +39,4 @@ obj-$(CONFIG_SND_USB_US122L) += snd-usbmidi-lib.o
+ 
+ obj-$(CONFIG_SND) += misc/ usx2y/ caiaq/ 6fire/ hiface/ bcd2000/ qcom/
+ obj-$(CONFIG_SND_USB_LINE6)	+= line6/
++obj-$(CONFIG_SND_USB_JOCKEY3) += jockey3/
+diff --git a/sound/usb/jockey3/Kconfig b/sound/usb/jockey3/Kconfig
+new file mode 100644
+index 0000000000000..5714f46c57de3
+--- /dev/null
++++ b/sound/usb/jockey3/Kconfig
+@@ -0,0 +1,15 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config SND_USB_JOCKEY3
++	tristate "Reloop Jockey 3 support"
++	help
++	  Say Y here to include support for the Reloop Jockey 3 DJ controllers.
++	  These devices utilize a non-standard, proprietary Ploytec USB
++	  protocol.
++
++	  Supported devices:
++
++	    * Reloop Jockey 3 Master Edition
++	    * Reloop Jockey 3 Remix
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called snd-reloop-jockey3.
+diff --git a/sound/usb/jockey3/Makefile b/sound/usb/jockey3/Makefile
+new file mode 100644
+index 0000000000000..4a3d02b7176e0
+--- /dev/null
++++ b/sound/usb/jockey3/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0
++obj-$(CONFIG_SND_USB_JOCKEY3) += snd-reloop-jockey3.o
++snd-reloop-jockey3-y := jockey3.o ploytec_proto.o
+diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
+new file mode 100644
+index 0000000000000..f6473ff7b32de
+--- /dev/null
++++ b/sound/usb/jockey3/jockey3.c
+@@ -0,0 +1,518 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ *   ALSA driver for Reloop Jockey 3 devices
++ *
++ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
++ */
++
++#include <linux/types.h>
++#include <linux/module.h>
++#include <linux/usb.h>
++#include <linux/delay.h>
++#include <linux/bitops.h>
++#include <linux/mutex.h>
++#include <linux/cleanup.h>
++#include <sound/core.h>
++#include <sound/initval.h>
++#include "ploytec_proto.h"
++
++#define RELOOP_VENDOR_ID         0x200c
++#define RELOOP_JOCKEY3_ME_PID    0x1019
++#define RELOOP_JOCKEY3_REMIX_PID 0x1037
++
++enum { JOCKEY3_ME, JOCKEY3_REMIX };
++#define CARD_NAME "Reloop Jockey 3"
++
++/* Human-readable edition name for a usb_device_id.driver_info value. */
++static const char *jockey3_model_name(int model)
++{
++	switch (model) {
++	case JOCKEY3_ME:
++		return "Master Edition";
++	case JOCKEY3_REMIX:
++		return "Remix";
++	default:
++		return "Unknown";
++	}
++}
++
++static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
++static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
++static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;
++
++module_param_array(index, int, NULL, 0444);
++MODULE_PARM_DESC(index, "Index value for " CARD_NAME " soundcard.");
++module_param_array(id, charp, NULL, 0444);
++MODULE_PARM_DESC(id, "ID string for " CARD_NAME " soundcard.");
++module_param_array(enable, bool, NULL, 0444);
++MODULE_PARM_DESC(enable, "Enable " CARD_NAME " soundcard.");
++
++/**
++ * DOC: Reverse-engineering references
++ *
++ * Comments below cite documents by paths beginning "re/". Those are the
++ * reverse-engineering notes this driver was derived from -- USB protocol
++ * analysis, vendor trace comparisons and the experiments behind several of the
++ * timing constants. They are not part of the kernel tree: they live in the
++ * driver's development repository, linked from its MAINTAINERS entry.
++ */
++
++/**
++ * DOC: Device model
++ *
++ * The Reloop Jockey 3 presents two USB interfaces and speaks a proprietary
++ * Ploytec protocol rather than USB Audio Class. Interface 0 is claimed by
++ * probe(); interface 1 is claimed explicitly, as it owns the capture endpoint.
++ * Three bulk endpoints carry everything:
++ *
++ * - EP 0x05 OUT: PCM playback, with the MIDI OUT byte stream multiplexed into
++ *   a reserved slot of every packet (see PLOYTEC_MIDI_OUT_OFFSET)
++ * - EP 0x86 IN:  PCM capture
++ * - EP 0x83 IN:  MIDI input
++ */
++
++/**
++ * DOC: Resource lifetime
++ *
++ * The card is created with snd_card_new(), not snd_devm_card_new(), and
++ * released by jockey3_disconnect() with snd_card_free_when_closed(). A managed
++ * card would instead be freed from the devres unwind inside
++ * usb_unbind_interface(), where snd_card_free() blocks until userspace has
++ * closed every file descriptor on the card -- on an unplug that unwind runs on
++ * the USB hub work queue, so a single process holding the card open would
++ * stall hotplug for the whole hub. Every other USB sound driver in the tree
++ * avoids that the same way.
++ *
++ * That splits teardown in two, and the split is the thing to keep straight:
++ *
++ * - jockey3_disconnect(), for whichever interface goes first, does everything
++ *   that must happen while the device is still there: latch
++ *   JOCKEY3_FLAG_DISCONNECTED, release the other interface, and hand the card
++ *   to snd_card_free_when_closed().
++ *
++ * - jockey3_card_free(), reached through card->private_free once the last file
++ *   descriptor is closed, frees the transfer buffer and gives the card slot
++ *   back. It runs arbitrarily long after the disconnect and must attempt no
++ *   USB operation, though the objects themselves stay referenced until it
++ *   returns; see jockey3_free_resources().
++ *
++ * struct jockey3_chip lives in card->private_data, so it is freed with the
++ * card and outlives the USB binding.
++ *
++ * probe's error path performs the disconnect half by hand and ends the same
++ * way, with snd_card_free_when_closed(): a failing snd_card_register() may
++ * already have created the device nodes, so userspace can be holding the card
++ * open even there.
++ */
++
++/**
++ * struct jockey3_chip - per-device driver state
++ * @card: the ALSA card; read-only after probe
++ * @dev: the USB device; read-only after probe. Referenced for the chip's
++ *	lifetime, as @intf0 and @intf1 are, because the card can outlive the
++ *	unbind and usb_disconnect() would otherwise free them before
++ *	jockey3_free_resources() runs, which releases them.
++ * @intf0: interface 0, which the driver is bound to; read-only after probe
++ * @intf1: interface 1, claimed explicitly because it owns EP 0x86
++ * @flags: JOCKEY3_FLAG_* bits, atomic bitops
++ * @dev_idx: card slot held in jockey3_devices_used
++ */
++struct jockey3_chip {
++	struct snd_card *card;
++	struct usb_device *dev;
++	struct usb_interface *intf0;
++	struct usb_interface *intf1;
++	unsigned long flags;
++	unsigned int dev_idx;
++};
++
++static struct usb_driver jockey3_driver;
++
++/*
++ * Card index allocation. A plain incrementing counter would both race between
++ * concurrent probes and never reuse a slot, so after SNDRV_CARDS successful
++ * probes no further device could attach even if all of them had been unplugged.
++ */
++static DEFINE_MUTEX(jockey3_devices_mutex);
++static DECLARE_BITMAP(jockey3_devices_used, SNDRV_CARDS);
++
++/*
++ * jockey3_claim_slot() and jockey3_release_slot() are separate functions so
++ * that jockey3_probe(), which unwinds with goto, holds no scope-based cleanup
++ * of its own: the cleanup helpers and goto are not to be mixed in one function.
++ */
++
++/**
++ * jockey3_claim_slot - take the first enabled, unused card slot
++ *
++ * Return: the slot index, or -ENODEV if every enabled slot is in use.
++ */
++static int jockey3_claim_slot(void)
++{
++	unsigned int dev_idx;
++
++	guard(mutex)(&jockey3_devices_mutex);
++
++	for (dev_idx = 0; dev_idx < SNDRV_CARDS; dev_idx++) {
++		if (enable[dev_idx] && !test_bit(dev_idx, jockey3_devices_used)) {
++			__set_bit(dev_idx, jockey3_devices_used);
++			return dev_idx;
++		}
++	}
++	return -ENODEV;
++}
++
++static void jockey3_release_slot(unsigned int dev_idx)
++{
++	guard(mutex)(&jockey3_devices_mutex);
++	__clear_bit(dev_idx, jockey3_devices_used);
++}
++
++/* Chip flags */
++#define JOCKEY3_FLAG_DISCONNECTED	0
++
++static inline bool jockey3_is_disconnected(const struct jockey3_chip *chip)
++{
++	return test_bit(JOCKEY3_FLAG_DISCONNECTED, &chip->flags);
++}
++
++static int jockey3_initialize_ploytec(struct jockey3_chip *chip, u32 *fw_version)
++{
++	int ret;
++
++	if (jockey3_is_disconnected(chip))
++		return -ENODEV;
++
++	ret = ploytec_initialize_device(chip->intf0, false, fw_version);
++	if (ret < 0) {
++		dev_err(&chip->intf0->dev, "Ploytec failed to initialize: %d\n", ret);
++		return ret;
++	}
++
++	dev_dbg(&chip->intf0->dev, "Ploytec initialized successfully\n");
++	return 0;
++}
++
++static int jockey3_initialize(struct jockey3_chip *chip, int model)
++{
++	int ret;
++	u32 fw_version = 0;
++
++	/*
++	 * Let the device finish booting before speaking to it.
++	 *
++	 * After a mains power cycle the Jockey 3 enumerates and answers control
++	 * transfers while its audio engine is still coming up. Initialize it in
++	 * that window and the engine never starts: every control transfer
++	 * succeeds, the rate reads back correctly, ALSA accepts playback, and the
++	 * device is silent -- capture returns bit-exact zero and nothing is
++	 * logged. A USB re-enumeration does not provoke it; only a real
++	 * power-off does, because the device is self-powered and a VBUS cut is
++	 * merely a cable unplug to it.
++	 *
++	 * The threshold is sharp: the device needs between 144 and 156 ms after
++	 * enumeration, below which the engine fails to start every time. 250 ms
++	 * rather than the smallest passing value, because the time this driver
++	 * otherwise takes to reach its first transfer is host-dependent, so a
++	 * value that only topped that up would erode on a faster machine.
++	 *
++	 * See re/usb/init_timing_comparison.md for the measurements.
++	 */
++	msleep(250);
++
++	/*
++	 * Retry a device that refuses, not one that has stopped answering:
++	 * ploytec_initialize_device() gives up after the first EP0 timeout, and
++	 * retrying here would spend that timeout ten times over in probe.
++	 */
++	for (int retry = 10; retry > 0; retry--) {
++		ret = jockey3_initialize_ploytec(chip, &fw_version);
++		if (ret == 0 || ploytec_ctrl_ep_unresponsive(ret))
++			break;
++		usleep_range(50000, 100000); /* Wait 50-100 ms before retrying */
++	}
++	if (ret < 0) {
++		dev_err(&chip->intf0->dev, "Failed to initialize Ploytec: %d\n", ret);
++		return ret;
++	}
++
++	/*
++	 * See ploytec_get_firmware() for the packing. 0 if the device refused the
++	 * request, which is not fatal and has been logged.
++	 */
++	if (fw_version)
++		dev_info(&chip->intf0->dev, CARD_NAME " %s Firmware 0x%02x v%d.%d.%d\n",
++			 jockey3_model_name(model),
++			 (fw_version >> 16) & 0xFF, (fw_version >> 8) & 0xFF,
++			 (fw_version >> 4) & 0x0F, fw_version & 0x0F);
++
++	return 0;
++}
++
++/*
++ * Free everything jockey3_probe() allocated into @chip, and give the card slot
++ * back. NULL-safe throughout, so it is correct at any point of a half-built
++ * probe as well as at the end of the device's life.
++ *
++ * One rule governs what may go in here, stemming from where it runs:
++ * card->private_free, i.e. after the last file descriptor on the card is
++ * closed, which on an unplug is arbitrarily long after jockey3_disconnect().
++ *
++ *  - No USB *operation* may be attempted. The objects are still allocated,
++ *    since jockey3_probe() references each and this function drops them, but
++ *    they are unbound by now and the hardware may be gone. Reading is safe,
++ *    talking is not. The dev_dbg(&chip->intf0->dev, ...) idiom is avoided too:
++ *    the interface is no longer ours, so the attribution would be wrong.
++ */
++static void jockey3_free_resources(struct jockey3_chip *chip)
++{
++	jockey3_release_slot(chip->dev_idx);
++
++	/* Last, reversing jockey3_probe(): everything above may read these. */
++	usb_put_intf(chip->intf1);
++	usb_put_intf(chip->intf0);
++	usb_put_dev(chip->dev);
++}
++
++static void jockey3_card_free(struct snd_card *card)
++{
++	jockey3_free_resources(card->private_data);
++}
++
++static bool jockey3_has_bulk_endpoint(struct usb_interface *intf, u8 ep_num, bool out)
++{
++	struct usb_host_interface *alts;
++	int i;
++
++	/*
++	 * Alt 1 only: it is the setting ploytec_initialize_device() selects
++	 * and the one the URBs run on. Alt 0 has no endpoints on this device,
++	 * so an endpoint found only there would pass a check over every
++	 * altsetting and then fail at URB submission.
++	 */
++	alts = usb_altnum_to_altsetting(intf, 1);
++	if (!alts)
++		return false;
++
++	for (i = 0; i < alts->desc.bNumEndpoints; i++) {
++		struct usb_endpoint_descriptor *epd = &alts->endpoint[i].desc;
++
++		if (out) {
++			if (usb_endpoint_is_bulk_out(epd) &&
++			    usb_endpoint_num(epd) == ep_num)
++				return true;
++		} else {
++			if (usb_endpoint_is_bulk_in(epd) &&
++			    usb_endpoint_num(epd) == ep_num)
++				return true;
++		}
++	}
++	return false;
++}
++
++static int jockey3_validate_endpoints(struct usb_interface *intf0, struct usb_interface *intf1)
++{
++	if (!jockey3_has_bulk_endpoint(intf0, PLOYTEC_EP_NUM_PCM_OUT, true) ||
++	    !jockey3_has_bulk_endpoint(intf0, PLOYTEC_EP_NUM_MIDI_IN, false)) {
++		dev_err(&intf0->dev, "Required bulk endpoints not found on Interface 0 (OUT: 0x%02x, IN: 0x%02x)\n",
++			PLOYTEC_EP_NUM_PCM_OUT, PLOYTEC_EP_NUM_MIDI_IN);
++		return -ENODEV;
++	}
++
++	if (!jockey3_has_bulk_endpoint(intf1, PLOYTEC_EP_NUM_PCM_IN, false)) {
++		dev_err(&intf0->dev, "Required bulk IN endpoint not found on Interface 1 (IN: 0x%02x)\n",
++			PLOYTEC_EP_NUM_PCM_IN);
++		return -ENODEV;
++	}
++	return 0;
++}
++
++static void jockey3_setup_card_names(struct jockey3_chip *chip, int driver_info)
++{
++	/*
++	 * card->driver is only char[16] and is what shows up as the card ID in
++	 * /proc/asound, so it holds a short model identifier rather than the
++	 * module name (which would be silently truncated).
++	 */
++	strscpy(chip->card->driver, "Jockey3", sizeof(chip->card->driver));
++	strscpy(chip->card->shortname, CARD_NAME, sizeof(chip->card->shortname));
++	strscpy(chip->card->mixername, CARD_NAME, sizeof(chip->card->mixername));
++
++	snprintf(chip->card->longname, sizeof(chip->card->longname),
++		 "%s %s at USB %s", CARD_NAME, jockey3_model_name(driver_info),
++		 dev_name(&chip->dev->dev));
++}
++
++static int jockey3_probe(struct usb_interface *intf, const struct usb_device_id *usb_id)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++	struct usb_interface *intf1;
++	struct snd_card *card;
++	struct jockey3_chip *chip;
++	unsigned int dev_idx;
++	int ret;
++
++	if (intf->cur_altsetting->desc.bInterfaceNumber != 0)
++		return -ENODEV;
++
++	intf1 = usb_ifnum_to_if(dev, 1);
++	if (!intf1)
++		return -ENODEV;
++
++	ret = jockey3_validate_endpoints(intf, intf1);
++	if (ret < 0)
++		return ret;
++
++	ret = jockey3_claim_slot();
++	if (ret < 0)
++		return ret;
++	dev_idx = ret;
++
++	/*
++	 * Deliberately not snd_devm_card_new(); see DOC: Resource lifetime. What
++	 * the card needs until its last user is gone is freed from
++	 * card->private_free, set below.
++	 */
++	ret = snd_card_new(&intf->dev, index[dev_idx], id[dev_idx], THIS_MODULE,
++			   sizeof(struct jockey3_chip), &card);
++	if (ret < 0)
++		goto err_free_idx;
++
++	chip = card->private_data;
++	chip->dev_idx = dev_idx;
++
++	chip->card = card;
++	/*
++	 * The card outlives the unbind, so these pointers must too:
++	 * snd_card_free_when_closed() defers the release until userspace closes
++	 * the card, while usb_disconnect() device_unregister()s the interfaces
++	 * as soon as the device leaves.
++	 *
++	 * This keeps the memory valid, not the device usable -- the interfaces
++	 * are still unbound and every transfer through them fails.
++	 * JOCKEY3_FLAG_DISCONNECTED remains the thing to test.
++	 */
++	chip->dev = usb_get_dev(dev);
++	chip->intf0 = usb_get_intf(intf);
++	chip->intf1 = usb_get_intf(intf1);
++	chip->flags = 0;
++
++	/*
++	 * From here on every failure goes to err_free_card, and the card slot is
++	 * given back by jockey3_free_resources() rather than by err_free_idx.
++	 */
++	card->private_free = jockey3_card_free;
++
++	/* Interface 1 owns the capture endpoint (0x86) */
++	ret = usb_driver_claim_interface(&jockey3_driver, intf1, chip);
++	if (ret < 0)
++		goto err_free_card;
++
++	jockey3_setup_card_names(chip, usb_id->driver_info);
++
++	if (card->id[0] == '\0')
++		snd_card_set_id(card, "RJ3");
++
++	usb_set_intfdata(intf, chip);
++	ret = jockey3_initialize(chip, usb_id->driver_info);
++	if (ret < 0)
++		goto err_free_card;
++
++	ret = snd_card_register(card);
++	if (ret < 0)
++		goto err_free_card;
++
++	return 0;
++
++err_free_card:
++	/*
++	 * Same order as jockey3_disconnect(): latch DISCONNECTED, and only then
++	 * let go of interface 1 and the card. All of it is safe on a half-built
++	 * chip -- everything jockey3_free_resources() touches is NULL until it
++	 * is allocated.
++	 *
++	 * snd_card_free_when_closed() rather than snd_card_free(), as in
++	 * jockey3_disconnect(); see DOC: Resource lifetime.
++	 *
++	 * probe() owns the usb_device lock, as usb_driver_claim_interface()
++	 * requires, and every unbind takes the same lock (see
++	 * jockey3_disconnect()), so interface 1 cannot be unbound from sysfs
++	 * while this unwinds.
++	 */
++	usb_set_intfdata(intf, NULL);
++	set_bit(JOCKEY3_FLAG_DISCONNECTED, &chip->flags);
++	usb_driver_release_interface(&jockey3_driver, intf1);
++	snd_card_free_when_closed(card);
++	return ret;
++
++err_free_idx:
++	/* Only reached before the card exists */
++	jockey3_release_slot(dev_idx);
++	return ret;
++}
++
++static void jockey3_disconnect(struct usb_interface *intf)
++{
++	struct jockey3_chip *chip = usb_get_intfdata(intf);
++	struct usb_interface *other;
++
++	/*
++	 * Latch DISCONNECTED first.
++	 *
++	 * The driver is bound to both interfaces, and either can be unbound
++	 * first: interface 1 goes alone on a sysfs unbind or a usbfs
++	 * DISCONNECT_CLAIM, and goes first when the driver is detached. Losing
++	 * either means the card is going away -- interface 1 owns the capture
++	 * endpoint -- so whichever disconnects first tears everything down and
++	 * releases the other. test_and_set_bit() picks it: the other's
++	 * disconnect, recursing from the release below, finds the bit set and
++	 * only clears its intfdata. probe's error path sets the bit itself
++	 * before it releases interface 1, for the same reason.
++	 */
++	if (chip && !test_and_set_bit(JOCKEY3_FLAG_DISCONNECTED, &chip->flags)) {
++		other = intf == chip->intf0 ? chip->intf1 : chip->intf0;
++
++		/*
++		 * Release the other interface here, not from card->private_free:
++		 * that runs when the last file descriptor is closed, by which time
++		 * usb_disconnect() may already have freed the interface.
++		 *
++		 * The two disconnects never overlap: every unbind of either
++		 * interface holds the usb_device lock. usb_disconnect() holds it
++		 * throughout, and a sysfs unbind or driver detach takes it first
++		 * because usb_bus_type sets need_parent_lock. So the other
++		 * interface's disconnect runs inside this call, and the chip is not
++		 * freed under it.
++		 */
++		usb_driver_release_interface(&jockey3_driver, other);
++
++		/*
++		 * snd_card_free_when_closed() disconnects the card now and frees
++		 * it once userspace has closed it, without blocking; see DOC:
++		 * Resource lifetime. @chip lives in card->private_data and may be
++		 * gone the moment this returns, so nothing below may touch it.
++		 */
++		snd_card_free_when_closed(chip->card);
++	}
++	usb_set_intfdata(intf, NULL);
++}
++
++static const struct usb_device_id jockey3_ids[] = {
++	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_ME_PID), .driver_info = JOCKEY3_ME },
++	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_REMIX_PID), .driver_info = JOCKEY3_REMIX },
++	{}
++};
++MODULE_DEVICE_TABLE(usb, jockey3_ids);
++
++static struct usb_driver jockey3_driver = {
++	.name = "snd-reloop-jockey3",
++	.probe = jockey3_probe,
++	.disconnect = jockey3_disconnect,
++	.id_table = jockey3_ids
++};
++
++module_usb_driver(jockey3_driver);
++
++MODULE_AUTHOR("Frank van de Pol <fvdpol@gmail.com>");
++MODULE_DESCRIPTION(CARD_NAME " ALSA Driver");
++MODULE_LICENSE("GPL");
+diff --git a/sound/usb/jockey3/ploytec_proto.c b/sound/usb/jockey3/ploytec_proto.c
+new file mode 100644
+index 0000000000000..56041128d9733
+--- /dev/null
++++ b/sound/usb/jockey3/ploytec_proto.c
+@@ -0,0 +1,201 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ *   ALSA driver for Reloop Jockey 3 devices
++ *   Ploytec USB Protocol Handling
++ *
++ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
++ */
++
++#include <linux/delay.h>
++#include "ploytec_proto.h"
++
++/*
++ * None of the helpers below validate @intf for NULL: callers own the chip's
++ * usb_interface for the entire time the PCM/rawmidi devices can be open, so
++ * it is always valid here.
++ *
++ * The transfer buffers are on the stack: usb_control_msg_send() and
++ * usb_control_msg_recv() copy through a buffer of their own.
++ */
++
++/**
++ * ploytec_ctrl_ep_unresponsive - Has the control endpoint stopped answering?
++ * @err: error returned by an EP0 control transfer
++ *
++ * Distinguishes a device that answered -- even to refuse -- from one whose
++ * control endpoint has gone silent. A STALL (-EPIPE) or a short reply
++ * (-EREMOTEIO) both mean live firmware: the transfer completed and the device
++ * drove the bus. A timeout or a transport-level error means EP0 itself is gone,
++ * and every further control transfer will only burn another
++ * PLOYTEC_CTRL_TIMEOUT_MS before failing the same way.
++ *
++ * The list is affirmative rather than an exclusion, so an unfamiliar error
++ * counts as "device still there" and a new class has to be added deliberately.
++ *
++ * Return: true if EP0 has stopped responding.
++ */
++bool ploytec_ctrl_ep_unresponsive(int err)
++{
++	switch (err) {
++	case -ETIMEDOUT:
++	case -ENODEV:
++	case -ESHUTDOWN:
++	case -ECONNRESET:
++	case -EPROTO:
++	case -EILSEQ:
++	case -ETIME:
++		return true;
++	default:
++		return false;
++	}
++}
++
++/**
++ * ploytec_get_firmware - Read firmware version from the device
++ * @intf: USB interface
++ * @fw_version: Optional, set to the packed firmware/hardware version on success
++ *
++ * Performs a request to the device to retrieve the firmware and/or hardware version.
++ * Required as part of the handshake sequence regardless of whether the caller
++ * wants the value; pass @fw_version as NULL to discard it.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int ploytec_get_firmware(struct usb_interface *intf, u32 *fw_version)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++	u8 buf[3];
++	int ret;
++
++	ret = usb_control_msg_recv(dev, 0, PLOYTEC_REQ_FIRMWARE, PLOYTEC_REQ_FIRMWARE_TYPE, 0, 0,
++				   buf, 3, PLOYTEC_CTRL_TIMEOUT_MS, GFP_KERNEL);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * Three-byte reply: a suspected hardware revision, then the firmware
++	 * major and minor. See re/protocol_analysis.md.
++	 */
++	if (fw_version)
++		*fw_version = (buf[0] << 16) | (buf[1] << 8) | buf[2];
++	return 0;
++}
++
++/**
++ * ploytec_get_status - Read device status byte
++ * @intf: USB interface
++ * @status: Pointer to store the status byte
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int ploytec_get_status(struct usb_interface *intf, u8 *status)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++
++	// Read Status (Request 0x49)
++	return usb_control_msg_recv(dev, 0, PLOYTEC_REQ_STATUS, PLOYTEC_REQ_STATUS_TYPE, 0, 0,
++				    status, 1, PLOYTEC_CTRL_TIMEOUT_MS, GFP_KERNEL);
++}
++
++/**
++ * ploytec_initialize_device - Perform Ploytec handshake sequence as observed in USB traces.
++ * @intf: USB interface
++ * @bounce_alt0: drive both interfaces to alt 0 before selecting alt 1, which
++ *	the vendors do only when changing the rate of a running device
++ * @fw_version: Optional, set to the packed firmware/hardware version on success
++ *
++ * Aborts early if EP0 stops responding, rather than continuing into the
++ * alt-setting sequence below; see the comment on the firmware read for why
++ * that distinction matters.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int ploytec_initialize_device(struct usb_interface *intf, bool bounce_alt0, u32 *fw_version)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++	const unsigned int halt_pipes[] = {
++		usb_rcvbulkpipe(dev, PLOYTEC_EP_NUM_PCM_IN),
++		usb_sndbulkpipe(dev, PLOYTEC_EP_NUM_PCM_OUT),
++		usb_rcvbulkpipe(dev, PLOYTEC_EP_NUM_MIDI_IN),
++	};
++	u8 status;
++	unsigned int i;
++	int ret;
++
++	/*
++	 * The vendors read the firmware version after power-up and the value
++	 * is unused here, but this is the sequence's first EP0 transfer and so
++	 * the last point at which the usb_set_interface() calls below can
++	 * still be avoided -- which is what makes its return load-bearing.
++	 * usb_set_interface() disables the interface's endpoints before it
++	 * sends SET_INTERFACE and does not re-enable them if that request
++	 * fails, so calling it on a device whose control endpoint has already
++	 * gone silent leaves every endpoint of interface 0 permanently
++	 * disabled and usb_submit_urb() returning -ENOENT until the device is
++	 * reset. A device that merely refuses the request is fine; one that
++	 * has stopped answering is not.
++	 */
++	ret = ploytec_get_firmware(intf, fw_version);
++	if (ret < 0) {
++		dev_warn(&intf->dev, "Firmware version read failed: %d\n", ret);
++		if (ploytec_ctrl_ep_unresponsive(ret))
++			return ret;
++	}
++
++	/*
++	 * Deactivate the audio interfaces before reactivating them, but only
++	 * when the device is already running. On a device that has just been
++	 * enumerated the interfaces are at alt 0 anyway, and neither vendor
++	 * driver touches alt 0 there. macOS does bounce on a rate change, and
++	 * takes interface 1 down first, which is the order used here.
++	 */
++	if (bounce_alt0) {
++		ret = usb_set_interface(dev, 1, 0);
++		if (ret < 0)
++			return ret;
++		ret = usb_set_interface(dev, 0, 0);
++		if (ret < 0)
++			return ret;
++
++		/* Give the hardware some time to respond, otherwise it might not be ready */
++		usleep_range(3000, 5000);
++	}
++
++	// Select Alt Setting 1 to activate the audio interface
++	ret = usb_set_interface(dev, 0, 1);
++	if (ret < 0)
++		return ret;
++	ret = usb_set_interface(dev, 1, 1);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * The bulk endpoints just activated are not immediately ready for the
++	 * usb_clear_halt() calls below: without this pause, EP0 stops
++	 * answering anything at all until a full USB re-enumeration clears
++	 * it. Only ever reproduced on a single-core host (Pi 1B, armv6),
++	 * never on a multi-core one; bisected down to this range with real
++	 * device power cycles. See github.com/fvdpol/alsa-jockey3/issues/48.
++	 */
++	usleep_range(25, 35);
++
++	/*
++	 * Clear Feature (ENDPOINT_HALT). A failure here has never been fatal on
++	 * a device that is still answering, so only a silent EP0 aborts -- which
++	 * also avoids burning two more PLOYTEC_CTRL_TIMEOUT_MS on the remaining
++	 * pipes once the first one has timed out.
++	 */
++	for (i = 0; i < ARRAY_SIZE(halt_pipes); i++) {
++		ret = usb_clear_halt(dev, halt_pipes[i]);
++		if (ret < 0) {
++			dev_warn(&intf->dev, "Failed to clear halt on EP 0x%02x: %d\n",
++				 usb_pipeendpoint(halt_pipes[i]) |
++					(usb_pipein(halt_pipes[i]) ? USB_DIR_IN : 0),
++				 ret);
++			if (ploytec_ctrl_ep_unresponsive(ret))
++				return ret;
++		}
++	}
++
++	return ploytec_get_status(intf, &status);
++}
+diff --git a/sound/usb/jockey3/ploytec_proto.h b/sound/usb/jockey3/ploytec_proto.h
+new file mode 100644
+index 0000000000000..6250d51f5886a
+--- /dev/null
++++ b/sound/usb/jockey3/ploytec_proto.h
+@@ -0,0 +1,55 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ *   ALSA driver for Reloop Jockey 3 devices
++ *   Ploytec USB Protocol Handling
++ *
++ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
++ *
++ *   Comments here and in ploytec_proto.c cite documents by paths beginning
++ *   "re/". Those are the reverse-engineering notes this protocol layer was
++ *   derived from; they are not part of the kernel tree but live in the driver's
++ *   development repository, linked from its MAINTAINERS entry.
++ */
++
++#ifndef __SOUND_USB_JOCKEY3_PLOYTEC_PROTO_H
++#define __SOUND_USB_JOCKEY3_PLOYTEC_PROTO_H
++
++#include <linux/types.h>
++#include <linux/usb.h>
++
++/* Packet format/structure */
++#define PLOYTEC_PKT_SIZE		512
++#define PLOYTEC_MIDI_OUT_OFFSET		480	// location of MIDI data in the playback packet
++#define PLOYTEC_MIDI_IDLE_BYTE		0xFD	// send when no MIDI data is available
++#define PLOYTEC_SYNC_BYTE_OFFSET	481
++#define PLOYTEC_SYNC_BYTE_VALUE		0xFF
++
++/* USB Endpoint numbers*/
++#define PLOYTEC_EP_NUM_PCM_OUT		0x05	// Playback & MIDI Out (EP 0x05)
++#define PLOYTEC_EP_NUM_PCM_IN		0x06	// Capture (EP 0x86)
++#define PLOYTEC_EP_NUM_MIDI_IN		0x03	// MIDI In (EP 0x83)
++
++/* Protocol Commands */
++#define PLOYTEC_REQ_STATUS		0x49	// bRequest to get device status
++#define PLOYTEC_REQ_STATUS_TYPE		0xC0	// bmRequestType to get device status
++#define PLOYTEC_REQ_FIRMWARE		0x56	// bRequest to get firmware version
++#define PLOYTEC_REQ_FIRMWARE_TYPE	0xC0	// bmRequestType to get firmware version
++
++/* Timeout for the EP0 control transfers above, in milliseconds */
++#define PLOYTEC_CTRL_TIMEOUT_MS		2000
++
++/*
++ * Protocol Helpers
++ *
++ * All of these take the USB interface rather than the USB device so that
++ * dev_dbg()/dev_err()/dev_warn() attribute log messages to our driver
++ * (e.g. "snd-reloop-jockey3 1-13:1.0: ...") instead of to usbcore's generic
++ * per-device node (e.g. "usb 1-13: ..."), which is what struct usb_device's
++ * embedded struct device is bound to.
++ */
++int ploytec_initialize_device(struct usb_interface *intf, bool bounce_alt0, u32 *fw_version);
++int ploytec_get_firmware(struct usb_interface *intf, u32 *fw_version);
++int ploytec_get_status(struct usb_interface *intf, u8 *status);
++bool ploytec_ctrl_ep_unresponsive(int err);
++
++#endif /* __SOUND_USB_JOCKEY3_PLOYTEC_PROTO_H */
 -- 
 2.47.3
 
