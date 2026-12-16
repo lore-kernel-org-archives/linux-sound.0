@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419795;
-	b=kbmSwrigtAFfivaj6BiI3grppGmPSo/gvs6FGx3F48fWOZ6sFr1wagiux52O4isA0Ql8
-	 XNDkywaXt1yeKl6zevrXNYCcc52zQJmXSPzODR7u75d3i/tEfj1L8kkQ2J/myibWdgOVq
-	 Z5jzFM/y4YtKPBgeS7WLFrBwyt0adBqtACAjknTNEYyGfgY6RqyJNRp7+/YlblMJ2MnKq
-	 Tm6gtLEtHajKJBd8b7i8SmDWd1AUjXmyWjYOZ2b992frgn9726LmiSz7+NwqHuzAHWCjb
-	 GbDHgn9vXyJ8ikVEfjizniH1Hc67uiB69gZ92rCC4TNPbdArSRfPVdntEmJDjnEemQg==
+	t=1797419793;
+	b=BkxbZA7oeRTD8GFXlK6y9uQrJ9jKENIee350Iyx5KjyQsPhO3mqyD4awkzRXkd0TVDQp
+	 UgfCH66yfCSMvC/Dc0yGJKmkbx6jrt7kYEHiO8LCz7Yo1XimJG+govzDbTB6lwoNEFErL
+	 K4cQY2W9UCRZk+JVxM/jh3AghxvI3AVj7Se1lUI3Zx+IAewEUAS3W8HzZArcJ9Y5tVsSl
+	 1tALHPH+3H0dTTzpOWUW1bkZvQrKNNxG8oy3lHPpRWFwG0ePFaIqs//uEMvL8Y0FSOFKj
+	 vjG2AGAXfVsSOOAAfYcDccPWBjgDHhfxl6nIjBCtv9s2q2Vec36854a0tthiuPnXLUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-	b=zbfnlbzotRHqu7OFcllTYoMaGKQ6/x6tYon2NfEFlouWnnPCYewIh8P39Mu+GN0SbYDd
-	 3vsyo3I7q9o9NhuI6ugC8ze3/p9iQsdN4nz0f38l7djpdfgdgmX0O4OoJwM1EfQvpVQVf
-	 LEjIg8EZFqbIIo2rCHE7WvNZFUQPlalLxUn6mgO8Sz86IMEVwmqI3jinTzsGLBwbUq9Ma
-	 bdJLxf6d6skFdsg+s6Hu1zq2+p8nwPtT45tQGDDNkxxmtKJQZ6moQAB+c3JU7sykFr3b4
-	 X60xD5LJxKj91PPBy3Klhc7TCQHqSb/sDkACbLxgyJFIR6P9OF/usEsp9pgVmdPZ+4A==
+	bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=;
+	b=DOZ67vEdj3F0gqZ0g/5divfEct6geXG1CGqrUwidAkwZlIdV9k9XnQtbcqOxrOmnLAaq
+	 2wF+CofpvDChntbUhTtWJ1JQEz5r/rnmoi3kLL8m7LbBhGYLaVGjcBfDZ46E1MzsFbGQG
+	 nNVaEZ7ldvWV2xrNbzCw0pUYEBb7fNibVGfD7JPeACyNeVuYW3pziDJKDrii+kg+5DU0D
+	 UiA6ruyCXZLKIeKrnaBI5l1GdLsHGpGXcA8pJi5ClIy3m+nePy+g/ggYy2SlAckcVIwWB
+	 2QQIjMkH+TuaR0LpDaaxY7Z2QUmxEuv5qZHxvEM2AX57Oc6NKgEATUAVK7ikeVC9xRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OpPUjkNI;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T7ZefJ4v;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40920606A693
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 11:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40920606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD05606A329
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 11:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD05606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OpPUjkNI
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1131792f8f.0
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:16:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T7ZefJ4v
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1326282f8f.3
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797419794; x=1798024594; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797419791; x=1798024591; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=OpPUjkNIKLVde5VMwx0AkbvWBjYf1SPzPQLqab3VEoM+X/3bIbdM/97yusf+kq96Qe
-         FcqJtIS9C/m0ztIUrSSxwbI4czyiobBt0eS1+EEloRxIgqoTaO9WPrY/aB3mL99DQ7Dp
-         cbzIcEyYgFp2jVHEEV4cidMQfGTWQNw34ZpdHmgiANgZEOXVKLCIADUvgPx2+H4eF9PN
-         laXGga/2a+3AwcbYsGBXxWBaVE+pBmxlOarFkoa7eCOfwGuVvHGuclXq6dfJBoDZz3vu
-         JbabyOdj2cblv82++S6IYr6MLMldm2bKZpOT2rnDH/pjFoASSaAfIEWGYnVTJwDbfSqY
-         DXwA==
+        bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=;
+        b=T7ZefJ4vrLgMZ3X6XiKx8RATiHBCd0n6xT3BLPWtAX6VvlNrledMv7dGoV0OyhG4Ya
+         bvL3gh+WbYKJIBiYMOgH/OpSn85E9QGv585eec+yP/g4h7dVFf/HtzfJemJ38q7V1Qgy
+         Dq4qEX3aw+EOM4ClYH35YptE5u06yArob69G6hRH1WYEthCzUCQ6xlT94ULAPKNhNPIb
+         njPJMo2a7BPat64gw7nai6dQEC5q05OInNrAy+rev4Uq1ctrBmkRqSt1OtAyet+/1703
+         fbNtm38xtSGvloGAQfypL40UuEN0MrqG+dVy+l6oujvgTwKETfz7jF8P4lXWJKDFBOWS
+         JH/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419794; x=1798024594;
+        d=1e100.net; s=20260707; t=1797419791; x=1798024591;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=sB6BhVHghqWdAzmoPngkkDSVCVLsvABogwvN1Ez3cDNORZctn0SS8yPVJsKi/uwPmA
-         ifhMw1RUqLhmWcY6YMHOajPa3wC9d3MONNbNiTPvKjzR3uoP3VnJ96M+wnYmY/EylCxB
-         BitvzvWvSErb9lcDW64KJShakIv592NHQrWDw5rPc2A4J896ur3bLQOdvWDBSminSXC3
-         0BTKval8Vc5XJg4SmV9itHEgAwcQT6wEOd58fsIMXqELjkAj0nXey8/c6G2BWLH3C/fx
-         TxtypGgmjq8iQ5NNxC/yV4BlAQ2fhNnWTZryx/eUdO+gExqmh6rA3edFjSttGaMuUDIN
-         BvXQ==
-X-Gm-Message-State: AB4q+uH3WFBTBKPAbh0sF0o0976NDqEMo2BVy7nfr8ASfM5TQcoesMpy
-	r5aXUvVQ+7jKbQH7uZGx1PcloQZQOwLaPk+6vAYZ4DddkVYsUB0lRIonYiyv15oSHCw=
-X-Gm-Gg: AZFdTZfO3sK8wefj2hjUsuUWfPWgrhKyouQAm3pIqKcOARyxlN+n+yVn1gUuIoLSWdL
-	Ct9jV1fqbOXnwj0TFFQGcxvZUky4z4s/GntywXCvFqYRnwKcp4ecnxwh23xvK8e5wVp3vJ1DnzL
-	Q/UUw5g+F5SEF39HEWMNzT6naJMuzDV4fbBiVsI7k1JStOZXQFmtqkyqlJS/k15Ae/2jntHrDuT
-	9xBDf907mJoBIeNVv2vUCzkUrrpOZaYxNfIAqISKZUO/Z4glPRAHwpC7obeVJYgPzodqE+Q+R/J
-	H19vdAFIfRHOShiL5U/x53lPXJ12btQ8SW4uGrItZqGZIOyt9rEBrunhf7qMG9PpHqc4fzfee2a
-	qI9SZ30WnlzDYqjtIgZEud8xCBpx0LAOI70iK2ZxmwLJCN40LQSV8KyL6DDGSxiWWJXrqRVk7D1
-	e2KHgMrScCqo+shl23BkLM7XkKygdmWE64igceMsDDWPe82WH4tDPn2/TzvB7UK8AL1cwdiSE/4
-	DpxJdaHEqiZD8Nod9pI8lagzMcPa1G361ya+kQ58XNf21slzAEXuexD0hqptBZeMVHco/0oIb8h
-	2HZBWjPagU5+h3sTrEafCy2Rey36InvM2VqpLV7czEL3MKc=
-X-Received: by 2002:a05:6000:27c5:20b0:4e5:5137:a642 with SMTP id ffacd0b85a97d-4ea5bb7e173mr3489648f8f.12.1797419793668;
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        bh=ZCteh3DscuwZOkM73ubzyjSu9sqgdgCwW8wGjzTV5AM=;
+        b=cU7ukn40q6s5J4ROY1gouj3YFbAJD8NOuvLSRfeDBxtAqWTM5VfH7jcAMT8cCYyCCy
+         XEnDVgivPXdRBdvqyIrfr8qZUbyfYr6Z2R+nlrrPUj+wMXjEJdT9NkjtvYDqjKG726Dx
+         brWjOPXfFkJrVgQd0OZy4brJKlrzBL4NncSP67cC9OQe714lrvM2hyIR2OObtSryorJm
+         hUGR/Tdqi/8EL3UbCU7gA+96UyZOsgyyj8/CQBk9wOqM8GnkfF1WsYOi7Kkq+nRwYEYk
+         iIX/7AXuTOzPLzOi5gk4VvJ4hNVilH+6wTeBhC0uyhishBUDq3kSTdDeO5i92ldLY8oI
+         PDvQ==
+X-Gm-Message-State: AB4q+uH0QGXVGWpVwLyaigyl8uf/3PQqV3cP8ZzR7U/9yCU0NPPUibck
+	diMJc4XSxgJ4aMA2AYWNy1N1/uSNvTV9//TpeKFfbIGXg2eriZy2ssj+0ThmPNFmJsQ=
+X-Gm-Gg: AZFdTZcXhzGy8ZcYE2hyNAXCyZe1VnFWS8QWRfLLWwZsQzxKm3wJhpeE3ajjfKZmd4S
+	NEEzMTWvFnxDYCBNpYOuM/KVnTjtdMLRQG4sSmfof/rcPnzMWLRuzTotvb40iYUABHk0cs3u7fi
+	rj6A5xxCyYV4CtYLhWWJ0b8GMdl9IMvYUIxnpMn35xbHEtCfrcVDPjM2BNfzCTREd6mND2AA76C
+	c/UFeXpnMCnT4KbNqW5/kgYDjRpJZYwYDN4E7SBu3u0/QTuRh+cmb3WmqieKb13GCprQAlN8bSV
+	/v+hnKKYnfeDFy3mTIo58j6MY2Pv8B2rbQ2oM6b0UjPyxjfRtMXYjm/W6/9vv/uAuMHGlQjQcUC
+	UPSbyhBOcdKLSbq/FctKraUewljF0F+uqVNAisyttZNyX2ZjtPJEZztUWnpUKC44XWnLm9EjjA2
+	JcH7kSNhvqhA3wXIRU3qpL/Elii7OYRygtBa+BJarTXI220sbiYkOIAO43f4Qz+4e/MTUjQqr1s
+	9HBTyibPbSaea2RuDuxlHueaHv+Cmn+Rx0Yl2eY5dkb7ZNBw9njCvopoNgdSeYvpWRSS4IuZ9or
+	fdxSZYA+i7OxPfb3uYqP5HyTZzd02EN/RpGHrzTuofPq+YE=
+X-Received: by 2002:a05:6000:288b:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ea5d283219mr3795984f8f.30.1797419791217;
+        Wed, 16 Dec 2026 03:16:31 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        Wed, 16 Dec 2026 03:16:30 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Wed, 16 Dec 2026 12:16:21 +0100
-Subject: [PATCH v6 3/7] ASoC: meson: aiu-encoder-i2s: ensure clk divider
- gets disabled in hw_free
+Date: Wed, 16 Dec 2026 12:16:19 +0100
+Subject: [PATCH v6 1/7] ASoC: dt-bindings: add amlogic,gxbb-audin
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-audin-v6-3-8589dad916ff@baylibre.com>
+Message-Id: <20261216-audin-v6-1-8589dad916ff@baylibre.com>
 References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 In-Reply-To: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -107,73 +106,135 @@ To: Jerome Brunet <jbrunet@baylibre.com>,
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>
+ linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2507; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=kQsKTrzimpNVbFJe8eoL6eDhQnzqUkUfZdxwJpDxaho=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdwPdih6zUz8eE47Zc8X0QLVEs7OA18cfocve+72w
- NE7baJbRykLgxgXg6yYIgvL9Hu/C0rVHhonnCyAmcPKBDKEgYtTACYy243hv1vnxX2cooYO8/un
- TRESn7ZsdWnl4fB3V1+YS8vm8W7nW8jI0Cb++ZOmp03Z/fu3f99+XPyk/M+UoJhXf6Rn71j04vv
- 8TTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3684; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=ARkz2qe14kdTUIl8XiIJtusjVMgWCLZJUnJgvRR70lQ=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdzumdyCjOfvJV07/2j2raqd91+UzI/ay/R3wdsLD
+ ccb72xf1VHKwiDGxSArpsjCMv3e74JStYfGCScLYOawMoEMYeDiFICJzDvByNBi+4bxALPG34o9
+ P/J++jcHThZqafbcKeYtvS5r5d7kOX6MDL+c98wT7zKf8/s/x7F5UnsmKHJ9t7G/YFG71zVP7rd
+ IETMA
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 
-A recent Sashiko review [1] on this code revealed the following problem:
+AUDIN provides I2S audio input support to the Meson GXBB and GXL SoCs.
 
-  If a user opens both streams so snd_soc_dai_active(dai) evaluates to 2,
-  and explicitly calls SNDRV_PCM_IOCTL_HW_FREE before closing them,
-  snd_soc_dai_active(dai) remains 2. This skips disabling the clock
-  divider.
-  When the streams are subsequently closed, the ALSA core skips invoking
-  hw_free again because the state was already changed to
-  SNDRV_PCM_STATE_OPEN. This would leave the clock divider permanently
-  enabled, potentially draining battery or blocking system suspend.
+The AUDIN block on GXL is identical to the GXBB one, so "amlogic,gxl-audin"
+uses "amlogic,gxbb-audin" as fallback; the SoC-specific compatible is
+added so that differences can be handled later if any are found.
 
-This commit resolves this problem by using the 'clk_enabled' field of
-'struct gx_stream'. In particular when 'hw_free()' is called on a stream
-the code check what is the status of the other stream and then only if
-both are off the clock divider is disabled.
+Add also a header defining the indexes of the AUDIN DAIs selected through
+the sound-dai cell (FIFOs and PCM IN/OUT).
 
-[1]: https://lore.kernel.org/all/20260917212019.4ECE61F00893@smtp.kernel.org/
-
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
-This patch is unchanged since v4 because, as I mentioned in my reply [2],
-based on my understanding the race condition should not happen. In case
-I missed some corner case please let me know and I'll be glad to fix it.
+Note for Krzysztof: I kept your 'Reviewed-by' because since the last time
+you reviewed (in v4) the interface is basically unchanged:
+- I extended the AUDIN register range to 1KB based on an offline
+  discussion with Amlogic engineers.
+- I added an header file for the DAIs.
 
-[2]: https://lore.kernel.org/all/d90324be-c43d-4d28-9f1a-e28e437031e8@baylibre.com/
+However if you deem that you want to take another look please let me know
+and I will remove the 'Reviewed-by' tag.
 ---
- sound/soc/meson/aiu-encoder-i2s.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../bindings/sound/amlogic,gxbb-audin.yaml         | 69 ++++++++++++++++++++++
+ include/dt-bindings/sound/meson-audin.h            | 11 ++++
+ 2 files changed, 80 insertions(+)
 
-diff --git a/sound/soc/meson/aiu-encoder-i2s.c b/sound/soc/meson/aiu-encoder-i2s.c
-index 58dce9f08c9d..70ea39c77b32 100644
---- a/sound/soc/meson/aiu-encoder-i2s.c
-+++ b/sound/soc/meson/aiu-encoder-i2s.c
-@@ -219,16 +219,14 @@ static int aiu_encoder_i2s_hw_free(struct snd_pcm_substream *substream,
- 				   struct snd_soc_dai *dai)
- {
- 	struct gx_stream *ts = snd_soc_dai_get_dma_data(dai, substream);
-+	struct gx_stream *other = snd_soc_dai_dma_data_get(dai, !substream->stream);
- 	struct snd_soc_component *component = dai->component;
- 
--	/*
--	 * If this is the last substream being closed then disable the i2s
--	 * clock divider.
--	 */
--	if (snd_soc_dai_active(dai) <= 1)
--		aiu_encoder_i2s_divider_enable(component, 0);
--
- 	if (ts->clk_enabled) {
-+		/* Disable the clk divider only if also the other stream is not using it */
-+		if (!other || !other->clk_enabled)
-+			aiu_encoder_i2s_divider_enable(component, false);
+diff --git a/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
+new file mode 100644
+index 000000000000..19f40ffcda4a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml
+@@ -0,0 +1,69 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/amlogic,gxbb-audin.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 		clk_disable_unprepare(ts->iface->mclk);
- 		ts->clk_enabled = false;
- 	}
++title: Amlogic GXBB AUDIN audio input controller
++
++maintainers:
++  - Valerio Setti <vsetti@baylibre.com>
++
++description:
++  AUDIN is the audio input block of the Amlogic GXBB/GXL SoCs. It supports
++  various input formatters (I2S, SPDIF, PCM, HDMI) feeding three FIFOs that
++  transfer captured samples to memory. The sound-dai cell selects the DAI.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: amlogic,gxbb-audin
++      - items:
++          - const: amlogic,gxl-audin
++          - const: amlogic,gxbb-audin
++
++  reg:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: AUDIN peripheral clock
++
++  "#sound-dai-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - resets
++  - interrupts
++  - clocks
++  - "#sound-dai-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/gxbb-clkc.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/reset/amlogic,meson-gxbb-reset.h>
++
++    audio-controller@a000 {
++      compatible = "amlogic,gxbb-audin";
++      reg = <0xa000 0x400>;
++      resets = <&reset RESET_AUDIN>;
++      interrupts = <GIC_SPI 7 IRQ_TYPE_EDGE_RISING>;
++      sound-name-prefix = "AUDIN";
++      #sound-dai-cells = <1>;
++      clocks = <&clkc CLKID_I2S_SPDIF>;
++    };
+diff --git a/include/dt-bindings/sound/meson-audin.h b/include/dt-bindings/sound/meson-audin.h
+new file mode 100644
+index 000000000000..3003e83c920a
+--- /dev/null
++++ b/include/dt-bindings/sound/meson-audin.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++#ifndef __DT_MESON_AUDIN_H
++#define __DT_MESON_AUDIN_H
++
++#define AUDIN_FIFO_0		0
++#define AUDIN_FIFO_1		1
++#define AUDIN_FIFO_2		2
++#define AUDIN_PCM_IN		3
++#define AUDIN_PCM_OUT		4
++
++#endif /* __DT_MESON_AUDIN_H */
 
 -- 
 2.47.3
