@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797386068;
-	b=2MQCSYgo2Zfg+8IrXY8jFRP8YF/wlXJDPhILx09NMZT/2nt4nvMgl6u+zDWrej8Iexki
-	 EW1omy49QIUpvEWcBiApBWT2hXTQlIw1obOeV6Jxv9CcGF8WK2ml52VRs24iLSoBkjGG4
-	 Hl2rophz/+f+eS2Bpe8l5zc8nxeHNSvFdk0Up8zV04yQDIUbqyu7mJYkXsYOJj0+6lydq
-	 UK4rCHvSzyObIlA6tdlVA/9p3WaqoUxUtNT1c0nree4a1Vdrh1fLRqgjp0uapzcsQzqi5
-	 ejdk9PKoMcd/0T0OSlYRZ+lbxgMZaBwO459IbqycU0tqU1Y6tnTb8kylJRdPivYiMsw==
+	t=1797388170;
+	b=AENoN8RzneKU5ivloio6Anqk4V5L1Vzt2/xW+D5zABbwQJHrgrJP18mnqfLshxuyR0en
+	 JIGXyzP/ytVJ6oi9sA+ul8rvYCNpK/Efm//NZlBhlx6ZQ+xuMXcKpyo701mD6tMUTgu6L
+	 ayiqAdVn24DFJtZ5JuCrjnqzEZFIUXMMZFpVEdJarpx/eQ1Ky5LjwzCOJqqO6HmcduugK
+	 +60NYxROMGJn0PCyv44V5bwalPJ3OGFjgQO1yzfHXF/V79vFtTuv1Z55ozCkQ0BWwXK/C
+	 r8lvRsrHJnylH7ZQCmkejv4RIKhFXE0X1AkyAu0oYNY8WZbPY/3SCaZltV9luJyJVFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386068;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
-	b=IVC74uLipdgVByY3bKQumC3yH/jZ/9Qm7Kgnaoro/tQxvcpZzZqRjNlfLEpsDDrLnhC8
-	 vEVWoXckCHidws4lWw71nOiF2hdz0AgHawJqk6JabjP+tNTO7FImYREKFKCYgcssTf7aO
-	 ZrJtMb/LNfLFEzAxyPddvvuvYBEyNZhpn7hWG00zDvWaBUwpKiTaZi8ns5ux1Piyi0n/J
-	 rzqWYLv4wYtP+5MnTLofkXTHfN/L0eWSlcsUfnltiPyAiehi5CXf98Rynrg3Q2WIQH01f
-	 IXIlpRbdYXI/gRasqjEzIKeNo+eZNRv3HAiqZxxIqROmt3+rPGj/5F1GKfy3QM1mMVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388170;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=miaPnf8r53EsXciScrXmivhW9XnmYhY4e9f+E4nkoSs=;
+	b=vNbs21VZgU+uVAk2HPkB2E7crXxOzatn437kXBypmQu48TlIPp85l09S+rArp4bw56eu
+	 H4zNZkMi38LPDO2AsF3qKH/VKJuDyftqS5r+dKoKcPK+n6COweE1cDJKHLZfCGGbgMxLi
+	 WbSmHWPfqE3O80Oj4114Wk6DD18l0xC9w/uLabHjWlImgwffT0d8E86nW4+JQhC3V5GFA
+	 OxQjfOAtmxDl4KTacHfrfhEWm3Dag8nu7HYi1wxctZMk3/FBRmKfgpfsnI5YxkkEdp6gX
+	 Dg80r+eMf7B6i4eOaTXzxKCE3axNwWisJT2006mP65I75ryNTKaqAB1c6+HcCdX8LHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzTkBq5U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5n6PI1h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25194606A69F
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 02:29:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5n6PI1h
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797388169;
+	b=cUuOm4TBWFhsD1WRXePwjo/MPAHKtcx7zdpkxHEjqAYwHYYYNYf82ipv3E7b33X5imxg
+	 YNDKF3sy4hsfzrNPIKppKkGTpwaUplVSgEoHMKncUOrcjAZ9fIGL8yNrNct1VCizNIy8T
+	 F3fJUZ0RHWT8ADlltcxRjJ7cj+/8bGPTppdhK8b3GNZHhP5fD9O4aGqcN6An7BEwNs8Bs
+	 Hc+mPQ/qFrz8itrlBwFuBFoR9vyScoA+PUB50GlxTKyiuiKUy7L22JKIQB0QRmJfbwej5
+	 kq5GdICbndlkCv0FupsXlFOs6W+7Kt9zx8633aB+cTAJEE/HVZBfDJI8LrcysJLIK2g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797388169;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=miaPnf8r53EsXciScrXmivhW9XnmYhY4e9f+E4nkoSs=;
+	b=AnzSCPPIvJKbAf1i/iZvjlZgxXnXBi5qRpHVW1sARydJbE1Yn8WThWSe3u3zQsNyIYud
+	 /z7Z8o+HxZEMzaja0O7saH/ltPDU9vjUyBGGYHMm9jraQWnMSOxo6MSk8/+jAtexp1hyn
+	 LmxB3gVFnugoGl72ED0vWCw/5MSpdbeeCIYsd43SiPh16q3Xe1myrS0QZkR6aC/Z9yQZl
+	 PQMKhNerPNWi1zGR6BbivGjbidoy9JSG9i8J+1TUCb+cDr/+TMV2fm6EGqg0VQdBAEgId
+	 ksfy6B66x6wm9NWuWhMIvzpMFn6L9WOCg2/p75y/1btEyNDGogdy92IYf26UPQQPFfg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FCA606A321
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 01:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31FCA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzTkBq5U
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so925338e87.1
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 17:54:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797386066; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TvZ62UgP5HJTmk79zC5mH+dUj4I8YWNVG866K/wIpCU3TH0pZLOdXIg5DiM4GDBiPA
-         UhlYWcF55n2jeX2dN7bEdOp9tbOpxBNrXlvZsGlGnFCCtbI33LNXpN+8eoE4mfPkL0nQ
-         qWvJWkCEKOpxSgO/xyLS/FIv18dKIcSoDNk8QesFOgpJSTb20Lm/2ZZKI1EQD1HfUU0V
-         YLjLFFuX908EorvQnrgPXTx4OSwEjaMHzU7P6raNZ7QpXGPLfkqahM99LxmvnG5/fwJ4
-         Ac7YIIh4NvnlkbwovLNa+Lm6mKB5l9T6OjEQjlSCR9Un8ZlfOlEJUF4wui8uhWalO3/c
-         UpkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
-        fh=CPx6ORu3xOitHtPIblVDjhhudVv4tgAVxnpiP0kU3XU=;
-        b=gyedB/+TgW8gf9e2MKX5j8QosiirgoRKk8p7XPV76xOFr4ADy8WEmUAT4u6RBPXE3M
-         8/GZ73/Aa8AS7XkIvezIkLU5Q9/0BW1HBxrGyIX2WEh4p0GAQeUCCv/VLC38tFjxa5lo
-         C+l+HO2XjojS61CGVgErqIhPqcWh7pkG+o+gvmbQxLUC1dyBGKIV2Z7MTAAzsIHOgW+w
-         sVAAVEuU2+WK35ASYeiV7NOaPVEnMd+NYUgAo+3IsulRCj3Jf4qmSQl1ctMJfdrKXsrH
-         hxOaBlEFCAZhiD8gH5LZEkBuQdh+onq/8bCyzBpQ+R2eA0LPUSx/VHvTzmJkcp5EgTju
-         okCA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386066; x=1797990866; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
-        b=FzTkBq5UNn1e11ysBiigh74BZdkz7o8Cldn6NJsPmMCnL5KOz28G2h9YIHJt9/I/up
-         2Qvlaue5fLot5fruq9jT51dEhux2uDazEXFD+3Cmd6to9brftl47p2zQatbnqewHq9I4
-         pGez4yS7gTozTRf8JnIOtEF++ehicWhAry7DsR4CWGZOPiaK6kb7w+HwQimLJCiWXosW
-         jFAf73v+xlVaANPltOP+yuX9ZVnJCzWwlWi6rMtuPZmvs7dvyS+fFTfeuj0z+JFEtFAV
-         +uyHKC7I4PN28z0SM7M+YxyNg02pKCqtlFyBqdUabHr3scuPjjOV3YtAPO9nu0XoelG2
-         vutg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386066; x=1797990866;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
-        b=ATzBNWyHs4NhvzBeoXnVTaSv29/kmJZF+UnstRoG6HVX7JojpTrZst/BzecUh6wK+3
-         /PSdrOF3boVkR2AsBLyPcACTznsOY1Xy1fwQ6uMEHQWymlgRxQV6s40FxhXSBRALdixn
-         ZMi7/AUDTZrZtvoCVAhr3MeqqZ8zzW8sj6rQN10DR1QdBu5SFth0ZHY4jIQy9I1DCt7c
-         FC4RHwOVGJbHVc39aFV3bfkCcw8+r7YQ7dL3HdIioR407Dim4yUum43eGYvZK//AgwTe
-         poSyncNjlh4JYhjndhFtX9Z0E/ag1EeKlYIfTFZfuO3y16Su8bNGiV97tO+/d53dzlR/
-         Nj+w==
-X-Forwarded-Encrypted: i=1; AL+hErHLz93MBFNg8d2YG9qt1pTWmcFHokJBKZz8TSm4TcfBlrH8UXaxjv57Nf+Z8lc8c5mYowZIX84qUmhzeg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmX2grdQguXWC5gTrMGmxYgBhT430ZN9AMKjrZCu0w078pdp5W
-	dRB2kcjBBcKDKbAkstEcVUNEEHAmvuOlGih5sVY77hVh59Nz+4hwmUIKwdMjAyPAXxZH0S1mpVs
-	GpQOWZNFr6jsfCEZQSGeSC9HS8VWfP7CQzHW/z4k=
-X-Gm-Gg: AZFdTZd+RUvs37CihZldi1mi8Ki2aROLBsq+qpxXnXxvqP946GPPrLxx6GXA0JzdSX5
-	1bLgJWJmjRJaIGjHD2Xc7UCyyjR+/UbVxTLr0TFGcycG/wi/RbkkSS8uMZDK+5c7iNEiY/wGyAU
-	kSAkUBnpFiRtFp7MSDoJ8s2BVGSXHloRdmOks5dJbgSbWebYgn9k+GwSDJrXj0gtfnNWkvc2RiI
-	nxUL7dFo3g+vVBR+ePDJXa8csX2B0eSNFqj9J0IyWoRG0+/AQhnzKGd/dcJSy5NmqM3YnyMkFYW
-	9Zjc0zUSo7d6WJD8oPQI1fwvPn/8soK7gsm8FE+Y4Z9+8Z1+sEBUhRoYZCATrI1GEQ+hUw8QKwV
-	rGmz/lFuCtLBkqEI1MORHdUOfR59N8tPMiHeOr+TKAZVTxG9wCaqHhQPrAsKH
-X-Received: by 2002:a05:6512:6d1:b0:5c1:56a1:9549 with SMTP id
- 2adb3069b0e04-5c54bede4c0mr307745e87.11.1797386066151; Tue, 15 Dec 2026
- 17:54:26 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 190141F01569;
+	Wed, 16 Dec 2026 02:29:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797388169;
+	bh=miaPnf8r53EsXciScrXmivhW9XnmYhY4e9f+E4nkoSs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=E5n6PI1hOLg0Tp8V5BxdcEvgnA8gvzo9brrKo8r8Jf0uEAHyPuSLIiNpMy6VZGKUQ
+	 SM6t1j17xTphXYtqSukeSFHWsdZ46SuaWK43bXINlJlo9AkD1ldTPYxOxMdz5g+yxC
+	 tJaBCIrpoNEihua3Y0BTlSJkWBEKi3DtjmJvuUxyWVFoidDvuGKSTm2rkU6RvcBEps
+	 uzOlYNLCSpZMkt1Dk9VkcfxikYk5LVfab3IZ6dTk1GWAiTt/hnSrkLdRMOB051xIlM
+	 rvqnG5d25WuLq6M6d7/gUqVGWFII5nFG8rQXxSy1JsO71JsPgfjz+WKeyyrWqAXavx
+	 6eWu3ktAjISGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 724C354451;
+	Wed, 16 Dec 2026 02:29:28 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 10:29:19 +0800
+Subject: [PATCH] ALSA: firewire-motu: fix zero-size event cache for
+ MIDI-only sessions
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,33 +83,82 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
- <179681568742.43862.10317206818155894808@kernel.org> <ayFkktCytuwUnieL@opensource.cirrus.com>
-In-Reply-To: <ayFkktCytuwUnieL@opensource.cirrus.com>
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Tue, 15 Dec 2026 22:53:49 -0300
-X-Gm-Features: Aa3M54rpcxEUR6vwo_4G-xB2NWl_dWPrk6OtgQRUa1BDVC7nPcZn-Tm3Te2mQe4
-Message-ID: <CANxzQdHKT3_dk0UYQ6U6ZrWUw56o9W2CY3Kufzb4YLgCqwzhbw@mail.gmail.com>
-Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Lee Jones <lee@kernel.org>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
-	Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org, 
-	patches@opensource.cirrus.com, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-motu-midi-only-event-cache-v1-1-2e0d66e37a15@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAH73IWsC/33MwQ7CIBCE4Vdp9uwmQLQHX8V4ADqVNRYMtI2m6
+ bsLevf4TybfRgVZUOjcbZSxSpEUa+hDRz7YeAPLUJuMMr02uucpzQtPMgin+HgzVsSZvfUBrGB
+ Oyhwd3OioAs+MUV5f/HL9dVncHX5uYns4W8Au2+hDm/7Y7Un7/gFJEY9lsAAAAA==
+X-Change-ID: 20261216-motu-midi-only-event-cache-0e25024bebfb
+To: Clemens Ladisch <clemens@ladisch.de>, 
+ Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: Takashi Iwai <tiwai@suse.com>, Maoyi Xie <maoyixie.tju@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797388159; l=2035;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=KLY2LdWwje8qcZHBfoUNyyr63+t5lRKedv8wqTZLo5c=;
+ b=FzgI+tPyDM7DVtdQZRQ+33u+8ZEj0EgF1avPvhrrmVb9yC69xQvAfNkH5j0QPJW9qKT7jjTxK
+ VgKO40ny7ChDZcjPPMqllfVCRbhkGcB8UGe3YR+xPsiSS5I8WQAy5Wl
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-> On Tue, Dec 15, 2026 at 02:20:51PM +0000, Lee Jones wrote:
-> > Would gpiod_direction_output_raw() make this cleaner?
->
-> Man, I swear I looked to see if that existed :-) yeah that would
-> definitely be better.
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-I considered it but chose gpiod_direction_output() because the raw
-call does not apply the line's open-drain or bias flags, and the
-driver applies them today through its GPIOD_OUT_LOW request. No
-device tree in linux-next has one of these codecs, so I know of no
-board that sets them.
+A MIDI-only open passes a buffer size of zero to
+snd_motu_stream_reserve_duplex(), so the event cache gets a size of
+zero. kzalloc_objs() returns ZERO_SIZE_PTR, which passes the NULL check.
 
-If that is not a concern I will use it in v2.
+cache_event_offsets() then writes through ZERO_SIZE_PTR and divides by
+zero on the first data block. The kernel oopses. This may be the freeze
+reported for the MIDI port of an UltraLite mk3.
 
-Thanks,
-Fabricio
+Use the default buffer size of amdtp_domain_start() for the cache in
+that case. The domain still gets zero.
+
+Noticed during an LLM-assisted review of
+snd_motu_stream_reserve_duplex(). Reproduced in a userspace harness that
+opens only the MIDI port. Not tested on hardware.
+
+Fixes: e50dfac81f73 ("ALSA: firewire-motu: cache event ticks in source packet header per data block")
+Cc: stable@vger.kernel.org
+Link: https://github.com/takaswie/linux-firewire-dkms/issues/66
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
+---
+ sound/firewire/motu/motu-stream.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/sound/firewire/motu/motu-stream.c b/sound/firewire/motu/motu-stream.c
+index a8e67d12ff2c..56b4dd62459b 100644
+--- a/sound/firewire/motu/motu-stream.c
++++ b/sound/firewire/motu/motu-stream.c
+@@ -185,6 +185,11 @@ int snd_motu_stream_reserve_duplex(struct snd_motu *motu, unsigned int rate,
+ 			return err;
+ 		}
+ 
++		// A MIDI substream gives no buffer size. Use the same default as
++		// amdtp_domain_start().
++		if (frames_per_buffer == 0)
++			frames_per_buffer = rate / 100 * 3;
++
+ 		motu->cache.size = motu->tx_stream.syt_interval * frames_per_buffer;
+ 		motu->cache.event_offsets = kzalloc_objs(*motu->cache.event_offsets,
+ 							 motu->cache.size);
+
+---
+base-commit: e1e553fc1fb67532fe38c48aae9d80851b041b8a
+change-id: 20261216-motu-midi-only-event-cache-0e25024bebfb
+
+Best regards,
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
+
