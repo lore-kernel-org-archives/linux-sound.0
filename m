@@ -1,130 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797415534;
-	b=zMsmgY3V00QlEXCnJ5qz7IFNKDGhYPA6VRPy59HDJibzALxuNqTOkgKyMxPSj/icq8Zi
-	 FUipIpwkVxN2+qbm1J5DIxHjxZryUQx5eCl4s6Vm36CRwViHoYsio86ScnQELDkMH+L3D
-	 vTXPhnSl/Rn7rUl8T0WUBJBxylhnowgsw4xWujAO/nG9DjxKG49TvELYVn8bb8wwovkUa
-	 1+DQLGvhNVkNhBZSQQ4SO952cXY+st5iaXPGRHxiBGfzkR/lStLZK4puQSU99dxnc10y+
-	 VMdjxgzx4SieiA1lTdqXDX8lfPExC8xLuUcgH5XkAdDq0hO3yE29IsZodHHiebpgJ7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415534;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Reason;
-	bh=u4jvAhzDIH8aDIZSWI9so+sb5MU81YqhlQrp6L0nKTQ=;
-	b=Mv39RwVLr4VuoN5dKcjT4wZGpbIGFXAqvgMgNMx9G8mADgYiirB6tyfhjIp1HGWH/jNL
-	 /T6mQrnbcYnBgv0EjaLZm/VaK7a+WAziyn+CcwsrvW83+1NLQ4PvNfld0A/Xc7aP18SKI
-	 Lshukd01RbhAt0Ith9qylPlvTPGGZHz6CiaKvPnO/HDVZPWbCHug/HwvjI89u+hqreL7F
-	 hFjqwHnFZnzL1aayYQEW31GSCmD6mHXVWFDBqa0lQkJe1at0tM11AX9H2UyGdBA14p/B/
-	 MVV1elK0CZnj5saZlRJ27+UhTJUP3xrSfwlDLN7SAbweO5PPMTjqSr910AQ6vJgxenQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=p0QqaS59;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=OaaYtdo3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797415887;
+	b=1ZZLHiZYlk/iGLzH+fOKtAIUV+hY87YaYn2HrABiW6Oz7WvRB10GksTmaZnw3EK4QoUP
+	 C6J1D4L6u6GbksJybpPXEBTa4BnTya/TO3utjF8drSRt7GWm9mb7uk4S9RKS8vPVRtWIh
+	 pFuNj98uy6Ccw166yKF6SgLEkzePf4AD6m4UjAz8cDxA0SdA1geGgFFhTNhfOeMT0WzYv
+	 u6uuL8+l8oLkDI6Myp3Scex3oYoDRMVKQYIMHEyyIPcpPI7BRPETZLjHtbTiYM90Wv35J
+	 KNLwuBtqzDMZvHvHAYeJ2lPkej0sUEW5I/2rG4V5JzK6ir0m6bK0QTUFz+Ee4uvZ75g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415887;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
+	b=uLvGCPK35VQSXYH6AjuAGaXhlootghH6oqCA0epRijQKdXfzKYUylqYiiq4l5S3FOnb8
+	 ztj1xlEAFLZ5/9Q6NCM6NF2+Jgp8crpeUF4k1ZIsBPbM067VkPAZdT5ifUGOnAiK1Hw7y
+	 p4OvfOwwjRYi48aTHraYgI6ggiBBYyWpX34r4QV3NkfML8LnQYDQqYPS6dqRidiTUU1ja
+	 KzKs2wb5Y3HbYWR8+1L4IvRJDdlpG+wQ2wzTL9WdxVvjyN/k9ik6ubFpPs7pfq84MV4YK
+	 yRd1Cww4AivTLt3p+KJY+U4usggBOV5dIhsJw32i5ZjadLj9+HDNbiy3BO6iVGggYzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k8oQ6UVw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="f/KY/MVE";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E22606A691;
-	Wed, 16 Dec 2026 10:05:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E22606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C1D606A31F
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=p0QqaS59;
-	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=OaaYtdo3
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG97Erh1156344;
-	Wed, 16 Dec 2026 04:05:09 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=u4jvAhzDIH8aDIZSWI
-	9so+sb5MU81YqhlQrp6L0nKTQ=; b=p0QqaS59ShaseOhbRNhY0sV7YbJUurSeJq
-	UpGDVtoFIgyH9bhBXUliXG6dbEuA03nYfGE965vUqgGMnM9bfKwwu6CbbOumBemR
-	xs5U8QdEzQIYMMjk/jeigcY1jz3YehtDQJBSkUvtZsa+Tg5suafxNxcxSYs7OgML
-	aiNblYACk2NoXoSOKR5nW+MHX/88MrwpI+cQ6bH8i0F1za6B5pPtbf8/9xMHtRxZ
-	qk8xuzOE3cIruSk653COABC8lR530Tncn9gaLBmvAvNC+dHfgDt1YpC7WwRPNICC
-	4yM1KnFyii9UrIMWMltTMf7M+XA6NfgQfBZ2e2H21roN1Fzm6oFA==
-Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11022118.outbound.protection.outlook.com [52.101.43.118])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jk68kj48h-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 04:05:09 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Fr7t8ieiUeGyXprKujAJAPzslkPutWJg/dz3yU0LJVObIhrU8zb2EUo76D3yCEjtGDF9xeAEq47fNRRIIs+Jabby/tKroHkhRtIwRny9Sub55lOaiYKh4jxlYmJR1lYgE+K0/e76VqxovvZZLFACReKJwiHdnyybHHpzM+wysOsjQbKd5CKlhjifzO0tBfwyslBumEvqp9tKUUGelC6BFqA7GRyGGYzJlB7bUpnTs0Hecj6mGsKrarDNGctzqum7XB8CASfD3T380izlzapJ5jtaygFPuRYCl5J4uW5H3AhgarD8lX2QsylzStnEp1TyfeC+A39EVSB+hpjHA2eBew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u4jvAhzDIH8aDIZSWI9so+sb5MU81YqhlQrp6L0nKTQ=;
- b=Oki8/Z3caTbSuEMGbKBkfqGxShIc30R+DVsUIzTeEW/CNJe1cOZ5juPMw3IsHetQ5GTYxcycn0J2PxiDWKghI/lDKLM7Dt06HCNsyyvMg0ZajIvfYCK+1qbzBi6FqvIGHa6trBGa6xxgjadZOUvrMNIyIjuhT9icIC5x2eDU/CDe7wJiPfgh/tVNTRrfEgYnmKLNhsHlBXPV24tm4vlVRuliBc/Hj4+lezNaBfzNlteXCM0O0zdfyA1M8tZgL4xfEkGi5+8oLNYQSHXk//yFO+UmdXfcjb+FWGGs66VfZBPXdXUd8fDLmIzgB/lotODpQ1ppEFRLyd8BbahP/U3ehw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=gmail.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k8oQ6UVw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f/KY/MVE
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BI0d1559537
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:11:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=; b=k8oQ6UVw9S+eCZSs
+	zXANI/WkDUItDJY968Vy99Zi2OOojC840pAnRHYMawCKAlJUvXPoLlTUC4s8zZcL
+	YtdDipnO7CaQvntK83K0zZh6CS45La68aOs+IB5N0fXxnjANZfOiq2T9CxNUM+Ho
+	TspyhEJAkVsrUOmdP5cFtf779QXfafhkbSGlnbDYok/M1jr4pi9bWKvg25XQCA/A
+	rB7BirbcKvy6HaMd46hdGMSaYIgSDrYxaykwhN2tKQ5yRL1rqaI9oxKSZPUOlv4I
+	QiqfAhPugEmgoaDKQeVLvFlqJ6CxwAmnlWxKw/q/Eq2Y/FWNM0mMUk3Q++1WYwZW
+	qcDoBg==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjhurj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 10:11:26 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ece5baa1eso2381031cf.1
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 02:11:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u4jvAhzDIH8aDIZSWI9so+sb5MU81YqhlQrp6L0nKTQ=;
- b=OaaYtdo3HncUh7U0f9isopDzoaC0rGI9U6KjB3I3aY74ZB5VU8mpx9BEQeazANrpJlYAO4Vqoz1UmIE0XydvFIiAMACx+fSroIcz0cvavqMxHJjNJd02JSOpZVsrJK67xpqK1TIBifU4/jw2sIXewZzfe6tP+hH48uwfTx9OtC0=
-Received: from CY5P221CA0214.NAMP221.PROD.OUTLOOK.COM (2603:10b6:930:a::9) by
- DSBPR19MB248800.namprd19.prod.outlook.com (2603:10b6:8:b08::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 10:05:06 +0000
-Received: from MWH0EPF000DD30C.namprd05.prod.outlook.com
- (2603:10b6:930:a:cafe::53) by CY5P221CA0214.outlook.office365.com
- (2603:10b6:930:a::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 10:05:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- MWH0EPF000DD30C.mail.protection.outlook.com (10.167.249.4) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Wed, 16 Dec 2026 10:05:05 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id BAA72406547;
-	Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id A5C3382026C;
-	Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
-Date: Wed, 16 Dec 2026 10:05:02 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Niranjan H Y <niranjan.hy@ti.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        broonie@kernel.org, lgirdwood@gmail.com, perex@perex.cz,
-        tiwai@suse.com, cezary.rojewski@intel.com,
-        peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com,
-        kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
-        baojun.xu@ti.com, shenghao-ding@ti.com, sandeepk@ti.com,
-        v-hampiholi@ti.com
-Subject: Re: [PATCH v2] ASoC: sdca: enforce platform_max in
- sdca_asoc_q78_put_volsw
-Message-ID: <ayJiTjyIVNGeJMJG@opensource.cirrus.com>
-References: <20261216035451.5149-1-niranjan.hy@ti.com>
+        d=oss.qualcomm.com; s=google; t=1797415885; x=1798020685; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
+        b=f/KY/MVEEQfMVgVYZh/5wTOOqvEUWYRRee4NQtWANvaYOtxsEBzcY/FDktZMN87aPS
+         +1zK8CTjysT/dFOWYtmo/FMx9il8FTLrp/hnAQqrgT0PnaTu4n7JVSXgR5sj6NX0R7xj
+         nS42KnvZ5g2RPmdAS5Fiyw++kNPwlWOIcjhgp4yx9wc1CNG8i1s8rFdzJdUXs78KYdJE
+         UFkU01EVAqZ6ptpSU9gTg5mYI9/IhjImd30Igy/IafYrYATjp6kzBkkU+YL6VQMpzoKk
+         4xXvWlb42O/h50ePWQGng1leEY3pPogJn0Ij/N5DFGZ8w6ucVStlh+ogwAlKW/uxSuDK
+         HMMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415885; x=1798020685;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2/5bdymiMnpkjA8wqqkcp5blC0SF8ONiEUL4885NFA4=;
+        b=E5zZTnerpWbHA4O7mx9uZz7FRF014tM9ApRybRhMBfxlS9tPJLzX74z739CuJwd+zp
+         4he4CSfmKSrUM41BYxQEIEvZUESEcvQYZtlVoWxUwzmMe2MSHnGSol/9Yn9I2yZCB6RD
+         9Z9LnQnHQAw44psXXPPylAAGY+tFU0s+SMqJpJIW253kXnRJgSS6041rUJMmeAR625ZW
+         55ArF4v/o/sBFsgn6ViesdmHkaUHJ8p1KEvmPZtVpKuuC9J+TuQyrF7xWyhXKeMs4hY8
+         bZX1p1HxETj+vGAoZfJgfoi3iJ+YQU32Us64Tb9Db6xZmrW+StOu/A58273LXvEMBzPI
+         jjoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFsRXyWP5RkYon9n1z2OdogHSZBWtBTtUEdMyd+jZhTvrIogNBXTLR5r8dgysXCT9qVh2xM4VpJzI2Z2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH34YELR5Oo9MPXn43BElY3ir/q+ehkfj/H9pHD7z0z4rfavmVC
+	k7zy7gpDX8I7EQi8T/hO+g0rzBF52e4dDBabgWeCQlX88UZ3isC0q5OUMhBXqEgyrCXzrZPchmy
+	SSLj2msrxqNyzvqS1wP1TFQ8uhyW0r/ABZTbfNdWC61G9dNxOwL0q6LWQdW6DaqSWtw==
+X-Gm-Gg: AZFdTZePkjozzkqaYlejLpi7Lf+IZNFBohoytiH3jieYqmhcAY6zsl9haXVLcq4UCXl
+	VIp3THhM2foQAORh0Vf6ymtkIv7iINLRyr5gCrEba/OQp3Ld6LKEMEQBx92RIV0ZHM061Sdg+jd
+	eGxgqwiEhphFWVyyyQCxiIbThm1clLOtMqd6g6MGLm5qGYHEB3Y0uHrT5arQulKmTAaLYK3HxE5
+	CMuE85fP0wtB9OhYWI/BvSuoAfXLuyjRJ9C1JsMraZVf6gGfKjc4qo7edRyoHqLtpHKvlVRIhsi
+	+EKtvvk9oAe0jMBHoj9235H918+xrwYj3pia8psvt2ILhARZA3UXQznkzOQ4T68mk0z96xljeG4
+	/Cn+D73Qf1gNfkc1HozUxQ6jrghVOgRw9DLIqA0lEiuani9Klj+Xh23Mjl8AiPvLMP7lwhJgNbr
+	8+EXkHRw==
+X-Received: by 2002:a05:622a:8b17:b0:55c:c4:1f20 with SMTP id d75a77b69052e-5603ddde5f6mr38769661cf.4.1797415885067;
+        Wed, 16 Dec 2026 02:11:25 -0800 (PST)
+X-Received: by 2002:a05:622a:8b17:b0:55c:c4:1f20 with SMTP id d75a77b69052e-5603ddde5f6mr38769231cf.4.1797415884529;
+        Wed, 16 Dec 2026 02:11:24 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef6cbfsm63867166b.80.2026.12.16.02.11.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:11:23 -0800 (PST)
+Message-ID: <2ce79e46-62e0-473a-bc04-726d6c2a59a4@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 11:11:19 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -134,116 +116,84 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216035451.5149-1-niranjan.hy@ti.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30C:EE_|DSBPR19MB248800:EE_
-X-MS-Office365-Filtering-Correlation-Id: ec4ae312-f28a-4fbd-5590-08df5b5c0f29
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|61400799027|36860700016|376014|7416014|82310400026|16102099003|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	iabiTU6yUEDbm60hVjwafYt6W4v9UWgJ3O3aPSfvJ7xlDyPU6GmRi4svgMFgdaYLdNDQHYjKyvqEd+wUrs9DNOcOQbrkYQQf3AtzBibaxgvg656aEBHb/KLekxq2oOORJLimtcttT5EnC6K3dqywbWQR7KgZ2L3JEocetJfqMwxjrGpI71SLfZS25r2d/TxC8B6swjVxn8jjQ83UiDCC0z6xWXMV9kLQZ+BlZOqV5RisNepQ57IMqHrVeWJbQln92js77cwu4SgtmD2cAVYmSbTTiO+Tv0y5qYdNtNiF2V41eu+LZ9QHJYYRzzsbD1NdBWGt2iGFu5/bMO7lS4taFnE836GjuTcjuT2EYxF3lYL61LxCJOKQGYlBJIZbhNN1KAKR8jZ8zS4wgHuaOe5kpZaxkLE8Cc46a4qlaKjqmzx6fLn+LM3v+wqDpnK5IDt1Nb+tzHdL0QWHR6zS9IoXaZq7gXeSFievDra5ryqa7gFiTXUNdbB85xBGibz3Sc1teI66/qcmPLoGhjHTzK5v5OnHGyMDwQB/8fXvsWD+3ARM4/E2l3Cz2gCSR7BCOfv2+nr0eMuqsEvhV2OcwdBl4u2tpI7U46WWY7ea1pkZCzWKIRYkKwQn3yBKXWSFTJ2n02VGMNyGoys6EM/4LuGkqMLaROBPRCVAahQP9PwiOJimJPhnHy2rMXzbjTaUkYz7yLi9WDaKFD3VkMUlX9WiSQ==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(61400799027)(36860700016)(376014)(7416014)(82310400026)(16102099003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	r/iuFeH4OkRdyz749qSaNcJizzZQZuLuzzH3cUMCIDseqkNeyI5KR7AU7XCPhwa8rf4KgHS7Tk+F42oFiR8MGnlg3atjZffc6flSbd8etcFmQ4bakpGivhLMa2sKZX6y1mz+Vnf8oMhJbRJvTNdbksZ+4uT3PNNMMXI2gYFwQeBhg91sRC2MDbh/K2F6d23O+ert+OfQLTNQHSg+OD37b344X0qHJ3JoYo74bMH6HA4JRjMZO7FQpuOZ72AIebVZfvC9F2EBjWpv7eQqhjqYYfcP+gY26axj8ZPEZVkqhSN/+76wxkiJHWzSCc/yPp89PGnyyYEjVhl1jLrcwat5W7pVTACV+Bo/sKilanUT2yKpJnIty1nOL+rKE6TD434kDi8iE24jUll0m47OuAdeo3wwPtz8ZAz+izAfPGQv4Zz7sBIWweLmJKrXYJgqfINT
-X-Exchange-RoutingPolicyChecked:
-	kDp1Fb701XQqXe1ElAlBgVSIh/BGfVu/an/TJxgDSqH6xw4cQqPVjo5nHe8TeSD11QQR8b2dU5WlILPwiIMeABWnmUh19bQMJ7WBG1bi+CQglfEEKqZYxI+cIyi3F0IbwwuokLR3wSKucjTFK4p/cdsX94zx34Cn7iec4MJq5/mC/OztwXPT9GvDYX7VQ/wKDPV7xRunR4CSLG1wmOkunENCIgmwaS1imW77EzvFQEQJS/MDSz8eWI2UZw7YDORtCe+/pJOCTcJ5XOJcg6PdVAIIxlobJIcWP4fDOrLhjQ+xFKXDkyhfDKhkeefEHbftTcVFjZBmBoP9KFBYBrKPig==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:05:05.6128
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec4ae312-f28a-4fbd-5590-08df5b5c0f29
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-MWH0EPF000DD30C.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSBPR19MB248800
-X-Proofpoint-GUID: ODQ5zfv4Ev6sE_zNrQwCNGoVx8UyyhMm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX+j7pKdwet03B
- xawMQGhRcM9jYD2PekBqUB8/TFAeaW3kS7LdiNG1BeNk/D4zVj9gglyk5TxFzzAGianNPfWFQ9S
- VTCeGCW434bp5/yjV7GrPQoIviWIGlvsZc6zzFyyB5qWYuvxJ0XtypR6QuslmdUw4V1yQoRAcSk
- +MUSLHdj8lD2uvDWVjJWWFFtZJ8gr6N6Cz5KhgmmZviHncipEZrwZwLOucyccRfyW8+wwv2NoJS
- UzZ8sFrVM1HsiwpREHtCcwHpmsASIXE4meX+S82a/Qf03Jt9t2CeGWVCOffdeOazvWSVIdTSkzc
- 1R4ZhEG2rOpck+fLZ3NPK+2kp7ykSr4nkyl9FFJWpzWrhtlinV9zX2ByEhZUSgBH0OV4j0DsCtB
- 23GT/yRB8Cvv4sQ+TdfYXLTai3CpgbiF3MMNz4nc/sbIQNj0Oxc0a6yvx94Wc9KO05mrwxhbTcI
- kCqgRqo5dvHrKrRL6gQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX49lobD52tYuJ
- lAMAy3s0JAWT6+4XlRXZSkn6yioCHZO2Jt1ohB2RYz7Ra7H5eSF3h+LSJnCW0Ub7u4hyibyDgKs
- MqEzK5jsiO5MW2uHqIf+TmLo0CZVoy4=
-X-Authority-Analysis: v=2.4 cv=RcEFmFtv c=1 sm=1 tr=0 ts=6b226255 cx=c_pps
- a=IM9eEZCEoeE/lAIW3pMUqA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=sozttTNsAAAA:8 a=ilFyiA7-OyOfhYskL3gA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: ODQ5zfv4Ev6sE_zNrQwCNGoVx8UyyhMm
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 23/25] arm64: dts: qcom: glymur-crd: add WSA speaker
+ protection VI feedback
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan
+ <skhan@linuxfoundation.org>, William <william@mantly.vip>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-24-srinivas.kandagatla@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216080323.19893-24-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: nqh1uYwTJkHr_3uRTddcVAeYTCMQu7ao
+X-Proofpoint-ORIG-GUID: nqh1uYwTJkHr_3uRTddcVAeYTCMQu7ao
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX1g04XSpX/of6
+ Mum+PkSJ3MHkkgcTmZx02Rf6NrHTXCGBtwg5cAwdS5xyMalbRcuCy3bulVNgYv1t6ZuaJSx/tQh
+ lpZmK4S++lsJ77DnZOH+dg4lUhtKz7k=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX4w58pUJI+inV
+ 4M/OljdecW0ByBhHqqkXddlkU+uLDuTIIWmDYs+mE6e/T3g43U4tAhAE9fiM47cVNRz4J4GOtXE
+ JxYXEWzciTkZap1UznWdkllYiH+S8O9FmCQ/RBFFBM+6KUhkoLm6/k0yR4SALVI4v5Zyc6dpZ30
+ qXPShxVirB0Wur+M36WgjUvoMMQ84Mqa6/aeYcKfs8GRSryCYv7OGgtoiBqXRQ6clIsXIAXeKR7
+ aWwA4pzQPQDXvmlCuCDmfJXbWBKVN4sQr2TGoCeeQp/uNuL50wOt5cMTVUHYwL4G4fnpzRxFPmX
+ 0hVaU/AJtkAkRZcOSvaffvkdKtH9Lv0KK56lzWkHrD1q4/MAyc/YmnCs+117UONCa7dFsho2XcW
+ vlaO8x1rxRnk0J0QlcL9aifB9EFHjuNjS7XdlYBvF9LmAuSsQx4S+ygBh+g8gUEqFVr457AzHv5
+ Hx/mU3Rjpkt9439N8DA==
+X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b2263ce cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=S_RkyD8Rk7zy_3mzJ0gA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
 
-On Wed, Dec 16, 2026 at 09:24:50AM +0530, Niranjan H Y wrote:
-> sdca_asoc_q78_put_volsw() validates mixer writes against the
-> full hardware range (mc->max - mc->min) but never checks
-> mc->platform_max, so a machine-driver cap set via
-> snd_soc_limit_volume() can be bypassed if raw ioctl is used
-> skipping the .info callbacks. So add this check to return error.
+On 12/16/26 9:03 AM, Srinivas Kandagatla wrote:
+> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 > 
-> Add the same guard that soc_mixer_valid_ctl() already applies in
-> snd_soc_put_volsw() - platform_max == 0 means not set, skip
-> the check so there is no behaviour change for controls that do not
-> use snd_soc_limit_volume().
+> Add the V/I sense DAIs of the four WSA8845 speakers, the SoundWire VI
+> ports and the WSA macro VI capture DAIs to the WSA Playback link, for
+> speaker protection. The speakers now expose two DAIs, so give them a
+> '#sound-dai-cells' of 1 and address the playback DAI explicitly.
 > 
-> The check is placed in sdca_asoc_q78_put_volsw() rather than
-> q78_write() so that validation is done on the long integer values
-> from ucontrol before they are narrowed to int. This also ensures
-> both channels of a stereo control are validated before either
-> register is written, avoiding a partial update if the second
-> channel is out of range.
+> The playback-side WSA SPKR codec DAIs sit next to the speaker-
+> protection VI capture-side DAIs on both WSA (left) and WSA2 (right)
+> buses on the same WSA Playback link. One MM1 playback open brings up
+> both chains via the machine driver's multi_direction_codecs flag; the
+> SP<->SP_VI control link in the topology handles the DSP-side pairing.
 > 
-> Fixes: 501efdcb3b3a ("ASoC: SDCA: Pull the Q7.8 volume helpers out of soc-ops")
-> Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
+> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 > ---
-> changes since v1:
-> - moved the check to caller function sdca_asoc_q78_put_volsw
->   and check both channel for stereo control.
-> - add Fixes tag
-> ---
->  sound/soc/sdca/sdca_asoc.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/sound/soc/sdca/sdca_asoc.c b/sound/soc/sdca/sdca_asoc.c
-> index 1e69156ed..20b3847c0 100644
-> --- a/sound/soc/sdca/sdca_asoc.c
-> +++ b/sound/soc/sdca/sdca_asoc.c
-> @@ -877,6 +877,14 @@ int sdca_asoc_q78_put_volsw(struct snd_kcontrol *kcontrol,
->  	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
->  	int ret;
->  
-> +	if (mc->platform_max) {
-> +		if (ucontrol->value.integer.value[0] > mc->platform_max)
-> +			return -EINVAL;
-> +		if (snd_soc_volsw_is_stereo(mc) &&
-> +		    ucontrol->value.integer.value[1] > mc->platform_max)
-> +			return -EINVAL;
-> +	}
 
-If we are pulling the verification to before the writes I think
-it makes sense to pull the existing verification out as well.
-Probably add a helper something like:
+Sashiko has 2 concerns for each DT patch
 
-bool q78_validate(struct soc_mixer_control *mc, const long val)
+https://sashiko.dev/#/message/20261216080323.19893-24-srinivas.kandagatla%40oss.qualcomm.com
 
-Thanks,
-Charles
-
-> +
->  	ret = q78_write(component, mc, mc->reg, ucontrol->value.integer.value[0]);
->  	if (ret < 0)
->  		return ret;
-> -- 
-> 2.34.1
-> 
+Konrad
