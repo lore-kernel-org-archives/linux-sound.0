@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395765;
-	b=rIR6mhQzYN4tPoh0F4jw4WFAnyuc9UIEfZMfGWzezaI4ulQyNd55LTzSOD7IImMK2Pxa
-	 uiXAhEhkI2SpLVrO5JdyQ+FGQxKpA1d88ROOjT5bpGrxQFIJ21WQuzwDR7mqJ/ni9XfRy
-	 0qYOaBtBR1C7+rRHBWd+e46sOHJgnCxz+GxebGwAQ1LEJH2uaf1GgN2oUhxNL5ED2DjhV
-	 uiehVbS727l32GjNi5DIZfuGrz1YPAf69MGgKKtssLSH4hfPhcORdNDCO/tj1NSqEpyzO
-	 NIi2K/zLH2sl1rPCcvC+TaNkYnbQybInM90N3Ej05xiMXAgjUskY+wx7gPjivXbxoOA==
+	t=1797395807;
+	b=odKzVUO3CsXWIwE49LTgI1G3UPOZpx8Q8tARPeAl6SvgW85n/l4kuo46rkvL/b70SOBD
+	 4yMfpxgTFpzGNc0leiA938DEKE376ZWN3gMenB9I9GKQ0MGaaN7bddVLmzr7mtutCs1RD
+	 cIWcSV8hnrqeoOn/eMiFS48FA9os9AgvVrWqWbI0YNIAqXgf+rx61dVJJQmeyk7CahyGx
+	 AZJfzv68QwKsdxBWFlMyyoA0st15cXF3FlTK7YAlRNAu7R/FIlwaK6zdFWMpaIQgEyqQz
+	 HVmEki8BAzc2h9wuG0lsyXANdg54pSKEFumwp9aMUkiabgUq+x1junDzktLCZsGjK/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395807;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=f/TvHbsQe4SClFtQSTeDyhatJjQoItRj0Th9KxIF5lw=;
-	b=DKu0YGx9KEVM71g57qTk4+MRFuyqX0PehFOO6iEt4gjMjFNo2IWay45XpkA5s81wW3Yp
-	 8GLamOKyLOX39umAD/rrjuFjpvZ1y48uEzT/xwQqkTicM2UGyeCk4pB+Bn2zHMG4WBz6Z
-	 nXvA7O/dAY5vJx32GwrMrAbCKENJBK+6Wv0Gv3+PClO36Wxh22W5Hh6FrOnCr4lOVRYKD
-	 msZgFgphdnaYK0zoR1tA3EhF5DB8g2bnODqP9EO8JIjyPmIRRjNXlRYqtvWzqNhy7RVx3
-	 0rsvpz6gHbtFCm/F0kvcCQ1RCfnwBf704eEDpu17MTNhgP2SqJ2xzs/1OLHp0PfkVNA==
+	bh=pF5hrs0hk3Oh5N/WVFmDtlD4cHXvCvd1MBjXnr56Tss=;
+	b=23xdPR38tn2L+WMTMxm7knj6MihBK+W+d/BicQQwey7X6UovXmmSSGjusV27q4UbVls5
+	 XSPAoYrn2rY/K+loLDHfEXiFsbvmGoP2ruLVJ8nv0pd2lWwVHrcYcICJoPr+ROxr/InFA
+	 76dR3ysGomf/Yj9kSVJ2g80iQQP6bR4r4oz7k9W/Qeb4vScC1OCFLeLcCHThzXJGiGCoL
+	 UdISS8cNI6PaGWHnjuJdSnWxrDOJ1LJYMsViu/KaQLme6+hCkie9zUzHRocojmmGXASVG
+	 jD1Z6PZqk6g6lQ2ePF3TN+6l1uQzdHl558AtwnrBxsG0He11MYOHPTvoEAX4MqQ6Seg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0Y69Nv+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9lLj97l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D0F606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05D7606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0Y69Nv+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7C31F00936;
-	Wed, 16 Dec 2026 04:36:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9lLj97l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798BC1F01566;
+	Wed, 16 Dec 2026 04:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395765;
-	bh=f/TvHbsQe4SClFtQSTeDyhatJjQoItRj0Th9KxIF5lw=;
+	s=k20260515; t=1797395807;
+	bh=pF5hrs0hk3Oh5N/WVFmDtlD4cHXvCvd1MBjXnr56Tss=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U0Y69Nv+vf04bdTENiAeD7s6owdpo54P0UCG4wFXnwvBB9DoeiI01S1mOnhGFva4C
-	 JezXcFdcIzLhRmvFkWbY07uv/6/wIinlaK54jMUYFzx09Ihs8sH+fr/5M9ZbgkUmuA
-	 KA1VdQoTnnCFH/qPez6NF5t1/ankm68ysmmE3HmIXL5Y/I77Xrs6Nr4T+kcKOCOfC5
-	 16WDCmlQY0lUriWHcvras+6DWP/5GAwGi0YyLjjz5VjHNUWiC7+ic69s7dbgCUBg6z
-	 j484YvAxN/DvQFcCajYiwPeMeOCU9EomEPXecAYsPEZeIt7PtPstUXVQYuDCHg/RYu
-	 scCVXknPxr9SQ==
-Message-ID: <sashiko-outbox-272084@kernel.org>
+	b=a9lLj97lQUHqt9Nh3+871WzuxfJ/2QnAOs91ip9ejdnymUxw+ZXxhGX6YlMbbALYN
+	 S+rtip+QrXfP2X933sWx7X9uhBVfHdG1mQvWRZjT0Ip/1QJolartcSA4OIjenw3xYC
+	 oKkYjVm6GWSYVAxGwYWtksoxSvtgCmip4l5drwZEoA8f1I4a0PiWD/pgJQhIjNZf+I
+	 Pcyqx0QnTXDdIfwmt3PcMYXnb8y6vq4/FA7aPnWPjrsarOD3NMcBlrKPFaTnqh5u4C
+	 7PO5rGLmjxLsYlYkAiwBkNkfpJQug+iDIfdJwWqF+Tn85OlgYc7IKHSNXLDT8EwtEi
+	 eOxKSvPYOwYIg==
+Message-ID: <sashiko-outbox-272085@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/26] ASoC: soc-card: add
- snd_soc_card_driver_of_parse_simple_widgets()
+Subject: Re: [PATCH 14/26] ASoC: soc-card: add
+ devm_snd_soc_card_[un]register()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <878q1pzwgj.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87bj6lzwhp.wl-kuninori.morimoto.gx@renesas.com>
 References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
- <878q1pzwgj.wl-kuninori.morimoto.gx@renesas.com>
+ <87bj6lzwhp.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,85 +61,93 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:36:04 +0000
+Date: Wed, 16 Dec 2026 04:36:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] ASoC: snd_soc_card_driver_of_parse_simple_widgets() stores devm
-  in driver
-- [Low] ASoC: snd_soc_card_driver_of_parse_simple_widgets() duplicates
-  parser body
+- [High] ASoC: soc-card: snd_soc_card_register() drops owner, callbacks,
+  widgets
+- [Low] ASoC: soc-card: commit message falsely claims unregister
+  function added
+- [Low] ASoC: soc-card: redundant card name set in
+  devm_snd_soc_register_card2()
 --
 
-commit e8e8ff16938cfa9192c4114d657f1f980d9a1cbf
+commit 07db404cc4678c82b78cb6ae1c07c12781f0117d
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: add snd_soc_card_driver_of_parse_simple_widgets()
+ASoC: soc-card: add devm_snd_soc_card_[un]register()
 
-This commit adds snd_soc_card_driver_of_parse_simple_widgets() to parse
-simple DAPM widgets from Device Tree into struct snd_soc_card_driver as
-part of encapsulating struct snd_soc_card.
+This commit adds devm_snd_soc_card_register() and
+devm_snd_soc_register_card2() for resource-managed card registration using
+struct snd_soc_card_driver, and marks the older devm_snd_soc_register_card()
+for future removal.
+
+> ASoC: soc-card: add devm_snd_soc_card_[un]register()
+[ ... ]
+> Component/DAI has driver, but Card doesn't. We uses Card driver
+> when register it in new style. Adds new devm_snd_soc_card_[un]register().
+
+[Severity: Low]
+The subject and commit message refer to devm_snd_soc_card_[un]register(),
+but this patch only adds devm_snd_soc_card_register() and
+devm_snd_soc_register_card2().  Since unregistration is handled
+automatically via devres, should the "[un]" be dropped from the subject and
+body?
 
 > diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 452813b388e02..8ebc68304b654 100644
+> index 7160e3b0151a2..8739d026ed67d 100644
 > --- a/sound/soc/soc-card.c
 > +++ b/sound/soc/soc-card.c
-> @@ -1513,6 +1513,79 @@ static const struct snd_soc_dapm_widget simple_wid=
-gets[] =3D {
->  	SND_SOC_DAPM_SPK("Speaker", NULL),
->  };
-> =20
-> +int snd_soc_card_driver_of_parse_simple_widgets(struct device *dev,
-> +						struct snd_soc_card_driver *card_driver,
-> +						const char *propname)
+
+[ ... ]
+
+> +int devm_snd_soc_card_register(struct snd_soc_card *card, struct snd_soc=
+_card_driver *driver)
 > +{
+> +	card->devres_dev =3D card->dev;
+> +	return snd_soc_card_register(card, driver);
+> +}
+> +EXPORT_SYMBOL_GPL(devm_snd_soc_card_register);
 
-[ ... ]
+[Severity: High]
+Does snd_soc_card_register() drop driver->owner, the driver callbacks, and
+ignore_suspend_widgets for callers of these new devm helpers?
 
-> +	widgets =3D devm_kzalloc_objs(dev, *widgets, num_widgets);
+Its compatibility copy block omits driver->owner, ignore_suspend_widgets /
+num_ignore_suspend_widgets, and all 12 driver callbacks (probe, late_probe,
+fixup_controls, remove, suspend/resume, bias level, and dai_link hooks).
+Since core dispatchers still read card->*, those fields are silently ignore=
+d.
 
-[ ... ]
+Leaving card->owner NULL also makes snd_soc_card_bind() -> snd_card_new() ->
+snd_card_init() hit WARN_ON(IS_MODULE(CONFIG_SND) && !module) when
+CONFIG_SND=3Dm.  card->module then stays NULL, disabling try_module_get()
+pinning and reading card->module->name on NULL in /proc/asound/modules.
 
-> +	card_driver->of_dapm_widgets		=3D widgets;
-> +	card_driver->num_of_dapm_widgets	=3D num_widgets;
+> +int devm_snd_soc_register_card2(struct device *dev, struct snd_soc_card_=
+driver *driver)
+> +{
+> +	struct snd_soc_card *card;
 > +
-> +	return 0;
+> +	card =3D snd_soc_card_alloc(dev);
+> +	if (!card)
+> +		return -ENOMEM;
+> +
+> +	snd_soc_card_set_name(card, driver->default_name);
+> +
+> +	return devm_snd_soc_card_register(card, driver);
 > +}
 
 [Severity: Low]
-Should per-device devm-allocated widgets be stored in
-struct snd_soc_card_driver rather than struct snd_soc_card?
+Is the snd_soc_card_set_name() call here redundant?  snd_soc_card_alloc()
+zeroes card and devm_snd_soc_card_register() -> snd_soc_card_register()
+already sets card->name from driver->default_name when card->name is NULL,
+matching snd_soc_register_card2().
 
-Mutating card_driver with dev-scoped allocations prevents static or const
-card_driver descriptors (unlike const struct snd_soc_component_driver in
-devm_snd_soc_register_component()) and risks dangling pointers if a caller
-shares a static card_driver across probes.
-
-Because snd_soc_card_of_parse_simple_widgets() already lives in soc-card.c,
-DT-parsed widgets can stay on struct snd_soc_card even after encapsulation,
-as snd_soc_card_of_parse_name() does for card->name.
-
-If card_driver is intentionally mutable per device here, this exported
-helper needs kernel-doc stating that callers must allocate card_driver per
-device and keep its lifetime within dev's devres scope.
-
-> +EXPORT_SYMBOL_GPL(snd_soc_card_driver_of_parse_simple_widgets);
-> +
-> +/* REMOVE ME */
->  int snd_soc_card_of_parse_simple_widgets(struct snd_soc_card *card, cons=
-t char *propname)
->  {
->  	struct device_node *np =3D card->dev->of_node;
-
-[Severity: Low]
-Can the widget parsing logic be shared in a static helper instead of
-duplicating the entire body of snd_soc_card_of_parse_simple_widgets()?
-
-The two functions differ only in dev versus card->dev and where the parsed
-widgets and count are stored.  While both stay exported during migration,
-two copies risk fixes drifting between them; a static helper leaves the old
-function as a trivial wrapper to remove later.
+Also, the "/* RENAME ME */" comment present on the header declaration and on
+snd_soc_register_card2() is missing above devm_snd_soc_register_card2().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87v74tzwjs.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D16
+ori.morimoto.gx@renesas.com?part=3D14
