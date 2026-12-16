@@ -1,58 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402956;
-	b=FRBA5WcxTW6eyck7Cim1WXGRZEJMuNMKkVmedrMNS7A8ztwsERgcCja5NeR4WaeH/q21
-	 IMWgzm+dkM+4ltaqvuqXOPrVJ4/HQJqzYP1Ly37EeFDH5SbBUwBcU2smG1pGVcbxac7h5
-	 0vYlCITlh163HCccFKyRihqaRU3H8ES6AoVi87E3Pxzib6yRoofYKglYLZfnshqPO01Sr
-	 hL8D8LxsqL3eHNmUG3oOpsy1LiliCsM7Dn7NM+949Vv164zs5OAjRfiqfNvaEpGbiQcba
-	 2USsLhHucT1W/zAlsFLGnYs4v/xUGTBoKN+TeF0TARh2m88EdiI5mwS7RKbyt+66jkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402956;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=nx70qxEClqOxeD3P6UIM0zJfDkBdcFWKOcyGZiJlSJU=;
-	b=IYijmDsFPSHYeITJqx5qOthtigU2nHjFyAJhOEpYukjFFZK5ZdBak933rHeQ6f6HUkqx
-	 bMI0WhmjGSOs8mCF7MiRBeGNIj8nrOSc9wUi2DiTVumElquYU7QNlAsGdLhuqT8zfFFZN
-	 sMZzZaRfqBjmdaISF5+LQYcQ4aa52xeVO2MtLsGkevw33jARSGMkfnenzv7d7/rlKkkZc
-	 37GXESb5REuHLCAAQ1MBwncMcuwYDkUGq5yZa67mSLrrPMoGE+NiHLMWC6E5D2bOIiT7l
-	 tCUR7OT8Prom3rgXEisGDSSG17tz7HtecXn63Gw9NfEQNl13P0dEKrkAQbZUv4ZTZdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=senarytech.com;
-	spf=pass smtp.mailfrom=senarytech.com;
-	dkim=pass header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=cWf56HCC;
-	arc=none smtp.remote-ip=103.209.128.131
-Received: from mail-m128131.netease.com (mail-m128131.netease.com [103.209.128.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797403307;
+	b=2zajcW7lOpswy/cnlZIC8xceGnEJM6wnv78wSCngH6fNRuIJ1ruU/zzKoDRLiL1A6cd0
+	 XbKMbrQwPGRZiE+GPXx72kUpI9q/IlewpKT7X0CC3YnZQmvYU0Tbh5Y9sh6HdbySnLFRV
+	 e5dUGDuClvww6kLHhdRhDaYmkdAQe2u7bZvEXVK8dREj9M8Sfskw3pxI3S9VmfGM2z/W8
+	 n4Suh60Y/57TjuVRYEBhS+wXkYYjLG/UYpZ7QvOtuk/zxJ7l2tt7cCxVIs9nUCaEHOuwO
+	 mqXpiUTU1zHvFSxSdDfsbkMFhfUsyg++KXcyE0yK5Hi89051YIx/2V7Au+hEAUpsaWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403307;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+	b=gWix/8TRGMiloq+lLrERPG8YcuL5XzbrrTAT8sVJ328oYqTZDl3KuWUICEj4umuCqcAr
+	 MJ5jPhcsCjVohZKyXj87u8gs7/mHD0NE6GCtj5Jy4FuoOypwm5U4OkR5lsgHj0LQ2vMou
+	 2mL+LZHwYaCfe3/DUgTffGaDhcLLt3rj83Pm7W4qFGr5ax9ua5dC5fS7+ZsY0Hxdk/fkk
+	 F4scwaMnV4fh36JgxiwUUD0qdUoKLvcbzmeCjXn/aXbaFfCMWyzyeJXPEqjN/klSPP2Bi
+	 Q7y+33v7afemDvnZAoIy4sKmHD7eBY/g8NXJ8LZruuSUwLD8lbwosdEAOEp3tGGiOcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IHFnXfFH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.29
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012029.outbound.protection.outlook.com [52.101.43.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D21606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 06:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D21606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=senarytech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=senarytech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75987606A32F
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 06:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75987606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=cWf56HCC
-Received: from Wangqianghua.localdomain (unknown [27.38.217.15])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 711cfc4e4;
-	Wed, 16 Dec 2026 14:35:42 +0800 (GMT+08:00)
-From: Qianghua Wang <qianghua.wang@senarytech.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	bo liu <bo.liu@senarytech.com>,
-	Qianghua Wang <qianghua.wang@senarytech.com>
-Subject: [PATCH v7] ASoC: codecs: factor Senary SDCA helpers out of sn624x
-Date: Wed, 16 Dec 2026 14:35:40 +0800
-Message-ID: <20261216063540.13770-1-qianghua.wang@senarytech.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IHFnXfFH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LNMIKg60uz7ZdffNmCSzQP1dyPRZoFUxyXyU6JbizcIBSQnC6WRDASi4isbCu1jh6xZC5w0tW4ZgdQhYZvyNAJuOX/uNfpOf8derRfcAOoRPCwCV3wET0x5U8Emih+uoDvLC20IzsrRuLkDPt1+1rDmvxc9f5aduY3TPE4d7r7oWH3U5NRK1H3qJk3hO5WTxe08ZtbYw1xDxSKje5VvWVkcPWbSoirGxE+6+g0BmYObw2rNENKsySPAj3a+k2S4W76vYIY25H0J97h46eN3AlYVRNVMW/KOvqQb1eBWP2t2jPTWXfWoix3awLOkMvvEsOnftdOC34XwOWX5ZU5GM1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+ b=XUM+VH9JQEVZAdt8d35ZsKVFqLUYgpbYaw2zFfHwyEWWJmhUzcKLIjnmRTPNUNlqWvkaqEJJFWf1uRWVcZCanxYgMLOrFiCD5CbVEhZlubm9B9w4aJlmFwGhAd5Ur0HocGhZAiGqLyI/yA0qgRfNEQ6kKRbzd/RxB/cYT3TapVDLCdcGYcrzjJTCqOcyIIiyujwuv55zCOvFeIlwyYEF/Ckji81tCLf8uuT1zevqSoVvq8p3v2dQt4EwG6DaRLL82zkQIJNrmDG9BrF2oTsy04VMW1cIwmX5/0C5L23mT4G9C1TBFHRfGA7vl1cPyu1X21GEk4iGqKGwAJYqJcuiKw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+ b=IHFnXfFHVcuLraisOrDzN/xOmgy7fRvh71ixIgJ5Wl4IGclDSPZ8NzD5GddRWcYOao5aJl3yDn6+iCzdJa6iuXwhxoJhVbI14PWC/Cd6JZd7wSd2QAYb08kf4NZYrusrQpybtsyVRLahovba63T+tV+2TkLukHKYOWWR+KiU7pw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by SA5PPFB1A5CE29A.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8dc) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 06:41:42 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 06:41:42 +0000
+Message-ID: <e1bc9711-1f6a-4d5c-8751-f37296830794@amd.com>
+Date: Wed, 16 Dec 2026 12:10:09 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+ interrupt_enabled and clear STATUS
+To: "Liao, Bard" <bard.liao@intel.com>,
+ "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+Cc: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "vkoul@kernel.org" <vkoul@kernel.org>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Venkata prasad Potturu <venkataprasad.potturu@amd.com>,
+ Syed Saba Kareem <Syed.SabaKareem@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>
+References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
+ <20261124085033.682755-16-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-230818@kernel.org>
+ <76a41227-d450-49a0-919f-156da89c43d1@amd.com>
+ <SJ2PR11MB8424CB448DA14B8864EA4275FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <e839c85b-e8c4-4cd9-b247-8f99fbccac99@amd.com>
+ <SJ2PR11MB842439891E2AF0F8C7BBC724FF5E2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <SJ2PR11MB842439891E2AF0F8C7BBC724FF5E2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PN3PR01CA0116.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:96::6) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,1182 +112,156 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27d905adb09d8kunm9053f1796b9280
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHR5NVh4fT04ZTUsaH0tNT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VJSkxVSk5ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=cWf56HCCWXcmnWApi8j7k1wiRKX7w3M821WX+WTLgpixllwoE8NqVG7F+HxMD4LoxKBTxGnbdYS1tUYdSxqFpQGfH7UhBaE0hsu7RVRyQpYEWt+oU9Dcis53RDFLrGQnBnwZ3j2PiDdda0pgOVNTE6xKzxbKNKvmHDipGT+Sqkg=; c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
-	bh=nx70qxEClqOxeD3P6UIM0zJfDkBdcFWKOcyGZiJlSJU=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SA5PPFB1A5CE29A:EE_
+X-MS-Office365-Filtering-Correlation-Id: 08c773ba-8a4e-4e4d-5c20-08df5b3fa4e9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|261022105027099003|6133799003|5023799004|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	7v+LgXw+t/lZ/E75h4azJNJFW/bqfSSrOXnUbbCqpmBM+8inpUyrerrjlwVGsh8uMl27EkovUp22jMBOEws4gxCVr6TzadNwhfn08bvhtFFb5qhDuuKf6jO4R+SUzyZE3L33jpf8CH1Q1tTciPFKx+5C2kp6HgVbYjLXJLnPsW58amxM38qQ4fYkqfmKT3/lo/PvyyjzA0Ok6TCAxhChnGPmT6EBRMH4uMOFNXTDJy2Ba8ICjAeuwCEfDnt+6b7acQu7UsSlnkWPMU//7dEmc50WlQbHjhODRKktVv//z5v1NgUBUC9U1jdLOgKY757JIRbQmEB0dCNeWdZqK+4fb2f934IzDAlYUy3OdAOW5K2MAH6dkgbGFE7r2nbzH0WucNyR0Afk3Xg3SMJGNIlrKDyWEKetc7EJO2cTR6xM9Uny40evpdhZPZoj4lV+eSttgcVXUpuAMHMYZ4sHanBNyCEEcp0K0fzpC7FFJmsPbDliQrSG2TWpBzZNhJYUhMmnduQPGziAYslJxU2UhYpPlsfqKG3rj//pxpMREYMHNu7BC+r9sej4EMMnncnhAWB2zN2sy+RS/OGnY8ydjWEQM+iRUf3HsamsBW1fCDz0VgY7K5Al4XdQq9Wr0qALmbXM+p1sb9c4cOi7N7uv1RcvP7DGNYBci3yqN1zfgDjCUaQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(261022105027099003)(6133799003)(5023799004)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?REJDNjZhem5lU2tUQ0xvSFZPWnVPR0QwUDNDQ3R4TkdjZEM4aU1DYWtsODRY?=
+ =?utf-8?B?aCtIV2lEMHIwdGdrQ0JMRlh5N3lkN1UwU2hKVjhrTEN0aVlhNjlJUi9VaDNq?=
+ =?utf-8?B?T2pXRVEyM0h6cmJHUFBJMUdnME1EV1QyVTYvakc3S3U1YUp2VU1mbG10cXZu?=
+ =?utf-8?B?K2JHUTZWVHVVeklwcXVNVnpsUlM2QlZQamJaMlVOTkpSZUcvYnhGdDZpbytV?=
+ =?utf-8?B?d3YwUll0cWZqQ0FwRUd2VDhkMi9nRjkrSC9UcmFTU0dqWDNSWjhZSDBUVG9L?=
+ =?utf-8?B?aHFqQjZXcERWa25sTzdERU9NZnRjSHE5V3RVd1dCeHFaNjFXc1BPSzlPdG03?=
+ =?utf-8?B?cVpEUS9wbkFrUm03Mng3a0hFcyt1Tm81Q3lodlJsbDJLVWpienEvSndXZ0p0?=
+ =?utf-8?B?NWRRSkpjTDBpZnZtSmZLM2hiSVVLYzhVemdPbk96VnhrTGYvNXFtUlVUZjhG?=
+ =?utf-8?B?S3RKYnA0SGNsb2FIeC84NEJsYUN4V3JGRmZPaURSOG1XN28rN0cvNUovS1M0?=
+ =?utf-8?B?bXFnRUpBdDRxbXBMSER0elprandLZmptaUJLdjVab2RHT2cyKzZiUXFaOU02?=
+ =?utf-8?B?ZmN6cXRXYkpCaHpSdkJQY3RSek5KazZJdU1wSzFuSHRVZkV1S0ZSQTVkZENR?=
+ =?utf-8?B?N0VLcXZHcFFVeUJKOWo2SCtuSXdvVE9iY3hqMlh3NnNQeE9mUjlEbzkxRUdL?=
+ =?utf-8?B?c3BKdW9NVk1GNExRVnVwUXlwSUNMckRralQyQUhTcGFZTEMrVGJkekpoQkFY?=
+ =?utf-8?B?RzV1VkpRTjdoTnRrTi9DQk5CT3NVMUlDQTljLzNuYWtGU2VhdEp3eVJ0Q0Nj?=
+ =?utf-8?B?ZmYxOTd5a2RUUitUeC94WE4xcmpta1psdWgzcGVjRnpFdGxSaHRjYzRhT0dk?=
+ =?utf-8?B?cU5uWkdiZEJXd28zZnNtVGJick9rQ3V5bENUNytBY3dNRXV3WU5LelE1UW1Z?=
+ =?utf-8?B?eVN3T1lwZ3RaVlNzSTE4WERBQWFTWlpndWUwbkN2eENaMkJIL3NHOGFYSW5n?=
+ =?utf-8?B?RjVOSFNNRit0NkxIc0cwUkJRKytXaUNKSkF0Q2luSnl6alBGMndPcS9vWVd5?=
+ =?utf-8?B?YTRTSHdNWUR5WHNaMlFzVTdIQXdZOWoyNG1lQmNjSW1WaWR4TE1odk11MVNk?=
+ =?utf-8?B?dlp6eDFZVjFRbVZXMDE1RWZDcWJVSWxTZWpiMkhqaTV5UFdLbDdPNHJXeTdK?=
+ =?utf-8?B?R3ozejhsTlg4RTN1aExrNU4zMGMzOS9LVC9leWltc1Rhc2o2dFdkU3B4Wm5P?=
+ =?utf-8?B?RVBOQ1kzT29PVGFFdDBBRnMvaDBDYVVsSU5reXBMelluQjZ2YkVlSVIweUdF?=
+ =?utf-8?B?MHJNaUZyOGtrMWVYazVVTEpYOWI3eXBkdi9mVG9vZGU5THFZbitXMGlVRmJV?=
+ =?utf-8?B?QlkwRnZWaHkrUitCS1NadXprdVI2L3lYTzNaYVBrZVBYR08zZHQrd25reTBs?=
+ =?utf-8?B?VHhzNm9oWFduMjAzOEhSZUNJL3lNWHJzQkVRT3R1d0M5SFA3L3ZSNWxoYS9p?=
+ =?utf-8?B?RVZSQ25PSDFUSDQxS1drWndTZCs4eDNkQTNGd0hZU3pycDZpQTlNZC83VjB5?=
+ =?utf-8?B?aGg0SE50ZmxiTGtKMlZ1S2JSUWJZMENFZTBQZTBONWxVOEQ3OEViUThDTmdt?=
+ =?utf-8?B?MVpIVTRpWVRTOUxiQVZodHFDMzJEaVpuZXlsQ21FSzdTYUgydEdNZVlBUEZV?=
+ =?utf-8?B?c0tja1ROVjVaeWxNU0RtNW5VNXoyWjdHK1o2dk52ZENJNEI0MkdXKzRwQ1RR?=
+ =?utf-8?B?bXBNa09rcTBWWFVqZ01HUXYwUW9xRWNvblllR1ZlY2RYL2l3Y25RelJuQlJS?=
+ =?utf-8?B?SSt0OVZ5UnFFbGZDaFVIVHR4cUowR1dhSXh5eHB2ODRKbmRtcEN6S1d3Si9J?=
+ =?utf-8?B?ZEVWMTdwa1NUeVhiQlNpZlJrb1MxUWJmY0NDdWNLa01iZ0VNYnFQajdXWmxy?=
+ =?utf-8?B?SDdHSWlFbnNGYVA1bUg3VFY3QktEZ0tTaVZzOGdQTnRlM1N1ajVwWkFVZ054?=
+ =?utf-8?B?WTgyMHZTeEN5bmxNeWdDeEN5OWVIc3FRSHNCaW4wVWxMQU81M0lWamRLZ21x?=
+ =?utf-8?B?YlM5VVFTeHUyOUM4Q3EvaVhoNmJEVTJpZ25PY0RLcU0reE9vRWNQeW1nS0JH?=
+ =?utf-8?B?TzVRMnBiTHZJMUQ3R0hXU0VtZEdnbEdtSjluWHkxVUQ3SDdLK3VJUlJ3S2U5?=
+ =?utf-8?B?QXdVY2RBbGs1MDRCVWRsN3d5bXNuL1p4N0hQVnJ2dU9RUzh1SjAwWGxTODdV?=
+ =?utf-8?B?anJWKzdpUy9hQWIzY1g4Zmo4QkR1Wm93bmZpQmh0akJ3akRKVnB3YkZVWjls?=
+ =?utf-8?B?RVRkNkY1WEIyYitoOTlLTXM1bkc4Y2t2YUFmd2Vsd0YzekRlazl0Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08c773ba-8a4e-4e4d-5c20-08df5b3fa4e9
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:41:42.2486
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: z69wxBAeVufmJhE7jkjWRCK/cdZSU634+fQbP1nxkfS7FeKewiP7P/0A/6PqNo+r5iMmBzkMJZsRIP7ljYpnaQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFB1A5CE29A
 
-Move shared SDCA SoundWire helpers (PDE/FU DAPM, IRQ mask/flush,
-DisCo MIC probe, ACPI init-table writes, regmap resume) into
-senary-sdca-sdw-common.c and switch the in-tree SN624x driver to
-use them.
 
-Add snd-soc-senary-sdca-sdw-common (EXPORT_SYMBOL_GPL), with
-SND_SOC_SENARY_SDCA_SDW_COMMON default y/m when SN624x is enabled
-(same default-only linkage model as snd-soc-rt-sdw-common).
 
-SN624x-visible behavior is intended to stay the same on working paths.
-Deliberate common-layer fixes vs the old inlined code: always call
-sdw_slave_wait_for_init() on first_hw_init resume; on regcache_sync()
-failure restore cache_only and mark_dirty; mask SDCA IRQs only when the
-slave is ATTACHED or ALERT (skip live access when bus is down).
-
-Exported helpers use kernel-doc, senary_sdca_fu_mute_regs for FU mute/vol
-addresses, no unused kcontrol in the common DAPM entry points (codec
-widgets retain the snd_kcontrol * callback shape), and consistent
-dev-first ordering where a struct device * is passed.
-
-v7: irq_mask_all checks sdw_write_no_pm() errors; PDE poll uses a single
-(from_ps, to_ps) delay entry per transition; kernel-doc fixes (sleeping,
-first_hw_init, return values, dapm_mutex, msg_lock); trailing newlines.
-
-Step 1 per Mark Brown / Pierre-Louis Bossart: factor shared code out of
-in-tree SN624x first; SN622x codec, sdw_utils, and ACPI machines will
-follow in separate postings.
-
-Base: 4e6ecc281 (in-tree SN624x maintenance already on mainline for 7.5).
-
-Build-tested: x86_64, make M=sound/soc/codecs sn624x-sdca-sdw.o
-senary-sdca-sdw-common.o (CONFIG_SND_SOC_SN624X_SDCA_SDW=m)
-
-Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
----
- MAINTAINERS                               |   1 +
- sound/soc/codecs/Kconfig                  |  10 +-
- sound/soc/codecs/Makefile                 |   2 +
- sound/soc/codecs/senary-sdca-sdw-common.c | 498 ++++++++++++++++++++++
- sound/soc/codecs/senary-sdca-sdw-common.h |  72 ++++
- sound/soc/codecs/sn624x-sdca-sdw.c        | 328 +++-----------
- 6 files changed, 645 insertions(+), 266 deletions(-)
- create mode 100644 sound/soc/codecs/senary-sdca-sdw-common.c
- create mode 100644 sound/soc/codecs/senary-sdca-sdw-common.h
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315..11f23e9ef 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30953,6 +30953,7 @@ S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git
- F:	sound/hda/codecs/senarytech.c
- F:	sound/soc/codecs/sn624x*
-+F:	sound/soc/codecs/senary-sdca-sdw-common*
- F:	sound/soc/sdw_utils/soc_sdw_senary*
- 
- ZTE DINGHAI ETHERNET DRIVER
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index ba59dabee..92fe52e7d 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -2113,6 +2113,13 @@ config SND_SOC_SMA1307
- 	  If you are using a system with an SMA1307 amplifier connected
- 	  via I2C, enable this option.
- 
-+config SND_SOC_SENARY_SDCA_SDW_COMMON
-+	tristate
-+	depends on SND_SOC_SDCA
-+	depends on SOUNDWIRE
-+	default y if SND_SOC_SN624X_SDCA_SDW=y
-+	default m if SND_SOC_SN624X_SDCA_SDW=m
-+
- config SND_SOC_SN624X_SDCA_SDW
- 	tristate "Senary SN624x SDCA Codec - SDW"
- 	depends on SND_SOC_SDCA
-@@ -2123,7 +2130,8 @@ config SND_SOC_SN624X_SDCA_SDW
- 	  Enable support for Senary SN624x SDCA SoundWire codecs.
- 	  These multi-function devices provide headset jack, speaker
- 	  amplifier, and digital microphone endpoints on the SoundWire
--	  bus.
-+	  bus. PDE/FU DAPM, SDCA IRQ flush, and ACPI init-table helpers
-+	  are in the snd-soc-senary-sdca-sdw-common module.
- 
- config SND_SOC_SPDIF
- 	tristate "S/PDIF CODEC"
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 3826f9e4f..73b1189b6 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -303,6 +303,7 @@ snd-soc-sigmadsp-regmap-y := sigmadsp-regmap.o
- snd-soc-si476x-y := si476x.o
- snd-soc-sma1303-y := sma1303.o
- snd-soc-sma1307-y := sma1307.o
-+snd-soc-senary-sdca-sdw-common-y := senary-sdca-sdw-common.o
- snd-soc-sn624x-sdca-y := sn624x-sdca-sdw.o
- snd-soc-spdif-tx-y := spdif_transmitter.o
- snd-soc-spdif-rx-y := spdif_receiver.o
-@@ -748,6 +749,7 @@ obj-$(CONFIG_SND_SOC_SIGMADSP_REGMAP)	+= snd-soc-sigmadsp-regmap.o
- obj-$(CONFIG_SND_SOC_SI476X)	+= snd-soc-si476x.o
- obj-$(CONFIG_SND_SOC_SMA1303)	+= snd-soc-sma1303.o
- obj-$(CONFIG_SND_SOC_SMA1307)	+= snd-soc-sma1307.o
-+obj-$(CONFIG_SND_SOC_SENARY_SDCA_SDW_COMMON) += snd-soc-senary-sdca-sdw-common.o
- obj-$(CONFIG_SND_SOC_SN624X_SDCA_SDW)    += snd-soc-sn624x-sdca.o
- obj-$(CONFIG_SND_SOC_SPDIF)	+= snd-soc-spdif-rx.o snd-soc-spdif-tx.o
- obj-$(CONFIG_SND_SOC_SRC4XXX)	+= snd-soc-src4xxx.o
-diff --git a/sound/soc/codecs/senary-sdca-sdw-common.c b/sound/soc/codecs/senary-sdca-sdw-common.c
-new file mode 100644
-index 000000000..4b7529c51
---- /dev/null
-+++ b/sound/soc/codecs/senary-sdca-sdw-common.c
-@@ -0,0 +1,498 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Senary SDCA SoundWire bus helpers (PDE, FU DAPM, SDCA IRQ flush, DisCo MIC).
-+ */
-+
-+#include <linux/compiler.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/errno.h>
-+#include <linux/module.h>
-+#include <linux/regmap.h>
-+#include <linux/soundwire/sdw.h>
-+#include <linux/soundwire/sdw_registers.h>
-+#include <linux/soundwire/sdw_type.h>
-+
-+#include <sound/sdca_asoc.h>
-+#include <sound/sdca_function.h>
-+#include <sound/sdca_regmap.h>
-+#include <sound/soc.h>
-+#include <sound/soc-dapm.h>
-+
-+#include "senary-sdca-sdw-common.h"
-+
-+static bool senary_sdca_slave_bus_ready(const struct sdw_slave *slave)
-+{
-+	enum sdw_slave_status status;
-+
-+	if (!slave)
-+		return false;
-+
-+	status = READ_ONCE(slave->status);
-+	return status == SDW_SLAVE_ATTACHED || status == SDW_SLAVE_ALERT;
-+}
-+
-+/**
-+ * senary_sdca_status_str - Human-readable SoundWire slave status
-+ * @status: Slave state from &struct sdw_slave.status
-+ *
-+ * Return: Static string for logging (never %NULL).
-+ */
-+const char *senary_sdca_status_str(enum sdw_slave_status status)
-+{
-+	switch (status) {
-+	case SDW_SLAVE_UNATTACHED:
-+		return "UNATTACHED";
-+	case SDW_SLAVE_ATTACHED:
-+		return "ATTACHED";
-+	case SDW_SLAVE_ALERT:
-+		return "ALERT";
-+	case SDW_SLAVE_RESERVED:
-+		return "RESERVED";
-+	default:
-+		return "UNKNOWN";
-+	}
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_status_str);
-+
-+/**
-+ * senary_sdca_disco_omits_mic - DisCo has no MIC-array style function
-+ * @slave: SoundWire slave with parsed SDCA DisCo
-+ * @mic_func_adr: Function number the driver uses for the on-chip mic array
-+ *
-+ * Return: %true when DisCo is present and lists no smart/simple mic nor @mic_func_adr.
-+ */
-+bool senary_sdca_disco_omits_mic(const struct sdw_slave *slave,
-+				  unsigned int mic_func_adr)
-+{
-+	int i;
-+
-+	if (!slave->sdca_data.interface_revision ||
-+	    !slave->sdca_data.num_functions)
-+		return false;
-+
-+	for (i = 0; i < slave->sdca_data.num_functions; i++) {
-+		const struct sdca_function_desc *desc = &slave->sdca_data.function[i];
-+
-+		if (desc->adr == mic_func_adr)
-+			return false;
-+		switch (desc->type) {
-+		case SDCA_FUNCTION_TYPE_SMART_MIC:
-+		case SDCA_FUNCTION_TYPE_SIMPLE_MIC:
-+			return false;
-+		default:
-+			break;
-+		}
-+	}
-+	return true;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_disco_omits_mic);
-+
-+/**
-+ * senary_sdca_irq_mask_all - Mask all SDCA SCP interrupt sources
-+ * @slave: SoundWire slave
-+ *
-+ * Writes are skipped unless the slave is ATTACHED or ALERT (bus ready).
-+ * sdw_*_no_pm() only bypasses runtime PM; transfers still use sdw_transfer()
-+ * and take &sdw_bus.msg_lock. May sleep; do not call from atomic context.
-+ *
-+ * Return: 1 if INTMASK1..4 were cleared, 0 if skipped, or a negative errno
-+ * from sdw_write_no_pm().
-+ */
-+int senary_sdca_irq_mask_all(struct sdw_slave *slave)
-+{
-+	int ret;
-+
-+	if (!slave || !senary_sdca_slave_bus_ready(slave))
-+		return 0;
-+
-+	ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK1, 0);
-+	if (ret < 0)
-+		return ret;
-+	ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK2, 0);
-+	if (ret < 0)
-+		return ret;
-+	ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK3, 0);
-+	if (ret < 0)
-+		return ret;
-+	ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK4, 0);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 1;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_irq_mask_all);
-+
-+/**
-+ * senary_sdca_flush_pending_irqs - Clear pending SDCA INT1/INT2 latch bits
-+ * @dev: Codec device for warnings (may be %NULL)
-+ * @slave: SoundWire slave
-+ * @log_prefix: Short driver tag for dev_warn (may be %NULL)
-+ * @scp_stat1: Optional output for first INT1 read
-+ * @scp_stat2: Optional output for first INT2 read
-+ *
-+ * sdw_*_no_pm() only bypasses runtime PM; transfers still use sdw_transfer()
-+ * and take &sdw_bus.msg_lock. May sleep; do not call from atomic context.
-+ *
-+ * Return: 0 on success, %-EBUSY if status bits remain after retries, or a
-+ * negative errno from SoundWire read/write.
-+ */
-+int senary_sdca_flush_pending_irqs(struct device *dev,
-+				   struct sdw_slave *slave,
-+				   const char *log_prefix,
-+				   unsigned int *scp_stat1,
-+				   unsigned int *scp_stat2)
-+{
-+	int ret, stat = 0;
-+	int count = 0;
-+	const int retry = 3;
-+	unsigned int stat1 = 0;
-+	unsigned int stat2 = 0;
-+
-+	if (!slave)
-+		return 0;
-+
-+	ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
-+	if (ret < 0)
-+		return ret;
-+	if (scp_stat1)
-+		*scp_stat1 = ret;
-+
-+	ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
-+	if (ret < 0)
-+		return ret;
-+	if (scp_stat2)
-+		*scp_stat2 = ret;
-+
-+	do {
-+		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
-+		if (ret < 0)
-+			return ret;
-+		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_0) {
-+			ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INT1,
-+					      SDW_SCP_SDCA_INTMASK_SDCA_0);
-+			if (ret < 0)
-+				return ret;
-+		}
-+
-+		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
-+		if (ret < 0)
-+			return ret;
-+		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_8) {
-+			ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INT2,
-+					      SDW_SCP_SDCA_INTMASK_SDCA_8);
-+			if (ret < 0)
-+				return ret;
-+		}
-+
-+		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
-+		if (ret < 0)
-+			return ret;
-+		stat1 = ret & SDW_SCP_SDCA_INTMASK_SDCA_0;
-+
-+		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
-+		if (ret < 0)
-+			return ret;
-+		stat2 = ret & SDW_SCP_SDCA_INTMASK_SDCA_8;
-+
-+		stat = stat1 || stat2;
-+		count++;
-+	} while (stat != 0 && count < retry);
-+
-+	if (stat && dev && log_prefix)
-+		dev_warn(dev, "%s: SDCA IRQ flush incomplete (stat=%u)\n",
-+			 log_prefix, stat);
-+
-+	return stat ? -EBUSY : 0;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_flush_pending_irqs);
-+
-+static int senary_sdca_pde_request_ps(struct device *dev, struct regmap *regmap,
-+			       unsigned int fun, unsigned int ent,
-+			       unsigned int ps,
-+			       const struct senary_sdca_pde_ps_cfg *cfg,
-+			       const char *log_prefix)
-+{
-+	struct sdca_pde_delay delay;
-+	unsigned int req = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_REQUESTED_PS, 0);
-+	unsigned int act = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_ACTUAL_PS, 0);
-+	unsigned int from_ps = cfg->ps_sleep;
-+	int ret;
-+
-+	ret = regmap_read(regmap, act, &from_ps);
-+	if (ret < 0) {
-+		dev_warn(dev,
-+			 "%s: PDE fun=%u ent=0x%x ACTUAL_PS read failed (%d)\n",
-+			 log_prefix, fun, ent, ret);
-+		from_ps = (ps == cfg->ps_active) ? cfg->ps_sleep : cfg->ps_active;
-+	} else {
-+		from_ps &= 0xffu;
-+	}
-+
-+	/*
-+	 * Always write REQUESTED_PS: ACTUAL_PS is volatile while REQUESTED_PS
-+	 * is cached; skipping when ACTUAL_PS already equals @ps can leave the
-+	 * cache (and hardware request) at a prior PS3 after PRE_PMD.
-+	 */
-+	ret = regmap_write(regmap, req, ps);
-+	if (ret < 0) {
-+		dev_warn(dev,
-+			 "%s: PDE fun=%u ent=0x%x REQUESTED_PS=%u write failed (%d)\n",
-+			 log_prefix, fun, ent, ps, ret);
-+		return ret;
-+	}
-+
-+	/*
-+	 * sdca_asoc_pde_poll_actual_ps() matches (from_ps, to_ps) exactly; use
-+	 * one entry for this transition so any cfg->ps_active/ps_sleep pair works.
-+	 */
-+	delay.from_ps = from_ps;
-+	delay.to_ps = ps;
-+	delay.us = cfg->poll_budget_us;
-+
-+	ret = sdca_asoc_pde_poll_actual_ps(regmap, fun, ent,
-+					   from_ps, ps,
-+					   &delay, 1);
-+	if (ret < 0)
-+		dev_warn(dev,
-+			 "%s: PDE fun=%u ent=0x%x ACTUAL_PS poll failed (%d; want %u)\n",
-+			 log_prefix, fun, ent, ret, ps);
-+	return ret;
-+}
-+
-+/**
-+ * senary_sdca_dapm_pde_event - DAPM supply handler for SDCA PDE power states
-+ * @w: DAPM widget (for name logging)
-+ * @event: DAPM event (%SND_SOC_DAPM_POST_PMU or %SND_SOC_DAPM_PRE_PMD)
-+ * @regmap: Codec SDCA register map
-+ * @fun: SDCA function number
-+ * @ent: PDE entity number
-+ * @cfg: Active/sleep PS values and poll budget
-+ * @log_prefix: Short driver tag for dev_warn
-+ *
-+ * Codec drivers wrap this in a widget callback that matches the DAPM prototype.
-+ * May sleep when polling ACTUAL_PS. Context: DAPM widget event with
-+ * &snd_soc_card.dapm_mutex held (see dapm_power_widgets()), not &snd_soc_card.mutex.
-+ *
-+ * Return: 0, or the last negative errno from PDE programming on handled events.
-+ */
-+int senary_sdca_dapm_pde_event(struct snd_soc_dapm_widget *w, int event,
-+			       struct regmap *regmap,
-+			       unsigned int fun, unsigned int ent,
-+			       const struct senary_sdca_pde_ps_cfg *cfg,
-+			       const char *log_prefix)
-+{
-+	struct snd_soc_component *component =
-+		snd_soc_dapm_to_component(w->dapm);
-+	struct device *dev = component->dev;
-+	int ret;
-+
-+	if (!regmap)
-+		return -ENODEV;
-+
-+	switch (event) {
-+	case SND_SOC_DAPM_POST_PMU:
-+		ret = senary_sdca_pde_request_ps(dev, regmap, fun, ent,
-+						 cfg->ps_active, cfg,
-+						 log_prefix);
-+		if (ret < 0)
-+			dev_warn(dev,
-+				 "%s: DAPM %s PDE fun=%u ent=0x%x -> active failed (%d)\n",
-+				 log_prefix, w->name, fun, ent, ret);
-+		break;
-+	case SND_SOC_DAPM_PRE_PMD:
-+		ret = senary_sdca_pde_request_ps(dev, regmap, fun, ent,
-+						 cfg->ps_sleep, cfg,
-+						 log_prefix);
-+		if (ret < 0)
-+			dev_warn(dev,
-+				 "%s: DAPM %s PDE fun=%u ent=0x%x -> sleep failed (%d)\n",
-+				 log_prefix, w->name, fun, ent, ret);
-+		break;
-+	default:
-+		return 0;
-+	}
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_dapm_pde_event);
-+
-+/**
-+ * senary_sdca_fu_mute_event - DAPM widget handler for FU mute/volume sequencing
-+ * @w: DAPM widget (for name logging)
-+ * @event: DAPM event (%SND_SOC_DAPM_POST_PMU or %SND_SOC_DAPM_PRE_PMD)
-+ * @regmap: Codec SDCA register map
-+ * @regs: Mute/volume register addresses and POST_PMU volume value
-+ * @unmute_on_pmu: When %true, clear mute registers on POST_PMU after volume
-+ * @fu: PRE_PMD mute value and route delay after mute
-+ * @log_prefix: Short driver tag for dev_warn
-+ *
-+ * Zero @regs->mute_r or volume fields skip the corresponding writes.
-+ * regmap_write() failures on POST_PMU/PRE_PMD are logged with dev_warn and
-+ * otherwise ignored (return is still 0 for handled events).
-+ *
-+ * May sleep: regmap_write() on a SoundWire regmap takes bus->msg_lock via
-+ * sdw_transfer() on POST_PMU and PRE_PMD; PRE_PMD also uses usleep_range().
-+ * Context: DAPM widget event
-+ * with &snd_soc_card.dapm_mutex held (see dapm_power_widgets()), not
-+ * &snd_soc_card.mutex.
-+ *
-+ * Return: 0 on success or unhandled events, %-ENODEV if @regmap, @regs, or
-+ * @fu is %NULL.
-+ */
-+int senary_sdca_fu_mute_event(struct snd_soc_dapm_widget *w, int event,
-+			      struct regmap *regmap,
-+			      const struct senary_sdca_fu_mute_regs *regs,
-+			      bool unmute_on_pmu,
-+			      const struct senary_sdca_fu_dapm_cfg *fu,
-+			      const char *log_prefix)
-+{
-+	struct snd_soc_component *component =
-+		snd_soc_dapm_to_component(w->dapm);
-+	struct device *dev = component->dev;
-+	int ret;
-+
-+	if (!regmap || !regs || !fu)
-+		return -ENODEV;
-+
-+	switch (event) {
-+	case SND_SOC_DAPM_POST_PMU:
-+		if (regs->vol_l) {
-+			ret = regmap_write(regmap, regs->vol_l, regs->vol_val);
-+			if (ret < 0)
-+				dev_warn(dev, "%s: DAPM %s vol(L) failed (%d)\n",
-+					 log_prefix, w->name, ret);
-+		}
-+		if (regs->vol_r) {
-+			ret = regmap_write(regmap, regs->vol_r, regs->vol_val);
-+			if (ret < 0)
-+				dev_warn(dev, "%s: DAPM %s vol(R) failed (%d)\n",
-+					 log_prefix, w->name, ret);
-+		}
-+		if (unmute_on_pmu) {
-+			ret = regmap_write(regmap, regs->mute_l, 0);
-+			if (ret < 0)
-+				dev_warn(dev, "%s: DAPM %s unmute(L) failed (%d)\n",
-+					 log_prefix, w->name, ret);
-+			if (regs->mute_r) {
-+				ret = regmap_write(regmap, regs->mute_r, 0);
-+				if (ret < 0)
-+					dev_warn(dev,
-+						 "%s: DAPM %s unmute(R) failed (%d)\n",
-+						 log_prefix, w->name, ret);
-+			}
-+		}
-+		break;
-+	case SND_SOC_DAPM_PRE_PMD:
-+		ret = regmap_write(regmap, regs->mute_l, fu->mute_on);
-+		if (ret < 0)
-+			dev_warn(dev, "%s: DAPM %s mute(L) failed (%d)\n",
-+				 log_prefix, w->name, ret);
-+		if (regs->mute_r) {
-+			ret = regmap_write(regmap, regs->mute_r, fu->mute_on);
-+			if (ret < 0)
-+				dev_warn(dev, "%s: DAPM %s mute(R) failed (%d)\n",
-+					 log_prefix, w->name, ret);
-+		}
-+		usleep_range(fu->route_after_mute_min_us,
-+			     fu->route_after_mute_max_us);
-+		break;
-+	default:
-+		break;
-+	}
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_fu_mute_event);
-+
-+/**
-+ * senary_sdca_write_init_table - Apply ACPI/DisCo function initialization table
-+ * @dev: Codec device
-+ * @regmap: Codec SDCA register map
-+ * @fn: Per-function data including init table entries
-+ * @label: Human-readable function name for logs
-+ * @log_prefix: Short driver tag for dev_warn/dev_dbg
-+ *
-+ * Return: 0 on success, %-ENOENT if @fn has no table, or a negative errno from
-+ * sdca_regmap_write_init().
-+ */
-+int senary_sdca_write_init_table(struct device *dev, struct regmap *regmap,
-+				 struct sdca_function_data *fn,
-+				 const char *label, const char *log_prefix)
-+{
-+	int ret;
-+
-+	if (!fn || !fn->num_init_table)
-+		return -ENOENT;
-+
-+	ret = sdca_regmap_write_init(dev, regmap, fn);
-+	if (ret < 0) {
-+		dev_warn(dev,
-+			 "%s: %s function-initialization-table write failed (%d)\n",
-+			 log_prefix, label, ret);
-+		return ret;
-+	}
-+
-+	dev_dbg(dev, "%s: applied %s function-initialization-table (%d writes)\n",
-+		log_prefix, label, fn->num_init_table);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_write_init_table);
-+
-+/**
-+ * senary_sdca_regmap_resume - Restore regmap after first post-probe resume
-+ * @dev: Codec device
-+ * @slave: SoundWire slave
-+ * @regmap: Codec SDCA register map
-+ * @first_hw_init: When %false, no-op (driver has not finished initial io_init).
-+ * When %true, the driver has completed at least one successful hardware setup
-+ * (e.g. SN624x sets this at the end of io_init); run wait_for_init and
-+ * regcache_sync on each PM resume while it remains true.
-+ * @probe_timeout_ms: Timeout for sdw_slave_wait_for_init()
-+ * @log_prefix: Short driver tag for dev_dbg
-+ *
-+ * When @first_hw_init is %false, returns immediately. Otherwise waits for slave
-+ * re-init, leaves cache-only mode, and syncs the regcache. On sync failure
-+ * cache-only is restored and the cache is marked dirty.
-+ *
-+ * May sleep. Typically called from the codec driver's .resume() PM callback.
-+ *
-+ * Return: 0, or a negative errno from wait_for_init() or regcache_sync().
-+ */
-+int senary_sdca_regmap_resume(struct device *dev, struct sdw_slave *slave,
-+			      struct regmap *regmap, bool first_hw_init,
-+			      unsigned int probe_timeout_ms,
-+			      const char *log_prefix)
-+{
-+	int ret;
-+
-+	if (!first_hw_init)
-+		return 0;
-+
-+	dev_dbg(dev, "%s: resume: unattach_request=%u status=%s\n",
-+		log_prefix, slave->unattach_request,
-+		senary_sdca_status_str(slave->status));
-+
-+	/*
-+	 * Always wait for bus re-init (rt722-sdca pattern): handles
-+	 * UNATTACHED without unattach_request after sync-loss / peripheral reset.
-+	 */
-+	ret = sdw_slave_wait_for_init(slave, probe_timeout_ms);
-+	if (ret)
-+		return ret;
-+
-+	regcache_cache_only(regmap, false);
-+
-+	ret = regcache_sync(regmap);
-+	if (ret < 0) {
-+		regcache_cache_only(regmap, true);
-+		regcache_mark_dirty(regmap);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(senary_sdca_regmap_resume);
-+
-+MODULE_DESCRIPTION("Senary SDCA SoundWire codec common helpers");
-+MODULE_AUTHOR("Senary Semiconductor Corp.");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("SND_SOC_SDCA");
-diff --git a/sound/soc/codecs/senary-sdca-sdw-common.h b/sound/soc/codecs/senary-sdca-sdw-common.h
-new file mode 100644
-index 000000000..0b2930044
---- /dev/null
-+++ b/sound/soc/codecs/senary-sdca-sdw-common.h
-@@ -0,0 +1,72 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Senary SDCA SoundWire helpers shared by Senary SDCA SoundWire codec drivers.
-+ */
-+#ifndef __SENARY_SDCA_SDW_COMMON_H__
-+#define __SENARY_SDCA_SDW_COMMON_H__
-+
-+#include <linux/device.h>
-+#include <linux/soundwire/sdw.h>
-+#include <sound/sdca.h>
-+#include <sound/soc.h>
-+#include <sound/soc-dapm.h>
-+
-+struct regmap;
-+struct sdca_function_data;
-+
-+struct senary_sdca_pde_ps_cfg {
-+	unsigned int ps_active;
-+	unsigned int ps_sleep;
-+	unsigned int poll_budget_us;
-+};
-+
-+struct senary_sdca_fu_dapm_cfg {
-+	unsigned int mute_on;
-+	unsigned int route_after_mute_min_us;
-+	unsigned int route_after_mute_max_us;
-+};
-+
-+struct senary_sdca_fu_mute_regs {
-+	unsigned int mute_l;
-+	unsigned int mute_r;
-+	unsigned int vol_l;
-+	unsigned int vol_r;
-+	unsigned int vol_val;
-+};
-+
-+const char *senary_sdca_status_str(enum sdw_slave_status status);
-+
-+bool senary_sdca_disco_omits_mic(const struct sdw_slave *slave,
-+				 unsigned int mic_func_adr);
-+
-+int senary_sdca_irq_mask_all(struct sdw_slave *slave);
-+
-+int senary_sdca_flush_pending_irqs(struct device *dev,
-+				   struct sdw_slave *slave,
-+				   const char *log_prefix,
-+				   unsigned int *scp_stat1,
-+				   unsigned int *scp_stat2);
-+
-+int senary_sdca_dapm_pde_event(struct snd_soc_dapm_widget *w, int event,
-+			       struct regmap *regmap,
-+			       unsigned int fun, unsigned int ent,
-+			       const struct senary_sdca_pde_ps_cfg *cfg,
-+			       const char *log_prefix);
-+
-+int senary_sdca_fu_mute_event(struct snd_soc_dapm_widget *w, int event,
-+			      struct regmap *regmap,
-+			      const struct senary_sdca_fu_mute_regs *regs,
-+			      bool unmute_on_pmu,
-+			      const struct senary_sdca_fu_dapm_cfg *fu,
-+			      const char *log_prefix);
-+
-+int senary_sdca_write_init_table(struct device *dev, struct regmap *regmap,
-+				 struct sdca_function_data *fn,
-+				 const char *label, const char *log_prefix);
-+
-+int senary_sdca_regmap_resume(struct device *dev, struct sdw_slave *slave,
-+			      struct regmap *regmap, bool first_hw_init,
-+			      unsigned int probe_timeout_ms,
-+			      const char *log_prefix);
-+
-+#endif /* __SENARY_SDCA_SDW_COMMON_H__ */
-diff --git a/sound/soc/codecs/sn624x-sdca-sdw.c b/sound/soc/codecs/sn624x-sdca-sdw.c
-index 8959b447f..4c2b81afa 100644
---- a/sound/soc/codecs/sn624x-sdca-sdw.c
-+++ b/sound/soc/codecs/sn624x-sdca-sdw.c
-@@ -31,8 +31,11 @@
- #include <sound/soc-dapm.h>
- 
- #include "sn624x-sdca.h"
-+#include "senary-sdca-sdw-common.h"
- 
--/* Resume wait after bus re-enumeration (rt722-style probe timeout) */
-+#define SN624X_LOG_PREFIX	"sn624x"
-+
-+/* Resume wait after bus re-enumeration */
- #define SN624X_PROBE_TIMEOUT_MS			5000U
- #define SN624X_PWR_D0				SDCA_PDE_PS0
- #define SN624X_PWR_D3				SDCA_PDE_PS3
-@@ -43,6 +46,18 @@
-  */
- #define SN624X_PDE_PS_POLL_BUDGET_US		2000000U
- 
-+static const struct senary_sdca_pde_ps_cfg sn624x_pde_cfg = {
-+	.ps_active = SN624X_PWR_D0,
-+	.ps_sleep = SN624X_PWR_D3,
-+	.poll_budget_us = SN624X_PDE_PS_POLL_BUDGET_US,
-+};
-+
-+static const struct senary_sdca_fu_dapm_cfg sn624x_fu_cfg = {
-+	.mute_on = SN624X_MUTE_ON,
-+	.route_after_mute_min_us = SN624X_ROUTE_AFTER_MUTE_US_MIN,
-+	.route_after_mute_max_us = SN624X_ROUTE_AFTER_MUTE_US_MAX,
-+};
-+
- /*
-  * Prefer ACPI mipi-sdca-function-initialization-table via
-  * sdca_regmap_write_init(). If absent or DisCo parse is incomplete,
-@@ -180,15 +195,7 @@ static int sn624x_uaj_ge35_apply_detected_mode(struct device *dev,
- 	SDW_SDCA_CTL(SN624X_FUNC_NUM_SPEAKER_AMP, SN624X_SDCA_ENT_ENTITY0, \
- 		     SN624X_SDCA_CTL_FUNCTION_STATUS, 0)
- /*
-- * Write REQUESTED_PS then poll ACTUAL_PS with the shared SDCA helper
-- * (sdca_asoc_pde_poll_actual_ps). Caller must not hand-roll ACTUAL_PS waits.
-- */
--static int sn624x_pde_request_ps(struct device *dev, struct regmap *regmap,
--				 unsigned int fun, unsigned int ent,
--				 unsigned int ps);
--
--/*
-- * DAPM PDE supplies (rt711/rt712 style): write REQUESTED_PS then poll ACTUAL_PS.
-+ * DAPM PDE supplies: write REQUESTED_PS then poll ACTUAL_PS.
-  * Mute-before-D3 is handled by FU widget PRE_PMD, which runs before SUPPLY PRE_PMD
-  * when the FU lists the PDE as a dependency.
-  */
-@@ -200,33 +207,12 @@ static int sn624x_dapm_pde_event(struct snd_soc_dapm_widget *w,
- 		snd_soc_dapm_to_component(w->dapm);
- 	struct sn624x_sdca_priv *sn624x =
- 		snd_soc_component_get_drvdata(component);
--	struct device *dev = component->dev;
--	int ret;
- 
- 	if (!sn624x || !sn624x->regmap)
- 		return -ENODEV;
- 
--	switch (event) {
--	case SND_SOC_DAPM_POST_PMU:
--		ret = sn624x_pde_request_ps(dev, sn624x->regmap, fun, ent,
--					    SN624X_PWR_D0);
--		if (ret < 0)
--			dev_warn(dev,
--				 "sn624x: DAPM %s PDE fun=%u ent=0x%x -> PS0 failed (%d)\n",
--				 w->name, fun, ent, ret);
--		break;
--	case SND_SOC_DAPM_PRE_PMD:
--		ret = sn624x_pde_request_ps(dev, sn624x->regmap, fun, ent,
--					    SN624X_PWR_D3);
--		if (ret < 0)
--			dev_warn(dev,
--				 "sn624x: DAPM %s PDE fun=%u ent=0x%x -> PS3 failed (%d)\n",
--				 w->name, fun, ent, ret);
--		break;
--	default:
--		return 0;
--	}
--	return ret;
-+	return senary_sdca_dapm_pde_event(w, event, sn624x->regmap, fun, ent,
-+					  &sn624x_pde_cfg, SN624X_LOG_PREFIX);
- }
- 
- static int sn624x_pde_hp_event(struct snd_soc_dapm_widget *w,
-@@ -271,56 +257,21 @@ static int sn624x_fu_mute_event(struct snd_soc_dapm_widget *w,
- 		snd_soc_dapm_to_component(w->dapm);
- 	struct sn624x_sdca_priv *sn624x =
- 		snd_soc_component_get_drvdata(component);
--	struct device *dev = component->dev;
--	int ret;
-+
-+	const struct senary_sdca_fu_mute_regs regs = {
-+		.mute_l = mute_l,
-+		.mute_r = mute_r,
-+		.vol_l = vol_l,
-+		.vol_r = vol_r,
-+		.vol_val = vol_val,
-+	};
- 
- 	if (!sn624x || !sn624x->regmap)
- 		return -ENODEV;
- 
--	switch (event) {
--	case SND_SOC_DAPM_POST_PMU:
--		if (vol_l) {
--			ret = regmap_write(sn624x->regmap, vol_l, vol_val);
--			if (ret < 0)
--				dev_warn(dev, "sn624x: DAPM %s vol(L) failed (%d)\n",
--					 w->name, ret);
--		}
--		if (vol_r) {
--			ret = regmap_write(sn624x->regmap, vol_r, vol_val);
--			if (ret < 0)
--				dev_warn(dev, "sn624x: DAPM %s vol(R) failed (%d)\n",
--					 w->name, ret);
--		}
--		ret = regmap_write(sn624x->regmap, mute_l, 0);
--		if (ret < 0)
--			dev_warn(dev, "sn624x: DAPM %s unmute(L) failed (%d)\n",
--				 w->name, ret);
--		if (mute_r) {
--			ret = regmap_write(sn624x->regmap, mute_r, 0);
--			if (ret < 0)
--				dev_warn(dev, "sn624x: DAPM %s unmute(R) failed (%d)\n",
--					 w->name, ret);
--		}
--		break;
--	case SND_SOC_DAPM_PRE_PMD:
--		/* Mute and settle before PDE SUPPLY PRE_PMD takes the domain to PS3 */
--		ret = regmap_write(sn624x->regmap, mute_l, SN624X_MUTE_ON);
--		if (ret < 0)
--			dev_warn(dev, "sn624x: DAPM %s mute(L) failed (%d)\n",
--				 w->name, ret);
--		if (mute_r) {
--			ret = regmap_write(sn624x->regmap, mute_r, SN624X_MUTE_ON);
--			if (ret < 0)
--				dev_warn(dev, "sn624x: DAPM %s mute(R) failed (%d)\n",
--					 w->name, ret);
--		}
--		usleep_range(SN624X_ROUTE_AFTER_MUTE_US_MIN,
--			     SN624X_ROUTE_AFTER_MUTE_US_MAX);
--		break;
--	default:
--		break;
--	}
--	return 0;
-+	return senary_sdca_fu_mute_event(w, event, sn624x->regmap, &regs,
-+					 true, &sn624x_fu_cfg,
-+					 SN624X_LOG_PREFIX);
- }
- 
- static int sn624x_fu_hp_event(struct snd_soc_dapm_widget *w,
-@@ -371,57 +322,6 @@ static int sn624x_fu_dmic_event(struct snd_soc_dapm_widget *w,
- 				    SN624X_VOL_Q78(6, 0));
- }
- 
--static int sn624x_pde_request_ps(struct device *dev, struct regmap *regmap,
--				 unsigned int fun, unsigned int ent,
--				 unsigned int ps)
--{
--	static const struct sdca_pde_delay delays[] = {
--		{ .from_ps = SDCA_PDE_PS0, .to_ps = SDCA_PDE_PS3,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--		{ .from_ps = SDCA_PDE_PS3, .to_ps = SDCA_PDE_PS0,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--		{ .from_ps = SDCA_PDE_PS1, .to_ps = SDCA_PDE_PS0,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--		{ .from_ps = SDCA_PDE_PS2, .to_ps = SDCA_PDE_PS0,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--		{ .from_ps = SDCA_PDE_PS0, .to_ps = SDCA_PDE_PS0,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--		{ .from_ps = SDCA_PDE_PS3, .to_ps = SDCA_PDE_PS3,
--		  .us = SN624X_PDE_PS_POLL_BUDGET_US },
--	};
--	unsigned int req = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_REQUESTED_PS, 0);
--	unsigned int act = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_ACTUAL_PS, 0);
--	unsigned int from_ps = SDCA_PDE_PS3;
--	int ret;
--
--	ret = regmap_read(regmap, act, &from_ps);
--	if (ret < 0) {
--		dev_warn(dev,
--			 "sn624x: PDE fun=%u ent=0x%x ACTUAL_PS read failed (%d)\n",
--			 fun, ent, ret);
--		from_ps = (ps == SN624X_PWR_D0) ? SN624X_PWR_D3 : SN624X_PWR_D0;
--	} else {
--		from_ps &= 0xffu;
--	}
--
--	ret = regmap_write(regmap, req, ps);
--	if (ret < 0) {
--		dev_warn(dev,
--			 "sn624x: PDE fun=%u ent=0x%x REQUESTED_PS=%u write failed (%d)\n",
--			 fun, ent, ps, ret);
--		return ret;
--	}
--
--	ret = sdca_asoc_pde_poll_actual_ps(regmap, fun, ent,
--					   from_ps, ps,
--					   delays, ARRAY_SIZE(delays));
--	if (ret < 0)
--		dev_warn(dev,
--			 "sn624x: PDE fun=%u ent=0x%x ACTUAL_PS poll failed (%d; want %u)\n",
--			 fun, ent, ret, ps);
--	return ret;
--}
--
- static void sn624x_jack_type_from_det_mode(struct sn624x_sdca_priv *sn624x,
- 					   unsigned int det_mode)
- {
-@@ -466,7 +366,7 @@ static int sn624x_uaj_ge35_select_mode(struct device *dev,
- }
- 
- /*
-- * Follow DETECTED_MODE → SELECTED_MODE (rt711/rt722 pattern). Never force
-+ * Follow DETECTED_MODE → SELECTED_MODE. Never force
-  * headset: mic path is only valid when the jack hardware reports one.
-  * Also updates sn624x->jack_type from DETECTED_MODE.
-  */
-@@ -500,22 +400,6 @@ static int sn624x_uaj_ge35_apply_detected_mode(struct device *dev,
- 	return sn624x_uaj_ge35_select_mode(dev, sn624x, det_mode);
- }
- 
--static const char *sn624x_status_str(enum sdw_slave_status status)
--{
--	switch (status) {
--	case SDW_SLAVE_UNATTACHED:
--		return "UNATTACHED";
--	case SDW_SLAVE_ATTACHED:
--		return "ATTACHED";
--	case SDW_SLAVE_ALERT:
--		return "ALERT";
--	case SDW_SLAVE_RESERVED:
--		return "RESERVED";
--	default:
--		return "UNKNOWN";
--	}
--}
--
- static int sn624x_sdca_mbq_size(struct device *dev, unsigned int reg)
- {
- 	if (!SDW_SDCA_VALID_CTL(reg))
-@@ -588,21 +472,13 @@ static int sn624x_write_sdca_init_table(struct device *dev,
- {
- 	int ret;
- 
--	if (!fn || !fn->num_init_table)
--		return -ENOENT;
--
--	ret = sdca_regmap_write_init(dev, sn624x->regmap, fn);
--	if (ret < 0) {
--		dev_warn(dev,
--			 "sn624x: %s function-initialization-table write failed (%d)\n",
--			 label, ret);
--		return ret;
--	}
--
--	dev_info(dev,
--		 "sn624x: applied %s function-initialization-table (%d writes)\n",
--		 label, fn->num_init_table);
--	return 0;
-+	ret = senary_sdca_write_init_table(dev, sn624x->regmap, fn, label,
-+					   SN624X_LOG_PREFIX);
-+	if (ret == 0)
-+		dev_info(dev,
-+			 "sn624x: applied %s function-initialization-table (%d writes)\n",
-+			 label, fn->num_init_table);
-+	return ret;
- }
- 
- /*
-@@ -829,15 +705,18 @@ static int sn624x_sdca_headset_detect(struct sn624x_sdca_priv *sn624x)
- 
- static void sn624x_sdca_sdca_irq_mask_all(struct sn624x_sdca_priv *sn624x)
- {
-+	int ret;
-+
- 	if (!sn624x->slave)
- 		return;
- 
--	sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INTMASK1, 0);
--	sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INTMASK2, 0);
--	sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INTMASK3, 0);
--	sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INTMASK4, 0);
--	SN624X_DBG(&sn624x->slave->dev,
--		   "SDCA INTMASK1-4 = 0 (all SDCA sources masked)\n");
-+	ret = senary_sdca_irq_mask_all(sn624x->slave);
-+	if (ret > 0)
-+		SN624X_DBG(&sn624x->slave->dev,
-+			   "SDCA INTMASK1-4 = 0 (all SDCA sources masked)\n");
-+	else if (ret < 0)
-+		dev_warn_ratelimited(&sn624x->slave->dev,
-+				     "SDCA INTMASK write failed (%d)\n", ret);
- }
- 
- static void sn624x_sdca_jack_irq_unmask(struct sn624x_sdca_priv *sn624x)
-@@ -1058,30 +937,9 @@ static int sn624x_dmic_apply_defaults(struct device *dev,
- 	return sn624x_dmic_oem_fallback_init(dev, sn624x);
- }
- 
--/*
-- * Return true only when ACPI DisCo is present and lists no MIC function.
-- * Without DisCo, return false so the legacy OEM fallback path still runs.
-- */
- static bool sn624x_sdca_disco_omits_mic(const struct sdw_slave *slave)
- {
--	int i;
--
--	if (!slave->sdca_data.interface_revision || !slave->sdca_data.num_functions)
--		return false;
--	for (i = 0; i < slave->sdca_data.num_functions; i++) {
--		const struct sdca_function_desc *desc = &slave->sdca_data.function[i];
--
--		if (desc->adr == SN624X_FUNC_NUM_MIC_ARRAY)
--			return false;
--		switch (desc->type) {
--		case SDCA_FUNCTION_TYPE_SMART_MIC:
--		case SDCA_FUNCTION_TYPE_SIMPLE_MIC:
--			return false;
--		default:
--			break;
--		}
--	}
--	return true;
-+	return senary_sdca_disco_omits_mic(slave, SN624X_FUNC_NUM_MIC_ARRAY);
- }
- 
- static int sn624x_amp_apply_defaults(struct device *dev,
-@@ -1220,7 +1078,6 @@ static int sn624x_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- 	if (!sn624x->first_hw_init) {
- 		/*
- 		 * PM runtime is only enabled when a Slave reports as Attached
--		 * (same pattern as rt722).
- 		 */
- 		pm_runtime_set_autosuspend_delay(dev, 3000);
- 		pm_runtime_use_autosuspend(dev);
-@@ -1261,7 +1118,7 @@ static int sn624x_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- 
- 	/*
- 	 * Re-attach after bus reset: force a full cache write-back on the
--	 * following resume/sync path (same idea as rt722).
-+	 * following resume/sync path
- 	 */
- 	if (sn624x->first_hw_init)
- 		regcache_mark_dirty(sn624x->regmap);
-@@ -1281,7 +1138,7 @@ static int sn624x_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- }
- 
- /*
-- * Bus lifecycle (same as rt722): enumerate → assign dev_num → ATTACHED →
-+ * Bus lifecycle: enumerate → assign dev_num → ATTACHED →
-  * io_init(). Do not poll enumeration/init around each register access; after
-  * unattach, resume uses sdw_slave_wait_for_init() then regcache_sync.
-  */
-@@ -1293,7 +1150,7 @@ static int sn624x_sdca_update_status(struct sdw_slave *slave,
- 	int ret;
- 
- 	SN624X_DBG(&slave->dev, "update_status: %s hw_init=%d dev_num=%u\n",
--		   sn624x_status_str(status), sn624x->hw_init, slave->dev_num);
-+		   senary_sdca_status_str(status), sn624x->hw_init, slave->dev_num);
- 
- 	if (status == SDW_SLAVE_UNATTACHED) {
- 		cancel_delayed_work_sync(&sn624x->jack_detect_work);
-@@ -1399,64 +1256,13 @@ static int sn624x_sdca_read_prop(struct sdw_slave *slave)
- static int sn624x_sdca_flush_pending_irqs(struct sn624x_sdca_priv *sn624x,
- 					  struct device *dev)
- {
--	int ret, stat = 0;
--	int count = 0;
--	const int retry = 3;
--	unsigned int scp_sdca_stat1, scp_sdca_stat2 = 0;
--
- 	if (!sn624x || !sn624x->slave)
- 		return 0;
- 
--	ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT1);
--	if (ret < 0)
--		return ret;
--	sn624x->scp_sdca_stat1 = ret;
--
--	ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT2);
--	if (ret < 0)
--		return ret;
--	sn624x->scp_sdca_stat2 = ret;
--
--	do {
--		ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT1);
--		if (ret < 0)
--			return ret;
--		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_0) {
--			ret = sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INT1,
--					      SDW_SCP_SDCA_INTMASK_SDCA_0);
--			if (ret < 0)
--				return ret;
--		}
--
--		ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT2);
--		if (ret < 0)
--			return ret;
--		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_8) {
--			ret = sdw_write_no_pm(sn624x->slave, SDW_SCP_SDCA_INT2,
--					      SDW_SCP_SDCA_INTMASK_SDCA_8);
--			if (ret < 0)
--				return ret;
--		}
--
--		ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT1);
--		if (ret < 0)
--			return ret;
--		scp_sdca_stat1 = ret & SDW_SCP_SDCA_INTMASK_SDCA_0;
--
--		ret = sdw_read_no_pm(sn624x->slave, SDW_SCP_SDCA_INT2);
--		if (ret < 0)
--			return ret;
--		scp_sdca_stat2 = ret & SDW_SCP_SDCA_INTMASK_SDCA_8;
--
--		stat = scp_sdca_stat1 || scp_sdca_stat2;
--		count++;
--	} while (stat != 0 && count < retry);
--
--	if (stat && dev)
--		dev_warn(dev,
--			 "sn624x: SDCA IRQ flush incomplete (stat=%u)\n", stat);
--
--	return stat ? -EBUSY : 0;
-+	return senary_sdca_flush_pending_irqs(dev, sn624x->slave,
-+					    SN624X_LOG_PREFIX,
-+					    &sn624x->scp_sdca_stat1,
-+					    &sn624x->scp_sdca_stat2);
- }
- 
- static int sn624x_sdca_interrupt_callback(struct sdw_slave *slave,
-@@ -1824,7 +1630,7 @@ static int sn624x_sdca_sdw_probe(struct sdw_slave *slave,
- 	int ret;
- 
- 	SN624X_DBG(&slave->dev, "sdw_probe: dev_num=%u status=%s\n",
--		   slave->dev_num, sn624x_status_str(slave->status));
-+		   slave->dev_num, senary_sdca_status_str(slave->status));
- 
- 	regmap = devm_regmap_init_sdw_mbq_cfg(&slave->dev, slave,
- 					      &sn624x_sdca_regmap,
-@@ -1912,22 +1718,14 @@ static int sn624x_sdca_regmap_resume(struct device *dev)
- 	struct sn624x_sdca_priv *sn624x = dev_get_drvdata(dev);
- 	int ret;
- 
--	if (!sn624x->first_hw_init)
--		return 0;
--
--	SN624X_DBG(dev, "resume: unattach_request=%u\n", slave->unattach_request);
--	if (slave->unattach_request) {
--		ret = sdw_slave_wait_for_init(slave, SN624X_PROBE_TIMEOUT_MS);
--		if (ret) {
--			sdw_show_ping_status(slave->bus, true);
--			return ret;
--		}
--	}
--
--	regcache_cache_only(sn624x->regmap, false);
--	regcache_sync(sn624x->regmap);
-+	ret = senary_sdca_regmap_resume(dev, slave, sn624x->regmap,
-+					sn624x->first_hw_init,
-+					SN624X_PROBE_TIMEOUT_MS,
-+					SN624X_LOG_PREFIX);
-+	if (ret < 0)
-+		sdw_show_ping_status(slave->bus, true);
- 
--	return 0;
-+	return ret;
- }
- 
- static int sn624x_sdca_dev_resume(struct device *dev)
--- 
-2.43.0
+On 12/16/26 06:36, Liao, Bard wrote:
+> [Some people who received this message don't often get email from bard.liao@intel.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+>> -----Original Message-----
+>> From: Mukunda,Vijendar <vijendar.mukunda@amd.com>
+>> Sent: Tuesday, December 15, 2026 11:30 PM
+>> To: Liao, Bard <bard.liao@intel.com>; sashiko-reviews@lists.linux.dev
+>> Cc: linux-sound@vger.kernel.org; vkoul@kernel.org; Pierre-Louis Bossart <pierre-
+>> louis.bossart@linux.dev>; Mario Limonciello <mario.limonciello@amd.com>;
+>> Dommati, Sunil-kumar <Sunil-kumar.Dommati@amd.com>; Venkata prasad
+>> Potturu <venkataprasad.potturu@amd.com>; Syed Saba Kareem
+>> <Syed.SabaKareem@amd.com>; Poojitha.N@amd.com; Bard Liao <yung-
+>> chuan.liao@linux.intel.com>; Harsora, Deep <deep.harsora@dell.com>
+>> Subject: Re: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+>> interrupt_enabled and clear STATUS
+>>
+>>
+>>>>    /* ACP6.3 wake reopen: */
+>>>>    writel(0x00, STATUS_8TO11);
+>>>>    writel(0x00, STATUS_0TO7);
+>>>>    WRITE_ONCE(interrupt_enabled, true);
+>>>>    ACP_EXTERNAL_INTR_CNTL |= mask;
+>>>>
+>>>> cancel_work_sync(&amd_sdw_work) at line 1466 waits for any running
+>>>> amd_sdw_update_slave_status_work() to complete and cancels any pending
+>>>> instance. After it returns, no kworker can overwrite the MASK registers.
+>>> That is true, but the problem is what the work does *before*
+>>> cancel_work_sync() returns. If amd_sdw_update_slave_status_work() is
+>>> already running on the status[0] == SDW_SLAVE_ATTACHED path when
+>>> amd_disable_sdw_interrupts() writes 0 to the MASK registers, it can
+>>> still write AMD_SDW_IRQ_MASK_0TO7/_8TO11 back afterwards (in the retry
+>>> loop at the end of the work), and cancel_work_sync() only waits for
+>>> that to finish. The comment this patch adds to
+>>> amd_disable_sdw_interrupts() describes exactly this case.
+>>>
+>>> After that, nothing in the POWER_OFF_MODE path rewrites the MASK
+>>> registers. amd_sdw_wake_enable(true) is a read-modify-write that only
+>>> sets BIT(16), so the state-change masks written by the work are kept.
+>>> On ACP6.3 with wake_en_mask set, the gate in ACP_EXTERNAL_INTR_CNTL is
+>>> then reopened and interrupt_enabled is set back to true, so non-wake
+>>> state-change and PREQ interrupts are unmasked while the manager is
+>>> disabled.
+>>>
+>>> So it doesn't look like a false positive. Either checking
+>>> interrupt_enabled in amd_sdw_update_slave_status_work() before
+>>> unmasking, or explicitly writing MASK_0TO7 = 0 and MASK_8TO11 =
+>>> AMD_SDW_WAKE_INTR_MASK before reopening the gate in the ACP6.3 block,
+>>> would close it.
+>> Thank you for the detailed analysis.  You are correct that
+>> cancel_work_sync() cannot prevent an already-running
+>> amd_sdw_update_slave_status_work() from writing
+>> AMD_SDW_IRQ_MASK_0TO7
+>> and AMD_SDW_IRQ_MASK_8TO11 after amd_disable_sdw_interrupts() clears
+>> them, and that acp_sdw_wake_enable() preserves those bits via RMW.
+>>
+>> However, ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 are STATUS
+>> registers, not MASK registers.  An interrupt reaches the CPU only when
+>> a STATUS bit is set, the corresponding MASK bit is set, and
+>> ACP_EXTERNAL_INTR_CNTL is open — all three conditions must hold.
+>>
+>> The ACP6.3 wake-reopen block at lines 960-961 explicitly clears
+>> ACP_SW_STATE_CHANGE_STATUS_8TO11 and _0TO7 to zero immediately before
+>> reopening the gate.  Additionally, amd_sdw_clock_stop() at line 949
+>> stops the SoundWire clock before the reopen block executes, so no new
+>> state-change or PREQ events can set STATUS bits after the clear.
+>>
+>> With STATUS = 0 at gate-open time and no new events possible, condition
+>> 1 is never met and no interrupt fires, regardless of the MASK register
+>> values.  Maintaining the false-positive assessment; no code change
+>> required.
+> Thanks for the explanation. Agreed, there is no functional issue if no
+> STATUS bit other than the wake bit can be set once the manager is
+> disabled.
+>
+> If I understand it correctly, in the ACP6.3 POWER_OFF_MODE path the
+> gate is reopened, and what actually keeps it safe is that STATUS is
+> cleared and the manager is disabled before that. However, the comment
+> this patch adds to amd_disable_sdw_interrupts() says the rewritten
+> masks are harmless because "the gate remains closed". Would it be
+> better to update the comment to describe the actual reason?
+You are correct. On the ACP6.3 POWER_OFF_MODE path the gate is
+reopened, so "the gate remains closed" is inaccurate. The actual
+safety comes from STATUS_8TO11 and STATUS_0TO7 being cleared and the
+SoundWire clock being stopped before the gate reopens, ensuring
+STATUS = 0 at gate-open time. Will update the comment in v10 to
+describe this accurately.
 
