@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409000;
-	b=d5Jy6E5A0zPIfPecSaf/tuG7RTld55peo2ZRss75lGPe527QqCisdTaoxQ+vtQdpiLTV
-	 0T785JtL419gjwJpFzoZpdk2Ue9SIvw62AJGGMUCYLMXMEnrrmVQLCUfLeZpo66Mu5oBL
-	 j3B6B8oFLibc+Tdxgb5QpoXcSBw8JT5T1PY0nE3dqPVFuGmFQ85sHc8x9z8irjXROwvCM
-	 zgc647JWYT5tIe8jMdEC5zrmqoQla827VpmBtqvNuU5WeDOVh/vEKo/4g9ShCSXubT6Qe
-	 B+fyvcdHiivmoNlpLFEtO3oZPSHjQ91aQa/1Cz2IfrAo3hgqZVoZKvBcU4GgtQ/csbw==
+	t=1797409144;
+	b=zpDGvuhCiL16InzQ2P5KMB6hVs+9yks3zy2snphQ6btsulfT/YTrrc7h99bTHfmuhwEM
+	 sLPATbY+eiYNPjRD5pX5C09a4ip12FDNYwYzqCiEfMo64HrEY4/P1rh91bzaj+ir8xKKA
+	 MJXGzXT5Rg+zn4Ij0kCOkYQO1Zz7T5KmQwM78oHm5e1b1UjqcigRba5x/13WRT3weQNOX
+	 b1NY0lsgVCyduPl+BkAnY6FiCxo8jcFruE/Ct/WnN8SPy7D9gTSqptvHfgxCM7y9NZIl3
+	 mJ5vy7x6bP8TcpobrWFOxOd7Y2JPpd/lJADjqlh/fPUZGnaRMy0pYW8oZ/4XbYNok+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409000;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=wKdCUvFWIJ0bDgg/9YjTEoVisC7LL6rzXrNM3rRJtoo=;
-	b=rNrVs+xXjeE1zT+sTlupCGrwN1lR7p5kQcitkM4fblRycrY6mFZv0V5h2JgZjwHx0ozV
-	 p1uxnpdfXe340gMUajw3Wh7mHmTf7PZpEi10FuuUYUzxGtwBX9BTr7uohMqyAIxFHHlBV
-	 klOcfYKCaPj/I+MJuYWVMGDUp+MsyQZFPRQvuZ0CJUJZ1dnR1/Ls+K2zDW5QNDAbKT8qR
-	 8wdTMIYaVJOhSCR5tkYGEIhOyBgb0t5vLCA9sK1sOwRDa3LLPuEw8HGsEtxr4n/EFENaD
-	 nY1uilUX/Wokr8EeqMRTP5NoaMl5cN2a7ekQOF7EeOzzspag5QQFaLwLWyqiqCyutjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409144;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
+	b=dsJUkvVcf1XRZthwGMj/p6xfLSrOe+HJRkGol4IeumBEZLkiczgJALZ0UfPbzQmiIigx
+	 ze3Gqx53YjLVl2T0Kn0d7EkLrfjUdLALJOtmZcuDgFozpaRtavJx1off0lgQofM35/bN+
+	 CJaDrQMCmt2vZ0b2oaBLksFqOjzzp5LeNswXl6eB4CaNynaFVbDXnTyZnTSc3vKwdPxVu
+	 oid5P7iwR7Fx+e3Ye1sWBL+kTGrMccf6zuB4bFvXUKT4+UXPnwywML2pLaMD+YzQEIjjf
+	 pp1H+mxsr9OCdsrHfMl5nuvf4tQb/BGD71dDc/K2pKQkgZtY08chtdav2+LR+acekeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U9UFNhxX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ek78nDOb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U9UFNhxX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ek78nDOb;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2018606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2018606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EA606A31F;
+	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U9UFNhxX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ek78nDOb;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U9UFNhxX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ek78nDOb
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AB99B1F7E2;
-	Wed, 16 Dec 2026 08:16:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797408997; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wKdCUvFWIJ0bDgg/9YjTEoVisC7LL6rzXrNM3rRJtoo=;
-	b=U9UFNhxXKCp8w0CEbHrXDJfOqrFF7ZhlxUBaaUeKZAL5ASq/l82b5cNH00NtqvRxNeckjB
-	x+16CfN00kisPrsfWJQjikTwZ3wgCUJb5vEWi7djlayCQDt4J9CBJuzgTsfGwQnOi8grrx
-	oaL+y4ChdFMWKWaAYgZRQAuTWQE2uqE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797408997;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wKdCUvFWIJ0bDgg/9YjTEoVisC7LL6rzXrNM3rRJtoo=;
-	b=Ek78nDObg/3BszHzm0/CRRp3IN9/Kj0gxiW1veuaaU8nhOZ9Ky6m2p9mUBvLh/lbGo7ges
-	ddJoV3KBy0YN7xDw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797408997; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wKdCUvFWIJ0bDgg/9YjTEoVisC7LL6rzXrNM3rRJtoo=;
-	b=U9UFNhxXKCp8w0CEbHrXDJfOqrFF7ZhlxUBaaUeKZAL5ASq/l82b5cNH00NtqvRxNeckjB
-	x+16CfN00kisPrsfWJQjikTwZ3wgCUJb5vEWi7djlayCQDt4J9CBJuzgTsfGwQnOi8grrx
-	oaL+y4ChdFMWKWaAYgZRQAuTWQE2uqE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797408997;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wKdCUvFWIJ0bDgg/9YjTEoVisC7LL6rzXrNM3rRJtoo=;
-	b=Ek78nDObg/3BszHzm0/CRRp3IN9/Kj0gxiW1veuaaU8nhOZ9Ky6m2p9mUBvLh/lbGo7ges
-	ddJoV3KBy0YN7xDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7015113505;
-	Wed, 16 Dec 2026 08:16:37 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xZOpF+VIImtRIQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 16 Dec 2026 08:16:37 +0000
-Date: Wed, 16 Dec 2026 09:16:37 +0100
-Message-ID: <871p7h3aje.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Stephan Lensky <linux@slensky.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	Kevin Cuperus <cuperus.kevin@hotmail.com>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda: max98390: Record the global disable time after the write
-In-Reply-To: <20261216031009.613875-1-linux@slensky.com>
-References: <20261216031009.613875-1-linux@slensky.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6631F00936;
+	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409144;
+	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=i72TTyJV8NXFVJC69oLO/8VbXhJk0bcPXUzi04yEPMSlNRsXv6uAe485mOo5T2NKK
+	 hfpEMCL3IzmfPKeJ2+7Cz/0qusGzmAbOmz9Pb7O1GmdS2KPwrK/uWYNNaxXo6ad8h+
+	 oggenQzCWMvKHzimBLJRyj0XmcYp6vBS5KH9RK/dbElH+C7QSYdh4IObnhijtAfA6a
+	 A5oxR77byhtVaDfWuctcSeaRkDpS7hF5jAMX37tCEXdoNGyN2MLE1v2QrR1gw0Ddnp
+	 fv1N6VHJdYtN3RcasnwNNzVcVVtnpGcQ/fl9dHI6Sne3d3BG14w8r43x+VTah1oXhF
+	 r+8lNg7sVTThQ==
+Message-ID: <sashiko-outbox-272475@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 09/25] ASoC: codecs: wsa884x: register the die
+ temperature as a thermal zone
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,51 +60,163 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[hotmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,hotmail.com,kernel.org];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 08:19:03 +0000
 
-On Wed, 16 Dec 2026 04:10:09 +0100,
-Stephan Lensky wrote:
-> 
-> max98390_hda_set_global_enable() records global_disable_time before it
-> clears GLOBAL_EN. The I2C write can take a while, and that time is
-> subtracted from the 50 ms that max98390_hda_set_speaker_enable() waits
-> before it clears AMP_EN, so AMP_EN can clear too early.
-> 
-> Record the time after the write. Keep recording it when the write fails,
-> since the amplifier may have turned off anyway, and waiting the full
-> delay is the safe choice.
-> 
-> Fixes: b5c234bbfa23 ("ALSA: hda: Add MAX98390 side codec driver")
-> Reported-by: sashiko-bot@kernel.org
-> Closes: https://lore.kernel.org/sashiko-outbox-259858@kernel.org
-> Signed-off-by: Stephan Lensky <linux@slensky.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: codecs: wsa884x: missing hw_init guard in
+  wsa884x_get_temp()
+- [Medium] ASoC: codecs: wsa884x: data race and TOCTOU on hw_init in
+  wsa884x_tz_get_temp()
+- [Medium] ASoC: codecs: wsa884x: enabling thermal zone wakes idle
+  codecs on resume
+- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
+  wsa884x_get_temp()
+--
 
-Applied to for-next branch.  Thanks.
+commit 5ab59b0b0afee537a11c71ddaf016319cb305c60
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
+ASoC: codecs: wsa884x: register the die temperature as a thermal zone
 
-Takashi
+This commit registers a tripless thermal zone for the WSA884x die
+temperature so in-kernel speaker protection can look it up by name, and
+updates wsa884x_get_temp() to return -EAGAIN when the PA is on with no
+cached reading.
+
+> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+> index 0409e7c5357f7..c69d9f9922003 100644
+> --- a/sound/soc/codecs/wsa884x.c
+> +++ b/sound/soc/codecs/wsa884x.c
+
+[ ... ]
+
+> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
+sa884x, long *temp)
+>  	if (wsa884x->pa_on) {
+>  		/*
+>  		 * Reading temperature is possible only when Power Amplifier is
+> -		 * off. Report last cached data.
+> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+>  		 */
+> +		if (!wsa884x->temperature)
+> +			return -EAGAIN;
+>  		*temp =3D wsa884x->temperature * 1000;
+>  		return 0;
+>  	}
+
+[Severity: Low]
+Can `!wsa884x->temperature` reject a valid cached reading of 0 degC?
+
+wsa884x_get_temp() accepts readings from WSA884X_LOW_TEMP_THRESHOLD (-10)
+to WSA884X_HIGH_TEMP_THRESHOLD (150) and stores them in wsa884x->temperatur=
+e.
+If the last reading before turning on the PA was 0 degC, subsequent reads
+while pa_on is set return -EAGAIN to hwmon and THERMAL_TEMP_INVALID
+(-ENODATA) to the thermal zone.  A separate validity flag or an out-of-range
+sentinel would avoid colliding with 0 degC.
+
+[ ... ]
+
+> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
+chip_info =3D {
+>  	.info	=3D wsa884x_hwmon_info,
+>  };
+> =20
+> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
+_mdeg)
+> +{
+> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
+> +	long mdeg;
+> +	int ret;
+> +
+> +	/*
+> +	 * OTP trims read back as zero until the codec is initialised. Report
+> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
+> +	 */
+> +	if (!wsa884x->hw_init) {
+> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Does placing the hw_init check only in wsa884x_tz_get_temp() leave hwmon
+reads unguarded before the codec attaches?
+
+The commit message says hwmon returns -EAGAIN until the codec is
+initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly.
+Reading temp1_input while hw_init is false bypasses this check and either
+returns -EINVAL from cache-only reads (d1 =3D=3D d2 =3D=3D 0) or calls
+pm_runtime_resume_and_get() -> wsa884x_runtime_resume(), clearing
+regcache_cache_only() and running regcache_sync() against an unattached
+slave.
+
+Moving the hw_init check into wsa884x_get_temp() and returning -EAGAIN would
+cover both hwmon and the thermal zone.
+
+> +
+> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
+
+[Severity: Medium]
+Is the unlocked read of wsa884x->hw_init in wsa884x_tz_get_temp() racing
+with SoundWire status transitions in wsa884x_update_status()?
+
+wsa884x_init() and wsa884x_update_status() update wsa884x->hw_init under
+slave->sdw_dev_lock, while wsa884x_tz_get_temp() reads it as a plain bool
+without synchronization or acquire/release ordering, and can race with an
+unattach before wsa884x_get_temp() runs:
+
+CPU0                              CPU1
+wsa884x_tz_get_temp()
+  if (!wsa884x->hw_init)
+                                  sdw_update_slave_status()
+                                    wsa884x_update_status(UNATTACHED)
+                                      wsa884x->hw_init =3D false;
+                                      regcache_cache_only(..., true);
+  wsa884x_get_temp()
+    pm_runtime_resume_and_get()   <-- regcache_sync() on unattached slave
+
+If the device is still runtime-active during the race, the cache-only reads
+leave d1 =3D=3D d2 =3D=3D 0 and return -EINVAL, which propagates out of
+wsa884x_tz_get_temp() to __thermal_zone_device_update() instead of
+THERMAL_TEMP_INVALID.  Note that wsa884x_update_status() cannot simply take
+wsa884x->sp_lock while wsa884x_get_temp() holds sp_lock across
+pm_runtime_resume_and_get(), because swrm_runtime_resume() calls
+sdw_handle_slave_status() -> sdw_update_slave_status() under
+slave->sdw_dev_lock, which would create an ABBA deadlock.
+
+[ ... ]
+
+> @@ -2194,6 +2233,38 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
+
+[ ... ]
+
+> +			thermal_zone_device_enable(tz);
+> +		}
+> +	}
+
+[Severity: Medium]
+Does calling thermal_zone_device_enable() cause every system resume to wake
+idle WSA884x codecs and the SoundWire controller?
+
+Enabling the zone sets tz->mode to THERMAL_DEVICE_ENABLED, so on every
+system resume thermal_pm_complete() -> thermal_zone_device_resume() calls
+__thermal_zone_device_update(tz, THERMAL_TZ_RESUME).  Because hw_init stays
+true across runtime and system suspend, idle codecs run wsa884x_get_temp()
+-> pm_runtime_resume_and_get(), waking each codec and the parent
+qcom-soundwire controller (keeping the bus powered for its 3000 ms
+autosuspend delay) only to discard the reading, and rapid re-suspend blocks
+in thermal_zone_pm_prepare() until those reads finish.
+
+Omitting thermal_zone_device_enable() avoids the resume wakeups while
+leaving thermal_zone_get_zone_by_name(), thermal_zone_get_temp(), and sysfs
+temp reads working.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
