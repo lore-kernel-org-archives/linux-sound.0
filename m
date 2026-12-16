@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437982;
-	b=n3/ldwdr0o9LZK0jqyKFtwkEQi7OkYqEzzZojhdlqQEFC7Ug/rQdqYP5xAY+yIMmhGLf
-	 oNtQZUaloRMOgghCmTYHhY8nX14SBx42d8v7/9PdFsx/u9OkSOkZa813p6KjyBtVYsRVG
-	 DNz4KsjWk6lqNf9o5s5yrREAurTLLVOLjx+LO0Et5hNlhpdEPw2KGuciuMKgroqovTiz1
-	 jLFIvahWRfGuQOY04LXy4w9emOvsXksmij0VqoshMZ2fGc04AZ7nqotVA+v2L3buEd8CJ
-	 1aexRIImMraEE7JTIlbcQ6MX3yDPgrxMPGmIGtmuvp0VsxTu3XS2tC8t7Ttse97k+FQ==
+	t=1797438047;
+	b=2Lg0to30YVG5k+9+wG6IcszxESRpBbaaoCIQ9wDhMK38JGeAWpAN50X3AJyBVJDQuh9+
+	 wpBiue8CWkT0EyOi2hS909SGEIw2jzeGNgUCsX9zpqxgHGBrXS/U4mExXj+1KmJIakHv9
+	 /RnuXy8PyQb6wgBqGyalBKfyF33qEujcKnRmtAzVtDYFOjNra9hZMM2rZO+gNgNqzWS4O
+	 LtMmINV0WnRNp+X0lIQ0LsTPNiEIcJtSAxk6UXIY8bE7WOAdJvDJDe0cw3rH2AMfzhAyM
+	 QkHZR+axc4kyTQjIQcy90WSiAmaqi9o6/mUv/i88nzF6VYKGlM3Bfuxqkp4FYfYKkJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438047;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Z1+b9z4vvxHVaNmKIXi7cGOG5sR0O1gzo1DY6GB/jHs=;
-	b=gYTAOPSv8JF5U/J22p2MlRxMlvMhRRDzCLQn6HyDCo+as+Pnc4TQK6ARm6XIGxQlFtgn
-	 HFahKItvg1hm4bu0cXcLT1VvoNMJDTAIQ/E09bWUMCKQXcIVz6+A4TZBQHXGOJa9AhQ8x
-	 D0cXDCj/HPgXRu7Q8ftdDeaorbe5+5iVCboUSy/LvDLVWigtY5f6Ib8dHqt3DkX4jN+7f
-	 fKcIv1APGwnSd1qV6rhYwJuKq/n791nNA4Tm50qDFgjy/EgXhsdNM7iit6V983DJHuu9c
-	 BECs4Z+tC++b3gu62Fwfd3rTquhMszXzz6+oxf4Qm/eI4A272KJ0H5si3zsv2TVA+fg==
+	bh=6se7gb8uOOjHYngLD+mIV8FFWeq7EP2RkYoFLlqwhu4=;
+	b=OtOMtJQrz9KyVYOKIKTERSbNRpNpaV9ursTaGfOX7EHtg3FH1M69THtOuFwIC+UTP1Bw
+	 cQ7Z0VaUblq3kCi88h5jiGkYCv+Se+olio81CY6tz57TBF5gfDO6lY4K/djT7dPKHBlDH
+	 WXDJrGO2xno/S5DR9S6K793mHjZ5f/DL7le96rvE8OrflLDMz8xHy1xv+LyYwkJX2HANR
+	 CE+6jvmCAXVZOukEH1YJkPkyqjDQmc3+TZqc8VfQlXBSgbVWqfyywuG/4och45cOqgN+U
+	 uUMDftpbog5VdwRssDS4Gul+0Q/dHZ8u4brbG79bEjMEPiO4YyxLak57q48FcG/tbLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsQPyiFQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ih2veQV/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79616606A31D;
-	Wed, 16 Dec 2026 16:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4006E606A31D;
+	Wed, 16 Dec 2026 16:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsQPyiFQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A151F01562;
-	Wed, 16 Dec 2026 16:19:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih2veQV/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCBC21F00936;
+	Wed, 16 Dec 2026 16:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437982;
-	bh=Z1+b9z4vvxHVaNmKIXi7cGOG5sR0O1gzo1DY6GB/jHs=;
+	s=k20260515; t=1797438047;
+	bh=6se7gb8uOOjHYngLD+mIV8FFWeq7EP2RkYoFLlqwhu4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VsQPyiFQDzwS7e3ygflRi8DWxvXhHs2UfaoDh6tw/lPW0Qx+nwf339zB86eKM7SKC
-	 tZzDCtN9JzPL2rmuAzv8t+/lqzou7+F8vjonss3+cG5QQiahDrKHixNBmOprCgNiAe
-	 uRaHrcD2KXREfHrcRIyd9JsR3pdRyINlYcBJ3JVVPI21V+NlSgqOuod1suNsip0AlN
-	 cgnqp4Go8suEPAAKLxirFYnVkAVtDktwiOlm2cFLDEvsvCxIutSsCGyMdLCb0qEotC
-	 W5VnVWxnF45vxUSffNFH/DA6FpoiKbOJRrlLGhU3lGKsHfVyh+zBQdHTRUcIYemqDC
-	 uuNOZWQuVfkTA==
-Message-ID: <sashiko-outbox-273453@kernel.org>
+	b=ih2veQV/LeOXzlJcGMowG5WfsGOM3cFgEd5fvZmeJv9kkJSTWUP9j2R1UZuV3EPrD
+	 QMk+FjUCKtI31BDX7wGZ5TrOyAMNpSBlXCbKpNO+ISgoKfsSFgReb6yR4cUWfgzfIu
+	 qxbBLW8hqXKI9wys+uOmPEGCfTnIRflNL9K6EA3x6/Fp452DEAX6FHCP1hHTJXoIRO
+	 V4+Nh4RWa2YveS8LLzZ2TWtv7ai9RqcjtEUbzUot99NSlSwUgj0JzDXx4NUe+MglzG
+	 hBKItHJqXmQVlF15I2Q6X6SxJEr90Eh2mIzi1Wu5P1ksCp4lvbi+jSTKxO2+2O1Ohd
+	 yHqCPMftgCVaA==
+Message-ID: <sashiko-outbox-273455@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/4] ASoC: simple-amplifier: Extract reusable gain
- range helpers
+Subject: Re: [PATCH v2 02/14] ASoC: mediatek: mt8192: Restore the AFE
+ registers after system sleep
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
- <faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
+In-Reply-To: <20261216-aries-audio-v2-2-1bfa21fab238@yahoo.com>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-2-1bfa21fab238@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,149 +61,170 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:19:41 +0000
+Date: Wed, 16 Dec 2026 16:20:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] ASoC: unchecked 32-bit overflow in
-  snd_soc_gain_ranges_parse() and TLV builder
-- [Low] ASoC: gain-ranges.h missing linux/device.h include
-- [Low] ASoC: gain-ranges.h defines large helpers and sort callback
-  static inline
-- [Low] ASoC: gain-ranges.h has unprefixed devm and undocumented alloc
-  lifetimes
-- [Low] ASoC: simple-amplifier: unused linux/minmax.h include left
-  behind
+- [High] ASoC: mt8192: suspend_late tears down AFE under unsuspended
+  streams
+- [High] ASoC: mediatek: mt8192: suspend_late races with
+  mt8192_afe_irq_handler()
+- [Medium] ASoC: mt8192: mt8192_afe_resume() omits volatile TDM and ASRC
+  regs
+- [Medium] ASoC: mediatek: mt8192: resume omits other volatile
+  hw_params/clock registers
+- [Low] ASoC: mt8192: mt8192_afe_resume() reprograms stale closed memif
+  addrs
+- [Low] ASoC: mediatek: mt8192_afe_resume() rewrites memif DMA regs
+  after AFE_ON
 --
 
-commit 30e73de779ba2310b70681dd4cc975bb1fb9ab2c
-Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+commit c6e4f728cb09daeb9e108b20c48b13049b0dc7a6
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-ASoC: simple-amplifier: Extract reusable gain range helpers
+ASoC: mediatek: mt8192: Restore the AFE registers after system sleep
 
-This commit moves the gain-ranges parsing, control value mapping, and
-TLV allocation helpers out of simple-amplifier.c into a new
-sound/soc/codecs/gain-ranges.h header so they can be shared with
-audio-iio-aux.
+This commit adds late system sleep PM callbacks to the MT8192 AFE driver to
+force runtime suspend and resume across system sleep, and rewrites the
+memory interface DMA buffer addresses on resume.
 
-> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-range=
-s.h
-> new file mode 100644
-> index 0000000000000..c16909d59f55b
-> --- /dev/null
-> +++ b/sound/soc/codecs/gain-ranges.h
-> @@ -0,0 +1,226 @@
-
-[ ... ]
-
-> +#include <linux/bug.h>
-> +#include <linux/errno.h>
-> +#include <linux/math.h>
-> +#include <linux/minmax.h>
-> +#include <linux/of.h>
-> +#include <linux/slab.h>
-> +#include <linux/sort.h>
-> +#include <linux/types.h>
-> +#include <sound/tlv.h>
-
-[Severity: Low]
-Is linux/device.h missing from this include list?
-
-snd_soc_gain_ranges_parse() dereferences dev->of_node and calls
-devm_kzalloc_objs(), neither of which is provided by the headers included
-here.  Including gain-ranges.h standalone or before linux/device.h will
-fail to compile.
-
-[ ... ]
-
-> +static inline int snd_soc_gain_range_cmp(const void *a, const void *b)
+> diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/media=
+tek/mt8192/mt8192-afe-pcm.c
+> index d8d75b0b8bdcf..ac3d719e62e61 100644
+> --- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+> +++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+> @@ -2322,7 +2322,37 @@ static const struct of_device_id mt8192_afe_pcm_dt=
+_match[] =3D {
+>  };
+>  MODULE_DEVICE_TABLE(of, mt8192_afe_pcm_dt_match);
+> =20
+> +static int mt8192_afe_resume(struct device *dev)
 > +{
-> +	const struct snd_soc_gain_range *ra =3D a, *rb =3D b;
+> +	struct mtk_base_afe *afe =3D dev_get_drvdata(dev);
+> +	int i, ret;
 > +
-> +	/* Ranges a and b don't overlap. This has been already checked */
-> +	return ra->min.gain_db - rb->max.gain_db;
-> +}
+> +	ret =3D pm_runtime_force_resume(dev);
+> +	if (ret || pm_runtime_status_suspended(dev))
+> +		return ret;
+> +
+> +	/*
+> +	 * The cache restored the memory interfaces, except their volatile
+> +	 * end address registers. A suspended stream is only prepared again,
+> +	 * so write the buffer addresses of the open streams back here.
+> +	 */
+> +	for (i =3D 0; i < afe->memif_size; i++) {
+> +		struct mtk_base_afe_memif *memif =3D &afe->memif[i];
+> +
+> +		if (!memif->substream || !memif->dma_bytes)
+> +			continue;
 
 [Severity: Low]
-Should these helpers live in a shared .c file rather than as static inline
-functions in a header?
+Can this check ever skip a closed or freed memory interface on MT8192?
 
-snd_soc_gain_range_cmp() is passed by pointer to sort(), so the compiler
-cannot inline it and emits a separate copy in each translation unit.
-snd_soc_gain_ranges_parse() and snd_soc_gain_ranges_alloc_tlv() are also
-cold probe-time helpers that get duplicated in every including module; a
-small helper module (like adau-utils or wcd-common) would avoid the
-duplication and keep the internal parsing helpers private.
+mt8192_afe_pcm_dev_probe() sets const_irq =3D 1 on every memif, so
+mtk_afe_fe_shutdown() skips clearing memif->substream, and
+mtk_afe_fe_hw_free() never clears memif->dma_bytes.  Once a memif has run
+hw_params() once, both fields stay non-zero indefinitely, so every later
+active resume reprograms stale, potentially freed DMA buffer addresses into
+inactive memif registers.
 
-[ ... ]
-
-> +static inline int snd_soc_gain_ranges_parse(struct device *dev,
-> +					    struct snd_soc_gain_ranges *ranges,
-> +					    const char *ranges_property,
-> +					    unsigned int max_io_val,
-> +					    unsigned int *kctrl_max,
-> +					    unsigned int *kctrl_val)
-> +{
-
-[ ... ]
-
-> +	ranges->tab_ranges =3D devm_kzalloc_objs(dev, *ranges->tab_ranges,
-> +					       ranges->nb_ranges);
-> +	if (!ranges->tab_ranges)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Should snd_soc_gain_ranges_parse() carry a devm_ prefix and document its
-allocation lifetimes?
-
-It allocates ranges->tab_ranges with devm_kzalloc_objs() (and leaves
-ranges->tab_ranges and ranges->nb_ranges populated on later loop errors),
-whereas snd_soc_gain_ranges_alloc_tlv() uses unmanaged kzalloc_objs() that
-callers must kfree().  Using a devm_ prefix and brief kernel-doc comments
-would make that ownership asymmetry clear to future callers.
-
-[ ... ]
-
-> +		range->nb_points =3D abs_diff(range->min.io_val, range->max.io_val) + =
-1;
-> +		*kctrl_max +=3D range->nb_points;
+> +
+> +		ret =3D mtk_memif_set_addr(afe, i, memif->dma_area,
+> +					 memif->dma_addr, memif->dma_bytes);
+> +		if (ret)
+> +			return ret;
 > +	}
-> +	*kctrl_max -=3D 1;
+
+[Severity: Low]
+Does calling mtk_memif_set_addr() after pm_runtime_force_resume() rewrite
+DMA base and end registers while memif channels are already running?
+
+Because mt8192_mt6359_pm_ops omits .suspend and .freeze, active per-memif
+enable bits in AFE_DAC_CON0 are not cleared before suspend_late, and
+mt8192_afe_runtime_suspend() only clears AFE_ON.  If suspend aborts before
+MT8192_POWER_DOMAIN_AUDIO powers off, mt8192_afe_runtime_resume() sets
+AFE_ON while those per-memif bits are still set, restarting DMA before
+mtk_memif_set_addr() writes the address registers and risking DMA glitches.
 
 [Severity: Medium]
-Can range->nb_points and *kctrl_max overflow 32-bit unsigned arithmetic
-here?
+Are volatile TDM and CONNSYS I2S ASRC registers lost across system sleep
+when streams are only prepared on resume?
 
-For a full 32-bit range (such as 0 to UINT_MAX), abs_diff(...) + 1 wraps
-range->nb_points to 0 and *kctrl_max -=3D 1 underflows to UINT_MAX.
-snd_soc_gain_ranges_to_value() then hits WARN(1) on every lookup, and
-snd_soc_gain_ranges_alloc_tlv() emits corrupted non-monotonic DB_RANGE
-TLV bounds.
+mt8192_is_volatile_reg() marks AUDIO_TOP_CON3 and AFE_ASRC_2CH_CON2 through
+AFE_ASRC_2CH_CON5 volatile, so regcache_sync() skips them.  BCK_INVERSE in
+AUDIO_TOP_CON3 is only written in mtk_dai_tdm_hw_params(), and the ASRC
+rate and calibration settings are only written in
+mtk_dai_connsys_i2s_hw_params(), leaving TDM polarity and CONNSYS I2S ASRC
+configuration at power-on defaults after resume and corrupting audio on
+those paths.
 
-Because snd_soc_gain_check_new_range() only rejects overlapping gain_db
-ranges, multiple large ranges can also overflow *kctrl_max +=3D
-range->nb_points and the TLV index accumulator, or exceed INT_MAX and
-wrap uinfo->value.integer.max negative on 32-bit architectures.  Checking
-the point count and cumulative sum for overflow (and bounding *kctrl_max
-to INT_MAX) would prevent this.
+[Severity: Medium]
+Does mt8192_afe_resume() also leave volatile clock gate and APLL tuner
+registers unconfigured after MT8192_POWER_DOMAIN_AUDIO powers off?
 
-> diff --git a/sound/soc/codecs/simple-amplifier.c b/sound/soc/codecs/simpl=
-e-amplifier.c
-> index 0df04c6cf3865..f5969df728e83 100644
-> --- a/sound/soc/codecs/simple-amplifier.c
-> +++ b/sound/soc/codecs/simple-amplifier.c
-> @@ -12,15 +12,14 @@
->  #include <linux/bitmap.h>
->  #include <linux/bits.h>
->  #include <linux/gpio/consumer.h>
-> -#include <linux/math.h>
->  #include <linux/minmax.h>
->  #include <linux/module.h>
+AUDIO_TOP_CON0 through AUDIO_TOP_CON2 and AFE_APLL1_TUNER_CFG /
+AFE_APLL2_TUNER_CFG are marked volatile and skipped by regcache_sync().  On
+mt8192-mt6359-rt1015-rt5682.c, where BE links set ignore_suspend and
+.suspend/.resume are omitted, active DAPM clock and APLL supplies remain
+enabled across sleep, so CCF does not re-enable gates with a non-zero
+enable count and APLL tuners are never reprogrammed, alongside the volatile
+TDM and CONNSYS I2S registers written only in hw_params().
 
-[Severity: Low]
-Can linux/minmax.h be dropped here as well?  swap() was its only user in
-simple-amplifier.c and has moved to gain-ranges.h.
+> +
+> +	return 0;
+> +}
+> +
+>  static const struct dev_pm_ops mt8192_afe_pm_ops =3D {
+> +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, mt8192_afe_resume)
+>  	RUNTIME_PM_OPS(mt8192_afe_runtime_suspend,
+>  		       mt8192_afe_runtime_resume, NULL)
+>  };
+
+[Severity: High]
+Can pm_runtime_force_suspend() tear down the AFE underneath still-running
+PCM streams during normal system sleep?
+
+soc_new_pcm() sets pcm->no_device_suspend =3D true, so streams are only
+suspended if the machine driver hooks snd_soc_suspend().  The only in-tree
+MT8192 machine driver, mt8192-mt6359-rt1015-rt5682.c, only wires .poweroff
+and .restore in mt8192_mt6359_pm_ops, omitting .suspend, .resume, .freeze,
+and .thaw.
+
+During normal suspend or freeze with an active stream, suspend_late stops
+the AFE while streams stay in SNDRV_PCM_STATE_RUNNING.  On resume, volatile
+AFE_DAC_CON0 memif enables, AFE_IRQ_MCU_CON0, AFE_IRQ_MCU_EN, and APLL
+tuner registers are skipped by regcache_sync(), and because snd_soc_resume()
+never runs, those streams are never re-prepared or re-triggered and remain
+permanently stalled.
+
+[Severity: High]
+Can suspend_late race with mt8192_afe_irq_handler() while active streams
+and interrupts are still enabled?
+
+dpm_suspend_late() runs before dpm_suspend_noirq() calls
+suspend_device_irqs(), and on mt8192-mt6359-rt1015-rt5682.c active streams
+and AFE interrupts are still live because .suspend and .freeze are omitted.
+mt8192_afe_runtime_suspend() switches afe->regmap to cache-only mode and
+disables clocks without disabling AFE_IRQ_MCU_CON0 or synchronizing the IRQ:
+
+CPU0                                  CPU1 (<hardirq>)
+dpm_suspend_late()
+  pm_runtime_force_suspend()
+    mt8192_afe_runtime_suspend()
+      regcache_cache_only(..., true)
+                                      mt8192_afe_irq_handler()
+                                        regmap_read(AFE_IRQ_MCU_EN)
+                                        regmap_read(AFE_IRQ_MCU_STATUS)
+                                          <-- -EBUSY, uninit mcu_en/status
+                                        regmap_write(AFE_IRQ_MCU_CLR, ...)
+
+Because AFE_IRQ_MCU_EN and AFE_IRQ_MCU_STATUS are volatile, regmap_read()
+returns -EBUSY without initializing mcu_en or status, so status_mcu is
+computed from uninitialized stack memory and written to AFE_IRQ_MCU_CLR.
+If the IRQ instead enters snd_pcm_period_elapsed() across the cache-only
+transition, mtk_afe_pcm_pointer() fails to read the volatile current
+pointer and reports frame 0, corrupting stream position or causing XRUNs.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
-t.chleroy@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-aries-audi=
+o-v2-0-1bfa21fab238@yahoo.com?part=3D2
