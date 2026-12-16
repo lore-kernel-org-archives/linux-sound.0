@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430195;
-	b=IuNkC7NT3ZTS+LCz7YtzyUS6ab4eP0T+nCEGTZIEmRz71EW6+nyzz8vyG7+Iret03bK0
-	 NqnOXED36EgJmQFzSFnQCyU9upcNvORd5sBBcYz+/kteAjStBztlbZeuQQWtyTfGdKqGP
-	 wzB47wjE5rYevaxnpt4zgOH1O3GUTDxgzEnNb4bMSpfH+OCqWIglpMCHOhuL83uRQ3x0R
-	 FHrN1qjCnCfRFE7dD1rGc1LYBO1VsJIHZlcmB6XRcHl0zRYxDAaqKN4jZK8O1rZDlymlW
-	 5/d7BIdnRwCok4M8yB8IhOTsBJTAgfpc4j1moCd3XdxFuSDu9/T0RQ+N4dX/hbDRqsw==
+	t=1797430330;
+	b=fz5ob5NdJc9GCtkBQuwgiv53gvxUU/UNDuWV3FT+sj8wcSRezO0aYAukNLso5RnfJRI8
+	 yQush1giyuQBg5LbcuN0nXMpu2WKk4JtFox/x4dQ+4slz5jMKJ3l90gxXe06BLPkG4wcg
+	 3XOO6cuzVxA41nHDIBJOw9kNjfRfOxCl8yxF8HF9Ro5h7CoVs8/RLs6T7l9lhgE8RW48P
+	 NnV4kkNXbGO10iGbd49siMb0HMFxqx7+v+NSzr4U3fm6RCN3GrZyM+gMv9H6bdt0jb+ts
+	 8YC2B9n/1EUbQwPAFzv7oyXOK0YYuRy6uw0gIHY11TMInxzI1v3fHZOLqIDRJ+Y0sOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430195;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IzYhyqtZ6rChfhMk8WBgwjPaZzd9S5w3HKXXfUMZyzc=;
-	b=UkBZ3odieEcTCqiLPbo5k41IH8VTCx+lhcRaZdJrEHCNGawLqVnbYL27qhR24xlyASmT
-	 U5LEH5N2Qyoa/TgiOI1fcLuNe/EtK+tX7J9AoJMpjfOS3ZWzWzcxaOcUmZ5Xo8tE+8yV3
-	 XEYXOHbxuOoyj8qTv3QYu8426BvMX4cS+cw3wIhQkxNvQZatZNb00sF/Ezbgz8DkCNAd9
-	 72fWSVt8BD+3KLmhwnamlWYbiLldG9hKl0J5/B5YUGiiksFVCg11deY5QzjtzRNsBismm
-	 VmvbVbvjYyP765xhAhcPnjvQBSclIIYg3HShVI4RpJ5ej8787ajaQZqubrCeHPpYIZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+	b=qQV2tuqHUn/gw2sGN6cBNiSKJH1YdflcGQ1u/I9ZDO9eVLXnt1zMAS29QzmsL1/7CMRe
+	 /KUI2lLb9Nwdfc9bYZ3KTxJmWtDshc/ZYNLJMl7tI2pcgv4zOSCiPWLCXTONHWkOrOQBY
+	 HrmHTASFz04QLyqEuMmg092gHG+wM8hTAbKCnpnI5faY8nGo8qdz89LJs9AegGTecWKrS
+	 2YckFhpvoaD8QvGAaiVeTHK5AZDM4tCDr+dg632KI0gvSw2/NBPGz2YYqFU43UIkvwElu
+	 ClyHrgyaqsGiSKfeLHB60XXaPNiLl9lIAl+6EzB6aPfiWicv/9y6FphCqjCJ/YSIGUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1m3Tsj1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hs8xfuu3;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04661606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:09:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29286606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29286606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1m3Tsj1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C3F1F00936;
-	Wed, 16 Dec 2026 14:09:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430194;
-	bh=IzYhyqtZ6rChfhMk8WBgwjPaZzd9S5w3HKXXfUMZyzc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S1m3Tsj1jGd18dCv/C6ceSUZbtYkTY4rTAaPsgJQqrCSnaBhIoAbMl+xWMLqxAHoR
-	 oTVaHZNO6cmoq0xN31zuPEGG1u3Xj6Ttd5Vh8ff+fuGhwKDYJ5mRRTRVc6HnW5uRZa
-	 oVUHzFb56URT2RRmj3p3NSFs1UXQLzoVt5uoezg3LyKbc8B+Okt3zmfkcnIriKnVCd
-	 X8C9L6WJ+7Q/aeWlSiJatcse0FFVgGu2upy+gkwhEJUUbh0ebt6rvAXvXKJLoP8ZF5
-	 9HulyfS5AIvcv5cfcfjmQw5GY3cfU8778+cPchTA8Dn00TFjI7pZK0vkhmH1Phyr++
-	 xPeWMigdD/L/g==
-Message-ID: <sashiko-outbox-273165@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: Intel: cht_bsw_max98090_ti: Disable MCLK on card
- registration failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minwoo Choi" <binast.c@proton.me>
-Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
-In-Reply-To: <jdmrsOjLvpn3f6qtRogczuseMg-d4tr1Fn-5svTUSF3WNXWY7JtFydSm6sZ4mhesf_bSkmiUBRzqUny13lvq8tae8dcEIwoHkGZb22Wx1ss=@proton.me>
-References: <jdmrsOjLvpn3f6qtRogczuseMg-d4tr1Fn-5svTUSF3WNXWY7JtFydSm6sZ4mhesf_bSkmiUBRzqUny13lvq8tae8dcEIwoHkGZb22Wx1ss=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hs8xfuu3
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eb32d2d94bso226560f8f.1
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 06:12:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797430328; x=1798035128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=hs8xfuu3raw59fRx4VRf+igajSPIm/P/DsTPzMzG7Mhw3V/7jUVSN4id0e1VYqIrsg
+         KxJnPotJMuXrGm84p2PCIOv1dRi4Zwt90eCrEJ/prsrMfm3nVRsKVqmnH/Zq0Tz6IfAV
+         7cAZC08+BGf7p/rQnSVhfhlvYpPHoQKwQwX8LhloMocJBp3Z1Ba3arxPwXD6fi2hMsU2
+         s7qlT30wcLYEpPn4oAP5uY8QPkyQovb1lsBw+OZHyWlRewKaopwrocoUVOSJ9nyrd2nb
+         Q6wDZUfsiRSdiZDLS99oe1ZpdnO77ApDfcgVw6MvdcMj+xV8IsROEIl91VHgQV2+o7f4
+         Ghww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430328; x=1798035128;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=vv8qaBmKIPX7yftRV6A7pW0sMeOY/tigP7OBuwyoufA+HYcgIYsiio34BJMVH2xfov
+         G/6EJacrRqqSfL+g69sIlUPSY6hdVL3LxCu3t35oXGRkGG1qhIi7A0/NCs/VSujDG2Tv
+         ZBUz0V7tqhIODTr/vW8lXfy5p1j/VqsNwtHg2EqB7hLrweFCVxv9g9zTyrpEDpUiaQtV
+         hP5pyFrydrwfqZHm+4kcnCCjgUEz4z2NyW06DaE0f9kiu4sdm5k5mnOYSypRxNBUE78a
+         SwK1ipM2XnOuQTOktQJ+AUG02y7ZOONgSSqm+kmkS28KPd0wur02yoCVFPpTf5gQ9cUy
+         RnAg==
+X-Forwarded-Encrypted: i=1; AL+hErGV8DrO78hUG9PTgsjXfBfkUqyNtqQldzZrfchlPe/es29Vy5h9gok9l00QJtN8ZlweiIuz71Fh34Hfkw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkTOMhbTXCK2lOfybOKr57P+jEqlvEv0hlB0QVNDFRkYdGPUdm
+	wRapPaBqYNxKImZEH0MHpgnwwhDw6tULVaYLYw22fwA8e+Yf3tjHYFz5njP7CzUzcKo=
+X-Gm-Gg: AZFdTZeT2clr3hAb0Z1zTG1U1AeS2Z/7H2Stqqcb4MoY3Otvo+66+Sa/9hlUZM6q1Ky
+	u7dq7oYExgUmgLhzHPHbF9Byh3ANfpFyPDj2Oc+NCe41ML3K6tFKhGPCYxjs75JnGBfD9l9WTYW
+	5JlajBx8H4TquZOXwTYJbC49i1DkF8fO16e8Tnd0N1TCCQ3L9t3pKs8WCZdk2wi26Jwms9wUE+g
+	c170hAeSGp8Yr4VN9B9ncUfes0wdBNiCe6MHIAlm5tNYr4mwkzBAJ/HcOyk+JgZ3cjDiFdh0rqm
+	i/t04FOWVELlpbj7wjulza4u3GUS8FJO6Ql08w+GfcecMEOTQqkTe8Qju+M4yWKtILc9afGACHH
+	G9QO03ruzFPLMVJlln+/trxnBY90YdK2dWXcpxSHRChql60XPkFKduIy2OGpSCT/U8jS4BL2Zeg
+	epoPx349YXf787r6eB19rOeY3C4LLlS+E8ptrBuIxxPm8QjSrKbVURZDxemMfeoRTRGLP0zhXLD
+	WquMJhYQRiLg4fnNj34/9Tzk8CDj7Z4J+X2+7tZdGVTiP4uK5nXW/8G09gGJvfykWhVZRXGlLud
+	YIZNIFrRrdryar3rkRZtQ6KWUEU0MY8wsf4tfSwZiITcZ36FiMLfQJQjc0oPeO7UwDGddNQuUw=
+	=
+X-Received: by 2002:a05:6000:220a:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4eb65e7b678mr1048156f8f.44.1797430328585;
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Received: from [192.168.3.100] ([151.42.79.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm6143076f8f.8.2026.12.16.06.12.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Message-ID: <57d9c35a-bad8-4943-9aba-54d9a2eed65b@baylibre.com>
+Date: Wed, 16 Dec 2026 15:12:07 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,49 +92,42 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:09:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/7] ASoC: meson: gx: add base support for I2S audio
+ input
+Content-Language: en-US
+To: Mark Brown <broonie@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
+ <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
+From: Valerio Setti <vsetti@baylibre.com>
+In-Reply-To: <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: Intel: use devm_clk_get_enabled() instead of manual MCLK
-  cleanup
---
+On 12/16/26 1:03 PM, Mark Brown wrote:
+> On Wed, Dec 16, 2026 at 12:16:18PM +0100, Valerio Setti wrote:
+>> This series is the 2nd part of the initial RFC [1] proposed to add audio
+>> input support to the Meson GX SoCs. After the AIU reshaping series [2] that
+>> has recently been merged, this one adds the audio input path itself.
+> 
+> This doesn't apply against current code, please check and resend.
 
-commit 48b7525a874b315fa0196e793721cbb58bfe2b5d
-Author: Minwoo Choi <binast.c@proton.me>
+Oh, I'm really sorry, I didn't noticed that you already applied the 
+series to 'for-7.5' branch.
+I will update the series and just send the difference.
+Thanks for the notification.
 
-ASoC: Intel: cht_bsw_max98090_ti: Disable MCLK on card registration failure
+-- 
+Valerio
 
-This patch disables and unprepares drv->mclk in snd_cht_mc_probe() when
-devm_snd_soc_register_card() fails on boards with QUIRK_PMC_PLT_CLK_0.
-
-> diff --git a/sound/soc/intel/boards/cht_bsw_max98090_ti.c b/sound/soc/int=
-el/boards/cht_bsw_max98090_ti.c
-> index 0a4d3e3c5e90e..6efd566b0f641 100644
-> --- a/sound/soc/intel/boards/cht_bsw_max98090_ti.c
-> +++ b/sound/soc/intel/boards/cht_bsw_max98090_ti.c
-> @@ -612,6 +612,8 @@ static int snd_cht_mc_probe(struct platform_device *p=
-dev)
->  	if (ret_val) {
->  		dev_err(dev,
->  			"snd_soc_register_card failed %d\n", ret_val);
-> +		if (drv->quirks & QUIRK_PMC_PLT_CLK_0)
-> +			clk_disable_unprepare(drv->mclk);
->  		return ret_val;
->  	}
->  	platform_set_drvdata(pdev, &snd_soc_card_cht);
-
-[Severity: Low]
-Could snd_cht_mc_probe() use devm_clk_get_enabled() for
-QUIRK_PMC_PLT_CLK_0 instead of manual clk_prepare_enable() and
-clk_disable_unprepare() calls?
-
-Using devm_clk_get_enabled() handles both probe failure and unbind
-automatically, allowing snd_cht_mc_remove() to be dropped.  It also
-fixes the teardown order on unbind: snd_cht_mc_remove() currently
-disables drv->mclk before devres runs snd_soc_unregister_card().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/jdmrsOjLvpn3f6qtRog=
-czuseMg-d4tr1Fn-5svTUSF3WNXWY7JtFydSm6sZ4mhesf_bSkmiUBRzqUny13lvq8tae8dcEIw=
-oHkGZb22Wx1ss=3D@proton.me?part=3D1
