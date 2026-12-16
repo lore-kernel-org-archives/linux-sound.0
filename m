@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438077;
-	b=HiNd1Ko9YBRSIYUNAugXj+70GsK63EbSLvHjsLzTl9rZqDcOjmkUWVG9kB44ymv0ILNb
-	 gMKGEs71t/NnsdqkiKdQlilFj6Luf+fLz8HcOZeO7Te2yicu5lEfkz9nQPBPy84RquOyd
-	 K+MgekhCCA81hbPPcRD7OFO1A7+iWBD5UA6I0rYkxXsYmPRIBsNPHYpJ19kMEQdBbHW0s
-	 mAx1x3BLCGQ6msgF5cx7PmXPP1yc0BvU/wQe4B05XPYALHcg3SjUPHAMj6HCJOygk2wuX
-	 oazemAeJlBUk2Qene8G3j+YArlgjlCsrZmAg1UC3yxnRyuvGXYHdcektaw15TktE4tw==
+	t=1797438169;
+	b=lJMb60o1Pfc4NAMdCHBKc0PTdqlpZXNdmPa1d1vdfosjUACJ8tYEs7rAErVE94reoIEb
+	 8PcaaV4w8+saVd+CGgOg+IpQvA7fltmXfcAmvGvthMsHkOmw3g7UIP8ITtBhWTIXmBcP2
+	 0lWNlEoZmk1/fQUCd1CzsrcjYylm3l/8NwZxJkYv5JHqemVJ+tHPzbysD+pLWKBh5dkqd
+	 bHgIHlh+AzYV6vqWf18Pq/5DMLTq9aDrrrIu+14HWHvZ2BF1hSAfcB0FYyjl1UvhOWUs7
+	 KPUIT8CShF37bSo4oEZYlJKYsa6WeUmm0PpHGAYBdN/AaaE/kl5uQbng8SJrq3Lj6eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438077;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=;
-	b=K/VCSXXoLD3YWSPSS9gChWg3DisVeMjIIVl5qpTCEewAr0GwDFO+C7mfecdkxQWzvb25
-	 5OhdsxWP5id1J0WpNJ2c5ELfGAmssI2eoqKAQpQYdN/cKDwjY9W5CRUKE7uRI+6b7Mppi
-	 YrwG9dTRSLPMhINCP4VoXft60s+YH/o7EG1GKp7Gxv4uIxr0YaZIqzqxTyLjEpQZpl7/4
-	 wYGGwswMn92dwpD7tQi+jR6d7+oWLOP69qrzRfKBHhkJDz4LDqlVBACK0a9gVBlO7dYrw
-	 YErPvJVLI/Ht2hyIphGKQlUcan731YZ+GLJ6KWyNEamt2ppd6LdJW2jYXsGS6TQEaGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438169;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xjDS1EXVF8eZV6Z2s0EeQF7kA2qkEZ9ktXIJhhgydbc=;
+	b=FPM44u4v1Dtqk5zLIShoK6DMOuOzEXc8GD/mXY3PLA8h1PK2I1AO4l1FECXeyDrn+5yV
+	 MYrXt9aqAuZL6gdaol0E6AXxwJYRPuVz9vq7plKgowPTDe9BttRYc9n6a2eXIC5FNUnSh
+	 acEsyTs6f6KmBJb1WS7pLF4uCIQei7kfVbJiVrl8Dm3W57ppm/n+3s2eyppXowjRsg0or
+	 7CQnv6ighaXdr17M6uanQts93t1WRyXl0IruHOobbAhnkzKFZ20OK6hwSz9pseuKLUy+q
+	 tRLaLRZ+tdz3rpBcEL+zxSHRdrDaFk+V4I6dscu09aO3v/Xjwr6g6gDJRQPqRkdRYuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.226
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.226])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ghfu2EsK;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDB1606A331
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 16:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDB1606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id drjcxKYZT8Rljdrjcxxt66; Wed, 16 Dec 2026 16:20:08 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=b7UncdGx c=1 sm=1 tr=0 ts=6b22ba38
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=KC6JrDkLZIO7BTRTntEA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id F080FA25;
-	Wed, 16 Dec 2026 16:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797438008;
-	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=; h=From:To:Subject;
-	b=NkONdRo1JQrya8zlpKpSjzFH040QBxUwbziW9LKfVSUDj6i7qJ6CcdlZMEEtQqkdf
-	 EyU7hlhPjXXg3NdUbNUD5NWpUGnfCG4jZe0m6cLixk+edNcUXN8WfPASHvoKS/voya
-	 PSf3oPs7QVhxKqwCgLpUa+sbqMYzs9kqc0n81nZUFRUR3pr6VTjBzddlKCGoIlDSfD
-	 hnB/c8TBFerfRTEaEePXVuG//A5KUJieY8cDBeu1AP4A+/MLVxOObeaCt+CQzAnR1G
-	 I0CGIUvDnrany2pgAyFUwAqWOg8DxRPdOjNZVOdzEDx3SC6GBLXo6gQNUHgSKVwBky
-	 Sh1GO4IfyB9vw==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: codecs: wcd937x: keep the SoundWire port switch state per channel
-Date: Wed, 16 Dec 2026 17:19:51 +0100
-Message-ID: <20261216161951.3631257-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C140606A31D;
+	Wed, 16 Dec 2026 16:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C140606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ghfu2EsK
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 7E3475340237;
+	Wed, 16 Dec 2026 17:22:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797438159;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=xjDS1EXVF8eZV6Z2s0EeQF7kA2qkEZ9ktXIJhhgydbc=;
+	b=ghfu2EsKPYm0uaO0hwJ6DEI8ctizPSAh62NU98o9yE+g+RG9fY4aWCKb63/1wiSyHcgRMb
+	4HARrwzVBA1szzupz0wjnWHsZJUjcRzC9pv4gyEZmQzzhz9yO3izarBt9rFOaFUjgZHaeg
+	pVWp3DvCNm6qQl2zjkRJJZiJIPCbb3g=
+Message-ID: <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+Date: Wed, 16 Dec 2026 17:22:39 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -78,160 +60,488 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfHQHHSDCoH0Wmv/C4MR+ozGYLVCAG5easLvt2NXYETLl6JPHN0NjncSFlf5ZveWqtvfQv/cYdRgEFx01Nk2DujXhWKMtiF89gmfHgDuZ5bGzoG3VDtii
- 6nzeSqE2Yu+0bU+HdjLJWS2H4u2rAb88ByzBga470QZB37ZdYOa504YALo+AIQm0wcYTujQ/eY+S+K9WF5hD69l99GH9dJcnjtWp4EMwuMRF/BqeCuo2KKqQ
- huPwaN56dpoI4cG3MdTouaqvcw/BvhRMRtd+j1oAiK35aiqUGTE4c9jAf/TPKYwqjI9IVAsNFd2WC0uzfuzRTY1CGusD0+z02nVirwk7DBJBpgI/mfdLftmt
- J+moSvc1/FTFESHNkJXaPI//tb+In/8VLw/3smEYDVnCQonENosV/dY7eesR1TJQZqF0E9nmDoTsTXr8HowH28mOcnuDxcnE3kKxerAkEYoX47+AsY4=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+To: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ bui duc phuc <phucduc.bui@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+ Stephan Gerhold <stephan@gerhold.net>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The "HPHL/HPHR", "ADCn" and "DMICn" switches are channels of shared
-SoundWire ports, but wcd937x_get_swr_port() reports a per-port flag.
-Once one channel of a port is switched on, its sibling reads back as on
-too:
+On 16/12/2026 17:02, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> The TFA9873 and TFA9874 are of the same family as the TFA9865 and share
+> its control registers, but have no fixed initialization sequence. The
+> revision specific settings of the NXP driver are written with the keys
+> open, and the board settings (TDM slot setup, boost and protection) come
+> from the NXP container file: the bitfield writes of the device at the
+> I2C address and of its "speaker" profile.
+> 
+> The container holds the board tuning of the amplifiers and is shipped
+> with the vendor software of the device. Its format isn't documented, so
+> only the bitfield write lists are read from it, each offset checked
+> against the file. A board can name its own file with firmware-name.
+> 
+> The amplifiers of a board can share a reset line, so write all of them
+> each time the amplifier powers up and don't cache the registers.
+> 
+> Speaker protection runs on a DSP outside of the amplifier and isn't
+> supported. Unlike the TFA9894 of the TFA2 driver RFC [1], these chips
+> have no CoolFlux DSP to bypass, and they use the TFA9865 control
+> registers, so they are added here.
+> 
+> [1] https://lore.kernel.org/all/20260802-tfa98xx-upstream-v1-0-4dd55cdd658a@ixit.cz/
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>   sound/soc/codecs/Kconfig   |  13 +-
+>   sound/soc/codecs/tfa9865.c | 456 ++++++++++++++++++++++++++++++++++++++++++++-
+>   2 files changed, 459 insertions(+), 10 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+> index 14cfa00e6b58..fbd6e9b57b98 100644
+> --- a/sound/soc/codecs/Kconfig
+> +++ b/sound/soc/codecs/Kconfig
+> @@ -2382,14 +2382,17 @@ config SND_SOC_TDA7419
+>   	select REGMAP_I2C
+>   
+>   config SND_SOC_TFA9865
+> -	tristate "NXP/Goodix TFA9865 amplifier"
+> +	tristate "NXP/Goodix TFA9865, TFA9873 and TFA9874 amplifiers"
+>   	depends on I2C
+>   	select REGMAP_I2C
+> +	select FW_LOADER
+>   	help
+> -	  Enable support for the NXP (now Goodix) TFA9865 mono class-D
+> -	  speaker amplifier with boost converter. The amplifier has no DSP,
+> -	  speaker protection is left to the host. The driver supports the
+> -	  B0 revision of the chip with 32-bit I2S slots.
+> +	  Enable support for the NXP (now Goodix) TFA9865, TFA9873 and
+> +	  TFA9874 mono class-D speaker amplifiers with boost converter. The
+> +	  amplifiers have no DSP, speaker protection is left to the host.
+> +	  The driver supports the B0 revision of the TFA9865 with 32-bit I2S
+> +	  slots. The TFA9873 and TFA9874 board settings are loaded from an
+> +	  NXP container file (tfa98xx.cnt by default).
+>   
+>   	  To compile this driver as a module, choose M here: the module
+>   	  will be called snd-soc-tfa9865.
+> diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
+> index 37d51769a9a6..70da15646744 100644
+> --- a/sound/soc/codecs/tfa9865.c
+> +++ b/sound/soc/codecs/tfa9865.c
+> @@ -1,23 +1,34 @@
+>   // SPDX-License-Identifier: GPL-2.0-only
+>   /*
+> - * Driver for the NXP TFA9865 mono class-D speaker amplifier
+> + * Driver for the NXP TFA9865, TFA9873 and TFA9874 mono class-D speaker
+> + * amplifiers
 
-  amixer cset name='DMIC0 Switch' on   -> DMIC0 and DMIC1 Switch read "on"
+First part of the feedback (definitely people will have more).
 
-Setting the other one then looks like a no-op to userspace, and
-"alsactl store" saves both as on.
+Do not list names here. Just say TFA1 here (or group of the codecs), if you 
+don't everyone who adds additiona TFA98xx something will update it.
 
-Keep the switch state per channel instead and return 0 from the put
-handler when the switch does not change.
+[...]
 
-Some channels share a bit: ADC2 and ADC3 use the same slave channel,
-and so do MBHC and DMIC2, while the board's channel mapping can put
-them on different master channels (or two channels of different slave
-ports on one master channel). When a channel is switched off, only
-clear the slave and master channel bits that no other enabled channel
-still uses.
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	for (i = 0; i < n; i++) {
 
-Fixes: 82be8c62a38c ("ASoC: codecs: wcd937x: add basic controls")
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
----
+use C99 where suitable please
 
-Notes:
-    Changes in v2:
-    - Keep the switch state per channel instead of reading the slave
-      channel mask: ADC2/ADC3 and MBHC/DMIC2 share a slave channel, so v1
-      skipped wcd937x_connect_port() for the second of them and lost or
-      leaked its master channel bit (Sashiko review).
-    - On switch off, keep the slave and master channel bits another enabled
-      channel still uses.
-    - New subject, as the patch no longer reads the channel mask.
-    - Link to v1: https://lore.kernel.org/all/20261216153011.3599287-1-mo@mowerk.net/
-    
-    The problem was found and the fix written with an AI coding assistant
-    (Claude).
-    
-    Tested on a F(x)tec Pro1-X (SM6115, WCD9370), 7.4-rc5 based, with
-    qcom,tx-port-mapping = <1 1 2 3> and the tx channel mapping of
-    qcm6490-idp:
-    
-    - For each pair of switches on one port (HPHL/HPHR, ADC1/ADC2,
-      ADC2/ADC3, DMIC0/DMIC1, MBHC/DMIC2, DMIC2/DMIC3, DMIC4/DMIC5): both
-      off, A on, B on, A off. Each switch reads back its own state.
-    - With a test-only print of the masks: ADC2 on, ADC3 on gives master
-      channel map 0x3 (v1: 0x2). Switching either of ADC2/ADC3, ADC1/ADC3
-      or MBHC/DMIC2 off, in both orders, keeps the shared slave and master
-      bits until the last of the pair is off.
+> +		unsigned int reg = list[i].field >> 8;
+> +		unsigned int pos = (list[i].field >> 4) & 0xf;
+> +		unsigned int len = (list[i].field & 0xf) + 1;
+> +
+> +		ret = regmap_update_bits(tfa9865->regmap, reg,
+> +					 GENMASK(pos + len - 1, pos),
+> +					 list[i].value << pos);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Write the revision specific settings. As in the NXP driver, they are
+> + * protected by key 2 rather than by the hide/unhide key, which is closed
+> + * again once the keys are written. Both keys are locked afterwards.
+> + */
+> +static int tfa9873_write_opt(struct tfa9865 *tfa9865)
+> +{
+> +	struct regmap *regmap = tfa9865->regmap;
+> +	unsigned int seed;
+> +	int ret, err;
+> +
+> +	if (!tfa9865->num_opt)
+> +		return 0;
+> +
+> +	ret = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHIDE_KEY_UNHIDE);
+> +	if (ret)
+> +		return ret;
+> +	ret = regmap_read(regmap, TFA9865_KEY1_SEED, &seed);
+> +	if (!ret)
+> +		ret = regmap_write(regmap, TFA9865_KEY1, seed ^ 0x005a);
+> +	if (!ret)
+> +		ret = regmap_write(regmap, TFA9865_KEY2, 0x005a);
+> +	err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
+> +	if (!ret && !err)
+> +		ret = regmap_multi_reg_write(regmap, tfa9865->opt, tfa9865->num_opt);
+> +
+> +	err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHIDE_KEY_UNHIDE);
+> +	if (!err)
+> +		err = regmap_write(regmap, TFA9865_KEY2, 0);
+> +	if (!err)
+> +		err = regmap_write(regmap, TFA9865_KEY1, 0);
+> +	if (!err)
+> +		err = regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
+> +
+> +	return ret ?: err;
+> +}
+> +
+> +static int tfa9873_power_up(struct tfa9865 *tfa9865)
+> +{
+> +	int ret;
+> +
+> +	ret = tfa9873_write_opt(tfa9865);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * (Re)write the board settings, the amplifiers can share a reset
+> +	 * line. No I2CR soft reset here: the chip drops I2C writes for a
+> +	 * while after it, losing part of the settings.
+> +	 */
+> +	ret = tfa9873_write_bf_list(tfa9865, tfa9865->cnt_init, tfa9865->num_cnt_init);
+> +	if (ret)
+> +		return ret;
+> +	ret = tfa9873_write_bf_list(tfa9865, tfa9865->cnt_prof, tfa9865->num_cnt_prof);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_set_bits(tfa9865->regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Leaves power down once the I2S clocks run */
+> +	return regmap_clear_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
+> +				 BIT(TFA9865_SYS_CTRL0_PWDN));
+> +}
+> +
+> +static int tfa9873_amp_event(struct snd_soc_dapm_widget *w,
+> +			     struct snd_kcontrol *kcontrol, int event)
+> +{
+> +	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+> +	struct tfa9865 *tfa9865 = snd_soc_component_get_drvdata(component);
+> +	int ret;
+> +
+> +	guard(mutex)(&tfa9865->lock);
+> +
+> +	if (SND_SOC_DAPM_EVENT_ON(event)) {
+> +		ret = tfa9873_power_up(tfa9865);
+> +		if (ret)
+> +			return ret;
+> +		tfa9865->powered = true;
+> +		return tfa9865_update_ampe(tfa9865);
+> +	}
+> +
+> +	tfa9865->powered = false;
+> +	ret = tfa9865_update_ampe(tfa9865);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
+> +			       BIT(TFA9865_SYS_CTRL0_PWDN));
+> +}
+> +
+> +static const struct snd_soc_dapm_widget tfa9873_dapm_widgets[] = {
+> +	SND_SOC_DAPM_OUTPUT("OUT"),
+> +	SND_SOC_DAPM_OUT_DRV_E("Amp", SND_SOC_NOPM, 0, 0, NULL, 0, tfa9873_amp_event,
+> +			       SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
+> +	SND_SOC_DAPM_AIF_IN("AIFINL", "Playback", 0, SND_SOC_NOPM, 0, 0),
+> +};
+> +
+> +static const struct snd_soc_dapm_route tfa9873_dapm_routes[] = {
+> +	{"Amp", NULL, "AIFINL"},
+> +	{"OUT", NULL, "Amp"},
+> +};
+> +
+> +static const struct snd_soc_component_driver tfa9873_component = {
+> +	.dapm_widgets		= tfa9873_dapm_widgets,
+> +	.num_dapm_widgets	= ARRAY_SIZE(tfa9873_dapm_widgets),
+> +	.dapm_routes		= tfa9873_dapm_routes,
+> +	.num_dapm_routes	= ARRAY_SIZE(tfa9873_dapm_routes),
+> +	.use_pmdown_time	= 1,
+> +	.endianness		= 1,
+> +};
+> +
+> +static int tfa9873_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+> +{
+> +	if ((fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_CBC_CFC)
+> +		return -EINVAL;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct snd_soc_dai_ops tfa9873_dai_ops = {
+> +	.set_fmt = tfa9873_set_fmt,
+> +	.mute_stream = tfa9865_mute_stream,
+> +	.no_capture_mute = 1,
+> +};
+> +
+> +static struct snd_soc_dai_driver tfa9873_dai = {
+> +	.name = "tfa9873-hifi",
+> +	.playback = {
+> +		.stream_name	= "Playback",
+> +		.formats	= SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE |
+> +				  SNDRV_PCM_FMTBIT_S32_LE,
+> +		.rates		= SNDRV_PCM_RATE_48000,
+> +		.channels_min	= 1,
+> +		.channels_max	= 2,
+> +	},
+> +	.ops = &tfa9873_dai_ops,
+> +};
+> +
+> +/* No cache: the amplifiers can share a reset line */
+> +static const struct regmap_config tfa9873_regmap = {
+> +	.reg_bits = 8,
+> +	.val_bits = 16,
+> +	.max_register = 0xff,
+> +	.cache_type = REGCACHE_NONE,
+> +};
+> +
+> +/* Container descriptor types */
+> +#define TFA9873_DSC_PROFILE		1
+> +#define TFA9873_DSC_BITFIELD		16
+> +#define TFA9873_DSC_DEFAULT		17
+> +
+> +#define TFA9873_CNT_NDEV		40
+> +#define TFA9873_CNT_INDEX		46
+> +#define TFA9873_CNT_DEV_LEN		12
+> +#define TFA9873_CNT_PROFILE_LEN		8
+> +
+> +/*
+> + * Container descriptors hold a 24 bit offset. Return the @len bytes at
+> + * @extra bytes past it, if they are all inside the file.
+> + */
+> +static const u8 *tfa9873_cnt_ptr(const struct firmware *fw, u32 desc,
+> +				 size_t extra, size_t len)
+> +{
+> +	size_t ofs = desc & 0xffffff, end;
+> +
+> +	if (check_add_overflow(ofs, extra, &ofs) ||
+> +	    check_add_overflow(ofs, len, &end) || end > fw->size)
+> +		return NULL;
+> +
+> +	return fw->data + ofs;
+> +}
+> +
+> +/* A NUL terminated string inside the file, or "" */
+> +static const char *tfa9873_cnt_str(const struct firmware *fw, u32 desc)
+> +{
+> +	const char *s = (const char *)tfa9873_cnt_ptr(fw, desc, 0, 1);
+> +
+> +	if (!s || !memchr(s, 0, fw->data + fw->size - (const u8 *)s))
+> +		return "";
+> +
+> +	return s;
+> +}
+> +
+> +/* Collect the bitfield writes of a list of @n items, up to a "default" marker */
+> +static int tfa9873_cnt_collect(struct device *dev, const struct firmware *fw,
+> +			       const u8 *items, unsigned int n,
+> +			       struct tfa9873_bf **out, unsigned int *num)
+> +{
+> +	struct tfa9873_bf *list;
+> +	unsigned int i, k = 0;
+> +
+> +	list = devm_kcalloc(dev, n, sizeof(*list), GFP_KERNEL);
+> +	if (!list)
+> +		return -ENOMEM;
+> +
+> +	for (i = 0; i < n; i++) {
+> +		u32 desc = get_unaligned_le32(items + 4 * i);
+> +		const u8 *bf;
+> +
+> +		if (desc >> 24 == TFA9873_DSC_DEFAULT)
+> +			break;
+> +		if (desc >> 24 != TFA9873_DSC_BITFIELD)
+> +			continue;
+> +		bf = tfa9873_cnt_ptr(fw, desc, 0, 4);
+> +		if (!bf)
+> +			return -EINVAL;
+> +		list[k].value = get_unaligned_le16(bf);
+> +		list[k].field = get_unaligned_le16(bf + 2);
+> +		/* The field must fit in its 16 bit register */
+> +		if (((list[k].field >> 4) & 0xf) + (list[k].field & 0xf) + 1 > 16)
+> +			return -EINVAL;
+> +		k++;
+> +	}
+> +
+> +	*out = list;
+> +	*num = k;
+> +
+> +	return 0;
+> +}
+> +
+> +static int tfa9873_parse_container(struct tfa9865 *tfa9865, struct device *dev,
+> +				   const struct firmware *fw, u8 addr,
+> +				   const char *profile)
+> +{
+> +	const u8 *data = fw->data;
+> +	unsigned int ndev, i, j;
+> +
+> +	if (fw->size < TFA9873_CNT_INDEX || memcmp(data, "PM", 2))
+> +		return -EINVAL;
+> +	ndev = get_unaligned_le16(data + TFA9873_CNT_NDEV);
+> +	if (fw->size - TFA9873_CNT_INDEX < 4 * ndev)
+> +		return -EINVAL;
+> +
+> +	for (i = 0; i < ndev; i++) {
+> +		u32 desc = get_unaligned_le32(data + TFA9873_CNT_INDEX + 4 * i);
+> +		const u8 *entry = tfa9873_cnt_ptr(fw, desc, 0, TFA9873_CNT_DEV_LEN);
+> +		const u8 *items;
+> +		unsigned int n;
+> +		int ret;
+> +
+> +		if (!entry || entry[2] != addr)
+> +			continue;
+> +		n = entry[0];
+> +		items = tfa9873_cnt_ptr(fw, desc, TFA9873_CNT_DEV_LEN, 4 * n);
+> +		if (!items)
+> +			return -EINVAL;
+> +
+> +		ret = tfa9873_cnt_collect(dev, fw, items, n, &tfa9865->cnt_init,
+> +					  &tfa9865->num_cnt_init);
+> +		if (ret)
+> +			return ret;
+> +
+> +		for (j = 0; j < n; j++) {
 
- sound/soc/codecs/wcd937x.c | 38 +++++++++++++++++++++++++++-----------
- sound/soc/codecs/wcd937x.h |  2 +-
- 2 files changed, 28 insertions(+), 12 deletions(-)
+Two inherited for cycles, would it make sense to call it a function here?
 
-diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
-index 2ae226fbc5d4..9a36d5d6aa46 100644
---- a/sound/soc/codecs/wcd937x.c
-+++ b/sound/soc/codecs/wcd937x.c
-@@ -1217,20 +1217,41 @@ static int wcd937x_connect_port(struct wcd937x_sdw_priv *wcd, u8 port_idx, u8 ch
- 	u8 ch_mask = ch_info->ch_mask;
- 	u8 mstr_port_num, mstr_ch_mask;
- 	struct sdw_slave *sdev = wcd->sdev;
-+	int i;
- 
- 	port_config->num = port_num;
- 
- 	mstr_port_num = sdev->m_port_map[port_num];
- 	mstr_ch_mask = ch_info->master_ch_mask;
- 
-+	wcd->ch_enable[ch_id] = enable;
-+
- 	if (enable) {
- 		port_config->ch_mask |= ch_mask;
- 		wcd->master_channel_map[mstr_port_num] |= mstr_ch_mask;
--	} else {
--		port_config->ch_mask &= ~ch_mask;
--		wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
-+		return 0;
-+	}
-+
-+	/*
-+	 * Some channels share a slave channel (ADC2/ADC3, MBHC/DMIC2) or a
-+	 * master channel; keep the bits that another enabled channel uses.
-+	 */
-+	for (i = 0; i < WCD937X_MAX_SWR_CH_IDS; i++) {
-+		const struct wcd_sdw_ch_info *other;
-+
-+		if (!wcd->ch_enable[i])
-+			continue;
-+
-+		other = &wcd->ch_info[i];
-+		if (other->port_num == port_num)
-+			ch_mask &= ~other->ch_mask;
-+		if (sdev->m_port_map[other->port_num] == mstr_port_num)
-+			mstr_ch_mask &= ~other->master_ch_mask;
- 	}
- 
-+	port_config->ch_mask &= ~ch_mask;
-+	wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
-+
- 	return 0;
- }
- 
-@@ -1337,12 +1358,10 @@ static int wcd937x_get_swr_port(struct snd_kcontrol *kcontrol,
- 	struct wcd937x_sdw_priv *wcd;
- 	int dai_id = mixer->shift;
- 	int ch_idx = mixer->reg;
--	int portidx;
- 
- 	wcd = wcd937x->sdw_priv[dai_id];
--	portidx = wcd->ch_info[ch_idx].port_num;
- 
--	ucontrol->value.integer.value[0] = wcd->port_enable[portidx];
-+	ucontrol->value.integer.value[0] = wcd->ch_enable[ch_idx];
- 
- 	return 0;
- }
-@@ -1363,14 +1382,11 @@ static int wcd937x_set_swr_port(struct snd_kcontrol *kcontrol,
- 
- 	portidx = wcd->ch_info[ch_idx].port_num;
- 
--	enable = ucontrol->value.integer.value[0];
-+	enable = !!ucontrol->value.integer.value[0];
- 
--	if (enable == wcd->port_enable[portidx]) {
--		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
-+	if (enable == wcd->ch_enable[ch_idx])
- 		return 0;
--	}
- 
--	wcd->port_enable[portidx] = enable;
- 	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
- 
- 	return 1;
-diff --git a/sound/soc/codecs/wcd937x.h b/sound/soc/codecs/wcd937x.h
-index af217eae493e..ba1080eea81d 100644
---- a/sound/soc/codecs/wcd937x.h
-+++ b/sound/soc/codecs/wcd937x.h
-@@ -515,7 +515,7 @@ struct wcd937x_sdw_priv {
- 	struct sdw_stream_runtime *sruntime;
- 	struct sdw_port_config port_config[WCD937X_MAX_SWR_PORTS];
- 	struct wcd_sdw_ch_info *ch_info;
--	bool port_enable[WCD937X_MAX_SWR_CH_IDS];
-+	bool ch_enable[WCD937X_MAX_SWR_CH_IDS];
- 	unsigned int master_channel_map[SDW_MAX_PORTS];
- 	int active_ports;
- 	int num_ports;
--- 
-2.56.1
+> +			u32 pdesc = get_unaligned_le32(items + 4 * j);
+> +			const u8 *prof = tfa9873_cnt_ptr(fw, pdesc, 0, TFA9873_CNT_PROFILE_LEN);
+> +			const u8 *pitems;
+> +			unsigned int pn;
+> +
+> +			if (pdesc >> 24 != TFA9873_DSC_PROFILE || !prof)
+> +				continue;
+> +			if (strcmp(tfa9873_cnt_str(fw, get_unaligned_le32(prof + 4)), profile))
+> +				continue;
+> +			/* The count includes the name */
+> +			if (!prof[0])
+> +				return -EINVAL;
+> +			pn = prof[0] - 1;
+> +			pitems = tfa9873_cnt_ptr(fw, pdesc, TFA9873_CNT_PROFILE_LEN, 4 * pn);
+> +			if (!pitems)
+> +				return -EINVAL;
+> +
+> +			return tfa9873_cnt_collect(dev, fw, pitems, pn, &tfa9865->cnt_prof,
+> +						   &tfa9865->num_cnt_prof);
+> +		}
+> +
+> +		dev_warn(dev, "no profile '%s'\n", profile);
+> +		return 0;
+> +	}
+> +
+> +	return -ENODEV;
+> +}
+> +
+> +static int tfa9873_init(struct tfa9865 *tfa9865, struct device *dev)
+> +{
+> +	struct i2c_client *i2c = to_i2c_client(dev);
+> +	const char *fw_name = "tfa98xx.cnt", *profile = "speaker";
+> +	const struct firmware *fw;
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read revision number\n");
+> +
+> +	if (FIELD_GET(TFA9873_REVISIONNUMBER_REV, val) != tfa9865->data->revision)
+> +		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
+> +
+> +	/* Without a reset line, start from the register defaults too */
+> +	if (!tfa9865->reset_gpiod) {
+> +		ret = regmap_write(tfa9865->regmap, TFA9865_SYS_CTRL0, TFA9865_SYS_CTRL0_I2CR);
+> +		if (ret)
+> +			return ret;
+> +		/* The chip ignores I2C writes for a while after the reset */
+> +		usleep_range(5000, 6000);
+> +	}
+> +
+> +	if (tfa9865->data->revision == TFA9874_REVISION) {
 
+Looking more and more at it, the tfa9865 could be renamed to tfa98xx or 
+something like that. IMHO unpleasant to read, but maybe it's just my OCD...
+
+> +		switch (FIELD_GET(TFA9873_REVISIONNUMBER_MTP, val)) {
+> +		case 0x0a:
+
+case 0xa, no need for extra zeroes I guess.
+
+David
+
+[...]
