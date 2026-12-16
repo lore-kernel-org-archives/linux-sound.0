@@ -1,69 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439182;
-	b=0ttK9iKjlOxca6/ee5VegSWxhvVbJy+H5EvKzNgn9o+0Byyu94lc4DkKwgBEvaoGWIQ9
-	 BYuWS4UKenoV1tswzKp8kz8X4BtRcr1jaa4R271SM+VysMbsf0KtYlKc2+WwrFWvrEz3P
-	 YpXWV99WRtk5NdWRBTW5FLvaZo83wR/gs8D9aF628viV5vhFWtdOKj5obByL48mh8y2Ev
-	 cfxJhUTpV8uyync7d8BN7spPCCICbPmbpgiTIzIY5bbWJa+sKWkiagpfq26mUxt3j44ou
-	 9WWAiq2JydXyIsrzt8B8rknha6YLXAeG1Dqn3Nrwuu6LHViqEO4bkeCcHgOvJB+PbVg==
+	t=1797439447;
+	b=Ci4u3U86yL7NkzsQHWH5Q52ZTKRRtRRuKYlJJ6CAA+0jkVIRni7FBM6L+01v18mawjKH
+	 A2Td9t0PGLAeY9/fCc61OLrP9g66QuCNHTW1+FYrgwqZitPGTCBRQfvTD7m5429JXM2cc
+	 hIgIFDLaRUC2y7WYnK/O0IMuw1JZM2S6gKnToLe4UlTJnTGFpQ/k/gnD74CXv30fadTUG
+	 OQ9+SFnIJExJF3yXBXh5wiu6kQAoF5XDatzDIXKbgzfc5ZlnwAXLIedSRR5PJIBQ8lXhr
+	 13CnFOtCT5fSnaOelC7J2jLUg4cm++wiCyvy4t5cV3em/CtulspnxJADsetibp7D3wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439182;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=hM6RWm/x8uiQVM+09rpbGPlfLH+1teb/Ue+pUdNJHP0=;
-	b=vdTsotmLcvKKB5ZwNflvGHK55U7zN+MzPCHbwvwbvTMyYXYxCT9QiLNj7kIuW1LNRhnx
-	 iOPXqOWnG/Shsp8AV5AkRb9cPjJSQWhvVIApQJNTDZITW9JesocoKVOSOvze7OoYB3tBJ
-	 KRFJsX5U/Stf6LSk7NWKF45CwQG5Rbuy6Jk0zWt1BSJ6CzARpnao/S4P1/GGtZwTGRbUD
-	 ZlxYpd6Q2vuZujkTgVhJpKBNGFhvVcXp9HbH8XRSuQ0x5KZx6670dWqnAAhaGVE4LLh/V
-	 K6oqywZL4Gbc1rNEZ2GjmquoJ0jUwUl4Ooke5nEmpIduVmY7EUi6eu3QFLD7gGytJMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
+	b=MoksTWmArkXlspg7jLQC9mvJYEPi/1dZG+3htQO+QywA8ABOx0mo4t24SJmTM2+A/ggQ
+	 g8zF5Wq0QVVlXqFeli/wVzFpnZspp/PtIp+ediC5dWkQey9x3KsR73+g3zVYn7JBoI/Fr
+	 O0bzcLHnnDRR+broPsZomIS+/BMH3Mu0i+qknlZF9UCz+KZhMY1DNPByvDg9hFKyh84tH
+	 2ujy4SwDXwR0pflJgJAdMlFySC85HspBkGuTbFI2741VPapgkShEzn4scHuKU0c3mC1d2
+	 Waw6sggmpB/ZLAQ+RfCq8CCTtqVPasdzooQ/fdWfCOjLMejz1r3QF/M+a+wKVq4vU/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WCXh/yQD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VudS94/y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA52606A31D;
-	Wed, 16 Dec 2026 16:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413EA606A31D;
+	Wed, 16 Dec 2026 16:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCXh/yQD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDDC1F00936;
-	Wed, 16 Dec 2026 16:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VudS94/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35A61F00936;
+	Wed, 16 Dec 2026 16:44:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439181;
-	bh=hM6RWm/x8uiQVM+09rpbGPlfLH+1teb/Ue+pUdNJHP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WCXh/yQDVb6PQ4DXtmbBmqOXfOmSm/IKcmtjVGzdRcixQB8tANRSYt3jqUGQ9/KAn
-	 aJqN4BPF8LRM0SIoKGIM7+WV/broY6aZDll4744vcXvXkFDkmQwUvYhZdUHza8fv+V
-	 b08vUFMewdl1n+F1byodFzfjsFHJjEZBO6HTZg/u+ZtOamXzAqZos6tM+wLx2WGxuM
-	 14UQqpXPCCTx7x7EYCygzb+LCor3/PcPvb5FpwIKGeEGCstPyEFVJEOi3R9Lnq4c3g
-	 e7ZJudAdqb391s/apxAwQJ46OwMqED9P1aulc+zL1eG64KKa37Vqsz/IhHr4HfcQ+O
-	 +ffAimYG+EO9A==
-Date: Wed, 16 Dec 2026 16:39:29 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jiaxin Yu <jiaxin.yu@mediatek.com>,
-	Shane Chien <shane.chien@mediatek.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
-	David Heidelberg <david@ixit.cz>,
-	Stephan Gerhold <stephan@gerhold.net>
-Subject: Re: [PATCH v2 14/14] ASoC: mediatek: Add MT6983 sound card
-Message-ID: <3c3f28b6-5f2c-4fbf-b1aa-f1b034c993df@sirena.org.uk>
-References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
- <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
- <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
+	s=k20260515; t=1797439447;
+	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VudS94/yxg4TDHEezVpu+dkKcTuKiAPqt0qsFC6Uxgj1BKF5Z76cJLBPj5K2aor1Q
+	 vjP30fJBJTDCex9CuH+2ZI2QN9gWtDzuLbJZ2ggRB5Sog1CPNo5Z1ulZqx0K/Q/3k1
+	 JFrYuPVba5tU3fTs1zedcLoFLw9AY00MsndnHQ7LWGOnzqjBxS6FupIheicQgh8vkm
+	 OqQsIOIrDheVUTHhUsS2ZF/eRee/G3TlVxU3SDqLpyS4oAcwETfIYijupqoantAK5F
+	 sYDy8AhX5qOHgkxQs+nGne8iBS9jtn8yBNMLaWmWLZ/KdTtLn8Uh6eipTqVT4xz66m
+	 hAlhgP+eELaKg==
+Message-ID: <sashiko-outbox-273509@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+ <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -73,49 +60,139 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="U4JuYZuPZ6sVjgbG"
-Content-Disposition: inline
-In-Reply-To: <CAKr_iV5+A9Fc5xWCJpmk+BOLvw5+-MxHDH_68xvZD-CTp2F9+w@mail.gmail.com>
-X-Cookie: Auction:
+Date: Wed, 16 Dec 2026 16:44:06 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: audio-iio-aux: OF-only gain-ranges parsing breaks
+  fwnode/!OF probe
+- [Medium] ASoC: audio-iio-aux: INT_MIN..INT_MAX gain-ranges overflows
+  32-bit counts
+- [Medium] ASoC: audio-iio-aux: signed int overflow in
+  audio_iio_aux_get_volsw()
+--
 
---U4JuYZuPZ6sVjgbG
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 381f8b767029ca074a4c75f2126b6cc19b81b0d2
+Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-On Thu, Dec 17, 2026 at 01:37:39AM +0900, Akari Tsuyukusa wrote:
-> On Thu, Dec 17, 2026 at 1:04=E2=80=AFAM Venkat Yadlapati via B4 Relay
+ASoC: audio-iio-aux: Support gain-ranges
 
-> > +config SND_SOC_MT6983_SOUND
-> > +       tristate "ASoC Audio driver for MT6983 boards with TDM speaker =
-amplifiers"
+This commit adds support for the optional gain-ranges property to
+audio-iio-aux using the shared gain range helpers, exposing controls
+ordered by increasing gain with dB TLV metadata.
 
-> Does the MT6983 sound hardware itself really depend on the MT6338 and TFA=
-98xx?
-> These are external, board-specific components, and I don't think the
-> MT6983 audio hardware block or driver inherently depends on either of the=
-m.
-> I think the patches for each driver should be sent as separate series,
-> and the MT6983 driver should not select SND_SOC_MT6338 and SND_SOC_TFA986=
-5.
+> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-ii=
+o-aux.c
+> index 82dbba56ec610..08339c44f52f2 100644
+> --- a/sound/soc/codecs/audio-iio-aux.c
+> +++ b/sound/soc/codecs/audio-iio-aux.c
 
-This *is* a board specific driver.
+[ ... ]
 
---U4JuYZuPZ6sVjgbG
-Content-Type: application/pgp-signature; name="signature.asc"
+> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol=
+ *kcontrol,
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> +	if (chan->gain_ranges) {
+> +		const struct snd_soc_gain_ranges *ranges =3D &chan->gain_ranges->table;
+> +		unsigned int index =3D 0;
+> +		unsigned int i;
+> +
+> +		for (i =3D 0; i < ranges->nb_ranges; i++) {
+> +			const struct snd_soc_gain_range *range =3D &ranges->tab_ranges[i];
+> +
+> +			if (val >=3D min(range->min.io_val, range->max.io_val) &&
+> +			    val <=3D max(range->min.io_val, range->max.io_val)) {
+> +				ucontrol->value.integer.value[0] =3D index +
+> +					(range->min.io_val <=3D range->max.io_val ?
+> +					 val - range->min.io_val :
+> +					 range->min.io_val - val);
+> +				return 0;
+> +			}
+> +			index +=3D range->nb_points;
+> +		}
+> +		return -ERANGE;
+> +	}
 
------BEGIN PGP SIGNATURE-----
+[Severity: Medium]
+Can the subtraction here overflow signed int when a gain range spans more
+than INT_MAX?
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsivsAACgkQJNaLcl1U
-h9CnyggAgX0FTPXJmQDiYMDnbX62F9CLN7k9e78PQwk5BheHSsQXeNsDgcI7G/YS
-5XyRN6jc3H2a110q2OMyC2j5X9kTAmcu4Poi2tk/nXYf/X25Y+lIjjfpXEdh01/8
-XuD0yO7OjVm6nlKncl7D1QjzAw1Xem3PKdRNLZn1Uwvh5GOqWCfUY5KHT74EtC4j
-yzCVemMZopm7kudrqToxTMEdUD8g0/rnkv7991lctaRn42OsmkpX6mHExMRBPEQ2
-6xbajNmIQrH1tsUnPwOwtX/LAwBD4mSntHDSnl5hFnNl3Vukv+JJD8XZQDlvgZvq
-42XTQv+BJPTD0IIBznCWIRr1928MHA==
-=bWsn
------END PGP SIGNATURE-----
+audio_iio_aux_parse_gain_ranges() allows endpoints across INT_MIN..INT_MAX,
+while val and range->min.io_val are signed 32-bit ints.  Unlike
+snd_soc_gain_ranges_to_value(), which widens to s64, subtracting them
+directly triggers signed integer overflow.
 
---U4JuYZuPZ6sVjgbG--
+On 32-bit kernels, assigning the unsigned int result to signed long
+ucontrol->value.integer.value[0] also yields a negative value whenever the
+index exceeds LONG_MAX.
+
+[ ... ]
+
+> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
+> +					   struct audio_iio_aux_ranges *ranges)
+> +{
+> +	unsigned int initial;
+> +	int ret;
+> +
+> +	ret =3D snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
+> +					INT_MIN, INT_MAX, &ranges->max, &initial);
+> +	if (ret)
+> +		return ret;
+> +	ranges->initial_raw =3D snd_soc_gain_ranges_to_value(&ranges->table, in=
+itial);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does passing INT_MIN and INT_MAX to snd_soc_gain_ranges_parse() overflow
+the 32-bit point counts in gain-ranges.h?
+
+sound/soc/codecs/gain-ranges.h:snd_soc_gain_ranges_parse() {
+    ...
+		range->nb_points =3D abs_diff(range->min.io_val, range->max.io_val) + 1;
+		*kctrl_max +=3D range->nb_points;
+	}
+	*kctrl_max -=3D 1;
+    ...
+}
+
+abs_diff() preserves signed int, so a span of INT_MAX or more overflows
+signed 32-bit arithmetic.  For INT_MIN..INT_MAX, nb_points wraps to 0 and
+*kctrl_max underflows to UINT_MAX, making snd_soc_gain_ranges_to_value()
+hit WARN(1) during probe (with wrong initial_raw) and on every write.
+
+Multiple ranges can also wrap *kctrl_max and corrupt the TLV bounds.  Even
+without 32-bit wraparound, a ranges->max above LONG_MAX overflows
+uinfo->value.integer.max to a negative long on 32-bit kernels and makes
+audio_iio_aux_put_volsw() reject indices above LONG_MAX.
+
+[ ... ]
+
+> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_devi=
+ce *pdev)
+>  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-ran=
+ge\n");
+>  	}
+> =20
+> +	if (device_property_present(dev, "gain-ranges")) {
+> +		ret =3D audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
+> +	}
+
+[Severity: Medium]
+Will this break probe on non-OF platforms or builds without CONFIG_OF?
+
+audio_iio_aux_probe() uses device_property_present() and
+SND_SOC_AUDIO_IIO_AUX has no OF dependency, but snd_soc_gain_ranges_parse()
+reads dev->of_node with of_property_* helpers.  On a software_node or ACPI
+device (or with CONFIG_OF=3Dn), probe fails with -EINVAL or -ENOSYS.
+
+Converting snd_soc_gain_ranges_parse() to device_property_* helpers would
+keep the driver firmware-agnostic.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
+t.chleroy@kernel.org?part=3D4
