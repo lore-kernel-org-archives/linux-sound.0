@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399038;
-	b=ktyOVJB35CQKFuYW0Xz2jqhS7ocYrJ4spXx/42gQCciRtBayJA+e/wWxXWAjV6nbmKZq
-	 gW3ZzQNhdqMYoIWSdfFddrFPLH7E2FOxPW6EhNP93Drd9NgjSqxKuRwdQoLRxMobjdEt4
-	 HVWT2Hp+WpMgkPaDEzAPTaYKWYvCZXt9mAHWRl/O1BPyte96053yQuCJX0IiPMn+nQVZm
-	 YkD/zaL8W0z2UjBGj53jY8FwZ4p+VLCMQeI5TCXjU9Ohgy5EUGRGA/S/jvXLIVWGon08r
-	 k4N8GjBO41qoKYn62Ya1SSSWwKIP8dSGOK1UnCdyoGRzHM1IWK0U+SiS22xdOO3mSFQ==
+	t=1797399643;
+	b=wIbSsAU4KzgIqugyuUSFNnob3ZbrbpFQzdaZNITN6Vk31ypLJHdOMVrsJY6KBrI4gH8k
+	 jUgSrAJP3QRG/1UefSAYkW7N9RGbiS56tBylwsJQsTdrK85wxybdXMLPD7RE2oRvX3DRA
+	 XiMhlOBLGuMTH9wJXoA444AYOHxQlWLyYFa54lv3y19VJZokjvzFLm9pj3V59ueyQTNYc
+	 RLcHiCP0eieUts4QsTxlNEgSy53yc2zUxDaFIKzqnfTIytT8ab6atgG1KI7VIzNk/QXSp
+	 4IFiZ09ZDa4801JeG+4QswFL/lNGQ5j4zXxpn0Xeh5mtaJlHFSQtWYTC/OxVn+SnW6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R6MCMkLcC3lbzEhrg9R7iOREnQcSxY0o6OsHZd/Xkq4=;
-	b=17g+hasaYWeEKE65TGwz/NrGn6Jf8rW78MUtH/fvxOzioZI4WkOqCUH2oIEsUsPnu/Bk
-	 Zi50jHCey2xZxAozLl0vgviPUaFwJ2ZkRZXaQl4I0VRI9w3rn7iNfXdjvO4VK7/70Jf4T
-	 X+ETk9RAEVsFdpHQbHmKy7SW4n/+D3ONlJnEypQVd2I7ENA7pf88qJNgL2zDHHwPjTrCi
-	 9ezzYeYbGI8e6ktcJduiB9i3IMHw/SXuSarZ+dW75dhSsQMiF1BbUsSwVc2l0awetlzPd
-	 vIfAKjnE8EjoD3oC/I0q0TStdH9nqyx0KvSBytK0w+CM0wvdXGAUJfXq8SKNOkShFsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399643;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+teXZwUwbjsW8nNDL3HcWfoe14FE+dZk7xukcS5FfZE=;
+	b=YAE3WMy2Z0ao4RB15Yd6euA9Uff3JMX5CCLtoIZzqUWL7RFALEER6KiMZrCD/OmiZmIL
+	 WsZmrufUJQrMcUNftZ2xVslznZtDZyRIJsWqEtzHDOtK5y6CTLsnpzlMdPyi7WRDy684g
+	 eRLYHk25Xt0bg5N/IRpThGPiEiz/Jgdyv1xlZhs3+Y+CbeI0mt8dWQT+KACgWISoOCaJJ
+	 2qq9gyBLY0XKa9V4WbBFWVezYdXJ3GHIegbpbu6NKazatGIhWROB7qY5xNV/XlzNFnlbY
+	 kl4O9jGKPFCz4zXny2WOx6ujpi9wTNdSPSlpEI5A2YpKhsGv2VhphcEj7AcLTyHbrkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXgsGJRN;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzI6Tu9V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF0606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 05:30:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDF0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9B4606A331
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 05:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXgsGJRN
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so893383b3a.3
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 21:30:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797399037; x=1798003837; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R6MCMkLcC3lbzEhrg9R7iOREnQcSxY0o6OsHZd/Xkq4=;
-        b=tXgsGJRNDY38I77oDNW3XI1Fi4Ig6e0wr7aDrQrg2io34o6672VKlEsU2/trUuCU0S
-         tTF63f8YYp7Hb7w8F1ukN+VAoyCaz3BeG0zkYNa/FIqVn7xroJk/Kgao4YD8KPOzQnNT
-         VcZ0C4s2uy/lT04czrr8Q/4OewAMa9syE4+YrId1D58Yie4UcKgBq/KKEdrzAjN7w7LU
-         0pbyEqlmOwnFLPUyLi4DGuFtu7REBlpSJ3GBvpXpYdEShY+4Cvf5O5pu4HBxs8ErV9pX
-         4TstsQCuOGC4uWMnREg3sojdpJU2nafQl5nNZT6+I6OX9U4fsCJLYoim2mWihypZesH+
-         aT4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399037; x=1798003837;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R6MCMkLcC3lbzEhrg9R7iOREnQcSxY0o6OsHZd/Xkq4=;
-        b=f22vKHFqMtCHdXlHYzildYNiDUGvX+VCGz2MrjiODeKl4y8IuecmOguEyWTjswfHN8
-         XCKWK6N/h35kYw6HZfPjdyrcPyPCXsDHbDC+vyL3do21+/UV0AhCd985asa6lcayQQJX
-         BuFYgfno9ZTwktI2XyrOh10WOnaG/9iLlMLOz4b5uIQXC6tWwy0QlbFXNN/psdtR0kG0
-         NGxOrytUCK0Z7pPnCAeyUzlRjOBH3OS6OpWJYrQv7Dp1NZZWvjRRcC3vK0+uExV5/P6G
-         V9sYF6whKSC/EFatlLNTJL+UB+uLfOJxgdcSLt740AsrSkYMhRT0VQULEzd2MuEAPUgF
-         Ti5A==
-X-Forwarded-Encrypted: i=1; AL+hErFuYNWw9LGsKpkURTBBy2Rl+kiF4uTeSoO4f7Kg2xwbTKKc+TrB8iusBKus4vHjwfFhd2kQ4WepLisCKA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYiIw2tLMnCxXHiQoP6NFadedBikoHjbJRMClp5dit3kdfGVWL
-	BqfGvgHRHYCmRWIq7RCwunDcZmmZMT22GQIqhaygBrpAiLDqQGD5Pjg7
-X-Gm-Gg: AZFdTZeWdHlL8O/FOKlvOT9Pe9wyHEXUJDQF7k/IaCeYX+1Acd+iVlZZHS2Ry+pLIvX
-	Sq4GGy53WfWZg/JjrAsDe/WDjoQrkNgBJaBqCvJD78O14Qy0Kd5qOnvSr/l1byOi7YtyByH1iEc
-	wJGqoDAiCqW4HI0fkI9QiGPdmUQ6THiknsjLGpyuEOxjS6bV6IPf0xT2P1PbqpObRTuGTLK3B3J
-	B9VbWcfy3xY0Rh4deNKGEKIUS0OyeuXUvhifZmDoC8/XkMgbyGlSf2KPsum3Fc585pLoErjzNVw
-	QhSSmUJ632y6jh6bcmBPuuHANCSksLI9njX/WbIBVurIFydBJxaHLySqxHmrNBGq+Fp3D0s3C5M
-	SHvF3GlqQf+ne4s8FFof6HfBldn4TNBSSTOc1pATR6j82vWcA6bYJv0uWj6Xfp9alxNgsaBbRui
-	wiDD1LuUVk9FqByFCqPELh/+eW1EXjHgbSZV0pZSjLMWlSrj9UylvEpjY+9hMZ89TTYwsABAYRO
-	WNa8QEv+S94zTAZ+SjXzbitncjDwCva3EOauuBQb4+U9NBbHdg0yEgQ3/Sww1kt/F5p6ddMFfzd
-	HDt+YWwo1ax/jzaRUScsOgEsO7RwP8PKEf43ZGoiQRqL3Aspy28Az0JyPh9glbTA0PlHNKlSMWb
-	bXp8+TAOq3qxVvvjkcgfbLbIl8yzn+DsF1TNpZ9UBDILI+6gC6nr5OlKrwXftUaATWL/d4z28An
-	s1HWREBHPbROwDcqsUAQ1eWSOENI4pt5ALSolIZ4bi418w+byJUH/SQNHlqJjJTwrJHiPXOtLa4
-	yxtCP//QschRn76
-X-Received: by 2002:a17:90b:17c7:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b94c9d5d20mr946832a91.53.1797399037472;
-        Tue, 15 Dec 2026 21:30:37 -0800 (PST)
-Received: from localhost.localdomain ([2601:600:9200:2059:e8f6:289f:84b0:3a11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9457f8b5esm1445064a91.0.2026.12.15.21.30.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 21:30:37 -0800 (PST)
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Subject: [PATCH v1] ASoC: wm8962: don't turn off SYSCLK that configure_bclk() didn't turn on
-Date: Tue, 15 Dec 2026 21:30:28 -0800
-Message-ID: <20261216053028.14001-1-sidchintamaneni@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzI6Tu9V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3633A1F01569;
+	Wed, 16 Dec 2026 05:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797399643;
+	bh=+teXZwUwbjsW8nNDL3HcWfoe14FE+dZk7xukcS5FfZE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XzI6Tu9V3qm/8N9qhmqy1DDLitXD5D4x/iPivCIpeV9ceRndd5YISax+P9DtjzUlk
+	 Tsm4lv5inFWc/tc3r2NX87IXqnQmSJ6wSUPwwdzhEbDH+42RInTQV8wSnespLjYXMr
+	 ynO9p3K+b/xXDag+JAc8j0hlLvapnAeoV96dfg0OSMpvTq5OsKYLIj4QrXmf9obDnb
+	 1s4qKPqALKFvm6m1fNvFUPz9ZeHsSeihjYTYF2yyup5+ioFDOS0XPE7NeDpc7fiqn6
+	 4PZL+jdAattU6aiFrassjMKhiNVkp8UDNHXZIaXMH+xygw/F3dD8Uib50a9P/AvbyU
+	 AJrROBy1kxqbA==
+Message-ID: <sashiko-outbox-272188@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1] ASoC: wm8962: don't turn off SYSCLK that
+ configure_bclk() didn't turn on
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261216053028.14001-1-sidchintamaneni@gmail.com>
+References: <20261216053028.14001-1-sidchintamaneni@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,74 +60,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 05:40:42 +0000
 
-wm8962_configure_bclk() needs SYSCLK running to read back DSPCLK_DIV.
-When the bias level is below SND_SOC_BIAS_ON, it sets SYSCLK_ENA, reads
-the divider, and then clears SYSCLK_ENA again.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: wm8962: TOCTOU race on SYSCLK_ENA in
+  wm8962_configure_bclk()
+--
 
-However, it clears SYSCLK_ENA unconditionally even when SYSCLK was
-already enabled before wm8962_configure_bclk() ran. DAPM can hold the
-SYSCLK supply widget on below SND_SOC_BIAS_ON (for example,
-wm8962_mic_detect() forces it on for microphone detection). Clearing
-SYSCLK_ENA behind DAPM's back leaves DAPM believing SYSCLK is still
-enabled so it never re-enables it; the codec then runs without a clock,
-the DC servo times out, and the DAC stays silent.
+commit c68b1e2039d6e14e65cc24bf25eee8948d29da43
+Author: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-Track whether wm8962_configure_bclk() enabled SYSCLK itself and only
-clear SYSCLK_ENA in that case.
+ASoC: wm8962: don't turn off SYSCLK that configure_bclk() didn't turn on
 
-Tested on a Microsoft Surface 2 (Tegra114 + WM8962) with mic detection
-enabled: before, every stream logged "DC servo timed out" and played
-silence; after, SYSCLK stays on and playback works.
+This commit tracks whether wm8962_configure_bclk() provisionally enabled
+WM8962_SYSCLK_ENA and only clears it afterward when this function turned it
+on.
 
-Fixes: 75704ecfbb41 ("ASoC: wm8962: Enable SYSCLK provisonally before fetching generated DSPCLK_DIV")
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
----
- sound/soc/codecs/wm8962.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
+> index 5ea5b8d285777..89441588b57fb 100644
+> --- a/sound/soc/codecs/wm8962.c
+> +++ b/sound/soc/codecs/wm8962.c
 
-diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
-index a4868685218b4..746f915ba722b 100644
---- a/sound/soc/codecs/wm8962.c
-+++ b/sound/soc/codecs/wm8962.c
-@@ -2472,6 +2472,7 @@ static void wm8962_configure_bclk(struct snd_soc_component *component)
- 	int clocking2 = 0;
- 	int clocking4 = 0;
- 	int aif2 = 0;
-+	bool sysclk_forced = false;
- 
- 	if (!wm8962->sysclk_rate) {
- 		dev_dbg(component->dev, "No SYSCLK configured\n");
-@@ -2503,11 +2504,17 @@ static void wm8962_configure_bclk(struct snd_soc_component *component)
- 
- 	/* DSPCLK_DIV can be only generated correctly after enabling SYSCLK.
- 	 * So we here provisionally enable it and then disable it afterward
--	 * if current bias_level hasn't reached SND_SOC_BIAS_ON.
-+	 * if current bias_level hasn't reached SND_SOC_BIAS_ON. If SYSCLK
-+	 * is already running (DAPM may hold it on below BIAS_ON, e.g. for
-+	 * microphone detection), leave it alone.
- 	 */
--	if (snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON)
-+	if (snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON &&
-+	    !(snd_soc_component_read(component, WM8962_CLOCKING2) &
-+	      WM8962_SYSCLK_ENA)) {
- 		snd_soc_component_update_bits(component, WM8962_CLOCKING2,
- 				WM8962_SYSCLK_ENA_MASK, WM8962_SYSCLK_ENA);
-+		sysclk_forced = true;
-+	}
- 
- 	/* DSPCLK_DIV field in WM8962_CLOCKING1 register is used to generate
- 	 * correct frequency of LRCLK and BCLK. Sometimes the read-only value
-@@ -2519,7 +2526,7 @@ static void wm8962_configure_bclk(struct snd_soc_component *component)
- 	usleep_range(500, 1000);
- 	dspclk = snd_soc_component_read(component, WM8962_CLOCKING1);
- 
--	if (snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON)
-+	if (sysclk_forced)
- 		snd_soc_component_update_bits(component, WM8962_CLOCKING2,
- 				WM8962_SYSCLK_ENA_MASK, 0);
- 
--- 
-2.50.1 (Apple Git-155)
+[ ... ]
 
+> @@ -2506,11 +2507,17 @@ static void wm8962_configure_bclk(struct snd_soc_=
+component *component)
+> =20
+>  	/* DSPCLK_DIV can be only generated correctly after enabling SYSCLK.
+>  	 * So we here provisionally enable it and then disable it afterward
+> -	 * if current bias_level hasn't reached SND_SOC_BIAS_ON.
+> +	 * if current bias_level hasn't reached SND_SOC_BIAS_ON. If SYSCLK
+> +	 * is already running (DAPM may hold it on below BIAS_ON, e.g. for
+> +	 * microphone detection), leave it alone.
+>  	 */
+> -	if (snd_soc_dapm_get_bias_level(dapm) !=3D SND_SOC_BIAS_ON)
+> +	if (snd_soc_dapm_get_bias_level(dapm) !=3D SND_SOC_BIAS_ON &&
+> +	    !(snd_soc_component_read(component, WM8962_CLOCKING2) &
+> +	      WM8962_SYSCLK_ENA)) {
+>  		snd_soc_component_update_bits(component, WM8962_CLOCKING2,
+>  				WM8962_SYSCLK_ENA_MASK, WM8962_SYSCLK_ENA);
+> +		sysclk_forced =3D true;
+> +	}
+> =20
+>  	/* DSPCLK_DIV field in WM8962_CLOCKING1 register is used to generate
+>  	 * correct frequency of LRCLK and BCLK. Sometimes the read-only value
+> @@ -2522,7 +2529,7 @@ static void wm8962_configure_bclk(struct snd_soc_co=
+mponent *component)
+>  	usleep_range(500, 1000);
+>  	dspclk =3D snd_soc_component_read(component, WM8962_CLOCKING1);
+> =20
+> -	if (snd_soc_dapm_get_bias_level(dapm) !=3D SND_SOC_BIAS_ON)
+> +	if (sysclk_forced)
+>  		snd_soc_component_update_bits(component, WM8962_CLOCKING2,
+>  				WM8962_SYSCLK_ENA_MASK, 0);
+
+[Severity: Medium]
+Can this still clear WM8962_SYSCLK_ENA behind DAPM's back when
+wm8962_configure_bclk() races with a concurrent DAPM transition?
+
+soc_pcm_hw_params() calls wm8962_hw_params() under card->pcm_mutex without
+card->dapm_mutex, while DAPM paths such as wm8962_beep_work() ->
+snd_soc_dapm_sync() hold only card->dapm_mutex:
+
+CPU0                                 CPU1
+wm8962_hw_params()
+  bias_level =3D=3D SND_SOC_BIAS_ON
+  wm8962_configure_bclk()
+                                     wm8962_beep_work()
+                                       snd_soc_dapm_sync()
+                                         bias_level < SND_SOC_BIAS_ON
+                                         clear WM8962_SYSCLK_ENA
+  bias_level !=3D SND_SOC_BIAS_ON
+  WM8962_SYSCLK_ENA =3D=3D 0
+  set WM8962_SYSCLK_ENA
+  sysclk_forced =3D true
+  usleep_range(500, 1000)
+                                     wm8962_beep_work()
+                                       snd_soc_dapm_sync()
+                                         set WM8962_SYSCLK_ENA
+                                         bias_level =3D SND_SOC_BIAS_ON
+  if (sysclk_forced)
+    clear WM8962_SYSCLK_ENA          <-- clobbers DAPM SYSCLK
+
+Because the post-sleep check was changed from bias_level !=3D SND_SOC_BIAS_=
+ON
+to sysclk_forced, CPU0 now disables WM8962_SYSCLK_ENA even after DAPM has
+powered SYSCLK back on and reached SND_SOC_BIAS_ON.  That leaves the SYSCLK
+widget believing the clock is enabled, causing DC servo timeouts and silenc=
+e.
+
+There is also a smaller window between snd_soc_component_read() and
+snd_soc_component_update_bits(): if DAPM sets WM8962_SYSCLK_ENA in between,
+sysclk_forced is still set and the clock is cleared after the sleep.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216053028.1400=
+1-1-sidchintamaneni@gmail.com?part=3D1
