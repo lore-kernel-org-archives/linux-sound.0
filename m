@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797390775;
-	b=t9qRPyX7Vimqg5y9xmBy8ovISzgyMAfp7PXVOJzPYMBNMu6ch43Vo5M2hfuzjQhQgi8+
-	 wJkG6tpnCz9iDRSDqwWm0IcOlSPYcYKuTK7mWkokeVSTc1fUD8zzXj+wKks2L0HZzbm9B
-	 LUJkIx3JPUeiJBfGD7sNuoNL+WwPiik1KpLd3AuxAfZLLt3/+C97X+xUDg09GCg+rJHvf
-	 dHwzhA8qs+ofEAqQSSOel3N8NOM2jQg3xDNWiZjvrolmpfc9NOwpJFalbKbs3Wz6AKChN
-	 eLejxoyqeP3rNnsYAbY97wzrgaXDVyg5HN9p+/nZ03XziEQv9Gy40z3QsfqS/1udUKA==
+	b=OidGa4iYNZHLpY7U9g4rGYZPAQfpXMVNNhRg6lfBdVu51eIAgZuUAU4BbjJ9hAEfZxjw
+	 MNEOZTkeCjLQIPMWVpXeK37/vki1sG4nNtQcnadn4QggogHUwsXzThLYWnRzp2u1u5fsK
+	 6CGhc0+up4MwNr9WNRt2C7EqyLRoy8uiSLOT/zyxp9HmZClxVwoawXZEV5TXUKBb60Ho5
+	 etBtwmnrjqGWv+NRavItYE+d409Wl55Nrnqbott61dWowl62y5WTR2dgcVe4lqOss8NCx
+	 2F1NylhLsaTicUxwerqoygI9/F/33AHAkDyUSNlmzfDIWCHsjU/0E0jGtfwHgCxHbzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797390775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ifWZpsUXSmPxhChXWIb0K3qaTdhRe2Kd3xl10EIkiGk=;
-	b=SEukArXDE4TS1BVMZkaCXUqLmOYp1rnA/UuDuaF+rPVKTVxq1Ru3evlUU3N9H4zOlhxM
-	 wlSyfdGr7kHk4/9ouhhOuC9BNU+cEaZDvaCZ0B57fCpJ0/Cdn7ICXX+U7n7FbUWaRdBhq
-	 eqajs7IC9j3oORuLvkZ5wjeWEs5iVsFrHRGe0S65xw5TEArHC/spM8n1keXi+1IJg3dC2
-	 CjThrwiXYXhVKJFca0y/0hEdY4R/02zdJllPjUigUch2FkHvC62ZRVe7M8gsKMPgGEATw
-	 Y01Bg9e9bOy4If3EtlpX4FtRMjyTOFC31lPm/iZy78BYiXHEBQ+AlQgwDd6IIwe5fDw==
+	bh=RzVGPlw3Za7+t7BnzL3dtspEIWvKKRyBu4jNAesovX0=;
+	b=xdR1gOSg6C91mczPew8SwsWMTvgQQOsvCpr/5lz06gJRU5AmnDIt+iUjHRzA7b/s9G/1
+	 mO2ALyeiagtueWh2uNHsNtf6Fuo15tIJCoL7tar445SrgYtD441y8xOfQE3dycXEEYfm1
+	 ts4O26xhNTjN52shhPr4K+b/YuqlP0gT1i4M7+F+gapJyL8APjsKRoFr05cv2ayq01+cK
+	 LmlYd4nkQxzPycYtpR871tkScA7A8oC82SM0nq0t0O7UBD5+Lwfp2xmIyBIwU62VT5ejR
+	 +pVf/6151FJFKSgOXq7OvdaziUuX8o4P5JwI/xtIye3bcSLGDzdR2FqJvHOUh6IHi7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faQXjfK+;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSgnWpjE;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79298606A689
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:12:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79298606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C589606A331
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C589606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faQXjfK+
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4ea3c5afaso12762027b3.1
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:12:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSgnWpjE
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b5981c4834so15894227b3.2
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:12:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797390770; x=1797995570; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797390773; x=1797995573; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ifWZpsUXSmPxhChXWIb0K3qaTdhRe2Kd3xl10EIkiGk=;
-        b=faQXjfK+kyqFpGk0XcMmtGQA2EzaAe96MwBtDQnJEte7cs99SYZmiG0A9k6E5PAu1Y
-         x2EWurnBjXxTogs2DwQFd2kG5Zaf/xIEyQOCRfMuCSb0brxcvPhmPg+ccJcNuwPP9Aip
-         xzDSD2cGlHTnV17a7XWP47eLpBe0zXiDPbhpMPL4PMjVMKotqQU4lb7HGe9TlO5tRJbg
-         KIbTN0D4rHEWeEq/TGGFOSBdOeViwFvoFZnTGJWRL1U0rx8Wdu/ZyiWydCJf+b2f2CbZ
-         QHinc0mzUXfTXNk3ghOdxMsXCLkgCJNKixQu9XT9XnXOENlu6pzhC/sUfVs08ANJtT8Q
-         zvXg==
+        bh=RzVGPlw3Za7+t7BnzL3dtspEIWvKKRyBu4jNAesovX0=;
+        b=dSgnWpjEEKAtcs4prhLk8b1Jh28yhHubIbEUqc+zuFEOC1zOJCBd0Jgp/0OLyABkjN
+         +R5Qv7IviNRXLx0S38NF8FTcmTwOmmrvquaMNGGFglAKOyaYlxzs8ptyZ7zrfEIaRvvV
+         94ssLmxibM+4eLnHvVmHZFjdYt3hXStzsmIRFcXppiv5MvWfU8nZ68vk1HMn2A9oZbgl
+         aZnuk7bUcJ/tQu2AMHrleFfV6D/vMny50nBP4bl/XfRzICUDN23SkFabWXwgvDjpF1FO
+         GeRhYhUdT8qJF9We9C8raVDx2Txm8jkGpNlTIY8vVBmY2YFXnjREqwDVTCf2lWTDJuw4
+         G06Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797390770; x=1797995570;
+        d=1e100.net; s=20260707; t=1797390773; x=1797995573;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ifWZpsUXSmPxhChXWIb0K3qaTdhRe2Kd3xl10EIkiGk=;
-        b=OeBqQ/XSoAZuNMjw5Kf2L1+WWcAek5ZePY8OlMllKh7XDIRS0lnRDVQKopQ6vbr/Hw
-         jBfh/nFtu95wM0DUSsXBvptyCZsQAKDFW6i4nppcyb71qjHIMWzbvI+MxTyQvdnxn6vd
-         SyfMaYtJcelka7fXijfhSZTcW+0/aB+3xOI8H+Xn+u9Lz47Ji78idDx8L+x+zeCoTONn
-         q65ORcTxE/Fl5WTEGGDNPnH/oYhTDtQIumGD3/XOE15vWexGQqQfeAKCcTAcKeYiDXzN
-         IlGMBz09imfcx6+g7Q2PvQZf0kBuFSkHar5s2bLmeK1bhhpAwuQ1tuaZ/sMitLUq3h79
-         eQQw==
-X-Forwarded-Encrypted: i=1; AL+hErE9DLffgVJsPlkoUnTXc7/4YXxCWu10T+1rY8UCt2LNhS64faDeLyrnr6UmAd9YhgALKU7QoqBrAMZZCA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCa80XScBClGly1xAzZ8jmnkkmaK4lUADficnl8gJdeBHt0Igi
-	zE9TfMoJhOp9fi6jsU+1G5ju3LlhqxTth34qlXBHV/dFHZYAj6g3/QH1
-X-Gm-Gg: AZFdTZeTu74NwwR92iqDzHDfd23+au2uPO92ZBL0k+VQqHUgUejLuHO7qHB0rH8SIGj
-	v4yTwjdd65f94/FwRzKuDeqDXeuukAkzF26N8PmUwTrk8dYDBXA0F7rTkmO5XwN9dQA616IFYUx
-	vY0e3qLzcz8FaHk29vY4aLqEpvKroZ0fujv+MKxl/5VXOn8+Pfyj/dGsopAd36ZImhrfANbAkfT
-	2RkyWlINSbax97WjRE9jR2QVbxLXxnmB2YYZfMkQEdI2wkFtVJsLN9OBvWLzWvSh9FhKaQmEE/h
-	ZUovo3YOX+KQbEkTdNd7zqHv8iJndrVpQrevwTsDivoTUPKPuREcmv4+TUcHl1nhZUnpfO0Qruc
-	whQflsw+24XaKrHE4oj9Dcd18XD6zR7I/IzF8r5RebZer6U3/AMKge0f4jnjMizGS9VPvl3rJVV
-	gLrKGGQoWLKlNA0bXKAyg6vlz+0z0u2zISZRl/hi6XZ2fPAcM1X2nQ9KkbmyySVew4GrFeF3yEo
-	o99D4vwXlnySal11ksRScKFI+4FAIOeEDW7EIYA5BV5NXKSm9LMbcGBlcW5Vw7swSUqlQe2N/fg
-	p3GYctVbZfkaz1Thqu3tlbmgbniHACIiWb7ENOZ7sg2s6o7azfcqqeAXSrgnPT4QjM2qWQ9Ogvn
-	DjXLNDetf0jKMn+yy3amnZC7jO1cvcHyqkrduVTK+aNW9DJDLivfOgSwBfFg5n9Op9G+oLzPa0u
-	xtW2mLKQ8=
-X-Received: by 2002:a05:690c:3181:b0:8b4:d2c9:6e31 with SMTP id 00721157ae682-8b7bf2cf470mr2128467b3.109.1797390770139;
-        Tue, 15 Dec 2026 19:12:50 -0800 (PST)
+        bh=RzVGPlw3Za7+t7BnzL3dtspEIWvKKRyBu4jNAesovX0=;
+        b=Sduz0ndrirtUSOrx4iwL8UmlrEKmkET3N14+O5YSS2WjlbrDDs4dgdERktYq8Kap5h
+         LXz63Wp8UGGQwQi0lUC1VrUCo/uOiPxy1q0T9ykhGQVuLeffRi2V2Uh3VIvyikSJgK4d
+         OE1kkB0Gp4JIZjFA09uG0kGnR0yFP2aE6BGEesOK/CavTgU8jSU05aeQbHv6H7YDQQaQ
+         M4JM2udU79unrP8usMthqT8FMOb1f3Z5LzMeuHwtMify9oGLHWy2i2Eb+hviErRxki1o
+         Pgagsf6RVH5C2uasHuebe+BFxI3hgRsmX+inEtUKfzAxEZxYEAeIT/KOD95Wg4rG5sgX
+         +UdA==
+X-Forwarded-Encrypted: i=1; AL+hErGiBE2eMBKy7hvqlBmgM6c8WoY3UvpkbH58CsIsZDH0Outj0S461rr5stumy91ELIrwj+uN00O6Bmpl/Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoh18LRqPr63zgZDEuGQjEaw8rV89wYCDQ5aIRtAxtZzzjly/o
+	VHkE+jIcbq5pBOrZTTmuJFb1KkroLFBTnejqDNGfaumoBBcvqdAerDZK
+X-Gm-Gg: AZFdTZdIxA07WlPa86I/xu52HuUmQe32ShrXizD9BgdBlo8w1r98d7Sw3qMHjp0a0cw
+	NuQrIvUOSS9ljsbLpj7xo0BtvR/unhZRujT7w9dkkf17iPiUWDQdhW9eT1HwbavGGcjaucoIPbI
+	hDFu/8YCs1Oz8TiafZzGhEp3fhqis8d8+zGjYwXEgNjW96z7I+pqWwwssW5/DwCKJccqWsAVVN4
+	AYVDNPZb13PfyMT5XDBbaRP9wDz18z1XL5lQNV+LMB+NOgzNSGAarFkU7vemzaiWuKQecuHvsNC
+	cPGnMIL8crwD0IMVZHeSw96uW6TUbMUe1ne+c7EI1cRvIEEoI1EFjz79JNcGataC78+JVEU7we4
+	m2gELiKzQx04juFhB8WM8snHHsaA0k+Le+aBjjcLJ9sXottNY0WhIZ9cH9spN3/deftlzPMcBGq
+	Y46c9QwShUYeXDfsU9Wrq2MnFWAOoIF9h6RVo0tUWqF7oBw1SR/BBpri9E8TzXFJegRfYwfWzuY
+	nV3TEbSR1pSJjR6jA3/91VJjZZfg69dDXVSLpaWkpj/0d3wc2/MCxmGWlfOHlm20caXHkSVI4n8
+	Bc/Lms8wKa8nntGFmLz8/RYNdo/rVEiLBaM/Mzu7ampjc9J+s8uczFgmxbTycNb/oI8+Ft2pJWy
+	K72XF2Vxlqzt1i+kaqqqBeXnq70TgoqPAxGsInn4B6OqBpiMuKfHQtCjtyRdtmYVilb2mcjpcdL
+	SETRQrlno=
+X-Received: by 2002:a05:690c:6607:b0:8b4:d2fa:9cef with SMTP id 00721157ae682-8b7bedb0ddbmr2664447b3.1.1797390773263;
+        Tue, 15 Dec 2026 19:12:53 -0800 (PST)
 Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.12.47
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.12.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:12:48 -0800 (PST)
+        Tue, 15 Dec 2026 19:12:52 -0800 (PST)
 From: Frank van de Pol <fvdpol@gmail.com>
 To: tiwai@suse.de,
 	perex@perex.cz
@@ -89,9 +89,9 @@ Cc: corbet@lwn.net,
 	fvdpol@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 05/13] ALSA: jockey3: Add KUnit tests for the Ploytec codec
-Date: Tue, 15 Dec 2026 23:12:06 -0400
-Message-ID: <20261216031214.1454822-6-fvdpol@gmail.com>
+Subject: [PATCH v7 06/13] ALSA: jockey3: Add optimized codec variants
+Date: Tue, 15 Dec 2026 23:12:07 -0400
+Message-ID: <20261216031214.1454822-7-fvdpol@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216031214.1454822-1-fvdpol@gmail.com>
 References: <20261216031214.1454822-1-fvdpol@gmail.com>
@@ -106,1775 +106,767 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add KUnit tests to confirm that the bit-plane encoder and decoder are
-correct.
+Add 64-bit and 32-bit implementations of the Ploytec encoder and
+decoder, and make them the default.
 
-The codec is a bit permutation between ALSA's S24_3LE frames and the
-Ploytec wire format, and it has to give the same result on every
-architecture. That becomes especially important with the optimized
-implementations in the next patch. They work on whole words rather than
-single bits, so they are not obviously correct by reading, and their
-result must not depend on the byte order or the word size of the
-machine. The tests use fixed vectors and a seeded generator, so every
-architecture, big-endian or little-endian, runs identical data.
+The portable implementation moves one bit at a time. The new variants
+spread and gather the bits a word at a time, with lookup tables for the
+encoder and multiplications for the decoder. The comment in
+ploytec_codec.c derives the constants. A build compiles exactly one
+implementation: the 64-bit or the 32-bit one by word size, or the
+portable one when SND_USB_JOCKEY3_REFERENCE_CODEC is set.
 
-The tests land before the optimized implementations, so that those are
-added against a suite that already passes on the readable reference
-implementation.
+Captured data comes in by DMA, so the decoder has to fetch it from
+memory. Prefetch the next frame while decoding the current one, for CPUs
+that do not read ahead by themselves. On a Raspberry Pi 1B+ this takes
+decoding from 740 to 474 ns per frame. CPUs that do read ahead gain
+nothing and lose little: 1.5 ns per frame more on a Raspberry Pi 4B
+(57.3 to 58.8 ns), 0.2 ns on a Core i5-6500 running a 32-bit kernel
+(19.4 to 19.6 ns), and no measurable change on a Core i7-1370P. The
+encoder is not affected.
 
-The tests check the codec against a declarative bit map of the wire
-format, not against a second copy of the conversion loops. A bit
-permutation is linear over GF(2). The tests establish that linearity
-holds and measure the result for every basis vector, which together
-determine the output for every possible input. Golden vectors from an
-independent Python model of the format guard against the codec and the
-bit map agreeing on a wrong layout.
-
-Further cases cover batching, buffer overruns, unaligned buffers and
-the wire bytes and bits the device does not use.
-
-The codec functions are not exported, so the test object is linked into
-the driver module. Nothing in the codec is changed to make it testable.
-
-ploytec_codec_test_vectors.h is generated; its header comment says how.
+The KUnit suite from the previous patch validates whichever
+implementation the build selected. This patch adds one test to it, which
+checks that the preprocessor chain selected the implementation the
+configuration asks for.
 
 Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
 ---
- sound/usb/jockey3/.kunitconfig                |  12 +
- sound/usb/jockey3/Kconfig                     |  26 +
- sound/usb/jockey3/Makefile                    |   4 +
- sound/usb/jockey3/ploytec_codec_kunit.c       | 855 ++++++++++++++++++
- .../usb/jockey3/ploytec_codec_test_vectors.h  | 793 ++++++++++++++++
- 5 files changed, 1690 insertions(+)
- create mode 100644 sound/usb/jockey3/.kunitconfig
- create mode 100644 sound/usb/jockey3/ploytec_codec_kunit.c
- create mode 100644 sound/usb/jockey3/ploytec_codec_test_vectors.h
+ sound/usb/jockey3/Kconfig               |  23 +-
+ sound/usb/jockey3/jockey3.c             |   4 +
+ sound/usb/jockey3/ploytec_codec.c       | 515 +++++++++++++++++++++++-
+ sound/usb/jockey3/ploytec_codec.h       |   3 +
+ sound/usb/jockey3/ploytec_codec_kunit.c |  51 ++-
+ 5 files changed, 577 insertions(+), 19 deletions(-)
 
-diff --git a/sound/usb/jockey3/.kunitconfig b/sound/usb/jockey3/.kunitconfig
-new file mode 100644
-index 0000000000000..a562106b37b8f
---- /dev/null
-+++ b/sound/usb/jockey3/.kunitconfig
-@@ -0,0 +1,12 @@
-+CONFIG_KUNIT=y
-+
-+CONFIG_SOUND=y
-+CONFIG_SND=y
-+CONFIG_SND_PCM=y
-+
-+CONFIG_USB_SUPPORT=y
-+CONFIG_USB=y
-+CONFIG_SND_USB=y
-+
-+CONFIG_SND_USB_JOCKEY3=y
-+CONFIG_SND_USB_JOCKEY3_CODEC_KUNIT_TEST=y
 diff --git a/sound/usb/jockey3/Kconfig b/sound/usb/jockey3/Kconfig
-index 83135d65b3ffd..09939ec9691e8 100644
+index 09939ec9691e8..cd81bc9904e3e 100644
 --- a/sound/usb/jockey3/Kconfig
 +++ b/sound/usb/jockey3/Kconfig
-@@ -14,3 +14,29 @@ config SND_USB_JOCKEY3
- 
+@@ -15,6 +15,23 @@ config SND_USB_JOCKEY3
  	  To compile this driver as a module, choose M here: the module
  	  will be called snd-reloop-jockey3.
-+
-+config SND_USB_JOCKEY3_CODEC_KUNIT_TEST
-+	bool "KUnit tests for the Ploytec codec" if !KUNIT_ALL_TESTS
+ 
++config SND_USB_JOCKEY3_REFERENCE_CODEC
++	bool "Use portable reference codec implementation"
 +	depends on SND_USB_JOCKEY3
-+	depends on KUNIT
-+	depends on KUNIT=y || SND_USB_JOCKEY3=m
-+	default KUNIT_ALL_TESTS
++	depends on EXPERT && !COMPILE_TEST
 +	help
-+	  Enable KUnit tests for the Ploytec bit-plane encoder and decoder.
-+	  The tests validate the codec against a declarative description
-+	  of the wire format, and prove the mapping is a complete bit
-+	  permutation.
++	  The Jockey 3 driver normally uses an architecture-optimized
++	  bit-packing codec (separate 32-bit and 64-bit variants) to convert
++	  between ALSA's S24_3LE sample format and the Ploytec wire format.
++	  This is the default on all architectures.
 +
-+	  Because the codec functions are internal to the driver, the tests
-+	  are linked into the snd-reloop-jockey3 module itself rather than
-+	  built separately.
-+
-+	  KUnit tests run during boot and output the results to the debug
-+	  log in TAP format (https://testanything.org/). Only useful for
-+	  kernel devs running KUnit test harness and are not for inclusion
-+	  into a production build.
-+
-+	  For more information on KUnit and unit tests in general, refer
-+	  to the KUnit documentation in Documentation/dev-tools/kunit/.
++	  Say Y to build the driver with the portable reference
++	  implementation instead. It is much slower, and is intended as a
++	  readable definition of the wire format and as a fallback on
++	  architectures where the optimized codec has not been exercised.
 +
 +	  If unsure, say N.
-diff --git a/sound/usb/jockey3/Makefile b/sound/usb/jockey3/Makefile
-index 0e81aea50f9ac..381f006134930 100644
---- a/sound/usb/jockey3/Makefile
-+++ b/sound/usb/jockey3/Makefile
-@@ -1,3 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- obj-$(CONFIG_SND_USB_JOCKEY3) += snd-reloop-jockey3.o
- snd-reloop-jockey3-y := jockey3.o ploytec_proto.o ploytec_codec.o
 +
-+# The codec functions are not exported, so the KUnit tests are
-+# linked into the driver module rather than built as a separate test module.
-+snd-reloop-jockey3-$(CONFIG_SND_USB_JOCKEY3_CODEC_KUNIT_TEST) += ploytec_codec_kunit.o
-\ No newline at end of file
-diff --git a/sound/usb/jockey3/ploytec_codec_kunit.c b/sound/usb/jockey3/ploytec_codec_kunit.c
-new file mode 100644
-index 0000000000000..2b7eeb3a1b11b
---- /dev/null
-+++ b/sound/usb/jockey3/ploytec_codec_kunit.c
-@@ -0,0 +1,855 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ *   ALSA driver for Reloop Jockey 3 devices
-+ *   KUnit tests for the Ploytec bit-plane codec
+ config SND_USB_JOCKEY3_CODEC_KUNIT_TEST
+ 	bool "KUnit tests for the Ploytec codec" if !KUNIT_ALL_TESTS
+ 	depends on SND_USB_JOCKEY3
+@@ -23,9 +40,9 @@ config SND_USB_JOCKEY3_CODEC_KUNIT_TEST
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  Enable KUnit tests for the Ploytec bit-plane encoder and decoder.
+-	  The tests validate the codec against a declarative description
+-	  of the wire format, and prove the mapping is a complete bit
+-	  permutation.
++	  The tests validate whichever codec variant the build selected
++	  against a declarative description of the wire format, and prove
++	  the mapping is a complete bit permutation.
+ 
+ 	  Because the codec functions are internal to the driver, the tests
+ 	  are linked into the snd-reloop-jockey3 module itself rather than
+diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
+index 49eac7c10a16b..a1a83a1ceb24e 100644
+--- a/sound/usb/jockey3/jockey3.c
++++ b/sound/usb/jockey3/jockey3.c
+@@ -5,6 +5,8 @@
+  *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
+  */
+ 
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++
+ #include <linux/types.h>
+ #include <linux/atomic.h>
+ #include <linux/module.h>
+@@ -1391,6 +1393,8 @@ static int jockey3_initialize(struct jockey3_chip *chip, int model)
+ 			 (fw_version >> 16) & 0xFF, (fw_version >> 8) & 0xFF,
+ 			 (fw_version >> 4) & 0x0F, fw_version & 0x0F);
+ 
++	dev_dbg(&chip->intf0->dev, "Using the %s codec\n", ploytec_codec_name);
++
+ 	rate = 44100;	// default sample rate at power-on
+ 	ret = jockey3_set_rate(chip, rate, true);
+ 	if (ret < 0)
+diff --git a/sound/usb/jockey3/ploytec_codec.c b/sound/usb/jockey3/ploytec_codec.c
+index 6cbbc26ac5cac..3cf782e826fec 100644
+--- a/sound/usb/jockey3/ploytec_codec.c
++++ b/sound/usb/jockey3/ploytec_codec.c
+@@ -6,6 +6,9 @@
+  *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
+  */
+ 
++#include <linux/cache.h>
++#include <linux/prefetch.h>
++#include <linux/unaligned.h>
+ #include <linux/string.h>
+ #include "ploytec_codec.h"
+ 
+@@ -43,10 +46,15 @@
+  * format the functions below implement.
+  */
+ 
++#if IS_ENABLED(CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC)
++
+ /*
+- * This implementation of the Ploytec codec performs a bit gather/scatter
+- * operation with minimal optimization. It mainly serves as a readable
+- * definition of the wire format.
++ * The reference implementation of the Ploytec codec performs a bit
++ * gather/scatter operation with minimal optimization. It mainly serves as a
++ * readable definition of the wire format, and as the oracle the optimized
++ * variants below are validated against.
 + *
-+ *   Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
++ * Selected by CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC.
+  */
+ 
+ /**
+@@ -133,6 +141,488 @@ static inline void ploytec_decode_s24_3le(u8 *dest, const u8 *src)
+ 		dest[0x11] |= (((src[0x20 + i] & 0x04) >> 2) << (7 - i));
+ 	}
+ }
++#elif defined(CONFIG_64BIT)
++/**
++ * DOC: Ploytec bit-plane interleaving optimization
++ *
++ * CORE PERFORMANCE PROBLEM:
++ * The Ploytec firmware uses a non-standard "bit-plane" format where bits
++ * from different channels are interleaved into the same byte. The naive
++ * implementation processes data bit-by-bit using heavily nested loops,
++ * causing massive CPU overhead due to serial bit-shifting operations,
++ * branch mispredictions, and an inability to utilize hardware pipelines.
++ *
++ * THE SOLUTION: SWAR (SIMD Within A Register) & INT-MULTIPLIERS
++ * Instead of bit-by-bit iteration, we treat entire 32-bit or 64-bit blocks
++ * of memory as parallel vector lanes inside standard CPU registers. This
++ * completely eliminates loops and branches, reducing operations to a small,
++ * deterministic chain of native processor instructions.
++ *
++ * -------------------------------------------------------------------------
++ * 1. ENCODING MATH: BIT-SPREAD LOOKUP TABLES (LUT)
++ * -------------------------------------------------------------------------
++ * To encode, we must take a single 8-bit channel byte (e.g., b7 b6 b5 ... b0)
++ * and "spread" its bits across an 8-byte destination block so that each bit
++ * lands on bit 0 of 8 separate bytes.
++ *
++ * 64-Bit Implementation:
++ * We use a constant 256-entry 64-bit LUT (ploytec_bit_spread_64). For any
++ * byte value, the table returns a u64 where the bits are perfectly spaced out:
++ * Input Byte:  0b11000000
++ * u64 Return:  0x0000000000000101 (Bit 7 and 6 mapped to byte 0 and 1)
++ *
++ * By loading the spread values of two channels simultaneously, we shift the
++ * second channel by 1 (<< 1) to align its bits to bit position 1, and bitwise
++ * OR them together. This encodes two full channels into an 8-byte frame using
++ * just two lookups and a single 64-bit store.
++ *
++ * 32-Bit Implementation:
++ * A 32-bit register cannot hold 8 spread bytes at once. Thus, the 32-bit
++ * variant splits the input byte into two 4-bit nibbles, which share one
++ * 16-entry 32-bit LUT (ploytec_bit_spread_32). Each lookup fills 4 bytes of
++ * destination memory natively using 32-bit registers, maintaining low
++ * register pressure and avoiding 64-bit arithmetic emulation penalties on
++ * 32-bit architectures (like ARM32/armhf).
++ *
++ * -------------------------------------------------------------------------
++ * 2. DECODING MATH: PARALLEL BIT GATHER VIA MAGIC MULTIPLIERS
++ * -------------------------------------------------------------------------
++ * To decode, we must perform the inverse: extract a specific bit position
++ * from 8 consecutive bytes in memory and pack them back into a single byte.
++ *
++ * 64-Bit Implementation (`pack_bit_plane64`):
++ * 1. Load 8 bytes into a u64 register.
++ * 2. Shift right by the desired bit index and mask with 0x0101010101010101ULL.
++ * This leaves the target bit isolated as bit 0 of every single byte.
++ * 3. Multiply the masked u64 by the magic constant: 0x8040201008040201ULL.
++ *
++ * This multiplication acts as a parallel shift-and-add engine:
++ * Byte 7 is multiplied by 0x01 (shifted << 0)
++ * Byte 6 is multiplied by 0x02 (shifted << 1)
++ * ...
++ * Byte 0 is multiplied by 0x80 (shifted << 7)
++ *
++ * The mathematical properties of this multiplication collapse all 8 isolated
++ * bits perfectly into the most significant byte (the highest 8 bits) of the
++ * u64 register. A final logical shift right (>> 56) extracts the completed
++ * audio byte in a single operation.
++ *
++ * 32-Bit Implementation (`pack_bit_plane32`):
++ * To avoid emulating 64-bit multiplication on a 32-bit CPU, we read two
++ * separate 4-byte halves into native u32 registers. We apply the 32-bit
++ * magic multiplier (0x08040201U) to both halves independently. This collapses
++ * each half into a 4-bit nibble at the top of each register. We then combine
++ * the two resulting nibbles `(high << 4) | low` to form the final byte.
++ *
++ * -------------------------------------------------------------------------
++ * 3. ENDIANNESS & ALIGNMENT MITIGATION
++ * -------------------------------------------------------------------------
++ * All bitwise shifting (`<<`, `>>`) and multiplier math inside CPU registers
++ * is inherently endian-agnostic. However, reading and writing these multi-byte
++ * integers (u32/u64) directly to physical RAM introduces two system hazards:
++ * - Byte Inversion on Big Endian architectures (e.g., MIPS, PowerPC).
++ * - Kernel Alignment Faults (SIGBUS) on alignment-strict processors.
++ *
++ * To ensure safe, architecture-independent execution, all memory interfaces
++ * utilize the kernel's `get_unaligned_le32/64` and `put_unaligned_le32/64`
++ * macros (or user-space memcpy/bswap equivalents).
++ *
++ * On little-endian architectures with unaligned support (x86_64, arm64, armhf),
++ * the compiler optimizes these macros completely out, compiling down to standard,
++ * zero-overhead native instruction loads and stores. On big-endian or strict-
++ * alignment architectures, the macros safely handle arbitrary memory addresses
++ * and emit hardware byte-swaps (`rev`) automatically.
++ *
++ * -------------------------------------------------------------------------
++ * 4. EMPIRICAL PERFORMANCE TESTING
++ * -------------------------------------------------------------------------
++ * Compared to the reference implementation, testing of these optimized
++ * versions showed a significant improvement, justifying the added complexity
++ * from these optimizations. The table shows the speed-up and the time in ns
++ * for encoding (4ch) or decoding (6ch) a sample frame on the validation
++ * hardware, measured inside the kernel through the batch API, at the batch
++ * sizes the driver uses (10 frames per encode call, 8 per decode):
++ *
++ *                      Encode                      Decode
++ *   Arch    Bit  speed-up  cached  memory   speed-up  cached  memory
++ *   i386     32      5.0x    10.0    10.1       5.6x    19.2    19.6
++ *   x86_64   64     10.0x     1.8     1.9      10.6x     4.0     4.2
++ *   armhf    32      5.6x   164.6   240.2       7.0x   367.3   473.8
++ *   arm64    64      6.7x    13.9    16.9       4.4x    48.4    58.8
++ *
++ * "cached" has the source in the L1 cache, "memory" outside the L1 and L2
++ * caches. The decoder sees the latter, as captured data comes in by DMA. The
++ * speed-up is against the portable reference codec on the same machine, with
++ * a cached source, so it is comparable across rows; the times are not.
++ *
++ * i386 on a Core i5-6500, x86_64 on a Core i7-1370P, armhf on a Raspberry
++ * Pi 1B+ (ARMv6), arm64 on a Raspberry Pi 4B.
 + */
++
++/*
++ * Bit (7 - i) of @b in bit 0 of byte i, for all eight bytes: copy @b to every
++ * byte, keep in each the one bit it is to carry, and let the addition move
++ * "not zero" to bit 7. No byte carries into the next: 0x80 + 0x7f is 0xff.
++ */
++#define SPREAD(b)							\
++	(((((b) * 0x0101010101010101ULL & 0x0102040810204080ULL) +	\
++	   0x7f7f7f7f7f7f7f7fULL) >> 7) & 0x0101010101010101ULL)
++
++/* The 8-byte bit-plane pattern of every possible input byte */
++static const u64 ploytec_bit_spread_64[256] = {
++	SPREAD(0x00), SPREAD(0x01), SPREAD(0x02), SPREAD(0x03),
++	SPREAD(0x04), SPREAD(0x05), SPREAD(0x06), SPREAD(0x07),
++	SPREAD(0x08), SPREAD(0x09), SPREAD(0x0a), SPREAD(0x0b),
++	SPREAD(0x0c), SPREAD(0x0d), SPREAD(0x0e), SPREAD(0x0f),
++	SPREAD(0x10), SPREAD(0x11), SPREAD(0x12), SPREAD(0x13),
++	SPREAD(0x14), SPREAD(0x15), SPREAD(0x16), SPREAD(0x17),
++	SPREAD(0x18), SPREAD(0x19), SPREAD(0x1a), SPREAD(0x1b),
++	SPREAD(0x1c), SPREAD(0x1d), SPREAD(0x1e), SPREAD(0x1f),
++	SPREAD(0x20), SPREAD(0x21), SPREAD(0x22), SPREAD(0x23),
++	SPREAD(0x24), SPREAD(0x25), SPREAD(0x26), SPREAD(0x27),
++	SPREAD(0x28), SPREAD(0x29), SPREAD(0x2a), SPREAD(0x2b),
++	SPREAD(0x2c), SPREAD(0x2d), SPREAD(0x2e), SPREAD(0x2f),
++	SPREAD(0x30), SPREAD(0x31), SPREAD(0x32), SPREAD(0x33),
++	SPREAD(0x34), SPREAD(0x35), SPREAD(0x36), SPREAD(0x37),
++	SPREAD(0x38), SPREAD(0x39), SPREAD(0x3a), SPREAD(0x3b),
++	SPREAD(0x3c), SPREAD(0x3d), SPREAD(0x3e), SPREAD(0x3f),
++	SPREAD(0x40), SPREAD(0x41), SPREAD(0x42), SPREAD(0x43),
++	SPREAD(0x44), SPREAD(0x45), SPREAD(0x46), SPREAD(0x47),
++	SPREAD(0x48), SPREAD(0x49), SPREAD(0x4a), SPREAD(0x4b),
++	SPREAD(0x4c), SPREAD(0x4d), SPREAD(0x4e), SPREAD(0x4f),
++	SPREAD(0x50), SPREAD(0x51), SPREAD(0x52), SPREAD(0x53),
++	SPREAD(0x54), SPREAD(0x55), SPREAD(0x56), SPREAD(0x57),
++	SPREAD(0x58), SPREAD(0x59), SPREAD(0x5a), SPREAD(0x5b),
++	SPREAD(0x5c), SPREAD(0x5d), SPREAD(0x5e), SPREAD(0x5f),
++	SPREAD(0x60), SPREAD(0x61), SPREAD(0x62), SPREAD(0x63),
++	SPREAD(0x64), SPREAD(0x65), SPREAD(0x66), SPREAD(0x67),
++	SPREAD(0x68), SPREAD(0x69), SPREAD(0x6a), SPREAD(0x6b),
++	SPREAD(0x6c), SPREAD(0x6d), SPREAD(0x6e), SPREAD(0x6f),
++	SPREAD(0x70), SPREAD(0x71), SPREAD(0x72), SPREAD(0x73),
++	SPREAD(0x74), SPREAD(0x75), SPREAD(0x76), SPREAD(0x77),
++	SPREAD(0x78), SPREAD(0x79), SPREAD(0x7a), SPREAD(0x7b),
++	SPREAD(0x7c), SPREAD(0x7d), SPREAD(0x7e), SPREAD(0x7f),
++	SPREAD(0x80), SPREAD(0x81), SPREAD(0x82), SPREAD(0x83),
++	SPREAD(0x84), SPREAD(0x85), SPREAD(0x86), SPREAD(0x87),
++	SPREAD(0x88), SPREAD(0x89), SPREAD(0x8a), SPREAD(0x8b),
++	SPREAD(0x8c), SPREAD(0x8d), SPREAD(0x8e), SPREAD(0x8f),
++	SPREAD(0x90), SPREAD(0x91), SPREAD(0x92), SPREAD(0x93),
++	SPREAD(0x94), SPREAD(0x95), SPREAD(0x96), SPREAD(0x97),
++	SPREAD(0x98), SPREAD(0x99), SPREAD(0x9a), SPREAD(0x9b),
++	SPREAD(0x9c), SPREAD(0x9d), SPREAD(0x9e), SPREAD(0x9f),
++	SPREAD(0xa0), SPREAD(0xa1), SPREAD(0xa2), SPREAD(0xa3),
++	SPREAD(0xa4), SPREAD(0xa5), SPREAD(0xa6), SPREAD(0xa7),
++	SPREAD(0xa8), SPREAD(0xa9), SPREAD(0xaa), SPREAD(0xab),
++	SPREAD(0xac), SPREAD(0xad), SPREAD(0xae), SPREAD(0xaf),
++	SPREAD(0xb0), SPREAD(0xb1), SPREAD(0xb2), SPREAD(0xb3),
++	SPREAD(0xb4), SPREAD(0xb5), SPREAD(0xb6), SPREAD(0xb7),
++	SPREAD(0xb8), SPREAD(0xb9), SPREAD(0xba), SPREAD(0xbb),
++	SPREAD(0xbc), SPREAD(0xbd), SPREAD(0xbe), SPREAD(0xbf),
++	SPREAD(0xc0), SPREAD(0xc1), SPREAD(0xc2), SPREAD(0xc3),
++	SPREAD(0xc4), SPREAD(0xc5), SPREAD(0xc6), SPREAD(0xc7),
++	SPREAD(0xc8), SPREAD(0xc9), SPREAD(0xca), SPREAD(0xcb),
++	SPREAD(0xcc), SPREAD(0xcd), SPREAD(0xce), SPREAD(0xcf),
++	SPREAD(0xd0), SPREAD(0xd1), SPREAD(0xd2), SPREAD(0xd3),
++	SPREAD(0xd4), SPREAD(0xd5), SPREAD(0xd6), SPREAD(0xd7),
++	SPREAD(0xd8), SPREAD(0xd9), SPREAD(0xda), SPREAD(0xdb),
++	SPREAD(0xdc), SPREAD(0xdd), SPREAD(0xde), SPREAD(0xdf),
++	SPREAD(0xe0), SPREAD(0xe1), SPREAD(0xe2), SPREAD(0xe3),
++	SPREAD(0xe4), SPREAD(0xe5), SPREAD(0xe6), SPREAD(0xe7),
++	SPREAD(0xe8), SPREAD(0xe9), SPREAD(0xea), SPREAD(0xeb),
++	SPREAD(0xec), SPREAD(0xed), SPREAD(0xee), SPREAD(0xef),
++	SPREAD(0xf0), SPREAD(0xf1), SPREAD(0xf2), SPREAD(0xf3),
++	SPREAD(0xf4), SPREAD(0xf5), SPREAD(0xf6), SPREAD(0xf7),
++	SPREAD(0xf8), SPREAD(0xf9), SPREAD(0xfa), SPREAD(0xfb),
++	SPREAD(0xfc), SPREAD(0xfd), SPREAD(0xfe), SPREAD(0xff),
++};
++
++#undef SPREAD
 +
 +/**
-+ * DOC: Proving the Ploytec codec correct
-+ *
-+ * ploytec_codec.c implements a bit-scatter/gather algorithm: the conversion
-+ * between ALSA's S24_3LE frames and the Ploytec bit-plane wire format.
-+ *
-+ * These tests validate it through the public ploytec_encode_batch() /
-+ * ploytec_decode_batch() entry points. No symbols are exported and the codec
-+ * is not modified to be testable; the test object is simply linked into the
-+ * same module.
-+ *
-+ * The strategy is stronger than sampling random inputs:
-+ *
-+ * 1. The oracle is a *declarative bit map* (ploytec_encode_map[] and
-+ *    ploytec_decode_map[] below), not a second copy of the driver's loops.
-+ *    Because it states the format as data rather than as control flow, a
-+ *    transcription error cannot propagate symmetrically into both.
-+ *
-+ * 2. The codec is a pure bit permutation, so as a function over GF(2) it is
-+ *    linear. ploytec_test_*_is_linear() establishes that linearity holds, and
-+ *    ploytec_test_*_permutation_complete() measures the map's action on every
-+ *    single basis vector. A linear map is *fully determined* by its action on
-+ *    the basis, so together those two cases pin down the result for all 2^96
-+ *    (encode) and 2^512 (decode) possible inputs.
-+ *
-+ *    The residual risk is a non-linearity that the sampled pairs happen to
-+ *    miss; the tests are not a formal proof, but they are far more than spot
-+ *    checks.
-+ *
-+ * 3. Golden vectors generated by an independent Python model of the format
-+ *    (tests/codec/ploytec_model.py) guard against the codec and the oracle
-+ *    drifting away from the wire format together.
-+ *
-+ * Randomized cases use a small seeded xorshift generator rather than the
-+ * kernel RNG, so every architecture exercises identical data and any failure
-+ * reproduces exactly.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/string.h>
-+#include "ploytec_codec.h"
-+#include "ploytec_codec_test_vectors.h"
-+
-+/* Largest batch either direction is ever asked for, from jockey3.c */
-+#define PLOYTEC_TEST_MAX_ENCODE_FRAMES	PLOYTEC_PLAYBACK_FRAMES
-+#define PLOYTEC_TEST_MAX_DECODE_FRAMES	PLOYTEC_CAPTURE_FRAMES
-+
-+/* How many random frames the sampling-based cases run through */
-+#define PLOYTEC_TEST_RANDOM_FRAMES	4096
-+#define PLOYTEC_TEST_LINEARITY_PAIRS	2048
-+
-+/* Guard region used to catch writes outside the destination buffer */
-+#define PLOYTEC_TEST_GUARD		64
-+#define PLOYTEC_TEST_GUARD_BYTE		0xA5
-+
-+/* Wire bytes the capture decoder must never read */
-+#define PLOYTEC_TEST_UNUSED0_START	0x18
-+#define PLOYTEC_TEST_UNUSED0_END	0x20
-+#define PLOYTEC_TEST_UNUSED1_START	0x38
-+#define PLOYTEC_TEST_UNUSED1_END	0x40
-+
-+/*
-+ * The format, stated as data.
-+ *
-+ * Playback packs 4 channels into 48 wire bytes as two pairs: (ch0, ch2) in
-+ * bytes 0..23 and (ch1, ch3) in bytes 24..47. Each 24-byte block holds three
-+ * 8-byte planes ordered most-significant sample byte first. Within a plane,
-+ * wire byte i carries bit (7 - i) of the sample byte, and a channel's index
-+ * within its pair picks the bit of the wire byte it lands in.
-+ */
-+struct ploytec_encode_map_entry {
-+	u8 src_idx;	// byte of the 12-byte PCM frame
-+	u8 dst_base;	// first wire byte of the plane it scatters into
-+	u8 dst_bit;	// bit of each wire byte it occupies
-+};
-+
-+static const struct ploytec_encode_map_entry ploytec_encode_map[] = {
-+	{  2,  0, 0 }, {  8,  0, 1 },	/* ch0 / ch2, most significant byte */
-+	{  1,  8, 0 }, {  7,  8, 1 },	/* ch0 / ch2, middle byte */
-+	{  0, 16, 0 }, {  6, 16, 1 },	/* ch0 / ch2, least significant byte */
-+	{  5, 24, 0 }, { 11, 24, 1 },	/* ch1 / ch3, most significant byte */
-+	{  4, 32, 0 }, { 10, 32, 1 },	/* ch1 / ch3, middle byte */
-+	{  3, 40, 0 }, {  9, 40, 1 },	/* ch1 / ch3, least significant byte */
-+};
-+
-+/*
-+ * Capture unpacks 6 channels from 48 of the 64 wire bytes, as two groups of
-+ * three: group 0 at 0x00..0x17 holds ch0, ch2, ch4 and group 1 at
-+ * 0x20..0x37 holds ch1, ch3, ch5. Plane ordering matches playback, and a
-+ * channel's index within its group picks the bit of the wire byte it was
-+ * packed into. Wire bytes 0x18..0x1f and 0x38..0x3f carry nothing.
-+ */
-+struct ploytec_decode_map_entry {
-+	u8 dst_idx;	// byte of the 18-byte PCM frame
-+	u8 src_base;	// first wire byte of the plane it gathers from
-+	u8 src_bit;	// bit of each wire byte it was packed into
-+};
-+
-+static const struct ploytec_decode_map_entry ploytec_decode_map[] = {
-+	{ 0x00, 0x10, 0 }, { 0x01, 0x08, 0 }, { 0x02, 0x00, 0 },	/* ch0 */
-+	{ 0x03, 0x30, 0 }, { 0x04, 0x28, 0 }, { 0x05, 0x20, 0 },	/* ch1 */
-+	{ 0x06, 0x10, 1 }, { 0x07, 0x08, 1 }, { 0x08, 0x00, 1 },	/* ch2 */
-+	{ 0x09, 0x30, 1 }, { 0x0A, 0x28, 1 }, { 0x0B, 0x20, 1 },	/* ch3 */
-+	{ 0x0C, 0x10, 2 }, { 0x0D, 0x08, 2 }, { 0x0E, 0x00, 2 },	/* ch4 */
-+	{ 0x0F, 0x30, 2 }, { 0x10, 0x28, 2 }, { 0x11, 0x20, 2 },	/* ch5 */
-+};
-+
-+/**
-+ * ploytec_oracle_encode() - Encode one frame straight from the bit map
++ * ploytec_encode_s24_3le_lut64() - Encode 4-channel S24_3LE using the 64-bit LUT bit-spread method
 + * @dest: 48-byte destination buffer
-+ * @src: 12-byte source buffer
++ * @src: 12-byte source buffer (4 channels * 3 bytes)
++ *
++ * Optimized, CONFIG_64BIT equivalent of ploytec_encode_s24_3le(); produces
++ * identical output. See the bit-plane layout on ploytec_encode_s24_3le()
++ * and the optimization note above for the LUT technique used here.
 + */
-+static void ploytec_oracle_encode(u8 *dest, const u8 *src)
++static inline void ploytec_encode_s24_3le_lut64(u8 *dest, const u8 *src)
 +{
-+	memset(dest, 0, PLOYTEC_PLAYBACK_FRAME_SIZE);
++	/*
++	 * put_unaligned_le64 safely writes a 64-bit value in Little Endian
++	 * order, even if the target CPU is Big Endian or alignment-strict.
++	 */
 +
-+	for (size_t e = 0; e < ARRAY_SIZE(ploytec_encode_map); e++) {
-+		const struct ploytec_encode_map_entry *m = &ploytec_encode_map[e];
++	// First 24 bytes: odd channels (ALSA Ch 1 & 3)
++	put_unaligned_le64(ploytec_bit_spread_64[src[2]] |
++			   (ploytec_bit_spread_64[src[8]] << 1), dest + 0);
++	put_unaligned_le64(ploytec_bit_spread_64[src[1]] |
++			   (ploytec_bit_spread_64[src[7]] << 1), dest + 8);
++	put_unaligned_le64(ploytec_bit_spread_64[src[0]] |
++			   (ploytec_bit_spread_64[src[6]] << 1), dest + 16);
 +
-+		for (int i = 0; i < 8; i++)
-+			dest[m->dst_base + i] |=
-+				((src[m->src_idx] >> (7 - i)) & 1) << m->dst_bit;
-+	}
++	// Second 24 bytes: even channels (ALSA Ch 2 & 4)
++	put_unaligned_le64(ploytec_bit_spread_64[src[5]] |
++			   (ploytec_bit_spread_64[src[11]] << 1), dest + 24);
++	put_unaligned_le64(ploytec_bit_spread_64[src[4]] |
++			   (ploytec_bit_spread_64[src[10]] << 1), dest + 32);
++	put_unaligned_le64(ploytec_bit_spread_64[src[3]] |
++			   (ploytec_bit_spread_64[src[9]] << 1), dest + 40);
 +}
 +
 +/**
-+ * ploytec_oracle_decode() - Decode one frame straight from the bit map
-+ * @dest: 18-byte destination buffer
-+ * @src: 64-byte source buffer
++ * pack_bit_plane64() - Gather bit @bit_index of 8 consecutive bytes into one byte
++ * @val: 8 source bytes loaded as a little-endian u64
++ * @bit_index: bit position (0-7) to extract from each source byte
++ *
++ * Return: the gathered byte, using the magic-multiplier technique described
++ * in the optimization note above.
 + */
-+static void ploytec_oracle_decode(u8 *dest, const u8 *src)
++static inline u8 pack_bit_plane64(u64 val, int bit_index)
 +{
-+	memset(dest, 0, PLOYTEC_CAPTURE_PCM_FRAME_SIZE);
-+
-+	for (size_t e = 0; e < ARRAY_SIZE(ploytec_decode_map); e++) {
-+		const struct ploytec_decode_map_entry *m = &ploytec_decode_map[e];
-+
-+		for (int i = 0; i < 8; i++)
-+			dest[m->dst_idx] |=
-+				((src[m->src_base + i] >> m->src_bit) & 1) << (7 - i);
-+	}
-+}
-+
-+/* xorshift64*, seeded per test; see the determinism note at the top of this file. */
-+struct ploytec_test_rng {
-+	u64 state;
-+};
-+
-+static void ploytec_rng_init(struct ploytec_test_rng *rng, u64 seed)
-+{
-+	rng->state = seed ? seed : 1;
-+}
-+
-+static u64 ploytec_rng_next(struct ploytec_test_rng *rng)
-+{
-+	u64 x = rng->state;
-+
-+	x ^= x >> 12;
-+	x ^= x << 25;
-+	x ^= x >> 27;
-+	rng->state = x;
-+
-+	return x * 0x2545F4914F6CDD1DULL;
-+}
-+
-+static void ploytec_rng_fill(struct ploytec_test_rng *rng, u8 *buf, size_t len)
-+{
-+	size_t off = 0;
-+
-+	while (off < len) {
-+		u64 v = ploytec_rng_next(rng);
-+
-+		for (int i = 0; i < 8 && off < len; i++, off++)
-+			buf[off] = (v >> (i * 8)) & 0xFF;
-+	}
-+}
-+
-+/* Is this wire byte one the capture decoder is allowed to read? */
-+static bool ploytec_capture_byte_used(int idx)
-+{
-+	if (idx >= PLOYTEC_TEST_UNUSED0_START && idx < PLOYTEC_TEST_UNUSED0_END)
-+		return false;
-+	if (idx >= PLOYTEC_TEST_UNUSED1_START && idx < PLOYTEC_TEST_UNUSED1_END)
-+		return false;
-+
-+	return true;
-+}
-+
-+/* Count set bits in a buffer, recording the position of the last one seen. */
-+static int ploytec_count_set_bits(const u8 *buf, size_t len, int *last_pos)
-+{
-+	int count = 0;
-+
-+	for (size_t i = 0; i < len; i++) {
-+		for (int b = 0; b < 8; b++) {
-+			if (buf[i] & (1 << b)) {
-+				count++;
-+				if (last_pos)
-+					*last_pos = i * 8 + b;
-+			}
-+		}
-+	}
-+
-+	return count;
-+}
-+
-+/* --- Golden vectors from the independent Python model --------------------- */
-+
-+static void ploytec_encode_vector_desc(const struct ploytec_encode_vector *v,
-+				       char *desc)
-+{
-+	strscpy(desc, v->name, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(ploytec_encode_vector, ploytec_encode_vectors,
-+		  ploytec_encode_vector_desc);
-+
-+static void ploytec_decode_vector_desc(const struct ploytec_decode_vector *v,
-+				       char *desc)
-+{
-+	strscpy(desc, v->name, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(ploytec_decode_vector, ploytec_decode_vectors,
-+		  ploytec_decode_vector_desc);
-+
-+static void ploytec_test_encode_known_vectors(struct kunit *test)
-+{
-+	const struct ploytec_encode_vector *v = test->param_value;
-+	u8 dest[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+
-+	memset(dest, 0xFF, sizeof(dest));
-+	ploytec_encode_batch(dest, v->src, 1);
-+
-+	KUNIT_EXPECT_MEMEQ_MSG(test, dest, v->expect, sizeof(dest),
-+			       "encode of vector '%s' does not match the model",
-+			       v->name);
-+}
-+
-+static void ploytec_test_decode_known_vectors(struct kunit *test)
-+{
-+	const struct ploytec_decode_vector *v = test->param_value;
-+	u8 dest[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+
-+	memset(dest, 0xFF, sizeof(dest));
-+	ploytec_decode_batch(dest, v->src, 1);
-+
-+	KUNIT_EXPECT_MEMEQ_MSG(test, dest, v->expect, sizeof(dest),
-+			       "decode of vector '%s' does not match the model",
-+			       v->name);
-+}
-+
-+/* --- Agreement with the declarative bit map ------------------------------- */
-+
-+static void ploytec_test_encode_matches_oracle(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	u8 got[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	u8 want[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0x0123456789ABCDEFULL);
-+
-+	for (int t = 0; t < PLOYTEC_TEST_RANDOM_FRAMES; t++) {
-+		ploytec_rng_fill(&rng, src, sizeof(src));
-+
-+		/* Prefill with noise so a short write is visible. */
-+		memset(got, 0x5A, sizeof(got));
-+		ploytec_encode_batch(got, src, 1);
-+		ploytec_oracle_encode(want, src);
-+
-+		KUNIT_ASSERT_MEMEQ_MSG(test, got, want, sizeof(got),
-+				       "encode disagrees with the bit map at iteration %d",
-+				       t);
-+	}
-+}
-+
-+static void ploytec_test_decode_matches_oracle(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 got[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	u8 want[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0x0123456789ABCDEFULL);
-+
-+	for (int t = 0; t < PLOYTEC_TEST_RANDOM_FRAMES; t++) {
-+		ploytec_rng_fill(&rng, src, sizeof(src));
-+
-+		memset(got, 0x5A, sizeof(got));
-+		ploytec_decode_batch(got, src, 1);
-+		ploytec_oracle_decode(want, src);
-+
-+		KUNIT_ASSERT_MEMEQ_MSG(test, got, want, sizeof(got),
-+				       "decode disagrees with the bit map at iteration %d",
-+				       t);
-+	}
-+}
-+
-+/* --- The map is a complete, injective bit permutation --------------------- */
-+
-+/*
-+ * Encode: feed a one-hot input for each of the 96 input bits. Each must land
-+ * on exactly one output bit, at the position the map predicts, and no two
-+ * inputs may collide. That determines the map's action on every basis vector.
-+ */
-+static void ploytec_test_encode_permutation_complete(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	u8 dest[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	DECLARE_BITMAP(seen, PLOYTEC_PLAYBACK_FRAME_SIZE * 8);
-+	int covered = 0;
-+
-+	bitmap_zero(seen, PLOYTEC_PLAYBACK_FRAME_SIZE * 8);
-+
-+	for (int byte = 0; byte < PLOYTEC_PLAYBACK_PCM_FRAME_SIZE; byte++) {
-+		for (int bit = 0; bit < 8; bit++) {
-+			int pos = -1, count, want_pos = -1;
-+
-+			memset(src, 0, sizeof(src));
-+			src[byte] = 1 << bit;
-+
-+			memset(dest, 0, sizeof(dest));
-+			ploytec_encode_batch(dest, src, 1);
-+
-+			count = ploytec_count_set_bits(dest, sizeof(dest), &pos);
-+			KUNIT_ASSERT_EQ_MSG(test, count, 1,
-+					    "src[%d] bit %d set %d output bits, expected 1",
-+					    byte, bit, count);
-+
-+			/* Where the bit map says it should have landed. */
-+			for (size_t e = 0; e < ARRAY_SIZE(ploytec_encode_map); e++) {
-+				const struct ploytec_encode_map_entry *m =
-+					&ploytec_encode_map[e];
-+
-+				if (m->src_idx == byte)
-+					want_pos = (m->dst_base + (7 - bit)) * 8 +
-+						   m->dst_bit;
-+			}
-+
-+			KUNIT_ASSERT_EQ_MSG(test, pos, want_pos,
-+					    "src[%d] bit %d landed at output bit %d, map says %d",
-+					    byte, bit, pos, want_pos);
-+			KUNIT_ASSERT_FALSE_MSG(test, test_bit(pos, seen),
-+					       "output bit %d is written by two different input bits",
-+					       pos);
-+			__set_bit(pos, seen);
-+			covered++;
-+		}
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, covered, PLOYTEC_PLAYBACK_PCM_FRAME_SIZE * 8);
-+}
-+
-+/*
-+ * Decode: sweep all 512 input bits. The 144 meaningful ones must each land on
-+ * a distinct output bit; every other input bit must be ignored entirely, which
-+ * checks the unused byte ranges and unused bits in the same pass.
-+ */
-+static void ploytec_test_decode_permutation_complete(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 dest[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	DECLARE_BITMAP(seen, PLOYTEC_CAPTURE_PCM_FRAME_SIZE * 8);
-+	int covered = 0;
-+
-+	bitmap_zero(seen, PLOYTEC_CAPTURE_PCM_FRAME_SIZE * 8);
-+
-+	for (int byte = 0; byte < PLOYTEC_CAPTURE_FRAME_SIZE; byte++) {
-+		for (int bit = 0; bit < 8; bit++) {
-+			bool meaningful = ploytec_capture_byte_used(byte) && bit < 3;
-+			int pos = -1, count, want_pos = -1;
-+
-+			memset(src, 0, sizeof(src));
-+			src[byte] = 1 << bit;
-+
-+			memset(dest, 0, sizeof(dest));
-+			ploytec_decode_batch(dest, src, 1);
-+
-+			count = ploytec_count_set_bits(dest, sizeof(dest), &pos);
-+
-+			if (!meaningful) {
-+				KUNIT_ASSERT_EQ_MSG(test, count, 0,
-+						    "wire byte %#04x bit %d is unused but changed the output",
-+						    byte, bit);
-+				continue;
-+			}
-+
-+			KUNIT_ASSERT_EQ_MSG(test, count, 1,
-+					    "wire byte %#04x bit %d set %d output bits, expected 1",
-+					    byte, bit, count);
-+
-+			for (size_t e = 0; e < ARRAY_SIZE(ploytec_decode_map); e++) {
-+				const struct ploytec_decode_map_entry *m =
-+					&ploytec_decode_map[e];
-+
-+				if (m->src_bit == bit && byte >= m->src_base &&
-+				    byte < m->src_base + 8)
-+					want_pos = m->dst_idx * 8 +
-+						   (7 - (byte - m->src_base));
-+			}
-+
-+			KUNIT_ASSERT_EQ_MSG(test, pos, want_pos,
-+					    "wire byte %#04x bit %d landed at output bit %d, map says %d",
-+					    byte, bit, pos, want_pos);
-+			KUNIT_ASSERT_FALSE_MSG(test, test_bit(pos, seen),
-+					       "output bit %d is written by two different wire bits",
-+					       pos);
-+			__set_bit(pos, seen);
-+			covered++;
-+		}
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, covered, PLOYTEC_CAPTURE_PCM_FRAME_SIZE * 8);
-+}
-+
-+/* --- Linearity over GF(2) ------------------------------------------------- */
-+
-+static void ploytec_test_encode_is_linear(struct kunit *test)
-+{
-+	u8 a[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE], b[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	u8 ab[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	u8 ea[PLOYTEC_PLAYBACK_FRAME_SIZE], eb[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	u8 eab[PLOYTEC_PLAYBACK_FRAME_SIZE], want[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0xFEEDFACECAFEBEEFULL);
-+
-+	for (int t = 0; t < PLOYTEC_TEST_LINEARITY_PAIRS; t++) {
-+		ploytec_rng_fill(&rng, a, sizeof(a));
-+		ploytec_rng_fill(&rng, b, sizeof(b));
-+
-+		for (size_t i = 0; i < sizeof(ab); i++)
-+			ab[i] = a[i] ^ b[i];
-+
-+		ploytec_encode_batch(ea, a, 1);
-+		ploytec_encode_batch(eb, b, 1);
-+		ploytec_encode_batch(eab, ab, 1);
-+
-+		for (size_t i = 0; i < sizeof(want); i++)
-+			want[i] = ea[i] ^ eb[i];
-+
-+		KUNIT_ASSERT_MEMEQ_MSG(test, eab, want, sizeof(want),
-+				       "encode(a^b) != encode(a)^encode(b) at iteration %d",
-+				       t);
-+	}
-+}
-+
-+static void ploytec_test_decode_is_linear(struct kunit *test)
-+{
-+	u8 a[PLOYTEC_CAPTURE_FRAME_SIZE], b[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 ab[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 da[PLOYTEC_CAPTURE_PCM_FRAME_SIZE], db[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	u8 dab[PLOYTEC_CAPTURE_PCM_FRAME_SIZE], want[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0xFEEDFACECAFEBEEFULL);
-+
-+	for (int t = 0; t < PLOYTEC_TEST_LINEARITY_PAIRS; t++) {
-+		ploytec_rng_fill(&rng, a, sizeof(a));
-+		ploytec_rng_fill(&rng, b, sizeof(b));
-+
-+		for (size_t i = 0; i < sizeof(ab); i++)
-+			ab[i] = a[i] ^ b[i];
-+
-+		ploytec_decode_batch(da, a, 1);
-+		ploytec_decode_batch(db, b, 1);
-+		ploytec_decode_batch(dab, ab, 1);
-+
-+		for (size_t i = 0; i < sizeof(want); i++)
-+			want[i] = da[i] ^ db[i];
-+
-+		KUNIT_ASSERT_MEMEQ_MSG(test, dab, want, sizeof(want),
-+				       "decode(a^b) != decode(a)^decode(b) at iteration %d",
-+				       t);
-+	}
-+}
-+
-+/* --- Batching ------------------------------------------------------------- */
-+
-+static void ploytec_test_encode_batch_equals_single(struct kunit *test)
-+{
-+	const size_t src_len = PLOYTEC_TEST_MAX_ENCODE_FRAMES *
-+				PLOYTEC_PLAYBACK_PCM_FRAME_SIZE;
-+	const size_t out_len = PLOYTEC_TEST_MAX_ENCODE_FRAMES *
-+				PLOYTEC_PLAYBACK_FRAME_SIZE;
-+	struct ploytec_test_rng rng;
-+	u8 *src, *batched, *single;
++	// Shift target bit to bit 0 of each byte, then mask it
++	u64 masked = (val >> bit_index) & 0x0101010101010101ULL;
 +
 +	/*
-+	 * Heap-allocated: on the stack, src + batched + single alone exceed
-+	 * the 32-bit CONFIG_FRAME_WARN limit (reported by kernel test robot,
-+	 * see alsa-jockey3#53).
++	 * Multiplier acts as a parallel shift-and-add, collecting the bits
++	 * into the highest byte of the u64.
 +	 */
-+	src = kunit_kzalloc(test, src_len, GFP_KERNEL);
-+	batched = kunit_kzalloc(test, out_len, GFP_KERNEL);
-+	single = kunit_kzalloc(test, out_len, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, src);
-+	KUNIT_ASSERT_NOT_NULL(test, batched);
-+	KUNIT_ASSERT_NOT_NULL(test, single);
-+
-+	ploytec_rng_init(&rng, 0xD1CE0FF1CE0FF1CEULL);
-+	ploytec_rng_fill(&rng, src, src_len);
-+
-+	for (int n = 1; n <= PLOYTEC_TEST_MAX_ENCODE_FRAMES; n++) {
-+		memset(batched, 0, out_len);
-+		memset(single, 0, out_len);
-+
-+		ploytec_encode_batch(batched, src, n);
-+
-+		for (int f = 0; f < n; f++)
-+			ploytec_encode_batch(single + f * PLOYTEC_PLAYBACK_FRAME_SIZE,
-+					     src + f * PLOYTEC_PLAYBACK_PCM_FRAME_SIZE,
-+					     1);
-+
-+		KUNIT_EXPECT_MEMEQ_MSG(test, batched, single,
-+				       n * PLOYTEC_PLAYBACK_FRAME_SIZE,
-+				       "batch of %d differs from %d single-frame calls",
-+				       n, n);
-+	}
++	return (u8)((masked * 0x8040201008040201ULL) >> 56);
 +}
 +
-+static void ploytec_test_decode_batch_equals_single(struct kunit *test)
++/**
++ * ploytec_decode_s24_3le_pack64() - Decode a Ploytec frame using the 64-bit magic-multiplier method
++ * @dest: 18-byte destination buffer (6 channels * 3 bytes)
++ * @src: 64-byte source buffer
++ *
++ * Optimized, CONFIG_64BIT equivalent of ploytec_decode_s24_3le(); produces
++ * identical output. See the bit-plane layout on ploytec_decode_s24_3le()
++ * and the optimization note above for the gather technique used here.
++ */
++static inline void ploytec_decode_s24_3le_pack64(u8 *dest, const u8 *src)
 +{
-+	const size_t src_len = PLOYTEC_TEST_MAX_DECODE_FRAMES *
-+				PLOYTEC_CAPTURE_FRAME_SIZE;
-+	const size_t out_len = PLOYTEC_TEST_MAX_DECODE_FRAMES *
-+				PLOYTEC_CAPTURE_PCM_FRAME_SIZE;
-+	struct ploytec_test_rng rng;
-+	u8 *src, *batched, *single;
++	u64 blocks_0_17_low  = get_unaligned_le64(src + 0x00);
++	u64 blocks_0_17_mid  = get_unaligned_le64(src + 0x08);
++	u64 blocks_0_17_high = get_unaligned_le64(src + 0x10);
 +
-+	src = kunit_kzalloc(test, src_len, GFP_KERNEL);
-+	batched = kunit_kzalloc(test, out_len, GFP_KERNEL);
-+	single = kunit_kzalloc(test, out_len, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, src);
-+	KUNIT_ASSERT_NOT_NULL(test, batched);
-+	KUNIT_ASSERT_NOT_NULL(test, single);
++	u64 blocks_20_37_low  = get_unaligned_le64(src + 0x20);
++	u64 blocks_20_37_mid  = get_unaligned_le64(src + 0x28);
++	u64 blocks_20_37_high = get_unaligned_le64(src + 0x30);
 +
-+	ploytec_rng_init(&rng, 0xD1CE0FF1CE0FF1CEULL);
-+	ploytec_rng_fill(&rng, src, src_len);
++	// Channel 1 (Bit 0 of bytes 0x00-0x17)
++	dest[0x00] = pack_bit_plane64(blocks_0_17_high, 0);
++	dest[0x01] = pack_bit_plane64(blocks_0_17_mid,  0);
++	dest[0x02] = pack_bit_plane64(blocks_0_17_low,  0);
 +
-+	for (int n = 1; n <= PLOYTEC_TEST_MAX_DECODE_FRAMES; n++) {
-+		memset(batched, 0, out_len);
-+		memset(single, 0, out_len);
++	// Channel 2 (Bit 0 of bytes 0x20-0x37)
++	dest[0x03] = pack_bit_plane64(blocks_20_37_high, 0);
++	dest[0x04] = pack_bit_plane64(blocks_20_37_mid,  0);
++	dest[0x05] = pack_bit_plane64(blocks_20_37_low,  0);
 +
-+		ploytec_decode_batch(batched, src, n);
++	// Channel 3 (Bit 1 of bytes 0x00-0x17)
++	dest[0x06] = pack_bit_plane64(blocks_0_17_high, 1);
++	dest[0x07] = pack_bit_plane64(blocks_0_17_mid,  1);
++	dest[0x08] = pack_bit_plane64(blocks_0_17_low,  1);
 +
-+		for (int f = 0; f < n; f++)
-+			ploytec_decode_batch(single + f * PLOYTEC_CAPTURE_PCM_FRAME_SIZE,
-+					     src + f * PLOYTEC_CAPTURE_FRAME_SIZE,
-+					     1);
++	// Channel 4 (Bit 1 of bytes 0x20-0x37)
++	dest[0x09] = pack_bit_plane64(blocks_20_37_high, 1);
++	dest[0x0A] = pack_bit_plane64(blocks_20_37_mid,  1);
++	dest[0x0B] = pack_bit_plane64(blocks_20_37_low,  1);
 +
-+		KUNIT_EXPECT_MEMEQ_MSG(test, batched, single,
-+				       n * PLOYTEC_CAPTURE_PCM_FRAME_SIZE,
-+				       "batch of %d differs from %d single-frame calls",
-+				       n, n);
-+	}
++	// Channel 5 (Bit 2 of bytes 0x00-0x17)
++	dest[0x0C] = pack_bit_plane64(blocks_0_17_high, 2);
++	dest[0x0D] = pack_bit_plane64(blocks_0_17_mid,  2);
++	dest[0x0E] = pack_bit_plane64(blocks_0_17_low,  2);
++
++	// Channel 6 (Bit 2 of bytes 0x20-0x37)
++	dest[0x0F] = pack_bit_plane64(blocks_20_37_high, 2);
++	dest[0x10] = pack_bit_plane64(blocks_20_37_mid,  2);
++	dest[0x11] = pack_bit_plane64(blocks_20_37_low,  2);
 +}
++
++#else /* optimized codec, 32-bit build */
 +
 +/*
-+ * jockey3.c computes the batch size from the ALSA ring-buffer wrap and can in
-+ * principle arrive at zero, so the codec must treat that as a no-op rather
-+ * than walking off the buffer.
++ * The 4-byte bit-plane pattern of every possible nibble: bit (3 - i) of the
++ * index in bit 0 of byte i. Both nibbles of a byte use it.
 + */
-+static void ploytec_test_encode_batch_zero_frames(struct kunit *test)
++static const u32 ploytec_bit_spread_32[16] = {
++	0x00000000, 0x01000000, 0x00010000, 0x01010000,
++	0x00000100, 0x01000100, 0x00010100, 0x01010100,
++	0x00000001, 0x01000001, 0x00010001, 0x01010001,
++	0x00000101, 0x01000101, 0x00010101, 0x01010101,
++};
++
++/**
++ * spread_byte_pair32() - Spread one byte of two channels over 8 wire bytes
++ * @dest: 8-byte destination
++ * @first: byte of the channel carried in bit 0
++ * @second: byte of the channel carried in bit 1
++ *
++ * Takes the bytes by value, so that each is loaded once although the compiler
++ * has to assume that the stores to @dest change the source buffer.
++ */
++static inline void spread_byte_pair32(u8 *dest, u8 first, u8 second)
 +{
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE] = { 0 };
-+	u8 dest[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+
-+	memset(dest, PLOYTEC_TEST_GUARD_BYTE, sizeof(dest));
-+	ploytec_encode_batch(dest, src, 0);
-+
-+	for (size_t i = 0; i < sizeof(dest); i++)
-+		KUNIT_EXPECT_EQ_MSG(test, dest[i], PLOYTEC_TEST_GUARD_BYTE,
-+				    "encode of 0 frames wrote to dest[%zu]", i);
++	/*
++	 * put_unaligned_le32 safely writes a 32-bit value in Little Endian
++	 * order, even if the target CPU is Big Endian or alignment-strict.
++	 */
++	put_unaligned_le32(ploytec_bit_spread_32[first >> 4] |
++			   (ploytec_bit_spread_32[second >> 4] << 1), dest);
++	put_unaligned_le32(ploytec_bit_spread_32[first & 0xf] |
++			   (ploytec_bit_spread_32[second & 0xf] << 1), dest + 4);
 +}
 +
-+static void ploytec_test_decode_batch_zero_frames(struct kunit *test)
++/**
++ * ploytec_encode_s24_3le_lut32() - Encode 4-channel S24_3LE using the 32-bit LUT bit-spread method
++ * @dest: 48-byte destination buffer
++ * @src: 12-byte source buffer (4 channels * 3 bytes)
++ *
++ * 32-bit equivalent of ploytec_encode_s24_3le_lut64() for architectures
++ * without efficient native 64-bit arithmetic; produces identical output.
++ */
++static inline void ploytec_encode_s24_3le_lut32(u8 *dest, const u8 *src)
 +{
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE] = { 0 };
-+	u8 dest[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
++	// First 24 bytes: odd channels (ALSA Ch 1 & 3), most significant byte first
++	spread_byte_pair32(dest + 0, src[2], src[8]);
++	spread_byte_pair32(dest + 8, src[1], src[7]);
++	spread_byte_pair32(dest + 16, src[0], src[6]);
 +
-+	memset(dest, PLOYTEC_TEST_GUARD_BYTE, sizeof(dest));
-+	ploytec_decode_batch(dest, src, 0);
-+
-+	for (size_t i = 0; i < sizeof(dest); i++)
-+		KUNIT_EXPECT_EQ_MSG(test, dest[i], PLOYTEC_TEST_GUARD_BYTE,
-+				    "decode of 0 frames wrote to dest[%zu]", i);
++	// Second 24 bytes: even channels (ALSA Ch 2 & 4)
++	spread_byte_pair32(dest + 24, src[5], src[11]);
++	spread_byte_pair32(dest + 32, src[4], src[10]);
++	spread_byte_pair32(dest + 40, src[3], src[9]);
 +}
 +
-+static void ploytec_test_encode_batch_no_overrun(struct kunit *test)
++/**
++ * pack_bit_plane32() - Gather bit @bit_index of 8 consecutive bytes into one byte
++ * @high_4_bytes: first 4 source bytes of the block, holding the high nibble (bits 7-4)
++ * @low_4_bytes: last 4 source bytes of the block, holding the low nibble (bits 3-0)
++ * @bit_index: bit position (0-7) to extract from each source byte
++ *
++ * Return: the gathered byte, using the magic-multiplier technique described
++ * in the optimization note above.
++ */
++static inline u8 pack_bit_plane32(u32 high_4_bytes, u32 low_4_bytes, int bit_index)
 +{
-+	const size_t payload = PLOYTEC_TEST_MAX_ENCODE_FRAMES *
-+			       PLOYTEC_PLAYBACK_FRAME_SIZE;
-+	u8 src[PLOYTEC_TEST_MAX_ENCODE_FRAMES * PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+	u8 *buf;
++	// Isolate the targeted bit index across all 4 bytes simultaneously
++	u32 high_masked = (high_4_bytes >> bit_index) & 0x01010101U;
++	u32 low_masked  = (low_4_bytes  >> bit_index) & 0x01010101U;
 +
-+	buf = kunit_kzalloc(test, payload + 2 * PLOYTEC_TEST_GUARD, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
++	// Use 32-bit multiplier to gather bits 0,1,2,3 into the highest byte
++	u8 high_bits = (u8)((high_masked * 0x08040201U) >> 24);
++	u8 low_bits  = (u8)((low_masked  * 0x08040201U) >> 24);
 +
-+	ploytec_rng_init(&rng, 0xBEEFCAFEBEEFCAFEULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
-+
-+	memset(buf, PLOYTEC_TEST_GUARD_BYTE, payload + 2 * PLOYTEC_TEST_GUARD);
-+	ploytec_encode_batch(buf + PLOYTEC_TEST_GUARD, src,
-+			     PLOYTEC_TEST_MAX_ENCODE_FRAMES);
-+
-+	for (int i = 0; i < PLOYTEC_TEST_GUARD; i++) {
-+		KUNIT_EXPECT_EQ_MSG(test, buf[i], PLOYTEC_TEST_GUARD_BYTE,
-+				    "encode wrote %d bytes before the destination",
-+				    PLOYTEC_TEST_GUARD - i);
-+		KUNIT_EXPECT_EQ_MSG(test, buf[PLOYTEC_TEST_GUARD + payload + i],
-+				    PLOYTEC_TEST_GUARD_BYTE,
-+				    "encode wrote %d bytes past the destination",
-+				    i + 1);
-+	}
++	// Combine the upper 4 bits and lower 4 bits into the single output audio byte
++	return (high_bits << 4) | low_bits;
 +}
 +
-+static void ploytec_test_decode_batch_no_overrun(struct kunit *test)
++/**
++ * ploytec_decode_s24_3le_pack32() - Decode a Ploytec frame using the 32-bit magic-multiplier method
++ * @dest: 18-byte destination buffer (6 channels * 3 bytes)
++ * @src: 64-byte source buffer
++ *
++ * 32-bit equivalent of ploytec_decode_s24_3le_pack64() for architectures
++ * without efficient native 64-bit arithmetic; produces identical output.
++ */
++static inline void ploytec_decode_s24_3le_pack32(u8 *dest, const u8 *src)
 +{
-+	const size_t payload = PLOYTEC_TEST_MAX_DECODE_FRAMES *
-+			       PLOYTEC_CAPTURE_PCM_FRAME_SIZE;
-+	u8 src[PLOYTEC_TEST_MAX_DECODE_FRAMES * PLOYTEC_CAPTURE_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+	u8 *buf;
++	// Pre-load all required 4-byte chunks into native 32-bit registers
++	u32 src_00_high = get_unaligned_le32(src + 0x00);
++	u32 src_04_low  = get_unaligned_le32(src + 0x04);
++	u32 src_08_high = get_unaligned_le32(src + 0x08);
++	u32 src_0C_low  = get_unaligned_le32(src + 0x0C);
++	u32 src_10_high = get_unaligned_le32(src + 0x10);
++	u32 src_14_low  = get_unaligned_le32(src + 0x14);
 +
-+	buf = kunit_kzalloc(test, payload + 2 * PLOYTEC_TEST_GUARD, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
++	u32 src_20_high = get_unaligned_le32(src + 0x20);
++	u32 src_24_low  = get_unaligned_le32(src + 0x24);
++	u32 src_28_high = get_unaligned_le32(src + 0x28);
++	u32 src_2C_low  = get_unaligned_le32(src + 0x2C);
++	u32 src_30_high = get_unaligned_le32(src + 0x30);
++	u32 src_34_low  = get_unaligned_le32(src + 0x34);
 +
-+	ploytec_rng_init(&rng, 0xBEEFCAFEBEEFCAFEULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
++	// --- Channel 1: Bit 0 of bytes 0x00-0x17 ---
++	dest[0x00] = pack_bit_plane32(src_10_high, src_14_low, 0);
++	dest[0x01] = pack_bit_plane32(src_08_high, src_0C_low, 0);
++	dest[0x02] = pack_bit_plane32(src_00_high, src_04_low, 0);
 +
-+	memset(buf, PLOYTEC_TEST_GUARD_BYTE, payload + 2 * PLOYTEC_TEST_GUARD);
-+	ploytec_decode_batch(buf + PLOYTEC_TEST_GUARD, src,
-+			     PLOYTEC_TEST_MAX_DECODE_FRAMES);
++	// --- Channel 2: Bit 0 of bytes 0x20-0x37 ---
++	dest[0x03] = pack_bit_plane32(src_30_high, src_34_low, 0);
++	dest[0x04] = pack_bit_plane32(src_28_high, src_2C_low, 0);
++	dest[0x05] = pack_bit_plane32(src_20_high, src_24_low, 0);
 +
-+	for (int i = 0; i < PLOYTEC_TEST_GUARD; i++) {
-+		KUNIT_EXPECT_EQ_MSG(test, buf[i], PLOYTEC_TEST_GUARD_BYTE,
-+				    "decode wrote %d bytes before the destination",
-+				    PLOYTEC_TEST_GUARD - i);
-+		KUNIT_EXPECT_EQ_MSG(test, buf[PLOYTEC_TEST_GUARD + payload + i],
-+				    PLOYTEC_TEST_GUARD_BYTE,
-+				    "decode wrote %d bytes past the destination",
-+				    i + 1);
-+	}
++	// --- Channel 3: Bit 1 of bytes 0x00-0x17 ---
++	dest[0x06] = pack_bit_plane32(src_10_high, src_14_low, 1);
++	dest[0x07] = pack_bit_plane32(src_08_high, src_0C_low, 1);
++	dest[0x08] = pack_bit_plane32(src_00_high, src_04_low, 1);
++
++	// --- Channel 4: Bit 1 of bytes 0x20-0x37 ---
++	dest[0x09] = pack_bit_plane32(src_30_high, src_34_low, 1);
++	dest[0x0A] = pack_bit_plane32(src_28_high, src_2C_low, 1);
++	dest[0x0B] = pack_bit_plane32(src_20_high, src_24_low, 1);
++
++	// --- Channel 5: Bit 2 of bytes 0x00-0x17 ---
++	dest[0x0C] = pack_bit_plane32(src_10_high, src_14_low, 2);
++	dest[0x0D] = pack_bit_plane32(src_08_high, src_0C_low, 2);
++	dest[0x0E] = pack_bit_plane32(src_00_high, src_04_low, 2);
++
++	// --- Channel 6: Bit 2 of bytes 0x20-0x37 ---
++	dest[0x0F] = pack_bit_plane32(src_30_high, src_34_low, 2);
++	dest[0x10] = pack_bit_plane32(src_28_high, src_2C_low, 2);
++	dest[0x11] = pack_bit_plane32(src_20_high, src_24_low, 2);
 +}
-+
-+/* --- Alignment ------------------------------------------------------------ */
++#endif
 +
 +/*
-+ * In the driver the wire buffer happens to be 8-byte aligned, so a codec that
-+ * assumed alignment would go unnoticed on x86 and only surface as a fault on
-+ * a strict-alignment architecture. Run every byte offset explicitly.
++ * Bind the build's chosen implementation to a single pair of names, so that
++ * everything below is free of conditional compilation.
 + */
-+static void ploytec_test_encode_unaligned_buffers(struct kunit *test)
++#if IS_ENABLED(CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC)
++
++const char * const ploytec_codec_name = "portable reference";
++
++static inline void ploytec_encode_frame(u8 *dest, const u8 *src)
 +{
-+	u8 reference[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+	u8 *src_buf, *dst_buf;
-+
-+	src_buf = kunit_kzalloc(test, PLOYTEC_PLAYBACK_PCM_FRAME_SIZE + 8, GFP_KERNEL);
-+	dst_buf = kunit_kzalloc(test, PLOYTEC_PLAYBACK_FRAME_SIZE + 8, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, src_buf);
-+	KUNIT_ASSERT_NOT_NULL(test, dst_buf);
-+
-+	ploytec_rng_init(&rng, 0x1234ABCD5678EF90ULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
-+	ploytec_oracle_encode(reference, src);
-+
-+	for (int src_off = 0; src_off < 8; src_off++) {
-+		for (int dst_off = 0; dst_off < 8; dst_off++) {
-+			memcpy(src_buf + src_off, src, sizeof(src));
-+			memset(dst_buf, 0, PLOYTEC_PLAYBACK_FRAME_SIZE + 8);
-+
-+			ploytec_encode_batch(dst_buf + dst_off, src_buf + src_off, 1);
-+
-+			KUNIT_ASSERT_MEMEQ_MSG(test, dst_buf + dst_off, reference,
-+					       PLOYTEC_PLAYBACK_FRAME_SIZE,
-+					       "encode differs at src offset %d, dst offset %d",
-+					       src_off, dst_off);
-+		}
-+	}
++	ploytec_encode_s24_3le(dest, src);
 +}
 +
-+static void ploytec_test_decode_unaligned_buffers(struct kunit *test)
++static inline void ploytec_decode_frame(u8 *dest, const u8 *src)
 +{
-+	u8 reference[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+	u8 *src_buf, *dst_buf;
-+
-+	src_buf = kunit_kzalloc(test, PLOYTEC_CAPTURE_FRAME_SIZE + 8, GFP_KERNEL);
-+	dst_buf = kunit_kzalloc(test, PLOYTEC_CAPTURE_PCM_FRAME_SIZE + 8, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, src_buf);
-+	KUNIT_ASSERT_NOT_NULL(test, dst_buf);
-+
-+	ploytec_rng_init(&rng, 0x1234ABCD5678EF90ULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
-+	ploytec_oracle_decode(reference, src);
-+
-+	for (int src_off = 0; src_off < 8; src_off++) {
-+		for (int dst_off = 0; dst_off < 8; dst_off++) {
-+			memcpy(src_buf + src_off, src, sizeof(src));
-+			memset(dst_buf, 0, PLOYTEC_CAPTURE_PCM_FRAME_SIZE + 8);
-+
-+			ploytec_decode_batch(dst_buf + dst_off, src_buf + src_off, 1);
-+
-+			KUNIT_ASSERT_MEMEQ_MSG(test, dst_buf + dst_off, reference,
-+					       PLOYTEC_CAPTURE_PCM_FRAME_SIZE,
-+					       "decode differs at src offset %d, dst offset %d",
-+					       src_off, dst_off);
-+		}
-+	}
++	ploytec_decode_s24_3le(dest, src);
 +}
 +
-+/* --- Format invariants ---------------------------------------------------- */
++#elif defined(CONFIG_64BIT)
 +
-+static void ploytec_test_encode_zero_input(struct kunit *test)
++const char * const ploytec_codec_name = "64-bit optimized";
++
++static inline void ploytec_encode_frame(u8 *dest, const u8 *src)
 +{
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE] = { 0 };
-+	u8 dest[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	u8 want[PLOYTEC_PLAYBACK_FRAME_SIZE] = { 0 };
-+
-+	memset(dest, 0xFF, sizeof(dest));
-+	ploytec_encode_batch(dest, src, 1);
-+
-+	KUNIT_EXPECT_MEMEQ_MSG(test, dest, want, sizeof(dest),
-+			       "silence did not encode to an all-zero wire frame");
++	ploytec_encode_s24_3le_lut64(dest, src);
 +}
++
++static inline void ploytec_decode_frame(u8 *dest, const u8 *src)
++{
++	ploytec_decode_s24_3le_pack64(dest, src);
++}
++
++#else
++
++const char * const ploytec_codec_name = "32-bit optimized";
++
++static inline void ploytec_encode_frame(u8 *dest, const u8 *src)
++{
++	ploytec_encode_s24_3le_lut32(dest, src);
++}
++
++static inline void ploytec_decode_frame(u8 *dest, const u8 *src)
++{
++	ploytec_decode_s24_3le_pack32(dest, src);
++}
++
++#endif
+ 
+ /**
+  * ploytec_encode_batch() - Encode a number of 4-channel S24_3LE to 48-byte Ploytec frames
+@@ -143,12 +633,23 @@ static inline void ploytec_decode_s24_3le(u8 *dest, const u8 *src)
+ void ploytec_encode_batch(u8 *dest, const u8 *src, const int n_frames)
+ {
+ 	for (int f = 0; f < n_frames; f++) {
+-		ploytec_encode_s24_3le(dest, src);
++		ploytec_encode_frame(dest, src);
+ 		dest += PLOYTEC_PLAYBACK_FRAME_SIZE;
+ 		src += PLOYTEC_PLAYBACK_PCM_FRAME_SIZE;
+ 	}
+ }
+ 
++/*
++ * Captured data comes in by DMA, so it is usually not in the cache, and not
++ * every CPU reads ahead by itself: a Raspberry Pi 1 spends half of the decoding
++ * time waiting for it. Ask for a frame while the one before it is decoded.
++ */
++static inline void ploytec_prefetch_capture_frame(const u8 *src)
++{
++	for (int i = 0; i < PLOYTEC_CAPTURE_FRAME_SIZE; i += L1_CACHE_BYTES)
++		prefetch(src + i);
++}
++
+ /**
+  * ploytec_decode_batch() - Decode a number of 64-byte Ploytec frames to 6-channel S24_3LE
+  * @dest: n_frames * 18-byte destination buffer (6 channels * 3 bytes)
+@@ -158,7 +659,11 @@ void ploytec_encode_batch(u8 *dest, const u8 *src, const int n_frames)
+ void ploytec_decode_batch(u8 *dest, const u8 *src, const int n_frames)
+ {
+ 	for (int f = 0; f < n_frames; f++) {
+-		ploytec_decode_s24_3le(dest, src);
++		/* Not past the packet: another URB's buffer may follow it */
++		if (f + 1 < n_frames)
++			ploytec_prefetch_capture_frame(src + PLOYTEC_CAPTURE_FRAME_SIZE);
++
++		ploytec_decode_frame(dest, src);
+ 		dest += PLOYTEC_CAPTURE_PCM_FRAME_SIZE;
+ 		src += PLOYTEC_CAPTURE_FRAME_SIZE;
+ 	}
+diff --git a/sound/usb/jockey3/ploytec_codec.h b/sound/usb/jockey3/ploytec_codec.h
+index 0ee0d38099bf2..1f67aaccc7085 100644
+--- a/sound/usb/jockey3/ploytec_codec.h
++++ b/sound/usb/jockey3/ploytec_codec.h
+@@ -24,6 +24,9 @@
+ #define PLOYTEC_CAPTURE_FRAME_SIZE	64
+ #define PLOYTEC_CAPTURE_PCM_FRAME_SIZE	18	// 6 channels * 3 bytes
+ 
++/* The implementation this build selected, for the log and the KUnit tests */
++extern const char * const ploytec_codec_name;
++
+ /* batching of the sample processing */
+ void ploytec_encode_batch(u8 *dest, const u8 *src, const int n_frames);
+ void ploytec_decode_batch(u8 *dest, const u8 *src, const int n_frames);
+diff --git a/sound/usb/jockey3/ploytec_codec_kunit.c b/sound/usb/jockey3/ploytec_codec_kunit.c
+index 2b7eeb3a1b11b..09afd33d4222c 100644
+--- a/sound/usb/jockey3/ploytec_codec_kunit.c
++++ b/sound/usb/jockey3/ploytec_codec_kunit.c
+@@ -9,13 +9,18 @@
+ /**
+  * DOC: Proving the Ploytec codec correct
+  *
+- * ploytec_codec.c implements a bit-scatter/gather algorithm: the conversion
+- * between ALSA's S24_3LE frames and the Ploytec bit-plane wire format.
++ * ploytec_codec.c carries three implementations of one bit-scatter/gather
++ * algorithm - a portable reference plus 32-bit and 64-bit SWAR variants that
++ * use magic-multiplier tricks and lookup tables. Exactly one is
++ * compiled into any given build, chosen by CONFIG_64BIT and
++ * CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC. The optimized paths are 4-10x
++ * faster and are what every user actually runs, but they are not obviously
++ * correct by inspection.
+  *
+- * These tests validate it through the public ploytec_encode_batch() /
+- * ploytec_decode_batch() entry points. No symbols are exported and the codec
+- * is not modified to be testable; the test object is simply linked into the
+- * same module.
++ * These tests validate whichever variant the build selected, through the
++ * public ploytec_encode_batch() / ploytec_decode_batch() entry points. No
++ * symbols are exported and the codec is not modified to be testable; the
++ * test object is simply linked into the same module.
+  *
+  * The strategy is stronger than sampling random inputs:
+  *
+@@ -36,8 +41,8 @@
+  *    checks.
+  *
+  * 3. Golden vectors generated by an independent Python model of the format
+- *    (tests/codec/ploytec_model.py) guard against the codec and the oracle
+- *    drifting away from the wire format together.
++ *    (tests/codec/ploytec_model.py) guard against the whole family drifting
++ *    away from the wire format together.
+  *
+  * Randomized cases use a small seeded xorshift generator rather than the
+  * kernel RNG, so every architecture exercises identical data and any failure
+@@ -657,9 +662,10 @@ static void ploytec_test_decode_batch_no_overrun(struct kunit *test)
+ /* --- Alignment ------------------------------------------------------------ */
+ 
+ /*
+- * In the driver the wire buffer happens to be 8-byte aligned, so a codec that
+- * assumed alignment would go unnoticed on x86 and only surface as a fault on
+- * a strict-alignment architecture. Run every byte offset explicitly.
++ * The optimized codecs reach for 32- and 64-bit words through the unaligned
++ * accessors. In the driver the wire buffer happens to be 8-byte aligned, so a
++ * misuse of those accessors would go unnoticed on x86 and only surface as a
++ * fault on a strict-alignment architecture. Run every byte offset explicitly.
+  */
+ static void ploytec_test_encode_unaligned_buffers(struct kunit *test)
+ {
+@@ -819,6 +825,28 @@ static void ploytec_test_decode_ignores_unused_bits(struct kunit *test)
+ 	}
+ }
+ 
++/* --- Build wiring --------------------------------------------------------- */
 +
 +/*
-+ * Playback packs only two channels into each wire byte, so bits 2..7 carry
-+ * nothing. jockey3.c relies on this: it writes the MIDI and sync bytes into
-+ * the same 512-byte packet and would be corrupted by a codec that spilled
-+ * into the upper bits.
++ * The three implementations are chosen by a preprocessor chain, and getting
++ * that chain wrong silently selects the wrong codec. That is not theoretical:
++ * the out-of-tree user-space harness built the 32-bit variant on x86_64 for
++ * months because CONFIG_64BIT was not defined in its build.
 + */
-+static void ploytec_test_encode_reserved_bits_clear(struct kunit *test)
++static void ploytec_test_codec_variant_matches_build(struct kunit *test)
 +{
-+	u8 src[PLOYTEC_PLAYBACK_PCM_FRAME_SIZE];
-+	u8 dest[PLOYTEC_PLAYBACK_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
++	const char *want;
 +
-+	ploytec_rng_init(&rng, 0x0F0F0F0FF0F0F0F0ULL);
++	if (IS_ENABLED(CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC))
++		want = "portable reference";
++	else if (IS_ENABLED(CONFIG_64BIT))
++		want = "64-bit optimized";
++	else
++		want = "32-bit optimized";
 +
-+	/* All ones is the worst case, then sample the space. */
-+	memset(src, 0xFF, sizeof(src));
-+
-+	for (int t = 0; t < 256; t++) {
-+		memset(dest, 0, sizeof(dest));
-+		ploytec_encode_batch(dest, src, 1);
-+
-+		for (size_t i = 0; i < sizeof(dest); i++)
-+			KUNIT_ASSERT_EQ_MSG(test, dest[i] & 0xFC, 0,
-+					    "wire byte %zu has reserved bits set (%#04x)",
-+					    i, dest[i]);
-+
-+		ploytec_rng_fill(&rng, src, sizeof(src));
-+	}
++	KUNIT_EXPECT_STREQ(test, ploytec_codec_name, want);
 +}
 +
-+static void ploytec_test_decode_ignores_unused_bytes(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 probe[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 want[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	u8 got[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0xABCDEF0123456789ULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
-+	ploytec_decode_batch(want, src, 1);
-+
-+	for (int t = 0; t < 256; t++) {
-+		memcpy(probe, src, sizeof(probe));
-+
-+		/* Scribble over everything the decoder should not be reading. */
-+		for (size_t i = 0; i < sizeof(probe); i++) {
-+			if (!ploytec_capture_byte_used(i))
-+				probe[i] = ploytec_rng_next(&rng) & 0xFF;
-+		}
-+
-+		ploytec_decode_batch(got, probe, 1);
-+		KUNIT_ASSERT_MEMEQ_MSG(test, got, want, sizeof(want),
-+				       "decode result changed when unused wire bytes changed");
-+	}
-+}
-+
-+static void ploytec_test_decode_ignores_unused_bits(struct kunit *test)
-+{
-+	u8 src[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 probe[PLOYTEC_CAPTURE_FRAME_SIZE];
-+	u8 want[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	u8 got[PLOYTEC_CAPTURE_PCM_FRAME_SIZE];
-+	struct ploytec_test_rng rng;
-+
-+	ploytec_rng_init(&rng, 0x9988776655443322ULL);
-+	ploytec_rng_fill(&rng, src, sizeof(src));
-+	ploytec_decode_batch(want, src, 1);
-+
-+	for (int t = 0; t < 256; t++) {
-+		/* Only bits 0..2 of each wire byte carry channel data. */
-+		for (size_t i = 0; i < sizeof(probe); i++)
-+			probe[i] = (src[i] & 0x07) |
-+				   (ploytec_rng_next(&rng) & 0xF8);
-+
-+		ploytec_decode_batch(got, probe, 1);
-+		KUNIT_ASSERT_MEMEQ_MSG(test, got, want, sizeof(want),
-+				       "decode result changed when unused wire bits changed");
-+	}
-+}
-+
-+/* --- Suite ---------------------------------------------------------------- */
-+
-+static struct kunit_case ploytec_codec_test_cases[] = {
-+	KUNIT_CASE_PARAM(ploytec_test_encode_known_vectors,
-+			 ploytec_encode_vector_gen_params),
-+	KUNIT_CASE_PARAM(ploytec_test_decode_known_vectors,
-+			 ploytec_decode_vector_gen_params),
-+	KUNIT_CASE(ploytec_test_encode_matches_oracle),
-+	KUNIT_CASE(ploytec_test_decode_matches_oracle),
-+	KUNIT_CASE(ploytec_test_encode_permutation_complete),
-+	KUNIT_CASE(ploytec_test_decode_permutation_complete),
-+	KUNIT_CASE(ploytec_test_encode_is_linear),
-+	KUNIT_CASE(ploytec_test_decode_is_linear),
-+	KUNIT_CASE(ploytec_test_encode_batch_equals_single),
-+	KUNIT_CASE(ploytec_test_decode_batch_equals_single),
-+	KUNIT_CASE(ploytec_test_encode_batch_zero_frames),
-+	KUNIT_CASE(ploytec_test_decode_batch_zero_frames),
-+	KUNIT_CASE(ploytec_test_encode_batch_no_overrun),
-+	KUNIT_CASE(ploytec_test_decode_batch_no_overrun),
-+	KUNIT_CASE(ploytec_test_encode_unaligned_buffers),
-+	KUNIT_CASE(ploytec_test_decode_unaligned_buffers),
-+	KUNIT_CASE(ploytec_test_encode_zero_input),
-+	KUNIT_CASE(ploytec_test_encode_reserved_bits_clear),
-+	KUNIT_CASE(ploytec_test_decode_ignores_unused_bytes),
-+	KUNIT_CASE(ploytec_test_decode_ignores_unused_bits),
-+	{},
-+};
-+
-+static struct kunit_suite ploytec_codec_suite = {
-+	.name = "ploytec-codec",
-+	.test_cases = ploytec_codec_test_cases,
-+};
-+
-+kunit_test_suite(ploytec_codec_suite);
-diff --git a/sound/usb/jockey3/ploytec_codec_test_vectors.h b/sound/usb/jockey3/ploytec_codec_test_vectors.h
-new file mode 100644
-index 0000000000000..894d5f830d7f2
---- /dev/null
-+++ b/sound/usb/jockey3/ploytec_codec_test_vectors.h
-@@ -0,0 +1,793 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * Golden test vectors for the Ploytec bit-plane codec.
-+ *
-+ * GENERATED FILE - DO NOT EDIT.
-+ *
-+ * Produced by genvectors.py from ploytec_model.py, an independent model
-+ * that derives the wire format structurally rather than from this driver's
-+ * code, so the two cannot agree on a wrong answer. The same vectors drive a
-+ * user-space bench, which is why they live in a header of their own.
-+ *
-+ * Both generator and model belong to the driver's test tooling and are not
-+ * part of the kernel tree. They live under tests/codec at
-+ * https://github.com/fvdpol/alsa-jockey3, where ./genvectors.py regenerates
-+ * this file.
-+ *
-+ * ploytec_model.py sha256: 09fdf2831f9de572ee3a0e06b20807ee6235fc67ac79481469d616e965e8f0f3
-+ *
-+ * Copyright (c) 2026 by Frank van de Pol <fvdpol@gmail.com>
-+ */
-+
-+#ifndef PLOYTEC_CODEC_TEST_VECTORS_H
-+#define PLOYTEC_CODEC_TEST_VECTORS_H
-+
-+struct ploytec_encode_vector {
-+	const char *name;
-+	u8 src[12];
-+	u8 expect[48];
-+};
-+
-+struct ploytec_decode_vector {
-+	const char *name;
-+	u8 src[64];
-+	u8 expect[18];
-+};
-+
-+static const struct ploytec_encode_vector ploytec_encode_vectors[] = {
-+	{
-+		.name = "zeros",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "ones",
-+		.src = {
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+		},
-+		.expect = {
-+			0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
-+			0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
-+			0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
-+			0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
-+		},
-+	},
-+	{
-+		.name = "alternating_55",
-+		.src = {
-+			0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55,
-+		},
-+		.expect = {
-+			0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03,
-+			0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03,
-+			0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03,
-+			0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03,
-+		},
-+	},
-+	{
-+		.name = "alternating_aa",
-+		.src = {
-+			0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa,
-+		},
-+		.expect = {
-+			0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00,
-+			0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00,
-+			0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00,
-+			0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00, 0x03, 0x00,
-+		},
-+	},
-+	{
-+		.name = "ramp",
-+		.src = {
-+			0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x02, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00,
-+			0x02, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0x03,
-+		},
-+	},
-+	{
-+		.name = "channel0_full",
-+		.src = {
-+			0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "channel1_full",
-+		.src = {
-+			0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+		},
-+	},
-+	{
-+		.name = "channel2_full",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "channel3_full",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+		},
-+	},
-+	{
-+		.name = "channel0_sign",
-+		.src = {
-+			0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "channel1_sign",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "channel2_sign",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "channel3_sign",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "distinct",
-+		.src = {
-+			0x56, 0x34, 0x12, 0xbc, 0x9a, 0x78, 0x12, 0xf0, 0xde, 0x78, 0x56, 0x34,
-+		},
-+		.expect = {
-+			0x02, 0x02, 0x00, 0x03, 0x02, 0x02, 0x03, 0x00, 0x02, 0x02, 0x03, 0x03,
-+			0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x03, 0x00, 0x01, 0x03, 0x00,
-+			0x00, 0x01, 0x03, 0x03, 0x01, 0x02, 0x00, 0x00, 0x01, 0x02, 0x00, 0x03,
-+			0x01, 0x02, 0x03, 0x00, 0x01, 0x02, 0x03, 0x03, 0x03, 0x01, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random00",
-+		.src = {
-+			0xc5, 0x21, 0x5c, 0x0d, 0x13, 0xea, 0x2d, 0xa6, 0x6b, 0x90, 0x77, 0x77,
-+		},
-+		.expect = {
-+			0x00, 0x03, 0x02, 0x01, 0x03, 0x01, 0x02, 0x02, 0x02, 0x00, 0x03, 0x00,
-+			0x00, 0x02, 0x02, 0x01, 0x01, 0x01, 0x02, 0x00, 0x02, 0x03, 0x00, 0x03,
-+			0x01, 0x03, 0x03, 0x02, 0x01, 0x02, 0x03, 0x02, 0x00, 0x02, 0x02, 0x03,
-+			0x00, 0x02, 0x03, 0x03, 0x02, 0x00, 0x00, 0x02, 0x01, 0x01, 0x00, 0x01,
-+		},
-+	},
-+	{
-+		.name = "random01",
-+		.src = {
-+			0xd2, 0x2b, 0xc8, 0xf8, 0x5d, 0x0f, 0xc4, 0x8b, 0xf0, 0x91, 0xa2, 0x96,
-+		},
-+		.expect = {
-+			0x03, 0x03, 0x02, 0x02, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0x00,
-+			0x03, 0x00, 0x03, 0x03, 0x03, 0x03, 0x00, 0x01, 0x00, 0x02, 0x01, 0x00,
-+			0x02, 0x00, 0x00, 0x02, 0x01, 0x03, 0x03, 0x01, 0x02, 0x01, 0x02, 0x01,
-+			0x01, 0x01, 0x02, 0x01, 0x03, 0x01, 0x01, 0x03, 0x01, 0x00, 0x00, 0x02,
-+		},
-+	},
-+	{
-+		.name = "random02",
-+		.src = {
-+			0xc2, 0xc6, 0xd5, 0xf1, 0xf7, 0x91, 0xbb, 0xd9, 0xdb, 0x54, 0x93, 0x29,
-+		},
-+		.expect = {
-+			0x03, 0x03, 0x00, 0x03, 0x02, 0x01, 0x02, 0x03, 0x03, 0x03, 0x00, 0x02,
-+			0x02, 0x01, 0x01, 0x02, 0x03, 0x01, 0x02, 0x02, 0x02, 0x00, 0x03, 0x02,
-+			0x01, 0x00, 0x02, 0x01, 0x02, 0x00, 0x00, 0x03, 0x03, 0x01, 0x01, 0x03,
-+			0x00, 0x01, 0x03, 0x03, 0x01, 0x03, 0x01, 0x03, 0x00, 0x02, 0x00, 0x01,
-+		},
-+	},
-+	{
-+		.name = "random03",
-+		.src = {
-+			0x4f, 0xb4, 0xf2, 0x70, 0x17, 0x6f, 0xe3, 0x64, 0xc0, 0xcd, 0x51, 0xa4,
-+		},
-+		.expect = {
-+			0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x02, 0x03, 0x01,
-+			0x00, 0x03, 0x00, 0x00, 0x02, 0x03, 0x02, 0x00, 0x01, 0x01, 0x03, 0x03,
-+			0x02, 0x01, 0x03, 0x00, 0x01, 0x03, 0x01, 0x01, 0x00, 0x02, 0x00, 0x03,
-+			0x00, 0x01, 0x01, 0x03, 0x02, 0x03, 0x01, 0x01, 0x02, 0x02, 0x00, 0x02,
-+		},
-+	},
-+	{
-+		.name = "random04",
-+		.src = {
-+			0x5d, 0xf8, 0xb4, 0xe8, 0x5a, 0x5b, 0xe5, 0x10, 0x69, 0xd0, 0x02, 0xa9,
-+		},
-+		.expect = {
-+			0x01, 0x02, 0x03, 0x01, 0x02, 0x01, 0x00, 0x02, 0x01, 0x01, 0x01, 0x03,
-+			0x01, 0x00, 0x00, 0x00, 0x02, 0x03, 0x02, 0x01, 0x01, 0x03, 0x00, 0x03,
-+			0x02, 0x01, 0x02, 0x01, 0x03, 0x00, 0x01, 0x03, 0x00, 0x01, 0x00, 0x01,
-+			0x01, 0x00, 0x03, 0x00, 0x03, 0x03, 0x01, 0x02, 0x01, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random05",
-+		.src = {
-+			0x67, 0x49, 0x0c, 0x85, 0xfd, 0x37, 0xc7, 0xf9, 0xd8, 0xcb, 0x7d, 0x90,
-+		},
-+		.expect = {
-+			0x02, 0x02, 0x00, 0x02, 0x03, 0x01, 0x00, 0x00, 0x02, 0x03, 0x02, 0x02,
-+			0x03, 0x00, 0x00, 0x03, 0x02, 0x03, 0x01, 0x00, 0x00, 0x03, 0x03, 0x03,
-+			0x02, 0x00, 0x01, 0x03, 0x00, 0x01, 0x01, 0x01, 0x01, 0x03, 0x03, 0x03,
-+			0x03, 0x03, 0x00, 0x03, 0x03, 0x02, 0x00, 0x00, 0x02, 0x01, 0x02, 0x03,
-+		},
-+	},
-+	{
-+		.name = "random06",
-+		.src = {
-+			0x49, 0x2c, 0x4f, 0x41, 0x86, 0x56, 0xf0, 0x2f, 0xa1, 0x33, 0x30, 0xb9,
-+		},
-+		.expect = {
-+			0x02, 0x01, 0x02, 0x00, 0x01, 0x01, 0x01, 0x03, 0x00, 0x00, 0x03, 0x00,
-+			0x03, 0x03, 0x02, 0x02, 0x02, 0x03, 0x02, 0x02, 0x01, 0x00, 0x00, 0x01,
-+			0x02, 0x01, 0x02, 0x03, 0x02, 0x01, 0x01, 0x02, 0x01, 0x00, 0x02, 0x02,
-+			0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x02, 0x02, 0x00, 0x00, 0x02, 0x03,
-+		},
-+	},
-+	{
-+		.name = "random07",
-+		.src = {
-+			0x4e, 0x19, 0xe5, 0x1a, 0xcd, 0x69, 0xf2, 0x66, 0x4c, 0xe6, 0x5c, 0x61,
-+		},
-+		.expect = {
-+			0x01, 0x03, 0x01, 0x00, 0x02, 0x03, 0x00, 0x01, 0x00, 0x02, 0x02, 0x01,
-+			0x01, 0x02, 0x02, 0x01, 0x02, 0x03, 0x02, 0x02, 0x01, 0x01, 0x03, 0x00,
-+			0x00, 0x03, 0x03, 0x00, 0x01, 0x00, 0x00, 0x03, 0x01, 0x03, 0x00, 0x02,
-+			0x03, 0x03, 0x00, 0x01, 0x02, 0x02, 0x02, 0x01, 0x01, 0x02, 0x03, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random08",
-+		.src = {
-+			0x22, 0x2a, 0xe7, 0xf8, 0xfb, 0x9c, 0x1e, 0xb4, 0x2a, 0x71, 0xcd, 0x54,
-+		},
-+		.expect = {
-+			0x01, 0x01, 0x03, 0x00, 0x02, 0x01, 0x03, 0x01, 0x02, 0x00, 0x03, 0x02,
-+			0x01, 0x02, 0x01, 0x00, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x00,
-+			0x01, 0x02, 0x00, 0x03, 0x01, 0x03, 0x00, 0x00, 0x03, 0x03, 0x01, 0x01,
-+			0x03, 0x02, 0x01, 0x03, 0x01, 0x03, 0x03, 0x03, 0x01, 0x00, 0x00, 0x02,
-+		},
-+	},
-+	{
-+		.name = "random09",
-+		.src = {
-+			0x1d, 0xf3, 0x3e, 0x4c, 0x48, 0x1a, 0xc5, 0x59, 0x5a, 0xfc, 0xf5, 0x5a,
-+		},
-+		.expect = {
-+			0x00, 0x02, 0x01, 0x03, 0x03, 0x01, 0x03, 0x00, 0x01, 0x03, 0x01, 0x03,
-+			0x02, 0x00, 0x01, 0x03, 0x02, 0x02, 0x00, 0x01, 0x01, 0x03, 0x00, 0x03,
-+			0x00, 0x02, 0x00, 0x03, 0x03, 0x00, 0x03, 0x00, 0x02, 0x03, 0x02, 0x02,
-+			0x01, 0x02, 0x00, 0x02, 0x02, 0x03, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random10",
-+		.src = {
-+			0x92, 0x19, 0xf2, 0x2e, 0xb9, 0xb6, 0xf6, 0x71, 0xa3, 0x48, 0xd9, 0x10,
-+		},
-+		.expect = {
-+			0x03, 0x01, 0x03, 0x01, 0x00, 0x00, 0x03, 0x02, 0x00, 0x02, 0x02, 0x03,
-+			0x01, 0x00, 0x00, 0x03, 0x03, 0x02, 0x02, 0x03, 0x00, 0x02, 0x03, 0x00,
-+			0x01, 0x00, 0x01, 0x03, 0x00, 0x01, 0x01, 0x00, 0x03, 0x02, 0x01, 0x03,
-+			0x03, 0x00, 0x00, 0x03, 0x00, 0x02, 0x01, 0x00, 0x03, 0x01, 0x01, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random11",
-+		.src = {
-+			0x84, 0xea, 0x64, 0x8c, 0xce, 0x29, 0xff, 0x18, 0xb5, 0xaa, 0xd9, 0xc2,
-+		},
-+		.expect = {
-+			0x02, 0x01, 0x03, 0x02, 0x00, 0x03, 0x00, 0x02, 0x01, 0x01, 0x01, 0x02,
-+			0x03, 0x00, 0x01, 0x00, 0x03, 0x02, 0x02, 0x02, 0x02, 0x03, 0x02, 0x02,
-+			0x02, 0x02, 0x01, 0x00, 0x01, 0x00, 0x02, 0x01, 0x03, 0x03, 0x00, 0x02,
-+			0x03, 0x01, 0x01, 0x02, 0x03, 0x00, 0x02, 0x00, 0x03, 0x01, 0x02, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random12",
-+		.src = {
-+			0xcd, 0x3f, 0x4e, 0x27, 0xbb, 0x31, 0x06, 0x7a, 0xba, 0x97, 0xd3, 0xd4,
-+		},
-+		.expect = {
-+			0x02, 0x01, 0x02, 0x02, 0x03, 0x01, 0x03, 0x00, 0x00, 0x02, 0x03, 0x03,
-+			0x03, 0x01, 0x03, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x03, 0x02, 0x01,
-+			0x02, 0x02, 0x01, 0x03, 0x00, 0x02, 0x00, 0x01, 0x03, 0x02, 0x01, 0x03,
-+			0x01, 0x00, 0x03, 0x03, 0x02, 0x00, 0x01, 0x02, 0x00, 0x03, 0x03, 0x03,
-+		},
-+	},
-+	{
-+		.name = "random13",
-+		.src = {
-+			0x3b, 0x64, 0x49, 0xd4, 0x40, 0x3f, 0xab, 0xf0, 0x0f, 0x87, 0x9a, 0xde,
-+		},
-+		.expect = {
-+			0x00, 0x01, 0x00, 0x00, 0x03, 0x02, 0x02, 0x03, 0x02, 0x03, 0x03, 0x02,
-+			0x00, 0x01, 0x00, 0x00, 0x02, 0x00, 0x03, 0x01, 0x03, 0x00, 0x03, 0x03,
-+			0x02, 0x02, 0x01, 0x03, 0x03, 0x03, 0x03, 0x01, 0x02, 0x01, 0x00, 0x02,
-+			0x02, 0x00, 0x02, 0x00, 0x03, 0x01, 0x00, 0x01, 0x00, 0x03, 0x02, 0x02,
-+		},
-+	},
-+	{
-+		.name = "random14",
-+		.src = {
-+			0x03, 0x13, 0x49, 0x5c, 0x3b, 0xc2, 0x1f, 0xb2, 0x71, 0x9a, 0x11, 0x17,
-+		},
-+		.expect = {
-+			0x00, 0x03, 0x02, 0x02, 0x01, 0x00, 0x00, 0x03, 0x02, 0x00, 0x02, 0x03,
-+			0x00, 0x00, 0x03, 0x01, 0x00, 0x00, 0x00, 0x02, 0x02, 0x02, 0x03, 0x03,
-+			0x01, 0x01, 0x00, 0x02, 0x00, 0x02, 0x03, 0x02, 0x00, 0x00, 0x01, 0x03,
-+			0x01, 0x00, 0x01, 0x03, 0x02, 0x01, 0x00, 0x03, 0x03, 0x01, 0x02, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random15",
-+		.src = {
-+			0x53, 0x46, 0x16, 0xdb, 0xce, 0x68, 0x55, 0x35, 0x6d, 0x11, 0xe3, 0x4a,
-+		},
-+		.expect = {
-+			0x00, 0x02, 0x02, 0x01, 0x02, 0x03, 0x01, 0x02, 0x00, 0x01, 0x02, 0x02,
-+			0x00, 0x03, 0x01, 0x02, 0x00, 0x03, 0x00, 0x03, 0x00, 0x02, 0x01, 0x03,
-+			0x00, 0x03, 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x03, 0x03, 0x02, 0x00,
-+			0x01, 0x01, 0x03, 0x02, 0x01, 0x01, 0x00, 0x03, 0x01, 0x00, 0x01, 0x03,
-+		},
-+	},
-+};
-+
-+static const struct ploytec_decode_vector ploytec_decode_vectors[] = {
-+	{
-+		.name = "zeros",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "ones",
-+		.src = {
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff,
-+		},
-+		.expect = {
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+		},
-+	},
-+	{
-+		.name = "ramp",
-+		.src = {
-+			0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
-+			0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
-+			0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23,
-+			0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f,
-+			0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b,
-+			0x3c, 0x3d, 0x3e, 0x3f,
-+		},
-+		.expect = {
-+			0x55, 0x55, 0x55, 0x55, 0x55, 0x55, 0x33, 0x33, 0x33, 0x33, 0x33, 0x33,
-+			0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
-+		},
-+	},
-+	{
-+		.name = "bitplane0_only",
-+		.src = {
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-+			0x01, 0x01, 0x01, 0x01,
-+		},
-+		.expect = {
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "bitplane1_only",
-+		.src = {
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
-+			0x02, 0x02, 0x02, 0x02,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "bitplane2_only",
-+		.src = {
-+			0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,
-+			0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,
-+			0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,
-+			0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,
-+			0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04,
-+			0x04, 0x04, 0x04, 0x04,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+		},
-+	},
-+	{
-+		.name = "group0_only",
-+		.src = {
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00,
-+			0xff, 0xff, 0xff, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "group1_only",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff,
-+			0x00, 0x00, 0x00, 0xff, 0xff, 0xff,
-+		},
-+	},
-+	{
-+		.name = "unused_bytes_only",
-+		.src = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
-+			0xff, 0xff, 0xff, 0xff,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "unused_bits_only",
-+		.src = {
-+			0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8,
-+			0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8,
-+			0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8,
-+			0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8,
-+			0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8,
-+			0xf8, 0xf8, 0xf8, 0xf8,
-+		},
-+		.expect = {
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+		},
-+	},
-+	{
-+		.name = "random00",
-+		.src = {
-+			0xc6, 0xd8, 0x5e, 0x8e, 0xac, 0x3a, 0xa9, 0x38, 0x25, 0x20, 0xcb, 0x47,
-+			0x26, 0xd0, 0x86, 0xb5, 0xf4, 0xfd, 0x71, 0x3c, 0xb2, 0xed, 0x50, 0x06,
-+			0xa5, 0x48, 0x62, 0xc1, 0xa5, 0x7f, 0xc7, 0xc5, 0xcd, 0x91, 0x98, 0xa8,
-+			0x8b, 0x35, 0x5a, 0x0c, 0x3e, 0xdc, 0x33, 0xf7, 0x3d, 0x8a, 0x15, 0xf6,
-+			0x5e, 0xac, 0x64, 0x96, 0x33, 0x8c, 0x4b, 0xf4, 0x83, 0xa5, 0x41, 0x86,
-+			0xfd, 0x51, 0xe5, 0x15,
-+		},
-+		.expect = {
-+			0x64, 0xb1, 0x02, 0x0a, 0x3a, 0xcc, 0x09, 0x3a, 0xb4, 0x9a, 0xb5, 0x0a,
-+			0xd5, 0x9b, 0xb8, 0xf5, 0xdb, 0x85,
-+		},
-+	},
-+	{
-+		.name = "random01",
-+		.src = {
-+			0xcd, 0xae, 0xb2, 0x51, 0xf0, 0x30, 0xf7, 0xf1, 0xda, 0x22, 0x94, 0x5d,
-+			0xd4, 0x48, 0x69, 0xa6, 0x37, 0x76, 0xd1, 0x4e, 0x58, 0xb0, 0xdf, 0x86,
-+			0x19, 0xa5, 0x1d, 0x27, 0x62, 0x3a, 0x41, 0x4a, 0x1d, 0xa6, 0xe1, 0x9a,
-+			0x44, 0xe0, 0x6a, 0x40, 0xf5, 0xc2, 0x2f, 0x9b, 0xf4, 0x8e, 0xcb, 0x7c,
-+			0x9c, 0xfd, 0x51, 0x89, 0x40, 0x75, 0x99, 0x2d, 0x4b, 0xda, 0x29, 0x14,
-+			0xfc, 0xd2, 0x9b, 0x13,
-+		},
-+		.expect = {
-+			0xa2, 0x12, 0x93, 0x77, 0xb2, 0xa0, 0xd3, 0xc1, 0x62, 0x00, 0x76, 0x52,
-+			0xd3, 0x39, 0xc2, 0xc5, 0xad, 0xc8,
-+		},
-+	},
-+	{
-+		.name = "random02",
-+		.src = {
-+			0x8e, 0xae, 0x5e, 0x59, 0x19, 0x93, 0xfd, 0x3b, 0x27, 0x0a, 0x8e, 0x06,
-+			0xfe, 0x31, 0xb2, 0xab, 0x7e, 0xc0, 0xaa, 0xe8, 0x13, 0x52, 0x24, 0x71,
-+			0x4b, 0x2f, 0x0d, 0x71, 0xf6, 0x9c, 0xc5, 0x3f, 0x12, 0x07, 0x45, 0xb1,
-+			0xff, 0x89, 0xe3, 0x86, 0x60, 0x41, 0xd4, 0x82, 0xc2, 0xbe, 0x01, 0x48,
-+			0x17, 0x7c, 0x8c, 0x42, 0x4f, 0xba, 0xc1, 0xed, 0xb9, 0xf3, 0xb4, 0xfc,
-+			0xa8, 0xb9, 0x1e, 0xc0,
-+		},
-+		.expect = {
-+			0x09, 0x85, 0x1f, 0x8b, 0x42, 0x7e, 0xac, 0xfb, 0xe5, 0x9c, 0x1c, 0xcb,
-+			0x82, 0xb8, 0xe2, 0xe9, 0x24, 0x69,
-+		},
-+	},
-+	{
-+		.name = "random03",
-+		.src = {
-+			0xb4, 0xbd, 0x6e, 0x34, 0xa0, 0x24, 0x1f, 0x6f, 0x5d, 0x79, 0x0e, 0xa6,
-+			0x86, 0x6e, 0xfd, 0x0d, 0x27, 0xa3, 0x08, 0x71, 0x06, 0xc2, 0xd9, 0x68,
-+			0xc4, 0xbc, 0x4e, 0xd6, 0x36, 0x0c, 0x5a, 0xaa, 0x7c, 0xf0, 0xbb, 0x88,
-+			0xc4, 0x96, 0xb2, 0x49, 0x76, 0x66, 0xee, 0xae, 0x3e, 0x2b, 0xaa, 0x14,
-+			0x6d, 0x6f, 0xcd, 0x58, 0x3e, 0x59, 0x50, 0x2b, 0xf7, 0x92, 0x3b, 0xf0,
-+			0x80, 0x8d, 0xd4, 0x16,
-+		},
-+		.expect = {
-+			0xd2, 0xc3, 0x43, 0xe5, 0x04, 0x21, 0xcc, 0x3c, 0x23, 0x49, 0xfe, 0x26,
-+			0x88, 0xbf, 0xf7, 0xe8, 0xf9, 0x8c,
-+		},
-+	},
-+	{
-+		.name = "random04",
-+		.src = {
-+			0xef, 0x44, 0xa5, 0x78, 0x0f, 0x7d, 0xfe, 0x17, 0xa4, 0xd2, 0x30, 0x98,
-+			0xbf, 0xc5, 0xb6, 0xda, 0x4f, 0x6b, 0xde, 0x5f, 0x1d, 0x3c, 0xe7, 0xe6,
-+			0x46, 0x7f, 0x70, 0x00, 0xa4, 0x5d, 0xa3, 0xef, 0x7b, 0x9f, 0x64, 0x0e,
-+			0xc4, 0x09, 0x25, 0xfa, 0x85, 0x83, 0x13, 0x18, 0x06, 0x26, 0x87, 0x6b,
-+			0x94, 0x56, 0x89, 0xc6, 0x12, 0x38, 0xd1, 0xd5, 0xd1, 0x76, 0xf4, 0x00,
-+			0x1d, 0xe9, 0xa4, 0xd8,
-+		},
-+		.expect = {
-+			0xda, 0x0c, 0xad, 0x23, 0xe3, 0xc6, 0xf3, 0x4b, 0x8b, 0x58, 0x6f, 0xd1,
-+			0xbf, 0x8e, 0xef, 0xd1, 0x8e, 0x7a,
-+		},
-+	},
-+	{
-+		.name = "random05",
-+		.src = {
-+			0x3d, 0x21, 0xf0, 0x7d, 0x1b, 0xd9, 0xf9, 0x41, 0xad, 0x31, 0xe2, 0xea,
-+			0x59, 0x26, 0x84, 0xbb, 0x9a, 0xf8, 0x6c, 0xaa, 0x7f, 0x9a, 0x5a, 0x9a,
-+			0xb7, 0x58, 0x2d, 0x47, 0xc8, 0xd9, 0x26, 0x94, 0x16, 0xac, 0xc8, 0x30,
-+			0x03, 0xd0, 0x65, 0x2b, 0x36, 0xba, 0x6f, 0xf8, 0xdb, 0x56, 0xbf, 0x58,
-+			0x2d, 0xb9, 0x98, 0x21, 0xe8, 0x60, 0x2f, 0xe8, 0x08, 0xad, 0xb8, 0x29,
-+			0xe0, 0xe1, 0x30, 0xb4,
-+		},
-+		.expect = {
-+			0x08, 0xc9, 0xdf, 0xd2, 0x2a, 0x0b, 0x9f, 0x35, 0x08, 0x02, 0xee, 0x89,
-+			0x28, 0x86, 0x90, 0x82, 0xa6, 0xc2,
-+		},
-+	},
-+	{
-+		.name = "random06",
-+		.src = {
-+			0xee, 0x50, 0x9e, 0xc6, 0x2f, 0x39, 0xbe, 0xdc, 0xdf, 0x36, 0x4a, 0xea,
-+			0x87, 0x86, 0x56, 0x36, 0xe2, 0xd8, 0x5e, 0x9c, 0x30, 0xb7, 0x21, 0x54,
-+			0x3d, 0x11, 0x84, 0x67, 0x00, 0xb9, 0x0c, 0x21, 0x7a, 0x27, 0x27, 0xd5,
-+			0x78, 0xc0, 0xf2, 0x12, 0xcb, 0x75, 0xb6, 0x4a, 0x6e, 0x0e, 0xc6, 0x4f,
-+			0x19, 0xe5, 0x27, 0xcb, 0xef, 0x20, 0xa9, 0x7e, 0x8f, 0x71, 0xcc, 0x67,
-+			0x01, 0x24, 0x65, 0x42,
-+		},
-+		.expect = {
-+			0x06, 0x88, 0x0c, 0xfa, 0xc1, 0x70, 0xa4, 0xff, 0xba, 0x39, 0xbf, 0xe3,
-+			0x35, 0xcf, 0xbb, 0x69, 0x6f, 0x70,
-+		},
-+	},
-+	{
-+		.name = "random07",
-+		.src = {
-+			0xe5, 0xe6, 0xd4, 0x3d, 0x9c, 0x02, 0xbe, 0xd4, 0x8e, 0x97, 0x53, 0x62,
-+			0x8c, 0xad, 0x44, 0x9f, 0x92, 0x01, 0xf2, 0x87, 0xcc, 0xd6, 0x89, 0xd6,
-+			0x2a, 0xa3, 0xe1, 0xa8, 0xc6, 0xde, 0x45, 0x14, 0x35, 0x48, 0xec, 0x8e,
-+			0xa3, 0x67, 0x56, 0x9b, 0x7e, 0x39, 0x88, 0xc5, 0x1a, 0x8e, 0xc9, 0x9f,
-+			0x15, 0xbe, 0x04, 0x2a, 0xb4, 0xaa, 0x51, 0xa4, 0xe4, 0x64, 0x9c, 0x0f,
-+			0x6d, 0xe9, 0x01, 0x87,
-+		},
-+		.expect = {
-+			0x52, 0x65, 0x90, 0x82, 0x53, 0x8d, 0xb5, 0xf1, 0x46, 0x54, 0x8d, 0x1f,
-+			0x1d, 0xcf, 0xfb, 0xe9, 0x95, 0xb6,
-+		},
-+	},
-+	{
-+		.name = "random08",
-+		.src = {
-+			0xe6, 0x2a, 0xbf, 0xe4, 0x65, 0x8e, 0xe8, 0x56, 0xcc, 0xf7, 0x9c, 0xce,
-+			0xcc, 0x26, 0xbf, 0x43, 0xde, 0xac, 0x2f, 0x15, 0x21, 0xd6, 0x96, 0x2a,
-+			0x41, 0xe3, 0x77, 0x00, 0x97, 0xe8, 0xde, 0x17, 0xcc, 0x3f, 0xe4, 0x68,
-+			0x81, 0x04, 0xae, 0x8e, 0x5c, 0xec, 0x4b, 0x75, 0x91, 0x3f, 0xe6, 0x4c,
-+			0xa4, 0xbb, 0xdd, 0xf0, 0x78, 0xee, 0xf1, 0x61, 0xee, 0x9b, 0xff, 0xed,
-+			0xd4, 0x1d, 0x08, 0x4d,
-+		},
-+		.expect = {
-+			0x38, 0x43, 0x28, 0x63, 0x3c, 0x48, 0xa7, 0x57, 0xe5, 0x44, 0x26, 0x43,
-+			0xf6, 0xfe, 0xbd, 0xa4, 0xd7, 0xe7,
-+		},
-+	},
-+	{
-+		.name = "random09",
-+		.src = {
-+			0x79, 0xce, 0xe6, 0x42, 0xf3, 0xe2, 0x01, 0xc7, 0x00, 0x7c, 0x86, 0xab,
-+			0x74, 0x1c, 0x27, 0x73, 0xe4, 0x11, 0x64, 0x17, 0xe3, 0x04, 0x8c, 0x6d,
-+			0xac, 0xc7, 0xb4, 0x76, 0x0f, 0xda, 0x0e, 0x8e, 0x56, 0x3d, 0x2d, 0x21,
-+			0x1b, 0xee, 0xf3, 0x57, 0x94, 0xf1, 0xed, 0x35, 0x3b, 0x68, 0x4d, 0x96,
-+			0x62, 0x84, 0xaa, 0xe3, 0xb1, 0x68, 0xdf, 0x21, 0x0b, 0xc5, 0xe2, 0x36,
-+			0x7d, 0x34, 0xb7, 0xab,
-+		},
-+		.expect = {
-+			0x59, 0x13, 0x8b, 0x1b, 0x7a, 0x7b, 0x18, 0x33, 0x7d, 0xb2, 0x09, 0x8f,
-+			0xb7, 0x6e, 0x61, 0x42, 0xb3, 0xe5,
-+		},
-+	},
-+	{
-+		.name = "random10",
-+		.src = {
-+			0x15, 0x04, 0xd5, 0x8f, 0x8a, 0xd6, 0x4a, 0x71, 0xed, 0x8e, 0xdc, 0xb1,
-+			0x95, 0x6a, 0xec, 0x57, 0xf2, 0x4e, 0x55, 0xbc, 0x7e, 0x1b, 0xb4, 0x21,
-+			0x7d, 0xbe, 0x5f, 0xf7, 0x04, 0x0f, 0x47, 0x7d, 0x02, 0xce, 0x92, 0x6c,
-+			0xce, 0xd7, 0x1d, 0x7d, 0x93, 0xb6, 0x79, 0x7a, 0x75, 0x10, 0xb9, 0x96,
-+			0x68, 0x14, 0xae, 0x41, 0xe1, 0x3b, 0x3a, 0x6e, 0xa3, 0x47, 0x26, 0x8f,
-+			0x26, 0xe7, 0x7c, 0x79,
-+		},
-+		.expect = {
-+			0x25, 0x99, 0xb1, 0x1c, 0xaa, 0x07, 0xcc, 0x45, 0x1e, 0x27, 0xd1, 0xec,
-+			0x7a, 0xeb, 0xf4, 0x61, 0x49, 0x5f,
-+		},
-+	},
-+	{
-+		.name = "random11",
-+		.src = {
-+			0x6c, 0x13, 0x40, 0xe8, 0x4e, 0x10, 0x1c, 0x98, 0xee, 0x6d, 0xa3, 0x78,
-+			0x32, 0x8b, 0x6a, 0x99, 0x70, 0x92, 0x40, 0xe3, 0x69, 0x54, 0x3b, 0x3b,
-+			0x4e, 0xc1, 0x42, 0xdf, 0xb3, 0xe5, 0x65, 0x1b, 0x54, 0x27, 0xf5, 0x3f,
-+			0xba, 0xb0, 0x6c, 0x27, 0x0a, 0x05, 0xde, 0x53, 0xb7, 0x7c, 0xf3, 0x50,
-+			0xc3, 0xa5, 0xdf, 0xef, 0x83, 0xbf, 0x4f, 0x10, 0xfd, 0xd9, 0x75, 0xea,
-+			0x57, 0x43, 0xf8, 0xf0,
-+		},
-+		.expect = {
-+			0x1b, 0x65, 0x40, 0xfe, 0x5a, 0x71, 0x53, 0xae, 0x48, 0xbe, 0xba, 0x59,
-+			0x04, 0xc0, 0x8a, 0x76, 0x6c, 0xf3,
-+		},
-+	},
-+	{
-+		.name = "random12",
-+		.src = {
-+			0xd8, 0x7b, 0xd5, 0x75, 0x28, 0xb5, 0x18, 0x63, 0x15, 0xbc, 0xf2, 0xac,
-+			0xcd, 0x26, 0x4f, 0xbe, 0xdf, 0x80, 0x99, 0xa0, 0x33, 0x2e, 0x99, 0xe7,
-+			0xd0, 0x8a, 0x60, 0x0b, 0x6a, 0xd6, 0x17, 0xed, 0x0e, 0xd3, 0x84, 0xa6,
-+			0x12, 0xe5, 0x88, 0xaa, 0x66, 0xac, 0x45, 0x64, 0x7e, 0x9d, 0xf3, 0x9c,
-+			0xae, 0xa3, 0x18, 0x10, 0x64, 0x0f, 0xdd, 0xd8, 0x8a, 0xaa, 0xd6, 0xde,
-+			0x63, 0x16, 0xc0, 0x12,
-+		},
-+		.expect = {
-+			0xab, 0x8a, 0x75, 0x46, 0x26, 0x44, 0x8d, 0x27, 0x41, 0xc4, 0x8a, 0xd9,
-+			0x85, 0xdf, 0x34, 0x8e, 0xfd, 0xb4,
-+		},
-+	},
-+	{
-+		.name = "random13",
-+		.src = {
-+			0x9a, 0x97, 0x1c, 0x40, 0x5b, 0xdf, 0x25, 0xd2, 0xc3, 0x5b, 0xa8, 0xfe,
-+			0xf0, 0x61, 0x70, 0x8a, 0xbe, 0x66, 0x51, 0x59, 0xc0, 0x69, 0x4c, 0xc3,
-+			0xf7, 0x2f, 0xb5, 0x48, 0xd2, 0x7a, 0xff, 0x5a, 0x15, 0xd2, 0xa6, 0x5e,
-+			0xa6, 0x0c, 0xad, 0xdf, 0xce, 0xf6, 0x19, 0x27, 0x28, 0x85, 0x13, 0xd5,
-+			0xbd, 0x68, 0xd5, 0x5f, 0x39, 0x8b, 0x34, 0xd0, 0x95, 0x9c, 0x48, 0x29,
-+			0xd7, 0x89, 0x14, 0xc0,
-+		},
-+		.expect = {
-+			0x35, 0xc4, 0x4e, 0xbc, 0x37, 0x83, 0xc1, 0xd1, 0xcd, 0x14, 0xd2, 0x79,
-+			0xc2, 0x10, 0x66, 0xb2, 0xd5, 0xbf,
-+		},
-+	},
-+	{
-+		.name = "random14",
-+		.src = {
-+			0xbf, 0x78, 0x65, 0x38, 0xf3, 0x58, 0x09, 0x9f, 0x34, 0x5c, 0x40, 0x2d,
-+			0xb6, 0xd3, 0x47, 0x04, 0xdb, 0x5f, 0x69, 0x4b, 0x4f, 0xc3, 0xbd, 0xd9,
-+			0x5f, 0xf5, 0xcd, 0x94, 0x3b, 0x0c, 0x59, 0xe3, 0x13, 0xc4, 0xd3, 0x34,
-+			0x07, 0x47, 0xa5, 0x1a, 0xc3, 0xb8, 0xe3, 0x45, 0xc8, 0x0b, 0x11, 0x9d,
-+			0xb3, 0x9a, 0x87, 0x4a, 0x61, 0xb2, 0x99, 0x65, 0xcb, 0xc8, 0x69, 0xb4,
-+			0xa3, 0x98, 0x72, 0xd4,
-+		},
-+		.expect = {
-+			0xff, 0x16, 0xab, 0xab, 0xb7, 0xae, 0xdc, 0x0e, 0x89, 0xf4, 0xa4, 0xad,
-+			0x4a, 0xdb, 0xa1, 0x21, 0x11, 0x5e,
-+		},
-+	},
-+	{
-+		.name = "random15",
-+		.src = {
-+			0x55, 0xab, 0x93, 0x08, 0xcd, 0x6a, 0x50, 0x3b, 0x0e, 0xc6, 0x2b, 0x52,
-+			0x3c, 0x10, 0xc8, 0x4f, 0x37, 0xfc, 0x1c, 0xde, 0x49, 0x6f, 0x08, 0x0a,
-+			0x4a, 0x39, 0xa9, 0x99, 0x14, 0xb6, 0x91, 0xf2, 0x4d, 0x09, 0x00, 0x3f,
-+			0xf2, 0x8c, 0x48, 0xdf, 0x3f, 0x05, 0xfb, 0xb1, 0xec, 0xb3, 0xee, 0x42,
-+			0xb7, 0x8d, 0xce, 0xc9, 0x3e, 0x81, 0xcc, 0x94, 0x0b, 0x63, 0x8d, 0xbf,
-+			0xa3, 0xc9, 0xa8, 0x24,
-+		},
-+		.expect = {
-+			0x8c, 0x21, 0xe9, 0xd4, 0xf4, 0xd1, 0x95, 0xf1, 0x65, 0xa8, 0xa7, 0x19,
-+			0xf4, 0xc9, 0x88, 0xeb, 0xca, 0x95,
-+		},
-+	},
-+};
-+
-+#endif /* PLOYTEC_CODEC_TEST_VECTORS_H */
+ /* --- Suite ---------------------------------------------------------------- */
+ 
+ static struct kunit_case ploytec_codec_test_cases[] = {
+@@ -844,6 +872,7 @@ static struct kunit_case ploytec_codec_test_cases[] = {
+ 	KUNIT_CASE(ploytec_test_encode_reserved_bits_clear),
+ 	KUNIT_CASE(ploytec_test_decode_ignores_unused_bytes),
+ 	KUNIT_CASE(ploytec_test_decode_ignores_unused_bits),
++	KUNIT_CASE(ploytec_test_codec_variant_matches_build),
+ 	{},
+ };
+ 
 -- 
 2.47.3
 
