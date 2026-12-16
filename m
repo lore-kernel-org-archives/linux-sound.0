@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429888;
-	b=STrP1i/KgXy3Z6hPxVMjDPXO73K/g8vGzSHlxy4PJuyREBAI4vna0QUmY0QulOe2UKPh
-	 AXXdYFBbtk9e/yTbslMDSuiRnA80KKFUCYlcS045s47/NkTkGoHlKbNMds/Bn3uW+J2HP
-	 8E9jPEt+VX8R8IwRQ3jRdtfuBz9K8wdEiBqh9ItfkEx4mFHhdcvAHLWhPrC6qPgncL9CS
-	 aNDg9sVJomBFz31PX/8U+Myq4OJbSI7r36CrJV4nhXFLulHXd+Q7l2U6A49OHiKaTCRts
-	 1gBQDbRoXZBFWVEqwguFRCpBpJ4bD878LIaKefbTU6ok5IdgTi9bV+iTM1502Rxt8VQ==
+	t=1797429928;
+	b=dRAsalMH0VzVflxPX12bA0nXF9mHy8nVBFwjE35Ty159O9ePWNgctBDT9kTHOL1QK47K
+	 iFnw6AvNe2ODsIs2qH7gc72IBAJ5hylO53xEqnXmfg+ypDlsZLWeRvH+GD4MFzsbtGAy8
+	 jcQiSJMfnqAdn1r1A9Or0QXmMwvR45mwEhRps/4mD2yl4fvw6YO4jDZPTby/xm6LPZarn
+	 bpHsov7Uk+I0fpwhgBMoadz0Nji51REw5VdphtSJN6k1m5byB4Xeuo6r+xDxy8fNEQ/vo
+	 8O3+a1Tl9VA1DSiLqHrHj0OwEqaBKbwlrXJOl0udsKw4AyWn8uo9PdM7cvzbNod2wbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429888;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=G4Md5xvc4kRaasmy9ub0RIVwYI0tXH4D3JXA0D+HYSQ=;
-	b=dQ0Hj0bXIzkqU67KuAbrrQkBAVM7brwPLD1fFOLk84QupP1SjKMzVtbq1IKCEJzK9FLP
-	 LAflMLzRLAAjGD7ZFsouJDhscm9Xdi5IeaoRvIoquDjyD3VlUFKiiEhTfqMdDAWqx89Fd
-	 NOGkZ6Qudzmxk8t158wRhpONxHrFOZMj4OrioJlJX52vUWthQvzqGO28PHVYtt6uZE1uK
-	 O6hrQ1UXuho5X7C0q6QNUJFtrT6SDJ8E1EdskYZm0kXMLmpOhh1waF0cpvjdJ7NTEeWno
-	 1Jkdp5JckGbFHmPivMnl8EU8NvD/ci7EqXyedfCieImaNvAKlcOthrixyPoIEgEkfwQ==
+	bh=4t07oHHq3s1YPvDqpR+mjkHvpuT8+jdalnUoCDsVgEw=;
+	b=Pp7l8OgV1rFpQL/uaDHUzq/cW1cMgtPx3z7biAZGifQ2OgWa6Y3zVQmAB5EW93exvyvA
+	 OwZfcGGLuGo4j0ycqZsTNz9TXa30VJwZZodPKA6d2r70tjRtVPE7u373yXOZOyYo/RZAd
+	 KIxSxG9dv/nUveNbHC2ukf/pm8ZaEk0bFAXJ7iJW9GR8WtKJSiWN5FOdL9Ce0Zpz/J/Ax
+	 tCdA+ne8MmtYl2KX2vWJrUM5p54CmYVwRp8/omMEcXRZxOEV4doht/B3svDI5PL12JnP1
+	 0JMihtfwmUsev8Nu918kVZZO8FutFSpkwfijsasyB8lT/O5Bij8AxzrcE/Fuj9zlJ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Flza2DiG;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v28nz9E0;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5590F606A320
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5590F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B72606A320
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B72606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Flza2DiG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429875; x=1797689075;
-	bh=G4Md5xvc4kRaasmy9ub0RIVwYI0tXH4D3JXA0D+HYSQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Flza2DiG1MKYFtZHp6a5jJu/KvWV555g5E2Hk06OR1Qc+0NgsSqYjTZB/3f/jA8Yr
-	 BnHVgQWHb0NkQh/B5i/Rd2W5HJkvSkj/iEbMdZCrjkJxvhTwZFKqmhHhHToPWwjtaL
-	 gQjut+8C3eVFsFgmwgjYtl3wTdW5dxYFG8lo+jcMh+oBo59bi7P7eehJxVXmvm6HRr
-	 NIsLqeuHuPssKm1A5YD5ApmvySyZcRQ9o/4CRJarFie7XBH8DqUH56K6V3uWJooWOA
-	 QsYgnJKu3Ojh4WGf/hT2uqnvw/eEZE9/4iRiYw3qwJ/DvR5s0MKgQAcJlG4saqz6UP
-	 w6T2NGQcEsuGA==
-Date: Wed, 16 Dec 2026 14:04:31 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Koro Chen <koro.chen@mediatek.com>, Nicolas Boichat <drinkcat@chromium.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH] ASoC: mediatek: mt8173-rt5650-rt5676: Release DAI OF nodes after card teardown
-Message-ID: <re-opTOhy2SxkvmYtsDJWIlrEflBb4AzfRbfx4g3YiBIfmeZ2UnlK9s0Aeug5Njjr6Vv3OEvJeWhCTpYXOnfxCFKIznPb4EdJC-Pu4In6-M=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 054972205d84c5e43f04ebbd1f04117fe717a306
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v28nz9E0
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86288992de5so36439a34.1
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 06:05:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429926; x=1798034726; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4t07oHHq3s1YPvDqpR+mjkHvpuT8+jdalnUoCDsVgEw=;
+        b=v28nz9E0V1b2uMxOu+TFVAaRFGj54IlIyaC1VuHVKpGuCaOP2g00HZF+SHf+WCeCz8
+         musGGPpjcLismMqo+xdvXoXTbtLGEx1z0KTbQ8+WbyXKUgapjNT0vJsukH/dDb3G1Axt
+         qmvRfwuHLZ2VyWfmlops10/8RgU3HzkT2qWhlccFMaAD0hbPWv/0r2Orj7cQztlE0Wq8
+         aVz5iVLMioadYsFYzG82Nq7GFrPmRtPBTkhE7VYii5WwxJm/MIKI4gZPr/VX7yYVEd2M
+         xaUCKK+/vjbqWvMaDqnl2tL0bHrSnWzZAtKwdcxcTksgzMe8EOHHvFdBXJ9J7A8HqZJX
+         VrPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429926; x=1798034726;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4t07oHHq3s1YPvDqpR+mjkHvpuT8+jdalnUoCDsVgEw=;
+        b=EWm7fKteZIeVXLIluskoVYhd0cTpOsEpMA2TCmbjVbA9LRNXCvRNCrjOYpst9neTV4
+         g61JqKpMN5yhy8yh08M8Z7WsLbJcFN5Oq5EBUhGTRNz5sIXU5usxVcb6mCOWeJZEazR9
+         0dyKZoyfDlhIOblRelC5b5CnPc2/HvLNB+FB3ud039Hee+WG3NhVOuN7Xl+WnBjiB3qE
+         tbdCidnQq46wwjAJjeZT2lVix+HWf/4tHImzV43iGk7lEqdMX1FkMe4hzOmgDH+W2aw/
+         /SwOfLA+ZMGCfOh580yk8zRQpoOS5eFBC84OQtGa9dGSUxCnxWIaiSATPqm6GOsOz8/F
+         DeCg==
+X-Forwarded-Encrypted: i=1; AL+hErHM+vRs+qi02SK2zYmy7rlG4UDUMg8USHxJMCOnpuMSPFYtR+a7XR0DGLMdkNU/4WhQDoIipQ//jqOFhw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2oRoNyYxk8oLc/ZrPQrJZ+2vw7ifPoRmrwYK6xGI3nY17i8qi
+	fPiRX0XaIgUsP6ez57KK+bKTv/KpneNOqUPXctyFj++B75zwnvyTvfmcnJnhcVjt8wQ=
+X-Gm-Gg: AZFdTZfd0NxQtH6XfM/wUfFXHLVo0IgdkpghifbQs1T1eY3hHC1MZ8kEV/WN8/+3Vyv
+	GUEoMYUZl2DwE66WA7wRCIpP3AxX6fKTeoWoXk+TKHI5QY2VkhKAmdvYtBs6rWj8OcQkCcgk4BM
+	Q3DLniHZBUcxh6GniKImXfaH1yH22T47R0sm0hEMwJgGXKz5vM5MvZdOJhYAb2mkTZAXZh0kq3b
+	fpEBnaiRksfoLrzaAIr7ue7aawO3kqSOsmyZVJ7OyF+MwwxnsEP5bykHGOfgDj1kRFqgEVsqtro
+	KBKmbQKp5KSPqVwBvgGhNqAcKA+dzXbebkvPiFdkrVrWF+7gagrl0T72GYYi6EhycKionPo+r6r
+	VkQq4bG6pqP7XumG0OKxBq9tbACVl8XOkA+u5H+kjZvBY2/G6cX3jAoWjo9CDs2Ng2+zdmGyWfS
+	5WXwtAUrufBhogKyRqDbVMH5jujGS7TGcDPu5a0qugAUX48/lwRlInLWOPM66323vZ9Qah8IwxH
+	36CYpgHunTFgrmXbr52DEea/a92go93HC/UYIsGVSVJzK5pmAG1bP75NXMzorVFVW3JbFd1EeQc
+	3FkVULto5RO2+09DMTVKLQ8wvD8b09DxIf4JmPBF0/IFrQ0UbBJFxM7TzkhvFp5c6gE=
+X-Received: by 2002:a05:6830:90c:b0:863:43a6:244d with SMTP id 46e09a7af769-86627fe8428mr59042a34.5.1797429926294;
+        Wed, 16 Dec 2026 06:05:26 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596142c8csm5593319a34.7.2026.12.16.06.05.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:05:25 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Christian Ruppert <arc@gmx.li>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>,
+	Etienne Robert <etiennerobert33@gmail.com>
+Subject: [PATCH v5 00/22] ALSA: usb-audio: Audient driver and iD14 MkI support
+Date: Wed, 16 Dec 2026 08:04:47 -0600
+Message-ID: <20261216140510.908450-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,157 +99,118 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The MT8173 RT5650/RT5676 machine driver retains three codec OF nodes and
-releases the platform node before card teardown. Failure and device
-removal do not balance the references.
+This series makes mixer_evo, the EVO4 driver, the shared driver for
+Audient USB devices, and adds the Audient iD14 MkI (2708:0002) to it.
 
-Register managed cleanup before card registration, release the nodes after
-teardown, and clear static pointers. A QEMU KUnit test checks the node
-puts.
+Changes since v4:
+- Patch 22: remove the private lock that v4 added. The Audient get and
+  put now take mixer->lock before the PM reference, as the generic
+  feature unit controls do. A failed restore write ends the restore of
+  that control only, as in restore_mixer_value(); v4 skipped all later
+  Audient restore writes. A readable channel that was not written drops
+  its cached value, and a write-only channel keeps it. This fixes the
+  loss of a cached write-only value after a failed restore write, and
+  the two lifetime bugs of the private lock, all found by sashiko-bot on
+  v4. Christian reviewed this version in the v4 thread [1].
+- Rebased on the current for-next, without conflicts. Patches 1 to
+  21 have the same diffs as in v4.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Not changed, also raised by sashiko-bot on v4:
+- Patch 21: the firmware ignores the Main L level of FU 12 but applies
+  the Main R level, so "Monitor Mix Playback Volume" accepts 0 to 127
+  for Main L/R but holds both at 0 dB. The write test of the ALSA
+  mixer-test fails on these two channels. I kept the four-channel
+  layout for compatibility with saved ALSA states. An error for Main
+  levels below 0 dB would also reject the Cue values in such a state.
+- Patch 10: channels 3 and 4 of the EVO4 "Mic Playback Switch" are
+  placeholders. Christian will handle them in a follow-up.
+- Patches 14 and 19: the race between the status interrupt and the
+  value cache. Other USB mixer drivers have the same pattern, so it
+  gets its own RFC.
 
-Fixes: 662e8d917f68 ("ASoC: mediatek: Add machine driver for rt5650 rt5676 =
-codec")
-Fixes: c0133e3b0265 ("ASoC: mediatek: Add HDMI dai-links in the mt8173-rt56=
-50-rt5676 machine driver")
+Overview:
+- Patches 1 to 4: Christian's four pending mixer_evo fixes
+  (Patchwork series 1193966), with small changes agreed with him.
+  They are not in for-next yet, so I carry them here.
+- Patches 5 to 15: rename mixer_evo to mixer_audient and extend its
+  control types. Patch 5 adds me as a second maintainer.
+- Patches 16 to 19: add step sizes, enumerated controls and the
+  iD14 MkI tables. The MkII keeps its generic controls.
+- Patches 20 and 21: merge the get and put functions, and replace
+  the generic FU 12 control of the iD14 MkI.
+- Patch 22: restore the cached controls on resume.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- .../mediatek/mt8173/mt8173-rt5650-rt5676.c    | 69 +++++++++++++------
- 1 file changed, 49 insertions(+), 20 deletions(-)
+Tests: Christian tested v3 on an EVO4 with 7.3.8, 7.4-rc5 and
+sound/master. I tested patch 22 on an iD14 MkI with Linux 7.3.6:
+- System suspend that keeps the card: the driver sends all 69 cached
+  values, and no control value changes.
+- Injected write failure: the restore of that control ends, the other
+  controls are restored, and no control value changes.
+- Runtime resume (usbhid unbound, so that the device can suspend)
+  while one process reads all controls and another writes one of
+  them, five cycles with and five without an injected write failure:
+  no deadlock, and no get or put failed. The test did not cover a
+  PCM open during the restore.
+Patch 22 is not tested on an EVO4 yet. Each patch builds on its own
+with clang, and with gcc and W=1, without warnings.
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c b/sound/soc/m=
-ediatek/mt8173/mt8173-rt5650-rt5676.c
-index a1ba5df87e1e8931d6f5b20a510c25420759f908..d158589e502b714af3a7ca689b8=
-aab20cf92ec44 100644
---- a/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c
-@@ -240,11 +240,32 @@ static struct snd_soc_card mt8173_rt5650_rt5676_card =
-=3D {
- =09.num_dapm_routes =3D ARRAY_SIZE(mt8173_rt5650_rt5676_routes),
- };
-=20
-+static void mt8173_rt5676_put_node(void *data)
-+{
-+=09struct snd_soc_dai_link *dai_link;
-+=09int i, j;
-+
-+=09for_each_card_prelinks(&mt8173_rt5650_rt5676_card, i, dai_link) {
-+=09=09if (dai_link->platforms->of_node =3D=3D data)
-+=09=09=09dai_link->platforms->of_node =3D NULL;
-+=09=09for (j =3D 0; j < dai_link->num_codecs; j++)
-+=09=09=09if (dai_link->codecs[j].of_node =3D=3D data)
-+=09=09=09=09dai_link->codecs[j].of_node =3D NULL;
-+=09}
-+=09if (mt8173_rt5650_rt5676_codec_conf[0].dlc.of_node =3D=3D data)
-+=09=09mt8173_rt5650_rt5676_codec_conf[0].dlc.of_node =3D NULL;
-+=09of_node_put(data);
-+}
-+
- static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
- {
- =09struct snd_soc_card *card =3D &mt8173_rt5650_rt5676_card;
- =09struct device_node *platform_node;
- =09struct snd_soc_dai_link *dai_link;
-+=09struct snd_soc_dai_link_component *codecs =3D
-+=09=09mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs;
-+=09struct snd_soc_dai_link_component *hdmi_codec =3D
-+=09=09mt8173_rt5650_rt5676_dais[DAI_LINK_HDMI_I2S].codecs;
- =09int i, ret;
-=20
- =09platform_node =3D of_parse_phandle(pdev->dev.of_node,
-@@ -253,6 +274,10 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platf=
-orm_device *pdev)
- =09=09dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
- =09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5676_put_node,
-+=09=09=09=09       platform_node);
-+=09if (ret)
-+=09=09return ret;
-=20
- =09for_each_card_prelinks(card, i, dai_link) {
- =09=09if (dai_link->platforms->name)
-@@ -260,46 +285,50 @@ static int mt8173_rt5650_rt5676_dev_probe(struct plat=
-form_device *pdev)
- =09=09dai_link->platforms->of_node =3D platform_node;
- =09}
-=20
--=09mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[0].of_node =3D
-+=09codecs[0].of_node =3D
- =09=09of_parse_phandle(pdev->dev.of_node, "mediatek,audio-codec", 0);
--=09if (!mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[0].of_node) {
-+=09if (!codecs[0].of_node) {
- =09=09dev_err(&pdev->dev,
- =09=09=09"Property 'audio-codec' missing or invalid\n");
--=09=09ret =3D -EINVAL;
--=09=09goto put_node;
-+=09=09return -EINVAL;
- =09}
--=09mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[1].of_node =3D
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5676_put_node,
-+=09=09=09=09       codecs[0].of_node);
-+=09if (ret)
-+=09=09return ret;
-+=09codecs[1].of_node =3D
- =09=09of_parse_phandle(pdev->dev.of_node, "mediatek,audio-codec", 1);
--=09if (!mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[1].of_node) {
-+=09if (!codecs[1].of_node) {
- =09=09dev_err(&pdev->dev,
- =09=09=09"Property 'audio-codec' missing or invalid\n");
--=09=09ret =3D -EINVAL;
--=09=09goto put_node;
-+=09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5676_put_node,
-+=09=09=09=09       codecs[1].of_node);
-+=09if (ret)
-+=09=09return ret;
- =09mt8173_rt5650_rt5676_codec_conf[0].dlc.of_node =3D
--=09=09mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[1].of_node;
-+=09=09codecs[1].of_node;
-=20
- =09mt8173_rt5650_rt5676_dais[DAI_LINK_INTERCODEC].codecs->of_node =3D
--=09=09mt8173_rt5650_rt5676_dais[DAI_LINK_CODEC_I2S].codecs[1].of_node;
-+=09=09codecs[1].of_node;
-=20
--=09mt8173_rt5650_rt5676_dais[DAI_LINK_HDMI_I2S].codecs->of_node =3D
-+=09hdmi_codec->of_node =3D
- =09=09of_parse_phandle(pdev->dev.of_node, "mediatek,audio-codec", 2);
--=09if (!mt8173_rt5650_rt5676_dais[DAI_LINK_HDMI_I2S].codecs->of_node) {
-+=09if (!hdmi_codec->of_node) {
- =09=09dev_err(&pdev->dev,
- =09=09=09"Property 'audio-codec' missing or invalid\n");
--=09=09ret =3D -EINVAL;
--=09=09goto put_node;
-+=09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5676_put_node,
-+=09=09=09=09       hdmi_codec->of_node);
-+=09if (ret)
-+=09=09return ret;
-=20
- =09card->dev =3D &pdev->dev;
-=20
--=09ret =3D devm_snd_soc_register_card(&pdev->dev, card);
--
--put_node:
--=09of_node_put(platform_node);
--=09return ret;
-+=09return devm_snd_soc_register_card(&pdev->dev, card);
- }
--
- static const struct of_device_id mt8173_rt5650_rt5676_dt_match[] =3D {
- =09{ .compatible =3D "mediatek,mt8173-rt5650-rt5676", },
- =09{ }
+Tool use: I wrote the iD14 MkI patches and my changes to Christian's
+patches with an LLM coding assistant (Claude). I read and reviewed
+all of it, and I tested the series on the iD14 MkI.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+v4: https://lore.kernel.org/r/20261213050334.4145299-1-mrwillporter@gmail.com
+v3: https://lore.kernel.org/r/20261206164605.3509988-1-mrwillporter@gmail.com
+v2: https://lore.kernel.org/r/20261130164428.2930348-1-mrwillporter@gmail.com
+v1: https://lore.kernel.org/r/20261019230159.834954-1-mrwillporter@gmail.com
+    (a separate driver for the iD14 MkI only)
 
+[1] https://lore.kernel.org/r/ayGYjq47yb2rs4lu@khmer.arcnet
+
+Christian Ruppert (16):
+  ALSA: mixer_evo: Remove double end marker device list
+  ALSA: mixer_evo: Fix endianness of boolean inversion
+  ALSA: mixer_evo: Add tlv for mixer channels
+  ALSA: mixer_evo: Add missing snd_usb_lock calls
+  ALSA: rename mixer_evo to mixer_audient
+  ALSA: mixer_audient: explicitly define full control names
+  ALSA: mixer_audient: clarify USB control message definition
+  ALSA: mixer_audient: Add length check to USB transfer
+  ALSA: mixer_audient: make USB control transfer size configurable
+  ALSA: mixer_audient: Allow arbitrary boolean control values
+  ALSA: mixer_audient: Add integer range checks
+  ALSA: mixer_audient: Add control initialization at probe
+  ALSA: mixer_audient: Add readback-free parameter set
+  ALSA: mixer_audient: add control value caching
+  ALSA: mixer_audient: Create matrix programmatically
+  ALSA: mixer_audient: Unify snd_audient_*_set/get functions for
+    different types
+
+Will Porter (6):
+  ALSA: mixer_audient: Add a step size to integer controls
+  ALSA: mixer_audient: Add enumerated controls
+  ALSA: usb-audio: Give the Audient iD14 MkI its own mixer map
+  ALSA: mixer_audient: Add Audient iD14 MkI controls
+  ALSA: mixer_audient: Replace the Audient iD14 MkI FU 12 control
+  ALSA: mixer_audient: Restore cached controls on resume
+
+ MAINTAINERS               |    7 +-
+ sound/usb/Makefile        |    2 +-
+ sound/usb/mixer_audient.c | 1185 +++++++++++++++++++++++++++++++++++++
+ sound/usb/mixer_audient.h |   13 +
+ sound/usb/mixer_evo.c     |  505 ----------------
+ sound/usb/mixer_evo.h     |   12 -
+ sound/usb/mixer_maps.c    |   10 +-
+ sound/usb/mixer_quirks.c  |    5 +-
+ 8 files changed, 1215 insertions(+), 524 deletions(-)
+ create mode 100644 sound/usb/mixer_audient.c
+ create mode 100644 sound/usb/mixer_audient.h
+ delete mode 100644 sound/usb/mixer_evo.c
+ delete mode 100644 sound/usb/mixer_evo.h
+
+
+base-commit: 3498158bea39f59984938bc3a64f9012ab8e79de
+-- 
+2.47.3
 
