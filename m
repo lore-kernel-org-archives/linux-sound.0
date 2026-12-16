@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390802;
-	b=dE3nNT+D8+KNUlX+7AoR0mIlaGTi9/HuZsrkDPr6Gc3UqHRG0OX9YNCVcaS2EOEXYfOm
-	 zo92hIZGzL2i29ni35NM2RJw4Ec6cyzqZQvji7GnCAVrDwRFmh1zijNufgoy2KJDQIx1J
-	 qc5wS/n6nAlL1YeD4pr2iqznGDBslpYYxssYsC8Hm5XNKlPDM+OV3NLSd9/oXgCLPS0j9
-	 2CaxTcn31wdiECOXqB7ck0AF+mHuQlpylZ7tbOY2A1lpmPZNKD9QeaBep68M1kzL6E7qz
-	 3Qe+PIdBrK2VdgqhUU80s2+32ssxDgUNu8y1bQEujozooRhbPeE0hha++Zd65fS0Q4g==
+	t=1797390806;
+	b=mY5An7PNEtGEY4DSoe+u2VHQWY5Nmua/VfsRvjmssfX3KycsHLM5t95ThqUiRNg/NT2a
+	 0RmbP4S7yIvvOI550fy/QbAw7VkEtkqH8bvCnD0hERl8PPFCj9kcS0k2SgvEpyK4gNn9D
+	 kJcX0BV2JhI99SS7Q97B3X4h7k0au4o/4K3NaZYuvRv4cXWalNYGxartotJcVlumIN3bI
+	 QQ+gitKSbINRphGRtkLvf7PTC9gq8xM8HV5wkCrBDeeuvGIy7Dw4zDIG5sT9/DTK7BFdN
+	 QTHqhH8yrv1dCD/Akvu5faYrHgh4UaIXvDuqGS/so49HNT7bWWvLBwrzdu+2nRxjnNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=McnOBZ0JHltu4En4BQh3UjpNNXIk6FXt7EBmevhneUk=;
-	b=eta7Xrrr/D1K0mfJ3v6Gus1BnrpmelhFsjOXtWBnEH5F/Rqr8M75NlcepWOlOWG9mhT/
-	 Hdkhy9yA/DOo6wEnXbhFGfsdHhnjuZ/lnTImLVN/olPH6HysLi2Ffaah3M9uP15Ki6CPs
-	 K0UJNqC8NwFuNyAbdCnVrxVzou7sqqTLNTq1phqNsOkAq8l5U/MuOIby+NQmYhaKhIaYn
-	 eRnfm+xgB05FeCrbdoP85yQhC7syR98MPdoZlsY4bYG08AimX68p4a+uPnFuIzSgm7oql
-	 kbvJHGs+Cc4MNVrl3qv6/GBYsjhjZBCyiiuchty+7RAe2dGDM6BEr9f5WwbT05EBN9Q==
+	bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
+	b=rB/rmTilg+DbC/QDn2rY59yIeisQKEu5NsH8zIbIy7YdipZPlC+G8R0BrzAHYgvVGDOj
+	 ml/DKBQFMTi0jNRwEK2ad5Rkg2kRY/KCkjd8oQqawJLihlLtHCY9WGjbV2CS6ilVzwwBr
+	 H5N26G9gsaLxnoV9z8TO6P15u7jIs+RpAjKJaN3isb+wXl2/CdC9hmNzyPGPxY1n+kAMe
+	 GpkeHeFcLROZS2cKNcLGpuhqUD3hgMPXew9w8orwtkIbsbJHr4a+46aVFrJRf0Dcbyy34
+	 jsrzj/74qGAeeou0lzWNmwKvbzvj0HcEy6y9//Ih/O1P6LTqLYQiWIVlT8NDcF6wRVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ysrg4vEW;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCkcfuNw;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E1D606A327
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E1D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC1C606A331
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:13:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC1C606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ysrg4vEW
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4ea3c5afaso12763627b3.1
-        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:13:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCkcfuNw
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b2d14968c9so16397207b3.0
+        for <linux-sound@vger.kernel.org>; Tue, 15 Dec 2026 19:13:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797390800; x=1797995600; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797390805; x=1797995605; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=McnOBZ0JHltu4En4BQh3UjpNNXIk6FXt7EBmevhneUk=;
-        b=ysrg4vEWnkXI17v/AgBNdw1c68LuGupH9QtOJKG0M7JFlHr49hY9SYPjs3fP25eoTZ
-         +HCjb66tFD9PztkiQzg/j/KxSXQhMwmSMx7dmkUtDyl7hGSRjp2ptLQmkalOWKfXPrNE
-         QMdDDKtzFcEMl0zKeT9c/z+tK5XE4C13xKTo6mtufc13TjhHEY7sbYnLPhTqI89yMIg1
-         pP+i9dH3bK6ilcLPCkossWeuuVZGRjsi8ll6qAY4a2RBJOgRKWSkIVwBJemmKfA0J62c
-         1emOjRrq9akcVCPTaY4IcM3njE15fk9ymWzgbgWqsP3Hb1IZEc+O9RYZ+VNdsXVj/R8y
-         2Y/g==
+        bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
+        b=RCkcfuNwiPZ2/3odpM+HjUS3JxPtq0Tbmp9LojpcD2c+lgQMdnFX44INmSWvciN10H
+         levrLe8tXlMAmsozUNLmweWUjvUxmscNoB1dVL/ZmCWVnvnZwO7cAJelL5MX5qUbmyGl
+         FavVgUQ0Fq3X3LlgC4FgTPf3UqVwTque+K+/+JDxuwyAJ4b5FH4fJmvCcuRZS09BnpSG
+         tkIv5wtMM8i/xg0eahNTQVA8PA3IzQgBF9eqSr+8i2MADZT/WY6YAjBF/6xT2Npypavd
+         4T0VshLoPyllMOB6tZSgc4s3VLnfS2KblYcU3XOHCYXWFkEo8HYSdoR9wMG8qABYdQ9g
+         0Q1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797390800; x=1797995600;
+        d=1e100.net; s=20260707; t=1797390805; x=1797995605;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=McnOBZ0JHltu4En4BQh3UjpNNXIk6FXt7EBmevhneUk=;
-        b=nbv8fRJqvpedP43IaT04ucDz7+qMFEbrh9Xgp2hmtyUWl3rb5GZq2/TeRoTGt3ZR6e
-         tzjist5T5/coU7o8OKg89thbkQzmd7UufHnusms/nOGJAJ5qoanqd+LJ0fwCoWrhMVci
-         8rHczONt3WTZmkyxNDZA3Gt/lBW5buqehXpWM8+r0EGwA+F9L0j2v3EB9HWzN9FGPzK5
-         cNQRnPEo7n/4wu7lrVQ8vy0ORcZ4WOzfTY5CGxlpGbcRE3d9N4bh8xyqCNhA+kH8HbZE
-         AqlWD8WHAWy81HK4sdmCweuE0iLcDSlgi6Ln1azx3zPvvAF35I+lJwkacohJPQcjY3lB
-         hNbQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdFufiMBI/yzo2cUekECSmGkQ5I7kuwcplUxTEFnwJM8C765ZejIHpe0nktvvueyzekjYRo38mJowM6A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTYBDFCyhehWzWUtjibXw5HslbiuQJiq/vI7XYyhcvdtG21qlm
-	5Jd1MzIAH07ovXfjX0ibW1Dcvo6hONC9yT8lloxsHC2U52+ZRc5RnHgC
-X-Gm-Gg: AZFdTZfASMEBG7aV3mvc3ZY/hybi0ruaqVSJqypTDCttFThMKYtT00X7mudf4OlfQLJ
-	9+OHgQM/lPgo/PxN2JkvPpOt/5dxyOgVN7svgPedTm/GV/eB5u1Dyie2wHWYeEuj3xV80ur25N2
-	J1du9Q3I/RzCvaSu/340Wv6HdmeMuGXIoZxhvlN5syX4B+qaPKAI+M+lzcoSMeG4PR8ZNB+dlfF
-	aFvNWCVYGWugwXSb6nRS7LitierldUTeIYg8uaoxt8E4Gpp8jebZqIJyEsTQf09SQRxioLFVgQF
-	ewl/VMfwS2890JPuhfqxe3ElGYaDmFEakyTuhwdjvsZxVnoowC3VIJgDxxaMTK7/CrJBnDGO5a+
-	fF6yF537O4PcbCFnyeObRx3ZAloRiBPQDo7qE/2tKawRY1tFQRD+FJ9sT7CgyM4PnEuEXhAH0vr
-	K/TsaVEIAsM2vdcF59pQIS4+L62+82IKwKNtEDFPbux/gb7+7uaVAPVTqjK3GVNwiVIWo2vghXR
-	q1fyJeWJF9J0aGBwB2dPpTHvZ7/iwQ08VL9M3niKWplx6Lp79Hu9dH2SHGtWoJUd8lxqUYbsTye
-	DdsXVSBN1JNK0bJaQeTielrXM0awQH83umw1jFjefHB+UBNxjNxjiF+cGJqyCP9b2+wRaDYoDAk
-	5kN6Q0cq3TmEJ+21L1mKY+Rvp2psanoAbnkYtx8jo7Wg8zYLW0+1a5qvUdj54N25Yk9aByvvfjv
-	ZCVL9Fio0=
-X-Received: by 2002:a05:690c:6f82:b0:8b7:a7d4:ab6d with SMTP id 00721157ae682-8b7bf2485b5mr2780537b3.19.1797390800469;
-        Tue, 15 Dec 2026 19:13:20 -0800 (PST)
+        bh=qIBggHDXytxKByZXn4OWO4icSRZCkow59ZXS4Xt11so=;
+        b=A/gknCaXKeHTP7BCe5WXadFy7oswpfu4vKkpF3z75/pYdzRp4Rao/JooHiBn2Q8ItQ
+         WKw5vOPiU3mOB03pRguFTDCVpV4/4O2w7nVL4EKlf9pNRnq08lBMY7Ixali7h/q3he9q
+         Fc8+dwaUvaT1vA3F9xcuhBvxZdoAlmkeyRKD3zHMqMwzutO7EfuFViG+P8eL9IftW6tW
+         YzV3qhBDcSVyl27zXf4aXOzYdLGUhZAsVUxhWGm/B/rrCBIlYr7FNu42nrRzG9bbGg6B
+         18+9gEcTv/xH6xog7jkh8bxyCSz+C4j642cvjbil6GHoYSup8j2t0jB0imMNy06PI81s
+         rXPg==
+X-Forwarded-Encrypted: i=1; AL+hErGxGovUc5uGCDqKfsTKV/h3/Dkx39a6aCSwy/IquG61ng+MXDfIM1uRkcNmG12yxNLwof7Uf2n9surL/w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEUgD8CeQZWHc/aEQiAzYJnNiqbargsQTt4Nau9Z5u67Gpf6Pu
+	jFFdYA2+GHJZvfDhFJuud2EZDmofjHamvvbgaS3wTVktlcAEFc5pX7xz
+X-Gm-Gg: AZFdTZcDUWfzt7FBg2EAHkL1Y2+L86kdeefcKxuwwgjBoXT/K+PKvWpIIhfLXXUIXhJ
+	q+cxcQTLRPZtKSrGjHC740GvFSMpu5Q0OVRGgdqeYMyxoZ+XIGLhUfZQI/ItxqjBj64hl/KWx2K
+	ymzlAU21xHSEavmpHEQFGOD1110XoDr/A6ldtUizPYoyrH0ZocZ5X8xy52xEQ9QJ4MhCY+wEKmy
+	w//AQuh6LM984qak1H8K55EyItcyX2J4OiNaIGPnvP+k02nGvIZUDjRz7Uki2QOi63S85TUXRFq
+	36AI12/kB3YmAcl1ZNY0WGvG4qHLy74bj4XKHVxtm7TdPDSM/K7ywsiNvg5NDAjJr8bLqAm6Wzc
+	wqZjX1tAm4IndgaNU7BeNvdJmSFf91Hb2hLiMPRTlnq6vf33/s6lTXT2BiX6Glt+xJnA69NcNO8
+	d41qa9Wjw2voqu/lXT/Yy0dVN2PpgMjod9nmjZ17FMb1ViVqdbLMNSDqZUlVmTRKlcbmMrI3SWZ
+	eNQMT0yxsef6gpRonOgnb6rPjhuoNxAc43VBQlf8rZn08EeA6QAG2NVMsFPgozXRkyeu05QxRsg
+	eHn99UIHwaIsQVMzCUhTsquJ+oFABluMhYO7uPEaqpGkmdrr+qmAxAEkmXPaaj2v4qyncK2HTyT
+	3PUsnkg5/YqBm5zanf/VmoITdTVMqXqIKnMVZfDSz/uqak+aksf3XiSFpOu6Wq25eymiqP4pnj/
+	mFG9/8Jb8=
+X-Received: by 2002:a05:690c:ec3:b0:8b3:22c:b40e with SMTP id 00721157ae682-8b7bedaeff5mr2466417b3.5.1797390804743;
+        Tue, 15 Dec 2026 19:13:24 -0800 (PST)
 Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.13.18
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433823sm18435707b3.14.2026.12.15.19.13.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:13:19 -0800 (PST)
+        Tue, 15 Dec 2026 19:13:23 -0800 (PST)
 From: Frank van de Pol <fvdpol@gmail.com>
 To: tiwai@suse.de,
 	perex@perex.cz
@@ -89,9 +89,9 @@ Cc: corbet@lwn.net,
 	fvdpol@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 12/13] ALSA: jockey3: Keep the card across a device reset
-Date: Tue, 15 Dec 2026 23:12:13 -0400
-Message-ID: <20261216031214.1454822-13-fvdpol@gmail.com>
+Subject: [PATCH v7 13/13] ALSA: jockey3: Add driver documentation
+Date: Tue, 15 Dec 2026 23:12:14 -0400
+Message-ID: <20261216031214.1454822-14-fvdpol@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216031214.1454822-1-fvdpol@gmail.com>
 References: <20261216031214.1454822-1-fvdpol@gmail.com>
@@ -106,102 +106,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add pre_reset and post_reset callbacks, so that the USB core keeps the
-driver bound when something resets the device. Without them it unbinds
-and probes again, and the card goes away under the applications that
-have it open. The driver does not reset the device itself; this is for
-a reset started from outside, such as usbfs USBDEVFS_RESET.
+Add Documentation/sound/cards/jockey3.rst and link it from the card
+index and from the MAINTAINERS entry.
 
-pre_reset stops the URBs, then reports an xrun on the running streams.
-post_reset brings the device up as reset_resume does: the
-initialization handshake, the rate, then the URBs. A failure there is
-logged and the driver stays bound.
+The document describes the supported devices, the audio channel layout,
+the MIDI device, how the driver detects a stalled stream, the module
+parameters and Kconfig options, and how the driver is tested.
+
+The channel map comment in jockey3.c now points at it.
 
 Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
 ---
- sound/usb/jockey3/jockey3.c | 55 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 53 insertions(+), 2 deletions(-)
+ Documentation/sound/cards/index.rst   |   1 +
+ Documentation/sound/cards/jockey3.rst | 212 ++++++++++++++++++++++++++
+ MAINTAINERS                           |   1 +
+ sound/usb/jockey3/jockey3.c           |   2 +-
+ 4 files changed, 215 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/sound/cards/jockey3.rst
 
+diff --git a/Documentation/sound/cards/index.rst b/Documentation/sound/cards/index.rst
+index e68bbb13c384b..7afea6fa88bff 100644
+--- a/Documentation/sound/cards/index.rst
++++ b/Documentation/sound/cards/index.rst
+@@ -18,4 +18,5 @@ Card-Specific Information
+    hdspm
+    serial-u16550
+    img-spdif-in
++   jockey3
+    pcmtest
+diff --git a/Documentation/sound/cards/jockey3.rst b/Documentation/sound/cards/jockey3.rst
+new file mode 100644
+index 0000000000000..935e2bc61f379
+--- /dev/null
++++ b/Documentation/sound/cards/jockey3.rst
+@@ -0,0 +1,212 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++=========================================
++Reloop Jockey 3 DJ Controller Driver
++=========================================
++
++The ``snd-reloop-jockey3`` driver supports the Reloop Jockey 3 family of USB DJ
++controllers. These devices do not implement USB Audio Class; they use a
++proprietary protocol from Ploytec GmbH, which this driver implements from
++reverse engineering.
++
++Supported devices
++=================
++
++=================================  ===========  =========
++Device                             VID:PID      Status
++=================================  ===========  =========
++Reloop Jockey 3 Remix              200c:1037    Tested
++Reloop Jockey 3 Master Edition     200c:1019    Tested
++=================================  ===========  =========
++
++The Master Edition is confirmed to be protocol-compatible. The driver author
++does not own one, but user feedback on the Master Edition has been received
++confirming the device is fully functional with this driver.
++
++Audio
++=====
++
++The device provides 4 playback and 6 capture channels, all S24_3LE, at 44.1,
++48, 88.2 or 96 kHz. The sample rate is a device-wide property: if one stream is
++already running, a second stream opening is constrained to the rate in use.
++
++Channel layout
++--------------
++
++Playback:
++
++=======  ==========================
++Channel  Signal
++=======  ==========================
++1-2      Master Out L/R
++3-4      Headphone (cue) L/R
++=======  ==========================
++
++Capture:
++
++=======  ==========================
++Channel  Signal
++=======  ==========================
++1-2      Input 1 L/R
++3-4      Input 2 L/R
++5-6      Microphone
++=======  ==========================
++
++The line inputs are only routed to the ADC when the input selector on the unit
++is in the ``SW`` (software) position.
++
++The microphone is **mono**. Its balanced input stage feeds the same analog
++signal to both converters, so channels 5 and 6 carry identical content -- though
++not bit-identical, since each has its own ADC and picks up independent
++converter noise. Applications may treat the pair as a stereo stream with mono
++content, or simply use one of the two channels.
++
++The channel map advertised to userspace marks only the playback Master pair as
++``FL``/``FR``, so that audio servers can identify the primary output. The
++remaining pairs are reported as ``UNKNOWN``: they are discrete inputs and
++outputs rather than a speaker arrangement, and giving them surround positions
++would invite applications to route, for example, the headphone cue output to
++rear speakers.
++
++Microphone level
++----------------
++
++The microphone level appears to be quieter than when using the vendor
++software. The ADC is a PCM1803A with fixed gain, and the only gain control in
++the signal path is analog, so any additional gain must be applied digitally
++somewhere in the vendor stack; whether that happens in the driver or in the
++application has not been established. This driver applies no digital gain of
++its own, so apply it in userspace if required.
++
++MIDI
++====
++
++The control surface is exposed as a standard ALSA rawmidi device, with input
++and output ports.
++
++MIDI output is multiplexed into the audio playback stream: every outgoing
++packet reserves one byte for MIDI. As a result the playback URBs run
++continuously whether or not any PCM stream is open, and MIDI output throughput
++is bounded by the packet rate. The driver rate-limits MIDI output to roughly
++2500 bytes/sec, as the device otherwise overruns its internal buffers,
++truncates messages, and/or the control surface becomes unresponsive.
++
++The device does not accept MIDI Running Status, so the driver expands the
++outgoing stream to give every message an explicit status byte.
++
++Sample rate
++===========
++
++Changing the sample rate requires stopping the URBs, reprogramming the device
++over the control endpoint, and restarting them. The device has one rate for
++both directions: while one direction has a rate set, that is the only rate the
++other one offers.
++
++Stall detection
++===============
++
++The URBs run for as long as the device is bound, not only while a PCM stream
++is open, because MIDI output is carried in every playback packet. There is
++therefore no state in which a direction legitimately completes no URBs.
++
++Every other error path in the driver hangs off a URB completion, so a device
++that simply stops completing them would go unnoticed. A playback stream in
++that state does not even report an underrun, since the hardware pointer stops
++advancing. During testing and validation such stalls have been observed,
++rarely: the control transfers reported success, but an endpoint delivered no
++data.
++
++A periodic work item checks once a second that each direction has completed
++at least one URB with data. When one has not:
++
++* a single ``dev_err()`` reports the stalled direction;
++* a running stream on it gets an xrun;
++* preparing or starting a stream on it fails with ``EIO`` for as long as the
++  stall lasts.
++
++The driver reports the stall and does not try to recover from it. Changing the
++sample rate, a suspend and resume cycle, or replugging the device restarts the
++streams; a device that stays stalled after that needs a power cycle. A
++``dev_info()`` line is logged if the direction starts completing URBs again.
++
++Module parameters
++=================
++
++The driver takes the standard ALSA ``index``, ``id`` and ``enable`` parameters.
++
++Kconfig
++=======
++
++``CONFIG_SND_USB_JOCKEY3``
++    Build the driver.
++
++``CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC``
++    Use the portable reference implementation of the sample codec instead of
++    the architecture-optimized one. The optimized codec is the default and is
++    what should normally be used; the reference implementation is much slower,
++    and exists as a readable definition of the wire format and as a fallback.
++    This option depends on ``CONFIG_EXPERT``, and is not available with
++    ``CONFIG_COMPILE_TEST``.
++
++``CONFIG_SND_USB_JOCKEY3_CODEC_KUNIT_TEST``
++    Build the KUnit tests for the sample codec. Because the codec functions
++    are internal to the driver, the tests are linked into the driver module
++    rather than built as a separate one. See `Testing`_ below.
++
++Testing
++=======
++
++The sample codec has KUnit coverage. It is worth running after any change to
++``ploytec_codec.c``, and on any architecture the optimized codec has not been
++exercised on before::
++
++    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
++        --arch=x86_64
++
++Running under UML needs three extra options::
++
++    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
++        --kconfig_add CONFIG_VIRTIO=y \
++        --kconfig_add CONFIG_VIRTIO_UML=y \
++        --kconfig_add CONFIG_UML_PCI_OVER_VIRTIO=y
++
++UML disables IOMEM by default, which puts ``CONFIG_USB`` - and with it the
++whole of ``sound/usb`` - out of reach. ``UML_PCI_OVER_VIRTIO`` selects
++``UML_PCI``, which brings in the IOMEM emulation that makes it selectable
++again. These are passed on the command line rather than placed in
++``.kunitconfig`` because they only exist under ``arch/um``, and kunit.py
++treats a requested option it cannot satisfy as an error - so putting them in
++the shared fragment would break configuration on every other architecture.
++
++Other architectures run under QEMU, which is the point of the exercise: the
++codec assumes a little-endian sample format and reaches for 32- and 64-bit
++words through the unaligned accessors, so word size, alignment strictness and
++byte order all matter::
++
++    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
++        --arch=arm --cross_compile=arm-linux-gnueabihf-
++
++s390 is worth a run as the only readily available big-endian target.
++
++The suite has been run on um, i386, arm, arm64, riscv and s390.
++
++Only one of the three codec variants is compiled into any given build, so the
++portable reference deserves a run of its own::
++
++    tools/testing/kunit/kunit.py run --kunitconfig=sound/usb/jockey3 \
++        --arch=x86_64 \
++        --kconfig_add CONFIG_EXPERT=y \
++        --kconfig_add CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC=y
++
++The tests check the compiled-in variant against a declarative description of
++the wire format rather than against a second copy of the same loops. They also
++exploit the fact that the codec is a bit permutation, and therefore linear over
++GF(2): one case enumerates the mapping's action on every input bit, another
++establishes linearity, and a linear map is fully determined by its action on
++the basis vectors.
++
++Further information
++===================
++
++Protocol notes, USB captures and ongoing reverse-engineering work are kept at
++https://github.com/fvdpol/alsa-jockey3.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 75415fd605c9a..08c338a41bd6b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23712,6 +23712,7 @@ M:	Frank van de Pol <fvdpol@gmail.com>
+ L:	linux-sound@vger.kernel.org
+ S:	Maintained
+ W:	https://github.com/fvdpol/alsa-jockey3
++F:	Documentation/sound/cards/jockey3.rst
+ F:	sound/usb/jockey3/
+ 
+ REMOTE PROCESSOR (REMOTEPROC) SUBSYSTEM
 diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-index 3e18eb05c9069..6424f04fff6ad 100644
+index 6424f04fff6ad..c074e1b0a576b 100644
 --- a/sound/usb/jockey3/jockey3.c
 +++ b/sound/usb/jockey3/jockey3.c
-@@ -2704,8 +2704,8 @@ static void jockey3_disconnect(struct usb_interface *intf)
- }
- 
- /*
-- * Bring the device back up after a suspend: the initialization handshake if
-- * @init, then the rate, then the URBs. Caller holds rate_mutex.
-+ * Bring the device back up after a suspend or a reset: the initialization
-+ * handshake if @init, then the rate, then the URBs. Caller holds rate_mutex.
+@@ -2405,7 +2405,7 @@ static int jockey3_validate_endpoints(struct usb_interface *intf0, struct usb_in
+  * There is no equivalent notion for the inputs, so capture is left entirely
+  * unpositioned.
   *
-  * Stops at the first EP0 step that fails, since on a device that does not
-  * answer each one waits out a full control timeout. The URBs are started
-@@ -2814,6 +2814,55 @@ static int jockey3_reset_resume(struct usb_interface *intf)
- 	return 0;
- }
- 
-+/*
-+ * A reset of the device, which this driver never starts itself: usbfs
-+ * USBDEVFS_RESET, say, or another driver on the same device. With these two
-+ * callbacks the USB core keeps the driver bound across it; without them it
-+ * would unbind and probe again, and the card would go away under its users.
-+ *
-+ * rate_mutex is taken and released within each callback rather than held
-+ * across the reset. The USB core calls post_reset() only for an interface
-+ * that is still bound, so a lock handed over from pre_reset() could be left
-+ * held for good. In between, the resetting thread holds the USB device lock,
-+ * which keeps jockey3_pcm_hw_params() off the hardware.
-+ */
-+static int jockey3_pre_reset(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+
-+	if (chip && intf == chip->intf0) {
-+		scoped_guard(mutex, &chip->rate_mutex)
-+			jockey3_stop_urbs(chip);
-+
-+		/*
-+		 * Running streams lost their place. Told only now: a stream
-+		 * that restarted before the stop would lose its data as well,
-+		 * without a second xrun. One that starts from here on gets the
-+		 * ring post_reset() starts.
-+		 */
-+		jockey3_report_xrun(&chip->playback);
-+		jockey3_report_xrun(&chip->capture);
-+	}
-+	return 0;
-+}
-+
-+static int jockey3_post_reset(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+	int ret;
-+
-+	if (chip && intf == chip->intf0) {
-+		scoped_guard(mutex, &chip->rate_mutex)
-+			ret = jockey3_bring_up(chip, true);
-+		if (ret && !jockey3_err_device_gone(ret))
-+			dev_err(&intf->dev, "Could not bring the device up after a reset: %d\n",
-+				ret);
-+	}
-+
-+	/* Never non-zero: that would have the USB core rebind the interface */
-+	return 0;
-+}
-+
- static const struct usb_device_id jockey3_ids[] = {
- 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_ME_PID), .driver_info = JOCKEY3_ME },
- 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_REMIX_PID), .driver_info = JOCKEY3_REMIX },
-@@ -2840,6 +2889,8 @@ static struct usb_driver jockey3_driver = {
- 	.soft_unbind = 1,
- 	.probe = jockey3_probe,
- 	.disconnect = jockey3_disconnect,
-+	.pre_reset = jockey3_pre_reset,
-+	.post_reset = jockey3_post_reset,
- 	.suspend = jockey3_suspend,
- 	.resume = jockey3_resume,
- 	.reset_resume = jockey3_reset_resume,
+- * Physical layout:
++ * Physical layout (see Documentation/sound/cards/jockey3.rst):
+  *   Playback: 1-2 Master Out L/R, 3-4 Headphone L/R
+  *   Capture:  1-2 Input 1 L/R, 3-4 Input 2 L/R, 5-6 Microphone
+  *
 -- 
 2.47.3
 
