@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409388;
-	b=CA47US2ORTnroEjjwDTyvj0Ur6x2zPj96QlgDtZUnjv1uJxBQ3vs0Vfo19gTuwi9tPA3
-	 OsnLKNTiffDpwUTsDykVFqOuJOlFfZRP/7ZoIwklnqfaJwkBUikbXMnu5xIYcfhy0FSfn
-	 bclIks2A9JA2Yfyps5jy1wphVXnebig6JwSHX7yEUyBrmBvSv4+rNFhYOtI3U7pS73wTc
-	 BuSsjp4ZUUc6YLReUkAr66gIITfK3puzPhwoFP0GM2iu59TgRlAGOs1CxfYC103PEYTHC
-	 PwIJy3Xa8rk9ppbiUe2FKgSidB+t1uNRDk7ohL3p0RlcxS5f/fUb9e6yLj+OzCUxisA==
+	t=1797409395;
+	b=IvtgVVBedLoku/Rx3AQbK3P5YXmjoTKVLDiSf/iCLDoUsTm1AVJjSXlhIQuS6m0D/2Xy
+	 IjX0QlgkDmHaix0B8LXr+WSvApqUxA3mUImXjGX+AgGdlYEolIY+/lQW42rxf4s6E+c3T
+	 qAbI0LaYxD32aX8KiUHgTUAL+tYroqNg4DOyylXcG48Xmc83CI0Ep0Vmt3nXj7YgAR/3s
+	 2ou7tt5ctljdpt7aUw7DRrhdcrshRRS+2868rB/c3pL8XJWfxONt0hAN9mrWnd9sAKxdu
+	 ePTXri4f0UR5qA4AJwW6qrNl1zgQ+/UJE19MHdRSlCHBAiDGuCVQ6ACrzlW+MY5K0zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409395;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZrswCvMpPHbc9/P9A9nHZRI0QPdoEGXbTCFKaCyKUbw=;
-	b=K8XNC3nTQjE84EJlCq14X9OQEq9wrK0Q1AIV+zwsS/E6KSeZoVXBrzZEetzzprAdamh9
-	 tdyUHeJNFIVKihy3ra8poIj1TW/J8XZV5qiWWaoiX82I+5oDS7gN166JjOh457v9ebk9I
-	 aSukgLUwT1rYpTSZXoQ57WGjHh96k4VRKIRtnzNnU53ON1+GHs62snuckZsH8Z+/QAVO7
-	 HfYy+UVMZY2jElgGc7rGcFTHhZUdodqGYRYW3+Rqheeowm4jyUCOJU7wGZobeiAdr4Rey
-	 v79Mp4c7gNBIP+Ogzj+3ueOgCy3jTh+WbidRI/TdRmYGc8oHhZGtLAjoy5iQlhypt0Q==
+	bh=9QDxvq6F06+NjMcDqCvbmCrtLpRuFk5J48Za+M2qDTA=;
+	b=0elUah68ZbKia145OhgltjPpwZV8g8jzEA4+MEGR2n+oAmTvHXR9EWeNXvzUmHqvBlzg
+	 LZEbMSOQZ6ZZ3LIi8bwL1VwUYCo28qWKdE5hsYj1ahAF6VUfOMCYoVEy7Q7bgyMl2XsZd
+	 7cHM2kgNyWW3JlPv8hdT3b1wsUp/rBsBLJ/iNAQihqrccLWKdX0sMC0EujsbWP4RDXyae
+	 saRxfEWJbpsN2NxlKfXGAuDzIn46GUppGwVJSiY4SQiQnb2Bc9jr6ClbpXNQH1OIy3GkZ
+	 EQshsGeAK7JwvBkJgS7EDSs6gdQrW5lzZpI/GUQOcS7vR4dKC6VyeE3CJVkYcUyYOBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8nFzORH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnzhPxcm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D870606A31F;
-	Wed, 16 Dec 2026 08:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B0D606A322;
+	Wed, 16 Dec 2026 08:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8nFzORH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0BB1F00936;
-	Wed, 16 Dec 2026 08:23:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnzhPxcm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B321F00936;
+	Wed, 16 Dec 2026 08:23:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409388;
-	bh=ZrswCvMpPHbc9/P9A9nHZRI0QPdoEGXbTCFKaCyKUbw=;
+	s=k20260515; t=1797409394;
+	bh=9QDxvq6F06+NjMcDqCvbmCrtLpRuFk5J48Za+M2qDTA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P8nFzORHm8dg3ZclBE5VU6e5M0nF3xw6BXQMoLQYWJaPXUEk+hAt6Aw1EJbVE5J2h
-	 Nyfuqr0FUl8jy3/frx3+qLLsZA3W2jVyE6+Svv5xXfFMLTfuQX8HjNLip1C32UsaSn
-	 TyTyqeef7RTPIlZeENsGryheHQ9KOragvQGif1ByzNJIv8P32khNCPLJNWZRUsAy7f
-	 nWYxZerC7HBoiGNYcVnFHVbo5bc14uYFc9dPkyCH2Vye5PNLvf6EeHJE22i/X02O/4
-	 3+ZeQJC6xbyLQq6nazkRWk3JB0QhWMYBFGokG19qqYJAxDYaXlvrXfLbd6bN9lBTgJ
-	 FnHiUHc20WreQ==
-Message-ID: <sashiko-outbox-272487@kernel.org>
+	b=MnzhPxcmuIWPYbn67ZjjCx4f01JAIYDyHMbI4dU0jL5HrVeDhnK11GvilT/jlq0L/
+	 OaIHdoI+EZsvdeKVfUhAegwOGK5ZqtEGTX/zLStue4BEqFW2t5JwyjFSyzZf4TPt04
+	 xOFA3mYQp/V2ltLoOCaUZCcc3m9VaU48U4kR+3wxwEl+74Q16LrwG1O6OulCHxUQ7O
+	 QgCamrMCXM8YRGjALwFNps/OHQ4AJHC1o8t0idyoSUUIlogExmueCj3zq1FGlyQob2
+	 BhRaRBNMaNZcKx8II3sHHJSrBHdIR0g5kILYXD5LTDzCSZP4wtDQoGRXBHOTBosGtm
+	 JItVv+8OWrtaw==
+Message-ID: <sashiko-outbox-272488@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 15/25] ASoC: qcom: audioreach: send cached R0/T0 to
- the VI module in normal mode
+Subject: Re: [PATCH v6 02/25] ASoC: soc-pcm: add multi_direction_codecs link
+ flag
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-16-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261216080323.19893-3-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-16-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-3-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,240 +61,354 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:23:07 +0000
+Date: Wed, 16 Dec 2026 08:23:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] ASoC: qcom: audioreach: VI speaker count checked after
-  partial DSP config
-- [Medium] ASoC: qcom: audioreach: finish calibration race clobbers new
-  trigger
-- [Medium] ASoC: qcom: audioreach: TOCTOU race between sp_operation_mode
-  and watchdog
-- [Low] ASoC: qcom: audioreach: truncated and misformatted out-of-range
-  R0 logs
-- [Low] ASoC: qcom: audioreach: mixes scoped_guard() and goto unwind in
-  VI config
-- [Low] ASoC: qcom: audioreach: unratelimited logging on PCM prepare and
-  R0T0 put
-- [Low] ASoC: qcom: audioreach: T0 log formatting drops minus sign in
-  (-1, 0) degC
+- [Medium] ASoC: soc-dapm: dapm_codec_stream_event() affects unflipped
+  codec DAIs
+- [Medium] ASoC: soc-pcm: split dapm_power_widgets() passes break
+  sequencing and pmdown
+- [Medium] ASoC: soc-pcm: opposite-direction codec DAIs receive
+  unflipped mute_stream()
+- [Medium] ASoC: soc-pcm: soc_pcm_hw_clean() ignores pmdown_time for
+  flipped codecs
+- [Medium] ASoC: soc-pcm: soc_pcm_dapm_update_dai_at_stream() always
+  writes stream
+- [Medium] ASoC: soc-pcm: substream->stream flip lacks no_pcm guard and
+  races PCM core
+- [Medium] ASoC: soc-pcm: substream->stream flip races with
+  dpcm_be_dai_trigger()
+- [Low] ASoC: doc: multi-direction-codecs.rst contradicts soc-pcm.c
+  implementation
+- [Low] ASoC: soc-pcm: snd_soc_runtime_action() tracks wrong direction
+  for flipped DAIs
 --
 
-commit 900666823d930417fc37652784b1cffff518ba6c
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit 03504962553433aa8b77d8d3b16bad17a7772d95
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: qcom: audioreach: send cached R0/T0 to the VI module in normal mode
+ASoC: soc-pcm: add multi_direction_codecs link flag
 
-This commit caches speaker protection R0/T0 calibration values, validates
-userspace updates, and sends them to the VI module via
-PARAM_ID_SP_TH_VI_R0T0_CFG when configuring normal mode.
+This commit adds a multi_direction_codecs flag and an optional
+multi_direction_params_fixup callback to struct snd_soc_dai_link so a
+single-direction backend link can also configure and power up
+opposite-direction codec DAIs.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index 42efa9a229e9f..bce31501cb4b0 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+> diff --git a/Documentation/sound/soc/multi-direction-codecs.rst b/Documen=
+tation/sound/soc/multi-direction-codecs.rst
+> new file mode 100644
+> index 0000000000000..9555f763ba0fd
+> --- /dev/null
+> +++ b/Documentation/sound/soc/multi-direction-codecs.rst
 
 [ ... ]
 
-> @@ -1607,6 +1625,86 @@ static int sp_vi_q24_to_int_frac(s32 val, int *fra=
-c)
->  	return val >> 24;
+> +Only ``.hw_params`` and ``.hw_free`` are called on the opposite-direction
+> +codec DAIs. Their ``.startup``, ``.prepare``, ``.trigger``,
+> +``.shutdown`` and mute callbacks are not, so a codec DAI used this way
+> +must not depend on them.
+
+[Severity: Medium]
+Does the core actually skip mute callbacks for opposite-direction codec DAI=
+s?
+
+Unlike snd_soc_dai_prepare() and soc_dai_trigger(), snd_soc_dai_digital_mut=
+e()
+does not check snd_soc_dai_stream_valid(dai, direction), and
+snd_soc_runtime_action() marks every DAI on the link active under the
+unflipped direction.  If an opposite-direction codec DAI sets .mute_stream,
+__soc_pcm_prepare(), soc_pcm_hw_clean(), snd_soc_pcm_dai_trigger(), and
+snd_soc_playback_digital_mute() will invoke mute_stream() with the unflipped
+direction, contradicting this documentation and risking unexpected muting.
+
+Separately, the machine-driver example below describes a DPCM backend link
+but omits .no_pcm =3D 1 from board_dai_links[].
+
+[ ... ]
+
+> +  snd_soc_link_hw_params()               /* machine driver .hw_params */
+> +  be_hw_params_fixup()                   /* DPCM only, applied by FE */
+
+[ ... ]
+
+> +* ``snd_soc_dai_symmetric_set_params()`` runs after the flipped
+> +  ``.hw_params``. The symmetric-params tracking is per-DAI, so each
+> +  codec DAI records the format it was called with in its own
+> +  direction; nothing cross-contaminates.
+
+[Severity: Low]
+These two sections contradict the implementation in sound/soc/soc-pcm.c.
+
+In dpcm_be_dai_hw_params(), snd_soc_link_be_hw_params_fixup() runs before
+__soc_pcm_hw_params() and therefore before snd_soc_link_hw_params(), opposi=
+te
+to the ordering diagram here.
+
+Likewise, __soc_pcm_hw_params() explicitly skips
+snd_soc_dai_symmetric_set_params() when codec_stream !=3D substream->stream
+because the symmetric fields on struct snd_soc_dai are direction-less.
+
+> diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
+> index d3d4ecbfc8ad1..8b5ba4fdd4adf 100644
+> --- a/sound/soc/soc-dapm.c
+> +++ b/sound/soc/soc-dapm.c
+> @@ -4675,6 +4675,18 @@ static void dapm_stream_event(struct snd_soc_pcm_r=
+untime *rtd, int stream, int e
+>  	dapm_power_widgets(rtd->card, event, NULL);
 >  }
 > =20
-> +#define SP_VI_R0_MIN_Q24	(1 << 22)		/* 0.25 ohm */
-> +#define SP_VI_R0_MAX_Q24	(64 << 24)		/* 64 ohms */
-> +
-> +#define SP_VI_T0_MIN_Q6		(-30 * 64)
-> +#define SP_VI_T0_MAX_Q6		(80 * 64)
-
-[ ... ]
-
-> +int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsi=
-gned int count)
+> +static void dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
+> +				    int stream, int event)
 > +{
+> +	struct snd_soc_dai *codec_dai;
+> +	int i;
+> +
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai)
+> +		dapm_dai_stream_event(codec_dai, stream, event);
+> +
+> +	dapm_power_widgets(rtd->card, event, NULL);
+> +}
+> +
+
+[Severity: Medium]
+Can dapm_codec_stream_event() corrupt DAPM state on bidirectional codec DAIs
+that were never direction-flipped?
+
+__soc_pcm_hw_params() and soc_pcm_hw_clean() only flip a codec DAI when
+!snd_soc_dai_stream_valid(codec_dai, substream->stream).  Here,
+dapm_codec_stream_event() sends the opposite-direction event to every codec
+DAI on the link unconditionally.
+
+Because dapm_dai_stream_event() sets w->active and w->is_ep without
+refcounting, __soc_pcm_prepare() powers up an unconfigured opposite-directi=
+on
+widget on a bidirectional codec DAI, and soc_pcm_hw_clean() (including on
+hw_params error rollback) clears w->active and tears down DAPM power for any
+concurrently active opposite-direction stream on that DAI.
+
+Filtering opposite-direction events to codec DAIs with
+!snd_soc_dai_stream_valid(codec_dai, stream ^ 1) aligns DAPM with
+__soc_pcm_hw_params().  Rejecting multi_direction_codecs on bidirectional
+links at link instantiation would also prevent concurrent opposite-direction
+streams from clobbering dai->mark_hw_params.
+
+> diff --git a/sound/soc/soc-pcm.c b/sound/soc/soc-pcm.c
+> index dac353fec4bcf..435ce57f42891 100644
+> --- a/sound/soc/soc-pcm.c
+> +++ b/sound/soc/soc-pcm.c
+> @@ -986,6 +986,13 @@ static int __soc_pcm_prepare(struct snd_soc_pcm_runt=
+ime *rtd,
+> =20
+>  	snd_soc_dapm_stream_event(rtd, substream->stream,
+>  			SND_SOC_DAPM_STREAM_START);
+> +	/*
+> +	 * Only flip codec-side widgets; CPU DAIs must keep their recorded
+> +	 * direction so later state that reads it stays consistent.
+> +	 */
+> +	if (rtd->dai_link->multi_direction_codecs)
+> +		snd_soc_dapm_codec_stream_event(rtd, substream->stream ^ 1,
+> +						SND_SOC_DAPM_STREAM_START);
+
+[Severity: Medium]
+Does splitting this into a second snd_soc_dapm_codec_stream_event() call
+break DAPM sequencing and double full-card power passes?
+
+Calling snd_soc_dapm_stream_event() and then snd_soc_dapm_codec_stream_even=
+t()
+acquires card->dapm_mutex twice and runs two full-card dapm_power_widgets()
+passes per prepare (and per synchronous hw_free in soc_pcm_hw_clean()).
+Because dapm_up_seq[] and dapm_down_seq[] only order widgets within a single
+pass, playback speaker PAs power up before companion capture AIF/ADC widgets
+instead of atomically in sequence.
+
+Each extra pass also re-runs card-wide snd_soc_dapm_pre/post callbacks and
+snd_soc_component_stream_event() hooks, and doubles widget graph walks,
+async_synchronize_full_domain() barriers, and dapm_pop_wait() delays.
+Handling multi_direction_codecs inside dapm_stream_event() avoids the second
+pass and preserves cross-direction sequencing.
 
 [ ... ]
 
-> +	for (i =3D 0; i < num_ch; i++) {
-> +		long r0 =3D vals[2 * i];
-> +		long t0 =3D vals[2 * i + 1];
-> +		int r0_int, r0_frac;
+> +static int soc_pcm_dai_hw_params_at_stream(struct snd_soc_dai *dai,
+> +					   struct snd_pcm_substream *substream,
+> +					   struct snd_pcm_hw_params *params,
+> +					   int stream)
+> +{
+> +	int saved_stream =3D substream->stream;
+> +	int ret;
 > +
-> +		if (r0 < SP_VI_R0_MIN_Q24 || r0 > SP_VI_R0_MAX_Q24) {
-> +			r0_int =3D sp_vi_q24_to_int_frac(r0, &r0_frac);
-> +			dev_err(dev, "Channel %u R0 %d.%03d ohms (Q24 %ld) out of range\n",
-> +				i, r0_int, r0_frac, r0);
-> +			return -ERANGE;
-> +		}
-
-[Severity: Low]
-Can this truncate and misformat out-of-range R0 values in the error log?
-
-r0 is a 64-bit long passed from userspace, but sp_vi_q24_to_int_frac()
-takes an s32, so values outside the s32 range are silently truncated (for
-example, 0x100000000L logs as 0.000 ohms).  For negative Q24 values,
-sp_vi_q24_to_int_frac() also combines an arithmetic right shift (val >> 24)
-with an unsigned low-24-bit remainder (val & 0xffffff), so -(1 << 23)
-(-0.5 ohms) logs as -1.500 ohms.
-
-[ ... ]
-
-> +	for (i =3D 0; i < num_ch; i++) {
-> +		int r0_int, r0_frac;
+> +	if (stream =3D=3D saved_stream)
+> +		return snd_soc_dai_hw_params(dai, substream, params);
 > +
-> +		r0_int =3D sp_vi_q24_to_int_frac(new.r0_cali_q24[i], &r0_frac);
-> +		dev_info(dev, "SP channel %u: R0 %d.%03d ohms (Q24 %d), T0 %d.%03d deg=
-C (Q6 %d)\n",
-> +			 i, r0_int, r0_frac, new.r0_cali_q24[i],
-> +			 new.t0_cali_q6[i] / 64,
-> +			 abs((new.t0_cali_q6[i] % 64) * 1000 / 64),
-> +			 new.t0_cali_q6[i]);
+> +	substream->stream =3D stream;
+> +	ret =3D snd_soc_dai_hw_params(dai, substream, params);
+> +	substream->stream =3D saved_stream;
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Is it safe to mutate substream->stream in place without enforcing that
+multi_direction_codecs is restricted to no_pcm internal links?
+
+Nothing in soc_new_pcm() or snd_soc_register_card() rejects
+multi_direction_codecs on userspace-exposed (!no_pcm) links, and ALSA PCM
+core assumes substream->stream is immutable and reads it without holding
+card->pcm_mutex.  On a !no_pcm capture link, SNDRV_PCM_IOCTL_DRAIN can race
+with snd_pcm_hw_free():
+
+CPU0                              CPU1
+snd_pcm_hw_free()
+  soc_pcm_hw_clean()
+    snd_soc_pcm_component_hw_free()
+    snd_soc_dai_hw_free(cpu_dai)
+    soc_pcm_dai_hw_free_at_stream()
+      substream->stream =3D PLAYBACK
+      codec_dai->hw_free()        snd_pcm_drain()
+        (sleeps)                    snd_pcm_pre_drain_init()
+                                    snd_pcm_do_drain_init()
+                                      sees PLAYBACK on PREPARED stream
+                                      snd_pcm_do_start() <-- trigger(START)
+      substream->stream =3D CAPTURE
+  snd_pcm_lib_free_pages()        <-- DMA use-after-free
+
+Concurrent __snd_pcm_lib_xfer() and snd_pcm_mmap_data() also read
+substream->stream before acquiring the buffer access lock, risking iov_iter
+direction mismatches and mmap permission check bypasses.  Validating that
+multi_direction_codecs links set no_pcm =3D 1 (and updating the doc example)
+would close these userspace paths.
+
+> +/* hw_free counterpart to soc_pcm_dai_hw_params_at_stream(). */
+> +static void soc_pcm_dai_hw_free_at_stream(struct snd_soc_dai *dai,
+> +					  struct snd_pcm_substream *substream,
+> +					  int rollback, int stream)
+> +{
+> +	int saved_stream =3D substream->stream;
+> +
+> +	if (stream =3D=3D saved_stream) {
+> +		snd_soc_dai_hw_free(dai, substream, rollback);
+> +		return;
 > +	}
+> +
+> +	substream->stream =3D stream;
+> +	snd_soc_dai_hw_free(dai, substream, rollback);
+> +	substream->stream =3D saved_stream;
+> +}
 
-[Severity: Low]
-Does this drop the minus sign for negative temperatures between -1 and
-0 degC?
+[Severity: Medium]
+Can flipping be_substream->stream here race with dpcm_be_dai_trigger() even
+on no_pcm DPCM backend links?
 
-SP_VI_T0_MIN_Q6 allows negative values down to -30 degC, so Q6 values in
-[-63, -1] are valid, but t0 / 64 truncates to 0 in C (for example, -32
-for -0.500 degC logs as 0.500 degC).  The same formatting is used in
-audioreach_speaker_protection_vi(), where the raw Q6 value is not printed.
+soc_pcm_dai_hw_free_at_stream() mutates be_substream->stream while holding
+only card->pcm_mutex, not be_substream's PCM stream lock.  When two playback
+FEs share a multi_direction_codecs BE1 and FE2 fails hw_params on a second
+BE2, the unwind loop in dpcm_be_dai_hw_params() omits the
+be->dpcm[stream].users > 1 check and calls __soc_pcm_hw_free() on BE1 while
+BE1 is in SND_SOC_DPCM_STATE_STOP and FE1 is still prepared:
 
-[Severity: Low]
-Can userspace flood the kernel log through these unratelimited dev_err()
-and dev_info() calls?
+CPU0 (FE2)                        CPU1 (FE1, prepared)
+dpcm_be_dai_hw_params()
+  BE2 hw_params fails -> unwind
+  for_each_dpcm_be_rollback()
+    __soc_pcm_hw_free(BE1)
+      soc_pcm_dai_hw_free_at_stream()
+        be_substream->stream =3D CAPTURE
+        codec_dai->hw_free()      dpcm_fe_dai_trigger(START)
+          (sleeps)                  dpcm_be_dai_trigger(BE1, START)
+                                      soc_dai_trigger()
+                                        sees CAPTURE on be_substream
+                                        skips playback DAIs
+                                        calls capture DAI .trigger() <-- bad
+        be_substream->stream =3D PLAYBACK
 
-Invalid R0/T0 kcontrol writes trigger dev_err() on every ioctl, valid
-writes emit up to four dev_info() lines, and every normal-mode PCM prepare
-in audioreach_speaker_protection_vi() emits up to five dev_info() lines.
-Using dev_dbg() or ratelimited logging would avoid spamming dmesg during
-routine playback or repeated control writes.
+This causes a data race on be_substream->stream, silently skips triggering
+the playback CPU and codec DAIs, and dispatches .trigger(START) to the
+opposite-direction capture codec DAIs.
 
-> @@ -1675,6 +1773,14 @@ void audioreach_vi_calibration_event(struct device=
- *dev,
->  				 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
->  		}
+> +/* DAPM counterpart, so the DAI's own direction widget gets updated */
+> +static void soc_pcm_dapm_update_dai_at_stream(struct snd_pcm_substream *=
+substream,
+> +					      struct snd_pcm_hw_params *params,
+> +					      struct snd_soc_dai *dai, int stream)
+> +{
+> +	int saved_stream =3D substream->stream;
+> +
+> +	substream->stream =3D stream;
+> +	snd_soc_dapm_update_dai(substream, params, dai);
+> +	substream->stream =3D saved_stream;
+> +}
+
+[Severity: Medium]
+Does omitting the stream =3D=3D saved_stream check here introduce a KCSAN d=
+ata
+race on substream->stream for every ASoC PCM link?
+
+Unlike soc_pcm_dai_hw_params_at_stream() and soc_pcm_dai_hw_free_at_stream(=
+),
+this helper unconditionally performs two plain stores to substream->stream =
+on
+every __soc_pcm_hw_params() call, even when multi_direction_codecs is 0.
+ALSA core paths such as snd_pcm_info() and snd_pcm_poll() read
+substream->stream without card->pcm_mutex, so this races concurrently on all
+ASoC links.
+
+Since dapm_update_dai_unlocked() only copies substream->stream into a local
+dir variable, passing stream explicitly would avoid writing substream->stre=
+am
+altogether.
+
+[ ... ]
+
+> @@ -1053,6 +1113,10 @@ static int soc_pcm_hw_clean(struct snd_soc_pcm_run=
+time *rtd,
 > =20
-> +		/* Only a run where every speaker succeeded gives a usable R0/T0 set */
-> +		if (success) {
-> +			guard(mutex)(&sp_vi_r0t0_cfg_lock);
-> +			sp_vi_r0t0_cfg.num_ch =3D num_ch;
-> +			for (i =3D 0; i < num_ch; i++)
-> +				sp_vi_r0t0_cfg.r0_cali_q24[i] =3D cali->cali_param[i].r0_cali_q24;
-> +		}
-> +
->  		dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "=
-failed");
->  		finish =3D true;
->  	}
+>  	/* run the stream event */
+>  	snd_soc_dapm_stream_stop(rtd, substream->stream);
+> +	/* Flip only codec-side widgets; see __soc_pcm_prepare(). */
+> +	if (rtd->dai_link->multi_direction_codecs)
+> +		snd_soc_dapm_codec_stream_event(rtd, substream->stream ^ 1,
+> +						SND_SOC_DAPM_STREAM_STOP);
 
 [Severity: Medium]
-Can audioreach_sp_finish_calibration() clobber a newly triggered
-calibration run if the watchdog expires just before it runs?
+Does calling snd_soc_dapm_codec_stream_event() here bypass pmdown_time
+deferral?
 
-CPU0                    CPU1                      CPU2
-audioreach_vi_calibration_event()
-  finish =3D true;
-  /* drop sp_vi_r0_lock */
-                        sp_cal_watchdog_fn()
-                          cmpxchg(cal -> normal)
-                                                  trigger_sp_calibration()
-                                                    cmpxchg(normal -> cal)
-                                                    schedule_delayed_work()
-sp_finish_calibration()
-  cancel_delayed_work_sync()  <-- cancels CPU2's watchdog
-  WRITE_ONCE(..., normal)     <-- clobbers CPU2's calibration mode
+On a playback link with ignore_pmdown_time =3D=3D 0, snd_soc_dapm_stream_st=
+op()
+defers playback teardown via rtd->delayed_work (snd_soc_close_delayed_work(=
+),
+which only stops playback), while this call immediately powers down the
+opposite-direction codec widgets synchronously during hw_free.  That
+decouples the companion feedback chain from the primary playback chain for =
+up
+to rtd->pmdown_time ms and defeats power-cycle coalescing between back-to-b=
+ack
+streams.
 
-When run 1 finishes concurrently with the 60 s watchdog in
-audioreach_sp_cal_watchdog_fn(), the watchdog flips sp_operation_mode to
-normal and lets audioreach_trigger_sp_calibration() start run 2.  Run 1's
-audioreach_sp_finish_calibration() then cancels run 2's watchdog and
-unconditionally resets sp_operation_mode back to normal, so run 2 silently
-runs in normal mode.
+On a capture link, the flipped direction is playback, so this bypasses
+pmdown_time pop-suppression deferral for those playback codec widgets
+entirely.
 
-> @@ -1835,6 +1941,76 @@ static int audioreach_speaker_protection_vi(struct=
- q6apm_graph *graph,
->  	if (rc)
->  		goto unwind_cal;
-> =20
+[ ... ]
 
-[Severity: Medium]
-Can a stale sp_operation_mode snapshot from q6apm_graph_media_format_pcm()
-arm calibration after the watchdog has already expired?
-
-CPU0                    CPU1                      CPU2
-q6apm_graph_media_format_pcm()
-  cfg->sp_op_mode =3D cal
-  /* blocks in earlier GPR IPCs */
-                        sp_cal_watchdog_fn()
-                          cmpxchg(cal -> normal)
-                          sp_close_vi_run(NULL)
-                            /* armed =3D=3D false */
-speaker_protection_vi()
-  arm_vi_calibration()  <-- armed =3D true while mode is normal
-  /* programs DSP in cal with no watchdog */
-                                                  trigger_sp_calibration()
-                                                    cmpxchg(normal -> cal)
-                                                    schedule_delayed_work()
-/* stale run finishes or unwinds */
-sp_finish_calibration()  <-- cancels CPU2's watchdog, resets mode
-
-Because q6apm_graph_media_format_pcm() reads sp_operation_mode locklessly
-before blocking in earlier module IPCs, audioreach_arm_vi_calibration()
-can arm a stale run after the watchdog has already reset sp_operation_mode
-to normal.  A subsequent audioreach_trigger_sp_calibration() then succeeds
-concurrently, and when the stale run finishes or unwinds it cancels the
-new run's watchdog, resets sp_operation_mode to normal, and can commit
-stale R0 values into sp_vi_r0t0_cfg.
-
-> +	if (mode =3D=3D PARAM_ID_SP_VI_OP_MODE_NORMAL) {
-> +		struct apm_module_sp_th_vi_r0t0_cfg *r0t0_cfg;
-> +		struct sp_vi_r0t0_cfg snapshot;
-> +		int r0t0_sz;
-> +
-> +		/*
-> +		 * Snapshot under the lock so the SET_CFG build + q6apm_send_cmd_sync()
-> +		 * below run without it held. The response arrives on the single-
-> +		 * threaded qcom_apr_rx workqueue, and the VI event handler running
-> +		 * on that same wq takes sp_vi_r0t0_cfg_lock -- holding it across
-> +		 * the send would deadlock.
-> +		 */
-> +		scoped_guard(mutex, &sp_vi_r0t0_cfg_lock)
-> +			snapshot =3D sp_vi_r0t0_cfg;
-> +
-> +		if (!snapshot.num_ch)
-> +			return 0;
-> +
-> +		if (snapshot.num_ch !=3D num_speakers) {
-> +			dev_err(graph->dev,
-> +				"SP R0T0 is for %u speakers, graph has %u\n",
-> +				snapshot.num_ch, num_speakers);
-> +			return -EINVAL;
-> +		}
+> +		ret =3D soc_pcm_dai_hw_params_at_stream(codec_dai, substream,
+> +						      &tmp_params,
+> +						      codec_stream);
 
 [Severity: Low]
-This isn't a bug, but audioreach_speaker_protection_vi() mixes
-scoped_guard() with goto unwind_cal error handling in the same function.
-Using explicit mutex_lock()/mutex_unlock() here or moving the normal-mode
-R0/T0 block into a helper avoids mixing the two styles.
+Does snd_soc_runtime_action() still track the active count under the
+unflipped direction for these opposite-direction codec DAIs?
 
-[Severity: Medium]
-Does this check snapshot.num_ch too late, after already configuring the
-VI module on the DSP?
-
-The earlier q6apm_send_cmd_sync() in audioreach_speaker_protection_vi()
-has already programmed PARAM_ID_SP_VI_OP_MODE_CFG,
-PARAM_ID_SP_VI_CHANNEL_MAP_CFG, and PARAM_ID_SP_VI_EX_MODE_CFG before
-snapshot.num_ch !=3D num_speakers returns -EINVAL.  Because
-q6apm_lpass_dai_prepare() only closes playback graphs on media-format
-errors, the VI capture graph stays open on the DSP with those three
-parameters programmed, contradicting the commit message's claim that
-mismatched graphs are refused instead of being partly configured.
-Snapshotting and validating sp_vi_r0t0_cfg.num_ch before sending the first
-APM_CMD_SET_CFG avoids partially configuring the DSP.
+__soc_pcm_open() calls snd_soc_runtime_activate(rtd, substream->stream),
+which increments dai->stream[substream->stream].active for every DAI on the
+link.  When soc_pcm_dai_hw_params_at_stream() invokes a flipped codec DAI
+with substream->stream set to codec_stream,
+snd_soc_dai_stream_active(dai, substream->stream) returns 0 for the directi=
+on
+being configured and 1 for the unsupported direction, which also causes
+soc_pcm_hw_clean() and snd_soc_playback_digital_mute() to treat capture-only
+flipped codec DAIs as active playback streams if they define .mute_stream.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D15
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D2
