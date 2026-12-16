@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.39
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797394844;
-	b=HhT57ncQxDkzp883sUt4MoHcJK9pA1qDU9p7Gd2vN7dmrbOXMWUCOoRIkyHBNkXvMFXG
-	 VmdWuBfS0qMvoSH7CevRlkBVWYjqKUU9q2TyX4EA0y8sfQFMV+e48sQ9wdmZtp9NH4Eql
-	 SQceFYm5N8AvtRnhChp6jE26hJqiCHyrprmyoBlFl67gFzm+5sqjToHogJpOc7CZeHQIp
-	 noI80USe0wOagoLbGmegvAP5GgKbWod2FlmVJEQSADs4RkO4Fth06wjXJZhcWsS5gQv6A
-	 XtGas8QgcDSwkcUNbu+mUhn2C6RF4IUxrBtWbHg3pxB4X/I6uusqyljkNI/0vZMPxKA==
+	t=1797394851;
+	b=5NYHMxJR0UOn9TiWPWn45xIIw+K+4smeLxtDvDmYEufhwecttyIPm26xFdeZeBOnY16x
+	 jIu3JBfQEOT6oYN16fPYqvH9dfxa9AblevTxH89Ne0U1t96BAtp0WP6PEzlPqDp9uQGEC
+	 jSK/OdZQvAJNVK3LGP/OEZICAY1u2p9X1evzQGauVW+sJv/vcFaIKkcSrEKBD2DJ1mbFB
+	 LAC+DfqffFK4bEaBohhtwBB4Y14aXQ2pR1AGpswgdlgNFmJ6vgPZc3vt0w78IILNZt6GD
+	 Z8KmJVDl2znMKFAdGH0frncWuw5XSk5O/NFIa8GaNNIdvHxFC29mdwfa6Tm32SWarfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797394844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394851;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:From:
 	 Subject:User-Agent:To:Cc:In-Reply-To:References:Content-Type:Date:
 	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,57 +24,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EnJcpDiPM7Oj+iDBcHHAUuQdlbPlc5yD/rdlXr0BriY=;
-	b=W7hmZvLQdgkWZ9g2UWYyarob/0Cvo7Yfemb/9J69dvgEHQS8zfYR/Tik3NB9cGZZoYm9
-	 kxIw+eFgQBI1osMJyJnRLdXe8d0v1TKqbTZjy1nFiITczkq7YgYNq9Rz9ro5qHAylRNho
-	 BMrdkvi6jR1t9AfsomJc2CVRCYNQe8KxDHoTzb5IA/FjsX6zQrcaXMMhRi3cU1o1CRmLu
-	 EkTM7BbMnwFsUyM/5upDRhQEiKqViQ/wvFJhthYkEKTPLEQ0pe4vduw4Mcu30+IHq0naI
-	 qlHBAagEhPnGQSsym0Rz4yuhewbQxGwFPr2nb5w3dl73rJShlFY4A5k1MYF+Tvoa+ew==
+	bh=MLeVVeevBvVnxynZxJTU8GogXD2158U7nKcr35OwECM=;
+	b=jEa0qY3Klzt0X4ofOaMBh2TZmGdu7LeCUz5uqmaPCXH1erFpVNgagFxi5dABnEvv/xEH
+	 aO95YfkrN4iHVa25sK0MhPx3gXijG4V6XMg/EWHUe+K5UVqCb0LBMtdvSyG5VwGOe4bqh
+	 7+x3wNY6uYCRrAHX0bC2wcAJwRr1u5PrRZozUwsMlDk+zYUzSYVjGiE/Q75BHT5rWDzmV
+	 jE4TYeOSCZM8Z7Vkm0UtoKaCJefRp5lFaxOeYjM74IfS/yXeexDKwtsjnZMfQjCeATnKo
+	 qCUi2F4isLUeEsqbZ2q/CRDVY8/di+XQYOuIUj5p3MNGOtrcv33Lfh3G/71gft6iPtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=renesas.com;
 	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=TAvgxBeh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.63
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010063.outbound.protection.outlook.com [52.101.229.63])
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=aME5HGLi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.39
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011039.outbound.protection.outlook.com [52.101.125.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EB9606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9EB9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB51D606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB51D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=TAvgxBeh
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=aME5HGLi
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ksQEVbgm1C44qClpdZUsrvXEECO1fOUJhg7M22jBgigpaPNTFHy6SdX+yLQ+M07ji1+va6MXlLfBX0fKzeQkf3b3Mugve5SbPC5KvABhiKIv05iQ1+8yq/Q56AE59Lqji9SBFYry8k0ftuSlXqsuVeu1ONA0hqJ6ycLBc7v++2+ftE/5BcO55Q6ZDsnsaHQkM3V56kxY6/1NYqzTbiXr68swHCOyRGooajXhzxRTO5nQ4cVFS25O24rKSvBtsOyLc/mBg8ndtKcYpFRA1xivSEOde9vXbcU65+vpPhVdEqazSmsg/++r4yUYMcxQPeXX8Ybj1C3pZOj7malU560iVQ==
+ b=vzZJD0o8VHafUEu8jOI4gYfHH9QtfKeurj1L6eZo/26300tQKoJEidjpH3AJlHLbEuV09Hxs7s8uLUoxnaUQVAtDv6i6M8jv8mtVjWLoK4cEL28AcqyeguJoUHL0iBmidiJh03thCKTQk7uRoigmtIrWWHpIqo+SESmcUKqCyYLcAp+nxK4lpeaosEDHdxerlSSpigjl8lfBaAOhXbU4ZOdf5L+LwUjG5CKtntGGQxdvHwrhKQuQMA4Rz2ACXU25EUkjXjAJq/npLkCMMUU6ZHtnAIXaMElhB7LTGygenbeizSDv0VwkBMN5v1kXkvGE2QxvOcJCI0cSbHyos6xkdQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EnJcpDiPM7Oj+iDBcHHAUuQdlbPlc5yD/rdlXr0BriY=;
- b=mD79zHaceGADOEJQsl4zUdZPy9oFMiekh8imXymYsBon3G1IF+p3lWx+c40nRoszWpoSaXsjXuUi+5OZKkZPU4QZDJp4DVEM0g71EF2FtzCrSG74mlaeSeXEvzKszmLixJnhimzteNuRKqiISwkzMlrvxSb10bNAOoPpNVmwLHLy7UDu/slplC7Q5/CK0d5BQvmfNsHafI1MbUDnfmhx/AEEDA2PkO03KSwfqGCm+CXdigK3HCm53+aObZTkkFfABgB2OmTprRZgZLFvpEpY5G1Zdm9nbYiM0Xfn9gPdCFk9kARwTRei5mfO2vEUsQpqD3rWr/LkJHzUV5FUXoSzKg==
+ bh=MLeVVeevBvVnxynZxJTU8GogXD2158U7nKcr35OwECM=;
+ b=pNJGpuTE6fWAyBuKQsyi5B2MWhWi/qIrEtnIoEM3OCmUN3WDCijBySOqnpriYobJpjGePK8AJntLpfsW4oIbMKHRwAj0MQcswCqHahvVuzAyt0/A28ezjzgZnwYcJ+vQIIijINq4rzs+kUtT7dB48Ne4fYxKfUQzjn0rGJjX6ORma69Ep24ma5tSUBL/Eo+u5wB8rnYqwA1Ih/n0J76b6H/N1e7WmLa0mx4Tm9zq6dYiUwRY34xgpkcpzbZcaeW07RHSKVIvTfsP2E5lZSk0K9cS4RSmXNJjsAO74TA8esfXz/7TL5P6/cjbN1vxi9eZyZuMnCAeScwh3Lxu9CihFQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
  dkim=pass header.d=renesas.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EnJcpDiPM7Oj+iDBcHHAUuQdlbPlc5yD/rdlXr0BriY=;
- b=TAvgxBehBcTVUiAEZlCf6W/hVk7oA6e32xGaqaPz4zSgSZbrAz4x8pcUgGlLDSyg0CWe1fz+5Ti5aTkTQJz1RvYzM5Z0jl2q6EddqydJEavyjxqdQNR5LodgbyuLktW/j+F/tHQAbniqA3MRbUdV0kSHQf+QOcBwJTbcfF5O6g4=
+ bh=MLeVVeevBvVnxynZxJTU8GogXD2158U7nKcr35OwECM=;
+ b=aME5HGLiHYAEq33693suwnVEjWXEl4np+MBbUvjMmQdTB4KnKAnpdXH4DAE8KMhZwukSSuP5Q64gzEs0y1nuDkBLMMraEWqHHsx7pe8VbwQYlgrXU6K9RM/jAbljXrdew0WLOWDY/f4BtnlmKqer/DSxIbNSBFVIvle/yIfofns=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=renesas.com;
 Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
  (2603:1096:604:4ba::14) by OS7PR01MB16925.jpnprd01.prod.outlook.com
  (2603:1096:604:420::14) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 04:20:42 +0000
+ 2026 04:20:47 +0000
 Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
  ([fe80::6a3b:d29c:c743:5180]) by OSOPR01MB749128.jpnprd01.prod.outlook.com
  ([fe80::6a3b:d29c:c743:5180%4]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 04:20:42 +0000
-Message-ID: <87pkv1zwiu.wl-kuninori.morimoto.gx@renesas.com>
+ 04:20:47 +0000
+Message-ID: <87o6alzwip.wl-kuninori.morimoto.gx@renesas.com>
 From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-Subject: [PATCH 04/26] ASoC: soc-card: add snd_soc_card_connect_rtd()
+Subject: [PATCH 05/26] ASoC: soc-card: add soc_card_to_num_rtd()
 User-Agent: Wanderlust/2.15.9 Emacs/30.2 Mule/6.0
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-sound@vger.kernel.org, Alvin =?ISO-8859-2?Q?=A9ipraga?=
@@ -82,9 +82,9 @@ Cc: linux-sound@vger.kernel.org, Alvin =?ISO-8859-2?Q?=A9ipraga?=
 In-Reply-To: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
 References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=US-ASCII
-Date: Wed, 16 Dec 2026 04:20:41 +0000
-X-ClientProxiedBy: TYZPR03CA0011.apcprd03.prod.outlook.com
- (2603:1096:405:1d1::21) To OSOPR01MB749128.jpnprd01.prod.outlook.com
+Date: Wed, 16 Dec 2026 04:20:47 +0000
+X-ClientProxiedBy: TYCP286CA0297.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c8::20) To OSOPR01MB749128.jpnprd01.prod.outlook.com
  (2603:1096:604:4ba::14)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -97,120 +97,100 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OSOPR01MB749128:EE_|OS7PR01MB16925:EE_
-X-MS-Office365-Filtering-Correlation-Id: 109a5693-9c18-47ae-7ac8-08df5b2bf275
+X-MS-Office365-Filtering-Correlation-Id: a16ecb7d-9198-4931-cde0-08df5b2bf58b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|52116014|18002099003|22082099003|38350700014|10067099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|52116014|18002099003|22082099003|38350700014|10067099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|56012099006|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	m2gqNsLIoFtfy5wTAt+W6huKrc/14HzRC4z9Pml1FCV0Hy4dtRKPIMiKLkjsrc+PNKHxOMlbz1mBnUYJ3RUWL2Lk3V8cVnJwtz8tAtSORSSBI75WTU9ph30cmKMAcmNW5A+mU9MTU+e3tz8jGLTukUFlriNdHoaqBbKl1r/SFRxf3q43XqYbV8ShjkeIxe9kuQuXXFE3or440plOxJ1GrzKpotX3ISjLXyqnpo/4T4x0d9HzDipNbWAtNlpbBQ6CVTHNgblqgMjh9zivBxJWjmC+iMpV2PUrMh8cxD2rcUAv1O5rdkVtwF6ZZTHS+syDrCzONoKv2aKGBRTbhF1mpcW34qn7ngx3ajoNdsrNnG0Hyi96YzRjj1wxy9o2/3Pku2JgIPZIZ7iCIxL2tpgUZBiXB9PNy60z8QXkgX1L9XvmkxIVAGYtnZU/2A07tTqrICT1Cu/04KrDGud0mAaccXycPQ1Ix13Ayw+rwrp9kAwWxRO45tMXwoSScb56z5G6o+4fo1CPBLRsW7DDx4MviYFUSv0Nd/IdsnGxJhyCw8jrd0uSwKQA12s8IeCg3Kz/v9Xra7FbFfrqsA7ZFf0/e6C4V2cNnnge10wUQ2z90AYil9NfB4bDwOJGz1lQBasidBQLvNFImYbB2Aq/zjWxJyZ7QtzwADsy/rExciAiYZ5TpUNjDidwcAn3OBJlI1ZniyHC73tT7Rlm+73wKXGEpQAOY9gndduXa1pDJkNpxwY=
+	i2exhHCiqMFpwlFSZnyJy5PRmwBIvf3mg8+MIZJL1DAAfwlg4QLvZVvOLGdxzMkUdGPQ30AzihEqb4ADfdB6dEOnArlx+1OVEijmOqSG1V4Nppvl/5b+0xa/eKGGTbxNISWkF53TjXXIrkR/FmKZ09/Ad0Ze0XTe6tna5aYG3/0gv4uDpXmrrxLdx1+yg05YKtCpk0qnXQ/gkXFBmp6YVRm89aKgwtr2f8/1Hr4m6B/14SEGkezez8OFVtjhEv1T99Dx920pugCNrdbBrJ3uG8qXEBZZCJX/pwIZcl6FWDYlvOqaULabhebf8smu++j+PbLnJ8rIV1ijKv+itkTX7+zHk8CoLUv8bs7R7bidXeUxJCx3VOwB0+G/yzrYBXrvRT2B+Ig3oFCqzjdgSI0dv0fQpcqqFFhyQJarDI9/Qzms0S1eM3UrOB6xM0t0QqCMTFo+ZiuDLm2d+ek59ugjCaAZVOIcxd5N/ZU6gKxB7adYs3GgrNV/RDf2mhsRc84J6gn7BWA3o5TBhFRCErLTFfU/iH226h2pLjqfakES5gVmOwcy+kzxY2jFS2NOLGpL5eGN+Jcm9z7piaXcgRKouZIWpiap+XWQoz7Dw/lhF11NKsLZpEZG3M1sLY6wsAyjq94hYks8+qJl7TAn0qGwIlJD48VWzStw8Dit/y5W0IWNaBy7mQOYJGZ/e47SgUG2K4IgdtGMoqccCBdufhgJcFXoLWOj1s3ImjRqjiNPkmc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(52116014)(18002099003)(22082099003)(38350700014)(10067099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(52116014)(18002099003)(22082099003)(38350700014)(10067099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CXG3PGt6RqhS3+vT3mmDs4pPqucO4IOubKs53lCc1xvicEpec3JurC14lwIH?=
- =?us-ascii?Q?2ty/m3VioSaVsLmHfvTMmr6Ma2IxFyBay9Lt444Kx5n+VGLtEBC3E9rJEjoe?=
- =?us-ascii?Q?aMFYk+YH9jewbBtJp1yCadjy7EVBumNhulVi8D8h85JjIUacrFORtuCYfzt9?=
- =?us-ascii?Q?o/hSguDuhtwbi6snVRnDjZqX/oNuOiomVlOHtO2jHDtAldqRGrUubkw+RKuZ?=
- =?us-ascii?Q?Y3oLgYkOx1p7aNOztMn4ZbyWMe+DLdGrDlzz+G4XhDzzxykXc4hCPqSrdsQ7?=
- =?us-ascii?Q?ICACrcJ9v+ky/myEINAjkvbfXknbEY5W5eZiS1Ig+7dhBc4O784tBcwNk5me?=
- =?us-ascii?Q?Bcd80EmO3illbKmXm5nd1xb2vlaVKD51tKK5btddzPZyz6P9bbbnR/DsaDkW?=
- =?us-ascii?Q?hkrORkJtZs2u46yUsuxyvmndOD6sJik9zD+ulCEytP8kGlU758WGLHU45t4L?=
- =?us-ascii?Q?UuabtpxYvq7OX8suTNjEpXKmD+kLzSB5w0IpPmomcTJzfu9N2ccDaaKR6Uac?=
- =?us-ascii?Q?yQf6IiZVql8lwK/ri99K7PqTOsfpzBENB5eWSa/talmtRWg7ao6raYShaY9D?=
- =?us-ascii?Q?CdVZCKbOSCa+RU3Wj0bIPx9ii0UfIE+XT7KFhPTEurLG8JPm8GLPUqLpateH?=
- =?us-ascii?Q?7f4nJHSNeMlyzuO0RnXpCm/X5vb9mKTSbE/syMg+mFLpIapXOciSb8vDPL8V?=
- =?us-ascii?Q?wuQrGyydvlUqN+wcYoAaeXuwwR6Qk9IWS46+JHjJIM3oRRCuavto0sVTGBtg?=
- =?us-ascii?Q?n7P4hz9i85N3AccC0wtSvp9VyzwGm0+E/7CH/DCNZx+Z7OgzUsng3FE/HUqW?=
- =?us-ascii?Q?OOkwJUnqG4hh0ZPS6xt+WsCxjBesB5saXIw2X1cpeQ5haoD3GbAuW98sJg5B?=
- =?us-ascii?Q?/IzAWZ9ohu5fp9Wur4y6VnNkBh5KNcqJotq9zcVf86duyjR38Fv5anXiOb4v?=
- =?us-ascii?Q?X/hRsg8Qu2xNPMtT/lKw/L45lZL5hweMJIplppfrBZX/U+Mipm1hxDPYfjac?=
- =?us-ascii?Q?2GNl07RzocBXcLSObFFTp0CTzO6Jgt9nA293alJ3tvxH2dc91oMkosRV0hEk?=
- =?us-ascii?Q?b8TOab1NkK4FNRv0HpEMqQZDL2FLZZs+n8FynYaYanbH4fBek1iHjK80CUe3?=
- =?us-ascii?Q?jMoRDKTF+BW9Rvom3PG2MTo4EJqq7cor+SY3ahpfUuqcFaJls3aWJYTF7gSm?=
- =?us-ascii?Q?5dPLm1CWzqDiP9A8LBBgzpZMuaKcMicw2X0nAcdgebz94HbuvxLkDA1yRf5B?=
- =?us-ascii?Q?9sOgrV4bgpC31brhwtuK0UA5ACua+SfMuZxPm6OvcuZOS5McMmPgd22gFsCU?=
- =?us-ascii?Q?5vJ5z6zjVsgb2q4kYs3IXbhCwVUn7U8ia8ITN73IC1t1AtWYk4GE6Q+S/9zK?=
- =?us-ascii?Q?7727nvug+RMVmwV1Vcbs0A87qOfU2SuRr57jTtxUPJLuSwn1FrSDp3hUK0EQ?=
- =?us-ascii?Q?Zl99OoWirmDDbWMX3W8mURrtQaKWDNPKyBEeCcCELFwi6tAVyh4CQDeKTw8L?=
- =?us-ascii?Q?2zvvWhd/mPXetfK6yrDjhwWAhzEUuAGXz4sA7jVTGI4lTzkvBj7pajSrpE8K?=
- =?us-ascii?Q?5yzbAy07gOC/uTprMEbbWArMGCDC3VHV+ZvefNyygfumW7sdAe9BZMjBSVIP?=
- =?us-ascii?Q?l4yLvBGORA4mURA8sTNPY0N7Z1vl6poKfzBL+4VIuQqlMrQ7Zpi5/NTrU1gb?=
- =?us-ascii?Q?E4eAda504BD34tvZEAB3N2083gXlNfB1vW2TxEakwENYhX4DSDFw7qlmdzpS?=
- =?us-ascii?Q?dgToAcSdoNUuxyVhSX2sks7dIrR8ABE=3D?=
+	=?us-ascii?Q?g/2HIr+G73vBVPHvGRkFFl1KNVbX5vuSkwbJnPjdX2263vWV/gg9q0MOKm08?=
+ =?us-ascii?Q?nkTxdrRVzpYIOx6oifC3S+W9hv4vaoAAwdshY9mJehNwlha8kZUsI6tNB9Wz?=
+ =?us-ascii?Q?JwfVfnujUzrHwZQ9sdxACbuIfjn1cRIQRLfHsAiqvysRlzMuLBjHwQ93jPkD?=
+ =?us-ascii?Q?7QIGP0iaWYRVy3uTqXkjuexzPuGjKo7jc0Hke3QR8iZDQYe7WbEUz/xLt5Dz?=
+ =?us-ascii?Q?ErsgaxTJINrrQbYkJG6R81FPNq0JJDgqgye9W9Ksafd/npBbMbbGkmSBeNIy?=
+ =?us-ascii?Q?YGwZhJBhCvyFoz3VxeKpw+UKtlYjBGkjCkjMHHHRQw5OzFLY5sJML8QfmBQl?=
+ =?us-ascii?Q?WzyGPYea4i60CbZyQUvZwmuUwwjstgI+lG6hV2fifGZLAXXKqICplId4zQs+?=
+ =?us-ascii?Q?9rDwTYIkp7MrSPCrxVVqwHKdPtnXRtTgNsYlPLZ7cjaW1/HC9nctxeHGa+iE?=
+ =?us-ascii?Q?JAqezvcIWmbPLHe2oZ15npumvngAyzLpmwE4qak6AXRL0+N2H5SoBeU4aO1t?=
+ =?us-ascii?Q?63bmjObGY/7NqndvT6nWuaVE6Y8zJQNmW08z8RFp4prZW8oo66PNUZh6lnnd?=
+ =?us-ascii?Q?MWUwXN+il5Rxn+LdQTLxNBRWJ9j85xJqkIxIk4+cmU++ytGNmYFXepzVezCf?=
+ =?us-ascii?Q?cwzYJuSxcghoKcjX1nsrdf9jICKWlg5IODfs+Bk3OQcE8MYpjnBSmRV2O8Jo?=
+ =?us-ascii?Q?eX3FhrPBmE4YuSEr7Oz2MRJYN0ba837558r8J4tUj1j4ehmKp207pR0AUYkU?=
+ =?us-ascii?Q?NTr0ryJHNWVJ0QxTdaP8DUsXwuH7AnCZ+QHzQpaRNgoIMOeCfAeyyTb8YW8e?=
+ =?us-ascii?Q?oJxT9+mAiNX4zWprJk4hxVBdHnLztBestm+Wdx9J3Iqo7/Os0aznZ6OmNA4V?=
+ =?us-ascii?Q?RyMrt3v6t+Bju8wlpXS4oJh/YQQ7WcJAkCjsu0zYp1JMsaSy/sgYMgv1kcNu?=
+ =?us-ascii?Q?UgFI2TAKcHf0uWU/7Eale8RwdVejYQAmaZ18EMAxX/nsCHoEGBfYJigdgZ4T?=
+ =?us-ascii?Q?r+1zzL6/RFb2oH2byvsea1HDHOepIhVN40qthusUwnN68v4fvKt4yaQBMRNw?=
+ =?us-ascii?Q?fl3TWnb54e5YgRxRF89UCzcj/AQmke35nsUEgPfPU/jjrdXE9OQ63/oTexJG?=
+ =?us-ascii?Q?h+b8Pt+d1qfFC2zWnBu8z1y8o6UbIbQgzqhUhl1pLknFNium5uHBT8XA7rZ1?=
+ =?us-ascii?Q?v6tIlXG59YXR1SO+J1cG5H5MtCpTJ6khYLqe7aJVUuSKoLfMXIHLIkY+qrEM?=
+ =?us-ascii?Q?WSp21VOLxbJEbcYEjgALplwp03ChSIjR7gmjYhb3ExLpyNVX2I1hsw7KtSXA?=
+ =?us-ascii?Q?WIYCxcgxEYrFxWXy8gnY7QbwX8lNDT+GRMVAMLd9v1FaMkCJIGCBxmL/GtTZ?=
+ =?us-ascii?Q?aQ9YJNecnvRBtbJ+rsPMbZHOVDJHc7vOAmCYRnmOGmeqZdgbd43Zqnpa7kF3?=
+ =?us-ascii?Q?NNiOzZX2A+adBOS8ge6hRPU2brSDVoy5EVKrN84kqfNMYTYAJx7RzIVWuTHo?=
+ =?us-ascii?Q?XnSjd4ZourTMUcMODEDq4/CG+vdF/qt/LITYA1g1mCsHdKpVRHswwnRj2Etv?=
+ =?us-ascii?Q?+8xxbeEb66NYm+5VPN/eznrDSSzBx7OhKN498BZPJfJMTqvGbRW9TQpNQyYH?=
+ =?us-ascii?Q?i9xerVQWUEM5jEwIKomcLDGpdkcmMS5Qa9M5s2N+Jy3OKIbNk2fiI3m+tWhs?=
+ =?us-ascii?Q?yZJi/qaR2zTE2U5x0vpqt8Wqq/zbqpR4eTaIroRAJ83iofzt1k5r1100nTfY?=
+ =?us-ascii?Q?nVmhizzU+UslwlMBlqMmHfszmjBrckw=3D?=
 X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 109a5693-9c18-47ae-7ac8-08df5b2bf275
+X-MS-Exchange-CrossTenant-Network-Message-Id: a16ecb7d-9198-4931-cde0-08df5b2bf58b
 X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB749128.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:20:41.9969
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:20:47.1859
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PCxeUH0yTnP4vN78EBqXyrecCJYapIoXB/gi+zZgF9Zkq//HZpygFNfW+EjXZl2BGMslqeLqM7AmpaRLTAcI7Z2DrwC9Kj989GliHVHTDU+GZCcADdXX9E/IbgsP3kMw
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0p1muH7+oFl5efAT5iBISmvF+tb2BDHs+pJz5VwloD51IKcEIyc3oRMJWE9fMvv99/jZ9WGGxxXkyn6WJBd52UnWefM2SfjMbHJsjd4ZdGueSMamgmgfL60+Hf9EXudk
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB16925
 
 struct snd_soc_card will be capsuled soon, its member will not be
 able to access from non soc-card.c.
 
-rtd will be connected to card. We need to have such function.
-Adds snd_soc_card_connect_rtd() for it.
+This patch adds soc_card_to_num_rtd() to get card->num_rtd.
 
 Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 ---
- sound/soc/soc-card.c     | 7 +++++++
- sound/soc/soc-core.c     | 5 +----
- sound/soc/soc-internal.h | 1 +
- 3 files changed, 9 insertions(+), 4 deletions(-)
+ include/sound/soc-card.h | 2 ++
+ sound/soc/soc-card.c     | 6 ++++++
+ 2 files changed, 8 insertions(+)
 
+diff --git a/include/sound/soc-card.h b/include/sound/soc-card.h
+index 5f31b33dba5ed..388c65e1237e6 100644
+--- a/include/sound/soc-card.h
++++ b/include/sound/soc-card.h
+@@ -90,6 +90,8 @@ void snd_soc_card_dapm_mutex_lock(struct snd_soc_card *card);
+ void snd_soc_card_dapm_mutex_unlock(struct snd_soc_card *card);
+ void snd_soc_card_dapm_mutex_assert_held(struct snd_soc_card *card);
+ 
++int snd_soc_card_to_num_rtd(struct snd_soc_card *card);
++
+ int snd_soc_card_is_instantiated(struct snd_soc_card *card);
+ struct snd_soc_dapm_context *snd_soc_card_to_dapm(struct snd_soc_card *card);
+ void *snd_soc_card_to_priv(struct snd_soc_card *card);
 diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-index c42fe8cc5af95..5f4ffbff1c7be 100644
+index 5f4ffbff1c7be..94dfd6c63cd04 100644
 --- a/sound/soc/soc-card.c
 +++ b/sound/soc/soc-card.c
-@@ -60,6 +60,13 @@ struct snd_soc_pcm_runtime *snd_soc_card_to_rtd(struct snd_soc_card *card,
+@@ -60,6 +60,12 @@ struct snd_soc_pcm_runtime *snd_soc_card_to_rtd(struct snd_soc_card *card,
  }
  EXPORT_SYMBOL_GPL(snd_soc_card_to_rtd);
  
-+int snd_soc_card_connect_rtd(struct snd_soc_card *card, struct snd_soc_pcm_runtime *rtd)
++int snd_soc_card_to_num_rtd(struct snd_soc_card *card)
 +{
-+	list_add_tail(&rtd->rtd_list, &card->rtd_list_head);
-+
-+	return card->num_rtd++; /* return total number of rtd */
++	return card->num_rtd;
 +}
++EXPORT_SYMBOL_GPL(snd_soc_card_to_num_rtd);
 +
- #ifdef CONFIG_DEBUG_FS
- static void snd_soc_card_debugfs_init(struct snd_soc_card *card)
+ int snd_soc_card_connect_rtd(struct snd_soc_card *card, struct snd_soc_pcm_runtime *rtd)
  {
-diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 45f9585812c40..1432cc815f401 100644
---- a/sound/soc/soc-core.c
-+++ b/sound/soc/soc-core.c
-@@ -391,12 +391,9 @@ static struct snd_soc_pcm_runtime *soc_new_pcm_runtime(
- 	 */
- 	rtd->card	= card;
- 	rtd->dai_link	= dai_link;
--	rtd->id		= card->num_rtd++;
-+	rtd->id		= snd_soc_card_connect_rtd(card, rtd);
- 	rtd->pmdown_time = pmdown_time;			/* default power off timeout */
- 
--	/* see for_each_card_rtds */
--	list_add_tail(&rtd->rtd_list, &card->rtd_list_head);
--
- 	ret = device_add_groups(dev, soc_dev_attr_groups);
- 	if (ret < 0)
- 		goto free_rtd;
-diff --git a/sound/soc/soc-internal.h b/sound/soc/soc-internal.h
-index 4d25a7ea74c2d..0e1785d8d3eb8 100644
---- a/sound/soc/soc-internal.h
-+++ b/sound/soc/soc-internal.h
-@@ -42,6 +42,7 @@ void snd_soc_card_dpcm_mutex_lock(struct snd_soc_card *card);
- void snd_soc_card_dpcm_mutex_unlock(struct snd_soc_card *card);
- void snd_soc_card_dpcm_mutex_assert_held(struct snd_soc_card *card);
- void snd_soc_card_flush_all_delayed_work(struct snd_soc_card *card);
-+int snd_soc_card_connect_rtd(struct snd_soc_card *card, struct snd_soc_pcm_runtime *rtd);
- #ifdef CONFIG_PM_SLEEP
- int snd_soc_card_deferred_resume(struct snd_soc_card *card);
- #endif
+ 	list_add_tail(&rtd->rtd_list, &card->rtd_list_head);
 -- 
 2.53.0
 
