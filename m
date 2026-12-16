@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.19
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797460767;
-	b=ayC36m7Gw8eRT0IQNd02ONhFiR7QrPqhgZAVqDh1V43fyaQcVoHF8abUqE6tnyR2Y9S3
-	 Z7JFrSlzvFFHpd3Mk/tjBryuh9vV0flCNz8yfzva6rVXKrDiHF4xi2dsDLCnkbh/CUgko
-	 VGWOIcjhbqmFRJagpWGxejtW94OwB7p7choVhiDJB9aKBLtAgnMoVVAvUUuZq6RvQe5yL
-	 K7MRBjf8G4NM9li9o4+7euujfglICOv/rzloxQo5q90lvleAfiCK7tOsPOqU+bujaoNQp
-	 oNjX01QeF/mqAoVoHKiOdYItRJdWxScu0YaojOHc6cr2GpWaaoR/BaL16rWugapDKAw==
+	t=1797460770;
+	b=vTEdDJtSDyr0DkZgw7slGuC6ilA6pg7+8qJMiVf3tb6RGlUwFERcrxYCIoaMxDsJf36t
+	 5h//3SAsbpJE6Ic8Nb36R294Oar4JgZG0xZsjtPb91fZIzoil7T8NAKQiVAEZCWqD4v37
+	 yf/Z2xA70cSGYsHIa9z6BUDTQLT7EQ04sir9VeQv2O5oFDSaJu1RuYpuc96Mf2VsNodog
+	 g36ebZf2pCc2/bKHQxUH1DfYKp8o9Q7o6b+zyf0zldiN1KWAuj6GDaL+m6pNKbS8WLQtj
+	 pah4Fji4pTR9JVsq1V5HttGrNOFZuZHGVWpxgUIUjPR0+W4wmp39NOa8z0Amr//5YmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460770;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -25,51 +25,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v+q1lGxznrMYazK2ilZxn7+zJFsePk0oDVDBP4hjMzk=;
-	b=YXaunqWDwFh62nRX2OPTv3a2e9ttoaKLhPcKqdWRJkB5XpU8G2bVmIDwErsL5tG4NAjK
-	 iVwBkWhJGZ7CFa8+XBBzeHdFL04qwXTC8rBPF8VyN73vIosq+cpRbk7G27Kpmg9IgDAWn
-	 KM6ybkh9ZiCwr5jC8I6ZbX4TXjZdxsCTCBgmo6ZCD38JxYf4srw3qrJjOmyUOmOWEk5zY
-	 uq0FthFMYfqOQlHqfV1LWuPLLzUqpq1ASD5j4vD9KqOEgB/vIgugnIh06MyqFU1wUjIph
-	 iQGF7FoMUTaUD7keeuCFofoFAhetAKWSGJl0qV5EnuCL0QveTlL6v2U/5rUlY+6kFbw==
+	bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=;
+	b=5hGlF9eZRt5zfsW0w4BMEzHRMAuZxgSIZpPj5FOg3hjtxaTypv+ij31iC5AM4zGYZxEH
+	 2ZtgKwwI0P1/BkiwZJL0MK/YWFaNt7Mq2bLUGu0qcfmI9DsTEVM2Sdf2ZpzSsZCHqUSAc
+	 fLQ73loxIMLhxUIYVA1AIsUJIeQPoSnUcB/OLs+B3ZW4j3y+hxbdQJVrgUnSXUDXuPHvQ
+	 uaxWKdcVxyi3rlvJJnWUW7swYfU315AUAG9Ed9Zc9ez2qMXk37l8YK1YGxA+bexQSOOe0
+	 rQoresWzUqOxSS7w+Brw/N/ZxBqh/7rXTc5HMdfB6DJaKldOh8aoYqtAIJWDDK2KwoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=U2DdhdhT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.55
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011055.outbound.protection.outlook.com [52.101.65.55])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=li1SD4UT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.19
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013019.outbound.protection.outlook.com [40.107.162.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5AE606A321;
-	Wed, 16 Dec 2026 22:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE5AE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCC9606A684;
+	Wed, 16 Dec 2026 22:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCC9606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=U2DdhdhT
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=li1SD4UT
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NCILp/+mNhdc6ziWn7FeMScg6o04tinx7+XnMLEZDsd6dJLxG8d27q8U9PeNiUIOylAhoXxqbKJGWM/bXQMiRcrim7nzP8/3BhnM1LkQVZ+N4xf1YGZQf33P+vfs9Z/EqOYGiwoaGKDdrxiQTd8D17A4GWkoWI43GnS/34tdVjR7HSxtTquTZg3IjAja5Af7fZmCVZ8U6GotTuAJ8+MSo8pSbDH2oXC06zfyEXwh922tmp1tPHIwC0F2sK6dJpd4a9n8N9m7TEWb8EQ4ITc7OIYFVacvph8x8t6fW5sWT/FkxiMg/Gl/1gVwlESGdjK/NTGCWeFUb41f56dzFN4XPQ==
+ b=JYxB8++AJba3MzLBlof/sWEYiwCzb1UWPpfVZqepLoo49ltNPEw938HJj+Uq4CDA3OJ7IgVcIt7L0JTRVyp2KtvT3gKWBqrpyBOyIZ1rx6K7oQd7LtQYh9YltqfTeqJQXq5IbICwdaztzB16lpaEBXlmmTGPcfXlyPvvDnNvHNvfvE6fgEE6fAxOTa5m2R81NjnPOqphj9XHMb4gcq3uAcbWD1LKxZLszLGqm3kzJijfcN0cVKtm4HQy/rBg8uPoqYhpqotswPr3WgfUJACg9cYBpg7laKDTx9TAcBgSzDnSCTr1uxsT6bjUEuhoIg/k+4zLzowFgpoh4cv0X5NmNw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v+q1lGxznrMYazK2ilZxn7+zJFsePk0oDVDBP4hjMzk=;
- b=oXldTMAUmQoSx4HiIYAo3TxXp0+s6p9YHG08zF260RFiUcNe5Tpgydd4cO9uXhtFdD4Xv+Xt9RI9cHRZDtt8bmew9RUWQIXWKwYYs4my3bZbLsq3NpL/MPMlLlrYC5Du3kHqLC0r+UjFKE3SpymUHDkYBLG5qLWZJGZaj7mRhHI6CXpxH09isFk2ZqTsT5iIbvqAhfK6YGuFLvH6BwP9FnIqfBMBZeAaPMJoVKZTE1yEfQU+v0H8rvXNgnynpif+m3iGqBK+AsYPwrOKWrGVyvj7No6F5dKYWeq84CTzbvI7tX4wpSOTiuLxephSehxvc+pj4raHkBbcfiu1AMwiDA==
+ bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=;
+ b=vDZ6ji11APDLpR6BqW0zXfM+dOawWUAHwpuUaVR3nrvvTJufJB/AZu8sU6/NC8svQIxHat3hedJjstkWXPk6nwBX1DS2ReLtL7VxIFBFItoc6k3kYRj4IV3RlcjhpvKoBiZV78Fogkipd0kn9IGg9Ea0brH+Hh4oWF89mSo9PMcz6KAAcW9o0tdYI4IS0XpFzvXVqvgLuQ1TqMMg9sDwgcQZwmohoyLbyjYrzNPy+alG1K6HJQmXFjq09k0OpJaTKdL+jHnU9vCYtOh/2wm/JeIXERlxKB2N6K9upKZN03eXdPB9EQdE91CLq3aXhZFasi8t58R1AwIx+X4THAjgnw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v+q1lGxznrMYazK2ilZxn7+zJFsePk0oDVDBP4hjMzk=;
- b=U2DdhdhTex9/NfI+VEAdV7xXkJuWpmZ8AkIhvjGEgwT3kyOHQFcitfD1xcUw1K7jU6LN7VYAWUUYLlDhwZ9OSMN7eF9fKQD0Go4kDi3BFuemrHoEpTBnCXFt+fkpi9IdWSVutY1A262xwdb8MFMen5RagvBEBIikVuIvJqx2pqP9dQutXwbPGCDFziNVi9zuH5+QtXxsYkOzpBxAAEGiw9q7rByvyh2avz6Jdpwj4bueYHWGXIXxVWbopshNK3JDnnu8sxngME9I2A0eSDvVEGt/Clk522eMQCHRVRayYxly+T9I/zSLyw+a0HCU3M7nng8SdgP4vM5AdDGvnybttA==
+ bh=B58EKuqykivisRRyTZEB8agvQDDKlSZN580ICys0Lws=;
+ b=li1SD4UTmpLB9094fhY/LwQWBMxjZcXuKU7K6AwNfwGuyIW0fceXCKn5Scj+Dhs/8DCL1wcIHBli0axN9J67ZgVXOKoXcqaEMZYSATdtdF1H/FRY0w3l7yYGq/w70UqrHS6eafmVuOBufWRRg5UflaWY5ODYvEjtJLBAwFU4lsU3NDdjvb7nO7xucJY02PzcwAvmVRcko9grRCc/eHVAdimrlH43yJmgo00Uj7+jEsNbvo9parJoiXDMNvkELO+OwvxWxSAG4TXR3B29I2CvIqv/NUOJ2A12fwEfVD4YvqejEdzP3qGtE1HxFf7bSMFR2/i5IsPp/2X2YQ4bOxh7gw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by AS8PR04MB8834.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 22:39:23 +0000
+ by AM9PR04MB8940.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 22:39:25 +0000
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 22:39:23 +0000
+ 22:39:25 +0000
 From: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>
@@ -90,16 +90,16 @@ Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
-Subject: [PATCH 1/3] ASoC: SOF: probes: reject a second extraction stream at startup
-Date: Thu, 17 Dec 2026 00:39:09 +0200
-Message-ID: <20261216223911.2511883-2-stefan.ghetu@nxp.com>
+Subject: [PATCH 2/3] ASoC: SOF: probes: serialize probe point changes with stream shutdown
+Date: Thu, 17 Dec 2026 00:39:10 +0200
+Message-ID: <20261216223911.2511883-3-stefan.ghetu@nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216223911.2511883-1-stefan.ghetu@nxp.com>
 References: <20261216223911.2511883-1-stefan.ghetu@nxp.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0178.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:b7::6) To AM6PR04MB4472.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR4P281CA0183.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ca::6) To AM6PR04MB4472.eurprd04.prod.outlook.com
  (2603:10a6:20b:23::20)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -110,109 +110,269 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AS8PR04MB8834:EE_
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AM9PR04MB8940:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ce0ae25c-aae5-484d-8bfb-d59392b3aad3
-request-id: 328e86b1-37a0-49ae-d2ec-08df5bc56ed6
-X-MS-Office365-Filtering-Correlation-Id: 328e86b1-37a0-49ae-d2ec-08df5bc56ed6
+client-request-id: d0fa0f6c-d2d0-4888-8572-da674da076a8
+request-id: 19955937-74b1-4027-15c7-08df5bc56ffb
+X-MS-Office365-Filtering-Correlation-Id: 19955937-74b1-4027-15c7-08df5bc56ffb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|19092799006|366016|18002099003|22082099003|10067099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|11063799006|56012099006;
+	BCL:0;ARA:13230040|376014|1800799024|19092799006|7416014|23010399003|366016|18002099003|22082099003|10067099003|261022105027099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261022075727099003|261022113327099003|261009223027099003|11063799006|5023799004|56012099006|261009221227099003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	1jSXjCvY0VQ5D2VqFMD/fhnRWLk6+U6JXDnrJw9fiBmY3TV/1fLyr5tNSawBSzXZtM8SYVBL0tM2So4rz6Pvh8eivtwe6cWb6NVnW1xA8fsmIsKwICaiDpNYZvFus4s/dwjs42S7W1T5q1qX1Wy5ujTqLh34P8FWHvktGffiSfgz5CJfbT4o8+A2oQTl3g4A55ACUM2uGtSE7WvMbTBqwjY17moVGfNvjQnQLC5k0tf00HAUEtLlTlFTuCfmWh3YpL8sswCMXd4C6Mb6O34/xZ2hzWyTBE5n2Ms1aqEuewXCdVdWT0lHVbhOMqCR8uvFw8kiI9qrp+YMMvRaKCJJ2+diZPBk1fRDp0ETbgcvOv/a7YaRmKIGVvIWsDnMDnWOUxi/Sz+LC8WdbQpD308y9aWM2z3f/Ed+qY9RX/PL7WiH+wdmfUSE+VHiKcpAuaKmPBzqyyUYJYY3k/UWb2zuJLl27/8A6f4vdCaWzjcxynFBYVJ/Zns3Ky5LaP6eDRbS73SF3GSlJIlPQmlu4sAHe2s57mprrZemsqVZPUjxt7uyMPziaR2LKkQInBr7VLbzQHTl+M5lhgx56H+DCEayFtDxRJ+/QJSOMCRFU0EurfLN3lbKzSSJzxHF5A9fGIILdEUFnp6lts8mMSD3gGDrOBZ1T0z8aJ4bCviVb0t7aMA=
+	9T2Ovs8Juv09gjVZQwf7Dp6zo61PzFMd3/MliwU2zcvqSV7zQoq2tviuoBrZ3E9IxQ1WQiM/jk/QbE5StRlroYLPCt2oKtsrJeYz+COloMdiDsCeMhoDQ/6HAY+WuWJEsytS0PlX7T4EkJFZ+yJyWIrbz3anuszEKvBeMOhxZ576JO4zZbJnoQUg+wkjMFov37APRtA3NeYihAhNQPQjwKunryNk/igsy1zzlSnK4xBvNq2LoumMgs4C6Uc3JkCOS6lxZAbDWrcrPG5uZNInV8lNMafoDnqA7hN3yfYMnNXfxoNcYbV1L2fLuWLpXLzWVtYFcVayvLc0QnZKHtqaKS8dk/EA12Nz/G4VC5KSm7vJMzsLJO2y8C2QhZq66Cv6+QfK8nSrIqrfyPVoM/bcK+7dEjyn4xzylnFj8EzfCR5PN9+59SvUITvDuPRN/e3GLK1uoLMCTl2NRFq1tU2NF33RBrWczeNIq4p543alxt26M0IaEHM96yBzZ/ZwWSFAeUD2E+NTIf7I1+TYnZqt7Rpl/b5pVvju+mCOuO6apwacZio1ogNLZ8mN66I3v9MPDskUE3lMidZvU/aBCTy0YI3FVljxrW0K7fbYpnWz1v4IT205gXLggJ4J5oU1/hBcrMYdCWTEKeFD9jtzBnlq5auUCUGlLcMO+PM9hTiTC+I=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(19092799006)(366016)(18002099003)(22082099003)(10067099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(19092799006)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022075727099003)(261022113327099003)(261009223027099003)(11063799006)(5023799004)(56012099006)(261009221227099003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NlpXNTlGZEZUejE5SXhUbURSZUdMUnZLRkhvS2NRN2c1SEVzbmEzeDJUQmpW?=
- =?utf-8?B?UStSZ1Y4Q2NJYnFnZlJUWjVDenc3RmFhUzBYSUtGZGdybnFyVGNsRERoVHRH?=
- =?utf-8?B?dGpDem8vaG5JbXVZUHhFdE4rNjZTbE5DZHk4d25NWlhPS2lQQmF5ME1ScUpa?=
- =?utf-8?B?MG5yc045N0VaUkRhRC9ieEpTd0pLUUdwM01YYjB6Qm1UdEtnN1hPR0hTZmRR?=
- =?utf-8?B?Q090RmNQNTR3cUFYSHVXR2Z3Z0N6QjdyaTVUR0krYStHMEFRcmtFK0tiR2Rz?=
- =?utf-8?B?N1dDclp4b1hHNGY5NktSNk1EMG9WS0dqOXNSS24xZHlWZTl4NUFUNmhiU2N0?=
- =?utf-8?B?MDhrNW9vVWsyd2wwNG80NGloMVhPS1VBR3ZtekVUcnNiU3VubE9aWHUvYVZU?=
- =?utf-8?B?aHNNWVRTN3pPVitkenRMeGFSQjBUckJQSzZVRUZxQlB3ZVJZeVU1aUdNTG11?=
- =?utf-8?B?QWNtZzVlMXEvdXJRYXhiNTRoUU94SkF2T3pyallPT2ZMSm9kVitteVRKY3RU?=
- =?utf-8?B?MDFhTnNUanJSM1lIdW0rYk5JUHZLUm9OZlR4bkJ2RUN0ZE9FVXZzcFBMSW5R?=
- =?utf-8?B?NWtjZUpxc3VDNHR6Vm1ZZ1ByZWgrMkkvaTB1Z05iR081NTg1Y0dGYy9yQTN2?=
- =?utf-8?B?T0tBK2t2aHJIeVRuaUZPT2wzV2J5UlBOdDk1R3o5TGJDUVB0a1BqNm8vMXY0?=
- =?utf-8?B?Y3VqcVNxMERUOVUrWUN0eW1sZXk1VXVIL2xIaHpSUjF0SmlVdVliNXd5bnkw?=
- =?utf-8?B?djZwU21mTUxWR0U4QWNyanNMaDh4ZGRoUFJaNTNvYjcxTm8vNDAvWk1OM0p4?=
- =?utf-8?B?OTA5VDhheFVudnRaSlRhNmVsS012UHViTHpYb1hodER0dzd6MGJ1YktRL2lX?=
- =?utf-8?B?UHNnQWdodmVaNEU0QnB5ZWI2R3VhT3N1UStkMTJwdytNRkhEUTVlWGRwN1oz?=
- =?utf-8?B?RW5XanBGaU5aY3dpYzFNSlN0VWR6b1RZNFdRbUxwVWxXTTVGNk5oVy80Y2VK?=
- =?utf-8?B?M1FTZStEV2xLNkVFd3VIMnZIOXAvRlR5cGpiVXNOU1pKSVlNWnRuNDN2WTR0?=
- =?utf-8?B?L3M3Uk5YNWRQeUpZMm5xb092S25mTEh1ZG1DcWR2L0F5Y3N2blFHemo0MGR6?=
- =?utf-8?B?c2JxVnRJSUtaSTBCcUc0bDFZNnNqL2l0LzFuNHhYSkc0cE5TSDFDNHAxY2or?=
- =?utf-8?B?NTlMQnBENS9CY1VKSkwrb1pXRmdIZmZ5KzlybnBPTUNUZnd5Y3BnMjJvQW1L?=
- =?utf-8?B?Zzk5NGkxQit3Ykt6SGY2VnV3NDZsWW5rVWZuaDNaL1lIYU1FSDhhd2JFbjZ4?=
- =?utf-8?B?Y01jcGl3Y0pnRVRlTFNkbWlMclpBZnlLMTJncWk3U3d0aHJQdXcvN2NVaVp1?=
- =?utf-8?B?TWNmcXgrQ2RtZFlWWjNURlRmUVZleU90dVV3UjlsZklmYWYxQSt6cTJaN1dB?=
- =?utf-8?B?Z01uM2loNXM0NS9IMnQwZ05iK1gxWGowSWMwOVZCVHlEMHlMZStSbGwraWFC?=
- =?utf-8?B?WXV1WDlkb1lwNUk5MGhwbmNVaU9BM1pjakdkRVJ5T2IvZC9CY29nMTFnTHVL?=
- =?utf-8?B?SEQrbU0yWE9xa2VqdTBxUUZuc1RndnRKdUhEYUdTVWN4Mko1SWRDWDh4d0tE?=
- =?utf-8?B?K3gvK1F4MGxqUStULy81Wkc2RXFHVXVoY0piZExEdlpDNWFQbFdnMkloNGdy?=
- =?utf-8?B?WmtpaTR3ZWMzSG5ZSjJKR0dCL3c3Rmt5ZDJvMGp4eE10SGVrTVErNHhkNWxy?=
- =?utf-8?B?Q04wWWQyNjg0bXZrekNFa1FpcndJQ2h3NVJHaDhuamZnQ2wyMEV1U2plYml1?=
- =?utf-8?B?MFl2L1dlUjBacTdaM283bk9iQzkvTTcxREsvVlJqT0V4dWxleThydFZ3MmRx?=
- =?utf-8?B?ZUZWT3hReE4xaXloTmdUSGlML21JRE0ycHRzODNmZjlveWxzZjFOVmFaY3hW?=
- =?utf-8?B?M3E0L1BxVUtkZE1JdXk3Y2x3aVJNaFpHdWs3OW5iYU80cC9NWmhLYy85SmQx?=
- =?utf-8?B?WEx4eTYrbGlrcGgwb3Frby81UkFBaDA2MHFock1FNHZkQ3ZNdGZrSWhFNkQx?=
- =?utf-8?B?bmpRZEVCL1BpK2t3bURkeEdDek9zd25RQS9wdDRTSU90c0tLbFBzT1RpOUk1?=
- =?utf-8?B?UVU2ckdwL081U3Q1a1lRVzhaRHIwVEtUc1VyVDVaOEVEQzY3aTdjWlZaVU8w?=
- =?utf-8?B?eHZHUy9tN3YrY0NteklpRVNoMHhYZkM3YndsemRWSkhDS2QrSkp2OTMwZTNB?=
- =?utf-8?B?WUpiYjZ1Qkg4VzJGWDBncVF6UmtkMXJjTzVvank1a2pMK29IMlV3UHQwOWtr?=
- =?utf-8?Q?40rDquxuyoa/3CjNoN?=
+	=?utf-8?B?Z2R0ODJEWDFoeWpqbGg1TjdXQURhbU12cHBXYytSQnRaMEFFcTZuOUhqa1Ry?=
+ =?utf-8?B?MUZ3VmNGS2lzdHNPR3NSS2VhenJJWlBhMU5WTUFnam5oTjRSSVVKYml0QnBp?=
+ =?utf-8?B?THI1R2Q0UkNrdjdqbEg5bmVGdUdockNrUVNuZFBkNGIvR1hQelJ5MTdmWi92?=
+ =?utf-8?B?a0RCeW44TmI3VE9GTnIrdTJUK3lWWFVGY2IzSml2alNxSEVLazdkcTk4d1Q5?=
+ =?utf-8?B?Z0kyanJKV0xOYUtEalVXRjVVUXdZbk1CcDAwRThNeURtNUZKdmpVNHBLSzdp?=
+ =?utf-8?B?WFp1MmtPMncxSkNsN0V4S3g5SitpS0pNK2ZQWkdZTnFuWjFWL0lzanRRdjlI?=
+ =?utf-8?B?b3pYQmI4RVAySDA4STFCaG4yZ2VQRThMT0MrZjBSREtMS1hrajhRUHNSd1RK?=
+ =?utf-8?B?eDJ4ZzJaTncxV3BtTXA3QVBaeGtkZlc3NnlySUhBSXhJanRNRkhZRGZJNVVG?=
+ =?utf-8?B?YTFPZ0ZNS0s3VzJFaUlrR1RvVVNVTStGZzZUVEJWWWFCTkRIRnpWd3lCRmhQ?=
+ =?utf-8?B?Y0JXM0E2OURWdzYrbVc3d2ZlSHNwc0Q4SWJZamxQL0k4ZzB3R0sxQTF4NGNw?=
+ =?utf-8?B?V3gxSHdBVm5ZOUxPNk9RRS91ZE5pMkJFK0ZTd0ZnUCtlWHRUbkxrRFdOMGNS?=
+ =?utf-8?B?RzVjTnJObVA1YXg5dXFsWTJwREVtdW1mZ2ZMb2QrajJoc0Yva2lJU0xDVXVa?=
+ =?utf-8?B?L2pQSDhvcSs2UnlLK0krYVQzSjlpY2tVclFLVEhLTlZSaHRaVVhOV2Q4djNz?=
+ =?utf-8?B?NGJIakl6L2ExZzJlNnZaZ2dKdUIzbmZiVG1TSS9BbkVUUUk3SGpHSkJueHEz?=
+ =?utf-8?B?UUVweW8wZ2g1OHZOWkFBc3RTZEp0Y2NXd21KMVpDdysyYkJIa2Y1MUhpTHFC?=
+ =?utf-8?B?TXNTdml4dHVZcVdMT2JQd0gvRFJ3eFpFcUZGU1FZcS9NKzJHd2FkVUFRTFJu?=
+ =?utf-8?B?eGJDNVlXZVk5dkVQYUo1b2J6cjMxcVRJWU5ONVl2cU1CeWpDZWhEZm9BNVFl?=
+ =?utf-8?B?MVJuZ0NxZDBQa0FLalJYeUorOUJOeDlYcUdIamtkRGc5dmo4WVp0d05oQTMw?=
+ =?utf-8?B?TUsxam1UWldPZG92aWdIcXNZcE5aLzBBMXBlOGhxc09yUkUwN1BLNHg0cTlZ?=
+ =?utf-8?B?SzNCNGxoSk5uYkdza0M4bzhYTG80NU1IT0w0WWwzUy93S1c0eVg3MWVTMmlw?=
+ =?utf-8?B?bWMzTzJPdXQ4NmpTbjN2d0ZsUlBmelF0WjBBS096aHV0ODNhd1hyL0xUWmxM?=
+ =?utf-8?B?aUkzSjFtSTJKZ3k1Q2RCY1g3aUsrblQ5OXpTUzZ2REViUCt2MTVYQzNIcFdr?=
+ =?utf-8?B?SWdxYWIrVG93d3FhRC96QjRLdDdrdENTQTVWblRUanQ5cVFUbWFmYXlsekRy?=
+ =?utf-8?B?NXNaOUd2SEZ0K3ArKy9PTHJ3SEh6N3dqaU1US3hqR2h3bmZTYWxValJZbFll?=
+ =?utf-8?B?eUx1MVRMekpRK0dueTJsd2dxbHdiRlIvK2lKRHRsR1FKQm9FVVVMVXZVQlBu?=
+ =?utf-8?B?cE1hZkRRcFo3aGRGeTBKcUZzR1RlbXVqL2UwcGQ1N0FsdjRBSXZ4K2ttRDdW?=
+ =?utf-8?B?N3RRZG00c2FseXFMNmFhNzBBRnJodE9ub3NOVko0MXBSdUx5cjBGcDdNcFZD?=
+ =?utf-8?B?bmpvb2xSQWt0THhKam05NElvaGJ4QU9GdG1yb3RmWUk1YmNJRkMxbkRZV2N6?=
+ =?utf-8?B?RFZibDh1SmYyVlp0c2NqSXhhcXFCQVJHd29MQzhPZW9uUWUyTlJLdkR5Zjgv?=
+ =?utf-8?B?Tk1hc290bVNCQ1U1NkpOVjVNNWF4NEpuVUZVNzU5QlJYM2V5VVErVUREU24r?=
+ =?utf-8?B?MFhwd3JlNkVybVA5b2tXK3lGRzFXa2xSd3Brdk5BWFRDMHhNd2g4RVFCdjNu?=
+ =?utf-8?B?LytLNEF5dFk2WVowMTVIcWd4VlJ4bS9QL0lQYTAwNUFKNTV4SEJjY1JrVUJF?=
+ =?utf-8?B?QThiNnpDM1JrY2hXOFdRZ2l2Y2ZjQzdOVTJhdkNocUY2dmNRZTRISCt5VHEw?=
+ =?utf-8?B?UXhBUWN4WjNIZzN6VnJuaDVpMzZaclUrN2htL1FUZ3VFdTAzQjRCK1pQRGRz?=
+ =?utf-8?B?cmpDZk10VVJjalFhUHpyRFYzVG8vejBXREJ2WmhKdkNZbzZMTUprc0ltVE9X?=
+ =?utf-8?B?T2JGOWYvck9kNlZOL2dWS09QR2hDTDRmWjZoSFpVZGRYZUhNenJIaytId1hE?=
+ =?utf-8?B?SXdYUU9WUW9oR0k3d3Q0SnpVWFQzaEd2cXBjY3ZMOEhwYUcxeUpVMEEyeW8x?=
+ =?utf-8?B?eURoQ082SjNtQlRXbU9kTzB6VDBJbUlIWkdEMWlqdU05RUVUVjlsd2dtRjI2?=
+ =?utf-8?Q?NY/ybjN5fkmiMqE+yo?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 328e86b1-37a0-49ae-d2ec-08df5bc56ed6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19955937-74b1-4027-15c7-08df5bc56ffb
 X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:39:23.7781
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:39:25.6546
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dgvqeCMB99YsgxlHXffKN23/RIxNVrdiaZovP6kzUDoBnppw4llm5fAeZ6QdXjGEzAKFaI5CT+kidxrAOu/IBA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8834
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2CQUjAdzDD1s8rafLq63spPv9mRo3yaLQsLi67rgWN8NoWhTq8zeC4QcUMc+8rn1l323Z6o/cUeFynEJFRUDow==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8940
 
-Probes are a single-stream concept: only one extraction stream can be
-active at a time. sof_probes_compr_startup() passes
-&priv->extractor_stream_tag to ops->startup() and clears the tag when
-that call fails. A second compress open while an extraction is running
-therefore wiped the tag of the active stream, so probe point changes
-through debugfs failed as if no extractor were set up.
+The probe_points and probe_points_remove debugfs writes check
+priv->extractor_stream_tag and then send the points add or remove
+IPC. Nothing orders them against sof_probes_compr_shutdown(), which
+removes all active points, sends the probe deinit IPC and resets the
+tag. A write that runs while the extraction stream is shut down can
+pass the tag check and then send its IPC after the probe has been
+deinitialized, or leave a point connected that shutdown has already
+enumerated and missed.
 
-Check the tag before taking a module reference or calling into the
-host ops, and return -EBUSY if an extraction is already running. The
-running stream keeps its tag and the rejected open has no side effects.
+Add a mutex to struct sof_probes_priv, hold it in shutdown from the
+point removal until the tag is reset, and take it in the points read
+and both debugfs writes. User input and the read buffer are set up
+before the lock is taken, so only the tag check and the IPCs run
+under it.
 
-Fixes: 3dc0d7091778 ("ASoC: SOF: Convert the generic probe support to SOF client")
 Signed-off-by: Ștefan Ghețu <stefan.ghetu@nxp.com>
 Reviewed-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
 Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
 ---
- sound/soc/sof/sof-client-probes.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/soc/sof/sof-client-probes.c | 63 +++++++++++++++++++++----------
+ sound/soc/sof/sof-client-probes.h |  4 ++
+ 2 files changed, 47 insertions(+), 20 deletions(-)
 
 diff --git a/sound/soc/sof/sof-client-probes.c b/sound/soc/sof/sof-client-probes.c
-index b3ae232e578a..9a7be4083758 100644
+index 9a7be4083758..25c001e5e6be 100644
 --- a/sound/soc/sof/sof-client-probes.c
 +++ b/sound/soc/sof/sof-client-probes.c
-@@ -48,6 +48,10 @@ static int sof_probes_compr_startup(struct snd_compr_stream *cstream,
- 	if (sof_client_get_fw_state(cdev) == SOF_FW_CRASHED)
- 		return -ENODEV;
+@@ -78,6 +78,8 @@ static int sof_probes_compr_shutdown(struct snd_compr_stream *cstream,
+ 	size_t num_desc;
+ 	int i, ret;
  
-+	/* only one probe extraction stream is supported at a time */
-+	if (priv->extractor_stream_tag != SOF_PROBES_INVALID_NODE_ID)
-+		return -EBUSY;
++	mutex_lock(&priv->lock);
 +
- 	ret = sof_client_core_module_get(cdev);
- 	if (ret)
+ 	/* disconnect all probe points */
+ 	ret = ipc->points_info(cdev, &desc, &num_desc,
+ 			       PROBES_INFO_ACTIVE_PROBES);
+@@ -94,14 +96,16 @@ static int sof_probes_compr_shutdown(struct snd_compr_stream *cstream,
+ 	ret = ipc->deinit(cdev);
+ 	if (ret < 0)
+ 		dev_err(dai->dev, "Failed to deinit probe: %d\n", ret);
++	/* the host ring may still be written by firmware if deinit failed */
++	priv->teardown_failed = ret < 0;
+ 
+ 	priv->extractor_stream_tag = SOF_PROBES_INVALID_NODE_ID;
++	mutex_unlock(&priv->lock);
++
+ 	snd_compr_free_pages(cstream);
+ 
+ 	ret = ops->shutdown(cdev, cstream, dai);
+-
+ 	sof_client_core_module_put(cdev);
+-
+ 	return ret;
+ }
+ 
+@@ -217,15 +221,18 @@ static ssize_t sof_probes_dfs_points_read(struct file *file, char __user *to,
+ 	char *buf;
+ 	int i, ret;
+ 
+-	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
+-		dev_warn(dev, "no extractor stream running\n");
+-		return -ENOENT;
+-	}
+-
+ 	buf = kzalloc(PAGE_SIZE, GFP_KERNEL);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
++	mutex_lock(&priv->lock);
++
++	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
++		dev_warn(dev, "no extractor stream running\n");
++		ret = -ENOENT;
++		goto exit;
++	}
++
+ 	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret < 0 && ret != -EACCES) {
+ 		dev_err_ratelimited(dev, "debugfs read failed to resume %d\n", ret);
+@@ -265,6 +272,7 @@ static ssize_t sof_probes_dfs_points_read(struct file *file, char __user *to,
+ 	pm_runtime_put_autosuspend(dev);
+ 
+ exit:
++	mutex_unlock(&priv->lock);
+ 	kfree(buf);
+ 	return ret;
+ }
+@@ -298,11 +306,6 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
+ 	size_t bytes;
+ 	int ret;
+ 
+-	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
+-		dev_warn(dev, "no extractor stream running\n");
+-		return -ENOENT;
+-	}
+-
+ 	ret = parse_int_array_user(from, count, (int **)&array);
+ 	if (ret < 0)
  		return ret;
-
-base-commit: c7f890799354846c62f217fbd8bee6d9a4d6677a
+@@ -316,10 +319,18 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
+ 
+ 	desc = (struct sof_probe_point_desc *)&array[1];
+ 
++	mutex_lock(&priv->lock);
++
++	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
++		dev_warn(dev, "no extractor stream running\n");
++		ret = -ENOENT;
++		goto unlock;
++	}
++
+ 	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret < 0 && ret != -EACCES) {
+ 		dev_err_ratelimited(dev, "debugfs write failed to resume %d\n", ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	ret = sof_client_boot_dsp(cdev);
+@@ -330,6 +341,9 @@ sof_probes_dfs_points_write(struct file *file, const char __user *from,
+ 	}
+ 
+ 	pm_runtime_put_autosuspend(dev);
++
++unlock:
++	mutex_unlock(&priv->lock);
+ exit:
+ 	kfree(array);
+ 	return ret;
+@@ -363,19 +377,22 @@ sof_probes_dfs_points_remove_write(struct file *file, const char __user *from,
+ 	int ret;
+ 	u32 *array;
+ 
+-	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
+-		dev_warn(dev, "no extractor stream running\n");
+-		return -ENOENT;
+-	}
+-
+ 	ret = parse_int_array_user(from, count, (int **)&array);
+ 	if (ret < 0)
+ 		return ret;
+ 
++	mutex_lock(&priv->lock);
++
++	if (priv->extractor_stream_tag == SOF_PROBES_INVALID_NODE_ID) {
++		dev_warn(dev, "no extractor stream running\n");
++		ret = -ENOENT;
++		goto unlock;
++	}
++
+ 	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret < 0) {
+ 		dev_err_ratelimited(dev, "debugfs write failed to resume %d\n", ret);
+-		goto exit;
++		goto unlock;
+ 	}
+ 
+ 	ret = sof_client_boot_dsp(cdev);
+@@ -386,7 +403,9 @@ sof_probes_dfs_points_remove_write(struct file *file, const char __user *from,
+ 	}
+ 
+ 	pm_runtime_put_autosuspend(dev);
+-exit:
++
++unlock:
++	mutex_unlock(&priv->lock);
+ 	kfree(array);
+ 	return ret;
+ }
+@@ -465,6 +484,10 @@ static int sof_probes_client_probe(struct auxiliary_device *auxdev,
+ 
+ 	priv->host_ops = ops;
+ 
++	ret = devm_mutex_init(dev, &priv->lock);
++	if (ret)
++		return ret;
++
+ 	switch (sof_client_get_ipc_type(cdev)) {
+ #ifdef CONFIG_SND_SOC_SOF_IPC4
+ 	case SOF_IPC_TYPE_4:
+diff --git a/sound/soc/sof/sof-client-probes.h b/sound/soc/sof/sof-client-probes.h
+index 47d0582b8eb8..66469d4fff56 100644
+--- a/sound/soc/sof/sof-client-probes.h
++++ b/sound/soc/sof/sof-client-probes.h
+@@ -61,7 +61,11 @@ extern const struct sof_probes_ipc_ops ipc4_probe_ops;
+ struct sof_probes_priv {
+ 	struct dentry *dfs_points;
+ 	struct dentry *dfs_points_remove;
++	/* serializes probe point changes from debugfs with stream shutdown */
++	struct mutex lock;
+ 	u32 extractor_stream_tag;
++	/* set when PROBE_DEINIT failed: the DSP may still write the host ring */
++	bool teardown_failed;
+ 	struct snd_soc_card card;
+ 	void *ipc_priv;
+ 
 -- 
 2.53.0
 
