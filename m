@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429820;
-	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
-	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
-	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
-	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
-	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
+	t=1797429824;
+	b=LuJQgWNNFGPvpdseZaqcFGZVUxUMrhCvhcQqzhi/XDFZVSUIq/rgXb26poi4iBYdh9hd
+	 JJqW56PEfmZCa8wx0HFBpMiElVQXpgni+5P0+3DCI83Dx5xDk4qfC4cLpILDVIrvWxcX2
+	 U9KLslfFen7tfXZ3JzBl5VIry8/ijy8Qt2fLDbxWOp88ESOsQoVbn3AcxjxBeDblt4rIR
+	 IrwS8JwZsFp5GGvxq1YultzrZ84d26Mp6zbeVQw0aNqD7S4roERMhvjFe2R5abY+WO7Zd
+	 OhfJPMybFrC/KXX6ll1k/NQ3pMeuQs/yz7nAq/WjZSYkPk7soLWFYUKdQvusRdJ0R1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
-	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
-	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
-	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
-	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429824;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
+	b=qPLiEtUJepRSws0zvvKIkvtB4s91VbaMrxCbC1fA1k02sDGLN5xZbM7T9V5VVwg7Pxv0
+	 RY8bteWGrocxbjiqkdpi6IbUt4LxfmkkdlDWcxMSRh1pyMsGK8vwPmGkx9KCGRnj+347b
+	 TdmOpL3sbr04VQ+tdiRGNZACQmCBCxCUvyqtdI8PJcEc8ucwPq8ZWwb4vVJERodnJKfS/
+	 /caa4oupAFRCMKFse4/ornz/bYEyffJ1gXkTsAbfdITuVDrIhT3DEqwUWn4i2PUz5ylWl
+	 bogGPaFO4xITmIJQTS+1Jmujp2LGPz/YltAXtC9kVoQ/8Y6Ct/w44QSo496reubPI7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="euW1D/f9";
+	arc=none smtp.remote-ip=109.224.244.31
+Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
-	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6DC606A69E
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6DC606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
-	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429820;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
-	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
-	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
-	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
-	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
-	 YHjAXUPPNiZig==
-Date: Wed, 16 Dec 2026 16:03:35 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <20261216140335.GJ32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
- <axZqQY8bMV_-exyY@hovoldconsulting.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=euW1D/f9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797429811; x=1797689011;
+	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=euW1D/f9mB9icMQD1RnZDcvB6JMrWtfFbk/rSfbHMFgFp+1D74hcLsrJtBtJQ32VV
+	 TsRQUCcA7M/MpvJgrjHucuPWtXjUNwg+n0WCByle6wZybUd6Vd53364JJ6GbOuvNjc
+	 3b25Swo27YrYbed1mTDCbVVGrt4afUTXBN57v+AcKkaYtrvpDzsletY4LVN1kNcpb3
+	 hLzbGrk77KKcufwNTL455x2LVYQVGqlM8d4D6hu0t4zfTT4KkpgZKRSjdjJSPHFLEs
+	 gx5lW5KNZUtsIg9IEzlhjvkEQAwxwvG3EySuyv3P/rMK/fB6U4ecSfM9AmK2yV6gTt
+	 s6sGYWtrea55g==
+Date: Wed, 16 Dec 2026 14:03:25 +0000
+To: Jaroslav Kysela <perex@perex.cz>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>, Dmitry Osipenko <digetx@gmail.com>
+Subject: [PATCH] ALSA: hda/tegra: Disable clocks when reset deassertion fails
+Message-ID: <V7R_Z9xtc0-D6w4Wq6qi_UnNev_l9tRD8C0QiDmFDOvVD4CSL9laqDXf8jseUrhMquHI-dkcR8BVbh8LPz6vruoeaVEdIXYgkxiuEuxL1rg=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 58bc9463cd5e658cd23fb8e945391a926cc3e79e
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,82 +61,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
-> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > The USB-serial core allocates each USB driver on behalf of its serial
-> > module, which deregisters and frees it during module exit. Registering
-> > through usb_register() instead identifies the USB-serial core as its
-> > owner, so a module reference does not retain the driver's allocation.
-> 
-> The change itself is fine (and restores the original intent) but there's
-> no mention of this patch in the change log and not clear from this
-> commit message why you want to fix it now (e.g. as nothing takes a
-> module reference until later in this series).
+Tegra HDA runtime resume enables the bulk clocks before deasserting reset.
+If reset deassertion fails, resume returns with the clocks still enabled.
 
-The series is structured as follows: it begins with fixes needed to ensure the
-remaining patches are error-free. This is why they are grouped together.
+Disable the bulk clocks on that error path before returning the original
+error. A QEMU KUnit test injects reset failure and checks the clock count.
 
-> 
-> Note that this will also affect the async_probe module parameter which
-> will now control both the USB driver and the USB serial driver.
-> 
-> Also it seems most of the findings in this series are LLM-assisted but I
-> couldn't find any mention of how you used LLMs or links to Sashiko
-> reports etc.
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-sashiko.dev, which runs gemini AI, is full of these reports.
-v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
-v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
-v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
-v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+Fixes: 87f0e46e7559 ("ALSA: hda/tegra: Reset hardware")
 
-In addition, I used local version of sashiko with two models: sol and opus-1m.
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ sound/hda/controllers/tegra.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> 
-> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> > Keep the module name separate from the USB driver name so built-in drivers
-> > also link to the correct module.
-> > 
-> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >  drivers/usb/serial/usb-serial.c | 4 +++-
-> >  include/linux/usb/serial.h      | 4 +++-
-> >  2 files changed, 6 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-> > index 4a19621f08ba..ccbd0875339a 100644
-> > --- a/drivers/usb/serial/usb-serial.c
-> > +++ b/drivers/usb/serial/usb-serial.c
-> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-> >   * @owner: owning module
-> >   * @name: name of the usb_driver for this set of @serial_drivers
-> > + * @mod_name: name of the module containing the serial drivers
-> >   * @id_table: list of all devices this @serial_drivers set binds to
-> >   *
-> >   * Registers all the drivers in the @serial_drivers array, and dynamically
-> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   */
-> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
-> >  				  struct module *owner, const char *name,
-> > +				  const char *mod_name,
-> 
-> Please keep owner and mod_name together here.
+diff --git a/sound/hda/controllers/tegra.c b/sound/hda/controllers/tegra.c
+index a765307c08f958058ae2e3178fe92a5a419e583f..78cad9f814503cfaae17e83574f=
+b440355cf8368 100644
+--- a/sound/hda/controllers/tegra.c
++++ b/sound/hda/controllers/tegra.c
+@@ -202,8 +202,10 @@ static int hda_tegra_runtime_resume(struct device *dev=
+)
+ =09=09usleep_range(10, 100);
+=20
+ =09=09rc =3D reset_control_bulk_deassert(hda->nresets, hda->resets);
+-=09=09if (rc)
++=09=09if (rc) {
++=09=09=09clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
+ =09=09=09return rc;
++=09=09}
+ =09}
+=20
+ =09return 0;
 
-No problem.
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
 
-Thanks
 
-> 
-> >  				  const struct usb_device_id *id_table)
-> >  {
-> >  	int rc;
-> 
-> Johan
