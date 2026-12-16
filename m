@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395577;
-	b=bnEXgPGW72c4Zd/bxMYhPYYoYfqWyxIFpyr0eFu24CplkS+YIjNkG3r0Jw7dNqyKoAIz
-	 PBT1zrF7UjNfGHgxyEZQhcLECUCGiEzSg5cFvps1mZ5bXUXTlApcEm86M1kyNBsXa53v0
-	 9+Ydl4ztrB8wxPHhAQsq1G775eUIeoi27Au8ub8hnwyXwMdkdbr1WQ+8n/7mP3VUsNTUj
-	 D5OyhZf9nrYOFX8+Jzp5E1WQ46RtKDLPP4/uV3uoQy45YXjsuFpPhPhCPWgskIywYKrIJ
-	 ykPm3FKAXCbc4TpfhwVlcwZG0Ib+4PpRLBOB5F7xjEqkMXtIapZweAytTg8K9HVHI9w==
+	t=1797395582;
+	b=y5hzncbOkN5ZjaALmstxuif0tDjsoSgzsZBr6MHZCipLVmWrf+sRaPMcjVOwxzv/6qjp
+	 bmfAf1bHr1L3NwVg7OyBzyT4i0OjclJQ0TgEnUXxVaAOSKywEAnX+lbT7chChSmDa21sy
+	 Loy3+KyA4PlxiC18Wce4IwXzmlSPWcH5nU6RjYuukz+HNm2u7F0VLeWvcJMqwVAVRVz9n
+	 vuFSrAZKdOcq/zj9zpAj0fgYS0g8rr7+nBZ3nx0ody7kDkKsvBXuZJfHWDh3Fk+5EVTU1
+	 KPmN77C0hbBixejv+WqFp8FRL9jAg+8nxdhO9P8TM4l0P8A0IWJXm8iUrIFmiuMG4HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395582;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j9UKasXQq+Wy5wpFaYZKIkbDiJac8Y+iBsqHQ0GJP5A=;
-	b=CAHTGP88tVdsUJNzZkPs5tUFY2/E693xufK1P89PsmH/4vFqTWmrq8T6Ek7EJQse+4MM
-	 eupGXKtsIUQfS1LTdv2iwJyge4Fa1WjQtPPOKrfnlhvFkGVqb9YEH8z5e5YsEpN17gU8u
-	 i8l6I/g+GMznR3Zcd0BTUjZhgUO7WJsjn5bV4ipOzSnoKmZN2XpId2EsiuVUrZ8Y5nVBK
-	 QxM9ilfbqcW7AjfaNic3COe+Nn46gHgvdFYomUpt7uMJqbcylqagsr1HQCVtdWj3eotsC
-	 PfDFd/cWCUIY9Ehke/ZZ0JNPPYtv1yjC9fV0zgAue4DY9CjSmAP62FZeZeGlAhN2KDA==
+	bh=5qZHW34RxQ4c7zOlu1McTsM0ZtGKldhreJUxibxMZp0=;
+	b=s7hW/Q88tpIj8E0KL0iC7K2i1dhpRB3uTem561/7QJkWsrbpBYEgnF7au8PeLJzqmu9B
+	 E4efWUCDnWVNwfjegPUqT83AM4b956hxd5d2strK4MIiiFGJ89gJExYRjsVjAeOuQ1Hja
+	 Rvv1JOrCpjwuDfTqBxmcU9Kkw7ZBHIng8sEP9toNLa6IR7l9/dQaVqgId7H5t3n+pJzhw
+	 HQxEwQnMV0wtNqoTB6H7nMS6SaO0mA4pHFUUgNnZzoWBnvqPIayH8W9TgAxPf3qFHzZgf
+	 ow+z+DBhgITYZHfKfbNDgzzdOFBJps+Lehr5Y9L49LKcg8Cb0bLZRupu5myXPFsvSOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JyZ/iITV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPbPDMQf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2912C606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5A3606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:33:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyZ/iITV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AAA1F01562;
-	Wed, 16 Dec 2026 04:32:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPbPDMQf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1B21F01562;
+	Wed, 16 Dec 2026 04:33:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395576;
-	bh=j9UKasXQq+Wy5wpFaYZKIkbDiJac8Y+iBsqHQ0GJP5A=;
+	s=k20260515; t=1797395582;
+	bh=5qZHW34RxQ4c7zOlu1McTsM0ZtGKldhreJUxibxMZp0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JyZ/iITVyGgx51pSricyHTrFQ5btOl0Uj2dh576wuv+f7g6HLuJ89XGSxImUkSC0S
-	 Ia+t/HS2ZS83BIAVqSnegud/keiwG7w9lFOTJl/d0stiT3KDko55k6gOOssYgOmTrR
-	 jytowKfhU9TrupRWgWemnozgK94sbn11zm9sCFdvJbe9jS78E/PgI5UsUnc9SGTEUV
-	 xLTAxVKnpuOmv+oyTe9TUYToAYofJYSjXKdkziuj+CF+FAedpW11DV9+1spdK79ky9
-	 iZUWMAk6x4qQW8oWkt0JrhEHzrWe910cfm+ZJkvEEgYwYq0wv70qZW0RJMI47PW0Lu
-	 KnouKjFMcy40w==
-Message-ID: <sashiko-outbox-272075@kernel.org>
+	b=jPbPDMQfpN14MBS4kwZGAcDWDAItouCIbJT47bzLkTIoFLC/bCAZaN5B/BJwzdoUC
+	 tCrJKRng65xqoaG0YumigKceLEPDs50pOMGU7/OCA3CMtvs1ILaMqBZXunxBPniQ7t
+	 4q8vamvdlewJ46IVX8Z2Pqhxlw4SmTX1el0JubP1mRrM3i0nJD2aNJxEa3eWAnDQOV
+	 tz0VinX1GOpjXw8pSTlIPuu+N3uUaGC/+MCh2xsmfqM4UqKpJPA1VnC7FuGLib6V8y
+	 RRL8HCyDQiiOUil1Vjr1mHWwif8qe4QgIP5VwyilxAwbqjsQqqyPayy7f24wywY1bG
+	 6wSdO6VvF0jaQ==
+Message-ID: <sashiko-outbox-272076@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 18/26] ASoC: soc-card: add
- snd_soc_card_driver_of_parse_audio_routing()
+Subject: Re: [PATCH 02/26] ASoC: soc-card: add soc_card_{to/from}_member()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <875wwtzwg3.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87sdzxzwj3.wl-kuninori.morimoto.gx@renesas.com>
 References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
- <875wwtzwg3.wl-kuninori.morimoto.gx@renesas.com>
+ <87sdzxzwj3.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,101 +60,75 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:32:56 +0000
+Date: Wed, 16 Dec 2026 04:33:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: soc-card: snd_soc_card_driver_of_parse_audio_routing()
-  duplicates code
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ASoC: soc-card: exports private unbound_list and core-internal
+  list accessors
+- [Low] ASoC: soc-card: wrong source file in SOC_CARD_LIST_DEFINE
+  comment
 --
 
-commit e339f3f887a2d54131f1faf8445e602964ff5a28
+commit b127926245162a75acfd1f4b8722881d926d9fc2
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: add snd_soc_card_driver_of_parse_audio_routing()
+ASoC: soc-card: add soc_card_{to/from}_member()
 
-This commit adds snd_soc_card_driver_of_parse_audio_routing() to parse
-audio routing from Device Tree into struct snd_soc_card_driver instead of
-struct snd_soc_card, and marks snd_soc_card_of_parse_audio_routing() for
-future removal.
+This commit adds macro-generated list_head accessor functions for struct
+snd_soc_card members in preparation for encapsulating the struct.
 
-> diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index ee3d3464beafc..92c5d7329007b 100644
-> --- a/sound/soc/soc-card.c
-> +++ b/sound/soc/soc-card.c
-> @@ -1792,6 +1792,54 @@ int snd_soc_card_of_parse_pin_switches(struct snd_=
-soc_card *card, const char *pr
->  }
->  EXPORT_SYMBOL_GPL(snd_soc_card_of_parse_pin_switches);
+> diff --git a/include/sound/soc-card.h b/include/sound/soc-card.h
+> index c8d0cacbee731..5f31b33dba5ed 100644
+> --- a/include/sound/soc-card.h
+> +++ b/include/sound/soc-card.h
+> @@ -97,6 +97,24 @@ void snd_soc_card_set_priv(struct snd_soc_card *card, =
+void *data);
+>  struct snd_soc_pcm_runtime *snd_soc_card_to_rtd(struct snd_soc_card *car=
+d,
+>  						 struct snd_soc_dai_link *dai_link);
 > =20
-> +int snd_soc_card_driver_of_parse_audio_routing(struct device *dev,
-> +					       struct snd_soc_card_driver *card_driver,
-> +					       const char *propname)
-> +{
-> +	struct device_node *np =3D dev->of_node;
-> +	int num_routes;
-> +	struct snd_soc_dapm_route *routes;
-> +	int i;
+> +#define SOC_CARD_LIST_DEFINE(member) \
+> +struct list_head *snd_soc_card_to_##member##_list(struct snd_soc_card *c=
+ard); \
+> +struct snd_soc_card *snd_soc_card_from_##member##_list(struct list_head =
+*list)
 > +
-> +	num_routes =3D of_property_count_strings(np, propname);
-> +	if (num_routes < 0 || num_routes & 1) {
-> +		dev_err(dev, "ASoC: Property '%s' does not exist or its length is not =
-even\n",
-> +			propname);
-> +		return -EINVAL;
-> +	}
-> +	num_routes /=3D 2;
+> +#define SOC_CARD_LIST_HEAD_DEFINE(member) \
+> +struct list_head *snd_soc_card_to_##member##_list_head(struct snd_soc_ca=
+rd *card)
 > +
-> +	routes =3D devm_kzalloc_objs(dev, *routes, num_routes);
-> +	if (!routes) {
-> +		dev_err(dev, "ASoC: Could not allocate DAPM route table\n");
-> +		return -ENOMEM;
-> +	}
-> +
-> +	for (i =3D 0; i < num_routes; i++) {
-> +		int ret =3D of_property_read_string_index(np, propname,
-> +							2 * i, &routes[i].sink);
-> +		if (ret) {
-> +			dev_err(dev, "ASoC: Property '%s' index %d could not be read: %d\n",
-> +				propname, 2 * i, ret);
-> +			return -EINVAL;
-> +		}
-> +		ret =3D of_property_read_string_index(np, propname,
-> +						    (2 * i) + 1, &routes[i].source);
-> +		if (ret) {
-> +			dev_err(dev, "ASoC: Property '%s' index %d could not be read: %d\n",
-> +				propname, (2 * i) + 1, ret);
-> +			return -EINVAL;
-> +		}
-> +	}
-> +
-> +	card_driver->of_dapm_routes	=3D routes;
-> +	card_driver->num_of_dapm_routes	=3D num_routes;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(snd_soc_card_driver_of_parse_audio_routing);
-> +
-> +/* REMOVE ME */
->  int snd_soc_card_of_parse_audio_routing(struct snd_soc_card *card, const=
- char *propname)
->  {
->  	struct device_node *np =3D card->dev->of_node;
+> +/* see with SOC_CARD_LIST_ENTRY() in soc-component.c */
 
 [Severity: Low]
-Can snd_soc_card_driver_of_parse_audio_routing() and
-snd_soc_card_of_parse_audio_routing() share a common static helper instead
-of duplicating the parsing logic?
+This comment refers to soc-component.c, but SOC_CARD_LIST_ENTRY() is
+defined in soc-card.c.
 
-The two functions are identical apart from taking dev instead of card->dev
-and storing the result in card_driver rather than card.  Although
-snd_soc_card_of_parse_audio_routing() is marked for removal, it remains in
-use by unmigrated callers, so keeping two copies risks future fixes
-diverging between them.
+> +SOC_CARD_LIST_DEFINE(unbound);
+> +
+> +SOC_CARD_LIST_HEAD_DEFINE(rtd);
+> +SOC_CARD_LIST_HEAD_DEFINE(aux);
+> +SOC_CARD_LIST_HEAD_DEFINE(component);
+> +SOC_CARD_LIST_HEAD_DEFINE(widget);
+> +SOC_CARD_LIST_HEAD_DEFINE(path);
+> +SOC_CARD_LIST_HEAD_DEFINE(dapm);
+> +SOC_CARD_LIST_HEAD_DEFINE(dapm_dirty);
 
-A static helper taking dev, propname, and output pointers for routes and
-num_routes would let both functions share one implementation.
+[Severity: Low]
+Do unbound_list, path_list_head, dapm_list_head, and dapm_dirty_list_head
+need public declarations in soc-card.h and EXPORT_SYMBOL_GPL exports in
+soc-card.c?
+
+unbound_list_head is file-static in soc-card.c and card->unbound_list is
+only used there, so snd_soc_card_to_unbound_list() and
+snd_soc_card_from_unbound_list() have no external callers and can be
+dropped.
+
+path_list_head, dapm_list_head, and dapm_dirty_list_head are only used
+within snd-soc-core (soc-card.c and soc-dapm.c), so keeping their
+accessors in sound/soc/soc-internal.h without EXPORT_SYMBOL_GPL would
+avoid exposing core-internal lists to drivers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87v74tzwjs.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D18
+ori.morimoto.gx@renesas.com?part=3D2
