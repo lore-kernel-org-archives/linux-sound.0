@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430353;
-	b=hg4GG50tKxgKinPqqCVi0cTcrwtqRH+zxo1xCusO8l4Er+QzZvMNWQEZIaEFg31mjRKg
-	 xz9z4XoiK6gg1EvZMCCDNmv47yslzGYFpoiTJInXi2HSFtMZ1KAHdlnNPmqCGVFD7HC08
-	 s4IMRvaQthCXFLJ82frGir95Fu/nEeTUf8TUYXnAJBqAM32xr3mry+HYmy5ncBH+KCVjT
-	 MmV76JmPQ5c/atvuxJi22pWUsmqlEHhglaUSUzQXo6j4/YhZ/fGOxPDm6mVr/Y5q7oOlo
-	 hiE/brXRm/82ij1jj4WcL8soiIRIuGQBoQIXQee6eCuschW7bEnbX6pHuLeKNDHhQIg==
+	t=1797430367;
+	b=uINfRhk1L0L/MI4kKBld/0Gmrs1N0Zj+FiAkBXHsRN0xwZDoXnK1NietV6pPtTWVkNJt
+	 gKIxL0rZhRvjgXqciFOsLywedPuhk6N2uoefMrpN4KtOili44qy6QWW1OT8sG5WlZmRqX
+	 zgdwNMpaEW5ACLCZtzWdaMQj7tTXm00X1yx0a9hrpWNuz4bgrMaEc9oZAr/Jr9Hr5eJB7
+	 dq1ikVsqWxeIrWNRfTdZe0Oa271Kgc8ZupRSabj2akm7QhdMn72GuJ2ijU+48E4Usjw+o
+	 i7tygUIZfdtK8cvt85lAqfhMnmU8dp/Mrf/9mAILwve5naA53xM5pEg5WX7+MRV01vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430353;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7XNvTZGZWD1GLAIarL52ea5NJcKeN8mOexRydULc/BA=;
-	b=oEhTv2mberp3dzLPqBcWcpR5ls7ibBdE9lkUrcn2WjfAdC2VIf6WlUS51RqgGb+9ayIF
-	 IUSXdM7rxqxk6EoUyYTvzT0mCGU6iDVnLl0DlsjHIgClY7ntQZu1nyEmPpw7AzpdZlZ2+
-	 pRWZNyNExBKpKgpYhsPqJfQ1XZiNfPBW50RzccySFrnLx4VAhoQ773688tV2to4UrDgB6
-	 RDRDio6ySpwsiv/EPprSwvz352oa6T52dB61pdjYP6Zz+IEukCLe4P+RRGmwXQ3fqtLb9
-	 kh+ibskCw+zPLW3cLQh/7Nouz9oWGP0EJ1bxZSul+XPj03pp8HwNiqMYA1Fwo+QV+1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430367;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6jMiGbfjiFLvlXGIbNV8h5Q6gvkLjhwAOqppg76+OZo=;
+	b=yzIy+TtQ8M9RIn/sf9dBeiboMQNzt37yf19uUCcgyaOQTfesIsMhbEcWB+umLfCrFme4
+	 AaoFEjDnvCPIzo6HxJxtW7VZ8RZwFUswKKtPrTAQb4SDNL33z9NNkehJ9ykOA+KV7NB2K
+	 jkG22OYQf2/PnZqo0tSzmJ7hViOeXco3gRT8/vggrXFawwVDawRTWt4B40EQvlNKooTIa
+	 A/jiz6CIBrbLeEbJCGOdEkwADTpRfj25ah2E64xeImuC/7Dki90O/EMPnIDocilY8cfvK
+	 QmoFRng8Fe+fSLN3iHJPFsFPXVtHStvf2BU4d5gKiAESOU+P8umLvhlghOYIvs+YKZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=t78ShjTd;
-	arc=none smtp.remote-ip=109.224.244.31
-Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqTMjils;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73666606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73666606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C648D606A32F
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=t78ShjTd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797430340; x=1797689540;
-	bh=7XNvTZGZWD1GLAIarL52ea5NJcKeN8mOexRydULc/BA=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=t78ShjTdPBYUDlWJ+A4EVVAqyIxxlFpBjaz4WoxSawYjrR4XdDK7atcrfkUjILLeZ
-	 qm3gwijmr6yvLEl2B4fBoQgH7TOrOB1vbpvo6hsHjMtNMxqMYZAoHZwprs3img1cCz
-	 awEXzvxuSapsFbMU2DiTdkfxBiei5G16hH0AFu9NjQ8DLKcwnVVSr6P4i1zilJmy8k
-	 y4ozesqJvCH/5OwdgXdoHghjW2bHnX3PDUcLBoACH8SbXVxVWsCLlxxVqgS0hK7Lml
-	 qEpBq/ymqT3FCnuF4MnmQo+KTnQUTUBPxkYpnKfxL2W28XoXhkd6L5s/M9q8D/dMwq
-	 i4+0L++7Ae/Aw==
-Date: Wed, 16 Dec 2026 14:02:07 +0000
-To: Cezary Rojewski <cezary.rojewski@intel.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Liam Girdwood <liam.r.girdwood@linux.intel.com>, Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, Bard Liao <yung-chuan.liao@linux.intel.com>, Kai Vehmanen <kai.vehmanen@linux.intel.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, Xun Zhang <xun2.zhang@intel.com>
-Subject: [PATCH] ASoC: Intel: sof_rt5682: Disable legacy MCLK on probe failure and removal
-Message-ID: <IFJBvVwthSD2duJ4uESlYUmf7s3AEO2KDPy4zorlQUsQi53N93G0N9Z_6LP2i5FOfe3vHXXBqedeSvjH8AVv4sYEfO6U7gxKoWZ39RNlchc=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 6ba4131643c9449605abd44bcc8636938996a142
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqTMjils
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ECCA1F01565;
+	Wed, 16 Dec 2026 14:12:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430367;
+	bh=6jMiGbfjiFLvlXGIbNV8h5Q6gvkLjhwAOqppg76+OZo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NqTMjilsDSEys/N0+hA3PjtVABLFXfUbolFdzgYttIjltZDTmaIisTh5exYo5tvoD
+	 RCB/zbEc6HQ3Q9QYBsz8aFZDncRhDliG3zrXI1DYSN7SUxtnzgVtkRXIi4Rz/CTOgR
+	 jhNq/dW3oLLhj1FaFu+VWE/zHOv2Y2Gwoix2D4gcPCtlCri2TaG+OhdtYPWHeKa79T
+	 etQYTLrbBcFbNWp6vyjsJQcwbKbVq1wGRgInKO2aE03c2l5usIgbeFLECdEbQS5OuD
+	 svy9OstCCMmwJFD1RZSlUQ/ioG4k+rK3hHG4aNuU2IItq5sLd9R7PoZcJxZygCgxX/
+	 /OCNBRYWYoJOQ==
+Message-ID: <sashiko-outbox-273178@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: mediatek: mt8173-rt5650: Release DAI OF nodes
+ after card teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
+In-Reply-To: <5GL5JrYTBpKMkCKuuVDYSA0ZmQNJEP5boc-ZyvpSBUPWMIIaUpnVGD8MOtB7jSHJrNPrhMFHW0y4v6gRizDmI4heOsQ9E6i6oR52KxbVqO4=@proton.me>
+References: <5GL5JrYTBpKMkCKuuVDYSA0ZmQNJEP5boc-ZyvpSBUPWMIIaUpnVGD8MOtB7jSHJrNPrhMFHW0y4v6gRizDmI4heOsQ9E6i6oR52KxbVqO4=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,64 +60,47 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:12:47 +0000
 
-On the Bay Trail legacy path, probe enables MCLK before creating the sound
-card. A later failure or device removal does not drop that clock enable
-reference.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: mediatek: missing Fixes trailer for premature
+  platform_node release
+--
 
-Register a managed clock disable action immediately after the enable. It
-runs after card teardown on removal. A QEMU KUnit test checks the failure
-path.
+commit dff795dbbb9dbf3de999b36984918a774c39dc20
+Author: Minwoo Choi <binast.c@proton.me>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+> ASoC: mediatek: mt8173-rt5650: Release DAI OF nodes after card teardown
+>
+> The MT8173 machine driver retains two codec OF nodes and releases its
+> platform node before the registered card finishes using it. Registration
+> failure and device removal can therefore leave references or shorten their
+> lifetime.
+>
+> Register managed cleanup before card registration, return the nodes after
+> card teardown, and clear the static DAI link pointers. A QEMU KUnit test
+> checks the cleanup order.
+>
+> OpenAI Codex assisted with source analysis, code and commit-message
+> drafting, and KUnit test preparation. KUnit was run in QEMU.
+>
+> Fixes: 0f83f9296d5c ("ASoC: mediatek: Add machine driver for ALC5650 code=
+c")
+> Fixes: 97e1145a416e ("ASoC: mediatek: Add HDMI dai-links to the mt8173-rt=
+5650 machine driver")
+>
+> Signed-off-by: Minwoo Choi <binast.c@proton.me>
 
-Fixes: 1eed6bc03f54 ("ASoC: Intel: sof-rt5682: add MCLK support for BYT pla=
-tform")
+[Severity: Low]
+The premature of_node_put(platform_node) after devm_snd_soc_register_card()
+in mt8173_rt5650_dev_probe() was introduced by commit 493433785df0 ("ASoC:
+mediatek: mt8173: fix device_node leak"), rather than the two commits cited
+above.  Should this also include:
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/intel/boards/sof_rt5682.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+  Fixes: 493433785df0 ("ASoC: mediatek: mt8173: fix device_node leak")
 
-diff --git a/sound/soc/intel/boards/sof_rt5682.c b/sound/soc/intel/boards/s=
-of_rt5682.c
-index 88cf5c0ab2e3e130f876e0503c6490b0a928095b..ab71e02cc7237001edb7afc24f7=
-10e166266469a 100644
---- a/sound/soc/intel/boards/sof_rt5682.c
-+++ b/sound/soc/intel/boards/sof_rt5682.c
-@@ -640,6 +640,11 @@ sof_card_dai_links_create(struct device *dev, struct s=
-nd_soc_card *card,
- =09=09=09=09=09SOF_LINK_NONE,       \
- =09=09=09=09=09SOF_LINK_NONE)
-=20
-+static void sof_rt5682_disable_mclk(void *data)
-+{
-+=09clk_disable_unprepare(data);
-+}
-+
- static int sof_audio_probe(struct platform_device *pdev)
- {
- =09struct snd_soc_acpi_mach *mach =3D pdev->dev.platform_data;
-@@ -742,6 +747,12 @@ static int sof_audio_probe(struct platform_device *pde=
-v)
- =09=09=09=09=09"could not configure MCLK state");
- =09=09=09=09return ret;
- =09=09=09}
-+
-+=09=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09=09sof_rt5682_disable_mclk,
-+=09=09=09=09=09=09ctx->rt5682.mclk);
-+=09=09=09if (ret)
-+=09=09=09=09return ret;
- =09=09}
- =09}
-=20
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5GL5JrYTBpKMkCKuuVD=
+YSA0ZmQNJEP5boc-ZyvpSBUPWMIIaUpnVGD8MOtB7jSHJrNPrhMFHW0y4v6gRizDmI4heOsQ9E6=
+i6oR52KxbVqO4=3D@proton.me?part=3D1
