@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421670;
-	b=1oXh4J/VC+dFkGzGVaiCtns95oYyErmQKWDQb1xhhoF935wvm8sMgyMqJzsdVE2ua9g2
-	 QLfMamT/Yuf0ER/oHKqJQUttW+FDWYEfvpiUESxQvcgXKD3m+lWH76b93DNIqNIgxe9Om
-	 fS7qvYZun7/Jz0zFovu4VaZMobWpYOCmTMRNwq4AerMhyCBgK8OGxovoHXF5khW8APiT9
-	 FGjdSOceWTg/vn7XcMPid4fLGxPuSUNGgozmmEMuDRsF6+ZMx9Icv4WGJtYnrazXUTMFJ
-	 nByXW+LRcuJCmW1ik4usNq2nF8xQahJxZ3P4ZTSqFUgFt14jm6QjGdk95ZEpexrZHMQ==
+	t=1797421998;
+	b=GG1F0eRod1RIA5bxMQkXqo+fdQEtYZnPemMwOauaRYbKncb/HNamgjlupZXIIuoCCc8n
+	 XfGmLWk14KPSw+yWkWMx0exfn3AwJECZR6ej38I1pSbmrTZghWQkfskJ/uZJhTtiP0hln
+	 PETlrPUP7isJnB/5aAYTNSeepfNhmQW3DScTN75AjXk9wHKYsh4R/EdCew7opQp3RQThG
+	 lROANdW5XLLln05uSrVmWmOf4AWh2cg302B6qJoMW48ldGh+FLWcUvpIRDcAugD46EWMH
+	 uwUgvSn9C780RdLxOR6E4/ZUiP66vpu/AwCC2G+YLFBemxltmnNbhkbj5vDiLqHWuHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421670;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=z4/LMvv/0HgzczNyyU/7wUdRu2NOTi43AIl6jAf6GjA=;
-	b=OxEqe76RyTxceXzpKoPbc4emtYx/z/5zUJYEehkayEwaB5Z9X525+NlVFXs6zwUnlchC
-	 jZEUPzYk3kkspxKERfN1Iuer/vWprM+d6LIN8/NcQ0ug1pT6n3NZ7zqmkefrPXTAlXYXf
-	 /GmfBBTWRvdr5DSZ96WaA6ymGOHtETYvonFfGd/h3EIsO9NPNHsP3Li9zJPds2icD8yBV
-	 ebkLYTq15bsWo8d/UN3sJH0bNrP+hxeQQnGMJQjjAKwwC9YEDDhGvCFIUMkPhRkvwjkoG
-	 1hbfYYmN2jnTC+YMAczpjjilt7zCM1e1e+xKgXU15G4nRIVOqC2RLluQ8v+Z05BhgCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421998;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=z12uGFqUJcQ5++SsSMG7KFDqy5DUhJ02TSpmmVlYwos=;
+	b=hg1uQnjdRKeAVgRGRmFb5oiwvBRgjHy9C4Ja62VQNkXe6wvjn1brCUUB5QdUASriTK6P
+	 LggIGEsjlZpHJ9RZoSYSZTBYlLmWQfgUHdRAJvNU/FBhImN0vxbClemf+tLApktBWjNL3
+	 9q5WF7o+qHg3yAYinO71o4Z5SbwnZNzrFm5X06+NwTJlZl3Q41MGCcBX1VZwljoMzXOih
+	 6Zq0Rs8CP8yyr8a4XEuQF9HgIJu1ohjDBLuJ9bLp2W0hvmIuqVjb9NWkuKA21MMMpycO6
+	 6Jmw9KUtQqAqnSi5GBYWwK6+YbU5UErUrtYFmbPDTw67fjpDWQPDwk75P70QQAbmltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA38A606A32D;
-	Wed, 16 Dec 2026 11:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA38A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=z4/LMvv/0H
-	gzczNyyU/7wUdRu2NOTi43AIl6jAf6GjA=; b=gw/tB9ILb7DFxgUp1Bze/7iX9k
-	zE+4E0eH8nnabqJMgO08DTMzL0pAtoaBHeTRegWOnM4oEnNFFSvE3L5QiqpeXmFs
-	vXC+YexfLSi81zMTliIv1PdWLmnt+5TigDSYcUmrKL5V3jc+De9RpKb3DADCQ2mK
-	OegOjlDbgMZ08W9PU=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkB2mY9ieiJrCLRZAA--.3230S2;
-	Wed, 16 Dec 2026 19:47:47 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] ALSA: emux: register only the hwdep device in snd_emux_init_hwdep()
-Date: Wed, 16 Dec 2026 19:47:45 +0800
-Message-Id: <20261216114746.115115-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SgiSPF/k";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC01606A326
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 11:53:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgiSPF/k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294BF1F00936;
+	Wed, 16 Dec 2026 11:53:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421998;
+	bh=z12uGFqUJcQ5++SsSMG7KFDqy5DUhJ02TSpmmVlYwos=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=SgiSPF/kgbkdwKDh1BnsOA+64oYhCGPc77zyM2pFUZE5waVMJd+RPLHdyhEHwzKf2
+	 v+7oFcAvMZSUJuOjjv4k2NQruxH4ZLIoMn7AmTkvgeCG0Ze7z0GUN9LOohoZEyfxCi
+	 PVEt9KFgKPh2NY6mHcaHgKLx9Esm/wGQpCkpOaMXC1g+bdm3EoHTA2SLRue/UefvRe
+	 6YteZTlo3alY7awxhDoRZtrOpz+PHC5Fq2oKMl/0qJiRJeX7FrtQm/u/a9M99WM8MZ
+	 znEHUWRDw/Q2MeTD+lCedDrfoWnV4BdprQ6XEYG9nc8kSH4vsoZGcBPhrWLKMtBoju
+	 4+6Z+9A5PRTzw==
+Message-ID: <sashiko-outbox-272947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: Skip the broken monitor mix control on
+ Audient iD14 MkII
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aleksei Arsenev" <alesharik4@gmail.com>, linux-sound@vger.kernel.org
+In-Reply-To: <20261216114637.1166222-1-alesharik4@gmail.com>
+References: <20261216114637.1166222-1-alesharik4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -57,78 +59,80 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkB2mY9ieiJrCLRZAA--.3230S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw4fCFW7Xr1rXry8XFyrWFg_yoW8uw1Upr
-	9xGF90krZ7Xr4a9w4UZF47WFy8CF12ya9avr48Ar1jkFyDCrWSvFyFqrWjy3W5tr48ZFW8
-	ZFy8J3Wvga93AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Za97UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUJBWshVOCBVAADsj
+Date: Wed, 16 Dec 2026 11:53:17 +0000
 
-Registering a card can probe the EMU10K1 synth driver synchronously
-from device_add() for the sequencer device. At this point the device
-is still in SNDRV_DEV_BUILD because __snd_device_register() only
-updates its state after the registration callback returns.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: usb-audio: skipping FU 12 on iD14 MkII leaves
+  attenuated state stranded
+- [Low] ALSA: usb-audio: stale audient_id14_map comment still references
+  iD14 MkII
+--
 
-When the synth probe creates the hwdep device, snd_emux_init_hwdep()
-calls snd_card_register() again. The second walk of the card's devices
-tries to add the same sequencer device twice. The nested device_add()
-fails with -EEXIST and clears dev->p, which the outer call then
-dereferences:
+commit 24cf846f753697177fe3ab230822d87c0e3eea31
+Author: Aleksei Arsenev <alesharik4@gmail.com>
 
-  kobject: kobject_add_internal failed for emu10k1-synth-0-1 with -EEXIST
-  KASAN: null-ptr-deref in range [0x0000000000000068-0x000000000000006f]
-  RIP: 0010:klist_node_init+0x24/0x150
-  Call Trace:
-   klist_add_tail+0x2a/0xe0
-   device_add+0x116c/0x18d0
-   snd_seq_device_dev_register+0x45/0x100
-   snd_device_register_all+0x113/0x1b0
-   snd_card_register+0x107/0x6e0
-   snd_card_emu10k1_probe+0xa57/0xe40
+ALSA: usb-audio: Skip the broken monitor mix control on Audient iD14 MkII
 
-Register only the newly created hwdep device with
-snd_device_register(emu->card, hw), matching snd_emux_init_seq_oss()
-and snd_emux_init_virmidi().
+This commit adds a separate mixer map for the Audient iD14 MkII that skips
+feature unit 12, preventing alsactl from saving and restoring a bogus
+-127 dB value.
 
-Found with syzkaller in QEMU. Compile-tested on x86-64 with W=1.
-The fix has not been runtime-tested.
+> diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
+> index a34ed97d0f15d..b8fa0ad66c990 100644
+> --- a/sound/usb/mixer_maps.c
+> +++ b/sound/usb/mixer_maps.c
+> @@ -540,6 +540,18 @@ static const struct usbmix_name_map audient_id14_map=
+[] =3D {
+>  	{}
+>  };
+> =20
+> +/*
+> + * Audient iD14 MkII: GET_CUR on FU 12 does not report the real gain, so
+> + * the control reads as -127 dB while the hardware is at 0 dB.  alsactl
+> + * then stores -127 dB and writes it back on the next probe, which mutes
+> + * the right channel of the main stereo pair and leaves only the left.
+> + * Skip the control so that no saved state can be written to it.
+> + */
+> +static const struct usbmix_name_map audient_id14_mk2_map[] =3D {
+> +	{ 12, NULL },	/* FU, broken GET_CUR, mutes R at min */
+> +	{}
+> +};
 
-Fixes: 7c37ae5c625a ("ALSA: seq: Rewrite sequencer device binding with standard bus")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- sound/synth/emux/emux_hwdep.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Severity: Medium]
+Can skipping FU 12 leave an already-attenuated iD14 MkII stranded with
+the right channel muted?
 
-diff --git a/sound/synth/emux/emux_hwdep.c b/sound/synth/emux/emux_hwdep.c
-index 14b990cf3..8f8dca451 100644
---- a/sound/synth/emux/emux_hwdep.c
-+++ b/sound/synth/emux/emux_hwdep.c
-@@ -129,7 +129,7 @@ snd_emux_init_hwdep(struct snd_emux *emu)
- 	hw->ops.ioctl_compat = snd_emux_hwdep_ioctl;
- 	hw->exclusive = 1;
- 	hw->private_data = emu;
--	err = snd_card_register(emu->card);
-+	err = snd_device_register(emu->card, hw);
- 	if (err < 0)
- 		return err;
- 
--- 
-2.34.1
+Commit 9c0564fcc21a ("ALSA: usb-audio: Rename the Audient iD14 monitor
+mix volume control") noted that FU 12 retains its attenuation across a
+module reload.
 
+If alsactl already wrote -127 dB before a warm reboot that keeps USB
+VBUS powered, __build_feature_ctl() skips FU 12 without resetting it,
+leaving no software way to unmute the right channel until the device is
+power-cycled.
+
+Pinning FU 12 to 0 dB in snd_usb_mixer_apply_create_quirk() and
+snd_usb_mixer_resume_quirk() (like snd_xiisound_init_fu_pins() in
+sound/usb/mixer_quirks.c) would ensure an attenuated device recovers.
+
+[ ... ]
+
+> @@ -684,7 +696,7 @@ static const struct usbmix_ctl_map usbmix_ctl_maps[] =
+=3D {
+>  	{
+>  		/* Audient iD14 MkII */
+>  		.id =3D USB_ID(0x2708, 0x0008),
+> -		.map =3D audient_id14_map,
+> +		.map =3D audient_id14_mk2_map,
+>  	},
+
+[Severity: Low]
+Should the comment above audient_id14_map be updated now that it only
+applies to the iD14 MkI?  It still says "Audient iD14 MkI and MkII",
+describes MkII channel coverage, and states that the map keeps the
+monitor gain reachable, which contradicts audient_id14_mk2_map.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216114637.1166=
+222-1-alesharik4@gmail.com?part=3D1
