@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438313;
-	b=4WcpX/duFhW6AGZETKNnKk+nBbJyT6oRQRyeVijM/BsD3BKKD8Y9y3NfiKvQ28AwQVZM
-	 DXCX1TLuuHR+CZC616Dx9UYh5Q4V6aaR0N0h/Kbr4UZLaHJ/eS9Y5BR+47/kmwOqxXpuJ
-	 DLbJOWUzUuBIlANLaYa67A8O2kJWJc66DwXZnJtXogUFXkyK+nk+GEMyrGN8unMRUoLUa
-	 ltpeAszkBsZ6xY1xuk/W6bLVZBx0/DH3Nv31v1mpvHB+moDC7zzRAo9wh1R16IrTPX+rP
-	 aFUt36EccWpXXIpU5VcBqYf+51Pt6zoYrBMumdR+WOrV1EglgRql1iMlpWjLejC40tg==
+	t=1797438326;
+	b=kPj8xMtmS9DS9b+WAyC5lai3wqkIx7m5JmAP1MP2mre5dVkLPSLeQo3DlbxHc386WquT
+	 zxiOyD6QrQx8dzlD2BPRCOTt1pWMyXicEosxQmkfjMweFokyNsnSNX3jJ7gKvaIKZRPNX
+	 e4HXosuWHeZq1vPpFxOypgDUqtLUDi1TMLthQPzl01vVrxiAeYdt3Lyz8+j9mDTwFzM8p
+	 Qwu3epRiTZ4AWocD/0EtLyPZqM1zBlxjy6xb5XMS3814AF8UOBEMJ+HX6hM/9tpUtVatb
+	 p9aV2HMwUYPZVn0UrFv7H+w+EXhsHoy31elnzBE5gboZBkOGkFzWYtrNkqrRTnvegBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438326;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ur0bupcV/b4pwEQ7QTFjsXW/9c9BQ+0+2/J3u1mToLA=;
-	b=kYT5/Zri+dBuqplWYmeFRrdJd+NIymtCD120nyqi62M9IzaYmew/tEW6hMwu70ybqCS1
-	 L20i4jD4PxU/ptcwjhdDq/+ZOPL1+wm1vtdZpQR6zE7RVwkEcKLHBYuMESzDSob31bzOE
-	 Y2oTfhqP2wXQn2uK08X8SA8kA0xPENhbwyqlelITJK4CBodNBgwZpw2YSlC01OyaI/mrV
-	 paQyJ0A3OXGdtvtt8ia6/2FLgFU8uBxjAT7Jddhxk1sTbS3twzANKw6u06rxbN2A4S4Gg
-	 AlSCKaUjUtZdsY4UjRjf+VGu1tbr+V73r3kVVf3k6WeD7Xk+PD3J+xLeWTFLkB6MHyg==
+	bh=4ulHKtEpLEcQs/N4+KP2OdtNqpLApf0FVPbKgUshMPQ=;
+	b=qdQcHMv6Kk+o5UBJ/Eg6eowEmSG3S+wYc4Tk5nUW2+ypk3q4rX2gPuaSR6fbq47Q8Wma
+	 cCElrdLtKrzsobDxi7fphjIq12c8HJA5N0TGJxQ74GRawJsYsWSU/bp6fACszz6WVgk1i
+	 cORLZ+qKHxVDaF1cz/MM45eNKbG72YS5TAri7G2vRKo4oYkHMg4pnxx1+5lWebqGm2gqh
+	 z1Tv99SlaYSHwTNHRcXhfJ3cXnCXJMyyU9fLNuCJWc1HIuJsr5KQE7WudsZraiSaTO1P0
+	 +3ldHCX3kccgWFCGDCZMcO0cxEUi7CVRimooFQ3rhGrx5FG70KLj7ERjGgKu/GNDl9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z3/Kk59X";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiqWMdev;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD77606A31D;
-	Wed, 16 Dec 2026 16:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D88606A31D;
+	Wed, 16 Dec 2026 16:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3/Kk59X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019DC1F00936;
-	Wed, 16 Dec 2026 16:25:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BiqWMdev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D771F00936;
+	Wed, 16 Dec 2026 16:25:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438313;
-	bh=Ur0bupcV/b4pwEQ7QTFjsXW/9c9BQ+0+2/J3u1mToLA=;
+	s=k20260515; t=1797438325;
+	bh=4ulHKtEpLEcQs/N4+KP2OdtNqpLApf0FVPbKgUshMPQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z3/Kk59X6ALS2lVQAKdildCZ3NtyK3J5mTN1n6fVvKzd+YT/bWPyoNdMtSb39uhy0
-	 brqyOXjCWKABJb6l22/UkAilkvdr7QQxoXmXy1634E3s4n9IZmIE7ZWR+k1DG4k7wc
-	 Aq2z/q6DlmIgIhEolXOiTmG238NI967Fk6cCwEMBvWmo+83mwwKL9WhrmSy4tW+8E1
-	 QXXpvxMFXC3gA3K0dCt15QymX12VRxqXQcE5Qu63wE+HTZlyyJRwq8poFr4MMcZG81
-	 wQQKbbedWWLNuuCvRWRXvey6IUaRDwAptlq30NtwVnm5KMZoS5K8x6IUpz4GgC5cg/
-	 RN/l20N7NU5Xg==
-Message-ID: <sashiko-outbox-273465@kernel.org>
+	b=BiqWMdevH2qgh64ltGBWmb/mS4aPxIQnYyI3Oe9nnyXEP6ggKrDuCEu55t57AqrsW
+	 /miBTR6pzw1B4byj9tppATYUJEtRPAUZUsp3rwoS45xoYBce3zKW+RprQ+P53ksFW2
+	 Jf8Go6sPI/Qutc7vtukwdbylI2TTrUkNhtJWvZTccKx9+veW1Yu1dXhdMNeBBOg0vy
+	 Ife5sk0hMq1wkHqX1zSYJQP/MC5v0v+4Z++lRfqrUCOGpyQlooLjW8rfCjgSp9VkkH
+	 mVO2F1q1AKM6wRjBQ6dDa6Oi5o1chcHGDvfet+MawTaqVvPjpThsJdu03WcaBfNFwK
+	 I8H01S4FdHE0Q==
+Message-ID: <sashiko-outbox-273466@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Subject: Re: [PATCH v2 14/14] ASoC: mediatek: Add MT6983 sound card
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+In-Reply-To: <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
 References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
- <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-14-1bfa21fab238@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,122 +60,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:25:12 +0000
+Date: Wed, 16 Dec 2026 16:25:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: tfa9865: tfa9873_write_opt() swallows HIDE_UNHIDE_KEY
-  write error
-- [Low] ASoC: tfa9865: tfa9873_amp_event() clears PWDN before enforcing
-  AMPE off
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: mediatek: mt6983_sound_probe() leaves Internal Mic widget
+  registered
 --
 
-commit 66ff36684fe6e939810957ff3bfe646106595adc
+commit 0de43be82d49493223e664cf46ed85f3774898a6
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+ASoC: mediatek: Add MT6983 sound card
 
-This commit adds support for the NXP TFA9873 and TFA9874 mono class-D
-speaker amplifiers to the tfa9865 driver.  It loads board-specific bitfield
-settings from an NXP container file and applies revision-specific settings
-on each power-up.
+This commit adds the ASoC machine driver for MediaTek MT6983 boards with
+ETDM speaker amplifiers and optional MTKAIF microphone capture.
 
-> diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
-> index 37d51769a9a6a..70da156467445 100644
-> --- a/sound/soc/codecs/tfa9865.c
-> +++ b/sound/soc/codecs/tfa9865.c
-
-[ ... ]
-
-> @@ -364,6 +400,413 @@ static const struct tfa9865_data tfa9865_data =3D {
+> diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediate=
+k/mt8192/mt6983-sound.c
+> new file mode 100644
+> index 0000000000000..5126693c9f145
+> --- /dev/null
+> +++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
 
 [ ... ]
 
-> +static int tfa9873_write_opt(struct tfa9865 *tfa9865)
+> +static const struct snd_soc_dapm_widget mt6983_widgets[] =3D {
+> +	SND_SOC_DAPM_SPK("Speakers", NULL),
+> +	SND_SOC_DAPM_MIC("Internal Mic", NULL),
+> +};
+
+[ ... ]
+
+> +static int mt6983_sound_probe(struct platform_device *pdev)
 > +{
-> +	struct regmap *regmap =3D tfa9865->regmap;
-> +	unsigned int seed;
-> +	int ret, err;
+> +	bool capture =3D mt6983_has_link(pdev->dev.of_node, "ADDA_IN_BE");
 > +
-> +	if (!tfa9865->num_opt)
-> +		return 0;
-> +
-> +	ret =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHI=
-DE_KEY_UNHIDE);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D regmap_read(regmap, TFA9865_KEY1_SEED, &seed);
-> +	if (!ret)
-> +		ret =3D regmap_write(regmap, TFA9865_KEY1, seed ^ 0x005a);
-> +	if (!ret)
-> +		ret =3D regmap_write(regmap, TFA9865_KEY2, 0x005a);
-> +	err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
-> +	if (!ret && !err)
-> +		ret =3D regmap_multi_reg_write(regmap, tfa9865->opt, tfa9865->num_opt);
-> +
-> +	err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHI=
-DE_KEY_UNHIDE);
-> +	if (!err)
-> +		err =3D regmap_write(regmap, TFA9865_KEY2, 0);
-> +	if (!err)
-> +		err =3D regmap_write(regmap, TFA9865_KEY1, 0);
-> +	if (!err)
-> +		err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
-> +
-> +	return ret ?: err;
+> +	mt6983_card.num_links =3D capture ? ARRAY_SIZE(mt6983_dai_links) : MT69=
+83_CAPTURE1;
+> +	mt6983_card.num_controls =3D capture ? ARRAY_SIZE(mt6983_controls) : 1;
+> +	return mtk_soundcard_common_probe(pdev);
 > +}
-
-[Severity: Medium]
-Can tfa9873_write_opt() return 0 after skipping tfa9865->opt?
-
-If the first write of 0 to TFA9865_HIDE_UNHIDE_KEY fails while the unlock
-writes succeeded, ret stays 0 and regmap_multi_reg_write() is skipped.  The
-relocking writes then overwrite err, so tfa9873_write_opt() returns 0 and
-the amplifier powers up without its revision-specific settings.
-
-Saving err into ret before the relocking sequence would preserve the error.
-
-> +
-> +static int tfa9873_power_up(struct tfa9865 *tfa9865)
-> +{
-
-[ ... ]
-
-> +	/* Leaves power down once the I2S clocks run */
-> +	return regmap_clear_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
-> +				 BIT(TFA9865_SYS_CTRL0_PWDN));
-> +}
-> +
-> +static int tfa9873_amp_event(struct snd_soc_dapm_widget *w,
-> +			     struct snd_kcontrol *kcontrol, int event)
-> +{
-> +	struct snd_soc_component *component =3D snd_soc_dapm_to_component(w->da=
-pm);
-> +	struct tfa9865 *tfa9865 =3D snd_soc_component_get_drvdata(component);
-> +	int ret;
-> +
-> +	guard(mutex)(&tfa9865->lock);
-> +
-> +	if (SND_SOC_DAPM_EVENT_ON(event)) {
-> +		ret =3D tfa9873_power_up(tfa9865);
-> +		if (ret)
-> +			return ret;
-> +		tfa9865->powered =3D true;
-> +		return tfa9865_update_ampe(tfa9865);
-> +	}
 
 [Severity: Low]
-Should AMPE be cleared before tfa9873_power_up() clears PWDN?
+Should mt6983_sound_probe() also update mt6983_card.num_dapm_widgets when
+capture is false?
 
-During playback prepare, DAPM invokes tfa9873_amp_event() while unmuted is
-still false.  Unlike tfa9865_b0_init, tfa9873_init() never clears AMPE, and
-tfa9873_power_up() writes container bitfields and clears PWDN before
-tfa9865_update_ampe() runs.
-
-If AMPE defaults to 1 after reset or is set by the container file, PWDN is
-cleared while AMPE is enabled before the stream is unmuted, which can cause
-a speaker pop.  Updating AMPE before clearing PWDN avoids that window.
+On boards without an ADDA_IN_BE link, mt6983_card.num_links and
+mt6983_card.num_controls are trimmed to omit capture, but
+mt6983_card.num_dapm_widgets stays at ARRAY_SIZE(mt6983_widgets), leaving
+the Internal Mic widget registered without its pin switch or capture
+links.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-aries-audi=
-o-v2-0-1bfa21fab238@yahoo.com?part=3D13
+o-v2-0-1bfa21fab238@yahoo.com?part=3D14
