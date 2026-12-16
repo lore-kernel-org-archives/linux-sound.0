@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409395;
-	b=gxw7VD8IVPbY6TTp0uTptPhk786HK8PQaLruhFzhOBMb/bCvcYe5ju5Jpc3QLHrDDRVm
-	 Hp9txQHBXoqEQ2dHHwuzjQuNUMCW/fQsynazQ33j77phrK7WEmYuze81fj7BxVYmIKsgj
-	 WhaByIV5OTNYvXhqdK6BfojZ1FUiXFobUWjxw4WSBA2iKZkZrcB2RI68L2V/z5bYQWgSF
-	 HUVNW6mHB1BzWAkjc9HDTpqIP1Q+GnfdnpwAaU5MNUdvGTYHOST+70sEDYSTcVCNUwbW/
-	 v/8YHLJQgQHPorT+rrsXAQsUr5310TeoQxqj8YPtxeblMOrRvOTv9W+QXHAg5wfuYuA==
+	t=1797409453;
+	b=q2zJtWW5SNRMBiZxvmH+LcAnLj0zKbpWgk57jLkWSWQC3h7HJkLYla0eB4gskEi62BdT
+	 xI60q/R6trFg3ipVx+SvtAfnWdOKKe5GY9meYq8weXXpef2w20MH4HgrNTFYorW3q8qGG
+	 u/6bA5utJi/XBWnX49nV/f16hc37AnlkkvoSVlYA2toW3dabtwq6AxRzq3psQEwb7Vbmi
+	 oDnMh1i5hNJX/iynqTV/x5kdiAIvD3+w+Nnz1sSVZ4+c1uCqOOi60ld39WTCxYnRiRe0T
+	 wKbnfgjtkMDaiLCi7yzK4p8ZOogsvZleoFVSUIaUTI2UzBD/ELYYkyNi51pCx3WDzSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409453;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jqkx1u32OJ54m1w5TXSxdX6/fcZVJotsbRNBoscgpM0=;
-	b=4GQvt0Vh6OWhPbHwNtMBPOq7AiRY67XYKaWvffZxvYhZ4orIE0/Cky0R3m+G1mlJb2n2
-	 bm6y6bhIFvGE2dPjekpF2/atLgXlJncAzJXSNCQVz2WcvtCLnjas79xvDzheGtbyv7y9G
-	 pANHpG94ajnXlT7/O+zLPiyCOxxyHtDtxNLvp0m6vqBJG46ZlPDG+1penQSG8IT8wQn5Y
-	 G3vjYFVyDCJs7UNph5s578W6s1impaBYrCuds6Bmf+yGib7XqLOiIhHwQyah63/Rf9c4Y
-	 i4BOLrXrRIPiDOiXXfz3/LtMgJfcNgZ+QeIhw7w/LkAakfARUxN9pGbM3cQXSPOL39g==
+	bh=rUXHvn7MQdbZZam0B8H3+X696RYvP5zlig11nE2HCRQ=;
+	b=mbxDJ205iS6i1Na4gj1SHBAxndFdWSNRfP+2TZ871hCudgbXvxhmFTelqgIXqiQ8e5hK
+	 V6RdRpayiIbaVqx2xrNSLkBAePpF4j4BoVPyLhDWtSQx47MKftHMWz7Nix3S/1QxaifrI
+	 7u1jRok+BGijLkBl/doxLj19UR6Svi1/wvDaQAmC3Ov+ShoCK44fU+TAe7x+Ww+tZKk5v
+	 YlWlvpUfFmhqkuA45YRmGDqYvOh+Efgd4GYnXEuHTcNtH2lzxu4v8heapsKBz2aiyyK5C
+	 /w1bKGzzjtU8YTlRtFLsiFdeKRUkjlTbtDwbh6CU3DTbQDp0ctN+G/Lz+LT6P4Hl1YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL6oXNjy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iT4EaQhs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4F5606A322;
-	Wed, 16 Dec 2026 08:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5972606A326;
+	Wed, 16 Dec 2026 08:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL6oXNjy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6696A1F01562;
-	Wed, 16 Dec 2026 08:23:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iT4EaQhs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513291F01565;
+	Wed, 16 Dec 2026 08:24:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409395;
-	bh=jqkx1u32OJ54m1w5TXSxdX6/fcZVJotsbRNBoscgpM0=;
+	s=k20260515; t=1797409452;
+	bh=rUXHvn7MQdbZZam0B8H3+X696RYvP5zlig11nE2HCRQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZL6oXNjy7izPC4vn/tkB+bjokUgdYkxJawZLx5kahpwn+nktF/CdOq4NY9a4KFaao
-	 CbusEw+Wy6NyxpqenF3HVDpY6TSPFtu89g7HwMAtLPOzprIzBQsrrlvW54te0bNHYQ
-	 hSbq1n1juo2/FauUOZcsfHi84nH3sIcFtyGxJQ0IzNpAQ3oneeQd+q053hlOLmMvEe
-	 j7S5yaPfbluPNgdDWlVF2/DUydXYeKEhAe9z7iwq7aclHqEAvxLQbE6tvhMSa0HRgt
-	 1dENB29HhCJ22hriKQDPfLRETXCA8a+3lcwG9/LgDogtnO2wkBzPP8CzBUtPa0iI9i
-	 vGmHU08zXqGvg==
-Message-ID: <sashiko-outbox-272489@kernel.org>
+	b=iT4EaQhsHDGsV4sCjIIx/A195HXJFyOk2003K4aZ65eakKjtVjGmfE4qQznQ4DT39
+	 sd2Fip1jReWjZP9C/GUI0nhEssAsgbYc5RyEJwZ1fHq0wiaifpB/bL5lTBkG4G8IdQ
+	 26+Ooo6bQJISkQzJBmv70N6E9qUwOEAu2U9U6Gi+rsFz5fDkpLZI3xPP0m0usqaxTv
+	 4/jf6KKHdpUNlPltnUVkGxPkohMl1q0qlGLYQk2NKihe8xrogJDKMT3zcUlVugYpSs
+	 oICqK/8ZdxYid+zWbIWAG7Vzlp08v6H09YYz4Lq7Obp7Oa5mNdm1GlZpQb+KEVzeV6
+	 KT7S+cwVOvtzA==
+Message-ID: <sashiko-outbox-272494@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 14/25] ASoC: qcom: audioreach: add speaker protection
- calibration trigger infrastructure
+Subject: Re: [PATCH v6 07/25] ASoC: codecs: wsa884x: add VI sense capture
+ DAI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-15-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261216080323.19893-8-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-15-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-8-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,265 +61,110 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:23:15 +0000
+Date: Wed, 16 Dec 2026 08:24:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: qcom: audioreach: races across sp_operation_mode,
-  armed, and watchdog
-- [Medium] ASoC: qcom: audioreach: watchdog expiry preserves stale
-  calibration state
-- [Medium] ASoC: qcom: audioreach: watchdog race in
-  audioreach_trigger_sp_calibration()
-- [Medium] ASoC: qcom: TOCTOU race between sampling sp_operation_mode
-  and arming SP_VI
-- [Low] ASoC: qcom: audioreach: early -EINVAL returns skip unwind_cal
-  rollback
-- [Low] ASoC: qcom: audioreach: VI calibration event never unregistered
-  on re-prepare
-- [Low] ASoC: qcom: q6apm_audio_remove() does not drain SP calibration
-  state on card unbind
+- [Medium] ASoC: wsa884x: 0-based SoundWire port bitmasks in
+  wsa884x_probe()
+- [Medium] ASoC: wsa884x: stale slave and channel double-count in
+  wsa884x_vi_hw_params()
 --
 
-commit b8fbe56cdb0afc4cf70571049bd3d94a40a8e5ac
+commit cba4e0236c217623c3f659e0fffb5413fbb6344e
 Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-ASoC: qcom: audioreach: add speaker protection calibration trigger infrastr=
-ucture
+ASoC: codecs: wsa884x: add VI sense capture DAI
 
-This commit introduces sp_operation_mode as an internal speaker protection
-mode defaulted to Normal, along with a cmpxchg-based calibration trigger and
-a 60-second watchdog that returns the mode to Normal if a run does not
-complete.
+This commit moves the WSA884x VI sense port from sink to source, densely
+packs the sink port properties array, and adds a capture DAI with its own
+SoundWire stream runtime and callbacks.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index c132610a8391a..42efa9a229e9f 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+> index f58ce92c46d40..0409e7c5357f7 100644
+> --- a/sound/soc/codecs/wsa884x.c
+> +++ b/sound/soc/codecs/wsa884x.c
 
 [ ... ]
 
-> @@ -1466,6 +1469,103 @@ static int audioreach_gain_set(struct q6apm_graph=
- *graph,
-
-[ ... ]
-
-> +static bool audioreach_sp_close_vi_run(struct device *dev)
-> +{
-> +	unsigned int i;
-> +
-> +	guard(mutex)(&sp_vi_r0_lock);
-> +
-> +	if (!sp_vi_r0.armed)
-> +		return false;
-> +
-> +	sp_vi_r0.armed =3D false;
-> +	sp_vi_r0.state =3D SP_VI_CALI_ABORTED;
-
-[ ... ]
-
-> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_CALIBRATION,
-> +		    PARAM_ID_SP_VI_OP_MODE_NORMAL) !=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_CALIBRATION)
-> +		return;
-> +
-> +	audioreach_sp_close_vi_run(NULL);
-> +	pr_info("audioreach: SP calibration watchdog fired, back to Normal\n");
-> +}
-
-[Severity: Medium]
-Does watchdog expiry leave sp_vi_r0.state and sp_vi_r0.last_state[] showing
-the previous run's success when no VI graph was prepared?
-
-audioreach_trigger_sp_calibration() switches sp_operation_mode to
-Calibration without setting sp_vi_r0.armed or clearing sp_vi_r0.last_state[=
-],
-which only happens later in audioreach_arm_vi_calibration().  If the 60 s
-watchdog fires first, audioreach_sp_close_vi_run() returns early because
-sp_vi_r0.armed is still false, so userspace reading the calibration state
-after the mode returns to Normal cannot tell the timed-out attempt from the
-earlier successful run.
-
-> +/* Finish before writing the mode so a trigger racing in cannot be clobb=
-ered */
-> +static void audioreach_sp_finish_calibration(void)
-> +{
-> +	cancel_delayed_work_sync(&sp_cal_watchdog);
-> +	WRITE_ONCE(sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL);
-> +}
-
-[Severity: Medium]
-Can a finishing calibration run or expiring watchdog clobber a newly
-triggered run because sp_operation_mode, sp_vi_r0.armed, and
-sp_cal_watchdog are not serialized together?
-
-audioreach_vi_calibration_event() drops sp_vi_r0_lock before calling
-audioreach_sp_finish_calibration(), and the error unwind paths in
-audioreach_speaker_protection_vi() and audioreach_set_media_format() call
-it after sleeping GPR commands without verifying run ownership:
-
-CPU0                              CPU1
-audioreach_vi_calibration_event()
-  unlock(&sp_vi_r0_lock)
-                                  audioreach_sp_cal_watchdog_fn()
-                                    cmpxchg -> NORMAL
-                                  audioreach_trigger_sp_calibration()
-                                    cmpxchg -> CALIBRATION
-                                    schedule_delayed_work(...)
-  audioreach_sp_finish_calibration()
-    cancel_delayed_work_sync(...)  <-- cancels Run 2's watchdog
-    WRITE_ONCE(..., NORMAL)        <-- clobbers Run 2's mode
-
-Similarly, audioreach_sp_cal_watchdog_fn() resets sp_operation_mode to
-Normal before acquiring sp_vi_r0_lock in audioreach_sp_close_vi_run().
-If a new run triggers and arms sp_vi_r0.armed in that gap, the expiring
-watchdog clears sp_vi_r0.armed and marks the new run aborted while
-sp_operation_mode stays Calibration, causing its DSP events to be dropped.
-
-Tracking a run generation counter alongside sp_operation_mode under
-sp_vi_r0_lock would let finish, unwind, and watchdog paths ignore stale
-runs.
-
-[ ... ]
-
-> +int audioreach_trigger_sp_calibration(void)
-> +{
-> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL,
-> +		    PARAM_ID_SP_VI_OP_MODE_CALIBRATION) !=3D
-> +	    PARAM_ID_SP_VI_OP_MODE_NORMAL)
-> +		return -EBUSY;
-> +
-> +	schedule_delayed_work(&sp_cal_watchdog,
-> +			      SP_CAL_WATCHDOG_SECS * HZ);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Could publishing Calibration before calling schedule_delayed_work() leave
-an orphaned watchdog that aborts a later calibration run early?
-
-If a fast rollback or completion runs audioreach_sp_finish_calibration()
-between cmpxchg() and schedule_delayed_work(), cancel_delayed_work_sync()
-finds nothing pending and resets the mode to Normal before the work is
-queued:
-
-CPU0                        CPU1
-audioreach_trigger_sp_...()
-  cmpxchg -> CALIBRATION
-                            audioreach_sp_finish_calibration()
-                              cancel_delayed_work_sync() (no-op)
-                              WRITE_ONCE(..., NORMAL)
-  schedule_delayed_work(...) <-- queues orphaned timer
-                            audioreach_trigger_sp_calibration()
-                              cmpxchg -> CALIBRATION
-                              schedule_delayed_work(...) <-- stale deadline
-
-Because schedule_delayed_work() does not reschedule an already-pending
-timer, a second trigger within 60 s inherits the stale deadline and gets
-aborted prematurely when the orphaned watchdog fires.  Serializing the
-trigger with finish and using mod_delayed_work() would prevent this.
-
-[ ... ]
-
-> @@ -1650,11 +1764,13 @@ static int audioreach_speaker_protection_vi(struc=
-t q6apm_graph *graph,
->  		return -EINVAL;
->  	}
-
-[Severity: Low]
-Should the early -EINVAL returns for invalid channel counts jump to
-unwind_cal?
-
-Both the num_channels > MAX_SP_VI_SPEAKERS and !num_speakers checks return
-directly before unwind_cal, leaving sp_operation_mode stuck in Calibration
-until the 60 s watchdog expires so subsequent prepares during that window
-program the DSP in Calibration mode.
-
-> -	audioreach_arm_vi_calibration();
-> +	if (mode =3D=3D PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
-> +		audioreach_arm_vi_calibration();
+> @@ -1767,6 +1774,27 @@ static const struct snd_soc_component_driver wsa88=
+4x_component_drv =3D {
+>  	.num_dapm_routes =3D ARRAY_SIZE(wsa884x_audio_map),
+>  };
 > =20
-> -	rc =3D audioreach_register_events(graph, module);
-> -	if (rc)
-> -		return rc;
-> +		rc =3D audioreach_register_events(graph, module);
-> +		if (rc)
-> +			goto unwind_cal;
-> +	}
-
-[Severity: Low]
-Does EVENT_ID_VI_PER_SPKR_CALIBRATION stay registered on the DSP when an
-open graph is re-prepared in Normal mode?
-
-q6apm_lpass_dai_prepare() stops and reuses an already-open playback graph
-on re-prepare (for example after an XRUN), and its error path does not
-close capture graphs.  Without an is_register =3D 0 unregister path in
-Normal mode or on unwind_cal, the DSP can keep sending spurious
-calibration event messages until the stream is closed.
-
-[ ... ]
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index c410e2f6e6a3f..352ebffdbd3e1 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-> @@ -453,6 +453,9 @@ int q6apm_graph_media_format_pcm(struct q6apm_graph *=
-graph, struct audioreach_mo
->  	struct audioreach_module *module;
->  	int ret;
-> =20
-> +	/* Sample once so SP and SP_VI both program the same mode on this prepa=
-re */
-> +	cfg->sp_op_mode =3D audioreach_get_sp_operation_mode();
+> +static int wsa884x_vi_hw_params(struct snd_pcm_substream *substream,
+> +				struct snd_pcm_hw_params *params,
+> +				struct snd_soc_dai *dai)
+> +{
+> +	struct wsa884x_priv *wsa884x =3D dev_get_drvdata(dai->dev);
+> +
+> +	if (!wsa884x->port_enable[WSA884X_PORT_VISENSE])
+> +		return 0;
+> +
+> +	wsa884x->vi_port_config =3D wsa884x_pconfig[WSA884X_PORT_VISENSE];
+> +	wsa884x->vi_sconfig.frame_rate =3D params_rate(params);
+> +	wsa884x->vi_sconfig.ch_count =3D 2;
+> +	wsa884x->vi_sconfig.bps =3D 1;
+> +	wsa884x->vi_sconfig.type =3D SDW_STREAM_PDM;
+> +	wsa884x->vi_sconfig.direction =3D SDW_DATA_DIR_TX;
+> +
+> +	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
+> +				    &wsa884x->vi_port_config, 1,
+> +				    wsa884x->vi_sruntime);
+> +}
 
 [Severity: Medium]
-Can the watchdog expire between sampling cfg->sp_op_mode here and arming
-the VI module in audioreach_speaker_protection_vi()?
+Can repeated hw_params() calls without an intervening hw_free() leave a
+stale slave attached to vi_sruntime or double-count channels?
 
-q6apm_graph_media_format_pcm() issues sleeping GPR commands for earlier
-modules before reaching MODULE_ID_SPEAKER_PROTECTION_VI:
+ALSA allows userspace to invoke SNDRV_PCM_IOCTL_HW_PARAMS again from
+SNDRV_PCM_STATE_SETUP or SNDRV_PCM_STATE_PREPARED without calling
+hw_free().  If the VISENSE switch is turned off between calls, returning
+0 early leaves the slave attached in SDW_STREAM_CONFIGURED, so
+qcom_snd_sdw_prepare() still prepares and enables DP5.
 
-CPU0                            CPU1 (kworker)
-q6apm_graph_media_format_pcm()
-  cfg->sp_op_mode =3D CALIBRATION
-  audioreach_set_media_format()
-    ... (sleeping GPR RPCs)
-                                audioreach_sp_cal_watchdog_fn()
-                                  cmpxchg -> NORMAL
-                                  audioreach_sp_close_vi_run() (not armed)
-  audioreach_speaker_protection_vi()
-    audioreach_arm_vi_calibration() <-- armed while mode is NORMAL
-    program DSP in CALIBRATION      <-- no watchdog running
-
-The DSP then runs in Calibration mode without a watchdog while the host
-reports Normal, so a newly triggered calibration run can collide with it
-and get clobbered when the stale run finishes or unwinds.
+If VISENSE stays enabled across repeated hw_params() calls,
+sdw_stream_add_slave() calls sdw_config_stream() again, which adds
+another 2 channels to vi_sruntime->params.ch_count and fails with -EINVAL
+on any rate change.  Calling sdw_stream_remove_slave() before
+reconfiguring or returning early would avoid both issues.
 
 [ ... ]
 
-> @@ -953,6 +956,11 @@ static void apm_remove(gpr_device_t *gdev)
->  	g_apm =3D NULL;
->  	of_platform_depopulate(&gdev->dev);
->  	snd_soc_unregister_component(&gdev->dev);
-> +	/*
-> +	 * Unregister first so no kcontrol put can race in and re-schedule
-> +	 * the file-static sp_cal_watchdog after we cancel it here.
-> +	 */
-> +	audioreach_sp_shutdown();
->  }
+> @@ -2091,9 +2154,11 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+>  					WSA884X_MAX_SWR_PORTS))
+>  		dev_dbg(dev, "Static Port mapping not specified\n");
+> =20
+> -	pdev->prop.sink_ports =3D GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0);
+> +	pdev->prop.sink_ports =3D GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0) & ~BIT(=
+WSA884X_PORT_VISENSE);
+> +	pdev->prop.source_ports =3D BIT(WSA884X_PORT_VISENSE);
+>  	pdev->prop.simple_clk_stop_capable =3D true;
+>  	pdev->prop.sink_dpn_prop =3D wsa884x_sink_dpn_prop;
+> +	pdev->prop.src_dpn_prop =3D wsa884x_src_dpn_prop;
+>  	pdev->prop.scp_int1_mask =3D SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARI=
+TY;
+> =20
+>  	wsa884x_reset_deassert(wsa884x);
 
-[Severity: Low]
-Should q6apm_audio_remove() also call audioreach_sp_shutdown()?
+[Severity: Medium]
+Should pdev->prop.sink_ports and pdev->prop.source_ports use 1-based
+SoundWire data port bit positions rather than 0-based enum
+wsa884x_port_ids indices?
 
-If the ASoC card unbinds and rebinds within 60 s of an unconsumed
-calibration trigger while the GPR device stays probed, apm_remove() never
-runs.  The rebound card then inherits Calibration mode, causing the first
-normal playback to run calibration and trigger writes to fail with -EBUSY
-until the watchdog expires.
+SoundWire core treats source_ports and sink_ports as 1-based bitmasks
+covering bits 1..14 (matching .num =3D WSA884X_PORT_* + 1 in the dpn_prop
+tables), and sdw_slave_sysfs_dpn_init() creates dpN_src and dpN_sink
+sysfs directories directly from the set bit positions.  Using 0-based
+indices exposes dp4_src instead of dp5_src for VISENSE, creates an
+invalid dp0_sink for control port DP0, and swaps DP4 and DP5 directions
+in sysfs.
+
+Using GENMASK(WSA884X_MAX_SWR_PORTS, 1) & ~BIT(WSA884X_PORT_VISENSE + 1)
+for sink_ports and BIT(WSA884X_PORT_VISENSE + 1) for source_ports would
+match the 1-based port numbers in wsa884x_sink_dpn_prop and
+wsa884x_src_dpn_prop.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D14
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D7
