@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430039;
-	b=cNBY2sg+hbADz8M1Yv2mFlqew/8Xslst4PmYR/7osfxYabFjMzszZKKBmLUMLuq6YxKJ
-	 ZTt81Amh84LPrywZFc9jcMh8vaKy9IS1ag6ClKCvczN1I3JiBXm7xatm8Wra7E3ht3QNR
-	 If11Ge9jGi36vxn64JpJDQXFq/Z260ITcgl87ghifj488W337V3kit3Feh21UwY1Mlrrx
-	 KffXfgneRE2hh/ttrZ/x6iWcnciI3FEf1LUY7jiaiw4IqbBdjlyk2QEEUm1SZQJNd4KrK
-	 3YBvUbRe0JhqwXXz4s+fuTe78lPaoY9ma1yBl3DbtanjlRzUpZIBRUPel1cOXKoQd9g==
+	t=1797430075;
+	b=YC+HMzWjjsGhTuTbJLIHz4Ag7KsFlj4WMNuPmFI97vW4yYfvuCytPdBlOlt4nEYV4enk
+	 PkkTjRMCdGKohsnu1MuwoI8452mI1I0cTNZDed4ezNPbDIlCeJdUhRA8tpy7E/f3fBAq+
+	 qFWG1VXLr8E9Yihd5W0FXSp846FcWnR5KL6+K3AX6ghYT9NLyFi0d1BH2edFIe456dZr0
+	 BLWpF//O62XEXY1ngqu8YuVjps9nEat1jPAMtYIOYQvnrmqCOpRGsglTUrP/QpOoBC+NX
+	 6mob2PbQCYWuu/QtXQ+3crsSlLeeSCibcTbFRKAmxuWF3hBHK3dCGiz48tmvqhSGTUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430039;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G4dETEWiVsNnpySAnCwdQu3hQgGLTKqwzNGixn5PNN4=;
-	b=aumWAZT6otm5r8hcWCgyXbayllcTD5yY6H1xIoHlv2BSiRqAaSf9jmFWGAxXQCWEDq8d
-	 xhUB5nQcPg8oyyqomRew6EgFs2u1Gn66SuhqKZhvpZde4A5o80Vdl4wWfl7OE47ZN/914
-	 x4NH4wwjAp+2iPCqDWvBDRD0zpYNCGo7ZVLC1X56nloI+c8UJPrUlAjp8eLP2IaPEBKCY
-	 9Qb47QRTd5IzHIwV0DfSv+z6CCOxro3ImrjiizXO5HToD8ehRfCZIbq0TlTqxrmqjFcE/
-	 z8g/ExGocZTooMohPmIL93EPrW1axu/zv+o2l7jzLZ+1nVr3eDPD4MpjHd4j4LXoePA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430075;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1kj2GCsgw8ytgkdRE0JuZdXfBXPK/4CpwNSBkQ0V2As=;
+	b=jOicxdtetBrVebnpkBCXo6z8h76RJErJ27wuf0jW4AC9JaPt4utdUi0Zg3FR1vuu6xfm
+	 6eqbGnIQGOE/fVYTf9AeeT1UtTNXKh825O3IPJOlVCNLtKeVllVZxKTSdFh6X5LdW07e1
+	 3/Th85BKFLYXnNaG1IJkSYDP0PP/vKhBMvXr/qHWL/CUbmnBK9spAwAwTKzZxX+j0Uyfg
+	 wZ5qMNkTpCFPXr/e5eJoyMTrI3LsD6QcDuaupi9zdM/ynlKuDrlTe7OQcX6/diEi7zl1v
+	 rbbDzlf0y9ISnjrZ0Ze1dBSvQsEbKSqTFQKYZGfipaoBM6la/8GWIlMOoxf+V7VIIng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hkl6kXxt;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfJOFB9H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3E1606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A110B606A321
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hkl6kXxt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797430036; x=1797689236;
-	bh=G4dETEWiVsNnpySAnCwdQu3hQgGLTKqwzNGixn5PNN4=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Hkl6kXxtlCW74PLQ1pm8/eF6uQQ/uUz7r6Z0GwpP4VzroSbXNMdlRJVlrdc45eMSm
-	 Hk8u8cvIf1w/XGLoPivBETswD7Fh0cSvjun4L37brs7E4BJIbHPEQgXzz3b1/cZLE0
-	 srSjj8z4VvEFn5Ip8rDjME0xtZnL4ckKGeVgBuZkBPXIxta2GPE6Uww375JCZP9qAV
-	 ORjbaCL+n/ySVf71+U8NMosJkjOMtjqh9kaINRRckQKjFTcWrc7mmkuJtQmAQV432l
-	 ofABSNU4RzfHUb/43TYjWuhjUhtwrLuAU/TP6K8lbLXXnV3PyoKxAMtYbAI4TeQWKP
-	 gVqf0FGEjD5Dg==
-Date: Wed, 16 Dec 2026 14:07:11 +0000
-To: Sylwester Nawrocki <s.nawrocki@samsung.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Simon Shields <simon@lineageos.org>, Marek Szyprowski <m.szyprowski@samsung.com>
-Subject: [PATCH] ASoC: samsung: midas: Release DAI OF nodes after card teardown
-Message-ID: <Gc9t3W8iW27B951GIiTNNBdgYNCo22U-k03QuoThlxnDj-bcLLIXKw5heatxzpjxpgkI9C8bivcALH1QyemYVBRjtYbXIt1JtBMYf6BJ264=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 4c5cadde676e2085893a371e2f294164e84401a5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfJOFB9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692A91F01562;
+	Wed, 16 Dec 2026 14:07:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430075;
+	bh=1kj2GCsgw8ytgkdRE0JuZdXfBXPK/4CpwNSBkQ0V2As=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kfJOFB9HUTNepmCJkrc9lzElffrzZxBkP97pqIp7Soy+DkzSDYc3OMUpFPI7/RRRp
+	 QUOpNyMAuVayh/OU4UmsgBnhApjDS6i7x4Cby5roCa0gtxUL6KFsaBSmz9Ykc0lPq4
+	 Pyx9zIhimjBS7eaCEvkxvY+jPbgIeE509EcTZcp2jdhtJJTaHrVggDhbr+H/ZTxArf
+	 O8Qbr/xigdrl6yLIovk60F7v5x4pdi93LXSuw+pq/udFhcn/haILjudXf6jim1musf
+	 ny1JMxpLb9fom28WnYnPbCxDDfKgOCraR6xpxoWE0638VkjMlbUmHwt7G2X92UOx9v
+	 jX8GeoTnsd40Q==
+Message-ID: <sashiko-outbox-273161@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: mediatek: Release common platform and ADSP OF
+ nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
+In-Reply-To: <6IYM7tHvcoynijdbdpzQKGMK1Amcj3yBpyl6ngr-s5ZL0xc9XUL5xBCajAaXW53wkpQwa5lLxPBvwIlvWoGxdTSrkSGhqD-KKIPxStzEiPg=@proton.me>
+References: <6IYM7tHvcoynijdbdpzQKGMK1Amcj3yBpyl6ngr-s5ZL0xc9XUL5xBCajAaXW53wkpQwa5lLxPBvwIlvWoGxdTSrkSGhqD-KKIPxStzEiPg=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,111 +60,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:07:55 +0000
 
-The Midas machine driver stores CPU and codec OF nodes in DAI links but
-does not release their references when the registered card is removed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: mediatek: mtk_soundcard_put_node() leaves stale
+  platforms->of_node
+--
 
-Register managed cleanup before card registration, return both nodes after
-teardown, and clear the static link pointers. A QEMU KUnit test checks
-both node puts.
+commit e206c4af83734a8f5229675a093cea1fccc31e26
+Author: Minwoo Choi <binast.c@proton.me>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+ASoC: mediatek: Release common platform and ADSP OF nodes
 
-Fixes: fd0ea9cd9698 ("ASoC: samsung: Add sound support for Midas boards")
+This commit adds a devm action in mtk_soundcard_common_probe() to release
+the platform and ADSP OF node references on probe failure or device removal
+when using the non-legacy probe path.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/samsung/midas_wm1811.c | 38 +++++++++++++++++++++++---------
- 1 file changed, 27 insertions(+), 11 deletions(-)
+> diff --git a/sound/soc/mediatek/common/mtk-soundcard-driver.c b/sound/soc=
+/mediatek/common/mtk-soundcard-driver.c
+> index d0a7dd619feb3..227eab6893c92 100644
+> --- a/sound/soc/mediatek/common/mtk-soundcard-driver.c
+> +++ b/sound/soc/mediatek/common/mtk-soundcard-driver.c
+> @@ -134,6 +134,11 @@ static void mtk_soundcard_put_card_reference(void *d=
+ata)
+>  	clean_card_reference(data);
+>  }
+> =20
+> +static void mtk_soundcard_put_node(void *data)
+> +{
+> +	of_node_put(data);
+> +}
+> +
+>  int mtk_soundcard_startup(struct snd_pcm_substream *substream,
+>  			  enum mtk_pcm_constraint_type ctype)
+>  {
+> @@ -351,6 +356,22 @@ int mtk_soundcard_common_probe(struct platform_devic=
+e *pdev)
+>  	}
+> =20
+>  	if (!needs_legacy_probe) {
+> +		/* The links keep these nodes until the card is unregistered. */
+> +		ret =3D devm_add_action_or_reset(&pdev->dev,
+> +					       mtk_soundcard_put_node,
+> +					       platform_node);
+> +		if (ret) {
+> +			of_node_put(adsp_node);
+> +			goto err_restore_dais;
+> +		}
+> +		if (adsp_node) {
+> +			ret =3D devm_add_action_or_reset(&pdev->dev,
+> +						       mtk_soundcard_put_node,
+> +						       adsp_node);
+> +			if (ret)
+> +				goto err_restore_dais;
+> +		}
+> +
+>  		ret =3D parse_dai_link_info(card);
+>  		if (ret)
+>  			goto err_restore_dais;
 
-diff --git a/sound/soc/samsung/midas_wm1811.c b/sound/soc/samsung/midas_wm1=
-811.c
-index 872bb7af9e6ec6471c15c6a457c7d7cb5a7d287a..e7cadccb6de04e0447d02a0f48b=
-6f70e009976a5 100644
---- a/sound/soc/samsung/midas_wm1811.c
-+++ b/sound/soc/samsung/midas_wm1811.c
-@@ -574,6 +574,22 @@ static struct snd_soc_card midas_card =3D {
- =09.late_probe =3D midas_late_probe,
- };
-=20
-+static void midas_put_dai_node(void *data)
-+{
-+=09struct snd_soc_dai_link *dai_link;
-+=09int i;
-+
-+=09for_each_card_prelinks(&midas_card, i, dai_link) {
-+=09=09if (dai_link->cpus->of_node =3D=3D data)
-+=09=09=09dai_link->cpus->of_node =3D NULL;
-+=09=09if (dai_link->codecs->of_node =3D=3D data)
-+=09=09=09dai_link->codecs->of_node =3D NULL;
-+=09=09if (dai_link->platforms->of_node =3D=3D data)
-+=09=09=09dai_link->platforms->of_node =3D NULL;
-+=09}
-+=09of_node_put(data);
-+}
-+
- static int midas_probe(struct platform_device *pdev)
- {
- =09struct device_node *cpu_dai_node =3D NULL, *codec_dai_node =3D NULL;
-@@ -722,14 +738,21 @@ static int midas_probe(struct platform_device *pdev)
- =09=09of_node_put(codec);
- =09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(dev, midas_put_dai_node, cpu_dai_node)=
-;
-+=09if (ret) {
-+=09=09of_node_put(codec);
-+=09=09return ret;
-+=09}
-=20
- =09codec_dai_node =3D of_parse_phandle(codec, "sound-dai", 0);
- =09of_node_put(codec);
- =09if (!codec_dai_node) {
- =09=09dev_err(dev, "audio-codec property invalid/missing\n");
--=09=09ret =3D -EINVAL;
--=09=09goto put_cpu_dai_node;
-+=09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(dev, midas_put_dai_node, codec_dai_nod=
-e);
-+=09if (ret)
-+=09=09return ret;
-=20
- =09for_each_card_prelinks(card, i, dai_link) {
- =09=09dai_link->codecs->of_node =3D codec_dai_node;
-@@ -741,24 +764,17 @@ static int midas_probe(struct platform_device *pdev)
- =09=09=09midas_ext_dai, ARRAY_SIZE(midas_ext_dai));
- =09if (ret < 0) {
- =09=09dev_err(dev, "Failed to register component: %d\n", ret);
--=09=09goto put_codec_dai_node;
-+=09=09return ret;
- =09}
-=20
- =09ret =3D devm_snd_soc_register_card(dev, card);
- =09if (ret < 0) {
- =09=09dev_err(dev, "Failed to register card: %d\n", ret);
--=09=09goto put_codec_dai_node;
-+=09=09return ret;
- =09}
-=20
- =09return 0;
--
--put_codec_dai_node:
--=09of_node_put(codec_dai_node);
--put_cpu_dai_node:
--=09of_node_put(cpu_dai_node);
--=09return ret;
- }
--
- static const struct of_device_id midas_of_match[] =3D {
- =09{ .compatible =3D "samsung,midas-audio" },
- =09{ },
+[Severity: Medium]
+Can releasing platform_node and adsp_node here leave stale of_node pointers
+in the static DAI link platform arrays?
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+Just before this block, mtk_soundcard_common_probe() writes both nodes into
+dai_link->platforms->of_node, which live in static platform component arrays
+(even when mtk_sof_dailink_parse_of() shallow-copies struct snd_soc_dai_lin=
+k):
+
+sound/soc/mediatek/common/mtk-soundcard-driver.c:mtk_soundcard_common_probe=
+() {
+	...
+	for_each_card_prelinks(card, i, dai_link) {
+		if (adsp_node && !strncmp(dai_link->name, "AFE_SOF", strlen("AFE_SOF")))
+			dai_link->platforms->of_node =3D adsp_node;
+		else if (!dai_link->platforms->name && !dai_link->platforms->of_node)
+			dai_link->platforms->of_node =3D platform_node;
+	}
+	...
+}
+
+When probe fails (for example, parse_dai_link_info() returns -EPROBE_DEFER)
+or the device is unbound, mtk_soundcard_put_node() drops the references
+without clearing dai_link->platforms->of_node.
+
+On a subsequent probe, the !dai_link->platforms->of_node check skips
+assigning the newly parsed platform_node, leaving the links pointing to an
+unreferenced node (and causing a use-after-free under CONFIG_OF_DYNAMIC if
+the node is freed).
+
+Clearing the matching dai_link->platforms->of_node pointers before calling
+of_node_put() would avoid leaving stale references in the static arrays.
+
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6IYM7tHvcoynijdbdpz=
+QKGMK1Amcj3yBpyl6ngr-s5ZL0xc9XUL5xBCajAaXW53wkpQwa5lLxPBvwIlvWoGxdTSrkSGhqD=
+-KKIPxStzEiPg=3D@proton.me?part=3D1
