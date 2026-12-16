@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797438218;
-	b=g2mambDcms/e8KtqOUNjfutdK1QBqhWu6yPBDwJw6QuD8aGMtx62PCI0khRdYSH6GTAo
-	 Sl5PW+GzbjbSKT1wZxik3tJNrotv4jj0axcuxSQF+4+NlDAVSG6jRZ+aT2oMMEZML4RJz
-	 60Sbgpqesc2ZZqBLO3GLRu1GwUns0l0Gw1NMnGMIV9fwyQbkW6KeH1Ics2l/sXGbg58cZ
-	 4S2BoX/gUmUFkMmefsmRUeo4da+EANQMO0IAzz0HPCGXUHW3ElQM3TFNC4LDq0srnWf2P
-	 7Z62XN1NAOUk+ehv5jsrfne2yMAIo5X1GcNvASpXhWlnn0jTLP0DKCSAJS+7FLi5KvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XJy8vZ5X72hn10hiseq9NYB++D8horIAKFoVx2XlEbE=;
-	b=bUe1E2w4HTgeBKya4O3UyfGrg+FSjgO1RIAVYSzVdpy+VX8K845GEcSw9wBJDRDjLyDs
-	 W3oc4pHPCvG+aqIiltPpBkSn+dlDKjJXsLWp9h3T0Lj24ESg/BWXhEuwze0KIjtANOH+K
-	 /5Mu/4Zvs0CBcfsguCCUfrKQrrwaey78lHTLdQ9qWOXGWFx9QqcDW+g5p6ZRIpUmTkJE5
-	 zJuFJ0FSpAlHWxCMEUAQFY+oMGtYDVuFA5/u95iUNIFCVR+7zm2tF3MYQMMBGPnVUEKTH
-	 wDSok/0cubfwGbUHnYGCjoElg8+KeUADN1M2qyZixcgWno5/2skPe6RSaB1RZJatndg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=J0fKlRyC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.39
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012039.outbound.protection.outlook.com [52.101.66.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797438238;
+	b=xz/kqPbnOX8m5RvDZx0bnt+BriArzSH5yW8PWopNCtIJyIhirK/w4AAvE2xpm2cCwmmh
+	 wyQ9BVzRLqwhiJ/gQcAt8Xy6MHz8pbni8MBkHgy0fa75aylsxGLbSd/3lqEJHcifev7wV
+	 0yFcFNKBcgdI6r5Pebcw2oG3Dek2JLbZxY+el6q3M1rWYVQqv7ZlPmZXprbykIiVyAyuq
+	 I+L0UjvxCely/JwtYL5jWs8fx5h2OTvz+S/Yyebk4H0XPpA7W48PsOTsmqY9URczbpuz8
+	 PLYbB281iqg3t83Qydjlpw6r+7wfY2RdI8MGjGwxhHAJjF5qDAKX5GAvcJ7n+4AQt1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438238;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XQhWJKwpNWm+1tbo4fiv5x7Zn9zL64MrJVkdQVQwDpw=;
+	b=NMNuyMGr/O20N9HIBdwM0CFhZiKoNODQZAoR0ySRGYFW9u/yDrViwcDHIDAvGZhCd/vG
+	 DtKRgW3sHB6Ki6Z3+zkKPQXeTVz0SGaqQOQLAF+Ex95zbZYNlL4vMXWRJ1Ud+EV1R0pw5
+	 3KEjYvLzHQZH88IquTq6bNbum+mls6L/+JkSpm672ujd4Wy7NEjCQIvP6MqueZzGQ2sg9
+	 nuqnOOpvYnoSTzIUMd0rGwpL+qu4tSIXyceejVBp92nBolqvFbBL269PsmlnoRqKYBO6o
+	 n3K2kpxrQ03CFdidlxWpTTuQT+znVVJTXUUdPkDoRUY8NwdQ0l/lQy1W91ExaC5dfLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudQ8kOE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9CA606A32C
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 16:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9CA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81A4606A322;
+	Wed, 16 Dec 2026 16:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=J0fKlRyC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bOlHO+8FzTOI5HagYAYwQRe8e+BYDUrmvSl6VpYFOLAsX4igvNwmGxYnLCL9Df7CU7yGSnldYJE3u/xdW6DoLJEr1WgfT/m9/UbcdJksT2x13+XK+d3R+jGB6dPetHBZvnMfVVH5hyvjllg5tozml1FOjlqrrwzAbdxoFsdO3cI9BRp0aRcqnCzwNzXJQquiQ2YwRkemZ9QgbOmP5S/dDw/erGVbBrtrzIWq3qmkN6BQKFHxeql2VF1kl6EHzIrDuZw8K/49T9qJHr7QwrGr2Qu7H3lAnjLVK2pL4YLCP9RqdDW0ZJnYAc02yxmRR94cd1/7mhlAQ3+LDC26yF/kyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XJy8vZ5X72hn10hiseq9NYB++D8horIAKFoVx2XlEbE=;
- b=c/tkOsWf6ifEqU3jTGFHI5/la2E965KlOpWJirOlbiYngMbR/U0Svze1hFRknWFX81ydMUb9imR0M8KBhgaSFJ5FXxcRHXsQMvaLZzIzPsNXoJeTW0o/YDWQN2c8sWW0BENfRliAv1fQnaLOeosojWW8xXE0bT4IyzhoZvfreWipDi+DSxs3im7AhKdEYjGjjGKSIswtirqbXV77DXyuhdtY095GToA4O6rAhiefidZeiln/B+ZanNUrahtn/ksS97TeCh+y9ECBCdeKNF7G3EM8e0OzEpjMW3T1Hb8vMTGxK5/DmpNfaAb3pqV7Ts2D92qzphd1fsPIVQi/4w/KEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XJy8vZ5X72hn10hiseq9NYB++D8horIAKFoVx2XlEbE=;
- b=J0fKlRyC/Hsk5a3PUyIirTE48ZyUu215QHjSxgPzXOR+xVQJPpqyc5pbKesOOLJFi4Xp+cq8FZD7sssHFfhctAer+DxcTttq0qEL/xG//dluBEXtwNdYnt/PqDxS5qQbdV/y9T/aLg9JTiXxL2WQPYapCANcix8xfI+I6ut0xLM5QlgSGbU4W3UoV++NGqSvhYNG7vWDB719MvyEC2447j2ZSSjx23na/tVdNo3S8xlAgC56+MmS8esqOQPF+DgLLQkxQZNeZiYmCg8m1X7aWvjtTkdpwXTsmNjBWS4xfd4Hrs0LOBmLlrrSX+lRAXW8Er+weOBIuCPz9HX79UlLfA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB11867.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 16:23:35 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 16:23:35 +0000
-Date: Wed, 16 Dec 2026 10:23:27 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Minwoo Choi <binast.c@proton.me>
-Cc: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
-	"linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH] ASoC: fsl: imx-rpmsg: Release codec OF node after card
- teardown
-Message-ID: <ayK6_5f4ucW7SgDk@SMW015318>
-References: <BBvyHAMYgveeNEeXY7pj48ExWZevWszFG9UeTmTUGTdlrjEb7yrBaHBAWVerxhh0bzgY_8vkLRp2Csic5M8i37od6DOYy-1rVImzzMdcLoA=@proton.me>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <BBvyHAMYgveeNEeXY7pj48ExWZevWszFG9UeTmTUGTdlrjEb7yrBaHBAWVerxhh0bzgY_8vkLRp2Csic5M8i37od6DOYy-1rVImzzMdcLoA=@proton.me>
-X-ClientProxiedBy: CPH1EPF00000541.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::655) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QudQ8kOE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06E21F01562;
+	Wed, 16 Dec 2026 16:23:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438238;
+	bh=XQhWJKwpNWm+1tbo4fiv5x7Zn9zL64MrJVkdQVQwDpw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QudQ8kOEEdDidhgFMkaXcNN+GQqA9ByTj0OlTG1hdCU8aTiGzePrlTr9cF5wq3unH
+	 5uYQ9pnsSI0eC2S/FEFCbs4x/UKya4fzKIYu/M6hDr0T8SCnCvNHBxBWe19A+f4DRA
+	 /ePi9Q/PMnWrrlP7mtc7etPuXjuQCzaOK4fZFS3yqjR4j2zJOzC9iGKGcpXF6QGTNF
+	 v/gLsQ7CPaKOl6r89kJiX8b0WXKj9SBv1gVE5dXrQB9HameMxMZNAO/MUHwYKWlet+
+	 KFPSAb1u0i8u3Kvyt3e9PE9NLID3R52xfyyq1euoOFts9wlHZkU9Gcz7zGbfXY9PjD
+	 UMlu9aLCOic5A==
+Message-ID: <sashiko-outbox-273460@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/14] ASoC: mediatek: mt8192: Add MT6983
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-aries-audio-v2-10-1bfa21fab238@yahoo.com>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-10-1bfa21fab238@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,123 +60,173 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11867:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 56c0f1dc-1ccf-4969-a5cf-5e644c83ef8d
-request-id: 088d029f-5167-43cf-301b-08df5b90eece
-X-MS-Office365-Filtering-Correlation-Id: 088d029f-5167-43cf-301b-08df5b90eece
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|23010399003|366016|1800799024|7416014|11063799006|261021121427099003|261022105027099003|261026121527099003|261026140227099003|22082099003|18002099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	PVK61QYMTyzrwDfp4x++nYQDou0TRaxZ8cSojfqIU37KGrq/NGsTVpe7lO+OsPwmVOt8mR/sLLK3En6QQ61NV9ovpqK/Rqi6KIwFBapszVb6ygB1zmacK/vqfYLYxQ5oPK35l1vydHGiBnhYdSfPkIK2HKt4NLiHOc2gAg7LLANgJYYX19P13ec4bidp5RCy+HkRI4zrHYRxcKEfQqfgc/kC2tAnrKvvEH9dPjbsWc/6xwpuKzqYgrk1Q4xx4pz02mOoYqrS75epZQRWozViWhNmzkhkiiBqDD0V3uCY8eHQtgMjjmuQFzI31HE5sRRvQ1RTM5u5v4oJZl1wgZxdz0J42qT7z7BOJbVzy40d7hEuVqPCWEmb83H7IvvLJ9G+zn6LM54EbupTrFHTH734xSbIgDBLaUwLhFfnjbuZ4OFEOcq3AZqO4kTg8yF3Ua8ckea16hLZdDhMOs1ZW+gBUUP44WbNtg4agIm5wkt33yHkEswJA2AKOeFL/c6jvCT/Sg05z2MERtRTwdULAj4BdF7splkhzxb3DFqcpeFHxq5AE5JYKCg1Rre6ofTOgGv/rK9bmClVQOiCp2SCiAxCFYOWGU134igxoy19T+4axs9U1BuK8nJIr88we8Mf0aKvaGGhzxcwyxAZu7L9f/d4zqFBO2oAji0doOVbEY53iyI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(366016)(1800799024)(7416014)(11063799006)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?i4eYrOjT39VEzwdpTF0X63SEt+TjJILEoD41FQGZvQB1PCGqWAxEmnUbe+VY?=
- =?us-ascii?Q?1cG4T8DOu+h6PREik5JIH1SwA2Yw8gkFcVHG5mywZAMNHxkWk+1F/L1C3oH9?=
- =?us-ascii?Q?7of17MnJGVWodL19ln7el8znYH/9iBRZOocBecBd4tFd6oI64eJfjzqCdqh/?=
- =?us-ascii?Q?yYmF06Vb2QLx3lC0mKNqh+qZZjdFr3RA+1Pz94AGKfJXKn+7MliqblyWXcA6?=
- =?us-ascii?Q?j4ia3M8CpCE7XgN2ima+Gefrs1lLbbwCvMMbJmRKwntrwkx8wj9bkefVOGPO?=
- =?us-ascii?Q?w26kQ6y0NYU5ZZdHRn74jmMvW+QorZOtjaskY8hRL9sSyDRFv+DuXOP26kSb?=
- =?us-ascii?Q?6s3lX0t5vFkIG2EEZRbBmZbmHb8Cd8weLcTszRdTUJsQoOPWdLoeXgHLrtNy?=
- =?us-ascii?Q?CfRAVbukZFYLRDXBRlZyYfvwyBZw2/EkDxBX2OMTVRWbC0ZPI5x7TAvMEzV+?=
- =?us-ascii?Q?DRxJvFjVxDmOFb5onbgEGG/n57uSet+28MhHFSWN4lg3QPRLmWtaKbjBURKA?=
- =?us-ascii?Q?nRho+p5vOib4NZZ902/9d7HQNCxLQvZEAQA8aylI8SK+4YFFRAdRZJZEEmuK?=
- =?us-ascii?Q?zgNQCPVwCNi6Z+L5KeJ5iKYlDgRX9AFcy/8oz7rIN+6TrV9O0qUaTP3UH32s?=
- =?us-ascii?Q?V+cQ9k6Flaf5lkwA+z4kSxUuvYj34VawYWVJ79ChV5IHqatoE9Qfe4YvxLW6?=
- =?us-ascii?Q?4Y1knUt1p5Yjq3qPOfRpqj64Rl2tyjn+l1aVagKX/8tqeER4Tn3gKseHnIfC?=
- =?us-ascii?Q?fUBt7YoiEYx1rVsaZ8tKN8FLm6jMoajW3J19mzROAzGyitlaLjlIGslOlhSD?=
- =?us-ascii?Q?uTfhV3dCYK/UXMPZVEPAnVCyRRGGdS0hEJQa35Bb8eL10rLDAYFPxVDZ/jiz?=
- =?us-ascii?Q?u2tE7otbfUI8xAfDmYRk30Mre2sQYcH6cdDxPleihEjw2B6roaHVk+22bQtz?=
- =?us-ascii?Q?TTAxzW01eSr5SnqigXNz4noXBu4C0b3OhMvWkJ349DuqgKJHqLS4KIviCzQD?=
- =?us-ascii?Q?8vng/Lu78j4O67kyweRix1hKndXHUrqHrm8opkGoznYI/+3yPJx7wqPswfGK?=
- =?us-ascii?Q?pjv8x9DnSSwJdQ1RfmPwe9ihqTvIpX6w/j/b6/DyIlepLs6OINgcRakOdGsD?=
- =?us-ascii?Q?FV5y4598PGtVL6ApoXfehBCRBl2Bo161lu2x7HcmKySjzfiqWRUZkVJzxdno?=
- =?us-ascii?Q?fgVluQsMELnxd2edDDUVsxYhcPwthJGF+kEqyCwgBDs3IhmUTYLhWaQMnBA1?=
- =?us-ascii?Q?VpJIZM0Q9s436RtnqjhAwkRmD3Urw79R0hfdLRM1mmX1AJ/gF7bgZkCLGcTp?=
- =?us-ascii?Q?DJR8+r0a9vnQMAf9KJuiLlExq5BvAvduRuE1qwJszmslETLyq/0opbtCDAR/?=
- =?us-ascii?Q?zmbJPPUtejKigw9i0paT6hZuWPrdRQ7U7sAaXKw3Q4ofNj5LJW3bdJ4JX/WX?=
- =?us-ascii?Q?xKIzL8R6RsxoqSJZxYls9hS5TcqV4HUOqub0ToWPjJ5lufvVq0QjEM9rBX46?=
- =?us-ascii?Q?uJRM5xwIl9erR7Ze0ZHFAZRX0OrLa2PI7oCiROplUTUaEn4RiY7RCP0hsw86?=
- =?us-ascii?Q?g421tsK61qno4oENRXp1N6ky+kUiDqsTcxX8Rq+D8/ZYG63gTqsUoFxFcm6k?=
- =?us-ascii?Q?CI8deMoihypFYXfDpaUwsvQBOSB9GmUoU7T+d7lVWJuRQhXvq2e8ab9w3n3d?=
- =?us-ascii?Q?zaAxklil8PZLrcPNUQhjNFbZV7u+03m7+2ufajD3oTo0+Pwp3iIT7JBafbpE?=
- =?us-ascii?Q?pMAwKZcI+pwZ7csaoSi5LfR0DtmKjMDSE0i8dSogNIs8HqR9h8G6?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 088d029f-5167-43cf-301b-08df5b90eece
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:23:35.2137
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: q4YpEkbysUcRY9EtW5GF6UsFHuLu9SQsLDbVGV1cIcRrNE5HFeKme4IFeaSLWal47OVIKQZFHR8eWbqxNpDJAY5no2d0uTxX8JcKf7KJvFuKGiZPMT0UkDqizXuRmT+v
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11867
+Date: Wed, 16 Dec 2026 16:23:57 +0000
 
-On Wed, Dec 16, 2026 at 01:58:19PM +0000, Minwoo Choi wrote:
-> [You don't often get email from binast.c@proton.me. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> The RPMsg machine driver retains a referenced codec node after phandle
-> parsing. A deferred codec lookup and normal card removal both leave that
-> reference behind.
->
-> Register a managed node put before card registration. The node remains
-> available to the DAI link until the card is torn down. A QEMU KUnit test
-> checks the deferred lookup path.
->
-> OpenAI Codex assisted with source analysis, code and commit-message
-> drafting, and KUnit test preparation. KUnit was run in QEMU.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] ASoC: mediatek: mt8192: missing device_link for iram SRAM
+  gen_pool
+- [Medium] ASoC: mediatek: mt8192: CH34 paths write legacy RX_CFG0 under
+  mtkaif_v4
+- [Medium] ASoC: mediatek: mt8192: 48 kHz MTKAIF v4 check rejects
+  AP_DMIC rates
+- [Medium] ASoC: mediatek: mt8192: mt6983_afe_hw_params() lacks no_pcm
+  check
+- [Low] ASoC: mediatek: mt8192: ADDA DAIs advertise non-48 kHz rates on
+  MT6983
+--
 
-Move it after ---, just let maintainer know thats. Needn't record in
-commit message
+commit 626c60919c4473907bce9288f486ee5790133392
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Frank
+ASoC: mediatek: mt8192: Add MT6983
 
->
-> Fixes: 39f8405c3e50 ("ASoC: imx-rpmsg: Add machine driver for audio base on rpmsg")
->
-> Signed-off-by: Minwoo Choi <binast.c@proton.me>
-> ---
->  sound/soc/fsl/imx-rpmsg.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->
-> diff --git a/sound/soc/fsl/imx-rpmsg.c b/sound/soc/fsl/imx-rpmsg.c
-> index f6a2633bb812d26b705db4a4a233350044fd4f5d..bab0417ed447aaeff06e28d178686b144ae8b7ce 100644
-> --- a/sound/soc/fsl/imx-rpmsg.c
-> +++ b/sound/soc/fsl/imx-rpmsg.c
-> @@ -23,6 +23,11 @@ struct imx_rpmsg {
->         struct simple_util_jack hp_jack;
->  };
->
-> +static void imx_rpmsg_put_codec_node(void *data)
+This commit adds MT6983 (Dimensity 9000) AFE support to the mt8192 driver,
+including MTKAIF v4 uplink receiver configuration and an audio SRAM fixed
+buffer for VUL12 capture.
+
+> diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/media=
+tek/mt8192/mt8192-afe-pcm.c
+> index 0be3bbf10ab07..93002db8c68a4 100644
+> --- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+> +++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+
+[ ... ]
+
+> +/*
+> + * The common hw_params only clears the bytes in use, but mmap() exposes=
+ the
+> + * whole pages of the SRAM buffer, which other SRAM users may have writt=
+en.
+> + */
+> +static int mt6983_afe_hw_params(struct snd_soc_component *component,
+> +				struct snd_pcm_substream *substream,
+> +				struct snd_pcm_hw_params *params)
 > +{
-> +       of_node_put(data);
+> +	struct snd_dma_buffer *dmab =3D snd_pcm_get_dma_buf(substream);
+> +
+> +	if (dmab && dmab->dev.type =3D=3D SNDRV_DMA_TYPE_DEV_IRAM)
+> +		memset_io((void __force __iomem *)dmab->area, 0, dmab->bytes);
+> +
+> +	return 0;
 > +}
+
+[Severity: Medium]
+Can mt6983_afe_hw_params() wipe the active VUL12 IRAM buffer mid-stream when
+invoked for a BE DAI link?
+
+mt6983_afe_hw_params() is installed on the shared AFE component driver used
+by both FE memif DAIs and BE DAIs.  If userspace changes DAPM routing while
+UL1 is streaming, snd_soc_dpcm_runtime_update() -> dpcm_run_update_startup()
+aliases be_substream->runtime to fe_substream->runtime.
+
+dpcm_be_dai_hw_params() then calls __soc_pcm_hw_params() ->
+mt6983_afe_hw_params() on the BE substream.  Without a check on
+rtd->dai_link->no_pcm, snd_pcm_get_dma_buf() returns UL1's live IRAM buffer
+and memset_io() zeroes all 32 KiB while VUL12 DMA is writing to it.
+
+Returning 0 early when snd_soc_substream_to_rtd(substream)->dai_link->no_pcm
+is set avoids clearing the FE buffer during BE hw_params.
+
+[ ... ]
+
+> @@ -2197,6 +2257,11 @@ static int mt8192_afe_pcm_dev_probe(struct platfor=
+m_device *pdev)
+> =20
+>  	afe->dev =3D dev;
+> =20
+> +	/* Check the SRAM pool before any hardware set up, as it may defer */
+> +	if (afe_priv->data->has_etdm && of_property_present(dev->of_node, "iram=
+") &&
+> +	    !of_gen_pool_get(dev->of_node, "iram", 0))
+> +		return -EPROBE_DEFER;
 > +
->  static struct dev_pm_ops lpa_pm;
->
->  static const struct snd_soc_dapm_widget imx_rpmsg_dapm_widgets[] = {
-> @@ -210,6 +215,12 @@ static int imx_rpmsg_probe(struct platform_device *pdev)
->         } else {
->                 struct clk *clk;
->
-> +               /* Keep the node until the card using the codec is unregistered. */
-> +               ret = devm_add_action_or_reset(&pdev->dev,
-> +                                              imx_rpmsg_put_codec_node, args.np);
-> +               if (ret)
-> +                       goto fail;
+
+[Severity: Medium]
+Should this probe path establish a device link to the SRAM supplier device
+backing the "iram" gen_pool?
+
+of_gen_pool_get() drops its reference to the supplier platform device before
+returning, and fw_devlink has no supplier binding for "iram".  Meanwhile,
+mt6983_afe_pcm_new() holds a fixed 32 KiB allocation from that pool for the
+lifetime of the VUL12 PCM.
+
+If the mmio-sram device is unbound via sysfs while mt8192-audio is still
+bound, devm_gen_pool_release() -> gen_pool_destroy() hits
+BUG_ON(bit < end_bit) in lib/genalloc.c and panics the kernel.
+
+> diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c b/sound/soc/medi=
+atek/mt8192/mt8192-dai-adda.c
+> index d4074e9142b54..b1c591dc8fb1a 100644
+> --- a/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+> +++ b/sound/soc/mediatek/mt8192/mt8192-dai-adda.c
+
+[ ... ]
+
+> @@ -1084,9 +1124,17 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_s=
+ubstream *substream,
+>  				  struct snd_soc_dai *dai)
+>  {
+>  	struct mtk_base_afe *afe =3D snd_soc_dai_get_drvdata(dai);
+> +	struct mt8192_afe_private *afe_priv =3D afe->platform_priv;
+>  	unsigned int rate =3D params_rate(params);
+>  	int id =3D dai->id;
+> =20
+> +	/* The MTKAIF v4 receiver is set up for 48 kHz */
+> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE &&
+> +	    afe_priv->data->mtkaif_v4 && rate !=3D 48000) {
+> +		dev_err(afe->dev, "Unsupported MTKAIF v4 capture rate %u\n", rate);
+> +		return -EINVAL;
+> +	}
 > +
->                 ret = snd_soc_get_dlc(&args, data->dai.codecs);
->                 if (ret) {
->                         dev_err(&pdev->dev, "Unable to get codec_dai_name\n");
->
-> base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-> --
-> 2.54.0 (Apple Git-157)
->
->
->
+
+[Severity: Medium]
+Should this 48 kHz restriction check dai->id so it only applies to
+MT8192_DAI_ADDA and MT8192_DAI_ADDA_CH34?
+
+mtk_dai_adda_ops is shared with MT8192_DAI_AP_DMIC and
+MT8192_DAI_AP_DMIC_CH34, which bypass the MTKAIF receiver.  Without a
+dai->id check, AP DMIC capture on MT6983 fails with -EINVAL for every
+supported rate other than 48 kHz.
+
+[Severity: Low]
+Should ADDA and ADDA_CH34 capture rates also be restricted to
+SNDRV_PCM_RATE_48000 in the DAI driver on MT6983?
+
+mtk_dai_adda_driver[] still advertises MTK_ADDA_CAPTURE_RATES (8 to 192 kHz)
+and mtk_dai_adda_ops has no .startup constraint.  Any machine driver without
+its own 48 kHz constraint will expose unsupported rates to userspace and
+fail at hw_params instead of negotiating resampling.
+
+[ ... ]
+
+> @@ -1217,10 +1265,11 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_=
+substream *substream,
+>  					   0x0 << 0);
+> =20
+>  			/* mtkaif_rxif_data_mode =3D 0, amic */
+> -			regmap_update_bits(afe->regmap,
+> -					   AFE_ADDA_MTKAIF_RX_CFG0,
+> -					   0x1 << 0,
+> -					   0x0 << 0);
+> +			if (!afe_priv->data->mtkaif_v4)
+> +				regmap_update_bits(afe->regmap,
+> +						   AFE_ADDA_MTKAIF_RX_CFG0,
+> +						   0x1 << 0,
+> +						   0x0 << 0);
+>  			break;
+>  		case MT8192_DAI_ADDA_CH34:
+>  		case MT8192_DAI_AP_DMIC_CH34:
+
+[Severity: Medium]
+Do the matching CH34 paths also need the !afe_priv->data->mtkaif_v4 guard
+around writes to AFE_ADDA6_MTKAIF_RX_CFG0?
+
+The MT8192_DAI_ADDA_CH34 / MT8192_DAI_AP_DMIC_CH34 branch below still
+unconditionally clears bit 0 of AFE_ADDA6_MTKAIF_RX_CFG0.  Likewise,
+mtk_adda_ch34_ul_event() still writes AFE_ADDA6_MTKAIF_RX_CFG0 and calls
+mtk_adda_ul_src_dmic() when MTKAIF_DMIC Switch is enabled on MT6983.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-aries-audi=
+o-v2-0-1bfa21fab238@yahoo.com?part=3D10
