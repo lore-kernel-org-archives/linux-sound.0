@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395324;
-	b=zru/bqEPVFG7szs8Rx8LXeAWPzHQ9Nd/qf9f78s2ABbgWaXrWSY+Fmrm9QjMCvGgHvnJ
-	 cwNV+NzktLxcThyj7fPcOdsajHbPQPJD7P9jzExoh4K4g1lNxHeTMZwXGVpDj5RYaxVs/
-	 tMahE0XLz9eHCKyd6SBl9bxrOiQTo8o6Tj4ViISmDvdED+e8q47Ov6cR2ssKPmzg1L8MN
-	 KlykFpARZp5NBuEFHqfNB9a1OV3t2yxHbdaMSiPuF6ZW8KPrmVTK3buOSbht16fdjB7w8
-	 JYJ5YY06qsD5mpwih+YckLlapsFXPVyrcistYT5osHUjH4rDs5Er+hHt4Hoa+CK6oww==
+	t=1797395335;
+	b=GVCbpOQ+nTVXatqjZgB0hRvTT+Z0JC16m9OjQnJhinhnnElJGPAMZDvNpjtcnpqsg3NJ
+	 ezIWiGBs4oohxxJ0EKGu0L4Lbe6VCHdAjXYypSOWaBOY5B74Tqr7XmlCtTUbyiLhz8hgT
+	 jB4VxE79T6fSV2ruBpszfi6T82EjXJGuy9VHjL/A5pxGnRSeuIoqZX20px4FfREuHZ0jH
+	 QhMP34JCn7XoFMLWFSC10QR4M93C2C/7wZGbUW47wZDZKutbjkiPW06bw8sWyjj4Z4XIZ
+	 AcYMBzpeL3HyKxP85CeTIZ6ZrvDTEOFq87bK6+Ft0djp3j+dWx+M1UDuEP35RLY0dOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395335;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=N91LnmJd4kre+LYaNk+vPWA81qOhTTBLpaQHg+BQ4hk=;
-	b=ZznNN378V+OKAvNpZyD31HPeZzf/8WmkIuQKnbMa3N1lfdzRoVfiGHsLUF/ZSd562mlW
-	 c2tnFgioibwynwwbVGg55U5YgG7n4RNwHhkQHUZr8y0V1whCTEU/WORekQuTHcG0yTtbF
-	 htABZqBAUil9ut1pIKKRcvZhxnC+foowOeGvtTafJ+NlaphsAMknxtBdv92mUfdoz0QZ1
-	 9hIfhJkg206Sgm0bfxfiZUr2WysL0K2omh6Lap4xwPyNxk4h1JgDYGlwi/zCFKz3Za0aI
-	 7lCetT6KYYl/jlpFOibZTaBStyLB+CFZTltx6uSFcsQyHitk89CbWpqLOkqmpfEsIZA==
+	bh=zXMch5XaAC3qYnASzcelVPVuFVBcTbAgJeTcF+ay0t4=;
+	b=yhGyvlPO3L57BloX+atYukHOXloNF0SuDCJrLSxYuRZYe2+qe0DontKvadLPKkxZAQel
+	 NmuKVAOOM+XvpRTbS/RAwqnisR5ENZIXPjfLFmCQe69TCBVEvVK9ixxkhkjkQ2u4LG6Z4
+	 3xcm15d4NjPRObq9Ik28jaahoBTnmqYTvFfC1BAFQB3Wh+OK5TjaFruLT/Q+83EQFXlqN
+	 4kDh7Xs3D4OGQe+ZUtd5DFButqFjsbJeKwD6Ze78HsEU2jZuSYPydx3pLmWSgQq0vaohK
+	 UWGo8TO0cFMpduRKWr46xbu2AXQiLommLTjYx05EGh7V8Rm8fLiCfdthklNlZfntEag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQKMAtTM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGk30HFs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C707F606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B062606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 04:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQKMAtTM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 470021F01562;
-	Wed, 16 Dec 2026 04:28:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGk30HFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCE751F00936;
+	Wed, 16 Dec 2026 04:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395324;
-	bh=N91LnmJd4kre+LYaNk+vPWA81qOhTTBLpaQHg+BQ4hk=;
+	s=k20260515; t=1797395334;
+	bh=zXMch5XaAC3qYnASzcelVPVuFVBcTbAgJeTcF+ay0t4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MQKMAtTMyUo5Hh2JRiOs4iiMAj6SnB92ND1Wyj77Imh2x00noIefzGAXTuwgoLqm3
-	 9dgQa798A0kYLBwoCAB8m4OrtDjTYuYSQv8zEZelJGfbK2NaDhJk34xKFqrXEB8V9y
-	 mT4ZuabOxUJ1bFMZsU4B15WYHK+0HLuWho02/cE4YvQolOxcuzGNFQL2Rl2JlrmTGu
-	 C6lXdEaCH2rd7ZNl8B8GZqvmJJabC3Ar4k820gh7PhnNykongMd3AExwpSOciKMgB4
-	 quYk3KDM8lEojysK3CSTeKHeUu6cYDBSse3mp4fRxGSoZBQzrZElLOsj2kqFPyadIz
-	 M6KZ0DMnp4pSQ==
-Message-ID: <sashiko-outbox-272065@kernel.org>
+	b=YGk30HFsEY4qAcErL1fDpIwIrH1pFXPUZc5x4/ZE+j37a46d8hSj/VHEae6GP1+uO
+	 AQ26Yqgaan+zBbF63fW87mlzGCoGgyl1E+8pKQxwFAYgVzrc94pU9R4sySlZ9LogN9
+	 EOP7KEVn/CCgnMUDb5Xou/qV/YTABmuyOnfRa0u2h4xsT3jwGsqjrQu0AKTJRjpqlb
+	 q9E6fAj0RkH1RG80JBaG6exzBe0ReraeL5daGv+BO0kQ1MlB3HlU+hkR+a5Vv6z6PL
+	 k29MSo0XYrgQJf7IUbFY4ZSp9KlWAC/jVzpRDJclQaAAX1TAK1Hq6LmcesbQ5G0Y9i
+	 J/SrDmOkntCDg==
+Message-ID: <sashiko-outbox-272066@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/26] ASoC: soc-card: add soc_card_to_snd_card()
+Subject: Re: [PATCH 06/26] ASoC: soc-card: add soc_card_to_dev()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87ld5pzwig.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87mrq5zwik.wl-kuninori.morimoto.gx@renesas.com>
 References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
- <87ld5pzwig.wl-kuninori.morimoto.gx@renesas.com>
+ <87mrq5zwik.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,32 +60,30 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:28:43 +0000
+Date: Wed, 16 Dec 2026 04:28:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: soc-card: commit log omits snd_ prefix in
-  snd_soc_card_to_snd_card()
+- [Low] ASoC: soc-card: commit message misnames snd_soc_card_to_dev()
 --
 
-commit 452e7fd4cfafe41ec47ab4954969344902f31858
+commit 10ca5966e2002d65785402e7b0d26b9013028b32
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-> ASoC: soc-card: add soc_card_to_snd_card()
+> ASoC: soc-card: add soc_card_to_dev()
 >
 > struct snd_soc_card will be capsuled soon, its member will not be
 > able to access from non soc-card.c.
 >
-> This patch adds soc_card_to_snd_card() to get card->snd_card.
+> This patch adds soc_card_to_dev() to get card->dev.
 >
 > Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
 [Severity: Low]
-Both the subject and body name the helper soc_card_to_snd_card(), while
-the patch declares and exports snd_soc_card_to_snd_card().  Should the
-commit message use the full snd_soc_card_to_snd_card() name so symbol
-searches in git log match?
+Should both the subject and body refer to snd_soc_card_to_dev() instead of
+soc_card_to_dev()?  The patch declares and exports snd_soc_card_to_dev(), so
+git log searches for the real symbol name will miss this commit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87v74tzwjs.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D7
+ori.morimoto.gx@renesas.com?part=3D6
