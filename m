@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440779;
-	b=wb8MBuxJClSmyeZpEPSfZUqrZkBnBdtNPbNi2ui4vAVkSU8dLDqTrrkgHVSkW776qHF3
-	 lsX6/alRuxyX5ImgIpnlSQDxdXBHdxRhoapf8JwJ14yGdCGsjh6HkKSBsWxO11QREhbzp
-	 yMClmbUS9DMqcK0tYuXE+jfJC3rKHz7pMrrcx+KSsZkzr6Mqk31zzixmX68GEk1gvJLwu
-	 sBxafYZdcJgDIaCWoIMWnbL03HUvu6nqFe17kKsWJDeFTFqFb/pEMvYO75DP6lpGVrpch
-	 j5RVLM+nIpinEIcFaa1liL+Zd20PjSuOSR3e+EZ7c4TS6P/v+UypVGKS2zH4FtnGoLg==
+	t=1797440893;
+	b=dGeVo7Egts7Fvpjr4aTtG2JQzy8gdd05CP/6e4nQ0CEebyKK2GMSp6FEwxcP1dWsGYcO
+	 wtmhA1PJ0zpCoGALhj3Bp8LY4YHU4E5swD9S86ATcl7s1vJs5rjKwIYXJcp2owNfMJLxJ
+	 khBbHVIabARnGMdbVTr4lwHWNUezrm5/h/fa4JfO7Rz2YgJSGaLp2E091RpXzgICbZrbI
+	 f3tlZ+BqZAupPZy87TyUeRcTLGmVhaRsitUIcF2o1pjja65NvIQSI0VSk4bMBZiAsXUhx
+	 oO0B7kTeeTy7IIGmBtfXX5LCvPOtG/N+7GWw0khlDP91ry0coaz7BEkMFxJK1vP4PLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440893;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=knECQROIPOiDuMnUP5PLwIgpEe3hTbG3HEauu292dK0=;
-	b=BE22equy9qsCb8ZpfrZeXwSzEMBRW1F4ZtghSDYipl0iv7UaGEqfv4ZYM9ZVtshnsxB7
-	 waTZFJzzwQZsdKGLab1po7YZuVBAEvl6SUz8XuXvcKjx07bXJw5wnImpnB5slicwhTwlF
-	 afQi/MnrBtbRK9najzSRBgtnBkSkAQhcm1lnm4V55vtm0k3QoNlVCThmVyM5lydJdJDtx
-	 lQKSexGrI9QspN4diJXUW2GJYi/YflMTXrjzsFL6XeRIIT/52bcplB2X5yHit4oJoL5Il
-	 +GxMkRDuxC65/JEkK0FT0rLOykdkVOXL2SMW6BkWTGamE88FexVnd0r0ePojlKfisrA==
+	bh=kES8ge869T5WwWHqP3x4gpzlmGQnlMylXLVEFedr2w4=;
+	b=u6IDV8giCCapigL7S0/0y00glGfABWZcitwhoAJfEriusABjD8Jr4Iasl9VAhUBU/KVe
+	 zbjY8dOVUSdS8ZwJqo49GVrCxBcOYA1GJWDKR11SJ3hB5eo4/tOGerihnzRl7W8xaOmTI
+	 Nh7cLinKdAIKPug185aygR87ZupyiM5dkUCcmlXxZZL/Mbak11to711NEH8ZZu3iwJuJD
+	 hrwyi4dfPD5kWbPH9q2kzf+Mo8dpwFq3A9gYxi6shpD4zcLaPmLcTzQ7meh4kLUt/S05u
+	 gTH20GSwfTrdyo7tctpEkxwd5ac1TVCcTrEyPsU7xQCiD6waRdeL7eILvmAwwVbHAjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUkj2VVi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ+a2Z5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC4F606A329;
-	Wed, 16 Dec 2026 17:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691EE606A324;
+	Wed, 16 Dec 2026 17:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUkj2VVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61991F01562;
-	Wed, 16 Dec 2026 17:06:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ+a2Z5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E6D1F00936;
+	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440779;
-	bh=knECQROIPOiDuMnUP5PLwIgpEe3hTbG3HEauu292dK0=;
+	s=k20260515; t=1797440893;
+	bh=kES8ge869T5WwWHqP3x4gpzlmGQnlMylXLVEFedr2w4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OUkj2VVigqnEJSQrAd3Fjw08IKKJ09LENxONHOCPXzr5ityS6NKNlo9GbR2udariK
-	 wuR8+kBLedkaDc/qNvgE1mE7ZikeRlNC5F7RRYI5ksnueFNjN76iLNBFrVb17dJY0P
-	 NdJITKuc8bFQ8IwetWTD5VD/QNjyDM8iEGAMkUK4SlQEI+gx/LMgI+mT+jqMJBE2BX
-	 IhhB6WOKANAPWqBAMNGogjW/n4rJ2WSCPmRGkBQ9rj+dKgpVusRUIRyiJnogFaJqw/
-	 K0mqPcC9KZBqtYSNm1Ys4iV1kR+KxVLjoNX3tlGGRUJ2pFvDIKW3k7R66ErMeUJ9+9
-	 VZ4/+ZQqtnMRA==
-Message-ID: <sashiko-outbox-273562@kernel.org>
+	b=CJ+a2Z5JtUmQMg4uvvSoVBhskjOtYjv7dor4mBsm7L6MOcFAoHHZIxCzUx9qKzfva
+	 bl6SntwOucBC15+ZZFSN53ispYG7avKy2AENlDZWS+jU7ycMzTzygYlXlPumSJSO1P
+	 i57t1aLTol+mfHqPmNI3XUqwpqiaP2sk6pEX4krVnoys2JyVOg9VxkB37kq3yO8ueZ
+	 BZMt7bxXERGcmMvvZpADAohaBL1Iop/yL2GUZKBPqNR0jQn9aHQcbK+cpfQ1Hu6v7X
+	 khgZLpLOjZXXxMQznIXdrCxnB6pepgGGeG7IRi9Ygx2g+ObJmb+zVIHPOJvCAwsWhk
+	 8l0CwCDyI5AUA==
+Message-ID: <sashiko-outbox-273566@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
- owning module
+Subject: Re: [PATCH v2 06/19] USB: Reject usbfs connect requests for
+ unregistered interfaces
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Leon Romanovsky" <leon@kernel.org>
 Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+In-Reply-To: <20261216-usb-fixes-v2-6-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-6-a9e33604eecc@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,48 +61,50 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:06:18 +0000
+Date: Wed, 16 Dec 2026 17:08:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] USB: serial: Fixes trailer cites 68e24113457e instead of
-  765e0ba62613
+- [Low] USB: Fixes trailer cites unrelated commit ef0ff68351be
 --
 
-commit 8918284ecc45e1370800262dc03dd63936239704
+commit 288c4814ae8c14b38cbec009a68fd40a8da8565f
 Author: Leon Romanovsky <leon@kernel.org>
 
-> USB: serial: Register USB drivers with their owning module
+> USB: Reject usbfs connect requests for unregistered interfaces
 >
-> The USB-serial core allocates each USB driver on behalf of its serial
-> module, which deregisters and frees it during module exit. Registering
-> through usb_register() instead identifies the USB-serial core as its
-> owner, so a module reference does not retain the driver's allocation.
+> USB core does not register DT-disabled interfaces, and an interface whose
+> registration failed stays in the active configuration. USBDEVFS_CONNECT
+> still asks driver core to attach a driver to such an interface:
 >
-> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver(=
-).
-> Keep the module name separate from the USB driver name so built-in drivers
-> also link to the correct module.
+> proc_ioctl()
+>   device_attach()
+>     __device_attach()
 >
-> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_=
-drivers()")
+> The interface has no driver-core private data, so the request
+> dereferences a NULL pointer.
+>
+> Return -ENODEV for an unregistered interface. An interface claimed by a
+> sibling driver keeps reporting -EBUSY.
+>
+> Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead o=
+f the driver")
+> Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
 > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
 [Severity: Low]
-Should the Fixes tag cite 765e0ba62613 ("usb-serial: new API for driver
-registration") instead?
+Is the first Fixes tag accurate?  Commit ef0ff68351be ("driver core: Probe
+devices asynchronously instead of the driver") only changed async driver
+probing in bus_add_driver() and __driver_attach(), and did not touch
+proc_ioctl(), device_attach(), or __device_attach().
 
-68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()=
-")
-only switched udriver to a dynamic allocation and left usb_register(udriver)
-unchanged.
+The unguarded device_attach() call in proc_ioctl() comes from 885e97478bf9
+("USB: repair USBDEVFS_CONNECT ioctl"), and DT-disabled interfaces were
+skipped during registration in 01fdf179f4b0 ("usb: core: skip interfaces
+disabled in devicetree").  Should the first Fixes tag be replaced with:
 
-Calling usb_register(udriver) from usb-serial.c was introduced by
-765e0ba62613 ("usb-serial: new API for driver registration"), which is when
-udriver started recording usbserial as its owner and mod_name:
-
-  Fixes: 765e0ba62613 ("usb-serial: new API for driver registration")
+  Fixes: 885e97478bf9 ("USB: repair USBDEVFS_CONNECT ioctl")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-usb-fixes-=
-v2-0-a9e33604eecc@nvidia.com?part=3D4
+v2-0-a9e33604eecc@nvidia.com?part=3D6
