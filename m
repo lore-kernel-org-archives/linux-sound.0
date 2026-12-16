@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429824;
-	b=LuJQgWNNFGPvpdseZaqcFGZVUxUMrhCvhcQqzhi/XDFZVSUIq/rgXb26poi4iBYdh9hd
-	 JJqW56PEfmZCa8wx0HFBpMiElVQXpgni+5P0+3DCI83Dx5xDk4qfC4cLpILDVIrvWxcX2
-	 U9KLslfFen7tfXZ3JzBl5VIry8/ijy8Qt2fLDbxWOp88ESOsQoVbn3AcxjxBeDblt4rIR
-	 IrwS8JwZsFp5GGvxq1YultzrZ84d26Mp6zbeVQw0aNqD7S4roERMhvjFe2R5abY+WO7Zd
-	 OhfJPMybFrC/KXX6ll1k/NQ3pMeuQs/yz7nAq/WjZSYkPk7soLWFYUKdQvusRdJ0R1A==
+	t=1797429826;
+	b=ulh9gjYHhkZSRQuxMVQhTSfNeQfG9zJXCkeLFQuwRBkxwdaGoYKqbIHbn7O9K7lfMfk4
+	 uwT2SkU6bAJ7941eauQeMsj9IJLBoa0dgZvxlYUenWASNIfoxm0x8mLAwkBOCHROu+Cu8
+	 uTFK1S+jmNtRtnWpFqOHPBO7JENd3R7HdN8ZNAZJkbpuCnNEIqnPNqRljjoNzeXHQ75QM
+	 NgiST4+w/ojDz1VPKS7c2ygvqCwYs3sAcyEguI9BJx1xiVzSMB8NLhfjITKpJdX1kDk/r
+	 I6jCl947hpkA0aZwx3f3CZovvd2Bk3fs98I2OoFtswI4b5pQEwUkB8iJoPOsEOnVwxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429824;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
-	b=qPLiEtUJepRSws0zvvKIkvtB4s91VbaMrxCbC1fA1k02sDGLN5xZbM7T9V5VVwg7Pxv0
-	 RY8bteWGrocxbjiqkdpi6IbUt4LxfmkkdlDWcxMSRh1pyMsGK8vwPmGkx9KCGRnj+347b
-	 TdmOpL3sbr04VQ+tdiRGNZACQmCBCxCUvyqtdI8PJcEc8ucwPq8ZWwb4vVJERodnJKfS/
-	 /caa4oupAFRCMKFse4/ornz/bYEyffJ1gXkTsAbfdITuVDrIhT3DEqwUWn4i2PUz5ylWl
-	 bogGPaFO4xITmIJQTS+1Jmujp2LGPz/YltAXtC9kVoQ/8Y6Ct/w44QSo496reubPI7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429826;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RwnhlSVk+IPaMR9z4F0n6zLWyaj11AaQ7OjG8n4vFns=;
+	b=hn3t3dN6+IxY18M6ApeYKsBqHZWaPp2IBInsRpa9ZsGSdhuUcXQMjp8leL2sVuHsYSn2
+	 2YsCkYajUksczUedkNPO2WXYKFR1XfZDGMTXUzjqV9rmp7kXxS9bLl0noQ4hHy5HkOOoO
+	 ECZr46tnCbFjiiuPg79q/SkACba6DJaWjjynVB0qRUHR3LP4/uYZEnnRwiJakyjEff4PJ
+	 yfrDRH/4A0xJEtSTT7sAYQ5evPVEM7Ov75O+8qouf5pEHNOyl158nJllxcp/V1EvIYrIl
+	 I/B1cJfzqh16Nn87oH9c68mVLN1Lx5bVPK5oPV5B8Z9/+1Vw/XP/lMEpvlZkXQ2jKeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="euW1D/f9";
-	arc=none smtp.remote-ip=109.224.244.31
-Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXWh8Bv7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6DC606A69E
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6DC606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF94606A327
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=euW1D/f9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429811; x=1797689011;
-	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=euW1D/f9mB9icMQD1RnZDcvB6JMrWtfFbk/rSfbHMFgFp+1D74hcLsrJtBtJQ32VV
-	 TsRQUCcA7M/MpvJgrjHucuPWtXjUNwg+n0WCByle6wZybUd6Vd53364JJ6GbOuvNjc
-	 3b25Swo27YrYbed1mTDCbVVGrt4afUTXBN57v+AcKkaYtrvpDzsletY4LVN1kNcpb3
-	 hLzbGrk77KKcufwNTL455x2LVYQVGqlM8d4D6hu0t4zfTT4KkpgZKRSjdjJSPHFLEs
-	 gx5lW5KNZUtsIg9IEzlhjvkEQAwxwvG3EySuyv3P/rMK/fB6U4ecSfM9AmK2yV6gTt
-	 s6sGYWtrea55g==
-Date: Wed, 16 Dec 2026 14:03:25 +0000
-To: Jaroslav Kysela <perex@perex.cz>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>, Dmitry Osipenko <digetx@gmail.com>
-Subject: [PATCH] ALSA: hda/tegra: Disable clocks when reset deassertion fails
-Message-ID: <V7R_Z9xtc0-D6w4Wq6qi_UnNev_l9tRD8C0QiDmFDOvVD4CSL9laqDXf8jseUrhMquHI-dkcR8BVbh8LPz6vruoeaVEdIXYgkxiuEuxL1rg=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 58bc9463cd5e658cd23fb8e945391a926cc3e79e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXWh8Bv7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865C41F01562;
+	Wed, 16 Dec 2026 14:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429825;
+	bh=RwnhlSVk+IPaMR9z4F0n6zLWyaj11AaQ7OjG8n4vFns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bXWh8Bv7Z8Pid592XuBNJZ0E1h85dBHhsTxn3UAzq5SXfk8pPdlNmjQ6bp/ogANci
+	 w5XnjvGJLBRorvifPjetlwaoGlHsUHJIzaH+DTI5Qa4Zeh10eUOrqzBxXsJR9XjN1H
+	 PAiZk695ZV0tMNz3H0FAwhyzZ3CAfrCpmTWCuMbLe8g1cQSG6CpIf9Gi6wvHc0ZWAK
+	 M69O0KhrTgVfrYxV0r2hKn3XJSgmAF3Q70INKLn8L4v6Q1iMM0Li8F7+5dJTFHq9YG
+	 ChmOcbmNGmU4Ueo/n/rNK5rTFpVn7yXZBzpL4DDtpQUr4EqIHDCTE3YdutL4+9G+AQ
+	 LF0I4obwrP2kQ==
+Message-ID: <sashiko-outbox-273149@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: ice1724: Run chip_exit before managed card
+ teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
+In-Reply-To: <URYHcr5zxZEe28ufsCJUzi8k5h_YcuVOt5J5lavlIpBouCemML4CwFdWS7MJQyHwxN-WFyi-wuE2mQWjCBj2-rw9LGBClAQv-2wcihblXdw=@proton.me>
+References: <URYHcr5zxZEe28ufsCJUzi8k5h_YcuVOt5J5lavlIpBouCemML4CwFdWS7MJQyHwxN-WFyi-wuE2mQWjCBj2-rw9LGBClAQv-2wcihblXdw=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,46 +60,107 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:03:45 +0000
 
-Tegra HDA runtime resume enables the bulk clocks before deasserting reset.
-If reset deassertion fails, resume returns with the clocks still enabled.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: ice1724: snd_card_free() runs before chip_exit() on
+  device removal
+- [Medium] ALSA: ice1724: probe errors free PCI/IRQ before
+  snd_vt1724_free()
+--
 
-Disable the bulk clocks on that error path before returning the original
-error. A QEMU KUnit test injects reset failure and checks the clock count.
+commit 67ce90514631c31f5c305addc6eec56df082ad46
+Author: Minwoo Choi <binast.c@proton.me>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+ALSA: ice1724: Run chip_exit before managed card teardown
 
-Fixes: 87f0e46e7559 ("ALSA: hda/tegra: Reset hardware")
+This commit registers card_info->chip_exit() as a device-managed action aft=
+er
+chip_init() and drops the __free(snd_card_free) scope cleanup in
+snd_vt1724_probe().
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/hda/controllers/tegra.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/sound/pci/ice1712/ice1724.c b/sound/pci/ice1712/ice1724.c
+> index d4ed7050c533a..79b62d83982c7 100644
+> --- a/sound/pci/ice1712/ice1724.c
+> +++ b/sound/pci/ice1712/ice1724.c
 
-diff --git a/sound/hda/controllers/tegra.c b/sound/hda/controllers/tegra.c
-index a765307c08f958058ae2e3178fe92a5a419e583f..78cad9f814503cfaae17e83574f=
-b440355cf8368 100644
---- a/sound/hda/controllers/tegra.c
-+++ b/sound/hda/controllers/tegra.c
-@@ -202,8 +202,10 @@ static int hda_tegra_runtime_resume(struct device *dev=
-)
- =09=09usleep_range(10, 100);
-=20
- =09=09rc =3D reset_control_bulk_deassert(hda->nresets, hda->resets);
--=09=09if (rc)
-+=09=09if (rc) {
-+=09=09=09clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
- =09=09=09return rc;
-+=09=09}
- =09}
-=20
- =09return 0;
+[ ... ]
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+> @@ -2525,7 +2531,7 @@ static int snd_vt1724_probe(struct pci_dev *pci,
+>  			    const struct pci_device_id *pci_id)
+>  {
+>  	static int dev;
+> -	struct snd_card *card __free(snd_card_free) =3D NULL;
+> +	struct snd_card *card;
+>  	struct snd_ice1712 *ice;
+>  	int pcm_dev =3D 0, err;
+>  	const struct snd_ice1712_card_info *c;
+
+[Severity: Medium]
+Does removing __free(snd_card_free) cause probe errors before
+snd_card_register() to run snd_vt1724_free() after PCI and IRQ teardown?
+
+Without the scope cleanup, an error after snd_vt1724_create() unwinds devres
+in reverse order: free_irq() runs while interrupts are still unmasked,
+pcim_request_all_regions() releases the I/O regions, and pcim_enable_device=
+()
+disables the PCI device before __snd_card_release() invokes snd_card_free().
+
+snd_vt1724_free() then writes to released I/O ports on a disabled device via
+outb(), and snd_card_disconnect() calls synchronize_irq() after free_irq().
+
+[ ... ]
+
+> @@ -2562,6 +2568,12 @@ static int snd_vt1724_probe(struct pci_dev *pci,
+>  			err =3D c->chip_init(ice);
+>  			if (err < 0)
+>  				return err;
+> +			if (c->chip_exit) {
+> +				err =3D devm_add_action_or_reset(&pci->dev,
+> +						       snd_vt1724_chip_exit, ice);
+> +				if (err)
+> +					return err;
+> +			}
+>  		}
+>  	}
+
+[Severity: High]
+Does snd_card_free() still run before snd_vt1724_chip_exit() on device
+removal?
+
+Because card was created with snd_devm_card_new(), snd_card_register()
+appends trigger_card_free() to the same devres list after this
+devm_add_action_or_reset() call.  On device removal, devres teardown runs
+trigger_card_free() and completes snd_card_free() before psc724_exit().
+
+While snd_ctl_dev_free() frees kcontrols before calling
+xa_destroy(&card->ctl_hash), spec->hp_work can still fire and look up a
+freed kcontrol without holding card->controls_rwsem:
+
+CPU0                                    kworker
+trigger_card_free()
+  snd_card_free()
+    snd_ctl_dev_free()
+      __snd_ctl_remove() -> kfree(kctl)
+                                        psc724_update_hp_jack_state()
+                                          psc724_set_jack_state()
+                                            snd_ctl_find_id_mixer()
+                                              xa_load(&card->ctl_hash)
+                                              elem_id_matches(kctl, id)
+                                                <-- use-after-free
+      xa_destroy(&card->ctl_hash)
+    snd_vt1724_free()
+snd_vt1724_chip_exit()
+  psc724_exit()
+    cancel_delayed_work_sync(&hp_work)
+
+hp_work can also continue doing GPIO and WM8776 I2C accesses during and
+after snd_vt1724_free().  Moving devm_add_action_or_reset() after
+snd_card_register() is not enough on its own, since userspace could still
+re-arm hp_work via psc724_ctl_put() before snd_card_disconnect() runs.
+
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/URYHcr5zxZEe28ufsCJ=
+Uzi8k5h_YcuVOt5J5lavlIpBouCemML4CwFdWS7MJQyHwxN-WFyi-wuE2mQWjCBj2-rw9LGBClA=
+Qv-2wcihblXdw=3D@proton.me?part=3D1
