@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430786;
-	b=fnorkfp9BTK/lMNpzIGr7Hyb5W8N+er99df0Qt3tu5AExuYQ981gqMknCzBY5XCPMbFE
-	 9uxx66QtKxDP/1RxDRkuJmpeqN0c5n7WX1xWeEVJ/6lKAqNnNLKvj4b0S4q1Y8By7CVQT
-	 9oaLipr8wSO5RS2YVE+jEfJIDiibK1sb02w5MA87syP8ajhl8KN3unASPY/Tbx3xog7y3
-	 pvgIQq/HGogNPDNlaWQ+6smMW/WIgaALfBeT7t4mAtP1rHUYbNIMfXR90cLRxY+BFfUJH
-	 76xNuLTe3Ysr6y1RO50AvW2DWZM3iYfJ5i2yjequ90NO0SLB4jsc+TFPPUbPYybdXkQ==
+	t=1797430797;
+	b=W6GX36Gzd/I+NW9JPzYCwgjevZYGcrg1NFTj2hB0vV+5V+Un2IuVwSohVn2vFaLcUfff
+	 3dtX9ubQGlarqFG3aH/QTYyGWOMLZDeh8JinFOElgsSyPWOYzoxWfhlhoIIouc/qr/07b
+	 E9NXPuwKPkY3lo+fdNcShMyfj6cLiXwVsX1JKcX6DBg1+vUg2G0Pkfadgqq18R5VDI9/0
+	 pkgY5wGuHZ/OcyA2bmYS2AAEKkqQU3CgIpOa7TRUkfLLWZU+JMMIW/cCjKyuVsoMvyWK0
+	 mGRdRkPWqkrcHYIBc3ApXmHwORReAAmPyU0na5g9+lZkWJJtyGlXO081VbEvqM+HJtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430797;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QtDui9cMv0qtO/k6QuUwKUJDRg3mr6ON3uRyUn+aNUE=;
-	b=3WcL1CCqrAkJrn40yjxnmYtxze7E1l5iABjp/VbmiY87WhsYVhFUc4aV2cnkzoXoff8W
-	 9uiFgeOvvdZyjXGZ79wlWsOFpimmvLqcx7euM27fpleF3pYoN7P54vZYBY+Ja4dThUgPA
-	 m00pjiRieOOpbJZzQckfd6hyv3aUuTwe1DAdmpHbrvKvMlvlzsmOgKccRQRXLlf/OBQGc
-	 ekaLphZw2jbKHFDvELmt3lHYT4JCSgu3qi0bE3QLt0lk9R6Y5O3bRR85IYvDmoEuW5yyw
-	 3e158MZ0/SLNHg5G47z1Mf9CI1Xrc2moUWA43tWrQuyClgJgWqSf/E3NNqOM39vk3UA==
+	bh=v3tGyJwSU5r4R4RMYcF6rpjIToUed8jWxHWyr8/nrLY=;
+	b=PhzOQ4626s1fszQmWEUq6TQjpf2KAVT+HtQzWpixSuX5+AyBUxKhGmbXAMACm7wIGEaY
+	 4arRM+5tq+BQIN922Z3yqEUfXbCLbrBVI2AWpLFB5ITqoc0uDSe0fg0KeXrr43IHmGqKX
+	 RGfjbGGVAttNTgS686Yf9etEIul3K9c2ZGi/YJNeWvMXDPZaTurxv36u5NJt6gZ/jJZWg
+	 HjxDUQzQex2ftSJSxa5Sj8tGPTJopgbfHor76J40a3FuTsukIsRiqlLIebBuDIRYeGFoO
+	 3YdE8puv0FO8QQdL49zXb31eYTLVGgQYmaJhxXFo0c2kKsO1aUWhuT/78coEYW/8S9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoooLDk8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LyLPYoEe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DD1606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD9F606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoooLDk8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221581F00936;
-	Wed, 16 Dec 2026 14:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LyLPYoEe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9F51F00936;
+	Wed, 16 Dec 2026 14:19:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430786;
-	bh=QtDui9cMv0qtO/k6QuUwKUJDRg3mr6ON3uRyUn+aNUE=;
+	s=k20260515; t=1797430797;
+	bh=v3tGyJwSU5r4R4RMYcF6rpjIToUed8jWxHWyr8/nrLY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RoooLDk89dqrpQ2rm8WQJNFRMnZrJpTCInDhovshxdMjJ72vGlw3BRtrDQw+OaQsh
-	 /dpGyW1yzoOmCr4ZWjOmYu7pbdprvWAC17dsYS3kplAhZ1BuhPn224xp3YSin2r3mP
-	 Bj9c/nWXNVsaY6weXx7BFrNdM2Jwc/CbpEQrdfqSDg5qiwyA/J6bWCQ4D5Ih4PjvYs
-	 Z7u9FrRTjhXg/RI8JJnegOc+hWd9+JDW8/iSic3hb0O80ukNEzvXXjrzxj8wGEGufp
-	 zlrhEn4bSszE6cmZoXITZFsNrUDc+TgyDINSOydrPzkNz5jf1dk1s099ZZ22iyyT9U
-	 dQMbwlDTuMzfQ==
-Message-ID: <sashiko-outbox-273198@kernel.org>
+	b=LyLPYoEez36aSjMBzmadDxMW2KF3vI4ihmlD5XPbpwB8C94Pc5DJOkxWmgIctNt0O
+	 3UoM9dqS0LDWSKhcoQjntVj88FfC3cQDHDYScZJO0Eh8mqWTDHUu1HQOw2gOWTd/Re
+	 KSLxzD63V58D7IXW/ddHxT9gnQ7ENqSeorY/2U8OtECR90daxHyRgVl/fQogfXe3kD
+	 D5usWmJmwy5+zEARreXNq8nA7NQMMwRGqIGJEjzUE9TP5X3GeHeLuwtfJboKW/TQOh
+	 yPr/EwSKeBmH66/7xpcwgjGQIh83NIGFBSqez4SAJKNA2e5t0yCs0WqFngRo06w0de
+	 5mM5Vc6S8IY+w==
+Message-ID: <sashiko-outbox-273199@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: Intel: sof_rt5682: Disable legacy MCLK on probe
- failure and removal
+Subject: Re: [PATCH v5 10/22] ALSA: mixer_audient: Allow arbitrary boolean
+ control values
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minwoo Choi" <binast.c@proton.me>
-Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
-In-Reply-To: <IFJBvVwthSD2duJ4uESlYUmf7s3AEO2KDPy4zorlQUsQi53N93G0N9Z_6LP2i5FOfe3vHXXBqedeSvjH8AVv4sYEfO6U7gxKoWZ39RNlchc=@proton.me>
-References: <IFJBvVwthSD2duJ4uESlYUmf7s3AEO2KDPy4zorlQUsQi53N93G0N9Z_6LP2i5FOfe3vHXXBqedeSvjH8AVv4sYEfO6U7gxKoWZ39RNlchc=@proton.me>
+To: "Will Porter" <mrwillporter@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261216140510.908450-11-mrwillporter@gmail.com>
+References: <20261216140510.908450-1-mrwillporter@gmail.com>
+ <20261216140510.908450-11-mrwillporter@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,65 +61,63 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:19:45 +0000
+Date: Wed, 16 Dec 2026 14:19:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: Intel: sof_rt5682: open-coded devm_clk_get_enabled() in
-  probe
+- [Medium] ALSA: mixer_audient: snd_ctl_audient_boolean_get() mutes
+  non-hw channels
 --
 
-commit 683a8448d1b43fc02a80753b91acde62e5c36da9
-Author: Minwoo Choi <binast.c@proton.me>
+commit ca914ed890afb47f1489b40e709f377b31e781db
+Author: Christian Ruppert <arc@gmx.li>
 
-ASoC: Intel: sof_rt5682: Disable legacy MCLK on probe failure and removal
+ALSA: mixer_audient: Allow arbitrary boolean control values
 
-This commit registers a managed cleanup action in sof_audio_probe() to
-disable and unprepare the legacy Bay Trail/Cherry Trail MCLK on probe
-failure or device removal.
+This commit replaces the boolean invert flag in struct snd_audient_ctrl_type
+with arbitrary physical min and max integer values representing false and
+true.
 
-> diff --git a/sound/soc/intel/boards/sof_rt5682.c b/sound/soc/intel/boards=
-/sof_rt5682.c
-> index 88cf5c0ab2e3e..ab71e02cc7237 100644
-> --- a/sound/soc/intel/boards/sof_rt5682.c
-> +++ b/sound/soc/intel/boards/sof_rt5682.c
-> @@ -640,6 +640,11 @@ sof_card_dai_links_create(struct device *dev, struct=
- snd_soc_card *card,
->  					SOF_LINK_NONE,       \
->  					SOF_LINK_NONE)
+> diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
+> index 57d856d252716..4b20db9a82e24 100644
+> --- a/sound/usb/mixer_audient.c
+> +++ b/sound/usb/mixer_audient.c
+
+[ ... ]
+
+> @@ -359,16 +355,12 @@ static int snd_ctl_audient_boolean_get(struct snd_k=
+control *kctl,
+>  		if (ret < 0)
+>  			return ret;
 > =20
-> +static void sof_rt5682_disable_mclk(void *data)
-> +{
-> +	clk_disable_unprepare(data);
-> +}
-> +
->  static int sof_audio_probe(struct platform_device *pdev)
->  {
->  	struct snd_soc_acpi_mach *mach =3D pdev->dev.platform_data;
-> @@ -742,6 +747,12 @@ static int sof_audio_probe(struct platform_device *p=
-dev)
->  					"could not configure MCLK state");
->  				return ret;
->  			}
-> +
-> +			ret =3D devm_add_action_or_reset(&pdev->dev,
-> +						sof_rt5682_disable_mclk,
-> +						ctx->rt5682.mclk);
-> +			if (ret)
-> +				return ret;
->  		}
+> -		ctl_val->value.integer.value[i] =3D buf ? 1 : 0;
+> -
+> -		if (ctype->invert)
+> -			ctl_val->value.integer.value[i] ^=3D 0x1;
+> +		ctl_val->value.integer.value[i] =3D (buf =3D=3D ctype->min.integer)
+> +						  ? false : true;
 >  	}
+> =20
+>  	for (; i < nchan; i++)
+> -		ctl_val->value.integer.value[i] =3D ctype->invert
+> -							? ctype->max.integer
+> -							: ctype->min.integer;
+> +		ctl_val->value.integer.value[i] =3D 0;
 
-[Severity: Low]
-Could sof_audio_probe() replace devm_clk_get(), clk_prepare_enable(), and
-this devm_add_action_or_reset() callback with devm_clk_get_enabled()?
+[Severity: Medium]
+Does this break non-hardware channels on inverted mute controls like Mic
+Playback Switch on the Audient EVO4?
 
-devm_clk_get_enabled() already acquires and enables the clock and registers
-a single devres cleanup that calls clk_disable_unprepare() and clk_put(),
-preserving the same teardown order after devm_snd_soc_register_card()
-without the extra wrapper and devres allocation.
+In snd_audient_evo4_controls[], Mic Playback Switch uses
+SND_AUDIENT_TYPE_MUTE with channels =3D 4 and hwchannels =3D 2.  Previously,
+channels 2 and 3 reported 1 (unmuted); hardcoding 0 leaves them stuck
+reporting muted because snd_ctl_audient_boolean_set() only writes hwchan.
+
+Mapping a default physical value of 0 through the same conversion
+((0 =3D=3D ctype->min.integer) ? false : true), or storing an explicit defa=
+ult
+in struct snd_audient_ctrl_type, would preserve the existing EVO4 behavior.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/IFJBvVwthSD2duJ4uES=
-lYUmf7s3AEO2KDPy4zorlQUsQi53N93G0N9Z_6LP2i5FOfe3vHXXBqedeSvjH8AVv4sYEfO6U7g=
-xKoWZ39RNlchc=3D@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216140510.9084=
+50-1-mrwillporter@gmail.com?part=3D10
