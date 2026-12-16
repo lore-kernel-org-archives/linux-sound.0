@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435590;
-	b=49sdgS9qINvDlML/eybf/quxaH3hIGOU61mGIR3lb/ysbPdqWRaZB6URGdC6H4BnL3Ps
-	 tr+UQ8bzuYpXy+pwAoqZ+DUu50m6LWICNwowwWs+wuqXApeCYbZH0KthCcDbbTWAWS4TG
-	 rUIR5ueM2eG/0Kf+YWYJHtYHEiSMVVhHEb9PAESHl58oUF1Dvht3fy98roc/J4Y7zs277
-	 BVqT3vuLWY5lFSPcVkzhpjPZ5Jq2OKoM3kOmP9+CMCceyQ6mLqJ9rSWkTQglG92811o2x
-	 Ri/1KWaL+rJEg7gYsjZ9A+qtrpVKEZKyZXV+yxwNf1AwH0NbhcYvq9eY2I3r+Y/aJDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-	b=ZM+FP4qMkxzkMgknmuw+EoFz1TniwigTz9oQZ7pyOeX97sZUYSpKz+v45feskip32Rg5
-	 lCB/3gTsR8xircHqG+ERsa7SY5mpgw8ob3DNBaB9gHog3UqbOysTPbxyb66Lt8hj3RTc3
-	 fZVbQEFpU5Q/vn6/16Oh+g7nnL/mNI5xd6rVWxkd8J9fSSdGfEcjR2OIwKkb2VSHUf98S
-	 75EMifa3Zz2GrPginC4AceLzhyhdt4tIbbtp84SCvsdlo/RFFX/VODYGpSdhs/Bsz4n6T
-	 EYd3nHdxb7bO98uGcNOWBVGXbv7jZ6ce9J5Y4aboGj4C45E0HVhYbdWHsLrovUY096Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTfNtZRi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797435632;
+	b=WBX3jFjJJoPuVJ+cTUtaCk5Lk3z9/j3b6JKc+ByIAtSQ2NBdn5dVnzw0kF8GzMmJQTft
+	 ea/edLX5cvATLi7f+Aj/L39KbOEToWiZ3lcDBepM8RGMFnuOiZGJRx5G2IcJVEclAwcjc
+	 ig8XcnfxbHXj+aS65QYJZ+bfhk3+2YxEZ1jgCIIuzlPwk3qXXthqJ1xiL1Ei44Om3MyzF
+	 IKLYqD2nfW8yYQkReq1MahBQz/ACpWH50flW30JZRGtm7UlnsiuXTMTayXNbgRwJ/f+It
+	 YwnMV1dfRcot8M/8BinpeB2kE45/WGSOsQ9e2P0gxezgk0ViZFPD/QA/WytE7EHLXlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435632;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Fanlg9fF3EwdS3/d8Gw8OQNygX2Mqrw73munfedlrtM=;
+	b=s/vWhOyHsmGLDV4FNJlFbSokZy5yRP5Vn+dg8MI+LNSVqTuw27qhFvwzioAEOTw8wvUm
+	 iJ61t0jmHCOo5nd8gyobgvKyPa8N5BdFFYDgjGxNzU5PGxh5+t8hjzCggs4XkV9pUBB6R
+	 B709DmtZ5GbLEbDDTYIEolOKk0zjFcARlTjLfWVn+jQ4iBZPh+HTjL0wcKWBDanMEhl/G
+	 Zo4qJHBtVRd3h6ed4SEWbmQ+9YnHD5pK3t/FcGE7dEXSEgFdvA1eEn0sKA5cqZ6TyyVw0
+	 0Z5gHBQYGnCcx1Gg07bZScxQpZSmOGCaOLZkDWhhCN+qTGmkrbDLADnsx3dKRu4gfhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLpp2Ne6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A80606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 15:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A80606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8AA606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 15:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTfNtZRi
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-53664b4860bso20971791cf.1
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 07:39:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435589; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h9ruJr4Y2UcuBwqL4DBDZmrG+ulfXqxKl3OJClKCt89cVdCtpGnAgzKmvy8GVA7qp4
-         2FktQh6pfx2GyjHeCND+tc+IufBF0Te+3aRtwHy5+cyfcZP1vMWt64LRQ9HUTLqjQmK7
-         LiujwZaOAm5I2bl9WfCU6ygdVHqlsgnBC6gyP/vgs4UKIf33igU8ZMFR06hMZ01pJpW/
-         erVQFlm+2raUaBJGe3qTHn7/iz5QsHkCVl6oOqkVgTTAVY623jXCLa9Bx5xEvJGGc0Ql
-         nAvsIbs2Fz4C5lu4blLkschShrOKI4DkDqbVX3MhbzJklMCSPK0uIbcm72m4lZ7My6Vt
-         OLuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        fh=xvtsnQfPkYnUy2ERXnNZb3m7mmnz0QYdjEKFvK1HVbg=;
-        b=BzjzRAYEB0DaVw1MrcjC/dTWcKa2S4eS+XVR5IfBEDn6rtyj5T9Z9sa0+x40rE+L4y
-         wEE0rbR72AUAZC+JChpInI4r7a7KFOJbf5GUi0VDXAFEFcaDiwGMpzCHZsHCE6idXDig
-         RYMsdnUSs4liGRdPnsmr9FJ5fzBDUwpDzCGia9Ajr532g/DNDrIymiA4Ttv/LdFnHVYB
-         nBeeuMIbraX/XFWzA7G9367ksGaVBKSSgNVE8S8qPAfFGp6qQHENsvlanAsxgCCwYuyv
-         uhi1PNetJyLQVnrKzWQHKadrEdK9KaBWm1C9Hy8fZFkX4gn/OXKbqjDER0c53CCAeUV2
-         nVXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435589; x=1798040389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        b=XTfNtZRitGsk2yEcDuxk5V2pyibdMV2WVoFmvF1tWTUSPeblkgNuDRIPd6R4JslCA3
-         yHPcqCrPnLP/uVIchMd4IpvNRFt8o3Oie7b4f5GPctc3t4lV6DOX9ZV6ZehhuyZ1fWaR
-         NXl89U56KgidMygaKYJ7z24/IoLtKVwTwzIHV8RYVhXResevnUjG1sb/MMsX2eoRhUtM
-         9Jy+KrdBXs0b25v2WJwpxYEDNIPZw3cik+n92Uox00dqCdjq3/sADfposYj1/vc0j87x
-         bill3YjeB8pGk+G5jqgFDjPE02aCTQLnckm0xDDYIRlFMWipgkfxxIuefLm2cmzOmOr3
-         0ATg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435589; x=1798040389;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VBjhSwoOaoqCPSPKv8pZLXrwft4eQFoX6tEFxib/bgA=;
-        b=KXumgkk9KTrwjQrp1FrMzvW4z1P++eaJGRuCkpw00Fyw05jj2uq3oi0NUzAn6UKkCH
-         pXTX3E9Fm+EeJ165e/VMoOzY4Ic5GqfPCfcCT5nK05lhTSzes8ssEobyPl/rjFk6nP7P
-         H5smhp80gqfLO2WZZk/KDIsyqyNZjAei/6HhUION3FXBtTnTNr9paadXegvB7GWNnSAu
-         s+B8ISMe2a3oc00O1jfttArEGrMdgdk3DmJLoi+/HJOwiTU5vUa+pyjyQLpJ6z/AgPym
-         12px5eOlSvUy1xY9+3CXX2yWiBTnRFVSt0nUNvUh8gnkt32JCjramrbqtv7HQ91oVrxc
-         teBA==
-X-Forwarded-Encrypted: i=1; AL+hErEtRwWadLYhe+lAbiJVrBA8PrwADVEKR/vRSlIc/9DvSwd36ccXbdxas9IqeAbtaniCgHaDks0fGHRU8w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNZDADTtBQX5gzFeMgGDdg+kdHOVLB0LeuPW9x6ciz41LPmlz1
-	5sN5hxqQIHiWbXffq95DGT0NECzAGcwKdnH9711FYUdhwWSr5EqkZ33ODLypr4Jllbk23eAVxss
-	6KsiBygD59B7+/TCuSP9dTJPLI6+lmH4=
-X-Gm-Gg: AZFdTZeCJ639/Pn9gny0aYIul/cvYvlHrMDkbtTM08LQs/xU2tYxjIvw27eEOTQN94t
-	d6IT8U5q45fZpmogLogyzrvgMch823FdfhFGYKO+Wh0ZH8JAiZCYHag4Yp+fpBA/yw4kNH+7yBQ
-	FFRkNJDEzMj5AuBYg3tDuVbg2+eodGE1DcAwsiWij9Db17+JSIPduLzFRhEd1tfWbFVaJj2NmXw
-	aX+NsUT3P8Uv+vYJAOFzzCxU6BGFE9eSUjyReo86DqLBIdrrO3Yq/t2oS1L+ueEoas61/PGZxO3
-	GH5hj6I258e1RXLp37z1L1mjd1opX13RgWuIlyOqhu9Pz/7AGRYtmz+3D2luVfpCLkebYkJZDoN
-	XJduYyyTIrPswnr5xVA+IulN6sz2lc85LXqKO36ffduo4I5phJaZRNfHfMTJZfvSQZcQjqqhWga
-	o=
-X-Received: by 2002:a05:622a:8c9:b0:560:4203:6aab with SMTP id
- d75a77b69052e-560420373abmr30296731cf.15.1797435588586; Wed, 16 Dec 2026
- 07:39:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLpp2Ne6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754B41F00936;
+	Wed, 16 Dec 2026 15:40:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435631;
+	bh=Fanlg9fF3EwdS3/d8Gw8OQNygX2Mqrw73munfedlrtM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LLpp2Ne6WObYcxeKbywf9HjunGF0VW1zKCR1EF3vDCVnfbVzZqhKmjL5rzD6IEXXj
+	 4yttOvoBg9GVu5LuWzt/CeNnCtfVce4Wrzu9VPH5tdZVuV67Ht+YTZaMvwmbv3cieQ
+	 ay1Tw/zRvgFFjN1Ya9CBFRZRGAqH1Y/Z/8II2dSpjKv8S7Eqve8Q1rpVIOjZIWS0mu
+	 4gjIgIVnmopEupf7DcImRvehtAdObz1nF5oICoGUFJMYh62u837vJlHM4V3ewo+Cqz
+	 IVQM3tvZr17wHNnXyR/o5E2RMAW7aK/KX6MnpYYrPpW46A7G9CAgDGsA5qe8qM5/pJ
+	 +0/PpEgHYTJcw==
+Message-ID: <sashiko-outbox-273351@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: codecs: wcd937x: read the SoundWire port switches
+ per channel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGltbyBLw7ZubmVja2U=?= <mo@mowerk.net>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261216153011.3599287-1-mo@mowerk.net>
+References: <20261216153011.3599287-1-mo@mowerk.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,62 +60,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211100320.55882-1-trevor.wu@mediatek.com>
-In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Thu, 17 Dec 2026 00:39:38 +0900
-X-Gm-Features: Aa3M54q7HcmIQoXwfecjmM-p8WFUCLY2t2wnuDm9eUEzGF6aTmZwgruBp1pHysc
-Message-ID: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
-Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
-To: Trevor Wu <trevor.wu@mediatek.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Weiyi Hsieh <weiyi.hsieh@mediatek.com>, 
-	David Cemin <dcemin@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 15:40:31 +0000
 
-Hi Trevor,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: wcd937x: wcd937x_set_swr_port() skips
+  master_channel_map updates
+--
 
-On Fri, Dec 11, 2026 at 7:03=E2=80=AFPM Trevor Wu <trevor.wu@mediatek.com> =
-wrote:
->
-> This series adds audio support for the MediaTek MT8901 SoC. The audio
-> front end (AFE) is described by ACPI and its memory interfaces are
-> connected to SoundWire links, so the series adds the AFE platform
-> driver, a SoundWire DAI, and a machine driver for boards whose codecs
-> are attached through SoundWire without a DSP.
+commit ff8d2b0aa695aef99f0a4c05ed2f3ee0c5bfbb09
+Author: Timo K=C3=B6nnecke <mo@mowerk.net>
 
-This patch has been applied by Mark Brown [1],
-but I have some questions for you.
+ASoC: codecs: wcd937x: read the SoundWire port switches per channel
 
-1. Why were Sashiko's comments not addressed?
+This commit changes wcd937x_get_swr_port() and wcd937x_set_swr_port() to
+track switch state from the per-channel bit in port_config[].ch_mask
+instead of a per-port port_enable[] flag, and skips calling
+wcd937x_connect_port() when the switch value does not change.
 
-Sashiko's comments were useful. Some of them point out potential bugs,
-while others suggested code quality improvements.
-Have you reviewed them?
+> diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+> index 2ae226fbc5d4f..a675882eb4f8f 100644
+> --- a/sound/soc/codecs/wcd937x.c
+> +++ b/sound/soc/codecs/wcd937x.c
 
-2. What about S32_LE?
+[ ... ]
 
-NVIDIA reports that S32_LE causes severe distortion [2].
-Have you tested it on your hardware?
+> @@ -1363,14 +1364,11 @@ static int wcd937x_set_swr_port(struct snd_kcontr=
+ol *kcontrol,
+> =20
+>  	portidx =3D wcd->ch_info[ch_idx].port_num;
+> =20
+> -	enable =3D ucontrol->value.integer.value[0];
+> +	enable =3D !!ucontrol->value.integer.value[0];
+> =20
+> -	if (enable =3D=3D wcd->port_enable[portidx]) {
+> -		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
+> +	if (enable =3D=3D !!(wcd->port_config[portidx - 1].ch_mask & wcd->ch_in=
+fo[ch_idx].ch_mask))
+>  		return 0;
+> -	}
+> =20
+> -	wcd->port_enable[portidx] =3D enable;
+>  	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
+> =20
+>  	return 1;
 
-3. What about jack playback routing?
+[Severity: Medium]
+Can this early return skip updating wcd->master_channel_map[] for channels
+that share a slave port and ch_mask?
 
-NVIDIA reports that the current DP allocation breaks jack playback on
-single-link systems [3].
+In wcd937x-sdw.c, WCD937X_ADC2 and WCD937X_ADC3 share WCD937X_ADC_2_3_PORT
+with BIT(0), but qcom,tx-channel-mapping can give them different
+master_ch_mask bits (qcm6490-idp.dts maps ADC2 to BIT(1) and ADC3 to
+BIT(0) on master port 1).
 
-Do you plan to send follow-up patches for these issues?
+Previously, wcd937x_connect_port() still ran on the early-return path.
+Now, enabling ADC2 Switch and then ADC3 Switch returns early without
+setting ADC3's bit in wcd->master_channel_map[], which
+wcd937x_get_channel_map() exports to SoundWire stream setup.
 
-[1] https://lore.kernel.org/all/179735671902.5619.17136034217708297842.b4-t=
-y@b4/
-[2] https://github.com/NVIDIA/NV-Kernels/pull/567/changes/d6c46e9a934ea2356=
-80dafa13ac0f132afe60ae0
-[3] https://github.com/NVIDIA/NV-Kernels/pull/567/changes/94e6c7676f41c6e76=
-025b9e0fb345ba807fb6853
+Disabling ADC3 after enabling ADC2 likewise clears the shared slave bit
+so a later disable of ADC2 returns early and leaves ADC2's master bit
+stuck.  Because wcd937x_get_swr_port() also reads only the shared slave
+bit, alsactl store/restore replays ADC2 first and silently drops ADC3.
 
-Best regards,
-Akari
+Checking the channel's bit in wcd->master_channel_map[] as well (or
+tracking switch state per channel index) would avoid missing or leaking
+master channel updates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216153011.3599=
+287-1-mo@mowerk.net?part=3D1
