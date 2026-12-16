@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423030;
-	b=sT+xNg8urUk/ncfBTNUXGJ4jaLzKIj9yZGwowJz2dg47eqt5tuYgXgxOeVMp930tbADj
-	 yMEWdtklbSKo/NbheaPdX0OvIp+f6tlkJ0Asqzf/9h28UTfJDVcED1+fmKK6W+UjIeqbC
-	 3cG6AZ7wssR8FPWz0eHVn4w2IY588ixdO9Qo3f4T/7xlkbxTLHK2zGgJu2DDBSEqgZcfR
-	 N6+WSS8o2NALpHg29YcSMVfBMe8VpTqLOV37cGX2tAMav2QCYxBISWg+XShjRB1woKZXS
-	 0e+nNzGNBq/3QDQITusc7NQ2lS3E+I4o9ElyjV4yhSjlkILkbHwfNjatTLyAaUSD0Aw==
+	t=1797423125;
+	b=uEuR3456Jj/RzypqrYZi3SpcWjBEE0eS+7ZbCfALzT1TmpGu/2FM85VoBBIr5EmQKitV
+	 ZLI3MQLwdYG7keh5Mlx/0A40uF5m3Lmc4ZNIU093VOB2AO89Oy27we9da2Ko1geEbE1Ru
+	 m4DqnyjtLeK5I41KNEMfJhezrmcOmCsOwlfq5lYBDQRxz17FTfIIdYtYuXJk2rgEOCW4k
+	 Gizv0QQQKMdUn3qHaoYIzFPeJOoVuFivMupm+qi3gZHdcH61N8SarzxaH44sxmKm3DWjL
+	 Ocpld5rE9oKcRSrYOPv/giXzpE03ktNMKB/ICTVuexRj45pE2wYKxALPK7kuOLfpbKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423125;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Vyr4PFm9h58TmBahjKbTztRxPP0uzWN9/UoaSenPz8Q=;
-	b=GA6un93p9TWDlWYrY16KqkfiHZh/8sPO/J8CokKXR2jgeJbrTIfoREk36c0JT/AvSyif
-	 1kpP11cBf2+grKV64p8tU8JudIJBGVm9dgMJ2QsPxum4Ak+cVH7XhoGdUwU5snBcO1P97
-	 iKxTLvOlbD/Vedb1foOBEE+/k4EAxufV//ae1bjA5Rl+AsfL8h5qkdrGK1Ny4J6afDqb4
-	 oqNjZ7vu079lHb5W36wtS2/ugpJxKP9qH1i1Bw0cxb44IWBfFSgaJGJj1bCR528oUjAYa
-	 1dw2U51H0pw/Isp1OGGHbqFPwcnP7+pOX3T0Vkdm38GUMCmhsxz1d3Qss+E505oc9Hw==
+	bh=69rwnoMfX5w6wpQnDUgt8h1+GElcDkVtrsAI7hcOSAU=;
+	b=GiMkAFa+chdShoZlpGLVr4nceznIVdy/LYSoKODsxkxDKal35GPuPQgzgogA/zfyyQeU
+	 s93C9qh+6ZaR7v9QNoNVvbXT8gpuj+6D0FFWk8FSkPg1famoP1EaGheM3bgXuI/VabMly
+	 5Ug+bKkn+w4VMnP4nGXgzkHaEBTwZWZT8BGDUxuNm9ToSo0Zxji7OfP1J35gDrEEpvlph
+	 vJSpjb8IbRQhjZqdYNCC4J3V6oweFjeyXhiQO8tZzdZvhrgTTsrXleRwBUC3zO4GdOLTO
+	 gZVSc1wiZPkbxvfwuujvS6iCBntnG7zIQqe3OLOkUj7NHzvrsbLlqgPol3rzjVPkXKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LErP1rRx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/7BnfBw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC6606A324
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 12:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0342606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 12:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LErP1rRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C041F01562;
-	Wed, 16 Dec 2026 12:10:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/7BnfBw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76FBE1F00936;
+	Wed, 16 Dec 2026 12:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423029;
-	bh=Vyr4PFm9h58TmBahjKbTztRxPP0uzWN9/UoaSenPz8Q=;
+	s=k20260515; t=1797423125;
+	bh=69rwnoMfX5w6wpQnDUgt8h1+GElcDkVtrsAI7hcOSAU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LErP1rRxowE7Dfl88EoKHNPrIHkYA+rXMHQ98Corlm3Mn4MevCKWLk+Eg7INs0jHf
-	 SkD0GQLuTJk2cAobK/L3oxm4hkmWQRkxrUNWioxlDSDao5h7FMsv5Bbt21AbezYYbx
-	 4lWDH3W1SHbytIWob14wQnYP38sXgsAkfUuX0R99lPOKYC7B6hkeiBHR43IojfTSkv
-	 /0nzHQ7/p1WW+hWOG44c4ASZ6IF4vf3fYTQWF/qRCrFUizR4sVikWI6reKFgB89AXq
-	 UBTXMoG3AFJf0iLcwyD5ynmRJCHTGR+/u/VM6WOS4QVGmkkDRD4eQGnu7ONIeXppuB
-	 qkUNog2W/HrEA==
-Message-ID: <sashiko-outbox-272977@kernel.org>
+	b=H/7BnfBw64DL0wWJdNXSyDpQYEAJ7CYrzwh2Py6MqgNtm8xFKfX12P1uxgBzX97Ay
+	 mMKbYmtHAibmzrjqlTRXcyGVPRT4s6JfDJIryn8p6xtS4/f7VpLTm5mIew10ZmCQ9k
+	 VM6oOv9gBsT50EmbDiy15YDqo3KpZXbKsI4k5/rXPq/PJ/KbBsCMxZiKvlL0tH7hG7
+	 BipMkVUmdIuDllC/LxTOBvsXgK4qI6o0PWqiXLDd+O51DumC2K1uFSVg80ytGW06ej
+	 Osy7US21u6F4Du/7S8Ue9XJBnjioJT9t8dPkD2ruKTsThVAdN1BP7a0HJdRFyc41eU
+	 SEJ6KnpFBNTSg==
+Message-ID: <sashiko-outbox-272982@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: wsa881x: keep the PA gain across
- speaker power-up
+Subject: Re: [PATCH 2/2] soundwire: qcom: decide on clock stop when
+ suspending
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261216-wsa881x-pa-gain-v1-2-4508f1e8322b@oss.qualcomm.com>
-References: <20261216-wsa881x-pa-gain-v1-0-4508f1e8322b@oss.qualcomm.com>
- <20261216-wsa881x-pa-gain-v1-2-4508f1e8322b@oss.qualcomm.com>
+In-Reply-To: <20261216-swr-qcom-clock-stop-v1-2-7ce09519540e@oss.qualcomm.com>
+References: <20261216-swr-qcom-clock-stop-v1-0-7ce09519540e@oss.qualcomm.com>
+ <20261216-swr-qcom-clock-stop-v1-2-7ce09519540e@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,103 +61,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:10:29 +0000
+Date: Wed, 16 Dec 2026 12:12:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: wsa881x: unchecked read error in
-  wsa881x_spkr_pa_event()
-- [Medium] ASoC: wsa881x: race between wsa881x_spkr_pa_event() and PA
-  Volume control
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] soundwire: qcom: clock stop enabled for unprobed slaves or
+  empty bus
 --
 
-commit 883824f1d6d76a06933f3ceed03283257a4d2158
+commit fe94c09c8e85b2b706f20dd1c63dc59eb51f6c1d
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-ASoC: codecs: wsa881x: keep the PA gain across speaker power-up
+soundwire: qcom: decide on clock stop when suspending
 
-This commit extracts PA gain ramping into wsa881x_ramp_pa_gain(), saves the
-current PA gain during SND_SOC_DAPM_PRE_PMU before the power-up sequence
-overwrites WSA881X_SPKR_DRV_GAIN, and ramps back to the saved gain in
-SND_SOC_DAPM_POST_PMU.
+This commit moves the clock_stop_not_supported check out of
+qcom_swrm_enumerate() and evaluates it across all devices on the bus in
+swrm_runtime_suspend().
 
-> diff --git a/sound/soc/codecs/wsa881x.c b/sound/soc/codecs/wsa881x.c
-> index d88adf2d0c6f5..dff53953ccd34 100644
-> --- a/sound/soc/codecs/wsa881x.c
-> +++ b/sound/soc/codecs/wsa881x.c
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index a7457cbe961df..c695393fc204b 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
 
 [ ... ]
 
-> @@ -925,6 +932,9 @@ static int wsa881x_spkr_pa_event(struct snd_soc_dapm_=
-widget *w,
->  		snd_soc_component_update_bits(comp, WSA881X_SPKR_OCP_CTL,
->  					      WSA881X_SPKR_OCP_MASK,
->  					      WSA881X_SPKR_OCP_EN);
-> +		wsa881x->pa_gain =3D snd_soc_component_read_field(comp,
-> +						WSA881X_SPKR_DRV_GAIN,
-> +						WSA881X_SPKR_PAG_GAIN_MASK);
-
-[Severity: Medium]
-Can snd_soc_component_read_field() turn a failed register read into a bogus
-wsa881x->pa_gain value?
-
-On a regmap_read() failure, soc_component_read_no_lock() returns the negati=
-ve
-errno cast to unsigned int, and snd_soc_component_read_field() masks bits 7=
-:4
-and shifts them into 0..15 with no error indication.  Because
-WSA881X_SPKR_DRV_GAIN is not in wsa881x_defaults[], a read before the
-register is cached can fail if wsa881x_runtime_resume() fails
-(dapm_pre_sequence_async() ignores pm_runtime_get_sync() errors, leaving the
-regmap cache-only and returning -EBUSY) or on a SoundWire bus error.
-
-SND_SOC_DAPM_POST_PMU then passes that corrupted value to
-wsa881x_ramp_pa_gain(), leaving the PA stuck at 12 dB (for errnos like -EBU=
-SY
-whose bits 7:4 exceed G_0DB) or silently ramping to an unrelated gain.  Usi=
-ng
-regmap_read() with error checking, or tracking the target PA gain in softwa=
-re,
-would avoid this.
-
->  		regmap_multi_reg_write(wsa881x->regmap, wsa881x_pre_pmu_pa_2_0,
->  				       ARRAY_SIZE(wsa881x_pre_pmu_pa_2_0));
+> @@ -2279,6 +2275,19 @@ static int __maybe_unused swrm_runtime_resume(stru=
+ct device *dev)
+>  	return 0;
+>  }
 > =20
-> @@ -933,6 +943,8 @@ static int wsa881x_spkr_pa_event(struct snd_soc_dapm_=
-widget *w,
->  					      WSA881X_PA_GAIN_SEL_REG);
->  		break;
->  	case SND_SOC_DAPM_POST_PMU:
-> +		wsa881x_ramp_pa_gain(comp, wsa881x->pa_gain);
+> +static bool qcom_swrm_clock_stop_supported(struct qcom_swrm_ctrl *ctrl)
+> +{
+> +	struct sdw_slave *slave;
+> +
+> +	guard(mutex)(&ctrl->bus.bus_lock);
+> +	list_for_each_entry(slave, &ctrl->bus.slaves, node) {
+> +		if (slave->prop.clk_stop_mode1)
+> +			return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+>  static int __maybe_unused swrm_runtime_suspend(struct device *dev)
+>  {
+>  	struct qcom_swrm_ctrl *ctrl =3D dev_get_drvdata(dev);
+> @@ -2290,6 +2299,8 @@ static int __maybe_unused swrm_runtime_suspend(stru=
+ct device *dev)
+>  		return 0;
+>  	}
+> =20
+> +	ctrl->clock_stop_not_supported =3D !qcom_swrm_clock_stop_supported(ctrl=
+);
 
-[Severity: Medium]
-Does this race with concurrent "PA Volume" updates in wsa881x_put_pa_gain()?
+[Severity: High]
+Can qcom_swrm_clock_stop_supported() still return true before a slave
+driver has probed and set slave->prop.clk_stop_mode1?
 
-wsa881x_spkr_pa_event() runs under card->dapm_mutex during stream start, wh=
-ile
-wsa881x_put_pa_gain() and snd_soc_get_volsw() run under card->controls_rwse=
-m.
-Because no lock serializes them across the PRE_PMU-to-POST_PMU sequence or =
-the
-multi-step ramp in wsa881x_ramp_pa_gain(), a user volume change can be lost:
+sdw_slave_add() registers DT child slaves during qcom_swrm_probe() with
+slave->probed and slave->prop.clk_stop_mode1 both false.  If
+wsa881x_probe() defers waiting for its powerdown GPIO, swrm_runtime_suspend=
+()
+runs once autosuspend expires and clears ctrl->clock_stop_not_supported.
 
-CPU0 (DAPM stream start)          CPU1 (PA Volume write)
-wsa881x_spkr_pa_event(PRE_PMU)
-  pa_gain =3D read(SPKR_DRV_GAIN)
-  write SPKR_DRV_GAIN =3D 0x41
-wsa881x_spkr_pa_event(POST_PMU)
-  wsa881x_ramp_pa_gain(pa_gain)
-    ... (1 ms sleeps) ...         wsa881x_put_pa_gain(G_0DB)
-                                    wsa881x_ramp_pa_gain(G_0DB)
-                                      write SPKR_DRV_GAIN =3D G_0DB
-                                    return 1
-    write SPKR_DRV_GAIN =3D pa_gain <-- overwrites user's gain
+The controller then enters clock stop and skips SWRM_COMP_SW_RESET and
+qcom_swrm_init() on the next resume, leaving the link unable to connect
+and the WSA881x amplifiers unattached.
 
-Concurrent calls can also interleave the 4-step hardware ramp, capture an
-intermediate step during PRE_PMU, or cause snd_soc_get_volsw() to read back
-the temporary 12 dB value.  Serializing the PA gain state and ramp with a
-driver mutex in struct wsa881x_priv would prevent these races.
+The loop also returns true when ctrl->bus.slaves is empty, attempting
+clock stop on SWRM v1.3.0 controllers where qcom_swrm_init() does not
+set SWRM_CONTINUE_EXEC_ON_CMD_IGNORE.
+
+Checking !slave->probed alongside slave->prop.clk_stop_mode1, and
+returning false for an empty bus when clock stop cannot ignore commands,
+would keep the reset path active until slaves report their properties.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-wsa881x-pa=
--gain-v1-0-4508f1e8322b@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-swr-qcom-c=
+lock-stop-v1-0-7ce09519540e@oss.qualcomm.com?part=3D2
