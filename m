@@ -1,56 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430633;
-	b=u8wH2TCNGuSy6t/E0kQngjbz8UKQ3nQpMt6NhVG/edgQtESe2o0LFbBY0Jz3nSj/Ynsq
-	 sJgfW75v86t9jADb9s80FusWv4/fTbv0tJ5DLSokm44hFKEVzVKwiDwhuXn52UxOXHOI0
-	 UzUojHV6XVGFFyJopTKPK3eWls6QMiC/Bl0w24DAq1QmDx9CrfVgFt3GxKuMiG7HLfZwW
-	 DKyNDKqJ1IPok+G3a120qj9dLVJLquv9xtDY8eOoi26Ft85KovDSZcg2jDVxwChfZRrRK
-	 pW7UVlakBCOR1+3VyaWKboJZgyKePJdEQFuUf69GeTJs1nUvuQSWagfstK/kOF0Tggw==
+	t=1797430650;
+	b=nqBk5WCefVsuCBWYgh7TXIPNZvKQGbIUFdvcZo6JUtEtuJhiYhpFrMbjUg2o/qPmTb9F
+	 8fryidY0FSdhpXG3JS++DQumf9oKsIBm13nllktguKVANNNYjqLAR+mIQrT3/IzsbY+2M
+	 YRq6OWO03Vs/DR1nlTgJuFoaTx2i2mIu3K1RGPQ9RrCLlLr1sNcZvD23DDYagWbhx9V9L
+	 U93Cq7pL7GtwIhS2W1KKQDmqIIyxNi2TJ3LNzWg94XToIvUQNwwYee+Sj9Yb7cflXVoWt
+	 NhWC9Ec2j7aPzAzx4jHQs37s2+8HCe7R/JCTh1jfl9XjWyNc+rolrkgG+ZVGaOWPo4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430633;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Yknsnxn82Y7cGjOzfGWfoSTlx36WacoCETHJgvqMIFM=;
-	b=hVoyU8Lan9s4oMLBs4rMMyEOEVx2hK+DoWzTX8+vFSWt1ncZHPDr8LxRY11lo5+NirFg
-	 IE9nvHj7YKSqPKXrGHYSep+ZkqwdztP/3egIYGLJR9iLDIeHxEyEs5P2dWk+MLjwXtaxd
-	 OfRKWZ5MwUs3koKwrTfcJOTUpvJKx9kRQAZz4kAZjWGANzphb++VaNETQFac2IPdQj2LS
-	 iN1mUHmNrNjrGOedJfsEE8k367vKjpqjEg/iJ7nH4xTraVG1umQbBYZ/aCAmcbD99QBMG
-	 c18iOvrXDZ9Iao6mCNW/qNadvWShUQ1OQnxV9chVf3Kb4pTyTpKw9cNvrjIA4mXhfSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430650;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
+	b=mTvhiBvmlTg3deifjbXyQ/dIarhrRCIhcYPFNZnbFMW0u4jchQI6EtDQhl3ljTBMCLxL
+	 9imIJ+rnFM4dhaPYEKxS2Rbv1n83WFG8uJXbg+pjnH5FAgHRoQJ/s3chdt5QxoZSloxUu
+	 OfZ4OfRa9gAFOLtxID3jR1pjNx/iJAut9XWx9kUiEVPJRcVwhIlYvqc9p7E8VrGDlk6jH
+	 6Jdyyov1qtGfFNLHwCcKt9D1gWBRkHIVbYOrQxK5JA+mAoEIMakpdqvNXEFSlfkI2XF24
+	 z0brc1ycDp9hA/x0apvhYj4DZonL7JNUMXK7A+JyhOtIAxQsRldXMadCd1zgHgccgSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OibkYyzQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BBA606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFA5606A31D;
+	Wed, 16 Dec 2026 14:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OibkYyzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5EED1F01562;
-	Wed, 16 Dec 2026 14:17:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8441F01565;
+	Wed, 16 Dec 2026 14:17:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430632;
-	bh=Yknsnxn82Y7cGjOzfGWfoSTlx36WacoCETHJgvqMIFM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OibkYyzQlSklPir0AyximosAknCVpTuAAqltsof6m+bQfwU88Z0HrETRzH4+LsE/9
-	 ryrkhuEZHCVKUdDxoHk6TSWvueH+hU1fat5L4n9JQvShaTff5XyVdzx54SBqkekUml
-	 uEPnjauoMB+BS1lpRq2jBnGKud5slGRuuh6Lh4bOOCgnks2uh79pc71sr38ZDJ5/8E
-	 y2ZqENSKiQsiafgabJgwgwDl8FFRIHLDj2nfioGwpjI+XG6ZcOfdMC0uKRz5WlIL6O
-	 xJk2wiI6eWEmV0vPemK+uaeJ9L15Fr31JsaSrVYSMVona6w5kpMso0iC4GzYwbF0cT
-	 wRqkZcmVHQkTQ==
-Message-ID: <sashiko-outbox-273193@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: simple-card: Drop DAI node reference on parse
- errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minwoo Choi" <binast.c@proton.me>
-Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
-In-Reply-To: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
-References: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797430650;
+	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k3Rhn1PqUQO/7181s2tn+MdQO8WMarLsGgM2XXDAJkLgLdWdyKRa5Ae4CGH9eJP/K
+	 ek0ngI8rWKSwg5TUjwDVvjCKEefcZUbj7ELhLRk/7No7Fcyc7yxjJF66KNihRES0HO
+	 +phwoIg0YtVFTtGdvMDPBvTvWvSji5FifdInVo3oNQJihkZu0Trh502lFP38tjNCbF
+	 5oilV+XtcmptelzIZ9uylj8YwPv6HWQNpJKH1mmF4RBbLr/gCQb+e8AJQMwmN5pkCF
+	 iiYMRrhOo1LDmP45hIIH8J4AtYQb7UT5Q5oF71rxiOeYBmBlDLYcR4TEcAU1WydeGQ
+	 OTUReBAP3uZ9A==
+Date: Wed, 16 Dec 2026 16:17:25 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <20261216141725.GK32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
+ <axZnukR7a9XCpXm5@hovoldconsulting.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,40 +103,25 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:17:12 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZnukR7a9XCpXm5@hovoldconsulting.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: simple-card: missing Fixes trailer on bug-fix commit
---
+On Mon, Dec 07, 2026 at 09:00:58AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > A successful CDC-ACM control probe can claim its data interface before
+> > registration. If data registration fails, cleanup can race with module
+> > unload when no tty is open:
+> > 
+> > Thread A (cleanup)                            Thread B (unload)
+> > 
+> > usb_driver_release_refused_claim(data)
+> 
+> This function is not added until later in this series so this
+> commit message does not make much sense as it stands.
 
-commit de6391e5a875d1be5cfcda192e66611bb3129192
-Author: Minwoo Choi <binast.c@proton.me>
+Sure, let's simplify it a little bit.
 
-> ASoC: simple-card: Drop DAI node reference on parse errors
->
-> After parsing a DAI phandle, simple_parse_dai() can return on a deferred
-> DAI lookup or a DAI argument copy error without releasing args.np.
->
-> Route errors after a successful phandle parse through a common node put.
-> Keep the reference on success for the DAI link. A QEMU KUnit test covers
-> the deferred lookup.
->
-> OpenAI Codex assisted with source analysis, code and commit-message
-> drafting, and KUnit test preparation. KUnit was run in QEMU.
->
-> Signed-off-by: Minwoo Choi <binast.c@proton.me>
-
-[Severity: Low]
-This fixes device_node reference leaks in simple_parse_dai() when DAI
-lookup or snd_soc_copy_dai_args() fails.  Should this include:
-
-  Fixes: ae30a694da4c ("ASoC: simple-card-utils: add asoc_simple_card_parse=
-_dai()")
-  Fixes: 970dc991b2aa ("ASoC: simple-card.c: enable multi Component support=
-")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/EHdBEyxKa2rpBZZTqht=
--dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU=
-6Dgyla3pTEHlQ=3D@proton.me?part=3D1
+Thanks
