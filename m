@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409144;
-	b=zpDGvuhCiL16InzQ2P5KMB6hVs+9yks3zy2snphQ6btsulfT/YTrrc7h99bTHfmuhwEM
-	 sLPATbY+eiYNPjRD5pX5C09a4ip12FDNYwYzqCiEfMo64HrEY4/P1rh91bzaj+ir8xKKA
-	 MJXGzXT5Rg+zn4Ij0kCOkYQO1Zz7T5KmQwM78oHm5e1b1UjqcigRba5x/13WRT3weQNOX
-	 b1NY0lsgVCyduPl+BkAnY6FiCxo8jcFruE/Ct/WnN8SPy7D9gTSqptvHfgxCM7y9NZIl3
-	 mJ5vy7x6bP8TcpobrWFOxOd7Y2JPpd/lJADjqlh/fPUZGnaRMy0pYW8oZ/4XbYNok+A==
+	t=1797409161;
+	b=iqAncAanRrnpzyfTVMOWJd6scg71fqB2MZKavrj0W9DNlXKkC7Xs5WSyzuQk14hBwi51
+	 9saVDHCUEgsBr8GmsVEy1r7wJUH0KtSENPDQu6ie1OvNGQLsFPkkFzJleqd0go8Ec5MPz
+	 wrcoCsCnJuPFIv7h5hvEYh58m1k1/5O8t/Jsz5byguVuaJzoUGaimB+HD5KIXmYcWCb/y
+	 Bu93tZrJj+xvbgd0YfxLWrKKGJofF0zXh7yPqaxrMla1lZq/bAYt7iq/Tnpz/V7PeWkNJ
+	 N+aA5RNQ7aPKQCRuoM2hxxNCWvmTK6uDzviTTLtARNvOc3mA51PKlZc1rpAw2eYI3Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409161;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
-	b=dsJUkvVcf1XRZthwGMj/p6xfLSrOe+HJRkGol4IeumBEZLkiczgJALZ0UfPbzQmiIigx
-	 ze3Gqx53YjLVl2T0Kn0d7EkLrfjUdLALJOtmZcuDgFozpaRtavJx1off0lgQofM35/bN+
-	 CJaDrQMCmt2vZ0b2oaBLksFqOjzzp5LeNswXl6eB4CaNynaFVbDXnTyZnTSc3vKwdPxVu
-	 oid5P7iwR7Fx+e3Ye1sWBL+kTGrMccf6zuB4bFvXUKT4+UXPnwywML2pLaMD+YzQEIjjf
-	 pp1H+mxsr9OCdsrHfMl5nuvf4tQb/BGD71dDc/K2pKQkgZtY08chtdav2+LR+acekeQ==
+	bh=ZChCI1HrAADopBODllNzPezbejpXvwL6hLNN3kCs2Jk=;
+	b=RP09vlBcyysd2576RJ+OI61yjVuMg950v/bN3NYt0pSNmc956xVI+U2VwuBgOTaca/Pl
+	 ak1xWc/IokPpHrTk9yilsWfsa4M0cBkkZ/RFlHSc7vC1f2GNURqW6gurssgb6SfzwTOu4
+	 5/qEnGMhMZcILOjywhXgBKwvID+7mqzODN1BFGZNm6hirazqDspJVQ/kmWl7LeD/A00g/
+	 V+C4jo13Y2kJM2wDruxY9vxXnybt4qnoHeZ6i+iS845o1jO1eRTqU44VMnlv78UmnivQt
+	 UUU98cuWbbwd01U83aFEkTJgZrGSQi0Ywo//18TWuCBTGPL7s8i2v3UszriAiboP69Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgN+fdn8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EA606A31F;
-	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50215606A32E;
+	Wed, 16 Dec 2026 08:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6631F00936;
-	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgN+fdn8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3EB1F0156E;
+	Wed, 16 Dec 2026 08:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409144;
-	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
+	s=k20260515; t=1797409161;
+	bh=ZChCI1HrAADopBODllNzPezbejpXvwL6hLNN3kCs2Jk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i72TTyJV8NXFVJC69oLO/8VbXhJk0bcPXUzi04yEPMSlNRsXv6uAe485mOo5T2NKK
-	 hfpEMCL3IzmfPKeJ2+7Cz/0qusGzmAbOmz9Pb7O1GmdS2KPwrK/uWYNNaxXo6ad8h+
-	 oggenQzCWMvKHzimBLJRyj0XmcYp6vBS5KH9RK/dbElH+C7QSYdh4IObnhijtAfA6a
-	 A5oxR77byhtVaDfWuctcSeaRkDpS7hF5jAMX37tCEXdoNGyN2MLE1v2QrR1gw0Ddnp
-	 fv1N6VHJdYtN3RcasnwNNzVcVVtnpGcQ/fl9dHI6Sne3d3BG14w8r43x+VTah1oXhF
-	 r+8lNg7sVTThQ==
-Message-ID: <sashiko-outbox-272475@kernel.org>
+	b=NgN+fdn8ut4hrdcRrwRIUfM8H1Glu5082ahZCZAp3nc8B3Nuy1Ahd6nUV1cv/Ol1t
+	 uzlfovhWDz9iJhJrcyq2cF0uAe9jnaN6zBBmyUFWUHOaQR/EgLxYj/XmIi/ZeH8j/C
+	 RtADw30VZShrRs7oMBCvNVIhXs2QGzebjphLI6PqgqYbDsCZfhmecQmhzV8/GfdEwQ
+	 uE+GMu3tuuYdd4e/WNOKLI4IVUhB0G5bhtLjCFGfw4sjKGjy53PuAO888IrRXSvbv2
+	 DshAirvGfq7R9EcdEs9U6dZcYyzZK+7SEgSE7dsK/XU3JTQeyZczIX2DhvGjOPLaRj
+	 z0wmWDUxvCXqg==
+Message-ID: <sashiko-outbox-272477@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/25] ASoC: codecs: wsa884x: register the die
- temperature as a thermal zone
+Subject: Re: [PATCH v6 13/25] ASoC: qcom: audioreach: cache VI calibration
+ results per speaker
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261216080323.19893-14-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-14-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,162 +61,116 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:19:03 +0000
+Date: Wed, 16 Dec 2026 08:19:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: codecs: wsa884x: missing hw_init guard in
-  wsa884x_get_temp()
-- [Medium] ASoC: codecs: wsa884x: data race and TOCTOU on hw_init in
-  wsa884x_tz_get_temp()
-- [Medium] ASoC: codecs: wsa884x: enabling thermal zone wakes idle
-  codecs on resume
-- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
-  wsa884x_get_temp()
+- [Medium] ASoC: qcom: race between audioreach_arm_vi_calibration() and
+  stale VI events
+- [Low] ASoC: qcom: audioreach: misformatted negative Q24 in
+  sp_vi_q24_to_int_frac()
 --
 
-commit 5ab59b0b0afee537a11c71ddaf016319cb305c60
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+commit ea9c002bd8d915fbd2bae4e5870ec363976076e9
+Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+ASoC: qcom: audioreach: cache VI calibration results per speaker
 
-This commit registers a tripless thermal zone for the WSA884x die
-temperature so in-kernel speaker protection can look it up by name, and
-updates wsa884x_get_temp() to return -EAGAIN when the PA is on with no
-cached reading.
+This commit adds a mutex-protected cache for per-speaker VI calibration
+state and measured R0 resistance in audioreach, logging each state once
+per speaker and recording R0 when all speakers reach a terminal state.
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index 0409e7c5357f7..c69d9f9922003 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index b7a5b1625e663..c132610a8391a 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
 [ ... ]
 
-> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
-sa884x, long *temp)
->  	if (wsa884x->pa_on) {
->  		/*
->  		 * Reading temperature is possible only when Power Amplifier is
-> -		 * off. Report last cached data.
-> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
->  		 */
-> +		if (!wsa884x->temperature)
-> +			return -EAGAIN;
->  		*temp =3D wsa884x->temperature * 1000;
->  		return 0;
->  	}
+> +static int sp_vi_q24_to_int_frac(s32 val, int *frac)
+> +{
+> +	*frac =3D (int)(((s64)(val & 0xffffff) * 1000) >> 24);
+> +
+> +	return val >> 24;
+> +}
 
 [Severity: Low]
-Can `!wsa884x->temperature` reject a valid cached reading of 0 degC?
+Does sp_vi_q24_to_int_frac() format negative r0_cali_q24 values
+incorrectly?
 
-wsa884x_get_temp() accepts readings from WSA884X_LOW_TEMP_THRESHOLD (-10)
-to WSA884X_HIGH_TEMP_THRESHOLD (150) and stores them in wsa884x->temperatur=
-e.
-If the last reading before turning on the PA was 0 degC, subsequent reads
-while pa_on is set return -EAGAIN to hwmon and THERMAL_TEMP_INVALID
-(-ENODATA) to the thermal zone.  A separate validity flag or an out-of-range
-sentinel would avoid colliding with 0 degC.
+For a negative non-integer two's-complement Q24 value, val >> 24 floors
+toward negative infinity while val & 0xffffff is the positive remainder
+above that floor.  For example, -0.5 ohms (-0x00800000) produces
+r0_int =3D -1 and r0_frac =3D 500, logging -1.500 ohms instead of -0.500
+ohms on out-of-range VI_CALIBRATION_STATE_FAILED readings.
+
+Values in (-1.0, 0.0) also lose the minus sign when r0_int is printed
+with %d.  Formatting the sign separately from the unsigned magnitude
+(using unsigned or 64-bit negation to avoid S32_MIN overflow) would
+handle both cases.
 
 [ ... ]
 
-> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
-chip_info =3D {
->  	.info	=3D wsa884x_hwmon_info,
->  };
+> @@ -1493,6 +1615,14 @@ static int audioreach_register_events(struct q6apm=
+_graph *graph,
+>  	return rc;
+>  }
 > =20
-> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
-_mdeg)
+> +static void audioreach_arm_vi_calibration(void)
 > +{
-> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
-> +	long mdeg;
-> +	int ret;
+> +	guard(mutex)(&sp_vi_r0_lock);
 > +
-> +	/*
-> +	 * OTP trims read back as zero until the codec is initialised. Report
-> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
-> +	 */
-> +	if (!wsa884x->hw_init) {
-> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does placing the hw_init check only in wsa884x_tz_get_temp() leave hwmon
-reads unguarded before the codec attaches?
-
-The commit message says hwmon returns -EAGAIN until the codec is
-initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly.
-Reading temp1_input while hw_init is false bypasses this check and either
-returns -EINVAL from cache-only reads (d1 =3D=3D d2 =3D=3D 0) or calls
-pm_runtime_resume_and_get() -> wsa884x_runtime_resume(), clearing
-regcache_cache_only() and running regcache_sync() against an unattached
-slave.
-
-Moving the hw_init check into wsa884x_get_temp() and returning -EAGAIN would
-cover both hwmon and the thermal zone.
-
+> +	sp_vi_r0.armed =3D true;
+> +	memset(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states));
+> +}
 > +
-> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
-
-[Severity: Medium]
-Is the unlocked read of wsa884x->hw_init in wsa884x_tz_get_temp() racing
-with SoundWire status transitions in wsa884x_update_status()?
-
-wsa884x_init() and wsa884x_update_status() update wsa884x->hw_init under
-slave->sdw_dev_lock, while wsa884x_tz_get_temp() reads it as a plain bool
-without synchronization or acquire/release ordering, and can race with an
-unattach before wsa884x_get_temp() runs:
-
-CPU0                              CPU1
-wsa884x_tz_get_temp()
-  if (!wsa884x->hw_init)
-                                  sdw_update_slave_status()
-                                    wsa884x_update_status(UNATTACHED)
-                                      wsa884x->hw_init =3D false;
-                                      regcache_cache_only(..., true);
-  wsa884x_get_temp()
-    pm_runtime_resume_and_get()   <-- regcache_sync() on unattached slave
-
-If the device is still runtime-active during the race, the cache-only reads
-leave d1 =3D=3D d2 =3D=3D 0 and return -EINVAL, which propagates out of
-wsa884x_tz_get_temp() to __thermal_zone_device_update() instead of
-THERMAL_TEMP_INVALID.  Note that wsa884x_update_status() cannot simply take
-wsa884x->sp_lock while wsa884x_get_temp() holds sp_lock across
-pm_runtime_resume_and_get(), because swrm_runtime_resume() calls
-sdw_handle_slave_status() -> sdw_update_slave_status() under
-slave->sdw_dev_lock, which would create an ABBA deadlock.
-
-[ ... ]
-
-> @@ -2194,6 +2233,38 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  	if (ret)
->  		return ret;
+>  static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+>  					    const struct audioreach_module *module,
+>  					    const struct audioreach_module_config *mcfg)
+> @@ -1520,6 +1650,8 @@ static int audioreach_speaker_protection_vi(struct =
+q6apm_graph *graph,
+>  		return -EINVAL;
+>  	}
 > =20
-> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
-
-[ ... ]
-
-> +			thermal_zone_device_enable(tz);
-> +		}
-> +	}
+> +	audioreach_arm_vi_calibration();
+> +
+>  	rc =3D audioreach_register_events(graph, module);
+>  	if (rc)
+>  		return rc;
 
 [Severity: Medium]
-Does calling thermal_zone_device_enable() cause every system resume to wake
-idle WSA884x codecs and the SoundWire controller?
+Can a stale EVENT_ID_VI_PER_SPKR_CALIBRATION frame corrupt sp_vi_r0
+right after audioreach_arm_vi_calibration()?
 
-Enabling the zone sets tz->mode to THERMAL_DEVICE_ENABLED, so on every
-system resume thermal_pm_complete() -> thermal_zone_device_resume() calls
-__thermal_zone_device_update(tz, THERMAL_TZ_RESUME).  Because hw_init stays
-true across runtime and system suspend, idle codecs run wsa884x_get_temp()
--> pm_runtime_resume_and_get(), waking each codec and the parent
-qcom-soundwire controller (keeping the bus powered for its 3000 ms
-autosuspend delay) only to discard the reading, and rapid re-suspend blocks
-in thermal_zone_pm_prepare() until those reads finish.
+Because sp_vi_r0 is module-global with no graph, port, or generation
+tracking and VI events are never unregistered on stop, late per-frame
+events from a previous run can still be queued on apr_rxwq() during
+PCM re-prepare:
 
-Omitting thermal_zone_device_enable() avoids the resume wakeups while
-leaving thermal_zone_get_zone_by_name(), thermal_zone_get_temp(), and sysfs
-temp reads working.
+CPU0                                CPU1
+q6apm_lpass_dai_prepare()
+  q6apm_graph_stop()
+  audioreach_speaker_protection_vi()
+    audioreach_arm_vi_calibration()
+      sp_vi_r0.armed =3D true
+      memset(seen_states, 0)
+    audioreach_register_events()
+                                    apr_rxwq()
+                                      audioreach_vi_calibration_event()
+                                        sp_vi_r0.r0_cali_q24[] =3D ...
+                                        sp_vi_r0.armed =3D false
+                                        <-- latches stale R0, disarms run
+
+The stale frame sees armed set and seen_states cleared, so it wipes the
+previous cached result even if the new graph is never started.  If that
+stale frame is terminal, it also latches the old R0 and clears
+sp_vi_r0.armed, causing genuine events from the new run to be dropped.
+
+Unregistering the VI event on graph stop or tracking the active graph
+and run generation (and arming after draining or unregistering stale
+events) would avoid mixing events across runs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D13
