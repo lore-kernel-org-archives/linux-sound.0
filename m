@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447238;
-	b=UnLuYbNrOlEMt3lFreewfb84FqoFOJUyHtwCVZMOjY4Wiz4th+cSTc6/a3t0rgbeROdy
-	 VJkKh3t4lsxea6lLO77vuT4CvZ0KcHFy7xmM02UNleDrpNr6rpIY/aH6x5CQYK6Hd/iPb
-	 qBbON+BrPOArSPY4C3rsHrCV12+gyEVabaBPQ3nw47a5jVvvO5QlpR6MgvQH4wkZ4N65B
-	 ycf2JR3Vu4TtCFC20VJJy8lKXsc9v7sOXiserP4uEddPm5lqcaRycB+ZfDP0n6Ia/AyF7
-	 VHkzU+gLxdKJrJV6OFHjZeIR7DJ9rc3jRFupTKHL40U+dDWyf+Xfz6iJ/R4sx/K4I/A==
+	t=1797447363;
+	b=xY6wk2yn6/ZFsn7HCbYno5WzfX9tTDqfR43On1/vGGbIdpspaR/5dpgkCXvC7n5VaGeo
+	 Ww5X25F9CTRmNlo/Iyqf0jelmY0BaFQCUckbyCa6Z5ZXoHAfWxgS6p8VqU1AQwAlUrAd1
+	 Ph3L53tVMY3Gpx8VGivHlFS+79j3XYxecZugWy8yZ7GA/vwrU4sEF6T7KSIYG4Ms6ueKR
+	 +WLdenCV9lV90bMpJT64nRNi+PtWAe0Ie7tCZUZD5h0wn6WKsew3Vyjm6zleani9vFCG3
+	 qCHi2EYp6JkAW1oX5yeg6WxO/At8xy03mzoRj5djfzGCis8r6H963W9PsP8Ql33cAFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447238;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=88ylvhDXgW/O5bt4zpalUXQ19LbgAHelCuR1kZ8tjjU=;
-	b=3pKm+jv3W8tlGbrirM71+mcAZYFCYTqOcluYeJS1HlVMCNQE+mQRKhcttwBbxSmA1joG
-	 GImW2av/3vnLvAkYt+bXyeJJBnygBFKvYjLKAIjkc6OA4pcRswl1qOlQ75KjUdT+0KMOt
-	 UI13lAi3wu2MZO/MUVr6PD17rbwja/D7YirSLzhyQLOng0VFtYxEEBx7CswbFYQtcxQY8
-	 ewkwupRUukRjCupvYoRkOu6xFvH8EvtQ74fIuDzNvIrmIwNm6RDzk7p+WqWknblQkBNKS
-	 MwAJhf28ikioc+OWVe8XifFhEv46PHBQaHuq134htfEXB7H5kypnDNZ0x36O5M5TvJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447363;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Rh65q94tEUvi6qykjk3ccx3hhMfYXyau/out1LS3DjE=;
+	b=P2boA0RXhQgj4uKKbHvu2ZC/H/P5Xj7IHXSz7sEfhyQHS4WITE7q3wlMOj/MYFFX2+CZ
+	 bz/jwAcZIb/879xXgymgVxQO4HFd2A9jtTcW5VA0lar22VXxtDI39QISH+nWH+92VOzfq
+	 JgtJ65CfzjfJ6jYFipDCA4KfuM3g1wMYVXcw7komZSeSU9BQdxxo+BTry12EIfaum9NMD
+	 X7FbhGDAdTHoj2nUM488vayFCR4TDZV/usTs6UTpUA6qzMCmxZ1DPM9e//wG8nBQ3dcIz
+	 +N7kElbt1f2PEFZ1Y2HehrWmEI4a0LqvQEghcymKvfJAnaeGjf2jUy8ftob0NetttqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRg/5wXe";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MDwjNSJN;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5B8606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 18:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5F5606A31D;
+	Wed, 16 Dec 2026 18:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRg/5wXe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A72E1F01569;
-	Wed, 16 Dec 2026 18:53:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447238;
-	bh=88ylvhDXgW/O5bt4zpalUXQ19LbgAHelCuR1kZ8tjjU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=SRg/5wXerisVMCRGj8wwA2k2vJAHQjkBVU/Rs5xbLc/PAwBpCnMPxJRk4TyimCggW
-	 dbmW9CXOerz3lWqyDlWTNz3nuxwa3kaPXdLi9pViuuLPJ5lmx9+VchWMRFPEa3dZ+y
-	 LXOP8CtsNLZPbvfk6CHf7WhvHAKvjxlZ1x+G0Euf7mJtfAZkYBNLgGrn11WI7v0iBx
-	 kNKZffExxuL7QPh+zk/iiDLOpQAN6J7kECtUARKd256v9jChfReKXkFmJxOluAIgnv
-	 1CsRfrdNEjasTuTq6smMVn8FrDk9zPRLpVi9RDsysjbRZF1Ohm8whFeCxoXnvpbps9
-	 PExJ9SPUjSQPA==
-Message-ID: <sashiko-outbox-273665@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda/hdmi: keep the ELD while the sink reports it
- is being updated
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VG9tw6HFoSBIbnlr?= <tomashnyk@gmail.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261216184105.88250-1-tomashnyk@gmail.com>
-References: <20261216184105.88250-1-tomashnyk@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MDwjNSJN
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 88FB553402D0;
+	Wed, 16 Dec 2026 19:56:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797447360;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Rh65q94tEUvi6qykjk3ccx3hhMfYXyau/out1LS3DjE=;
+	b=MDwjNSJN3g6QxrsxZVjcuIEaqmSJgGfWxGo5v04QbDTPhzwa5UfSiX0ucbZPI1ESyQRiUw
+	/SASL5GhgfRlEHJWly8dcYVbnsIX/poBdPjjaLmlPe8Wgevw0tEUasGvGQ66BQb6EnLYUU
+	RjXEWrCClwA4G7Z2bvOg+PCBYLpf0nw=
+Message-ID: <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
+Date: Wed, 16 Dec 2026 19:56:00 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,126 +60,96 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:53:57 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+To: Mark Brown <broonie@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ bui duc phuc <phucduc.bui@gmail.com>, Philipp Zabel
+ <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ phone-devel@vger.kernel.org, Stephan Gerhold <stephan@gerhold.net>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+ <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+ <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ALSA: hda/hdmi: early return skips update_eld() recovery
-  after modesets
-- [Medium] ALSA: hda/hdmi: data race and TOCTOU on repoll_count in
-  hdmi_repoll_eld()
-- [Low] ALSA: hda/hdmi: incomplete repoll_count reset leaves stale retry
-  counts
---
+On 16/12/2026 17:29, Mark Brown wrote:
+> On Wed, Dec 16, 2026 at 05:22:39PM +0100, David Heidelberg wrote:
+>> On 16/12/2026 17:02, Venkat Yadlapati via B4 Relay wrote:
+>>> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>>>
+>>> The TFA9873 and TFA9874 are of the same family as the TFA9865 and share
+>>> its control registers, but have no fixed initialization sequence. The
+> 
+> Please delete unneeded context from mails when replying.  Doing this
+> makes it much easier to find your reply in the message, helping ensure
+> it won't be missed by people scrolling through the irrelevant quoted
+> material.
 
-commit 906ffd6769c043a30006b9a5cfe1eabaa307b69b
-Author: Tom=C3=A1=C5=A1 Hnyk <tomashnyk@gmail.com>
+I did. Maybe not all of it, but partly I did.
 
-ALSA: hda/hdmi: keep the ELD while the sink reports it is being updated
+I think this is second time I'm receiving this, and I would suggest proposing 
+actionable solution to this than removing of hundreds of line by hand (as I do now).
 
-This commit defers invalidating an existing ELD in
-hdmi_present_sense_via_verbs() when the monitor is still present by
-scheduling a repoll, and resets per_pin->repoll_count in update_eld() once
-a valid ELD is obtained.
+Maybe we could use Forgejo/Gitlab or another solution, which doesn't, by 
+default, suggest to sent in a reply all hunk?
 
-> diff --git a/sound/hda/codecs/hdmi/hdmi.c b/sound/hda/codecs/hdmi/hdmi.c
-> index 355fd3e731836..e8eb84178b288 100644
-> --- a/sound/hda/codecs/hdmi/hdmi.c
-> +++ b/sound/hda/codecs/hdmi/hdmi.c
-> @@ -1164,6 +1164,8 @@ static void update_eld(struct hda_codec *codec,
->  		eld->eld_valid =3D false;
->  		eld->eld_size =3D 0;
->  	}
-> +	if (eld->eld_valid)
-> +		per_pin->repoll_count =3D 0;
+Or do you have some good plugin for Thunderbird to handle this, instead of 
+manually deleting part I reply to?
 
-[Severity: Medium]
-Can writing per_pin->repoll_count here race with hdmi_repoll_eld()?
-
-hdmi_repoll_eld() increments per_pin->repoll_count before taking
-spec->pcm_lock and then re-reads it to pass to hdmi_present_sense().  When
-an unsolicited event commits a valid ELD around the 300 ms repoll window,
-the two paths can interleave:
-
-CPU0                            CPU1
-hdmi_intrinsic_event()          hdmi_repoll_eld()
-  lock(&spec->pcm_lock)           per_pin->repoll_count++  /* 0 -> 1 */
-  ...                             lock(&spec->pcm_lock)    /* waits */
-  update_eld()
-    per_pin->repoll_count =3D 0
-  unlock(&spec->pcm_lock)
-                                  /* acquires spec->pcm_lock */
-                                  hdmi_present_sense(per_pin,
-                                    per_pin->repoll_count) <-- reads 0
-
-CPU1 then passes repoll =3D 0 into hdmi_present_sense(), disabling repolling
-if the ELD is transiently invalid.  The unlocked read-modify-write can also
-overwrite the reset with a stale incremented value.
-
-Since snd_hda_hdmi_generic_resume() calls hdmi_present_sense() without
-spec->pcm_lock, protecting per_pin->repoll_count under per_pin->lock and
-passing the updated count in a local variable would avoid both races.
-
-[Severity: Low]
-Should per_pin->repoll_count be reset unconditionally here rather than only
-when eld->eld_valid is true?
-
-Any path reaching this point in update_eld() is committing a final state
-without scheduling another repoll.  If an unplug or invalid-ELD commit runs
-late in a repoll sequence and a queued per_pin->work fires afterwards,
-per_pin->repoll_count can remain at 7, so the next repoll cycle wraps to 0
-on its first attempt and gives up after a single wait.
-
-snd_hda_hdmi_generic_suspend() also cancels per_pin->work without resetting
-per_pin->repoll_count, carrying a stale count across suspend and resume.
-In addition, committing an ELD from an unsolicited event leaves any
-already-queued per_pin->work armed for an unnecessary follow-up poll.
-
-[ ... ]
-
-> @@ -1278,6 +1280,16 @@ static void hdmi_present_sense_via_verbs(struct hd=
-mi_spec_per_pin *per_pin,
->  		"HDMI status: Codec=3D%d NID=3D0x%x Presence_Detect=3D%d ELD_Valid=3D%=
-d\n",
->  		codec->addr, pin_nid, eld->monitor_present, eld->eld_valid);
-> =20
-> +	/*
-> +	 * Present without a valid ELD means it is being updated, e.g. during
-> +	 * a modeset: keep the old ELD until it is valid again or we give up.
-> +	 */
-> +	if (eld->monitor_present && !eld->eld_valid &&
-> +	    per_pin->sink_eld.eld_valid && repoll) {
-> +		schedule_delayed_work(&per_pin->work, msecs_to_jiffies(300));
-> +		return;
-> +	}
-
-[Severity: Medium]
-Does returning early here skip active-stream recovery in update_eld() after
-a real modeset or display reset?
-
-Because per_pin->sink_eld.eld_valid stays true while ELD_Valid is 0, when
-ELD_Valid returns to 1 within the repoll window, update_eld() sees
-old_eld_valid as true and skips re-initializing the pin:
-
-sound/hda/codecs/hdmi/hdmi.c:update_eld() {
-    ...
-	if (eld->eld_valid && !old_eld_valid && per_pin->setup) {
-		pin_cvt_fixup(codec, per_pin, 0);
-		snd_hda_hdmi_setup_audio_infoframe(codec, per_pin, per_pin->non_pcm);
-	}
-    ...
-}
-
-On codecs with static_pcm_mapping (such as atihdmi without acomp),
-update_eld() also skips hdmi_pcm_setup_pin(), so the pin output amp,
-channel allocation, and audio infoframe are never restored after a modeset.
-
-On dynamic-mapping codecs (such as nvhdmi and non-acomp Intel codecs),
-hdmi_pcm_setup_pin() does not call pin_cvt_fixup(), so converter-sharing
-fixups like nvhdmi_not_share_assigned_cvt() are skipped.  It also runs
-before pin_eld->info is updated, leaving the audio infoframe programmed
-with stale ELD fields if the ELD changed across the modeset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216184105.8825=
-0-1-tomashnyk@gmail.com?part=3D1
+David
