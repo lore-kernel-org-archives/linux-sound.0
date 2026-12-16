@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429994;
-	b=dnes2JpNvMZEfL+V8IodN6meEjQqW0tD+3My7dzMXyeTrWaT3ewYXizH6vrSaVjbyq1Q
-	 DWMcX+oio6OBtLdzAjrndvtFmtZ53+8I/eLsf0xEGqAba+Uem4wofq8pWuPyiPHQkdjLf
-	 hWcPS+bJ0d0KyM+4gEpu3u157MhSefcS3joy6Qiy3PVdIUejccYNdzXnazzX2W8w4P84g
-	 i4/oYu4WtDXOijd5qkV4+jHJeNL9NUz66cLeCUTJ4cMEnjQsJoA4xicQGoUEsJFqlg0dI
-	 Hi7d9LwxypUAe6BrcD3MMM/snxoKW2VTHdzOt8SkMmKFDbINZVqes5EgdkNPViRzSEA==
+	t=1797430039;
+	b=cNBY2sg+hbADz8M1Yv2mFlqew/8Xslst4PmYR/7osfxYabFjMzszZKKBmLUMLuq6YxKJ
+	 ZTt81Amh84LPrywZFc9jcMh8vaKy9IS1ag6ClKCvczN1I3JiBXm7xatm8Wra7E3ht3QNR
+	 If11Ge9jGi36vxn64JpJDQXFq/Z260ITcgl87ghifj488W337V3kit3Feh21UwY1Mlrrx
+	 KffXfgneRE2hh/ttrZ/x6iWcnciI3FEf1LUY7jiaiw4IqbBdjlyk2QEEUm1SZQJNd4KrK
+	 3YBvUbRe0JhqwXXz4s+fuTe78lPaoY9ma1yBl3DbtanjlRzUpZIBRUPel1cOXKoQd9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430039;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cgb63J+QzAjxo1jPzlMe2BlTUEy16fYOdSyQEWtb26A=;
-	b=W06tNuG8BJU/JNODqpEcYJN/M3LSBd/kNRGp4LAzC9iBHp/o9SNqlnCrmwzNM810KBkc
-	 dvm4Lo7Gl9yu400WqamWcK2920Cm0A3YbczjBE0YOrYiv+UhB1Wbq28W+cICAdeVX3sFN
-	 7tnBFCPnpnvZGrmj8Ir9+gr9ug0scPG9H13HxoVQiFaFEAcnOz3cuv/VbFtlZ5uteq5CU
-	 5xjYBgnTv8azeH1LrVsJkG5H8T8TtKFNYSdeb08TYpJpM53jbbkUf4nS+sTmNhJlWYEY4
-	 E65l3UyHrch8T6jgszaZP0z9U76YKwPlvpIQH3ytNR10T1ekpfr7lhnqenCr+BUQDJg==
+	bh=G4dETEWiVsNnpySAnCwdQu3hQgGLTKqwzNGixn5PNN4=;
+	b=aumWAZT6otm5r8hcWCgyXbayllcTD5yY6H1xIoHlv2BSiRqAaSf9jmFWGAxXQCWEDq8d
+	 xhUB5nQcPg8oyyqomRew6EgFs2u1Gn66SuhqKZhvpZde4A5o80Vdl4wWfl7OE47ZN/914
+	 x4NH4wwjAp+2iPCqDWvBDRD0zpYNCGo7ZVLC1X56nloI+c8UJPrUlAjp8eLP2IaPEBKCY
+	 9Qb47QRTd5IzHIwV0DfSv+z6CCOxro3ImrjiizXO5HToD8ehRfCZIbq0TlTqxrmqjFcE/
+	 z8g/ExGocZTooMohPmIL93EPrW1axu/zv+o2l7jzLZ+1nVr3eDPD4MpjHd4j4LXoePA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ad0icyop;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hkl6kXxt;
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF0C606A320
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF0C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3E1606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3E1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Ad0icyop
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hkl6kXxt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429981; x=1797689181;
-	bh=cgb63J+QzAjxo1jPzlMe2BlTUEy16fYOdSyQEWtb26A=;
+	s=protonmail2; t=1797430036; x=1797689236;
+	bh=G4dETEWiVsNnpySAnCwdQu3hQgGLTKqwzNGixn5PNN4=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Ad0icyopjyVJ/bljEibrKHrZ1mQjDljHoYACN/mJTtOpRQY637UGYpMMsVSWvVHFY
-	 Z843emDbwWEV0wcdYeIryJ9ugpuYl4I8MYIOUhQfh2mWq9MEb6BOalPEs4wKMWiP/l
-	 lSkanZJsNobpPhuQJhzVtguuaurEqXV8oq1S7ZMGkVQMw1HZRADbEaOQ1V/np4d8C9
-	 6hRxNtwo8OBVtjI82J9UHosV6f3Vd+wwyOsZb227rqiSn4yzGQ5fUOHC8tDLHmIUeS
-	 6BW1UL1bEIrD+4OgrdGaE7qqAWhJUnzPBHOemeZEwizFestXzBjk5nHnmQnF/e9YmX
-	 orxNCOBaxDlYA==
-Date: Wed, 16 Dec 2026 14:06:16 +0000
-To: Daniel Mack <daniel@zonque.org>
+	b=Hkl6kXxtlCW74PLQ1pm8/eF6uQQ/uUz7r6Z0GwpP4VzroSbXNMdlRJVlrdc45eMSm
+	 Hk8u8cvIf1w/XGLoPivBETswD7Fh0cSvjun4L37brs7E4BJIbHPEQgXzz3b1/cZLE0
+	 srSjj8z4VvEFn5Ip8rDjME0xtZnL4ckKGeVgBuZkBPXIxta2GPE6Uww375JCZP9qAV
+	 ORjbaCL+n/ySVf71+U8NMosJkjOMtjqh9kaINRRckQKjFTcWrc7mmkuJtQmAQV432l
+	 ofABSNU4RzfHUb/43TYjWuhjUhtwrLuAU/TP6K8lbLXXnV3PyoKxAMtYbAI4TeQWKP
+	 gVqf0FGEjD5Dg==
+Date: Wed, 16 Dec 2026 14:07:11 +0000
+To: Sylwester Nawrocki <s.nawrocki@samsung.com>
 From: Minwoo Choi <binast.c@proton.me>
-Cc: Haojian Zhuang <haojian.zhuang@gmail.com>, Robert Jarzmik <robert.jarzmik@free.fr>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
-Subject: [PATCH] ASoC: pxa-ssp: Disable clocks when DMA data allocation fails
-Message-ID: <-tP-mx594ZzL8JiNBcrqXPnKSoj1edywGcDPuhfqhl5sHYv2ZOzjHfcy5UcqY11X0Y5LVJhKCoiEv4EIwKHB0GOywwyeZRo297u1yQ8TC5w=@proton.me>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Simon Shields <simon@lineageos.org>, Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: [PATCH] ASoC: samsung: midas: Release DAI OF nodes after card teardown
+Message-ID: <Gc9t3W8iW27B951GIiTNNBdgYNCo22U-k03QuoThlxnDj-bcLLIXKw5heatxzpjxpgkI9C8bivcALH1QyemYVBRjtYbXIt1JtBMYf6BJ264=@proton.me>
 Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 7c7422c687ed0350ae566898fb1dbb03d1cca586
+X-Pm-Message-ID: 4c5cadde676e2085893a371e2f294164e84401a5
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,51 +64,105 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-PXA SSP startup enables the external clock and may enable the SSP clock
-before allocating DMA data. If the allocation fails, both clock enables
-can remain held.
+The Midas machine driver stores CPU and codec OF nodes in DAI links but
+does not release their references when the registered card is removed.
 
-Disable the external clock on failure, and disable the SSP clock only when
-this startup enabled it. A QEMU KUnit test checks both counts.
+Register managed cleanup before card registration, return both nodes after
+teardown, and clear the static link pointers. A QEMU KUnit test checks
+both node puts.
 
 OpenAI Codex assisted with source analysis, code and commit-message
 drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Fixes: 6d3efa40790a ("ASoC: pxa: prepare/unprepare clocks in pxa-ssp")
-Fixes: cfe9ee5f2b78 ("ASoC: pxa-ssp: enable and disable extclk if given")
+Fixes: fd0ea9cd9698 ("ASoC: samsung: Add sound support for Midas boards")
 
 Signed-off-by: Minwoo Choi <binast.c@proton.me>
 ---
- sound/soc/pxa/pxa-ssp.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ sound/soc/samsung/midas_wm1811.c | 38 +++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-diff --git a/sound/soc/pxa/pxa-ssp.c b/sound/soc/pxa/pxa-ssp.c
-index 53682c9f2ccc71e83c94577faef3557484ab518b..d777b91ac8314df2cb873b9c849=
-b90f717dc3737 100644
---- a/sound/soc/pxa/pxa-ssp.c
-+++ b/sound/soc/pxa/pxa-ssp.c
-@@ -87,13 +87,19 @@ static int pxa_ssp_startup(struct snd_pcm_substream *su=
-bstream,
+diff --git a/sound/soc/samsung/midas_wm1811.c b/sound/soc/samsung/midas_wm1=
+811.c
+index 872bb7af9e6ec6471c15c6a457c7d7cb5a7d287a..e7cadccb6de04e0447d02a0f48b=
+6f70e009976a5 100644
+--- a/sound/soc/samsung/midas_wm1811.c
++++ b/sound/soc/samsung/midas_wm1811.c
+@@ -574,6 +574,22 @@ static struct snd_soc_card midas_card =3D {
+ =09.late_probe =3D midas_late_probe,
+ };
 =20
- =09dma =3D kzalloc_obj(struct snd_dmaengine_dai_dma_data);
- =09if (!dma)
--=09=09return -ENOMEM;
-+=09=09goto err_disable_clocks;
- =09dma->chan_name =3D substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK ?
- =09=09"tx" : "rx";
-=20
- =09snd_soc_dai_set_dma_data(cpu_dai, substream, dma);
-=20
- =09return ret;
++static void midas_put_dai_node(void *data)
++{
++=09struct snd_soc_dai_link *dai_link;
++=09int i;
 +
-+err_disable_clocks:
-+=09clk_disable_unprepare(priv->extclk);
-+=09if (!snd_soc_dai_active(cpu_dai))
-+=09=09clk_disable_unprepare(ssp->clk);
-+=09return -ENOMEM;
- }
++=09for_each_card_prelinks(&midas_card, i, dai_link) {
++=09=09if (dai_link->cpus->of_node =3D=3D data)
++=09=09=09dai_link->cpus->of_node =3D NULL;
++=09=09if (dai_link->codecs->of_node =3D=3D data)
++=09=09=09dai_link->codecs->of_node =3D NULL;
++=09=09if (dai_link->platforms->of_node =3D=3D data)
++=09=09=09dai_link->platforms->of_node =3D NULL;
++=09}
++=09of_node_put(data);
++}
++
+ static int midas_probe(struct platform_device *pdev)
+ {
+ =09struct device_node *cpu_dai_node =3D NULL, *codec_dai_node =3D NULL;
+@@ -722,14 +738,21 @@ static int midas_probe(struct platform_device *pdev)
+ =09=09of_node_put(codec);
+ =09=09return -EINVAL;
+ =09}
++=09ret =3D devm_add_action_or_reset(dev, midas_put_dai_node, cpu_dai_node)=
+;
++=09if (ret) {
++=09=09of_node_put(codec);
++=09=09return ret;
++=09}
 =20
- static void pxa_ssp_shutdown(struct snd_pcm_substream *substream,
+ =09codec_dai_node =3D of_parse_phandle(codec, "sound-dai", 0);
+ =09of_node_put(codec);
+ =09if (!codec_dai_node) {
+ =09=09dev_err(dev, "audio-codec property invalid/missing\n");
+-=09=09ret =3D -EINVAL;
+-=09=09goto put_cpu_dai_node;
++=09=09return -EINVAL;
+ =09}
++=09ret =3D devm_add_action_or_reset(dev, midas_put_dai_node, codec_dai_nod=
+e);
++=09if (ret)
++=09=09return ret;
+=20
+ =09for_each_card_prelinks(card, i, dai_link) {
+ =09=09dai_link->codecs->of_node =3D codec_dai_node;
+@@ -741,24 +764,17 @@ static int midas_probe(struct platform_device *pdev)
+ =09=09=09midas_ext_dai, ARRAY_SIZE(midas_ext_dai));
+ =09if (ret < 0) {
+ =09=09dev_err(dev, "Failed to register component: %d\n", ret);
+-=09=09goto put_codec_dai_node;
++=09=09return ret;
+ =09}
+=20
+ =09ret =3D devm_snd_soc_register_card(dev, card);
+ =09if (ret < 0) {
+ =09=09dev_err(dev, "Failed to register card: %d\n", ret);
+-=09=09goto put_codec_dai_node;
++=09=09return ret;
+ =09}
+=20
+ =09return 0;
+-
+-put_codec_dai_node:
+-=09of_node_put(codec_dai_node);
+-put_cpu_dai_node:
+-=09of_node_put(cpu_dai_node);
+-=09return ret;
+ }
+-
+ static const struct of_device_id midas_of_match[] =3D {
+ =09{ .compatible =3D "samsung,midas-audio" },
+ =09{ },
 
 base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 --=20
