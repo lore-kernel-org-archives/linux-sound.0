@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392017;
-	b=qcyEjhKajzGRckQiL/VLlafcCZ4RyT+bsQ/BiTKTYY80TxZmAbvbmHUVHLjzwsIgR98p
-	 IWYlVSzIj6UvQO089Gxj3mO0MjZy+f+uFSvCnEe/37MKevKtWtJS2Xrvw+ai4j4fNUjrq
-	 wecyIWrJP6Ig7m5Ruo8zvEanXv0HwUmcJ4PLSJZM5fj8DuRV0hCBsXQE63h5EhzP7rNBD
-	 hYqo6+1aYQFVeVp2Cl9nYESDw6YI+DaeZNUWbtk5ysc2vDDBqab7FeOqUwMiwupThLo3h
-	 +VjtcgiiBMY8MtJeOjFaawbo5acLBHz5tKRW5NGaO17va3gVN4qQhnlXPP9Otey8bTw==
+	t=1797392033;
+	b=LmS12mEPTmJOAu0sJu8LRLViPaWGm+IoBcDX8n8CXNI0UfbNXRyLvUvf5ozIThPr97q9
+	 EXMuC6lWc1GVEU0aA6U27y4frjlvr6Klf0Vi/F5QJeA9I1dehySCEPsy2Ho2kqZDq9TDW
+	 kFWJViHcksujoz8nOlKVGPcCWUTBWua27GFWGJi4iXS81Ni85DfF3P4uSiM7KiG7cXCoQ
+	 BuuwGfDp4BcD7FiW8xJQcwp7rkR+7QDxPkupJwl413ZBdvYFN4oXDdsAMmXiq8dZ0c25L
+	 G3PY1uvft9iDTAPJYDq289AfP1UhNBAFjiMX1o36OtcVljOXt0Bfw14XY0FD+vI6Itw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392033;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CwOTx4fIj38RgCuYK9OzeBi8/wF+RWm+rfDypTfHcu8=;
-	b=gU7DNDedCnp+dFwwroQLcAruEOPpBjwPKgWfyt3mqPO5vfGbPpfnei2HHeiy/P3go2vf
-	 6mvQ4s7IEWQb4+Xxy64bz3I2tf6SHW2MwWi6e6jEwLczFgRYfVmnVNckg6RQdJLoLmX2p
-	 FvcMk/lGUPYghV17t+HTklGXQTBgd5RnqYAX11XS4EHzVYpFLrHJvkNery8Yt6+SkJWJg
-	 7kz/fm7Itf7KlxlNJ4CpAN3IKmo1n1aSQWw9A/ES3emUdD2ZJCOVuGSlCwm2v56uhKyx7
-	 8l3A2D06CQDxAbnsz7W5YHf0DsalQUVTgiHYBwYRrCrkS5NJ4dyKc7XQ0xqovCN5PWA==
+	bh=lfdZvd+BmhcH4azQKTsqkPmZui4cyiEdX2Kn+Y2dr0s=;
+	b=N9baT0GkbuhOL3sEEyNokQkvng5vEefwg8YE8HYbWalXA++CUPc53hz5qc2haD4GYSnM
+	 2F+h+nsOIyIfiO05lQJwFQiMWu8btBvoVBPerZq3R4p3Bx7wu1oWBAY1azbk0mHFfWJ07
+	 kywO0oxSy9EW/ZKOpeicF2UVTAKJrHrRDRJXJtDNIbB8VkW2V5AZxDEIeFo4bWrD/npsU
+	 zsUFtzNm2VGQrOOOyFNLO3DaGm+5evwowGYRXlNIBwQwr2xGlg/IGPzEyvpBFceCXksxr
+	 jnL0YllH1vPcktgGaE/awmdSqMCogrMVziH95HqVIizGBb/Xpsk1lqB3s/X3Axsw6vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeJBtN+H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3s1eoZK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25038606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B683B606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeJBtN+H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38571F00936;
-	Wed, 16 Dec 2026 03:33:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3s1eoZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F5B1F00936;
+	Wed, 16 Dec 2026 03:33:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392016;
-	bh=CwOTx4fIj38RgCuYK9OzeBi8/wF+RWm+rfDypTfHcu8=;
+	s=k20260515; t=1797392033;
+	bh=lfdZvd+BmhcH4azQKTsqkPmZui4cyiEdX2Kn+Y2dr0s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LeJBtN+HNU34hd1ErVzsnoF5JGZr9FJqqxtJPpDFv1y50czbTv6qTWvZceAKhQdHR
-	 caAUsnZxamXRzqCmaYH4ZYEbdhgzOSASAQNKY0Wx0ctfjl/F4H9theEo68XyOy4JVv
-	 /TUbObn00aFSoFHW8xuiO/ETARNOtLA5EqiQIVknmiT1tE9ARueb4YnL/RWXeN55Kx
-	 7/HgdRq1stvWmPyPGxmuRMjU+KUC3CbRl9gX/GyQI5fL2t0DzUpfvgKUTULsKd0ObM
-	 FK7Q+EnppLrS0+34RiAejNB/QkH9kE/EoaiRdwnpIqlVs9n6BHl715G/83YI8r06T9
-	 zN7N0Ht1HYVEQ==
-Message-ID: <sashiko-outbox-271986@kernel.org>
+	b=H3s1eoZK8W4GVNFb88Waj1/15VrkoV27Sxni8CY9ZsEbc/Qmgqv5lmZGuNpcSrz5Q
+	 XQE3prkzv/owbNwwaK1AmN1rs/s0Rnl//alj8lcXbXMt/unq290aNgVT9t0+6/OD7S
+	 /mHfU3Nmhd0+EfaSFmG7TJSPa1z5d0QJRJ1w49077BszeIQi0JAkRHhrbWWC8+vvO2
+	 DkCrXUWoe+8fFG0jj/iWPaUH5ZPi52OSD0Xnm05s7EG1uD6H7LR6DSgCjvomEl9OYJ
+	 PI9qPIn/yv8juE71xpbO4qOZ0G9vy4YSP6DRZJPO2FiekBz767moVdZr3dzA3p5gPj
+	 01VZBHxjSWjjQ==
+Message-ID: <sashiko-outbox-271988@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/13] ALSA: jockey3: Add sample rate switching
+Subject: Re: [PATCH v7 11/13] ALSA: jockey3: Add power management
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frank van de Pol" <fvdpol@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261216031214.1454822-10-fvdpol@gmail.com>
+In-Reply-To: <20261216031214.1454822-12-fvdpol@gmail.com>
 References: <20261216031214.1454822-1-fvdpol@gmail.com>
- <20261216031214.1454822-10-fvdpol@gmail.com>
+ <20261216031214.1454822-12-fvdpol@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,166 +60,108 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:33:36 +0000
+Date: Wed, 16 Dec 2026 03:33:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ALSA: jockey3: stale rate_committed on failed hw_params
-  re-run
-- [Low] ALSA: jockey3: mix of scoped_guard() and goto in jockey3_probe()
-- [Low] ALSA: jockey3: stale n_pkts left after rate failure or
-  jockey3_pcm_hw_free()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: jockey3: prepare() ignores invalid rate after failed
+  resume bring-up
 --
 
-commit 935e5dd5ff8f2c7c8a10abe4477ce51c441267e9
+commit fee07604ecb17026d9150fd859525106b700789b
 Author: Frank van de Pol <fvdpol@gmail.com>
 
-ALSA: jockey3: Add sample rate switching
+ALSA: jockey3: Add power management
 
-This patch adds support for switching sample rates between 44.1, 48, 88.2
-and 96 kHz by stopping the bulk URBs, reprogramming the device over EP0,
-and restarting the rings under a new rate_mutex.  It also adds a PCM hw
-rule and per-direction rate_committed tracking so playback and capture
-share a single hardware rate.
+This commit adds USB suspend, resume, and reset_resume callbacks to the
+jockey3 driver, stopping URBs and marking the card D3hot on suspend and
+reprogramming the device rate and restarting URBs on resume.
 
 > diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-> index c3347ec3ac13a..7b99db67474f3 100644
+> index 39bb491c0ffa1..3e18eb05c9069 100644
 > --- a/sound/usb/jockey3/jockey3.c
 > +++ b/sound/usb/jockey3/jockey3.c
 
 [ ... ]
 
-> @@ -1642,16 +1779,146 @@ static void jockey3_pcm_set_n(struct jockey3_chi=
-p *chip, struct snd_pcm_substrea
-
-[ ... ]
-
-> +static int jockey3_pcm_apply_params(struct jockey3_chip *chip,
-> +				    struct snd_pcm_substream *substream,
-> +				    struct snd_pcm_hw_params *hw_params)
+> @@ -2698,6 +2703,117 @@ static void jockey3_disconnect(struct usb_interfa=
+ce *intf)
+>  	usb_set_intfdata(intf, NULL);
+>  }
+> =20
+> +/*
+> + * Bring the device back up after a suspend: the initialization handshak=
+e if
+> + * @init, then the rate, then the URBs. Caller holds rate_mutex.
+> + *
+> + * Stops at the first EP0 step that fails, since on a device that does n=
+ot
+> + * answer each one waits out a full control timeout. The URBs are started
+> + * regardless: that also schedules jockey3_stall_work(), which reports a
+> + * device that stayed silent. A device that did not come back at all is
+> + * NOTATTACHED and on its way to jockey3_disconnect(), so it gets nothin=
+g.
+> + *
+> + * A failure leaves @rate_valid clear, so the next jockey3_pcm_hw_params=
+()
+> + * programs the device again.
+> + *
+> + * Return: the first error, or 0.
+> + */
+> +static int jockey3_bring_up(struct jockey3_chip *chip, bool init)
 > +{
-
-[ ... ]
-
-> +	if (chip->current_rate !=3D rate &&
-> +	    jockey3_peer_holds_rate(chip, substream->stream)) {
-> +		dev_dbg(&chip->intf0->dev,
-> +			"Cannot change rate to %u while the other stream holds %u\n",
-> +			rate, chip->current_rate);
-> +		return -EBUSY;
-> +	}
+> +	int ret =3D 0;
+> +	int err;
 > +
-> +	/* Independent of rate and of whether it changes */
-> +	jockey3_pcm_set_n(chip, substream, hw_params);
-> +
-> +	if (chip->current_rate =3D=3D rate && chip->rate_valid) {
-> +		dev_dbg(&chip->intf0->dev, "Rate already set to %u, skipping change\n",
-> +			rate);
-> +		jockey3_set_rate_committed(chip, substream->stream, true);
-> +		return 0;
-> +	}
+> +	lockdep_assert_held(&chip->rate_mutex);
 > +
 > +	chip->rate_valid =3D false;
-> +	jockey3_stop_urbs(chip);
 > +
-> +	ret =3D jockey3_set_rate(chip, rate, false);
-> +	if (ret !=3D 0) {
-> +		if (jockey3_err_device_gone(ret))
-> +			dev_dbg(&chip->intf0->dev,
-> +				"Rate change to %u abandoned; device is gone (%d)\n",
-> +				rate, ret);
-> +		else
-> +			dev_err(&chip->intf0->dev,
-> +				"Rate change to %u failed: %d\n", rate, ret);
-> +		/*
-> +		 * Best effort, at whatever rate the device is left at;
-> +		 * jockey3_start_urbs() logs what it could not submit.
-> +		 */
-> +		jockey3_start_urbs(chip);
-> +		return ret;
-> +	}
+> +	if (chip->dev->state =3D=3D USB_STATE_NOTATTACHED)
+> +		return -ENODEV;
 > +
-> +	jockey3_set_current_rate(chip, rate);
+> +	if (init)
+> +		ret =3D jockey3_initialize_ploytec(chip, NULL);
 > +
-> +	ret =3D jockey3_start_urbs(chip);
-> +	if (ret < 0)
-> +		return ret;
+> +	/* Unconditionally, as the vendor sequence does */
+> +	if (!ret)
+> +		ret =3D jockey3_set_rate(chip, chip->current_rate, true);
 > +
-> +	chip->rate_valid =3D true;
-> +	jockey3_set_rate_committed(chip, substream->stream, true);
-> +	return 0;
+> +	err =3D jockey3_start_urbs(chip);
+> +	if (!ret)
+> +		ret =3D err;
+> +
+> +	chip->rate_valid =3D !ret;
+> +	return ret;
 > +}
 
 [Severity: Medium]
-Can a failed hw_params() re-run leave rate_committed set while
-chip->rate_valid is false?
+Can a suspended PCM stream restart with chip->rate_valid still false after a
+failed resume?
 
-ALSA allows an already-configured substream to call hw_params() again at a
-different rate.  If jockey3_set_rate() or jockey3_start_urbs() fails here,
-jockey3_pcm_apply_params() drops chip->rate_mutex without clearing the
-calling direction's rate_committed (and on a start_urbs failure,
-chip->current_rate already holds the failed rate).
+After snd_pcm_suspend_all(), ALSA recovers suspended streams via
+jockey3_pcm_prepare() without calling jockey3_pcm_hw_params().  Because
+jockey3_restore_device() restores D0 and jockey3_start_urbs() clears
+urb_stream->stalled on error, jockey3_pcm_prepare() never checks rate_valid.
 
-snd_pcm_hw_params() only calls ops->hw_free() after ops->hw_params() has
-returned, so a concurrent peer in jockey3_hw_rule_rate() or
-jockey3_pcm_apply_params() can observe the stale claim and fail with
--EINVAL or -EBUSY.  On OSS mmap streams (mmap_count > 0),
-snd_pcm_hw_params() skips ops->hw_free() on error altogether, leaving
-rate_committed stuck until close or a later successful hw_params().
+On reset_resume, if jockey3_initialize_ploytec() succeeds (leaving the devi=
+ce
+at its 44100 Hz default) and jockey3_set_rate() fails for another
+chip->current_rate, the URBs still complete so jockey3_stall_work() never
+flags a stall, and the recovered stream runs at the wrong sample rate.
 
-Additionally, the peer-conflict check only tests chip->current_rate !=3D ra=
-te.
-If chip->rate_valid is false while the peer holds rate_committed, a
-same-rate hw_params() bypasses that check, misses the rate_valid fast path,
-and stops and reprograms the URBs underneath the committed peer.
+A partial URB start or silent ring is also accepted until stall detection
+fires (or indefinitely while some URBs complete).
 
-Clearing the caller's rate_committed before setting chip->rate_valid =3D fa=
-lse
-and checking !chip->rate_valid in the peer-conflict guard would avoid both.
+Once one direction is running with chip->rate_valid clear, a peer hw_params=
+()
+at the same rate misses the rate_valid fast path in jockey3_pcm_apply_param=
+s()
+and stops the URBs and reprograms the device underneath the active stream.
 
-[ ... ]
-
-> +static int jockey3_pcm_hw_free(struct snd_pcm_substream *substream)
-> +{
-> +	struct jockey3_chip *chip =3D snd_pcm_substream_chip(substream);
-> +
-> +	jockey3_set_rate_committed(chip, substream->stream, false);
->  	return 0;
->  }
-
-[Severity: Low]
-Should jockey3_pcm_hw_free() also reset urb_stream->n_pkts to the default?
-
-When userspace calls SNDRV_PCM_IOCTL_HW_FREE without closing the fd, or
-when snd_pcm_hw_params() unwinds on failure, n_pkts is left at the old
-value since only jockey3_pcm_close() resets it.  The idle ring then keeps
-running (and re-arms on peer rate changes) at a stale small N.
-
-Similarly, jockey3_pcm_apply_params() above calls jockey3_pcm_set_n()
-before jockey3_set_rate(), so a failed rate change re-arms the ring with
-the rejected n_pkts.  Moving jockey3_pcm_set_n() onto the rate-unchanged
-path and after jockey3_set_rate() succeeds would avoid that.
-
-[ ... ]
-
-> @@ -2111,7 +2398,8 @@ static int jockey3_probe(struct usb_interface *intf=
-, const struct usb_device_id
->  	 */
->  	usb_set_intfdata(intf, NULL);
->  	set_bit(JOCKEY3_FLAG_DISCONNECTED, &chip->flags);
-> -	jockey3_stop_urbs(chip);
-> +	scoped_guard(mutex, &chip->rate_mutex)
-> +		jockey3_stop_urbs(chip);
->  	usb_driver_release_interface(&jockey3_driver, intf1);
->  	snd_card_free_when_closed(card);
->  	return ret;
-
-[Severity: Low]
-Adding scoped_guard() here mixes scope-based cleanup with the goto-based
-error unwinding in jockey3_probe(), which also contradicts the comment
-above jockey3_claim_slot().  Using explicit mutex_lock()/mutex_unlock() or
-a small helper would keep jockey3_probe() free of cleanup helpers.
+Should jockey3_pcm_prepare() check chip->rate_valid and either reprogram the
+hardware or return an error when it is false?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216031214.1454=
-822-1-fvdpol@gmail.com?part=3D9
+822-1-fvdpol@gmail.com?part=3D11
