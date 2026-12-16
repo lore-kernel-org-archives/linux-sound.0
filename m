@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408261;
-	b=HLHhXkuhzyE//ATbJG4/MuivGOvkoRbs8Q4GeIQw8IToa0LxesmflI9RaS1d8GLtRFFT
-	 v9EbMTPQQ1QFLTNMroSIZcWzd3WdjI4goUz3I+1ZchKScKz9DzfISmBYmVdutcwhsPu4X
-	 gW1cxY80IygVqK5A+GbCSMvb6O9lpjF316Hr8R9Sr1853UPYwEK+TGbs9uI3VvOukQyBZ
-	 bPNNhw2PElB1aLpoxCqfbuwcnyaYAwAs0JIEpr2yjAcDI8XWRBC9QiCkv5sjCgRPnr3Lz
-	 mcytAyPv87OAFROyn4R24YzS9jZ/YQQ8uwbRxeITqwy9uFeHoebOtgC69bVZ4tcJqPQ==
+	t=1797408262;
+	b=xpEe/O1c9wBcudgTrdcB6Uljo2ApNd3bs4+pSna+aobgc3RN4y+rq2Ya9MVW03oJbJ9Q
+	 msfSJZRqXHa7FvdmRoBH4k3AMJKJfIxMKJo62PgYFm8Ezn+vZYHLHeZl7fxsDyhv21B1Z
+	 tHRh4x1SkE3i/fLeCnkL/EhUNo2D7pu1wJvmBj8EH+8jCyBMHMUGvebcrZZa9SlNljQPa
+	 xCF8FR4x5yzSNBUZeXAaAMar3WIPJqmqDl9/fx3xxSHeD3RUiyNtlEwMKGxlCU5GJUWa6
+	 m360meDizv9Yrk+TX11temqJ6EfFsJeNPzjhB89HQ0Qm+Cff2SrHgS4l5DZjieLtWjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408262;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=JE6OeoeYruhy5HlihlT7qeBVa0nBRbfX3nv/YicHrHk=;
-	b=r4ut9knX5kDtT6107WEDvP8An14YNV1kkTwe7jWJ4I2BntKjmu7e1Gbr+ygHGp6XcnS4
-	 CpccWmgI7FWW5k1WaEBNb4LAT6Ijzg70sGucafMdWoGltHz93y8jVbKSm6fbzJAfMGNaK
-	 HM6+fInXwleyS29FeL62OmlbGZNJnP3jIKpdLq7dqB5LMu9QIPmkewkS7LCs1t2/c9bur
-	 btxBuQihj5zMk5d/MEGi+zQ72bjV2x18z5yF/ByZeyATJtWW72sgwoSfJRIh4t/GPwyx5
-	 HTfVuvx2/nqfD/39ebpqIGvdWa7+9tjdYc/MgFYYyUTSqVbKl82N0FpV25SJTjAe13g==
+	bh=jGkkTM3LLt/pkOZfvU7EmHj8OsPB8aJ7Tsh4UyDzAkM=;
+	b=ryyK3ByCLwYyHmXj5W4j8jZhsxOZS5DpayxbTHLFqRMyxRCO9nws96b4Rr/DHaa/4iys
+	 mrHtgFsTZafiNy+v8YEbS/yw8EndwAbGN2QD7BztH7vadv2bcQQ71EwrUdRsj7hHP7nhZ
+	 M56UmS/VtdZXB3YHZpxE2WJobWLsw5AM7CAHwd9IY104XYJ8WU5SLnz8JvnxtE+/CzEF0
+	 2AGuUlhY6INR2fljf2TFDO/6uM6pSyH3NMu80hBTik3ZvuvnfNrSuUC0dTjtPlnYc1AKh
+	 rDhvKRD1zHO38rdBvIdzivcyws/H9gNAiWhD7EZycEryeFLE+NQE3+CtVKZMTdYS8Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AZunjbYJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="boPITin/";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CE1xhZJX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fYe7czLx;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB73606A32F
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB73606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF38606C04F
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF38606C04F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AZunjbYJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=boPITin/
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG80ZJN732795
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:20 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CE1xhZJX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fYe7czLx
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7xTgc056175
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=JE6OeoeYruh
-	y5HlihlT7qeBVa0nBRbfX3nv/YicHrHk=; b=AZunjbYJmbzOxbG82d5XDFG1Nna
-	Sb4ezVmmwqZDNnHNMlgKOJgnZSNQg19E+pabBVcqFTA/Y/wb+aryCK0mFsjlboLk
-	+khKaiRfx6I5kxkcYiIa3tYTcNxqq0W3jKsHzeC44mJvIA1QI501R08SGm2lRU20
-	9+MpG59wk5UttxJK6m7fWLXMRBRD1C/R0osv6gxFpTeaUJ7z3zkP4Oiz0RCA5pV3
-	xj+pUHGOOx/JAoYeO/ZA9QdavQ/B8aeIMPrfkLN3fNTLfZbq2uZ4moVFIlPsh2Cz
-	xihF3iQcnArz/0+nkq5vSrM4rOccUT2xlGIY/1ONQf3YnBiOX7a4jzR+1UA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjh9dp-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=jGkkTM3LLt/
+	pkOZfvU7EmHj8OsPB8aJ7Tsh4UyDzAkM=; b=CE1xhZJX1n92xjjc9X1hxT832+b
+	+tIW3cLf0CrWhwERttUUm1rt/A2hytloNrL5+MT8GQ7g7QS7BL7iz1T8QQeI2ptS
+	JzY5srdeFuHzMpmBwdM3zlU/meCq6Zl6//CWVqXeyIVloer9py8GnngvLKj1w0zv
+	EcHmQK5mnF3UuLwURu5q0O2g2rQIhd4al01nzadVBVZjCB9MHPsxsSMRQqI6vWBv
+	aGNGWG1ISjSnQbvbhJHaBTyW7O7LC6EoOiZKUwaSD+pAAr6mpUIUYZSoMq20Y3Fo
+	S6STqqdvWo/fi5cFIypfQhtdsmHyVUxGQgnVLEpfLM49DfHfsEM7gZOVx1Q==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp5agb7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:20 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2c415bb8fso152762137.0
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 00:04:19 -0800 (PST)
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:04:21 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f01d5f4d19so702118e0c.3
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 00:04:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408259; x=1798013059; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797408260; x=1798013060; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JE6OeoeYruhy5HlihlT7qeBVa0nBRbfX3nv/YicHrHk=;
-        b=boPITin/VB1M2lwNzxT9WhA5zE2rf2DpUUX9rFe8JFbTJH9gdiXu/KvQ8nNHrAJBmy
-         DtZ2NKOkzaC5nbO2Wq2xeYM3nYJk8mhmBrKdDdpxw66E7FKSOrKwTyrIVYB5IaW3gDoX
-         BQRMWrzC4lLFhcWfCGgqI3VbItt2CPrVtpr95b5a9RUhWHLfxYX8E/O2FA+d/oMiRlt6
-         dusU/jDl3cHgrbGdbr8psRleRwg4rEak6ijMU4EqlXLJVcHQ5Fpt+tpcnThBihDxryrs
-         eUY9nAAaYmY6UYtmm6t7UFwbOFwWi+6/0gAUrkfLhx/e47bCpGOqPvxGwlNgJVJf6wF9
-         /7YQ==
+        bh=jGkkTM3LLt/pkOZfvU7EmHj8OsPB8aJ7Tsh4UyDzAkM=;
+        b=fYe7czLxGfRlIG1xnqW0WXRF6qu1STQoJXZTl2cF234r4GXlDa42yVpm7MTQXl+iGA
+         U9JNu5Ljr1O8aVx/SJOS8H2FNlY5HOcBwpZPBEkQtfIqigQc5qDxAoID26W5LddXMbva
+         h5PTLxxa+verILmuAv7QMVf8qVcaAs0+o2iU2Zr3lzGz36RJdXhi/ukiOPJB0d8n/TTA
+         0p4T/4zRcKYrXqQQgchdo7tuen1YEXhKiLx8WsRNM9ZkvCxbAJaNpixEP2e/i2VAkAmA
+         767jCusPx7jQp9042XBAML246ugUF1pUQ6ihpaokkFfjNyeE8Huv4O7x1pGMPSCp8c1/
+         +bpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408259; x=1798013059;
+        d=1e100.net; s=20260707; t=1797408260; x=1798013060;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JE6OeoeYruhy5HlihlT7qeBVa0nBRbfX3nv/YicHrHk=;
-        b=Z5g2ZOiHNIjk8HhNxefKdOYxFqELlVEwhQarF1ieJhezZhd5WJX8L9nnTeXJTLpUKD
-         FS/XL5GkdUKSEOM7ou4wpM2qdWTELR0PFsXXGUkrkFYsYHR5DvnYst7bGmu/hc/fJLsQ
-         yGa5SD0Dvnx+mFL+IdkIr7WTxijeQ71B+A+RwttdzOfkkvitcx9EBMkU+S8/b5XvF6J4
-         X15mUIisYkwL0ftuYJeeATc+lV0JBVDO3dyaRrrxfQx/BtP9+ii1VHXd4AOhxgemtCZm
-         NFo6kbfPXKg468dEiBD3irm7U2WQofAFKJXDJIMkfbRJ45lFA6E2kk9zDwWeq1la+Lps
-         JU+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGvq2AW6PS4CgvaUop9k8HbUdw2DruIDCvXvoSOCH+yvHTscSw0y+Upj6ktJ7K0Q0w2XIOorXVm2Y/Vpg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkR1ajYzhVGOctmHpZ3gkFa80eo9W+tyEZsD6rU94HcbDHyc0A
-	kE3PZHXcN2OT+w8KiZjSR2T6rSpMKA0SD93sN3kbRCYtOUEsOW5CkltUilL1ZiwFwJA2btDhP5o
-	AetwEOOadZgX9UCh7UvmiDFsNvkuFRGOiw0oN/lxX+XDtXrimYLl0VSBk8vdPUjT2SQ==
-X-Gm-Gg: AZFdTZeFRMuQCUNUiySs6awpuVoA/QtlD8b2KEFF5+Y8mBYrE/jwKwF8HY8KhxVw2uy
-	9W+cCvtMEZaEQOAYqKUzDPkmuqWhhORzLowBDDGTJSqGjHzqvlrfXwi14G4WxdJUMmzIuG7gtRk
-	+zpJExADgQ8DnsETFv1cvMbQuM2PgqZfOm40AahQzUT4S4V2wTb8rgSUDOM6W8CgHYLRs1CX9fH
-	S55wcybiiDRI8frd1iRuesjLoPF5FQxkZqLcCkNwoAZ8Dcuf8Ph+xnm/XpTO2oNMLkOyXWv16Ml
-	r3hMzBYNOPW8RKOTXw++j4y9yaf89vm8FRwKp91KxIijSkl0bAvyzUif0EAxgnbBP983J7i+rJz
-	9hl49H+EYyMChRts/vh3mKxSz0h1j7ccBUf59WLZBBuyKqGyvyWbL83PxX+vVjwbkQC6bEpJaMw
+        bh=jGkkTM3LLt/pkOZfvU7EmHj8OsPB8aJ7Tsh4UyDzAkM=;
+        b=q4th6BdM/iL4eHgLPQEH896GjPSFih4zOaz0D6guZZNcXVrahoHWz/83h6XBiXTzd4
+         3Ve6Mw89uvEZkeuXCUMytvWDagu3C4xGzf31v8sirxnOlUwgQmkXUCytEH5oYOlDTdKr
+         IhRaFVdxR1O4Xul1xBMXPvboh7Q1WUxYwrSQJfDphJnJ1jOTBFkTUWtIpQuPKb61etx+
+         K8ZEjN3f2v0CdjuE9QgClKXA7U1O1e2DtLnO5K60DgS285ZLdMcWpbYPRpqwgxOe5gBE
+         VLbHn6LVaz6+7ytvkMGoIwUJLqTQWbuJLnC9zyjhFXUI1xglLBRi17PiJsdnzrLpCkIN
+         KMaw==
+X-Forwarded-Encrypted: i=1; AL+hErGxdJHtnTpwvuPPDCSeLgofWlLYnt4U94EPJisNDuuJD/VXhw/v7IYF+sQaMYckyX/f+iIUI9qWZ/bL6A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1tvEgJoulwUOsYgiQvfQke5AmsoGExkAiaqXuovQetzSlD2Wh
+	Q9Xe5ac/l0WCrtNl+USb+kDHmUouFlq2HgHJC3KmuiIGywRJllCF9pKuLhLGCT4OBU9RjJAUK45
+	skd2IPBs7jkoZiISL1ro4K1Mkiyn/baXveoiNICsK80TcaNqjgI9Wj2AMTswl0MnD6g==
+X-Gm-Gg: AZFdTZdGtD2TZmFewkdQWtqBG++MKiiLmOIJVbn+3VrS4nBf9F7hfOF9UakAw9aqxwY
+	vB6Jy2a0Qse1PRCPlNl+H//3J0lmJnTkHc8iGDu/SncO1L5//QUdgX4hfHTc6+VTKN2tLnBsL0t
+	Cb3qBRLQeMQ5yrjpdkCJQxgVSKUJyY8Uc6jsM1q2Po7ZIsCjJa5TwOhTEhhN9L3/Mx9FD71IcfL
+	6R0tVH815yhypNBC001i83lJk51oloYrpbIsc4R/4/oRi47svoDNNWk6Eo45oykk2m+amDDSNKF
+	22X/bcVRlD5yz+yIxVhWCTpzhlmVWDTpbXxn+NaQlNR8Bsg3dF/vrMuZti+Cz+yv766Ku25NcC+
+	ndiQPtdPzWWdLtRt7V0xX0OoGS4PWsxy4p8qDd95EmZTUREl5PtqlRLf1eBdDWt1NFxx7FQ/WM6
 	Y=
-X-Received: by 2002:a05:6102:290d:b0:7a2:7ccd:280d with SMTP id ada2fe7eead31-7dbd02f1c07mr837883137.8.1797408258826;
-        Wed, 16 Dec 2026 00:04:18 -0800 (PST)
-X-Received: by 2002:a05:6102:290d:b0:7a2:7ccd:280d with SMTP id ada2fe7eead31-7dbd02f1c07mr837874137.8.1797408258316;
-        Wed, 16 Dec 2026 00:04:18 -0800 (PST)
+X-Received: by 2002:a05:6102:508f:b0:7db:30a6:d8ab with SMTP id ada2fe7eead31-7dbd03a74eamr825182137.35.1797408260320;
+        Wed, 16 Dec 2026 00:04:20 -0800 (PST)
+X-Received: by 2002:a05:6102:508f:b0:7db:30a6:d8ab with SMTP id ada2fe7eead31-7dbd03a74eamr825163137.35.1797408259799;
+        Wed, 16 Dec 2026 00:04:19 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:04:17 -0800 (PST)
+        Wed, 16 Dec 2026 00:04:19 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -117,12 +117,11 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
         Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: [PATCH v6 23/25] arm64: dts: qcom: glymur-crd: add WSA speaker protection VI feedback
-Date: Wed, 16 Dec 2026 08:03:21 +0000
-Message-ID: <20261216080323.19893-24-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v6 24/25] arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI feedback
+Date: Wed, 16 Dec 2026 08:03:22 +0000
+Message-ID: <20261216080323.19893-25-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -136,111 +135,84 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: sw5Ki5pM5Ho7Q-02szqoTlakLhq825GQ
-X-Proofpoint-ORIG-GUID: sw5Ki5pM5Ho7Q-02szqoTlakLhq825GQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX3wpG1g/tRMRf
- JZr2AuvIon5XFHDhgV0OZMN4UZ8oyS/bnFgb+k8sQQFeuj3eQF9VLE+/3WB06bl/5mLGzaLlhIQ
- dE7jLnSc3gzMu0giQ/O6WUyhvm70Fs4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfXxLTKXOEriXuo
- 8IHn1MKorvkIQUjyMYRogjXL0xCmF/cn1JXgPyFfxrxJOfjzhY2rscRVpkB3KRGpSrafatTv9IN
- E9gOL8oGtdu7uxZA+D1T3a0kTQ4BUfZv+kUyjoX0zpKyQeZMLeJA2wroL8kyXh/PayrCeQFmIFV
- j/1/Z6Kj1hceLAKTgqS15eVO9NEe3V2YAIyxOp5InVG/RV1g8Za0sLURF6v4KcK5N6R/vqn6ShD
- W9fbQZNoqwvwEoVW6sJ6STQ44rfcRhIbetb7UBGs+fhYOoqiC60AqsSsscz2kPS4pfUx9fJ7QAH
- 4PgRp8zGQe+IPfKUI+MzNUEg/nstcmWKxJ6epIOyDIWpNqc9ndiSrfpSHelO2fja6wVNcMHEliv
- xqBpH5zFxK8LARp2/kF54Vm5Tok0tMHBVfd7eXsp6kKy+05I0uTd/zpvBllbBpb+UB2lzoK5Mzu
- 7b6S72VUCwk4cQrXafg==
-X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b224604 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX6vKB+9B1L9K3
+ O0eTlriGUvr6dNwvNqlHvluC7Yp+JB4xBR8MNqrsvbcRjPIwQg0ZRfPflYJy5j1cngnJ3kKEVEb
+ cZe5RCZiMVPZEuYLgrEvKyOuA2X5L/M=
+X-Proofpoint-GUID: i0x4PUH827Uxfknq8kwgriP6Uf2gbjFW
+X-Proofpoint-ORIG-GUID: i0x4PUH827Uxfknq8kwgriP6Uf2gbjFW
+X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b224605 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=Iq1yyRatR_DTk_j4oukA:9 a=gYDTvv6II1OnSo0itH1n:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=PlqI54VOmiubEWYg86QA:9 a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX171qpsspxc0N
+ uT/YkhPx9dmzNpNKUkxjSIfaQRacyfFW0Ijnqvvi9s1p0Se03LukXU25ROdXLjPLfnaLj6r+4NS
+ HTH3noG+WWXdeceXm6PO5LhiQMLbBzIV7kZ1lAYWMwgzSUokZ+II+hnxczrTPJaQpWzny92tkW3
+ b2jxkt8eZLOUB6Nhkp2jzB/Ue+cXEKYwjA5uBHYmE3q5n7BZyxFSA7DYMzK3oqfbqnttGt51uIl
+ PzY4ONJ0e5elQE1U9gmxSbV8vppZm4jnkXC60CGQ7u3DRR+p+FPx2PhBMqPRDsYo9edbgzrOaqf
+ W33LEHMJVMQNlEBbQcmzS3T753onqTDw68XPRAyLIOJr+JTYE6pkbGIdCb+GTU5AXddslFcTHzH
+ 1/5+UXG0Au0JMLfHwyyM3yTsxmQrTXVzt75yNeqWtsP0sQMaJN3IB2fjKUEQ4VOGw0VW1lyJF+t
+ DoTZxDLlSx9cWpkZDkA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
- suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
+ malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
 
-From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-
-Add the V/I sense DAIs of the four WSA8845 speakers, the SoundWire VI
-ports and the WSA macro VI capture DAIs to the WSA Playback link, for
+Add the V/I sense DAIs of the two WSA8845 speakers, the SoundWire VI
+ports and the WSA macro VI capture DAI to the WSA Playback link, for
 speaker protection. The speakers now expose two DAIs, so give them a
 '#sound-dai-cells' of 1 and address the playback DAI explicitly.
 
 The playback-side WSA SPKR codec DAIs sit next to the speaker-
-protection VI capture-side DAIs on both WSA (left) and WSA2 (right)
-buses on the same WSA Playback link. One MM1 playback open brings up
-both chains via the machine driver's multi_direction_codecs flag; the
-SP<->SP_VI control link in the topology handles the DSP-side pairing.
+protection VI capture-side DAIs on the same WSA Playback link. One
+MM1 playback open brings up both chains via the machine driver's
+multi_direction_codecs flag; the SP<->SP_VI control link in the
+topology handles the DSP-side pairing.
 
-Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/glymur-crd.dtsi | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ .../dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts  | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-index 58158b51fe29..93bee2a97e54 100644
---- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-@@ -257,10 +257,16 @@ cpu {
+diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+index 26d6d8285e04..35419545d715 100644
+--- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
++++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+@@ -269,8 +269,11 @@ cpu {
  			};
  
  			codec {
--				sound-dai = <&left_woofer>, <&left_tweeter>,
-+				sound-dai = <&left_woofer 0>, <&left_tweeter 0>,
- 					    <&swr0 0>, <&lpass_wsamacro 0>,
--					    <&right_woofer>, <&right_tweeter>,
--					    <&swr3 0>, <&lpass_wsa2macro 0>;
-+					    <&left_woofer 1>, <&left_tweeter 1>,
+-				sound-dai = <&left_spkr>, <&right_spkr>,
+-					    <&swr0 0>, <&lpass_wsamacro 0>;
++				sound-dai = <&left_spkr 0>, <&right_spkr 0>,
++					    <&swr0 0>, <&lpass_wsamacro 0>,
++					    <&left_spkr 1>, <&right_spkr 1>,
 +					    <&swr0 12>, <&swr0 13>,
-+					    <&lpass_wsamacro 2>,
-+					    <&right_woofer 0>, <&right_tweeter 0>,
-+					    <&swr3 0>, <&lpass_wsa2macro 0>,
-+					    <&right_woofer 1>, <&right_tweeter 1>,
-+					    <&swr3 12>, <&swr3 13>,
-+					    <&lpass_wsa2macro 2>;
++					    <&lpass_wsamacro 2>;
  			};
  
  			platform {
-@@ -923,7 +929,7 @@ left_woofer: speaker@0,0 {
+@@ -928,7 +931,7 @@ left_spkr: speaker@0,0 {
  		compatible = "sdw20217020400";
  		reg = <0 0>;
  		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
 -		#sound-dai-cells = <0>;
 +		#sound-dai-cells = <1>;
- 		sound-name-prefix = "WooferLeft";
+ 		sound-name-prefix = "SpkrLeft";
  		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
  		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -935,7 +941,7 @@ left_tweeter: speaker@0,1 {
+@@ -940,7 +943,7 @@ right_spkr: speaker@0,1 {
  		compatible = "sdw20217020400";
  		reg = <0 1>;
  		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
 -		#sound-dai-cells = <0>;
 +		#sound-dai-cells = <1>;
- 		sound-name-prefix = "TweeterLeft";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -951,7 +957,7 @@ right_woofer: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "WooferRight";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -963,7 +969,7 @@ right_tweeter: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "TweeterRight";
+ 		sound-name-prefix = "SpkrRight";
  		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
  		vdd-io-supply = <&vreg_l18b_e0_1p2>;
 -- 
