@@ -1,98 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459557;
-	b=svco6ZW06u1nxDoHA0SwZrciu5R92FUcCAwCT3b+xRqjS3f2eirqcL1mfrl3yzR31rnn
-	 XV8eeNpAOyYfNCmksjBDKHWr4R9IKxX4dpIm7LZEFrGbSGdmrNaFmIfNmFZIX8Mqs1ygG
-	 q6hiRR9jtfKPucrvfZzRg4zW7elSh85uEz4nIGhs3Iezd3+fzDboPMT4y2Q/sF7d5ew1x
-	 JqG4hJ1XOkA4fmFN1rHJwb3P0FlLxUMv/CEZbfo+IZq/u8MdzVCyLgARm7KRle8FjCnJs
-	 Og7oBx/FseYaFUFzAWHtXT05krX/vxxVLiM9Z7nb/zYwTftnU+O0khMHljNae4R95Wg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459557;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O/jzzSUgCzLQ6fRNYSYjESSuiY0mzevI/k+VmdjvUiI=;
-	b=UlFYWjGxaA0Azl3gso7RhKtQxZsKfTMTGKp5XGnmzoRRl3oHkmQjSxoHhPci8xQAlsJk
-	 dCLccS1eaQFCZR+LbcSDe6EwgWlG+FLw2syvaI8SFq6g/GcsOH8UDUz9huFZvgyI6v2z+
-	 7J1EbS0453cvbFZE8LDSZ0SMniFcpjF66+BY8rhXmiFRtGwd4axhP/gySpXfVoGsaaxrs
-	 1ZRx62+veXtkc8D63vY3gIVLvDIEHblpH2DP7z8TSbreDhThElYzO/QCj+L2QhLTkphYd
-	 ouWdi8w2QxX/hmbVURzAMbj413M4PMKv+orVXT1cccZ5cu7+YZBsu83NV6iNh7CPAqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jd/oeb0G";
-	arc=none smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797460767;
+	b=rXjJO0zU12t14KF3W9X8vYhENRDDvD86iGZlER3fHv94bkc3hP2PSLQOq5gH1NDxO6LI
+	 bKuHkjCuoRr5CVsRIGGSTCeSCyXjftUodRoxyVg8+i1OW39MFRdQqsFiztjhhlJ0m4334
+	 XYA0Iiis6lPf94n1cBWvIWztZp6Yf6Yk4McDZqBr9Ro1QwlXXcKp/rGMX7WxZylYOQG9Q
+	 jK1cW6z63Y1k/opNmiyxQlbd399Ux8kuU2+g2SNHbTZNZVdsqRLAyo2WmTnSf8PkGexN1
+	 VTM2GM5cncNld9O9CK+0ycSSk0mdus4oWNLmYN1wx0IcGsD4lEXDZhibGdej8lIlNnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460767;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L74cfXIyDBcptoYZ+cD750PRwvajooavi6ld096WIoE=;
+	b=ZjKDl/shya+nY6+rdRndMliP6zQkhs5g6W+Y3dnrkz5eCJeB92grwBjiltsNYqcN+QLP
+	 tspHT2KYV/XpfPX8mrZvYTdScO8c6W8Or8iOENtzUw/x0ApPOe+1fFWp3TLRS7ZGQLSga
+	 WGU1bLtd7HeoOSSkDkQu/d1Cv7Y6VLIEzWPYncwVw2mZ4mGjyoYF6aIcpgEbbiU6V3eqm
+	 DQSQd+vpocju9ajsKqt4IcLaZ5wfJLX/bt2U1GDKCsxhvi2CqhHLJsExMiEfG/Tgq472s
+	 h0d8mHlgakTKY6c7klq+A9oIzNC88Ej9I2hXfDU2rEZ0TlsQX7IHsHgrYX13pwDv4nw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=eN0q6Hfk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.63
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010063.outbound.protection.outlook.com [52.101.69.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D608606A33A
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 22:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D608606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E077606A322;
+	Wed, 16 Dec 2026 22:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E077606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jd/oeb0G
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-53ec2cc397aso80652b6e.1
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:19:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797459553; x=1798064353; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/jzzSUgCzLQ6fRNYSYjESSuiY0mzevI/k+VmdjvUiI=;
-        b=Jd/oeb0GuR1cEKFvFC9APUVIA9Ms7tzDu1aK+MtMJi6Pieehn2OVUbtq2etNSi8tGQ
-         WXdQSG93jNFoVLh0JEaYW3af6KkfqLTVQDlxLZ+BQfBZYBiJVsF16Drrj7QCOU81sRP1
-         KPKu4x0kgVnsEkn1KqWlPC4iTopNOlW0ac9Sij4VQooaH0GXM6I75ML1PsKUOve7Erzv
-         H5ioPbpkLz7ojJC2Vg8VzkbiMvXeBfH6qCEkHUaqaLhtQ63JcHU9NIcuikX8osHcoGcZ
-         6QFiQQwAbODdzWBUNcDbO2mnTu3qHU4Mi9jCmu+0I2f30/JO7NnaEd6J6MCp3B4bCW0s
-         dpEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797459553; x=1798064353;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O/jzzSUgCzLQ6fRNYSYjESSuiY0mzevI/k+VmdjvUiI=;
-        b=is98Wj+pKs70WnEeztCl7NkpAIAI7HDZP3BA27FKBpheWgaKDErf1rW1gRxgSiT00a
-         zjZOpNKlG2EbaVsNWf8MaK6ynd/sJKoZb0uHOI5u+TjvDrYAnY7ujdLCQ/RZEWoLF8aT
-         dAeEM3wOTLggGGD5PVo4RcHUO8XbFi6RXPJ+UQOtt/kOpkN3Mh9u/GD05loQiGlwC5Nz
-         o2TJUSGDJGwgr6M0ENu0wdmopRFTj2ZWY1KIM9krdUH9Fqd4f8zyktcAQ8DaVQjEWZhb
-         larnuHhAyCxZJVoPI9nn5r76EeaRoWLQGGyGFoaoggftjFkDzRaVSgluSoB+hOkNYKff
-         J4GQ==
-X-Forwarded-Encrypted: i=1; AL+hErFMi1NWaNRPm8hF7y0MrBxzzdXivLv/2GHUFy9rK6xvJrkHSBbPX1wSzm4U//3O3HIjNH6VHHrgfVbwPw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAay49j7NkVL70cgzXorMQ1XoybBHirr9TSbAV42vMgl6TzywV
-	SlBahDydKDIItWfO6DfvkocaxuEWSoTix5BwaYR2ilokUnHW1tK5g6qAGPFtWZ2zdZQ=
-X-Gm-Gg: AZFdTZcDcmwzl27TvuzpgylyMlGLs81OdPi6RyJuc7AgQ1RrVLDKqYKgVknmJuTHFxw
-	VyuJZOKO0SvUwX5omkehwPfIdLf2mQpd+n6dV9nq3w6C4HjEB2qGKexHkU904khFRAb9NaBEzst
-	NuajIbxF/FOpWtr8kZYXYRaMdJKfJd1+zqSCb1G+bCJGJmQ/wQ8U/L2UMEFR9adAqRnwwUADNXy
-	NpfJPc5lmuXXpWev8XfKuGky5vUkbAXNsjmXxHcnMJb2Ieq7gCdS1t4wkrzUyJ87Wj/7T4YIPfh
-	UAd/fuHeZQ3rwRlDjaKUQaYDExq8m13mREvkOZcTazMUiDZMz6PhyC4fIyTO1V/R1bUtAp8I/1/
-	qxrWVtzG7DfeoRoIC0ptth7pAbuX7ffhkhMRwss0PIlwC6TV9fJWIULWaYGpM4qt1v4sONyJwDq
-	yjMCVNzcNiCsrCF6mLFblssRBjy3cLPPtofjKvtkryO1DrZTWg1aXo/0iMEf+Gl+H3zTAgHkktG
-	HZPXEpe5vb8KsbM+Hed9e6jQCyU6OQtzGCLvO4UmKAarhAX9AIeWrs7dShbjwW0Dtw4YueMeSKn
-	0A22ARDKk5CY0z9hTw12DW+XY3HqXVP3nQXpSbFnRsKjmjyf4sGJKLnLAyJfaV/df/I=
-X-Received: by 2002:a05:6808:15a5:b0:523:dee6:7ae0 with SMTP id 5614622812f47-582426c3a0emr3425912b6e.58.1797459552855;
-        Wed, 16 Dec 2026 14:19:12 -0800 (PST)
-Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e90b5dsm5255485b6e.12.2026.12.16.14.19.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:19:11 -0800 (PST)
-From: Will Porter <mrwillporter@gmail.com>
-To: Christian Ruppert <arc@gmx.li>
-Cc: Takashi Iwai <tiwai@suse.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=eN0q6Hfk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=siPYxwH8np9s/cgnYv4U8LfDZNKBOZxZoCqEj9SBxeEl0uPN80jZNycUpJKkZmZHGuUqSRfK4yFwX7fBNkGY6TJ36CoGpcwPDgjQy51HostjrhuBQM+SwoPS0H7swPAjunmD1Com7Fw5ksMhShqwvvPrxes2kT91KzGt3qbFqzVzqrpnfSedC1xEZ+Y+kDoReRLYL7A1OPEcXA95Ewitkwmh8lrMGc0VixpO4yQWbwl7YUoNg2JDCMZIMSbeIAeLLku7WnJPe7Tzz+vi+fv+1KgLVi6kC4s/ZMDpJulKzQjKF35kHc66xjK+LSNR+JZ59PcdBM0jn+6Vjhx6fNeTCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L74cfXIyDBcptoYZ+cD750PRwvajooavi6ld096WIoE=;
+ b=J4wciJtXnDeT/TI1ypNXVPndEVpiwQ/1bfIctK+GON0aH0TyH0Lnp8386AgJOK3qGhEEa6p4L2vVN/gLxrYasVZ6/+keKzomGNrJodydanvMsKz9EEmWMQA6G1iruKet53SucnsfWXgDNOpuo5ZZZW0Kf/IYhzPVdE6CQVyvmgsg91whkST3053yqhuB0dv3V0RuCCCcYeb1xsinIWRu9LORBhk0LUCbDicf+5n+zuCjTLPOASQHKAErEAwHrwQK3zODcZ+UFN3rBHhP8/NBB4oLSQuBBpo/JrajHL7qW5N9/3aocjLqI1ZtlCbp/NWZrdzyoLFaSDvfCc0tClpffw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L74cfXIyDBcptoYZ+cD750PRwvajooavi6ld096WIoE=;
+ b=eN0q6HfkwHLnhbf4E66ZDStk420UQ4w6xzogJig3L6y6wkv/gdOY8F4p8TEidKZijpI5JpibRBqmYocq3+VGQJFNW8z/FiBUL76WZ1B9+PdR/6WBDakwmDIOkYEt+vJzorXtBVT+jpFiST765FLxTf4mro0FFqzQnU6qXaJwGIYW3nH92T3TZd1SgvIMUUrLEFjuCtfOqwvZlaL4dHIkszmPINH5LSNSwPL37pq6wLoS98sUySU5cwos7MpRFTJ5/746zkPD7t7fVYOee8ptphO8tYXsOoygM8/VlV7hPtakq0DKPK+9RItU54vcJ+0+jFNB0P8rEYbYh65dicZI1Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by GVXPR04MB10778.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 22:39:22 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 22:39:22 +0000
+From: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
 	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
 	linux-sound@vger.kernel.org,
+	sound-open-firmware@alsa-project.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>,
-	Nikita Tarasov <nik@tarasov.top>,
-	Etienne Robert <etiennerobert33@gmail.com>
-Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on resume
-Date: Wed, 16 Dec 2026 16:18:53 -0600
-Message-ID: <20261216221853.943461-1-mrwillporter@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-273235@kernel.org>
-References: <sashiko-outbox-273235@kernel.org>
+	=?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
+Subject: [PATCH 0/3] ASoC: SOF: imx: add probes extraction support (IPC3)
+Date: Thu, 17 Dec 2026 00:39:08 +0200
+Message-ID: <20261216223911.2511883-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0289.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e7::18) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -102,174 +107,108 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|GVXPR04MB10778:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b89453c2-1a00-4052-a363-cab1969dcaf3
+request-id: 87cd4b20-f588-4600-e392-08df5bc56dcd
+X-MS-Office365-Filtering-Correlation-Id: 87cd4b20-f588-4600-e392-08df5bc56dcd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|19092799006|18002099003|261022105027099003|10067099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	fGcIVIAGaJqc/hwB2BDwYWRHn7PzcpPMKsfAqtIzXiUR+2L+GBWPdoVPiXaHOxGiOCNV2BfeVoByhznCgB7Iuxehc/+gcK4+Vjj67rEPXO2SmEQEX+1L+DC6thkDmXzJ59q3ut25DEMEwx6SUUpKSIQzPDtiY1dp6orhbIKi9FvWCTBo/HkWwrPzfmKOFWBnnZjXJMOF5cyXX35OSEvSHG8DvQnv5PrRBnw1AfrnoruRrajECueKABIsjcfJtUbih1qQ17eTtNEU2uUHZ6av9cvOFSNy6LLTofWCNi1Or9M1WB7ofDkJo33zBxFTYPvWHMRU66k65BrtkOmSUG9coxiY+fgYngw4zRIKOof4+Elh3b+xEp7wKjvoCJqrrWDzbet6QPmJPo2gaX8ZSTrWT3fCtKYWs/Wu4+t3FexmTs0RLzksk/0Frlsd6b8EKyGqPaPREdBhqi82lvbDCy+W/5OAZ/WZvSqIcVi0EyeufjBSI9+kzft251Vaj3MzcxkYUxy4oVrO3K6GJMFvTtpRuyNQIfQo/hfW3XxWQHTqYiYTA43547xa1QjJqAhKh0O8yMKY2CVIg4YTtI3s3Nfh9Fypcab28ZQIMzv3Ge1wRttrn0dpLcbwqho/W+nkFicjnBAZz1EJ7fIgUKv6Ipf9HD//5XzeiCaarm3ZadlPHWg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(19092799006)(18002099003)(261022105027099003)(10067099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Uk1Ed3NJVmtmMHNQMjRIS3Vzd1Z5bTE2QkdqaXVMK2o3YmtJU00vMGlGSVBv?=
+ =?utf-8?B?VzdGSGg3L2Y3R2Z6NFhkMnhMc0F5NVhDR1pKaEhYWlBCQnVPUkxLM2ZYK3B3?=
+ =?utf-8?B?U3lvbjBJZXEzcFk4QjFZdW5hSFM2TlUxWEJSaHJxUUF1REdySmRaVEl5Uy9C?=
+ =?utf-8?B?RERUWHUveDQxTSszTStnMFljdTVWdENXcm5veTlndjlJa2QvOTN4WWRBNFhi?=
+ =?utf-8?B?Qk44ak1NWUZ2TytMVzVnSituK3htTGNPcER0djhMUzg1b2Zpd0tzYk5VcDZH?=
+ =?utf-8?B?TEIzaWg5V0E0T2Z1OHVaaFpRTncyN3RRbGdNYmlzdjhrZWNKVWxYMUcyUWxo?=
+ =?utf-8?B?VjFGUmFTK2orYUFPeUVSUkhvRWIzak16Uy9qWDVGUktFU2d3ZVVYNXBtREZH?=
+ =?utf-8?B?YXdaL2lBS1YrK1EvbjFQanVCbEpKalVxaEdnTDFuY3FHM3hsaVJObmZwcFVz?=
+ =?utf-8?B?VHBqcjd4TktYSWVlTGd6UFl0bGM2aXI5VHFPcjdMUDBDbnZBYk5GeXgrL3BT?=
+ =?utf-8?B?ZlJwZGhrY1htUlg5eEdWMUY1MjRDM1AzcEpubldpeHp5MGJ1Y2hCSzI5dE1X?=
+ =?utf-8?B?K045dGovS0JxS01HSUhQS3hNdm9PblZiRHB0RDQ3YldnaTdZNFV5QnhCT2R5?=
+ =?utf-8?B?WjZid25jNnNVRXljZ3pwSU5GWjVjb2JMRDJXcGRBdkdTTjQ0S29VZUMzNlFu?=
+ =?utf-8?B?b2YxamR0RDlnR0IvU1lobSt2TEF0S0J6cWJOT1ZUcVpxb0JlTWN1b0JndEEr?=
+ =?utf-8?B?Y01FTmhaL2o5YWJoQTB2Tm90aFhhcWRtWm9OWEZORG9IeE10R3VJR1lSOXhB?=
+ =?utf-8?B?UDNSTmJxZDhQcCtURmdaR3o3cnNkTzhFYjNqRnVmVkxQMGJQSDBIR0xXUGI1?=
+ =?utf-8?B?WE5OV1E2VWt0SGU0WWlvbkU0Nmc0SjliWGY3UzA4VjczUmZodDQ0ckJPOFJI?=
+ =?utf-8?B?cEgzRHdidnZjMkJaK2hIUTR6b1VQd0FlNXQ1RHMxK05FVHpHZXVza3VUajdB?=
+ =?utf-8?B?MGJVU1FyVDVjMWNCVE1BYzNaY3VGNlIxWW9WcmZvbERiRUpoR3lqTWI0NFFJ?=
+ =?utf-8?B?YTZkaHQrSGZnTU1idU9QRmt2UHpwS0Vhc0ZtUDd1VklXNWV6SzdPQW5ZeHJQ?=
+ =?utf-8?B?QjlRNXV5ZGo3ei9xdFJ0bE95VjBOVkNtbDMvOWxsQnNRVks5b2lEVXcyWlRV?=
+ =?utf-8?B?RFJQWndpRFEwVkkzV3pyaTFwbFZLZXZFYndWMmhOVzJPWDNOcFBCWUtQZmRn?=
+ =?utf-8?B?elNWandUUkN1T1ZZVXBMM2thQzdQR1FlTzROUjd3UDRkQzVzbUprMlBmQ0Zp?=
+ =?utf-8?B?NFVjb2VPcjNYVER2K0Q2MFk2Vm1wRVVsMnlDU25DcGdXd0liRTZIejdSVity?=
+ =?utf-8?B?cktoMVBLQmZKZERpZWI1Q2RVaHNTQ0RrWlJ0V0ZLM1BnT0N2MWhHZEVTVnNx?=
+ =?utf-8?B?Ni93R3pMVnAyLzBpcmk0bzJjWTJJdUIxN2ltLzU2L1dWc0RrNFIxRXVjaU1B?=
+ =?utf-8?B?QkxHclREdDRVNUowcnFpWml5UzJEajc5ZFduNlc4ZkRhb3ZhbDNDNlVTN3Yw?=
+ =?utf-8?B?RUZCNGx4bjBhV2xOdVlveDJpdDN0NjRINFZ6K0R0SjJiOWpIcEhpdFl3OE9G?=
+ =?utf-8?B?UncxRmJTZkJFTVNPd0c0ZEFrMnBDVXVWQ3hkdjdJVk05NWhvNWEraXR3eG1O?=
+ =?utf-8?B?cE5IRElpekVmNkJRT3ZNb3Bsa1lKRWxxSDFtU2d5dTJHRnRuQzNqaHFFQnhW?=
+ =?utf-8?B?MlRNb010OGxRSDUzVHZ1NndEcHdXL3NYRHkrWlZPUnRjbmZQZE13dW1GalRn?=
+ =?utf-8?B?TGtyTHN5eTNhNHBrSm12MzBwWDIya05heFcxb0txQ3RiOUNJSCt6UUFJRXFv?=
+ =?utf-8?B?MWozNndWYmxDM1BNbnFxWFpwb2pqL05aWVNUQ3NuWmMrMnZKNUNuZWdsMmZJ?=
+ =?utf-8?B?YXBCYTI4YjRYcTJJeTdwbzFEcmlGcmJ4M2tzUjVrZUxleDEyRjlRQklPWE5S?=
+ =?utf-8?B?aStxYzNhMko5QUwrQ0hYTjBoT0JXbXBROFN4SHN3c1ozRGExY3JPaHZGOWps?=
+ =?utf-8?B?Z2JQbzFjc2ZYZGgvUUNOQ1lVNVZWcEdXODk0TDU1SXVJUDVVZ0JnT0lMOVM0?=
+ =?utf-8?B?cmxhYk1NZ0d0WVltcTdlRFpkQzVlb3ZiNVR5UGtxZGxTYjFQcXlsczBkOXRW?=
+ =?utf-8?B?QWNiUnRhRXVway9QbXhiMDRMQWJWbTBGSVFLczBBUTQvMi9Sa0N3SWpkYTlo?=
+ =?utf-8?B?eCt4WXZ2OWdVTVFlbE14SEU2NUhNV0NJTUl5VEVFeDVrM3JYdlVjbmlzOVhp?=
+ =?utf-8?B?dXhsOUN4c0NEdVllQWR3SFdiQnpEcmRxeE5ZdDRBYm5SYmxQd2xiUT09?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87cd4b20-f588-4600-e392-08df5bc56dcd
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:39:22.0327
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TNmKuJRyGwDm35ajOYHTHCBTM0nC8qOC7I3b4GKZBJQdK+w4rx/PFNSP8XrgP9a30SasU4EFBX8vfAlm+GK0QQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10778
 
-Hi,
+This series lets the SOF probes client extract audio from i.MX8 DSPs
+running IPC3 firmware.
 
-sashiko-bot found that the resume callback can send a value that was
-never in the cache. I think the finding is right, and the patch below
-fixes it on top of v5.
+The first two patches fix the generic probes client: a second compress
+open could wipe the tag of the running extraction stream, and debugfs
+probe point changes could race with stream shutdown and send IPCs after
+the probe was deinitialized.
 
-Takashi, would you prefer this folded into patch 22 as a v6, or
-applied on top of v5?
+The third patch adds the i.MX probes client. i.MX has no host DMA usable
+by the probe, so the firmware writes into a coherent ring allocated by
+the kernel, whose address is passed in the PROBE_INIT stream_tag. The
+kernel polls the DSP write counter every 10 ms and copies new data into
+the compress buffer.
 
-Christian, can the EVO4 runtime-suspend on a normal desktop, or does
-another interface keep it awake? On the iD14 MkI, usbhid keeps it
-awake, so this path needs a test setup there. If you have time on the
-weekend, a run with this patch on top of v5 would help too.
+Tested on an i.MX8MP EVK.
 
-The finding:
+The firmware side is in SOF main (commit c04d3f102f42
+"probe: IPC3+Zephyr: extract to a host ring through the i.MX host DMA").
 
-- A get or put sets the cached bit before it stores the value.
-- A runtime resume that a PCM open triggers does not hold
-  mixer->lock, so a get can fill an empty cache entry while the
-  callback runs. The callback can then read the initial zero and send
-  it.
-- For a mixer crosspoint, zero is 0 dB. A read alone can therefore
-  set a crosspoint to unity gain.
+Ștefan Ghețu (3):
+  ASoC: SOF: probes: reject a second extraction stream at startup
+  ASoC: SOF: probes: serialize probe point changes with stream shutdown
+  ASoC: SOF: imx: add SOF probes extraction client (IPC3)
 
-This is worse than the race named in the commit message, where an
-old value replaces a new one. The generic code has the same order
-(snd_usb_get_cur_mix_value() and snd_usb_set_cur_mix_value()), but
-init_mixer_values() normally fills its cache at probe. The Audient
-driver does not read the crosspoints at probe, so the window is
-easier to reach here.
+ sound/soc/sof/imx/Kconfig         |   9 +
+ sound/soc/sof/imx/Makefile        |   1 +
+ sound/soc/sof/imx/imx-common.h    |   3 +
+ sound/soc/sof/imx/imx-probes.c    | 265 ++++++++++++++++++++++++++++++
+ sound/soc/sof/imx/imx8.c          |   5 +
+ sound/soc/sof/sof-client-probes.c |  79 ++++++---
+ sound/soc/sof/sof-client-probes.h |   4 +
+ 7 files changed, 343 insertions(+), 23 deletions(-)
+ create mode 100644 sound/soc/sof/imx/imx-probes.c
 
-The patch below stores the value first and sets the bit after a
-barrier, and reads the bit with acquire ordering before the value.
-It goes on top of v5. It does not fix the race with a put that
-changes the value; that stays for the separate RFC thread, for all
-drivers.
 
-With the patch on the iD14 MkI, system resume sent the same 69 writes
-as v5, in the same order. Ten runtime resumes completed without a
-failed read or put, and the final control values matched the initial
-ones. None of these tests forced the reported interleaving.
+base-commit: c7f890799354846c62f217fbd8bee6d9a4d6677a
+-- 
+2.53.0
 
-Thanks,
-Will
-
--- >8 --
-Subject: [PATCH] ALSA: mixer_audient: Store a cached value before its cached
- bit
-
-A get or put sets the cached bit of a channel before it stores the
-value. A runtime resume that a caller without mixer->lock triggers,
-such as a PCM open, can run the resume callback while a get or put
-fills an empty cache entry. The callback can then see the bit, read
-the initial zero and send it to the device. For a mixer crosspoint,
-zero is 0 dB, and the Audient driver does not fill the crosspoint
-cache at probe, so a get alone can set a crosspoint to unity gain.
-
-Store the value first and set the bit after a barrier. Read the bit
-with acquire ordering before the value, in the callback and on a
-cache hit.
-
-This does not fix the race of the restore with a put that changes
-the value: the old value can still replace the new one, as in the
-generic driver.
-
-Reported-by: sashiko-bot@kernel.org
-Closes: https://lore.kernel.org/sashiko-outbox-273235@kernel.org
-Signed-off-by: Will Porter <mrwillporter@gmail.com>
----
- sound/usb/mixer_audient.c | 47 ++++++++++++++++++++++++++++++---------
- 1 file changed, 36 insertions(+), 11 deletions(-)
-
-diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-index 4cfa67f10a40d..7dbc10b4180f2 100644
---- a/sound/usb/mixer_audient.c
-+++ b/sound/usb/mixer_audient.c
-@@ -639,6 +639,30 @@ static inline int snd_audient_set_cur(struct usb_mixer_interface *mixer,
- 	return ret;
- }
- 
-+/*
-+ * A resume callback can read the cache while a get or put fills it (see
-+ * snd_audient_resume()). Store the value before the cached bit, so that a
-+ * reader that sees the bit also sees the value.
-+ */
-+static void snd_audient_cache_store(struct usb_mixer_elem_info *const elem,
-+				    const unsigned int cidx, const u32 value)
-+{
-+	WRITE_ONCE(elem->cache_val[cidx], value);
-+	/* pairs with test_bit_acquire() in snd_audient_cache_load() */
-+	smp_mb__before_atomic();
-+	set_bit(cidx, elem->cached);
-+}
-+
-+static bool snd_audient_cache_load(struct usb_mixer_elem_info *const elem,
-+				   const unsigned int cidx, u32 *const value)
-+{
-+	if (!test_bit_acquire(cidx, elem->cached))
-+		return false;
-+
-+	*value = READ_ONCE(elem->cache_val[cidx]);
-+
-+	return true;
-+}
- 
- static int snd_audient_raw_get_one(struct usb_mixer_elem_info *const elem,
- 			const struct snd_audient_ctrl_type *const ctype,
-@@ -653,11 +677,9 @@ static int snd_audient_raw_get_one(struct usb_mixer_elem_info *const elem,
- 		return -EINVAL;
- 
- 	if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE) {
--		if (test_bit(cidx, elem->cached)) {
--			*value = elem->cache_val[cidx];
--
-+		if (snd_audient_cache_load(elem, cidx, value))
- 			return ctype->len;
--		} else if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
-+		if (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN) {
- 			/*
- 			 * GET_BROKEN controls are write-only: an invalid
- 			 * cache entry does not trigger a GET.
-@@ -678,8 +700,7 @@ static int snd_audient_raw_get_one(struct usb_mixer_elem_info *const elem,
- 
- 	*value = val;
- 
--	set_bit(cidx, elem->cached);
--	elem->cache_val[cidx] = val;
-+	snd_audient_cache_store(elem, cidx, val);
- 
- 	return ret;
- }
-@@ -714,8 +735,7 @@ static int snd_audient_raw_set_one(struct usb_mixer_elem_info *const elem,
- 		if (ret < 0)
- 			return ret;
- 
--		set_bit(cidx, elem->cached);
--		elem->cache_val[cidx] = value;
-+		snd_audient_cache_store(elem, cidx, value);
- 	}
- 
- 	return val != value;
-@@ -1016,6 +1036,9 @@ static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
-  * device. As in the generic driver, a put can therefore run at the same time
-  * if a caller without the lock, such as a PCM open, triggers the resume. The
-  * old value can then replace the new one on the device and in the cache.
-+ * A get or put can also fill an empty cache entry during the restore:
-+ * snd_audient_cache_load() then gives the value that it stored, not the
-+ * initial zero.
-  */
- static int snd_audient_resume(struct usb_mixer_elem_list *list)
- {
-@@ -1038,12 +1061,14 @@ static int snd_audient_resume(struct usb_mixer_elem_list *list)
- 	for (i = 0; i < hwchan; i++) {
- 		const unsigned int cidx = base + i;
- 
--		if (cidx >= MAX_CHANNELS || !test_bit(cidx, elem->cached))
-+		u32 val;
-+
-+		if (cidx >= MAX_CHANNELS ||
-+		    !snd_audient_cache_load(elem, cidx, &val))
- 			continue;
- 
- 		if (!failed &&
--		    snd_audient_raw_set_one(elem, ctype, cidx,
--					    elem->cache_val[cidx], true) < 0)
-+		    snd_audient_raw_set_one(elem, ctype, cidx, val, true) < 0)
- 			failed = true;
- 
- 		if (failed &&
