@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391557;
-	b=J7QlwERhdxavCp3bxFY9hEzSoVe2SSxIZyazuHxmJstfuGD8xqrhblqa1c+JXIxuaVNV
-	 jm4gjcTvnEv13nt6X6Mr6QuKR0P3V6bshICfsEbpaNoTA+BZyv2wRWQacGfk32jtTa7rj
-	 XeaC+KRr8BhiKaBjArLzLJfg0XnXcIfUfBG6k88GwY+9TvGtuhEmAikcX5C0NiOta7HPE
-	 5SiGYY2X4QLO0sFPq44HqHSvxT/7uPoKRSWnvu7jZtu4vN4JTDNoCtjNyRQkaCcHHLsjv
-	 zHOpKUEHt96l4102jCuYhaTuVPuFvY27oR2fKo3uyYLjUCaL+b/1k/HP3Gwvg9tvH9g==
+	t=1797391563;
+	b=C2M605dheL6dWD2/u31vrWl8Ybu1u3h7U66/+btFLsJQTOa2sRF8LS9TYKnbwiuL+tvK
+	 LYmzLxyPagDrQDi1zYUYSA2v9uWOUGB6aljKvYxs0Dk7qdegFjCWK4+JNJfjGXZuasXDK
+	 F7fz0Yr8iHEs05hZyB3M4HRXw4PrKMPPXOnbSd3rWjx36sfubriDNQU3Dgy0YC75v8p/1
+	 9t7ykyMe134oyzxKwx6nZSPScWXsuq6NZGsIo/6fVaqWzyWPR78WYD2+nn2z+y7LtmhFc
+	 pc/VqUeol7KBH0lvucbB60EJFTGh1+kgCLbr7glixYPdzoMn6CjxlhddJZncaxX1w9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391563;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PeOmAhf3PTepKuWvl+4FLU9xirnx9zCGoAPLWKMxqno=;
-	b=haL+FH9soTa2CsehMe8kPr8oV/tJ+SQSiXynphsGMPePz5Mi72tmvDhDqw4658GcEWkM
-	 cFvVL9Rktl0O7Xki9iJDoBtDCe6ynNnPx/vyeIl2aO/4fe7HgQGeSayCMvQN5WMUORAaC
-	 7b908Fd2b5Gmycr5y2I9alieWv/GFxoxNnFa5XWJY+Y/XTIxhLjfWKVLMWlkECPh3KlrK
-	 3RJgxohSMrxONiyq8g2PQzD0jRoWaX49QUPbqbjKNZfgvz1B/WV83rNzWA4suBklCCfSr
-	 kOs9UCxAPaMdN5y7kpwMwEKHa0zbaXFm4jjfPOIWfjy5OhBhvSQU5GY0mrCFFDDKuoA==
+	bh=WwN1R3JziFv7PauunnXin72VM4XJkNOvHuzXUW2h+tQ=;
+	b=nDzi56PeCZehjRkqqMqoaaqVWeCuj53N0MgMZzniWTTJ3ZwPZJvsN94AJOneAPCOuhB2
+	 kCy6nV+lNdPeEXWFob/jC8nBtK6uoZD//n8HXdzs9h4+Sp3HnCYT6dEegWV97xuhvGOiM
+	 oWwqRCEsB639Ztgru/+PdDsAnnDgT4fOVW6ZI/de0kA66kenT7ws1kctv5i2rmaFLfTtl
+	 2WQaVVZLzSMi0z7ca1n6PAlZX5n+WVoqiSU99tn6EiDu21ucWr5iaj+Z+E7xjQygOKVDd
+	 +Q7ytpSTiI1EVFrzs3B9Zp77kgctKadTfkpinnIyUFH7N7VjfHbw3Xz8KRnIl8d6iJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6l4H42O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUjBaWlA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AFD606A31D
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15AD606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 03:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6l4H42O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF7C1F00936;
-	Wed, 16 Dec 2026 03:25:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUjBaWlA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96081F00936;
+	Wed, 16 Dec 2026 03:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391556;
-	bh=PeOmAhf3PTepKuWvl+4FLU9xirnx9zCGoAPLWKMxqno=;
+	s=k20260515; t=1797391562;
+	bh=WwN1R3JziFv7PauunnXin72VM4XJkNOvHuzXUW2h+tQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W6l4H42OloGPR92GNH3Nng53mhUGEfCvW3qwZyOro3+U0ve9jeLr+IdlAWBs6wPRk
-	 OQb72PzLdhXantIu38anOw3CZMHw+Vq1Ld/GW5k96AdD14hNeWpFgf1h9/DLUviaSO
-	 rRMJT/SAyOM8lKiDt1VrdmUSzMeGZpk8BEGIRp4QD3QrA2SKNZKviUI7xlbH4EPq6x
-	 RPQcx1pqKnKbLSM95grs/1ZWSUnnp/gK67BiqA2qAtmZDVJb/2F5a00KEFK0mo/A6t
-	 GMdBA/iwn0xEqYEF7CTUbDvL0IIsrM043rEAwq7veMnV4KaIisCijOguIpiIp3yQHu
-	 uVy/b96nOia6w==
-Message-ID: <sashiko-outbox-271971@kernel.org>
+	b=FUjBaWlA2QkARmSNN4s27/P4d+xV4QqFwxrTY5uYB2d1YyqMRnURCvkgAS5Eg4SnZ
+	 6VFbE8eip2+6cVEqEvKFMJg8xDdhK6vS11uoDms/CYw2GRnO/zlWpWyELbNKCiOl0E
+	 D2Ip1pIaWOkn/+QQFNS6SrvTF0RslxwdjW9/CjPWyW5oB0qhFpsJHSeN4So/FntfQA
+	 jxdD5kx5S4Su7ig+9Ox6RfjRbqjWimx4LvJC2LlqcPXFqoDn9ose4HbhVteCiRhsmx
+	 RajRSx48mo1WcmuC4cTM4lBjeTk9RrMm1rYkgwTRDhnU1811qejhPo6mkjV8KQgtav
+	 LYdxXc+ITx0HA==
+Message-ID: <sashiko-outbox-271972@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 03/13] ALSA: jockey3: Add PCM playback
+Subject: Re: [PATCH v7 07/13] ALSA: jockey3: Coalesce several packets into
+ one URB
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Frank van de Pol" <fvdpol@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261216031214.1454822-4-fvdpol@gmail.com>
+In-Reply-To: <20261216031214.1454822-8-fvdpol@gmail.com>
 References: <20261216031214.1454822-1-fvdpol@gmail.com>
- <20261216031214.1454822-4-fvdpol@gmail.com>
+ <20261216031214.1454822-8-fvdpol@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,97 +61,128 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:25:55 +0000
+Date: Wed, 16 Dec 2026 03:26:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: jockey3: unconditional wake_up() on every active playback
-  URB
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: jockey3: jockey3_urb_at_current_n() fails to drain
+  mixed-N URB rings
+- [Medium] ALSA: jockey3: multi-packet codec loops hold urb_stream->lock
+  with IRQs off
 --
 
-commit d176e5afb9e272c0424769cc3904a888ff654cbc
+commit 16dc1ad91c059d75c4f330f48640054b5f42cf63
 Author: Frank van de Pol <fvdpol@gmail.com>
 
-ALSA: jockey3: Add PCM playback
+ALSA: jockey3: Coalesce several packets into one URB
 
-This commit adds a 4-channel, 24-bit 44.1 kHz PCM playback stream and the
-Ploytec bit-plane encoder for the Reloop Jockey 3 driver.
+This commit allows each bulk URB to carry up to eight 512-byte Ploytec
+packets, selecting the packet count per direction in .hw_params based on
+the requested period size and updating transfer_buffer_length on
+resubmission without tearing down the URB ring.
 
 > diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-> index a2ae5606abd52..07698d4cc8e46 100644
+> index a1a83a1ceb24e..8a6dfedbea59c 100644
 > --- a/sound/usb/jockey3/jockey3.c
 > +++ b/sound/usb/jockey3/jockey3.c
 
 [ ... ]
 
-> @@ -482,6 +640,26 @@ static void jockey3_playback_callback(struct urb *ur=
+> @@ -583,16 +622,40 @@ static bool jockey3_urb_error_give_up(struct jockey=
+3_chip *chip,
+
+[ ... ]
+
+> +static bool jockey3_urb_at_current_n(const struct urb *urb,
+> +				     const struct jockey3_pcm_urb_stream *urb_stream)
+> +{
+> +	return urb->transfer_buffer_length =3D=3D urb_stream->n_pkts * PLOYTEC_=
+PKT_SIZE;
+> +}
+
+[Severity: Medium]
+Can jockey3_urb_at_current_n() let a stream start moving PCM data while
+mismatched-length URBs are still queued behind it in the ring?
+
+Because jockey3_urb_at_current_n() only compares the completing URB's
+length against the current n_pkts, a non-monotonic transition (A -> B -> A)
+within one ring turnover leaves URBs of length A ahead of URBs of length B.
+For example, closing a small-N stream resets n_pkts to 8 in
+jockey3_pcm_close() while the ring stays live, and reopening at the same
+small N before all 8 URBs turn over hits this sequence:
+
+userspace                           URB completion
+jockey3_pcm_close()
+  urb_stream->n_pkts =3D 8
+                                    URB 0..k-1 complete (len =3D 512)
+                                      resubmit at len =3D 4096
+open() -> jockey3_pcm_hw_params()
+  jockey3_pcm_set_n() -> n_pkts =3D 1
+prepare() -> trigger(START)
+                                    URB k..7 complete (len =3D 512)
+                                      jockey3_urb_at_current_n() =3D=3D true
+                                      moves PCM data, advances dma_off
+                                    URB 0..k-1 complete (len =3D 4096)
+                                      jockey3_urb_at_current_n() =3D=3D fal=
+se
+                                      <-- silence injected / frames dropped
+
+Once the trailing 4096-byte URBs complete mid-stream, playback injects
+silence and stalls dma_off behind the initial audio, while capture silently
+drops live audio frames.
+
+Separately, jockey3_playback_callback() snapshots submit_pkts from
+urb_stream->n_pkts before dropping urb_stream->lock and reuses it at
+resubmit, so a concurrent jockey3_pcm_set_n() can leave that URB
+resubmitted at the old length behind newer URBs.
+
+Tracking a monotonic generation counter incremented on every n_pkts change,
+stamped onto each URB on submission under urb_stream->lock, would ensure
+PCM data only flows once the ring has turned over to the current epoch.
+
+[ ... ]
+
+> @@ -629,12 +713,15 @@ static void jockey3_capture_callback(struct urb *ur=
 b)
->  	if (unlikely(jockey3_is_disconnected(chip)))
->  		return;
 > =20
-> +	/* Step 1: Safely fetch the pointer and join the safe zone */
-> +	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> +		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
-> +			urb_stream->consec_errors =3D 0;
-> +
-> +		if (data_valid && !urb_stream->consec_errors &&
-> +		    !urb_stream->stopping &&
-> +		    urb_stream->running && urb_stream->substream) {
-> +			urb_stream->callbacks_active++;
-> +			active =3D true;
-> +			substream =3D urb_stream->substream;
-> +
-> +			period_elapsed =3D jockey3_process_out_packet(chip, buf);
-> +		}
-> +	}
-> +
-> +	/* Outside the lock: the buffer belongs to this URB alone */
-> +	if (!active)
-> +		jockey3_silence_out_packet(buf);
-> +
->  	/*
->  	 * Every packet reserves one slot for a MIDI OUT byte. Nothing feeds it
->  	 * yet, so it carries the idle byte.
-> @@ -493,10 +671,21 @@ static void jockey3_playback_callback(struct urb *u=
-rb)
->  	for (i =3D PLOYTEC_SYNC_BYTE_OFFSET + 1; i < PLOYTEC_PKT_SIZE; i++)
->  		buf[i] =3D 0x00;
+>  		if (data_valid && !urb_stream->consec_errors &&
+>  		    !urb_stream->stopping &&
+> -		    urb_stream->running && urb_stream->substream) {
+> +		    urb_stream->running && urb_stream->substream &&
+> +		    jockey3_urb_at_current_n(urb, urb_stream)) {
+>  			urb_stream->callbacks_active++;
+>  			active =3D true;
+>  			substream =3D urb_stream->substream;
 > =20
-> +	/*
-> +	 * Step 2: Safe Zone. ALSA core can't free 'substream' because
-> +	 * jockey3_pcm_sync_stop() waits for 'callbacks_active' to drain before
-> +	 * the core releases the buffer. Our lock is released here to avoid an
-> +	 * ABBA deadlock with ALSA's internal locking: snd_pcm_period_elapsed()
-> +	 * takes the stream lock, and the order is stream lock -> urb_stream->l=
-ock.
-> +	 */
-> +	if (period_elapsed && substream)
-> +		snd_pcm_period_elapsed(substream);
-> +
->  	ret =3D 0;
->  	scoped_guard(spinlock_irqsave, &urb_stream->lock) {
-> -		if (data_valid && urb_stream->consec_errors < JOCKEY3_MAX_URB_ERRORS)
-> -			urb_stream->consec_errors =3D 0;
-> +		/* Leave the safe zone; last one out wakes any waiter */
-> +		if (active && !--urb_stream->callbacks_active)
-> +			wake_up(&urb_stream->drain_wait);
+> -			period_elapsed =3D jockey3_process_in_packet(chip, urb->transfer_buff=
+er);
+> +			for (sp =3D 0; sp < n_pkts; sp++)
+> +				period_elapsed |=3D jockey3_process_in_packet(chip,
+> +					urb->transfer_buffer + sp * PLOYTEC_PKT_SIZE);
+>  		}
+>  	}
 
-[Severity: Low]
-Does jockey3_playback_callback() need to enter the callbacks_active safe zo=
-ne
-and call wake_up(&urb_stream->drain_wait) on every active playback URB?
+[Severity: Medium]
+Does running the multi-packet transcode loop under urb_stream->lock hold
+the spinlock with interrupts disabled for too long?
 
-jockey3_process_out_packet() runs under urb_stream->lock, so substream is
-only used outside the lock when period_elapsed is true.  Bumping
-callbacks_active unconditionally makes every active completion (4,410 Hz)
-call wake_up(&urb_stream->drain_wait), taking drain_wait.lock when empty.
+Both jockey3_capture_callback() and jockey3_playback_callback() now run up
+to eight iterations of jockey3_process_in_packet() or
+jockey3_process_out_packet() inside
+scoped_guard(spinlock_irqsave, &urb_stream->lock).  When a stream uses
+periods large enough to select N=3D8 (at least 64 capture frames or 80
+playback frames), this multiplies contiguous IRQ-off hold time by up to 8x:
+about 30 us for 64 capture frames and 19 us for 80 playback frames on armhf
+per the benchmarks in ploytec_codec.c (and over 200 us with
+CONFIG_SND_USB_JOCKEY3_REFERENCE_CODEC).
 
-Only incrementing callbacks_active when period_elapsed is true and gating
-wake_up() with waitqueue_active(&urb_stream->drain_wait) under
-urb_stream->lock (safe because jockey3_pcm_sync_stop() waits under that loc=
-k)
-would avoid touching drain_wait.lock during steady-state playback.
+That increases worst-case IRQ latency on the completion CPU and extends
+spin-wait contention for jockey3_pcm_pointer() and jockey3_pcm_trigger(),
+which acquire urb_stream->lock under snd_pcm_stream_lock.  Since
+callbacks_active already pins substream and runtime->dma_area across the
+safe zone and the callback exclusively owns urb->transfer_buffer, could the
+codec work be moved outside urb_stream->lock?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216031214.1454=
-822-1-fvdpol@gmail.com?part=3D3
+822-1-fvdpol@gmail.com?part=3D7
