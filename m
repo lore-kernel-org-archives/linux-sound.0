@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430417;
-	b=SbLa1oh/DCBmoqQErq9MKYtJTe2P9gwCtWTEbFtS3GZ6IgahCOwlo3LJSWWpWh9D5wlW
-	 hg74CNEsOHByjTJfardjtkDggcvGqe1qY+/rjjjpqoQcP1iA+W1O6evguQuMa7OsOnyr7
-	 0tPvnR0fVAij2PA6Pc5lG+LzQ1BrLGC374uU3l05S2JOYJncbS6cUa8W0y+ACzBYUmjs2
-	 nWzokuuPvGQ45H1PbO/g7tGpTUOhRJ8XBq7dr7tyHb6UuKvGzxVcKav9iyBo+MZ/gsaC/
-	 +xEPUtnDG4jOawSV8B7XoFO+t4BXuw+70AixlQH0B6lXBOGA+1nVhAID9sCPZSL5uZA==
+	t=1797430461;
+	b=5qD36GYNTWEOQFoZDzi9QBk9sXdGnD50MTDbNb5Z3M5bIoTAkE8l87aYf9/eEb2GkQLn
+	 n56+bf+1/F8Mm4khmRiTWj8bBeLCMh5ya1bNow5JRLetCMm8S6Vm3AoQhfrYHhrv6T0Y6
+	 HkSDKspNZeNfsI6MANjl8K2uH6aFRoNIPkxD17Y2QsGsTdVV5Lqa6wpU10qxDcpF86mKV
+	 GbdK6GGubfbNO1mKObtuPjQ+VaIEbz/4HadG1KgImMYMfcHC2XPfs7/BsSh4WC+D9AsnB
+	 xjZq2XTnXW1WMWfUCQbmmOCNisVIpt6oOq9mdCOBWYPl0nh/Ey0QONZL0Iegpk13uwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430417;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OBfnjE/UyjPU8jaothsWhXRk3RGPvPKmQO1gj1N/nyw=;
-	b=e0qxF2dhwsPKgYZ1UUqZFFNmhCDWISYTYCQTorBYShthprZ+ZnB2NWS8S9alZCyYIMju
-	 +xUhUB+t22OIu9ovdgdSiTtHhxGseY7TAzVAT+5HVVK80xA1hcmgmF13TTh9jKmi/kb3W
-	 hrwmP5AvSkni74sOe/asg8uBTqCsmI0QBikY0/ZLNCJMz6WCw3Fu4nMkS5ED6gPYkNNYp
-	 vGvfo45Kri+gv3EqCfT3Tf9YKHcDLtHWUyxIBn2MR8MaVFv16wO/sDn8hSQCOJOZuBDfC
-	 Dttw5pdgsDEolBJJqoGminhlffR1LU7O6n7yX5ppAyEh53PYSLFR/WQvl3N+BMIERsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430461;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2v1B+8JRlbm97WpMhSqFQZbkHURjYRfqyJRgEvebuYE=;
+	b=X5x7zu8Ptin7INRH/HlPVlXBhYnqVH76ibdoEZrXd0cvyj8bU1guXUihX+G/OHLEioXC
+	 cC7FXJdZ4LXT4/ACmpwLPoahVa6rHo4hUfD7ImidpQ1AYZHHZfeetr5JEuew5JvD+hhIc
+	 +hGSLvewCzbmglp9g4X+VtVOiSgEt/pfIB4sDoX/YhtxT5oKBURSGCHABiFdWJvaH1FwY
+	 JlaRBRg/mhQSdA7dCf84eDvDqAX7CDqnK7aiKlx5FihZ9cc0vksD5kZhX7BkJrv4hzCcK
+	 eGF+S3WZCtpxrExspfJm0KpOnDn1GWp6Nei2v3HaIfgN+B323RPO57Umj8VAq6Nk1fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uLGUgsZD;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d43dG5Ab;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A084F606A321
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A084F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9CA606A31D
+	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 14:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uLGUgsZD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797430405; x=1797689605;
-	bh=OBfnjE/UyjPU8jaothsWhXRk3RGPvPKmQO1gj1N/nyw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=uLGUgsZDYwKHbrQGQS/u/E+/3dP0cNH1BikL0/mT+fC3xuRD00nz+LyS11SDOqGbb
-	 wnsGYh2P/Drmx0PWqmtm0gGGG2I/qF76dEIsqSLBbfGUBgslCmN4o2JN65QJBErOfR
-	 aeuZggoqBB88p8KNeJ/qBR0FRurVrS9oBNUREEX9N8KYmljflSGAFX2+Ep7SQiJH+C
-	 PmnFhQgUs3kEdNXKF/PHLG893Z9Xrj45OOUJSSi8PII2FzQtGJRgbT4u6TSdpy9bnz
-	 YRN6vlzG7V9JDIk71NXaAw6cHlIGIJFK/ntPzKL/HgVX86go+mirR3dLKEUbu2yAR9
-	 +eLXvRPaDFbaA==
-Date: Wed, 16 Dec 2026 14:13:20 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>
-Subject: [PATCH] ASoC: fsl: eukrea-tlv320: Release DAI OF nodes after card teardown
-Message-ID: <hMAZxADhFt8MF5QFeGFXGukYCbysGZTmvcEjjmavhh6Eqx8e0NaL_kC-lq1z9XDe_z4NTwlb-2cju_YTiHMHxPKmgRRR_I2Ehv4lotM1edk=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 65a441ba3917914268f4fceeb336191f524e548c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d43dG5Ab
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 785101F01562;
+	Wed, 16 Dec 2026 14:14:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430460;
+	bh=2v1B+8JRlbm97WpMhSqFQZbkHURjYRfqyJRgEvebuYE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d43dG5AbKAv/m1DHrh5g/hAYbNkd1u5OmtUEvogaov2x5wRdY6lhGKoHkgJ7UHAFC
+	 Uau8dC4nrlZUQzme7RTULG0gYzFSl5kz/ItH2r5FpAcduiZfEm6jzd+5JDXzbQMF+y
+	 fXN4HFKO5s1gqmn7r9tAkHG9TF6frKvfhaLGLGYczwBDM0L93IPw4MSmmnFsfFixAn
+	 r+W64YA4mn8l6lxwc74+U1NfXOByIhQxuPCr/K48nphQq0JEKt1fuwu0LGOAzRV3EZ
+	 9NUJ5qkCtGZlPWttzkPM9uNaqX7ktES3+9YP8cfVhc+swbAdYnyNk1tkTY/vr2kus5
+	 SVLIeglYn7y6A==
+Message-ID: <sashiko-outbox-273185@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: mediatek: mt8173-rt5650-rt5676: Release DAI OF
+ nodes after card teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtc291bmRAdmdlci5rZXJuZWwub3Jn?= <linux-sound@vger.kernel.org>
+In-Reply-To: <re-opTOhy2SxkvmYtsDJWIlrEflBb4AzfRbfx4g3YiBIfmeZ2UnlK9s0Aeug5Njjr6Vv3OEvJeWhCTpYXOnfxCFKIznPb4EdJC-Pu4In6-M=@proton.me>
+References: <re-opTOhy2SxkvmYtsDJWIlrEflBb4AzfRbfx4g3YiBIfmeZ2UnlK9s0Aeug5Njjr6Vv3OEvJeWhCTpYXOnfxCFKIznPb4EdJC-Pu4In6-M=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,94 +60,65 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:14:20 +0000
 
-The machine driver stores SSI and codec OF nodes in static DAI links. The
-codec node is never returned, an absent audmux bypasses the existing SSI
-cleanup, and the success path releases SSI before card teardown.
-
-Register managed cleanup for both nodes before card registration and clear
-the static pointers on release. A QEMU KUnit test exercises the absent
-audmux path.
-
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
-
-Fixes: 66f232908de2 ("ASoC: eukrea-tlv320: Add DT support.")
-
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/fsl/eukrea-tlv320.c | 32 ++++++++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
-
-diff --git a/sound/soc/fsl/eukrea-tlv320.c b/sound/soc/fsl/eukrea-tlv320.c
-index 5bb31a5cdf23c14e60227c3bef13442967c89f54..aba3b6ac160155f7b932b65cd44=
-98488ee06c5ec 100644
---- a/sound/soc/fsl/eukrea-tlv320.c
-+++ b/sound/soc/fsl/eukrea-tlv320.c
-@@ -80,6 +80,22 @@ static struct snd_soc_card eukrea_tlv320 =3D {
- =09.num_links=09=3D 1,
- };
-
-+static void eukrea_tlv320_put_ssi_node(void *data)
-+{
-+=09if (eukrea_tlv320_dai.cpus->of_node =3D=3D data)
-+=09=09eukrea_tlv320_dai.cpus->of_node =3D NULL;
-+=09if (eukrea_tlv320_dai.platforms->of_node =3D=3D data)
-+=09=09eukrea_tlv320_dai.platforms->of_node =3D NULL;
-+=09of_node_put(data);
-+}
-+
-+static void eukrea_tlv320_put_codec_node(void *data)
-+{
-+=09if (eukrea_tlv320_dai.codecs->of_node =3D=3D data)
-+=09=09eukrea_tlv320_dai.codecs->of_node =3D NULL;
-+=09of_node_put(data);
-+}
-+
- static int eukrea_tlv320_probe(struct platform_device *pdev)
- {
- =09int ret;
-@@ -105,12 +121,22 @@ static int eukrea_tlv320_probe(struct platform_device=
- *pdev)
- =09=09=09ret =3D -ENODEV;
- =09=09=09goto err;
- =09=09}
-+=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09       eukrea_tlv320_put_ssi_node, ssi_np);
-+=09=09if (ret)
-+=09=09=09goto err;
-
- =09=09codec_np =3D of_parse_phandle(ssi_np, "codec-handle", 0);
--=09=09if (codec_np)
-+=09=09if (codec_np) {
-+=09=09=09ret =3D devm_add_action_or_reset(&pdev->dev,
-+=09=09=09=09=09=09       eukrea_tlv320_put_codec_node,
-+=09=09=09=09=09=09       codec_np);
-+=09=09=09if (ret)
-+=09=09=09=09goto err;
- =09=09=09eukrea_tlv320_dai.codecs->of_node =3D codec_np;
--=09=09else
-+=09=09} else {
- =09=09=09dev_err(&pdev->dev, "codec-handle node missing or invalid.\n");
-+=09=09}
-
- =09=09ret =3D of_property_read_u32(np, "fsl,mux-int-port", &int_port);
- =09=09if (ret) {
-@@ -199,8 +225,6 @@ static int eukrea_tlv320_probe(struct platform_device *=
-pdev)
- err:
- =09if (ret)
- =09=09dev_err(&pdev->dev, "snd_soc_register_card failed (%d)\n", ret);
--=09of_node_put(ssi_np);
--
- =09return ret;
- }
-
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: mediatek: OOB access on platforms in
+  mt8173_rt5676_put_node()
 --
-2.54.0 (Apple Git-157)
 
+commit 1002a70ca7111b92a078ba8ad17f7d7f0765306a
+Author: Minwoo Choi <binast.c@proton.me>
 
+ASoC: mediatek: mt8173-rt5650-rt5676: Release DAI OF nodes after card teard=
+own
+
+This commit registers devm cleanup actions to release the platform and codec
+OF nodes after card teardown and clears their static pointers in the card
+structures.
+
+> diff --git a/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c b/sound/soc=
+/mediatek/mt8173/mt8173-rt5650-rt5676.c
+> index a1ba5df87e1e8..d158589e502b7 100644
+> --- a/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c
+> +++ b/sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c
+> @@ -240,11 +240,32 @@ static struct snd_soc_card mt8173_rt5650_rt5676_car=
+d =3D {
+>  	.num_dapm_routes =3D ARRAY_SIZE(mt8173_rt5650_rt5676_routes),
+>  };
+> =20
+> +static void mt8173_rt5676_put_node(void *data)
+> +{
+> +	struct snd_soc_dai_link *dai_link;
+> +	int i, j;
+> +
+> +	for_each_card_prelinks(&mt8173_rt5650_rt5676_card, i, dai_link) {
+> +		if (dai_link->platforms->of_node =3D=3D data)
+> +			dai_link->platforms->of_node =3D NULL;
+> +		for (j =3D 0; j < dai_link->num_codecs; j++)
+> +			if (dai_link->codecs[j].of_node =3D=3D data)
+> +				dai_link->codecs[j].of_node =3D NULL;
+> +	}
+> +	if (mt8173_rt5650_rt5676_codec_conf[0].dlc.of_node =3D=3D data)
+> +		mt8173_rt5650_rt5676_codec_conf[0].dlc.of_node =3D NULL;
+> +	of_node_put(data);
+> +}
+
+[Severity: High]
+Can this read and write out of bounds past intercodec_platforms[]?
+
+DAI_LINK_INTERCODEC defines its platforms with COMP_DUMMY(), which expands
+to a zero-element static array with num_platforms =3D=3D 0.  Unlike CPU and
+codec arrays, snd_soc_card_fill_dummy_dai() leaves dummy platform arrays
+with num_platforms =3D=3D 0.
+
+Because dai_link->platforms->of_node is dereferenced without checking
+dai_link->num_platforms, every call on probe failure or device removal
+reads past intercodec_platforms[] in .bss, and overwrites adjacent static
+data with NULL if it matches data.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/re-opTOhy2SxkvmYtsD=
+JWIlrEflBb4AzfRbfx4g3YiBIfmeZ2UnlK9s0Aeug5Njjr6Vv3OEvJeWhCTpYXOnfxCFKIznPb4=
+EdJC-Pu4In6-M=3D@proton.me?part=3D1
