@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438790;
-	b=P5kVYCApMYwJQhaOkIanrjCZBZ6JolamMARDwi7aRrIedsYRWxoCvOS3xwS5Mc/vVOR1
-	 XxmwlaOyNmX+G3D1ubBPm7LtK9+zjoOGb2fwzBxr0eSI+oDs12jBpEgxT4o286xHe34HJ
-	 V+8LjBXmiOba85z1SQ1OaUSYEUZK4UlYA/YDMdiMCgtP21zLfd1mlX8mcYjMsr5zG23uO
-	 moykbpfInwcte+YsbLAI96HUhV53g+mherTFXjTciNCpd13z2FOmcRCARxJYJ40y7VJMH
-	 n4WuxPqSOu+OtpqpR4ZTARAvcjjwdghHP/2rJLKWv511zI6BDD3FIqO8kjW5J8hCOdw==
+	t=1797438848;
+	b=Wh62PoMr2sWyw59qIVcPgDrfEaOWrIFpNFtg3Rd7gaiVRKKAx6ShWqy9q/BHICl38H3L
+	 uvEhtIwnPooQxYds58d56jLcLuIXZMgEqVpgalry/521J0m1uebxAxGTnNKKREDXYBexV
+	 5llRiS8a6L0C8DLEQOLgnLSWabPvY0VoM3nDk6DJxXRsKkmtAJRTD3JEJbUdFdIA/0VK1
+	 TZr3PPTVQfyzmBDUp0l6RjKcGjBkcj07AKSUaYs5QNnyMkXssyOZBLbr9rfUxdvxxtqr/
+	 DFI7SyHHMywSCUEh9eCHnfo0UCb/bn3CRGcMel8KfZALVfIc20SEzESv5FRpzpd4kgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=+g2HTa4OaKykmBXRWIEcoDeDRyr1Dn/xV+njrzYH7/w=;
-	b=Tm4LfcP+0A0pA0cW9QPqnbGkYcSN44yiyCcuCGaNRG3Buc2ZlTn7g8ODNDZYo43uIeZ1
-	 PQseSPhgUZqJ9vLCCwb1AF2DwAGYtlB7e5fUhmUEM/AK45QEhJGZijgiq5A6k73JINDyA
-	 1m7gLkXAE+bJ4iPPSyJ/r4m0lKjzgVi8pxwugfrUNbXu2/YMcVikE3/AdON0V5g+uIx0B
-	 YnPOi5rkA6yik+MQMtDa7QGx/0QLGKm50xirf+XnSxHowzXPswRyiyy4dKwl3ymDYIF02
-	 NBXRPHA/pyhEarfT8aa/b+YzyYChGem3Av98h+z0+BZzX1MRVvjXLn4T1Bnr3lXEVfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438848;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Rr9NalXg6Czj12NRc6KofL0mrRQKnTn52A4VU/rc/2U=;
+	b=eN6rp60iJGrGbFgKoYytD2qECXrSQGMSq1hl5jyeSRnR+kU4wCYJJvlU+ggW4y9Zo+tw
+	 sA02JGKDEzlaXFEg3DkBIeIojcDUIfugXKcoKxiEQSPwgKqtowGVOpWm2GnIfUFhPb8ah
+	 vTrsaZgXphDGpa4kbUq7/vEFPmSQAFv2fS9dlDUvyKtgaXQXTKRL5Fe0FTFHZCGIKYSU6
+	 0lKz5e4Xena7GV9QmvGu+o6VB2USfcJZWGRz6VQ91fQB/9nrX4BJT+zgPbWt7ds7CClGU
+	 Z137/Pzqf3Q15GX872xvKoSDjnRdqP7cSQmJchjWrhwzIyEstCBY7ciggwpbstAfEDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KETHTgKs;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLA2T6D7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29917606A320
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 16:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29917606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E177606A329;
+	Wed, 16 Dec 2026 16:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KETHTgKs
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8479f46ecd8so942114a34.0
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 08:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797438788; x=1798043588; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+g2HTa4OaKykmBXRWIEcoDeDRyr1Dn/xV+njrzYH7/w=;
-        b=KETHTgKsZU2OEo5rlw4cQM263mOo5q3GggimD7vtV9du2qnprJTXV83ivtHBciKrYQ
-         VR4sEcgxOHXv/rIqQnKwX4+HDd2eoprV1C0zg11o3Rn1dpYhnzRRcyBV/Gg1RsYJtFZf
-         jaNJcmL4dgojxHCmlsrq9l9YEKYGR8HUmZYXLWsou7KS3i3MjjzajpSt0Tg1/9heKWc3
-         F4fKuGo2Rm6nD7uNfX2/XWQ64bw7Umo2cMB8NsewYFz0I7g0OvZ8zt3d07LXpQg2oHEY
-         BkZHSdqtXdVuSI7hfx5FF64RZofyXCKkpEY7RCDfJ6D1E/yWzMSxJ7mGPmyQom5BKz9y
-         G3Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438788; x=1798043588;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+g2HTa4OaKykmBXRWIEcoDeDRyr1Dn/xV+njrzYH7/w=;
-        b=1i+vTzY9H67YzvUYDGS4mZ/cpviQVHES3TqcHo9AYtPkYShQ7CfFO2TVZwTCglDDC/
-         +2pnxFpjpoZ1W+i5x0MsyqJQ48sWR2JYouTkXPicqjs4E974q+ERTK3zAxVAM/U8ispi
-         5btsbNNMcl8P1S1UEMnB3wCcCtCI71FB7oWjv0E4BbYGGkXacDhvw/LUgaf5hkuzLwHp
-         SUpz00l5T2D1GQNj4ajvh+Z+b1p8hdGGYVkFsqgjvFybxysFYp2Hbc5PG72OTc8ymAn7
-         gCq985WsCzjfV6pVXUWEmGITWacL96uqCx4E8BRTH/eDnspbevAxnr7GNoxjBUEcnEUp
-         41ZA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ1HtpjzUrXBD84Elvx2eXvqI9V9OR1fHwrCeG5JwhDWImFaNoqaL1qVz4VoWSWQNGBiVQSUNKGTTU2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4Fl1MzuU8nUXcj4uvsmHm8rh2erid9y5xORn7ElCaPvG03RJt
-	h7X+cozxdgjdxcCgj1MNVsizHWTVmRmt2gsTlKQ1y+S30C6ZjqsTXf7B
-X-Gm-Gg: AZFdTZdGs2VXbylM07XIqVk5SwRvLT3F0U4E/I55+8JfYVU2+l0NCa3qkBRrraR7QXk
-	WzifgynT7PTgiK+bA2wjVTRFEXK0yZaO47+MCNsrBL0dSp/bTZVKiBu80E9e9bmr51i6oHU+RVL
-	JjeRqqDGvBiIAKo0whjg4PvCTYPUjur2m2TxlwuU39HRJXvh5uQmf8DFK5cLt2ljtPILdYsSw6M
-	cnWu1qnwp/K2hggNm0/08Rf7yBCMyJwlik3x3NpqzIuho6I5yyKYYWZMdh3llXpDAgFfG+Mov+V
-	+V1/TxvQQ1BbxT9t9cfYjtYdo8Q3pcrl+fUwlh8nG5p1Ghtxz5Aijtkn2I0DgmiUfJjIFNEq3vZ
-	2SF10gn5+gd5YyCjY1sknF/ZpCMZn9iuMR7wzXdOKm3tUhP/G+KtnRHB1mnLHbp6Yigxghla+XS
-	PiaImDQy6cxDXY22AAYNMtf+n6PdU4WXb4WZNH9k8xLoeBsIA4Rt9XsQJNgTOcQwMQlDy90gFEf
-	NglhU2WBt/o6cgNCU/AH0pF7tE3Bh4aoOfa1TNzAGi5jviR2unjiYqSBjEAbT4aN1yDdK7q6ir9
-	Y3rsF5L04FtHlDlc6YHyQF5sQjbBMxZQs9dA7VLEvJid62vkyi50Au+JSGsJvcI/whn20KrJD+R
-	jzd++Hk7GOm54vL0sO14NZNc7Nq/DHzKAAirBpEEsbFm8bg==
-X-Received: by 2002:a05:6830:270b:b0:81f:138e:77a0 with SMTP id 46e09a7af769-8661cc8d509mr2124855a34.24.1797438787896;
-        Wed, 16 Dec 2026 08:33:07 -0800 (PST)
-Received: from [192.168.1.149] (174-20-121-108.mpls.qwest.net. [174.20.121.108])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596146f07sm6073616a34.5.2026.12.16.08.33.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 08:33:07 -0800 (PST)
-Message-ID: <94f943a5-3432-464d-8b22-d155a3998157@gmail.com>
-Date: Wed, 16 Dec 2026 10:33:06 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLA2T6D7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451F91F01565;
+	Wed, 16 Dec 2026 16:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438848;
+	bh=Rr9NalXg6Czj12NRc6KofL0mrRQKnTn52A4VU/rc/2U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GLA2T6D7a4pY0zMeiQEqRkWRlGF+yzdfHQueEPngQCCMK80oldJ/GUn0CVcP7Sbrn
+	 AJce9Lmy4KT5c7dBkIsIAcctXRzfa+5YWY9vjAwRlJxHBkxTpEAYjqy2ZQg6fUxwax
+	 mUCjbmFIOkRV6Msi18KahrqLOBvxdAOFa9V7By/NAowrM/6PbrsxTHiP6TSH1mjVvQ
+	 BipC/iHN7iltLvEd4/fXtW/ZQDjylQG2VIMUueU5S04LW07Wt+8zdikclewVZG5Qlh
+	 aw8a5yEDyIFsrJaBTrjhjVVz+tg13lKhO/GIZV7N9TtnPwRFXneNa+srjV4EcCruHg
+	 kxa9Vmn4kQZFw==
+Message-ID: <sashiko-outbox-273484@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 3/4] ASoC: dt-bindings: audio-iio-aux: Add
+ gain-ranges property
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+ <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -91,134 +61,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Tim Helgeson <timrs2998@gmail.com>
-Subject: [PATCH] ASoC: Intel: avs: Limit volume module lookup to the control's
- widget
-To: Cezary Rojewski <cezary.rojewski@intel.com>,
- Liam Girdwood <liam.r.girdwood@linux.intel.com>,
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, Mark Brown
- <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, amade@asmblr.net,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Language: es-ES
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 16:34:07 +0000
 
-From: Tim Helgeson <timrs2998@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: audio-iio-aux: gain-ranges restriction not enforced
+  in allOf
+- [Low] dt-bindings: audio-iio-aux: contradictory gain-ranges overlap
+  specification
+--
 
-avs_get_volume_module() walks every active path of the device and
-returns the first peakvol or gain module whose ctl_id equals the id
-of the control. The ids come from the topology, default to 0 and are
-meaningful only within one path template, see
-avs_get_module_control(). The paths of all cards are on
-adev->path_list, so a volume or mute control of one card reads and
-writes a module of another card.
+commit 49239d7ccd25f2fc3beb4a2b86b1175caaf1b978
+Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-On a Google Pixelbook Go (max98373 speakers, DMIC) each topology has
-one volume control and neither sets an id [1][2], so both are 0. With
-only capture running:
+ASoC: dt-bindings: audio-iio-aux: Add gain-ranges property
 
-  amixer -c DMIC cset name='DMIC Volume' 100%
-  arecord -D hw:DMIC,0 -f S16_LE -c 2 -r 48000 rec.wav &
-  amixer -c MAX98373 cget name='DSP Volume'   # 2147483647, max 1073741823
-  amixer -c MAX98373 cset name='DSP Volume' 0 # recording goes silent
-  amixer -c DMIC cget name='DMIC Volume'      # 0
+This commit adds an optional gain-ranges property and an example to the
+audio-iio-aux devicetree binding to map signed IIO channel raw values to
+gains in hundredths of a dB.
 
-With both streams running, both controls act on the module of the
-stream that was started first: 'DSP Volume' changes the microphone
-gain, or 'DMIC Volume' changes the speaker gain and can set it to
-twice its maximum.
+> diff --git a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml b=
+/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> index d3cc1ea4a1752..91e6450565925 100644
+> --- a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> +++ b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> @@ -46,6 +46,34 @@ properties:
+>                 minimum (resp maximum) sound control value correspond to =
+the
+>                 minimum (resp maximum) IIO channel raw value.
+> =20
+> +  gain-ranges:
+> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
+> +    description: |
 
-Search only the path created from the template of the widget the
-control belongs to.
+[ ... ]
 
-Found, fixed and described with the help of an AI coding assistant
-(Claude Code).
+> +      Gain ranges must not overlap. The endpoints must be within every
+> +      channel's raw limits. When reading a raw value covered by multiple
+> +      ranges, the first range in increasing gain order is used.
 
-Fixes: ff04437f6dcd ("ASoC: Intel: avs: Fix module lookup")
-Link: https://github.com/thesofproject/avs-topology-xml/blob/221e4a6e652e15c54b21ae018c32ae0ab3e4eab1/i2s/max98373-tplg.xml#L120 [1]
-Link: https://github.com/thesofproject/avs-topology-xml/blob/221e4a6e652e15c54b21ae018c32ae0ab3e4eab1/dmic/dmic-tplg.xml#L571 [2]
-Signed-off-by: Tim Helgeson <timrs2998@gmail.com>
----
-Tested on a Google Pixelbook Go with 7.3.8 (Fedora 7.3.8-300.fc45,
-snd-soc-avs rebuilt with this patch, W=1 clean): capture only, and
-playback with capture in both start orders, with the default and the
-obsolete card names. control.c is identical in 7.3.8 and in this base.
+[Severity: Low]
+Should both the dB gain intervals and the IIO raw-value intervals be
+non-overlapping here?
 
-Not tested: the mute controls (no topology here has one), other
-boards, a build of for-next itself.
+Stating that gain ranges must not overlap while defining a tie-breaker
+for raw values covered by multiple ranges is ambiguous, and maps one
+physical raw value to two different gains.
 
- sound/soc/intel/avs/control.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Because audio_iio_aux_get_volsw() reads raw values back from hardware
+via iio_read_channel_raw(), writing a control value in a higher-gain
+range that shares a raw value with a lower-gain range would read back in
+the lower-gain range.
 
-diff --git a/sound/soc/intel/avs/control.c b/sound/soc/intel/avs/control.c
-index 370069247..2f862410e 100644
---- a/sound/soc/intel/avs/control.c
-+++ b/sound/soc/intel/avs/control.c
-@@ -21,14 +21,20 @@ static struct avs_dev *avs_get_kcontrol_adev(struct snd_kcontrol *kcontrol)
- 	return to_avs_dev(dev);
- }
- 
--static struct avs_path_module *avs_get_volume_module(struct avs_dev *adev, u32 id)
-+static struct avs_path_module *avs_get_volume_module(struct avs_dev *adev,
-+						     struct snd_kcontrol *kctl, u32 id)
- {
-+	struct snd_soc_dapm_widget *w = snd_soc_dapm_kcontrol_to_widget(kctl);
- 	struct avs_path *path;
- 	struct avs_path_pipeline *ppl;
- 	struct avs_path_module *mod;
- 
- 	guard(spinlock)(&adev->path_list_lock);
- 	list_for_each_entry(path, &adev->path_list, node) {
-+		/* Control ids are valid only within the path template of a widget. */
-+		if (path->template->owner != w->priv)
-+			continue;
-+
- 		list_for_each_entry(ppl, &path->ppl_list, node) {
- 			list_for_each_entry(mod, &ppl->mod_list, node) {
- 				guid_t *type = &mod->template->cfg_ext->type;
-@@ -59,7 +65,7 @@ int avs_control_volume_get(struct snd_kcontrol *kctl, struct snd_ctl_elem_value
- 	/* Prevent access to modules while path is being constructed. */
- 	guard(mutex)(&adev->path_mutex);
- 
--	active_module = avs_get_volume_module(adev, ctl_data->id);
-+	active_module = avs_get_volume_module(adev, kctl, ctl_data->id);
- 	if (active_module) {
- 		ret = avs_ipc_peakvol_get_volume(adev, active_module->module_id,
- 						 active_module->instance_id, &dspvols,
-@@ -105,7 +111,7 @@ int avs_control_volume_put(struct snd_kcontrol *kctl, struct snd_ctl_elem_value
- 	/* Prevent access to modules while path is being constructed. */
- 	guard(mutex)(&adev->path_mutex);
- 
--	active_module = avs_get_volume_module(adev, ctl_data->id);
-+	active_module = avs_get_volume_module(adev, kctl, ctl_data->id);
- 	if (active_module) {
- 		ret = avs_peakvol_set_volume(adev, active_module, mc, input);
- 		if (ret)
-@@ -142,7 +148,7 @@ int avs_control_mute_get(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *u
- 	/* Prevent access to modules while path is being constructed. */
- 	guard(mutex)(&adev->path_mutex);
- 
--	active_module = avs_get_volume_module(adev, ctl_data->id);
-+	active_module = avs_get_volume_module(adev, kctl, ctl_data->id);
- 	if (active_module) {
- 		ret = avs_ipc_peakvol_get_mute(adev, active_module->module_id,
- 					       active_module->instance_id, &dspmutes,
-@@ -188,7 +194,7 @@ int avs_control_mute_put(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *u
- 	/* Prevent access to modules while path is being constructed. */
- 	guard(mutex)(&adev->path_mutex);
- 
--	active_module = avs_get_volume_module(adev, ctl_data->id);
-+	active_module = avs_get_volume_module(adev, kctl, ctl_data->id);
- 	if (active_module) {
- 		ret = avs_peakvol_set_mute(adev, active_module, mc, input);
- 		if (ret)
+> +      The first raw value in this property is used as the initial value =
+for
+> +      each channel. When this property is present, snd-control-invert-ra=
+nge
+> +      must not enable inversion on any channel, since the gain mapping
+> +      already specifies the direction.
 
-base-commit: 31973b9a3c0189d1ba4dcebc0c0cf50df5940a52
--- 
-2.55.0.windows.3
+[Severity: Low]
+Should this restriction be enforced in the allOf schema rather than only
+in the description?
 
+Without an if/then rule under allOf, dtbs_check will accept devicetrees
+that combine gain-ranges with channel inversion, even though probe
+rejects them with -EINVAL.
+
+Similar to gpio-audio-amp.yaml, an allOf conditional for gain-ranges
+could constrain snd-control-invert-range items to const: 0 or forbid the
+property with snd-control-invert-range: false.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
+t.chleroy@kernel.org?part=3D3
