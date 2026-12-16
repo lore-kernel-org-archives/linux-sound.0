@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409316;
-	b=tdLMiJj3FnD1A8svDofRhLpAYnZLGIGGtYe0HJ/WBtkQiyxNqlezRxk4QZlTcyzrkfFj
-	 Mavqgt9KBHL79NHV7e2f5kVtYjXPv0JOXPNlH8ls3o79PFvczl+DLPIsZr5ExJiBdZNRP
-	 fRpg2A7YStFWmeFuEbP8sYixhsXQQHVJ5x+k0o+vRio7wRxcPuDmJ4QBu4K/q78gJ7QUH
-	 879KmwQFcsmtSZxtKACvv/AS8IfoOtyINZAASjCM0cVCpw62vOzheH5RSBMbXS/EXO3+M
-	 3fSCncm/Hp38BPs7AHggUuMvyomcz/YVFwTPX0DC9JlHwbWoy4hE3HVeg/sK8Lx4tAg==
+	t=1797409322;
+	b=W3tIdLcqwbakgTcMF1B5t/yTQRE2S80J6YGPtCDS6K21LSIDGsmj14ZywxSQYBmHhf+I
+	 YDKUjO6I25f12ogQazVui/NdDbWNOUxfWtWfCqYuciXA5i7NQyj1Cd7zYvqiZF9PuvjlC
+	 PX8sYiMHJcJt556eCY85G9JA4HjkSYF3oNY2AtQEleXeDEPX4MDujc392aJQLvcNpmwee
+	 ziirpUtLa9oswmhX2LjGZ+5f9RhDruov+8/9nNUGKf1QzVGra1N8Ce1axqWH3eYfQ1RYb
+	 z9dxi9ybXmmOAopjnRuS+rA01XzoyQSD7I4uyENujkAtYmz0sI1tKSJM7hf6cmYu5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409316;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yxLWA3MwIDvbuZG+Cj2TJpSuhTx+f2jb7KvMYmR7N0w=;
-	b=1Ga235TTsla1dNxSw69J3IrG2CIgYYQx4DjOQz7xYEOA3uKa9YY4OfiH9LnMNyY3mcna
-	 2DlMBYTQz8r1NyIkrJUQDq4YjGqkkO2XZIeTn+urGomDiKqJi6ZwVSrhFiNO7LkPtNu+h
-	 z9vjGlLeQua9flU5rHTNLvNlizm3P64iqRGaqld+nThTYKmCcdYBs424OSTtjscxV2WNT
-	 vnr6GRDT++7vkVe+WptvvaB5eJWY2emAHOz4vWjSu2uwbqDuVBYu1WgvgADGv/lOcLUQu
-	 h/x6uJt5s6esQ+xhf8q8wx9/JRR4JjCHk5KczsJKJBlAkTRQE+WzcFdEPaJT+3m8gnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409322;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
+	b=ldFKYZ0Kr2EwdBwEgp/+VlRGCveJHDh+4p1VR5Hezce7xzrhGNSZqrqXIcy4kkCj7jtm
+	 Qb8htu2kPZ6RyIwFlqS3EHNTdHW2HuA2ByoYtbYnrUtV9RaR3CCouf50uqX17Dn1CM3/Y
+	 vuePVAlPddCoNWcjjNhn2lVa/R5wBJCbpgOIsOVdEFQFywQ2LksbpI4WPcOnyKb33+r3l
+	 Vv26A4amSZsnn/b232z3OFyG8dtjCX9bTXHVk6kfjxNHd3JMH+X4Lw/86McEZSeiL4XmY
+	 VDVr+zCLgGaYdChhNayiawrwmKddX/rzhR1bejrpltDjRCnNVM9hct4w6AbOKr2EBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCTXGKrg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4962606A31F;
-	Wed, 16 Dec 2026 08:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56159606A31F;
+	Wed, 16 Dec 2026 08:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56159606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCTXGKrg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7A71F01565;
-	Wed, 16 Dec 2026 08:21:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409316;
-	bh=yxLWA3MwIDvbuZG+Cj2TJpSuhTx+f2jb7KvMYmR7N0w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XCTXGKrgpaF01iKcDbJFhKqsWsM1JNJglXbPK0b17t0ojWPPbqDxyUjfoLELb7cQp
-	 4gqXuv/Js6NuIoscLsNLWJr56Lnnbb3Dkbnddd3DmcbT5FNl+2i5tGWux444LAF2qz
-	 6ZT+U3MgK4WNMEojRoDpkqSo2ewFI6oIb6l5l7GZM3GBPZaCExG5hsih/olOyzF4oL
-	 f7WKfuBpDLJLaPfo9HN82nrv/IpXLBdFsYrNy84dCLnZL0feNG/RV1+jaRYqxe+Bl1
-	 B0siGIZze/iPdQ0A6qGVz9cRu8inIlzpapNK27EmVvDx73IuXvOUY1VjEDP1naBL0R
-	 2g6WYYg5sCA3w==
-Message-ID: <sashiko-outbox-272484@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 11/25] ASoC: qcom: audioreach: run VI module in
- calibration mode with per-speaker events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-12-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-12-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ahyo5OIJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UT7Q2dRf
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 40D411F387;
+	Wed, 16 Dec 2026 08:22:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797409320; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
+	b=Ahyo5OIJWNz4Gy7pB++Yt25EmRAAP+W5nR9cDZ9TeNtXa6gIpwr5FuVGsB5eZukAYVO6nH
+	UOreGlKH30HonTlwahY8lXwzZCT7S2Kf/tU3XSzHH5qSBfJKIba9yJ/9FQjVBUU4ANlLKy
+	3PieIR0yGcqGvsx3a9UxmwdSlIyHgMk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797409320;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
+	b=UT7Q2dRfoEPna+1nM9npnweluPyOIiXfDpueWQx0J7jgGsJ9mK4KkyGriTDtO4nIqrYw+h
+	UgimD4vfcCr7KBAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ahyo5OIJ;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=UT7Q2dRf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797409320; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
+	b=Ahyo5OIJWNz4Gy7pB++Yt25EmRAAP+W5nR9cDZ9TeNtXa6gIpwr5FuVGsB5eZukAYVO6nH
+	UOreGlKH30HonTlwahY8lXwzZCT7S2Kf/tU3XSzHH5qSBfJKIba9yJ/9FQjVBUU4ANlLKy
+	3PieIR0yGcqGvsx3a9UxmwdSlIyHgMk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797409320;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cVVPeMXcE/rPozJuTLHxq4aI93U/BneiBnBJY+HPPK8=;
+	b=UT7Q2dRfoEPna+1nM9npnweluPyOIiXfDpueWQx0J7jgGsJ9mK4KkyGriTDtO4nIqrYw+h
+	UgimD4vfcCr7KBAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 07EBE13505;
+	Wed, 16 Dec 2026 08:22:00 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id rSC6OSdKImshJwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 16 Dec 2026 08:22:00 +0000
+Date: Wed, 16 Dec 2026 09:21:59 +0100
+Message-ID: <87v74t1vq0.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Lei Wang <wanglei249@huawei.com>
+Cc: <perex@perex.cz>,
+	<tiwai@suse.com>,
+	<linux-sound@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>,
+	<sunyiqi2@huawei.com>,
+	<luoxiaoxing@huawei.com>
+Subject: Re: [PATCH] sound: oss: dmasound: reject zero sample rate
+In-Reply-To: <20261216014743.1878293-1-wanglei249@huawei.com>
+References: <20261216014743.1878293-1-wanglei249@huawei.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,58 +114,54 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:21:55 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 40D411F387
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: qcom: un-ratelimited dev_err() in
-  q6apm_vi_calibration_event()
---
+On Wed, 16 Dec 2026 02:47:43 +0100,
+Lei Wang wrote:
+> 
+> sound_set_speed() accepts zero and stores it as the software sample
+> rate.  sq_setup() uses that rate as a divisor when computing the block
+> size for user-configured fragments, causing a divide-by-zero fault.
+> 
+> Treat zero like a negative rate and return the current sample rate
+> without updating it.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Reported-by: Yiqi Sun <sunyiqi2@huawei.com>
+> Signed-off-by: Lei Wang <wanglei249@huawei.com>
 
-commit 98cdbf734d56f1ea4300b53a10051a850fc7c5ee
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Applied to for-next branch.  Thanks.
 
-ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker =
-events
 
-This commit configures the speaker protection and VI modules for
-calibration mode with up to four speakers, registers for
-EVENT_ID_VI_PER_SPKR_CALIBRATION events, and dispatches them from
-q6apm's graph callback.
-
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 968fb7898aa46..c410e2f6e6a3f 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-> @@ -562,6 +562,29 @@ int q6apm_get_hw_pointer(struct q6apm_graph *graph, =
-int dir)
->  }
->  EXPORT_SYMBOL_GPL(q6apm_get_hw_pointer);
-> =20
-> +static void q6apm_vi_calibration_event(struct device *dev,
-> +				       const struct apm_module_event *event,
-> +				       int payload_size)
-> +{
-> +	const struct event_id_vi_per_spkr_calibration *cali;
-> +	u32 num_ch;
-> +
-> +	if (payload_size < 0 || payload_size < (int)(sizeof(*event) + sizeof(*c=
-ali))) {
-> +		dev_err(dev, "VI calibration event truncated (%d bytes)\n",
-> +			payload_size);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this use dev_err_ratelimited() instead of dev_err()?
-
-EVENT_ID_VI_PER_SPKR_CALIBRATION is raised every audio frame in calibration
-mode, and graph_callback() handles it synchronously on the single-threaded
-qcom_apr_rx workqueue.  If mismatched or faulty DSP firmware sends short
-event payloads, an un-ratelimited dev_err() can flood the console and stall
-qcom_apr_rx, delaying other ADSP callbacks and PCM completions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D11
+Takashi
