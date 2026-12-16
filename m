@@ -1,56 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439447;
-	b=Ci4u3U86yL7NkzsQHWH5Q52ZTKRRtRRuKYlJJ6CAA+0jkVIRni7FBM6L+01v18mawjKH
-	 A2Td9t0PGLAeY9/fCc61OLrP9g66QuCNHTW1+FYrgwqZitPGTCBRQfvTD7m5429JXM2cc
-	 hIgIFDLaRUC2y7WYnK/O0IMuw1JZM2S6gKnToLe4UlTJnTGFpQ/k/gnD74CXv30fadTUG
-	 OQ9+SFnIJExJF3yXBXh5wiu6kQAoF5XDatzDIXKbgzfc5ZlnwAXLIedSRR5PJIBQ8lXhr
-	 13CnFOtCT5fSnaOelC7J2jLUg4cm++wiCyvy4t5cV3em/CtulspnxJADsetibp7D3wQ==
+	t=1797440151;
+	b=PsOaVz7gB5Nr6+NpYulU+62MUEoDFrOtL7s6sDnpU84S+eeqhn5qCM6qdX+ll61AgDJW
+	 BmwQ84Mc74fhOXbIDX+rMczhH8bLIVeZTGdWkmvy2w6iYA3nVPDky1+fwd/CiHHFemKla
+	 0hzrso+glaFnv43mQ4iRn065tnfuaqzj7MVM3arsOM5+JkE5Z1nlP776LuVPisfv49Ku3
+	 v7HE0AgNSX3i9pfc9gDUJGyZmzZfS6MGSyeu5jgryuvufMtvKxDUyRdmMZhizXn0t2+/p
+	 HilI3AjoLmW9yOE+v1dwqwb4Q6ClM506FqiA1tRHepUE/i4IwePhrA9cRTZt2Yb8gFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439447;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
-	b=MoksTWmArkXlspg7jLQC9mvJYEPi/1dZG+3htQO+QywA8ABOx0mo4t24SJmTM2+A/ggQ
-	 g8zF5Wq0QVVlXqFeli/wVzFpnZspp/PtIp+ediC5dWkQey9x3KsR73+g3zVYn7JBoI/Fr
-	 O0bzcLHnnDRR+broPsZomIS+/BMH3Mu0i+qknlZF9UCz+KZhMY1DNPByvDg9hFKyh84tH
-	 2ujy4SwDXwR0pflJgJAdMlFySC85HspBkGuTbFI2741VPapgkShEzn4scHuKU0c3mC1d2
-	 Waw6sggmpB/ZLAQ+RfCq8CCTtqVPasdzooQ/fdWfCOjLMejz1r3QF/M+a+wKVq4vU/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440151;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=8kFQt1ZdvLMtheBWSdBxfuYWwoZCEyVa0/roX6riL5g=;
+	b=hJjS7kBY1AaFKHi6/z3FAc9eLMc6qKYs6WKejG9PYKb6Wlir6nWX/8zfLxG9vAdCtM40
+	 M7o7W4i9uSv2S2V9nhP6hr/IQ0F/5SFaJAnI3ct0tRqE9RKB/bsXewTNvK3C5Pg7s/rDR
+	 DttVKNQZZfVJAVEohR3Qiowj0WOe0wd1hJ/hvGZ1cKSuLY8LXYqP1CouL4V9vNPRkN2Er
+	 SRyKl9dkPhZNogE9KdiCAWBVIsQOYtRNLX8DGI0HX65/n4GCuLVP68EULL5mZTTfUiS+p
+	 go/DzmHO5bnhAnb7o6I3pNWz3QFbIx4gol4qJ8s9DFpLGifLxgf9JHeA61f+Zk+HPOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VudS94/y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIlun5b9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413EA606A31D;
-	Wed, 16 Dec 2026 16:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE9F606A331;
+	Wed, 16 Dec 2026 16:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VudS94/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35A61F00936;
-	Wed, 16 Dec 2026 16:44:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIlun5b9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BAAC1F01576;
+	Wed, 16 Dec 2026 16:55:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439447;
-	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VudS94/yxg4TDHEezVpu+dkKcTuKiAPqt0qsFC6Uxgj1BKF5Z76cJLBPj5K2aor1Q
-	 vjP30fJBJTDCex9CuH+2ZI2QN9gWtDzuLbJZ2ggRB5Sog1CPNo5Z1ulZqx0K/Q/3k1
-	 JFrYuPVba5tU3fTs1zedcLoFLw9AY00MsndnHQ7LWGOnzqjBxS6FupIheicQgh8vkm
-	 OqQsIOIrDheVUTHhUsS2ZF/eRee/G3TlVxU3SDqLpyS4oAcwETfIYijupqoantAK5F
-	 sYDy8AhX5qOHgkxQs+nGne8iBS9jtn8yBNMLaWmWLZ/KdTtLn8Uh6eipTqVT4xz66m
-	 hAlhgP+eELaKg==
-Message-ID: <sashiko-outbox-273509@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
- <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797440150;
+	bh=8kFQt1ZdvLMtheBWSdBxfuYWwoZCEyVa0/roX6riL5g=;
+	h=From:To:Cc:Subject:Date;
+	b=nIlun5b9O7zhRXEQ/mXoFazxkODDgtfDC1H/9Nxj+T/CFZoN2dsheZ1ZGAew/3Uq7
+	 TE0MhGMNHZ8KvIofk4jY5CnX8/+Tayel2SW5NKTY4T+L3whGzItFOAM//V02vt/hU2
+	 laTJhKszsMkRyydPao9xdCqhQGABticbAG8LuD8KxRpzJPybEr39GCVdl/GG3Qquf4
+	 /odaiwlu2SlVN2yRD3WpNKTMslYTH24VFBzhMUEQjbGHJV1X13WFU68O94+Gd1RA6N
+	 IwAvqBD4qBTqeV7sGSp3uFU5apNQ6Focl5nBcEjrzczjfW+GJnhjYkSyBFgIiLxABp
+	 9QPKwEQIF5UIA==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v2 00/19] USB and other fixes from device trust series
+Date: Wed, 16 Dec 2026 18:55:20 +0200
+Message-ID: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,139 +90,115 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:44:06 +0000
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261208-usb-fixes-a47f5a040967
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: audio-iio-aux: OF-only gain-ranges parsing breaks
-  fwnode/!OF probe
-- [Medium] ASoC: audio-iio-aux: INT_MIN..INT_MAX gain-ranges overflows
-  32-bit counts
-- [Medium] ASoC: audio-iio-aux: signed int overflow in
-  audio_iio_aux_get_volsw()
---
+This is subset of the fixes collected and two changes
+during development of driver trust functionality in
+driver core [1].
 
-commit 381f8b767029ca074a4c75f2126b6cc19b81b0d2
-Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Thanks
 
-ASoC: audio-iio-aux: Support gain-ranges
+[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
 
-This commit adds support for the optional gain-ranges property to
-audio-iio-aux using the shared gain range helpers, exposing controls
-ordered by increasing gain with dB TLV metadata.
+Cc: linux-wireless@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@suse.de>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-input@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Chris Lu <chris.lu@mediatek.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+To: Mans Rullgard <mans@mansr.com>
+To: Dan Williams <djbw@kernel.org>
+To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+To: Lukas Wunner <lukas@wunner.de>
+To: Alan Stern <stern@rowland.harvard.edu>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Cornelia Huck <cornelia.huck@de.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Andrew Morton <akpm@osdl.org>
+To: Jeff Garzik <jeff@garzik.org>
+To: Nipun Gupta <nipun.gupta@amd.com>
+To: Nikhil Agarwal <nikhil.agarwal@amd.com>
+To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-ii=
-o-aux.c
-> index 82dbba56ec610..08339c44f52f2 100644
-> --- a/sound/soc/codecs/audio-iio-aux.c
-> +++ b/sound/soc/codecs/audio-iio-aux.c
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+Changes in v2:
+- Patch 4: Pass the module name immediately after the module owner in
+  __usb_serial_register_drivers().
+- Patch 10: Explain in the commit message how driver deregistration can
+  miss a CDC-ACM data interface claimed before registration.
+- Link to v1: https://patch.msgid.link/20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com
 
-[ ... ]
+---
+Leon Romanovsky (19):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol=
- *kcontrol,
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	if (chan->gain_ranges) {
-> +		const struct snd_soc_gain_ranges *ranges =3D &chan->gain_ranges->table;
-> +		unsigned int index =3D 0;
-> +		unsigned int i;
-> +
-> +		for (i =3D 0; i < ranges->nb_ranges; i++) {
-> +			const struct snd_soc_gain_range *range =3D &ranges->tab_ranges[i];
-> +
-> +			if (val >=3D min(range->min.io_val, range->max.io_val) &&
-> +			    val <=3D max(range->min.io_val, range->max.io_val)) {
-> +				ucontrol->value.integer.value[0] =3D index +
-> +					(range->min.io_val <=3D range->max.io_val ?
-> +					 val - range->min.io_val :
-> +					 range->min.io_val - val);
-> +				return 0;
-> +			}
-> +			index +=3D range->nb_points;
-> +		}
-> +		return -ERANGE;
-> +	}
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
+ MAINTAINERS                                        |   1 +
+ drivers/base/base.h                                |   3 +
+ drivers/base/bus.c                                 |   9 +-
+ drivers/base/core.c                                |  32 ++++--
+ drivers/base/dd.c                                  | 117 ++++++++++++++++++---
+ drivers/bluetooth/btusb_main.c                     |  55 ++++++----
+ drivers/cdx/cdx.c                                  |   2 +-
+ drivers/input/gameport/gameport.c                  |  22 +---
+ drivers/input/serio/serio.c                        |  29 ++---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
+ drivers/pnp/card.c                                 |  12 +--
+ drivers/usb/core/devio.c                           |  12 ++-
+ drivers/usb/core/driver.c                          |  98 +++++++++++++----
+ drivers/usb/core/hub.c                             |   3 +
+ drivers/usb/core/message.c                         |  57 +++++++++-
+ drivers/usb/core/usb.h                             |   5 +
+ drivers/usb/serial/usb-serial.c                    |   6 +-
+ include/linux/device.h                             |   2 +
+ include/linux/usb.h                                |   2 +
+ include/linux/usb/serial.h                         |   6 +-
+ sound/usb/card.c                                   |   7 ++
+ 22 files changed, 381 insertions(+), 115 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-rc
+change-id: 20261208-usb-fixes-a47f5a040967
 
-[Severity: Medium]
-Can the subtraction here overflow signed int when a gain range spans more
-than INT_MAX?
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
 
-audio_iio_aux_parse_gain_ranges() allows endpoints across INT_MIN..INT_MAX,
-while val and range->min.io_val are signed 32-bit ints.  Unlike
-snd_soc_gain_ranges_to_value(), which widens to s64, subtracting them
-directly triggers signed integer overflow.
-
-On 32-bit kernels, assigning the unsigned int result to signed long
-ucontrol->value.integer.value[0] also yields a negative value whenever the
-index exceeds LONG_MAX.
-
-[ ... ]
-
-> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
-> +					   struct audio_iio_aux_ranges *ranges)
-> +{
-> +	unsigned int initial;
-> +	int ret;
-> +
-> +	ret =3D snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
-> +					INT_MIN, INT_MAX, &ranges->max, &initial);
-> +	if (ret)
-> +		return ret;
-> +	ranges->initial_raw =3D snd_soc_gain_ranges_to_value(&ranges->table, in=
-itial);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does passing INT_MIN and INT_MAX to snd_soc_gain_ranges_parse() overflow
-the 32-bit point counts in gain-ranges.h?
-
-sound/soc/codecs/gain-ranges.h:snd_soc_gain_ranges_parse() {
-    ...
-		range->nb_points =3D abs_diff(range->min.io_val, range->max.io_val) + 1;
-		*kctrl_max +=3D range->nb_points;
-	}
-	*kctrl_max -=3D 1;
-    ...
-}
-
-abs_diff() preserves signed int, so a span of INT_MAX or more overflows
-signed 32-bit arithmetic.  For INT_MIN..INT_MAX, nb_points wraps to 0 and
-*kctrl_max underflows to UINT_MAX, making snd_soc_gain_ranges_to_value()
-hit WARN(1) during probe (with wrong initial_raw) and on every write.
-
-Multiple ranges can also wrap *kctrl_max and corrupt the TLV bounds.  Even
-without 32-bit wraparound, a ranges->max above LONG_MAX overflows
-uinfo->value.integer.max to a negative long on 32-bit kernels and makes
-audio_iio_aux_put_volsw() reject indices above LONG_MAX.
-
-[ ... ]
-
-> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_devi=
-ce *pdev)
->  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-ran=
-ge\n");
->  	}
-> =20
-> +	if (device_property_present(dev, "gain-ranges")) {
-> +		ret =3D audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
-> +	}
-
-[Severity: Medium]
-Will this break probe on non-OF platforms or builds without CONFIG_OF?
-
-audio_iio_aux_probe() uses device_property_present() and
-SND_SOC_AUDIO_IIO_AUX has no OF dependency, but snd_soc_gain_ranges_parse()
-reads dev->of_node with of_property_* helpers.  On a software_node or ACPI
-device (or with CONFIG_OF=3Dn), probe fails with -EINVAL or -ENOSYS.
-
-Converting snd_soc_gain_ranges_parse() to device_property_* helpers would
-keep the driver firmware-agnostic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
-t.chleroy@kernel.org?part=3D4
