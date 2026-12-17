@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518772;
-	b=WWH0KM9bQPGGpy0nvAFMvyR541VNxBkQ66EWHgcmw2/f2dvp8SgrUz0LgHBTe87Gxoj7
-	 ZQaroP/sRGZR1VUKKi/pi9VUMHZVpTKoZaJoXsawvEBxCQ19A0FhPRGRp/jyUkzRmQ+jY
-	 h+UFaYeCTSOYCUHavWE8n1ShDsbyS2fwBCfImS85Rcj019B/8v4nyh18tU+y5WV4Ke5Qm
-	 QgsnijJqD4inQ6+MwHQ+YxqGRQpwd/ilbDIZ7OlgKmK54mmwFroCjO3m+ekG09JbeSGqi
-	 +WvRlJLF7JjM2bSd48IU9bhv0VM8ENzOImYBKytmx0MY7mH00ff9AqmzhY36H20pOcQ==
+	t=1797518783;
+	b=4TLQbs6q6VK9cD/L872QpTbWwLC5XEIj/QDvgJdqARdrJSmLPK/ySVAq+X+FaYuKDnjA
+	 vAJzFTMZXMs5Kxr0fKisgRJeGAdtcFbD1Z48mQNfWhhxXTgnQqZZO1xaVpVmXaOoVtLVY
+	 Sg3tZQ8LeNVmKoh3PplIdybEIXQzDAAPfBBj2eomcJQ0HuD5EDP4ltOqFj7IRXEdeZs8p
+	 ihlflfWGYpwpzbqoO+xZXJj9cM0mhIW8C2h6x58mFhzEiK7Kl1v4MJnTwqKR10S3wQpW4
+	 VBysvQW6mSkiQ4VHwg5OVJjuJTMiEDZ6DSAY0uRy1/kX9I5InUDSNrsEhVoZbS4KJ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518772;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=btcqHKBsVr7pWEGqd+rpxFbnZUiPR7ofUlP7r4s6KhQ=;
-	b=YCrImZ4Xbi9KdskFs7JHb/fkWcUU2/aWgrwYUnp+IPuY/TqEmUCkWs0rFwJ+edkH69YQ
-	 knLwJdG/OuMTriOUsRsR276QJ13xPoouhtndWcdEgUCymoqgYdozhOLNY4FEyN0mfQPYe
-	 zk6RsJR6walnQCX3ofLBDZsz3EC+b8y1M+Uy7I2RoASTItCsdH8DG8rUiB1lXDQoDYOvV
-	 cJA8t80MYbHFsYof6/Q6Hs08rYgnpyRO5h1g7iDCs4O+STe3UQm+uRhtRj3e94RSZ25n9
-	 Ucxu/qOb/WPu1ybLrTpk4UI1CTbQtRt+m8S/WBeFy5gq55/DuZHNtro17bQYgZpxC9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518783;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
+	b=oC/IB28mSKbmUA7LjTSHEdGYCIaF+BjlIb3A7bLe3GiEop7QtiESsRbrM7qq+6Q+UXAW
+	 eKsKWFXOdmXJF8cWVTIgyGba9Hds1dcH1b7/+pDAtalfwPAD5DMet9lIf75LxV9OlWLJg
+	 WkY57aC3/NC0gqdoMyj4lBhDciqox6uF4/LmnILWnZ+WPYSjAC7W2tm+SnyhKVZKw5ytV
+	 I5TQIdlNoLsaVr51oVFGwabMnUc99xL4G3Jtndkw6SSDrQRMwjGyGshS+mHiJdO1e14iL
+	 VJkWifcQyNyHdIRb1CLIyJrQhI//o7ei9IXztz2MR2PNZ8dF/xq2Sv+jzaiyY+GAv4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e69UkjYu;
-	arc=none smtp.remote-ip=95.215.58.231
-Received: from mta1.migadu.com (out-231.mta1.migadu.com [95.215.58.231])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D02606A685
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 14:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06D02606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E98606A31D;
+	Thu, 17 Dec 2026 14:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e69UkjYu
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zQHKmm2Ml4uSVn02af8ixGcIA8xa9i2PkfkUEUBw92A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797518769; v=1; x=1798123569;
- b=e69UkjYuWUBbZ+HQjaEEA55ufouRdhKSXOcxagwhMQcrGERfweQ0OVziOEhtju9I0K+PqCNt
- SjTRSjDdSgl6MNg8Y3HsTxGtimkaKHibyBPAO/1Is9w9tryuLC23sgmQBjJUq7fbgIbPhLS98sj
- 6Ua0fb7bgnUnrUhYKEQ1Ydzo=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 891c78a09e5bfbd7;
-	Thu, 17 Dec 2026 14:46:09 +0000
-X-Mizu-Trace-ID: 891c78a09e5bfbd7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c6e77643-5494-4498-8078-b358661bb93d@linux.dev>
-Date: Thu, 17 Dec 2026 15:45:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49241F00936;
+	Thu, 17 Dec 2026 14:46:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518782;
+	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GbJn4B0oyvmjP42c4u+zT8WSk9l/B4N16Jdn0vU0WUQD/BJ8DdETe/Dd/KV3V0+wu
+	 Are8EPTI4GaOGZRbik2mo+foK/HyziwFmiqLA5lF7k2VN6eqkzrQTzgJC7LpTDs2mb
+	 eM0zZ94Mw/TtU1EO2QZ7EeqL7FU9ruF9oowrIRweIX8dRbPDT3RVGD0fcvtA1HWcrz
+	 sfV491Jv+hTS1XjDCCTWQshKiQhEAFyzGWspTHlhpLwpp0LB5MYeKuXXseo/UaoYxj
+	 bSSzTK2/BM1gkmL8fAOBYI0pl6wpkrZ5/dpJAqofcm2AfZ3pfOqPJRliBeo0Myzaz1
+	 nY6bQBUvcaVzg==
+Date: Thu, 17 Dec 2026 16:46:18 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261217144618.GB32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
+ <20261217114236.GR32164@unreal>
+ <2026121707-cotton-shopping-d28e@gregkh>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,50 +86,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Subject: Re: [PATCH v5 00/11] soundwire: amd: introduce hw_ops dispatch and
- split driver into revision-specific files
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
- Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
- Richard.Gong@amd.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
 
-On 12/17/26 12:10, Vijendar Mukunda wrote:
-> This series refactors the AMD SoundWire manager driver to replace
-> direct calls to ACP6.3-specific hardware functions with a
-> function-pointer dispatch table (struct amd_sdw_hw_ops). The goal is
-> to make adding support for new ACP revisions a matter of registering a
-> revision-specific ops table rather than scattering switch/case
-> statements across the driver.
+On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
+> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > > 
+> > > > Manual attachment can race normal probing and removal, releasing another
+> > > > probe's resources. Callers cannot always acquire the device mutex under
+> > > > subsystem locks.
+> > > > 
+> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > > > attachment, removal and deletion. Trylock it to reject competing
+> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > > > private-state access after registration failure.
+> > > > 
+> > > > This compatibility API must not be used in any new code: it prevents use
+> > > > of the device trust authorization infrastructure. New code must use
+> > > > device_driver_attach().
+> > > 
+> > > I'm loath to add a compat function that will end up being used in
+> > > places, as we will get new users and we should not have multiple ways of
+> > > doing the same thing.  Why not just move all existing users of this to
+> > > device_driver_attach() instead, preventing the need for this at all?
+> > 
+> > I tried that approach, moving to a generic, common interface, in v1, but
+> > the maintainers responsible for the code objected.
+> > 
+> > My proposal to change the input:serio code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+> > 
+> > My proposal to change the PHY code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+> > 
+> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
+> > If you ask me to use a single interface, device_driver_attach(), and
+> > convert them, I will do so. However, I need to know that someone will merge
+> > the changes.
 > 
-> The series also consolidates probe-time revision-specific assignments
-> into explicit switch blocks, replaces fixed-size arrays in
-> sdw_amd_ctx with dynamically-allocated ones sized from the ACP
-> revision, and cleans up a few stale symbols and redundant
-> initialisations.
+> Ok, the maintainers are right there, those are "tricky" things.
 > 
-> Background:
-> 
-> The AMD SoundWire IP block was introduced on ACP6.3 and is shared
-> by ACP7.0, ACP7.1 and ACP7.2 with minor register-level differences.
-> The driver previously used a flat, hardcoded naming scheme
-> (amd_sdw_*) with no mechanism to swap hardware implementations per
-> revision. The amd_acp63_* prefix and the hw_ops dispatch table
-> introduced here make the per-revision nature explicit and provide a
-> clean extension point for future platforms.
+> So, for your "compat" api, mark it as such, only export it under a
+> namespace that is horrid (i.e.
+> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
+> or something like that, and then I'll be glad to consider it :)
 
-I initially did a high-level read-through, no obvious issues or objections.
+I expect all code to be reviewed and/or written by AI at some point,
+so I added the following lines to the kernel-doc section to flag any new user:
 
-But then looking at the follow-up series which adds support for newer
-hardware, it looks like the hw_ops aren't quite right - the common parts
-still have switches to select a different behavior depending on the
-hardware version. I would have expected the hw_ops to select the
-behavior automagically without explicit branches in common code?
++ * This compatibility API must not be used in any new code. It prevents
++ * devices from using the device trust authorization infrastructure.
++ * New code must use device_driver_attach().
+https://lore.kernel.org/all/20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com/
+
+However, let's be more precise and use
+EXPORT_SYMBOL_NS_GPL() instead of EXPORT_SYMBOL_GPL() limited to three
+users:
+➜  kernel git:(b4/device-trust-core) git grep device_driver_attach_unrestricted
+...
+drivers/input/gameport/gameport.c:      error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
+drivers/input/serio/serio.c:    error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
+drivers/net/phy/phy_device.c:           err = device_driver_attach_unrestricted(drv, d);
+...
+
+Thanks
+
+> 
+> thanks,
+> 
+> greg k-h
