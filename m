@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510733;
-	b=c6RjiTJE0OCn7HJcfoqRQavvsmrHpYuN7tz1NazQgd3U4uP/iIKQpmmQePcwaOwxEqFt
-	 0BBJTPoHr76lS9sHfo9/mTZlEmNwfIJtO1SNOThoJ7wjsZaWgq88ceI9bCiV/2qdhNveU
-	 hByggekie+6FxwxSj65wpuaSde8bEGgaI29jkszTgzpm2nViibiXr34+N1ccc64tAw6Yw
-	 wbFeA2deNRxkoPUQ1Duv/qW2S78Pj9KBElEJ9i15wuY8skj9TeHA0XOUwUWfmZNwslyTs
-	 E+bVlMpfOqBUmJobPOHmeVA5gu9ya1BjCCN1uRVURMlu7Nra0yRG8L31VXZRscNgRxw==
+	t=1797510745;
+	b=2eET0ASqBifLUhnhtGso2s79B/Jmtg2Taq0CnbHftDSPUK072+nIbPRb6pVejLUrAtZH
+	 4sW5AuPUk9w62nH9kqlxxpio/qKQHrFeqfGhKHiHUqe4GSX7FfjzIicSaG0J6aM/DqySf
+	 eDlzrK3dY+8G+sAAvLN7ddj1V6w05GKlkjZa37Qocep8jXPCWEBBTIS/WR84Xf42TfudE
+	 EQMB/+eQM8P67+lEN1MhMtlPn+h92hHo2f1lGk5FBOwSTonhv6VD126S0bWNgMzmWhV1I
+	 Y5LHzFTr/YD/jwLsqi3WLjCUhNvjsSTrVCQHHP0sWtuwSaLWzItghbSKTV75QYYMzJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510733;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2omIOMeSX1L5oBefPizhazRZZrvRtvUSG7hnCKqgH/4=;
-	b=0iFdSSxinRxHKJRgvFlqiw5lQXXiXC64Aj7MubBGHf/bNFXDQiHJtM6mmAiewV34Yx62
-	 //WNnhf30aP6Wo0nBJRsg7Wx3TxPMsw0YBmboMO00qK3IHqouFvJMjJjedBO1zUmE8G88
-	 PyuxQq2pkroVnxMQTOE46U0ziefp4Pl3koqG0ZoEDwWNW6eZw7ZfYPZshjXdfYDfUghf3
-	 IR/w5Jw6iaWZ0Cr+jbnapww54WNywYldJ6kNhf+iky3jNfO+kyvbxauYbCdW99bpQ7MtP
-	 uTCj18uUlfqZm7yZBWSuSLVUFXhGGZoJxku1clyM0QrDqUPHklHFThQcMhcNQvm+TxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510745;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
+	b=vlTtBTAlRJGgnPMiF3I1lyFbMPIT5RHeTizG5l/wh2hbRISU8tzSemaUb/tI8UMwSZ5l
+	 AXzp24aB249qHLtk7IAyfjPi2qvq55Fv4j4z0muY4m/xX7ayxdzD5SJIdXy+GPmV2Q/YU
+	 cQzHK7IO1QyVMBKFuBnfOHcZUwjQf6cwwU872hpUffVR2HWf8yTIO5B2yfaVMpNyZCHlb
+	 mreeZMVjKM/fNagIlCCLt88W10asabiCUvBLyouxUfQnTKJpRXX5HrgDrfRUNIYaNlC82
+	 htlf/f3jRSMdLCaqt+iqZo1PWw8iPs4MrH4Nrrl8oHDSLycgedPvJspg+CukNeUGlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gLHrJZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="z/LSmeZh";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0761F606A32F
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 12:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B8D606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 12:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B8D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gLHrJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8094A1F00936;
-	Thu, 17 Dec 2026 12:32:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510732;
-	bh=2omIOMeSX1L5oBefPizhazRZZrvRtvUSG7hnCKqgH/4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n9gLHrJZZgyap/0ptTDKlawQGz0KI2GLtuQhx6cqe/FQpF8iMM3UqxRhwBofv+cdE
-	 zek0rVKZE/BARS9zaCtm+bmK8k/gDT5GH3H7bde4ykRXqsx0j95X2HQhvw0FLs2+GJ
-	 ogMRNfBW3XrmKzXaUgpJoylY0h1ZK40s+SHmQhxhTvOlSR99ifffwj0qfW7aT15WNX
-	 DdEVIHWDl3Zsxug590AmiPU1eqpJmVsfT6BZxqFI38x2l/7TXSjSxnpP1/P3S/tgI0
-	 uWXy0IaCAeHYLSMAGJIKrgYDEIx1Jc0foOX+uN78bPmdO09b3fHs95aYrHkXzAqA1K
-	 9L0QE0na9mxfg==
-Message-ID: <sashiko-outbox-275227@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/2] ASoC: dt-bindings: ti,tas2781: Add TAS8501
- compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shenghao Ding" <shenghao-ding@ti.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217122644.2009-1-shenghao-ding@ti.com>
-References: <20261217122644.2009-1-shenghao-ding@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z/LSmeZh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 87EB61A1AF5;
+	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 48A30604ED;
+	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB1E3103C111F;
+	Thu, 17 Dec 2026 13:32:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797510742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
+	b=z/LSmeZhBCd5woGkks6yhss8NpfFtrtHNOrd4w79M6zTCJ9HmMiXCt90OeWP15JDjH8saO
+	3FV6x6DffL/1cxnzI68T37Znld0GuNNNg+HUeUO2KCvoEOMC/hvkKK8Nwb7aUkfS2hQ+Xk
+	mPaTKps0Cc/IHARt7tuHgsauC1TWsvZwaInB/7gsfeKuPxjmRhXZYmoFcfDuh97sabMI14
+	dw7UbU7atHp9QwmQ3Ul/2b+0QEixUgTKawsrVxUGwgpLmFoenOokxjNTXrf2lrVPpci7tS
+	KnbXXixkIRdzRW6L9QbM287MCz5Q6zAXFZ5pt/lqTc2twf2JEqSoUcYwge4yQg==
+Date: Thu, 17 Dec 2026 13:32:17 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
+ Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
+ Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 3/4] ASoC: dt-bindings: audio-iio-aux: Add
+ gain-ranges property
+Message-ID: <20261217133217.7f541f70@bootlin.com>
+In-Reply-To: <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+	<c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,61 +77,88 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:32:12 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: tas2781: contains on ti,tas2781 breaks sibling
-  reg validation
---
+On Wed, 16 Dec 2026 17:06:09 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-commit 1fb1cf7bd6c28d324cda18610c586483a10c658d
-Author: Shenghao Ding <shenghao-ding@ti.com>
+> IIO raw values alone do not describe the gain of the audio circuitry
+> controlled by each channel.
+> 
+> Add an optional gain-ranges property describing a mapping shared by
+> all channels, using signed raw values and gains in hundredths of a dB.
+> 
+> Document range ordering, initial values and the restriction on
+> combining gain ranges with channel inversion. Add an example.
+> 
+> This is based on similar work done on simple-amplifier, see
+> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
+> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
+> gpio-audio-amp: Add support for gain-ranges")
+> 
+> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> ---
+>  .../bindings/sound/audio-iio-aux.yaml         | 35 +++++++++++++++++++
+>  1 file changed, 35 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> index d3cc1ea4a175..91e645056592 100644
+> --- a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> +++ b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
+> @@ -46,6 +46,34 @@ properties:
+>                 minimum (resp maximum) sound control value correspond to the
+>                 minimum (resp maximum) IIO channel raw value.
+>  
+> +  gain-ranges:
+> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
+> +    description: |
+> +      Gain mapping shared by all IIO channels. Each range contains the first
 
-ASoC: dt-bindings: ti,tas2781: Add TAS8501 compatible
+gain_ranges should be set per IIO channels and not shared by all IIO channels.
 
-This commit adds the ti,tas8501 compatible to the TAS2781 binding and
-updates the TAS2781 allOf conditional to also apply its reg range to
-TAS8501.
+Each channel is independant of the others and the hardware design involved for
+in the conversion from IIO raw values to dB are specific to each channel.
 
-> diff --git a/Documentation/devicetree/bindings/sound/ti,tas2781.yaml b/Do=
-cumentation/devicetree/bindings/sound/ti,tas2781.yaml
-> index 50c7792b24f81..00282d7c493bd 100644
-> --- a/Documentation/devicetree/bindings/sound/ti,tas2781.yaml
-> +++ b/Documentation/devicetree/bindings/sound/ti,tas2781.yaml
+> +      and last points as pairs of signed IIO raw values and gains in 0.01 dB.
+> +      The gain varies linearly in dB between the endpoints, with one control
+> +      value per raw value. Endpoints may be given in either order; ranges are
+> +      exposed in increasing gain order.
+> +
+> +      Ranges may be contiguous or have holes between them. The first and last
+> +      points of a range may be identical, in which case the range contains a
+> +      single point.
+> +
+> +      Gain ranges must not overlap. The endpoints must be within every
+> +      channel's raw limits. When reading a raw value covered by multiple
+> +      ranges, the first range in increasing gain order is used.
+> +      The first raw value in this property is used as the initial value for
+> +      each channel. When this property is present, snd-control-invert-range
+> +      must not enable inversion on any channel, since the gain mapping
+> +      already specifies the direction.
+> +    minItems: 1
+> +    items:
+> +      items:
+> +        - description: IIO raw value of the first point
+> +        - description: Gain in 0.01 dB of the first point
+> +        - description: IIO raw value of the last point
+> +        - description: Gain in 0.01 dB of the last point
+> +
+>  required:
+>    - compatible
+>    - io-channels
+> @@ -62,3 +90,10 @@ examples:
+>          /* Invert CH1 and CH2 */
+>          snd-control-invert-range = <0 1 1 0>;
+>      };
+> +  - |
+> +    iio-aux {
+> +        compatible = "audio-iio-aux";
+> +        io-channels = <&iio 0>, <&iio 1>;
+> +        io-channel-names = "CH0", "CH1";
+> +        gain-ranges = <0 (-600) 3 0>, <7 600 4 300>;
+> +    };
 
-[ ... ]
-
-> @@ -219,7 +223,10 @@ allOf:
->    - if:
->        properties:
->          compatible:
-> -          const: ti,tas2781
-> +          contains:
-> +            enum:
-> +              - ti,tas2781
-> +              - ti,tas8501
->      then:
->        properties:
->          reg:
-
-[Severity: Medium]
-Does using contains with ti,tas2781 here enforce the 0x38-0x3f reg
-constraint on every other device in this binding?
-
-Every non-TAS2781 compatible in this schema lists ti,tas2781 as its
-fallback string, so contains matches them all and applies the 0x38-0x3f
-range alongside their own disjoint reg ranges.
-
-This reverts commit 87dd248876d1 ("ASoC: dt-bindings: Fix TAS2563
-address constraints") and breaks dtbs_check on existing boards such as
-arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku4.dts, which uses
-compatible =3D "ti,tas2563", "ti,tas2781" with reg =3D <0x4f>, <0x4c>.
-
-Matching either exact const: ti,tas2781 or contains: const: ti,tas8501
-(for example via oneOf under compatible, or separate if/then blocks)
-avoids matching sibling fallbacks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217122644.2009=
--1-shenghao-ding@ti.com?part=3D1
+Best regards,
+Hervé
