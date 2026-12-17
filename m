@@ -1,57 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500240;
-	b=MAdrlVQ9PQu7CL8eEGIn84Dwt4GLHTAQskerbo/VAl5ZNNLfumZ1Xb25fP44KosBMrDV
-	 auNeUUdLn78q0i5ArOuUaJlHU70U5GEpuUkMMMUN7hD8jQJyN58pNlofwsrPd7SrfviBS
-	 2j/Z+F366aNOdvs1Bj98vgtCMP7oeXfKgqWVd+eWFmeEHSoEUtqjjFrcDVpDg/T/FWi2Q
-	 hAP4fZw0C4L2mpcBVI1a/Ed+jU1qgEs16aKJYkwaC1v+Fp4UPy7caJbH3f5oE5Eq84thj
-	 DQ8LePm7Fzt5aJSRiDxefG2XNzRfeR4tZx+W2XpTIVvYQDd8RSvb8RqK50priogB9Nw==
+	t=1797500253;
+	b=I++3uS+/G/bSptZygka1vzQoJ7EU7B3Cr2IzPwA0L5YbgwsrAdrStwDO5bTpc3RRYjxi
+	 cVzV70ZvVDvPZMk7/dENwvxdRd92DX5ijERhjei8pST5O3xp0OC637utb+1dKs6c50UVy
+	 4qlwvIJ3j5E4IBFCVuKk24PaYf/yEddynmOMo3+/C02f0SscLGBBAGwE0OjXVlci2iD89
+	 kidNywMc/LvS9C0QAw2OEi1FcKaS3v1LwVmvb2SHPoWHlnpYChdwsHXrm/bBlvJM1Eakk
+	 PSHF2/4R9x/hXFkts6f9hwytsueJ9jthdpV34Qn36N+zI/Efi7Lf7HX1YRAMoZVgYhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500240;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Gg5cV/UkFtBNC33/nZXZy9ymyPrnHXR9sBMy5r4lBb8=;
-	b=dyYok+SEXK08Pu0kRf1tQGnSdE6y296tGgzLb5OBGbgU31IQ9wnhIfXAILgj0LpUYq3f
-	 85EwCFS27QuY6CztZIwfaa7lwX45P2mIAAYYNg2GM5wWM1EyQ4MXeZv5i4NLCNVRL2SUv
-	 4iLWFhJXnzh8NKcDwYToCTZUC92VjiiAcxvUdSGpNy7H9H+Lh5VoF1f1SJBkmV3RNrZwa
-	 1LsHYxblhHhbTaiZvF1QmHidKYWMzbl/q14D3etZoO8n0B0hkBAYGK/6UT9LjKwO1+1pl
-	 uUsbp3mlkavW+zKrT4t1Y9ZsvtO5YGX4ICglMI3aBegJyOY0yWS6nK4lYpz4zjOGkCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500253;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	b=k9dixBeCO0jofxlhYOTmarebyqzaR37+tOH00AX3iC6WbDyX3lUxBoMA0siaHWAlauUH
+	 4DoWfCKlWMeFoE5RmwzZ6AEjuwoWjtbaGmK7k2k+CwGGqoBzhS4P26bvxAVjz5QTUIQOu
+	 K9G/LvA6+0JENT7ItAX3xF/e9tvLCsfCs4aMnv85ynjseM1H85U9r3PXFQRqyQQ0feENY
+	 JT/W0riQdg+2r4BtIq9uxHofHgz1Il+/gTQpVikFB+pV2Ts6UiVY9dwDtPW0B7lQowlVW
+	 +tptFg4enBHqR+pFZqMGgoECPn14FK9zReXzVcof89vUjh0InmP8gN5xwboVyhTaTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovfrappc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBC4606A31D;
-	Thu, 17 Dec 2026 09:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082E606A31D;
+	Thu, 17 Dec 2026 09:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovfrappc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E157B1F00936;
-	Thu, 17 Dec 2026 09:37:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2861F00936;
+	Thu, 17 Dec 2026 09:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500240;
-	bh=Gg5cV/UkFtBNC33/nZXZy9ymyPrnHXR9sBMy5r4lBb8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OvfrappcWPr5eWEwUMvG/fyz2h4Wcf/ihlLb6KF9ZZIcNnRdwFusTYp45vQtuVBP6
-	 f7uKurL/aRqpvfpsYFsFOmTtNZdVZ7rXgwnYgNVozuPW3d7DOckGhVayNx8f8Zu2Ii
-	 DnTX6QVt0f8xe7Xy7kuUKsrfdaEKwSF82nh2t1LuifurV7qtR4lkp5VuBojwS3hsDz
-	 ucsx9Fl3L4pEWCkEkWNsMCJMFAepgSyaCcNBZQka/2EIds0NggVJzSSsNsqM+O2I9/
-	 /sedfQJrWfwzOKLjaLMe6Z9IfLU6VNIe9OtBWijiosqDwVsArYov91MUwgp5W1BtkS
-	 g/MOrd2Wwfzmg==
-Message-ID: <sashiko-outbox-274901@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/15] ASoC: qcom: sc8280xp: detach the DP jacks on
- exit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-3-e7923adc2ccc@linaro.org>
-References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
- <20261217-topic-sm8650-lpass-cpu-fixes-v2-3-e7923adc2ccc@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797500252;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cHlZ8TfPqtbUkweNFYv6Zn8zW6XJRox3dRUMn5AR1AilpSN/lHa3Mc+l1ZfV7zv3W
+	 PMLtI9IlRdG5Qqzzk7g7j8IeavfKKBYD8ZupeNabsRnJmFpRf2gCTlDsAlvF0elof4
+	 Nlbz52YnJLHiB7GPJ8iD2UT+xUh1DVB8duVejv3ktKJqzj7+AONB++cKOLsZwHUXPf
+	 km4ISYO2Vl71AV0OGneBiW2UBFGdU3aN53mTQMlBXgB+RjV+cJtL8PosZTRuCIcADm
+	 ZGUzD/+1UnXMzGbrUaweL/3CFyhzf4go96i10KKHgQ3u6gGqErhraPOfoJSTYHVr5u
+	 rXTr3kC8eDO4w==
+Date: Thu, 17 Dec 2026 11:37:27 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
+Message-ID: <20261217093727.GO32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <2026121743-estimator-selected-a209@gregkh>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,51 +82,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:37:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121743-estimator-selected-a209@gregkh>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: qcom: qcom_snd_dp_jack_cleanup() duplicates headset
-  cleanup helper
---
+On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> > This is subset of the fixes collected and two changes
+> > during development of driver trust functionality in
+> > driver core [1].
+> 
+> Ok, I took 13 of these patches:
+> 
+> f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+> 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+> ddd257237420 USB: Add helpers to release unpublished interface claims
+> 63d12322789a USB: Pin modules for unregistered interface claims
+> caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+> 7f4755776330 USB: Reject claims after interface registration failure
+> b7dcea1144fc USB: Release interface claims according to binding state
+> 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+> aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+> b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+> 7dc5d8849a38 USB: Lock interfaces during manual driver binding
+> f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+> fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
+> 
+> into my usb-testing branch for now.  Given the lateness of the
+> development cycle, odds are a tagged branch isn't needed, let's just get
+> these into 7.5-rc1 and then you can build the rest of the work on top of
+> that (and take the remaining patches through the driver core tree then.)
 
-commit 9f902bb938f581746d30ca5cee7b9e2fcada5ed7
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Thanks, Greg.
 
-ASoC: qcom: sc8280xp: detach the DP jacks on exit
+Could you please consider taking these two patches as well?
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
 
-This commit adds qcom_snd_dp_jack_cleanup() to detach the jack from
-codec components and calls it from sc8280xp_snd_exit() for DisplayPort
-links.
+It will allow me to send phy (for netdev CI) and input patches separately
+in next cycle.
 
-> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
-> index 79f5f34e87e68..aafe12981cced 100644
-> --- a/sound/soc/qcom/common.c
-> +++ b/sound/soc/qcom/common.c
-> @@ -563,5 +563,15 @@ int qcom_snd_dp_jack_setup(struct snd_soc_pcm_runtim=
-e *rtd,
->  }
->  EXPORT_SYMBOL_GPL(qcom_snd_dp_jack_setup);
-> =20
-> +void qcom_snd_dp_jack_cleanup(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct snd_soc_dai *codec_dai;
-> +	int i;
-> +
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai)
-> +		snd_soc_component_set_jack(codec_dai->component, NULL, NULL);
-> +}
-> +EXPORT_SYMBOL_GPL(qcom_snd_dp_jack_cleanup);
+Thanks
 
-[Severity: Low]
-Does qcom_snd_dp_jack_cleanup() need to duplicate
-qcom_snd_headset_jack_cleanup() and export a second identical symbol?
-
-qcom_snd_headset_jack_cleanup() in the same file has the exact same
-signature and body, and qcom_snd_wcd_jack_cleanup() already delegates to
-it.  Reusing a single shared helper (such as qcom_snd_jack_cleanup())
-would avoid the duplicate implementation and export.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
-50-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org?part=3D3
+> 
+> thanks,
+> 
+> greg k-h
