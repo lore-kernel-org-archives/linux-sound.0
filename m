@@ -1,127 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797518669;
-	b=x5RsT7sfyaI8HJi0kmOiTViM5Z8ndxKkkrd0c4+I6bP0GywFNxGyrifgVv75vE/zQz4Z
-	 7+wRFmvANykg/CRv2KuqncY/k3IAhaH+ZCEaa9oMRwT86soKsM/5nXYFI43IhdlCcdtjY
-	 mcH5mArB5gkTlAYyH1siHto6OrWg3xSZhmSy92fVaCCIenW44wYPxZe1qUwaMsHFfl5TQ
-	 lHxD1m8pXNutKemYK/Dk0ZC7VEwDYqdAWIBvvVRq5tKQ/MKKKA+1Bj4/CxkEZk+ybzI8D
-	 Zn7eCje+TXwh7t6XowjdJkcJFKlLPN/sNhvgY3ldxxUXdLFQwD/xRPw0Z7tj/9J4Fww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518669;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Reason;
-	bh=00XZYrnTJTgGA4vSG/IF537Io9sTzmzAfD6KfiE5BO8=;
-	b=EKXNU0irfo7hj1vPc14pYaB67loZAnxjGjWWE/IVctvBw1Td+EbY3KhGYW01ZfyzY/NU
-	 ncNpe3Fx2RLQdm2+vuKidr/ow3FpPFXKtTiSKPgnLt6agopDEQ51J46jBW0s5x56qZmRw
-	 tN9nlDx1SCqA9wdIhIGnLUDQTQ6omRUi03DGcbfAtH3znheYThaKBY7n5St7bjtwuhmnX
-	 Pcp6a/1Z0/E0kYSHlbHcUWSyg8gLLQPNalOXo1B0bARJeInoHj8YaQWOt4AeohKyFV8nw
-	 tpELl7rDGb6/+TWJMIWXBf9InzHapfe14171E7sX2gXgRPobFLKKAKrv1dzSiCTLFPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=ekzMEoJa;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=sjs3aWgw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797518761;
+	b=Dfn7UnumgOpch0+UMxoOjecYLW451tCdm/dw/llrGV0Oj4BOcpiNBKqu8nN6f/L27aSZ
+	 E95TEsMVBXwUDxoP0ArqSvTbf0sDOVzxasirmLaStPrBkLYZqEBNeVs/FKAYCrdxt9WJ+
+	 K3GBrDQa0C6+AFWKfJ54IoicIEl0SIt1QjfFD8/Imy68WKvoqQPRBo28L/9tJNdPOkS4W
+	 u7Va/qTNAbz0XZKbSeZeXh/MaIh1H/u2t5vRwqsyN0cXuAXbz4oG3l46KViyfkCFeXsWC
+	 UmGuYTw/9zCXc4eAwoDKvEB3WxMeKPeB9Dtw7gEYP2KNi+WuOgSowRkLVHcNpENhJVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518761;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:Content-Language:From:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ql/XT+ZQap0w1rBYHyeS5DSjtDL+nQCvP9ajx2Cl5r8=;
+	b=j/N2japD69PY9QekK6AOIbkKzxTWvlUR5YFaEsLFkcr4+WaEF3FIYSTy6JyzuO10Bx3s
+	 /TwSwVJleH7cfCBo22hJMCrQTibOaR9NOtl4vzuDIKDHYkHvwLMXaKtxt1sZ59GWPTQWE
+	 3RSpXt+IrASNWq2Mf3sQ0ARti6MFbNbvPobSEuHSAQSOUUSdh+Ow004LNAXiVRjbjxWI8
+	 +2KHCLDFjtuO6fUxkOeVo6v4p67ltlsIXE+FlA8/ej2IxsrwCeEmYFFeol75hZ1rn7QWM
+	 3KJnmYJV3vQ/Lf8EZmaqaMOF7evVXRisJRhogp3mXQ5w7phD55V/ATfrFhU7osuYetQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mxM+rnjU;
+	arc=none smtp.remote-ip=95.215.58.190
+Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31873606A338;
-	Thu, 17 Dec 2026 14:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31873606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD683606A32E
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 14:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD683606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=ekzMEoJa;
-	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=sjs3aWgw
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHEFTDe4178205;
-	Thu, 17 Dec 2026 08:44:25 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=00XZYrnTJTgGA4vSG/
-	IF537Io9sTzmzAfD6KfiE5BO8=; b=ekzMEoJa9a5eplf2y4IeW7uRn5n25+BVH2
-	rfzUajGsmPBG/ajL4RnchnkhQLCWmyRjmluG6r04SPB8tZdJ8AoJoee7fh/hH0EA
-	5SX02yAMW5BmwNIwt15Dn4O7niupdnsyaQXLKHV7v02LkYAc6HpQZqjeL1I7Wimy
-	8zm1yuenJpHeJWNETI031LX6Ud/y3eBIOOKt9zvWOLCyfliOZvLruDcs0TYIMCd1
-	U7QuefVGJgyztYSuO1V+s1Yb+HAYjZa/TMbFG2NedBzlWnY4PcBK1hDcHXMxdCXH
-	BNGvEBPpOnB2SS3YG0tcO5j4vp0F5gDA8SIuNekVBNK01YCaSdIw==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11023106.outbound.protection.outlook.com [40.107.201.106])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jmg9sr5eg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:44:25 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SU1DsWNEqSE+++8V1ctiK7NIhhu6OgkhaRyPj0OHWNvuz/t2MK8A4+mzE0yEwuN4zrJCU0sMzHszcf4s66kgYBynAXeey6M92NIA6hirt7UQoXpfdQ/l1be1VPL5iK+hp4VhYpX2qU75o1Tlmh8Q1cQ3qdhweGocTFDCOP8tSqlT4KnKytUMa9Vm4VdlAfs4nLJyW+bdiKf5OvlfuaG6/hYOxO6fVbGQZc8xholo91ynJ51+jkhOwXJPAQgBUVJ0/xFFMX+jRS94CmxvfPuErZJPHMqVsIjvAJ1i7aZToMnXcMPyNrMqUC+ijDC9INKPma9fCIYez9slQ8GqHZkCow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=00XZYrnTJTgGA4vSG/IF537Io9sTzmzAfD6KfiE5BO8=;
- b=Rsf5McoGZhZwEpTFNCVtDWdeNf2bDjrqqHRyHbga3YdN6i/n7eT59/s/I9xlGbfoFaF4OxjPTpJnksRK/qbF3ScSUv5XFhOYKczd6wdjUE+JLkDNJdMaH+ZB7Zd19gSI3J2xG9jpemUu1BjtgeCOWVW1zJL9xJLV72MVkNwEtiKVcXKXd36khFYfTbcVv6rPT/U8WjZTQmNufndcVfhmsXiDZsVgCwLQldbozSgxqqACqUUXGDLN4nSNmO9FwZtRKexguOJAdTefxiblsvezcqjEGUU45GjJH+p0QcVqkwUVnkRXR/vdY82HTuQyVRxCyf7yXfNkotKL51Vd0ObNEg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=00XZYrnTJTgGA4vSG/IF537Io9sTzmzAfD6KfiE5BO8=;
- b=sjs3aWgwvOv9U3k0p9SBPGsfcg0nBlg44PQh72rY6TcuRs4IXCxaXn9QF4p33sedQuLFiM/PMjGgSikC8zeuOevjzbXB9CjhHlHWF1HdUsYh2RV7vM7zXFBVEnbCLPK6QYv8I447YgKBGszEl3ufng6kIfodExpkr2/KaANM7oA=
-Received: from SJ0PR03CA0182.namprd03.prod.outlook.com (2603:10b6:a03:2ef::7)
- by DS0PR19MB082489.namprd19.prod.outlook.com (2603:10b6:8:42b::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 14:44:22 +0000
-Received: from SJ1PEPF000026C6.namprd04.prod.outlook.com
- (2603:10b6:a03:2ef:cafe::41) by SJ0PR03CA0182.outlook.office365.com
- (2603:10b6:a03:2ef::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 14:44:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- SJ1PEPF000026C6.mail.protection.outlook.com (10.167.244.103) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Thu, 17 Dec 2026 14:44:21 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id AB5B5406547;
-	Thu, 17 Dec 2026 14:44:19 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 92343820273;
-	Thu, 17 Dec 2026 14:44:19 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:44:18 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>,
-        Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org,
-        patches@opensource.cirrus.com, mfd@lists.linux.dev
-Subject: Re: [PATCH v2] mfd: madera: Assert reset when requesting the reset
- GPIO
-Message-ID: <ayP1QiApCGk1ecvE@opensource.cirrus.com>
-References: <20261217-madera-reset-request-v2-1-2b008dbf9e46@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mxM+rnjU
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Jopp1TVwVHGj3+0ZsBRyxrAYzxn7Qme+LKrk+OoTkWQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797518758; v=1; x=1798123558;
+ b=mxM+rnjUHm++pI6FZiTt5P+3Lm8VU6ipyroRzBHYQ2VkAZHl0g+PEy9icnlnLlctoCQLUFbb
+ x8HpXjLSRpifnq7ZYQ/BiC2UqJOw7LAxoOhsUhqUZiY/rvKfQMqV/304Vyt3pztqrPeKJ1nvX9J
+ NUusn51Nz+Mutzw0gRvUfC4Y=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b3f28afe803ff963;
+	Thu, 17 Dec 2026 14:45:58 +0000
+X-Mizu-Trace-ID: b3f28afe803ff963
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3bc8f915-27ef-4cb9-99d5-cc2bc55bef8f@linux.dev>
+Date: Thu, 17 Dec 2026 14:22:14 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -131,73 +58,256 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-madera-reset-request-v2-1-2b008dbf9e46@gmail.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C6:EE_|DS0PR19MB082489:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7f70aaa0-f78e-4977-99f6-08df5c4c3c9d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|61400799027|36860700016|23010399003|376014|82310400026|18002099003|22082099003|16102099003|261102123227099003|10067099003|261022105027099003|261021121427099003|261026140227099003|261028144727099003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	XuwyMnYbK6yhgYT/Fyf+xtBeHdZdYeDQ7N5A+mM8U960Si5q18rxyyShi9dX3arS+dDiapJPQTlWD2JN5dBYmqUDcYPh5M5gF64Id33Uf7MZKEUa98FpuchUnLCzPkoqxG5oSfDBV3wugTzaNENDCxhEgCLNS7aq6G2fl1I0tWs0o2QldHGanfgGI2fo5J1IbP+JHEtYaWj035i+rHCgaARzshczUqVla0ynXqGlEe89pN2toUyuhsxZ0amn8WyAqzhrokpdt96x9N1u++JRdIRef79LKikdQ3f4OeVhrfAefj3kO8/NWUjy2b3Nwp2j/TaDlgo8MVi4oNYDNet/QGlt82uuX92l4/25KQrB0OTtnZ1C42/92ALFfAkZKtPlmFTRlkQtyh5yDb/IS50F6Bu9tu9PRIrWKg4F9+pTV9ooQ0MKROcPtU5tkMYVT3FvDkfcaYNOH8x16k0DakN56e7oT8KPZQnWoeAmMdBBGjf8Q8XY1gWNBNB06q9So0UcDMqIfh9Ip6D0XX+ZOQYVcGinHn7t78Tjhxlh8hI/dpkI40Xj5wU24krCdPMWct17yEN0xPCi1KwSBgrnJmbP4vXZWkkb07Llr+4+5yy5ilyJv0dKhILJ8rD15s/5ZCgaDpCBe/6BO3h0yeduiVDqoz/iNfdsuNxVtc6GSijDmx7IFpZmm9Ifdg/FQMYHLghY
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(61400799027)(36860700016)(23010399003)(376014)(82310400026)(18002099003)(22082099003)(16102099003)(261102123227099003)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	i2ACmafNHNWB/8kmwUgUE09dV/fl4mlh5ckil10DPfACWapqdGXXwO3n0uN5TEo/lqxMZLkEtGM+PIyk2mOmOMjpw4FfovzlDwg++Vh8byCklo1fUoBwEUZa15vKz3eFm8CwoLMTHKq1TafGYwNY8CACxddQ7BkO6RodiP6cw2i1Ko4LDKOL/mR4lbIpkgPklhelA/kgecph35okXpDvx6iyGN+u2MqybXfVMaHuFQHb9UEL88vRrJV/ubiwfRFwrDYAJI412lWwxpsNCDxz3fptdNoJwSRnSf8xNcU417hKKcio8+oY7gkQ5jKnII/kRobFGuZRZeiKyv/7H/FN9sJqaWNoG8zxJ2wP4Ch0zT45lGZa5V1qkQJPzQlG9y2+lpqs1xCA4K6Ujrc2v7bRO3qAz6bqaC4PQ4eUxTAbcj9iGwTvOVnCG6UfqO9eWHdS
-X-Exchange-RoutingPolicyChecked:
-	WIikEeXwwUtSIAG+tybvpnBuAxPzoth3ekKDrmQdtN1Vwo9AtPqLbhNoytAoiS3F9QlYLr64YtRDNkwuhQczakwKCZWzLk4VE8bd3dEFYp9JAjR9ZHKJFNp/uM/Cyj9IZNbWkpAjlxmQqigPDNop5yQJrtFS9hzd16IDp/K1iaZ5zgEENWmskT/wGuYEJJk3fAuPGQez2aRIIy350dH4rqQ3f3pz64QlMxITlLfuz4JFElFLtsg91kgdEgQ0gfKV6PsAlAMcWEnVeFlZpq7D13Oc2VJoHI3+eKg6rxLexU9HhNCU8tFtZ3AqxKOqazKPrxBkl86JuEuAsA22dY6eeA==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:44:21.0944
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7f70aaa0-f78e-4977-99f6-08df5c4c3c9d
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-SJ1PEPF000026C6.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR19MB082489
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX+GbkGAhsZfvq
- MiEQl+7U0g819g1kCQjMgaz7hzDw8PFNb6PiEgvMcpZ574bu3lCk/7SY0KgO1SUPfuQk2tkMZKY
- EQSBDGi+zmkP3gfuXMLVhClIs05aops=
-X-Authority-Analysis: v=2.4 cv=T7UZ3PKQ c=1 sm=1 tr=0 ts=6b23f549 cx=c_pps
- a=wV8XywpTpdN/D77wxJdELw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=pGLkceISAAAA:8 a=w1d2syhTAAAA:8 a=CpN0bFbLMMI2-2EFPbUA:9 a=CjuIK1q_8ugA:10
- a=ZXulRonScM0A:10
-X-Proofpoint-GUID: sJXUhuh62SYdXWpsF24nWhL9mN8hL8MP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX1DXmTBIsHeNv
- 0qfUDNKtLg10MIGjxaNOnpPC13XWHv3lFcvsLvxlCC6ncHyXE+aQaBMSOemZDmz7BD5XfU4hQG/
- SQ4s4BNw4nlf4nv2AZhIUDY2pgv1vW82ZM3DI7LYP7KnQGCKUVxKmpFpaCTMQ+Tja3Kwi3I3PJf
- TQquKG/opSMoUZljIz5Shdi6gX+Q7xAZwDaYFIL7mknZCuNDLDcS94/fsW9s7lWT4n6ybbrtAXy
- jx1qDnkiYIdGMjsKSltjFP7dejoCtKkMenredP638jOUiVLdo9XmaBdSvjGS5zHUUwdbYxiJZt5
- 5mUFdDxLlWZnpDOgRZ8S5TuoxuDEh6WP3JMJ1JyVltBMEK5PgqvoFS3eDU8lAkA2UeQWJUJBjEE
- YJ4RXv6/74JW3WDKfDrvFwx9l8ptcAthfVS47TBH2cpIy1JSnMfx225PpGqf1J3Vi7gYJobLiL0
- aeoBqvfbA5uC4gVC5BA==
-X-Proofpoint-ORIG-GUID: sJXUhuh62SYdXWpsF24nWhL9mN8hL8MP
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
+ driver
+To: =?UTF-8?B?VHJldm9yIFd1ICjlkLPmlofoia8p?= <Trevor.Wu@mediatek.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ =?UTF-8?B?V2VpeWkgSHNpZWggKOisnee2reavhSk=?= <Weiyi.Hsieh@mediatek.com>,
+ David Cemin <dcemin@nvidia.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 09:40:33AM -0300, Fabricio Akio wrote:
-> The reset GPIO is set by raw value, low asserting reset, and the probe
-> releases it after turning on the chip's core supplies. It is requested
-> as GPIOD_OUT_LOW, a logical value, though, which drives it high when the
-> device tree flags it GPIO_ACTIVE_LOW, so the chip is powered up with its
-> reset released.
+
+> Thank you for your review. Please find my inline responses. This is our
+> first time submitting the SoundWire manager driver, so any suggestions for
+> structural revisions would be appreciated. 
+
+Happy to help. I must be the only fossil left from the initial SoundWire
+contribution :-)
+
+>>> The manager is based on the Cadence SoundWire IP, and its master
+>>> control
+>>> port registers largely follow the Cadence layout. This driver still
+>>> does
+>>> not use cadence_master.c, because the control flow verified on this SoC
+>>> differs from what that code provides to its existing users. The flow in
+>>> cadence_master.c might work on this SoC as well, but checking every
+>>> aspect
+>>> of it here would take significant effort. Supporting the verified flow
+>>> in
+>>> cadence_master.c would need many new options in shared code that I
+>>> cannot
+>>> test with its other users. Keeping the IP control in a separate file
+>>> avoids
+>>> disrupting them, and also makes it easier to follow any future
+>>> customization of the IP by MediaTek.
+>> I must admit I find a number of directions controversial, specifically
+>> this suggestion to fork and re-implement the Cadence IP support.
+>>
+>> It's possible that it's the right decision in the end, but you'll have
+>> to explain why with technical details. It wouldn't hurt e.g. to describe
+>> what parts of the IP are used differently. IIRC the Cadence IP has been
+>> around since 2015 and it's rather small. I find it surprising that you'd
+>> find ways to use it in completely incompatible ways requiring
+>> duplication of everything.
+>>
+>> One difference that I see in patch 2 is the use of polling for commands
+>> v. an interrupt. That's a valid use of the IP, but I don't see this as a
+>> good-enough reason to introduce a different module that uses the same
+>> register layout, the same MIPI DisCo properties, the same concept of
+>> ports and PDIs.
+>>
 > 
-> Request the GPIO as is, then make it an output driving the line low
-> whatever its polarity.
+> Initially, we did not process commands using FIFO and only verified the
+> polling flow. We also enabled the wakeup interrupt, which was masked and
+> blocked wake in cadence_master.c. These are the primary differences I
+> identified at the beginning.
 > 
-> Fixes: 16b27467f46c ("mfd: madera: Add common support for Cirrus Logic Madera codecs")
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
+> Notably, we had never verified the interrupt flow before. As I mentioned in
+> the cover letter, the flow in cadence_master.c is potentially acceptable
+> for us, but it requires more time to evaluate its feasibility.
+> Consequently, I decided to take a shortcut for bring-up and create another
+> file for MediaTek's usage.
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+I believe it'd be in everyone's interest to identify differences and
+make the behavior configurable. You could e.g. have a flag passed to the
+Cadence IP that specifically enables wake interrupts, message
+interrupts, etc.
 
-Thanks,
-Charles
+> As you mentioned, there will be two modules that utilize the same register
+> layout. If you strongly disagree with the partition, we can evaluate
+> whether to adopt the existing cadence_master flow instead or determine if
+> we can fork the existing function to ensure that we can replace the same
+> register control in the MediaTek driver with APIs defined in
+> cadence_master.c. After completing either action, there will be no cadence
+> layout shown in the MediaTek driver.
+
+I think at the very least we should keep the register definitions common
+in the header file. That's the minimum bar for me. Then a set of helpers
+such as read/write, etc.
+
+>> At the same time, the calculation of block offsets and bandwidth
+>> allocation isn't dependent on the Cadence IP, that should be indeed part
+>> of a Mediatek-only module - just like Intel did.
+>>
+> 
+> Currently, there is no significant difference in introducing the necessity
+> of implementing the MediaTek private allocation method. We are using
+> generic_bandwidth_allocation.c and a post-fix to meet our requirements.
+
+ok, good to know.
+
+>> An additional comment beyond the code partitioning/reuse open is "how is
+>> this IP connected to the rest of the system"?
+>>
+>> - Patch 11 introduces a stand-alone _HID ACPI device, that's something
+>> we haven't seen so far. I see this as raising interesting suspend-resume
+>> problems if there's no parent-child relationship with the rest of the
+>> audio subsystem. I didn't see any mention of suspend-resume btw, which
+>> is probably 90% of the job for a controller driver...
+>>
+> 
+> We are revising the suspend/resume flow to incorporate support for clock
+> stop mode. Additionally, the power/clock control method is still under
+> investigation. This is why you do not see the suspend/resume control in the
+> series. The suspend/resume flow will be managed by the PM ops in the
+> SoundWire controller driver.
+> 
+>> - In addition, it wouldn't hurt to describe how data will flow from the
+>> audio subsystem to the PDIs and data ports. The Cadence IP was
+>> deliberately designed to allow for all sorts of connections, be they
+>> DMAs, FIFOs, you name it. I see a description of data ports as PGAs, a
+>> demux to reach PDIs, but nothing about the host-facing connections.
+>> Somehow there's got to be a DAPM graph continuity with some elements of
+>> this IP tied to FEs, BEs and DAIs, no?
+>>
+> 
+> The connections are established within the machine driver, with PDI
+> connecting to the interconnection like other MediaTek I/O interfaces. I
+> have included an ascii-art style diagram and additional details at the end
+> of the email.
+> 
+>> And before you say "this is all addressed in the other patchset", I did
+>> look at those additional 15 patches and found *another* ACPI NVDA9022
+>> _HID, and yet another platform device for the machine driver. So 3
+>> platform devices and still no power management?
+>>
+> 
+> As I mentioned above, discussions regarding mtcmos and clock control flow
+> are still ongoing. As a result, no power management features have been
+> introduced in either series.
+> 
+>> Can I please ask that you show with ascii-art or simple text how the
+>> various parts are connected? Also a tentative plan on if/when power
+>> management would be introduced would help review. Thanks!
+>>
+> The power management reworking is expected to be completed within one
+> month, making it ready in Q1 2027. Consequently, power management is
+> scheduled to be sent after the base series is merged and the mtcmos/clock
+> control flow is finalized; it will be sent in H1 2027.
+
+I understand this is still a works-in-progress and I can't blame you for
+sharing the power management details at a later time - we did exactly
+the same thing back in the day for Intel.
+
+What I was asking is more a description of how those platform devices
+interact, when then are created/registered, etc. The main question I
+have is how the machine driver is probed and which components are
+provided by which platform driver. A simple ascii-art such as the one
+below would be enough, not asking for a wikipedia entry.
+
+> The following details how ASoC routes are constructed. I hope this
+> information is helpful for your review.
+
+it's very useful indeed, thanks for sharing the details. See additional
+questions below.
+
+> The simple DAPM graph for the existing MediaTek driver, excluding
+> SoundWire, is constructed as follows.
+> 
+>  FE                                  BE            Codec
+>         +-- Interconnect ---+
+>         |                   |
+> +---+   |  +---+     +---+  |   +-- ETDM --+   +-- Codec -+
+> |DLy|----->|Ixx|---->|Oxx|----->|          |-->|          |
+> +---+   |  +---+     +---+  |   |          |   |          |
+>         |                   |   |          |   |          |
+>         |                   |   |          |   |          |
+> +---+   |  +---+     +---+  |   |          |   |          |
+> |ULy|<-----|Oxx|<----|Ixx|<-----|          |<--|          |
+> +---+   |  +---+     +---+  |   +----------+   +----------+
+>         | Switch per pair   |
+>         +-------------------+
+> 
+> 
+> The DAPM graph that introduces SoundWire support is similar to the other
+> existing drivers, as shown below.
+> 
+>  FE                                      BE                   Codec
+>         +-- Interconnect ---+   +-- SoundWire mgr --+   +---SDW codecs---+
+>         |                   |   |                   |   |                |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+> |DLx|----->|Ixx|---->|Oxx|-------->|PDIx|---->|DPx|------->|DPx|         |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+>         |                   |   |                   |   |                |
+>         |                   |   |                   |   |                |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+> |ULx|<-----|Oxx|<----|Ixx|<--------|PDIy|<----|DPy|<-------|DPy|         |
+> +---+   |  +---+     +---+  |   |  +----+     +---+ |   |  +---+         |
+>         | Switch per pair   |   |                   |   | Amps/jacks/mics|
+>         +-------------------+   +-------------------+   +----------------+
+> 
+
+That's very useful and should be kept in the patch documentation.
+
+> The SoundWire manager's ASoC component models the PDI-to-DP routing. 
+> For PDI2–PDI6 (playback) the route is PDIn -> PDIn Demux -> DPx. 
+> For PDI7–PDI15 (capture) it is DPx -> PDIn Mux -> PDIn. 
+> A PDI is connected to at most one DP. The component then adds DPx ->
+> SDWn_PlaybackM and SDWn_CaptureM -> DPx for each DAI.
+> BRA support is not included in this series, so the BRA PDIs have no DP
+> routing. Only their AFE-side widgets and routes are present.
+
+Ah this is useful and should be added to the patch documentation. In the
+Intel implementation, the PDIs are just an interface for DMAs. The
+mux/demux isn't used at all - I don't recall exactly why.
+
+IIRC the PDI concept was introduced so that the same content could be
+split on different ports, or conversely to merge data provided by
+different microphones. In the end it didn't quite work when peripherals
+were located on different links so we moved the mux/demux to a higher
+level in the Intel DSP.
+
+I don't have any objections if you chose a different path supported by
+the IP. What I find surprising though is that each PDI is mapped to "at
+most one DP". What's the point of introducing a mux/demux control then?
+Or did you mean "at least one"?
+
+> Which AFE interconnect I/O port a PDI uses is SoC integration detail, so
+> those routes (for example O150 -> PDI2, PDI7 -> I168) are in the machine
+> driver. 
+> The I/O port widgets, the ‘Oxxx Iyyy Switch mixers’ and the FE-to-port
+> routes are on the ASoC side, as in the existing MediaTek drivers.
+
+You lost me here. Is the Ixx-Oxx connection hard-coded (which is how I
+interpret the 'SoC integration detail' wording) or configurable by
+users? In the latter case, would there be a default?
+
+I remember in the Baytrail timeframe we relied on such switches and
+always had 'no route' error messages when users didn't provide settings
+for ALSA controls.
+
+> The machine driver builds the BE links, and their codec mapping uses the
+> common soc_sdw_utils helpers, as Intel sof_sdw does.
+
+ok
+
+> User space selects the route by setting the ‘Oxxx Iyyy Switch’ controls and
+> the PDI demux/mux select. When an FE opens, DPCM walks the DAPM graph from
+> the FE DAI and connects the BE DAI that the enabled routes reach.
+
+I think that statement answers to my question on the Oxxx Ixxx switches,
+but still not clear on PDI mux/demux.
+
+
+
