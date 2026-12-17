@@ -1,83 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500424;
-	b=mVla70BCDxLSfm0GYX9Fih6Zg3HCqLId6krJIi3sYTyU5nMzpax4R9naz3njjiYZt32E
-	 ChMlLvJhsXkxVDUIiDDmiwI4XdWIzBCH4ysFxzSbp++27bLn5s6IpES3WMLIVUUuIL/oB
-	 3a36t/AyUu8Fm3NgKptdnxvQaP8FWIYMQc8xtjwA0Kdc4IKSJZ4BkyTEpNojnKZVPFzSY
-	 z4bQZ3yJIkBHpsMEDWpqFlypmkdQE8iyzGNqBxIFM/lmh0B+LQacB6lkfxxWT4tHTK67O
-	 dowD6ryTMifOFrPnkSfntKdOLOX5NMSgNrxeYMXJy+KYEIE6DcJ5Mn24ActjnXDFphA==
+	t=1797500580;
+	b=UjHOR1PMQFTgprj8j8LgFTFRlvy/RhhtJbTG5sdJrp46O6nhS1NaGtpXuFo15f+S5G5p
+	 mNsdOUDw4Zhgde+PTes1Yr1jSo7LjYYqYWcx7v+/akkjeNLLEnRck4nnK+d+1ra5NxQ8I
+	 KIOEn+G9BOoB2ShrEsYAYf0Bf2Wai4VIDsIG8yo3uiHobJ3p/XAaSFkpabF+X87RfkOD9
+	 uHy4gV1KpLEXej4zYKvk84Y50mTHg5V4Qu8QAWQV8h3mWLsxNIfwI+kOAjpduG8I0UUyM
+	 LjSU2Jtr+hk6Pm2Y/l+EFcqD3NT8PeUMbBH/gFoHOEUj52h9AMquUGxZlewRYnE397g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500424;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6+r0TBbbh9QSmwDOO+BUdlug2MqovRxRfeiFos3y5iM=;
-	b=4X6Nm3DHvTwVjEJyLJAlKbOtd0lcl3xrVUiXMKMnMv93KRaIJBUV/K+IuwEaA1HAhe3p
-	 2jD4acH2CSjAccCBgiS+zEFl4MtqVOGEGabvWoNZHCbz63iNZdu3kucXXO32QCLRjAkEU
-	 gfbnkk4QJaVtPXymBiLhI60qQgV7ARvO8kl0IUUpgGhbJvfH4TFLdXB7UW92AfGPoe7rn
-	 vGDVQajmD5CM0TPvYq4MStYyE4/rHFjEqWCwRnZBbwdttOxMJYxdNojVhMAtZuKzUsEZd
-	 LcUXKQ4Vv+TBrWISQK8u2D/OPVxj8zq+1aiAMWe1qSSyRHGiSDMu+wyTnWANqSzSEnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500580;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oYQps7GF19wgtmUFX4QoP41lkTRzYO3MFDizypgSFOQ=;
+	b=XHlBvZbcLptVvm5FtT/+C7YL5AB+0WteQQCmxaP0O5Ha/FxDOQ4ePntW7gEdffQoutxD
+	 2xZcnK8qIfKp2ljMWJutMw8lq3H1uk+dujhqJP4tSS8pr8ixB3Yk262FzzvqxRjMaR7TX
+	 BNh8JHNyq2DSNgIGOMaYmqqOQd/C2k9h2LQ0+FT9sjhKSVfgff4+Cj2SGa0smlC9IELnc
+	 8Y8Qix1eSb6z1CKsKpRrtppQS1rH0kO5sNx615CIqGrS8iAodTSVQAy2nALDM+7gpE++Y
+	 F7uSIIML/EZlYfyYDVLQwwD3MKMMB1BBr6aZXpxO7uLQpDwxRPnNfLtEoy+YjvwUkwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSn22ED5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCP8dmT5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3799606A31D;
-	Thu, 17 Dec 2026 09:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6293E606A31D;
+	Thu, 17 Dec 2026 09:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSn22ED5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112C01F01566;
-	Thu, 17 Dec 2026 09:40:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCP8dmT5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2831F00936;
+	Thu, 17 Dec 2026 09:42:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500424;
-	bh=6+r0TBbbh9QSmwDOO+BUdlug2MqovRxRfeiFos3y5iM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LSn22ED5OMmuOv5jrZ4NBXAARzyuELC6bUA1DK8BU+/iE3AQbQ/2uG74iduXMaFbv
-	 6PrGc7+wJ3tDGszX8Kq3vdZaPLHA4mJstruiRtcsoBAfEl6gMdiNTwmQLvVYePeM+n
-	 uPOquWewocdgnBlVxzNiu5Lkom3os0TIDWktd9FMfSBF+83ghT4KOrxInCuo+g2M36
-	 MIpiPlscY92M6E22q+bs76m91gNb7xcfMtokJf/vq8B+OhD6B+b+ubg9a8x0mNLWRl
-	 /pD3xYVyGYCA/s8AiCCJzcjSPWqNuPl+3XZE3rFTiB8OvpY85YoQ9jum7A0LYcRcaq
-	 5kRZbrWN9PFXw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xe7yG-0000000CoQs-37Qu;
-	Thu, 17 Dec 2026 10:40:20 +0100
-Date: Thu, 17 Dec 2026 10:40:20 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+	s=k20260515; t=1797500579;
+	bh=oYQps7GF19wgtmUFX4QoP41lkTRzYO3MFDizypgSFOQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bCP8dmT5QPUPjDbvQk+LPMV20o+CbMU6OOJ4ueK8oYpDNzg9+3eCVPdOUJVwbB1Z6
+	 hyiWfY+hLXEf5mFzihy/z/VqTICMIRhKt28icxX3Iu/0LDIWFWmHuCFuQiapubYeo+
+	 winKasyY7CCjK443+fy4NojrkRTkqZudgfZwPk2UsO6X6sOmc3IefzBsz0irO9QX22
+	 djtFxh6FQz389XXwkZe9Bs3BNe2WPxIQslZFCQ4h1yvsXpDzpo7YUp5QowhqEkq39f
+	 KKGA54dXi9BN9jK3zfHJR873fXJVr45JZ0vZiF80fvFUepdqoI9KOTbeyjMO2lso0Z
+	 HlaVD/8uVV3Vw==
+Message-ID: <sashiko-outbox-274912@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 12/15] ASoC: qcom: lpass-platform: fix the interrupt
+ handlers race with close
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-12-e7923adc2ccc@linaro.org>
+References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
+ <20261217-topic-sm8650-lpass-cpu-fixes-v2-12-e7923adc2ccc@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -87,28 +61,133 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+Date: Thu, 17 Dec 2026 09:42:59 +0000
 
-On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> The USB-serial core allocates each USB driver on behalf of its serial
-> module, which deregisters and frees it during module exit. Registering
-> through usb_register() instead identifies the USB-serial core as its
-> owner, so a module reference does not retain the driver's allocation.
-> 
-> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> Keep the module name separate from the USB driver name so built-in drivers
-> also link to the correct module.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: missing release/acquire ordering when publishing
+  substream in open()
+- [Low] ASoC: qcom: inaccurate Fixes tag c5c8635a0471 in commit message
+- [Low] ASoC: qcom: regmap_read() errno stored in irqreturn_t rv in CDC
+  DMA IRQs
+--
 
-I'd still prefer a mention somewhere that this is not an issue today as
-nothing takes a reference to the usb driver owner currently.
- 
-> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+commit c675db0d2d502898719f90535228d450de9c1501
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-But since Greg has already picked these and the change itself is fine:
+> ASoC: qcom: lpass-platform: fix the interrupt handlers race with close
+>
+> The DMA interrupt handlers read the substream pointer twice without any
+> locking while lpass_platform_pcmops_close() clears it, and nothing waits
+> for a running handler before the substream runtime is freed, so a late
+> period interrupt can pass a NULL substream or use a freed runtime.
+>
+> Load the substream once with READ_ONCE() in the core LPAIF, HDMI, RXTX,
+> VA and WSA interrupt handlers, only for the channels with a pending
+> interrupt, clear it with WRITE_ONCE() in close and wait for a running
+> handler with synchronize_irq() before releasing the DMA channel.
+>
+> Open also published the substream before the channel and the runtime
+> were initialized, and left it set when failing, so publish it with
+> WRITE_ONCE() once open succeeded.
+>
+> While at it, check the irqstat register read in the RXTX and VA
+> handlers like the other ones.
+>
+> Fixes: c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver")
+> Fixes: 7cb37b7bd0d3 ("ASoC: qcom: Add support for lpass hdmi driver")
+> Fixes: 7d7209557b67 ("ASoC: qcom: Add support for codec dma driver")
+> Fixes: e3d64d34720b ("ASoC: qcom: lpass: add support for optional WSA int=
+erface")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-250234@kernel.org
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Acked-by: Johan Hovold <johan@kernel.org>
+[Severity: Low]
+Commit c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver") did not
+have the per-channel substream[] array, the double-read in
+lpass_platform_lpaif_irq(), or the open/close substream slot handling.
+Those were introduced in 4f629e4b8705 ("ASoC: qcom: Add ability to handle
+interrupts per dma channel") and 022d00ee0b55 ("ASoC: lpass-platform: Fix
+broken pcm data usage").  Should the c5c8635a0471 Fixes: tag be replaced
+with:
+
+  Fixes: 4f629e4b8705 ("ASoC: qcom: Add ability to handle interrupts per dm=
+a channel")
+  Fixes: 022d00ee0b55 ("ASoC: lpass-platform: Fix broken pcm data usage")
+
+> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
+orm.c
+> index 7a264b0abf458..e77103702b925 100644
+> --- a/sound/soc/qcom/lpass-platform.c
+> +++ b/sound/soc/qcom/lpass-platform.c
+
+[ ... ]
+
+> @@ -376,6 +377,13 @@ static int lpass_platform_pcmops_open(struct snd_soc=
+_component *component,
+>  		return -EINVAL;
+>  	}
+> =20
+> +	/*
+> +	 * Publish the substream to the interrupt handlers only once the
+> +	 * channel and the runtime are initialized.
+> +	 */
+> +	if (slot)
+> +		WRITE_ONCE(*slot, substream);
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can a concurrent DMA interrupt handler observe the published substream
+pointer before the preceding runtime and channel initialization stores
+become visible?
+
+CPU0                                 CPU1
+lpass_platform_pcmops_open()
+  runtime->private_data =3D data;
+  data->dma_ch =3D dma_ch;
+  ...
+  WRITE_ONCE(*slot, substream);      lpass_platform_hdmiif_irq()
+                                       substream =3D READ_ONCE(...);
+                                       lpass_dma_interrupt_handler(...)
+                                         ... <-- stale or NULL runtime
+
+On weakly-ordered ARM/ARM64 CPUs, WRITE_ONCE() does not order the prior
+stores to substream->runtime, runtime->private_data, and data->dma_ch
+before *slot becomes visible.  On a shared IRQ line (such as
+LPAIF_IRQ_HDMI_METADONE in lpass_platform_hdmiif_irq(), or an uncleared
+status bit while another channel is active), a handler reading the slot
+with READ_ONCE() can pass substream to lpass_dma_interrupt_handler() and
+dereference uninitialized runtime state.
+
+Using smp_store_release(slot, substream) here paired with
+smp_load_acquire() in the five interrupt handlers would order the
+initialization stores before publication.
+
+[ ... ]
+
+> @@ -1254,16 +1281,25 @@ static irqreturn_t lpass_platform_rxtxif_irq(int =
+irq, void *data)
+> =20
+>  	rv =3D regmap_read(drvdata->rxtx_lpaif_map,
+>  			LPAIF_RXTX_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
+> +	if (rv) {
+> +		pr_err("error reading from rxtx irqstat reg: %d\n", rv);
+> +		return IRQ_NONE;
+> +	}
+
+[Severity: Low]
+Should regmap_read() store its return value in an int rather than
+irqreturn_t rv?
+
+regmap_read() returns a signed int errno, whereas rv is typed as
+irqreturn_t (an enum with values 0..2) in lpass_platform_rxtxif_irq(),
+lpass_platform_vaif_irq(), and the existing lpass_platform_wsaif_irq().
+Using a separate int variable for regmap_read() avoids storing negative
+error codes in enum irqreturn and passing it to %d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
+50-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org?part=3D12
