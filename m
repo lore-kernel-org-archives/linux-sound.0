@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509630;
-	b=xQCm/224yAouKeMn93gi6iGO9rk/HRK4/yYfLZK8QuQwKG7U76x2izix3WP1Qpdd0XAO
-	 bkg4rhk6syvlCRYi0Eq6kBNtjBx+/KnNVQP+yIcmmIMoT/363tC3AFlSmgYnPNuzQgkiB
-	 oAJViVqZUVrNG30fUQcH+0qKjV/oGrG61bMZkc2+4x0Xf3iNeRm2pGhl6V0zolobMNmYd
-	 SMv8ToTxl2CYXQm2HIsHkJoHTP/at2eZUcPA1bgqyH8+LqID+4lceIyHCkpXXY9zzAMrp
-	 VtM/soa5HBA9Y56NvqBW2jRtZFrVeQlOBL+0BGjyjpmX5jvcd7EwYXVAA7swDWcVyWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509630;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=+3Fw0k0FEkk8OwJAaNUaqIcQDv5vd/ybiplLH7PE5bM=;
-	b=3yhAuXsXRm5vjS5XFWU/0Msysr+lLzqq4mhrtDUyOdy7zLYGCJzmThmZnXAUjV3A5pDn
-	 j04R6D1UBzWMU2OZfJwOo5VVG9v/+yjRtsAXoVl6lJ02fUdanNJsZVpE4Y5Ft7w+wAJ4M
-	 5xDdutKxw4M9/h4eRtfyGLIYKHp5VoDJIHH6MiULidXTAlcFBL3DsasfohoZO0ifkaYz+
-	 OMBVkysKdUBoWZmYUopAkdFO2UByz7QrhwxO3QOs9/9SDJTa4aYojcFIAKPnojM07jhiq
-	 xPjc6mTr8XXp1MfBJbhlC4Z0NG3cjLPVsijvkPBoZWxivkHsXIk4Xj1/o3GeNesrVGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0nYo8uWi;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510236;
+	b=gwz9b6d5kH2Ks5iTTTpJmJi4fEzMHOluTd0sJ5ULjDx2H/VLqt1iW6dG2f3MmWLJfUnU
+	 WpSs+hXhCp0ALYe089yDSSp7RG2QvPttyUllnck41ATtVz843+68gHpiL6O4pkcjvL8P4
+	 CKcAleV8qIWaXGYwXpTh4v8vfWCvpvo6qya+aXIXhnChdbEx5JodQYvrBBZRvJI814v2d
+	 QGVRqKcIr929qCnRofs8W3nryJfELQOq4DElqH4qJ49YxVSpjWje51hvIiehHjF2LxRTV
+	 rt+glwOD2IE+3mSFtlbchzzxLVxO8SKLTDiQo/zm48w6pYdbT6EUab9gP7lJYvmB89w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510236;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
+	b=2IhAVjrwIPSWktLWvoEzALL0gdJj1Di5ySKSMrDZS25J1/F2PC3d+6RHXPwoNMo3BQX6
+	 nmENbuPNkWEHmU9SLLEmod+oSSuRvQF+8r4VuXoLi4fPUlaUm6ZK3bdtrncqFB17dZm6y
+	 CFjHF8bPgJt6tyLXTSttPzuRMBLrV87Xxz8NNmKCmHAHTzDlZwKHO0ZsIPtQuscxhqWoJ
+	 Fw+7MWpQ1d5yPKk1rAkXfCNg/U8MXImcyHndfF7dD61l8nhZ7QEL2NSUYMeHfqOnuKsMY
+	 4fmehXolhZQx9zV0g/gPnMyCEDk+VHaqTT/lEgplgFkiRwirVF3Snrog7hJqoqOcG+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d+QnYLAD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011047.outbound.protection.outlook.com [52.101.52.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBADE606A334;
-	Thu, 17 Dec 2026 12:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBADE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11601606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 12:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11601606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0nYo8uWi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 34EF51A1AF5;
-	Thu, 17 Dec 2026 12:13:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EB2F4604ED;
-	Thu, 17 Dec 2026 12:13:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1FC7A103C1037;
-	Thu, 17 Dec 2026 13:13:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797509625; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+3Fw0k0FEkk8OwJAaNUaqIcQDv5vd/ybiplLH7PE5bM=;
-	b=0nYo8uWijZVGdT4Zc7xApvIpIeoQxoLixkdJt4DgqwJ6O5f0CTag9Ynxl1Dfd3hfpX5f+N
-	DpCFAa02dzPjdrbvSjFfyBUi/pkhPsL/mw+g0TZc5kUhIyDyICoF31LRg0PnhLweL+J/WL
-	DS/cQAO5gnysR8XyVbeLZn15Sg1RHLAjqawCpQ7sXhPEKKRoze8yYfB0e3OalKjjsHgeCe
-	8Zxix4+yWIw4042+DUj+PdLipxh8cpoFnqNABakRzT68EyhqnE0eMs5bP0ey4vo4nqvWZx
-	RK0GPhF6V1DydS7iapKkXIAWzrY+DmyF3TxdZrb60t9Vr/Nc0+nXTTBaPuxlDw==
-Date: Thu, 17 Dec 2026 13:13:40 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 1/4] ASoC: simple-amplifier: Extract reusable gain
- range helpers
-Message-ID: <20261217131340.25bf8f87@bootlin.com>
-In-Reply-To: <faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<faaff9c45a0df6bb5c900b25ddc6f9d8824477f5.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d+QnYLAD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=U5ZHVTCZZUAyXGopEe9dVENNwfTYvEnngiiBX6YAMB9sAGmUpANMFAs6tBXI8dLn8S805CN79zQYA6YrGA+n1Horn4IBJ6qoCBcnpVx0GZFrF8d1GkmT6CQBVCXeVYWsx7BIGPRmTSfM5SVzOPzwa/wQeYH2UqDD0A8/bg10f/IHyxBcRrpU1Qwl4mb7POPkSc6byj65HUIRpl5b10VFyG2ZKPfxx2QIeUxHLEsxwaQV03lz3T7Pqebs8OM3svQD3++T3OZUqT6Gbl0GmEJAqFuR8VxAJ1T9yKGw0myAiGLBUUYz3s/CnzPIdnPw466KiarmVWRGiUx7f7/AXAmC2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
+ b=tMjeOpgVJg/QLEJf2+8CSy2Yn2O33c5PQIYmQ5cPnbPmR4/Di82xpIGSRbJPMYeaL5DL/0LtlV4vmtqXtGN29lGaGs/QrsEy4yQlqILwVAyvSYVcMM6zeZqPd+Nl43Fr0dOTEHUV2Zw1f7vI/bnkPAai53hR/nozpQos/B+BAnPB2edIKF5Rzd7Lg9gWZJEQyjDv2kr+UIXHdKWyvB/Bxqv25cmwAfoIEKviApZjIpt9cSVCdEMSIzCPSWULrXn2DK9/NxAvB2FXAjgxwCn1PY+oNbO8OZgDXbEJz3BcTC76pA350xq8wKZOHoOIzC/tBBobdLsuE/EXjMXI4wYcwQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
+ b=d+QnYLADxzDBfD0CJyHjY3wI/UdmWLeIxHRFzG1EO5vCjRjpcMK2l7jSoVlXXiXwOKnUIsYY6ve5DR+WbQAKD9Yp0MliW73/taKc3VJWG2Z3wj6tW3kP+CvpKKXBPFxDbKFk080BIyRbjacAdODze2YNdSStAORDlz/HCASc6B0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by DM4PR12MB6472.namprd12.prod.outlook.com (2603:10b6:8:bc::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Thu, 17 Dec 2026 12:23:51 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 12:23:51 +0000
+Message-ID: <9b22f91c-7e07-4a95-8390-f0956e16e141@amd.com>
+Date: Thu, 17 Dec 2026 17:52:18 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 05/23] soundwire: amd: fix missing wake interrupt and
+ group wake-arming calls in runtime suspend
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ "Harsora, Deep" <Deep.Harsora@Dell.com>,
+ "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ Syed Saba Kareem <syed.sabakareem@amd.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-6-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275120@kernel.org>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <sashiko-outbox-275120@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0018.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:177::7) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -77,329 +104,139 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DM4PR12MB6472:EE_
+X-MS-Office365-Filtering-Correlation-Id: eeaf90e3-28ea-4d5a-0065-08df5c389bbc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|10067099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	tvZPDtefutN6OymWxrp1SMHQOIq1Gpj65aCOJYxLQKjyv7xhhzO7eQbhoOd8y4C4bTEgYc67vddsabVRCO8bMu8j2tdJYFPixCe5G70AbmpUTHex5HN/Mhsj0BZgyW2kaoZo4X1AVLWep4ys4UgpTpq/Q6R8D1ZAUV4oEDUr6Q7OJKI/ltb/RkVjbbdwZpsPhcpzmZ6PWP6OiDoo1dFEPe4htVrEKKdccjExAzJm9WGkRpc3uQFDNc+JRJvfVD1ogQ9xz8jGIHnB9TztlSEbRYXQ/0hq4BHI69/rTIkkcpuVQA1N3wgZjFgV9Y4Jhqwx0FVpaKdka48KusjRLKBx7ZfLBgBnWuTkG6qT/mTWDxGCCps86JkhiB0DrNlYpx1ZHBneb6lzT0+C56lAbOrbz2giElgPqCkYtouw3/9Y3Cx5mNaKA/VJh7owgIJMnag5i3mRYbfEMpK10OdU59+MAm0wJLZVQtmZMhDo34R0HMt8qADdMtoRLTN/r0Ldx6IeJpdZPhLkJ6UIVaIBw7YT7Kh1xe+QemwBY5sYs8bsm/Z4GJXYoh8BZYRKFFXi5fZix5FPKWgBZI9k+6Uiq1OoS4Ww0Kd2QDaomppZQtD3Fu/p7zU3nvAPMddcIZOpnQXUfDYFulr8nba03X29Buj9GqPO+XWc+ruHlMFdC30qrO0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(10067099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VmVyT1BJYlBEVW5reWF2SjZKKzBUZTd0RThDc1Q4Q0RXVC90TzJ2a0R1UlJU?=
+ =?utf-8?B?d3RTcjF2ZG5TWXJJdjM0SXMrL3Naa1NkY2VqS2FZQU5YQnZtSitKUWg3VDdv?=
+ =?utf-8?B?RXNSMmtzbFU5U2FFQWo0SkhpaEpTdXZXdkR2WHZuZllzZ2l2aUxzdGJCNWhz?=
+ =?utf-8?B?d1BzTUNhN3crZTkxb3Bybzd1VTVOZm43S0hFVUt3SERRNWhFOEpKWnFwQzVS?=
+ =?utf-8?B?MjQrNkM1bWpoMlFEZHZ4YnozV29Ua1RHVUpoWlR6RTViMGl0MlBPTmVtRFpU?=
+ =?utf-8?B?MFhUMEVMUGNRY1BNUWZ4UkJ2M1lrRmpSbG5CUEF0NXoreE9NR3dvK09pdER6?=
+ =?utf-8?B?Z1dodEdVOWpCM3FMd1pTTi9DYmQrUDdZcEMyaURRSEEvdUROSEpzZUM5NFR3?=
+ =?utf-8?B?QWJpaUg5K3NYZlNIcFhkVmtkODZhWU82WWlobVcyQWVaaGgzYUhQaUE3WldZ?=
+ =?utf-8?B?Y1lqczVwYUpJeVdmN29OVnZxcnU1eWlEL3hvTDRPU3l5em5NNmR1SVBOR01i?=
+ =?utf-8?B?TXRya3dVZm1XOFBKRmVpZTk0TXk2eVpoWm1UTVNFTlhDbEc2b1l6U0Nia1Vu?=
+ =?utf-8?B?Tm5MY1hKT05rUjBVUGpqSHFFemtJYTZvZnNKODFWNllYWWoxWkhLNFRiVTVr?=
+ =?utf-8?B?NlFjNGpzekliWVJMS1YwZWJpQisxUXJQOG9OOURseTEyaFhFRk1ST1pGS2Qx?=
+ =?utf-8?B?enhDUE5ISmwxckpkOUo5UEtlV1dTaldKaWU4Z2JMSG4wdHdDSUhuQlF3dngv?=
+ =?utf-8?B?SEhzZGdseFJGWlBoMnVCekFpemwvOVBxeWIvY1E5SEFTL2RwNW94bXpjcjJV?=
+ =?utf-8?B?MGE0T09MTURMNzNuZXVvdUQxdHpPUW92QUs3QVdWWVVCa0s4YmQybDRCT3NI?=
+ =?utf-8?B?ekdXSVU0UkNPYWhZK3FESTFEbSt6aVhMRG1aMVNDNFNLRDBObzhmc0R1M0tN?=
+ =?utf-8?B?N2dBZ2lUeGx5RmtNSG1UTlZuMXc4V3NlZ3krUVBEZGs5b294WmxvS2F0eHJ0?=
+ =?utf-8?B?K3p0ak9QaVJWamphVmhSc1BiTTR5V2hDWFRvZjZtQTlXS251SHhUZ2M2akZG?=
+ =?utf-8?B?Q3dQRHdPQWdOV0J5bXdVRmRVeUp5QjFCM2dhWnRhZ3M2U3hWUzJJdzJZSTc2?=
+ =?utf-8?B?Nkk5TGlUa0V3U1QrUTRLUjdDdGV6QjRZRnZUS1NaRG5yNkQ3M0xDcmE1b0hl?=
+ =?utf-8?B?SWhPc2tVcWNFK0pvekhRMzMwbkkwUmVTcjNCSldSVFA4aGZmU002Qk51NmNm?=
+ =?utf-8?B?ejZoNjdoTysybjY0d0pXalNBZkFVZ0kvbFNqbmlON3lscVlmZG11RDMvWFFS?=
+ =?utf-8?B?eXgvQWhnbzF0TkkzSWpuUFFrWGZqUndUdTd2SjR6R2NOYVg1TXRMcFl3MGZs?=
+ =?utf-8?B?cG5yYk1yZURodTk5TFJ0MnlUY3ZTemZTT3RCNGxvSnd6aExEeXpwWElrN2ds?=
+ =?utf-8?B?K2ZrMkRseUxobjZPQy85Q1NYWG5FY0I1M29sTld0SjJhZlVINzBaeDFLVnNB?=
+ =?utf-8?B?M0FaT215RitnRk1HT1ptMmIxV3k1MGdyRnRjRGpTck8vNWl0ME4zcktEMXl5?=
+ =?utf-8?B?bG1XaW1zN2ZnbFZrZmFoNTFEWFFsWWFHUUxVN2NnOEtOclhhdUo4c0Vva0JK?=
+ =?utf-8?B?WFZjN0NKSmRmc2ZJK3UyS2c1ZWUxNENKMS9yUENRZ1ZMeUYrQnlzUTJPcURS?=
+ =?utf-8?B?VVpIa3Y3T3pqVDJ2R1FaeW9SRVIwRkRrT09iZGpwVzBaWE41QXd5RWw1ajlj?=
+ =?utf-8?B?b1JWTklsbzFNZ1ZVNnRSb0ZrMzY2WlhKdjF2ZExkTFRtVU1KQ2VYbU5xaEVm?=
+ =?utf-8?B?RjZKSCtTeDBiRG9qSlo3MGErVGYvN0cvekhRTHI0b2ViQ1VYdHd5RE1FZVRk?=
+ =?utf-8?B?cTlGSTc1bmtVQUc5RDR0ZFZRa2FPdTVJZ0ZNanFNaWdOd3N3SExUOFJYY3lr?=
+ =?utf-8?B?bWYwcTdEcVFuRVgxQkUrNEVCS2FCcHdtSVQ5SHN0aDF0RUNxR3JNVmVISlVp?=
+ =?utf-8?B?UXlsS1kyWkhXbkxXVmJtTWlGbmJIN3NxZ25QVWpjbERKYzdGaVRmcTVOR1hs?=
+ =?utf-8?B?bWtVN0FCNFNkemxzY2JpUTBKR1I1bm5tOWtXWVI1Rmw2MDlZcGhFSXU2cHNS?=
+ =?utf-8?B?Ym5zTFJZMlRic1dNOW9YQThGYjY2dWN4YVhHTHVheHV5MGFFbFRna1ovaldK?=
+ =?utf-8?B?djVRUTB6dGx4Y0tJdU42My9sOVNWWDF5bWVEaTBZdVRmZHBoTTlTdVM4d0RO?=
+ =?utf-8?B?aHJWU1pTRlNxaW9HNS9XZlFPU3dBN1NFdFJSTDRsd25ZaE00NkF5ZXYvTlVa?=
+ =?utf-8?B?UHN6T01sT3p4WjF1aGYvU3lYM2NkL0Y5cTBveUIrZzhuV1pWMGx3Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eeaf90e3-28ea-4d5a-0065-08df5c389bbc
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:23:51.3841
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OBT9EYTepzLfMSYf2dcABmTAfq4iJhie7QAU51efFi473OValTN43gJrjNpzHkl8o0zKdzXd8EwqNgduiFYQ/Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6472
 
-On Wed, 16 Dec 2026 17:06:07 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-> The gain range handling in simple-amplifier can also be used by
-> audio-iio-aux.
-> 
-> Move the gain range structures, property parsing, control value
-> mapping and TLV allocation into gain-ranges.h. Use snd_soc_gain_
-> prefixes and rename gpio_val to io_val to make them independent
-> of the underlying I/O interface.
-> 
-> Keep GPIO handling in simple-amplifier and preserve its existing
-> behaviour and allocation lifetimes.
-> 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  MAINTAINERS                         |   1 +
->  sound/soc/codecs/gain-ranges.h      | 226 ++++++++++++++++++++++++++
->  sound/soc/codecs/simple-amplifier.c | 243 +---------------------------
->  3 files changed, 235 insertions(+), 235 deletions(-)
->  create mode 100644 sound/soc/codecs/gain-ranges.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 222b7fc2c3aa..3bb9bbb293c8 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -26341,6 +26341,7 @@ M:	Herve Codina <herve.codina@bootlin.com>
->  L:	linux-sound@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/sound/gpio-audio-amp.yaml
-> +F:	sound/soc/codecs/gain-ranges.h
->  F:	sound/soc/codecs/simple-amplifier.c
->  
->  SOUND - SOC LAYER / DYNAMIC AUDIO POWER MANAGEMENT (ASoC)
-> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
-> new file mode 100644
-> index 000000000000..c16909d59f55
-> --- /dev/null
-> +++ b/sound/soc/codecs/gain-ranges.h
-> @@ -0,0 +1,226 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Support for gpio amplifier
-> + *   Copyright 2026 CS GROUP France
-> + *   Author: Herve Codina <herve.codina@bootlin.com>
-> + */
-> +
-> +#ifndef __SND_SOC_CODECS_GAIN_RANGES_H
-> +#define __SND_SOC_CODECS_GAIN_RANGES_H
-> +
-> +#include <linux/bug.h>
-> +#include <linux/errno.h>
-> +#include <linux/math.h>
-> +#include <linux/minmax.h>
-> +#include <linux/of.h>
-> +#include <linux/slab.h>
-> +#include <linux/sort.h>
-> +#include <linux/types.h>
-> +#include <sound/tlv.h>
-> +
-> +struct snd_soc_gain_point {
-> +	u32 io_val;
-> +	int gain_db;
-> +};
-> +
-> +struct snd_soc_gain_range {
-> +	unsigned int nb_points;
-> +	struct snd_soc_gain_point min;
-> +	struct snd_soc_gain_point max;
-> +};
-> +
-> +struct snd_soc_gain_ranges {
-> +	unsigned int nb_ranges;
-> +	struct snd_soc_gain_range *tab_ranges;
-> +};
-> +
-> +static inline void snd_soc_gain_range_order(struct snd_soc_gain_range *range)
-> +{
-> +	if (range->min.gain_db > range->max.gain_db)
-> +		swap(range->min, range->max);
-> +}
-> +
-> +static inline int snd_soc_gain_range_cmp(const void *a, const void *b)
-> +{
-> +	const struct snd_soc_gain_range *ra = a, *rb = b;
-> +
-> +	/* Ranges a and b don't overlap. This has been already checked */
-> +	return ra->min.gain_db - rb->max.gain_db;
-> +}
-> +
-> +static inline int snd_soc_gain_check_new_range(const struct snd_soc_gain_range *new_range,
-> +					       const struct snd_soc_gain_range *tab_ranges,
-> +					       unsigned int nb_ranges)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < nb_ranges; i++) {
-> +		/* Check for range overlaps */
-> +		if (new_range->min.gain_db >= tab_ranges[i].min.gain_db &&
-> +		    new_range->min.gain_db <= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +
-> +		if (new_range->max.gain_db >= tab_ranges[i].min.gain_db &&
-> +		    new_range->max.gain_db <= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +
-> +		if (new_range->min.gain_db <= tab_ranges[i].min.gain_db &&
-> +		    new_range->max.gain_db >= tab_ranges[i].max.gain_db)
-> +			return -EINVAL;
-> +	}
-> +	return 0;
-> +}
-> +
-> +static inline int snd_soc_gain_ranges_parse(struct device *dev,
-> +					    struct snd_soc_gain_ranges *ranges,
-> +					    const char *ranges_property,
-> +					    unsigned int max_io_val,
-> +					    unsigned int *kctrl_max,
-> +					    unsigned int *kctrl_val)
-> +{
-> +	struct device_node *np = dev->of_node;
-> +	struct snd_soc_gain_point first_point;
-> +	struct snd_soc_gain_range *range;
-> +	unsigned int i;
-> +	int ret;
-> +	u32 u;
-> +	s32 s;
-> +
-> +	ret = of_property_count_u32_elems(np, ranges_property);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* The ranges array cannot be empty */
-> +	if (ret == 0)
-> +		return -EINVAL;
-> +	/* One range is composed of two (I/O value, gain) points. */
-> +	if (ret % 4)
-> +		return -EINVAL;
-> +
-> +	ranges->nb_ranges = ret / 4;
-> +	/* The worst case is one range per possible I/O value */
-> +	if (ranges->nb_ranges > max_io_val + 1)
-> +		return -EINVAL;
-> +
-> +	ranges->tab_ranges = devm_kzalloc_objs(dev, *ranges->tab_ranges,
-> +					       ranges->nb_ranges);
-> +	if (!ranges->tab_ranges)
-> +		return -ENOMEM;
-> +
-> +	*kctrl_max = 0;
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		range = &ranges->tab_ranges[i];
-> +
-> +		ret = of_property_read_u32_index(np, ranges_property, i * 4, &u);
-> +		if (ret)
-> +			return ret;
-> +		if (u > max_io_val)
-> +			return -EINVAL;
-> +		range->min.io_val = u;
-> +
-> +		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 1, &s);
-> +		if (ret)
-> +			return ret;
-> +		range->min.gain_db = s;
-> +
-> +		ret = of_property_read_u32_index(np, ranges_property, i * 4 + 2, &u);
-> +		if (ret)
-> +			return ret;
-> +		if (u > max_io_val)
-> +			return -EINVAL;
-> +		range->max.io_val = u;
-> +
-> +		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 3, &s);
-> +		if (ret)
-> +			return ret;
-> +		range->max.gain_db = s;
-> +
-> +		if (i == 0)
-> +			first_point = range->min;
-> +
-> +		snd_soc_gain_range_order(range);
-> +
-> +		ret = snd_soc_gain_check_new_range(range, ranges->tab_ranges, i);
-> +		if (ret)
-> +			return ret;
-> +
-> +		range->nb_points = abs_diff(range->min.io_val, range->max.io_val) + 1;
-> +		*kctrl_max += range->nb_points;
-> +	}
-> +	*kctrl_max -= 1;
-> +
-> +	sort(ranges->tab_ranges, ranges->nb_ranges, sizeof(*ranges->tab_ranges),
-> +	     snd_soc_gain_range_cmp, NULL);
-> +
-> +	/* Keep the first point in the property as the initial gain. */
-> +	*kctrl_val = 0;
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		range = &ranges->tab_ranges[i];
-> +
-> +		if (range->min.io_val == first_point.io_val &&
-> +		    range->min.gain_db == first_point.gain_db)
-> +			break;
-> +
-> +		*kctrl_val += range->nb_points;
-> +
-> +		if (range->max.io_val == first_point.io_val &&
-> +		    range->max.gain_db == first_point.gain_db) {
-> +			(*kctrl_val)--;
-> +			break;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
-> +					       unsigned int kctrl_val)
-> +{
-> +	unsigned int index = kctrl_val;
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
-> +
-> +		if (index < range->nb_points)
-> +			return range->min.io_val <= range->max.io_val ?
-> +			       range->min.io_val + index :
-> +			       range->min.io_val - index;
-> +		index -= range->nb_points;
-> +	}
-> +
-> +	WARN(1, "kctrl_val %u out of ranges\n", kctrl_val);
-> +	return ranges->tab_ranges[ranges->nb_ranges - 1].max.io_val;
-> +}
-> +
-> +static inline unsigned int *
-> +snd_soc_gain_ranges_alloc_tlv(const struct snd_soc_gain_ranges *ranges)
-> +{
-> +	unsigned int index = 0;
-> +	unsigned int *tlv;
-> +	unsigned int *t;
-> +	unsigned int i;
-> +
-> +	tlv = kzalloc_objs(*tlv, 2 + ranges->nb_ranges * 6);
-> +	if (!tlv)
-> +		return NULL;
-> +
-> +	t = tlv;
-> +	*t++ = SNDRV_CTL_TLVT_DB_RANGE;
-> +	*t++ = ranges->nb_ranges * 6 * sizeof(*tlv);
-> +	for (i = 0; i < ranges->nb_ranges; i++) {
-> +		const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
-> +
-> +		*t++ = index;
-> +		index += range->nb_points;
-> +		*t++ = index - 1;
-> +		*t++ = SNDRV_CTL_TLVT_DB_MINMAX;
-> +		*t++ = 2 * sizeof(*tlv);
-> +		*t++ = range->min.gain_db;
-> +		*t++ = range->max.gain_db;
-> +	}
-> +
-> +	return tlv;
-> +}
-> +
-> +#endif /* __SND_SOC_CODECS_GAIN_RANGES_H */
-> diff --git a/sound/soc/codecs/simple-amplifier.c b/sound/soc/codecs/simple-amplifier.c
-> index 0df04c6cf386..f5969df728e8 100644
-> --- a/sound/soc/codecs/simple-amplifier.c
-> +++ b/sound/soc/codecs/simple-amplifier.c
-> @@ -12,15 +12,14 @@
->  #include <linux/bitmap.h>
->  #include <linux/bits.h>
->  #include <linux/gpio/consumer.h>
-> -#include <linux/math.h>
->  #include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  #include <linux/regulator/consumer.h>
->  #include <linux/slab.h>
->  #include <sound/soc.h>
-> -#include <linux/sort.h>
-> -#include <sound/tlv.h>
-> +
-> +#include "gain-ranges.h"
->  
->  struct simple_amp_single {
->  	struct gpio_desc *gpio;
-> @@ -29,22 +28,6 @@ struct simple_amp_single {
->  	const char *control_name;
->  };
->  
-> -struct simple_amp_point {
-> -	u32 gpio_val;
-> -	int gain_db;
-> -};
-> -
-> -struct simple_amp_range {
-> -	unsigned int nb_points;
-> -	struct simple_amp_point min;
-> -	struct simple_amp_point max;
-> -};
-> -
-> -struct simple_amp_ranges {
-> -	unsigned int nb_ranges;
-> -	struct simple_amp_range *tab_ranges;
-> -};
-> -
->  struct simple_amp_labels {
->  	unsigned int nb_labels;
->  	const char **tab_labels;
 
-Why not also moving simple_amp_labels to the common part and its
-parser (simple_amp_parse_labels())?
+On 12/17/26 16:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] soundwire: amd: amd_sdw_wake_enable() ignores wake_en_mask
+> --
+>
+> commit edd63d74b64beacbc9e6106791b98b1c9481a855
+> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>
+> soundwire: amd: fix missing wake interrupt and group wake-arming calls in runtime suspend
+>
+> This commit moves amd_sdw_wake_enable() and amd_sdw_host_wake_enable()
+> after amd_deinit_sdw_manager() in the AMD_SDW_POWER_OFF_MODE path of
+> amd_suspend_runtime() so the interrupt-disable sequence does not clear
+> AMD_SDW_WAKE_INTR_MASK.
+>
+>> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+>> index 971ddb69dd78e..75ad4b597d608 100644
+>> --- a/drivers/soundwire/amd_manager.c
+>> +++ b/drivers/soundwire/amd_manager.c
+>> @@ -1454,18 +1454,18 @@ static int __maybe_unused amd_suspend_runtime(struct device *dev)
+>>   		if (ret)
+>>   			return ret;
+>>   	} else if (amd_manager->power_mode_mask & AMD_SDW_POWER_OFF_MODE) {
+>> -		amd_sdw_wake_enable(amd_manager, true);
+>> -		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
+>> -			ret = amd_sdw_host_wake_enable(amd_manager, true);
+>> -			if (ret)
+>> -				return ret;
+>> -		}
+>>   		ret = amd_sdw_clock_stop(amd_manager);
+>>   		if (ret)
+>>   			return ret;
+>>   		ret = amd_deinit_sdw_manager(amd_manager);
+>>   		if (ret)
+>>   			return ret;
+>> +		amd_sdw_wake_enable(amd_manager, true);
+>> +		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
+>> +			ret = amd_sdw_host_wake_enable(amd_manager, true);
+>> +			if (ret)
+>> +				return ret;
+>> +		}
+> [Severity: Medium]
+> Should amd_sdw_wake_enable() check amd_manager->wake_en_mask before setting
+> AMD_SDW_WAKE_INTR_MASK?
+>
+> Unlike amd_sdw_host_wake_enable(), amd_sdw_wake_enable() sets
+> AMD_SDW_WAKE_INTR_MASK unconditionally.  Previously, amd_deinit_sdw_manager()
+> cleared it afterwards, so moving the call here now leaves it armed in
+> AMD_SDW_POWER_OFF_MODE even when wake_en_mask is 0.
+>
+> On dual-link ACP 7.x systems where only one link has wake enabled,
+> acp70_enable_interrupts() in sound/soc/amd/ps/ps-common.c enables host-wake
+> masks for both links if either ACP_SWx_WAKE_EN is set.  A wake signal on the
+> wake-disabled link can then cause spurious wakes and runtime resumes.
+++
 
-This will allow to benefit of the support for label in
-simple_amp_multi_add_kcontrol().
+Marking as false positive.
 
-IHMO, simple_amp_multi_add_kcontrol() can be generic.
+For ACP 7.0/7.1/7.2, wake IRQ assertion requires both the wake enable
+registers and ACP_PME_EN to be set. ACP_PME_EN is programmed only when
+wake_en_mask is non-zero (further down in the same suspend path), so
+setting AMD_SDW_WAKE_INTR_MASK unconditionally does not assert a wake
+IRQ on a wake-disabled link when the device enters D3.
 
-Best regards,
-Hervé
+For ACP 6.3, the interrupt re-enable block is already safeguarded with
+an explicit wake_en_mask check, so no spurious IRQ can be armed there
+either.
+>
+
