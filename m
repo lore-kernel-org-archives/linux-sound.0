@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511649;
-	b=rtUiEBl/I5eXxkhtFcPQw4YoAMNIWCMuXaU6+yBzZ9LLEI6m7chBvdSVSVCyBbrY04LS
-	 qTlE+h5bRk2nwS+5lrXCYOD1ECtNDi0OKsEibW14fVBuKFPms2vZUDmba035AoDXVbbTy
-	 4ckh9ApZTYXFlTHyXej5Yycp8mAE6qtNnQzDWlr+rprCnZbb/3UIg8veva9Iz6DEia4IP
-	 D+axakaX80zvj2rk/lyifL4Nkw5bR2rrZ/0guZ4p5QiOpTpFO50tRzVMrJhVEwbHg+y+1
-	 V4CtC2LlbTeBS4KWFKyO0bv83HKIzoalPDBMbC+Y4ok8NEZ5SSZb3bpK+HYHqQLPBAQ==
+	t=1797511691;
+	b=qxK9ktg2JdtLetyVYvcpxiL2Z3SyGkpC1BxCOiuc4SQ6d09BcDW1saPjsuAR52le/STW
+	 i86dEnXukNAeATq5mdo5NHM2a6WQNmQZSuqlzVKNYDi9TNX48PXTr56UMLMZKCTVWwQJV
+	 LIZBs68k0IDNL2PInAB5X7UiocKYL1mlz3cMQyh6Bpgf1GLKHDopP2B07cS+kLlEVsciR
+	 lVEVXilNvH7ywBskQVop3J3DaSTUR+c7W6Q625EK4AqCsZVV/+RpzzQhTYdtmKUp5SDLm
+	 bR585RGmzF6409XjYqVSZKvOzETND+zRUO/c3UfkKGZ/bj1SOlcAfJPKwq8XcuqAqcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511649;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=cofrl0W7SxOE8YCh2STXfNfB0CM7QQ6V4JLFydOomVk=;
-	b=qal5au+dS3OFIiZKQz6Kskf7sOdjtI6KKEAv8WAr1nSCCtZGar8DAAmA3moZwrOs1XWS
-	 A/MXaBjGZIooZx7DUV+oiT7vlDAmMg6Eagt2p4SIsSRhudR/gz+ZfrgHkbLD4GTgbcVy8
-	 452i+xshdtUrJG7FVdCz1QmKFXadOg2zFn7lyTk74+mon9wLRef2Jk7hggpl9vyNElm2c
-	 f2EcRbQ235xvSYdUIME7M4vlOXYzgGSvK5qzOHCIYHvNoGgd7o+OGrm3kH6InJr9UmXkK
-	 w/bv+1DsWf8ORbWZtMw5MIpVrl8VskmbxmMGMs4M2lY0bVhTE92bsxu4eLr8BGyYxrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511691;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=94s+KPQ2hEIbpShhmL25pn8nJhdvqfS1b8vXDXA4ODw=;
+	b=slnwEneJelRSsOWQPHhllVgDdX22Lj/8zq0jkWuONlWaJ1zL/A06UkfOAqX/iTTichso
+	 W/WZwtuv272UcuHC+nyoBF3xReW5FlF4St5T73GgjQBfE20qK1QJqQyEYUjpOH3OoVlIe
+	 SMrff09qJ2KdlOmHcIoIpc4c22Ug57v777/iWp+uw9zmaOzgAnfw5Jn7ISsJQIdplP/Oo
+	 nQa7u5/hg1QichlyhOBT6YLnrDhK0vyJkPBRJv3GPoTqWS80aarX+yRmU0NS6FKWUoJID
+	 cA9DmIGZKAoT2QkbboQqe+TCesOe+IR8bjKZxYj3voOhxG3ejV6Hyc0E7+UjA0JR/2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brS9xajP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOqexUVm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB81606A32C
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 12:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D009606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 12:48:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brS9xajP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D04B1F00936;
-	Thu, 17 Dec 2026 12:47:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOqexUVm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF3E1F00936;
+	Thu, 17 Dec 2026 12:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511648;
-	bh=cofrl0W7SxOE8YCh2STXfNfB0CM7QQ6V4JLFydOomVk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=brS9xajPzurza/mFs+91WzOo5zFAzw604FoFOvF+9Th1IVIeKbQrBzhe0PqIv4Es1
-	 kX+b03ohj6MHGafMxcN70SZASL8yHOM1QHC8ZznhOB2pivitMr48c9VTJR2kzXNiVT
-	 LOCFVZCW+uIzolw8oaFbPAHsUoRl+swp5gPmr7Y2kehwliPDvsNZXX/Bm/AzRbql7A
-	 P6VeH/gAwSwIFjEcG5KjkLeMliXvr1ucPSo2rBbEGiHdpQITgAfqB3PdDWJ3HeQ6j5
-	 /JXPJZ0C9SvHRS5G/tTtHCttIQeMlEl4t+qiHWMAN81hnZxE6H7PylZ137/qhIhfYS
-	 GhqEgcyij2o3A==
-Date: Thu, 17 Dec 2026 12:47:23 +0000
-From: Mark Brown <broonie@kernel.org>
-To: phucduc.bui@gmail.com
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, Xiubo Li <Xiubo.Lee@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Viorel Suman <viorel.suman@nxp.com>,
-	Chancel Liu <chancel.liu@nxp.com>, linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH v5 0/4] ASoC: fsl_micfil: Fix runtime PM and resource
- handling
-Message-ID: <397ee82e-6993-4f5c-862e-2d3e926b73aa@sirena.org.uk>
-References: <20261217001049.1309-1-phucduc.bui@gmail.com>
+	s=k20260515; t=1797511690;
+	bh=94s+KPQ2hEIbpShhmL25pn8nJhdvqfS1b8vXDXA4ODw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AOqexUVmrPJ3INjFGAzRtf2x8Ii8kdAPKJeCbI4fb34mTSg39m72VbdY0Rwk4RtoF
+	 Gcy/dnj2H2FjVI37S1ZM2klsYGa8ilo2T08GEE5koIgfDL1etEqaGcLhYeERckgN9b
+	 zHWeK/6yuqFKLF0H44UYp/Vuqku4FEx/2phuq7OMFl8+l3enQwiCQ89zK8M+bhjAeX
+	 oHobkIOu9msFuqY8K8Yad6uTfhwNDCPh5zA4gGqmA0V1y1grWwb9XTuloI6nhYC/xV
+	 E6KA5+Xy7eUpWG0yOLFlO/oj9VMqynMY7MXrffAiwSuHBPiMfjqxf5/v/srAPjVpph
+	 rsaeLTrxOUt8w==
+Message-ID: <sashiko-outbox-275251@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 2/2] ASoC: tas2781: Add support for TAS8501
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shenghao Ding" <shenghao-ding@ti.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261217123233.2036-2-shenghao-ding@ti.com>
+References: <20261217123233.2036-1-shenghao-ding@ti.com>
+ <20261217123233.2036-2-shenghao-ding@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,41 +60,97 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OAIPaYHcsLit2KN2"
-Content-Disposition: inline
-In-Reply-To: <20261217001049.1309-1-phucduc.bui@gmail.com>
-X-Cookie: You are magnetic in your bearing.
+Date: Thu, 17 Dec 2026 12:48:10 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: tas2781: dspbin_type_check() omits TAS8501 for
+  fct_param_address
+- [Medium] ASoC: tas2781: tasdevice_reset() writes TAS58xx swreset value
+  on TAS8501
+--
 
---OAIPaYHcsLit2KN2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 10a41bc24d22e821b56e9faeeaee5069a4b97ddb
+Author: Shenghao Ding <shenghao-ding@ti.com>
 
-On Thu, Dec 17, 2026 at 07:10:45AM +0700, phucduc.bui@gmail.com wrote:
-> From: bui duc phuc <phucduc.bui@gmail.com>
->=20
-> Hi all,
->=20
-> Fix several runtime PM and clock handling issues in the
-> MICFIL driver, simplify probe error handling.
+ASoC: tas2781: Add support for TAS8501
 
-This doesn't apply against current code, please check and resend.
+This patch adds TAS8501 support by introducing the TAS8501 chip ID, I2C
+and OF match entries, and grouping TAS8501 with TAS2781 across the
+firmware library and I2C codec driver.
 
---OAIPaYHcsLit2KN2
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/include/sound/tas2781.h b/include/sound/tas2781.h
+> index 8d2621f9d1971..9aac0ea74d9ab 100644
+> --- a/include/sound/tas2781.h
+> +++ b/include/sound/tas2781.h
+> @@ -140,6 +140,7 @@ enum audio_device {
+>  	TAS5828,
+>  	TAS5830,
+>  	TAS5832,
+> +	TAS8501,
+>  	TAS_OTHERS,
+>  };
 
------BEGIN PGP SIGNATURE-----
+[Severity: Medium]
+Does placing TAS8501 after TAS5832 cause tasdevice_reset() to write the
+wrong software reset mask?
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2doACgkQJNaLcl1U
-h9DxYgf9H7iWl420fr/UoRf7WER3Cchx9oVmmwJi3Jk6GrZgO7iUmxTlMnKKSF0E
-Zw97Y5JegR8FThbVLImCDAdsraz6VwUkIrKze8F+b/cJoazLZIZnH4dm4xhrYFYL
-PcIRpjwi9ClePwB2Wlvsd7I+STBsz6+ZxvyEq1CsSW+036OeFCW+iVioloVvmJBf
-oJs8kc9Ma6QH1h5ZM6uOPzAwu9GkvECr4RYB8esQlRzYKrHONwWAxoNUQQ1ra7I+
-RvxPdcdSGNCrgsNsKZOHRKsgDq93KCqblILA2JKiVHl+H3+8I746ulZSf+X+fde5
-Czum+a98/y/Q5AIyCCMH75s85cOXRA==
-=+2tt
------END PGP SIGNATURE-----
+When no reset GPIO is configured, tasdevice_reset() selects the reset
+value with an open-ended comparison:
 
---OAIPaYHcsLit2KN2--
+sound/soc/codecs/tas2781-comlib-i2c.c:tasdevice_reset() {
+	...
+			ret =3D tasdevice_dev_write(tas_dev, i,
+				TASDEVICE_REG_SWRESET,
+				tas_dev->chip_id >=3D TAS5802 ?
+				TAS5825_REG_SWRESET_RESET :
+				TASDEVICE_REG_SWRESET_RESET);
+	...
+}
+
+Because TAS8501 >=3D TAS5802 is true, probe writes TAS5825_REG_SWRESET_RESET
+instead of TASDEVICE_REG_SWRESET_RESET.  Since enum audio_device values are
+exposed to userspace via the Tasdevice Chip Id control, matching the TAS58xx
+chips explicitly in tasdevice_reset() avoids shifting existing chip IDs.
+
+> diff --git a/sound/soc/codecs/tas2781-fmwlib.c b/sound/soc/codecs/tas2781=
+-fmwlib.c
+> index 81a78581406e7..6f09a36f42bb8 100644
+> --- a/sound/soc/codecs/tas2781-fmwlib.c
+> +++ b/sound/soc/codecs/tas2781-fmwlib.c
+> @@ -2625,7 +2625,7 @@ static void tasdev_load_calibrated_data(struct tasd=
+evice_priv *priv, int i)
+>  	}
+>  	k++;
+> =20
+> -	if (priv->chip_id =3D=3D TAS2781) {
+> +	if (priv->chip_id =3D=3D TAS2781 || priv->chip_id =3D=3D TAS8501) {
+>  		rc =3D tas2781_cali_preproc(priv, i);
+>  		if (rc < 0)
+>  			return;
+
+[Severity: High]
+Should dspbin_type_check() in this file also check for TAS8501?
+
+sound/soc/codecs/tas2781-fmwlib.c:dspbin_type_check() {
+	...
+	if ((tas_priv->dspbin_typ !=3D TASDEV_BASIC) &&
+		(ppcver < PPC3_VERSION_TAS5825_BASE ||
+		tas_priv->chip_id =3D=3D TAS2781))
+		tas_priv->fw_parse_fct_param_address =3D
+			fw_parse_fct_param_address;
+}
+
+For a TAS8501 Beta DSP firmware with ppcver >=3D PPC3_VERSION_TAS5825_BASE,
+tas_priv->dspbin_typ is set to TASDEV_BETA while fw_parse_fct_param_address
+remains NULL.  tasdevice_dspfw_ready() then skips parsing the calibration
+parameter addresses, leaving fct_par_addr and cali_reg_array zeroed.
+
+Later calibration paths check dspbin_typ !=3D 0 and use those zeroed
+addresses, so Calibration Start ends up bulk-writing 4 bytes to register 0
+(Book 0 Page 0 registers 0x00..0x03) in sngl_calib_start() and calibration
+readbacks read register 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217123233.2036=
+-1-shenghao-ding@ti.com?part=3D2
