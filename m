@@ -1,54 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502918;
-	b=ncURO5gw93LNCz9W0Yq54I+wRZC7NMcn8a8DIrXk14paiV8Q9I8kQ9SdhidEktnLF3kA
-	 QGeNkVJpxEfTsy41IzvdA03wDSK8PdmYWZhu0q1VG1bZUNi64EWa4RvzK7ffrZfa+c/cW
-	 G9rW7wN5oNR9szUYpM4cpK5pLV8vaWXP3SwVp00zXJVBzi3aw14zwEMxHGYjhHwqOAgHr
-	 puPlLO2EDZoWTutleGiwP7JElaxctTCm3gcad5AQ/opPdu9vnnoj1bRjecwkSQl72Sab9
-	 eL2LPqTX8Jn17VDWUdv1xGcf9POqAVixqNvzp9d1iT5hzsZOFm0BeFvy7IIcSreM/Uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502918;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EZUFxkygHakKeyEguTguS2u3CPCIIbXiYbP/XGcB3NY=;
-	b=XWTWNv3OlOt62R6oAZqPDMuG3Dy9FvAZieCI9yGLBa/Th0CKdqkTdX/fPtO+z3RuZV6y
-	 tXUXwG4A+NX6rmjT7Kn/bDoiUKKCnd6TSIC90Q3UujAm+2KM5SR4hGuJZyMvqZA6aDa40
-	 NzbztWIyzhAiADYavJxEVwWe+csYnBtX9Xw8RfCxy9QqP+S4mGrbwnTc7QDGDGTmSA/4d
-	 fwT3rj/3XcbKE1SPhqspn95Ca32Hx+Oe+3SjSvtKiouZNUvyTGU3FS66QhebqTb784/pg
-	 g0tWQDjb5/MKQPxtrLfRhcCCr6wM3xI5dF+N6760SYheSPoA/eyFFgiDMfw0NOQGmWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qdX6DwJ8;
-	arc=none smtp.remote-ip=91.218.175.46
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797504255;
+	b=hpjLGZoygLIdGRKAE0IsQpjE7hWKwb/5n8mYDFe66+c+kU7Z+FPeCs3KeFa0ucsMLTf4
+	 SHiy807oLhAk68MCYhzJ9uPUpYSpWKjFp/nzCoj+/ssVPTer1vv1Q9TMTLgl4kHOfQFpU
+	 YkT9ActtMuSCKsiDBhiox2jQpDvN6pnW5Jr0IcSkOwTKq884CRtCND+q0CFKPaHrzCsG3
+	 mNOTjLrRv6hhWtzMFGiHjcKe0bbCz6VOTTK4EcX3ngiA1MmmVC+4S7X9ijOzt9wF3Rx77
+	 q8mp87Qi9zBBgEuOlX7tLGtdQ0mn2Pe/3vuMjnSVHxYvxBLNaLBjzlwD2SGvTt/OEXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504255;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JkABW8YwVb19LLV/8i83PVpJNGaroluXzQt9ey+1G3o=;
+	b=Mnt2X6Qq66zzYwKI5P7h+hS2fmLDCrEnnZUmRzwqvG4J9q+BCVZzOmPwdkvbHR2MQuUt
+	 fsmSJBpKcqHZ3nHeBFw3fzn6thU+1ZqwxPeiVogp0xzEhx8difiAc5xesmWUG4iLyY7w7
+	 QElp0p1KJu35KJkCbDC/dk8sSg6DQDWDk9kzCRGKxX2oy5/SoiSd3IGi+zfBGiIWckjcU
+	 Q2YkuNc5G4dIjLGuvMwWZpIWxVXWoMqGdhczd+j6F2skF2atWpjYqbDc07/Xf9Bw87ZDC
+	 XkNXFPAdYkPJweH1bV5kIELb410a7TIMiGol2BY4GywVFZ9FQY6dZiR81uPF9DZf2PQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CMyAbSQ+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.62
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013062.outbound.protection.outlook.com [40.93.201.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85781606A32C
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 10:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85781606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC6B606A32C;
+	Thu, 17 Dec 2026 10:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC6B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qdX6DwJ8
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xD43PfGkLZ/MkxJ/cUr3EJVEmxHwNR1zdTJ1Tym0Lm4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797502915; v=1; x=1798107715;
- b=qdX6DwJ8g8OQZf/ImEBxMswyFb4CaUM1tQ8AbeaCIqE4BvjM62lf1I4qR6RaN6Ypmut/c0fW
- sCu2SGZnAJyq3g8j7ssSLj495KADPaqPUnb6Tyb1MA93dp9ZtaPbvpuR9yKdwc+suznqSF5xsTH
- DJI8uZL2g8RiKYM1Z1yFla5U=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a1d14e55f404ed1d;
-	Thu, 17 Dec 2026 10:21:55 +0000
-X-Mizu-Trace-ID: a1d14e55f404ed1d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
-Date: Thu, 17 Dec 2026 11:20:00 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CMyAbSQ+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CvZUCUK+MJhQa2CZ8ekBGKV5R5LYvBIbV0gYuqrRhUCHw+aw+3ejf/219dKUYThXLuzngdGiDJRslMz2rcOPNoDSQbWxH+XFMJb7g4v5Ycub+HJJVbdKJ+Ubm4dBe39pLd3PY06qVv+EvEP4CFwOmyzWBGe/m2oTKFvSnATYbbrZxXRElpXK2QnuizLncgAWdcOl9w7U5HtN3pE8L5QOhc9lOLqIXFu48neSfHERshDy4ny6p7JFqHz+52iRS7ET6Rmw04UveUyinYKcbwVTRD4DXEjE8VIXBl7cMkE+4XFaHxD/DVcsvyTup9t5uOXHBIwegRGjJAHaMxvXm5LB+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JkABW8YwVb19LLV/8i83PVpJNGaroluXzQt9ey+1G3o=;
+ b=Z2JHwL+nTbINdkEI+NPJ2+CPh9GyPdbgCDbl2c5WdHNTAK3rVbLsMtkVlEh8gBXpMj0SXtQ5HurIjafkfXK8X58BJ9fx6UrQTZXZ1w3cUfA7N7yHfpr10L7++SVQiz2P1s/ILbKu9paLXmUuwUXY83N+REObToev7UEXI3tDcAqbyvFw/hzzaUg60kjaLtAJaPrVk2IDUM6g17tLCLd9j3sljTRvW1AR9SikkaiS4dkpkwbM2+DCKXAR56FifsUBsfKPI73qLH2qS6iNeLuQSe0klC65oXq9Z889gTWXNzmw+6WC5s4OV5aKw/cxGveytOCdsaaPBjCILPocVZC/Lg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JkABW8YwVb19LLV/8i83PVpJNGaroluXzQt9ey+1G3o=;
+ b=CMyAbSQ+VPaET+vbYqHdf9iqw9+kJC353IJ/5w0SgjDsIlQME4wnqCMVV+SmGLKmphA8GQSMu+OEZzj5o4sNY8kHCfFUueK/w5KVAtI8WP/Lbs6V18GwePesjcYL9RhEXT+ZrRelOP2uvOIYDH88V4DHwxS20gZaQCuJHLI5akg=
+Received: from LV3P220CA0061.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:2c1::14)
+ by SA3PR12MB7859.namprd12.prod.outlook.com (2603:10b6:806:305::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 10:44:07 +0000
+Received: from LV8PEPF0000005C.namprd02.prod.outlook.com
+ (2603:10b6:408:2c1:cafe::2a) by LV3P220CA0061.outlook.office365.com
+ (2603:10b6:408:2c1::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 10:44:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ LV8PEPF0000005C.mail.protection.outlook.com (10.167.245.132) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 10:44:07 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 04:44:07 -0600
+Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
+ Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
+ via Frontend Transport; Thu, 17 Dec 2026 04:44:03 -0600
+From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+To: <vkoul@kernel.org>
+CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
+	<Sunil-kumar.Dommati@amd.com>, <venkataprasad.potturu@amd.com>,
+	<Syed.SabaKareem@amd.com>, <Mario.Limonciello@amd.com>, <Poojitha.N@amd.com>,
+	<deep.harsora@dell.com>, <Richard.Gong@amd.com>,
+	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
+ Mukunda" <Vijendar.Mukunda@amd.com>
+Subject: [PATCH v4] soundwire: bus: use pm_runtime_get_if_active() in sdw_handle_slave_alerts()
+Date: Thu, 17 Dec 2026 16:11:26 +0530
+Message-ID: <20261217104236.3493427-1-Vijendar.Mukunda@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,323 +110,234 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
- audio DSP is down
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
- <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
- <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005C:EE_|SA3PR12MB7859:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1ca1ea2a-8f6a-4cab-3ec1-08df5c2aad4b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|82310400026|376014|1800799024|18002099003|10067099003|261022113327099003|261028144727099003|261009221227099003|261021135927099003|261102123227099003|261021121427099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261021123027099003|261009223027099003|56012099006|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	gy51z7RMFoqbiRWX0gZ7GjQYQ2cCJynZ9TR0yN8c+pln9UlIAMExhUky21bg4sLJF/u0sXBll11ZYSa441IXkOlhFgq1vj56o3KgDxFq+6pnSSfxNjvfOOGUIL0r18thX7yUP8aBgKgeP6kIoyxYDDZFQoW5IgW62rRY0LNilW/v1K7E3XKPYnHAIcvhFfQIS8lf5eACHiD3SwavBlZBiQ3VNdR2RwxtFfobAaJNlVcrPAdqnU67fGfULJEEh3D0iiPTRZLdRr2II4acMVmqm7+pjPm7P/G5zvLSg/yh2IQAIDc0esV06URjNw71rqP3E6rtcxIjKnh2BJdcCn5YJfkZQV3RkJUfm9AqOubiazaFIxMVfTrNnOtWFeDw+QA0oBbMEBrkoxmJlqF9jLiDJGRdErPxRKJ7uZoHhqFTn3nOLOKYmgfw192SP7kl7SNYPrqk2yeXBBVruOvjiFLQqGALdt8l+3NqETd0aClL4X/osR/StHkf/nzbNzflcVfxvjNPqET/44scaQdPyqXIJxUg5/+sKidv+wFq97i37WX3gCLkf/V2uJbgM5nGTghdy3dweL6aZl1S8SVtvcA7ScM4El+RTiSq0W0OCXC/0eIwyUBxZuMAjbqnNQOc4tn5376xy9oOv5Yzw8VWom3Qhuj58miKlGMCNMw0o4DqqRcS/4zeZuRdGQe0p1Y3zz7mL3GmNEGj/AQMzcla9LDUxg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(82310400026)(376014)(1800799024)(18002099003)(10067099003)(261022113327099003)(261028144727099003)(261009221227099003)(261021135927099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261021123027099003)(261009223027099003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	xUJdX3gE79Ibw3nGRgEe9z/sUleSWFcmOS6FTF7Jq2PYwb1QbgiLVyqASY0I7J/HJe+32ftnoRwMWTY2UZ1t/mEYup3OJuJWOvmAiqwKmUv04MnsEli6GUNZrX6S5hLss5SGQpLsQOq6V+d1ubLxIPkEPS2GCHTnxxReHORi6SfYHp+AYPqyL9e+T7v6L0ooVsCDfPjz8c7nb9IJ5uK58N8FFYoNLv7gBn5sMOHuzfdq6d56PzyiGxFPqt9vcgZlL9K7U6lS1NdQ6YpH9+AIfU+aQR+ef7ciin8WrZfV4Yx5v+Z8gWs+ftiXRSbT1bjsuv/mVanCkDI577ncUQunBbG37c3Qjz43Vk5FFm1tbWSVDTiM3rJMo+TWYstijzNsGDaY324fh4NQ2M8HOqkQ6nxENdBeRoLWL9uHhRYoTTKesGrSmjrfnLXca+jry6PF
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:44:07.5271
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ca1ea2a-8f6a-4cab-3ec1-08df5c2aad4b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF0000005C.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7859
 
+This is a paranoia check based on code analysis. The issue has not been
+observed in practice on any platform.
 
->>> The SoundWire controllers in the LPASS can't be accessed while the
->>> audio DSP is down. On the Lenovo Yoga Slim 7x, stopping the ADSP
->>> through the remoteproc sysfs interface while audio is playing triggers
->>> a hard reset of the machine about 10 seconds later, when the controller
->>> runtime suspends and reads its command FIFO status. Stopping the ADSP
->>> while audio is idle is fine, as nothing accesses the controllers then.
->>
->> Maybe a stupid question but why are you trying to stop the audio DSP
->> while something that depends on the DSP is active?
-> 
-> Thank you for the reviewing, Pierre-Louis!
-> 
-> Not a stupid question. Two reasons:
-> 
->  - The ADSP can crash at any time, and remoteproc then restarts it,
->    whatever is using it. Playback is the most likely moment for that.
->    Stopping it through sysfs is how I reproduce the crash case.
+sdw_handle_slave_alerts() calls pm_runtime_get_sync(&slave->dev) which,
+when slave->dev is not in RPM_ACTIVE, calls rpm_resume() on the slave.
+rpm_resume() propagates synchronously up the parent chain: slave->dev ->
+bus->dev -> manager->dev. If manager->dev is in RPM_SUSPENDING at that
+point, rpm_resume() blocks on dev->power.wait_queue waiting for the
+suspend to complete.
 
-I don't completely disagree with the problem statement, just that if the
-DSP crashes then why not restart cleanly from a clean slate assuming
-that nothing is actually operational on the SoundWire side.
+This creates a circular dependency: the manager's runtime_suspend callback
+is blocked in cancel_work_sync() waiting for the alert work to finish,
+while the alert work is blocked in pm_runtime_get_sync() waiting for the
+manager's runtime_suspend to complete.
 
->  - The remoteproc sysfs interface lets user space stop and start the
->    ADSP whenever it wants, and the kernel has no say in when that
->    happens. Whatever the timing, that must not leave audio broken, let
->    alone hard reset the machine, which is what happens today on the
->    Yoga Slim 7x.
+Fix this by first checking the manager device state using
+pm_runtime_get_if_active() on slave->bus->dev->parent (the physical
+manager device). This is an atomic check: if it returns 1 the usage
+counter is incremented in the same operation and the manager cannot
+transition to RPM_SUSPENDING while the reference is held.
 
-The sysfs interface may be used at any time, but you do control what
-happens if a restart is requested. You could very well have a structured
-power-down/power-up sequence that models dependencies and timing.
+- If the manager reference cannot be taken (ret == 0, manager is not
+  RPM_ACTIVE): request an async resume via pm_request_resume(mgr_dev)
+  and return -EAGAIN without doing any I/O. slave->status is left
+  unchanged and sdw_handle_slave_status() skips the update_status()
+  notification for that Slave, since no alert was processed. -EAGAIN
+  is consumed in sdw_handle_slave_status() and not propagated to its
+  callers. This covers RPM_SUSPENDING (the primary deadlock case) and
+  also RPM_RESUMING and RPM_SUSPENDED. Even if the manager is in
+  RPM_RESUMING or RPM_SUSPENDED at the point of the check, there is no
+  atomic guarantee it stays there: it can transition to RPM_SUSPENDING
+  before pm_runtime_resume_and_get() is called, reintroducing the same
+  circular dependency through a narrow race. Deferring for all ret == 0
+  cases closes this window. The alert remains pending on the peripheral
+  until the interrupt registers are read and cleared; it is re-serviced
+  on resume by the manager driver.
 
->> This entire patch feels like the device model and power/clock
->> dependencies between DSP and controller aren't quite right.
->>> Register for the LPASS SSR notifications. Before the DSP shuts down,
->>> while it is still running, stop accessing the controller and take a
->>> runtime PM reference so that it doesn't suspend. If it is active, also
->>> disable its interrupt and turn off hclk then. Once the DSP is up again,
->>> suspend the controller without accessing it. Its next resume enables
->>> hclk, which fails until the LPASS clock votes are restored, then marks
->>> the peripherals unattached, since they lost sync with the bus or were
->>> reset with it, and resets and enumerates the bus.
->>
->> again shouln't you have some kind of device_link or a strict
->> parent-child relationship so that the frameworks take care of power
->> management transition in an orderly fashion.
-> 
-> I agree it would be nicer if the frameworks handled it, but I don't see
-> a dependency they could act on here. What the controller depends on is
-> the LPASS clock votes, which the DSP drops when it stops. The DSP is a
-> remoteproc whose platform device stays bound across a stop or a crash,
-> and it has no runtime PM state that reflects whether it is running, so
-> a device link to it would never trigger. The clock controller providing
-> the votes is kept across DSP restarts on purpose, so that its consumers
-> aren't torn down and probed again on every restart [1].
-> 
-> The SSR notifier is what other drivers in the LPASS use for this.
-> qcom-ngd-ctrl, the SLIMbus controller, registers for the "lpass" SSR
-> notifications, takes a runtime PM reference without resuming on
-> QCOM_SSR_BEFORE_SHUTDOWN, disables the controller, and brings it back
-> after QCOM_SSR_AFTER_POWERUP. This patch does the same for the
-> SoundWire controller.
+- If the manager reference is taken (ret > 0, manager is RPM_ACTIVE):
+  proceed with pm_runtime_resume_and_get(&slave->dev) to resume the
+  slave. Holding the manager reference prevents the manager from
+  entering RPM_SUSPENDING while the slave resumes, closing the deadlock
+  window for all slave PM states.
 
-Without background on the hardware, this explanation is unfortunately
-not very clear for me.
+- If ret < 0 (-EINVAL, PM disabled on manager): fall through without a
+  manager reference. PM being disabled means no suspend/resume callbacks
+  run, so no deadlock risk. This is consistent with the original -EACCES
+  exemption for the slave.
 
-The part that I don't really understand is that even if you receive a
-notification, you still have lots of minor steps (prepare/enable clock),
-racy state variables (dsp_down, dsp_restarted, etc).
+pm_runtime_resume_and_get() is used for the slave (instead of
+pm_runtime_get_sync()) because it does not increment the usage counter
+on error, simplifying the error-path accounting. Introduce have_pm_ref
+and have_mgr_ref booleans to guard the pm_runtime_put calls at io_err:
+so they are only reached when a reference was actually taken. The
+manager reference is released at the new mgr_put: label after io_err:.
 
-The use of suspend on power-down is questionable, in that suspend can
-legitimately generate accesses to the bus.
+The Slave status is set to SDW_SLAVE_ALERT only after the Slave has been
+resumed, so a failed resume leaves slave->status unchanged.
 
-You are also doing too much by checking if the DSP is still running in
-the power_down notification, and suspending during the power_up. That's
-very confusing. It'd be way simpler if you did things one step at a
-time, e.g. power_down means a teardown and power_up a complete bus restart.
+Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing alert event")
+Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+---
+Changes since v3:
+- Reword the last sentence of the first bullet in the commit message:
+  replace the inaccurate claim that the peripheral re-reports the alert
+  via the first PING with an accurate statement that the alert remains
+  pending on the peripheral until the interrupt registers are read and
+  cleared, and is re-serviced on resume by the manager driver.
 
->>> +/*
->>> + * The controller sits in the LPASS, which is unclocked while the audio DSP is
->>> + * down. Accessing it then resets the SoC, so don't.
->>> + */
->>>  static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
->>>  				  u32 *val)
->>>  {
->>> +	if (READ_ONCE(ctrl->dsp_down)) {
->>> +		*val = 0;
->>> +		return SDW_CMD_FAIL;
->>> +	}
->>> +
->>
->> and what now? how are upper layers supposed to deal with a communication
->> failure?
->>
->> Shouldn't the whole point be to *prevent* such situations from occurring?
-> 
-> Preventing it is the point, and the runtime PM reference does that for
-> the access that resets the machine today, the one in runtime suspend.
-> The check on register access is for the crash case: there, the DSP is
-> already gone at QCOM_SSR_BEFORE_SHUTDOWN, and the stream teardown that
-> follows when the sound card goes away still disables and deprepares the
-> stream, which transfers on the bus. Failing those transfers is the only
-> safe option, and the teardown carries on regardless, as the card is
-> being removed. I'll document it as that in v2.
+Changes since v2:
+- Return -EAGAIN from the early return path (was return 0) and add a
+  -EAGAIN handler in sdw_handle_slave_status() that consumes it and
+  continues to the next Slave. This makes the deferral explicit rather
+  than silently returning success with no I/O performed.
+- Move sdw_modify_slave_status(slave, SDW_SLAVE_ALERT) to after the
+  slave PM resume succeeds. A failed resume now leaves slave->status
+  unchanged; previously a failed resume would leave the Slave stuck in
+  SDW_SLAVE_ALERT with no alert having been read or cleared.
+- Change dev_warn to dev_warn_ratelimited for the deferred alert
+  message to prevent log flooding if the deferral fires repeatedly
+  during a suspend-resume cycle.
+- Condense the in-code comment: remove the "Paranoia check" framing,
+  per-state breakdown (RPM_RESUMING/RPM_SUSPENDED harmless note), and
+  CLK_STOP_MODE / best-effort recovery paragraph; replace with the
+  deadlock scenario, TOCTOU rationale (state can change after the check
+  to RPM_SUSPENDING before pm_runtime_resume_and_get() is called), and
+  the deferral-for-all-non-active-states conclusion.
+- Update the ret == -EACCES comment: replace "consistent with the
+  original -EACCES exemption" with "pm_runtime_resume_and_get() already
+  dropped its count" to state the mechanical reason directly.
+- Update commit message: replace CLK_STOP_MODE / best-effort wording
+  with -EAGAIN return, slave->status left unchanged, -EAGAIN consumed
+  in sdw_handle_slave_status(); add TOCTOU race explanation for
+  RPM_RESUMING/RPM_SUSPENDED; add peripheral re-dispatch via PING after
+  manager resume; add paragraph noting slave->status is set only after
+  resume succeeds.
 
-Yeah but the entire stream state machine assumes the hardware is
-functional. It doesn't make sense to disable/deprepare a stream if the
-hardware is gone already. Somehow you need a kill switch for the whole
-SoundWire bus/streams, where you only deal with clock/power usage. On
-restart you assume that it's a hardware/bus reset and work from there.
+Changes since v1:
+- Add opening paragraph to commit message framing this as a paranoia check
+  based on code analysis; not observed in practice on any platform.
+- Use "circular dependency" instead of "deadlock" in commit message.
+- Update pm_request_resume() description in commit message: distinguish
+  wake-capable CLK_STOP_MODE peripherals (clock-stop wake mechanism
+  re-asserts alert) from others (pm_request_resume() prevents manager
+  staying indefinitely suspended); clarify early return is harmless in
+  RPM_RESUMING and RPM_SUSPENDED states.
+- Reword in-code comment: lead with "Paranoia check based on code
+  analysis," identify RPM_SUSPENDING as the only functionally significant
+  case, remove per-state breakdown, correct inaccurate statement about
+  peripheral losing power (replaced with clock-stop wake mechanism
+  description).
+- Change dev_dbg to dev_warn; update message text to include "RPM_ACTIVE".
 
->>>  	*val = readl(ctrl->mmio + reg);
->>>  	return SDW_CMD_OK;
->>>  }
->>> @@ -461,6 +481,9 @@ static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
->>>  static int qcom_swrm_cpu_reg_write(struct qcom_swrm_ctrl *ctrl, int reg,
->>>  				   int val)
->>>  {
->>> +	if (READ_ONCE(ctrl->dsp_down))
->>> +		return SDW_CMD_FAIL;
->>> +
->>>  	writel(val, ctrl->mmio + reg);
->>>  	return SDW_CMD_OK;
->>>  }
->>> @@ -1862,6 +1885,69 @@ static int qcom_swrm_multi_master_setup(struct qcom_swrm_ctrl *ctrl)
->>>  	return ret;
->>>  }
->>>  
->>> +/*
->>> + * The audio DSP owns the LPASS clocks, so the controller can't be accessed
->>> + * from when the DSP starts going down until the clock votes are restored
->>> + * after it is back, which is later than QCOM_SSR_AFTER_POWERUP. Keep the
->>> + * controller from suspending meanwhile, as suspending accesses it, and reset
->>> + * the bus on the next resume, whose clock enable only succeeds once the votes
->>> + * are back.
->>> + */
->>> +static int qcom_swrm_ssr_notify(struct notifier_block *nb,
->>> +				unsigned long action, void *data)
->>> +{
->>> +	struct qcom_swrm_ctrl *ctrl = container_of(nb, struct qcom_swrm_ctrl,
->>> +						   ssr_nb);
->>> +
->>> +	switch (action) {
->>> +	case QCOM_SSR_BEFORE_SHUTDOWN:
->>> +		if (ctrl->dsp_down_pm_ref)
->>> +			break;
->>> +
->>> +		/* No transfer in flight from here on */
->>> +		mutex_lock(&ctrl->bus.msg_lock);
->>> +		WRITE_ONCE(ctrl->dsp_restarted, true);
->>> +		WRITE_ONCE(ctrl->dsp_down, true);
->>> +		mutex_unlock(&ctrl->bus.msg_lock);
->>
->> yuck. what does the lock used for messages on the bus have to do with
->> power dependencies?
-> 
-> Fair. It was there to make sure no transfer was in flight when the
-> controller is marked down, but that isn't needed: after a crash the DSP
-> is gone already, and on a stop it is still running at that point, so
-> an in-flight transfer is still safe. I'll drop it in v2.
-> 
->>> +
->>> +		if (pm_runtime_get_if_active(ctrl->dev) > 0) {
->>> +			/*
->>> +			 * The DSP is still running, so hclk can still be
->>> +			 * turned off. Do it now, so that resuming after the
->>> +			 * restart can only enable it, and access the
->>> +			 * controller, once the LPASS clocks are back.
->>> +			 */
->>> +			disable_irq(ctrl->irq);
->>> +			clk_disable_unprepare(ctrl->hclk);
->>> +			ctrl->hclk_released = true;
->>> +		} else {
->>> +			pm_runtime_get_noresume(ctrl->dev);
->>> +		}
->>
->> that's also weird, the use of get_if_active() and get_noresume() on two
->> sides of a branch doesn't sound good to me - all kinds of race
->> conditions could happen.
-> 
-> Agreed, a runtime suspend or resume can be in progress between the
-> check and the action. I'll rework it in v2 so that it is serialized
-> against the runtime PM callbacks.
-> 
->>> +		ctrl->dsp_down_pm_ref = true;
->>> +		dev_dbg(ctrl->dev, "audio DSP going down, controller disabled%s\n",
->>> +			ctrl->hclk_released ? " while active" : "");
->>> +		break;
->>> +	case QCOM_SSR_AFTER_POWERUP:
->>> +		if (!ctrl->dsp_down_pm_ref)
->>> +			break;
->>> +
->>> +		ctrl->dsp_down_pm_ref = false;
->>> +		pm_runtime_mark_last_busy(ctrl->dev);
->>> +		/*
->>> +		 * Suspend now, without accessing the controller, so that the
->>> +		 * next user resumes it and resets the bus. If a peripheral is
->>> +		 * still active, suspend once it isn't.
->>> +		 */
->>> +		if (pm_runtime_put_sync_suspend(ctrl->dev) < 0)
->>> +			pm_request_autosuspend(ctrl->dev);
->>> +		break;
->>> +	default:
->>> +		break;
->>> +	}
->>> +
->>> +	return NOTIFY_OK;
->>> +}
->>> +
->>>  static int qcom_swrm_probe(struct platform_device *pdev)
->>>  {
->>>  	struct device *dev = &pdev->dev;
->>> @@ -2051,6 +2137,18 @@ static int qcom_swrm_probe(struct platform_device *pdev)
->>>  	pm_runtime_set_active(dev);
->>>  	pm_runtime_enable(dev);
->>>  
->>> +	/* Only an MMIO controller is in the LPASS */
->>> +	if (ctrl->mmio) {
->>> +		ctrl->ssr_nb.notifier_call = qcom_swrm_ssr_notify;
->>> +		ctrl->ssr_cookie = qcom_register_ssr_notifier("lpass",
->>> +							      &ctrl->ssr_nb);
->>> +		if (IS_ERR(ctrl->ssr_cookie)) {
->>> +			dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
->>> +				 PTR_ERR(ctrl->ssr_cookie));
->>> +			ctrl->ssr_cookie = NULL;
->>> +		}
->>> +	}
->>> +
->>>  #ifdef CONFIG_DEBUG_FS
->>>  	ctrl->debugfs = debugfs_create_dir("qualcomm-sdw", ctrl->bus.debugfs);
->>>  	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
->>> @@ -2082,6 +2180,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
->>>  {
->>>  	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
->>>  
->>> +	if (ctrl->ssr_cookie)
->>> +		qcom_unregister_ssr_notifier(ctrl->ssr_cookie, &ctrl->ssr_nb);
->>> +
->>>  	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
->>>  		pm_runtime_disable(&pdev->dev);
->>>  		if (!pm_runtime_status_suspended(&pdev->dev))
->>> @@ -2161,15 +2262,53 @@ static int swrm_runtime_resume(struct device *dev)
->>>  	int ret;
->>>  
->>>  	/* no bus of its own; the primary restarts the link */
->>> -	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
->>> -		return clk_prepare_enable(ctrl->hclk);
->>> +	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
->>> +		ret = clk_prepare_enable(ctrl->hclk);
->>> +		if (!ret) {
->>> +			WRITE_ONCE(ctrl->dsp_restarted, false);
->>> +			WRITE_ONCE(ctrl->dsp_down, false);
->>> +		}
->>> +		return ret;
->>> +	}
->>>  
->>>  	if (ctrl->wake_irq > 0)
->>>  		qcom_swrm_mask_wake_irq(ctrl);
->>>  
->>> -	clk_prepare_enable(ctrl->hclk);
->>> +	/*
->>> +	 * hclk can't be enabled without the LPASS clock votes, e.g. while the
->>> +	 * audio DSP is down, and the controller can't be accessed without it.
->>> +	 */
->>> +	ret = clk_prepare_enable(ctrl->hclk);
->>> +	if (ret) {
->>> +		dev_err_ratelimited(dev, "failed to enable hclk: %d\n", ret);
->>> +		if (ctrl->wake_irq > 0)
->>> +			qcom_swrm_unmask_wake_irq(ctrl);
->>> +		return ret;
->>> +	}
->>>  	enable_irq(ctrl->irq);
->>>  
->>> +	if (READ_ONCE(ctrl->dsp_restarted)) {
->>> +		WRITE_ONCE(ctrl->dsp_restarted, false);
->>> +		WRITE_ONCE(ctrl->dsp_down, false);
->>> +		dev_dbg(dev, "audio DSP restarted, resetting the bus\n");
->>> +
->>> +		/* The peripherals lost sync with the bus, or were reset with it */
->>> +		sdw_clear_slave_status(&ctrl->bus,
->>> +				       SDW_UNATTACH_REQUEST_MASTER_RESET);
->>> +		reset_control_reset(ctrl->audio_cgcr);
->>> +		swrm_restart_link(ctrl);
->>> +
->>> +		/* swrm_restart_link() only enumerates without clock stop */
->>> +		if (!ctrl->clock_stop_not_supported) {
->>> +			wait_for_completion_timeout(&ctrl->enumeration,
->>> +						    msecs_to_jiffies(TIMEOUT_MS));
->>> +			qcom_swrm_get_device_status(ctrl);
->>> +			sdw_handle_slave_status(&ctrl->bus, ctrl->status);
->>
->> this is super-odd, this should be done by the SoundWire core. Drivers
->> aren't supposed to deal with enumeration and device status directly.
-> 
-> This is the sequence the qcom driver already uses: the controller
-> enumerates in hardware, and the driver passes the result to the core
-> with sdw_handle_slave_status(), in probe, in the interrupt handler, and
-> in runtime resume for buses without clock stop. The patch reuses it for
-> a bus that was reset. A core helper for re-enumerating after a manager
-> reset would be cleaner, and I'm happy to look at one, but it would also
-> change the existing callers.
-Humm, not sure what enumeration means for a controller. The enumeration
-sequence is defined in the SoundWire spec only for peripherals.
+ drivers/soundwire/bus.c | 52 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 46 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+index 15c66effbf4f..2f7be5e286c2 100644
+--- a/drivers/soundwire/bus.c
++++ b/drivers/soundwire/bus.c
+@@ -1667,15 +1667,46 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+ 	u8 buf, buf2[2];
+ 	bool parity_check;
+ 	bool parity_quirk;
++	bool have_pm_ref = false;
++	bool have_mgr_ref = false;
++	struct device *mgr_dev = slave->bus->dev->parent;
+ 
+-	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
++	ret = pm_runtime_get_if_active(mgr_dev);
++	if (ret == 0) {
++		/*
++		 * Manager is not RPM_ACTIVE. If it is RPM_SUSPENDING, its
++		 * runtime_suspend() may be blocked in cancel_work_sync() waiting
++		 * for this work, while this work would block in
++		 * pm_runtime_resume_and_get() waiting for the suspend to finish.
++		 * The state can also change after the check, so defer for every
++		 * non-active state and request an async resume so the alert is
++		 * re-serviced once the manager is active.
++		 */
++		pm_request_resume(mgr_dev);
++		dev_warn_ratelimited(&slave->dev,
++				     "Alert deferred: manager not RPM_ACTIVE\n");
++		return -EAGAIN;
++	}
++	if (ret > 0)
++		have_mgr_ref = true;
++	/*
++	 * ret < 0 (-EINVAL): PM is disabled (CONFIG_PM=n or disable_depth > 0).
++	 * Proceed without a manager reference.
++	 */
+ 
+-	ret = pm_runtime_get_sync(&slave->dev);
++	ret = pm_runtime_resume_and_get(&slave->dev);
+ 	if (ret < 0 && ret != -EACCES) {
+ 		dev_err(&slave->dev, "Failed to resume device: %d\n", ret);
+-		pm_runtime_put_noidle(&slave->dev);
+-		return ret;
++		goto mgr_put;
+ 	}
++	if (ret >= 0)
++		have_pm_ref = true;
++	/*
++	 * ret == -EACCES: PM is disabled on slave; proceed without a slave
++	 * reference. pm_runtime_resume_and_get() already dropped its count.
++	 */
++
++	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+ 
+ 	/* Read Intstat 1, Intstat 2 and Intstat 3 registers */
+ 	ret = sdw_read_no_pm(slave, SDW_SCP_INT1);
+@@ -1861,8 +1892,13 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+ 		dev_warn(&slave->dev, "Reached MAX_RETRY on alert read\n");
+ 
+ io_err:
+-	pm_runtime_mark_last_busy(&slave->dev);
+-	pm_runtime_put_autosuspend(&slave->dev);
++	if (have_pm_ref) {
++		pm_runtime_mark_last_busy(&slave->dev);
++		pm_runtime_put_autosuspend(&slave->dev);
++	}
++mgr_put:
++	if (have_mgr_ref)
++		pm_runtime_put(mgr_dev);
+ 
+ 	return ret;
+ }
+@@ -1979,6 +2015,10 @@ int sdw_handle_slave_status(struct sdw_bus *bus,
+ 				continue;
+ 
+ 			ret = sdw_handle_slave_alerts(slave);
++			if (ret == -EAGAIN) {
++				ret = 0;
++				continue;
++			}
+ 			if (ret < 0)
+ 				dev_err(&slave->dev,
+ 					"Slave %d alert handling failed: %d\n",
+-- 
+2.53.0
+
