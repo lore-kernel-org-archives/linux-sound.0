@@ -1,129 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797501711;
-	b=hkF/7o2SHM1DhXorka0w+gB2I+luhx3SJiTzXyYhSqoBdaec8P5IlQPbcJDQx5Sc5iiO
-	 OhRc7zzHFZABQvdpA5l1gx3MSagHtFYcexk2vZRRDyttj0CdRFdOpMuXVmHxlySmrfqgn
-	 LCK03pV4pTStzO4scKuJWvWvzlLZiIy8ZXUH+9g27RL1woo3DhFw28Rad8GmDNXRPGoRb
-	 vecTpVg7gdG38M8DfzvN03ZW7y6Ifkl9uEYU3/fQB+fVEXtzc/hWjWQ3xaN/GbixYBhjv
-	 OUNYoaTu0T0LmiiomGx6EngcL8ozFsvpMK74qhskatRjXYuUYJPJHSw/oFptJfgVsOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501711;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=7Hfg5leaTA5ADfYbMe5TB2TJZm6TNCW1G0aNHg8L+2s=;
-	b=ZrmtYP/FzRi4Cx+FFhSpqfP2tCVmWzDb/jx0/WYdzJ81xR1fyLHwHrcMhYMJeu6pv11v
-	 DQIt7jxgb60wS9N9g9AFLup9JYKmBSxw+2Vc/ZrPzQDcW1hIsQcvvbjMk14kll3mzXPEw
-	 W6wTG9PJa4YBjmoF535iNMhEXx3JceKjD5NGgpKqc9LFKHvRx8PjFJjwyJBX7eaTQUetC
-	 hOEw1V+myfm4O8vCKJOd03BeGVvZrzl1QpjOQZrzS9semtkoZSI5hf69aBe6LXoPnLop4
-	 eld9X8jMZ3JKP+S005XSwsobU2FfSvlTB5SU+SJkFdm7fej0lZ7hzci55k92YoPKKag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AdCpmAll;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=L1InK8Vj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
-Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797502918;
+	b=ncURO5gw93LNCz9W0Yq54I+wRZC7NMcn8a8DIrXk14paiV8Q9I8kQ9SdhidEktnLF3kA
+	 QGeNkVJpxEfTsy41IzvdA03wDSK8PdmYWZhu0q1VG1bZUNi64EWa4RvzK7ffrZfa+c/cW
+	 G9rW7wN5oNR9szUYpM4cpK5pLV8vaWXP3SwVp00zXJVBzi3aw14zwEMxHGYjhHwqOAgHr
+	 puPlLO2EDZoWTutleGiwP7JElaxctTCm3gcad5AQ/opPdu9vnnoj1bRjecwkSQl72Sab9
+	 eL2LPqTX8Jn17VDWUdv1xGcf9POqAVixqNvzp9d1iT5hzsZOFm0BeFvy7IIcSreM/Uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502918;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EZUFxkygHakKeyEguTguS2u3CPCIIbXiYbP/XGcB3NY=;
+	b=XWTWNv3OlOt62R6oAZqPDMuG3Dy9FvAZieCI9yGLBa/Th0CKdqkTdX/fPtO+z3RuZV6y
+	 tXUXwG4A+NX6rmjT7Kn/bDoiUKKCnd6TSIC90Q3UujAm+2KM5SR4hGuJZyMvqZA6aDa40
+	 NzbztWIyzhAiADYavJxEVwWe+csYnBtX9Xw8RfCxy9QqP+S4mGrbwnTc7QDGDGTmSA/4d
+	 fwT3rj/3XcbKE1SPhqspn95Ca32Hx+Oe+3SjSvtKiouZNUvyTGU3FS66QhebqTb784/pg
+	 g0tWQDjb5/MKQPxtrLfRhcCCr6wM3xI5dF+N6760SYheSPoA/eyFFgiDMfw0NOQGmWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qdX6DwJ8;
+	arc=none smtp.remote-ip=91.218.175.46
+Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7C4606A329;
-	Thu, 17 Dec 2026 10:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7C4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85781606A32C
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 10:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85781606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AdCpmAll;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=L1InK8Vj
-Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
-	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH9Io3f2305123;
-	Thu, 17 Dec 2026 04:01:36 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=7Hfg5leaTA5ADfYbMe
-	5TB2TJZm6TNCW1G0aNHg8L+2s=; b=AdCpmAllF6H+1pc5S78urkIGTSLy1snHW3
-	WEUDj23hV0XgR8XUgZkFIppsjotYU7kZQ1wYxf2LHNLQgrZUOhME2k6UBkVewmfl
-	vL6S5fGaSaV3DLo5PrdqzE7fMdPmLrb+QaPndddh1MjCc31Pa4MZu+K2PimbyDSL
-	CCYxKH/Zta6nUCCVXSug7E7grSj7J2y3VSsbFoy8P12g46li9sIDGdWKRuQ9VSND
-	MEtLdHNkn3EuNWoFYAY+oYjDgzTcOdvk2xScyhqmBCvHn39oJPJFlvFzpJRyz+JI
-	I9LYt4nDqE5CYewsuM/DNiF2q08zNeoYc9TytWTBx+vVf5ZO6uGA==
-Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11022077.outbound.protection.outlook.com [40.107.209.77])
-	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4jkrh8t2tg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 04:01:35 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DqxlcGcZvQsBdh/Woc5KBxleaJ3d3X51athpOmQaqbW6NTeSTC1ijg3ZSUoBoV1Ccvi4MZ3ANP80id2+oVNDcKkX1OJ76c1Sy1tDCIy59Hp4X33E7Lew60oZ98fpaTpchINgMiKltkIrBanKibQKbYMWoybM2IKuaCJ2TiP24wDS+Ud6Yrru1bGPc1/GbMKI6E5uouPlDG0iRsfzHMtFVEER+0Wbv/CZtQErR+R4CVnedGoRdo+LFjaL1iChs9aBR2vlOAufaOq8Qht0NPVAukYmO7c8xlq1HK83YH0xU5YV/OVvNyN9oXzYFAThUKLXPdzZKy2DvfOjOBKgrWmsGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7Hfg5leaTA5ADfYbMe5TB2TJZm6TNCW1G0aNHg8L+2s=;
- b=auuBxJRrsRWXfMFYvTaFI1YayC1SuLlx3iL0hU2J5JvKkPs1+5vX9ghVJnKXejIUSNOqRRdPzg/BvcIyB1na7TPHP4bZv/ROfvqxzY7qpvP7HvUICI1uzE2vqUvJ96ouBj2fNcDtiXQOddYovPXo0BLNfmyZozIAclJsnUAs1mfPI8MNH3lwx/bD0g4S6GKCwNttIlbzM8NhWC/PbiO5/JaxaXiPOqWrn3EhTQ6gykerEjlsXozJGiYfmtYhMl6VLGdZHy1QTMiSaZfuyXpmtnCcwwRCZQGd92tDFIo4VhavbQOYO8ZuVKuRnE+fNrZfHkisTP5WnZG3YEaF1v4MhA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7Hfg5leaTA5ADfYbMe5TB2TJZm6TNCW1G0aNHg8L+2s=;
- b=L1InK8VjjpVKHkCoBu2O1cDJAL/NBUSkAyD6zUUUijKryLQrRQsvvtMcVzZLU8FbvpJTlMQtu4sZ4hJxT4FZ+ZwG/qfZFYcA7ANhpxAdVjfbj3gMJZqVEfhceGFsxCf9IT2/q/u5i3qwpeNa9cZL+oPG4dUnk0Oov8zwOl0vGnE=
-Received: from DM2PR05CA0025.namprd05.prod.outlook.com (2603:10b6:5:386::36)
- by IA0PPFE58808BBE.namprd19.prod.outlook.com (2603:10b6:20f:fc04::cdb) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 10:01:33 +0000
-Received: from CY7PEPF000000F5.namprd05.prod.outlook.com
- (2603:10b6:5:386:cafe::72) by DM2PR05CA0025.outlook.office365.com
- (2603:10b6:5:386::36) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
- Dec 2026 10:01:33 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- CY7PEPF000000F5.mail.protection.outlook.com (10.167.247.153) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Thu, 17 Dec 2026 10:01:31 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id E1FFD406543;
-	Thu, 17 Dec 2026 10:01:29 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id BF1D582026C;
-	Thu, 17 Dec 2026 10:01:29 +0000 (UTC)
-Date: Thu, 17 Dec 2026 10:01:28 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Richard Fitzgerald <rf@opensource.cirrus.com>,
-        Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org,
-        patches@opensource.cirrus.com, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
-Message-ID: <ayOy+ANCM2VyJ/qO@opensource.cirrus.com>
-References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
- <179681568742.43862.10317206818155894808@kernel.org>
- <ayFkktCytuwUnieL@opensource.cirrus.com>
- <CANxzQdHKT3_dk0UYQ6U6ZrWUw56o9W2CY3Kufzb4YLgCqwzhbw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qdX6DwJ8
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xD43PfGkLZ/MkxJ/cUr3EJVEmxHwNR1zdTJ1Tym0Lm4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797502915; v=1; x=1798107715;
+ b=qdX6DwJ8g8OQZf/ImEBxMswyFb4CaUM1tQ8AbeaCIqE4BvjM62lf1I4qR6RaN6Ypmut/c0fW
+ sCu2SGZnAJyq3g8j7ssSLj495KADPaqPUnb6Tyb1MA93dp9ZtaPbvpuR9yKdwc+suznqSF5xsTH
+ DJI8uZL2g8RiKYM1Z1yFla5U=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a1d14e55f404ed1d;
+	Thu, 17 Dec 2026 10:21:55 +0000
+X-Mizu-Trace-ID: a1d14e55f404ed1d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
+Date: Thu, 17 Dec 2026 11:20:00 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -133,72 +58,323 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANxzQdHKT3_dk0UYQ6U6ZrWUw56o9W2CY3Kufzb4YLgCqwzhbw@mail.gmail.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F5:EE_|IA0PPFE58808BBE:EE_
-X-MS-Office365-Filtering-Correlation-Id: 598c86dd-d1c5-4899-ed67-08df5c24b9c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|61400799027|36860700016|23010399003|4143699003|11063799006|56012099006|261009223027099003|3023799007|18002099003|16102099003|22082099003|261102123227099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	oh+3zqs8hDVXPmWqd2qIM3I74P4pH2PzZXyHXeKhS8HqeAUsQgLBXGolCN56Kt9ZSXpYW1YhrnMZ68NDgtd0//86QH5yvZTn8CGLXbH4E9sLnlTXuOg5C6qqtrW6u8w402QTvrGyROyR2ons6GxjXE4157rbHAo/r0wCB7/KLPFqrbO5/1aQxaMZxy0fLuCRVfg2W2BWeeUL9rU69VnSJQrmpoVG7AmFx/H7m6uIKVRuxriYmBnQE8oP+3PNg0A1OHZ3tQ1ZDCLwgygnos82uBH2/mYCkD145bqKyvHvMYil57FdXHa/rm1oWv8LvZYbZaffTBKEc5EBLRhAYqt1lHIWp2ILSe9+QRGzQwfguUcq+esHUDIwDs1Rj8qDlGJw0qXXT1guyLweDevPhz0vfEvS3XuyEQQrumKRwKBFFUO/OskHSxPcWqZAYrLUoZz+3/rUYg8R13W3U/nQ/xMPtWFCH9mpyEXAECBzqCn0qiFL4EOcb0kWfenji9zFYUncudxAHOpVTioh7EvrIfCrVvbDbqOOVU1BcZqJ0kfHctQp4QkzfphUVpsJT+gd5WOLsrWmxWY+kM+aHzqU1ucaG3LXfxy22kNrHCmaGcdpznFc26hWzKG9HLuEt724MRoil12ciZ+6RaruB++iOTx+UdKrhPsgPppdtRnizONGoXu7F/+QyAG3yBh+Dyl/WFTaVJpzR6D/Hc74h2RloXV6iQ==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(61400799027)(36860700016)(23010399003)(4143699003)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(16102099003)(22082099003)(261102123227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	4O8UCzQUqGn/ctd1pCUe+jLcNGEc+jqsOvr1yb+q6a5VfPoUoJZFzwLE9pZLcMz0N2pP9Cgq1WEM7LqMnSvweuenPXrK7Oa9Gfw6UR2dwibgc22aL8pemDOkjZUm26r9dcly5YaPJAhmVKbO2gWc4cRM42/uqUZzuua/XpM9hw2QZ6sN/OMIGhrR0Y15tPyaQciQOrybAw4SXbaw1zcKHKIKjTYqwzYiPV3qPB5s72L1iHNs+0OzkuuBnGdG29GlyTHgwNEDogHI61Mxrv9bALrBpVQDLyIhOE4P04u6PrfG0/qsxmJt1F4VXz3CrDaUlmJtM6CSHLYVHD4QZPBI3BhlBd9b/DLiNR4MQpxGZlApT0jJvQOhS6ElHPvqfuroNBJnRfsxKutCC2WseJZ6lPLK0n6tEPy8EszE2iCKWkccn3g5lU+6K8PQX8dkx2/S
-X-Exchange-RoutingPolicyChecked:
-	T1tVvkFspuFAztfoePmhPWijkEA0TuBtbd345LxFDxuUR677YwqccktXEbMa3j5pnBMYIJSnNyYqiIuyUturNYB+3Oz6RxJ8AeBfDIejHKAWvzPn7e8wCxxokCkdPZW9HvhPBLus061aVnq0lXYFcjpO4uvGq80YrrRnGpxPdd4meqduYlGeK9UL8SdJQuvm+rnGEWBh30MtFtzI8uJkwjs28uHXt2ZfiqsUcU9BqME1MJrYJZy4WaSBSF/vsjP2xfKQwFXASl6FDvw8On//KloyRQLyDhcBntulaIKHanX+vlDPZ1FX3gClfyMKQNj/w00UxCgmztSU+6fKbsxQMg==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:01:31.2484
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 598c86dd-d1c5-4899-ed67-08df5c24b9c8
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CY7PEPF000000F5.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPFE58808BBE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX0aTEofwg5rw1
- +wIojM505Vqrbh7rAZO9hw30xpIf3P5a+0eTrk7xPFMkGNTNC5O0IQvHvzm1QehfAORtZf+qzlP
- Rvbd5yfByWKaYS49X/yhWDcEg4Cbubo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX8SSAD6w9bOit
- NTwfTnWLRrFGqwtwLb83VWavvEssa+2u8Wy0wNTEcecVRl27ZJkedPS20UzVQX0dgJZwZLxghlZ
- ex1NHLPsIm0TNv7QaAbzRDZqcVBhaLN+5YndAkE5Ylz+URV8vo5zTcKiJJZeh9JVcnEiEItqN8r
- jod3jbwhPAYFPQs//snAYHWL5J8tNX1ttMbSWzrggesCa67bjKy2dEBqBmXFx5eGKN2DkG3K9bB
- vXf3wK26GLeaHVYA86yIlVj/aNkhV+RCmy+hu4wZ+uImDFyqJJ7ZwwIsWtl1l4AkXEb40XdX7Xj
- 81LldJEiZHF6tDbiRM2UIR4TpDjHpSAqyMmpLPD+nxQVB5oVsZiAICzxQK1TgoMg5aLcIlDKbJC
- MTCNDiRJSW8dha2GmHAw2k0OM0mCC/SMedr0LGQdFI0oFlPMQFZtOMF80PlbtSPAgxG7Ld3dpWf
- 5aA0oF1GvgQiVHsM5dA==
-X-Proofpoint-GUID: 6ZWht58gzVPkL2QqJnika1mKL4HTj9d1
-X-Proofpoint-ORIG-GUID: 6ZWht58gzVPkL2QqJnika1mKL4HTj9d1
-X-Authority-Analysis: v=2.4 cv=MOT1C8Zl c=1 sm=1 tr=0 ts=6b23b2ff cx=c_pps
- a=X4ZH2kTj14Xf3yjbCCnrEw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
- a=KYgB_yImq4Qx1G5hPegA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
+ audio DSP is down
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
+ <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
+ <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 10:53:49PM -0300, Fabricio Akio wrote:
-> > On Tue, Dec 15, 2026 at 02:20:51PM +0000, Lee Jones wrote:
-> > > Would gpiod_direction_output_raw() make this cleaner?
-> >
-> > Man, I swear I looked to see if that existed :-) yeah that would
-> > definitely be better.
+
+>>> The SoundWire controllers in the LPASS can't be accessed while the
+>>> audio DSP is down. On the Lenovo Yoga Slim 7x, stopping the ADSP
+>>> through the remoteproc sysfs interface while audio is playing triggers
+>>> a hard reset of the machine about 10 seconds later, when the controller
+>>> runtime suspends and reads its command FIFO status. Stopping the ADSP
+>>> while audio is idle is fine, as nothing accesses the controllers then.
+>>
+>> Maybe a stupid question but why are you trying to stop the audio DSP
+>> while something that depends on the DSP is active?
 > 
-> I considered it but chose gpiod_direction_output() because the raw
-> call does not apply the line's open-drain or bias flags, and the
-> driver applies them today through its GPIOD_OUT_LOW request. No
-> device tree in linux-next has one of these codecs, so I know of no
-> board that sets them.
+> Thank you for the reviewing, Pierre-Louis!
+> 
+> Not a stupid question. Two reasons:
+> 
+>  - The ADSP can crash at any time, and remoteproc then restarts it,
+>    whatever is using it. Playback is the most likely moment for that.
+>    Stopping it through sysfs is how I reproduce the crash case.
 
-I think all the other reset calls in the driver use raw, so I
-think this change should be fine.
+I don't completely disagree with the problem statement, just that if the
+DSP crashes then why not restart cleanly from a clean slate assuming
+that nothing is actually operational on the SoundWire side.
 
-Thanks,
-Charles
+>  - The remoteproc sysfs interface lets user space stop and start the
+>    ADSP whenever it wants, and the kernel has no say in when that
+>    happens. Whatever the timing, that must not leave audio broken, let
+>    alone hard reset the machine, which is what happens today on the
+>    Yoga Slim 7x.
+
+The sysfs interface may be used at any time, but you do control what
+happens if a restart is requested. You could very well have a structured
+power-down/power-up sequence that models dependencies and timing.
+
+>> This entire patch feels like the device model and power/clock
+>> dependencies between DSP and controller aren't quite right.
+>>> Register for the LPASS SSR notifications. Before the DSP shuts down,
+>>> while it is still running, stop accessing the controller and take a
+>>> runtime PM reference so that it doesn't suspend. If it is active, also
+>>> disable its interrupt and turn off hclk then. Once the DSP is up again,
+>>> suspend the controller without accessing it. Its next resume enables
+>>> hclk, which fails until the LPASS clock votes are restored, then marks
+>>> the peripherals unattached, since they lost sync with the bus or were
+>>> reset with it, and resets and enumerates the bus.
+>>
+>> again shouln't you have some kind of device_link or a strict
+>> parent-child relationship so that the frameworks take care of power
+>> management transition in an orderly fashion.
+> 
+> I agree it would be nicer if the frameworks handled it, but I don't see
+> a dependency they could act on here. What the controller depends on is
+> the LPASS clock votes, which the DSP drops when it stops. The DSP is a
+> remoteproc whose platform device stays bound across a stop or a crash,
+> and it has no runtime PM state that reflects whether it is running, so
+> a device link to it would never trigger. The clock controller providing
+> the votes is kept across DSP restarts on purpose, so that its consumers
+> aren't torn down and probed again on every restart [1].
+> 
+> The SSR notifier is what other drivers in the LPASS use for this.
+> qcom-ngd-ctrl, the SLIMbus controller, registers for the "lpass" SSR
+> notifications, takes a runtime PM reference without resuming on
+> QCOM_SSR_BEFORE_SHUTDOWN, disables the controller, and brings it back
+> after QCOM_SSR_AFTER_POWERUP. This patch does the same for the
+> SoundWire controller.
+
+Without background on the hardware, this explanation is unfortunately
+not very clear for me.
+
+The part that I don't really understand is that even if you receive a
+notification, you still have lots of minor steps (prepare/enable clock),
+racy state variables (dsp_down, dsp_restarted, etc).
+
+The use of suspend on power-down is questionable, in that suspend can
+legitimately generate accesses to the bus.
+
+You are also doing too much by checking if the DSP is still running in
+the power_down notification, and suspending during the power_up. That's
+very confusing. It'd be way simpler if you did things one step at a
+time, e.g. power_down means a teardown and power_up a complete bus restart.
+
+>>> +/*
+>>> + * The controller sits in the LPASS, which is unclocked while the audio DSP is
+>>> + * down. Accessing it then resets the SoC, so don't.
+>>> + */
+>>>  static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+>>>  				  u32 *val)
+>>>  {
+>>> +	if (READ_ONCE(ctrl->dsp_down)) {
+>>> +		*val = 0;
+>>> +		return SDW_CMD_FAIL;
+>>> +	}
+>>> +
+>>
+>> and what now? how are upper layers supposed to deal with a communication
+>> failure?
+>>
+>> Shouldn't the whole point be to *prevent* such situations from occurring?
+> 
+> Preventing it is the point, and the runtime PM reference does that for
+> the access that resets the machine today, the one in runtime suspend.
+> The check on register access is for the crash case: there, the DSP is
+> already gone at QCOM_SSR_BEFORE_SHUTDOWN, and the stream teardown that
+> follows when the sound card goes away still disables and deprepares the
+> stream, which transfers on the bus. Failing those transfers is the only
+> safe option, and the teardown carries on regardless, as the card is
+> being removed. I'll document it as that in v2.
+
+Yeah but the entire stream state machine assumes the hardware is
+functional. It doesn't make sense to disable/deprepare a stream if the
+hardware is gone already. Somehow you need a kill switch for the whole
+SoundWire bus/streams, where you only deal with clock/power usage. On
+restart you assume that it's a hardware/bus reset and work from there.
+
+>>>  	*val = readl(ctrl->mmio + reg);
+>>>  	return SDW_CMD_OK;
+>>>  }
+>>> @@ -461,6 +481,9 @@ static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+>>>  static int qcom_swrm_cpu_reg_write(struct qcom_swrm_ctrl *ctrl, int reg,
+>>>  				   int val)
+>>>  {
+>>> +	if (READ_ONCE(ctrl->dsp_down))
+>>> +		return SDW_CMD_FAIL;
+>>> +
+>>>  	writel(val, ctrl->mmio + reg);
+>>>  	return SDW_CMD_OK;
+>>>  }
+>>> @@ -1862,6 +1885,69 @@ static int qcom_swrm_multi_master_setup(struct qcom_swrm_ctrl *ctrl)
+>>>  	return ret;
+>>>  }
+>>>  
+>>> +/*
+>>> + * The audio DSP owns the LPASS clocks, so the controller can't be accessed
+>>> + * from when the DSP starts going down until the clock votes are restored
+>>> + * after it is back, which is later than QCOM_SSR_AFTER_POWERUP. Keep the
+>>> + * controller from suspending meanwhile, as suspending accesses it, and reset
+>>> + * the bus on the next resume, whose clock enable only succeeds once the votes
+>>> + * are back.
+>>> + */
+>>> +static int qcom_swrm_ssr_notify(struct notifier_block *nb,
+>>> +				unsigned long action, void *data)
+>>> +{
+>>> +	struct qcom_swrm_ctrl *ctrl = container_of(nb, struct qcom_swrm_ctrl,
+>>> +						   ssr_nb);
+>>> +
+>>> +	switch (action) {
+>>> +	case QCOM_SSR_BEFORE_SHUTDOWN:
+>>> +		if (ctrl->dsp_down_pm_ref)
+>>> +			break;
+>>> +
+>>> +		/* No transfer in flight from here on */
+>>> +		mutex_lock(&ctrl->bus.msg_lock);
+>>> +		WRITE_ONCE(ctrl->dsp_restarted, true);
+>>> +		WRITE_ONCE(ctrl->dsp_down, true);
+>>> +		mutex_unlock(&ctrl->bus.msg_lock);
+>>
+>> yuck. what does the lock used for messages on the bus have to do with
+>> power dependencies?
+> 
+> Fair. It was there to make sure no transfer was in flight when the
+> controller is marked down, but that isn't needed: after a crash the DSP
+> is gone already, and on a stop it is still running at that point, so
+> an in-flight transfer is still safe. I'll drop it in v2.
+> 
+>>> +
+>>> +		if (pm_runtime_get_if_active(ctrl->dev) > 0) {
+>>> +			/*
+>>> +			 * The DSP is still running, so hclk can still be
+>>> +			 * turned off. Do it now, so that resuming after the
+>>> +			 * restart can only enable it, and access the
+>>> +			 * controller, once the LPASS clocks are back.
+>>> +			 */
+>>> +			disable_irq(ctrl->irq);
+>>> +			clk_disable_unprepare(ctrl->hclk);
+>>> +			ctrl->hclk_released = true;
+>>> +		} else {
+>>> +			pm_runtime_get_noresume(ctrl->dev);
+>>> +		}
+>>
+>> that's also weird, the use of get_if_active() and get_noresume() on two
+>> sides of a branch doesn't sound good to me - all kinds of race
+>> conditions could happen.
+> 
+> Agreed, a runtime suspend or resume can be in progress between the
+> check and the action. I'll rework it in v2 so that it is serialized
+> against the runtime PM callbacks.
+> 
+>>> +		ctrl->dsp_down_pm_ref = true;
+>>> +		dev_dbg(ctrl->dev, "audio DSP going down, controller disabled%s\n",
+>>> +			ctrl->hclk_released ? " while active" : "");
+>>> +		break;
+>>> +	case QCOM_SSR_AFTER_POWERUP:
+>>> +		if (!ctrl->dsp_down_pm_ref)
+>>> +			break;
+>>> +
+>>> +		ctrl->dsp_down_pm_ref = false;
+>>> +		pm_runtime_mark_last_busy(ctrl->dev);
+>>> +		/*
+>>> +		 * Suspend now, without accessing the controller, so that the
+>>> +		 * next user resumes it and resets the bus. If a peripheral is
+>>> +		 * still active, suspend once it isn't.
+>>> +		 */
+>>> +		if (pm_runtime_put_sync_suspend(ctrl->dev) < 0)
+>>> +			pm_request_autosuspend(ctrl->dev);
+>>> +		break;
+>>> +	default:
+>>> +		break;
+>>> +	}
+>>> +
+>>> +	return NOTIFY_OK;
+>>> +}
+>>> +
+>>>  static int qcom_swrm_probe(struct platform_device *pdev)
+>>>  {
+>>>  	struct device *dev = &pdev->dev;
+>>> @@ -2051,6 +2137,18 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+>>>  	pm_runtime_set_active(dev);
+>>>  	pm_runtime_enable(dev);
+>>>  
+>>> +	/* Only an MMIO controller is in the LPASS */
+>>> +	if (ctrl->mmio) {
+>>> +		ctrl->ssr_nb.notifier_call = qcom_swrm_ssr_notify;
+>>> +		ctrl->ssr_cookie = qcom_register_ssr_notifier("lpass",
+>>> +							      &ctrl->ssr_nb);
+>>> +		if (IS_ERR(ctrl->ssr_cookie)) {
+>>> +			dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
+>>> +				 PTR_ERR(ctrl->ssr_cookie));
+>>> +			ctrl->ssr_cookie = NULL;
+>>> +		}
+>>> +	}
+>>> +
+>>>  #ifdef CONFIG_DEBUG_FS
+>>>  	ctrl->debugfs = debugfs_create_dir("qualcomm-sdw", ctrl->bus.debugfs);
+>>>  	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
+>>> @@ -2082,6 +2180,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
+>>>  {
+>>>  	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
+>>>  
+>>> +	if (ctrl->ssr_cookie)
+>>> +		qcom_unregister_ssr_notifier(ctrl->ssr_cookie, &ctrl->ssr_nb);
+>>> +
+>>>  	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
+>>>  		pm_runtime_disable(&pdev->dev);
+>>>  		if (!pm_runtime_status_suspended(&pdev->dev))
+>>> @@ -2161,15 +2262,53 @@ static int swrm_runtime_resume(struct device *dev)
+>>>  	int ret;
+>>>  
+>>>  	/* no bus of its own; the primary restarts the link */
+>>> -	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
+>>> -		return clk_prepare_enable(ctrl->hclk);
+>>> +	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
+>>> +		ret = clk_prepare_enable(ctrl->hclk);
+>>> +		if (!ret) {
+>>> +			WRITE_ONCE(ctrl->dsp_restarted, false);
+>>> +			WRITE_ONCE(ctrl->dsp_down, false);
+>>> +		}
+>>> +		return ret;
+>>> +	}
+>>>  
+>>>  	if (ctrl->wake_irq > 0)
+>>>  		qcom_swrm_mask_wake_irq(ctrl);
+>>>  
+>>> -	clk_prepare_enable(ctrl->hclk);
+>>> +	/*
+>>> +	 * hclk can't be enabled without the LPASS clock votes, e.g. while the
+>>> +	 * audio DSP is down, and the controller can't be accessed without it.
+>>> +	 */
+>>> +	ret = clk_prepare_enable(ctrl->hclk);
+>>> +	if (ret) {
+>>> +		dev_err_ratelimited(dev, "failed to enable hclk: %d\n", ret);
+>>> +		if (ctrl->wake_irq > 0)
+>>> +			qcom_swrm_unmask_wake_irq(ctrl);
+>>> +		return ret;
+>>> +	}
+>>>  	enable_irq(ctrl->irq);
+>>>  
+>>> +	if (READ_ONCE(ctrl->dsp_restarted)) {
+>>> +		WRITE_ONCE(ctrl->dsp_restarted, false);
+>>> +		WRITE_ONCE(ctrl->dsp_down, false);
+>>> +		dev_dbg(dev, "audio DSP restarted, resetting the bus\n");
+>>> +
+>>> +		/* The peripherals lost sync with the bus, or were reset with it */
+>>> +		sdw_clear_slave_status(&ctrl->bus,
+>>> +				       SDW_UNATTACH_REQUEST_MASTER_RESET);
+>>> +		reset_control_reset(ctrl->audio_cgcr);
+>>> +		swrm_restart_link(ctrl);
+>>> +
+>>> +		/* swrm_restart_link() only enumerates without clock stop */
+>>> +		if (!ctrl->clock_stop_not_supported) {
+>>> +			wait_for_completion_timeout(&ctrl->enumeration,
+>>> +						    msecs_to_jiffies(TIMEOUT_MS));
+>>> +			qcom_swrm_get_device_status(ctrl);
+>>> +			sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+>>
+>> this is super-odd, this should be done by the SoundWire core. Drivers
+>> aren't supposed to deal with enumeration and device status directly.
+> 
+> This is the sequence the qcom driver already uses: the controller
+> enumerates in hardware, and the driver passes the result to the core
+> with sdw_handle_slave_status(), in probe, in the interrupt handler, and
+> in runtime resume for buses without clock stop. The patch reuses it for
+> a bus that was reset. A core helper for re-enumerating after a manager
+> reset would be cleaner, and I'm happy to look at one, but it would also
+> change the existing callers.
+Humm, not sure what enumeration means for a controller. The enumeration
+sequence is defined in the SoundWire spec only for peripherals.
