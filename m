@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506537;
-	b=OENgTNy+4FzorGKtuBMtvz1ee1gPpgNnAu0XaLUGON5V+H3KWJ9kVz59LIzHtqJApe3I
-	 GUCjeP5QHcJZ40dBtEPRyP8gHUCmRkHWgZxOb31MxTORwAhvusNsHZDl+1h3glbPPAQ2g
-	 VwGw+GjLIrLOT6AipqELMdFDpLUpqA5hUocK8EK4T3/IZmjQ8zzlqtgsdGeFp5tE3TDEg
-	 lIjysBnTsbFsyByXnxrZjMGwFjLe3T0yCAUd22+SQyJqE9ydrw1Byb9K3Z7+nNhAffcdf
-	 hgxAreRfY76AdR58EBMNCSmn1NFBNiUjLVGG2Fvgk7xJLxLbNy/M5mx4B84ztMCUFhA==
+	t=1797506644;
+	b=Oe791fDzzrDyV4hGKhaPToe6JdRzXOB3kZJl+gyXeBIh26V5l93otzI+41y7Tfnhzjsf
+	 jx9DwJrVFyehlrwEBbUEP0Jf8AQKWV5p6Dq/REZMcxyiFP6xE4wdicB+jcRSQIhkEvsis
+	 grV1FJQE78XE0lDWeLYqqNNJ3dEooUlWbwPu/FgT04rYluZRRMQNwYoKxOo6MxBRJcRz4
+	 XR0L8RiooD097Qg5UWoMkqf4aP1AsByM8/joklyGGmDtYJHNBydHXDfdNRp0c/d46iMMH
+	 3izunVsMxwEQrh7OaTrp0RtruSaCnuOIFED6oaZykGDxiWMiI6G6V7t6YfngA6OxxXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506644;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=L9NH4dBNVo9kmOk3CeHYoAQBu/VNNFx3hcEzt+TU4og=;
-	b=wZFzMmlyCqz6y/Day2wDR/DYo9gt68Sx5FQVEOCS5UgryJ9cf5LkXg4yB+gkCkbA4it8
-	 El4LN/1QAC98fjh3YN4JtvpW/ZPihiY4vCZmXe+jm785FtrJEdIWejpiYydCgKG+UYfvy
-	 PQAoCHP7OByOhUfQkfWR2Z6N1I7hFUvq3/UwMmwz0w85gkpZgdSZehx0UXE146rRm5oYv
-	 pdqw25oXqeluHoNpJWkQQtYBF2cJWCGebPRXT4cZElKLZpEQ9M62FcNyoah81EBRcSKXM
-	 pSm8Oj7QRW5A0fixGh8s/PjIzrB0dYA++2OQM0WnzMDkQ7R6YlETFL/RFmYcJOjC7Sg==
+	bh=6U1HsY2fz4/IDN2v+S/0EiWGb8U5UoVFOjPoJLjFCXw=;
+	b=359gVL0LnkdWcYTY9ZOF1uhTp5eJwJruc0/UcS7y2Kdx4y3magYv9r15qx408jfmEg31
+	 X9uUc2deGGxdwNC+9hIP+db6uCW7jpUXNLqjlEkL+eK4/AbEKmsLjWD/Zpo2N4fupdFmA
+	 fOlhkZH8esrMkQIIUjNjQFzXc8uxmjum4t5JIpeR7ErQSD7k4YtaUWKwPfRXLcJmsgLio
+	 TDznx6lbP7fV1W6MPoTyRU11ueVDuP/uZ6BfQ9E3ub+6SytjkvbzIpZPINydASZ9iy0EM
+	 ahWFhqgjV9cbnyXzl2n8LJNKa3BomtQNhVrmJXKDLopTFFVc3ZcH49d8eanbrPctBJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYrBYfJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N96Lcu89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED89606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06850606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:24:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYrBYfJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C4B1F00936;
-	Thu, 17 Dec 2026 11:22:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N96Lcu89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055641F00936;
+	Thu, 17 Dec 2026 11:24:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506537;
-	bh=L9NH4dBNVo9kmOk3CeHYoAQBu/VNNFx3hcEzt+TU4og=;
+	s=k20260515; t=1797506643;
+	bh=6U1HsY2fz4/IDN2v+S/0EiWGb8U5UoVFOjPoJLjFCXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZYYrBYfJDGNqgCP6FfbK3kd4egP0TRmSZmBey828Ah2cHJ/ZtLAPt4GokFig1gRnv
-	 OG2BlKAHaY0IDsvL+9h8MRRNZDJpF+1xWZoyUmEGCo35/wwlQ+i+tLsioOMsqOA66x
-	 2L3GCV1ij38jvIXKNeUOsB9n4RJlsXBntKODCJnn8pUQywpkE0mZP8Iev+CKt7UfNZ
-	 iCZSxPrNj2Z+JP9wMoPgItpoxUDzmCyWOmsw+ihPZ7t+jO5AY+MQWnzZgc/jh4D0W9
-	 iVd9YaWhXF4JnBhu6O8c3dMHah/tbCpzW1lG2/Mq40cyLBenOYUdKbK1H0oPeA9Pvc
-	 S8VYPtARpz1PA==
-Message-ID: <sashiko-outbox-275127@kernel.org>
+	b=N96Lcu89pXVTxh8FDxFNXrINtwWmxVqcJVyxG6b/sa7EF7yvJpRXD1iK4WZCay8eP
+	 PD3xHqfRiD/ismh9mJPOHYhaRz8bj0b80uSZwFqN66Zi4fAQBbrrTCVhtqmIwlNrPZ
+	 jKXQPcs1jMd5AuKQeVay1x00BrtzJXt/2hZyo6Z8yxhA0k60P1xuVhhxa8Yw0sJ2it
+	 iIBy0TJta1ZXp9Tk9ys7Jx3+iZnxWbSKtBFTu1nkQAln3M0ixbcHlIhgOkhLeCCEtU
+	 yC6h4TOa1iJqidpsNKo++UwGv5uih841hVW/9tLJemU/FcbQz7YAio8AjIk/BLE2fP
+	 oyPqdotx/sNPg==
+Message-ID: <sashiko-outbox-275128@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 14/23] soundwire: amd: pm_runtime guard in remove
- path
+Subject: Re: [PATCH v10 06/23] soundwire: amd: fix IRQ thread dropping
+ STATUS_0TO7 on simultaneous wake
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217110108.3531886-15-Vijendar.Mukunda@amd.com>
+In-Reply-To: <20261217110108.3531886-7-Vijendar.Mukunda@amd.com>
 References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-15-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-7-Vijendar.Mukunda@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,107 +61,108 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:22:17 +0000
+Date: Thu, 17 Dec 2026 11:24:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] soundwire: amd: racy pm_runtime_enabled() check in
-  amd_sdw_manager_remove()
-- [Low] soundwire: amd: commit message misstates
-  platform_device_unregister() PM flow
+- [Medium] soundwire: amd: amd_sdw_irq_thread() wipes post-wake
+  STATUS_0TO7/8TO11 bits
+- [Medium] soundwire: amd: wake fallthrough wipes STATUS_0TO7 after
+  pm_request_resume()
 --
 
-commit a53c84b4d76d9f462fe0d5623dbe8bc7bf0a250a
+commit 449e8df54980e3d006090208f36c3a1884bdfcc4
 Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 
-soundwire: amd: pm_runtime guard in remove path
+soundwire: amd: fix IRQ thread dropping STATUS_0TO7 on simultaneous wake
 
-This commit guards pm_runtime_disable() in amd_sdw_manager_remove() with
-pm_runtime_enabled() so runtime PM is only disabled if it was enabled.
-
-> Guard pm_runtime_disable() so it is only called when runtime PM
-> was actually enabled. amd_sdw_manager_start() calls pm_runtime_enable()
-> only at the very end, after several fallible hardware init steps. If
-> sdw_amd_startup() fails mid-loop (one manager started, the next fails
-> before pm_runtime_enable()), sdw_amd_exit() triggers
-> platform_device_unregister() for all managers. Calling
-> pm_runtime_disable() on the partially-started manager finds
-> disable_depth already at its initial value of 1, silently increments it
-> to 2 and returns without a warning, so a later pm_runtime_enable() would
-> only bring it back to 1 and leave runtime PM disabled. Use
-> pm_runtime_enabled() to skip the call when it was never paired with an
-> enable.
-
-[Severity: Low]
-Is the commit message accurate about how the unbalanced
-pm_runtime_disable() affects a later pm_runtime_enable()?
-
-platform_device_unregister() calls platform_device_del() (which runs
-pm_runtime_remove() -> __pm_runtime_disable() unconditionally) and frees
-the device via platform_device_put().  No later pm_runtime_enable() can
-run on that struct device.
-
-Keeping disable_depth at 1 across amd_sdw_manager_remove() instead matters
-when the driver is unbound and rebound to the same struct device without
-deleting it, such as under CONFIG_DEBUG_TEST_DRIVER_REMOVE in
-really_probe() or via sysfs unbind/rebind.
+This commit removes the early return after amd_sdw_process_wake_event()
+in amd_sdw_irq_thread() and clears AMD_SDW_WAKE_STAT_MASK from the local
+status_change_8to11 variable so any simultaneous slave status bits are
+still processed.
 
 > diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_mana=
 ger.c
-> index 08790454a9197..40257a8d5884f 100644
+> index 75ad4b597d608..2a4520b851809 100644
 > --- a/drivers/soundwire/amd_manager.c
 > +++ b/drivers/soundwire/amd_manager.c
-> @@ -1265,7 +1265,8 @@ static void amd_sdw_manager_remove(struct platform_=
-device *pdev)
->  	struct amd_sdw_manager *amd_manager =3D dev_get_drvdata(&pdev->dev);
->  	int ret;
+> @@ -1110,8 +1110,11 @@ static void amd_sdw_irq_thread(struct work_struct =
+*work)
 > =20
-> -	pm_runtime_disable(&pdev->dev);
-> +	if (pm_runtime_enabled(&pdev->dev))
-> +		pm_runtime_disable(&pdev->dev);
->  	amd_disable_sdw_interrupts(amd_manager);
->  	cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
->  	cancel_work_sync(&amd_manager->amd_sdw_work);
+>  	dev_dbg(amd_manager->dev, "[SDW%d] SDW INT: 0to7=3D0x%x, 8to11=3D0x%x\n=
+",
+>  		amd_manager->instance, status_change_0to7, status_change_8to11);
+> -	if (status_change_8to11 & AMD_SDW_WAKE_STAT_MASK)
+> -		return amd_sdw_process_wake_event(amd_manager);
+> +
+> +	if (status_change_8to11 & AMD_SDW_WAKE_STAT_MASK) {
+> +		amd_sdw_process_wake_event(amd_manager);
+> +		status_change_8to11 &=3D ~AMD_SDW_WAKE_STAT_MASK;
+> +	}
+> =20
+>  	if (status_change_8to11 & AMD_SDW_PREQ_INTR_STAT) {
+>  		amd_sdw_read_and_process_ping_status(amd_manager);
 
 [Severity: Medium]
-Can this unlocked pm_runtime_enabled() check race with
-amd_sdw_manager_start() and leave an unbound device with runtime PM
-enabled?
+Can falling through after amd_sdw_process_wake_event() wipe newly latched
+post-resume bits in ACP_SW_STATE_CHANGE_STATUS_0TO7 and
+ACP_SW_STATE_CHANGE_STATUS_8TO11?
 
-pm_runtime_enabled() reads dev->power.disable_depth without
-dev->power.lock, and sdw_amd_startup() calls amd_sdw_manager_start()
-without device_lock() after platform_device_register_full() has already
-exposed sysfs unbind:
+amd_sdw_process_wake_event() queues amd_resume_runtime() asynchronously
+on pm_wq via pm_request_resume(), while amd_sdw_irq_thread() continues on
+system_wq and unconditionally zeroes both status registers at its tail:
 
-CPU0                                CPU1
-sdw_amd_startup()
-  amd_sdw_manager_start()
-    pm_runtime_use_autosuspend()
-    pm_runtime_set_active()
-                                    sysfs unbind
-                                      amd_sdw_manager_remove()
-                                        pm_runtime_enabled() =3D=3D false
-                                        /* skips pm_runtime_disable() */
-    pm_runtime_enable()
-                                      device_unbind_cleanup()
-                                        pm_runtime_reinit()
-                                          pm_runtime_enabled() =3D=3D true
-                                          return;  <-- skips reset
+drivers/soundwire/amd_manager.c:amd_sdw_irq_thread() {
+    ...
+	if (status_change_8to11 || status_change_0to7)
+		schedule_work(&amd_manager->amd_sdw_work);
+	writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_8TO11);
+	writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_0TO7);
+}
 
-Because sysfs unbind does not delete the platform_device, the unbound
-device stays RPM_ACTIVE with use_autosuspend set and disable_depth at 0,
-keeping the parent ACP PCI device's child_count elevated and blocking
-parent runtime suspend.
+Because system_wq and pm_wq are not serialized, amd_resume_runtime() can
+restart the bus and hardware can latch peripheral attach or alert bits
+before amd_sdw_irq_thread() reaches those trailing writes (especially if
+amd_sdw_read_and_process_ping_status() blocks on bus.msg_lock).  Those
+writes then discard the new events before the re-queued work item reads
+them, causing missed jack-detection alerts or Device 0 re-enumeration.
 
-The unlocked read of dev->power.disable_depth is also a data race against
-pm_runtime_enable() in amd_sdw_manager_start(), and against
-device_suspend_late() -> pm_runtime_disable() when sof_probe_work tears
-down on error during system suspend.
+Note that commit "soundwire: amd: remove STATUS_8TO11 clear from
+amd_sdw_process_wake_event()" removes the duplicate clear inside
+amd_sdw_process_wake_event(), but the trailing clears in
+amd_sdw_irq_thread() remain.  Clearing the status registers right after
+reading them, before queuing pm_request_resume(), and skipping registers
+whose snapshot was zero would avoid losing post-wake events.
 
-Tracking runtime PM enablement with a driver-owned flag serialized between
-amd_sdw_manager_start() and amd_sdw_manager_remove() would avoid relying
-on pm_runtime_enabled().
+[Severity: Medium]
+On a wake-only interrupt from runtime suspend, does removing the early
+return introduce a race that clears ACP_SW_STATE_CHANGE_STATUS_0TO7 after
+the bus clock has already resumed?
+
+Previously, amd_sdw_irq_thread() returned immediately on wake and never
+wrote ACP_SW_STATE_CHANGE_STATUS_0TO7.  Now it falls through and writes
+0x00 to ACP_SW_STATE_CHANGE_STATUS_0TO7 even when status_change_0to7 was
+zero:
+
+CPU0 (system_wq)                    CPU1 (pm_wq)
+amd_sdw_irq_thread()
+  read STATUS_8TO11 (wake)
+  read STATUS_0TO7 (0)
+  amd_sdw_process_wake_event()
+    pm_request_resume()
+                                    amd_resume_runtime()
+                                      amd_sdw_clock_stop_exit()
+                                        write AMD_SDW_CLK_RESUME_REQ
+                                        <peripheral latches STATUS_0TO7>
+                                        <IRQ queues amd_sdw_irq_thread>
+  writel(0x00, STATUS_0TO7)         <-- wipes post-resume status
+
+Because writing 0x00 clears the whole register rather than write-1-to-
+clear, a waking peripheral's alert or re-attachment (such as headset jack
+detection) is silently lost before the next run of amd_sdw_irq_thread()
+can read it.  Deferring pm_request_resume() until after the status
+registers are cleared would prevent this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217110108.3531=
-886-1-Vijendar.Mukunda@amd.com?part=3D14
+886-1-Vijendar.Mukunda@amd.com?part=3D6
