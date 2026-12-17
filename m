@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506378;
-	b=lIfJoMT8Im2LnLKwPLyMR8LZLNnC+D0Gg6p6q8+KaO1UJWwBL6jFtWLTlC3TNzJ1IHyK
-	 uKD96CXf36/irh5KUuCoPpUkEs2Bxads0/1z+A/wAURY6ncXqN+Gl+JJGi+ex6XygwB+6
-	 eW9Leqv8QAqESAoivcujJm52Q6g9WYucmOpURMTw0NJ0JIcNfUDOjJmazBlUMftZQvBMJ
-	 L9KcJ1t1/cYxDGOJ75o+F06GDtjAAgM/cYdVxIME9Xw2X1Gl+1OvS1YQns1UsyGHzrAsE
-	 euuKmnN04LxCMuYDsemOPcXbjsbg2HELZV9HQwBKiiAPw7v7sOokpceGF7+Zkw+OdkQ==
+	t=1797506444;
+	b=i1PFG5/rM7k+OVWMNHR3lO0vz0Qi2gVrzWVSmD7dt1GAJ9GQ1B8mrZWeu4CDyp2WpByB
+	 AIj5fnGSAb3H6+vctmWdhxZTRCQ7lqE5m1bvDl0FX7a0hyRZaBRQnB7DtV9UCVxO3H89o
+	 Tp4q0KA5Ki0QimV98hPCrcnT03IqQJ+eR1nJTNZssM4zSLCOcGqBRxsJSNwUsU9pXatGn
+	 0eKWSLZJmniNht6yOjrb3Vv3y4XPKPIBBsdOXPiOvlv1BHyC/Jdb6Cd75FDae4o1Gk7D3
+	 +3tySOlz1TWFRbIah5bwiYXhf2dbAH3oX7BkM8Ro2mPmmhJ131mu3yvEV1KIVRvPf0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506444;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ek5eL7gpCU6Vhta2hy5BNOEVSGCjqsvlUvAZkw8yv+g=;
-	b=hvwKLSo7Ax8PZm5SzKdU5fg8usNpe1DB6NvlJZG6AdPNywUhQEQW/yeur5a4fJ6RDi1S
-	 LL4/AAL3vF1k2zz56L0TldLtWc7nTfHb8XALGHlT645xOX+U5qMxenkbiSN/7LzFNMI3V
-	 E1veBrotx4PaFx2kkxtDU0tta/lf9F9DYOIhpGi6vSxkRTiPoXSo9nCrrnhsDP0aXDGzf
-	 CCYCnC91Ya816AzKXEWz5C26wI7gnUgAoeuZjpXHF2uIrFHBnVkfQ6cjIqNkmiCB4m6GA
-	 rC2j/Ikuf2gogiIQrCLoW8uBxC7hE10Og3ix9WsWBEqLhg5vcT+T4kH8vi4o7SoaH7Q==
+	bh=a2a4aJbDJLbXJhiJ3V1v331EQT/pUuOJN0NeCCLo4Ww=;
+	b=aPAlw1Jh8TlE9qW4sKHnTrlJJ8AqXtEcP+GHqCBLN7HUCx2w47JGPNdB5ZzknIoIbqmc
+	 iYOWOKVV+qtkIp483J9lcXY3hKRdHhI1VpBJw0uWHyaBSGSOS9B8hzcRVrvYe0om9077B
+	 PPvw5aFTQWJw0mzDFjWE2nMiw1WyrS5DB4LbuDSKr6y/etuoPclTekRZX0s2Zn5hKcxrs
+	 LEAA4ikJ0BSf20KdUNA9cVUtEH6BhuQClmLSOD4bJDoJDLoFpJKgeJ7sqy43DoUwuBb5z
+	 MpeKl954jkksWUH5r+V4IFg9qZ7FlGjSqCn0OS6q5pPo3VxsWZBmhOoXNQcuHDLocKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS8ubVUg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auGnfC5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D29606A32C
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D5C606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS8ubVUg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9A81F00936;
-	Thu, 17 Dec 2026 11:19:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auGnfC5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBBD41F00936;
+	Thu, 17 Dec 2026 11:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506378;
-	bh=ek5eL7gpCU6Vhta2hy5BNOEVSGCjqsvlUvAZkw8yv+g=;
+	s=k20260515; t=1797506443;
+	bh=a2a4aJbDJLbXJhiJ3V1v331EQT/pUuOJN0NeCCLo4Ww=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OS8ubVUgLbh8e+FjwD1hrpwErSQJTU8U6DcncO2Kk8H32jLyKnSdD1ZrViB1A7c+R
-	 9f0+uDC5k0MTvUPHmgXKdT3YVV58Fh0bhEZ0xzfioE7NvgHAd5AUG/JDKL+vZF4+Rl
-	 RBkj7KFt06G9pmEs0YeGZlj3Y2PUUz/d/MNlWPII7+AcyJflmim8U+KM+IntmL9brX
-	 kyfHPQ24UI94TlzBTjYWHLEOa54OzoL3OnGGTt7YSqkAl65gk7Q8duwHyVqPbxY8GN
-	 KCc0QWHCuAhqX/5GWmhP0zOQAsh6RGnky/smuyosaQdE5sVIFng5C3xtRxK5bS8qI0
-	 a0w3K7QRhgPZA==
-Message-ID: <sashiko-outbox-275121@kernel.org>
+	b=auGnfC5APTjTnLcLtcEXLNuhqZUl8T8pHSIQhkiAjtWoCK7Nvp36CJ9axU3HN1nnL
+	 eWKp62UAPCaQJdXDY/mpIgz4qW6kkz5MuOFu4DRte9wgKxvD3anMA3kvgioZt0DY/V
+	 1n+ZQ0eNRqotqpj6gArbr/Zk6NIWi/elF0qtLiU27NR5iw8CuIq8eFbZf8ybSW1qno
+	 3LaAoIaPMfMoVyCBLojfwLvK/VF1BbS+4BwsIpU+3vfdqIz/CeLY67DNhfokAVM4Ri
+	 blN5l68N1hmdLr9vIRM/E9mY5dfXNV6gFJryiUs7njzn4Cg5PWFaPHu/6G8Zh8pwU1
+	 +Wg0SgPvj3NuA==
+Message-ID: <sashiko-outbox-275123@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 12/23] soundwire: amd: fix work drain ordering in
- remove path
+Subject: Re: [PATCH v10 03/23] soundwire: amd: add pad ctrl helpers for
+ D0/D3 PM transitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217110108.3531886-13-Vijendar.Mukunda@amd.com>
+In-Reply-To: <20261217110108.3531886-4-Vijendar.Mukunda@amd.com>
 References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-13-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-4-Vijendar.Mukunda@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,139 +61,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:19:37 +0000
+Date: Thu, 17 Dec 2026 11:20:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] soundwire: amd: in-flight parent IRQ UAF race in
-  amd_sdw_manager_remove()
-- [Medium] soundwire: amd: posted MMIO mask writes and missing IRQ sync
-  in remove
-- [Low] soundwire: amd: Fixes tag omits introducing commit 65f93e4096a0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] soundwire: amd: missing pad rollback on error in
+  amd_resume_runtime()
 --
 
-commit b4948288c50d669c70e30d381a10340500c28006
+commit 59f760a97660ab8573a9e97940326102a9cac0bc
 Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 
-> soundwire: amd: fix work drain ordering in remove path
->
-> amd_sdw_manager_remove() cancelled amd_sdw_work but not
-> amd_sdw_irq_thread. Since amd_sdw_irq_thread() calls
-> schedule_work(&amd_sdw_work), an in-flight irq_thread item can
-> re-queue amd_sdw_work after its cancel returns, defeating the
-> cancellation.
->
-> Fix by calling amd_disable_sdw_interrupts() first to quiesce the
-> hardware IRQ source, then cancel_work_sync() for amd_sdw_irq_thread,
-> then cancel_work_sync() for amd_sdw_work. The existing
-> cancel_work_sync(amd_sdw_work) is also moved to after
-> amd_disable_sdw_interrupts() so that any work item queued between the
-> old cancel position and the interrupt disable cannot escape draining.
->
-> synchronize_irq() is deliberately not used before the
-> cancel_work_sync() calls. Once SoundWire interrupts are masked, no new
-> IRQ deliveries can occur. An IRQ handler already in flight may still
-> queue amd_sdw_irq_thread, so cancel_work_sync() is used to drain both
-> amd_sdw_irq_thread and any amd_sdw_work items it may have scheduled.
-> This fully quiesces the driver workqueues, making synchronize_irq()
-> unnecessary.
->
-> Fixes: f93b697ed98e ("soundwire: amd: cancel pending slave status handlin=
-g workqueue during remove sequence")
-> Reported-by: Lee Jones <lee@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-9890e8dc-4b7d-44d3-bfb0-171dc421e=
-28c
-> Tested-by: Deep Harsora <deep.harsora@dell.com>
-> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+soundwire: amd: add pad ctrl helpers for D0/D3 PM transitions
 
-[Severity: Low]
-Commit f93b697ed98e ("soundwire: amd: cancel pending slave status handling
-workqueue during remove sequence") was only a partial fix; both
-amd_sdw_irq_thread and amd_sdw_work were originally introduced without
-remove-path cancellation in 65f93e4096a0 ("soundwire: amd: add SoundWire
-manager interrupt handling").
-
-Citing only f93b697ed98e prevents older stable branches that lack that comm=
-it
-from picking up this fix automatically.  Should this also include:
-
-  Fixes: 65f93e4096a0 ("soundwire: amd: add SoundWire manager interrupt han=
-dling")
+This commit adds pad control helpers (amd_sdw_pad_ctrl() and
+amd_sdw_oe_ctrl()) for ACP 7.0/7.1/7.2 platforms and wires them into
+amd_suspend(), amd_suspend_runtime(), and amd_resume_runtime() under
+AMD_SDW_POWER_OFF_MODE.
 
 > diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_mana=
 ger.c
-> index 60980d616b094..b3ac32cfdaa17 100644
+> index c80efcadfc6c9..3350541ede7b6 100644
 > --- a/drivers/soundwire/amd_manager.c
 > +++ b/drivers/soundwire/amd_manager.c
-> @@ -1266,8 +1266,9 @@ static void amd_sdw_manager_remove(struct platform_=
-device *pdev)
->  	int ret;
-> =20
->  	pm_runtime_disable(&pdev->dev);
-> -	cancel_work_sync(&amd_manager->amd_sdw_work);
->  	amd_disable_sdw_interrupts(amd_manager);
+
+[ ... ]
+
+> @@ -1403,6 +1510,7 @@ static int __maybe_unused amd_resume_runtime(struct=
+ device *dev)
+>  				return ret;
+>  		}
+>  	} else if (amd_manager->power_mode_mask & AMD_SDW_POWER_OFF_MODE) {
+> +		amd_sdw_pad_ctrl(amd_manager, true);
+>  		writel(0x00, amd_manager->acp_mmio + ACP_SW_WAKE_EN(amd_manager->insta=
+nce));
+>  		if (amd_manager->acp_rev >=3D ACP70_PCI_REV_ID) {
+>  			ret =3D amd_sdw_host_wake_enable(amd_manager, false);
 
 [Severity: Medium]
-Can posted MMIO writes in amd_disable_sdw_interrupts() still allow a
-SoundWire interrupt to fire after this call returns?
+Should the error paths in amd_resume_runtime() roll back the pad state
+enabled by amd_sdw_pad_ctrl()?
 
-amd_disable_sdw_interrupts() updates ACP_EXTERNAL_INTR_CNTL(instance) via
-amd_updatel() and writes zeros to ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7,
-ACP_SW_STATE_CHANGE_STATUS_MASK_8TO11, and ACP_SW_ERROR_INTR_MASK with no
-trailing readl() to flush the posted PCIe writes to hardware.
-
-During a direct sysfs unbind of amd_sdw_manager (permitted because
-amd_sdw_driver does not set suppress_bind_attrs), the parent PCI IRQ handler
-remains active and can receive a late interrupt before the mask writes reach
-the ACP hardware, scheduling amd_sdw_irq_thread after cancel_work_sync()
-returns and causing a use-after-free once device_unbind_cleanup() frees
-amd_manager.
-
-Adding a trailing readl() in amd_disable_sdw_interrupts() would ensure the
-interrupt mask writes reach hardware before work draining begins.
-
-> +	cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
-> +	cancel_work_sync(&amd_manager->amd_sdw_work);
-
-[Severity: Medium]
-Can an in-flight parent PCI IRQ handler still queue amd_sdw_irq_thread after
-cancel_work_sync() returns, causing a use-after-free on amd_manager?
-
-CPU0                              CPU1
-                                  acp63_irq_handler()
-                                    amd_manager =3D dev_get_drvdata(...)
-amd_sdw_manager_remove()
-  amd_disable_sdw_interrupts()
-  cancel_work_sync(&amd_sdw_irq_thread)
-  cancel_work_sync(&amd_sdw_work)
-                                    schedule_work(&amd_sdw_irq_thread)
-  sdw_bus_master_delete()
-device_unbind_cleanup()
-  devres_release_all()
-  dev_set_drvdata(dev, NULL)
-                                  kworker: amd_sdw_irq_thread()
-                                    dereferences amd_manager
-                                      <-- use-after-free
-
-cancel_work_sync() only drains work already queued or running and leaves the
-work item enabled on return; it does not wait for an in-flight parent IRQ
-handler (such as acp63_irq_handler() in sound/soc/amd/ps/pci-ps.c or
-acp_irq_handler() in sound/soc/sof/amd/acp.c) that has already fetched
-amd_manager via dev_get_drvdata().
-
-Because amd_sdw_driver does not set suppress_bind_attrs, direct sysfs unbind
-can invoke amd_sdw_manager_remove() while the parent PCI IRQ handler is sti=
-ll
-registered, and device_unbind_cleanup() frees devm-allocated amd_manager in
-devres_release_all() before clearing drvdata.
-
-For the same reason, the commit message's statement that cancel_work_sync()
-drains an in-flight IRQ handler and makes synchronize_irq() unnecessary is
-inaccurate.  Using disable_work_sync() or synchronizing with the parent IRQ
-(or setting suppress_bind_attrs if independent unbind is not supported) wou=
-ld
-close this race.
+If a subsequent step such as amd_enable_sdw_manager() times out,
+amd_resume_runtime() returns early before transitioning
+AMD_SDW_DEVICE_STATE to D0.  That leaves the pads actively driven in D0
+state with OE enabled and pulldown cleared while the manager stays
+disabled in D3.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217110108.3531=
-886-1-Vijendar.Mukunda@amd.com?part=3D12
+886-1-Vijendar.Mukunda@amd.com?part=3D3
