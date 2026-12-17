@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537007;
-	b=dQ07HS+EUTMcszZ5R+e7MAF0LVObxZ9ZRTuWoZDQyG9qLtDa5azBhjN8WrJnNO6g/DIm
-	 J1fRCkrBjZT36z32Gk9YW/0cwAqZUSnKV3JW/n287S7hGVmhrA5LX+7OzsKlOoFEvYEHk
-	 aKNbwyiPdMeJ9wnAT1vdC3k6wzULGb+PU6RWkksbvJ1mB4jo7RG+mtK0Lxyy07a0FO4kE
-	 Sc6Orap045BIuRQyq2HB6HXJ0CXFp2SmwoBpoagYMx+crE//UqkCKvgDYpKgexSgLeEjx
-	 OZl1Rphrh2PxtCFcrKTIUjuNsIGU8vTGDPlMclDHU15Q2VRBIMy50igv8B2sqe3ov3g==
+	t=1797537451;
+	b=AQ3+sufoUlj/4I+XO59BzfUTCJiTwXT5dsTnoSDBMwPEBib7RrfwTe31orGI7P4Qfkq9
+	 iyj5pSQ/0mIWX4HuXHPN7xdnYQKuKWCcvpCZdhsAqNRNGskIOrbG8fObnlHmAroP0elnN
+	 EY6YcLDlUwtz1jGMUZcjhgZSxLknqg6YyRqRqiOdBDXEOzwXrzsiIcc/teQ7CpdPSM065
+	 Q5eL/9EQjpvA18OHBSXv60OP0vDhP4BLtvyvp7GWYpqqsOsUKd4PV5cb5nzfbO8ou13gp
+	 7ow3lKyJpKijwDMolU6wmn/tX15kqcdXZfypSJAu/CVenlsiiHbqOWZqF1k0Umg7D/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537007;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
-	b=sW75tNzK72bQBfQnNXOYPJZQGgFaaEDBNCPCevEuDnuttnxIWffBV86lVSni/UrtCz54
-	 mwzkEkJLrOs95ksC0c6jHatQzkhfZLQ99QRHGLKo4iaOc4H3aMgwXwodB8K27rHd11ZiP
-	 GDNHTxIUVPx335X1bBGT7cdYYhDKyU41EuPxSAUF3kGffAAliPOzjDYdj8UJYe8o5Laac
-	 OXnswdhXKFyToVQe8/Jq7aNSqOraxQfRPkLDp5B4wNcwM1jt04hPo+RvYrxY/dNB2GOuL
-	 FugLbfzhw9cktHwNIUQSheZuJk85VfV/nTqZ7ytTGGUtm8uf4oOLSpGhTKccB3ij3Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537451;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aE9Wk8nPIlafRpUQ/4/N4YYIkKAeHAddYsWqsIVf3Jk=;
+	b=DaWs3EewLWoFbWBgCtlRfaFiNo1y+rUf5ZsmxoNGjsTFZDRlg0gRIbCxbYWs3OYezm1j
+	 HakX0+Th9E5KYFhwa+RFlXX4x0E3GYTuSGSZ6J4hWV0QK+c8I7nZl50uBqQHxCSTmlvQK
+	 /V7+Wf84469xCkyDqvBd/5JH2KafIY8/WIyOnKqHIaleOyF3jGjE4sKYu9hpRpePmn81K
+	 euA7qZu2Ka/a2ber3WzKusJmnSI6sK8ScYQGV6QhjfwCwEH9nKSsOKBc9fwm6gOy+ea4R
+	 vvXm8ndEA/MSoYGiOUDKa70XSWv7+FKi8WhH/bAPrYyriJCPSj06O6H+i/aDl9nvQQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJQntnm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jliKQ+t5;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nhGp/LUD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268CC606A331
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268CC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF5B606A32C
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJQntnm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jliKQ+t5
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHJiYW83517970
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=; b=iNJQntnm1WTj2adb
-	l2EaoZjBt/idlXIMyZndojf9PmYM4hvVuhRZD5JrgDSOcVve3Px5Cbu1FoUjOJrI
-	6n+Qm00tD22vjf4EMz5P6HHQZFdu23MWYVBnpUBg147B0aW7b+Jg+9jOhK2EaKWX
-	7+fgoZonecue4RZbAMXPB8oGZYgXeOroygwjv/f/sU3sRXOkdBKjKfhKGnaL9vpJ
-	Qe0ACfSINQsWu/G5JiX+8zUUxUBUS6z44Ilegg/TXlv9Y8YXD2AWPhO2/kg9g0Y/
-	HobgVKUDckqkqfCDRcfqLkLZPFs83m+IzapR5U4dG+joYkp7ddOWyCC8inhNnXWP
-	ukbKzQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hr0wk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:06 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844e383so211856585a.1
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:50:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797537004; x=1798141804; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
-        b=jliKQ+t5hT6e5dchzhdomrbljqRJ4V9E/7ssnrBBkip2mDdt1miZTSgo4r6lRvRUBn
-         Hn4vL2At0dVk+gAgF/dTfN0PKN6534/PlBdHINHEx8mJT6dPmhAQZAhx9RRFq5PDGrt5
-         XkQWF6zD0uzNXIk1WsjT2yBceUqJxVcDXT0K3QwkgI8ByIZYBkYY4BV4xiC9rMIyQ4kX
-         UE3xINvmSdfpmztNMYmohBflhJ1mi6s6j1RclBFmNx5YT2rJ9G4bCUSvFKmPxuv4VyId
-         5Q4EPmkGPKotmk9vdUQc+Kf4ZITIIO8DXk69QxjRbNL7H/Yr6/PvxnDsn02Xao3rfek1
-         sFUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797537004; x=1798141804;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
-        b=Yor4qDb43tAauIpAapZGIBCykXpGZn6mfziuDLMoqGMoTOq5IrnAPDMWSLKJ8H9rxZ
-         XdE6xspzFTJqVASIWp3za0r2C1Km/zKN5XQ1FdbRMH9fjRxS35P+Hrukw5nJpTh+AtFp
-         zRGo/VCofm6ycxyDgpN7qXc+yFXKDsaOg3BUVr2jTibqwZNpo9hebYx8Wdn8OPMWxbcm
-         gjGlDbzV4/oguv/domHc4hazvJFyU3G5xcMNuqboxiz2ea/wC3fY0tCoo+5g3ORZOkSH
-         7AaaPjmCIyvAefXzRuCt23bBRozfPIF2MI7ediGlJcJ/uVWHD2njzCFr/T4vyY953zXe
-         /wcQ==
-X-Forwarded-Encrypted: i=1; AL+hErGppfnntB3JPTKGL9nPf80YcVhwqTCqCDxD6P4LFSOUUIsj9BeSxyxMjmTJz/LMzekUQRZL7gdLVAeMCQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGx1Uy4pbsdGilU3q4Zal4AGnJK20JrzyNuB3zLRHFtL5xdwI3Q
-	HEuQjEDRX1TG/+OHWmMAALkA0Rlz+jLDGhSCijRb9dmbYktalfMZsqzU3+P+WNg3CrBoAntma4m
-	j+F0547bI1+lus4JqG0cqI/EmJFY28S8QNJSfXU6AjKYrmNwjt6pJkGnCybTvCNEruA==
-X-Gm-Gg: AZFdTZcNRwV02/ekgSedpg98r5AHW+LRHHku/L7iWgXaG0kmo3a/apE84jMYJPMV/t9
-	XnqiAowFs3y4enD43bczJCiheNjHx42K+TnI4fTRw99qz/1B3mpHW+2bjo89Iu9Dt0JZu+2pM4c
-	GOOJAkSb8PGOjt1uc1ODd8xqsV/uVFELFrRW5IDkcvQdSaBI7+GK1lj0iWeniKJBk3TxU/qpAeg
-	vEZzyS8gOu75k2HEvHMnv2ThN0EmFaSn5QrHVMpnGeg2XN1qzAHzrcs4l5bAz0ddw0psDh7OCbo
-	M9oUzhtkRF5GXX5bufTauf/08S3BbWIjkkZnrsUVgllKMG7Zhhf81Kgezgwt16JH16oq3yTdmiN
-	ZKR3tir3MbqbaOiMyeR2W5r69Sgx17bujGPPhTHQ5kc+I/qRhC5f1Ftn+ATZ4ybvus4Z5fzBCQ0
-	csZuFG7X5cc+/dGyUna66SHmO+6wZjxhlI9gI1lF3jXNgLT8MshMzk1yRrznmxtip9O916gGMU
-X-Received: by 2002:a05:620a:a881:10b0:94c:993a:82d9 with SMTP id af79cd13be357-94f0ed5ddb5mr390747285a.5.1797537004369;
-        Thu, 17 Dec 2026 11:50:04 -0800 (PST)
-X-Received: by 2002:a05:620a:a881:10b0:94c:993a:82d9 with SMTP id af79cd13be357-94f0ed5ddb5mr390742585a.5.1797537003861;
-        Thu, 17 Dec 2026 11:50:03 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c565aad5a4sm292560e87.19.2026.12.17.11.50.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:50:01 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 21:49:53 +0200
-Subject: [PATCH 2/2] ASoC: qcom: apq8096: fix 24-bit streams
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhGp/LUD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B1821F000D9;
+	Thu, 17 Dec 2026 19:57:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797537451;
+	bh=aE9Wk8nPIlafRpUQ/4/N4YYIkKAeHAddYsWqsIVf3Jk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nhGp/LUDLtoObB365tDqx+IZFSBNuuZjQn81bw7iteV91j66S7cej+LGNhgW8Z0nI
+	 7sLemv+dUlLh5EZZ0COwYN+dNmb8ef5P8Ity/bd+0PI105xe3Seq391oIRh3ruCVuT
+	 FDLVG3OuUpo2Hgh/734VWCdYUA//KoMaIEVAKushuxsi41aMVbEDxUZNWuQ5s5pIhr
+	 Tt5FyJhnOJ2o8AkZH6sB1Pk7qyIXEPne77zOvwzmC+jPn1ZHC6VM6OCfJ/AY67Aw+3
+	 1ohQVfO9fiauN9e/EEBox7m/tTxDAnKdxkXsb+JVFZ+geTbIGYNiNDp847yE6ETblO
+	 KWEWW4IsaRS1Q==
+Message-ID: <sashiko-outbox-276099@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ALSA: hda/conexant: Fix speaker and headphone on
+ Huawei MateBook 16s
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q2hyaXN0b3BoIE3DvGxsbmVy?= <christophm30@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261217194131.6491-1-christophm30@gmail.com>
+References: <20261217194131.6491-1-christophm30@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -116,106 +60,207 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-q6asm-fixes-v1-2-ab9729a54e64@oss.qualcomm.com>
-References: <20261217-q6asm-fixes-v1-0-ab9729a54e64@oss.qualcomm.com>
-In-Reply-To: <20261217-q6asm-fixes-v1-0-ab9729a54e64@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1909;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=XP/L4JtUekzUyACWBQ0Tp9MPpFKdXlQcU7h3+77h9u4=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJDzis98DK9MB9TxKH0JkZ+it7syfmdZnIjCzw
- O4dmItcE7CJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayQ84gAKCRCLPIo+Aiko
- 1fprB/oC6IC4Tumals9fd+eyO4NlSwyr9OCX1CjoFddiWGDOAjylh+/PS47eMNoyxC4kGlqoCDE
- O3cYY2ThqRRkcSjpR9nAxGImVP5IJ8n54xcxhOQ/5hEtXKRPMTWCfFK/KjyeyZ77yDnHpUXOTXJ
- x92E6H5AKOQEn/LSW0sOUbBLSYhhJ0d+Mxu3OhhnOzLukZ7dYnpiEnEeSv/YYdvI5vrqqIkcMo5
- KHf3YwAV/DT7RUQwUDet4wX12F2afkRJ7s3oGgPuXqfUnoReg7pZlzOx874bfJmkhOSxMyIOSqP
- moyw7Z+cKeGGznqCYiiUQY8h+ze/cnz6SLn/cRPDuph+9jv8
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b243cee cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=aZISvJXwmE7g5vEM85UA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: ljM7MAyn0jGDu3PmWH4IUXQlql6ox-Lg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX1n2+OJQ0FYeH
- ZxLUanpF0Qjoi3r4U+xblg0BVQlJZfmk1bv4Y4iAMEq3un6tf8o1gYeLZovU0Vv8l/DP2ShG0NQ
- VbkqGzatl28PmOo5/xzFimFB1LXUYfW0PUCpy2LT8J0O4j7bWL/PJnm8Xu7rO8Xp+ur756Fa8NW
- G9yFpYabYgigT2/QZUd7IEeJFrlQDv9ALJ/93W8bkVISQiR80Sx1Kxv8mO8z/99pCKGdkwd+RkG
- O8tmVCj4aNPi3NPIJ7GScE4cR2gc/3urrZaXmFAUHJov1D3ro3tzSMJs6FvuC2I8OybMgYV5DQd
- NiXcUZXM4pHKqDIQNmNzoKHFDZaP6xXUdVBV1av6YPj/VnfjAEWMHrsC3sCaMJeQcYpo0DpfWai
- LgW206SrZhLmOuOmhLjBrUeHOb4iwCs+FWTZxGMNASpU9giDa1n34UxEQv6i739e6VqUkhSVA39
- mflEDWe1wtrV1I5E6rQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfXxzy1tIZ5OHFe
- qpwRftkBitCsDTafNRc+oeH8qLmVT1lcVN10n4ufOUh4tzOq/Jt3I7WtMyaJwJpvpZL6MIRPhcz
- aObWZG4iGVTddg7Vc0c7DquyBDlSp+k=
-X-Proofpoint-GUID: ljM7MAyn0jGDu3PmWH4IUXQlql6ox-Lg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170078
+Date: Thu, 17 Dec 2026 19:57:30 +0000
 
-Since q6asm replaced S24_LE with S24_3LE, 24-bit playback over the WCD9335
-codec fails with -EINVAL. The machine driver doesn't set the format of the
-backend, so it inherits the one of the frontend, which neither the codec
-nor the AFE ports support. The HDMI port even ignores it silently and keeps
-the sample width of an earlier stream.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] ALSA: hda/conexant: snd_hda_power_up_pm() races with runtime
+  suspend/resume
+- [Low] ALSA: hda/conexant: duplicate cxt_mb16s_update_output() on
+  auto-mute
+- [Low] ALSA: hda/conexant: follow_jack overrides disabled auto-mute and
+  switches
+- [Low] ALSA: hda/conexant: unlocked bitfield reads in
+  cxt_mb16s_update_output()
+- [Low] ALSA: hda/conexant: pin 0x16 mux switched before GPIO1 disables
+  HP amp
+--
 
-Use S24_LE for such playback streams, as before. The codec can capture only
-S16_LE, so use that in the other direction and let the ADSP convert it.
+commit 21ce1acf2d3d64baaf7aba4645610fb5ae81a34e
+Author: Christoph M=C3=BCllner <christophm30@gmail.com>
 
-Fixes: f29b683543cc ("ASoC: qcom: q6asm: fix 24-bit PCM level via media format V4/V5")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- sound/soc/qcom/apq8096.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ALSA: hda/conexant: Fix speaker and headphone on Huawei MateBook 16s
 
-diff --git a/sound/soc/qcom/apq8096.c b/sound/soc/qcom/apq8096.c
-index 9a7cdf02f883..b5863f54e0c0 100644
---- a/sound/soc/qcom/apq8096.c
-+++ b/sound/soc/qcom/apq8096.c
-@@ -6,6 +6,7 @@
- #include <sound/soc.h>
- #include <sound/soc-dapm.h>
- #include <sound/pcm.h>
-+#include <sound/pcm_params.h>
- #include "common.h"
- 
- #define SLIM_MAX_TX_PORTS 16
-@@ -19,10 +20,21 @@ static int apq8096_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
- 					SNDRV_PCM_HW_PARAM_RATE);
- 	struct snd_interval *channels = hw_param_interval(params,
- 					SNDRV_PCM_HW_PARAM_CHANNELS);
-+	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
- 
- 	rate->min = rate->max = 48000;
- 	channels->min = channels->max = 2;
- 
-+	/* Packed samples only exist in the frontend, the codec captures S16_LE */
-+	if (params_format(params) == SNDRV_PCM_FORMAT_S24_3LE) {
-+		snd_mask_none(fmt);
-+		if (cpu_dai->driver->playback.channels_min)
-+			snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S24_LE);
-+		else
-+			snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
-+	}
-+
- 	return 0;
- }
- 
+This commit adds a quirk for the Huawei MateBook 16s (SN6140, PCI SSID
+19e5:3e5f) that switches pin 0x16's connection select, GPIO1, and the
+speaker/headphone EAPDs in response to jack events, Auto-Mute Mode
+changes, and playback switch changes, serialized by a new mutex.
 
--- 
-2.47.3
+> diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+> index 5f2b0b55ab6ea..89a1f6305c9db 100644
+> --- a/sound/hda/codecs/conexant.c
+> +++ b/sound/hda/codecs/conexant.c
 
+[ ... ]
+
+> @@ -888,6 +894,121 @@ static void cxt_fixup_matebook14_sn6140(struct hda_=
+codec *codec,
+>  	cxt_mb14_route_unmute(codec);
+>  }
+> =20
+> +/*
+> + * Huawei MateBook 16s (SN6140): the speaker pin 0x17 ignores its own
+> + * connection select and follows the one of the headphone pin 0x16, so o=
+nly one
+> + * of them can be used at a time.  The headphone amp works only while GP=
+IO1 is
+> + * driven low.
+> + */
+> +static void cxt_mb16s_select_output(struct hda_codec *codec, bool hp)
+> +{
+> +	/* The pin control doesn't silence the speaker, only the EAPD does */
+> +	if (hp)
+> +		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0);
+> +
+> +	/* DAC 0x10 for the headphone, DAC 0x11 for the speaker */
+> +	snd_hda_codec_write_cache(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL,
+> +				  hp ? 0 : 1);
+> +	snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0);
+> +
+> +	/* Turned off by cx_suspend(), and not turned on by cx_init() */
+> +	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
+> +	if (!hp)
+> +		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
+> +}
+
+[Severity: Low]
+When switching from headphone to speaker (hp =3D=3D false), should GPIO1 be
+driven high before changing pin 0x16's connection select?
+
+cxt_mb16s_switch_put() unmutes speaker DAC 0x11 before calling
+cxt_mb16s_update_output(), so switching pin 0x16 to DAC 0x11 first briefly
+feeds speaker audio into the still-enabled headphone amp across the three
+synchronous verbs of snd_hda_codec_set_gpio().  Disabling GPIO1 before
+AC_VERB_SET_CONNECT_SEL when !hp would keep break-before-make ordering in
+both directions.
+
+[ ... ]
+
+> +/* Select the output that is switched on, or let the jack decide */
+> +static void cxt_mb16s_update_output(struct hda_codec *codec, bool follow=
+_jack)
+> +{
+> +	struct conexant_spec *spec =3D codec->spec;
+> +	bool hp_muted, spk_muted;
+> +
+> +	/*
+> +	 * This is called from the jack work and from the controls.  Power up
+> +	 * before taking the mutex, because resuming the codec ends up here
+> +	 * again, see coef_mutex_lock() of the Realtek codecs.
+> +	 */
+> +	snd_hda_power_up_pm(codec);
+> +	mutex_lock(&spec->output_mutex);
+
+[Severity: Medium]
+Can snd_hda_power_up_pm() slip past an in-progress runtime suspend or
+resume here?
+
+Unlike snd_hda_power_up(), snd_hdac_power_up_pm() skips
+pm_runtime_get_sync() whenever codec->core.in_pm is non-zero.  Because
+cxt_mb16s_switch_put(), cxt_mb16s_automute(), and cxt_mb16s_hp_automute()
+do not hold a runtime PM reference from snd_hda_power_up(), a switch write
+or jack event can race with hda_call_codec_suspend():
+
+CPU0                                CPU1
+hda_call_codec_suspend()
+  snd_hdac_enter_pm() /* in_pm=3D1 */
+  cx_suspend()
+    cx_auto_turn_eapd(..., false)
+                                    cxt_mb16s_switch_put()
+                                      cxt_mb16s_update_output()
+                                        snd_hda_power_up_pm() /* in_pm=3D2 =
+*/
+                                        mutex_lock(&spec->output_mutex)
+  hda_set_power_state(..., D3)
+  snd_hdac_leave_pm() /* in_pm=3D1 */
+  snd_hdac_codec_link_down()
+                                        cxt_mb16s_select_output()
+                                          /* verbs to D3/link-down codec */
+
+This can re-enable EAPD on pins 0x16 and 0x17 after cx_suspend() turns
+them off, or send uncached verbs to a codec already in D3 with its link
+down.  A similar window exists during hda_call_codec_resume() before D0
+power-up finishes.
+
+Taking a runtime PM reference with snd_hda_power_up() and
+snd_hda_power_down() in the non-PM callers (or serializing cx_suspend()
+against output_mutex) would close this race.
+
+> +
+> +	hp_muted =3D cxt_mb16s_dac_muted(codec, 0x10);
+> +	spk_muted =3D cxt_mb16s_dac_muted(codec, 0x11);
+> +
+> +	if (follow_jack || hp_muted =3D=3D spk_muted ||
+> +	    (spec->gen.automute_speaker && spec->gen.hp_jack_present))
+> +		cxt_mb16s_select_output(codec, spec->gen.hp_jack_present);
+> +	else
+> +		cxt_mb16s_select_output(codec, spk_muted);
+> +
+> +	mutex_unlock(&spec->output_mutex);
+> +	snd_hda_power_down_pm(codec);
+> +}
+
+[Severity: Low]
+Are spec->gen.hp_jack_present and spec->gen.automute_speaker safely read
+here under output_mutex?
+
+Both fields are bitfields in the same word of struct hda_gen_spec, but
+snd_hda_gen_hp_automute() updates hp_jack_present outside output_mutex
+and automute_mode_put() updates automute_speaker under controls_rwsem.
+Besides the KCSAN data race, reading spec->gen.hp_jack_present twice can
+see it drop from 1 to 0 between the condition and the
+cxt_mb16s_select_output() call when a switch write races with an unplug,
+transiently selecting the speaker instead of the headphone.
+
+> +
+> +/* Called when the auto-mute mode is changed */
+> +static void cxt_mb16s_automute(struct hda_codec *codec)
+> +{
+> +	snd_hda_gen_update_outputs(codec);
+> +	cxt_mb16s_update_output(codec, false);
+> +}
+> +
+> +static void cxt_mb16s_hp_automute(struct hda_codec *codec,
+> +				  struct hda_jack_callback *jack)
+> +{
+> +	snd_hda_gen_hp_automute(codec, jack);
+> +
+> +	/* Don't wait for user space to change the switches on jack events */
+> +	cxt_mb16s_update_output(codec, !!jack);
+> +}
+
+[Severity: Low]
+When auto-mute is enabled, doesn't cxt_mb16s_hp_automute() run
+cxt_mb16s_update_output() twice on every boot, resume, and jack event?
+
+snd_hda_gen_hp_automute() calls call_update_outputs(), which invokes
+cxt_mb16s_automute() -> cxt_mb16s_update_output(codec, false) before
+cxt_mb16s_hp_automute() calls cxt_mb16s_update_output(codec, !!jack) a
+second time.  On headphone unplug with Headphone Playback Switch unmuted
+and Speaker Playback Switch muted, the first call transiently switches
+the hardware to Headphone before the second call flips it back to
+Speaker.  The comment above cxt_mb16s_automute() is also inaccurate, as
+automute_hook runs on jack automute updates as well as mode changes.
+
+[Severity: Low]
+Should follow_jack override disabled Auto-Mute Mode and the playback
+switches on every non-NULL jack callback?
+
+When Auto-Mute Mode is disabled with Speaker unmuted and Headphone muted,
+plugging in headphones passes follow_jack =3D true, turning off speaker
+EAPD 0x17 and routing pin 0x16 to the muted DAC 0x10; if userspace does
+not toggle the switches, audio goes silent until a resume calls
+cxt_mb16s_hp_automute(codec, NULL) with follow_jack =3D false and flips
+routing back to Speaker for the same mixer and jack state.
+
+Even under UCM when the user manually selects Speaker with headphones
+plugged in, a spurious unsolicited event on pin 0x16 invokes
+cxt_mb16s_hp_automute() with a non-NULL jack before
+snd_hda_jack_report_sync() filters unchanged state, silencing the speaker
+without notifying userspace.  In the v1 discussion this override on
+plug-in was noted as an intentional tradeoff for UCM switchover latency,
+though the resume divergence and spurious-event silence remain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217194131.6491=
+-1-christophm30@gmail.com?part=3D1
