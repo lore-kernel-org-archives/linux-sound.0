@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504797;
-	b=djGzep+R4l+nUnAD2vt8my7bP88GiBZxtjJAiukMvVuZ5zYR1cTMKuyGK6RL5X+DmkUk
-	 yQeVuf0b5W+1qg0PDyYigOlmPqYVWHMmqROUeIVISFWJXKxA3QeVwUMmh2/1P+kLe231G
-	 vp30Yisa39ZcpbBCkNi7PuQpmS7E2y1fLhSecYFjJX1OibBsEN4TI3dRmtaKKDesmiDLv
-	 kPolBxAMfP588IEzJYpFMP72CcXoDrxe9M3YXLFu7HQb+sEWL8Iz6ResA+nzdJYMc11R7
-	 JExciDl949+Ml9l0n/SkBboxM64ARTb0lDth/MO0IgmjemBJR2cHjF/6hB4tJkiPNDA==
+	t=1797504796;
+	b=kJu88mvdD6KVAsrzPD6n64ECuwZkbNBJD4TNoGe/F+iZNL+uSNy/lCbMZfsbnx1M78xu
+	 dDDCMksnCjymEDQetE0Iqcuy0ivIxMLMiOCQO7TADTnZECCZeorKKdFK4JAuqT0ArVe28
+	 +Te2Bz5aWJUAIU6jfGK1o6uXcz37VFCUnM8GvisHsOe5RSJbJfCATUePa5vzXqFiEd866
+	 RKAIPlJr7jQyAUGe/LzLW+eP9yr8iFr0el0qa5lTbilY+vjCo5A619AjUI1zSZsLczQSt
+	 e2VIHWXdAG4hINOmbCx7kxc34X/18P3mz1GIdJsSanIqMiMx5V+tAbCuAJCg/tG+g8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504796;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
-	b=jgFOfEmSAdO2zSoPpAo5779mbdRwwJ4bhT7PoEvJBpzZ63IJIOnjsWIs8KxSaG38iejo
-	 Z0nzW69b7lXfWANwXolsmc2EFn/4+/9rbQclxLYFJLjhv+wcOou5tpX3KQX7XbNc+Crtu
-	 GitcuWVummRwk2rrNlWljQ1Bw95K0RADuvfFDZWAvX4HZGbffxofAxeVPQzrLbxpCLwSW
-	 EnIYhAjNOGC3kb2ydWWorRQX3uNxNLa55T0zdNh4NOZa0OWtPKpJFFmHzrJ5vSII4kSpj
-	 Rtto83UHxEhgSNoMz/CfIObEvjQ55po8ZAQTxgKole92k8M7Kdu6KnkrThUGotn9W5g==
+	bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
+	b=Z84nUi250wkDZYEUoAauHnGwnkFigtaoouBXFJQJrhDMf0jVzbpqYnVJ++xoX81jm2e5
+	 FKzET12ma2b1+Lc3tHmUSIFA5EkcQUA1mxbCaoP4kgsWVtqxjxaJF3MQg8dlM3PN4oS/K
+	 ZAiwRcFtuvBbBANG5S8vOWjnWH79MW/lbq1ayKEHr5q0yvsuwp42LrLwhf7ViXs63HORE
+	 zAGy4AsftlsMecxeQPDboAZca3C6LlGZ7gohzWvbHcmVlfY1AGcXfmxZYQPcKfbvYcpvZ
+	 zlu/OKmUbKOqRZvbNQaiU87OMYzQQITivGCVo/2anAY4cPea1BBNPdugYMN2HO/H+rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cCZ9V5ib;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=bqFEs3JU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF6C606A331
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 10:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF6C606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E32B606A32C
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 10:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E32B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cCZ9V5ib
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ec721089f9so254346f8f.1
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 02:53:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=bqFEs3JU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so6352905e9.1
+        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 02:53:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797504795; x=1798109595; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
-        b=cCZ9V5ibbrCjIFJeEiGKlQAF9V9hMTqUI58HRYM+V46V3ooDN7SIjk+EbzGodUYRxR
-         nrmXozttViKiyqJk6KR+j36w1MDZ6a7c7NTwe5bj4Z7Q4iCyHSuDaIZVXVZRdPMkiCfP
-         qhyOUinIbVMOEbXMwAgsNw8vS0NkRK3qmee7WNIjRynU3LzsUQta8suEu06RmxoNT/Sq
-         DV5d8MdEv9uiSvXO4rCRIF82F7+X1VSBkQkJQ/CgnVNQkqpXnfJEomXOGID5jpJGTtJF
-         3B+IUPv6Zuh4ZN0VPQPKsAkA2MdsdloIm526mqoZ932WxXvCy/hWgnDE55vKPuEbFBnW
-         v/yw==
+        d=baylibre.com; s=google; t=1797504794; x=1798109594; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
+        b=bqFEs3JUXxKwfOcoxBV3xW5MBgfCEbTpodcMVx8Zxr5J4a5HwFzcW76POjKF4hkuz+
+         0PX4zbiylKyceVb1udXeD6Lsums41NLOEUvWKAPZFEl2+38YPEgAV25xagtk+v3f0DX6
+         jOJvapqZ0Ry+66jNOKiwApXgWelYBhkENUvxttctXFNTAizPZjRj4p1EblM3O7R5LH7S
+         fg7w2UMRHg2O9TjMFPPaghncCOcVuezquXQFihuDbc6QZ3Ymlix5+xvDqVDd1OwPu0Ps
+         J7ELhn4OfRV/pxpDrXLAkpK7bDfg1EnD2AmXBnCDennCkUbbZP0uXelTxfJcO5WeQLOZ
+         wKQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504795; x=1798109595;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
-        b=fbZakQlnPwmo/qWu/N+g6cnTSqiwrVRtrAAe5Z1kTHRY4j23vZL/6jkWkNPUmLKCkO
-         d5jfzkelNUi4gIc2yNKEo0Z755GUUzf3QwaWKE75kRhVAySh5k8let43hwDVjZzuzODt
-         oj3kDmDaxbAAwmdCbPEgo4wuf/2aW9VAOEXFxw+LqFdkMHQ7BJcvcFLHolY5yaMDjiKj
-         op9w44GXB9cBPKpdT9av00Kygor6K4FLpnN/cmRI0QF/nceBQy/Xkd0gGm3OKI7cFEmX
-         NFqZNTojBvkIDNDB2VBMmDuHRh2w4Eo4pAklrAHS3Cv2SzLyPSH3j7kpd7CNg9fxIgiU
-         o75w==
-X-Forwarded-Encrypted: i=1; AL+hErGghOAx2vbP9U4N3BNS6kUhT3X4xssyAyyiIqDht8K+LbnO1lchO+A9DRek0PH60KhEMynwY5ATNem9MA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbYVuQ0O0QeyBb0w7eAW8Z+3bL1C7jfDamqAumcfj2koontQhU
-	xe7s+lrBb15OIZYDOgmG/YcAXqs8KznNHjQwQHggkG/Zop1jayOhq1wjElwCGvCpQtI=
-X-Gm-Gg: AZFdTZf28h14c3imd4PzkBYtuy+4pRrALkBSaFm8upFqbjPUq6ElVbMNYJOQjTpC+f+
-	Aoudqn4rAp4J9eRahXnSxvBdYyLger2QHuc6hTS+CJ7GFH2OWdLnOVyGW2qPZW9dgthj5u2xHvt
-	75HDjpJ/IZD8VtCYE2PDyIWKYEPfQPiTubw2ymQHmn7hfxPgmsnnpWURntFFwHXLvNMHRpJQTkH
-	TlPR7Ww/N0AKVuaZrMMQHx+H8aUxbIugxqxLnjLR8QHtEgWrOueGh3SCd54LqIXofmyPNRIY6/g
-	qM1EQ50Qwi2CMObrgiRUQw6EPXC1z9hPiAiaBOTjxVe7sJ0H3KI3eevImSmxgHw7SqGrdwLyjTJ
-	VpLEyXAbIezfHurPS3g0o5PCadM146mdigYrHn0Xab3Tc7Ak8f9vx7kYEh/ff/RYN9FtmN7NcFq
-	2T2y0nYBxZFblIQrpW7IbXYE2d39lA0CFWLhuQFBmx7QgxhmjV6bbhsvTGwnSeuUqKPUAcvI99P
-	4cxHvRob0CM9kvEUyhZE1IXwpcL/rkhOhBMo1TxG6xZlzyAxOL/V4Cb3gFxNj5vPjjgeOZci5jx
-	YaP383Hu0LchokDwM51mqigs67RTZSaX2kSiNYccFofJ700=
-X-Received: by 2002:a5d:584f:0:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eb83caac73mr6465376f8f.9.1797504795290;
-        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797504794; x=1798109594;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
+        b=FOwETE9SkiRdmeifteUctBNu5ZVPFC1yV1PJCKFsB6zBtWUG7LVkuIOuSfP9IEkGII
+         sgMkgRLQI/IEcfnzIjU1qZcYivWhk9DTXDDbiFJqlT19v3vtsspTpxqcuZhmh2q2FiZz
+         s37GMgTIWHZgriDA5UU5/jm3+kYgtgpgySSr13b5on8qpDdr/8phKv4mwvylmjYa/BaO
+         GeUtiJET81tRPiSngLNjyMm3XMQDzVgPtDVfTOdZEqKg1tUXUl/056Z40ylP2LdqB1OW
+         AvbWbWL9V8ZO4FmOlxeOYEfAs/BR0o2gmxNdfEIPxA8JJA6XPKl+yYD/a4gnsmBpslpK
+         gYrg==
+X-Forwarded-Encrypted: i=1; AL+hErGvAp0/cJ5XURlM8aJBbw8p4mTpOWYhWngh1DxESiQ8iOJiJqGBksEGnHTPKlvG3imyt+haYJrPE7QFXQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG59sGPLZ1ZoZEZ50ePRcz8Cy45hM83wvj4njc9u4XGyukP5Ht9
+	xRiXvdb16DbrrtHjJXcCsI41tOSW7jjCVA65LRQ/EH3cD1H/xmLOzzcyB2IT4C6J3D4=
+X-Gm-Gg: AZFdTZfGEyeh/8mumqZ2x9o5TACtIru5O5YC3HHzBPQvgaupo9OOREy1Y5bW6JCw1bG
+	o7hcZYq3KFTK9PHbriIGk1qkD4dz/9sb0KubW4pVbFTiyl2hRV7v38UTwQ/nNpvC1aFSeLefnbh
+	Zs2T2xCJPukA4ZPY5Z7GWpKtjAb0wdOfqt8LMUWG4fF/5cfdgJzUQT4iFeQH4pKYOC7V9xMSfvf
+	NXwNVcTNchIOi+mKSnVhRAuBBM9NNoqQODxqHwap7LL0LLa4k/27psUOJEq8kpyqu7oMabWzvpR
+	ibffOKRMW34WLqdZUCfvIgu/WqwvomTsXMyxrDSO5a8AukFEqDJcxSR7x2TvNFatvVdk/agfeai
+	Cy+kV9pIcl8bVHE4aDXs5FuQeqEH4jBqCNw/cVQj6jIP662LnkRe2llm4lkAvoHktDObxuz+N8N
+	VCGBt/RYvAkoCtH9gwYvENZv628af0R5Lg3kvQmpJ8BF4qga3Z0iSsPbguxTSh45yX5htMvVt5O
+	hkwXeKCklZpboWBvMOufbpHYxCBBzArYAeP1OhZ5qblYge5SCVByDtvvmkhmULnt2l9SZD4vawk
+	If+GDV+uIms97drckYen2rhDqH0jn434npMfY0Zq6fpHFYtWCtqgtbxr/5eOwPhlhU+4
+X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr28241565e9.15.1797504793610;
+        Thu, 17 Dec 2026 02:53:13 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
+        Thu, 17 Dec 2026 02:53:13 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Thu, 17 Dec 2026 11:53:06 +0100
-Subject: [PATCH 2/2] ASoC: meson: audin: extend regmap range to 1KB
+Subject: [PATCH 0/2] ASoC: meson: audin: extend register range to 1KB
+Date: Thu, 17 Dec 2026 11:53:04 +0100
+Message-Id: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -94,9 +94,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-audin-increase-reg-range-v1-2-701446172a8a@baylibre.com>
-References: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-In-Reply-To: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIABC/I2sC/yXMwQrCMBCE4Vcpe3YhWbQSX0U8xHSs6yHKri1C6
+ bsb6/GDmX8hhymcTt1Chlldn7Uh7joq91xHsA7NJEH6KPHIeRq0stZiyA42jGzbTg5xLyGn1Id
+ E7f4y3PSzpc+Xv326PlDevx6t6xchfQUGfAAAAA==
+X-Change-ID: 20261217-audin-increase-reg-range-251420a99609
 To: Jerome Brunet <jbrunet@baylibre.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -109,39 +110,41 @@ Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  Valerio Setti <vsetti@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=794; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=V9svkmtDyJTnSsALPbwQ0CEJP6wkT2WjfU1nQnajcnE=;
- b=kA0DAAoW3kuTbdE6AQAByyZiAGsjvxigHEUE2wwoUSxO/I+sd5b5CAFahDBZ/SxvHtaUFZYmR
- Yh1BAAWCgAdFiEEBJfe+3B1JuEzYMlw3kuTbdE6AQAFAmsjvxgACgkQ3kuTbdE6AQDHEAEA7oh5
- U9b6qoGEhGvD77bE5gBIWbqC250H1OI2FjWw/JQBAKrldYJeWaGk2TAKEwU9U7GxhyYyr0dZUfb
- EC1V5CeAC
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1052; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=8jLdGN0gzRJyQE4xJ1bBlloN5oF9i9lNWcwSQuMPNzo=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNnK+0UtWYwuN56NcnbVuK5+I0Zx48LtGXnpOR8UD7iw/
+ 9rL4fS6o5SFQYyLQVZMkYVl+r3fBaVqD40TThbAzGFlAhnCwMUpABPZZsPwP/XpvL1RB5bpWjdz
+ BofUTEpxX5Z7W/++yc2nC2omNrFvfsTIcO94AFP36fMzXI+GFUs92dsg8bJ73ZTcbqOd3RG+G6R
+ 6mQA=
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 
 Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range. Extend 'max_register' to match
-the full block.
+AUDIN actually takes the full 1KB range, not 0x148 as it was originally
+proposed when AUDIN driver was introduced [1].
 
-Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
+This work has been tested on 'broonie/for-7.5' because [1] has already
+been merged there.
+
+A big thanks to Martin for the help in gathering this information from
+the Amlogic team.
+
+[1] https://lore.kernel.org/all/20261018-audin-v5-0-4b8cc13a1b22@baylibre.com/
+
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
- sound/soc/meson/audin.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Valerio Setti (2):
+      ASoC: dt-bindings: amlogic,gxbb-audin: extend register range to 1KB
+      ASoC: meson: audin: extend regmap range to 1KB
 
-diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
-index 808e7d4fd31a..88532dccd976 100644
---- a/sound/soc/meson/audin.c
-+++ b/sound/soc/meson/audin.c
-@@ -120,7 +120,7 @@ static const struct regmap_config audin_regmap_cfg = {
- 	.reg_bits	= 32,
- 	.val_bits	= 32,
- 	.reg_stride	= 4,
--	.max_register	= 0x148,
-+	.max_register	= 0x3fc,
- };
- 
- static int audin_probe(struct platform_device *pdev)
+ Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml | 2 +-
+ sound/soc/meson/audin.c                                         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+---
+base-commit: d4ca287397a87eed6b15ee2b744f647b927fffae
+change-id: 20261217-audin-increase-reg-range-251420a99609
 
--- 
-2.47.3
+Best regards,
+--  
+Valerio Setti <vsetti@baylibre.com>
 
