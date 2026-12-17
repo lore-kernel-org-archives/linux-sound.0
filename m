@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524979;
-	b=Px5BGfEdADmnXY+ndaCcg/QSsU/oozpXPsfCCuy+oZ3o1vXvkQTOgDj8KTuabF5Sj6GF
-	 YihqRFRUiEqZbNKbVcbcX3GbgChcZ0y/yPVEA4RG7uQqqF06ytAdIy5Vo3UUdIT0rPbgK
-	 rwYONYai95vgiH2GGl29PZs24U4pXSkGBsjrLGc8So9zSWgFM18z/kIGJteI3A/XX6pLY
-	 ilF+40F7drS2wnLVIhTRVbL0A2ELUmozOfKkyEDDEEGIohYpbBbXbyXxzDWXwc/JzMGAX
-	 tRJHnKty8foMHaG/HMropv3HZunsbvJCReujl/szEBx4InYHG3Z74XS+X3wkQnO1n2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524979;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/FLeeVsz/3Q4kCnpZ+Gxw32XTqizd1GBZmjOF7AeEiU=;
-	b=g+dPgLYfejVQ7/dwRwJ91rz3POD2lvw2vrwYKbqpvOsO5QSW9/jit8/fmWGHaEpf2Kgy
-	 iRqOSNM+hkbo3DOO/DuFrjuwXkzxtJi9HBs5VERaZEKMdpT0gnFn+a6o9jIefp/+8/gdd
-	 8DA9euK4bVQnTgKZLBqWBrE/hD8c7nY5+DZKI0EBaIZMcKQCWUNGA2pXBg0WPjAs1uwH6
-	 BZGU+GoLV3+lMaRVJ+/m1lOMR54MpE7YVWVqvEGBhtTFP58RMUvTpt2KGOepEJXAPFhnv
-	 jKX2YWiTFPTjfm9kd+KxsY1RCAMvYNLs2XN+FSMTAHGqpWDGryDzmEvWFi0vcMuhijg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nfl8UnJW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BKKCEo5a;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797524998;
+	b=tEs9bitA52l3KoohaVDhfDS/AJJKyN0jsqOg/eZZbM4UUPjyVn1Gk7CBXDm6w5JOyius
+	 UBfRMWTvx3/6f2Y2w/3uxw9+s9/NMznuocdq+y93LnPkenEfdQIJFbcQ+2Qgr7zJYpDQz
+	 WIq+Pk3qHr1FiOSIhwSmO9h7Uihw2O9ZS1OIBfQpOLNlyqv4SmFS4qm/XbHF2/MCPCezR
+	 hsQg/CAKnzICMn25y1iujHp/vrV6WrybSHDnff6DXew8RDjAiBoJQ7ZsCTFdbA4s74P+p
+	 /0rqb17f0VuRHFdMIckGXAgbJkcHODmmcjjsiqmzDlTt4Wh3QimVQBg+fkhVFI74kzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524998;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LqyM047OvFTYeSfJVpTtCB7e2FnSX1Y6m6T/PGoebjY=;
+	b=lS4q+dobXmb9SQGjmxpFjy5OcZipMIvN61wzyayKdfMhBv2XIe2KflhoZsBrV22FW4ge
+	 hzcT0ceOlpxjNgsY3dAF1W2N87W4Tb54UbYAlek7SuzGvMBXjwJGzDTZkk4yGJeicWDzT
+	 qEKR0rGauLsFKO5pdykVhjCHhjwUiU08zrIX+JHT/SdrEDD+eIFRNsTpzi2i409xkP4jT
+	 n8sJuXDKQsYoVcibxSA9lMhc9/exjFgN4lLOnbENoH6wdjqHBtKmHKIMcj3zqBVRqwz7X
+	 XBFjyTWgU11xtO7Q4icB9ZroA30qwnBo3MpBWF3Inl+gteq9l0i4MMwkIT97w74Cvzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QENNVwba;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.35
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011035.outbound.protection.outlook.com [40.107.208.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9F6606A329
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 16:29:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A9F6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBEC606A32E;
+	Thu, 17 Dec 2026 16:29:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DBEC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nfl8UnJW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BKKCEo5a
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcibg463743
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 16:29:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=/FLeeVsz/3Q4kCnpZ+Gxw32XTqizd1GBZmj
-	OF7AeEiU=; b=Nfl8UnJWNult/oqUZmVErxIFF+8CMT3mffn2m0+XY2Jwhr9kABF
-	6TPHGt/CIAaG6LGf+QcWLd4ZpAudkYDOsBgAAtPTirroNztsQnwq4Aw6OSpyIgUr
-	ojn05ytparaVNoi7yjWZMFyt/6Kcko8alTT4Bh8ySq4V6rb3howtrd5XxPvpdRIv
-	yeqlr4vJr1/cc4beBxj5ZexSpvwwDRNqUt8PLW69YSboZ/Y+5CXE7mGuYyrtpRRi
-	Bj/HxwBv9nBpbDnDkSQnClQp8jP+8BLQpdjzCMO+2bp/hJgmCGtDERat6XTgfCPc
-	LrifrJORkoCr2NZFDVefr85TEhVw8N6U8tA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce9k8j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 16:29:37 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41b099809so755838a91.1
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 08:29:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797524976; x=1798129776; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/FLeeVsz/3Q4kCnpZ+Gxw32XTqizd1GBZmjOF7AeEiU=;
-        b=BKKCEo5aO21Wkc54krRILkoOMSgBvBM/0h5hJkIbYqvsdhYOeGtNUx1eUjXP6aj6Y7
-         48Qqq/IHZch88NHwUx8fsBvSAFMRs5/w93Ip8oZMdDyvsIsCzQWXtBXX5W/jRDUE8u4k
-         E+3wXtJ+q2hVFMNtWJmxblzONDcVEN/YZPDbq+RrlO+2F/5HCSj1ZEqp7GkRSONAfUnG
-         73p2MEn3ppkXwvooR6bC/f5QbsfzjU7D0wZJY7tXz5ONUpzLBcJovkoV+lz+7h7pCyx+
-         i1XBUNwHwshfsgsPCPfm+jQEG7TPNAgOEA+oUNIJQ6K8mxqw6AEGs3jkBa/Q2K0dju9a
-         y1HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524976; x=1798129776;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/FLeeVsz/3Q4kCnpZ+Gxw32XTqizd1GBZmjOF7AeEiU=;
-        b=OSJtNi5W6pqZaOw081s9iOPf4pPPNBTlum6lJ+JVRI1oEQeMw8GlNxOHcSdEU16mys
-         ER2Bm/0N0rR9n/LBxPEoGkRc88efDk+Mw5/yBXRyK6n3rDJsi954FkCvPyC4Fi4d/fxM
-         ZZt9396SAShzN1Ht0MaCzD79tRrM2pRo+poGed8ZsexfxYaygoagOe2Rme6NUHAqTr5t
-         u0Iq/LerG/G0LZvP0z4ShgtlnnwC4ZKHi5Ww3shcLMVCm1hEtZGmmXmwStT7tHS/W9OY
-         3Wd+533fVqs5k7inFYKmql+L3k1VFQynTFgpSvs+hjbatVp56DL+jZy4DsVThQd/aHSq
-         FLJA==
-X-Gm-Message-State: AB4q+uFGrG7gV0Eev2Bw3D5s0hEnlHMehQyj0YEnf2W4Aus3VjfZ3wiA
-	Duk098O0oe7KlL0iDMdpfS3fQj1YNJyij1RhUjMAhd+/onUwwF+Mun4tnx4K4dumiEzRawGwiJn
-	XJUBfbLHObMet/QHr5Hef4weTJe8c83GZZGGUsGYKdb3510MokPGil0A944ErBLxwmg==
-X-Gm-Gg: AZFdTZc8DCJNh1pttgBauekbOrMQ2b52cHu/k13KPVg8YNa3tK8IcxbYjVCDa8Hxu94
-	D5I/0T0/3+kvCcfZxcpSCbg+ispe8iHZOPCMG1hIDFY0SGzKc2JBQeCy/uBU8nDB/SDKjtTQbc0
-	4K2PI+CROUtVG3fvjr3karmrQicpBqpM7u+eSmKDN+SA8+B+aNffj29pGbn7G4uQS7/hUUDlKsX
-	I3Tu6sX9VTv3xwIvat9t5YTZjHIMzFLcgSVKlwlTJtMiJCyrySuXDiQet+Z3By6Dr/uSP14/y//
-	F+TZFXXaG/vcClNDbm3WtfbZ6E4TE9i1Uu2TSyaaoJmyswm4tyxmZYSQ+bKSLrenhW7297II3nN
-	Z6oGrA7h8AEj1zCfSSYN6lVOQHktliCFIzAinlXo6pW4N2RwVmeLJUHCg7cMDLsXK9f6+BRvloB
-	alSbqIQ5RgSRuHn9HQq4vA
-X-Received: by 2002:a17:90b:51c3:b0:3b9:5b16:8e00 with SMTP id 98e67ed59e1d1-3b96f59a88emr1958204a91.3.1797524975969;
-        Thu, 17 Dec 2026 08:29:35 -0800 (PST)
-X-Received: by 2002:a17:90b:51c3:b0:3b9:5b16:8e00 with SMTP id 98e67ed59e1d1-3b96f59a88emr1958171a91.3.1797524975294;
-        Thu, 17 Dec 2026 08:29:35 -0800 (PST)
-Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm79300705ad.69.2026.12.17.08.29.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:29:34 -0800 (PST)
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: [PATCH] ASoC: qcom: Set up SoundWire and jack on DSP-less QAIF links
-Date: Thu, 17 Dec 2026 21:58:58 +0530
-Message-Id: <20261217162858.3227700-1-mohammad.rafi.shaik@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QENNVwba
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dh3BhOXvgG/0zgkXg2qxPLxk/mH+61k1JrgKTR79kZ8nZPenN38jEKWrURygV0koX1+LgKwmDghjaBD4CqS7LAe+IR9+745Z22DhuJ0ZszBxY4dmkYZ22TXe33xi05Oz19Ki1omONI1wD5lMhN70BK5WOi4exd4+yuNcubrSMLkaXm5t32sxOHvu6bNy8eurVgt2d2IFb22DJg9tyHo9w65KO+/saTslzuGGVdPcirh6rcTO8Y9cykqLRhUkk+zS4ejSmJizm9QYPaTn/MPullu/T5DAs6vKSxlRCCn6h4u3P7rn7iUJJitpkVgmzavSZfcjUY3uaUbC6CJsUJInyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LqyM047OvFTYeSfJVpTtCB7e2FnSX1Y6m6T/PGoebjY=;
+ b=mh2c3Q9AL7/Jw4XEiff7axMD71z4O5f1uNAdLRNBQ6W/gooAjKpVY/18X2tZVbJhstvnPqAJlcTtbVuX89gx4ED0Sc82vWdeeL6kXNK8XO0X/TxODdy27vsMxI8t/dlKQ417SPv0kL1xonk6AVrX7M2gpT3uv0lRHmMgaUkKEoyH+VqzBDdD7PzyEv+ChK5m3MvwN0Q9FQvieSs4chO+4sOlQYsH1HA43V6yDZArfqVUDgRkCZycCUESwQgImG8JYxVWKzFKSQTbWAH4rsV57jk7MgiaMOWZ4IpCG7+waxgQ6by6kVbm/kmyKTpOIEDWuPVurwKGI+mW1VcUFSnuxA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LqyM047OvFTYeSfJVpTtCB7e2FnSX1Y6m6T/PGoebjY=;
+ b=QENNVwbatYbg8aVgkwHvecKMZe2eeG4BPHYFvs2E2aP/PU0EWd5mEk0eszX3INk76t21Ds/J40XWhsViKE+R8Az2XudYFtZ9nEShFcD801y4oTtuND9khWV/LDFvMNwFsuYho9BZRWm7g+a2/LAqaxVMY5FB0NQ/sGZG7XCkCpA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by LV1PR12MB123218.namprd12.prod.outlook.com (2603:10b6:408:516::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 16:29:53 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 16:29:53 +0000
+Message-ID: <04de3112-4c81-49ea-ad26-61e2019ed646@amd.com>
+Date: Thu, 17 Dec 2026 21:58:19 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 07/11] soundwire: amd: add IO pad enable/disable for
+ ACP7B/7E/7F D0/D3 sequence
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
+ venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
+ Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
+ Richard.Gong@amd.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-8-Vijendar.Mukunda@amd.com>
+ <d35a1295-d3a0-4347-9efa-e8fff425d016@linux.dev>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <d35a1295-d3a0-4347-9efa-e8fff425d016@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0162.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1ba::17) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -116,119 +102,112 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b240df1 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=UxeZmKxoyaqJkLHwKdMA:9 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: AqW-GUbnQ6kDXRrySOwNsuH2Zl_tRKzv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX/1bGybbIPuS4
- YaOYaPLHHIZLw/p+yb+mqL1d0VEGaZiFO0fa6UGHQ/FCy2w41hKIPkJHy6DXQ+pq2DbzLEFPnu1
- TBt/foc5+7t55KIUO/FSZ/lk9CbY0q8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX/Gy9NyWs7Nzn
- nVxFXCqTPS41Bf5pYrpqY1s9jH+TrSrJX+iMJwvqyXc9caMuvM7Kf+tNrhmTeFI/ARujScyASKt
- V2+L9SNGjhoMgHuuwRfbQWIq4yC3xhWnZgZTBFbOdgK3FMBi8toOrOlNy/vp3G7KK3Phxhj7uEU
- ShKsPt44H/nvC/sL+S4Gl99racsnI7XNWHXRvacMAr6Gyoa9wLpE9FizfqEzNjC371Nq50Ql9I/
- 72OVYCIgfDV7pc10XZUNkva3HfHgkO4d0EYPZDiCy5vKusqzVc3cRpHfg9utUU7N7KVyGbcAKUU
- Lr73Rj5D24NBHwfJjo6ed7UEge0H6M7ju0oBDB44KZUBrq/q6DL5F8kwFAh5+ybEotHhSMB4Khl
- zBwvijZqhbHI1E8sQE7zMht/nWI6BsbZpaGROjKhe0eLlCG3SS4JzmlMhsbm0dMjzeCTnWU+yzb
- M8QRghJrsgIGDlatcGA==
-X-Proofpoint-GUID: AqW-GUbnQ6kDXRrySOwNsuH2Zl_tRKzv
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170065
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|LV1PR12MB123218:EE_
+X-MS-Office365-Filtering-Correlation-Id: 29f68627-faff-4a76-4ac6-08df5c5afa83
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|261102124527099003|261028144727099003|261009223027099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|6133799003|56012099006|4143699003|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	96dMDxDbtdscQ4Vu4+TnTbbehBAVPTh2vOQxZdiNmFEYooldVI8IYPCm9UtzfZfCGMZN5SOqGAUVmnynqR28gxDx+QHYpBl3CNg1zHlku2d/FlpNFM6KA8rBTkPewnW7qLHPkNGCSuqac2SeRQ/1KuETPX2CUoHU4JoyjWpQcUbWEyrnznShHhqHbtFBVcFKV1TJ8HYONytXUW51yydpcVJL9HDyKSCNqETt/Zzv0tVev5uTCcja7Qt8JnQNYuWGv727cE/+qvK7V3Nc2A5QXx47GhpEGQwUv2wufATVNO9RifrRTthfPkpLbzS4NodrxkfUBzf0gGkAqJgKQBmmJrDxkEs0BC6Hf4QjhPQiGKw7b6qO/G5zVDKtZLAVEhNJ4p1pBqJhkiwZtWe/BQA4A+hKXpuCAoiEDQYpCDDt5PODzE/+g7aki3ZHW2fFgK15rXiCkzWphMsh42R3rWC0fukH8ZdMn4yYmzuABAaw4NDuomtg76G/VTRrOpaxp8j/X5w/klXjJI4TzWdqC35OI22sKciuQhii1EWi4Ax4HH4n3PMsGSqvaCn/LGKON3PR7DlBTY9o3rLHdU8FYBrQ8KK1xXeSlHQBsGeSoegqGXC1XFDcY41Sb8FO8BnC41sWLtVjGBWEOZ1BairttXcZqeGNS724mxpTOni9jnWzosg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(261102124527099003)(261028144727099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(6133799003)(56012099006)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R00yTEhiNHUwL0h5Kys0ejJSZmxNWko0RDA2MnFPZnhLUnNHc1J0ZFRSSnJV?=
+ =?utf-8?B?dGFuUDArZmVsNTFCVDh0dzNMYXVxRllrM3R6dElkT1JvTS9odHN1aXJreGdF?=
+ =?utf-8?B?Z0lKTUxZek5yNXoraEY0eGMydDUwWkV0ckZGeVNJem41d0Q5dzAwazBscTFO?=
+ =?utf-8?B?NWsxZXVPQzZKclV0ZUpMMElUdGFYS0I4UlZWcy9ydk9FZlhKaUgzd2VmcmEr?=
+ =?utf-8?B?N0pyVDdPWnBjMGlXL3J2bUxFYXhXcGphbVlGS0JMbnprSitBK2tPc2lOdDY4?=
+ =?utf-8?B?Qmd1MUFZeFF5ZjFwRmwyZDIyc3dmdGVqZXRzaGtsVSt0eDM3cTZSNkN2QlAx?=
+ =?utf-8?B?QjJKekNHUllBYXhCc1B0ZHJ3Mm5TRjI5VmFnMHpUdzhHSGFaREV3cm1kUHJ5?=
+ =?utf-8?B?SUtCRlBFTzM2eVBEcUZUWmN2ZGUzWnI4N1ZDeC9NZThRRlVNbnQ1ZUxKRHhu?=
+ =?utf-8?B?TkpFVUFDZE5BWEppQSsrTHpSTklvVHhQRk5OMkVRSzlLeXNxc2pNTVE2elZk?=
+ =?utf-8?B?Y01QZFJjN3RaQ01XQ0prc1RjQ29WVndrZEwwdjJBZXRvNW0rdkVVb0JGV0NJ?=
+ =?utf-8?B?R0k4OEFpTXdud0p2OHN0YXBoYUtWVXF0WFczOW5hc2VHd0ZSQ1E0akNPUmdj?=
+ =?utf-8?B?TmQyU2hxMzRrMWpDTDJETGJOT2J3bVZmektjUVFGMDhwVEdUVmtLNkJTMGtn?=
+ =?utf-8?B?UVExRFAwZDRuaXhjWVNmMHprK2kxbk9SU216OWpnZDZyWDlqTUZvcVlvb2dw?=
+ =?utf-8?B?ZzcrZkhHWTVFM1llMjUrN2JrREZKTUN3d3J2SWh2SWNmZm1uQW9mSU1TTWtl?=
+ =?utf-8?B?dnV2RDFHMjIxdWRLNEl6aGpqeVY0Y05DeHN0VVZkWFRuc3VuVUt5eFZTTCtB?=
+ =?utf-8?B?UkhZb1diQUZvR1hHRHpjRmpxeTMyc0hudGEyelF5NlNRZWEyaXlJZHozaFFy?=
+ =?utf-8?B?WldhdGo4MEk2MytsZ3NxU1VXVXNadXQxanlBNEd1ZEFndGp2aWxOYWR6Z1RN?=
+ =?utf-8?B?SEl2aTNGbWZUZjlBdlJ1SWZDVXpPVE1LaU1YVjBPMGtEdTUySjhUOUdKdHdu?=
+ =?utf-8?B?OUoyQUgwR2lCcXpRcWFPWXFwWjNWOGhtOXZoZEd5VmdOcWprNloxVHdWaGVP?=
+ =?utf-8?B?WnNncHlnZFc3UlhVUkZZaldvNWpwSi8yUVBvT1E0U21tbXQ2N09QRm1wUU5r?=
+ =?utf-8?B?TzZBdUJPcXQxTHhQek4yL1Vwa2lFNzlsUmdzMnFkSlFqbkFlK09NNUxMR3pq?=
+ =?utf-8?B?Smt1YSs1OXBTbTFpQ1JPbk9nOVRqbHpXT1kvcTJuV0cxbXVRV0c5MlZNYnNo?=
+ =?utf-8?B?RlF5eWs1YTNyVHkzTmQxWmk5YXl1NlBUMkhXSmEyWG5hZU5yMnFvVkJLazRK?=
+ =?utf-8?B?RmJTVVNpU1hoQmFBWUMrMXgxWStSRGRTcXRXMFE3OU5rOWpRWG5neDk3bGJx?=
+ =?utf-8?B?dzFIc2JRK0srZk42SERNQW45ZGdYTm9NM0xKNzRQbkZVcGU1blRMa3BRRDla?=
+ =?utf-8?B?d01YbWlnQWwwV3FHZmZjYU05RHgzVWNSNWcxZUpldnNqQUFiYXlMeGhTSHN3?=
+ =?utf-8?B?VnFCSks0aWgxTHdtV2V4enY5SXhWM2I4dzc3dExZbk9wemtXR0REKzJjRXFH?=
+ =?utf-8?B?TFBjMzdQOURrbXBJWnA4RGYwbTRiV1RNNGUzOHVTMGphZXUzYnNFMWdlSmJP?=
+ =?utf-8?B?MWRMNGRXdEkzaWFvUmNqU21sQzN3a1V6SUcxK0ZRMUV0S0R6YitkTlFJUW9L?=
+ =?utf-8?B?UmlJS1NKd0VmUG5yNEdxYWdtR2RmcUU3MjBwb0dzb1RzWWFGWU94bDB0a0ta?=
+ =?utf-8?B?U2x4MmV0Ni9JUnZqWXN6NWtsd1FGMjVLeFkzWHd3Z0pFUGhnaWpBV3drODda?=
+ =?utf-8?B?S3BoYUhtdThkN0VNdHlBYjRRUWtlTGp1UjVJNXFFMExqb1RTbmE0SFozWWN3?=
+ =?utf-8?B?Q29DbXRha1czNVJzbWFaRVVZcmZlY3ZzSFAxanE5elY4NkdXVXBleFo0OHFa?=
+ =?utf-8?B?WkR1aysyVUttZ0lvNUoyZlh4Yy8wejNtbFMxSXQ4eGdrcmwrejQxZnpRSXJy?=
+ =?utf-8?B?N0J6VHZuWnVHUWI1NCs2NkROMzZVQldXbnlTZ0dva29lMmhTdFY0aEF6ZktD?=
+ =?utf-8?B?NVovbmFnQmE4cStDZWR4TC9sOEVIcW4wMWZrQ1ZiUFZuTnduVmJOTjdVVFBD?=
+ =?utf-8?B?cVYwTG03ZFgrSi84UFBDNmpPazJ0OS8raFJpeWlCZ2l6WVlxdE8zdnpaSUk2?=
+ =?utf-8?B?QTNZVzB1UFc5M1hBa1JyZEM5UkNIekxMV0NUNDk5S2FKU054WGl0Qkp5Mmw1?=
+ =?utf-8?B?eXFuemxLeE1kQnhJczdlemo4NURyV0Q2MDdmdi9GVmJGYWFhN2xDZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29f68627-faff-4a76-4ac6-08df5c5afa83
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:29:53.3887
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0CzMPBVeyZ/+HHQv9NpAVLWdb4VnIiGa49aCzwzWfSIiul4ScKcF1sx2Ez4atzjUH8ZXZ7BEHmuwfC4e3uElyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB123218
 
-Boards that do not route audio through the DSP describe their DAI links
-as plain CPU <-> codec links, without a platform node. For those links
-qcom_snd_setup_dai_link() leaves both no_pcm and dynamic at 0, so
-qcom_snd_is_dsp_bypass_link() reports them as DSP bypass links.
 
-That predicate only tells whether a link is a DPCM frontend or backend,
-it says nothing about which CPU driver backs the link. The id switches
-guarded by it, however, assume the lpass-cpu port numbering from
-dt-bindings/sound/qcom,lpass.h. The Shikra CQM EVK has no ADSP audio
-path and is driven directly by the QAIF controller, whose CPU DAIs are
-numbered from dt-bindings/sound/qcom,q6dsp-lpass-ports.h instead, so
-its ids never match:
 
-  qcom_snd_is_sdw_dai() takes the bypass branch and rejects
-  VA_CODEC_DMA_TX_1 (111) and RX_CODEC_DMA_RX_1 (115), which only lists
-  LPASS_CDC_DMA_TX3 (19), LPASS_CDC_DMA_RX0 (6) and
-  LPASS_CDC_DMA_WSA_RX0 (36). qcom_snd_sdw_startup() then returns early
-  without calling sdw_alloc_stream(), leaving the stream runtime NULL.
-  A subsequent hw_params on either headset PCM walks
-  pm4125_codec_hw_params() -> pm4125_sdw_hw_params() ->
-  sdw_stream_add_slave() -> sdw_master_rt_find() and dereferences it.
+On 12/17/26 19:59, Pierre-Louis Bossart wrote:
+>>   
+>> -	ret = amd_acp63_enable_sdw_pads(res->mmio_base, res->link_mask, res->acp_rev, res->parent);
+>> +	switch (res->acp_rev) {
+>> +	case ACP63_PCI_REV_ID:
+>> +	case ACP70_PCI_REV_ID:
+>> +	case ACP71_PCI_REV_ID:
+>> +	case ACP72_PCI_REV_ID:
+>> +		ret = amd_acp63_enable_sdw_pads(res->mmio_base, res->link_mask,
+>> +						res->acp_rev, res->parent);
+>> +		break;
+>> +	case ACP7B_PCI_REV_ID:
+>> +	case ACP7E_PCI_REV_ID:
+>> +	case ACP7F_PCI_REV_ID:
+>> +		ret = amd_acp7x_enable_sdw_pads(res->mmio_base, res->link_mask,
+>> +						res->parent, res->acp_rev);
+>> +		break;
+> this again feels like the abstraction could have been done in a better
+> way? testing versions in common parts isn't very good, is it?
+The switch in sdw_amd_probe_controller() happens before the
+per-manager hw_ops table is assigned — this is probe-time pad
+initialisation operating on struct sdw_amd_res, not on struct
+amd_sdw_manager, so hw_ops dispatch is not available at this
+point. The two functions (amd_acp63_enable_sdw_pads and
+amd_acp7x_enable_sdw_pads) have completely different
+implementations driven by different hardware pad topologies,
+so selecting between them at the call site is the natural place
+for the revision check.
 
-  qcom_snd_wcd_jack_setup() takes the same branch and returns before
-  snd_soc_component_set_jack(), so the jack control is created but never
-  attached to the codec and headset detection never reports an event.
-
-Match the QAIF port ids in both bypass branches. The two id spaces do
-not collide: every QAIF codec DMA port is numbered well above the
-highest lpass-cpu port, so adding them cannot change the result for an
-lpass-cpu link. Only the SoundWire backed ports are added;
-VA_CODEC_DMA_TX_0 feeds the VA DMIC link, which has no SoundWire codec,
-matching its absence from the DPCM backend list.
-
-DPCM boards are unaffected: Shikra CQS and IQS reach the same codecs
-through q6apm with a platform node, so their links are backends and
-already take the non-bypass path.
-
-Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
----
- sound/soc/qcom/common.c |  1 +
- sound/soc/qcom/sdw.c    | 13 ++++++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
-index f8da1bd54..80e81c78f 100644
---- a/sound/soc/qcom/common.c
-+++ b/sound/soc/qcom/common.c
-@@ -490,6 +490,7 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
- 	if (qcom_snd_is_dsp_bypass_link(rtd)) {
- 		switch (cpu_dai->id) {
- 		case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3:
-+		case VA_CODEC_DMA_TX_1:
- 			break;
- 		default:
- 			return 0;
-diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
-index b071d2a79..9ab55a193 100644
---- a/sound/soc/qcom/sdw.c
-+++ b/sound/soc/qcom/sdw.c
-@@ -13,12 +13,23 @@ static bool qcom_snd_is_sdw_dai(struct snd_soc_pcm_runtime *rtd)
- {
- 	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
- 
--	/* DSP Bypass usecase, cpu dai ids overlap with DSP dai ids */
-+	/*
-+	 * Links that do not run through the DSP are neither DPCM frontends
-+	 * nor backends. lpass-cpu numbers its ports from qcom,lpass.h, which
-+	 * overlaps the q6dsp port numbering used by the QAIF CPU DAIs, so
-+	 * both id spaces have to be matched here. They do not collide: the
-+	 * QAIF codec DMA ports are all well above the highest lpass-cpu id.
-+	 */
- 	if (qcom_snd_is_dsp_bypass_link(rtd)) {
- 		switch (id) {
-+		/* lpass-cpu ports, dt-bindings/sound/qcom,lpass.h */
- 		case LPASS_CDC_DMA_TX3:
- 		case LPASS_CDC_DMA_RX0:
- 		case LPASS_CDC_DMA_WSA_RX0:
-+		/* QAIF ports, dt-bindings/sound/qcom,q6dsp-lpass-ports.h */
-+		case RX_CODEC_DMA_RX_0:
-+		case RX_CODEC_DMA_RX_1:
-+		case VA_CODEC_DMA_TX_1:
- 			return true;
- 		default:
- 			return false;
--- 
-2.34.1
+The switch in amd_sdw_manager_start() saves ACP7B/7E/7F pad
+masks computed from ACP7X_PIN_CONFIG at probe time. ACP6.3/7.0/
+7.1/7.2 do not have this pad topology and need no equivalent
+step, so the switch has no ACP6.3 body — it is not a hidden
+branch of a shared operation but an ACP7B/7E/7F-only probe step.
+>
+> And switching "res->acp_rev, res->parent" for "res->parent,
+> res->acp_rev" in the two calls reads like a big typo...
+Good catch — thanks. We will simplify both functions to take
+struct sdw_amd_res * directly instead of four individual
+arguments; since both are called only from
+sdw_amd_probe_controller() which already holds res, passing res
+eliminates the argument order mismatch entirely.
 
