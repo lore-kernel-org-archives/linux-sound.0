@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.56
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797506000;
-	b=lzuQn4PkciBWnPI+7AS5dG03jrkQdkKHZhczOLxIbNA5zOkz/UOPbiQFhju+IbIFHfc7
-	 xYUsglH9pk1tJnwrX/HOANzM5RlHIarErILp4I5cuxuy3KvslO2ldYo1R2lSEDjW2NrCq
-	 61QkQ9NijEpbYQq2FbdEhgk9a3bRL2J2GMdvn9VvFJp4YTPsa8Y/QTfzmbVvVEqU+9DwF
-	 JyzzxmF/qCFexYm2AzuOy4bjwv/lEh/Q+fp3w1bFBZReIjZwQenYURfaGDwaHrGYTGwfB
-	 mohKm+UYI0EBWnkWLHWwnOUgiKOk5wR4okljMo1OaS/hxVv8LQmLO1XhGL/z1B9GgXQ==
+	t=1797506006;
+	b=y8V3W4dfsp5zhpN1IMHvyEIrhDvhZ9fdto3DxzVGM6f0klAVeI0atxJjp6W83FlQyJ1E
+	 zz7N7CH120cPu0skY0kTiPtq9f+YJZwaSAFpZTYDdPmIFp14uv7Zf/MXPrkrE3sfho9Tg
+	 AyzIT+eIFCHIUJ6rIdZiKUG44JjFMEKmU5dj220gBfV0V9nQrP2ivZ3SZSOzUF+OkUEh+
+	 b1Xm84kWnm5d6gcRQTKW6u0/f3sm67U0rhD4+uIDl/XqTn55/PYQdCa6o/m3RvQavE7Co
+	 mZsvizuPPvOAL2Fj2anZXZtq1JVBxMzwBrtaTcMBANWRtXFXA64IWIUBcOaSEDk+iow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506006;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QOLm+DZKmA+/Cfig6H3eZtC2S8vKoS3pCGIc4EhVilY=;
-	b=eQRfzZnhIvYwSclabHmOJIwW17DlugNNMwZIpFOhMYGNuLyHzjD+dfvSBBkTHdhj9hej
-	 kiC6411h/z6GWzkE2YP2Upv8JqYv3PldlJehLolxRoUx6fusZZ+NfjoHq/VoklnOD8Bd0
-	 /dnw2fwFwlOvtgDSngUqKHqYh+324f5li7d/6ZmR2vLvwCP8DjXBKTImYL1D4tFdX7DC0
-	 Jb1mRG7mohJx1zMKRP1fcnlHSDCi8em5zubNm8rl3ZoUfwSBHYYMBjSz4M1ZVYLuP2cJj
-	 wwerNIl/VYC9ffEx4jI3pqqwRnw94a431ziFcvDDDZryoiL/yGyGc9qwl58vuYq/XgA==
+	bh=mKzKuVcS4WhIRR1nYUHhF4KbTDpuTCU2tkR+7OD1RhA=;
+	b=ZwwzQMOyHYhsdVD4m1RBbMrpVJCdwQoObofGZroXMUw5K1DzwHTZ6tRWBm7USm89Led/
+	 frXwBwOdStaM2Hu7QGt4hyKJXRzCa0AsMxDsdPX9qhAZWpkeF7/G+ZQhyikXqZv6oya1C
+	 tyR4gPgo5T6ad5sluluPxw8XD5t8kHVyZK3LmsMQblekzq1P8qWGv4xU6xnRUPIF8mCzJ
+	 qyE1sdKxwqk2vUNqEGJjKOCkjvo2dyepbLUz6eLtduaHKQEgOvvQpLu1hVq6wY6RDZqgd
+	 uXU8bGbQI4DeJwsZBA2hbjbOrRO9+8FXQwC9AkfftLBRzA+50VbN9FJUnNO9OBsRAkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zkQNVygF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.30
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012030.outbound.protection.outlook.com [40.93.195.30])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qqu2qP+g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.56
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010056.outbound.protection.outlook.com [52.101.46.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A33606A337;
-	Thu, 17 Dec 2026 11:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A33606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F47F606A687;
+	Thu, 17 Dec 2026 11:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F47F606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zkQNVygF
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qqu2qP+g
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MjaIhGoXdflp6Ifx+gy0kt+MxnjsqSU8qVKdEFPInO5Cqhy9sYeQiWIasmFPE/ZaH/4NGCDoXmpQU9LJHZ8dvLZYuL0djfUlO6WiwfJvJEUyxbnlpz25YC1TFDq87LLcx7GjCK38sUhHBz58CfhXr2zOC6yxQj8E/6q2JqZAwFtjXu/324Fy2zhOTDG/YtEj4fFJXnJb1TA3jZyb5ahZ0lPJeO2vJlscmCIqlEoFUkeqmiIFkZ4IICvhJxoVIkgZ7ikmjPcDicXtA6vHh0Tc3bnopeCRy62MIsqPgvG1TaA8rmuRi5o1LnlNAG2+rR66snye7bdrBz8nuZo8+qS3vw==
+ b=yMa975VOZ4APH4a6eooRECCMQ5IxpsNTnUnPmhfblxyDOIUvYz0qI6WdNhgrUHc354o5DYkipe9FF1/GFt+6in9b+hgaIXpz/dWd/aVnVM0KgxpJWigr82oagQo8AcwvsYtLexPSQac88z3pwfkEK2/WP+DQ1/vkd+SWipEZyjOB2BSWX9508U2sidYObhMJrl4UHU96A6x+TU1tUQFEKISgkqqdA/ofNnGXUnInTL37RMi0gclZoWrd6AWgfH6Au+qs24Gd/T+XtQI/s5I5lSysgAsLEhtNfKiv69tOuBVdkgeLThOGJtpqG9XJ3xE6ttOfKy0FqIr16dMgIQyCSA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QOLm+DZKmA+/Cfig6H3eZtC2S8vKoS3pCGIc4EhVilY=;
- b=YhQqDBcoPO4kij6tHIXMnD/t0pC6rFuXRVxrrmkMoTd0YP+pPOVnZeBt0iWs8O2GJ8YsGwxRYD7UND4oRo6Jsvfr0MOFergjP+bYnVw99pD0ac7cvG4jHmaUqHTP/12elCkJcNJMGqvp2kNDoZtxtIu9SN6uL8IP4ej1O42rFaByXa6/T5pFvO82QIsITctLnaxW88hFsMo0PCulgczZAxC02Qe8z71Pc8apAUDaZUJ9aLGAzj4q7gu69d9wBpqjeZwmIlSMrULiXahwWy2RSUAzta8q4NzSSad/WxcWTo+dls/som4gcHH9Uy5dmZniWvB+6Cy9A3f0FzvxySXy0Q==
+ bh=mKzKuVcS4WhIRR1nYUHhF4KbTDpuTCU2tkR+7OD1RhA=;
+ b=mybshKQ77EksC1nkKNG5giSWeeTsbs2n0H5np9hvmMONyAxd2EschszqxTPRVnZTEIyq2lFAZzFwaX7bSlBaaRyU5fGfxrLGD5nAanY6LYbdh/SmvxJJlPwErRLYVd2nFzYRHKfKV3lgnK0rkKil0x/JwLHU0mNMYgS4HE4QNpyJRU7cVnMkmi4V5IMLAiXbcyiMq39LRHGSFe+qx+YeGD6d3FVROEDTeocKDC/Ob4zl4DIreQSqBBI7vudON+u9SOxbCd5qOX8Vx5GagIc+T09AGZjhMbAu6bbjKE5ZuomN9qD8/+LLVkdgTwrz3QHMhicrOqHd3kmqH0FakRSh5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QOLm+DZKmA+/Cfig6H3eZtC2S8vKoS3pCGIc4EhVilY=;
- b=zkQNVygFKHWqo6SoKT67CmMbITNX1uri93E2F/EL6JJzZwSICy0lWqBwmVpLalSidbl/fOvcVFF30ddhfI3PabwYqZOeAo7c5hgmEm23DyYb8QypxanrDvOjcKs7usibC7P72dbvsbhuVn5H7sV01qd0AF17NdGJJ7hOVP0DV28=
-Received: from MN2PR15CA0063.namprd15.prod.outlook.com (2603:10b6:208:237::32)
- by DS7PR12MB5720.namprd12.prod.outlook.com (2603:10b6:8:73::21) with
+ bh=mKzKuVcS4WhIRR1nYUHhF4KbTDpuTCU2tkR+7OD1RhA=;
+ b=qqu2qP+gS9Sv2PRpn9CghiI2kMi9cKmpFubgU2hqF2bqYCPImKa4h5302l2+CLdv1UDpJZ5fXrhGvvYG0P2HN1VFoqgqcRU6j5ZeJWvaEkDXikcrfVnmw2B9kOZaeFIL41un+TwSWMGeUyJONVPp9By+g9XDwtizE68zbXXMdeo=
+Received: from BL1PR13CA0421.namprd13.prod.outlook.com (2603:10b6:208:2c3::6)
+ by DM4PR12MB6664.namprd12.prod.outlook.com (2603:10b6:8:bb::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 11:13:12 +0000
-Received: from IA0PEPF00000041.namprd04.prod.outlook.com
- (2603:10b6:208:237:cafe::4) by MN2PR15CA0063.outlook.office365.com
- (2603:10b6:208:237::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 11:13:12 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
+ 2026 11:13:20 +0000
+Received: from IA0PEPF00000040.namprd04.prod.outlook.com
+ (2603:10b6:208:2c3:cafe::61) by BL1PR13CA0421.outlook.office365.com
+ (2603:10b6:208:2c3::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 11:13:19 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,16 +80,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- IA0PEPF00000041.mail.protection.outlook.com (10.167.249.171) with Microsoft
+ IA0PEPF00000040.mail.protection.outlook.com (10.167.249.168) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:13:12 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:13:19 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 05:13:11 -0600
+ 2026 05:13:19 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Thu, 17 Dec
+ 2026 03:13:19 -0800
 Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
  Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Thu, 17 Dec 2026 05:13:08 -0600
+ via Frontend Transport; Thu, 17 Dec 2026 05:13:15 -0600
 From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 To: <vkoul@kernel.org>
 CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
@@ -98,9 +102,9 @@ CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
 	<deep.harsora@dell.com>, <Richard.Gong@amd.com>,
 	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
  Mukunda" <Vijendar.Mukunda@amd.com>
-Subject: [PATCH v5 01/11] soundwire: amd: rename AMD_SDW_MAX_MANAGER_COUNT macro
-Date: Thu, 17 Dec 2026 16:40:12 +0530
-Message-ID: <20261217111137.3576904-2-Vijendar.Mukunda@amd.com>
+Subject: [PATCH v5 03/11] soundwire: amd: allocate sdw_amd_ctx pdev array dynamically
+Date: Thu, 17 Dec 2026 16:40:14 +0530
+Message-ID: <20261217111137.3576904-4-Vijendar.Mukunda@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
 References: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
@@ -117,91 +121,113 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000041:EE_|DS7PR12MB5720:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6034d389-2ed7-4a1e-652a-08df5c2ebd29
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000040:EE_|DM4PR12MB6664:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f1e7411-11ca-4eb8-29b4-08df5c2ec1c6
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|82310400026|1800799024|23010399003|22082099003|18002099003|10067099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|6133799003|11063799006|56012099006|261009223027099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|56012099006|11063799006|261009223027099003|6133799003|261021123027099003|22082099003|18002099003|261102123227099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	sgx0/RXdXY3cLMfwz47mIhW8G9qnBrDZezuPpYi5C/4N6AYBTfSRlO4tpFupJ7DpOxG1RkIj8UtydYG2oGb4F83E0tbzJtDo0nW58sUaPcSIGs+emwNiy1Yikh6izr7KUwFy6WDQ6dgWZphx1EOJqr2S02GZXesALC2aMNsEAIkXAyjuv5+evYHHky5+1LRogww7YlA0l3T+eOjpj/TMDD+w+ZEP3AUhU0G3viMH7GMxcSbVSh+BZ+SfMwXFYQYSxvZtWVEhlAIW565jJwCNSL1HXOMYUd1ycd84NaOs4mZp3N727PS89W+FN95Lyjq9Uel2XFUs2Aclb39265BD6hD9jgJ08iwUCnysX8KBwduRCwBv/aVNVCzMOxd2EijpxIp0CNeBIdE+D3BiaR3oa1/07nVLSF/QMsRMQwrA5p8Uy4RuNqRq2ZCX45fGCir3pfWeA0ahLXe4oPSRlocgjpacTdkcpP+mOIaQRzMPX249H4kpuUzSEAEZRxzp4Upr5k5yt9qpNX0tFKsQLc2fAYh+kpMa9DCWbPi5lHGfqnGio2Lq5r810ZS7NGwLNi90H3fWWUmm1w0BUlnXjF3ztAC3gD9U/OqG47gbOU4xLGxb6+0OteoKWaILcz1oiFbdqSLbYeV9h8n2qH+491nhtknn9yYaZJGUc6E4FuRIqJ/dNEg7lbGkzx+G06MGLgJD4KjTIosWalgD5vAejnM0CA==
+	4wk3HqlqUlw+n9SFHePz9PaBpDi3mktdos0VkAouMQswGjm2yrC76rrKP1mpLvbNyY9nsgnnkwZ6qXTISwQK0JtUu2KlDK0JWOTHWY9VOKoSr2vqcOPUSgHUORu0IobUGV9T5Hsw2zCRLasaIarir3Ui4krlrBxcc5oFgDlEtkylqaOyj5v4QgbAZRBH4WmIXtfXqXPG7wapffbyduLXMqu8o0q5R/QsUYy8CginzQjAfg2Q/DAjK3cSYNH6XRAuXQoxGG2PPQ4gwQvPlb9w+tZiRaVR/MMuWf9kgsPS/flVHBzYtoGrufIKx/yhjRJKto/3HXKOVq8T0TiI+G6Ckhea19bL3LIR7W98n+PcLp5IYXXviJDDoHE7clZdH1jUEy/RB/7AG7Naj9Bi89g7tUgoZ2tUZvYo37uYnIq0MgGWV47mkPVvg84rVYj2R73Fx1KBtWCf7/cb6+nxDIRJ3E7nANBYzmpDSjqyhAmFD8dx6qhyvccy8XHvI5E0EC4ctAxJ9r1qTmxhn3B3DLJrYnKc+bkJx8JH7WE+JX9KzEvv+g3Armt0mWhzFwE72xotgbwq3HMCLaL7agBYd85foXC8ZMmerV9CniNLEp9TjVWX3xcgq/CE3Hi0aZzDy0W20ElQKyajWF70pfszCc6Kk0YPVsD5xGn6wbbySwFGB06RJVMaV57a8K2j3u2UPmj1iGBY6ePGSlhBb8mMxGWx1A==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(22082099003)(18002099003)(10067099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(6133799003)(11063799006)(56012099006)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(261021123027099003)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	aAOMfLxPnr3vngQY+p3ItMI8vWKxosGYWvOa9Sk0tUadNFRpNGqLHPsQUUMDkV1fLg6RpTTVmr6CjNIo4UVbu3n+cCfPW//ITcqheI86NiTcssJzRO03Bj6gFs5aIvWdamxJ3ntQtwO13MRrafHzkQHsOaoto1RHiQzA7FXol7wVSuGhi8ovGlQ5u87RuP1b4+4FChYr0Tc6CI12x6XW7Uu9FmoQ0Ka9B9sUVprB5p7E6tDMyoVprrJmU07xiPzIzhhRAp3aq0G+6H5Qpb9gNfWdN8YWV24ukHq/0of7s7ixQTSeKLxEk8vrXUilkaqLNetCfdjJK2T8c/UUqrvU8pDWNDwPr2+ec0Ou/uX0Q6XrhFaPw6vl164Xse1XX/rKqAOBxdIEKD/BTOmCWzTn5ywd1Gcta7QXP6FHadAo3AcKJBK7Mup7Kp307qHokvvH
+	9hAQPZU8snzFy8vmgqaNOvQ1biAtGkmuAjQec4WL7vNKdvn0R1bLdoBhAtpdDtiDNfd/7gISlD5Zw49O9VqnIAKhoRVoLasCHSPc6kB6/No96CTbPSbWVrEl0jqpUAA/oZtkQuI66bF5ieF2V+dl5ted80MelV9CMKMKykqaM+Fs+/bXws+r6C3uc6WazMjgwcfJB6Kzk9en+jTLfYkqgfctoqNn6Qk/4LGOQZjC8+aKGQYIoC9toSDpula2r1zhfYD1pgqmSbtGd6FlDDLQ/FLwA2lm6o/wH09IYRcTobDfLXczf14CqqhY5C6nNypE9YoMdxuwm48Y7Iv0bAcsnhkX2sg04wGI+tluvyp0wNp1O2Ppo0g3Asah9Xbo1Ooy+f/w4iERkpI18l+4JAzGs7JN1wJgE205sAIsF9sDaQ99tb7W0TN29DlYJ4yLD6JP
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:13:12.1310
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:13:19.8772
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6034d389-2ed7-4a1e-652a-08df5c2ebd29
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f1e7411-11ca-4eb8-29b4-08df5c2ec1c6
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000041.namprd04.prod.outlook.com
+	IA0PEPF00000040.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5720
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6664
 
-Rename AMD_SDW_MAX_MANAGER_COUNT to AMD_ACP63_SDW_MAX_MANAGER_COUNT and
-add a comment clarifying that ACP6.3/7.0/7.1/7.2 all expose two
-SoundWire manager instances. The rename makes the platform scope
-explicit and matches the acp63 prefix convention used for the shared
-ACP6.3-base hardware throughout the driver.
+Replace the fixed-size pdev[AMD_ACP63_SDW_MAX_MANAGER_COUNT] member of
+struct sdw_amd_ctx with a dynamically allocated pointer array. The array
+is sized by max_manager_count via kcalloc() in sdw_amd_probe_controller()
+and freed on all error paths and in sdw_amd_cleanup().
 
 Tested-by: Deep Harsora <deep.harsora@dell.com>
 Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 ---
- drivers/soundwire/amd_manager.c   | 2 +-
- drivers/soundwire/amd_manager.h   | 2 +-
- include/linux/soundwire/sdw_amd.h | 5 +++--
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/soundwire/amd_init.c      | 12 ++++++++++++
+ include/linux/soundwire/sdw_amd.h |  4 ++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
-index 35323dc4b3f7..dc4e67e195f0 100644
---- a/drivers/soundwire/amd_manager.c
-+++ b/drivers/soundwire/amd_manager.c
-@@ -610,7 +610,7 @@ static int amd_sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime
- 	int port_bo, hstart, hstop, sample_int;
- 	unsigned int rate, bps, channels;
- 	unsigned int stream_slot_size, max_slots;
--	static unsigned int next_offset[AMD_SDW_MAX_MANAGER_COUNT] = {1};
-+	static unsigned int next_offset[AMD_ACP63_SDW_MAX_MANAGER_COUNT] = {1};
- 	unsigned int inst_id = amd_manager->instance;
+diff --git a/drivers/soundwire/amd_init.c b/drivers/soundwire/amd_init.c
+index 3aa948e5d92e..4add237269dd 100644
+--- a/drivers/soundwire/amd_init.c
++++ b/drivers/soundwire/amd_init.c
+@@ -78,6 +78,7 @@ static int sdw_amd_cleanup(struct sdw_amd_ctx *ctx)
+ 			continue;
+ 		platform_device_unregister(ctx->pdev[i]);
+ 	}
++	kfree(ctx->pdev);
  
- 	port_bo = 0;
-diff --git a/drivers/soundwire/amd_manager.h b/drivers/soundwire/amd_manager.h
-index 98c814d5d7cd..ff49e5d08f68 100644
---- a/drivers/soundwire/amd_manager.h
-+++ b/drivers/soundwire/amd_manager.h
-@@ -256,7 +256,7 @@ static struct sdw_manager_dp_reg acp70_sdw_dp_reg[AMD_ACP70_SDW_MAX_DAI] =  {
- 	 ACP_SW_AUDIO2_RX_OFFSET, ACP_SW_AUDIO2_RX_CHANNEL_ENABLE_DP0},
- };
+ 	return 0;
+ }
+@@ -132,8 +133,16 @@ static struct sdw_amd_ctx *sdw_amd_probe_controller(struct sdw_amd_res *res)
  
--static u32 sdw_manager_reg_mask_array[AMD_SDW_MAX_MANAGER_COUNT] =  {
-+static u32 sdw_manager_reg_mask_array[AMD_ACP63_SDW_MAX_MANAGER_COUNT] =  {
- 		AMD_SDW0_EXT_INTR_MASK,
- 		AMD_SDW1_EXT_INTR_MASK
- };
+ 	ctx->count = count;
+ 	ctx->link_mask = res->link_mask;
++
++	ctx->pdev = kcalloc(max_manager_count, sizeof(*ctx->pdev), GFP_KERNEL);
++	if (!ctx->pdev) {
++		kfree(ctx);
++		return NULL;
++	}
++
+ 	struct resource *sdw_res __free(kfree) = kzalloc_obj(*sdw_res);
+ 	if (!sdw_res) {
++		kfree(ctx->pdev);
+ 		kfree(ctx);
+ 		return NULL;
+ 	}
+@@ -143,6 +152,7 @@ static struct sdw_amd_ctx *sdw_amd_probe_controller(struct sdw_amd_res *res)
+ 
+ 	sdw_pdata = kcalloc(max_manager_count, sizeof(*sdw_pdata), GFP_KERNEL);
+ 	if (!sdw_pdata) {
++		kfree(ctx->pdev);
+ 		kfree(ctx);
+ 		return NULL;
+ 	}
+@@ -150,6 +160,7 @@ static struct sdw_amd_ctx *sdw_amd_probe_controller(struct sdw_amd_res *res)
+ 	pdevinfo = kcalloc(max_manager_count, sizeof(*pdevinfo), GFP_KERNEL);
+ 	if (!pdevinfo) {
+ 		kfree(sdw_pdata);
++		kfree(ctx->pdev);
+ 		kfree(ctx);
+ 		return NULL;
+ 	}
+@@ -187,6 +198,7 @@ static struct sdw_amd_ctx *sdw_amd_probe_controller(struct sdw_amd_res *res)
+ 
+ 	kfree(pdevinfo);
+ 	kfree(sdw_pdata);
++	kfree(ctx->pdev);
+ 	kfree(ctx);
+ 	return NULL;
+ }
 diff --git a/include/linux/soundwire/sdw_amd.h b/include/linux/soundwire/sdw_amd.h
-index 2213eea4afe1..14f446bed77c 100644
+index 14f446bed77c..26a5ae7f46e2 100644
 --- a/include/linux/soundwire/sdw_amd.h
 +++ b/include/linux/soundwire/sdw_amd.h
-@@ -26,7 +26,8 @@
- #define AMD_SDW_POWER_OFF_MODE		2
- #define ACP_SDW0	0
- #define ACP_SDW1	1
--#define AMD_SDW_MAX_MANAGER_COUNT	2
-+/* ACP6.3/7.0/7.1/7.2 all expose two SoundWire manager instances */
-+#define AMD_ACP63_SDW_MAX_MANAGER_COUNT	2
- #define ACP63_PCI_REV_ID		0x63
- #define ACP70_PCI_REV_ID		0x70
- #define ACP71_PCI_REV_ID		0x71
-@@ -149,7 +150,7 @@ struct sdw_amd_acpi_info {
+@@ -144,13 +144,13 @@ struct sdw_amd_acpi_info {
+  * @count: link count
+  * @link_mask: bit-wise mask listing SoundWire links reported by the
+  * Controller
+- * @pdev: platform device structure
++ * @pdev: dynamically allocated array of platform device pointers, freed by sdw_amd_exit()
+  * @peripherals: array representing Peripherals exposed across all enabled links
+  */
  struct sdw_amd_ctx {
  	int count;
  	u32 link_mask;
--	struct platform_device *pdev[AMD_SDW_MAX_MANAGER_COUNT];
-+	struct platform_device *pdev[AMD_ACP63_SDW_MAX_MANAGER_COUNT];
+-	struct platform_device *pdev[AMD_ACP63_SDW_MAX_MANAGER_COUNT];
++	struct platform_device **pdev;
  	struct sdw_peripherals *peripherals;
  };
  
