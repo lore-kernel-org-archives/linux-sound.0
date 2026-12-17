@@ -1,119 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490632;
-	b=sree9VZjD7opr137jpdasZD0EkiLV6U7WrdOnZTotLRGxB3m4jlkJhGFA8UTTr7Odfdc
-	 o8UiXaViL27tLmwmgW4+OkaCVvy78zVICQg2fzvGJrWNAFMenFCvn0a7AvOVAn5zeXfaJ
-	 Atet+1N3Mo45P0hk7KBlz7LsCRwlWGZcQTlHaZ5ePHNpVdDgiPrK56DElkOwdUi2aETFS
-	 A7rxLI2ztAlcPx7f6uL39S5xt5t+zeFRb0qruMKEJYZKpohinzFTpj7IZXpnkhVc63O5b
-	 3DBThoBv1kpfYxyeQRc69YLsveKkiHS1m3WUFsmWTgf940SPJf/7CfOb8l7mEfLofzA==
+	t=1797491094;
+	b=i5WYsjwOhDJIbVWhVPu6++OasFfFIonkFofsPPqjvLAwxB7wR6rR3XVCngQsIB+e3yDT
+	 Zpt7uulkpq7g0CzbrQoL3U+6jG0D8gOtHEIxwxNBJwZy7MoKiC5IHl1qDK+CCTuM4DJjf
+	 zR1+B0nafbKvoQu0rImks7nD06MgVs2IADpQLTCrHAwNvQ14FsNNJ3ODSGfzwx8IYoSXL
+	 NdgHrdLGuXxnxs8kknTFyjlm3ePztc7bBv78DGiDvhhsJn24rufpEe1JyHPM7YSOVPPF+
+	 unCi0q0Oq2jTYDM7cYAR/iPVDL0yesNH3SRsMExw8VefbcnX95VykuBjaSefk+mpOvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490632;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1XhUQSJY0GJk1z9crNkFwRkA+sOURF6Myc1TWntfqpY=;
-	b=FF9A0L5pC3xcNVFWyVw8mS3ltmeofECCgm717fQqH++oMa9sEcUiOdR4wZrhESBlQFsU
-	 DYHmlhuInhOtjpxrHBE/F9SgX1YuSPjOJ617ChPgZVs0cklsxdUp/EKwThXnX9cQq4wCP
-	 UnwZjMwsDt0DUMC23JOmiTJL+eXwYBBSdUK3ZZExy2rDaElh/mq43iqu9cb6rSoQa6HX9
-	 VgHWY0i3iwnynoyJPsY6wAG/yp5dExyXF3aB0XhdmPRBhfTN4mxo2z61i5jhIv4IpGVuT
-	 +HJN99hNHjHjuY6JRkwmav5yomgDl+Tj9t9jGh/NpG2CYfmZkSMJDQhu7Y8L6iEZyGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491094;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ene1jK3lQAdH49MNrx1ThPVe+Qu9A7YWM7FH/QnFNkI=;
+	b=eQHdngb3Q+F62b/VBaKOx0Hw6ug8aJk/Rx8JrhCNDrmbmB3OClWPNH5QOJG0jrf3/Ia8
+	 Hd8RhjeCUi6YBrcWgef3m0RZISKGvMcXAXuSugut7UMz1ijk8ZERPq3z4m+eFNQK5SAGO
+	 zQdVWJhrnt0V3boOodhbdlDnFhTXXY1Y3lx8/NzZDNeYpnzxeqeELKcs6PAonym8cz+nb
+	 /3E9NQJuMvWaJY5xZo9xwKLyCZvMfFHVh7paHlPupSX5VVZ/1Tt84LbV3LAv1tATLJuhU
+	 2O4BdXaNr4VX2uXfH3SPUVRNkwvw5KWKoEtvpKPq1dmJCG2etVe8JgtKq15NRiWKbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=peYhVGri;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWWRwl3f;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmNJenwX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98917606A68C
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 06:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98917606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7D7606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 07:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=peYhVGri;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QWWRwl3f
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH5Vgb21133188
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 06:57:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=1XhUQSJY0GJk1z9crNkFwRkA
-	+sOURF6Myc1TWntfqpY=; b=peYhVGribsqYCvDPN4AJxFl9kzvbUKo93vERGPK8
-	5i/L9I5gsLhdfmagzAdU/NImp4jdEilocebaL04qI/OQ++DaU/exssz/lPgB7RWX
-	FejqCb0sUgcA/1TfEpayq6O75eXu3BFYOAYlotmbOVMVFE+xe6/r5wm2H9QTbFWz
-	B3txcd5qZ4u+vpE/cNZTkecTffpr7FZdTQuLNuK6NGXBzqMJUIOpoTdocpNh6Z9S
-	agBHaZVoQlWaoQj2vK8pYgFwTl10dWvwamef5jcIQwIQ5PN1VKk9uNK+/V0J6dX/
-	e+3IkXYiazP5EBzHx7PDIZWm6zUmsa106H64W0R0f6Igdg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxrabb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 06:57:10 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a4824d836so974847eec.1
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 22:57:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797490629; x=1798095429; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XhUQSJY0GJk1z9crNkFwRkA+sOURF6Myc1TWntfqpY=;
-        b=QWWRwl3fXzWc7r6wWgFscB2pIbqtxVilxpyi+Nj9dU7dgfgIaowIgyBH921jZvwpWa
-         B2g5YAGy/7FHoTygv+H0Cf7iItogLqmbryjTZOKoG0r3YfbO1bF16fWyE/yp3LDGFQak
-         3J5J50CiWA7LdbuDXCfxrmcIZfh5NPX5tOAq/n48u73o0Hlj+Y0F/QYvW0QAU/g97cml
-         eSXeNUw2KgCQICzvgTulM8iGAJgViavu8CiGqqe8NFR59dLKSqn9ugdW5+j5bXG2z11g
-         4c7b1E6+/jCY7eq5K/GW39T3ljfVx96to+uMmFRm4TDBEnxOc+KoJrWFpUo0qnGgjjuy
-         RJGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797490629; x=1798095429;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XhUQSJY0GJk1z9crNkFwRkA+sOURF6Myc1TWntfqpY=;
-        b=dQwAEVfrEv8Mob5M/S+IFS7v/YLoA4b7vhf4DmIyNbfcMAc8qHY53xn8USXFKNkUQ5
-         T5U6ASk4T38Byr5igPrzandjykVRtnaLX/vLdflYeqCAaCwFUB+JN/0AUgZi7jaVh1Qu
-         3h7jJREDiJhu5PFtmle2AYoyJU57mK3tFKapOs90lpaZOpnl6F6FH5tvDVGAts4OGrh/
-         tw9SVLu+joRhnVTqAHXE44+YmxAacWeroban6cor1ozgOId5B0FDRjQoOriC7ccuiEu6
-         y2cjuqFvwd53W4z1+n7mgTGLVE3y4SKUb7RXM1x5Kg6uMXq7Zgp3ZPEpTLx0ePXEN2q4
-         EU1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGUC2m7q8fuwYXim3nN2bjHSsx3h6lT8l24BPCsm3SdnYsTOuPfTQVn2yYGdMK36iA+uIib4xX3s+zXhg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfYRcO9O2H9HXvbOzbjGqqZ1wTLXfnzN4p0upffOrYdxUfpB67
-	tw3pCCqwP34qS3vPh6u4K73A85rZWFInAVfYAF8QCNblzUyFac+XY6JReP/B974pznCW66RfMER
-	4xt1B5LmLPMAcxBWBtz/CVxy51ci/0KoMJNSJ9r6lAbPmmk9b5C9CMTQUhUBU7b85Jg==
-X-Gm-Gg: AZFdTZdz7n3HjRJtZ5q4Ob/dcLsTHJbNEpKxik2zosylDefU2BprNnjBqlDbs6HGWGL
-	vVRljM6wp/hjho0sPaeF6NW7sWoOLuT61/XBWm2I1ZySIAn99J0UQeusoAGGsBF+LPZyUrRkBZc
-	M4mztWaiGgIM0iZCbn6crF9tHZu13ts+uIpq0d2u5KkwyjcbQ3rPd2de2UqTXdhwtJtoDXlWqwl
-	VjY3a+iv/SRznpD+mESB1hNZqB2zYfZfJtpkamCfMtjtxcFd8mU1+TH40reoH1v8lSc/8i/j0tE
-	1EEZk7w15fJ2VFO59fDbk0IdaeLnpJuqjT6w9Zge64z5O1FS2or2KoD6md4x1KAYOx7P+azowOk
-	uAydbdu/Xq6x2JtVDzRgL9Aonu1zBh4BawC7frOceHEXTZPTQH/PssA8R9M9asijO1YcufVp+a4
-	8byuw15pDAjKECEzxExXyhwXYUPg==
-X-Received: by 2002:a05:7300:818f:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38a72612ac1mr1116138eec.21.1797490629294;
-        Wed, 16 Dec 2026 22:57:09 -0800 (PST)
-X-Received: by 2002:a05:7300:818f:b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-38a72612ac1mr1116096eec.21.1797490628547;
-        Wed, 16 Dec 2026 22:57:08 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm16861399eec.4.2026.12.16.22.57.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:57:08 -0800 (PST)
-Date: Thu, 17 Dec 2026 14:57:03 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: Vinod Koul <vkoul@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
- audio DSP is down
-Message-ID: <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
-References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
- <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmNJenwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D7E1F00936;
+	Thu, 17 Dec 2026 07:04:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491094;
+	bh=ene1jK3lQAdH49MNrx1ThPVe+Qu9A7YWM7FH/QnFNkI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nmNJenwXnNJm1ZPBuUznq8zfwiXeuyTYGJT62UVNBKRLwaTUv5zDGWyQWI0PJ2Fm1
+	 mYvDolbqhCZSkn7DBHKkUktXRwKvptTILMNJkqv7RoEnVKxOzGOJIET8wQze5XYQci
+	 /H48op3m+cwuB0Ew43ffjmi6nAsO7LrRGrbGkgV6seNcRVnxTL1ffIKLk2+ZKvXiI0
+	 msOMBHywksSQ+XB4asfzQdAWKP17Tem3JYwYMFYdxRoUvo8iNhq0vGaB3SOLja0XEM
+	 qevk1T1F/HWZVGoOj9skvwVcuiSrM3o256tJQShRt1xI3EatAfe+GEKyixcO/l6FDW
+	 h+7C6DVb1ZdgQ==
+Message-ID: <sashiko-outbox-274654@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ASoC: qcom: q6afe-dai: start the DisplayPort AFE
+ port on trigger
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261217064538.73952-3-vladislav.poplavskiy2004@gmail.com>
+References: <20261217064538.73952-1-vladislav.poplavskiy2004@gmail.com>
+ <20261217064538.73952-3-vladislav.poplavskiy2004@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -123,313 +61,154 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b2387c6 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=a_TWyVPbv4Id2sEUNC8A:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: ir62CKBgCcDow5K9oLhuUYpeMR7ckkSY
-X-Proofpoint-GUID: ir62CKBgCcDow5K9oLhuUYpeMR7ckkSY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyNyBTYWx0ZWRfX5/ko5h2RQceu
- y2EQVwDtD4wET/J/llkJMq/ba7Q6+1fJM8a1imi6VcoZohOTN8HTmBmwmtUI84ntXMuNxdw1vPs
- /qGgfJuVjVzOyurherVBctLEaxQDkGF5Byv6CSOlzDdK20JaXkLFwVYa3YYQTsdJa0Ah6O0PETT
- Ero7ZYQxnE8uzdfa1nFDUAXYQkqg+GMGZ9zfI3hc8IgkPWZt5d0uqFF2N8bKNkM75jYrC6Swbam
- oM04zbUeZqWZqkrtfOxvNLH6NGZtOGCn8YbL25zt9f8/3D65fl9/uuO2L3d97uNZegR0XlhrCBg
- wcirYRsqhSFBfSNd0cSnN2t8rqvZnlBJFp/wDs9E+v7rrRpw40OQHhwYAfkusIYwnWZcF0XX1PB
- mbqc+4hbXvOqKImcqo6FoolUAW3lK4T6gdQm7eQtcblOvSGnF8lcQeC2zE8tRBD6Hxxparj76nt
- fpbZuK5ORY/nLTlYinA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyNyBTYWx0ZWRfX/mi4X5mJUZRO
- /bDP948cNZYxkNTIoRDKS1p3BGrcEVNAtlv+Blr1pfMWtgQKCtX57UnzDDeV+1R5qtcEfkv6JYo
- xXiAENpauPMoyfEfVG9mAv+EPqhfjF4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170027
+Date: Thu, 17 Dec 2026 07:04:53 +0000
 
-On Wed, Dec 16, 2026 at 03:26:19PM +0100, Pierre-Louis Bossart wrote:
-> On 12/16/26 14:58, Shawn Guo wrote:
-> > The SoundWire controllers in the LPASS can't be accessed while the
-> > audio DSP is down. On the Lenovo Yoga Slim 7x, stopping the ADSP
-> > through the remoteproc sysfs interface while audio is playing triggers
-> > a hard reset of the machine about 10 seconds later, when the controller
-> > runtime suspends and reads its command FIFO status. Stopping the ADSP
-> > while audio is idle is fine, as nothing accesses the controllers then.
-> 
-> Maybe a stupid question but why are you trying to stop the audio DSP
-> while something that depends on the DSP is active?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: q6hdmi_hw_free() skips stopping DP port when
+  dp_state_unknown
+- [Medium] ASoC: qcom: q6afe_dai_prepare() misses dp_state_unknown
+  handling on DP stop
+- [Medium] ASoC: q6afe-dai: missing lock between q6hdmi_trigger() and
+  prepare/hw_free
+--
 
-Thank you for the reviewing, Pierre-Louis!
+commit b812c6539d9265419016c6be04f2dd10f4a8e43b
+Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 
-Not a stupid question. Two reasons:
+ASoC: qcom: q6afe-dai: start the DisplayPort AFE port on trigger
 
- - The ADSP can crash at any time, and remoteproc then restarts it,
-   whatever is using it. Playback is the most likely moment for that.
-   Stopping it through sysfs is how I reproduce the crash case.
+This commit defers starting the DISPLAY_PORT_RX AFE port from prepare to
+trigger so the DP codec can enable its audio clock first, and stops the
+port in hw_free before codec shutdown.  It also tracks timed-out commands
+with dp_state_unknown so a subsequent start retries a stop first.
 
- - The remoteproc sysfs interface lets user space stop and start the
-   ADSP whenever it wants, and the kernel has no say in when that
-   happens. Whatever the timing, that must not leave audio broken, let
-   alone hard reset the machine, which is what happens today on the
-   Yoga Slim 7x.
+Link: https://lore.kernel.org/r/42emyzl5p3kpvq7e3b7npaaghl62r4skrpdflszk7v3=
+jagexal@6jdg6h27eofw
 
-> This entire patch feels like the device model and power/clock
-> dependencies between DSP and controller aren't quite right.
-> > Register for the LPASS SSR notifications. Before the DSP shuts down,
-> > while it is still running, stop accessing the controller and take a
-> > runtime PM reference so that it doesn't suspend. If it is active, also
-> > disable its interrupt and turn off hclk then. Once the DSP is up again,
-> > suspend the controller without accessing it. Its next resume enables
-> > hclk, which fails until the LPASS clock votes are restored, then marks
-> > the peripherals unattached, since they lost sync with the bus or were
-> > reset with it, and resets and enumerates the bus.
-> 
-> again shouln't you have some kind of device_link or a strict
-> parent-child relationship so that the frameworks take care of power
-> management transition in an orderly fashion.
+> diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6af=
+e-dai.c
+> index ddcae0c382fe3..432b97c959144 100644
+> --- a/sound/soc/qcom/qdsp6/q6afe-dai.c
+> +++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
 
-I agree it would be nicer if the frameworks handled it, but I don't see
-a dependency they could act on here. What the controller depends on is
-the LPASS clock votes, which the DSP drops when it stops. The DSP is a
-remoteproc whose platform device stays bound across a stop or a crash,
-and it has no runtime PM state that reflects whether it is running, so
-a device link to it would never trigger. The clock controller providing
-the votes is kept across DSP restarts on purpose, so that its consumers
-aren't torn down and probed again on every restart [1].
+[ ... ]
 
-The SSR notifier is what other drivers in the LPASS use for this.
-qcom-ngd-ctrl, the SLIMbus controller, registers for the "lpass" SSR
-notifications, takes a runtime PM reference without resuming on
-QCOM_SSR_BEFORE_SHUTDOWN, disables the controller, and brings it back
-after QCOM_SSR_AFTER_POWERUP. This patch does the same for the
-SoundWire controller.
+> @@ -404,6 +420,11 @@ static int q6afe_dai_prepare(struct snd_pcm_substrea=
+m *substream,
+>  	case DISPLAY_PORT_RX:
+>  		q6afe_hdmi_port_prepare(dai_data->port[dai->id],
+>  					&dai_data->port_config[dai->id].hdmi);
+> +		/* The DP codec enables its audio clock later in .prepare(). */
+> +		if (dai->id =3D=3D DISPLAY_PORT_RX) {
+> +			dai_data->is_port_started[dai->id] =3D false;
+> +			return 0;
+> +		}
+>  		break;
 
-> > +/*
-> > + * The controller sits in the LPASS, which is unclocked while the audio DSP is
-> > + * down. Accessing it then resets the SoC, so don't.
-> > + */
-> >  static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
-> >  				  u32 *val)
-> >  {
-> > +	if (READ_ONCE(ctrl->dsp_down)) {
-> > +		*val = 0;
-> > +		return SDW_CMD_FAIL;
-> > +	}
-> > +
-> 
-> and what now? how are upper layers supposed to deal with a communication
-> failure?
-> 
-> Shouldn't the whole point be to *prevent* such situations from occurring?
+[Severity: Medium]
+Does q6afe_dai_prepare() miss updating dp_state_unknown when stopping
+DISPLAY_PORT_RX fails?
 
-Preventing it is the point, and the runtime PM reference does that for
-the access that resets the machine today, the one in runtime suspend.
-The check on register access is for the crash case: there, the DSP is
-already gone at QCOM_SSR_BEFORE_SHUTDOWN, and the stream teardown that
-follows when the sound card goes away still disables and deprepares the
-stream, which transfers on the bus. Failing those transfers is the only
-safe option, and the teardown carries on regardless, as the card is
-being removed. I'll document it as that in v2.
+Because q6hdmi_trigger() ignores SNDRV_PCM_TRIGGER_STOP, is_port_started
+stays true after an XRUN or stop without hw_free.  When snd_pcm_prepare()
+runs to recover, q6afe_dai_prepare() calls q6afe_port_stop() and returns
+on failure without clearing is_port_started or setting dp_state_unknown.
 
-> >  	*val = readl(ctrl->mmio + reg);
-> >  	return SDW_CMD_OK;
-> >  }
-> > @@ -461,6 +481,9 @@ static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
-> >  static int qcom_swrm_cpu_reg_write(struct qcom_swrm_ctrl *ctrl, int reg,
-> >  				   int val)
-> >  {
-> > +	if (READ_ONCE(ctrl->dsp_down))
-> > +		return SDW_CMD_FAIL;
-> > +
-> >  	writel(val, ctrl->mmio + reg);
-> >  	return SDW_CMD_OK;
-> >  }
-> > @@ -1862,6 +1885,69 @@ static int qcom_swrm_multi_master_setup(struct qcom_swrm_ctrl *ctrl)
-> >  	return ret;
-> >  }
-> >  
-> > +/*
-> > + * The audio DSP owns the LPASS clocks, so the controller can't be accessed
-> > + * from when the DSP starts going down until the clock votes are restored
-> > + * after it is back, which is later than QCOM_SSR_AFTER_POWERUP. Keep the
-> > + * controller from suspending meanwhile, as suspending accesses it, and reset
-> > + * the bus on the next resume, whose clock enable only succeeds once the votes
-> > + * are back.
-> > + */
-> > +static int qcom_swrm_ssr_notify(struct notifier_block *nb,
-> > +				unsigned long action, void *data)
-> > +{
-> > +	struct qcom_swrm_ctrl *ctrl = container_of(nb, struct qcom_swrm_ctrl,
-> > +						   ssr_nb);
-> > +
-> > +	switch (action) {
-> > +	case QCOM_SSR_BEFORE_SHUTDOWN:
-> > +		if (ctrl->dsp_down_pm_ref)
-> > +			break;
-> > +
-> > +		/* No transfer in flight from here on */
-> > +		mutex_lock(&ctrl->bus.msg_lock);
-> > +		WRITE_ONCE(ctrl->dsp_restarted, true);
-> > +		WRITE_ONCE(ctrl->dsp_down, true);
-> > +		mutex_unlock(&ctrl->bus.msg_lock);
-> 
-> yuck. what does the lock used for messages on the bus have to do with
-> power dependencies?
+If that stop timed out while completing on the DSP, later prepare retries
+keep resending AFE_PORT_CMD_DEVICE_STOP to an already-stopped port and
+failing with -EINVAL from afe_apr_send_pkt().
 
-Fair. It was there to make sure no transfer was in flight when the
-controller is marked down, but that isn't needed: after a crash the DSP
-is gone already, and on a stop it is still running at that point, so
-an in-flight transfer is still safe. I'll drop it in v2.
+Also, if dp_state_unknown is already true while is_port_started is false,
+q6afe_dai_prepare() does not stop the potentially running port before the
+codec's prepare callback reconfigures the DP audio engine.
 
-> > +
-> > +		if (pm_runtime_get_if_active(ctrl->dev) > 0) {
-> > +			/*
-> > +			 * The DSP is still running, so hclk can still be
-> > +			 * turned off. Do it now, so that resuming after the
-> > +			 * restart can only enable it, and access the
-> > +			 * controller, once the LPASS clocks are back.
-> > +			 */
-> > +			disable_irq(ctrl->irq);
-> > +			clk_disable_unprepare(ctrl->hclk);
-> > +			ctrl->hclk_released = true;
-> > +		} else {
-> > +			pm_runtime_get_noresume(ctrl->dev);
-> > +		}
-> 
-> that's also weird, the use of get_if_active() and get_noresume() on two
-> sides of a branch doesn't sound good to me - all kinds of race
-> conditions could happen.
+[ ... ]
 
-Agreed, a runtime suspend or resume can be in progress between the
-check and the action. I'll rework it in v2 so that it is serialized
-against the runtime PM callbacks.
+> +static int q6hdmi_trigger(struct snd_pcm_substream *substream, int cmd,
+> +			  struct snd_soc_dai *dai)
+> +{
+> +	struct q6afe_dai_data *dai_data =3D dev_get_drvdata(dai->dev);
+> +	int rc;
+> +
+> +	if (dai->id !=3D DISPLAY_PORT_RX || dai_data->is_port_started[dai->id])
+> +		return 0;
+> +
+> +	switch (cmd) {
+> +	case SNDRV_PCM_TRIGGER_START:
+> +	case SNDRV_PCM_TRIGGER_RESUME:
+> +	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+> +		/*
+> +		 * A timed-out command may have completed on the DSP.
+> +		 * Try STOP first, but let START determine the result.
+> +		 */
+> +		if (dai_data->dp_state_unknown)
+> +			q6afe_port_stop(dai_data->port[dai->id]);
+> +
+> +		rc =3D q6afe_dai_port_start(dai);
+> +		dai_data->dp_state_unknown =3D rc < 0;
+>  		return rc;
+>  	}
+> -	dai_data->is_port_started[dai->id] =3D true;
+> +
+> +	return 0;
+> +}
 
-> > +		ctrl->dsp_down_pm_ref = true;
-> > +		dev_dbg(ctrl->dev, "audio DSP going down, controller disabled%s\n",
-> > +			ctrl->hclk_released ? " while active" : "");
-> > +		break;
-> > +	case QCOM_SSR_AFTER_POWERUP:
-> > +		if (!ctrl->dsp_down_pm_ref)
-> > +			break;
-> > +
-> > +		ctrl->dsp_down_pm_ref = false;
-> > +		pm_runtime_mark_last_busy(ctrl->dev);
-> > +		/*
-> > +		 * Suspend now, without accessing the controller, so that the
-> > +		 * next user resumes it and resets the bus. If a peripheral is
-> > +		 * still active, suspend once it isn't.
-> > +		 */
-> > +		if (pm_runtime_put_sync_suspend(ctrl->dev) < 0)
-> > +			pm_request_autosuspend(ctrl->dev);
-> > +		break;
-> > +	default:
-> > +		break;
-> > +	}
-> > +
-> > +	return NOTIFY_OK;
-> > +}
-> > +
-> >  static int qcom_swrm_probe(struct platform_device *pdev)
-> >  {
-> >  	struct device *dev = &pdev->dev;
-> > @@ -2051,6 +2137,18 @@ static int qcom_swrm_probe(struct platform_device *pdev)
-> >  	pm_runtime_set_active(dev);
-> >  	pm_runtime_enable(dev);
-> >  
-> > +	/* Only an MMIO controller is in the LPASS */
-> > +	if (ctrl->mmio) {
-> > +		ctrl->ssr_nb.notifier_call = qcom_swrm_ssr_notify;
-> > +		ctrl->ssr_cookie = qcom_register_ssr_notifier("lpass",
-> > +							      &ctrl->ssr_nb);
-> > +		if (IS_ERR(ctrl->ssr_cookie)) {
-> > +			dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
-> > +				 PTR_ERR(ctrl->ssr_cookie));
-> > +			ctrl->ssr_cookie = NULL;
-> > +		}
-> > +	}
-> > +
-> >  #ifdef CONFIG_DEBUG_FS
-> >  	ctrl->debugfs = debugfs_create_dir("qualcomm-sdw", ctrl->bus.debugfs);
-> >  	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
-> > @@ -2082,6 +2180,9 @@ static void qcom_swrm_remove(struct platform_device *pdev)
-> >  {
-> >  	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(&pdev->dev);
-> >  
-> > +	if (ctrl->ssr_cookie)
-> > +		qcom_unregister_ssr_notifier(ctrl->ssr_cookie, &ctrl->ssr_nb);
-> > +
-> >  	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
-> >  		pm_runtime_disable(&pdev->dev);
-> >  		if (!pm_runtime_status_suspended(&pdev->dev))
-> > @@ -2161,15 +2262,53 @@ static int swrm_runtime_resume(struct device *dev)
-> >  	int ret;
-> >  
-> >  	/* no bus of its own; the primary restarts the link */
-> > -	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
-> > -		return clk_prepare_enable(ctrl->hclk);
-> > +	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
-> > +		ret = clk_prepare_enable(ctrl->hclk);
-> > +		if (!ret) {
-> > +			WRITE_ONCE(ctrl->dsp_restarted, false);
-> > +			WRITE_ONCE(ctrl->dsp_down, false);
-> > +		}
-> > +		return ret;
-> > +	}
-> >  
-> >  	if (ctrl->wake_irq > 0)
-> >  		qcom_swrm_mask_wake_irq(ctrl);
-> >  
-> > -	clk_prepare_enable(ctrl->hclk);
-> > +	/*
-> > +	 * hclk can't be enabled without the LPASS clock votes, e.g. while the
-> > +	 * audio DSP is down, and the controller can't be accessed without it.
-> > +	 */
-> > +	ret = clk_prepare_enable(ctrl->hclk);
-> > +	if (ret) {
-> > +		dev_err_ratelimited(dev, "failed to enable hclk: %d\n", ret);
-> > +		if (ctrl->wake_irq > 0)
-> > +			qcom_swrm_unmask_wake_irq(ctrl);
-> > +		return ret;
-> > +	}
-> >  	enable_irq(ctrl->irq);
-> >  
-> > +	if (READ_ONCE(ctrl->dsp_restarted)) {
-> > +		WRITE_ONCE(ctrl->dsp_restarted, false);
-> > +		WRITE_ONCE(ctrl->dsp_down, false);
-> > +		dev_dbg(dev, "audio DSP restarted, resetting the bus\n");
-> > +
-> > +		/* The peripherals lost sync with the bus, or were reset with it */
-> > +		sdw_clear_slave_status(&ctrl->bus,
-> > +				       SDW_UNATTACH_REQUEST_MASTER_RESET);
-> > +		reset_control_reset(ctrl->audio_cgcr);
-> > +		swrm_restart_link(ctrl);
-> > +
-> > +		/* swrm_restart_link() only enumerates without clock stop */
-> > +		if (!ctrl->clock_stop_not_supported) {
-> > +			wait_for_completion_timeout(&ctrl->enumeration,
-> > +						    msecs_to_jiffies(TIMEOUT_MS));
-> > +			qcom_swrm_get_device_status(ctrl);
-> > +			sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-> 
-> this is super-odd, this should be done by the SoundWire core. Drivers
-> aren't supposed to deal with enumeration and device status directly.
+[Severity: Medium]
+Can q6hdmi_trigger() race with q6afe_dai_prepare() and q6hdmi_hw_free() on
+is_port_started, dp_state_unknown, and port->port_cfg?
 
-This is the sequence the qcom driver already uses: the controller
-enumerates in hardware, and the driver passes the result to the core
-with sdw_handle_slave_status(), in probe, in the interrupt handler, and
-in runtime resume for buses without clock stop. The patch reuses it for
-a bus that was reset. A core helper for re-enumerating after a manager
-reset would be cleaner, and I'm happy to look at one, but it would also
-change the existing callers.
+dpcm_be_dai_trigger() holds only be_substream->self_group.mutex, while
+dpcm_fe_dai_prepare() holds only card->pcm_mutex.  When a compressed FE
+and a PCM FE share DISPLAY_PORT_RX, they can race after the compressed FE
+stops and writes again:
 
-Shawn
+CPU0                              CPU1
+dpcm_fe_dai_prepare()
+  lock(&card->pcm_mutex)
+  q6afe_dai_prepare()
+    q6afe_port_stop()  [sleeps]
+                                  soc_compr_trigger_fe(START)
+                                    lock(&card->mutex)
+                                    dpcm_be_dai_trigger(START)
+                                      lock(&be->self_group.mutex)
+                                      q6hdmi_trigger(START)
+                                        is_port_started =3D=3D true -> retu=
+rn 0
+    is_port_started =3D false       <-- port stopped while FE1 is running
 
-[1] https://lore.kernel.org/r/20261130075333.43354-4-shengchao.guo@oss.qualcomm.com
+This leaves the DisplayPort AFE port stopped while the FE is running, or
+races q6afe_port_start() against q6afe_hdmi_port_prepare().  Since
+Qualcomm DPCM links are nonatomic and q6hdmi_trigger() already sleeps on
+APR commands, a mutex in struct q6afe_dai_data can serialize them.
+
+> +/* Stop the port before codec shutdown turns off the DP audio clock. */
+> +static int q6hdmi_hw_free(struct snd_pcm_substream *substream,
+> +			  struct snd_soc_dai *dai)
+> +{
+> +	struct q6afe_dai_data *dai_data =3D dev_get_drvdata(dai->dev);
+> +
+> +	if (dai->id !=3D DISPLAY_PORT_RX || !dai_data->is_port_started[dai->id])
+> +		return 0;
+> +
+> +	dai_data->dp_state_unknown =3D q6afe_port_stop(dai_data->port[dai->id])=
+ < 0;
+> +	dai_data->is_port_started[dai->id] =3D false;
+> =20
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Should q6hdmi_hw_free() also stop the port when dp_state_unknown is true?
+
+If q6afe_dai_port_start() times out in q6hdmi_trigger() while completing
+late on the DSP, is_port_started stays false and dp_state_unknown becomes
+true.  On teardown via dpcm_run_update_startup() -> dpcm_be_dai_hw_free(),
+both q6hdmi_hw_free() and q6afe_dai_shutdown() return early.
+
+msm_dp_audio_shutdown() then disables DP audio and allows the DP display
+clocks to shut down while the DSP AFE port may still be running.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217064538.7395=
+2-1-vladislav.poplavskiy2004@gmail.com?part=3D2
