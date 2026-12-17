@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500831;
-	b=OemXBCi04/7gIE3IECpJRKmouTS628u4dZ6Lk0UZYcQdfjBhwWI+fWwXnu+BpTAOdl18
-	 WPRcpfVlMgN0zsjb/WUHlg6zGwKaZXhZuXsqLp3sXQQWqBbk41+grdczkYk5vU5w7yVU0
-	 yLcmkl2qx0ukti57yez3fCEUG9oDTgRtQw2ifHxXffSX/ONBVMGHNKs8UMLUWbViOw1F1
-	 zSpmmiKXlqZshRLC1i/jD/++1hMCIQlxeGi3pQGghgx+pQkeaUlbDL7DvcyhRrfO5mC+j
-	 W9JtxuqNgOcC9xnx/bYNABZAEW4yioJOevZMwknmtEC/2gFhg/8wOHE4wM1tzF4Yh7A==
+	t=1797500910;
+	b=LTvHyZyVI6kox8j+e75Bv/fgadmpzrW31VqDIRUs8BlC+attVAIG7jkWTRxhEjlZ3L/Z
+	 ytJDIgf1vcYhIeDEiLKunuxwIW3UIWfkM35kzrxv/GdQXevMt8r4FEU2Uh2x19fnotQhH
+	 3kTGzvUbGT9QPmq1P/IdmN7QjjRtQ98lGTEev0uMuF9p2qyDs1mzWOD4SMEARmEuK+9Yz
+	 65ZX/F6pOU/XhBiAxwbmVSvdQ9giXJMtYSl0mu4gWJqKxTIe7uhlfqloMvrtUQoiniOZO
+	 tQficY4FkjksO7lT2jhzXNZIbfC1PT8s32iddSTSWX+BFkS0B0GK/omXGgqFNpiwmIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500910;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WUpDZBwa64XPlybVwvMViovSQjfN6qLK1xrDwyGLCeY=;
-	b=Cgg0tevniVItDVCLL8kQVQvQF/SqJPyfGAkwnZeq2PiEU6wx5GSBRugjbVm0Hb5b5riS
-	 /ba9nuHsgVgY7Q5vbDoO8pEuo7ZVhipaheX/Vc4kjZgAIBdAYmKAqFC/pKVhLXLSekRQk
-	 1Zs6aTXeZgC8RL7RpkmyHGUiiHZJwGQwae75mHx64M+yiIOCKqYV7sb9pIKutdYJT+dlu
-	 yIftimQjiCcCjQMikPvUN2Ghoa5KgiUpt7INYeCkqnJtgyM7LvdLjgurh+sYZTpLAp6x0
-	 pEz1cR+Gy0AX0ETrrBiCgiAb3maK7DCUJTmsO1Ya8bNklC1wcrrdcL5wsum3kiAdjaw==
+	bh=/vNUw9CwmoBLIw2XSC/5PYWfHCVEgHidrmBSbxZ9zBk=;
+	b=2OohsCDTgYvERwq44CwJq/Yg0Ynj5hkxGx4Yhb6M323TrMgd7YXKcaMEXxL1hFcmzCyV
+	 oNIt/SB8b7ojcvmK5eIaOYDauASnNFOhK1GVXQt5qcKNziMIXoCzuDSUguaoz35suGHvg
+	 wS2Pozes9s+6a3zDf4s71DLeu9ntmycZanRp3lL2WISeIqnU2Ect6x34dRkVweAVtE6OC
+	 m2k1OdhPl1yXPBJjjC7NHXUW18JI3zgIo6qKXJjdckzUUTIfkjx3BmIHoeVF9xICfzXYF
+	 9Gb5I78PjMJu9bQOSYAtkqSYRGPvnf2UBFGgWRotY7WnM4oJ2Kr87E93TajdUywQWZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbedJmXU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfkYGNn0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1E6606A329
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 09:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B2E606A333
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 09:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbedJmXU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0821F00936;
-	Thu, 17 Dec 2026 09:47:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfkYGNn0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DAA71F00936;
+	Thu, 17 Dec 2026 09:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500831;
-	bh=WUpDZBwa64XPlybVwvMViovSQjfN6qLK1xrDwyGLCeY=;
+	s=k20260515; t=1797500909;
+	bh=/vNUw9CwmoBLIw2XSC/5PYWfHCVEgHidrmBSbxZ9zBk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kbedJmXU6AU0WjZHNXDAfd1dgBGLrU8U/pJh9TUd7sy362ieQIKxxYCuUYcAQnSkh
-	 YK3BvDWCzKY9Ut1rjLsrFWnf94GPSPUuP04ESrAf/C4atr2YyOSCEt3f4GbnamtAJe
-	 ZAUVQynYDJlp/w0KuEhbrZvd6cSIt33vGQWK0BHmsYqpoOgjuESFaEItV2ep0rqtMe
-	 RldIhs0s0fIc2b01xSrVtVIyuNEHudyeo6J2PWmbjU/jRtQN6y+IiWuJNMzh2dwyXO
-	 xq4OjFRK6NdSkQD8ekKTUAHVFuZuxbjZAWfIdlgpsA3EbfAYX3VsHTBmqJtEN8kg+5
-	 syKRf1TWt4VTg==
-Message-ID: <sashiko-outbox-274920@kernel.org>
+	b=QfkYGNn0v2GT7gtUswnWclum2UumIhTMr+B23Wp4gjFe17un7rPZQYiroYBnviDXs
+	 GUdQ/5fj/rAqoO2dL2XGs1T+Lsly64c6p5l3XRhgz76vzaN0KGjDC7IoDx6yapzGbk
+	 u4fjf+SGgR544JNsxS1aLQJHC13flHgIDZVd449ZYNCC+tEfWRAG+Ekvt594etPVKH
+	 DMm2iLBtdWKIQr+dw0pURr2g0TiCGjek9b53bBy5RVzx+7PSREVxYsxWIgOdVGRi7M
+	 FSsHvEOxhHTGh50d/j6q+nxTRLQWq5+nQmayEfmSIK2g8jvDbSnRB1O/zF+vj8XdVj
+	 T8kFv+TIqAF1w==
+Message-ID: <sashiko-outbox-274924@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: tegra: Avoid resetting an active ADX
+Subject: Re: [PATCH] ASoC: tegra: Avoid resetting an active SFC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Sheetal <sheetal@nvidia.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217093251.3984335-1-sheetal@nvidia.com>
-References: <20261217093251.3984335-1-sheetal@nvidia.com>
+In-Reply-To: <20261217093249.3984303-1-sheetal@nvidia.com>
+References: <20261217093249.3984303-1-sheetal@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,54 +59,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:47:10 +0000
+Date: Thu, 17 Dec 2026 09:48:29 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ASoC: tegra: tegra210_adx_in_hw_params() overwrites live RX
-  CIF control
+- [Medium] ASoC: tegra: tegra210_sfc_startup() early return leaves stale
+  COEF_RAM_EN
 --
 
-commit 47c5c80ff89d8e503d634f1e905d65fa788dd862
+commit d25bf82d048c39e0c1530e9af104b95a8076143f
 Author: Sheetal <sheetal@nvidia.com>
 
-ASoC: tegra: Avoid resetting an active ADX
+ASoC: tegra: Avoid resetting an active SFC
 
-This commit skips the status poll and soft reset in
-tegra210_adx_startup() when snd_soc_dai_active() reports that the ADX
-DAI is already active.
+This commit skips clearing TEGRA210_SFC_COEF_RAM_EN and soft-resetting the
+SFC in tegra210_sfc_startup() when the DAI is already active.
 
-> diff --git a/sound/soc/tegra/tegra210_adx.c b/sound/soc/tegra/tegra210_ad=
-x.c
-> index 238527382a114..7a9ccc7c7d23e 100644
-> --- a/sound/soc/tegra/tegra210_adx.c
-> +++ b/sound/soc/tegra/tegra210_adx.c
-> @@ -91,6 +91,13 @@ static int tegra210_adx_startup(struct snd_pcm_substre=
-am *substream,
->  	unsigned int val;
+> diff --git a/sound/soc/tegra/tegra210_sfc.c b/sound/soc/tegra/tegra210_sf=
+c.c
+> index d9e5b5a6fb478..c0e01b3c284db 100644
+> --- a/sound/soc/tegra/tegra210_sfc.c
+> +++ b/sound/soc/tegra/tegra210_sfc.c
+> @@ -3203,6 +3203,13 @@ static int tegra210_sfc_startup(struct snd_pcm_sub=
+stream *substream,
+>  	struct tegra210_sfc *sfc =3D snd_soc_dai_get_drvdata(dai);
 >  	int err;
 > =20
 > +	/*
-> +	 * The ADX may already be active if another stream is running and in
+> +	 * The SFC may already be active if another stream is running and in
 > +	 * this case there is no need to reset it again.
 > +	 */
 > +	if (snd_soc_dai_active(dai))
 > +		return 0;
+> +
+>  	regmap_update_bits(sfc->regmap, TEGRA210_SFC_COEF_RAM,
+>  			   TEGRA210_SFC_COEF_RAM_EN, 0);
 
 [Severity: Medium]
-Can this allow tegra210_adx_in_hw_params() to overwrite
-TEGRA210_ADX_RX_CIF_CTRL while the ADX RX stream is running?
+Can this early return leave TEGRA210_SFC_COEF_RAM_EN set for a subsequent
+bypass stream?
 
-Previously, opening the opposite DPCM direction while ADX was active
-failed in tegra210_adx_startup() before hw_params ran.  With this guard,
-dpcm_be_dai_hw_params() only checks state for the new direction and
-proceeds into tegra210_adx_in_hw_params().
+tegra210_sfc_startup() is the only place that clears TEGRA210_SFC_COEF_RAM_=
+EN
+and calls tegra210_sfc_soft_reset().  If a second stream opens while a
+non-bypass stream is active, it hits this early return.  If the first stream
+then closes before the second prepares in bypass mode, neither runs.
 
-tegra210_adx_in_hw_params() unconditionally updates
-TEGRA210_ADX_RX_CIF_CTRL, and IN_DAI sets no symmetric_channels or
-symmetric_sample_bits constraints.  Opening the opposite direction with a
-different channel count or sample width corrupts the active RX stream.
+On TX power-up, tegra210_sfc_init() -> tegra210_sfc_write_coeff_ram() retur=
+ns
+early when sfc->srate_in =3D=3D sfc->srate_out without clearing
+TEGRA210_SFC_COEF_RAM_EN.  The bypass stream then runs with stale
+coefficients and no soft reset between sessions, corrupting audio output.
+
+Clearing TEGRA210_SFC_COEF_RAM_EN on the bypass path in
+tegra210_sfc_write_coeff_ram() and resetting the SFC in tegra210_sfc_init()
+when powering on would avoid leaving stale state across overlapping streams.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217093251.3984=
-335-1-sheetal@nvidia.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217093249.3984=
+303-1-sheetal@nvidia.com?part=3D1
