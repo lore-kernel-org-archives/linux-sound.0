@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519146;
-	b=RCAtXeuqx8qBp2mA0X9eT9kO42aVxB3l7WEpry4TY9khtM4HcnsrWG7YMHAADGWFVtz8
-	 YVOTkQI2KVCGawpyzq7/snaZHscev4A9Dx5x/0XK5AjVmbRajdtXpuZm64rGcxG1keSy6
-	 0AvZojmhtrcaH6MpCa5Lr52KZkOtlA1lsnjM/BcS43jwhdPxwRqvD1UFowzzUaPU/jcIz
-	 2QrVTQiDfXp3eeJCoZRQDKuM9Ix+kNbIkGFzqOzkbo7+8vX6QU2vULKvpD+qM0+R156ZV
-	 b6su7/cFytnlM1San4sVDV3RRw8kdMOzjeKLqjQOghGqJD6MkauGOXMSvcNwPB56w9w==
+	t=1797519152;
+	b=0CBbBWiYSjdWUG2l8/hYp1/shNgbMyHfqrrM7bnE8f91Qvf2/gf/QvzxRP1gKEKEvYUE
+	 7IL5tdgLWoWSFIg0+gWIVQPwyMyA+pxN9D/eW7W/cRrbNh/njnHfsGV6KrAEoDR6/+QLx
+	 kzrkNa/S/yv6EcRAFzzTsotPB0poRwFk8ogoEl41nwus88rkloMvBej+53DbbHoHfCw+l
+	 ZF3CYGq+g3/utplIVHR94fGQOJjSQ/J7RHGZBcvDE8cwqjja68NMQHX4lizb0dcEB29Xk
+	 ppe2XT/2jhEHq5j36eXHKBukABeIzbpe6Vo9UdNZ6MmKOWhzby+UnYxlbI3SasUmmbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=idDW6kHKepJAhevV2k9/8Uo71lhSd6/Jyuo+uqgeqfE=;
-	b=ohaOicRipbbGjg/jhxzVm42p4n23KItvS4BMaah1i4sdAKZEW22sieODW5LBy1CF0Dhl
-	 gmSYw5gRko+ukr+I9kMG8inUqeR9Vq0Uv557B/OWiF5O9i0c9a3W6ogLtgldu86krjUBC
-	 7GFHqDlm3vlXHo9L4QJVotGDhUNYVSD+ewiPJSHJpPENMMwMzuRHpDSu6RsN/zGUAMwti
-	 P/kQ1YEYibFBQ09tcdXk7hL8qUem8uS5IjVp0sCKrh9X5swugpiLygF7Ldmx8NB5ovByX
-	 lNFK7eamOiWxEPPJmWAEyI29LI//ZQhWYr0qzH/DKO2XQ5vcKLXKg3DJkjZqInJhnWw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=S69cGM7AHJp9ktCMWiCWBQRbyZJl3jOwOUAjRbvmkxc=;
+	b=APEMAfxFImohfPo97Q+8LWWQTr1ky0mvi8qVSXbTPW9scxPxBR8XG85oU1Jf4/Z7s0Ud
+	 0PwVLvacbfxv3fn0+i3qCOtOgabUd18TghUFOSGtnXOAX6L6NvQGciX6/R4kuZMKO9np2
+	 khKrY9VRH5pGz5rZSUQx3snJG9iV9abBbRXBYxmwBw11+Folo+P1DNK8bVImous7klbCm
+	 3fcD+jDe8jsIaet3lhw/Da1FCh0Gqu6hkapPOSvOIB5GW9KBENXV2o7r7NQguihJHj2eB
+	 d1p5xjERNUd7ISQEJK3ABjbseF5Bk/TkC5wmZt8IzTUyXpPU3AKACbK6vaM9CA1Rf+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIWBhNOd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAIk4TQ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4185606A31D;
-	Thu, 17 Dec 2026 14:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5917B606A31D;
+	Thu, 17 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIWBhNOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED401F00936;
-	Thu, 17 Dec 2026 14:52:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAIk4TQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235051F01565;
+	Thu, 17 Dec 2026 14:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519145;
-	bh=idDW6kHKepJAhevV2k9/8Uo71lhSd6/Jyuo+uqgeqfE=;
-	h=From:To:Cc:Subject:Date;
-	b=QIWBhNOdMNDDcAWLGCW2O+Jo3V+lO3cH0KZWGzc9IHgQfFfq6d9t4S1sLt8U6jUfN
-	 TEhjZ4/FFfcdE+NicYvmJCaTnqT6i71ApvR21dTWDok14rKFAmbAkf2EzkME7a0nRK
-	 TZAn7VDXD56YB3T/Ms+CsOnwJoX2u7FhZG+88mVE79Hpod40yU0TW/hFR67WYnpwm/
-	 xRtTvz0KKKEkNvT4A0GO6A1YS8R4LegCiIXqZtv54djnN9sYOMvcsD05m0FOF6Ux79
-	 PefRkXbumE43sYvmOC0MdmxThHyFpKjEaAX7B/DfX3kqm3JPHbQM22lcKtHQ4Wb2Wa
-	 6ClVUICKLzDbA==
+	s=k20260515; t=1797519152;
+	bh=S69cGM7AHJp9ktCMWiCWBQRbyZJl3jOwOUAjRbvmkxc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RAIk4TQ3PkF4C8kI30l5QCZkx3mavUsYUuL5cwdXC4vu0k08u50imQD7taadZJHWs
+	 +xuZzEpOBsTDvNMZ9B+IwNwaavARdxvE2p3GpNRfqV8Lk6AtpkZxXICubnmxV4IEll
+	 KnSnJbZ2ct46XdlAd81KSSyETLRmeb6RotvQodZm/2GWkVPaHJ/gMBZR7QCk2NpfR+
+	 JmEsUeCQgVUxEJpdE/aPJXhm1lGz4bgAS1GDaW+YwUiOGvbp5RROuKHZHwKCmUo3SX
+	 reMZgQK21ztu2JORKGMs7ggPKlOXi2kWErrXZY4w53L0/Uv/KzmGOkaip5o+KS1Jbu
+	 h6M/IMOY7+SwA==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Eric Curtin <ericcurtin17@gmail.com>,
+To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
 	Takashi Iwai <tiwai@suse.com>,
-	Ting-Han Hou <ue081723@gmail.com>,
-	virtualization@lists.linux.dev
-Subject: [PATCH v2 0/3] ALSA: pcm / virtio: Synchronise non-atomic buffer ops and message lifetime
-Date: Thu, 17 Dec 2026 14:51:53 +0000
-Message-ID: <20261217145221.2956327-1-lee@kernel.org>
+	linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] ALSA: pcm: Reject drain during non-atomic buffer operations
+Date: Thu, 17 Dec 2026 14:51:54 +0000
+Message-ID: <20261217145221.2956327-2-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217145221.2956327-1-lee@kernel.org>
+References: <20261217145221.2956327-1-lee@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,48 +61,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+snd_pcm_pre_start() rejects starting a SNDRV_PCM_STATE_PREPARED stream
+when runtime->buffer_accessing is negative, preventing trigger-start
+from racing with non-atomic hw_params(), hw_free(), or prepare() buffer
+operations.  However, snd_pcm_pre_drain_init() lacks the same check,
+even though snd_pcm_do_drain_init() starts a non-empty PREPARED
+playback stream into SNDRV_PCM_STATE_DRAINING via snd_pcm_do_start().
 
-This v2 series expands the original two-patch set to three patches by
-also protecting the sync_ptr ioctls (native and compat) with the PCM
-buffer access gate, and moves the virtio message queue reset inside
-vss->lock.
+As a result, a concurrent SNDRV_PCM_IOCTL_DRAIN can transition a stream
+into DRAINING and invoke driver trigger/pointer callbacks while
+hw_params(), hw_free(), or prepare() is reallocating or freeing the
+substream's buffers and driver messages.
+
+Reject SNDRV_PCM_STATE_PREPARED in snd_pcm_pre_drain_init() when
+runtime->buffer_accessing is negative, matching snd_pcm_pre_start().
+
+Fixes: acac7b5e0734 ("ALSA: pcm: Fix race between non-atomic ops and trigger-start")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto latest linux-next
- - ALSA: pcm (patch 2): new patch protecting snd_pcm_sync_ptr() and all
-   three compat sync_ptr ioctl handlers with SND_PCM_BUFFER_ACQUIRE() so
-   concurrent sync_ptr ioctls cannot race with non-atomic hw_params /
-   hw_free / prepare buffer operations
- - ALSA: virtio (patch 3): also move vss->msg_count = 0 and
-   virtsnd_pcm_msg_reset(vss) inside vss->lock (with
-   lockdep_assert_held() in virtsnd_pcm_msg_reset())
+ - Rebase onto latest linux-next (no functional change)
 
-Cc: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>
-Cc: Eric Curtin <ericcurtin17@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org
-Cc: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-Cc: Takashi Iwai <tiwai@suse.com>
-Cc: Ting-Han Hou <ue081723@gmail.com>
-Cc: virtualization@lists.linux.dev
+ sound/core/pcm_native.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Lee Jones (3):
-  ALSA: pcm: Reject drain during non-atomic buffer operations
-  ALSA: pcm: Protect sync_ptr ioctls with buffer access gate
-  ALSA: virtio: Synchronise message allocation and freeing with ack
-    callbacks
-
- sound/core/pcm_compat.c       |  6 +++++
- sound/core/pcm_native.c       | 12 +++++++++
- sound/virtio/virtio_pcm_msg.c | 47 +++++++++++++++++++++++------------
- sound/virtio/virtio_pcm_ops.c | 27 +++++++++++++++-----
- 4 files changed, 70 insertions(+), 22 deletions(-)
-
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index eea710ae59fa..270088628a99 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2168,6 +2168,10 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
+ 	case SNDRV_PCM_STATE_DISCONNECTED:
+ 	case SNDRV_PCM_STATE_SUSPENDED:
+ 		return -EBADFD;
++	case SNDRV_PCM_STATE_PREPARED:
++		if (atomic_read(&runtime->buffer_accessing) < 0)
++			return -EBADFD; /* during hw_params, hw_free or prepare */
++		break;
+ 	}
+ 	runtime->trigger_master = substream;
+ 	return 0;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
