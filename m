@@ -1,117 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545981;
-	b=oQdAMIfiKJLzOkN+GfgDGj8GATFOJH82xgQtaUjur4VvQDUUv5ImxQrRGcZLm9ISYnpk
-	 l0QfXZxa33E42Xfr1fMAFGrgl1v4QO1B4wEKC7FTTvsljQr88OzTVutWSz3PS8iBCAHR3
-	 bDNlA0auN0RUdJuSUDsDNAX5St3lBDQxyv8spH+F+6y/khtb3wY/Mtm/UlVoOlilOgp3e
-	 UzRl8RhgViXy05rHfdC5sbHFrXhJREO+U87fMprHHatonJVqMQZPXEHzFnFFy2i00qRLa
-	 A7pTFdvhsCOBgrqIp0gZpXmXLDOc8uKoJrm3lzxc76Ft+FDMOosuEbf9YfQJqox18dw==
+	t=1797548084;
+	b=0BBk/vuRcjHmtZSHppxCLOiYiawk/Wb4rQ4/oqOZBDDvllJJ5SxGeRQjU+dLcF+SQFsW
+	 mYj3FtF519PwSULj7RSP/vH0v8OGENZ95wW0zd6kGS6hy4O65nxKWW+RqArEHRG/1lgvP
+	 qhUtU6DnczwUlTgmEftFgyPRK0bga+jYoe45SkavmTfQtOnmb7ufv5ngYc98LJSFLk/m2
+	 cVHBHokqV4Fk53e7pxQDwmUCHT7cfe0NbhGuDhYaFcFRt7HjbN4Kmm8esYtPl721Sn4sx
+	 DjUt/AhQCVU/sN7NBuwq7e84J/dqZCH7OwtRUMCfvDSCZ1RZ+XjmDY2WYYAcYIAlpCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545981;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=P+7LNjH3KFHuzorXg350ySlW42WAt3RaCpsINzTZn98=;
-	b=jSsxxB/+Lvnkc0kWWIg3DLE4uWljR62aqelWID0GFuKmwjOFH1fA1RD/Cz5N8hXPfFG6
-	 az7tFHf9XBskDPKKuh+17j07qZGI2AbNCcKJkHrOdZimSGsiHUHV7LocNUlWDPsZfJRxr
-	 WAZqvXn/WgPePv7ZZHGXfW+PQowY2qIm6k1/NWDBJYd9xHEwaejlPgqJTt5lR6RQC6W39
-	 d2LMFMgpG604pT4Kg3IBD9AorlzyOmxbNX1GxhpNfgnTrWSq8Xccw7TrE76Q1Ui1GP/nJ
-	 PuZqu51miWSH+gRUqgUeTnDCbpot0rZh36XmAA39WrURbAI3rDo9zmHeuh4ZZoMIs6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548084;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=56Ia/34g4+HUuun85NyKauMh8+dOLIuZMtGJb5CNjKM=;
+	b=PqNleJOl0XGTZWXq7E+nyCe/4oR5/xmRbtIuAE3k4QTG3ziVVwq5thaDyCqmUc63n+r6
+	 p9z2E84EpqW9pRsl3e8O61gSYZpqWFbeSF1/l8Ip4Hr7EhHBQrMTPV+8wfRwsmTUFinvv
+	 97L2mc/BcGvYbB2T3jfheumljpXDGUNI2HXf/LMoPei1XUGq37sKu4Ih1WOgur5+IVELd
+	 HSW9PIZB+69mskX3rgvgPQHRrueHm5CHIKmzkhEk7mlXis42EhOgzulaRwyAFG26A3jNw
+	 4TydYcpzANnaMAyj/2DKPOZWG6m/ef21l8fJjD6BAtKdnB25ohhaALUTxoVQMo/+HuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E227ld5d;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YFVe27p7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rOaK5Jse;
+	arc=none smtp.remote-ip=91.218.175.208
+Received: from mta0.migadu.com (out-208.mta0.migadu.com [91.218.175.208])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6AD606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 22:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEE2606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 22:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FEE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E227ld5d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YFVe27p7
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHLoxJJ529649
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 22:19:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=P+7LNjH3KFHuzorXg350ySlW
-	42WAt3RaCpsINzTZn98=; b=E227ld5dEhyeoIiHwrHyoz+1TEGLo2jvK0hr99Pt
-	ikyxF4qGMIaWw6q9o+Gd59VW/jM5iV3ps10IN1ccMn2wUb1Kvs707WkWtf9sfDz8
-	PJwZqM/8gWGu0SEzg0BVr+Zzc8c7VPSD+u5evAuikOjyLE8dsQgwDmfjLoOL+5KI
-	JD2dhlZp37OO6o85G7f6reeLQJjVF6QCTOJqH/wgSVDIWZMrVGlGkNTNys93xQa4
-	9qzLMM95md7JeORV4DCV/AhWB+4mdRJoEqDS/oYXAzc4fHV64ypHYFg2ay4f3Idr
-	s86CeBCBkKIajPze1KtnpMlEq1+4lI0PslebEWeGQQmMig==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmhq6a03r-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 22:19:39 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f33438950so276110185a.1
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 14:19:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797545979; x=1798150779; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=P+7LNjH3KFHuzorXg350ySlW42WAt3RaCpsINzTZn98=;
-        b=YFVe27p78XYyeZ3ktoxYdnYKI+KTQl/xn/xeyVEuJI1OAW6uBAJl4HPg113i0EPcwG
-         lUHRX7knq1LoN41IttwdXJ72gD9yZ5nJxL3rTf1aklC4Yx7ASL5hMIr2hZRh9FPIVq6M
-         aTXTLzTLPokVJydH8Sq1BrW/E6mChymuB6qKKSVMwq4Cq4fbdPpQaCHNpDjksy/y3i7s
-         L0F++gDzddhafkdBzBB6ENnGF6n/3vckFTe1Ol1pSU9peJa5ZWy4iNpfBaEjOWyABWuX
-         nZ5r+daXHW93wMjl7udH0b7BF/2a0j5XUAYKHRyJL1loSRBnLJO/CFEYgqzgTU/2albH
-         rJMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545979; x=1798150779;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P+7LNjH3KFHuzorXg350ySlW42WAt3RaCpsINzTZn98=;
-        b=Qp4jvnImmB+6Tj3oZDlh6GKsFBLw0rCkOCvCwxt6n1h2qqWDsP6y8ZyVvgqZ/EGb2W
-         Zi0nmNWK7m7ZNhV6lKWHB6EuqlgwOizfSz6VrttyeiX9gvKDu8qYJr2erc2VQvhCWED4
-         H1V+6StNcI62KpmF6ILoTYjo2nq38K6uuG6VOKaxQcogMwwvBXe6NTTYPNDFklHN7vYm
-         rBBqYHDWuPhTTDtjP8WWdLNJ6AqJ0H9ypwIYRu/+1PkCrXJsobIV2SW6rxbSQofED3ut
-         SQoBiYLpR++oiRRsV8Hq73/m6EYX0joXHmjQ4EmDCcmrSzK8Hz7F/ES0/azNZYS2/tb/
-         gqCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfVPyAJ36LHP/4kRC0q31aEqI5+gYs09KUAdsdcnMXIXNY1EUzoAAvXXZs1NyOT21X6r5ykYk81LYOcw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPbMG5sbvVAr51dSdzGzsQVoRADQRwBHW4d8r+1WKdEBT4Ivfm
-	ED/Dyxg54PvgC/QhVo9r72lcf6NE18UIlisNn2n4S6H/ZAz+CuzUZGQw6cOnRQLuKHE2IBNBohP
-	riTHs6lSV402bd0E17NPEBdk8aBm7eatzxf8Dtkcing9IZiSOInHnlmZNdDnQbksPEQ1T9a/UvA
-	==
-X-Gm-Gg: AZFdTZfPxRqsxpv6rVWtCfMzQocPoHWrr4P/nrt/QmEq0Lbqq+L9pKkpZKLf0+2tRym
-	cHDGHCdE3tDSILJ/bUSrMbUVuh8qL6WhX6YesBaMROqlZLKidjIrwjsvPeEI2d4xmCnXJK8gRZT
-	SfErXq+XnadehlV3CXMBYm5V/vj5JOOSJXa9uGv8btb5JBdlRoiDZbFimWIvlrz/fClidgRP/Kh
-	JUdHwGkgJvNFKXxMTnM++lvPB9+QTFoiIOLfOQXF5NfL0Baj2Tle8b9QJAwZByEL880rpOQ+4Om
-	yY29/ct7adRROJbCgODqX81qF6mLGSsGIdIP9mhyDe8jhdEULLV/xn/Jflb8nerg3mjRFCraiwQ
-	KskuaYSDD+c1YlMHU1poL29+lz53mNngtkPlEHjlLV1kW8YC3ilGmJV+MN9vM7LFLdDmxrea8mA
-	iWdLTWkXTbVb6hONvkQBaWmVf1OdJ407BkqiocYT9yGjGSTrqdMMWFMZx4TtGRQxvzpkavzJq1
-X-Received: by 2002:a05:620a:3b0d:b0:94d:ae2d:8a59 with SMTP id af79cd13be357-94f126c97f7mr433099685a.67.1797545978975;
-        Thu, 17 Dec 2026 14:19:38 -0800 (PST)
-X-Received: by 2002:a05:620a:3b0d:b0:94d:ae2d:8a59 with SMTP id af79cd13be357-94f126c97f7mr433096685a.67.1797545978511;
-        Thu, 17 Dec 2026 14:19:38 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540272371sm2076628e87.6.2026.12.17.14.19.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:19:37 -0800 (PST)
-Date: Fri, 18 Dec 2026 00:19:35 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Niranjan H Y <niranjan.hy@ti.com>
-Cc: jwboyer@kernel.org, linux-firmware@kernel.org, 13916275206@139.com,
-        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        sandeepk@ti.com, niranjan.hy@ti.co
-Subject: Re: [PATCH v1] ASoC: tac5572: Add Firmware files for tac5572
-Message-ID: <srjk77ug6o55mxqdzn4tnzcct2c5ubs4ll3vkaxeil6b2todqa@jgtzwyfkq2kl>
-References: <20261216105711.5618-1-niranjan.hy@ti.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rOaK5Jse
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=usW3eDPkLeIm0M017ZZVVJuep3q7JHBoFQjyNIuoGPU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797548082; v=1; x=1798152882;
+ b=rOaK5JseDcP4kKpkVUZ9GrdoQv7KkpRIGY/5uzglYKNcSaf+Nx66Vhk84vldorCsoQc6MN3h
+ Dhwz5QNOqjlfQkAINm1zI844YEDsvavNvZLjUov85CkUvPOqV5wHg5pGeFisHL00+/hG2PZKa9r
+ QtO+g9IUGImuQD1nhHU59jy4=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa860210db2edadb;
+	Thu, 17 Dec 2026 22:54:42 +0000
+X-Mizu-Trace-ID: aa860210db2edadb
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b5ab8d40-544c-4708-873b-be0a382cab90@linux.dev>
+Date: Thu, 17 Dec 2026 22:48:44 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -121,47 +58,82 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216105711.5618-1-niranjan.hy@ti.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX1xRVohwgnTZG
- UMlVRiWsor6CTyd4LF/+Wu7BoKPiD68RClHl2wF2PVMzFpEWcozVQyDk8YNrceUZ3DbAP1dYrY6
- iIRsa1pskzBY4gDzUdm/hhlr8qhLimi9JeVyA4VYqJzV+4GLeEawx2cpmEhL5kQFZxfz2k09BDH
- RIWOUe/GLb1cYUbJJw7/fp6VlmUjjSs47kuP+pFmiW+wVfelolbXoa+nLpIIaQk/azKofh1iAaF
- jewJvoryMgjF/zkrA5TuhLLx/rmAqn9SVJLjCx6ZieXotHHVTt80sKa+5H2Yxdkcb+c0moCiaSF
- eB0CCAN/gh02KlUHQXYJ8k32HJFxyA5sPHYjBjc/oTKQbmilgCvR1SLTpYOh2Zv6oOTmEFVzsUq
- UPsI9p9v+MGrvVVADhFiTM1xQNdyfBZVxO+uTgnm7SpWBEoyngIU4r8cLfDdAO8gjC0YDuVQosq
- t1d7nTWdeJ0/Mpyrljg==
-X-Authority-Analysis: v=2.4 cv=fK+sTpae c=1 sm=1 tr=0 ts=6b245ffb cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=p0WdMEafAAAA:8
- a=sozttTNsAAAA:8 a=avWo7iuHtYDrM-lHXgMA:9 a=CjuIK1q_8ugA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX7SQA6/Y4BJ43
- A/Qczb9UlqjzADBVmouiK/oqCXB+AgVfKqJBXotkWBSW2sdIN/pwcip5tl3i/bY1+Zh8NAd4JMg
- 7WKImYa1LlY5JxBLFkQ5OwIgagFbwrk=
-X-Proofpoint-ORIG-GUID: ESstcYNeTtcQPcMqPrJhSt2Rib1iZB3X
-X-Proofpoint-GUID: ESstcYNeTtcQPcMqPrJhSt2Rib1iZB3X
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 suspectscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170088
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/11] soundwire: amd: introduce hw_ops dispatch and
+ split driver into revision-specific files
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
+ venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
+ Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
+ Richard.Gong@amd.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
+ <c6e77643-5494-4498-8078-b358661bb93d@linux.dev>
+ <e367333e-0ba3-430d-bf5c-4147bc65ea56@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <e367333e-0ba3-430d-bf5c-4147bc65ea56@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 04:27:10PM +0530, Niranjan H Y wrote:
-> Add the firmware files for tac5572 device for Dell projects
+On 12/17/26 16:41, Mukunda,Vijendar wrote:
 > 
-> Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
-> ---
+> 
+> On 12/17/26 20:15, Pierre-Louis Bossart wrote:
+>> On 12/17/26 12:10, Vijendar Mukunda wrote:
+>>> This series refactors the AMD SoundWire manager driver to replace
+>>> direct calls to ACP6.3-specific hardware functions with a
+>>> function-pointer dispatch table (struct amd_sdw_hw_ops). The goal is
+>>> to make adding support for new ACP revisions a matter of registering a
+>>> revision-specific ops table rather than scattering switch/case
+>>> statements across the driver.
+>>>
+>>> The series also consolidates probe-time revision-specific assignments
+>>> into explicit switch blocks, replaces fixed-size arrays in
+>>> sdw_amd_ctx with dynamically-allocated ones sized from the ACP
+>>> revision, and cleans up a few stale symbols and redundant
+>>> initialisations.
+>>>
+>>> Background:
+>>>
+>>> The AMD SoundWire IP block was introduced on ACP6.3 and is shared
+>>> by ACP7.0, ACP7.1 and ACP7.2 with minor register-level differences.
+>>> The driver previously used a flat, hardcoded naming scheme
+>>> (amd_sdw_*) with no mechanism to swap hardware implementations per
+>>> revision. The amd_acp63_* prefix and the hw_ops dispatch table
+>>> introduced here make the per-revision nature explicit and provide a
+>>> clean extension point for future platforms.
+>> I initially did a high-level read-through, no obvious issues or
+>> objections.
+>>
+>> But then looking at the follow-up series which adds support for newer
+>> hardware, it looks like the hw_ops aren't quite right - the common parts
+>> still have switches to select a different behavior depending on the
+>> hardware version. I would have expected the hw_ops to select the
+>> behavior automagically without explicit branches in common code?
+> The remaining switches in common code are intentional and kept there
+> to avoid redundant code duplication across revisions.
+> 
+> The design draws a boundary between two categories. Operations that
+> differ completely across revisions — init, enable/disable, interrupt
+> handling, PM suspend/resume, and IRQ thread paths — are fully
+> isolated behind hw_ops function pointers; adding a new revision
+> requires only a new ops table with no changes to common code.
+> 
+> Functions where the bulk of the logic is shared and only a minor
+> step differs per revision — register_dais() and amd_sdw_clock_stop()
+> — retain an explicit switch for that step. Moving these into hw_ops
+> would require a nearly identical implementation registered by every
+> revision, trading one switch/case line for duplicated function
+> bodies. The common path stays in one place rather than being
+> scattered across per-revision files.
+> 
+> When the follow-up series adds a new revision it extends the same
+> switches, which is the intended extension point for genuinely shared
+> functions with minor per-revision tweaks.
 
-Thanks, merged and pushed out:
-
-https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1463
-
--- 
-With best wishes
-Dmitry
+The explanations make sense to me. I believe you could just add comments
+to make it clear to the reviewer that the direction to use a switch vs.
+an additional hw_ops abstraction is intentional, not an oversight. It's
+a massive patchset and the changes between hardware versions seem rather
+large, it's not easy to review without design hints.
