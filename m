@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797506296;
-	b=NS/UjWjL+UTj/AEYolq/CkNj1zl2kUXJmC+yf+c2Km02wK1EUsihC5buLxoUTwNPlB+2
-	 w2Bpj1rRxidYR6BuABaZI4gKt7SKh5zXS4xyur3YXbzzXxrK0SSjKexvt5Q9dm1zQLxrb
-	 I4W0UnhYRFpkAaMrpTupHdtqNtN5rZaYSvRGvA73QUYJtXZqNwCP7GeV3P4jlVp1if5O/
-	 l3KCE6AB4yaC8xz8+1p8B61NXk3BrS80Mow7zDEWmTZXXlf0gRdWzk1AVmZiUNP7C88as
-	 vXQIXwuBX5qZ5XNizNsIfDTwixu1tRUoR3jOzEnR+fa+e4C7jaIqq9aJhlulteZ5fbA==
+	t=1797506298;
+	b=4pQ+HsGGQsIX1g+SD62djo7Nq/k1wnOHUJIYGRtZ6tQf9VIU7wQaL0aZcAWwAqp/mdLm
+	 BlilRGO+cyRRxgzDIAgadgoZRII1yeN77AkSZkp3VSBde27Vuqd0mXulNWqCsXr1PGVht
+	 oBHGvFOoWXzraI7flOeAvSWaq4gJ/enhIFnvALKACdCk3wlQY5P4F2tsZe/j6ro1E15PU
+	 T3NEA7gKmivA4NEkD5pOidfFIyUSeBbJepbdjzXCaK4MpK8aIIFjjqZZ6Qn6w5xGK+lta
+	 7hcIymEYh8I4/bCzaFfzOcrsLbr+55TExcj2S3L0ZrBR/bcYQEfqbCeAFV8CYD0n/0g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506298;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,70 +26,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YR4c76TKop4Acd9iAL/O+8kH5/2RtzIPxExVjfRQ1AQ=;
-	b=AMUTQvKECDZUH3sYROD1VmTNNu08VPl77eaQSGT18SrLI2I50ZuERzDKzIMY+BZxxvBU
-	 4XE9fu9Vn1XQk6Lj7o2Dsc+AJd2V/JTEcqEdF2gzimrwkAlfxJBdrKh6Z+Jz0jfkqK79H
-	 yWvA9O0m9kbx5gGcjTwzGBlgB+AI2USrLA5pChMQofKNnTzaurcWGQb1oEe3KfmSISmEK
-	 4SF49rrPYHGc2uBgkvAxZjOhN5nk65YaZbn13WXPraWwS4isBGIhtpbgHeGljtyNJqhaa
-	 gGznUHFEYIc5AT5YGeTLZU57pWmnrogFU6yEBLndcbRcwhxStn2OooKjYbVuPi0OtAw==
+	bh=YVVNx4uOVTPT70WB4E3HHTtBcz8AGb3Vmy3qAsXE/Zo=;
+	b=Jy6vZZAhhuKlJ2ut8l81LifZF2DceEM1gnSQVTnWCpstwIZKhi3RX+lYHgy1La5DsJjy
+	 Vpmfm0k/i5kjFVESlopxpI6yEU8LFk4VSo3atTK53pmULSB/5ikNPpY0knif2LEbrdfMW
+	 6Uf/0eVXcT8C4OJA+Ecxnp2RBxjIe4doiEWcrV+lmpvP2SMUtj1nkhZ5c4ijSx7zZLsz2
+	 c0CxwvG4eHRR5j7yYBP5RMHsK3y9vuuULbAZTb3LyG3SV60MjR4/MZ4E95p40iQki90f4
+	 zD0HXtTAWW2PRqYCkRIi1SQ/Ay6CLWxfLkO829ddRjj8fUdFlFbAZrD5FMgeev4e4TA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hHffjvDF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.55
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011055.outbound.protection.outlook.com [52.101.57.55])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lwqP0v0D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.8
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011008.outbound.protection.outlook.com [40.107.208.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9C3606A31D;
-	Thu, 17 Dec 2026 11:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F9C3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D209C606A334;
+	Thu, 17 Dec 2026 11:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D209C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hHffjvDF
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lwqP0v0D
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MaitvPd8AtzziOd+xxsJtpT0PbVJWeRJ1OqJ5rAIaa/gdijSAVILN6hRAi3Zarfi1b7p62Sj7NdUBghzGXrfC4mRUrT8vewd9Qtjubwo71z8ro9FZ810RqGARO9o0htqAecptR/WgM8loi3g59dJyPBNsazOhytdT8rJllkQaHzd3Ki0gank2vATrYIYj4SqbqS68cbBe2IwmEhhNN51NyV49pDqIh9mA8LVZOZ9FsO/BHKE4EasUQpN4mTuakgoMQ1rHQXFYBkxWkxB3o9MSD19674XAdTWQTzNKfgK/KvX4AeHNVL6ZPsZ9empE/i79VC1MlzeRC4hsCf3vtOzJw==
+ b=r1QY0dXKElG6ToY7Ky4/mhrvVk6dh5RLz8aCc04ZD9/PzlnwSftOWIP8XhWTBXQZg0PZCiZ5FXjHlXLwItx/BmqQfCfcbuiCmUz1D6Pf585qoeQmtbmFmVzGY6cjck8AeGOETDen0i+/vbkgbDCStupjeOo5ODIIgMkEYq97xH4hqPWSXQUM9C32PYMN31xWzq07oBbj6j2ESQepgRG+oaeiKnakzlUasiG62n7Cq04OKhdl/rDjPn+H1Xn40AtVSGqx1O0Q6wBgJsXBygVysZfR51BfsC5a6NQQTzAGm1KGdPbkX0gkl0zhSDWW9FZBok69gOcGy0XWi9Rd3oxhwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YR4c76TKop4Acd9iAL/O+8kH5/2RtzIPxExVjfRQ1AQ=;
- b=EgH2rmlqhw0HCZygiTynETzDRlPqab+Ixd3i6BjaSVHV7QACMrqT4BV8FKncaH1cWYZl328QkHKrZ6kJldmNWAxxgFyhBJLYv1yjjlHgWZTaVgiiniGuFKPmfLU7Ojg58JNx9JIFPKHJcWK+z2cqnsohFbg7XKubcpYYff/bzzDojvnfR7SoeZrAGhOQpQn4JE6rICeIgXSl6xu45u439N998Gb0UC/+zWY/t2Ku8dRAizoDT10fkR5LXqQew3nVg931ZQY9eqBVoTIQUvp3oirbWkn62px2PybBPyNFH2Bi9CQeQ0HE74f+VksWuGAtUQnAvGE1Vh0wpmicDZdBHA==
+ bh=YVVNx4uOVTPT70WB4E3HHTtBcz8AGb3Vmy3qAsXE/Zo=;
+ b=xMPAlJ6yjVGqdnf6IzuE2Gz0Ykk9Qc3IA9UkBO/n0+JBNa2Q87TRfKqeC5pRfxhEyR0JE+icwXVyUEgSvQEPTNgNRbciRMYtdih3+Z7GfGWjKnc1LadeVLV1COTBO52HoIJAVg71K5lJdnnWZP3DpKbWg17Bs3iYdnFBurvdO/+A5MFsO5pRhOXpbPW+7ZZZA2oNSRMyFjCG9cW6sXJMWYETh2RLJMsKknBXXWRzw06N3jRqdh/UjmnESfgbdXMgiJMsmQn50Es7HEg/t64aCiMYqbh4woQqba8zEYTKvRhDMqcH7CyuZNeEVm7QJTJYrzjqfXpHXAnHyu8JdQ1wwg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YR4c76TKop4Acd9iAL/O+8kH5/2RtzIPxExVjfRQ1AQ=;
- b=hHffjvDFlHuIYjfYFhfH53QX6r+ztC/u7hDg1wFkRLmfZkAYKkTFwB+OsdHqxlszeUr862mE69QrYSwFLWVRky3dPuhzmc2MOjKvvzufLB4JBRYSJVoArZ4RVhsww5bgo8iax3uTOTcHmRzof86JrhMXc3H6YKXKOmEn4NR17UM=
-Received: from CY8PR10CA0019.namprd10.prod.outlook.com (2603:10b6:930:4f::15)
- by DM4PR12MB7647.namprd12.prod.outlook.com (2603:10b6:8:105::6) with
+ bh=YVVNx4uOVTPT70WB4E3HHTtBcz8AGb3Vmy3qAsXE/Zo=;
+ b=lwqP0v0DLJ6aC4gtbGxm9ti6Xzaz+zxRB2q3VUWtrcRNxCQbKJ2t7jdBIui+Hgizo0lBbU3L9fqDujU/MFXx8ZEsKL6FoJ9HdDJxhzmLxDwWGhctjX9xqjWYZ4LRWrYPuMQpUvC9gD2+lm/yniGu9NMjRZAR7GhZstkPuTrVomU=
+Received: from BN9PR03CA0225.namprd03.prod.outlook.com (2603:10b6:408:f8::20)
+ by DS7PR12MB5767.namprd12.prod.outlook.com (2603:10b6:8:76::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 11:18:12 +0000
-Received: from CY8PEPF00000054.namprd05.prod.outlook.com
- (2603:10b6:930:4f:cafe::49) by CY8PR10CA0019.outlook.office365.com
- (2603:10b6:930:4f::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 11:18:12 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 11:18:11 +0000
+Received: from LV8PEPF00000060.namprd02.prod.outlook.com
+ (2603:10b6:408:f8:cafe::5f) by BN9PR03CA0225.outlook.office365.com
+ (2603:10b6:408:f8::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 17 Dec 2026 11:18:11 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CY8PEPF00000054.mail.protection.outlook.com (10.167.247.58) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ LV8PEPF00000060.mail.protection.outlook.com (10.167.245.139) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 11:18:11 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 05:18:06 -0600
+ 2026 05:18:10 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Thu, 17 Dec
+ 2026 03:18:10 -0800
 Received: from amd-System-Product-Name.amd.com (10.180.168.240) by
  Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Thu, 17 Dec 2026 05:18:03 -0600
+ via Frontend Transport; Thu, 17 Dec 2026 05:18:07 -0600
 From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 To: <vkoul@kernel.org>
 CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
@@ -98,9 +102,9 @@ CC: <yung-chuan.liao@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
 	<deep.harsora@dell.com>, <Richard.Gong@amd.com>,
 	<linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Vijendar
  Mukunda" <Vijendar.Mukunda@amd.com>
-Subject: [PATCH v3 09/11] soundwire: generic_bandwidth_allocation: export bandwidth helper functions
-Date: Thu, 17 Dec 2026 16:45:01 +0530
-Message-ID: <20261217111601.3595292-10-Vijendar.Mukunda@amd.com>
+Subject: [PATCH v3 10/11] soundwire: amd: add ACP7x generic bandwidth allocation support
+Date: Thu, 17 Dec 2026 16:45:02 +0530
+Message-ID: <20261217111601.3595292-11-Vijendar.Mukunda@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
 References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
@@ -117,143 +121,405 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PEPF00000054:EE_|DM4PR12MB7647:EE_
-X-MS-Office365-Filtering-Correlation-Id: 827e766f-c55c-4eda-f0d6-08df5c2f6fe1
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000060:EE_|DS7PR12MB5767:EE_
+X-MS-Office365-Filtering-Correlation-Id: a7ef5575-a22d-47d9-f82c-08df5c2f6f6c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|36860700016|376014|11063799006|261026121527099003|261022113327099003|261022105027099003|261022075727099003|261026140227099003|261021121427099003|3023799007|261021123027099003|18002099003|22082099003|261009221727099003|56012099006|261009221227099003|261102123227099003|261009223327099003|261028144727099003|261009220027099003|261102130727099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|376014|23010399003|36860700016|82310400026|1800799024|11063799006|261026121527099003|6133799003|261022075727099003|261021121427099003|261026140227099003|261009223027099003|261022105027099003|3023799007|261021123027099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261102130727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	3rR3jFaNilNCJrzDCv5w5tPyW/B4kxXEy2gfiz8qxEmactjlI2vWcXwiUmBpEQdZ4ioWkK4Xn8SvnLs65Ysec5WeVHZfqKK6GplOXAZAgYH4YfX1G9krnNQWJUXjXIV/MMHkUutTIi0pICfZpXkJfXW9J7aeAMgcSOxRzT4M/TYI+qfsl4I/oBtFbvaZlY52s2Rj6ipQWcl57g31WvHwpjW9gwveZmS8mZWc9wYT97tAnDY3XDN5RC3TtDVW1221bm5fn4iKZSuYwC4IwLUBXi7iYrzDmR3tvfGqnSpjszZwTFsgwCdZhLTwE+gn2udYYS5blyqeIXAvNt4YpVUzdy6INFLEOj5yMx5R+DXPLTrbQgTWfpcEEC+2FQE8OuzRibytHKL8f0Ev1ejgJcjabEsXxp75uL3d5z67wTa1uHkjCJtu2vKMPNkEf6QRLv8VTU00NPa+VDIQLQFELGdAA+NqXcnIjTHpsS4OfmOcoy7k7t2oUDJrJiUxxzpeNyHEaiBgOddCx421yF4E54TRo7sG9PggyWP0D/WGHnniZCZqPX+gJnrSBKaAvB+7vX05twy+SaPhUUHtuBXukV4jqAA05cy3xZDgM0+wFBiWZC4zyrUgSHm2UdjmkWfTIWcE1L3UE9rQN9eNUVHiI2CWMpj9nqMFG2L2oFfyNFeXeIAROgMsZ2wPjwrr8wxOOGx4ycfWsxNcohK60R93FU8gDQ==
+	4LPpucTZPTLLDKC+UvBar81fYrVYRB6yXmLm72sjP2D4JQx0HMtk1D9ka6zh7IZq1f05EtHHv2g1Z7cGf6OvOvbgiOv3ZeSfny8cErqsWBOZFQNeLYLMDHLFG8A/DpK9wJsqJZhIBD17d1y5NU4bug4dDNUNm+Ci1+vufdbkTHX8GcPORRgkq7NuJIWeuLN9oRfzev9+gh8+roOhGACTh3SIbXtE6pil9KI2c8isRVX6MaV5iXTiD50cwUAtC8dTaKj6XXAXdG8G1PvEXWrpbXmzXmAYd39TOC2w5XLCHx4/b/nCdSoVG1dpCMCdxrI6a3vx9SPM3EVUbHuSOVy0rPW41nlttCTsen6RLo0o6yWEHzgupeZIEwZxT8CtaWIEZ+tryMAYXoQrna8UjoBoSEfWglZZFpDtxotxtNZuFuBLC9gLxCgy+SCJ73ZNUUTEcbiiSh8hxnHJ1rd7BSWZunrtDJLnJv7azIdBRT32EHV6SYyhHIz6v1qiL+zkb5SpaMnsDvkRgHT/0yNGLp/1hataKJlGCHE6lC8dWLq4HN/PX0kRvt7yIR0lBhw1dg1DNhV/tf6e0kcoTqIj0mHtGsNusBsUM71lXeZV7KVHJvR0XrGY5QJ1/SdzBsfmU9k9RHXNkGF5XgwJI0rNyHpP5m5N4R1ksGj2WHWE9iYxgPFl4Boe8jlHiltLqbuBEg89Lj0Fx2pzv2I4l+po4GQ0zA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(36860700016)(376014)(11063799006)(261026121527099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021121427099003)(3023799007)(261021123027099003)(18002099003)(22082099003)(261009221727099003)(56012099006)(261009221227099003)(261102123227099003)(261009223327099003)(261028144727099003)(261009220027099003)(261102130727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(36860700016)(82310400026)(1800799024)(11063799006)(261026121527099003)(6133799003)(261022075727099003)(261021121427099003)(261026140227099003)(261009223027099003)(261022105027099003)(3023799007)(261021123027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261102130727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	0r8SX/RMoHUtJeCHrv5zFeAYHaXkTc3UiY8qD0h0OPITXRcfBKTYFHnYl822+ziwbtvUavwVIY+awlW9DT1TUJWzQKwDhV3w3p0dzxWX2noKSuadFeNY3VxTdErxzYQc/HW3zzV+Su8PGkDfVxs0dJLONKgSio5iH5lax1Bn4kFzmH7BHRhMkKOrLFQ6M/JN1qBFFjhixFnKiSzyQtTjPFFxjW0lEZL/oml9DI2EhZ+iP5TXAPb5PI7lfJJhn3DCpZv5AoYZUZDahNPlRlKuHUGHj2k8COYmFM+sow8daa4rG703bfoAU15ezlh4MnVc8/WOgO0RV/y4G30WhDJYyI2v6w1xjEy3IsiQFj394UTz1OmIdbxSA0fzm8wCE+SgUmDgW5EQPX7tPoKzDbQrGZBfOtjQenvdTVwG3NuEBtvvAKuZ9MvJcgnDOIjjwubW
+	At3J5q3P3KN7ExG77OdxjUKjI0sddQxnfUoLGY8eC8GUqX5g1Au9NuiOGtNhQCAnUncrHtEXLbKwA4y2Ai9zp2CAxmJaTn2QMXVysNOiv3y4pml5fpgbO5OTpFtnf+zDQkrvvi/BqZZNNgMbZnsS8WxT8l7iN9JJLEQHpxpw6VUHLCvCP9hRSfTK41PFxUvYjU2Grrcr8zAOeMhwKaA5jQQCgO8PsUNsjb0dlY/OD380q2TT7mB4CkZym+aUbAuJxgdknOHL0upUu0H9cVN1+R0TqhcTlf0nhWFKq0BPsSKJWhwuoiJgwu3+24wAmjnxGnfyoOkvB5Y+Ph0ERGGidDflFZ+GvFZ6f4jnDGQVTkCYBvNMP8J5S1gR/f79syVRgmOe0s1ryJXBMKyWn6EHxCSAhHwDXwJCVQqolr7YsRaz9qogJy8R/mBzn81XZ+cv
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:18:11.9299
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 11:18:11.2092
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 827e766f-c55c-4eda-f0d6-08df5c2f6fe1
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7ef5575-a22d-47d9-f82c-08df5c2f6f6c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY8PEPF00000054.namprd05.prod.outlook.com
+	LV8PEPF00000060.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7647
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5767
 
-Export sdw_compute_dp0_port_params(), sdw_compute_port_params(),
-sdw_select_row_col(), is_clock_scaling_supported() and
-get_manager_lane() so that out-of-tree or modular SoundWire manager
-drivers can call them directly. Remove the static qualifier from each
-function and add the corresponding EXPORT_SYMBOL() and prototype in
-bus.h.
+Add amd_acp7x_sdw_compute_bus_params() and
+amd_acp7x_sdw_compute_params() for ACP7B/7E/7F managers.
+
+The bus parameter computation performs dynamic frame-shape selection
+across candidate clock frequencies, using sdw_check_column_allocation()
+as a pre-check before accepting a clock rate to avoid configurations
+that cannot satisfy all active stream bandwidth constraints.
+ACP7x managers register amd_acp7x_sdw_compute_params as their
+bus.compute_params callback.
+
+Add and export sdw_check_column_allocation() in
+generic_bandwidth_allocation.c, and declare it in bus.h, so this
+ACP7x-specific code can call it across the module boundary.
 
 Signed-off-by: Poojitha N <Poojitha.N@amd.com>
 Tested-by: Deep Harsora <deep.harsora@dell.com>
 Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 ---
- drivers/soundwire/bus.h                       |  6 ++++++
- .../soundwire/generic_bandwidth_allocation.c  | 19 ++++++++++++-------
- 2 files changed, 18 insertions(+), 7 deletions(-)
+ drivers/soundwire/amd_acp7x_manager.c         | 193 ++++++++++++++++++
+ drivers/soundwire/amd_manager.h               |   1 +
+ drivers/soundwire/amd_manager_common.c        |   1 +
+ drivers/soundwire/bus.h                       |   4 +
+ .../soundwire/generic_bandwidth_allocation.c  |  95 +++++++++
+ 5 files changed, 294 insertions(+)
 
-diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
-index 476387b70472..643a05a3688c 100644
---- a/drivers/soundwire/bus.h
-+++ b/drivers/soundwire/bus.h
-@@ -244,5 +244,11 @@ void sdw_clear_slave_status(struct sdw_bus *bus, u32 request);
- int sdw_slave_modalias(const struct sdw_slave *slave, char *buf, size_t size);
- void sdw_compute_slave_ports(struct sdw_master_runtime *m_rt,
- 			     struct sdw_transport_data *t_data);
-+void sdw_compute_dp0_port_params(struct sdw_bus *bus);
-+int sdw_compute_port_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream, bool prepare);
-+int sdw_select_row_col(struct sdw_bus *bus, int clk_freq);
-+bool is_clock_scaling_supported(struct sdw_bus *bus);
-+int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt,
-+		     struct sdw_slave_runtime *s_rt, unsigned int curr_dr_freq);
- 
- #endif /* __SDW_BUS_H */
-diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
-index b400f4c6cd5c..dcc996a15175 100644
---- a/drivers/soundwire/generic_bandwidth_allocation.c
-+++ b/drivers/soundwire/generic_bandwidth_allocation.c
-@@ -124,7 +124,7 @@ static void sdw_compute_dp0_master_ports(struct sdw_master_runtime *m_rt)
- 	}
- }
- 
--static void sdw_compute_dp0_port_params(struct sdw_bus *bus)
-+void sdw_compute_dp0_port_params(struct sdw_bus *bus)
- {
- 	struct sdw_master_runtime *m_rt;
- 
-@@ -136,6 +136,7 @@ static void sdw_compute_dp0_port_params(struct sdw_bus *bus)
- 		sdw_compute_dp0_slave_ports(m_rt);
- 	}
- }
-+EXPORT_SYMBOL(sdw_compute_dp0_port_params);
- 
- static void sdw_compute_master_ports(struct sdw_master_runtime *m_rt,
- 				     struct sdw_group_params *params,
-@@ -408,8 +409,8 @@ static int sdw_get_group_count(struct sdw_bus *bus,
-  * @stream: Soundwire stream
-  * @prepare: True when preparing, false when depreparing
-  */
--static int sdw_compute_port_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
--				   bool prepare)
-+int sdw_compute_port_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
-+			    bool prepare)
- {
- 	struct sdw_group_params *params = NULL;
- 	struct sdw_group group;
-@@ -443,8 +444,9 @@ static int sdw_compute_port_params(struct sdw_bus *bus, struct sdw_stream_runtim
- 
- 	return ret;
- }
-+EXPORT_SYMBOL(sdw_compute_port_params);
- 
--static int sdw_select_row_col(struct sdw_bus *bus, int clk_freq)
-+int sdw_select_row_col(struct sdw_bus *bus, int clk_freq)
- {
- 	struct sdw_master_prop *prop = &bus->prop;
- 	int r, c;
-@@ -467,8 +469,9 @@ static int sdw_select_row_col(struct sdw_bus *bus, int clk_freq)
- 
- 	return -EINVAL;
- }
-+EXPORT_SYMBOL(sdw_select_row_col);
- 
--static bool is_clock_scaling_supported(struct sdw_bus *bus)
-+bool is_clock_scaling_supported(struct sdw_bus *bus)
- {
- 	struct sdw_master_runtime *m_rt;
- 	struct sdw_slave_runtime *s_rt;
-@@ -480,6 +483,7 @@ static bool is_clock_scaling_supported(struct sdw_bus *bus)
- 
- 	return true;
- }
-+EXPORT_SYMBOL(is_clock_scaling_supported);
- 
- /**
-  * is_lane_connected_to_all_peripherals: Check if the given manager lane connects to all peripherals
-@@ -512,8 +516,8 @@ static bool is_lane_connected_to_all_peripherals(struct sdw_master_runtime *m_rt
- 	return true;
- }
- 
--static int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt,
--			    struct sdw_slave_runtime *s_rt, unsigned int curr_dr_freq)
-+int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt,
-+		     struct sdw_slave_runtime *s_rt, unsigned int curr_dr_freq)
- {
- 	struct sdw_slave_prop *slave_prop = &s_rt->slave->prop;
- 	struct sdw_port_runtime *m_p_rt;
-@@ -556,6 +560,7 @@ static int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt
- 	/* No available multi lane found, only lane 0 can be used */
+diff --git a/drivers/soundwire/amd_acp7x_manager.c b/drivers/soundwire/amd_acp7x_manager.c
+index 262e7973f1eb..841c2b8e4877 100644
+--- a/drivers/soundwire/amd_acp7x_manager.c
++++ b/drivers/soundwire/amd_acp7x_manager.c
+@@ -918,6 +918,199 @@ static int amd_acp7x_sdw_post_bank_switch(struct sdw_bus *bus)
  	return 0;
  }
-+EXPORT_SYMBOL(get_manager_lane);
  
++/*
++ * Reuses grouping, lane-selection, and transport helpers exported by
++ * the generic bandwidth allocator (see bus.h) for ACP7x bus params.
++ */
++
++/**
++ * amd_acp7x_sdw_compute_bus_params() - Compute bus parameters for AMD ACP7x
++ *
++ * @bus: SDW Bus instance
++ */
++static int amd_acp7x_sdw_compute_bus_params(struct sdw_bus *bus,
++					    struct sdw_stream_runtime *stream)
++{
++	struct sdw_master_prop *mstr_prop = &bus->prop;
++	struct sdw_slave_prop *slave_prop;
++	struct sdw_port_runtime *m_p_rt;
++	struct sdw_port_runtime *s_p_rt;
++	struct sdw_master_runtime *m_rt;
++	struct sdw_slave_runtime *s_rt;
++	unsigned int curr_dr_freq = 0;
++	unsigned int old_default_row, old_default_col;
++	unsigned int default_row = 0, default_col = 0;
++	int i, l, clk_values, ret;
++	bool is_gear = false;
++	int m_lane = 0;
++	u32 *clk_buf;
++
++	if (mstr_prop->num_clk_gears) {
++		clk_values = mstr_prop->num_clk_gears;
++		clk_buf = mstr_prop->clk_gears;
++		is_gear = true;
++	} else if (mstr_prop->num_clk_freq) {
++		clk_values = mstr_prop->num_clk_freq;
++		clk_buf = mstr_prop->clk_freq;
++	} else {
++		clk_values = 1;
++		clk_buf = NULL;
++	}
++	if (!is_clock_scaling_supported(bus))
++		clk_values = 1;
++
++	if (!mstr_prop->default_frame_rate ||
++	    (!mstr_prop->dynamic_frame &&
++	     (!mstr_prop->default_row || !mstr_prop->default_col)))
++		return -EINVAL;
++	old_default_row = mstr_prop->default_row;
++	old_default_col = mstr_prop->default_col;
++
++	for (i = 0; i < clk_values; i++) {
++		if (!clk_buf) {
++			curr_dr_freq = bus->params.max_dr_freq;
++		} else {
++			curr_dr_freq = is_gear ?
++				(bus->params.max_dr_freq / clk_buf[i]) :
++				clk_buf[i] * SDW_DOUBLE_RATE_FACTOR;
++		}
++
++		if (mstr_prop->dynamic_frame) {
++			switch (curr_dr_freq) {
++			case 24000000:
++				default_row = 50;
++				default_col = 10;
++				break;
++			case 12000000:
++				default_row = 125;
++				default_col = 2;
++				break;
++			case 24576000:
++				default_row = 64;
++				default_col = 8;
++				break;
++			case 12288000:
++				default_row = 64;
++				default_col = 4;
++				break;
++			case 6144000:
++				default_row = 64;
++				default_col = 2;
++				break;
++			default:
++				dev_dbg(bus->dev, "unsupported clock frequency %u, skipping\n",
++					curr_dr_freq);
++				continue;
++			}
++		} else {
++			/* Static frame row and column are provided as a pair by ACPI. */
++			default_row = mstr_prop->default_row;
++			default_col = mstr_prop->default_col;
++		}
++		/*
++		 * The row and column pair is complete here: dynamic values are
++		 * selected by frequency above, while static values come from ACPI.
++		 */
++
++		dev_dbg(bus->dev, "Trying clock frequency %d bandwidth:%d default_col:%d\n",
++			curr_dr_freq, bus->params.bandwidth, default_col);
++
++		if (curr_dr_freq * (default_col - 1) >=
++		    bus->params.bandwidth * default_col) {
++			ret = sdw_check_column_allocation(bus, stream, curr_dr_freq,
++							  default_col);
++			if (ret < 0)
++				return ret;
++			if (ret)
++				break;
++			dev_dbg(bus->dev, "freq %d: column allocation failed\n",
++				curr_dr_freq);
++		}
++		/* Try multi-lane when single-lane at this frequency is insufficient. */
++
++		list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
++			/*
++			 * Get the first s_rt that will be used to find the available lane that
++			 * can be used. No need to check all Peripherals because we can't use
++			 * multi-lane if we can't find any available lane for the first Peripheral.
++			 */
++			if (list_empty(&m_rt->slave_rt_list))
++				continue;
++
++			s_rt = list_first_entry(&m_rt->slave_rt_list,
++						struct sdw_slave_runtime, m_rt_node);
++			m_lane = get_manager_lane(bus, m_rt, s_rt, curr_dr_freq);
++			if (m_lane > 0)
++				goto out;
++		}
++	}
++	if (i == clk_values) {
++		dev_err(bus->dev, "%s: could not find clock value for bandwidth %d\n",
++			__func__, bus->params.bandwidth);
++		return -EINVAL;
++	}
++out:
++	if (m_lane > 0) {
++		list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
++			slave_prop = &s_rt->slave->prop;
++			for (l = 1; l < SDW_MAX_LANES; l++) {
++				if (slave_prop->lane_maps[l] == m_lane) {
++					list_for_each_entry(s_p_rt, &s_rt->port_list, port_node) {
++						s_p_rt->lane = l;
++					}
++					break;
++				}
++			}
++		}
++		list_for_each_entry(m_p_rt, &m_rt->port_list, port_node)
++			m_p_rt->lane = m_lane;
++	}
++
++	mstr_prop->default_row = default_row;
++	mstr_prop->default_col = default_col;
++	ret = sdw_select_row_col(bus, curr_dr_freq);
++	if (ret < 0) {
++		dev_err(bus->dev, "%s: could not find frame configuration for bus dr_freq %d\n",
++			__func__, curr_dr_freq);
++		mstr_prop->default_row = old_default_row;
++		mstr_prop->default_col = old_default_col;
++		return -EINVAL;
++	}
++	bus->params.curr_dr_freq = curr_dr_freq;
++	return 0;
++}
++
++/**
++ * amd_acp7x_sdw_compute_params() - Compute bus, transport and port parameters
++ * for AMD ACP7x
++ *
++ * @bus: SDW Bus instance
++ * @stream: Soundwire stream
++ * @prepare: True when preparing, false when depreparing
++ */
++int amd_acp7x_sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream,
++				 bool prepare)
++{
++	int ret;
++
++	ret = amd_acp7x_sdw_compute_bus_params(bus, stream);
++	if (ret < 0)
++		return ret;
++
++	if (stream->type == SDW_STREAM_BPT) {
++		sdw_compute_dp0_port_params(bus);
++		return 0;
++	}
++
++	ret = sdw_compute_port_params(bus, stream, prepare);
++	if (ret < 0) {
++		dev_err(bus->dev, "Compute transport params failed: %d\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
+ const struct sdw_master_port_ops amd_acp7x_sdw_port_ops = {
+ 	.dpn_set_port_params = amd_acp7x_sdw_port_params,
+ 	.dpn_set_port_transport_params = amd_acp7x_sdw_transport_params,
+diff --git a/drivers/soundwire/amd_manager.h b/drivers/soundwire/amd_manager.h
+index e73b4e234e25..646c777fbc9d 100644
+--- a/drivers/soundwire/amd_manager.h
++++ b/drivers/soundwire/amd_manager.h
+@@ -512,6 +512,7 @@ void amd_acp7x_sdw_update_slave_status_work(struct amd_sdw_manager *amd_manager)
+ int amd_sdw_hw_init_ops_acp7x(struct amd_sdw_manager *amd_manager);
+ extern const struct sdw_master_ops amd_acp7x_sdw_ops;
+ extern const struct sdw_master_port_ops amd_acp7x_sdw_port_ops;
++int amd_acp7x_sdw_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream, bool prepare);
+ 
+ #define AMD_SDW_HW_OPS(amd_manager, cb)	((amd_manager)->hw_ops->cb)
+ 
+diff --git a/drivers/soundwire/amd_manager_common.c b/drivers/soundwire/amd_manager_common.c
+index b075b6910959..a592c9bdcb09 100644
+--- a/drivers/soundwire/amd_manager_common.c
++++ b/drivers/soundwire/amd_manager_common.c
+@@ -861,6 +861,7 @@ static int amd_sdw_manager_probe(struct platform_device *pdev)
+ 		/* mmio already set in the port-count switch above */
+ 		amd_manager->bus.ops = &amd_acp7x_sdw_ops;
+ 		amd_manager->bus.port_ops = &amd_acp7x_sdw_port_ops;
++		amd_manager->bus.compute_params = &amd_acp7x_sdw_compute_params;
+ 		break;
+ 	default:
+ 		dev_err(dev, "unsupported ACP revision: 0x%x\n", amd_manager->acp_rev);
+diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
+index 643a05a3688c..54dbb2709997 100644
+--- a/drivers/soundwire/bus.h
++++ b/drivers/soundwire/bus.h
+@@ -248,6 +248,10 @@ void sdw_compute_dp0_port_params(struct sdw_bus *bus);
+ int sdw_compute_port_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream, bool prepare);
+ int sdw_select_row_col(struct sdw_bus *bus, int clk_freq);
+ bool is_clock_scaling_supported(struct sdw_bus *bus);
++int sdw_check_column_allocation(struct sdw_bus *bus,
++				struct sdw_stream_runtime *stream,
++				unsigned int curr_dr_freq,
++				int sel_col);
+ int get_manager_lane(struct sdw_bus *bus, struct sdw_master_runtime *m_rt,
+ 		     struct sdw_slave_runtime *s_rt, unsigned int curr_dr_freq);
+ 
+diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
+index dcc996a15175..b0e07536c042 100644
+--- a/drivers/soundwire/generic_bandwidth_allocation.c
++++ b/drivers/soundwire/generic_bandwidth_allocation.c
+@@ -485,6 +485,101 @@ bool is_clock_scaling_supported(struct sdw_bus *bus)
+ }
+ EXPORT_SYMBOL(is_clock_scaling_supported);
+ 
++/**
++ * sdw_check_column_allocation - Pre-check if column allocation will succeed
++ * @bus: SDW Bus instance
++ * @stream: SoundWire stream being prepared
++ * @curr_dr_freq: Current double-rate frequency to check
++ * @sel_col: Number of columns
++ *
++ * Return: 1 if allocation succeeds, 0 if it does not fit, or a negative error.
++ */
++int sdw_check_column_allocation(struct sdw_bus *bus,
++				struct sdw_stream_runtime *stream,
++				unsigned int curr_dr_freq,
++				int sel_col)
++{
++	struct sdw_master_runtime *m_rt;
++	struct sdw_port_runtime *p_rt;
++	struct sdw_group group = {};
++	unsigned int rate, bps, ch;
++	int *payload_bw = NULL;
++	int *full_bw = NULL;
++	int i, l, ret;
++	int result = 1;
++
++	ret = sdw_get_group_count(bus, &group, stream, true);
++	if (ret < 0)
++		return ret;
++	if (!group.count)
++		goto out;
++
++	payload_bw = kcalloc(group.count, sizeof(int), GFP_KERNEL);
++	full_bw = kcalloc(group.count, sizeof(int), GFP_KERNEL);
++	if (!payload_bw || !full_bw) {
++		result = -ENOMEM;
++		goto out;
++	}
++
++	for (i = 0; i < group.count; i++)
++		full_bw[i] = curr_dr_freq / group.rates[i];
++
++	list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
++		if (m_rt->stream == stream) {
++			if (stream->state != SDW_STREAM_CONFIGURED)
++				continue;
++		} else {
++			if (m_rt->stream->state != SDW_STREAM_ENABLED &&
++			    m_rt->stream->state != SDW_STREAM_PREPARED &&
++			    m_rt->stream->state != SDW_STREAM_DISABLED)
++				continue;
++		}
++
++		list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
++			rate = m_rt->stream->params.rate;
++			bps = m_rt->stream->params.bps;
++			ch = hweight32(p_rt->ch_mask);
++
++			for (i = 0; i < group.count; i++) {
++				if (rate == group.rates[i] && p_rt->lane == group.lanes[i])
++					payload_bw[i] += bps * ch;
++			}
++		}
++	}
++
++	for (l = 0; l < SDW_MAX_LANES; l++) {
++		int available_columns = l ? sel_col : sel_col - 1;
++		int column_needed = 0;
++
++		for (i = 0; i < group.count; i++) {
++			int hwidth;
++
++			if (group.lanes[i] != l || !payload_bw[i])
++				continue;
++
++			/* Include the column consumed by the skipped block offset. */
++			hwidth = sdw_compute_hwidth(sel_col, payload_bw[i],
++						    full_bw[i]);
++			column_needed += hwidth;
++		}
++
++		if (column_needed > available_columns) {
++			dev_dbg(bus->dev, "Lane %d column check failed: required=%d available=%d\n",
++				l, column_needed, available_columns);
++			result = 0;
++			break;
++		}
++	}
++
++out:
++	kfree(payload_bw);
++	kfree(full_bw);
++	kfree(group.rates);
++	kfree(group.lanes);
++	return result;
++}
++EXPORT_SYMBOL(sdw_check_column_allocation);
++
  /**
-  * sdw_compute_bus_params: Compute bus parameters
+  * is_lane_connected_to_all_peripherals: Check if the given manager lane connects to all peripherals
+  * So that all peripherals can use the manager lane.
 -- 
 2.53.0
 
