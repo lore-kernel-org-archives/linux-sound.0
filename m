@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988305;
-	b=G7k8c9zp4jIcH1CTi/NeB43kd30MGVeAFbgtBv8ryyly4+WoyWVlrank0h9ZeJNB/X/W
-	 CY/10po1jDyloGlHjj7/IloYb84vwahIFmy7rYMiQ1VnMm6oYHbE3Jvzdrk1YcacdZ6v2
-	 yj8wYCbZC3j/MbxWeM1RUadlHx4i2mX77V5NGHpozxRUeJdlUEGiOnRtUvBSM6X+0OrES
-	 BGNduiIYB8NLMMrOj1v9P++fnFjT5p2XVP2WP0D1lS+H6KE13ep/EJ4ZL8akNoS6bmJaY
-	 DgaYDLPBz5EVT6y4k8QZ/rWIvpeGAjiNwc8gxPboyB+mPyaifc5bAro5pFJxPLVXXxg==
+	t=1797988306;
+	b=FAfpnj/1XjeL27pAPe5FbpifSdykYMWs1RPkRDLMLNCRkGBMBVCebP6rflTHuB99ke+p
+	 n/y5IQJKZquWIVdwcdHrj9xYwoKnldFtvSpMNoP8YiWLr9uBJsenQO5ItLAyOoVelPwSi
+	 YuoaUnS2XRYu50ilrpCFtdG5BvusqeULWgSejMBNEUnxuAT6rs1JnHEQWqpiyZXd9ywT6
+	 WmbZryuAsHY9Bv8dFC0jM2je9lGbMNkLaRgyq7ax5fLBG7MJz0d+b3NSgQwDdALha6zez
+	 n83zLXQiUHhOPur2k/OJYKQj5ulWoE4QM3/jObaIYEa/cGrMRGEuGNA8bxlR/+OnS4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988306;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=jBnD+2gx+/BpaXLaRHLioT+vNTX5jogmUEu5x7KNRX4=;
-	b=pT3mAPle6lC/lvBGtrBJYlU9K2oYJSa4L4U6x3vqY0+qbDaFOH38HjnuI9zZawEtcA/3
-	 cY4Gulao/EP/eEKos9eSG+QTraaQK2aScaTVplthk+J+voZJ9ZRa6gRxXCLuHQqfFBHNq
-	 8bvMiE74nC4KJ4u6g9mjEWz77E8uh2IFOnIIsMNS1YcrsaMjICvT55U2j74YOhbf4Q/6a
-	 JIHrahWeXVNgVWcyCwTWZoxXLSOyu2fgTsYG1FFshz4gL/iRl+0evsfX54SLQY/wqXJIv
-	 SPFwkRMmjobXWO0paufnq/6zSeCWpOd/lb/2FLKooxxrUrMiN32PUJSjQzadPKilSNg==
+	bh=pcQCpT3kygtFfnU0Uw2kYif0y9j8RU7JmWYLLL4bux0=;
+	b=JVE9o7u1VxXPh/l17GxSYMXn2Iwp0xip0ZXBdbJLzTcKLEH+s8NP78wdRHgOuq7W5zko
+	 YNcBSspJSt6BWX5RxhrYTIFvlq7IYfHXix8CeN23cztVFKkxyh7gT48eL2+4bOKzsrLiL
+	 wTjJ3eDrvuEQKMJvIWy/ekdi/TbLmz4jOtfDq1DMb52FJwXZef5qVM4W12/cPajcHGrR1
+	 omS+VcbdrUde8DkY67viE30Wtv5NvEv2wO+VAd0RKbcrTwqOZoy8rn8re3/m8Bq1Qz5iv
+	 /VbASlLwy7Zkr1lpr7k6foZXga7KTT+9TQ2jK5Ki9nTNCULymFqqmARFSIWzhL4IRRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtuqYmgc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkUJCHly;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFAB606A33B
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 01:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCEB606A681
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtuqYmgc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2CB1F000D9;
-	Wed, 23 Dec 2026 01:11:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkUJCHly
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7751F000DC;
+	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988305;
-	bh=jBnD+2gx+/BpaXLaRHLioT+vNTX5jogmUEu5x7KNRX4=;
+	s=k20260515; t=1797988306;
+	bh=pcQCpT3kygtFfnU0Uw2kYif0y9j8RU7JmWYLLL4bux0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PtuqYmgcpI5Mo+ZykgnFVE3AJprGSVeLkFI0gjXQPOTqxN1fZUBcuTE8bb0VcJZzZ
-	 O5ogUr8Be8ki0gYjgz5OPJUd+tc/i2sKCKQtbP60/mIfwNbraeYn3xAyECwzg3rHNH
-	 EjzrpYPaFEMxYCD40iYAlqaNrJot5PVyxdylyeRlXdDHLb+BwuS2w9mXaKcXyLeZVa
-	 MKn4FmjMXXfr+V2nVyLs2XerJyAnNXCAx8ZKPQIl3iJiqm/OTfSeB6QqpEIYr2kMsY
-	 tSmva7M4zhFOkkzUhoSxN/WSafU7BQ7+ArlckBrlpKa2O0/68zMs6G7/v5dapgdrTy
-	 8WdkPY14vVUaw==
+	b=hkUJCHly/JnRf83HTQaLEKpNTjksQzXbG9VjkUjDtHqRTGTnzbPPgHydeao4zCIPR
+	 ILM63Y7XHGS3Os0kAg/bJFlSYR5DV0OCt56CvtKFQeeO8N6LawX7uBbVgfBG9e9GLQ
+	 SMhiG2Ou12mrnd0+Juzc5gEOTYYBHrc9sT9nTPo2lAm0Z8154+MzjLCyV19HqRowjH
+	 3pQtWOApo/e+Y6SPh09fF9Y855Ah4uSQ+F+nsu3KVM6iXzK9kibI+cF+Lvm8JOHH7f
+	 kHDm81ysWUvG51nm7W2THW98Zsis7KhlEvu2GgTWvz1OMog0oBb7s9vtGfpeodmPbd
+	 fKYJb1yRpvyLg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id DF03A3AC631F;
-	Wed, 23 Dec 2026 01:11:43 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 4AE053AC632B;
+	Wed, 23 Dec 2026 01:11:44 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Cezary Rojewski <cezary.rojewski@intel.com>, 
- Minwoo Choi <binast.c@proton.me>
-Cc: Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- linux-sound@vger.kernel.org, Hans de Goede <hansg@kernel.org>
-In-Reply-To: <jdmrsOjLvpn3f6qtRogczuseMg-d4tr1Fn-5svTUSF3WNXWY7JtFydSm6sZ4mhesf_bSkmiUBRzqUny13lvq8tae8dcEIwoHkGZb22Wx1ss=@proton.me>
-References: <jdmrsOjLvpn3f6qtRogczuseMg-d4tr1Fn-5svTUSF3WNXWY7JtFydSm6sZ4mhesf_bSkmiUBRzqUny13lvq8tae8dcEIwoHkGZb22Wx1ss=@proton.me>
-Subject: Re: [PATCH] ASoC: Intel: cht_bsw_max98090_ti: Disable MCLK on card
- registration failure
-Message-Id: <179752977592.285774.6765196590666270606.b4-ty@b4>
-Date: Thu, 17 Dec 2026 17:49:35 +0000
+To: Minwoo Choi <binast.c@proton.me>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
+In-Reply-To: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
+References: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
+Subject: Re: [PATCH] ASoC: simple-card: Drop DAI node reference on parse
+ errors
+Message-Id: <179752974861.285774.2580595794373240869.b4-ty@b4>
+Date: Thu, 17 Dec 2026 17:49:08 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,17 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1167; i=broonie@kernel.org;
- h=from:subject:message-id; bh=rDvrQDtVc8MHpgjr6+0VUoanKh1zsE3WTmu+3/dIZPI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15c9L8pXYTp2la5JsFpuTaPJQX1xRsdN06b4dp44db
- 1EQidfsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwEQUkxj+R5XeqJJaLDItYaNs
- 0LkgmUNPoypjzk7lCLredEyFU6k2keGfiTAr/99KZVHzTTcTWcRWnNrhtcZQOVLp7V3/57tP6F7
- kBwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=I81VYEkf1lZ+deXrolEJKk6f+/jyrS4/xPlviMn/UL4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S/U/U1TTVix/oGA0NVNTkYmn5U/vS0UN5nGr3PA+
+ PnaZSEaHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIrRwjw8O7+pJvd7bMscqV
+ vuBpbSzc2rXexu/446N26ndzd8Uo/Wdk6Fk+zbVgsSNng6u7uzZ/3RY+LoXJ10XWLlDkkthQ9CG
+ EAQA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 16 Dec 2026 14:02:44 +0000, Minwoo Choi wrote:
-> ASoC: Intel: cht_bsw_max98090_ti: Disable MCLK on card registration failure
+On Wed, 16 Dec 2026 13:57:38 +0000, Minwoo Choi wrote:
+> ASoC: simple-card: Drop DAI node reference on parse errors
 
 Applied to
 
@@ -90,8 +85,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: Intel: cht_bsw_max98090_ti: Disable MCLK on card registration failure
-      https://git.kernel.org/broonie/sound/c/3b7a6f2845d7
+[1/1] ASoC: simple-card: Drop DAI node reference on parse errors
+      https://git.kernel.org/broonie/sound/c/a6f201f850b8
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
