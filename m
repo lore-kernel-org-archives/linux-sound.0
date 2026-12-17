@@ -1,91 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465094;
-	b=S3cPAhVma4XEllm+k2hOfzS9sKX6DWXyqT18yfJTw07WqC0SJcHSLkd8ubabbNMMF3Fz
-	 fPmy/UJdcep7R9I5yAFPEZ+Uw2g+q/XQbT/gHUjdG63kes3gRuKHHQ1c5IabMgx4nl38n
-	 P9z6VBQR6Q9Abj20YdyQFctKr4776XLwfUS/wP+cFLxEaKbByCmY3cVoDZyCYWMNbZDcJ
-	 kvjrCYGTzfQRY5+DbFJ/8MGX8kSUI6d8+vCfYKHBFODTRUPSIReMocHa2XkUJQsQzTVIC
-	 KFKF6E+Bfeoy6MZPfu2zYHuXRPtf+WgmXK0t6j70zED9aRIVubTMzpgjQUbOWkqwRfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
-	b=SWCee2qHFrG5Fxk3KBnhJql6F+PbXK/CSuX8KPgShc5/riNmhFjhBD1yRlehk/HHo28M
-	 gxxqCw1pFgqW+Sn5swQy7+yDAPmyY1aVfRZbpqq+K6CMDqZxmHn4f65FTuat+QDpUbKCh
-	 UmKWGWXlAJaZazEzzu/yFxlRnKXugNAB9omV6LSuXxzk31/SyFGQIEkYwdILdeWVWxoN+
-	 Kt7NmRfZiaB7tpD7yf8r5MWZuAUvoDI6ThzTX7u7t59+gpxmx5Ity/kerm8Wwr6VeGWGS
-	 cnz6Fxje22WTw4VkmFcaJKBjOdCf07TA/lSGVDpZ6ZFvubnut4qe7Mz/LfFgQz0Dorg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQngtSU+;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797466123;
+	b=x4KeHbEafHr+zMGBUGnz3l0KIEdPm2ChfNF6zcDc7IDRzGbJJQ7ajHawY5Nk/v0apJQv
+	 SkZh6TyqCd1Tdpe0JtpRZs12TQhEXkuFqEZ9Xo4wjcJOhCGIKnARw16OmUtDvXtptbYlc
+	 cthcKNdbM5HyDSp6ROq6y9uQy+7j4hjX+y1QFU65for/TUN8ueUMDdABz+5bOFMHHGqIc
+	 C373WS0BU1qySUpP6kx9BFJHcyKBuMB4DQnfc3GYWHV0zfI4+p0MAvKKzX2SBvlWD/OTV
+	 T15WBbvEx5xnuMfNqcFgpZTyiO1E+1C4VvK+nhBuEzZaWU1+Yewpb4zWo7SY+tXsDHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466123;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	b=gpy1D7jCgtrJZuU5JiC10l/LzgtpR4YFTmhlcrQUC2CW/4IuZFmHYW6zlneolxGP3E5Z
+	 LUgKhh7SQyhnGmwxEnNjDpRb8MdB5ztGiT/kN7vT1R4voKEooJbb+zcslMJ1HqiD9/Ko8
+	 ervX0P0h60jN6aIJMExRstyRJXjz78N16e6bTz7ii9m99eWYrRUZEW8Azchl1axAbsupC
+	 D1r512z3wIaILgxyfYagk7NH1Yj5dKQx4a9XxO+2eYxwpQdz1Jmvi3FGl3+PBu200bziL
+	 ZxcryA8AlCJd48UIGQH0DPVN1ln5SyUWFZXX9WW87/TTc6L7uAC3ItqfL83c7ZqBPOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ROMVIvw/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99223606A320;
+	Thu, 17 Dec 2026 00:08:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROMVIvw/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797466123;
+	b=CkQh0dDHobvHzCyfPZG4/maOnvck465gnoxVCQdaR1vIVrti+II6yWMEaM2Ln1Wzh0uF
+	 CMrnk92v8skzT7zL3Dhgk9mWA53806fucWuqmisQG3VGrgkbb67nLsbzTqRJwtnM6esfK
+	 TGCmA/IUeV5i2EOEDaYLSiZcbdHgCTL78rBpy3x/Xtb/wij/TrHpLwrYahw73vOh2COP3
+	 15lihzAOI3ybIRXefBblNN24lZqqRiHzhRk3LKi7xwSeXr8FApawvKzvh8vYtsGSLgEXV
+	 OyJbyNjCMmSDG7SkxwBD/s9dhFJM/g5JWFDgP7JLLUxcU8RhD9unQU5YTmIp5t8dp+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797466123;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	b=baXcN75qvTvUtB1DKDnkklpXTNt3tTS7HmObj1B/7LSZgGbl8vBbj1VYlzyf0HpUv4Rt
+	 1zM1u54s0atlK4N3bC/nu2ufhJCaTF2X2mnLNVYhzOchrL25aaoh4shB/wji3kGxwY6Xz
+	 ftRQut+mohhxqFuHOUa+yoS/kyHqR1/62Lkl2QOPtaxew0WN3u+qI3dzHLxa0DxtREDp1
+	 /Wt6W49/XBYdhs994FOKWVR2n8iChVZK/FqHG1/vNTf3XsmxMaPqVrUhIb6UmRswfYzh3
+	 MNn0Nes44Nguc68pVgO8LRKbtnoUzQG34xooPC04dWtYL2tmejpEaatXjUOChz/RfTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8421606A321
-	for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 23:51:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8421606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQngtSU+
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56036ab118dso2787381cf.0
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 15:51:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797465093; x=1798069893; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
-        b=SQngtSU+21PlSNX2NuBAJLMc+pcKCnYzCndXYtV6sjAMsfa7+fp0ritCe7yAyREMZt
-         hssRGCvXzEBxze0FV5etxqnGv72h1Xocu9oW6/jGM7aMcZFSRw9Kpr8PwO61jdC5KxVH
-         gVC2REobkUHAD8Hfsox1lqxnCkPG1PvzVlnANOTfVoKBIGwshkEQ/JGZMSFtMrJMsBRW
-         HjYZYsMKBcD+9PQH5F8y39BI4hYmRpGu3uTRS6l+7JNQzVf0JLIeFl++aoO/YmETyeOY
-         p3kzEykS8oAehSaE2Y8YFiBp6VBtcG4KvEOGa73jYISraTrKl0WxKDwvxB/i2a47wyVE
-         KAaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797465093; x=1798069893;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7+dkO6ZGuyyfvA/a0wi1Ac3BGE/mTi2MUM1VdQlmMFo=;
-        b=yXk+AXE0J48VBI1BkJ6MfGOUyfgE2npUjJvosvP4x23hvvcZ1eOZ59CjDaWuAffzYM
-         KJqFq+V2Sc8JkL2u1C7NupHvxNhwhUT8asoG7CA27d+nmln7zDvUAc/MwkZb2csE/tQH
-         XqXxtNojmatzrTSqBPDHlvUBgVbULd76WqMbklRHyawu3aza65QGpYhn0duSNiT8m4BK
-         ye7c3fA7bIwiaI+xwlg2jOImWjvBNJKxDX58RD62YYA17BMA15ppAShrb4CT+1vq8uEJ
-         uQ6pd8s/Yu8qCaDJ7dJCPcivpRf4n9o1E2PWLMwAWOSj4nl2CLm265uOu5eI6XypMfW3
-         oI3g==
-X-Gm-Message-State: AB4q+uEB17+hMBw3+Y5tBYONP/cn2SjNKGfPUw4l5CaHRVgOdhJrFs9h
-	YcPiW1VeYHY1Ui+0eU3J85zs/gC4rcwMo77ND6o2Bwrp5e+zhfQ6WH3d
-X-Gm-Gg: AZFdTZeAYUAD3Ayln9f5YCSCtkhQbONiTEGXufXh2kTncW/CbIwZQPkroC5prN1m5u3
-	U5Scy3X4t04bSySSb5KkTdJy5GAhLGpsthHU8Gbo3AceSg+Q+Y4WxzJUO0jVEhTY3WJfckiJ80S
-	ddBfkUsXgfUzqrgkiNSkDzzTrVMCQRdAOYn0+z1R92Pp6RtMbnqyhhaWPUZfkBEa1xV56mxPIns
-	/JJ/pSke4Nw3HoV3KYG2fys2ZfK3S7Dg7ooS5tXK2uzUk8CWTr2qWspTUr4dV0KxcR9Ai1K2YW5
-	wv0YYSYrgu83xkezz6oQA9H4n0osaiL6xMIwM4Jex7lrR8WrCz+hGa6UmpKEnT9E6LjyS8wDafQ
-	6Ip2+zyh2smhb7Ec/C0naZgkOMqpusINo5gGypR1WhJY8UGPsCOQYBNZfp/bnzfO+d4RJZilOIO
-	+6ti/XFmUAm5nU6mWh1DzSrp98vXA1rF6s6Idm3RBstr0YALccLdhF092sYM4kvTVcSmz6fgDT4
-	pDDxlYqLm+Ak3/gj1CqteYUeGYuJlCSjzQtax7TQfgfrRyhw1etWdyD+7mIs0w0uNqrjfie9M97
-	o5JPxF0a9QFXMZzTFsA5sv7PHTQiaFMzu+YsCwm4EaVijWCS16urJjCMu8aiOrBiBFMNSEaJEv5
-	u8pYorrjv0e6bzOVB3/zg/NatlDhVeOc/fn8JxdxPL3JwM3l2kus=
-X-Received: by 2002:ac8:5f09:0:b0:560:1f4d:d469 with SMTP id d75a77b69052e-56048db5059mr30269291cf.38.1797465092838;
-        Wed, 16 Dec 2026 15:51:32 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243587327esm30954376d6.45.2026.12.16.15.51.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 15:51:32 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH] ALSA: hda: beep: Cancel beep work at disconnect when beep is  disabled
-Date: Wed, 16 Dec 2026 23:51:20 +0000
-Message-ID: <20261216235127.69506-1-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id E85431F01570;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797466123;
+	bh=snX+gDU7qlbDt6zfDnYpUPbQ+E4jn9PUVbbW+6VpP2A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=ROMVIvw/Zl+OLFzceZl04CfnDJlAQEAVHfSa5CyPpdRfgiW1siWHzhDW2W3/2aCLU
+	 MB1lloiihAylCmhOtBNn2rycwIlHBR18w7UqyB81QUnD4cCYd7bfP1KVv6E63+UhA9
+	 0leIZ+uvkCGGhOR7WtbOauoFM2/35EfYgZ3X5CWWvVEg1BIm5uYbQqKncA0nWI/+HA
+	 P0Oc5IJpFwuNP7529sb5mZNVKMybgDhe6q2ECMs2JmUT67CzKN6B4i++1fCp8fBBrp
+	 KsJkXwSdwBhYfCzGU8lh9X82QxwHXcSKylCVp2/qCFk/vVZimbJJLJWMOmCjJK0Rwg
+	 dN90oNflAfx2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 730AB549A0;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, matthias.bgg@gmail.com, 
+ angelogioacchino.delregno@collabora.com, linux-sound@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
+ managed vmalloc buffer
+Date: Thu, 17 Dec 2026 00:08:42 +0000
+Message-Id: <20261217000841.23794-2-iasnezhkov@gmail.com>
+In-Reply-To: <20261217000841.23794-1-iasnezhkov@gmail.com>
+References: <20261217000841.23794-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,42 +92,93 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797466121; l=2973;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=Kd9q7kOpWUlxmAWb4eTUU+4IKNR/rPSTletaNSOT7I8=;
+ b=g9DIw67VBD53ssTZ0X8PYuh2AFPXbdmrBxhFlhtUd/qB9H9eH0YMUKoMoM6Lj651dlxA8KvnF
+ DkYooz+mL+qDkk0HPHn90fCiF6QNwkEdI/4gY63VdRG60/NL6AFYVZg
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-snd_hda_beep_event() queues beep->beep_work for every SND_BELL and
-SND_TONE event, whether or not the beep is enabled. The work is
-cancelled only in turn_off_beep(), and beep_dev_disconnect() calls that
-only when beep->enabled is set. beep_dev_free() then frees the hda_beep
-object.
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-An event that arrives while the beep is disabled, shortly before the
-codec is removed, can therefore leave the work pending. It then runs
-after the kfree() and reads beep->enabled from freed memory.
+mtk-btcvsd implements .copy to transfer BT SCO frames to/from SRAM, but
+never allocates a PCM runtime buffer via .pcm_construct, leaving
+runtime->dma_area NULL. Because ASoC does not wire a .fill_silence PCM
+callback, ALSA core's fill_silence() falls back to
+snd_pcm_format_set_silence() on get_dma_ptr(runtime, ...), which
+dereferences NULL runtime->dma_area in memset() whenever userspace sets
+sw_params.silence_size > 0 (for example Android Audio HAL free-running
+BT SCO playback) or submits a NULL writei buffer, causing a kernel NULL
+pointer dereference during Bluetooth voice calls.
 
-Cancel the work in beep_dev_disconnect() regardless of the enabled
-state. The input device is already gone at that point, so the work
-cannot be queued again.
+Wire .pcm_construct to call snd_pcm_set_managed_buffer_all() with
+SNDRV_DMA_TYPE_VMALLOC (size 0, max 0, matching other ASoC drivers such
+as cros_ec_codec and rt5514-spi) so runtime->dma_area and dma_bytes are
+managed on demand during hw_params/hw_free, drop the manual dma_bytes
+assignment in mtk_pcm_btcvsd_hw_params(), and remove the misleading
+SNDRV_PCM_INFO_MMAP flag since the driver transfers PCM data exclusively
+through .copy rather than an mmap DMA ring.
 
-Fixes: 4c8d695cb9bc ("ALSA: hda: beep: Simplify keep-power-at-enable behavior")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+Fixes: 4bd8597dc36c ("ASoC: mediatek: add btcvsd driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 ---
- sound/hda/common/beep.c | 2 ++
- 1 file changed, 2 insertions(+)
+Found and drafted with an AI coding assistant while bringing up MT6789.
 
-diff --git a/sound/hda/common/beep.c b/sound/hda/common/beep.c
-index 4cb21ec9035c..f2a5a7767505 100644
---- a/sound/hda/common/beep.c
-+++ b/sound/hda/common/beep.c
-@@ -178,6 +178,8 @@ static int beep_dev_disconnect(struct snd_device *device)
- 		input_unregister_device(beep->dev);
- 	else
- 		input_free_device(beep->dev);
-+	/* the work may be queued even while the beep is disabled */
-+	cancel_work_sync(&beep->beep_work);
- 	if (beep->enabled)
- 		turn_off_beep(beep);
+ sound/soc/mediatek/common/mtk-btcvsd.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/sound/soc/mediatek/common/mtk-btcvsd.c b/sound/soc/mediatek/common/mtk-btcvsd.c
+index 19329dd..f7d5988 100644
+--- a/sound/soc/mediatek/common/mtk-btcvsd.c
++++ b/sound/soc/mediatek/common/mtk-btcvsd.c
+@@ -850,8 +850,7 @@ static struct mtk_btcvsd_snd_stream *get_bt_stream
+ 
+ /* pcm ops */
+ static const struct snd_pcm_hardware mtk_btcvsd_hardware = {
+-	.info = (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_INTERLEAVED |
+-		 SNDRV_PCM_INFO_RESUME),
++	.info = (SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_RESUME),
+ 	.formats = SNDRV_PCM_FMTBIT_S16_LE,
+ 	.buffer_bytes_max = 24 * 1024,
+ 	.period_bytes_max = 24 * 1024,
+@@ -909,7 +908,6 @@ static int mtk_pcm_btcvsd_hw_params(struct snd_soc_component *component,
+ 		return -EINVAL;
+ 	}
+ 
+-	substream->runtime->dma_bytes = params_buffer_bytes(hw_params);
  	return 0;
+ }
+ 
+@@ -1246,9 +1244,18 @@ static int mtk_btcvsd_snd_component_probe(struct snd_soc_component *component)
+ 		ARRAY_SIZE(mtk_btcvsd_snd_controls));
+ }
+ 
++static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
++				    struct snd_soc_pcm_runtime *rtd)
++{
++	snd_pcm_set_managed_buffer_all(rtd->pcm, SNDRV_DMA_TYPE_VMALLOC,
++				       NULL, 0, 0);
++	return 0;
++}
++
+ static const struct snd_soc_component_driver mtk_btcvsd_snd_platform = {
+ 	.name		= BTCVSD_SND_NAME,
+ 	.probe		= mtk_btcvsd_snd_component_probe,
++	.pcm_construct	= mtk_btcvsd_pcm_construct,
+ 	.open		= mtk_pcm_btcvsd_open,
+ 	.close		= mtk_pcm_btcvsd_close,
+ 	.hw_params	= mtk_pcm_btcvsd_hw_params,
 -- 
-2.34.1
+2.54.0 (Apple Git-157)
+
+
 
