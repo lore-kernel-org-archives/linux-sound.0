@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797988306;
-	b=FAfpnj/1XjeL27pAPe5FbpifSdykYMWs1RPkRDLMLNCRkGBMBVCebP6rflTHuB99ke+p
-	 n/y5IQJKZquWIVdwcdHrj9xYwoKnldFtvSpMNoP8YiWLr9uBJsenQO5ItLAyOoVelPwSi
-	 YuoaUnS2XRYu50ilrpCFtdG5BvusqeULWgSejMBNEUnxuAT6rs1JnHEQWqpiyZXd9ywT6
-	 WmbZryuAsHY9Bv8dFC0jM2je9lGbMNkLaRgyq7ax5fLBG7MJz0d+b3NSgQwDdALha6zez
-	 n83zLXQiUHhOPur2k/OJYKQj5ulWoE4QM3/jObaIYEa/cGrMRGEuGNA8bxlR/+OnS4g==
+	b=r5SsJ8rlN1AXFM8hGsr/ul4JsfHUC6tp+srbYw6L6s5NmJ4piXga2gY6Ei5x6eUCaGE/
+	 xrJH1cIYp83O9GUueM52Haovp+jX24N/t6xzaqOFFTZvJyQWiTVssWx3NrLbUwHMlDHKA
+	 05LZPk9qjVuWcoOHATbqXNdkce7XF1ahPY7bFpgBid+0WNWQKqKyzNxfjzHS6iQY6SyX4
+	 aqqzMvRNvvo/vC6YV+/rz00DYGl1+BX5eTVEB8UKK9wCTiS4P89OWVbPRXln4FQ9GdUJj
+	 5Y5O+x/GWGOgE8B+34piRL9iMt63tMZ9jWVuiUhS8JNlJgsSEX4CUXJBTMjAefURUsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797988306;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=pcQCpT3kygtFfnU0Uw2kYif0y9j8RU7JmWYLLL4bux0=;
-	b=JVE9o7u1VxXPh/l17GxSYMXn2Iwp0xip0ZXBdbJLzTcKLEH+s8NP78wdRHgOuq7W5zko
-	 YNcBSspJSt6BWX5RxhrYTIFvlq7IYfHXix8CeN23cztVFKkxyh7gT48eL2+4bOKzsrLiL
-	 wTjJ3eDrvuEQKMJvIWy/ekdi/TbLmz4jOtfDq1DMb52FJwXZef5qVM4W12/cPajcHGrR1
-	 omS+VcbdrUde8DkY67viE30Wtv5NvEv2wO+VAd0RKbcrTwqOZoy8rn8re3/m8Bq1Qz5iv
-	 /VbASlLwy7Zkr1lpr7k6foZXga7KTT+9TQ2jK5Ki9nTNCULymFqqmARFSIWzhL4IRRw==
+	bh=OE3F2zPsOVE+YwAIhV1aeQZi6GuUqEsbTqreHCfLtFM=;
+	b=no0zALfNWa/iMk+SD3EGhD0kl9oRnuHaCl8kwhXAIqKCQtgrHT/yZNWN45i1TjJsF1dB
+	 +Sv21nymDgSwli0QiRNzhOWMwMVGiSGtxfcPlhNb/K2a27hF5J194DBX87/Frjfl99aw9
+	 1HLsfDauxoQb2R6PYkjS3heijlZAOS0dWk5VXAsZ/wCyeX5pKOlgFWwgSA0p6RWNfjALD
+	 cw5Oh1G/Ni8H8HOdG1EFLq5FTUi95F3tGKu2j0eplj3TYxrBHv939fvjKKWpKZyIOiPNs
+	 DBod2LsAYx9M/DUbZloUh2Ix61gZ0leM3UJ1+C8dCZEQeKKqd45NRABmUNYLOa4qF1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkUJCHly;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZ1swv9K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCEB606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A321E606A333
 	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkUJCHly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7751F000DC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZ1swv9K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F74B1F000DB;
 	Wed, 23 Dec 2026 01:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797988306;
-	bh=pcQCpT3kygtFfnU0Uw2kYif0y9j8RU7JmWYLLL4bux0=;
+	bh=OE3F2zPsOVE+YwAIhV1aeQZi6GuUqEsbTqreHCfLtFM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hkUJCHly/JnRf83HTQaLEKpNTjksQzXbG9VjkUjDtHqRTGTnzbPPgHydeao4zCIPR
-	 ILM63Y7XHGS3Os0kAg/bJFlSYR5DV0OCt56CvtKFQeeO8N6LawX7uBbVgfBG9e9GLQ
-	 SMhiG2Ou12mrnd0+Juzc5gEOTYYBHrc9sT9nTPo2lAm0Z8154+MzjLCyV19HqRowjH
-	 3pQtWOApo/e+Y6SPh09fF9Y855Ah4uSQ+F+nsu3KVM6iXzK9kibI+cF+Lvm8JOHH7f
-	 kHDm81ysWUvG51nm7W2THW98Zsis7KhlEvu2GgTWvz1OMog0oBb7s9vtGfpeodmPbd
-	 fKYJb1yRpvyLg==
+	b=lZ1swv9KRxCT0Bh3n5byq9X8jR8uPx5k9siF6uREMKUXrteUaGyTuULPAYEmt9Ndn
+	 R23wl+L73ezbnC03x2qci3x0d3NMVrjciSL6vUtRJ+X9OiQ9glggCNFEg2wwQ2IFEp
+	 /XuYGISwPkMd+9AsWnH0R6ygOYwtunk1/RH7JW2+7fLLys3/LxvN/+smmfxm5loQiN
+	 6N7sVjJ2H9vl9s8mZtzLoAaCTaUJuGCFjLcDSltU+bVi6HpXAI+wF10rCJ0Nl0fZfC
+	 o28Tr6kaE93vA9ohZhzeg+l8oNI8jgQsdMSxuUWYKUH27/sN0/A7vH10NZGN7K6dL6
+	 9+kk3783IpTvA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 4AE053AC632B;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id A27243AC6337;
 	Wed, 23 Dec 2026 01:11:44 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Minwoo Choi <binast.c@proton.me>
-Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
-In-Reply-To: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
-References: <EHdBEyxKa2rpBZZTqht-dKm0djB-_ntxMEMakyEgkqW-wwZEiw9BWGYxG8rLS6ADBRwX8yb6PkfC0k4OZ8BOSxMdVggvkU6Dgyla3pTEHlQ=@proton.me>
-Subject: Re: [PATCH] ASoC: simple-card: Drop DAI node reference on parse
- errors
-Message-Id: <179752974861.285774.2580595794373240869.b4-ty@b4>
-Date: Thu, 17 Dec 2026 17:49:08 +0000
+To: krzk+dt@kernel.org, conor+dt@kernel.org, 
+ Shenghao Ding <shenghao-ding@ti.com>
+Cc: tiwai@suse.de, 13916275206@139.com, perex@perex.cz, lgirdwood@gmail.com, 
+ linux-sound@vger.kernel.org, baojun.xu@ti.com, k-lu@ti.com
+In-Reply-To: <20261217123233.2036-1-shenghao-ding@ti.com>
+References: <20261217123233.2036-1-shenghao-ding@ti.com>
+Subject: Re: [PATCH v1 1/2] ASoC: dt-bindings: ti,tas2781: Add TAS8501
+ compatible
+Message-Id: <179752967341.285774.4865463031528566653.b4-ty@b4>
+Date: Thu, 17 Dec 2026 17:47:53 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,17 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
- h=from:subject:message-id; bh=I81VYEkf1lZ+deXrolEJKk6f+/jyrS4/xPlviMn/UL4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S/U/U1TTVix/oGA0NVNTkYmn5U/vS0UN5nGr3PA+
- PnaZSEaHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIrRwjw8O7+pJvd7bMscqV
- vuBpbSzc2rXexu/446N26ndzd8Uo/Wdk6Fk+zbVgsSNng6u7uzZ/3RY+LoXJ10XWLlDkkthQ9CG
- EAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1230; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=f28YE05Jn240oJUcP+y+VoLjQCYX+ajX6hSOLvwT2vk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK15S98/nL8wZFuVYuXE+efl2pwyLp3gEtVukv/3P8Zd
+ XrBWx+t6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEzK4zMmxQZkk1MJp+/ZHt
+ qz75E1KiUvc1dbXdWi44vtrwwrgt2omRoSH91BGri3p7Lb1KCpW312kwtM7JZHTd4aMr8Fn5Vjo
+ XEwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 16 Dec 2026 13:57:38 +0000, Minwoo Choi wrote:
-> ASoC: simple-card: Drop DAI node reference on parse errors
+On Thu, 17 Dec 2026 20:32:32 +0800, Shenghao Ding wrote:
+> ASoC: dt-bindings: ti,tas2781: Add TAS8501 compatible
 
 Applied to
 
@@ -85,8 +85,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: simple-card: Drop DAI node reference on parse errors
-      https://git.kernel.org/broonie/sound/c/a6f201f850b8
+[1/2] ASoC: dt-bindings: ti,tas2781: Add TAS8501 compatible
+      https://git.kernel.org/broonie/sound/c/b0f1bcbd3f3a
+[2/2] ASoC: tas2781: Add support for TAS8501
+      https://git.kernel.org/broonie/sound/c/db94b221c117
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
