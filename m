@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506110;
-	b=EHfBRKm9p8efqB4Qo0QID+gsioZ/j96z16O3q1F8OuNh8Iakba9B1+QYpPg0yeiLd8GM
-	 hqirGfPOI0kSL8ZgnNiAaefH22aBsf5cQj9iDFBc4oOC3eSh4An8MImyXH/IHpNhC73va
-	 O2CHF+3r6OqrZOmBHyPtLIk+pBqfinQshVBKe5SblhAON9F8pEoW46TdhBAbM2bfBE72/
-	 irCGJdBkV3LAO3WNuM/uqF8LvTgpK55NrjiRBL705jGXKPiOTt4R+d/guHAE5zcc2c/6b
-	 J+/cnuNwmvciQ/u8PIWDTaWs7sat3Jxw6AVVyK8dfc2aMSvWi2AbBoE01fvUVoc82Ig==
+	t=1797506161;
+	b=vAIzJdrbB6qzrXKeGgEO1lZGm5/RgkKQEumAEM3fiHtPaWJxRR3Ei/Az7d/bI77c3wSR
+	 wRZnwylbMbN3ykgR2OBKWDPdlUGT1DsfzZUdyWjAC3zbUqQhqw5vruEuEyoRu6gsXnQOS
+	 qW2efvPaob6+uOCwTzXl5TQ/1lIaNb4Wfn1uaQtlDiPOCZKJBO0OG5/7hVCPE6IDJ0uOw
+	 eqh7eyWIJUQkNPqF7F7ygOxCTgmrZBZ2rnw1tc2RrShhjWLR6S1+TfPI0REC2XJylNR9P
+	 sVsQOhUtEbueanpfKVaAZMMgBQoJBDTfMy/9k2N0TYcQzkEixdEpNuwHnUJHOtFzSvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506161;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qqTTuH8B2fiRQkyrlxEz6S3/cUstR4FxNohRHNtTJFw=;
-	b=aVhSrWSteiovmf5iW4m7KMj5n0K4rF/eM5ELEQa6sFxlhi19T/93Q7OHVyuZ03hbtLZu
-	 2K3/oCSmEBA7QPZ9MG5POPH5bvgRJ8XT+GUu/pLVzK+AMq/8DLJDiu0IDGRmHxUMotx3u
-	 G5uYuxeGwP1YkQp1/zkqA3t7UlmXg34xSHBxm57fx3nMlIUZJikUTL5jHyt4YlIQrMjZf
-	 NCKoM4Az2zxcDNTRgsTQh1zCa0vysCc1KJX1Xc2ToAKm9zoR1czf04C2NVSMV6gdk6nNC
-	 yDmF8nZBzLuuOeN8Yay7d1iQrcqnvGVKA1OE07EjlZjQueUz+6kWiQeqib/tKm5AxnA==
+	bh=zvVEJ01nnISgiZynE3qnM7cu/h1JhXERUQe+pScMSIw=;
+	b=Ps+0x/JpzadRfIjXvC1/F5DtWlP3sKsyG3pwOLoLXX2BOgENX6h7RdOmQMZYRHQGfXUy
+	 T0yeu+DPoYqt/aXaJutBBuqdrG/QFj3Vxd231WhddZWKO+ESn21DFRU9tZycradpeEQ2w
+	 YQcfnTrrNyuEEaZp9gf5BgPALvD1jQbAcrcbD1xdtNrufRruSR/6lHRowC/P7i18bIHVz
+	 dLJP0oJYmlKpFHPOw/4uQ3BiJsb2MzREGmpcGJfIs1e1DRPcTyW6xWp9bV4enL/ICu6MR
+	 QZ+enTaFruTim70KzD2JUZrEsJUzh3KG+BOt6YvepaxV8QkcLwuc8TQuD8Tb7X3bIYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO2E2kFh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IxuaADK/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1493606A333
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC83606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO2E2kFh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4E71F01564;
-	Thu, 17 Dec 2026 11:15:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxuaADK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784DA1F00936;
+	Thu, 17 Dec 2026 11:16:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506110;
-	bh=qqTTuH8B2fiRQkyrlxEz6S3/cUstR4FxNohRHNtTJFw=;
+	s=k20260515; t=1797506160;
+	bh=zvVEJ01nnISgiZynE3qnM7cu/h1JhXERUQe+pScMSIw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gO2E2kFhfcurz5ACzxbsetT/3MXQZwSaDyyQqORMbkXAVaq/vxYDegXSXQQyKd0/N
-	 lDcf7/tEV/7yTGvopZlkJOt8sfhAooSsaa7IMHS1xFtpd+OFvDbGMa0zojIJEWHVqa
-	 8PWIX+a9yFXDbi8W/x6e/4BR5IW2u5iNKA6dW16x94pICn3hFsbBwxMLk6DvQLIep2
-	 LOdUXCrNNCrxHUClZ3U7HaZt9if4jyErBl/4183XG28muM4wxdjPdV4aPhjXz6+Wky
-	 rNJ9iafrkyc/8KgbR9Mqei1hV8bSspFAb6VHeUrXcJmKCLbzuOs443GUyyDZjW6Cja
-	 4vkiiNI7Wtjpg==
-Message-ID: <sashiko-outbox-275110@kernel.org>
+	b=IxuaADK/5H4AYOUC37epRpKb/VkiiIdtvYBCWxoeMb+OvBLIQuiDbhFfRAxLqbbaZ
+	 SFju4P7CGNbi3jVPB8f+Fykvcxx0HpKDFe8reIN0FP6fqSIDck9bN5qpr/gg2nOA5N
+	 5m0M6ALL8x2BkG6yt7TVkT+FUkBXuR4dLEGafR/Uzv9MX+ZYUwkwSfmKnTyIZukPZW
+	 4hrx3+uy6Y3Q8nDgKG1ff0qKyPCM2/atK4YXUGZiXOU+dnrMToo9B1uBxe/4hC0Aby
+	 JWqJ8kqnaN+EElyhXHwZpJkQOK/QhxuVhE50tk7VjFsF7AXSCRLzV4rAxqryQiypZ+
+	 B6Dar1mVhMnSg==
+Message-ID: <sashiko-outbox-275112@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 13/23] soundwire: amd: defer dev_set_drvdata() until
- after INIT_WORK()
+Subject: Re: [PATCH v10 07/23] soundwire: amd: remove STATUS_8TO11 clear
+ from amd_sdw_process_wake_event()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217110108.3531886-14-Vijendar.Mukunda@amd.com>
+In-Reply-To: <20261217110108.3531886-8-Vijendar.Mukunda@amd.com>
 References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-14-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-8-Vijendar.Mukunda@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,67 +61,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:15:09 +0000
+Date: Thu, 17 Dec 2026 11:16:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] soundwire: amd: missing barrier between INIT_WORK() and
-  dev_set_drvdata()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] soundwire: amd: wake fall-through races with async
+  pm_request_resume()
+- [Medium] soundwire: amd: tail status clear in amd_sdw_irq_thread()
+  still drops events
 --
 
-commit 1c327ec5fbb9813e42ba67252ba78c0dbd893125
+commit 689584f737c09d60fe108be9e27a93f6b2ae94e5
 Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 
-soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
+soundwire: amd: remove STATUS_8TO11 clear from amd_sdw_process_wake_event()
 
-This commit moves dev_set_drvdata() after both INIT_WORK() calls in
-amd_sdw_manager_probe() to avoid exposing the driver data before the
-work structs are initialized.
+This commit removes the writel(0x00, ...) to ACP_SW_STATE_CHANGE_STATUS_8TO=
+11
+from amd_sdw_process_wake_event() so the register is only cleared at the end
+of amd_sdw_irq_thread().
 
 > diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_mana=
 ger.c
-> index b3ac32cfdaa17..08790454a9197 100644
+> index 2a4520b851809..429079fd0ab53 100644
 > --- a/drivers/soundwire/amd_manager.c
 > +++ b/drivers/soundwire/amd_manager.c
-> @@ -1254,9 +1254,9 @@ static int amd_sdw_manager_probe(struct platform_de=
-vice *pdev)
->  		sdw_bus_master_delete(&amd_manager->bus);
->  		return ret;
->  	}
-> -	dev_set_drvdata(dev, amd_manager);
->  	INIT_WORK(&amd_manager->amd_sdw_irq_thread, amd_sdw_irq_thread);
->  	INIT_WORK(&amd_manager->amd_sdw_work, amd_sdw_update_slave_status_work);
-> +	dev_set_drvdata(dev, amd_manager);
+> @@ -1093,7 +1093,6 @@ static void amd_sdw_process_wake_event(struct amd_s=
+dw_manager *amd_manager)
+>  	dev_dbg(amd_manager->dev, "SoundWire Wake event reported\n");
+>  	pm_request_resume(amd_manager->dev);
+
+[Severity: High]
+Can the fall-through in amd_sdw_irq_thread() access the bus while the manag=
+er
+is still runtime-suspended or mid-resume?
+
+pm_request_resume() queues amd_resume_runtime() asynchronously on pm_wq and
+returns immediately.  When a wake interrupt coalesces with
+AMD_SDW_PREQ_INTR_STAT or peripheral status bits, amd_sdw_irq_thread() falls
+through before the manager exits clock stop or re-enables ACP_SW_EN:
+
+CPU0 (amd_sdw_irq_thread)         CPU1 (pm_wq)
+amd_sdw_process_wake_event()
+  pm_request_resume()
+amd_sdw_read_and_process_ping_status()
+  amd_sdw_send_cmd_get_resp()     amd_resume_runtime()
+    <-- bus stopped or resetting    amd_init_sdw_manager()
+
+The ping command times out, corrupting amd_manager->status[] with
+SDW_SLAVE_RESERVED (or silently dropping the update after commit "soundwire:
+amd: fix SDW command timeout return value handling").  If peripheral status
+bits are set instead, amd_sdw_work is scheduled immediately and its _no_pm
+transfers and mask writes race with amd_resume_runtime().
+
+Synchronizing the fall-through ping and amd_sdw_work with runtime resume
+would ensure the manager is active before issuing bus transfers.
+
+>  	writel(0x00, amd_manager->acp_mmio + ACP_SW_WAKE_EN(amd_manager->instan=
+ce));
+> -	writel(0x00, amd_manager->mmio + ACP_SW_STATE_CHANGE_STATUS_8TO11);
+>  }
 
 [Severity: Medium]
-Can the compiler or CPU still reorder dev_set_drvdata() ahead of
-INIT_WORK() here?
+Does removing this write prevent losing status bits asserted before the tail
+clear?
 
-With CONFIG_LOCKDEP and CONFIG_DEBUG_OBJECTS_WORK disabled, INIT_WORK()
-initializes work->data, work->entry, and work->func with plain stores,
-and dev_set_drvdata() is also a plain store to dev->driver_data.  Since
-dev and amd_manager do not alias, nothing prevents reordering them.
+amd_sdw_irq_thread() snapshots ACP_SW_STATE_CHANGE_STATUS_8TO11 and
+ACP_SW_STATE_CHANGE_STATUS_0TO7 at entry, runs amd_sdw_process_wake_event()
+and any ping or status handling, and then unconditionally writes 0x00 to bo=
+th
+registers at the tail.
 
-CPU0                              CPU1
-amd_sdw_manager_probe()
-  dev_set_drvdata(dev, ...)
-  (reordered before INIT_WORK)
-                                  acp63_irq_handler()
-                                    mgr =3D dev_get_drvdata(...)
-                                    schedule_work(&mgr->amd_sdw_irq_thread)
-                                      <-- uninitialized work_struct
-  INIT_WORK(...)
+Any status bit asserted by hardware between the entry reads and the tail
+writes, such as after pm_request_resume() re-enables the bus on pm_wq or
+while amd_sdw_read_and_process_ping_status() polls for a response, is never
+captured and is wiped before the next invocation reads the registers.
 
-acp63_irq_handler() in sound/soc/amd/ps/pci-ps.c (and the SOF handlers
-in sound/soc/sof/amd/acp.c) reads dev_get_drvdata() locklessly and
-schedules amd_sdw_irq_thread.  If dev->driver_data is seen first,
-schedule_work() can corrupt workqueue state or hit a NULL func pointer.
-
-The concurrent plain store and load on dev->driver_data is also a data
-race.  Closing this window requires release/acquire ordering (such as
-smp_store_release() paired with smp_load_acquire() or READ_ONCE()) or
-explicit synchronization with the parent IRQ handler.
+Clearing both status registers immediately after reading them (and clearing
+ACP_SW_WAKE_EN before pm_request_resume()) would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217110108.3531=
-886-1-Vijendar.Mukunda@amd.com?part=3D13
+886-1-Vijendar.Mukunda@amd.com?part=3D7
