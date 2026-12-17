@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797499999;
-	b=E6t4NnfNPPjO1QJ+IYf8VZ0wdJhNvR0N11dFiQkDau5kb4MQ6fWNyi2/J8rEAAqlNnQb
-	 mnHZwteZtLJLQTDygMKKwsLWMaHe8oFb6+KCY3es9KBL041Q33B/LVbkVPMVslUA+Pn1f
-	 NGSQd5+5fhVwMxTdnQPkTGtaT+w9rgxx74D0Ay+edg9ISQyP9Szq+RL4kK8aG4RwsC0ei
-	 AATqobt7GHpiJQY+WE9B+1rbTDWA4lJ+R3c+i9ad2vtayCkp/txiax3lEd2hmA2OzpqVa
-	 hPUdUWIWEWotb+h1OFaK7zSBWbwLL4dc4MDPRAShJGo5qr2ApNju9Bs9nsRNoiXi08w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499999;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wq7SqlSLmt1fiUWKdxqECZrsCUYvK3/HFur3ZKz84bM=;
-	b=iz8g6Edcd5903ipstYGkatAtMijwehEVTVUd0bmJKeVezbZ6VPavmRomqwTFH4QPK9Lq
-	 WejOCeL2KOU047TML9nou7aJJ2Nm+kXh9l818o6sSOobkdc1s5Mh2BNwkB8aCEh4nJBbc
-	 fEpqq2MNJ18SWSWXGATm+jhCU9d+82/xBtSqtRQq/0MSMzzj3XEEQKeF7U9j4WWJWfXcZ
-	 1JT4Kgr4et7nDPV/aGmfp27MFTp7opgpexs4rPyQ8ussTr475QzKmRZ4UaoS55mElfZr0
-	 nbOKi4X5/pEPkkB9ACNJirMsfRIEm95Y3hn/apdbgvYk9wZuPV0KDjYo7FijDop0HFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mQIsc5tD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.4
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011004.outbound.protection.outlook.com [52.101.57.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797500007;
+	b=EUzE5USftaqSbuofjPy3CFp754n88blBgKX9HFxw1z3zLZF1HMPcF6h8dHCQqvWWbpW2
+	 StLCuqBA/0HWWQRDLHMrDloZgfYUWuZm5+GZGC1tucBaGJAZPdDvHHt117eRY9CU7anau
+	 naqWis6XXd0CGlLKovpHzPTbVrQ3rD4wZakWaQ9G0CZAHZMOAHLRQs9455F1teivatl3N
+	 lE7KPHNryOxJWkWNpTz3gDhyGup9pRk4NscQ/DwUVCVg+ECiL05wsiUa3iLYDLCI7oRi0
+	 KOttUvOB2CeR+ikSTTxgcr5miDoEV0HeMmizfCKoLGLVCqnCvXT4413FapdxgenpObA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500007;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/hK+jdbk6xEFV0yW+RvsjofRJoRtEoxq+qn25+i6WX0=;
+	b=M++wNPYCzv7uFUG4tle6ydN93P30rj3KBjqVSTV/ji+NYY6lYXXR+mm3m5RPQaKNy8Hj
+	 7QR8MTNXtyqPDb5oR2pnk41hBjgDWPbwNC6Yk7P2HH3AtyNqQsR+BTM6gfUexdljfPF1p
+	 ZUEwvwMLlzsYzZg2CJBQqv5wWd1OvqD3n009NPdEF7bssDEZw6E/gYiAuUpJL1lAQkwY0
+	 6aZGkDA3amRY6Vyd86LngM15TvuPNYUYVQVq79aYe7HL9Tn4THPYS/VAXKJybO2BxZiiK
+	 uxYPedwEZ1M6PL6R3kOTKqHSMDeP+jWnRDG0hHQVrzagO++3YroD5L4hdodNHpgboDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GNIp/Cu9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10974606A32F;
-	Thu, 17 Dec 2026 09:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10974606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B879A606A333;
+	Thu, 17 Dec 2026 09:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mQIsc5tD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=banZ6t9TFi/iLp6+5RszgUXSyCPfJVPSl9+Qx1BqR/9yp3CPZpwpGQYzDszm0Qg7J7x6LCOW0y0hyvAUpkEINC2Sni3M4xc0huicpjQQVJNKLfqOZnSjZp7z3fbNOKU5AOMwwUl3/A5kjjl/TIsfFGxkYKXrx67PZB5a01Krum/M0WPI//aF0GfsmCxBr8vfEPNT6iNfWSz/Ndbfqerc8a0pUAS1T0sJSDcTeoGWGm7fiTw2j6NLdQaB7FoNggOHThDNlhWDz3hPJiOK4Jvmj3urUFJ20qE2sOs1bP7pGYJfOuFi3onhXGWJVcHkE76g3yWs8tDk4XR/mHnv4N1aBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wq7SqlSLmt1fiUWKdxqECZrsCUYvK3/HFur3ZKz84bM=;
- b=LF6e2LXlLduOu4/ZAgIIvFHwCpErbrENBnnizqAP7ujk+B372YjWCHNEYA4RG4jyGSHZZUJEhTu91XbjZsGtJYfsAEctB0J8OGCzldf0zJosOzTR712PyYWmJQwfDx4umaTYlZwdSPMwYH+qQ1ib4Dv1P4Jw29t7kxd0443gQPY/8/VSc9G+l6WFlFVzU5VmIS3nRLkjPWBVlYWJWZlUndgjIRMegUOI569tajtPH0GCvwvHR8MAw9Yx3qbQJumdswPcIUP3PfsSBfR3pjqUld7DuHrhV18YhdM5wSYkPzVdih+p79srlzUdCKfBcznaKTvs7L4QiQ+kb0V/e0u8Yw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wq7SqlSLmt1fiUWKdxqECZrsCUYvK3/HFur3ZKz84bM=;
- b=mQIsc5tD2Oc36xDpivjyzSIp0yA7B/WCmuq2eGpMnJKkIPtIMuDxocCyXh/Bc15I3S3ww+RPasIQsZv+Vx8lQFM3N8pMboeSf5DfPoQ19rv+bx+mLlpnRnzE2NE/FmLneHcFT2O8dn6YuvkdLBaxjK3ef6Cx2G8wIonuPdb6ShoqRE2zmz0FkdzdK4z7B7CcjilmXqLIlzOEywXKmZfLC2ax2qjJ5k01KKlcixeA1BsfOvOmHkRuL3iB1sM/qrWhWg0uDNTTuLj1xf7nJQQIuPBTCrNJ5X6Pv+lQtmIyCEIOnXz7hsQBT0zC+YulUfgQwNB0h/1VILUiEiswduNkoQ==
-Received: from PH7PR17CA0066.namprd17.prod.outlook.com (2603:10b6:510:325::15)
- by CY5PR12MB6528.namprd12.prod.outlook.com (2603:10b6:930:43::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Thu, 17 Dec
- 2026 09:33:14 +0000
-Received: from PH7PEPF00000012.namprd21.prod.outlook.com
- (2603:10b6:510:325:cafe::56) by PH7PR17CA0066.outlook.office365.com
- (2603:10b6:510:325::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 09:33:13 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- PH7PEPF00000012.mail.protection.outlook.com (10.167.243.106) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 09:33:13 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 01:32:48 -0800
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 01:32:48 -0800
-Received: from build-sheetal-noble-20261014.internal (10.127.8.14) by
- mail.nvidia.com (10.129.68.10) with Microsoft SMTP Server id 15.2.2562.58 via
- Frontend Transport; Thu, 17 Dec 2026 01:32:47 -0800
-From: Sheetal <sheetal@nvidia.com>
-To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
-CC: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, "Thierry
- Reding" <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>,
-	Sameer Pujar <spujar@nvidia.com>, Mohan Kumar <mkumard@nvidia.com>,
-	<linux-tegra@vger.kernel.org>, <linux-sound@vger.kernel.org>
-Subject: [PATCH] ASoC: tegra: Avoid resetting an active AMX
-Date: Thu, 17 Dec 2026 09:32:47 +0000
-Message-ID: <20261217093247.3984225-1-sheetal@nvidia.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNIp/Cu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652161F01565;
+	Thu, 17 Dec 2026 09:33:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500007;
+	bh=/hK+jdbk6xEFV0yW+RvsjofRJoRtEoxq+qn25+i6WX0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GNIp/Cu9KAhZTV8aYDQyXbZrHcqVCvIAlwjcnOqUQDRve3LsqHN2lHLK0t0Jx6tU8
+	 djUAsbDSnDH2J2G8DX0QLLh8hvvsvPxq7MYe/nMhQLlddfATHhvs3zg0pdLnXqY+bk
+	 i7KGriCw54Rt3fgSUx11B0lb1bx5NjzdQObXt++MNOnLgNDO0ZjzITHh4ZceXR1tSn
+	 tQ295gR651wupnxSM2D+aC4a114L63sx1O2IQeBM4Af3bk+a6eISX4XKMf9ae+wPCd
+	 QthVm2G3Rxn9pMtlWXIewjBr4o6kuAIdB08HgMg9nQ4RFoq7T/KaHSjBcXY+yNFVbJ
+	 2njkPGCveweIg==
+Message-ID: <sashiko-outbox-274895@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 05/15] ASoC: qcom: sc8280xp: fix the lpass-cpu links
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-5-e7923adc2ccc@linaro.org>
+References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
+ <20261217-topic-sm8650-lpass-cpu-fixes-v2-5-e7923adc2ccc@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -114,64 +61,99 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF00000012:EE_|CY5PR12MB6528:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ce1a262-ddac-4767-b935-08df5c20c5e5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	b4Ix1JpSks4W5s2YFHsEIDaYH83HPeZESWpbZkOS90hmGoeU02yeW0yM/WwXuyzgbXVi0ZRu68C3lzfANb/QOLsExLih1gxJw+GO6JcM969DvOzt3o3VtB1AlDYb+SSuoDzMfNajqNOmPM1V1E3SQPuxHXEkW/xAEyt4Axecx9g0MQvt5yhBVJeyboOZ09PSztyd7Ulequ37Unes5v+Y+IEgNIE2fWLfyxGZq3MBtUrtuyimq209hMTW2Rsjqc3Q7/M5lw8hWbhHpES1KK7051T5peWSOObKNdzqGEzd98u92c0wjdTI1DKQnliH+uR1SiQtDcz1hM6zjDpvU+qD3hWeoS/syJHABOjs1WMHBIzJdPlEJzaVKEUbxFOaZiOKYsL2Axuc+6sdYK/5DhRZ8KfG2sZVDUz/cd/+TJIjmwNlANPXpeqmXUdlFk3b8yBQA0l9xL0oHLt9oKJXOwDIk7zLnLEbxR8+rAFaZWheVabACxT9Oj1RR8wg/Qa87pPXddn55chNp/LVsMKdKoT8ySLoCrvd4LNlluektscYkafQONxwa/z9Ahf77C3o38t2bMGFI1WIuihkBLZvTdFqsIm3kjpZiNZv1JDNbQCzg1VyIiWOsJJToDL1UDyj99By4NAm15meO7SWbyln7vEMGM/Z5H38UMuQDeDZEj1JlrApAcAgyj+VMiJXlg75Mo8FYmn9FU3sfcR+GH+g3/pbOg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	4+DSQnLgiX76AjYfcV0CAwlbqFXTLCqI3RwaXNzgRkW/TQ4BhtttbxJQf18gIaDkseUlqS06YMmnV/QIRE9rWlDg6/MC/oJc+VvY97VQ9OW3+EUUqGZ7bh6+FAUmBKHPOX8s8zdwepw454YciI+BFZ92bs+JqElsV1j3dbwId8E40D/AHgppVJDDQiiy8qlq0/s+bVRUJ4IaRvRv7QuclpeCXWf2TtCt9Ipwd2/pZRMLfzQvC5cf4AMsUBcuZZ+A8snEsfMeje1beDC6FZYDRcBi7ujnr0suxDVxkB0EcJNh3ax1rnvuTE+HBXrNgc0dKtnfcZoec8zbNXNNzg2sAJc766SQmk/ApqQ8Plmqd6AgK/Uo5ML8es3iKD6a3Z4PR57tTXK4MZj0TXuAveBira/0jSVjTKypFOa/eamY4Bc+hhlcWPP66hzO6jDtGLul
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:33:13.7872
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ce1a262-ddac-4767-b935-08df5c20c5e5
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH7PEPF00000012.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6528
+Date: Thu, 17 Dec 2026 09:33:26 +0000
 
-When opening the opposite DPCM direction, the driver polls and resets
-the audio multiplexer (AMX) even if another stream is using it. This
-causes a timeout or disrupts the existing stream.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ASoC: qcom: common: omit qcom,lpass-cpu-apq8016 in lpass-cpu
+  match table
+- [Low] ASoC: qcom: duplicate lpass-cpu detection with hardcoded DT
+  compatible table
+--
 
-Fix this by skipping the startup poll and reset when snd_soc_dai_active()
-is nonzero.
+commit 441042a11fcdcc681d89fbdf7ce1f567dad6924c
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-Fixes: 77f7df346c45 ("ASoC: tegra: Add Tegra210 based AMX driver")
-Signed-off-by: Sheetal <sheetal@nvidia.com>
----
- sound/soc/tegra/tegra210_amx.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ASoC: qcom: sc8280xp: fix the lpass-cpu links handling
 
-diff --git a/sound/soc/tegra/tegra210_amx.c b/sound/soc/tegra/tegra210_amx.c
-index a549995896ff..7ed23991a91b 100644
---- a/sound/soc/tegra/tegra210_amx.c
-+++ b/sound/soc/tegra/tegra210_amx.c
-@@ -103,6 +103,13 @@ static int tegra210_amx_startup(struct snd_pcm_substream *substream,
- 	unsigned int val;
- 	int err;
- 
-+	/*
-+	 * The AMX may already be active if another stream is running and in
-+	 * this case there is no need to reset it again.
-+	 */
-+	if (snd_soc_dai_active(dai))
-+		return 0;
-+
- 	/* Ensure if AMX is disabled */
- 	err = regmap_read_poll_timeout(amx->regmap, TEGRA210_AMX_STATUS, val,
- 				       !(val & 0x1), 10, 10000);
+This commit adds qcom_snd_is_lpass_cpu_dai_link() to match the CPU DAI
+node compatible against known lpass-cpu compatibles, and uses it in
+sc8280xp_add_be_ops() to attach the lpass-cpu callbacks before the DSP
+backend condition.
+
+> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+> index aafe12981cced..5d1cfb195dd0a 100644
+> --- a/sound/soc/qcom/common.c
+> +++ b/sound/soc/qcom/common.c
+
+[ ... ]
+
+> @@ -366,6 +367,26 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_snd_parse_of);
+> =20
+> +/*
+> + * Match the lpass-cpu cpu dai node compatible instead of looking up the
+> + * lpass-cpu component, which can be unregistered at any time, to keep
+> + * the result stable for the card lifetime.
+> + */
+> +static const struct of_device_id qcom_snd_lpass_cpu_of_match[] __maybe_u=
+nused =3D {
+> +	{ .compatible =3D "qcom,lpass-cpu" },
+> +	{ .compatible =3D "qcom,apq8016-lpass-cpu" },
+> +	{ .compatible =3D "qcom,sc7180-lpass-cpu" },
+> +	{ .compatible =3D "qcom,sc7280-lpass-cpu" },
+> +	{ .compatible =3D "qcom,sm8650-lpass-cpu" },
+> +	{}
+> +};
+
+[Severity: Low]
+Should qcom_snd_lpass_cpu_of_match[] also include "qcom,lpass-cpu-apq8016"?
+
+lpass-apq8016.c still binds on that deprecated compatible in
+apq8016_lpass_cpu_device_id[] and probes through
+asoc_qcom_lpass_cpu_platform_probe().  Omitting it makes
+qcom_snd_is_lpass_cpu_dai_link() return false on legacy APQ8016 DTBs,
+disagreeing with qcom_snd_is_lpass_cpu_link().
+
+[ ... ]
+
+> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+> index 2fdde4d2da37f..5287c0d57c2d8 100644
+> --- a/sound/soc/qcom/sc8280xp.c
+> +++ b/sound/soc/qcom/sc8280xp.c
+> @@ -676,6 +676,18 @@ static void sc8280xp_add_be_ops(struct snd_soc_card =
+*card)
+>  	int i;
+> =20
+>  	for_each_card_prelinks(card, i, link) {
+> +		/*
+> +		 * lpass-cpu links are plain CPU <-> codec links like the
+> +		 * Shikra QAIF ones, but their cpu dai ids overlap with the
+> +		 * DSP ones.
+> +		 */
+> +		if (qcom_snd_is_lpass_cpu_dai_link(link)) {
+> +			link->init =3D sc8280xp_lpass_snd_init;
+> +			link->exit =3D sc8280xp_lpass_snd_exit;
+> +			link->ops =3D &sc8280xp_lpass_ops;
+> +			continue;
+> +		}
+
+[Severity: Low]
+Is a second exported helper with a hardcoded compatible table needed here,
+when commit "ASoC: qcom: identify lpass-cpu links by their cpu dai
+component" already introduced qcom_snd_is_lpass_cpu_link()?
+
+Maintaining a separate compatible list in common.c means any omitted or
+future lpass-cpu compatible silently falls through to the DSP callbacks
+with overlapping DAI IDs.  In sc8280xp.c, sc8280xp_lpass_ops and
+sc8280xp_be_ops only differ in .hw_params, and ASoC only invokes
+be_hw_params_fixup for DPCM backends (link->no_pcm =3D=3D 1).
+
+Could sc8280xp_snd_init(), sc8280xp_snd_exit(), and
+sc8280xp_snd_hw_params() dispatch via qcom_snd_is_lpass_cpu_link(rtd)
+instead, avoiding the compatible table and the new exported symbol?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
+50-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org?part=3D5
