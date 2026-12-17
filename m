@@ -1,67 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516927;
-	b=f7B4QRE/+xBxeghQlxQga9sP60GvXGtAhffHbyrTzkASZf3y1KpBRjp8vtW735tYnevC
-	 li5GfW1Zacts4td8lFx5JgvsOEawHysjWdyhkm3zW+dNo844AigwaJyTWvCuGmwoOsuii
-	 6h1FBF2dah/eaxgJrH08E4i/DmRW23b0+rDlUkVaVRJtmoBA7yZD2jKh2OSFrtoq9Jm/Y
-	 kH6R3kkUJeGwB6WOVt2A5nY8EOkXwlSukMG7ktQY1jN1hu3ZfsFn/seVzBT+vUCZhu/By
-	 MnnweDlGpupB8QHnYpjXZEYJ+LlPAut99qAYpEUd78EnpHXNs/dOxsu80Mc6koCy32w==
+	t=1797517809;
+	b=cWqO+PMNyEC+ucqj2vI5sdhh+awA7/gZSErzJsA6PicWAGBAaAfDXvlmPmbOxWkHi7Fu
+	 t7cP/QuWcnfLi/HESFY6VQPy06B6DWnGac7wmq7wITUCYtLtQkM4PFu54I+XU3A82LJLG
+	 kzx4Y6X0iHVS+jcdQQRT4LeimS5RXuTX8AhFQjmEcG1ZlJtseOpRNPoHu5Hs3e5yW3bVd
+	 ctBv15CWWCeh6ypy488ieJlW/O5KoIBGXA+/kotuAl+pa9whMWa2UZiN24mnV+GMDnkAs
+	 KqBkYyE3Fi1/fzb+nBrRqrMZxMHa+KuXBlTr3kAtSBdKpu4mQh1fZxV8UdMi54HklxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517809;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d/uzZ6PRPoHMbZMfaXBc6zJroUVr0xMGVTPFOTVSw0w=;
-	b=JBhwWmYhakE/xLiFhpsmz8GwB07419MxnFnN2OIXd5OKNp+1Crkq6GRvEFvqF9D2USxH
-	 8TVCiZRACKnyexwmFnoWGKpCt4Z5Fq2RIJZ92HLd5hmXoyULvPsD2p4qrzhW24eWRZbVt
-	 mSpSJmPip3B3Lpciakw1UPp1aAsL+f9DYvMcpuMMHHX/Bcq27MMQlfU6cnEI0GbX2Qk9J
-	 L/Yr7YwJ0sUn1opi2P3NIP/46V0dV2dc7sKUJvl7si0OTYHZRTyFJq5tAMCLtRB9ocGGd
-	 8ArSlwru/f+OrX1K6Gom43GohZfl4KROCI/C+/CiC1UItA7EnJ/22bu2CdjVy9Lj6pg==
+	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
+	b=2TYoTwWT+T1BDu/v8xoJGWxvbeQPjscnkMcg+W1qzUNx6MECENJUsOs/8gy19cClq/uj
+	 IAf5ebH6YH2XvWarJW9tgqsHLsCKaFBm1jBEHVP9M9W/ER+1ifn7CZwQ0NPF9cS2afWrN
+	 M6gmLl6xiLh1wHWF6gsQXEdQW1mzefQZiO7R5lvP8JZ/GsZKYh6eHfHGjjLRINt3wRowU
+	 Y/Yl//CF669Bh/r/GQablixZtQjJYbeZRx6tst//kuUqJXEB/d7hFfMoy7J7Uo2kQY++c
+	 fZWoPp7p4UxYK+yB+gIt66aBtBH84Z1KOB7ryd5yGfZkoz6aXM6R6c4CIktiFeyX/NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rb0veMu6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CdVin/NR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A6D606A31D;
-	Thu, 17 Dec 2026 14:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5078C606A338;
+	Thu, 17 Dec 2026 14:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rb0veMu6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CA31F01564;
-	Thu, 17 Dec 2026 14:15:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516926;
-	bh=d/uzZ6PRPoHMbZMfaXBc6zJroUVr0xMGVTPFOTVSw0w=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CdVin/NR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B9D1F0156B;
+	Thu, 17 Dec 2026 14:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797517808;
+	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rb0veMu6Dagqf8wEKNaGOjb7sjNwwuArLakPKOJaACYaz3H42elhBWwZzMtTyZIDS
-	 qcYQ6Zfn4SAHC6eBA26uulMRxVAtrn9bDcU5rk2AxuaOMof49KNbQTIUUT7c4lnpvd
-	 mHOjtqovuRMCDByrUCzqujOR51dJj+nIwJdB2IfmyOQhx+RJnFIk8FkbV3khLWJ5DQ
-	 qOEo7xUjcB6+LjrOMy8WyGifsLB3zOkWSelkAHRyhAn+sljAL3uxLJ7e64QA1Os9zG
-	 v/D/tRUnK3PaHfivQbmunKXCyYweVqHTRgdo0t4MhyocLAFCJhclUr55xBvXVY7B28
-	 z+pbv9owtRu9w==
-Date: Thu, 17 Dec 2026 08:15:25 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org, Konrad Dybcio <konradybcio@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	William <william@mantly.vip>, linux-arm-msm@vger.kernel.org,
-	linux-doc@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
-	alsa-devel@alsa-project.org,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>, Jonathan Corbet <corbet@lwn.net>,
-	Mark Brown <broonie@kernel.org>, Takashi Iwai <tiwai@suse.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v6 06/25] ASoC: dt-bindings: qcom,wsa883x: allow one
- sound DAI cell
-Message-ID: <179751692501.3796708.6961898604961400160.robh@kernel.org>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-7-srinivas.kandagatla@oss.qualcomm.com>
+	b=CdVin/NRWAX1Fut/OwJtdKHy3hVUK3P+RTMeD03w/pNO/EEthBiw2B67RwWHordyE
+	 BHUI023wZjtOduAx3TKx6o7mLKSp/eU3EcH08acYp6R7rTCjGbm9GEZhYGjk6KG5EF
+	 z3BPwJ6djekI6MD9xmdrzC69LVgVmuJPhTfPWvds=
+Date: Thu, 17 Dec 2026 15:13:24 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <2026121707-cotton-shopping-d28e@gregkh>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
+ <20261217114236.GR32164@unreal>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -73,19 +83,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216080323.19893-7-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261217114236.GR32164@unreal>
 
-
-On Wed, 16 Dec 2026 08:03:04 +0000, Srinivas Kandagatla wrote:
-> Mirror the wsa8840 binding: boards that wire up the VI sense capture
-> DAI must address playback and capture separately, so permit
-> #sound-dai-cells = 1.
+On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
+> On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > 
+> > > Manual attachment can race normal probing and removal, releasing another
+> > > probe's resources. Callers cannot always acquire the device mutex under
+> > > subsystem locks.
+> > > 
+> > > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > > attachment, removal and deletion. Trylock it to reject competing
+> > > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > > private-state access after registration failure.
+> > > 
+> > > This compatibility API must not be used in any new code: it prevents use
+> > > of the device trust authorization infrastructure. New code must use
+> > > device_driver_attach().
+> > 
+> > I'm loath to add a compat function that will end up being used in
+> > places, as we will get new users and we should not have multiple ways of
+> > doing the same thing.  Why not just move all existing users of this to
+> > device_driver_attach() instead, preventing the need for this at all?
 > 
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,wsa883x.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+> I tried that approach, moving to a generic, common interface, in v1, but
+> the maintainers responsible for the code objected.
 > 
+> My proposal to change the input:serio code:
+> https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+> And the response:
+> https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+> 
+> My proposal to change the PHY code:
+> https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+> And the response:
+> https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+> 
+> I'm not in a position to overrule their decision, but I'm happy to proceed :).
+> If you ask me to use a single interface, device_driver_attach(), and
+> convert them, I will do so. However, I need to know that someone will merge
+> the changes.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Ok, the maintainers are right there, those are "tricky" things.
 
+So, for your "compat" api, mark it as such, only export it under a
+namespace that is horrid (i.e.
+"DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
+or something like that, and then I'll be glad to consider it :)
+
+thanks,
+
+greg k-h
