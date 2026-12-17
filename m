@@ -1,56 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526216;
-	b=IWEU9ujIvkvMpsXI5VSUO7WXwIZFud+9oeyXXkNOvXNjs1fpHqjJ5ug/4k/NIDVKR6aF
-	 MDePRZ8G1BatwE7suK/FQZWQk2UtLDTA9VyyVdemjvtoALJ1F/7M1gKUd6ZQfgRDTBFmG
-	 3LVYihIzSTmHmiXBI03K9UEo1CPsUJ19sDpjWM1RdPe+atCLyiMIaTNeSsknbGXZcWzky
-	 PRNMtImnfHafah07eUiNl+G9fUzvwDJsDsjFzxIws5FWV5X2oPqzCNGCAg7OnXdTpxVaj
-	 EfHfSXmr46MdUDFvnfBO6nruE3CzeB+7t9AQ3nNVHcZLtaLoEX0/F56cvnl4nJBFgqw==
+	t=1797527967;
+	b=xTv8jLWQUDvxLrkupVuRbsk/1kSC0dTci0RNeKEbv5fjBOozknrHDK6mpfPXGzUAAVlY
+	 In4k0qPjJxjtzlY+iCqx4OF8KgEatpteuMyHsk9MLjv+c+lLy6xhUTZLrHPaAc5KgyTTz
+	 DF4f2YN2fBGDnQk+NV4DoDjmiSRXkLcz9Kkk07qh5fF0PDR/OM/GKsmpTGpTEFo/iA2Sy
+	 jil93a2up8wF+Yf6r00IX/rE+qAW0nho96jMN78lcRcTBx232B3l+uyyLq2j+xKbnHe0w
+	 UsCUpHI/Lw9mOOXXe6rwvnfFfNH0dD439i/Y1qX0Sffm2v/QVjO+hKyiFc8H8TOLvrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526216;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=leYljRqlgiHGhgRx0gPNhm1DhbuJVqSRQvgGEuq4gx0=;
-	b=412ZywRvpjNbc6ZjKqYJ3udNzsGp2XhuiX0TGjssr5FJgcKJue5nPOs2jqq7iw8tP5Y2
-	 6d+jLDhIcMRKQZspnKD37q9VwgW5nlcS4q3R3AWZWAUiIgakCrSMOU4Nf9Wr8OHxXpeEX
-	 GRIKCbYKgWCA6tjG58C1lXCR/mRlnNJ0Q1ysAvZGpdOZ7nxgU2ltYfazATMBnpQwy4/tu
-	 qg7f9hwVLJraYWYR9+FzXXgLgFxkg/gW3j5WC7dZbzUEreaPgQMoOOufVdcfeKth12rYl
-	 RgSRwsMs1wRC5RwkAEt/jU+QyB772GPnrrvCKHQBcYzhpnQCz1e+/2ydOJUhaUK1quw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527967;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=8iD2DBaLijOjaPO6ccBuB2sfeZ8Qz4MR9uE/KQUaHFc=;
+	b=p0EkPmcgMevGj9OpS37F65R3IamMyiTzapEymIUKCYd8SWukDpO973FKJ4zipfzrYT8X
+	 XruzhOyivsVCaY2bJLomq0y/qyyHKaAWYwQH1X/7XPTlibYXBPrsIpE9PYOmyhj99HNsY
+	 H4/Jv8Oh/nkWxn2l0AszbOS421l43236609tUf42fL6ntGx9TnkKQs6WP+r2pcJ2/q5vv
+	 qDeexe+BRUzORJ+hrkqjWLQo9jEFj7loUXbBSCl1tnRzq06zraeFlqJGpJuXKqj3YcdUS
+	 f7mH9+sKS07U/nKw6EmN9oXwreb86+4KTuXLLk1dAMqhwAR3hxbyJ1NAhsqUcjZQJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bq/HHlaV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFUERT8G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4752F606A331
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 16:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0F3606A31D;
+	Thu, 17 Dec 2026 17:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bq/HHlaV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6E1F000D9;
-	Thu, 17 Dec 2026 16:50:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFUERT8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EBF1F000D9;
+	Thu, 17 Dec 2026 17:19:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526215;
-	bh=leYljRqlgiHGhgRx0gPNhm1DhbuJVqSRQvgGEuq4gx0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bq/HHlaVvA1ov3LxrnjCKeV7koezNB2HMaM8NrHNnCLm9P0b1flZDnoeOqNQOrcOK
-	 ARmghQfuaammDqrZeYSy8mQ6+1RAXD6x3R5H6DClMqIRVLQ49VuhgWge6lFxJ5Mi7b
-	 zyKM1E4tGYNcP5zzzLVARU7hQm4CnGvvuf8ZG2eWHpEeEtgwZEZgMkVamYJ5E5qJTI
-	 fx9iMlj+kU4INiNNg9HKyzYpeRfxrjy8BKm/UqpO401RWwLm5hriqpEJWJTc6jSDxM
-	 skGzgcSvK3t2uUCZMw1IOX+l+V2MerEJiPdFqa4fwSIByJvDSq17Qw9S6tnh8suWhU
-	 J9ipqmmtawOag==
-Message-ID: <sashiko-outbox-275697@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: simple-card-utils: Fix use-after-free of
- c2c_params on re-bind
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Fitzgerald" <rf@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217163525.2581664-1-rf@opensource.cirrus.com>
-References: <20261217163525.2581664-1-rf@opensource.cirrus.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797527967;
+	bh=8iD2DBaLijOjaPO6ccBuB2sfeZ8Qz4MR9uE/KQUaHFc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=kFUERT8GjXR2m9KNxE7pSxzQy0QI8iWIqqR33WxCUQOABgNddEMZJRcA6F9rAxWUA
+	 e2qVFkDGimae4svpOspAOJDDwNsWYVZpjDQRUuo6wszg34D6GQ+6cur0x3EkVF+ypN
+	 2DWQ7/nCxQHDrkuVJHuFdTyjag9vXKYAFDjXBfUtXCGJgN6TQPVbykGAf0sdm8hIKQ
+	 BvHhpaLcF/TB0oE8i8j/8KCTcWZs5vJdWKOJqNhvA4KqQj19rWN9A9mFjkAmfWQMKH
+	 yXQzADqFpJ90Gw9WIjDf7QrOgTvBTrLuMcmrgaQerYPr5snSVsZ1kLWVq2HLl+Am2U
+	 OA7c/SKwyyOAw==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 893973896118;
+	Thu, 17 Dec 2026 17:19:22 +0000 (GMT)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,91 +52,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:50:15 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] ASoC: hdmi-codec: use the parameters of the backend
+ in prepare()
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Maxime Ripard <mripard@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20261215-hdmi-codec-rate-v2-1-6c007e728bbb@oss.qualcomm.com>
+References: <20261215-hdmi-codec-rate-v2-1-6c007e728bbb@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 17:19:17 +0000
+Message-Id: <179752795774.285774.1835066336329076921.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=767; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=iaGz/CQWEUJTaxbbEPRsPoDGNg49qNwp7Pe4VhhE1r4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJVJKffe7oyJdV2s4lPyM5fV7csbTu0Z1fQEU/1Oc7a5
+ zo1tGOOd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAie+UY/hn9bFno+SYw4sKN
+ UO+ESsZ7wcd3SH9wzO6QkHrsGany2JThf+R67o5akwUXxBc+6Eo0Xdg5d3WhIRv/v4B1Bv0aVdH
+ XuQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: simple-card-utils: devm alloc on card_dev races with
-  unbind teardown
---
+> Qualcomm DB820c plays everything but 48 kHz at a wrong speed over HDMI:
+> 32 kHz streams at 21.3 kHz, and 96 kHz streams at 192 kHz. The ADSP
+> converts all streams to the 48 kHz of the backend, but the HDMI
+> controller gets set up for the rate of the frontend.
 
-commit 0e558903f10364f5287b88b3cb2b67911d5e3fc1
-Author: Richard Fitzgerald <rf@opensource.cirrus.com>
+>  
+> +	/* A DPCM backend shares the runtime of its frontend */
+> +	if (rtd->dai_link->no_pcm) {
+> +		params = &rtd->dpcm[substream->stream].hw_params;
 
-ASoC: simple-card-utils: Fix use-after-free of c2c_params on re-bind
+dpcm_be_dai_hw_params() overwrites this before it checks
+snd_soc_dpcm_can_be_params() so if we are already playing one stream and
+a second one starts with a different configuraiton we'll take the
+configuration from the second one when stopping and starting the first
+stream.  DPCM is messy :/
 
-This commit changes simple_init_for_codec2codec() to allocate c2c_params
-with devm_kzalloc_obj() against the card device instead of rtd->dev so that
-the memory is not freed while dai_link->c2c_params still references it acro=
-ss
-a card unbind and rebind.
-
-> diff --git a/sound/soc/generic/simple-card-utils.c b/sound/soc/generic/si=
-mple-card-utils.c
-> index 2316ab3e79f18..17ef467039a72 100644
-> --- a/sound/soc/generic/simple-card-utils.c
-> +++ b/sound/soc/generic/simple-card-utils.c
-> @@ -642,6 +642,7 @@ static int simple_init_for_codec2codec(struct simple_=
-util_priv *priv,
->  				       struct simple_dai_props *dai_props)
->  {
->  	struct snd_soc_dai_link *dai_link =3D rtd->dai_link;
-> +	struct device *card_dev =3D simple_priv_to_dev(priv);
->  	struct snd_soc_component *component;
->  	struct snd_soc_pcm_stream *c2c_params;
->  	struct snd_pcm_hardware hw;
-> @@ -673,8 +674,15 @@ static int simple_init_for_codec2codec(struct simple=
-_util_priv *priv,
->  		goto end;
->  	}
-> =20
-> +	/*
-> +	 * The dai_link is devm allocated against card_dev: see simple_util_ini=
-t_priv().
-> +	 * Memory it points to must also be allocated against card_dev so it
-> +	 * isn't freed while the dai_link is still pointing at it.
-> +	 * During a card rebind rtd->dev can be removed but the card and
-> +	 * dai_link memory is preserved.
-> +	 */
->  	ret =3D -ENOMEM;
-> -	c2c_params =3D devm_kzalloc_obj(rtd->dev, *c2c_params);
-> +	c2c_params =3D devm_kzalloc_obj(card_dev, *c2c_params);
->  	if (!c2c_params)
->  		goto end;
-
-[Severity: Low]
-Can allocating c2c_params on card_dev race with driver unbind and leak the
-devres entry?
-
-If the initial probe defers in snd_soc_card_bind(), the card is placed on
-unbound_list_head with dai_link->c2c_params still NULL and
-devm_snd_soc_card_bind_release() registered on card_dev.  Unbinding card_dev
-concurrently with snd_soc_component_register() can then interleave as:
-
-CPU0                                CPU1
-snd_soc_component_register()        __device_release_driver()
-  mutex_lock(&client_mutex)           simple_util_remove()
-                                      devres_release_all(card_dev)
-                                        remove_nodes() /* drains list */
-                                        release_nodes()
-                                          snd_soc_unregister_card()
-                                            mutex_lock(&client_mutex)
-  snd_soc_card_rebind()
-    ...
-      simple_init_for_codec2codec()
-        devm_kzalloc_obj(card_dev, ...)  <-- added after drain
-  mutex_unlock(&client_mutex)
-                                            /* returns; node leaked */
-
-Because simple_util_remove() does not unregister the card or synchronize wi=
-th
-client_mutex, devres_release_all() drains card_dev->devres_head once before
-blocking on client_mutex inside snd_soc_unregister_card().  When CPU0 drops
-client_mutex, devres_release_all() does not re-drain card_dev->devres_head,
-leaving c2c_params stranded on the unbound device until card_dev is destroy=
-ed
-or bound and unbound again.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217163525.2581=
-664-1-rf@opensource.cirrus.com?part=3D1
+-- 
+Mark Brown <broonie@kernel.org>
