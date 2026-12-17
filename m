@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520641;
-	b=Jd2a+jllvn5eMlY8p9iTcpKrtU0ajx9ch15lnbqUQDTZnOif6Rp1ZP71BtBHYSPvi9L0
-	 e4IfEG/FPfU+tCOrY0iGG5IioEZIHKJb4+xWhLokEJew2Zu8+VuA0/8AgTpGqozqVsi0J
-	 /1M9fPi/WirxHXQ12pXiMvLR3VwXX+h/lWG/6xn5oFRQKK8MJ/qeogrrAnNYgNkb4Itm5
-	 CE8OP2wwuDIiPqUOOBbq7vP22E1SVDsjVN4C1wj3QyR6uPingnsAQacdQjyIw+dtNQpC4
-	 SePpofLRwSIgUt1N/Hrmy8XOkrgO2+47xg/sR3aSHxk2y0hBRNUS08V4d6MTSJ4ivhg==
+	t=1797520656;
+	b=sTFlHcUngO/7jR0+bWEi7GIY8L0FW8yHrgpCZdCOJKa/s6XUPfqYEsNfOqLVu74kPmg2
+	 1cm0+87DEDzuqQr8mjb2UsRLD+q6plzsY8D+1a+6ZSXKb1SgFPsR0WD/MehLloBv20uXt
+	 LcuwqRC/cpqYi9Jhil8t4rfCdEMFyoqLEbaCmt8GCdSlQJ5fBchCZoE+m4KILXqwxYVky
+	 oFXjwSL6Pxka7dzJHLGM6p6fqgMJPOlgF2HtGG4TE5J5P5Ys3nSHUc4a7BeV8RwNF2yVM
+	 QF0IncfgMXqSCy/UxBh48OzAzOiMv3PqmoLZE7JIZ+hGu9uNdzC7DPuOl+XIr+u2e6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520641;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520656;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0QMIcJKiKWCVt671pYfSf9vGkDqgguuCwmvBpJvgP64=;
-	b=zXiH3U/BXj2BSiGq8VAfdgmMCkMODBjHGiTO52oHimolW2a/Gh3M1zNo6/o9f5Y37MDi
-	 xgazzXFNfgX07yOTx1s10ZdMCJNw693eDrNoSO7asJEksJposrRShrHKXHAvPd9agqamI
-	 SY24YTbR8mCzGI+rDRm2yd/1icmKmzamggsvV352aaWjNS39msoFQkEkZK5djoNHb2pkk
-	 2AOlhczwsGqQXAYPMv+FLlX14tdGdauJO/oo4kznVhmVLtEO2jNa3SuDe2JiIQGVms4Nl
-	 TtvSGFvrtIBQyLJpZz90sCB+TG/vGWrLBL5BBvgwAY7xkuMX62ib817GdR5dsu9Hcqg==
+	bh=EP+ox8j/HYXdwdZLy8i8V35gt98mMA2h5RbU5HX8M6M=;
+	b=CeOYx8mKFkYDKMAEdUte1yLn7iONihG8k29EvrirWJzA6k4YdaJwSFMn2fsHE9iWOzyd
+	 RYLGDHbv9oQiUCiotY7ktjmJcxEakb9Ly1vD5gWJ+68SZOOHH5cccL4mFx/M04EPVT6tR
+	 Sr8kkR4CjIaxX5FuL4zEnL+p++04TQ/PTSvAO+O7dtw84sxSvkhzL/5l23KI/QMZEkRyD
+	 1FNK0jS4k/hLK+EbYe1cfr7HZoaqiN9xzBQXSB5N14OJRQZVDVGzIiNeH21inoCPQI3r6
+	 xUv20t0+UCeM6aHPZ4//IwxXvoWv8iQHVOPbRDtRD0WZiGiSxbIdUpVxQNzVzZ9xs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofr1HtGk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyOyHCsT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEFF606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 15:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EAA606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 15:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofr1HtGk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0B31F000D9;
-	Thu, 17 Dec 2026 15:17:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyOyHCsT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321D21F000DA;
+	Thu, 17 Dec 2026 15:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520640;
-	bh=0QMIcJKiKWCVt671pYfSf9vGkDqgguuCwmvBpJvgP64=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ofr1HtGkmMzt6QX2VY/wjgW4QDkhECnZ5XBZX9xaEY17WnBrymUYqJsEgBvV5DPDb
-	 slW812252cEXOXM5vHjMTI0guxU9/dMJqfWETfq7Eu/UaTUdnvTdB0C4TcUNQYGwhV
-	 wp78rOqmcsWR8qkW+pf8iZqchShFaxMGDPYcUNQRb5mGMdrZLvuOdoROqPNzn4eRNx
-	 ygKzOOcybrQSLFoIKQ40gzJOn0grmmMC3IYKg6+cqTeKV7nPZjLBs3FsVAt0+wQaOh
-	 7wFtCinr2oOBkl/1PFXc54vT3ByUwKh9Q3f74m3IcebqWfY1UVoP0VCjPZaQBq181D
-	 aJzArqrRuOGlg==
-Message-ID: <sashiko-outbox-275539@kernel.org>
+	s=k20260515; t=1797520656;
+	bh=EP+ox8j/HYXdwdZLy8i8V35gt98mMA2h5RbU5HX8M6M=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=hyOyHCsTWhahAqC/aY1OcPvKzVx3nkowRBXLA4DS3nVld40gItib8nmIgFhRLUqJF
+	 KJMXPcCHR07Zdy+W7ZxLRs5GezHtSqEjb4yY3KQyUc1sbM3x9yykwnnq02g+rUFxTs
+	 RbzZ19QmWwZtiKZ8mDDCmGRxv4d9ZlUOJAJeG7XwZKfcDaXKxJOUSXdeNMuFqMxU9C
+	 6Y9qbeGJJIQ5iZfcafrvOH5/fN8LsADfnfJsf0azPVUmQI3L9L3wHXY1Mz67MPdbYt
+	 O2tpfTs5gZNAJOp50H2/TfVB5iXkxwiGqhUAJAXUlH0ME04zCL6vw9HWZoPaRCK5fq
+	 83MrP2CIO4ROw==
+Message-ID: <sashiko-outbox-275541@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda: ensure PM runtime autosuspend is enabled on
- rebind
+Subject: Re: [PATCH v2 2/3] ALSA: pcm: Protect sync_ptr ioctls with buffer
+ access gate
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Crofts" <crofts@kernel.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
-References: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
+To: "Lee Jones" <lee@kernel.org>, linux-sound@vger.kernel.org
+In-Reply-To: <20261217145221.2956327-3-lee@kernel.org>
+References: <20261217145221.2956327-1-lee@kernel.org>
+ <20261217145221.2956327-3-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,140 +60,108 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:17:20 +0000
+Date: Thu, 17 Dec 2026 15:17:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ALSA: hda: pm_runtime_use_autosuspend() called before
-  pm_runtime_enable()
-- [Medium] ALSA: hda: lockless bitfield RMW race on
-  codec->use_autosuspend
-- [Medium] ALSA: hda: TOCTOU race on codec->use_autosuspend during
-  rebind
+- [High] ALSA: pcm: TOCTOU window between snd_pcm_hwsync() and buffer
+  gate
+- [Low] ALSA: pcm: Fixes trailer cites fe27fb7f1204 instead of
+  introducing commit
 --
 
-commit fa2beb4031c350276a5cdf58ace881d53a492610
-Author: Joshua Crofts <crofts@kernel.org>
+commit 571487cd451969f96320a559aaa8dd98bc95cac5
+Author: Lee Jones <lee@kernel.org>
 
-ALSA: hda: ensure PM runtime autosuspend is enabled on rebind
+> ALSA: pcm: Protect sync_ptr ioctls with buffer access gate
+>
+> snd_pcm_sync_ptr() and the compat sync_ptr ioctl handlers
+> (snd_pcm_ioctl_sync_ptr_compat(), snd_pcm_ioctl_sync_ptr_x32(), and
+> snd_pcm_ioctl_sync_ptr_buggy()) invoke pcm_lib_apply_appl_ptr() (which
+> calls the driver's ack callback) and snd_pcm_dma_buffer_sync() without
+> acquiring the PCM buffer access gate via SND_PCM_BUFFER_ACQUIRE().
+>
+> For non-atomic PCM streams, a concurrent SNDRV_PCM_IOCTL_SYNC_PTR
+> ioctl can therefore enter the driver's ack callback or sync DMA
+> buffers while hw_params, hw_free, or prepare holds the exclusive
+> buffer access lock and is freeing or reallocating buffer resources.
+>
+> Acquire the PCM buffer access gate with SND_PCM_BUFFER_ACQUIRE()
+> across the stream lock and DMA sync sections of snd_pcm_sync_ptr() and
+> all three compat sync_ptr ioctl handlers, returning -EBUSY if an
+> exclusive buffer operation is in progress.
+>
+> Fixes: fe27fb7f1204 ("ALSA: pcm: Cover buffer access gate in all read/wri=
+te ioctls")
+> Closes: https://sashiko.dev/#/bug/linux-4d94b7ef-669d-4c8d-b8c0-6906a149d=
+5a0
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-This commit tracks whether PM runtime autosuspend was enabled via
-snd_hda_codec_set_power_save() in a new codec->use_autosuspend flag and
-restores pm_runtime_use_autosuspend() in snd_hda_codec_register() so
-autosuspend survives codec driver unbind and rebind.
+[Severity: Low]
+Is fe27fb7f1204 ("ALSA: pcm: Cover buffer access gate in all read/write
+ioctls") the right Fixes: target?  That commit only touched read/write
+ioctls, so citing it will omit older vulnerable stable trees.
 
-> diff --git a/include/sound/hda_codec.h b/include/sound/hda_codec.h
-> index c7f29ad64e02c..1a609683950cd 100644
-> --- a/include/sound/hda_codec.h
-> +++ b/include/sound/hda_codec.h
-> @@ -253,6 +253,7 @@ struct hda_codec {
->  	unsigned int dump_coef:1; /* dump processing coefs in codec proc file */
->  	unsigned int power_save_node:1; /* advanced PM for each widget */
->  	unsigned int auto_runtime_pm:1; /* enable automatic codec runtime pm */
-> +	unsigned int use_autosuspend:1; /* restore autosuspend on rebind */
->  	unsigned int force_pin_prefix:1; /* Add location prefix */
->  	unsigned int link_down_at_suspend:1; /* link down at runtime suspend */
->  	unsigned int relaxed_resume:1;	/* don't resume forcibly for jack */
+Commit a25684a95646 ("ALSA: memalloc: Support for non-contiguous page
+allocation") introduced the unprotected snd_pcm_dma_buffer_sync() calls
+in the sync_ptr handlers, and 9027c4639ef1 ("ALSA: pcm: Call ack()
+whenever appl_ptr is updated") introduced the ack() call in
+snd_pcm_sync_ptr().
 
-[Severity: Medium]
-Can lockless writes to codec->use_autosuspend corrupt neighboring bitfields
-in struct hda_codec?
+[ ... ]
 
-Writing /sys/module/snd_hda_intel/parameters/power_save reaches
-snd_hda_codec_set_power_save() via param_set_xint() holding only
-card_list_lock, while runtime suspend/resume and HDMI notifications update
-other flags in the same 32-bit bitfield word (such as pins_shutup,
-forced_resume, and acomp_requested_resume) without that lock:
-
-CPU0                              CPU1
-param_set_xint()
-  ...
-    snd_hda_codec_set_power_save()
-                                  hda_codec_runtime_suspend()
-      codec->use_autosuspend =3D 1    snd_hda_shutup_pins()
-                                      codec->pins_shutup =3D 1 <-- data race
-
-Concurrent read-modify-write updates on the shared bitfield word can
-silently lose changes to use_autosuspend or neighboring flags such as
-pins_shutup.  Making use_autosuspend a separate bool would avoid tearing
-neighboring bitfields.
-
-> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-> index e367cc1c6e78f..296e923fa34ff 100644
-> --- a/sound/hda/common/codec.c
-> +++ b/sound/hda/common/codec.c
-> @@ -818,6 +818,10 @@ void snd_hda_codec_register(struct hda_codec *codec)
->  		return;
->  	if (device_is_registered(hda_codec_dev(codec))) {
->  		snd_hda_codec_display_power(codec, true);
-> +
-> +		if (codec->use_autosuspend)
-> +			pm_runtime_use_autosuspend(hda_codec_dev(codec));
-> +
->  		pm_runtime_enable(hda_codec_dev(codec));
->  		/* it was powered up in snd_hda_codec_new(), now all done */
->  		snd_hda_power_down(codec);
-
-[Severity: Medium]
-Does calling pm_runtime_use_autosuspend() before pm_runtime_enable() leave
-runtime_status stuck at RPM_SUSPENDED when autosuspend_delay is negative?
-
-If userspace writes a negative value to power/autosuspend_delay_ms and then
-unbinds and rebinds the codec driver, pm_runtime_reinit() sets
-runtime_status to RPM_SUSPENDED and clears use_autosuspend while keeping
-the negative autosuspend_delay.  On rebind, pm_runtime_use_autosuspend()
-enters update_autosuspend(), increments usage_count, and calls
-rpm_resume(dev, 0), which fails with -EACCES because disable_depth is still
-non-zero and the error is ignored.
-
-After pm_runtime_enable() and snd_hda_power_down(), the codec remains active
-in D0 with usage_count =3D=3D 1 while runtime_status stays RPM_SUSPENDED, so
-hda_codec_pm_prepare() treats it as suspended and skips system suspend via
-direct-complete.  Moving pm_runtime_use_autosuspend() after
-pm_runtime_enable() (and still before snd_hda_power_down()) lets
-rpm_resume() succeed.
-
-> @@ -3447,12 +3451,14 @@ void snd_hda_codec_set_power_save(struct hda_code=
-c *codec, int delay)
->  		delay =3D 3000;
-> =20
->  	if (delay > 0) {
-> +		codec->use_autosuspend =3D 1;
->  		pm_runtime_set_autosuspend_delay(dev, delay);
->  		pm_runtime_use_autosuspend(dev);
->  		pm_runtime_allow(dev);
->  		if (!pm_runtime_suspended(dev))
->  			pm_runtime_mark_last_busy(dev);
->  	} else {
-> +		codec->use_autosuspend =3D 0;
->  		pm_runtime_dont_use_autosuspend(dev);
->  		pm_runtime_forbid(dev);
+> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> index 270088628a998..203b1fff2e1e6 100644
+> --- a/sound/core/pcm_native.c
+> +++ b/sound/core/pcm_native.c
+> @@ -3282,6 +3282,10 @@ static int snd_pcm_sync_ptr(struct snd_pcm_substre=
+am *substream,
+>  		if (err < 0)
+>  			return err;
 >  	}
+> +	/* Keep the DMA buffer alive through ack and sync below. */
+> +	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
+> +	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
+> +		return -EBUSY;
+>  	scoped_guard(pcm_stream_lock_irq, substream) {
+>  		if (!(sflags & SNDRV_PCM_SYNC_PTR_APPL)) {
+>  			err =3D pcm_lib_apply_appl_ptr(substream, scontrol.appl_ptr);
 
-[Severity: Medium]
-Can snd_hda_codec_set_power_save(codec, 0) race with
-snd_hda_codec_register() and leave autosuspend enabled after power_save is
-turned off?
+[Severity: High]
+Can a concurrent snd_pcm_hw_free() run in the gap between
+snd_pcm_hwsync() and SND_PCM_BUFFER_ACQUIRE() when
+SNDRV_PCM_SYNC_PTR_HWSYNC is set?
 
-During codec rebind, hda_codec_driver_probe() calls snd_hda_codec_register()
-under device_lock(dev), while a concurrent write of 0 to the power_save
-module parameter runs snd_hda_codec_set_power_save(codec, 0) under
-card_list_lock only:
+snd_pcm_hwsync() delegates to snd_pcm_delay(), which releases
+runtime->buffer_accessing back to 0 on return:
 
-CPU0                              CPU1
-hda_codec_driver_probe()
-  snd_hda_codec_register()
-    if (codec->use_autosuspend)
-                                  param_set_xint()
-                                    snd_hda_codec_set_power_save(codec, 0)
-                                      codec->use_autosuspend =3D 0
-                                      pm_runtime_dont_use_autosuspend(dev)
-    pm_runtime_use_autosuspend()  <-- re-enables autosuspend
+CPU0                                  CPU1
+snd_pcm_sync_ptr()
+  snd_pcm_hwsync()
+    snd_pcm_delay()
+      SND_PCM_BUFFER_ACQUIRE()
+      do_pcm_hwsync()  // state ok
+      // drops buffer_accessing to 0
+                                      snd_pcm_hw_free()
+                                        snd_pcm_buffer_access_lock()
+                                        // frees buffer, state =3D OPEN
+                                        snd_pcm_buffer_access_unlock()
+  SND_PCM_BUFFER_ACQUIRE()
+  pcm_lib_apply_appl_ptr()
+    substream->ops->ack()  <-- runs on freed/OPEN stream
 
-This leaves dev->power.use_autosuspend set even though codec->use_autosuspe=
-nd
-is 0 and power_save was disabled.
+Because pcm_lib_apply_appl_ptr() does not recheck the stream state,
+substream->ops->ack() can then run on a freed or SNDRV_PCM_STATE_OPEN
+stream, causing a NULL pointer dereference or out-of-bounds access in
+drivers such as cs46xx or virtio-snd.
+
+Since snd_pcm_buffer_access_get() uses atomic_inc_unless_negative()
+and is reentrant for readers, moving SND_PCM_BUFFER_ACQUIRE() before
+the SNDRV_PCM_SYNC_PTR_HWSYNC check closes this window.  The same gap
+exists in snd_pcm_ioctl_sync_ptr_compat(),
+snd_pcm_ioctl_sync_ptr_x32(), and snd_pcm_ioctl_sync_ptr_buggy().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-sound-auto=
-suspend-fix-v1-1-b1ff6cbdc36e@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145221.2956=
+327-1-lee@kernel.org?part=3D2
