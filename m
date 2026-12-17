@@ -1,111 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496628;
-	b=Ca+xDxaBcOtCmCV46Mctn+QBsstfx+Xr49tJ47AZlO3SOfLu1kjdAzcd7fa0cAs0VIo/
-	 Yn9vXZ3RExmzSM5zkF3h445L0wH2zqRdgwW6TTDGCWlhol0sgH3OIVz0bA/94bYSLWsM1
-	 TQdBV2OaHVeYuXD2QCaD34zieeBd3aP8AQ9JGBFaWTMbZ6GCCFDZ1/hCGCDyjOojOvDbp
-	 4ibS4g/tzX56jxS5kPpgqoJjcbwcOOPdDN6B9Hp2SJws2HAOUWthTnQUQTCUcW6FQMxlF
-	 2gk0jkkXgwhLfp6SrS9Y/1jQhkYxQ9BYfLptVYkSYi3wrgwyPNOI8xIOg/FzsY1gS9Q==
+	t=1797496723;
+	b=SP3tFOHOla5FhA5OwKK+xa8xBQBGGztpOVEI3GoeqI5Rfs1NaTEJ25chG/YSpo+xl3JX
+	 JTUXJkKDJAtvSLSYVwCQEg+Vo8L3wJNPePi9pUDBpyGqj28G+ld3zap9HExI0v/XHVcOE
+	 GujdaYu1eSLSqrQpuRBxPatk5WZOFux52hh7zCRVXJaCELLPcb7CNLBCtPR5aZM126Ote
+	 XwHw/2hAlYxsXArCGtEQu1fj7LB3qze9FstGNH08nqkjtaZj6nyKlcFR4R6pXTUpG50nR
+	 uk8f8kTWHFoXJJ8SYftHpeAb2u2tlrpANBju4CCJt5rP/C5P086IazhLVz4LozNT84g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496723;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
-	b=ltV5szntPSrwqpQlWTkkPc6WWvUiSgrgBl6PvLq5Qv7xbFWhu5n8zTCxxNu12z0vPeXf
-	 S+Q3mqHozZYCvbOriL6ArfZ2OhpIOhjHH5pxU4rSVKNX8w+emzgWObp+/+hnk+vQJl4hg
-	 E4u10ZiIFGEIMdKnbNp/0e0DrtWlKemdiUhIdvMIK/09Dufh5OIxTejzIyHohB+VU+WF2
-	 aFuhlfx/hX47GxASf3DC3KPrJpLvPzIbhu6M3XSxNdo1wjtohLkDQ3i63kWZwEp5X+Dth
-	 OOhicGGawGGQyiia4hQ3a5iKhuOnu9HW+UG/R0wGSRQqGdiAyQNpObN7dSX0BCQjvPw==
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=PnWq5fXzhHr/Wc7HN86Fkszjlm4VQRu8ioAMdezTp8Ge6VBbqaM7lhM9Ff8+PrQQFXz6
+	 i+4zL5k0yEoKDgzVq+xOYQWfomM6YbOJRW6pJyrJP1pBKF7Is6qejHB+09A46UFGbpWdD
+	 Ql+3g2ytkisBrJ+M+CYM1TEb2XKvzl9xhS+aII0CtcbLNQbmPxPEUrHMKKTikAyocU1EB
+	 ntLRGzeusDieOoKdYgjeuvQNBiPJxI8Y1Xsq+9Lrh0WYQke1kRH1LQD19KDmxTV+CU3A4
+	 SpdH9SM7rBEolCY+3ZNGEpWmF+/zRZLi1DhndEvmP+TJx9uHcwGifaxi6v2N0qtxEGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F4C606A338;
-	Thu, 17 Dec 2026 08:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9F4C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7F9606A68D;
+	Thu, 17 Dec 2026 08:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7F9606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lF4YnGXL;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=yED0RdJI
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=czUd8HGn
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id D7BAF1F809;
-	Thu, 17 Dec 2026 08:37:05 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 61BA22203D;
+	Thu, 17 Dec 2026 08:38:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797496625; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797496711; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
-	b=lF4YnGXLArUaEjAM3+6uBvd9fNmH1h4bER5s7d2AEZWM/P1YY3dG62tEyLw+QrbbGzjS6h
-	M+0y31p9BiZBSJkRRZRdtW+joieWErq4K+OKolYHZhOnUdj6g4q/EtMtHzkqYWHaOz3LUH
-	td6ASLUYaaETWqkdDkE5kN70p8qO8uc=
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=qx8FSaScLyRgSs6Erde9RPzvsDt/yNU7+2nLctEAUuAGbZ4lWYK7KmXA06gNdaaueJ2goK
+	KKQr++qLsN9RU9lqf3tHQG/AXPvhbggKqeFasyIOG42MDojDdQAQFH2ccrH/BXnvGYBwGl
+	5KqehRbfWL0KvVK6c52e4Sp1vDmWjyI=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797496625;
+	s=susede2_ed25519; t=1797496711;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
-	b=yED0RdJItdMaF/I5L48Nexd1RRIrmGHIAprxDkDn2Kxh59VOaZ3ClP6ntG4R0zPeH4NN2/
-	6e+Ylj0f0G5WJYAw==
-Authentication-Results: smtp-out2.suse.de;
-	none
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=czUd8HGnY/8jP7AfX1aBX5QcQwueu7ocaQ3F0wRIjV13EdMTjGCsFlXUqFy9nlPfRwWXtK
+	heFlM4CZMpqiXGBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=qx8FSaSc;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=czUd8HGn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797496625; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797496711; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
-	b=lF4YnGXLArUaEjAM3+6uBvd9fNmH1h4bER5s7d2AEZWM/P1YY3dG62tEyLw+QrbbGzjS6h
-	M+0y31p9BiZBSJkRRZRdtW+joieWErq4K+OKolYHZhOnUdj6g4q/EtMtHzkqYWHaOz3LUH
-	td6ASLUYaaETWqkdDkE5kN70p8qO8uc=
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=qx8FSaScLyRgSs6Erde9RPzvsDt/yNU7+2nLctEAUuAGbZ4lWYK7KmXA06gNdaaueJ2goK
+	KKQr++qLsN9RU9lqf3tHQG/AXPvhbggKqeFasyIOG42MDojDdQAQFH2ccrH/BXnvGYBwGl
+	5KqehRbfWL0KvVK6c52e4Sp1vDmWjyI=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797496625;
+	s=susede2_ed25519; t=1797496711;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JPuryL6Ag0+J1N45RdpEUzT0QyliE79k9Qxv3WPumC4=;
-	b=yED0RdJItdMaF/I5L48Nexd1RRIrmGHIAprxDkDn2Kxh59VOaZ3ClP6ntG4R0zPeH4NN2/
-	6e+Ylj0f0G5WJYAw==
+	bh=9fxmTXb6KOXYGNquOJzRRkAwmP7ui03OKk9xpLmkMR4=;
+	b=czUd8HGnY/8jP7AfX1aBX5QcQwueu7ocaQ3F0wRIjV13EdMTjGCsFlXUqFy9nlPfRwWXtK
+	heFlM4CZMpqiXGBw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8EFFE13408;
-	Thu, 17 Dec 2026 08:37:05 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EDB7C13408;
+	Thu, 17 Dec 2026 08:38:30 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 13OUIDGfI2tIJwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 17 Dec 2026 08:37:05 +0000
-Date: Thu, 17 Dec 2026 09:37:05 +0100
-Message-ID: <87tskcz4jy.wl-tiwai@suse.de>
+	id TyYlNoafI2tOKAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 17 Dec 2026 08:38:30 +0000
+Date: Thu, 17 Dec 2026 09:38:30 +0100
+Message-ID: <87sdzwz4hl.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: Will Porter <mrwillporter@gmail.com>
-Cc: Christian Ruppert <arc@gmx.li>,
-	Takashi Iwai <tiwai@suse.com>,
+To: Yifei Gao <gyf161023@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>,
-	Nikita Tarasov <nik@tarasov.top>,
-	Etienne Robert <etiennerobert33@gmail.com>
-Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on resume
-In-Reply-To: <20261216221853.943461-1-mrwillporter@gmail.com>
-References: <sashiko-outbox-273235@kernel.org>
-	<20261216221853.943461-1-mrwillporter@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda: beep: Cancel beep work at disconnect when beep is  disabled
+In-Reply-To: <20261216235127.69506-1-gyf161023@gmail.com>
+References: <20261216235127.69506-1-gyf161023@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -117,49 +114,63 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
+X-Spamd-Result: default: False [-12.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	MID_CONTAINS_FROM(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.li];
+	MX_GOOD(-0.01)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmx.li,suse.com,perex.cz,vger.kernel.org,androos.io,tarasov.top,gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	FROM_EQ_ENVFROM(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
 X-Spam-Level: 
+X-Rspamd-Queue-Id: 61BA22203D
+X-Spam-Flag: NO
 
-On Wed, 16 Dec 2026 23:18:53 +0100,
-Will Porter wrote:
+On Thu, 17 Dec 2026 00:51:20 +0100,
+Yifei Gao wrote:
 > 
-> Hi,
+> snd_hda_beep_event() queues beep->beep_work for every SND_BELL and
+> SND_TONE event, whether or not the beep is enabled. The work is
+> cancelled only in turn_off_beep(), and beep_dev_disconnect() calls that
+> only when beep->enabled is set. beep_dev_free() then frees the hda_beep
+> object.
 > 
-> sashiko-bot found that the resume callback can send a value that was
-> never in the cache. I think the finding is right, and the patch below
-> fixes it on top of v5.
+> An event that arrives while the beep is disabled, shortly before the
+> codec is removed, can therefore leave the work pending. It then runs
+> after the kfree() and reads beep->enabled from freed memory.
 > 
-> Takashi, would you prefer this folded into patch 22 as a v6, or
-> applied on top of v5?
+> Cancel the work in beep_dev_disconnect() regardless of the enabled
+> state. The input device is already gone at that point, so the work
+> cannot be queued again.
+> 
+> Fixes: 4c8d695cb9bc ("ALSA: hda: beep: Simplify keep-power-at-enable behavior")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 
-Sorry, time is up now and I can't take the whole series to 7.5 in
-anyway.  So I'm fine in either way, and it'll be merged after 7.5
-merge window in the next year.
+Applied to for-next branch.  Thanks.
 
-
-thanks,
 
 Takashi
