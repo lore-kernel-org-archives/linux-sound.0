@@ -1,57 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507118;
-	b=SQNWNFMB4vbka2gHBnyMcwpvRdWdhQyDyaoji/vB3aEol8k/vj+gtsb//F7aJxUmXk3g
-	 UWu7UIOrYwEKRAA2XHQfgl02BoeUC63cwFU1j1ltH+AAOR5XDBvfNOSQG8eEl975CThqA
-	 OxCkelkOuSZ0KgIhInm9zBPmFmuti2sd2DZ6eEHKlIcl2dD6YkqVhf7GV8TiQdGWeHYbI
-	 4hDJ2LMniViIuSPzYwnTLWoILk6p5SVv8SXPZSphj0bcIXTd2IV8GT5XM89BxieIM/mK9
-	 BpzH0kLyAbyz4lRldgz7b2ora2Gws1TIjPDvHNkPk3Md7CxYRLfZe8es6Teig0ZyLSQ==
+	t=1797507761;
+	b=k7PlS1lW3npm5TOjPSQewB9uJPCg8X4RBtIjJgdglQ7sj967YUdU+ETfI3FVuclUrHFL
+	 3f385UGYv5oY0SyFLOtAAVTTSrdMeXTBBpw/W870cvQkyuU3oMWD+8b/bwPsuKLbkQds9
+	 gY0jS3XVUJpdDJP8TZHEvrUzsYsR1ap/e0BVquwwD58b97e7oJZxzBczPyNRaAWJpDKDX
+	 dk00UdZ+Pkg4B5mkanw1gcneWaQweXKB2JidqrCz6RVs86iu5CNAn2Ydwv1DOfHwTwiym
+	 OngSUflzCD/ZFuxxSZBMHR2JtiCyb1ON9l2afz/jnr4WJPt/XylKxuMJtW/93E0j40w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507118;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AgZAeWyZ3VkbrCH0D11J5E58Ij3akGdwT84AW11s2c8=;
-	b=IKpGqu5BE6bitMOH63QJjFko8ZPksBqICfPNSYDslAeZB3mvZT4A2XOgljl6JnVUZ99F
-	 WE7BBd0whrl4CDTQoSYFCPgmKe1dTIlKhEqw6f7HMcc2GpLhGWnjEMHx6SVzNtd3OZj/4
-	 DWJZjFPCn62n7Z5sbcGpo+vBJqGWdt+J77s5U3QGeH7zXYtU57+A/gdCy88qHFumikZkY
-	 jJrOUL5w48PpbYgxalbAefdCbgbu3JxX9Zdl03eVX8U32LjYsd5dNNZbyKO/jVITfp+An
-	 OOprDyVMHMtrMcYAmkrsM118JqCUkCrkZOvSq3Q+NbKEtJhnIcOOU5AOySA8uYJIsGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507761;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
+	b=N4Qct2vIrsSnuk2pdSgz1dXTYSYy8mQF2edjsFEUsqmv9jTzBRY85Jx+A2bwJgxi5Zpu
+	 YyBZPNb+OFmGFO8L0fonZ7k8qc7rPRwEPPGa/DQcQhUZBkfKaCtE/t6BgKJ7/Khm7+Kjf
+	 Jt7xfGg0ELc8SizeNTxVS6CbWGZV+Ra8dQ0PREuryruzgEB9sxr86tPncJG0/BoFieU+N
+	 hpZaxQ+iRZlsxnh07ytIW1BMJ2LNwdsuHNmx4E2omS4IQmOdLQG97ovcjSkgPDylC/H0d
+	 kh7VfEe399R++EVIDg5NrU0tBVHziprOhowxPNVjH218aoP3eY4vWOaFvY4+Rw4wFjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zri9gkCe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DAE606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F4606A329;
+	Thu, 17 Dec 2026 11:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zri9gkCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695E11F00936;
-	Thu, 17 Dec 2026 11:31:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CF51F01565;
+	Thu, 17 Dec 2026 11:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507117;
-	bh=AgZAeWyZ3VkbrCH0D11J5E58Ij3akGdwT84AW11s2c8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zri9gkCei1gcuq1R8bbUqFiM/XBjtc3y+g6fVZ0wC1uKvANpMkFup5KMCChRyJ0xk
-	 rphgvYp+EZ64sO1EEPUeYWQONsx+1ijD7RxiNYa0ZvELmG3VvgWXV548ydFVEMHga+
-	 5V6QG7DSWJtgykoFC3hLXMjt/6+COyRP2w8/z4HiVvA+I/+cGNQfRMFsX9EqSqJhyL
-	 SeA3C5IlQykr6zQAY7zAysnaDWajvjjYgZ+bXBvaTBW2BCR4/LphcjoMa4EQ4jkpFy
-	 HegPvFn3SETawP+7mhlrF4psruAxK77ogfcHGQ2msVM7F9mECM9D6GT8kdwIcMmk4A
-	 Y9K5KxIBGdaKA==
-Message-ID: <sashiko-outbox-275139@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 20/23] soundwire: amd: fix interrupt gate and work
- drain ordering in PM ops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217110108.3531886-21-Vijendar.Mukunda@amd.com>
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-21-Vijendar.Mukunda@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797507761;
+	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j7xoJAIywwD3lK9xmldJzIhTQAuA38+Q+LzDDIC2qkFH7z8BPY5TwZgC5lVLVT/oO
+	 ckDwOUu63N5FqEPYNLM1Wofx18V4XxsZyDGDV1rpeQTpYj445VtITY/ULg4n+1Mej4
+	 0oRwqDcnzXgtSlD9qDpCcSxwgq+J0DekZ0FDultQodXnGgropLUODZThBDkSWsxao7
+	 IXpELOtZP0Zaw0DW0Q+S1ra85A/AiOr+CoJnRNZ1J2R/Q2dXKvbxbrr+TM4NEHuTqk
+	 7K0sPR+GYZIyhUz4ip+Zz4NzyZapFsYVExwC4e3dFfnd7v8FNNOd1YiADdyoQnfIOg
+	 pi6QDnCC+Pqrg==
+Date: Thu, 17 Dec 2026 13:42:36 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261217114236.GR32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,168 +83,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:31:57 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121705-math-reptilian-ef20@gregkh>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] soundwire: amd: runtime PM ABBA deadlock in
-  amd_suspend_runtime()
-- [Medium] soundwire: amd: interrupts re-enabled after failed
-  amd_sdw_clock_stop()
-- [Medium] soundwire: amd: missing IRQ sync before cancel_work_sync() in
-  suspend
-- [Medium] soundwire: amd: amd_suspend_runtime() clears wake status
-  after arming wake
---
+On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Manual attachment can race normal probing and removal, releasing another
+> > probe's resources. Callers cannot always acquire the device mutex under
+> > subsystem locks.
+> > 
+> > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > attachment, removal and deletion. Trylock it to reject competing
+> > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > private-state access after registration failure.
+> > 
+> > This compatibility API must not be used in any new code: it prevents use
+> > of the device trust authorization infrastructure. New code must use
+> > device_driver_attach().
+> 
+> I'm loath to add a compat function that will end up being used in
+> places, as we will get new users and we should not have multiple ways of
+> doing the same thing.  Why not just move all existing users of this to
+> device_driver_attach() instead, preventing the need for this at all?
 
-commit 6b6fb3ca58e1541790f84dc8bd812e49c96e5ba1
-Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+I tried that approach, moving to a generic, common interface, in v1, but
+the maintainers responsible for the code objected.
 
-soundwire: amd: fix interrupt gate and work drain ordering in PM ops
+My proposal to change the input:serio code:
+https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+And the response:
+https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
 
-This commit reorders interrupt masking, workqueue draining, and wake
-enablement in amd_suspend() and amd_suspend_runtime() for both
-CLK_STOP_MODE and POWER_OFF_MODE.
+My proposal to change the PHY code:
+https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+And the response:
+https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
 
-> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_mana=
-ger.c
-> index 78fbd664f5e3d..89ef2a7ae1766 100644
-> --- a/drivers/soundwire/amd_manager.c
-> +++ b/drivers/soundwire/amd_manager.c
-> @@ -1454,17 +1454,20 @@ static int __maybe_unused amd_suspend(struct devi=
-ce *dev)
->  	}
-> =20
->  	if (amd_manager->power_mode_mask & AMD_SDW_CLK_STOP_MODE) {
-> +		amd_disable_sdw_interrupts(amd_manager);
-> +		cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
->  		cancel_work_sync(&amd_manager->amd_sdw_work);
+I'm not in a position to overrule their decision, but I'm happy to proceed :).
+If you ask me to use a single interface, device_driver_attach(), and
+convert them, I will do so. However, I need to know that someone will merge
+the changes.
 
-[Severity: Medium]
-Can an in-flight parent ACP hard IRQ still re-queue amd_sdw_irq_thread
-after cancel_work_sync() returns?
+Thanks
 
-amd_disable_sdw_interrupts() clears ACP_EXTERNAL_INTR_CNTL and the mask
-registers with posted writel() calls without a readback flush or
-synchronize_irq() on the parent ACP IRQ before cancel_work_sync() (in
-both amd_suspend() and amd_suspend_runtime()).  The parent hard IRQ
-handler, such as acp63_irq_handler(), schedules amd_sdw_irq_thread
-without checking interrupt_enabled:
-
-CPU0                                CPU1 (<hardirq>)
-amd_suspend()                       acp63_irq_handler()
-  amd_disable_sdw_interrupts()        readl(ACP_EXTERNAL_INTR_STAT)
-  cancel_work_sync(&irq_thread)
-                                      schedule_work(&irq_thread)
-  amd_enable_sdw_interrupts()
-  ... parent PCI enters D3hot
-                                    amd_sdw_irq_thread()
-                                      readl(STATUS_8TO11) <-- 0xffffffff
-
-On paths that set interrupt_enabled back to true before suspend finishes
-(CLK_STOP_MODE in both suspend callbacks, and ACP6.3 POWER_OFF_MODE in
-amd_suspend_runtime()), the late worker passes the interrupt_enabled
-check and reads 0xffffffff from MMIO after D3hot entry, triggering
-spurious wake handling and queuing amd_sdw_work against a suspended
-device.  Flushing the MMIO write and calling synchronize_irq() on the
-parent IRQ before cancel_work_sync() would close this race.
-
-> -		amd_sdw_wake_enable(amd_manager, false);
->  		ret =3D amd_sdw_host_wake_enable_by_rev(amd_manager, false);
->  		if (ret)
->  			return ret;
->  		ret =3D amd_sdw_clock_stop(amd_manager);
->  		if (ret)
->  			return ret;
-> +		amd_enable_sdw_interrupts(amd_manager);
-
-[Severity: Medium]
-Does this unconditionally re-enable all SoundWire interrupts even when
-amd_sdw_clock_stop() fails and leaves the bus clock running?
-
-amd_sdw_clock_stop() logs an error and returns 0 on all three failure
-paths (sdw_bus_prep_clk_stop(), sdw_bus_clk_stop(), and the
-AMD_SDW_CLK_STOP_DONE timeout), leaving clk_stopped false.  As a result,
-the ret check never triggers, and amd_enable_sdw_interrupts() (here and
-in amd_suspend_runtime() CLK_STOP_MODE) re-opens ACP_EXTERNAL_INTR_CNTL
-and unmasks state-change and error interrupts on a live bus right before
-suspending.
-
-Because ACP_SW_EN stays enabled in CLK_STOP_MODE, parent ACP suspend
-(snd_acp63_suspend() and snd_acp70_suspend()) skips acp_hw_deinit(),
-leaving external interrupts active so live SoundWire interrupts can fire
-and queue work during suspend.  In amd_suspend() CLK_STOP_MODE, wake is
-also disabled and interrupts only need to be restored on resume in
-amd_resume_runtime(), which currently omits amd_enable_sdw_interrupts().
-
-[ ... ]
-
-> @@ -1515,18 +1517,24 @@ static int __maybe_unused amd_suspend_runtime(str=
-uct device *dev)
->  		return 0;
->  	}
->  	if (amd_manager->power_mode_mask & AMD_SDW_CLK_STOP_MODE) {
-> -		amd_sdw_wake_enable(amd_manager, true);
-> +		amd_disable_sdw_interrupts(amd_manager);
-> +		cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
-> +		cancel_work_sync(&amd_manager->amd_sdw_work);
-
-[Severity: High]
-As reported by Liao, Bard on v9 [1], can
-cancel_work_sync(&amd_manager->amd_sdw_work) in amd_suspend_runtime()
-(in both CLK_STOP_MODE and POWER_OFF_MODE) ABBA deadlock with
-amd_sdw_update_slave_status_work()?
-
-CPU0                                CPU1
-----                                ----
-amd_suspend_runtime()               amd_sdw_update_slave_status_work()
-  (amd_manager->dev RPM_SUSPENDING)   sdw_handle_slave_status()
-  cancel_work_sync(&amd_sdw_work)       sdw_handle_slave_alerts()
-                                          pm_runtime_get_sync(&slave->dev)
-                                            rpm_resume(amd_manager->dev)
-                                              wait_event(RPM_SUSPENDING)
-
- *** DEADLOCK ***
-
-slave->dev has bus->dev as its runtime PM parent, and bus->dev has
-amd_manager->dev as its parent.  If a peripheral alert is being handled
-when amd_suspend_runtime() runs, pm_runtime_get_sync(&slave->dev)
-propagates rpm_resume() to amd_manager->dev and sleeps uninterruptibly
-waiting for RPM_SUSPENDING to finish, while amd_suspend_runtime() waits
-in cancel_work_sync() for the worker to finish, permanently hanging both
-workers and wedging subsequent PM transitions.
-
->  		ret =3D amd_sdw_host_wake_enable_by_rev(amd_manager, true);
->  		if (ret)
->  			return ret;
->  		ret =3D amd_sdw_clock_stop(amd_manager);
->  		if (ret)
->  			return ret;
-> +		amd_enable_sdw_interrupts(amd_manager);
-> +		amd_sdw_wake_enable(amd_manager, true);
-
-[Severity: Medium]
-As reported by Liao, Bard on v9 [1], can amd_enable_sdw_interrupts()
-drop a peripheral wake event that arrives right after
-amd_sdw_clock_stop()?
-
-amd_sdw_clock_stop() arms hardware wake detection at the end by writing
-0x01 to ACP_SW_WAKE_EN.  amd_enable_sdw_interrupts() then writes 0x00 to
-ACP_SW_STATE_CHANGE_STATUS_8TO11, clearing AMD_SDW_WAKE_STAT_MASK before
-amd_sdw_wake_enable(amd_manager, true) unmasks AMD_SDW_WAKE_INTR_MASK.
-
-On ACP6.3, amd_suspend_runtime() performs no per-instance D3 transition,
-and when a sibling SoundWire instance stays active the parent ACP PCI
-device remains in D0, so wake detection is live as soon as ACP_SW_WAKE_EN
-is set.  A wake event asserted in that window (and similarly before the
-status clear in ACP6.3 POWER_OFF_MODE) is silently erased, leaving the
-manager runtime-suspended.  Clearing stale status before writing
-ACP_SW_WAKE_EN, or arming ACP_SW_WAKE_EN after enabling interrupts and
-the wake mask, would avoid losing wake events.
-
-[1] https://lore.kernel.org/r/SJ2PR11MB842479076E8A0800902D3494FF5F2@SJ2PR1=
-1MB8424.namprd11.prod.outlook.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217110108.3531=
-886-1-Vijendar.Mukunda@amd.com?part=3D20
+> 
+> thanks,
+> 
+> greg k-h
