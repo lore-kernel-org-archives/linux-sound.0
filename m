@@ -1,56 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520656;
-	b=sTFlHcUngO/7jR0+bWEi7GIY8L0FW8yHrgpCZdCOJKa/s6XUPfqYEsNfOqLVu74kPmg2
-	 1cm0+87DEDzuqQr8mjb2UsRLD+q6plzsY8D+1a+6ZSXKb1SgFPsR0WD/MehLloBv20uXt
-	 LcuwqRC/cpqYi9Jhil8t4rfCdEMFyoqLEbaCmt8GCdSlQJ5fBchCZoE+m4KILXqwxYVky
-	 oFXjwSL6Pxka7dzJHLGM6p6fqgMJPOlgF2HtGG4TE5J5P5Ys3nSHUc4a7BeV8RwNF2yVM
-	 QF0IncfgMXqSCy/UxBh48OzAzOiMv3PqmoLZE7JIZ+hGu9uNdzC7DPuOl+XIr+u2e6Q==
+	t=1797520770;
+	b=v8yC3v1ughzjS+dmW4OiR2vPyhd73h/XXkus6ReObZYSbf4gD7aeySJ/rhsU4J4e4s3E
+	 PT9U2fTV/RSQ0S/ajju+6Jv/KT0/SU7JSJEKuqTtmMRR6Qi0VIRwbHqOe09ThZkT/D4Zr
+	 7Vt8NdhJd2feVSsCYBj0dn+980E0G+9TqJU0ZDk1ul6VM/RWt1oU5u9GA0zK4Kp6eIo7w
+	 rM5yPquvAi+y4Xa5wykUH/mYgkqHFgABxUPwSl2QTeBrikO+MrfN6G24SuqlKrnpSXDL4
+	 wOY/vvfq3pYO+Fh7dLZmcTqqMAH+vE2IFhxoufin1boWW74VMSxXkFcDU1u1Y9baxDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520656;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EP+ox8j/HYXdwdZLy8i8V35gt98mMA2h5RbU5HX8M6M=;
-	b=CeOYx8mKFkYDKMAEdUte1yLn7iONihG8k29EvrirWJzA6k4YdaJwSFMn2fsHE9iWOzyd
-	 RYLGDHbv9oQiUCiotY7ktjmJcxEakb9Ly1vD5gWJ+68SZOOHH5cccL4mFx/M04EPVT6tR
-	 Sr8kkR4CjIaxX5FuL4zEnL+p++04TQ/PTSvAO+O7dtw84sxSvkhzL/5l23KI/QMZEkRyD
-	 1FNK0jS4k/hLK+EbYe1cfr7HZoaqiN9xzBQXSB5N14OJRQZVDVGzIiNeH21inoCPQI3r6
-	 xUv20t0+UCeM6aHPZ4//IwxXvoWv8iQHVOPbRDtRD0WZiGiSxbIdUpVxQNzVzZ9xs3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520770;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
+	b=qYnJeXUJeuSLgGrRIE0AZcDfYkmZq/zNRBS1a/dxGGAYkwXdhmd9GkbWDFvlq3rzyw1Z
+	 vj9MtDWvon6ADK59Oa9fcUHlYyZxumcMvxmSE6Ow2u9S9mQYCdW6NYOncuicNUTE3Ee0p
+	 vaPpG1EbP299iBWNusVMA3AMESEpdFoWsn67WH7YAQxGlvGJ7mtqQgozTqOpuBMJfc8Ty
+	 AbAgVNvxoxVabCisgsFSI/C/dMiL33SYf2iYiP69mew9OIKbZKcnMUmbc328sWiOtbU6X
+	 aN0HnttGjXa69EL8wW58cPOyvoA830YOoNmf80S7j/SEOR27+wkqTNbltHqqPNtXUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyOyHCsT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EAA606A31D
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 15:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E83606A31D;
+	Thu, 17 Dec 2026 15:19:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyOyHCsT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321D21F000DA;
-	Thu, 17 Dec 2026 15:17:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf48TwsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78071F000D9;
+	Thu, 17 Dec 2026 15:19:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520656;
-	bh=EP+ox8j/HYXdwdZLy8i8V35gt98mMA2h5RbU5HX8M6M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=hyOyHCsTWhahAqC/aY1OcPvKzVx3nkowRBXLA4DS3nVld40gItib8nmIgFhRLUqJF
-	 KJMXPcCHR07Zdy+W7ZxLRs5GezHtSqEjb4yY3KQyUc1sbM3x9yykwnnq02g+rUFxTs
-	 RbzZ19QmWwZtiKZ8mDDCmGRxv4d9ZlUOJAJeG7XwZKfcDaXKxJOUSXdeNMuFqMxU9C
-	 6Y9qbeGJJIQ5iZfcafrvOH5/fN8LsADfnfJsf0azPVUmQI3L9L3wHXY1Mz67MPdbYt
-	 O2tpfTs5gZNAJOp50H2/TfVB5iXkxwiGqhUAJAXUlH0ME04zCL6vw9HWZoPaRCK5fq
-	 83MrP2CIO4ROw==
-Message-ID: <sashiko-outbox-275541@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] ALSA: pcm: Protect sync_ptr ioctls with buffer
- access gate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-sound@vger.kernel.org
-In-Reply-To: <20261217145221.2956327-3-lee@kernel.org>
-References: <20261217145221.2956327-1-lee@kernel.org>
- <20261217145221.2956327-3-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797520769;
+	bh=O/39WhtgIUPIKhMVmN5HBkv0WcxUbSn53+afeef2Pp4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nf48TwsD5/mFFSvgQe+2UY/EvHLBj49zC99jkWNzRJfTtJEuUspHiLSN0zJIKkh+m
+	 zIBSfVV89nnjvCqarj/20By9objG4OKkbRXhxcPS727FDIbYN6wSnAzaYyjRL9SECp
+	 iBwGe2aufg26OLGDyvo0pPaVdH/rNBVaBu2hSNlkOYgdlsWWAeh+WDmhs8rpKEv+V1
+	 Fufdk8j4nEqN9y3LjBykhqLtAS4BN8hTboaZM4b/eZGiM2fe2gUTr20l9Ye2PFeDXs
+	 /1vw2KZG+VT1MX0F/P35hsVeRfLEuxpzSZoCoJXEq0/fpE21yo0YOnnW/7OAiouH/0
+	 cirOOnpPlxqAQ==
+Date: Thu, 17 Dec 2026 15:19:22 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: venkat.yadlapati@yahoo.com, Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Message-ID: <a519d763-dc53-4361-ae31-5fd00d7d1e28@sirena.org.uk>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+ <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+ <4f4210fc-1003-455a-8059-c9130548a47d@sirena.org.uk>
+ <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,108 +74,64 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:17:35 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="f7BETzq9hka9Vaky"
+Content-Disposition: inline
+In-Reply-To: <5afc7510-0632-4524-8345-61b380f55f44@ixit.cz>
+X-Cookie: You are magnetic in your bearing.
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ALSA: pcm: TOCTOU window between snd_pcm_hwsync() and buffer
-  gate
-- [Low] ALSA: pcm: Fixes trailer cites fe27fb7f1204 instead of
-  introducing commit
---
 
-commit 571487cd451969f96320a559aaa8dd98bc95cac5
-Author: Lee Jones <lee@kernel.org>
+--f7BETzq9hka9Vaky
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> ALSA: pcm: Protect sync_ptr ioctls with buffer access gate
->
-> snd_pcm_sync_ptr() and the compat sync_ptr ioctl handlers
-> (snd_pcm_ioctl_sync_ptr_compat(), snd_pcm_ioctl_sync_ptr_x32(), and
-> snd_pcm_ioctl_sync_ptr_buggy()) invoke pcm_lib_apply_appl_ptr() (which
-> calls the driver's ack callback) and snd_pcm_dma_buffer_sync() without
-> acquiring the PCM buffer access gate via SND_PCM_BUFFER_ACQUIRE().
->
-> For non-atomic PCM streams, a concurrent SNDRV_PCM_IOCTL_SYNC_PTR
-> ioctl can therefore enter the driver's ack callback or sync DMA
-> buffers while hw_params, hw_free, or prepare holds the exclusive
-> buffer access lock and is freeing or reallocating buffer resources.
->
-> Acquire the PCM buffer access gate with SND_PCM_BUFFER_ACQUIRE()
-> across the stream lock and DMA sync sections of snd_pcm_sync_ptr() and
-> all three compat sync_ptr ioctl handlers, returning -EBUSY if an
-> exclusive buffer operation is in progress.
->
-> Fixes: fe27fb7f1204 ("ALSA: pcm: Cover buffer access gate in all read/wri=
-te ioctls")
-> Closes: https://sashiko.dev/#/bug/linux-4d94b7ef-669d-4c8d-b8c0-6906a149d=
-5a0
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Wed, Dec 16, 2026 at 07:56:00PM +0100, David Heidelberg wrote:
+> On 16/12/2026 17:29, Mark Brown wrote:
 
-[Severity: Low]
-Is fe27fb7f1204 ("ALSA: pcm: Cover buffer access gate in all read/write
-ioctls") the right Fixes: target?  That commit only touched read/write
-ioctls, so citing it will omit older vulnerable stable trees.
+> > Please delete unneeded context from mails when replying.  Doing this
+> > makes it much easier to find your reply in the message, helping ensure
+> > it won't be missed by people scrolling through the irrelevant quoted
+> > material.
 
-Commit a25684a95646 ("ALSA: memalloc: Support for non-contiguous page
-allocation") introduced the unprotected snd_pcm_dma_buffer_sync() calls
-in the sync_ptr handlers, and 9027c4639ef1 ("ALSA: pcm: Call ack()
-whenever appl_ptr is updated") introduced the ack() call in
-snd_pcm_sync_ptr().
+> I did. Maybe not all of it, but partly I did.
 
-[ ... ]
+No, for example you didn't comment on the Kconfig at all but you left
+all the changes in Kconfig in the context.  There were also well over a
+hundred lines including quite a few entire functions between your
+comment on tfa9873_parse_container() and whatever was before it.
 
-> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-> index 270088628a998..203b1fff2e1e6 100644
-> --- a/sound/core/pcm_native.c
-> +++ b/sound/core/pcm_native.c
-> @@ -3282,6 +3282,10 @@ static int snd_pcm_sync_ptr(struct snd_pcm_substre=
-am *substream,
->  		if (err < 0)
->  			return err;
->  	}
-> +	/* Keep the DMA buffer alive through ack and sync below. */
-> +	SND_PCM_BUFFER_ACQUIRE(runtime, lock);
-> +	if (SND_PCM_BUFFER_ACQUIRE_ERR(lock))
-> +		return -EBUSY;
->  	scoped_guard(pcm_stream_lock_irq, substream) {
->  		if (!(sflags & SNDRV_PCM_SYNC_PTR_APPL)) {
->  			err =3D pcm_lib_apply_appl_ptr(substream, scontrol.appl_ptr);
+> I think this is second time I'm receiving this, and I would suggest
+> proposing actionable solution to this than removing of hundreds of line by
+> hand (as I do now).
 
-[Severity: High]
-Can a concurrent snd_pcm_hw_free() run in the gap between
-snd_pcm_hwsync() and SND_PCM_BUFFER_ACQUIRE() when
-SNDRV_PCM_SYNC_PTR_HWSYNC is set?
+That is exactly what you should be doing, yes.  Some judgement is
+required.
 
-snd_pcm_hwsync() delegates to snd_pcm_delay(), which releases
-runtime->buffer_accessing back to 0 on return:
+> Maybe we could use Forgejo/Gitlab or another solution, which doesn't, by
+> default, suggest to sent in a reply all hunk?
 
-CPU0                                  CPU1
-snd_pcm_sync_ptr()
-  snd_pcm_hwsync()
-    snd_pcm_delay()
-      SND_PCM_BUFFER_ACQUIRE()
-      do_pcm_hwsync()  // state ok
-      // drops buffer_accessing to 0
-                                      snd_pcm_hw_free()
-                                        snd_pcm_buffer_access_lock()
-                                        // frees buffer, state =3D OPEN
-                                        snd_pcm_buffer_access_unlock()
-  SND_PCM_BUFFER_ACQUIRE()
-  pcm_lib_apply_appl_ptr()
-    substream->ops->ack()  <-- runs on freed/OPEN stream
+No, this has been discussed countless times before.
 
-Because pcm_lib_apply_appl_ptr() does not recheck the stream state,
-substream->ops->ack() can then run on a freed or SNDRV_PCM_STATE_OPEN
-stream, causing a NULL pointer dereference or out-of-bounds access in
-drivers such as cs46xx or virtio-snd.
+> Or do you have some good plugin for Thunderbird to handle this, instead of
+> manually deleting part I reply to?
 
-Since snd_pcm_buffer_access_get() uses atomic_inc_unless_negative()
-and is reentrant for readers, moving SND_PCM_BUFFER_ACQUIRE() before
-the SNDRV_PCM_SYNC_PTR_HWSYNC check closes this window.  The same gap
-exists in snd_pcm_ioctl_sync_ptr_compat(),
-snd_pcm_ioctl_sync_ptr_x32(), and snd_pcm_ioctl_sync_ptr_buggy().
+I'd expect that just selecting text as you read through the mail should
+work well, it seems to for me.  I'd guess some LLM thing might be able
+to do an OK job, though there's obvious risks with that approach?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145221.2956=
-327-1-lee@kernel.org?part=3D2
+--f7BETzq9hka9Vaky
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj/XoACgkQJNaLcl1U
+h9DcNQf/WH6gMZ7QTnR/knTiZShByc7IvIKwyH6LBR+Z2HH9lE+xQ1Ow2Ahk/RZl
+LvDgR/1tQv7mdAekhnZhMQyVDBG6ZJd93Hu09S9dfgvQLHipvOBXDjkjKBT7ufqi
+wl0NW+6zJ7VhBmxDKfNWPNDjVp1oST7A0q19gt2d6GCHn10Qp6tulhE6kPaybFef
+4F6AJZ4Iq8WpXKrziXH7jFraSLc9BABxdTha1W52riWKge00Wvf9hIZHnogz+Vmd
+e43CD3+qhIG80YOGpL7TK+d7goTOYb2ZH/qXHqnFhFJ23THKomNcwBDaYfiC102+
+rEUn+ZsmFFPEg1xrx+lqgjtxolcjVA==
+=R47A
+-----END PGP SIGNATURE-----
+
+--f7BETzq9hka9Vaky--
