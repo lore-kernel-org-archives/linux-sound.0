@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507761;
-	b=k7PlS1lW3npm5TOjPSQewB9uJPCg8X4RBtIjJgdglQ7sj967YUdU+ETfI3FVuclUrHFL
-	 3f385UGYv5oY0SyFLOtAAVTTSrdMeXTBBpw/W870cvQkyuU3oMWD+8b/bwPsuKLbkQds9
-	 gY0jS3XVUJpdDJP8TZHEvrUzsYsR1ap/e0BVquwwD58b97e7oJZxzBczPyNRaAWJpDKDX
-	 dk00UdZ+Pkg4B5mkanw1gcneWaQweXKB2JidqrCz6RVs86iu5CNAn2Ydwv1DOfHwTwiym
-	 OngSUflzCD/ZFuxxSZBMHR2JtiCyb1ON9l2afz/jnr4WJPt/XylKxuMJtW/93E0j40w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507761;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
-	b=N4Qct2vIrsSnuk2pdSgz1dXTYSYy8mQF2edjsFEUsqmv9jTzBRY85Jx+A2bwJgxi5Zpu
-	 YyBZPNb+OFmGFO8L0fonZ7k8qc7rPRwEPPGa/DQcQhUZBkfKaCtE/t6BgKJ7/Khm7+Kjf
-	 Jt7xfGg0ELc8SizeNTxVS6CbWGZV+Ra8dQ0PREuryruzgEB9sxr86tPncJG0/BoFieU+N
-	 hpZaxQ+iRZlsxnh07ytIW1BMJ2LNwdsuHNmx4E2omS4IQmOdLQG97ovcjSkgPDylC/H0d
-	 kh7VfEe399R++EVIDg5NrU0tBVHziprOhowxPNVjH218aoP3eY4vWOaFvY4+Rw4wFjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797508077;
+	b=QLcgMm1X/k8rPnsfMPoesZuD0EUrNkhd4qQHpISaCC8XlW0BkwMDeNaSruEThtmZyf8s
+	 mEBriPLaMTfZbF4SX4cxDKP1g8g3GdBCcyEkAivr07i9XDxDcLUtCyPBeMCR5scRwvgwb
+	 Hba4uNCSTQSWmhdBCPKzJYNNLCXY5Zi+DifhlNpKtI80mTcixiFZuI0LLTw1OI7zGYzLx
+	 LwYPBuvuqkSHS1hwZ7nmSkxcxfeLPz2s8CqIeX/ZfC888jznMJQvb5s51zl/Re7UZb0O9
+	 uIGg9AfO54CGH4mLk58KhA1tbMmtdLTyUADxGds45V+Ka+QaNqZRCArahCHUSQmbTRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=qb6AP7OrukXC4irGdFGeZwxtcyngumHcVdHsP9naZIE=;
+	b=TUe4MQHdAWgTpVN7lpRmBoRABxd3Pwr6YJ9ilBvZSS6VsI4GGnYJ+xVFrzn9DQvMoBJe
+	 zMweuqldtQI+3HsA7LH9pQG914Uc9gtukHyk/3wMxrw8W4PXbpncKWXynkR1cU5/uwFjV
+	 EIFgSBn0ZZFw0V/53azroWAc/SHvsOa8dAN1JhT8+K/tC5cwY5iDZR9c5/fMf9jKyljcS
+	 haB1hdONEcTaLwXPnVpYC89DHai1Lcu7k4CAl6tFj+GzverOBfcaqKbP3aRKtWkBEfCz1
+	 hrCjjr0DVnBw1xOf1JB5VMyzDpSw1IszweGJbbucef2GnauW8Gd9AjWOEKqYJmVeO8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EthVs9n3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F4606A329;
-	Thu, 17 Dec 2026 11:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7DF606A32F
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7DF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CF51F01565;
-	Thu, 17 Dec 2026 11:42:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507761;
-	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7xoJAIywwD3lK9xmldJzIhTQAuA38+Q+LzDDIC2qkFH7z8BPY5TwZgC5lVLVT/oO
-	 ckDwOUu63N5FqEPYNLM1Wofx18V4XxsZyDGDV1rpeQTpYj445VtITY/ULg4n+1Mej4
-	 0oRwqDcnzXgtSlD9qDpCcSxwgq+J0DekZ0FDultQodXnGgropLUODZThBDkSWsxao7
-	 IXpELOtZP0Zaw0DW0Q+S1ra85A/AiOr+CoJnRNZ1J2R/Q2dXKvbxbrr+TM4NEHuTqk
-	 7K0sPR+GYZIyhUz4ip+Zz4NzyZapFsYVExwC4e3dFfnd7v8FNNOd1YiADdyoQnfIOg
-	 pi6QDnCC+Pqrg==
-Date: Thu, 17 Dec 2026 13:42:36 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217114236.GR32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EthVs9n3
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so360487e87.2
+        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 03:47:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797508075; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Khwd2+0Qxqsi/ebB5udUrpnrCLcTmsNj2TSrtSUPyh8h8oabu7FgxBwa1T+LpGh4aL
+         KOfvsydgdn8WjQeLFUa5SWPB1AMVkFP1rmyQHS7WqWH3xm/JNMBX/EM3j/Jjify+6XI3
+         LIf2EGHoHsmCGRQPZPxFi+nhhhgHguna4MqP3rh37hxqzyaM3biTelTd5eYQhaYEKXcn
+         GDylG/xWpqjyLEob3TH5FSmxknPgFMXqGBqYZT2Ghe4LCbqSKDrLewFkRt7RcbpUpTR/
+         LfHbsIjoFquqFbkeHAhgT9EYaBAQyIwuuz0MFvOPYZQ4tNdS4HU90zZBXLVR7xYmuscd
+         jTAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qb6AP7OrukXC4irGdFGeZwxtcyngumHcVdHsP9naZIE=;
+        fh=3FhCrdOLLQUGcdrI48Zx690gzrvNbYOacB891Xq1N94=;
+        b=kTQQR8+kcGID9Y0qmk89T1D5AWC2OBYP85r54pgd3hFHMoLWS+hdtAo7rl4BFUXszX
+         hpwIaQh9wf1BXdldqOLhpoxhN3xa1aX/9xEm2SPQx7GWWHJxLbb7wkyVZw/ULLo02zd0
+         mjFKz2yWZCnBNCIa46tkvcaO5iEf2dG+/MjNoDMeOPMoeHlXjWj+LIkAPbXXuFAhytlc
+         WZh8gSActHEGZ3p+/Xe56EIU7jkQNz9ChYppYtbWAJcttqcwI0fLoVVZ7yd/y+OVhYct
+         3yBac2VTF2ruNJKiJ1PSbmvJS16N/WZTrKWiHSR2SUjA0MemGWpD1f1EnhcXhpzw+rVr
+         828g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797508075; x=1798112875; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qb6AP7OrukXC4irGdFGeZwxtcyngumHcVdHsP9naZIE=;
+        b=EthVs9n3fWMhVRc8UOFBISyd6rNEW9+UN3NcboWq9nlunT69PLKwDcY/mvT+HCQ/Dr
+         W7mD06VfdWDlp0f6SsEmqXLibt/gKH6t/mnNsug61TeSj0B8momejhOxHBPe2VxgmzF4
+         l6tM9ayOzeSFsesjQgEFRcuj4Pbv+c7d6d2mlZU9rV8N5kfz35/Ti1psZy0gzLnRa5TJ
+         RNIbh0+gQpfE22DvhVLSw9nR7qj9ntU8jWZNm6cmelXmox6CEMv8EtSK4K2P+tPtS9Gh
+         i/a4UZUdZWIK0dJ65qgN01LIQm0yLvBHcUjLjHRGv9xayO37JHah5LcbjA4v7TndRFCk
+         TpUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797508075; x=1798112875;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qb6AP7OrukXC4irGdFGeZwxtcyngumHcVdHsP9naZIE=;
+        b=c+AWx6ppRDvP9kseDeLkwG7DbeqUL2N2uvxlJCuoEsDvHxBt9AV96FrsV7YpgmJQpL
+         7C0xYKKkaHX3YS/U8IE+hI8KtoCZWBqN2qkkX4nwTveIWPqGxTjSRoySbDML1kYjP/4v
+         Wa3a5rQv0H75gpUa6ibwu4hqUN6OeNzXMtEec6+qw5pKI83ZvEjcMC+MYauR3f4euqx7
+         HEX5VyQelHMPBmzreJGJq81YYXEMxCPg2aNVuzAvbhwol0RbhhmGBT00EOa/MNTLjSHb
+         QCx/zHcLdkJXnEWwjDiS8qh3CTjsQdjO1sUkpocgKwZd7947KJC5vCiN4YWsl6v/fXHj
+         jsNw==
+X-Forwarded-Encrypted: i=1; AL+hErH6ofKUdE0Cs8FDYJX5qQUaNEnVoBGoa2eAfpLDDTwkoiqHv2gZNXFyUez16eozjQv8SB4ifL1ddZIGQw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMdZFWQeu0Y40xhb6wVcAitXHiu6s0kwTRGEK1MZmaQE7Jt5Dp
+	Ds0YleveAydscAiwKInsfacSjj+Ypeqi0h/D0GLHa31oHLfn6GIxqf14SaYz7XM3UYCQiwYYjMk
+	KVt3AcckaXkJAns1Qbo7IpD1cYNP95L0=
+X-Gm-Gg: AZFdTZdxdV+OYleBC52N5ON2NvbeteERyx+S8UAODHdUQiSx/Udb21okLUtgAp8x2W9
+	AHHfueZZxrC4wPAlTxKpF7EGs+V8Q83F18p+piNHfWuFN/Su/Bp8dqt5LG59v1JAkxhJ/79vB6H
+	DVjlOIteEUhvFZwj47tGHzmq1iNCUoTHWvsAzPW7o8IrKbVp34bwXDBhKlKgm8A5BXcF5vAvx8o
+	XtAb7AKIo+KNCnB28SFSpHH9PQG/2VvnulLjyj46ENPGHIer9YKhztaMutUt6pzjHBrUVkMS8u7
+	3yeQvTDegB05vzHNlX4SLCYEownCO5nnp/FqQOr9yv1aXJ0KDSN9B2+A3KJiVwsMGL5kp77NGsn
+	cPgrLzfb772D7+823MdCjPvqSWAnG3K0o2HF5LSdLIO3X9rrNPJ7JeA7VoojQ
+X-Received: by 2002:a05:6512:3f28:b0:5c0:165:16c3 with SMTP id
+ 2adb3069b0e04-5c55af2c135mr452016e87.64.1797508075174; Thu, 17 Dec 2026
+ 03:47:55 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,53 +103,25 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026121705-math-reptilian-ef20@gregkh>
+References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
+ <179681568742.43862.10317206818155894808@kernel.org> <ayFkktCytuwUnieL@opensource.cirrus.com>
+ <CANxzQdHKT3_dk0UYQ6U6ZrWUw56o9W2CY3Kufzb4YLgCqwzhbw@mail.gmail.com> <ayOy+ANCM2VyJ/qO@opensource.cirrus.com>
+In-Reply-To: <ayOy+ANCM2VyJ/qO@opensource.cirrus.com>
+From: Fabricio Akio <fabricioakio@gmail.com>
+Date: Thu, 17 Dec 2026 08:47:16 -0300
+X-Gm-Features: Aa3M54o7_3nyjX_JCUYV86TkeCnHLre6LEqYDhQm4Ht-CJBB18oarMCCZI-N0oI
+Message-ID: <CANxzQdG6=Mz2VxfjbAQhdPZnnfsb3c90aLza_TjkOv+X_2JbKw@mail.gmail.com>
+Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Lee Jones <lee@kernel.org>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
+	Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org, 
+	patches@opensource.cirrus.com, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Manual attachment can race normal probing and removal, releasing another
-> > probe's resources. Callers cannot always acquire the device mutex under
-> > subsystem locks.
-> > 
-> > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > attachment, removal and deletion. Trylock it to reject competing
-> > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > private-state access after registration failure.
-> > 
-> > This compatibility API must not be used in any new code: it prevents use
-> > of the device trust authorization infrastructure. New code must use
-> > device_driver_attach().
-> 
-> I'm loath to add a compat function that will end up being used in
-> places, as we will get new users and we should not have multiple ways of
-> doing the same thing.  Why not just move all existing users of this to
-> device_driver_attach() instead, preventing the need for this at all?
+On Thu, Dec 17, 2026 at 10:01:28AM +0000, Charles Keepax wrote:
+> I think all the other reset calls in the driver use raw, so I
+> think this change should be fine.
 
-I tried that approach, moving to a generic, common interface, in v1, but
-the maintainers responsible for the code objected.
+Great, thanks. I'll send v2 with it.
 
-My proposal to change the input:serio code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-
-My proposal to change the PHY code:
-https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-And the response:
-https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-
-I'm not in a position to overrule their decision, but I'm happy to proceed :).
-If you ask me to use a single interface, device_driver_attach(), and
-convert them, I will do so. However, I need to know that someone will merge
-the changes.
-
-Thanks
-
-> 
-> thanks,
-> 
-> greg k-h
+Fabricio
