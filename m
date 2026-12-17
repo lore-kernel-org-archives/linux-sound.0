@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514029;
-	b=v0mP3Ikqnn5gTBf20eJR6d+pwyV5HLyz+x3vdzQ78DR+5MwQgD6ziRNvA28fPvRFVoZl
-	 F53Ad4LChtsjK/TQPhHVzQdgaloyXMGlzn4B+duxb1tmBs1G1HmcMgW31c4zHeA6fg6pe
-	 fzJEnuYbrhvxz4ezR5oONdp6Ojm0B17gfWM1c5BjUhAvlkyOh0yaeLuGGgygSH23/QlXU
-	 7FtaDfph/dPmU0cdRk8D34Rtv7e6umFnR6G0JE7UqmMi4LxzXzfopEDlriNz9nRP10ehb
-	 dqNlfjvuMG+zYBQSab17Fy/CNh/7IGqnFQov1m3C9aAhSHgCeEAjdmQf9CpqBmK5N6w==
+	t=1797514640;
+	b=Dfkp4ib6XlRf1UnZ9oY5fsGa5f2IEcMfo/tpRfFy2v9IJeZ8HSURwHe3eRJDyMTVHvm6
+	 zoJRLJoEuizo4mLgoq6J4HzNoJFbhDLrsGj8dh4lnk2kXLDFRnbpaMGkYFx0M9hkF8Zug
+	 cKjxAHtshRxcI8kzWQkT2uNUo/R/Zhg8F+CMcm0i4NF7f9j+O2O4zNbVwGqixTfZUwGAB
+	 lqxDd97mxv0XGnRMQhKmbx+ZWN4NcvOdUus+tIwkHi2GS2I8bTTCpW177sthFPYBW3kW5
+	 fZCHZO+hQU5Jbnfkp9XFCFXFoaTm2yRr2aGBw2LKNskUMboEhVtAQopBS+EKmGFKz+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514029;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=YHxJL8MOZlCQTXnNecDDj5EiYrzVcoeOyRpLH0qT4e4=;
-	b=JrXInthqMBuJ+W3e/C1wTHq1i7Z1sIbIG159XvLwW1Z04E99Bhr2Qtwjm5cPzIG56xOf
-	 79NIyrT3pRfzi7zuBeZBcHv2WARzwx/e8U+140Mk6+bOBpOQ085fJnbtFOFVaEw3l2sjm
-	 1RzQgpjxcyHeSlH2hfylASCouCue5QWooGcOfg34I1aKTQgE/j7Zupy2YDNjIQMQc/FCq
-	 TCCXPWFBtZYR8K94ceX/BDQHpWyAR5mVx0SICxARaIo88Ml00XlKYg8mZJ74RBaoqSSHq
-	 b3MY+ChCscQZEnPzL26N6BvUFJf3LO/9jJ0ahyLdnM8YXBYktaoROJxkebiMqmot+OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514640;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
+	b=Q+zLggDWEZQbQb/J0YtsouFJ7sf9wsLNfToxgX4Gfp+DRllYbQrXtVCGwiCuT9ELKoyu
+	 cBocu60RBtRT8HX9Ml3kaIXA1F1eQVNxlnGSgIcQOguVXvtQ/cA7vSgUUa2fHi0dHv0Lh
+	 N02u0SGGynlZq7xjFAJMjY6QaoVeNp5cVWxWdRLvkgA2RIx+cCVmtYlmr47Ud9g3rC7UZ
+	 vc09BgcC6OALZZbJddEQfMO/IGbvD2WAM7i+1Vqwiw9vjBMQaktTluNXUpIW4X12g6xdA
+	 RTPBfZMt8B63e0+riYMEbU6vg6CwQ/9eUIt7OwPA3AGVv1A/v5s0iDZ1DcvTIPdgEYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d9qYUFUu;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eRNyzdfr;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0383606A329
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 13:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0383606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BB0606A323
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 13:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BB0606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d9qYUFUu
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D915A4E419FA;
-	Thu, 17 Dec 2026 13:27:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id ABAE9604ED;
-	Thu, 17 Dec 2026 13:27:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 265E1103C110D;
-	Thu, 17 Dec 2026 14:27:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797514025; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YHxJL8MOZlCQTXnNecDDj5EiYrzVcoeOyRpLH0qT4e4=;
-	b=d9qYUFUuryGK9o2bOVaBUWBKd9OhH5xGLHwJguOiULLVAhENYou/PfdUe/vR+vWlXgOmfA
-	GF4fHuZwS2iLc2xa9Eu6uLEHLbhtgNOw8seGpVkV2mudeUjiN0tO/u6HXzCHBSNbZaul9D
-	r8dIgGBC9qDSsxLKcRm85I+RkD9uFsYbXJ2PfkAaBnD+v7V/lEbJLLbWJvieA9vMPr1UdE
-	A9e2mk8uuqR05HatsTR6SPubA+KEC4SspG0OmJZ8Sxzq0BFqqui0gRQ8iYtJbpFVVuTY9M
-	EzFVOEHVYHNlL8+Mb/6StZpHPHtzB08pOcS7eZzrXihAQmLr7NKWlto+t8Sf5A==
-Date: Thu, 17 Dec 2026 14:27:00 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
-Message-ID: <20261217142700.654b6a47@bootlin.com>
-In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eRNyzdfr
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so455959f8f.1
+        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 05:37:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797514637; x=1798119437; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
+        b=eRNyzdfrmBscqqYjjUEihErkRckjSrq220Hq190XU4XCOs4e+nODJOuNkmjiOiefU6
+         1g4XAUlKj2D4ee88WuFh0wo0t3R42t82X/nxdPy9nPk3IMkWVulXb8ADBzOLnWFo7JPm
+         W7LqBcvJUccBNH21aiTfT7Pw03+9/Ouvs1LyPW9CroL8mb9+Si1Wdq8U42BWEJpI+9Id
+         4ewK3bYore0P+be7QgbWhBk5LBjKiMqYPqKKbK0ynbkyagWQQ+PHiKe2breAL7JRDpL3
+         ST7Kj/refRIsEFSUXRCE/h3oIoAroVQXyGKzWb/ixm1TzScnEWTzPHmbA07QSLbAtO6v
+         97Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514637; x=1798119437;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
+        b=0C2a0q2CQ+WBUuB/zsDtaXj3QeHWJufsy3OAcV6jXvzDbQvo86IN343rykTzyUUQsf
+         quApbHJ7r+55NP6gXwYcqmKq+MdwYBCHVBqRd/yN5SFO5Mg4boiDe9V5xyNKWul5jP9V
+         TErn3+toBVnEkv6YGc37T5hDOzxfhUQxA+WCOOOWk0kc8gr9FG/oc7hcQBOEstqLGqfe
+         4VJP/snYBbGnTgffiFxaK3/YAyLMJ/J0X/5IZQIUvoKXwea+WSiVIqEFVHJEDGK/H6SK
+         FW3JG3mKvBOrD6811Pe3pe4UrCSU2AbkEcPj+q3J6XES6iQR4nlX4ccX6ObMfXLuNTh7
+         dqhA==
+X-Gm-Message-State: AB4q+uGXi+KeXIwpwJgmDP2EBUKfkyJ0bFoFKscEL3GUvTsMryIRPmCC
+	3ihThMJYOO3KS8m5DZIXGQqDh86Jr3jJInjLN9Ya9/6ZFlj1XLaPgoaBDXhlkaD5AyY=
+X-Gm-Gg: AZFdTZcjN4zHcFjk+gzxODsF8OY6pAWOOWn2YOYU+PEMhRa1ZlNE75UQDDvHF/zB39d
+	KY+Hu5lG2G6VtISDgbhhyY6u0TZ17AhwLV0CijUV20GZdTwVst13PQD/6nfO0YsErE8FEuxGeBB
+	dncVddJ2e3VTwk5Y/9eDRFKmlhkicvxYWa9DvYqRIiifC4M3owjtDcdC+gCT3WXBpVrAq1kyIs+
+	AtWyP4CJFaeBiifUAtJQzzz22k3tl8ZxHPkKJM/gCPiVUJNGyt64dhV1OOxm1BlrfKeZozPVh1W
+	pAOeOmyYagBYncEEq/JMwX9/g5Y9R/PtKL6bJJKQTXfBq9omQMc10m1SXMx2+JT74LJbqvHYzfa
+	mkaKWNIjmZw3MH9+VZBrOIAiX8zQTyUB3oGTiWgCCIbJTEmmGE7IhsuiDExvyYnjYMa+5AUZQPD
+	89638YWuH0nWFLzo26uh83Cd9r8K18/MbamsCPlYD0fspw7pYEGmlIBN+WZY0ok2WY0vGtjrfCi
+	FXP5wlivHS8Cozwxfhokl8IYTFzWlwjP6ZdZu4XzN1LrbUQD+uuj8i3fnLS2v+WgwSogK9A8b2j
+	svyOXgDv30YBLOOs2A6OoSt22A/YE8sJhHK1f61G8qVZ/ytcBjfa
+X-Received: by 2002:a5d:6f0d:0:b0:4ec:4dad:e43a with SMTP id ffacd0b85a97d-4ec4dade5ebmr2820883f8f.49.1797514636523;
+        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
+Received: from [192.168.3.100] ([151.42.79.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm13584455f8f.7.2026.12.17.05.37.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
+Message-ID: <29601a3a-487c-4239-bc2b-9cc707a7c9ab@baylibre.com>
+Date: Thu, 17 Dec 2026 14:37:15 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,322 +90,71 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: meson: audin-fifo: use regmap on trigger to prevent
+ sleeping
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ neil.armstrong@linaro.org
+References: <20261217-audin-use-regmap-v1-1-42ea7493f57a@baylibre.com>
+ <sashiko-outbox-274941@kernel.org>
+Content-Language: en-US
+From: Valerio Setti <vsetti@baylibre.com>
+In-Reply-To: <sashiko-outbox-274941@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 17:06:10 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
-
-> Allow the gain associated with IIO raw values to be described through
-> the optional gain-ranges property.
+On 12/17/26 10:55 AM, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Does snd_soc_component_update_bits() actually acquire component->io_mutex
+> here?
 > 
-> Use the shared gain range helpers to parse the mapping and expose
-> controls ordered by increasing gain with dB TLV information. Translate
-> control indices to raw values on writes and map hardware readback to
-> the first matching range in gain order.
+> In sound/soc/soc-component.c, snd_soc_component_update_bits() only takes
+> io_mutex in the non-regmap fallback snd_soc_component_update_bits_legacy():
 > 
-> Check range endpoints against each channel's raw limits and initialise
-> all channels to the first raw value specified in the property. Reject
-> channel inversion when gain ranges are present, as the mapping already
-> defines the direction.
+> sound/soc/soc-component.c:snd_soc_component_update_bits() {
+>      ...
+> 	if (component->regmap)
+> 		ret = regmap_update_bits_check(component->regmap, reg, mask,
+> 					       val, &change);
+> 	else
+> 		ret = snd_soc_component_update_bits_legacy(component, reg,
+> 							   mask, val, &change);
+>      ...
+> }
 > 
-> Preserve existing behaviour when gain-ranges is absent.
+> Since audin_probe() always initializes an MMIO regmap via
+> devm_regmap_init_mmio() and audin_component has no .read or .write
+> callbacks, snd_soc_component_register() always populates component->regmap
+> (which uses a spinlock via fast_io).
+
+That's a valid point indeed. However, as far as I can tell, there is 
+currently an asymmetry in how 'snd_soc_component_' functions manage the 
+'io_mutex': 'read()'/'write()' take the 'io_mutex' also when calling 
+regmap APIs, whereas 'update_bits()' only take the mutex on the legacy 
+path.
+There are likely good reasons for this that I ignore, but since we don't 
+know if in the future 'update_bits()' will be aligned to 
+'read()'/'write()' or viceversa, isn't it safer to keep the proposed fix 
+anyway?
+
 > 
-> This work is based on similar work done on simple-amplifier, see
-> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
-> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
-> gpio-audio-amp: Add support for gain-ranges")
+> Commit c8874647313b ("ASoC: meson: add AUDIN driver") therefore does not
+> sleep in atomic context in audin_fifo_dai_trigger(), so both the new inline
+> comment and the Fixes: tag are inaccurate and could trigger an unnecessary
+> stable backport.
+As far as I can tell this shouldn't cause unnecessary backports because 
+the AUDIN driver has never reached an official release. So far it's only 
+in the 'for-7.5' branch.
+
 > 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  sound/soc/codecs/audio-iio-aux.c | 139 ++++++++++++++++++++++++++++---
->  1 file changed, 127 insertions(+), 12 deletions(-)
+> The only behavioral change here is propagating regmap_update_bits() errors
+> via snd_soc_ret(), which is not mentioned in the commit message.  If
+> switching to regmap_update_bits() is still wanted for explicitness or error
+> checking, the commit message and comment should reflect that and the Fixes:
+> tag should be dropped.
 > 
-> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-iio-aux.c
-> index 82dbba56ec61..08339c44f52f 100644
-> --- a/sound/soc/codecs/audio-iio-aux.c
-> +++ b/sound/soc/codecs/audio-iio-aux.c
-> @@ -8,6 +8,7 @@
->  
->  #include <linux/cleanup.h>
->  #include <linux/iio/consumer.h>
-> +#include <linux/limits.h>
->  #include <linux/minmax.h>
->  #include <linux/platform_device.h>
->  #include <linux/slab.h>
-> @@ -16,8 +17,17 @@
->  #include <sound/soc.h>
->  #include <sound/tlv.h>
->  
-> +#include "gain-ranges.h"
-> +
-> +struct audio_iio_aux_ranges {
-> +	struct snd_soc_gain_ranges table;
-> +	unsigned int max;
-> +	int initial_raw;
-> +};
-> +
->  struct audio_iio_aux_chan {
->  	struct iio_channel *iio_chan;
-> +	const struct audio_iio_aux_ranges *gain_ranges;
->  	const char *name;
->  	int max;
->  	int min;
-> @@ -26,6 +36,8 @@ struct audio_iio_aux_chan {
->  
->  struct audio_iio_aux {
->  	struct device *dev;
-> +	struct audio_iio_aux_ranges gain_ranges;
-> +	unsigned int *tlv;
->  	unsigned int num_chans;
->  	struct audio_iio_aux_chan chans[]  __counted_by(num_chans);
->  };
-> @@ -37,8 +49,11 @@ static int audio_iio_aux_info_volsw(struct snd_kcontrol *kcontrol,
->  
->  	uinfo->count = 1;
->  	uinfo->value.integer.min = 0;
-> -	uinfo->value.integer.max = chan->max - chan->min;
-> -	uinfo->type = (uinfo->value.integer.max == 1) ?
-> +	if (chan->gain_ranges)
-> +		uinfo->value.integer.max = chan->gain_ranges->max;
-> +	else
-> +		uinfo->value.integer.max = chan->max - chan->min;
-> +	uinfo->type = (!chan->gain_ranges && uinfo->value.integer.max == 1) ?
->  			SNDRV_CTL_ELEM_TYPE_BOOLEAN : SNDRV_CTL_ELEM_TYPE_INTEGER;
->  	return 0;
->  }
-> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol *kcontrol,
->  	if (ret < 0)
->  		return ret;
->  
-> +	if (chan->gain_ranges) {
-> +		const struct snd_soc_gain_ranges *ranges = &chan->gain_ranges->table;
-> +		unsigned int index = 0;
-> +		unsigned int i;
-> +
-> +		for (i = 0; i < ranges->nb_ranges; i++) {
-> +			const struct snd_soc_gain_range *range = &ranges->tab_ranges[i];
-> +
-> +			if (val >= min(range->min.io_val, range->max.io_val) &&
-> +			    val <= max(range->min.io_val, range->max.io_val)) {
-> +				ucontrol->value.integer.value[0] = index +
-> +					(range->min.io_val <= range->max.io_val ?
-> +					 val - range->min.io_val :
-> +					 range->min.io_val - val);
-> +				return 0;
-> +			}
-> +			index += range->nb_points;
-> +		}
-> +		return -ERANGE;
-> +	}
-> +
 
-Not sure all of this is needed here.
+-- 
+Valerio
 
-Cache the last value set and just return it here. See simple-amplifier.
-
-If a cached value cannot be used, create a new function to avoid the loop.
-
-You already introduced snd_soc_gain_ranges_to_value() returning a value based
-on the range and an index.
-
-Introduce also snd_soc_gain_ranges_to_index() which returns an index based on
-the range and a value.
-
->  	ucontrol->value.integer.value[0] = val - min;
->  	if (invert_range)
->  		ucontrol->value.integer.value[0] = max - ucontrol->value.integer.value[0];
-> @@ -75,15 +111,25 @@ static int audio_iio_aux_put_volsw(struct snd_kcontrol *kcontrol,
->  	int ret;
->  	int tmp;
->  
-> -	val = ucontrol->value.integer.value[0];
-> -	if (val < 0)
-> -		return -EINVAL;
-> -	if (val > max - min)
-> -		return -EINVAL;
-> +	if (chan->gain_ranges) {
-> +		const struct audio_iio_aux_ranges *ranges = chan->gain_ranges;
-> +		long index = ucontrol->value.integer.value[0];
->  
-> -	val = val + min;
-> -	if (invert_range)
-> -		val = max - val;
-> +		if (index < 0 || index > ranges->max)
-> +			return -EINVAL;
-> +
-> +		val = snd_soc_gain_ranges_to_value(&ranges->table, index);
-> +	} else {
-> +		val = ucontrol->value.integer.value[0];
-> +		if (val < 0)
-> +			return -EINVAL;
-> +		if (val > max - min)
-> +			return -EINVAL;
-> +
-> +		val = val + min;
-> +		if (invert_range)
-> +			val = max - val;
-> +	}
->  
->  	ret = iio_read_channel_raw(chan->iio_chan, &tmp);
->  	if (ret < 0)
-> @@ -100,7 +146,8 @@ static int audio_iio_aux_put_volsw(struct snd_kcontrol *kcontrol,
->  }
->  
->  static int audio_iio_aux_add_controls(struct snd_soc_component *component,
-> -				      struct audio_iio_aux_chan *chan)
-> +				      struct audio_iio_aux_chan *chan,
-> +				      const unsigned int *tlv)
->  {
->  	struct snd_kcontrol_new control = {
->  		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-> @@ -111,6 +158,12 @@ static int audio_iio_aux_add_controls(struct snd_soc_component *component,
->  		.private_value = (unsigned long)chan,
->  	};
->  
-> +	if (chan->gain_ranges) {
-> +		control.access = SNDRV_CTL_ELEM_ACCESS_TLV_READ |
-> +				 SNDRV_CTL_ELEM_ACCESS_READWRITE;
-> +		control.tlv.p = tlv;
-
-IHMO, we could just set .info(), .get() and .set() function specific to
-gain_ranges (pretty similar to simple-amplifier) to avoid extra complexity
-in existing audio_iio_aux_{info,get,set}_volsw().
-
-Existing functions don't need to handle both raw values and gain ranges
-conversions.
-
-> +	}
-> +
->  	return snd_soc_add_component_controls(component, &control, 1);
->  }
->  
-> @@ -170,6 +223,14 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
->  	int ret;
->  	int i;
->  
-> +	unsigned int *tlv __free(kfree) = NULL;
-> +
-> +	if (iio_aux->gain_ranges.table.nb_ranges) {
-> +		tlv = snd_soc_gain_ranges_alloc_tlv(&iio_aux->gain_ranges.table);
-> +		if (!tlv)
-> +			return -ENOMEM;
-> +	}
-> +
->  	for (i = 0; i < iio_aux->num_chans; i++) {
->  		chan = iio_aux->chans + i;
->  
-> @@ -196,15 +257,33 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
->  			swap(chan->min, chan->max);
->  		}
->  
-> +		if (chan->gain_ranges) {
-> +			unsigned int j;
-> +
-> +			for (j = 0; j < chan->gain_ranges->table.nb_ranges; j++) {
-> +				const struct snd_soc_gain_range *range =
-> +					&chan->gain_ranges->table.tab_ranges[j];
-> +
-> +				if (range->min.io_val < chan->min ||
-> +				    range->min.io_val > chan->max ||
-> +				    range->max.io_val < chan->min ||
-> +				    range->max.io_val > chan->max)
-> +					return dev_err_probe(component->dev, -EINVAL,
-> +							     "chan[%d] %s: gain range outside raw limits\n",
-> +							     i, chan->name);
-
-This check should be already done when the gain ranges table is parsed.
-
-> +			}
-> +		}
-> +
->  		/* Set initial value */
->  		ret = iio_write_channel_raw(chan->iio_chan,
-> +					    chan->gain_ranges ? chan->gain_ranges->initial_raw :
->  					    chan->is_invert_range ? chan->max : chan->min);
-
-I would avoid multiple '?' operators.
-
->  		if (ret)
->  			return dev_err_probe(component->dev, ret,
->  					     "chan[%d] %s: Cannot set initial value\n",
->  					     i, chan->name);
->  
-> -		ret = audio_iio_aux_add_controls(component, chan);
-> +		ret = audio_iio_aux_add_controls(component, chan, tlv);
->  		if (ret)
->  			return ret;
->  
-> @@ -217,13 +296,36 @@ static int audio_iio_aux_component_probe(struct snd_soc_component *component)
->  			str_on_off(chan->is_invert_range));
->  	}
->  
-> +	iio_aux->tlv = no_free_ptr(tlv);
->  	return 0;
->  }
->  
-> +static void audio_iio_aux_component_remove(struct snd_soc_component *component)
-> +{
-> +	struct audio_iio_aux *iio_aux = snd_soc_component_get_drvdata(component);
-> +
-> +	kfree(iio_aux->tlv);
-> +}
-> +
->  static const struct snd_soc_component_driver audio_iio_aux_component_driver = {
->  	.probe = audio_iio_aux_component_probe,
-> +	.remove = audio_iio_aux_component_remove,
->  };
->  
-> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
-> +					   struct audio_iio_aux_ranges *ranges)
-> +{
-> +	unsigned int initial;
-> +	int ret;
-> +
-> +	ret = snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
-> +					INT_MIN, INT_MAX, &ranges->max, &initial);
-
-INT_MIN and INT_MAX should be replace by the IIO channel min and max value.
-
-And gain-ranges should be per IIO channel.
-
-> +	if (ret)
-> +		return ret;
-> +	ranges->initial_raw = snd_soc_gain_ranges_to_value(&ranges->table, initial);
-> +	return 0;
-> +}
-> +
->  static int audio_iio_aux_probe(struct platform_device *pdev)
->  {
->  	struct audio_iio_aux_chan *iio_aux_chan;
-> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_device *pdev)
->  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-range\n");
->  	}
->  
-> +	if (device_property_present(dev, "gain-ranges")) {
-> +		ret = audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
-> +	}
-> +
->  	for (i = 0; i < iio_aux->num_chans; i++) {
->  		iio_aux_chan = iio_aux->chans + i;
->  		iio_aux_chan->name = names[i];
->  		iio_aux_chan->is_invert_range = invert_ranges[i];
-> +		if (iio_aux->gain_ranges.table.nb_ranges) {
-> +			if (iio_aux_chan->is_invert_range)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "chan[%d] %s: gain-ranges conflicts with inversion\n",
-> +						     i, iio_aux_chan->name);
-
-This could probably be also expressed at DT binding as well.
-
-> +			iio_aux_chan->gain_ranges = &iio_aux->gain_ranges;
-> +		}
->  
->  		iio_aux_chan->iio_chan = devm_iio_channel_get(dev, iio_aux_chan->name);
->  		if (IS_ERR(iio_aux_chan->iio_chan))
-
-Best regards,
-Hervé
