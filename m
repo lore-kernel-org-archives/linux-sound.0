@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466270;
-	b=r6JmuXAs6/WbiUESY9SJMx9QWad2+ie/uVYf97QuqjUj+vlB81bm8zLsgp75M9Cs2AwW
-	 Z8KUuuKlz2u7yQrJ1omdtJ2IjZ8E23vW5DF8iPtoq53XhBtQba7j5LD4JHJVCXwknyjod
-	 V890uIpuWot6MWyQnzAKJFME9XYjzR7hWLoxjw4usHl+LWzeWW5klLaJt0xQt7Z7e7TtB
-	 0ie5V3NMnd4OpNJmwgxfUGCvwIQmwYfMbsGUwJXXlz3t91BhZ8SvNvxsK0fOuZe1uSRid
-	 LNyBQt8SAxRPELnUNT1vmmLjKACuBTljo8SplQw3URcDy+LfCPVZTGLxHq4zq7Gs1/w==
+	t=1797466273;
+	b=F9vHscZHvQiFsAcSqT5bDZ8XvxOK+QVtld+a8uoF7QTshF9Ce3wCeVcHIyncD7QOZU6h
+	 IJtmjWq0wjtXAZ/mv9mtOoO1XLlKw8zGZMlAzOlffGN0tvX7VJHrAs6wVVkUYXlAL25HX
+	 gdU0Uzylxt8JShgVT/LdmSt7uEDOt1WRMDJvyDhCF8/6LuWFEDyOE/AD7R3woP/Le08Qn
+	 Pfp5zktuQ6cR2gTVweCWGkgMO8spEjNiUqEXVAGewOQ24LyjWEdFpipUH1J8dDKZDblxq
+	 68kWxU1z0taa+4ubuOENtMY181SBcfxEjXMnMtFFmi+eq0orzs/EwRQ3PPNXWjYqNxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466273;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7P+TQ8ekwd44qpCOqkz8Qg1vHSw3HHmZWCp+7m6Qzpo=;
-	b=xEJtOPU8Uiv9c92WA24zus92cJFQPsZOX9KfBawQjxC3ZHuRGEFVvhNQK5ttjz8YXoEH
-	 9etOnPqbJ6nNbLQxp/6/0Ug/J4w7/od9dsFXW3b+Pkx3mJoqvTXZ35HlboXzY5hMZbi3B
-	 fJf9jQQZMcU77WZ/yIRIchAgrxS7lxbuiW98ww1suwAiOHPf9I+kmt+IHfpjW+Ldun8lN
-	 K4hrNGiUBqXUFocHxpRp5jnNHGhPUPK1DPFf1TpYg4Q5P/ZPdJulum2dSkYG8B1W1AD+a
-	 KHa5DdZwgBoJPWBa8vMn0EtOmrV7WMSr9Ce4c/j2pkzp8O4VdwejbE+hJgM4QHc1kkg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
+	b=PrKeG4xK2jbrT3FgcLwBKJnV7AZfDqNn+9rU9ijXwVe8nEA0j6bfuqHS38oI4ysBG25T
+	 OOoiu0xMjfO/T2KT9UflwG5/chb1BhXJ2PGNip6pV3UzsY/3N92P+F8sZ5ukqb1lWfEch
+	 wuF9oUQ0bzmuqbU1TX0bjV/VzukrNG4c7EOQ0rtXCpMGb+ADltUYnxSB/Ep7dk/JhDOMc
+	 xCO/vnZvr2rTfD7wZiTWFGcNHeO0vZCjeJjihQHzUDXtbcHMb0LM9qeSGkVyvvgxRI46N
+	 cRYNQs28T+3XLPdHOku8or2mAe/SyPrCatqy27sP6BtTbWXE951dcPxX3fJI1hY1qGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGWy27jL;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcUua+Nn;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215A6606A698
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 00:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215A6606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEA2606A327
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 00:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BEA2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGWy27jL
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f06ff94acfso1169735ad.0
-        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 16:11:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcUua+Nn
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04bea9a93so1406735ad.3
+        for <linux-sound@vger.kernel.org>; Wed, 16 Dec 2026 16:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466265; x=1798071065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7P+TQ8ekwd44qpCOqkz8Qg1vHSw3HHmZWCp+7m6Qzpo=;
-        b=qGWy27jLqOmaYCabBF2MQUC8x8wN4j58bSdV3jzLe5j4sMV1U89y2JGntaYtqSUitU
-         B+Rucw017835zLOkhkVjSBMZ4B4TZt7kJNlEwoXvJHb5MH69kW+5xWxxHYU07fJjGwIt
-         PIytaJlqulFRmG05aQ18+AHjnCyLgHX+AOLanh5tB1esuTQkJmUpkjDi+pzuyJwFMBLt
-         kQsdezNwOdP0f25OhQIhe3n7XLrmgNUkSXbKDFldGsPf6mqWJFW+hRXz7WCKRAdydqW6
-         B9hrSVxmCETZDl0a9zTAXnOf3Ar3zFSnZPEVNW62P+gbN8+Fo1WjkfcsneQwCdNMbJlT
-         nH0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466265; x=1798071065;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797466272; x=1798071072; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7P+TQ8ekwd44qpCOqkz8Qg1vHSw3HHmZWCp+7m6Qzpo=;
-        b=OAAb6W9WVnF6u4lRWYyGf92NGM3XNPOS4UQdlAUKGAD4/XfheRwvmxsg8O1C27ojuA
-         dqrN3c5eLRPn1GPXL7IfA1OF4kez8f3pzO3ijhgKUuQNKw7YGbFflBLxClWoA4vC/0I2
-         qtyeYo2nSltx0R0n/z6YnkB1EYd8kRltv1vK4iKTNbz1jGPfVKASyb39Ls526STXW3j0
-         qQVTkSjHehTGy7RbxK5JM3VZCpzFr0PAA/h9axm49EtFb40WVu2nCMRXUHzmkVnjmTt/
-         ADRBg0CbCRbVzIPJrkarOm2m+CpCD+DFdEYerObMKhrwYsmAdbk5yWyF1hr9rTCNX22A
-         UTtQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2wSsRPbWZC+efPgnHxcpNCfkp10fD7/rdy8nKmfw8rCVkB8wxr6GFNzZUz+fK4kSj2i9knewql8qKcA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7TCDoIRYO9jBAk6z3ToZm08I6Ex80vx0QgXkJyjZEz+6HsG5J
-	9XSOIy8FccRENNNluFxhnfziOKciWlgCqWjYlDQIPAoE159LS6AvHY7B
-X-Gm-Gg: AZFdTZehd9vfDNsDKxNlrhD5CQtJ4A77kn5bDIskwUb3NBltcNAN903FcaciTiRuyI+
-	bj3isYtcu7vJxFrOFd3RtfTtKRcnofbKUDAliZIK0TwGWdXWWJFzvGZJcEOEAISKJHR1rBxd2fa
-	TChKk/HsQv9mJU+8cb0KA03vVt3/ucJI75bchG3b9sh9cOCCpNaiXLIRbJ+70B6PXXDzdW1YY2Z
-	sIg52iOMmO6dLbVmFkFYUwaJpxP+CQ5+ps8trnpcQM6ySR3fPadPOMIw+5SCDqY/7R9nFbnd4h6
-	mIWgsDhpJXHUnH1ADhSV1LlhNVE84GTqDIk/bQn7rL+HStdnTDTtZEqAVj6KcQbgzOxk8vbQGre
-	Q1Fuv+0Nv+VZlQICuqesqGirKvdwIRA74eYxBFSpGzXNjBzQXKGjf9UM0ZHhs3PkUKyExVnZ0xN
-	tgLKuWWeIR0T/LngvklzRdNZXLzVs+EpY08D0Eq/TPR+fyZuI7U9HmXkBFsfJFKe/9Z3oecgM5D
-	LGHuasXRODrhk8ZyCtkxKIEOvB0kTXw9FW8863Q/FGbeUY6ZqxLdBzhax+ga7I2x87nvm+Tfu4r
-	2E4PXry/VIut8um2tAF5D/CiyoZq1k5A9hrHe0ekXhnIPQJpLb+UsIXmyfmTdEbX6cGRYlHeUtp
-	RCsoVdtfLOvuaM1IKl4EuBHJBEwZJYwlszHauG/Xcm14VvVFNmZbF4zeahf0oZOv5PdZE17al40
-	jcx4wwPK9oNSQhmL2A5WV2Nett3mw=
-X-Received: by 2002:a17:902:d549:b0:2e3:1bb4:6121 with SMTP id d9443c01a7336-2f548ca4fadmr1039685ad.49.1797466265373;
-        Wed, 16 Dec 2026 16:11:05 -0800 (PST)
+        bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
+        b=gcUua+Nn6DKdclglCC5r48MtUoYNN6LbItYPgZLvrEC71IquYB7Ve/DvJod8va9062
+         YLYFqXMQFghJy0GPKqP5OLb+T1729xSAWoNKl++vGUhPerM8R2K5U7K+g/Xvo+VWaYlt
+         bCs3xR2vw/6eLIhlNh/K7NtKDTYgdOQy+91YMHbdwgCuNwqYVHJCxcyUZSiaj5Gzj/4u
+         FoS9a/KaPW+Vo1RR9LiWcVVGsBydFteJNCJQKuol1HpBVqd9On8oXY7dAGyR/zfye7cC
+         g8zWXHk+zpsv3i2YHpbVKbISV0lWjHoHK0fv/rL5Eykv2hTGDVcQ7qe8knAYAZ0wTOQf
+         VkaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466272; x=1798071072;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d/DNfBA5Fh4BXeh5vtryxiqh4fHckeMgaERzK9jivn4=;
+        b=P6RL2PnhahwMrVmpdFJbFntXZwvU8r5Qu3stEdbP0K4edtxbfoARcuZaRA/behdGTx
+         An+FKX2Ut7Dzlvm14E0odAhdk4fgeZ/eXZv9gWPJH1i97FBHUTVG18BZ3BakJWjjdy6S
+         id7gUN3ETI12rDd5GAojsJJth+AB9eNRnMaEsNxvG0QQr2nYrPaTHXuMuW1h5N02HJbk
+         OnT2+Y/igXBozpZdHM64An9Tz8eH6A+qsKVnhTHxy/e99CbdfenJisTUS9RMB0xdYGov
+         1ziBmWLuAfPDeyLKildecWzOo4ujQGtrNtI6mNytdGfWVXMaiAF7jFLSH1r7nsbx/l8Y
+         hYdg==
+X-Forwarded-Encrypted: i=1; AL+hErFQY0AMNHiOKPKNY6bITLxYn4ogL7BuOiboVbb6/S1wLmMD7P8CTYVpofMf1WqJEHLyneJv+UUhIGqM6g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPPzSbfvdevN9vCGcGNBV2kEtEJkpCCVTrBafyVXoNznpyh5Sn
+	jrBq6IMGytlartM1M9QSxWBA/ppOkIF+QOAg+JDS9qjw+A7YBBRYwe2a
+X-Gm-Gg: AZFdTZeW/PL250JFwPlYBmk7W+Qqnma22+ihhXyYuXK1l+LCVJNK4U6x6RhQRQBIJg2
+	YyYHjIRYupkNcB8cEQGPUC5pxB47d5xj8eTmDmFnjZx7Eil8JTE+x7ksU5kgDmVjHVXTpUZZWg6
+	uX7qslRe3zYGyB5KfmRbnFpDCCXo+MI6SaC4jG23wgUPUi4k99gTrMq7ZdBHNo/1WQ9M4LNmfKh
+	MGxoCfZ+bWcGociGcpqxgnwvkOyxhUjyzv4gV+Lsp2yDLTPpiiXrYXuSnkaMpwD08sn5bJEEdHP
+	i2cPBs6Tr1KvxcDe2XAFafhoXZag22NtKOkiX6UxzGxK8fd+Mvhr6wc6JxuPw24+xSGoyN/gBHH
+	MSm1KZYrw6jkGhtlnf1VoZwpttS30Kp+8YEkQ4ZwxB7qT3ZsFT9pGckMElgXUoH0Heyx6Pig+XX
+	MJQWJS/vksXGAxTnK7KWZ0Yz3M0YQqVu5Lad3nv222Gs+OIMZoJDbL/w+4HreWLaY3Vd2oCJEtY
+	c/NGtuGADBNBvUl+x56rL1IUTRPqozh5rB6Y4C5wTIagvF9OIF2FlC2imHZq+p5JbtyJtzkx4Ay
+	eKhYrtnwDEjbGaUwA4J0GgmH3ARY8rCpHnCP7+8/aFhHL3CkbUXcqcpuypIL0EeuQH09vESVCs0
+	L+KZibrMnJMf3aGJe1BItSLyGb86kG767kohI+/vI1PWlLo84symK2A6mKUhpSKDsAnRyhn2IxR
+	5Fty2IRxfWVxl2sGpBPQGt6FOHqis=
+X-Received: by 2002:a17:902:fd83:b0:2f5:3364:7270 with SMTP id d9443c01a7336-2f548cc7b6fmr1152565ad.41.1797466271902;
+        Wed, 16 Dec 2026 16:11:11 -0800 (PST)
 Received: from localhost.localdomain ([2001:ee0:8204:a678:cc19:40b8:6400:d405])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54078ff43sm4516735ad.18.2026.12.16.16.11.00
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54078ff43sm4516735ad.18.2026.12.16.16.11.07
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 16:11:04 -0800 (PST)
+        Wed, 16 Dec 2026 16:11:11 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Shengjiu Wang <shengjiu.wang@nxp.com>,
@@ -94,10 +95,12 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v5 0/4] ASoC: fsl_micfil: Fix runtime PM and resource handling
-Date: Thu, 17 Dec 2026 07:10:45 +0700
-Message-Id: <20261217001049.1309-1-phucduc.bui@gmail.com>
+Subject: [PATCH v5 1/4] ASoC: fsl_micfil: Fix regmap stuck in cache-only mode without runtime PM
+Date: Thu, 17 Dec 2026 07:10:46 +0700
+Message-Id: <20261217001049.1309-2-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
+In-Reply-To: <20261217001049.1309-1-phucduc.bui@gmail.com>
+References: <20261217001049.1309-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,55 +114,42 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Hi all,
+The probe function explicitly enables regmap cache-only mode after
+pm_runtime_put_sync(), but cache-only mode is only disabled again in
+fsl_micfil_runtime_resume().
 
-Fix several runtime PM and clock handling issues in the
-MICFIL driver, simplify probe error handling.
+With CONFIG_PM=n, fsl_micfil_runtime_resume() is called only once,
+manually in probe, and never again afterwards. The regmap therefore
+stays in cache-only mode and all register writes never reach the
+hardware.
 
-Link v4:
-https://lore.kernel.org/all/20261211114602.787526-1-phucduc.bui@gmail.com/
-Changes since v4:
- - Drop "ASoC: fsl_micfil: Hold a runtime PM reference in IRQ handlers":
-   the MICFIL interrupts do not appear to be shared with other devices on 
-   any supported SoC (i.MX8MM/8MN/8MP/91/93/943/94/95/952), according to
-   the SoC device trees and, for i.MX8MP, the Reference Manual (Table 7-1).
+The explicit call is redundant when runtime PM is enabled, as
+fsl_micfil_runtime_suspend() already enables cache-only mode. Remove
+it so that the regmap stays writable with CONFIG_PM=n.
 
-Link v3:
-https://lore.kernel.org/all/20261209133851.1244-1-phucduc.bui@gmail.com/
-Changes since v3:
- - Merge patch 3 into patch 5.
- - Move IRQ registration after enabling runtime PM.
- - Fix the condition used to check the return value of 
-   pm_runtime_get_if_active().
+Fixes: 367365051b06 ("ASoC: fsl_micfil: Add fsl_micfil_use_verid function")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
 
-Link v2:
-https://lore.kernel.org/all/20261208111208.58926-1-phucduc.bui@gmail.com/
-Changes since v2:
- - Hold a runtime PM reference in the IRQ handlers instead of checking
-   regmap_read() return values, as suggested by Mark Brown.
- - Updated the Fixes tags based on Sashiko's review.
-
-Link v1: 
-https://lore.kernel.org/all/20261207114143.491580-1-phucduc.bui@gmail.com/
 Changes since v1:
  - Updated the Fixes tags based on Sashiko's review.
- - Checked all volatile register reads in interrupt handlers.
 
-Compile-tested only.
+ sound/soc/fsl/fsl_micfil.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-Best regards,
-Phuc
-
-bui duc phuc (4):
-  ASoC: fsl_micfil: Fix regmap stuck in cache-only mode without runtime
-    PM
-  ASoC: fsl_micfil: Fix clock leak on probe error path
-  ASoC: fsl_micfil: Simplify probe error handling
-  ASoC: fsl_micfil: Use devm_pm_runtime_enable()
-
- sound/soc/fsl/fsl_micfil.c | 129 +++++++++++++++++--------------------
- 1 file changed, 58 insertions(+), 71 deletions(-)
-
+diff --git a/sound/soc/fsl/fsl_micfil.c b/sound/soc/fsl/fsl_micfil.c
+index 588b3b8b68c5..00711900b2c1 100644
+--- a/sound/soc/fsl/fsl_micfil.c
++++ b/sound/soc/fsl/fsl_micfil.c
+@@ -1658,8 +1658,6 @@ static int fsl_micfil_probe(struct platform_device *pdev)
+ 	if (ret < 0 && ret != -ENOSYS)
+ 		goto err_pm_get_sync;
+ 
+-	regcache_cache_only(micfil->regmap, true);
+-
+ 	/*
+ 	 * Register platform component before registering cpu dai for there
+ 	 * is not defer probe for platform component in snd_soc_add_pcm_runtime().
 -- 
 2.43.0
 
