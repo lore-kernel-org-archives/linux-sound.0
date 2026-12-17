@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537004;
-	b=QWetPfXp9nU+LP+IiO8HxlSQ0O/PHPJkemJZXoCsC6dhQBSQZKJPTIQASdYahonJR3YA
-	 FNZ56fat+u9h+lNfssfJ8boGCHheCZ9ESDyqPiKWfCt/cXjwXVyVqT+nnU7kxx8tp0/x6
-	 d951i+xOAsozroct3c7dY/sJ3rziri8G1NIDqRPdg1cWAmDQcc5uDQ5ZopHLLsJLizyGq
-	 UbQ9X4+LcyPOOqXoY9O1Wi9j2Lm+fBvvjrlRSb3dI7V3VH5s4FFYo0eDfBNeiyCsaUaQJ
-	 6GgmVrsum/RuyhNaiDljUll2tYsV930+URSn+3dJM4k30V9pXhvfhCNbLLiZZZwZqrQ==
+	t=1797537007;
+	b=dQ07HS+EUTMcszZ5R+e7MAF0LVObxZ9ZRTuWoZDQyG9qLtDa5azBhjN8WrJnNO6g/DIm
+	 J1fRCkrBjZT36z32Gk9YW/0cwAqZUSnKV3JW/n287S7hGVmhrA5LX+7OzsKlOoFEvYEHk
+	 aKNbwyiPdMeJ9wnAT1vdC3k6wzULGb+PU6RWkksbvJ1mB4jo7RG+mtK0Lxyy07a0FO4kE
+	 Sc6Orap045BIuRQyq2HB6HXJ0CXFp2SmwoBpoagYMx+crE//UqkCKvgDYpKgexSgLeEjx
+	 OZl1Rphrh2PxtCFcrKTIUjuNsIGU8vTGDPlMclDHU15Q2VRBIMy50igv8B2sqe3ov3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537007;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=3QrVVbJXDoMRKjOoYQ4xV7n/zxVeoFNQ2/RVh9lBse8=;
-	b=BUyTjts54B9d2j7Rfch6lsNZQEQwB+Hcq8fOZaDWDW/5vkyzSMzuIYjfx80+IxYhPsLE
-	 pzgtqRaXYMxpm209VdEXVj9WYb5Nv9Vbx48s6FYsJ1EPH6ABLNKIDVkkmhMt2tFcEPzSg
-	 leIrSyiAd+lM9WhF+2hUyqbL5CaJW1nnwJf+E/ehY9hs18pB5Jx2WIj8WfVXeZX7oPnHf
-	 9OBpeoh85KeS0QnzuBKRk4t2rYkULdkvXGGuZGOPAfv6Zlp/4EJ78MFnf67FeMMI/CY2T
-	 EjbdK305kSQGemE3WWYQt2HBJSrb/eHDmreFWTyuST4JzVmZrL9Fyzn8a75zwXkN2Zg==
+	bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
+	b=sW75tNzK72bQBfQnNXOYPJZQGgFaaEDBNCPCevEuDnuttnxIWffBV86lVSni/UrtCz54
+	 mwzkEkJLrOs95ksC0c6jHatQzkhfZLQ99QRHGLKo4iaOc4H3aMgwXwodB8K27rHd11ZiP
+	 GDNHTxIUVPx335X1bBGT7cdYYhDKyU41EuPxSAUF3kGffAAliPOzjDYdj8UJYe8o5Laac
+	 OXnswdhXKFyToVQe8/Jq7aNSqOraxQfRPkLDp5B4wNcwM1jt04hPo+RvYrxY/dNB2GOuL
+	 FugLbfzhw9cktHwNIUQSheZuJk85VfV/nTqZ7ytTGGUtm8uf4oOLSpGhTKccB3ij3Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpYKeFvt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBtw6ggw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJQntnm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jliKQ+t5;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60AF606A331
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60AF606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268CC606A331
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268CC606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpYKeFvt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBtw6ggw
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHJnEFo3086456
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:02 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJQntnm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jliKQ+t5
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHJiYW83517970
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3QrVVbJXDoMRKjOoYQ4xV7n/zxVeoFNQ2/RVh9lBse8=; b=CpYKeFvtB+riXW8f
-	h6Y4GVySa1HLezeOLVCTfGTsj5eXTeM6rGxadJLgjdp97DnG6IsQ21vqLieBONyV
-	1CXRyoSBaaMKrQWMNWdpIB2VxxSOxeOajC1w8fu4zunz5EkygnmU4FXo4kpaK62Q
-	VvfY9RcmSXsHLyc6dkxOv1uxLRIyrr+/tYHoL2Sre7IjPXTKEjs+Xk2tUIIqUES7
-	i6K84thmwENZZcjL3QEZJk4JyTP2WdDpAwsMBGJc0BLsFvYU5jPGzxUTDfxC5COw
-	e1KXa0Oa9ifZ1tIO7wwRYBMrsp3eWwolQhNXA3fNJS0lRAt5pdoPprE9ED0DkJgx
-	YDMcwQ==
+	hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=; b=iNJQntnm1WTj2adb
+	l2EaoZjBt/idlXIMyZndojf9PmYM4hvVuhRZD5JrgDSOcVve3Px5Cbu1FoUjOJrI
+	6n+Qm00tD22vjf4EMz5P6HHQZFdu23MWYVBnpUBg147B0aW7b+Jg+9jOhK2EaKWX
+	7+fgoZonecue4RZbAMXPB8oGZYgXeOroygwjv/f/sU3sRXOkdBKjKfhKGnaL9vpJ
+	Qe0ACfSINQsWu/G5JiX+8zUUxUBUS6z44Ilegg/TXlv9Y8YXD2AWPhO2/kg9g0Y/
+	HobgVKUDckqkqfCDRcfqLkLZPFs83m+IzapR5U4dG+joYkp7ddOWyCC8inhNnXWP
+	ukbKzQ==
 Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7h81de-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hr0wk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:02 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9493e89d4f9so178217085a.2
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:50:02 -0800 (PST)
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 19:50:06 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844e383so211856585a.1
+        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:50:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797537002; x=1798141802; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797537004; x=1798141804; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3QrVVbJXDoMRKjOoYQ4xV7n/zxVeoFNQ2/RVh9lBse8=;
-        b=gBtw6ggwPuXdvjujWLIVyVwr22xi9/18o4iPZ5uMsm19ouGm68hMK0+pK5MvmD2LKQ
-         37pXMur25cqpxvJX/yTr2JJREsntV7oO5RB2b648AJjPUpiXpSgdx/yrfZS12kK12BQ0
-         bdIKyp24pHSVvJaZmtfn7EPZSt6OEfLBI8HmFbSLZ6PCr9ZUaX6xDPFlnAoJiW/5NtlY
-         Es03uN7OmsEQCrSaxy3RH5Y65kvAjGGaitjUbEM2aqKV53/qqXAkuZCnHi+56piwmVb2
-         QkjuX/yUsd5QDJVMKw+4lp/XrTqEqEBtqylHBvMLVx3OMfBGuA12Kj+dkTAbmrM/KC/l
-         LgVQ==
+        bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
+        b=jliKQ+t5hT6e5dchzhdomrbljqRJ4V9E/7ssnrBBkip2mDdt1miZTSgo4r6lRvRUBn
+         Hn4vL2At0dVk+gAgF/dTfN0PKN6534/PlBdHINHEx8mJT6dPmhAQZAhx9RRFq5PDGrt5
+         XkQWF6zD0uzNXIk1WsjT2yBceUqJxVcDXT0K3QwkgI8ByIZYBkYY4BV4xiC9rMIyQ4kX
+         UE3xINvmSdfpmztNMYmohBflhJ1mi6s6j1RclBFmNx5YT2rJ9G4bCUSvFKmPxuv4VyId
+         5Q4EPmkGPKotmk9vdUQc+Kf4ZITIIO8DXk69QxjRbNL7H/Yr6/PvxnDsn02Xao3rfek1
+         sFUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797537002; x=1798141802;
+        d=1e100.net; s=20260707; t=1797537004; x=1798141804;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3QrVVbJXDoMRKjOoYQ4xV7n/zxVeoFNQ2/RVh9lBse8=;
-        b=VHKfuSeFOn31tyEqCGZJVGnNxan7UmCr+96Qate0v0kKkxjZgALkRuQgKr8SXPQ7m8
-         fNvFv52B4shpiTpc4j72qZqFNOVE5QwKJ0Ft/vv3N5KPU3y/5q5g2F8v0QggBxK+9Knw
-         UhfneT7IAvxgRJjc5JNHQhZSW7JK89nfBjLlqi+IwCB1CZqrnLMgPDuQlU54IxLJ/OML
-         GBW1fNilwTXMIiwiceZhuwOIr5Cwvhu3E1ItTSNjusRFLB9POsFXhnls9pDx5cRgyrmT
-         bt9bM/KrXKlObUVu7qvtb8EvtAkN3vo8YDfp0t3Vn3TORpazhdY57VTVcHDRAc3wnHMX
-         JHmw==
-X-Forwarded-Encrypted: i=1; AL+hErGjKfY+jfbNAWrPDxUsr+GP6jSHOV8KQkpri9+EGREynjd188d9eG7sP6pvqum1EXsU3Ar/q4SH/Vhf7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGY4nUd1sgrn/JGqxKISS0e8TNpXShQ7eV627bcRDWxVSGANHyb
-	mjsMJUncVqYaWCvez3rdwfvg4lC01CeY4pkr5j2gSGYQKuHy7V6ykUHrdLgkF85Eaf96n2LoDzu
-	j8SlxG4k8yBy5UkJloHPPAKfImO4U380NBkeyhmNi7lGUu6SZ8mnMevtHhVBEcXP9dBfattreOQ
-	==
-X-Gm-Gg: AZFdTZejutVN0hzNCEqlUtyKpIH/a+XgrmEIQD9xzU8Yt1fA0hw6puQgcSdEE8dOrcL
-	0BiyzogIdiBVwuxy8T1EtYlibvz5PO9UyV+Pk97HkdePFfMqWXJOK4SzzfkeuMJcw2G6A8mPs58
-	ZOzmGeG940xupEp3WnK+FMrSs6Y1RbtRzijSNHNVin9otRJyybnjr5aK5197yaWracuFRxccYEB
-	0KR8StFRvlyKLLSwAvyNXWEgCml36ovlamOXmTKBNozHi2C8K73Tml8/srtUUR6aVhs9mcA5YxL
-	BHVxCuPhStw00INyXiptcMtx7Zm+2P7ATM8cMcOw77KVIBkGPk4obeT72AuDoBhI/NdI0e4yS69
-	RXc43KAhOtrJpI2yI14oN5NFdjJzPbGqOePq/2ZbKMpi4mTgc7VLQQoRz9Oo7JwLhH6zJF8PbaU
-	x+lvVhz374Z8IT/Whi2wJR8Am1ptTVID8+4Td7kWVif3rTRVNVJNpE6DvO+in+7mBf7VreAzoQ
-X-Received: by 2002:a05:620a:564b:b0:94c:b159:dd2c with SMTP id af79cd13be357-94f13e1cb8emr427271185a.81.1797537001788;
-        Thu, 17 Dec 2026 11:50:01 -0800 (PST)
-X-Received: by 2002:a05:620a:564b:b0:94c:b159:dd2c with SMTP id af79cd13be357-94f13e1cb8emr427263685a.81.1797537001028;
-        Thu, 17 Dec 2026 11:50:01 -0800 (PST)
+        bh=hWWt9I4wE7tVb/RcyEq99tQO66wz3iasO+taGroEeys=;
+        b=Yor4qDb43tAauIpAapZGIBCykXpGZn6mfziuDLMoqGMoTOq5IrnAPDMWSLKJ8H9rxZ
+         XdE6xspzFTJqVASIWp3za0r2C1Km/zKN5XQ1FdbRMH9fjRxS35P+Hrukw5nJpTh+AtFp
+         zRGo/VCofm6ycxyDgpN7qXc+yFXKDsaOg3BUVr2jTibqwZNpo9hebYx8Wdn8OPMWxbcm
+         gjGlDbzV4/oguv/domHc4hazvJFyU3G5xcMNuqboxiz2ea/wC3fY0tCoo+5g3ORZOkSH
+         7AaaPjmCIyvAefXzRuCt23bBRozfPIF2MI7ediGlJcJ/uVWHD2njzCFr/T4vyY953zXe
+         /wcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGppfnntB3JPTKGL9nPf80YcVhwqTCqCDxD6P4LFSOUUIsj9BeSxyxMjmTJz/LMzekUQRZL7gdLVAeMCQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx1Uy4pbsdGilU3q4Zal4AGnJK20JrzyNuB3zLRHFtL5xdwI3Q
+	HEuQjEDRX1TG/+OHWmMAALkA0Rlz+jLDGhSCijRb9dmbYktalfMZsqzU3+P+WNg3CrBoAntma4m
+	j+F0547bI1+lus4JqG0cqI/EmJFY28S8QNJSfXU6AjKYrmNwjt6pJkGnCybTvCNEruA==
+X-Gm-Gg: AZFdTZcNRwV02/ekgSedpg98r5AHW+LRHHku/L7iWgXaG0kmo3a/apE84jMYJPMV/t9
+	XnqiAowFs3y4enD43bczJCiheNjHx42K+TnI4fTRw99qz/1B3mpHW+2bjo89Iu9Dt0JZu+2pM4c
+	GOOJAkSb8PGOjt1uc1ODd8xqsV/uVFELFrRW5IDkcvQdSaBI7+GK1lj0iWeniKJBk3TxU/qpAeg
+	vEZzyS8gOu75k2HEvHMnv2ThN0EmFaSn5QrHVMpnGeg2XN1qzAHzrcs4l5bAz0ddw0psDh7OCbo
+	M9oUzhtkRF5GXX5bufTauf/08S3BbWIjkkZnrsUVgllKMG7Zhhf81Kgezgwt16JH16oq3yTdmiN
+	ZKR3tir3MbqbaOiMyeR2W5r69Sgx17bujGPPhTHQ5kc+I/qRhC5f1Ftn+ATZ4ybvus4Z5fzBCQ0
+	csZuFG7X5cc+/dGyUna66SHmO+6wZjxhlI9gI1lF3jXNgLT8MshMzk1yRrznmxtip9O916gGMU
+X-Received: by 2002:a05:620a:a881:10b0:94c:993a:82d9 with SMTP id af79cd13be357-94f0ed5ddb5mr390747285a.5.1797537004369;
+        Thu, 17 Dec 2026 11:50:04 -0800 (PST)
+X-Received: by 2002:a05:620a:a881:10b0:94c:993a:82d9 with SMTP id af79cd13be357-94f0ed5ddb5mr390742585a.5.1797537003861;
+        Thu, 17 Dec 2026 11:50:03 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c565aad5a4sm292560e87.19.2026.12.17.11.49.57
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c565aad5a4sm292560e87.19.2026.12.17.11.50.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:49:58 -0800 (PST)
+        Thu, 17 Dec 2026 11:50:01 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 21:49:52 +0200
-Subject: [PATCH 1/2] ASoC: qcom: q6asm: fix PCM streams on MSM8996
+Date: Thu, 17 Dec 2026 21:49:53 +0200
+Subject: [PATCH 2/2] ASoC: qcom: apq8096: fix 24-bit streams
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-q6asm-fixes-v1-1-ab9729a54e64@oss.qualcomm.com>
+Message-Id: <20261217-q6asm-fixes-v1-2-ab9729a54e64@oss.qualcomm.com>
 References: <20261217-q6asm-fixes-v1-0-ab9729a54e64@oss.qualcomm.com>
 In-Reply-To: <20261217-q6asm-fixes-v1-0-ab9729a54e64@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
@@ -128,325 +127,94 @@ To: Srinivas Kandagatla <srini@kernel.org>,
 Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
         linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11467;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1909;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=glg2BfpvhdSctxgTI/G7x8IEqkcwUs3jPm91ORji4AQ=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7aKzUOF40nTevtZIg9s2fbi1nVn0Vlzd1yx4RWur//ln
- G/QqFjbyWjMwsDIxSArpsjiU9AyNWZTctiHHVPrYQaxMoFMYeDiFICJNPez/7MLWP75GhMjR6NN
- pVBV/UmpDRzmD2q0am/vV51RkDZFhdWbX2JG5EU/b2E1hwMcjyp+T1us3PRdbN2HpU8Y17vqnz6
- ePI3xs6Pb4031d13e1zDxTL8n4B5zhblJZ6pCt9eKK6c61yknz4mfsmHG5PQPP2MbrpXMKtqUd7
- vCZ1XmN73Nn7/kcPef2m7cLygRweDjomEu9Ka2r5rRa11FStAEYBgYr5zFbiH1r9SkV8P5XPzdL
- beSzzYKT3JuWHZ2olqqpcj7xbw+20omHPhqtfZe6aZjGQFp5X/4OR5zzG48vanlxvfAGbxVNbJa
- Lz/67NHhT9T9cLjdwDer0Ybr6MnjCySyGWdO7Ni0bXE6AA==
+ bh=XP/L4JtUekzUyACWBQ0Tp9MPpFKdXlQcU7h3+77h9u4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJDzis98DK9MB9TxKH0JkZ+it7syfmdZnIjCzw
+ O4dmItcE7CJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayQ84gAKCRCLPIo+Aiko
+ 1fprB/oC6IC4Tumals9fd+eyO4NlSwyr9OCX1CjoFddiWGDOAjylh+/PS47eMNoyxC4kGlqoCDE
+ O3cYY2ThqRRkcSjpR9nAxGImVP5IJ8n54xcxhOQ/5hEtXKRPMTWCfFK/KjyeyZ77yDnHpUXOTXJ
+ x92E6H5AKOQEn/LSW0sOUbBLSYhhJ0d+Mxu3OhhnOzLukZ7dYnpiEnEeSv/YYdvI5vrqqIkcMo5
+ KHf3YwAV/DT7RUQwUDet4wX12F2afkRJ7s3oGgPuXqfUnoReg7pZlzOx874bfJmkhOSxMyIOSqP
+ moyw7Z+cKeGGznqCYiiUQY8h+ze/cnz6SLn/cRPDuph+9jv8
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX1ZL6Sn+iBfvc
- trx/jOTT+PUol/d/kiFbEMGktCP1uGkIIIqrA7Iqsi51plI/nfd9e56fzfGHh/QMb8BdfA045P0
- 2TAEi9g692eKParsJ8DDnQYmpBpR+1LDXTebTAYqHA/tWZwviQKE3sFUQ/U/qRwRjd/g7UWpiNl
- JrKQobXjtV1OGtN9+ZX/vUjiRLZ6cda9Ke/p968eM27eRuaA/eGD0Lia+4k9xsa+dBFTUbYDeYd
- dFD3gndbLYLCwk+QsB6xHKlC6/vjO3NEQ9VBDP7Sbv4npS1fqgCGjCP/fJUjybKXmN+juojWSG4
- YSMvcfnRclX1ttG5qud+yUR6sKgNP6/zHADwtwUy8VYWih9/6oN0uCpYxfSAlK0bHkikCKoIpOa
- DcxonVPFU2GNSRaP8b8/QZ7XTq/WL5o3iBsfwPe/r+xk+vW+bgp0LjaVTD/R3/CU+RCfYpKC+qY
- CX04Hbw1gTj4iFvtBug==
-X-Proofpoint-ORIG-GUID: gKcTbt9RZecuzg3l-N_Gw8G6FDXpfbxC
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b243cea cx=c_pps
+X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b243cee cx=c_pps
  a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=4eKOQDVlWBKRYCVqANsA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX8mgIqjGbtboM
- iP/RyDGJxGvhctISXKJthXkr79hmqPOx7VVhg3FiVptuZ51QYGeVODfknLzqX5o1mmByu7xgz7K
- A5rOslaekgk/OyMjS949drmEqSgpRmc=
-X-Proofpoint-GUID: gKcTbt9RZecuzg3l-N_Gw8G6FDXpfbxC
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=aZISvJXwmE7g5vEM85UA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-ORIG-GUID: ljM7MAyn0jGDu3PmWH4IUXQlql6ox-Lg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX1n2+OJQ0FYeH
+ ZxLUanpF0Qjoi3r4U+xblg0BVQlJZfmk1bv4Y4iAMEq3un6tf8o1gYeLZovU0Vv8l/DP2ShG0NQ
+ VbkqGzatl28PmOo5/xzFimFB1LXUYfW0PUCpy2LT8J0O4j7bWL/PJnm8Xu7rO8Xp+ur756Fa8NW
+ G9yFpYabYgigT2/QZUd7IEeJFrlQDv9ALJ/93W8bkVISQiR80Sx1Kxv8mO8z/99pCKGdkwd+RkG
+ O8tmVCj4aNPi3NPIJ7GScE4cR2gc/3urrZaXmFAUHJov1D3ro3tzSMJs6FvuC2I8OybMgYV5DQd
+ NiXcUZXM4pHKqDIQNmNzoKHFDZaP6xXUdVBV1av6YPj/VnfjAEWMHrsC3sCaMJeQcYpo0DpfWai
+ LgW206SrZhLmOuOmhLjBrUeHOb4iwCs+FWTZxGMNASpU9giDa1n34UxEQv6i739e6VqUkhSVA39
+ mflEDWe1wtrV1I5E6rQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfXxzy1tIZ5OHFe
+ qpwRftkBitCsDTafNRc+oeH8qLmVT1lcVN10n4ufOUh4tzOq/Jt3I7WtMyaJwJpvpZL6MIRPhcz
+ aObWZG4iGVTddg7Vc0c7DquyBDlSp+k=
+X-Proofpoint-GUID: ljM7MAyn0jGDu3PmWH4IUXQlql6ox-Lg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170078
 
-Opening any PCM stream on MSM8996 fails since the driver stopped using
-the V2 media format:
+Since q6asm replaced S24_LE with S24_3LE, 24-bit playback over the WCD9335
+codec fails with -EINVAL. The machine driver doesn't set the format of the
+backend, so it inherits the one of the frontend, which neither the codec
+nor the AFE ports support. The HDMI port even ignores it silently and keeps
+the sample width of an earlier stream.
 
-  q6asm-dai ...: cmd = 0x10db3 returned error = 0x1
-  q6asm-dai ...: DSP returned error[1]
-  q6asm-dai ...: q6asm_dai_prepare: q6asm_open_write failed
-
-The ADSP firmware on that platform doesn't report the framework version,
-so q6core falls back to AVCS_GET_VERSIONS. The versions returned by that
-command use a different numbering: ASM has the version 0x70002, which
-q6asm takes for the API version >= 2 and selects the V5 format. The
-firmware supports neither V5 nor V4.
-
-It does support V3, which also carries the sample word size and has the
-same layout as V4, but without the endianness and mode fields. Make q6core
-tell which kind of version it returns and use V3 unless the firmware
-reports the framework version. Such firmware also rejects 32-bit samples,
-so don't offer them to userspace there.
+Use S24_LE for such playback streams, as before. The codec can capture only
+S16_LE, so use that in the other direction and let the ADSP convert it.
 
 Fixes: f29b683543cc ("ASoC: qcom: q6asm: fix 24-bit PCM level via media format V4/V5")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- sound/soc/qcom/qdsp6/q6asm-dai.c |  9 +++++
- sound/soc/qcom/qdsp6/q6asm.c     | 87 ++++++++++++++++++++++++++++------------
- sound/soc/qcom/qdsp6/q6asm.h     |  1 +
- sound/soc/qcom/qdsp6/q6core.c    |  2 +
- sound/soc/qcom/qdsp6/q6core.h    |  1 +
- 5 files changed, 74 insertions(+), 26 deletions(-)
+ sound/soc/qcom/apq8096.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
-index 57cbce2bb0cb..3e339aa3a63f 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -444,6 +444,15 @@ static int q6asm_dai_open(struct snd_soc_component *component,
- 								ret);
- 	}
+diff --git a/sound/soc/qcom/apq8096.c b/sound/soc/qcom/apq8096.c
+index 9a7cdf02f883..b5863f54e0c0 100644
+--- a/sound/soc/qcom/apq8096.c
++++ b/sound/soc/qcom/apq8096.c
+@@ -6,6 +6,7 @@
+ #include <sound/soc.h>
+ #include <sound/soc-dapm.h>
+ #include <sound/pcm.h>
++#include <sound/pcm_params.h>
+ #include "common.h"
  
-+	if (!q6asm_is_pcm_32bit_supported(prtd->audio_client)) {
-+		ret = snd_pcm_hw_constraint_mask64(runtime,
-+						   SNDRV_PCM_HW_PARAM_FORMAT,
-+						   SNDRV_PCM_FMTBIT_S16_LE |
-+						   SNDRV_PCM_FMTBIT_S24_3LE);
-+		if (ret < 0)
-+			dev_err(dev, "constraint for format ret = %d\n", ret);
+ #define SLIM_MAX_TX_PORTS 16
+@@ -19,10 +20,21 @@ static int apq8096_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+ 					SNDRV_PCM_HW_PARAM_RATE);
+ 	struct snd_interval *channels = hw_param_interval(params,
+ 					SNDRV_PCM_HW_PARAM_CHANNELS);
++	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 
+ 	rate->min = rate->max = 48000;
+ 	channels->min = channels->max = 2;
+ 
++	/* Packed samples only exist in the frontend, the codec captures S16_LE */
++	if (params_format(params) == SNDRV_PCM_FORMAT_S24_3LE) {
++		snd_mask_none(fmt);
++		if (cpu_dai->driver->playback.channels_min)
++			snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S24_LE);
++		else
++			snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
 +	}
 +
- 	runtime->private_data = prtd;
- 
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-diff --git a/sound/soc/qcom/qdsp6/q6asm.c b/sound/soc/qcom/qdsp6/q6asm.c
-index ee1930e41d4b..b83d58ca30ed 100644
---- a/sound/soc/qcom/qdsp6/q6asm.c
-+++ b/sound/soc/qcom/qdsp6/q6asm.c
-@@ -40,6 +40,7 @@
- #define ASM_PARAM_ID_ENCDEC_ENC_CFG_BLK_V2	0x00010DA3
- #define ASM_SESSION_CMD_RUN_V2			0x00010DAA
- #define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2	0x00010DA5
-+#define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3	0x00010DDC
- #define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4	0x0001320C
- #define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5	0x00013222
- /* ADSP ASM service API version at which the V5 PCM media format is supported */
-@@ -103,7 +104,10 @@ struct asm_multi_channel_pcm_fmt_blk_v2 {
- 	u8 channel_mapping[PCM_MAX_NUM_CHANNEL];
- } __packed;
- 
--/* Note: in V4 the channel map precedes endianness/mode (unlike V5) */
-+/*
-+ * Note: in V4 the channel map precedes endianness/mode (unlike V5).
-+ * V3 is the same, but ends after the channel map.
-+ */
- struct asm_multi_channel_pcm_fmt_blk_v4 {
- 	struct asm_data_cmd_media_fmt_update_v2 fmt_blk;
- 	u16 num_channels;
-@@ -220,7 +224,10 @@ struct asm_multi_channel_pcm_enc_cfg_v2 {
- 	uint8_t   channel_mapping[8];
- } __packed;
- 
--/* Note: in V4 the channel map precedes endianness/mode (unlike V5) */
-+/*
-+ * Note: in V4 the channel map precedes endianness/mode (unlike V5).
-+ * V3 is the same, but ends after the channel map.
-+ */
- struct asm_multi_channel_pcm_enc_cfg_v4 {
- 	struct asm_stream_cmd_set_encdec_param encdec;
- 	struct asm_enc_cfg_blk_param_v2 encblk;
-@@ -969,17 +976,36 @@ static int q6asm_ac_send_cmd_sync(struct audio_client *ac, struct apr_pkt *pkt)
+ 	return 0;
  }
  
- /*
-- * Both the V4 and V5 multichannel PCM media formats carry the sample word size
-+ * The V3, V4 and V5 multichannel PCM media formats carry the sample word size
-  * needed to describe e.g. 24-bit samples held in a 32-bit word. V5 is only
-- * understood by newer ADSP firmware (ASM API version >= 2); everything else -
-- * including when the version query is unsupported and ainfo is left zeroed -
-- * uses V4, which the QDSP6 firmware has supported since its introduction. (The
-- * old V2 format, which lacks the word size, is no longer used for playback.)
-+ * understood by newer ADSP firmware (ASM API version >= 2). Firmware which
-+ * doesn't report the framework version (e.g. MSM8996) numbers its services
-+ * differently and supports neither V4 nor V5.
-+ */
-+static u32 q6asm_pcm_fmt_id(struct audio_client *ac)
-+{
-+	struct q6core_svc_api_info *ainfo = &ac->q6asm->ainfo;
-+
-+	if (!ainfo->is_fwk_version)
-+		return ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3;
-+
-+	if (ainfo->api_version >= ADSP_ASM_API_VERSION_V2)
-+		return ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5;
-+
-+	return ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4;
-+}
-+
-+/**
-+ * q6asm_is_pcm_32bit_supported() - Check if the firmware accepts 32-bit samples
-+ * @ac: audio client pointer
-+ *
-+ * Return: true if 32-bit PCM streams can be opened
-  */
--static bool q6asm_pcm_fmt_v5_supported(struct audio_client *ac)
-+bool q6asm_is_pcm_32bit_supported(struct audio_client *ac)
- {
--	return ac->q6asm->ainfo.api_version >= ADSP_ASM_API_VERSION_V2;
-+	return q6asm_pcm_fmt_id(ac) != ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3;
- }
-+EXPORT_SYMBOL_GPL(q6asm_is_pcm_32bit_supported);
- 
- /**
-  * q6asm_open_write() - Open audio client for writing
-@@ -1024,9 +1050,7 @@ int q6asm_open_write(struct audio_client *ac, uint32_t stream_id,
- 		open->dec_fmt_id = ASM_MEDIA_FMT_MP3;
- 		break;
- 	case FORMAT_LINEAR_PCM:
--		open->dec_fmt_id = q6asm_pcm_fmt_v5_supported(ac) ?
--			ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5 :
--			ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4;
-+		open->dec_fmt_id = q6asm_pcm_fmt_id(ac);
- 		break;
- 	case SND_AUDIOCODEC_FLAC:
- 		open->dec_fmt_id = ASM_MEDIA_FMT_FLAC;
-@@ -1160,13 +1184,20 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
- 					  uint16_t bits_per_sample,
- 					  uint16_t sample_word_size)
- {
--	bool use_v5 = q6asm_pcm_fmt_v5_supported(ac);
-+	u32 fmt_id = q6asm_pcm_fmt_id(ac);
-+	bool use_v5 = fmt_id == ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5;
- 	struct asm_multi_channel_pcm_fmt_blk_v5 *fmt_v5;
- 	struct asm_multi_channel_pcm_fmt_blk_v4 *fmt_v4;
- 	struct apr_pkt *pkt;
- 	u8 *channel_mapping;
--	int pkt_size = APR_HDR_SIZE +
--		       (use_v5 ? sizeof(*fmt_v5) : sizeof(*fmt_v4));
-+	int pkt_size = APR_HDR_SIZE;
-+
-+	if (use_v5)
-+		pkt_size += sizeof(*fmt_v5);
-+	else if (fmt_id == ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4)
-+		pkt_size += sizeof(*fmt_v4);
-+	else
-+		pkt_size += offsetof(typeof(*fmt_v4), endianness);
- 
- 	void *p __free(kfree) = kzalloc(pkt_size, GFP_KERNEL);
- 	if (!p)
-@@ -1177,8 +1208,8 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
- 	q6asm_add_hdr(ac, &pkt->hdr, pkt_size, true, stream_id);
- 	pkt->hdr.opcode = ASM_DATA_CMD_MEDIA_FMT_UPDATE_V2;
- 
--	dev_dbg(ac->dev, "%s: fmt=%s rate=%u ch=%u bps=%u word=%u (asm api %u)\n",
--		__func__, use_v5 ? "V5" : "V4", rate, channels,
-+	dev_dbg(ac->dev, "%s: fmt=%#x rate=%u ch=%u bps=%u word=%u (asm api %u)\n",
-+		__func__, fmt_id, rate, channels,
- 		bits_per_sample, sample_word_size, ac->q6asm->ainfo.api_version);
- 
- 	/*
-@@ -1201,14 +1232,13 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
- 		channel_mapping = fmt_v5->channel_mapping;
- 	} else {
- 		fmt_v4 = p + APR_HDR_SIZE;
--		fmt_v4->fmt_blk.fmt_blk_size = sizeof(*fmt_v4) -
-+		fmt_v4->fmt_blk.fmt_blk_size = pkt_size - APR_HDR_SIZE -
- 					       sizeof(fmt_v4->fmt_blk);
- 		fmt_v4->num_channels = channels;
- 		fmt_v4->bits_per_sample = bits_per_sample;
- 		fmt_v4->sample_rate = rate;
- 		fmt_v4->is_signed = 1;
- 		fmt_v4->sample_word_size = sample_word_size;
--		fmt_v4->mode = 0;	/* default Q-factor per bps/word_size */
- 		channel_mapping = fmt_v4->channel_mapping;
- 	}
- 
-@@ -1459,14 +1489,21 @@ int q6asm_enc_cfg_blk_pcm_format_support(struct audio_client *ac,
- 					 uint16_t bits_per_sample,
- 					 uint16_t sample_word_size)
- {
--	bool use_v5 = q6asm_pcm_fmt_v5_supported(ac);
-+	u32 fmt_id = q6asm_pcm_fmt_id(ac);
-+	bool use_v5 = fmt_id == ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5;
- 	struct asm_multi_channel_pcm_enc_cfg_v5 *enc_v5;
- 	struct asm_multi_channel_pcm_enc_cfg_v4 *enc_v4;
- 	struct apr_pkt *pkt;
- 	u8 *channel_mapping;
- 	u32 frames_per_buf = 0;
--	int pkt_size = APR_HDR_SIZE +
--		       (use_v5 ? sizeof(*enc_v5) : sizeof(*enc_v4));
-+	int pkt_size = APR_HDR_SIZE;
-+
-+	if (use_v5)
-+		pkt_size += sizeof(*enc_v5);
-+	else if (fmt_id == ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4)
-+		pkt_size += sizeof(*enc_v4);
-+	else
-+		pkt_size += offsetof(typeof(*enc_v4), endianness);
- 
- 	void *p __free(kfree) = kzalloc(pkt_size, GFP_KERNEL);
- 	if (!p)
-@@ -1493,7 +1530,7 @@ int q6asm_enc_cfg_blk_pcm_format_support(struct audio_client *ac,
- 	} else {
- 		enc_v4 = p + APR_HDR_SIZE;
- 		enc_v4->encdec.param_id = ASM_PARAM_ID_ENCDEC_ENC_CFG_BLK_V2;
--		enc_v4->encdec.param_size = sizeof(*enc_v4) -
-+		enc_v4->encdec.param_size = pkt_size - APR_HDR_SIZE -
- 					    sizeof(enc_v4->encdec);
- 		enc_v4->encblk.frames_per_buf = frames_per_buf;
- 		enc_v4->encblk.enc_cfg_blk_size = enc_v4->encdec.param_size -
-@@ -1597,9 +1634,7 @@ static int __q6asm_open_read(struct audio_client *ac, uint32_t stream_id,
- 	switch (format) {
- 	case FORMAT_LINEAR_PCM:
- 		open->mode_flags |= 0x00;
--		open->enc_cfg_id = q6asm_pcm_fmt_v5_supported(ac) ?
--			ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V5 :
--			ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4;
-+		open->enc_cfg_id = q6asm_pcm_fmt_id(ac);
- 		break;
- 	default:
- 		pr_err("Invalid format[%d]\n", format);
-diff --git a/sound/soc/qcom/qdsp6/q6asm.h b/sound/soc/qcom/qdsp6/q6asm.h
-index 2d969dbffcff..09c47b002c49 100644
---- a/sound/soc/qcom/qdsp6/q6asm.h
-+++ b/sound/soc/qcom/qdsp6/q6asm.h
-@@ -144,6 +144,7 @@ int q6asm_stream_remove_trailing_silence(struct audio_client *ac,
- 					 uint32_t trailing_samples);
- int q6asm_cmd(struct audio_client *ac, uint32_t stream_id,  int cmd);
- int q6asm_cmd_nowait(struct audio_client *ac, uint32_t stream_id,  int cmd);
-+bool q6asm_is_pcm_32bit_supported(struct audio_client *ac);
- int q6asm_get_session_id(struct audio_client *c);
- int q6asm_map_memory_regions(unsigned int dir,
- 			     struct audio_client *ac,
-diff --git a/sound/soc/qcom/qdsp6/q6core.c b/sound/soc/qcom/qdsp6/q6core.c
-index 48825756a7ab..1bb33ea49633 100644
---- a/sound/soc/qcom/qdsp6/q6core.c
-+++ b/sound/soc/qcom/qdsp6/q6core.c
-@@ -269,6 +269,7 @@ int q6core_get_svc_api_info(int svc_id, struct q6core_svc_api_info *ainfo)
- 
- 			ainfo->api_version = info->api_version;
- 			ainfo->api_branch_version = info->api_branch_version;
-+			ainfo->is_fwk_version = true;
- 			ret = 0;
- 			break;
- 		}
-@@ -282,6 +283,7 @@ int q6core_get_svc_api_info(int svc_id, struct q6core_svc_api_info *ainfo)
- 
- 			ainfo->api_version = info->version;
- 			ainfo->api_branch_version = 0;
-+			ainfo->is_fwk_version = false;
- 			ret = 0;
- 			break;
- 		}
-diff --git a/sound/soc/qcom/qdsp6/q6core.h b/sound/soc/qcom/qdsp6/q6core.h
-index 4105b1d730be..b96170523cab 100644
---- a/sound/soc/qcom/qdsp6/q6core.h
-+++ b/sound/soc/qcom/qdsp6/q6core.h
-@@ -7,6 +7,7 @@ struct q6core_svc_api_info {
- 	uint32_t service_id;
- 	uint32_t api_version;
- 	uint32_t api_branch_version;
-+	bool is_fwk_version;
- };
- 
- bool q6core_is_adsp_ready(void);
 
 -- 
 2.47.3
