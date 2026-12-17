@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504796;
-	b=kJu88mvdD6KVAsrzPD6n64ECuwZkbNBJD4TNoGe/F+iZNL+uSNy/lCbMZfsbnx1M78xu
-	 dDDCMksnCjymEDQetE0Iqcuy0ivIxMLMiOCQO7TADTnZECCZeorKKdFK4JAuqT0ArVe28
-	 +Te2Bz5aWJUAIU6jfGK1o6uXcz37VFCUnM8GvisHsOe5RSJbJfCATUePa5vzXqFiEd866
-	 RKAIPlJr7jQyAUGe/LzLW+eP9yr8iFr0el0qa5lTbilY+vjCo5A619AjUI1zSZsLczQSt
-	 e2VIHWXdAG4hINOmbCx7kxc34X/18P3mz1GIdJsSanIqMiMx5V+tAbCuAJCg/tG+g8Q==
+	t=1797505203;
+	b=UqlOsSRfUljCdGP5prbXhf5AYAXbjt6PXlq1H52uu0cT+Z1JZq4vmmahLLkuir7dr+4Y
+	 RsJX5vIgVwz/ILjITqi+q8vRQeuJYA/xVclL2Xe4i5HRX+KeF2XBxXJRCls2CfgyGV8UB
+	 28ou9Ub6KPNhtOB/ZEt2chbnSoTZK0ZICoxuIcmvGgukCPApme7uYtgPJRKwYQjTvRtFq
+	 mE8vjpGyxyjoKfCve5DzjV+xjlOjygMLXDU/+/T5CmZl9S+jy3ykxRyi8w+IRMHwNU6Xz
+	 oPmawBNrh3v/lKkfaETJmNNxKshqxJRbgtlYNNr093vHBITUgQje+TKg+z+D8HvzU5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504796;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
-	b=Z84nUi250wkDZYEUoAauHnGwnkFigtaoouBXFJQJrhDMf0jVzbpqYnVJ++xoX81jm2e5
-	 FKzET12ma2b1+Lc3tHmUSIFA5EkcQUA1mxbCaoP4kgsWVtqxjxaJF3MQg8dlM3PN4oS/K
-	 ZAiwRcFtuvBbBANG5S8vOWjnWH79MW/lbq1ayKEHr5q0yvsuwp42LrLwhf7ViXs63HORE
-	 zAGy4AsftlsMecxeQPDboAZca3C6LlGZ7gohzWvbHcmVlfY1AGcXfmxZYQPcKfbvYcpvZ
-	 zlu/OKmUbKOqRZvbNQaiU87OMYzQQITivGCVo/2anAY4cPea1BBNPdugYMN2HO/H+rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505203;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=f+Mumw3UVBH1wnr3NSmh6L3vCRpZiKgxQBY50xsY9Rk=;
+	b=YrgBt11kOyCakk8Px9wdm4kBbqkdpq/R3mRB+iRK7ruCWrQUBUnr2QJlMKEie2dKeLUn
+	 IK9CutbaKPQAOJl5je8vwSZvb13pJR+Y1LpD1FdW+DuCxf5YbfS4ZeDsXXBmRTVctfCIj
+	 OxmW7GmZC7E3PP3ox30umVJ3qcIy+O7RS+J+yfY+RVu18my8+TSGEHtqysZ6jspyrNNVI
+	 4aRatW6YlqQ7TqZU1QnsWYVQESV9DqNzctS/5G+fkfkjL6m1MeuGq680n+YEctnqdoiCS
+	 mjTuBDnZifp4u+VRlQwSrq1mGxCAFGoi1uphaWE9AVkRn0v13u6n31e/qNe2BCqlyvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=bqFEs3JU;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpaNuKB0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E32B606A32C
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 10:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E32B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21577606A32F
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 11:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=bqFEs3JU
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so6352905e9.1
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 02:53:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797504794; x=1798109594; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
-        b=bqFEs3JUXxKwfOcoxBV3xW5MBgfCEbTpodcMVx8Zxr5J4a5HwFzcW76POjKF4hkuz+
-         0PX4zbiylKyceVb1udXeD6Lsums41NLOEUvWKAPZFEl2+38YPEgAV25xagtk+v3f0DX6
-         jOJvapqZ0Ry+66jNOKiwApXgWelYBhkENUvxttctXFNTAizPZjRj4p1EblM3O7R5LH7S
-         fg7w2UMRHg2O9TjMFPPaghncCOcVuezquXQFihuDbc6QZ3Ymlix5+xvDqVDd1OwPu0Ps
-         J7ELhn4OfRV/pxpDrXLAkpK7bDfg1EnD2AmXBnCDennCkUbbZP0uXelTxfJcO5WeQLOZ
-         wKQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504794; x=1798109594;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iM/wDN3pgF0BnnD7AISE+yuzxMbjc6dzmNpUefMOQ30=;
-        b=FOwETE9SkiRdmeifteUctBNu5ZVPFC1yV1PJCKFsB6zBtWUG7LVkuIOuSfP9IEkGII
-         sgMkgRLQI/IEcfnzIjU1qZcYivWhk9DTXDDbiFJqlT19v3vtsspTpxqcuZhmh2q2FiZz
-         s37GMgTIWHZgriDA5UU5/jm3+kYgtgpgySSr13b5on8qpDdr/8phKv4mwvylmjYa/BaO
-         GeUtiJET81tRPiSngLNjyMm3XMQDzVgPtDVfTOdZEqKg1tUXUl/056Z40ylP2LdqB1OW
-         AvbWbWL9V8ZO4FmOlxeOYEfAs/BR0o2gmxNdfEIPxA8JJA6XPKl+yYD/a4gnsmBpslpK
-         gYrg==
-X-Forwarded-Encrypted: i=1; AL+hErGvAp0/cJ5XURlM8aJBbw8p4mTpOWYhWngh1DxESiQ8iOJiJqGBksEGnHTPKlvG3imyt+haYJrPE7QFXQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG59sGPLZ1ZoZEZ50ePRcz8Cy45hM83wvj4njc9u4XGyukP5Ht9
-	xRiXvdb16DbrrtHjJXcCsI41tOSW7jjCVA65LRQ/EH3cD1H/xmLOzzcyB2IT4C6J3D4=
-X-Gm-Gg: AZFdTZfGEyeh/8mumqZ2x9o5TACtIru5O5YC3HHzBPQvgaupo9OOREy1Y5bW6JCw1bG
-	o7hcZYq3KFTK9PHbriIGk1qkD4dz/9sb0KubW4pVbFTiyl2hRV7v38UTwQ/nNpvC1aFSeLefnbh
-	Zs2T2xCJPukA4ZPY5Z7GWpKtjAb0wdOfqt8LMUWG4fF/5cfdgJzUQT4iFeQH4pKYOC7V9xMSfvf
-	NXwNVcTNchIOi+mKSnVhRAuBBM9NNoqQODxqHwap7LL0LLa4k/27psUOJEq8kpyqu7oMabWzvpR
-	ibffOKRMW34WLqdZUCfvIgu/WqwvomTsXMyxrDSO5a8AukFEqDJcxSR7x2TvNFatvVdk/agfeai
-	Cy+kV9pIcl8bVHE4aDXs5FuQeqEH4jBqCNw/cVQj6jIP662LnkRe2llm4lkAvoHktDObxuz+N8N
-	VCGBt/RYvAkoCtH9gwYvENZv628af0R5Lg3kvQmpJ8BF4qga3Z0iSsPbguxTSh45yX5htMvVt5O
-	hkwXeKCklZpboWBvMOufbpHYxCBBzArYAeP1OhZ5qblYge5SCVByDtvvmkhmULnt2l9SZD4vawk
-	If+GDV+uIms97drckYen2rhDqH0jn434npMfY0Zq6fpHFYtWCtqgtbxr/5eOwPhlhU+4
-X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr28241565e9.15.1797504793610;
-        Thu, 17 Dec 2026 02:53:13 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:53:13 -0800 (PST)
-From: Valerio Setti <vsetti@baylibre.com>
-Subject: [PATCH 0/2] ASoC: meson: audin: extend register range to 1KB
-Date: Thu, 17 Dec 2026 11:53:04 +0100
-Message-Id: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpaNuKB0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC35C1F0156C;
+	Thu, 17 Dec 2026 11:00:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505203;
+	bh=f+Mumw3UVBH1wnr3NSmh6L3vCRpZiKgxQBY50xsY9Rk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jpaNuKB0KLgBtyTeLzwCaexYG4Y5Z0v28k0z6/LMhs1Gul/XkPqhK3olisrTMFns4
+	 DkA18saRuowyrRiJ1fB6T8yGCON7ztFDSTYqr6pkbsPUT/oPBN20Q0tehbcojTcMQW
+	 tWUPf6qgJqRFryqDYCgkpc8d8HIJSxBn0k/GDlXIigcZmqUfxGydhX5lMQ93HbqOSU
+	 316rToMd2TO5xZwsY85TYUSe0Rr3C2d5lS2gpm9LgFCVZWOohxGHkrzCwf9JGXJvMi
+	 FFhMTqDP6pmDe2OxxT2Qk768ewjxijo2h7nr/vYQlUJph2omXbAWy2E5mM9MDy/q9N
+	 fFhGpDAVmNxfA==
+Message-ID: <sashiko-outbox-275094@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vijendar Mukunda" <Vijendar.Mukunda@amd.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261217104236.3493427-1-Vijendar.Mukunda@amd.com>
+References: <20261217104236.3493427-1-Vijendar.Mukunda@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,59 +60,179 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABC/I2sC/yXMwQrCMBCE4Vcpe3YhWbQSX0U8xHSs6yHKri1C6
- bsb6/GDmX8hhymcTt1Chlldn7Uh7joq91xHsA7NJEH6KPHIeRq0stZiyA42jGzbTg5xLyGn1Id
- E7f4y3PSzpc+Xv326PlDevx6t6xchfQUGfAAAAA==
-X-Change-ID: 20261217-audin-increase-reg-range-251420a99609
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Valerio Setti <vsetti@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1052; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=8jLdGN0gzRJyQE4xJ1bBlloN5oF9i9lNWcwSQuMPNzo=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNnK+0UtWYwuN56NcnbVuK5+I0Zx48LtGXnpOR8UD7iw/
- 9rL4fS6o5SFQYyLQVZMkYVl+r3fBaVqD40TThbAzGFlAhnCwMUpABPZZsPwP/XpvL1RB5bpWjdz
- BofUTEpxX5Z7W/++yc2nC2omNrFvfsTIcO94AFP36fMzXI+GFUs92dsg8bJ73ZTcbqOd3RG+G6R
- 6mQA=
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
+Date: Thu, 17 Dec 2026 11:00:02 +0000
 
-Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range, not 0x148 as it was originally
-proposed when AUDIN driver was introduced [1].
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] soundwire: bus: alert deferral in sdw_handle_slave_alerts()
+  drops alerts
+- [High] soundwire: qcom: alert deferral livelocks IRQ and deadlocks
+  runtime suspend
+- [Medium] soundwire: intel: alert deferral during RPM_RESUMING adds 100
+  ms wake lag
+- [Medium] soundwire: bus: TOCTOU race on -EINVAL in
+  sdw_handle_slave_alerts()
+- [Low] soundwire: bus: sdw_handle_slave_status() notifies ALERT on
+  failed resume
+--
 
-This work has been tested on 'broonie/for-7.5' because [1] has already
-been merged there.
+commit 7d10f2eb28e8dc43f71108d4a0c8c85772eafa6c
+Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 
-A big thanks to Martin for the help in gathering this information from
-the Amlogic team.
+soundwire: bus: use pm_runtime_get_if_active() in sdw_handle_slave_alerts()
 
-[1] https://lore.kernel.org/all/20261018-audin-v5-0-4b8cc13a1b22@baylibre.com/
+This commit checks the manager device's runtime PM state with
+pm_runtime_get_if_active() before resuming a peripheral in
+sdw_handle_slave_alerts(), deferring with -EAGAIN if the manager is not
+RPM_ACTIVE and moving sdw_modify_slave_status() after the slave resume.
 
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
----
-Valerio Setti (2):
-      ASoC: dt-bindings: amlogic,gxbb-audin: extend register range to 1KB
-      ASoC: meson: audin: extend regmap range to 1KB
+> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+> index 15c66effbf4f4..2f7be5e286c22 100644
+> --- a/drivers/soundwire/bus.c
+> +++ b/drivers/soundwire/bus.c
+> @@ -1667,15 +1667,46 @@ static int sdw_handle_slave_alerts(struct sdw_sla=
+ve *slave)
+>  	u8 buf, buf2[2];
+>  	bool parity_check;
+>  	bool parity_quirk;
+> +	bool have_pm_ref =3D false;
+> +	bool have_mgr_ref =3D false;
+> +	struct device *mgr_dev =3D slave->bus->dev->parent;
+> =20
+> -	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+> +	ret =3D pm_runtime_get_if_active(mgr_dev);
+> +	if (ret =3D=3D 0) {
+> +		/*
+> +		 * Manager is not RPM_ACTIVE. If it is RPM_SUSPENDING, its
+> +		 * runtime_suspend() may be blocked in cancel_work_sync() waiting
+> +		 * for this work, while this work would block in
+> +		 * pm_runtime_resume_and_get() waiting for the suspend to finish.
+> +		 * The state can also change after the check, so defer for every
+> +		 * non-active state and request an async resume so the alert is
+> +		 * re-serviced once the manager is active.
+> +		 */
+> +		pm_request_resume(mgr_dev);
+> +		dev_warn_ratelimited(&slave->dev,
+> +				     "Alert deferred: manager not RPM_ACTIVE\n");
+> +		return -EAGAIN;
+> +	}
 
- Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml | 2 +-
- sound/soc/meson/audin.c                                         | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
----
-base-commit: d4ca287397a87eed6b15ee2b744f647b927fffae
-change-id: 20261217-audin-increase-reg-range-251420a99609
+[Severity: High]
+As reported by Pierre-Louis Bossart on v2 [1], can returning -EAGAIN here
+without clearing SDW_SCP_INT1 permanently drop peripheral alerts?
 
-Best regards,
---  
-Valerio Setti <vsetti@baylibre.com>
+pm_runtime_get_if_active(mgr_dev) returns 0 in RPM_RESUMING as well as
+RPM_SUSPENDING, where pm_request_resume() is a no-op returning -EINPROGRESS.
+Because sdw_handle_slave_status() swallows -EAGAIN, manager drivers never
+learn the alert was deferred and cannot reschedule it.
 
+On Qualcomm, swrm_runtime_resume() calls sdw_handle_slave_status() in
+RPM_RESUMING, deterministically dropping alerts.  On AMD,
+amd_sdw_irq_thread() clears state-change latches before amd_sdw_work runs
+and amd_resume_runtime() never re-polls, leaving future alerts suppressed.
+
+On Intel/Cadence, if intel_suspend_runtime() fails after a deferral during
+RPM_SUSPENDING, rpm_suspend() clears deferred_resume and skips
+intel_resume_runtime(), stranding the cleared transition-triggered status.
+
+[Severity: High]
+Will deferring without clearing SDW_SCP_INT1 livelock
+qcom_swrm_irq_handler() and deadlock swrm_runtime_suspend() on Qualcomm?
+
+When ctrl->clock_stop_not_supported is true, swrm_runtime_suspend() skips
+clock stop so PING frames keep running, then blocks in disable_irq().
+Meanwhile qcom_swrm_irq_handler() (a SCHED_FIFO threaded IRQ) loops while
+intr_sts_masked is non-zero:
+
+CPU0 (pm_wq)                      CPU1 (irq thread)
+swrm_runtime_suspend()
+  // ctrl->dev is RPM_SUSPENDING
+                                  qcom_swrm_irq_handler()
+                                    sdw_handle_slave_status()
+                                      sdw_handle_slave_alerts()
+                                        pm_runtime_get_if_active() =3D=3D 0
+                                        return -EAGAIN  // INT1 not cleared
+  disable_irq(ctrl->irq)            write SWRM_REG_INTERRUPT_CLEAR
+    // waits for irq thread         read SWRM_REG_INTERRUPT_STATUS
+                                      // SLAVE_PEND_IRQ still set
+                                    loop forever  <-- livelock / deadlock
+
+Similarly, swrm_runtime_resume() calls enable_irq(ctrl->irq) while
+ctrl->dev is still RPM_RESUMING; because sdw_handle_slave_alerts() no
+longer sleeps on mgr_dev->power.wait_queue, the SCHED_FIFO IRQ thread can
+busy-spin and starve swrm_runtime_resume() from reaching RPM_ACTIVE.
+
+[Severity: Medium]
+Does deferring during RPM_RESUMING add a 100 ms wake-to-alert latency
+regression on Intel platforms?
+
+intel_resume_runtime() -> intel_start_bus_after_clock_stop() enables
+Cadence interrupts and sleeps 1-1.5 ms in sdw_cdns_check_self_clearing_bits=
+()
+while mgr_dev is still RPM_RESUMING.  Wake alerts in that window now defer
+and stall until attach_dwork polls 100 ms later, logging a spurious warning.
+
+> +	if (ret > 0)
+> +		have_mgr_ref =3D true;
+> +	/*
+> +	 * ret < 0 (-EINVAL): PM is disabled (CONFIG_PM=3Dn or disable_depth > =
+0).
+> +	 * Proceed without a manager reference.
+> +	 */
+
+[Severity: Medium]
+Does falling through without a manager reference on -EINVAL leave a TOCTOU
+window that still allows the circular deadlock?
+
+When disable_depth > 0 is transient (for example, intel_resume() starts the
+bus and enables interrupts before pm_runtime_enable(), and qcom_swrm_probe()
+does the same), mgr_dev can be re-enabled and enter RPM_SUSPENDING before
+sdw_handle_slave_alerts() reaches pm_runtime_resume_and_get(&slave->dev):
+
+CPU0                              CPU1 (alert work)
+intel_resume()
+  sdw_intel_start_bus()
+                                  sdw_handle_slave_alerts()
+                                    pm_runtime_get_if_active() =3D=3D -EINV=
+AL
+                                    // have_mgr_ref =3D false
+  pm_runtime_enable(dev)
+...
+intel_suspend_runtime()
+  // mgr_dev is RPM_SUSPENDING
+  cancel_work_sync(&cdns->work)
+                                    pm_runtime_resume_and_get(&slave->dev)
+                                      rpm_resume(mgr_dev)  <-- deadlock
+
+Also, the comment above is inaccurate for CONFIG_PM=3Dn: the stub
+pm_runtime_get_if_active() in include/linux/pm_runtime.h returns 1, not
+-EINVAL.
+
+[ ... ]
+
+> @@ -1979,6 +2015,10 @@ int sdw_handle_slave_status(struct sdw_bus *bus,
+>  				continue;
+> =20
+>  			ret =3D sdw_handle_slave_alerts(slave);
+> +			if (ret =3D=3D -EAGAIN) {
+> +				ret =3D 0;
+> +				continue;
+> +			}
+>  			if (ret < 0)
+>  				dev_err(&slave->dev,
+>  					"Slave %d alert handling failed: %d\n",
+
+[Severity: Low]
+Should this also skip sdw_update_slave_status() when
+sdw_handle_slave_alerts() fails with an error other than -EAGAIN?
+
+Now that sdw_modify_slave_status(slave, SDW_SLAVE_ALERT) runs after
+pm_runtime_resume_and_get(&slave->dev), a failed slave resume leaves
+slave->status unchanged, yet sdw_handle_slave_status() still breaks out of
+the switch and notifies the driver with SDW_SLAVE_ALERT.
+
+[1] https://lore.kernel.org/r/3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217104236.3493=
+427-1-Vijendar.Mukunda@amd.com?part=3D1
