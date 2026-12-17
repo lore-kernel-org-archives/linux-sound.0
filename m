@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501130;
-	b=pal4dKaAqARdA7xCNs0I2nrbDCQWWTIUNGUAkcg0jjTnKK2F3X4b+dRsng5sAqh+kbkc
-	 NTx5Rtr4c6bdXgr6/JVGHCxnvtW7fyigN9JR4FX1fQwVTL7lHYe0cC0e3SpNYVVVoRLAS
-	 lSsZniWuX/NVNv7P8AHz4wwPxwO7VZ/eNYjX/v/k8Un4CDjQTUspWyYLsxjSFQNr3/cJm
-	 nYkIDj4hBTKCg9qlNBXw/tc+6CYXOAnibLxHDJQO2/wnXo431PpRMymvq6RQ2HzsvfaNd
-	 1as0XHQfRJDUP86HExqcB48Wf2iJINtKB9JuBqef0SqPojw3mpYWe9rVjJdtF2Qa/vQ==
+	t=1797501301;
+	b=anYRpVPwBkjlmHkaQSqEzmm0a8/g6ts4zUoBX0aOgNP/6OOehphvD7Gj0FxrD5c3+1e3
+	 S0Lx3VGCniMem1p9FcsTIYWrpthDB4r+m59dfu1hDRx4xBFxYNYkasxCq4OOyw03FjbMU
+	 840F6WVZSpnFfqMXbb2SWVn3h3DN0kUqza3ZyqJEm2IZdB2n+3+AilWYZ1EWQ5UsttnuY
+	 0eZOF06edL35J89fYYyOHGk7eSqJTGMtWvjXyPYLPYuhJrxxvg5lUYcU4+Kfsx86qr6jV
+	 Py4R/QG1IZEFKkBSqRL4+URJbphpgV4LhOpm7mYbSpo+wxGdmWaeAJOPQ99oSzJ5fhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501301;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=x6E+yKs222Vl3+Oaye4aOz2IN+LEkKQwOhhv3/al048=;
-	b=EisIylzdtogJoYzhaEQYh7pBQsWmke4rqwVfaE7ulkEcwzC+JHU9O2auo8gNas/Nir+R
-	 9lDvxKNWIlx7Urow5bDboyHSp12xYXgPM28jfES85iWy6JX1mbTRX/XBUjtDWQHIi7YkS
-	 7IX9bhMr/OQDdmZcELWPc51cFQlhGvZ/Nzcb/G9f1gPSdinlqrkADOZrdxl9O3tiE+R6v
-	 MP7aclWn/M1/Jgy9KDssHWM/qWo0bh8RHFMgiuJ+chkphtc/bzkqZtiCoyq1jjkunFhV4
-	 Nv25YtehsBJNiV06/ZD0yYV2LUbEv2MSJcDwfJzPzzBuYRl4wOPZaAcWmxGGx+/q9mA==
+	bh=ytCJoX8Um+YiI5OndDg+tdixBe5vep6xcZ2w+MZkfQg=;
+	b=bOnsPb1hUX8zcVUkAcssNECU4H0tKsnfagRPB9xP5me1Hx8c5VtDP7A/zbCouoVxMEdO
+	 Bs940ylMcSovTuZv8p51ge6O39UOmSvSPjGjTrwFJrR6ef+a6fnGMvictH7QyHUe2WGQZ
+	 Cp3PKCzA9+hLjBxAptbGJcMP7FQeU1Qb7I3g6icTwylGPb3/amK5sCn9lkJ7l5Si2v+FM
+	 y/NbXr9Ui9i7PCyQgAmWKv8IvFL8SuoX4T7p2cCYUs/xk94eqDsByfChDVYSfJImjHtu8
+	 2B1j+Yid0QUJNaiAc8FX/UH+wme0hK4x5+FzPi1bMUsbJ3iSPA+uh3gpMF26hd3zvpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGiuO2A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMUgC9Nq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C869E606A681
-	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 09:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC65606A31D
+	for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 09:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGiuO2A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB441F01568;
-	Thu, 17 Dec 2026 09:52:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMUgC9Nq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B004B1F01570;
+	Thu, 17 Dec 2026 09:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501130;
-	bh=x6E+yKs222Vl3+Oaye4aOz2IN+LEkKQwOhhv3/al048=;
+	s=k20260515; t=1797501300;
+	bh=ytCJoX8Um+YiI5OndDg+tdixBe5vep6xcZ2w+MZkfQg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aGGiuO2ABtBUhFA3zm5sGCLJLEjGipOQIfOaQshVOCEUNfEQxKEohWLt1MxIvko6d
-	 BdvcZDRrY/VyMNVOMJw8y5yyBmN99OQlx4NF83d0MZm+g7k5vBkqXgG17jzVpNt3Y1
-	 1s/4ceLZyCrAeAziNihBc1KOKWk1kuPYvw1t5LbQBvm4rqa2eDPI4vVF7l4WsFIJcB
-	 3FFuM+V5/GZlv1suNjr7w6MdU2FLaVGEy6D8a9C4XYEedvvvKvL9ku9Zf8onQqEsta
-	 OrTAWg74H6bejkmeinGenUn6vlk3wzFQzIHxSfcTHxefDdUzg5Cgdx86A5EpcjBvBc
-	 Zxl6YodyHEgoQ==
-Message-ID: <sashiko-outbox-274932@kernel.org>
+	b=HMUgC9Nq22F74UZp6Lj0BT64Dcc4BGtUNaa69eiJvawdSvPKDmzC4pfJMayIzfqdv
+	 hgLZX17SYnTaTKGABQ1WoR0Uj9iopC8NwMHU7A4nKJCk4dgUe2SmJLnQqwLTbFuVy3
+	 5AYIFWRQElAD2AV3M38d2ZI5MvHwfGeA0YPV5/E2xzuuVhyESr18wwPdBZaW7fTuvU
+	 T7JYFQB18BO8dgu0wVkNL217jB3zrVS5zlhdctyCI3cJtvG+RyCgFa0BFWsRokiyrQ
+	 D2ZYpr7B/uweOoHuZRJx6GIwIHumEb3pf4SezOKu4W6hBy8+nFnnHcZ/kJ3skX695p
+	 S3uJ+KZ0dVjxA==
+Message-ID: <sashiko-outbox-274941@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda: Wait for DMA to stop
+Subject: Re: [PATCH] ASoC: meson: audin-fifo: use regmap on trigger to
+ prevent sleeping
 Reply-To: sashiko-reviews@lists.linux.dev
-To: Sheetal <sheetal@nvidia.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261217093246.3984200-1-sheetal@nvidia.com>
-References: <20261217093246.3984200-1-sheetal@nvidia.com>
+To: "Valerio Setti" <vsetti@baylibre.com>
+Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <20261217-audin-use-regmap-v1-1-42ea7493f57a@baylibre.com>
+References: <20261217-audin-use-regmap-v1-1-42ea7493f57a@baylibre.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -59,113 +60,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:52:10 +0000
+Date: Thu, 17 Dec 2026 09:55:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ALSA: hda: 10 ms atomic poll in snd_hdac_stream_clear() under
-  reg_lock
-- [Medium] ALSA: hda: snd_hdac_stream_clear() re-asserts DMA_START on
-  poll timeout
-- [Medium] ALSA: hda: snd_hdac_stream_clear() polls 10 ms on all-ones
-  MMIO readback
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: meson: false io_mutex claim and Fixes tag for
+  audin_fifo_dai_trigger()
 --
 
-commit c00124b2b516a4c2637c43b3c24e8b96499fc7b3
-Author: Sheetal <sheetal@nvidia.com>
+commit b8f8a591c093259df4824341573de3189231aec4
+Author: Valerio Setti <vsetti@baylibre.com>
 
-ALSA: hda: Wait for DMA to stop
+> ASoC: meson: audin-fifo: use regmap on trigger to prevent sleeping
+>
+> dai_links in the gx-card are atomic which means that the DAI trigger
+> callback is called with the spinlock held. This means that usage of
+> potentially sleeping functions (e.g. mutexes) is not allowed here.
+>
+> Unfortunately 'snd_soc_component_update_bits' takes the component's
+> io_mutex on entry. Replace it with 'regmap_update_bits'.
+>
+> This is conceptually identical to the patch that has recently been
+> merged for AIU FIFOs [1].
+>
+> [1]: https://lore.kernel.org/all/20261113-aiu-fifo-fix-sleep-on-spinlock-=
+v2-1-f72015c933bf@baylibre.com/
+>
+> Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
+> Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 
-This commit polls SD_CTL_DMA_START for up to 10 ms in snd_hdac_stream_clear=
-()
-before updating SD_STS and SD_CTL_3B, in both the dword and byte access
-branches.
+[ ... ]
 
-> diff --git a/sound/hda/core/stream.c b/sound/hda/core/stream.c
-> index 0091c4ef64868..10f4ef0c0a0a9 100644
-> --- a/sound/hda/core/stream.c
-> +++ b/sound/hda/core/stream.c
-> @@ -171,16 +171,29 @@ EXPORT_SYMBOL_GPL(snd_hdac_stream_start);
->  static void snd_hdac_stream_clear(struct hdac_stream *azx_dev)
+> diff --git a/sound/soc/meson/audin-fifo.c b/sound/soc/meson/audin-fifo.c
+> index 5b254c90c7100..0b02fe068c466 100644
+> --- a/sound/soc/meson/audin-fifo.c
+> +++ b/sound/soc/meson/audin-fifo.c
+> @@ -96,14 +96,23 @@ static int audin_fifo_dai_trigger(struct snd_pcm_subs=
+tream *substream, int cmd,
 >  {
->  	struct hdac_bus *bus =3D azx_dev->bus;
-> +	unsigned int val;
+>  	struct audin_fifo_dai_data *data =3D snd_soc_dai_dma_data_get_capture(d=
+ai);
+>  	struct snd_soc_component *component =3D dai->component;
+> +	int ret;
 > =20
->  	if (bus->access_sdnctl_in_dword) {
->  		snd_hdac_stream_updatel(azx_dev, SD_CTL,
->  					SD_CTL_DMA_START | SD_INT_MASK, 0);
-> +		/* Wait for DMA_START to clear before updating status/stripe. */
-> +		if (snd_hdac_stream_readl_poll(azx_dev, SD_CTL, val,
-> +					       !(val & SD_CTL_DMA_START), 10, 10000))
-> +			dev_warn_ratelimited(bus->dev,
-> +					     "stream %d: DMA_START did not clear within 10 ms\n",
-> +					     azx_dev->index);
+>  	switch (cmd) {
+>  	case SNDRV_PCM_TRIGGER_START:
+>  	case SNDRV_PCM_TRIGGER_RESUME:
+>  	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+> -		snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIF=
+O_CTRL,
+> -					      AUDIN_FIFO_CTRL_EN,
+> -					      AUDIN_FIFO_CTRL_EN);
+> +		/*
+> +		 * Trigger runs in atomic context: use regmap directly since
+> +		 * snd_soc_component_update_bits() takes the component io_mutex.
+> +		 */
+> +		ret =3D regmap_update_bits(component->regmap,
+> +					 dai->driver->base + AUDIN_FIFO_CTRL,
+> +					 AUDIN_FIFO_CTRL_EN, AUDIN_FIFO_CTRL_EN);
+> +		if (ret < 0)
+> +			return snd_soc_ret(component->dev, ret,
+> +					   "Failed to enable FIFO on trigger\n");
 
-[Severity: High]
-Can this unconditional up-to-10 ms atomic poll in snd_hdac_stream_clear()
-stall interrupts and serialize linked stream stops under bus->reg_lock?
+[Severity: Low]
+Does snd_soc_component_update_bits() actually acquire component->io_mutex
+here?
 
-Both snd_hdac_stream_readl_poll() and snd_hdac_stream_readb_poll() busy-wait
-with udelay(10) via read_poll_timeout_atomic().  azx_pcm_trigger() calls
-snd_hdac_stream_clear() for each linked substream under bus->reg_lock with
-IRQs disabled, before dropping the lock for snd_hdac_stream_sync().
+In sound/soc/soc-component.c, snd_soc_component_update_bits() only takes
+io_mutex in the non-regmap fallback snd_soc_component_update_bits_legacy():
 
-Because azx_interrupt() takes bus->reg_lock in hardirq context, polling here
-stalls HDA interrupts on other CPUs and serializes linked stops across all
-HDA and Intel AVS controllers.  On timeout, snd_hdac_stream_sync() calls
-snd_hdac_stream_reset(), doubling the IRQ-disabled wait to 20 ms per stream.
+sound/soc/soc-component.c:snd_soc_component_update_bits() {
+    ...
+	if (component->regmap)
+		ret =3D regmap_update_bits_check(component->regmap, reg, mask,
+					       val, &change);
+	else
+		ret =3D snd_soc_component_update_bits_legacy(component, reg,
+							   mask, val, &change);
+    ...
+}
 
-Since the 32-bit read-modify-write hazard only applies when bus->aligned_mm=
-io
-is set, could this be restricted to aligned_mmio or deferred until after
-snd_hdac_stream_sync() outside bus->reg_lock?
+Since audin_probe() always initializes an MMIO regmap via
+devm_regmap_init_mmio() and audin_component has no .read or .write
+callbacks, snd_soc_component_register() always populates component->regmap
+(which uses a spinlock via fast_io).
 
->  		snd_hdac_stream_writeb(azx_dev, SD_STS, SD_INT_MASK); /* to be sure */
->  		if (azx_dev->stripe)
->  			snd_hdac_stream_updatel(azx_dev, SD_CTL_3B, SD_CTL_STRIPE_MASK, 0);
->  	} else {
->  		snd_hdac_stream_updateb(azx_dev, SD_CTL,
->  					SD_CTL_DMA_START | SD_INT_MASK, 0);
-> +		/* Wait for DMA_START to clear before updating status/stripe. */
-> +		if (snd_hdac_stream_readb_poll(azx_dev, SD_CTL, val,
-> +					       !(val & SD_CTL_DMA_START), 10, 10000))
-> +			dev_warn_ratelimited(bus->dev,
-> +					     "stream %d: DMA_START did not clear within 10 ms\n",
-> +					     azx_dev->index);
+Commit c8874647313b ("ASoC: meson: add AUDIN driver") therefore does not
+sleep in atomic context in audin_fifo_dai_trigger(), so both the new inline
+comment and the Fixes: tag are inaccurate and could trigger an unnecessary
+stable backport.
 
-[Severity: Medium]
-Will both poll loops spin for the full 10 ms when a disconnected controller
-returns all-ones (0xff or 0xffffffff)?
-
-On PCIe surprise removal or a device stuck in D3cold, MMIO reads return
-all-ones, keeping (val & SD_CTL_DMA_START) non-zero until timeout.  During
-azx_remove() -> azx_free(), snd_hdac_stop_streams() loops over every stream
-in bus->stream_list, multiplying the 10 ms atomic delay across idle streams.
-
-Other HDA paths such as azx_interrupt() and snd_hdac_bus_send_cmd_corb()
-bail out on all-ones readback.  Checking for val =3D=3D 0xffffffff in the d=
-word
-poll and val =3D=3D 0xff in the byte poll would exit immediately on dead MM=
-IO.
-
->  		snd_hdac_stream_writeb(azx_dev, SD_STS, SD_INT_MASK); /* to be sure */
->  		if (azx_dev->stripe)
->  			snd_hdac_stream_updateb(azx_dev, SD_CTL_3B, SD_CTL_STRIPE_MASK, 0);
-
-[Severity: Medium]
-On poll timeout, do these SD_STS and SD_CTL_3B writes re-assert
-SD_CTL_DMA_START on aligned_mmio controllers?
-
-When the poll times out, SD_CTL_DMA_START is still 1 in hardware.  Falling
-through to snd_hdac_stream_writeb() and snd_hdac_stream_updateb() invokes
-snd_hdac_aligned_write(), which does a 32-bit read-modify-write on sd_addr
-that writes SD_CTL_DMA_START back as 1 and modifies STRIPE while RUN is set.
-
-The dword branch falls through the same way, and snd_hdac_stream_setup() has
-no subsequent snd_hdac_stream_sync(), leaving DMA active while stream
-registers are reprogrammed.  Skipping SD_STS and SD_CTL_3B on timeout while
-still clearing azx_dev->running avoids this without breaking sync recovery.
+The only behavioral change here is propagating regmap_update_bits() errors
+via snd_soc_ret(), which is not mentioned in the commit message.  If
+switching to regmap_update_bits() is still wanted for explicitness or error
+checking, the commit message and comment should reflect that and the Fixes:
+tag should be dropped.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217093246.3984=
-200-1-sheetal@nvidia.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-audin-use-=
+regmap-v1-1-42ea7493f57a@baylibre.com?part=3D1
