@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604118;
-	b=3a4qUthWVMEN7MjtpjmLqVXHDFj2sDToBS9WDd4NceCpFSs4fJXdRVYtvGT2cqLs8G1g
-	 m1eYPUi0OIyL2sxscg5FI3LMZx0vRgbedEWtsIcuhc0/e5DPBNh3YcRewsrYYfJV06EJF
-	 D5TEVfrRjQyXj/Tk/by+OhGdqTQh4shx+Wfow2iDtwrcp1czstDOX9vo9g121jGk8eR0n
-	 fTarfMlQC2/5U5QE3AubbTY6fIptRC1yDbsN/u9M2b627SEx+p3r8AbSsA6FlVoPCr3cj
-	 ltoST5Hu2/PxvQa/n0aNKcFktfbhOkdpmChFjrTlRzXs2HM3Prq/FL560R3c+EMLpAg==
+	t=1797605193;
+	b=jtKvjxrJZNm3GxrqqmbVhViBAHikd6EvI8GPoy86A0Ta6VZI3UKO0Lyng/0TYZWzIGr3
+	 tbrLKNoRz/eINv5DaE+nmxT+Z0B2rRqwtIGM6uo7tUF67m4tB+pbJAHvQUFMmEmFm9YtF
+	 AgKF+tqmluBtflQK10FrA5zOORROvDqjFKMH4PA81EFb7kBj5K6OSaz76hzar8fg1VdKK
+	 eD2u332l4HEU7rHQRYkoR7D2J6MHLvvtKczVa6P9ndO5/+83IM+jnYbtk+S+Bzw8X0K2F
+	 ty89nV2H512Aq5ujyfXITycwfYgpsIwINtGiPkfm3I9yavCBunytfOXHEI8tcon4PuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wDsiIdtMh97dPdtaFuno/ANRlag6dh8CS2gBtMD5ixU=;
-	b=3kP6tfv8Hj0pn8fk9ldEgbqljnBOJqaUoi45GO1D9RMLXN6TThSjpNA0jmWiVnwCX+Nf
-	 KJ8FZK0FqsPdSrGnOXpd4E3KuqgHC3yLb6/EP0U8nWXazbqI4NtNbkYFyHW/7V9DLwvJz
-	 rFHVSBuEQxYO+wR4Y5xTnusMKhjfq6GeSzDasNQ5IH/2G4pxAzAXr5ZGxK3lnL1OW7Qel
-	 qZJzAYmgSxaS0IKsHGh7Y900Zu0NiJYqPMpBcCyNoOE7wH50BzUNbCAd6NgQDw21YJyYC
-	 VjesbtvdeNKG0mgya/Uu4Y3Z9n/f1qBNYULX4+nHKm4NGOf6HFWQZEHLA8nnyAlBLlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605193;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3T06gW0t5fzQs9lmIfGZ/I301/IZwcy9qlB7r8uatls=;
+	b=Bk8d/Lr73Dj5Vmx/EQwD0mhpCKidOFJ4nyXI6mGexS74wcUYb4nGQPVt1jeOOmX+a3fr
+	 eqGPMSJwmDYCM3RJNxeQUuHe88SzsDRVNqp5KeiTuZEjB4yQlSjot6ScjTyINv3iIkJIr
+	 vnD1cfGoy+PIKE/rNgvalrRdI8mc3vDwdaab8OCpiLQtKSfBJ5QRR1OUdotCDKZneix0P
+	 OfCe0Erca2pGOxwmFAE1Qmba4fHEJPC+P1aNX6YfHiWBN0IhT8ZjNQA5xM2Le3LxEfTnI
+	 rRW9ND3Z9DjWG+5znvwnp8VIv0XglSrpaLX7RktpvsJnlyVy5stTsOiLGiwVa1g/v4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUEIgz0P;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEUfZTs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71A1606A334
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 14:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C71A1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA28606A32E
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 14:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUEIgz0P
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4f4095a7aso19087697b3.0
-        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 06:28:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604117; x=1798208917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wDsiIdtMh97dPdtaFuno/ANRlag6dh8CS2gBtMD5ixU=;
-        b=hUEIgz0PYI66Lyzi4+yeIeN180OtmQYXVPKQNSYYsiCtvy8h1QegTxc0UhIZDyS+oa
-         n93JwcB0mc//Griu8ArsObBQad4/iShPBNa2AAC27sn+qGKIbrGAv3OjzLWdm4KHpKgX
-         +svDrvGXQnUsSsHFLbzDkXLDzJ2H3aIqCn3ALFQ2pg5MOpjFoixrKCfD2Hzm3IqAZh3t
-         XXn55YS7wg05oFOVz6E8KAyYTeYD0eRbdvKd3wyBFTNrO7A4WXNQ09yefI0gs1G76wQX
-         JXnh/vQ8SNdL6INyRlgXfimXBtOIjGMegQUMkRMX5Y04n1SO7+HSO544E5czMcr1A5DB
-         2kDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604117; x=1798208917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wDsiIdtMh97dPdtaFuno/ANRlag6dh8CS2gBtMD5ixU=;
-        b=BA2k2Lr/odMprEPxV6hKS10Y9XNfcZzJt5RL5Wi25HDDGzvINTPLQdqJU1/3i2w4Tu
-         77eLrgOEZwiQ3GmobOAF4Anm17svOlPpAPdodl9V4I9hoUV30Vum3dDeor4Uzld0AT88
-         Y5YgGXQGyAnLusiHr1kFnTcgDKgSu2LkjHnGdnw8fJ7gBxDu4kUETNGvcr9oDb5ypUTV
-         rhyyC7v4H3E0sr3kyyP44JEuYE9FPZxDScYLXI7YFR/GNdyXI3h3nTdGF85f32KCxDUE
-         iJpUFnUqxM5ROe0NQmwVMrbVTAths3cXEO/Fq9IR3QHC1wsrZbtecAs7bB/rPp+klCj3
-         OHxQ==
-X-Gm-Message-State: AB4q+uF9E2td5vvmX/aioBYSqjoupZyDtf9ZYWU2GDE04Luq9JmHHBo5
-	ldAMOSBAY4QRXt1XL+zB4pMMVeLMLhuZq/4H7sWZ0ULH32SevHULfoybUY93Zg==
-X-Gm-Gg: AZFdTZcpsJqkdMJs1gT+nRck9F/VN2SmY0q/7EYU7R1BwsKzWQ3hTQ7y/mY/WCkzMHj
-	HHEmHkPvQXRecabEkk18INJeCMHnITctnKrprBxfthplkTRPA0bKhyt1xseBcH16KSSny4E6PYa
-	aN4CeeoBZWGCJ6lbmOE0dM/Ry7QEmrFiIzjUw05eqIZTsY400YrgHyvk2Kd1G4BraRIPKM2bNGc
-	ZKzQJ8nltz3jtC+WOIE6UVgMYC69B9EI1tP273wJt4X2BQ2Y0konN2PLoTLCi0zwuppXAwJ5hlm
-	fkfuON4HihEy5qYjMgTYI8xe50UDSHfemjH/OWIVjK/a20VW3CfWsGQ9jSIbNzOcXmnmeTE7fyY
-	RzZ5bGPPMaP495d7/bJh15NVN3dF2WlSk9bdBr7TfqAGrDdRMs75fcUtJmrxWrMWOJLSDip4Krd
-	E69jyToDyflM7w0IuS8kJzZAm5phI9TIzKkbWVEPSeBWFaakuq1CiQShORjOFOUhQDZofkZqmgy
-	1HJdWGdNzNa8PozcVz9wmh33kWHLgK47cg1n2U7BZCvI9W7dUSZUCxXAaFEErqr7o1g3Sd791q9
-	TAeUryqJyV9D6PsGwsKtdblR68ggK6X4L1osMyC8QVMDgbRNpBSF1T5FZBQa54snOgNDuA==
-X-Received: by 2002:a05:690e:4192:b0:67d:9d2b:91c7 with SMTP id 956f58d0204a3-680cf939bb0mr881077d50.54.1797604116737;
-        Fri, 18 Dec 2026 06:28:36 -0800 (PST)
-Received: from fedora.taila337d.ts.net ([191.253.4.28])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095361b11sm4514887d50.4.2026.12.18.06.28.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:28:36 -0800 (PST)
-From: Mateus Seiboth <mateusseiboth@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEUfZTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08F7C1F000DE;
+	Fri, 18 Dec 2026 14:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605193;
+	bh=3T06gW0t5fzQs9lmIfGZ/I301/IZwcy9qlB7r8uatls=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OzEUfZTsvgmtNGcib3PSGUpOFdXaYlPXxxiKfszNiAkQTJwgAgdRGEwQF4f53Lyhr
+	 IAsImul+IWBYE8dPKsnwPNtJ63yQRgae38y+pL3tMSI47eEwIO6qf7Yo9eSPAcUstZ
+	 KWxGhA3M5uTnsC8ZBSRvZcfHanYI0dt7kj5oDa7tpVuXIbHyI1+5CEkKf/OpYX1Qg2
+	 izfD/1jL9cIX9tJGlGwxJlficPd6tu2jtzRlt3T22Y2MFy7n+eMMisv3sTtOAjHRwr
+	 Wh3Ps9URPGn4vutxeluSNjW4tE37CH6y2owcL9CoaQGLyUdc060ODCWZjdWa2XHXzL
+	 krjrclfFnC2Ig==
+Message-ID: <sashiko-outbox-277958@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: hda/intel: Fix hang when removing a controller
+ disabled by vga_switcheroo
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mateus Seiboth" <mateusseiboth@gmail.com>
 Cc: linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: hda/intel: Fix hang when removing a controller disabled by vga_switcheroo
-Date: Fri, 18 Dec 2026 10:28:22 -0400
-Message-ID: <20261218142822.1919203-1-mateusseiboth@gmail.com>
-X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218142822.1919203-1-mateusseiboth@gmail.com>
+References: <20261218142822.1919203-1-mateusseiboth@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,54 +60,192 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 14:46:32 +0000
 
-On a MacBook Pro (15", late 2013) whose discrete NVIDIA GPU and its
-HDMI audio controller were powered off through vga_switcheroo, unbinding
-snd_hda_intel from that controller never returns: the unbind task
-sleeps forever in snd_card_free(), holding the device lock, and the
-machine can no longer power off.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] ALSA: hda/intel: azx_remove() exposes D3cold controller and
+  MMIO teardown
+- [Medium] ALSA: hda/intel: azx_remove() can double-disconnect card via
+  unlock
+- [Medium] ALSA: hda/intel: azx_remove() leaks pm_runtime disable_depth
+  on pci->dev
+- [Medium] ALSA: hda/intel: azx_remove() unlock races with
+  vga_switcheroo callbacks
+- [Medium] ALSA: hda/intel: TOCTOU unlock window before snd_card_free()
+  in azx_remove()
+- [Low] ALSA: hda/intel: missing Fixes trailer for commit a82d51ed24bb
+- [Low] ALSA: hda/intel: duplicate snd_hda_unlock_devices() left in
+  azx_free()
+--
 
-When vga_switcheroo turns the controller off, azx_vs_set_state() locks
-the card with snd_hda_lock_devices(), which sets card->shutdown. On
-removal, azx_remove() calls snd_card_free(), and snd_card_disconnect()
-returns early for a card whose shutdown flag is already set. The card
-device is then never deleted, its last reference is never dropped, and
-snd_card_free() waits for a release completion that never comes.
+commit c0c4e534228abb03851e65a9e3d45e1b60c18bb5
+Author: Mateus Seiboth <mateusseiboth@gmail.com>
 
-Drop the vga_switcheroo lock with snd_hda_unlock_devices() before
-freeing the card of a controller that vga_switcheroo disabled, as
-azx_vs_set_state() does when the GPU is switched on again.
+> ALSA: hda/intel: Fix hang when removing a controller disabled by vga_swit=
+cheroo
+>
+> On a MacBook Pro (15", late 2013) whose discrete NVIDIA GPU and its
+> HDMI audio controller were powered off through vga_switcheroo, unbinding
+> snd_hda_intel from that controller never returns: the unbind task
+> sleeps forever in snd_card_free(), holding the device lock, and the
+> machine can no longer power off.
+>
+> When vga_switcheroo turns the controller off, azx_vs_set_state() locks
+> the card with snd_hda_lock_devices(), which sets card->shutdown. On
+> removal, azx_remove() calls snd_card_free(), and snd_card_disconnect()
+> returns early for a card whose shutdown flag is already set. The card
+> device is then never deleted, its last reference is never dropped, and
+> snd_card_free() waits for a release completion that never comes.
+>
+> Drop the vga_switcheroo lock with snd_hda_unlock_devices() before
+> freeing the card of a controller that vga_switcheroo disabled, as
+> azx_vs_set_state() does when the GPU is switched on again.
+>
+> Cc: stable@vger.kernel.org
+> Reported-by: b1t0y <49603418+b1t0y@users.noreply.github.com>
+> Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/277
+> Tested-by: b1t0y <49603418+b1t0y@users.noreply.github.com>
+> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
 
-Cc: stable@vger.kernel.org
-Reported-by: b1t0y <49603418+b1t0y@users.noreply.github.com>
-Link: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/277
-Tested-by: b1t0y <49603418+b1t0y@users.noreply.github.com>
-Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
----
- sound/hda/controllers/intel.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+[Severity: Low]
+This looks like a bug fix for vga_switcheroo support, which placed
+snd_hda_unlock_devices() in azx_free() instead of before snd_card_free().
+Should this include:
 
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 1f754f04e..25e6bb824 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -2485,6 +2485,15 @@ static void azx_remove(struct pci_dev *pci)
- 
- 		clear_bit(chip->dev_index, probed_devs);
- 		pci_set_drvdata(pci, NULL);
-+		/* vga_switcheroo disabled this controller with the pseudo
-+		 * device lock (card->shutdown = 1). snd_card_disconnect()
-+		 * returns early on a card that is already shut down, never
-+		 * drops the reference of device_add() and snd_card_free()
-+		 * waits for it forever. Unlock before freeing the card.
-+		 */
-+		if (use_vga_switcheroo(hda) && chip->disabled &&
-+		    hda->probe_continued)
-+			snd_hda_unlock_devices(&chip->bus);
- 		snd_card_free(card);
- 	}
- }
--- 
-2.56.1
+  Fixes: a82d51ed24bb ("ALSA: hda - Support VGA-switcheroo")
 
+> diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+> index 1f754f04eea8d..25e6bb82427ba 100644
+> --- a/sound/hda/controllers/intel.c
+> +++ b/sound/hda/controllers/intel.c
+> @@ -2485,6 +2485,15 @@ static void azx_remove(struct pci_dev *pci)
+> =20
+>  		clear_bit(chip->dev_index, probed_devs);
+>  		pci_set_drvdata(pci, NULL);
+> +		/* vga_switcheroo disabled this controller with the pseudo
+> +		 * device lock (card->shutdown =3D 1). snd_card_disconnect()
+> +		 * returns early on a card that is already shut down, never
+> +		 * drops the reference of device_add() and snd_card_free()
+> +		 * waits for it forever. Unlock before freeing the card.
+> +		 */
+> +		if (use_vga_switcheroo(hda) && chip->disabled &&
+> +		    hda->probe_continued)
+> +			snd_hda_unlock_devices(&chip->bus);
+>  		snd_card_free(card);
+>  	}
+>  }
+
+[Severity: Medium]
+Can clearing card->shutdown here expose a powered-off controller to
+userspace opens and MMIO teardown?
+
+Because ALSA minors remain registered until snd_card_disconnect() runs,
+a concurrent open() can pass snd_card_file_add_data(), pin card->card_dev
+to stall snd_card_free(), and enter azx_pcm_open().  azx_pcm_open()
+ignores the -EACCES from snd_hda_power_up() when runtime PM is disabled
+and runs hinfo->ops.open() against a controller in PCI_D3cold.
+
+In addition, now that azx_free() is reached with chip->disabled true,
+its MMIO teardown (azx_clear_irq_pending(), azx_stop_all_streams(),
+azx_stop_chip()) is gated only on bus->chip_init without checking
+!chip->disabled.  If pm_runtime_suspend(card->dev) in azx_vs_set_state()
+failed to suspend the controller, bus->chip_init stays true and azx_free()
+reads and writes registers on a powered-off PCI_D3cold device.
+
+[Severity: Medium]
+Can azx_remove() trigger a second snd_card_disconnect() if the card was
+already disconnected?
+
+If disable_msi_reset_irq() calls azx_acquire_irq(chip, 1) and
+request_irq() fails, it calls snd_card_disconnect(chip->card) while
+leaving hda->init_failed cleared.  A later azx_vs_set_state() OFF sets
+chip->disabled =3D true even though snd_hda_lock_devices() fails with
+-EINVAL because card->shutdown is already set.
+
+On removal, snd_hda_unlock_devices() then clears card->shutdown and
+snd_card_free() runs snd_card_disconnect() a second time.  That clears
+snd_cards[card->number] (clobbering any card that reused the slot) and
+overwrites mfile->disconnected_f_op with &snd_shutdown_f_ops on open
+files, causing snd_disconnect_release() to recurse and panic() on close.
+
+[Severity: Medium]
+Does this path leak pci->dev.power.disable_depth when removing a disabled
+controller?
+
+azx_vs_set_state() calls pm_runtime_disable(card->dev) when turning the
+controller off, which is normally balanced by pm_runtime_enable(card->dev)
+when turning it back on.  azx_remove() now lets teardown complete without
+calling pm_runtime_enable(card->dev), azx_free() has a net-zero
+disable/enable pair, and pci_device_remove() never re-enables runtime PM.
+
+Because &pci->dev outlives driver unbind, disable_depth remains stuck
+above zero across a rebind, permanently preventing runtime suspend of
+the HDA controller and its paired discrete GPU.
+
+[Severity: Medium]
+Can the chip->disabled check and unlock here race with vga_switcheroo
+callbacks?
+
+vga_switcheroo_unregister_client() is still deferred to azx_free(), and
+azx_remove() does not synchronize against vgasr_mutex:
+
+CPU0                              CPU1
+azx_remove()                      azx_vs_set_state(..., OFF)
+                                    card =3D pci_get_drvdata(pci)
+  pci_set_drvdata(pci, NULL)
+  if (... && chip->disabled ...)
+    /* false, skips unlock */
+                                    chip->disabled =3D true
+                                    snd_hda_lock_devices(&chip->bus)
+                                      /* sets card->shutdown =3D 1 */
+  snd_card_free(card)
+    snd_card_disconnect(card)
+      /* sees shutdown, returns */
+    wait_for_completion(...)  <-- hangs forever
+
+A concurrent azx_vs_can_switch() can similarly lock card->shutdown while
+chip->disabled is false and hang snd_card_free(), or azx_vs_set_state()
+ON can clear card->shutdown and resume codecs mid-teardown.  Unregistering
+the vga_switcheroo client in azx_remove() before clearing drvdata and
+checking chip->disabled would serialize against these callbacks.
+
+[Severity: Medium]
+Is there a TOCTOU window between snd_hda_unlock_devices() and
+snd_card_disconnect()?
+
+snd_hda_unlock_devices() clears card->shutdown and releases
+card->files_lock before snd_card_free() -> snd_card_disconnect()
+re-acquires it:
+
+CPU0                              CPU1
+azx_remove()                      snd_hda_codec_reset()
+  snd_hda_unlock_devices(...)
+    /* card->shutdown =3D 0,
+     * drops files_lock */
+                                    snd_hda_lock_devices(bus)
+                                      /* sets card->shutdown =3D 1 */
+  snd_card_free(card)
+    snd_card_disconnect(card)
+      /* sees shutdown, returns */
+    wait_for_completion(...)  <-- hangs forever
+
+A concurrent sysfs codec reset via clear or reconfig can re-lock
+card->shutdown in that window and re-introduce the permanent hang in
+snd_card_free().  A concurrent open() racing into the same window can
+also pin card->card_dev while pci_get_drvdata(pci) is already NULL.
+
+[Severity: Low]
+Should the existing snd_hda_unlock_devices() call in azx_free() be
+removed?
+
+azx_remove() leaves chip->disabled and hda->probe_continued set, so
+during snd_card_do_free() -> snd_device_free_all(), azx_dev_free() ->
+azx_free() (SNDRV_DEV_LOWLEVEL) runs before snd_ctl_dev_free()
+(SNDRV_DEV_CONTROL) and resets card->shutdown from 1 back to 0.
+snd_ctl_dev_free() -> __snd_ctl_remove() -> snd_ctl_notify() then
+bypasses its card->shutdown early return for every kcontrol on the card.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218142822.1919=
+203-1-mateusseiboth@gmail.com?part=3D1
