@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797614059;
-	b=PDh48dL3fyMSSSzj677EsTo2npKGBmPWaq8S5WptJ6aaY+0vk0Fu9tz2BYtacu8ksuh4
-	 st91Piqef4P41UUckiyQ5dWYcWNvU/7DmHtpTmdtqKyog2UskJTsIKWOephkR9u5PE92i
-	 dJxLXfRB/358aLmYfejcKaJnxz8Pe49VJoSLaCJ58Ys7qJ5EFsbwUfW+Fq15eZdMebJ5j
-	 WNQuITr83Mzxw4WOBbdU5ad5fdyKcw14k+Pq2b7SdFs8zgf0wlTh1MroMUBr2j522hWGI
-	 povFPT+MJKqsQF7RN8skY8dsbBAv/9Fs2JxGNounKpj2z+Jz299RQR0mijNCSKscULg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=7+vrFgb/5BwUV2ise/wtUL9mpNsS11nkZEPiyygJ5R8=;
-	b=orD+qU8sW4UJvkgNkbLgnfodhaXxF24T/Vkla9CUHgV/fbvZ43gBy1Zkwx094SBk7hXj
-	 7J74Wxgsx9OOIciMjf3eBGI+yTXxNDEzlr2xOjW8Yery1f9O6ZTC22UE615voqYVuei/t
-	 x8K1qRXlLIGaUr6mTxFBeW/Y/r+qPXBhPyvszhI4w31b27XTNICrYqeMHcI3b71hXlnUJ
-	 FyAgSFvmhii7Z3p7+RPMOdivdco0+tUkn8kYKzW2N2TASgsOjFsi5VnM2Uf3dsaF8ADkP
-	 IJjmd5LKCmSh++AIcu0/eOm8GvfMUcnTC6aaQ7csm1qOnhpgcDr+HbHKec676UK9L7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EBMDPV5w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797618787;
+	b=POPjHOxsNqUOmLgfUHpHs5NFjzVuZRe7of+gPsLxzQ8ES6nckFYaZEEQwPvpMdugphAs
+	 FPLtz4auzf1ATAIO1YqTef8TddhCdp12+8igfutgT8dPKd7qT7YlMVQ4SyACTgyB455lp
+	 LvGhzyQImCl0/PkOReRuYZeFSqQvPVi/CcZXN+JG1C53klx4o551vRRPGrUZXD6JoMZe3
+	 vBUsoLncwi9zA5q07cTN3Nz3M6tKm/Q8o9e7Wo+2o0OaXPT1G6cm1XLeiCGtmuOu6Ba97
+	 15Qca5nk+g7LC7A8VZjdSN06HQAxa54Gd680RxUQASXubHNZan0vkb+aXuT+B2AmvMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618787;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gJcIphPMDHotM7lqaoxVwW4zTPUYUd191kK2lPVu5V8=;
+	b=tL58iZxYj//pHxdvIRem6+6eCOz1l/kQlWyNu4n/6FT1JFl4Hkp/32DPvF7UdnfKyr1k
+	 Z6Kaa8c8W2ekz44deNWCP9mkS3Cc1bGRNyXBSqN5TXoTe/heaQoRhISJaqeS59uIm/QuI
+	 V7xF2sKZ7FlTsPwA+yuLK6eyQqv55C4x6mASiRh1RFfabw77nulieeYo8O0YX627eYZvQ
+	 93wtcgH6Ss9z40C4CduM+6AgJm2cqLZEHtCEo4jark3HOaDdC5PjXgiIuWLEa9TPvQ4c6
+	 RIGdmocjyFw+4VWv5mlvFM9kVsV2a07ihNmUIClbyEiMBsDAM6fhvNirC3aU+dAKBZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxfdO3Lt;
+	arc=none smtp.remote-ip=91.218.175.149
+Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE0E606A688
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 17:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE0E606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AD7606A32F
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 18:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AD7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EBMDPV5w
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3bc7a073c26so13080471fa.1
-        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 09:14:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797614057; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Mn5O3wuLp+JsqS8LJ1xYxRcjPU3BclsfLw0G07Y4vh8BwGplFQwky+2MmcBIoDR89c
-         01xPDx5RzDcyZjWuaUmjAXXhAs+qhgGEpr1eP83pLKe+RpUcNPFtm1eqgvEVIAG6Qy44
-         BzfOm3HhgOMF0Om/IyAKNlhjs7vxJHK6H45Twp/Q8gFN4xMHWjLHnB69V/C0s+78RUNi
-         qWmjShTZRPlMpvFaM7tPcS8+6qlbbOdm3PACbztF3yX9iFZjzcmw/rPnmga4hJvZvaqW
-         JoQFVUB2fcZqmdDMvFQ3DAQTtSYoy9/kzDyDhETQr+T5d7asLSTlTAWmmml0ZJ995MEb
-         mghA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=7+vrFgb/5BwUV2ise/wtUL9mpNsS11nkZEPiyygJ5R8=;
-        fh=ro0rf+XO0fyjy9U8BDYFeH2u7mH9CXEh9SXwbHiGRt8=;
-        b=jNg1WfLuml3AZd/pPnrbHslxonjpQNsn/AmKP5VT01rnoDXotRWtS4DwihB9wfHEsS
-         AxQMz7+1Wdw+KocteVyuEnN6k9s/Vs39Tgt6/GCHNfoU5YS+rLUntydS+YCJJkKJ8/a7
-         MKTGbZBqmUcctsB6QQfO8PiqHQJVslw5kwXig3Zu/6OdyxdDdNfWqVK3FlGyID9T2Ni1
-         XTLyrQjC5Im+SDI3I36oaFMGYruEM83kXdadrENPAoxGKSUTM+yg7iC54RksP6mAye0C
-         23w+360fsQ1Hkfa4Co0+lrGWBotSXm2G48iwqOBLjSwlxKBqo+QH9DRxQTkpW66tDchF
-         y3Iw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797614057; x=1798218857; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7+vrFgb/5BwUV2ise/wtUL9mpNsS11nkZEPiyygJ5R8=;
-        b=EBMDPV5w0Vn1ub3UedCb2liV3Ciq8XMx47OTPHlP1ESzoRx8Ts7iqrjcS7IIP0aqOO
-         yoCfN6c4E7RbcKDl7BxKwOawVZWVDgyieEtqhDrWgFjHxaFqXKHhniMIn27ar0up00kA
-         r22aYDcuxVlKonQQvkUtwANrTszTVuTH9o5Q++VJKSvnBh5WaQ0bYpyhD6MATTrAfHx9
-         pc4wcwJNv+lWE91ILl2bxxsV0ZnOlGhRQ4+k303ONsP1aCdA020yx03DmnwZWh+ry3x2
-         wH5vcGb8+yWjiOiko2CRJsLHWbcHeoC96gJnyPc8Gb9QRn14v+PZ0RLjd/AuaAOuEwBB
-         iYgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797614057; x=1798218857;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7+vrFgb/5BwUV2ise/wtUL9mpNsS11nkZEPiyygJ5R8=;
-        b=tQH6iYPfYG7JMiCiud4a7tgR5VGuRqkY9nmwFi1jM9hrJmwgalt0++oZ+8VK+rgMGu
-         d4toEZM98AbXOTJlC744oyS3+te8NTMVqwFWhzo07Qu0SCuvnXM9Z7lbpRgQQ4/STYWn
-         c9waN1SD2la/EspL1zW+kcABGMOWV1N1nqo3iO3HOlcuIRtgcDle1n12dcp9BZu18SO5
-         xU3Qyke95iyO3bp5yUUNUqYKT9UBzeDefarMVcXrhUA68WNtpdmGfpz9Pkwonqf45j5K
-         842++/MuSzqh4PSXg+ZQLDlR9MeAi7gakR/zg8nwNdC7BBsQ10DGb04GEVyQNFYndezT
-         jvOQ==
-X-Gm-Message-State: AB4q+uG+riNPfh6hV0as2q5u72XhYRmrF+tQataw45EW0x/pwL37eHvs
-	wGDyW+o/ectsrnd0lLa3hPA2Wx0OV+E3u9PsbW1gRRuJyOWH4p4hY6+dX8LXTv+7VympmUXS6P0
-	f6Mpnwr2Y1zoLqfq3t5kSSVtIrQ6PXUWODeod
-X-Gm-Gg: AZFdTZefd+VAoO4XfzHAxw6kZnxUVgaP+yOm2PDSo2bm74V4V8Nx/GmI4wPI1bN8afZ
-	5PoVbcFw/H+ojY5qUekCeh1lA+37sSzMYYZvWe2vn7gJ8Y0HOW01TcCiDlhYIj7d/mQFJgrUTbw
-	qF0KD7PcdPiEzGb8EVOzT9xu9mQYrWoo4NF5gquvIRSyIieFEBCi2OkRYezzskKF4CaeoKdOvez
-	yQ29lJzEgL/JxfkfobGTEStkys/uXWzRNpVQEQokq9Tc9tv76cC1w6vbWgu7T/PZ4DB7UK2nanR
-	JRx8Tt8GWsRryWd1lAU8pSh1EO1s87yxu0lFOMT5nKzfnusnHPF0Nm3+5d5vkaudGfhqIVTCBFX
-	IevlZSmy8H8iP1vnbEN5bXlACs4Xtn0ifrenVzfene1TrmrXJNWDLY59N
-X-Received: by 2002:a05:6512:3b94:b0:5c3:99e3:2e94 with SMTP id
- 2adb3069b0e04-5c55ac76153mr1531824e87.1.1797614057219; Fri, 18 Dec 2026
- 09:14:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxfdO3Lt
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SmDgeKWFC+DwkTDPi8hweD+wMK2vWgDzeBNyNyglNfk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797618784; v=1; x=1798223584;
+ b=IxfdO3LtTQcL0vPnPe5PH9sWGpsc/YnRO9LoExF5RmFsW3lPpklqVyPN9/EM7QS34ly4TZJ/
+ Lso0Ds9P3weXjSPBonL//10gA1Q5uZEZxvMUxrGcjPVKhgS5aRN5XSFeEAnJbl5lTQoSXc9diGd
+ MZL5cHGN+C/XThSH+fh5j190=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 72ffff926dcc2be0;
+	Fri, 18 Dec 2026 18:33:04 +0000
+X-Mizu-Trace-ID: 72ffff926dcc2be0
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5cdc08aa-fd1f-428a-b0b9-161209969c7f@linux.dev>
+Date: Fri, 18 Dec 2026 13:08:56 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,27 +58,116 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: dragan arsic <draganarsic1999012@gmail.com>
-Date: Fri, 18 Dec 2026 18:14:06 +0100
-X-Gm-Features: Aa3M54p5gw7wXAgUAbyq8sHzKHmbfww-s7oPMwvClcTZ8ycyZnW2EZSZtRnpfvo
-Message-ID: <CAPMshkBSYPMRVuTfXvMwi5dFrKsBOKK5XbSPjbU4QVzTC47G6g@mail.gmail.com>
-Subject: [PATCH 6.18/6.12/6.6] Backport request: ASoC: amd: yc: Add DMI quirk
- for MSI Bravo 15 C7VE
-To: stable@vger.kernel.org
-Cc: linux-sound@vger.kernel.org, broonie@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+ hwidth for skipped block offset
+To: "Liao, Bard" <bard.liao@intel.com>,
+ "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ "vkoul@kernel.org" <vkoul@kernel.org>,
+ "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
+Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
+ "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
+ "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
+ "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>,
+ "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+ <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
+ <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
+ <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
+ <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
+ <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
+ <SJ2PR11MB842455D98D50E59DC7693E64FF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <SJ2PR11MB842455D98D50E59DC7693E64FF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Greetings
+On 12/18/26 12:00, Liao, Bard wrote:
+> 
+> 
+>> -----Original Message-----
+>> From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+>> Sent: Friday, December 18, 2026 5:25 PM
+>> To: Mukunda,Vijendar <vijendar.mukunda@amd.com>; Liao, Bard
+>> <bard.liao@intel.com>; vkoul@kernel.org; yung-chuan.liao@linux.intel.com
+>> Cc: Sunil-kumar.Dommati@amd.com; venkataprasad.potturu@amd.com;
+>> Syed.SabaKareem@amd.com; Mario.Limonciello@amd.com;
+>> Poojitha.N@amd.com; Harsora, Deep <deep.harsora@dell.com>;
+>> Richard.Gong@amd.com; linux-sound@vger.kernel.org; linux-
+>> kernel@vger.kernel.org
+>> Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+>> hwidth for skipped block offset
+>>
+>>> Exactly. The failure is observed on AMD ACP7B/7E/7F with fixed
+>>> 64-row frame shapes across the 49.152 MHz clock family. For each
+>>> supported bus clock frequency the dr_freq and frame shape are:
+>>>
+>>>   12.288 MHz bus -> dr_freq 24.576 MHz, frame 64x8
+>>>    6.144 MHz bus -> dr_freq 12.288 MHz, frame 64x4
+>>>    3.072 MHz bus -> dr_freq  6.144 MHz, frame 64x2
+>>>
+>>> For a 2ch 16-bit stream at 96 kHz (payload_bw = 32 bits/sample),
+>>> all three configurations hit the same boundary:
+>>>
+>>>   12.288 MHz bus (dr=24.576 MHz), 64x8:
+>>>     full_bw = 24,576,000 / 96,000 = 256; bits/col = 256/8 = 32
+>>>     old: hwidth = ceil(8x32/256) = ceil(1.0) = 1
+>>>          1 col spans slots 0..31; payload at BO=1..32 overshoots
+>>>          by one slot -> audio corruption
+>>>     fix: hwidth = ceil(8x33/256) = ceil(1.03) = 2  OK
+>>>
+>>>   6.144 MHz bus (dr=12.288 MHz), 64x4:
+>>>     full_bw = 12,288,000 / 96,000 = 128; bits/col = 128/4 = 32
+>>>     old: hwidth = ceil(4x32/128) = ceil(1.0) = 1  -> same failure
+>>>     fix: hwidth = ceil(4x33/128) = ceil(1.03) = 2  OK
+>>>
+>>>   3.072 MHz bus (dr=6.144 MHz), 64x2:
+>>>     full_bw = 6,144,000 / 96,000 = 64; bits/col = 64/2 = 32
+>>>     old: hwidth = ceil(2x32/64) = ceil(1.0) = 1  -> same failure
+>>>     fix: hwidth = ceil(2x33/64) = ceil(1.03) = 2  OK
+>>>
+>>> In all three cases bits_per_col = payload_bw = 32 exactly, so the
+>>> old formula lands on an exact integer boundary: 1 column provides
+>>> slots 0..31, but the payload at BO=1..32 requires slot 32, which
+>>> falls outside the window.
+>> Humm, I don't quite get why the offset would be set to 1 by default. In
+>> all my simulations I only used a non-zero offset to deal with specific
+>> channel mappings or corner cases with streams having different
+>> bandwidths. An offset of one was only used for PDM, never for PCM.
+>>
+>> For 50 rows 24 bit data the assumption was that we'd use one column and
+>> have two unused row48 and row49. If we use an offset of 1, then we'd
+>> have an empty row0 and an empty row49, that doesn't sound right. Bard,
+>> can you check what the hstart/hstop/offset are for typical uses?
+> 
+> I checked it on an Intel device with single stream and  got below data.
+> 4.8 MHz, 50x4 frame:
+>   payload_bw 48, hwidth 1, hstart 3, hstop 3, offset1 1, offset2 0
+> 
+> 9.6 MHz, 50x8 frame:
+>   payload_bw 48, hwidth 1, hstart 7, hstop 7, offset1 1, offset2 0
+> 
+> So yes, the generic allocation starts at block offset 1 also for PCM,
+> and with 24-bit 2ch we have an empty row 0 and an empty row 49 as you
+> described.
 
-Please consider backporting the following upstream commit to the 6.18.y,
-6.12.y, and 6.6.y LTS branches:
+Well I don't see any reason why this offset was selected. it 'works' for
+50 rows but not as planned. D'oh.
 
-0e60d9661664 ("ASoC: amd: yc: Add DMI quirk for MSI Bravo 15 C7VE")
+I vaguely remember the selection of the last available column is
+intentional, but the offset value makes zero sense.
 
-It adds a 7-line DMI quirk to yc_acp_quirk_table in
-sound/soc/amd/yc/acp6x-mach.c to enable the internal DMIC on the
-MSI Bravo 15 C7VE. I tested this exact change on Linux 6.12.122 on an
-MSI Bravo 15 C7VE (MS-158N) and confirmed the internal microphone works
-cleanly with ALSA UCM2 and PipeWire.
+Can you try changing the initialization port_bo = 1; to port_bo = 0; in
+_sdw_compute_port_params?
 
-Regards
+IIRC there was a python script this implementation was derived from, I'm
+not sure if the problem was in the initial script or a python-to-C port
+problem.
+
