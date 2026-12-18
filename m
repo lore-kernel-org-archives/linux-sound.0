@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612564;
-	b=2TO7IACujP2cF8yt9gdgjzXRyYkFaMNMqNnZBtZ+FH8+g5PSlipvO4gzeGc259IXN8vl
-	 oCSJz4QrCDMTSmI5Fg5XgaMnJXtnrhPLop4NQ3jbcMrd7KGNJ9gWGpnkwhSfQpjgJnNlf
-	 Pd6DtgsA0/KJ5wcPhu4s2xnPmsoOzVlyka152gNnZmtEPWLJT7WgtDbYH00bBoo1mFwcr
-	 30Ey+XvS/KA89Qxuf36hbILpWJIyo7vrf2XXHdaCET/y5V4c/OGMG5Rlov8Evgv7aqEjU
-	 cN8DcSQizE8qBrcRWshZgV+e1ipZF4xz598fyfgfsAvVwLIHqPXydW+M8qE7KVHG36Q==
+	t=1797612858;
+	b=Ozd8uEFtmth891LFDWxd9plmUNSPzBfXKaFB+NNoNTuSxpMMsBBS/sWxHNIrF3zPVM6s
+	 /hokxyV6I934W/6IQ+gs/keyzI/Len1DUOmAFxFfhZ61FQEZNVOh05BH49NFVRVdMpa5i
+	 1fulKPRbJV5+WyIR7lc5lYQ83G96PsPRjfFwAlaCoLsWrLzP6LLB9elOfGtLWxj+/7bxa
+	 0diFai0YJryI9H4wS98DK42WQ0Yy033Bjcuf0SzBBPN/9lG2yZ6GFE/7C1Bg7FxZ39CHc
+	 PJb4OlIPTjKp56J+WXa8sNfuNbKFRD4Jp8g+mrPlV7IwzUmUuBE943lv/SmJw2vK3HA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1hFIK32nMhFRKSrqtymQdnHN+xITjw0NN09rKL6WDqk=;
-	b=TyseRYfa1vbv3iGdMPPHCim76o9punBYa9YMP67BYsGG2wQKfbGujFKAp+NCKh5Z9t4r
-	 WyNNn/mUtYKuhloW37c7RlWI+5leUWi5ymmKjI7f77YgdqjsjS3XDuxB8hc7LYahAspGU
-	 zvIR7kifLkMVs0R7kwZJJvv58pmwZyPNNscha8H5ZBPuCeWnpqOZDCMAsFftV2PrEK9D4
-	 tt82Mw2yiPt12mwtmK8kQCMkomcxg42hzP1S2IOLN4+fLyzPS9n4Yb9CQCSFXguFwCH+J
-	 1rqY7f7h/2NY4thVO1mA83roziZaOPKaSjrwrj8EXDt9mYikI1LEe+bRnHNiRgVoSvQ==
+	bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
+	b=ufEuTC36Clzquxbxc1pHDB9kHcO0ZwyymOB6uh17+DrWTVU+FABltM3cDfFl+ijVG1pT
+	 wehHKAsnV+22+WsgHZhD7eacVkjrCqTv2CYJlGC3I5gQEKRDxl5HeJKMuG8IlR3Tb0SXA
+	 eAGI8KkBLkC8F6y2yLLLBJ5WacbmSGo4nRuwNXdPlsmK0+eJHqGRXYzCcqb/4cHCsXm45
+	 tgdYRq7dpNn29LlOm8/SzNmoUqBUihgo7GRZcODjtzVoAG2qo8GtG5KunwmMUdsWTqitL
+	 itIpbpa4TkurVRpYzNftixYdrbqS1xEnNuLiw2gIzJ/vFY/vtB8UMfM55JA6IwB2lCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yZP/0Gy+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D2E606A32E
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 16:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D2E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685F9606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 16:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685F9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZP/0Gy+
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so6181460eec.1
-        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 08:49:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612563; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a2a394335so2761796eec.1
+        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 08:54:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797612856; cv=none;
         d=google.com; s=arc-20260327;
-        b=Gwx0npb0Yqic9/BVWXrK2U0fLKddo6xwr7Mq4yFlSv4uHr2Ho3XIsfR1tAJNIRGIdk
-         afueDItirKaCZkSsEzDH9ItCoILCCLPIMxG+lXEbC1TsT4/uIwXbR9GgTtaIW+A5Maee
-         iitiIS5g6IaYjdijLfvwPIc/qqxjBSNsV+wEW6c9J2XxHO9U/cNeagtviW+klkTLH8dl
-         Tmz1nsPE91z38yPAYtsVTtHfHsxNONYDe/0NoE73Za+luOU/nSV+KLmaphqo6IwfA0QW
-         eJEFB+FjSfPc8sX5lkZiKQyAYNCa20t6g867AwgG8MMEsrGlpSNQNTiYhM3/AnrJiGlA
-         PlvA==
+        b=J+kBJa6l07SOE/CzTjf9OWj8kqZ/zlKcHe7I28ZhL1hub7G3hGhfi7aDHFIqQ4tkPK
+         QVAw8cVdLRHx2rimEBuSICzR9pGsVhoO0d9HHkhjPJ0qLIuxYV3+wqNEIFJgoTu6NcsL
+         7p+HhnZOWPLs5WkevOe41UMEX1s6uLJeIB6b2noYiz4bdwrlzL+pyt13buxA7jpFn6PE
+         DV0rVz+dkGK5U53gnYQIOH7u9ktUK4eJ16VwWAKPJk1Aa9hpaqlgCPQFk+zWsV6+c39E
+         R8JJa4Gu3qzMK67S6rKxgQqNR06/F4sImxY10TncwaNdoYZvXmyFBKqO5yLdF8AL0ylU
+         4oew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=1hFIK32nMhFRKSrqtymQdnHN+xITjw0NN09rKL6WDqk=;
-        fh=FCwhSyey0XUmCctL7C+6aLhpW7qV7c0FEd5Dwr3cd0g=;
-        b=BA3CM/5VrWl2BOoP5n+1i+X6hCInFeWtFVzEuNi8SHvpVUY+NqkcBnuyOnPHlgfMXn
-         3Q1iZG/lGBAh8T/4oFtT/9mntdConJJpoiLpfhITtvGGbMaNB8GofRZuPQke+CWyoDUX
-         P8Z3XbwxwMBXhqg4s1ku67FEzx0b6H0HTE2UfbPecpXB29uWjQBtm/7XoIrf5DZqfZgR
-         BSsK/HLWdaA8NUEKgHmhthKxe8LCqGxM9P4NVWldP6PmGHUfGxePIeIdI5nE4wRi4kk0
-         t3gWIl5OG3+45zZe8fZSCUmcU/IPNb6Ok0g5NDh1JLvOstdXCKia8hHiVEjj6aSudvrz
-         /bnQ==;
+        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
+        fh=W+aV5g6ihE9OwmP469sb6547X+aEIS80468MSScqdy8=;
+        b=qJRNfBdq8j0x95NLCRetx0esqLclHL2Efvn0vjU2Z2pKn83iQcpapa/++o5ejOL9YV
+         QDF/uK8C89ksUPoq+cjG2SggcI6AC+6OYllMouevr+IRxmthGia57HtYcPva0SKstqov
+         sfNAaNuqR/kc8lfTN+bAd0oQaYmWANcJJlDyEINqMKlPaASreZ5i1V19PWy0HaoXbkcy
+         Yr9C716PFUKpLJUJwB4n9w4FrVlpzcbrWcK7hdfaGtI/F69/Ds/01IVUkY2ign/5/cDG
+         mrZeTb1mH9sVsGfA5uQ0mjHD/94GheICQM1M6xxBe7uxDJzBIrBh4CxUDPva7ya8lv7C
+         K8ug==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797612563; x=1798217363; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797612856; x=1798217656; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1hFIK32nMhFRKSrqtymQdnHN+xITjw0NN09rKL6WDqk=;
-        b=yZP/0Gy+ScMBFEB76BEnEG67wOybCxtmbPLSFPDexWTdmpjOHsx660RupMXeSTYeUM
-         lrGSLyHgTnlsKDc3AMk4RPn5yMM3vrvb9jmF22RmVA1eK4dPUB1HwV0o59OWad0/KQ2X
-         wIhnG6gwdewBGkx+wfMgiFdkBLx8/MKNPK7dSYGfdwuXrnlVu4ZXOv8rUG4/wA+mO7Oj
-         KpNEi+inHEu0eXXsl1Eh5rd3hMq6YWxebOChmBaw7/fP+LcY8KujmfmWJZE6gWEje0Kr
-         UIDdMkMwmQZ4OQeTSvxEFlicYL/cFZ47xD65siAHd6ljIREKuZAvSapX7Zq/uT7keaH6
-         O+PQ==
+        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
+        b=eT2EeSu20f9tlCKo6OJHmM8jJ3hlwC23qI7CTnTVZRjbVy5JNSn5iV2l90Xmn0fMB+
+         JycphYS3ee1fKofnnItXH2HFZJo/q2ldSK/XcjmgIqAabmR1sxiIFx9jyiIgiE1mxvxi
+         zurnpA3dX3dSbLJoRxb05VxS8M9IkXwpRvFJKansm1qWp7B70w2axYnjbANTQqomk6KB
+         u5r1JGmCCk2W1qOCwag/ibgjRpmCMCmK1s1wXRxmfGaBNARZDN/FXg5c6jm/spvXQuhQ
+         A4X8hXU2bCoBVrAGI3c4dgScjJLTyiy6g+KiauHTE3ZKDPXTgn9ytuLXOdhYSVXsEecT
+         hxsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612563; x=1798217363;
+        d=1e100.net; s=20260707; t=1797612856; x=1798217656;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1hFIK32nMhFRKSrqtymQdnHN+xITjw0NN09rKL6WDqk=;
-        b=H8xnfzo9Hc7+N+r2jDPBEXzgs8rpebwFTFSWk4bMBaTl/mKpVRMfeeqkK+ibi7j+p3
-         PlnOzBSF+SUkKIKdxFwuw4796evUw0SZ5KRul2Xut7nbbghtPrntvg6tz+83iRU1sQfD
-         4ntK2n+PN0Xt3MoK9AASjcPo5Hs3ljnMHDz7TbLeQvLt1LEUtzwTP9O83BAsOst6ZcYq
-         yaPt0EJy0NnGy3uyT7O8GZ0qRaBg2gEbD7jjQhO2i/+w06NqlWNESWPyYRFFe79H1PfK
-         KxFQQxIEXTW5ncnWgoV1vRrNzNbBKMgY3SKwNJAFpB+4Gzg3UXEP8NCHVUXObmqw0bpi
-         IIhg==
-X-Forwarded-Encrypted: i=1; AL+hErEGlF5vjqndlfdf8X3uWyGdT00Ys31CX7DAmnQhej0tTlXzLM+3+bcxSBFoNoP1wHGx3HqIxMAozP53dA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHn1eK/bO3VV9iXSlzsZT3SjlX3QqFir6fTJ6Pn1/JlX4R39aiE
-	/Kk8T/gikwc3fqO5388ShDY+faUsbkl7XNVJe9AmTh+pZtzkFADHGqq5stX/e7Cvl43QIOU0GFx
-	5ELxFoiZZIQtdDao30QzeX0oLhVJHbmA=
-X-Gm-Gg: AZFdTZcI2bifkqSRTgBzJwGqty7mDpdgG0DcxChFzd9UdYy5u0K7XdBF0kmszS8SwEY
-	jDM/ESYqnItVBjaaRF/j7DaUsi5A+DVrn1YJTq7BBt5Y0Sv8Vn9VMaLsml7SJS6IAVrWHfmXUG+
-	ov1eqrWaUqyCysMcB2hIhjLJtuCA70ZD2RYj6pzThZvl0nOxgHqbXjwhNM4TFEIPXf5Y6BMbmPq
-	FbLYqpBUpJn4jiXpApy+Cg3zzUlSAhmWGc0uIWayWUMICm/X6Nq119+8dde7e2mSCSm3OkbCCUd
-	MC5LKr+b/UsHPGAu7+MOXaYD4Mn/qHrAFfKtRBn5d2Mq1ZorJzcNK4xkCo0Nuw2G5PGPV4YSUJN
-	c5Uqd4frYBbefVnx2ay3zN5q1XApEf0zpgcnCre2SxgviiDlWv4FmacBGfzB4MLZ7KsSMb6+jHP
-	rUVJxmLLrO0pRkGr30FqR4Os9D8cn+3U9Q1/A2RVt+DMKkouf46cujeTpzqadTkcaTozDr27QQ
-X-Received: by 2002:a05:7300:6d21:b0:386:b089:3520 with SMTP id
- 5a478bee46e88-38a725f1a5cmr7411584eec.19.1797612562850; Fri, 18 Dec 2026
- 08:49:22 -0800 (PST)
+        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
+        b=lcuNgPKF+RgwGmWV3nO/x5bWN45JTxJrzyAevfdcUroy9UqLMZFktyTO2aTusFfBFv
+         HQtsPC7gUz3yHA2WsDDC1pM2jyPzAeQ1sPl3XHL4Iqnry72Q98n6HWIUMiOutZR25OKe
+         wNFcbnUb4sz7lbWHYz2e/t1D1N+v+zx3k1hoIGIY0lpvtzbCPlsSsE9FDWtl/I17g/wG
+         DJw9HTFBBzYuUloMKkcTNdfpkDcLSdJ4TarpqppljItJtSEUITnCa2UlDzv+TmZ9fmHY
+         1GI76p+e93qWtM7c40G+O8b16LNIY/HH0Mw547WW2Nzw4rqa17eWtxW9WpN5dKn/X8E9
+         o0MQ==
+X-Forwarded-Encrypted: i=1; AL+hErEz1V3UObSwj+fb+NA5dt8ESL3XL09KndHJ7Er8+QkwauH+GWPaRw0Qte6/kt67ji0C1K4BEpZfxGzidw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHajTUhnwnlas9R0kpeuIPzEN/ZLtyyoT50XB667GdNSy1Oy0CL
+	E+REXPRalwvFDlWjIr2J5RxgWfsNRMKx0ULpH8DoJLMRbcBmB5fq2c4+C5RDveRPcbCABh18mha
+	8gCgMd1+y2T8E0+vgevqMGfhWTISemK8=
+X-Gm-Gg: AZFdTZdD9oqRkXBtPqq1cx/pqRJatQgI7DXVuSMOrcWIOQwvIglU3OHcuNbZu+sMa3g
+	qNgs46L0kpLLkxVGrxdzcKDFcyGeytH01iJkjhhDMqw/NfKz8/kREjsyp03XBUQeydnPg4dBAK+
+	xjPuAOz+rCC1vjJkGrRmDXIwA/FKt3C8R91c7t3M9EjMj7ptbydwJLP0BINpOKBA5riKkTjmPwy
+	q7ZSixz1kphumA16aa9aGgxjWPkIbAYVaW2Kmec7QdxJ//CYPRmLFUk3uch0bc3wc1B5oWhi4f3
+	axcCLnoCzyQV811PkWkQz2wgAAIQ7skOFyqc/UUiySQgexhfqBCNEUGsf3qG/E0AhtVOydbnIaP
+	kPspiH6U87cSr28ik1IYga8o1oRP8p0r5CRr/mxUPUJP8BTblYCZfT+BWZPOe19F9L7t5QfvZYw
+	bx7oCHkLcpqi3N3C1YT8JBFwzcR+II9h67FuBB4HYyu5572hn/yIn8zVOL1WDJxT5aAKq1cS2/
+X-Received: by 2002:a05:7301:1984:b0:38a:7bc2:f802 with SMTP id
+ 5a478bee46e88-38a7bc2f886mr5954819eec.21.1797612856374; Fri, 18 Dec 2026
+ 08:54:16 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,14 +105,13 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com> <20261218-tegra-rt5640-amps-v1-1-8c1d66b818e2@gmail.com>
-In-Reply-To: <20261218-tegra-rt5640-amps-v1-1-8c1d66b818e2@gmail.com>
+References: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com> <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
+In-Reply-To: <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 18 Dec 2026 18:49:11 +0200
-X-Gm-Features: Aa3M54oKTAZHAEkFaCo_s7VumYgExW4oJoRfrCYJglfpNrHFCTZKI_j2MXey4dc
-Message-ID: <CAPVz0n1yQgkZPx_XCMqYVaOPgaAHYjqH94vqdeh8V5q9KQziAA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] ASoC: dt-bindings: nvidia,tegra-audio-complex: Allow
- several codecs
+Date: Fri, 18 Dec 2026 18:54:03 +0200
+X-Gm-Features: Aa3M54pUo-3DU1vL1a1gZW-N0RGFLSL7gJ5_bh-4mHT5OMhAXL9ftSIUG2ElWx4
+Message-ID: <CAPVz0n1JOVeyyhrsK-VUgnYOEVamwj=KmCNYafDD6F4=ZGiXaw@mail.gmail.com>
+Subject: Re: [PATCH 3/3] ASoC: tegra: machine: Add the SHIELD Portable RT5640 card
 To: azkali.limited@gmail.com
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -129,57 +128,85 @@ Content-Transfer-Encoding: quoted-printable
 >
 > From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 >
-> Some boards put speaker amplifiers on the same I2S lines as the codec.
-> Let nvidia,audio-codec list them after the codec. The first entry stays
-> the codec the card clocks and configures, so existing device trees keep
-> their meaning.
+> The NVIDIA SHIELD Portable (Tegra114) has an RT5640 for the headphones
+> and two TFA9887 amplifiers for the speakers, all three on I2S1. Add a
+> card with the amplifiers on the RT5640 link.
 >
-> nvidia,aux-devs does not fit: such amplifiers get their stream and their
-> sample rate through the DAI link.
->
-
-Hello Alexandre,
-
-If nvidia,aux-devs does not fit, then you should configure it as audio grap=
-h.
-
-> This binding text was drafted with the Claude AI assistant and reviewed
-> by me.
+> The link is limited to what the amplifiers take, 16 bit up to 48 kHz;
+> the RT5640 alone goes up to 96 kHz.
 >
 > Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 > ---
->  .../devicetree/bindings/sound/nvidia,tegra-audio-complex.yaml | 11 +++++=
-++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
+>  sound/soc/tegra/tegra_asoc_machine.c | 34 ++++++++++++++++++++++++++++++=
+++++
+>  1 file changed, 34 insertions(+)
 >
-> diff --git a/Documentation/devicetree/bindings/sound/nvidia,tegra-audio-c=
-omplex.yaml b/Documentation/devicetree/bindings/sound/nvidia,tegra-audio-co=
-mplex.yaml
-> index d5506ff4a4c6..3f558c99a93d 100644
-> --- a/Documentation/devicetree/bindings/sound/nvidia,tegra-audio-complex.=
-yaml
-> +++ b/Documentation/devicetree/bindings/sound/nvidia,tegra-audio-complex.=
-yaml
-> @@ -86,8 +86,15 @@ properties:
->      description: The phandle of the Tegra I2S controller
+> diff --git a/sound/soc/tegra/tegra_asoc_machine.c b/sound/soc/tegra/tegra=
+_asoc_machine.c
+> index b73a6fbee70b..8db63bcacddb 100644
+> --- a/sound/soc/tegra/tegra_asoc_machine.c
+> +++ b/sound/soc/tegra/tegra_asoc_machine.c
+> @@ -904,6 +904,39 @@ static const struct tegra_asoc_data tegra_rt5640_dat=
+a =3D {
+>         .add_hp_jack =3D true,
+>  };
 >
->    nvidia,audio-codec:
-> -    $ref: /schemas/types.yaml#/definitions/phandle
-> -    description: The phandle of audio codec
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    minItems: 1
-> +    maxItems: 3
-> +    items:
-> +      maxItems: 1
-> +    description:
-> +      The phandle of the audio codec, optionally followed by the phandle=
-s
-> +      of further codecs sharing its DAI link, such as speaker amplifiers=
-.
-> +      The first entry is the codec the card clocks and configures.
+> +SND_SOC_DAILINK_DEFS(rt5640_tfa989x,
+> +       DAILINK_COMP_ARRAY(COMP_EMPTY()),
+> +       DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "rt5640-aif1"),
+> +                          COMP_CODEC(NULL, "tfa989x-hifi"),
+> +                          COMP_CODEC(NULL, "tfa989x-hifi")),
+> +       DAILINK_COMP_ARRAY(COMP_EMPTY()));
+> +
+> +static struct snd_soc_dai_link tegra_rt5640_tfa989x_dai =3D {
+> +       .name =3D "RT5640",
+> +       .stream_name =3D "RT5640 PCM",
+> +       .init =3D tegra_asoc_machine_init,
+> +       .dai_fmt =3D SND_SOC_DAIFMT_I2S |
+> +                  SND_SOC_DAIFMT_NB_NF |
+> +                  SND_SOC_DAIFMT_CBC_CFC,
+> +       SND_SOC_DAILINK_REG(rt5640_tfa989x),
+> +};
+> +
+> +static struct snd_soc_card snd_soc_tegra_rt5640_tfa989x =3D {
+> +       .components =3D "codec:rt5640",
+> +       .dai_link =3D &tegra_rt5640_tfa989x_dai,
+> +       .num_links =3D 1,
+> +       .fully_routed =3D true,
+> +};
+> +
+> +static const struct tegra_asoc_data tegra_rt5640_tfa989x_data =3D {
+> +       .mclk_rate =3D tegra_machine_mclk_rate_256,
+> +       .card =3D &snd_soc_tegra_rt5640_tfa989x,
+> +       .add_common_dapm_widgets =3D true,
+> +       .add_common_controls =3D true,
+> +       .add_common_snd_ops =3D true,
+> +       .add_hp_jack =3D true,
+> +};
+> +
+
+I would use *roth* instead of *tfa989x* since this is roth specific
+configuration.
+
+>  /* RT5677 machine */
 >
->    nvidia,aux-devs:
->      $ref: /schemas/types.yaml#/definitions/phandle-array
+>  SND_SOC_DAILINK_DEFS(rt5677_aif1,
+> @@ -1216,6 +1249,7 @@ static const struct of_device_id tegra_machine_of_m=
+atch[] =3D {
+>         { .compatible =3D "nvidia,tegra-audio-max98090", .data =3D &tegra=
+_max98090_data },
+>         { .compatible =3D "nvidia,tegra-audio-rt5631", .data =3D &tegra_r=
+t5631_data },
+>         { .compatible =3D "nvidia,tegra-audio-rt5640", .data =3D &tegra_r=
+t5640_data },
+> +       { .compatible =3D "nvidia,tegra-audio-rt5640-roth", .data =3D &te=
+gra_rt5640_tfa989x_data },
+>         { .compatible =3D "nvidia,tegra-audio-rt5677", .data =3D &tegra_r=
+t5677_data },
+>         { .compatible =3D "nvidia,tegra-audio-sgtl5000", .data =3D &tegra=
+_sgtl5000_data },
+>         { .compatible =3D "nvidia,tegra-audio-trimslice", .data =3D &tegr=
+a_trimslice_data },
 >
 > --
 > 2.56.1
