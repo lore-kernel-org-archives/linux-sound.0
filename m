@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607749;
-	b=3YLLyv+zP2CbQK2T38Dcevk9EbjtVIZUyv4Waom0FnTKqTa4e1X8q0z3OYQxxsb88q5J
-	 RUL8921piPXKJYeoYML1aEESRxTTz9wU9UQtuB88tB0H1RhBTvmnKJVr/9zkHKt4Etk+t
-	 0suJGQ0hvWFJQftf5r1IZvaq2TbKlqf/3dh5n+BWUObdkk3Wb1Rzg4Px+32V2ZAvac9nI
-	 6nZ6Yy3u0GZPXkNXdqwelCSG0GeWRmj/0YQkEKPGDvQw3MLY94/l82YS1St4gDddHHEi+
-	 b5wM40y9olqVQEab1AqZnFroikPgqxSurH2A7P2kwLusL1Wf/pNwpIDS0fPRpr6I1wQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607749;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qwL0ic2aUtkStW1ZAAIhlSCZeZw4yaHccH8I/8gLhFo=;
-	b=tIaYmwfPY0vrzJEq3JxaRjU+6Qyk7RJhqrImShzrmFqb6ktoIofKCwHxB3U4FwwU9czu
-	 bTLOHUvvkhEnRYSlEelhmohrQQcR3dfklo1AXPtFRnmZCDGoyxt3t+r2oftgBAul0Ken/
-	 4h273VjP81/b+Ko0bnTTeCH9h80i42k/sqZuldwrI+jBcSPJsV00HyuSWLuKKmWKBCp5e
-	 3Xo/LFrr6TE5tuFFzJyQHBCtXk/nwhnkW6SdalBbp4z0r2DG5R8j5P0UiXYrIxzFF4BTa
-	 sOwiDpUwNU8CIjYO0J4hqMn4NdxAnA6SKoFsb8dm9H4voApyHGWpTGLU283YUy2jHyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHXpr1fu;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797607866;
+	b=sieubIdpaC8fJr4DhyLVJNvyv8M9+VWQhjDpHGlIngoJZBq14A1FUhVovQFGQiUcgejW
+	 n5FqBLR/5yXebyV4JK4aMtjeAxvEkKUY9TjV2zbMBJBN2PA22wYvuhapfmYvD1JFafQ9L
+	 OFFvkBHmgyre3BJgkoS0KRyktnmb0vZGtYDGtYXh3rjeAzLQupl96QkoZwiO42XBRco+V
+	 fbzcy5nKAdm3RXVvtDza09VCCaW+hwkLaGQNZFY5Yc0z3NTEsOUvNF3eP+FpBn5E9ORO7
+	 FU7Qk4RoWFUAI+Y12Yhef71kElgsCQSlX7XdGvinh7uybGp0Lhcxo9TKSD7hK1A5Fwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607866;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
+	b=14RzXJ3JxhboE3FjRDNQG+YuMZ6nW9Zr1UAPUJG74E4G7/LppmWYd2zbgo0Q3+efuZuK
+	 cxVIsGeQ6TQyFrzwRgCjYfmdCCsFFPp29WsTEiaSp9jacvPP20CIZSYjZ5+jHVbXWwU5n
+	 flxkDrSpkcGxuh9ifio8Hn/N7Yk63IMnl1CHlKj1q8Gb6S4aI8vz46hbqTCwpk8XMDgF7
+	 f0bqmV6J2nLxB64rk7/xxI1H9AP9C0knafPpRjgIUDkVLmnT2UcAGgHvCwBVqTKwIVptE
+	 KhcrP3fCkSHnxMaUJf2RE6GFUKscbRCXMMHCbCC32DeA21kMpBZwVkWKFm7oe3Cot5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJgnniGe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C544606A683
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 15:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C28606A681;
+	Fri, 18 Dec 2026 15:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHXpr1fu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE31D1F000DB;
-	Fri, 18 Dec 2026 15:29:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJgnniGe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797607866;
+	b=j0NjgQ033YsmQaGju/WcFgxSL0FTmgWChvn5SgZQB90iqhGUhQHozlIbTkhPvIsSWRAA
+	 TsVBxhALBSi+caf1oFQHnln5Bx2PHULVJAguqxngCMoRIl4lyHMdiOhZKB5bgwo6p6hsE
+	 lDUEyE0yp3X8TmqlO7oiMgBn6qFKSG2Jo7yJO/s8HJYd9pxDlMTPg1T1PXqj1+OoIs0qp
+	 G3m0kkPri3AGEy7KNf6FAXMWQCQ/VIXM3ziuySDF1XTDDqKISdE8SUK/jiaVPm66w7bVS
+	 7uKCqw24acmdNFfbz3p/QolsP2mEIZgyYFQIBkJ8DyDUvUQT/5mUauFkJzEXl/awt0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797607866;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
+	b=BVPCBiIPFX4avLz4XiI1nPy0/zwIcc9i/F7C6O0KPhpBV+wQcuIUy4MnqEoFqCyQ05gV
+	 36PfgfmdkB+hHAKsF2zN4pL5so1QPZTWXtP7QAE/E+bGb4enYr8prL90mla20TBTHDsAZ
+	 Rw2RMyz44BHVhr2uW9t4Ub8uNK2PQi0XEhqvBjaYAAg96IY0e3K4P+gWKr2cxbUSX7QSL
+	 CP+GzwcEkHtspSFwOjP37mEVfTox2d2W/imwXt2snoS17UujxNiDaEHLZvyWHuJ+6rZY4
+	 sbY5EEkRx93cX4A6QG9wFfxNdZzZreo3wooDKfZifXvI4RkFZTM47O9ioBgenT4BlUw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B8C01F000DB;
+	Fri, 18 Dec 2026 15:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607749;
-	bh=qwL0ic2aUtkStW1ZAAIhlSCZeZw4yaHccH8I/8gLhFo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HHXpr1fuQxMc2FvYxi9i35NIaVC4oB41JKYhm13flrgyBYsaVTzm8t74tR3G3Agpv
-	 CiZfuTatf5lq4+P30pLi09A/23oeCAsNaUsQ+KESWRaaZAyyY78ys7BHOQICZZzDHS
-	 89KBLhJKgmojqeJyllyyiF0AEzyY8elPiZpd7kCxF2OM5LZLpb96Q3jmSYnwvyKjjY
-	 qjTCHMrhRYjkjGtsbT9GrM3ZigvCiby9fabgHTTvh1kD3o+4hkVJZyqKmmhy0/Oa1q
-	 WrJHCM6rzk/JlsveH4jxFntyU7Yzr2jFH+DpE3V/HIbFyFxI3fAk91P9lhWqML3Vm5
-	 9t4+8lQhiNUzA==
-Message-ID: <sashiko-outbox-278023@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup
- for MacBook8,1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shih-Yuan Lee" <fourdollars@debian.org>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261218151231.8617-2-fourdollars@debian.org>
-References: <20261218151231.8617-1-fourdollars@debian.org>
- <20261218151231.8617-2-fourdollars@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797607866;
+	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YJgnniGeaXBflo3IsnWDPNKvGbx5yqLu8mt6gba6U7TlpPEuCkzMeeyLTKXqqLzLm
+	 o1TE9KIyCoBf1T3din6m6OOfCZoC4dqeLb0MYq02x2cNY6ftFbk6GrabdQh53gYuKg
+	 ognaBJJzXgDvwD1p8FuJIh5wdryAnvslnBXyTQ3L1YmL4IUmSP6JIGj6YeXhX8mrDO
+	 DAHSpVYPn4reTDN7+e5MYwcD2KU/ONEnLkt2Z3O/BELeEJs/qxR9Xr51y1mmZlHz5g
+	 yEFMFwcapviOrVnY2OkUV2qBod+1SM3bIV6VDhUcqoCYIa29+APMBvHvZ+yfgdTWy9
+	 mmQrUEMWuq0Kg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 63E7555373;
+	Fri, 18 Dec 2026 15:31:05 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 22:31:05 +0700
+Subject: [PATCH] ASoC: dt-bindings: nxp,tfa989x: Add TFA9887
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,79 +82,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:29:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-tfa9887-binding-v1-1-4f0f3c6c4096@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CMBAF0KtM/pomdJRSexXjAsoUxkU1LRoTw
+ t0Nunybt6FKUakItKHIW6s+MgLZhhCXIc9idEIgcMvOsvVmTcPF+96MmifNs+EUHZ87cSfp0RC
+ eRZJ+fuP19nd9jXeJ69Fg37/170rncwAAAA==
+X-Change-ID: 20261218-tfa9887-binding-2fc6245e63e7
+To: Stephan Gerhold <stephan@gerhold.net>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607864; l=1567;
+ i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=Ts26a7EPqTvoUG8h1LEPOXLPy76cDlGcC+ZbHllJNXQ=;
+ b=CKiv+/wWxwK8nttM5Bz8TX9wXpdvmoqnP5gylcU9MdxySyfs9GvuVsUa1HZYZgMSEdWEGUb6y
+ JkX1RMNQgtHDRf6v45GjvhU4NSKXMW9gjtb8pdrQ1Qtr4HwUqUBEMxm
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
+ auth_id=1925
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: hda/cs420x: mutating ALSA core controls_rwsem and
-  vd[0].access in fixup
---
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-commit 1d9e7001febe30e9efa2ae49ee88faa19a023e14
-Author: Shih-Yuan Lee <fourdollars@debian.org>
+The two TFA9887 amplifiers on the NVIDIA SHIELD Portable report the same
+revision as the TFA9895 (0x12) and play with its setup, so describe the
+TFA9887 with a fallback to nxp,tfa9895.
 
-ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+The NVIDIA SHIELD Portable (Tegra114, roth) drives its speakers with two
+TFA9887. Tested there on v7.4-rc7 with the existing tfa989x driver through
+the nxp,tfa9895 fallback: both amplifiers probe and play.
 
-This commit adds the CS4208_MB81 fixup for the 12-inch MacBook (MacBook8,1)
-to configure its 4-channel TDM digital speaker path on pin 0x1d, program
-the Boot Camp NID 0x24 coefficients, serialize GPIO0 speaker amp updates on
-headphone jack events, and disable analog-to-SPDIF stream sharing.
+The board side depends on an upcoming Tegra series: a multi-codec link in
+tegra_asoc_machine and the roth device tree.
+---
+ Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D110561
+diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
+index fd2415e231eb..d3e2abd16037 100644
+--- a/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
++++ b/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
+@@ -14,10 +14,14 @@ allOf:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - nxp,tfa9890
+-      - nxp,tfa9895
+-      - nxp,tfa9897
++    oneOf:
++      - enum:
++          - nxp,tfa9890
++          - nxp,tfa9895
++          - nxp,tfa9897
++      - items:
++          - const: nxp,tfa9887
++          - const: nxp,tfa9895
+ 
+   reg:
+     maxItems: 1
 
-> diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/c=
-s420x.c
-> index 160c4e10714e8..f515b5f5a6532 100644
-> --- a/sound/hda/codecs/cirrus/cs420x.c
-> +++ b/sound/hda/codecs/cirrus/cs420x.c
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-tfa9887-binding-2fc6245e63e7
 
-[ ... ]
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-> +static void cs4208_fixup_mb81(struct hda_codec *codec,
-> +			      const struct hda_fixup *fix, int action)
 
-[ ... ]
-
-> +	case HDA_FIXUP_ACT_BUILD:
-> +		if (!spec->mb81)
-> +			return;
-> +		/*
-> +		 * Never mirror 2-channel analog HP playback onto the 4-channel
-> +		 * TDM speaker converter or clamp HP stream capabilities to it.
-> +		 * Follow controls_rwsem -> spdif_mutex ordering and drop WRITE
-> +		 * permission before clearing share_spdif so concurrent ioctls
-> +		 * during reconfig cannot race and leave share_spdif stuck at 1.
-> +		 */
-> +		scoped_guard(rwsem_write, &codec->card->controls_rwsem) {
-> +			kctl =3D spec->gen.multiout.share_spdif_kctl;
-> +			if (kctl)
-> +				kctl->vd[0].access &=3D ~SNDRV_CTL_ELEM_ACCESS_WRITE;
-> +			scoped_guard(mutex, &codec->spdif_mutex)
-> +				spec->gen.multiout.share_spdif =3D 0;
-> +			if (kctl)
-> +				snd_ctl_notify(codec->card,
-> +					       SNDRV_CTL_EVENT_MASK_INFO |
-> +					       SNDRV_CTL_EVENT_MASK_VALUE,
-> +					       &kctl->id);
-> +		}
-> +		break;
-
-[Severity: Low]
-Can this avoid reaching into ALSA core internals (codec->card->controls_rws=
-em
-and kctl->vd[0].access) from a codec fixup?
-
-Retroactively stripping write access here leaves a permanently-0 read-only
-"IEC958 Default PCM Playback Switch" exposed to userspace for a TDM speaker
-path that can never share analog playback, and creates a brief window during
-sysfs codec reconfiguration where the control is writable with share_spdif
-set to 1 before HDA_FIXUP_ACT_BUILD runs.
-
-Adding a suppression flag to struct hda_gen_spec (alongside suppress_vmaster
-and suppress_auto_mute) to skip snd_hda_create_spdif_share_sw() in
-snd_hda_gen_build_controls() would avoid touching card->controls_rwsem and
-vd[0].access while omitting the unused switch altogether.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218151231.8617=
--1-fourdollars@debian.org?part=3D1
