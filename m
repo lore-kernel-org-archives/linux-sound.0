@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575393;
-	b=wmo7hSxCC7suBzhYS70T7n8FAwDG3SPPP8pvh1IiRzaTbMjfCMjSVKVvv4Z3z0eghuyP
-	 njvHSxeiWiFzSj5JlhZI7G3lmwrq+5L5qbstvuSLTInjU4MqIiy/L6ZEGzNY1ywaYThcW
-	 2ptAFffKccUDFJnzIKYH1J43SrVyXL5VO8EZrzfRkUj6yDwrhSiX/O3ZYMCFz4vCi9Tgf
-	 VKU/4LrYxcAlVMvKAhR6EFR9/fm4MZRpH5w/ZZ+uM1Q1D2vcWAaDOn9M1c86YxnVkMrId
-	 vkDzrguQcm2Vh8Uys/pdxYi/w5uVB8BHSlFrJONlgfU1oTGYz8k1Je3aHTKmKuRbbUg==
+	t=1797576261;
+	b=AZX9kJEJWTz45dUjvJSgO5HA1p25e5sWsQvcmY8hO1WzBsVn0POrnJnDQVTmR7tyhLRU
+	 pUcMMLShrifwVrqHShjzdVqUcqR7A57eaYZviXCRpn6gtiYn+PpimMLT2BToyjKxlxHYr
+	 mO8zUv13/3Og2jfrXIQL+ntpOtbUdyzEUglNUixd6UID5cs3ZPYq6ar0/kHrCEbQHD6OJ
+	 GIP5hXMpwzghDYxWBV4QQvNhDTvUHHtmm+N9Sw4mu/98+Kp+wL4eBhPJjX4/hM0ZL+/0K
+	 15h+NwKsCQqB1who+l8SJISa1/nFHq/5E8m/6kDYcuSoLFp6A7eVenHeWACbYGWYBOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575393;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UJUd+BQFu816R/VrSv+hwAJAvVZpuU87+uGo4JnNklM=;
-	b=23v8smE/NA2UnfVaNhqH76bxWdMM/uQytt/US4VbHzrsdbcQ7xiZMQz/ZFN/QSOG4Ktc
-	 KoJtBDIdtqtXdtxbmU4wEaCaxhLmtG+nhwBzK8tPFClmT91cwTtI5Qlalp9SH3/N1P6pK
-	 J1MPNPK7WR7dUHXG5cHxk/dzHRXycKXhFVL+PluwapG/i4xoUmXIyTXN3lbjtI8mh5t7z
-	 8QYwY0D6s+L/Jydu7wdN5vHZYHbkigeAeJtGjb14U+OG9BA/7AWo8jMvt/CH+XuflpY+J
-	 jql7NPAowBPnbXBrEXGuvYAm/83TQkgWzbyUFEf+5cvhBjOtGySfjFwe22p7QpvBWQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576261;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EI/cuTeVPUzsnfqipJ26do9b98O8gorOUdlIfSompTo=;
+	b=UXNSwO01vBoDSyY9tcTDV9Y8oUuU3JNv8BS0cL66Vk3yvz6xZOX6nZ9Drx3tAoEahsby
+	 VXTR6lUVAu/c5PMQTGU9lcN1pjCyttYzQmzg5qmJZGiAVVhwezSyaLDoqo9sVL2pagFQ/
+	 X01na4rjQoD/45QsMH8xDuAeIydz3HH47mV7MKdr78Y1hCvjTs5OeUApCFaE0nqNIV35A
+	 HlrrLb7t0KD2aCCSV/XxyOI9mt0EW3/FJn66SelS64wqupS6DOw4RlsmeHqmKH7A4BLc1
+	 okzwpaaHuDX1b9mScld1SKjGHCe5L1+beMBmfo0Kv9vIBNIGZCD7TJ1FwOpWVrfPSUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CvGFcml;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMe2TxYv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E065E606A31D
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 06:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E065E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55760606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 06:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CvGFcml
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f226242cd5so80101b3a.3
-        for <linux-sound@vger.kernel.org>; Thu, 17 Dec 2026 22:29:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797575392; x=1798180192; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UJUd+BQFu816R/VrSv+hwAJAvVZpuU87+uGo4JnNklM=;
-        b=0CvGFcmltm9jy8tl2BDnlE85/Zys2Sk8tDOmQkzXYPoTeZwuCSiY7KaJKOxb2H5s6d
-         dlXCkftRuHi9zm/cFiZszrkP6cPmJHXcUepx64k+8HZUiKZerPQDV/BgFIIUjqs5tQpM
-         ZgQsNvrjYa/54NXJ+xD8KlsPAxkIPcGU1akXgSCWg/szqj06a/0u4p6tI1dnKroYaRcW
-         QI+Ad1HbxcG3ejsYrDh9mg4nLNNpV0hTk9A6AlyfeKkPX68fw3asavGhTOpM8+5JYT4V
-         jlbaHgVN+nocPCkSjsgK6MoWc8AFAQY6ZyffFcC3IUloR70lnnCkQ51w6eY6JpY7wOoc
-         DPAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575392; x=1798180192;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UJUd+BQFu816R/VrSv+hwAJAvVZpuU87+uGo4JnNklM=;
-        b=mrX4BF/ojwV3XOUdwVS9w0n2dcKMoxGvdjWE47iBpcxQL9fHLqhMTp6xdP6NjuBLNP
-         pfQAj/johVEKgZ496NgNgQf/awS+ZTahWEKA+9t5sWNkBOgSz9LWWpV53wDTspdr7dZe
-         RYXUKb0R5GaKQCI5YOxvig7EsOZCrC7ITT9VZR1Q0ltrH3hXuYvR3Gi4zbVl/7hHedA2
-         uVwpYn1+cvMBid2ZljZ0gKsYgX23f/bdtto8QgyHQKzz41L/+naU/nnZrEXvZOhNhQxh
-         BEt7tGZUBlwy6/MJk+6q58ifS/sZcDy7x7eNPSUWJXLQlH8IcYkKOI6X8vWIfHUkY/4j
-         N2zQ==
-X-Gm-Message-State: AB4q+uEU0Vsn0Y5qke/jh+wDBCqzl2lMinhcjfV1vOD1kf0H2hMWiFay
-	yAmlunOADkeYCHiTtBiM/TPD5kXNUF0bGSKNvo5ouNGK9nRvCgt0OKx3
-X-Gm-Gg: AZFdTZdzcR07bf6GqGJr5Xe9efpk5JvfwbPEwxrk1k1WlrXfY8t9jUF1+mlA1quZFDh
-	Cu9nKKHyRShMEuMXy15jhU0SrqZc9LTa0dXCf0gfhFgzBADBVwg4T/oY7T+d0Fq12tmi13s29yf
-	MZmvwJy7E7iGf6XjOo16gXygRcCymrkLj8X89qhfCLdWY+QQXu8I06v4e5w2dSjWnpV/KwFlNS4
-	e1FKfrXUiINglsYEB/GNPdBt4eOZ94/zqJjHlmcNqVGOuEawtiDLzWstGtDOpFncNRjxEp7zCEc
-	JsaGzaF0x5y15RetCB+Zx7G3SgjprBJhsnzgBB02Raa+FTuALehpPeCPvLwQdgCLEQer/scLr9f
-	Tvdgi3s6WUu2yWdGC0EnIEEKM4hl/a3XReNVkJmu5UxqPj6OF65m9ZYNp5eAlr2JjHX7bHdAHEY
-	1hfb9kBcKXaGRQTlwpd13P78URAILU5ixLaS+JKAIthE/w4BQZ98RrXd4ptIg2yjvY4WAzKd8ba
-	+OBp7Wa5WRTrGadsct9jkaAHzGD0lQYVCD4ixJ5J9UZXTkU+HnyEjmJruP9gNSOsVKAI941Hb0y
-	VhR+Cbk8PQsVAllPfx2A5xWa+xMZ+cz6tujMGQvD7OFsIstIhE6GgtLlsy4AWH3txRb0V5jBSQT
-	szDFVtqYE395lABczhCJxZdyk5/FNA/M1UXdpUIF6PdABbn6TOtP97XS/
-X-Received: by 2002:a05:6a00:660c:b0:8a0:8282:6462 with SMTP id d2e1a72fcca58-8f210630fc3mr4044686b3a.3.1797575392065;
-        Thu, 17 Dec 2026 22:29:52 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f235d4015csm522540b3a.36.2026.12.17.22.29.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:29:51 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMe2TxYv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4391F000D9;
+	Fri, 18 Dec 2026 06:44:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797576261;
+	bh=EI/cuTeVPUzsnfqipJ26do9b98O8gorOUdlIfSompTo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WMe2TxYvCjZ5AUSTlavxYEv7mvOwysvP9AQayBLwyBYO5b1kAPHyo3ewKMVlGscVx
+	 GMI767PH+TwiImLYDVEHRJ7xWb4CUXN0Iz9htS8gDAgMEegupSlfyPomvYYQonFnLP
+	 uLyN4F7hRKgOe36i45EWv3IZh5ciu6Fd4AgvskyigzqIWh+X3U7jPgvBhqxUtq5r83
+	 9Q0jrynx9XvClU0jngCNbqNenMHQ0V/E+q7YMzMz4ywilJVS+ShluYmO618GSZOa4R
+	 vj164LaJ0lzsAhLjNbBr4L5/jdNh5t/VJl4RWtnEP5ed+v/A9VXyPcQ1w1tkHGLD42
+	 EFkA2qnmxL9aw==
+Message-ID: <sashiko-outbox-276850@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ALSA: pcm: Don't start a linked stream alone at
+ drain
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sanghyun Park" <z2ad0nam@gmail.com>
 Cc: linux-sound@vger.kernel.org
-Subject: [PATCH v2] ALSA: pcm: Don't start a linked stream alone at drain
-Date: Fri, 18 Dec 2026 15:29:37 +0900
-Message-ID: <20261218062937.142935-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261218034534.135592-1-z2ad0nam@gmail.com>
+In-Reply-To: <20261218062937.142935-1-z2ad0nam@gmail.com>
 References: <20261218034534.135592-1-z2ad0nam@gmail.com>
+ <20261218062937.142935-1-z2ad0nam@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -97,92 +61,120 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 06:44:20 +0000
 
-snd_pcm_do_drain_init() starts a playback stream that is still
-PREPARED and has data queued. It calls snd_pcm_do_start() for that
-stream only, also when the stream is linked.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ALSA: pcm: TOCTOU in snd_pcm_drain_can_start() leaves DMA
+  running in SETUP
+- [Medium] ALSA: pcm: drain re-starts already-running linked playback
+  streams
+--
 
-Drivers that support the synchronized start, such as HD-audio, walk
-the whole group in their trigger callback and start every linked
-stream of the card. The core moves only the drained stream to
-DRAINING, so a linked capture stream stays PREPARED while its hardware
-runs, and once it is unlinked the stop at the end of the drain no
-longer reaches it. The core then allows on that stream what is only
-safe on a stopped one: a hw_params call with a bigger buffer can
-free the DMA buffer while the stream is running.
+commit 0202dc7f4a7c629b3a0311b97dd801d2616b7288
+Author: Sanghyun Park <z2ad0nam@gmail.com>
 
-Start a stream from drain only when every stream in its group is a
-playback stream that ends up draining: one that is running, already
-draining, or prepared with data queued. Otherwise handle it like a
-prepared stream without data. Linked playback-only groups, such as
-the ones the alsa-lib multi plugin sets up, are drained as before. A
-group with a capture stream or an empty playback stream is no longer
-started by drain, and its queued data is dropped.
+ALSA: pcm: Don't start a linked stream alone at drain
 
-I reproduced the problem in QEMU with the emulated intel-hda device and
-no IOMMU: the device kept writing into the freed pages. I can share the
-reproducer privately. With this patch the drain does not start the
-controller and nothing is overwritten.
+This commit restricts snd_pcm_do_drain_init() so it only starts a
+prepared playback stream when every stream in its linked group is a
+playback stream that is running, draining, or prepared with queued data.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
----
-v2: still start linked playback-only groups from drain when all their
-    streams end up draining, so their queued data is played as before
-    (Sashiko review)
-v1: https://lore.kernel.org/linux-sound/20261218034534.135592-1-z2ad0nam@gmail.com/
+> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> index eea710ae59fa5..dc465de6a07cd 100644
+> --- a/sound/core/pcm_native.c
+> +++ b/sound/core/pcm_native.c
+> @@ -2173,6 +2173,32 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_s=
+ubstream *substream,
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * Drivers supporting the synchronized start may start all linked streams
+> + * at once, so start from drain only when all of them end up draining.
+> + */
+> +static bool snd_pcm_drain_can_start(struct snd_pcm_substream *substream)
+> +{
+> +	struct snd_pcm_substream *s;
+> +
+> +	snd_pcm_group_for_each_entry(s, substream) {
+> +		if (s->stream !=3D SNDRV_PCM_STREAM_PLAYBACK)
+> +			return false;
+> +		switch (s->runtime->state) {
+> +		case SNDRV_PCM_STATE_PREPARED:
+> +			if (snd_pcm_playback_empty(s))
+> +				return false;
+> +			break;
+> +		case SNDRV_PCM_STATE_RUNNING:
+> +		case SNDRV_PCM_STATE_DRAINING:
+> +			break;
 
- sound/core/pcm_native.c | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Can allowing SNDRV_PCM_STATE_RUNNING and SNDRV_PCM_STATE_DRAINING peers
+here cause synchronized-start drivers to re-start an already-running
+stream?
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 50239b76960..5f7ad3a2801 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -2173,6 +2173,32 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
- 	return 0;
- }
- 
-+/*
-+ * Drivers supporting the synchronized start may start all linked streams
-+ * at once, so start from drain only when all of them end up draining.
-+ */
-+static bool snd_pcm_drain_can_start(struct snd_pcm_substream *substream)
-+{
-+	struct snd_pcm_substream *s;
-+
-+	snd_pcm_group_for_each_entry(s, substream) {
-+		if (s->stream != SNDRV_PCM_STREAM_PLAYBACK)
-+			return false;
-+		switch (s->runtime->state) {
-+		case SNDRV_PCM_STATE_PREPARED:
-+			if (snd_pcm_playback_empty(s))
-+				return false;
-+			break;
-+		case SNDRV_PCM_STATE_RUNNING:
-+		case SNDRV_PCM_STATE_DRAINING:
-+			break;
-+		default:
-+			return false;
-+		}
-+	}
-+	return true;
-+}
-+
- static int snd_pcm_do_drain_init(struct snd_pcm_substream *substream,
- 				 snd_pcm_state_t state)
- {
-@@ -2181,7 +2207,7 @@ static int snd_pcm_do_drain_init(struct snd_pcm_substream *substream,
- 		switch (runtime->state) {
- 		case SNDRV_PCM_STATE_PREPARED:
- 			/* start playback stream if possible */
--			if (! snd_pcm_playback_empty(substream)) {
-+			if (snd_pcm_drain_can_start(substream)) {
- 				snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
- 				snd_pcm_post_start(substream, SNDRV_PCM_STATE_DRAINING);
- 			} else {
--- 
-2.47.3
+snd_pcm_link() compares stream states without holding stream locks, so a
+concurrent start or drain can leave a linked group mixing a prepared
+playback stream with one that is already running or draining.  When
+snd_pcm_do_drain_init() then calls snd_pcm_do_start() on the prepared
+stream, drivers such as azx_pcm_trigger() or pcxhr_trigger() walk
+snd_pcm_group_for_each_entry() and re-start every same-card stream,
+corrupting audio or desynchronizing hardware state.
 
+Deciding once before mutating any stream state and requiring every
+member to be in SNDRV_PCM_STATE_PREPARED would avoid re-starting active
+streams.
+
+[ ... ]
+
+> @@ -2181,7 +2207,7 @@ static int snd_pcm_do_drain_init(struct snd_pcm_sub=
+stream *substream,
+>  		switch (runtime->state) {
+>  		case SNDRV_PCM_STATE_PREPARED:
+>  			/* start playback stream if possible */
+> -			if (! snd_pcm_playback_empty(substream)) {
+> +			if (snd_pcm_drain_can_start(substream)) {
+>  				snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
+>  				snd_pcm_post_start(substream, SNDRV_PCM_STATE_DRAINING);
+>  			} else {
+
+[Severity: High]
+Can re-evaluating snd_pcm_drain_can_start() on each linked substream
+leave hardware DMA running while the core moves the stream to
+SNDRV_PCM_STATE_SETUP?
+
+snd_pcm_action_group() calls snd_pcm_do_drain_init() sequentially for
+each member of the group.  If two prepared playback streams S1 and S2
+are linked on a synchronized-start card and userspace has mmapped S2's
+control page read-write via snd_pcm_mmap_control(), another thread can
+update S2's control->appl_ptr after S1 has already started both streams:
+
+CPU0                              CPU1 (userspace)
+snd_pcm_action_group()
+  snd_pcm_do_drain_init(S1)
+    snd_pcm_drain_can_start(S1)
+      (both non-empty -> true)
+    snd_pcm_do_start(S1)
+      azx_pcm_trigger(S1, ...)
+        (starts S1 and S2 DMA)
+                                  S2->control->appl_ptr =3D hw_ptr
+  snd_pcm_do_drain_init(S2)
+    snd_pcm_drain_can_start(S2)
+      (S2 empty -> false)
+    __snd_pcm_set_state(S2,
+      SNDRV_PCM_STATE_SETUP)      <-- DMA still running
+
+Because snd_pcm_do_drain_init() does not check whether
+runtime->trigger_master !=3D substream, S2 moves to SNDRV_PCM_STATE_SETUP
+with its DMA active.  Userspace can then unlink S2 and call hw_params
+with a larger buffer or hw_free, freeing S2's DMA pages while the
+hardware is still reading from them (DMA use-after-free).
+
+Deciding whether to start once before invoking snd_pcm_do_start() on the
+group (or honoring runtime->trigger_master !=3D substream) would keep
+stream states consistent with hardware.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218062937.1429=
+35-1-z2ad0nam@gmail.com?part=3D1
