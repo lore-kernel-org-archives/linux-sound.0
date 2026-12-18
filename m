@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589928;
-	b=F95LWZT2B2rswhJ4rKgWrmbOsB8oYMqyvXdhXRt47aQcfzU2uAl5whW5ODMjzSi+uCzU
-	 BomaWeR5QRYFHgleYuEoFRaL4gtZOe6l3D8vOvg9E8iwsvXuAH+kR6h/9deGqFllXCC12
-	 6dDxdk/aa43HSdjImAG92ZTlNbvTCdKOmEloXamikTwTvB71zjMEJQkpe62t0iwtEOEBy
-	 XiVYHuFgcQBZl4r0w9SYVleCpKJywNzRY7fXLW4oeMRicoBiVsKTYUI1mVbvZotJy/MpT
-	 BRB6D3YSzt8LttyfsX0ZxqnSASo9SpQumCilHdhWvEvAtGhyUdcHNyFys3DGg1nGdOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589928;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3a7m/jiMeEiLjAa/J0BUrF1bo+8guM/IBiUdbNMLVyA=;
-	b=lDs91Xmn2UvHDCtx/Xwfk1M3ncUOy0ce6jblA0hrOZDQKr/J+UCPDlzttsuEFNWqvx4Y
-	 5YViU4n6bsTAr+hq94br1M7DmDu+XeiM20xUB1vG3UH3mr1NE3sSosnSJsWi3azXcBQjp
-	 46l3sFUcpZWlOZdnzNt+7LpijYfC1baBdh0VtjFRIA3L7R/W8qKWJ9Ul7b4pwdyvGG4TV
-	 /mGSfeyzJV4JHE9HZ6FH3GLDti/PNXcY528Otakg3N1baFAnEAJ4w2p1pBwBgWgkqg5xu
-	 EfK03Oa/A4qu/mtHt/w0lbHf7kRkGUfTEmHM2yTfCRkYnnb6EIkzd6Dztm9y9hFFpOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KlfNZop9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.6
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011006.outbound.protection.outlook.com [52.101.65.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797590475;
+	b=4D5MaAuO8Grurhf7daEx34974/gdEeZq0V8mLj4c7frIZdIiS7CBlAuqjnufG8mDXbSR
+	 +6ZYSqJCGLoB/PvjSATtCBXTVvf8+qkldQLcpxzAGJhOqFHS6SKo4nGjzBuqDbQ6086uf
+	 SOZob1GEv1jsOVrEC+t36t4/WcD+zLLpFPhlqXRqoLnhsu0/5K06Ghm8pw+v5zuBVg3ZJ
+	 6vkrlPWjAXNHry1mlQsQ6QxyzzTUoXjdZg7ulRh6pC73avjcijnClqEoWa+KLaCB0fHJY
+	 1dqhBjzY0ikEs+KO54COejtX5nmMcWEQZMT6lUdkWYdjmgZEEHZiyjuB3VOP/1R/4Gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590475;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=B7cg7M3yYtAa/YwElbIxCykkqYJyPmAlwuaeCo3K3Ps=;
+	b=T0uhSfmnwHLJz226MBWG3ZuIclx9TVg3SCumjYYN9AgHiOJWm6skFYHaAnlaPbUyqmLS
+	 uOWv6HwI5twsG4INt0BsJkX1emRe8KA6iqL8rHxBCDXuqzHx1UY2UetFvM8+GYx6EGWQ9
+	 8sdR89psJyXvAMwB2nou5PeVLTTmzEBgtxds/PihR0UnmwDwVo5vbrTDFOhcKvXOeN1s0
+	 dkLfy6Kz/3INT8Ns78G3Sd2IzZ6gB7GDEERsZI5/WlAYpVA7vn5Ug0AphDPSDmBaNXRxc
+	 CttmKnvswENf96Kc3vywzoi34C+gWhJbV2wbHpDJit68BHY6tUiWCSasgXGhwDqOiMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InN9lzsd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63483606A32D
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 10:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63483606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8280F606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 10:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KlfNZop9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QWDJt4fyiBtGUGkScmtjhIS9AL5uzbyvfTX5fT9R6P2c9JCIOsHVVMpLB5LCurjKVnIjlfBwu3alKFXTcp9BaCKCkTmMJBhm1gpHd77TrBUDoXAAbv1LbeOPTJGTjoX+a4NOsWwBFA2k+kw6VLsYhSsIbgX955KYfac93/xEQgSRI6JH0uaSndgyH/lnbcraqGaeM2yTawuEjdFaaU2MV9C6Crkkwgp72INyvC5zcQh4XOYGnZftYGcGhvGRfmM6GJ4rbQEbob2/RuPrUumtKo12o4c6pJMHSESEAt7rgrVR9qP97fi9KErAHfayr5HzI2jiyn6xEWzj7aTUSza9QA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3a7m/jiMeEiLjAa/J0BUrF1bo+8guM/IBiUdbNMLVyA=;
- b=kCzhPGIvU6x+ntOb0gW5/r+/3iqC2x1R9lXK+vSmc4IHq/S1GH8XQJ8bBBkJLT9vGYpSu1xeB7X1FVP5kZg5HcqhhrUsfMm44Bto9IU/nayOV3pQbfA/NWddEUk29RBGPIPkeL5ASHtqMATyh7Lj1ykHSRJlKSvlGpf3wQBQDRsUyjgDLYm5FkJ82DT0OIe2PqlntcToFgF1OlPuoU9GYZy7IY/UdwbbG43HAvKEWLLzfXuHxWTQvh/myNsXy+AMyoSdtFNVYklwxojIA36KzuWXswmh8GmFJBCxHt/etyLfQNhgvfRPyoZrGUDZ9eaSofkR7m1p9GY1uYB+ya2Maw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3a7m/jiMeEiLjAa/J0BUrF1bo+8guM/IBiUdbNMLVyA=;
- b=KlfNZop9Kc89z72AG3u/fjmwtDz0dNiU3bAE3saY1kkmhun5eKg8lh7AYpDx4bZ8HX00NeuW3rJ2X2ZN1J883JPEb0sz1seZlaxb2AkEIvuvvnHld0rxTQfRX8K0f3U6BJHwmhWdoYAxlrR51rW1bvvgsjEmgZRiDWvcljA1yRJsi4zOsp+NkwggkPD0IYpZ7cYEaiWkK672CfGKkz24Z12wJBpyZaX6Qsyh6+Dz+dbdJTaiRvYR4hCa6Cvh9Jg7tdv/Unqv1YIZU+HX8cDBLXvHW0E8iJddxeyCPd6SakjDcHALpLsGqpmF93hhu+oBk0TLlJYAHC0ipSWiyFHeBQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
- by VE1PR04MB7341.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 10:32:04 +0000
-Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
- ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 10:32:02 +0000
-From: shengjiu.wang@oss.nxp.com
-To: Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-Subject: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
-Date: Fri, 18 Dec 2026 18:32:15 +0800
-Message-Id: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI6PR03CA0008.apcprd03.prod.outlook.com
- (2603:1096:4:285::17) To PAXPR04MB9351.eurprd04.prod.outlook.com
- (2603:10a6:102:2b6::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InN9lzsd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A46D1F000DA;
+	Fri, 18 Dec 2026 10:41:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590475;
+	bh=B7cg7M3yYtAa/YwElbIxCykkqYJyPmAlwuaeCo3K3Ps=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=InN9lzsd5qRUrYU+/kQo3xJwai9BL0gz01PrDLO/P8BkG+Mt69D0M6aDdksw8Bb7N
+	 LQffbMDphHuiF0UnErEQB721po+3F/B8y5MSXmZB3GbiNgmnC+k3c6OHV8m0JfnJBd
+	 cuXJdAA22v6ralovV5cufMig8xPLXEkJ3h1G7DPCYQiPN/FQdJwrWx9/kwlxDVHVfw
+	 OZy2LQdnA+jPXd9q6+DaIGeBtiMrspaXJGvuPj9LO+NyLP/A32toKQ1VPBYZcbdKZF
+	 jpzYiWNtNKmWmQK8Yw1bcrms5pm/SmPHfmGbHJ2Jj5jN2URsD20uX/vbo3oRCLDntU
+	 jNImIFBHg7W1Q==
+Message-ID: <sashiko-outbox-277350@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+Reply-To: sashiko-reviews@lists.linux.dev
+To: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
+In-Reply-To: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+References: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,102 +58,90 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|VE1PR04MB7341:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 19ef4c9a-a97f-4bd7-84f6-830499a1d5d8
-request-id: 97afbf43-cb14-4a27-e9f4-08df5cf22754
-X-MS-Office365-Filtering-Correlation-Id: 97afbf43-cb14-4a27-e9f4-08df5cf22754
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|366016|19092799006|376014|1800799024|18002099003|921020|10067099003|261102123227099003|261009223027099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|11063799006|56012099006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	0Q80K1ZY8dkpO4XsieegHbL/j69+NjjDJB+FDOFSFPMoqYjX9ESgoZaOA/swL8gaL5wTdA/yet1PBpL+uDUTSgY63k8xOOMeqgmhs8VGM+SdpzG54HoTeT+ybQg1yxZDXwn0Kh1KAWr8Be0tI5qa/dMhMnMy4mypZn6Mkf9YYBw8RwZqrjFy5DfY2mnNmb1+/gXkI8laI5uut3uGn8ZyWKlP/lQz5IK8/Lf3GAt0BLskji6zfrZnfA/GwSgy8VIOC/6EyqI7vbcHZ5tlFFPuM1/oNwHHavicC6WlhtMHGkBBtdhCAjLRmg1pwpCKB/0GK/huGC5eYVeEiqyD9BbKf3peARzpg7eg3D0sfQE5fB7hE9hi8RZhZh1xT3Vd10LefR2rSirZXFWUVSM93hTr0n5JVgeG6ph77SBOR33+yAif0ul13lvI7JY3VJx8r+wMuqZuRoYqzeQztKFa/DxRV1VnL1gzd+IHEt9CdhVi7vUwd6uB89NV4b0wlS5A+tQ6H6cuiZBmsrciv/8iQYy3z+M3DLxfgO5DFEJ7BH3BcT59D+eshNfuxcfT6e4PP6eJK+1kpxnlnkBWV7bqk1LG2Q8Zd7dlKEOl1avyOLkmx4X7N3gXzzjrCGTmqgHfSKJJl20LkgIFh8GjPgppONlOYT21RNPfz7nHOuqEfFzU+lcUjq2lZFZMp3qPAsnn2+hxTzW3CTrE4y/38TaSvRpGyg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(366016)(19092799006)(376014)(1800799024)(18002099003)(921020)(10067099003)(261102123227099003)(261009223027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dE2mjtqtexErElxg3qgROAYWbYi8oKqq64B2HNPpa4gztRAM6kZTkb3jEAgq?=
- =?us-ascii?Q?3M/zTArt33ISNTjX9HnT1tN5Qgv0NDInpyURMFSDMtXu10sij/z6Z+8gfpbm?=
- =?us-ascii?Q?A1DW4R9/MesNPQC+Zl8BvizplMwfk2y4MOWYyN6UVNgsTdp6b0pUjXWKMGSS?=
- =?us-ascii?Q?ZOZWyIbTxTQ0zVoYeN/lPXW6PtORI3UpDiHaHBnJBhYRuQJyzj6szLN8qwrR?=
- =?us-ascii?Q?0K493Cqp1x6r25vK4DqfEoYFQN0J1ij34QyDXGyYcT37l4OL+QxRsBssN8ja?=
- =?us-ascii?Q?gnyy6ocEGZl4Bvq6wDzmxurFDgn1Ef7CUHGEQ+Y0V3MfWEYvtKFph0jUORDV?=
- =?us-ascii?Q?sDSuXPApP1R+2YKRyroRBpvOZHWSP88km9US9lNxaTNsoQGvHjxVq3V0r7ax?=
- =?us-ascii?Q?WAhTt6VU4AgwYyLIaVF8NU2RAjdmyb/jn0V7D9vLov5iOWL2gsnMXoKAOQbH?=
- =?us-ascii?Q?p5XrFm5wrS1juOULXbu6KFADqtbw6ln8b3FgZOPMZQQ/29AnWF6kTkjfncu9?=
- =?us-ascii?Q?Yx5ONwoQsEfJtmvl5ybeMYSwDHVMioHsUP5zIGuydfDS8O61pyvPvSdzW6ua?=
- =?us-ascii?Q?NlujrJyh3+unIBcslrByYtfR1AR957uYOYx/3u+04AFH6VjF2VsO9y4oQjPV?=
- =?us-ascii?Q?E2+1/Vp3hVxEiKJur2UgsUw+IuQThYduLotgS7EVpuj92FpmK4c71/dY6jOC?=
- =?us-ascii?Q?Wm9kqUXfgO2DA1H/yld18g7673j/aKkmrWDP87yabIVVxYto6JKLLPvTAQW2?=
- =?us-ascii?Q?IeQmaldve58KEgnlbPDF7++k+aEU7/maOtDo16jYPsaVpqSzmqLelKlPL4bY?=
- =?us-ascii?Q?Gl2mC7/Hd2esJi03ZmTx/UAwVLc8UvkvEUXhuRhbjFu5edpHBmHbIRFBziip?=
- =?us-ascii?Q?W4G3Cz4PZIM4DhU4JlPoWG+iqFwGxv9R5tKZ6j1aUkidV9FJr+mVrvk2Z64d?=
- =?us-ascii?Q?FSBuNQS8WOPmwmdw5oCsY03cUBKOV//LMUps8vm8HCTUg+zcn+Vx/OX9SObF?=
- =?us-ascii?Q?eoptt0YLHEZLPZf+bnAeQ4Z6c6T9fufx17qMXvbkq2Zc7LUM6s55Exw5TA3K?=
- =?us-ascii?Q?fJKzwzfJmWX6+CfXu2CuwvYRKbakPOFuyz4GgsHD3VNxm0rEBaS7k0wwV30U?=
- =?us-ascii?Q?y+BDdy/GmUfFlu8L/tRQc91+P65aBFrwm9z2nYl36vhXKJmpKzGKignAORFM?=
- =?us-ascii?Q?bVaiSYPDr34F3Fln0+qrppR6l0bQd4zPKT5KvtqfB7EOkH0ehjBDQ0xak3/P?=
- =?us-ascii?Q?vhKzy6p6CWeNtpb+8qRvm/3vOlOrCeRh+ZEm7gIqeY5eeIcKPYVdDaPagjuu?=
- =?us-ascii?Q?3OAWmwEAWArHlFY5Y6LqmUoDG9wf92fg/s0onaYH8LXdoiOMheRsT3O2u0Pc?=
- =?us-ascii?Q?QvDf7p432cuZQ+wU32EIVJfO2P+7PRVDTYlDEYUkgp49x+2V6NQItSPrVjlG?=
- =?us-ascii?Q?JdQB5o1jNpOChF6KHSRizdVZXxpZeqzLS/3OtTww/S1qaodPqvJaFtpfgqPR?=
- =?us-ascii?Q?GnBvI4GuqyuBWQSlQBoqL6okG+5GRMycj1nlz3cJ4/g82Kc86lsyHXX6WuxY?=
- =?us-ascii?Q?qUNPnPFr15r+j19tgBGCrnqp4IFM+kVOAVOm7U72e0H6AsbQaTKfH4ETZ1n4?=
- =?us-ascii?Q?LLq/9yycUr1UES+XDnJOWnVK2r8NOkc1kaPxtasy9w2moo7TptHp077w3mZr?=
- =?us-ascii?Q?2GsoZhr6i6kqX8zVXo956SFaMF9yBIeOHwxvc7ciEiyiPS61X9n2xiV8iIjz?=
- =?us-ascii?Q?SNShmtJ/Xw65CQ7yifuAS04XLTP9RrdSs86Xw/mZos5VeD+lk3i4?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 97afbf43-cb14-4a27-e9f4-08df5cf22754
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:32:02.4455
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Rmzdl58tdwoXHTQqVdfn0aHphS7n/4sTVIB6bzIU02u3T/FRQORHRuiMvTbeq0gjERin+kTCHDsBXAZP6hfNlJSj4OcLM6iYtQsz0pr3jTE/4iUCCEuJ4hG+vJ5ZQ3XW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR04MB7341
+Date: Fri, 18 Dec 2026 10:41:14 +0000
 
-From: Shengjiu Wang <shengjiu.wang@nxp.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: fsl-asoc-card: SDMA S/PDIF 3-byte limit worked around
+  in machine driver
+- [Low] ASoC: fsl-asoc-card: Fixes trailer cites wrong commit
+  fa7d8ea56c58
+- [Low] ASoC: fsl-asoc-card: stale exclude_format comment in
+  fsl_asoc_card_pdata
+--
 
-SDMA advertises three-byte transfers because scripts such as
-mcu_2_app and mcu_2_shp support them. The mcu_2_spdif transmit
-script rejects the three-byte descriptor command used for S20_3LE,
-so playback can underrun and trigger cyclic DMA channel restarts.
+commit 913e1d0d45791c3149e40f598d63e4467e057801
+Author: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Exclude S20_3LE during PCM format negotiation for S/PDIF cards.
-This does not affect eDMA-backed S/PDIF, whose CPU DAI already
-limits playback to S24_LE. The eDMA driver does not advertise
-three-byte transfer widths.
+> ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+>
+> SDMA advertises three-byte transfers because scripts such as
+> mcu_2_app and mcu_2_shp support them. The mcu_2_spdif transmit
+> script rejects the three-byte descriptor command used for S20_3LE,
+> so playback can underrun and trigger cyclic DMA channel restarts.
+>
+> Exclude S20_3LE during PCM format negotiation for S/PDIF cards.
+> This does not affect eDMA-backed S/PDIF, whose CPU DAI already
+> limits playback to S24_LE. The eDMA driver does not advertise
+> three-byte transfer widths.
+>
+> Fixes: fa7d8ea56c58 ("ASoC: fsl-asoc-card: exclude S20_3LE format for WM8=
+960/WM8962 + SAI")
+> Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Fixes: fa7d8ea56c58 ("ASoC: fsl-asoc-card: exclude S20_3LE format for WM8960/WM8962 + SAI")
-Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
----
- sound/soc/fsl/fsl-asoc-card.c | 3 +++
- 1 file changed, 3 insertions(+)
+[Severity: Low]
+Does the Fixes tag cite the right commit?  Commit fa7d8ea56c58 ("ASoC:
+fsl-asoc-card: exclude S20_3LE format for WM8960/WM8962 + SAI") only
+added exclude_format for SAI with WM8960/WM8962 and did not introduce
+the S/PDIF failure.
 
-diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-index e0153dbc0b17..93f8f7c49688 100644
---- a/sound/soc/fsl/fsl-asoc-card.c
-+++ b/sound/soc/fsl/fsl-asoc-card.c
-@@ -598,6 +598,8 @@ static int fsl_asoc_card_spdif_init(struct device_node *codec_np[],
- 		return -EINVAL;
- 	}
- 
-+	priv->exclude_format = priv->pdata->exclude_format;
-+
- 	priv->dai_link[0].playback_only = true;
- 	priv->dai_link[0].capture_only = true;
- 
-@@ -853,6 +855,7 @@ static const struct fsl_asoc_card_pdata fsl_asoc_wm8904_pdata = {
- static const struct fsl_asoc_card_pdata fsl_asoc_spdif_pdata = {
- 	.codec_dai_name = "spdif",
- 	.dai_fmt        = DAI_FMT_BASE,
-+	.exclude_format = SNDRV_PCM_FMTBIT_S20_3LE,
- 	.probe_init     = fsl_asoc_card_spdif_init,
- };
- 
--- 
-2.34.1
+The issue was introduced when 288109387bec ("dmaengine: imx-sdma:
+Support 24bit/3bytes for sg mode") exposed 3-byte bus widths globally on
+SDMA, or 6d174cc4f224 ("ASoC: fsl-asoc-card: merge spdif support from
+imx-spdif.c") if scoped to fsl-asoc-card.
 
+> diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
+> index e0153dbc0b17d..93f8f7c49688e 100644
+> --- a/sound/soc/fsl/fsl-asoc-card.c
+> +++ b/sound/soc/fsl/fsl-asoc-card.c
+> @@ -598,6 +598,8 @@ static int fsl_asoc_card_spdif_init(struct device_nod=
+e *codec_np[],
+>  		return -EINVAL;
+>  	}
+> =20
+> +	priv->exclude_format =3D priv->pdata->exclude_format;
+> +
+>  	priv->dai_link[0].playback_only =3D true;
+>  	priv->dai_link[0].capture_only =3D true;
+
+[Severity: Medium]
+Should this 3-byte transfer limitation be handled in imx-sdma or
+fsl_spdif instead of the machine driver?
+
+Because the mcu_2_spdif script limitation is independent of the machine
+driver, excluding S20_3LE only in fsl-asoc-card leaves playback
+underrunning when fsl_spdif is paired with another machine driver such
+as simple-audio-card.
+
+Clearing BIT(DMA_SLAVE_BUSWIDTH_3_BYTES) for IMX_DMATYPE_SPDIF in an
+imx-sdma device_caps() callback would let
+snd_dmaengine_pcm_refine_runtime_hwparams() filter out S20_3LE for all
+machine drivers automatically.
+
+> @@ -853,6 +855,7 @@ static const struct fsl_asoc_card_pdata fsl_asoc_wm89=
+04_pdata =3D {
+>  static const struct fsl_asoc_card_pdata fsl_asoc_spdif_pdata =3D {
+>  	.codec_dai_name =3D "spdif",
+>  	.dai_fmt        =3D DAI_FMT_BASE,
+> +	.exclude_format =3D SNDRV_PCM_FMTBIT_S20_3LE,
+>  	.probe_init     =3D fsl_asoc_card_spdif_init,
+>  };
+
+[Severity: Low]
+The kernel-doc comment on struct fsl_asoc_card_pdata still describes
+@exclude_format as "(for SAI + WM8960/WM8962)", which is now stale with
+fsl_asoc_spdif_pdata using it for S/PDIF as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218103217.3394=
+647-1-shengjiu.wang@oss.nxp.com?part=3D1
