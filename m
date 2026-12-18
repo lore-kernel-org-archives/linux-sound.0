@@ -1,109 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797587292;
-	b=Xt5B1RmrwcBWrm0wbsT+Q3iol6zY32j08wXTf0fq5WdodKq/7hhyfwnIFqNeAGSyP2en
-	 tyyjsF4OccrJ78J45BvKgxzTXUJkePc4eMhIVHRIHEAAxgTd/iKWO+U10I2tIdT8ahQLK
-	 83JU8Y0mDRoFVyUqiPbNSzNWtIrbwC0MHPnDWVbmLGpB/eVbR9mhb7mBDKSHIA4Oqh0wL
-	 KupzlbYQe9yVz1+UfxyJq4X6r1FBdC0TW9RCNHd5WPwbQ2Ibjk3g4Krv8qH9edGR99Mtd
-	 QBJFV/oY8vujx+A60RhM+/W2KuDgQM6SkEtmS1tCkn5QyBmyu9yuiKCQmrZbCBwePSw==
+	t=1797587801;
+	b=ZbcK8SWwHOgkojegC6ku7sYuAeKIqWfhW9hxYhq4sHhBAYVQbK8zpXHYYKm7tevFSgmi
+	 jtfzh3GAuOe/EPcu0kYb4UVrUuA4w+RWuqeQP4lshOnIuHBVCthPy7HhcnPWQgSTkyPE0
+	 bjl+uKaZIK0dcVkTa5vleizCZR3cPYX+QhIo0OhZ178EZ4x8nPJmJpXjpe0EdQIIKkNQ6
+	 NIfIKOTrRziKi4dzVM/N+nAUoNt85T6tAmaROKrDg8uLC9c471k546Ip4r1URbruO3gEi
+	 /LvmoXNGqo//lpqhiiwqUmpPebb6aAK7fwJsJvB5ZFDXMXWGV2fyN3haMU4qFMW8xIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587292;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587801;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=B7Ynq9ZnM7dFUSks4i6aBfYOkF9EAwktiPiTQJAzMAo=;
-	b=RXvOxhVcdiAaERciHYuDNczWz/oAzM2H9aog2Ly5zq1sPuIKikosCvdaYzqa7ZegiqyB
-	 KgqUe3GfMH0WdtiF4Tq/RavDyLaHaPn33e3+xSs6FcEh+x2G9flyxYPOr0+mjVbf65A/f
-	 l2XTo07RKqzYmxYCwFZZJaThnPG5tQL685+p+Ms/4Qzj3gmtf/AwEv/pL6r2XwTNBQQN7
-	 dpUFAcqZureOSD49BCZlBKeOK3ODRxYOi6Qenf5RTXaYNCz8zE0C5CO2HKGWg5WBlBoDh
-	 IIjv3yERuwOYrEeTZHUiAft1TVMg+4CoGt+BxSONAqCwIObsZvNhxUkgSbYo9mUkSEg==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Reason;
+	bh=BVXh0MjPZOTlzeB+470+ZvSlL9D+MZZ45U/SxSVTQu0=;
+	b=sygENSLf2X02CCW7sWs64rpe7k4SONB4FR7akzPCnkAHJnNOZdrFlZYBfQ1Scq0orgv5
+	 QLBT97HTy/4E5vE1xU/xouBTQZwQ/2bI8s/OZAE02RwAwjWdzHBKxirMA2/3/mcJYKIjq
+	 EpEiV3iIuevIQUEvBmJxE4y3FtanxLX5upJ+dVcEkDgCLf9A/GSUSwCzwn4hPMUYSsl6M
+	 haqZWNBa3oACzfW/Gm3D8z8Y4bOG9iu5KCO9tf+ycqHl1kWUyaKY797u5HAKLTo61zAt+
+	 R+OCsJXtL/3iw8x7306K+bKG4Jj0i8XjxnihxpRU6KHthoOQqL3PF4jBz5ev5zEdBmg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=S+wwzNRA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.9
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012009.outbound.protection.outlook.com [52.101.43.9])
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CB4EeVfV;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=RARDBb5t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
+Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A6E606A689;
-	Fri, 18 Dec 2026 09:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A6E606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DE8606A680
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 09:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DE8606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=S+wwzNRA
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=CB4EeVfV;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=RARDBb5t
+Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
+	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7lZjM328254;
+	Fri, 18 Dec 2026 03:56:19 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=BVXh0MjPZOTlzeB+47
+	0+ZvSlL9D+MZZ45U/SxSVTQu0=; b=CB4EeVfVnJkyAP/dWfKQ9+LFCcz5bLwcau
+	6F80FW88toP+u0AZfeIK6IOCUuswm2uS2EHxcGLuUS6ZUQ+el83mIzne7bGug/mm
+	ASaVvsJHSnfhUn36IKnLfNfbqOL9EN/07GCuoHY+rX5CKCUxuM2CCkSmPxwBmyUf
+	DsQdtuOP0OwVHbIjCA9NoEVnM4Od03yX5Z03jcycixhGUX94/IMB0nDU/UUwZTL4
+	93bQ0J0HcurscJZ1qaGgOjn7kkQBwtET0GJg82I+j4cD5JOhydvI3okttdmZj0Ur
+	Dq9ttb5LXkn2zhBEajRI/lQLN2vhZnUylhUe9bbKsKUop4QDuyvg==
+Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11022115.outbound.protection.outlook.com [40.107.209.115])
+	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4jkrh8uxc0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:56:19 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=neq591tF2EOR/Laj+9G4IqD7V9wsDcAOPuqPMqBoLaoWP3K7W6eilxBJnejSbDgbwhVKsVoeoW47JkPmesJejXzJpOiYxRJ7k5oCyHP8MHT8x9v0/BPuYQ9bK3vEJPKgt+/VxNabZkNIImJpDt9amdG8pgvwgX2Ivxzg2dVTlgpQkNQHFEfEWnWPon/UO5jm7nVr+SErvl6mFprfHplZFBUmBvMbjb7h21S7aS8+YoA5IEWZLOVb4XvXYsO5gSiJx9BP3bAYmr5WEyt5GmgCB76jfG6VNPmXsTuwLALRT2Hd9JDRuE58n2ldF1+fsTBGOCVvKv06yAi+DMYS7JZ9bA==
+ b=dmY5QLvSJAxjRsbvPoG6uJYiZyamI/kQhwDOJqEAYbUPbiIDR5FipOZaIuB/mo8p6AGteqpY//ZS1IcI0N+HpnoZJtd15A580kBh5CWUAd48K4heT0uEho5HEt4Ij2J/WEou/Vm+4kMnrptz7doPUbsVhmdGgUHsk5dUqY/z1MZFXYK4deXR9IDgmggnsRUwq1+NllTbo3hWNpACzsPRbjZnA++yXH1L56KUp++F9QLj/Ca7ynsG8ackOCuD+tfxg2nY1GmZXX8sKCAfQmEq4ilLOJoizQbuNr/DMF6tGtBqjO6Ber4F7EH+T0RFPdbQvRvYvSob3d3YEquJBvCJ4g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=B7Ynq9ZnM7dFUSks4i6aBfYOkF9EAwktiPiTQJAzMAo=;
- b=eVlTHV30pUSMqFZX4F/XXc065NvMWATor5QyvsUhTB6dz8te5yZ0fNsWEwVZ3w/VudWtC9Tud5drUHYfRFDu+glkpmIESEHUVgZwtgG1FXlZyL8n4Q1ahoN4oN8y/crWe7i4Is/jdZuGP/08/Syw2R1ONow7be2WuJWP/picEnkJhlrbiYgVMQtC1af+5/zJFMLCO8aZY80StcCTEKLD8rdVXMV33MKMc1iSBFa52TCKsCTsraputDBirB5LxrLRIorqoBCplMWFRXhgitG3nmpfZ5+u0MirwO9fvqPLhzzZgiE5H7YHk4nyFwft74856ZMaidpaRbSE0iCwPFo/gg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=BVXh0MjPZOTlzeB+470+ZvSlL9D+MZZ45U/SxSVTQu0=;
+ b=sLCDSEYbFm8ZwBKR6g7a0S64xpq+w8hUXLyP7MQsu5JK7rsfy2VUEwvwHQ2Vd7vzhRaWaoC9RQFh+XgI4SCIr1gheKuZ5Vxu8AMZheC9+cuqLnUGbh7hKf/yxn6V80abG3Ng0CLw5A7MYqYhD9M1zbsZfl3NbuLU3hQ7lHQTWcqPPO94b4SUGx7nqWwdMRp47Knfi7v1EytNVga+qjB66RBIZDZpqfT+U95Kg6nSXSJ4F464fnePKuh3tSY46uMBrgrZ1OxT9yJT/vuwZn8UqEXobuD+zil+exsX1eItwXvKjoyDy61tYBrKXOJpqvm8d3UHdS4DNZpmdzEwet3PUQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=B7Ynq9ZnM7dFUSks4i6aBfYOkF9EAwktiPiTQJAzMAo=;
- b=S+wwzNRA3jkxVT0yRO0N+eaqsfx+VyHGjg2HTrVeobgEG/pRDCg5HdDs2lj2aWYMImK/Lu//ORYyGCYV4DnG97XbTjGs0SeWP2eyEuLE/GK2crF008i16CNfQaTLqBqLNi2H4/0IaiCIxeur1UGm6Vm8G5ObgEeKlaUEeOSKeaY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by LY0PR12MB257519.namprd12.prod.outlook.com (2603:10b6:404:22b::7) with
+ bh=BVXh0MjPZOTlzeB+470+ZvSlL9D+MZZ45U/SxSVTQu0=;
+ b=RARDBb5tbLicq6roxC+AEQPoI5IW0gLrJ21oqQ/u52IlVXhZjpexgCEWy8vUAe5Ahh7QEbYZ1kb7pWVxpNBm8jGMe4Kq0j63LdcuhpJhwS+uBE6QZhFwCRS7YlZXZj/14j3+cJOG8jG7Fb0mOKS/Nc74hJJnzyjox/9n1DLn/ag=
+Received: from CH3P220CA0027.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::25)
+ by DM6PR19MB3996.namprd19.prod.outlook.com (2603:10b6:5:240::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Fri, 18 Dec
- 2026 09:48:09 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 09:48:09 +0000
-Message-ID: <ae148527-7147-4849-92fe-0feecd1b019e@amd.com>
-Date: Fri, 18 Dec 2026 15:16:34 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
- hwidth for skipped block offset
-To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
- "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
-Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
- "Harsora, Deep" <deep.harsora@dell.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
- <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
- <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
- <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
- <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
- <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0170.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1af::7) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 09:56:15 +0000
+Received: from CH2PEPF00016D4A.namprd02.prod.outlook.com
+ (2603:10b6:610:1e8:cafe::85) by CH3P220CA0027.outlook.office365.com
+ (2603:10b6:610:1e8::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 09:56:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ CH2PEPF00016D4A.mail.protection.outlook.com (10.167.244.119) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Fri, 18 Dec 2026 09:56:14 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id BE150406543;
+	Fri, 18 Dec 2026 09:56:13 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id ABDAC82026C;
+	Fri, 18 Dec 2026 09:56:13 +0000 (UTC)
+Date: Fri, 18 Dec 2026 09:56:12 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: devopenm@proton.me
+Cc: David Rhodes <david.rhodes@cirrus.com>,
+        Richard Fitzgerald <rf@opensource.cirrus.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        linux-sound@vger.kernel.org, patches@opensource.cirrus.com
+Subject: Re: [PATCH] ASoC: cs35l35: Replace static rate constraint with
+ SNDRV_PCM_RATE_* mask
+Message-ID: <ayUDPABonXfBwmB1@opensource.cirrus.com>
+References: <20261218-b4-cs35l35-static-rates-v1-1-ea7192ad91aa@proton.me>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -113,199 +133,82 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-b4-cs35l35-static-rates-v1-1-ea7192ad91aa@proton.me>
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|LY0PR12MB257519:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0941fadd-50a9-461c-d28e-08df5cec05ec
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4A:EE_|DM6PR19MB3996:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7cacc761-633f-4a3e-1cf5-08df5ced277b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|4143699003|56012099006|11063799006|5023799004|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261022075727099003|261009223027099003|261022113327099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|61400799027|82310400026|23010399003|376014|56012099006|11063799006|6133799003|18002099003|22082099003|16102099003|261102123227099003|261028144727099003|261009223027099003|261021121427099003|261022105027099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	pEid9lzCZGkvICAs5BHrbQapAcvwR+dSM0KvDGh5mcQjkLNrOfLNNBCRpEpwjOT9MAiCrXWxojltop3Dimgw5EwDBsjSWZ4/0p2Gj3lqTRTKJlyF2Xrd6beGOhNgbbXVYdWgw1j9BcwvEipJejrHjbWlfHZNLuofLAizrYf6Q4gaOwNpYexit6iVDNJcodL2C/YFfvlYTWxuxElnQqdtk++G6aReM1VtcZESq1192VdW6wRQmiIiN3FiOI7xgCZoMS+wD8ipQtHIwNN7qeUI5we9f7sUmJVsCtIr7RCrLSZOHYYCIxMQrcq4Ss5WlNdFFaSqUgomODpmPojPGTNokRzX8p4gWi4xwTz72W5DJRGOSM7b7zQVv27ViJ+zsDRkVSPzEZkABNSJReZ5WZuEfOIn9iHKZQZPxUo/tQHG8merayChxwQWNkCi0D1QRQ0zbSwVE2pC2GaksDzJQUai5EdmBNarn19Qb5J+Dk2k1LzMprMWbCbIxJkkFv9/PbW6FFWmVbqadPt7Hmni6X+OrUmstdqlSmPz3Iq+K8UWpLwFt64Ftp8l38DmcBPMNQvjZ/GGEYj1S7knPO+Shb1/wQRod+e0r7pdtOYw8j3p6uXgNWqXCLWrCxIXjTGevY17z4TlEEg+acnhJHM49Cd62ieUnxtDguPs+6p/uRmynQY=
+	ER3w0MGfioYmxdAu24EVpWpC2B3CYI4hnRYdi4EbY8i3a6Rrf3YJhN3LeAbQvWLfLP6ERnBo7AiegK0QQgtTM8PpnR/gSDnjRYHEfZQGnqiM4QIoSPNkuCAz1JvVlZpYFBz3tbhvtLYgGcWreQKacTPbw6rclWmqfwoUx6nJe6HJe8yWaoS9iLxul8a2l8mx/nXlVaLtaR4OzVAL1AOS8teHeTJBlG0IbAJkg0jepKHsKv0fjz4Ywx61iPEFNvSvQdWmyn+Kmjno+oH7gLku04rvVI/3Jf2k5+G0deFa7qsllLdkWDHVUXrtJIkxDclnFyjXva2H9Ftb6p8BX/6pPMxgmmFKV9OJEcBHZKQVuCFm6rStNze7dJh74Q7wEnRmvjdsCQ/8d5ATBIj+bU6GAWJ1dmA1KwNeVpSbV/O3XhCPOz3nH+bNAJylMH1I5boeFsXONzrB3o/2h6kAZiwW/nNJUVE/GjwC/6rPwM4A4vMBU5w6aRBTcK0Gkd4ERwrFbQzWqqgfehKe7549Tst5w3VNeP5BF6XVfjcRvaqqlA7DzBoKK+WVrUWDEEgXNO7zuh0fHOyTZEUdMgxP+P19LYob5gcvS6RBPsr619TaqTh75ch+u7tIM7CWMIDysPbUVXckMTr0lCuFZmwQOw2Swb5NiIbOPacCU7/rcY/lCkGaRXfDkJoLfbYgyEoMjzrI1eXQ4kAzySDyCHYQI55SYQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(56012099006)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009223027099003)(261022113327099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(61400799027)(82310400026)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(16102099003)(261102123227099003)(261028144727099003)(261009223027099003)(261021121427099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eVU0Wkx2aG5wZGwxSzluVUFVaTlBbDdxc3JNMENCc3h6MzdDVDFFanRiS1BY?=
- =?utf-8?B?UkdETWFMUVhjR1BrbExaSlhYV1RZKzZhRVNRelFnemdhUXpDQ0ZhdFkxbnJN?=
- =?utf-8?B?YmIyUEpab01FRUNWMzZKbG0xOTN2NThSMG4zN25WdG82L2tHL3QrUmlRL1kw?=
- =?utf-8?B?SENRZXdRemhILzN2RC9sNkpEUXF5UU9IMElwVjJxYWRkMDAyTEwreWMrU1FV?=
- =?utf-8?B?MG4yZ3dTTXFnNUhhUFUzYk9KTWpUSC9tcnJIRFJyN2MrZXFteVVoZEYvRW55?=
- =?utf-8?B?ckFVSGVKZWhLaUlQUURZZVlnT1diMDM4dnU1cjAzQWVIM2pFMytMcW1XMElm?=
- =?utf-8?B?ODVTMFR6Y3lsbTJpMG9TZnI1V3FzaHdjaDdTRng4RmRrcnlrR1ZrTUlEWEhI?=
- =?utf-8?B?ZW5xNFdsRGJ1cWs5RHdzMGt6aFJYU09LbjBiTThGZjd0NUNqcmJva1JhRWtt?=
- =?utf-8?B?MFY4SDBVYWJtUE5QMWNmQU41dldZSmxXMWI3UXBvbGdxa1Z1UkZ1VXZTMUZj?=
- =?utf-8?B?YzgxamJKckRCNjJaS0tSZ3hxTGZDTkhjOG0rdldsdEpISGQxU3FzM1o3b1Ro?=
- =?utf-8?B?SHB4TmNMWTlRemw4UVJpMnVBT1h4ekFsa251S2dUZ0o2RkpXWmR0VllaRjlV?=
- =?utf-8?B?bzBpa2E4VFZIK0RKWUV2dUpmVzZvVFg4N1gwNURlSmZZcjM3aUJ1QjQ2a1FD?=
- =?utf-8?B?OWRneTFJQ0MwM3puVnZUQkl2YU5Uakl2SU51VWNvWW1GYXc3dmJuZmQ5U1VW?=
- =?utf-8?B?K2h0SU9NaEw5WGFBNDlvNXRQcGlaMWx6dmsxUTlESWpkY1VLRVJUUllEb3Jh?=
- =?utf-8?B?K0NUUEFKb3NmMDlmSUhuT0JaYUxUZ085dloyWW9HMjQ2aEhDSDR1dzlMb3dW?=
- =?utf-8?B?RjBkbkpxRTNLc2VIOWFEZVIrZ2kyUDdGa1VYdDNWOS9JQzFYVUg4Q1hjVDBz?=
- =?utf-8?B?QllpNlBHUC9mcmxlSTAwSkFiN3g0Q3JZc1gwc0JhMjk5ck1JNDQwVEtZU0sy?=
- =?utf-8?B?VzhUaDVweVE0L3A4WWt4bWVENlhQYWk4cE94QzVMTlZUM3FNOGJCTHlCM1Qy?=
- =?utf-8?B?S3IrSEp5WUgyVDMyQk9zOUdRclBuMGJyZFBRcVAvSFdtdVZnMWdlUUVlVS9Z?=
- =?utf-8?B?NHlFd3BnOEFLd2JhMW5DbEc1bDV6VGRIcWMrUzU2RXdYYzlLTlBQT3RlN1Jv?=
- =?utf-8?B?OE44TVNNbGtpRGN4SUFCbGh2bDIrRjJFY21LVmI2QS9KY2hjSnNqMzA2bXdE?=
- =?utf-8?B?Ri9jWEM2blc4REs2dUZiNGRUZ0JQankxQTJ5YWdQR2JnQlhhRnczRS9lRDRt?=
- =?utf-8?B?ZkVyNnFOdnF1bWdYYUo5ZFJoNFZTUXhqSEVpOEhRM2lRSmZYaFQ2N1M3dDZU?=
- =?utf-8?B?S04vcFlpcC9uUmFINUNyZmx2SUtYVHF2SlZHdG12OTJPbEVUWWs5ZHRqUlNK?=
- =?utf-8?B?aGtpcDBmVWtiWnNCNW9sSEp0Ny9KQm1BTkdoL3diWnhrd2JMNktzbnFxTmR0?=
- =?utf-8?B?anNYRUVLNkp0YUgwU3RKTEE0VGJ6SmJBaC9Md010b05JYlE4MHhWRENOVHZS?=
- =?utf-8?B?Nkg3ZHF1b29JL1VXc0QyaW5JQzVrVHR5c3BrVnRsbWs4NkNocmpZUTNjeGNP?=
- =?utf-8?B?QTJ4eGJFeGNkOVZ3QmNUN2JFbWd1Mzd5RjV1UG1oZWpsRHYveklLNlZTRnp2?=
- =?utf-8?B?alNqTVIrUnNNK282bFRHdnRaaWtEQ2Ftd2trZnhLbm9qdldpTFg5czQ0RU50?=
- =?utf-8?B?UW9oTmFTUi9QQmx3UDY4REFKa0syNWxNbE1ZMTNMZUdnenR0VlBCKy94SGcr?=
- =?utf-8?B?ckN0cEpPaC9NWldNOFAvaUx2KzJaZmthSElnQWZ4UUFSZXFsRjBrM3pBK3pI?=
- =?utf-8?B?NlkzaDhOTEM3Q1RPTXNCYVBDY0UrRWQ4K1BORE1oWTNkejJBbDk0azZER0M5?=
- =?utf-8?B?ZzRUam9EUnRBakRWeE9xb0ErVEVpRTJVcnFNNGw0cEw3TllwdXpJR09aSGN5?=
- =?utf-8?B?SVE3STVCYUFqWTREa2FXTzRPeisvQUsrOEVmTllOMUs4ZHBPa3Z2ZkdwOCth?=
- =?utf-8?B?V3VmN1lmenZZdEFlMWp1bnNzaVg1citORWE3ZklPd1F5V3V3RGl4cjlLVmxF?=
- =?utf-8?B?UEJ5MFRXREFiemY1WUxoajFXNnpCVTdkbU5iSWZ3b0xKQ0h2NXp0d2pzcDln?=
- =?utf-8?B?WkgxckxqRFU3emE4ckFaVW9uc0EwOVVzVXBYUUxuQnVrVjU0ZEJBcGEzTXUz?=
- =?utf-8?B?c0FmaDhBekdOMXlzdFdEV0FpMG5NQnBlVHdmRVlBYXpiYWpsQ2F2ZFJDL3JN?=
- =?utf-8?B?R3M4QmVWaVpJcVF4Vkg4TllSV2RzWFQzMkdlYlpmOUl4ZTUxSEVyZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0941fadd-50a9-461c-d28e-08df5cec05ec
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:48:09.4582
+	uPCUcuRQVd7pxEY3HVkfVzSsDNxZJ1F6F6+8on1aHNYpZBsWzje3VbU6vqNHXwyzu4yN2Rx9bkQhSOBV8s5iSDU8uXK1P5W/BcW4RC2H9/mWmwr/VrIWbQJesJ43rVz1rqUmyY0ENxgH2V/Icuas2AmfN2qSFUjEhrQE8UA2oOgcd1ddo99/oW66rs5YnhBtHt/LxLNU3GPk3IHLz5n/W9yIlwAj853X0jDe+6ljfWOlA8pLns4wY4ZeqWz0wRLHAuB3otaA1WGRu1FtuDpNLrt+/OjhoXqGJ3fj6E7bpxuu1vM5Od2cQHcBUjFr14qZv2vmj7lEBgcxus5Rwuez0Kxt8c55JhiXKhPQVftP8XQ9FbMZFbxt8lWaYbKJ5KNGPd/AzFDHIN7LGcsB7O+wbgs7xW2Jri9VmXF1AFUQi6E10WlCV+5oAvC+CKHkyeQd
+X-Exchange-RoutingPolicyChecked:
+	Kqehy2qToVJNZs0Wt1sPwcrlgetKV/ITcVViY6ZGQNQ2LIhannHJM+VSINQK96Yj/oR2TBNT5r1NXjYLcsdGQACqUqD0p8oEhFxh6yXklhwS7xMLHU7VhzPkbuZvuP9k6DF0swJCKpZteLv1mdnCuWGInDcSppoLEt7MU6m7vf/TN3+qz0vSYG3Gw2smvdcwEoGbRt5Y2mv1PthytC0Z59VJFZHHnfoRnIKgUk4P12VbTiaaSpuXtaExWMmn+Ucbn7FlEcrBWbRLo4lasiqg8K8rn/YVHLmO0kKFzlmJAStFrrzv2WWsVAff4Bmje2h3ipEN7K7609APJGyJuTF/NA==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:56:14.7004
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: E42UJ5jHWvjYK6AzLAyd84XInAGQi9lXe6vXRIKkKK7lUrJqavWzzUCxd+eg/LTgQijjb7rweflC9ycxeEPjmw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB257519
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7cacc761-633f-4a3e-1cf5-08df5ced277b
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH2PEPF00016D4A.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR19MB3996
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX2Y55987PgNc0
+ wlVyshHTwQmKTOSWLWZiuEooUJ/+W7yxALb3fa2sPLyesDvdHl2kJrvMbKZjIPzmxMa2teuK4d3
+ CDwKFqBfSnkpIeAwOxdkfMw1Ea1r2kA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX4cSsBkKvGaEB
+ xGH4Qm5eZbMhRgFu3St9wd/z87VQOl9AKoMFhorPE37nnrkvtnLWQktX5xJcf1wnUhlBqgyOZci
+ UlERLufB456u48Bmgif/t9OwpaYK5pyj2fJOIQ9VuAXQhLobSBWUEl6DvVcdPdAfCvC0kifgPaH
+ 7qp9i/wSnsLChlhlAUglebEFYFdmFzGyt/bxvZDgWgoP0257hY1v/HymauRY45v1RGQWybbIY/g
+ 2D58+Htjs9F8wtSUJswFBRM67N6VU4T/8fyenznao64kQE+neYuTpd+mgh5i2Qr3TKwW3qWu1SM
+ r8P4blh4emTOIcgIjJGjQoi7iwLVDhTc0M/zMMmS/OTx/3m0BhEZ00qEnUhmzq1ZC8gVkSopICa
+ M/RaaC3wAf1hN0+e8QmVljGtKwMgjM6TgPd47dup3/5kDscKZE/IHwRZgoVDoba2qdm4wnejGRL
+ 228w9sKsE1QNu6Fvz7Q==
+X-Proofpoint-GUID: v8jBT4GwWWULCUEqcWVVvdZrT7eQn6DK
+X-Proofpoint-ORIG-GUID: v8jBT4GwWWULCUEqcWVVvdZrT7eQn6DK
+X-Authority-Analysis: v=2.4 cv=MOT1C8Zl c=1 sm=1 tr=0 ts=6b250343 cx=c_pps
+ a=ckbzw8NX8UamirBUBM1bcg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
+ a=w1d2syhTAAAA:8 a=U3IpDg98juwPOpCdTekA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Reason: safe
 
+On Fri, Dec 18, 2026 at 08:02:01AM +0100, Devon Openheim via B4 Relay wrote:
+> From: Devon Openheim <devopenm@proton.me>
+> 
+> The cs35l35 driver declares SNDRV_PCM_RATE_KNOT on its DAI streams and
+> registers static snd_pcm_hw_constraint_list rate tables in
+> cs35l35_pcm_startup() and cs35l35_pdm_startup(). Neither rate list is
+> ever modified at runtime.
+> 
+> In DPCM setups where the backend runs at a fixed rate via
+> be_hw_params_fixup (such as 48 kHz) while a frontend (such as an 8 kHz
+> voice call DAI) has dpcm_merged_rate == 0, calling
+> snd_pcm_hw_constraint_list() in the backend's startup() callback
+> mutates the shared fe_substream->runtime and rejects the frontend's
+> 8 kHz rate.
+> 
+> Replace SNDRV_PCM_RATE_KNOT and the startup() hw_constraint_list calls
+> with static CS35L35_RATES and CS35L35_PDM_RATES SNDRV_PCM_RATE_*
+> bitmasks on cs35l35_dai[]. Non-DPCM links and DPCM links with
+> dpcm_merged_rate == 1 still enforce the exact same rate masks via
+> snd_soc_runtime_calc_hw() / dpcm_runtime_setup_be_rate().
+> 
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
+> ---
 
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-On 12/18/26 14:54, Pierre-Louis Bossart wrote:
-> On 12/18/26 10:07, Mukunda,Vijendar wrote:
->>
->> On 12/18/26 08:50, Liao, Bard wrote:
->>>> -----Original Message-----
->>>> From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
->>>> Sent: Friday, December 18, 2026 6:53 AM
->>>> To: Mukunda,Vijendar <vijendar.mukunda@amd.com>; vkoul@kernel.org;
->>>> yung-chuan.liao@linux.intel.com
->>>> Cc: Sunil-kumar.Dommati@amd.com; venkataprasad.potturu@amd.com;
->>>> Syed.SabaKareem@amd.com; Mario.Limonciello@amd.com;
->>>> Poojitha.N@amd.com; Harsora, Deep <deep.harsora@dell.com>;
->>>> Richard.Gong@amd.com; linux-sound@vger.kernel.org; linux-
->>>> kernel@vger.kernel.org
->>>> Subject: Re: [PATCH v3 08/11] soundwire:
->>>> generic_bandwidth_allocation: fix
->>>> hwidth for skipped block offset
->>>>
->>>>
->>>>>>> The hwidth computation in sdw_compute_group_params() used bare
->>>>>>> payload_bw when calculating the horizontal columns required for a
->>>>>>> stream group. The generic transport programming starts payload block
->>>>>>> offsets from block_offset 1, so offset 0 is skipped. Without
->>>>>>> accounting for that skipped offset, some frame configurations can
->>>>>>> program an hstart/hstop payload window that is too narrow.
->>>>>>>
->>>>>>> Introduce sdw_compute_hwidth() which adds 1 to payload_bw before
->>>>>>> the ceiling division to account for the skipped slot. Also skip
->>>>>>> groups with zero payload_bw before calling sdw_compute_hwidth(),
->>>>>>> and skip groups with a resulting hwidth of 0 to avoid emitting
->>>>>>> an invalid hstart/hstop range.
->>>>>>>
->>>>>>> Fixes: 9026118f20e2 ("soundwire: Add generic bandwidth allocation
->>>>>>> algorithm")
->>>>>>> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
->>>>>>> Tested-by: Deep Harsora <deep.harsora@dell.com>
->>>>>>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->>>>>> Why is a fix to a non-AMD generic algorithm hidden as patch 8 in this
->>>>>> series? This should be pushed first as a separate fix, no?
->>>>>> At the very least Intel folks should test this...
->>>>> The fix was kept in this series to avoid a merge ordering risk.
->>>>> If posted separately it could be delayed pending Intel review
->>>>> while the AMD ACP7B/7E/7F patches land first; since the AMD
->>>>> bandwidth allocation path depends on this fix for correct
->>>>> hstart/hstop programming, that would leave AMD in a broken state.
->>>>> Bard Liao is already Cc'd for Intel visibility and testing.
->>>>>
->>>>> The concern about placement is noted — we can move it to patch 1
->>>>> of the series to make it more prominent for non-AMD reviewers.
->>>>> If the maintainer prefers to take it as a standalone fix and can
->>>>> ensure it lands before the AMD patches, we are happy to split it
->>>>> out instead.
->>>> Bard, can you please take a look?
->>>>
->>>> It'd also help if there was a more detailed description of broken
->>>> configurations. Wondering if this comes from the use of 12 MHz which
->>>> results in odd frame shapes?
->> The root cause is the 64-row frame geometry used by the 49.152 MHz
->> clock family. The boundary condition (sel_col x payload_bw exactly
->> divisible by full_bw) is met at standard sample rates and common
->> channel/bit-depth combinations, making the fix necessary for correct
->> operation on AMD ACP7B/7E/7F hardware.
->>> My guess is that the 64-row frame shapes added in patch 10 could also
->>> hit this. For example, with 24.576 MHz and a 64x8 frame, a 48 kHz
->>> sample interval is 512 bits, so one column gives exactly 64 bits per
->>> sample interval. A 2ch 32-bit stream has payload_bw = 64, so the
->>> current code computes hwidth = 1, but since the payload starts at
->>> block offset 1, it needs offsets 1..64, one bit more than the window.
->> Exactly. The failure is observed on AMD ACP7B/7E/7F with fixed
->> 64-row frame shapes across the 49.152 MHz clock family. For each
->> supported bus clock frequency the dr_freq and frame shape are:
->>
->>    12.288 MHz bus -> dr_freq 24.576 MHz, frame 64x8
->>     6.144 MHz bus -> dr_freq 12.288 MHz, frame 64x4
->>     3.072 MHz bus -> dr_freq  6.144 MHz, frame 64x2
->>
->> For a 2ch 16-bit stream at 96 kHz (payload_bw = 32 bits/sample),
->> all three configurations hit the same boundary:
->>
->>    12.288 MHz bus (dr=24.576 MHz), 64x8:
->>      full_bw = 24,576,000 / 96,000 = 256; bits/col = 256/8 = 32
->>      old: hwidth = ceil(8x32/256) = ceil(1.0) = 1
->>           1 col spans slots 0..31; payload at BO=1..32 overshoots
->>           by one slot -> audio corruption
->>      fix: hwidth = ceil(8x33/256) = ceil(1.03) = 2  OK
->>
->>    6.144 MHz bus (dr=12.288 MHz), 64x4:
->>      full_bw = 12,288,000 / 96,000 = 128; bits/col = 128/4 = 32
->>      old: hwidth = ceil(4x32/128) = ceil(1.0) = 1  -> same failure
->>      fix: hwidth = ceil(4x33/128) = ceil(1.03) = 2  OK
->>
->>    3.072 MHz bus (dr=6.144 MHz), 64x2:
->>      full_bw = 6,144,000 / 96,000 = 64; bits/col = 64/2 = 32
->>      old: hwidth = ceil(2x32/64) = ceil(1.0) = 1  -> same failure
->>      fix: hwidth = ceil(2x33/64) = ceil(1.03) = 2  OK
->>
->> In all three cases bits_per_col = payload_bw = 32 exactly, so the
->> old formula lands on an exact integer boundary: 1 column provides
->> slots 0..31, but the payload at BO=1..32 requires slot 32, which
->> falls outside the window.
-> Humm, I don't quite get why the offset would be set to 1 by default. In
-> all my simulations I only used a non-zero offset to deal with specific
-> channel mappings or corner cases with streams having different
-> bandwidths. An offset of one was only used for PDM, never for PCM.
->
-> For 50 rows 24 bit data the assumption was that we'd use one column and
-> have two unused row48 and row49. If we use an offset of 1, then we'd
-> have an empty row0 and an empty row49, that doesn't sound right. Bard,
-> can you check what the hstart/hstop/offset are for typical uses?
->
-> Wondering if it's an off-by-one error we never detected?
-On AMD ACP7B/7E/7F there is a hardware constraint: transitioning
-block_offset from a non-zero value to zero on an active stream is not
-supported. When this transition occurs — for example when multiple
-streams are running and one stream is closed, causing block_offset to
-be recomputed to zero for a remaining active stream — data loss is
-observed on that stream until the next SSP frame is issued.
-
-Using port_bo = 1 as the floor prevents this non-zero-to-zero
-transition from ever happening during stream management. This is an
-intentional constraint, not an off-by-one error.
-
-Given that BO=0 is excluded, the payload for a stream occupies
-BO=1..payload_bw across the allocated columns. The original hwidth
-formula ceil(sel_col * payload_bw / full_bw) provides exactly
-payload_bw bit-slot positions (0..payload_bw-1) when sel_col *
-payload_bw is divisible by full_bw, leaving position payload_bw
-unreachable. The fix ceil(sel_col * (payload_bw + 1) / full_bw)
-is correct for AMD hardware.
-
+Thanks,
+Charles
