@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590475;
-	b=4D5MaAuO8Grurhf7daEx34974/gdEeZq0V8mLj4c7frIZdIiS7CBlAuqjnufG8mDXbSR
-	 +6ZYSqJCGLoB/PvjSATtCBXTVvf8+qkldQLcpxzAGJhOqFHS6SKo4nGjzBuqDbQ6086uf
-	 SOZob1GEv1jsOVrEC+t36t4/WcD+zLLpFPhlqXRqoLnhsu0/5K06Ghm8pw+v5zuBVg3ZJ
-	 6vkrlPWjAXNHry1mlQsQ6QxyzzTUoXjdZg7ulRh6pC73avjcijnClqEoWa+KLaCB0fHJY
-	 1dqhBjzY0ikEs+KO54COejtX5nmMcWEQZMT6lUdkWYdjmgZEEHZiyjuB3VOP/1R/4Gw==
+	t=1797590902;
+	b=oX2LMjUpgwz9+lnujlKmODy5Ff+eI1xG61fN53/t78DJNEiYJwHlTEKfzLkAFqxdwdY/
+	 ZO/KGaMhpjK4Q6ePjjZNLg2zmkkuAetsdyYF4rhtH5Ahv+OsxnnqQmeOriQ7aMPnprp7L
+	 ZsQKzdNVNLr5W0WjWgAw6bfbKcwz934radWk5F3E7oCK/xMPW1dkVgKgVADMxjHMSCmL+
+	 Jrn/d2xcDvRxKxv/nNaXIVk06DiYGC8vViSThHfr/2BDk2tUBdbif8ZTqJl0cZZHi0aBz
+	 FllkaMHTPhJv61jpP2YGA2Yxhv1R6rSMNIq9WU5u1fccyqT3AeUgsKDWNlGhGNnctJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590475;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=B7cg7M3yYtAa/YwElbIxCykkqYJyPmAlwuaeCo3K3Ps=;
-	b=T0uhSfmnwHLJz226MBWG3ZuIclx9TVg3SCumjYYN9AgHiOJWm6skFYHaAnlaPbUyqmLS
-	 uOWv6HwI5twsG4INt0BsJkX1emRe8KA6iqL8rHxBCDXuqzHx1UY2UetFvM8+GYx6EGWQ9
-	 8sdR89psJyXvAMwB2nou5PeVLTTmzEBgtxds/PihR0UnmwDwVo5vbrTDFOhcKvXOeN1s0
-	 dkLfy6Kz/3INT8Ns78G3Sd2IzZ6gB7GDEERsZI5/WlAYpVA7vn5Ug0AphDPSDmBaNXRxc
-	 CttmKnvswENf96Kc3vywzoi34C+gWhJbV2wbHpDJit68BHY6tUiWCSasgXGhwDqOiMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590902;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0F9nflG0sAxwfQi3I3YllBiSAVGleTduQrbXI5VfEVw=;
+	b=3BdC3I04J6aLKNsE0qsXEH3UvAJBhpadn+IrFR65d0KBfK0n8PeK06X4SQeAXL9zOBi+
+	 g/GFKnz+VYIGABgeanXdbgT468YYocmklRLhYJSCRRzu5pNy7+LjPgjYclO9PdNg8t0wN
+	 CRHorNtENi/t+EdunO/Hu3iqrX/eFT+SEQmyXKQlex9xWf+IOnFPa7CwAIv189OoHFI6y
+	 STj0lPlyezBBytp2dpz0eAMjMqQq4Fm5MqddmFgAiU/LLbgOfsGkWRZUXqdd9MdvaKA8X
+	 4ud7/u/Swi5LpTTR/BV8tr9v/ekAdJJvyBiW0o26/JHDfBGiggFCVw1aMhpyExTGBfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InN9lzsd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=awinic.com;
+	spf=pass smtp.mailfrom=awinic.com;
+	dkim=pass header.d=awinic.com header.i=@awinic.com header.a=rsa-sha256 header.s=default header.b=nAhN5d6r;
+	arc=none smtp.remote-ip=115.124.28.171
+Received: from out28-171.mail.aliyun.com (out28-171.mail.aliyun.com [115.124.28.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8280F606A32D
-	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 10:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BEE606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 10:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BEE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=awinic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=awinic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InN9lzsd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A46D1F000DA;
-	Fri, 18 Dec 2026 10:41:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590475;
-	bh=B7cg7M3yYtAa/YwElbIxCykkqYJyPmAlwuaeCo3K3Ps=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=InN9lzsd5qRUrYU+/kQo3xJwai9BL0gz01PrDLO/P8BkG+Mt69D0M6aDdksw8Bb7N
-	 LQffbMDphHuiF0UnErEQB721po+3F/B8y5MSXmZB3GbiNgmnC+k3c6OHV8m0JfnJBd
-	 cuXJdAA22v6ralovV5cufMig8xPLXEkJ3h1G7DPCYQiPN/FQdJwrWx9/kwlxDVHVfw
-	 OZy2LQdnA+jPXd9q6+DaIGeBtiMrspaXJGvuPj9LO+NyLP/A32toKQ1VPBYZcbdKZF
-	 jpzYiWNtNKmWmQK8Yw1bcrms5pm/SmPHfmGbHJ2Jj5jN2URsD20uX/vbo3oRCLDntU
-	 jNImIFBHg7W1Q==
-Message-ID: <sashiko-outbox-277350@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
-In-Reply-To: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
-References: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=awinic.com header.i=@awinic.com header.a=rsa-sha256 header.s=default header.b=nAhN5d6r
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=awinic.com; s=default;
+	t=1797590893; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=0F9nflG0sAxwfQi3I3YllBiSAVGleTduQrbXI5VfEVw=;
+	b=nAhN5d6ruNfD2KUPaaNcmWRNC/3wl8NIu6F15bL7k5ScLJrpXnlf8zwvueKF6Kz62vKwmwQh6BGExBaQPRzCCto7oHVwTbEp+hWjORdEYWEXkxsPnJXUfAUDSooafJTCiNmT6fX4fH+C/biFDOe1GY9zm60b91XB8HMlMraVOV119B15hiX0GVh1bwjDjQpxLJGEvF9FYQeigxL4Bk2ojnwt90noy65mW4QUZpT4ijGXfjDPZMr0QmHXquUCVWgs5IqFFdx6g1GWtVqd8cSpuOo8aqZ1n4EIoXJLSpX8v7qgY98jvwukMunNdu0Up9zZq3CG6GNPLdz07NgToJ89uA==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08127247|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.048614-0.000298137-0.951088;FP=1003705655897906552|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=guanlan@awinic.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kR2t3Er_1797590858;
+Received: from ChromeBook..(mailfrom:guanlan@awinic.com fp:SMTPD_---.kR2t3Er_1797590858 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 18:48:12 +0800
+From: guanlan@awinic.com
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Marco Giunta <marco_giunta@outlook.it>,
+	linux-sound@vger.kernel.org (open list:SOUND)
+Cc: Tao Xiao <guanlan@awinic.com>
+Subject: [PATCH v2] ALSA: hda/realtek: enable AW88399 on Lenovo Hudson
+Date: Fri, 18 Dec 2026 18:47:36 +0800
+Message-Id: <20261218104736.725011-1-guanlan@awinic.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261111043601.306427-1-guanlan@awinic.com>
+References: <20261111043601.306427-1-guanlan@awinic.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,90 +63,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:41:14 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: fsl-asoc-card: SDMA S/PDIF 3-byte limit worked around
-  in machine driver
-- [Low] ASoC: fsl-asoc-card: Fixes trailer cites wrong commit
-  fa7d8ea56c58
-- [Low] ASoC: fsl-asoc-card: stale exclude_format comment in
-  fsl_asoc_card_pdata
---
+From: Tao Xiao <guanlan@awinic.com>
 
-commit 913e1d0d45791c3149e40f598d63e4467e057801
-Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+Lenovo Hudson uses two AW88399 smart amplifiers in HDA side-codec
+mode. Add a quirk for codec subsystem ID 0x17aa:0x380a so that the
+ALC287_FIXUP_LENOVO_LEGION_AW88399 fixup is applied and the speaker
+amplifiers are instantiated, and add the matching "17AA380A" entry
+to aw88399_prop_model_table so the channels are swapped to match
+the board wiring.
 
-> ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
->
-> SDMA advertises three-byte transfers because scripts such as
-> mcu_2_app and mcu_2_shp support them. The mcu_2_spdif transmit
-> script rejects the three-byte descriptor command used for S20_3LE,
-> so playback can underrun and trigger cyclic DMA channel restarts.
->
-> Exclude S20_3LE during PCM format negotiation for S/PDIF cards.
-> This does not affect eDMA-backed S/PDIF, whose CPU DAI already
-> limits playback to S24_LE. The eDMA driver does not advertise
-> three-byte transfer widths.
->
-> Fixes: fa7d8ea56c58 ("ASoC: fsl-asoc-card: exclude S20_3LE format for WM8=
-960/WM8962 + SAI")
-> Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+Match on the codec subsystem ID only. It uniquely identifies this
+machine, so a separate SND_PCI_QUIRK() entry for the PCI SSID is
+not needed.
 
-[Severity: Low]
-Does the Fixes tag cite the right commit?  Commit fa7d8ea56c58 ("ASoC:
-fsl-asoc-card: exclude S20_3LE format for WM8960/WM8962 + SAI") only
-added exclude_format for SAI with WM8960/WM8962 and did not introduce
-the S/PDIF failure.
+Tested on the machine: both amplifiers are instantiated and
+speaker playback works.
 
-The issue was introduced when 288109387bec ("dmaengine: imx-sdma:
-Support 24bit/3bytes for sg mode") exposed 3-byte bus widths globally on
-SDMA, or 6d174cc4f224 ("ASoC: fsl-asoc-card: merge spdif support from
-imx-spdif.c") if scoped to fsl-asoc-card.
+Signed-off-by: Tao Xiao <guanlan@awinic.com>
+---
+Changes in v2:
+- Match on the codec subsystem ID 0x380a instead of the PCI SSID
+  0x3814 and drop the redundant SND_PCI_QUIRK() entry (Marco Giunta).
+- Place the quirk at its sorted position in alc269_fixup_tbl.
+- Retitle to 'ALSA: hda/realtek: enable AW88399 on Lenovo Hudson'.
 
-> diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-> index e0153dbc0b17d..93f8f7c49688e 100644
-> --- a/sound/soc/fsl/fsl-asoc-card.c
-> +++ b/sound/soc/fsl/fsl-asoc-card.c
-> @@ -598,6 +598,8 @@ static int fsl_asoc_card_spdif_init(struct device_nod=
-e *codec_np[],
->  		return -EINVAL;
->  	}
-> =20
-> +	priv->exclude_format =3D priv->pdata->exclude_format;
-> +
->  	priv->dai_link[0].playback_only =3D true;
->  	priv->dai_link[0].capture_only =3D true;
+ sound/hda/codecs/realtek/alc269.c          | 1 +
+ sound/hda/codecs/side-codecs/aw88399_hda.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-[Severity: Medium]
-Should this 3-byte transfer limitation be handled in imx-sdma or
-fsl_spdif instead of the machine driver?
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2cc76b251dea..b734bc7dfb98 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8585,6 +8585,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x3801, "Lenovo Yoga9 14IAP7", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
+ 	HDA_CODEC_QUIRK(0x17aa, 0x3802, "DuetITL 2021", ALC287_FIXUP_YOGA7_14ITL_SPEAKERS),
+ 	SND_PCI_QUIRK(0x17aa, 0x3802, "Lenovo Yoga Pro 9 14IRP8", ALC287_FIXUP_TAS2781_I2C),
++	HDA_CODEC_QUIRK(0x17aa, 0x380a, "Lenovo Hudson", ALC287_FIXUP_LENOVO_LEGION_AW88399),
+ 	SND_PCI_QUIRK(0x17aa, 0x380b, "Lenovo Yoga Slim 9 14ILL10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
+ 	/* Yoga Pro 9 16IMH9 and Legion 7 16ITHG6 share PCI SSID 17aa:3811
+ 	 * with Legion S7 15IMH05; use codec SSID to distinguish them
+diff --git a/sound/hda/codecs/side-codecs/aw88399_hda.c b/sound/hda/codecs/side-codecs/aw88399_hda.c
+index 81ee8a3987fd..d5d4f727b5bf 100644
+--- a/sound/hda/codecs/side-codecs/aw88399_hda.c
++++ b/sound/hda/codecs/side-codecs/aw88399_hda.c
+@@ -178,6 +178,7 @@ static const struct aw88399_prop_model aw88399_prop_model_table[] = {
+ 	{ "17AA3937", aw88399_swap_channels },
+ 	{ "17AA3938", aw88399_swap_channels },
+ 	{ "17AA3939", aw88399_swap_channels },
++	{ "17AA380A", aw88399_swap_channels },
+ 	{ }
+ };
+ 
 
-Because the mcu_2_spdif script limitation is independent of the machine
-driver, excluding S20_3LE only in fsl-asoc-card leaves playback
-underrunning when fsl_spdif is paired with another machine driver such
-as simple-audio-card.
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+-- 
+2.34.1
 
-Clearing BIT(DMA_SLAVE_BUSWIDTH_3_BYTES) for IMX_DMATYPE_SPDIF in an
-imx-sdma device_caps() callback would let
-snd_dmaengine_pcm_refine_runtime_hwparams() filter out S20_3LE for all
-machine drivers automatically.
-
-> @@ -853,6 +855,7 @@ static const struct fsl_asoc_card_pdata fsl_asoc_wm89=
-04_pdata =3D {
->  static const struct fsl_asoc_card_pdata fsl_asoc_spdif_pdata =3D {
->  	.codec_dai_name =3D "spdif",
->  	.dai_fmt        =3D DAI_FMT_BASE,
-> +	.exclude_format =3D SNDRV_PCM_FMTBIT_S20_3LE,
->  	.probe_init     =3D fsl_asoc_card_spdif_init,
->  };
-
-[Severity: Low]
-The kernel-doc comment on struct fsl_asoc_card_pdata still describes
-@exclude_format as "(for SAI + WM8960/WM8962)", which is now stale with
-fsl_asoc_spdif_pdata using it for S/PDIF as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218103217.3394=
-647-1-shengjiu.wang@oss.nxp.com?part=3D1
