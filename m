@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585167;
-	b=pb851XBDqq2WxoHTlMbwH5diy9zjuyQmRq8uAT6xeHqCsZLojgM+7AXYHKP1ZU+VaSWr
-	 6rBJbI/Nrq+dOu23HqZCcWZNLId9ODAOdfkgURPBH5ABLX9i6qMmtPjUb9mN70MWCwtwq
-	 N5l4wNK5VXLyToLLkNlMlHIqnoKtX0wdmn6d9dflFUrtmx7nOM7fQhdnh0Eq2pp02uWpK
-	 nItjLNtG6meO5xufOg6MYzGwjk8f0CI6qLPpN6nUh16eRQ1oor33ECCZ2EBUz7ItEFU/A
-	 nwzsC2YYPAlOpKE7WLivlvbXGVtISzGskfgG0Yy9h672NSf1OoGtlg3CZwRW4rs9k9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585167;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
-	b=OeLovY/1ENH5duw8iNG8FEnAkmSeDgtvGR97qaP0Zw6Q9tyC1yZBkc/hR7H+fKjFLY0N
-	 GgPsf4A0nOCqk3RC0KwhZe7yMvKLXUKylDxY+9M7RE4SN9+Ya2ZGkePA1Qk/zlpSsbTQO
-	 sSQMxivmxgLFW59xdYW3LqVdnIXGqKuk0JQT4zwzF0UnH3npmrNNfgqYbRm0ALfL9rjay
-	 I2KScF1YuCFZ5O9fBPvFJC+tZRFI3kuvFfFxdOA6th4KaU4W+c8nbn2OVa6aMKz7ENNWP
-	 3vcpr1q1Qi+h7e/VOubDx+7tmND8yXKTjDoKeOLucbU0lKy/z7o7sOLs/+WJZ8iBphQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Ti/hpu0j";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011016.outbound.protection.outlook.com [40.107.208.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.40
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797585956;
+	b=L0+wISlx7PfK87RGBtygNsbiSWvCXLTVsQ3tibywBMznXjBZ1DsVCSVcOmTXdnOfF8nG
+	 a+3amc1o3KYI7Qxs+aluf5lHdJC7lr4W8A+8JCkM5gnRMOdbIX1TWlYjEtbqYKjTFtNF2
+	 1AbwhHDPW5faT7LkJEtBAOT++CQD6szIsz8sjMtLZrHOR1OYMP/JANsb0JLZ+5L5aDysm
+	 +z7O+8HFHTvv2Sa/P72e9IYT8nnkHhIcyt6m6X54eF3/EABneM9lQJMP6Y2KXk53vmmD3
+	 Jbb49mKGye4SUtBQ056zRTSkd7OYnurFwM2S0PrrucoQAtgFbJsOAQEkUUDyC1jmmbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585956;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pI2Ae50jRzUmjt6xIolS1PW51fVI9gLWij+uuMLw2q4=;
+	b=sfn7GxbOYvsao+OJr5Sf8iGsy6iy1Br3xTgTdJz9MXWjNygG03bYhfRxcq6MqWjWdCAn
+	 kE5W3+fGFdm+rfJtR3hTE5nTpH8vGjIpiroZYD6mejRro4pd0RhcAdezGDAaGTd0KYNmu
+	 57Kkra5woVWR0u2I1YjBTPjHZ/YthWVMP/3/KWc/0ONmNH71lzxm7e6Tlx0Rr2/Oa6G/p
+	 0LK8jQgxGQYi42D+yO892M7ab8DTLbVJuLQP7qtJjcgdqoV9Bs3+KYrTX4QnHv+WFJBkW
+	 KaM/obucV3MD9FZ6kmvUScIZIieYIxxLJtC33L3MsW2nKh5F+A4yCx1MvI/iHh38MGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AVLRFVmq;
+	arc=none smtp.remote-ip=91.218.175.40
+Received: from mta0.migadu.com (out-40.mta0.migadu.com [91.218.175.40])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334AD606A32E;
-	Fri, 18 Dec 2026 09:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334AD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35A7606A32D
+	for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 09:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35A7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ti/hpu0j
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Uu1lrKqeUNSnXSSrP+oZpZq5b7rbLEd/St3QzifI14VmJn6p59Ygr9llYCyXxGsUBKABlUG4ariBsOXfF1Sof5SQjMXUVJindPiOzLoW3LkXbc+OxZnAuC0laKIt7DaE8TRT31sEqNNPzEFJ/BNueVyas8LmpHGQSr8bQ8A6l0oBuWEUUJskCVmZAWw6APLgc7WdmKw8gbMXoD7HZx3qI9cDmV60RFsrwK/YkrKrcBIvY81ovPOPH6KzHLfJ85JvOX11Cb7m/YbfZgBioGtdNNRKTGf8W4AE4sURFkZjP4aCgP/Ose534hqHldL2paLBhsyiDMRc4hFrYWpxZv4TRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
- b=hwJLqSZ94QTow7WDULPy0TRiFqzZTNHMRw4IHPN+i0WaJOSPr0Zh2bdoSx7SgOO8xBJb2T3ECswbJQRtOhDee+qYT1XG8GwS2dNMqmFSbpE4J6JOwTW8KuadZJzVpYi3OdkGIQnrI7XP9v9aYpsUTbBeZNzPN01/no7wGipvmjDJXAnucEGabm1l/zsVBz87RtBhqOaiG8/fksQoKnrRGHbYOb/6zrwcxvaSyI4Eu9rom/PM1hGRIhlihB3cwIC2DnKUj8qZ58xsaYJJ9RIOxdKpFGff9WmU/9umt1SleY+YkvOHxnJhqtJFyuvuZnHNiZMSIb35OSlPxEuc9dUU0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
- b=Ti/hpu0jCnus+xx8bNdOay9kD0dwRWcR99ootMRPXG+8+Be9HSz4cjWTFhoulO/ABPhLDazoQs/MrXgm7YKog57o/WM24J8/xFWJXr996nhYlWkhJoedwG+hRjXlbhYNIFvE8PnIH3sy9BwtbVsxn/KJCxzVTsZqWqnRFKfCskM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by SA3PR12MB368938.namprd12.prod.outlook.com (2603:10b6:806:531::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 09:12:45 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 09:12:44 +0000
-Message-ID: <16873da1-b83d-41a1-b7da-5d1602142b88@amd.com>
-Date: Fri, 18 Dec 2026 14:41:09 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] ASoC: amd: add RT721 SoundWire support
-To: sravisar@amd.com, broonie@kernel.org
-Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, yung-chuan.liao@linux.intel.com,
- Basavaraj.Hiregoudar@amd.com, Sunil-kumar.Dommati@amd.com,
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
- Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- sound-open-firmware@alsa-project.org
-References: <20261218083903.776845-1-sravisar@amd.com>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <20261218083903.776845-1-sravisar@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0294.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:221::18) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AVLRFVmq
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GkAQWcBimpfEIvriUnONqdmiWI/cOdcYoNSrHlL+mOU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797585952; v=1; x=1798190752;
+ b=AVLRFVmq1CB+myBRO0WkFtlIN45+1zxHxz3T0n+quS5AMjlBU25GthjkZ7e5r0OxTZ0H46jn
+ kgurpyb1JOBMvlFNP6X/TFTdcMmEtTa77J2+X9aYHsvO4q2POhQkMFi9Tz83UZf0nA3K8MykPG7
+ PgzK2p8aW6AHSJlF1ABJfl5o=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a09ab2029b6b23cd;
+	Fri, 18 Dec 2026 09:25:52 +0000
+X-Mizu-Trace-ID: a09ab2029b6b23cd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
+Date: Fri, 18 Dec 2026 10:24:59 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,94 +58,145 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SA3PR12MB368938:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8997203f-b9d9-4c68-61a3-08df5ce71389
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|56012099006|11063799006|18002099003|22082099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	hOOgblPm8AVaaRaveMYQiD6xwrRmRyYLPL1WfFXZP8+FS5bPB7vMehjyZoGUq4YK7IN6F+7DWmrFAaj0xg/7DdecUAUOjQSJCslOYH/6MQdyN1slhCio0GwdpUlXYj95Vv0yH00MYleNU/VNNnr1dXNrcUvkMMGu/lBkan5Erk95xZ27sII1R63tVOOYiadNuOm12ibZDg+tfUydWZ2HcZDgRgRHQz/czYIxD+yZWi+NKibwrlD5Hj02RjYJ/b1Zpohj2OzgrjSM6Ya4t9nhARNZlymPMOHVUMmWPkAjBLzwui5hLQa5zDh2ktdPZh9VM63ZGkhyRaYRucaY8MAbEe3Qq2LI5zvC5CuwMdkPSNbaetS9+3Z9R8C/7VqPVGvvAgyPxL1Q339wxjGYE5bRg7/JyxGynQbdJ44w+QTZoXt6mKM4cBCvDVqSNu+LXT7IXIQBgpGeUf5ppX+fU9JyM1RwGK6w6oUy93qOpmNVw3m6wXDD+Ney9BBGuCvBSxNnJLH+BWuQ25Ze/5XMwcILhtbYoqdE92vgcnGjbc9xDu3ckmMlateY8wS2E7+bJUoZhWSHn1at577R7nnzYZwrXLMOqAmhlZYCLoX/H1tnr7j8ubhZw0JaUJtZVQZSQ7Ajw4qW+txv0RxdNjiGQIY81TSJKFokRysiyKXFx+okJ70=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(56012099006)(11063799006)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OVF2ejdrVlkxdDIrRmJ5VUcxR0V2L3JLbWt6V2Q3OHdSYXNwZjFKRjFJMjla?=
- =?utf-8?B?OEZYN2lGVkpWNlNOZzZzWCtFV3IwcmdJai9ab2xrZW9GRFJKTjNncFkvYjNs?=
- =?utf-8?B?dS9ObTZvRFdvRHZGM1JKUk5YZi9BY3BqcGdRNXZFbnU4ZDdsT1lIS3JTaHM5?=
- =?utf-8?B?ZEc3MnVwUzU4MTBSdWNoaC9tYm5yT3pKb3BaV1E3dnRKVnJQSjNEZGFpd3Fy?=
- =?utf-8?B?V3hOeXFKR09kZndWRUJnUVpqRUFFN2xZRDkxRU9Lak91YWtJRkFPcTZ2MEdM?=
- =?utf-8?B?YllqMCtKWHFhaytqT3ZMbWIxOUwrZE5va1JIRUJuLzd0bkhMVVZiMGxQak1a?=
- =?utf-8?B?OHQwa1E0NkZNTEN0YU0yZ09WU3ZySEtTVWpzcGhNcEVBT1B6bExuN3hQQ2lu?=
- =?utf-8?B?UFFTQ3F4eHE2ZFpTd1UvQlc1TGhwakE4ajF0NTFlZGN0VlNkbXdvUmJUT3VF?=
- =?utf-8?B?TW15b1ZBa09HUlJNWDgwNWZLV2VwdTRZZTE0eDJnbjZtcGkxWWZFVVpiMGw2?=
- =?utf-8?B?VTBBU1BxbHBEa28zcVNyUWNRSFM0dUJHSlFIbVFpR0Fid3ZvdDJ1UWdwN0R0?=
- =?utf-8?B?anJoQU1SZjdaUFBTTnFLTWFqMnRkS1AyWkxOVU9iWS9xbWZkd29SZ0hQU1Zs?=
- =?utf-8?B?aW9DRGVLMERVSTYxQUNyY1NNdFVINjhiQjV3RzFjQTFpYVVmWTFSS3k0RXZG?=
- =?utf-8?B?MVVPbnF2aUFzSE9TdUZlTFJUZUczMURLVGh2NEJjeFFkOHVoZmRrOHdta2Er?=
- =?utf-8?B?YUlBQW5yaHZaVWI1VEFqdDhUWmNnYWdYSlFJSWFYMHBYSm84bGJtU0dkb3NU?=
- =?utf-8?B?dWVFZ0NhWjFOK2xPSXl4cmtUZzNLUEVnR1lvOTBUN0NUWWU1a1VmUjYzcUpB?=
- =?utf-8?B?TUtscE8rRnBwR0p0QncvM0d2RTRraVNMeVg3ZUtsc3N3bVBZY1dSbU1aUVor?=
- =?utf-8?B?MzViMmdCaEFQSXlyNnJqU3UrWHE3QTFZSzFtNzB6NmRrUDVZaXErdXlBMXpz?=
- =?utf-8?B?YS9YRmEzKzlvcVJvYTRNdG4wYjRWOG5IMmhqYkVrS0REWnExejZYdnozUnZ5?=
- =?utf-8?B?d0ZUOGVYQjN5M015eVNRZEhFMGxMeEdrNitGRW5IZDJCUnBmWDlMMXVPY1c4?=
- =?utf-8?B?b2FCQ0RpcWhvWkJ5VXpBVGwraXA2emFLbTRDa1RHeE81OXc2elM0dHhoMUpH?=
- =?utf-8?B?WmRtejdwQ09OTHYyVmdaNlJuWFhIbW54ZklBWjBhSDNoY01meTJ0NFFWZWJm?=
- =?utf-8?B?bldNaEpQTDBQbTVpSVk5cjRvWm5xcm5UT3JPaDRxNXR1b0NSR0xNdlV4RVRE?=
- =?utf-8?B?ZHd6SlAvblluN3QyckNoWXpTZVd5RHdGalF0S0V5aEJUSFRKSiswRW9NMWRX?=
- =?utf-8?B?ci84dFExbjNyMTUwNEhVRUxHaVJSY3JGZndyYXc2RUNPSlljajNIUCtEalN2?=
- =?utf-8?B?TXpSc3lDenI3VTFEVjk1UjdCZDdDcWd3Q1JnYTJJRnZRb1pLcTVNc0Z6cHFI?=
- =?utf-8?B?dDBNVE9scFI0aU54QTl0c0Rjc040L09sY2k4NDlwZmpyMTAvTkFRUTZ6VXhK?=
- =?utf-8?B?Z0V3K04ySytYbUpoTW5RLyt1Z1JBQ09vVkxhMEhXekF2blkwR29LL3ZER2c2?=
- =?utf-8?B?MEZPeHBnbCtnREpuaExMeWtPYzZIOGpUUkVvZHhPRi9udU5tZnQxOUs0UkJZ?=
- =?utf-8?B?QmZpQUM0L2djTWc1c0FSNmdhckw3QTZiZ0UxQmk4VEVVemUzd04rZzNYaXZs?=
- =?utf-8?B?S2twaXV3WVRSaUxFRTVva3dEMUdLRjU5bG5LaGV0cDJTWG11M2JacWYveDlP?=
- =?utf-8?B?T1NGbFpLK1ZmNGZ5Q2JzcU4yTGpqUDN6VVdud1BobUxlNkxqYmM4MmxCNWVa?=
- =?utf-8?B?eGdjMjdOV0VXejV2QUlEMU11T2g5RmFmYkVORHoxeXIxU0tubTNhbU5BTU5t?=
- =?utf-8?B?b2Q0VUp2aFViUlorVWJ4d1k5VzAwdjJsb1JIZ2JtMDFUZHFzdTlpR0ZPdFpx?=
- =?utf-8?B?R1FEU2krVHkxZDl3MnJKRUN5emVDaVFuVzhqN0dEbEtIa3Irb1QrbmxxaVNR?=
- =?utf-8?B?Z1Y4RitxMExUSHJOa2VJdy9jbGVsSGJXYnd2aEZ6cy9zWDJIVU05M3Y1bmZP?=
- =?utf-8?B?dWNYSGNzaWRPZEFGLyswWlJxYW1zRWVTQ1VteWRRMC8waXQrTjlWZ2ZxZW9C?=
- =?utf-8?B?RDRubEhSN3lTNjcwV0RSSjd0N3lkT096UFQ5RFJ1a1prLzZzU2JCWGV6MWVQ?=
- =?utf-8?B?bDdIQ3ljSlFxMEZKbkhOY0xpeGppRFhzN01lbnBmUHlCdFc1YzAxeXFybVNK?=
- =?utf-8?B?MTNxbHZMVklWY2hsOEoyclhzWUMvYWtuN3VnL3FaMEd0SCsxb2NuQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8997203f-b9d9-4c68-61a3-08df5ce71389
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:12:44.8108
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1BAfxNAQuFe14+94E5jE2LpdkRKO3z85guaHcuylmmh7X1FzYp5HJQvOZAHfS/xydGVniMolQknybVI6qj1jPA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB368938
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+ hwidth for skipped block offset
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
+ "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
+Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
+ "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
+ "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
+ "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>,
+ "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+ <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
+ <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
+ <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
+ <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On 12/18/26 10:07, Mukunda,Vijendar wrote:
+> 
+> 
+> On 12/18/26 08:50, Liao, Bard wrote:
+>>
+>>> -----Original Message-----
+>>> From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+>>> Sent: Friday, December 18, 2026 6:53 AM
+>>> To: Mukunda,Vijendar <vijendar.mukunda@amd.com>; vkoul@kernel.org;
+>>> yung-chuan.liao@linux.intel.com
+>>> Cc: Sunil-kumar.Dommati@amd.com; venkataprasad.potturu@amd.com;
+>>> Syed.SabaKareem@amd.com; Mario.Limonciello@amd.com;
+>>> Poojitha.N@amd.com; Harsora, Deep <deep.harsora@dell.com>;
+>>> Richard.Gong@amd.com; linux-sound@vger.kernel.org; linux-
+>>> kernel@vger.kernel.org
+>>> Subject: Re: [PATCH v3 08/11] soundwire:
+>>> generic_bandwidth_allocation: fix
+>>> hwidth for skipped block offset
+>>>
+>>>
+>>>>>> The hwidth computation in sdw_compute_group_params() used bare
+>>>>>> payload_bw when calculating the horizontal columns required for a
+>>>>>> stream group. The generic transport programming starts payload block
+>>>>>> offsets from block_offset 1, so offset 0 is skipped. Without
+>>>>>> accounting for that skipped offset, some frame configurations can
+>>>>>> program an hstart/hstop payload window that is too narrow.
+>>>>>>
+>>>>>> Introduce sdw_compute_hwidth() which adds 1 to payload_bw before
+>>>>>> the ceiling division to account for the skipped slot. Also skip
+>>>>>> groups with zero payload_bw before calling sdw_compute_hwidth(),
+>>>>>> and skip groups with a resulting hwidth of 0 to avoid emitting
+>>>>>> an invalid hstart/hstop range.
+>>>>>>
+>>>>>> Fixes: 9026118f20e2 ("soundwire: Add generic bandwidth allocation
+>>>>>> algorithm")
+>>>>>> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
+>>>>>> Tested-by: Deep Harsora <deep.harsora@dell.com>
+>>>>>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>>>>> Why is a fix to a non-AMD generic algorithm hidden as patch 8 in this
+>>>>> series? This should be pushed first as a separate fix, no?
+>>>>> At the very least Intel folks should test this...
+>>>> The fix was kept in this series to avoid a merge ordering risk.
+>>>> If posted separately it could be delayed pending Intel review
+>>>> while the AMD ACP7B/7E/7F patches land first; since the AMD
+>>>> bandwidth allocation path depends on this fix for correct
+>>>> hstart/hstop programming, that would leave AMD in a broken state.
+>>>> Bard Liao is already Cc'd for Intel visibility and testing.
+>>>>
+>>>> The concern about placement is noted — we can move it to patch 1
+>>>> of the series to make it more prominent for non-AMD reviewers.
+>>>> If the maintainer prefers to take it as a standalone fix and can
+>>>> ensure it lands before the AMD patches, we are happy to split it
+>>>> out instead.
+>>> Bard, can you please take a look?
+>>>
+>>> It'd also help if there was a more detailed description of broken
+>>> configurations. Wondering if this comes from the use of 12 MHz which
+>>> results in odd frame shapes?
+> The root cause is the 64-row frame geometry used by the 49.152 MHz
+> clock family. The boundary condition (sel_col x payload_bw exactly
+> divisible by full_bw) is met at standard sample rates and common
+> channel/bit-depth combinations, making the fix necessary for correct
+> operation on AMD ACP7B/7E/7F hardware.
+>> My guess is that the 64-row frame shapes added in patch 10 could also
+>> hit this. For example, with 24.576 MHz and a 64x8 frame, a 48 kHz
+>> sample interval is 512 bits, so one column gives exactly 64 bits per
+>> sample interval. A 2ch 32-bit stream has payload_bw = 64, so the
+>> current code computes hwidth = 1, but since the payload starts at
+>> block offset 1, it needs offsets 1..64, one bit more than the window.
+> Exactly. The failure is observed on AMD ACP7B/7E/7F with fixed
+> 64-row frame shapes across the 49.152 MHz clock family. For each
+> supported bus clock frequency the dr_freq and frame shape are:
+> 
+>   12.288 MHz bus -> dr_freq 24.576 MHz, frame 64x8
+>    6.144 MHz bus -> dr_freq 12.288 MHz, frame 64x4
+>    3.072 MHz bus -> dr_freq  6.144 MHz, frame 64x2
+> 
+> For a 2ch 16-bit stream at 96 kHz (payload_bw = 32 bits/sample),
+> all three configurations hit the same boundary:
+> 
+>   12.288 MHz bus (dr=24.576 MHz), 64x8:
+>     full_bw = 24,576,000 / 96,000 = 256; bits/col = 256/8 = 32
+>     old: hwidth = ceil(8x32/256) = ceil(1.0) = 1
+>          1 col spans slots 0..31; payload at BO=1..32 overshoots
+>          by one slot -> audio corruption
+>     fix: hwidth = ceil(8x33/256) = ceil(1.03) = 2  OK
+> 
+>   6.144 MHz bus (dr=12.288 MHz), 64x4:
+>     full_bw = 12,288,000 / 96,000 = 128; bits/col = 128/4 = 32
+>     old: hwidth = ceil(4x32/128) = ceil(1.0) = 1  -> same failure
+>     fix: hwidth = ceil(4x33/128) = ceil(1.03) = 2  OK
+> 
+>   3.072 MHz bus (dr=6.144 MHz), 64x2:
+>     full_bw = 6,144,000 / 96,000 = 64; bits/col = 64/2 = 32
+>     old: hwidth = ceil(2x32/64) = ceil(1.0) = 1  -> same failure
+>     fix: hwidth = ceil(2x33/64) = ceil(1.03) = 2  OK
+> 
+> In all three cases bits_per_col = payload_bw = 32 exactly, so the
+> old formula lands on an exact integer boundary: 1 column provides
+> slots 0..31, but the payload at BO=1..32 requires slot 32, which
+> falls outside the window.
+Humm, I don't quite get why the offset would be set to 1 by default. In
+all my simulations I only used a non-zero offset to deal with specific
+channel mappings or corner cases with streams having different
+bandwidths. An offset of one was only used for PDM, never for PCM.
 
+For 50 rows 24 bit data the assumption was that we'd use one column and
+have two unused row48 and row49. If we use an offset of 1, then we'd
+have an empty row0 and an empty row49, that doesn't sound right. Bard,
+can you check what the hstart/hstop/offset are for typical uses?
 
-On 12/18/26 14:08, sravisar@amd.com wrote:
-> From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
->
-> This series adds RT721 SDCA codec support for AMD ACP SoundWire
-> machine drivers.
->
-> Patch 1 adds an ACP6.3 machine entry for platforms with a single RT721
-> codec on SoundWire link 0.
-> Patch 2 selects the RT721 codec driver for the SOF SoundWire machine.
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-> Changes since v1:
-> - Patch 1: select the RT721 codec driver for the legacy SoundWire
->    machine driver so it is built.
-> - Add patch 2 to select the RT721 codec driver for the SOF SoundWire
->    machine driver.
->
-> Siva Subramanian Ravi Saravanan (2):
->    ASoC: amd: acp63: add RT721 SoundWire machine
->    ASoC: amd: acp: select RT721 SDCA codec for SOF SoundWire machine
->
->   sound/soc/amd/acp/Kconfig                |  2 ++
->   sound/soc/amd/acp/amd-acp63-acpi-match.c | 44 ++++++++++++++++++++++++
->   2 files changed, 46 insertions(+)
->
+Wondering if it's an off-by-one error we never detected?
+
 
