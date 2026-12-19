@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656178;
-	b=hBRf78CimqgTNA/FBtvVNt0q7b6/DsKejTw/QIk49k6hs1dG9J1yzVjpwzaO7LR3Sszm
-	 Md5gOdVOGtmUaqNbgWC/EYRkhBwqpx59T8Ssg1EBfyQ7aopOfy6fJ0ZlHk0/+zyTBljqz
-	 AXfSF9mHDYqEqq+xbEVb3wXKJeHO9H3braghJQ3RdKM/Yb3ZTuUI+m0WFUYJWRQ9X8Vv9
-	 iqjOWLH1+l+qTRoK89Nhlrr77CNKhnnsashT+PzrKRQXiLqewexEyVBgLJS9wlOY+t2d5
-	 GDXIxkKUVlzUTjUguh9N/Jvg02AZaDv2DPPM9mdoO1vkyzHF0E8yE7lp36vWqNpxyUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656178;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LkbslrcuimXUZu58kr/nwdDAhYy/vaujALT+ReeO6tk=;
-	b=azJ7jcdTE/iRNIlWDJq5ZEw3imfkIlC9f8rFSOj6oosJo1M3upAi5tw+aff5d2Psg4NN
-	 T9nBuOK5SL04FWLf3LLlHd5XNojBPq2wGAYXQ8W8Mq07Gu/SSiYEGs+5kJ8QRNwjrFv08
-	 19vZHB9OPm3pblxg8omSQUp2PvshBIzt2LgA5fYif+Q1k+kkpif2uP6MeGrtFmYbHHm/Z
-	 fcvFM5XPGI6zBQlkOr3TUlvzqd9URfNyhWpVVgPk5OLWoftMqYUUGqgDk76KQG+Fd19/k
-	 VC+qbCDtyiJ/usNWDHOxMquYwiNxE7VxCqlaKMdvOTyU8uF6OC0JVXq9NdU964Rxv2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49CA2606A32D;
-	Sat, 19 Dec 2026 04:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CA2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkhmDiZrDsglAA--.40172S2;
-	Sat, 19 Dec 2026 12:56:06 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wAXEZljDiZrYUwOAA--.31934S2;
-	Sat, 19 Dec 2026 12:56:05 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: briannorris@chromium.org,
-	srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Cc: linux-pm@vger.kernel.org,
-	rafael@kernel.org,
-	ulfh@kernel.org,
-	dianders@chromium.org,
-	Quan Sun <m202672221@hust.edu.cn>,
-	stable@vger.kernel.org,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Sat, 19 Dec 2026 12:56:02 +0800
-Message-ID: <20261219045602.2833991-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797664278;
+	b=OX0FCmAR/qrZozMAeWk9Azm1OeLJjK8VR/yaYUIpqSrmIlBarPX9rH2U50a8ypp9pqTK
+	 Z9Gl8UD4T265bsaZTY1wLKJOKAlcQJ6yv3S3J/2M4Vr489jqJu9VlIVv6J2ZIAfZjcE/7
+	 2khUhj0tu/4Oz7KIkRcBUinT1Kz9jwgDOrfT51Vs6fV+LRuKAsy4CEmxDSPiSZN/fk6NV
+	 KfSn14ouQTuN/WdUof7VK7PgPnnxxb09THtxmKGn18SQK1YV+ley2qpFrY0NqDe/dk2ls
+	 9v1KWJ2FgyZhrIAyW1p3lK/ad1ox+f6298Dp4cffMN37b8BVJXMKHNvyWYBYq6EZBLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
+	b=olOTIey53LvOIYZPwMQjqVT0krNueOewrP6NDq+mJAoSZwo+zwPzm9WdKl1SCJfv2XgO
+	 YN2rcu3gAXv5NS1PmfPi5xv3XEpVDM0XS8EY0cRnqM/30R52QN7vhajS8jDJOjdiabfZy
+	 KeJsBIM2fa+YOB5yfu5Dqf2OmPk1lAZIGjFU2WOukMKvKDQCDMya20S/71CcuSNpUsvDN
+	 fsFy3PNUccu7jZuC/Fx6UDIhpsA5Q6l0+T+xuWC/XOy1VMoK9Fhxb0uR+br251qL/dviW
+	 +j1PridgyaX/YxGl82AfVy9ZK9D/bej3CjSeSxJYMSIfi/pNfxI8zNB15tOJQkL4Glg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdEqYemW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16A9606A32D
+	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 07:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16A9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdEqYemW
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3411489a12.1
+        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 23:11:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797664276; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A6XZRLK5dU2OTzK3+Ug7daJ/zbw+Ra+ZPd3n6bQeZUE5KiNjANEyTDH01VQ/ZRrfcp
+         FGNP4ObObJHMRtkjRhHy45SMBrm/drdhoS/FQm1Kl5RjcfvUhRVsVDe3kuykY8KuIT93
+         oHCnFcLvBGy4CQJVN4umf2SKdV4eDkUPX8qtNCX3LHEK6PSjnuq0XrB8E3DKXL56Dm+z
+         8bymScWEZ1BU0oDT+diVePmF2XGfHk+m6H0ezYAXbNHcI/uEsxHw7SbPBpjugeuqdCF4
+         azqM2MYhU65WlE4G9/1T+OY0lr+3CgLhd2OSyAbR28JOo7GeNy6B0fTBCNtqAAMdIo5K
+         yLMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
+        fh=UL6U0euCtuBgjR+VaRz2qu5J8ArQQQLmgFoLPIbHTOA=;
+        b=kN68Jb8izOe1UTVqEAlVpmLuz7i3S+2dCoeqd9GO4bhEMGF2d4tTg+h/b+hodFcBNA
+         txf5tZt/9rGC4EXuRb4UHp3kRmUg74/jW9SI4BInk47wvROar4e6AKJJgUtS8Wr06S72
+         rLJIfDU+FPyYsQzKPQ9qjrNtBmTMVj3Yr3qolAe/tHDVj7jeFAus0kKUqR+lLEZxTMOj
+         SI1I2RB6zlXfA9AjqWvA6kTWc4i+u9nNvdGYvHGPtmT0k0tCH7v+5RTqWqvYTmgZ3IfT
+         4E1LpvK+2b3fsYaAiKsGdDLCuJsJG8OoKXemXAjWwFX9Io+lgOvKOh2XukWMqWFxhQ9L
+         2/SA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797664276; x=1798269076; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
+        b=YdEqYemWwk4HpgRLnS8AHxOiKHWHqLoORLDLW7BScluAFq+giUaoOdV+JIS8hFitRM
+         zeRE5pIe4H7rUmboAsQHCalghdlWcHt9d5IBQIj5ASFeHmok1e80/Xt+4Uh+YyHh0hhm
+         +svi4y02V7oU8iR2Odiyh/H3R3LfXJjceAl7dRQBoHhxDBhg/+uV4JIFi/SNoEopgNxL
+         2SpuNIT4KRHEC6/2LdsM/J1qKQ+czW6XSHfAUi7fKX68BSSOV6gzr+68+0YFSauJN1q0
+         JXZvmNGBZmQp8UDcdvPUkR7ud9HWCDEUTOFWN7bxt7UC8A69gPPy4J9Az4fSUrn1O0T6
+         RRuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797664276; x=1798269076;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
+        b=uMg/MnGJqXM9QLSFp5MHnvoFGcTEZn76tGOzejEEOkjhdeeGVt4sGF75DoictYYhJL
+         CQQ25wa/BpIQWYL1YRhJIncmyrIaO2vgbQSZDnMSWawMHp0yvxrYoC+0m7QqJCzJHFIZ
+         6LGZDyqwIUlx39S7pCKGitnJ38tHUBKEmkkrOLSRL1bGS72QDO1jWhPVkZtQ9GWq3kfd
+         ofw9gq5GwRiQ+ofomdmioSt6OD6LSA0/E2kmnIasWd3ccIKwH4UvA5b/oRBLeI78/xyM
+         yT83I89xstJoTUSwvxzCLQzCEH4oskZJeF5uXEpdBRoZblAI3dtBM9q3ZYDFzoxxBHdS
+         7MiQ==
+X-Gm-Message-State: AB4q+uF7HRqF6ThYFpEgoTepUmtpjW2tvB9rUXXHigsv96vUC8Am6GM0
+	oUT4jvg6aJGA3y/LhLYzq3rEsM3919hZb+IEiZ9gistLy9CAsPgjaIWYz+7EtBbFmukAh1RuHU9
+	C1UYerF7ke03HyDBeVcYhOjdNpJW+YoUb1aUydtKGcrjI
+X-Gm-Gg: AZFdTZdV0hDe98xGccd4Z9uxvEDDbWwF09qTzuNltReT5lS/TaUqGE7w4gNw4WaaF29
+	jnbbI6GEzEuh/1fa2uzZ7+teHIqI8ZgnYtD72DmNM+YJbLXtqgv4gCbJScnmMKTXOGXKsRARbl1
+	WBOvyDsczlAEZXYcBAbP4AMpGC6ZAu9ipN6eagWU+n+6q4aoJtEJr68a2F3cPEkZRqsIatmB0Ew
+	cJsHoCwFpavpn9b4B5hGxk+4+ziYTeBUgvkxOo2a7KL/4FEbdMWp5i28b+G+x93biwR80+Nom9w
+	RIG0zqx15jLBW3C1HKLVTLqIBOYve/GGSy7fALIztsRh/Qya6ZZ3mYd9c5eHgDT9F6wJ7mm6fS9
+	6SkcvJbkUKM/J5ggplOCbO2FFPIEyS7MKJMLOIOyTIZ4FZzn4hmQmZ/ZXbohfJEfVE5CskG8kn8
+	OxusSvwAg9kTLvAs1qzVgLJhJs7vhuQVugNyBy
+X-Received: by 2002:a05:6402:2101:b0:6b7:221c:beb with SMTP id
+ 4fb4d7f45d1cf-6ce5e5e9868mr310870a12.0.1797664275874; Fri, 18 Dec 2026
+ 23:11:15 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -62,89 +103,33 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmTkhmDiZrDsglAA--.40172S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1fWFWUAw45AryxtF1xuFg_yoW5JFWxpr
-	WkWFWktrZ7Xry8Ar4Dtw1DZF1Yk393KF43Aw1vka10vwn0yw10vFy5ZFyFvFsY9rW5WFnF
-	v3Wjqa4rCF15tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUAV
-	WUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
-	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI0_Gr
-	1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
-	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
-	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
-	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
-	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jTJPiUUUUU=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+References: <20261218225909.8647-1-realbloodik@gmail.com> <sashiko-outbox-278752@kernel.org>
+In-Reply-To: <sashiko-outbox-278752@kernel.org>
+From: =?UTF-8?B?0JPQtdC+0YDQs9GW0Lkg0K/QutC+0LLQtdC90LrQvg==?= <realbloodik@gmail.com>
+Date: Sat, 19 Dec 2026 09:11:04 +0200
+X-Gm-Features: Aa3M54oTW_nRa77dECQjCa6xQLLCGROFmqCbe7LnwsRv5WPQv_Kqx-XxuF5fViw
+Message-ID: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
+Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R G10
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, broonie@kernel.org, Vijendar.Mukunda@amd.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Brian Norris <briannorris@chromium.org>
+On Sat, Dec 19, 2026 at 01:06, sashiko-bot@kernel.org wrote:
+> Is this new entry in yc_acp_quirk_table[] redundant with the earlier
+> Hewlett-Packard HP 255R G10 entry?
 
-Unbinding an idle WSA884x can cause a NULL pointer dereference in
-regcache_cache_only(). The devm action registered by
-devm_pm_runtime_enable() can trigger runtime suspend when it turns
-off autosuspend. By then devres_release_all() has detached the devres
-entries, so dev_get_regmap() returns NULL even though the regmap is
-still alive.
+Yes, it is redundant. My machine reports DMI_BOARD_VENDOR
+"Hewlett-Packard" and DMI_PRODUCT_NAME "HP 255R 15.6 inch G10
+Notebook PC", so it already matches the existing entry from
+commit 00aef6b609bf ("ASoC: amd: yc: Add DMI entry for HP 255R G10
+laptop"). I tested on 7.0, which does not have that entry yet.
 
-A pending autosuspend can also run after the entries are detached
-but before the action disables runtime PM.
+Please drop this patch.
 
-Use the regmap saved in the driver data in both runtime PM callbacks.
-Probe creates the managed regmap before enabling runtime PM, so devres
-disables runtime PM before freeing the regmap. The driver core clears
-the driver data only after devres_release_all() returns.
+As that commit was merged without Cc: stable, it would be nice to
+have it backported: on 7.0 the internal DMIC of this laptop does
+not work without it.
 
-Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
-Cc: stable@vger.kernel.org
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
-Changes in v2:
-- Fix the WSA884x driver using Brian Norris's patch. Reordering the
-  PM core calls in v1 left a window for a pending autosuspend.
-- Update the Fixes tag to identify the managed PM conversion.
-
-v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
-
- sound/soc/codecs/wsa884x.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-index f58ce92c4..903ddd064 100644
---- a/sound/soc/codecs/wsa884x.c
-+++ b/sound/soc/codecs/wsa884x.c
-@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
- 
- static int wsa884x_runtime_suspend(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 
- 	regcache_cache_only(regmap, true);
- 	regcache_mark_dirty(regmap);
-@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
- 
- static int wsa884x_runtime_resume(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 	int ret;
- 
- 	regcache_cache_only(regmap, false);
-
-base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
--- 
-2.34.1
-
+Thanks,
+Heorhii
