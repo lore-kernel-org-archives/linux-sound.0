@@ -1,74 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797664779;
-	b=ILejiJwjAHlWyUiI5OysuDeDGahl02483TSDu6KTQDQhHI8KsbJUalZC4q+2kA0ka+su
-	 DqyugubzBgwSBWXqZomaNDHuJzwM9ds99OV08FTzuhsGJOaisHfXD84fYKLdP3BjogDwW
-	 VTN2ZLJVeczlC6/gIy8Ht0PzFoolrf3PBEDrd7S1Kc/UzAjfj1nOA+WFQDQdhDPQvu540
-	 SR1ELfhin6UyGPhxLABWw6kmPJsODJnVMPFUQgjvIdron9gqv6EEcJaTcjxJhznzRGi4k
-	 PwSRVwRWZtNmuJdGzhF3IOrSlMjgbXcrvJGIaNUwFH1Epd96Jz0yKEiJ9NK/7m0WMGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664779;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=0EHEa+Q1RZSK6FIl5gMPafQAttX0Rm+dOV2akl+pCAA=;
-	b=Mfo9wLTHKAGYduJQsFNmW0YvweHXQDCflxT16IoRLyT47iImCYVQg4AdyzUFqYlqDVta
-	 uK8tQug6mMG5sUkkwpd3MabLHO5KwzUiLt33B6tal7ULFM9VNMd7byy+ul8s7iILyW1u0
-	 IOR3eqy2t+7pLza5GJxoLr9Cu14EMDd7bUf/RYpu7+ncaxvPtQoIcKUY5a+GeL9SzFzd1
-	 L7tuheD7UBne7pMoIvKn7LxpWaR3Dzskr3dgzSzcJsLTEvWTUaQ/mCUX2MSJvntpUhlrl
-	 RE/87nE+k51q+Ise/CQ0oYsvWl5uOXBp+j6pmjizN5JFgPEuzEysPbj2vYDZXLfRTDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=AyNz7GgP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093B9606A331;
-	Sat, 19 Dec 2026 07:19:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=AyNz7GgP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797664778;
-	b=rLvW+zBiiS0e/+5tmNlM8HZrPxhmCAJDOo4HuB2wexsFqR97j/MUBl5CK2QHki4UrkgN
-	 X8742RQhi3FCdaOgOZOVDjnhNHLsTeYTKmy7i9uJNe+tJIoZVG0xTCNOWG/nAbSB+KngF
-	 T5pge8j+78vYeBKMehRSFQqLoM8mRwy6jbEZ0IZr34ftM0fR67WXd5qKLqVm7qCdw+fUt
-	 LNe0QKoBS1/yNpfZE9sZ4flaZFzD7l4hUsjn9T/TuLQQX9Ka5i70SWrbc9yK/BkNbL1ff
-	 14uhqUsM9fWupi+5aqaKwKK38y1FIbaTyLegJdsq97fxMJnpYRKnxDfn2h1JRlC2CRw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797664778;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=0EHEa+Q1RZSK6FIl5gMPafQAttX0Rm+dOV2akl+pCAA=;
-	b=fIB3HhZF/hvCTc3eFD86frqbijayJXnRXZdjaOwRGUp0DCR4WyzLQVwdRL6yEvY+GRxu
-	 DPwdb3fVygaOtXoW+GPuskKyDl3sZeInq2ipa2bzUmaBRO2sZuJYsH5awiX/FdRrTLckC
-	 FFrW8sWnKCFRdUsvNpR/c7klv0bRtV2k2kj9vVv51DZ7jzL07kLRwb21moGN1sMNQOPRd
-	 pW2BOKpfHJeN6lPJvS0WyZqjydB2/YbiYkz2SrTPiebinLEA66kXZHiJ4w6AgRzrRKOn9
-	 ZSxoqglrbXpkLAoY9Fdew+mAlhsqoltZnsxhuSf4xwRRHP/cN7E8C2Hkp3KWzxbC+dw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797667133;
+	b=KzNW3jLrphi6EejzlSvrZ/cS3g1IeDt6fAOvwrFLVdlruhkC8mazEoQW/K2hALQ5vt/9
+	 +Jm8l5dbOwpxpvrWGfew8Kr7ovqIoey+1XFkrPF+vaVMwz0WuW3ojF/jr7BAyqe8PvMTH
+	 Y3oQ2JAzdwtDHUxBJFfxUqmG1osa/kCy7IDyp2jNffwRWCQurSZg5BLFK6B5TaZcJfun1
+	 cbshNfPVvpjT860xhDvWoITU7uAZ7QnzaN1DFEf0/f2/av3EBrW/R4L0ZzHha/Hwz/uk6
+	 x11OySCEFwXhRSM+hEKurwdE6/S08/x53UNZMW/gcdZRHwb7PPQTfpySHDtYHOOcMiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+	b=mMRrucftb6SIaJLKlyhLdmcqIVm2Y0r7IkDXEhABJOxcREJ1PVNz5R7ThYesLV/fuPR+
+	 8niOyclntAQToROIghR5PN9WIEHwiF/N49CJxJS1Y11JedJDWAjyip9ElIL1gAQF8O5Dd
+	 4NL5CXNnEL71x2vwnnbsYm4xRQ2wEkpHnWmBRs4mUlb2shkbiecP9RV6e/ICQaoXXiKrV
+	 qpFTj+ar/lL1bP4l5ABfzONAoj+fE9cXUBwZmwoP1T/Wv8I0jNnI+FLlt6WFhM6GKcXpb
+	 8p5atillrjfZ/ol6cqh3CpJqxkAc+Pncgm6e+MnoxiAb9x5pgL2v2fKkoqZjNGMjMLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA03D1F000DA;
-	Sat, 19 Dec 2026 07:19:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797664778; bh=0EHEa+Q1RZSK6FIl5gMPafQAttX0Rm+dOV2akl+pCAA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AyNz7GgPigHhJ8OMO3sEHdDlNZn/fUJ0MfRXome34bMWzrRBMV/MAdHzVlWal3Bme
-	 9rQxpTOEGsCUa5L8XxMdowqgrVJVCdCqsMOVsMajmYYiQqYOoJB2c6QKGfa+iWyuTs
-	 LJYKQwjxkeB32aB1Vr0Foe+T1dpQMDzUqNX0g9ok=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 66A7455733;
-	Sat, 19 Dec 2026 07:19:37 +0000 (UTC)
-From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Sat, 19 Dec 2026 15:16:34 +0800
-Subject: [PATCH 1/2] ALSA: usb-audio: Validate mixer overrides before
- static range quirks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135F8606A331
+	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 07:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 135F8606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1c00498b961so1825846c88.0
+        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 23:58:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797667132; x=1798271932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=VXzq1h18W8f71291ZIUXxngMiz8CIve4s7LgR2VgkghHpizoPBxzIpsDmDkW1UaVRs
+         q4002DZ+t04JlkFJ5nysPo+lIqyyykORlCzGPsKgE8gDGpmrlknTAF+/zsCsmVwBwPSy
+         /7VjOWVCzccSyo9rB/Xd4+Zim3jbddiBFwc5KYMmW0raBdTnCb9FJExubQtmQXVhoJ96
+         rl4s3hQ/WYyffSzeyQqJr/XA9V2uChWjk7UqR93kl+An5IYp7NGh9hcoUCIrXKd/93JP
+         F2drzfN0BWQw45bwvRbgmbSRYt1ZA0SDLtHyjZYHM1KFmIU0obA1U3mcNEdKjUi453DZ
+         3Mpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797667132; x=1798271932;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=qTPGN0QvPo6IN+5ixnEOJigHjj5plRkHdxpIh7GyHRQgc0S//L1a8IzPrNZObaJthq
+         WGN254B/Y1j+jJLKDxd4mr2odpR8OKVsVJ+mnjN9ILuFl6gVDCOnvh9nTp0eohgeikh0
+         uP14IlnHQX2NkSWBgB7X5rwmpG1Uju2TpRLiEIWbmseqEPREzzwU/8mXGcRSuMFJLehA
+         7iz5ah5vjfMFA7SzHNguF3N2ibizVqstgov4NoLxHDoW0CuYV4osdgMNM2JxxnQ1qzer
+         hEGOwsNzcy7zvJGZ5wKsGWERB3Oqbd/ZqxBdJwHOabezVzm80wo1bu9gcg52X3QW/9nD
+         6zZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhkot++ntzWZNzHNxxIkuL8KRcbrbEB2sjgS1PV3bfMuq7Fy+3MjCU6BstlyzpHzCBGquyfnKnIb1u0Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/rKc1PE3Vr5SC6x9lkxAe9DVRWJaAqbnc2ssdaViE2ecBpFAS
+	lBfalAt19hFCEmGJWaNZ7iIVuTkzWqP4hfF563AgxMKEUhenbUk6BN9R
+X-Gm-Gg: AZFdTZe/wr92KjYghLgDd/cXU01O8rm3elSrct2zzyd7NDZqCJHTnw3UBFo0tD1tugh
+	t9x5Yt6txDQWuS1OpjHoMoDvjVvBp1f7F6uGtmr3sWDY1jiRW83Yg5/iQ4EXCm6s7QVymwzLEdg
+	8RNMWm5UbV3H8ClphcQngGizW1fvkVE21R7sV5zz1XgTT/IOs3znOCKdZMGkaebtX0yROLMbuux
+	o9MGo9AExVG/AtrMv+i7Asjh+/lJdUQLCS/8EIrQojXeV/8jD7reghs1H6v2+jDYw2ZwOXVKVu8
+	/gyv4oO/NDX+eXwVPvAwfPTit1Aihr4bz5ZE7fuPKbZAkmTbXtoH1oexrTvQ3OK4F3ljyccgyJb
+	NK0Op43BJb8VctZrCJC+eESpr62kMVWNz0ofj2Q8Y+sTs2mKiszSowoibS5RIugc2NmBhIXxpnw
+	F2QFk4KAEJoS/k1DdzUnhkWdplsPt6eFnK96TVnihpg7iX01kiNUrz2KpZy1ueiTOfwXvKycTzs
+	OtsbbE5XPHG/1sqJMXcc27eCgRL0TXdrVj8LO/SAzzNQb07jU5RGiZgoQPkN48mWIR2r9nSwVCv
+	jfUNx6cXsxL3N8OojT0Png/n42bI+j1Hsr23c5aI9Z9wnHEhueaJGoMcVT3x4dt/rcjIYVo2dEp
+	3bdW6SE9bUqDWvsD4YS0I9hYy8V/YXS1oJDEr9RY14BQUGhmoKfbGqnt835dctA==
+X-Received: by 2002:a05:701a:cc03:10b0:1b7:7637:2500 with SMTP id a92af1059eb24-1c1c25a561emr732244c88.13.1797667132091;
+        Fri, 18 Dec 2026 23:58:52 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm4947167c88.11.2026.12.18.23.58.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:58:51 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: stefan.ghetu@nxp.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jyri Sarha <jyri.sarha@linux.intel.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	imx@lists.linux.dev,
+	LnxRevLi@nxp.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
+Date: Sat, 19 Dec 2026 16:58:46 +0900
+Message-ID: <20261219075846.4154712-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+References: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -78,201 +111,36 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-sound-v1-1-958a8bdf2fdd@linux.dev>
-References: <20261219-sound-v1-0-958a8bdf2fdd@linux.dev>
-In-Reply-To: <20261219-sound-v1-0-958a8bdf2fdd@linux.dev>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-sound@vger.kernel.org, 
- linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
- zhanjun@uniontech.com, kernel@uniontech.com, 
- Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797664775; l=7261;
- i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=Brv2NmlpZlECFZkPoIU799BhG4Yum/WlrH634kxk1NU=;
- b=mY3/5zA7IkSwS4Zs1wR8pobmM/jse0Hn7dmaZXY60UBjb5tjar8r/CfKWZbY8G3MbHpYVBCU/
- TMK+Mj7wx5VC/Tm4Hc0GBY4RxyUk2lkQ2deXDxNG4DCCbEB6urcMK/1
-X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
- with auth_id=712
+Content-Transfer-Encoding: 8bit
 
-mixer_range checks the requested minimum against the minimum reported
-by the device but uses the resolution after applying quirks. The two
-values can refer to different ranges.
+On Fri, Dec 18, 2026 at 09:40:06AM +0200, Stefan Ghetu wrote:
+> The probe_points_available entry was stored in dfs_points, which
+> overwrote the probe_points entry. Only the last dentry was removed on
+> unbind, so probe_points was left behind and re-creating it on bind
+> logged 'already exists'.
 
-For example, the ESS Asus USB DAC reports a minimum of -23040, which
-the driver corrects to -90. A user minimum of -1024 still passes the
-check and undoes the correction.
+Hello Stefan,
 
-Validate the requested minimum against the range left by the
-device-specific quirks. Apply the static range table only if the
-override is absent or invalid.
+I tested this on a Dell Latitude 9420 (Tiger Lake, SOF IPC3,
+sof-soundwire card), on v7.4-rc6 with the patch applied to the
+snd-sof-probes module.
 
-Users can still test values below a static minimum without inheriting
-the maximum or resolution from the same table entry.
+I loaded snd_sof_probes with enable=1, unbound and rebound
+snd_sof.hda-probes.0 three times, then unbound it once more and
+unloaded the module.
 
-Fixes: d06999ca3187 ("ALSA: usb-audio: allow overriding mixer volume minima")
-Link: https://lore.kernel.org/all/sashiko-outbox-267756@kernel.org/
-Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
----
- Documentation/sound/alsa-configuration.rst | 15 ++++++----
- sound/usb/mixer.c                          | 46 +++++++++++++++---------------
- 2 files changed, 32 insertions(+), 29 deletions(-)
+Without the patch, probe_points stayed in /sys/kernel/debug/sof after
+every unbind and after the unload, and each rebind logged "debugfs:
+'probe_points' already exists in 'sof'". With the patch, the three
+probe entries were created on every bind and all removed on every
+unbind, and the message did not appear. Neither run logged a warning.
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 75cd43045d6e..c93a4dac4e04 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2314,12 +2314,15 @@ mixer_range
-     device 3302:12c5 to -56.5 dB.  It applies to the master and/or
-     per-channel volume controls of that unit, but not to other controls.
- 
--    Overrides are applied after the built-in quirks.  The last matching
--    minimum override takes precedence over earlier entries.  The requested
--    minimum must be at least the reported minimum, below both the reported
--    and effective maximums, and aligned with the mixer resolution.
--    An invalid minimum is ignored with a warning.  Malformed entries are
--    ignored with a warning when the mixer is created.
-+    Overrides are considered after device-specific quirks and before the
-+    built-in range table.  A valid override replaces the entire matching
-+    table entry, so the maximum and resolution retain their values from
-+    before the table.  The last matching minimum override takes precedence
-+    over earlier entries.  The requested minimum must be at least the
-+    minimum before the table, below the corresponding maximum, and aligned
-+    to the resolution starting from that minimum.  An invalid override is
-+    ignored with a warning and the built-in table is used.  Malformed
-+    entries are ignored with a warning when the mixer is created.
- 
-     Overrides are only supported for ordinary volume controls with
-     standard dB reporting and a range read during device initialization.
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index 7c89c24c491d..7d58793d468c 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -1569,60 +1569,57 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
- 	return 0;
- }
- 
--static void apply_mixer_range_override(struct usb_mixer_elem_info *cval,
-+static bool apply_mixer_range_override(struct usb_mixer_elem_info *cval,
- 				       struct snd_kcontrol *kctl,
- 				       const struct usbmix_name_map *map,
--				       const struct usb_mixer_range *reported)
-+				       bool have_range)
- {
- 	struct usb_mixer_interface *mixer = cval->head.mixer;
- 	struct snd_usb_audio *chip = mixer->chip;
- 	const struct usb_mixer_range *range;
--	int max;
- 
- 	range = find_mixer_range_override(cval, kctl, USB_MIXER_RANGE_MIN);
- 	if (!range)
--		return;
-+		return false;
- 
--	if (!reported || (map && map->dB) || cval->min_mute ||
-+	if (!have_range || (map && map->dB) || cval->min_mute ||
- 	    !mixer_has_standard_tlv(kctl) ||
- 	    cval->min != convert_signed_value(cval, cval->min) ||
- 	    cval->max != convert_signed_value(cval, cval->max)) {
- 		usb_audio_warn(chip, "%d:%d: ignoring %s minimum override on non-standard volume control\n",
- 			       cval->head.id, mixer_ctrl_intf(mixer), kctl->id.name);
--		return;
-+		return false;
- 	}
- 
--	max = min(reported->max, cval->max);
--	if (range->min < reported->min || range->min >= max ||
--	    cval->res <= 0 || (range->min - reported->min) % cval->res) {
-+	if (range->min < cval->min || range->min >= cval->max ||
-+	    cval->res <= 0 || (range->min - cval->min) % cval->res) {
- 		usb_audio_warn(chip,
- 			       "%d:%d: ignoring %s minimum override %d (range %d/%d/%d)\n",
- 			       cval->head.id, mixer_ctrl_intf(mixer),
--			       kctl->id.name, range->min, reported->min, max,
-+			       kctl->id.name, range->min, cval->min, cval->max,
- 			       cval->res);
--		return;
-+		return false;
- 	}
- 
--	usb_audio_info(chip, "%d:%d: overriding %s minimum from %d to %d\n",
--		       cval->head.id, mixer_ctrl_intf(mixer), kctl->id.name,
--		       cval->min, range->min);
-+	usb_audio_info(chip, "%d:%d: using minimum override %d for %s\n",
-+		       cval->head.id, mixer_ctrl_intf(mixer), range->min,
-+		       kctl->id.name);
- 	set_mixer_range(cval, range);
- 	cval->max_exposed = 0;
--	update_mixer_db_range(cval);
--	set_mixer_volume_tlv(cval, kctl);
-+	return true;
- }
- 
- /*
-  * Feature Unit quirks may provide their own TLV information or adjust the
-- * range used by the mixer.  Apply them before the static and user rules.
-+ * range used by the mixer.  Apply them before selecting a range rule.
-  */
- static int get_feature_range(struct usb_mixer_elem_info *cval,
- 			      struct snd_kcontrol *kctl,
- 			      const struct usbmix_name_map *map)
- {
- 	struct usb_mixer_interface *mixer = cval->head.mixer;
--	struct usb_mixer_range reported;
- 	bool had_standard_tlv = false, special_tlv;
-+	bool rule_applied;
- 	int ret, db_ret = 0;
- 
- 	ret = read_mixer_range(cval, 0);
-@@ -1630,8 +1627,6 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
- 		return ret;
- 
- 	if (!ret) {
--		reported.min = cval->min;
--		reported.max = cval->max;
- 		snd_usb_mixer_apply_special_range_quirks(cval, kctl);
- 		db_ret = update_mixer_db_range(cval);
- 	}
-@@ -1645,7 +1640,8 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
- 	snd_usb_mixer_fu_apply_quirk(mixer, cval, cval->head.id, kctl);
- 
- 	if (ret < 0) {
--		apply_mixer_range_override(cval, kctl, map, NULL);
-+		/* Warn about matching overrides now, as retries skip them. */
-+		apply_mixer_range_override(cval, kctl, map, false);
- 		return ret;
- 	}
- 
-@@ -1654,7 +1650,12 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
- 		      (had_standard_tlv ||
- 		       (kctl->vd[0].access & SNDRV_CTL_ELEM_ACCESS_TLV_READ));
- 
--	if (apply_mixer_range_table(cval, kctl)) {
-+	/* A valid user override replaces the entire table entry. */
-+	rule_applied = apply_mixer_range_override(cval, kctl, map, true);
-+	if (!rule_applied)
-+		rule_applied = apply_mixer_range_table(cval, kctl);
-+
-+	if (rule_applied) {
- 		int dbmin = cval->dBmin, dbmax = cval->dBmax;
- 
- 		db_ret = update_mixer_db_range(cval);
-@@ -1669,7 +1670,6 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
- 	if (db_ret < 0)
- 		return db_ret;
- 
--	apply_mixer_range_override(cval, kctl, map, &reported);
- 	init_mixer_values(cval);
- 	return 0;
- }
+I did not test the error paths in the probe function, or probe
+streaming itself.
 
--- 
-2.56.1
+Tested-by: HyeongJun An <sammiee5311@gmail.com>
 
+Tested with Claude Code.
 
+Best regards,
+HyeongJun An
