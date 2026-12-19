@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655090;
-	b=kdTdp+hNeVQTt2airMn+CPaLqz6lcFwkqXMQ2gf8u1QEkOid3fSyQ2HTkN5ngzQWHj8m
-	 VBW0udd8aeAuqXPlPaRrmNrhroWkbTarw9aXGVfHEPK//8xAAvKlSpdoR26IoAylBWCQY
-	 AdLrtZz4fMYrwC5QJK16UdH4WUnaFhbRFs1j6Vj0gWkT2alP66YPSAL5na5Lekv+woEB4
-	 AsV5L6BCTBY2AcWXn1QjzW3SfWI4ilye/DVy+ax/OZffynq2qT4ky9wo5D+mFasWgFc4N
-	 HGtv4+gOYW44D14ZKH7isQUycxpUrz3LewqSGIzx907h7WFhJk0h0GyHgaAqxVDJT+g==
+	t=1797656178;
+	b=hBRf78CimqgTNA/FBtvVNt0q7b6/DsKejTw/QIk49k6hs1dG9J1yzVjpwzaO7LR3Sszm
+	 Md5gOdVOGtmUaqNbgWC/EYRkhBwqpx59T8Ssg1EBfyQ7aopOfy6fJ0ZlHk0/+zyTBljqz
+	 AXfSF9mHDYqEqq+xbEVb3wXKJeHO9H3braghJQ3RdKM/Yb3ZTuUI+m0WFUYJWRQ9X8Vv9
+	 iqjOWLH1+l+qTRoK89Nhlrr77CNKhnnsashT+PzrKRQXiLqewexEyVBgLJS9wlOY+t2d5
+	 GDXIxkKUVlzUTjUguh9N/Jvg02AZaDv2DPPM9mdoO1vkyzHF0E8yE7lp36vWqNpxyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655090;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7cFPO1cu3ABTp1f6j18a6HXDxrR7FMX4TktTR2bAIlI=;
-	b=yb2unDIxlAEz0UjY8RPiNu0nDttl3MLA/N8i1MG76BFpJFijNyAYrB1Uvidavc/8HyOu
-	 Et4wBLseQWP/XYxFV3A1B61noC5xUF/QBybXxzWEc4d2/0aWA6MfLknHIesgRvCHbTENw
-	 I7wlTXD40rBBASuoSw0i3BR1kIsIns8HeitDLfuUmbKq1Qq4RZO6pcrXNeHgrnf89XUW0
-	 Jmy90kaL/DeGpOaGUgtQ+EmbJamEDJJ3P6SYcXsOq7qFF4QH7G2QR8bsTVM/iTz/EN9R9
-	 gGTKm8pTknG9qoUKs8hoQJiPD6dUVSh5CIXcxP/WDuNhK1/68VVpsD8OsXFZ/xD5Jpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656178;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LkbslrcuimXUZu58kr/nwdDAhYy/vaujALT+ReeO6tk=;
+	b=azJ7jcdTE/iRNIlWDJq5ZEw3imfkIlC9f8rFSOj6oosJo1M3upAi5tw+aff5d2Psg4NN
+	 T9nBuOK5SL04FWLf3LLlHd5XNojBPq2wGAYXQ8W8Mq07Gu/SSiYEGs+5kJ8QRNwjrFv08
+	 19vZHB9OPm3pblxg8omSQUp2PvshBIzt2LgA5fYif+Q1k+kkpif2uP6MeGrtFmYbHHm/Z
+	 fcvFM5XPGI6zBQlkOr3TUlvzqd9URfNyhWpVVgPk5OLWoftMqYUUGqgDk76KQG+Fd19/k
+	 VC+qbCDtyiJ/usNWDHOxMquYwiNxE7VxCqlaKMdvOTyU8uF6OC0JVXq9NdU964Rxv2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xn4f+JN7;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BDB606A32D
-	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 04:38:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28BDB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xn4f+JN7
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386d1859e1cso1177985eec.0
-        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 20:38:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797655089; x=1798259889; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7cFPO1cu3ABTp1f6j18a6HXDxrR7FMX4TktTR2bAIlI=;
-        b=xn4f+JN7JrCVu4TdzJjjWNxOs0zx0igJ/crKCrYNAajjaUJX+0LMRD0+t/8Gh5gSQ5
-         +Pby5oFKrDPhiftdyA6uCQPrO9dAKG1HAjV4lJi3O7ffEQmb5Z6nlkwKk2MCtAUn7PKT
-         l2LErdDoE8rjVXOpsaMaBwRprQK3+TaxTRHRwFY1L0PPONeuMCB1XkPlSJxT+PzUFC3N
-         b4GZZ7qwdmWQ+V5cJFc3RSZW6PiQMhnfRZaI+zBZJfdWAHNHkl6IrxtjOga0ZE2UW8Dk
-         A7L5z/zfUpONQXswGdpJqRHgO2sYIIRq9TLmsnYAAD3/6tGUdeLWF0K/B+iAaxXsdKux
-         DbOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655089; x=1798259889;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7cFPO1cu3ABTp1f6j18a6HXDxrR7FMX4TktTR2bAIlI=;
-        b=NbVBmF0MwtQ/1pfn3/goccpGljlxEcoI8mvjjoD9VXz/jQ2uPJtyAqjmBAPDaRmrq0
-         0AT6wz14XoSp2k6+XGQfeVauwLmB+tfLzrCPL3UYvBqRFuJCSzehSiSlka3DvusQAAyv
-         uhoktWRQDmYZ5Gffi5UEF8D2GUHFmfVObZTGUH0vjLWiawS6vNp/pMtD0pNttjfI6H2H
-         JdhUCDXTKutAXe+gVhP+OB9rUTrZLM1Xso6gN/axzLEksjioIpwd9xboqvpFX0w7Up+e
-         VBG983NtuK0G6qk5IZ9Ojr631u9U30Mp+M5w/McTBX1coDdElcPf0LsgG2cfj+gMqOtT
-         gbCg==
-X-Gm-Message-State: AB4q+uFAkyJNu70gWTJt+kH3uLd+TVPr+VJHyvVuytQ0rZ8agmqUzcnQ
-	mmwqByCttm47erX1LTChBlYZ6giRvNpPjrtiffVycYIoHnQQDoJKSEoAVBIUzE7C+a4=
-X-Gm-Gg: AZFdTZf12nc8MDpLT5YawFnL6kqVXaqh6HZ/1FPE8Uotukgc3b8etdxaaIauK1sf7QL
-	hrI3ynOAX/iycGAeboFUS5ejORwqyb0xfHt6a2uEgGfgUNOSOquDxlMduwnbR0dk2YmquZLQx4I
-	G3yOUQK6254yXvZvHVsPjVGLGb6vQwV0hc6ueJgy3NafkYrSYoqJPJQ22K8fCbLCdaNujwwzL89
-	YHquacrnNBZu2Y4zIk5nn1nQO8QASrvLE5kGaBvpjUFA5KQdm5x/gh/pWlN/HskUfiyLJVKCX2F
-	VyKdUVqsFasaKz++81gpQeEW0NVI4ldmAr1AuS3h9RNWzE+G31eOyFEH4r/ZCP2qXVfT508rHE+
-	pFgULzpPqnSFOs9DQTOqIOlcw1jT0okyGmM6DCO17n0DrgwhTHMtvQaxSEPIB/XeqgnjEimRqY1
-	nQCMOzd6b3x0pkn6sTd2t6L+4QkPXvgvKixpPHpxuuJzQZZcqEditgoiKtcAnPOjgbTDmLY6vlo
-	ftylrDRl7rM+3T+D0626VY8C0bf/HZk0lLk1TAIxZI+IP5NSF8D1gTuH8LPU1sdmOJpVb6O6cze
-	ljReEvFpRVQMN69cT6lGxGzwYBythJrvaNhurJeZQk07JTVcul0nn0KNqwq9POnT/P41fWB4FvH
-	gImMJeuFBag==
-X-Received: by 2002:a05:7300:4794:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38a921e394amr2943904eec.5.1797655089119;
-        Fri, 18 Dec 2026 20:38:09 -0800 (PST)
-Received: from Anon.bbrouter ([116.73.79.178])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm2318266c88.6.2026.12.18.20.38.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:38:08 -0800 (PST)
-From: Tech-Fear <ajeet.personal.mail@gmail.com>
-To: linux-sound@vger.kernel.org
-Cc: tiwai@suse.com,
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49CA2606A32D;
+	Sat, 19 Dec 2026 04:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CA2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkhmDiZrDsglAA--.40172S2;
+	Sat, 19 Dec 2026 12:56:06 +0800 (CST)
+Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
+	by gateway (Coremail) with SMTP id _____wAXEZljDiZrYUwOAA--.31934S2;
+	Sat, 19 Dec 2026 12:56:05 +0800 (CST)
+From: Quan Sun <m202672221@hust.edu.cn>
+To: briannorris@chromium.org,
+	srini@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
 	perex@perex.cz,
-	Tech-Fear <ajeet.personal.mail@gmail.com>
-Subject: [PATCH v2] ALSA: hda/realtek: Enable mic mute LED on Acer Aspire A715-51G
-Date: Sat, 19 Dec 2026 10:07:54 +0530
-Message-ID: <20261219043754.56932-1-ajeet.personal.mail@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218214747.9783-1.ajeet.personal.mail@gmail.com>
-References: <20261218214747.9783-1.ajeet.personal.mail@gmail.com>
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org,
+	rafael@kernel.org,
+	ulfh@kernel.org,
+	dianders@chromium.org,
+	Quan Sun <m202672221@hust.edu.cn>,
+	stable@vger.kernel.org,
+	Lei Guo <M202572300@hust.edu.cn>
+Subject: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
+Date: Sat, 19 Dec 2026 12:56:02 +0800
+Message-ID: <20261219045602.2833991-1-m202672221@hust.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,39 +63,88 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMBmTkhmDiZrDsglAA--.40172S2
+Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
+	u.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1fWFWUAw45AryxtF1xuFg_yoW5JFWxpr
+	WkWFWktrZ7Xry8Ar4Dtw1DZF1Yk393KF43Aw1vka10vwn0yw10vFy5ZFyFvFsY9rW5WFnF
+	v3Wjqa4rCF15tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUAV
+	WUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
+	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI0_Gr
+	1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
+	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
+	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
+	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
+	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
+	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jTJPiUUUUU=
+X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-The Acer Aspire A715-51G has a microphone mute LED on Realtek ALC256
-GPIO2. The F4 key changes the capture mute state, but the LED stays
-dark because this subsystem ID has no LED quirk.
+From: Brian Norris <briannorris@chromium.org>
 
-Select ALC256_FIXUP_ACER_HEADSET_MICMUTE_LED for subsystem 1025:1608.
-It drives the GPIO2 mic mute LED and chains ALC2XX_FIXUP_HEADSET_MIC,
-preserving the Acer ALC256 headset-mic fixup when BIOS leaves pin NID
-0x19 unconnected. The tested laptop reports NID 0x19 as 0x411111f0.
+Unbinding an idle WSA884x can cause a NULL pointer dereference in
+regcache_cache_only(). The devm action registered by
+devm_pm_runtime_enable() can trigger runtime suspend when it turns
+off autosuspend. By then devres_release_all() has detached the devres
+entries, so dev_get_regmap() returns NULL even though the regmap is
+still alive.
 
-On this laptop, driving GPIO2 lights the F4 LED; with the fixup loaded,
-the LED follows the capture mute state across F4 presses.
+A pending autosuspend can also run after the entries are detached
+but before the action disables runtime PM.
 
-Signed-off-by: Tech-Fear <ajeet.personal.mail@gmail.com>
+Use the regmap saved in the driver data in both runtime PM callbacks.
+Probe creates the managed regmap before enabling runtime PM, so devres
+disables runtime PM before freeing the regmap. The driver core clears
+the driver data only after devres_release_all() returns.
+
+Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
+Cc: stable@vger.kernel.org
+Reported-by: Lei Guo <M202572300@hust.edu.cn>
+Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
+Signed-off-by: Brian Norris <briannorris@chromium.org>
+Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 ---
-Changelog v2:
-- Use the headset-mic chained LED fixup; NID 0x19 is unconnected on the tested laptop.
+Changes in v2:
+- Fix the WSA884x driver using Brian Norris's patch. Reordering the
+  PM core calls in v1 left a window for a pending autosuspend.
+- Update the Fixes tag to identify the managed PM conversion.
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2cc76b2..9fcb0ca 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7571,6 +7571,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x1597, "Acer Nitro 5 AN517-55", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x159e, "Acer Nitro 5 AN515-46", ALC2XX_FIXUP_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x1025, 0x1608, "Acer Aspire A715-51G", ALC256_FIXUP_ACER_HEADSET_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x160e, "Acer PT316-51S", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1616, "Acer Aspire A515-57", ALC256_FIXUP_ACER_COLDBOOT),
- 	SND_PCI_QUIRK(0x1025, 0x161f, "Acer S40-54", ALC256_FIXUP_ACER_MIC_NO_PRESENCE),
+ sound/soc/codecs/wsa884x.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index f58ce92c4..903ddd064 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 
+ static int wsa884x_runtime_suspend(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 
+ 	regcache_cache_only(regmap, true);
+ 	regcache_mark_dirty(regmap);
+@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
+ 
+ static int wsa884x_runtime_resume(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 	int ret;
+ 
+ 	regcache_cache_only(regmap, false);
+
+base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
 -- 
-2.56.1
+2.34.1
 
