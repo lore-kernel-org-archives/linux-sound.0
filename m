@@ -1,90 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708729;
-	b=vt4qfLbWt1u4mte5CgBMGEkTYoiY8zkTmhqE6r0Ye/Lzh7CAK3/9ErUmgdSBoPRTWV38
-	 Tpm0eXK1PRsrG2kwCP4vB8vuriZBm2a8KAC9clwa7/bqARkt5Qih8eANfrvXoJYYSAx92
-	 2hqwkOJNkDaBNUrq5OYybAR+1hfk6rylbJReCr3p8oD0xOpapEvJ9pcTHa7ne7HqpuZkY
-	 fF02AMV6vw/AaS21xiWS3vJkrkZ0q7A/AM6CuRmYOKV8OQoYDXKv9ki1lMUPevei/4BUG
-	 jQICo4Q5k11zjHxrEp5OqMUuDCDrXiYbU1lJ4Hnnng1tkJ0EfmTmweCRRJaHiNr80hg==
+	t=1797708999;
+	b=BkgUB5bLAwGd3lr6BZK0g2paX50UVoS535wsw5K33c4OWgD7CBLkCycy5nGf/f3cihui
+	 WzEjebe2fHPv5mAIMchExclbAP+r7H8V/9qVvS8R+JC89wYl7u5krE+g9vsqRENqu3lo3
+	 QQxUm9508S8keNd9kKzowz/JT9JttkwpeYQd/eKNsrPUPcx1qSEBU0XsktkUOPi6qcslV
+	 mYBiE6hP2fnZia5TIqiGyag4RdTauPfY9UhIF95mtFSuM+P6XiXFllRGN4O7BAWevUVTa
+	 WVASAx219jK07ws0sowwRwW67bDzvWS1sSQaf3IOkebkikVdgzoveV5YO46Lw9oeV7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797708999;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pc7nqbnZpbFgpcsWF3rMJWDjUu/y6d9dGBKPykyPWh0=;
-	b=U0ISPP+NOfEppwZSqfb05Bg2k5n5GZLsDsN0v5a4V5ASK0Ieenw8vo9/z10o4fqPdSjv
-	 HXGLHT19wYruV/OnBsVQYn9FMVT0EVQXonutB92oqY1EOwzaKl2yTg7gJdMgBs8vsc+NU
-	 UEpWz22auOUghavxENGPkF/GMsF3Qhf2qBhLlZUpyRqqTlbw4zxKPteRFWFgnIfroxwfo
-	 nG7XmmoaiGPBXPfP1ZjgIfXksYpi3IJTD/L2qahINUSAGWfM0vjd2aMqDANcY5XDp7ZPD
-	 Ljz0VX+Axf2243u+lTY3vp+3yEYJcC6kOtdhN6GyjsMiWpahPHyzctqodiIGxgAJdGQ==
+	bh=7W903lw/ejxlpmn8YY9n9QDdoKCDIcPgrL/Qd8Ehhes=;
+	b=nZ2fopX3clGRG9lx+ZnY4p8JIlvwG1DDK9Bx+T/28UlF1mZBqhzh4lbnz2+K0VOsfIQj
+	 1jb5ZnTT/HzWIm7LDR8ohRhwMB0sSYQkMkgDFz18Lvfri6glhD+PnZS1/vLCaTIJ+qeIX
+	 TR0hjIr75ky5pOAqmK7pGjGXUoW0qMlPUuOSly722Vu1mN2Xd86y0EO0lWEIv8g/bVO2Z
+	 gNe+F1N9dXthIpSTfUGeq05eCv0c+Z9RwYjesdp9WXgJE4iiioZIAZ70Xp938TIECa/7C
+	 H8oZBrUPwucghFXlU+MgQYQ78EKc3aexS0ldkc32yQoEoqea7hMqPKI+BEdiae/Vryw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBW4+nkM;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh4LeQiR;
 	arc=none smtp.remote-ip=209.85.214.170
 Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C1E606A32F
-	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C1E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E00606A32F
+	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:36:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E00606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBW4+nkM
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f45de3b78eso6622645ad.2
-        for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 11:32:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh4LeQiR
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f09190e85fso2296605ad.3
+        for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 11:36:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797708729; x=1798313529; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797708998; x=1798313798; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pc7nqbnZpbFgpcsWF3rMJWDjUu/y6d9dGBKPykyPWh0=;
-        b=SBW4+nkMy2G3WLfu8Cf3TMaq7JrfRtTVkU2ppj/amkmDq5Roawo5gGKyVVhb5dNLJF
-         aRgV4VL2A3j9ITXfLzvHdxDe0l3o2efM/2OaWw+zQ+K9F8VhVygWi44PwQ9Kn4LwVN1R
-         G0nnmTy86Z+EpJLhdE4+0U3oA5UuH15vH5RYinUIESXhiaxHB6/g7Npq/ftxCJGqGW40
-         eToEHJupAH3QaeT5XShfYr+z0usHwLSUZM4vyRMPsaI7gJRrgDtfLEHUoIThvxC8Ku/c
-         YQ3R4snRRKo0RXOOQZh7mtpZv0MJ7611N5zLWjfdK27nGX0/aadsmzdPPGbDxNkr2q2U
-         8UzA==
+        bh=7W903lw/ejxlpmn8YY9n9QDdoKCDIcPgrL/Qd8Ehhes=;
+        b=uh4LeQiRCyudV/1EZ+tKol3o0m+7UE2AREpkrybdGgWaa02kOXlCjvDe86ZIhU6U5f
+         vYR6fCgNtix5e3alyVP6b/WNszfzvhcDEr+Hkpb4l33UjZuyEyhg4gZ+Pm4NRIfrFhN6
+         tY+prOppFSG3FncLhLv785s3kI3cdmOoAsSUP7EZrePtgSMLvAAy3rnmtxPt7s8y8QkA
+         Qu88tVagxUXbzTK1Dlc40qLTobooSCaYEBl6XrJnJBc2kQz5ezzQw29lSLpJQ/7yeRO8
+         6Km+B2vziP6kZ7iBFiuAD7gzq7wOX1TRdNl2ncozJpmA2AmmnOoXkhTCKvu0kkNKX0rB
+         oZcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797708729; x=1798313529;
+        d=1e100.net; s=20260707; t=1797708998; x=1798313798;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pc7nqbnZpbFgpcsWF3rMJWDjUu/y6d9dGBKPykyPWh0=;
-        b=MVnTRIOU3nabV2SkiO2P2Lvz8W4Odq9VovNYsQ8yuJY3KS8zH9kWvU8HdODimSV8ue
-         bRlxEbBxDkPaAroSru1wHYUQc7oKH3VzQn+FRx65cwrmLM82PwmcmvINBNvIFtraqPaR
-         HM+ZkfiLSJs2JSsP5F5dSn8TJfSEu8jFK+HnPDo0KYdou+RscdRQtvRotwwjAJkJIl8N
-         1zUK4Ep60M+hRxqm0iWKYuRsZfgC1BB+qr1nGJe8lTSMGAxDSzHLjEDstzoQnMO5VhvS
-         1kp8D4CFQdWrgtaKjExCMIOXROGHTWkpF/R/3xgD9rcHHC8XhfWThVmt+DZO66bOCwF/
-         DYjA==
-X-Forwarded-Encrypted: i=1; AL+hErEaMarAqgM6rmZaPeV99OYn1dU/U5wF/GXTzomHzfUV0G7+F9KwPZ7/0pVqS5zF454ZldPKfucKTEeD5A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBX7B+B0mvFpATcU3IWgdkszzlAgAAeZBQ6KSD+NR6UT5NByle
-	2WxHk1b2LGnlJElcfBDi0iZYiqVmLIFbpfkVf/5raf9N5NeO1V6S06Gw0GM0m6oKcTo=
-X-Gm-Gg: AZFdTZdYMDgNmwW7eaKXUbl5h/9sfsIB0eKRgrejCAUZirWu4InupBImcWw5KsYyh/A
-	zFmRoypaeJdQgp+Kql8XJHg4JzbUeRElJeq9JYhL/8t0BzstbfoppcEZ4zoJif80JXyGWObQssJ
-	WANX7c0IWedMSjw4ahdsqx3CstsFA7jQ+8msMgV9XmvKj2epkU8S3S+MfnggExUNtXvH/N+MyQQ
-	HpqI5NS8wiUdcsUfXB2iMv+5nFFVfwn6mo2Ij5W56hSNLPeta9wKEIrST43W7CLqO+whtkhvOgm
-	3st/ndWveqjhEYxrzVs7vrCRVkJ7t5fQDLNcS1nI9dWth44iZnUQV4wzNvrH+i7wFptF9p5HlSJ
-	6cT4fHAAEqd9zlG7ABCwxneY0ZUwcDFJi+9QIlkWB8UoYRax+ajUweaUBX0s4biJ9GWJvdJfJHb
-	V6ejTNOIXr6Zm9DVIT021FxCBOfDpdQsK9hy7c2rvM/bl8xsbzvLm4qcoDs8tgF+GaYadf50opc
-	f5K1cHKcgfJ0lsOlwQtoiJttZlWCBmSQ4shqmSzUbIAbNZUxHl2+7Kv6+txrQ5UJb06trtct66M
-	vi9CtjBHAgNQc+FzFzQyt78qzu41beu//Q04nEoQHUlEyTczuA==
-X-Received: by 2002:a17:90b:1843:b0:3b9:8f5a:9b2a with SMTP id 98e67ed59e1d1-3b9b38958demr3192777a91.1.1797708728586;
-        Sat, 19 Dec 2026 11:32:08 -0800 (PST)
+        bh=7W903lw/ejxlpmn8YY9n9QDdoKCDIcPgrL/Qd8Ehhes=;
+        b=neN6lGKsbSsn8JNUUIbQvMwz51L5dCdz2hVdQdFOp7xQ5oP9iAUMf6vxxJchJ+bE9m
+         +PoRnHytsvFyYQ4wnzBtEtsJf34oReFkc9BQpxE1RcDY0vcjZE+eI9CTtbytV0fk8gHl
+         R70rVtZL5p8G9vS5r7IN69t9qWRq58aXMhPXQ/EHmrHKm6SrR4vJLlw//TrXLQAkWAU8
+         VQnbpZhVdN5nxfBOR5EI7h14JgVwA093powNbi5AlpoAmLQ5xTqj/cFBCd9b/ZjDzhxE
+         8DsQBfbDyuDBVasQPnGeoIi1WR3ASvMS9+i2qOYTRUUd3rNMfe3BdCcG923RaKJlP6Vv
+         OD1A==
+X-Forwarded-Encrypted: i=1; AL+hErHGvkGcVEULUEjTjSM/c8EMfQAafccoMiuIHJvfwBVUoDtIXDabAQEFelIQj8ADLXnEo+NLbUHtZ7RTmA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFICO7blEIKUE9ETp5XObj4j/INKxwkiMfw+sbMwgmehQkxCvIj
+	AH1bLQIqgnD1plHhUh3V0ufRG6OwmTsMlCVWrDMTF4jU/LYbDdSvDSAWNa/My2PHJ2cJRA==
+X-Gm-Gg: AZFdTZcn37ev8VyuKRqxWgpcJRE3gw3KZn0KjxRgrudVL9VZH6HBO4R8kL4+3An59bM
+	vJanukCoTnWQTrUIZhuf87hVEvdt02wK21vegyn8W3GyVSNSkPEx9os6uK4vRoOa34ni9o5/XbC
+	995VXWLUO1fmqRlLao0PqQDAXzcN12rwNIvrZwSMyRyw2hewBG4iwJWxcIuX+4ukJ4s6VMcPSUt
+	FsD2UHS+W29bsQbiU7FHP7jrcLjSK5p9rT4DS6M8bZl1se93OgYnRchJo0zdllZKAGJGR3lyu2d
+	OX07PGybs/DHEeb+uSVLkg5yVLyzcM2CkwX1Z5lH6JWRnyTOu7s2R2ev6VjEI9D5hkyEtfkF43W
+	45snjA9bEG6VIA0sGFwsHiRNHTPAPLdciLn93y4Krd8XhyzKmIED87NyQ0lyArFPX+2ZWKhYBc6
+	FVGjnnBlczkOJaVFVEiaYx4nBHDzidrPjEPFIqsBihEsLhpNUK8YmnF9OY2h5pVMCsXd0kbeYzG
+	jVtI4sFPHHCrByL3fudUyEYrRaPhD+D/rjh9N4KHi9jIEkijmr0qrNeaeLmj5vmBtP2/0i86BBR
+	OBoiKjzPnt8gyf3VAAF2jY1HqCxhuxLE+GHIXSTx6iSRuGH78w==
+X-Received: by 2002:a05:6a21:8121:b0:42d:a9c5:662b with SMTP id adf61e73a8af0-42da9c56789mr565804637.2.1797708997978;
+        Sat, 19 Dec 2026 11:36:37 -0800 (PST)
 Received: from pohao-GE62-6QD ([211.76.56.141])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm4997791a91.7.2026.12.19.11.32.06
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143aa9sm1964274a12.13.2026.12.19.11.36.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:32:08 -0800 (PST)
+        Sat, 19 Dec 2026 11:36:37 -0800 (PST)
 From: Phineas Su <pohaotw@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
 Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
 	Phineas Su <pohaotw@gmail.com>
-Subject: [PATCH] ALSA: hda: intel: Add MSI GE62 6QD to the driver denylist
-Date: Sun, 20 Dec 2026 03:31:59 +0800
-Message-ID: <20261219193200.15773-1-pohaotw@gmail.com>
+Subject: [PATCH 0/2] ALSA: hda: Don't misprobe an inaccessible controller
+Date: Sun, 20 Dec 2026 03:36:29 +0800
+Message-ID: <20261219193631.15948-1-pohaotw@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -97,60 +97,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MSI GE62 6QD (MS-16J5) has a MUXless NVIDIA GeForce GTX 960M with no
-display outputs wired to it, so its HD-audio function (10de:0fbc) is of
-no use. The BIOS hides that function, but quirk_nvidia_hda() re-enables
-it and it then stays inaccessible in D3cold. snd_hda_intel still probes
-it, misreads the all-ones registers and fails noisily:
+When an HD-audio controller cannot be powered up from D3cold,
+pci_enable_device() still succeeds and every MMIO read returns all ones.
+snd_hda_intel then sets up 30 bogus streams and reports a codec in every
+slot before the probe finally fails.
 
-  Unable to change power state from D3cold to D0, device inaccessible
-  number of I/O streams is 30, forcing separate stream tags
-  hdaudio hdaudioC1D0: no AFG or MFG node found
-  ...
-  hdaudio hdaudioC1D7: no AFG or MFG node found
-  no codecs initialized
-  GPU sound probed, but not operational: please add a quirk to
-  driver_denylist
+Patch 1 makes azx_first_init() bail out on GCAP == 0xffff, which stops
+the misprobe at the source. Patch 2 fixes probe_codec() so that a failed
+command is not mistaken for a codec response.
 
-As the driver suggests, add the function with its subsystem ID
-(1462:115a) to driver_denylist so that it is skipped.
+This was found on an MSI GE62 6QD, whose dGPU HDA function is re-enabled
+by quirk_nvidia_hda() but stays in D3cold. That specific machine is
+handled separately by a driver_denylist patch [1]; this series makes the
+generic probe path robust for other machines in the same state.
 
-This problem was found, and the change drafted, with the help of an AI
-coding assistant (Google Antigravity) while auditing the boot log of the
-affected machine.
+[1] https://lore.kernel.org/linux-sound/20261219193200.15773-1-pohaotw@gmail.com/
 
-Signed-off-by: Phineas Su <pohaotw@gmail.com>
----
+The analysis and the patches were drafted with the help of an AI coding
+assistant (Google Antigravity); I have reviewed them and tested them as
+described below.
 
-Notes:
-    The subsystem ID 1462:115a is shared by the GPU (01:00.0) and its HDA
-    function (01:00.1) on this machine. I only have the GE62 6QD to test;
-    if another MS-16J5 SKU uses the same IDs and routes HDMI through the
-    dGPU, a DMI-based entry (like the Ideapad Z570 one) would be needed
-    instead.
-    
-    Testing: Built and boot-tested on MSI GE62 6QD (sound/for-next
-    b68ca538670e, 7.4.0-rc3-test-denylist+). Confirmed snd_hda_intel logs
-    "0000:01:00.1: Skipping the device on the denylist", leaves 01:00.1
-    unbound, eliminates the 30-stream and hdaudioC1D0..C1D7 errors, and
-    onboard Intel PCH audio (Realtek ALC898, card 0) plays stereo audio
-    normally through headphones.
+Tested on MSI GE62 6QD on sound/for-next (b68ca538670e,
+7.4.0-rc3-test-d3cold+) without the driver_denylist patch applied:
+probing 0000:01:00.1 now stops immediately at azx_first_init() with
+"controller inaccessible (GCAP = 0xffff)", eliminating the bogus
+30-stream allocation and all 8 hdaudioC1D0..C1D7 errors, while onboard
+Intel PCH audio (0000:00:1f.3, Realtek ALC898 + Intel Skylake HDMI)
+probes via probe_codec() and plays stereo audio normally.
 
- sound/hda/controllers/intel.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 1f754f04e..9fca221f2 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -2115,6 +2115,7 @@ static const struct pci_device_id driver_denylist[] = {
- 	{ PCI_DEVICE_SUB(0x1022, 0x1487, 0x1043, 0x874f) }, /* ASUS ROG Zenith II / Strix */
- 	{ PCI_DEVICE_SUB(0x1022, 0x1487, 0x1462, 0xcb59) }, /* MSI TRX40 Creator */
- 	{ PCI_DEVICE_SUB(0x1022, 0x1487, 0x1462, 0xcb60) }, /* MSI TRX40 */
-+	{ PCI_DEVICE_SUB(0x10de, 0x0fbc, 0x1462, 0x115a) }, /* MSI GE62 6QD */
- 	{}
- };
- 
+Phineas Su (2):
+  ALSA: hda: intel: Bail out if the controller is inaccessible at probe
+  ALSA: hda: Check azx_send_cmd() result when probing codecs
+
+ sound/hda/common/controller.c | 5 +++--
+ sound/hda/controllers/intel.c | 4 ++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
 
 base-commit: b68ca538670e6fc7c4cf0d58d20be98c7b449da2
 -- 
