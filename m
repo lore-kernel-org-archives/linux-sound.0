@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797709676;
-	b=C+H7hreFDyc4gn3+A4X2M44MjT0A+fj9OsGyBFhzQIayftQMnIxJ39oyp7QnYpzCkZTU
-	 atN4aOCxWCOrDFqw47DQk3sQvqmVI4jTwvsOihz9HZYF8XdOtT0qL4q84G6cvC/Da+iuc
-	 aiQcy0z+iS4Z1cSXBCPbHEIe6UfbyPchPiU/lD6+J1C1jfbzuZn9G47Ic0LPA9zpkhtsf
-	 fECsempCOUuHtC7aUikWQqaYDDnQt2m/POeAF/Vjf4BihzqHL3Z2zEykLxyC1s4cC3M0O
-	 MYIQWQcSBhPe80yveJKtU6bAWOwyA2sAK3VP2NEex9YV09LHvaF7ar9pQq+kqV1goqg==
+	t=1797709692;
+	b=Sg6Y8JkHpCiczPyGZm6IzSkwdAoR8JbpzU9OSKBESDwnsY7eyymevfmm2aQdi2pB0q89
+	 9uzxxTZFgzgY4u3CYmKTj9tgPmP6fFd73oMAk+lkB3BjAAfYu35wFaXUpyRfBlmJueBwm
+	 xD4SlkP3u23svIAbjjoO8Xd83g4+H0Xnp0z5MqAFPP+JWuEhSFzpQGMhfLNK1QzxaoAjQ
+	 JAlh+sW0jRqw/aOR0URNzf1/0wm+Ra72EoZVinJ0YBqgt93PpcMpX3EinOmbZ20Zr2Won
+	 rbdaZTCzKuWx1Q06NbZ0UEabONgpuTzS/mAuoazGUtwX1h6j0ZP6E3feJprFhpWXmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797709676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709692;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gPnseasOPnyRKQWc4tjdEuVnbCEAmCZniLyIPCf7EsY=;
-	b=iTm4hZHYKqYKGm/OcOO6ElDEGwD1B/I65/AdgUMeI10XVwCM2aYJjqnGbOyYpQVAL+UM
-	 rViKZ2KtIH242i7F6XQYb/4b8cxojIdGvjVwmOguB3jg9RBlPrTO7e/wO/pHF2GffnJ20
-	 IfqJjDgZCHkHIzAoNda3lLphahLAvtyzRigGtNbYVZMBJrp7yC3xb8rqTNc7yjPA5FJor
-	 H0Xoo9VELAlBz1Dja+UbtwhlDmHz/WNXrWxMWgNu+9ksRlZKkAB1bwROkbuscqvtcTmAF
-	 kqg9B4x45x8ZZHHnatA2QzUpcL4vthbqi82gElgB3DPWEEnkdmZuekfiWJ+zr8BiANQ==
+	bh=egTftaWtB3UY791KvOMpQsVLHgMylXXSsfNBInpQ0NY=;
+	b=zYd8NbF0IxN+/YfBM/8pFZwAkmwRD5fWIdoyJurwW3jSNqSiNMbO0fY4avHm/xJskVfo
+	 MsHxWWPOZ5NB/shCAhj0gFUUZRbfq/HSBFnXfMVJugo86qrju5X8OEiuMBws+UpvIbDNQ
+	 g9MtAvxxlcVPZ3wEGcu0wNp9rXES7NygjSyLqDh7EcKppwWA9CtgYkQTAMWTLOn6B53US
+	 PTldl5FqrZAp8wC6EvwcK8hTJ+o0x9IvAGghKM9KhX7aA9W3sbvaWObnn+E4cq8PQasgs
+	 j2qUeGnStDWFfj+T9abHVizzIBiluyYkmTveq7AwQTKo3wXA6LLFfyC+GGIQBNrbr6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dsKlv/d1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5YMlOl7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C972606A32F
-	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BAE606A32F
+	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:48:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsKlv/d1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AA51F000D9;
-	Sat, 19 Dec 2026 19:47:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5YMlOl7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A1F1F000D9;
+	Sat, 19 Dec 2026 19:48:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797709676;
-	bh=gPnseasOPnyRKQWc4tjdEuVnbCEAmCZniLyIPCf7EsY=;
+	s=k20260515; t=1797709691;
+	bh=egTftaWtB3UY791KvOMpQsVLHgMylXXSsfNBInpQ0NY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dsKlv/d1rOmoFHmxcyutmiXQUvhT/DIyvDu+CZDi+AYZKslGVvh0m1D34IOyA0wn1
-	 hdZ8n6iAcHv4pwz+aqplT6il9iLEBw1VLr6Vi5egEQ4t7DcWVfQDs9Xkj7m93nh2eK
-	 P2j3k9NvKN9kW4KtO43gjxV8WQqaaFvrK1ECq8Lk1RAKT4GSqb9YRVe5ZIXHxjySJh
-	 mVfSOusmufZXrF7smdU3YvUMRcwNs2AA0XEopF9nR0hws/ZlKLZVnEvygRnXhjuNl+
-	 wpV68sinYlzgLk3GsD1/SY4EFP0cv/08Rbe3Suc46XilNf2nIv+iVWFPezFn1jUU6e
-	 Ifi8+tRKYa2wQ==
-Message-ID: <sashiko-outbox-279801@kernel.org>
+	b=j5YMlOl7K3yjKRYHiv/Io2H8b7xzvPfKpzVPC4ABuoUFkYpSlpBHTOwhsKJ/CKVys
+	 zvs+9KJfyA0cr6H64bXCDcbVvZeyAbSuhgPVjZk6CvcY+ieRdj1+pPjyes6f8s3PIQ
+	 QNbOS2ioNpI0Hs0YuVfGXhowSNZFGdhShBseeWjBhGqqYI4fIbgZ4/UxdiIRS94Od9
+	 xIOhIK9VMRbh8SZgfov8nUXuu/8sD117mUnfij3/X+cDmDbyzlu31XmFrhnlyjur9b
+	 lRLSUXzsDb0FFwLKMm7r+4JDdPuakM/MLKzHdeE7hS66uKwzmCGQJNofTJ5LMv88gQ
+	 yDyWkuQifbr4Q==
+Message-ID: <sashiko-outbox-279802@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ALSA: hda: Check azx_send_cmd() result when probing
- codecs
+Subject: Re: [PATCH 1/2] ALSA: hda: intel: Bail out if the controller is
+ inaccessible at probe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Phineas Su" <pohaotw@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261219193631.15948-3-pohaotw@gmail.com>
+In-Reply-To: <20261219193631.15948-2-pohaotw@gmail.com>
 References: <20261219193631.15948-1-pohaotw@gmail.com>
- <20261219193631.15948-3-pohaotw@gmail.com>
+ <20261219193631.15948-2-pohaotw@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,62 +61,54 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:47:55 +0000
+Date: Sat, 19 Dec 2026 19:48:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ALSA: hda: repeated busy-wait chip resets in
-  azx_probe_codecs() on dead MMIO
+- [Medium] ALSA: hda: intel: GCAP check runs after capability parse and
+  pci_set_master()
 --
 
-commit 7ba8ea9a214fa779120524f0181d337d50a878f0
+commit 665f61982c83af53724d4f67591a553c2424b718
 Author: Phineas Su <pohaotw@gmail.com>
 
-ALSA: hda: Check azx_send_cmd() result when probing codecs
+ALSA: hda: intel: Bail out if the controller is inaccessible at probe
 
-This commit checks the return value of azx_send_cmd() in probe_codec() and
-skips azx_get_response() when sending the command fails.
+This commit checks for GCAP reading 0xffff in azx_first_init() and
+returns -ENODEV early when the HD-audio controller is inaccessible.
 
-> diff --git a/sound/hda/common/controller.c b/sound/hda/common/controller.c
-> index 18dae022b324f..2a59f78da917e 100644
-> --- a/sound/hda/common/controller.c
-> +++ b/sound/hda/common/controller.c
-> @@ -1126,8 +1126,9 @@ static int probe_codec(struct azx *chip, int addr)
+> diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+> index 1f754f04eea8d..556bcafd8d483 100644
+> --- a/sound/hda/controllers/intel.c
+> +++ b/sound/hda/controllers/intel.c
+> @@ -1965,6 +1965,10 @@ static int azx_first_init(struct azx *chip)
 > =20
->  	scoped_guard(mutex, &bus->cmd_mutex) {
->  		chip->probing =3D 1;
-> -		azx_send_cmd(bus, cmd);
-> -		err =3D azx_get_response(bus, addr, &res);
-> +		err =3D azx_send_cmd(bus, cmd);
-> +		if (!err)
-> +			err =3D azx_get_response(bus, addr, &res);
->  		chip->probing =3D 0;
->  	}
->  	if (err < 0 || res =3D=3D -1)
+>  	gcap =3D azx_readw(chip, GCAP);
+>  	dev_dbg(card->dev, "chipset global capabilities =3D 0x%x\n", gcap);
+> +	if (gcap =3D=3D 0xffff) {
+> +		dev_err(card->dev, "controller inaccessible (GCAP =3D 0xffff)\n");
+> +		return -ENODEV;
+> +	}
 
 [Severity: Medium]
-Can returning -EIO here cause repeated busy-wait chip resets in
-azx_probe_codecs() when controller MMIO is inaccessible?
+Does checking GCAP here run too late for AZX_DRIVER_SKL controllers and
+pci_set_master()?
 
-Previously, ignoring azx_send_cmd() let azx_get_response() return 0 and
-skip the error path in azx_probe_codecs().  With probe_codec() now
-returning -EIO on dead MMIO, azx_probe_codecs() runs azx_stop_chip() and
-azx_init_chip(chip, true) on every slot while bus->codec_mask is non-zero.
+Earlier in azx_first_init(), AZX_DRIVER_SKL devices call
+snd_hdac_bus_parse_capabilities() before GCAP is read.  On an
+inaccessible controller, it reads LLCH as 0xffff and immediately passes
+that offset to _snd_hdac_chip_readl().
 
-Commit "ALSA: hda: intel: Bail out if the controller is inaccessible at
-probe" only guards intel.c, so cix_ipbloq_hda_probe() still calls
-azx_probe_codecs(chip, 8) synchronously.  When STATESTS reads 0xffff,
-clearing bits 0..7 leaves bus->codec_mask non-zero and resets all 8 slots.
+Because azx_probe() only requires a 0x200-byte BAR0 (and Intel HDA BAR0
+is typically 0x4000), reading at offset 0xffff goes past the ioremap
+mapping and can cause a page fault during probe.
 
-On all-ones MMIO, each reset busy-spins 200 ms via udelay(10) in
-hdac_wait_for_cmd_dmas(), sleeps 100 ms in
-snd_hdac_bus_enter_link_reset(), and spins 1 ms with IRQs disabled in
-azx_clear_corbrp() when !bus->corbrp_self_clear.
+In addition, pci_set_master() runs right before this check, so returning
+-ENODEV here leaves PCI bus mastering enabled.
 
-Across 8 slots, this turns a sub-millisecond failure into a ~2.4 s probe
-stall with ~1.6 s of CPU busy-spinning.  Should azx_probe_codecs() bail
-out instead of resetting when the controller stops responding?
+Moving the GCAP read and 0xffff check right after pcim_iomap_region()
+and the bus->addr assignment avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219193631.1594=
-8-1-pohaotw@gmail.com?part=3D2
+8-1-pohaotw@gmail.com?part=3D1
