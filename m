@@ -1,99 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797664278;
-	b=OX0FCmAR/qrZozMAeWk9Azm1OeLJjK8VR/yaYUIpqSrmIlBarPX9rH2U50a8ypp9pqTK
-	 Z9Gl8UD4T265bsaZTY1wLKJOKAlcQJ6yv3S3J/2M4Vr489jqJu9VlIVv6J2ZIAfZjcE/7
-	 2khUhj0tu/4Oz7KIkRcBUinT1Kz9jwgDOrfT51Vs6fV+LRuKAsy4CEmxDSPiSZN/fk6NV
-	 KfSn14ouQTuN/WdUof7VK7PgPnnxxb09THtxmKGn18SQK1YV+ley2qpFrY0NqDe/dk2ls
-	 9v1KWJ2FgyZhrIAyW1p3lK/ad1ox+f6298Dp4cffMN37b8BVJXMKHNvyWYBYq6EZBLw==
+	t=1797664779;
+	b=t71hjzNpV94CVAjMv1RAgLd210Rhwi/aovZLQB99/EwiEtOBbmbn9xd+ZlQwtVX1RlBC
+	 HXI0Lxj3Yqsk2EdfhiArCgiauch6FGLTlR4UAQpIRDD3rpOnriWVK7kV94FRZdsgwwnM8
+	 KhisWDa/86M7w77PxkrDyptqquVE1OnzgAugy8TLJ1rnALqeD4QD2yPLe3/8NX5yEevPJ
+	 /CLr8WNSSoamCAp9cPsPyxRb8b8Zpr7ySpw68y6KhLCk7+R/4bfc0FYV5ZR5ViCWyorl8
+	 yG+oKGrrOUsHu/zfeYFUPyByQ3ZHKAM6/29kxIDOZVspqpjbMHdBM9zMQpDexQ5jrMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664278;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-	b=olOTIey53LvOIYZPwMQjqVT0krNueOewrP6NDq+mJAoSZwo+zwPzm9WdKl1SCJfv2XgO
-	 YN2rcu3gAXv5NS1PmfPi5xv3XEpVDM0XS8EY0cRnqM/30R52QN7vhajS8jDJOjdiabfZy
-	 KeJsBIM2fa+YOB5yfu5Dqf2OmPk1lAZIGjFU2WOukMKvKDQCDMya20S/71CcuSNpUsvDN
-	 fsFy3PNUccu7jZuC/Fx6UDIhpsA5Q6l0+T+xuWC/XOy1VMoK9Fhxb0uR+br251qL/dviW
-	 +j1PridgyaX/YxGl82AfVy9ZK9D/bej3CjSeSxJYMSIfi/pNfxI8zNB15tOJQkL4Glg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664779;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=9uUfeOXv58T2iZn0e78AO8ybqxy5zMkTIWrPYA5n1/k=;
+	b=g/eyy+3hYx/6oAS2R4byledVkiyA2kVECaZRIazH4bXIQZx+b9fcAT51bXthLTIxRL6g
+	 RhC+8E+iGXWVrQWpRRXs80hXuTyk3t5pTkX47MO+jo7MaqWvrYkn8MAFUEZvzM9yLnhY9
+	 rXtRq+C6LHlJtNikpqfTatcdW8a13K56ARfrb+b8kVioAo7H7yvVIRrbF0eY7qH5EUnAM
+	 Q/ER7pmpHmv6z+QVJGEr1kWKwSxvPvpzkAESJ7gwnmbraUBs5i5GtvqBv86O8nCUhU9bq
+	 rYgVLWPxvMlABJbYNJLa/tyknS8tAS2RfHSQFdVFu/ywecJURpezEHjqO9nUdOSyE6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdEqYemW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=YpRyG1m4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDC5606A336;
+	Sat, 19 Dec 2026 07:19:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=YpRyG1m4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797664779;
+	b=hyUgTYNysjCRSShligs5YWuvaXn+ZBb4txDeg/T+JB391/zfVUpJYV4HOU10pLWRkmtx
+	 V8fcNryujEPqwWWCVYWzeJLxytVEjZX7mF5N02CUpTfdcY/X0vVYt22YxjMKXqvIrzUBf
+	 sJnCDUSsDf1CloVv+b1JPwMDQl4GNxrfKyf6farguRoGwNfn+x7LFuj6xzXTZNL2PkX/d
+	 QXzotoJPtZBxSAWgmRL+E3+Tc7PGa5MLtkENcvfT8u5T36XMVBqWNQnV5acWlaiP4i1IM
+	 4YZ9DNfvZN0uEsJkI4U12kU6Qsoxcif/6SSZyRqxLWzNmgTummKnofSe87fJ7mwKzPw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797664779;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=9uUfeOXv58T2iZn0e78AO8ybqxy5zMkTIWrPYA5n1/k=;
+	b=QvKedQWbFtZcbGDx1eLnbfGB7BqvEuN/khC/9RhyROcvhruhDac59epnKDSHgPaUiLgO
+	 GGlKaqMNb0OgbiPBbHCpTUv/8eUIFxYIY5OyGuBg2EiPeE8+DNPaXB/jmzexDV9hYod2P
+	 pE7x5xCrXzFbi77UNsP1jWH9SXfT1z5LBDUHy/k8aLzxX6Km7WGOov9nGXguVZM+iFApJ
+	 eVmJWsFrYReHNHNUdnwZDkkfivBI8SZLYVLgZWBL7pDM8WyDNZQztNJE2G4YXlmPTG03F
+	 oLa7a9S55imMaYPZoGO/ersnlO39idyd0bshb4Th05/pKnDCu909W5Ld7bPDSELC9XQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16A9606A32D
-	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 07:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16A9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YdEqYemW
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3411489a12.1
-        for <linux-sound@vger.kernel.org>; Fri, 18 Dec 2026 23:11:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797664276; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A6XZRLK5dU2OTzK3+Ug7daJ/zbw+Ra+ZPd3n6bQeZUE5KiNjANEyTDH01VQ/ZRrfcp
-         FGNP4ObObJHMRtkjRhHy45SMBrm/drdhoS/FQm1Kl5RjcfvUhRVsVDe3kuykY8KuIT93
-         oHCnFcLvBGy4CQJVN4umf2SKdV4eDkUPX8qtNCX3LHEK6PSjnuq0XrB8E3DKXL56Dm+z
-         8bymScWEZ1BU0oDT+diVePmF2XGfHk+m6H0ezYAXbNHcI/uEsxHw7SbPBpjugeuqdCF4
-         azqM2MYhU65WlE4G9/1T+OY0lr+3CgLhd2OSyAbR28JOo7GeNy6B0fTBCNtqAAMdIo5K
-         yLMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        fh=UL6U0euCtuBgjR+VaRz2qu5J8ArQQQLmgFoLPIbHTOA=;
-        b=kN68Jb8izOe1UTVqEAlVpmLuz7i3S+2dCoeqd9GO4bhEMGF2d4tTg+h/b+hodFcBNA
-         txf5tZt/9rGC4EXuRb4UHp3kRmUg74/jW9SI4BInk47wvROar4e6AKJJgUtS8Wr06S72
-         rLJIfDU+FPyYsQzKPQ9qjrNtBmTMVj3Yr3qolAe/tHDVj7jeFAus0kKUqR+lLEZxTMOj
-         SI1I2RB6zlXfA9AjqWvA6kTWc4i+u9nNvdGYvHGPtmT0k0tCH7v+5RTqWqvYTmgZ3IfT
-         4E1LpvK+2b3fsYaAiKsGdDLCuJsJG8OoKXemXAjWwFX9Io+lgOvKOh2XukWMqWFxhQ9L
-         2/SA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797664276; x=1798269076; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        b=YdEqYemWwk4HpgRLnS8AHxOiKHWHqLoORLDLW7BScluAFq+giUaoOdV+JIS8hFitRM
-         zeRE5pIe4H7rUmboAsQHCalghdlWcHt9d5IBQIj5ASFeHmok1e80/Xt+4Uh+YyHh0hhm
-         +svi4y02V7oU8iR2Odiyh/H3R3LfXJjceAl7dRQBoHhxDBhg/+uV4JIFi/SNoEopgNxL
-         2SpuNIT4KRHEC6/2LdsM/J1qKQ+czW6XSHfAUi7fKX68BSSOV6gzr+68+0YFSauJN1q0
-         JXZvmNGBZmQp8UDcdvPUkR7ud9HWCDEUTOFWN7bxt7UC8A69gPPy4J9Az4fSUrn1O0T6
-         RRuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797664276; x=1798269076;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        b=uMg/MnGJqXM9QLSFp5MHnvoFGcTEZn76tGOzejEEOkjhdeeGVt4sGF75DoictYYhJL
-         CQQ25wa/BpIQWYL1YRhJIncmyrIaO2vgbQSZDnMSWawMHp0yvxrYoC+0m7QqJCzJHFIZ
-         6LGZDyqwIUlx39S7pCKGitnJ38tHUBKEmkkrOLSRL1bGS72QDO1jWhPVkZtQ9GWq3kfd
-         ofw9gq5GwRiQ+ofomdmioSt6OD6LSA0/E2kmnIasWd3ccIKwH4UvA5b/oRBLeI78/xyM
-         yT83I89xstJoTUSwvxzCLQzCEH4oskZJeF5uXEpdBRoZblAI3dtBM9q3ZYDFzoxxBHdS
-         7MiQ==
-X-Gm-Message-State: AB4q+uF7HRqF6ThYFpEgoTepUmtpjW2tvB9rUXXHigsv96vUC8Am6GM0
-	oUT4jvg6aJGA3y/LhLYzq3rEsM3919hZb+IEiZ9gistLy9CAsPgjaIWYz+7EtBbFmukAh1RuHU9
-	C1UYerF7ke03HyDBeVcYhOjdNpJW+YoUb1aUydtKGcrjI
-X-Gm-Gg: AZFdTZdV0hDe98xGccd4Z9uxvEDDbWwF09qTzuNltReT5lS/TaUqGE7w4gNw4WaaF29
-	jnbbI6GEzEuh/1fa2uzZ7+teHIqI8ZgnYtD72DmNM+YJbLXtqgv4gCbJScnmMKTXOGXKsRARbl1
-	WBOvyDsczlAEZXYcBAbP4AMpGC6ZAu9ipN6eagWU+n+6q4aoJtEJr68a2F3cPEkZRqsIatmB0Ew
-	cJsHoCwFpavpn9b4B5hGxk+4+ziYTeBUgvkxOo2a7KL/4FEbdMWp5i28b+G+x93biwR80+Nom9w
-	RIG0zqx15jLBW3C1HKLVTLqIBOYve/GGSy7fALIztsRh/Qya6ZZ3mYd9c5eHgDT9F6wJ7mm6fS9
-	6SkcvJbkUKM/J5ggplOCbO2FFPIEyS7MKJMLOIOyTIZ4FZzn4hmQmZ/ZXbohfJEfVE5CskG8kn8
-	OxusSvwAg9kTLvAs1qzVgLJhJs7vhuQVugNyBy
-X-Received: by 2002:a05:6402:2101:b0:6b7:221c:beb with SMTP id
- 4fb4d7f45d1cf-6ce5e5e9868mr310870a12.0.1797664275874; Fri, 18 Dec 2026
- 23:11:15 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1ABD61F000DB;
+	Sat, 19 Dec 2026 07:19:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1797664779; bh=9uUfeOXv58T2iZn0e78AO8ybqxy5zMkTIWrPYA5n1/k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=YpRyG1m4r0k8ei4/nYTi8nMlHDm7C6T0IO5hL20wn73mV2TzUuwsZM3tMB7HOaCx3
+	 b4O7aEMpamjlVDhWj7rPxVkE/UE9S5TIBNiu0cPHzB20uRarDbsB4E1ITXSUNC3AkE
+	 RNbC23IYZxgSCqInKO1iOVKglV9AVrgVpM0jhUpc=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9C9E05573F;
+	Sat, 19 Dec 2026 07:19:37 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Sat, 19 Dec 2026 15:16:35 +0800
+Subject: [PATCH 2/2] ALSA: usb-audio: Defer Feature Unit range diagnostics
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,33 +77,271 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218225909.8647-1-realbloodik@gmail.com> <sashiko-outbox-278752@kernel.org>
-In-Reply-To: <sashiko-outbox-278752@kernel.org>
-From: =?UTF-8?B?0JPQtdC+0YDQs9GW0Lkg0K/QutC+0LLQtdC90LrQvg==?= <realbloodik@gmail.com>
-Date: Sat, 19 Dec 2026 09:11:04 +0200
-X-Gm-Features: Aa3M54oTW_nRa77dECQjCa6xQLLCGROFmqCbe7LnwsRv5WPQv_Kqx-XxuF5fViw
-Message-ID: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R G10
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, broonie@kernel.org, Vijendar.Mukunda@amd.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-sound-v1-2-958a8bdf2fdd@linux.dev>
+References: <20261219-sound-v1-0-958a8bdf2fdd@linux.dev>
+In-Reply-To: <20261219-sound-v1-0-958a8bdf2fdd@linux.dev>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-sound@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
+ zhanjun@uniontech.com, kernel@uniontech.com, 
+ Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797664775; l=9903;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=B6cSMkVEyWQ7nwipoNx2X4yapzG93dQnUPnHifYXiKc=;
+ b=+67BPrDZ6oMB82Wda3u8R6bpbcY32dWQuYYvpEec3rYEwajkUs0LXN6vl9m+55H75YgVN3Mgw
+ DWGObiRdoWFBIOQoQ0eS4xiWdh6jBkGG+Jmf+kDNgtwBKU+Z5ndjxjX
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-On Sat, Dec 19, 2026 at 01:06, sashiko-bot@kernel.org wrote:
-> Is this new entry in yc_acp_quirk_table[] redundant with the earlier
-> Hewlett-Packard HP 255R G10 entry?
+get_feature_range() can report bogus dB values before a range quirk
+corrects them. Feature Unit quirks can also announce changes to
+controls that the driver subsequently discards.
 
-Yes, it is redundant. My machine reports DMI_BOARD_VENDOR
-"Hewlett-Packard" and DMI_PRODUCT_NAME "HP 255R 15.6 inch G10
-Notebook PC", so it already matches the existing entry from
-commit 00aef6b609bf ("ASoC: amd: yc: Add DMI entry for HP 255R G10
-laptop"). I tested on 7.0, which does not have that entry yet.
+Check the initial dB range silently. Report bogus values only for the
+final range of a volume control that uses the standard dB scale.
+Distinguish a missing initial scale from a TLV explicitly disabled
+by a quirk so that a range correction cannot re-enable the latter.
 
-Please drop this patch.
+Keep device-specific matches at debug level and report the resulting
+TLV and minimum-mute settings only once the range is usable.
 
-As that commit was merged without Cc: stable, it would be nice to
-have it backported: on 7.0 the internal DMIC of this laptop does
-not work without it.
+Fixes: d06999ca3187 ("ALSA: usb-audio: allow overriding mixer volume minima")
+Link: https://lore.kernel.org/all/sashiko-outbox-267756@kernel.org/
+Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+---
+ sound/usb/mixer.c        | 60 +++++++++++++++++++++++++++++++-----------------
+ sound/usb/mixer_quirks.c | 31 ++++++-------------------
+ 2 files changed, 46 insertions(+), 45 deletions(-)
 
-Thanks,
-Heorhii
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 7d58793d468c..b4341ed027b8 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -1315,8 +1315,13 @@ static bool mixer_has_standard_tlv(struct snd_kcontrol *kctl)
+ static void set_mixer_volume_tlv(struct usb_mixer_elem_info *cval,
+ 				 struct snd_kcontrol *kctl)
+ {
++	/*
++	 * Keep the callback even if the initial dB range is bogus.
++	 * This lets us distinguish a missing dB scale from one
++	 * explicitly disabled by a quirk.
++	 */
++	kctl->tlv.c = snd_usb_mixer_vol_tlv;
+ 	if (cval->dBmin < cval->dBmax || !cval->initialized) {
+-		kctl->tlv.c = snd_usb_mixer_vol_tlv;
+ 		kctl->vd[0].access |= SNDRV_CTL_ELEM_ACCESS_TLV_READ |
+ 				      SNDRV_CTL_ELEM_ACCESS_TLV_CALLBACK;
+ 	} else {
+@@ -1491,7 +1496,7 @@ static int read_mixer_range(struct usb_mixer_elem_info *cval, int default_min)
+ 	return 0;
+ }
+ 
+-static int update_mixer_db_range(struct usb_mixer_elem_info *cval)
++static int update_mixer_db_range(struct usb_mixer_elem_info *cval, bool report)
+ {
+ 	/* USB descriptions contain the dB scale in 1/256 dB unit
+ 	 * while ALSA TLV contains in 1/100 dB unit
+@@ -1508,17 +1513,15 @@ static int update_mixer_db_range(struct usb_mixer_elem_info *cval)
+ 			/* totally crap, return an error */
+ 			return -EINVAL;
+ 		}
+-	} else {
+-		/* if the max volume is too low, it's likely a bogus range;
+-		 * here we use -96dB as the threshold
+-		 */
+-		if (cval->dBmax <= -9600) {
++	} else if (cval->dBmax <= -9600) {
++		/* A maximum volume of -96 dB or less is likely bogus. */
++		if (report && cval->max > cval->min)
+ 			usb_audio_info(cval->head.mixer->chip,
+ 				       "%d:%d: bogus dB values (%d/%d), disabling dB reporting\n",
+ 				       cval->head.id, mixer_ctrl_intf(cval->head.mixer),
+ 				       cval->dBmin, cval->dBmax);
+-			cval->dBmin = cval->dBmax = 0;
+-		}
++		cval->dBmin = 0;
++		cval->dBmax = 0;
+ 	}
+ 
+ 	return 0;
+@@ -1562,7 +1565,7 @@ static int get_min_max_with_quirks(struct usb_mixer_elem_info *cval,
+ 		snd_usb_mixer_apply_special_range_quirks(cval, kctl);
+ 		apply_mixer_range_table(cval, kctl);
+ 	}
+-	ret = update_mixer_db_range(cval);
++	ret = update_mixer_db_range(cval, kctl && mixer_has_standard_tlv(kctl));
+ 	if (ret < 0)
+ 		return ret;
+ 	init_mixer_values(cval);
+@@ -1618,8 +1621,10 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
+ 			      const struct usbmix_name_map *map)
+ {
+ 	struct usb_mixer_interface *mixer = cval->head.mixer;
++	bool volume = cval->control == UAC_FU_VOLUME;
++	bool mapped_db = volume && map && map->dB;
+ 	bool had_standard_tlv = false, special_tlv;
+-	bool rule_applied;
++	bool rule_applied, report_db;
+ 	int ret, db_ret = 0;
+ 
+ 	ret = read_mixer_range(cval, 0);
+@@ -1628,10 +1633,11 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
+ 
+ 	if (!ret) {
+ 		snd_usb_mixer_apply_special_range_quirks(cval, kctl);
+-		db_ret = update_mixer_db_range(cval);
++		/* A range quirk may still fix an invalid dB scale. */
++		db_ret = update_mixer_db_range(cval, false);
+ 	}
+ 
+-	if (cval->control == UAC_FU_VOLUME) {
++	if (volume) {
+ 		check_mapped_dB(map, cval);
+ 		set_mixer_volume_tlv(cval, kctl);
+ 		had_standard_tlv = mixer_has_standard_tlv(kctl);
+@@ -1645,31 +1651,43 @@ static int get_feature_range(struct usb_mixer_elem_info *cval,
+ 		return ret;
+ 	}
+ 
+-	/* Don't replace a device-specific TLV or re-enable one it disabled. */
+-	special_tlv = !mixer_has_standard_tlv(kctl) &&
+-		      (had_standard_tlv ||
+-		       (kctl->vd[0].access & SNDRV_CTL_ELEM_ACCESS_TLV_READ));
++	if (had_standard_tlv)
++		special_tlv = !mixer_has_standard_tlv(kctl);
++	else
++		special_tlv = volume && kctl->tlv.c != snd_usb_mixer_vol_tlv;
+ 
+ 	/* A valid user override replaces the entire table entry. */
+ 	rule_applied = apply_mixer_range_override(cval, kctl, map, true);
+ 	if (!rule_applied)
+ 		rule_applied = apply_mixer_range_table(cval, kctl);
+ 
+-	if (rule_applied) {
++	/* Recheck an initially missing dB scale with diagnostics enabled. */
++	report_db = volume && !mapped_db && !special_tlv;
++	if (rule_applied || (report_db && !had_standard_tlv)) {
+ 		int dbmin = cval->dBmin, dbmax = cval->dBmax;
+ 
+-		db_ret = update_mixer_db_range(cval);
+-		if (cval->control == UAC_FU_VOLUME && map && map->dB) {
++		db_ret = update_mixer_db_range(cval, report_db);
++		if (mapped_db) {
+ 			cval->dBmin = dbmin;
+ 			cval->dBmax = dbmax;
+ 		}
+-		if (cval->control == UAC_FU_VOLUME && !special_tlv)
++		if (volume && !special_tlv)
+ 			set_mixer_volume_tlv(cval, kctl);
+ 	}
+ 
+ 	if (db_ret < 0)
+ 		return db_ret;
+ 
++	if (volume && cval->max > cval->min && (special_tlv || cval->min_mute)) {
++		const char *tlv = "disabled";
++
++		if (kctl->vd[0].access & SNDRV_CTL_ELEM_ACCESS_TLV_READ)
++			tlv = special_tlv ? "custom" : "standard";
++		usb_audio_dbg(mixer->chip, "%d:%d: %s: TLV %s, min_mute=%d\n",
++			      cval->head.id, mixer_ctrl_intf(mixer), kctl->id.name,
++			      tlv, mixer_has_standard_tlv(kctl) && cval->min_mute);
++	}
++
+ 	init_mixer_values(cval);
+ 	return 0;
+ }
+diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+index 6ab868182ff5..8d442fc66f34 100644
+--- a/sound/usb/mixer_quirks.c
++++ b/sound/usb/mixer_quirks.c
+@@ -5462,19 +5462,16 @@ static void snd_usb_apply_db_scale(struct usb_mixer_interface *mixer,
+ 				   struct usb_mixer_elem_info *cval, struct snd_kcontrol *kctl,
+ 				   const unsigned int *scale, const char *desc)
+ {
+-	if (!scale) {
+-		usb_audio_info(mixer->chip, "clearing %s dB scale on [%s] (%d/%d/%d)\n",
+-			       desc, kctl->id.name, cval->min, cval->max, cval->res);
++	usb_audio_dbg(mixer->chip, "[%s] matched %s dB scale quirk (%d/%d/%d)\n",
++		      kctl->id.name, desc, cval->min, cval->max, cval->res);
+ 
++	if (!scale) {
+ 		kctl->tlv.p = NULL;
+ 		kctl->vd[0].access &= ~(SNDRV_CTL_ELEM_ACCESS_TLV_READ |
+ 					SNDRV_CTL_ELEM_ACCESS_TLV_CALLBACK);
+ 		return;
+ 	}
+ 
+-	usb_audio_info(mixer->chip, "applying %s dB scale quirk on [%s] (%d/%d/%d)\n",
+-		       desc, kctl->id.name, cval->min, cval->max, cval->res);
+-
+ 	if (kctl->vd[0].access & SNDRV_CTL_ELEM_ACCESS_TLV_READ &&
+ 	    !(kctl->vd[0].access & SNDRV_CTL_ELEM_ACCESS_TLV_CALLBACK)) {
+ 		usb_audio_warn(mixer->chip,
+@@ -5501,10 +5498,6 @@ static void snd_usb_apply_db_scale_val(struct usb_mixer_interface *mixer,
+ {
+ 	snd_usb_apply_db_scale(mixer, cval, kctl, scale, desc);
+ 
+-	usb_audio_info(mixer->chip,
+-		       "overriding [%s] val (%d/%d/%d => %d/%d/%d) to fit %s dB scale quirk\n",
+-		       kctl->id.name, cval->min, cval->max, cval->res, min, max, res, desc);
+-
+ 	/*
+ 	 * We are not fixing the cached values, as get_relative_value() will
+ 	 * ensure userspace always sees compliant ones.
+@@ -5642,9 +5635,7 @@ static void snd_ab13x_quirks(struct usb_mixer_interface *mixer, struct usb_mixer
+ 		 */
+ 		snd_usb_apply_db_scale_val(mixer, cval, kctl, scale, "AB13X", -5500, -100, 300);
+ 	} else if (cval->min == 0 && cval->max == 8191 && cval->res == 1) {
+-		/* The final effects will be printed later. */
+-		usb_audio_info(mixer->chip, "applying AB13X Capture quirk (0/8191/1 variant)\n");
+-
++		usb_audio_dbg(mixer->chip, "detected AB13X Capture variant (0/8191/1)\n");
+ 		if (deconflict_capture_tlv_quirks(mixer, kctl))
+ 			snd_usb_mixer_fu_quirk_linear_scale(mixer, cval, kctl);
+ 	} else {
+@@ -5722,9 +5713,7 @@ static void snd_usb_mv_silicon_quirks(struct usb_mixer_interface *mixer,
+ 				      struct snd_kcontrol *kctl)
+ {
+ 	if (cval->min == 0 && cval->max == 4096 && cval->res == 1) {
+-		/* The final effects will be printed later. */
+-		usb_audio_info(mixer->chip, "applying MV-SILICON quirks (0/4096/1 variant)\n");
+-
++		usb_audio_dbg(mixer->chip, "detected MV-SILICON variant (0/4096/1)\n");
+ 		if (deconflict_playback_tlv_quirks(mixer, kctl) ||
+ 		    deconflict_capture_tlv_quirks(mixer, kctl))
+ 			snd_usb_mixer_fu_quirk_linear_scale(mixer, cval, kctl);
+@@ -5804,19 +5793,13 @@ void snd_usb_mixer_fu_apply_quirk(struct usb_mixer_interface *mixer,
+ 
+ 	/* lowest playback value is muted on some devices */
+ 	if (mixer->chip->quirk_flags & QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE)
+-		if (strstr(kctl->id.name, "Playback")) {
+-			usb_audio_info(mixer->chip,
+-				       "applying playback min mute quirk\n");
++		if (strstr(kctl->id.name, "Playback"))
+ 			cval->min_mute = 1;
+-		}
+ 
+ 	/* lowest capture value is muted on some devices */
+ 	if (mixer->chip->quirk_flags & QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE)
+-		if (strstr(kctl->id.name, "Capture")) {
+-			usb_audio_info(mixer->chip,
+-				       "applying capture min mute quirk\n");
++		if (strstr(kctl->id.name, "Capture"))
+ 			cval->min_mute = 1;
+-		}
+ 
+ 	if (mixer->chip->quirk_flags & QUIRK_FLAG_MIXER_PLAYBACK_LINEAR_VOL)
+ 		if (cval->control == UAC_FU_VOLUME && strstr(kctl->id.name, "Playback"))
+
+-- 
+2.56.1
+
+
