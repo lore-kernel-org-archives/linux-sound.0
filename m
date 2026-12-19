@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797709006;
-	b=p8fm7sjXLa1tVPOwgW2lsN+0dx/UYu9GVNSDZ51/03TZDSglOwxPkkSu+jjBCIi6Z9nz
-	 R+1JNSKBkqQfXdAYZBC/yZlQ3agXq4MAAG7SnEd+cMXDzkhcfBIOzuJjJDUcG+sfT48Rj
-	 9GMRFkuCCEQmh8lS9Tm/jH+5KSXmCiTmDcu/EtnPVveZMeMHmlKy/Dujk9OLQMU7ID6D8
-	 KCCIBSqr7FiJBtTh/tcE275hlybqktCok4DcuGmqOCvG+tj3vqA6kXTBDVaj6XGt4xYt/
-	 ycccxI/5Fqdr47D0/ImlDs0tf2Z0JADxIvMY8YuMOqx105Ee5APlS+w1x2YnHoQVLiQ==
+	t=1797709009;
+	b=kiNQds7NvhPy8O17UfGtaHeTzHG0FXfQjZ1nFGG7Ui9+zpZ7STJK6W1rZw0HpmhAfbuT
+	 soARYROYlMWW+6E6CN3lEkEfpICKRzMmMASX6xj0T22g2Y5dBpPLidkzhwMBK7UClLx3q
+	 Ze6vlUklanZTiL0MX5CJJYwGbrb9XV1ZzNIfZhsoYkF5fp9K6kzs4DZqY5clITLAN8nHa
+	 yVwBbZcMXQOmlLFkVABS0act/7+SAd9eyBb09G2mAMJI9TL4oWOG1/a+MaqPh/Cq6j4z+
+	 Xx7l7X698UsLfN2s7zSlwJXPcFOmqYXMpdW1hbzwFHVmZ/KhMWJLDNcyXLrKApwIxGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797709006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9xdVpM/tuRXX2nVq6op/sR38ra9K9VKlY+qmGMMrUH0=;
-	b=BGw0useGZtmDANj71MTy4nDkT9v2jaqRBSyqbHUY05WdoGwAwxCxQASU7Nzs/WMmZZJa
-	 hDbbmsfMHNPh839QSxhbyxNG6HkbcxmMnJx03Xd6X2+karaPbzD7DpHVXicklZzP2ldLe
-	 SOh8HjPSH3YgfNrIw6UAABtK5gofC3D9ItJ1+itDr70Wtvmeg+kNVqAscxc8fGYnQSPKO
-	 uZJ91psX0stMQ6I4mztgsQVeVPTwcAvpBc0p9226fMvPMw542aRGmYZxU9/a4xBlJ67vU
-	 cG8ulPF69i6bmQCqD8uMdsK2xc7CwSqjIl0kxnn+8NHgovh5BbxSl93sxJPjoDGYs1A==
+	bh=cH61F7US3v+QKbzSEmJsFEUuxerXZ1SEYC2UAXATu+I=;
+	b=Cp5QMVBWKQEnjNBvf5diP5SeLU/bRmNvoklCQ79DhDaUiu/yL/6DnpK2nMDSinWcNEoj
+	 +UcdIVgNoxU2y3ywI3cZKzNJx/SlWwImvK1U5N9tHqvAtJ9kDwrNzUiKh1xG7bPNiLMmZ
+	 FkU8xicrgZpQcEEDTChAfNJGUYHD7FzkLhUAGwhVcegW1FlODVDEDmc3oXgOqxH1am185
+	 fsQC7EM5hgWM6O06Zt7yVLiKS7sqw+/W1+db3b1C+pwEg6kMxcLqEW0pzC6U55MD2sjcO
+	 e7zE3v2WlIKTCye4VS7BXRPv1tNrqclh6tFi9cxJ2rmYS1g2YjdH6SIsyt6l/scft3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NA29BnMt;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiwEEOIb;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB55606A32F
-	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB55606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDD606A32F
+	for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 19:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NA29BnMt
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f560026eb6so3437475ad.1
-        for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 11:36:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiwEEOIb
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1dcf62bcbso72882a12.3
+        for <linux-sound@vger.kernel.org>; Sat, 19 Dec 2026 11:36:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797709005; x=1798313805; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797709009; x=1798313809; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9xdVpM/tuRXX2nVq6op/sR38ra9K9VKlY+qmGMMrUH0=;
-        b=NA29BnMtv6Uq8gGEfY29ewWQiJrn1NAdErQ/XeAXgxyc4AzNWQWqGHd+6PRupyQ3p4
-         4AqV0fbiOa+hQlBF1m17VkbDurjmc4NCvMaGJo9c3BQQg1gBbkQIgsK5Nu/GDJHrMisu
-         sd5SUsiIL+U4e20rsvih7KwLB50vCVRlDGe1LgDhU4ypxLY7j+GsK5ZPuGyoFM8dF1mC
-         /tNOFeBuH/uoxcTFwUiQsPijr/pp0dJ3aeTPxjXpZHNgL+FnzIF5KFNN2JNWjEj21Fm5
-         Z1nlTWNNnlxjtNw6o3NtS8OEVwNal/4kFxaZ1f/UAPstccGeZY1rH28KR9n0gcCHefAm
-         ue5g==
+        bh=cH61F7US3v+QKbzSEmJsFEUuxerXZ1SEYC2UAXATu+I=;
+        b=YiwEEOIb6VeVzS5E3e4uKhX6h4RXAIv9fklzS0sKeIooGCEDw9h09FdGsBkNnkMYDq
+         DMIIV/vq0Y8FLA4hlKaxZ3DUipxWraUHQP69CPHESNifEa0Zjz5TQ4Ehr/bfcaHfevxX
+         u1Ee52/IOiYI++zhAvwA4qhmrGTdzL9VyGEcGo9umqurGKPpOOCVKENSrJcGOLx5y3d/
+         GpzGWKtvCYZXmARttCN5XDtOI7ENEDgyg4eQINzjOT0SX/LLcndK5UP9UmN2NGJ2yZsI
+         WQx/0/k5QJ3CoqcGsGA2V+mGzvo2/soDFV2jDg3GbJwYjQcuQtOPvuanYBAXaIkfbdoD
+         Kv7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797709005; x=1798313805;
+        d=1e100.net; s=20260707; t=1797709009; x=1798313809;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9xdVpM/tuRXX2nVq6op/sR38ra9K9VKlY+qmGMMrUH0=;
-        b=d2FQ78XgsMiAUK8RWFfG2xY8s9iUH43dVb8HzfrYf0YPzULNUN9OWXn6GFo/m0T1K3
-         cP+VAI8ngHl4rcXVeHOuMPxG0AOJquI84P/a4lFjmKxrL/iI/d7VxA/fA1EbZIl+vDh+
-         TlIeU5p1KnA/Z+dhSHprZ9l/i7Uhbso4iPR/sROIoQDDCDm2Ol0t/ZKGa56wMJSWG2jF
-         F7OKsim7+lEHbgUrnFqsamAwZyPmaOK7SS4zp+Fjfch9hmlzy8D3R2ddIoI6/r10EiHh
-         WuxcP3c98yB0wLNB/iALZDwYogfBpP5f6O2CeQe6vazvtW7X9L/a5iZKQlbCYjRrQpvY
-         zKeQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQJgyi9kOGgqTWhICd0RuajqMx1grU9TfP1D6uXy46fedc+6Fot9/bnboG5GXk5haY3nLidyPPoJn8Xw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSHl9Whd5vcmfaq7Uiw/hEG2G3J1/BFq0M8W4oI12xLXwnRqsO
-	fTsGztHDrsDHeZaMpcZ0zoZi6Dilqm8KZuWK3EFcsHOBOSsAayyJ7Igg
-X-Gm-Gg: AZFdTZfIC4XnoPJ5UVmFQ7SiQtela7BnoEO2WXkGOWkru59yqkCfOIrAAzuJNPHZ0Cg
-	e3zSvP6dMdLfkueI7JzcfWk42jFX10TSfaOV8iz3jcoQPoq0BmHNtVLcJ2iNEY+SJXITuv+a/1g
-	xwE1f7qA2WG2CPa3qrpQ17sst+dFAJHdRIPDyXsLU0smwxhsk4IcdDUy0toeXR7q8EYF/+ar5ff
-	eufWLqRln9in+t/ImOJEKGqBZSvE9tfF9jwkzhpaBM/eGRSBpIJuO+l/Cc2DE3quRUDFeZEoVyg
-	YK5kwkZlgtFe+7r7XRp33S/vhNrAmFoxegJByKIWSQku4EVnTfP2vsMMOza67iPsuuiRIw7tTRx
-	ku/jAZk8IlmdxQglOzloN1KPa4S3wmtDxeKoF9P2fsJwXKsDGr9oLZc0XFIjiUjTyVX2hBbygbe
-	pwChxtyX3d85lI6MRDVVvlCZATCTxGkZsAj45hQx4AMaQH/30JSQqRmr1mA+MA5JGykAp4D/QL4
-	azzXuJkIkiSisnZa6Sqi6mBgtERC08CxnqqnSJGHrDb4J+bZSb1EGmWbDp6xfXtmjcKsO56FjY+
-	v8xMXRWWOEwtkOyhHv/Ho8IPZVGod3SYOp4J9cbxDUDXTUhHsqmwMuEDrgPAV6RJZ79vjCA=
-X-Received: by 2002:a17:90b:3850:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b9b3ac1c2dmr3588961a91.2.1797709005344;
-        Sat, 19 Dec 2026 11:36:45 -0800 (PST)
+        bh=cH61F7US3v+QKbzSEmJsFEUuxerXZ1SEYC2UAXATu+I=;
+        b=g16EycLKLh+mG3rrbBBfaLvyPD9x4lXMCXl83jajBrRyBOTSd87I6DQU9tG6y+UPtk
+         IetJdbrt91gXvL802BJ5J0TxnwaMwXV6avb/9bzPkTIBiM/x8uFHDA7RnQXgDvd7pCaH
+         gm9O9DB4hfc/61N/UQpQCmTlGpVE71sHkmHfm6CEHmwUvuCrDacgfA3Xl/7edjz93vEE
+         TVmlgPUOHu5jmC7GDkmdGe35uM8IjJuq73/BD+xBjfZiTKCqsI4Fqbzmc1yDszy6Ey5V
+         tQ2+tBQ/zlzUX61UYIErQQj8O1xFM847faDxkMO9cHeY/CMSieU87yW58DE/OYhaj5S7
+         Yqog==
+X-Forwarded-Encrypted: i=1; AL+hErHZSendekZjlOBqCW8SA3w5bo1wHnzdmmqF1jpyRQTLpINK+7Rl7EtVnqt/+z5XVV1wWhJMNuZk0xzCjQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6NHWtpig9g9rmu0zKvtB6rfDpwWY/mF8nsDYbItY1JlDY1c5Q
+	xouBJUYdcTb1EkyFkCMBt11qrmGxDzUZR0UnBXZqaqg7B3HnJU8Nm6jO
+X-Gm-Gg: AZFdTZfJJmuc7V7sscgjYuunstcnIcXmeoBoxgIWa4zaDGRbKzHEw67VNTCaDAusy0m
+	AFJCVtFaFW8f0gwfws6XDfJgGG9E7LGSXIk6o6nMWsz9qCl73XvXK95bLRFH3RsKhNcaB7QS5YW
+	TQ+mfS0tRX6kL+Gh99c1VSeLCZpFyfRoLRt01riDawBFO7FCIlPOjASBEMrguZ7sbPvOrtjmaUT
+	DyFpLofuHuKxVbSuYZB+BGaok43wm5A08J5uUiXnwQoV39iL/nv/D63+hI94aBhN5sAZkXQRrM0
+	8we/g28DfvyE85hPuD4PmI/NWA88j2FEk+SZ1diSREXdGtH7rGiTXpIVhDzVAybuM4J48fHEFpO
+	4UV2iAl0aX2PAOFmdVgMoQht1I3dGolFR9GMU4yChjWeKlSupJvKEA6ZlSN6xCDXJt6J4eOCYdi
+	VHJ1uJc0TSK080Q6nXPD92A1Z+UbNlZ07x4/3omgfeOhk9kKgQGN7RxFshI94nHmMiX4oAEUwpA
+	8F+m+dUFaNIlaoz0elPNwnjipYZ0vnF2LIY3He6C6d5P6OorLDJQetdOakMPu69ffkWgsOCosVL
+	155zP/vGoI3k0I9bH9qa3rTltw9oekt2biO8nrrKYRW0CMnsvQ==
+X-Received: by 2002:a05:6a21:3a96:b0:42d:1168:a3f1 with SMTP id adf61e73a8af0-42d1168ab60mr2596520637.1.1797709008795;
+        Sat, 19 Dec 2026 11:36:48 -0800 (PST)
 Received: from pohao-GE62-6QD ([211.76.56.141])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143aa9sm1964274a12.13.2026.12.19.11.36.43
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143aa9sm1964274a12.13.2026.12.19.11.36.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:36:44 -0800 (PST)
+        Sat, 19 Dec 2026 11:36:48 -0800 (PST)
 From: Phineas Su <pohaotw@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
 Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-sound@vger.kernel.org,
 	Phineas Su <pohaotw@gmail.com>
-Subject: [PATCH 1/2] ALSA: hda: intel: Bail out if the controller is inaccessible at probe
-Date: Sun, 20 Dec 2026 03:36:30 +0800
-Message-ID: <20261219193631.15948-2-pohaotw@gmail.com>
+Subject: [PATCH 2/2] ALSA: hda: Check azx_send_cmd() result when probing codecs
+Date: Sun, 20 Dec 2026 03:36:31 +0800
+Message-ID: <20261219193631.15948-3-pohaotw@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219193631.15948-1-pohaotw@gmail.com>
 References: <20261219193631.15948-1-pohaotw@gmail.com>
@@ -100,28 +100,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pci_enable_device() succeeds even if the device cannot be brought out of
-D3cold: do_pci_enable_device() deliberately ignores -EIO from
-pci_set_power_state(), and only this is logged:
+probe_codec() ignores the return value of azx_send_cmd(). If the command
+is not queued, e.g. because snd_hdac_bus_send_cmd_corb() reads
+CORBWP == 0xffff from an inaccessible controller and returns -EIO,
+bus->rirb.cmds[addr] is not incremented. azx_get_response() then finds
+no pending command, returns 0 immediately and hands back the stale
+bus->rirb.res[addr] (0 on a fresh bus) as the codec's vendor ID. The
+empty slot is reported as a present codec, and snd_hda_codec_new()
+later fails on it with "no AFG or MFG node found".
 
-  Unable to change power state from D3cold to D0, device inaccessible
-
-azx_first_init() then reads all ones from every controller register.
-GCAP == 0xffff is decoded as 15 input and 15 output streams, so the
-driver allocates 30 stream descriptors and goes on to look for codecs on
-a controller that does not respond:
-
-  number of I/O streams is 30, forcing separate stream tags
-  hdaudio hdaudioC1D0: no AFG or MFG node found
-  ...
-  hdaudio hdaudioC1D7: no AFG or MFG node found
-
-This happens e.g. with the HD-audio function of a MUXless NVIDIA GPU
-that quirk_nvidia_hda() re-enables although the BIOS disabled it.
-
-0xffff is never a valid GCAP value, as it would advertise the reserved
-NSDO encoding 0b11. Return -ENODEV from azx_first_init() in that case so
-that the probe fails early instead of creating bogus streams and codecs.
+Only wait for a response if the command was actually sent, like
+snd_hdac_bus_exec_verb_unlocked() does.
 
 This problem was found, and the change drafted, with the help of an AI
 coding assistant (Google Antigravity) while auditing the boot log of the
@@ -131,30 +120,36 @@ Signed-off-by: Phineas Su <pohaotw@gmail.com>
 ---
 
 Notes:
-    Testing: Built and boot-tested on MSI GE62 6QD (sound/for-next
-    b68ca538670e, 7.4.0-rc3-test-d3cold+, without the denylist quirk).
-    Confirmed 0000:01:00.1 aborts in azx_first_init() with "controller
-    inaccessible (GCAP = 0xffff)", eliminating the 30-stream allocation and
-    hdaudioC1D0..C1D7 errors; onboard Intel PCH audio works normally.
+    No Fixes: tag: the return value has been ignored at least since
+    v2.6.32 (sound/pci/hda/hda_intel.c), so there is no single commit
+    to point at.
+    
+    Testing: Built and boot-tested as part of this 2-patch series on MSI
+    GE62 6QD (sound/for-next b68ca538670e, 7.4.0-rc3-test-d3cold+). Note
+    that Patch 1 stops 0000:01:00.1 before codec probing; probe_codec()
+    with this change was exercised on the onboard Intel PCH controller
+    (0000:00:1f.3), where Realtek ALC898 (codec#0) and Intel Skylake HDMI
+    (codec#2) probed and played stereo audio without regression.
 
- sound/hda/controllers/intel.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/hda/common/controller.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 1f754f04e..556bcafd8 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -1965,6 +1965,10 @@ static int azx_first_init(struct azx *chip)
+diff --git a/sound/hda/common/controller.c b/sound/hda/common/controller.c
+index 18dae022b..2a59f78da 100644
+--- a/sound/hda/common/controller.c
++++ b/sound/hda/common/controller.c
+@@ -1126,8 +1126,9 @@ static int probe_codec(struct azx *chip, int addr)
  
- 	gcap = azx_readw(chip, GCAP);
- 	dev_dbg(card->dev, "chipset global capabilities = 0x%x\n", gcap);
-+	if (gcap == 0xffff) {
-+		dev_err(card->dev, "controller inaccessible (GCAP = 0xffff)\n");
-+		return -ENODEV;
-+	}
- 
- 	/* AMD devices support 40 or 48bit DMA, take the safe one */
- 	if (chip->pci->vendor == PCI_VENDOR_ID_AMD)
+ 	scoped_guard(mutex, &bus->cmd_mutex) {
+ 		chip->probing = 1;
+-		azx_send_cmd(bus, cmd);
+-		err = azx_get_response(bus, addr, &res);
++		err = azx_send_cmd(bus, cmd);
++		if (!err)
++			err = azx_get_response(bus, addr, &res);
+ 		chip->probing = 0;
+ 	}
+ 	if (err < 0 || res == -1)
 -- 
 2.53.0
 
