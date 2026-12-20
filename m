@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797736350;
-	b=kOqioFBztHfQsk4rOOt2lRThqBgO2BsvwbQcXn84QztVRB2DJ3sploEthxarTAhOqDFS
-	 RZWtOKLMLYFDm2hPlAXyi4hUH8lc3aKoKNF2sHAVCcdprMpyKxA9+rihT7Clqdkiw6BB1
-	 Xuszwev8oEjB06B9LJFmvjWXgRUtEEP31LOUPTAHx9MYmldmYUav9OP4Zd5ts4x8OIod/
-	 9dPdhXPtudj3hHfy2a9BesCUqkQ20bauMGkjkVHOmPitCSVfRqSpgN6jhGmdPIiSayFyH
-	 eqq+LTr6C2sp+y8OsSGNVtqTFA1fVdQnHB6nRcSZ77lKSMtXfvsQF2F+7+c5Ok45BdA==
+	t=1797736473;
+	b=LWhqPPPCMBJrco3zqPCi4wpxT7imkm/TsT5pLo7mgIRYQCAqtAOJaE6FzWNuvJeEs1g6
+	 P5ly1XRk2ypTC7Hdfd4+V++8xDPvikfjGd2LUWCT2yCnRQrqm9DdgOOJjtskwiXkh3Icg
+	 kEfy9jPazOSrzuNTmgmWUYXWr4GDj1vv1QvH3dfnWfOWKZWnkeLw1235bb7GZzqabWgbU
+	 mfx9RaGvw+nlISGaHJibyBx1NdvMcra26dQYcr4Bu3XtT9FWYfowZptwn7Lhh6yFhXzO6
+	 0SmaDErAbftBAuzxYXkk38H8DBuq/r1N9Sv7VQj2ui45r+2RuXcUB8n6bT5OJAubvDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797736350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797736473;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+cdjCpIBANz5BNNiF1ZSKpdL41nxngvUHdiHPI/Ilvo=;
-	b=ECbO3F0GHLMdh/s4/qk7HwjaQ1BLv35TtMln2RV3KFfAk16dhZGYUCC5HviP7NTRbyZK
-	 Jih9LhdX5txjM1JdC9A8Z/nKqXEd17VODdLuAsK5gkSQljhj07WsMwjsSVjPwZ0M5uQd8
-	 BYJySAZfcmV8EDhfjHAYWrjYP6yO3T9nkJ5gTwj2pu8tL7TisWfTVnstyl72zmd/KFVS7
-	 eSA4cU5B1njThXp7lPbG5KDOvJv5zEeZjM6WnbXkPVhW4AnCrMaYAnGy7ymQVn/deBwgW
-	 010TE+vrxW1jtWTCDIo++nrvWIDrjUX+JMaalqqkek62wBP1L+tlQtkju1x+IRJhNVw==
+	bh=4zlXzScUvPoJTy9wY+P2/k+yQKfIT10a8EHn4k2AFMU=;
+	b=y8JFLhGnj2neZ0Z75u4gF/SIjX3i+KbIDqh1CGvFX55seCngDJutMXEqDpVnQZ9IXISv
+	 ZX1teP3IH4/8X/XDpbVNpkqHhg1Z5UahdGxZ9+x6XNrL0iMm6Cl13Jt/KqILn04ykqJG0
+	 JiBkAQlNQnDJ86VMqIX5mMZS2DL5jwABxaFNDpT8TPnZx8GVlW6g+0iPQPg1AAwp5AU1M
+	 Ck8qjTxh0SmQeg+NnAbqzrFHQN1Vmtu4g5dz32l/V9IhrGAYcd8im2/qVCW4vDzBTSsdT
+	 cGbsft2JxIfjygiHtf4h6OJE7SaPlGIAe079CWhliw41FNf2qJ1Hq9pGTwcsZ5xafJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bU+MFNuy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjhaHa3e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E50606A31A;
-	Sun, 20 Dec 2026 03:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2701B606A31A;
+	Sun, 20 Dec 2026 03:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bU+MFNuy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B747C1F000D9;
-	Sun, 20 Dec 2026 03:12:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjhaHa3e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E21251F000D9;
+	Sun, 20 Dec 2026 03:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797736350;
-	bh=+cdjCpIBANz5BNNiF1ZSKpdL41nxngvUHdiHPI/Ilvo=;
+	s=k20260515; t=1797736472;
+	bh=4zlXzScUvPoJTy9wY+P2/k+yQKfIT10a8EHn4k2AFMU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bU+MFNuykfhm9DrholXw5O4YyhMUsAW0eHCui9XpDZC7mimesiOiAFxMYhKK0wz9x
-	 +MU5PDszVZqxm6LHldO+iCqcBzPE+1aAAJ8mSYsR5gbFkFG/U0xgQRo/ggtn5LsmHL
-	 3sqV40f4HYKXs4+29K42zo2xzHc+m3SwmhGMQvqOrRSXdnspdmlv1T+yOZDb9H7MWd
-	 uvhZ2xz2Dryo1WfcE4iZ27vMWBiJXLQ5CTzAuTCTeQKplS6t4tDKP3P8B0bWJSacjl
-	 eqHg6mH+awD8t899LZz6jDF4vq/LcVAHp/Y7tzVGu03eR9GUZMGf8UlQLXlXbJ/I7r
-	 EQ0gFBIX4Rzag==
-Message-ID: <sashiko-outbox-280069@kernel.org>
+	b=UjhaHa3eHFzMfM5RKwfbXZl1ZJIbP0HpAK/q8lo3PRaHW95gFowaPvJdrDpYSp/XH
+	 j79Dk0vQPLNKUOOXrvxMp87YlapazbfAGydseMEMCD/uSYDLbH0CTm3N3Vu6VXjNvS
+	 gpCD0U69NR6X9CN+0p/qTs7OMOn7/dJjcZu6i7icti2HeE+VOePTBTEp6d+cnB2InF
+	 ZOw2dzBNFx/bGhkH3PB0n3hCjowqfxSMdxlGdxe/KN2kCzL1MXaRaTf202lJxzI/lb
+	 z5jb1JdeIu3FhzsTBRekj6y5uYtmEW9airlbcNJhiw/L8CDJ/bM6G8uipvMLUPKqqc
+	 ZsJzKwnoWrKfA==
+Message-ID: <sashiko-outbox-280074@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/11] ASoC: codecs: aw88461: use named delays and
- poll timeouts
+Subject: Re: [PATCH v2 06/11] ASoC: codecs: aw88461: give the volume control
+ a TLV and the usual name
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220030550.1032198-8-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261220030550.1032198-7-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261220030550.1032198-8-xiaqinghuan@mail.ustc.edu.cn>
+ <20261220030550.1032198-7-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,68 +61,39 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 03:12:28 +0000
+Date: Sun, 20 Dec 2026 03:14:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: aw88461: numeric _US delay enums contradict purpose-naming
-  commit goal
+- [Low] ASoC: codecs: aw88461: missing Fixes trailer for volume control
+  fix
 --
 
-commit a634897b57a19d4474243b906e83c827b0f8595d
+commit c86e23d6c57d5ec277d6e01a23c0ed217df418ce
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-ASoC: codecs: aw88461: use named delays and poll timeouts
-
-This patch introduces enum aw88461_delay_us and AW88461_FADE_STEP and
-replaces numeric delay, fade step, and poll timeout literals in
-sound/soc/codecs/aw88461.c.
-
-> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-> index 2391e54d6bbef..4d07bbb15cbfe 100644
-> --- a/sound/soc/codecs/aw88461.c
-> +++ b/sound/soc/codecs/aw88461.c
-> @@ -45,12 +45,23 @@
->  #define AW88461_I2SSR_48KHZ	8
->  #define AW88461_MUTE_VOL	1023
->  #define AW88461_VOL_MIN_DB	(-9623)	/* 0.01 dB units */
-> +#define AW88461_FADE_STEP	64
->  #define AW88461_NOISE_GATE	BIT(0)
->  #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
->  #define AW88461_BOOST_READY	BIT(9)
->  #define AW88461_SWITCHING	BIT(8)
->  #define AW88461_FAULTS		(BIT(11) | BIT(3) | BIT(1))
-> =20
-> +enum aw88461_delay_us {
-> +	AW88461_100_US		=3D 100,
-> +	AW88461_500_US		=3D 500,
-> +	AW88461_1000_US		=3D 1000,
-> +	AW88461_2000_US		=3D 2000,
-> +	AW88461_10000_US	=3D 10000,
-> +	AW88461_20000_US	=3D 20000,
-> +	AW88461_100000_US	=3D 100000,
-> +};
-> +
->  struct aw88461 {
->  	struct aw_device aw_dev;
->  	struct gpio_desc *reset;
+> ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+>
+> The control was an untyped 0-1023 range named "Playback Volume", and the
+> written attenuation was the profile level plus the inverse of the control
+> value, so every value below the profile level mapped to mute and the dB
+> mapping was shifted by that level.  Once the driver is in a release that
+> range and name are userspace ABI.
+>
+> Follow the AW88261: name it "PCM Playback Volume", describe the linear
+> 1023-step attenuation of SYSCTRL2.VOL with DECLARE_TLV_DB_MINMAX(-9623, 0)
+> and drop the profile offset from the written value.  The control starts at
+> the profile level so that the initial level does not change.
+>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
 [Severity: Low]
-Does enum aw88461_delay_us actually name what these delays and timeouts are
-for?  The commit message says bare numbers hide the purpose of each delay,
-but constants like AW88461_1000_US and AW88461_100000_US just restate the
-microsecond values.
+This looks like a bug fix for the AW88461 volume control and its shifted
+profile-offset attenuation.  Should this include:
 
-Because the names encode durations instead of roles, AW88461_1000_US and
-AW88461_2000_US are reused across unrelated steps (reset, post-PWDN settle,
-and both poll intervals), and the usleep_range() calls still keep raw + 200
-and + 500 slack literals.
-
-Naming each constant after the hardware timing it represents (for example,
-AW88461_MUTE_DELAY_US, AW88461_PLL_LOCK_TIMEOUT_US,
-AW88461_READY_TIMEOUT_US, and AW88461_POLL_INTERVAL_US) would match the
-stated goal and let individual timings be adjusted in one place.
+  Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speak=
+er amplifier driver")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220030550.1032=
-198-1-xiaqinghuan@mail.ustc.edu.cn?part=3D7
+198-1-xiaqinghuan@mail.ustc.edu.cn?part=3D6
