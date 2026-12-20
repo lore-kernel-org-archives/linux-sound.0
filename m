@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779260;
-	b=ezDoUPcXOd/Z/X33CbJ+BhDLp+6gK6KU0sTP0Z58VJG1wt3igAYoYaTNPKuJ1N/qAjSu
-	 PvIupzNE9L3B1N68bCCFRRQxYLtiA1Mq4ZWOal4cdBp51r5ZyCLP3FeGvOFVfVH/I5mm4
-	 cAzJtS1kPhLVI/y5c9BYuXAY9ZzJKqp5peEVYBVtjg4P5o/43zt1O14dUXxL32BLgB7X1
-	 ISFutebd6bQaEzq5U1G5sRNxeUogTIrJb0IFj9lLnmPeqU2dywZSYl0cVwG5w2JgIijz8
-	 r0BdUFVJr6NnvyWMtuekdjQTX/xxOwvYH/719kBeeu6Gf1sv1YP62sb//K5mr3jnUhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779260;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u/DiGQ+lB78J9l5TTvQ57X6XyOqUu+JzLpJ0SPoh76k=;
-	b=LKZUqCTRc/DbXxLhea/IENCVdQjH8IX8vcWBW2fkYzydGUKRuX+i2WShm0Jh/iAyFOSA
-	 jPUiHnmG8Eu/pZG74r7fSE3Ogatqn8yE5XVI5OttxfsuuMMLBUxhYBrwfoIfgX7fg1PEJ
-	 NRmn72+wqsBQk+XqiI1lqKxr8SuRf3I8PanrzDopOcxOoSNQilNrF7i9z1Aw72OuFDMOW
-	 qbqbGca4YtHWXWsvhn1VTYANSoTdy1EioP2TkhQQGJ5NQrovhEXKyRJ0Ynslf5uS1v5SN
-	 SUK24lNfjhe4v8KxV9FsVZZq1PdSo69ZJEVbe5a0vu+BBwrvvVnBECZZQ3qPj8a6QCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELGoV2Na;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797783193;
+	b=YuAy2CBIdLAfodZsHkJnw9OVQjwRXNJ82efld5vUDwrw2JyC56YF2wPvw/4c+I/vrWbt
+	 XivphnqL03O6bWYp/m3mIUEQFaHQN205SEnOBQJHBGiSOcEVHBWX98BkaUthBbDBjNmWI
+	 yKK/vGzOmDtEsQa1c82nG76WQY0kDMnGSaGwQ/nJpwDJEbWzJQvmf/rcW7yRvl31qMal9
+	 xEaWe8z5XNaufLtuAt5G4dbr70D8TFX2W6xjkh3Pg4oLo3fy29qvjQwz85njbfiSj7gPF
+	 HmGEXeCiatHRb3NBoIARtvnZ4NrcMHb/XuxFTGTeqYP4huVOsxNcCsvDN+c4SRPxOTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783193;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
+	b=RJWRkarDUdLngQtvwlNTnL9KmWM047dgd9hyY46P128TnYePD0448kpIZzv37Zs/B+Lb
+	 p01pvvTq+LXb16wt88dTHWYl5FEeK00CXB4eRPkzucIC5MAhZZ0c1H7AGAv8suyUiZnCg
+	 ehnWCrnEMhRG8Xv8vSZfRYFk02CWY1cha4Kl45n46TyFtQGOeYiTogNSpqCgJK2lpXIff
+	 C3HuhMmKpJgpSZiiJscnKxI2N0KR6upHPw7tjDTolp4mLkvSvkDWsThniE1d6ZlEYjl32
+	 gkMcpYgF9Iq7FQA5GY2orfT31hq6x565urkeAqUimR75YWNdRbnE2yv2eLq4/3CSqKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VOKMdN+x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.21
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013021.outbound.protection.outlook.com [40.107.201.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440E5606A31A;
-	Sun, 20 Dec 2026 15:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51487606A31A
+	for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 16:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51487606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELGoV2Na
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994881F000D9;
-	Sun, 20 Dec 2026 15:07:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779259;
-	bh=u/DiGQ+lB78J9l5TTvQ57X6XyOqUu+JzLpJ0SPoh76k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ELGoV2Na9XP8LEHAoz57SkUPlcSiD82dBhJumzEvgEpr+zW0AImoV6Oka91X2Jil0
-	 ACgUIointCEayeZDzjHsrL8RHws0q8X+OGgKq9+xfT9yGjNzbmidwkcFUaeS9LjtVE
-	 JD2PNoghLN8V5BKY2wXZ37cESNfU4oUZxgg7VjzRHwJvlx9EU4TXztWyIaIa9YtBQU
-	 c47rMsbpOrOACFK+uL2EoboPTvU/pqP34IoxpHkKZKfFIrKmOpF+nW6wWF58P92ueD
-	 jFApMdmrVkJF6oLG1xREK835rPllBGJRmEO0BS/zfl8fIVU1Y4k6pKCOIOL/g0uTs9
-	 LCWmezYLjIDKw==
-Message-ID: <sashiko-outbox-280479@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
- amplifier support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
-References: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
- <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VOKMdN+x
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bTv36mWVYNvO30Xj1J29raeOyj3s69T+PigB2E6W+wwq5OaVmRfntTs8Layo09sDwpAlc26+UJN1B01hEHXur2SDubMxA6iaT+IWgWS4WRGQYTOwV39UzebhedwpU3RdDWMO08TBN7MZPi/cIgkXd1P62sVT8ZWVaP9Mi9qvTcf5fDCEucJLHj4ZY9hM9rFWFsKTB9xQFtkFXydoWxvx/wP2xF/CBj0E6HlttaSa+WD36Vpk+hj5DVPeOc35XPeujnzIKbmswtucXqm1pi/73paPp2F+dyvfDkKqt7qM6Su6ycChrrGBZIKxdKaR+sRQdVzB/FH3eXUIoQpZe0SSSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
+ b=GyKC9rtgQc4DtZN4tOvIpuIFKeLsTj59DZdishnvdd137A8uCkirIlWzYS5Oas5Uxi83OYz3EwCkKX/TnYEQgYLnnNy7apw7mCPM/rtSnfMiHMeg5jwikJLbl1BsxtKPESsrSKL1r9S9A0RozcIaGZlet9AoBWxgpnieFY6I79Oi/e7f/+XY04m9EjRyvJ2ODSFmQ5CazJbsmd+EH8iX0b/rY79SOiHumt/NZkFsBmsNho+w7f0dMzZqz6tTHng3QOuwU1AIlk2Tf6oennTOdOPFtD/qS/InljgTlVnCuddzY5PjA/Ys5LfWDeYqK7GG4RQ1xFpj76oIUD9HNjI9CA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
+ b=VOKMdN+xkB549Dir7/Ci2xKZY32s32zN4j4UVZeI5HRdgq9GkzWI3OsSjFtVwFonLbNSxmY7kSQ+9ZO+4JCK/BLewj3LfQg0+27ufjox5AY9uAR+BURvjTjDE68unjbDBNvt5hOb82K6mMIx8kAPkDP37tOkuaBk+GQI+CfX/8I=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by MN0PR12MB6199.namprd12.prod.outlook.com (2603:10b6:208:3c4::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Sun, 20 Dec
+ 2026 16:13:07 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
+ 16:13:06 +0000
+Message-ID: <227b1114-f0b2-4037-8cbe-bcd5af1cd4d8@amd.com>
+Date: Sun, 20 Dec 2026 21:41:29 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 14/23] soundwire: amd: pm_runtime guard in remove path
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ "Harsora, Deep" <Deep.Harsora@Dell.com>,
+ "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ "N, Poojitha" <Poojitha.N@amd.com>,
+ Syed Saba Kareem <syed.sabakareem@amd.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-15-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275127@kernel.org>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <sashiko-outbox-275127@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0083.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d8::15) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,147 +105,194 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:07:39 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|MN0PR12MB6199:EE_
+X-MS-Office365-Filtering-Correlation-Id: ffbaea7f-a704-4f10-9095-08df5eb421a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|4143699003|6133799003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261026140227099003|22082099003|18002099003|56012099006|261009223027099003|261009221227099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	nXhhvxVm2TNKRENb5yiMRorULnY5QwYLDzxYUM5+C1kesmsH5nS2fsscQv0AUrUW0EWr7v8/FaUF8q/MkrPFyCNOUFsoexp4Vh5SKQPl5qWL3GUDwrV7rm4PI08J/EI5OmuQcbpieaavu+YhmOO/ClRCC8khh3vuBD4/DkoJVF+SAVr+EzEji2BNVwe5jp2oZoFjgVncRDroe/ttzHv994Pnaqdv+4pGzTDmt2n8Bor4PFx7XCcZSLjA6Uqk5v63Z/fWxXhjRapn1vOQ/D/Gp9eBTxXtaIFls96G3Bl6fOEJM26FLXEzDkkyc4Lwf0/BzWB1GYSJ/mbs4PpW/4HMjweuoq3uImUbOX/sP72bBYQbFwn1MtjkatDeHdToa2cxRckvuShcNX2+4QCoY0FAQ3pAFazX7Ple2cYq8FejOHtda8ydkG2HuPQrZxbis/ljhRHEcKgwXlS/UGZhwLr5IynXmdTJoHldmD34HM8tZQ7rAu3cj3QoWTadj+RgX+29GGLDX6BHbyTIt63KRgQXEgzALWkp22uJ9l68VYt2gV8Q2Dxfzo163BrHFa+Dzaf2s7pYEZLxWKfxwyPAp3R9FkVv1ptsG/UfuRO9/edvj/w5fcd1UFKqK0r9HlarZNYfcqHQBRR2EyY5CBppGlkaNVUXX64lSpGVIDOUVBdZv+I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(6133799003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(261009223027099003)(261009221227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d1JVUSs3K2tXaWxjMDRiK1c5N3ViUlNoZUl2RndNSEVvU2ZkeDVHQ3ZHZVVv?=
+ =?utf-8?B?Tk5VRWZXb3EwMnVqRDJteDJCa3ZEUG1EcGhFNjBkZExLdklKSCtMUkE4OTRU?=
+ =?utf-8?B?cThFL3IxN0drVlVDNEZlNTR0QjcwZ0M5TmZaeUhuSXI1VkpycDJYdjJ0TTFu?=
+ =?utf-8?B?WHRkbWYvOU5DRHl1WEdVMWxtNGNuamx4NC9Tc0VmejhUN25yaElNa1BNbzUr?=
+ =?utf-8?B?LyswMVdTbjNRODNYUmVtZFUzbnRhenBNa1hjZ0tmcVp0QTRuaXkvMit0RzFk?=
+ =?utf-8?B?ajVhbDhObmhMU0xpYXZmNzdxNG95TUptcFYxSzdpclgrNHF3SEtuNlBLa2dE?=
+ =?utf-8?B?Z1JGRkVKdHJOWU55ODFxeitlRks3Zklpell5UmFTeTRhRmVYcWp0TnBOb3F3?=
+ =?utf-8?B?U29IYm80VDQxYjVQeG1yTVNoL25jc2thQ1A2S3RZcFhwaFduZUNBSHU3bThS?=
+ =?utf-8?B?UXhKbXMxbWpCRGVjL1pkS1cvWktxY3ZkSFNFMUNzcGIzWCtQNS9SVTJaQUwx?=
+ =?utf-8?B?Q3dkTkNYYzBuZ3hCc2I0bnVuZnRVUlRQSFFsWS9tVjVoRkN0UytpRllkd0Yz?=
+ =?utf-8?B?MEZVSjdOdVFvWlM0RlJQR0VHRi9JOEJ6bjRqN28rK0o0c1JGS1RibzZ0RXpn?=
+ =?utf-8?B?SDhVdWxDVWQyVlZ4R2Z2VE9DS21Wa29iR3dOZzlTVlNFb3IzYm50WEN1c2li?=
+ =?utf-8?B?V3gvYTFJSGNpSTkvSERwTGxsaWVDRThXK0EzU2U5Wm9JNWNBbm1LcTE4dmx5?=
+ =?utf-8?B?cWE0cEE0SG5wemFSc29IeTY4VXBkUDI3YnlOeU1seXlnek1Tb0NLaUNCOGpD?=
+ =?utf-8?B?eXluZ0Fkd2tBc0tMNVZGRlh2QTVHV2QxQklYcXF2SEZKUjRCNU13WWJRd1Bq?=
+ =?utf-8?B?bExIQTRXODlvc3lpbTFRNVlqNUJGVk5iUHJQVDRTVmdtSFVHRGFncmMycGtW?=
+ =?utf-8?B?UnJ3TUg3bWxNWEw4WWhjSk4rbjZWUFh4L0hUaUxBZXVNaEZTUXBvQjBXZDVx?=
+ =?utf-8?B?S0xESHlaMks3NW8xQlFsbUJZR3VXcXlTazJtcVdJN3pSN1ZEM05Kb0lobEtx?=
+ =?utf-8?B?RzJ6cTIyeURxeUhsKzc0am5mNGhKQURybkpnbkloeVZaZmU1ZGhYYjM1WFd2?=
+ =?utf-8?B?Z2FUaDhhOHB6Vis2bTkxa0NSSHNWRHEzQzVTY1NCYWJ3WVl4QzBrMlBKdldu?=
+ =?utf-8?B?RFEraXM4MU5FbDZYNnR5WWdsVUxmVnJBbFJRdXBvWE4zMHV3WE92Z3JYU05m?=
+ =?utf-8?B?U1ZhUFkxSksrV2h6Z3J2ZUZ4SlkzZ1M4aDFHT0N5ei9lTmhXVDRWb295blRl?=
+ =?utf-8?B?TDRaYXQzZVluTGFoTWcvSUJPL08wS0JBSGpLT0lNbTMzNXhyUUUvaitkdTY4?=
+ =?utf-8?B?dFEvelNCTXhVVVY0UjVCL1ZyOXNYcFpvcjhCL1huZmhzOXV2OE0wZXFmaWNm?=
+ =?utf-8?B?ZXg4YkxaOWtubGF3aW5OQk9FMXp4QWxNcGtYL2RXdHpxalZvbmFEaUtpZU1T?=
+ =?utf-8?B?dU5oQXFGbXBMQVViTXljN2xQdTRXS2xTYVVkNks4UDNHR3Z4Y0tHWGZyaFl0?=
+ =?utf-8?B?UENyQW16L2dENFpRdkhkdzV3T2Q5elZFcDFtNWVTaDhPTWIwRXJuOEhwbzBV?=
+ =?utf-8?B?dUgvSi81U0xmOGhlTmcrZ25DczI4MXBJVy9vMjRhT210c2dXSDk0aTZ1RFR4?=
+ =?utf-8?B?VGJ0MTZ3TDZwL2o3SzRISlpRRkhpY1p4MVFTNHkvWWtYcFh2dlJ0eHl5TXp5?=
+ =?utf-8?B?bEZ5aXdKc1NKWTRaQWorODR5WDhQbUgzcW1zWjZ2ZmVtbzhZMGw3d2ZESXBN?=
+ =?utf-8?B?d0gwc3hOQnJ1b052VmhrbndnNmMvSTRQQUxKWFVpb0hxNlVVMlB0bzZXamFF?=
+ =?utf-8?B?UDBoY1FnWmVjeldMeWNTbHZaK2ZqSEY5alRnZjVWaFNqdDM0eTQzWVBKSkZa?=
+ =?utf-8?B?eVFrVUVOQ1lyZk93eWp3UEgxK3JHcjdrd3lUOEhGNG5YZFNqbStzc0xHbXNo?=
+ =?utf-8?B?Rk5vejJCMmFSVE9SMnVzVUFqU1VjazB6QTN1VEYyRlo0MmNKNWdlRDc1OFFn?=
+ =?utf-8?B?Wmp4VkNHdjMzSTNyV2lHSk02VmlYN0lqcmtaNTQxTStiajIzRDhVMHpOdWE4?=
+ =?utf-8?B?eGtSSjhXZ3VnQ2tab2Y3VEU3R1djZXo0SU5hd1R5QnRwd0FFZDFLcFBqejRS?=
+ =?utf-8?B?WXg5NFdjSTVQTVZCMDNmZGN6QlBxWCtaOHhhY25JQ0ViS2xEbklUZHpQK3la?=
+ =?utf-8?B?aUwvdU1PdDNhZmFmaWxoSnU1a3lRTnphRXFtMHFDczBpSU5ITzBIMzdocC9O?=
+ =?utf-8?B?MmdTNExpYXRtK0ZBU2NGMVNGdVZGWThEUDExMHJHOFpsb0QxQ2ZxUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ffbaea7f-a704-4f10-9095-08df5eb421a6
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 16:13:06.5024
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: P/2NqtwXP0CV1fLPz7OEOHD4IVc5EwuVhXpdLWhE+KmYZlHOdcs3qypgXpop47gzNQG9UK9BT3bAmt80WatcFw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6199
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: max98505: hardcoded BCLK source breaks external MCLK
-  selection
-- [Medium] ASoC: max98505: DT power supplies ignored in
-  max98505_i2c_probe()
-- [Medium] ASoC: max98505: optional DT MCLK clock ignored in
-  max98505_i2c_probe()
-- [Medium] ASoC: max98505: register state lost on suspend/resume without
-  regcache
---
 
-commit b54046ade423693134aed0401ce9ba6cdc23fc4d
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+On 12/17/26 16:52, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] soundwire: amd: racy pm_runtime_enabled() check in
+>    amd_sdw_manager_remove()
+> - [Low] soundwire: amd: commit message misstates
+>    platform_device_unregister() PM flow
+> --
+>
+> commit a53c84b4d76d9f462fe0d5623dbe8bc7bf0a250a
+> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>
+> soundwire: amd: pm_runtime guard in remove path
+>
+> This commit guards pm_runtime_disable() in amd_sdw_manager_remove() with
+> pm_runtime_enabled() so runtime PM is only disabled if it was enabled.
+>
+>> Guard pm_runtime_disable() so it is only called when runtime PM
+>> was actually enabled. amd_sdw_manager_start() calls pm_runtime_enable()
+>> only at the very end, after several fallible hardware init steps. If
+>> sdw_amd_startup() fails mid-loop (one manager started, the next fails
+>> before pm_runtime_enable()), sdw_amd_exit() triggers
+>> platform_device_unregister() for all managers. Calling
+>> pm_runtime_disable() on the partially-started manager finds
+>> disable_depth already at its initial value of 1, silently increments it
+>> to 2 and returns without a warning, so a later pm_runtime_enable() would
+>> only bring it back to 1 and leave runtime PM disabled. Use
+>> pm_runtime_enabled() to skip the call when it was never paired with an
+>> enable.
+> [Severity: Low]
+> Is the commit message accurate about how the unbalanced
+> pm_runtime_disable() affects a later pm_runtime_enable()?
+++
 
-This commit adds an ASoC codec driver for the Maxim MAX98505 mono Class-D
-speaker amplifier over I2C, supporting I2S playback, clock divider
-configuration, volume control, and DAPM power management.
+Acknowledged. The commit message describes the wrong path. In the
+platform_device_unregister() path pm_runtime_remove() handles cleanup
+unconditionally so no later enable can run. The scenario where
+unbalanced disable_depth causes lasting harm is sysfs unbind/rebind
+or CONFIG_DEBUG_TEST_DRIVER_REMOVE, where pm_runtime_reinit() is
+called instead of pm_runtime_remove(). The code change is correct
+for both cases. If this series requires further code changes the
+commit message will be updated along with those changes.
+>
+> platform_device_unregister() calls platform_device_del() (which runs
+> pm_runtime_remove() -> __pm_runtime_disable() unconditionally) and frees
+> the device via platform_device_put().  No later pm_runtime_enable() can
+> run on that struct device.
+>
+> Keeping disable_depth at 1 across amd_sdw_manager_remove() instead matters
+> when the driver is unbound and rebound to the same struct device without
+> deleting it, such as under CONFIG_DEBUG_TEST_DRIVER_REMOVE in
+> really_probe() or via sysfs unbind/rebind.
+>
+>> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+>> index 08790454a9197..40257a8d5884f 100644
+>> --- a/drivers/soundwire/amd_manager.c
+>> +++ b/drivers/soundwire/amd_manager.c
+>> @@ -1265,7 +1265,8 @@ static void amd_sdw_manager_remove(struct platform_device *pdev)
+>>   	struct amd_sdw_manager *amd_manager = dev_get_drvdata(&pdev->dev);
+>>   	int ret;
+>>   
+>> -	pm_runtime_disable(&pdev->dev);
+>> +	if (pm_runtime_enabled(&pdev->dev))
+>> +		pm_runtime_disable(&pdev->dev);
+>>   	amd_disable_sdw_interrupts(amd_manager);
+>>   	cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
+>>   	cancel_work_sync(&amd_manager->amd_sdw_work);
+> [Severity: Medium]
+> Can this unlocked pm_runtime_enabled() check race with
+> amd_sdw_manager_start() and leave an unbound device with runtime PM
+> enabled?
+Marked as False Positive for normal production paths.
 
-> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
-> new file mode 100644
-> index 0000000000000..4999fbf96cfa4
-> --- /dev/null
-> +++ b/sound/soc/codecs/max98505.c
-> @@ -0,0 +1,598 @@
+The remove path in this series already has the correct ordering:
+amd_disable_sdw_interrupts() is called first to mask the hardware
+IRQ source, followed by cancel_work_sync() for amd_sdw_irq_thread
+then amd_sdw_work (see commit a3747e743d7e). The interrupt_enabled
+flag set in amd_disable_sdw_interrupts() ensures any work dispatched
+by an in-flight IRQ handler is a no-op at entry. ACP IP uses
+level-triggered interrupts; once ACP_EXTERNAL_INTR_CNTL is cleared
+no new SoundWire status bits can be asserted.
 
-[ ... ]
+The pm_runtime_enabled() race with pm_runtime_enable() in
+amd_sdw_manager_start() requires a concurrent sysfs unbind in the
+narrow window between pm_runtime_set_active() and pm_runtime_enable(),
+which only occurs under CONFIG_DEBUG_TEST_DRIVER_REMOVE or deliberate
+sysfs manipulation, not in normal production use. The driver-owned
+flag approach is a valid improvement to consider as a follow-up to
+eliminate the lockless disable_depth read.
+>
+> pm_runtime_enabled() reads dev->power.disable_depth without
+> dev->power.lock, and sdw_amd_startup() calls amd_sdw_manager_start()
+> without device_lock() after platform_device_register_full() has already
+> exposed sysfs unbind:
+>
+> CPU0                                CPU1
+> sdw_amd_startup()
+>    amd_sdw_manager_start()
+>      pm_runtime_use_autosuspend()
+>      pm_runtime_set_active()
+>                                      sysfs unbind
+>                                        amd_sdw_manager_remove()
+>                                          pm_runtime_enabled() == false
+>                                          /* skips pm_runtime_disable() */
+>      pm_runtime_enable()
+>                                        device_unbind_cleanup()
+>                                          pm_runtime_reinit()
+>                                            pm_runtime_enabled() == true
+>                                            return;  <-- skips reset
+>
+> Because sysfs unbind does not delete the platform_device, the unbound
+> device stays RPM_ACTIVE with use_autosuspend set and disable_depth at 0,
+> keeping the parent ACP PCI device's child_count elevated and blocking
+> parent runtime suspend.
+>
+> The unlocked read of dev->power.disable_depth is also a data race against
+> pm_runtime_enable() in amd_sdw_manager_start(), and against
+> device_suspend_late() -> pm_runtime_disable() when sof_probe_work tears
+> down on error during system suspend.
+>
+> Tracking runtime PM enablement with a driver-owned flag serialized between
+> amd_sdw_manager_start() and amd_sdw_manager_remove() would avoid relying
+> on pm_runtime_enabled().
+>
 
-> +static const struct regmap_config max98505_regmap =3D {
-> +	.reg_bits	=3D 8,
-> +	.val_bits	=3D 8,
-> +	.max_register	=3D MAX98505_R0FF_VERSION,
-> +	.volatile_reg	=3D max98505_volatile_reg,
-> +	.readable_reg	=3D max98505_readable_reg,
-> +	.cache_type	=3D REGCACHE_NONE,
-> +};
-
-[Severity: Medium]
-Can register state be lost across system suspend/resume when cache_type is
-REGCACHE_NONE and neither max98505_component_driver nor max98505_i2c_driver
-implements PM callbacks?
-
-max98505_component_probe() programs non-default settings such as R020_FORMAT
-(DAI_DLY_MASK), R021_TDM_SLOT_SELECT, R02D_GAIN (DAC_IN_SEL), filters, ALC,
-and boost limiter once at probe, while max98505_dai_set_fmt() sets clock
-inversion only at card setup.
-
-If the rails are power-gated during suspend, snd_soc_suspend() calls
-regcache_mark_dirty() (a no-op under REGCACHE_NONE), so those registers stay
-at reset defaults after resume and leave playback silent or corrupted.
-
-Enabling a regmap cache and calling regcache_sync() on resume would restore
-this state.  Also, max98505_i2c_driver has no shutdown callback to mute and
-disable an active amplifier on reboot or poweroff if DAPM shutdown does not
-run.
-
-[ ... ]
-
-> +static int max98505_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fm=
-t)
-> +{
-
-[ ... ]
-
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE=
-1,
-> +				 MAX98505_DAI_CLK_SOURCE_MASK,
-> +				 MAX98505_DAI_CLK_SOURCE_MASK);
-
-[Severity: Medium]
-Does unconditionally setting MAX98505_DAI_CLK_SOURCE_MASK here and in
-max98505_component_probe() prevent selecting an external MCLK?
-
-In the sibling max98925 driver, register 0x1A bit 6 selects MCLK when 0
-(clk_id 0) and BCLK when 1 (clk_id 1).  Here, nothing ever clears bit 6,
-while max98505_dai_set_sysclk() only accepts clk_id 0 with MCLK frequencies
-without updating R01A and rejects clk_id 1 with -EINVAL.
-
-As a result, boards using the external MCLK input documented in
-Documentation/devicetree/bindings/sound/maxim,max98505.yaml stay locked to
-BCLK despite MCLK divider programming, breaking audio playback, and machine
-drivers passing clk_id 1 for BCLK fail with -EINVAL.
-
-[ ... ]
-
-> +static int max98505_i2c_probe(struct i2c_client *client)
-> +{
-
-[ ... ]
-
-> +	mutex_init(&max98505->lock);
-> +	max98505->dev =3D dev;
-> +	max98505->sysclk =3D 12288000;
-> +	max98505->volume =3D 0x14;
-
-[Severity: Medium]
-Should max98505_i2c_probe() acquire, enable, and query the optional DT cloc=
-ks
-property instead of hardcoding sysclk to 12288000?
-
-The maxim,max98505 binding documents an optional clocks property on the cod=
-ec
-node for external MCLK.  simple-audio-card's simple_util_parse_clk() only
-reads clk_get_rate() for a clock on the codec node and does not store or
-enable it.
-
-Without handling the clock in the codec driver, a gated external MCLK is
-never enabled (or gets disabled by clk_disable_unused() at late_initcall),
-probe deferral on an unready clock provider is missed, and non-12.288 MHz
-rates are not picked up unless a machine driver calls set_sysclk().
-
-> +
-> +	max98505->regmap =3D devm_regmap_init_i2c(client, &max98505_regmap);
-> +	if (IS_ERR(max98505->regmap))
-> +		return dev_err_probe(dev, PTR_ERR(max98505->regmap),
-> +				     "failed to allocate regmap\n");
-> +
-> +	ret =3D regmap_read(max98505->regmap, MAX98505_R0FF_VERSION, &rev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read version\n");
-
-[Severity: Medium]
-Can this version read fail or lose power later on boards that wire
-vbat-supply, dvdd-supply, pvdd-supply, or vioc-supply to switchable
-regulators?
-
-The binding declares all four supplies, yet max98505_i2c_probe() never gets
-or enables them.  If a rail is off or unready, the version read fails inste=
-ad
-of deferring; if left on by the bootloader, regulator_late_cleanup() disabl=
-es
-unconsumed rails at late_initcall, breaking later I2C access and playback.
-
-Requesting and enabling these supplies with devm_regulator_bulk_get_enable()
-before the first register access would handle both switchable and omitted
-supplies.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-asoc-max98=
-505-v2-1-a411258c5f93@gmail.com?part=3D2
