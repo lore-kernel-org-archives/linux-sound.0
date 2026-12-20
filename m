@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797783193;
-	b=YuAy2CBIdLAfodZsHkJnw9OVQjwRXNJ82efld5vUDwrw2JyC56YF2wPvw/4c+I/vrWbt
-	 XivphnqL03O6bWYp/m3mIUEQFaHQN205SEnOBQJHBGiSOcEVHBWX98BkaUthBbDBjNmWI
-	 yKK/vGzOmDtEsQa1c82nG76WQY0kDMnGSaGwQ/nJpwDJEbWzJQvmf/rcW7yRvl31qMal9
-	 xEaWe8z5XNaufLtuAt5G4dbr70D8TFX2W6xjkh3Pg4oLo3fy29qvjQwz85njbfiSj7gPF
-	 HmGEXeCiatHRb3NBoIARtvnZ4NrcMHb/XuxFTGTeqYP4huVOsxNcCsvDN+c4SRPxOTQ==
+	t=1797783724;
+	b=HjnW2/5L4aIsVh672RA6oV2IuRtQ2Tb5pIhy8/L/j5l1CbNVKg/4tYqL7AMiMlgm+/fx
+	 8bt9HCOfe5EjEbHk2Qkx07pKasd5nKM3W/GE5/1oocm3fE1MsEzCSdHaL9q/NVz5RbwDG
+	 dwiJOlBqJvUyTBacDdXUirxFhOCd4Ou73nuafrJXPb87YkwFSacWuaIwvZDyCt5LGSJNo
+	 xQU6TmRmg0xlZciTuanPp0azsZTzbd3ziDffmUgp1jT+y6tganStkxwu9wqO7J1ecf6vA
+	 iVgqsfmxQZ8/yLlv0mgCBAyUFyiDnTScJn4lo/NWeiL9FUtq9nI772iZYGftWjWYE2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783724;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,77 +24,78 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
-	b=RJWRkarDUdLngQtvwlNTnL9KmWM047dgd9hyY46P128TnYePD0448kpIZzv37Zs/B+Lb
-	 p01pvvTq+LXb16wt88dTHWYl5FEeK00CXB4eRPkzucIC5MAhZZ0c1H7AGAv8suyUiZnCg
-	 ehnWCrnEMhRG8Xv8vSZfRYFk02CWY1cha4Kl45n46TyFtQGOeYiTogNSpqCgJK2lpXIff
-	 C3HuhMmKpJgpSZiiJscnKxI2N0KR6upHPw7tjDTolp4mLkvSvkDWsThniE1d6ZlEYjl32
-	 gkMcpYgF9Iq7FQA5GY2orfT31hq6x565urkeAqUimR75YWNdRbnE2yv2eLq4/3CSqKg==
+	bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
+	b=dhN16gMt5EdqAfDP01FAoS66k65hEvrYuNlyG+vlPG9DnqPqseOb1vU5H6lOLMjG3pIz
+	 9A/JBPcsg48sm4pBb0UHmipi638r43WqlRHoSWir7EObB6n5yMzMzvhwhM9WCagRJrchP
+	 jckqTHNhJza26mJGGIFt4XdQntJIQxXDdkbHoFTKBm9h/H7/JuN0QhADd+Ko7v9UzUWut
+	 xqQHjF3fSDm7g53Ek1BMEh4MrVovVZOHK8lKpliEUUzqynzWFND1VNZzshk2LLsKAhxJ/
+	 YT9gPyY2BDFQZrKmEEcvspMCUklfdJQr9/hJc3jr1s7fZq6XxxAZCnNlE12HToayq2w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VOKMdN+x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.21
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013021.outbound.protection.outlook.com [40.107.201.21])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DjmZ+ltY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013008.outbound.protection.outlook.com [40.93.196.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51487606A31A
-	for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 16:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51487606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40596606A333
+	for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 16:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40596606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VOKMdN+x
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DjmZ+ltY
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bTv36mWVYNvO30Xj1J29raeOyj3s69T+PigB2E6W+wwq5OaVmRfntTs8Layo09sDwpAlc26+UJN1B01hEHXur2SDubMxA6iaT+IWgWS4WRGQYTOwV39UzebhedwpU3RdDWMO08TBN7MZPi/cIgkXd1P62sVT8ZWVaP9Mi9qvTcf5fDCEucJLHj4ZY9hM9rFWFsKTB9xQFtkFXydoWxvx/wP2xF/CBj0E6HlttaSa+WD36Vpk+hj5DVPeOc35XPeujnzIKbmswtucXqm1pi/73paPp2F+dyvfDkKqt7qM6Su6ycChrrGBZIKxdKaR+sRQdVzB/FH3eXUIoQpZe0SSSQ==
+ b=MC+GOOMpR/pym7UlOuzxTAvQfF1jyDnUZTPl+h+avlFLMz6GYcR+sL4e8P2WjXfYIbmRIt87XXsARKmPacWXvxS0ku23I8zxx75NGpIdqVoFHCtOTcYeWxd136RQ6reNnddNXAbRoD13ksZ8B4TM2jvhE++wqRjp3/eAeVWA6GsVDnPB2g5xozo8GkjpbGNxgUTUMLfeHwTTUgbEfx8M8Ls0u4D8ihw7l8+Xpu7ySBjsjO5pt1AS/+Fq0NiuVisQOJr3kSMRuJHYLxBH+TE8NVczyKuzl+4wjh1TiJEtzMj1bUl7FyDwPNj7AGQHk5L1iKPzyJF9hUq0QZT7M8XxTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
- b=GyKC9rtgQc4DtZN4tOvIpuIFKeLsTj59DZdishnvdd137A8uCkirIlWzYS5Oas5Uxi83OYz3EwCkKX/TnYEQgYLnnNy7apw7mCPM/rtSnfMiHMeg5jwikJLbl1BsxtKPESsrSKL1r9S9A0RozcIaGZlet9AoBWxgpnieFY6I79Oi/e7f/+XY04m9EjRyvJ2ODSFmQ5CazJbsmd+EH8iX0b/rY79SOiHumt/NZkFsBmsNho+w7f0dMzZqz6tTHng3QOuwU1AIlk2Tf6oennTOdOPFtD/qS/InljgTlVnCuddzY5PjA/Ys5LfWDeYqK7GG4RQ1xFpj76oIUD9HNjI9CA==
+ bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
+ b=IiFLzH4mV23Cvp7gFjNGEQUCwFG8Kbx4K4TNS1n6xiYpLJeKqdeLR+iiRFGQAUGf6J/hYK96OuYzAK/JwRup9rkwOufUw4FpoIo9uoKP3oNZTVfiq9ZGQI2nUUNcnUX+ofX2TvTZXfMNLItjlCKCZ7Sx3zLBWw6T61Jn9O6R238TP6XE7lEiFRqroLiUU7utsFt8SiXHdpJmouVcCWUCF3HuHsJreohmf8+aGuKOORYMkEzOSmDHRkH1/czc4ZWJBgWuHjDC7le2QDjDd2jClejvhC0A8da+OG66nCiZEv6s7UiKJdkfYFuX4ZpPeKEJnPrVbhhCOMMXGoRdF2c2cg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5Y/CmUelyLxjmZ/ggClBNBXvX7aX70s7D0MUS19qels=;
- b=VOKMdN+xkB549Dir7/Ci2xKZY32s32zN4j4UVZeI5HRdgq9GkzWI3OsSjFtVwFonLbNSxmY7kSQ+9ZO+4JCK/BLewj3LfQg0+27ufjox5AY9uAR+BURvjTjDE68unjbDBNvt5hOb82K6mMIx8kAPkDP37tOkuaBk+GQI+CfX/8I=
+ bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
+ b=DjmZ+ltYZA1hNzx4E+j6IVSJFWE/bkP+7tGD76scRxcGrhTGbxbMkhYdZ1zU0G897Xix1sFtDyNzbZPz7N4hmSkeuL+dh1AvECjqPvpvtSqSewAcsC++LXAKcd3Q2dyuU045Yfq0W/NtlzgerNVZHvRiuh/CMr0sN6JtRk54K2c=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by MN0PR12MB6199.namprd12.prod.outlook.com (2603:10b6:208:3c4::20) with
+ by PH8PR12MB999319.namprd12.prod.outlook.com (2603:10b6:510:40f::24) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Sun, 20 Dec
- 2026 16:13:07 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sun, 20 Dec
+ 2026 16:21:59 +0000
 Received: from CY5PR12MB6252.namprd12.prod.outlook.com
  ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
  ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 16:13:06 +0000
-Message-ID: <227b1114-f0b2-4037-8cbe-bcd5af1cd4d8@amd.com>
-Date: Sun, 20 Dec 2026 21:41:29 +0530
+ 16:21:59 +0000
+Message-ID: <62ad25ea-f910-47da-bcf4-a8f7737d3fef@amd.com>
+Date: Sun, 20 Dec 2026 21:50:21 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 14/23] soundwire: amd: pm_runtime guard in remove path
+Subject: Re: [PATCH v10 13/23] soundwire: amd: defer dev_set_drvdata() until
+ after INIT_WORK()
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Mario Limonciello <Mario.Limonciello@amd.com>,
- "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
  Bard Liao <yung-chuan.liao@linux.intel.com>,
  Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- "Harsora, Deep" <Deep.Harsora@Dell.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
  "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
  "N, Poojitha" <Poojitha.N@amd.com>,
- Syed Saba Kareem <syed.sabakareem@amd.com>
+ Syed Saba Kareem <syed.sabakareem@amd.com>,
+ "Harsora, Deep" <Deep.Harsora@Dell.com>
 References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-15-Vijendar.Mukunda@amd.com>
- <sashiko-outbox-275127@kernel.org>
+ <20261217110108.3531886-14-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275110@kernel.org>
 Content-Language: en-US
 From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <sashiko-outbox-275127@kernel.org>
+In-Reply-To: <sashiko-outbox-275110@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0083.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d8::15) To CY5PR12MB6252.namprd12.prod.outlook.com
+X-ClientProxiedBy: MA5P287CA0079.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d8::14) To CY5PR12MB6252.namprd12.prod.outlook.com
  (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -106,193 +107,148 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|MN0PR12MB6199:EE_
-X-MS-Office365-Filtering-Correlation-Id: ffbaea7f-a704-4f10-9095-08df5eb421a6
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|PH8PR12MB999319:EE_
+X-MS-Office365-Filtering-Correlation-Id: ec234de2-f6aa-4501-6868-08df5eb55f17
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|4143699003|6133799003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261026140227099003|22082099003|18002099003|56012099006|261009223027099003|261009221227099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|6133799003|5023799004|56012099006|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	nXhhvxVm2TNKRENb5yiMRorULnY5QwYLDzxYUM5+C1kesmsH5nS2fsscQv0AUrUW0EWr7v8/FaUF8q/MkrPFyCNOUFsoexp4Vh5SKQPl5qWL3GUDwrV7rm4PI08J/EI5OmuQcbpieaavu+YhmOO/ClRCC8khh3vuBD4/DkoJVF+SAVr+EzEji2BNVwe5jp2oZoFjgVncRDroe/ttzHv994Pnaqdv+4pGzTDmt2n8Bor4PFx7XCcZSLjA6Uqk5v63Z/fWxXhjRapn1vOQ/D/Gp9eBTxXtaIFls96G3Bl6fOEJM26FLXEzDkkyc4Lwf0/BzWB1GYSJ/mbs4PpW/4HMjweuoq3uImUbOX/sP72bBYQbFwn1MtjkatDeHdToa2cxRckvuShcNX2+4QCoY0FAQ3pAFazX7Ple2cYq8FejOHtda8ydkG2HuPQrZxbis/ljhRHEcKgwXlS/UGZhwLr5IynXmdTJoHldmD34HM8tZQ7rAu3cj3QoWTadj+RgX+29GGLDX6BHbyTIt63KRgQXEgzALWkp22uJ9l68VYt2gV8Q2Dxfzo163BrHFa+Dzaf2s7pYEZLxWKfxwyPAp3R9FkVv1ptsG/UfuRO9/edvj/w5fcd1UFKqK0r9HlarZNYfcqHQBRR2EyY5CBppGlkaNVUXX64lSpGVIDOUVBdZv+I=
+	1LnxzEKThdX5Df7CIF3xnfvvptHHazCiFFCPiTHZIUUymudtzCSmlzpf1hwVBmRcyfTq/g0fEIeKdvJMArk3Kd/9nhMXGonRR2mOlf8firkmX7uq6jYcberx8e2P1ACxc5KLo8PPV9YqWh5b5ddAlkNYM0aEGU2CWyP1Q0WkDC+A3yz0eeuow7XE+qBo2isG+7ryJzUq63nATxMyhjHt33n5OoRNftIIxq7xF5ap2bRMISv9Imff07tdUq037rTTDW/+Bn10OtfvgHqbtvRIPrHDIksVscGp3+/yyjzNZWbA46QrDjVq6g9msJQ3AmT6BC+/QbnN1ulRRj2UIVQrM7sZB2lJPqXMNtW9TEXHebbDvK3BLgRIOoagUrVS1++cQBbrc27kqGo0WKg8iidHeVMc7w/UYjpJSQNn7osoTI0KVq3ZCFkxKF3FJ6mG/yEnOgfO3wfBuAmlMrFT6vmVICMtcs1XJrY/4WPWFeXlPZOlmwP0YamaH8wmoPkFSl5b1XqYq/MLybeH0QpV/M6x3oeBxO/73xRQSEBXMe2dE12U5LruJsI3u5B8DtB92hPyHhw8v7q5prT+BrNsNTpfb/nAd2i8AOnJrh1HPoO8Iaquock4MqFodPROQ37LxjrwKKtxW92ONxl/CxW6iMRlBgejly2AKLW+5od6MKMflVI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(6133799003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(261009223027099003)(261009221227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(6133799003)(5023799004)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d1JVUSs3K2tXaWxjMDRiK1c5N3ViUlNoZUl2RndNSEVvU2ZkeDVHQ3ZHZVVv?=
- =?utf-8?B?Tk5VRWZXb3EwMnVqRDJteDJCa3ZEUG1EcGhFNjBkZExLdklKSCtMUkE4OTRU?=
- =?utf-8?B?cThFL3IxN0drVlVDNEZlNTR0QjcwZ0M5TmZaeUhuSXI1VkpycDJYdjJ0TTFu?=
- =?utf-8?B?WHRkbWYvOU5DRHl1WEdVMWxtNGNuamx4NC9Tc0VmejhUN25yaElNa1BNbzUr?=
- =?utf-8?B?LyswMVdTbjNRODNYUmVtZFUzbnRhenBNa1hjZ0tmcVp0QTRuaXkvMit0RzFk?=
- =?utf-8?B?ajVhbDhObmhMU0xpYXZmNzdxNG95TUptcFYxSzdpclgrNHF3SEtuNlBLa2dE?=
- =?utf-8?B?Z1JGRkVKdHJOWU55ODFxeitlRks3Zklpell5UmFTeTRhRmVYcWp0TnBOb3F3?=
- =?utf-8?B?U29IYm80VDQxYjVQeG1yTVNoL25jc2thQ1A2S3RZcFhwaFduZUNBSHU3bThS?=
- =?utf-8?B?UXhKbXMxbWpCRGVjL1pkS1cvWktxY3ZkSFNFMUNzcGIzWCtQNS9SVTJaQUwx?=
- =?utf-8?B?Q3dkTkNYYzBuZ3hCc2I0bnVuZnRVUlRQSFFsWS9tVjVoRkN0UytpRllkd0Yz?=
- =?utf-8?B?MEZVSjdOdVFvWlM0RlJQR0VHRi9JOEJ6bjRqN28rK0o0c1JGS1RibzZ0RXpn?=
- =?utf-8?B?SDhVdWxDVWQyVlZ4R2Z2VE9DS21Wa29iR3dOZzlTVlNFb3IzYm50WEN1c2li?=
- =?utf-8?B?V3gvYTFJSGNpSTkvSERwTGxsaWVDRThXK0EzU2U5Wm9JNWNBbm1LcTE4dmx5?=
- =?utf-8?B?cWE0cEE0SG5wemFSc29IeTY4VXBkUDI3YnlOeU1seXlnek1Tb0NLaUNCOGpD?=
- =?utf-8?B?eXluZ0Fkd2tBc0tMNVZGRlh2QTVHV2QxQklYcXF2SEZKUjRCNU13WWJRd1Bq?=
- =?utf-8?B?bExIQTRXODlvc3lpbTFRNVlqNUJGVk5iUHJQVDRTVmdtSFVHRGFncmMycGtW?=
- =?utf-8?B?UnJ3TUg3bWxNWEw4WWhjSk4rbjZWUFh4L0hUaUxBZXVNaEZTUXBvQjBXZDVx?=
- =?utf-8?B?S0xESHlaMks3NW8xQlFsbUJZR3VXcXlTazJtcVdJN3pSN1ZEM05Kb0lobEtx?=
- =?utf-8?B?RzJ6cTIyeURxeUhsKzc0am5mNGhKQURybkpnbkloeVZaZmU1ZGhYYjM1WFd2?=
- =?utf-8?B?Z2FUaDhhOHB6Vis2bTkxa0NSSHNWRHEzQzVTY1NCYWJ3WVl4QzBrMlBKdldu?=
- =?utf-8?B?RFEraXM4MU5FbDZYNnR5WWdsVUxmVnJBbFJRdXBvWE4zMHV3WE92Z3JYU05m?=
- =?utf-8?B?U1ZhUFkxSksrV2h6Z3J2ZUZ4SlkzZ1M4aDFHT0N5ei9lTmhXVDRWb295blRl?=
- =?utf-8?B?TDRaYXQzZVluTGFoTWcvSUJPL08wS0JBSGpLT0lNbTMzNXhyUUUvaitkdTY4?=
- =?utf-8?B?dFEvelNCTXhVVVY0UjVCL1ZyOXNYcFpvcjhCL1huZmhzOXV2OE0wZXFmaWNm?=
- =?utf-8?B?ZXg4YkxaOWtubGF3aW5OQk9FMXp4QWxNcGtYL2RXdHpxalZvbmFEaUtpZU1T?=
- =?utf-8?B?dU5oQXFGbXBMQVViTXljN2xQdTRXS2xTYVVkNks4UDNHR3Z4Y0tHWGZyaFl0?=
- =?utf-8?B?UENyQW16L2dENFpRdkhkdzV3T2Q5elZFcDFtNWVTaDhPTWIwRXJuOEhwbzBV?=
- =?utf-8?B?dUgvSi81U0xmOGhlTmcrZ25DczI4MXBJVy9vMjRhT210c2dXSDk0aTZ1RFR4?=
- =?utf-8?B?VGJ0MTZ3TDZwL2o3SzRISlpRRkhpY1p4MVFTNHkvWWtYcFh2dlJ0eHl5TXp5?=
- =?utf-8?B?bEZ5aXdKc1NKWTRaQWorODR5WDhQbUgzcW1zWjZ2ZmVtbzhZMGw3d2ZESXBN?=
- =?utf-8?B?d0gwc3hOQnJ1b052VmhrbndnNmMvSTRQQUxKWFVpb0hxNlVVMlB0bzZXamFF?=
- =?utf-8?B?UDBoY1FnWmVjeldMeWNTbHZaK2ZqSEY5alRnZjVWaFNqdDM0eTQzWVBKSkZa?=
- =?utf-8?B?eVFrVUVOQ1lyZk93eWp3UEgxK3JHcjdrd3lUOEhGNG5YZFNqbStzc0xHbXNo?=
- =?utf-8?B?Rk5vejJCMmFSVE9SMnVzVUFqU1VjazB6QTN1VEYyRlo0MmNKNWdlRDc1OFFn?=
- =?utf-8?B?Wmp4VkNHdjMzSTNyV2lHSk02VmlYN0lqcmtaNTQxTStiajIzRDhVMHpOdWE4?=
- =?utf-8?B?eGtSSjhXZ3VnQ2tab2Y3VEU3R1djZXo0SU5hd1R5QnRwd0FFZDFLcFBqejRS?=
- =?utf-8?B?WXg5NFdjSTVQTVZCMDNmZGN6QlBxWCtaOHhhY25JQ0ViS2xEbklUZHpQK3la?=
- =?utf-8?B?aUwvdU1PdDNhZmFmaWxoSnU1a3lRTnphRXFtMHFDczBpSU5ITzBIMzdocC9O?=
- =?utf-8?B?MmdTNExpYXRtK0ZBU2NGMVNGdVZGWThEUDExMHJHOFpsb0QxQ2ZxUT09?=
+	=?utf-8?B?bm4zaXpiR1R1MkhhS09xS29sWllwVWNKbEhtNXJIYWdoSUFNQ2xPMVZzTGJh?=
+ =?utf-8?B?eDBNbzYvVlJtRlNGMHpGeGxNNitzRGZtRm9lVUNHRWZmUkNwb0t1blNYeU5U?=
+ =?utf-8?B?NkZYaVFRQjF6QndpWjBkM1c3UCtmSjVrZ1Y4aVRaTE53bGhVcDI2ek91ZXJs?=
+ =?utf-8?B?ampJWUxRQnI3S0FDVlRGUUI3akhMTnpndHdwTmMxQmdtKzBRYVdXR0xXRDNm?=
+ =?utf-8?B?VHI1WDNuUElVejJML2NUOWFOMGplZ1NmelVWekRxQVk2MGRHSXJRRVlTUmxh?=
+ =?utf-8?B?cXgrY2E5K01Tc0FLUllIV2g2WjhIeWpKdXYxcUJiZTFVSmFRL3ZvQUxlLzl5?=
+ =?utf-8?B?bXVIb0w2TmZNTDBIVm81OEhHRm5ZUmhEVGJJcWxMMm1oRUUzWDVQVVpvUEli?=
+ =?utf-8?B?eWh6cVV5SkFSRUZEWEVNN3RZcjVBTjZkeDFRZmc4bXR2ODdBTCs0MTljQm9u?=
+ =?utf-8?B?SkJtcStabzhCU0pwRzVjNFFZTlUwSkM2UUJyUFJnM3MwWTRZRGxvV1pUVWJJ?=
+ =?utf-8?B?RWRsb0NWOUwzckxhWGZtQkJaVk5ZejF3RnAyVEhpT1dDUVA2SGl0Z3cvc0lP?=
+ =?utf-8?B?cXFOMWJVcTRHenNIaW5kY2lLaWE4Z3duQnFrb3pEeUsrVDRqTVFWNlFwMy9X?=
+ =?utf-8?B?REdNYk9jS2RJRk5KOEthTytIdjZTNXBwVU5VSFRUeE9oQk1oQkFXWXM3N3Bs?=
+ =?utf-8?B?Znh4N1JZb3VqT2RMeUF3aWl4RFV5eit5eGovZnJPbEdHU0JPZUo5N1plYkxh?=
+ =?utf-8?B?Z1RSRTI4TDlpWE9jUkh0OWtYbTFTMkpFUndpTGE3TGhNdmVxc2xUaUxJM0tO?=
+ =?utf-8?B?bS9LVTFjd291d1E1b1dsemxmS1hudVZ5MzNLV0owa1BOL1RiSlhsM1Z2dEZP?=
+ =?utf-8?B?WUNwVUdmSEhPRzFVVjFqL0YrWlIzMzdNZjIreldsWWRoa0FlOEhjM1hmQ2F4?=
+ =?utf-8?B?dFlvenJRWFh4cXA0aVdDMVI1aGx0aDVKYW1VcnVjVzFOVmt5T1ZXNmJDSnBx?=
+ =?utf-8?B?STIvbGpBbUNBa0F5OVI3SGNYbmV6b1ZEcEJ5TWllYmxsK1R3TE9SSU5XY3h4?=
+ =?utf-8?B?bWQ0aUxiY25NWmV2ZWdCbHYyR1k5ZUx4Nk1hUGp4anNnWHIza1JZaFp3SXM5?=
+ =?utf-8?B?SHRDcWlsY1N0TkJHYkFrUVQrWW1DMmRlMTdGdnZlN1ZVNFh0LzB0c0ZHR3N4?=
+ =?utf-8?B?R1lJQXEzWlg3ZHI2clVBTzhoYkFCNDZIR3dxZXUvS3FWcENHSDkrSnZiNTAy?=
+ =?utf-8?B?Ynp1QWcyQ2JXZmRGdlpHclAwUTZhaWl2NjF5Z0E1ODlLeXVhZGxpbkZWbUoy?=
+ =?utf-8?B?UlcxZitic2hDc1p4WTZXWjhLdEY5YzZyYlQ0QkRkSGxWTWxqZ0RaRStFZGFE?=
+ =?utf-8?B?UFpNMGZ1cUhlKzJBeFRneTBhZS96WlJITktReHNkR0FZRHFBMDBlek83a3FO?=
+ =?utf-8?B?MDB2ZU1yMUhubU1MaGxPcSszcFZLN3ZvVHVySENPbmVRY3JKODNPUm9pcHdB?=
+ =?utf-8?B?YmxvS3V2QkRjeC92V3ZjNXB3ZTlhaTVlVEFtY0E5RDJ1RnpReXJJZnhLWGZr?=
+ =?utf-8?B?VjdhM0ViWmxqa0l4V1JPcEV3a2dHY2VrU1JLNnIxR1VtMU83aWlEcTJpMW5l?=
+ =?utf-8?B?UXlCRmZ1anlydExwMTFPOUdpNjZMREkzcEFRK1dlZWRFN08rZ0pNMUI1OUQy?=
+ =?utf-8?B?UHp4eS9maWV3cWhjVS9nMXA1eEZYWHpZNXhJS3lIVHpRS2RBTFAzclBhTmVP?=
+ =?utf-8?B?M3l3TFcyRXZ0Nnp4cXEyYUNIMXVDMGVzZ3BmNzN5SXIwRGQrTUxaai9QaktF?=
+ =?utf-8?B?cFFNNkxxWi9LanpROE4zTGVjeXNKeTNqTjV5VnRiMmZnc0ovUFlpeXhzOHBQ?=
+ =?utf-8?B?eGZGUnZmekxZS1puVTBmUmtvWklnRHVxaSt4dGFJdTFCQ05WTk91TlpXNWp5?=
+ =?utf-8?B?L0ZheVNiRVoyVkdrbnd1U2dQMEFNaW1kd0lCdWFtMXNRM1h4MWwvT1BqVGFq?=
+ =?utf-8?B?UUZjOEZIQ0k0YzgwdzVuL29vTitneFlLbWZ4N2hiVk1NMXd6alY2RFJLYys2?=
+ =?utf-8?B?aExTWFEzSjBwWG5yZlhFdHZvWkZSLzlua1VORnplSWlCeDY3bjNVWmpUOWIw?=
+ =?utf-8?B?U0tYSmJFT2V0Z3JIVWVJT3VDUVhuVUEzYjY3Nkx4RzdWenJDZkwrSWVYK3Vv?=
+ =?utf-8?B?U1JRdEFHNHRxblZ3eERRS1VzV3FPZFgrOFhJREttOXJNcWpRL2gvMExWK1hr?=
+ =?utf-8?B?ajY5VTBxc3RkeXgyOFc4ZXRoM0U1akk2bnp6aHlocE9obTBpZVVoSTAvK3hH?=
+ =?utf-8?B?cDc2MXE1S2l5SFNiODV2bWhEMUhFL3NpdkpLemdHR2tlbnZNem9pZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffbaea7f-a704-4f10-9095-08df5eb421a6
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec234de2-f6aa-4501-6868-08df5eb55f17
 X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 16:13:06.5024
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 16:21:59.0820
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: P/2NqtwXP0CV1fLPz7OEOHD4IVc5EwuVhXpdLWhE+KmYZlHOdcs3qypgXpop47gzNQG9UK9BT3bAmt80WatcFw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6199
+X-MS-Exchange-CrossTenant-UserPrincipalName: bmabewwlPKwS0INkcDD4nE74KtXskz7NJyeEVZVvMvUYtdqdETeNxowyTj1Bk3yJWZifIlyiORog+RETOXp9Ig==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999319
 
 
 
-On 12/17/26 16:52, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] soundwire: amd: racy pm_runtime_enabled() check in
->    amd_sdw_manager_remove()
-> - [Low] soundwire: amd: commit message misstates
->    platform_device_unregister() PM flow
+On 12/17/26 16:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] soundwire: amd: missing barrier between INIT_WORK() and
+>    dev_set_drvdata()
 > --
 >
-> commit a53c84b4d76d9f462fe0d5623dbe8bc7bf0a250a
+> commit 1c327ec5fbb9813e42ba67252ba78c0dbd893125
 > Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 >
-> soundwire: amd: pm_runtime guard in remove path
+> soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
 >
-> This commit guards pm_runtime_disable() in amd_sdw_manager_remove() with
-> pm_runtime_enabled() so runtime PM is only disabled if it was enabled.
->
->> Guard pm_runtime_disable() so it is only called when runtime PM
->> was actually enabled. amd_sdw_manager_start() calls pm_runtime_enable()
->> only at the very end, after several fallible hardware init steps. If
->> sdw_amd_startup() fails mid-loop (one manager started, the next fails
->> before pm_runtime_enable()), sdw_amd_exit() triggers
->> platform_device_unregister() for all managers. Calling
->> pm_runtime_disable() on the partially-started manager finds
->> disable_depth already at its initial value of 1, silently increments it
->> to 2 and returns without a warning, so a later pm_runtime_enable() would
->> only bring it back to 1 and leave runtime PM disabled. Use
->> pm_runtime_enabled() to skip the call when it was never paired with an
->> enable.
-> [Severity: Low]
-> Is the commit message accurate about how the unbalanced
-> pm_runtime_disable() affects a later pm_runtime_enable()?
-++
-
-Acknowledged. The commit message describes the wrong path. In the
-platform_device_unregister() path pm_runtime_remove() handles cleanup
-unconditionally so no later enable can run. The scenario where
-unbalanced disable_depth causes lasting harm is sysfs unbind/rebind
-or CONFIG_DEBUG_TEST_DRIVER_REMOVE, where pm_runtime_reinit() is
-called instead of pm_runtime_remove(). The code change is correct
-for both cases. If this series requires further code changes the
-commit message will be updated along with those changes.
->
-> platform_device_unregister() calls platform_device_del() (which runs
-> pm_runtime_remove() -> __pm_runtime_disable() unconditionally) and frees
-> the device via platform_device_put().  No later pm_runtime_enable() can
-> run on that struct device.
->
-> Keeping disable_depth at 1 across amd_sdw_manager_remove() instead matters
-> when the driver is unbound and rebound to the same struct device without
-> deleting it, such as under CONFIG_DEBUG_TEST_DRIVER_REMOVE in
-> really_probe() or via sysfs unbind/rebind.
+> This commit moves dev_set_drvdata() after both INIT_WORK() calls in
+> amd_sdw_manager_probe() to avoid exposing the driver data before the
+> work structs are initialized.
 >
 >> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
->> index 08790454a9197..40257a8d5884f 100644
+>> index b3ac32cfdaa17..08790454a9197 100644
 >> --- a/drivers/soundwire/amd_manager.c
 >> +++ b/drivers/soundwire/amd_manager.c
->> @@ -1265,7 +1265,8 @@ static void amd_sdw_manager_remove(struct platform_device *pdev)
->>   	struct amd_sdw_manager *amd_manager = dev_get_drvdata(&pdev->dev);
->>   	int ret;
->>   
->> -	pm_runtime_disable(&pdev->dev);
->> +	if (pm_runtime_enabled(&pdev->dev))
->> +		pm_runtime_disable(&pdev->dev);
->>   	amd_disable_sdw_interrupts(amd_manager);
->>   	cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
->>   	cancel_work_sync(&amd_manager->amd_sdw_work);
+>> @@ -1254,9 +1254,9 @@ static int amd_sdw_manager_probe(struct platform_device *pdev)
+>>   		sdw_bus_master_delete(&amd_manager->bus);
+>>   		return ret;
+>>   	}
+>> -	dev_set_drvdata(dev, amd_manager);
+>>   	INIT_WORK(&amd_manager->amd_sdw_irq_thread, amd_sdw_irq_thread);
+>>   	INIT_WORK(&amd_manager->amd_sdw_work, amd_sdw_update_slave_status_work);
+>> +	dev_set_drvdata(dev, amd_manager);
 > [Severity: Medium]
-> Can this unlocked pm_runtime_enabled() check race with
-> amd_sdw_manager_start() and leave an unbound device with runtime PM
-> enabled?
-Marked as False Positive for normal production paths.
+> Can the compiler or CPU still reorder dev_set_drvdata() ahead of
+> INIT_WORK() here?
+Marked as False Positive.
 
-The remove path in this series already has the correct ordering:
-amd_disable_sdw_interrupts() is called first to mask the hardware
-IRQ source, followed by cancel_work_sync() for amd_sdw_irq_thread
-then amd_sdw_work (see commit a3747e743d7e). The interrupt_enabled
-flag set in amd_disable_sdw_interrupts() ensures any work dispatched
-by an in-flight IRQ handler is a no-op at entry. ACP IP uses
-level-triggered interrupts; once ACP_EXTERNAL_INTR_CNTL is cleared
-no new SoundWire status bits can be asserted.
+ACP IP uses level-triggered, line-based interrupts. The SoundWire
+manager is a child platform device; its IRQ is registered at the
+parent ACP PCI device level.
 
-The pm_runtime_enabled() race with pm_runtime_enable() in
-amd_sdw_manager_start() requires a concurrent sysfs unbind in the
-narrow window between pm_runtime_set_active() and pm_runtime_enable(),
-which only occurs under CONFIG_DEBUG_TEST_DRIVER_REMOVE or deliberate
-sysfs manipulation, not in normal production use. The driver-owned
-flag approach is a valid improvement to consider as a follow-up to
-eliminate the lockless disable_depth read.
+SoundWire interrupts are enabled only in amd_enable_sdw_interrupts(),
+called from amd_sdw_manager_start() -> sdw_amd_startup(). This runs
+only AFTER amd_sdw_manager_probe() has returned successfully.
+
+During probe(), ACP_EXTERNAL_INTR_CNTL SoundWire mask bits are zero.
+Hardware cannot set ACP_SDW0_STAT while these mask bits are cleared.
+
+Even if the shared ACP line fires for another sub-block (PDM/DMA)
+during probe(), the IRQ handler checks ext_intr_stat & ACP_SDW0_STAT;
+this evaluates to 0, so dev_get_drvdata() for the SoundWire manager
+is never called and schedule_work() is never reached.
+
+By the time amd_enable_sdw_interrupts() is called in start(), both
+INIT_WORK() and dev_set_drvdata() in probe() have completed and all
+stores are visible to all CPUs. The reordering window described above
+cannot be observed: the hardware gate prevents any SoundWire interrupt
+delivery until well after probe() finishes.
+> With CONFIG_LOCKDEP and CONFIG_DEBUG_OBJECTS_WORK disabled, INIT_WORK()
+> initializes work->data, work->entry, and work->func with plain stores,
+> and dev_set_drvdata() is also a plain store to dev->driver_data.  Since
+> dev and amd_manager do not alias, nothing prevents reordering them.
 >
-> pm_runtime_enabled() reads dev->power.disable_depth without
-> dev->power.lock, and sdw_amd_startup() calls amd_sdw_manager_start()
-> without device_lock() after platform_device_register_full() has already
-> exposed sysfs unbind:
+> CPU0                              CPU1
+> amd_sdw_manager_probe()
+>    dev_set_drvdata(dev, ...)
+>    (reordered before INIT_WORK)
+>                                    acp63_irq_handler()
+>                                      mgr = dev_get_drvdata(...)
+>                                      schedule_work(&mgr->amd_sdw_irq_thread)
+>                                        <-- uninitialized work_struct
+>    INIT_WORK(...)
 >
-> CPU0                                CPU1
-> sdw_amd_startup()
->    amd_sdw_manager_start()
->      pm_runtime_use_autosuspend()
->      pm_runtime_set_active()
->                                      sysfs unbind
->                                        amd_sdw_manager_remove()
->                                          pm_runtime_enabled() == false
->                                          /* skips pm_runtime_disable() */
->      pm_runtime_enable()
->                                        device_unbind_cleanup()
->                                          pm_runtime_reinit()
->                                            pm_runtime_enabled() == true
->                                            return;  <-- skips reset
+> acp63_irq_handler() in sound/soc/amd/ps/pci-ps.c (and the SOF handlers
+> in sound/soc/sof/amd/acp.c) reads dev_get_drvdata() locklessly and
+> schedules amd_sdw_irq_thread.  If dev->driver_data is seen first,
+> schedule_work() can corrupt workqueue state or hit a NULL func pointer.
 >
-> Because sysfs unbind does not delete the platform_device, the unbound
-> device stays RPM_ACTIVE with use_autosuspend set and disable_depth at 0,
-> keeping the parent ACP PCI device's child_count elevated and blocking
-> parent runtime suspend.
->
-> The unlocked read of dev->power.disable_depth is also a data race against
-> pm_runtime_enable() in amd_sdw_manager_start(), and against
-> device_suspend_late() -> pm_runtime_disable() when sof_probe_work tears
-> down on error during system suspend.
->
-> Tracking runtime PM enablement with a driver-owned flag serialized between
-> amd_sdw_manager_start() and amd_sdw_manager_remove() would avoid relying
-> on pm_runtime_enabled().
+> The concurrent plain store and load on dev->driver_data is also a data
+> race.  Closing this window requires release/acquire ordering (such as
+> smp_store_release() paired with smp_load_acquire() or READ_ONCE()) or
+> explicit synchronization with the parent IRQ handler.
 >
 
