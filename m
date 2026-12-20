@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735966;
-	b=JrSbQqNXEDw1qMYFiBD7r2DSyj30gxp4xDiia/8ykaclY5meevKLPHzszf40rjgK/wbJ
-	 aGMSLnN0NTcCUV+y1pdD6WE0n3nqsqzMYhG69yJwqLWjRjAIfhDIaUXbsIeqDShWqk/Bi
-	 ldmqXatzxfMvY66F/jrC07PexhsMQJ0n/GMcxYUNoeA7eibVxwneRuVMEdznXp5l3cfdn
-	 fVMZJawzTScwG3ywxygO0S9mCTqz7GznTEb4fEiJ1f7G1RQHlXufAMePhA6mR0EOlBgHZ
-	 G4aTIaECJaOc7gNFAVHL1efPJp7iNFXuYxDZ8OONLyhfKoWpAkHCajUq7Z2LvB2OYig==
+	t=1797735967;
+	b=0G1QPTLYE7hxPaATm8p2OudfntJ6iuuNNOCeco5O6dWSp09TvWLTWsih+WbkIrTlcoPE
+	 89+XacgTsu/KSvJDG5jFAXGei5YwPjcoKeN9120xJa5hE7hS838oWKDIqyBORfGj7cci5
+	 PDCAHKdAOdsC/m2tTGm77vchrrwbLZD3PxOVnyMZ2nFRHPgP5ms48CARjw9Sr+q4nL0RI
+	 iYWQXca9BZMbDY2qS7MB9ZRIutddk3Y9Ir8oeBWymoTgDOJbfWA/lwlhaTyF2F9tm0+Ed
+	 BZas6iK80flBtnWXu9uerQ4RD59XmGfBkgBQhoQ2OK5mWExwl4owB/Hp7a1E5cmc2LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735967;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XUyfI+7qve/sv4YGwOw27DrXPnZ6ez2PncbYd7CETUM=;
-	b=p65Izlkc4UFyayVPrdEe1300CtV4i9faBPzhFheRNvDgte4U5ae0n6W/KXvBPcTLTX8x
-	 uUhNLuKhVQBT328CCIug/0uzVTEIWH223Q1QRrmxH0MG/3nBLd2uXxaHsi1nouxn5ZK70
-	 i6AFxpWOYTFDsy/KlipLDXqfHSBhjteOkDafub/koGnc1i875BjiKh/cZmowEqWD2jwIe
-	 NJ5+quLITh0tso3N57MgN/GnbGY/NSWbhv0G0oiTLtzqF170LDE0em8VNXtrPBZmAt5Yp
-	 b1NIfIqPsntToWpXKrg8izFAn4H/ICBNcElf6EXNZ+24Rw6qlCjppNSgmSVZBKGx2/g==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9CzCtia7+DQuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=;
+	b=hgwDz2EudAb4P3k3d2Ljf2AalM2UwN0Dk0TL93N6KZ5K8j420J3Q1IkMOIaDR0B2KQH1
+	 s90L6Tf2TC4+j8d8Et6/BlKXSRml5fZAeS/EYsHsrE9yzdwq0mucfNO+aQSa6acuNYTm4
+	 Ce/Yyyg3mpi3q86arJUhypwa/RYt1pHg5gdWIEWM46wPUkY3fvo/KqlVp+IhptQ52ojYJ
+	 OyzcsvV+hbAMiOeAMdWTst0fYjQPY/ZfusNyfka3mtuWUTUCnyUaTRokAB0PEK9niiv6a
+	 l0AQaP1HN94fpJQAbnUXKLLx9msnzsCje+mznoQBrZCMYTkdgMMmR07NCTzjYmlhkyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=sLVEjKmy;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8F26606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9270606A339;
 	Sun, 20 Dec 2026 03:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F26606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9270606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=sLVEjKmy
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=XUyfI+7qve/sv4YGwOw27DrXPnZ6ez2Pnc
-	bYd7CETUM=; b=sLVEjKmyuUL2C//ZBfh8/Z/mqck0BRsfXE1cvdMUib5PbV7+NZ
-	P4mMt0YPJNMfzcz2P3k7wXIe13dmILYpQ3oEcvczYONQeqAeqe4y/HouyLzM9j1M
-	qXb9ZWTn0U3n3W3RtDssbxuhoTeHnEzGaP80VHwTbBhkju8pNjRoCnzxA=
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9CzCtia7+D
+	QuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=; b=u4vqQbeBqQjE2rBamZgkVrRi/4
+	osBIq7SlGodBEGL2qcZWi36o/TFWwZ3kCm2U8eTnUwK1wmrP3pXRq1lyfm8YPOqC
+	77EgkDX+iygpprHTzP3TpaUwuRQOeIsHHEazcyV8fKodC2nd7LW+A9NxcoRt6STR
+	p9dvQqL+SVwvdMm2w=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S7;
-	Sun, 20 Dec 2026 11:05:51 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S2;
+	Sun, 20 Dec 2026 11:05:50 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
 Cc: marco_giunta@outlook.it,
@@ -53,12 +52,10 @@ Cc: marco_giunta@outlook.it,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 05/11] ASoC: codecs: aw88461: enable the DVDD supply
-Date: Sun, 20 Dec 2026 11:05:44 +0800
-Message-ID: <20261220030550.1032198-6-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
+Date: Sun, 20 Dec 2026 11:05:39 +0800
+Message-ID: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,65 +66,78 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S7
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr4xKFW8Ar43Wry7Aw4fKrg_yoW8AF15pr
-	s8CFs8Ka98Gry8A39Iy3W8A3Za9ay7XF1DZa4Ygw12v3WDtF92qanakw4YyFZ7ZrWv9Fn8
-	KrW2gFZ5ZrW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E
-	87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07j84SrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAAHs6
+X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFy7AFWUGFWxCFWUCF45Wrg_yoW5XFW3pF
+	Zagas0gr4qgFyUCwn3Ar1xAa4F93y7Jas8G34Dta4fA3Z8tay8KFZ8Kw40kFy5CrsFkF1j
+	9Fyjgr98ZF4YyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU56yI5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAACs-
 
-The part has a DVDD pin.  Turn the supply on in probe() so that a board
-which describes the regulator gets it enabled, using the same call as
-aw88261: the non-optional form hands out a dummy regulator when the DT
-does not describe the rail, so boards written before this property
-existed keep probing.
+Board test: same tree and .config as the running kernel, booted from RAM
+so nothing is written to storage.  Both amplifiers probe, and with no
+dvdd-supply node the log says "supply dvdd not found, using dummy
+regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+dmesg had no start, PLL-lock or fault messages.
+
+What changed since v1:
+- dvdd: devm_regulator_get_enable(), not the optional variant.  The
+  optional call returns -ENODEV without a supply, so those boards failed
+  to probe; the non-optional call hands out a dummy regulator.
+- I2SEN: the driver no longer writes it.  With the bit held clear, SYSST
+  read 0x0211 (NOCLKS clear) and the PLL still locked; SWITCHING (bit 8)
+  came up only after the bit was written back.  The profile sets it.
+- fixes 1-5 first, cleanups 6-11 after.  Old patch 3 is three patches now
+  (optional RSTN, default ACF name, DVDD).  The FW_LOADER change is gone,
+  the redundant comments are removed, the delays are one enum, and the
+  patches that fix code already in the tree carry Fixes: tags.
+- the delays patch only names values: the mute before TXEN off stays
+  10 ms and the PLL wait 100 ms.
+- shutdown: boards without an RSTN line now go through stop(); boards
+  with one are held in reset, which already cuts the output, so that half
+  is unchanged.
+
+Not in this series: profile get/set and a "Playback Switch" control,
+full rate/format support, set_tdm_slot(), the 48fs I2SBCK mapping for
+24-bit slots and CCO_MUX.  Moving start/stop off the trigger work item
+needs a hardware check on PLL lock vs BCK start from DAPM alone.
+
+Qianhui Xu (11):
+  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+  ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+  ASoC: codecs: aw88461: support boards without an RSTN line
+  ASoC: codecs: aw88461: fall back to a default ACF file name
+  ASoC: codecs: aw88461: enable the DVDD supply
+  ASoC: codecs: aw88461: give the volume control a TLV and the usual
+    name
+  ASoC: codecs: aw88461: use named delays and poll timeouts
+  ASoC: codecs: aw88461: simplify the profile loader
+  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+  ASoC: codecs: aw88461: keep the stop error paths uniform
+  ASoC: codecs: aw88461: name registers and masks consistently
+
+ .../bindings/sound/awinic,aw88395.yaml        |  20 +-
+ sound/soc/codecs/aw88461.c                    | 341 +++++++++---------
+ 2 files changed, 187 insertions(+), 174 deletions(-)
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
+This series was prepared with the help of an LLM coding assistant.  The
 author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 4 ++++
- 1 file changed, 4 insertions(+)
+and ran the gates quoted below; the design decisions and any errors are the
+author's.
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 381cf5d9b5cc..15ee684d1d1a 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -12,6 +12,7 @@
- #include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- #include <linux/string.h>
- #include <linux/unaligned.h>
- #include <linux/workqueue.h>
-@@ -613,6 +614,9 @@ static int aw88461_probe(struct i2c_client *client)
- 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
- 	if (IS_ERR(amp->aw_dev.regmap))
- 		return PTR_ERR(amp->aw_dev.regmap);
-+	ret = devm_regulator_get_enable(&client->dev, "dvdd");
-+	if (ret)
-+		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
- 	/* RSTN can be tied high on a board, so the line is optional. */
- 	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(amp->reset))
--- 
 2.53.0
 
