@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797735966;
-	b=pnHGQhNNIt9ojQH5GsDb9X07jgArRI3YDhQrB0GwYjcpqi6jYauwNDKgwMlakRyESdn/
-	 cttmlzcSlcKwYuBAsUVQeDQUQyKd9AvuxbxxUWMaryFmGnEq4TztS3TeQiTS5cZREWmll
-	 12xIgw+PYXXDfYgzA1+CoU5Lj29njVlh/KpivvcTfXeLEnQpZfVNJ+OJPdrAIiRnO66dB
-	 Yxs2Mt7ItqxAueBfVCrwkfkYKRqvJ+Zga/c474ONVNrvC+2c3RkjfC5ypaITMf1eVyaQh
-	 6R+oRUXMD9HNnb0a80cXZIaXB2jIqu6QjCmuiScPALj0lB1LKfWROQAqBsYGZMxeL0w==
+	b=tMNQqagV4sjfFQGdDsfo6suKp9RdT4yo/azsrPBZfTYEYFZRpzvjBTtYB1s4YY6z0M6b
+	 xj0y8jjZn0RKt3I8s/ajTo50E9CDvBhjXPWKDYDKKMH5ah5yQqxf1XcOLoaxXRNmev+wF
+	 9crp3xRvm9LXy+WRdg8dyQGoyaFQSe9khq4GAc6F3hGFisAckB5tHT7K2XHlcEC2SqKrE
+	 Gw5I/HRpj2ETSjAIQJmQWsFQqRtFSUM8KP1EfboJpwoOPup8jCf2qj5SV8FgmYfAncwj0
+	 66FobFNmac3QH6eKVwZeGQwOvvhI66UIArIBuTzWzLsosPLg9q/gNYRn5TPj4KX6ZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797735966;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=W6IOwwp1Hfx2Ap7uCEAxnDcSAXPDUAYtZcN1j+nZE3o=;
-	b=CiYQrW2fEsw2yrJQrHRg+RMHnJO+X91IoQna/oxHm3d5E01oO9xxZcutYzxH4Kn8+Yr8
-	 3j4F2Vx9J/ce9k7SuNNmF6MCCgRYPn64ku/j1WISh4hy0ncSowSG+JcZJV3ynBl8eeHRJ
-	 fdgwW7N+AVBXq0xnDfBSx7jijX0apBq7cjkO1qzcey+odHzscLQI0TbzZQEJMhmUAeB2Q
-	 YtdaYk0TOazlOrlQylVxXjzb9ab4Bal9/4XC3D6vCy5C9v6fhJU9rX/EC1miI4q9wATsT
-	 LHOhsoL4GtwajSutf3LNhI5JLAsCYnWSudFA0vyeD/r4pfldK+jlLWv4zJSyExR4EQA==
+	bh=h06wqrrLb6YP+IG2FLD6ljyxRhy07h424sG5heyi4nk=;
+	b=P4yR4xppdsu9dvADHLRzgm3wOl4A+lIjryPw5tHHNjRkYfKNWvuxLcB5umwZj42v2vb2
+	 wWMF8SzOL6ZpUQMV+Ff0rYukhGgB8iJLfjXScomsl6LNJYyYSIIOqS2n3ba1kxTVWNPgT
+	 UKouj/mTUcprBtDfhMkTJfmaxRw5zDdl2Jp7kPMosh+EtpooRRg950cGK+ySgONlRxA13
+	 uCJmI4f1K+eT6oNO94g1dY5JEA7GXd40aWgyOu9X2J1MQfaH4fw3OS9o2+x6k73gIpL/R
+	 M2e2thB/VAwKb6m1vfA6vtqYqruD5gAlSonzdKeEIusW4kswHPT2r3ohr0RNi+2GrKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="mI/576gQ";
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IJfXVlg7;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47EDC606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1C5B606A325;
 	Sun, 20 Dec 2026 03:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EDC606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C5B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mI/576gQ
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IJfXVlg7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=W6IOwwp1Hfx2Ap7uCEAxnDcSAXPDUAYtZc
-	N1j+nZE3o=; b=mI/576gQoin6/Sv28hVqcRsSXTgncK3Zb/tRISMBZcjk1a3Ksv
-	9rwIkJx2DQftIHcNpkwp8t5yyVlzFW9xjFdhEd7XLAYliDdgTdSqPxcCJV1B7fJq
-	JqhSMy0Bp6W6jITw531S+V2krMHzM2EUwbm8JH3q6ZANMBbtPtc0XOfDo=
+	Content-Transfer-Encoding; bh=h06wqrrLb6YP+IG2FLD6ljyxRhy07h424s
+	G5heyi4nk=; b=IJfXVlg7NrLjAgdYcjgPMdPu1iWZtowYuTLuMBKTR9GAYE55bQ
+	O19dMiZolmG5/IaNVBtrgmp6RIhtQ5/xshLckypYZHGaUoPoI0zwq8md/hJ/ooYZ
+	PL6vCIO3VryCJbGHorosXpgJ0lidQvMZuQL956RtTmiCQBNcJYPHBT0MQ=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S11;
-	Sun, 20 Dec 2026 11:05:52 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S4;
+	Sun, 20 Dec 2026 11:05:50 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
 Cc: marco_giunta@outlook.it,
@@ -53,9 +53,9 @@ Cc: marco_giunta@outlook.it,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 09/11] ASoC: codecs: aw88461: use dev_err_probe() in the probe path
-Date: Sun, 20 Dec 2026 11:05:48 +0800
-Message-ID: <20261220030550.1032198-10-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+Date: Sun, 20 Dec 2026 11:05:41 +0800
+Message-ID: <20261220030550.1032198-3-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -69,30 +69,39 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S11
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1kCF4fGw1ktry5GryrCrg_yoW8tw17pr
-	s3JFZYvFy5Jw1fAws7t3W8Aa4vy3yIqa15Za1kXw17Z3WDJryvqFW3Aw4jvFZ3Cr92kF4Y
-	grWUtFW0vF4UC3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm2b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF15Aw4xXw15urW3Gw13twb_yoW5WFWDpF
+	15KFyvgFs8KrsxCw1YgF1vqa4Syr1xGFZrKF1qqw4jv3Z8Aw48tFW8Cw17CF98CFn2gr15
+	t398Ga4rCa43ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2
-	z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2
-	IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2
-	xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIx
-	AIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVF
-	xhVjvjDU0xZFpf9x07j84SrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAALs2
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
+	6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
+	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
+	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
+	kF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4U
+	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
+	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU8sZ23UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAAEs5
 
-The audio-channel property is mandatory for this compatible, so a missing
-property is a probe error rather than something to tolerate silently, and
-the regmap and channel failures now say what went wrong.
+hw_params() and recover() wrote GENMASK(9, 0) of I2SCTRL1, which clobbers
+I2SMD and overwrites I2SSR, the field that carries the sample rate, with
+whatever the driver computed for the other fields.
 
+AW88461_I2SEN was worse: it pointed at BIT(3), which is the top bit of
+I2SSR (0b1000 is the 48 kHz code), so a write of that bit selected a
+sample rate and enabled nothing.  The module is enabled by the profile,
+and the other Awinic drivers leave that bit alone, so drop the define.
+
+Restrict the writes to the fields the driver computes and give each field
+a name instead of a magic mask.
+
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
@@ -101,44 +110,53 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 ---
- sound/soc/codecs/aw88461.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ sound/soc/codecs/aw88461.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 8046dec1f470..30356a0165f5 100644
+index 13144a6b2d6f..c1a8cf14157e 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -585,24 +585,24 @@ static int aw88461_probe(struct i2c_client *client)
- 	unsigned int id;
- 	int ret;
+@@ -33,9 +33,13 @@
+ #define AW88461_AMPPD		BIT(1)
+ #define AW88461_HMUTE		BIT(8)
+ #define AW88461_TXEN		BIT(13)
+-#define AW88461_I2SEN		BIT(3)
+ #define AW88461_ULS_HMUTE	BIT(15)
+ #define AW88461_VOLUME		GENMASK(9, 0)
++#define AW88461_I2SSR		GENMASK(3, 0)
++#define AW88461_I2SBCK		GENMASK(5, 4)
++#define AW88461_I2SFS		GENMASK(7, 6)
++#define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
++#define AW88461_I2SSR_48KHZ	8
+ #define AW88461_NOISE_GATE	BIT(0)
+ #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
+ #define AW88461_BOOST_READY	BIT(9)
+@@ -159,7 +163,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ 		return -EIO;
+ 	if (amp->i2sctrl1)
+ 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
+-				   GENMASK(9, 0), amp->i2sctrl1);
++				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
+ 	return aw88461_down(amp, -EIO);
+ }
  
--	amp = devm_kzalloc(&client->dev, sizeof(*amp), GFP_KERNEL);
-+	amp = devm_kzalloc_obj(&client->dev, *amp);
- 	if (!amp)
- 		return -ENOMEM;
- 	amp->aw_dev.dev = &client->dev;
- 	amp->aw_dev.i2c = client;
- 	amp->aw_dev.chip_id = AW88461_CHIP_ID;
- 	amp->aw_dev.prof_info.prof_type = AW88395_DEV_NONE_TYPE_ID;
--	/* Play at the profile level until userspace sets a volume. */
--	amp->volume = AW88461_MUTE_VOL;
-+	/* The binding requires the property. */
- 	ret = device_property_read_u32(&client->dev, "awinic,audio-channel", &amp->aw_dev.channel);
--	if (ret && device_property_present(&client->dev, "awinic,audio-channel"))
--		return ret;
-+	if (ret)
-+		return dev_err_probe(&client->dev, ret, "missing awinic,audio-channel\n");
- 	mutex_init(&amp->lock);
- 	INIT_WORK(&amp->start_work, aw88461_start_work);
- 	i2c_set_clientdata(client, amp);
- 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
- 	if (IS_ERR(amp->aw_dev.regmap))
--		return PTR_ERR(amp->aw_dev.regmap);
-+		return dev_err_probe(&client->dev, PTR_ERR(amp->aw_dev.regmap),
-+				     "failed to init the regmap\n");
- 	ret = devm_regulator_get_enable(&client->dev, "dvdd");
+@@ -421,11 +425,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
+ 		return -EINVAL;
+ 	}
+ 	frame = params_physical_width(params) == 16 ? 0 : 2;
+-	val = FIELD_PREP(GENMASK(7, 6), width) |
+-	      FIELD_PREP(GENMASK(5, 4), frame) | AW88461_I2SEN;
++	val = FIELD_PREP(AW88461_I2SFS, width) |
++	      FIELD_PREP(AW88461_I2SBCK, frame) |
++	      FIELD_PREP(AW88461_I2SSR, AW88461_I2SSR_48KHZ);
+ 	guard(mutex)(&amp->lock);
+ 	ret = regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
+-				 GENMASK(9, 0), val);
++				 AW88461_I2SCTRL1_MASK, val);
  	if (ret)
- 		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
+ 		return aw88461_down(amp, ret);
+ 	amp->i2sctrl1 = val;
 -- 
 2.53.0
 
