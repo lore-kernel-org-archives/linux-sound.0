@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797778457;
-	b=UTYZJDDjz4iTRDtN3YJFiNnWpsyqfWJmDNh4vYhrzUHWl2c8pbvCZi6n6aHDX0K0o0tU
-	 c79qaol12Xwd1vudrtP7n92DLbqU7zfSopJ1WQaLI4pDl4pABKC5mHNKtdRCFnYHsoHKr
-	 upgBo15kgfdE+OQtxM+kmCeXEpHungKZ3+Frui0cL6M8ygeUVy78yPDdkf4DyypZtFK0+
-	 MOiXgX7L2bwTiB8G4K+mlXeahxpjBbpGkpmoEXs4JBNkxYWEmup2vH39GF9l/qxjMNb0N
-	 KyiSrBspHBvVWjmg56dTVLE9/6P6J92Ggu1YfcIU4K1xFlXdDOgg/RwQLn92guj6wTg==
+	t=1797778456;
+	b=XjYaKGyGk11Mi7n9Y9ZjT/ZSyIAsMwPgd19e6268g9aa+0KlLQX7q6ZM5Q2dip0GKK/B
+	 Pg4cyJgQVRDLdjJGVBd15XkQF72lZItuPA0sOOr9igw9LxivDoFjageAWs8h5//UO3o2Y
+	 D3K2BGj3DXa3llzza0TPJG2jra7m0wEvZTEE/tbMwgei7RNJW1p2jq6vA6+OMZYQ3E5bT
+	 iXtPTuDfddn/CbcqZNOOVsP5d3EcQsnj1G1TBWLvNr+dBvw1tBZAArGMzeUn9ZNOngFjQ
+	 Hz+29074xDTx3vY42HvUthMyWo33uYS4hSO4bNA6X34Rsc9AE1qkGfPn5OuGoM7iaxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778457;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gGVcz8k5QnQ5o/5+MRCNpoxlUTr/BG5fP5IGema1ZwM=;
-	b=Nr3D8Zw65CmWuiodK/tAntOgoYpuRC/fBTEXmNxHaq/5QDN8724aJtv0Ohu9Xr7ZGYJY
-	 ldSU1Fj3gxHK/2piIqgCUokc6fc/74P2IbjH2kz1r0pU45gu2ivZ4BptFUlw9KwQEcoSf
-	 WTnVH0FNyZL2eN2qjAvXRlkXQymnR+ITzwl8Mfbw8Dk0aLlaHHZLufI6BpIhlQHGbEAdS
-	 MNt5G9Nr6KFprDSpVNMMO5/Bol+xBYpbVPlYflG+BAK9sQa1/Z6n/3Q48IrsJG5SXcy2V
-	 g2aWP7EFtryarJUVkWwbUCObi6tfYsJC3KK60nQYQaDI+Hh+vwcqog9WZbsVJJnFB0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778456;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	b=qWvxmO+fkhrjs466uUMCEzrWwCHSfhDGEdiz0J2+LumdWrivG4IW4SoSF9CK0Ne7MEfK
+	 /BdSz0C04YU5QalGKvs/+hl+UXfxUWrX0WZnIdYXK3ibbDqWbZSzxWHZjH6G8XOuonD72
+	 aWVf2cBZbLexCAPXSc4QyC339ylCet7XlUPaRGN2stj6l5/jdMhO5HWWmxXOK6rwn4Ip+
+	 ocVvhe/HMGgh9gq4y2RxWpUwck/aA1QrUjCwiTcB3mOW5/ld0CYLm2luD4Qd36ivciJPh
+	 KJ2OjBzKYQMoOQrdLIRjnbd0PiKQHVdk33ouOeueBdoyT8OWXIrBq9r+SWgPqReBgog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQZJu+Gh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd7Dx0n;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE31860A260D;
-	Sun, 20 Dec 2026 14:54:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF94606A6B8;
+	Sun, 20 Dec 2026 14:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQZJu+Gh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd7Dx0n
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797778457;
-	b=1JEldepuJOzhF2lua4bm7q2U9M8qrraITaRMt2fpNBHYdi3+bTMe0oVkJAaIwtIy1I5V
-	 Jf8KixSBH7ZuXcKRpr8wr4kraNg11t6vNq44zFx/zC25TOqjHZA+6rPjh3rV+U0RTqVC3
-	 /mJEc5RFGVFEISIAjGjlOnVE4Ah5a6yb8NkPXXcDqznL3OnVjEkABwrEnQA1VLzC/obpq
-	 QcyjWLotx7OiicGXJ52RBffn3Hzgx1qBpu5FCkkntf5e/hfW7BCmvwZytWuJl7SAQdwdZ
-	 3KUNA/X3etuuPlKdH2yQNKTPJQm8yPfl4Wa6lC4Jz41wiLB8JhwDTTr47v5+oZkMWxA==
+	t=1797778456;
+	b=ZK+Lb1TTbtHYWMj7zlnY2If64NKKEZ5yZxWcMQFWTVv5BW8PGlBAnek76JVHBzHbhKMa
+	 NVWlWXCs8v5YB+ijvIcUI2OrPlciJghhIYGLwRaGndJhjzcbct4UoPFuGgn6YHq8rAPgV
+	 w+folQCZ7ugam30RliKzqDBoNMS5PgcDt/OYNH0/x93QB+JzoTpnUjzYFreELTsY3+xk6
+	 zEbxrNwezHUqL5RE/PJe/0/qqNSmef7u+9MN/Zh7iJGDhuolCjqEVizbc842NNhYGw55i
+	 LPltCTp8Fah1a4zX47PumCfSB8Lmdw35S08HU2/H7EvnJmXJ1elYluqi5uNvgmKF6rw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797778457;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gGVcz8k5QnQ5o/5+MRCNpoxlUTr/BG5fP5IGema1ZwM=;
-	b=iWSRq1N0AM28Kx4NjRu14jalnA3CdY38uMjGePQyvC/VjOWumc0f/Lrfna9h5LLBW0rQ
-	 0PJIG53iYw1trSaVGD+Boazj5i8B0RvFSyujWlmBfPTIyuNpWxSgzOPcTPHwIP/SWyoWq
-	 aNGT3ABIrX6JLiBbK7RdFCzPvkeQ4PCCacMNlCC1LfszAHwgtGlb0Ad2b8hjK0NnC+PUS
-	 EABSaNUzCQ0wXDkuTdP8/PUghzxqYH1RKcrXSG2f6mUo8E+ZZHXZrpw1R0vhAI2PXPxhp
-	 2m5BSOoMaW6eGP/ltUFFc4Iv9shYaHXNClrlWiFs6EGQe02s6r4pzgSHOdC/5+a+wMQ==
+	c=relaxed/relaxed; t=1797778456;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	b=jjV8Yt6WMDf07kow6HBlTH8nyJGpqZ9DjGSUJxOuScICpCWQClGqW6cL7BGeEKsExuUL
+	 pen5MS5W8BH+WJ+IgPY5RH2OzFaC3MNvGKAuSlYsMftzolM1c5ug+Vtyv+/yd22CN6U09
+	 4rEq3M8yt8r4zRuGtYQRk6mbI05kOl3lT3k54OYodmz4IcCBai+3WImfVPW9BMfUghYEJ
+	 Dy8OC46ON1mtu0eN+I8Sf4N3lKS76eWZ+IYUQNQTffpa86lmEzuObBmUmp7pwb4dfo+2c
+	 3CM6OxtNsPoZkxF6Myo9fVcLOPtuR+Bt7Qyh+Ymc+1tKii9KH7KDGDvs/G2afurwqVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1051B1F00AEE;
-	Sun, 20 Dec 2026 14:54:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8DBBB1F00AF1;
+	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778457;
-	bh=gGVcz8k5QnQ5o/5+MRCNpoxlUTr/BG5fP5IGema1ZwM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kQZJu+GhnfJTlXYk/UTl/z72auqQH7sGSUzIxGuVIjDcWBZTeOhjERMwEegkvsNct
-	 ZXtAGMP6gm1IeHfzZga4FAmyMabwQat6YqdYaAIgDII8PO8eBCjild+kayXRWj8AO/
-	 P60qHL8LWlIKDwbIS7UCKh2ts7a6aDoEDMA+4elbMultU2Wt/GW6gWufL41CAk6s5d
-	 Bs2f3xd+aRhCZwLX/cFq3UkIrUfmOPaEvmqP9RgTl+ufKZbRmynIl2YCauVxAmVkDL
-	 TTQxsMyYeefJ73tvQoPr5PdmqqphaEOCrymsCi3sEZVeqqZHso98k7fsvs8n1GV8dJ
-	 Mpcy0ThfDTJdw==
+	s=k20260515; t=1797778456;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Grd7Dx0nI+04ZeCl3MZ7JtJMK3l/yuBDnWWgWezyYt3yrylgC7HgzJ6Sla5aNAAGd
+	 QyxQt6TYS7ABy7Qb/I+JpJsGcuGjrN5zyodU36qDDJvPXqJoMGvgVpNSUPMNu86wEl
+	 npIS2Y9G//8nR8bKHTh2RWHp4Hhqb36FCpR8NeyD4UQULG/vGZDCgQNgzncFLelQCM
+	 zbj7ZWknIUuWfPimLT0A+/wTe7yW9nE7cWmESupDMHObam1sfR3rHLCeEGNtHpHyuS
+	 GEK9mmqwrVl+K37nISRMZhbXAa7VkE2eYdnp657Zn24bfwsmejjdzWJHJ390oWK6FY
+	 qDVp7zjZyqZFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 965F755CFE;
+	by lkml.kernel.org (Postfix) with ESMTP id 1C5C955CF3;
 	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 14:54:15 +0000
-Subject: [PATCH v2 2/2] ASoC: codecs: Add Maxim MAX98505 speaker amplifier
- support
+Subject: [PATCH v2 0/2] ASoC: Add Maxim MAX98505 speaker amplifier support
+Date: Sun, 20 Dec 2026 14:54:13 +0000
+Message-Id: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,703 +84,58 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
-References: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
-In-Reply-To: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOQQ6CMBREr0L+2prSAgVX3sO4+G1/oUZEWyQaw
+ 90t4NblS2bezAciBU8RDtkHAk0++uGWQOwyMB3eWmLeJgbBRZULwRnGwbAeX01d8pJVsnEVaU5
+ WO0ideyDnX6vvdN44PvWFzLhIfolAj2caGrcYaIzEzND3fjxk3AhtFCnlaizSYmkri1IhL+pEj
+ pS1hSZRwGLvfByH8F7PT/kq+/NzyhlntcFSSulMI/HY9uiv+zQL53mevxtl1cwIAQAA
+X-Change-ID: 20261220-asoc-max98505-639f6eb0edbf
 To: broonie@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
  lgirdwood@gmail.com, robh@kernel.org
 Cc: perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778453; l=20287;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778453; l=1264;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=eKOIj2H3byC8lm+tBJsy3Q1rsHhqeaYBaKWQEaK/SgE=;
- b=mTiDeCgmpjDyUKJkwnB79/B+LvX2YdGPqZ7jybZ2zzZ1xMTsDrHG4+WurtgILyOrPpNfIRVRf
- wgbONPBZ/QdAmXYLrMAGfY5tvFhmNwnvN+J0sOH9hlRrHyQZaqGTNMI
+ bh=fSUpYvL9DyXZRUCNh/GRKIzsPbfUB6kxfQ1bjHzXq+s=;
+ b=+KHW2aynRqVlKuYMdszqnFkHN8h9K4YMpXA2ywlaPeAdCiw4u8dAViszqxUi8OHgGA0/dWN5v
+ v0mx48pj2ZxA+sd+DERXY/xFVjsfyViYmvSkORO6TP5A3LGA+ceZ3AG
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Add an I2S playback driver for the MAX98505 with a DAPM-controlled
+mono output and speaker gain control.
 
-Support I2S playback with the amplifier as clock consumer. Derive the
-default frame length from the physical slot width and accept an explicit
-BCLK ratio for packed slots. Reject unsupported formats, rates and
-reference clocks. Serialize volume changes with DAPM and attempt to shut
-down the amplifier even if muting fails.
+Changes in v2
+- Describe the supplies, optional MCLK and interrupt.
+- Validate the signed volume before conversion and accept clock release.
+- Separate DAPM locking from power-up rollback and name the I2C ID field.
+- Link to v1: https://lore.kernel.org/r/20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com
 
-The MAX98505 shares some revision codes and clock registers with
-MAX98925. Match the explicitly enumerated device and use its own
-revision list, boost setup and mono speaker path. No current or voltage
-feedback stream is exposed.
+OpenAI Codex (GPT-6) assisted with review, code, commit messages and
+local validation. These revisions have not been tested on hardware.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- sound/soc/codecs/Kconfig    |  12 +
- sound/soc/codecs/Makefile   |   2 +
- sound/soc/codecs/max98505.c | 598 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 612 insertions(+)
+Jiang Tianyou (2):
+      ASoC: dt-bindings: maxim,max98505: Describe the speaker amplifier
+      ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
 
-diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-index ba59dab..797dd07 100644
---- a/sound/soc/codecs/Kconfig
-+++ b/sound/soc/codecs/Kconfig
-@@ -149,6 +149,7 @@ config SND_SOC_ALL_CODECS
- 	imply SND_SOC_MAX98357A
- 	imply SND_SOC_MAX98371
- 	imply SND_SOC_MAX98504
-+	imply SND_SOC_MAX98505
- 	imply SND_SOC_MAX98520
- 	imply SND_SOC_MAX9867
- 	imply SND_SOC_MAX98925
-@@ -1460,6 +1461,17 @@ config SND_SOC_MAX98504
- 	tristate "Maxim MAX98504 speaker amplifier"
- 	depends on I2C
- 
-+config SND_SOC_MAX98505
-+	tristate "Maxim MAX98505 speaker amplifier"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say Y or M here to enable support for the Maxim Integrated MAX98505
-+	  Class-D mono speaker amplifier with an integrated boost converter
-+	  and I2S playback. The control interface uses I2C.
-+
-+	  If built as a module, it will be called snd-soc-max98505.
-+
- config SND_SOC_MAX9867
- 	tristate "Maxim MAX9867 CODEC"
- 	depends on I2C
-diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
-index 3826f9e..c4bfadb 100644
---- a/sound/soc/codecs/Makefile
-+++ b/sound/soc/codecs/Makefile
-@@ -437,6 +437,7 @@ snd-soc-zl38060-y := zl38060.o
- # Amp
- snd-soc-max9877-y := max9877.o
- snd-soc-max98504-y := max98504.o
-+snd-soc-max98505-y := max98505.o
- snd-soc-simple-amplifier-y := simple-amplifier.o
- snd-soc-tpa6130a2-y := tpa6130a2.o
- snd-soc-tas2552-y := tas2552.o
-@@ -895,6 +896,7 @@ obj-$(CONFIG_SND_SOC_ZL38060)	+= snd-soc-zl38060.o
- # Amp
- obj-$(CONFIG_SND_SOC_MAX9877)	+= snd-soc-max9877.o
- obj-$(CONFIG_SND_SOC_MAX98504)	+= snd-soc-max98504.o
-+obj-$(CONFIG_SND_SOC_MAX98505)	+= snd-soc-max98505.o
- obj-$(CONFIG_SND_SOC_SIMPLE_AMPLIFIER)	+= snd-soc-simple-amplifier.o
- obj-$(CONFIG_SND_SOC_TPA6130A2)	+= snd-soc-tpa6130a2.o
- obj-$(CONFIG_SND_SOC_LPASS_MACRO_COMMON)	+= snd-soc-lpass-macro-common.o
-diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
-new file mode 100644
-index 0000000..4999fbf
---- /dev/null
-+++ b/sound/soc/codecs/max98505.c
-@@ -0,0 +1,598 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ALSA SoC driver for the Maxim MAX98505 Class-D speaker amplifier.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regmap.h>
-+#include <sound/pcm.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
-+#include <sound/tlv.h>
-+
-+#define MAX98505_R000_VBAT_DATA			0x00
-+#define MAX98505_R00A_FLAG2			0x0a
-+#define MAX98505_R00E_IRQ_CLEAR0		0x0e
-+#define MAX98505_R00F_IRQ_CLEAR1		0x0f
-+#define MAX98505_R010_IRQ_CLEAR2		0x10
-+#define MAX98505_R01A_DAI_CLK_MODE1		0x1a
-+#define MAX98505_R01B_DAI_CLK_MODE2		0x1b
-+#define MAX98505_R01C_DAI_CLK_DIV_M_MSBS	0x1c
-+#define MAX98505_R01D_DAI_CLK_DIV_M_LSBS	0x1d
-+#define MAX98505_R01E_DAI_CLK_DIV_N_MSBS	0x1e
-+#define MAX98505_R01F_DAI_CLK_DIV_N_LSBS	0x1f
-+#define MAX98505_R020_FORMAT			0x20
-+#define MAX98505_R021_TDM_SLOT_SELECT		0x21
-+#define MAX98505_R027_DOUT_HIZ_CFG1		0x27
-+#define MAX98505_R028_DOUT_HIZ_CFG2		0x28
-+#define MAX98505_R029_DOUT_HIZ_CFG3		0x29
-+#define MAX98505_R02A_DOUT_HIZ_CFG4		0x2a
-+#define MAX98505_R02C_FILTERS			0x2c
-+#define MAX98505_R02D_GAIN			0x2d
-+#define MAX98505_R034_ALC_CONFIGURATION		0x34
-+#define MAX98505_R036_BLOCK_ENABLE		0x36
-+#define MAX98505_R037_CONFIGURATION		0x37
-+#define MAX98505_R038_GLOBAL_ENABLE		0x38
-+#define MAX98505_R03A_BOOST_LIMITER		0x3a
-+#define MAX98505_R0FF_VERSION			0xff
-+
-+#define MAX98505_DAI_CLK_SOURCE_MASK		BIT(6)
-+#define MAX98505_MDLL_MULT_MASK			GENMASK(3, 0)
-+#define MAX98505_MDLL_MULT_MCLKX8		6
-+#define MAX98505_MDLL_MULT_MCLKX16		8
-+
-+#define MAX98505_DAI_SR_MASK			GENMASK(7, 4)
-+#define MAX98505_DAI_SR_SHIFT			4
-+#define MAX98505_DAI_MAS_MASK			BIT(3)
-+#define MAX98505_DAI_BSEL_MASK			GENMASK(2, 0)
-+#define MAX98505_DAI_BSEL_32			0
-+#define MAX98505_DAI_BSEL_48			1
-+#define MAX98505_DAI_BSEL_64			2
-+
-+#define MAX98505_DAI_CHANSZ_MASK		GENMASK(7, 6)
-+#define MAX98505_DAI_CHANSZ_16			BIT(6)
-+#define MAX98505_DAI_CHANSZ_24			(2 << 6)
-+#define MAX98505_DAI_CHANSZ_32			(3 << 6)
-+#define MAX98505_DAI_WCI_MASK			BIT(3)
-+#define MAX98505_DAI_BCI_MASK			BIT(2)
-+#define MAX98505_DAI_DLY_MASK			BIT(1)
-+
-+#define MAX98505_DAC_IN_SEL_MASK		GENMASK(6, 5)
-+#define MAX98505_DAC_IN_SEL_DIV2_SUMMED_DAI	(3 << 5)
-+#define MAX98505_SPK_GAIN_MASK			GENMASK(4, 0)
-+
-+#define MAX98505_BST_EN_MASK			BIT(7)
-+#define MAX98505_SPK_EN_MASK			BIT(4)
-+#define MAX98505_EN_MASK			BIT(7)
-+
-+struct max98505_priv {
-+	struct regmap *regmap;
-+	struct device *dev;
-+	unsigned int sysclk;
-+	/* Serialize volume controls and DAPM power events. */
-+	struct mutex lock;
-+	unsigned int bclk_ratio;
-+	unsigned int volume;
-+	bool active;
-+};
-+
-+static const struct {
-+	u32 rate;
-+	u8 sr;
-+	u16 divisors[3][2]; /* [clock_idx][0=n, 1=m] */
-+} max98505_rate_table[] = {
-+	{  8000, 0, { {   1,   375 }, { 5, 1764 }, {   1,   384 } } },
-+	{ 11025, 1, { { 147, 40000 }, { 1,  256 }, { 147, 40960 } } },
-+	{ 16000, 3, { {   2,   375 }, { 5,  882 }, {   1,   192 } } },
-+	{ 22050, 4, { { 147, 20000 }, { 1,  128 }, { 147, 20480 } } },
-+	{ 32000, 6, { {   4,   375 }, { 5,  441 }, {   1,    96 } } },
-+	{ 44100, 7, { { 147, 10000 }, { 1,   64 }, { 147, 10240 } } },
-+	{ 48000, 8, { {   2,   125 }, { 5,  294 }, {   1,    64 } } },
-+};
-+
-+static bool max98505_volatile_reg(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case MAX98505_R000_VBAT_DATA ... MAX98505_R00A_FLAG2:
-+	case MAX98505_R00E_IRQ_CLEAR0 ... MAX98505_R010_IRQ_CLEAR2:
-+	case MAX98505_R038_GLOBAL_ENABLE:
-+	case MAX98505_R0FF_VERSION:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool max98505_readable_reg(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case MAX98505_R00E_IRQ_CLEAR0 ... MAX98505_R010_IRQ_CLEAR2:
-+		return false;
-+	default:
-+		return reg <= MAX98505_R03A_BOOST_LIMITER ||
-+		       reg == MAX98505_R0FF_VERSION;
-+	}
-+}
-+
-+static const struct regmap_config max98505_regmap = {
-+	.reg_bits	= 8,
-+	.val_bits	= 8,
-+	.max_register	= MAX98505_R0FF_VERSION,
-+	.volatile_reg	= max98505_volatile_reg,
-+	.readable_reg	= max98505_readable_reg,
-+	.cache_type	= REGCACHE_NONE,
-+};
-+
-+/* Code 0 mutes the amplifier. Codes 1 to 31 span -6 to +24 dB. */
-+static const DECLARE_TLV_DB_SCALE(max98505_spk_tlv, -700, 100, 1);
-+
-+static int max98505_spk_vol_get(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_component *comp = snd_kcontrol_chip(kcontrol);
-+	struct max98505_priv *max98505 = snd_soc_component_get_drvdata(comp);
-+
-+	guard(mutex)(&max98505->lock);
-+	ucontrol->value.integer.value[0] = max98505->volume;
-+	return 0;
-+}
-+
-+static int max98505_spk_vol_put(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_component *comp = snd_kcontrol_chip(kcontrol);
-+	struct max98505_priv *max98505 = snd_soc_component_get_drvdata(comp);
-+	long sel = ucontrol->value.integer.value[0];
-+	int ret;
-+
-+	if (sel < 0 || sel > 31)
-+		return -EINVAL;
-+
-+	guard(mutex)(&max98505->lock);
-+	if (max98505->volume == sel)
-+		return 0;
-+
-+	if (max98505->active) {
-+		ret = regmap_update_bits(max98505->regmap, MAX98505_R02D_GAIN,
-+					 MAX98505_SPK_GAIN_MASK, sel);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	max98505->volume = sel;
-+	return 1;
-+}
-+
-+static const struct snd_kcontrol_new max98505_snd_controls[] = {
-+	SOC_SINGLE_EXT_TLV("Speaker Volume", MAX98505_R02D_GAIN,
-+			   0, 31, 0,
-+			   max98505_spk_vol_get, max98505_spk_vol_put,
-+			   max98505_spk_tlv),
-+};
-+
-+static int max98505_amp_disable(struct max98505_priv *max98505)
-+{
-+	int ret, err;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R02D_GAIN,
-+				 MAX98505_SPK_GAIN_MASK, 0);
-+	usleep_range(5000, 6000);
-+
-+	err = regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE, 0);
-+	if (!err)
-+		max98505->active = false;
-+	ret = ret ?: err;
-+
-+	err = regmap_update_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
-+				 MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK, 0);
-+	return ret ?: err;
-+}
-+
-+static int max98505_amp_enable(struct max98505_priv *max98505)
-+{
-+	unsigned int mask = MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK;
-+	int ret;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R02D_GAIN,
-+				 MAX98505_SPK_GAIN_MASK, max98505->volume);
-+	if (ret)
-+		goto rollback;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
-+				 mask, mask);
-+	if (ret)
-+		goto rollback;
-+
-+	ret = regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE,
-+			   MAX98505_EN_MASK);
-+	if (ret)
-+		goto rollback;
-+
-+	max98505->active = true;
-+	return 0;
-+
-+rollback:
-+	if (max98505_amp_disable(max98505))
-+		dev_err(max98505->dev, "Failed to shut down amplifier\n");
-+	return ret;
-+}
-+
-+static int max98505_amp_event(struct snd_soc_dapm_widget *w,
-+			      struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *comp = snd_soc_dapm_to_component(w->dapm);
-+	struct max98505_priv *max98505 = snd_soc_component_get_drvdata(comp);
-+
-+	guard(mutex)(&max98505->lock);
-+	if (event == SND_SOC_DAPM_PRE_PMD)
-+		return max98505_amp_disable(max98505);
-+
-+	return max98505_amp_enable(max98505);
-+}
-+
-+static const struct snd_soc_dapm_widget max98505_dapm_widgets[] = {
-+	SND_SOC_DAPM_DAC_E("Speaker Amp", "HiFi Playback", SND_SOC_NOPM, 0, 0,
-+			   max98505_amp_event,
-+			   SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
-+	SND_SOC_DAPM_OUTPUT("SPKOUT"),
-+};
-+
-+static const struct snd_soc_dapm_route max98505_dapm_routes[] = {
-+	{ "SPKOUT", NULL, "Speaker Amp" },
-+};
-+
-+static int max98505_set_clock(struct max98505_priv *max98505, unsigned int rate)
-+{
-+	unsigned int clock, mdll, i;
-+	u16 n = 0, m = 0;
-+	u8 dai_sr = 8;
-+	bool found = false;
-+	int ret;
-+
-+	switch (max98505->sysclk) {
-+	case 6000000:
-+		clock = 0;
-+		mdll = MAX98505_MDLL_MULT_MCLKX16;
-+		break;
-+	case 11289600:
-+		clock = 1;
-+		mdll = MAX98505_MDLL_MULT_MCLKX8;
-+		break;
-+	case 12000000:
-+		clock = 0;
-+		mdll = MAX98505_MDLL_MULT_MCLKX8;
-+		break;
-+	case 12288000:
-+		clock = 2;
-+		mdll = MAX98505_MDLL_MULT_MCLKX8;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(max98505_rate_table); i++) {
-+		if (max98505_rate_table[i].rate == rate) {
-+			dai_sr = max98505_rate_table[i].sr;
-+			n = max98505_rate_table[i].divisors[clock][0];
-+			m = max98505_rate_table[i].divisors[clock][1];
-+			found = true;
-+			break;
-+		}
-+	}
-+	if (!found)
-+		return -EINVAL;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE2,
-+				 MAX98505_DAI_SR_MASK,
-+				 dai_sr << MAX98505_DAI_SR_SHIFT);
-+	if (ret)
-+		return ret;
-+	ret = regmap_write(max98505->regmap, MAX98505_R01C_DAI_CLK_DIV_M_MSBS,
-+			   m >> 8);
-+	if (ret)
-+		return ret;
-+	ret = regmap_write(max98505->regmap, MAX98505_R01D_DAI_CLK_DIV_M_LSBS,
-+			   m & 0xff);
-+	if (ret)
-+		return ret;
-+	ret = regmap_write(max98505->regmap, MAX98505_R01E_DAI_CLK_DIV_N_MSBS,
-+			   n >> 8);
-+	if (ret)
-+		return ret;
-+	ret = regmap_write(max98505->regmap, MAX98505_R01F_DAI_CLK_DIV_N_LSBS,
-+			   n & 0xff);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE1,
-+				  MAX98505_MDLL_MULT_MASK, mdll);
-+}
-+
-+static int max98505_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
-+{
-+	struct max98505_priv *max98505 =
-+		snd_soc_component_get_drvdata(dai->component);
-+	unsigned int invert = 0;
-+	int ret;
-+
-+	if ((fmt & SND_SOC_DAIFMT_FORMAT_MASK) != SND_SOC_DAIFMT_I2S ||
-+	    (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_CBC_CFC)
-+		return -EINVAL;
-+
-+	switch (fmt & SND_SOC_DAIFMT_INV_MASK) {
-+	case SND_SOC_DAIFMT_NB_NF:
-+		break;
-+	case SND_SOC_DAIFMT_NB_IF:
-+		invert = MAX98505_DAI_WCI_MASK;
-+		break;
-+	case SND_SOC_DAIFMT_IB_NF:
-+		invert = MAX98505_DAI_BCI_MASK;
-+		break;
-+	case SND_SOC_DAIFMT_IB_IF:
-+		invert = MAX98505_DAI_BCI_MASK | MAX98505_DAI_WCI_MASK;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE1,
-+				 MAX98505_DAI_CLK_SOURCE_MASK,
-+				 MAX98505_DAI_CLK_SOURCE_MASK);
-+	if (ret)
-+		return ret;
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE2,
-+				 MAX98505_DAI_MAS_MASK, 0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_update_bits(max98505->regmap, MAX98505_R020_FORMAT,
-+				  MAX98505_DAI_BCI_MASK | MAX98505_DAI_WCI_MASK,
-+				  invert);
-+}
-+
-+static int max98505_dai_hw_params(struct snd_pcm_substream *substream,
-+				  struct snd_pcm_hw_params *params,
-+				  struct snd_soc_dai *dai)
-+{
-+	struct max98505_priv *max98505 =
-+		snd_soc_component_get_drvdata(dai->component);
-+	unsigned int ratio = max98505->bclk_ratio;
-+	unsigned int width = params_width(params);
-+	unsigned int chansz, bsel;
-+	int ret;
-+
-+	switch (width) {
-+	case 16:
-+		chansz = MAX98505_DAI_CHANSZ_16;
-+		break;
-+	case 24:
-+		chansz = MAX98505_DAI_CHANSZ_24;
-+		break;
-+	case 32:
-+		chansz = MAX98505_DAI_CHANSZ_32;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	/* I2S has two slots, including for a mono PCM stream. */
-+	if (!ratio)
-+		ratio = 2 * params_physical_width(params);
-+	if (ratio < 2 * width)
-+		return -EINVAL;
-+
-+	switch (ratio) {
-+	case 32:
-+		bsel = MAX98505_DAI_BSEL_32;
-+		break;
-+	case 48:
-+		bsel = MAX98505_DAI_BSEL_48;
-+		break;
-+	case 64:
-+		bsel = MAX98505_DAI_BSEL_64;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	ret = max98505_set_clock(max98505, params_rate(params));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R020_FORMAT,
-+				 MAX98505_DAI_CHANSZ_MASK, chansz);
-+	if (ret)
-+		return ret;
-+	return regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE2,
-+				  MAX98505_DAI_BSEL_MASK, bsel);
-+}
-+
-+static int max98505_dai_set_bclk_ratio(struct snd_soc_dai *dai, unsigned int ratio)
-+{
-+	struct max98505_priv *max98505 = snd_soc_component_get_drvdata(dai->component);
-+
-+	if (ratio && ratio != 32 && ratio != 48 && ratio != 64)
-+		return -EINVAL;
-+
-+	max98505->bclk_ratio = ratio;
-+	return 0;
-+}
-+
-+static int max98505_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id,
-+				   unsigned int freq, int dir)
-+{
-+	struct max98505_priv *max98505 =
-+		snd_soc_component_get_drvdata(dai->component);
-+
-+	if (dir != SND_SOC_CLOCK_IN || clk_id)
-+		return -EINVAL;
-+
-+	switch (freq) {
-+	case 0:
-+		/* The machine driver can release the clock at shutdown. */
-+		return 0;
-+	case 6000000:
-+	case 11289600:
-+	case 12000000:
-+	case 12288000:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	max98505->sysclk = freq;
-+	return 0;
-+}
-+
-+static const struct snd_soc_dai_ops max98505_dai_ops = {
-+	.set_bclk_ratio = max98505_dai_set_bclk_ratio,
-+	.set_sysclk	= max98505_dai_set_sysclk,
-+	.set_fmt	= max98505_dai_set_fmt,
-+	.hw_params	= max98505_dai_hw_params,
-+};
-+
-+#define MAX98505_RATES		SNDRV_PCM_RATE_8000_48000
-+#define MAX98505_FORMATS	(SNDRV_PCM_FMTBIT_S16_LE | \
-+				 SNDRV_PCM_FMTBIT_S24_LE | \
-+				 SNDRV_PCM_FMTBIT_S32_LE)
-+
-+static struct snd_soc_dai_driver max98505_dai[] = {
-+	{
-+		.name = "max98505-aif1",
-+		.playback = {
-+			.stream_name	= "HiFi Playback",
-+			.channels_min	= 1,
-+			.channels_max	= 2,
-+			.rates		= MAX98505_RATES,
-+			.formats	= MAX98505_FORMATS,
-+		},
-+		.ops = &max98505_dai_ops,
-+	},
-+};
-+
-+static const struct reg_sequence max98505_init_regs[] = {
-+	{ MAX98505_R038_GLOBAL_ENABLE, 0x00 },
-+	{ MAX98505_R020_FORMAT, MAX98505_DAI_CHANSZ_16 | MAX98505_DAI_DLY_MASK },
-+	{ MAX98505_R021_TDM_SLOT_SELECT, 0xc8 },
-+	{ MAX98505_R027_DOUT_HIZ_CFG1, 0xff },
-+	{ MAX98505_R028_DOUT_HIZ_CFG2, 0xff },
-+	{ MAX98505_R029_DOUT_HIZ_CFG3, 0xff },
-+	{ MAX98505_R02A_DOUT_HIZ_CFG4, 0xf0 },
-+	{ MAX98505_R02C_FILTERS, 0xd9 },
-+	{ MAX98505_R034_ALC_CONFIGURATION, 0x12 },
-+	{ MAX98505_R037_CONFIGURATION, 0x00 },
-+	{ MAX98505_R03A_BOOST_LIMITER, 0xf8 },
-+	{ MAX98505_R02D_GAIN, MAX98505_DAC_IN_SEL_DIV2_SUMMED_DAI },
-+};
-+
-+static int max98505_component_probe(struct snd_soc_component *comp)
-+{
-+	struct max98505_priv *max98505 = snd_soc_component_get_drvdata(comp);
-+	int ret;
-+
-+	ret = regmap_multi_reg_write(max98505->regmap, max98505_init_regs,
-+				     ARRAY_SIZE(max98505_init_regs));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE1,
-+				 MAX98505_DAI_CLK_SOURCE_MASK,
-+				 MAX98505_DAI_CLK_SOURCE_MASK);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE2,
-+				 MAX98505_DAI_MAS_MASK | MAX98505_DAI_BSEL_MASK,
-+				 MAX98505_DAI_BSEL_32);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(max98505->regmap, MAX98505_R036_BLOCK_ENABLE, 0);
-+}
-+
-+static const struct snd_soc_component_driver max98505_component_driver = {
-+	.probe			= max98505_component_probe,
-+	.controls		= max98505_snd_controls,
-+	.num_controls		= ARRAY_SIZE(max98505_snd_controls),
-+	.dapm_widgets		= max98505_dapm_widgets,
-+	.num_dapm_widgets	= ARRAY_SIZE(max98505_dapm_widgets),
-+	.dapm_routes		= max98505_dapm_routes,
-+	.num_dapm_routes	= ARRAY_SIZE(max98505_dapm_routes),
-+	.endianness		= 1,
-+};
-+
-+static int max98505_i2c_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct max98505_priv *max98505;
-+	unsigned int rev = 0;
-+	int ret;
-+
-+	max98505 = devm_kzalloc_obj(dev, *max98505);
-+	if (!max98505)
-+		return -ENOMEM;
-+
-+	mutex_init(&max98505->lock);
-+	max98505->dev = dev;
-+	max98505->sysclk = 12288000;
-+	max98505->volume = 0x14;
-+
-+	max98505->regmap = devm_regmap_init_i2c(client, &max98505_regmap);
-+	if (IS_ERR(max98505->regmap))
-+		return dev_err_probe(dev, PTR_ERR(max98505->regmap),
-+				     "failed to allocate regmap\n");
-+
-+	ret = regmap_read(max98505->regmap, MAX98505_R0FF_VERSION, &rev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read version\n");
-+
-+	switch (rev) {
-+	case 0x51:
-+	case 0x80:
-+	case 0x8a:
-+	case 0x8b:
-+		dev_dbg(dev, "MAX98505 revision %#02x\n", rev);
-+		break;
-+	default:
-+		return dev_err_probe(dev, -ENODEV,
-+				     "unexpected MAX98505 version %#02x\n",
-+				     rev);
-+	}
-+
-+	i2c_set_clientdata(client, max98505);
-+
-+	return devm_snd_soc_register_component(dev, &max98505_component_driver,
-+					       max98505_dai,
-+					       ARRAY_SIZE(max98505_dai));
-+}
-+
-+static const struct of_device_id max98505_of_match[] = {
-+	{ .compatible = "maxim,max98505" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, max98505_of_match);
-+
-+static const struct i2c_device_id max98505_i2c_id[] = {
-+	{ .name = "max98505" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, max98505_i2c_id);
-+
-+static struct i2c_driver max98505_i2c_driver = {
-+	.driver = {
-+		.name		= "max98505",
-+		.of_match_table	= max98505_of_match,
-+	},
-+	.probe		= max98505_i2c_probe,
-+	.id_table	= max98505_i2c_id,
-+};
-+module_i2c_driver(max98505_i2c_driver);
-+
-+MODULE_AUTHOR("Jiang Tianyou <jiangtianyou189@gmail.com>");
-+MODULE_DESCRIPTION("ASoC Maxim MAX98505 speaker amplifier driver");
-+MODULE_LICENSE("GPL");
+ .../devicetree/bindings/sound/maxim,max98505.yaml  |  67 +++
+ sound/soc/codecs/Kconfig                           |  12 +
+ sound/soc/codecs/Makefile                          |   2 +
+ sound/soc/codecs/max98505.c                        | 598 +++++++++++++++++++++
+ 4 files changed, 679 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-asoc-max98505-639f6eb0edbf
 
--- 
-2.56.1
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
