@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777889;
-	b=11DcOZ0omlh8g0ki59hm7micmO0FcVYI5nIP1dWviMv/FgI32CJ76PTrLxRPWRlMzxHF
-	 q1TTFa4MeiBkeg3cN06HIeeyi/Mnm/djK9iYmQlTS2MzaWidNA7arYnXC06MnryyfJwrX
-	 X804qqmGsv7AdMwgo/xyu2GDGKJFDBE7B8t1R7hRN/fixR1ZHvb2O8OHukRp3Ld1ueUX+
-	 6WaUiz34BvgdShiAcW4bFwtkZbGAwpeDE2qvxwEWoOfZ/E2ZKXuc9lvKif4IcJBo1cMaC
-	 vVBrLwymCV+gIfgFqVDG6+QrtJ5uepW4guffvjaJ4t4njnPcAB+Jzc5H7V2CnHUuyqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-	b=Mk5eWpIJGEvmLyv+GqTBx65Z1p1ZyMXUjwbBajS+3W+SNbLWle0YHlK1EbRDvJJ1ilM8
-	 l+9jdQZd8kl3m7BF7nkvGWawe8nOGr0TIDSzarcJGk8b7SSspTSNur5S2jfBBBCdgXfXy
-	 Ic0Y+RlwN9swdLXJdwSDRYCDSVzPgRwjViZ1iM7DRHCjOnwKZXVHCICQcEX+yg35YLJzR
-	 3vhF3+5F/QrN4wbgGRRhPNKEosl7LlbCG5BGXEqf/n2OrHFlfbeODty0RuuzVhehVMNVm
-	 58UEZYAOAuLTl+JYXdEYYwbn92lnCCIdXt1g4qUSRXnNlYowNHqblFCK2t/ZuMh8GLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=igEVNZlt;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797778456;
+	b=1giPmLuZNkrrARUHXooDLT0IIJRibwdg15Jl9erX6w47c91z9eGJQLHt5yf8QImI3eTP
+	 4X6GPU4GSL5LTR7TP8lcTjMBw/8X24RyIyFrTUQNg8+9INVZ/G2Fwl4IHSa63DTrBiooh
+	 8l+sStQJkl6g3aD0zZlbN5b9bjzkHWrmbB1MmZzQRcZTAaLAjK2Zvt85qk3L5fUw8vZai
+	 t0ZyKnFNXv1HVF2qZbsYl37E+CqjWx3oJScbJeEudALWt8szM04cem4tR+v6XlkBQz1r7
+	 r5dNcDnNJXOMLsq8WdZ6AlAN6ow074bmyqP8h/Mek6zQTlbQJoGpz1ute7jpigguyUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778456;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d4icGlNwAMVi45/nMc6oSUFLclHrFQkxGhGm115GEpM=;
+	b=d5OY1IoSzxQ1JQfjiQRmqz220icn8mSdtvT0iY38X4tjf6TGF1QD7C5UpnpTmz+pLd0C
+	 /R8xbpQJ25aOAZqRQ+q730xjHuZyr4idScI70RrXUPHJarglvnx6M2WocmmOqEdtE5sdw
+	 RU3QhMZ/t/IAO2MksTSKSa9Ve23ddDQ4aWVpDSMfY1iO9opp3Do+ZaBM6xHKoq98Cd6QS
+	 /psz8jAyy1guiGcCm5+Lbl5rfvrpdt1VX6rmE5sQrDyaUxLskqSTiihfRo9Vmp2Ui1HlN
+	 pklj1CR4cpIzTOtCi2nLDLOf8xihY5upRD1G1YuLOYFloxQMBZQtDr6b+2Y980X1NnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfWVhhmC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD49E606A68D;
+	Sun, 20 Dec 2026 14:54:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfWVhhmC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797778456;
+	b=nhO6AzBxS8JBp/vam7Z2nVNYEqlEHIRuKeP6wKOMUax5AlOo3uUXvSfhERgXp47MUJ7L
+	 fgRO+dB3hz+QyAfnejaZ65koiHxOcdu7J0hPywBVfLELyRPvR5IlHWhvfZw4riyLabPGH
+	 grkKluaHGDthMr+c+tkoWQImYhsNS3zfMbcEUCstYZ6P8Nb0nDbPXV7rMuYLnbvIDw3bR
+	 pZ/tfVWXVnJf+odX5ksVrnUDRuTNNSW7SdnwOE46G5xQLQ1RKtxxkY0aA33fpQMCBmjn3
+	 jcegAOsFKCzocyeN+5H4ooUsf7sS8RuF/QRSr96iZmXf4aES1BPjEEzot47YbKXxC8w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797778456;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d4icGlNwAMVi45/nMc6oSUFLclHrFQkxGhGm115GEpM=;
+	b=M8T9CqSdSh3SczTOvD2pTzcZiafGkwx5sVR01eVHZ8WWDLrxna8oOsU3KkhKfp7RoIGC
+	 9FsSObkdgWwYNEakmXq0iNvx/WbCw10faeB6mCnP6u9D1nDNwDnUb3tBQwtmCddwLmpPH
+	 UBw6WtMul3bf5/QWkOyMqqAyH/cuf/RZVSIUV+FK8C1wxqiWBP4qNihKC2VyfeIy61zwh
+	 NxBjwc3OIRgcWKqRi0NhHk2IR8AeWks739bpbi+tYx5mQ9B5dyXykJq5ZN0/yRKGOGXNE
+	 GrwEQ1f3/NscHsTFPrFLhdDLhta5UI9gcuQExFP79DQY6clwtYHC6speMjCyQcfdbKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621B5606A31A
-	for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 14:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=igEVNZlt
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ec860521d9so2860003f8f.3
-        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 06:44:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797777886; x=1798382686; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-        b=igEVNZltRZHwEt7yZmQAnQU4K2Qxu0nY6nxnV7exRC+9AJROoFqFfMeLQQlC3LNX/K
-         SKhYRafqBZoQQRR5FiZubiGKN+BRu2tHozYFMzMl1TKph7WS4bAWpHZtCgwyh1GLVSeW
-         xKtaONrc2epl4bV4JbmUde9kw3++b8xS1196aSH8MX7BXxI6w2OZbL93VWz6tDEY/wpO
-         D1SiYisTMbtBALyGHmMqtI1IJv50nwnxe8t9qXMOnebnV7+8/D1+a0vIPDM/VCA43FTe
-         qpyQeNkhhPjPBStNZDy6wn9HoPsShbwrsd+9K6HlMs26GZ9w/EH9KwQkkloQkYK/4+JP
-         sN5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777886; x=1798382686;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-        b=DNAE1UYMHv1Z5gyqfYihGh+J9/G5ucQIuYMOvOoP//A0TvKhDPIt2plm13hVcV+PGC
-         3ty9cJQRCNuCQBDEM18pUvHMPWI62F2vjPLAX97dj7aaSw8XFSF+nEvHcVBe7BjRpiVr
-         aBYRvra1efy3RAb787bY0syMQjvSnor4jbVOBc/HysZc4RkFzkDCCjSku1dVtOduDWKN
-         SDNx5LHnHIfkM5Og1RQ16GjFYui05iwoj1tDgrjiNqS46/1ujZYZ5/pYHMnTwqD43Ylb
-         4vUimR9tOt1lxxXM7FP0HWUPJTmiCeu6n0qhtUzqhI4HZhJ/rrSGa9BO/3qmW7hXFCTp
-         3Brw==
-X-Forwarded-Encrypted: i=1; AL+hErH3nc8Y3Dxl67dqG0VY/5ppPTSPX4Dm841h/dMiJZo7tSFWT+wyraukBWzW22pX099at0N34hD/O1pibQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHw7fT8nkuyvq8eyLKc48XEiqQ7ykRSwSPpMofkJXi3ke7uOGz
-	WbINvlVkqFTb5Vk5w656rziKDyKrSaFH2j7M60MWIkDW2CeR9beN1HskbbC9IO+kj4k=
-X-Gm-Gg: AZFdTZfMbiy7BkKgJHzugQ+ojzER9uwnpkXZEfrHY4z2GOL/QULWBrZyVqJ17qycsle
-	/gLwUuLmp/xtLVb0MMyho/shVlUXjavOno4dd21TokObnLTaX141nHdITAvQSCHeGH3t8m6h+N1
-	bWwpn2g+nihcTaFYYl/iMVx3yNCvXQWU0WAQZo7xbDfO3aCYu4L4TXiLJZe+SgRRF0V/TKuPxQz
-	CiyKOaypmyI5abX0ziahaeHXhxEnDA6VbDNhDI9xDOJerNUTaPlOcjasxaAVFjDsQm4CHWXvD6f
-	i3GCttKGoJtjqbkvIeUomex3vCrz3aO4tDkXYAG+299hsNh6x0OLiyqL2o2TdeRHCS0V3PEXTLF
-	sbc/VxRqqOKlXV5TtwHF9ySVzmzc1gyUHb+ywYYJ3PthJlz1ImXQq/d2cK1tkkFOlq1Xvcn4J5L
-	P/LhycHOvBzMkeWT4tLUt6W/3d2o0ADe92V8RESPQzHTt1JS7LkdGeO5RDA7HEzo4UufpZAtTzi
-	4KiTbw9sz8EU1rog8n4QWKLlgDxhHffwdQOWpff+dfWp/R9v+I96usBfMyj302q/xumHxJfSdWy
-	ImTUG+Js36w8C/goZveDvDr8AIGjrg3H+Xe7ck38mos4nTpwtRD3EjeOJkRZoFvxtiXtOw==
-X-Received: by 2002:a05:600c:34d6:b0:4bc:30d2:eaba with SMTP id 5b1f17b1804b1-4bdb24f089emr79769485e9.3.1797777886654;
-        Sun, 20 Dec 2026 06:44:46 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm117707465e9.14.2026.12.20.06.44.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:44:46 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Valerio Setti <vsetti@baylibre.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
- <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
- <khilman@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- Valerio Setti <vsetti@baylibre.com>
-Subject: Re: [PATCH 0/2] ASoC: meson: audin: extend register range to 1KB
-In-Reply-To: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-References: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-Date: Sun, 20 Dec 2026 15:44:45 +0100
-Message-ID: <1jmrq02eqq.fsf@starbuckisacylon.baylibre.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CDDEF1F000DC;
+	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797778456;
+	bh=d4icGlNwAMVi45/nMc6oSUFLclHrFQkxGhGm115GEpM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jfWVhhmCZuwi6jiCzYKPjzxhyp6lLWncuqSQCR1vzSmSPOwI8gEsdBkxsPjiFJ/RA
+	 j7MC9cqPaPUbMTknsRzDiBMYpTjZQ7jBLk7trJFDb77ArT88gA0T8yxJqDGPGfcOlw
+	 sxUQPVkwGqqd2tfjC3aYT2rUeNPAyIRfaPcefUW4DozZRFaXTAcZOtvYerCMK+//MJ
+	 P3bQOLSQ9uk3PPUU++tAfRmXArdvd+cmr4GFT7OjzfHpdpkiBMAvqoqvr0IkYsg1XK
+	 eC0IhwBFxWhfYckWnAga4mPVB392etadfUmnPe6Dh9+2vRAixdPVm+be17XnYuHev3
+	 ghdAhrlz5sZFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5A5DA55D02;
+	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 14:54:14 +0000
+Subject: [PATCH v2 1/2] ASoC: dt-bindings: maxim,max98505: Describe the
+ speaker amplifier
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,22 +83,114 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-asoc-max98505-v2-1-a411258c5f93@gmail.com>
+References: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
+In-Reply-To: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
+To: broonie@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ lgirdwood@gmail.com, robh@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778453; l=2137;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=gJWKI24g0X6OjaVTduGrojfdPJlQ9T0OAZUaM/Mvb5A=;
+ b=GAPLDBWQvqK/unrz8fZcpIrrvC/fn8QskeW6Q5bDUvPa4cq9VdELXFHmOYFIQcjwpeMZbWpWq
+ AEv2c3mH1JPBLRuPpxJjlh5mB+o1vJRynpI6+bjnq4aP5ke5VGXbgS4
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu 17 Dec 2026 at 11:53, Valerio Setti <vsetti@baylibre.com> wrote:
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> Following an offline discussion with Amlogic engineers, it turned out that
-> AUDIN actually takes the full 1KB range, not 0x148 as it was originally
-> proposed when AUDIN driver was introduced [1].
->
-> This work has been tested on 'broonie/for-7.5' because [1] has already
-> been merged there.
->
-> A big thanks to Martin for the help in gathering this information from
-> the Amlogic team.
->
-> [1] https://lore.kernel.org/all/20261018-audin-v5-0-4b8cc13a1b22@baylibre.com/
->
-> Signed-off-by: Valerio Setti <vsetti@baylibre.com>
+Describe the MAX98505 mono amplifier, its supplies, interrupt and
+optional external reference clock. Boards using the serial bit clock
+do not need to provide MCLK.
 
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ .../devicetree/bindings/sound/maxim,max98505.yaml  | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/sound/maxim,max98505.yaml b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+new file mode 100644
+index 0000000..f25e1ab
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/maxim,max98505.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim Integrated MAX98505 Class-D speaker amplifier
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  Maxim Integrated MAX98505 is an I2C-controlled Class-D mono speaker
++  amplifier with an integrated boost converter. A single digital audio
++  interface receives stereo samples for the mono output.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: maxim,max98505
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: Optional external MCLK input. BCLK can be used instead.
++
++  vbat-supply:
++    description: Battery supply for the boost converter.
++
++  dvdd-supply:
++    description: Digital supply.
++
++  pvdd-supply:
++    description: Power amplifier supply.
++
++  vioc-supply:
++    description: Digital interface supply.
++
++  interrupts:
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#sound-dai-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        amplifier@31 {
++            compatible = "maxim,max98505";
++            reg = <0x31>;
++            #sound-dai-cells = <0>;
++        };
++    };
+
+-- 
+2.56.1
+
+
